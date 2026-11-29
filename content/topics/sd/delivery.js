@@ -17,27 +17,27 @@ BK.topic({
     head: ["Bước", "Mục tiêu", "Thời gian", "Output trên bảng"],
     rows: [
       {
-        cells: ["1 · Requirements", "Chốt functional + non-functional", "~5 phút", "3–5 FR “User có thể…”, 3–5 NFR có số"],
+        cells: ["1. Requirements", "Chốt functional + non-functional", "~5 phút", "3–5 FR “User có thể…”, 3–5 NFR có số"],
         why: "“10M DAU, read-heavy” dẫn tới cache + replica. Chỉ 3–5 FR vì thời gian chỉ đủ làm kỹ vài luồng chính.",
       },
       {
-        cells: ["2 · Core Entities", "Liệt kê danh từ chính", "~2 phút", "User, Event, Ticket, Booking…"],
+        cells: ["2. Core Entities", "Liệt kê danh từ chính", "~2 phút", "User, Event, Ticket, Booking…"],
         why: "Dùng chung một bộ từ vựng với interviewer. Chưa cần cột, chỉ cần tên.",
       },
       {
-        cells: ["3 · API / System Interface", "Hợp đồng giữa client và hệ thống", "~5 phút", "Endpoint REST / RPC / GraphQL mỗi FR"],
+        cells: ["3. API / System Interface", "Hợp đồng giữa client và hệ thống", "~5 phút", "Endpoint REST / RPC / GraphQL mỗi FR"],
         why: "Mỗi endpoint thành một luồng để vẽ trong HLD, tránh vẽ box không phục vụ request nào.",
       },
       {
-        cells: ["4 · Data Flow (optional)", "Chỉ cho hệ thống dạng pipeline", "~5 phút", "Chuỗi bước xử lý dữ liệu"],
+        cells: ["4. Data Flow (optional)", "Chỉ cho hệ thống dạng pipeline", "~5 phút", "Chuỗi bước xử lý dữ liệu"],
         why: "Crawler, ETL, ad-click aggregation có giá trị ở chuỗi biến đổi. App CRUD thì bước này trùng HLD.",
       },
       {
-        cells: ["5 · High-Level Design", "Vẽ kiến trúc thoả từng FR", "~10–15 phút", "Client → LB/Gateway → Service → DB/Cache"],
+        cells: ["5. High-Level Design", "Vẽ kiến trúc thoả từng FR", "~10–15 phút", "Client → LB/Gateway → Service → DB/Cache"],
         why: "Mọi FR phải có đường đi end-to-end trước khi tối ưu. Design nhanh mà thiếu tính năng vẫn là sai.",
       },
       {
-        cells: ["6 · Deep Dives", "Đáp ứng NFR, xử lý bottleneck", "~10 phút", "Scale, consistency, failure, edge cases"],
+        cells: ["6. Deep Dives", "Đáp ứng NFR, xử lý bottleneck", "~10 phút", "Scale, consistency, failure, edge cases"],
         why: "Phần phân biệt mid với senior: tính tải trên design, chỉ chỗ nghẽn (DB ghi 50k/s, hot key), đưa giải pháp kèm trade-off.",
       },
     ],

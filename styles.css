@@ -666,3 +666,12 @@ main p, .points li, .tips li, .qa details > div { max-width: 68ch; }
 }
 .rm-group { font-size: 18px; color: var(--text); }
 .continue .l, .tldr b { font-size: 14px; }
+
+/* ── Nhánh slim: "Vì sao" và khung câu chuyện nhẹ đi, không tranh với ý chính ── */
+.why { background: none; border-left: 2px solid var(--border); border-radius: 0; padding: 2px 0 2px 12px; color: var(--muted); }
+.why b { color: var(--muted); font-weight: 600; }
+.tldr .why { padding-left: 12px; }
+.story .panel:nth-child(n) { border-top: 1px solid var(--border); }
+.story .panel:nth-child(n) b { color: var(--muted); font-weight: 600; }
+.why-hld { border-left: 2px solid var(--border); }
+.why-hld b { color: var(--muted); }
