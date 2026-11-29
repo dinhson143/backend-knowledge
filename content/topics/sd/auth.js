@@ -49,7 +49,7 @@ BK.topic({
       why: "ID token dành cho client, access token dành cho API. Bỏ kiểm `aud` thì token phát cho app khác cũng đăng nhập được app bạn.",
     },
     {
-      t: "**Access token vài phút + refresh token dài hạn**. RFC 9700: refresh token của public client **MUST** sender-constrained hoặc **rotation**.",
+      t: "**Access token vài phút + refresh token dài hạn**. RFC 9700: refresh token của public client phải gắn với client (sender-constrained) hoặc **xoay vòng** (rotation).",
       why: "Access token đi khắp nơi nên phải sống ngắn. Rotation phát hiện trộm: token cũ dùng lại nghĩa là hai bên cùng cầm, server thu hồi cả chuỗi.",
     },
     {
