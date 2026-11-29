@@ -713,7 +713,7 @@
   function route() {
     render();
     const h1 = main.querySelector("h1");
-    document.title = h1 ? `${h1.textContent} · Backend Knowledge` : "Backend Knowledge";
+    document.title = h1 && !document.body.classList.contains("is-home") ? `${h1.textContent} – Backend Pool` : "Backend Pool";
   }
   function render() {
     const h = decodeURIComponent(location.hash.slice(1) || "/");
