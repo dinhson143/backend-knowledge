@@ -3,7 +3,7 @@ BK.sim({
   custom: "code",
   title: "TDD, BDD, property-based: đi từng bước với code",
   topics: ["dev-methods"],
-  scenario: "Cùng một luật nghiệp vụ: **đơn dưới 500.000đ tính phí ship 30.000đ, từ 500.000đ miễn phí**. So sánh ba cách viết test và code. Dòng vừa thêm được tô sáng.",
+  scenario: "Một luật nghiệp vụ (**đơn dưới 500.000đ phí ship 30.000đ, từ 500.000đ miễn phí**) viết test theo ba cách; dòng vừa thêm được tô sáng.",
   variants: [
     {
       name: "TDD: Red → Green → Refactor",
@@ -20,7 +20,7 @@ BK.sim({
             { name: "shipping.py", role: "impl", code: "# chưa có gì" },
           ],
           run: { ok: false, out: "ImportError: cannot import name 'shipping_fee' from 'shipping'\n1 error" },
-          note: "Viết **một** test nhỏ mô tả hành vi mong muốn trước khi có code. Chạy và thấy **đỏ** là bắt buộc: nó chứng minh test thật sự kiểm tra điều gì đó. Một test chưa từng đỏ có thể luôn xanh kể cả khi code sai.",
+          note: "Viết **một** test nhỏ trước khi có code và phải thấy nó **đỏ**. Test chưa từng đỏ có thể luôn xanh kể cả khi code sai.",
         },
         {
           phase: "green",
@@ -34,7 +34,7 @@ BK.sim({
             { name: "shipping.py", role: "impl", code: "def shipping_fee(total):\n    return 30_000" },
           ],
           run: { ok: true, out: "1 passed" },
-          note: "Trả hằng số nghe như gian lận, nhưng nó buộc bạn **chỉ viết code mà test đòi hỏi**. Các test tiếp theo sẽ “ép” logic thật ra → không có code thừa mà không test nào kiểm tra.",
+          note: "Trả hằng số buộc bạn **chỉ viết code mà test đòi hỏi**; các test sau sẽ ép logic thật ra.",
         },
         {
           phase: "red",
@@ -48,7 +48,7 @@ BK.sim({
             { name: "shipping.py", role: "impl", code: "def shipping_fee(total):\n    return 30_000" },
           ],
           run: { ok: false, out: "assert 30000 == 0\n1 failed, 1 passed" },
-          note: "Test mới mô tả luật thứ hai và chọn **giá trị biên** 500.000 — nơi bug hay nằm nhất. Test đỏ vì code hằng số không xử lý được — đó chính là lý do để thêm logic.",
+          note: "Test thứ hai chọn **giá trị biên** 500.000, nơi bug hay nằm nhất, và đỏ vì code hằng số không xử lý được.",
         },
         {
           phase: "green",
@@ -66,7 +66,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "2 passed" },
-          note: "Test cũ vẫn xanh. Nó là **lưới an toàn**: xác nhận thay đổi mới không phá hành vi đã có — đúng thứ bạn cần khi codebase lớn dần.",
+          note: "Test cũ vẫn xanh: nó là **lưới an toàn** xác nhận thay đổi mới không phá hành vi đã có.",
         },
         {
           phase: "refactor",
@@ -84,7 +84,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "2 passed" },
-          note: "Đặt tên cho “số ma thuật”, **không thêm hành vi mới**. Test đỏ sau refactor → bạn vừa vô tình đổi hành vi, quay lại ngay. Lợi ích lớn nhất của TDD: dám refactor vì có test bảo vệ.",
+          note: "Đặt tên cho số ma thuật, **không thêm hành vi mới**; test đỏ sau refactor nghĩa là bạn vừa đổi hành vi. Có test bảo vệ nên dám refactor.",
         },
         {
           phase: "red",
@@ -102,7 +102,7 @@ BK.sim({
             },
           ],
           run: { ok: false, out: "Failed: DID NOT RAISE ValueError\n1 failed, 2 passed" },
-          note: "Tổng tiền âm là dữ liệu sai. Viết test trước buộc bạn nghĩ về input xấu **lúc thiết kế**, thay vì phát hiện trên production.",
+          note: "Viết test trước buộc bạn nghĩ về input xấu như tổng tiền âm **lúc thiết kế**, thay vì gặp trên production.",
         },
         {
           phase: "green",
@@ -120,7 +120,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "3 passed" },
-          note: "Đọc ba test là biết luật ship. Lần sau ai đổi ngưỡng 500.000 sẽ thấy test đỏ và biết mình đang **đổi luật nghiệp vụ**, không phải sửa nhầm. Cái giá: viết chậm hơn lúc đầu, và test quá gắn implementation sẽ phải sửa theo khi refactor lớn.",
+          note: "Ai đổi ngưỡng 500.000 sẽ thấy test đỏ và biết mình đang **đổi luật nghiệp vụ**. Cái giá: viết chậm hơn lúc đầu, và test gắn chặt implementation phải sửa theo khi refactor lớn.",
         },
       ],
     },
@@ -137,7 +137,7 @@ BK.sim({
               code: "Feature: Phí vận chuyển\n\n  Scenario: Đơn từ 500.000đ được miễn phí ship\n    Given giỏ hàng có tổng 600.000đ\n    When khách thanh toán\n    Then phí ship là 0đ",
             },
           ],
-          note: "BDD bắt đầu từ **cuộc trò chuyện** giữa PO, QA và dev (“three amigos”). Kịch bản viết bằng ngôn ngữ nghiệp vụ nên ai trong team cũng đọc và góp ý được — và nó chạy được như một test.",
+          note: "BDD bắt đầu từ cuộc trò chuyện giữa PO, QA và dev (\"three amigos\"). Kịch bản viết bằng ngôn ngữ nghiệp vụ, ai cũng đọc được, và chạy được như test.",
         },
         {
           phase: "red",
@@ -155,7 +155,7 @@ BK.sim({
             },
           ],
           run: { ok: false, out: "ModuleNotFoundError: No module named 'shop'\n1 error" },
-          note: "Mỗi dòng Given/When/Then nối với một **step definition** gọi vào hệ thống thật qua use case `place_order`. Kịch bản kiểm tra **hành vi nhìn từ ngoài**, không kiểm tra hàm nội bộ — nên refactor bên trong không làm vỡ nó.",
+          note: "Mỗi dòng Given/When/Then nối với một **step definition** gọi use case `place_order`, kiểm tra hành vi nhìn từ ngoài nên refactor bên trong không làm vỡ nó.",
         },
         {
           phase: "green",
@@ -173,7 +173,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "1 passed  (Scenario: Đơn từ 500.000đ được miễn phí ship)" },
-          note: "Đây là **double-loop**: vòng ngoài là kịch bản BDD mô tả hành vi, vòng trong là các unit test nhỏ — bên trong, `shipping_fee` vẫn viết bằng TDD.",
+          note: "**Double-loop**: vòng ngoài là kịch bản BDD, vòng trong `shipping_fee` vẫn viết bằng TDD.",
         },
         {
           phase: "spec",
@@ -186,7 +186,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "3 passed" },
-          note: "PO tự thêm được dòng vào bảng `Examples` để đặc tả thêm trường hợp, không cần sửa code test. Cái giá: phải duy trì file feature lẫn step definition, và test chạy qua nhiều lớp nên chậm hơn unit test.",
+          note: "PO tự thêm dòng vào bảng `Examples` mà không sửa code test. Cái giá: duy trì cả feature file lẫn step definition, và test chậm hơn unit test.",
         },
       ],
     },
@@ -209,7 +209,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "2 passed" },
-          note: "Code dùng `>` thay vì `>=`: đơn đúng 500.000đ vẫn bị tính phí. Hai example test đều xanh vì không ai chọn đúng giá trị biên — bug lọt qua code review và CI.",
+          note: "Code dùng `>` thay vì `>=` nên đơn đúng 500.000đ vẫn bị tính phí, nhưng hai example test đều xanh vì không chọn giá trị biên.",
         },
         {
           phase: "red",
@@ -230,7 +230,7 @@ BK.sim({
             ok: false,
             out: "Falsifying example: test_fee_rule_holds_for_any_total(total=500000)\nAssertionError\n1 failed, 2 passed",
           },
-          note: "Thay vì chọn ví dụ, khai báo **tính chất đúng với mọi tổng tiền**. Hypothesis sinh nhiều giá trị, thử cả giá trị biên và hằng số xuất hiện trong code, nên trúng 500000 — với bug này đó là input duy nhất làm hỏng; khi tìm được lỗi, nó còn **thu gọn (shrink)** về ví dụ nhỏ nhất.",
+          note: "Khai báo **tính chất đúng với mọi tổng tiền**; Hypothesis thử cả giá trị biên và hằng số trong code nên trúng 500000. Tìm được lỗi, nó **shrink** về ví dụ nhỏ nhất.",
         },
         {
           phase: "green",
@@ -243,7 +243,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "3 passed" },
-          note: "Hypothesis lưu ví dụ từng làm hỏng vào database cục bộ và chạy lại nó đầu tiên ở lần sau → bug không lặng lẽ quay lại. Cái giá: nghĩ ra property đúng khó hơn viết ví dụ, và test chạy lâu hơn.",
+          note: "Hypothesis lưu ví dụ từng làm hỏng và chạy lại đầu tiên ở lần sau, nên bug không lặng lẽ quay lại. Cái giá: nghĩ ra property đúng khó hơn viết ví dụ, và test chạy lâu hơn.",
         },
       ],
     },

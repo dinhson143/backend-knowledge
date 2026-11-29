@@ -3,7 +3,7 @@ BK.sim({
   custom: "stack",
   title: "Ai quản lý lớp nào: ECS, EKS × Fargate, EC2",
   topics: ["ecs-vs-eks", "ecs", "eks"],
-  scenario: "Chọn từng phương án để thấy lớp nào bạn phải tự lo, lớp nào AWS lo. Càng nhiều lớp đỏ → càng nhiều việc vận hành.",
+  scenario: "Chọn từng phương án để thấy lớp nào bạn tự lo, lớp nào AWS lo; càng nhiều lớp đỏ càng nhiều việc vận hành.",
   initial: "ecs-fg",
   options: [
     {

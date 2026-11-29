@@ -3,7 +3,7 @@ BK.sim({
   custom: "decide",
   title: "Trả lời 7 câu → ECS hay EKS",
   topics: ["ecs-vs-eks"],
-  scenario: "Bấm Có/Không theo tình huống của bạn (hoặc của đề bài) để xem gợi ý orchestrator, kiểu compute và lý do.",
+  scenario: "Bấm Có/Không theo tình huống của bạn hoặc của đề để xem gợi ý orchestrator, kiểu compute và lý do.",
   questions: [
     {
       id: "k8s",
@@ -39,7 +39,7 @@ BK.sim({
       id: "gpu",
       q: "Cần GPU, agent chạy trên mỗi máy hoặc tuỳ biến máy sâu?",
       ec2: true,
-      why: "Cần GPU / agent mỗi máy / tuỳ biến máy → không dùng được Fargate, phải có máy EC2. Câu này chọn compute, không chọn orchestrator: ECS có daemon service, EKS có DaemonSet, cả hai đều chạy GPU trên EC2 (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html).",
+      why: "Cần GPU, agent mỗi máy hoặc tuỳ biến máy thì không dùng được Fargate, phải có EC2. Câu này chọn compute, không chọn orchestrator: ECS có daemon service, EKS có DaemonSet, cả hai chạy GPU trên EC2 (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html).",
     },
     {
       id: "spiky",

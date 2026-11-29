@@ -3,7 +3,7 @@ BK.sim({
   custom: "arch",
   title: "5 kiến trúc hệ thống × tình huống vận hành",
   topics: ["system-architecture"],
-  scenario: "Cùng một shop có Order, Payment, Inventory, Recommendation. Chọn kiến trúc rồi chọn tình huống để thấy **phần nào bị ảnh hưởng** (tô đỏ) và đánh giá.",
+  scenario: "Cùng một shop (Order, Payment, Inventory, Recommendation): chọn kiến trúc rồi chọn tình huống để thấy **phần nào bị ảnh hưởng** (tô đỏ).",
   options: [
     {
       id: "mono",
@@ -227,7 +227,7 @@ BK.sim({
         serverless: {
           touch: ["fr"],
           score: "good",
-          text: "Leak nằm trong execution environment của λ reco, không lan sang function khác. Lambda tái dùng environment khi warm nên leak vẫn tích luỹ tới khi environment bị thu hồi.",
+          text: "Leak chỉ nằm trong environment của λ reco, nhưng Lambda tái dùng environment khi warm nên leak tích luỹ tới khi environment bị thu hồi.",
         },
       },
     },

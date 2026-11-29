@@ -3,7 +3,7 @@ BK.sim({
   custom: "vending",
   title: "State pattern: Vending Machine",
   topics: ["patterns-gof"],
-  scenario: "Bấm các nút để chuyển trạng thái. Máy từ chối hành động không hợp lệ ở trạng thái hiện tại.",
+  scenario: "Bấm nút để chuyển trạng thái; máy từ chối hành động không hợp lệ ở trạng thái hiện tại.",
   initial: "Idle",
   stock: 2,
   states: { Idle: [150, 80], HasCoin: [520, 80], Dispensing: [520, 235], SoldOut: [150, 235] },
