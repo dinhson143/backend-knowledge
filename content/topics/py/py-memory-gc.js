@@ -150,6 +150,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-memory-gc-refcount-generations.svg",
+      caption: "Refcount về 0 thì object được giải phóng ngay; vòng tham chiếu giữ refcount ở 1 nên phải chờ cyclic GC, vốn quét theo ba thế hệ.",
+      source: "https://docs.python.org/3/library/gc.html",
+    },
+  ],
   tips: [
     "Câu \"giải phóng khi nào?\": refcount về 0 thì ngay, vòng thì chờ cyclic GC; đó là chi tiết CPython nên vẫn dùng `with`.",
     "Câu \"service leak\": đo RSS và so snapshot `tracemalloc` trước khi sửa; thường là object còn với tới (cache toàn cục, `lru_cache` trên method).",

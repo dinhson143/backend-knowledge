@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bố cục 64 bit của số double IEEE 754 với ví dụ 0.1: 1 bit dấu, 11 bit mũ, 52 bit phần lẻ; 0.1 thực ra được lưu thành 3602879701896397 / 2^55; trên 2^53 hai số nguyên liền nhau có thể trùng nhau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .sg { fill: #fde8e8; stroke: #d64545; stroke-width: 0.8; }
+      .ex { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 0.8; }
+      .fr { fill: #e4f5ef; stroke: #14a37f; stroke-width: 0.8; }
+      .bit { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .n { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Số <tspan class="code">0.1</tspan> nằm trong một double (IEEE 754 binary64) thế nào</text>
+
+  <!-- Nhãn ba phần -->
+  <g stroke-width="1.3" fill="none">
+    <path d="M29,84 L29,78 L38,78 L38,84" stroke="#d64545"/>
+    <path d="M40,84 L40,78 L159,78 L159,84" stroke="#3b7ff5"/>
+    <path d="M161,84 L161,78 L731,78 L731,84" stroke="#14a37f"/>
+  </g>
+  <text class="n" x="20" y="66" style="fill:#b42318">dấu</text>
+  <text class="n" x="62" y="66" style="fill:#1d4ed8">mũ · 11 bit</text>
+  <text class="n" x="446" y="66" text-anchor="middle" style="fill:#0f7a5f">phần lẻ (mantissa) · 52 bit</text>
+
+  <!-- 64 ô bit -->
+  <g>
+    <rect class="sg" x="28" y="92" width="11" height="26"/><text class="bit" x="33.5" y="110">0</text>
+    <rect class="ex" x="39" y="92" width="11" height="26"/><text class="bit" x="44.5" y="110">0</text>
+    <rect class="ex" x="50" y="92" width="11" height="26"/><text class="bit" x="55.5" y="110">1</text>
+    <rect class="ex" x="61" y="92" width="11" height="26"/><text class="bit" x="66.5" y="110">1</text>
+    <rect class="ex" x="72" y="92" width="11" height="26"/><text class="bit" x="77.5" y="110">1</text>
+    <rect class="ex" x="83" y="92" width="11" height="26"/><text class="bit" x="88.5" y="110">1</text>
+    <rect class="ex" x="94" y="92" width="11" height="26"/><text class="bit" x="99.5" y="110">1</text>
+    <rect class="ex" x="105" y="92" width="11" height="26"/><text class="bit" x="110.5" y="110">1</text>
+    <rect class="ex" x="116" y="92" width="11" height="26"/><text class="bit" x="121.5" y="110">1</text>
+    <rect class="ex" x="127" y="92" width="11" height="26"/><text class="bit" x="132.5" y="110">0</text>
+    <rect class="ex" x="138" y="92" width="11" height="26"/><text class="bit" x="143.5" y="110">1</text>
+    <rect class="ex" x="149" y="92" width="11" height="26"/><text class="bit" x="154.5" y="110">1</text>
+    <rect class="fr" x="160" y="92" width="11" height="26"/><text class="bit" x="165.5" y="110">1</text>
+    <rect class="fr" x="171" y="92" width="11" height="26"/><text class="bit" x="176.5" y="110">0</text>
+    <rect class="fr" x="182" y="92" width="11" height="26"/><text class="bit" x="187.5" y="110">0</text>
+    <rect class="fr" x="193" y="92" width="11" height="26"/><text class="bit" x="198.5" y="110">1</text>
+    <rect class="fr" x="204" y="92" width="11" height="26"/><text class="bit" x="209.5" y="110">1</text>
+    <rect class="fr" x="215" y="92" width="11" height="26"/><text class="bit" x="220.5" y="110">0</text>
+    <rect class="fr" x="226" y="92" width="11" height="26"/><text class="bit" x="231.5" y="110">0</text>
+    <rect class="fr" x="237" y="92" width="11" height="26"/><text class="bit" x="242.5" y="110">1</text>
+    <rect class="fr" x="248" y="92" width="11" height="26"/><text class="bit" x="253.5" y="110">1</text>
+    <rect class="fr" x="259" y="92" width="11" height="26"/><text class="bit" x="264.5" y="110">0</text>
+    <rect class="fr" x="270" y="92" width="11" height="26"/><text class="bit" x="275.5" y="110">0</text>
+    <rect class="fr" x="281" y="92" width="11" height="26"/><text class="bit" x="286.5" y="110">1</text>
+    <rect class="fr" x="292" y="92" width="11" height="26"/><text class="bit" x="297.5" y="110">1</text>
+    <rect class="fr" x="303" y="92" width="11" height="26"/><text class="bit" x="308.5" y="110">0</text>
+    <rect class="fr" x="314" y="92" width="11" height="26"/><text class="bit" x="319.5" y="110">0</text>
+    <rect class="fr" x="325" y="92" width="11" height="26"/><text class="bit" x="330.5" y="110">1</text>
+    <rect class="fr" x="336" y="92" width="11" height="26"/><text class="bit" x="341.5" y="110">1</text>
+    <rect class="fr" x="347" y="92" width="11" height="26"/><text class="bit" x="352.5" y="110">0</text>
+    <rect class="fr" x="358" y="92" width="11" height="26"/><text class="bit" x="363.5" y="110">0</text>
+    <rect class="fr" x="369" y="92" width="11" height="26"/><text class="bit" x="374.5" y="110">1</text>
+    <rect class="fr" x="380" y="92" width="11" height="26"/><text class="bit" x="385.5" y="110">1</text>
+    <rect class="fr" x="391" y="92" width="11" height="26"/><text class="bit" x="396.5" y="110">0</text>
+    <rect class="fr" x="402" y="92" width="11" height="26"/><text class="bit" x="407.5" y="110">0</text>
+    <rect class="fr" x="413" y="92" width="11" height="26"/><text class="bit" x="418.5" y="110">1</text>
+    <rect class="fr" x="424" y="92" width="11" height="26"/><text class="bit" x="429.5" y="110">1</text>
+    <rect class="fr" x="435" y="92" width="11" height="26"/><text class="bit" x="440.5" y="110">0</text>
+    <rect class="fr" x="446" y="92" width="11" height="26"/><text class="bit" x="451.5" y="110">0</text>
+    <rect class="fr" x="457" y="92" width="11" height="26"/><text class="bit" x="462.5" y="110">1</text>
+    <rect class="fr" x="468" y="92" width="11" height="26"/><text class="bit" x="473.5" y="110">1</text>
+    <rect class="fr" x="479" y="92" width="11" height="26"/><text class="bit" x="484.5" y="110">0</text>
+    <rect class="fr" x="490" y="92" width="11" height="26"/><text class="bit" x="495.5" y="110">0</text>
+    <rect class="fr" x="501" y="92" width="11" height="26"/><text class="bit" x="506.5" y="110">1</text>
+    <rect class="fr" x="512" y="92" width="11" height="26"/><text class="bit" x="517.5" y="110">1</text>
+    <rect class="fr" x="523" y="92" width="11" height="26"/><text class="bit" x="528.5" y="110">0</text>
+    <rect class="fr" x="534" y="92" width="11" height="26"/><text class="bit" x="539.5" y="110">0</text>
+    <rect class="fr" x="545" y="92" width="11" height="26"/><text class="bit" x="550.5" y="110">1</text>
+    <rect class="fr" x="556" y="92" width="11" height="26"/><text class="bit" x="561.5" y="110">1</text>
+    <rect class="fr" x="567" y="92" width="11" height="26"/><text class="bit" x="572.5" y="110">0</text>
+    <rect class="fr" x="578" y="92" width="11" height="26"/><text class="bit" x="583.5" y="110">0</text>
+    <rect class="fr" x="589" y="92" width="11" height="26"/><text class="bit" x="594.5" y="110">1</text>
+    <rect class="fr" x="600" y="92" width="11" height="26"/><text class="bit" x="605.5" y="110">1</text>
+    <rect class="fr" x="611" y="92" width="11" height="26"/><text class="bit" x="616.5" y="110">0</text>
+    <rect class="fr" x="622" y="92" width="11" height="26"/><text class="bit" x="627.5" y="110">0</text>
+    <rect class="fr" x="633" y="92" width="11" height="26"/><text class="bit" x="638.5" y="110">1</text>
+    <rect class="fr" x="644" y="92" width="11" height="26"/><text class="bit" x="649.5" y="110">1</text>
+    <rect class="fr" x="655" y="92" width="11" height="26"/><text class="bit" x="660.5" y="110">0</text>
+    <rect class="fr" x="666" y="92" width="11" height="26"/><text class="bit" x="671.5" y="110">0</text>
+    <rect class="fr" x="677" y="92" width="11" height="26"/><text class="bit" x="682.5" y="110">1</text>
+    <rect class="fr" x="688" y="92" width="11" height="26"/><text class="bit" x="693.5" y="110">1</text>
+    <rect class="fr" x="699" y="92" width="11" height="26"/><text class="bit" x="704.5" y="110">0</text>
+    <rect class="fr" x="710" y="92" width="11" height="26"/><text class="bit" x="715.5" y="110">1</text>
+    <rect class="fr" x="721" y="92" width="11" height="26"/><text class="bit" x="726.5" y="110">0</text>
+  </g>
+  <text class="s" x="33" y="134" text-anchor="middle">63</text>
+  <text class="s" x="155" y="134" text-anchor="middle">52</text>
+  <text class="s" x="727" y="134" text-anchor="middle">0</text>
+
+  <!-- Giải mã -->
+  <rect x="20" y="150" width="720" height="128" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="174">Giá trị = (−1)<tspan dy="-5" font-size="10">dấu</tspan><tspan dy="5"> × (1 + phần lẻ) × 2</tspan><tspan dy="-5" font-size="10">mũ</tspan><tspan dy="5">, mũ từ −1022 tới 1023; số 1 đứng đầu không lưu.</tspan></text>
+  <text class="t" x="34" y="198"><tspan style="fill:#b42318;font-weight:650">dấu 0</tspan> → dương<tspan x="160" style="fill:#1d4ed8;font-weight:650">mũ −4</tspan><tspan x="230" style="fill:#0f7a5f;font-weight:650">1.1001 1001 1001 … 1001 1010</tspan> (nhị phân)</text>
+  <text class="s" x="34" y="216">1 ẩn + 52 bit = 53 bit chính xác. Nhị phân của 1/10 là chuỗi 1001 lặp vô hạn, nên bị cắt và làm tròn ở bit cuối (…1010).</text>
+  <text class="t" x="34" y="242">Thứ thực sự được lưu: <tspan class="code">3602879701896397 / 2**55</tspan></text>
+  <text class="t" x="34" y="264">= <tspan class="code">0.1000000000000000055511151231257827…</tspan>   nên <tspan class="code">0.1 + 0.2 != 0.3</tspan></text>
+
+  <!-- Trên 2^53 -->
+  <rect x="20" y="294" width="720" height="132" rx="10" fill="#fff8eb" stroke="#e8c27a"/>
+  <text class="n" x="34" y="318">Số nguyên lớn: 53 bit là hết</text>
+  <text class="t" x="34" y="342">Từ 2<tspan dy="-5" font-size="10">53</tspan><tspan dy="5"> trở lên, khoảng cách giữa hai double liền nhau là 2, rồi 4, 8…</tspan></text>
+  <text class="t" x="34" y="364"><tspan class="code">float(2**53 + 1) == float(2**53)</tspan> → <tspan class="code">True</tspan>: số 9007199254740993 không có double riêng.</text>
+  <text class="t" x="34" y="388"><tspan class="code">Number.MAX_SAFE_INTEGER</tspan> = 2<tspan dy="-5" font-size="10">53</tspan><tspan dy="5"> − 1 = 9007199254740991; id 64 bit vượt mức này</tspan></text>
+  <text class="t" x="34" y="408">bị <tspan class="code">JSON.parse</tspan> làm tròn thành id khác mà không báo lỗi.</text>
+</svg>

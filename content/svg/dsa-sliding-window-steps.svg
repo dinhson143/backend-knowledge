@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cửa sổ trượt tìm chuỗi con dài nhất không lặp ký tự trên "abcabcbb": mỗi bước right tiến một ô, gặp ký tự trùng thì left tiến tới khi hợp lệ, đáp án là 3</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .win { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1; }
+      .out { fill: #fde8e8; stroke: #d64545; stroke-width: 1; stroke-dasharray: 3 2; }
+      .past { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .fut { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .wo { fill: none; stroke: #1d4ed8; stroke-width: 1.8; }
+      .rp { fill: #e08a00; }
+      .ch { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30"><tspan class="code">longest_unique("abcabcbb")</tspan>: right mở rộng, left chỉ tiến khi trùng</text>
+  <text class="s" x="20" y="72">index</text>
+  <text class="s" x="166" y="72" text-anchor="middle">0</text>
+  <text class="s" x="202" y="72" text-anchor="middle">1</text>
+  <text class="s" x="238" y="72" text-anchor="middle">2</text>
+  <text class="s" x="274" y="72" text-anchor="middle">3</text>
+  <text class="s" x="310" y="72" text-anchor="middle">4</text>
+  <text class="s" x="346" y="72" text-anchor="middle">5</text>
+  <text class="s" x="382" y="72" text-anchor="middle">6</text>
+  <text class="s" x="418" y="72" text-anchor="middle">7</text>
+
+  <text class="t" x="20" y="97">right = 0</text><text class="s" x="20" y="112">thêm <tspan class="code">a</tspan></text>
+  <rect class="win" x="150" y="82" width="32" height="28" rx="5"/><text class="ch" x="166" y="101">a</text>
+  <rect class="fut" x="186" y="82" width="32" height="28" rx="5"/><text class="ch" x="202" y="101">b</text>
+  <rect class="fut" x="222" y="82" width="32" height="28" rx="5"/><text class="ch" x="238" y="101">c</text>
+  <rect class="fut" x="258" y="82" width="32" height="28" rx="5"/><text class="ch" x="274" y="101">a</text>
+  <rect class="fut" x="294" y="82" width="32" height="28" rx="5"/><text class="ch" x="310" y="101">b</text>
+  <rect class="fut" x="330" y="82" width="32" height="28" rx="5"/><text class="ch" x="346" y="101">c</text>
+  <rect class="fut" x="366" y="82" width="32" height="28" rx="5"/><text class="ch" x="382" y="101">b</text>
+  <rect class="fut" x="402" y="82" width="32" height="28" rx="5"/><text class="ch" x="418" y="101">b</text>
+  <rect class="wo" x="147" y="79" width="38" height="34" rx="7"/>
+  <path class="rp" d="M166,118 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="97">hợp lệ, không co</text>
+  <text class="s" x="460" y="112">cửa sổ <tspan class="code">"a"</tspan> dài 1 · best = <tspan style="font-weight:650;fill:#0f7a5f">1</tspan></text>
+  <text class="t" x="20" y="139">right = 1</text><text class="s" x="20" y="154">thêm <tspan class="code">b</tspan></text>
+  <rect class="win" x="150" y="124" width="32" height="28" rx="5"/><text class="ch" x="166" y="143">a</text>
+  <rect class="win" x="186" y="124" width="32" height="28" rx="5"/><text class="ch" x="202" y="143">b</text>
+  <rect class="fut" x="222" y="124" width="32" height="28" rx="5"/><text class="ch" x="238" y="143">c</text>
+  <rect class="fut" x="258" y="124" width="32" height="28" rx="5"/><text class="ch" x="274" y="143">a</text>
+  <rect class="fut" x="294" y="124" width="32" height="28" rx="5"/><text class="ch" x="310" y="143">b</text>
+  <rect class="fut" x="330" y="124" width="32" height="28" rx="5"/><text class="ch" x="346" y="143">c</text>
+  <rect class="fut" x="366" y="124" width="32" height="28" rx="5"/><text class="ch" x="382" y="143">b</text>
+  <rect class="fut" x="402" y="124" width="32" height="28" rx="5"/><text class="ch" x="418" y="143">b</text>
+  <rect class="wo" x="147" y="121" width="74" height="34" rx="7"/>
+  <path class="rp" d="M202,160 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="139">hợp lệ, không co</text>
+  <text class="s" x="460" y="154">cửa sổ <tspan class="code">"ab"</tspan> dài 2 · best = <tspan style="font-weight:650;fill:#0f7a5f">2</tspan></text>
+  <text class="t" x="20" y="181">right = 2</text><text class="s" x="20" y="196">thêm <tspan class="code">c</tspan></text>
+  <rect class="win" x="150" y="166" width="32" height="28" rx="5"/><text class="ch" x="166" y="185">a</text>
+  <rect class="win" x="186" y="166" width="32" height="28" rx="5"/><text class="ch" x="202" y="185">b</text>
+  <rect class="win" x="222" y="166" width="32" height="28" rx="5"/><text class="ch" x="238" y="185">c</text>
+  <rect class="fut" x="258" y="166" width="32" height="28" rx="5"/><text class="ch" x="274" y="185">a</text>
+  <rect class="fut" x="294" y="166" width="32" height="28" rx="5"/><text class="ch" x="310" y="185">b</text>
+  <rect class="fut" x="330" y="166" width="32" height="28" rx="5"/><text class="ch" x="346" y="185">c</text>
+  <rect class="fut" x="366" y="166" width="32" height="28" rx="5"/><text class="ch" x="382" y="185">b</text>
+  <rect class="fut" x="402" y="166" width="32" height="28" rx="5"/><text class="ch" x="418" y="185">b</text>
+  <rect class="wo" x="147" y="163" width="110" height="34" rx="7"/>
+  <path class="rp" d="M238,202 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="181">hợp lệ, không co</text>
+  <text class="s" x="460" y="196">cửa sổ <tspan class="code">"abc"</tspan> dài 3 · best = <tspan style="font-weight:650;fill:#0f7a5f">3</tspan></text>
+  <text class="t" x="20" y="223">right = 3</text><text class="s" x="20" y="238">thêm <tspan class="code">a</tspan></text>
+  <rect class="out" x="150" y="208" width="32" height="28" rx="5"/><text class="ch" x="166" y="227">a</text>
+  <rect class="win" x="186" y="208" width="32" height="28" rx="5"/><text class="ch" x="202" y="227">b</text>
+  <rect class="win" x="222" y="208" width="32" height="28" rx="5"/><text class="ch" x="238" y="227">c</text>
+  <rect class="win" x="258" y="208" width="32" height="28" rx="5"/><text class="ch" x="274" y="227">a</text>
+  <rect class="fut" x="294" y="208" width="32" height="28" rx="5"/><text class="ch" x="310" y="227">b</text>
+  <rect class="fut" x="330" y="208" width="32" height="28" rx="5"/><text class="ch" x="346" y="227">c</text>
+  <rect class="fut" x="366" y="208" width="32" height="28" rx="5"/><text class="ch" x="382" y="227">b</text>
+  <rect class="fut" x="402" y="208" width="32" height="28" rx="5"/><text class="ch" x="418" y="227">b</text>
+  <rect class="wo" x="183" y="205" width="110" height="34" rx="7"/>
+  <path class="rp" d="M274,244 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="223"><tspan class="code">a</tspan> trùng → bỏ a: left 0 → 1</text>
+  <text class="s" x="460" y="238">cửa sổ <tspan class="code">"bca"</tspan> dài 3 · best = <tspan style="font-weight:650;fill:#64748b">3</tspan></text>
+  <text class="t" x="20" y="265">right = 4</text><text class="s" x="20" y="280">thêm <tspan class="code">b</tspan></text>
+  <rect class="past" x="150" y="250" width="32" height="28" rx="5"/><text class="ch" x="166" y="269">a</text>
+  <rect class="out" x="186" y="250" width="32" height="28" rx="5"/><text class="ch" x="202" y="269">b</text>
+  <rect class="win" x="222" y="250" width="32" height="28" rx="5"/><text class="ch" x="238" y="269">c</text>
+  <rect class="win" x="258" y="250" width="32" height="28" rx="5"/><text class="ch" x="274" y="269">a</text>
+  <rect class="win" x="294" y="250" width="32" height="28" rx="5"/><text class="ch" x="310" y="269">b</text>
+  <rect class="fut" x="330" y="250" width="32" height="28" rx="5"/><text class="ch" x="346" y="269">c</text>
+  <rect class="fut" x="366" y="250" width="32" height="28" rx="5"/><text class="ch" x="382" y="269">b</text>
+  <rect class="fut" x="402" y="250" width="32" height="28" rx="5"/><text class="ch" x="418" y="269">b</text>
+  <rect class="wo" x="219" y="247" width="110" height="34" rx="7"/>
+  <path class="rp" d="M310,286 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="265"><tspan class="code">b</tspan> trùng → bỏ b: left 1 → 2</text>
+  <text class="s" x="460" y="280">cửa sổ <tspan class="code">"cab"</tspan> dài 3 · best = <tspan style="font-weight:650;fill:#64748b">3</tspan></text>
+  <text class="t" x="20" y="307">right = 5</text><text class="s" x="20" y="322">thêm <tspan class="code">c</tspan></text>
+  <rect class="past" x="150" y="292" width="32" height="28" rx="5"/><text class="ch" x="166" y="311">a</text>
+  <rect class="past" x="186" y="292" width="32" height="28" rx="5"/><text class="ch" x="202" y="311">b</text>
+  <rect class="out" x="222" y="292" width="32" height="28" rx="5"/><text class="ch" x="238" y="311">c</text>
+  <rect class="win" x="258" y="292" width="32" height="28" rx="5"/><text class="ch" x="274" y="311">a</text>
+  <rect class="win" x="294" y="292" width="32" height="28" rx="5"/><text class="ch" x="310" y="311">b</text>
+  <rect class="win" x="330" y="292" width="32" height="28" rx="5"/><text class="ch" x="346" y="311">c</text>
+  <rect class="fut" x="366" y="292" width="32" height="28" rx="5"/><text class="ch" x="382" y="311">b</text>
+  <rect class="fut" x="402" y="292" width="32" height="28" rx="5"/><text class="ch" x="418" y="311">b</text>
+  <rect class="wo" x="255" y="289" width="110" height="34" rx="7"/>
+  <path class="rp" d="M346,328 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="307"><tspan class="code">c</tspan> trùng → bỏ c: left 2 → 3</text>
+  <text class="s" x="460" y="322">cửa sổ <tspan class="code">"abc"</tspan> dài 3 · best = <tspan style="font-weight:650;fill:#64748b">3</tspan></text>
+  <text class="t" x="20" y="349">right = 6</text><text class="s" x="20" y="364">thêm <tspan class="code">b</tspan></text>
+  <rect class="past" x="150" y="334" width="32" height="28" rx="5"/><text class="ch" x="166" y="353">a</text>
+  <rect class="past" x="186" y="334" width="32" height="28" rx="5"/><text class="ch" x="202" y="353">b</text>
+  <rect class="past" x="222" y="334" width="32" height="28" rx="5"/><text class="ch" x="238" y="353">c</text>
+  <rect class="out" x="258" y="334" width="32" height="28" rx="5"/><text class="ch" x="274" y="353">a</text>
+  <rect class="out" x="294" y="334" width="32" height="28" rx="5"/><text class="ch" x="310" y="353">b</text>
+  <rect class="win" x="330" y="334" width="32" height="28" rx="5"/><text class="ch" x="346" y="353">c</text>
+  <rect class="win" x="366" y="334" width="32" height="28" rx="5"/><text class="ch" x="382" y="353">b</text>
+  <rect class="fut" x="402" y="334" width="32" height="28" rx="5"/><text class="ch" x="418" y="353">b</text>
+  <rect class="wo" x="327" y="331" width="74" height="34" rx="7"/>
+  <path class="rp" d="M382,370 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="349"><tspan class="code">b</tspan> trùng → bỏ a, b: left 3 → 5</text>
+  <text class="s" x="460" y="364">cửa sổ <tspan class="code">"cb"</tspan> dài 2 · best = <tspan style="font-weight:650;fill:#64748b">3</tspan></text>
+  <text class="t" x="20" y="391">right = 7</text><text class="s" x="20" y="406">thêm <tspan class="code">b</tspan></text>
+  <rect class="past" x="150" y="376" width="32" height="28" rx="5"/><text class="ch" x="166" y="395">a</text>
+  <rect class="past" x="186" y="376" width="32" height="28" rx="5"/><text class="ch" x="202" y="395">b</text>
+  <rect class="past" x="222" y="376" width="32" height="28" rx="5"/><text class="ch" x="238" y="395">c</text>
+  <rect class="past" x="258" y="376" width="32" height="28" rx="5"/><text class="ch" x="274" y="395">a</text>
+  <rect class="past" x="294" y="376" width="32" height="28" rx="5"/><text class="ch" x="310" y="395">b</text>
+  <rect class="out" x="330" y="376" width="32" height="28" rx="5"/><text class="ch" x="346" y="395">c</text>
+  <rect class="out" x="366" y="376" width="32" height="28" rx="5"/><text class="ch" x="382" y="395">b</text>
+  <rect class="win" x="402" y="376" width="32" height="28" rx="5"/><text class="ch" x="418" y="395">b</text>
+  <rect class="wo" x="399" y="373" width="38" height="34" rx="7"/>
+  <path class="rp" d="M418,412 l-4,-5 h8 z"/>
+  <text class="t" x="460" y="391"><tspan class="code">b</tspan> trùng → bỏ c, b: left 5 → 7</text>
+  <text class="s" x="460" y="406">cửa sổ <tspan class="code">"b"</tspan> dài 1 · best = <tspan style="font-weight:650;fill:#64748b">3</tspan></text>
+
+  <rect x="20" y="420" width="16" height="14" rx="3" class="win"/><text class="t" x="42" y="432">trong cửa sổ</text>
+  <rect x="150" y="420" width="16" height="14" rx="3" class="out"/><text class="t" x="172" y="432">vừa bị bỏ (left tiến)</text>
+  <path class="rp" d="M334,434 l-5,-7 h10 z"/><text class="t" x="346" y="432">vị trí right</text>
+  <rect x="20" y="446" width="720" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="465">right đi 8 bước, left tổng cộng tiến 7 bước: mỗi ký tự vào và ra cửa sổ tối đa một lần, nên O(n)</text>
+  <text class="t" x="34" y="482">dù có vòng <tspan class="code">while</tspan> lồng bên trong. Đáp án: 3 (<tspan class="code">"abc"</tspan>).</text>
+</svg>

@@ -113,6 +113,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-sliding-window-steps.svg",
+      caption: "Trên \"abcabcbb\", right tiến từng ô còn left chỉ tiến khi gặp ký tự trùng, nên mỗi ký tự vào và ra cửa sổ tối đa một lần.",
+    },
+  ],
   tips: [
     "Nghe \"liên tiếp\" + \"dài nhất / ngắn nhất / độ dài k\" thì nói \"sliding window, O(n)\", rồi nêu điều kiện hợp lệ và trạng thái.",
     "Bị hỏi \"vì sao O(n) mà có `while` lồng?\": `left` chỉ tăng, tổng số lần co ≤ n.",

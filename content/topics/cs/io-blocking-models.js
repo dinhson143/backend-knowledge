@@ -109,6 +109,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/io-blocking-models-timeline.svg",
+      caption: "Blocking, non-blocking và multiplexing đều để app tự chép dữ liệu; chỉ async I/O để kernel làm cả pha chờ lẫn pha chép rồi báo hoàn tất.",
+      source: "https://man7.org/linux/man-pages/man7/io_uring.7.html",
+    },
+  ],
   tips: [
     "\"Blocking khác async thế nào?\": trả lời bằng hai pha và ai chờ pha nào, kết bằng readiness (epoll) và completion (io_uring, IOCP).",
     "Nói event loop thì nhắc giới hạn: blocking và CPU-bound chặn cả loop, đọc file không được epoll giúp.",

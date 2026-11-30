@@ -99,6 +99,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/thr-thread-pool-execute.svg",
+      caption: "ThreadPoolExecutor chỉ tạo thêm thread vượt corePoolSize khi queue đầy, và chỉ gọi rejection policy khi đã đủ maximumPoolSize.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+    },
+  ],
   tips: [
     "Hỏi cỡ pool thì nói **ba con số**: worker, độ dài queue, hành vi khi đầy, kèm lý do.",
     "Sự cố OOM hay latency tăng dần: nhắc `newFixedThreadPool` dùng queue không giới hạn.",

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Java ThreadPoolExecutor nhận task: dưới corePoolSize thì tạo thread, đủ core thì vào queue, queue đầy mới tạo thêm tới maximumPoolSize, vẫn đầy thì gọi rejection policy: Abort, CallerRuns, Discard, DiscardOldest</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .q { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .rej { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .pol { fill: #ffffff; stroke: #e2a3a3; stroke-width: 1.2; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 12px; fill: #475569; font-weight: 600; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">ThreadPoolExecutor nhận một task: <tspan class="code">execute(task)</tspan></text>
+
+  <!-- Câu hỏi -->
+  <rect class="q" x="20" y="48" width="290" height="44" rx="10"/>
+  <text class="tb" x="34" y="68">1. Số thread &lt; corePoolSize?</text>
+  <text class="s" x="34" y="84">pool còn dưới số thread lõi</text>
+
+  <rect class="q" x="20" y="128" width="290" height="44" rx="10"/>
+  <text class="tb" x="34" y="148">2. Queue còn chỗ?</text>
+  <text class="s" x="34" y="164">đã đủ core thread</text>
+
+  <rect class="q" x="20" y="208" width="290" height="44" rx="10"/>
+  <text class="tb" x="34" y="228">3. Số thread &lt; maximumPoolSize?</text>
+  <text class="s" x="34" y="244">queue đã đầy</text>
+
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M165,92 L165,126"/><path d="M165,172 L165,206"/><path d="M165,252 L165,286"/>
+  </g>
+  <text class="lb" x="174" y="114">Không</text>
+  <text class="lb" x="174" y="194">Không</text>
+  <text class="lb" x="174" y="274">Không</text>
+
+  <!-- Kết quả "Có" -->
+  <g stroke="#14a37f" stroke-width="1.4" fill="none" marker-end="url(#g)">
+    <path d="M310,70 L378,70"/><path d="M310,150 L378,150"/><path d="M310,230 L378,230"/>
+  </g>
+  <text class="lb" x="330" y="63" style="fill:#0f7a5f">Có</text>
+  <text class="lb" x="330" y="143" style="fill:#0f7a5f">Có</text>
+  <text class="lb" x="330" y="223" style="fill:#0f7a5f">Có</text>
+
+  <rect class="ok" x="380" y="48" width="360" height="44" rx="10"/>
+  <text class="tb" x="394" y="68">Tạo thread mới chạy task</text>
+  <text class="s" x="394" y="84">kể cả khi worker khác đang rảnh</text>
+
+  <rect class="ok" x="380" y="128" width="360" height="44" rx="10"/>
+  <text class="tb" x="394" y="148">Vào queue, worker rảnh lấy ra chạy</text>
+  <text class="s" x="394" y="164">pool chưa tăng thread khi chỉ đang bận</text>
+
+  <rect class="ok" x="380" y="208" width="360" height="44" rx="10"/>
+  <text class="tb" x="394" y="228">Tạo thêm thread, vượt core</text>
+  <text class="s" x="394" y="244">chỉ xảy ra khi queue đầy</text>
+
+  <!-- Từ chối -->
+  <rect class="rej" x="20" y="288" width="720" height="138" rx="12"/>
+  <text class="tb" x="34" y="310">4. Từ chối: gọi RejectedExecutionHandler</text>
+  <rect class="pol" x="34" y="320" width="342" height="46" rx="8"/>
+  <text class="code" x="46" y="339">AbortPolicy</text><text class="s" x="140" y="339">mặc định</text>
+  <text class="s" x="46" y="356">ném RejectedExecutionException</text>
+  <rect class="pol" x="384" y="320" width="342" height="46" rx="8"/>
+  <text class="code" x="396" y="339">CallerRunsPolicy</text>
+  <text class="s" x="396" y="356">thread gọi execute tự chạy → producer chậm lại</text>
+  <rect class="pol" x="34" y="372" width="342" height="46" rx="8"/>
+  <text class="code" x="46" y="391">DiscardPolicy</text>
+  <text class="s" x="46" y="408">bỏ task âm thầm: chỉ khi không ai cần nó xong</text>
+  <rect class="pol" x="384" y="372" width="342" height="46" rx="8"/>
+  <text class="code" x="396" y="391">DiscardOldestPolicy</text>
+  <text class="s" x="396" y="408">bỏ task ở đầu queue rồi thử lại</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="440" width="720" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="460">Queue không giới hạn (như <tspan class="code">newFixedThreadPool</tspan>): bước 2 luôn "Có", nên không bao giờ</text>
+  <text class="t" x="34" y="478">vượt corePoolSize, không bao giờ từ chối, tải dồn vào RAM tới OOM.</text>
+</svg>

@@ -74,6 +74,13 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/async-event-loop-node-phases.svg",
+      caption: "Event loop của Node.js đi qua sáu phase trên một thread; poll chờ kernel báo socket sẵn sàng và nhận kết quả từ worker pool.",
+      source: "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    },
+  ],
   tips: [
     "Vẽ vòng 4 bước rồi nói ngay giới hạn: việc chạy lâu chặn cả vòng, nên CPU nặng hay blocking phải ra thread/process khác.",
     "Phân biệt **non-blocking** (trả về ngay, như `EAGAIN`) với **async** (kết quả đến sau qua callback/await).",
