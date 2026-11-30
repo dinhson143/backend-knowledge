@@ -145,7 +145,10 @@ BK.topic({
   ],
   tips: [
     "Câu \"resize 10.000 ảnh\": process cỡ số core, gửi đường dẫn; phần tải từ S3 là I/O-bound nên dùng thread hoặc asyncio, pool riêng.",
-    "Câu \"vì sao `fork` có thread nguy hiểm\": con chỉ có thread gọi fork nhưng nhận cả lock đang bị giữ; vì vậy 3.14 bỏ `fork` khỏi mặc định.",
+    {
+      t: "Câu \"vì sao `fork` có thread nguy hiểm\": con nhận cả lock đang bị giữ, nên 3.14 bỏ `fork` khỏi mặc định.",
+      why: "Process con chỉ có đúng thread gọi `fork`, các thread khác biến mất nhưng lock chúng đang giữ vẫn nằm trong bộ nhớ đã chép. Không còn thread nào nhả lock đó nên con deadlock ngay khi cần nó.",
+    },
   ],
   cards: [
     ["Vì sao lambda không gửi được sang `ProcessPoolExecutor`?", "Hàm được pickle theo tên để con import lại; lambda không có tên tra được, nên `PicklingError`."],
