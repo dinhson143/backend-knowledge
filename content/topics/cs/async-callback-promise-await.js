@@ -6,7 +6,7 @@ BK.topic({
   goal: "Viết code async không callback hell và chạy đồng thời đúng cách",
   needs: ["async-event-loop"],
   tldr: {
-    t: "Ba cách viết cùng một việc trên event loop: **callback**, **Promise/Future**, **async/await**. Lỗi hay gặp là **thứ tự**: `await` lần lượt các việc độc lập, hoặc tạo việc không ai `await`.",
+    t: "Ba cách viết cùng việc trên event loop: callback, Promise/Future, async/await. Lỗi hay gặp là **thứ tự**: `await` lần lượt việc độc lập, hoặc tạo việc không ai `await`.",
     why: "Code sau `await` tương đương một callback `.then` (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function). Hai `await` liên tiếp biến 100 ms + 100 ms thành 200 ms.",
   },
   story: {
@@ -37,11 +37,11 @@ BK.topic({
       why: "3 lời gọi 100 ms độc lập: tuần tự khoảng 300 ms, đồng thời khoảng 100 ms. Thời gian bằng việc chậm nhất, không bằng tổng.",
     },
     {
-      t: "**JS khởi động ngay, Python thì không.** Hàm `async` JS chạy tới `await` đầu tiên; `async def` Python chỉ tạo coroutine object, chưa chạy dòng nào.",
+      t: "**JS khởi động ngay, Python thì không.** Hàm `async` JS chạy tới `await` đầu; `async def` Python chỉ tạo coroutine object, chưa chạy dòng nào.",
       why: "Coroutine không được `await` thì không chạy, kèm `RuntimeWarning` (https://docs.python.org/3/library/asyncio-task.html). Nên `a = fetch(); b = fetch(); await a; await b` trong Python vẫn **tuần tự**.",
     },
     {
-      t: "**Việc đã tạo phải có người chờ.** Quên `await` Promise là unhandled rejection; Task bị bỏ mặc chỉ để lại log `Task exception was never retrieved`.",
+      t: "**Việc đã tạo phải có người chờ.** Quên `await` Promise là unhandled rejection; Task bỏ mặc chỉ để lại log `Task exception was never retrieved`.",
       why: "Loop chỉ giữ **weak reference** tới Task, không lưu tham chiếu thì Task có thể biến mất (https://docs.python.org/3/library/asyncio-dev.html). An toàn nhất là `TaskGroup` hoặc `Promise.all`.",
     },
     {
@@ -49,7 +49,7 @@ BK.topic({
       why: "Lúc đó `p2` chưa có handler. `Promise.all` gắn handler cho mọi Promise ngay từ đầu.",
     },
     {
-      t: "**Một việc lỗi:** `Promise.all` và `gather` để việc khác **chạy tiếp**; `TaskGroup` (3.11+) **huỷ** chúng. Lấy đủ kết quả: `Promise.allSettled`, `return_exceptions=True`.",
+      t: "Một việc lỗi: `Promise.all` và `gather` để việc khác **chạy tiếp**; `TaskGroup` (3.11+) **huỷ** chúng. Lấy đủ kết quả: `Promise.allSettled`, `return_exceptions=True`.",
       why: "Việc chạy tiếp sau khi kết quả bị bỏ là tài nguyên phí và có thể sinh side effect (https://docs.python.org/3/library/asyncio-task.html). Chi tiết ở topic Future Combinators.",
     },
     "**Ngôn ngữ khác**: Java `CompletableFuture` là Promise, virtual thread thì viết blocking thường. Go không có `await`: goroutine + channel hoặc `errgroup`.",

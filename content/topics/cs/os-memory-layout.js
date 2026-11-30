@@ -10,7 +10,7 @@ BK.topic({
   },
   story: {
     problem: "Cây lệch sâu 100.000 tầng làm DFS đệ quy chết: `StackOverflowError`, `RecursionError` hay segfault.",
-    idea: "Stack cho dữ liệu sống trong một lời gọi, heap cho dữ liệu sống lâu; đệ quy sâu thì đổi sang stack tường minh.",
+    idea: "Stack cho dữ liệu trong một lời gọi, heap cho dữ liệu sống lâu; đệ quy sâu thì dùng stack tường minh.",
     tradeoff: "Heap chậm hơn, có thể phân mảnh và phải dọn: tự `free` dễ leak, GC thì có pause.",
   },
   diagrams: [
@@ -40,7 +40,7 @@ BK.topic({
         why: "Khối lớn lấy bằng `mmap` riêng để trả thẳng về OS khi giải phóng.",
       },
       {
-        cells: ["Stack", "Tham số, biến cục bộ, địa chỉ trả về", "Tới khi hàm trả về"],
+        cells: ["Stack", "Tham số, biến cục bộ, return address", "Tới khi hàm trả về"],
         why: "Đúng thứ tự LIFO nên chỉ cần một con trỏ. Mỗi thread có stack riêng.",
       },
     ],
@@ -59,7 +59,7 @@ BK.topic({
       why: "Stack tường minh nằm trên heap, giới hạn bởi RAM. Đặt recursion limit quá cao có thể làm Python crash (https://docs.python.org/3/library/sys.html#sys.setrecursionlimit).",
     },
     {
-      t: "**Stack thread phụ nhỏ**: pthread mặc định 2 MB trên đa số kiến trúc, JVM `-Xss` 1024 KB trên Linux/x64. Đệ quy chạy ở thread chính có thể tràn trong pool.",
+      t: "**Stack thread phụ nhỏ**: pthread 2 MB (đa số kiến trúc), JVM `-Xss` 1024 KB (Linux/x64). Đệ quy: main thread ổn, pool dễ tràn.",
       why: "Mỗi thread cần stack riêng nên không thể cấp lớn (https://man7.org/linux/man-pages/man3/pthread_create.3.html; https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html).",
     },
     {

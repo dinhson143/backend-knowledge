@@ -33,7 +33,7 @@ BK.topic({
         why: "Header dài lặp lại làm đầy congestion window ban đầu; nén giảm byte trong những RTT đầu (https://www.rfc-editor.org/rfc/rfc9113#section-1).",
       },
       {
-        cells: ["Nhiều request đồng thời", "Một request mỗi kết nối, mở nhiều kết nối", "Nhiều stream trên một kết nối", "Mỗi request một QUIC stream"],
+        cells: ["Nhiều request đồng thời", "Một request/kết nối, mở nhiều kết nối", "Nhiều stream trên một kết nối", "Mỗi request một QUIC stream"],
         why: "Pipelining buộc trả response đúng thứ tự, nên request chậm chặn mọi response sau (https://www.rfc-editor.org/rfc/rfc9112#section-9.3.2).",
       },
       {
@@ -52,7 +52,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**QUIC chạy trên UDP** để triển khai được trên OS và mạng hiện có (https://www.rfc-editor.org/rfc/rfc9000#section-1). Một giao thức tầng 4 mới khó đi qua thiết bị mạng.",
+      t: "**QUIC chạy trên UDP** để triển khai được trên OS và mạng hiện có (https://www.rfc-editor.org/rfc/rfc9000#section-1). Giao thức tầng 4 mới khó đi qua thiết bị mạng.",
       why: "UDP không có thứ tự, ACK, congestion control, nên QUIC tự làm (https://www.rfc-editor.org/rfc/rfc9002). Đổi lại QUIC khôi phục theo từng stream.",
     },
     {
@@ -81,7 +81,7 @@ BK.topic({
           t: "**Mỗi chặng chọn phiên bản riêng**: client tới CDN/LB có thể HTTP/3, LB tới app thường HTTP/1.1 hoặc HTTP/2.",
           why: "HTTP/3 lợi ở mạng xa, hay mất gói, hay đổi mạng. Trong datacenter HTTP/1.1 keep-alive hay HTTP/2 thường đủ.",
         },
-        "**Domain sharding và gộp file** là mẹo né giới hạn của HTTP/1.1. Với HTTP/2 chúng mất tác dụng, sharding còn hại vì tốn thêm DNS, handshake, slow start.",
+        "**Domain sharding và gộp file** là mẹo né giới hạn HTTP/1.1. Với HTTP/2 chúng vô dụng, sharding còn hại vì tốn DNS, handshake, slow start.",
       ],
     },
   ],

@@ -24,7 +24,7 @@ BK.topic({
     head: ["Lời gọi", "Làm gì", "Trả về"],
     rows: [
       {
-        cells: ["`fork()`", "Tạo con là bản sao của cha (copy-on-write)", "Cha nhận PID con, con nhận 0, lỗi -1"],
+        cells: ["`fork()`", "Tạo con là bản sao của cha (copy-on-write)", "Cha nhận PID con, con 0, lỗi -1"],
         why: "Giá trị trả về là cách duy nhất để mỗi bên biết mình là ai. Giá chính còn lại là chép page table (https://man7.org/linux/man-pages/man2/fork.2.html).",
       },
       {
@@ -81,7 +81,7 @@ BK.topic({
             why: "Từ glibc 2.3.3, wrapper `fork()` gọi `clone(2)` và chạy handler `pthread_atfork`.",
           },
           {
-            cells: ["Python `multiprocessing`", "`spawn`, `fork`, `forkserver`; Linux mặc định `forkserver` từ 3.14", "`os.fork()` nhiều thread cảnh báo từ 3.12"],
+            cells: ["Python `multiprocessing`", "`spawn`, `fork`, `forkserver` (Linux mặc định từ 3.14)", "`os.fork()` nhiều thread cảnh báo từ 3.12"],
             why: "Forkserver là process single-thread chuyên fork (https://docs.python.org/3/library/multiprocessing.html). Cần `if __name__ == \"__main__\":` và đối số pickle được.",
           },
           {
@@ -97,7 +97,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Gõ một lệnh thì kể 4 nhịp: shell parse, `fork`, con chỉnh fd rồi `exec`, cha `wait`. Kết bằng một câu về zombie.",
+    "Gõ một lệnh thì kể 4 nhịp: shell parse, `fork`, con chỉnh fd rồi `exec`, cha `wait`, rồi chốt bằng zombie.",
     "Zombie **gần như không tốn RAM** nhưng giữ PID; nguy hiểm khi tích luỹ.",
   ],
   related: ["fork-exec"],

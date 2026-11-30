@@ -6,7 +6,7 @@ BK.topic({
   goal: "Phân biệt 4 mô hình I/O và vì sao event loop cần multiplexing",
   needs: ["os-file-descriptors"],
   tldr: {
-    t: "Đọc socket có hai pha: **chờ dữ liệu** và **chép dữ liệu**. Blocking, non-blocking, multiplexing, async I/O khác nhau ở chỗ ai chờ pha nào. Event loop dùng **multiplexing**: một thread chờ hàng nghìn socket.",
+    t: "Đọc socket có hai pha: **chờ** và **chép** dữ liệu. Blocking, non-blocking, multiplexing, async I/O khác ở ai chờ pha nào. Event loop dùng multiplexing: một thread chờ nghìn socket.",
     why: "Blocking tốn một thread mỗi kết nối, non-blocking thuần đốt CPU hỏi lại. Multiplexing chỉ đánh thức thread khi có fd sẵn sàng (https://man7.org/linux/man-pages/man7/epoll.7.html).",
   },
   story: {

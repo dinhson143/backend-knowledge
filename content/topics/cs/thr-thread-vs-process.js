@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn thread hay process theo chi phí, bộ nhớ chung và cô lập lỗi",
   needs: ["os-process-lifecycle"],
   tldr: {
-    t: "Thread trong một process **dùng chung** heap, global, fd; chỉ riêng stack và thanh ghi. Thread rẻ nhưng một thread crash thì **cả process** chết. Cần cô lập thì chọn process.",
+    t: "Thread trong một process **dùng chung** heap, global, fd; chỉ riêng stack, thanh ghi. Thread rẻ, nhưng một thread crash thì **cả process** chết. Cần cô lập thì chọn process.",
     why: "Mọi khác biệt đến từ việc thread chung bảng trang (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf). Chung thì không copy, cũng không có ranh giới chặn con trỏ hỏng.",
   },
   story: {

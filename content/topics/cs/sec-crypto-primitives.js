@@ -40,7 +40,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Hash mật khẩu chậm, có salt**: Argon2id ≥ 19 MiB, 2 vòng, song song 1; scrypt N=2¹⁷, r=8, p=1; bcrypt work factor ≥ 10 (chỉ dùng 72 byte đầu của mật khẩu); PBKDF2-HMAC-SHA256 600 000 vòng (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
+      t: "**Mật khẩu: hash chậm, có salt**: Argon2id ≥ 19 MiB, t=2, p=1; scrypt N=2¹⁷, r=8, p=1; bcrypt cost ≥ 10 (chỉ 72 byte); PBKDF2-HMAC-SHA256 600 000 vòng (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
       why: "SHA-256 quá nhanh, kẻ có DB thử được rất nhiều lần. Tham số đổi theo thời gian, đọc lại cheat sheet khi chọn.",
     },
     {
@@ -56,7 +56,7 @@ BK.topic({
       why: "Nhiều service kiểm token thì dùng chữ ký, để một service bị chiếm không phát hành được token.",
     },
     {
-      t: "**Nonce AES-GCM không bao giờ lặp với cùng khoá**: lặp một lần là có thể bị giả mạo. IV 96 bit ngẫu nhiên thì một khoá tối đa 2³² lần mã hoá (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf).",
+      t: "**Một khoá AES-GCM không lặp nonce**: lặp một lần có thể bị giả mạo. IV 96 bit ngẫu nhiên: mỗi khoá ≤ 2³² lần mã hoá (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf).",
       why: "Nhiều instance tự đếm nonce có thể trùng. Envelope encryption: DEK mã hoá dữ liệu, KEK bọc DEK và lưu tách riêng.",
     },
     {
@@ -126,7 +126,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hash **một chiều, không khoá**; encryption có khoá và đảo ngược được. Mật khẩu cần hash chậm có salt, không mã hoá.",
+    "Mật khẩu cần hash chậm có salt, không mã hoá: hash **một chiều, không khoá**, encryption có khoá, đảo ngược được.",
     "Thiết kế thì nói rõ **khoá nằm đâu, ai giữ**: secret HMAC ở cả hai bên, private key chỉ ở người ký, khoá dữ liệu bọc bằng KMS.",
   ],
   cards: [

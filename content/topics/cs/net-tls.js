@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích TLS handshake, chuỗi chứng chỉ và khi nào cần mTLS",
   needs: ["net-tcp-deep"],
   tldr: {
-    t: "TLS cho kết nối **bí mật, toàn vẹn, xác thực**. TLS 1.3 xong trong **1 RTT**: Diffie-Hellman tạo khoá phiên, chứng chỉ chứng minh danh tính. **mTLS**: client cũng đưa chứng chỉ.",
+    t: "TLS cho kết nối **bí mật, toàn vẹn, xác thực**. TLS 1.3 mất **1 RTT**: Diffie-Hellman tạo khoá phiên, chứng chỉ chứng minh danh tính. mTLS: thêm chứng chỉ client.",
     why: "Khoá phiên từ Diffie-Hellman tạm thời nên lộ private key sau này không giải mã được phiên cũ (https://www.rfc-editor.org/rfc/rfc8446#section-1.2). Diffie-Hellman không biết bên kia là ai, nên cần chứng chỉ.",
   },
   story: {
@@ -22,7 +22,7 @@ BK.topic({
         why: "Gửi sẵn `key_share` nên TLS 1.3 cần 1 RTT, TLS 1.2 cần 2 (https://www.rfc-editor.org/rfc/rfc8446#section-2). SNI đi dạng rõ, người giữa thấy tên miền.",
       },
       {
-        cells: ["2. ServerHello", "Server: cipher đã chọn, `key_share`", "Hai bên có shared secret, từ đây mã hoá"],
+        cells: ["2. ServerHello", "Server: cipher đã chọn, `key_share`", "Có shared secret, từ đây mã hoá"],
         why: "Mọi tin handshake sau ServerHello đều được mã hoá, kể cả chứng chỉ.",
       },
       {
@@ -56,12 +56,12 @@ BK.topic({
       t: "**0-RTT có thể bị replay** giữa các kết nối (https://www.rfc-editor.org/rfc/rfc8446#section-8). Chỉ dùng cho request idempotent, không cho `POST /payments`.",
     },
     {
-      t: "**Khi nào cần mTLS**: service-to-service kiểu zero trust, API B2B, thiết bị IoT. Không hợp cho người dùng trình duyệt; ở đó dùng session hay OAuth.",
+      t: "**Khi nào cần mTLS**: service-to-service kiểu zero trust, API B2B, thiết bị IoT. Không hợp người dùng trình duyệt; ở đó dùng session hay OAuth.",
       why: "mTLS xác thực service, quyền chi tiết vẫn ở tầng ứng dụng. Istio cấp và xoay vòng chứng chỉ tự động, không sửa code (https://istio.io/latest/docs/concepts/security/).",
     },
     {
       t: "**TLS termination** thường ở LB hoặc CDN. Từ LB vào app: plaintext trong mạng riêng, re-encrypt, hoặc mTLS.",
-      why: "Kết thúc ở LB thì app không thấy chứng chỉ client. mTLS tới app cần LB pass-through L4 hoặc chuyển thông tin qua header tin được.",
+      why: "Kết thúc ở LB thì app không thấy chứng chỉ client. Muốn mTLS tới app thì LB pass-through L4, hoặc chuyển qua header tin được.",
     },
   ],
   sections: [

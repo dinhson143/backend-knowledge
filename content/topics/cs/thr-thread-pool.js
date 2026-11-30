@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn kích thước pool, queue và cách từ chối khi đầy",
   needs: ["thr-io-vs-cpu-bound"],
   tldr: {
-    t: "Pool gồm **worker**, **task queue** và **rejection policy**. Ba câu phải trả lời: bao nhiêu worker, queue dài bao nhiêu (phải có giới hạn), đầy thì làm gì.",
+    t: "Pool gồm worker, **task queue** và **rejection policy**. Ba câu phải trả lời: bao nhiêu worker, queue dài bao nhiêu (phải có giới hạn), đầy thì làm gì.",
     why: "Queue không đáy dồn tải vào RAM tới khi OOM, latency tăng theo độ dài queue. Queue có giới hạn tránh cạn tài nguyên (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html).",
   },
   story: {
@@ -33,7 +33,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Thứ tự của `ThreadPoolExecutor`**: dưới `corePoolSize` thì tạo thread; đủ core thì **vào queue**; queue đầy mới tạo thêm tới `maximumPoolSize`; vẫn đầy thì từ chối.",
+      t: "**Thứ tự `ThreadPoolExecutor`**: dưới `corePoolSize` thì tạo thread; đủ core thì **vào queue**; queue đầy mới tạo thêm tới `maximumPoolSize`; vẫn đầy thì từ chối.",
       why: "Pool không tăng lên max khi bận, chỉ khi **queue đầy**.",
     },
     {

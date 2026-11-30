@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn pipe, Unix socket hay shared memory cho hai process",
   needs: ["thr-thread-vs-process"],
   tldr: {
-    t: "**IPC** (giao tiếp giữa các process): process không chung bộ nhớ. **Pipe** cho luồng byte một chiều, **Unix socket** cho client-server cùng máy, **shared memory** nhanh nhất, tự đồng bộ.",
+    t: "**IPC** (giao tiếp giữa các process): process không chung bộ nhớ. Pipe cho luồng byte một chiều, Unix socket cho client-server cùng máy, **shared memory** nhanh nhất, tự đồng bộ.",
     why: "Pipe và socket chép dữ liệu qua kernel. Shared memory map cùng một vùng nhớ vào nhiều process, nên phải tự khoá, thường bằng semaphore (https://man7.org/linux/man-pages/man7/shm_overview.7.html).",
   },
   story: {

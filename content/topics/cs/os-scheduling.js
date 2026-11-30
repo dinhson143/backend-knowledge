@@ -6,7 +6,7 @@ BK.topic({
   goal: "So sánh preemptive và cooperative, nhận ra job bị đói CPU",
   needs: ["os-context-switch"],
   tldr: {
-    t: "**Scheduler** (bộ lập lịch) chọn task nào chạy trên core nào. Kernel Linux **preemptive**: giành CPU bất cứ lúc nào. Event loop và coroutine **cooperative**: task phải tự nhường.",
+    t: "Scheduler (bộ lập lịch) chọn task nào chạy trên core nào. Kernel Linux **preemptive**: giành CPU bất cứ lúc nào. Event loop và coroutine **cooperative**: task phải tự nhường.",
     why: "Preemptive không để một task chiếm CPU mãi. Cooperative rẻ hơn nhưng một vòng lặp nặng làm treo cả loop.",
   },
   story: {

@@ -6,11 +6,11 @@ BK.topic({
   goal: "Giải thích page fault, TLB, swap và tác động lên latency",
   needs: ["os-memory-layout"],
   tldr: {
-    t: "Mỗi process thấy không gian địa chỉ **ảo** riêng. Page table ánh xạ trang ảo sang khung vật lý, **TLB** cache bản dịch. Trang chưa có trong RAM gây **page fault**; major fault đọc đĩa thì rất đắt.",
+    t: "Mỗi process có vùng địa chỉ ảo riêng, dịch sang vật lý qua page table và **TLB**. Trang chưa ở RAM gây **page fault**; major fault đọc đĩa rất đắt.",
     why: "Virtual memory cho cô lập, không gian liên tục và chỉ tốn RAM cho trang thật sự chạm tới (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf). TLB làm bản dịch gần như miễn phí khi hit.",
   },
   story: {
-    problem: "Dùng thẳng địa chỉ vật lý thì con trỏ hỏng ghi đè được process khác, và không chạy được chương trình lớn hơn RAM.",
+    problem: "Dùng thẳng địa chỉ vật lý thì con trỏ hỏng ghi đè process khác, chương trình cũng không vượt được RAM.",
     idea: "Thêm tầng gián tiếp: kernel map trang tuỳ ý, chia sẻ trang, cấp lười, đẩy trang ít dùng ra đĩa.",
     tradeoff: "Mỗi truy cập phải dịch địa chỉ; thiếu RAM thì swap biến 100 ns thành mili giây và có thể thrash.",
   },
@@ -33,7 +33,7 @@ BK.topic({
         why: "Dirty báo trang phải ghi lại khi đẩy ra; accessed giúp chọn trang ít dùng (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf).",
       },
       {
-        cells: ["Page table nhiều cấp", "Linux tới 5 cấp: PGD, P4D, PUD, PMD, PTE", "Bảng phẳng 64-bit quá lớn"],
+        cells: ["Page table nhiều cấp", "Linux ≤ 5 cấp: PGD, P4D, PUD, PMD, PTE", "Bảng phẳng 64-bit quá lớn"],
         why: "Chỉ cấp nhánh có dùng. Đổi lại tra đầy đủ tốn một lần đọc bộ nhớ mỗi cấp.",
       },
       {
@@ -48,7 +48,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Page fault không phải lỗi**: kernel xử lý cấp trang lười, copy-on-write sau `fork`, hoặc nạp lại từ swap. Chỉ truy cập không hợp lệ mới thành `SIGSEGV`.",
+      t: "**Page fault không phải lỗi**: kernel cấp trang lười, copy-on-write sau `fork`, nạp lại từ swap. Chỉ truy cập sai mới thành `SIGSEGV`.",
       why: "`malloc(1 GB)` trả về ngay mà RSS chưa tăng; RAM chỉ cấp khi ghi lần đầu (https://docs.kernel.org/admin-guide/mm/concepts.html).",
     },
     {
@@ -56,7 +56,7 @@ BK.topic({
       why: "Major fault tăng đột biến là thiếu bộ nhớ, không phải CPU yếu (https://man7.org/linux/man-pages/man2/getrusage.2.html).",
     },
     {
-      t: "**Swap và latency**: RAM 100 ns, HDD 10 ms; chỉ 10% truy cập đi đĩa đã làm trung bình thành khoảng 1 ms, chậm gần 10.000 lần.",
+      t: "**Swap và latency**: RAM 100 ns, HDD 10 ms; 10% truy cập đi đĩa đẩy trung bình lên khoảng 1 ms, chậm gần 10.000 lần.",
       why: "Một tỉ lệ miss nhỏ đã chi phối (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf). Redis, database, Kafka thường tắt hoặc hạn chế swap.",
     },
     {
@@ -64,7 +64,7 @@ BK.topic({
       why: "Kubernetes kết thúc container vượt memory limit với `OOMKilled`, exit code 137 (https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/).",
     },
     {
-      t: "**VSZ và RSS**: VSZ là vùng ảo đã map, RSS là RAM thật. Java hay Go có VSZ hàng chục GB, RSS vài trăm MB là bình thường.",
+      t: "**VSZ và RSS**: VSZ là vùng ảo đã map, RSS là RAM thật. Java, Go thường có VSZ hàng chục GB, RSS vài trăm MB.",
       why: "Tìm leak và đặt limit thì theo dõi RSS và major fault (https://man7.org/linux/man-pages/man5/proc_pid_status.5.html).",
     },
     {

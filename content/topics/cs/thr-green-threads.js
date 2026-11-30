@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích M:N scheduling và vì sao goroutine rẻ hơn OS thread",
   needs: ["thr-thread-vs-process", "os-context-switch"],
   tldr: {
-    t: "**Green thread** do runtime lập lịch theo **M:N**: M việc trên N OS thread ≈ số core. Rẻ vì stack nhỏ co giãn và chuyển trong user space. Chúng không làm code nhanh hơn, chỉ cho chờ nhiều việc cùng lúc.",
+    t: "**Green thread**: runtime chạy M việc trên N OS thread ≈ số core (**M:N**). Stack nhỏ, chuyển trong user space nên rẻ. Không nhanh hơn, chỉ chờ được nhiều việc.",
     why: "Goroutine bắt đầu với stack vài KB, nên hàng trăm nghìn cái là thực tế (https://go.dev/doc/faq#goroutines). Virtual thread tăng throughput, không giảm latency (https://openjdk.org/jeps/444).",
   },
   story: {
@@ -33,7 +33,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Rẻ vì stack**: OS thread nhận stack cố định (thường 2 MB trên Linux), goroutine vài KB và co giãn. Virtual thread lưu stack chunk trong heap.",
+      t: "**Rẻ vì stack**: OS thread có stack cố định (Linux thường 2 MB), goroutine vài KB, co giãn. Virtual thread để stack chunk trong heap.",
       why: "Cỡ stack thread theo pthread_create(3) (https://man7.org/linux/man-pages/man3/pthread_create.3.html).",
     },
     {
@@ -45,7 +45,7 @@ BK.topic({
       why: "Một số thao tác filesystem không unmount được, JDK bù bằng cách tạm thêm platform thread.",
     },
     {
-      t: "**Pinning (Java)**: JDK 21 ghim trong `synchronized` hoặc native. **JDK 24 (JEP 491)** bỏ ghim do `synchronized`; vẫn ghim khi native gọi ngược Java rồi chặn, khi nạp class, trong class initializer.",
+      t: "**Pinning**: JDK 21 ghim `synchronized`, native. **JDK 24 (JEP 491)** gỡ ghim `synchronized`; vẫn ghim khi native callback Java rồi chặn, nạp class, class initializer.",
       why: "Lời khuyên thay `synchronized` bằng `ReentrantLock` chỉ còn đúng với JDK 21–23 (https://openjdk.org/jeps/444; https://openjdk.org/jeps/491).",
     },
     {

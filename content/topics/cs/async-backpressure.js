@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giới hạn số việc đồng thời và dùng queue có giới hạn",
   needs: ["async-event-loop"],
   tldr: {
-    t: "**Backpressure**: bên nhận báo bên gửi chậm lại. Async tạo việc gần như miễn phí, nên phải **giới hạn số việc đồng thời** và dùng **queue có giới hạn**.",
+    t: "Backpressure: bên nhận báo bên gửi chậm lại. Async tạo việc gần như miễn phí, nên phải **giới hạn số việc đồng thời** và dùng **queue có giới hạn**.",
     why: "Thiếu giới hạn thì phần dư dồn vào bộ nhớ. Ví dụ của Node.js: bỏ qua backpressure làm bộ nhớ tối đa tăng hơn một bậc độ lớn (https://nodejs.org/en/learn/modules/backpressuring-in-streams).",
   },
   story: {
@@ -37,10 +37,10 @@ BK.topic({
       why: "Event loop chạy mọi Task được tạo, không tự giới hạn. Giới hạn phải nằm trong code, theo năng lực khâu chậm nhất.",
     },
     {
-      t: "**Queue đầy: chọn một trong bốn.** Chặn bên gửi (pipeline nội bộ), từ chối 429/503 (client ngoài), bỏ phần tử (metric, GPS), tràn ra đĩa/broker (không được mất).",
+      t: "**Queue đầy có bốn cách.** Chặn bên gửi (pipeline nội bộ), từ chối 429/503 (client ngoài), bỏ bớt (metric, GPS), tràn ra đĩa/broker (cấm mất).",
       why: "Chặn HTTP request chỉ dời việc xếp hàng vào socket backlog rồi client timeout. Không chọn gì là queue vô hạn, tức chết vì hết bộ nhớ.",
     },
-    "**Đặt giới hạn ở tài nguyên khan hiếm**: kết nối DB bằng cỡ pool, API ngoài theo rate limit, job CPU bằng số core. Mỗi tài nguyên một semaphore.",
+    "**Giới hạn tài nguyên khan hiếm**: DB theo cỡ pool, API ngoài theo rate limit, CPU theo số core. Mỗi tài nguyên một semaphore.",
     {
       t: "**Mẫu chuẩn: bounded queue + N worker.** Worker `get()`, xử lý, `task_done()`; producer xong thì `await queue.join()`.",
       why: "Giới hạn cả số việc đang chạy (N) lẫn số việc đang chờ (maxsize). Mỗi `get()` cần đúng một `task_done()` (https://docs.python.org/3/library/asyncio-queue.html).",
@@ -56,7 +56,7 @@ BK.topic({
       table: {
         head: ["Triệu chứng", "Nguyên nhân thường gặp", "Sửa"],
         rows: [
-          ["Bộ nhớ tăng dần rồi OOM", "Queue không giới hạn, Task tạo nhanh hơn xử lý", "Queue có `maxsize`, semaphore quanh lời gọi chậm"],
+          ["Bộ nhớ tăng dần rồi OOM", "Queue vô hạn, tạo Task vượt xử lý", "Queue có `maxsize`, semaphore quanh lời gọi chậm"],
           ["Batch làm phía sau trả 429/503", "Fan-out cả danh sách", "Semaphore theo rate limit, xử lý theo lô"],
           ["p99 tăng vọt dù CPU thấp", "Hàng đợi ẩn (pool, backlog)", "Đo độ dài hàng đợi, từ chối sớm"],
           ["`Too many open files`", "Mỗi việc một socket, không giới hạn", "Giới hạn đồng thời, dùng chung pool"],

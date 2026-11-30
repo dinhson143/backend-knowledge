@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn số connection tới DB và nhận ra connection leak",
   needs: ["thr-thread-pool"],
   tldr: {
-    t: "**Connection pool** (nhóm kết nối mở sẵn): request mượn kết nối rồi trả. Pool **nhỏ** thường nhanh hơn pool lớn. Pool cạn trong khi DB rảnh là dấu hiệu **leak**.",
+    t: "**Connection pool** (nhóm kết nối mở sẵn): request mượn kết nối rồi trả. Pool nhỏ thường nhanh hơn pool lớn. Pool cạn trong khi DB rảnh là dấu hiệu **leak**.",
     why: "Mỗi kết nối PostgreSQL là một backend process riêng (https://www.postgresql.org/docs/current/connect-estab.html). Kết nối vượt xa số core chỉ giành CPU của nhau (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).",
   },
   story: {

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Kể đủ các bước từ DNS tới render và bước nào tốn thời gian",
   needs: ["networking"],
   tldr: {
-    t: "DNS ra IP, mở TCP, bắt tay TLS, gửi GET, server trả HTML, trình duyệt parse và render. Trước byte đầu, thời gian nằm ở **số vòng mạng**; sau đó là CSS và JS chặn render.",
+    t: "DNS ra IP, mở TCP, bắt tay TLS, gửi GET, nhận HTML, parse và render. Trước byte đầu, chậm do **số vòng mạng**; sau đó do CSS, JS chặn render.",
     why: "Mỗi bước chờ bước trước, nên độ trễ cộng theo RTT chứ không theo băng thông. Tối ưu nhắm vào bớt vòng hoặc bớt thứ chặn render.",
   },
   story: {
@@ -29,7 +29,7 @@ BK.topic({
         why: "HSTS cho trình duyệt tự đổi sang `https`, bỏ một vòng redirect `301` (https://www.rfc-editor.org/rfc/rfc6797#section-8.3).",
       },
       {
-        cells: ["2. DNS", "Cache trình duyệt, OS, resolver; resolver đi theo referral", "0 RTT nếu cache, nhiều RTT nếu không", "TTL, cache ở mọi tầng"],
+        cells: ["2. DNS", "Cache trình duyệt, OS, resolver; resolver theo referral", "0 RTT nếu cache, nhiều RTT nếu không", "TTL, cache ở mọi tầng"],
         why: "TTL dài thì nhanh nhưng đổi IP chậm có hiệu lực. Resolver nhận referral từ root xuống, mỗi bước một vòng mạng (https://www.rfc-editor.org/rfc/rfc1034).",
       },
       {
@@ -37,7 +37,7 @@ BK.topic({
         why: "Hai bên thống nhất số thứ tự trước khi gửi dữ liệu. Tái dùng kết nối bỏ hẳn chi phí này.",
       },
       {
-        cells: ["4. TLS", "Chọn thuật toán, xác thực chứng chỉ, tạo khoá", "TLS 1.3: 1 RTT; TLS 1.2: 2 RTT", "TLS 1.3, resumption, HTTP/3"],
+        cells: ["4. TLS", "Chọn thuật toán, kiểm chứng chỉ, tạo khoá", "TLS 1.3: 1 RTT; TLS 1.2: 2 RTT", "TLS 1.3, resumption, HTTP/3"],
         why: "QUIC gộp handshake transport với TLS 1.3, có 0-RTT khi quen (https://www.rfc-editor.org/rfc/rfc9000). 0-RTT có thể bị replay.",
       },
       {
@@ -64,7 +64,7 @@ BK.topic({
       why: "Băng thông không rút ngắn vòng. Hai tối ưu chính: **bớt vòng** (tái dùng kết nối, TLS 1.3, QUIC) và rút ngắn vòng (CDN gần user).",
     },
     {
-      t: "**Cache ở mọi tầng cắt bước**: DNS cache bỏ bước 2, kết nối còn mở bỏ bước 3–4, `Cache-Control`/`ETag` bỏ cả request, CDN không tới origin.",
+      t: "**Cache mọi tầng cắt bước**: DNS cache bỏ bước 2, kết nối còn mở bỏ bước 3–4, `Cache-Control`/`ETag` bỏ cả request, CDN khỏi tới origin.",
       why: "Phân biệt lần đầu với lần sau cho thấy bạn biết cache nào bỏ bước nào.",
     },
     {
@@ -72,7 +72,7 @@ BK.topic({
       why: "Interviewer hay hỏi tiếp \"tới server rồi sao\" để chuyển sang System Design.",
     },
     {
-      t: "**Phiên bản HTTP** ảnh hưởng bước 3–7: HTTP/2 ghép request trên một kết nối nhưng **không** gỡ HOL của TCP (https://www.rfc-editor.org/rfc/rfc9113); HTTP/3 trên QUIC tin cậy theo stream (https://www.rfc-editor.org/rfc/rfc9114).",
+      t: "**Phiên bản HTTP** đổi bước 3–7: HTTP/2 ghép request trên một kết nối, **không** gỡ HOL của TCP (https://www.rfc-editor.org/rfc/rfc9113); HTTP/3 trên QUIC tin cậy theo stream (https://www.rfc-editor.org/rfc/rfc9114).",
       why: "Trên TCP, một gói mất làm mọi request trên kết nối phải chờ.",
     },
   ],

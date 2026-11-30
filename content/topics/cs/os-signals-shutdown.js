@@ -53,7 +53,7 @@ BK.topic({
       why: "Cho `preStop` ngủ vài giây, hoặc phục vụ thêm vài giây rồi mới đóng listener.",
     },
     {
-      t: "**Drain trong app**: báo không sẵn sàng, phục vụ thêm vài giây, ngừng nhận việc, chờ việc dở với **deadline** < grace, đóng tài nguyên, thoát mã 0.",
+      t: "**Drain trong app**: báo chưa sẵn sàng, phục vụ thêm vài giây, ngừng nhận việc, chờ việc dở, **deadline** < grace, đóng tài nguyên, exit 0.",
       why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent.",
     },
     {
@@ -69,7 +69,7 @@ BK.topic({
       why: "Handler có thể ngắt giữa `malloc` rồi gọi `malloc` lần nữa, hỏng heap (https://man7.org/linux/man-pages/man7/signal-safety.7.html).",
     },
     {
-      t: "**Python chạy handler muộn, chỉ ở main thread**: ở lệnh bytecode tiếp theo; lời gọi C dài hoãn handler. Từ 3.5 syscall bị `EINTR` tự gọi lại (https://peps.python.org/pep-0475/).",
+      t: "**Python chạy handler muộn, chỉ main thread**: ở lệnh bytecode kế; lời gọi C dài hoãn handler. Từ 3.5 syscall bị `EINTR` tự gọi lại (https://peps.python.org/pep-0475/).",
     },
   ],
   sections: [

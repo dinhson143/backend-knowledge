@@ -6,11 +6,11 @@ BK.topic({
   goal: "Huỷ việc con khi client bỏ đi và truyền deadline qua các lời gọi",
   needs: ["async-callback-promise-await"],
   tldr: {
-    t: "**Timeout** là khoảng thời gian, **deadline** là mốc thời gian, **cancellation** là tín hiệu dừng. Truyền deadline xuống mọi lời gọi con; client bỏ đi thì **huỷ cả cây việc con**.",
+    t: "**Timeout** là khoảng thời gian, **deadline** là mốc thời gian, cancellation là tín hiệu dừng. Truyền deadline xuống mọi lời gọi con; client bỏ đi thì huỷ cả cây việc.",
     why: "gRPC mặc định **không đặt deadline**, nên client có thể chờ mãi (https://grpc.io/docs/guides/deadlines/). Chỉ đặt timeout từng lớp thì lớp trong vẫn chạy sau khi lớp ngoài đã trả lỗi.",
   },
   story: {
-    problem: "Gateway trả 504 sau 2 giây, nhưng query DB vẫn chạy đủ 5 giây, mỗi lần thử lại thêm một cây việc \"ma\".",
+    problem: "Gateway trả 504 sau 2 giây, query DB vẫn chạy đủ 5 giây, mỗi lần thử lại thêm một cây việc \"ma\".",
     idea: "Request có deadline, mọi lời gọi con nhận cùng deadline; hết hạn hay client ngắt thì huỷ cả cây.",
     tradeoff: "Huỷ là **cooperative**, chỉ dừng ở chỗ kiểm tra tín hiệu, và không hoàn tác việc đã ghi.",
   },
@@ -30,14 +30,14 @@ BK.topic({
         why: "Huỷ cha là huỷ mọi context con; deadline của con không muộn hơn của cha (https://pkg.go.dev/context). `ctx` là tham số đầu của mọi hàm làm I/O.",
       },
       {
-        cells: ["gRPC (mọi ngôn ngữ)", "Client huỷ call", "Deadline trên mỗi call", "Server thấy call bị huỷ, việc dài tự kiểm tra"],
+        cells: ["gRPC (mọi ngôn ngữ)", "Client huỷ call", "Deadline trên mỗi call", "Server thấy huỷ, việc dài tự kiểm tra"],
         why: "Hết deadline: server nhận `CANCELLED`, client nhận `DEADLINE_EXCEEDED`. gRPC gửi thời gian **còn lại** để tránh lệch đồng hồ (https://grpc.io/docs/guides/deadlines/).",
       },
     ],
   },
   points: [
     {
-      t: "**Truyền deadline, đừng cộng dồn timeout.** Gateway cho 2 giây, A dùng 300 ms thì lời gọi xuống B còn 1,7 giây. Mỗi lớp lấy `min(còn lại, timeout riêng)`.",
+      t: "**Truyền deadline, đừng cộng dồn timeout.** Gateway cho 2 giây, A tốn 300 ms, B còn 1,7 giây. Mỗi lớp lấy `min(còn lại, timeout riêng)`.",
       why: "Go `WithDeadline` tự lấy deadline sớm hơn của cha (https://pkg.go.dev/context). Không truyền thì lớp trong giữ kết nối cho kết quả không ai nhận.",
     },
     {

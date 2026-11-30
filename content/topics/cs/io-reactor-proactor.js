@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận ra mô hình I/O của Nginx, Netty, libuv",
   needs: ["io-epoll-kqueue"],
   tldr: {
-    t: "**Reactor**: kernel báo \"socket đọc được rồi\", handler tự `read()`. **Proactor**: app nhờ đọc, kernel đọc xong rồi báo **kết quả**. Reactor đi với epoll/kqueue, Proactor đi với IOCP, io_uring.",
+    t: "**Reactor**: kernel báo \"socket đọc được rồi\", handler tự `read()`. **Proactor**: app nhờ đọc, kernel đọc xong rồi báo kết quả. Reactor đi với epoll/kqueue, Proactor đi với IOCP, io_uring.",
     why: "Hai mẫu khớp với hai kiểu thông báo readiness và completion ở `io-blocking-models`. Thư viện đa nền tảng thường giả lập Proactor trên Reactor (https://www.boost.org/doc/libs/1_86_0/doc/html/boost_asio/overview/core/async.html).",
   },
   story: {
