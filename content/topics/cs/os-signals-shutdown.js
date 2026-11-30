@@ -57,7 +57,7 @@ BK.topic({
       why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent.",
     },
     {
-      t: "**PID 1 bỏ qua SIGTERM mặc định**: kernel chỉ giao cho init những signal **đã cài handler**.",
+      t: "**PID 1 bỏ qua SIGTERM**: kernel chỉ giao cho init những signal **đã cài handler**.",
       why: "`SIGKILL` và `SIGSTOP` luôn được giao (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). Ctrl+C chạy được ngoài container không có nghĩa trong container dừng gọn.",
     },
     {
