@@ -247,6 +247,3 @@ Quyết định sau ghi đè quyết định trước. Khi code hoặc nội dun
 | D595 | Bảng nội dung có `class="tbl"`: cột đầu là nhãn đậm gọn (~19%), ô 16px tự xuống dòng, tiêu đề cột xuống dòng được, hàng "Vì sao" liền hàng nó giải thích (hàng trên không viền dưới, ngăn cách chỉ ở cuối cặp). | Hàng "Vì sao" chen giữa như một panel riêng, đọc như hàng khác của bảng. | 2026-11-30 |
 | D596 | Dưới 640px bảng nội dung thành thẻ: mỗi hàng một thẻ, ô đầu là tiêu đề, các ô còn lại có nhãn cột (`data-label`), "Vì sao" ở cuối thẻ; không cuộn ngang. Bổ sung D284 (ma trận sim tự vẽ không đổi). | Bảng nhiều chữ ở 390px phải cuộn ngang hoặc bóp thành một từ một dòng. | 2026-11-30 |
 | D597 | Token chữ phụ `--text-2` (sáng `#4a4944`, tối `#c9c8c3`) cho "Vì sao" và nhãn thẻ; dòng "Vì sao" tối đa 68–72ch. Đo: sáng 9.0:1 (trên trắng), 7.8:1 (trên `--surface-2`); tối 10.2:1, 9.0:1 (`--muted` cũ 5.4 và 6.0). Chữ chính 15.7 và 14.4. | Yêu cầu AA cho chữ phụ nhưng vẫn rõ hơn `--muted`; chữ phụ không còn dùng `--muted`. | 2026-11-30 |
-<<<<<<< HEAD
-=======
->>>>>>> ux/core3
