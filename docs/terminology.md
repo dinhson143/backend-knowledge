@@ -97,7 +97,13 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Contention | contention | nhiều bên cùng tranh một tài nguyên | "Tranh chấp tài nguyên", "Tranh chấp" | `dist-lock` |
 | Distributed Lock | distributed lock; TTL, lease, fencing token, Redlock | khoá tài nguyên xuyên nhiều máy | "Khoá phân tán", "Khóa phân tán" | `dist-lock` |
 | Consensus / Leader Election | consensus, leader election; Raft, quorum | các node thống nhất một giá trị hoặc một leader | "Đồng thuận", "Bầu leader", "Bầu chọn leader" | `consensus` |
-| Multi-step Processes | workflow; saga, orchestration, choreography, compensation | quy trình nhiều bước qua nhiều service | "Quy trình nhiều bước", "Điều phối dịch vụ" | `durable-execution` |
+| Multi-step Processes | workflow; saga, orchestration, choreography, compensation | quy trình nhiều bước qua nhiều service | "Quy trình nhiều bước", "Điều phối dịch vụ" | `pattern-multi-step`, `durable-execution` |
+| Saga | saga; compensating transaction, pivot transaction, semantic lock | chuỗi transaction cục bộ, lỗi thì chạy bước bù | "Giao dịch bù", "Giao dịch dài" | `pattern-multi-step` |
+| Chain / Pipeline | chain, pipeline; pipes and filters | các bước nối tiếp, output bước trước là input bước sau | "Đường ống", "Chuỗi tác vụ" | `wf-chain` |
+| Fan-in / Scatter-Gather | fan-in, scatter-gather; join, barrier, aggregator; chord (Celery) | gom kết quả của nhiều nhánh song song về một chỗ | "Gom kết quả", "Phân tán - thu thập" | `wf-fan-out-fan-in` |
+| Map / Batch | map, batch, chunk; splitter, aggregator | chạy cùng các bước cho từng phần tử của một danh sách | "Xử lý theo lô", "Ánh xạ" | `wf-map-batch` |
+| Choice / Wait / Callback | choice, wait, callback; task token, human-in-the-loop | rẽ nhánh theo dữ liệu, chờ thời gian hoặc chờ tín hiệu từ ngoài | "Rẽ nhánh", "Gọi lại" | `wf-branch-wait` |
+| DAG | DAG; task dependency, scheduler, backfill | quy trình là đồ thị phụ thuộc không có vòng | "Đồ thị có hướng không chu trình" | `wf-dag` |
 | Transactional Outbox / CDC | outbox, CDC (glossary); dual write | ghi DB và phát event trong cùng một transaction | "Hộp thư đi" | `outbox-cdc` |
 | Durable Execution | Durable Execution; event history, replay | quy trình nhiều bước sống qua crash nhờ ghi lại lịch sử | "Thực thi bền" | `durable-execution` |
 | **Lưu trữ chuyên dụng** | | | | |
