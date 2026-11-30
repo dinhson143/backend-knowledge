@@ -7,7 +7,7 @@ BK.topic({
   needs: ["pl-compile-vs-interpret", "os-process-lifecycle"],
   tldr: {
     t: "Compiler tạo object file; **linker** nối chúng và gán địa chỉ; **loader** nạp file chạy vào bộ nhớ. Thư viện static nằm trong file chạy, dynamic (shared) nạp lúc chạy.",
-    why: "Linker làm hai việc: symbol resolution và relocation (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+    why: "Linker làm hai việc: symbol resolution, tức khớp mỗi tham chiếu symbol với một định nghĩa, và relocation, tức gán địa chỉ cuối rồi sửa mọi chỗ dùng. Static nhúng mã vào file chạy nên file lớn hơn nhưng không phụ thuộc máy; dynamic dùng chung một bản trên đĩa và RAM nhưng thiếu hoặc lệch phiên bản lúc chạy là lỗi (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
   },
   story: {
     problem: "Package Python có C extension cài được trên máy này nhưng báo lỗi không nạp được thư viện trên máy khác.",
@@ -76,7 +76,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Khi nghe lỗi không nạp được thư viện, hỏi ba điều: thư viện có trên máy không, đúng phiên bản không, linker tìm ở đâu.",
+    {
+      t: "Lỗi không nạp được thư viện: hỏi thư viện có trên máy không, đúng phiên bản không.",
+      why: "Hỏi thêm điều thứ ba: linker tìm thư viện ở đâu (đường dẫn tìm kiếm).",
+    },
     "Nhắc pip chọn wheel theo tag; không có wheel khớp thì phải build từ source và cần compiler.",
   ],
   cards: [
