@@ -52,28 +52,28 @@ BK.topic({
   },
   points: [
     {
-      t: "**Retry storm tăng lũy thừa.** 5 tầng × 3 lần: DB gấp 3⁵ = 243 lần (Google SRE: 3 tầng × 4 lần = 64). Chỉ retry **một** tầng.",
-      why: "Mỗi tầng không biết tầng trên cũng retry, nên số lần nhân chứ không cộng.",
+      t: "**Retry storm tăng lũy thừa** — chỉ retry ở một tầng, vì số lần thử nhân qua các tầng.",
+      why: "5 tầng × 3 lần thì DB nhận gấp 3⁵ = 243 lần (Google SRE: 3 tầng × 4 lần = 64). Mỗi tầng không biết tầng trên cũng retry, nên số lần nhân chứ không cộng.",
     },
     {
-      t: "**Retry budget** giới hạn tỉ lệ retry cả process. AWS SDK dùng token bucket từ 2016; Google SRE ví dụ 60 retry mỗi phút.",
-      why: "3 lần mỗi request vẫn gấp 3 tải khi mọi request cùng lỗi. Budget cho retry tự tắt khi lỗi lan rộng.",
+      t: "**Retry budget** — giới hạn tỉ lệ retry của cả process, không chỉ từng request.",
+      why: "AWS SDK dùng token bucket từ 2016; Google SRE ví dụ 60 retry mỗi phút. 3 lần mỗi request vẫn gấp 3 tải khi mọi request cùng lỗi. Budget cho retry tự tắt khi lỗi lan rộng.",
     },
     {
-      t: "**Exponential backoff + jitter**: chờ `base × 2^n` có trần, thêm phần ngẫu nhiên. Google SRE: \"Always use randomized exponential backoff\".",
-      why: "Không jitter thì mọi client retry cùng nhịp, tạo đợt sóng. Chạm trần thì lại cùng nhịp, nên giới hạn số lần thử quan trọng hơn.",
+      t: "**Exponential backoff + jitter** — chờ `base × 2^n` có trần, cộng phần ngẫu nhiên.",
+      why: "Google SRE: \"Always use randomized exponential backoff\". Không jitter thì mọi client retry cùng nhịp, tạo đợt sóng. Chạm trần thì lại cùng nhịp, nên giới hạn số lần thử quan trọng hơn.",
     },
     {
-      t: "**Chỉ retry khi an toàn**: lỗi tạm thời (5xx, timeout, `429`/`503` kèm `Retry-After`) và thao tác idempotent hoặc có idempotency key.",
-      why: "Timeout không cho biết lần đầu đã chạy chưa, nên retry `POST` không key có thể chạy hai lần.",
+      t: "**Chỉ retry khi an toàn** — lỗi tạm thời và thao tác idempotent hoặc có idempotency key.",
+      why: "Lỗi tạm thời gồm 5xx, timeout, `429`/`503` kèm `Retry-After`. Timeout không cho biết lần đầu đã chạy chưa, nên retry `POST` không key có thể chạy hai lần.",
     },
     {
-      t: "**Circuit breaker**: Closed đếm lỗi, quá ngưỡng sang Open (lỗi ngay). Hết giờ, Half-open thử vài request: đủ thành công về Closed, lỗi về Open.",
-      why: "Phụ thuộc vừa hồi phục chỉ chịu được ít tải; mở toang ngay thì nó sập lần nữa.",
+      t: "**Circuit breaker** — Closed đếm lỗi; quá ngưỡng thì Open và trả lỗi ngay.",
+      why: "Hết giờ thì Half-open thử vài request: đủ thành công về Closed, còn lỗi thì về Open. Phụ thuộc vừa hồi phục chỉ chịu được ít tải; mở toang ngay thì nó sập lần nữa.",
     },
     {
-      t: "**Load shedding**: chặn queue dài và request quá tuổi, ưu tiên health check. Hết deadline hoặc client đã bỏ thì dừng, huỷ lời gọi con.",
-      why: "Request chờ 10 giây thường đã bị bấm lại. Bỏ health check thì LB rút instance ra và dồn tải sang chỗ khác.",
+      t: "**Load shedding** — từ chối queue dài và request quá tuổi, vẫn ưu tiên health check.",
+      why: "Hết deadline hoặc client đã bỏ thì dừng và huỷ lời gọi con. Request chờ 10 giây thường đã bị bấm lại. Bỏ health check thì LB rút instance ra và dồn tải sang chỗ khác.",
     },
     "Rate limiter khác resilience: rate limiter bảo vệ khỏi **client**; timeout, retry budget, breaker, bulkhead bảo vệ khỏi chính **phụ thuộc**.",
   ],

@@ -40,32 +40,32 @@ BK.topic({
   },
   points: [
     {
-      t: "**OpenTelemetry** chuẩn hoá traces, metrics, logs và baggage; profiles còn đang phát triển (https://opentelemetry.io/docs/concepts/signals/).",
-      why: "Instrument một lần, đổi backend không sửa code. Ba tín hiệu chung trace id nên nhảy từ metric sang trace và log được.",
+      t: "**OpenTelemetry** — chuẩn chung cho traces, metrics, logs và baggage.",
+      why: "Profiles còn đang phát triển (https://opentelemetry.io/docs/concepts/signals/). Instrument một lần, đổi backend không sửa code. Ba tín hiệu chung trace id nên nhảy từ metric sang trace và log được.",
     },
     {
-      t: "**Percentile, không phải trung bình.** Request điển hình ~50ms nhưng 5% chậm gấp ~20 lần (https://sre.google/sre-book/service-level-objectives/). Gộp nhiều máy bằng **histogram**, không trung bình p99.",
-      why: "Percentile không cộng được; cộng bucket mọi instance rồi mới `histogram_quantile` (https://prometheus.io/docs/practices/histograms/).",
+      t: "**Percentile, không phải trung bình** — gộp nhiều máy bằng **histogram**, không trung bình p99.",
+      why: "Trung bình che đuôi chậm: request điển hình ~50ms nhưng 5% chậm gấp ~20 lần (https://sre.google/sre-book/service-level-objectives/). Percentile không cộng được; cộng bucket mọi instance rồi mới `histogram_quantile` (https://prometheus.io/docs/practices/histograms/).",
     },
     {
-      t: "**SLI, SLO, SLA.** SLI: tỉ lệ request `2xx` trong 300ms. SLO: 99.9% trong 30 ngày. SLA: SLO kèm hậu quả như hoàn tiền.",
-      why: "SLO nội bộ đặt chặt hơn SLA để còn biên trước khi vi phạm hợp đồng.",
+      t: "**SLI, SLO, SLA** — SLI là số đo, SLO là mục tiêu, SLA là SLO kèm hậu quả như hoàn tiền.",
+      why: "Ví dụ SLI: tỉ lệ request `2xx` trong 300ms; SLO: 99.9% trong 30 ngày. SLO nội bộ đặt chặt hơn SLA để còn biên trước khi vi phạm hợp đồng.",
     },
     {
-      t: "**Error budget** = 1 − SLO: 99.9% trong 30 ngày cho ≈ **43 phút** lỗi. Còn budget thì ra tính năng; hết thì dừng thay đổi rủi ro.",
-      why: "Biến tranh luận \"nhanh hay ổn định\" thành một con số chung. Mỗi số 9 thêm tốn tăng vọt mà user không thấy khác.",
+      t: "**Error budget** = 1 − SLO; còn budget thì ra tính năng, hết thì dừng thay đổi rủi ro.",
+      why: "SLO 99.9% trong 30 ngày cho ≈ **43 phút** lỗi. Biến tranh luận \"nhanh hay ổn định\" thành một con số chung. Mỗi số 9 thêm tốn tăng vọt mà user không thấy khác.",
     },
     {
-      t: "**Burn rate**, SLO 99.9%: page khi tiêu **2% budget trong 1 giờ** (14.4) hoặc 5% trong 6 giờ (6); ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/).",
-      why: "0.02 × 720 giờ = 14.4, giữ tốc độ đó thì hết budget trong ~2 ngày. CPU 80% chỉ là nguyên nhân có thể, không chắc user bị ảnh hưởng.",
+      t: "**Burn rate** — cảnh báo theo tốc độ tiêu budget: page khi tiêu **2% trong 1 giờ**, SLO 99.9%.",
+      why: "Còn page khi 5% trong 6 giờ (burn rate 6) và ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/). 0.02 × 720 giờ = 14.4, giữ tốc độ đó thì hết budget trong ~2 ngày. CPU 80% chỉ là nguyên nhân có thể, không chắc user bị ảnh hưởng.",
     },
     {
-      t: "**RED cho service, USE cho tài nguyên.** RED: Rate, Errors, Duration (https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/). USE: Utilization, Saturation, Errors (https://www.brendangregg.com/usemethod.html).",
-      why: "RED cho biết **có** vấn đề, USE tìm **tài nguyên** gây ra. Dùng 70% vẫn có thể có queue dài.",
+      t: "**RED và USE** — RED đo service (Rate, Errors, Duration); USE đo tài nguyên (Utilization, Saturation, Errors).",
+      why: "RED (https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) và USE (https://www.brendangregg.com/usemethod.html). RED cho biết **có** vấn đề, USE tìm **tài nguyên** gây ra. Dùng 70% vẫn có thể có queue dài.",
     },
     {
-      t: "Tracing: W3C `traceparent` = `version-traceid-parentid-flags`, trace id 16 byte, parent id 8 byte. **Head sampling** rẻ nhưng sót trace lỗi; **tail sampling** giữ được, tốn RAM.",
-      why: "Một service quên truyền header là trace đứt tại đó. Lúc bắt đầu chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi (https://opentelemetry.io/docs/concepts/sampling/).",
+      t: "**Tracing** — `traceparent` mang trace id qua service; **tail sampling** giữ được trace lỗi, head sampling rẻ nhưng sót.",
+      why: "W3C `traceparent` = `version-traceid-parentid-flags`, trace id 16 byte, parent id 8 byte. Tail sampling tốn RAM. Một service quên truyền header là trace đứt tại đó. Lúc bắt đầu chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi (https://opentelemetry.io/docs/concepts/sampling/).",
     },
   ],
   sections: [

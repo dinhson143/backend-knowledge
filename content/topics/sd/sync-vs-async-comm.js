@@ -56,20 +56,20 @@ BK.topic({
       why: "Azure: \"HTTP is a synchronous protocol, even though an HTTP client might use asynchronous I/O\". Nhầm thì tưởng đã tách phụ thuộc mà availability vẫn nhân dồn.",
     },
     {
-      t: "**Availability chuỗi sync là tích từng service**: n service mỗi cái a thì còn ~aⁿ, 0.999⁵ ≈ 0.995. Fan-out cần đủ kết quả cũng vậy.",
-      why: "Giả sử lỗi độc lập. Async đưa service ra khỏi đường đi của request nên chúng ra khỏi tích.",
+      t: "**Availability chuỗi sync nhân dồn** — n service mỗi cái a thì cả chuỗi còn ~aⁿ (0.999⁵ ≈ 0.995).",
+      why: "Fan-out cần đủ kết quả cũng nhân dồn như vậy. Công thức giả sử lỗi độc lập. Async đưa service ra khỏi đường đi của request nên chúng ra khỏi tích.",
     },
     {
       t: "**Sync** khi user hay bước sau cần kết quả ngay. **Async** khi được trễ, nhiều bên nhận, cần load leveling, hoặc việc lâu hơn timeout.",
       why: "Drone Delivery của Azure gọi REST vì Scheduler cần response của từng service. Đẩy những việc đó qua queue thì user vẫn phải chờ.",
     },
     {
-      t: "**Command khác event.** Command \"hãy làm việc này\" gửi tới đúng một bên. Event \"việc này đã xảy ra\" (`OrderPlaced`) phát cho ai quan tâm.",
-      why: "Đặt tên event kiểu `SendEmail` làm producer ngầm phụ thuộc việc của consumer.",
+      t: "**Command khác event** — command (\"hãy làm việc này\") gửi đúng một bên; event (\"việc đã xảy ra\") phát cho ai quan tâm.",
+      why: "Ví dụ event: `OrderPlaced`. Đặt tên event kiểu `SendEmail` làm producer ngầm phụ thuộc việc của consumer.",
     },
     {
-      t: "**Hai kiểu lai.** (1) API trả `202 Accepted`, worker xử lý sau (xem Long-Running Tasks). (2) Request/reply qua messaging: **correlation ID** và reply queue.",
-      why: "RFC 9110 §15.3.3: đã nhận nhưng chưa xử lý xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). Mỗi reply mang Correlation Identifier (https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).",
+      t: "**Hai kiểu lai** — API trả `202 Accepted` cho worker xử lý sau, hoặc request/reply qua messaging.",
+      why: "Kiểu 202: xem Long-Running Tasks. Kiểu request/reply dùng **correlation ID** và reply queue. RFC 9110 §15.3.3: đã nhận nhưng chưa xử lý xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). Mỗi reply mang Correlation Identifier (https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).",
     },
     {
       t: "**Gọi sync thì luôn đặt deadline** và truyền phần còn lại xuống lời gọi con. gRPC mặc định **không** có deadline.",

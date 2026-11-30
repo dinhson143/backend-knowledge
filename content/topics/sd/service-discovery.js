@@ -42,32 +42,32 @@ BK.topic({
   },
   points: [
     {
-      t: "**Self-registration hay third-party.** Self: instance tự đăng ký, gia hạn định kỳ, tự huỷ khi tắt. Third-party: registrar đăng ký hộ theo health check (Kubernetes).",
-      why: "Instance treo thường không tự huỷ đăng ký được (https://microservices.io/patterns/self-registration.html). Third-party giữ code service sạch (https://microservices.io/patterns/3rd-party-registration.html).",
+      t: "**Self-registration hay third-party** — instance tự đăng ký, hoặc registrar đăng ký hộ theo health check.",
+      why: "Self-registration: instance gia hạn định kỳ và tự huỷ khi tắt; Kubernetes theo kiểu third-party. Instance treo thường không tự huỷ đăng ký được (https://microservices.io/patterns/self-registration.html). Third-party giữ code service sạch (https://microservices.io/patterns/3rd-party-registration.html).",
     },
     {
-      t: "**Registry phải HA, client nên cache kết quả tra.** Ví dụ: Consul, Eureka, etcd, ZooKeeper; Kubernetes, AWS ELB có registry ngầm.",
-      why: "Registry chết là cả hệ không tìm được nhau. Cache chỉ là lớp đệm vì dữ liệu cũ dần.",
+      t: "**Registry phải HA** — client nên cache kết quả tra để chịu được lúc registry lỗi.",
+      why: "Ví dụ Consul, Eureka, etcd, ZooKeeper; Kubernetes và AWS ELB có registry ngầm. Registry chết là cả hệ không tìm được nhau. Cache chỉ là lớp đệm vì dữ liệu cũ dần.",
     },
     {
-      t: "**DNS round-robin chưa đủ**: DNS hay bị cache quá TTL, có app tra một lần rồi giữ mãi, TTL thấp thì tải DNS lớn.",
-      why: "Kubernetes nêu ba lý do này và chọn virtual IP + proxy (https://kubernetes.io/docs/reference/networking/virtual-ips/).",
+      t: "**DNS round-robin chưa đủ** — bản ghi bị cache lâu, nên danh sách instance cũ vẫn được dùng.",
+      why: "Ba lý do: DNS hay bị cache quá TTL, có app tra một lần rồi giữ mãi, TTL thấp thì tải DNS lớn. Kubernetes nêu ba lý do này và chọn virtual IP + proxy (https://kubernetes.io/docs/reference/networking/virtual-ips/).",
     },
     {
-      t: "**Kubernetes có sẵn discovery.** EndpointSlice là registry; Service có **ClusterIP** và DNS `my-svc.my-namespace.svc.cluster.local`; kube-proxy chuyển gói tới một pod.",
-      why: "Mode `iptables` (mặc định Linux ở 1.37, bản sau đổi sang `nftables`) chọn backend ngẫu nhiên khi kết nối. Pod chưa ready bị rút khỏi EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/).",
+      t: "**Kubernetes có sẵn discovery** — EndpointSlice là registry, Service có **ClusterIP** và tên DNS, kube-proxy chuyển gói tới pod.",
+      why: "Tên DNS dạng `my-svc.my-namespace.svc.cluster.local`. Mode `iptables` (mặc định Linux ở 1.37, bản sau đổi sang `nftables`) chọn backend ngẫu nhiên khi kết nối. Pod chưa ready bị rút khỏi EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/).",
     },
     {
-      t: "**Tên DNS ngắn chỉ tìm trong namespace của pod gọi.** Từ `test` gọi Service `data` ở `prod` thì phải dùng `data.prod` hoặc `data.prod.svc.cluster.local`.",
-      why: "`/etc/resolv.conf` có `search` bắt đầu bằng `<namespace>.svc.cluster.local` (https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/).",
+      t: "**Tên DNS ngắn** — chỉ tìm trong namespace của pod gọi; khác namespace thì phải thêm tên namespace.",
+      why: "`/etc/resolv.conf` của pod có `search` bắt đầu bằng `<namespace>.svc.cluster.local`, nên tên ngắn chỉ được thử trong namespace đó. Từ `test` gọi Service `data` ở `prod` thì dùng `data.prod` hoặc `data.prod.svc.cluster.local` (https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/).",
     },
     {
-      t: "**Headless Service** (`clusterIP: None`) trả thẳng IP từng pod qua DNS, không virtual IP. Dùng cho client-side LB hoặc gọi đúng một pod StatefulSet.",
-      why: "Client tự dùng cả tập IP hoặc round-robin trong đó (https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/).",
+      t: "**Headless Service** (`clusterIP: None`) — DNS trả thẳng IP từng pod, không có virtual IP.",
+      why: "Dùng cho client-side LB hoặc gọi đúng một pod StatefulSet. Client tự dùng cả tập IP hoặc round-robin trong đó (https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/).",
     },
     {
-      t: "**gRPC dồn vào một pod.** ClusterIP chọn pod **lúc kết nối**, gRPC giữ một kết nối HTTP/2 dài. Sửa: headless + client-side LB, hoặc proxy L7.",
-      why: "kube-proxy không nhìn từng stream HTTP/2 (https://grpc.io/blog/grpc-load-balancing/). Dấu hiệu: scale 3 lên 10 pod mà chỉ 3 pod bận CPU.",
+      t: "**gRPC dồn vào một pod** — ClusterIP chọn pod lúc kết nối, mà gRPC giữ một kết nối HTTP/2 dài.",
+      why: "Sửa bằng headless + client-side LB, hoặc proxy L7. kube-proxy không nhìn từng stream HTTP/2 (https://grpc.io/blog/grpc-load-balancing/). Dấu hiệu: scale 3 lên 10 pod mà chỉ 3 pod bận CPU.",
     },
   ],
   sections: [

@@ -51,25 +51,39 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "**Optimistic locking** — ghi kèm kiểm tra version, sai thì làm lại. Hợp khi xung đột ít.",
-      why: "`UPDATE ... SET version = v+1 WHERE version = v` chỉ thành công cho người ghi đầu. Xung đột dày thì retry liên tục.",
+      title: "Kỹ thuật hay gặp",
+      table: {
+        head: ["Kỹ thuật", "Làm gì"],
+        rows: [
+          {
+            cells: ["Optimistic locking", "Ghi kèm kiểm tra version, sai thì làm lại; hợp khi xung đột ít."],
+            why: "`UPDATE ... SET version = v+1 WHERE version = v` chỉ thành công cho người ghi đầu. Xung đột dày thì retry liên tục.",
+          },
+          {
+            cells: ["Pessimistic locking", "Khoá dòng, người sau xếp hàng; đúng nhưng dễ nghẽn khi xung đột nhiều."],
+            why: "`SELECT ... FOR UPDATE` giữ lock tới hết transaction. Mỗi người chờ giữ một kết nối, dễ cạn pool hoặc deadlock.",
+          },
+          {
+            cells: ["Read replicas", "Ghi vào primary, đọc từ replica."],
+            why: "Replica trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy bản cũ.",
+          },
+          {
+            cells: ["Geohash", "Đổi (lat, long) thành chuỗi; chung prefix thì gần nhau, index bằng B-Tree thường."],
+            why: "Mỗi ký tự thêm thu nhỏ ô chứa điểm, nên tìm gần thành query prefix (`LIKE 'w3gv%'`). Điểm sát biên có prefix khác, nên tra thêm 8 ô kề.",
+          },
+          {
+            cells: ["Quadtree", "Chia bản đồ thành ô nhiều cấp, ô dày đặc chia nhỏ hơn."],
+            why: "Chỉ chia khi vượt ngưỡng điểm, nên mỗi lá chứa số điểm tương đương dù thành phố dày, nông thôn thưa.",
+          },
+          {
+            cells: ["+ Saga", "Chuỗi giao dịch cục bộ kèm bước bù, theo choreography hoặc orchestration."],
+            why: "Xem Bản đồ Multi-step Processes.",
+          },
+        ],
+      },
     },
-    {
-      t: "**Pessimistic locking** — khoá dòng, người sau xếp hàng. Đúng nhưng dễ nghẽn khi xung đột nhiều.",
-      why: "`SELECT ... FOR UPDATE` giữ lock tới hết transaction. Mỗi người chờ giữ một kết nối, dễ cạn pool hoặc deadlock.",
-    },
-    "**Read replicas** — ghi vào primary, đọc từ replica. Replica trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy bản cũ.",
-    {
-      t: "**Geohash** — (lat, long) thành chuỗi; chung prefix là gần nhau, index B-Tree thường. Điểm sát biên có prefix khác, nên tra thêm 8 ô kề.",
-      why: "Mỗi ký tự thêm thu nhỏ ô chứa điểm, nên tìm gần thành query prefix (`LIKE 'w3gv%'`).",
-    },
-    {
-      t: "**Quadtree** — chia bản đồ thành ô nhiều cấp, ô dày đặc chia nhỏ hơn.",
-      why: "Chỉ chia khi vượt ngưỡng điểm, nên mỗi lá chứa số điểm tương đương dù thành phố dày, nông thôn thưa.",
-    },
-    "+ **Saga** (choreography hay orchestration): xem Bản đồ Multi-step Processes.",
   ],
   cards: [
     [

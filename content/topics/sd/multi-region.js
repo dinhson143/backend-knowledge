@@ -44,32 +44,32 @@ BK.topic({
   },
   points: [
     {
-      t: "**RTO** (AWS): tối đa bao lâu từ gián đoạn tới phục hồi. **RPO**: tối đa bao lâu kể từ điểm khôi phục gần nhất (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html).",
-      why: "Nghiệp vụ quyết định hai con số: thanh toán cần RPO gần 0, thống kê nội bộ chịu mất một ngày. Đừng chọn DR đắt hơn thiệt hại nó phòng.",
+      t: "**RTO và RPO** — RTO là thời gian tối đa từ gián đoạn tới phục hồi; RPO là khoảng dữ liệu tối đa chấp nhận mất.",
+      why: "RPO tính từ điểm khôi phục gần nhất (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html). Nghiệp vụ quyết định hai con số: thanh toán cần RPO gần 0, thống kê nội bộ chịu mất một ngày. Đừng chọn DR đắt hơn thiệt hại nó phòng.",
     },
     {
-      t: "**Ghi active/active**: write global (mọi ghi về một region), write local (ghi gần, giải xung đột), write partitioned (bản ghi có region \"nhà\" theo `user_id`).",
-      why: "Global nhất quán nhưng user xa ghi chậm. Local nhanh nhưng cần last-writer-wins; partitioned tránh xung đột vì mỗi bản ghi chỉ một nơi ghi.",
+      t: "**Ghi active/active** — chọn write global, write local hoặc write partitioned.",
+      why: "Global: mọi ghi về một region, nhất quán nhưng user xa ghi chậm. Local: ghi gần, nhanh nhưng cần giải xung đột như last-writer-wins. Partitioned: mỗi bản ghi có region \"nhà\" theo `user_id`, nên chỉ một nơi ghi và tránh xung đột.",
     },
     {
-      t: "**Async quyết định RPO.** Aurora Global Database: ghi một region, tối đa 10 region phụ, trễ thường < 1 giây. DynamoDB MREC ghi mọi region, LWW.",
-      why: "Region chết trước khi kịp gửi thì mất phần đó: RPO bằng replication lag, MREC thường vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
+      t: "**Async quyết định RPO** — RPO bằng độ trễ replication của bản sao bất đồng bộ.",
+      why: "Region chết trước khi kịp gửi thì mất phần đó. Aurora Global Database ghi một region, tối đa 10 region phụ, trễ thường < 1 giây; DynamoDB MREC ghi mọi region theo LWW, thường trễ vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
     },
     {
-      t: "**RPO bằng 0 có giá**: DynamoDB MRSC ghi đồng bộ sang ít nhất một region, cần đúng 3 region (hoặc 2 + witness), không có transaction.",
-      why: "Mỗi lần ghi chịu ít nhất một round-trip chéo region. Hai nơi thì không phân biệt được \"bên kia chết\" với \"mạng đứt\".",
+      t: "**RPO bằng 0 có giá** — phải ghi đồng bộ sang ít nhất một region khác.",
+      why: "DynamoDB MRSC ghi đồng bộ, cần đúng 3 region (hoặc 2 + witness), không có transaction. Mỗi lần ghi chịu ít nhất một round-trip chéo region; hai nơi thì không phân biệt được \"bên kia chết\" với \"mạng đứt\".",
     },
     {
-      t: "**Transaction không qua region nguyên khối**: với MREC, `TransactWriteItems` chỉ atomic trong region gọi; region khác có thể thấy một phần.",
-      why: "Replication gửi theo từng item, không theo transaction.",
+      t: "**Transaction không qua region nguyên khối** — với MREC, `TransactWriteItems` chỉ atomic trong region gọi.",
+      why: "Replication gửi theo từng item chứ không theo transaction, nên region khác có thể thấy một phần transaction.",
     },
     {
-      t: "**Chuyển traffic**: DNS failover (Route 53), anycast (Global Accelerator), origin failover ở CDN. Chỉ dùng data plane, **bấm tay** rồi các bước tự chạy.",
-      why: "Control plane có thể hỏng cùng region. Failover nhầm vì báo động giả cũng làm mất dữ liệu chưa kịp sang.",
+      t: "**Chuyển traffic** — DNS failover, anycast hoặc origin failover ở CDN; bấm tay rồi các bước tự chạy.",
+      why: "Ví dụ Route 53, Global Accelerator. Chỉ dựa vào data plane vì control plane có thể hỏng cùng region. Failover nhầm vì báo động giả cũng làm mất dữ liệu chưa kịp sang.",
     },
     {
-      t: "**Replication không thay backup; DR chưa test là chưa có**: vẫn cần backup point-in-time ở account khác, và chạy game day định kỳ.",
-      why: "Replication chép cả lệnh xoá nhầm trong vài giây. Lỗi hay gặp: thiếu quota, secret chưa có ở region DR, DNS TTL dài.",
+      t: "**Replication không thay backup** — vẫn cần backup point-in-time ở account khác.",
+      why: "Replication chép cả lệnh xoá nhầm trong vài giây. DR chưa test là chưa có: chạy game day định kỳ; lỗi hay gặp là thiếu quota, secret chưa có ở region DR, DNS TTL dài.",
     },
   ],
   tips: [
