@@ -25,8 +25,8 @@ BK.topic({
     },
     "**Eviction** — LRU bỏ key lâu chưa dùng, LFU bỏ key ít dùng (chống scan lớn đẩy bay key hot), FIFO đơn giản nhưng có thể bỏ key hot.",
     {
-      t: "+ Redis mặc định `maxmemory-policy noeviction`: đầy bộ nhớ thì lệnh ghi báo lỗi, không tự xoá key. Làm cache thì đặt `allkeys-lru` hoặc `allkeys-lfu`.",
-      why: "LRU, LFU của Redis là xấp xỉ: lấy mẫu vài key ngẫu nhiên rồi bỏ key tệ nhất trong mẫu, nhờ vậy tốn ít bộ nhớ (https://redis.io/docs/latest/develop/reference/eviction/, https://github.com/redis/redis/blob/unstable/redis.conf).",
+      t: "+ Redis mặc định `noeviction`: chạm `maxmemory` thì lệnh ghi báo lỗi, không xoá key (64-bit mặc định không đặt trần). Làm cache thì chọn `allkeys-lru`.",
+      why: "LRU, LFU của Redis là xấp xỉ: lấy mẫu vài key ngẫu nhiên rồi bỏ key tệ nhất trong mẫu (https://redis.io/docs/latest/develop/reference/eviction/, https://github.com/redis/redis/blob/unstable/redis.conf).",
     },
     {
       t: "+ Redis còn làm: rate limiter (counter + TTL), leaderboard (sorted set), distributed lock, geo index (`GEOSEARCH`), pub/sub.",
