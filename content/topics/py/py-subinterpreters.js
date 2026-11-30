@@ -28,7 +28,7 @@ BK.topic({
   points: [
     {
       t: "**Mới dùng được từ Python 3.14** — CPython chạy nhiều interpreter trong một process hơn 20 năm, nhưng trước đó chỉ qua C-API.",
-      why: "PEP 734 (https://peps.python.org/pep-0734/) mở nó cho code Python. PEP 684 (3.12) cho mỗi interpreter GIL riêng, nên hai interpreter chạy song song trên hai core. ",
+      why: "PEP 734 (https://peps.python.org/pep-0734/) mở nó cho code Python. PEP 684 (3.12) cho mỗi interpreter GIL riêng, nên hai interpreter chạy song song trên hai core.",
     },
     {
       t: "**Cô lập**: mỗi interpreter có module, class và biến riêng; ngay cả class định nghĩa giống nhau cũng thành bản riêng (https://peps.python.org/pep-0734/).",
