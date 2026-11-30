@@ -39,7 +39,7 @@ BK.topic({
     },
     {
       t: "**`nlargest(k, xs)` hợp khi k nhỏ** — k gần n thì `sorted()` nhanh hơn; k = 1 dùng `max()`.",
-      why: "Docs `heapq` nói rõ hai trường hợp này (https://docs.python.org/3/library/heapq.html).",
+      why: "`nlargest` duy trì heap kích thước k nên rẻ khi k nhỏ; k gần n thì chi phí heap vượt chi phí sort toàn bộ, còn k = 1 thì `max()` quét một lượt là đủ. Docs `heapq` nêu cả hai trường hợp (https://docs.python.org/3/library/heapq.html).",
     },
     "**Sort nhiều key** — `sorted(ps, key=lambda p: (-p.score, p.name))`: điểm giảm dần, tên tăng dần. Sort của Python **stable** nên sort hai lượt cũng được (https://docs.python.org/3/howto/sorting.html).",
     {
