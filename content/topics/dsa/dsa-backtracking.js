@@ -126,6 +126,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-backtracking-subsets-pruned.svg",
+      caption: "Subsets II trên 1, 2, 2 cắt hai nhánh chọn lại số trùng cùng tầng nên chỉ ghi 6 tập con không lặp.",
+    },
+  ],
   tips: [
     "Vẽ ba tầng đầu của cây lựa chọn lên bảng trước khi code; interviewer thấy ngay bạn chọn gì ở mỗi tầng.",
     "Nói độ phức tạp bằng số lá: 2ⁿ cho tập con, n! cho hoán vị, rồi nói cắt nhánh giúp gì.",

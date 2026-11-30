@@ -124,6 +124,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-linked-list-reverse-steps.svg",
+      caption: "Mỗi vòng của reverse lưu nxt, đảo đúng một mũi tên rồi dời prev và cur, nên cuối cùng prev là head mới 3 → 2 → 1.",
+    },
+  ],
   tips: [
     "Nói \"tôi dùng dummy node để head không phải ca riêng\" trước khi code, interviewer sẽ thấy bạn nghĩ tới ca biên.",
     "Chạy tay trên list 0, 1 và 2 node trước khi báo xong.",

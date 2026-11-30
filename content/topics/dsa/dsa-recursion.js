@@ -101,6 +101,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-recursion-fib-call-tree.svg",
+      caption: "Trên fib(5), cây gọi không memo có 15 lời gọi trong đó 9 lời tính lại bài con cũ, còn @cache chỉ còn 9 lời gọi vì 3 lời chỉ tra dict.",
+    },
+  ],
   tips: [
     "Nói độ phức tạp đệ quy bằng hai số: số node trong cây gọi và độ sâu cây gọi.",
     "Interviewer hỏi \"input rất sâu thì sao?\" là đang chờ bạn nói tới stack tự quản.",

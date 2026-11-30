@@ -105,6 +105,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-intervals-sweep-line-rooms.svg",
+      caption: "Các sự kiện +1 và −1 xếp theo thời gian cho cur đạt đỉnh 2 trên [0,30], [5,10], [15,20], nên cần 2 phòng họp.",
+    },
+  ],
   tips: [
     "Câu đầu tiên với bài khoảng: \"sort theo đầu hay theo cuối, và khoảng đóng hay nửa mở?\".",
     "Bài số phòng: nêu cả sweep line và min-heap, rồi chọn một.",

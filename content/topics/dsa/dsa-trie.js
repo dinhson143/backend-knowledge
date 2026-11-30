@@ -105,6 +105,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-trie-mouse-mousepad-mobile.svg",
+      caption: "Ba từ mouse, mousepad, mobile dùng chung node m, o, và cờ end phân biệt mouse là một từ còn mous chỉ là tiền tố.",
+    },
+  ],
   tips: [
     "Nghe \"tiền tố\", \"autocomplete\", \"nhiều từ cùng lúc\" thì nghĩ tới trie trước hash set.",
     "Nêu trade-off bộ nhớ và phương án thay thế: list đã sắp cộng `bisect` cho tiền tố, O(log n) mỗi lần tra.",

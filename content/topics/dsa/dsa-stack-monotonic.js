@@ -118,6 +118,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-stack-monotonic-temperatures.svg",
+      caption: "Trên 73, 74, 75, 71, 69, 72, 76, 73, mỗi ngày nóng hơn pop các ngày lạnh hơn ở đỉnh stack và ghi ans, nên mỗi chỉ số vào và ra stack tối đa một lần.",
+    },
+  ],
   tips: [
     "Nghe \"next greater\", \"next smaller\", \"bao nhiêu ngày tới khi\" thì nói ngay \"monotonic stack, O(n)\".",
     "Giải thích O(n) bằng câu: mỗi chỉ số vào stack một lần và ra tối đa một lần.",

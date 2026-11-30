@@ -140,6 +140,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-heap-topk-two-heaps-median.svg",
+      caption: "Mỗi số mới đi qua hi sang lo rồi cân lại, nên hai đỉnh luôn là hai số giữa và median đọc được trong O(1).",
+    },
+  ],
   tips: [
     "Nói \"heap cỡ k, O(n log k)\" rồi so với sort O(n log n) và quickselect O(n) trung bình.",
     "Với luồng số không biết trước độ dài, nhấn mạnh heap chỉ giữ k phần tử nên chạy được trên dữ liệu không vừa RAM.",
