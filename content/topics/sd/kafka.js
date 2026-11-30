@@ -18,7 +18,6 @@ BK.topic({
     {
       title: "Mô hình tư duy",
       intro: "Tám khái niệm dưới đây là bộ từ vựng của mọi câu trả lời về Kafka. Đọc từ vật lý (broker) tới logic (topic, partition), rồi tới cách đọc và cách giữ bền dữ liệu.",
-      as: "flow",
       table: {
         head: ["Khái niệm", "Là gì", "Cần nhớ"],
         rows: [

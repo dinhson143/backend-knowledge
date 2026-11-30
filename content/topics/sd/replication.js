@@ -25,7 +25,6 @@ BK.topic({
     {
       title: "Ba mô hình replication",
       intro: "Ba mô hình khác nhau ở một điểm: ai được nhận ghi. Điều đó quyết định bạn có xung đột hay không, và failover khó hay dễ.",
-      as: "flow",
       table: {
         head: ["Mô hình", "Ai nhận ghi", "Hợp khi", "Cái giá"],
         rows: [

@@ -62,7 +62,6 @@ BK.topic({
     {
       title: "Các mức consistency",
       intro: "Giữa hai cực strong và eventual còn các mức trung gian. Mỗi mức hứa một điều khác nhau cho người đọc, và rẻ hơn strong ở mức độ khác nhau.",
-      as: "flow",
       table: {
         head: ["Consistency model", "Đảm bảo", "Ví dụ dùng"],
         rows: [
