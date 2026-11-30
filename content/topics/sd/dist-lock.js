@@ -37,7 +37,7 @@ BK.topic({
     },
     {
       t: "+ **Gia hạn lease** — TTL ngắn, việc dài thì gia hạn giữa chừng bằng script chỉ kéo TTL khi value còn là của mình.",
-      why: "Gia hạn không chứng minh lock còn đó khi process pause, nên vẫn cần fencing token. Giới hạn số lần gia hạn để lock không bị giữ mãi.",
+      why: "Gia hạn không chứng minh lock còn đó khi process pause, nên vẫn cần fencing token. Giới hạn số lần gia hạn để lock không bị giữ mãi (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/).",
     },
     "+ Dùng cho: giữ ghế 10 phút khi checkout (Ticketmaster), tránh 2 worker xử lý cùng job (lock theo `job_id`).",
   ],
