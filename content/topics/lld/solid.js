@@ -20,7 +20,7 @@ BK.topic({
       {
         cells: [
           "SRP: Single Responsibility",
-          "Một class, một lý do (một nhóm người) để đổi",
+          "Một class, một nhóm người yêu cầu đổi",
           "Vừa tính tiền, gửi email, ghi DB",
         ],
         why: "Lý do đổi là con người: kế toán đổi cách tính tiền, vận hành đổi SMTP sang SES (https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html). Tách `InvoiceCalculator`, `EmailSender`, `InvoiceRepository` thì mỗi thay đổi chạm một class.",
