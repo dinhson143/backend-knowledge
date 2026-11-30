@@ -31,6 +31,7 @@
   --surface-2: #f0efeb;
   --text: #24231f;
   --muted: #6b6a66;
+  --text-2: #4a4944; /* chữ phụ (Vì sao): ≥7:1 trên nền sáng */
   --border: #e3e1db;
   --border-strong: #8d8b85; /* viền ô nhập, chấm tiến độ: ≥3:1 (WCAG 1.4.11) */
   --on-accent: #fff;        /* chữ trên nền accent/done/err/fix */
@@ -48,13 +49,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141414; --surface: #1c1c1c; --surface-2: #262626; --text: #ececea; --muted: #9b9a95;
+    --bg: #141414; --surface: #1c1c1c; --surface-2: #262626; --text: #ececea; --muted: #9b9a95; --text-2: #c9c8c3;
     --border: #2f2f2d; --accent: #7aa2ff; --accent-soft: #1e2a45; --added: #5fd3a3; --added-soft: #15322a;
     --fix: #f2b25c; --fix-soft: #3a2a14; --done: #5fd3a3; --shadow: none; color-scheme: dark; --border-strong: #6e6d68; --on-accent: #111;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141414; --surface: #1c1c1c; --surface-2: #262626; --text: #ececea; --muted: #9b9a95;
+  --bg: #141414; --surface: #1c1c1c; --surface-2: #262626; --text: #ececea; --muted: #9b9a95; --text-2: #c9c8c3;
   --border: #2f2f2d; --accent: #7aa2ff; --accent-soft: #1e2a45; --added: #5fd3a3; --added-soft: #15322a;
   --fix: #f2b25c; --fix-soft: #3a2a14; --done: #5fd3a3; --shadow: none; color-scheme: dark; --border-strong: #6e6d68; --on-accent: #111;
 }

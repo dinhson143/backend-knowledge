@@ -177,8 +177,8 @@
   const txt = (p) => (typeof p === "string" ? p : p.t);
   const cellsOf = (r) => (Array.isArray(r) ? r : r.cells);
   const whyLine = (w) => (w ? `<div class="why"><b>Vì sao</b>${inline(w)}</div>` : "");
-  const table = (t) => !t ? "" : `<div class="table-wrap"><table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-    <tbody>${t.rows.map((r) => `<tr class="${r.why ? "has-why" : ""}">${cellsOf(r).map((c) => `<td>${tagged(c)}</td>`).join("")}</tr>` +
+  const table = (t) => !t ? "" : `<div class="table-wrap"><table class="tbl"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${t.rows.map((r) => `<tr class="${r.why ? "has-why" : ""}">${cellsOf(r).map((c, i) => `<td data-label="${esc(t.head[i] || "")}">${tagged(c)}</td>`).join("")}</tr>` +
       (r.why ? `<tr class="why-row"><td colspan="${cellsOf(r).length}">${whyLine(r.why)}</td></tr>` : "")).join("")}</tbody></table></div>`;
   // Khối code nhiều dòng (D13): lines = chuỗi, hoặc [dòng code, chú thích]. Số chú thích vẽ bằng ::after (data-n)
   // nên bôi đen hay nút Copy đều chỉ lấy code; chú thích hiện thành danh sách đánh số bên dưới
@@ -431,8 +431,8 @@
   }
 
   // ── Trang chủ đề: khung cố định ──
-  // Nút ẩn/hiện các dòng "Vì sao" trong bảng và danh sách (D572). Mặc định ẩn; nhớ lựa chọn trong ip.why
-  const whyOn = () => store.get("ip.why", false) === true;
+  // Nút ẩn/hiện các dòng "Vì sao" trong bảng và danh sách (D572). Mặc định hiện (D593); nhớ lựa chọn trong ip.why
+  const whyOn = () => store.get("ip.why", true) !== false;
   const whyBar = () => `<p class="why-bar"><button type="button" class="btn" id="whyBtn" aria-pressed="${whyOn()}">Hiện giải thích “Vì sao”</button></p>`;
   const mountWhyBar = () => {
     document.body.classList.toggle("hide-why", !whyOn());
