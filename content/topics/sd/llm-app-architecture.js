@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tìm đoạn tài liệu liên quan, ghép vào prompt, stream từng token về trình duyệt qua SSE.",
     tradeoff: "Thêm pipeline dữ liệu, vector index, và chất lượng phụ thuộc retrieval mà phải đo liên tục.",
   },
+  diagrams: [
+    {
+      src: "content/svg/llm-app-architecture-rag.svg",
+      caption: "Pipeline nạp chạy nền chunk, enrich, embed rồi lưu index; đường hỏi mỗi request retrieve từ index, ghép prompt, gọi model và stream từng token về client.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+    },
+  ],
   table: {
     head: ["Bước", "Làm gì", "Quyết định chính"],
     rows: [
