@@ -57,11 +57,11 @@ BK.topic({
     },
     {
       t: "**Đổi code và history dài** — Worker Versioning (khuyên dùng) hoặc patching; history dài thì **Continue-As-New**: cùng Workflow Id, history mới (https://docs.temporal.io/workflow-execution/continue-as-new).",
-      why: "Thêm một activity vào giữa làm workflow cũ replay lệch history. History có giới hạn và replay chậm dần theo độ dài.",
+      why: "Thêm một activity vào giữa làm workflow cũ replay lệch history. Event History có giới hạn, và history dài hoặc lớn làm workflow chậm đi (https://docs.temporal.io/workflow-execution/continue-as-new).",
     },
     {
       t: "**Saga trên workflow** — compensation là `try/catch`: giữ hàng lỗi thì gọi activity hoàn tiền.",
-      why: "Thứ tự bù hiện rõ trong code, và engine bảo đảm nhánh bù chạy xong dù worker chết giữa chừng.",
+      why: "Thứ tự bù hiện rõ trong code. Nhánh bù cũng được ghi vào history nên worker chết giữa chừng thì replay rồi chạy tiếp (https://docs.temporal.io/encyclopedia/event-history).",
     },
     "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện throughput cao mỗi cái một bước (dùng stream processing).",
   ],
@@ -71,7 +71,7 @@ BK.topic({
     rows: [
       {
         cells: ["Temporal", "Workflow-as-code, tự host hoặc cloud", "Replay theo history; activity at-least-once"],
-        why: "Viết bằng Go, Java, TypeScript, Python nên nhánh và `try/catch` tự nhiên. Determinism nằm trong tay lập trình viên.",
+        why: "Viết bằng ngôn ngữ có SDK như Go, Java, TypeScript, Python nên nhánh và `try/catch` tự nhiên (https://docs.temporal.io/workflow-definition). Determinism nằm trong tay lập trình viên.",
       },
       {
         cells: ["AWS Step Functions Standard", "State machine bằng Amazon States Language", "Tối đa 1 năm, exactly-once, history 90 ngày"],
@@ -79,7 +79,7 @@ BK.topic({
       },
       {
         cells: ["AWS Step Functions Express", "Như trên, cho tải lớn", "Tối đa 5 phút; async at-least-once; sync at-most-once"],
-        why: "Không lưu history (dùng CloudWatch Logs) nên rẻ và nhanh. Hợp với thao tác idempotent như `PUT` vào DynamoDB.",
+        why: "Express không lưu trạng thái giữa các bước và không ghi history, phải bật CloudWatch Logs để xem. Hợp với thao tác idempotent như `PUT` vào DynamoDB (https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html).",
       },
       {
         cells: ["Lambda durable functions", "Checkpoint/replay trong Lambda bằng SDK", "Tối đa 1 năm; step có retry"],
