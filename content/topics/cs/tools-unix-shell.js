@@ -6,7 +6,7 @@ BK.topic({
   goal: "Xử lý log trên server bằng pipe, grep, sed, awk, xargs và ssh",
   needs: ["os-process-lifecycle"],
   tldr: {
-    t: "Shell nối các tool nhỏ bằng **pipe** (`|`): stdout của lệnh này thành stdin của lệnh kia. **Redirect** (`>`, `<`) đổi nơi đọc ghi. `grep`, `sed`, `awk`, `sort`, `uniq` đủ để đếm và lọc log.",
+    t: "Shell nối tool nhỏ bằng **pipe** (`|`): stdout lệnh này thành stdin lệnh kia. **Redirect** (`>`, `<`) đổi nơi đọc ghi. `grep`, `sed`, `awk`, `sort`, `uniq` đủ đếm, lọc log.",
     why: "Shell lo việc nối, mỗi tool chỉ làm một việc; redirect do shell xử lý chứ không phải chương trình (https://missing.csail.mit.edu/2020/course-shell/).",
   },
   story: {
@@ -30,7 +30,7 @@ BK.topic({
       why: "Đọc pipe rỗng thì chờ, ghi pipe đầy thì chờ. Nhờ đó lệnh sau chạy song song với lệnh trước và không cần file trung gian.",
     },
     {
-      t: "**EOF và SIGPIPE**: khi mọi đầu ghi đóng thì `read` trả 0; khi mọi đầu đọc đóng thì `write` nhận `SIGPIPE`. Vì vậy `... | head -n 1` dừng lệnh phía trước (https://man7.org/linux/man-pages/man7/pipe.7.html).",
+      t: "**EOF và SIGPIPE**: mọi đầu ghi đóng thì `read` trả 0; mọi đầu đọc đóng thì `write` nhận `SIGPIPE`. Vì vậy `... | head -n 1` dừng lệnh trước (https://man7.org/linux/man-pages/man7/pipe.7.html).",
       why: "Không có tín hiệu này thì lệnh ghi cứ chờ mãi một pipe không còn ai đọc.",
     },
     "**Redirect**: `> file` ghi, `>> file` ghi thêm, `< file` đọc, `2>` chuyển stderr. Shell mở file trước khi chạy lệnh nên `sudo echo 3 > f` vẫn lỗi quyền; dùng `echo 3 | sudo tee f` (https://missing.csail.mit.edu/2020/course-shell/).",

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Tránh lock bằng message passing và xử lý mailbox đầy",
   needs: ["async-concurrency-models"],
   tldr: {
-    t: "**Actor** giữ trạng thái riêng và một **mailbox**; xử lý **từng message một**. Bên ngoài chỉ gửi message, không chạm vào trạng thái, nên không cần lock.",
+    t: "**Actor** giữ trạng thái riêng và một mailbox; xử lý **từng message một**. Bên ngoài chỉ gửi message, không chạm vào trạng thái, nên không cần lock.",
     why: "Chỉ actor chạm vào trạng thái của nó, nên không có dữ liệu chung để race. Erlang gọi chúng là process vì không chia sẻ dữ liệu (https://www.erlang.org/doc/system/conc_prog.html).",
   },
   story: {

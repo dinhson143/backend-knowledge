@@ -6,7 +6,7 @@ BK.topic({
   goal: "Không để exception bị nuốt hay unhandled rejection làm chết process",
   needs: ["async-callback-promise-await"],
   tldr: {
-    t: "Trong code async, exception đi theo **Future/Promise**, không theo call stack. Không ai `await` thì lỗi bị **nuốt** (Python) hoặc thành **unhandled rejection** làm chết process (Node.js).",
+    t: "Trong code async, exception đi theo **Future/Promise**, không theo call stack. Không ai `await` thì lỗi bị nuốt (Python) hoặc thành **unhandled rejection** làm chết process (Node.js).",
     why: "Lúc việc lỗi, hàm tạo ra nó đã trả về từ lâu; `try/catch` quanh lời gọi không còn trên stack. Chỉ chỗ `await` mới nhận được lỗi.",
   },
   story: {

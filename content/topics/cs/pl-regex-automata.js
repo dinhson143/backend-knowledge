@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận ra regex nào gây catastrophic backtracking và cách chặn ReDoS",
   needs: ["pl-parsing-ast"],
   tldr: {
-    t: "Regex tương đương một **automaton** (máy trạng thái). Engine kiểu **backtracking** như `re` của Python thử từng đường rồi lùi lại, nên pattern như `(a+)+$` chạy theo hàm mũ trên input xấu.",
+    t: "Regex tương đương **automaton** (máy trạng thái). Engine **backtracking** như `re` của Python thử từng đường rồi lùi, nên `(a+)+$` chạy hàm mũ trên input xấu.",
     why: "Mỗi ký tự `a` có thêm một cách chia nhóm; input không khớp buộc engine thử hết các cách chia (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
   },
   story: {
@@ -22,26 +22,27 @@ BK.topic({
         why: "Bài của Russ Cox đo `a?^n a^n`: backtracking tốn O(2^n), không mở rộng quá khoảng n=25 (https://swtch.com/~rsc/regexp/regexp1.html).",
       },
       {
-        cells: ["Mô phỏng NFA (Thompson)", "O(m·n): m là độ dài regex, n là độ dài input", "Engine không backtracking"],
+        cells: ["Mô phỏng NFA (Thompson)", "O(m·n), m/n là độ dài regex/input", "Engine không backtracking"],
         why: "Giữ cả tập trạng thái đang có thể, nên mỗi ký tự đọc đúng một lần và không phải lùi (https://swtch.com/~rsc/regexp/regexp1.html).",
       },
     ],
   },
   points: [
-    "**Regex là automaton**: mỗi regex dịch được thành máy trạng thái đọc từng ký tự. Lexer trong Lexer, Parser & AST thường dựng bằng regex theo cách này (https://swtch.com/~rsc/regexp/regexp1.html).",
+    "**Regex là automaton**: dịch được thành máy trạng thái đọc từng ký tự. Lexer trong Lexer, Parser & AST thường dựng theo cách này (https://swtch.com/~rsc/regexp/regexp1.html).",
     {
       t: "**Evil regex** là pattern có nhóm lặp, và bên trong nhóm có lặp khác hoặc nhánh `|` chồng nhau: `(a+)+$`, `([a-zA-Z]+)*$`, `(a|aa)+$` (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
       why: "Một chuỗi có nhiều cách khớp với nhóm lặp; khi khớp thất bại, engine lùi và thử từng cách còn lại.",
     },
     {
-      t: "**ReDoS**: OWASP tính `^(a+)+$` trên 16 ký tự `a` kèm `X` có 65536 đường, và mỗi ký tự `a` thêm vào làm số đường gấp đôi (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
+      t: "**ReDoS**: OWASP tính `^(a+)+$` trên 16 ký tự `a` kèm `X` có 65536 đường, mỗi `a` thêm làm số đường gấp đôi (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
       why: "Input khớp xong ngay, nên lỗi chỉ lộ khi gặp input gần khớp; test thường không bắt được.",
     },
     {
       t: "**Atomic group** `(?>...)` và **possessive quantifier** `a++` (Python 3.11+) cấm lùi vào trong sau khi nhóm đã khớp (https://docs.python.org/3/library/re.html).",
       why: "Không còn điểm lùi trong nhóm nên số đường không nổ; đổi lại `a*+a` không khớp `aaaa` như `a*a`.",
     },
-    "**Phòng thủ**: giới hạn độ dài input trước khi match, tránh lặp lồng lặp, chạy pattern do user cung cấp trên engine thời gian tuyến tính (https://swtch.com/~rsc/regexp/regexp1.html), và không dựng regex từ input không tin cậy.",
+    "**Phòng thủ**: giới hạn độ dài input, tránh lặp lồng lặp, chạy pattern do user cung cấp trên engine thời gian tuyến tính (https://swtch.com/~rsc/regexp/regexp1.html).",
+    "Không dựng regex từ input không tin cậy.",
     "Python docs nói `|` thử từ trái sang phải và nhận nhánh khớp đầu tiên, không chọn nhánh dài nhất (https://docs.python.org/3/library/re.html).",
   ],
   sections: [

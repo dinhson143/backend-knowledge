@@ -6,7 +6,7 @@ BK.topic({
   goal: "Ước lượng xác suất va chạm ID, kỳ vọng và lấy mẫu đều từ luồng",
   needs: ["bigo"],
   tldr: {
-    t: "**Birthday paradox**: va chạm xuất hiện sớm hơn trực giác, quanh căn bậc hai của không gian giá trị. **Kỳ vọng** cộng được theo từng phần. **Reservoir sampling** lấy k phần tử đều từ luồng không biết độ dài.",
+    t: "**Birthday paradox**: va chạm tới sớm, quanh căn bậc hai của không gian. **Kỳ vọng** cộng được theo từng phần. Reservoir sampling lấy k phần tử đều từ luồng.",
     why: "Số cặp tăng theo n bình phương trong khi mỗi cặp trùng với xác suất 1/d (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf).",
   },
   story: {
@@ -17,7 +17,7 @@ BK.topic({
   table: {
     head: ["Công cụ", "Trả lời câu hỏi", "Công thức"],
     rows: [
-      { cells: ["Birthday principle", "Bao nhiêu phần tử thì bắt đầu trùng", "n ≈ √(2d·ln 2) cho 50%"], why: "Với 2d người trong phòng thì xác suất có cặp trùng khoảng 1 - 1/e, và n² quá một phần nhỏ của d là va chạm đã nhiều (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)." },
+      { cells: ["Birthday principle", "Bao nhiêu phần tử thì bắt đầu trùng", "n ≈ √(2d·ln 2) cho 50%"], why: "Với 2d người, xác suất có cặp trùng khoảng 1 - 1/e. Khi n² vượt một phần nhỏ của d, va chạm đã nhiều (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)." },
       { cells: ["Linearity of expectation", "Kỳ vọng của một tổng", "E[X+Y] = E[X] + E[Y]"], why: "Đúng cả khi các biến không độc lập, nên đếm kỳ vọng số cặp trùng không cần tính độc lập (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)." },
       ["Reservoir sampling", "Mẫu đều k phần tử từ luồng", "giữ phần tử i với xác suất k/i"],
     ],
@@ -28,17 +28,17 @@ BK.topic({
       why: "Mô hình này đúng cho va chạm khi chèn phần tử ngẫu nhiên vào hash table, không chỉ cho sinh nhật.",
     },
     {
-      t: "**Hash table và ID**: muốn hàm hash trên n phần tử vào d ô ít va chạm thì n² phải nhỏ so với d. Với d = 2^64, n khoảng 5 tỷ đã có 50% khả năng trùng (tính trong ví dụ bên dưới).",
+      t: "**Hash table và ID**: n² phải nhỏ so với d. Với d = 2^64, n cỡ 5 tỷ đã có 50% trùng.",
       why: "Không gian 2^64 lớn so với tập hiện tại nhưng căn bậc hai của nó chỉ cỡ 10^9.",
     },
     "**Kỳ vọng số cặp trùng** bằng số cặp C(n,2) nhân 1/d, cộng theo từng cặp nhờ linearity of expectation (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf).",
     {
       t: "**Reservoir sampling** (Algorithm R): giữ k phần tử đầu; với phần tử thứ i, chọn j đều trong 1..i, nếu j ≤ k thì thay `R[j]` (https://en.wikipedia.org/wiki/Reservoir_sampling).",
-      why: "Mỗi phần tử được giữ với xác suất k/i, nên sau khi xong luồng mọi tập con k phần tử đều có xác suất bằng nhau.",
+      why: "Mỗi phần tử được giữ với xác suất k/i, nên mọi tập con k phần tử cuối luồng đều đồng xác suất.",
     },
     "**Một lượt, bộ nhớ O(k)**: reservoir sampling không cần biết độ dài luồng và không quay lại phần tử cũ (https://en.wikipedia.org/wiki/Reservoir_sampling).",
     {
-      t: "**`random.sample`** lấy mẫu không lặp từ một sequence có sẵn; luồng không biết độ dài thì dùng reservoir. ID cần khó đoán dùng `secrets`, không dùng `random` (https://docs.python.org/3/library/random.html).",
+      t: "**`random.sample`** lấy mẫu không lặp từ sequence có sẵn; luồng không biết độ dài thì dùng reservoir. ID khó đoán dùng `secrets`, không dùng `random` (https://docs.python.org/3/library/random.html).",
       why: "Bộ sinh của `random` hoàn toàn xác định, không phù hợp mật mã.",
     },
   ],

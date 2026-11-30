@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đọc được sơ đồ VPC: tính kích thước CIDR, chia subnet và giải thích vai trò NAT",
   needs: ["networking"],
   tldr: {
-    t: "**CIDR** `10.0.0.0/16` giữ 16 bit đầu làm phần mạng, nên có 2^16 địa chỉ. **Subnet** chia mạng thành khối nhỏ hơn. **NAT** cho nhiều máy dùng IP private chung một IP public để ra ngoài.",
+    t: "**CIDR** `10.0.0.0/16` giữ 16 bit đầu làm phần mạng: 2^16 địa chỉ. **Subnet** chia mạng thành khối nhỏ. NAT cho nhiều máy private dùng chung một IP public.",
     why: "Số sau dấu `/` là số bit significant; bit còn lại đánh số host (https://www.rfc-editor.org/rfc/rfc4632).",
   },
   story: {
@@ -24,19 +24,20 @@ BK.topic({
   },
   points: [
     {
-      t: "**Địa chỉ dùng được**: thư viện `ipaddress` của Python đếm `num_addresses` gồm cả địa chỉ mạng và broadcast; `hosts()` bỏ hai địa chỉ đó, trừ `/31` và `/32` (https://docs.python.org/3/library/ipaddress.html).",
+      t: "**Địa chỉ dùng được**: `ipaddress` đếm `num_addresses` gồm cả địa chỉ mạng và broadcast; `hosts()` bỏ hai địa chỉ đó, trừ `/31` và `/32` (https://docs.python.org/3/library/ipaddress.html).",
       why: "Địa chỉ đầu định danh mạng, địa chỉ cuối là broadcast, nên /24 có 254 host. Nhà cung cấp cloud có thể giữ thêm địa chỉ, xem tài liệu của họ.",
     },
-    "**Private range** theo RFC 1918: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Máy dùng dải này không có kết nối IP tới bên ngoài doanh nghiệp, chỉ ra được qua gateway trung gian (https://www.rfc-editor.org/rfc/rfc1918).",
+    "**Private range** theo RFC 1918: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Máy dùng dải này chỉ ra ngoài doanh nghiệp được qua gateway trung gian (https://www.rfc-editor.org/rfc/rfc1918).",
     {
       t: "**Subnet private cho database**: database chỉ cần được service gọi tới, nên đặt ở dải private để không có đường vào từ Internet.",
       why: "Địa chỉ private không có ý nghĩa toàn cục và không được định tuyến qua ranh giới enterprise (https://www.rfc-editor.org/rfc/rfc1918).",
     },
     {
-      t: "**NAT** kiểu NAPT ánh xạ cặp (IP private, port) thành (IP public, port được cấp), nên nhiều máy dùng chung một IP public. Binding sinh ra từ gói outbound đầu tiên (https://www.rfc-editor.org/rfc/rfc3022).",
-      why: "Gói trả về có đích là IP public và port đã cấp; NAT tra bảng binding để dịch ngược về máy private.",
+      t: "**NAT** kiểu NAPT ánh xạ (IP private, port) thành (IP public, port được cấp), nên nhiều máy dùng chung một IP public (https://www.rfc-editor.org/rfc/rfc3022).",
+      why: "Binding sinh ra từ gói outbound đầu tiên. Gói trả về có đích là IP public và port đã cấp; NAT tra bảng binding để dịch ngược.",
     },
-    "**Giới hạn của NAT**: phiên gần như chỉ do phía trong khởi tạo, nên truy cập từ ngoài vào cần ánh xạ tĩnh trước; mất addressing đầu-cuối; một số giao thức như FTP cần ALG (https://www.rfc-editor.org/rfc/rfc3022).",
+    "**Giới hạn của NAT**: phiên gần như chỉ do phía trong khởi tạo, nên truy cập từ ngoài cần ánh xạ tĩnh trước (https://www.rfc-editor.org/rfc/rfc3022).",
+    "NAT làm mất addressing đầu-cuối; giao thức như FTP cần ALG (https://www.rfc-editor.org/rfc/rfc3022).",
     {
       t: "**Hai dải chồng nhau** làm đích nhập nhằng khi nối hai mạng. Chọn dải không chồng nhau ngay từ đầu; `overlaps()` kiểm được (https://docs.python.org/3/library/ipaddress.html).",
       why: "Internet chuyển tiếp theo longest match; hai dải giống nhau thì một địa chỉ khớp cả hai (https://www.rfc-editor.org/rfc/rfc4632).",
