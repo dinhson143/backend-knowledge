@@ -64,12 +64,12 @@ BK.topic({
       why: "man page gợi ý giữ danh sách fd sẵn sàng và xử lý xoay vòng, mỗi fd một phần.",
     },
     {
-      t: "**kqueue theo dõi nhiều thứ hơn socket**: `EVFILT_VNODE` (file đổi), `EVFILT_PROC` (process thoát), `EVFILT_SIGNAL`, `EVFILT_TIMER`.",
-      why: "Cờ `EV_CLEAR` xoá trạng thái sau khi lấy sự kiện, hợp với filter báo chuyển trạng thái, gần giống edge-triggered."
+      t: "**kqueue không chỉ cho socket**: theo dõi cả file, process, signal, timer.",
+      why: "Mỗi loại là một filter: `EVFILT_VNODE` (file đổi), `EVFILT_PROC` (process thoát), `EVFILT_SIGNAL`, `EVFILT_TIMER`. Cờ `EV_CLEAR` xoá trạng thái sau khi lấy sự kiện, hợp với filter báo chuyển trạng thái, gần giống edge-triggered.",
     },
     {
       t: "**Ít khi gọi trực tiếp.** Nginx, libuv, Python `selectors` tự chọn epoll trên Linux, kqueue trên BSD/macOS.",
-      why: "https://nginx.org/en/docs/events.html; https://docs.python.org/3/library/selectors.html. Cách các thư viện này dựng event loop: `io-reactor-proactor`.",
+      why: "Thư viện che khác biệt API giữa hệ điều hành, nên code ứng dụng không phải viết riêng cho từng nền tảng (https://nginx.org/en/docs/events.html; https://docs.python.org/3/library/selectors.html). Cách các thư viện này dựng event loop: `io-reactor-proactor`.",
     },
   ],
   sections: [
