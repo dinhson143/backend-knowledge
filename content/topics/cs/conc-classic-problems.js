@@ -328,7 +328,7 @@ BK.topic({
         "**1115. Print FooBar Alternately** (https://leetcode.com/problems/print-foobar-alternately/): hai thread luân phiên `n` lần.",
         "**1195. Fizz Buzz Multithreaded** (https://leetcode.com/problems/fizz-buzz-multithreaded/): bốn thread, mỗi số chỉ một thread in.",
         "**1226. The Dining Philosophers** (https://leetcode.com/problems/the-dining-philosophers/): lock ordering hoặc semaphore giới hạn số người ngồi.",
-        { t: "Bounded blocking queue và web crawler nhiều thread là bài trả phí trên LeetCode.", why: "Luyện bằng các khối code trong topic này." },
+        { t: "**1188. Design Bounded Blocking Queue** (https://leetcode.com/problems/design-bounded-blocking-queue/): hàng đợi có giới hạn, chờ khi đầy hoặc rỗng.", why: "Luyện bằng các khối code trong topic này." },
       ],
     },
   ],

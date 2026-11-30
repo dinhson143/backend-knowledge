@@ -43,7 +43,7 @@ BK.topic({
       },
       {
         cells: ["`InterpreterPoolExecutor` (3.14)", "CPU-bound, rẻ hơn process", "Subinterpreter mỗi cái một GIL; vẫn pickle"],
-        why: "Có \"true multi-core parallelism\"; mutable object không chia sẻ được (https://docs.python.org/3/library/concurrent.futures.html).",
+        why: "Có \"true multi-core parallelism\" vì mỗi interpreter một GIL; callable, đối số và kết quả đều được pickle khi chuyển giữa các interpreter (https://docs.python.org/3/library/concurrent.futures.html).",
       },
     ],
   },
@@ -53,7 +53,7 @@ BK.topic({
     rows: [
       {
         cells: ["`spawn`", "Interpreter mới, import lại module chính", "Windows; macOS (từ 3.8)", "Chậm nhất; cần guard `__main__`"],
-        why: "Con chỉ nhận resource cần cho `run()`. Thiếu guard thì `start()` ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
+        why: "Con chỉ nhận resource cần cho `run()`. Thiếu guard thì module chạy với `spawn` hoặc `forkserver` ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
       },
       {
         cells: ["`fork`", "`os.fork()` chép process cha", "Linux, POSIX **tới 3.13**", "Cha đa thread dễ hỏng; 3.12 cảnh báo"],
@@ -147,7 +147,7 @@ BK.topic({
     "Câu \"resize 10.000 ảnh\": process cỡ số core, gửi đường dẫn; phần tải từ S3 là I/O-bound nên dùng thread hoặc asyncio, pool riêng.",
     {
       t: "Câu \"vì sao `fork` có thread nguy hiểm\": con nhận cả lock đang bị giữ, nên 3.14 bỏ `fork` khỏi mặc định.",
-      why: "Process con chỉ có đúng thread gọi `fork`, các thread khác biến mất nhưng lock chúng đang giữ vẫn nằm trong bộ nhớ đã chép. Không còn thread nào nhả lock đó nên con deadlock ngay khi cần nó.",
+      why: "Process con chỉ có đúng thread gọi `fork`, các thread khác biến mất nhưng lock chúng đang giữ vẫn nằm trong bộ nhớ đã chép. Không còn thread nào nhả lock đó nên con deadlock ngay khi cần nó (https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html).",
     },
   ],
   cards: [

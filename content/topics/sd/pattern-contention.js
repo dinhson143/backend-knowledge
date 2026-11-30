@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Pessimistic lock", "`SELECT … FOR UPDATE` khoá dòng", "Nhiều bước, xung đột dày", "Chờ lock, có thể deadlock"],
-        why: "Request sau đứng chờ thay vì làm xong rồi bị huỷ, nên đỡ phí công khi xung đột dày. Chi tiết ở Database Locking.",
+        why: "Request sau đứng chờ thay vì làm xong rồi bị huỷ, nên đỡ phí công khi xung đột dày. `SELECT FOR UPDATE` làm transaction khác chờ tới khi transaction hiện tại kết thúc; PostgreSQL tự phát hiện deadlock và huỷ một bên (https://www.postgresql.org/docs/current/explicit-locking.html). Chi tiết ở Database Locking.",
       },
       {
         cells: ["Isolation level cao", "`SERIALIZABLE`, DB tự phát hiện xung đột", "Quy tắc trải trên nhiều dòng", "Lỗi `40001`, retry cả transaction"],
@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Distributed lock + fencing", "Lock có TTL, kèm token tăng dần", "Tài nguyên nằm ngoài một DB", "Thêm hệ thống, TTL hết giữa chừng"],
-        why: "TTL có thể hết khi process vẫn chạy; fencing token cho tài nguyên từ chối người giữ lock cũ. Xem Distributed Lock.",
+        why: "TTL có thể hết khi process vẫn chạy; fencing token cho tài nguyên từ chối người giữ lock cũ (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Xem Distributed Lock.",
       },
       {
         cells: ["Serialize qua queue", "Mọi ghi của một key vào một partition", "Một key cực nóng, chấp nhận async", "Trễ, partition đó thành cổ chai"],
@@ -73,7 +73,7 @@ BK.topic({
   points: [
     {
       t: "Luôn giữ **chốt cuối trong DB**: lock Redis hay giữ chỗ chỉ lọc bớt, `UPDATE … WHERE status = 'AVAILABLE'` mới quyết định ai thắng.",
-      why: "Lock ngoài DB có thể hết hạn hoặc mất khi Redis failover. Điều kiện trong câu `UPDATE` vẫn chỉ cho một transaction thành công.",
+      why: "Lock ngoài DB có thể hết hạn, hoặc mất khi Redis failover vì replication bất đồng bộ (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Điều kiện trong câu `UPDATE` vẫn chỉ cho một transaction thành công.",
     },
     {
       t: "Mở đầu bằng câu hỏi: tài nguyên nằm trong **một database** không? Có thì dùng transaction và lock của DB, chưa cần distributed lock.",
