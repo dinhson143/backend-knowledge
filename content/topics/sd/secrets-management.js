@@ -1,0 +1,90 @@
+BK.topic({
+  id: "secrets-management",
+  track: "sd",
+  section: "sd-core",
+  title: "Secrets & Key Management",
+  goal: "Lưu, cấp và xoay vòng secret an toàn, mã hoá dữ liệu bằng KMS và envelope encryption",
+  needs: ["auth", "sec-crypto-primitives"],
+  tldr: {
+    t: "Secret (mật khẩu DB, API key) nằm trong **secret store tập trung**, cấp theo quyền tối thiểu, xoay vòng định kỳ. Dữ liệu mã hoá bằng **envelope encryption** với KMS.",
+    why: "Secret rải trong code, config, env thì không biết ai đọc, không xoay được, lộ một chỗ là lộ mãi (https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).",
+  },
+  story: {
+    problem: "Mật khẩu DB nằm trong file config đã commit lên git; ai từng clone repo đều còn giữ nó.",
+    idea: "App xin secret từ store lúc chạy bằng danh tính của nó; khoá gốc nằm trong HSM, không rời ra.",
+    tradeoff: "Store thành phụ thuộc quan trọng: nó chết thì app không khởi động; xoay vòng cần app nạp lại secret.",
+  },
+  diagrams: [
+    {
+      src: "content/svg/secrets-management-envelope.svg",
+      caption: "Envelope encryption: KMS key trong HSM chỉ bọc data key, data key mã hoá dữ liệu ngay ở app, và bản data key đã mã hoá được lưu cạnh ciphertext.",
+      source: "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html",
+    },
+  ],
+  table: {
+    head: ["Vòng đời", "Làm gì", "Vì sao"],
+    rows: [
+      ["Tạo", "Sinh ngẫu nhiên, lưu thẳng vào store", "Không qua tay người, không qua chat"],
+      {
+        cells: ["Cấp", "Theo danh tính workload, quyền tối thiểu", "Lộ một app không lộ hết"],
+        why: "OWASP: kỹ sư không được truy cập mọi secret; store phải phân quyền chi tiết.",
+      },
+      {
+        cells: ["Xoay vòng", "Định kỳ, tự động", "Secret bị đánh cắp sớm hết hạn"],
+        why: "Dùng **dynamic secret** lease ngắn khi được: mỗi app một credential riêng, hết hạn tự thu hồi.",
+      },
+      ["Thu hồi", "Ngay khi lộ hoặc hết dùng", "Restart app không thu hồi bản đã lộ"],
+      {
+        cells: ["Audit", "Ghi ai đọc gì, lúc nào", "Điều tra khi có sự cố"],
+        why: "Log audit phải có timestamp đúng và chống sửa.",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**Envelope encryption**: data key mã hoá dữ liệu, KMS key mã hoá data key. Lưu data key đã mã hoá ngay cạnh dữ liệu.",
+      why: "KMS key không bao giờ rời HSM ở dạng rõ; muốn dùng phải gọi KMS (https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html).",
+    },
+    {
+      t: "Envelope cho phép **đổi khoá rẻ**: chỉ mã hoá lại data key, không mã hoá lại hàng TB dữ liệu.",
+      why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key.",
+    },
+    {
+      t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
+      why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử.",
+    },
+    {
+      t: "**Xoay mật khẩu DB không downtime**: chiến lược **alternating users** giữ hai user, mỗi lần xoay đổi mật khẩu user đang không dùng.",
+      why: "Trong lúc xoay, app lấy secret vẫn nhận credential hợp lệ; sau xoay cả hai user đều dùng được (https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html).",
+    },
+    {
+      t: "**Single user** đơn giản hơn nhưng có khoảng ngắn DB đã đổi mật khẩu mà secret chưa cập nhật. App cần retry có backoff.",
+      why: "Kết nối đang mở không bị ngắt; chỉ kết nối mới dùng credential mới.",
+    },
+    {
+      t: "**Không đưa secret vào env var hay `ENV`/`ARG` của Dockerfile** khi có cách khác: mount file hoặc nạp từ store vào bộ nhớ.",
+      why: "Env var thường mọi process đọc được và có thể lọt vào log hay dump.",
+    },
+    {
+      t: "CI/CD dùng credential ngắn hạn qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích. Bật quét secret trước commit.",
+      why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline.",
+    },
+  ],
+  tips: [
+    "Nói rõ ba câu: secret nằm đâu, app lấy bằng danh tính nào, xoay vòng thế nào mà không downtime.",
+  ],
+  cards: [
+    [
+      "Envelope encryption là gì, vì sao dùng?",
+      "Data key mã hoá dữ liệu, KMS key mã hoá data key. Khoá gốc không rời HSM; đổi khoá chỉ mã hoá lại data key.",
+    ],
+    [
+      "Lộ key trong git thì làm gì trước?",
+      "Thu hồi ngay, xoay sang secret mới, rồi mới dọn code, lịch sử và log.",
+    ],
+    [
+      "Xoay vòng mật khẩu DB không downtime?",
+      "Alternating users: hai user luân phiên, đổi mật khẩu user không dùng, app luôn có một credential hợp lệ.",
+    ],
+  ],
+});

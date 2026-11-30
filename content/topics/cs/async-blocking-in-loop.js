@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đưa việc CPU-bound và lời gọi blocking ra khỏi event loop",
   needs: ["async-event-loop", "thr-io-vs-cpu-bound"],
   tldr: {
-    t: "Event loop chạy mọi task trên **một thread**, chỉ đổi task ở `await`. Code giữ thread lâu làm **mọi** request đứng chờ. I/O blocking đưa ra thread pool, CPU-bound đưa ra process/worker.",
+    t: "Event loop chạy mọi task trên **một thread**, chỉ đổi task ở `await`. Code giữ thread lâu làm **mọi** request chờ. I/O blocking ra thread pool, CPU-bound ra process/worker.",
     why: "asyncio: một hàm CPU mất 1 giây làm mọi Task và I/O khác trễ 1 giây (https://docs.python.org/3/library/asyncio-dev.html). Loop là cooperative, không giành lại được thread (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop).",
   },
   story: {
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["I/O blocking từ thư viện đồng bộ", "`requests.get`, `psycopg2`, `time.sleep`, đọc file", "`asyncio.to_thread`, hoặc thư viện async"],
-        why: "Thread chờ syscall nhả GIL, nên thread pool chạy được nhiều I/O cùng lúc (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). asyncio không có file I/O async, nên file cũng đi thread pool (https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor).",
+        why: "Thread chờ syscall nhả GIL, nên pool chạy nhiều I/O cùng lúc (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). File cũng đi thread pool vì asyncio không có file I/O async (https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor).",
       },
       {
         cells: ["CPU-bound", "Resize ảnh, tạo PDF, parse JSON lớn, nén", "`ProcessPoolExecutor`; Node: `worker_threads`"],
@@ -41,7 +41,7 @@ BK.topic({
       why: "Từ khoá `async` chỉ cho phép dùng `await`, không biến lời gọi bên trong thành non-blocking.",
     },
     {
-      t: "**Hash mật khẩu là CPU-bound cố ý.** Argon2, scrypt, bcrypt, PBKDF2 được làm chậm để chống dò, chạy trên loop là chặn mỗi lần đăng nhập.",
+      t: "**Hash mật khẩu là CPU-bound cố ý.** Argon2, scrypt, bcrypt, PBKDF2 làm chậm để chống dò, chạy trên loop là chặn mỗi lần đăng nhập.",
       why: "Node đặt `crypto.pbkdf2()`, `crypto.scrypt()` async trên worker pool của libuv. Python `hashlib.scrypt` đồng bộ, nên gọi qua pool.",
     },
     {

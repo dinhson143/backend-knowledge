@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn session hay token, đi đúng luồng OAuth 2.0/OIDC và thu hồi quyền",
   needs: ["api-design", "networking"],
   tldr: {
-    t: "**Authn**: bạn là ai. **Authz**: bạn được làm gì. Credential là session id hoặc token tự chứa (JWT). OAuth 2.0 để ủy quyền, **OIDC** để đăng nhập.",
+    t: "**Authn** hỏi bạn là ai, **Authz** hỏi bạn được làm gì. Credential là session id hoặc token tự chứa (JWT). OAuth 2.0 để ủy quyền, OIDC để đăng nhập.",
     why: "Danh tính kiểm một lần lúc đăng nhập, quyền kiểm ở mọi request. Trộn hai việc là gặp IDOR: đổi id trên URL là đọc được đơn người khác.",
   },
   story: {
@@ -14,6 +14,13 @@ BK.topic({
     idea: "Access token ngắn hạn để service kiểm tại chỗ, refresh token dài hạn ở server cấp và thu hồi được.",
     tradeoff: "Token tự chứa bỏ được tra DB nhưng chỉ thu hồi khi hết hạn, trừ khi thêm denylist.",
   },
+  diagrams: [
+    {
+      src: "content/svg/auth-oauth-code-pkce.svg",
+      caption: "Authorization code + PKCE: code đi qua trình duyệt, nhưng chỉ ai có code_verifier khớp với code_challenge đã lưu mới đổi được token.",
+      source: "https://www.rfc-editor.org/rfc/rfc7636",
+    },
+  ],
   table: {
     head: ["", "Session (cookie + kho session)", "Token tự chứa (JWT)"],
     rows: [
@@ -53,7 +60,7 @@ BK.topic({
       why: "Access token đi khắp nơi nên phải sống ngắn. Rotation phát hiện trộm: token cũ dùng lại nghĩa là hai bên cùng cầm, server thu hồi cả chuỗi.",
     },
     {
-      t: "**JWT được ký, không được mã hoá**: ai cầm token cũng đọc được payload. Server cố định thuật toán (`RS256`/`ES256`), không tin `alg` trong header (RFC 8725 — https://www.rfc-editor.org/rfc/rfc8725).",
+      t: "**JWT được ký, không mã hoá**: ai cũng đọc được payload. Server cố định thuật toán (`RS256`/`ES256`), không tin `alg` trong header (RFC 8725 — https://www.rfc-editor.org/rfc/rfc8725).",
       why: "Tin header thì kẻ tấn công đổi `alg` thành `none`, hoặc đổi RS256 thành HS256 rồi ký bằng public key.",
     },
     {
@@ -61,7 +68,7 @@ BK.topic({
       why: "`HttpOnly` chặn XSS đọc cookie, `SameSite` giảm CSRF. Không đổi id thì bị session fixation: kẻ tấn công cài sẵn id rồi chờ nạn nhân đăng nhập.",
     },
     {
-      t: "**Kiểm quyền ở hai lớp**: gateway kiểm token và `scope` thô; service sở hữu dữ liệu kiểm **từng tài nguyên**. RBAC phổ biến; chia sẻ tài liệu cần mô hình theo quan hệ.",
+      t: "**Kiểm quyền hai lớp**: gateway kiểm `scope` thô; service kiểm **từng tài nguyên**. RBAC phổ biến; chia sẻ tài liệu cần mô hình quan hệ.",
       why: "Gateway không biết đơn 123 thuộc ai. Chỉ kiểm ở gateway thì đổi `/orders/123` thành `/orders/124` là đọc được đơn người khác.",
     },
   ],
@@ -71,7 +78,7 @@ BK.topic({
     rows: [
       ["Web app có backend", "Authorization code (+ PKCE), OIDC", "Backend giữ secret; trình duyệt chỉ giữ cookie"],
       ["SPA, mobile (public client)", "Authorization code + PKCE (bắt buộc)", "Không nhúng secret; refresh token phải rotation"],
-      ["Service ↔ service, cron job", "Client credentials", "Chỉ confidential client, không có user"],
+      ["Service gọi service, cron job", "Client credentials", "Chỉ confidential client, không có user"],
       ["Thiết bị không bàn phím (TV, CLI)", "Device authorization grant (RFC 8628)", "Nhập mã trên điện thoại (https://www.rfc-editor.org/rfc/rfc8628)"],
       { cells: ["Implicit, password grant", "Không dùng", "RFC 9700: implicit SHOULD NOT, password MUST NOT"], why: "Implicit trả token trên URL nên dễ lộ; password grant bắt user đưa mật khẩu cho client. Hệ cũ vẫn còn implicit vì nó chỉ là SHOULD NOT." },
     ],
@@ -105,7 +112,7 @@ BK.topic({
   cards: [
     [
       "OAuth 2.0 và OIDC khác nhau thế nào?",
-      "OAuth 2.0 là ủy quyền: access token để gọi API, không nói user là ai. OIDC thêm ID token có `sub`, `iss`, `aud`, `exp` để đăng nhập.",
+      "OAuth 2.0 là ủy quyền: access token gọi API, không nói user là ai. OIDC thêm ID token (`sub`, `iss`, `aud`, `exp`) để đăng nhập.",
     ],
     [
       "Vì sao SPA/mobile phải dùng PKCE?",

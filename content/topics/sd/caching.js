@@ -22,11 +22,11 @@ BK.topic({
         why: "Chỉ trả lời khi cả hai đã ghi xong, nên lần đọc sau luôn thấy giá trị mới.",
       },
       {
-        cells: ["Write-Around", "Ghi thẳng DB, bỏ qua cache", "Cache không bị chiếm bởi dữ liệu ít đọc", "Lần đọc đầu miss"],
+        cells: ["Write-Around", "Ghi thẳng DB, bỏ qua cache", "Cache không chứa dữ liệu ít đọc", "Lần đọc đầu miss"],
         why: "Dữ liệu chỉ vào cache khi có người đọc thật.",
       },
       {
-        cells: ["Write-Back", "Ghi cache, trả lời, ghi DB sau", "Ghi cực nhanh", "Cache chết trước khi flush là mất dữ liệu"],
+        cells: ["Write-Back", "Ghi cache, trả lời, ghi DB sau", "Ghi cực nhanh", "Cache chết trước flush là mất dữ liệu"],
         why: "Trong lúc chờ flush, bản duy nhất của dữ liệu nằm trong RAM.",
       },
     ],
@@ -41,14 +41,22 @@ BK.topic({
       t: "**Stampede** — key nóng hết hạn, nghìn request cùng xuống DB. Sửa: **single flight**, chỉ một request nạp lại.",
       why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
     },
-    "**Hot key** — một key nằm trên một node, thêm node không giúp. Sửa: nhân bản key (`key#0..N`).",
+    "**Hot key** — một key nằm trên một node, thêm node không giúp. Sửa: key salting (`key#0..N`), mỗi bản nằm một node.",
     {
       t: "**Consistency** — update DB xong thì **xoá** cache, đừng ghi đè. TTL ngắn làm lưới an toàn.",
       why: "Hai request ghi cùng lúc có thể đặt giá trị cũ đè lên giá trị mới. Xoá thì lần đọc sau lấy bản mới.",
     },
+    {
+      t: "+ **Race xoá và đọc** — A miss, đọc DB bản cũ; B ghi DB rồi xoá cache; A ghi bản cũ vào cache.",
+      why: "Bản cũ nằm trong cache tới khi hết TTL, nên luôn cần TTL. Muốn chặn hẳn thì chỉ cho ghi cache khi key chưa bị xoá kể từ lúc đọc.",
+    },
+    {
+      t: "+ **Cache penetration** — key không tồn tại luôn miss, request dồn xuống DB. Sửa: cache kết quả rỗng (TTL ngắn) hoặc lọc bằng **Bloom filter**.",
+      why: "Bloom filter nói \"không có\" thì chắc chắn đúng, chỉ \"có thể có\" mới sai, nên chặn id rác trước DB (https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/).",
+    },
   ],
   tips: [
-    "Nói rõ: cache **cái gì**, **key** nào, **TTL** bao lâu, **xoá khi nào**.",
+    "Nói rõ: cache cái gì, key nào, **TTL** bao lâu, **xoá khi nào**.",
   ],
   diagrams: [
     {
@@ -68,7 +76,7 @@ BK.topic({
     ],
     [
       "Xử lý hot key thế nào?",
-      "Nhân bản key ra nhiều node, thêm cache in-process, rate limit.",
+      "Key salting (`key#0..N`) rải ra nhiều node, thêm cache in-process, rate limit.",
     ],
   ],
 });

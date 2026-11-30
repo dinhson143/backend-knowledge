@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline Go gen, hai sq, merge: gen gửi vào in và close(in); hai sq cùng đọc in, mỗi sq close channel ra của mình c1, c2; merge có một goroutine mỗi channel vào, goroutine riêng chờ wg.Wait() rồi close(out); main range out, break sớm thì defer cancel() đóng ctx.Done() và mọi goroutine thoát khỏi select</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <style>
+      .g { fill: #ffffff; stroke: #3b7ff5; stroke-width: 1.4; }
+      .gm { fill: #f8fafc; stroke: #475569; stroke-width: 1.4; }
+      .ch { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .ctx { fill: #f3e8ff; stroke: #7c3aed; stroke-width: 1.4; }
+      .ln { stroke: #64748b; stroke-width: 1.5; fill: none; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .gn { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+      .cn { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #0f7a5f; }
+      .cl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #b45309; }
+      .cx { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #7c3aed; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">gen → 2 × sq → merge: ai close channel nào, ai cắt bằng ctx</text>
+  <text class="s" x="20" y="52">Hộp viền xanh dương là goroutine, hộp xanh lá là channel. Cam: close; tím: lối thoát qua ctx.Done().</text>
+
+  <!-- gen -->
+  <rect class="g" x="20" y="124" width="100" height="62" rx="9"/>
+  <text class="gn" x="32" y="144">gen</text>
+  <text class="cl" x="32" y="161">close(in)</text>
+  <text class="cx" x="32" y="177">↩ ctx.Done()</text>
+
+  <!-- in -->
+  <rect class="ch" x="140" y="140" width="50" height="30" rx="6"/>
+  <text class="cn" x="165" y="160" text-anchor="middle">in</text>
+  <path class="ln" d="M120,155 L138,155" marker-end="url(#a)"/>
+
+  <!-- sq -->
+  <rect class="g" x="215" y="80" width="110" height="62" rx="9"/>
+  <text class="gn" x="227" y="100">sq #1</text>
+  <text class="cl" x="227" y="117">close(c1)</text>
+  <text class="cx" x="227" y="133">↩ ctx.Done()</text>
+  <rect class="g" x="215" y="168" width="110" height="62" rx="9"/>
+  <text class="gn" x="227" y="188">sq #2</text>
+  <text class="cl" x="227" y="205">close(c2)</text>
+  <text class="cx" x="227" y="221">↩ ctx.Done()</text>
+  <path class="ln" d="M190,150 C202,150 200,111 213,111" marker-end="url(#a)"/>
+  <path class="ln" d="M190,160 C202,160 200,199 213,199" marker-end="url(#a)"/>
+  <text class="s" x="140" y="222">fan-out:</text>
+  <text class="s" x="140" y="236">cùng đọc in</text>
+
+  <!-- c1 c2 -->
+  <rect class="ch" x="345" y="96" width="44" height="30" rx="6"/><text class="cn" x="367" y="116" text-anchor="middle">c1</text>
+  <rect class="ch" x="345" y="184" width="44" height="30" rx="6"/><text class="cn" x="367" y="204" text-anchor="middle">c2</text>
+  <path class="ln" d="M325,111 L343,111" marker-end="url(#a)"/>
+  <path class="ln" d="M325,199 L343,199" marker-end="url(#a)"/>
+
+  <!-- merge -->
+  <rect x="402" y="66" width="200" height="232" rx="12" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text class="gn" x="414" y="84" style="font-weight:600;fill:#475569">merge</text>
+  <rect class="g" x="414" y="92" width="126" height="50" rx="9"/>
+  <text class="code" x="424" y="112" style="font-size:11px">for n := range c1</text>
+  <text class="cx" x="426" y="130">↩ ctx.Done()</text>
+  <rect class="g" x="414" y="174" width="126" height="50" rx="9"/>
+  <text class="code" x="424" y="194" style="font-size:11px">for n := range c2</text>
+  <text class="cx" x="426" y="212">↩ ctx.Done()</text>
+  <path class="ln" d="M389,111 L412,111" marker-end="url(#a)"/>
+  <path class="ln" d="M389,199 L412,199" marker-end="url(#a)"/>
+  <text class="s" x="426" y="160">xong thì wg.Done()</text>
+
+  <rect class="g" x="414" y="240" width="126" height="46" rx="9"/>
+  <text class="code" x="426" y="259">wg.Wait()</text>
+  <text class="cl" x="426" y="276">rồi close(out)</text>
+
+  <!-- out -->
+  <rect class="ch" x="612" y="140" width="44" height="30" rx="6"/>
+  <text class="cn" x="634" y="160" text-anchor="middle">out</text>
+  <path class="ln" d="M540,117 C575,117 585,150 610,152" marker-end="url(#a)"/>
+  <path class="ln" d="M540,199 C575,199 585,160 610,158" marker-end="url(#a)"/>
+  <path d="M540,263 C620,263 634,210 634,172" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/>
+
+  <!-- main -->
+  <rect class="gm" x="672" y="112" width="74" height="86" rx="9"/>
+  <text class="gn" x="682" y="132">main</text>
+  <text class="code" x="682" y="150" style="font-size:11px">range out</text>
+  <text class="code" x="682" y="166" style="font-size:11px">break</text>
+  <text class="cx" x="682" y="186">cancel()</text>
+  <path class="ln" d="M656,155 L670,155" marker-end="url(#a)"/>
+  <path d="M709,198 L709,326" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
+  <text class="s" x="702" y="222" text-anchor="end">defer</text>
+
+  <!-- ctx -->
+  <rect class="ctx" x="20" y="328" width="720" height="40" rx="9"/>
+  <text class="t" x="34" y="353"><tspan class="code" style="fill:#7c3aed;font-weight:700">ctx</tspan>: <tspan class="code">cancel()</tspan> đóng <tspan class="code">ctx.Done()</tspan>; mọi goroutine đang chặn ở lệnh gửi nhận được case này và <tspan class="code">return</tspan></text>
+  <g stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3 3" fill="none" marker-end="url(#p)">
+    <path d="M70,326 L70,188"/>
+    <path d="M270,326 L270,232"/>
+    <path d="M575,326 L575,300"/>
+  </g>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="382" width="720" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="404">Luật close: stage nào gửi thì stage đó <tspan class="code">close</tspan> channel ra, bằng <tspan class="code">defer close(out)</tspan>.</text>
+  <text class="t" x="34" y="424">Hai goroutine của merge cùng gửi vào <tspan class="code">out</tspan>, nên không ai trong hai close; goroutine thứ ba chờ đủ rồi close.</text>
+  <text class="t" x="34" y="444"><tspan class="code">main</tspan> không close gì. Thiếu <tspan class="code">cancel</tspan> sau <tspan class="code">break</tspan>: các stage chặn mãi ở lệnh gửi, goroutine leak.</text>
+</svg>

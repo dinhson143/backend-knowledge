@@ -1,0 +1,79 @@
+BK.topic({
+  id: "service-decomposition",
+  track: "sd",
+  section: "sd-core",
+  title: "Service Decomposition",
+  goal: "Vẽ ranh giới service theo business capability hoặc subdomain và nhận ra khi tách sai",
+  needs: ["system-architecture", "data-modeling"],
+  tldr: {
+    t: "Service decomposition (chia hệ thống thành service): cắt theo **business capability** hoặc **subdomain**, không theo tầng kỹ thuật. Mỗi service một team sở hữu, deploy độc lập.",
+    why: "Thứ thay đổi cùng nhau nằm cùng một service, nên mỗi thay đổi chỉ chạm một service (https://microservices.io/patterns/decomposition/decompose-by-subdomain.html).",
+  },
+  story: {
+    problem: "Tách theo tầng (service API, service DB) thì mỗi tính năng phải sửa và deploy nhiều service cùng lúc.",
+    idea: "Cắt theo việc nghiệp vụ ổn định: catalog, inventory, order, delivery; mỗi service giữ dữ liệu của mình.",
+    tradeoff: "Tìm đúng ranh giới cần hiểu nghiệp vụ, và truy vấn hay transaction xuyên service trở nên khó.",
+  },
+  table: {
+    head: ["Cách cắt", "Câu hỏi để cắt", "Ví dụ", "Điểm mạnh"],
+    rows: [
+      {
+        cells: ["Business capability", "Doanh nghiệp làm gì để tạo giá trị?", "Order Management, Customer Management", "Ổn định vì capability ít đổi"],
+        why: "Capability là \"something that a business does in order to generate value\" (https://microservices.io/patterns/decomposition/decompose-by-business-capability.html).",
+      },
+      {
+        cells: ["Subdomain (DDD)", "Phần nào của bài toán nghiệp vụ?", "Core, supporting, generic", "Chỉ ra phần nào đáng tự viết"],
+        why: "Core là lợi thế cạnh tranh nên tự viết; generic nên mua hoặc dùng sẵn.",
+      },
+      {
+        cells: ["Service per team", "Team nào sở hữu?", "Mỗi service đúng một team sửa", "Team tự chủ, ít phối hợp"],
+        why: "Đổi lại, tính năng xuyên nhiều service buộc các team phải phối hợp (https://microservices.io/patterns/decomposition/service-per-team.html).",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "Bắt đầu từ **bounded context**: một service không nên trải qua hai bounded context. **Aggregate** thường là ứng viên service tốt.",
+      why: "Aggregate có độ gắn kết cao và là ranh giới persistence (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
+    },
+    {
+      t: "**Dấu hiệu tách sai 1**: hai service luôn phải deploy cùng nhau. Đó là **lockstep change**, mất lợi ích deploy độc lập.",
+      why: "Richardson gọi đây là design-time coupling chặt, làm giảm năng suất (https://microservices.io/patterns/microservices.html).",
+    },
+    {
+      t: "**Dấu hiệu tách sai 2**: hai service gọi nhau liên tục (chatty) cho một thao tác. Hai phần đó có thể thuộc cùng một service.",
+      why: "Mỗi lời gọi mạng thêm latency và một điểm lỗi.",
+    },
+    {
+      t: "**Dấu hiệu tách sai 3**: một thay đổi dữ liệu cần transaction ACID qua nhiều service. Nhóm chức năng đó lại, hoặc chấp nhận saga.",
+      why: "Azure: đôi khi giữ consistency nghĩa là gom chức năng liên quan vào một service. Saga ở bài `pattern-multi-step`.",
+    },
+    {
+      t: "**Không chắc thì cắt thô trước.** Tách một service làm hai dễ hơn dời chức năng qua lại giữa nhiều service.",
+      why: "Lời khuyên trực tiếp của Azure: \"When in doubt, start with more coarse-grained microservices.\"",
+    },
+    {
+      t: "NFR có thể tách thêm hoặc gộp lại: tải khác nhau, dữ liệu khác nhau, yêu cầu bảo mật khác nhau.",
+      why: "Ví dụ Drone Delivery tách Delivery History vì lưu trữ phân tích khác hẳn dữ liệu đang giao.",
+    },
+    "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
+  ],
+  tips: [
+    "Phỏng vấn: kể tên service theo nghiệp vụ, nói ai sở hữu dữ liệu nào, rồi nói một luồng cần nhiều service xử lý ra sao.",
+  ],
+  cards: [
+    [
+      "Business capability khác subdomain ở đâu?",
+      "Capability nhìn từ việc doanh nghiệp làm; subdomain nhìn từ bài toán DDD và phân loại core, supporting, generic.",
+    ],
+    [
+      "Hai service luôn deploy cùng nhau nói lên điều gì?",
+      "Ranh giới sai, coupling lúc thiết kế chặt. Gộp lại hoặc vẽ lại ranh giới.",
+    ],
+    [
+      "Service quá nhỏ gây hại gì?",
+      "Gọi nhau liên tục, latency cộng dồn, transaction xuyên service, mỗi tính năng sửa nhiều chỗ.",
+    ],
+  ],
+  related: ["sys-arch-impact"],
+});

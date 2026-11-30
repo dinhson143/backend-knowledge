@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thang đường đọc: client, CDN, cache, read replica, primary; miss ở tầng nào thì đi tiếp sang tầng sau; mỗi tầng ghi dữ liệu được phép cũ bao lâu và loại dữ liệu hợp với tầng đó</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .src { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .se { font-size: 11.5px; fill: #64748b; text-anchor: end; }
+      .h { font-size: 12px; font-weight: 650; fill: #475569; }
+      .lr { font-size: 12px; fill: #b42318; text-anchor: middle; }
+      .lg { font-size: 12px; fill: #0f7a5f; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="338" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đọc đi từ trái sang phải; tầng nào trúng thì trả luôn, miss mới đi tiếp.</text>
+  <text class="s" x="24" y="50">← gần người đọc: nhanh hơn, có thể cũ hơn</text>
+  <text class="se" x="736" y="50">gần bản gốc: tươi hơn, đắt hơn →</text>
+
+  <!-- Các tầng -->
+  <rect class="box" x="24" y="84" width="112" height="52" rx="8"/>
+  <text class="cb" x="80" y="106">Client</text>
+  <text class="sc" x="80" y="124">cache trình duyệt</text>
+  <rect class="box" x="166" y="84" width="112" height="52" rx="8"/>
+  <text class="cb" x="222" y="106">CDN edge</text>
+  <text class="sc" x="222" y="124">gần người đọc</text>
+  <rect class="box" x="308" y="84" width="112" height="52" rx="8"/>
+  <text class="cb" x="364" y="106">Cache</text>
+  <text class="sc" x="364" y="124">in-process, Redis</text>
+  <rect class="box" x="450" y="84" width="112" height="52" rx="8"/>
+  <text class="cb" x="506" y="106">Read replica</text>
+  <text class="sc" x="506" y="124">+ index</text>
+  <rect class="src" x="632" y="84" width="112" height="52" rx="8"/>
+  <text class="cb" x="688" y="106">Primary</text>
+  <text class="sc" x="688" y="124">nhận mọi ghi</text>
+
+  <path d="M137,110 L164,110" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M279,110 L306,110" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M421,110 L448,110" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="151" y="102">miss</text>
+  <text class="sc" x="293" y="102">miss</text>
+  <text class="sc" x="435" y="102">miss</text>
+
+  <!-- Replica hoặc primary; primary chép sang replica -->
+  <path d="M563,102 L630,102" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="597" y="95">hoặc</text>
+  <path d="M631,120 L565,120" stroke="#14a37f" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="sc" x="597" y="133" style="fill:#0f7a5f">chép</text>
+
+  <!-- Được cũ bao lâu -->
+  <rect class="grp" x="16" y="152" width="728" height="58" rx="10"/>
+  <text class="h" x="24" y="168">Được cũ bao lâu</text>
+  <text class="code" x="80" y="188">max-age</text>
+  <text class="sc" x="80" y="203">header của response</text>
+  <text class="code" x="222" y="188">s-maxage</text>
+  <text class="sc" x="222" y="203">không có thì default TTL</text>
+  <text class="c" x="364" y="188">TTL của key</text>
+  <text class="sc" x="364" y="203">hoặc tới khi xoá key</text>
+  <text class="lr" x="506" y="188">replication lag</text>
+  <text class="sc" x="506" y="203">chậm hơn primary</text>
+  <text class="lg" x="688" y="188">không cũ</text>
+  <text class="sc" x="688" y="203">bản gốc</text>
+
+  <!-- Dữ liệu hợp -->
+  <rect class="grp" x="16" y="218" width="728" height="58" rx="10"/>
+  <text class="h" x="24" y="234">Dữ liệu hợp</text>
+  <text class="c" x="80" y="254">ảnh, JS đã tải</text>
+  <text class="sc" x="80" y="269">của riêng máy đó</text>
+  <text class="c" x="222" y="254">ảnh, JS, video chung</text>
+  <text class="sc" x="222" y="269">giống nhau cho mọi người</text>
+  <text class="c" x="364" y="254">profile, sản phẩm</text>
+  <text class="sc" x="364" y="269">theo key, cũ vài giây được</text>
+  <text class="c" x="506" y="254">danh sách lọc</text>
+  <text class="sc" x="506" y="269">nhiều tổ hợp, khó cache</text>
+  <text class="c" x="688" y="254">số dư, tồn kho</text>
+  <text class="sc" x="688" y="269">không chịu được cũ</text>
+
+  <text class="t" x="20" y="302">Luồng không chịu được cũ thì đọc thẳng primary; user vừa ghi thì đọc primary vài giây (read-your-writes).</text>
+  <text class="s" x="20" y="322">Trước mọi tầng: thêm index trong DB, rẻ nhất và không sinh dữ liệu cũ.</text>
+</svg>

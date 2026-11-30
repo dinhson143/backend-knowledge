@@ -40,8 +40,10 @@ BK.topic({
       t: "**Vertical partitioning** — giữ dòng, tách cột theo tần suất truy cập hoặc kích thước.",
       why: "DB đọc theo page chứa cả dòng; cột lớn ít dùng (bio, JSON) làm mỗi page chứa ít dòng hơn.",
     },
-    "**Challenges** — hot spot, cross-shard operations, giữ consistency. Mỗi shard là một DB độc lập, không ACID nào bao trùm toàn bộ.",
-    "**Giải hot spot** — dynamic splitting chia khoảng nóng, key salting (`user_id#0..N`) trải key nóng ra nhiều shard, cô lập hot key sang máy riêng.",
+    {
+      t: "**Challenges** — hot spot, cross-shard operations, giữ consistency. Giải hot spot: dynamic splitting, key salting (`user_id#0..N`), cô lập hot key sang máy riêng.",
+      why: "Mỗi shard là một DB độc lập, không ACID nào bao trùm toàn bộ. Key salting trải một key nóng ra nhiều shard.",
+    },
     {
       t: "! Hash function **không ngẫu nhiên** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
       why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một key nóng thì hash không chia nhỏ được tải.",
@@ -49,6 +51,14 @@ BK.topic({
     {
       t: "+ Cross-shard query/transaction đắt: chọn shard key để query phổ biến chỉ chạm 1 shard.",
       why: "Scatter-gather có latency bằng shard chậm nhất, tải nhân N. App hỏi chủ yếu \"dữ liệu của user X\" thì chọn `user_id`.",
+    },
+    {
+      t: "+ **Global secondary index** — index theo cột khác shard key, chia partition riêng, nên query theo cột đó khỏi hỏi mọi shard.",
+      why: "Đổi lại index cập nhật bất đồng bộ: GSI của DynamoDB chỉ eventually consistent, đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html).",
+    },
+    {
+      t: "+ **Resharding online** — copy sang shard mới khi vẫn phục vụ, so nguồn với đích, chuyển read trước rồi mới chuyển write.",
+      why: "Read chuyển trước để kiểm shard mới khoẻ khi write vẫn ở chỗ cũ. Vitess chạy đúng chuỗi này: Reshard, VDiff, SwitchTraffic (https://vitess.io/docs/user-guides/configuration-advanced/resharding/).",
     },
   ],
   diagrams: [

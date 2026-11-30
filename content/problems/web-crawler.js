@@ -4,7 +4,7 @@ BK.problem({
   title: "Web Crawler",
   hi: "web-crawler",
   summary: "Crawl 10 tỷ trang trong 5 ngày, lịch sự với từng domain, không mất tiến độ khi máy chết.",
-  topics: ["queue", "bigdata-ds", "blob"],
+  topics: ["queue", "bigdata-ds", "blob", "rate-limiting", "resilience"],
   fr: [
     "Crawl bắt đầu từ danh sách seed URL",
     "Lấy HTML, trích text và link mới",
@@ -81,7 +81,7 @@ BK.problem({
               ["crawler", "s3", "raw/a.html", "ok"],
             ],
             set: { s3: "raw: 1 trang" },
-            detail: "Fetch là bước đắt nhất, parse chỉ là CPU; sửa bug parser thì parse lại từ S3 thay vì tải lại hàng tỷ trang. Crawler cũng cập nhật `lastCrawl` của domain.",
+            detail: "Fetch đắt nhất nên cache DNS theo TTL của bản ghi, khỏi tra lại mỗi trang (https://www.rfc-editor.org/rfc/rfc1035#section-3.2.1); sửa bug parser thì parse lại từ S3. Crawler cũng cập nhật `lastCrawl` của domain.",
           },
           {
             note: "Đẩy job parse sang stage 2.",
@@ -98,7 +98,7 @@ BK.problem({
             ],
             set: { meta: "seen +31", s3: "raw + text" },
             lesson: "Tách fetch và parse thành 2 stage có queue riêng: scale và retry độc lập.",
-            detail: "42 link qua **Bloom filter** trong RAM (vài bit mỗi URL), còn 31 link mới. False positive (~1%) chỉ làm sót ít URL, còn không bao giờ báo nhầm \"chưa thấy\" nên không crawl trùng.",
+            detail: "42 link được **chuẩn hoá** (scheme, host chữ thường, bỏ `.` và `..`) rồi qua **Bloom filter**, còn 31 link mới (https://www.rfc-editor.org/rfc/rfc3986#section-6). False positive (~1%) chỉ làm sót ít URL, còn không bao giờ báo nhầm \"chưa thấy\" nên không crawl trùng.",
           },
         ],
       },
@@ -182,7 +182,7 @@ BK.problem({
       q: "Không crawl trùng URL và trùng nội dung?",
       bad: "Không kiểm tra.",
       good: "Bảng URL có unique index.",
-      great: "Bloom filter cho URL đã thấy + hash nội dung để bỏ trang trùng; giới hạn độ sâu chống crawler trap.",
+      great: "Chuẩn hoá URL rồi tra Bloom filter + hash nội dung để bỏ trang trùng; giới hạn độ sâu chống crawler trap.",
       why: {
         bad: "Cùng URL bị crawl lại qua nhiều link, crawler có thể lặp vô hạn giữa các trang link qua lại.",
         good: "Chặn URL trùng chính xác. Nhưng ~23k trang/s, mỗi trang hàng chục link, là hàng trăm nghìn lookup DB/s, và không bắt được nội dung trùng ở URL khác.",

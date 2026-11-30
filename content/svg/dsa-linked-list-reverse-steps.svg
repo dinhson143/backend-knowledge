@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đảo linked list 1, 2, 3 từng vòng với prev, cur, nxt: mỗi vòng một mũi tên đổi chiều, cuối cùng prev là head mới 3, 2, 1</title>
+  <rect x="1" y="1" width="758" height="566" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <defs><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}
+.nb{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1.3}.nr{fill:#fde8e8;stroke:#d64545;stroke-width:1.3;stroke-dasharray:4 3}
+.ng{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1.3}.nw{fill:#fff;stroke:#94a3b8;stroke-width:1.3}.no{fill:#fff4dc;stroke:#e08a00;stroke-width:1.5}
+.e{stroke:#94a3b8;stroke-width:1.3;fill:none}.er{stroke:#d64545;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.ar{stroke:#1d4ed8;stroke-width:1.8;fill:none}.band{fill:#f8fafc}
+</style><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<text class="h" x="20" y="30">Đảo <tspan class="m">1 → 2 → 3</tspan> bằng <tspan class="m">prev</tspan>, <tspan class="m">cur</tspan>, <tspan class="m">nxt</tspan>: mỗi vòng đảo đúng một mũi tên</text>
+<text class="s" x="20" y="50">Mỗi hàng chụp sau dòng cur.next = prev, trước khi dời con trỏ bằng prev, cur = cur, nxt.</text>
+<rect class="nw" x="34" y="84" width="52" height="32" rx="16"/>
+<text class="s c" x="60" y="104">None</text>
+<rect class="nw" x="414" y="84" width="52" height="32" rx="16"/>
+<text class="s c" x="440" y="104">None</text>
+<rect class="nb" x="129" y="84" width="52" height="32" rx="8"/>
+<text class="t m c" x="155" y="105">1</text>
+<rect class="nb" x="224" y="84" width="52" height="32" rx="8"/>
+<text class="t m c" x="250" y="105">2</text>
+<rect class="nb" x="319" y="84" width="52" height="32" rx="8"/>
+<text class="t m c" x="345" y="105">3</text>
+<line class="ar" x1="181" y1="100" x2="220" y2="100" marker-end="url(#ah)"/>
+<line class="ar" x1="276" y1="100" x2="315" y2="100" marker-end="url(#ah)"/>
+<line class="ar" x1="371" y1="100" x2="410" y2="100" marker-end="url(#ah)"/>
+<text class="s m c" x="60" y="132" style="fill:#c2410c;font-weight:700">prev</text>
+<text class="s m c" x="155" y="132" style="fill:#1d4ed8;font-weight:700">cur</text>
+<text class="t" x="520" y="104">khởi tạo: <tspan class="m">prev = None</tspan>, <tspan class="m">cur = head</tspan></text>
+<rect class="nw" x="34" y="176" width="52" height="32" rx="16"/>
+<text class="s c" x="60" y="196">None</text>
+<rect class="nw" x="414" y="176" width="52" height="32" rx="16"/>
+<text class="s c" x="440" y="196">None</text>
+<rect class="nb" x="129" y="176" width="52" height="32" rx="8"/>
+<text class="t m c" x="155" y="197">1</text>
+<rect class="nb" x="224" y="176" width="52" height="32" rx="8"/>
+<text class="t m c" x="250" y="197">2</text>
+<rect class="nb" x="319" y="176" width="52" height="32" rx="8"/>
+<text class="t m c" x="345" y="197">3</text>
+<line class="ar" x1="129" y1="192" x2="90" y2="192" marker-end="url(#ah)"/>
+<line class="ar" x1="276" y1="192" x2="315" y2="192" marker-end="url(#ah)"/>
+<line class="ar" x1="371" y1="192" x2="410" y2="192" marker-end="url(#ah)"/>
+<text class="s m c" x="60" y="224" style="fill:#c2410c;font-weight:700">prev</text>
+<text class="s m c" x="155" y="224" style="fill:#1d4ed8;font-weight:700">cur</text>
+<text class="s m c" x="250" y="224" style="fill:#047857;font-weight:700">nxt</text>
+<text class="t" x="520" y="196">vòng 1: <tspan class="m">nxt = 2</tspan>, <tspan class="m">1.next = None</tspan></text>
+<rect class="nw" x="34" y="268" width="52" height="32" rx="16"/>
+<text class="s c" x="60" y="288">None</text>
+<rect class="nw" x="414" y="268" width="52" height="32" rx="16"/>
+<text class="s c" x="440" y="288">None</text>
+<rect class="nb" x="129" y="268" width="52" height="32" rx="8"/>
+<text class="t m c" x="155" y="289">1</text>
+<rect class="nb" x="224" y="268" width="52" height="32" rx="8"/>
+<text class="t m c" x="250" y="289">2</text>
+<rect class="nb" x="319" y="268" width="52" height="32" rx="8"/>
+<text class="t m c" x="345" y="289">3</text>
+<line class="ar" x1="129" y1="284" x2="90" y2="284" marker-end="url(#ah)"/>
+<line class="ar" x1="224" y1="284" x2="185" y2="284" marker-end="url(#ah)"/>
+<line class="ar" x1="371" y1="284" x2="410" y2="284" marker-end="url(#ah)"/>
+<text class="s m c" x="155" y="316" style="fill:#c2410c;font-weight:700">prev</text>
+<text class="s m c" x="250" y="316" style="fill:#1d4ed8;font-weight:700">cur</text>
+<text class="s m c" x="345" y="316" style="fill:#047857;font-weight:700">nxt</text>
+<text class="t" x="520" y="288">vòng 2: <tspan class="m">nxt = 3</tspan>, <tspan class="m">2.next = 1</tspan></text>
+<rect class="nw" x="34" y="360" width="52" height="32" rx="16"/>
+<text class="s c" x="60" y="380">None</text>
+<rect class="nw" x="414" y="360" width="52" height="32" rx="16"/>
+<text class="s c" x="440" y="380">None</text>
+<rect class="nb" x="129" y="360" width="52" height="32" rx="8"/>
+<text class="t m c" x="155" y="381">1</text>
+<rect class="nb" x="224" y="360" width="52" height="32" rx="8"/>
+<text class="t m c" x="250" y="381">2</text>
+<rect class="nb" x="319" y="360" width="52" height="32" rx="8"/>
+<text class="t m c" x="345" y="381">3</text>
+<line class="ar" x1="129" y1="376" x2="90" y2="376" marker-end="url(#ah)"/>
+<line class="ar" x1="224" y1="376" x2="185" y2="376" marker-end="url(#ah)"/>
+<line class="ar" x1="319" y1="376" x2="280" y2="376" marker-end="url(#ah)"/>
+<text class="s m c" x="250" y="408" style="fill:#c2410c;font-weight:700">prev</text>
+<text class="s m c" x="345" y="408" style="fill:#1d4ed8;font-weight:700">cur</text>
+<text class="s m c" x="440" y="408" style="fill:#047857;font-weight:700">nxt</text>
+<text class="t" x="520" y="380">vòng 3: <tspan class="m">nxt = None</tspan>, <tspan class="m">3.next = 2</tspan></text>
+<rect class="nw" x="34" y="452" width="52" height="32" rx="16"/>
+<text class="s c" x="60" y="472">None</text>
+<rect class="nw" x="414" y="452" width="52" height="32" rx="16"/>
+<text class="s c" x="440" y="472">None</text>
+<rect class="nb" x="129" y="452" width="52" height="32" rx="8"/>
+<text class="t m c" x="155" y="473">1</text>
+<rect class="nb" x="224" y="452" width="52" height="32" rx="8"/>
+<text class="t m c" x="250" y="473">2</text>
+<rect class="nb" x="319" y="452" width="52" height="32" rx="8"/>
+<text class="t m c" x="345" y="473">3</text>
+<line class="ar" x1="129" y1="468" x2="90" y2="468" marker-end="url(#ah)"/>
+<line class="ar" x1="224" y1="468" x2="185" y2="468" marker-end="url(#ah)"/>
+<line class="ar" x1="319" y1="468" x2="280" y2="468" marker-end="url(#ah)"/>
+<text class="s m c" x="345" y="500" style="fill:#c2410c;font-weight:700">prev</text>
+<text class="s m c" x="440" y="500" style="fill:#1d4ed8;font-weight:700">cur</text>
+<text class="s m c" x="440" y="514" style="fill:#047857;font-weight:700">nxt</text>
+<text class="t" x="520" y="472">thoát vòng: <tspan class="m">cur = None</tspan></text>
+<text class="t" x="20" y="548">Mũi tên cũ bị ghi đè nên phải lưu phần còn lại vào nxt trước. Cuối cùng prev là head mới: 3 → 2 → 1 → None.</text>
+</svg>

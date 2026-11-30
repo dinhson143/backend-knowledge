@@ -1,0 +1,108 @@
+BK.sim({
+  id: "split-brain",
+  title: "Split brain: mạng chia đôi, có và không có quorum",
+  topics: ["consensus", "replication"],
+  scenario: "Kho còn **1** sản phẩm thì mạng giữa hai datacenter đứt, mỗi bên vẫn có khách mua.",
+  context: "Không có quorum thì mỗi phía tự cho mình là leader và cùng nhận ghi; có quorum đa số thì phía thiểu số không commit được. Theo dõi dòng trạng thái dưới từng node và hai lần mua của Client DC1, Client DC2.",
+  nodes: [
+    { id: "ca", x: 80, y: 150, label: "Client DC1", w: 120 },
+    { id: "p", x: 290, y: 150, label: "Primary (DC1)", s: "stock=1" },
+    { id: "s", x: 510, y: 150, label: "Standby (DC2)", s: "stock=1" },
+    { id: "cb", x: 720, y: 150, label: "Client DC2", w: 120 },
+  ],
+  h: 300,
+  variants: [
+    {
+      name: "Không quorum: primary–standby",
+      links: [["p", "s"]],
+      steps: [
+        {
+          note: "Primary nhận ghi và replicate sang Standby, heartbeat đều.",
+          msgs: [{ par: [["p", "s", "WAL + heartbeat", "ok"], ["s", "p", "ack", "ok"]] }],
+          detail: "Standby chỉ đọc và chờ. Công cụ failover theo dõi heartbeat để quyết định khi nào promote Standby.",
+        },
+        {
+          note: "Mạng giữa hai DC đứt, cả hai node vẫn sống.",
+          cut: [["p", "s"]],
+          msgs: [["p", "s", "✗", "err"]],
+          detail: "Standby không phân biệt được Primary chết hay mạng đứt; nó chỉ thấy heartbeat ngừng.",
+        },
+        {
+          note: "Hết timeout, Standby tự promote; Primary cũ không biết và vẫn nhận ghi.",
+          set: { s: "PRIMARY (tự lên)", p: "vẫn là PRIMARY" },
+          bad: ["p", "s"],
+          detail: "Không ai báo cho Primary cũ rằng nó đã mất vai trò. PostgreSQL gọi cơ chế tước quyền đó là **STONITH**, thiếu nó thì cả hai cùng nghĩ mình là primary (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
+        },
+        {
+          note: "Hai khách mua cùng lúc, mỗi bên ghi vào primary của mình.",
+          msgs: [{ par: [["ca", "p", "mua 1"], ["cb", "s", "mua 1"]] }, { par: [["p", "ca", "OK", "ok"], ["s", "cb", "OK", "ok"]] }],
+          set: { p: "PRIMARY: stock=0", s: "PRIMARY: stock=0" },
+          bad: ["p", "s"],
+          detail: "Cả hai lần ghi đều thành công đúng nghĩa, nên lỗi im lặng: kho có 1 mà bán ra 2.",
+        },
+        {
+          note: "Mạng nối lại: hai lịch sử khác nhau, không gộp tự động được.",
+          uncut: [["p", "s"]],
+          msgs: [["p", "s", "WAL lệch nhau", "err"]],
+          lesson: "Failover chỉ dựa vào timeout sinh ra hai primary; phải tước quyền primary cũ (STONITH, fencing) hoặc dùng quorum đa số.",
+          detail: "Docs PostgreSQL nói tình huống hai primary dẫn tới nhầm lẫn và mất dữ liệu. Một bên phải bị dựng lại từ bên kia, các lần ghi của nó bị bỏ.",
+        },
+      ],
+    },
+    {
+      name: "Quorum đa số: Raft 5 node",
+      nodes: [
+        { id: "ca", x: 70, y: 150, label: "Client DC1", w: 110 },
+        { id: "n1", x: 250, y: 90, label: "n1", w: 120, s: "leader term 3" },
+        { id: "n2", x: 250, y: 220, label: "n2", w: 120, s: "follower" },
+        { id: "n3", x: 540, y: 150, label: "n3", w: 120, s: "follower" },
+        { id: "n4", x: 540, y: 50, label: "n4", w: 120, s: "follower" },
+        { id: "n5", x: 540, y: 250, label: "n5", w: 120, s: "follower" },
+        { id: "cb", x: 730, y: 150, label: "Client DC2", w: 110 },
+      ],
+      links: [["n1", "n2"], ["n3", "n4"], ["n3", "n5"], ["n1", "n3"], ["n1", "n4"], ["n1", "n5"], ["n2", "n3"], ["n2", "n4"], ["n2", "n5"]],
+      steps: [
+        {
+          note: "n1 là leader term 3; mỗi entry commit khi 3 trên 5 node đã lưu.",
+          msgs: [{ par: [["n1", "n2", "append"], ["n1", "n3", "append"], ["n1", "n4", "append"], ["n1", "n5", "append"]] }],
+          detail: "Hai tập đa số bất kỳ luôn có chung ít nhất một node, nên không thể có hai quyết định trái ngược cùng được commit.",
+        },
+        {
+          note: "Mạng chia đôi: {n1, n2} ở DC1, {n3, n4, n5} ở DC2.",
+          cut: [["n1", "n3"], ["n1", "n4"], ["n1", "n5"], ["n2", "n3"], ["n2", "n4"], ["n2", "n5"]],
+          set: { n3: "không nghe leader", n4: "không nghe leader", n5: "không nghe leader" },
+          detail: "Phía DC2 không còn nhận heartbeat của n1. Phía DC1 chỉ có 2 trên 5 node, dưới đa số.",
+        },
+        {
+          note: "n3 hết election timeout, lên term 4 và nhận đủ 3 phiếu.",
+          msgs: [{ par: [["n3", "n4", "vote term 4?"], ["n3", "n5", "vote term 4?"]] }, { par: [["n4", "n3", "đồng ý", "ok"], ["n5", "n3", "đồng ý", "ok"]] }],
+          set: { n3: "leader term 4", n4: "follower term 4", n5: "follower term 4" },
+          good: ["n3"],
+          detail: "Phiếu của chính n3 cộng n4, n5 là 3 trên 5, đủ đa số cho term 4. n1 vẫn tưởng mình là leader term 3.",
+        },
+        {
+          note: "Client DC1 ghi vào n1: chỉ n2 xác nhận, 2 trên 5 nên không commit.",
+          msgs: [["ca", "n1", "mua 1"], ["n1", "n2", "append"], ["n2", "n1", "ack", "ok"], ["n1", "ca", "timeout, chưa commit", "err"]],
+          set: { n1: "term 3: 2/5, không commit" },
+          bad: ["n1"],
+          detail: "Leader ở phía thiểu số không gom được đa số nên entry nằm chờ, client không nhận OK. Đây là cái giá: phía thiểu số **ngừng nhận ghi** (chọn C hơn A).",
+        },
+        {
+          note: "Client DC2 ghi vào n3: n4, n5 xác nhận, 3 trên 5 nên commit.",
+          msgs: [["cb", "n3", "mua 1"], { par: [["n3", "n4", "append"], ["n3", "n5", "append"]] }, { par: [["n4", "n3", "ack", "ok"], ["n5", "n3", "ack", "ok"]] }, ["n3", "cb", "OK, stock=0", "ok"]],
+          set: { n3: "leader term 4: stock=0" },
+          good: ["n3"],
+          detail: "Chỉ một phía bán được sản phẩm cuối. Phía đa số vẫn chạy và bầu leader mới (https://etcd.io/docs/v3.5/op-guide/failures/).",
+        },
+        {
+          note: "Mạng nối lại: n1 thấy term 4, quay về follower và theo log của n3.",
+          uncut: [["n1", "n3"], ["n1", "n4"], ["n1", "n5"], ["n2", "n3"], ["n2", "n4"], ["n2", "n5"]],
+          msgs: [{ par: [["n3", "n1", "append term 4"], ["n3", "n2", "append term 4"]] }],
+          set: { n1: "follower term 4: stock=0", n2: "follower term 4: stock=0" },
+          lesson: "Quorum đa số để phía thiểu số không commit được, nên mạng chia đôi không sinh ra hai lịch sử đã xác nhận.",
+          detail: "Phía thiểu số nhận ra leader của phía đa số và khôi phục trạng thái theo nó (https://etcd.io/docs/v3.5/op-guide/failures/). Nếu ứng dụng giữ lease để ghi vào kho ngoài, kho đó vẫn cần kiểm fencing token (xem sim Distributed lock).",
+        },
+      ],
+    },
+  ],
+});

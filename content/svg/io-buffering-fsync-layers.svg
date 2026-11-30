@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba chặng của dữ liệu đã ghi: buffer thư viện trong RAM process, flush() đẩy xuống page cache trong RAM kernel, fsync() chờ ghi xuống đĩa; process chết làm mất chặng 1, mất điện làm mất chặng 1 và 2</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .app { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .lib { fill: #fef3e2; stroke: #d97706; stroke-width: 1.4; }
+      .pc { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .disk { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .safe { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .col { font-size: 12px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .call { font-size: 12.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">"Đã ghi" nằm ở đâu: ba chặng tới đĩa</text>
+  <text class="col" x="20" y="56">Chặng và lời gọi đẩy xuống</text>
+  <text class="col" x="470" y="56">Dữ liệu còn ở chặng này thì mất khi</text>
+
+  <rect class="app" x="20" y="66" width="420" height="34" rx="8"/>
+  <text class="t" x="34" y="88">App gọi <tspan class="code">f.write(data)</tspan></text>
+  <path d="M60,100 L60,118" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+
+  <!-- 1 -->
+  <rect class="lib" x="20" y="120" width="420" height="62" rx="10"/>
+  <text class="tb" x="34" y="143">1. Buffer của thư viện</text>
+  <text class="s" x="34" y="164">RAM của process: <tspan class="code" style="font-size:11.5px;fill:#64748b">BufferedWriter</tspan> của Python, stdio của C</text>
+  <rect class="bad" x="470" y="120" width="270" height="62" rx="10"/>
+  <text class="tb" x="484" y="143" style="fill:#b91c1c">Process chết</text>
+  <text class="s" x="484" y="164">crash, <tspan class="code" style="font-size:11.5px;fill:#64748b">kill -9</tspan>: chưa tới kernel</text>
+
+  <path d="M60,182 L60,226" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="call" x="76" y="200"><tspan class="code">flush()</tspan>, đóng file, buffer đầy</text>
+  <text class="s" x="76" y="216">thư viện gọi <tspan class="code" style="font-size:11.5px;fill:#64748b">write()</tspan>; nó trả về khi dữ liệu vào page cache</text>
+
+  <!-- 2 -->
+  <rect class="pc" x="20" y="228" width="420" height="62" rx="10"/>
+  <text class="tb" x="34" y="251">2. Page cache</text>
+  <text class="s" x="34" y="272">RAM của kernel; process chết thì kernel vẫn giữ</text>
+  <rect class="bad" x="470" y="228" width="270" height="62" rx="10"/>
+  <text class="tb" x="484" y="251" style="fill:#b91c1c">Mất điện, kernel panic</text>
+  <text class="s" x="484" y="272">process chết thì không sao</text>
+
+  <path d="M60,290 L60,334" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="call" x="76" y="308"><tspan class="code">fsync()</tspan> / <tspan class="code">fdatasync()</tspan>: chờ tới khi ghi xong</text>
+  <text class="s" x="76" y="324">không gọi thì kernel tự ghi sau, không hẹn lúc nào</text>
+
+  <!-- 3 -->
+  <rect class="disk" x="20" y="336" width="420" height="62" rx="10"/>
+  <text class="tb" x="34" y="359">3. Đĩa (SSD, HDD)</text>
+  <text class="s" x="34" y="380"><tspan class="code" style="font-size:11.5px;fill:#64748b">fsync</tspan> đẩy luôn cache của ổ đĩa nếu có</text>
+  <rect class="safe" x="470" y="336" width="270" height="62" rx="10"/>
+  <text class="tb" x="484" y="359" style="fill:#0f7a5f">Đã bền</text>
+  <text class="s" x="484" y="380">chỉ mất khi hỏng phần cứng</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="414" width="720" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="438">Python cần cả hai: <tspan class="code">f.flush()</tspan> rồi <tspan class="code">os.fsync(f.fileno())</tspan>. Thiếu <tspan class="code">flush()</tspan> thì</text>
+  <text class="t" x="34" y="458">byte còn ở chặng 1, <tspan class="code">fsync</tspan> không thấy.</text>
+  <text class="t" x="34" y="482"><tspan class="code">close()</tspan> không phải <tspan class="code">fsync()</tspan>: đóng xong dữ liệu vẫn có thể còn ở page cache.</text>
+  <text class="t" x="34" y="506">File mới: <tspan class="code">fsync</tspan> cả thư mục, vì mục tên file nằm trong thư mục chứ không trong file.</text>
+</svg>

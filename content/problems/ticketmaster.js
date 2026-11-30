@@ -4,7 +4,7 @@ BK.problem({
   title: "Ticket Booking (Ticketmaster)",
   hi: "ticketmaster",
   summary: "Đọc cực nhiều, ghi tranh chấp gay gắt: không bán trùng ghế, chịu được hàng triệu người vào cùng lúc.",
-  topics: ["redis", "patterns", "dist-lock", "search", "cap", "idempotency", "db-isolation-anomalies"],
+  topics: ["redis", "pattern-contention", "pattern-scaling-reads", "dist-lock", "search", "cap", "idempotency", "db-isolation-anomalies", "db-locking"],
   fr: ["Xem chi tiết event và seat map", "Tìm kiếm event", "Đặt vé: giữ ghế → thanh toán → xác nhận"],
   nfr: [
     {
@@ -125,7 +125,7 @@ BK.problem({
               ["booking", "stripe", "PaymentIntent $250"],
               ["stripe", "booking", "webhook: succeeded", "ok"],
             ],
-            detail: "PaymentIntent kèm idempotency key; kết quả lấy từ **webhook** vì client có thể đóng tab, còn Stripe retry tới 3 ngày (https://docs.stripe.com/webhooks). Thanh toán quá 10 phút thì lock có thể đã mất, bước sau phát hiện và refund.",
+            detail: "PaymentIntent kèm idempotency key; kết quả lấy từ **webhook** vì client có thể đóng tab, còn Stripe retry tới 3 ngày (https://docs.stripe.com/webhooks). Kiểm lock còn của mình rồi mới tạo PaymentIntent; quá 10 phút lock vẫn có thể mất, bước sau phát hiện và refund.",
           },
           {
             note: "Ghi DB bằng **conditional update** trong transaction, rồi xoá lock.",
@@ -224,5 +224,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["seat", "redlock"],
+  sims: ["seat", "redlock", "isolation", "idem-retry"],
 });

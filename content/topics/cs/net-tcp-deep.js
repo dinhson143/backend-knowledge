@@ -34,7 +34,7 @@ BK.topic({
         why: "Receive window không biết router giữa đường đang đầy. cwnd là ước lượng của bên gửi, giảm khi mất gói (https://www.rfc-editor.org/rfc/rfc5681).",
       },
       {
-        cells: ["Đóng + TIME_WAIT", "FIN/ACK mỗi chiều, bên đóng trước chờ 2×MSL", "Gói trễ lọt vào kết nối mới cùng 4-tuple"],
+        cells: ["Đóng + TIME_WAIT", "FIN/ACK mỗi chiều, bên đóng trước chờ 2×MSL", "Gói trễ lọt kết nối mới cùng 4-tuple"],
         why: "Spec lấy MSL = 2 phút (https://www.rfc-editor.org/rfc/rfc9293#section-3.6). Linux dùng `TCP_TIMEWAIT_LEN` = 60 giây (https://github.com/torvalds/linux/blob/master/include/net/tcp.h).",
       },
     ],
@@ -77,7 +77,7 @@ BK.topic({
           t: "Throughput tối đa ≈ **window / RTT**. Window 64 KB, RTT 100 ms: khoảng 640 KB/s, dù đường truyền 1 Gbps.",
           why: "Lấp đầy đường truyền cần window ≥ băng thông × RTT (bandwidth-delay product).",
         },
-        "Kết nối mới tốn **1 RTT handshake** (cộng 1 RTT TLS 1.3) rồi vài RTT slow start. Vì vậy mọi client nghiêm túc đều có connection pool.",
+        "Kết nối mới tốn **1 RTT handshake** (cộng 1 RTT TLS 1.3) rồi vài RTT slow start. Nên client nghiêm túc đều có connection pool.",
       ],
     },
     {
@@ -102,6 +102,13 @@ BK.topic({
           "conn.close(); srv.close()",
         ],
       },
+    },
+  ],
+  diagrams: [
+    {
+      src: "content/svg/net-tcp-close-time-wait.svg",
+      caption: "Bên đóng trước đi qua FIN-WAIT-1, FIN-WAIT-2 rồi giữ TIME-WAIT 2×MSL; bên kia nằm ở CLOSE-WAIT tới khi app gọi close().",
+      source: "https://www.rfc-editor.org/rfc/rfc9293#section-3.6",
     },
   ],
   tips: [

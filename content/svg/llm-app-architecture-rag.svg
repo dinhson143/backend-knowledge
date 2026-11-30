@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">App LLM hai đường: pipeline nạp chạy nền cắt tài liệu thành chunk, thêm metadata, embed rồi lưu vào search index; đường hỏi mỗi request retrieve top N chunk có lọc quyền, ghép câu hỏi và chunk vào prompt, gọi model với stream và chuyển tiếp từng token về client qua SSE</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .lane { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .p { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .idx { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .o { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .m { fill: #f3e8ff; stroke: #8b5cf6; stroke-width: 1.2; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .pl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .n { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="408" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Làn -->
+  <rect class="lane" x="16" y="16" width="580" height="104" rx="12"/>
+  <text class="pl" x="30" y="36">Pipeline nạp: chạy nền, mỗi tài liệu</text>
+  <rect class="lane" x="16" y="140" width="580" height="180" rx="12"/>
+  <text class="pl" x="30" y="160">Đường hỏi: mỗi request</text>
+
+  <!-- Pipeline nạp -->
+  <rect class="box" x="30" y="50" width="90" height="52" rx="8"/>
+  <text class="cb" x="75" y="72">Tài liệu</text>
+  <text class="sc" x="75" y="90">push hoặc pull</text>
+  <rect class="p" x="160" y="50" width="110" height="52" rx="8"/>
+  <text class="cb" x="215" y="72">Chunk</text>
+  <text class="sc" x="215" y="90">mỗi đoạn một ý</text>
+  <rect class="p" x="310" y="50" width="120" height="52" rx="8"/>
+  <text class="cb" x="370" y="72">Enrich</text>
+  <text class="sc" x="370" y="90">thêm metadata</text>
+  <rect class="p" x="470" y="50" width="110" height="52" rx="8"/>
+  <text class="cb" x="525" y="72">Embed</text>
+  <text class="sc" x="525" y="90">vector hoá</text>
+  <path d="M121,76 L158,76" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M271,76 L308,76" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M431,76 L468,76" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M581,76 L630,76" stroke="#14a37f" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="614" y="69">lưu</text>
+
+  <!-- Index dùng chung -->
+  <rect class="idx" x="632" y="50" width="112" height="270" rx="10"/>
+  <text class="cb" x="688" y="76">Search index</text>
+  <text class="sc" x="688" y="94">chunk + vector</text>
+  <text class="sc" x="688" y="110">+ metadata</text>
+  <text class="sc" x="688" y="190">vector,</text>
+  <text class="sc" x="688" y="206">full-text</text>
+  <text class="sc" x="688" y="222">hoặc hybrid</text>
+
+  <!-- Đường hỏi -->
+  <rect class="box" x="30" y="180" width="90" height="120" rx="8"/>
+  <text class="cb" x="75" y="236">Client</text>
+  <text class="sc" x="75" y="254">trình duyệt</text>
+  <rect class="o" x="180" y="180" width="140" height="120" rx="8"/>
+  <text class="cb" x="250" y="236">Backend</text>
+  <text class="sc" x="250" y="254">orchestrator</text>
+  <rect class="m" x="410" y="246" width="150" height="54" rx="8"/>
+  <text class="cb" x="485" y="268">Model API</text>
+  <text class="code" x="485" y="286">"stream": true</text>
+
+  <path d="M121,196 L178,196" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="150" y="189">hỏi</text>
+  <path d="M178,286 L122,286" stroke="#14a37f" stroke-width="1.6" marker-end="url(#a)"/>
+  <text class="sc" x="150" y="279">SSE</text>
+
+  <path d="M321,200 L630,200" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="n" x="475" y="193">1 retrieve top N, lọc theo quyền user</text>
+  <path d="M630,222 L322,222" stroke="#14a37f" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="sc" x="475" y="237">chunk liên quan</text>
+  <path d="M321,262 L408,262" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="n" x="365" y="255">2 prompt</text>
+  <path d="M408,286 L322,286" stroke="#8b5cf6" stroke-width="1.6" marker-end="url(#a)"/>
+  <text class="n" x="365" y="310">3 từng token</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="346">Backend chuyển tiếp mỗi delta ngay khi nhận, không gom; proxy và LB phải tắt buffering.</text>
+  <text class="t" x="20" y="366">Phần prompt cố định đặt đầu để prompt caching dùng lại; chunk retrieve được là dữ liệu, không phải lệnh.</text>
+  <text class="s" x="20" y="388">Validate output bằng code trước khi dùng; chạy eval mỗi lần đổi prompt, model hay cách chunk.</text>
+</svg>

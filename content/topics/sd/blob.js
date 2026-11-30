@@ -16,21 +16,21 @@ BK.topic({
   },
   points: [
     {
-      t: "**Cách dùng** — upload blob, nhận URL; thường đặt CDN phía trước.",
-      why: "URL ổn định nên làm origin cho CDN được: user ở Singapore tải từ edge Singapore thay vì region Mỹ.",
-    },
-    {
       t: "**Durability** — replication và erasure coding, mất đĩa hay server không mất dữ liệu.",
       why: "S3 công bố 11 số 9. Erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x.",
     },
     {
       t: "**Scalability** — namespace phẳng theo key, chia partition theo prefix, không JOIN hay index toàn cục.",
-      why: "Tải tăng thì provider tách thêm partition, không có điểm nghẽn chung.",
+      why: "Prefix nóng được tách ra partition riêng, mỗi partitioned prefix chịu ít nhất 3.500 lượt ghi hoặc 11.000 lượt đọc mỗi giây. Lúc đang tách có thể nhận 503 Slow Down (https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html).",
     },
     "**Security** — TLS in transit, SSE-S3 / SSE-KMS at rest, IAM và bucket policy để object mặc định private.",
     {
-      t: "**Presigned URL** — backend cấp URL có chữ ký, chỉ PUT một key, hết hạn sau vài phút; client gửi byte thẳng tới S3.",
-      why: "Backend chỉ xử lý một request nhỏ thay vì truyền 2GB, nên không phải scale theo dung lượng file.",
+      t: "**Cách dùng** — client upload qua **presigned URL** (chỉ PUT một key, hết hạn sau vài phút), đọc qua CDN đặt phía trước.",
+      why: "Backend chỉ ký một request nhỏ thay vì truyền 2GB. URL ổn định nên làm origin cho CDN được.",
+    },
+    {
+      t: "+ **Consistency** — đọc ngay sau PUT hoặc DELETE luôn thấy bản mới (strong read-after-write). Hai PUT cùng key thì bản sau thắng.",
+      why: "S3 không có lock cho người ghi đồng thời, cũng không update atomic nhiều key, nên app tự lo phần đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel).",
     },
     {
       t: "**Chunking** — S3 multipart upload: chia file, upload song song, part lỗi chỉ retry part đó.",

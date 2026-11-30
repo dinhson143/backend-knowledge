@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trie chứa mouse, mousepad, mobile: root, m, o dùng chung, rồi tách thành nhánh u, s, e, p, a, d và nhánh b, i, l, e; node e và d có cờ end</title>
+  <rect x="1" y="1" width="758" height="458" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <defs><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}
+.nb{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1.3}.nr{fill:#fde8e8;stroke:#d64545;stroke-width:1.3;stroke-dasharray:4 3}
+.ng{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1.3}.nw{fill:#fff;stroke:#94a3b8;stroke-width:1.3}.no{fill:#fff4dc;stroke:#e08a00;stroke-width:1.5}
+.e{stroke:#94a3b8;stroke-width:1.3;fill:none}.er{stroke:#d64545;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.ar{stroke:#1d4ed8;stroke-width:1.8;fill:none}.band{fill:#f8fafc}
+</style></defs>
+<text class="h" x="20" y="30">Trie chứa "mouse", "mousepad", "mobile": chung tiền tố "mo", mỗi node một chữ cái</text>
+<text class="s" x="20" y="48">Node xanh lá có end = True: có từ kết thúc đúng tại đó.</text>
+<line class="e" x1="70" y1="190" x2="132" y2="190"/>
+<line class="e" x1="132" y1="190" x2="194" y2="190"/>
+<line class="e" x1="194" y1="190" x2="256" y2="140"/>
+<line class="e" x1="194" y1="190" x2="256" y2="240"/>
+<line class="e" x1="256" y1="140" x2="318" y2="140"/>
+<line class="e" x1="318" y1="140" x2="380" y2="140"/>
+<line class="e" x1="380" y1="140" x2="442" y2="140"/>
+<line class="e" x1="442" y1="140" x2="504" y2="140"/>
+<line class="e" x1="504" y1="140" x2="566" y2="140"/>
+<line class="e" x1="256" y1="240" x2="318" y2="240"/>
+<line class="e" x1="318" y1="240" x2="380" y2="240"/>
+<line class="e" x1="380" y1="240" x2="442" y2="240"/>
+<circle class="nw" cx="70" cy="190" r="19"/>
+<text class="s c" x="70" y="194">root</text>
+<circle class="nb" cx="132" cy="190" r="19"/>
+<text class="t c m" x="132" y="195" style="font-weight:700">m</text>
+<circle class="nb" cx="194" cy="190" r="19"/>
+<text class="t c m" x="194" y="195" style="font-weight:700">o</text>
+<circle class="nb" cx="256" cy="140" r="19"/>
+<text class="t c m" x="256" y="145" style="font-weight:700">u</text>
+<circle class="nb" cx="318" cy="140" r="19"/>
+<text class="t c m" x="318" y="145" style="font-weight:700">s</text>
+<circle class="ng" cx="380" cy="140" r="19"/>
+<circle cx="380" cy="140" r="15" fill="none" stroke="#2e9e5b" stroke-width="1.3"/>
+<text class="t c m" x="380" y="145" style="font-weight:700">e</text>
+<circle class="nb" cx="442" cy="140" r="19"/>
+<text class="t c m" x="442" y="145" style="font-weight:700">p</text>
+<circle class="nb" cx="504" cy="140" r="19"/>
+<text class="t c m" x="504" y="145" style="font-weight:700">a</text>
+<circle class="ng" cx="566" cy="140" r="19"/>
+<circle cx="566" cy="140" r="15" fill="none" stroke="#2e9e5b" stroke-width="1.3"/>
+<text class="t c m" x="566" y="145" style="font-weight:700">d</text>
+<circle class="nb" cx="256" cy="240" r="19"/>
+<text class="t c m" x="256" y="245" style="font-weight:700">b</text>
+<circle class="nb" cx="318" cy="240" r="19"/>
+<text class="t c m" x="318" y="245" style="font-weight:700">i</text>
+<circle class="nb" cx="380" cy="240" r="19"/>
+<text class="t c m" x="380" y="245" style="font-weight:700">l</text>
+<circle class="ng" cx="442" cy="240" r="19"/>
+<circle cx="442" cy="240" r="15" fill="none" stroke="#2e9e5b" stroke-width="1.3"/>
+<text class="t c m" x="442" y="245" style="font-weight:700">e</text>
+<text class="s c" x="380" y="112">end: mouse</text>
+<text class="s c" x="566" y="112">end: mousepad</text>
+<text class="s c" x="442" y="212">end: mobile</text>
+<text class="h" x="20" y="300">Tra cứu trên cây này (chạy bằng template của topic)</text>
+<text class="t m" x="20" y="326">search("mouse")</text><text class="t m" x="190" y="326" style="font-weight:700">True</text><text class="s" x="250" y="326">đi 5 cạnh, node e có end</text>
+<text class="t m" x="20" y="348">search("mous")</text><text class="t m" x="190" y="348" style="font-weight:700">False</text><text class="s" x="250" y="348">tới được node s nhưng end = False</text>
+<text class="t m" x="20" y="370">starts_with("mo")</text><text class="t m" x="190" y="370" style="font-weight:700">True</text><text class="s" x="250" y="370">tới được node o là đủ</text>
+<text class="t m" x="20" y="392">starts_with("x")</text><text class="t m" x="190" y="392" style="font-weight:700">False</text><text class="s" x="250" y="392">root không có cạnh x: rơi khỏi cây</text>
+<text class="t" x="20" y="440">13 node thay vì 19 chữ cái vì "mo" chỉ lưu một lần. Tra từ dài L tốn O(L), không phụ thuộc số từ trong trie.</text>
+</svg>

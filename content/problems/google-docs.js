@@ -4,7 +4,7 @@ BK.problem({
   title: "Collaborative Editor (Google Docs)",
   hi: "google-docs",
   summary: "Nhiều người gõ cùng lúc trên một tài liệu, ai cũng thấy ngay và cuối cùng hội tụ cùng một nội dung.",
-  topics: ["networking", "consistent-hashing", "patterns"],
+  topics: ["networking", "consistent-hashing", "pattern-realtime", "pattern-contention"],
   fr: [
     "Tạo tài liệu",
     "Nhiều người sửa đồng thời",
@@ -147,11 +147,11 @@ BK.problem({
       q: "Scale hàng triệu doc?",
       bad: "Một server giữ mọi doc.",
       good: "Nhiều server + pub/sub chuyển op giữa các server.",
-      great: "Consistent hashing docId → server (ZooKeeper quản lý membership): người cùng doc về cùng server để OT tại một chỗ.",
+      great: "Consistent hashing docId → server (ZooKeeper quản lý membership): người cùng doc về cùng server để OT tại một chỗ; đổi chủ thì lease + fencing token, client gửi lại op chưa ack.",
       why: {
         bad: "Một máy giới hạn RAM và kết nối, lại là single point of failure.",
         good: "Nhiều server chia tải. Nhưng OT cần một thứ tự duy nhất mỗi doc, nhiều server cùng nhận op phải phối hợp qua mạng, chậm và phức tạp.",
-        great: "Mọi op của doc về đúng một server nên tự xếp thứ tự không cần phối hợp. ZooKeeper giữ membership để LB và server thống nhất doc nào thuộc đâu.",
+        great: "Mọi op của doc về một server nên tự xếp thứ tự; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc đâu. Đổi chủ thì server mới cầm lease kèm fencing token nên server cũ không ghi được; op gửi lại bỏ trùng theo `(clientId, seq)`.",
       },
     },
     {

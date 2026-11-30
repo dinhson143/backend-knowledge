@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải bài grid, topological sort, union-find, Dijkstra",
   needs: ["dsa-trees"],
   tldr: {
-    t: "Năm khuôn: **BFS/DFS** (cả trên grid), **multi-source BFS**, **topological sort**, **union-find**, **Dijkstra**. Graph có thể có cycle nên luôn cần tập `seen`.",
+    t: "Năm khuôn: BFS/DFS (cả trên grid), multi-source BFS, topological sort, union-find, Dijkstra. Graph có thể có cycle nên luôn cần tập `seen`.",
     why: "BFS thăm theo khoảng cách tăng dần nên lần đầu chạm đích là ngắn nhất. BFS/DFS thăm mỗi đỉnh và cạnh một lần: O(V + E).",
   },
   story: {

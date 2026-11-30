@@ -13,7 +13,7 @@ Phần A là kết quả review 39 topic và 13 problem: những gì đã sửa 
 **Trạng thái (2026-11-27, D31):** người dùng đã duyệt toàn bộ phương án mặc định.
 
 - **Đã áp dụng:** Q1–Q27 và Q30, mỗi nhóm một commit trên `sa/content-gaps`.
-- **Hoãn tới giai đoạn 2:** Q28 và Q29.
+- **Hoãn tới giai đoạn 2:** Q28 và Q29. **Đã làm 2026-11-30** trên nhánh `backlog/q29` (D230–D235): trạng thái từng ý ở cột "Trạng thái" của hai bảng "ý còn thiếu" (A2, A4).
 - **Chưa làm:**
   - Q25: hai chỗ phải sửa logic engine (thứ tự khi điểm bằng nhau trong `rplay`, cận `⌊log₂n⌋+1` trong `binary`). Commit Q25 chỉ đổi chuỗi để tránh xung đột với nhánh UX.
   - Q26: nhãn node "Admin" trong sim `cache-write`, vì đổi nhãn kéo theo các bước khác.
@@ -50,8 +50,8 @@ Mỗi dòng gồm vấn đề và **đề xuất mặc định**: nếu người
 | Q25 | Engine (`kgroup`, `rplay`, `binary`, `ring`) | Năm chỗ: crash chưa nhắc `session.timeout.ms` và xử lý lại phần chưa commit; `EVAL` thiếu `numkeys`; điểm bằng nhau xếp khác Redis; cận `⌈log₂n⌉+1`; ring nói key chuyển sang một server dù đang bật vnode. | Sửa chữ trong engine trong một commit riêng (đây là sửa engine, không phải nội dung). |
 | Q26 | Sim nit: `cache-write`, `isolation`, `inverted-index`, `seat` | Write-around thiếu mũi tên `200`; DAX ghi DB trước rồi mới cập nhật cache; undo log chỉ có ở InnoDB; "hash map" nên là "term dictionary"; ghi rõ mức isolation khi Bob nhận "0 row". | Sửa gộp trong một commit. |
 | Q27 | A4 (nit) | Mười nit nhỏ: O(1) trung bình, Powersort, cycle trong đồ thị vô hướng, `put/get`, Aggregate, YAGNI, nhiều index (`yelp`), FAILED quá sớm (`payment`), Stripe webhook retry (`ticketmaster`), Singleton/DI. | Sửa gộp trong một commit. |
-| Q28 | `eks` và chủ đề mới `k8s-core` | Bảng "Object Kubernetes hay dùng" trong `eks` sẽ trùng với `k8s-core` (Phần B, mục 16–20). | Khi có `k8s-core`, `eks` chỉ giữ phần riêng của AWS và link sang `k8s-core`. |
-| Q29 | Hai bảng "ý còn thiếu" (A2 và A4) | Khoảng 24 ý bổ sung vào topic/problem có sẵn (HTTP/2, `202 Accepted`, S3 strong consistency, cache penetration, quorum…). | Làm ở giai đoạn 2, xen kẽ với topic mới; mỗi topic một commit. |
+| Q28 | `eks` và chủ đề mới `k8s-core` | Bảng "Object Kubernetes hay dùng" trong `eks` sẽ trùng với `k8s-core` (Phần B, mục 16–20). | Khi có `k8s-core`, `eks` chỉ giữ phần riêng của AWS và link sang `k8s-core`. **Đã làm**: bảng object đã rút ở PR #4/#8; `7df6abe` bỏ thêm dòng HPA, noisy neighbor, multi-tenant, trỏ sang `k8s-core`/`k8s-operations`; `needs` đã có `k8s-core` (D234). |
+| Q29 | Hai bảng "ý còn thiếu" (A2 và A4) | Khoảng 24 ý bổ sung vào topic/problem có sẵn (HTTP/2, `202 Accepted`, S3 strong consistency, cache penetration, quorum…). | Làm ở giai đoạn 2, xen kẽ với topic mới; mỗi topic một commit. **Đã làm** (`backlog/q29`, D230–D233): 23 dòng đã làm (`cap`, `whatsapp` chỉ một phần vì phần còn lại đã có), 1 dòng bỏ qua (`patterns-gof`, đã có). |
 | Q30 | `kafka` (các câu "mỗi partition một consumer" còn lại), engine `kgroup` | Sau khi có share group, các câu này chỉ đúng với consumer group cổ điển. | Thêm cụm "(consumer group cổ điển)" vào từng câu; không viết lại. |
 
 ### A1. Đã sửa (mỗi loại một commit)
@@ -91,6 +91,8 @@ Năm lỗi lập luận đã sửa trong `c6140d1`:
 **Cách ghi nguồn.** `docs/content-system.md` §6 nói URL nằm trong trường `src`. Nhưng app chỉ render `source` của `diagrams`, không có trường `src` cho point hay why. Vì vậy URL được ghi ngay trong câu, giống các URL đã có trong `kafka`, `redis`, `networking` và `bitly`. **Cần quyết:** thêm trường `src` cho point/why và render nó, hoặc sửa §6 theo cách đang làm.
 
 ### A2. Cần quyết (chưa sửa)
+
+**Trạng thái 2026-11-30 (D235):** đã soát lại từng dòng "Đúng một phần" trên nội dung hiện tại. Hot key (Q6) và L4 TLS (Q9) chưa áp dụng hết, nay đã sửa (`6f13e48`, `b1337ff`); các dòng còn lại đã áp dụng, kể cả sim `container-stack` đã có ECS Managed Instances. Còn lại ngoài phạm vi A2: logic engine của Q25, nhãn "Admin" của Q26, Powersort của Q27.
 
 Các mục dưới đây là lựa chọn thiết kế hoặc cách diễn đạt; phần lớn là nhận định của reviewer, chưa tự kiểm chứng. Riêng sáu khẳng định ở bảng "đã xác minh" cuối mục đã được đối chiếu với trang gốc.
 
@@ -143,25 +145,25 @@ Cả sáu khẳng định đều đúng; không cái nào bị bác bỏ. Hai c�
 
 **Ý còn thiếu, nên bổ sung vào chủ đề có sẵn (không đáng tách chủ đề mới)**
 
-| Chủ đề | Bổ sung |
-|---|---|
-| `networking` | HTTP/2 multiplexing, TLS 1.3 handshake 1-RTT |
-| `api-design` | `202 Accepted` + polling; ETag / `If-Match` cho optimistic concurrency |
-| `blob` | S3 strong read-after-write consistency từ 12/2020; giới hạn request theo prefix |
-| `caching` | Cache penetration (negative cache, Bloom filter); race giữa delete và đọc stale |
-| `sharding` | Global secondary index; quy trình resharding |
-| `cap` | Quorum R + W > N; linearizability khác serializability |
-| `streams` | Số consumer trong consumer group cổ điển ≤ số partition (share group từ Kafka 4.2 thì không); log compaction |
-| `queue` | SQS visibility timeout; lag là tín hiệu để scale |
-| `dist-lock` | Nhả lock bằng compare-and-delete (Lua); gia hạn lease |
-| `dist-cache` | `maxmemory-policy` mặc định `noeviction`; LRU/LFU của Redis là xấp xỉ |
-| problem `rate-limiter` | Lấy thời gian từ `TIME` của Redis thay vì đồng hồ của từng gateway |
-| problem `dropbox` | Dedupe theo hash do client khai là lỗ hổng truy cập, server phải tự tính hash |
-| problem `web-crawler` | DNS cache; chuẩn hoá URL trước khi tra Bloom filter |
-| `concurrency` | `Condition.wait()` phải nằm trong vòng `while` |
-| `code-architecture` | Gốc của từng kiến trúc: Hexagonal (Cockburn), Onion (Palermo), Clean (Martin) |
-| `system-architecture` | Strangler Fig khi tách monolith |
-| `dev-methods` | DDD strategic: context map, Anti-Corruption Layer |
+| Chủ đề | Bổ sung | Trạng thái |
+|---|---|---|
+| `networking` | HTTP/2 multiplexing, TLS 1.3 handshake 1-RTT | Đã làm `764fae2` (gộp ý TCP/UDP để giữ ≤ 7) |
+| `api-design` | `202 Accepted` + polling; ETag / `If-Match` cho optimistic concurrency | Đã làm `97117a6` (gộp hai ý status code) |
+| `blob` | S3 strong read-after-write consistency từ 12/2020; giới hạn request theo prefix | Đã làm `ec9ffe2`; bỏ mốc 12/2020 vì trang AWS không ghi; số mới 3.500 ghi / 11.000 đọc mỗi prefix |
+| `caching` | Cache penetration (negative cache, Bloom filter); race giữa delete và đọc stale | Đã làm `9b2d41a` |
+| `sharding` | Global secondary index; quy trình resharding | Đã làm `f8ec861` |
+| `cap` | Quorum R + W > N; linearizability khác serializability | Linearizability đã làm `431f159`; quorum **bỏ qua**: đã có ở `replication` |
+| `streams` | Số consumer trong consumer group cổ điển ≤ số partition (share group từ Kafka 4.2 thì không); log compaction | Đã làm `7cbc984` (bản ngắn, chi tiết ở `kafka`) |
+| `queue` | SQS visibility timeout; lag là tín hiệu để scale | Đã làm `f963323` |
+| `dist-lock` | Nhả lock bằng compare-and-delete (Lua); gia hạn lease | Đã làm `20cf57a` |
+| `dist-cache` | `maxmemory-policy` mặc định `noeviction`; LRU/LFU của Redis là xấp xỉ | Đã làm `4deaab0` |
+| problem `rate-limiter` | Lấy thời gian từ `TIME` của Redis thay vì đồng hồ của từng gateway | Đã làm `536e44b` |
+| problem `dropbox` | Dedupe theo hash do client khai là lỗ hổng truy cập, server phải tự tính hash | Đã làm `edfa0c1`, `069c169`: dedup giữa các user theo hash server tự tính |
+| problem `web-crawler` | DNS cache; chuẩn hoá URL trước khi tra Bloom filter | Đã làm `4308d7d` |
+| `concurrency` | `Condition.wait()` phải nằm trong vòng `while` | Đã làm `b171510` |
+| `code-architecture` | Gốc của từng kiến trúc: Hexagonal (Cockburn), Onion (Palermo), Clean (Martin) | Đã làm `96660ac` |
+| `system-architecture` | Strangler Fig khi tách monolith | Đã làm `b882264` |
+| `dev-methods` | DDD strategic: context map, Anti-Corruption Layer | Đã làm `7a3d09b` |
 
 Trong bảng trên, "rate limiting phân tán" được ghép vào problem `rate-limiter` (đã có sim `token-bucket`), không tách thành topic.
 
@@ -198,7 +200,7 @@ Trong bảng trên, "rate limiting phân tán" được ghép vào problem `rate
 | `bigo` | "Timsort": từ Python 3.11, CPython dùng merge policy Powersort, vẫn thuộc họ Timsort. |
 | `algo` | Quy tắc "gặp lại đỉnh đang trên stack đệ quy là có cycle" chỉ đúng với đồ thị có hướng. Đồ thị vô hướng phải dùng "đã thăm và không phải cha". |
 | `concurrency` | Cột Python ghi `put()`/`take()` theo tên Java. `queue.Queue` của Python dùng `put()`/`get()`. |
-| `dev-methods` | Aggregate là cụm entity **và value object**. |
+| `dev-methods` | Aggregate là cụm entity **và value object**. Bị mất khi viết gọn (PR #8), sửa lại ở `7a3d09b`. |
 | `principles-other` | Câu "khoảng một nửa số đó không bao giờ được dùng" là số liệu không có nguồn. |
 | `yelp` (deep dive) | "Planner chỉ dùng tốt được một index" sai: PostgreSQL gộp được nhiều index bằng BitmapAnd/Or. |
 | `payment` | Đánh dấu FAILED ngay khi network trả "không tìm thấy". Request tới muộn vẫn có thể thành công, nên chỉ đánh dấu FAILED sau cửa sổ idempotency hoặc sau khi void. |
@@ -207,15 +209,15 @@ Trong bảng trên, "rate limiting phân tán" được ghép vào problem `rate
 
 **Ý còn thiếu ở problem và LLD**, có thể đưa vào mục bổ sung ở A2:
 
-| Chỗ | Ý còn thiếu |
-|---|---|
-| `whatsapp` | Inbox theo từng thiết bị, presence, mã hoá đầu cuối |
-| `uber` | Shard theo ô H3/geohash, thành phố nóng |
-| `news-feed` | Bỏ fan-out cho user không hoạt động; backfill feed khi follow mới |
-| `google-docs` | Fencing token hoặc lease theo doc khi đổi chủ server; client gửi lại op chưa ack, dedupe theo `(clientId, seq)` |
-| `ticketmaster` | Kiểm lock còn giữ trước khi tạo PaymentIntent |
-| `solid` | SRP theo cách nói sau này của Martin: "một actor" |
-| `patterns-gof` | Thiếu Adapter, Composite và Chain of Responsibility, dù `lld-problems-list` có dùng |
+| Chỗ | Ý còn thiếu | Trạng thái |
+|---|---|---|
+| `whatsapp` | Inbox theo từng thiết bị, presence, mã hoá đầu cuối | Mã hoá đầu cuối đã làm `62e8ec8`; inbox theo device và presence **bỏ qua**: đã có |
+| `uber` | Shard theo ô H3/geohash, thành phố nóng | Đã làm `e64f13e` (trước đó chỉ shard theo thành phố) |
+| `news-feed` | Bỏ fan-out cho user không hoạt động; backfill feed khi follow mới | Đã làm `ee82d5e` |
+| `google-docs` | Fencing token hoặc lease theo doc khi đổi chủ server; client gửi lại op chưa ack, dedupe theo `(clientId, seq)` | Đã làm `8fed97d` |
+| `ticketmaster` | Kiểm lock còn giữ trước khi tạo PaymentIntent | Đã làm `75d98dc` |
+| `solid` | SRP theo cách nói sau này của Martin: "một actor" | Đã làm `560c37d`; bài blog của Martin nói "people", nên viết "một nhóm người" |
+| `patterns-gof` | Thiếu Adapter, Composite và Chain of Responsibility, dù `lld-problems-list` có dùng | **Bỏ qua**: đã có cả ba (Q17) |
 
 ---
 

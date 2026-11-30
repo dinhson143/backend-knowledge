@@ -3,10 +3,10 @@ BK.topic({
   track: "cloud",
   section: "cloud-containers",
   title: "EKS chuyên sâu",
-  goal: "Hiểu EKS quản lý gì, bạn quản lý gì và scale 3 lớp",
+  goal: "Hiểu EKS quản lý gì, bạn quản lý gì và scale 2 lớp",
   needs: ["ecs", "k8s-core"],
   tldr: {
-    t: "EKS là **Kubernetes do AWS quản lý**: AWS chạy control plane đa AZ, tính phí theo giờ mỗi cluster. Mạnh ở hệ sinh thái và chạy được ngoài AWS, đổi lại vận hành phức tạp hơn ECS.",
+    t: "EKS là **Kubernetes do AWS quản lý**: control plane đa AZ, phí theo giờ mỗi cluster. Hệ sinh thái mạnh, chạy được ngoài AWS; vận hành phức tạp hơn ECS.",
     why: "API server và etcd là thành phần riêng của mỗi cluster nên AWS tính phí. API chuẩn nên manifest, Helm chart mang sang GKE/AKS được, kèm toàn bộ độ phức tạp của Kubernetes.",
   },
   story: {
@@ -31,7 +31,7 @@ BK.topic({
           {
             cells: [
               "Managed node group",
-              "EKS quản ASG; bạn chọn instance, cập nhật AMI",
+              "EKS quản ASG; bạn chọn instance, nâng AMI",
               "Vẫn trả EC2; rolling update tự động",
             ],
             why: "EKS tạo node mới, cordon, evict pod theo PodDisruptionBudget, rồi xoá node cũ.",
@@ -48,7 +48,7 @@ BK.topic({
             cells: [
               "Auto Mode",
               "AWS quản cả node (dựa trên Karpenter)",
-              "Ít vận hành nhất; có phí quản lý thêm",
+              "Ít vận hành nhất; thêm phí quản lý",
             ],
             why: "AWS chạy sẵn Karpenter, VPC CNI, CoreDNS, tự chọn, vá, thay node. Phí tính thêm theo mỗi instance, trên giá EC2.",
           },
@@ -56,7 +56,7 @@ BK.topic({
             cells: [
               "Karpenter",
               "Bạn cài (có sẵn trong Auto Mode)",
-              "Tạo node vừa khít pod Pending trong khoảng một phút",
+              "Tạo node khít pod Pending, khoảng một phút",
             ],
             why: "Cluster Autoscaler chỉ tăng size node group có sẵn; Karpenter đọc yêu cầu pod rồi gọi EC2 Fleet API chọn instance. Nó cũng gom pod để xoá node thừa (consolidation).",
           },
@@ -66,7 +66,7 @@ BK.topic({
     {
       title: "Object Kubernetes: phần riêng trên AWS",
       points: [
-        "Object chuẩn hoạt động như mọi cluster, xem **Kubernetes cốt lõi** (`k8s-core`). Bảng dưới chỉ giữ chỗ EKS khác hoặc thêm.",
+        "Object chuẩn, namespace xem `k8s-core`; HPA, requests/limits xem `k8s-operations`. Bảng dưới chỉ giữ chỗ EKS khác hoặc thêm.",
       ],
       table: {
         head: ["Object", "Trên EKS"],
@@ -82,10 +82,6 @@ BK.topic({
           {
             cells: ["Secret", "Từ 1.28, envelope-encrypt bằng KMS"],
             why: "Kubernetes gốc chỉ lưu base64 trong etcd; EKS từ 1.28 mặc định mã hoá mọi dữ liệu API bằng KMS (https://docs.aws.amazon.com/eks/latest/userguide/envelope-encryption.html). Secrets Manager qua CSI driver vẫn hữu ích khi cần xoay vòng tập trung.",
-          },
-          {
-            cells: ["HPA", "Tăng giảm pod theo CPU hoặc metric tuỳ chỉnh"],
-            why: "Mặc định mỗi 15 giây tính `desired = ceil(current × metric / target)` (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). HPA thường không về 0, nên KEDA lo scale theo queue và scale-to-zero.",
           },
           {
             cells: ["DaemonSet", "Không chạy trên Fargate"],
@@ -113,7 +109,7 @@ BK.topic({
           why: "Access Entries quản qua EKS API nên không lo sửa nhầm `aws-auth` rồi khoá cả admin ra ngoài.",
         },
         {
-          t: "**Pod gọi AWS**: gắn IAM role cho ServiceAccount qua **EKS Pod Identity** hoặc **IRSA**. Không đặt access key trong pod.",
+          t: "Pod gọi AWS: gắn IAM role cho ServiceAccount qua **EKS Pod Identity** hoặc **IRSA**. Không đặt access key trong pod.",
           why: "Pod Identity không cần OIDC provider và trust policy từng cluster như IRSA. Agent là DaemonSet nên pod Fargate phải dùng IRSA (https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html).",
         },
         {
@@ -123,19 +119,19 @@ BK.topic({
       ],
     },
     {
-      title: "Scaling 3 lớp",
+      title: "Scaling 2 lớp: pod và node",
       points: [
         {
-          t: "**HPA** chỉnh số pod theo metric; **KEDA** scale theo sự kiện (độ dài SQS, Kafka lag), kể cả về 0.",
+          t: "**KEDA** scale pod theo sự kiện (độ dài SQS, Kafka lag), kể cả về 0. HPA cơ bản xem Chạy ổn định trên Kubernetes.",
           why: "HPA phản ứng sau khi tải đã tăng. KEDA đọc thẳng nguồn sự kiện nên scale trước khi CPU tăng.",
         },
         {
-          t: "**VPA**: gợi ý hoặc tự chỉnh CPU/RAM requests.",
+          t: "**VPA** (vẫn ở lớp pod, scale dọc): gợi ý hoặc tự chỉnh CPU/RAM requests.",
           why: "Requests cao thì phí node, thấp thì OOMKill/throttle. Không dùng VPA auto cùng HPA trên cùng metric CPU vì chỉnh đè nhau.",
         },
         {
           t: "**Node**: Karpenter (hoặc Cluster Autoscaler) thêm node khi có pod Pending, gom pod và xoá node thừa.",
-          why: "HPA tạo pod mà node đầy thì pod nằm Pending, nên cần lớp thứ ba.",
+          why: "HPA tạo pod mà node đầy thì pod nằm Pending, nên cần lớp thứ hai. Kubernetes chia autoscaling thành workload (ngang, dọc) và hạ tầng node (https://kubernetes.io/docs/concepts/workloads/autoscaling/).",
         },
       ],
     },
@@ -159,18 +155,7 @@ BK.topic({
     {
       title: "Câu hỏi hay bị hỏi sâu",
       points: [
-        {
-          t: "**Pod Pending**: thiếu CPU/RAM, hết IP subnet, hoặc nodeSelector/taint không khớp.",
-          why: "Scheduler chỉ đặt pod lên node đủ `requests` và khớp điều kiện. `kubectl describe pod` cho biết lý do.",
-        },
-        {
-          t: "**Noisy neighbor**: luôn đặt `requests` và `limits`; ResourceQuota theo namespace.",
-          why: "Scheduler xếp theo `requests`, còn `limits` chặn mức dùng thật. Thiếu cả hai thì một pod có thể ăn hết node.",
-        },
-        {
-          t: "**Multi-tenant**: namespace + RBAC + NetworkPolicy + ResourceQuota; cần cách ly mạnh thì tách cluster.",
-          why: "Đó chỉ là cách ly mềm: chung kernel và control plane, container escape vẫn chạm tenant khác.",
-        },
+        "**Pod Pending** riêng trên EKS: hết IP subnet do VPC CNI. Nguyên nhân chung (requests, taint) xem Chạy ổn định trên Kubernetes.",
         {
           t: "**Stateful**: EBS chỉ gắn trong 1 AZ; cân nhắc EFS hoặc dịch vụ managed (RDS, MSK).",
           why: "Pod lên node AZ khác sẽ không mount được và nằm Pending. EFS đa AZ; RDS tự lo HA.",

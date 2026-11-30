@@ -1,7 +1,7 @@
 BK.sim({
   id: "saga",
   title: "Saga: rollback khi bước 3 thất bại",
-  topics: ["patterns"],
+  topics: ["pattern-multi-step", "patterns"],
   scenario: "Đặt hàng qua 3 service (tạo order, trừ tiền, giữ hàng) nhưng kho đã hết.",
   context: "Mỗi service có DB riêng nên không có `ROLLBACK` xuyên service; Saga gắn cho mỗi bước một **compensating action**. Theo dõi trạng thái dưới Order Svc và Payment Svc đi từ PENDING, charged sang CANCELLED, refunded; variant 1 dùng orchestrator, variant 2 dùng choreography qua Kafka.",
   nodes: [

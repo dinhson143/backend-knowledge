@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận ra check-then-act và phân biệt race condition với data race",
   needs: ["thr-thread-vs-process"],
   tldr: {
-    t: "**Race condition**: kết quả phụ thuộc thứ tự chạy xen kẽ. Hai dạng hay gặp: **read-modify-write** và **check-then-act**. **Data race** hẹp hơn: truy cập cùng ô nhớ, có ghi, không đồng bộ.",
+    t: "**Race condition**: kết quả phụ thuộc thứ tự chạy xen kẽ. Hai dạng hay gặp: read-modify-write và check-then-act. **Data race** hẹp hơn: cùng ô nhớ, có ghi, không đồng bộ.",
     why: "Race condition là lỗi logic, data race là lỗi đồng bộ bộ nhớ (https://go.dev/ref/mem). Lock từng truy cập sửa được data race, chưa chắc sửa được race condition.",
   },
   story: {

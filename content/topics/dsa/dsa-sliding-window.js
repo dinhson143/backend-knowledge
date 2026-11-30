@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải bài chuỗi con dài nhất bằng cửa sổ co giãn",
   needs: ["dsa-two-pointers"],
   tldr: {
-    t: "Cửa sổ `[left, right]` trên **đoạn liên tiếp**: `right` mở rộng, `left` co khi vi phạm, bộ đếm giữ trạng thái. Hai dạng: **cố định k** và **co giãn**. O(n).",
+    t: "Cửa sổ `[left, right]` trên **đoạn liên tiếp**: `right` mở rộng, `left` co khi vi phạm, bộ đếm giữ trạng thái. Hai dạng: cố định k và co giãn. O(n).",
     why: "Thêm một phần tử phải, bớt một trái, cập nhật O(1). `left` chỉ tăng nên vòng `while` cả bài chạy tối đa n lần.",
   },
   story: {
@@ -106,11 +106,17 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         { t: "**Dùng cửa sổ khi có số âm**, như \"tổng bằng k\".", why: "Thêm phần tử có thể làm tổng giảm nên không biết lúc nào co. Dùng prefix sum + hash map." },
-        "**Cập nhật đáp án sai chỗ**: dài nhất cập nhật **sau** vòng co, ngắn nhất cập nhật **trong** vòng co.",
+        "Cập nhật đáp án sai chỗ: dài nhất cập nhật **sau** vòng co, ngắn nhất cập nhật **trong** vòng co.",
         "**Quên bỏ phần tử khỏi trạng thái khi tăng `left`**: bộ đếm lệch, có thể lặp vô hạn hoặc co quá tay.",
         "**Off-by-one**: độ dài `[left, right]` là `right - left + 1`.",
         { t: "**So hai `dict` mỗi bước** trong bài anagram tốn O(σ).", why: "26 chữ cái thì ổn; σ lớn thì giữ biến \"số ký tự đã khớp\" cập nhật O(1)." },
       ],
+    },
+  ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-sliding-window-steps.svg",
+      caption: "Trên \"abcabcbb\", right tiến từng ô còn left chỉ tiến khi gặp ký tự trùng, nên mỗi ký tự vào và ra cửa sổ tối đa một lần.",
     },
   ],
   tips: [

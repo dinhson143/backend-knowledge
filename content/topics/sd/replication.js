@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn leader–follower, multi-leader hay quorum và xử lý replica lag",
   needs: ["core-db", "cap"],
   tldr: {
-    t: "Replication giữ nhiều bản sao để **chịu lỗi** và **scale đọc**. Đồng bộ: an toàn, ghi chậm. Bất đồng bộ (mặc định PostgreSQL): nhanh, nhưng failover có thể mất commit cuối.",
+    t: "Replication giữ nhiều bản sao để **chịu lỗi** và **scale đọc**. Đồng bộ: an toàn, ghi chậm. Bất đồng bộ (mặc định PostgreSQL): nhanh, failover có thể mất commit cuối.",
     why: "Mọi đánh đổi đến từ một câu hỏi: leader trả \"ok\" **trước** hay **sau** khi bản sao có thay đổi. Trả trước thì leader chết đúng lúc đó là mất.",
   },
   story: {
@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Multi-leader", "Mỗi region một leader", "Ghi nhiều region, app offline-first", "Hai nơi sửa cùng bản ghi: xung đột"],
-        why: "PostgreSQL logical replication hai chiều (`origin = none`) hiện **luôn áp** thay đổi đến, chỉ ghi nhận `update_origin_differs`; trùng unique key thì dừng replication tới khi sửa tay (https://www.postgresql.org/docs/current/logical-replication-conflicts.html).",
+        why: "PostgreSQL logical replication hai chiều (`origin = none`) hiện **luôn áp** thay đổi đến, chỉ ghi `update_origin_differs`; trùng unique key thì dừng tới khi sửa tay (https://www.postgresql.org/docs/current/logical-replication-conflicts.html).",
       },
       {
         cells: ["Leaderless (kiểu Dynamo)", "Client ghi vào nhiều node", "Luôn ghi được (Dynamo, Cassandra)", "Đọc hỏi nhiều node; giải bằng version, LWW"],
@@ -40,15 +40,15 @@ BK.topic({
   },
   points: [
     {
-      t: "**PostgreSQL** mặc định **bất đồng bộ**, trễ thường dưới 1 giây. Bật đồng bộ bằng `synchronous_standby_names`; `synchronous_commit` chọn mức chờ: `remote_write`, `on` (flush đĩa), `remote_apply` (áp xong).",
+      t: "**PostgreSQL** mặc định **bất đồng bộ**, trễ thường dưới 1 giây. Bật đồng bộ qua `synchronous_standby_names`; `synchronous_commit` chọn mức: `remote_write`, `on` (flush), `remote_apply` (áp xong).",
       why: "`remote_apply` cho đọc standby thấy ngay nhưng commit chậm hơn nhiều; đặt được theo từng transaction (https://www.postgresql.org/docs/current/runtime-config-wal.html, https://www.postgresql.org/docs/current/warm-standby.html).",
     },
     {
-      t: "**Replica lag gây bất thường khi đọc**: sửa xong reload không thấy (vi phạm **read-your-writes**); hai lần đọc rơi vào hai replica làm dữ liệu quay ngược (vi phạm **monotonic reads**).",
+      t: "Replica lag gây lỗi đọc: sửa xong reload không thấy (vi phạm **read-your-writes**); đọc hai replica thấy dữ liệu lùi (vi phạm **monotonic reads**).",
       why: "Mỗi replica áp log tới một vị trí khác nhau. Lỗi chỉ hiện khi lag tăng lúc tải cao, nên khó tái hiện (https://jepsen.io/consistency/models/monotonic-reads).",
     },
     {
-      t: "**Chữa**: đọc từ leader vài giây sau khi ghi, hoặc chờ replica áp tới LSN của lần ghi. PostgreSQL 19: `pg_current_wal_insert_lsn()` rồi `WAIT FOR LSN '…'` trên standby. Monotonic reads: gắn user vào một replica.",
+      t: "**Chữa**: đọc leader vài giây sau ghi, hoặc standby chờ tới LSN lần ghi (PostgreSQL 19: `WAIT FOR LSN`). Monotonic reads: mỗi user một replica.",
       why: "Route theo thời gian là đoán, lag vượt ngưỡng là lỗi quay lại. So LSN thì chắc chắn.",
     },
     {
@@ -60,11 +60,11 @@ BK.topic({
       why: "Hai lịch sử khác nhau không gộp tự động được. Chặn bằng tắt máy, rút IP, fencing token, hoặc chỉ leader được đa số công nhận mới ghi.",
     },
     {
-      t: "**Quorum R + W > N**: ghi thành công khi W node xác nhận, đọc hỏi R node. Dynamo dùng **sloppy quorum** và **hinted handoff** để luôn ghi được.",
+      t: "**Quorum R + W > N**: ghi xong khi W node xác nhận, đọc hỏi R node. Dynamo luôn ghi được nhờ **sloppy quorum** và hinted handoff.",
       why: "Tập đọc và tập ghi luôn giao nhau một node. Sloppy quorum ghi vào node thay thế nên phá điều kiện này tới khi handoff xong.",
     },
     {
-      t: "**Xung đột**: **LWW** đơn giản nhưng âm thầm bỏ ghi; **vector clock** phát hiện ghi đồng thời và trả cả hai cho app gộp (giỏ hàng Dynamo); **CRDT** tự gộp được.",
+      t: "Xung đột: **LWW** gọn nhưng âm thầm mất ghi; **vector clock** thấy ghi đồng thời, để app gộp (giỏ hàng Dynamo); CRDT tự gộp.",
       why: "Hai ghi đồng thời không cái nào thật sự \"sau\", timestamp chỉ chọn theo đồng hồ lệch nhau.",
     },
   ],
@@ -89,7 +89,7 @@ BK.topic({
   },
   tips: [
     "Vẽ \"Primary + 2 Read Replica\" thì nói luôn: đồng bộ hay không, failover mất tối đa bao nhiêu, luồng nào cần **read-your-writes**.",
-    "Replication để **chịu lỗi và scale đọc**, sharding để **scale ghi và dung lượng**. Hệ lớn dùng cả hai.",
+    "Hệ lớn dùng cả hai: replication để **chịu lỗi và scale đọc**, sharding để **scale ghi và dung lượng**.",
   ],
   cards: [
     [
@@ -105,5 +105,5 @@ BK.topic({
       "Có. Xoá nhầm hay migration hỏng cũng được replicate. Backup + WAL archive mới quay về trước sự cố.",
     ],
   ],
-  related: ["cap", "kafka-acks", "redis-cluster", "redlock"],
+  related: ["cap", "split-brain", "kafka-acks", "redis-cluster", "redlock"],
 });

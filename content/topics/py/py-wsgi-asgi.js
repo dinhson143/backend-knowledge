@@ -8,11 +8,11 @@ BK.topic({
   goal: "Chọn WSGI hay ASGI và tính số process, thread, event loop cho app server Python",
   needs: ["py-asyncio", "py-threading-multiprocessing"],
   tldr: {
-    t: "**WSGI**: mỗi request giữ một thread tới khi xong, đồng thời = process × thread. **ASGI**: coroutine trên **event loop**, giữ nghìn kết nối chờ I/O và WebSocket. Gunicorn cho WSGI, Uvicorn cho ASGI.",
+    t: "**WSGI**: mỗi request chiếm trọn một thread, đồng thời = process × thread. **ASGI**: coroutine trên event loop, giữ nghìn kết nối chờ I/O và WebSocket. Gunicorn cho WSGI, Uvicorn cho ASGI.",
     why: "WSGI app là callable trả iterable bytes (https://peps.python.org/pep-3333/). ASGI ra đời vì WebSocket không theo mẫu request/response (https://asgi.readthedocs.io/en/latest/specs/main.html).",
   },
   story: {
-    problem: "4 worker `sync` cùng chờ API đối tác 3 giây, request trang chủ 5 ms phải xếp hàng 3 giây dù CPU rảnh.",
+    problem: "4 worker `sync` chờ API đối tác 3 giây, request trang chủ 5 ms phải xếp hàng 3 giây dù CPU rảnh.",
     idea: "Việc chờ I/O cần thêm chỗ chờ (thread, greenlet, event loop); việc nặng CPU mới cần thêm process.",
     tradeoff: "ASGI chỉ lợi khi cả đường đi async; một lệnh blocking chặn **mọi** request của worker.",
   },
@@ -133,6 +133,13 @@ BK.topic({
     },
     "**CPU-bound trong ASGI** — tính nặng trong `async def` chặn loop như `time.sleep`; đẩy sang `ProcessPoolExecutor` hoặc job queue, thread pool không cứu được vì GIL.",
     "**WSGI không có WebSocket chuẩn** — một lời gọi trả một response; dùng ASGI hoặc service riêng. `gevent` hỗ trợ nhưng ngoài chuẩn (https://asgi.readthedocs.io/en/latest/specs/main.html).",
+  ],
+  diagrams: [
+    {
+      src: "content/svg/py-wsgi-asgi-workers.svg",
+      caption: "Worker WSGI giữ một thread cho mỗi request đang chờ I/O; worker ASGI giữ hàng nghìn coroutine trên một event loop nhưng một lệnh blocking chặn cả worker.",
+      source: "https://gunicorn.org/design/",
+    },
   ],
   tips: [
     "Câu \"bao nhiêu worker\": `(2 × core) + 1` chỉ là điểm bắt đầu; chỉnh theo CPU, p99, hàng chờ, RAM, và hỏi lại app I/O-bound hay CPU-bound.",

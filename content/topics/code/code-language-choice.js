@@ -44,7 +44,7 @@ BK.topic({
       why: "Interviewer chấm tư duy và độ trôi chảy, không chấm lựa chọn ngôn ngữ.",
     },
     "**Backend hay bị hỏi chéo**: chọn Java thì có thể bị hỏi tiếp `HashMap`, GC, thread, nên chọn ngôn ngữ mình nắm sâu nhất.",
-    "**Trang ghi nhớ**: tự viết từ trí nhớ cách khởi tạo, thao tác, độ phức tạp, sort nhiều khoá, đổi min ↔ max heap.",
+    "**Trang ghi nhớ**: tự viết từ trí nhớ cách khởi tạo, thao tác, độ phức tạp, sort nhiều khoá, đổi min heap sang max heap.",
     {
       t: "**Chi phí ẩn**: `s + c` trong vòng lặp tạo chuỗi mới; slicing `a[1:]` là O(n); `bisect.insort` tìm O(log n) nhưng chèn O(n).",
       why: "Interviewer hay hỏi \"dòng này tốn bao nhiêu?\" đúng ở chỗ ngôn ngữ giấu chi phí (https://docs.python.org/3/library/bisect.html).",

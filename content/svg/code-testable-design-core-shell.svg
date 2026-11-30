@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lõi thuần is_happy_hour(now) ở giữa, vỏ I/O mỏng OrderService bao ngoài; hai seam clock và repo nhận qua constructor: production cắm datetime.now và repo thật, test cắm giờ cố định và InMemoryRepo</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .shell { fill: #fef3e2; stroke: #d97706; stroke-width: 1.4; }
+      .core { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.6; }
+      .port { fill: #ffffff; stroke: #6366f1; stroke-width: 1.6; }
+      .prod { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .test { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .pl { font-size: 11px; font-weight: 700; fill: #4f46e5; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Lõi thuần, vỏ mỏng, phụ thuộc cắm qua seam</text>
+
+  <!-- Vỏ -->
+  <rect class="shell" x="200" y="50" width="360" height="210" rx="16"/>
+  <text class="tb" x="216" y="74">Vỏ I/O mỏng: <tspan class="code" style="font-size:12.5px">OrderService.place()</tspan></text>
+  <text class="s" x="216" y="92">đọc <tspan class="code" style="font-size:11.5px;fill:#64748b">clock()</tspan> → gọi lõi → <tspan class="code" style="font-size:11.5px;fill:#64748b">repo.save()</tspan></text>
+
+  <!-- Lõi -->
+  <rect class="core" x="270" y="110" width="220" height="104" rx="12"/>
+  <text class="tb" x="284" y="132">Lõi thuần</text>
+  <text class="code" x="284" y="154">is_happy_hour(now)</text>
+  <text class="code" x="284" y="172">17 &lt;= now.hour &lt; 19</text>
+  <text class="s" x="284" y="196">không I/O, không gọi now()</text>
+  <text class="s" x="216" y="246">constructor nhận <tspan class="code" style="font-size:11.5px;fill:#64748b">repo</tspan>, <tspan class="code" style="font-size:11.5px;fill:#64748b">clock</tspan> từ ngoài</text>
+
+  <!-- Seam -->
+  <rect class="port" x="168" y="142" width="64" height="38" rx="8"/>
+  <text class="pl" x="200" y="156" text-anchor="middle">SEAM</text>
+  <text class="code" x="200" y="172" text-anchor="middle">clock</text>
+  <rect class="port" x="528" y="142" width="64" height="38" rx="8"/>
+  <text class="pl" x="560" y="156" text-anchor="middle">SEAM</text>
+  <text class="code" x="560" y="172" text-anchor="middle">repo</text>
+
+  <!-- Cắm bên trái: clock -->
+  <rect class="prod" x="20" y="78" width="130" height="50" rx="8"/>
+  <text class="s" x="32" y="96">Production</text>
+  <text class="code" x="32" y="116">datetime.now</text>
+  <rect class="test" x="20" y="196" width="130" height="50" rx="8"/>
+  <text class="s" x="32" y="214" style="fill:#0f7a5f">Test: giờ cố định</text>
+  <text class="code" x="32" y="234">at(18)</text>
+  <path d="M150,103 C162,103 150,155 166,155" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M150,221 C162,221 150,168 166,168" stroke="#14a37f" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+
+  <!-- Cắm bên phải: repo -->
+  <rect class="prod" x="610" y="78" width="130" height="50" rx="8"/>
+  <text class="s" x="622" y="96">Production</text>
+  <text class="code" x="622" y="116">PostgresRepo</text>
+  <rect class="test" x="610" y="196" width="130" height="50" rx="8"/>
+  <text class="s" x="622" y="214" style="fill:#0f7a5f">Test: fake dùng dict</text>
+  <text class="code" x="622" y="234">InMemoryRepo</text>
+  <path d="M610,103 C598,103 610,155 594,155" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M610,221 C598,221 610,168 594,168" stroke="#14a37f" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+
+  <!-- Nối dây -->
+  <text class="tb" x="20" y="292">Chỗ nối dây quyết định cắm gì</text>
+  <rect class="prod" x="20" y="302" width="350" height="34" rx="8"/>
+  <text class="s" x="32" y="323">main:</text><text class="code" x="72" y="323">OrderService(PostgresRepo(), now)</text>
+  <rect class="test" x="390" y="302" width="350" height="34" rx="8"/>
+  <text class="s" x="402" y="323" style="fill:#0f7a5f">test:</text><text class="code" x="440" y="323">OrderService(InMemoryRepo(), at(18))</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="352" width="720" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="376"><tspan class="tb" style="fill:#0f7a5f">Lõi</tspan>: test bằng assert trên giá trị, không cần fake, không patch.</text>
+  <text class="t" x="34" y="398"><tspan class="tb" style="fill:#b45309">Vỏ</tspan>: vài test cắm fake qua seam; fake (<tspan class="code" style="font-size:12.5px">dict</tspan>) không vỡ khi refactor như mock kiểm từng lời gọi.</text>
+  <text class="t" x="34" y="420"><tspan class="tb" style="fill:#4f46e5">Seam</tspan> (Michael Feathers): chỗ đổi được hành vi mà không sửa code tại đó;</text>
+  <text class="t" x="34" y="440">ở đây là tham số của constructor.</text>
+</svg>

@@ -6,11 +6,11 @@ BK.topic({
   goal: "Chọn ECS hay EKS theo team, hệ sinh thái và chi phí vận hành",
   needs: ["eks"],
   tldr: {
-    t: "Mặc định **ECS + Fargate** khi team nhỏ, chỉ AWS. Chọn **EKS** khi team quen Kubernetes, cần hệ sinh thái K8s, chạy ngoài AWS, hoặc có platform team. Fargate hay EC2 là **quyết định thứ hai**.",
+    t: "Team nhỏ, chỉ AWS: mặc định **ECS + Fargate**. Chọn **EKS** khi quen Kubernetes, cần hệ sinh thái K8s, chạy ngoài AWS hoặc có platform team. Fargate hay EC2 chọn sau.",
     why: "ECS không có control plane tính phí và không có version cluster phải nâng. Fargate/EC2 dùng chung cho cả hai nên quyết định tách riêng.",
   },
   story: {
-    problem: "Team 5 người chọn EKS rồi mất một người lo nâng version; công ty 20 team chọn ECS rồi tự xây lại Helm, ArgoCD.",
+    problem: "Team 5 người chọn EKS, mất một người lo nâng version; công ty 20 team chọn ECS, tự xây lại Helm, ArgoCD.",
     idea: "Chọn orchestrator theo năng lực team và nhu cầu thật; compute chọn riêng theo tải và chi phí.",
     tradeoff: "ECS đổi tính di động và hệ sinh thái lấy đơn giản; EKS đổi công vận hành lấy linh hoạt.",
   },
@@ -22,7 +22,7 @@ BK.topic({
         why: "EKS chạy Kubernetes upstream được CNCF chứng nhận, nên dùng được mọi công cụ viết cho Kubernetes.",
       },
       {
-        cells: ["Phí control plane", "Không tính", "Theo giờ mỗi cluster; cao hơn khi extended support"],
+        cells: ["Phí control plane", "Không tính", "Theo giờ mỗi cluster; extended support cao hơn"],
         why: "EKS dựng API server và etcd riêng cho mỗi cluster, nên dev, staging, prod nhân phí lên. Bảng giá: https://aws.amazon.com/eks/pricing/, https://aws.amazon.com/ecs/pricing/.",
       },
       {
@@ -119,7 +119,7 @@ BK.topic({
           },
           {
             cells: [
-              "Traffic lẻ tẻ, xử lý ngắn theo sự kiện",
+              "Traffic lẻ tẻ, job ngắn theo sự kiện",
               "Lambda trước tiên",
               "Không cần container thường trực",
             ],

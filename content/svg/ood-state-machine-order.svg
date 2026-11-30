@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Máy trạng thái đơn hàng: chấm đầu sang created, pay sang paid, ship sang shipped, deliver sang delivered rồi trạng thái cuối; cancel từ created hoặc từ paid kèm hoàn tiền sang cancelled rồi trạng thái cuối; cancel khi shipped không có cạnh nên bị từ chối; nhãn cạnh theo dạng trigger [guard] / effect</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .st { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.5; }
+      .fin { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.5; }
+      .can { fill: #fde8e8; stroke: #d64545; stroke-width: 1.5; }
+      .ln { stroke: #334155; stroke-width: 1.5; fill: none; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .sn { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #1f2937; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; font-weight: 600; }
+      .gd { font-size: 11.5px; fill: #7c3aed; }
+      .ef { font-size: 11.5px; fill: #b45309; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Trạng thái đơn hàng: chỉ đi theo cạnh có trong bảng</text>
+
+  <!-- Trạng thái đầu -->
+  <circle cx="80" cy="62" r="9" fill="#1f2937"/>
+  <path class="ln" d="M80,71 L80,118" marker-end="url(#a)"/>
+
+  <!-- Trạng thái -->
+  <rect class="st" x="30" y="120" width="100" height="40" rx="18"/><text class="sn" x="80" y="145" text-anchor="middle">created</text>
+  <rect class="st" x="225" y="120" width="100" height="40" rx="18"/><text class="sn" x="275" y="145" text-anchor="middle">paid</text>
+  <rect class="st" x="420" y="120" width="100" height="40" rx="18"/><text class="sn" x="470" y="145" text-anchor="middle">shipped</text>
+  <rect class="fin" x="615" y="120" width="110" height="40" rx="18"/><text class="sn" x="670" y="145" text-anchor="middle">delivered</text>
+  <rect class="can" x="225" y="262" width="100" height="40" rx="18"/><text class="sn" x="275" y="287" text-anchor="middle">cancelled</text>
+
+  <!-- Cạnh chính -->
+  <path class="ln" d="M130,140 L223,140" marker-end="url(#a)"/>
+  <text class="ev" x="177" y="116" text-anchor="middle">pay</text>
+  <text class="gd" x="177" y="132" text-anchor="middle">[tiền đã về]</text>
+
+  <path class="ln" d="M325,140 L418,140" marker-end="url(#a)"/>
+  <text class="ev" x="372" y="116" text-anchor="middle">ship</text>
+  <text class="gd" x="372" y="132" text-anchor="middle">[kho bàn giao]</text>
+
+  <path class="ln" d="M520,140 L613,140" marker-end="url(#a)"/>
+  <text class="ev" x="567" y="132" text-anchor="middle">deliver</text>
+
+  <!-- Huỷ -->
+  <path class="ln" d="M80,160 L80,282 L223,282" marker-end="url(#a)"/>
+  <text class="ev" x="92" y="272">cancel</text>
+
+  <path class="ln" d="M275,160 L275,260" marker-end="url(#a)"/>
+  <text class="ev" x="284" y="204">cancel</text>
+  <text class="ef" x="284" y="221">/ hoàn tiền</text>
+
+  <!-- Từ chối -->
+  <path d="M470,160 L470,236" stroke="#d64545" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#r)"/>
+  <text class="ev" x="480" y="200" style="fill:#b91c1c">cancel ?</text>
+  <rect x="396" y="240" width="210" height="62" rx="9" fill="#fff7f7" stroke="#e2a3a3" stroke-dasharray="4 3"/>
+  <text class="t" x="408" y="262" style="fill:#b91c1c;font-weight:650">Không có cạnh: từ chối</text>
+  <text class="s" x="408" y="280">ném InvalidTransition;</text>
+  <text class="s" x="408" y="295">trả hàng là sự kiện riêng</text>
+
+  <!-- Trạng thái cuối -->
+  <path class="ln" d="M670,160 L670,212" marker-end="url(#a)"/>
+  <circle cx="670" cy="226" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+  <circle cx="670" cy="226" r="7" fill="#1f2937"/>
+  <path class="ln" d="M275,302 L275,340" marker-end="url(#a)"/>
+  <circle cx="275" cy="354" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+  <circle cx="275" cy="354" r="7" fill="#1f2937"/>
+
+  <!-- Chú giải -->
+  <rect x="20" y="382" width="720" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="42" cy="402" r="7" fill="#1f2937"/>
+  <text class="t" x="56" y="406">trạng thái đầu</text>
+  <circle cx="170" cy="402" r="9" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/><circle cx="170" cy="402" r="5" fill="#1f2937"/>
+  <text class="t" x="186" y="406">trạng thái cuối: không còn cạnh đi ra</text>
+  <text class="t" x="34" y="428">Nhãn cạnh theo UML: <tspan class="ev">trigger</tspan> <tspan class="gd" style="font-size:12.5px">[guard]</tspan> <tspan class="ef" style="font-size:12.5px">/ effect</tspan>; cùng <tspan class="ev">cancel</tspan> nhưng effect khác nhau theo trạng thái nguồn.</text>
+</svg>

@@ -4,7 +4,7 @@ BK.problem({
   title: "Chat App (WhatsApp)",
   hi: "whatsapp",
   summary: "Realtime 2 chiều qua WebSocket, không mất tin khi người nhận offline, scale hàng tỷ kết nối.",
-  topics: ["redis", "patterns", "networking", "queue"],
+  topics: ["redis", "pattern-realtime", "pattern-scaling-writes", "networking", "queue"],
   fr: [
     "Chat 1-1 và nhóm (≤ 100 người)",
     "Gửi/nhận tin realtime",
@@ -136,7 +136,7 @@ BK.problem({
             ],
             set: { inbox: "bob: []", bob: "✓✓ đã nhận", pubsub: "user:bob → Server 2" },
             lesson: "Inbox theo user/device + ack mới đảm bảo giao tin; Pub/Sub chỉ là đường tắt khi người nhận online.",
-            detail: "Subscribe **trước** rồi mới đọc inbox, để tin đến giữa chừng không lọt, cùng lắm nhận hai lần rồi dedup. Thực tế inbox theo từng device.",
+            detail: "Subscribe **trước** rồi mới đọc inbox, để tin đến giữa chừng không lọt, cùng lắm nhận hai lần rồi dedup. Thực tế inbox theo từng device: end-to-end encryption mã hoá riêng cho mỗi device, server giữ tạm bản mã tới khi device lấy (https://signal.org/docs/specifications/sesame/).",
           },
         ],
       },

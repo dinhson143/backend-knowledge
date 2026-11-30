@@ -5,7 +5,7 @@ BK.topic({
   title: "Kỹ năng vòng coding",
   goal: "Làm rõ đề, nói to suy nghĩ, đi từ brute force và tự test",
   tldr: {
-    t: "Vòng coding chấm **giao tiếp**, **giải quyết vấn đề**, **code**, **kiểm thử**. Nhịp: làm rõ đề, brute force, tối ưu, code vừa nói, tự test. Kẹt thì nói ra.",
+    t: "Vòng coding chấm giao tiếp, giải quyết vấn đề, code, kiểm thử. Nhịp: làm rõ đề, brute force, tối ưu, code vừa nói, tự test. Kẹt thì nói ra.",
     why: "Interviewer chỉ chấm được thứ họ thấy và nghe (https://www.techinterviewhandbook.org/coding-interview-rubrics/). Lời giải tối ưu viết im lặng, không test vẫn mất điểm hai trục.",
   },
   story: {
@@ -43,7 +43,7 @@ BK.topic({
       t: "**Câu hỏi làm rõ có sẵn**: kích thước input, âm/trùng, rỗng hay `null`, đã sắp xếp chưa, không có đáp án thì trả gì.",
       why: "Kích thước quyết định độ phức tạp: n tới 10⁵ thì O(n²) không kịp, cần O(n log n) hoặc O(n).",
     },
-    "**Nói to đúng cách**: nói **ý định** trước khi gõ, **lý do** khi chọn, lúc đổi hướng. Đừng đọc từng dòng code.",
+    "Nói to đúng cách: nói **ý định** trước khi gõ, **lý do** khi chọn, lúc đổi hướng. Đừng đọc từng dòng code.",
     {
       t: "**Kẹt thì vẽ ra**, giải tay ví dụ nhỏ, chia bài con, rà các cấu trúc dữ liệu quen. Vừa làm vừa nói.",
       why: "Interviewer biết bạn kẹt ở đâu để gợi ý đúng chỗ (https://www.techinterviewhandbook.org/coding-interview-techniques/).",

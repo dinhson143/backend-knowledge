@@ -1,7 +1,7 @@
 BK.sim({
   id: "replica-lag",
   title: "Read replica và replication lag",
-  topics: ["patterns", "cap", "replication"],
+  topics: ["pattern-scaling-reads", "patterns", "cap", "replication"],
   scenario: "User đổi tên rồi reload ngay, lần đọc rơi vào replica đang trễ 2 giây.",
   context: "Primary nhận mọi lệnh ghi và replication **bất đồng bộ** sang Read Replica đang trễ ~2 giây, còn app route đọc sang replica. Theo dõi dòng `name=` dưới hai DB và request đọc đi vào DB nào.",
   nodes: [
@@ -16,7 +16,7 @@ BK.sim({
       name: "Luôn đọc replica",
       steps: [
         {
-          note: "User đổi tên thành **Son**. App ghi vào primary.",
+          note: "App ghi tên mới **Son** vào primary.",
           msgs: [
             ["user", "app", "PATCH name=Son"],
             ["app", "primary", "UPDATE"],
@@ -50,7 +50,7 @@ BK.sim({
       name: "Read-your-writes",
       steps: [
         {
-          note: "User đổi tên thành **Son**. App ghi vào primary.",
+          note: "App ghi tên mới **Son** vào primary.",
           msgs: [
             ["user", "app", "PATCH name=Son"],
             ["app", "primary", "UPDATE"],

@@ -4,8 +4,9 @@ BK.topic({
   section: "cs-os",
   title: "Blocking, Non-blocking, Async I/O",
   goal: "Phân biệt 4 mô hình I/O và vì sao event loop cần multiplexing",
+  needs: ["os-file-descriptors"],
   tldr: {
-    t: "Đọc socket có hai pha: **chờ dữ liệu** và **chép dữ liệu**. Blocking, non-blocking, multiplexing, async I/O khác nhau ở chỗ ai chờ pha nào. Event loop dùng **multiplexing**: một thread chờ hàng nghìn socket.",
+    t: "Đọc socket có hai pha: **chờ** và **chép** dữ liệu. Blocking, non-blocking, multiplexing, async I/O khác ở ai chờ pha nào. Event loop dùng multiplexing: một thread chờ nghìn socket.",
     why: "Blocking tốn một thread mỗi kết nối, non-blocking thuần đốt CPU hỏi lại. Multiplexing chỉ đánh thức thread khi có fd sẵn sàng (https://man7.org/linux/man-pages/man7/epoll.7.html).",
   },
   story: {
@@ -41,7 +42,7 @@ BK.topic({
     },
     {
       t: "**`select` có trần 1.024 fd** (`FD_SETSIZE`) và phải gửi lại cả danh sách mỗi lần; epoll giữ interest list trong kernel.",
-      why: "https://man7.org/linux/man-pages/man2/select.2.html. Chi tiết epoll, kqueue ở bài `io-epoll-kqueue` (sắp viết).",
+      why: "https://man7.org/linux/man-pages/man2/select.2.html. Chi tiết epoll, kqueue ở bài `io-epoll-kqueue`.",
     },
     {
       t: "**Multiplexing đi với non-blocking.** Fd trong epoll vẫn đặt `O_NONBLOCK` để lỡ chưa có dữ liệu thì trả `EAGAIN`, không chặn loop.",
@@ -64,27 +65,55 @@ BK.topic({
   sections: [
     {
       title: "Một event loop tối giản bằng `selectors` (Python)",
-      table: {
-        head: ["Code", "Làm gì", "Vì sao"],
-        rows: [
-          {
-            cells: ["`sel = selectors.DefaultSelector()`", "Tạo selector, Linux thường là epoll", "Cài đặt hiệu quả nhất của nền tảng"],
-            why: "Bọc `select`, `poll`, `epoll`, `kqueue` sau một API.",
-          },
-          {
-            cells: ["`conn.setblocking(False)`", "Đặt socket non-blocking", "Chưa có dữ liệu thì ném lỗi, không chặn"],
-            why: "Một socket blocking lọt vào loop là mọi kết nối khác chờ.",
-          },
-          {
-            cells: ["`sel.register(conn, selectors.EVENT_READ, handle)`", "Có dữ liệu thì gọi `handle`", "Thêm fd vào interest list một lần"],
-            why: "Với epoll là `epoll_ctl(ADD)`; vòng chờ không tốn thêm theo số kết nối.",
-          },
-          {
-            cells: ["`for key, _ in sel.select(): key.data(key.fileobj)`", "Chờ fd sẵn sàng, gọi handler", "Một thread phục vụ mọi kết nối"],
-            why: "Handler phải ngắn và không chặn; việc nặng đưa sang pool.",
-          },
+      code: {
+        lang: "python",
+        lines: [
+          "import selectors",
+          "import socket",
+          "import threading",
+          "",
+          ["sel = selectors.DefaultSelector()", "Cài đặt hiệu quả nhất của nền tảng (Linux thường là epoll), bọc `select`, `poll`, `epoll`, `kqueue` sau một API (https://docs.python.org/3/library/selectors.html)."],
+          "",
+          "def accept(srv):",
+          "    conn, _ = srv.accept()",
+          ["    conn.setblocking(False)", "Chưa có dữ liệu thì ném lỗi, không chặn. Một socket blocking lọt vào loop là mọi kết nối khác chờ."],
+          ["    sel.register(conn, selectors.EVENT_READ, handle)", "Thêm fd vào interest list một lần (epoll: `epoll_ctl(ADD)`); có dữ liệu thì gọi `handle`."],
+          "",
+          ["def handle(conn):", "Handler phải ngắn và không chặn; việc nặng đưa sang pool."],
+          "    data = conn.recv(1024)",
+          "    if data:",
+          ["        conn.send(data)", "Echo lại cho client."],
+          "    else:",
+          ["        sel.unregister(conn)", "`recv` trả rỗng: client đã đóng."],
+          "        conn.close()",
+          "",
+          "srv = socket.socket()",
+          "srv.bind((\"127.0.0.1\", 0))",
+          "srv.listen()",
+          "srv.setblocking(False)",
+          "sel.register(srv, selectors.EVENT_READ, accept)",
+          "",
+          ["def client():", "Client chạy ở thread khác để ví dụ tự kiểm được."],
+          "    with socket.create_connection(srv.getsockname()) as c:",
+          "        c.sendall(b\"ping\")",
+          ["        print(c.recv(4))", "In `b'ping'`."],
+          "",
+          "t = threading.Thread(target=client)",
+          "t.start()",
+          "while t.is_alive() or len(sel.get_map()) > 1:",
+          ["    for key, _ in sel.select(timeout=1):", "Chờ fd sẵn sàng rồi gọi handler: một thread phục vụ mọi kết nối."],
+          "        key.data(key.fileobj)",
+          "sel.close()",
+          "srv.close()",
         ],
       },
+    },
+  ],
+  diagrams: [
+    {
+      src: "content/svg/io-blocking-models-timeline.svg",
+      caption: "Blocking, non-blocking và multiplexing đều để app tự chép dữ liệu; chỉ async I/O để kernel làm cả pha chờ lẫn pha chép rồi báo hoàn tất.",
+      source: "https://man7.org/linux/man-pages/man7/io_uring.7.html",
     },
   ],
   tips: [

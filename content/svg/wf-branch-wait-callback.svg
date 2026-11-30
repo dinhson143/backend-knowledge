@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Callback có timeout: task gửi task token cho người duyệt rồi chờ; ba ngả ra là SendTaskSuccess sang Choice duyệt hoặc từ chối, SendTaskFailure sang Catch, và hết HeartbeatSeconds thành States.Timeout sang leo thang</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; }
+      .bad { fill: #fdecea; stroke: #d64545; }
+      .warn { fill: #fff4e0; stroke: #d97706; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="24" y="27">Mỗi lần chờ đều có ba ngả ra: được gọi lại thành công, bị báo lỗi, hoặc hết giờ.</text>
+
+  <!-- Hàng trên: task gửi token, người duyệt giữ token -->
+  <rect class="box" x="24" y="40" width="264" height="84" rx="9"/>
+  <text class="hc" x="156" y="60">Task: xin duyệt hoàn tiền</text>
+  <text class="codec" x="156" y="79">sqs:sendMessage.waitForTaskToken</text>
+  <text class="codec" x="156" y="96">TaskToken.$: $$.Task.Token</text>
+  <text class="codec" x="156" y="113">HeartbeatSeconds: 86400</text>
+
+  <rect class="box" x="330" y="58" width="120" height="48" rx="9"/>
+  <text class="c" x="390" y="78">Queue / email</text>
+  <text class="sc" x="390" y="95">message kèm token</text>
+
+  <rect class="box" x="494" y="40" width="242" height="84" rx="9"/>
+  <text class="hc" x="615" y="62">Người duyệt (app nội bộ)</text>
+  <text class="sc" x="615" y="82">lưu token theo từng lần chờ,</text>
+  <text class="sc" x="615" y="98">gọi lại kèm token</text>
+  <text class="sc" x="615" y="114">UI hiện PENDING_APPROVAL</text>
+
+  <text class="sc" x="290" y="146">Execution chờ, không worker nào bị chiếm</text>
+
+  <!-- Ba ngả -->
+  <rect class="grp" x="16" y="160" width="252" height="208" rx="12"/>
+  <rect class="grp" x="276" y="160" width="232" height="208" rx="12"/>
+  <rect class="grp" x="516" y="160" width="228" height="208" rx="12"/>
+
+  <!-- Ngả timeout -->
+  <rect class="warn" x="30" y="172" width="224" height="40" rx="7"/>
+  <text class="c" x="142" y="188">Không ai gọi lại trong 86400 s</text>
+  <text class="codec" x="142" y="204">→ States.Timeout</text>
+  <rect class="box" x="30" y="236" width="224" height="30" rx="7"/>
+  <text class="codec" x="142" y="255">Catch: ["States.Timeout"]</text>
+  <rect class="warn" x="30" y="290" width="224" height="64" rx="7"/>
+  <text class="c" x="142" y="310">Leo thang: cấp trên duyệt,</text>
+  <text class="c" x="142" y="327">hoặc tự từ chối và</text>
+  <text class="c" x="142" y="344">chạy bước bù</text>
+
+  <!-- Ngả success -->
+  <rect class="ok" x="290" y="172" width="204" height="40" rx="7"/>
+  <text class="codec" x="392" y="188">SendTaskSuccess(token,</text>
+  <text class="codec" x="392" y="204">{"approved": …})</text>
+  <rect class="box" x="290" y="236" width="204" height="30" rx="7"/>
+  <text class="codec" x="392" y="255">Choice: $.approved</text>
+  <rect class="ok" x="290" y="290" width="98" height="40" rx="7"/>
+  <text class="codec" x="339" y="306">true</text>
+  <text class="c" x="339" y="322">Hoàn tiền</text>
+  <rect class="bad" x="396" y="290" width="98" height="40" rx="7"/>
+  <text class="codec" x="445" y="306">false</text>
+  <text class="c" x="445" y="322">Báo từ chối</text>
+  <text class="sc" x="392" y="346">Không rule khớp và thiếu</text>
+  <text class="sc" x="392" y="361">Default: execution lỗi</text>
+
+  <!-- Ngả failure -->
+  <rect class="bad" x="530" y="172" width="200" height="40" rx="7"/>
+  <text class="codec" x="630" y="188">SendTaskFailure(token,</text>
+  <text class="codec" x="630" y="204">error, cause)</text>
+  <rect class="box" x="530" y="236" width="200" height="30" rx="7"/>
+  <text class="codec" x="630" y="255">Catch: ["States.TaskFailed"]</text>
+  <rect class="bad" x="530" y="290" width="200" height="64" rx="7"/>
+  <text class="c" x="630" y="310">Bên duyệt báo lỗi:</text>
+  <text class="c" x="630" y="327">ghi lỗi, báo người</text>
+  <text class="c" x="630" y="344">vận hành</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="24" y="394">States.TaskFailed khớp mọi lỗi trừ States.Timeout, nên ngả hết giờ cần Catch riêng.</text>
+  <text class="t" x="24" y="414">SendTaskHeartbeat(token) gia hạn lần chờ. Task hết giờ thì lần chờ sau nhận token mới.</text>
+  <text class="s" x="24" y="431">Token đủ để kết thúc task: không ghi vào log.</text>
+
+  <!-- Mũi tên (vẽ sau cùng để nằm trên khung) -->
+  <path d="M288,82 L326,82" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M450,82 L490,82" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M142,124 L142,168" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M560,124 L430,168" stroke="#14a37f" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M640,124 L640,168" stroke="#d64545" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M142,212 L142,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M142,266 L142,286" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M392,212 L392,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M360,266 L345,286" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M424,266 L439,286" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M630,212 L630,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M630,266 L630,286" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+</svg>

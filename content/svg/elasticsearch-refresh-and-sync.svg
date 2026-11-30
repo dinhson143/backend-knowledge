@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Elasticsearch: document vào indexing buffer, refresh (mặc định mỗi giây) ghi buffer thành segment mới tìm được, commit mới ghi segment xuống đĩa; luồng đồng bộ DB qua CDC hoặc outbox, Kafka, consumer ghi ES với external version, search trễ vài giây</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .w { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .ev { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .h { font-size: 12.5px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .l { font-size: 11.5px; font-weight: 650; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="24" y="30">Trong một shard: ghi xong chưa tìm thấy ngay</text>
+  <rect class="box" x="24" y="44" width="100" height="70" rx="8"/>
+  <text class="h" x="74" y="74" text-anchor="middle">Document</text><text class="s" x="74" y="92" text-anchor="middle">mới ghi</text>
+  <path d="M126,79 L158,79" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="ev" x="160" y="44" width="150" height="70" rx="8"/>
+  <text class="h" x="235" y="70" text-anchor="middle">Indexing buffer</text><text class="s" x="235" y="88" text-anchor="middle">trong memory</text><text class="s" x="235" y="103" text-anchor="middle">chưa tìm được</text>
+  <path d="M312,79 L358,79" stroke="#d97706" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="335" y="70" text-anchor="middle">refresh</text><text class="s" x="335" y="98" text-anchor="middle">~1 giây</text>
+  <rect class="ok" x="360" y="44" width="170" height="70" rx="8"/>
+  <text class="h" x="445" y="70" text-anchor="middle">Segment mới</text><text class="s" x="445" y="88" text-anchor="middle">trong filesystem cache</text><text class="s" x="445" y="103" text-anchor="middle">tìm được (search thấy)</text>
+  <path d="M532,79 L578,79" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="l" x="555" y="70" text-anchor="middle">commit</text>
+  <rect class="box" x="580" y="44" width="156" height="70" rx="8"/>
+  <text class="h" x="658" y="70" text-anchor="middle">Đĩa</text><text class="s" x="658" y="88" text-anchor="middle">segment vào commit point,</text><text class="s" x="658" y="103" text-anchor="middle">buffer được xoá</text>
+  <text class="s" x="24" y="138">Refresh nhẹ, commit (flush xuống đĩa) mới đắt, nên ES là near real-time. Cần thấy ngay thì ghi với refresh=wait_for.</text>
+
+  <line x1="24" y1="158" x2="736" y2="158" stroke="#e2e8f0"/>
+  <text class="h" x="24" y="184">Giữ ES đồng bộ với DB (DB là nguồn gốc)</text>
+
+  <rect class="w" x="24" y="200" width="110" height="64" rx="8"/>
+  <text class="h" x="79" y="228" text-anchor="middle">Database</text><text class="s" x="79" y="246" text-anchor="middle">nguồn gốc</text>
+  <path d="M136,232 L168,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="ev" x="170" y="200" width="120" height="64" rx="8"/>
+  <text class="h" x="230" y="226" text-anchor="middle">CDC / outbox</text><text class="s" x="230" y="244" text-anchor="middle">đọc từ commit</text><text class="s" x="230" y="257" text-anchor="middle">đã xong của DB</text>
+  <path d="M292,232 L324,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="ev" x="326" y="200" width="110" height="64" rx="8"/>
+  <text class="h" x="381" y="228" text-anchor="middle">Kafka</text><text class="s" x="381" y="246" text-anchor="middle">retry được</text>
+  <path d="M438,232 L470,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="box" x="472" y="200" width="110" height="64" rx="8"/>
+  <text class="h" x="527" y="228" text-anchor="middle">Consumer</text><text class="s" x="527" y="246" text-anchor="middle">ghi ES</text>
+  <path d="M584,232 L616,232" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="ok" x="618" y="200" width="118" height="64" rx="8"/>
+  <text class="h" x="677" y="228" text-anchor="middle">Elasticsearch</text><text class="s" x="677" y="246" text-anchor="middle">index phụ để search</text>
+
+  <text class="t" x="24" y="296">Ghi với <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5">version_type=external</tspan> và version từ DB: bản cũ đến muộn hoặc bị retry không đè được bản mới.</text>
+  <text class="s" x="24" y="316">Search trễ vài giây so với DB. Không nên dual write trong app: một bên lỗi là hai nơi lệch nhau.</text>
+  <text class="s" x="24" y="336">Cần dựng lại thì reindex từ DB.</text>
+</svg>

@@ -37,7 +37,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Suspend/resume**: gặp `await x` chưa xong, coroutine đăng ký \"gọi tôi khi `x` xong\" rồi về loop. `x` xong thì nó chạy tiếp ngay sau `await`.",
+      t: "**Suspend/resume**: gặp `await x` chưa xong, coroutine đăng ký \"gọi tôi khi `x` xong\" rồi về loop. `x` xong thì nó chạy tiếp sau `await`.",
       why: "Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop. Nên một thread giữ được hàng nghìn coroutine.",
     },
     {

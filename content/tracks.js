@@ -14,10 +14,11 @@ BK.section({ id: "lld-patterns", track: "lld", title: "Design Patterns" });
 BK.section({ id: "lld-concurrency", track: "lld", title: "Concurrency" });
 BK.section({ id: "lld-problems", track: "lld", title: "Problem Breakdowns" });
 
-BK.track({ id: "beh", title: "Behavioral", subtitle: "STAR · câu hỏi hay gặp · kể sâu dự án" });
+BK.track({ id: "beh", title: "Behavioral", subtitle: "STAR · kể sâu dự án · quy trình & cấp độ" });
 BK.section({ id: "beh-stories", track: "beh", title: "Câu chuyện của bạn" });
+BK.section({ id: "beh-process", track: "beh", title: "Quy trình & cấp độ" });
 
-BK.track({ id: "cloud", title: "Container trên AWS", subtitle: "ECS · EKS · Fargate" });
+BK.track({ id: "cloud", title: "Container trên AWS", subtitle: "Docker · Kubernetes · ECS · EKS" });
 BK.section({ id: "cloud-k8s", track: "cloud", title: "Container & Kubernetes" });
 BK.section({ id: "cloud-containers", track: "cloud", title: "ECS & EKS" });
 
@@ -38,16 +39,21 @@ BK.section({ id: "cs-os", track: "cs", title: "Hệ điều hành" });
 BK.section({ id: "cs-async", track: "cs", title: "Async Programming" });
 BK.section({ id: "cs-net", track: "cs", title: "Mạng máy tính" });
 BK.section({ id: "cs-arch", track: "cs", title: "Kiến trúc máy tính" });
+BK.section({ id: "cs-lang", track: "cs", title: "Compiler & Interpreter" });
 BK.section({ id: "cs-security", track: "cs", title: "Bảo mật & mật mã" });
 
 BK.track({ id: "code", title: "Kỹ năng viết code", subtitle: "Vòng coding · Code sạch · Kiểm thử" });
 BK.section({ id: "code-interview", track: "code", title: "Vòng coding" });
 BK.section({ id: "code-clean", track: "code", title: "Clean Code" });
 BK.section({ id: "code-testing", track: "code", title: "Kiểm thử & debug" });
+BK.section({ id: "code-perf", track: "code", title: "Hiệu năng & an toàn" });
 
 BK.track({ id: "py", title: "Python", subtitle: "Ngôn ngữ cốt lõi · CPython · Python cho backend" });
 BK.section({ id: "py-core", track: "py", title: "Ngôn ngữ cốt lõi" });
+BK.section({ id: "py-interview", track: "py", title: "Python cho vòng coding" });
+BK.section({ id: "py-oop", track: "py", title: "OOP & typing" });
 BK.section({ id: "py-runtime", track: "py", title: "Bên trong CPython" });
 BK.section({ id: "py-concurrency", track: "py", title: "Concurrency trong Python" });
 BK.section({ id: "py-tooling", track: "py", title: "Đóng gói & kiểm thử" });
+BK.section({ id: "py-perf", track: "py", title: "Hiệu năng" });
 BK.section({ id: "py-backend", track: "py", title: "Python cho backend" });

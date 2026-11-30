@@ -4,7 +4,7 @@ BK.problem({
   title: "Ride Sharing (Uber)",
   hi: "uber",
   summary: "Ghi vị trí cực nhiều, tìm tài xế gần nhất, và không bao giờ gửi một tài xế cho hai chuyến cùng lúc.",
-  topics: ["redis", "patterns", "dist-lock", "caching", "durable-execution"],
+  topics: ["redis", "pattern-proximity", "pattern-realtime", "pattern-contention", "dist-lock", "caching", "durable-execution"],
   fr: ["Rider xem giá ước tính", "Rider đặt xe", "Ghép với tài xế gần nhất", "Tài xế nhận/từ chối và dẫn đường"],
   nfr: [
     {
@@ -75,7 +75,7 @@ BK.problem({
             msgs: [["loc", "geo", "GEOADD d42", "ok"]],
             set: { geo: "drivers: 2M" },
             lesson: "Redis GEO hợp hơn Postgres: vị trí đổi liên tục, mất vài giây dữ liệu không sao.",
-            detail: "Score là **geohash** 52-bit nên tìm theo bán kính thành quét dải score; Postgres không chịu 400k UPDATE/s vì WAL, index, vacuum. Ở 2M tài xế, shard Redis theo thành phố.",
+            detail: "Score là **geohash** 52-bit nên tìm theo bán kính thành quét dải score; Postgres không chịu 400k UPDATE/s vì WAL, index, vacuum. Ở 2M tài xế, shard theo ô H3 hoặc geohash thô (H3 cấp 7 ~5 km²) để thành phố nóng trải ra nhiều shard (https://h3geo.org/docs/core-library/restable/).",
           },
         ],
       },
@@ -206,5 +206,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["redlock"],
+  sims: ["redlock", "durable-replay"],
 });

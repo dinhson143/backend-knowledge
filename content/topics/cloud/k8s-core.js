@@ -6,12 +6,12 @@ BK.topic({
   goal: "Giải thích reconcile loop và vai trò Pod, Deployment, Service, Ingress",
   needs: ["container-basics"],
   tldr: {
-    t: "Bạn **khai báo trạng thái mong muốn** cho API server. **Controller** lặp mãi để sửa phần lệch, **scheduler** chọn node, **kubelet** chạy container. Object nối nhau bằng **label/selector**.",
+    t: "Bạn **khai báo trạng thái mong muốn** cho API server. **Controller** lặp mãi để sửa phần lệch, scheduler chọn node, kubelet chạy container. Object nối nhau bằng label/selector.",
     why: "Không ai “ra lệnh”: controller chỉ kéo trạng thái về gần `spec`, nên pod chết, node chết, scale tay đều là sửa lệch (https://kubernetes.io/docs/concepts/architecture/controller/). Pod đổi tên và IP mỗi lần tạo lại, còn label nằm trong template.",
   },
   story: {
     problem: "`docker run` trên vài chục máy: container chết không ai bật lại, deploy phải SSH, client phải biết IP từng container.",
-    idea: "Gom máy thành cluster một API; mô tả “3 bản image này, tên `web`”, hệ thống tự đặt, tự thay, tự cập nhật địa chỉ.",
+    idea: "Gom máy thành cluster một API; khai “3 bản image `web`”, hệ thống tự đặt, tự thay, cập nhật địa chỉ.",
     tradeoff: "Nhiều khái niệm, phải nâng version; vài service đơn giản trên một cloud thì ECS ít việc hơn (xem `ecs-vs-eks`).",
   },
   sections: [
@@ -41,7 +41,7 @@ BK.topic({
             why: "Service `type: LoadBalancer` có load balancer thật là nhờ nó (hoặc AWS Load Balancer Controller trên EKS).",
           },
           {
-            cells: ["kubelet", "Mỗi node", "Chạy pod của node, chạy probe, báo trạng thái"],
+            cells: ["kubelet", "Mỗi node", "Chạy pod trên node, probe, báo trạng thái"],
             why: "Gọi runtime qua **CRI** (https://kubernetes.io/docs/concepts/architecture/cri/). Heartbeat là Lease trong namespace `kube-node-lease`.",
           },
           {
@@ -58,7 +58,7 @@ BK.topic({
       title: "Reconcile loop: khai báo thay vì ra lệnh",
       points: [
         {
-          t: "Object có `spec` (muốn gì) và `status` (đang thế nào). Controller thấy lệch thì **ghi thay đổi vào API server**; thành phần khác làm tiếp phần mình.",
+          t: "Object có `spec` (muốn gì) và `status` (đang thế nào). Controller thấy lệch thì **ghi thay đổi vào API server**; thành phần khác làm tiếp.",
           why: "Như máy điều hoà kéo nhiệt độ phòng về mức đặt (https://kubernetes.io/docs/concepts/architecture/controller/). Job controller không chạy pod: nó bảo API server tạo pod, scheduler và kubelet lo tiếp.",
         },
         {
@@ -177,7 +177,7 @@ BK.topic({
           why: "Là chỗ gắn ResourceQuota, RBAC, nhưng chỉ là ranh giới **mềm**: chung node, chung kernel, gọi được nhau nếu không có NetworkPolicy (https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/).",
         },
         {
-          t: "**Role** / **ClusterRole** liệt kê quyền; **RoleBinding** / **ClusterRoleBinding** gán cho user, group hoặc **ServiceAccount**.",
+          t: "Role / ClusterRole **liệt kê quyền**; RoleBinding / ClusterRoleBinding **gán** cho user, group hoặc ServiceAccount.",
           why: "RBAC chỉ cộng quyền, không có “deny” (https://kubernetes.io/docs/reference/access-authn-authz/rbac/). RoleBinding trỏ tới ClusterRole chỉ cấp quyền trong namespace của binding.",
         },
       ],

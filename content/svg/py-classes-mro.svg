@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kim cương Repo(Audit, Cache) cùng kế thừa Base: MRO là Repo, Audit, Cache, Base, object; super() trong Audit gọi Cache chứ không gọi Base, nên save() chạy Audit, Cache, Base mỗi class một lần</title>
+  <defs>
+    <style>
+      .cl { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+      .mro { fill: #dbe8fd; stroke: #3b7ff5; stroke-width: 1.2; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .n { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ar { stroke: #94a3b8; stroke-width: 1.4; fill: none; marker-end: url(#g); }
+      .sp { stroke: #e08a00; stroke-width: 1.8; fill: none; marker-end: url(#o); }
+    </style>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e08a00"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Kim cương <tspan class="code" style="font-size:13.5px">Repo(Audit, Cache)</tspan> và chuỗi <tspan class="code" style="font-size:13.5px">super()</tspan></text>
+
+  <!-- Trái: sơ đồ kế thừa -->
+  <text class="s" x="20" y="56">Kế thừa (mũi tên xám: cha)</text>
+  <rect class="cl" x="130" y="68" width="110" height="36" rx="8"/><text class="n" x="185" y="91">Repo</text>
+  <rect class="cl" x="40" y="148" width="110" height="36" rx="8"/><text class="n" x="95" y="171">Audit</text>
+  <rect class="cl" x="220" y="148" width="110" height="36" rx="8"/><text class="n" x="275" y="171">Cache</text>
+  <rect class="cl" x="130" y="228" width="110" height="36" rx="8"/><text class="n" x="185" y="251">Base</text>
+  <path class="ar" d="M160 104L110 146"/><path class="ar" d="M210 104L260 146"/>
+  <path class="ar" d="M110 184L160 226"/><path class="ar" d="M260 184L210 226"/>
+  <text class="s" x="20" y="290"><tspan class="code">Audit</tspan> và <tspan class="code">Cache</tspan> đều gọi <tspan class="code">super().save()</tspan></text>
+  <text class="s" x="20" y="308">và đều kế thừa <tspan class="code">Base</tspan>.</text>
+
+  <!-- Phải: MRO + super -->
+  <text class="s" x="390" y="56"><tspan class="code">Repo.__mro__</tspan> (C3: lớp con trước cha, giữ thứ tự khai báo)</text>
+  <rect class="mro" x="390" y="68" width="66" height="36" rx="8"/><text class="c" x="423" y="91">Repo</text>
+  <rect class="mro" x="474" y="68" width="66" height="36" rx="8"/><text class="c" x="507" y="91">Audit</text>
+  <rect class="mro" x="558" y="68" width="66" height="36" rx="8"/><text class="c" x="591" y="91">Cache</text>
+  <rect class="mro" x="642" y="68" width="66" height="36" rx="8"/><text class="c" x="675" y="91">Base</text>
+  <rect class="mro" x="390" y="156" width="66" height="26" rx="8" style="fill:#f1f5f9;stroke:#94a3b8"/><text class="c" x="423" y="173">object</text>
+  <text class="s" x="466" y="173">đứng cuối mọi MRO</text>
+
+  <path class="sp" d="M500 106C500 130 584 130 584 108"/>
+  <text class="s" x="440" y="146" style="fill:#b45f00">super() trong Audit</text>
+  <path class="sp" d="M598 106C598 130 682 130 682 108"/>
+  <text class="s" x="580" y="146" style="fill:#b45f00">super() trong Cache</text>
+  <text class="m" x="390" y="204"><tspan style="font-weight:650">super() = class kế tiếp trong MRO</tspan>, không phải cha trực tiếp.</text>
+  <text class="m" x="390" y="222">Audit có cha là Base nhưng super() gọi <tspan class="code">Cache</tspan>.</text>
+
+  <rect class="cl" x="390" y="232" width="320" height="76" rx="9"/>
+  <text class="code" x="404" y="254">Repo().save()</text>
+  <text class="code" x="404" y="274">→ ['Audit', 'Cache', 'Base']</text>
+  <text class="s" x="404" y="296">Mỗi class chạy đúng một lần, kể cả Base.</text>
+
+  <text class="s" x="20" y="344">Thiếu <tspan class="code">super()</tspan> ở một class trong kim cương thì chuỗi đứt, class phía sau không chạy.</text>
+  <text class="s" x="20" y="364"><tspan class="code">class Bad(Base, Audit)</tspan>: Base đứng trước lớp con của nó, C3 không xếp được nên ném <tspan class="code">TypeError</tspan>.</text>
+</svg>

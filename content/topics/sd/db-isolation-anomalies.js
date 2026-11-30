@@ -10,10 +10,17 @@ BK.topic({
     why: "Mặc định chọn cho hiệu năng. App phải tự biết đoạn nào là đọc–kiểm tra–ghi rồi chọn công cụ cho riêng đoạn đó.",
   },
   story: {
-    problem: "Hai request rút tiền cùng đọc số dư 100, trừ trong code rồi ghi lại: một lần rút biến mất, không lỗi nào báo.",
+    problem: "Hai request rút tiền cùng đọc số dư 100, trừ trong code rồi ghi: một lần rút biến mất, không báo lỗi.",
     idea: "Gọi đúng tên anomaly rồi chọn biện pháp rẻ nhất chặn được nó.",
     tradeoff: "Level cao hoặc khoá nhiều thì giảm concurrency, thêm deadlock hoặc lỗi serialization phải retry.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-isolation-anomalies-matrix.svg",
+      caption: "PostgreSQL: bốn level nhân năm anomaly; Repeatable Read chặn lost update bằng lỗi phải retry nhưng vẫn lọt write skew, chỉ Serializable chặn hết.",
+      source: "https://www.postgresql.org/docs/current/transaction-iso.html",
+    },
+  ],
   table: {
     head: ["Level (PostgreSQL)", "Dirty read", "Non-repeatable read", "Phantom", "Serialization anomaly"],
     rows: [
@@ -49,7 +56,7 @@ BK.topic({
       why: "Ghi tương đối gộp đọc và ghi thành một câu atomic. Version không giữ khoá, hợp khi xung đột hiếm.",
     },
     {
-      t: "**Write skew** — hai transaction đọc cùng **điều kiện** (≥ 2 bác sĩ trực), rồi mỗi bên ghi một **dòng khác nhau**.",
+      t: "**Write skew** — hai transaction đọc cùng điều kiện (≥ 2 bác sĩ trực), rồi mỗi bên ghi một **dòng khác nhau**.",
       why: "Snapshot isolation chỉ phát hiện hai bên ghi cùng một dòng. Ở đây không ai ghi đè ai.",
     },
     {

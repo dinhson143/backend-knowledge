@@ -27,7 +27,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Raft**: follower, candidate, leader; mỗi **term** nhiều nhất một leader. Hết **election timeout ngẫu nhiên** (ví dụ 150–300ms) thì ứng cử (https://raft.github.io/raft.pdf).",
+      t: "**Raft**: follower, candidate, leader; mỗi term nhiều nhất một leader. Hết **election timeout ngẫu nhiên** (ví dụ 150–300ms) thì ứng cử (https://raft.github.io/raft.pdf).",
       why: "Ngẫu nhiên để không ai cùng ứng cử rồi chia phiếu. etcd mặc định heartbeat `100ms`, election timeout `1000ms`, ít nhất 10 lần RTT (https://etcd.io/docs/v3.5/tuning/).",
     },
     {
@@ -39,7 +39,7 @@ BK.topic({
       why: "Thiếu luật này, node bị lạc lâu ngày có thể thắng cử rồi ghi đè dữ liệu đã hứa với client.",
     },
     {
-      t: "**Đọc từ leader chưa chắc mới nhất** — Raft commit no-op đầu term và hỏi đa số trước khi trả lời đọc; lease nhanh hơn nhưng giả định đồng hồ lệch có giới hạn.",
+      t: "**Leader có thể đọc cũ** — Raft commit no-op đầu term, hỏi đa số trước khi đọc; lease nhanh nhưng cần đồng hồ lệch có hạn.",
       why: "Leader ở phía thiểu số vẫn tưởng mình là leader và trả dữ liệu cũ, trong khi phía đa số đã bầu leader mới.",
     },
     {
@@ -76,7 +76,7 @@ BK.topic({
   cards: [
     [
       "Vì sao cần đa số chứ không phải một nửa?",
-      "Hai đa số luôn có node chung chặn quyết định trái ngược. Hai nửa (2/4) có thể rời nhau khi cắt mạng, mỗi bên bầu một leader.",
+      "Hai đa số luôn có node chung chặn quyết định trái ngược. Hai nửa (2/4) dễ rời nhau khi cắt mạng, mỗi bên một leader.",
     ],
     [
       "5 node chịu mấy node chết? 6 node?",
@@ -84,8 +84,8 @@ BK.topic({
     ],
     [
       "Leader Raft bị cắt khỏi đa số thì sao?",
-      "Ghi không commit được. Đọc có thể cũ nếu không hỏi đa số, nên Raft trao đổi heartbeat với đa số trước khi trả lời đọc.",
+      "Ghi không commit được. Đọc có thể cũ nếu không hỏi đa số, nên Raft gửi heartbeat tới đa số trước khi trả lời đọc.",
     ],
   ],
-  related: ["redlock", "cap"],
+  related: ["split-brain", "cap"],
 });

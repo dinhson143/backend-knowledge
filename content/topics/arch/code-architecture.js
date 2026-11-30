@@ -30,7 +30,7 @@ BK.topic({
       {
         cells: [
           "Hexagonal (Ports & Adapters)",
-          "Core nói chuyện qua **port**; **adapter** cài đặt port",
+          "Core gọi qua **port**; **adapter** cài đặt port",
           "Đổi hạ tầng không chạm core",
           "Nhiều interface, mapping DTO",
           "Nhiều tích hợp, cần test nghiệp vụ kỹ",
@@ -78,16 +78,16 @@ BK.topic({
           why: "Interface nằm trong core nên core biên dịch được mà không cần thư viện DB.",
         },
         {
-          t: "**Hexagonal** chia trong/ngoài, và phân biệt adapter **driving** (REST, CLI, consumer) với **driven** (DB, payment, email).",
-          why: "Driving gọi use case, use case gọi driven qua port, nên test thay được cả hai đầu bằng đồ giả.",
+          t: "Hexagonal (Alistair Cockburn, 2005) chia trong/ngoài, phân biệt adapter **driving** (REST, CLI, consumer) với **driven** (DB, payment, email).",
+          why: "Driving gọi use case, use case gọi driven qua port, nên test thay được cả hai đầu bằng đồ giả (https://alistair.cockburn.us/hexagonal-architecture).",
         },
         {
-          t: "**Onion** chia lõi thành domain model, domain services, application services.",
-          why: "Luật áp lên nhiều entity khác code điều phối một use case (mở transaction, gọi repository).",
+          t: "**Onion** (Jeffrey Palermo, 2008) chia lõi thành domain model, domain services, application services.",
+          why: "Luật áp lên nhiều entity khác code điều phối một use case (mở transaction, gọi repository). Nguồn: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/",
         },
         {
-          t: "**Clean** đặt tên vòng theo vai trò, mỗi use case là một interactor, dữ liệu qua ranh giới là DTO.",
-          why: "Use case nhận thẳng entity ORM hay request HTTP là lại phụ thuộc framework.",
+          t: "**Clean** (Robert C. Martin, 2012) dựa trên hai kiểu trên: vòng đặt tên theo vai trò, use case là interactor, qua ranh giới bằng DTO.",
+          why: "Use case nhận thẳng entity ORM hay request HTTP là lại phụ thuộc framework (https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html).",
         },
         {
           t: "**Thực tế** thường gộp thành `domain` + `application` (use cases, ports) + `adapters` + cấu hình hạ tầng, gọi chung “Clean/Hexagonal”.",

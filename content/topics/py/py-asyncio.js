@@ -9,7 +9,7 @@ BK.topic({
   goal: "Dùng asyncio.run, Task, TaskGroup, timeout và Semaphore đúng cách trong service Python",
   needs: ["async-event-loop", "async-coroutine", "async-cancellation-timeout"],
   tldr: {
-    t: "Gọi `async def` chỉ tạo coroutine; nó chạy khi `await` hoặc thành **Task**. Chạy đồng thời dùng **`TaskGroup`** (3.11+): một task lỗi thì huỷ phần còn lại. Giới hạn bằng `timeout()` và `Semaphore`.",
+    t: "Gọi `async def` chỉ tạo coroutine, chạy khi `await` hoặc thành **Task**. Đồng thời dùng **`TaskGroup`** (3.11+): một task lỗi huỷ cả nhóm. Giới hạn bằng `timeout()` và `Semaphore`.",
     why: "TaskGroup \"provides stronger safety guarantees than gather\" (https://docs.python.org/3/library/asyncio-task.html). `asyncio.run` là entry point, lý tưởng chỉ gọi một lần (https://docs.python.org/3/library/asyncio-runner.html).",
   },
   story: {
@@ -33,11 +33,11 @@ BK.topic({
         why: "Task không ai tham chiếu \"may get garbage collected at any time, even before it's done\" (https://docs.python.org/3/library/asyncio-task.html).",
       },
       {
-        cells: ["`async with asyncio.TaskGroup() as tg:`", "Chạy nhiều task, chờ tất cả khi ra khối", "3.11+. Lỗi đầu tiên huỷ phần còn lại"],
+        cells: ["`async with asyncio.TaskGroup() as tg:`", "Chạy nhiều task, ra khối thì chờ hết", "3.11+. Lỗi đầu tiên huỷ phần còn lại"],
         why: "Lỗi gom vào `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html). Đây là structured concurrency: không task nào sống lâu hơn khối.",
       },
       {
-        cells: ["`asyncio.gather(*aws)`", "Trả list kết quả theo thứ tự đầu vào", "Lỗi ném ngay nhưng **việc khác vẫn chạy**"],
+        cells: ["`asyncio.gather(*aws)`", "Trả kết quả theo thứ tự đầu vào", "Lỗi ném ngay nhưng **việc khác vẫn chạy**"],
         why: "\"Other awaitables… won't be cancelled\"; chính `gather` bị huỷ thì việc con bị huỷ theo (https://docs.python.org/3/library/asyncio-task.html). `return_exceptions=True` khi muốn mọi việc chạy hết.",
       },
       {

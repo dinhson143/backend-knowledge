@@ -5,7 +5,7 @@ BK.topic({
   title: "Khung STAR",
   goal: "Kể một câu chuyện theo STAR và có sẵn ngân hàng câu chuyện",
   tldr: {
-    t: "Behavioral chấm **hành vi bạn đã làm thật**. Kể theo **STAR** thêm một câu bài học. Chuẩn bị sẵn **6–8 câu chuyện**, mỗi chuyện gắn nhãn chủ đề.",
+    t: "Behavioral chấm **hành vi bạn đã làm thật**. Kể theo STAR thêm một câu bài học. Chuẩn bị sẵn **6–8 câu chuyện**, mỗi chuyện gắn nhãn chủ đề.",
     why: "Người hỏi dùng quá khứ để đoán cách bạn làm ở team họ, nên cần chi tiết **bạn làm gì, vì sao** (https://www.techinterviewhandbook.org/behavioral-interview/). Handbook gợi ý 3–5 dự án; con số 6–8 chuyện là gợi ý của site để mỗi nhóm câu hỏi có một chuyện.",
   },
   story: {
@@ -17,7 +17,7 @@ BK.topic({
     head: ["Phần", "Nói gì", "Tỉ trọng gợi ý"],
     rows: [
       {
-        cells: ["**S**: Situation", "Bối cảnh tối thiểu: team, hệ thống, quy mô", "~15%"],
+        cells: ["**S**: Situation", "Bối cảnh gọn: team, hệ thống, quy mô", "~15%"],
         why: "Mỗi câu bối cảnh là một câu không nói về bạn. Bối cảnh dài là lỗi phổ biến nhất.",
       },
       {
@@ -33,7 +33,7 @@ BK.topic({
         why: "Con số biến “làm tốt” thành bằng chứng: p99 từ 2 s xuống 300 ms. Không có số thì nêu kết quả quan sát được (team áp dụng quy trình mới).",
       },
       {
-        cells: ["(+) Bài học", "Rút ra gì, lần sau làm khác ở đâu", "1–2 câu"],
+        cells: ["(+) Bài học", "Rút ra gì, lần sau làm khác gì", "1–2 câu"],
         why: "Handbook gợi ý thêm Reflection vì nó thể hiện mức senior (https://www.techinterviewhandbook.org/behavioral-interview/). Với câu thất bại, phần này quan trọng ngang Action.",
       },
     ],
@@ -43,11 +43,11 @@ BK.topic({
       title: "Chọn câu chuyện nào",
       points: [
         {
-          t: "Ưu tiên chuyện **tác động lớn**, **phức tạp** và **bạn tham gia sâu**, trong 2–3 năm gần nhất.",
+          t: "Ưu tiên chuyện **tác động lớn**, phức tạp và **bạn tham gia sâu**, trong 2–3 năm gần nhất.",
           why: "Ba tiêu chí của Tech Interview Handbook (https://www.techinterviewhandbook.org/behavioral-interview/). Chuyện bạn đứng ngoài lộ ngay khi bị hỏi “cụ thể bạn làm gì”.",
         },
         {
-          t: "Đa dạng: **ra mắt thành công**, **thất bại**, **xung đột**, **dẫn dắt**, việc **mơ hồ**, **học nhanh**.",
+          t: "**Đa dạng**: ra mắt thành công, thất bại, xung đột, dẫn dắt, việc mơ hồ, học nhanh.",
           why: "Mỗi loại khớp một nhóm câu hỏi (xem `beh-common-questions`). Thiếu loại nào thì phải ứng biến, thường thiếu kết quả hoặc bài học.",
         },
         {
@@ -69,7 +69,7 @@ BK.topic({
         head: ["Câu chuyện", "Chủ đề trả lời được", "Con số chốt"],
         rows: [
           {
-            cells: ["Tách gửi thông báo khỏi đặt hàng bằng queue", "Dự án tự hào, quyết định, ảnh hưởng", "p99 1,8 s → 250 ms"],
+            cells: ["Tách thông báo khỏi đặt hàng bằng queue", "Dự án tự hào, quyết định, ảnh hưởng", "p99 1,8 s → 250 ms"],
             why: "Chuyện kỹ thuật mạnh trả lời cả “dự án khó nhất” lẫn “thuyết phục team”. Ứng viên tốt cho `beh-project-deep-dive`.",
           },
           {
@@ -101,7 +101,7 @@ BK.topic({
         head: ["", "Câu hỏi: \"Kể về một lần bạn cải thiện hiệu năng hệ thống\""],
         rows: [
           {
-            cells: ["S", "API đặt hàng p99 1,8 s, thỉnh thoảng timeout"],
+            cells: ["S", "Đặt hàng p99 1,8 s, thỉnh thoảng timeout"],
             why: "Team 5 người; p99 tăng sau khi gửi email và push ngay trong request. Hai câu, có số, không kể lịch sử công ty.",
           },
           {
@@ -110,7 +110,7 @@ BK.topic({
           },
           {
             cells: ["A", "Trace, outbox + worker, rollout 10% qua flag"],
-            why: "Trace cho thấy 70% thời gian ở hai lần gọi email/push; ghi đơn và outbox cùng transaction, loại gọi async trong process vì process chết là mất thông báo. Thống nhất retry và idempotency key với team, rồi rollout 10% traffic.",
+            why: "Trace: 70% thời gian ở hai lần gọi email/push; ghi đơn và outbox cùng transaction, bỏ async in-process vì process chết mất thông báo. Thống nhất retry và idempotency key với team, rồi rollout 10% traffic.",
           },
           {
             cells: ["R", "p99 250 ms, hết timeout"],
@@ -166,7 +166,7 @@ BK.topic({
     ],
     [
       "Kết quả không có con số thì nói gì?",
-      "Kết quả quan sát được: team đổi hành vi, sự cố không lặp lại, đội khác áp dụng. Số nhạy cảm thì làm tròn hoặc ẩn.",
+      "Kết quả quan sát được: team đổi hành vi, sự cố không lặp lại, đội khác áp dụng. Số nhạy cảm làm tròn hoặc ẩn.",
     ],
   ],
 });

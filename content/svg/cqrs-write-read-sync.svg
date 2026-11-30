@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">CQRS tách DB đọc: command qua write model có business rule, lưu thay đổi và event vào outbox trong cùng transaction; relay đẩy event qua broker tới projector idempotent dựng view trong read DB; query đọc read DB và nhận DTO, có thể trễ vài giây</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .lane { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .w { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .r { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ev { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .tbl { fill: #fff; stroke: #94a3b8; stroke-width: 1; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .sl { font-size: 11.5px; fill: #64748b; }
+      .pl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lr { font-size: 12px; fill: #b42318; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Làn -->
+  <rect class="lane" x="140" y="20" width="604" height="128" rx="12"/>
+  <text class="pl" x="154" y="40">Phía ghi</text>
+  <rect class="lane" x="140" y="214" width="604" height="104" rx="12"/>
+  <text class="pl" x="154" y="234">Phía đọc</text>
+
+  <!-- Client -->
+  <rect class="box" x="20" y="52" width="80" height="252" rx="8"/>
+  <text class="cb" x="60" y="74">Client</text>
+
+  <!-- Ghi -->
+  <rect class="w" x="160" y="58" width="140" height="56" rx="8"/>
+  <text class="cb" x="230" y="80">Write model</text>
+  <text class="sc" x="230" y="98">validate, business rule</text>
+  <rect class="w" x="340" y="48" width="180" height="88" rx="8"/>
+  <text class="cb" x="430" y="66">Write DB</text>
+  <rect class="tbl" x="352" y="76" width="74" height="26" rx="4"/>
+  <text class="code" x="389" y="93">orders</text>
+  <rect class="tbl" x="434" y="76" width="74" height="26" rx="4"/>
+  <text class="code" x="471" y="93">outbox</text>
+  <text class="sc" x="430" y="124">cùng một transaction</text>
+  <rect class="ev" x="570" y="58" width="150" height="56" rx="8"/>
+  <text class="cb" x="645" y="80">Broker</text>
+  <text class="code" x="645" y="98">RoomBooked</text>
+
+  <path d="M101,86 L158,86" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="130" y="79">command</text>
+  <path d="M301,86 L338,86" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M521,86 L568,86" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="545" y="79">relay</text>
+  <text class="s" x="160" y="166">Command: "Đặt phòng", không phải "Set status"</text>
+
+  <!-- Đồng bộ -->
+  <path d="M645,115 L645,238" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sl" x="652" y="176">event,</text>
+  <text class="sl" x="652" y="191">có thể trùng</text>
+  <text class="lr" x="160" y="188">Read model trễ hơn write model vài giây:</text>
+  <text class="s" x="160" y="204">UI hiện kết quả từ response của command, hoặc đọc write model cho người ghi.</text>
+
+  <!-- Đọc -->
+  <rect class="ev" x="570" y="240" width="150" height="56" rx="8"/>
+  <text class="cb" x="645" y="262">Projector</text>
+  <text class="sc" x="645" y="280">idempotent, dựng view</text>
+  <rect class="r" x="340" y="240" width="180" height="56" rx="8"/>
+  <text class="cb" x="430" y="262">Read DB</text>
+  <text class="sc" x="430" y="280">view đúng hình màn hình</text>
+  <rect class="r" x="160" y="240" width="140" height="56" rx="8"/>
+  <text class="cb" x="230" y="262">Query handler</text>
+  <text class="sc" x="230" y="280">không logic, trả DTO</text>
+
+  <path d="M569,268 L522,268" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="545" y="261">ghi</text>
+  <path d="M339,268 L302,268" stroke="#14a37f" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M101,258 L158,258" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="130" y="251">query</text>
+  <path d="M158,282 L102,282" stroke="#14a37f" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="130" y="298">DTO</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="344">Read DB có schema riêng, có thể khác công nghệ: document cho đọc, relational cho ghi.</text>
+  <text class="t" x="20" y="364">Outbox giải việc DB và broker không chung transaction; projector phải chịu được event trùng.</text>
+  <text class="s" x="20" y="382">View là cache bền: đổi schema view thì dựng lại bằng cách chạy lại event.</text>
+</svg>

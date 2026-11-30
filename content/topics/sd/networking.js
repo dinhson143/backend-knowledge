@@ -5,7 +5,7 @@ BK.topic({
   title: "Networking căn bản",
   goal: "Chọn giao thức (HTTP, WebSocket, gRPC) và tầng load balancing phù hợp",
   tldr: {
-    t: "Nắm 3 tầng: **L3** IP, **L4** TCP/UDP, **L7** HTTP/WebSocket/gRPC. Thêm DNS và khác biệt L4 vs L7 load balancing.",
+    t: "Nắm 3 tầng: L3 IP, **L4** TCP/UDP, **L7** HTTP/WebSocket/gRPC. Thêm DNS và khác biệt L4 vs L7 load balancing.",
     why: "L4 LB chỉ thấy IP:port nên nhanh nhưng không route theo URL. L7 LB đọc được HTTP nên route theo path, nhưng tốn CPU hơn.",
   },
   story: {
@@ -38,15 +38,15 @@ BK.topic({
     "**DNS** — đổi tên miền thành IP; còn dùng cho **Geo-routing**, trả IP datacenter gần người dùng.",
     {
       t: "! **Ports** — 22 SSH, 80 HTTP, 443 HTTPS (TCP); HTTP/3 chạy QUIC trên UDP (thường cổng 443).",
-      why: "QUIC tự đảm bảo thứ tự cho từng stream, nên một gói mất chỉ chặn stream của nó, không chặn cả kết nối như TCP (https://www.rfc-editor.org/rfc/rfc9114).",
+      why: "QUIC giữ thứ tự riêng từng stream, nên mất một gói chỉ chặn stream đó, không chặn cả kết nối như TCP (https://www.rfc-editor.org/rfc/rfc9114).",
     },
     {
-      t: "**TCP** — bắt tay 3 bước, đánh số, ACK, mất gói thì gửi lại: tin cậy, có thứ tự.",
-      why: "Cái giá: thêm 1 RTT lúc mở kết nối và head-of-line blocking khi mất gói.",
+      t: "**TCP** bắt tay 3 bước, ACK, gửi lại gói mất: tin cậy, có thứ tự. **UDP** không ACK: nhanh, hợp video call, game.",
+      why: "TCP tốn thêm 1 RTT lúc mở kết nối và bị head-of-line blocking khi mất gói. Với video call, khung hình tới trễ còn tệ hơn mất khung.",
     },
     {
-      t: "**UDP** — không ACK, không sắp xếp lại: nhanh, hợp video call, game, live stream.",
-      why: "Khung hình tới trễ 200ms còn tệ hơn mất khung đó, vì ứng dụng chỉ cần dữ liệu **hiện tại**.",
+      t: "+ **HTTP/2** multiplex nhiều request trên một kết nối TCP; **TLS 1.3** bắt tay 1 RTT, TLS 1.2 cần 2.",
+      why: "Ít kết nối và round-trip hơn nên giảm latency. HTTP/2 vẫn chịu head-of-line blocking của TCP (https://www.rfc-editor.org/rfc/rfc9113#section-1, https://www.rfc-editor.org/rfc/rfc8446#section-2).",
     },
     {
       t: "**HTTP / WebSocket / gRPC** — HTTP stateless, muốn dữ liệu mới phải hỏi lại. WebSocket giữ kết nối 2 chiều. gRPC chạy HTTP/2 với Protobuf nhị phân.",

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">B-Tree sửa page tại chỗ, từ root xuống leaf, leaf đầy thì page split và đẩy một key lên node cha; LSM-Tree ghi vào WAL và memtable, xả thành SST file ở L0, compaction gộp xuống L1, Bloom filter giúp bỏ qua file không có key</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0932b"/></marker>
+    <style>
+      .pan { fill: #f8fafc; stroke: #d6dde6; }
+      .n { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .wal { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; }
+      .hot { fill: #fff4e0; stroke: #e0932b; stroke-width: 1.4; }
+      .lvl { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .tb { font-size: 12.5px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .cc { font-size: 11px; fill: #8a5a0a; font-weight: 600; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Trái: B-Tree -->
+  <rect class="pan" x="14" y="14" width="350" height="442" rx="10"/>
+  <text class="h" x="28" y="38">B-Tree: sửa page tại chỗ</text>
+  <text class="s" x="28" y="54">đọc một key đi một đường từ root xuống leaf</text>
+  <rect class="n" x="119" y="70" width="140" height="30" rx="7"/><text class="code" x="189" y="90" text-anchor="middle">root: 30 | 60</text>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M150,100 L90,142"/><path d="M189,100 L189,142"/><path d="M228,100 L288,142"/>
+  </g>
+  <rect class="ok" x="40" y="144" width="96" height="30" rx="7"/><text class="code" x="88" y="164" text-anchor="middle">10 20 25</text>
+  <rect class="ok" x="144" y="144" width="90" height="30" rx="7"/><text class="code" x="189" y="164" text-anchor="middle">30 40 50</text>
+  <rect class="ok" x="244" y="144" width="90" height="30" rx="7"/><text class="code" x="289" y="164" text-anchor="middle">60 70 80</text>
+  <text class="s" x="189" y="194" text-anchor="middle">leaf giữ dữ liệu</text>
+
+  <line x1="28" y1="212" x2="350" y2="212" stroke="#d6dde6"/>
+  <text class="h" x="28" y="236">Leaf đầy thì page split</text>
+  <rect class="hot" x="28" y="262" width="100" height="40" rx="7"/>
+  <text class="code" x="78" y="279" text-anchor="middle">10 20 30 40</text><text class="cc" x="78" y="294" text-anchor="middle">leaf đầy</text>
+  <path d="M130,282 L170,282" stroke="#e0932b" stroke-width="1.8" fill="none" marker-end="url(#o)"/>
+  <text class="cc" x="150" y="272" text-anchor="middle">chèn 25</text>
+  <rect class="n" x="226" y="252" width="100" height="26" rx="7"/><text class="code" x="276" y="269" text-anchor="middle">cha nhận 30</text>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M250,278 L226,310"/><path d="M302,278 L316,310"/>
+  </g>
+  <rect class="ok" x="176" y="312" width="96" height="30" rx="7"/><text class="code" x="224" y="332" text-anchor="middle">10 20 25</text>
+  <rect class="ok" x="280" y="312" width="72" height="30" rx="7"/><text class="code" x="316" y="332" text-anchor="middle">30 40</text>
+  <text class="s" x="28" y="372">Split có thể lan lên node cha, tới tận root.</text>
+  <text class="s" x="28" y="390">Ghi ngẫu nhiên làm split và ghi page rải rác.</text>
+
+  <!-- Phải: LSM -->
+  <rect class="pan" x="378" y="14" width="368" height="442" rx="10"/>
+  <text class="h" x="392" y="38">LSM-Tree: gom ghi, xả cả khối</text>
+  <rect class="n" x="498" y="50" width="130" height="28" rx="7"/><text class="code" x="563" y="68" text-anchor="middle">put(key, value)</text>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M530,78 L472,102"/><path d="M596,78 L650,102"/>
+  </g>
+  <rect class="wal" x="396" y="104" width="150" height="40" rx="8"/><text class="tb" x="471" y="122" text-anchor="middle">WAL</text><text class="s" x="471" y="136" text-anchor="middle">đĩa, ghi tuần tự</text>
+  <rect class="hot" x="578" y="104" width="150" height="40" rx="8"/><text class="tb" x="653" y="122" text-anchor="middle">Memtable</text><text class="s" x="653" y="136" text-anchor="middle">RAM, đã sắp xếp</text>
+  <path d="M653,144 L653,176" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="s" x="643" y="165" text-anchor="end">memtable đầy thì xả</text>
+
+  <rect class="lvl" x="396" y="178" width="332" height="72" rx="8"/>
+  <text class="tb" x="408" y="196">L0</text>
+  <rect class="ok" x="440" y="202" width="86" height="38" rx="7"/><text class="tb" x="483" y="218" text-anchor="middle">SST</text><text class="cc" x="483" y="232" text-anchor="middle">+ Bloom</text>
+  <rect class="ok" x="540" y="202" width="86" height="38" rx="7"/><text class="tb" x="583" y="218" text-anchor="middle">SST</text><text class="cc" x="583" y="232" text-anchor="middle">+ Bloom</text>
+  <rect class="ok" x="640" y="202" width="80" height="38" rx="7"/><text class="tb" x="680" y="218" text-anchor="middle">SST</text><text class="cc" x="680" y="232" text-anchor="middle">+ Bloom</text>
+  <text class="s" x="560" y="196">file mới, bất biến</text>
+
+  <path d="M562,250 L562,284" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="s" x="572" y="266">compaction: gộp file,</text><text class="s" x="572" y="280">bỏ key cũ và đã xoá</text>
+
+  <rect class="lvl" x="396" y="286" width="332" height="72" rx="8"/>
+  <text class="tb" x="408" y="304">L1</text>
+  <rect class="ok" x="440" y="310" width="86" height="38" rx="7"/><text class="tb" x="483" y="334" text-anchor="middle">SST</text>
+  <rect class="ok" x="540" y="310" width="86" height="38" rx="7"/><text class="tb" x="583" y="334" text-anchor="middle">SST</text>
+  <rect class="ok" x="640" y="310" width="80" height="38" rx="7"/><text class="tb" x="680" y="334" text-anchor="middle">SST</text>
+  <text class="s" x="560" y="304">dãy đã sắp xếp</text>
+
+  <text class="s" x="392" y="384">Đọc: memtable, rồi L0, rồi L1, nên đọc gộp nhiều file.</text>
+  <text class="s" x="392" y="402">Bloom filter của mỗi SST báo file chắc chắn không có key,</text>
+  <text class="s" x="392" y="418">nên bỏ qua được file đó.</text>
+  <text class="s" x="392" y="440">Compaction ghi lại cùng dữ liệu nhiều lần (write amplification).</text>
+</svg>

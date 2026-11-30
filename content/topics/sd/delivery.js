@@ -5,7 +5,7 @@ BK.topic({
   title: "Khung trả lời System Design",
   goal: "Trình bày một bài theo 6 bước cố định mà không lạc đề",
   tldr: {
-    t: "Requirements → Core Entities → API → (Data Flow) → High-Level Design → Deep Dives. **HLD** giải functional, **Deep Dives** giải non-functional.",
+    t: "Requirements → Core Entities → API → (Data Flow) → High-Level Design → Deep Dives. **HLD** giải functional, **Deep Dives** giải non-functional (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery).",
     why: "Mỗi bước dùng output bước trước, đi sai thứ tự là phải quay lại sửa. NFR là bài toán tối ưu trên một design đã chạy đúng.",
   },
   story: {
@@ -17,7 +17,7 @@ BK.topic({
     head: ["Bước", "Mục tiêu", "Thời gian", "Output trên bảng"],
     rows: [
       {
-        cells: ["1. Requirements", "Chốt functional + non-functional", "~5 phút", "3–5 FR “User có thể…”, 3–5 NFR có số"],
+        cells: ["1. Requirements", "Chốt functional + non-functional", "~5 phút", "3–5 FR “User có thể…”, NFR có số"],
         why: "“10M DAU, read-heavy” dẫn tới cache + replica. Chỉ 3–5 FR vì thời gian chỉ đủ làm kỹ vài luồng chính.",
       },
       {

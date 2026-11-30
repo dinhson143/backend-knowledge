@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn cấu trúc dữ liệu theo thao tác cần nhanh",
   needs: ["bigo"],
   tldr: {
-    t: "**Hash table** cho tra cứu O(1), **heap** cho top-K, **deque** cho queue/stack/sliding window, graph/tree cho quan hệ.",
+    t: "**Hash table** cho tra cứu O(1), **heap** cho top-K, deque cho queue/stack/sliding window, graph/tree cho quan hệ.",
     why: "Mỗi cấu trúc tối ưu cho một tập thao tác. Chọn đúng thì thao tác chính rẻ và độ phức tạp tổng giảm theo.",
   },
   story: {

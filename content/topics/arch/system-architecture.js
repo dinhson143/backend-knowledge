@@ -6,7 +6,7 @@ BK.topic({
   goal: "Biết khi nào giữ modular monolith, khi nào tách service",
   needs: ["code-architecture", "queue"],
   tldr: {
-    t: "Bắt đầu bằng **Modular Monolith**, chỉ tách **Microservice** khi có lý do cụ thể: scale riêng, team deploy độc lập, công nghệ khác hẳn. Event-driven và Serverless dùng kết hợp được.",
+    t: "Bắt đầu bằng **Modular Monolith**, chỉ tách **Microservice** khi có lý do: scale riêng, team deploy độc lập, công nghệ khác hẳn. Event-driven và Serverless dùng kết hợp được.",
     why: "Tách service cho deploy và scale độc lập nhưng biến mọi tương tác thành gọi qua mạng. Modular monolith có ranh giới mà chưa trả chi phí phân tán.",
   },
   story: {
@@ -50,7 +50,7 @@ BK.topic({
       {
         cells: [
           "Event-driven",
-          "Phát event (`OrderPlaced`) lên broker, ai cần thì nghe",
+          "Phát event (`OrderPlaced`) lên broker, ai cần nghe",
           "Thêm consumer không sửa producer",
           "Khó theo dõi luồng; eventual consistency",
           "Nhiều bên phản ứng cùng sự kiện",
@@ -85,13 +85,14 @@ BK.topic({
           t: "**Database per service**: service khác lấy dữ liệu qua API hoặc event, không đọc thẳng bảng.",
           why: "Đọc thẳng bảng thì đổi schema phá họ mà không ai biết.",
         },
-        {
-          t: "**Transaction xuyên service**: không có ACID; dùng Saga + compensating action, hoặc outbox để phát event tin cậy.",
-          why: "ACID cần một DB điều phối khoá và commit. Hai DB thì mỗi bên chỉ commit được phần mình, nên phải có bước bù khi một bên lỗi.",
-        },
+        "**Transaction xuyên service**: không có ACID, dùng saga; xem Bản đồ Multi-step Processes.",
         {
           t: "**CQRS**: tách mô hình ghi và đọc, thường đi cùng event-driven để dựng read model riêng.",
           why: "Mô hình tốt cho ghi (chuẩn hoá) thường tệ cho đọc (join, aggregate). Đổi lại, read model trễ hơn write model một chút.",
+        },
+        {
+          t: "+ **Strangler Fig**: tách monolith dần: tính năng mới viết bên ngoài, rồi chuyển từng phần hành vi cũ sang, không viết lại một lần.",
+          why: "Mỗi phần nhỏ nên rủi ro thấp và có giá trị sớm; viết lại toàn bộ một lần thường thất bại (https://martinfowler.com/bliki/StranglerFigApplication.html).",
         },
       ],
     },

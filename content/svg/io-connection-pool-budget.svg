@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">40 pod mỗi pod pool 20 kết nối thẳng vào PostgreSQL là 800 kết nối trong khi max_connections mặc định 100, giữ 3 cho superuser; đặt PgBouncer transaction pooling ở giữa thì 800 kết nối client dùng chung vài chục kết nối server</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .pod { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .db { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .dbbad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .pgb { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .mb { font-size: 12px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Autoscale lên 40 pod, mỗi pod một pool 20 kết nối</text>
+
+  <!-- Không pooler -->
+  <rect class="panel" x="20" y="44" width="355" height="330" rx="12"/>
+  <text class="tb" x="34" y="66">Nối thẳng vào database</text>
+  <g>
+    <rect class="pod" x="34" y="84" width="120" height="40" rx="7"/><text class="mb" x="46" y="101">pod 1</text><text class="s" x="46" y="116">pool 20</text>
+    <rect class="pod" x="34" y="132" width="120" height="40" rx="7"/><text class="mb" x="46" y="149">pod 2</text><text class="s" x="46" y="164">pool 20</text>
+    <rect class="pod" x="34" y="180" width="120" height="40" rx="7"/><text class="mb" x="46" y="197">pod 3</text><text class="s" x="46" y="212">pool 20</text>
+    <text class="tb" x="88" y="242" text-anchor="middle">⋮</text>
+    <rect class="pod" x="34" y="252" width="120" height="40" rx="7"/><text class="mb" x="46" y="269">pod 40</text><text class="s" x="46" y="284">pool 20</text>
+  </g>
+  <g stroke="#d64545" stroke-width="2.4" fill="none" opacity="0.75">
+    <path d="M154,104 C190,104 200,170 226,180"/>
+    <path d="M154,152 C190,152 200,185 226,192"/>
+    <path d="M154,200 C190,200 200,205 226,206"/>
+    <path d="M154,272 C190,272 200,230 226,220"/>
+  </g>
+  <rect class="dbbad" x="228" y="140" width="134" height="112" rx="10"/>
+  <text class="tb" x="240" y="162">PostgreSQL</text>
+  <text class="code" x="240" y="184">max_connections</text>
+  <text class="m" x="240" y="200">= 100 (mặc định)</text>
+  <text class="s" x="240" y="220">3 giữ cho superuser</text>
+  <text class="s" x="240" y="238">mỗi kết nối 1 process</text>
+  <text class="tb" x="34" y="324" style="fill:#b91c1c">40 × 20 = 800 kết nối, chỉ có 97 chỗ</text>
+  <text class="s" x="34" y="344">vài pod đầu lấy hết chỗ, pod sau báo lỗi kết nối;</text>
+  <text class="s" x="34" y="360">tăng max_connections thì thêm process giành CPU</text>
+
+  <!-- Có pooler -->
+  <rect class="panel" x="385" y="44" width="355" height="330" rx="12"/>
+  <text class="tb" x="399" y="66">PgBouncer ở giữa, transaction pooling</text>
+  <g>
+    <rect class="pod" x="399" y="84" width="96" height="40" rx="7"/><text class="mb" x="409" y="101">pod 1</text><text class="s" x="409" y="116">pool 20</text>
+    <rect class="pod" x="399" y="132" width="96" height="40" rx="7"/><text class="mb" x="409" y="149">pod 2</text><text class="s" x="409" y="164">pool 20</text>
+    <rect class="pod" x="399" y="180" width="96" height="40" rx="7"/><text class="mb" x="409" y="197">pod 3</text><text class="s" x="409" y="212">pool 20</text>
+    <text class="tb" x="447" y="242" text-anchor="middle">⋮</text>
+    <rect class="pod" x="399" y="252" width="96" height="40" rx="7"/><text class="mb" x="409" y="269">pod 40</text><text class="s" x="409" y="284">pool 20</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+    <path d="M495,104 C515,104 515,175 523,182"/>
+    <path d="M495,152 C512,152 515,190 523,194"/>
+    <path d="M495,200 C512,200 515,206 523,206"/>
+    <path d="M495,272 C515,272 515,226 523,220"/>
+  </g>
+  <rect class="pgb" x="524" y="140" width="96" height="112" rx="10"/>
+  <text class="tb" x="534" y="162">PgBouncer</text>
+  <text class="m" x="534" y="184">800 kết nối</text>
+  <text class="m" x="534" y="200">client</text>
+  <text class="s" x="534" y="222">kết nối DB chỉ</text>
+  <text class="s" x="534" y="238">gán theo giao dịch</text>
+  <g stroke="#14a37f" stroke-width="2.2" fill="none">
+    <path d="M620,184 L638,184"/><path d="M620,196 L638,196"/><path d="M620,208 L638,208"/>
+  </g>
+  <rect class="db" x="640" y="140" width="90" height="112" rx="10"/>
+  <text class="tb" x="650" y="162">PostgreSQL</text>
+  <text class="m" x="650" y="184">vài chục kết</text>
+  <text class="m" x="650" y="200">nối server</text>
+  <text class="s" x="650" y="222">dưới 97</text>
+  <text class="tb" x="399" y="324" style="fill:#0f7a5f">Pod tăng thêm không tốn kết nối DB</text>
+  <text class="s" x="399" y="344">đổi lại mất <tspan class="code" style="fill:#64748b">SET</tspan>, <tspan class="code" style="fill:#64748b">LISTEN</tspan>, <tspan class="code" style="fill:#64748b">PREPARE</tspan>,</text>
+  <text class="s" x="399" y="360">advisory lock mức session</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="388" width="720" height="98" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="tb" x="34" y="412">Ngân sách kết nối</text>
+  <text class="t" x="34" y="434">số instance × pool mỗi instance + job, migration, admin ≤ <tspan class="code" style="font-size:12.5px">max_connections</tspan> − 3</text>
+  <text class="t" x="34" y="458">Pool mỗi instance: nhỏ và cố định, khởi điểm <tspan class="code" style="font-size:12.5px">core × 2 + số đĩa</tspan> (HikariCP);</text>
+  <text class="t" x="34" y="476">request dư xếp hàng chờ, có timeout ngắn hơn timeout của request.</text>
+</svg>

@@ -40,12 +40,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Khi nào xảy ra**: task chờ I/O, lock, `sleep` là **voluntary**; hết time slice hoặc task ưu tiên cao hơn sẵn sàng là **involuntary**.",
+      t: "**Voluntary** khi task chờ I/O, lock, `sleep`; **involuntary** khi hết time slice hoặc task ưu tiên cao hơn sẵn sàng.",
       why: "Timer interrupt bảo đảm kernel luôn lấy lại CPU, kể cả khi task lặp vô hạn.",
     },
     "**Lưu gì**: thanh ghi, PC, con trỏ stack lên kernel stack; process còn đổi con trỏ bảng trang. Bộ nhớ vẫn nằm nguyên trong RAM.",
     {
-      t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy hiện đại dưới 1 µs. Tần suất quan trọng hơn con số tuyệt đối.",
+      t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy nay dưới 1 µs. Tần suất quan trọng hơn.",
       why: "Nhiều thao tác OS phụ thuộc băng thông bộ nhớ, không tăng nhanh như CPU. Muốn số cụ thể thì đo trên máy của bạn.",
     },
     {

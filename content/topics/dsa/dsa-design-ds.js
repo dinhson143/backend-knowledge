@@ -4,8 +4,9 @@ BK.topic({
   section: "dsa-ds",
   title: "Thiết kế cấu trúc dữ liệu",
   goal: "Cài LRU cache O(1), min stack, hit counter",
+  needs: ["dsa-linked-list", "dsa-arrays-hashing"],
   tldr: {
-    t: "Bài design bắt **ghép hai cấu trúc**: **hash map** tra theo key, cộng một cấu trúc **giữ thứ tự**. Mẫu chuẩn: LRU = dict + doubly linked list.",
+    t: "Bài design bắt ghép hai cấu trúc: **hash map** tra theo key, cộng một cấu trúc **giữ thứ tự**. Mẫu chuẩn: LRU = dict + doubly linked list.",
     why: "Dict không biết thứ tự, linked list tìm node mất O(n); ghép lại thì cả hai O(1). `OrderedDict` hợp để cài LRU cache (https://docs.python.org/3/library/collections.html).",
   },
   story: {

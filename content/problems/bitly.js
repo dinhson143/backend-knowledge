@@ -4,7 +4,7 @@ BK.problem({
   title: "URL Shortener (Bitly)",
   hi: "bitly",
   summary: "Bài khởi động kinh điển: sinh mã ngắn không trùng và redirect cực nhanh với tỉ lệ đọc/ghi ~1000:1.",
-  topics: ["redis", "caching", "indexing", "data-modeling"],
+  topics: ["redis", "caching", "indexing", "data-modeling", "pattern-scaling-reads", "id-generation"],
   fr: [
     "Tạo short URL từ URL dài (tuỳ chọn custom alias, ngày hết hạn)",
     "Truy cập short URL → redirect tới URL gốc",

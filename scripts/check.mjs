@@ -288,7 +288,59 @@ svgOnDisk.forEach((f) => {
 });
 if (loaded.at(-1) !== "app.js") at("content/manifest.js", "FILES", "app.js phải là file nạp cuối cùng");
 
+// ── Viết gọn (docs/writing-slim.md, D420): số mục là lỗi; số từ / số câu chỉ cảnh báo ──
+const warns = [];
+const W_ = (id, path, msg) => warns.push([whereOf[id] || "?", `${path} → ${msg}`]);
+const plain = (s) => (s || "").replace(/https?:\/\/[^\s)]+/g, "").replace(/\(\s*\)/g, "").replace(/`[^`]*`/g, "x").replace(/\*\*/g, "");
+const words = (s) => plain(s).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const sentences = (s) => plain(s).split(/[.!?](?:\s+|$)/).filter((x) => /[\p{L}\p{N}]/u.test(x)).length;
+const maxW = (id, path, s, n) => { const k = words(s); if (k > n) W_(id, path, `${k} từ > ${n}`); };
+const maxS = (id, path, s, n) => { const k = sentences(s); if (s && k > n) W_(id, path, `${k} câu > ${n}`); };
+const maxSW = (id, path, s, n) => s && plain(s).split(/[.!?](?:\s+|$)/).forEach((x) => { const k = words(x); if (k > n) W_(id, path, `câu ${k} từ > ${n}`); });
+const maxBold = (id, path, s) => { const k = ((s || "").replace(/`[^`]*`/g, "").match(/\*\*/g) || []).length / 2; if (k > 2) W_(id, path, `${k} cụm đậm > 2`); };
+const whyOf = (p) => (p && typeof p === "object" ? p.why : null);
+const slimTable = (id, path, tb) => tb && tb.rows.forEach((r, i) => {
+  (cellsOf(r) || []).forEach((c, j) => { if (typeof c === "string" && !/^`[^`]*`$/.test(c.trim())) maxW(id, `${path}.rows[${i}][${j}]`, c, 8); });
+  maxS(id, `${path}.rows[${i}].why`, whyOf(r), 2); maxSW(id, `${path}.rows[${i}].why`, whyOf(r), 25);
+});
+Object.values(topics).forEach((t) => {
+  const id = t.id;
+  pointLists(t).forEach((list) => { if (list.length > 7) E(id, `${id}.points`, `${list.length} ý > 7 (writing-slim): gộp ý trùng`); });
+  if ((t.tips || []).length > 2) E(id, `${id}.tips`, `${t.tips.length} tip > 2 (writing-slim)`);
+  if ((t.cards || []).length > 3) E(id, `${id}.cards`, `${t.cards.length} card > 3 (writing-slim)`);
+  maxW(id, "tldr.t", txt(t.tldr), 30); maxS(id, "tldr.t", txt(t.tldr), 3); maxS(id, "tldr.why", whyOf(t.tldr), 2); maxSW(id, "tldr.why", whyOf(t.tldr), 25); maxBold(id, "tldr.t", txt(t.tldr));
+  ["problem", "idea", "tradeoff"].forEach((k) => t.story && maxW(id, `story.${k}`, t.story[k], 22));
+  pointLists(t).flat().forEach((p, i) => { maxW(id, `points[${i}] "${(txt(p) || "").slice(0, 24)}"`, txt(p), 25); maxS(id, `points[${i}].why`, whyOf(p), 2); maxSW(id, `points[${i}].why`, whyOf(p), 25); maxBold(id, `points[${i}]`, txt(p)); });
+  (t.tips || []).forEach((p, i) => { maxS(id, `tips[${i}]`, txt(p), 1); maxS(id, `tips[${i}].why`, whyOf(p), 2); });
+  (t.cards || []).forEach((c, i) => maxW(id, `cards[${i}][1]`, c[1], 25));
+  ["table", "table2"].forEach((k) => slimTable(id, k, t[k]));
+  (t.sections || []).forEach((s, si) => slimTable(id, `sections[${si}].table`, s.table));
+});
+[...BK.topics, ...BK.problems].forEach((x) => (x.diagrams || []).forEach((d, i) => maxS(x.id, `diagrams[${i}].caption`, d.caption, 1)));
+// Sim: context ≤ 2 câu; scenario, note, lesson 1 câu; detail ≤ 2 câu (cả hld trong problem)
+Object.values(sims).forEach((s) => {
+  maxS(s.id, "context", typeof s.context === "string" ? s.context : null, 2);
+  maxS(s.id, "scenario", typeof s.scenario === "string" ? s.scenario : null, 1);
+  variantsOf(s).forEach((v, vi) => (v.steps || []).forEach((st, k) => {
+    ["note", "lesson"].forEach((f) => typeof st[f] === "string" && maxS(s.id, `v${vi}.steps[${k}].${f}`, st[f], 1));
+    if (typeof st.detail === "string") maxS(s.id, `v${vi}.steps[${k}].detail`, st.detail, 2);
+  }));
+});
+Object.values(problems).forEach((p) => {
+  p.nfr.forEach((x, i) => { maxS(p.id, `nfr[${i}]`, txt(x), 2); maxS(p.id, `nfr[${i}].why`, whyOf(x), 2); });
+  maxS(p.id, "hldWhy", p.hldWhy, 2);
+  (p.deep || []).forEach((d, i) => d.why && ["bad", "good", "great"].forEach((k) => maxS(p.id, `deep[${i}].why.${k}`, d.why[k], 2)));
+});
+
 // ── Kết quả ──
+// Cảnh báo writing-slim không làm thoát 1. Mặc định in số cảnh báo theo file; --slim in từng dòng.
+if (warns.length) {
+  const byFile = {};
+  warns.forEach(([f]) => (byFile[f] = (byFile[f] || 0) + 1));
+  if (process.argv.includes("--slim")) console.log(warns.map(([f, m]) => `${f}:${m}`).join("\n"));
+  else console.log(Object.entries(byFile).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${n}\t${f}`).join("\n"));
+  console.log(`⚠ ${warns.length} cảnh báo writing-slim ở ${Object.keys(byFile).length} file (chi tiết: node scripts/check.mjs --slim)\n`);
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   console.error(`\n✗ ${errors.length} lỗi`);

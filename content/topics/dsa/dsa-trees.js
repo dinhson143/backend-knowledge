@@ -4,8 +4,9 @@ BK.topic({
   section: "dsa-ds",
   title: "Tree & BST",
   goal: "Duyệt cây DFS/BFS, kiểm tra BST và tìm LCA",
+  needs: ["dsa-recursion"],
   tldr: {
-    t: "Hai khuôn: **DFS đệ quy** ghép đáp án hai cây con, hoặc **BFS theo tầng**. **BST**: inorder ra dãy tăng, mỗi bước một nhánh. O(n) thời gian, O(h) bộ nhớ.",
+    t: "Hai khuôn: **DFS đệ quy** ghép đáp án hai cây con, hoặc **BFS theo tầng**. BST: inorder ra dãy tăng, mỗi bước một nhánh. O(n) thời gian, O(h) bộ nhớ.",
     why: "Cây con cũng là cây, nên ghép được từ lời giải hai cây con. h là log n nếu cây cân bằng, n nếu lệch.",
   },
   story: {
@@ -118,6 +119,12 @@ BK.topic({
         "**BFS bằng `list.pop(0)`**: O(n) mỗi lần, BFS thành O(n²). Dùng `deque.popleft()`.",
         "**Nhầm bộ nhớ**: DFS tốn O(h) stack; BFS tốn bằng tầng rộng nhất, tới khoảng n/2 ở tầng lá cây đầy đủ.",
       ],
+    },
+  ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-trees-bfs-vs-dfs.svg",
+      caption: "BFS thăm theo tầng nhờ queue và tốn bộ nhớ bằng một tầng; DFS đi sâu nhánh trái trước, ghép đáp án khi node xong, stack sâu bằng chiều cao.",
     },
   ],
   tips: [

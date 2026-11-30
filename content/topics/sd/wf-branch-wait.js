@@ -6,7 +6,7 @@ BK.topic({
   goal: "Thiết kế rẽ nhánh, chờ thời gian và chờ tín hiệu ngoài, mỗi lần chờ có timeout",
   needs: ["wf-chain"],
   tldr: {
-    t: "Ba khối điều khiển luồng: **choice** rẽ theo dữ liệu, **wait** chờ tới mốc giờ, **callback** chờ hệ thống ngoài hoặc người duyệt. Mọi chờ phải có **timeout**.",
+    t: "Ba khối điều khiển luồng: choice rẽ theo dữ liệu, wait chờ tới mốc giờ, callback chờ hệ thống ngoài hoặc người duyệt. Mọi chờ phải có **timeout**.",
     why: "Engine giữ trạng thái chờ bền nên không worker nào bị chiếm trong lúc chờ. Chờ không timeout thì quy trình kẹt mãi khi bên kia không trả lời.",
   },
   story: {
@@ -14,6 +14,13 @@ BK.topic({
     idea: "Engine gửi task token cho người duyệt rồi ngủ; ai gọi lại kèm token thì quy trình rẽ theo kết quả.",
     tradeoff: "Phải lo token lộ hoặc mất, callback đến sau timeout, và nhánh hết giờ cũng cần test như nhánh chính.",
   },
+  diagrams: [
+    {
+      src: "content/svg/wf-branch-wait-callback.svg",
+      caption: "Task gửi token cho người duyệt rồi chờ; success rẽ qua Choice, failure và hết giờ mỗi ngả có Catch riêng.",
+      source: "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+    },
+  ],
   table: {
     head: ["Khối", "Dùng khi", "Step Functions", "Temporal / EIP"],
     rows: [

@@ -6,13 +6,13 @@ BK.topic({
   goal: "Dùng lock, semaphore, condition variable và tránh deadlock",
   needs: ["conc-race-condition"],
   tldr: {
-    t: "Concurrency là tác vụ xen kẽ, không nhất thiết song song. Một process: lock, semaphore, condition variable. Nhiều server: distributed lock, queue, transaction, idempotency.",
+    t: "Concurrency là tác vụ xen kẽ, không nhất thiết song song. Một process: lock, semaphore, condition variable. Nhiều server: xem Distributed Lock.",
     why: "OS có thể chuyển thread giữa hai lệnh bất kỳ, nên một core vẫn có race condition. Lock trong process không thấy được ở process khác.",
   },
   story: {
-    problem: "Hai request cùng thấy ghế A5 trống, cùng ghi “đã đặt”: một ghế bán cho hai người.",
-    idea: "Biến đọc–kiểm tra–ghi thành không chen được, cho thread chờ có trật tự, giới hạn người dùng tài nguyên.",
-    tradeoff: "Lock giảm throughput và dễ sinh deadlock; distributed lock thêm round-trip và có thể hết hạn giữa chừng.",
+    problem: "Thread 1 giữ lock A chờ lock B, thread 2 giữ B chờ A: cả hai đứng im mãi, không có lỗi nào.",
+    idea: "Chọn đúng primitive cho từng việc, lấy lock theo thứ tự cố định để không thành vòng chờ.",
+    tradeoff: "Lock giảm throughput; nhiều lock lồng nhau thì phải giữ kỷ luật thứ tự, nếu không là deadlock.",
   },
   table: {
     head: ["Primitive", "Dùng để", "Python"],
@@ -31,15 +31,12 @@ BK.topic({
       },
       {
         cells: ["Condition Variable", "Chờ tới khi điều kiện đúng", "`threading.Condition`"],
-        why: "Consumer ngủ bằng `wait()`, producer đánh thức bằng `notify()`, không busy-wait đốt CPU. `wait()` nhả lock khi ngủ nên producer vào được.",
+        why: "Consumer ngủ bằng `wait()` (nhả lock khi ngủ), producer đánh thức bằng `notify()`, không busy-wait. Gọi `wait()` trong vòng `while` kiểm điều kiện, hoặc `wait_for()`, vì lúc thức dậy điều kiện có thể đã sai (https://docs.python.org/3/library/threading.html#condition-objects).",
       },
     ],
   },
   points: [
-    {
-      t: "+ **Correctness**: giữ dữ liệu đúng khi nhiều thread cùng sửa. **Race condition** là kết quả phụ thuộc thứ tự chạy; chặn bằng lock hoặc atomic.",
-      why: "Bug chỉ thỉnh thoảng xuất hiện nên test không bắt được, phải ngăn bằng thiết kế. Compare-and-swap là thao tác atomic thay cho lock.",
-    },
+    "+ **Correctness**: giữ dữ liệu đúng khi nhiều thread cùng sửa (lock, atomic); xem Race Condition.",
     {
       t: "+ **Coordination**: cho thread chờ và báo nhau (producer–consumer, blocking queue, condition variable, thread pool).",
       why: "Blocking queue gói sẵn lock và condition: `put()` chờ khi đầy, `get()` chờ khi rỗng (https://docs.python.org/3/library/queue.html). Java `BlockingQueue` gọi là `put()`/`take()`.",
@@ -56,14 +53,7 @@ BK.topic({
       t: "**Giải deadlock**: lock ordering (thứ tự cố định), timeout (`lock.acquire(timeout=5)`), deadlock detection (DB kill transaction).",
       why: "Mọi thread lấy lock1 trước lock2 thì không thành vòng. DB dựng wait-for graph, thấy chu trình thì kill một transaction.",
     },
-    {
-      t: "**Multi-server**: distributed lock, Kafka hoặc message queue, DB transaction (ACID), idempotency.",
-      why: "`threading.Lock` chỉ nằm trong RAM một process. Phải dùng thứ chung: Redis/DB lock, một partition Kafka xử lý tuần tự theo key, hoặc ràng buộc ACID.",
-    },
-    {
-      t: "+ **Idempotency**: gọi nhiều lần cho kết quả như một lần; dùng idempotency key và bảng ghi request đã xử lý.",
-      why: "Network có thể timeout sau khi server đã xử lý, client retry là trừ tiền hai lần. Lưu key kèm kết quả (unique constraint) thì lần hai trả lại kết quả cũ.",
-    },
+    "**Multi-server**: `threading.Lock` chỉ nằm trong một process; xem Distributed Lock và Idempotency.",
   ],
   cards: [
     [

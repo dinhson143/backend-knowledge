@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Producer đưa việc vào bounded buffer, consumer lấy ra; một lock và hai condition: not_full cho producer chờ khi đầy, not_empty cho consumer chờ khi rỗng, mỗi bên báo cho bên kia sau khi đổi buffer</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0932b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .p { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .slot { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .full { fill: #cfe0fd; stroke: #3b7ff5; stroke-width: 1.2; }
+      .buf { fill: #f8fafc; stroke: #64748b; stroke-width: 1.6; }
+      .cv { fill: #fff4e0; stroke: #e0932b; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="28">Bounded buffer: một lock, hai condition</text>
+
+  <!-- Producer -->
+  <rect class="p" x="20" y="70" width="150" height="70" rx="10"/>
+  <text class="tb" x="95" y="97" text-anchor="middle">Producer</text>
+  <text class="s" x="95" y="115" text-anchor="middle">một hoặc nhiều thread</text>
+  <text class="code" x="95" y="131" text-anchor="middle">put(x)</text>
+
+  <!-- Buffer -->
+  <rect class="buf" x="230" y="64" width="300" height="82" rx="10"/>
+  <text class="tb" x="380" y="84" text-anchor="middle">Bounded buffer (sức chứa cap)</text>
+  <rect class="full" x="246" y="96" width="44" height="36" rx="6"/>
+  <rect class="full" x="296" y="96" width="44" height="36" rx="6"/>
+  <rect class="full" x="346" y="96" width="44" height="36" rx="6"/>
+  <rect class="slot" x="396" y="96" width="44" height="36" rx="6"/>
+  <rect class="slot" x="446" y="96" width="44" height="36" rx="6"/>
+  <text class="s" x="380" y="160" text-anchor="middle">đầy: put chặn · rỗng: get chặn</text>
+
+  <!-- Consumer -->
+  <rect class="ok" x="590" y="70" width="150" height="70" rx="10"/>
+  <text class="tb" x="665" y="97" text-anchor="middle">Consumer</text>
+  <text class="s" x="665" y="115" text-anchor="middle">một hoặc nhiều thread</text>
+  <text class="code" x="665" y="131" text-anchor="middle">get()</text>
+
+  <g stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M170,105 L228,105"/><path d="M532,105 L588,105"/>
+  </g>
+
+  <!-- Lock -->
+  <rect x="20" y="196" width="720" height="30" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="380" y="216" text-anchor="middle">Một <tspan class="code">lock</tspan> bảo vệ <tspan class="code">items</tspan> và <tspan class="code">closed</tspan>; cả hai condition dùng chung lock này</text>
+
+  <!-- Condition not_full (producer) -->
+  <rect class="cv" x="60" y="250" width="270" height="62" rx="10"/>
+  <text class="tb" x="195" y="272" text-anchor="middle">not_full</text>
+  <text class="s" x="195" y="290" text-anchor="middle">producer chờ khi buffer đầy</text>
+  <text class="s" x="195" y="304" text-anchor="middle">wait_for(len(items) &lt; cap)</text>
+  <path d="M95,142 L95,248" stroke="#e0932b" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#o)"/>
+  <text class="s" x="104" y="236">chờ</text>
+
+  <!-- Condition not_empty (consumer) -->
+  <rect class="cv" x="430" y="250" width="270" height="62" rx="10"/>
+  <text class="tb" x="565" y="272" text-anchor="middle">not_empty</text>
+  <text class="s" x="565" y="290" text-anchor="middle">consumer chờ khi buffer rỗng</text>
+  <text class="s" x="565" y="304" text-anchor="middle">wait_for(items)</text>
+  <path d="M665,142 L665,248" stroke="#e0932b" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#o)"/>
+  <text class="s" x="674" y="236">chờ</text>
+
+  <!-- notify chéo -->
+  <path d="M330,270 L428,270" stroke="#14a37f" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <text class="s" x="379" y="262" text-anchor="middle" style="fill:#0b7a5d">put xong</text>
+  <path d="M428,296 L330,296" stroke="#14a37f" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <text class="s" x="379" y="312" text-anchor="middle" style="fill:#0b7a5d">get xong</text>
+
+  <text class="t" x="20" y="348">Producer: <tspan class="tb">put</tspan> xong thì <tspan class="code">not_empty.notify()</tspan> đánh thức một consumer.</text>
+  <text class="t" x="20" y="370">Consumer: <tspan class="tb">get</tspan> xong thì <tspan class="code">not_full.notify()</tspan> đánh thức một producer.</text>
+  <text class="s" x="20" y="396">Mỗi condition chỉ đánh thức đúng loại thread cần nó, nên không đánh thức nhầm bên cùng phía.</text>
+</svg>

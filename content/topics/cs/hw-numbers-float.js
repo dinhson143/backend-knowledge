@@ -5,7 +5,7 @@ BK.topic({
   title: "Integer, Float & Decimal",
   goal: "Chọn kiểu số đúng cho tiền và bộ đếm, tránh overflow và sai số float",
   tldr: {
-    t: "**Integer** đúng nhưng **tràn**, **float** rộng nhưng `0.1 + 0.2 != 0.3`, **Decimal** đúng cho tiền. Tiền dùng Decimal hoặc integer đơn vị nhỏ nhất; đo lường dùng float, so bằng sai số.",
+    t: "Integer đúng nhưng **tràn**, float rộng nhưng `0.1 + 0.2 != 0.3`, Decimal chính xác. Tiền dùng Decimal hoặc integer đơn vị nhỏ nhất; đo lường dùng float, so bằng sai số.",
     why: "Float chỉ có 53 bit chính xác, 1/10 thành `3602879701896397 / 2 ** 55` (https://docs.python.org/3/tutorial/floatingpoint.html). Với tiền, \"gần đúng\" là lỗi đối soát.",
   },
   story: {
@@ -25,7 +25,7 @@ BK.topic({
         why: "Unlimited precision (https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex). Nhưng ghi sang `BIGINT`, numpy hay JSON cho JavaScript thì gặp giới hạn bên kia.",
       },
       {
-        cells: ["Float (`double`, IEEE 754 binary64)", "Dấu + mũ + 53 bit significand", "Sai 0.1; trên 2⁵³ mất chính xác; `inf`, `nan`", "Đo lường, khoa học, ML"],
+        cells: ["Float (`double`, IEEE 754 binary64)", "Dấu + mũ + 53 bit significand", "Sai 0.1; trên 2⁵³ mất chính xác; `inf`/`nan`", "Đo lường, khoa học, ML"],
         why: "`JSON.parse` đọc mọi số thành binary64, nên `MAX_SAFE_INTEGER` = 2⁵³ − 1 = 9007199254740991 (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). Trên đó hai số liên tiếp có thể bằng nhau.",
       },
       {
@@ -88,6 +88,13 @@ BK.topic({
           ["print(float(\"nan\") == float(\"nan\"), 1e308 * 10)", "→ False inf"],
         ],
       },
+    },
+  ],
+  diagrams: [
+    {
+      src: "content/svg/hw-numbers-float-ieee754.svg",
+      caption: "Một double có 1 bit dấu, 11 bit mũ, 52 bit phần lẻ, nên 0.1 chỉ được lưu gần đúng và số nguyên trên 2⁵³ mất chính xác.",
+      source: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
     },
   ],
   tips: [

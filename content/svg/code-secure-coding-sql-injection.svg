@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Input ' OR TRUE; -- đi đâu: ghép chuỗi thì nó thành một phần câu SQL, thêm điều kiện luôn đúng và comment nuốt dấu nháy, trả cả bảng; placeholder thì câu lệnh gửi riêng, input chỉ là giá trị để so sánh, trả rỗng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .pbad { fill: #fffafa; stroke: #e2a3a3; stroke-width: 1.2; }
+      .pok { fill: #f7fcfa; stroke: #9fd8c4; stroke-width: 1.2; }
+      .tok { fill: #eef2f7; stroke: #94a3b8; stroke-width: 1; }
+      .inj { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .cmt { fill: #fef3e2; stroke: #d97706; stroke-width: 1.4; }
+      .val { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .db { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; }
+      .rbad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .rok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; white-space: pre; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Input <tspan class="code" style="font-size:14px">' OR TRUE; --</tspan> đi đâu</text>
+
+  <!-- Ghép chuỗi -->
+  <rect class="pbad" x="20" y="44" width="720" height="176" rx="12"/>
+  <text class="tb" x="34" y="66" style="fill:#b91c1c">Ghép chuỗi</text>
+  <text class="code" x="120" y="66">f"SELECT name FROM users WHERE name = '{q}'"</text>
+  <text class="s" x="34" y="96">Driver nhận một chuỗi; parser không biết phần nào là input:</text>
+
+  <rect class="tok" x="34" y="108" width="266" height="30" rx="5"/>
+  <text class="code" x="42" y="128" xml:space="preserve">SELECT name FROM users WHERE name = '</text>
+  <rect class="inj" x="300" y="108" width="80" height="30" rx="5"/>
+  <text class="code" x="306" y="128" xml:space="preserve">' OR TRUE</text>
+  <rect class="cmt" x="380" y="108" width="50" height="30" rx="5"/>
+  <text class="code" x="387" y="128" xml:space="preserve">; --'</text>
+
+  <text class="m" x="34" y="164"><tspan class="code" style="fill:#b91c1c">' OR TRUE</tspan>: đóng chuỗi rỗng rồi thêm điều kiện luôn đúng</text>
+  <text class="m" x="34" y="184"><tspan class="code" style="fill:#b45309">; --'</tspan>: hết lệnh, <tspan class="code">--</tspan> biến dấu nháy thừa thành comment</text>
+  <text class="s" x="34" y="206">Input đã thành code: WHERE name = '' OR TRUE</text>
+
+  <rect class="rbad" x="490" y="104" width="236" height="66" rx="9"/>
+  <text class="s" x="502" y="124">Kết quả</text>
+  <text class="code" x="502" y="144">[('an',), ('admin',)]</text>
+  <text class="m" x="502" y="162" style="fill:#b91c1c">đọc hết bảng</text>
+
+  <!-- Placeholder -->
+  <rect class="pok" x="20" y="232" width="720" height="164" rx="12"/>
+  <text class="tb" x="34" y="254" style="fill:#0f7a5f">Placeholder</text>
+  <text class="code" x="124" y="254">execute("... WHERE name = ?", (q,))</text>
+
+  <rect class="tok" x="34" y="272" width="346" height="34" rx="6"/>
+  <text class="s" x="44" y="293">lệnh</text>
+  <text class="code" x="84" y="294" xml:space="preserve">SELECT name FROM users WHERE name = ?</text>
+  <rect class="val" x="34" y="318" width="346" height="34" rx="6"/>
+  <text class="s" x="44" y="339">giá trị</text>
+  <text class="code" x="96" y="340" xml:space="preserve">"' OR TRUE; --"</text>
+  <text class="s" x="230" y="340">chỉ là dữ liệu</text>
+
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M380,289 C400,289 400,300 418,305"/>
+    <path d="M380,335 C400,335 400,322 418,318"/>
+  </g>
+  <rect class="db" x="420" y="276" width="160" height="72" rx="9"/>
+  <text class="tb" x="432" y="296">SQLite</text>
+  <text class="s" x="432" y="314">lệnh đã cố định; so cột</text>
+  <text class="s" x="432" y="330">name với đúng chuỗi đó</text>
+  <path d="M580,312 L598,312" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+  <rect class="rok" x="600" y="282" width="126" height="60" rx="9"/>
+  <text class="s" x="612" y="302">Kết quả</text>
+  <text class="code" x="612" y="320">[]</text>
+  <text class="m" x="612" y="336" style="fill:#0f7a5f">không ai tên vậy</text>
+  <text class="s" x="34" y="378">Hai kênh tách nhau: input không bao giờ được parse như SQL.</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="408" width="720" height="50" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="429">Tên cột, <tspan class="code">ASC</tspan>/<tspan class="code">DESC</tspan> không đặt placeholder được: map qua allowlist cố định.</text>
+  <text class="t" x="34" y="448">Tự escape chuỗi rồi ghép: OWASP phản đối mạnh.</text>
+</svg>

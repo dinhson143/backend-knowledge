@@ -6,7 +6,7 @@ BK.topic({
   goal: "So sánh 4 mô hình concurrency cho server nhiều kết nối",
   needs: ["thr-thread-vs-process", "io-blocking-models"],
   tldr: {
-    t: "Bốn mô hình khác nhau ở chỗ **ai giữ trạng thái việc đang chờ**: OS thread, callback của event loop, frame của coroutine, hay hàng đợi tin của actor. **Async** là không chặn thread khi chờ I/O.",
+    t: "Bốn mô hình khác nhau ở **ai giữ trạng thái việc đang chờ**: OS thread, callback event loop, frame coroutine, hay hộp thư actor. **Async**: chờ I/O không chặn thread.",
     why: "OS thread đắt: stack riêng và context switch kernel mỗi lần chờ. Virtual thread cho **scale** chứ không cho **speed** (https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html).",
   },
   story: {
@@ -22,7 +22,7 @@ BK.topic({
         why: "Thread chặn ở `read()` vẫn giữ stack và chỗ trong scheduler. Chạy lại là một context switch (xem `os-context-switch`).",
       },
       {
-        cells: ["Event loop + callback", "Callback đăng ký sẵn, dữ liệu trong closure", "Node.js, Nginx, Redis", "Một thread nhiều kết nối, không race trong callback", "Callback lồng, một callback chậm chặn tất cả"],
+        cells: ["Event loop + callback", "Callback đăng ký sẵn, dữ liệu trong closure", "Node.js, Nginx, Redis", "Một thread nhiều kết nối, callback không race", "Callback lồng, một callback chậm chặn tất cả"],
         why: "`epoll` theo dõi nhiều file descriptor và scale tốt (https://man7.org/linux/man-pages/man7/epoll.7.html). Node.js chạy JavaScript trên một thread (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
       },
       {
@@ -30,7 +30,7 @@ BK.topic({
         why: "Coroutine là phép tính tạm dừng được (https://kotlinlang.org/docs/coroutines-basics.html). Goroutine multiplex lên nhiều OS thread, một cái chặn thì cái khác vẫn chạy (https://go.dev/doc/effective_go).",
       },
       {
-        cells: ["Actor", "Tin nhắn trong message queue", "Erlang/Elixir process", "Gửi tin thay vì sửa chung, ít lock", "Phải thiết kế tin nhắn, queue có thể đầy"],
+        cells: ["Actor", "Tin nhắn trong message queue", "Erlang/Elixir process", "Gửi tin thay vì sửa chung, ít lock", "Thiết kế tin nhắn, queue có thể đầy"],
         why: "Process Erlang giao tiếp bằng tín hiệu bất đồng bộ và lấy tin bằng `receive` (https://www.erlang.org/doc/system/ref_man_processes.html). Chỉ actor sửa trạng thái của nó; chi tiết ở topic Actor Model (sắp viết).",
       },
     ],
@@ -52,7 +52,7 @@ BK.topic({
       t: "**Các mô hình hay trộn.** Node.js: event loop + worker pool của libuv. Python: asyncio + `to_thread`. Go: goroutine-per-request trên ít OS thread.",
       why: "asyncio không có file I/O async, nên đọc file đi thread pool. Node.js cũng làm vậy (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop).",
     },
-    "**Bộ nhớ mỗi việc chờ** quyết định số kết nối: OS thread có stack cấp sẵn (xem `ulimit -s`), goroutine stack nhỏ lớn dần, coroutine Python/JS chỉ giữ frame.",
+    "**Bộ nhớ mỗi việc chờ** giới hạn kết nối: OS thread cấp sẵn stack (`ulimit -s`), goroutine stack nhỏ lớn dần, coroutine Python/JS giữ frame.",
   ],
   sections: [
     {
@@ -63,7 +63,7 @@ BK.topic({
           ["API gọi nhiều service, nghìn kết nối", "Coroutine", "Chủ yếu chờ, code vẫn tuần tự"],
           ["Gateway, proxy, WebSocket giữ kết nối lâu", "Event loop", "Chi phí mỗi kết nối nhỏ nhất"],
           ["Xử lý ảnh, tính toán nặng", "Thread pool cỡ số core, nhiều process", "Cần song song thật"],
-          ["Thực thể có trạng thái riêng (chat, IoT, game)", "Actor", "Xử lý tin lần lượt, không lock"],
+          ["Thực thể giữ trạng thái (chat, IoT, game)", "Actor", "Xử lý tin lần lượt, không lock"],
           ["App nội bộ ít tải, team quen sync", "Thread-per-request", "Đơn giản, chi phí không đáng kể"],
         ],
       },

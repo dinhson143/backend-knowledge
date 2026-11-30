@@ -40,7 +40,7 @@ BK.sim({
           detail: "Lệnh code phát ra khớp từng event trong history, nên trạng thái dựng lại giống hệt lúc Worker 1 chết.",
         },
         {
-          note: "Tới bước chưa có trong history → gọi thật `ship`. Workflow xong.",
+          note: "Bước chưa có trong history → gọi thật `ship` và workflow xong.",
           msgs: [["w2", "svc", "ship order#42"], ["svc", "w2", "ok", "ok"], ["w2", "engine", "WorkflowCompleted", "ok"]],
           set: { engine: "history: charge ✓ · reserve ✓ · ship ✓", w2: "xong" },
           good: ["engine", "svc"],
@@ -53,13 +53,13 @@ BK.sim({
       name: "Có `now()` trong workflow",
       steps: [
         {
-          note: "Code workflow: `if now() < 18:00 then charge else schedule_tomorrow`. Lần đầu chạy lúc 17:59.",
+          note: "Workflow chạy lần đầu lúc 17:59 với code `if now() < 18:00 then charge else schedule_tomorrow`.",
           msgs: [["engine", "w1", "start order#42"], ["w1", "svc", "charge (vì 17:59 < 18:00)"], ["svc", "w1", "ok", "ok"], ["w1", "engine", "ActivityScheduled charge ✓", "ok"]],
           set: { engine: "history: charge ✓", w1: "đọc giờ máy: 17:59" },
           detail: "Code đọc giờ hệ thống thay vì qua API của SDK, rẽ nhánh `charge` và history ghi lệnh `charge`. Giá trị 17:59 **không** vào history.",
         },
         {
-          note: "Worker 1 chết. Worker 2 nhận workflow lúc 18:02 và replay.",
+          note: "Worker 1 chết, worker 2 nhận lúc 18:02 và replay.",
           set: { w1: "💥 chết", w2: "đọc giờ máy: 18:02" },
           bad: ["w1"],
           msgs: [["engine", "w2", "history: charge"]],

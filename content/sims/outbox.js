@@ -35,7 +35,7 @@ BK.sim({
           detail: "OOM, rolling deploy hay node bị thu hồi đều giết process trước dòng `publish()`. Retry hay `finally` cũng nằm trong process vừa chết nên vô ích.",
         },
         {
-          note: "DB có đơn, Kafka không có event. Inventory **không bao giờ** biết.",
+          note: "DB có đơn, Kafka không có event nên Inventory **không bao giờ** biết.",
           set: { svc: "process mới", inv: "không biết #42 ❌" },
           bad: ["inv"],
           lesson: "Dual write: không transaction nào bao cả DB và broker, crash ở giữa làm hai bên lệch nhau vĩnh viễn.",
@@ -53,7 +53,7 @@ BK.sim({
           detail: "Event `e1` (`aggregateid` = 42) vào `outbox` **cùng transaction** với đơn: có cả hai hoặc không có gì. Service không gọi Kafka.",
         },
         {
-          note: "Process chết ngay sau commit. **Không sao**: event đã nằm trong DB.",
+          note: "Process chết ngay sau commit, **không sao** vì event đã nằm trong DB.",
           set: { svc: "💥 crash" },
           bad: ["svc"],
           detail: "Không còn gì nằm trong RAM: dòng `INSERT outbox` đã nằm trong WAL.",

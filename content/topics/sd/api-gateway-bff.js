@@ -14,6 +14,13 @@ BK.topic({
     idea: "Client gửi một request; gateway kiểm token, gọi các service đồng thời, ghép đúng thứ màn hình cần.",
     tradeoff: "Thêm một hop, một thành phần phải giữ HA, và dễ bị nhồi logic thành monolith mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-gateway-bff-compare.svg",
+      caption: "Một gateway chung phải hợp mọi client, còn BFF cho mỗi loại client một backend riêng sau lớp gateway lo việc cắt ngang.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+    },
+  ],
   table: {
     head: ["Việc", "Gateway làm gì", "Rủi ro cần nói"],
     rows: [
@@ -37,7 +44,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Vì sao cần gateway** — service hạt mịn hơn thứ client cần, mạng di động chậm, instance đổi chỗ liên tục, service nội bộ có thể dùng gRPC.",
+      t: "**Cần gateway vì** service hạt mịn hơn thứ client cần, mạng di động chậm, instance đổi chỗ, service nội bộ có thể dùng gRPC.",
       why: "Gọi thẳng thì client gánh discovery, ghép dữ liệu, và vỡ mỗi khi ranh giới service đổi (https://microservices.io/patterns/apigateway.html).",
     },
     {
@@ -153,7 +160,7 @@ BK.topic({
     ],
     [
       "Gateway gom 3 service, một cái chậm thì trả gì?",
-      "Timeout từng lời gọi. Phần bắt buộc lỗi thì trả lỗi; phần tuỳ chọn hết giờ thì trả response một phần có đánh dấu, hoặc dữ liệu cache.",
+      "Timeout từng lời gọi. Phần bắt buộc lỗi thì trả lỗi; phần tuỳ chọn hết giờ thì trả một phần có đánh dấu, hoặc cache.",
     ],
     [
       "Gateway đã kiểm token, service còn kiểm gì?",

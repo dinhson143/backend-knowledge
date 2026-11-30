@@ -11,42 +11,42 @@ BK.topic({
   },
   story: {
     problem: "Bài nào cũng trông mới lạ, thiết kế lại từ đầu thì dễ sót vấn đề cốt lõi và hết giờ.",
-    idea: "Phần lớn bài lặp lại vài vấn đề: realtime, việc chạy lâu, contention, đọc nhiều, ghi nhiều, file lớn, nhiều bước, tìm gần.",
+    idea: "Bài thường lặp lại vài vấn đề: realtime, việc chạy lâu, contention, đọc nhiều, ghi nhiều, file lớn, nhiều bước, tìm gần.",
     tradeoff: "Áp pattern máy móc dễ thêm thành phần thừa; lock giảm throughput, saga phức tạp, replica có lag.",
   },
   table: {
-    head: ["Pattern", "Bài toán", "Giải pháp"],
+    head: ["Pattern", "Bài toán", "Giải pháp", "Bài riêng"],
     rows: [
       {
-        cells: ["Realtime Updates", "Đẩy dữ liệu mới không cần F5", "SSE, WebSocket + Pub/Sub giữa server"],
+        cells: ["Realtime Updates", "Đẩy dữ liệu mới không cần F5", "SSE, WebSocket + Pub/Sub giữa server", "GĐ3: Realtime Updates"],
         why: "Kết nối mở nên server đẩy được ngay. Mỗi kết nối gắn một server, nên cần Pub/Sub (Redis, Kafka) khi sự kiện phát sinh ở server khác.",
       },
       {
-        cells: ["Long-Running Tasks", "Báo cáo 1M dòng, render video 4K", "Queue + worker, trả job ID"],
+        cells: ["Long-Running Tasks", "Báo cáo 1M dòng, render video 4K", "Queue + worker, trả job ID", "GĐ3: Long-Running Tasks"],
         why: "LB và client thường timeout HTTP sau 30–60s. Trả job ID ngay, worker xử lý riêng, retry được.",
       },
       {
-        cells: ["Dealing with Contention", "Hàng vạn người sửa cùng một dòng", "Pessimistic, optimistic, distributed lock + fencing"],
+        cells: ["Dealing with Contention", "Hàng vạn người sửa cùng một dòng", "Pessimistic, optimistic, distributed lock + fencing", "GĐ3: Dealing with Contention"],
         why: "Đọc-rồi-ghi đồng thời gây lost update. Fencing token chặn client giữ lock đã hết hạn mà vẫn ghi.",
       },
       {
-        cells: ["Scaling Reads", "Đọc gấp 100 lần ghi", "Read replica, cache, CDN, index, denormalize"],
+        cells: ["Scaling Reads", "Đọc gấp 100 lần ghi", "Read replica, cache, CDN, index, denormalize", "GĐ2: Scaling Reads"],
         why: "Đọc không đổi dữ liệu nên nhân bản ra nhiều chỗ mà không cần phối hợp.",
       },
       {
-        cells: ["Scaling Writes", "Ghi vượt sức 1 DB", "Sharding, LSM-Tree (Cassandra), batching"],
+        cells: ["Scaling Writes", "Ghi vượt sức 1 DB", "Sharding, LSM-Tree (Cassandra), batching", "GĐ2: Scaling Writes"],
         why: "Mọi ghi qua primary nên replica không giúp. LSM-Tree biến ghi ngẫu nhiên thành ghi tuần tự.",
       },
       {
-        cells: ["Handling Large Blobs", "Upload/download file rất lớn", "S3 + CDN, presigned URL, multipart"],
+        cells: ["Handling Large Blobs", "Upload/download file rất lớn", "S3 + CDN, presigned URL, multipart", "GĐ5: Handling Large Blobs"],
         why: "File GB qua app server chiếm băng thông và RAM. Presigned URL cho client nói thẳng với S3 mà không lộ credential.",
       },
       {
-        cells: ["Multi-Step Processes", "Nhiều service, lỗi giữa chừng phải rollback", "Saga + compensating action, Temporal"],
+        cells: ["Multi-Step Processes", "Nhiều service, lỗi giữa chừng phải rollback", "Saga + compensating action, Temporal", "GĐ3: Bản đồ Multi-step Processes"],
         why: "Mỗi service có DB riêng, không ACID nào bao trùm; 2PC qua mạng chậm và khoá lâu.",
       },
       {
-        cells: ["Proximity-Based Services", "Tìm tài xế trong bán kính 2km", "Geohash, Quadtree, Redis Geo, PostGIS"],
+        cells: ["Proximity-Based Services", "Tìm tài xế trong bán kính 2km", "Geohash, Quadtree, Redis Geo, PostGIS", "GĐ5: Proximity-Based Services"],
         why: "B-Tree sắp một chiều nên lọc lat và long vẫn quét cả dải. Geohash, Quadtree biến 2 chiều thành ô có thứ bậc.",
       },
     ],
@@ -60,19 +60,16 @@ BK.topic({
       t: "**Pessimistic locking** — khoá dòng, người sau xếp hàng. Đúng nhưng dễ nghẽn khi xung đột nhiều.",
       why: "`SELECT ... FOR UPDATE` giữ lock tới hết transaction. Mỗi người chờ giữ một kết nối, dễ cạn pool hoặc deadlock.",
     },
-    "**Read replicas** — ghi qua primary, đọc chia ra replica. Replica nhận bất đồng bộ, trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy dữ liệu cũ.",
+    "**Read replicas** — ghi vào primary, đọc từ replica. Replica trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy bản cũ.",
     {
-      t: "**Geohash** — (lat, long) thành chuỗi; prefix chung là gần nhau, dùng B-Tree thường. Điểm sát biên ô có prefix khác, nên tra thêm 8 ô láng giềng.",
+      t: "**Geohash** — (lat, long) thành chuỗi; chung prefix là gần nhau, index B-Tree thường. Điểm sát biên có prefix khác, nên tra thêm 8 ô kề.",
       why: "Mỗi ký tự thêm thu nhỏ ô chứa điểm, nên tìm gần thành query prefix (`LIKE 'w3gv%'`).",
     },
     {
       t: "**Quadtree** — chia bản đồ thành ô nhiều cấp, ô dày đặc chia nhỏ hơn.",
       why: "Chỉ chia khi vượt ngưỡng điểm, nên mỗi lá chứa số điểm tương đương dù thành phố dày, nông thôn thưa.",
     },
-    {
-      t: "+ **Saga choreography**: mỗi service nghe event rồi phát event kế (lỏng, khó theo dõi). **Orchestration**: một orchestrator điều phối (dễ theo dõi, có điểm trung tâm).",
-      why: "Choreography muốn biết đơn ở bước nào phải ghép event nhiều nơi. Orchestrator thì phải được làm bền vững.",
-    },
+    "+ **Saga** (choreography hay orchestration): xem Bản đồ Multi-step Processes.",
   ],
   cards: [
     [

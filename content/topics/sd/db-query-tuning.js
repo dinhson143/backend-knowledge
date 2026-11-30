@@ -38,7 +38,7 @@ BK.topic({
         why: "Số liệu ở node trong là **trung bình mỗi lần lặp**, phải nhân `loops` mới ra tổng.",
       },
       {
-        cells: ["`Hash Join` / `Merge Join`", "Dựng hash một bên / trộn hai bên đã sắp", "`Batches` > 1 vì `work_mem` nhỏ"],
+        cells: ["`Hash Join` / `Merge Join`", "Hash một bên / trộn hai bên đã sắp", "`Batches` > 1 vì `work_mem` nhỏ"],
         why: "Bảng hash vượt `work_mem` thì chia lô, nghĩa là dùng đĩa.",
       },
       {
@@ -57,7 +57,7 @@ BK.topic({
       why: "`BUFFERS` tách page đọc từ cache (`shared hit`) và từ đĩa (`read`), giải thích vì sao lần đầu chậm.",
     },
     {
-      t: "**Ước lượng lệch là manh mối chính** — lệch hàng trăm lần thường do thống kê cũ (`ANALYZE bảng`) hoặc planner coi điều kiện nhiều cột là độc lập.",
+      t: "**Ước lượng lệch là manh mối chính** — lệch hàng trăm lần thường do thống kê cũ (`ANALYZE bảng`) hoặc planner coi các cột độc lập.",
       why: "`CREATE STATISTICS … (dependencies)` cho planner biết hai cột phụ thuộc (https://www.postgresql.org/docs/current/planner-stats.html). Mặc định `default_statistics_target = 100`; cột lệch thì tăng bằng `SET STATISTICS`.",
     },
     {

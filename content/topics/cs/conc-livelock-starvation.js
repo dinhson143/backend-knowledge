@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận ra livelock, thread bị đói và priority inversion",
   needs: ["concurrency"],
   tldr: {
-    t: "Ba lỗi \"không tiến triển\" ngoài deadlock: **livelock** (bận mà không ai xong), **starvation** (một thread mãi không tới lượt), **priority inversion** (ưu tiên cao chờ ưu tiên thấp). **Fairness** chống đói, đổi lại throughput thấp hơn.",
+    t: "Ba lỗi \"không tiến triển\" ngoài deadlock: livelock (bận mà chẳng xong), starvation (một thread mãi chờ lượt), priority inversion (ưu tiên cao chờ thấp). **Fairness** chống đói, giảm throughput.",
     why: "Khó thấy hơn deadlock vì CPU vẫn bận hoặc hệ vẫn chạy. Lock mặc định không hứa thứ tự (https://docs.python.org/3/library/threading.html, https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html).",
   },
   story: {
@@ -22,7 +22,7 @@ BK.topic({
         why: "Cần đủ bốn điều kiện Coffman, phá một là hết. Livelock thường là **hậu quả của cách chữa deadlock** bằng thử lại.",
       },
       {
-        cells: ["Livelock", "Cao", "Chạy, đổi trạng thái phản ứng nhau", "CPU bận, log lặp \"retry\"", "Jitter, thứ tự cố định, ưu tiên một bên"],
+        cells: ["Livelock", "Cao", "Chạy, đổi trạng thái phản ứng nhau", "CPU bận, log lặp \"retry\"", "Jitter, thứ tự cố định, một bên nhường"],
         why: "Cùng quy tắc, cùng nhịp thì va nhau mãi. Ngẫu nhiên làm lệch nhịp nên sớm muộn một bên thắng.",
       },
       {
@@ -37,7 +37,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Livelock từ tryLock**: thread 1 giữ A thử B, thread 2 giữ B thử A, cùng nhả, cùng lấy lại. Tầng hệ thống: client retry cùng khoảng cố định sau sự cố.",
+      t: "**Livelock từ tryLock**: thread 1 giữ A thử B, thread 2 ngược lại, cùng nhả, lấy lại. Hệ thống: client retry cùng khoảng cố định.",
       why: "Sửa bằng ngủ ngẫu nhiên trước khi thử lại, hoặc lock ordering. Retry storm ở bài `resilience`.",
     },
     {
@@ -67,7 +67,7 @@ BK.topic({
   ],
   tips: [
     "Kể cách sửa deadlock bằng timeout hay `tryLock` thì nhắc luôn nguy cơ livelock và cách chặn.",
-    "Chẩn đoán bằng hai câu hỏi: CPU có bận không, có ai tiến không. Im: deadlock; bận mà không ai tiến: livelock; vài thread mãi chờ: starvation.",
+    "Hỏi CPU có bận không, có ai tiến không: im là deadlock, bận mà không ai tiến là livelock, vài thread mãi chờ là starvation.",
   ],
   related: ["deadlock"],
   cards: [

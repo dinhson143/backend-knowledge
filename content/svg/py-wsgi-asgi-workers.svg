@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một worker process giữ request đang chờ I/O thế nào: Gunicorn sync một request mỗi worker, gthread một request mỗi thread, Uvicorn ASGI hàng nghìn coroutine trên một event loop nhưng một lệnh blocking chặn cả worker</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .col { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .wk { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; }
+      .wait { fill: #fde6c4; stroke: #e08a00; stroke-width: 1.1; }
+      .run { fill: #dbe8fd; stroke: #3b7ff5; stroke-width: 1.1; }
+      .idle { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; stroke-dasharray: 3 3; }
+      .co { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1; }
+      .q { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .n { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Một worker process giữ các request đang chờ I/O bằng gì?</text>
+
+  <!-- WSGI sync -->
+  <rect class="col" x="16" y="44" width="236" height="326" rx="12"/>
+  <text class="n" x="30" y="66">Gunicorn <tspan class="code" style="font-size:12px">sync</tspan> (WSGI)</text>
+  <text class="code" x="30" y="84">app(environ, start_response)</text>
+  <rect class="wk" x="30" y="98" width="208" height="150" rx="9"/>
+  <text class="s" x="40" y="116">1 worker process · 1 thread</text>
+  <rect class="wait" x="40" y="126" width="188" height="28" rx="5"/>
+  <text class="c" x="134" y="144">request A: chờ API 3 giây</text>
+  <text class="s" x="40" y="176">thread ngủ cùng request,</text>
+  <text class="s" x="40" y="192">không nhận thêm được</text>
+  <rect class="q" x="40" y="206" width="56" height="24" rx="5"/><text class="c" x="68" y="222">B</text>
+  <rect class="q" x="102" y="206" width="56" height="24" rx="5"/><text class="c" x="130" y="222">C</text>
+  <text class="s" x="166" y="222">xếp hàng</text>
+  <text class="t" x="30" y="276">Đồng thời mỗi worker: <tspan style="font-weight:650">1</tspan></text>
+  <text class="s" x="30" y="296">Request 5 ms vẫn chờ 3 giây dù CPU rảnh.</text>
+  <text class="s" x="30" y="312">Cần proxy đệm (nginx) trước Gunicorn</text>
+  <text class="s" x="30" y="328">để client chậm không giữ worker.</text>
+
+  <!-- WSGI gthread -->
+  <rect class="col" x="262" y="44" width="236" height="326" rx="12"/>
+  <text class="n" x="276" y="66">Gunicorn <tspan class="code" style="font-size:12px">gthread</tspan> (WSGI)</text>
+  <text class="code" x="276" y="84">--threads 4</text>
+  <rect class="wk" x="276" y="98" width="208" height="150" rx="9"/>
+  <text class="s" x="286" y="116">1 worker process · thread pool</text>
+  <rect class="wait" x="286" y="126" width="188" height="24" rx="5"/><text class="c" x="380" y="142">thread 1: A chờ API</text>
+  <rect class="wait" x="286" y="156" width="188" height="24" rx="5"/><text class="c" x="380" y="172">thread 2: B chờ DB</text>
+  <rect class="run" x="286" y="186" width="188" height="24" rx="5"/><text class="c" x="380" y="202">thread 3: C đang chạy</text>
+  <rect class="idle" x="286" y="216" width="188" height="24" rx="5"/><text class="c" x="380" y="232">thread 4: rảnh</text>
+  <text class="t" x="276" y="276">Đồng thời mỗi worker: <tspan style="font-weight:650">số thread</tspan></text>
+  <text class="s" x="276" y="296">Mỗi request chờ vẫn giữ một thread.</text>
+  <text class="s" x="276" y="312">Code phải thread-safe.</text>
+
+  <!-- ASGI -->
+  <rect class="col" x="508" y="44" width="236" height="326" rx="12"/>
+  <text class="n" x="522" y="66">Uvicorn (ASGI)</text>
+  <text class="code" x="522" y="84">await app(scope, receive, send)</text>
+  <rect class="wk" x="522" y="98" width="208" height="150" rx="9"/>
+  <text class="s" x="532" y="116">1 worker process · 1 event loop</text>
+  <g class="co">
+    <rect x="532" y="126" width="44" height="22" rx="11"/><rect x="582" y="126" width="44" height="22" rx="11"/>
+    <rect x="632" y="126" width="44" height="22" rx="11"/><rect x="682" y="126" width="38" height="22" rx="11"/>
+    <rect x="532" y="154" width="44" height="22" rx="11"/><rect x="582" y="154" width="44" height="22" rx="11"/>
+    <rect x="632" y="154" width="44" height="22" rx="11"/><rect x="682" y="154" width="38" height="22" rx="11"/>
+  </g>
+  <text class="c" x="554" y="141">A</text><text class="c" x="604" y="141">B</text><text class="c" x="654" y="141">C</text><text class="c" x="701" y="141">…</text>
+  <text class="c" x="554" y="169">WS</text><text class="c" x="604" y="169">WS</text><text class="c" x="654" y="169">…</text><text class="c" x="701" y="169">…</text>
+  <rect class="run" x="532" y="186" width="188" height="24" rx="5"/><text class="c" x="626" y="202">đang chạy: 1 coroutine</text>
+  <text class="s" x="532" y="228">coroutine chờ I/O đã <tspan class="code">await</tspan>,</text>
+  <text class="s" x="532" y="242">nhả loop cho cái khác</text>
+  <text class="t" x="522" y="276">Đồng thời mỗi worker: <tspan style="font-weight:650">hàng nghìn</tspan></text>
+  <text class="s" x="522" y="296">Giữ được WebSocket, long-polling.</text>
+  <text class="s" x="522" y="312" style="fill:#b42318">Một lệnh blocking (requests.get,</text>
+  <text class="s" x="522" y="328" style="fill:#b42318">time.sleep) chặn mọi request</text>
+  <text class="s" x="522" y="344" style="fill:#b42318">của worker này.</text>
+
+  <!-- Chú giải + ghi chú -->
+  <rect class="wait" x="20" y="384" width="16" height="14" rx="3"/><text class="t" x="42" y="396">thread bị giữ khi chờ I/O</text>
+  <rect class="run" x="230" y="384" width="16" height="14" rx="3"/><text class="t" x="252" y="396">đang dùng CPU</text>
+  <rect class="co" x="370" y="384" width="16" height="14" rx="7"/><text class="t" x="392" y="396">coroutine đang chờ, không giữ thread</text>
+
+  <rect x="20" y="412" width="720" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="432">Mọi kiểu đều nhân thêm process (<tspan class="code" style="font-size:12px">--workers N</tspan>) để dùng nhiều core: mỗi process một GIL, một bộ nhớ,</text>
+  <text class="t" x="34" y="450">một lần chạy lifespan và một connection pool riêng.</text>
+  <text class="t" x="34" y="472">Chờ I/O cần thêm chỗ chờ (thread, greenlet, coroutine); nặng CPU mới cần thêm process.</text>
+</svg>

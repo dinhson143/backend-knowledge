@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn kích thước pool, queue và cách từ chối khi đầy",
   needs: ["thr-io-vs-cpu-bound"],
   tldr: {
-    t: "Pool gồm **worker**, **task queue** và **rejection policy**. Ba câu phải trả lời: bao nhiêu worker, queue dài bao nhiêu (phải có giới hạn), đầy thì làm gì.",
+    t: "Pool gồm worker, **task queue** và **rejection policy**. Ba câu phải trả lời: bao nhiêu worker, queue dài bao nhiêu (phải có giới hạn), đầy thì làm gì.",
     why: "Queue không đáy dồn tải vào RAM tới khi OOM, latency tăng theo độ dài queue. Queue có giới hạn tránh cạn tài nguyên (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html).",
   },
   story: {
@@ -33,7 +33,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Thứ tự của `ThreadPoolExecutor`**: dưới `corePoolSize` thì tạo thread; đủ core thì **vào queue**; queue đầy mới tạo thêm tới `maximumPoolSize`; vẫn đầy thì từ chối.",
+      t: "**Thứ tự `ThreadPoolExecutor`**: dưới `corePoolSize` thì tạo thread; đủ core thì **vào queue**; queue đầy mới tạo thêm tới `maximumPoolSize`; vẫn đầy thì từ chối.",
       why: "Pool không tăng lên max khi bận, chỉ khi **queue đầy**.",
     },
     {
@@ -63,27 +63,47 @@ BK.topic({
   sections: [
     {
       title: "Python: pool có backpressure",
-      table: {
-        head: ["Code", "Làm gì", "Vì sao"],
-        rows: [
-          {
-            cells: ["`pool = ThreadPoolExecutor(max_workers=20)`", "20 worker gọi API", "Cỡ theo sức chịu của API"],
-            why: "Để mặc định thì số worker theo số CPU, không liên quan tới API.",
-          },
-          {
-            cells: ["`slots = threading.BoundedSemaphore(100)`", "Tối đa 100 việc: 20 chạy, 80 chờ", "Thay queue giới hạn Python không có"],
-            why: "`BoundedSemaphore` ném `ValueError` khi release nhiều hơn acquire (https://docs.python.org/3/library/threading.html).",
-          },
-          {
-            cells: ["`if not slots.acquire(timeout=0.5): raise Overloaded()`", "Đầy quá 0,5 giây thì từ chối", "Tương đương `AbortPolicy`"],
-            why: "Bỏ `timeout` thì producer tự chậm lại, giống `CallerRunsPolicy`.",
-          },
-          {
-            cells: ["`fut = pool.submit(job); fut.add_done_callback(lambda f: slots.release())`", "Trả chỗ khi xong, kể cả lỗi", "Callback chạy cả khi task lỗi"],
-            why: "Quên release thì sau 100 việc pool coi như đầy vĩnh viễn.",
-          },
+      code: {
+        lang: "python",
+        lines: [
+          "import threading",
+          "from concurrent.futures import ThreadPoolExecutor",
+          "",
+          "class Overloaded(Exception):",
+          "    pass",
+          "",
+          ["pool = ThreadPoolExecutor(max_workers=20)", "20 worker, cỡ theo sức chịu của API. Để mặc định thì số worker theo số CPU, không liên quan tới API."],
+          ["slots = threading.BoundedSemaphore(100)", "Tối đa 100 việc: 20 chạy, 80 chờ. Thay queue giới hạn mà Python không có; release thừa thì ném `ValueError` (https://docs.python.org/3/library/threading.html)."],
+          "",
+          "def submit(job):",
+          ["    if not slots.acquire(timeout=0.5):", "Đầy quá 0,5 giây thì từ chối, tương đương `AbortPolicy`. Bỏ `timeout` thì producer tự chậm lại, giống `CallerRunsPolicy`."],
+          "        raise Overloaded()",
+          "    fut = pool.submit(job)",
+          ["    fut.add_done_callback(lambda f: slots.release())", "Trả chỗ khi xong, kể cả khi task lỗi. Quên release thì sau 100 việc pool coi như đầy vĩnh viễn."],
+          "    return fut",
+          "",
+          "gate = threading.Event()",
+          ["def slow_api():", "Giả lập API chậm: mọi việc chờ tới khi `gate` mở."],
+          "    gate.wait()",
+          "",
+          "futs = [submit(slow_api) for _ in range(100)]",
+          "try:",
+          "    submit(slow_api)",
+          "except Overloaded:",
+          ["    print(\"việc thứ 101 bị từ chối\")", "In ra sau 0,5 giây."],
+          "gate.set()",
+          "pool.shutdown()",
+          ["assert all(slots.acquire(blocking=False) for _ in range(100))", "Sau `shutdown()` mọi callback đã chạy: đủ 100 chỗ được trả lại."],
+          "print(\"ok\")",
         ],
       },
+    },
+  ],
+  diagrams: [
+    {
+      src: "content/svg/thr-thread-pool-execute.svg",
+      caption: "ThreadPoolExecutor chỉ tạo thêm thread vượt corePoolSize khi queue đầy, và chỉ gọi rejection policy khi đã đủ maximumPoolSize.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
     },
   ],
   tips: [
