@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ma trận isolation level của PostgreSQL với năm anomaly: dirty read, non-repeatable read, phantom, lost update, write skew; chỉ Serializable chặn hết, Repeatable Read chặn lost update bằng lỗi phải retry nhưng vẫn lọt write skew</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .yes { fill: #fdecea; stroke: #e7a3a3; }
+      .no { fill: #e4f5ef; stroke: #8fd3bd; }
+      .retry { fill: #fff4e0; stroke: #e8b86a; }
+      .hc { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .rl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .rs { font-size: 11px; fill: #64748b; }
+      .ty { font-size: 12.5px; font-weight: 600; fill: #b42318; text-anchor: middle; }
+      .tn { font-size: 12.5px; font-weight: 600; fill: #0f7a5f; text-anchor: middle; }
+      .tr { font-size: 12.5px; font-weight: 600; fill: #a15c00; text-anchor: middle; }
+      .cs { font-size: 10.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .bk { font-size: 11px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="394" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">PostgreSQL: level nào còn lọt anomaly nào (hai transaction chạy cùng lúc)</text>
+
+  <!-- Nhóm cột -->
+  <path d="M190,50 L634,50" stroke="#94a3b8" stroke-width="1"/>
+  <text class="bk" x="412" y="46">bảng 13.1 trong docs PostgreSQL</text>
+  <path d="M638,50 L746,50" stroke="#94a3b8" stroke-width="1"/>
+  <text class="bk" x="692" y="46">ngoài bảng</text>
+  <text class="hc" x="244" y="74">Dirty read</text>
+  <text class="hc" x="356" y="66">Non-repeatable</text>
+  <text class="hc" x="356" y="84">read</text>
+  <text class="hc" x="468" y="74">Phantom</text>
+  <text class="hc" x="580" y="66">Write skew</text>
+  <text class="cs" x="580" y="84">(serialization anomaly)</text>
+  <text class="hc" x="692" y="74">Lost update</text>
+
+  <rect class="grp" x="16" y="104" width="168" height="46" rx="8"/>
+  <text class="rl" x="26" y="124">Read Uncommitted</text>
+  <text class="rs" x="26" y="140">PostgreSQL chạy như RC</text>
+  <rect class="no" x="190" y="104" width="108" height="46" rx="8"/>
+  <text class="tn" x="244" y="124">Không</text>
+  <text class="cs" x="244" y="140">chuẩn: có thể</text>
+  <rect class="yes" x="302" y="104" width="108" height="46" rx="8"/>
+  <text class="ty" x="356" y="132">Có thể</text>
+  <rect class="yes" x="414" y="104" width="108" height="46" rx="8"/>
+  <text class="ty" x="468" y="132">Có thể</text>
+  <rect class="yes" x="526" y="104" width="108" height="46" rx="8"/>
+  <text class="ty" x="580" y="132">Có thể</text>
+  <rect class="yes" x="638" y="104" width="108" height="46" rx="8"/>
+  <text class="ty" x="692" y="132">Có thể</text>
+
+  <rect class="grp" x="16" y="156" width="168" height="46" rx="8"/>
+  <text class="rl" x="26" y="176">Read Committed</text>
+  <text class="rs" x="26" y="192">mặc định PostgreSQL</text>
+  <rect class="no" x="190" y="156" width="108" height="46" rx="8"/>
+  <text class="tn" x="244" y="184">Không</text>
+  <rect class="yes" x="302" y="156" width="108" height="46" rx="8"/>
+  <text class="ty" x="356" y="184">Có thể</text>
+  <rect class="yes" x="414" y="156" width="108" height="46" rx="8"/>
+  <text class="ty" x="468" y="184">Có thể</text>
+  <rect class="yes" x="526" y="156" width="108" height="46" rx="8"/>
+  <text class="ty" x="580" y="184">Có thể</text>
+  <rect class="yes" x="638" y="156" width="108" height="46" rx="8"/>
+  <text class="ty" x="692" y="184">Có thể</text>
+
+  <rect class="grp" x="16" y="208" width="168" height="46" rx="8"/>
+  <text class="rl" x="26" y="228">Repeatable Read</text>
+  <text class="rs" x="26" y="244">một snapshot cho cả tx</text>
+  <rect class="no" x="190" y="208" width="108" height="46" rx="8"/>
+  <text class="tn" x="244" y="236">Không</text>
+  <rect class="no" x="302" y="208" width="108" height="46" rx="8"/>
+  <text class="tn" x="356" y="236">Không</text>
+  <rect class="no" x="414" y="208" width="108" height="46" rx="8"/>
+  <text class="tn" x="468" y="228">Không</text>
+  <text class="cs" x="468" y="244">chuẩn: có thể</text>
+  <rect class="yes" x="526" y="208" width="108" height="46" rx="8"/>
+  <text class="ty" x="580" y="236">Có thể</text>
+  <rect class="retry" x="638" y="208" width="108" height="46" rx="8"/>
+  <text class="tr" x="692" y="228">Lỗi, retry</text>
+  <text class="cs" x="692" y="244">concurrent update</text>
+
+  <rect class="grp" x="16" y="260" width="168" height="46" rx="8"/>
+  <text class="rl" x="26" y="280">Serializable</text>
+  <text class="rs" x="26" y="296">theo dõi đọc–ghi</text>
+  <rect class="no" x="190" y="260" width="108" height="46" rx="8"/>
+  <text class="tn" x="244" y="288">Không</text>
+  <rect class="no" x="302" y="260" width="108" height="46" rx="8"/>
+  <text class="tn" x="356" y="288">Không</text>
+  <rect class="no" x="414" y="260" width="108" height="46" rx="8"/>
+  <text class="tn" x="468" y="288">Không</text>
+  <rect class="retry" x="526" y="260" width="108" height="46" rx="8"/>
+  <text class="tr" x="580" y="280">Huỷ một bên</text>
+  <text class="cs" x="580" y="296">40001, retry</text>
+  <rect class="retry" x="638" y="260" width="108" height="46" rx="8"/>
+  <text class="tr" x="692" y="280">Lỗi, retry</text>
+  <text class="cs" x="692" y="296">40001</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="332">Lost update: đọc rồi ghi giá trị tính trong app. Ghi tương đối (SET balance = balance - 50) không bị.</text>
+  <text class="t" x="20" y="352">Write skew là một dạng serialization anomaly: hai bên đọc cùng điều kiện rồi ghi hai dòng khác nhau.</text>
+  <text class="s" x="20" y="374">Cột lost update không có trong bảng 13.1, suy từ mô tả Repeatable Read trong docs. MySQL InnoDB khác dù cùng tên level.</text>
+</svg>
