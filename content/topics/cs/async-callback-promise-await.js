@@ -33,7 +33,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Bước sau có cần kết quả bước trước không?** Cần thì `await` lần lượt. Không thì chờ chung: `Promise.all`, `asyncio.gather`, `TaskGroup`.",
+      t: "**Bước sau có cần kết quả bước trước không?** Cần thì `await` lần lượt, không thì chờ chung bằng `Promise.all`, `asyncio.gather` hay `TaskGroup`.",
       why: "3 lời gọi 100 ms độc lập: tuần tự khoảng 300 ms, đồng thời khoảng 100 ms. Thời gian bằng việc chậm nhất, không bằng tổng.",
     },
     {
