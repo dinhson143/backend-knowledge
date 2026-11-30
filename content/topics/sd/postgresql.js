@@ -9,6 +9,13 @@ BK.topic({
     t: "PostgreSQL dùng **MVCC**: UPDATE tạo bản dòng mới, bản cũ thành dead tuple chờ **VACUUM** dọn. Sáu loại index cho sáu kiểu query. Replica scale đọc; scale ghi phải shard.",
     why: "Bản cũ phải còn cho transaction khác đang đọc snapshot cũ. Chỉ một primary nhận ghi, nên ghi vượt một máy thì phải chia dữ liệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/postgresql-mvcc-vacuum-hot.svg",
+      caption: "UPDATE để lại dead tuple cho VACUUM dọn; HOT update giữ bản mới cùng trang nên index không phải ghi thêm.",
+      source: "https://www.postgresql.org/docs/current/storage-hot.html",
+    },
+  ],
   story: {
     problem: "Bảng bị update liên tục phình gấp nhiều lần dữ liệu thật, query chậm dần dù số dòng không đổi.",
     idea: "Hiểu MVCC để biết dead tuple từ đâu ra, để autovacuum dọn kịp và tránh transaction treo lâu.",
