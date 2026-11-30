@@ -56,43 +56,51 @@ BK.topic({
   },
   points: [
     {
-      t: "**Đọc dòng plan** `(cost=0.29..8.30 rows=1 width=244)`: startup cost, total cost (đơn vị tuỳ ý, `seq_page_cost = 1.0`); `rows` là số dòng node **trả ra** (https://www.postgresql.org/docs/current/using-explain.html).",
-      why: "Cost chỉ để so plan với plan. Có `LIMIT` thì planner có thể chọn plan startup thấp dù total cao.",
+      t: "**Đọc dòng plan** `(cost=0.29..8.30 rows=1 width=244)` — startup cost, total cost và số dòng node trả ra.",
+      why: "Cost có đơn vị tuỳ ý (`seq_page_cost = 1.0`) và chỉ để so plan với plan; `rows` là số dòng node trả ra (https://www.postgresql.org/docs/current/using-explain.html). Có `LIMIT` thì planner có thể chọn plan startup thấp dù total cao.",
     },
     {
-      t: "**`EXPLAIN ANALYZE` chạy thật**, kể cả `UPDATE`/`DELETE`; bọc trong `BEGIN … ROLLBACK`. PostgreSQL 18 tự bật `BUFFERS` (https://www.postgresql.org/docs/18/sql-explain.html); bản 17 trở về trước phải ghi rõ (https://www.postgresql.org/docs/17/sql-explain.html).",
-      why: "`BUFFERS` tách page đọc từ cache (`shared hit`) và từ đĩa (`read`), giải thích vì sao lần đầu chậm.",
+      t: "**`EXPLAIN ANALYZE` chạy thật** — kể cả `UPDATE`/`DELETE`, nên bọc trong `BEGIN … ROLLBACK`.",
+      why: "`BUFFERS` tách page đọc từ cache (`shared hit`) và từ đĩa (`read`), giải thích vì sao lần đầu chậm. PostgreSQL 18 tự bật `BUFFERS` (https://www.postgresql.org/docs/18/sql-explain.html); bản 17 trở về trước phải ghi rõ (https://www.postgresql.org/docs/17/sql-explain.html).",
     },
     {
-      t: "**Ước lượng lệch là manh mối chính** — lệch hàng trăm lần thường do thống kê cũ (`ANALYZE bảng`) hoặc planner coi các cột độc lập.",
-      why: "`CREATE STATISTICS … (dependencies)` cho planner biết hai cột phụ thuộc (https://www.postgresql.org/docs/current/planner-stats.html). Mặc định `default_statistics_target = 100`; cột lệch thì tăng bằng `SET STATISTICS`.",
+      t: "**Ước lượng lệch** — lệch hàng trăm lần thường do thống kê cũ hoặc planner coi các cột độc lập.",
+      why: "Sửa thống kê cũ bằng `ANALYZE bảng`. `CREATE STATISTICS … (dependencies)` cho planner biết hai cột phụ thuộc (https://www.postgresql.org/docs/current/planner-stats.html). Mặc định `default_statistics_target = 100`; cột lệch thì tăng bằng `SET STATISTICS`.",
     },
     {
-      t: "**Index có mà không dùng được**: hàm bọc cột (`lower(email)`), lệch kiểu dữ liệu, `LIKE '%abc'`, không phải cột trái nhất của composite index.",
-      why: "B-Tree sắp theo giá trị gốc. Sửa bằng expression index `ON users (lower(email))` (https://www.postgresql.org/docs/current/indexes-expressional.html); wildcard đầu cần trigram hay full-text.",
+      t: "**Index có mà không dùng được** — hàm bọc cột, lệch kiểu dữ liệu, `LIKE '%abc'`, hoặc không phải cột trái nhất của composite index.",
+      why: "B-Tree sắp theo giá trị gốc. Ví dụ `lower(email)` sửa bằng expression index `ON users (lower(email))` (https://www.postgresql.org/docs/current/indexes-expressional.html); wildcard đầu cần trigram hay full-text.",
     },
     {
-      t: "**Covering index** — `ON orders (customer_id) INCLUDE (status, total)` cho index-only scan. `INCLUDE` chỉ có ở B-Tree, GiST, SP-GiST.",
-      why: "Cột `INCLUDE` chỉ đi kèm để khỏi đọc heap; index to hơn nên chỉ thêm cột nhỏ cho câu chạy rất nhiều.",
+      t: "**Covering index** — `INCLUDE (status, total)` cho index-only scan khỏi đọc heap.",
+      why: "Ví dụ `ON orders (customer_id) INCLUDE (status, total)`. `INCLUDE` chỉ có ở B-Tree, GiST, SP-GiST. Cột `INCLUDE` chỉ đi kèm để khỏi đọc heap; index to hơn nên chỉ thêm cột nhỏ cho câu chạy rất nhiều.",
     },
     {
-      t: "**Tìm câu cần sửa bằng số liệu** — `pg_stat_statements` sắp theo `total_exec_time` (https://www.postgresql.org/docs/current/pgstatstatements.html); `auto_explain` ghi plan câu chậm (https://www.postgresql.org/docs/current/auto-explain.html). N+1 lộ ra ở `calls` rất lớn.",
-      why: "Câu 5ms chạy 10 triệu lần/ngày tốn hơn báo cáo 30 giây chạy một lần. `auto_explain.log_analyze` có thể ảnh hưởng hiệu năng rất nặng.",
+      t: "**Tìm câu cần sửa** — `pg_stat_statements` sắp theo `total_exec_time`; `auto_explain` ghi plan câu chậm.",
+      why: "Câu 5ms chạy 10 triệu lần/ngày tốn hơn báo cáo 30 giây chạy một lần; N+1 lộ ra ở `calls` rất lớn (https://www.postgresql.org/docs/current/pgstatstatements.html). `auto_explain.log_analyze` có thể ảnh hưởng hiệu năng rất nặng (https://www.postgresql.org/docs/current/auto-explain.html).",
     },
     {
-      t: "**`OFFSET` lớn chậm dần** — `LIMIT 20 OFFSET 100000` vẫn tính 100.020 dòng (https://www.postgresql.org/docs/current/queries-limit.html). Dùng **keyset**: `WHERE (created_at, id) < ($1, $2)` với index `(created_at, id)`.",
-      why: "Keyset nhảy thẳng tới vị trí trong index nên trang 5000 nhanh như trang 1. Cần cột duy nhất (`id`) để không lặp hay sót dòng.",
+      t: "**`OFFSET` lớn chậm dần** — dùng keyset `WHERE (created_at, id) < ($1, $2)` với index `(created_at, id)`.",
+      why: "`LIMIT 20 OFFSET 100000` vẫn tính 100.020 dòng (https://www.postgresql.org/docs/current/queries-limit.html). Keyset nhảy thẳng tới vị trí trong index nên trang 5000 nhanh như trang 1; cần cột duy nhất (`id`) để không lặp hay sót dòng.",
     },
   ],
   sections: [
     {
       title: "Quy trình sửa một truy vấn chậm",
+      intro: "Năm bước nối tiếp: đo, lấy plan, tìm node đáng ngờ, sửa, xác nhận.",
+      flow: true,
       points: [
-        "1. Lấy câu tốn nhất từ `pg_stat_statements` (theo `total_exec_time`), kèm tham số thật.",
-        "2. Chạy `EXPLAIN (ANALYZE, BUFFERS)` trên dữ liệu thật; câu ghi thì `ROLLBACK`.",
-        "3. Tìm node tốn thời gian nhất (nhân `loops`) và node ước lượng lệch nhất.",
-        "4. Sửa nguyên nhân: viết lại điều kiện, index đúng thứ tự cột, `ANALYZE`, extended statistics, keyset.",
-        "5. Chạy lại `EXPLAIN ANALYZE` để xác nhận, theo dõi chi phí ghi của index mới.",
+        "**Lấy câu tốn nhất** — `pg_stat_statements` sắp theo `total_exec_time`, kèm tham số thật.",
+        "**Lấy plan thật** — chạy `EXPLAIN (ANALYZE, BUFFERS)` trên dữ liệu thật; câu ghi thì `ROLLBACK`.",
+        {
+          t: "**Tìm node đáng ngờ** — node tốn thời gian nhất và node ước lượng lệch nhất.",
+          why: "Số liệu ở node trong là trung bình mỗi lần lặp, nên phải nhân `loops` mới ra tổng.",
+        },
+        "**Sửa nguyên nhân** — viết lại điều kiện, index đúng thứ tự cột, `ANALYZE`, extended statistics hoặc keyset.",
+        {
+          t: "**Xác nhận** — chạy lại `EXPLAIN ANALYZE` và theo dõi chi phí ghi của index mới.",
+          why: "Mỗi index làm chậm mọi lần ghi, nên index mới phải đáng giá so với chi phí đó.",
+        },
       ],
     },
   ],
