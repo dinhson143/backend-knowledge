@@ -4,6 +4,7 @@ BK.topic({
   section: "dsa-algo",
   title: "Dynamic Programming",
   goal: "Nhận ra bài DP và dựng bảng 1D/2D",
+  needs: ["dsa-recursion"],
   tldr: {
     t: "DP dùng khi có **subproblem chồng nhau** và **optimal substructure**. Năm bước: state, transition, base case, thứ tự tính, ô đáp án. Cài bằng memoization hoặc tabulation.",
     why: "Cache theo tham số thì mỗi state tính một lần, nên chi phí là **số state × một transition**. Tài liệu `functools` minh hoạ bằng Fibonacci với `lru_cache` (https://docs.python.org/3/library/functools.html).",
