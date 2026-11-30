@@ -134,6 +134,13 @@ BK.topic({
     "**CPU-bound trong ASGI** — tính nặng trong `async def` chặn loop như `time.sleep`; đẩy sang `ProcessPoolExecutor` hoặc job queue, thread pool không cứu được vì GIL.",
     "**WSGI không có WebSocket chuẩn** — một lời gọi trả một response; dùng ASGI hoặc service riêng. `gevent` hỗ trợ nhưng ngoài chuẩn (https://asgi.readthedocs.io/en/latest/specs/main.html).",
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-wsgi-asgi-workers.svg",
+      caption: "Worker WSGI giữ một thread cho mỗi request đang chờ I/O; worker ASGI giữ hàng nghìn coroutine trên một event loop nhưng một lệnh blocking chặn cả worker.",
+      source: "https://gunicorn.org/design/",
+    },
+  ],
   tips: [
     "Câu \"bao nhiêu worker\": `(2 × core) + 1` chỉ là điểm bắt đầu; chỉnh theo CPU, p99, hàng chờ, RAM, và hỏi lại app I/O-bound hay CPU-bound.",
     "Tính connection DB phải nhân đủ: replica × worker × pool mỗi worker, so với `max_connections` của PostgreSQL.",
