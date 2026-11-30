@@ -24,7 +24,7 @@ BK.topic({
     ],
   },
   points: [
-    { t: "**Giữ chỉ số, không giữ giá trị**: từ chỉ số lấy được cả giá trị lẫn khoảng cách.", why: "Daily Temperatures hỏi số ngày phải chờ, nên cần `i − j`. Giá trị thì đọc lại từ mảng." },
+    { t: "**Giữ index thay vì giá trị**: từ chỉ số lấy được cả giá trị lẫn khoảng cách.", why: "Daily Temperatures hỏi số ngày phải chờ, nên cần `i − j`. Giá trị thì đọc lại từ mảng." },
     "**Chọn chiều**: tìm lớn hơn kế tiếp thì stack giảm dần; tìm nhỏ hơn kế tiếp thì stack tăng dần.",
     { t: "**Max trong sliding window** là monotonic stack mở cả hai đầu: `collections.deque`, O(1) ở hai đầu (https://docs.python.org/3/library/collections.html#collections.deque).", why: "Template và cách chạy đầy đủ ở `dsa-sliding-window`. Ở đây chỉ cần thấy nó cùng một ý." },
     "**Phần tử còn lại trong stack** cuối vòng là những phần tử không có đáp án; gán giá trị mặc định cho chúng.",
