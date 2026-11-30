@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Slot giữ WAL** tới khi được đọc; mặc định `max_slot_wal_keep_size = -1`, không giới hạn (https://www.postgresql.org/docs/current/runtime-config-replication.html).",
-      why: "Connector dừng vài giờ thì WAL dồn tới đầy đĩa và primary dừng ghi. Cảnh báo theo độ trễ slot hoặc đặt giới hạn.",
+      why: "Connector dừng vài giờ thì WAL dồn tới đầy đĩa và primary dừng ghi. Cảnh báo theo lag của slot hoặc đặt giới hạn.",
     },
     {
       t: "**Relay nào cũng at-least-once.** Polling chết trước khi đánh dấu thì gửi lại; CDC sau crash có thể lùi về LSN cũ và gửi lại.",
@@ -87,7 +87,7 @@ BK.topic({
     ],
     [
       "Connector CDC dừng 6 tiếng thì DB bị gì?",
-      "Slot giữ WAL chưa đọc, có thể đầy đĩa primary. Cảnh báo độ trễ slot hoặc đặt `max_slot_wal_keep_size`.",
+      "Slot giữ WAL chưa đọc, có thể đầy đĩa primary. Cảnh báo lag của slot hoặc đặt `max_slot_wal_keep_size`.",
     ],
   ],
   related: ["saga", "cache-write", "kafka-delivery"],

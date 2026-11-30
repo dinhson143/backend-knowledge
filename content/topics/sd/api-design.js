@@ -3,7 +3,7 @@ BK.topic({
   track: "sd",
   section: "sd-core",
   title: "API Design",
-  goal: "Chọn REST, GraphQL hay gRPC và thiết kế endpoint, phân trang",
+  goal: "Chọn REST, GraphQL hay gRPC và thiết kế endpoint, pagination",
   needs: ["networking"],
   tldr: {
     t: "**REST** là mặc định. GraphQL khi nhiều loại client cần dữ liệu khác nhau. **gRPC** cho service-to-service cần tốc độ, type safety, streaming.",

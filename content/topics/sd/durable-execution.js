@@ -63,7 +63,7 @@ BK.topic({
       t: "**Saga trên workflow** — compensation là `try/catch`: giữ hàng lỗi thì gọi activity hoàn tiền.",
       why: "Thứ tự bù hiện rõ trong code, và engine bảo đảm nhánh bù chạy xong dù worker chết giữa chừng.",
     },
-    "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện thông lượng cao mỗi cái một bước (dùng stream processing).",
+    "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện throughput cao mỗi cái một bước (dùng stream processing).",
   ],
   table2Title: "Các lựa chọn",
   table2: {

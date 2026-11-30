@@ -76,7 +76,7 @@ BK.topic({
           "Logging Service",
           "Logger, LogLevel, Appender, Formatter",
           "Singleton + Chain of Responsibility / Strategy",
-          "Ghi bất đồng bộ (queue), xoay file",
+          "Ghi async (queue), xoay file",
         ],
         why: "Mọi module ghi chung cấu hình nên Logger là Singleton (hoặc một instance inject qua DI để test). Chain cho message đi qua handler theo level; Strategy đổi đích ghi.",
       },

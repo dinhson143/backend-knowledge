@@ -61,13 +61,13 @@ BK.topic({
     },
     {
       t: "**Hot key**: một key nhận phần lớn traffic thì thêm node không giúp. Dùng local cache ngắn hạn hoặc chép key ra nhiều bản.",
-      why: "Key băm về đúng một node, nên node đó quá tải còn node khác rảnh. `redis-cli --hotkeys` tìm được key nóng khi `maxmemory-policy` là LFU (https://redis.io/docs/latest/develop/tools/cli/).",
+      why: "Key hash về đúng một node, nên node đó quá tải còn node khác rảnh. `redis-cli --hotkeys` tìm được hot key khi `maxmemory-policy` là LFU (https://redis.io/docs/latest/develop/tools/cli/).",
     },
     {
       t: "Tính sẵn khi đọc đắt hơn ghi nhiều lần: đếm like vào cột riêng, dựng feed sẵn cho từng user (fan-out on write).",
       why: "Chuyển chi phí từ lúc đọc sang lúc ghi. Đáng khi số lần đọc vượt xa số lần ghi.",
     },
-    "Replica và cache có thể dùng cùng lúc: cache đỡ key nóng, replica đỡ phần đuôi dài đọc rải rác.",
+    "Replica và cache có thể dùng cùng lúc: cache đỡ hot key, replica đỡ phần đuôi dài đọc rải rác.",
   ],
   table2Title: "Chọn tầng theo dữ liệu",
   table2: {
@@ -75,7 +75,7 @@ BK.topic({
     rows: [
       ["Ảnh, JS, video chung", "CDN", "Giống nhau cho mọi người, đổi ít"],
       ["Profile, sản phẩm", "Redis + TTL", "Theo key, chịu cũ vài giây"],
-      ["Danh sách lọc, phân trang", "Read replica + index", "Nhiều tổ hợp, cache khó trúng"],
+      ["Danh sách lọc, pagination", "Read replica + index", "Nhiều tổ hợp, cache khó trúng"],
       ["Thống kê, bảng xếp hạng", "Materialized view, pre-aggregate", "Aggregate mỗi lần đọc quá đắt"],
       ["Số dư, tồn kho khi đặt", "Primary", "Không chịu được dữ liệu cũ"],
     ],
@@ -87,7 +87,7 @@ BK.topic({
   cards: [
     ["Vì sao index đứng trước cache?", "Index rẻ, không thêm hệ thống và không có dữ liệu cũ. Cache trên query thiếu index vẫn quét bảng mỗi lần miss."],
     ["User sửa profile xong reload thấy bản cũ, sửa thế nào?", "Read-your-writes: đọc primary một lúc sau khi user đó ghi, hoặc ghim phiên của user vào primary."],
-    ["Thêm node cache có giải được hot key không?", "Không. Key băm về một node. Cần local cache ngắn hạn hoặc chép key ra nhiều bản."],
+    ["Thêm node cache có giải được hot key không?", "Không. Key hash về một node. Cần local cache ngắn hạn hoặc chép key ra nhiều bản."],
   ],
   related: ["cache-aside", "replica-lag", "stampede"],
 });

@@ -3,7 +3,7 @@ BK.problem({
   level: 1,
   title: "Distributed Rate Limiter",
   hi: "distributed-rate-limiter",
-  summary: "Giới hạn request cho hàng triệu client qua nhiều gateway, thêm độ trễ < 10ms.",
+  summary: "Giới hạn request cho hàng triệu client qua nhiều gateway, thêm latency < 10ms.",
   topics: ["redis", "api-design", "dist-cache", "lb-gateway-cdn", "rate-limiting", "resilience"],
   fr: [
     "Giới hạn theo user / IP / API key với rule cấu hình được",

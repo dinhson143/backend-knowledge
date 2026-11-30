@@ -76,7 +76,7 @@ BK.topic({
             why: "Event loop gom nhiều socket vào một lần chờ (epoll); green thread chuyển trong user space.",
           },
           {
-            cells: ["Lock tranh chấp cao", "Thu hẹp, chia nhỏ hoặc bỏ lock", "Thread không ngủ chờ lock"],
+            cells: ["Lock contention cao", "Thu hẹp, chia nhỏ hoặc bỏ lock", "Thread không ngủ chờ lock"],
             why: "Mỗi lần chờ mutex là một voluntary switch. `voluntary_ctxt_switches` tăng vọt là dấu hiệu lock contention.",
           },
           {

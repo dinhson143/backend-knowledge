@@ -7,7 +7,7 @@ BK.topic({
   needs: ["thr-thread-vs-process"],
   tldr: {
     t: "**IPC** (giao tiếp giữa các process): process không chung bộ nhớ. Pipe cho luồng byte một chiều, Unix socket cho client-server cùng máy, **shared memory** nhanh nhất, tự đồng bộ.",
-    why: "Pipe và socket chép dữ liệu qua kernel. Shared memory map cùng một vùng nhớ vào nhiều process, nên phải tự khoá, thường bằng semaphore (https://man7.org/linux/man-pages/man7/shm_overview.7.html).",
+    why: "Pipe và socket chép dữ liệu qua kernel. Shared memory map cùng một vùng nhớ vào nhiều process, nên phải tự lock, thường bằng semaphore (https://man7.org/linux/man-pages/man7/shm_overview.7.html).",
   },
   story: {
     problem: "Tách worker Python sang process riêng, giờ mỗi ảnh 50 MB phải pickle qua `multiprocessing.Queue`, serialize tốn hơn xử lý.",
@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/os-ipc-copy-vs-shared.svg",
-      caption: "Pipe và socket chép dữ liệu vào rồi ra khỏi buffer của kernel, còn shared memory map cùng một đối tượng /dev/shm vào cả hai process nên không chép nhưng phải tự khoá và tự dọn.",
+      caption: "Pipe và socket chép dữ liệu vào rồi ra khỏi buffer của kernel, còn shared memory map cùng một đối tượng /dev/shm vào cả hai process nên không chép nhưng phải tự lock và tự dọn.",
       source: "https://man7.org/linux/man-pages/man7/shm_overview.7.html",
     },
   ],
@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Shared memory cần đồng bộ**: PostgreSQL cho các backend process trao đổi qua shared memory và semaphore.",
-      why: "Không có khoá thì hai process ghi cùng vùng là race condition như giữa thread (https://www.postgresql.org/docs/current/connect-estab.html).",
+      why: "Không có lock thì hai process ghi cùng vùng là race condition như giữa thread (https://www.postgresql.org/docs/current/connect-estab.html).",
     },
     {
       t: "**`multiprocessing.Queue` và `Pipe` pickle mọi object**: tiện cho message nhỏ, tốn với dữ liệu lớn.",
@@ -106,6 +106,6 @@ BK.topic({
   cards: [
     ["Vì sao bên đọc pipe không bao giờ thấy EOF?", "Còn process giữ đầu ghi mở, thường do quên đóng sau `fork`."],
     ["Unix socket làm được gì mà pipe không làm được?", "Hai chiều, nhiều client, chuyển fd bằng `SCM_RIGHTS`, biết PID và UID bên gọi."],
-    ["Shared memory nhanh vì sao, trả giá gì?", "Không chép qua kernel; đổi lại phải tự khoá và tự `unlink` khi xong."],
+    ["Shared memory nhanh vì sao, trả giá gì?", "Không chép qua kernel; đổi lại phải tự lock và tự `unlink` khi xong."],
   ],
 });

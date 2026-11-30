@@ -35,7 +35,7 @@ BK.topic({
       why: "Tác giả biết cái nào chặn merge, cái nào bỏ qua được (https://google.github.io/eng-practices/review/reviewer/comments.html).",
     },
     {
-      t: "**Nói về code, nêu lý do**: \"Hàm này chạy một luồng là đủ vì không có I/O song song\" thay vì \"Sao lại dùng thread?\".",
+      t: "**Nói về code, nêu lý do**: \"Hàm này chạy single-thread là đủ vì không có I/O song song\" thay vì \"Sao lại dùng thread?\".",
       why: "Câu hỏi kiểu chất vấn nhắm vào người; câu có lý do giúp tác giả học và tự quyết.",
     },
     {

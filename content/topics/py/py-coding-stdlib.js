@@ -20,7 +20,7 @@ BK.topic({
     head: ["Bài", "Dùng", "Lưu ý"],
     rows: [
       ["Đếm, top-K tần suất", "`Counter`, `most_common(k)`", "Key thiếu trả 0, không `KeyError`"],
-      { cells: ["Nhóm theo key, đồ thị", "`defaultdict(list)`", "Đọc key thiếu cũng tạo key"], why: "`__missing__` gọi `default_factory` rồi chèn key vào dict (https://docs.python.org/3/library/collections.html). Kiểm tồn tại bằng `k in d`, không bằng `d[k]`." },
+      { cells: ["Nhóm theo key, graph", "`defaultdict(list)`", "Đọc key thiếu cũng tạo key"], why: "`__missing__` gọi `default_factory` rồi chèn key vào dict (https://docs.python.org/3/library/collections.html). Kiểm tồn tại bằng `k in d`, không bằng `d[k]`." },
       { cells: ["BFS, sliding window", "`deque`, `popleft()`", "Hai đầu O(1), giữa O(n)"], why: "Docs `deque`: truy cập theo index O(1) ở hai đầu, chậm dần thành O(n) ở giữa (https://docs.python.org/3/library/collections.html)." },
       ["Top-K, Dijkstra", "`heapq` trên list", "Min-heap; phần tử là tuple"],
       { cells: ["Tìm trong mảng đã sort", "`bisect_left`, `bisect_right`", "`insort` vẫn O(n)"], why: "Tìm vị trí O(log n) nhưng chèn phải dịch phần tử O(n) (https://docs.python.org/3/library/bisect.html). Từ 3.10 nhận `key=`." },

@@ -123,7 +123,7 @@ BK.topic({
       points: [
         {
           t: "**KEDA** scale pod theo sự kiện (độ dài SQS, Kafka lag), kể cả về 0. HPA cơ bản xem Chạy ổn định trên Kubernetes.",
-          why: "HPA phản ứng sau khi tải đã tăng. KEDA đọc thẳng nguồn sự kiện nên scale trước khi CPU tăng.",
+          why: "HPA phản ứng sau khi tải đã tăng. KEDA đọc thẳng event source nên scale trước khi CPU tăng.",
         },
         {
           t: "**VPA** (vẫn ở lớp pod, scale dọc): gợi ý hoặc tự chỉnh CPU/RAM requests.",

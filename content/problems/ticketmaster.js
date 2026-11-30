@@ -3,7 +3,7 @@ BK.problem({
   level: 2,
   title: "Ticket Booking (Ticketmaster)",
   hi: "ticketmaster",
-  summary: "Đọc cực nhiều, ghi tranh chấp gay gắt: không bán trùng ghế, chịu được hàng triệu người vào cùng lúc.",
+  summary: "Đọc cực nhiều, ghi contention gay gắt: không bán trùng ghế, chịu được hàng triệu người vào cùng lúc.",
   topics: ["redis", "pattern-contention", "pattern-scaling-reads", "dist-lock", "search", "cap", "idempotency", "db-isolation-anomalies", "db-locking"],
   fr: ["Xem chi tiết event và seat map", "Tìm kiếm event", "Đặt vé: giữ ghế → thanh toán → xác nhận"],
   nfr: [
@@ -24,7 +24,7 @@ BK.problem({
       why: "Tìm chậm là user bỏ đi, và tải đọc lớn không được dồn lên Postgres. Dùng Elasticsearch đồng bộ qua CDC + cache kết quả phổ biến.",
     },
   ],
-  capacity: "Đọc rất lớn nhưng dữ liệu nhỏ (event, ghế) — thách thức là tranh chấp ghi và traffic đột biến, không phải dung lượng.",
+  capacity: "Đọc rất lớn nhưng dữ liệu nhỏ (event, ghế) — thách thức là contention ghi và traffic đột biến, không phải dung lượng.",
   entities: ["Event", "Venue", "Performer", "Ticket (seat, status)", "Booking"],
   api: [
     "GET /events/{id}",
@@ -37,8 +37,8 @@ BK.problem({
     id: "hld-ticketmaster",
     title: "HLD — Ticket Booking",
     h: 420,
-    scenario: "Event/Search phục vụ đọc; Booking giải tranh chấp ghế bằng Redis lock + conditional update trên Postgres.",
-    context: "Đọc cực nhiều nhưng ghi tranh chấp gay gắt: nhiều người giành cùng ghế, Postgres là source of truth. Để ý ghế A1 (`AVAILABLE` → `SOLD`), key lock trong Redis và số người trong waiting room.",
+    scenario: "Event/Search phục vụ đọc; Booking giải contention ghế bằng Redis lock + conditional update trên Postgres.",
+    context: "Đọc cực nhiều nhưng ghi contention gay gắt: nhiều người giành cùng ghế, Postgres là source of truth. Để ý ghế A1 (`AVAILABLE` → `SOLD`), key lock trong Redis và số người trong waiting room.",
     nodes: [
       { id: "client", x: 80, y: 200, label: "Client" },
       { id: "wq", x: 80, y: 60, label: "Waiting Room", s: "Redis sorted set" },
@@ -159,7 +159,7 @@ BK.problem({
           {
             note: "Trả 409 ngay, không chạm DB.",
             msgs: [["booking", "client", "409 đang được giữ", "err"]],
-            lesson: "Redis xử lý tranh chấp trong < 1ms; DB không phải khoá dòng lâu.",
+            lesson: "Redis xử lý contention trong < 1ms; DB không phải khoá dòng lâu.",
             detail: "Nghìn người tranh một ghế thì DB chỉ thấy một lượt ghi khi có người trả tiền xong. Client refresh seat map và gợi ý ghế khác.",
           },
         ],

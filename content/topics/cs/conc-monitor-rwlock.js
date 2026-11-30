@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "Cache cấu hình đọc 10.000 lần mỗi giây, ghi vài lần mỗi giờ, nhưng mọi reader xếp hàng sau một mutex.",
-    idea: "Đo tranh chấp trước, rồi mới đổi sang RW lock, chia nhỏ lock, hoặc thay object bất biến.",
+    idea: "Đo contention trước, rồi mới đổi sang RW lock, chia nhỏ lock, hoặc thay object bất biến.",
     tradeoff: "Lock càng mịn càng khó chứng minh đúng và càng dễ deadlock vì nhiều lock.",
   },
   diagrams: [
@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Mutex", "Ngủ, kernel đánh thức", "Mặc định cho mọi critical section", "`threading.Lock`, `sync.Mutex`"],
-        why: "Linux cài mutex trên futex: không tranh chấp thì chạy hết ở user space, kernel chỉ vào khi có người chờ (https://man7.org/linux/man-pages/man7/futex.7.html).",
+        why: "Linux cài mutex trên futex: không contention thì chạy hết ở user space, kernel chỉ vào khi có người chờ (https://man7.org/linux/man-pages/man7/futex.7.html).",
       },
       {
         cells: ["Reentrant lock", "Như mutex; thread đang giữ lấy lại được", "Method có lock gọi method có lock", "`threading.RLock`, `synchronized`, `ReentrantLock`"],

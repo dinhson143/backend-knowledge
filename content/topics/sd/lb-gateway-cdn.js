@@ -25,7 +25,7 @@ BK.topic({
     },
     {
       t: "**Client-side LB** — service A lấy danh sách IP của B từ Service Discovery (Consul, Eureka) rồi tự chọn, không qua trung gian.",
-      why: "Bớt một hop và không có nút cổ chai trung tâm. Thường dùng cho gọi nội bộ (gRPC).",
+      why: "Bớt một hop và không có bottleneck trung tâm. Thường dùng cho gọi nội bộ (gRPC).",
     },
     {
       t: "+ Thuật toán LB: round robin, least connections, consistent hashing (sticky theo user).",

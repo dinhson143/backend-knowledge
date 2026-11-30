@@ -42,7 +42,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Nginx là Reactor nhiều process**: mỗi worker một vòng lặp sự kiện, `worker_processes auto` lấy theo số core.",
+      t: "**Nginx là Reactor nhiều process**: mỗi worker một event loop, `worker_processes auto` lấy theo số core.",
       why: "Nginx tự chọn epoll trên Linux, kqueue trên BSD/macOS (https://nginx.org/en/docs/events.html, https://nginx.org/en/docs/ngx_core_module.html).",
     },
     {
@@ -97,7 +97,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi Node có đơn luồng không: network I/O chạy trên một thread loop, còn file và DNS chạy trên thread pool 4 thread.",
+    "Được hỏi Node có single-thread không: network I/O chạy trên một thread loop, còn file và DNS chạy trên thread pool 4 thread.",
     "So hai mẫu bằng một câu: Reactor báo **sẵn sàng**, Proactor báo **đã xong**.",
   ],
   cards: [

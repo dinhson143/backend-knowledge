@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Lai (runtime)", "Runtime chèn điểm nhường, có thể giành", "Goroutine từ Go 1.14", "Có thêm signal, syscall gặp `EINTR`"],
-        why: "Từ Go 1.14 goroutine bị giành bất đồng bộ, vòng lặp không gọi hàm không còn treo scheduler (https://go.dev/doc/go1.14).",
+        why: "Từ Go 1.14 goroutine bị preempt async, vòng lặp không gọi hàm không còn treo scheduler (https://go.dev/doc/go1.14).",
       },
     ],
   },
@@ -73,7 +73,7 @@ BK.topic({
           },
           {
             cells: ["Job batch làm chậm API", "`top` cột NI, PSI `cpu some`", "`nice -n 10` hoặc `SCHED_BATCH` cho batch"],
-            why: "Hạ ưu tiên batch thì API được chia CPU nhiều hơn khi tranh chấp, batch vẫn chạy khi máy rảnh.",
+            why: "Hạ ưu tiên batch thì API được chia CPU nhiều hơn khi contention, batch vẫn chạy khi máy rảnh.",
           },
           {
             cells: ["Event loop trễ, CPU một core 100%", "Profiler, log callback chậm", "Tách việc nặng khỏi loop"],

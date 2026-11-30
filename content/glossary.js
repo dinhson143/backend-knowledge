@@ -112,7 +112,7 @@ window.GLOSSARY = [
     ["CAP", "Consistency · Availability · Partition tolerance", "Khi mạng bị chia cắt, hệ phân tán phải chọn đúng (C) hoặc luôn trả lời (A)."],
     ["CP", "Consistency + Partition tolerance", "Hệ chọn trả lỗi thay vì trả dữ liệu có thể cũ khi mạng chia cắt."],
     ["AP", "Availability + Partition tolerance", "Hệ chọn luôn trả lời, chấp nhận dữ liệu có thể cũ khi mạng chia cắt."],
-    ["PACELC", "Partition → A/C, Else → Latency/Consistency", "Mở rộng CAP: kể cả khi mạng bình thường vẫn phải đổi giữa độ trễ và tính nhất quán."],
+    ["PACELC", "Partition → A/C, Else → Latency/Consistency", "Mở rộng CAP: kể cả khi mạng bình thường vẫn phải đổi giữa latency và consistency."],
     ["RF", "Replication Factor", "Số bản sao của mỗi phần dữ liệu.", "RF=3: mỗi partition nằm trên 3 máy."],
     ["CRDT", "Conflict-free Replicated Data Type", "Kiểu dữ liệu tự hợp nhất được khi nhiều bản sao bị sửa đồng thời, không cần server trung tâm."],
     ["LWW", "Last-Writer-Wins", "Giải xung đột bằng cách giữ bản có timestamp lớn hơn; đơn giản nhưng âm thầm bỏ một trong hai lần ghi đồng thời."],

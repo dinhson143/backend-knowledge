@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Hết sequence trong 1ms** (quá 4096 id/ms) thì chờ ms kế. UUIDv7 giữ thứ tự trong ms bằng một trong ba cách (RFC 9562 §6.2).",
-      why: "Thiếu bộ đếm thì thứ tự trong cùng ms là ngẫu nhiên, không ổn khi dùng id làm con trỏ phân trang.",
+      why: "Thiếu bộ đếm thì thứ tự trong cùng ms là ngẫu nhiên, không ổn khi dùng id làm con trỏ pagination.",
     },
     {
       t: "**Chỉ k-sorted giữa các máy** — lệch đồng hồ 20ms thì id máy chạy nhanh lớn hơn dù sinh sau. Snowflake hứa lệch trong 1 giây.",

@@ -155,7 +155,7 @@ BK.sim({
         mono: {
           touch: ["app", "db"],
           score: "bad",
-          text: "Phải nhân **cả khối** ứng dụng (kể cả Recommendation không cần thêm), DB chung thành nút cổ chai.",
+          text: "Phải nhân **cả khối** ứng dụng (kể cả Recommendation không cần thêm), DB chung thành bottleneck.",
         },
         modular: {
           touch: ["app", "db"],

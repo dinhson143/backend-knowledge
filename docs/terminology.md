@@ -85,6 +85,7 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Cache Penetration / Negative Caching | cache penetration; negative caching | request key không tồn tại luôn xuyên qua cache; negative caching lưu cả kết quả "không có" | "Xuyên thủng cache", "Cache phủ định" | `caching` |
 | Linearizability / Consistency Model | linearizability; consistency model | mô hình mạnh nhất: mọi thao tác như xảy ra tức thì theo một thứ tự toàn cục | "Tuyến tính hoá" | `linearizability` |
 | Resharding | resharding | đổi số shard hoặc cách chia, kèm di chuyển dữ liệu | "Chia lại shard" | `sharding` |
+| Bottleneck | bottleneck (một từ) | thành phần chậm nhất, giới hạn thông lượng cả hệ | "Nút cổ chai", "Nút thắt" | `pattern-scaling-writes` |
 | **Async & Coordination** | | | | |
 | Async Processing | async (tính từ); asynchronous processing | request trả lời ngay, việc chậm chạy sau qua queue/worker | "Bất đồng bộ", "Xử lý bất đồng bộ" | `queue` |
 | Message Queue | message queue, queue; producer, consumer, DLQ | hàng đợi message giữa producer và consumer | "Hàng đợi", "Hàng đợi tin nhắn" | `queue` |
@@ -267,6 +268,8 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Virtual Environment | virtual environment; venv | thư mục cài package riêng cho từng project | "Môi trường ảo" | `py-packaging-env` |
 | Late Ack (`acks_late`) | late ack; `acks_late` | Celery ack sau khi chạy xong nên task chạy lại nếu worker chết, kéo theo phải idempotent | "Xác nhận muộn" | `py-task-queues` |
 | Deterministic / Sampling Profiler | deterministic profiler, sampling profiler | deterministic ghi mọi lời gọi; sampling lấy mẫu stack định kỳ | "Trình lấy mẫu" | `py-profiling` |
+| Packaging | packaging; wheel, `pyproject.toml`, virtual environment | build và phân phối package Python, quản lý dependency | "Đóng gói & kiểm thử", "Đóng gói Python" | `py-packaging-env` |
+| Key (mật mã, sort) | key (symmetric key, private key; sort key); `key=` trong Python | bí mật dùng để mã hoá/ký / giá trị để so sánh khi sort | "Khoá mật mã", "Khoá sắp xếp" | `sec-crypto-primitives`, `dsa-sorting` |
 | Lazy Import | lazy import | hoãn import tới lúc dùng để giảm thời gian khởi động | "Nhập lười" | `py-import-system` |
 | Vectorization | vectorization | một phép tính trên cả mảng thay cho vòng lặp Python | "Vector hoá" | `py-performance` |
 <!-- terminology:end -->

@@ -90,7 +90,7 @@ window.ROADMAP = [
       { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-typing"] },
       { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc", "py-cpython-execution", "py-import-system"] },
       { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-asyncio-pitfalls"] },
-      { id: "py.tooling", title: "Đóng gói & kiểm thử", topics: ["py-packaging-env", "py-pytest"] },
+      { id: "py.tooling", title: "Packaging & kiểm thử", topics: ["py-packaging-env", "py-pytest"] },
       { id: "py.perf", title: "Hiệu năng", topics: ["py-profiling", "py-performance"] },
       { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi", "py-django", "py-sqlalchemy", "py-task-queues"] },
     ] },

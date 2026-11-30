@@ -23,7 +23,7 @@ BK.topic({
         cells: ["Ghép nhiều hành vi (log, retry, cache)", "Composition", "Đổi từng phần mà không đụng phần khác"],
         why: "Go bỏ hẳn subclassing, chỉ có embedding để mượn implementation (https://go.dev/doc/effective_go#embedding).",
       },
-      { cells: ["Quan hệ \"là một\" ổn định, ít tầng", "Inheritance", "Dùng lại code và đa hình sẵn có"], why: "Lớp con phải thay được lớp cha (Liskov); xem `solid`." },
+      { cells: ["Quan hệ \"là một\" ổn định, ít tầng", "Inheritance", "Dùng lại code và polymorphism sẵn có"], why: "Lớp con phải thay được lớp cha (Liskov); xem `solid`." },
       ["Đổi thuật toán lúc chạy", "Truyền hàm hoặc Strategy", "Python truyền hàm thẳng, không cần class"],
     ],
   },

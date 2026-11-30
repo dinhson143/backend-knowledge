@@ -12,7 +12,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/linearizability-model-ladder.svg",
-      caption: "Thang mô hình nhất quán từ mạnh đến yếu, kèm việc mỗi mô hình làm gì khi network partition.",
+      caption: "Thang consistency model từ mạnh đến yếu, kèm việc mỗi mô hình làm gì khi network partition.",
       source: "https://jepsen.io/consistency/models",
     },
   ],

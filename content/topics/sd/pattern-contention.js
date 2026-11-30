@@ -101,7 +101,7 @@ BK.topic({
   cards: [
     ["Đã có lock Redis, vì sao vẫn cần `UPDATE … WHERE`?", "Lock Redis có thể hết TTL hoặc mất khi failover. Điều kiện trong câu ghi là chốt cuối, chỉ một transaction thắng."],
     ["Khi nào chọn optimistic thay vì pessimistic lock?", "Khi xung đột hiếm: không phải chờ lock, chỉ thỉnh thoảng retry. Xung đột dày thì retry tốn hơn chờ."],
-    ["Chia nhỏ counter đổi lấy gì?", "Ghi rải ra N key nên hết điểm nóng; đọc phải gộp N phần và có thể lệch trong chốc lát."],
+    ["Chia nhỏ counter đổi lấy gì?", "Ghi rải ra N key nên hết hot spot; đọc phải gộp N phần và có thể lệch trong chốc lát."],
   ],
   related: ["seat", "redis-atomic", "redlock", "isolation"],
 });

@@ -140,7 +140,7 @@ BK.topic({
         },
         {
           t: "Một gateway chung, ai cũng thêm endpoint riêng.",
-          why: "Gateway phình thành nút cổ chai phát hành. Client khác nhau rõ thì tách BFF.",
+          why: "Gateway phình thành bottleneck phát hành. Client khác nhau rõ thì tách BFF.",
         },
         {
           t: "Gọi service nối tiếp, không timeout.",

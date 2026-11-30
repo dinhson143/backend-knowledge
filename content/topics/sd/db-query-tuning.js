@@ -94,7 +94,7 @@ BK.topic({
       t: "Query chậm thì đừng trả lời “thêm index” ngay: đo bằng `pg_stat_statements`, xem plan, so ước lượng với thực tế, rồi sửa.",
       why: "Thêm index sai khi nguyên nhân là thống kê cũ, hàm bọc cột, N+1 hay OFFSET lớn.",
     },
-    "Gắn index với access pattern: feed 20 bài mới nhất của user → index `(user_id, created_at DESC)`, phân trang keyset.",
+    "Gắn index với access pattern: feed 20 bài mới nhất của user → index `(user_id, created_at DESC)`, keyset pagination.",
   ],
   cards: [
     [

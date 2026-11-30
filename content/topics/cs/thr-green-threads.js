@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Chuyển việc ở đâu", "Bất kỳ lúc nào (timer interrupt)", "Điểm chặn; preempt vòng lặp từ Go 1.14", "Khi chặn I/O, lock, `sleep`", "Chỉ ở `await`"],
-        why: "Go 1.14 preempt bất đồng bộ (https://go.dev/doc/go1.14). Virtual thread chưa có time sharing; asyncio không `await` thì không nhường.",
+        why: "Go 1.14 preempt async (https://go.dev/doc/go1.14). Virtual thread chưa có time sharing; asyncio không `await` thì không nhường.",
       },
       {
         cells: ["Viết code", "Blocking, tuần tự", "Blocking, tuần tự; channel", "Blocking, API `Thread` như cũ", "`async`/`await` xuyên suốt"],

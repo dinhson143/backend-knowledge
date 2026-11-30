@@ -44,7 +44,7 @@ BK.topic({
       why: "Interviewer chấm tư duy và độ trôi chảy, không chấm lựa chọn ngôn ngữ.",
     },
     "**Backend hay bị hỏi chéo**: chọn Java thì có thể bị hỏi tiếp `HashMap`, GC, thread, nên chọn ngôn ngữ mình nắm sâu nhất.",
-    "**Trang ghi nhớ**: tự viết từ trí nhớ cách khởi tạo, thao tác, độ phức tạp, sort nhiều khoá, đổi min heap sang max heap.",
+    "**Trang ghi nhớ**: tự viết từ trí nhớ cách khởi tạo, thao tác, độ phức tạp, sort nhiều key, đổi min heap sang max heap.",
     {
       t: "**Chi phí ẩn**: `s + c` trong vòng lặp tạo chuỗi mới; slicing `a[1:]` là O(n); `bisect.insort` tìm O(log n) nhưng chèn O(n).",
       why: "Interviewer hay hỏi \"dòng này tốn bao nhiêu?\" đúng ở chỗ ngôn ngữ giấu chi phí (https://docs.python.org/3/library/bisect.html).",
@@ -62,7 +62,7 @@ BK.topic({
           { cells: ["Queue / deque", "`collections.deque`", "`ArrayDeque`", "`deque`", "mảng + chỉ số đầu", "slice hoặc `container/list`"], why: "`ArrayDeque` thường nhanh hơn `LinkedList`, không nhận `null` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html). JS `shift()` dời mọi phần tử nên BFS giữ chỉ số đầu (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift)." },
           ["Stack", "`list` (`append`/`pop`)", "`ArrayDeque` (`push`/`pop`)", "`vector` hoặc `stack`", "`Array` (`push`/`pop`)", "slice"],
           { cells: ["Heap", "`heapq` (min)", "`PriorityQueue` (min)", "`priority_queue` (**max**)", "không có", "`container/heap` (min, tự cài)"], why: "C++ ngược với phần còn lại, nguồn bug hay gặp nhất ở bài top-k." },
-          { cells: ["Sort theo khoá", "`sorted(xs, key=…)`", "`list.sort(Comparator…)`", "`sort(…, cmp)`", "`sort((a, b) => …)`", "`slices.SortFunc`"], why: "Python dùng tuple `key=lambda p: (-p.score, p.name)`; Java dùng `thenComparing`. `sort()` của JS ổn định từ ES2019." },
+          { cells: ["Sort theo key", "`sorted(xs, key=…)`", "`list.sort(Comparator…)`", "`sort(…, cmp)`", "`sort((a, b) => …)`", "`slices.SortFunc`"], why: "Python dùng tuple `key=lambda p: (-p.score, p.name)`; Java dùng `thenComparing`. `sort()` của JS ổn định từ ES2019." },
           { cells: ["Binary search / có thứ tự", "`bisect` (không có cây có thứ tự)", "`binarySearch`, `TreeMap`", "`lower_bound`, `set`, `map`", "không có", "`slices.BinarySearch`, `sort.Search`"], why: "`TreeMap` O(log n), có `floorKey`/`ceilingKey` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html). Python cần \"key lớn nhất ≤ x\" có cập nhật thì phải dùng cách khác." },
         ],
       },

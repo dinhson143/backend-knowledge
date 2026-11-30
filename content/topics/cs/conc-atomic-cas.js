@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "64 thread cùng lấy lock để tăng counter, thời gian chờ lock nhiều hơn làm việc.",
     idea: "Biến đơn lẻ đổi bằng atomic; cấu trúc lock-free phức tạp thì dùng của thư viện chuẩn.",
-    tradeoff: "CAS chỉ bảo vệ **một** biến, và tranh chấp cao thì vòng thử lại đốt CPU.",
+    tradeoff: "CAS chỉ bảo vệ **một** biến, và contention cao thì vòng thử lại đốt CPU.",
   },
   table: {
     head: ["Ngôn ngữ", "Atomic có sẵn", "Ghi chú"],
@@ -37,8 +37,8 @@ BK.topic({
       why: "Hàm tính có thể chạy nhiều lần, nên không được gửi email hay làm gì không lặp lại được.",
     },
     {
-      t: "**Lock-free không luôn nhanh hơn.** Tranh chấp thấp thì CAS rẻ hơn lock; cao thì CAS thất bại liên tục, các core giành cache line.",
-      why: "`LongAdder` chia counter nhiều ô, throughput cao hơn khi tranh chấp cao, đổi lại tốn bộ nhớ (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html).",
+      t: "**Lock-free không luôn nhanh hơn.** Contention thấp thì CAS rẻ hơn lock; cao thì CAS thất bại liên tục, các core giành cache line.",
+      why: "`LongAdder` chia counter nhiều ô, throughput cao hơn khi contention cao, đổi lại tốn bộ nhớ (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html).",
     },
     {
       t: "Lock-free: luôn có **ít nhất một** thread tiến triển. Wait-free: **mọi** thread xong trong số bước hữu hạn.",
@@ -64,7 +64,7 @@ BK.topic({
       table: {
         head: ["Bạn cần", "Dùng", "Vì sao"],
         rows: [
-          ["Đếm request, tranh chấp vừa", "`incrementAndGet()` / `atomic.AddInt64`", "Một lệnh atomic, không lock"],
+          ["Đếm request, contention vừa", "`incrementAndGet()` / `atomic.AddInt64`", "Một lệnh atomic, không lock"],
           {
             cells: ["Đếm cực nóng, nhiều core", "`LongAdder`", "Chia ô, ít va chạm cache line"],
             why: "Đọc tổng chậm hơn và không chụp chính xác một thời điểm, chấp nhận được với metric.",
@@ -87,6 +87,6 @@ BK.topic({
   cards: [
     ["CAS làm gì?", "Nếu ô nhớ còn bằng giá trị mong đợi thì ghi giá trị mới và báo thành công, không thì không ghi."],
     ["Bài toán ABA là gì, sửa thế nào?", "Giá trị đổi A → B → A, CAS vẫn thành công. Sửa bằng version tăng mỗi lần ghi."],
-    ["Khi nào `LongAdder` tốt hơn `AtomicLong`?", "Tranh chấp cao; tranh chấp thấp thì như nhau."],
+    ["Khi nào `LongAdder` tốt hơn `AtomicLong`?", "Contention cao; contention thấp thì như nhau."],
   ],
 });
