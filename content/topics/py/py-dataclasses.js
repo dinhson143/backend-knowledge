@@ -21,7 +21,7 @@ BK.topic({
     head: ["Loại", "Runtime là", "Kiểm kiểu lúc chạy", "Bất biến"],
     rows: [
       ["`@dataclass`", "Class thường", "Không", "Khi `frozen=True`"],
-      { cells: ["`typing.NamedTuple`", "Lớp con của `tuple`", "Không", "Có"], why: "Vẫn index và unpack được như tuple, `p[0] == p.x` (https://docs.python.org/3/library/typing.html)." },
+      { cells: ["`typing.NamedTuple`", "Lớp con của `tuple`", "Không", "Có"], why: "Bản có kiểu của `collections.namedtuple` nên index và unpack như tuple, `p[0] == p.x` (https://docs.python.org/3/library/typing.html)." },
       { cells: ["`TypedDict`", "`dict` thường", "Không, chỉ type checker", "Không"], why: "Gọi `User(id=\"x\")` trả về dict, không lỗi (https://peps.python.org/pep-0589/)." },
       { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Chạy thử trên Pydantic 2.13.4: `id=\"7\"` thành `7`, `id=\"x\"` ném `ValidationError` loại `int_parsing` (https://docs.pydantic.dev/latest/concepts/models/)." },
     ],

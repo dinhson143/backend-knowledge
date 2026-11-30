@@ -43,7 +43,7 @@ BK.topic({
       why: "Docs mypy: mặc định không kiểm hàm dynamically typed (https://mypy.readthedocs.io/en/stable/getting_started.html).",
     },
     "**Hint vẫn có tác dụng lúc chạy qua thư viện** — dataclass, Pydantic, FastAPI đọc annotation để sinh field, validate, sinh OpenAPI (https://docs.python.org/3/library/dataclasses.html).",
-    "**Import chỉ để hint** đặt trong `if TYPE_CHECKING:` để tránh import vòng; khối này không chạy lúc runtime (https://docs.python.org/3/library/typing.html).",
+    "**Import chỉ để hint** đặt trong `if TYPE_CHECKING:`; hằng này `False` lúc runtime nên module nặng không bị import (https://docs.python.org/3/library/typing.html).",
   ],
   sections: [
     {
