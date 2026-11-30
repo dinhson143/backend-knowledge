@@ -45,12 +45,12 @@ BK.topic({
       why: "`gather` mặc định đẩy exception đầu tiên lên, các awaitable khác vẫn chạy (https://docs.python.org/3/library/asyncio-task.html). Chi tiết huỷ ở `async-structured-concurrency`.",
     },
     {
-      t: "**Timeout bằng `race` chỉ bỏ chờ.** `Promise.race([fetch(url), sleep(2000)])` trả về sau 2 giây, `fetch` vẫn chạy tiếp.",
-      why: "Muốn dừng thật thì truyền `AbortSignal.timeout(ms)` vào `fetch` (`async-cancellation-timeout`).",
+      t: "**Timeout bằng `race` chỉ bỏ chờ**, việc thua vẫn chạy tiếp.",
+      why: "`Promise.race([fetch(url), sleep(2000)])` trả về sau 2 giây nhưng `fetch` không bị dừng, nên vẫn giữ kết nối và có thể ghi dữ liệu. Muốn dừng thật thì truyền `AbortSignal.timeout(ms)` vào `fetch` (`async-cancellation-timeout`).",
     },
     {
-      t: "**`asyncio.wait` không ném `TimeoutError` và không huỷ gì**: việc chưa xong nằm trong tập `pending`, bạn tự huỷ.",
-      why: "Khác `wait_for`, vốn huỷ việc khi hết giờ (https://docs.python.org/3/library/asyncio-task.html).",
+      t: "**`asyncio.wait` hết giờ không ném lỗi và không huỷ gì.**",
+      why: "Việc chưa xong nằm trong tập `pending` và bạn tự huỷ. Khác `wait_for`, vốn huỷ việc khi hết giờ (https://docs.python.org/3/library/asyncio-task.html).",
     },
     {
       t: "**Java: `cancel` không ngắt việc đang chạy.** Nó chỉ hoàn thành future bằng `CancellationException`.",

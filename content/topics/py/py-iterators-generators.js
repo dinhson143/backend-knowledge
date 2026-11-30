@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["`yield from` ủy quyền cho generator con", "`inner()` yield 1, 2 rồi `return \"done\"`; `outer()`: `r = yield from inner(); yield r`; `list(outer())` → `[1, 2, 'done']`", "`return` của con thành giá trị `yield from`"],
-        why: "`yield from` chuyển cả `next`, `send`, `throw` xuống generator con (https://peps.python.org/pep-0380/).",
+        why: "`yield from` chuyển cả `next`, `send`, `throw` xuống generator con, và `return` của con thành giá trị của biểu thức `yield from`. Nhờ vậy generator cha ghép nhiều generator con mà không cần vòng `for` tự viết (https://peps.python.org/pep-0380/).",
       },
       {
         cells: ["Generator expression đọc biến ngoài lúc chạy", "`x = 5; ge = (x + i for i in range(2)); x = 100; print(list(ge))`", "`[100, 101]`"],
@@ -45,10 +45,13 @@ BK.topic({
   },
   points: [
     {
-      t: "**`__iter__` viết bằng generator để duyệt lại được** — `def __iter__(self): yield from range(self.n, 0, -1)`: `list(c), list(c)` → `[3, 2, 1] [3, 2, 1]`.",
+      t: "**`__iter__` viết bằng generator** thì duyệt lại được: `def __iter__(self): yield from range(self.n, 0, -1)` cho `list(c), list(c)` → `[3, 2, 1] [3, 2, 1]`.",
       why: "Mỗi lần `for` gọi `__iter__` tạo generator mới. Class tự làm iterator (`__iter__` trả `self`) thì lần hai rỗng.",
     },
-    "**`in` trên generator tiêu thụ nó** — `ge = (i for i in [1, 2]); print(2 in ge, list(ge))` → `True []` (https://docs.python.org/3/reference/datamodel.html).",
+    {
+      t: "**`in` trên generator tiêu thụ nó**: phần đã duyệt mất, nên sau `2 in ge` thì `list(ge)` → `[]`.",
+      why: "`in` duyệt từng phần tử cho tới khi gặp giá trị, nên phần đã duyệt không quay lại được (https://docs.python.org/3/reference/datamodel.html).",
+    },
     {
       t: "**`raise StopIteration` trong generator thành `RuntimeError`** — kết thúc generator bằng `return`.",
       why: "Trước đây nó âm thầm dừng vòng lặp ngoài, che bug. PEP 479 bật cho mọi code từ 3.7 (https://peps.python.org/pep-0479/).",
@@ -88,7 +91,7 @@ BK.topic({
   ],
   tips: [
     "Câu \"đọc file 50 GB\": `for line in f`, pipeline generator, ghi kết quả theo lô `batched`; bộ nhớ O(kích thước lô).",
-    "Hàm cần duyệt hai lần thì `list()` ở đầu hoặc nhận `Sequence`; `tee` phải đệm dữ liệu (https://docs.python.org/3/library/itertools.html).",
+    { t: "Hàm cần duyệt hai lần thì gọi `list()` ở đầu hoặc nhận `Sequence`.", why: "`itertools.tee` phải đệm dữ liệu đã duyệt nên không tiết kiệm RAM (https://docs.python.org/3/library/itertools.html)." },
   ],
   cards: [
     ["Duyệt một iterator hai lần thì sao?", "Lần hai rỗng, không lỗi: iterator đã cạn. List thì mỗi lần `for` tạo iterator mới."],

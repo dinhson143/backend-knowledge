@@ -51,8 +51,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Lặp trên mảng NumPy bằng `for` còn chậm hơn lặp trên list**: mỗi phần tử bị bọc thành object Python.",
-      why: "Đo trên 3.14.6 cho 10⁶ phần tử: list khoảng 40 ms, mảng NumPy khoảng 80 ms, vectorize 0,5 ms. NumPy chỉ nhanh khi vòng lặp nằm trong NumPy.",
+      t: "**`for` trên mảng NumPy chậm hơn trên list.** NumPy chỉ nhanh khi vòng lặp nằm trong NumPy.",
+      why: "Mỗi phần tử bị bọc thành object Python khi lặp bằng `for`. Đo trên 3.14.6 cho 10⁶ phần tử: list khoảng 40 ms, mảng NumPy khoảng 80 ms, vectorize 0,5 ms.",
     },
     {
       t: "Gọi sang C tốn chi phí cố định mỗi lần; gọi cho từng phần tử nhỏ thì mất hết lợi. Gom lô, gọi một lần.",
@@ -60,8 +60,8 @@ BK.topic({
     },
     "Kết quả tính lại nhiều lần với cùng input: `functools.cache` (xem Decorators) thường rẻ hơn mọi cách tăng tốc khác.",
     {
-      t: "**I/O-bound thì tối ưu CPU không giúp**: request chờ DB 200 ms, code Python 5 ms. Sửa query, batching, cache hoặc async.",
-      why: "Profile trước cho biết thời gian nằm ở đâu; xem Profiling & Benchmarking.",
+      t: "**I/O-bound không cần tối ưu CPU.** Sửa query, batching, cache hoặc async.",
+      why: "Ví dụ request chờ DB 200 ms còn code Python 5 ms: tăng tốc Python không đổi được phần chờ. Profile trước để biết thời gian nằm ở đâu (xem Profiling & Benchmarking).",
     },
     {
       t: "Specializing adaptive interpreter chỉ tối ưu code \"nóng\" có kiểu ổn định; code quá động bị bỏ specialization.",
@@ -110,8 +110,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi vòng lặp 10⁸ phép tính: nói profile, đổi thuật toán, vectorize bằng NumPy, cuối cùng mới Cython hoặc Rust, và chia process nếu cần nhiều core.",
-    "Được hỏi khi nào viết extension Rust: khi profile chỉ ra một hàm CPU-bound chiếm phần lớn thời gian mà NumPy không biểu diễn được.",
+    { t: "Được hỏi vòng lặp 10⁸ phép tính: profile, đổi thuật toán, vectorize bằng NumPy, cuối cùng mới Cython hoặc Rust.", why: "Cần nhiều core thì chia process (`ProcessPoolExecutor`). Mỗi bậc xuống C thêm build và khó gỡ lỗi hơn." },
+    { t: "Viết extension Rust khi profile chỉ ra một hàm CPU-bound chiếm phần lớn thời gian.", why: "Chỉ khi NumPy không biểu diễn được hàm đó; nếu được thì vectorize rẻ hơn." },
   ],
   cards: [
     ["Vì sao NumPy nhanh?", "Mảng cùng kiểu nằm liền trong bộ nhớ, vòng lặp chạy trong C biên dịch sẵn thay vì từng bytecode Python."],

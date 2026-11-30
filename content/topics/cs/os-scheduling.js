@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Cooperative", "Task tự nhường ở `await`, `yield`", "asyncio, Node.js event loop", "Một task nặng chặn mọi task"],
-        why: "Không có ai giành CPU giữa chừng. Xem `async-blocking-in-loop`.",
+        why: "Không có timer interrupt giành CPU giữa chừng, nên task chỉ đổi ở điểm nhường như `await` hay `yield`. Một vòng lặp nặng không có điểm nhường làm cả loop đứng, và request khác chờ theo (xem `async-blocking-in-loop`).",
       },
       {
         cells: ["Lai (runtime)", "Runtime chèn điểm nhường, có thể giành", "Goroutine từ Go 1.14", "Có thêm signal, syscall gặp `EINTR`"],
@@ -41,8 +41,8 @@ BK.topic({
       why: "Lag dương nghĩa là task đang bị nợ CPU. Task xin time slice ngắn được chạy sớm hơn (https://docs.kernel.org/scheduler/sched-eevdf.html).",
     },
     {
-      t: "**nice** từ -20 (ưu tiên cao) tới +19 (thấp); lệch 1 bậc nice là lệch khoảng 1,25 lần mức CPU được chia.",
-      why: "Áp cho policy thường `SCHED_OTHER`, `SCHED_BATCH`, `SCHED_IDLE` (https://man7.org/linux/man-pages/man7/sched.7.html).",
+      t: "**nice** từ -20 (ưu tiên cao) tới +19 (thấp); mỗi bậc lệch khoảng 1,25 lần CPU.",
+      why: "Nice chỉ áp cho policy thường `SCHED_OTHER`, `SCHED_BATCH`, `SCHED_IDLE`; task real-time không dùng nice mà dùng priority 1–99. Nice thấp hơn thì task được chia phần CPU lớn hơn khi nhiều task tranh nhau (https://man7.org/linux/man-pages/man7/sched.7.html).",
     },
     {
       t: "**Real-time** `SCHED_FIFO`, `SCHED_RR` (ưu tiên 1–99) luôn chạy trước task thường; mặc định để lại 5% CPU cho task thường.",
@@ -84,7 +84,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi preemptive vs cooperative: nói ai giành CPU, cái giá (context switch hay một task chặn tất cả), rồi ví dụ thread OS và event loop.",
+    { t: "Hỏi preemptive vs cooperative: nói ai giành CPU và cái giá của từng kiểu.", why: "Preemptive tốn context switch; cooperative để một task chặn tất cả. Ví dụ: thread OS và event loop." },
     "CPU trung bình thấp mà latency cao trong container: nghĩ ngay tới **throttling**.",
   ],
   cards: [

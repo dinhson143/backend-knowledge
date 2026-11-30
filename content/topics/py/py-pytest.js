@@ -62,7 +62,10 @@ BK.topic({
           t: "**Fixture lỗi trước `yield` thì teardown của nó không chạy**, nhưng fixture đã setup trước đó vẫn được dọn.",
           why: "https://docs.pytest.org/en/stable/how-to/fixtures.html. Mỗi fixture chỉ nên mở một resource, không thì resource thứ nhất bị rò.",
         },
-        "**Mỗi fixture chạy một lần mỗi test** — hai fixture cùng xin `db` nhận cùng object, cùng transaction (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
+        {
+          t: "**Fixture chạy một lần mỗi test**: hai fixture cùng xin `db` nhận cùng object.",
+          why: "Hai fixture cùng nhận một object nên dùng chung transaction (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
+        },
         "**`autouse=True`** cho việc phải có ở mọi test (reset cache, chặn mạng), đừng dùng để giấu phụ thuộc nghiệp vụ (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
       ],
     },
@@ -150,12 +153,12 @@ BK.topic({
           why: "Không có spec thì đổi tham số hàm thật, test vẫn xanh (https://docs.python.org/3/library/unittest.mock.html).",
         },
         {
-          t: "**`assert_called_once_with`** kiểm đúng một lần; `assert_called_with` chỉ kiểm **lần gọi cuối**; `assert_any_call` kiểm đã từng gọi.",
-          why: "Dùng `assert_called_with` để kiểm \"gọi một lần\" là sai (https://docs.python.org/3/library/unittest.mock.html).",
+          t: "**`assert_called_once_with`** kiểm đúng một lần; `assert_called_with` chỉ kiểm **lần gọi cuối**.",
+          why: "`assert_called_with` chỉ nhìn lần gọi cuối nên dùng nó để kiểm \"gọi đúng một lần\" là sai. `assert_any_call` kiểm hàm đã từng được gọi với tham số đó (https://docs.python.org/3/library/unittest.mock.html).",
         },
         {
-          t: "**Async** — `patch` tự dùng `AsyncMock` cho hàm async (từ 3.8). Test `async def` cần plugin: pytest-asyncio hoặc `@pytest.mark.anyio`.",
-          why: "https://docs.python.org/3/library/unittest.mock.html. Thiếu plugin thì pytest báo lỗi (https://docs.pytest.org/en/stable/deprecations.html, https://pytest-asyncio.readthedocs.io/en/stable/).",
+          t: "**Async**: test `async def` cần plugin pytest-asyncio hoặc `@pytest.mark.anyio`.",
+          why: "Thiếu plugin thì pytest báo lỗi thay vì chạy coroutine (https://docs.pytest.org/en/stable/deprecations.html, https://pytest-asyncio.readthedocs.io/en/stable/). `patch` tự dùng `AsyncMock` cho hàm async từ 3.8 (https://docs.python.org/3/library/unittest.mock.html).",
         },
       ],
     },
