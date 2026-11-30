@@ -433,7 +433,7 @@
   // ── Trang chủ đề: khung cố định ──
   // Nút ẩn/hiện các dòng "Vì sao" trong bảng và danh sách (D572). Mặc định hiện (D593); nhớ lựa chọn trong ip.why
   const whyOn = () => store.get("ip.why", true) !== false;
-  const whyBar = () => `<p class="why-bar"><button type="button" class="btn" id="whyBtn" aria-pressed="${whyOn()}">Hiện giải thích “Vì sao”</button></p>`;
+  const whyBar = () => `<p class="why-bar"><button type="button" class="btn" id="whyBtn" aria-pressed="${whyOn()}">Giải thích “Vì sao”</button></p>`;
   const mountWhyBar = () => {
     document.body.classList.toggle("hide-why", !whyOn());
     const b = $("#whyBtn");

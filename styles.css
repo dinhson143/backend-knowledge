@@ -790,3 +790,33 @@ h2[id^="sec-"] { scroll-margin-top: calc(var(--topbar-h) + 12px); }
 
 /* D575: bài luyện — hai cột requirement không kéo cao bằng nhau */
 .req-grid { align-items: start; gap: 16px; }
+
+/* ── Kiến thức cốt lõi dễ đọc (D594–D597) ── */
+/* D594: một cách nhấn mạnh (đậm cùng màu chữ), "Vì sao" là một dòng có vạch bên gắn liền ý/hàng, chữ phụ đạt AA */
+.points li { padding: 16px 0; line-height: 1.7; }
+.points b, .tbl b, .tips b { font-weight: 650; color: var(--text); }
+.points li > .why, .tips li > .why { margin: 10px 0 0; }
+.why { background: none; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--text-2); font-size: .94em; line-height: 1.65; max-width: 68ch; }
+.why b { color: var(--text-2); font-weight: 700; margin-right: 6px; font-size: 1em; }
+.why .g-full, .tldr .why .g-full { opacity: 1; color: inherit; }
+/* D595: bảng, cột đầu là nhãn đậm gọn, ô tự xuống dòng, "Vì sao" là phần mở rộng của hàng (không viền giữa) */
+.tbl { font-size: 16px; }
+.tbl th { white-space: normal; color: var(--text); }
+.tbl td { padding: 12px 14px; line-height: 1.6; color: var(--text); }
+.tbl td:first-child { font-weight: 650; width: 19%; min-width: 7.5em; }
+tr.has-why td { border-bottom: 0; padding-bottom: 8px; }
+tr.why-row td { padding: 0 14px 14px 14px; border-bottom: 1px solid var(--border); }
+tr.why-row .why { margin: 0; max-width: 72ch; }
+body.hide-why tr.has-why td { padding-bottom: 12px; }
+/* D596: màn hẹp, bảng thành thẻ (mỗi hàng một thẻ, nhãn cột trên mỗi ô), không cuộn ngang */
+@media (max-width: 640px) {
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: auto; min-width: 0 !important; }
+  .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl tr:not(.why-row) { padding: 14px 14px 4px; border-top: 1px solid var(--border); }
+  .tbl tbody tr:first-child { border-top: 0; }
+  .tbl td { padding: 0 0 10px; border: 0 !important; }
+  .tbl td:first-child { font-size: 1.06em; width: auto; padding-bottom: 8px; }
+  .tbl td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--text-2); }
+  tr.why-row { padding: 0 14px 14px; }
+  tr.why-row td { padding: 0; }
+}
