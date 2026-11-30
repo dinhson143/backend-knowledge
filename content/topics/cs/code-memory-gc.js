@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Java chọn collector theo mục tiêu**: G1 mặc định, cân pause với throughput; ZGC pause dưới 1 ms bất kể heap lớn; Parallel cho throughput.",
-      why: "ZGC trả bằng một phần throughput (https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html).",
+      why: "ZGC chạy phần lớn công việc song song với app để giữ pause ngắn, nên trả bằng một phần throughput và CPU. Parallel làm ngược lại: dừng app lâu hơn nhưng dùng hết core để dọn nhanh (https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html).",
     },
     {
       t: "**Go chỉnh bằng `GOGC` và `GOMEMLIMIT`**: `GOGC=100` cho heap mới tăng bằng phần đang sống trước lần GC kế tiếp.",
@@ -103,7 +103,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi memory leak trong Java/Go: nói GC chỉ dọn object không với tới, kể 3 nguồn giữ tham chiếu, rồi cách so hai heap profile.",
+    {
+      t: "Hỏi memory leak trong Java/Go: nói GC chỉ dọn object không với tới, rồi cách so hai heap profile.",
+      why: "Kể thêm 3 nguồn giữ tham chiếu hay gặp: cache không giới hạn, listener không gỡ, goroutine kẹt.",
+    },
     "Hỏi GC pause: nói STW là gì, collector concurrent rút ngắn nó, và đánh đổi pause với throughput hoặc RAM.",
   ],
   cards: [

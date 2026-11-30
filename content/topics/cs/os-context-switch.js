@@ -43,14 +43,17 @@ BK.topic({
       t: "**Voluntary** khi task chờ I/O, lock, `sleep`; **involuntary** khi hết time slice hoặc task ưu tiên cao hơn sẵn sàng.",
       why: "Timer interrupt bảo đảm kernel luôn lấy lại CPU, kể cả khi task lặp vô hạn.",
     },
-    "**Lưu gì**: thanh ghi, PC, con trỏ stack lên kernel stack; process còn đổi con trỏ bảng trang. Bộ nhớ vẫn nằm nguyên trong RAM.",
+    {
+      t: "**Lưu gì**: thanh ghi, PC, con trỏ stack; process còn đổi con trỏ bảng trang.",
+      why: "Các giá trị này được lưu lên kernel stack của task cũ. Bộ nhớ vẫn nằm nguyên trong RAM, không bị chép đi đâu.",
+    },
     {
       t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy nay dưới 1 µs. Tần suất quan trọng hơn.",
       why: "Nhiều thao tác OS phụ thuộc băng thông bộ nhớ, không tăng nhanh như CPU. Muốn số cụ thể thì đo trên máy của bạn.",
     },
     {
       t: "**Chi phí gián tiếp**: task mới bị cache miss, TLB miss tới khi ấm lại; bị dời sang core khác thì mất hết cache cũ.",
-      why: "Scheduler cố giữ cache affinity vì lý do này (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf).",
+      why: "Cache của core cũ chứa dữ liệu của task, core mới phải nạp lại từ RAM nên chậm hơn hẳn. Scheduler vì thế cố giữ cache affinity, tức giữ task ở core cũ (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf).",
     },
     {
       t: "**Đo trên Linux**: `vmstat 1` (cột `cs`, `r`, `sy`); `pidstat -w 1` hoặc `voluntary_ctxt_switches` trong `/proc/<pid>/status`.",

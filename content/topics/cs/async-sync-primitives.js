@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Lock", "Đoạn check-then-act có `await` giữa", "`asyncio.Lock`", "Không có sẵn; tự xây bằng chuỗi Promise"],
-        why: "`asyncio.Lock` công bằng: task chờ trước được vào trước (https://docs.python.org/3/library/asyncio-sync.html).",
+        why: "Check-then-act có `await` ở giữa thì task khác chen vào được, nên cần lock bao cả đoạn. `asyncio.Lock` công bằng: task chờ trước được vào trước (https://docs.python.org/3/library/asyncio-sync.html).",
       },
       {
         cells: ["Semaphore", "Giới hạn số việc đồng thời", "`Semaphore`, `BoundedSemaphore`", "Pool N worker"],
@@ -119,7 +119,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Bị hỏi \"Node.js single-thread thì có race không?\" thì trả lời: không data race, nhưng có race condition qua `await`, kèm ví dụ trừ tiền.",
+    {
+      t: "Hỏi \"Node.js single-thread thì có race không?\": không data race, nhưng có race condition qua `await`.",
+      why: "Kèm ví dụ trừ tiền: hai request cùng đọc số dư trước khi một bên kịp ghi lại.",
+    },
     "Review code async thì khoanh mọi `await` nằm giữa một lần đọc và một lần ghi trạng thái chung.",
   ],
   related: ["stampede"],

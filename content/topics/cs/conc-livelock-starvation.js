@@ -57,8 +57,8 @@ BK.topic({
       why: "Tách pool theo loại việc (`thr-thread-pool`) và **aging**: chờ càng lâu càng được nâng ưu tiên.",
     },
     {
-      t: "**Priority inheritance**: L giữ lock, H chờ, M chiếm CPU. Khi H chờ, L tạm mang ưu tiên của H tới khi nhả lock.",
-      why: "Linux rt-mutex làm vậy (https://docs.kernel.org/locking/rt-mutex.html). POSIX có `PTHREAD_PRIO_INHERIT` và `PTHREAD_PRIO_PROTECT` (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html).",
+      t: "**Priority inheritance**: thread thấp giữ lock tạm mang ưu tiên của thread cao đang chờ, tới khi nhả lock.",
+      why: "Tình huống gốc: L giữ lock, H chờ, M chiếm CPU nên L không chạy để nhả lock. Khi L mang ưu tiên của H thì M không chen được. Linux rt-mutex làm vậy (https://docs.kernel.org/locking/rt-mutex.html). POSIX có `PTHREAD_PRIO_INHERIT` và `PTHREAD_PRIO_PROTECT` (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html).",
     },
     {
       t: "**Mars Pathfinder (1997)**: task thấp giữ mutex bus, task cao chờ, task trung bình chiếm CPU, watchdog reset hệ thống. Sửa bằng bật priority inheritance.",
@@ -67,7 +67,10 @@ BK.topic({
   ],
   tips: [
     "Kể cách sửa deadlock bằng timeout hay `tryLock` thì nhắc luôn nguy cơ livelock và cách chặn.",
-    "Hỏi CPU có bận không, có ai tiến không: im là deadlock, bận mà không ai tiến là livelock, vài thread mãi chờ là starvation.",
+    {
+      t: "Phân biệt bằng hai câu hỏi: CPU có bận không, có ai tiến không.",
+      why: "Im lặng là deadlock; bận mà không ai tiến là livelock; vài thread mãi chờ trong khi thread khác chạy là starvation.",
+    },
   ],
   related: ["deadlock"],
   cards: [
