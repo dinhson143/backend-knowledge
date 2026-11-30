@@ -29,7 +29,7 @@ BK.topic({
       why: "Go tự gọi là ngôn ngữ concurrent, không phải parallel: goroutine là cách cấu trúc, chạy song song hay không do số core (https://go.dev/doc/effective_go).",
     },
     {
-      t: "**Phần tuần tự ẩn**: lock chung, ghi vào một file, đọc input một luồng xử lý, bước gộp kết quả, khởi động process.",
+      t: "**Phần tuần tự ẩn**: lock chung, ghi vào một file, đọc input bằng một thread, bước gộp kết quả, khởi động process.",
       why: "Lock chung là phần tuần tự: mọi core xếp hàng qua nó. Càng nhiều CPU, cấu trúc dùng chung có lock càng chậm (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf).",
     },
     {
@@ -46,7 +46,7 @@ BK.topic({
     },
     {
       t: "**Đặt số worker CPU-bound bằng số core process được dùng**, không phải số core của cả máy.",
-      why: "Go đọc `GOMAXPROCS`, mặc định bằng `NumCPU` (https://go.dev/doc/effective_go). Python 3.13+ có `os.process_cpu_count()`, nhỏ hơn số core máy khi bị giới hạn CPU affinity (https://docs.python.org/3/library/os.html).",
+      why: "Go mặc định `GOMAXPROCS` theo số CPU logic, CPU affinity và, trên Linux từ Go 1.25, quota cgroup (https://pkg.go.dev/runtime). Python 3.13+ có `os.process_cpu_count()`, nhỏ hơn số core máy khi bị giới hạn CPU affinity (https://docs.python.org/3/library/os.html).",
     },
   ],
   sections: [

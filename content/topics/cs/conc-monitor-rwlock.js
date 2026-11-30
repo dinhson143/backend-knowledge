@@ -3,7 +3,7 @@ BK.topic({
   track: "cs",
   section: "cs-os",
   title: "Monitor, RW Lock, Spinlock",
-  goal: "Chọn loại lock và độ mịn lock theo mức tranh chấp",
+  goal: "Chọn loại lock và độ mịn lock theo mức contention",
   needs: ["concurrency"],
   tldr: {
     t: "**Monitor** là lock cộng condition gắn với một object. **RW lock** cho nhiều reader cùng lúc hoặc một writer. **Spinlock** chờ bằng vòng lặp, chỉ đáng khi giữ cực ngắn.",
@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Không nâng read lock lên write lock.** Java: reader xin write lock sẽ không bao giờ được; hạ write xuống read thì được.",
-      why: "Hai reader cùng chờ nâng cấp thì chờ nhau mãi (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html).",
+      why: "Javadoc ghi reader xin write lock sẽ không bao giờ thành công (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html). Lý do: hai reader cùng chờ nâng cấp thì chờ nhau mãi.",
     },
     {
       t: "**Go: không `RLock` lồng nhau.** Có writer đang chờ thì `RLock` mới bị chặn, nên `RLock` lần hai chờ writer, writer chờ lần một.",

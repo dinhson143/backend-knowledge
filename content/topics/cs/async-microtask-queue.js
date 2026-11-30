@@ -15,7 +15,7 @@ BK.topic({
     tradeoff: "Microtask đệ quy không bao giờ nhường, nên treo trang hoặc chặn I/O như vòng `while` vô hạn.",
   },
   table: {
-    head: ["Hàng đợi", "Ai đưa vào", "Chạy khi"],
+    head: ["Queue", "Ai đưa vào", "Chạy khi"],
     rows: [
       {
         cells: ["Task (macrotask)", "`setTimeout`, `setInterval`, sự kiện, I/O", "Mỗi vòng lấy một task"],
@@ -49,8 +49,8 @@ BK.topic({
       why: "`process.nextTick` đệ quy cũng chặn I/O như vậy (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
     },
     {
-      t: "**Node.js: ưu tiên `queueMicrotask` hơn `process.nextTick`**, và `setImmediate` hơn `setTimeout(fn, 0)` khi chỉ cần \"chạy sau\".",
-      why: "`queueMicrotask` chạy được ở mọi runtime JS (https://nodejs.org/api/process.html); `setImmediate` có thứ tự dễ đoán hơn.",
+      t: "**Node.js: ưu tiên `queueMicrotask` hoặc `setImmediate` hơn `process.nextTick`** khi chỉ cần \"chạy sau\".",
+      why: "`queueMicrotask` chạy được ở mọi runtime JS (https://nodejs.org/api/process.html). Hướng dẫn event loop khuyên `setImmediate` vì dễ đoán hơn (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
     },
     {
       t: "**CommonJS và ES module cho thứ tự khác nhau.** CJS: `nextTick` trước `queueMicrotask`; ESM: ngược lại.",

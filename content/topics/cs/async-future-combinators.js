@@ -3,7 +3,7 @@ BK.topic({
   track: "cs",
   section: "cs-async",
   title: "Future Combinators",
-  goal: "Gọi nhiều việc đồng thời và xử lý lỗi lan truyền",
+  goal: "Gọi nhiều việc đồng thời và kiểm soát lỗi lan truyền",
   needs: ["async-callback-promise-await"],
   tldr: {
     t: "**Combinator** gộp nhiều Future/Promise: chờ tất cả, chờ cái xong đầu tiên, hay cái thành công đầu tiên. Câu hỏi chính: **một việc lỗi thì việc còn lại ra sao?**",

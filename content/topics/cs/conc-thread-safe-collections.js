@@ -71,7 +71,7 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Python: đếm theo key đúng và sai",
+      title: "Python: đếm theo key có lock, duyệt trên bản sao",
       code: {
         lang: "python",
         lines: [
