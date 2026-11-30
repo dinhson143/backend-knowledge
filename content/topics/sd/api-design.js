@@ -41,7 +41,7 @@ BK.topic({
       why: "401 thì đăng nhập lại, 403 thì đăng nhập lại vô ích. 429 và 503 thường kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4).",
     },
     {
-      t: "+ Việc dài trả **`202 Accepted`** kèm URL trạng thái để client poll. Sửa đồng thời dùng **ETag** + `If-Match`: bản đã đổi thì nhận `412`.",
+      t: "+ Việc dài trả **`202 Accepted`** kèm URL trạng thái để client poll. Sửa đồng thời dùng **ETag** + `If-Match`, bản đã đổi thì `412`.",
       why: "202 không giữ kết nối tới khi việc xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). `If-Match` chặn lost update: ghi đè bản người khác vừa sửa (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1).",
     },
     {

@@ -41,7 +41,7 @@ BK.topic({
       why: "QUIC tự đảm bảo thứ tự cho từng stream, nên một gói mất chỉ chặn stream của nó, không chặn cả kết nối như TCP (https://www.rfc-editor.org/rfc/rfc9114).",
     },
     {
-      t: "**TCP** bắt tay 3 bước, ACK, gửi lại gói mất: tin cậy, có thứ tự. **UDP** không ACK, không sắp xếp lại: nhanh, hợp video call, game.",
+      t: "**TCP** bắt tay 3 bước, ACK, gửi lại gói mất: tin cậy, có thứ tự. **UDP** không ACK: nhanh, hợp video call, game.",
       why: "TCP tốn thêm 1 RTT lúc mở kết nối và bị head-of-line blocking khi mất gói. Với video call, khung hình tới trễ còn tệ hơn mất khung.",
     },
     {
