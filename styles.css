@@ -757,7 +757,7 @@ th, td { padding: 11px 14px; }
 .why-bar .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .why-bar .btn::before { content: "+ "; }
 .why-bar .btn[aria-pressed="true"]::before { content: "− "; }
-body.hide-why .rail .why, body.hide-why .tips .why, body.hide-why tr.why-row { display: none; }
+body.hide-why .rail .why, body.hide-why .plist .why, body.hide-why .tips .why, body.hide-why tr.why-row { display: none; }
 body.hide-why tr.has-why td { border-bottom: 1px solid var(--border); }
 body.hide-why tr:last-child.has-why td { border-bottom: 0; }
 
@@ -812,6 +812,17 @@ body.hide-why tr.has-why td { padding-bottom: 12px; }
   tr.why-row { padding: 0 14px 14px; }
   tr.why-row td { padding: 0; }
 }
+
+/* ── D670: danh sách thường cho points không có flow: không rail, không chấm lớn ── */
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist > li { padding: 0 0 18px; line-height: 1.75; }
+.plist > li:last-child { padding-bottom: 0; }
+.plist > li + li { padding-top: 18px; border-top: 1px solid var(--border); }
+.plist .pl-t { font-weight: 700; color: var(--text); font-size: 1.05em; }
+.plist .pl-b { color: var(--text); }
+.plist .nn { margin: 6px 0 0; }
+.plist .why { margin: 8px 0 0; padding: 2px 0 2px 12px; border-left-width: 2px; max-width: 68ch; }
+.plist b { font-weight: 650; color: var(--text); }
 
 /* ── Flow rail (D610): points và bảng `as: "flow"` thành node trên đường dọc. <ol> có số (flow: true), <ul> chấm tròn ── */
 .rail { list-style: none; margin: 0; padding: 0; }
