@@ -60,8 +60,8 @@ BK.topic({
       why: "Nhiều instance tự đếm nonce có thể trùng. Envelope encryption: DEK mã hoá dữ liệu, KEK bọc DEK và lưu tách riêng.",
     },
     {
-      t: "**Ngẫu nhiên bảo mật dùng `secrets`**, không dùng `random`; 32 byte là đủ cho thường gặp (https://docs.python.org/3/library/secrets.html).",
-      why: "`random` dùng Mersenne Twister, hoàn toàn tất định (https://docs.python.org/3/library/random.html).",
+      t: "**Ngẫu nhiên bảo mật dùng `secrets`**, không dùng `random`.",
+      why: "`random` dùng Mersenne Twister, hoàn toàn tất định: quan sát đủ đầu ra thì đoán được giá trị kế tiếp, nên không dùng cho token hay key (https://docs.python.org/3/library/random.html). `secrets` lấy từ bộ sinh của hệ điều hành; 32 byte là đủ cho trường hợp thường gặp (https://docs.python.org/3/library/secrets.html).",
     },
     "**Encoding không phải encryption**: base64 ai cũng giải được. Payload JWT được ký nhưng **không** mã hoá.",
   ],
@@ -126,7 +126,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Mật khẩu cần hash chậm có salt, không mã hoá: hash **một chiều, không key**, encryption có key, đảo ngược được.",
+    {
+      t: "Mật khẩu cần hash chậm có salt, không mã hoá.",
+      why: "Hash là một chiều và không có key; encryption có key và đảo ngược được, nên lộ key là lộ mọi mật khẩu.",
+    },
     "Thiết kế thì nói rõ **key nằm đâu, ai giữ**: secret HMAC ở cả hai bên, private key chỉ ở người ký, key dữ liệu bọc bằng KMS.",
   ],
   cards: [
