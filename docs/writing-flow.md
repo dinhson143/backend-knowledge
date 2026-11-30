@@ -1,6 +1,6 @@
 # Viết section dạng flow (D610–D615, D650–D651)
 
-Dành cho agent viết nội dung. Đọc cùng `docs/writing-slim.md` (đã nới ở D590: đủ nghĩa trước, gọn sau). Ví dụ lấy từ `content/topics/sd/kafka.js`, `cap.js`, `replication.js` (bản đã viết lại).
+Dành cho agent viết nội dung. Đọc cùng `docs/writing-slim.md` (D660: dòng chính cô đọng và tự đủ nghĩa, chi tiết ở "Vì sao"). Ví dụ trong tài liệu này lấy từ `kafka.js`, `cap.js`, `replication.js`: các bản đó còn dài và đang chờ cô đọng lại theo D660, nên chỉ dùng làm ví dụ về cấu trúc.
 
 Chủ dự án chọn kiểu "dòng chảy có số": mỗi ý là một node trên đường dọc, có tiêu đề, thân đủ câu và "Vì sao" ngay trong node. Mục tiêu là người học hiểu **từng bước làm gì và vì sao**, không phải nhớ từ khoá.
 
