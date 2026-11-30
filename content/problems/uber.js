@@ -75,7 +75,7 @@ BK.problem({
             msgs: [["loc", "geo", "GEOADD d42", "ok"]],
             set: { geo: "drivers: 2M" },
             lesson: "Redis GEO hợp hơn Postgres: vị trí đổi liên tục, mất vài giây dữ liệu không sao.",
-            detail: "Score là **geohash** 52-bit nên tìm theo bán kính thành quét dải score; Postgres không chịu 400k UPDATE/s vì WAL, index, vacuum. Ở 2M tài xế, shard Redis theo ô H3 hoặc geohash thô (H3 cấp 7 ~5 km²), nên thành phố nóng trải ra nhiều shard (https://h3geo.org/docs/core-library/restable/).",
+            detail: "Score là **geohash** 52-bit nên tìm theo bán kính thành quét dải score; Postgres không chịu 400k UPDATE/s vì WAL, index, vacuum. Ở 2M tài xế, shard theo ô H3 hoặc geohash thô (H3 cấp 7 ~5 km²) để thành phố nóng trải ra nhiều shard (https://h3geo.org/docs/core-library/restable/).",
           },
         ],
       },
