@@ -346,6 +346,7 @@
     glSeen = mode === "glossary" ? null : new Set();
     document.body.classList.toggle("is-home", mode === "home"); // trang chủ đã là cây lộ trình: ẩn sidebar trùng lặp trên màn rộng
     refs = null; // trang topic/problem/sim tự bật lại sau setNav
+    if (mode !== null) { $("#search").value = ""; searchFrom = false; } // rời trang tìm kiếm: ô tìm không giữ từ khoá cũ
     document.querySelectorAll(".modes a").forEach((a) => { const on = a.dataset.mode === mode; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     // Màn hẹp: 5 tab nằm đầu drawer ☰ (bản sao của .modes, CSS chỉ hiện một trong hai) — D28
     sidebar.innerHTML = `<nav class="sb-modes" aria-label="Chế độ học">${$(".modes").innerHTML}</nav>${side}`;
@@ -740,14 +741,18 @@
   }
   window.addEventListener("hashchange", route);
 
-  let searchTimer;
+  let searchTimer, searchFrom = false; // searchFrom: trang tìm kiếm được mở từ ô tìm, đè lên một trang khác trong lịch sử
   $("#search").addEventListener("input", (e) => {
     clearTimeout(searchTimer);
     const v = e.target.value.trim();
     searchTimer = setTimeout(() => {
+      const onSearch = location.hash.startsWith("#/search/");
+      // Xoá hết chữ: quay lại trang đang đọc trước khi tìm (nếu vào trang tìm từ đó), không nhảy về trang chủ
+      if (!v && onSearch && searchFrom) { searchFrom = false; history.back(); return; }
+      if (!v && !onSearch) return;
       const h = v ? `#/search/${encodeURIComponent(v)}` : "#/";
       // Đang ở trang tìm kiếm thì thay mục lịch sử: Back đưa về trang trước khi tìm, không đi qua từng lần gõ
-      if (location.hash.startsWith("#/search/")) location.replace(h); else location.hash = h;
+      if (onSearch) location.replace(h); else { location.hash = h; searchFrom = true; }
     }, 200);
   });
 
