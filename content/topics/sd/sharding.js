@@ -31,34 +31,74 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "**Horizontal partitioning** — giữ cột, chia dòng ra partition theo điều kiện.",
-      why: "Index nhỏ đi, partition pruning bỏ qua partition không liên quan. Mỗi partition đặt được lên một máy, nên là nền của sharding.",
+      title: "Hai kiểu partitioning",
+      table: {
+        head: ["Kiểu", "Là gì"],
+        rows: [
+          {
+            cells: ["Horizontal partitioning", "Giữ cột, chia dòng ra partition theo điều kiện."],
+            why: "Index nhỏ đi, partition pruning bỏ qua partition không liên quan. Mỗi partition đặt được lên một máy, nên là nền của sharding.",
+          },
+          {
+            cells: ["Vertical partitioning", "Giữ dòng, tách cột theo tần suất truy cập hoặc kích thước."],
+            why: "DB đọc theo page chứa cả dòng; cột lớn ít dùng (bio, JSON) làm mỗi page chứa ít dòng hơn.",
+          },
+        ],
+      },
     },
     {
-      t: "**Vertical partitioning** — giữ dòng, tách cột theo tần suất truy cập hoặc kích thước.",
-      why: "DB đọc theo page chứa cả dòng; cột lớn ít dùng (bio, JSON) làm mỗi page chứa ít dòng hơn.",
+      title: "Thách thức khi sharding",
+      table: {
+        head: ["Thách thức", "Là gì", "Cách xử lý"],
+        rows: [
+          {
+            cells: ["Hot spot", "Một shard nhận tải quá lớn.", "Dynamic splitting, key salting (`user_id#0..N`) hoặc cô lập hot key sang máy riêng."],
+            why: "Hot spot là một shard nhận quá nhiều lượt vì dữ liệu hoặc key dồn về đó. Key salting thêm hậu tố vào key để trải một hot key ra nhiều shard; dynamic splitting tách shard đang nóng thành hai.",
+          },
+          {
+            cells: ["Cross-shard operation", "Query hoặc transaction chạm nhiều shard thì đắt.", "Chọn shard key để query phổ biến chỉ chạm 1 shard."],
+            why: "Mỗi shard là một DB độc lập, không ACID nào bao trùm toàn bộ. Scatter-gather có latency bằng shard chậm nhất, tải nhân N. App hỏi chủ yếu \"dữ liệu của user X\" thì chọn `user_id`.",
+          },
+        ],
+      },
     },
     {
-      t: "**Challenges** — hot spot, cross-shard operations, giữ consistency. Giải hot spot: dynamic splitting, key salting (`user_id#0..N`), cô lập hot key sang máy riêng.",
-      why: "Mỗi shard là một DB độc lập, không ACID nào bao trùm toàn bộ. Key salting trải một hot key ra nhiều shard.",
+      title: "Resharding online",
+      intro: "Bốn bước nối tiếp để thêm shard mà vẫn phục vụ traffic.",
+      flow: true,
+      points: [
+        {
+          t: "**Copy** — chép dữ liệu sang shard mới khi vẫn phục vụ.",
+          why: "Vitess chạy đúng chuỗi này: Reshard, VDiff, SwitchTraffic (https://vitess.io/docs/user-guides/configuration-advanced/resharding/).",
+        },
+        {
+          t: "**So sánh** — đối chiếu dữ liệu nguồn với đích.",
+          why: "Vitess dùng VDiff cho bước này.",
+        },
+        {
+          t: "**Chuyển read** — đưa lượt đọc sang shard mới trước.",
+          why: "Read chuyển trước để kiểm shard mới khoẻ khi write vẫn ở chỗ cũ.",
+        },
+        {
+          t: "**Chuyển write** — đưa lượt ghi sang shard mới sau cùng.",
+          why: "Chuyển write sau cùng, khi đọc từ shard mới đã chạy đúng.",
+        },
+      ],
     },
     {
-      t: "! Hash function **không ngẫu nhiên** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
-      why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một hot key thì hash không chia nhỏ được tải.",
-    },
-    {
-      t: "+ Cross-shard query/transaction đắt: chọn shard key để query phổ biến chỉ chạm 1 shard.",
-      why: "Scatter-gather có latency bằng shard chậm nhất, tải nhân N. App hỏi chủ yếu \"dữ liệu của user X\" thì chọn `user_id`.",
-    },
-    {
-      t: "+ **Global secondary index** — index theo cột khác shard key, chia partition riêng, nên query theo cột đó khỏi hỏi mọi shard.",
-      why: "Đổi lại index cập nhật bất đồng bộ: GSI của DynamoDB chỉ eventually consistent, đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html).",
-    },
-    {
-      t: "+ **Resharding online** — copy sang shard mới khi vẫn phục vụ, so nguồn với đích, chuyển read trước rồi mới chuyển write.",
-      why: "Read chuyển trước để kiểm shard mới khoẻ khi write vẫn ở chỗ cũ. Vitess chạy đúng chuỗi này: Reshard, VDiff, SwitchTraffic (https://vitess.io/docs/user-guides/configuration-advanced/resharding/).",
+      title: "Cần nhớ",
+      points: [
+        {
+          t: "! **Hash tất định** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
+          why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một hot key thì hash không chia nhỏ được tải.",
+        },
+        {
+          t: "+ **Global secondary index** — index theo cột khác shard key, chia partition riêng.",
+          why: "Query theo cột đó khỏi hỏi mọi shard. Đổi lại index cập nhật bất đồng bộ: GSI của DynamoDB chỉ eventually consistent, đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html).",
+        },
+      ],
     },
   ],
   diagrams: [

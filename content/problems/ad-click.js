@@ -27,7 +27,7 @@ BK.problem({
   capacity: "~864M click/ngày → raw event phải vào log bền vững; query chạy trên bảng đã aggregate.",
   entities: ["Ad", "Click event", "Aggregated metric (ad, minute, count)"],
   api: ["GET /click?adId&impressionId → 302 advertiser URL", "GET /ads/{id}/metrics?from&to&granularity"],
-  hldWhy: "Click Processor chỉ ghi vào **Kafka** rồi redirect, Kafka là log bền nên không mất click; Flink aggregate theo phút, S3 raw + Spark để đối soát batch. Chọn **OLAP DB** (ClickHouse) vì dashboard là aggregate trên cột: columnar chỉ đọc cột cần, nén tốt, trả lời dưới 1s.",
+  hldWhy: "Click Processor chỉ ghi vào **Kafka** rồi redirect. Kafka là log bền nên không mất click. Flink aggregate theo phút, còn S3 raw cùng Spark dùng để đối soát batch. **OLAP DB** (ClickHouse) trả lời dưới 1s vì columnar chỉ đọc cột cần và nén tốt.",
   hld: {
     id: "hld-ad-click",
     title: "HLD — Ad Click Aggregator",
@@ -129,8 +129,8 @@ BK.problem({
     {
       q: "Scale 10k+ click/s, có ad cực hot?",
       bad: "Ghi thẳng mỗi click vào DB.",
-      good: "Kafka partition theo adId.",
-      great: "Partition theo adId + key salting (`adId#0..N`) cho ad hot, Flink gộp lại.",
+      good: "Kafka partition theo `adId`.",
+      great: "Partition theo `adId`, thêm key salting (`adId#0..N`) cho ad hot, Flink gộp lại.",
       why: {
         bad: "Mỗi click là một transaction, 10k write/s trung bình làm DB nghẽn. DB chậm thì redirect chậm theo.",
         good: "Kafka hấp thụ write tốt, partition theo `adId` cho Flink đếm mỗi ad một chỗ. Nhưng ad cực hot dồn vào một partition, consumer đó thành bottleneck.",
@@ -140,8 +140,8 @@ BK.problem({
     {
       q: "Không mất và không đếm trùng?",
       bad: "Đếm trong RAM của app server.",
-      good: "Kafka retention + Flink checkpoint (exactly-once trong pipeline).",
-      great: "Thêm dedupe theo impressionId đã ký ở Click Processor + batch reconciliation từ raw S3.",
+      good: "Kafka retention và Flink checkpoint cho exactly-once trong pipeline.",
+      great: "Dedupe theo `impressionId` đã ký ở Click Processor, đối soát batch từ raw S3.",
       why: {
         bad: "Counter nằm trong RAM nên crash là mất số chưa flush. Nhiều server cũng không đếm nhất quán chung được.",
         good: "Checkpoint lưu state + offset nên crash không mất hay trùng trong pipeline, nếu sink ghi idempotent. Nhưng click trùng từ nguồn (bấm hai lần, bot, retry) đã thành hai event nên vẫn bị đếm.",
@@ -152,7 +152,7 @@ BK.problem({
       q: "Query nhanh trên dữ liệu khổng lồ?",
       bad: "COUNT(*) trên bảng raw.",
       good: "Pre-aggregate theo phút.",
-      great: "OLAP columnar (ClickHouse/Druid) + rollup giờ/ngày, chỉ query bảng đã gộp.",
+      great: "OLAP columnar (ClickHouse, Druid) với rollup giờ/ngày, chỉ query bảng đã gộp.",
       why: {
         bad: "`COUNT(*)` trên vài tháng raw là quét hàng chục tỷ row (~864M mỗi ngày), mất phút tới giờ.",
         good: "Gộp theo (ad, phút) giảm số row rất nhiều. Nhưng query 30 ngày vẫn cộng 43,200 bucket mỗi ad, và row-store đọc cả row dù cần một cột.",

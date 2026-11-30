@@ -14,31 +14,51 @@ BK.topic({
     idea: "Tách byte khỏi metadata: file nằm ở object store, DB giữ key, client nói chuyện thẳng với S3.",
     tradeoff: "Không có transaction giữa DB và blob, nên có thể có file mồ côi hoặc metadata trỏ tới file chưa xong.",
   },
-  points: [
+  sections: [
     {
-      t: "**Durability** — replication và erasure coding, mất đĩa hay server không mất dữ liệu.",
-      why: "S3 công bố 11 số 9. Erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x.",
+      title: "Thuộc tính của object store",
+      table: {
+        head: ["Thuộc tính", "Nghĩa"],
+        rows: [
+          {
+            cells: ["Durability", "Mất đĩa hay server không mất dữ liệu, nhờ replication và erasure coding."],
+            why: "S3 công bố 11 số 9. Erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x.",
+          },
+          {
+            cells: ["Scalability", "Namespace phẳng theo key, chia partition theo prefix, không JOIN hay index toàn cục."],
+            why: "Prefix nóng được tách ra partition riêng, mỗi partitioned prefix chịu ít nhất 3.500 lượt ghi hoặc 11.000 lượt đọc mỗi giây. Lúc đang tách có thể nhận 503 Slow Down (https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html).",
+          },
+          {
+            cells: ["Security", "TLS in transit, SSE-S3 hoặc SSE-KMS at rest, object mặc định private."],
+            why: "IAM và bucket policy quyết định ai được đọc hay ghi object.",
+          },
+          {
+            cells: ["Consistency", "Strong read-after-write: đọc ngay sau PUT hoặc DELETE thấy bản mới."],
+            why: "Hai PUT cùng key thì bản sau thắng. S3 không có lock cho người ghi đồng thời, cũng không update atomic nhiều key, nên app tự lo phần đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel).",
+          },
+          {
+            cells: ["Cost", "Mỗi GB rẻ hơn DB nhiều lần; dữ liệu lạnh chuyển sang Glacier."],
+            why: "Glacier Instant Retrieval vẫn đọc trong mili giây; Flexible Retrieval và Deep Archive mất từ phút đến nhiều giờ (https://aws.amazon.com/s3/storage-classes/glacier/, https://aws.amazon.com/s3/pricing/).",
+          },
+        ],
+      },
     },
     {
-      t: "**Scalability** — namespace phẳng theo key, chia partition theo prefix, không JOIN hay index toàn cục.",
-      why: "Prefix nóng được tách ra partition riêng, mỗi partitioned prefix chịu ít nhất 3.500 lượt ghi hoặc 11.000 lượt đọc mỗi giây. Lúc đang tách có thể nhận 503 Slow Down (https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html).",
-    },
-    "**Security** — TLS in transit, SSE-S3 / SSE-KMS at rest, IAM và bucket policy để object mặc định private.",
-    {
-      t: "**Cách dùng** — client upload qua **presigned URL** (chỉ PUT một key, hết hạn sau vài phút), đọc qua CDN đặt phía trước.",
-      why: "Backend chỉ ký một request nhỏ thay vì truyền 2GB. URL ổn định nên làm origin cho CDN được.",
-    },
-    {
-      t: "+ **Consistency** — đọc ngay sau PUT hoặc DELETE luôn thấy bản mới (strong read-after-write). Hai PUT cùng key thì bản sau thắng.",
-      why: "S3 không có lock cho người ghi đồng thời, cũng không update atomic nhiều key, nên app tự lo phần đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel).",
-    },
-    {
-      t: "**Chunking** — S3 multipart upload: chia file, upload song song, part lỗi chỉ retry part đó.",
-      why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu. Part 100MB thì chỉ mất một part.",
-    },
-    {
-      t: "+ **Cost** — mỗi GB rẻ hơn DB nhiều lần; dữ liệu lạnh chuyển sang Glacier (https://aws.amazon.com/s3/pricing/).",
-      why: "Glacier Instant Retrieval vẫn đọc trong mili giây; Flexible Retrieval và Deep Archive mất từ phút đến nhiều giờ (https://aws.amazon.com/s3/storage-classes/glacier/).",
+      title: "Cách dùng",
+      points: [
+        {
+          t: "**Presigned URL** — client upload thẳng lên S3 bằng URL chỉ PUT một key, hết hạn sau vài phút.",
+          why: "Backend chỉ ký một request nhỏ thay vì truyền 2GB.",
+        },
+        {
+          t: "**CDN phía trước** — client đọc file qua CDN đặt trước bucket.",
+          why: "URL ổn định nên làm origin cho CDN được.",
+        },
+        {
+          t: "**Chunking** — S3 multipart upload chia file, upload song song, part lỗi chỉ retry part đó.",
+          why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu. Part 100MB thì chỉ mất một part.",
+        },
+      ],
     },
   ],
   cards: [

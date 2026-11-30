@@ -31,28 +31,49 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "+ **Cache-aside** — đọc cache → miss → đọc DB → ghi vào cache kèm TTL. Cách đọc mặc định.",
-      why: "Cache chỉ chứa thứ được đọc. Cache sập thì app vẫn đọc thẳng DB.",
-    },
-    "**Eviction** khi RAM đầy — LRU bỏ mục lâu chưa dùng (phổ biến nhất), LFU bỏ mục ít dùng, FIFO bỏ mục vào trước.",
-    {
-      t: "**Stampede** — hot key hết hạn, nghìn request cùng xuống DB. Sửa: **single flight**, chỉ một request nạp lại.",
-      why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
-    },
-    "**Hot key** — một key nằm trên một node, thêm node không giúp. Sửa: key salting (`key#0..N`), mỗi bản nằm một node.",
-    {
-      t: "**Consistency** — update DB xong thì **xoá** cache, đừng ghi đè. TTL ngắn làm lưới an toàn.",
-      why: "Hai request ghi cùng lúc có thể đặt giá trị cũ đè lên giá trị mới. Xoá thì lần đọc sau lấy bản mới.",
-    },
-    {
-      t: "+ **Race xoá và đọc** — A miss, đọc DB bản cũ; B ghi DB rồi xoá cache; A ghi bản cũ vào cache.",
-      why: "Bản cũ nằm trong cache tới khi hết TTL, nên luôn cần TTL. Muốn chặn hẳn thì chỉ cho ghi cache khi key chưa bị xoá kể từ lúc đọc.",
+      title: "Đọc và loại bỏ",
+      table: {
+        head: ["Khái niệm", "Là gì"],
+        rows: [
+          {
+            cells: ["Cache-aside", "Đọc cache; miss thì đọc DB rồi ghi vào cache kèm TTL."],
+            why: "Đây là cách đọc mặc định. Cache chỉ chứa thứ được đọc thật, và cache sập thì app vẫn đọc thẳng DB.",
+          },
+          {
+            cells: ["Eviction", "Khi RAM đầy, cache bỏ bớt mục theo LRU, LFU hoặc FIFO."],
+            why: "LRU bỏ mục lâu chưa dùng (phổ biến nhất), LFU bỏ mục ít dùng, FIFO bỏ mục vào trước.",
+          },
+        ],
+      },
     },
     {
-      t: "+ **Cache penetration** — key không tồn tại luôn miss, request dồn xuống DB. Sửa: cache kết quả rỗng (TTL ngắn) hoặc lọc bằng **Bloom filter**.",
-      why: "Bloom filter nói \"không có\" thì chắc chắn đúng, chỉ \"có thể có\" mới sai, nên chặn id rác trước DB (https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/).",
+      title: "Sự cố thường gặp",
+      table: {
+        head: ["Sự cố", "Là gì", "Cách xử lý"],
+        rows: [
+          {
+            cells: ["Stampede", "Hot key hết hạn, nghìn request cùng xuống DB.", "Single flight: chỉ một request nạp lại."],
+            why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
+          },
+          {
+            cells: ["Hot key", "Một key nằm trên một node, thêm node không giúp.", "Key salting (`key#0..N`): mỗi bản nằm một node."],
+          },
+          {
+            cells: ["Consistency", "Cache lệch DB sau khi ghi.", "Update DB xong thì xoá cache; TTL ngắn làm lưới an toàn."],
+            why: "Ghi đè cache thì hai request ghi cùng lúc có thể đặt giá trị cũ đè lên giá trị mới. Xoá thì lần đọc sau lấy bản mới.",
+          },
+          {
+            cells: ["Race xoá và đọc", "Request đọc ghi bản cũ vào cache sau khi cache đã bị xoá.", "Luôn đặt TTL; muốn chặn hẳn thì ghi cache có điều kiện."],
+            why: "A miss và đọc DB bản cũ; B ghi DB rồi xoá cache; A ghi bản cũ vào cache. Bản cũ nằm đó tới khi hết TTL. Chặn hẳn bằng cách chỉ cho ghi cache khi key chưa bị xoá kể từ lúc đọc.",
+          },
+          {
+            cells: ["Cache penetration", "Key không tồn tại luôn miss, request dồn xuống DB.", "Cache kết quả rỗng (TTL ngắn) hoặc lọc bằng Bloom filter."],
+            why: "Bloom filter nói \"không có\" thì chắc chắn đúng, chỉ \"có thể có\" mới sai, nên chặn id rác trước DB (https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/).",
+          },
+        ],
+      },
     },
   ],
   tips: [

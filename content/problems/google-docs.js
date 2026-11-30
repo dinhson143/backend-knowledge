@@ -36,7 +36,7 @@ BK.problem({
     "WS /docs/{id} → insert(pos, text, version) / delete(pos, version)",
     "WS ← op đã transform từ người khác, cursor updates",
   ],
-  hldWhy: "**LB** route theo `docId` để cả doc về một **Document Service**, vì OT cần một nơi duy nhất xếp thứ tự op; doc nằm trong RAM nên transform dưới 100ms. Ops log dùng Cassandra vì op là luồng append rất nhiều, còn snapshot để mở doc không phải replay từ đầu.",
+  hldWhy: "**LB** route theo `docId` để cả doc về một **Document Service**, vì OT cần một nơi duy nhất xếp thứ tự op. Doc nằm trong RAM nên transform dưới 100ms. Ops log dùng Cassandra vì op là luồng append rất nhiều. Snapshot giúp mở doc không phải replay từ đầu.",
   hld: {
     id: "hld-google-docs",
     title: "HLD — Collaborative Editor",
@@ -147,11 +147,11 @@ BK.problem({
       q: "Scale hàng triệu doc?",
       bad: "Một server giữ mọi doc.",
       good: "Nhiều server + pub/sub chuyển op giữa các server.",
-      great: "Consistent hashing docId → server (ZooKeeper quản lý membership): người cùng doc về cùng server để OT tại một chỗ; đổi chủ thì lease + fencing token, client gửi lại op chưa ack.",
+      great: "Consistent hashing `docId` tới server, ZooKeeper quản lý membership; đổi chủ bằng lease và fencing token.",
       why: {
         bad: "Một máy giới hạn RAM và kết nối, lại là single point of failure.",
         good: "Nhiều server chia tải. Nhưng OT cần một thứ tự duy nhất mỗi doc, nhiều server cùng nhận op phải phối hợp qua mạng, chậm và phức tạp.",
-        great: "Mọi op của doc về một server nên tự xếp thứ tự; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc đâu. Đổi chủ thì server mới cầm lease kèm fencing token nên server cũ không ghi được; op gửi lại bỏ trùng theo `(clientId, seq)`.",
+        great: "Người cùng doc về cùng server nên OT xếp thứ tự tại một chỗ; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc đâu. Đổi chủ thì server mới cầm lease kèm fencing token nên server cũ không ghi được; client gửi lại op chưa ack, bỏ trùng theo `(clientId, seq)`.",
       },
     },
     {

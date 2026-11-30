@@ -30,31 +30,69 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "**IP Addressing** — IP duy nhất trong mạng của nó (chỉ public IP duy nhất toàn cầu). DB và service nội bộ nằm **Private Subnet**.",
-      why: "Private subnet không có route từ Internet vào, nên attacker biết IP cũng không nối thẳng được.",
+      title: "Địa chỉ và vận chuyển",
+      table: {
+        head: ["Khái niệm", "Là gì"],
+        rows: [
+          {
+            cells: ["IP address", "Định danh một máy trong mạng; chỉ public IP là duy nhất toàn cầu."],
+            why: "DB và service nội bộ nằm trong Private Subnet. Subnet đó không có route từ Internet vào, nên attacker biết IP cũng không nối thẳng được.",
+          },
+          {
+            cells: ["DNS", "Đổi tên miền thành IP; trả IP datacenter gần user (geo-routing)."],
+          },
+          {
+            cells: ["Port", "Số cổng chọn process nhận gói: 22 SSH, 80 HTTP, 443 HTTPS."],
+            why: "Các cổng này chạy trên TCP. HTTP/3 chạy QUIC trên UDP, thường cổng 443. QUIC giữ thứ tự riêng từng stream, nên mất một gói chỉ chặn stream đó, không chặn cả kết nối như TCP (https://www.rfc-editor.org/rfc/rfc9114).",
+          },
+          {
+            cells: ["TCP", "Giao thức tin cậy, có thứ tự: ACK và gửi lại gói mất."],
+            why: "TCP bắt tay 3 bước nên tốn thêm 1 RTT lúc mở kết nối và bị head-of-line blocking khi mất gói.",
+          },
+          {
+            cells: ["UDP", "Giao thức không ACK nên nhanh, hợp video call và game."],
+            why: "Với video call, khung hình tới trễ còn tệ hơn mất khung, nên không cần gửi lại.",
+          },
+        ],
+      },
     },
-    "**DNS** — đổi tên miền thành IP; còn dùng cho **Geo-routing**, trả IP datacenter gần người dùng.",
     {
-      t: "! **Ports** — 22 SSH, 80 HTTP, 443 HTTPS (TCP); HTTP/3 chạy QUIC trên UDP (thường cổng 443).",
-      why: "QUIC giữ thứ tự riêng từng stream, nên mất một gói chỉ chặn stream đó, không chặn cả kết nối như TCP (https://www.rfc-editor.org/rfc/rfc9114).",
-    },
-    {
-      t: "**TCP** bắt tay 3 bước, ACK, gửi lại gói mất: tin cậy, có thứ tự. **UDP** không ACK: nhanh, hợp video call, game.",
-      why: "TCP tốn thêm 1 RTT lúc mở kết nối và bị head-of-line blocking khi mất gói. Với video call, khung hình tới trễ còn tệ hơn mất khung.",
-    },
-    {
-      t: "+ **HTTP/2** multiplex nhiều request trên một kết nối TCP; **TLS 1.3** bắt tay 1 RTT, TLS 1.2 cần 2.",
-      why: "Ít kết nối và round-trip hơn nên giảm latency. HTTP/2 vẫn chịu head-of-line blocking của TCP (https://www.rfc-editor.org/rfc/rfc9113#section-1, https://www.rfc-editor.org/rfc/rfc8446#section-2).",
-    },
-    {
-      t: "**HTTP / WebSocket / gRPC** — HTTP stateless, muốn dữ liệu mới phải hỏi lại. WebSocket giữ kết nối 2 chiều. gRPC chạy HTTP/2 với Protobuf nhị phân.",
-      why: "Stateless nên scale ngang dễ. WebSocket bắt server giữ state kết nối; gRPC sinh code từ `.proto` nên sai kiểu bị bắt lúc compile.",
-    },
-    {
-      t: "+ **SSE** đẩy event 1 chiều trên HTTP thường, tự reconnect. **Long polling** giữ request tới khi có dữ liệu, đơn giản nhưng tốn kết nối.",
-      why: "SSE đi qua proxy, LB sẵn có và gửi `Last-Event-ID` khi reconnect. Long polling tốn một request mới cho mỗi tin.",
+      title: "Giao thức ứng dụng và realtime",
+      table: {
+        head: ["Khái niệm", "Là gì"],
+        rows: [
+          {
+            cells: ["HTTP/2", "Gom nhiều request vào một kết nối TCP (multiplex)."],
+            why: "Ít kết nối và round-trip hơn nên giảm latency. HTTP/2 vẫn chịu head-of-line blocking của TCP (https://www.rfc-editor.org/rfc/rfc9113#section-1).",
+          },
+          {
+            cells: ["TLS 1.3", "Bắt tay mã hoá mất 1 RTT; TLS 1.2 mất 2 RTT."],
+            why: "Bớt một round-trip trước khi gửi được dữ liệu ứng dụng (https://www.rfc-editor.org/rfc/rfc8446#section-2).",
+          },
+          {
+            cells: ["HTTP", "Giao thức stateless: muốn dữ liệu mới thì client phải hỏi lại."],
+            why: "Stateless nên scale ngang dễ, vì request nào đi tới server nào cũng được.",
+          },
+          {
+            cells: ["WebSocket", "Một kết nối hai chiều giữ mở giữa client và server."],
+            why: "Server phải giữ state của từng kết nối, nên scale khó hơn HTTP.",
+          },
+          {
+            cells: ["gRPC", "Gọi hàm từ xa trên HTTP/2, message Protobuf nhị phân."],
+            why: "gRPC sinh code từ `.proto`, nên sai kiểu bị bắt lúc compile.",
+          },
+          {
+            cells: ["SSE", "Server đẩy event một chiều trên HTTP thường, client tự reconnect."],
+            why: "SSE đi qua proxy và LB sẵn có, và client gửi `Last-Event-ID` khi reconnect để nhận tiếp.",
+          },
+          {
+            cells: ["Long polling", "Server giữ request tới khi có dữ liệu mới trả về."],
+            why: "Đơn giản nhưng tốn một request mới cho mỗi tin.",
+          },
+        ],
+      },
     },
   ],
   tips: [

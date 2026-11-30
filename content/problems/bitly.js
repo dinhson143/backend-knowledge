@@ -30,7 +30,7 @@ BK.problem({
   capacity: "1B URL × ~500B ≈ 500GB → một Postgres chứa được; bottleneck là lượng đọc, không phải dung lượng.",
   entities: ["Original URL", "Short URL", "User"],
   api: ["POST /urls { long_url, alias?, expires_at? } → { short_url }", "GET /{code} → 302 Location: long_url"],
-  hldWhy: "Tách **Read Service** và **Write Service** vì đọc gấp ~1000 lần ghi; Redis Counter sinh code không trùng mà không cần hỏi DB. **Redis Cache** gánh link hot, còn Postgres đủ vì 500GB vừa một instance và truy vấn chỉ là lookup theo primary key.",
+  hldWhy: "Tách **Read Service** và **Write Service** vì đọc gấp ~1000 lần ghi. Redis Counter sinh code không trùng mà không cần hỏi DB. **Redis Cache** gánh link hot. Postgres đủ dùng vì 500GB vừa một instance và truy vấn chỉ là lookup theo primary key.",
   hld: {
     id: "hld-bitly",
     title: "HLD — URL Shortener",
@@ -138,12 +138,12 @@ BK.problem({
     {
       q: "Sinh short code thế nào để không trùng?",
       bad: "Lấy vài ký tự đầu của URL, hoặc random không kiểm tra.",
-      good: "Hash (MD5/SHA) URL → base62, cắt 7 ký tự, trùng thì thêm salt thử lại.",
-      great: "Counter Redis `INCR` + base62, xin trước dải 1,000 số; Redis bật persistence + replica. Cần mã khó đoán thì xáo counter (bijective encode).",
+      good: "Hash (MD5, SHA) URL rồi base62, cắt 7 ký tự, trùng thì thêm salt thử lại.",
+      great: "Counter Redis `INCR` + base62, xin trước dải 1,000 số mỗi lần.",
       why: {
         bad: "Nhiều URL chung prefix (`https://www.`) nên cắt đầu trùng hàng loạt. Random 1B code trong 62^7 ≈ 3.5T thì gần như chắc chắn có cặp trùng (birthday paradox).",
         good: "Hash phân bố đều nên hiếm trùng. Nhưng mỗi lần ghi phải đọc DB kiểm tra, thiếu unique constraint thì hai request đồng thời cùng qua.",
-        great: "`INCR` atomic nên mỗi số chỉ cấp một lần, không cần hỏi DB; xin dải 1,000 số giảm round-trip 1000 lần. Persistence giữ counter không quay ngược khi restart, vì quay ngược là sinh code trùng.",
+        great: "`INCR` atomic nên mỗi số chỉ cấp một lần, không cần hỏi DB; xin dải 1,000 số giảm round-trip 1000 lần. Redis bật persistence và replica để counter không quay ngược khi restart, vì quay ngược là sinh code trùng. Cần mã khó đoán thì xáo counter (bijective encode).",
       },
     },
     {

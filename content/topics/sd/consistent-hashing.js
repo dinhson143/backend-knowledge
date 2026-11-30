@@ -14,26 +14,34 @@ BK.topic({
     idea: "Thêm hay bớt một server chỉ ảnh hưởng đoạn vòng giữa nó và server liền trước.",
     tradeoff: "Routing phức tạp hơn modulo, cần vnode và replication, và vẫn không giải được hot key.",
   },
-  points: [
+  sections: [
     {
-      t: "**Mục tiêu** — khi số server đổi, dời ít dữ liệu nhất.",
-      why: "Dời dữ liệu tốn băng thông; với cache, key đổi chỗ là miss. Consistent hashing đưa chi phí từ gần 100% xuống ~1/N.",
-    },
-    {
-      t: "**Virtual nodes** — mỗi server thành nhiều điểm trên ring. Cassandra mặc định `num_tokens: 16` kèm thuật toán cấp token cân bằng (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html).",
-      why: "Với 3 server, một server có thể ôm 50% ring. Nhiều đoạn nhỏ rải khắp ring thì tổng tiến về 1/N, và server chết thì tải rải ra nhiều nơi.",
-    },
-    {
-      t: "**Replication** — key ở server đầu tiên, nhân bản sang RF−1 server **vật lý khác** kế tiếp (bỏ qua vnode cùng máy).",
-      why: "Mọi node tự tính được bản sao nằm đâu. Chủ chết thì server kế tiếp đã có bản sao, phục vụ ngay.",
-    },
-    {
-      t: "**Dời dữ liệu thực tế** — cache: server mới rỗng, warm up từ DB. DB kiểu Dynamo (Cassandra, Riak): chép nền, không gián đoạn đọc/ghi.",
-      why: "Ring chỉ nói key thuộc ai, dữ liệu vẫn phải chép qua mạng. DynamoDB (dịch vụ) không cho thấy ring.",
-    },
-    {
-      t: "**Hot key** — ring chia đều **số key**, không chia đều traffic. Sửa: key salting (`hotkey#0..N`) hoặc local cache.",
-      why: "Key nhận 1M request/s vẫn chỉ có một chủ. Salting rải nó ra N+1 vị trí trên ring.",
+      title: "Khái niệm cốt lõi",
+      table: {
+        head: ["Khái niệm", "Là gì"],
+        rows: [
+          {
+            cells: ["Mục tiêu", "Khi số server đổi, dời ít dữ liệu nhất."],
+            why: "Dời dữ liệu tốn băng thông; với cache, key đổi chỗ là miss. Consistent hashing đưa chi phí từ gần 100% xuống ~1/N.",
+          },
+          {
+            cells: ["Virtual nodes", "Mỗi server thành nhiều điểm trên ring để cân tải."],
+            why: "Với 3 server, một server có thể ôm 50% ring. Nhiều đoạn nhỏ rải khắp ring thì tổng tiến về 1/N, và server chết thì tải rải ra nhiều nơi. Cassandra mặc định `num_tokens: 16` kèm thuật toán cấp token cân bằng (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html).",
+          },
+          {
+            cells: ["Replication", "Key nhân bản sang RF−1 server vật lý khác kế tiếp trên ring."],
+            why: "Bỏ qua vnode nằm cùng máy. Mọi node tự tính được bản sao nằm đâu, nên chủ chết thì server kế tiếp đã có bản sao, phục vụ ngay.",
+          },
+          {
+            cells: ["Dời dữ liệu thực tế", "Ring chỉ nói key thuộc ai; dữ liệu vẫn phải chép qua mạng."],
+            why: "Cache: server mới rỗng, warm up từ DB. DB kiểu Dynamo (Cassandra, Riak): chép nền, không gián đoạn đọc/ghi. DynamoDB (dịch vụ) không cho thấy ring.",
+          },
+          {
+            cells: ["Hot key", "Ring chia đều số key, không chia đều traffic."],
+            why: "Key nhận 1M request/s vẫn chỉ có một chủ. Key salting (`hotkey#0..N`) rải nó ra N+1 vị trí trên ring; local cache cũng giảm tải cho chủ.",
+          },
+        ],
+      },
     },
   ],
   cards: [
