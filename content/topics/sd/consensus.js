@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Consensus & Leader Election",
   goal: "Giải thích Raft, lease, fencing và vì sao cluster cần đa số",
-  needs: ["replication", "dist-lock"],
+  needs: ["dist-lock"],
   tldr: {
     t: "**Consensus**: các node thống nhất một giá trị dù có node chết. Raft, Paxos dùng **quorum đa số**, nên 5 node chịu được 2 node chết.",
     why: "Hai tập đa số luôn có một node chung, node đó chặn quyết định trái ngược. Hai nửa (2 trên 4) thì có thể mỗi bên tự quyết.",
@@ -14,15 +14,22 @@ BK.topic({
     idea: "Muốn làm leader phải nhận phiếu của đa số cho một term mới; ghi chỉ commit khi đa số đã lưu.",
     tradeoff: "Mỗi lần ghi tốn round-trip tới đa số; mất đa số thì cluster **ngừng nhận ghi** (chọn C hơn A).",
   },
+  diagrams: [
+    {
+      src: "content/svg/consensus-raft-quorum.svg",
+      caption: "Leader chỉ commit entry khi 3 trên 5 node đã lưu, và hai đa số bất kỳ luôn có node chung nên không thể quyết định trái ngược.",
+      source: "https://raft.github.io/raft.pdf",
+    },
+  ],
   table: {
     head: ["Số node", "Quorum (đa số)", "Chịu được node chết", "Ghi chú"],
     rows: [
       ["1", "1", "0", "Không phải cluster"],
-      { cells: ["2", "2", "0", "Tệ hơn 1 node"], why: "Một node chết là mất đa số. Thêm node thành số chẵn không mua thêm khả năng chịu lỗi (https://etcd.io/docs/v3.5/faq/)." },
+      { cells: ["2", "2", "0", "Tệ hơn 1 node"], why: "Một node chết là mất đa số. Thêm node thành số chẵn không mua thêm fault tolerance (https://etcd.io/docs/v3.5/faq/)." },
       ["3", "2", "1", "Mức tối thiểu hay dùng"],
       ["4", "3", "1", "Như 3 node nhưng ghi chậm hơn"],
       { cells: ["5", "3", "2", "Raft paper gọi là cỡ điển hình"], why: "Năm server chịu hai lỗi (https://raft.github.io/raft.pdf): một node bảo trì và một node hỏng cùng lúc." },
-      { cells: ["7", "4", "3", "etcd khuyên không quá 7"], why: "Mỗi node thêm là thêm một nơi leader phải chờ, trong khi chịu lỗi chỉ tăng mỗi hai node." },
+      { cells: ["7", "4", "3", "etcd khuyên không quá 7"], why: "Mỗi node thêm là thêm một nơi leader phải chờ, trong khi fault tolerance chỉ tăng mỗi hai node." },
     ],
   },
   points: [
@@ -62,7 +69,7 @@ BK.topic({
       ["Một instance chạy job", "Lease (etcd, ZooKeeper, Kubernetes) + fencing", "Kho lease không cấp cho hai người"],
       ["Kho cấu hình, service discovery", "etcd, ZooKeeper, Consul", "Mọi client đọc cùng phiên bản, có watch"],
       ["Metadata của hệ phân tán", "KRaft (Kafka), etcd (Kubernetes)", "Ai là leader partition phải thống nhất"],
-      ["Dữ liệu nhất quán mạnh nhiều máy", "DB phân tán, mỗi shard một Raft group", "Ghi commit khi đa số replica lưu"],
+      ["Dữ liệu strong consistency nhiều máy", "DB phân tán, mỗi shard một Raft group", "Ghi commit khi đa số replica lưu"],
       { cells: ["Đếm like, cache, log", "Không cần", "Eventual consistency rẻ hơn nhiều"], why: "Consensus trả bằng latency ghi và mất availability khi mất đa số." },
     ],
   },
@@ -71,7 +78,7 @@ BK.topic({
       t: "Hỏi chỉ một instance chạy cron: lease trên etcd/ZooKeeper, job **idempotent**, fencing token nếu ghi vào kho chung.",
       why: "Lease chặn hai leader, idempotent chịu leader mới chạy lại, fencing chặn leader cũ ghi muộn.",
     },
-    "Vì sao số lẻ: 4 node chịu lỗi như 3 node nhưng ghi chậm hơn, vì hai đa số luôn giao nhau.",
+    "Vì sao số lẻ: 4 node có fault tolerance như 3 node nhưng ghi chậm hơn, vì hai đa số luôn giao nhau.",
   ],
   cards: [
     [

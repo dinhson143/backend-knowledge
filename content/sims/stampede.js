@@ -47,7 +47,7 @@ BK.sim({
           ],
           set: { db: "CPU 100% 🔥" },
           bad: ["db"],
-          lesson: "Một key nóng hết hạn có thể đánh sập DB.",
+          lesson: "Một hot key hết hạn có thể đánh sập DB.",
           detail: "1,000 query nặng giống hệt nhau làm DB lên **CPU 100%**, pool cạn, latency từ ms lên giây, và request mới tiếp tục miss dồn thêm query. DB sập kéo theo **mọi tính năng** dùng chung DB, trong khi chỉ cần một query.",
         },
       ],

@@ -38,7 +38,7 @@ BK.topic({
     },
     "**Eviction** khi RAM đầy — LRU bỏ mục lâu chưa dùng (phổ biến nhất), LFU bỏ mục ít dùng, FIFO bỏ mục vào trước.",
     {
-      t: "**Stampede** — key nóng hết hạn, nghìn request cùng xuống DB. Sửa: **single flight**, chỉ một request nạp lại.",
+      t: "**Stampede** — hot key hết hạn, nghìn request cùng xuống DB. Sửa: **single flight**, chỉ một request nạp lại.",
       why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
     },
     "**Hot key** — một key nằm trên một node, thêm node không giúp. Sửa: key salting (`key#0..N`), mỗi bản nằm một node.",
@@ -72,7 +72,7 @@ BK.topic({
     ],
     [
       "Cache stampede là gì, chống thế nào?",
-      "Key nóng hết hạn, nghìn request cùng xuống DB. Chống bằng single flight, thêm TTL jitter.",
+      "Hot key hết hạn, nghìn request cùng xuống DB. Chống bằng single flight, thêm TTL jitter.",
     ],
     [
       "Xử lý hot key thế nào?",

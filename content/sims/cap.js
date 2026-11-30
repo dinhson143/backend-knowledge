@@ -81,7 +81,7 @@ BK.sim({
           detail: "Giờ **hai đơn đã xác nhận cho một sản phẩm**. Cả hai user đều nhận thành công nên lúc đó không lỗi nào hiện ra.",
         },
         {
-          note: "Mạng nối lại, hai node **reconcile** và phát hiện bán 2 khi chỉ có 1, phải huỷ đơn hoặc bù trừ.",
+          note: "Mạng nối lại, hai node **reconcile** và phát hiện bán 2 khi chỉ có 1, phải huỷ đơn hoặc compensate.",
           uncut: [["A", "B"]],
           msgs: [["A", "B", "sync", "ok"], ["B", "A", "conflict!", "err"]],
           lesson: "AP luôn trả lời và chấp nhận stale; chọn cho feed, like, profile.",

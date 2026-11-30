@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách **ghi nhận** instance (đăng ký, xoá khi health check hỏng) khỏi **tra cứu** ngay trước khi gọi.",
     tradeoff: "Registry phải chạy HA, cache ở client luôn có thể cũ vài giây nên caller vẫn phải chịu lời gọi lỗi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/service-discovery-client-vs-server.svg",
+      caption: "Client-side discovery: client tra registry rồi gọi thẳng pod (một hop); server-side: client gọi router, router tra registry rồi chọn pod (hai hop).",
+      source: "https://microservices.io/patterns/client-side-discovery.html",
+    },
+  ],
   table: {
     head: ["", "Client-side discovery", "Server-side discovery"],
     rows: [

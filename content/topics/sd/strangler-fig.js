@@ -57,7 +57,7 @@ BK.topic({
       why: "Không có lớp dịch thì hệ mới bị ép theo quy ước cũ hoặc component vỡ.",
     },
     {
-      t: "**Facade và lớp dịch không được thành SPOF** hay nút thắt: nhân bản, đo latency, theo dõi lỗi dịch bằng correlation ID.",
+      t: "**Facade và lớp dịch không được thành SPOF** hay bottleneck: nhân bản, đo latency, theo dõi lỗi dịch bằng correlation ID.",
       why: "Mọi request đi qua chúng, nên chúng chết là cả hệ chết.",
     },
     "Không hợp khi: không chắn được request, không sửa được hệ cũ, hệ nhỏ thay một lần là xong, hoặc phải bỏ hệ cũ gấp.",

@@ -65,7 +65,7 @@ BK.problem({
             note: "Cùng lúc trên v5: Alice chèn `X` ở vị trí 0, Bob xoá ký tự ở vị trí 2 (`C`).",
             msgs: [{ par: [["alice", "gw", "insert(0,X) @v5"], ["bob", "gw", "delete(2) @v5"]] }],
             set: { alice: "local: \"XABC\"", bob: "local: \"AB\"" },
-            detail: "Client áp op **ngay trên bản local** để không thấy độ trễ mạng, nên hai bản đã lệch. Mỗi op ghi rõ nó dựa trên **v5**.",
+            detail: "Client áp op **ngay trên bản local** để không thấy latency mạng, nên hai bản đã lệch. Mỗi op ghi rõ nó dựa trên **v5**.",
           },
           {
             note: "Op của Alice đến trước: áp dụng, ghi ops log, thành v6.",

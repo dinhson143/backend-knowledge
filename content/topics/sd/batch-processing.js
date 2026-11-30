@@ -91,10 +91,10 @@ BK.topic({
           why: "Partition bị coi là skew khi lớn hơn 5 lần trung vị và lớn hơn 256 MB (giá trị mặc định).",
         },
         {
-          t: "**Salting** — thêm hậu tố ngẫu nhiên `key#0..9` để chia key nóng, tổng hợp hai lần: theo key có salt, rồi theo key gốc.",
+          t: "**Salting** — thêm hậu tố ngẫu nhiên `key#0..9` để chia hot key, tổng hợp hai lần: theo key có salt, rồi theo key gốc.",
           why: "Cùng ý với write sharding của hot key: rải một key ra nhiều partition, trả giá bằng một bước gộp thêm.",
         },
-        "Hoặc tách riêng key nóng: xử lý nó bằng broadcast hay đường riêng, phần còn lại chạy bình thường.",
+        "Hoặc tách riêng hot key: xử lý nó bằng broadcast hay đường riêng, phần còn lại chạy bình thường.",
       ],
     },
     {
@@ -124,7 +124,7 @@ BK.topic({
     ],
     [
       "Một key chiếm 50% dữ liệu thì job chậm thế nào?",
-      "Một task gánh nửa job, các task khác chờ. Sửa bằng AQE skew join, salting hoặc tách key nóng.",
+      "Một task gánh nửa job, các task khác chờ. Sửa bằng AQE skew join, salting hoặc tách hot key.",
     ],
     [
       "Batch khác stream ở đâu?",

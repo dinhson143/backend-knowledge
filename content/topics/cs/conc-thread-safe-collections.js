@@ -18,11 +18,11 @@ BK.topic({
     head: ["Cách", "Đọc", "Ghi", "Hợp khi"],
     rows: [
       {
-        cells: ["Wrapper đồng bộ (`synchronizedMap`)", "Một lock chung", "Một lock chung", "Ít tranh chấp, cần đơn giản"],
+        cells: ["Wrapper đồng bộ (`synchronizedMap`)", "Một lock chung", "Một lock chung", "Ít contention, cần đơn giản"],
         why: "Duyệt qua iterator vẫn phải tự `synchronized` trên wrapper; quên thì hành vi không xác định (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html).",
       },
       {
-        cells: ["Concurrent map (`ConcurrentHashMap`)", "Không chặn", "Không khoá cả bảng", "Nhiều thread đọc ghi nhiều key"],
+        cells: ["Concurrent map (`ConcurrentHashMap`)", "Không chặn", "Không lock cả bảng", "Nhiều thread đọc ghi nhiều key"],
         why: "Đọc chạy chồng lên ghi và thấy lần ghi đã **xong** gần nhất của key đó (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html).",
       },
       {
@@ -66,7 +66,7 @@ BK.topic({
     },
     {
       t: "**Đếm cực nóng: chia ô.** `LongAdder` trong `ConcurrentHashMap` hoặc mỗi core một bộ đếm, cộng lại khi đọc.",
-      why: "Chia ô bớt tranh chấp trên một ô nhớ, đổi lại giá trị đọc chỉ gần đúng (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks-usage.pdf).",
+      why: "Chia ô bớt contention trên một ô nhớ, đổi lại giá trị đọc chỉ gần đúng (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks-usage.pdf).",
     },
   ],
   sections: [

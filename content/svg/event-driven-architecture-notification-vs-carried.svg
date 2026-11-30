@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Event notification: OrderPlaced chỉ mang id và link nên Shipping gọi ngược Order; event-carried state transfer: OrderPlaced mang đủ địa chỉ và món nên Shipping giữ bản sao và không gọi ngược</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="410" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Cùng một event OrderPlaced: mang id thì consumer gọi ngược, mang đủ dữ liệu thì không.</text>
+<rect class="grp" x="16" y="42" width="728" height="150" rx="12" style="fill:#fff"/>
+<text class="hc" x="30" y="64" style="text-anchor:start">Event notification: event chỉ mang id và link</text>
+<rect class="box" x="30" y="76" width="150" height="52" rx="8"/><text class="hc" x="105" y="98">Order</text><text class="sc" x="105" y="114">không biết ai nghe</text>
+<rect class="grp" x="300" y="76" width="190" height="52" rx="8"/><text class="codec" x="395" y="98">OrderPlaced</text><text class="sc" x="395" y="114">id + link để hỏi lại</text>
+<rect class="box" x="580" y="76" width="150" height="52" rx="8"/><text class="hc" x="655" y="98">Shipping</text><text class="sc" x="655" y="114">chưa có địa chỉ, món</text>
+<line x1="180" y1="102" x2="300" y2="102" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="490" y1="102" x2="580" y2="102" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<path d="M655 128 V160 H105 V130" style="fill:none;stroke:#d97706;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="380" y="154">gọi ngược Order để lấy chi tiết</text>
+<text class="s" x="30" y="182">Lợi: event nhỏ, một system of record. Giá: consumer gọi ngược producer.</text>
+<rect class="grp" x="16" y="206" width="728" height="130" rx="12" style="fill:#fff"/>
+<text class="hc" x="30" y="228" style="text-anchor:start">Event-carried state transfer: event mang đủ dữ liệu đã đổi</text>
+<rect class="box" x="30" y="240" width="150" height="52" rx="8"/><text class="hc" x="105" y="262">Order</text><text class="sc" x="105" y="278">không biết ai nghe</text>
+<rect class="grp" x="300" y="240" width="190" height="52" rx="8"/><text class="codec" x="395" y="262">OrderPlaced</text><text class="sc" x="395" y="278">id, địa chỉ, các món</text>
+<rect class="ok" x="580" y="240" width="150" height="52" rx="8"/><text class="hc" x="655" y="262">Shipping</text><text class="sc" x="655" y="278">giữ bản sao dữ liệu</text>
+<line x1="180" y1="266" x2="300" y2="266" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="490" y1="266" x2="580" y2="266" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="s" x="30" y="322">Lợi: không gọi ngược, Order chết vẫn chạy. Giá: nhiều bản sao, payload lớn.</text>
+<rect class="warn" x="24" y="350" width="712" height="46" rx="8"/><text class="c" x="380" y="368.5">Cả hai: thêm consumer không phải sửa Order; đổi lại chỉ eventual consistent,</text><text class="c" x="380" y="385.5">luồng không nằm trong code nào nên cần correlation ID để ghép log.</text>
+</svg>

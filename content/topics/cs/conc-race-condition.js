@@ -91,7 +91,7 @@ BK.topic({
     "Review thì tìm mẫu \"đọc, quyết định, ghi\" trên dữ liệu chung và hỏi: giữa đọc và ghi, ai khác có thể ghi?",
     "Bị hỏi thì phân biệt: data race là **bộ nhớ**, race condition là **logic**, kèm ví dụ check-then-act có lock từng bước.",
   ],
-  related: ["seat", "redis-atomic"],
+  related: ["redis-atomic"],
   cards: [
     ["Ví dụ race condition không có data race?", "Check-then-act mà mỗi bước có lock riêng: khe giữa hai bước vẫn bị chen."],
     ["Vì sao `count += 1` không an toàn dù có GIL?", "Gồm nhiều lệnh bytecode, thread có thể bị đổi giữa chúng."],

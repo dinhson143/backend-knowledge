@@ -14,6 +14,13 @@ BK.topic({
     idea: "Sao dữ liệu sang region khác, dựng sẵn hạ tầng theo RTO, chuyển traffic bằng DNS hoặc anycast.",
     tradeoff: "RPO/RTO càng thấp càng tốn hạ tầng thường trực; nhiều hệ thống chỉ cần multi-AZ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/multi-region-dr-ladder.svg",
+      caption: "Bốn chiến lược DR xếp từ backup đến active/active: region dự phòng có sẵn càng nhiều (dữ liệu, ứng dụng, traffic) thì RPO và RTO càng thấp.",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    },
+  ],
   table: {
     head: ["Chiến lược", "Region DR có gì", "RPO / RTO (tương đối)", "Khi nào chọn"],
     rows: [
@@ -46,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Async quyết định RPO.** Aurora Global Database: ghi một region, tối đa 10 region phụ, trễ thường < 1 giây. DynamoDB MREC ghi mọi region, LWW.",
-      why: "Region chết trước khi kịp gửi thì mất phần đó: RPO bằng độ trễ replication, MREC thường vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
+      why: "Region chết trước khi kịp gửi thì mất phần đó: RPO bằng replication lag, MREC thường vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
     },
     {
       t: "**RPO bằng 0 có giá**: DynamoDB MRSC ghi đồng bộ sang ít nhất một region, cần đúng 3 region (hoặc 2 + witness), không có transaction.",

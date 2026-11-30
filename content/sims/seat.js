@@ -1,7 +1,7 @@
 BK.sim({
   id: "seat",
   title: "Hai người tranh ghế cuối cùng",
-  topics: ["pattern-contention", "patterns"],
+  topics: ["pattern-contention", "patterns", "db-locking", "conc-race-condition"],
   scenario: "Alice và Bob cùng bấm đặt ghế A1 trong cùng một mili-giây.",
   context: "Hai request đặt A1 cùng lúc; nếu cả hai đọc \"trống\" rồi cùng ghi, ghế bị **bán hai lần** (lost update). So **optimistic lock** (kiểm tra `version` lúc ghi) với **pessimistic lock** (`SELECT … FOR UPDATE`) qua dòng A1 dưới DB: người giữ ghế, `v` và khoá.",
   nodes: [
@@ -43,7 +43,7 @@ BK.sim({
           msgs: [{ par: [["api", "alice", "200 Booked", "ok"], ["api", "bob", "409 Conflict", "err"]] }],
           set: { alice: "✓ có ghế", bob: "409" },
           lesson: "Optimistic: không khoá, kiểm tra version khi ghi, hợp khi xung đột hiếm.",
-          detail: "Không giữ lock lúc chờ nên throughput cao. Khi tranh chấp cao (10k người giành ghế hot), phần lớn request thất bại và retry vô ích.",
+          detail: "Không giữ lock lúc chờ nên throughput cao. Khi contention cao (10k người giành ghế hot), phần lớn request thất bại và retry vô ích.",
         },
       ],
     },
@@ -77,7 +77,7 @@ BK.sim({
           note: "Bob chạy tiếp, thấy ghế đã bán.",
           msgs: [["db", "api", "sold (Bob)", "err"], ["api", "bob", "409 Conflict", "err"]],
           set: { bob: "409" },
-          lesson: "Pessimistic: luôn đúng nhưng request phải xếp hàng, dễ nghẽn khi tranh chấp cao.",
+          lesson: "Pessimistic: luôn đúng nhưng request phải xếp hàng, dễ nghẽn khi contention cao.",
           detail: "Locking read đọc **bản commit mới nhất**, không dùng snapshot cũ, nên Bob thấy ghế đã bán và nhận `409`. Request tranh cùng dòng chạy tuần tự nên dễ cạn connection pool; khoá nhiều dòng theo thứ tự khác nhau còn có thể gây deadlock.",
         },
       ],

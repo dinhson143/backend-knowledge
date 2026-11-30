@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-tech",
   title: "Blob Storage",
   goal: "Lưu file lớn ngoài database và cho client tải trực tiếp",
-  needs: ["api-design", "core-db"],
+  needs: ["core-db"],
   tldr: {
     t: "S3 / GCS cho file lớn: rẻ, durable, scale gần như vô hạn. DB chỉ lưu **metadata + URL**. Client tải thẳng qua **presigned URL**.",
     why: "Object storage chỉ cần get/put theo key, nên provider rải được ra hàng nghìn máy. Presigned URL cho client đi thẳng tới S3, backend khỏi chuyển byte.",

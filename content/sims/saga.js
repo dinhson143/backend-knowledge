@@ -72,10 +72,10 @@ BK.sim({
           note: "Inventory nghe event nhưng hết hàng.",
           msgs: [["orch", "inv", "PaymentDone"], ["inv", "orch", "StockFailed", "err"]],
           bad: ["inv"],
-          detail: "Inventory phát `StockFailed`, nhưng **không ai nắm toàn cảnh** để biết cần huỷ gì. Trách nhiệm bù trừ nằm rải rác trong từng service.",
+          detail: "Inventory phát `StockFailed`, nhưng **không ai nắm toàn cảnh** để biết cần huỷ gì. Trách nhiệm compensation nằm rải rác trong từng service.",
         },
         {
-          note: "Payment và Order **tự** nghe `StockFailed` để bù trừ.",
+          note: "Payment và Order **tự** nghe `StockFailed` để compensate.",
           msgs: [{ par: [["orch", "pay", "StockFailed", "warn"], ["orch", "order", "StockFailed", "warn"]] }],
           set: { pay: "refunded $50", order: "order#1 CANCELLED" },
           lesson: "Choreography bỏ điểm trung tâm, service lỏng lẻo, nhưng luồng khó nhìn và khó debug.",

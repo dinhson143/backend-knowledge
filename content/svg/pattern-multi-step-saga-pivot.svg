@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 402" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Saga có pivot: hai bước compensable có bước bù chạy ngược khi lỗi trước hoặc tại pivot, sau pivot là bước retryable chạy lại tới khi xong; saga không có isolation và mỗi bước có thể chạy nhiều lần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="400" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Saga: bước trước pivot bù được theo thứ tự ngược, bước sau pivot chỉ retry tới khi xong.</text>
+<line x1="24" y1="52" x2="364" y2="52" style="stroke:#14a37f;stroke-width:1.2"/>
+<text class="sc" x="194" y="46">compensable: có bước bù</text>
+<rect class="box" x="24" y="62" width="150" height="56" rx="8"/><text class="hc" x="99" y="85.5">1. Trừ tiền</text><text class="sc" x="99" y="102.5">compensable</text>
+<rect class="box" x="214" y="62" width="150" height="56" rx="8"/><text class="hc" x="289" y="85.5">2. Giữ hàng</text><text class="sc" x="289" y="102.5">compensable</text>
+<rect class="warn" x="404" y="62" width="150" height="56" rx="8"/><text class="hc" x="479" y="85.5">3. Pivot</text><text class="sc" x="479" y="102.5">sau đó không bù nữa</text>
+<rect class="ok" x="594" y="62" width="150" height="56" rx="8"/><text class="hc" x="669" y="85.5">4. Giao hàng</text><text class="sc" x="669" y="102.5">retryable, idempotent</text>
+<line x1="174" y1="90" x2="214" y2="90" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="364" y1="90" x2="404" y2="90" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="554" y1="90" x2="594" y2="90" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<path d="M720 118 C720 150 650 150 650 120" style="fill:none;stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="640" y="172">retry tới khi xong, không bù</text>
+<rect class="bad" x="24" y="190" width="150" height="52" rx="8"/><text class="c" x="99" y="220">Bù 1: hoàn tiền</text>
+<rect class="bad" x="214" y="190" width="150" height="52" rx="8"/><text class="c" x="289" y="220">Bù 2: nhả hàng</text>
+<line x1="99" y1="118" x2="99" y2="190" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<line x1="289" y1="118" x2="289" y2="190" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<path d="M479 118 V216 H364" style="fill:none;stroke:#d64545;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="s" x="486" y="192">lỗi trước hoặc tại pivot:</text>
+<text class="s" x="486" y="210">chạy bù ngược lại</text>
+<line x1="214" y1="216" x2="174" y2="216" style="stroke:#d64545;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<rect class="warn" x="24" y="270" width="350" height="88" rx="8"/><text class="hc" x="199" y="292.5">Saga không có isolation</text><text class="sc" x="199" y="309.5">bước 1 đã commit nên saga khác đọc được</text><text class="sc" x="199" y="326.5">dữ liệu sắp bị bù; chống bằng semantic lock</text><text class="sc" x="199" y="343.5">(đánh dấu bản ghi PENDING)</text>
+<rect class="warn" x="386" y="270" width="350" height="88" rx="8"/><text class="hc" x="561" y="292.5">Mỗi bước có thể chạy hơn một lần</text><text class="sc" x="561" y="309.5">worker chết sau khi gọi xong, trước khi báo</text><text class="sc" x="561" y="326.5">thì engine gửi lại: bước gọi ra ngoài</text><text class="sc" x="561" y="343.5">phải idempotent</text>
+<text class="s" x="24" y="386">Tên bước là ví dụ; pivot là bước không bù được.</text>
+</svg>

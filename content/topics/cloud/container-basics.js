@@ -183,5 +183,5 @@ BK.topic({
       "Không. Kubelet gọi containerd, CRI-O qua CRI. Image build bằng Docker vẫn chạy vì là image OCI.",
     ],
   ],
-  related: ["container-stack"],
+  related: ["docker-build-cache"],
 });

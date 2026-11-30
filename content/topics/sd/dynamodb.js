@@ -17,7 +17,7 @@ BK.topic({
     },
   ],
   story: {
-    problem: "Bảng chạy tốt lúc thử, lên production thì một key nóng bị throttle dù tổng capacity còn thừa.",
+    problem: "Bảng chạy tốt lúc thử, lên production thì một hot key bị throttle dù tổng capacity còn thừa.",
     idea: "Hiểu partition, index và capacity để chọn key chia tải đều ngay từ đầu.",
     tradeoff: "Query phải biết trước; thêm kiểu query mới thường là thêm GSI hoặc ghi lại dữ liệu.",
   },
@@ -35,7 +35,7 @@ BK.topic({
           ["Sort key", "Sắp item trong cùng partition key", "1 đến 1024 byte"],
           {
             cells: ["Partition", "Đơn vị lưu và throughput", "3.000 RCU, 1.000 WCU mỗi giây"],
-            why: "Tổng capacity bảng lớn cũng không cứu được một key nóng, vì key đó chỉ nằm trên một partition (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
+            why: "Tổng capacity bảng lớn cũng không cứu được một hot key, vì key đó chỉ nằm trên một partition (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
           },
           {
             cells: ["Query / Scan", "Đọc theo key / đọc cả bảng", "1 MB mỗi lần gọi"],
@@ -113,7 +113,7 @@ BK.topic({
         },
         {
           t: "**Hot partition** — một key vượt trần partition thì bị throttle. Sửa bằng write sharding: thêm suffix `key#0..9`, đọc gom 10 key.",
-          why: "Suffix rải key nóng ra nhiều partition, đổi lại mỗi lần đọc phải query đủ các suffix rồi gộp.",
+          why: "Suffix rải hot key ra nhiều partition, đổi lại mỗi lần đọc phải query đủ các suffix rồi gộp.",
         },
         {
           t: "**Transaction** (`TransactWriteItems`) gom tối đa 100 action, tổng 4 MB, trong một region, all-or-nothing.",
@@ -159,7 +159,7 @@ BK.topic({
     ],
     [
       "Hot partition xử lý ra sao?",
-      "Chọn key nhiều giá trị; key nóng thì thêm suffix ngẫu nhiên và đọc gom, hoặc cache phía trước.",
+      "Chọn key nhiều giá trị; hot key thì thêm suffix ngẫu nhiên và đọc gom, hoặc cache phía trước.",
     ],
     [
       "Khi nào không nên chọn DynamoDB?",

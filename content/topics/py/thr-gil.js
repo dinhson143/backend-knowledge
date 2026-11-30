@@ -34,18 +34,18 @@ BK.topic({
       },
       {
         cells: ["`count += 1` từ nhiều thread", "Vẫn race: nhiều lệnh bytecode không atomic", "Vẫn race; cần `threading.Lock`"],
-        why: "`dict`, `list`, `set` có khoá nội bộ chống hỏng cấu trúc, nhưng docs khuyên dùng `Lock` (https://docs.python.org/3/howto/free-threading-python.html).",
+        why: "`dict`, `list`, `set` có lock nội bộ chống hỏng cấu trúc, nhưng docs khuyên dùng `Lock` (https://docs.python.org/3/howto/free-threading-python.html).",
       },
       {
         cells: ["Code đơn thread", "Nhanh nhất", "Chậm vài phần trăm, tốn RAM hơn"],
-        why: "Biased reference counting, khoá từng object, mimalloc tốn chi phí cả khi một thread (https://peps.python.org/pep-0703/).",
+        why: "Biased reference counting, lock từng object, mimalloc tốn chi phí cả khi một thread (https://peps.python.org/pep-0703/).",
       },
     ],
   },
   points: [
     {
-      t: "**Vì sao có GIL** — refcount đổi mỗi phép gán; hai thread sửa không khoá thì đếm sai. Khoá chung rẻ nhất cho code đơn thread.",
-      why: "Khoá chung \"simplifies the CPython implementation\" (https://docs.python.org/3/glossary.html). PEP 703 phải thay phần này bằng biased reference counting (https://peps.python.org/pep-0703/).",
+      t: "**Vì sao có GIL** — refcount đổi mỗi phép gán; hai thread sửa không lock thì đếm sai. Lock chung rẻ nhất cho code đơn thread.",
+      why: "Lock chung \"simplifies the CPython implementation\" (https://docs.python.org/3/glossary.html). PEP 703 phải thay phần này bằng biased reference counting (https://peps.python.org/pep-0703/).",
     },
     {
       t: "**GIL chuyển giữa thread** — sau mỗi switch interval (`sys.getswitchinterval()` → `0.005` trên 3.14.6) hoặc khi vào I/O. Hệ điều hành chọn thread chạy tiếp.",
@@ -115,7 +115,7 @@ BK.topic({
     "Câu \"bỏ GIL hết lo race?\": ngược lại, GIL chỉ bảo vệ interpreter, bỏ GIL làm race lộ ra nhiều hơn.",
   ],
   cards: [
-    ["GIL là gì?", "Khoá của CPython cho một thread chạy bytecode tại một thời điểm; luôn nhả khi làm I/O."],
+    ["GIL là gì?", "Lock của CPython cho một thread chạy bytecode tại một thời điểm; luôn nhả khi làm I/O."],
     ["Thread có giúp code Python thuần CPU-bound không?", "Không trên bản mặc định. Dùng process, thư viện C nhả GIL, hoặc bản free-threaded."],
     ["Free-threaded Python có từ bản nào, đã mặc định chưa?", "Thử nghiệm từ 3.13, chính thức từ 3.14 (PEP 779), chưa mặc định."],
   ],

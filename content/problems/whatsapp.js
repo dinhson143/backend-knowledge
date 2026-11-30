@@ -173,7 +173,7 @@ BK.problem({
       why: {
         bad: "Hàng tỷ tin mỗi ngày làm bảng phình tới hàng chục TB, index không vừa RAM, một primary không đủ ghi.",
         good: "Chia tải ghi, tin cùng chat chung shard. Nhưng tự shard Postgres phải tự lo routing, resharding, failover.",
-        great: "Đọc lịch sử là một lần quét đã có thứ tự; thêm tháng vào key để group lớn không thành partition nóng mãi. Sort key là sequence của server vì đồng hồ client lệch nhau, TTL tự dọn tin cũ.",
+        great: "Đọc lịch sử là một lần quét đã có thứ tự; thêm tháng vào key để group lớn không thành hot partition mãi. Sort key là sequence của server vì đồng hồ client lệch nhau, TTL tự dọn tin cũ.",
       },
     },
   ],

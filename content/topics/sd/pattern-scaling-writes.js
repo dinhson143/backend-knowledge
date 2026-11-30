@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Scaling Writes",
   goal: "Chia tải ghi bằng shard key, store hợp ghi, batching và giảm số lần ghi",
-  needs: ["core-db", "sharding", "consistent-hashing"],
+  needs: ["consistent-hashing"],
   tldr: {
     t: "Ghi vượt sức một máy thì làm bốn việc: **chia** (shard key tốt), chọn store hợp ghi (LSM), gom (batch), **ghi ít đi** (pre-aggregate).",
     why: "Mọi ghi phải qua leader của dữ liệu đó, nên thêm replica không tăng sức ghi.",
@@ -12,12 +12,12 @@ BK.topic({
   story: {
     problem: "Hệ đếm click nhận hàng chục nghìn ghi mỗi giây, primary nghẽn disk dù replica đọc vẫn rảnh.",
     idea: "Trải ghi ra nhiều shard, gom nhiều ghi nhỏ thành ít ghi lớn, và bỏ những ghi không cần lưu từng cái.",
-    tradeoff: "Query xuyên shard đắt, batch thêm độ trễ và có thể mất dữ liệu đang nằm trong buffer.",
+    tradeoff: "Query xuyên shard đắt, batch thêm latency và có thể mất dữ liệu đang nằm trong buffer.",
   },
   diagrams: [
     {
       src: "content/svg/pattern-scaling-writes-suffix.svg",
-      caption: "Key nóng thêm hậu tố .1 tới .200 trải ghi ra nhiều partition, còn đọc cả ngày phải query đủ 200 key rồi gộp.",
+      caption: "Hot key thêm hậu tố .1 tới .200 trải ghi ra nhiều partition, còn đọc cả ngày phải query đủ 200 key rồi gộp.",
       source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html",
     },
   ],
@@ -33,7 +33,7 @@ BK.topic({
         why: "Ghi vào commit log và memtable rồi flush thành SSTable bất biến, nên disk chỉ ghi tuần tự (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
       },
       {
-        cells: ["Batching, buffer", "Quá nhiều ghi nhỏ", "Thêm độ trễ, mất buffer khi chết"],
+        cells: ["Batching, buffer", "Quá nhiều ghi nhỏ", "Thêm latency, mất buffer khi chết"],
         why: "Chi phí cố định của một request chia cho nhiều bản ghi. Buffer bền thì đặt trong queue (xem Message Queue ở giai đoạn sau).",
       },
       {
@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Write sharding (hậu tố)", "Một key nhận quá nhiều ghi", "Đọc phải gộp mọi hậu tố"],
-        why: "Thêm hậu tố `.1` tới `.200` vào key nóng trải ghi ra nhiều partition; đọc cả ngày phải query đủ 200 key rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html).",
+        why: "Thêm hậu tố `.1` tới `.200` vào hot key trải ghi ra nhiều partition; đọc cả ngày phải query đủ 200 key rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html).",
       },
     ],
   },
@@ -52,8 +52,8 @@ BK.topic({
       why: "Sharding khó gỡ và làm mọi query xuyên shard đắt hơn. Interviewer muốn thấy lý do định lượng.",
     },
     {
-      t: "**Hot partition**: shard key tốt về tổng thể vẫn có một key nóng, như bài viết viral hay ngày hôm nay.",
-      why: "Mỗi partition DynamoDB tối đa 1.000 write unit và 3.000 read unit mỗi giây, nên một key nóng chạm trần dù bảng còn dư (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
+      t: "**Hot partition**: shard key tốt về tổng thể vẫn có một hot key, như bài viết viral hay ngày hôm nay.",
+      why: "Mỗi partition DynamoDB tối đa 1.000 write unit và 3.000 read unit mỗi giây, nên một hot key chạm trần dù bảng còn dư (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
     },
     {
       t: "Shard key theo thời gian (`created_at`) dồn mọi ghi mới vào shard cuối. Thêm hash hoặc id người dùng vào key.",

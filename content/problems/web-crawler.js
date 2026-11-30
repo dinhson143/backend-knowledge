@@ -16,7 +16,7 @@ BK.problem({
       why: "~23k trang/s thì một máy không làm nổi. Hàng trăm crawler song song lấy việc từ queue chung, scale theo băng thông mạng.",
     },
     {
-      t: "**Politeness**: tôn trọng robots.txt, giới hạn tốc độ theo domain",
+      t: "**Politeness**: tôn trọng robots.txt, rate limit theo domain",
       why: "Crawl dồn dập làm sập website và bị chặn IP. Tuân thủ robots.txt và rate limit theo domain trước khi tải.",
     },
     {

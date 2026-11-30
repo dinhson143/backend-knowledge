@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Actor", "Tin nhắn trong message queue", "Erlang/Elixir process", "Gửi tin thay vì sửa chung, ít lock", "Thiết kế tin nhắn, queue có thể đầy"],
-        why: "Process Erlang giao tiếp bằng tín hiệu bất đồng bộ và lấy tin bằng `receive` (https://www.erlang.org/doc/system/ref_man_processes.html). Chỉ actor sửa trạng thái của nó; chi tiết ở topic Actor Model (sắp viết).",
+        why: "Process Erlang giao tiếp bằng tín hiệu async và lấy tin bằng `receive` (https://www.erlang.org/doc/system/ref_man_processes.html). Chỉ actor sửa trạng thái của nó; chi tiết ở topic Actor Model (sắp viết).",
       },
     ],
   },

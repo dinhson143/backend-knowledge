@@ -1,6 +1,6 @@
 BK.sim({
   id: "cache-aside",
-  title: "Cache-aside: miss → hit → invalidate",
+  title: "Cache-aside: miss, hit, invalidate",
   topics: ["caching", "dist-cache", "pattern-scaling-reads"],
   scenario: "User mở trang profile nhiều lần rồi đổi tên: theo dõi lúc nào request chạm DB.",
   context: "Cache-aside đặt logic cache trong app: app hỏi Redis, miss thì đọc PostgreSQL rồi tự ghi lại cache. Theo dõi trạng thái dưới Redis và request nào có mũi tên chạm PostgreSQL, đó là request đắt.",

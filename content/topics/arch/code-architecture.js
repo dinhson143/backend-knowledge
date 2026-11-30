@@ -2,7 +2,7 @@ BK.topic({
   id: "code-architecture",
   track: "arch",
   section: "arch-main",
-  title: "Kiến trúc code: Layered → Clean",
+  title: "Kiến trúc code: Layered đến Clean",
   goal: "Chọn cách tổ chức code theo hướng phụ thuộc",
   needs: ["solid"],
   tldr: {

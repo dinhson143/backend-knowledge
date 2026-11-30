@@ -14,6 +14,13 @@ BK.topic({
     idea: "Khai báo phụ thuộc thành đồ thị; scheduler chỉ chạy task khi upstream xong, theo từng khoảng dữ liệu.",
     tradeoff: "DAG hợp batch có đầu có cuối; luồng nghiệp vụ chờ người, chờ nhiều ngày theo từng đơn thì gượng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/wf-dag-trigger-rules.svg",
+      caption: "Trong một DAG báo cáo, trigger rule quyết định task chạy, bị skip hay chạy dù upstream lỗi: all_success mặc định, none_failed_min_one_success cho join sau branch, all_done cho dọn dẹp, one_failed cho báo lỗi.",
+      source: "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+    },
+  ],
   table: {
     head: ["Khái niệm", "Là gì", "Airflow", "Sai thường gặp"],
     rows: [

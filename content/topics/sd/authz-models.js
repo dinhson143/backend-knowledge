@@ -1,0 +1,66 @@
+BK.topic({
+  id: "authz-models",
+  track: "sd",
+  section: "sd-core",
+  title: "RBAC, ABAC & ReBAC",
+  goal: "Chọn mô hình phân quyền theo vai trò, thuộc tính hay quan hệ cho một hệ thống",
+  needs: ["auth"],
+  tldr: {
+    t: "**Authorization** (phân quyền) trả lời \"user này được làm gì với tài nguyên này\". **RBAC** theo vai trò, **ABAC** theo thuộc tính, **ReBAC** theo quan hệ giữa các đối tượng.",
+    why: "Vai trò chỉ đủ khi quyền gắn với chức danh; quyền kiểu \"người được chia sẻ tài liệu này\" phụ thuộc từng tài nguyên nên cần quan hệ.",
+  },
+  story: {
+    problem: "Thêm mỗi kiểu chia sẻ là thêm một vai trò mới, tới lúc số vai trò gần bằng số tài liệu.",
+    idea: "Lưu quyền thành dữ liệu quan hệ (ai có quan hệ gì với đối tượng nào) và suy ra quyền bằng luật.",
+    tradeoff: "Kiểm quyền trở thành một lời gọi tới kho quyền, phải nhanh, nhất quán và luôn sẵn sàng.",
+  },
+  table: {
+    head: ["Mô hình", "Quyết định dựa vào", "Hợp khi", "Giới hạn"],
+    rows: [
+      {
+        cells: ["RBAC", "Vai trò của user", "Quyền theo chức danh", "Bùng nổ vai trò"],
+        why: "Mỗi user có một hay nhiều vai trò, mỗi vai trò có một hay nhiều quyền; quản trị theo cơ cấu tổ chức thay vì ACL từng user (https://csrc.nist.gov/projects/role-based-access-control).",
+      },
+      {
+        cells: ["ABAC", "Thuộc tính user, tài nguyên, môi trường", "Luật theo ngữ cảnh", "Khó đọc, khó kiểm toán"],
+        why: "NIST SP 800-162 định nghĩa ABAC là quyết định dựa trên thuộc tính của chủ thể, đối tượng, thao tác và đôi khi điều kiện môi trường (https://csrc.nist.gov/pubs/sp/800/162/upd2/final).",
+      },
+      {
+        cells: ["ReBAC", "Quan hệ user và đối tượng", "Chia sẻ, thư mục lồng nhau", "Cần kho quan hệ riêng"],
+        why: "Zanzibar lưu ACL thành relation tuple và cho ACL trỏ tới ACL khác (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**RBAC** gán vai trò cho user, quyền gắn vào vai trò. Nó không nói được \"chỉ sửa tài liệu do mình tạo\".",
+      why: "Muốn diễn đạt điều đó phải thêm một vai trò cho mỗi tài nguyên hoặc thêm kiểm tra riêng trong code.",
+    },
+    {
+      t: "**ABAC** viết luật trên thuộc tính, ví dụ \"phòng ban của user bằng phòng ban của tài liệu\".",
+      why: "Một luật thay cho hàng trăm vai trò, nhưng trả lời \"ai truy cập được gì\" nghĩa là chạy luật trên mọi cặp.",
+    },
+    "**ReBAC** lưu quyền dạng tuple `object#relation@user`. Ví dụ `doc:readme#viewer@group:eng#member` nghĩa là thành viên group `eng` xem được `readme`.",
+    {
+      t: "**Userset rewrite** suy ra quyền từ quyền khác: owner kéo theo editor, editor kéo theo viewer, viewer của thư mục cha là viewer của file con.",
+      why: "Namespace config của Zanzibar dùng `computed_userset` và `tuple_to_userset` cho hai kiểu suy diễn này.",
+    },
+    {
+      t: "**Kiểm quyền có thể lan ra nhiều bước**: group chứa group khác thì một check phải đi qua cả chuỗi lồng nhau.",
+      why: "Bài báo Zanzibar nêu việc đệ quy qua nhóm lồng nhau là thách thức chính về độ trễ.",
+    },
+    {
+      t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
+      why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này.",
+    },
+    "Quy mô trong bài báo: hơn hai nghìn tỷ ACL, hàng triệu check mỗi giây, p95 dưới 10 ms. Đó là một hệ thống chuyên dụng, không phải mức bạn cần có.",
+  ],
+  tips: [
+    "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên. Kiểm quyền ở gateway hay service: xem `auth`.",
+  ],
+  cards: [
+    ["Khi nào RBAC không đủ?", "Khi quyền phụ thuộc quan hệ với từng tài nguyên (chủ sở hữu, người được chia sẻ), số vai trò sẽ bùng nổ."],
+    ["Lưu quyền chia sẻ tài liệu thế nào?", "Một bảng tuple (đối tượng, quan hệ, user hoặc nhóm) cùng luật suy diễn; check là một truy vấn đồ thị."],
+    ["New enemy problem là gì?", "Check dùng ACL cũ hơn thay đổi nội dung; chặn bằng mốc thời gian (zookie) buộc check đọc ACL không cũ hơn."],
+  ],
+});

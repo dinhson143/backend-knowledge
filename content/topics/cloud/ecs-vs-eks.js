@@ -55,7 +55,7 @@ BK.topic({
       },
       {
         cells: ["Scaling", "Service Auto Scaling + capacity provider", "HPA/KEDA + Karpenter, linh hoạt hơn"],
-        why: "Karpenter chọn instance theo từng pod, KEDA scale theo hàng chục nguồn sự kiện. ECS chỉ chỉnh số task và ASG.",
+        why: "Karpenter chọn instance theo từng pod, KEDA scale theo hàng chục event source. ECS chỉ chỉnh số task và ASG.",
       },
       {
         cells: ["Phân quyền", "IAM task role", "IAM + RBAC + Pod Identity"],

@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Durable Execution",
   goal: "Chạy quy trình nhiều bước sống qua crash, deploy và chờ nhiều ngày",
-  needs: ["queue", "idempotency"],
+  needs: ["idempotency"],
   tldr: {
     t: "Viết quy trình như **một hàm tuần tự**; engine ghi kết quả từng bước vào **event history**. Worker chết thì worker khác replay, đi tiếp. Code phải deterministic, activity idempotent.",
     why: "Trạng thái quy trình dài phải bền hơn RAM của một process. Code deterministic và kết quả I/O lấy từ history nên replay đi đúng đường cũ.",
@@ -63,7 +63,7 @@ BK.topic({
       t: "**Saga trên workflow** — compensation là `try/catch`: giữ hàng lỗi thì gọi activity hoàn tiền.",
       why: "Thứ tự bù hiện rõ trong code, và engine bảo đảm nhánh bù chạy xong dù worker chết giữa chừng.",
     },
-    "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện thông lượng cao mỗi cái một bước (dùng stream processing).",
+    "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện throughput cao mỗi cái một bước (dùng stream processing).",
   ],
   table2Title: "Các lựa chọn",
   table2: {

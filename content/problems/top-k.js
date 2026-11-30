@@ -72,7 +72,7 @@ BK.problem({
           {
             note: "Mỗi worker giữ **min-heap K** cho từng cửa sổ: video vượt đáy heap thì thay vào.",
             set: { cw: "local top-100 mỗi window" },
-            detail: "Đỉnh heap là video ít view nhất trong top; vượt nó thì pop và push, O(log K). Heap chỉ là chỉ mục, worker vẫn giữ count đầy đủ mọi video trong partition.",
+            detail: "Đỉnh heap là video ít view nhất trong top; vượt nó thì pop và push, O(log K). Heap chỉ là index, worker vẫn giữ count đầy đủ mọi video trong partition.",
           },
           {
             note: "Vài giây một lần, worker gửi local top-K; Merger gộp N danh sách thành **global top-K**.",
@@ -142,7 +142,7 @@ BK.problem({
       why: {
         bad: "Mỗi `UPDATE` khoá row, video hot nhận hàng nghìn update/giây trên cùng row. Tổng 800k write/s vượt xa một DB.",
         good: "Gom batch biến nghìn lần +1 thành một lần `+n`. Nhưng crash trước khi ghi là mất số đếm, và chưa rõ chia worker sao cho không đếm trùng.",
-        great: "Mỗi video chỉ một worker đếm nên không tranh chấp, checkpoint lưu state + offset để khôi phục chính xác. Video cực hot chia sub-partition để một worker không thành bottleneck.",
+        great: "Mỗi video chỉ một worker đếm nên không contention, checkpoint lưu state + offset để khôi phục chính xác. Video cực hot chia sub-partition để một worker không thành bottleneck.",
       },
     },
     {

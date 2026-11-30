@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Database locking: optimistic lock dùng version trong UPDATE nên người ghi sau nhận 0 dòng và thử lại; deadlock là vòng chờ khi hai transaction khoá A, B ngược thứ tự, phòng bằng thứ tự khoá cố định</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Hai cách chặn ghi đè ở mức dòng, và vòng chờ khi hai transaction khoá ngược thứ tự.</text>
+<rect class="grp" x="16" y="40" width="400" height="380" rx="12"/>
+<rect class="grp" x="428" y="40" width="316" height="380" rx="12"/>
+<text class="hc" x="30" y="62" style="text-anchor:start">Optimistic: điều kiện version trong UPDATE</text>
+<text class="hc" x="442" y="62" style="text-anchor:start">Deadlock: khoá ngược thứ tự</text>
+<rect class="box" x="30" y="76" width="186" height="50" rx="8"/><text class="hc" x="123" y="96.5">T1 đọc</text><text class="c" x="123" y="113.5">tồn kho 10, version 1</text>
+<rect class="box" x="224" y="76" width="186" height="50" rx="8"/><text class="hc" x="317" y="96.5">T2 đọc</text><text class="c" x="317" y="113.5">tồn kho 10, version 1</text>
+<line x1="123" y1="126" x2="123" y2="146" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="317" y1="126" x2="317" y2="146" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="ok" x="30" y="146" width="186" height="70" rx="8"/><text class="hc" x="123" y="167">T1 cộng 5</text><text class="codec" x="123" y="185">WHERE version = 1</text><text class="c" x="123" y="203">→ 1 dòng: thành công</text>
+<rect class="bad" x="224" y="146" width="186" height="70" rx="8"/><text class="hc" x="317" y="167">T2 trừ 3, chạy sau T1</text><text class="codec" x="317" y="185">WHERE version = 1</text><text class="c" x="317" y="203">→ 0 dòng: bị sửa trước</text>
+<line x1="317" y1="216" x2="317" y2="240" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="warn" x="30" y="240" width="380" height="50" rx="8"/><text class="c" x="220" y="260.5">Đọc lại (15, version 2), tính 15 − 3 = 12, thử lại</text><text class="sc" x="220" y="277.5">Kết quả 12, không mất cập nhật nào.</text>
+<text class="s" x="30" y="320">Không có version: hai bên cùng đọc 10, ra 15 hoặc 7.</text>
+<text class="s" x="30" y="342">Pessimistic (FOR UPDATE): T2 chờ T1 xong rồi đọc 15.</text>
+<text class="s" x="30" y="364">Atomic update (x = x - 1 WHERE x &gt; 0): khỏi đọc trước.</text>
+<text class="s" x="30" y="400">Optimistic hợp khi xung đột hiếm hoặc người dùng sửa lâu.</text>
+<rect class="box" x="442" y="76" width="134" height="44" rx="8"/><text class="hc" x="509" y="93.5">T1</text><text class="c" x="509" y="110.5">đang giữ khoá A</text>
+<rect class="box" x="594" y="76" width="134" height="44" rx="8"/><text class="hc" x="661" y="93.5">T2</text><text class="c" x="661" y="110.5">đang giữ khoá B</text>
+<rect class="warn" x="442" y="176" width="134" height="44" rx="8"/><text class="c" x="509" y="193.5">T1 xin khoá B</text><text class="sc" x="509" y="210.5">→ chờ T2</text>
+<rect class="warn" x="594" y="176" width="134" height="44" rx="8"/><text class="c" x="661" y="193.5">T2 xin khoá A</text><text class="sc" x="661" y="210.5">→ chờ T1</text>
+<line x1="509" y1="120" x2="509" y2="176" style="stroke:#d97706;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="661" y1="120" x2="661" y2="176" style="stroke:#d97706;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="576" y1="198" x2="594" y2="198" style="stroke:#d64545;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="586" y="160">vòng chờ</text>
+<rect class="bad" x="442" y="242" width="286" height="56" rx="8"/><text class="c" x="585" y="258">Không bên nào đi tiếp được</text><text class="sc" x="585" y="274">DB kiểm sau deadlock_timeout (mặc định 1s)</text><text class="sc" x="585" y="290">rồi huỷ một bên</text>
+<line x1="585" y1="298" x2="585" y2="322" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="ok" x="442" y="322" width="286" height="62" rx="8"/><text class="c" x="585" y="341">Phòng: mọi transaction khoá theo</text><text class="c" x="585" y="357">thứ tự cố định (id nhỏ trước) và retry</text><text class="sc" x="585" y="373">→ vòng chờ không hình thành</text>
+</svg>

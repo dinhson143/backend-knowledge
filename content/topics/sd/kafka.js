@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Broker", "Một server Kafka trong cluster", "Mỗi partition có 1 leader"],
-            why: "Mọi ghi và đọc của partition đi qua leader. Dồn leader vào một broker thì broker đó thành nút cổ chai.",
+            why: "Mọi ghi và đọc của partition đi qua leader. Dồn leader vào một broker thì broker đó thành bottleneck.",
           },
           ["Topic", "Kênh logic theo loại event (`orders`)", "Giống tên bảng"],
           {

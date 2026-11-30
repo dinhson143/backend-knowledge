@@ -1,0 +1,78 @@
+BK.topic({
+  id: "tools-unix-shell",
+  track: "cs",
+  section: "cs-os",
+  title: "Unix Shell & Text Tools",
+  goal: "Xử lý log trên server bằng pipe, grep, sed, awk, xargs và ssh",
+  needs: ["os-process-lifecycle"],
+  tldr: {
+    t: "Shell nối các tool nhỏ bằng **pipe** (`|`): stdout của lệnh này thành stdin của lệnh kia. **Redirect** (`>`, `<`) đổi nơi đọc ghi. `grep`, `sed`, `awk`, `sort`, `uniq` đủ để đếm và lọc log.",
+    why: "Shell lo việc nối, mỗi tool chỉ làm một việc; redirect do shell xử lý chứ không phải chương trình (https://missing.csail.mit.edu/2020/course-shell/).",
+  },
+  story: {
+    problem: "Server lỗi lúc nửa đêm, log vài GB, không có dashboard để hỏi IP nào gọi nhiều nhất.",
+    idea: "Ghép lệnh có sẵn: cắt cột, sort, đếm trùng, sort lại, lấy đầu danh sách.",
+    tradeoff: "Một dòng lệnh dài nhanh để viết nhưng khó đọc; việc lặp lại nên thành script có test.",
+  },
+  table: {
+    head: ["Tool", "Làm gì", "Ví dụ"],
+    rows: [
+      { cells: ["`grep`", "Lọc dòng khớp pattern", "`grep -c ' 500$' access.log`"], why: "MIT mô tả grep là tool tìm pattern chung, có cờ `-v` đảo kết quả và `-C` in dòng xung quanh (https://missing.csail.mit.edu/2020/shell-tools/)." },
+      { cells: ["`sed`", "Sửa dòng bằng `s/REGEX/THAY/`", "`sed 's/.*Disconnected from //'`"], why: "`sed` là stream editor; regex của nó hơi khác thường và không có non-greedy (https://missing.csail.mit.edu/2020/data-wrangling/)." },
+      { cells: ["`awk`", "Xử lý cột và điều kiện", "`awk '{print $2}'`"], why: "`awk` là ngôn ngữ lập trình rất hợp xử lý luồng văn bản (https://missing.csail.mit.edu/2020/data-wrangling/)." },
+      ["`sort`, `uniq -c`", "Sắp xếp, đếm dòng trùng liền nhau", "`sort | uniq -c`"],
+      ["`xargs`", "Biến stdin thành đối số", "`ls | xargs rm`"],
+    ],
+  },
+  points: [
+    {
+      t: "**Pipe** là kênh một chiều giữa hai process: một đầu ghi, một đầu đọc, và là luồng byte không có ranh giới message (https://man7.org/linux/man-pages/man7/pipe.7.html).",
+      why: "Đọc pipe rỗng thì chờ, ghi pipe đầy thì chờ. Nhờ đó lệnh sau chạy song song với lệnh trước và không cần file trung gian.",
+    },
+    {
+      t: "**EOF và SIGPIPE**: khi mọi đầu ghi đóng thì `read` trả 0; khi mọi đầu đọc đóng thì `write` nhận `SIGPIPE`. Vì vậy `... | head -n 1` dừng lệnh phía trước (https://man7.org/linux/man-pages/man7/pipe.7.html).",
+      why: "Không có tín hiệu này thì lệnh ghi cứ chờ mãi một pipe không còn ai đọc.",
+    },
+    "**Redirect**: `> file` ghi, `>> file` ghi thêm, `< file` đọc, `2>` chuyển stderr. Shell mở file trước khi chạy lệnh nên `sudo echo 3 > f` vẫn lỗi quyền; dùng `echo 3 | sudo tee f` (https://missing.csail.mit.edu/2020/course-shell/).",
+    "**xargs** chạy lệnh với stdin làm đối số. Tên file có khoảng trắng cần `find -print0 | xargs -0` hoặc `xargs -d '\\n'` (https://missing.csail.mit.edu/2020/shell-tools/).",
+    "**ssh**: `ssh user@host lệnh` chạy lệnh từ xa và pipe hoạt động cả hai chiều. Đăng nhập bằng cặp khoá (`ssh-keygen -t ed25519`), server kiểm `.ssh/authorized_keys` (https://missing.csail.mit.edu/2020/command-line/).",
+    {
+      t: "**Job control**: `Ctrl-C` gửi `SIGINT`, `Ctrl-Z` tạm dừng, `bg` và `fg` đưa job xuống nền hoặc lên trước, `nohup` giữ job sống khi đóng terminal (https://missing.csail.mit.edu/2020/command-line/).",
+      why: "Job nền nhận `SIGHUP` khi terminal đóng; `nohup` hoặc `disown` chặn việc đó.",
+    },
+  ],
+  sections: [
+    {
+      title: "Ví dụ: top IP trong access log (bash, GNU coreutils)",
+      code: {
+        lang: "bash",
+        lines: [
+            "cat > access.log <<'EOF'",
+            "10.0.0.7 - GET /a 200",
+            "10.0.0.9 - GET /b 500",
+            "10.0.0.7 - GET /c 200",
+            "10.0.0.7 - POST /a 500",
+            "10.0.0.9 - GET /a 200",
+            "10.0.0.3 - GET /b 200",
+            "EOF",
+            "",
+            ["awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -n 2", "Top IP: \"3 10.0.0.7\" rồi \"2 10.0.0.9\". Cắt cột 1, sort, đếm trùng, sort giảm dần, lấy 2 dòng đầu."],
+            ["awk '$5 == 500' access.log | wc -l", "2: awk lọc dòng có cột 5 bằng 500, wc đếm dòng."],
+            ["grep -c ' 500$' access.log", "2: cùng kết quả bằng grep."],
+            ["sed 's/^10\\.0\\.0\\./host-/' access.log | head -n 1", "host-7 - GET /a 200: sed thay phần đầu dòng."],
+            ["printf 'a.txt\\nb c.txt\\n' | xargs -d '\\n' -n 1 echo file:", "Mỗi dòng thành một đối số, tên có khoảng trắng vẫn nguyên (xargs -d của GNU)."],
+            ["echo hello > out.txt && cat < out.txt | tr a-z A-Z", "HELLO: > ghi file, < đọc file, | nối stdout sang stdin."],
+        ],
+      },
+    },
+  ],
+  tips: [
+    "Đếm top 10 IP: `awk '{print $1}' log | sort | uniq -c | sort -nr | head`; giải thích từng khúc pipe là đủ điểm.",
+    "Thử từng khúc pipe một trước khi nối; thêm `| head` khi khám file lớn để khỏi đọc hết.",
+  ],
+  cards: [
+    ["Pipe nối hai process thế nào?", "Kernel tạo một kênh một chiều: process trước ghi vào đầu ghi, process sau đọc đầu đọc; đầy thì ghi chờ, rỗng thì đọc chờ."],
+    ["Vì sao `sort` đứng trước `uniq -c`?", "`uniq -c` chỉ gộp các dòng trùng nằm liền nhau, nên phải sort để các dòng giống nhau đứng cạnh."],
+    ["Khác nhau giữa `>` và `>>`?", "`>` ghi đè file; `>>` ghi thêm vào cuối file."],
+  ],
+});

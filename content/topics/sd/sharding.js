@@ -42,11 +42,11 @@ BK.topic({
     },
     {
       t: "**Challenges** — hot spot, cross-shard operations, giữ consistency. Giải hot spot: dynamic splitting, key salting (`user_id#0..N`), cô lập hot key sang máy riêng.",
-      why: "Mỗi shard là một DB độc lập, không ACID nào bao trùm toàn bộ. Key salting trải một key nóng ra nhiều shard.",
+      why: "Mỗi shard là một DB độc lập, không ACID nào bao trùm toàn bộ. Key salting trải một hot key ra nhiều shard.",
     },
     {
       t: "! Hash function **không ngẫu nhiên** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
-      why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một key nóng thì hash không chia nhỏ được tải.",
+      why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một hot key thì hash không chia nhỏ được tải.",
     },
     {
       t: "+ Cross-shard query/transaction đắt: chọn shard key để query phổ biến chỉ chạm 1 shard.",
@@ -72,7 +72,7 @@ BK.topic({
     ["Horizontal vs vertical partitioning?", "Horizontal: chia dòng, giữ cột. Vertical: chia cột, giữ dòng."],
     [
       "3 chiến lược sharding và nhược điểm chính?",
-      "Hash: khó range query, resharding đắt. Range: hot spot. Directory: SPOF, thêm độ trễ.",
+      "Hash: khó range query, resharding đắt. Range: hot spot. Directory: SPOF, thêm latency.",
     ],
     [
       "Xử lý hot spot khi sharding?",

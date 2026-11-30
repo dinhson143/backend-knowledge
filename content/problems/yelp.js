@@ -21,7 +21,7 @@ BK.problem({
     },
     {
       t: "Đọc gấp nhiều lần ghi",
-      why: "Business và review ít đổi so với lượng search. Đồng bộ sang ES với độ trễ ngắn là đủ, index ổn định và cache hiệu quả.",
+      why: "Business và review ít đổi so với lượng search. Đồng bộ sang ES với latency ngắn là đủ, index ổn định và cache hiệu quả.",
     },
     {
       t: "Rating trung bình hiển thị đúng",

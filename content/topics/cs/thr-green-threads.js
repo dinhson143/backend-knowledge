@@ -4,7 +4,7 @@ BK.topic({
   section: "cs-os",
   title: "Goroutine & Virtual Thread",
   goal: "Giải thích M:N scheduling và vì sao goroutine rẻ hơn OS thread",
-  needs: ["thr-thread-vs-process", "os-context-switch"],
+  needs: ["os-context-switch"],
   tldr: {
     t: "**Green thread**: runtime chạy M việc trên N OS thread ≈ số core (**M:N**). Stack nhỏ, chuyển trong user space nên rẻ. Không nhanh hơn, chỉ chờ được nhiều việc.",
     why: "Goroutine bắt đầu với stack vài KB, nên hàng trăm nghìn cái là thực tế (https://go.dev/doc/faq#goroutines). Virtual thread tăng throughput, không giảm latency (https://openjdk.org/jeps/444).",
@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Chuyển việc ở đâu", "Bất kỳ lúc nào (timer interrupt)", "Điểm chặn; preempt vòng lặp từ Go 1.14", "Khi chặn I/O, lock, `sleep`", "Chỉ ở `await`"],
-        why: "Go 1.14 preempt bất đồng bộ (https://go.dev/doc/go1.14). Virtual thread chưa có time sharing; asyncio không `await` thì không nhường.",
+        why: "Go 1.14 preempt async (https://go.dev/doc/go1.14). Virtual thread chưa có time sharing; asyncio không `await` thì không nhường.",
       },
       {
         cells: ["Viết code", "Blocking, tuần tự", "Blocking, tuần tự; channel", "Blocking, API `Thread` như cũ", "`async`/`await` xuyên suốt"],

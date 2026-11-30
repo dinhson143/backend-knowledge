@@ -8,7 +8,7 @@ BK.topic({
   section: "py-concurrency",
   title: "threading, multiprocessing, futures",
   goal: "Dùng đúng threading, multiprocessing, concurrent.futures và tránh lỗi pickle, fork",
-  needs: ["thr-gil", "thr-io-vs-cpu-bound"],
+  needs: ["thr-gil"],
   tldr: {
     t: "**`threading`** cho I/O-bound. **`multiprocessing`** cho CPU-bound: mỗi process một GIL, dữ liệu phải pickle. `concurrent.futures` bọc cả hai sau `submit()` và `Future`.",
     why: "Process \"side-step[s] the GIL\" nhưng chỉ chạy được object picklable (https://docs.python.org/3/library/concurrent.futures.html). Thread vẫn hợp cho I/O-bound (https://docs.python.org/3/library/threading.html).",

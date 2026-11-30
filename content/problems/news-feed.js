@@ -5,7 +5,7 @@ BK.problem({
   hi: "fb-news-feed",
   summary: "Đọc feed trong < 500ms cho 2 tỷ user; xử lý celebrity có hàng trăm triệu follower.",
   topics: ["kafka", "pattern-scaling-reads", "pattern-scaling-writes", "queue", "caching", "outbox-cdc"],
-  fr: ["Đăng bài", "Follow người khác", "Xem feed (bài của người mình follow, mới nhất trước), phân trang"],
+  fr: ["Đăng bài", "Follow người khác", "Xem feed (bài của người mình follow, mới nhất trước), pagination"],
   nfr: [
     {
       t: "Feed load < 500ms",
@@ -172,7 +172,7 @@ BK.problem({
       q: "Một bài viral bị đọc hàng triệu lần?",
       bad: "Đọc thẳng Posts DB.",
       good: "Cache post trong Redis.",
-      great: "Cache post + key salting cho key nóng (`post:88#1..N`) rải ra nhiều node để chia tải đọc.",
+      great: "Cache post + key salting cho hot key (`post:88#1..N`) rải ra nhiều node để chia tải đọc.",
       why: {
         bad: "Mọi lượt xem chạm cùng một row, vượt giới hạn một partition (DynamoDB ~3,000 RCU/partition).",
         good: "Redis hấp thụ phần lớn lượt đọc. Nhưng `post:88` vẫn nằm trên một node, node đó nghẽn khi bài viral (hot key).",
@@ -180,7 +180,7 @@ BK.problem({
       },
     },
     {
-      q: "Phân trang feed?",
+      q: "Pagination cho feed?",
       bad: "OFFSET/LIMIT.",
       good: "Cursor theo timestamp.",
       great: "Cursor theo (timestamp, postId) ổn định cả khi nhiều bài trùng timestamp (postId làm tie-breaker).",

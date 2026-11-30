@@ -22,7 +22,7 @@ BK.topic({
         why: "`epoll` chỉ trả về fd sẵn sàng, nên kết nối im lặng không tốn gì (https://man7.org/linux/man-pages/man7/epoll.7.html). Timeout theo timer gần nhất để `setTimeout` không trễ.",
       },
       {
-        cells: ["Đưa việc vào hàng đợi sẵn sàng", "Socket sẵn sàng, timer hết hạn: chạy được", "Không biết chạy gì tiếp"],
+        cells: ["Đưa việc vào ready queue", "Socket sẵn sàng, timer hết hạn: chạy được", "Không biết chạy gì tiếp"],
         why: "Loop chỉ nối sự kiện kernel với việc đã đăng ký chờ (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
       },
       {

@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Queue (FIFO)", "`collections.deque`", "append/popleft O(1)", "BFS, sliding window"],
-        why: "`deque` là danh sách liên kết các block, thêm bớt hai đầu chỉ chỉnh con trỏ.",
+        why: "`deque` là linked list các block, thêm bớt hai đầu chỉ chỉnh con trỏ.",
       },
       {
         cells: ["Heap", "`heapq` (min-heap)", "push/pop O(log n), peek O(1)", "Top-K, merge K list, Dijkstra"],

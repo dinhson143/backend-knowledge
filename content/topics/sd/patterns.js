@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Common Patterns",
   goal: "Nhận ra dạng bài và gọi đúng pattern kèm trade-off",
-  needs: ["caching", "queue", "dist-lock"],
+  needs: ["queue", "dist-lock"],
   tldr: {
     t: "Mỗi bài system design là tổ hợp vài pattern. Nhận ra bài toán, gọi đúng pattern, nói **trade-off**.",
     why: "Ràng buộc vật lý (mạng, disk, lock, timeout HTTP) giống nhau ở mọi hệ thống, nên lời giải lặp lại. Trade-off mới là phần interviewer chấm.",
@@ -82,7 +82,7 @@ BK.topic({
     ],
     [
       "Long-running task nên thiết kế API thế nào?",
-      "POST trả job ID ngay (202 Accepted), job vào queue; client poll GET /jobs/{id} hoặc nhận webhook/SSE.",
+      "POST trả job ID ngay, job vào queue, client hỏi trạng thái hoặc nhận push. Chi tiết: xem Long-Running Tasks.",
     ],
   ],
 });

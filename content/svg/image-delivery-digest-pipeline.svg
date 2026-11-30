@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline image: build một lần, tag theo commit SHA, push để registry trả digest, scan, tạo SBOM và ký, rồi deploy bằng digest ghi vào Git; dùng tag thì tag bị đè làm pod chạy hai bản code, dùng digest thì mọi môi trường chạy cùng một bản</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="376" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Build một lần; sau khi push, mọi bước và mọi môi trường dùng digest chứ không dùng tag.</text>
+<rect class="box" x="21" y="44" width="108" height="70" rx="8"/><text class="hc" x="75" y="66">Build</text><text class="sc" x="75" y="83">một lần,</text><text class="sc" x="75" y="100">multi-stage</text>
+<line x1="129" y1="79" x2="143" y2="79" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="143" y="44" width="108" height="70" rx="8"/><text class="hc" x="197" y="66">Tag</text><text class="sc" x="197" y="83">commit SHA</text><text class="codec" x="197" y="100">payment:3f9c2ab</text>
+<line x1="251" y1="79" x2="265" y2="79" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="265" y="44" width="108" height="70" rx="8"/><text class="hc" x="319" y="66">Push</text><text class="sc" x="319" y="83">blob trước,</text><text class="sc" x="319" y="100">manifest sau</text>
+<line x1="373" y1="79" x2="387" y2="79" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="387" y="44" width="108" height="70" rx="8"/><text class="hc" x="441" y="66">Scan</text><text class="sc" x="441" y="83">CVE, secret</text><text class="sc" x="441" y="100">chặn CRITICAL</text>
+<line x1="495" y1="79" x2="509" y2="79" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="509" y="44" width="108" height="70" rx="8"/><text class="hc" x="563" y="66">SBOM + ký</text><text class="sc" x="563" y="83">provenance,</text><text class="sc" x="563" y="100">cosign sign</text>
+<line x1="617" y1="79" x2="631" y2="79" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="631" y="44" width="108" height="70" rx="8"/><text class="hc" x="685" y="66">Deploy</text><text class="sc" x="685" y="83">ghi digest</text><text class="sc" x="685" y="100">vào Git</text>
+<rect class="ok" x="265" y="130" width="474" height="34" rx="8"/><text class="c" x="502" y="151">Registry trả digest sau push; từ đây dùng digest, không dùng tag</text>
+<rect class="bad" x="24" y="188" width="340" height="96" rx="8"/><text class="hc" x="194" y="213">Dùng tag</text><text class="c" x="194" y="231">payment:latest bị push đè</text><text class="c" x="194" y="249">pod cũ và node mới chạy hai bản code,</text><text class="c" x="194" y="267">rollback không biết về đâu</text>
+<rect class="ok" x="396" y="188" width="340" height="96" rx="8"/><text class="hc" x="566" y="213">Dùng digest</text><text class="c" x="566" y="231">Git ghi image@sha256:… cùng một giá trị</text><text class="c" x="566" y="249">staging và production chạy đúng bản đã kiểm,</text><text class="c" x="566" y="267">rollback là revert một commit</text>
+<rect class="warn" x="24" y="304" width="712" height="58" rx="8"/><text class="c" x="380" y="328">imagePullPolicy đặt lúc tạo object: digest thì IfNotPresent, :latest hoặc không tag thì Always.</text><text class="c" x="380" y="346">Bật tag immutability ở registry để không ai push đè tag đã có.</text>
+</svg>

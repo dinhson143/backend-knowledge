@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Event-Driven Architecture",
   goal: "Chọn event mang id hay mang đủ dữ liệu và đổi schema event mà không phá consumer",
-  needs: ["streams", "outbox-cdc", "sync-vs-async-comm"],
+  needs: ["outbox-cdc", "sync-vs-async-comm"],
   tldr: {
     t: "**Event-driven architecture** (service giao tiếp bằng event): producer phát **domain event**, không biết ai nghe. Quyết định chính: event mang gì, ai điều phối, schema đổi thế nào.",
     why: "Thêm consumer không phải sửa producer; đổi lại dữ liệu chỉ eventual consistent và luồng khó nhìn (https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven).",
@@ -14,6 +14,13 @@ BK.topic({
     idea: "Order chỉ phát `OrderPlaced`; ai cần thì subscribe, Order không biết họ tồn tại.",
     tradeoff: "Luồng nghiệp vụ không nằm trong code nào, debug phải ghép log nhiều service bằng correlation ID.",
   },
+  diagrams: [
+    {
+      src: "content/svg/event-driven-architecture-notification-vs-carried.svg",
+      caption: "Event notification chỉ mang id nên Shipping phải gọi ngược Order, còn event-carried state transfer mang đủ dữ liệu nên Shipping giữ bản sao và không gọi ngược.",
+      source: "https://martinfowler.com/articles/201701-event-driven.html",
+    },
+  ],
   table: {
     head: ["Kiểu (Fowler)", "Event mang gì", "Lợi", "Giá"],
     rows: [

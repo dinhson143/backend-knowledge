@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Idempotency",
   goal: "Cho phép gửi lại request/message mà không xử lý hai lần",
-  needs: ["api-design", "queue"],
+  needs: ["queue"],
   tldr: {
     t: "Mạng chỉ hứa **at-least-once**, nên phải gửi lại. Exactly-once ngoài đời = at-least-once + xử lý idempotent: server lưu kết quả lần đầu theo **idempotency key**.",
     why: "Request mất và response mất đều hiện ra là timeout. Chỉ server biết thao tác đã xảy ra hay chưa.",
@@ -14,6 +14,13 @@ BK.topic({
     idea: "Client gắn một key cho mỗi thao tác logic; server ghi key cùng kết quả trong cùng transaction với nghiệp vụ.",
     tradeoff: "Thêm bảng key cho mọi thao tác có side effect, chính sách hết hạn, xử lý hai request cùng key đồng thời.",
   },
+  diagrams: [
+    {
+      src: "content/svg/idempotency-key-flow.svg",
+      caption: "Server ghi key K cùng transaction với việc trừ tiền, nên khi response lần đầu mất và client gửi lại, nó nhận đúng response đã lưu mà không trừ lần hai.",
+      source: "https://docs.stripe.com/api/idempotent_requests",
+    },
+  ],
   table: {
     head: ["Thao tác", "Tự nhiên idempotent?", "Gửi lại an toàn khi nào"],
     rows: [

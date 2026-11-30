@@ -47,7 +47,7 @@ BK.topic({
       why: "Chặn được sai sót vô tình, không chặn được người cố ý; field nên là `tuple`, `frozenset`.",
     },
     {
-      t: "**An toàn đa luồng**: object không đổi sau khi tạo thì đọc từ nhiều thread không cần lock.",
+      t: "**Thread-safe**: object không đổi sau khi tạo thì đọc từ nhiều thread không cần lock.",
       why: "Race condition cần ít nhất một bên ghi; xem `conc-race-condition`.",
     },
     "**Không sửa tham số nhận vào**: hàm nhận `list` thì trả `list` mới; caller không ngờ dữ liệu của mình bị đổi.",

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Service discovery: client-side client tự tra registry rồi gọi thẳng một pod; server-side client gọi router, router tra registry và chọn pod; instance đăng ký hoặc bị huỷ ở registry</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Cả hai cách đều có registry; khác nhau ở chỗ ai tra nó và có router đứng giữa hay không.</text>
+<rect class="grp" x="16" y="40" width="356" height="262" rx="12"/>
+<rect class="grp" x="388" y="40" width="356" height="262" rx="12"/>
+<text class="hc" x="30" y="62" style="text-anchor:start">Client-side discovery</text>
+<text class="hc" x="402" y="62" style="text-anchor:start">Server-side discovery</text>
+<rect class="box" x="96" y="74" width="200" height="40" rx="8"/><text class="hc" x="196" y="90.5">Registry</text><text class="sc" x="196" y="105.5">danh sách instance sống</text>
+<rect class="box" x="30" y="190" width="100" height="44" rx="8"/><text class="hc" x="80" y="208.5">Client</text><text class="sc" x="80" y="223.5">thư viện tra</text>
+<rect class="ok" x="258" y="138" width="100" height="36" rx="8"/><text class="c" x="308" y="160">Pod 1</text>
+<rect class="ok" x="258" y="184" width="100" height="36" rx="8"/><text class="c" x="308" y="206">Pod 2</text>
+<rect class="ok" x="258" y="230" width="100" height="36" rx="8"/><text class="c" x="308" y="252">Pod 3</text>
+<line x1="80" y1="190" x2="130" y2="114" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="58" y="150">1. tra</text>
+<line x1="130" y1="212" x2="258" y2="156" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="130" y1="212" x2="258" y2="202" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="130" y1="212" x2="258" y2="248" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="194" y="232">2. gọi thẳng, một hop</text>
+<line x1="308" y1="138" x2="280" y2="114" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="335" y="128">đăng ký</text>
+<text class="s" x="30" y="262">Client tự chọn: theo latency, least-request.</text>
+<text class="s" x="30" y="282">Cần thư viện cho từng ngôn ngữ.</text>
+<rect class="box" x="468" y="74" width="200" height="40" rx="8"/><text class="hc" x="568" y="90.5">Registry</text><text class="sc" x="568" y="105.5">danh sách instance sống</text>
+<rect class="box" x="402" y="190" width="90" height="44" rx="8"/><text class="hc" x="447" y="216">Client</text>
+<rect class="warn" x="522" y="190" width="90" height="44" rx="8"/><text class="hc" x="567" y="208.5">Router</text><text class="sc" x="567" y="223.5">LB</text>
+<rect class="ok" x="642" y="138" width="90" height="36" rx="8"/><text class="c" x="687" y="160">Pod 1</text>
+<rect class="ok" x="642" y="184" width="90" height="36" rx="8"/><text class="c" x="687" y="206">Pod 2</text>
+<rect class="ok" x="642" y="230" width="90" height="36" rx="8"/><text class="c" x="687" y="252">Pod 3</text>
+<line x1="492" y1="212" x2="522" y2="212" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="567" y1="190" x2="567" y2="114" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="590" y="160">tra</text>
+<line x1="612" y1="212" x2="642" y2="156" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="612" y1="212" x2="642" y2="202" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="612" y1="212" x2="642" y2="248" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="567" y="250">hai hop</text>
+<line x1="682" y1="138" x2="650" y2="114" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="714" y="126">đăng ký</text>
+<text class="s" x="402" y="262">Router chọn, client đơn giản, thêm một hop.</text>
+<text class="s" x="402" y="282">Router phải nhân bản để không thành SPOF.</text>
+<rect class="warn" x="24" y="316" width="712" height="56" rx="8"/><text class="c" x="380" y="339">Kubernetes Service (kube-proxy) là server-side; gRPC giữ một kết nối HTTP/2 dài nên dồn vào một pod:</text><text class="c" x="380" y="357">dùng headless Service + client-side LB, hoặc proxy L7.</text>
+</svg>

@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Authentication & Authorization",
   goal: "Chọn session hay token, đi đúng luồng OAuth 2.0/OIDC và thu hồi quyền",
-  needs: ["api-design", "networking"],
+  needs: ["api-design"],
   tldr: {
     t: "**Authn** hỏi bạn là ai, **Authz** hỏi bạn được làm gì. Credential là session id hoặc token tự chứa (JWT). OAuth 2.0 để ủy quyền, OIDC để đăng nhập.",
     why: "Danh tính kiểm một lần lúc đăng nhập, quyền kiểm ở mọi request. Trộn hai việc là gặp IDOR: đổi id trên URL là đọc được đơn người khác.",

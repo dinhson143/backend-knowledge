@@ -3,7 +3,7 @@ BK.topic({
   track: "sd",
   section: "sd-patterns",
   title: "Map, Chunk & Batch lớn",
-  goal: "Chạy cùng các bước cho hàng triệu phần tử: chia chunk, giới hạn song song, chịu lỗi",
+  goal: "Chạy cùng các bước cho hàng triệu phần tử: chia chunk, giới hạn song song, fault tolerance",
   needs: ["wf-fan-out-fan-in"],
   tldr: {
     t: "Map là fan-out theo dữ liệu: **splitter** tách danh sách, mỗi phần tử chạy cùng các bước, **aggregator** gom. Batch lớn cần chunk, trần song song, ngưỡng lỗi.",

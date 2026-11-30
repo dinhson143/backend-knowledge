@@ -37,7 +37,7 @@ BK.topic({
         why: "Kernel tự thêm fd vào ready list khi có I/O, nên `epoll_wait` không phải quét các fd im lặng.",
       },
       {
-        cells: ["`kqueue`", "Hàng đợi trong kernel", "Một `kevent()` vừa đăng ký vừa nhận", "Tuỳ hệ điều hành"],
+        cells: ["`kqueue`", "Queue trong kernel", "Một `kevent()` vừa đăng ký vừa nhận", "Tuỳ hệ điều hành"],
         why: "Một lời gọi gửi thay đổi rồi trả sự kiện chờ sẵn (https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2).",
       },
     ],

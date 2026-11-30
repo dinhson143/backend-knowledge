@@ -14,6 +14,13 @@ BK.topic({
     idea: "Để DB làm trọng tài vì nó thấy mọi transaction: khoá dòng, hoặc điều kiện `version` trong `UPDATE`.",
     tradeoff: "Pessimistic giữ khoá lâu thì xếp hàng và deadlock; optimistic khi contention cao thì retry liên tục.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-locking-optimistic-deadlock.svg",
+      caption: "Optimistic lock: UPDATE có điều kiện version khiến người ghi sau nhận 0 dòng và đọc lại; deadlock là vòng chờ khi hai transaction khoá A và B ngược thứ tự.",
+      source: "https://www.postgresql.org/docs/current/explicit-locking.html",
+    },
+  ],
   table: {
     head: ["", "Pessimistic (`FOR UPDATE`)", "Optimistic (`version`)", "Atomic update (`SET x = x - 1 WHERE x > 0`)"],
     rows: [
@@ -105,5 +112,5 @@ BK.topic({
       "Nhiều worker lấy việc từ bảng queue không chờ nhau. Kết quả bỏ sót dòng bị khoá nên không dùng cho báo cáo hay đếm.",
     ],
   ],
-  related: ["isolation", "seat", "deadlock"],
+  related: ["isolation", "deadlock"],
 });

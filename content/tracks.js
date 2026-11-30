@@ -29,7 +29,7 @@ BK.track({
 });
 BK.section({ id: "arch-main", track: "arch", title: "Kiến trúc phần mềm" });
 
-BK.track({ id: "dsa", title: "Coding · DSA", subtitle: "Algorithms & Data Structures" });
+BK.track({ id: "dsa", title: "Coding & DSA", subtitle: "Algorithms & Data Structures" });
 BK.section({ id: "dsa-complexity", track: "dsa", title: "Complexity" });
 BK.section({ id: "dsa-ds", track: "dsa", title: "Data Structures" });
 BK.section({ id: "dsa-algo", track: "dsa", title: "Algorithms" });
@@ -54,6 +54,6 @@ BK.section({ id: "py-interview", track: "py", title: "Python cho vòng coding" }
 BK.section({ id: "py-oop", track: "py", title: "OOP & typing" });
 BK.section({ id: "py-runtime", track: "py", title: "Bên trong CPython" });
 BK.section({ id: "py-concurrency", track: "py", title: "Concurrency trong Python" });
-BK.section({ id: "py-tooling", track: "py", title: "Đóng gói & kiểm thử" });
+BK.section({ id: "py-tooling", track: "py", title: "Packaging & Testing" });
 BK.section({ id: "py-perf", track: "py", title: "Hiệu năng" });
 BK.section({ id: "py-backend", track: "py", title: "Python cho backend" });
