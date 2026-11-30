@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dòng thời gian RW lock: hai reader đọc cùng lúc, writer gọi Lock và chờ reader cuối thả, reader thứ ba đến sau bị chặn cho tới khi writer thả, writer giữ lock độc quyền</title>
+  <defs>
+    <style>
+      .rd { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .wr { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .wt { fill: #fff4e0; stroke: #e0932b; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .tb { font-size: 12.5px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .b { font-size: 11.5px; fill: #1f2937; }
+      .ev { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 2 4; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="28">RW lock: reader dùng chung, writer độc quyền (kiểu <tspan class="code">sync.RWMutex</tspan>)</text>
+  <text class="s" x="20" y="46">thời gian chạy từ trái sang phải</text>
+
+  <!-- mốc -->
+  <line class="ev" x1="260" y1="86" x2="260" y2="290"/><line class="ev" x1="420" y1="86" x2="420" y2="290"/><line class="ev" x1="560" y1="86" x2="560" y2="290"/>
+  <text class="s" x="260" y="78" text-anchor="middle">W gọi Lock</text>
+  <text class="s" x="420" y="78" text-anchor="middle">reader cuối thả</text>
+  <text class="s" x="560" y="78" text-anchor="middle">W thả</text>
+
+  <!-- nhãn hàng -->
+  <text class="tb" x="20" y="112">Reader 1</text>
+  <text class="tb" x="20" y="162">Reader 2</text>
+  <text class="tb" x="20" y="212">Writer</text>
+  <text class="tb" x="20" y="262">Reader 3</text>
+
+  <!-- R1 -->
+  <rect class="rd" x="110" y="94" width="230" height="26" rx="6"/><text class="b" x="225" y="112" text-anchor="middle">đang đọc</text>
+  <!-- R2 -->
+  <rect class="rd" x="170" y="144" width="250" height="26" rx="6"/><text class="b" x="295" y="162" text-anchor="middle">đang đọc, cùng lúc với Reader 1</text>
+  <!-- W -->
+  <rect class="wt" x="260" y="194" width="160" height="26" rx="6"/><text class="b" x="340" y="212" text-anchor="middle">chờ reader thả</text>
+  <rect class="wr" x="420" y="194" width="140" height="26" rx="6"/><text class="b" x="490" y="212" text-anchor="middle">ghi, độc quyền</text>
+  <!-- R3 -->
+  <rect class="wt" x="340" y="244" width="220" height="26" rx="6"/><text class="b" x="450" y="262" text-anchor="middle">RLock bị chặn: có writer đang chờ</text>
+  <rect class="rd" x="560" y="244" width="120" height="26" rx="6"/><text class="b" x="620" y="262" text-anchor="middle">đọc</text>
+  <text class="s" x="340" y="286" text-anchor="middle">Reader 3 đến</text>
+
+  <!-- chú giải -->
+  <rect class="rd" x="20" y="316" width="22" height="14" rx="4"/><text class="s" x="48" y="328">giữ read lock</text>
+  <rect class="wr" x="150" y="316" width="22" height="14" rx="4"/><text class="s" x="178" y="328">giữ write lock</text>
+  <rect class="wt" x="290" y="316" width="22" height="14" rx="4"/><text class="s" x="318" y="328">đang chờ</text>
+
+  <text class="s" x="20" y="356">Writer đang chờ chặn reader mới, nên writer không bị đói; reader đang đọc vẫn được chạy tiếp.</text>
+  <text class="s" x="20" y="374">Vì vậy không RLock lồng nhau: lần RLock thứ hai chờ writer, còn writer chờ lần thứ nhất.</text>
+</svg>
