@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi build là image bất biến; pipeline kiểm rồi ghi **digest** vào manifest, môi trường sau nhận lại đúng digest đó.",
     tradeoff: "Digest khó đọc nên cần GitOps/CI tự cập nhật; scan và ký thêm thời gian; registry thành phụ thuộc khi scale.",
   },
+  diagrams: [
+    {
+      src: "content/svg/image-delivery-digest-pipeline.svg",
+      caption: "Pipeline từ build tới deploy chốt image bằng digest sau khi push, nên tag bị đè không làm các pod chạy lẫn hai bản code.",
+      source: "https://kubernetes.io/docs/concepts/containers/images/",
+    },
+  ],
   table: {
     head: ["Bước", "Làm gì", "Vì sao"],
     rows: [

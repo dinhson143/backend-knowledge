@@ -14,6 +14,13 @@ BK.topic({
     idea: "Window function tính trên nhóm nhưng giữ nguyên từng dòng, nên xếp hạng được trong nhóm.",
     tradeoff: "Phải bọc thêm một tầng subquery hoặc CTE để lọc theo hạng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-sql-handwriting-window-top-n.svg",
+      caption: "Năm dòng lương trong một phòng ban cho thấy row_number, rank và dense_rank khác nhau ở chỗ đồng hạng, và rnk phải tính ở subquery rồi lọc ở query ngoài.",
+      source: "https://www.postgresql.org/docs/current/functions-window.html",
+    },
+  ],
   table: {
     head: ["Mệnh đề", "Lọc gì", "Bẫy"],
     rows: [

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">OFFSET 100000 đọc rồi bỏ 100.000 dòng và vẫn tính 100.020 dòng; keyset dùng điều kiện created_at, id trên index để nhảy thẳng tới vị trí rồi lấy 20 dòng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="422" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Cùng một trang ở xa: OFFSET đếm hết các dòng đứng trước, keyset nhảy thẳng tới vị trí trong index.</text>
+<rect class="grp" x="16" y="42" width="728" height="130" rx="12"/>
+<text class="hc" x="30" y="64" style="text-anchor:start">OFFSET: LIMIT 20 OFFSET 100000</text>
+<rect class="bad" x="30" y="82" width="600" height="40" rx="8"/><text class="c" x="330" y="106">đọc rồi bỏ 100.000 dòng</text>
+<rect class="ok" x="636" y="82" width="94" height="40" rx="8"/><text class="c" x="683" y="106">lấy 20 dòng</text>
+<text class="s" x="30" y="148">DB vẫn tính 100.020 dòng, nên trang càng xa càng chậm.</text>
+<rect class="grp" x="16" y="186" width="728" height="152" rx="12"/>
+<text class="hc" x="30" y="208" style="text-anchor:start">Keyset: WHERE (created_at, id) &lt; ($1, $2) ... LIMIT 20</text>
+<rect class="box" x="30" y="226" width="600" height="40" rx="8" style="stroke-dasharray:5 4"/>
+<text class="sc" x="330" y="250">không đọc: index (created_at, id) nhảy thẳng tới vị trí</text>
+<rect class="ok" x="636" y="226" width="94" height="40" rx="8"/><text class="c" x="683" y="250">lấy 20 dòng</text>
+<text class="s" x="30" y="300">($1, $2) là created_at và id của dòng cuối trang trước.</text>
+<text class="s" x="30" y="322">Trang 5000 nhanh như trang 1; id là cột duy nhất để không lặp hay sót dòng.</text>
+<rect class="warn" x="24" y="352" width="712" height="56" rx="8"/><text class="c" x="380" y="375">Khi nghi query chậm: đo bằng pg_stat_statements, xem EXPLAIN ANALYZE, rồi mới sửa.</text><text class="sc" x="380" y="393">Thêm index sai khi nguyên nhân là OFFSET lớn, thống kê cũ hay hàm bọc cột.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi cơ chế một câu hỏi: khởi động xong chưa, nhận traffic chưa, kẹt phải restart chưa, cần bao nhiêu tài nguyên.",
     tradeoff: "Probe lỏng thì pod kẹt lâu, gắt thì restart oan; mỗi con số phải đo bằng metric thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-operations-probes-lifecycle.svg",
+      caption: "Liveness và readiness chỉ chạy sau khi startup thành công, và mỗi probe thất bại dẫn tới một việc khác: kill, rút khỏi EndpointSlice, hoặc restart.",
+      source: "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    },
+  ],
   table: {
     head: ["Probe", "Thất bại thì", "Dùng để kiểm", "Đừng"],
     rows: [

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sync: 5 service nối tiếp mỗi cái 99.9% còn khoảng 99.5%, tương đương 3.6 giờ lỗi mỗi tháng thay vì 43 phút; async: Service 1 ghi message vào broker, Email, Search, Loyalty consume sau và không nằm trong đường đi của request</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="436" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Sync nhân availability của cả chuỗi; async đưa service ra khỏi đường đi của request.</text>
+<rect class="grp" x="16" y="40" width="728" height="132" rx="12"/>
+<text class="hc" x="30" y="62" style="text-anchor:start">Sync: 5 service nối tiếp, mỗi cái 99.9%</text>
+<rect class="box" x="30" y="76" width="70" height="36" rx="8"/><text class="c" x="65" y="98">Client</text>
+<rect class="box" x="124" y="76" width="96" height="36" rx="8"/><text class="c" x="172" y="98">Service 1</text>
+<text class="sc" x="172" y="128">99.9%</text>
+<line x1="100" y1="94" x2="124" y2="94" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="240" y="76" width="96" height="36" rx="8"/><text class="c" x="288" y="98">Service 2</text>
+<text class="sc" x="288" y="128">99.9%</text>
+<line x1="220" y1="94" x2="240" y2="94" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="356" y="76" width="96" height="36" rx="8"/><text class="c" x="404" y="98">Service 3</text>
+<text class="sc" x="404" y="128">99.9%</text>
+<line x1="336" y1="94" x2="356" y2="94" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="472" y="76" width="96" height="36" rx="8"/><text class="c" x="520" y="98">Service 4</text>
+<text class="sc" x="520" y="128">99.9%</text>
+<line x1="452" y1="94" x2="472" y2="94" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="box" x="588" y="76" width="96" height="36" rx="8"/><text class="c" x="636" y="98">Service 5</text>
+<text class="sc" x="636" y="128">99.9%</text>
+<line x1="568" y1="94" x2="588" y2="94" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="bad" x="30" y="136" width="700" height="28" rx="8"/><text class="c" x="380" y="154">Cả chuỗi ≈ 0.999⁵ ≈ 99.5%: ~3.6 giờ lỗi mỗi tháng, so với ~43 phút của một service</text>
+<rect class="grp" x="16" y="188" width="728" height="168" rx="12"/>
+<text class="hc" x="30" y="210" style="text-anchor:start">Async: Service 1 chỉ ghi message vào broker rồi đi tiếp</text>
+<rect class="box" x="30" y="232" width="70" height="36" rx="8"/><text class="c" x="65" y="254">Client</text>
+<rect class="box" x="130" y="232" width="100" height="36" rx="8"/><text class="c" x="180" y="254">Service 1</text>
+<rect class="warn" x="290" y="224" width="120" height="52" rx="8"/><text class="hc" x="350" y="246">Broker</text><text class="sc" x="350" y="262">phải HA</text>
+<line x1="100" y1="250" x2="130" y2="250" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="230" y1="250" x2="290" y2="250" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="260" y="242">ghi</text>
+<rect class="ok" x="520" y="214" width="130" height="32" rx="8"/><text class="c" x="585" y="234">Email</text>
+<line x1="410" y1="250" x2="520" y2="230" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="ok" x="520" y="254" width="130" height="32" rx="8"/><text class="c" x="585" y="274">Search</text>
+<line x1="410" y1="250" x2="520" y2="270" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="ok" x="520" y="294" width="130" height="32" rx="8"/><text class="c" x="585" y="314">Loyalty</text>
+<line x1="410" y1="250" x2="520" y2="310" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="680" y="244">consume</text>
+<text class="sc" x="680" y="260">sau, độc lập</text>
+<text class="s" x="30" y="304">User chỉ chờ Service 1 ghi vào broker.</text>
+<text class="s" x="30" y="324">Consumer chết thì message nằm lại ở broker chờ.</text>
+<rect class="warn" x="24" y="370" width="712" height="52" rx="8"/><text class="c" x="380" y="391">Đổi lại: eventual consistency, message trùng, lỗi nằm ở DLQ thay vì response.</text><text class="c" x="380" y="409">await một lời gọi HTTP vẫn là sync về kiến trúc: callee chết thì vẫn lỗi.</text>
+</svg>

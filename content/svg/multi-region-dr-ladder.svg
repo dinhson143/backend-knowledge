@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn chiến lược DR trên AWS: backup and restore, pilot light, warm standby, multi-site active/active; mỗi chiến lược ghi region DR đang có dữ liệu, ứng dụng, traffic và RPO RTO tương đối</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="458" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Bốn chiến lược DR: region dự phòng càng có sẵn nhiều thì RPO và RTO càng thấp, và càng tốn.</text>
+<text class="hc" x="24" y="56" style="text-anchor:start">Chiến lược</text>
+<text class="hc" x="186" y="56" style="text-anchor:start">Region DR đang có gì</text>
+<text class="hc" x="572" y="56" style="text-anchor:start">RPO / RTO</text>
+<rect class="grp" x="16" y="70" width="728" height="70" rx="10"/>
+<rect class="box" x="24" y="80" width="150" height="50" rx="8"/><text class="hc" x="99" y="109">Backup &amp; restore</text>
+<rect class="grp" x="186" y="87" width="120" height="36" rx="8"/><text class="c" x="246" y="109">backup + IaC</text>
+<rect class="box" x="314" y="87" width="120" height="36" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="374" y="109">app: dựng lại</text>
+<rect class="box" x="442" y="87" width="120" height="36" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="502" y="109">chưa nhận request</text>
+<text class="t" style="font-size:12px" x="572" y="100">RPO: bằng chu kỳ backup</text>
+<text class="s" x="572" y="120">RTO: dài nhất</text>
+<rect class="grp" x="16" y="152" width="728" height="70" rx="10"/>
+<rect class="box" x="24" y="162" width="150" height="50" rx="8"/><text class="hc" x="99" y="191">Pilot light</text>
+<rect class="ok" x="186" y="169" width="120" height="36" rx="8"/><text class="c" x="246" y="191">DB replicate</text>
+<rect class="box" x="314" y="169" width="120" height="36" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="374" y="191">app: tắt</text>
+<rect class="box" x="442" y="169" width="120" height="36" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="502" y="191">chưa nhận request</text>
+<text class="t" style="font-size:12px" x="572" y="182">RPO: độ trễ replication</text>
+<text class="s" x="572" y="202">RTO: chờ bật app</text>
+<rect class="grp" x="16" y="234" width="728" height="70" rx="10"/>
+<rect class="box" x="24" y="244" width="150" height="50" rx="8"/><text class="hc" x="99" y="273">Warm standby</text>
+<rect class="ok" x="186" y="251" width="120" height="36" rx="8"/><text class="c" x="246" y="273">DB replicate</text>
+<rect class="warn" x="314" y="251" width="120" height="36" rx="8"/><text class="c" x="374" y="273">app: chạy nhỏ</text>
+<rect class="warn" x="442" y="251" width="120" height="36" rx="8"/><text class="c" x="502" y="273">nhận traffic</text>
+<text class="t" style="font-size:12px" x="572" y="264">RPO: độ trễ replication</text>
+<text class="s" x="572" y="284">RTO: chờ scale</text>
+<rect class="grp" x="16" y="316" width="728" height="70" rx="10"/>
+<rect class="box" x="24" y="326" width="150" height="50" rx="8"/><text class="hc" x="99" y="355">Active/active</text>
+<rect class="ok" x="186" y="333" width="120" height="36" rx="8"/><text class="c" x="246" y="355">DB replicate</text>
+<rect class="ok" x="314" y="333" width="120" height="36" rx="8"/><text class="c" x="374" y="355">app: đủ</text>
+<rect class="ok" x="442" y="333" width="120" height="36" rx="8"/><text class="c" x="502" y="355">traffic thật</text>
+<text class="t" style="font-size:12px" x="572" y="346">RPO, RTO: gần 0</text>
+<text class="s" x="572" y="366">trừ lỗi dữ liệu</text>
+<rect class="grp" x="24" y="404" width="712" height="40" rx="8"/><text class="sc" x="380" y="428">Xanh: chạy đủ. Cam: chạy nhỏ. Xám nét đứt: chưa có. Pilot light chưa xử lý được request khi chưa bật app.</text>
+</svg>

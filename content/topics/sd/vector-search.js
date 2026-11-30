@@ -14,6 +14,13 @@ BK.topic({
     idea: "Sinh embedding lúc ghi, lưu vào index ANN; lúc đọc sinh embedding câu hỏi bằng cùng model rồi lấy top-k.",
     tradeoff: "Kết quả xấp xỉ, index tốn RAM, lọc `WHERE` khó, đổi model phải sinh lại toàn bộ vector.",
   },
+  diagrams: [
+    {
+      src: "content/svg/vector-search-hnsw-vs-ivf.svg",
+      caption: "HNSW đi từ tầng thưa xuống tầng dày, còn IVF chỉ quét cụm gần nhất nên với probes = 1 có thể bỏ sót vector gần hơn nằm ở cụm bên cạnh.",
+      source: "https://github.com/pgvector/pgvector",
+    },
+  ],
   table: {
     head: ["Index", "Cách làm", "Mạnh", "Yếu"],
     rows: [

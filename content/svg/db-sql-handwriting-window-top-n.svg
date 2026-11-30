@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Top 2 mức lương mỗi phòng ban: row_number, rank và dense_rank trên năm dòng lương 90, 80, 80, 70, 60 cho kết quả 1 2 3 4 5, 1 2 2 4 5 và 1 2 2 3 4; subquery tính rnk rồi query ngoài lọc rnk nhỏ hơn hoặc bằng 2</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="410" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Top 2 mức lương của một phòng ban: xếp hạng bằng window function, lọc ở query ngoài (lương là ví dụ).</text>
+<text class="codec" x="67" y="58">name</text>
+<text class="codec" x="150" y="58">salary</text>
+<text class="codec" x="250" y="58">row_number()</text>
+<text class="codec" x="340" y="58">rank()</text>
+<text class="codec" x="430" y="58">dense_rank()</text>
+<rect class="ok" x="24" y="68" width="456" height="32" rx="7"/>
+<text class="c" x="67" y="89">An</text>
+<text class="c" x="150" y="89">90</text>
+<text class="c" x="250" y="89">1</text>
+<text class="c" x="340" y="89">1</text>
+<text class="c" x="430" y="89">1</text>
+<rect class="ok" x="24" y="108" width="456" height="32" rx="7"/>
+<text class="c" x="67" y="129">Bình</text>
+<text class="c" x="150" y="129">80</text>
+<text class="c" x="250" y="129">2</text>
+<text class="c" x="340" y="129">2</text>
+<text class="c" x="430" y="129">2</text>
+<rect class="ok" x="24" y="148" width="456" height="32" rx="7"/>
+<text class="c" x="67" y="169">Chi</text>
+<text class="c" x="150" y="169">80</text>
+<text class="c" x="250" y="169">3</text>
+<text class="c" x="340" y="169">2</text>
+<text class="c" x="430" y="169">2</text>
+<rect class="grp" x="24" y="188" width="456" height="32" rx="7"/>
+<text class="c" x="67" y="209">Dũng</text>
+<text class="c" x="150" y="209">70</text>
+<text class="c" x="250" y="209">4</text>
+<text class="c" x="340" y="209">4</text>
+<text class="c" x="430" y="209">3</text>
+<rect class="grp" x="24" y="228" width="456" height="32" rx="7"/>
+<text class="c" x="67" y="249">Em</text>
+<text class="c" x="150" y="249">60</text>
+<text class="c" x="250" y="249">5</text>
+<text class="c" x="340" y="249">5</text>
+<text class="c" x="430" y="249">4</text>
+<rect class="box" x="520" y="68" width="216" height="72" rx="8"/><text class="hc" x="628" y="91">Subquery: tính rnk</text><text class="sc" x="628" y="108">window function chạy ở SELECT,</text><text class="sc" x="628" y="125">giữ nguyên từng dòng</text>
+<line x1="628" y1="140" x2="628" y2="172" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<rect class="ok" x="520" y="172" width="216" height="72" rx="8"/><text class="hc" x="628" y="195">Query ngoài: lọc</text><text class="codec" x="628" y="212">WHERE rnk &lt;= 2</text><text class="sc" x="628" y="229">dense_rank: đồng lương lấy hết</text>
+<text class="s" x="24" y="288">Xanh: các dòng còn lại với dense_rank() &lt;= 2 (An, Bình, Chi); xám bị lọc bỏ.</text>
+<text class="t" x="24" y="318">row_number đánh số liên tục; rank đồng hạng rồi nhảy số; dense_rank đồng hạng không nhảy.</text>
+<text class="t" x="24" y="342">Hai người đồng hạng 2: rank cho người sau hạng 4, dense_rank cho hạng 3.</text>
+<rect class="warn" x="24" y="360" width="712" height="36" rx="8"/><text class="c" x="380" y="382">Không lọc rnk ngay ở WHERE cùng cấp SELECT: WHERE chạy trước SELECT nên chưa có rnk.</text>
+</svg>

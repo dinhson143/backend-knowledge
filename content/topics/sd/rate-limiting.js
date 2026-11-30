@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt hạn mức mỗi key, đếm ở cửa vào trước backend, trả 429 kèm thời gian nên chờ.",
     tradeoff: "Đếm chính xác trên nhiều instance cần Redis dùng chung, thêm round-trip; đếm cục bộ thì hạn mức nhân theo số instance.",
   },
+  diagrams: [
+    {
+      src: "content/svg/rate-limiting-fixed-vs-sliding-window.svg",
+      caption: "Fixed window hạn 10 mỗi 10 giây để lọt 20 request trong 2 giây ở ranh giới, còn sliding window counter ước lượng 42 × 0.75 + 18 = 49.5 chỉ bằng hai bộ đếm.",
+      source: "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/",
+    },
+  ],
   table: {
     head: ["Thuật toán", "Trạng thái mỗi key", "Burst", "Dùng khi"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cắt theo việc nghiệp vụ ổn định: catalog, inventory, order, delivery; mỗi service giữ dữ liệu của mình.",
     tradeoff: "Tìm đúng ranh giới cần hiểu nghiệp vụ, và truy vấn hay transaction xuyên service trở nên khó.",
   },
+  diagrams: [
+    {
+      src: "content/svg/service-decomposition-layer-vs-capability.svg",
+      caption: "Cắt theo tầng làm một tính năng chạm cả service API, logic và DB, cắt theo nghiệp vụ thì chỉ chạm service sở hữu nó; ba dấu hiệu tách sai nằm bên dưới.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries",
+    },
+  ],
   table: {
     head: ["Cách cắt", "Câu hỏi để cắt", "Ví dụ", "Điểm mạnh"],
     rows: [

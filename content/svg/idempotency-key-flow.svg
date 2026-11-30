@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Idempotency key: server ghi key cùng transaction với việc trừ tiền; response lần đầu bị mất, client gửi lại cùng key và nhận đúng response đã lưu, không trừ tiền lần hai</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Gửi lại cùng một key thì nhận đúng kết quả lần đầu, không trừ tiền lần hai.</text>
+<rect class="box" x="50" y="40" width="120" height="30" rx="8"/><text class="hc" x="110" y="59">Client</text>
+<line x1="110" y1="70" x2="110" y2="372" style="stroke:#cbd5e1;stroke-width:1.2;stroke-dasharray:4 4"/>
+<rect class="box" x="320" y="40" width="120" height="30" rx="8"/><text class="hc" x="380" y="59">Server</text>
+<line x1="380" y1="70" x2="380" y2="372" style="stroke:#cbd5e1;stroke-width:1.2;stroke-dasharray:4 4"/>
+<rect class="box" x="590" y="40" width="120" height="30" rx="8"/><text class="hc" x="650" y="59">Database</text>
+<line x1="650" y1="70" x2="650" y2="372" style="stroke:#cbd5e1;stroke-width:1.2;stroke-dasharray:4 4"/>
+<line x1="110" y1="100" x2="380" y2="100" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="245" y="94">POST /charges 100.000đ, key K</text>
+<line x1="380" y1="132" x2="650" y2="132" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="515" y="126">1 transaction: key K + trừ tiền</text>
+<text class="s" style="text-anchor:end" x="644" y="148">lưu cả response</text>
+<line x1="650" y1="172" x2="380" y2="172" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="515" y="166">commit</text>
+<line x1="380" y1="212" x2="110" y2="212" style="stroke:#d64545;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="245" y="206">response mất: client timeout</text>
+<rect class="bad" x="118" y="218" width="90" height="22" rx="6"/><text class="c" x="163" y="233">timeout</text>
+<line x1="110" y1="270" x2="380" y2="270" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="245" y="264">gửi lại, cùng key K</text>
+<line x1="380" y1="298" x2="650" y2="298" style="stroke:#64748b;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="515" y="292">tra key K</text>
+<line x1="650" y1="322" x2="380" y2="322" style="stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="sc" x="515" y="316">đã có, kèm response</text>
+<line x1="380" y1="352" x2="110" y2="352" style="stroke:#14a37f;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="sc" x="245" y="346">trả response lần đầu, không trừ lần hai</text>
+<rect class="warn" x="24" y="388" width="232" height="66" rx="8"/><text class="hc" x="140" y="409">Cùng key, khác body</text><text class="sc" x="140" y="425">báo lỗi (bản nháp IETF</text><text class="sc" x="140" y="441">đề xuất 422)</text>
+<rect class="warn" x="264" y="388" width="232" height="66" rx="8"/><text class="hc" x="380" y="409">Cùng key, đồng thời</text><text class="sc" x="380" y="425">INSERT trùng khoá thì chờ,</text><text class="sc" x="380" y="441">hoặc trả 409</text>
+<rect class="warn" x="504" y="388" width="232" height="66" rx="8"/><text class="hc" x="620" y="409">Key hết hạn</text><text class="sc" x="620" y="425">Stripe có thể xoá sau 24 giờ,</text><text class="sc" x="620" y="441">gửi lại sau đó là request mới</text>
+</svg>

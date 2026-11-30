@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">HNSW đi từ tầng thưa xuống tầng dày để tới vector gần query; IVF quét một cụm gần nhất với probes bằng 1 nên có thể bỏ sót vector gần hơn ở cụm bên cạnh; tăng ef_search hoặc probes thì recall tăng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="416" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Cả hai đều xấp xỉ: HNSW đi từ tầng thưa xuống dày, IVF chỉ quét vài cụm gần nhất.</text>
+<rect class="grp" x="16" y="40" width="356" height="292" rx="12"/>
+<rect class="grp" x="388" y="40" width="356" height="292" rx="12"/>
+<text class="hc" x="30" y="62" style="text-anchor:start">HNSW: đồ thị nhiều tầng</text>
+<text class="hc" x="402" y="62" style="text-anchor:start">IVF: cụm, quét probes cụm gần nhất</text>
+<text class="s" x="30" y="116">Tầng 2</text>
+<text class="s" x="30" y="176">Tầng 1</text>
+<text class="s" x="30" y="236">Tầng 0</text>
+<circle cx="100" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="128" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="156" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="184" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="212" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="240" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="268" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="296" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="324" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="352" cy="232" r="3.5" style="fill:#64748b"/>
+<circle cx="128" cy="172" r="3.5" style="fill:#64748b"/>
+<circle cx="212" cy="172" r="3.5" style="fill:#64748b"/>
+<circle cx="296" cy="172" r="3.5" style="fill:#64748b"/>
+<circle cx="352" cy="172" r="3.5" style="fill:#64748b"/>
+<circle cx="212" cy="112" r="3.5" style="fill:#64748b"/>
+<circle cx="352" cy="112" r="3.5" style="fill:#64748b"/>
+<path d="M212 112 H348" style="fill:none;stroke:#14a37f;stroke-width:1.5" marker-end="url(#a)"/>
+<path d="M352 116 V168" style="fill:none;stroke:#14a37f;stroke-width:1.5" marker-end="url(#a)"/>
+<path d="M348 172 H300" style="fill:none;stroke:#14a37f;stroke-width:1.5" marker-end="url(#a)"/>
+<path d="M296 176 V228" style="fill:none;stroke:#14a37f;stroke-width:1.5" marker-end="url(#a)"/>
+<circle cx="296" cy="232" r="6" style="fill:#14a37f"/>
+<path d="M305 268 L312 275 L305 282 L298 275 Z" style="fill:#2563eb"/>
+<text class="s" x="326" y="279">q</text>
+<line x1="305" y1="266" x2="299" y2="240" style="stroke:#2563eb;stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#a)"/>
+<text class="s" x="30" y="294">Số bước ~ logarit theo số vector.</text>
+<text class="s" x="30" y="310">Duyệt đồ thị đọc ngẫu nhiên, nên cần RAM.</text>
+<text class="s" x="30" y="326">Mặc định: ef_search 40, m 16, ef_construction 64.</text>
+<circle class="grp" cx="480" cy="105" r="44"/>
+<circle class="grp" cx="620" cy="105" r="40"/>
+<circle class="ok" cx="480" cy="225" r="44"/>
+<circle class="grp" cx="620" cy="225" r="40"/>
+<circle cx="460" cy="90" r="3.5" style="fill:#64748b"/>
+<circle cx="490" cy="85" r="3.5" style="fill:#64748b"/>
+<circle cx="470" cy="115" r="3.5" style="fill:#64748b"/>
+<circle cx="450" cy="110" r="3.5" style="fill:#64748b"/>
+<circle cx="500" cy="140" r="5" style="fill:#d64545"/>
+<circle cx="610" cy="95" r="3.5" style="fill:#64748b"/>
+<circle cx="635" cy="100" r="3.5" style="fill:#64748b"/>
+<circle cx="625" cy="120" r="3.5" style="fill:#64748b"/>
+<circle cx="600" cy="115" r="3.5" style="fill:#64748b"/>
+<circle cx="470" cy="205" r="3.5" style="fill:#64748b"/>
+<circle cx="495" cy="215" r="3.5" style="fill:#64748b"/>
+<circle cx="460" cy="240" r="3.5" style="fill:#64748b"/>
+<circle cx="500" cy="245" r="3.5" style="fill:#64748b"/>
+<circle cx="445" cy="225" r="3.5" style="fill:#64748b"/>
+<circle cx="610" cy="215" r="3.5" style="fill:#64748b"/>
+<circle cx="635" cy="225" r="3.5" style="fill:#64748b"/>
+<circle cx="620" cy="245" r="3.5" style="fill:#64748b"/>
+<circle cx="600" cy="235" r="3.5" style="fill:#64748b"/>
+<path d="M500 158 L507 165 L500 172 L493 165 Z" style="fill:#2563eb"/>
+<text class="s" x="516" y="169">q</text>
+<text class="s" x="560" y="150">bỏ sót: gần q hơn nhưng</text>
+<text class="s" x="560" y="166">nằm ở cụm không được quét</text>
+<line x1="558" y1="152" x2="508" y2="142" style="stroke:#d64545;stroke-width:1.5" marker-end="url(#a)"/>
+<text class="s" x="402" y="304">probes = 1 (mặc định): chỉ quét cụm xanh gần nhất.</text>
+<text class="s" x="402" y="322">Tăng probes thì recall tăng, chậm hơn.</text>
+<rect class="warn" x="24" y="346" width="712" height="56" rx="8"/><text class="c" x="380" y="369">ANN không báo khi bỏ sót nên phải đo recall@k trên tập mẫu.</text><text class="c" x="380" y="387">Tăng ef_search hoặc probes lúc truy vấn thì recall tăng, chậm hơn, không cần build lại.</text>
+</svg>

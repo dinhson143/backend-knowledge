@@ -14,6 +14,13 @@ BK.topic({
     idea: "Việc user phải biết ngay thì gọi sync có timeout; việc chỉ cần xảy ra sau thì phát event lên broker.",
     tradeoff: "Async làm dữ liệu lệch tạm thời, thêm broker HA, message trùng, và lỗi nằm ở DLQ thay vì response.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sync-vs-async-comm-chain-availability.svg",
+      caption: "Năm service sync nối tiếp mỗi cái 99.9% chỉ còn khoảng 99.5%, còn async đưa service ra khỏi đường đi của request nên không nhân vào availability.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Sync (REST, gRPC)", "Async (queue, event stream)"],
     rows: [

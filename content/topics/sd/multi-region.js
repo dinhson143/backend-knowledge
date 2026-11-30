@@ -14,6 +14,13 @@ BK.topic({
     idea: "Sao dữ liệu sang region khác, dựng sẵn hạ tầng theo RTO, chuyển traffic bằng DNS hoặc anycast.",
     tradeoff: "RPO/RTO càng thấp càng tốn hạ tầng thường trực; nhiều hệ thống chỉ cần multi-AZ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/multi-region-dr-ladder.svg",
+      caption: "Bốn chiến lược DR xếp từ backup đến active/active: region dự phòng có sẵn càng nhiều (dữ liệu, ứng dụng, traffic) thì RPO và RTO càng thấp.",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    },
+  ],
   table: {
     head: ["Chiến lược", "Region DR có gì", "RPO / RTO (tương đối)", "Khi nào chọn"],
     rows: [

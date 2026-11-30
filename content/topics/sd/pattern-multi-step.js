@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia thành bước nhỏ, ghép bằng vài khối chuẩn, mỗi bước có cách retry hoặc cách bù.",
     tradeoff: "Mất ACID chung: phải tự viết bước bù và chịu trạng thái trung gian người khác nhìn thấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-multi-step-saga-pivot.svg",
+      caption: "Saga có pivot: lỗi trước hoặc tại pivot thì chạy bước bù ngược lại, sau pivot chỉ retry tới khi xong, và mỗi bước phải chịu được chạy nhiều lần.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+    },
+  ],
   table: {
     head: ["Khối", "Làm gì", "Celery", "Step Functions"],
     rows: [

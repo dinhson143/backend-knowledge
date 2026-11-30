@@ -14,6 +14,13 @@ BK.topic({
     idea: "Muốn làm leader phải nhận phiếu của đa số cho một term mới; ghi chỉ commit khi đa số đã lưu.",
     tradeoff: "Mỗi lần ghi tốn round-trip tới đa số; mất đa số thì cluster **ngừng nhận ghi** (chọn C hơn A).",
   },
+  diagrams: [
+    {
+      src: "content/svg/consensus-raft-quorum.svg",
+      caption: "Leader chỉ commit entry khi 3 trên 5 node đã lưu, và hai đa số bất kỳ luôn có node chung nên không thể quyết định trái ngược.",
+      source: "https://raft.github.io/raft.pdf",
+    },
+  ],
   table: {
     head: ["Số node", "Quorum (đa số)", "Chịu được node chết", "Ghi chú"],
     rows: [

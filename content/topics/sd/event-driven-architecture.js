@@ -14,6 +14,13 @@ BK.topic({
     idea: "Order chỉ phát `OrderPlaced`; ai cần thì subscribe, Order không biết họ tồn tại.",
     tradeoff: "Luồng nghiệp vụ không nằm trong code nào, debug phải ghép log nhiều service bằng correlation ID.",
   },
+  diagrams: [
+    {
+      src: "content/svg/event-driven-architecture-notification-vs-carried.svg",
+      caption: "Event notification chỉ mang id nên Shipping phải gọi ngược Order, còn event-carried state transfer mang đủ dữ liệu nên Shipping giữ bản sao và không gọi ngược.",
+      source: "https://martinfowler.com/articles/201701-event-driven.html",
+    },
+  ],
   table: {
     head: ["Kiểu (Fowler)", "Event mang gì", "Lợi", "Giá"],
     rows: [

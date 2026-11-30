@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời probe của một container: startupProbe chạy trước (5 giây nhân 24 lần là 2 phút), sau khi thành công readinessProbe và livenessProbe chạy suốt; startup thất bại thì kill container, readiness thất bại thì rút khỏi EndpointSlice, liveness thất bại thì restart</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .warn { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="t" x="24" y="27">Ba probe chạy ở ba giai đoạn khác nhau và thất bại thì kubelet làm ba việc khác nhau.</text>
+<text class="sc" x="350" y="58">startup thành công</text>
+<line x1="350" y1="64" x2="350" y2="232" style="stroke:#cbd5e1;stroke-width:1.2;stroke-dasharray:4 4"/>
+<text class="codec" x="24" y="98" style="text-anchor:start">startupProbe</text>
+<text class="codec" x="24" y="148" style="text-anchor:start">readinessProbe</text>
+<text class="codec" x="24" y="198" style="text-anchor:start">livenessProbe</text>
+<rect class="warn" x="170" y="76" width="180" height="34" rx="8"/><text class="c" x="260" y="97">5 s × 24 lần = 2 phút</text>
+<rect class="box" x="350" y="76" width="386" height="34" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="543" y="98">dừng sau khi thành công</text>
+<rect class="box" x="170" y="126" width="180" height="34" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="260" y="148">chưa chạy</text>
+<rect class="ok" x="350" y="126" width="386" height="34" rx="8"/><text class="c" x="543" y="147">chạy suốt vòng đời container</text>
+<rect class="box" x="170" y="176" width="180" height="34" rx="8" style="stroke-dasharray:4 4;fill:#f8fafc"/><text class="sc" x="260" y="198">chưa chạy</text>
+<rect class="ok" x="350" y="176" width="386" height="34" rx="8"/><text class="c" x="543" y="197">chạy suốt; mặc định 10 s × 3 lần = 30 s</text>
+<rect class="bad" x="24" y="266" width="232" height="82" rx="8"/><text class="hc" x="140" y="294">Startup thất bại</text><text class="sc" x="140" y="311">kill container,</text><text class="sc" x="140" y="328">áp restart policy</text>
+<rect class="warn" x="264" y="266" width="232" height="82" rx="8"/><text class="hc" x="380" y="294">Readiness thất bại</text><text class="sc" x="380" y="311">rút khỏi EndpointSlice,</text><text class="sc" x="380" y="328">không restart</text>
+<rect class="bad" x="504" y="266" width="232" height="82" rx="8"/><text class="hc" x="620" y="294">Liveness thất bại</text><text class="sc" x="620" y="311">kubelet restart container;</text><text class="sc" x="620" y="328">chỉ dành cho kẹt không tự thoát</text>
+<rect class="warn" x="24" y="362" width="712" height="52" rx="8"/><text class="c" x="380" y="383">Liveness đừng kiểm DB: DB chậm làm mọi pod cùng restart (cascading failure).</text><text class="c" x="380" y="401">timeoutSeconds mặc định 1 s dễ vượt khi GC dừng hay CPU bị throttle.</text>
+</svg>

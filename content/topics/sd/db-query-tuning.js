@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo trước, sửa sau: tìm câu tốn nhất, lấy plan thật, sửa đúng nguyên nhân.",
     tradeoff: "Mỗi index làm chậm mọi lần ghi, và plan tốt hôm nay có thể đổi khi dữ liệu lớn lên.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-query-tuning-offset-keyset.svg",
+      caption: "OFFSET 100000 vẫn tính 100.020 dòng để lấy 20 dòng, còn keyset dùng index (created_at, id) nhảy thẳng tới vị trí của trang.",
+      source: "https://www.postgresql.org/docs/current/queries-limit.html",
+    },
+  ],
   table: {
     head: ["Node trong plan", "Nghĩa", "Khi nào là dấu hiệu xấu"],
     rows: [
