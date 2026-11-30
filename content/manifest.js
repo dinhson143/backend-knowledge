@@ -59,6 +59,7 @@
     "content/topics/sd/multi-region.js",
     "content/topics/sd/db-locking.js",
     "content/topics/sd/consensus.js",
+    "content/topics/sd/pattern-contention.js",
     "content/topics/sd/vector-search.js",
     "content/topics/sd/deployment-safety.js",
     "content/topics/sd/sync-vs-async-comm.js",
