@@ -37,8 +37,8 @@ BK.topic({
       why: "Không ai nhận được ack thì M coi node đó hỏng. Ping gián tiếp tránh kết luận sai khi chỉ đường mạng giữa M và node đích có vấn đề.",
     },
     {
-      t: "**Suspicion**: node không phản hồi chỉ bị \"nghi ngờ\" trước; hết thời gian chờ mới bị coi hỏng, trả lời kịp thì hồi phục.",
-      why: "Timeout dài làm giảm báo nhầm nhưng tăng thời gian phát hiện; đây là điều chỉnh cốt lõi.",
+      t: "**Suspicion**: node không phản hồi chỉ bị \"nghi ngờ\" trước, hết thời gian chờ mới bị coi hỏng.",
+      why: "Node trả lời kịp trong thời gian chờ thì hồi phục. Timeout dài làm giảm báo nhầm nhưng tăng thời gian phát hiện; đây là điều chỉnh cốt lõi.",
     },
     {
       t: "**Tin lan kèm gói ping và ack**, không cần multicast riêng. Độ trễ lan tin tăng theo logarit số node.",
@@ -58,7 +58,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói rõ gossip cho cuối cùng nhất quán chứ không tức thì, nên dùng cho thành viên cụm, không cho dữ liệu cần đồng thuận (xem `consensus`).",
+    {
+      t: "Nói rõ gossip chỉ cuối cùng nhất quán, nên dùng cho thành viên cụm, không dùng cho dữ liệu cần đồng thuận.",
+      why: "Tin lan dần qua từng vòng gossip nên có khoảng thời gian các node thấy cụm khác nhau. Dữ liệu cần đồng thuận thì cần thứ tự và đa số, xem `consensus`.",
+    },
   ],
   cards: [
     ["Cassandra biết node nào sống bằng cách nào?", "Gossip mỗi giây trao đổi heartbeat; mỗi node chạy Phi Accrual Failure Detector và tự quyết, không lan trạng thái UP/DOWN."],

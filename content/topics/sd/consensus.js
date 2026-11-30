@@ -38,8 +38,8 @@ BK.topic({
       why: "Ngẫu nhiên để không ai cùng ứng cử rồi chia phiếu. etcd mặc định heartbeat `100ms`, election timeout `1000ms`, ít nhất 10 lần RTT (https://etcd.io/docs/v3.5/tuning/).",
     },
     {
-      t: "**Log replication** — entry **commit** khi đa số đã lưu, rồi mới áp vào state machine. Mọi node áp cùng chuỗi lệnh theo cùng thứ tự.",
-      why: "Entry đã commit nằm trên ít nhất một node của mọi đa số tương lai, nên leader sau nào cũng gặp nó.",
+      t: "**Log replication** — entry **commit** khi đa số đã lưu, rồi mới áp vào state machine.",
+      why: "Mọi node áp cùng chuỗi lệnh theo cùng thứ tự nên state machine giống nhau. Entry đã commit nằm trên ít nhất một node của mọi đa số tương lai, nên leader sau nào cũng gặp nó.",
     },
     {
       t: "**Election restriction** — chỉ bầu cho candidate có log **ít nhất mới bằng** mình. Leader mới luôn có mọi entry đã commit.",

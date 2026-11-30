@@ -26,8 +26,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Overfitting**: model nhớ tập train quá sát nên dự đoán kém trên dữ liệu mới; đường loss train giảm trong khi loss validation tăng (https://developers.google.com/machine-learning/crash-course/overfitting/overfitting).",
-      why: "Hai đường loss tách nhau là dấu hiệu rõ nhất; model khớp tốt thì hai đường có hình dạng giống nhau.",
+      t: "**Overfitting**: model nhớ tập train quá sát nên dự đoán kém trên dữ liệu mới.",
+      why: "Dấu hiệu là loss train giảm trong khi loss validation tăng (https://developers.google.com/machine-learning/crash-course/overfitting/overfitting). Hai đường loss tách nhau là dấu hiệu rõ nhất; model khớp tốt thì hai đường có hình dạng giống nhau.",
     },
     {
       t: "**Data leakage**: mẫu train trùng trong validation hoặc test làm điểm đo cao giả. Xoá mẫu trùng sau khi chia, trước khi đánh giá (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",

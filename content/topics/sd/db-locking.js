@@ -48,8 +48,8 @@ BK.topic({
       why: "Muốn vào hàng chờ khoá thì chính bạn cũng phải đọc bằng `FOR UPDATE`. `UPDATE` thường chỉ lấy `FOR NO KEY UPDATE`, nên tự viết `FOR UPDATE` là khoá chặt hơn cần.",
     },
     {
-      t: "**Deadlock** — T1 khoá A chờ B, T2 khoá B chờ A. DB huỷ một bên. Phòng: **khoá theo thứ tự cố định** và retry.",
-      why: "Ai cũng khoá A trước B thì vòng chờ không hình thành. Chuyển tiền: luôn khoá tài khoản id nhỏ trước.",
+      t: "**Deadlock** — hai transaction chờ khoá của nhau, DB huỷ một bên. Phòng: **khoá theo thứ tự cố định** và retry.",
+      why: "T1 khoá A chờ B, T2 khoá B chờ A thì không bên nào tiến được. Ai cũng khoá A trước B thì vòng chờ không hình thành. Chuyển tiền: luôn khoá tài khoản id nhỏ trước.",
     },
     {
       t: "**PostgreSQL kiểm deadlock sau `deadlock_timeout`** (mặc định `1s`, https://www.postgresql.org/docs/current/runtime-config-locks.html). `lock_timeout`, `statement_timeout` mặc định `0`, tức chờ vô hạn (https://www.postgresql.org/docs/current/runtime-config-client.html).",

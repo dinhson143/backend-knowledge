@@ -33,7 +33,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Config là thứ khác nhau giữa các lần deploy**: địa chỉ database, dịch vụ ngoài, hostname. Wiring nội bộ không đổi thì để trong code.",
+      t: "**Config khác nhau giữa các deploy**: địa chỉ database, dịch vụ ngoài, hostname. Wiring nội bộ không đổi thì để trong code.",
       why: "Phép thử: có thể mở mã nguồn ngay bây giờ mà không lộ thông tin đăng nhập không?",
     },
     {
