@@ -55,7 +55,7 @@ window.ROADMAP = [
     ] },
   { id: "cs", title: "Nền tảng CS", goal: "Học xong bạn giải thích được process, thread, I/O và viết code chạy đồng thời không race, không deadlock.", parallel: true,
     parts: [
-      { id: "cs.process", title: "Process, Thread & Memory", topics: ["os-process-lifecycle", "thr-thread-vs-process", "os-context-switch", "os-memory-layout", "os-virtual-memory"] },
+      { id: "cs.process", title: "Process, Thread & Memory", topics: ["os-process-lifecycle", "thr-thread-vs-process", "os-context-switch", "os-memory-layout", "os-virtual-memory", "os-syscall-kernel-mode", "os-scheduling", "code-memory-gc"] },
       { id: "cs.thread", title: "Thread trong thực tế", topics: ["thr-io-vs-cpu-bound", "thr-thread-pool", "thr-green-threads"] },
       { id: "cs.io", title: "I/O & hệ điều hành", topics: ["os-file-descriptors", "io-blocking-models", "io-epoll-kqueue", "io-reactor-proactor", "io-buffering-fsync", "os-signals-shutdown"] },
       { id: "cs.concurrency", title: "Concurrency", topics: ["conc-race-condition", "concurrency", "conc-livelock-starvation", "conc-atomic-cas", "conc-memory-model", "conc-classic-problems"] },
