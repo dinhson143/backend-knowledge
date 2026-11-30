@@ -183,7 +183,7 @@ h2 { font-size: var(--step-4); line-height: 1.35; margin: 32px 0 10px; }
 
 /* ── Tables ── */
 /* Bảng cuộn ngang: bóng ở mép còn nội dung (lớp "local" che bóng khi đã cuộn tới mép) */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
+.table-wrap { container: tbl / inline-size; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
   background:
     linear-gradient(to right, var(--surface) 30%, transparent) left / 32px 100% no-repeat local,
     linear-gradient(to left, var(--surface) 30%, transparent) right / 32px 100% no-repeat local,
@@ -806,8 +806,8 @@ tr.has-why td { border-bottom: 0; padding-bottom: var(--space-2); }
 tr.why-row td { padding: 0 14px 14px 14px; border-bottom: 1px solid var(--border); }
 tr.why-row .why { margin: 0; max-width: 72ch; }
 body.hide-why tr.has-why td { padding-bottom: var(--space-3); }
-/* D596: màn hẹp, bảng thành thẻ (mỗi hàng một thẻ, nhãn cột trên mỗi ô), không cuộn ngang */
-@media (max-width: 640px) {
+/* D596 + D813: bảng thành thẻ khi *khung bảng* hẹp (container query trên .table-wrap), không phải khi màn hẹp: cột bài ở 861–1000px cũng gọn. Mỗi hàng một thẻ, nhãn cột trên mỗi ô, không cuộn ngang. role tường minh (D622) giữ ngữ nghĩa. 606px = 640px màn - 2×16 lề - 2 viền (đúng ngưỡng cũ trên điện thoại). */
+@container tbl (max-width: 606px) {
   .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: auto; min-width: 0 !important; }
   .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tbl tr:not(.why-row) { padding: 14px 14px 4px; border-top: 1px solid var(--border); }
