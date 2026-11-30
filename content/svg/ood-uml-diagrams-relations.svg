@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sáu loại đường nối UML 2.5.1 trên ví dụ đặt hàng: Customer aggregation Order (thoi rỗng), Order composition OrderLine (thoi đặc, 1 và 1..*), Order dependency TaxCalculator (nét đứt mũi tên mở), Payment association một chiều tới Order, CardPayment generalization Payment (tam giác rỗng nét liền), Payment realization interface Refundable (tam giác rỗng nét đứt)</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.4"/></marker>
+    <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <marker id="diaf" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#334155" stroke="#334155" stroke-width="1.3"/></marker>
+    <style>
+      .cls { fill: #ffffff; stroke: #334155; stroke-width: 1.3; }
+      .hd { fill: #e8f0fe; stroke: #334155; stroke-width: 1.3; }
+      .sep { stroke: #334155; stroke-width: 1; }
+      .ln { stroke: #334155; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 6 4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .cn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+      .st { font-size: 11px; fill: #475569; }
+      .mem { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .rel { font-size: 12px; font-weight: 650; fill: #2563eb; }
+      .mul { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #b45309; font-weight: 600; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Sáu loại đường nối trên một ví dụ đặt hàng (UML 2.5.1)</text>
+
+  <!-- Customer -->
+  <rect class="cls" x="20" y="78" width="150" height="64"/>
+  <rect class="hd" x="20" y="78" width="150" height="24"/>
+  <text class="cn" x="95" y="95" text-anchor="middle">Customer</text>
+  <text class="mem" x="28" y="120">-name: str</text>
+  <text class="mem" x="28" y="135">-email: str</text>
+
+  <!-- Order -->
+  <rect class="cls" x="270" y="60" width="190" height="112"/>
+  <rect class="hd" x="270" y="60" width="190" height="24"/>
+  <text class="cn" x="365" y="77" text-anchor="middle">Order</text>
+  <text class="mem" x="278" y="102">-id: str</text>
+  <text class="mem" x="278" y="117">-status: Status</text>
+  <line class="sep" x1="270" y1="125" x2="460" y2="125"/>
+  <text class="mem" x="278" y="143">+add_line(item, qty)</text>
+  <text class="mem" x="278" y="160">+total(calc)</text>
+
+  <!-- TaxCalculator -->
+  <rect class="cls" x="580" y="78" width="160" height="64"/>
+  <rect class="hd" x="580" y="78" width="160" height="24"/>
+  <text class="cn" x="660" y="95" text-anchor="middle">TaxCalculator</text>
+  <text class="mem" x="588" y="127">+tax(amount)</text>
+
+  <!-- OrderLine -->
+  <rect class="cls" x="20" y="262" width="170" height="64"/>
+  <rect class="hd" x="20" y="262" width="170" height="24"/>
+  <text class="cn" x="105" y="279" text-anchor="middle">OrderLine</text>
+  <text class="mem" x="28" y="304">-qty: int</text>
+  <text class="mem" x="28" y="319">-price: int</text>
+
+  <!-- Payment -->
+  <rect class="cls" x="320" y="262" width="190" height="72"/>
+  <rect class="hd" x="320" y="262" width="190" height="38"/>
+  <text class="st" x="415" y="276" text-anchor="middle">{abstract}</text>
+  <text class="cn" x="415" y="293" text-anchor="middle" font-style="italic">Payment</text>
+  <text class="mem" x="328" y="318">-amount: int</text>
+
+  <!-- Refundable -->
+  <rect class="cls" x="580" y="262" width="160" height="72"/>
+  <rect class="hd" x="580" y="262" width="160" height="38"/>
+  <text class="st" x="660" y="276" text-anchor="middle">«interface»</text>
+  <text class="cn" x="660" y="293" text-anchor="middle">Refundable</text>
+  <text class="mem" x="588" y="321">+refund()</text>
+
+  <!-- CardPayment -->
+  <rect class="cls" x="320" y="402" width="190" height="50"/>
+  <rect class="hd" x="320" y="402" width="190" height="24"/>
+  <text class="cn" x="415" y="419" text-anchor="middle">CardPayment</text>
+  <text class="mem" x="328" y="443">+charge()</text>
+
+  <!-- 1. Aggregation: Customer (whole) ◇—— Order -->
+  <path class="ln" d="M170,110 L268,110" marker-start="url(#dia)"/>
+  <text class="rel" x="196" y="102">Aggregation</text>
+  <text class="mul" x="194" y="126">1</text>
+  <text class="mul" x="256" y="126">*</text>
+
+  <!-- 2. Composition: Order ◆—— OrderLine -->
+  <path class="ln" d="M300,172 L300,216 L105,216 L105,260" marker-start="url(#diaf)"/>
+  <text class="rel" x="140" y="208">Composition</text>
+  <text class="mul" x="306" y="202">1</text>
+  <text class="mul" x="112" y="250">1..*</text>
+
+  <!-- 3. Dependency: Order ┄┄> TaxCalculator -->
+  <path class="ln dash" d="M460,110 L578,110" marker-end="url(#open)"/>
+  <text class="rel" x="476" y="102">Dependency</text>
+  <text class="s" x="468" y="128">dùng qua tham số</text>
+
+  <!-- 4. Association một chiều: Payment ——> Order -->
+  <path class="ln" d="M430,262 L430,174" marker-end="url(#open)"/>
+  <text class="rel" x="438" y="214">Association</text>
+  <text class="s" x="438" y="230">Payment biết Order</text>
+  <text class="mul" x="438" y="190">1</text>
+  <text class="mul" x="438" y="256">0..1</text>
+
+  <!-- 5. Generalization: CardPayment ——▷ Payment -->
+  <path class="ln" d="M415,402 L415,336" marker-end="url(#tri)"/>
+  <text class="rel" x="424" y="376">Generalization</text>
+
+  <!-- 6. Realization: Payment ┄┄▷ Refundable -->
+  <path class="ln dash" d="M510,298 L578,298" marker-end="url(#tri)"/>
+  <text class="rel" x="514" y="290" style="font-size:11px">Realization</text>
+
+  <!-- Chú giải -->
+  <rect x="20" y="468" width="720" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g>
+    <path class="ln" d="M60,490 L110,490" marker-start="url(#dia)"/>
+    <text class="t" x="124" y="494"><tspan font-weight="650">Thoi rỗng</tspan> phía tổng thể: nhóm lỏng, nói rõ ai xoá</text>
+    <path class="ln" d="M60,516 L110,516" marker-start="url(#diaf)"/>
+    <text class="t" x="124" y="520"><tspan font-weight="650">Thoi đặc</tspan>: part thuộc một whole, xoá cùng</text>
+    <path class="ln" d="M40,542 L108,542" marker-end="url(#open)"/>
+    <text class="t" x="124" y="546"><tspan font-weight="650">Nét liền, mũi tên mở</tspan>: giữ tham chiếu, đi theo chiều mũi tên</text>
+    <path class="ln dash" d="M40,568 L108,568" marker-end="url(#open)"/>
+    <text class="t" x="124" y="572"><tspan font-weight="650">Nét đứt, mũi tên mở</tspan>: dùng tạm (dependency)</text>
+    <path class="ln" d="M470,490 L538,490" marker-end="url(#tri)"/>
+    <text class="t" x="552" y="494"><tspan font-weight="650">Tam giác, nét liền</tspan>: kế thừa</text>
+    <path class="ln dash" d="M470,516 L538,516" marker-end="url(#tri)"/>
+    <text class="t" x="552" y="520"><tspan font-weight="650">Tam giác, nét đứt</tspan>: implement</text>
+    <text class="s" x="470" y="546">Multiplicity ở đầu đường nối:</text>
+    <text class="s" x="470" y="564"><tspan class="mul" style="font-size:11.5px">1..*</tspan> ít nhất một, <tspan class="mul" style="font-size:11.5px">*</tspan> = <tspan class="mul" style="font-size:11.5px">0..*</tspan></text>
+  </g>
+</svg>

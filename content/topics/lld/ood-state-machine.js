@@ -14,6 +14,13 @@ BK.topic({
     idea: "Viết bảng chuyển trạng thái; mọi thay đổi đi qua một method tra bảng.",
     tradeoff: "Thêm trạng thái phải sửa bảng và test; nhiều cờ phụ đi kèm thì bảng phình nhanh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ood-state-machine-order.svg",
+      caption: "Đơn đi created → paid → shipped → delivered hoặc rẽ sang cancelled, mỗi cạnh ghi trigger [guard] / effect, còn cancel khi đã shipped không có cạnh nên bị từ chối.",
+      source: "https://www.omg.org/spec/UML/2.5.1/PDF",
+    },
+  ],
   table: {
     head: ["Từ", "Sự kiện", "Sang", "Ghi chú"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đăng ký fd một lần vào epoll, mỗi vòng `epoll_wait` chỉ nhận về những fd vừa sẵn sàng.",
     tradeoff: "API riêng từng hệ điều hành, và edge-triggered dễ treo nếu đọc không tới `EAGAIN`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/io-epoll-kqueue-ready-list.svg",
+      caption: "select và poll chép rồi quét cả danh sách fd mỗi lần chờ, epoll chỉ trả ready list; với cùng pipe còn 1 kB, level-triggered vẫn báo còn edge-triggered có thể treo.",
+      source: "https://man7.org/linux/man-pages/man7/epoll.7.html",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Danh sách fd nằm ở", "Mỗi lần chờ", "Giới hạn"],
     rows: [

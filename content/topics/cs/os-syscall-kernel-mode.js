@@ -15,6 +15,13 @@ BK.topic({
     idea: "Gom nhiều thao tác nhỏ thành ít syscall lớn: buffer, batch, hoặc dùng vDSO cho thao tác đọc giờ.",
     tradeoff: "Buffer giữ dữ liệu trong RAM của process, crash trước khi flush là mất phần chưa ghi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-syscall-kernel-mode-boundary.svg",
+      caption: "read() đi qua ranh giới user/kernel theo năm bước từ wrapper glibc tới lúc quay về, còn clock_gettime qua vDSO chỉ đọc vùng nhớ kernel ghi sẵn trong process.",
+      source: "https://man7.org/linux/man-pages/man7/vdso.7.html",
+    },
+  ],
   table: {
     head: ["Bước", "Chuyện gì xảy ra", "Ai làm"],
     rows: [

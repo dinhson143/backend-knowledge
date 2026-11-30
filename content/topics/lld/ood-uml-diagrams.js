@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thuộc sáu loại đường nối và ba loại message, đủ để sơ đồ tự nói ai giữ ai.",
     tradeoff: "Vẽ đủ mọi field, getter, setter thì tốn giờ code; chỉ vẽ phần cần để giải thích thiết kế.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ood-uml-diagrams-relations.svg",
+      caption: "Cùng ví dụ đặt hàng có đủ sáu đường nối: aggregation, composition kèm multiplicity, dependency, association một chiều, generalization và realization.",
+      source: "https://www.omg.org/spec/UML/2.5.1/PDF",
+    },
+  ],
   table: {
     head: ["Quan hệ", "Ký hiệu UML", "Nghĩa", "Ví dụ"],
     rows: [

@@ -16,6 +16,13 @@ BK.topic({
     idea: "So hai heap profile cách nhau vài giờ, tìm chỗ giữ tham chiếu: cache không giới hạn, goroutine kẹt, slice con.",
     tradeoff: "GC đổi CPU lấy bộ nhớ: chạy thưa thì tốn RAM, chạy dày thì tốn CPU và thêm pause.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-memory-gc-reachability.svg",
+      caption: "GC đánh dấu object tới được từ root và dọn phần còn lại, kể cả vòng a ↔ b, nhưng cache không giới hạn giữ bởi biến global vẫn tới được nên thành leak.",
+      source: "https://go.dev/doc/gc-guide",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Cách làm", "Dùng ở", "Điểm yếu"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một vòng lặp chờ sự kiện I/O rồi gọi handler đã đăng ký; mỗi framework chỉ khác ai làm phần đọc.",
     tradeoff: "Handler chạy trên thread của vòng lặp, nên một handler chậm làm trễ mọi kết nối khác.",
   },
+  diagrams: [
+    {
+      src: "content/svg/io-reactor-proactor-sequence.svg",
+      caption: "Reactor nhận tin fd sẵn sàng rồi handler tự gọi read(), Proactor nộp yêu cầu kèm buffer và nhận về kết quả khi kernel đã đọc xong.",
+      source: "https://www.boost.org/doc/libs/1_86_0/doc/html/boost_asio/overview/core/async.html",
+    },
+  ],
   table: {
     head: ["", "Reactor", "Proactor"],
     rows: [

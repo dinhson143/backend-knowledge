@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi instance một pool nhỏ, cố định; tính trước tổng mọi instance, đông hơn nữa thì đặt PgBouncer ở giữa.",
     tradeoff: "Pool nhỏ thì request xếp hàng chờ kết nối, nên phải đặt timeout chờ để lỗi nhanh thay vì treo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/io-connection-pool-budget.svg",
+      caption: "40 pod × pool 20 nối thẳng vượt xa max_connections mặc định 100, còn PgBouncer transaction pooling cho 800 kết nối client dùng chung vài chục kết nối server.",
+      source: "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+    },
+  ],
   table: {
     head: ["Tham số", "Đặt thế nào", "Sai thì sao"],
     rows: [

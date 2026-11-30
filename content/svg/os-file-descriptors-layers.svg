@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba tầng của file đang mở trên Linux: bảng fd riêng mỗi process, open file description trong kernel giữ offset và cờ trạng thái, inode của file; dup() và fork() tạo fd mới trỏ chung một description nên chung offset, còn open() lần nữa tạo description mới cùng inode</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b7ff5"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .proc { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .row { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .dim { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .d1 { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .d2 { fill: #fef3e2; stroke: #d97706; stroke-width: 1.4; }
+      .ino { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .col { font-size: 12px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">fd chỉ là số tham chiếu: ba tầng từ process tới file</text>
+  <text class="col" x="20" y="58">1. Bảng fd (riêng mỗi process)</text>
+  <text class="col" x="300" y="58">2. Open file description (kernel)</text>
+  <text class="col" x="590" y="58">3. inode (file)</text>
+
+  <!-- Process A -->
+  <rect class="proc" x="20" y="70" width="230" height="160" rx="10"/>
+  <text class="tb" x="32" y="90">Process A (cha)</text>
+  <rect class="dim" x="32" y="100" width="206" height="24" rx="5"/>
+  <text class="code" x="42" y="117">0 1 2</text><text class="s" x="96" y="117">stdin, stdout, stderr</text>
+  <rect class="row" x="32" y="130" width="206" height="26" rx="5"/>
+  <text class="code" x="42" y="148">3</text><text class="t" x="62" y="148">open("app.log")</text>
+  <rect class="row" x="32" y="162" width="206" height="26" rx="5"/>
+  <text class="code" x="42" y="180">4</text><text class="t" x="62" y="180">open("app.log") lần 2</text>
+  <rect class="row" x="32" y="194" width="206" height="26" rx="5"/>
+  <text class="code" x="42" y="212">5</text><text class="t" x="62" y="212">dup(3)</text>
+
+  <!-- fork -->
+  <path d="M135,232 L135,262" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+  <text class="code" x="146" y="252">fork()</text>
+
+  <!-- Process B -->
+  <rect class="proc" x="20" y="266" width="230" height="130" rx="10"/>
+  <text class="tb" x="32" y="286">Process B (con)</text>
+  <text class="s" x="140" y="286">bản sao bảng fd</text>
+  <rect class="row" x="32" y="296" width="206" height="26" rx="5"/>
+  <text class="code" x="42" y="314">3</text><text class="t" x="62" y="314">kế thừa</text>
+  <rect class="row" x="32" y="328" width="206" height="26" rx="5"/>
+  <text class="code" x="42" y="346">4</text><text class="t" x="62" y="346">kế thừa</text>
+  <rect class="row" x="32" y="360" width="206" height="26" rx="5"/>
+  <text class="code" x="42" y="378">5</text><text class="t" x="62" y="378">kế thừa</text>
+
+  <!-- Descriptions -->
+  <rect class="d1" x="300" y="130" width="230" height="96" rx="10"/>
+  <text class="tb" x="314" y="152">Description #1</text>
+  <text class="t" x="314" y="174">offset = 100</text>
+  <text class="t" x="314" y="194">cờ trạng thái: <tspan class="code">O_RDONLY</tspan></text>
+  <text class="s" x="314" y="214">4 fd cùng trỏ vào</text>
+
+  <rect class="d2" x="300" y="290" width="230" height="86" rx="10"/>
+  <text class="tb" x="314" y="312">Description #2</text>
+  <text class="t" x="314" y="334">offset = 0 (riêng)</text>
+  <text class="s" x="314" y="356">do open() lần 2 tạo ra</text>
+
+  <!-- fd → description -->
+  <g stroke="#3b7ff5" stroke-width="1.5" fill="none" marker-end="url(#b)">
+    <path d="M238,143 L298,152"/>
+    <path d="M238,207 L298,190"/>
+    <path d="M238,309 C270,300 270,230 298,206"/>
+    <path d="M238,373 C280,365 272,240 298,216"/>
+  </g>
+  <g stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#o)">
+    <path d="M238,175 C270,180 268,300 298,312"/>
+    <path d="M238,341 L298,336"/>
+  </g>
+
+  <!-- inode -->
+  <rect class="ino" x="590" y="200" width="150" height="104" rx="10"/>
+  <text class="tb" x="604" y="222">inode của app.log</text>
+  <text class="s" x="604" y="244">kích thước, quyền,</text>
+  <text class="s" x="604" y="260">vị trí khối dữ liệu</text>
+  <text class="s" x="604" y="282">nhiều description</text>
+  <text class="s" x="604" y="297">có thể cùng một inode</text>
+  <g stroke="#14a37f" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M530,190 C560,195 565,225 588,235"/>
+    <path d="M530,330 C560,325 565,285 588,275"/>
+  </g>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="412" width="720" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="434"><tspan class="tb" style="fill:#2563eb">dup() và fork()</tspan>: fd mới trỏ chung description, nên chung offset. A đọc 100 byte qua fd 3</text>
+  <text class="t" x="34" y="452">thì B đọc qua fd 3 hay A đọc qua fd 5 đều tiếp từ byte 100.</text>
+  <text class="t" x="34" y="476"><tspan class="tb" style="fill:#b45309">open() lần nữa</tspan>: description mới, offset riêng, cùng inode.</text>
+  <text class="t" x="34" y="496">Cờ <tspan class="code">FD_CLOEXEC</tspan> nằm ở bảng fd của từng process, không dùng chung qua dup().</text>
+</svg>

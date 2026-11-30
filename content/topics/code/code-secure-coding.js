@@ -14,6 +14,13 @@ BK.topic({
     idea: "Truyền giá trị qua placeholder để driver tách dữ liệu khỏi câu lệnh; tên cột lấy từ allowlist.",
     tradeoff: "Query động (lọc, sắp xếp theo cột) phải map qua bảng giá trị cố định, viết dài hơn ghép chuỗi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-secure-coding-sql-injection.svg",
+      caption: "Ghép chuỗi biến input ' OR TRUE; -- thành điều kiện luôn đúng và comment nên đọc hết bảng, còn placeholder gửi input như một giá trị để so sánh nên trả rỗng.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["Lỗ hổng", "Sai", "Đúng"],
     rows: [
