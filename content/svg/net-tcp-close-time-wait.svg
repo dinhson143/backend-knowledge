@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đóng kết nối TCP theo RFC 9293: bên đóng trước đi qua FIN-WAIT-1, FIN-WAIT-2, TIME-WAIT chờ 2×MSL; bên kia đi qua CLOSE-WAIT tới khi app gọi close(), rồi LAST-ACK và CLOSED</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .st { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .tw { fill: #fff3db; stroke: #e08a00; stroke-width: 1.5; }
+      .cw { fill: #fde8e8; stroke: #d64545; stroke-width: 1.5; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 13px; fill: #1f2937; text-anchor: middle; font-weight: 650; }
+      .p { font-size: 12.5px; fill: #1f2937; text-anchor: middle; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .r { text-anchor: end; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <rect class="box" x="190" y="18" width="140" height="44" rx="8"/>
+  <text class="c" x="260" y="37">A</text>
+  <text class="s" x="260" y="54" text-anchor="middle">đóng trước: gọi close()</text>
+  <rect class="box" x="430" y="18" width="140" height="44" rx="8"/>
+  <text class="c" x="500" y="37">B</text>
+  <text class="s" x="500" y="54" text-anchor="middle">bên kia</text>
+  <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4">
+    <path d="M260,62 L260,430"/><path d="M500,62 L500,430"/>
+  </g>
+
+  <!-- Trạng thái của A (trái) -->
+  <rect class="st" x="110" y="76" width="130" height="24" rx="12"/><text class="p" x="175" y="93">ESTABLISHED</text>
+  <rect class="st" x="110" y="114" width="130" height="24" rx="12"/><text class="p" x="175" y="131">FIN-WAIT-1</text>
+  <rect class="st" x="110" y="200" width="130" height="24" rx="12"/><text class="p" x="175" y="217">FIN-WAIT-2</text>
+  <text class="s r" x="240" y="240">chờ FIN của B</text>
+  <rect class="tw" x="110" y="276" width="130" height="24" rx="12"/><text class="p" x="175" y="293">TIME-WAIT</text>
+  <rect class="st" x="110" y="408" width="130" height="24" rx="12"/><text class="p" x="175" y="425">CLOSED</text>
+
+  <!-- TIME-WAIT kéo dài -->
+  <path d="M260,300 L260,406" stroke="#e08a00" stroke-width="5"/>
+  <text class="t r" x="240" y="326" style="font-weight:650;fill:#b45309">chờ 2×MSL</text>
+  <text class="s r" x="240" y="344">RFC: MSL = 2 phút → 4 phút</text>
+  <text class="s r" x="240" y="360">Linux: TCP_TIMEWAIT_LEN</text>
+  <text class="s r" x="240" y="376">= 60 giây</text>
+  <text class="s r" x="240" y="394">giữ 4-tuple, port nguồn</text>
+
+  <!-- Trạng thái của B (phải) -->
+  <rect class="st" x="520" y="76" width="130" height="24" rx="12"/><text class="p" x="585" y="93">ESTABLISHED</text>
+  <rect class="cw" x="520" y="142" width="130" height="24" rx="12"/><text class="p" x="585" y="159">CLOSE-WAIT</text>
+  <text class="s" x="520" y="182">kernel đã ACK, chờ app</text>
+  <text class="s" x="520" y="197">gọi close()</text>
+  <rect class="st" x="520" y="240" width="130" height="24" rx="12"/><text class="p" x="585" y="257">LAST-ACK</text>
+  <rect class="st" x="520" y="320" width="130" height="24" rx="12"/><text class="p" x="585" y="337">CLOSED</text>
+
+  <!-- Segment -->
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M260,126 L498,154"/>
+    <path d="M500,182 L262,212"/>
+    <path d="M500,252 L262,288"/>
+    <path d="M260,300 L498,332"/>
+  </g>
+  <text class="m" x="380" y="130">FIN,ACK · seq=100 ack=300</text>
+  <text class="m" x="380" y="186">ACK · seq=300 ack=101</text>
+  <text class="m" x="380" y="257">FIN,ACK · seq=300 ack=101</text>
+  <text class="m" x="380" y="306">ACK · seq=101 ack=301</text>
+  <text class="s" x="490" y="232" text-anchor="end">app của B gọi close()</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="446" width="720" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="465">TIME-WAIT luôn ở bên đóng trước, có thể là client: mở-đóng liên tục thì cạn ephemeral port.</text>
+  <text class="t" x="34" y="482">CLOSE-WAIT tăng mãi là bug của app (không gọi close()), không phải của mạng.</text>
+</svg>

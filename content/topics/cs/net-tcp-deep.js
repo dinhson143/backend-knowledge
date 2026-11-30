@@ -104,6 +104,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/net-tcp-close-time-wait.svg",
+      caption: "Bên đóng trước đi qua FIN-WAIT-1, FIN-WAIT-2 rồi giữ TIME-WAIT 2×MSL; bên kia nằm ở CLOSE-WAIT tới khi app gọi close().",
+      source: "https://www.rfc-editor.org/rfc/rfc9293#section-3.6",
+    },
+  ],
   tips: [
     "Hỏi TIME_WAIT nhiều: tìm ai đóng trước, dùng connection pool, rồi mới nói `tcp_tw_reuse` và vì sao không tắt TIME_WAIT.",
     "Phân biệt **flow control** (bảo vệ bên nhận) với **congestion control** (bảo vệ mạng); lượng gửi là min của hai cửa sổ.",
