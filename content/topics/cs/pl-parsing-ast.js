@@ -14,6 +14,13 @@ BK.topic({
     idea: "Viết grammar trước, mỗi rule thành một hàm; ngoặc là lời gọi đệ quy về rule đầu.",
     tradeoff: "Recursive descent dễ viết tay nhưng phải tự viết lại rule left-recursive thành vòng lặp.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-parsing-ast.svg",
+      caption: "Cây AST của 2 + 3 * (4 - 1) có phép nhân gom trước phép cộng nhờ thứ bậc grammar, và ngoặc không có node riêng.",
+      source: "https://craftinginterpreters.com/parsing-expressions.html",
+    },
+  ],
   table: {
     head: ["Tầng", "Vào", "Ra"],
     rows: [

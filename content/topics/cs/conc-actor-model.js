@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi ví là một actor; chuyển tiền là gửi message rút ở ví này, nạp ở ví kia.",
     tradeoff: "Mất transaction atomic qua nhiều actor, và mailbox có thể đầy hoặc một actor thành nút cổ chai.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-actor-model.svg",
+      caption: "Bên gửi chỉ đưa message vào mailbox, actor lấy từng cái một, và khi mailbox có giới hạn đã đầy thì message mới đi sang dead letters.",
+      source: "https://doc.akka.io/libraries/akka-core/current/typed/mailboxes.html",
+    },
+  ],
   table: {
     head: ["Khía cạnh", "Erlang/Elixir", "Akka (JVM)", "Go channel"],
     rows: [

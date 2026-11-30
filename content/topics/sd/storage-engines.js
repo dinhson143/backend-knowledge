@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi vào memtable và WAL, xả cả khối ra file đã sắp xếp, gộp file ở background.",
     tradeoff: "Đọc phải xem nhiều file, và compaction ghi lại cùng một dữ liệu nhiều lần.",
   },
+  diagrams: [
+    {
+      src: "content/svg/storage-engines.svg",
+      caption: "B-Tree sửa page tại chỗ và split khi leaf đầy, còn LSM ghi vào memtable rồi xả thành SST file ở L0 và gộp dần xuống các level sau bằng compaction.",
+      source: "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview",
+    },
+  ],
   table: {
     head: ["", "B-Tree", "LSM-Tree"],
     rows: [

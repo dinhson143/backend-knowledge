@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo tranh chấp trước, rồi mới đổi sang RW lock, chia nhỏ lock, hoặc thay object bất biến.",
     tradeoff: "Lock càng mịn càng khó chứng minh đúng và càng dễ deadlock vì nhiều lock.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-monitor-rwlock.svg",
+      caption: "Nhiều reader giữ read lock cùng lúc; khi writer gọi Lock và đang chờ thì reader đến sau bị chặn, writer lấy lock độc quyền rồi reader mới được vào.",
+      source: "https://pkg.go.dev/sync",
+    },
+  ],
   table: {
     head: ["Loại", "Chờ thế nào", "Hợp khi", "Ví dụ"],
     rows: [

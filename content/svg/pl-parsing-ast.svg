@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cây AST của biểu thức 2 + 3 * (4 - 1): gốc là phép cộng, nhánh phải là phép nhân, trong phép nhân có phép trừ thay cho cặp ngoặc; duyệt từ lá lên cho 4 trừ 1 bằng 3, nhân 3 bằng 9, cộng 2 bằng 11</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .tok { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .op1 { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.6; }
+      .op2 { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.6; }
+      .leaf { fill: #ffffff; stroke: #64748b; stroke-width: 1.4; }
+      .pan { fill: #f8fafc; stroke: #d6dde6; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .tb { font-size: 15px; fill: #1f2937; font-weight: 700; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .val { font-size: 12px; fill: #0b7a5d; font-weight: 700; }
+      .tag { font-size: 11px; fill: #475569; font-weight: 600; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="28">AST của <tspan class="code" font-size="13">2 + 3 * (4 - 1)</tspan></text>
+
+  <!-- token -->
+  <text class="s" x="20" y="52">Token từ lexer:</text>
+  <g class="code" text-anchor="middle">
+    <rect class="tok" x="20" y="60" width="36" height="24" rx="5"/><text x="38" y="76">2</text>
+    <rect class="tok" x="62" y="60" width="36" height="24" rx="5"/><text x="80" y="76">+</text>
+    <rect class="tok" x="104" y="60" width="36" height="24" rx="5"/><text x="122" y="76">3</text>
+    <rect class="tok" x="146" y="60" width="36" height="24" rx="5"/><text x="164" y="76">*</text>
+    <rect class="tok" x="188" y="60" width="36" height="24" rx="5"/><text x="206" y="76">(</text>
+    <rect class="tok" x="230" y="60" width="36" height="24" rx="5"/><text x="248" y="76">4</text>
+    <rect class="tok" x="272" y="60" width="36" height="24" rx="5"/><text x="290" y="76">-</text>
+    <rect class="tok" x="314" y="60" width="36" height="24" rx="5"/><text x="332" y="76">1</text>
+    <rect class="tok" x="356" y="60" width="36" height="24" rx="5"/><text x="374" y="76">)</text>
+  </g>
+
+  <!-- cây -->
+  <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M214,156 L146,208"/><path d="M246,156 L314,208"/>
+    <path d="M314,252 L282,288"/><path d="M346,252 L378,288"/>
+    <path d="M378,332 L348,364"/><path d="M394,332 L424,364"/>
+  </g>
+  <circle class="op1" cx="230" cy="140" r="20"/><text class="tb" x="230" y="146" text-anchor="middle">+</text>
+  <circle class="leaf" cx="130" cy="230" r="20"/><text class="tb" x="130" y="236" text-anchor="middle">2</text>
+  <circle class="op2" cx="330" cy="230" r="20"/><text class="tb" x="330" y="236" text-anchor="middle">*</text>
+  <circle class="leaf" cx="270" cy="310" r="20"/><text class="tb" x="270" y="316" text-anchor="middle">3</text>
+  <circle class="op1" cx="390" cy="310" r="20"/><text class="tb" x="390" y="316" text-anchor="middle">-</text>
+  <circle class="leaf" cx="340" cy="386" r="20"/><text class="tb" x="340" y="392" text-anchor="middle">4</text>
+  <circle class="leaf" cx="440" cy="386" r="20"/><text class="tb" x="440" y="392" text-anchor="middle">1</text>
+
+  <!-- giá trị khi evaluate -->
+  <text class="val" x="258" y="132">= 11</text>
+  <text class="val" x="358" y="222">= 9</text>
+  <text class="val" x="418" y="302">= 3</text>
+  <text class="tag" x="20" y="146">expr: tầng ưu tiên thấp</text>
+  <text class="tag" x="304" y="224" text-anchor="end">term: * gom trước +</text>
+  <text class="tag" x="440" y="302">trong ngoặc</text>
+  <text class="s" x="20" y="430">Ngoặc không có node riêng: chúng chỉ làm phép trừ nằm sâu hơn trong cây.</text>
+
+  <!-- grammar -->
+  <rect class="pan" x="470" y="100" width="274" height="190" rx="10"/>
+  <text class="h" x="484" y="124">Grammar, mỗi rule một hàm</text>
+  <text class="code" x="484" y="150"><tspan fill="#2563eb" font-weight="700">expr</tspan>   := term (("+" | "-") term)*</text>
+  <text class="code" x="484" y="172"><tspan fill="#0b7a5d" font-weight="700">term</tspan>   := factor (("*" | "/") factor)*</text>
+  <text class="code" x="484" y="194"><tspan font-weight="700">factor</tspan> := NUM | "(" expr ")"</text>
+  <text class="s" x="484" y="222">expr gọi term, term gọi factor, factor gọi</text>
+  <text class="s" x="484" y="238">lại expr khi gặp ngoặc.</text>
+  <text class="s" x="484" y="262">Tầng sâu hơn gom trước, nên 3 * (…) thành</text>
+  <text class="s" x="484" y="278">một nhóm rồi mới cộng với 2.</text>
+  <rect class="pan" x="470" y="306" width="274" height="86" rx="10"/>
+  <text class="h" x="484" y="330">Tính từ lá lên</text>
+  <text class="s" x="484" y="352">4 - 1 = 3, rồi 3 * 3 = 9, rồi 2 + 9 = 11</text>
+  <text class="s" x="484" y="372">Python in cây này dạng tuple lồng nhau.</text>
+</svg>

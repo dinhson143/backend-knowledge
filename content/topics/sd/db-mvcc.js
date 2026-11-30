@@ -14,6 +14,13 @@ BK.topic({
     idea: "Phiên bản cũ chỉ được dọn khi không snapshot nào còn cần nó.",
     tradeoff: "Snapshot cũ nhất giữ rác cho cả hệ thống; phải canh transaction dài và chạy dọn dẹp.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-mvcc.svg",
+      caption: "UPDATE của B tạo bản mới và đặt xmax cho bản cũ, nên snapshot của A vẫn thấy 100 còn transaction bắt đầu sau khi B commit thấy 50.",
+      source: "https://www.postgresql.org/docs/current/ddl-system-columns.html",
+    },
+  ],
   table: {
     head: ["", "PostgreSQL", "InnoDB (MySQL)"],
     rows: [
