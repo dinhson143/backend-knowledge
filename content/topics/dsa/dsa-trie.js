@@ -101,7 +101,7 @@ BK.topic({
       points: [
         "**Quên cờ `end`**: `search` trả True cho mọi tiền tố.",
         "**Tạo node trong `search`**: dùng `setdefault` ở chỗ chỉ đọc làm trie phình ra; đọc thì dùng `get`.",
-        { t: "**Word Search II không xoá từ đã tìm**: cùng từ bị thêm nhiều lần vào kết quả.", why: "Tắt cờ `end` sau khi ghi nhận để mỗi từ chỉ được thêm một lần." },
+        { t: "**Word Search II ghi trùng từ**: không xoá từ đã tìm thì nó bị thêm nhiều lần vào kết quả.", why: "Tắt cờ `end` sau khi ghi nhận để mỗi từ chỉ được thêm một lần." },
       ],
     },
   ],
