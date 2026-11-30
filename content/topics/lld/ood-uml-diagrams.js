@@ -69,7 +69,7 @@ BK.topic({
       title: "Sequence diagram",
       points: [
         {
-          t: "Mỗi object là một **lifeline**: hộp tên ở trên, đường dọc đi xuống; thời gian chạy từ trên xuống.",
+          t: "Mỗi object là một **lifeline**: hộp tên đầu một đường dọc, thời gian chảy xuống theo đường đó.",
           why: "UML 2.5.1 §17.3.4.1. Thứ tự dọc là thứ tự message, nên đọc là thấy luồng một request.",
         },
         {
