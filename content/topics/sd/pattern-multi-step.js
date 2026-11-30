@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Map", "Cùng các bước cho từng phần tử", "`map`, `starmap`, `chunks`", "`Map`"],
-        why: "Fan-out mà số nhánh do dữ liệu quyết định, không viết sẵn trong định nghĩa.",
+        why: "Số nhánh do dữ liệu quyết định. Celery `map` gửi một message và chạy tuần tự; muốn song song thì dùng `group` hoặc `chunks` (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
       },
       {
         cells: ["Choice", "Rẽ nhánh theo dữ liệu", "Tự viết trong task", "`Choice`"],
