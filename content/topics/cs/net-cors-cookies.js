@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bắt request đổi trạng thái mang thứ trang lạ không đọc được: CSRF token, header tuỳ chỉnh.",
     tradeoff: "Thêm token vào mọi form và request, cấu hình CORS chặt hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-cors-cookies.svg",
+      caption: "Simple request gửi thẳng và chỉ cần Access-Control-Allow-Origin để script đọc được, còn request khác phải qua preflight OPTIONS trước khi gửi request thật.",
+      source: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+    },
+  ],
   table: {
     head: ["Cookie flag", "Tác dụng", "Chống"],
     rows: [
