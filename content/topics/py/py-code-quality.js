@@ -7,7 +7,7 @@ BK.topic({
   needs: ["py-typing", "py-pytest"],
   tldr: {
     t: "Formatter (`ruff format`) lo kiểu chữ, **linter** (`ruff check`) bắt lỗi và code smell, **type checker** (`mypy`) bắt lỗi kiểu. pre-commit chạy chúng trước commit; CI chạy lại chặn thứ lọt.",
-    why: "pre-commit dùng được làm bước CI bằng `pre-commit run --all-files` (https://pre-commit.com/).",
+    why: "Hook pre-commit chỉ chạy khi dev cài nó và có thể bị bỏ qua bằng `--no-verify`, nên CI là lớp chặn cuối. CI dùng lại cùng cấu hình bằng `pre-commit run --all-files` để local và CI không lệch nhau (https://pre-commit.com/).",
   },
   story: {
     problem: "Review PR mất thời gian cãi về dấu cách, import và kiểu dữ liệu thay vì bàn về logic.",

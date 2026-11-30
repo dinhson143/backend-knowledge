@@ -62,11 +62,14 @@ BK.topic({
     },
     "**Không định nghĩa `__eq__`** — `Q(1) == Q(1)` → `False`, `len({Q(1), Q(1)})` → `2`, vì `__eq__` mặc định so `is` (https://docs.python.org/3/reference/datamodel.html).",
     {
-      t: "**Dunder tra trên type** — `i = I(); i.__len__ = lambda: 5; len(i)` → `TypeError: object of type 'I' has no len()`.",
-      why: "Gọi ngầm special method chỉ chắc chạy khi định nghĩa trên type (https://docs.python.org/3/reference/datamodel.html).",
+      t: "**Dunder phải nằm trên type** — gán `__len__` lên instance thì `len()` vẫn ném `TypeError`.",
+      why: "Interpreter tra special method trên type của object, bỏ qua `__dict__` của instance. Ví dụ `i = I(); i.__len__ = lambda: 5; len(i)` → `TypeError: object of type 'I' has no len()`; gọi ngầm chỉ chắc chạy khi định nghĩa trên type (https://docs.python.org/3/reference/datamodel.html).",
     },
     "**`__len__` phải trả int không âm** — trong CPython không vượt `sys.maxsize`, nếu không `len()` ném `OverflowError` (https://docs.python.org/3/reference/datamodel.html).",
-    "**Đặt dunder bằng `None` để tắt giao thức** — `__iter__ = None` làm class không duyệt được, kể cả có `__getitem__` (https://docs.python.org/3/reference/datamodel.html).",
+    {
+      t: "**Dunder `None` tắt giao thức** — `__iter__ = None` làm class không duyệt được.",
+      why: "Python coi `None` là lời tuyên bố class không hỗ trợ giao thức đó, nên không rơi về `__getitem__` dù class có nó (https://docs.python.org/3/reference/datamodel.html).",
+    },
   ],
   tips: [
     "Được yêu cầu class dùng với `len` và `for`: viết `__len__`, `__getitem__`, rồi thử `len(x)`, `list(x)`, `in`.",

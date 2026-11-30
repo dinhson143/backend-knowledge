@@ -35,13 +35,16 @@ BK.topic({
     },
     {
       t: "**`collections.abc` cho method miễn phí** — cài `__getitem__`, `__iter__`, `__len__` của `Mapping` là có sẵn `get`, `keys`, `items`, `in`.",
-      why: "Bảng mixin method trong https://docs.python.org/3/library/collections.abc.html.",
+      why: "`Mapping` là ABC có method trừu tượng (`__getitem__`, `__iter__`, `__len__`) và mixin method dựng trên chúng (`get`, `keys`, `items`, `__contains__`). Cài đủ ba method trừu tượng thì class mới tạo được instance; thiếu một cái là `TypeError`. Bảng mixin: https://docs.python.org/3/library/collections.abc.html.",
     },
     {
       t: "**`@runtime_checkable` chỉ kiểm tên** — `isinstance(x, P)` xem có đủ method, không xem chữ ký hay kiểu trả về.",
       why: "Docs `typing` nói rõ giới hạn này (https://docs.python.org/3/library/typing.html). Protocol không có decorator thì `isinstance` ném `TypeError`.",
     },
-    "**Duck typing là mặc định của Python** — `len()` gọi được trên mọi object có `__len__`; glossary khuyên dùng EAFP thay vì `type()` hay `isinstance` (https://docs.python.org/3/glossary.html).",
+    {
+      t: "**Duck typing là mặc định** — `len()` gọi được trên mọi object có `__len__`.",
+      why: "Python không kiểm kiểu lúc gọi mà chỉ tra method trên object, nên không cần kế thừa chung. Glossary khuyên dùng EAFP (cứ gọi rồi bắt lỗi) thay vì `type()` hay `isinstance` (https://docs.python.org/3/glossary.html).",
+    },
   ],
   sections: [
     {

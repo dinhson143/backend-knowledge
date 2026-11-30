@@ -9,7 +9,7 @@ BK.topic({
   needs: ["py-data-model", "oop-pillars"],
   tldr: {
     t: "Attribute tra từ instance, rồi class, rồi theo **MRO** (`C.__mro__`). `super()` gọi class **kế tiếp trong MRO**, không phải cha trực tiếp. Class attribute mutable dùng chung cho mọi instance.",
-    why: "MRO tính bằng thuật toán C3 từ Python 2.3 (https://docs.python.org/3/howto/mro.html).",
+    why: "Mỗi class có `__mro__`, danh sách thứ tự tra do thuật toán C3 tính lúc tạo class (từ Python 2.3). `super()` đi theo danh sách này nên trong đa kế thừa nó có thể nhảy sang class anh em; class attribute mutable nằm trên class nên mọi instance cùng thấy một object (https://docs.python.org/3/howto/mro.html).",
   },
   story: {
     problem: "Class attribute `tags = []` làm tag của user này hiện ở user khác, vì mọi instance cùng sửa một list.",
@@ -32,7 +32,7 @@ BK.topic({
     },
     {
       t: "**C3 MRO** giữ hai luật: lớp con trước lớp cha, base giữ thứ tự khai báo. Không thoả thì ném `TypeError`.",
-      why: "Ví dụ và thuật toán trong https://docs.python.org/3/howto/mro.html.",
+      why: "C3 gộp MRO của các base với danh sách base, mỗi lượt chọn class đầu tiên không nằm ở phần đuôi của danh sách nào. Hai luật mâu thuẫn (ví dụ `class X(A, B)` mà B là con của A) thì không có thứ tự hợp lệ và Python ném `TypeError` lúc định nghĩa class. Ví dụ và thuật toán: https://docs.python.org/3/howto/mro.html.",
     },
     {
       t: "**`super()` hợp tác** — mọi class trong kim cương đều gọi `super()` thì mỗi class chạy đúng một lần. Thiếu một chỗ là chuỗi đứt.",

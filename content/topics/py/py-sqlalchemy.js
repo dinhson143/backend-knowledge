@@ -77,7 +77,7 @@ BK.topic({
     "Connection trả về pool bị `rollback()` để nhả lock và trạng thái transaction (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
     {
       t: "**Lazy load trong async ném `MissingGreenlet`**: nạp trước bằng `selectinload`, chặn bằng `lazy=\"raise\"`, hoặc `await obj.awaitable_attrs.x`.",
-      why: "Lazy load là I/O ngầm, asyncio không cho phép (https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html).",
+      why: "Truy cập attribute chưa nạp kích hoạt một câu SQL ngầm, mà trong async I/O phải đi qua `await`. Truy cập thường không `await` được nên SQLAlchemy ném `MissingGreenlet`; nạp trước hoặc `lazy=\"raise\"` đưa lỗi lên sớm (https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html).",
     },
     "Một `AsyncSession` cho một task; không dùng chung một session trong `gather` hay `TaskGroup` (https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html).",
     {
@@ -160,7 +160,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi Session nên sống bao lâu: một request hoặc một đơn vị việc; tạo và đóng ở tầng ngoài, hàm nghiệp vụ nhận Session làm tham số.",
+    {
+      t: "Session sống một request hoặc một đơn vị việc, tạo và đóng ở tầng ngoài.",
+      why: "Hàm nghiệp vụ nhận Session làm tham số nên ranh giới transaction rõ ràng; Session sống lâu giữ connection và transaction không cần thiết.",
+    },
     "Được hỏi pool hết connection biểu hiện thế nào: request chờ `pool_timeout` rồi lỗi `QueuePool limit`, trong khi DB vẫn rảnh.",
   ],
   cards: [

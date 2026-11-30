@@ -119,7 +119,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi API chậm đo gì trước: nói tracing hoặc metric để biết thời gian nằm ở DB, mạng hay CPU, rồi mới profile phần CPU.",
+    {
+      t: "API chậm: đo bằng tracing hoặc metric trước, rồi mới profile phần CPU.",
+      why: "Tracing hoặc metric cho biết thời gian nằm ở DB, mạng hay CPU; profile CPU vô ích khi thời gian nằm ở chờ I/O.",
+    },
     "Phân biệt rõ: deterministic đếm chính xác số lần gọi nhưng nặng; sampling nhẹ, hợp production, cho tỉ lệ tương đối.",
   ],
   cards: [
