@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Hai người cùng đặt ghế cuối: cả hai đọc thấy còn trống, cả hai ghi, ghế bán hai lần.",
     idea: "Gộp bước kiểm tra và bước ghi thành một thao tác không chen ngang được, đặt gần dữ liệu nhất.",
-    tradeoff: "Chặn càng chặt thì càng ít song song: lock và queue đổi throughput lấy tính đúng.",
+    tradeoff: "Chặn càng chặt thì càng ít request chạy đồng thời: lock và queue đổi throughput lấy tính đúng.",
   },
   table: {
     head: ["Kỹ thuật", "Cơ chế", "Hợp khi", "Giá phải trả"],
@@ -39,7 +39,7 @@ BK.topic({
       },
       {
         cells: ["Serialize qua queue", "Mọi ghi của một key vào một partition", "Một key cực nóng, chấp nhận async", "Trễ, partition đó thành cổ chai"],
-        why: "Kafka ghi event cùng key vào cùng partition, consumer đọc đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/). Một consumer xử lý tuần tự nên hết tranh chấp.",
+        why: "Kafka ghi event cùng key vào cùng partition, consumer đọc đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/). Một consumer xử lý tuần tự nên hết contention.",
       },
       {
         cells: ["Giữ chỗ có TTL", "Đánh dấu đang giữ kèm hạn", "Người dùng cần vài phút để xong", "Phải chốt lại khi xác nhận"],
@@ -78,7 +78,7 @@ BK.topic({
     },
     "Giữ chỗ có TTL tách hai bước: **giữ** (tự nhả khi hết hạn) và **xác nhận** (atomic update khi đã thanh toán).",
     {
-      t: "Serialize qua queue biến tranh chấp thành **xử lý tuần tự**: partition theo id tài nguyên, mỗi partition một consumer.",
+      t: "Serialize qua queue biến contention thành **xử lý tuần tự**: partition theo id tài nguyên, mỗi partition một consumer.",
       why: "Không còn hai bên ghi cùng lúc nên khỏi lock. Đổi lại client nhận kết quả async và consumer phải chịu được message trùng (xem Idempotency).",
     },
     {
