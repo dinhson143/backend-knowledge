@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["TOCTOU trên file", "`os.access` rồi `open`", "File bị đổi giữa kiểm tra và mở", "Bỏ kiểm tra, `open` rồi bắt lỗi"],
-        why: "access(2) cảnh báo đây là lỗ hổng bảo mật (https://man7.org/linux/man-pages/man2/access.2.html).",
+        why: "Giữa `access` và `open`, kẻ tấn công có thể thay file bằng symlink tới file khác, nên quyền đã kiểm không còn đúng với file được mở. Vì vậy access(2) cảnh báo đây là lỗ hổng bảo mật (https://man7.org/linux/man-pages/man2/access.2.html).",
       },
       {
         cells: ["Race giữa nhiều server", "Hai instance cùng trừ tiền", "Lock trong RAM không thấy process khác", "`FOR UPDATE`, optimistic lock, distributed lock"],
@@ -41,8 +41,8 @@ BK.topic({
       why: "Chỉ cần các bước **xen kẽ**, không cần chạy cùng lúc.",
     },
     {
-      t: "**GIL không cứu được logic.** Mỗi lệnh bytecode atomic, nhưng `count += 1` hay check-then-act vẫn bị chen. Không chắc thì dùng mutex.",
-      why: "Bản free-threaded (3.13+, không mặc định) thì đừng dựa vào GIL (https://docs.python.org/3/faq/library.html).",
+      t: "**GIL không cứu được logic.** Mỗi lệnh bytecode atomic, nhưng `count += 1` hay check-then-act vẫn bị chen.",
+      why: "Không chắc thì dùng mutex. Bản free-threaded (3.13+, không mặc định) thì đừng dựa vào GIL (https://docs.python.org/3/faq/library.html).",
     },
     {
       t: "**Data race nguy hiểm hơn sai một con số.** Go có data race thì mất đảm bảo \"chạy như thể tuần tự\".",
