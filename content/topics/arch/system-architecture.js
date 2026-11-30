@@ -85,10 +85,7 @@ BK.topic({
           t: "**Database per service**: service khác lấy dữ liệu qua API hoặc event, không đọc thẳng bảng.",
           why: "Đọc thẳng bảng thì đổi schema phá họ mà không ai biết.",
         },
-        {
-          t: "**Transaction xuyên service**: không có ACID; dùng Saga + compensating action, hoặc outbox để phát event tin cậy.",
-          why: "ACID cần một DB điều phối khoá và commit. Hai DB thì mỗi bên chỉ commit được phần mình, nên phải có bước bù khi một bên lỗi.",
-        },
+        "**Transaction xuyên service**: không có ACID, dùng saga; xem Bản đồ Multi-step Processes.",
         {
           t: "**CQRS**: tách mô hình ghi và đọc, thường đi cùng event-driven để dựng read model riêng.",
           why: "Mô hình tốt cho ghi (chuẩn hoá) thường tệ cho đọc (join, aggregate). Đổi lại, read model trễ hơn write model một chút.",
