@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chuẩn bị sẵn entity và pattern then chốt cho các bài LLD hay gặp",
   needs: ["patterns-gof", "concurrency"],
   tldr: {
-    t: "+ Mỗi bài chuẩn bị sẵn: entity chính, pattern then chốt, câu mở rộng hay gặp. Danh sách từ Hello Interview LLD.",
+    t: "+ Mỗi bài chuẩn bị sẵn: entity chính, pattern then chốt, câu mở rộng hay gặp. Danh sách từ Hello Interview LLD (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction).",
     why: "Interviewer chấm chủ yếu cách mô hình hoá entity và khả năng mở rộng. Câu mở rộng là nơi pattern được kiểm chứng.",
   },
   story: {

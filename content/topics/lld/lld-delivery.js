@@ -47,7 +47,7 @@ BK.topic({
   cards: [
     [
       "5 bước trả lời Low-Level Design?",
-      "Requirements → Entities & relationships → Class design → Implementation → Extensibility.",
+      "Requirements → Entities & relationships → Class design → Implementation → Extensibility (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery).",
     ],
   ],
 });
