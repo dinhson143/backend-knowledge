@@ -45,6 +45,7 @@
     "content/topics/sd/idempotency.js",
     "content/topics/sd/pattern-multi-step.js",
     "content/topics/sd/pattern-scaling-reads.js",
+    "content/topics/sd/pattern-scaling-writes.js",
     "content/topics/sd/wf-chain.js",
     "content/topics/sd/wf-fan-out-fan-in.js",
     "content/topics/sd/wf-map-batch.js",
