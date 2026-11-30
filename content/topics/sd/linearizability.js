@@ -9,6 +9,13 @@ BK.topic({
     t: "**Consistency model** là luật về kết quả được phép trả. Mạnh nhất cho một object là **linearizable**: mỗi thao tác như xảy ra tức thì, đúng thời gian thật.",
     why: "Mô hình càng mạnh càng loại bớt kết quả lạ, nên các node phải phối hợp nhiều hơn. Khi network partition, mô hình mạnh buộc một phía ngừng trả lời.",
   },
+  diagrams: [
+    {
+      src: "content/svg/linearizability-model-ladder.svg",
+      caption: "Thang mô hình nhất quán từ mạnh đến yếu, kèm việc mỗi mô hình làm gì khi network partition.",
+      source: "https://jepsen.io/consistency/models",
+    },
+  ],
   story: {
     problem: "User đổi mật khẩu xong, request sau đọc replica chưa kịp cập nhật và vẫn đăng nhập được bằng mật khẩu cũ.",
     idea: "Gọi đúng tên bảo đảm cần có cho từng dữ liệu, rồi chỉ trả giá phối hợp ở chỗ cần nó.",

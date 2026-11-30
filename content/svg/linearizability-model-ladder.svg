@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thang mô hình nhất quán từ mạnh đến yếu: strict serializable, linearizable, sequential, causal, read-your-writes, eventual; ba mô hình trên cùng phải có node dừng khi network partition, causal và read-your-writes chạy tiếp nếu client bám một node, eventual luôn trả lời</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .m { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #b42318; stroke-width: 1.2; }
+      .mid { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .h { font-size: 12.5px; font-weight: 650; fill: #1f2937; }
+      .hd { font-size: 11px; font-weight: 650; fill: #475569; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="hd" x="64" y="30">Mô hình</text>
+  <text class="hd" x="252" y="30">Bảo đảm</text>
+  <text class="hd" x="520" y="30">Khi network partition</text>
+
+  <path d="M30,330 L30,48" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="s" transform="translate(20,190) rotate(-90)" text-anchor="middle">mạnh hơn, phối hợp nhiều hơn</text>
+
+  <rect class="m" x="48" y="42" width="190" height="40" rx="8"/><text class="h" x="62" y="67">Strict serializable</text>
+  <text class="t" x="252" y="67">Transaction nhiều object, đúng thời gian thật</text>
+  <rect class="bad" x="520" y="42" width="220" height="40" rx="8"/><text class="t" x="534" y="67">Một số node phải dừng</text>
+
+  <rect class="m" x="48" y="92" width="190" height="40" rx="8"/><text class="h" x="62" y="117">Linearizable</text>
+  <text class="t" x="252" y="117">Một object, đúng thời gian thật</text>
+  <rect class="bad" x="520" y="92" width="220" height="40" rx="8"/><text class="t" x="534" y="117">Một số node phải dừng</text>
+
+  <rect class="m" x="48" y="142" width="190" height="40" rx="8"/><text class="h" x="62" y="167">Sequential</text>
+  <text class="t" x="252" y="167">Mọi process thấy cùng một thứ tự</text>
+  <rect class="bad" x="520" y="142" width="220" height="40" rx="8"/><text class="t" x="534" y="167">Một số node phải dừng</text>
+
+  <rect class="m" x="48" y="192" width="190" height="40" rx="8"/><text class="h" x="62" y="217">Causal</text>
+  <text class="t" x="252" y="217">Thao tác nhân quả giữ đúng thứ tự</text>
+  <rect class="mid" x="520" y="192" width="220" height="40" rx="8"/><text class="t" x="534" y="210">Chạy tiếp nếu client</text><text class="t" x="534" y="225">bám một node (sticky)</text>
+
+  <rect class="m" x="48" y="242" width="190" height="40" rx="8"/><text class="h" x="62" y="267">Read-your-writes</text>
+  <text class="t" x="252" y="267">Process đọc thấy chính lần ghi của nó</text>
+  <rect class="mid" x="520" y="242" width="220" height="40" rx="8"/><text class="t" x="534" y="260">Chạy tiếp nếu client</text><text class="t" x="534" y="275">bám một node (sticky)</text>
+
+  <rect class="m" x="48" y="292" width="190" height="40" rx="8"/><text class="h" x="62" y="317">Eventual</text>
+  <text class="t" x="252" y="317">Ngừng ghi thì các bản sao hội tụ</text>
+  <rect class="ok" x="520" y="292" width="220" height="40" rx="8"/><text class="t" x="534" y="317">Mọi node vẫn trả lời</text>
+
+  <text class="s" x="48" y="356">Theo bản đồ của Jepsen, mô hình ở trên kéo theo các mô hình bên dưới nó.</text>
+  <text class="s" x="48" y="371">Eventual không có trong bản đồ đó; chỉ bảo đảm hội tụ.</text>
+</svg>
