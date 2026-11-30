@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba cột đồng bộ, microtask, task và thứ tự log: async trước await, sync cuối, nextTick, then 1, queueMicrotask, async sau await, then 2, timeout</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .c1 { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .c2 { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .c3 { fill: #fff4e0; stroke: #e0932b; stroke-width: 1.4; }
+      .col { fill: #f8fafc; stroke: #d6dde6; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .n { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="28">Một vòng event loop: hết code đồng bộ, hết microtask, rồi mới tới một task</text>
+
+  <rect class="col" x="20" y="44" width="220" height="258" rx="10"/>
+  <text class="h" x="34" y="66">1. Code đồng bộ</text>
+  <text class="s" x="34" y="82">chạy trọn trên call stack</text>
+  <rect class="col" x="270" y="44" width="220" height="258" rx="10"/>
+  <text class="h" x="284" y="66">2. Microtask</text>
+  <text class="s" x="284" y="82">chạy hết queue rồi mới nhường</text>
+  <rect class="col" x="520" y="44" width="220" height="258" rx="10"/>
+  <text class="h" x="534" y="66">3. Task (macrotask)</text>
+  <text class="s" x="534" y="82">mỗi vòng lấy một task</text>
+
+  <!-- cột 1 -->
+  <rect class="c1" x="32" y="96" width="196" height="34" rx="8"/>
+  <circle cx="50" cy="113" r="10" fill="#3b7ff5"/><text class="n" x="50" y="117" text-anchor="middle">1</text>
+  <text class="t" x="68" y="118">async trước await</text>
+  <rect class="c1" x="32" y="140" width="196" height="34" rx="8"/>
+  <circle cx="50" cy="157" r="10" fill="#3b7ff5"/><text class="n" x="50" y="161" text-anchor="middle">2</text>
+  <text class="t" x="68" y="162">sync cuối</text>
+
+  <!-- cột 2 -->
+  <rect class="c2" x="282" y="96" width="196" height="34" rx="8"/>
+  <circle cx="300" cy="113" r="10" fill="#14a37f"/><text class="n" x="300" y="117" text-anchor="middle">3</text>
+  <text class="t" x="318" y="118">nextTick</text>
+  <rect class="c2" x="282" y="140" width="196" height="34" rx="8"/>
+  <circle cx="300" cy="157" r="10" fill="#14a37f"/><text class="n" x="300" y="161" text-anchor="middle">4</text>
+  <text class="t" x="318" y="162">then 1</text>
+  <rect class="c2" x="282" y="184" width="196" height="34" rx="8"/>
+  <circle cx="300" cy="201" r="10" fill="#14a37f"/><text class="n" x="300" y="205" text-anchor="middle">5</text>
+  <text class="t" x="318" y="206">queueMicrotask</text>
+  <rect class="c2" x="282" y="228" width="196" height="34" rx="8"/>
+  <circle cx="300" cy="245" r="10" fill="#14a37f"/><text class="n" x="300" y="249" text-anchor="middle">6</text>
+  <text class="t" x="318" y="250">async sau await</text>
+  <rect class="c2" x="282" y="272" width="196" height="24" rx="8"/>
+  <circle cx="300" cy="284" r="9" fill="#14a37f"/><text class="n" x="300" y="288" text-anchor="middle">7</text>
+  <text class="t" x="318" y="288">then 2</text>
+
+  <!-- cột 3 -->
+  <rect class="c3" x="532" y="96" width="196" height="34" rx="8"/>
+  <circle cx="550" cy="113" r="10" fill="#e0932b"/><text class="n" x="550" y="117" text-anchor="middle">8</text>
+  <text class="t" x="568" y="118">timeout (setTimeout 0)</text>
+
+  <!-- mũi tên giữa cột -->
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M240,190 L268,190"/><path d="M490,190 L518,190"/>
+  </g>
+
+  <text class="s" x="34" y="276">stack rỗng thì sang cột 2</text>
+  <!-- ghi chú -->
+  <text class="s" x="34" y="322">nextTick (CJS): next tick queue cạn trước microtask queue</text>
+  <text class="s" x="34" y="338">then 2 chỉ vào queue sau khi then 1 xong, nên đứng sau async sau await</text>
+  <text class="s" x="534" y="150">chỉ chạy khi stack và microtask</text>
+  <text class="s" x="534" y="166">queue đều rỗng</text>
+
+  <rect x="20" y="352" width="720" height="62" rx="10" fill="#f1f5f9" stroke="#d6dde6"/>
+  <text class="h" x="34" y="374">Thứ tự log</text>
+  <text class="code" x="34" y="394">1 async trước await · 2 sync cuối · 3 nextTick · 4 then 1 ·</text>
+  <text class="code" x="34" y="408">5 queueMicrotask · 6 async sau await · 7 then 2 · 8 timeout</text>
+</svg>

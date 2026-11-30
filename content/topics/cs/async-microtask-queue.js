@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thuộc một luật: hết code đồng bộ, hết microtask, rồi mới tới một task; lặp lại.",
     tradeoff: "Microtask đệ quy không bao giờ nhường, nên treo trang hoặc chặn I/O như vòng `while` vô hạn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-microtask-queue.svg",
+      caption: "Mỗi vòng event loop chạy hết code đồng bộ, rồi hết microtask, rồi mới lấy một task; số 1 đến 8 là thứ tự log của ví dụ.",
+      source: "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    },
+  ],
   table: {
     head: ["Queue", "Ai đưa vào", "Chạy khi"],
     rows: [
