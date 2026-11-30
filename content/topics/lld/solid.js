@@ -20,10 +20,10 @@ BK.topic({
       {
         cells: [
           "SRP: Single Responsibility",
-          "Một class, một lý do để đổi",
+          "Một class, một lý do (một nhóm người) để đổi",
           "Vừa tính tiền, gửi email, ghi DB",
         ],
-        why: "Đổi SMTP sang SES cũng phải test lại logic tính tiền. Tách `InvoiceCalculator`, `EmailSender`, `InvoiceRepository` thì mỗi thay đổi chạm một class.",
+        why: "Lý do đổi là con người: kế toán đổi cách tính tiền, vận hành đổi SMTP sang SES (https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html). Tách `InvoiceCalculator`, `EmailSender`, `InvoiceRepository` thì mỗi thay đổi chạm một class.",
       },
       {
         cells: ["OCP: Open/Closed", "Mở để mở rộng, đóng để sửa", "Thêm loại mới phải sửa `if/else`"],
