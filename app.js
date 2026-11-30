@@ -86,11 +86,13 @@
   const GL = {};
   (window.GLOSSARY || []).forEach((g) => g.items.forEach(([k, full, vi, ex]) => (GL[k] = { k, full, vi, ex, group: g.group })));
   const glRe = new RegExp(`(?<![\\w.])(${Object.keys(GL).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "g");
-  // Lần đầu một từ viết tắt xuất hiện trên trang: ghi luôn tên đầy đủ ngay trong câu
+  // Chỉ lần đầu mỗi từ viết tắt trên trang nằm trong thứ tự Tab; các lần sau tabindex="-1" (vẫn chạm/bấm được để xem tooltip).
+  // glSeen = null (plain(), trang Thuật ngữ) thì coi mọi lần là lặp lại — D282
   let glSeen = null;
   const glossify = (html) => html.replace(glRe, (m) => {
-    const tag = `<abbr class="g" tabindex="0" data-g="${m}">${m}</abbr>`;
-    return tag; // nhánh slim: không chèn tên đầy đủ vào câu, rê chuột/focus để xem
+    const first = !!glSeen && !glSeen.has(m);
+    if (first) glSeen.add(m);
+    return `<abbr class="g" tabindex="${first ? 0 : -1}" data-g="${m}">${m}</abbr>`;
   });
   // ── cite:start — URL viết trong câu → chú thích [n] (D92). check.mjs nạp đúng đoạn này để soát câu sau khi tách ──
   // Trả về { text, urls }: text thay mỗi URL bằng \u0001k\u0002 (k = chỉ số trong urls) và bỏ phần thừa quanh nó
@@ -215,31 +217,25 @@
   const goalLine = (t) => (t.goal ? `<p class="goal"><b>Làm được:</b> ${inline(t.goal)}</p>` : "");
   const stageNum = (s) => (s.parallel ? "" : STAGES.filter((x) => !x.parallel).indexOf(s) + 1);
 
-  // Hộp "Viết tắt trong bài này" chèn sau phần mở đầu của trang
-  function abbrBox(after) {
-    const keys = [...new Set([...main.querySelectorAll("abbr.g")].map((a) => a.dataset.g))].sort();
-    if (!keys.length || !after) return;
-    const d = document.createElement("details");
-    d.className = "panel abbr-box";
-    d.open = keys.length <= 8;
-    d.innerHTML = `<summary>Viết tắt trong bài này (${keys.length})</summary><div class="abbr-grid">${keys.map((k) => `<div><b>${esc(k)}</b> <span class="muted">${esc(GL[k].full)}</span><br>${plain(GL[k].vi)}</div>`).join("")}</div>`;
-    after.insertAdjacentElement("afterend", d);
-  }
-
   // Tooltip dùng chung, đặt fixed để không bị cắt bởi bảng cuộn ngang
   const tip = document.createElement("div");
   tip.id = "gtip";
+  tip.setAttribute("role", "tooltip");
   document.body.appendChild(tip);
+  let tipFor = null; // phần tử đang được tooltip mô tả (aria-describedby)
   function showTip(el) {
     const g = GL[el.dataset.g];
     if (!g) return;
+    if (tipFor && tipFor !== el) tipFor.removeAttribute("aria-describedby");
+    tipFor = el;
+    el.setAttribute("aria-describedby", "gtip");
     tip.innerHTML = `<b>${esc(g.k)}</b> · ${esc(g.full)}<div>${plain(g.vi).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")}</div>${g.ex ? `<div class="ex">Ví dụ: ${plain(g.ex).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")}</div>` : ""}`;
     tip.classList.add("on");
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
     tip.style.top = `${r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8}px`;
   }
-  const hideTip = () => tip.classList.remove("on");
+  const hideTip = () => { tip.classList.remove("on"); if (tipFor) { tipFor.removeAttribute("aria-describedby"); tipFor = null; } };
   document.addEventListener("mouseover", (e) => { const a = e.target.closest("abbr.g"); if (a) showTip(a); });
   document.addEventListener("mouseout", (e) => { if (e.target.closest("abbr.g")) hideTip(); });
   document.addEventListener("focusin", (e) => { const a = e.target.closest("abbr.g"); if (a) showTip(a); });
