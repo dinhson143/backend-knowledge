@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom việc con vào một scope: chỉ đóng khi mọi con xong, tự huỷ phần còn lại khi một con lỗi.",
     tradeoff: "Việc thật sự cần sống lâu hơn request phải đưa vào scope dài hạn có chủ rõ ràng, không fire-and-forget được nữa.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-structured-concurrency.svg",
+      caption: "TaskGroup huỷ việc con còn lại khi một con lỗi và chỉ đóng khối khi mọi con xong, còn gather trả lỗi đầu tiên ngay và để việc kia chạy mồ côi.",
+      source: "https://docs.python.org/3/library/asyncio-task.html",
+    },
+  ],
   table: {
     head: ["Runtime", "Scope", "Một con lỗi", "Ghi chú"],
     rows: [

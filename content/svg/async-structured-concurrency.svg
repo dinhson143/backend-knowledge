@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai cách chạy hai việc con: TaskGroup huỷ việc con còn lại khi một con lỗi và chỉ thoát khối khi mọi con xong; gather trả lỗi đầu tiên ngay và để việc còn lại chạy tiếp như task mồ côi</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .p { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .stop { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.4; }
+      .orph { fill: #fff4e0; stroke: #e0932b; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .pan { fill: #f8fafc; stroke: #d6dde6; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lr { font-size: 12px; fill: #b42323; font-weight: 600; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Trái: TaskGroup -->
+  <rect class="pan" x="16" y="16" width="355" height="388" rx="10"/>
+  <text class="h" x="30" y="40">Có cấu trúc: <tspan class="code">TaskGroup</tspan></text>
+  <rect class="p" x="76" y="62" width="235" height="40" rx="9"/>
+  <text class="tb" x="193" y="87" text-anchor="middle">cha: async with TaskGroup()</text>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M140,102 L110,148"/><path d="M246,102 L278,148"/>
+  </g>
+  <rect class="bad" x="30" y="150" width="160" height="56" rx="9"/>
+  <text class="tb" x="110" y="173" text-anchor="middle">find_user</text>
+  <text class="lr" x="110" y="193" text-anchor="middle">lỗi ValueError</text>
+  <rect class="stop" x="205" y="150" width="150" height="56" rx="9"/>
+  <text class="tb" x="280" y="173" text-anchor="middle">fetch_order</text>
+  <text class="s" x="280" y="193" text-anchor="middle">bị huỷ, dừng ở await</text>
+  <path d="M190,178 L203,178" stroke="#d64545" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text class="lr" x="197" y="226" text-anchor="middle">huỷ anh em</text>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M110,206 L150,258"/><path d="M280,206 L240,258"/>
+  </g>
+  <rect class="ok" x="40" y="260" width="305" height="44" rx="9"/>
+  <text class="tb" x="192" y="279" text-anchor="middle">cha chờ mọi con xong rồi mới thoát khối</text>
+  <text class="s" x="192" y="296" text-anchor="middle">không còn task nào chạy sau khi khối đóng</text>
+  <path d="M192,304 L192,330" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+  <rect class="bad" x="40" y="332" width="305" height="52" rx="9"/>
+  <text class="tb" x="192" y="354" text-anchor="middle">ném ExceptionGroup</text>
+  <text class="s" x="192" y="372" text-anchor="middle">gom lỗi của các con, đi lên cha</text>
+
+  <!-- Phải: gather -->
+  <rect class="pan" x="389" y="16" width="355" height="388" rx="10"/>
+  <text class="h" x="403" y="40">Không cấu trúc: <tspan class="code">gather</tspan></text>
+  <rect class="p" x="449" y="62" width="235" height="40" rx="9"/>
+  <text class="tb" x="566" y="87" text-anchor="middle">caller: await gather(...)</text>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M513,102 L483,148"/><path d="M619,102 L651,148"/>
+  </g>
+  <rect class="bad" x="403" y="150" width="160" height="56" rx="9"/>
+  <text class="tb" x="483" y="173" text-anchor="middle">find_user</text>
+  <text class="lr" x="483" y="193" text-anchor="middle">lỗi ValueError</text>
+  <rect class="orph" x="578" y="150" width="150" height="56" rx="9"/>
+  <text class="tb" x="653" y="173" text-anchor="middle">fetch_order</text>
+  <text class="s" x="653" y="193" text-anchor="middle">không bị huỷ</text>
+  <path d="M483,206 L430,258" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+  <rect class="bad" x="413" y="260" width="170" height="64" rx="9"/>
+  <text class="tb" x="498" y="280" text-anchor="middle">caller nhận lỗi đầu tiên</text>
+  <text class="s" x="498" y="298" text-anchor="middle">ngay lập tức,</text>
+  <text class="s" x="498" y="313" text-anchor="middle">không chờ con còn lại</text>
+  <path d="M653,206 L653,258" stroke="#e0932b" stroke-width="1.6" stroke-dasharray="5 3" fill="none" marker-end="url(#a)"/>
+  <rect class="orph" x="598" y="260" width="130" height="64" rx="9"/>
+  <text class="tb" x="663" y="284" text-anchor="middle">task mồ côi</text>
+  <text class="s" x="663" y="302" text-anchor="middle">chạy tiếp, giữ tài</text>
+  <text class="s" x="663" y="316" text-anchor="middle">nguyên không ai chờ</text>
+  <text class="s" x="403" y="352">Chỉ khi huỷ chính lệnh gather thì các con mới bị huỷ.</text>
+  <text class="s" x="403" y="372">Cần huỷ khi một con lỗi thì phải dùng TaskGroup.</text>
+</svg>
