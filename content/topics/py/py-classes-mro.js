@@ -90,6 +90,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-classes-mro.svg",
+      caption: "Với `Repo(Audit, Cache)`, MRO là Repo, Audit, Cache, Base, object, nên `super()` trong `Audit` gọi `Cache` và mỗi class chạy đúng một lần.",
+      source: "https://docs.python.org/3/howto/mro.html",
+    },
+  ],
   tips: [
     "Hỏi `super()` gọi ai: in `type(self).__mro__` ra rồi chỉ vào class đứng ngay sau class hiện tại.",
     "Default là list, dict thì tạo trong `__init__`; class attribute chỉ cho hằng số và cấu hình chung.",
