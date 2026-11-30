@@ -116,7 +116,7 @@ BK.topic({
           },
           {
             cells: ["Chuyển dữ liệu giữa thread", "`BlockingQueue`", "`chan`: gửi xảy ra trước khi nhận xong", "`queue.Queue`"],
-            why: "Queue mang sẵn happens-before; xem `conc-classic-problems`.",
+            why: "Queue và channel mang sẵn quan hệ happens-before giữa bên đưa vào và bên lấy ra, nên dữ liệu chuyển qua luôn được thấy đầy đủ. Xem `conc-classic-problems`.",
           },
           {
             cells: ["Bất biến trên nhiều biến", "`synchronized` / `ReentrantLock`", "`sync.Mutex`", "`threading.Lock`"],
