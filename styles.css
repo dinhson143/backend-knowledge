@@ -548,7 +548,7 @@ tr.why-row td { padding-top: 0; font-weight: 400 !important; }
 .dd-bad .why { border-left-color: var(--err); } .dd-good .why { border-left-color: var(--fix); } .dd-great .why { border-left-color: var(--added); }
 .why-hld { margin-bottom: 12px; font-size: 15px; border-left: 3px solid var(--accent); }
 .why-hld b { display: block; font-size: 14px;  color: var(--accent); margin-bottom: 4px; }
-@media (max-width: 860px) { .story { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .story { grid-template-columns: 1fr; } } /* 3 cột chỉ khi đủ rộng (D285) */
 
 /* ── Thuật ngữ ── */
 abbr.g { text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: help; border-radius: 3px; }
@@ -686,3 +686,30 @@ main p, .points li, .tips li, .qa details > div { max-width: 68ch; }
 .skip { position: absolute; left: 8px; top: -100px; z-index: 50; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .skip:focus { top: 8px; }
 main:focus, main h1:focus { outline: none; } /* focus do code chuyển, không phải phần tử tương tác */
+
+/* ── Bố cục 861–1000px (D285): sidebar co theo màn, lề main bớt, sơ đồ co theo khung thay vì cuộn trên desktop ── */
+@media (min-width: 861px) {
+  .layout { grid-template-columns: clamp(240px, 24vw, 300px) minmax(0, 1fr); }
+  .diagram img, .sim-svg { min-width: 0; }
+}
+@media (min-width: 861px) and (max-width: 1000px) { main { padding: 28px 28px 80px; } }
+
+/* ── Bảng ở màn hẹp (D284): mỗi ô tối thiểu 7.5em, bảng cuộn ngang trong .table-wrap (đã có bóng mép)
+   thay vì bóp mỗi dòng một từ. Ô ma trận của sim tự vẽ giữ hẹp ── */
+@media (max-width: 600px) {
+  .table-wrap td:not(.st-cell):not(.ar-cell) { min-width: 7.5em; }
+}
+
+/* iOS Safari tự phóng to khi focus ô nhập chữ < 16px */
+@media (max-width: 860px) {
+  #search, .sb-filter input, .sim-ctrl select { font-size: 16px; }
+}
+
+/* Ảnh SVG tĩnh trong theme tối: giảm sáng nhẹ, không đảo màu (D11 giữ nền sáng trong file) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .diagram img { filter: brightness(.85) contrast(1.05); } }
+:root[data-theme="dark"] .diagram img { filter: brightness(.85) contrast(1.05); }
+
+/* Ma trận sim stack/arch: class trạng thái (.st-y, .ar-good…) chỉ đổi màu chữ, không đổi màu đường kẻ hàng */
+.st-matrix td, .ar-matrix td { border-color: var(--border); }
+.st-layer { gap: 10px; }
+.st-layer b { flex: none; }
