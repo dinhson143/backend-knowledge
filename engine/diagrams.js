@@ -42,6 +42,18 @@
   }
   // Chip chọn variant/tab: trạng thái "on" cũng báo cho trình đọc màn hình (chỉ với <button>)
   const setOn = (c, on) => { c.classList.toggle("on", on); if (c.tagName === "BUTTON") c.setAttribute("aria-pressed", on); };
+  // Ô bấm được trong ma trận / chấm bước (không phải <button>): role="button" + tabindex, Enter/Space = click (D289).
+  // Renderer vẽ lại innerHTML sau click nên focus được trả về phần tử cùng vị trí trong sim
+  const kb = (label, pressed) => `role="button" tabindex="0"${label ? ` aria-label="${esc(label)}"` : ""}${pressed === undefined ? "" : ` aria-pressed="${pressed}"`}`;
+  const kbKeys = (root) => root.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const c = e.target.closest('[role="button"]:not(button)');
+    if (!c) return;
+    e.preventDefault();
+    const all = () => [...root.querySelectorAll('[role="button"]:not(button)')], k = all().indexOf(c);
+    c.click();
+    if (!c.isConnected) all()[k]?.focus();
+  });
   let uidSeq = 0;
   function defs(svg) {
     const uid = "s" + ++uidSeq;
@@ -710,9 +722,10 @@
         <div class="st-h">Hợp khi</div><div>${esc(o.fit)}</div>
         <div class="st-h">Chi phí</div><div class="muted">${inline(COST[cur])}</div>
         <div class="st-legend"><span class="st-y">Bạn</span><span class="st-s">Chia sẻ</span><span class="st-a">AWS</span></div>`;
-      root.querySelector(".st-matrix").innerHTML = `<table><thead><tr><th>Lớp</th>${OPTS.map((x) => `<th class="${x.id === cur ? "st-cur" : ""}" data-o="${x.id}">${x.label}</th>`).join("")}</tr></thead>
+      root.querySelector(".st-matrix").innerHTML = `<table><thead><tr><th>Lớp</th>${OPTS.map((x) => `<th class="${x.id === cur ? "st-cur" : ""}" data-o="${x.id}"><span ${kb(null, x.id === cur)}>${x.label}</span></th>`).join("")}</tr></thead>
         <tbody>${LAYERS.map(([name, m]) => `<tr><td>${esc(name)}</td>${OPTS.map((x) => `<td class="st-cell st-${m[x.id]} ${x.id === cur ? "st-cur" : ""}">${NAME[m[x.id]]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }
+    kbKeys(root);
     root.addEventListener("click", (e) => { const o = e.target.closest("[data-o]"); if (o) { cur = o.dataset.o; render(); } });
     render();
   }
@@ -818,9 +831,10 @@
         ? `<div class="ar-v ar-${res.score}"><span class="ar-badge">${SC[res.score][0]} ${SC[res.score][1]}</span><b>${esc(o.label)}</b> — ${esc(s.label)}<div>${inline(res.text)}</div>
            ${touched.size ? `<div class="muted small">Phần đỏ trên sơ đồ là chỗ phải sửa hoặc bị ảnh hưởng.</div>` : `<div class="muted small">Không phần nào phải sửa — đây là câu hỏi “có đáng không”.</div>`}</div>`
         : `<div class="muted">Chọn một tình huống để xem kiến trúc này phải sửa những phần nào.</div>`;
-      root.querySelector(".ar-matrix").innerHTML = `<table><thead><tr><th>Tình huống</th>${sim.options.map((x, k) => `<th class="${k === oi ? "st-cur" : ""}" data-o="${k}">${esc(x.label)}</th>`).join("")}</tr></thead>
-        <tbody>${sim.scenarios.map((sc, r) => `<tr class="${r === si ? "ar-row" : ""}"><td data-s="${r}" class="ar-sc">${esc(sc.label)}</td>${sim.options.map((x, k) => { const v = sc.res[x.id]; return `<td class="ar-cell ar-${v.score} ${k === oi ? "st-cur" : ""}" data-o="${k}" data-s="${r}">${SC[v.score][0]}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+      root.querySelector(".ar-matrix").innerHTML = `<table><thead><tr><th>Tình huống</th>${sim.options.map((x, k) => `<th class="${k === oi ? "st-cur" : ""}" data-o="${k}"><span ${kb(null, k === oi)}>${esc(x.label)}</span></th>`).join("")}</tr></thead>
+        <tbody>${sim.scenarios.map((sc, r) => `<tr class="${r === si ? "ar-row" : ""}"><td data-s="${r}" class="ar-sc"><span ${kb(null, r === si)}>${esc(sc.label)}</span></td>${sim.options.map((x, k) => { const v = sc.res[x.id]; return `<td class="ar-cell ar-${v.score} ${k === oi ? "st-cur" : ""}" data-o="${k}" data-s="${r}"><span ${kb(`${sc.label}, ${x.label}: ${SC[v.score][1]}`, k === oi && r === si)}>${SC[v.score][0]}</span></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
     }
+    kbKeys(root);
     root.addEventListener("click", (e) => {
       const c = e.target.closest("[data-o],[data-s]");
       if (!c) return;
@@ -853,7 +867,7 @@
     function render() {
       const steps = sim.variants[vi].steps, st = steps[i];
       root.querySelectorAll("[data-v]").forEach((c) => setOn(c, +c.dataset.v === vi));
-      root.querySelector(".cw-track").innerHTML = steps.map((x, k) => `<span class="cw-dot cw-${x.phase} ${k === i ? "on" : ""} ${k < i ? "past" : ""}" data-i="${k}" title="${esc(x.title)}">${k + 1}</span>`).join("");
+      root.querySelector(".cw-track").innerHTML = steps.map((x, k) => `<span class="cw-dot cw-${x.phase} ${k === i ? "on" : ""} ${k < i ? "past" : ""}" data-i="${k}" title="${esc(x.title)}" ${kb(`Bước ${k + 1}: ${x.title}`, k === i)}>${k + 1}</span>`).join("");
       root.querySelector(".cw-files").innerHTML = st.files.map((f) => {
         const old = prevFile(f.name), oldLines = new Set(old ? old.code.split("\n") : []);
         const body = f.code.split("\n").map((l) => `<span class="${old && !oldLines.has(l) && l.trim() ? "cw-new" : ""}">${esc(l) || " "}</span>`).join("\n");
@@ -867,6 +881,7 @@
       root.querySelector('[data-a="prev"]').disabled = i === 0;
       root.querySelector('[data-a="next"]').disabled = i === steps.length - 1;
     }
+    kbKeys(root);
     root.addEventListener("click", (e) => {
       const v = e.target.closest("[data-v]"); if (v) { vi = +v.dataset.v; i = 0; return render(); }
       const d = e.target.closest("[data-i]"); if (d) { i = +d.dataset.i; return render(); }

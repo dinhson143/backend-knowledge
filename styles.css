@@ -88,7 +88,8 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: .86em;
   border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 15px;
 }
 .icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
-.menu-btn, .sb-modes { display: none; }
+.menu-btn, .sb-modes, .sb-close { display: none; }
+@media (max-width: 860px) { .sb-close { display: block; margin: 12px 0 0 auto; font-size: 20px; line-height: 1; } } /* nút × đóng drawer */
 
 /* ── Layout ── */
 .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - var(--topbar-h)); }
@@ -151,6 +152,8 @@ h2 { font-size: 20px; line-height: 1.35; margin: 32px 0 10px; }
 .track-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
 .bar { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--done); border-radius: 3px; }
+/* Thanh 0% vẫn thấy là thanh: nền --border + viền trong --border-strong (phần đã xong phủ lên viền) */
+.sb-prog, .bar { background: var(--border); box-shadow: inset 0 0 0 1px var(--border-strong); }
 .stat { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-top: 6px; }
 .track-card ul { margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; }
 .track-card li { padding: 3px 0; display: flex; gap: 8px; align-items: center; }
@@ -416,8 +419,8 @@ h3 { font-size: 17px; margin: 22px 0 8px; }
 .qa details { margin-bottom: 8px; padding: 0; }
 .qa summary, details.dd summary { cursor: pointer; padding: 12px 16px; font-weight: 500; list-style: none; position: relative; padding-right: 40px; }
 .qa summary::-webkit-details-marker, details.dd summary::-webkit-details-marker { display: none; }
-.qa summary::after, details.dd summary::after { content: "Xem đáp án"; position: absolute; right: 14px; top: 13px; font-size: 12px; font-weight: 500; color: var(--accent); }
-.qa details[open] summary::after, details.dd[open] summary::after { content: "Ẩn"; }
+.qa summary .qa-hint::after, details.dd summary .qa-hint::after { content: "Xem đáp án"; position: absolute; right: 14px; top: 13px; font-size: 13px; font-weight: 500; color: var(--accent); } /* trong span aria-hidden: không bị đọc lẫn vào câu hỏi */
+.qa details[open] summary .qa-hint::after, details.dd[open] summary .qa-hint::after { content: "Ẩn"; }
 .qa summary { padding-right: 110px; }
 details.dd summary { padding-right: 110px; margin: 0; }
 .qa details > div { padding: 0 16px 14px; color: var(--text); border-top: 1px solid var(--border); padding-top: 10px; margin: 0 0; }
@@ -489,6 +492,7 @@ a.need-chip:hover { border-color: var(--accent); }
 
 .chip { display: inline-block; border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 5px 12px; border-radius: 16px; font: inherit; font-size: 14px; cursor: pointer; }
 .chip.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.chip.ent { cursor: default; color: var(--text); background: var(--surface-2); } /* nhãn Entities của bài luyện: không phải nút */
 
 /* ECS/EKS: ai quản lý lớp nào */
 .st-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 6px 0 14px; }
@@ -644,6 +648,15 @@ summary sup.cite { color: var(--muted); }
 .code-notes { margin: 0; padding: 10px 14px 12px 36px; border-top: 1px solid var(--border); font-size: .92rem; }
 .code-notes li + li { margin-top: 4px; }
 .code-notes li::marker { color: var(--accent); font-weight: 600; }
+/* Bóng mép khi dòng code dài còn khuất (cùng kỹ thuật .table-wrap, nền --surface-2) */
+.code-block pre {
+  background:
+    linear-gradient(to right, var(--surface-2) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--surface-2) 30%, transparent) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right / 12px 100% no-repeat scroll,
+    var(--surface-2);
+}
 
 /* ── Nhánh slim: bớt ký hiệu, đọc lâu dịu mắt ── */
 h2 .h-n { display: none; }                      /* bỏ vòng số trước tiêu đề mục */

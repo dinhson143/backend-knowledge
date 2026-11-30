@@ -190,7 +190,7 @@
       notes.push(note);
       return `${esc(src)}<span class="cn" data-n="${notes.length}" aria-hidden="true"></span>`;
     }).join("\n");
-    return `<div class="panel code-block"><div class="code-head"><span>${esc(c.lang || "code")}</span><button type="button" class="copy-btn">Copy</button></div>
+    return `<div class="panel code-block"><div class="code-head"><span>${esc(c.lang || "code")}</span><button type="button" class="copy-btn">Sao chép</button><span class="sr-only" aria-live="polite"></span></div>
       <pre><code>${body}</code></pre>${notes.length ? `<ol class="code-notes">${notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ol>` : ""}</div>`;
   };
   const points = (ps) => !ps || !ps.length ? "" : `<div class="panel"><ul class="points">${ps.map((p) => `<li>${tagged(txt(p))}${whyLine(p.why)}</li>`).join("")}</ul></div>`;
@@ -281,15 +281,15 @@
     return `<div class="sb-filter" role="search"><input id="sbFilter" type="search" placeholder="Lọc chủ đề…" aria-label="Lọc chủ đề trong mục lục" aria-describedby="sbFilterN" autocomplete="off" spellcheck="false" value="${esc(sb.filter)}">
         <span id="sbFilterN" class="sr-only" aria-live="polite"></span></div>
       <nav class="sb-nav" aria-label="Mục lục chủ đề">
-        <h2 class="sb-group">Lộ trình chính</h2>${withTopics.filter((s) => !s.parallel).map(block).join("")}
-        <h2 class="sb-group">Nhánh song song</h2>${withTopics.filter((s) => s.parallel).map(block).join("")}
+        <p class="sb-group">Lộ trình chính</p>${withTopics.filter((s) => !s.parallel).map(block).join("")}
+        <p class="sb-group">Nhánh song song</p>${withTopics.filter((s) => s.parallel).map(block).join("")}
         <p class="sb-empty" hidden></p>
       </nav>`;
   }
   function sideProblems(active) {
     return `<nav class="sb-nav" aria-label="Danh sách bài luyện"><ul class="sb-list sb-top"><li>${sbLink("#/problems", "Tất cả bài & cách luyện", null, active === "all")}</li></ul>` +
       [1, 2, 3].map((l) => { const ps = PROBLEMS.filter((p) => p.level === l), d = ps.filter((p) => done.has(`p:${p.id}`)).length;
-        return `<section class="sb-level"><h2 class="sb-level-t"><span>${LEVELS[l]}</span>${sbCount(d, ps.length).replace("đã nắm", "đã luyện")}</h2>
+        return `<section class="sb-level"><p class="sb-level-t"><span>${LEVELS[l]}</span>${sbCount(d, ps.length).replace("đã nắm", "đã luyện")}</p>
           <ul class="sb-list">${ps.map((p) => `<li>${sbLink(`#/p/${p.id}`, p.title, done.has(`p:${p.id}`), active === p.id).replace("(đã nắm)", "(đã luyện)")}</li>`).join("")}</ul></section>`; }).join("") + "</nav>";
   }
   // Lọc trong sidebar: ẩn topic không khớp (chặng khớp tên thì giữ cả chặng), mở mọi giai đoạn có kết quả
@@ -330,6 +330,7 @@
   }
   // Ghi nhớ khi người dùng bấm (chuột hoặc Enter/Space trên summary), không ghi khi code mở/gập
   sidebar.addEventListener("click", (e) => {
+    if (e.target.closest(".sb-close")) { setMenu(false); menuBtn.focus(); return; }
     const s = e.target.closest(".sb-stage > summary");
     if (!s || sb.filter.trim()) return;
     const st = s.parentElement;
@@ -346,9 +347,11 @@
     glSeen = mode === "glossary" ? null : new Set();
     document.body.classList.toggle("is-home", mode === "home"); // trang chủ đã là cây lộ trình: ẩn sidebar trùng lặp trên màn rộng
     refs = null; // trang topic/problem/sim tự bật lại sau setNav
+    if (mode !== null) { $("#search").value = ""; searchFrom = false; } // rời trang tìm kiếm: ô tìm không giữ từ khoá cũ
     document.querySelectorAll(".modes a").forEach((a) => { const on = a.dataset.mode === mode; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     // Màn hẹp: 5 tab nằm đầu drawer ☰ (bản sao của .modes, CSS chỉ hiện một trong hai) — D28
-    sidebar.innerHTML = `<nav class="sb-modes" aria-label="Chế độ học">${$(".modes").innerHTML}</nav>${side}`;
+    // Nút đóng trong drawer (drawer che nút ☰; điện thoại không có Esc) — chỉ hiện ở màn hẹp
+    sidebar.innerHTML = `<button type="button" class="icon-btn sb-close" aria-label="Đóng mục lục">×</button><nav class="sb-modes" aria-label="Chế độ học">${$(".modes").innerHTML}</nav>${side}`;
     sidebar.querySelectorAll(".sb-stage[open]").forEach((st) => { if (!sb.open.has(st.dataset.id)) st.dataset.cur = "1"; });
     if (sb.filter.trim()) applyFilter();
     sidebar.scrollTop = sb.scroll;
@@ -465,7 +468,7 @@
       ${t.tips ? `${h("Mẹo khi phỏng vấn")}<div class="panel"><ul class="tips">${t.tips.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>` : ""}
 
       ${t.cards && t.cards.length ? `${h("Tự kiểm tra")}<p class="muted small">Trả lời thành tiếng trước, rồi mới mở đáp án.</p>
-        <div class="qa">${t.cards.map(([q, a]) => `<details class="panel"><summary>${inSummary(q)}</summary><div>${inline(a)}</div></details>`).join("")}</div>` : ""}
+        <div class="qa">${t.cards.map(([q, a]) => `<details class="panel"><summary>${inSummary(q)}<span class="qa-hint" aria-hidden="true"></span></summary><div>${inline(a)}</div></details>`).join("")}</div>` : ""}
 
       ${probs.length || related.length ? `${h("Áp dụng")}
         ${probs.length ? `<div class="apply"><span class="muted">Dùng trong bài:</span> ${probs.map((p) => `<a class="chip" href="#/p/${p.id}">${esc(p.title)}</a>`).join("")}</div>` : ""}
@@ -494,7 +497,7 @@
     if (lastOfStage) next = MAIN.slice(MAIN.indexOf(t) + 1).find((x) => x.stage !== t.stage);
     const ck = lastOfStage ? checkpoint(t.stage) : [];
     const verb = !next ? end.label.replace(" →", "").toLowerCase()
-      : next.stage !== t.stage ? `sang Giai đoạn ${stageNum(next.stage)}: ${next.stage.title}` : "sang bài tiếp";
+      : next.stage !== t.stage ? `sang Giai đoạn ${stageNum(next.stage)}: ${next.stage.title}` : `sang: ${next.title}`;
     const label = isDone ? verb[0].toUpperCase() + verb.slice(1) : `Đã nắm, ${verb}`;
     return `<section class="panel next-card" aria-labelledby="nextH">
       <h2 id="nextH" class="nc-h">${lastOfStage ? `Hết giai đoạn ${stageNum(t.stage)}: ${esc(t.stage.title)}` : "Tiếp theo"}</h2>
@@ -575,7 +578,7 @@
       ${p.capacity ? `<div class="panel cap"><b>Ước lượng nhanh</b>${inline(p.capacity)}</div>` : ""}
 
       <h2><span class="h-n">2</span>Core Entities</h2>
-      <div class="prob-meta">${p.entities.map((e) => `<span class="chip on">${esc(e)}</span>`).join("")}</div>
+      <div class="prob-meta">${p.entities.map((e) => `<span class="chip ent">${esc(e)}</span>`).join("")}</div>
 
       <h2><span class="h-n">3</span>API</h2>
       <pre class="api">${p.api.map(esc).join("\n")}</pre>
@@ -586,7 +589,7 @@
 
       <h2><span class="h-n">5</span>Deep Dives</h2>
       <p class="muted small">Trả lời từng câu trước, rồi mới mở 3 mức đáp án.</p>
-      ${p.deep.map((d, k) => `<details class="panel dd"><summary class="dd-q">${k + 1}. ${inSummary(d.q)}</summary>
+      ${p.deep.map((d, k) => `<details class="panel dd"><summary class="dd-q">${k + 1}. ${inSummary(d.q)}<span class="qa-hint" aria-hidden="true"></span></summary>
         <div class="dd-grid">${(() => { const w = d.why || {}; return lvl("bad", d.bad, w.bad) + lvl("good", d.good, w.good) + lvl("great", d.great, w.great); })()}</div></details>`).join("")}
 
       ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}
@@ -668,13 +671,16 @@
   }
 
   // ── Tìm kiếm ──
+  const TYPE_ORDER = ["Chủ đề", "Bài", "Mô phỏng", "Thuật ngữ"];
   function viewSearch(q) {
     setNav(null, sideKnowledge(null));
     if ($("#search").value.trim() !== q) $("#search").value = q; // mở thẳng #/search/x thì ô tìm vẫn hiện từ khoá
     // Không phân biệt dấu (D283): so khớp trên chuỗi đã fold() cả hai phía, "bo nho" khớp "Bộ nhớ"
     const needle = fold(q);
     const textOf = (t) => [t.title, txt(t.tldr), ...(t.points || []).map(txt), ...(t.tips || []).map(txt),
-      ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head, ...x.rows.flatMap(cellsOf)]),
+      // Ô bảng ngắn (< 20 ký tự) ghép thêm ô đầu của dòng, để đoạn trích không chỉ là một từ ("Kafka")
+      ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head,
+        ...x.rows.flatMap((r) => cellsOf(r).map((c, k, a) => (k && c.length < 20 ? `${a[0].replace(/^[+!] /, "")}: ${c.replace(/^[+!] /, "")}` : c)))]),
       ...(t.sections || []).flatMap((s) => [s.title, ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
     // A8: chủ đề, bài, mô phỏng, thuật ngữ. Xếp hạng: khớp tiêu đề (0) > khớp tóm tắt (1) > khớp thân (2); cùng hạng giữ thứ tự gốc
     const has = (s) => !!s && foldC(s).includes(needle);
@@ -688,7 +694,7 @@
       ...PROBLEMS.map((p) => hit("Bài", `#/p/${p.id}`, p.title, LEVELS[p.level], p.title, p.summary, [...p.fr, ...p.nfr.map(txt), ...p.entities, ...p.api, ...p.deep.flatMap((d) => [d.q, d.bad, d.good, d.great])])),
       ...SIMS.map((s) => hit("Mô phỏng", `#/sim/${s.id}`, s.title, byId[s.topics[0]] ? byId[s.topics[0]].title : "", s.title, s.scenario, [s.context])),
       ...Object.values(GL).map((g) => hit("Thuật ngữ", "#/glossary", `${g.k} · ${g.full}`, g.group, `${g.k} ${g.full}`, g.vi, [g.ex], g.k)),
-    ].filter(Boolean).sort((a, b) => a.rank - b.rank);
+    ].filter(Boolean).sort((a, b) => a.rank - b.rank || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type)); // cùng hạng: Chủ đề > Bài > Mô phỏng > Thuật ngữ
     // Bỏ tooltip trong kết quả tìm kiếm và chỉ tô sáng phần chữ, không đụng vào thẻ HTML.
     // Tô sáng không dấu: tách HTML sang NFD, sau mỗi ký tự của từ khoá cho phép dấu kết hợp (d ↔ đ), rồi gộp lại NFC
     const hlRe = new RegExp(`(${[...needle].map((c) => (c === "d" ? "[dđ]" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "[\\u0300-\\u036f]*").join("")})(?![^<]*>)`, "gi");
@@ -707,8 +713,10 @@
     const b = e.target.closest(".copy-btn");
     if (!b) return;
     const code = b.closest(".code-block").querySelector("code").textContent;
-    const ok = () => { b.textContent = "Đã copy"; setTimeout(() => (b.textContent = "Copy"), 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(code).then(ok, () => (b.textContent = "Không copy được"));
+    // Nhãn nút đổi tạm, và cùng chữ đó vào vùng aria-live để trình đọc màn hình báo kết quả (D287)
+    const say = (t) => { b.textContent = t; b.nextElementSibling.textContent = t; setTimeout(() => { b.textContent = "Sao chép"; b.nextElementSibling.textContent = ""; }, 2000); };
+    const fail = () => say("Bôi đen để chép"); // file:// hoặc trình duyệt chặn clipboard
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => say("Đã chép"), fail); else fail();
   });
 
   // ── Router ──
@@ -740,14 +748,18 @@
   }
   window.addEventListener("hashchange", route);
 
-  let searchTimer;
+  let searchTimer, searchFrom = false; // searchFrom: trang tìm kiếm được mở từ ô tìm, đè lên một trang khác trong lịch sử
   $("#search").addEventListener("input", (e) => {
     clearTimeout(searchTimer);
     const v = e.target.value.trim();
     searchTimer = setTimeout(() => {
+      const onSearch = location.hash.startsWith("#/search/");
+      // Xoá hết chữ: quay lại trang đang đọc trước khi tìm (nếu vào trang tìm từ đó), không nhảy về trang chủ
+      if (!v && onSearch && searchFrom) { searchFrom = false; history.back(); return; }
+      if (!v && !onSearch) return;
       const h = v ? `#/search/${encodeURIComponent(v)}` : "#/";
       // Đang ở trang tìm kiếm thì thay mục lịch sử: Back đưa về trang trước khi tìm, không đi qua từng lần gõ
-      if (location.hash.startsWith("#/search/")) location.replace(h); else location.hash = h;
+      if (onSearch) location.replace(h); else { location.hash = h; searchFrom = true; }
     }, 200);
   });
 
