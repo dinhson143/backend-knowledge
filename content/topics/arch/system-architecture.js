@@ -6,7 +6,7 @@ BK.topic({
   goal: "Biết khi nào giữ modular monolith, khi nào tách service",
   needs: ["code-architecture", "queue"],
   tldr: {
-    t: "Bắt đầu bằng **Modular Monolith**, chỉ tách **Microservice** khi có lý do cụ thể: scale riêng, team deploy độc lập, công nghệ khác hẳn. Event-driven và Serverless dùng kết hợp được.",
+    t: "Bắt đầu bằng **Modular Monolith**, chỉ tách **Microservice** khi có lý do: scale riêng, team deploy độc lập, công nghệ khác hẳn. Event-driven và Serverless dùng kết hợp được.",
     why: "Tách service cho deploy và scale độc lập nhưng biến mọi tương tác thành gọi qua mạng. Modular monolith có ranh giới mà chưa trả chi phí phân tán.",
   },
   story: {
@@ -50,7 +50,7 @@ BK.topic({
       {
         cells: [
           "Event-driven",
-          "Phát event (`OrderPlaced`) lên broker, ai cần thì nghe",
+          "Phát event (`OrderPlaced`) lên broker, ai cần nghe",
           "Thêm consumer không sửa producer",
           "Khó theo dõi luồng; eventual consistency",
           "Nhiều bên phản ứng cùng sự kiện",
