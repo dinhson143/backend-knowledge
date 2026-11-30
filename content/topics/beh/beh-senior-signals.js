@@ -33,28 +33,31 @@ BK.topic({
   sections: [
     {
       title: "Bốn loại chuyện cần có",
-      points: [
-        {
-          t: "**Scope**: dự án nhiều team, yêu cầu chưa rõ; nói ngay vai trò của bạn.",
-          why: "Handbook khuyên chọn dự án có độ phức tạp về lãnh đạo (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Cách kể kiến trúc dự án: `beh-project-deep-dive`.",
-        },
-        {
-          t: "**Ảnh hưởng**: nói kết quả kinh doanh hoặc người dùng ngay câu đầu, rồi mới kể cách làm.",
-          why: "Bị cắt ngang thì kết quả đã được nghe. Handbook gọi đây là đưa impact lên trước.",
-        },
-        {
-          t: "**Mentoring**: bạn giúp một người cụ thể tiến bộ thế nào, đo bằng gì.",
-          why: "Handbook xếp mentoring vào people leadership, một trong bốn mảng lãnh đạo mà chuyện của senior nên phủ.",
-        },
-        {
-          t: "**Quyết định kỹ thuật**: tiêu chí, phương án đã cân, dữ liệu dùng để chốt, rủi ro chấp nhận.",
-          why: "Handbook dặn senior cho thấy khung ra quyết định dẫn tới hành động; bốn ý trên là cách tách của site.",
-        },
-        {
-          t: "Kèm một chuyện **sai lầm** của chính bạn và thay đổi sau đó.",
-          why: "Handbook dặn nhận lỗi và kể thay đổi quy trình đã làm sau đó.",
-        },
-      ],
+      table: {
+        head: ["Loại chuyện", "Kể gì"],
+        rows: [
+          {
+            cells: ["Scope", "Dự án nhiều team, yêu cầu chưa rõ, nói ngay vai trò của bạn."],
+            why: "Handbook khuyên chọn dự án có độ phức tạp về lãnh đạo (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Cách kể kiến trúc dự án: `beh-project-deep-dive`.",
+          },
+          {
+            cells: ["Ảnh hưởng", "Nói kết quả kinh doanh hoặc người dùng ngay câu đầu, rồi kể cách làm."],
+            why: "Bị cắt ngang thì kết quả đã được nghe. Handbook gọi đây là đưa impact lên trước.",
+          },
+          {
+            cells: ["Mentoring", "Bạn giúp một người cụ thể tiến bộ thế nào và đo bằng gì."],
+            why: "Handbook xếp mentoring vào people leadership, một trong bốn mảng lãnh đạo mà chuyện của senior nên phủ.",
+          },
+          {
+            cells: ["Quyết định kỹ thuật", "Tiêu chí, phương án đã cân, dữ liệu dùng để chốt, rủi ro chấp nhận."],
+            why: "Handbook dặn senior cho thấy khung ra quyết định dẫn tới hành động; bốn loại chuyện này là cách tách của site.",
+          },
+          {
+            cells: ["Sai lầm", "Một chuyện sai lầm của chính bạn và thay đổi bạn làm sau đó."],
+            why: "Handbook dặn nhận lỗi và kể thay đổi quy trình đã làm sau đó.",
+          },
+        ],
+      },
     },
     {
       title: "Câu luyện (site tự soạn)",

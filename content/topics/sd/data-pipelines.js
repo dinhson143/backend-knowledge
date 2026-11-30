@@ -32,30 +32,33 @@ BK.topic({
     ],
   },
   points: [
-    "**ETL** biến đổi dữ liệu trước khi nạp vào kho; **ELT** nạp dữ liệu thô rồi biến đổi trong kho. Lịch, retry, idempotency như nhau.",
     {
-      t: "**Data interval và logical date**: mỗi lần chạy phụ trách một khoảng thời gian dữ liệu, và thường chạy sau khi khoảng đó kết thúc.",
+      t: "**ETL** biến đổi trước khi nạp vào kho; **ELT** nạp dữ liệu thô rồi biến đổi trong kho.",
+      why: "Lịch, retry và yêu cầu idempotency của hai kiểu như nhau; khác nhau ở chỗ biến đổi chạy ở đâu.",
+    },
+    {
+      t: "**Data interval và logical date**: mỗi lần chạy phụ trách một khoảng dữ liệu, thường chạy sau khi khoảng đó kết thúc.",
       why: "Chạy hôm nay xử lý dữ liệu của khoảng đã đóng, không phải dữ liệu đang tới (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html).",
     },
     {
-      t: "**Backfill** chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ; **catchup** (mặc định tắt) tự chạy các khoảng bị lỡ.",
-      why: "Backfill an toàn chỉ khi task idempotent.",
+      t: "**Backfill** chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ.",
+      why: "**Catchup** (mặc định tắt) tự chạy các khoảng bị lỡ. Cả hai chỉ an toàn khi task idempotent, vì chạy lại một khoảng đã xử lý mà ghi thêm thì nhân đôi dữ liệu.",
     },
     {
-      t: "**Task phải cho cùng kết quả mỗi lần chạy lại**: dùng UPSERT thay INSERT, ghi đè phân vùng của khoảng, lấy `data_interval_start` làm khoá.",
-      why: "Airflow khuyên coi task như giao dịch database, không bao giờ đọc \"dữ liệu mới nhất\" trong task (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
+      t: "**Task idempotent**: chạy lại cho cùng kết quả.",
+      why: "Dùng UPSERT thay INSERT, ghi đè phân vùng của khoảng, lấy `data_interval_start` làm khoá. Airflow khuyên coi task như giao dịch database và không bao giờ đọc \"dữ liệu mới nhất\" trong task (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
     },
     {
-      t: "**Không dùng `datetime.now()` để tính toán trong task**: chạy lại sẽ khác. Dữ liệu lớn ghi ra kho ngoài, chỉ truyền đường dẫn qua XCom.",
-      why: "XCom chỉ dành cho thông điệp nhỏ giữa các task.",
+      t: "**Không tính theo `datetime.now()`** trong task.",
+      why: "Chạy lại sẽ cho giá trị khác nên mất idempotency; dùng khoảng dữ liệu của lần chạy. Dữ liệu lớn ghi ra kho ngoài và chỉ truyền đường dẫn qua XCom, vì XCom chỉ dành cho thông điệp nhỏ giữa các task.",
     },
     {
-      t: "**Parquet chia file thành row group, mỗi cột một column chunk**; metadata cuối file giữ vị trí các chunk để reader chỉ đọc cột cần.",
-      why: "Đó là lý do truy vấn vài cột trên bảng nhiều cột đọc ít byte hơn định dạng theo dòng (https://parquet.apache.org/docs/file-format/).",
+      t: "**Parquet** chia file thành row group, mỗi cột một column chunk.",
+      why: "Metadata cuối file giữ vị trí các chunk để reader chỉ đọc cột cần. Đó là lý do truy vấn vài cột trên bảng nhiều cột đọc ít byte hơn định dạng theo dòng (https://parquet.apache.org/docs/file-format/).",
     },
     {
-      t: "**Iceberg** là table format: hỗ trợ SQL merge, update, delete; time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ.",
-      why: "Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition.",
+      t: "**Iceberg** là table format: SQL merge, update, delete, time travel, rollback, compaction.",
+      why: "Time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ. Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition (https://iceberg.apache.org/).",
     },
   ],
   tips: [

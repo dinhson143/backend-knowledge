@@ -72,32 +72,59 @@ BK.topic({
   sections: [
     {
       title: "Hexagonal, Onion, Clean khác nhau ở đâu?",
-      points: [
-        {
-          t: "**Cùng nguyên lý** Dependency Inversion: core định nghĩa interface, lớp ngoài cài đặt, core không `import` DB hay web.",
-          why: "Interface nằm trong core nên core biên dịch được mà không cần thư viện DB.",
-        },
-        {
-          t: "Hexagonal (Alistair Cockburn, 2005) chia trong/ngoài, phân biệt adapter **driving** (REST, CLI, consumer) với **driven** (DB, payment, email).",
-          why: "Driving gọi use case, use case gọi driven qua port, nên test thay được cả hai đầu bằng đồ giả (https://alistair.cockburn.us/hexagonal-architecture).",
-        },
-        {
-          t: "**Onion** (Jeffrey Palermo, 2008) chia lõi thành domain model, domain services, application services.",
-          why: "Luật áp lên nhiều entity khác code điều phối một use case (mở transaction, gọi repository). Nguồn: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/",
-        },
-        {
-          t: "**Clean** (Robert C. Martin, 2012) dựa trên hai kiểu trên: vòng đặt tên theo vai trò, use case là interactor, qua ranh giới bằng DTO.",
-          why: "Use case nhận thẳng entity ORM hay request HTTP là lại phụ thuộc framework (https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html).",
-        },
-        {
-          t: "**Thực tế** thường gộp thành `domain` + `application` (use cases, ports) + `adapters` + cấu hình hạ tầng, gọi chung “Clean/Hexagonal”.",
-          why: "Tên vòng khác nhau nhưng cấu trúc phụ thuộc giống nhau.",
-        },
-        {
-          t: "**MVC** khác loại: pattern cho **tầng giao diện**, nằm trong Presentation hoặc một driving adapter.",
-          why: "MVC chỉ chia trách nhiệm hiển thị, không nói business có được biết DB hay không.",
-        },
-      ],
+      table: {
+        head: ["Kiểu", "Điểm riêng", "Nguồn gốc"],
+        rows: [
+          {
+            cells: [
+              "Nguyên lý chung",
+              "Core định nghĩa interface, lớp ngoài cài đặt, core không `import` DB hay web.",
+              "Dependency Inversion",
+            ],
+            why: "Interface nằm trong core nên core biên dịch được mà không cần thư viện DB.",
+          },
+          {
+            cells: [
+              "Hexagonal",
+              "Chia trong và ngoài, tách adapter **driving** khỏi adapter **driven**.",
+              "Alistair Cockburn, 2005",
+            ],
+            why: "Driving là REST, CLI, consumer; driven là DB, payment, email. Driving gọi use case, use case gọi driven qua port, nên test thay được cả hai đầu bằng đồ giả (https://alistair.cockburn.us/hexagonal-architecture).",
+          },
+          {
+            cells: [
+              "Onion",
+              "Chia lõi thành domain model, domain services, application services.",
+              "Jeffrey Palermo, 2008",
+            ],
+            why: "Luật áp lên nhiều entity khác code điều phối một use case (mở transaction, gọi repository). Nguồn: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/",
+          },
+          {
+            cells: [
+              "Clean",
+              "Vòng đặt tên theo vai trò, use case là interactor, qua ranh giới bằng DTO.",
+              "Robert C. Martin, 2012",
+            ],
+            why: "Clean dựa trên hai kiểu trước. Use case nhận thẳng entity ORM hay request HTTP là lại phụ thuộc framework (https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html).",
+          },
+          {
+            cells: [
+              "Thực tế",
+              "Gộp thành `domain`, `application` (use cases, ports), `adapters` và cấu hình hạ tầng.",
+              "Gọi chung \"Clean/Hexagonal\"",
+            ],
+            why: "Tên vòng khác nhau nhưng cấu trúc phụ thuộc giống nhau.",
+          },
+          {
+            cells: [
+              "MVC",
+              "Khác loại: pattern cho tầng giao diện, nằm trong Presentation hoặc driving adapter.",
+              "Pattern giao diện",
+            ],
+            why: "MVC chỉ chia trách nhiệm hiển thị, không nói business có được biết DB hay không.",
+          },
+        ],
+      },
     },
     {
       title: "Cấu trúc thư mục ví dụ",

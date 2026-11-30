@@ -32,7 +32,7 @@ BK.problem({
     "POST /drivers/location { lat, lng }",
     "PATCH /rides/{id} { accept | decline }",
   ],
-  hldWhy: "Location Service ghi **Redis GEO** vì ~400k write/s vượt sức DB quan hệ; Matching tách riêng vì vòng ghép kéo dài vài giây và scale theo lượng đặt xe. **Redis Lock** chặn nhiều instance Matching cùng chọn một tài xế, còn Ride DB dùng Postgres vì trạng thái chuyến cần transaction.",
+  hldWhy: "Location Service ghi **Redis GEO**, vì ~400k write/s vượt sức DB quan hệ. **Matching** tách riêng, vì vòng ghép kéo dài vài giây và scale theo lượng đặt xe. **Redis Lock** chặn nhiều instance Matching cùng chọn một tài xế. **Ride DB** dùng Postgres, vì trạng thái chuyến cần transaction.",
   hld: {
     id: "hld-uber",
     title: "HLD — Ride Sharing",
@@ -176,18 +176,18 @@ BK.problem({
       q: "Ghi 400k vị trí/giây?",
       bad: "UPDATE Postgres mỗi lần.",
       good: "PostGIS + batch ghi.",
-      great: "Redis GEO in-memory; xoá tài xế mất tín hiệu bằng heartbeat key có TTL + job `ZREM`; giảm tần suất gửi khi tài xế đứng yên (adaptive interval).",
+      great: "Redis GEO in-memory, heartbeat key có TTL, adaptive interval.",
       why: {
         bad: "Mỗi `UPDATE` sinh WAL, cập nhật index, lock row; một primary thường chỉ vài chục nghìn write/s. Dữ liệu sống vài giây mà ghi bền là phí.",
         good: "Batch giảm transaction, PostGIS có spatial index. Nhưng vẫn ghi đĩa cho dữ liệu sống 5 giây, batch còn làm vị trí cũ.",
-        great: "Sorted set theo geohash trong RAM nên ghi và `GEOSEARCH` đều nhanh, cluster nhỏ chịu 400k write/s. Adaptive interval cắt phần lớn write vô ích.",
+        great: "Sorted set theo geohash trong RAM nên ghi và `GEOSEARCH` đều nhanh, cluster nhỏ chịu 400k write/s. Tài xế mất tín hiệu bị xoá bằng heartbeat key có TTL và job `ZREM`. Adaptive interval giảm tần suất gửi khi tài xế đứng yên nên cắt phần lớn write vô ích.",
       },
     },
     {
       q: "Không gửi một tài xế cho hai chuyến?",
       bad: "Kiểm tra trong code rồi gửi (race condition).",
       good: "Cột status trong DB + transaction.",
-      great: "Redis lock TTL theo driver (SET NX EX 10) + conditional update khi accept.",
+      great: "Redis lock theo driver (`SET NX EX 10`), xác nhận bằng conditional update.",
       why: {
         bad: "Hai instance cùng đọc thấy tài xế rảnh rồi cùng mời (check-then-act).",
         good: "Chặn được gán trùng. Nhưng vòng mời 10s: giữ row lock suốt đó làm DB nghẽn, không giữ thì vẫn race.",
@@ -198,7 +198,7 @@ BK.problem({
       q: "Không mất yêu cầu lúc peak?",
       bad: "Xử lý đồng bộ trong request.",
       good: "Autoscale Matching Service.",
-      great: "Đẩy ride request vào queue (Kafka) partition theo khu vực; workflow bền vững cho vòng ghép.",
+      great: "Queue Kafka partition theo khu vực, workflow bền cho vòng ghép.",
       why: {
         bad: "Quá tải thì request timeout và rơi mất; crash giữa vòng ghép cũng mất.",
         good: "Thêm năng lực khi tải tăng. Nhưng máy mới cần vài phút, peak (tan tầm, mưa) đến trong vài giây.",
