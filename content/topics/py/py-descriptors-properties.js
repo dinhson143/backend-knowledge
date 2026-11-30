@@ -8,43 +8,65 @@ BK.topic({
   goal: "Giải thích property chạy qua descriptor thế nào và cân nhắc __slots__ khi tạo nhiều object",
   needs: ["py-classes-mro"],
   tldr: {
-    t: "**Descriptor** là object có `__get__`/`__set__` đặt trên class; `property`, method, `classmethod` đều là descriptor. Data descriptor thắng `__dict__` của instance. `__slots__` bỏ `__dict__` để tiết kiệm bộ nhớ.",
-    why: "Thứ tự tra attribute nằm trong `object.__getattribute__` (https://docs.python.org/3/howto/descriptor.html).",
+    t: "**Descriptor** là object có `__get__`/`__set__` đặt trên class; `property`, method, `classmethod` đều là descriptor. Data descriptor thắng `__dict__` của instance; `__slots__` bỏ `__dict__` để tiết kiệm bộ nhớ.",
+    why: "Thứ tự tra attribute nằm trong `object.__getattribute__`: nó hỏi type trước, nên descriptor trên class chặn được giá trị trong instance. `__slots__` bỏ `__dict__` nên mỗi object bớt một dict (https://docs.python.org/3/howto/descriptor.html).",
   },
   story: {
     problem: "Code gán `order.total = -5` ở chục chỗ, không chỗ nào kiểm, và đơn âm tiền lọt vào DB.",
     idea: "Đổi `total` thành `property` có setter kiểm giá trị; mọi chỗ gán giữ nguyên cú pháp.",
     tradeoff: "Mỗi lần đọc thành một lời gọi hàm, và logic ẩn sau dấu chấm khó thấy khi đọc code.",
   },
-  table: {
-    head: ["Bước", "`obj.x` tra ở đâu", "Ví dụ"],
-    rows: [
-      { cells: ["1", "Data descriptor trên type", "`property`, field có `__set__`"], why: "Có `__set__` hoặc `__delete__` là data descriptor, thắng cả `obj.__dict__` (https://docs.python.org/3/howto/descriptor.html)." },
-      ["2", "`obj.__dict__`", "Attribute gán trong `__init__`"],
-      { cells: ["3", "Non-data descriptor hoặc attribute của type", "Method, `cached_property`, class attribute"], why: "Function chỉ có `__get__` nên gán `obj.f = ...` che được method (https://docs.python.org/3/howto/descriptor.html)." },
-      ["4", "`__getattr__`, nếu các bước trên lỗi", "Proxy, lazy load"],
-    ],
-  },
-  points: [
-    {
-      t: "**`property` là data descriptor** — không khai setter thì gán ném `AttributeError: property 'x' of 'C' object has no setter`.",
-      why: "`property` luôn có `__set__`, kể cả khi `fset` là `None` (https://docs.python.org/3/howto/descriptor.html).",
-    },
-    {
-      t: "**`__getattr__` khác `__getattribute__`** — `__getattr__` chỉ chạy khi tra thường thất bại; `__getattribute__` chạy cho **mọi** lần đọc.",
-      why: "Ghi đè `__getattribute__` mà đọc `self.x` bên trong là đệ quy vô hạn; phải gọi `object.__getattribute__` (https://docs.python.org/3/reference/datamodel.html).",
-    },
-    "**`__set_name__`** (3.6) báo cho descriptor biết tên attribute nó được gán, nên một class descriptor dùng lại cho nhiều field (https://peps.python.org/pep-0487/).",
-    {
-      t: "**`functools.cached_property`** tính một lần rồi lưu vào `__dict__`; lần sau bước 2 thắng nên không gọi lại. Cần instance có `__dict__`.",
-      why: "Nó là non-data descriptor (https://docs.python.org/3/library/functools.html).",
-    },
-    {
-      t: "**`__slots__`** — không có `__dict__`, gán attribute lạ ném `AttributeError`, mất weakref nếu không thêm `__weakref__`. Lớp con không khai `__slots__` lại có `__dict__`.",
-      why: "Docs data model, mục `__slots__` (https://docs.python.org/3/reference/datamodel.html). `@dataclass(slots=True)` từ 3.10 sinh sẵn.",
-    },
-  ],
   sections: [
+    {
+      title: "Thứ tự tra `obj.x`",
+      intro: "Python thử bốn nơi theo thứ tự và trả ngay khi gặp; đảo thứ tự thì `property` không còn thắng `__dict__`.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Nơi tra", "Điều kiện", "Ví dụ"],
+        rows: [
+          {
+            cells: ["Data descriptor trên type", "Type có `x` với `__set__` hoặc `__delete__` thì dùng nó ngay.", "`property`, field có `__set__`."],
+            why: "Bước này đứng trước `obj.__dict__`, nên `property` luôn chạy trước giá trị cùng tên trong instance, kể cả khi ai đó gán thẳng vào `__dict__` (https://docs.python.org/3/howto/descriptor.html).",
+          },
+          {
+            cells: ["`obj.__dict__`", "Không có data descriptor thì lấy `x` trong `__dict__` của instance.", "Attribute gán trong `__init__`."],
+          },
+          {
+            cells: ["Non-data descriptor hoặc attribute của type", "Không có trong `__dict__` thì dùng `x` của type, gọi `__get__` nếu có.", "Method, `cached_property`, class attribute."],
+            why: "Function chỉ có `__get__` nên gán `obj.f = ...` che được method (https://docs.python.org/3/howto/descriptor.html).",
+          },
+          {
+            cells: ["`__getattr__`", "Các bước trên ném `AttributeError` thì Python gọi `__getattr__`.", "Proxy, lazy load."],
+          },
+        ],
+      },
+    },
+    {
+      title: "Property, hook và __slots__",
+      points: [
+        {
+          t: "**`property` là data descriptor**: không khai setter thì gán ném `AttributeError`.",
+          why: "`property` luôn có `__set__`, kể cả khi `fset` là `None`, nên lỗi là `property 'x' of 'C' object has no setter` (https://docs.python.org/3/howto/descriptor.html).",
+        },
+        {
+          t: "**`__getattr__` khác `__getattribute__`**: cái đầu chỉ chạy khi tra thường thất bại, cái sau chạy cho **mọi** lần đọc.",
+          why: "Ghi đè `__getattribute__` mà đọc `self.x` bên trong là đệ quy vô hạn; phải gọi `object.__getattribute__` (https://docs.python.org/3/reference/datamodel.html).",
+        },
+        {
+          t: "**`__set_name__`** cho descriptor biết tên attribute nó được gán, nên một class descriptor dùng lại cho nhiều field.",
+          why: "Python gọi `__set_name__(owner, name)` lúc tạo class, nên descriptor tự biết tên field mà không cần truyền tay. Có từ Python 3.6 (https://peps.python.org/pep-0487/).",
+        },
+        {
+          t: "**`functools.cached_property`** tính một lần rồi lưu vào `__dict__` của instance.",
+          why: "Nó là non-data descriptor, nên lần sau `__dict__` thắng và hàm không chạy lại. Vì cần ghi vào `__dict__`, instance phải có `__dict__` (https://docs.python.org/3/library/functools.html).",
+        },
+        {
+          t: "**`__slots__`** bỏ `__dict__`: gán attribute lạ ném `AttributeError`.",
+          why: "Mất cả weakref nếu không thêm `__weakref__`. Lớp con không khai `__slots__` lại có `__dict__` (https://docs.python.org/3/reference/datamodel.html). `@dataclass(slots=True)` từ 3.10 sinh sẵn.",
+        },
+      ],
+    },
     {
       title: "Descriptor kiểm giá trị, property, __slots__",
       code: {

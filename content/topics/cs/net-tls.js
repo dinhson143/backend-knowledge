@@ -14,57 +14,67 @@ BK.topic({
     idea: "**mTLS** cấp mỗi service một chứng chỉ, danh tính chứng minh bằng private key, không bằng chuỗi bí mật trong header.",
     tradeoff: "Cần PKI: CA nội bộ, cấp, xoay vòng, thu hồi chứng chỉ; thường giao cho service mesh.",
   },
-  table: {
-    head: ["Bước TLS 1.3", "Ai gửi gì", "Để làm gì"],
-    rows: [
-      {
-        cells: ["1. ClientHello", "Client: cipher suite, `key_share`, SNI", "Gửi sẵn khoá, tiết kiệm một vòng"],
-        why: "Gửi sẵn `key_share` nên TLS 1.3 cần 1 RTT, TLS 1.2 cần 2 (https://www.rfc-editor.org/rfc/rfc8446#section-2). SNI đi dạng rõ, người giữa thấy tên miền.",
-      },
-      {
-        cells: ["2. ServerHello", "Server: cipher đã chọn, `key_share`", "Có shared secret, từ đây mã hoá"],
-        why: "Mọi tin handshake sau ServerHello đều được mã hoá, kể cả chứng chỉ.",
-      },
-      {
-        cells: ["3. Certificate + CertificateVerify", "Server: chuỗi chứng chỉ, chữ ký lên handshake", "Chứng minh giữ private key"],
-        why: "Chứng chỉ ai cũng copy được; chỉ chữ ký lên toàn bộ handshake mới chứng minh sở hữu key (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.3).",
-      },
-      {
-        cells: ["4. Finished", "Cả hai: MAC trên transcript", "Phát hiện handshake bị sửa"],
-        why: "Kẻ giữa xoá bớt cipher suite thì transcript hai bên khác nhau, Finished không khớp.",
-      },
-      {
-        cells: ["(mTLS) CertificateRequest", "Server đòi; client gửi chứng chỉ và ký", "Server xác thực client"],
-        why: "Server MAY đòi chứng chỉ client (https://www.rfc-editor.org/rfc/rfc8446#section-4.3.2); client gửi thì MUST kèm `CertificateVerify`.",
-      },
-    ],
-  },
-  points: [
-    {
-      t: "**Chuỗi chứng chỉ**: leaf, rồi intermediate, tới CA gốc có sẵn trong trust store; CA gốc có thể không gửi (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2).",
-      why: "Lỗi hay gặp: server quên gửi intermediate. Trình duyệt đã cache vẫn chạy, curl hay service backend thì báo lỗi (https://www.rfc-editor.org/rfc/rfc5280#section-6.1).",
-    },
-    {
-      t: "**Kiểm tên miền là bước riêng**: so với **subjectAltName**, không dùng Common Name (https://www.rfc-editor.org/rfc/rfc9525).",
-      why: "Bỏ kiểm tên thì chứng chỉ hợp lệ của domain kẻ tấn công cũng qua. Python phải bật `check_hostname` (https://docs.python.org/3/library/ssl.html).",
-    },
-    {
-      t: "**TLS 1.3 so với 1.2**: chỉ còn AEAD, bỏ RSA và DH tĩnh nên luôn có forward secrecy, mã hoá handshake, thêm 0-RTT.",
-      why: "Mỗi thứ bị bỏ từng là nguồn lỗ hổng. Python từ 3.10 đặt TLS 1.2 làm tối thiểu mặc định.",
-    },
-    {
-      t: "**0-RTT có thể bị replay** giữa các kết nối (https://www.rfc-editor.org/rfc/rfc8446#section-8). Chỉ dùng cho request idempotent, không cho `POST /payments`.",
-    },
-    {
-      t: "**Khi nào cần mTLS**: service-to-service kiểu zero trust, API B2B, thiết bị IoT. Không hợp người dùng trình duyệt; ở đó dùng session hay OAuth.",
-      why: "mTLS xác thực service, quyền chi tiết vẫn ở tầng ứng dụng. Istio cấp và xoay vòng chứng chỉ tự động, không sửa code (https://istio.io/latest/docs/concepts/security/).",
-    },
-    {
-      t: "**TLS termination** thường ở LB hoặc CDN. Từ LB vào app: plaintext trong mạng riêng, re-encrypt, hoặc mTLS.",
-      why: "Kết thúc ở LB thì app không thấy chứng chỉ client. Muốn mTLS tới app thì LB pass-through L4, hoặc chuyển qua header tin được.",
-    },
-  ],
   sections: [
+    {
+      title: "Bắt tay TLS 1.3",
+      intro: "Bốn tin nhắn nối tiếp: client gửi sẵn khoá, server chọn rồi chứng minh danh tính, cả hai kiểm tra handshake.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Bước TLS 1.3", "Ai gửi gì", "Để làm gì"],
+        rows: [
+          {
+            cells: ["ClientHello", "Client gửi cipher suite, `key_share` và SNI.", "Gửi sẵn khoá để tiết kiệm một vòng."],
+            why: "Gửi sẵn `key_share` nên TLS 1.3 cần 1 RTT, TLS 1.2 cần 2 (https://www.rfc-editor.org/rfc/rfc8446#section-2). SNI đi dạng rõ, người giữa thấy tên miền.",
+          },
+          {
+            cells: ["ServerHello", "Server gửi cipher đã chọn và `key_share`.", "Hai bên có shared secret, từ đây mã hoá."],
+            why: "Mọi tin handshake sau ServerHello đều được mã hoá, kể cả chứng chỉ.",
+          },
+          {
+            cells: ["Certificate và CertificateVerify", "Server gửi chuỗi chứng chỉ và chữ ký lên handshake.", "Chứng minh server giữ private key."],
+            why: "Chứng chỉ ai cũng copy được; chỉ chữ ký lên toàn bộ handshake mới chứng minh sở hữu key (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.3).",
+          },
+          {
+            cells: ["Finished", "Cả hai gửi MAC tính trên transcript.", "Phát hiện handshake bị sửa giữa đường."],
+            why: "Kẻ giữa xoá bớt cipher suite thì transcript hai bên khác nhau, Finished không khớp.",
+          },
+          {
+            cells: ["CertificateRequest (chỉ mTLS)", "Server đòi chứng chỉ; client gửi chứng chỉ và chữ ký.", "Server xác thực được client."],
+            why: "Server MAY đòi chứng chỉ client (https://www.rfc-editor.org/rfc/rfc8446#section-4.3.2); client gửi thì MUST kèm `CertificateVerify`.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Chứng chỉ, phiên bản và mTLS",
+      points: [
+        {
+          t: "**Chuỗi chứng chỉ** đi từ leaf, qua intermediate, tới CA gốc có sẵn trong trust store.",
+          why: "Server có thể không gửi CA gốc (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2). Lỗi hay gặp: server quên gửi intermediate. Trình duyệt đã cache vẫn chạy, curl hay service backend thì báo lỗi (https://www.rfc-editor.org/rfc/rfc5280#section-6.1).",
+        },
+        {
+          t: "**Kiểm tên miền là bước riêng**: so tên với **subjectAltName**, không dùng Common Name.",
+          why: "Quy tắc nằm ở RFC 9525 (https://www.rfc-editor.org/rfc/rfc9525). Bỏ kiểm tên thì chứng chỉ hợp lệ của domain kẻ tấn công cũng qua. Python phải bật `check_hostname` (https://docs.python.org/3/library/ssl.html).",
+        },
+        {
+          t: "**TLS 1.3 so với 1.2**: chỉ còn AEAD, bỏ RSA và DH tĩnh nên luôn có forward secrecy, mã hoá handshake, thêm 0-RTT.",
+          why: "Mỗi thứ bị bỏ từng là nguồn lỗ hổng. Python từ 3.10 đặt TLS 1.2 làm tối thiểu mặc định.",
+        },
+        {
+          t: "**0-RTT có thể bị replay** giữa các kết nối, nên chỉ dùng cho request idempotent.",
+          why: "Kẻ giữa gửi lại được dữ liệu 0-RTT đã bắt, nên `POST /payments` có thể chạy hai lần (https://www.rfc-editor.org/rfc/rfc8446#section-8).",
+        },
+        {
+          t: "**mTLS** hợp service-to-service kiểu zero trust, API B2B và thiết bị IoT, không hợp người dùng trình duyệt.",
+          why: "Với người dùng trình duyệt thì dùng session hay OAuth. mTLS xác thực service, quyền chi tiết vẫn ở tầng ứng dụng. Istio cấp và xoay vòng chứng chỉ tự động, không sửa code (https://istio.io/latest/docs/concepts/security/).",
+        },
+        {
+          t: "**TLS termination** thường ở LB hoặc CDN. Từ LB vào app: plaintext trong mạng riêng, re-encrypt, hoặc mTLS.",
+          why: "Kết thúc ở LB thì app không thấy chứng chỉ client. Muốn mTLS tới app thì LB pass-through L4, hoặc chuyển qua header tin được.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: context TLS phía client và phía server mTLS (Python `ssl`)",
       code: {
@@ -91,7 +101,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Vẽ handshake thành 3 mũi tên và nói mỗi phần chống gì: `key_share` chống nghe lén, chứng chỉ chống giả server, Finished chống sửa handshake.",
+    "Vẽ handshake thành 3 mũi tên: `key_share` chống nghe lén, chứng chỉ chống giả server, Finished chống sửa handshake.",
     "Nói **mTLS** thì chuẩn bị: ai cấp chứng chỉ, hạn bao lâu, xoay vòng và thu hồi thế nào.",
   ],
   cards: [
