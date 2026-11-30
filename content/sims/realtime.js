@@ -1,7 +1,7 @@
 BK.sim({
   id: "realtime",
   title: "Polling, SSE và WebSocket",
-  topics: ["patterns", "networking"],
+  topics: ["pattern-realtime", "patterns", "networking"],
   scenario: "Trang live score cần hiện tỉ số mới ngay khi có bàn thắng.",
   context: "HTTP gốc là request–response nên server không tự gửi tỉ số mới; ba variant là short polling, **SSE** (giữ response mở để đẩy) và **WebSocket** (kênh hai chiều). Theo dõi ai khởi tạo mũi tên, bao nhiêu request rỗng, và kết nối có được giữ mở không.",
   h: 250,

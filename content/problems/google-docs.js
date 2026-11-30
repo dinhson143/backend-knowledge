@@ -4,7 +4,7 @@ BK.problem({
   title: "Collaborative Editor (Google Docs)",
   hi: "google-docs",
   summary: "Nhiều người gõ cùng lúc trên một tài liệu, ai cũng thấy ngay và cuối cùng hội tụ cùng một nội dung.",
-  topics: ["networking", "consistent-hashing", "patterns"],
+  topics: ["networking", "consistent-hashing", "pattern-realtime", "pattern-contention"],
   fr: [
     "Tạo tài liệu",
     "Nhiều người sửa đồng thời",

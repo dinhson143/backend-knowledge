@@ -1,7 +1,7 @@
 BK.sim({
   id: "seat",
   title: "Hai người tranh ghế cuối cùng",
-  topics: ["patterns"],
+  topics: ["pattern-contention", "patterns"],
   scenario: "Alice và Bob cùng bấm đặt ghế A1 trong cùng một mili-giây.",
   context: "Hai request đặt A1 cùng lúc; nếu cả hai đọc \"trống\" rồi cùng ghi, ghế bị **bán hai lần** (lost update). So **optimistic lock** (kiểm tra `version` lúc ghi) với **pessimistic lock** (`SELECT … FOR UPDATE`) qua dòng A1 dưới DB: người giữ ghế, `v` và khoá.",
   nodes: [

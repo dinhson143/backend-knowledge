@@ -1,7 +1,7 @@
 BK.sim({
   id: "long-task",
   title: "Long-running task: 202 + job queue",
-  topics: ["patterns", "queue"],
+  topics: ["pattern-long-tasks", "patterns", "queue"],
   scenario: "User xuất báo cáo Excel 1 triệu dòng — mất vài phút.",
   context: "Xuất 1 triệu dòng mất vài phút, lâu hơn timeout của LB, gateway và browser (thường 30–60 giây), nên API trả `202` + `jobId` và để **worker** chạy nền. Theo dõi trạng thái job dưới API (QUEUED → RUNNING → DONE), tiến độ dưới Worker và file dưới S3.",
   nodes: [

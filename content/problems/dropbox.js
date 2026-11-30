@@ -4,7 +4,7 @@ BK.problem({
   title: "File Storage & Sync (Dropbox)",
   hi: "dropbox",
   summary: "Upload file rất lớn, resume được, đồng bộ nhanh giữa nhiều thiết bị chỉ bằng phần thay đổi.",
-  topics: ["blob", "patterns"],
+  topics: ["blob", "pattern-blobs"],
   fr: ["Upload file", "Download file", "Tự động đồng bộ file giữa các thiết bị", "Chia sẻ file cho người khác"],
   nfr: [
     {

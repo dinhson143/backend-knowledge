@@ -1,7 +1,7 @@
 BK.sim({
   id: "presigned",
   title: "Upload file lớn qua presigned URL",
-  topics: ["blob", "patterns"],
+  topics: ["blob", "pattern-blobs", "patterns"],
   scenario: "User upload video 2GB mà backend không được chạm vào byte của file.",
   context: "Byte của video 2GB đi **thẳng từ Client lên S3**, API chỉ xử lý metadata và ký **presigned URL** cho phép đúng một thao tác trong thời hạn ngắn mà client không cần AWS key. Theo dõi số part đã nhận dưới S3 và trạng thái PENDING → READY dưới Metadata DB.",
   nodes: [

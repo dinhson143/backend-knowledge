@@ -1,7 +1,7 @@
 BK.sim({
   id: "replica-lag",
   title: "Read replica và replication lag",
-  topics: ["patterns", "cap", "replication"],
+  topics: ["pattern-scaling-reads", "patterns", "cap", "replication"],
   scenario: "User đổi tên rồi reload ngay, lần đọc rơi vào replica đang trễ 2 giây.",
   context: "Primary nhận mọi lệnh ghi và replication **bất đồng bộ** sang Read Replica đang trễ ~2 giây, còn app route đọc sang replica. Theo dõi dòng `name=` dưới hai DB và request đọc đi vào DB nào.",
   nodes: [

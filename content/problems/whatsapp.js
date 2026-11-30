@@ -4,7 +4,7 @@ BK.problem({
   title: "Chat App (WhatsApp)",
   hi: "whatsapp",
   summary: "Realtime 2 chiều qua WebSocket, không mất tin khi người nhận offline, scale hàng tỷ kết nối.",
-  topics: ["redis", "patterns", "networking", "queue"],
+  topics: ["redis", "pattern-realtime", "pattern-scaling-writes", "networking", "queue"],
   fr: [
     "Chat 1-1 và nhóm (≤ 100 người)",
     "Gửi/nhận tin realtime",

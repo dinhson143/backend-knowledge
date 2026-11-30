@@ -15,38 +15,38 @@ BK.topic({
     tradeoff: "Áp pattern máy móc dễ thêm thành phần thừa; lock giảm throughput, saga phức tạp, replica có lag.",
   },
   table: {
-    head: ["Pattern", "Bài toán", "Giải pháp"],
+    head: ["Pattern", "Bài toán", "Giải pháp", "Bài riêng"],
     rows: [
       {
-        cells: ["Realtime Updates", "Đẩy dữ liệu mới không cần F5", "SSE, WebSocket + Pub/Sub giữa server"],
+        cells: ["Realtime Updates", "Đẩy dữ liệu mới không cần F5", "SSE, WebSocket + Pub/Sub giữa server", "GĐ3: Realtime Updates"],
         why: "Kết nối mở nên server đẩy được ngay. Mỗi kết nối gắn một server, nên cần Pub/Sub (Redis, Kafka) khi sự kiện phát sinh ở server khác.",
       },
       {
-        cells: ["Long-Running Tasks", "Báo cáo 1M dòng, render video 4K", "Queue + worker, trả job ID"],
+        cells: ["Long-Running Tasks", "Báo cáo 1M dòng, render video 4K", "Queue + worker, trả job ID", "GĐ3: Long-Running Tasks"],
         why: "LB và client thường timeout HTTP sau 30–60s. Trả job ID ngay, worker xử lý riêng, retry được.",
       },
       {
-        cells: ["Dealing with Contention", "Hàng vạn người sửa cùng một dòng", "Pessimistic, optimistic, distributed lock + fencing"],
+        cells: ["Dealing with Contention", "Hàng vạn người sửa cùng một dòng", "Pessimistic, optimistic, distributed lock + fencing", "GĐ3: Dealing with Contention"],
         why: "Đọc-rồi-ghi đồng thời gây lost update. Fencing token chặn client giữ lock đã hết hạn mà vẫn ghi.",
       },
       {
-        cells: ["Scaling Reads", "Đọc gấp 100 lần ghi", "Read replica, cache, CDN, index, denormalize"],
+        cells: ["Scaling Reads", "Đọc gấp 100 lần ghi", "Read replica, cache, CDN, index, denormalize", "GĐ2: Scaling Reads"],
         why: "Đọc không đổi dữ liệu nên nhân bản ra nhiều chỗ mà không cần phối hợp.",
       },
       {
-        cells: ["Scaling Writes", "Ghi vượt sức 1 DB", "Sharding, LSM-Tree (Cassandra), batching"],
+        cells: ["Scaling Writes", "Ghi vượt sức 1 DB", "Sharding, LSM-Tree (Cassandra), batching", "GĐ2: Scaling Writes"],
         why: "Mọi ghi qua primary nên replica không giúp. LSM-Tree biến ghi ngẫu nhiên thành ghi tuần tự.",
       },
       {
-        cells: ["Handling Large Blobs", "Upload/download file rất lớn", "S3 + CDN, presigned URL, multipart"],
+        cells: ["Handling Large Blobs", "Upload/download file rất lớn", "S3 + CDN, presigned URL, multipart", "GĐ5: Handling Large Blobs"],
         why: "File GB qua app server chiếm băng thông và RAM. Presigned URL cho client nói thẳng với S3 mà không lộ credential.",
       },
       {
-        cells: ["Multi-Step Processes", "Nhiều service, lỗi giữa chừng phải rollback", "Saga + compensating action, Temporal"],
+        cells: ["Multi-Step Processes", "Nhiều service, lỗi giữa chừng phải rollback", "Saga + compensating action, Temporal", "GĐ3: Bản đồ Multi-step Processes"],
         why: "Mỗi service có DB riêng, không ACID nào bao trùm; 2PC qua mạng chậm và khoá lâu.",
       },
       {
-        cells: ["Proximity-Based Services", "Tìm tài xế trong bán kính 2km", "Geohash, Quadtree, Redis Geo, PostGIS"],
+        cells: ["Proximity-Based Services", "Tìm tài xế trong bán kính 2km", "Geohash, Quadtree, Redis Geo, PostGIS", "GĐ5: Proximity-Based Services"],
         why: "B-Tree sắp một chiều nên lọc lat và long vẫn quét cả dải. Geohash, Quadtree biến 2 chiều thành ô có thứ bậc.",
       },
     ],
