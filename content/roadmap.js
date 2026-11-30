@@ -38,7 +38,7 @@ window.ROADMAP = [
     parts: [
       { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "streams", "kafka"] },
       { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "idempotency"] },
-      { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus"] },
+      { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus", "pattern-contention"] },
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "wf-chain", "wf-fan-out-fan-in", "wf-map-batch", "wf-branch-wait", "wf-dag", "outbox-cdc", "durable-execution"] },
       { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime", "pattern-long-tasks"] },
     ] },
@@ -48,7 +48,7 @@ window.ROADMAP = [
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
-      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "search", "vector-search", "bigdata-ds"] },
+      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "pattern-blobs", "search", "pattern-proximity", "vector-search", "bigdata-ds"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
     ] },
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
