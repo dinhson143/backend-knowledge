@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gộp bước kiểm tra và bước ghi thành một thao tác không chen ngang được, đặt gần dữ liệu nhất.",
     tradeoff: "Chặn càng chặt thì càng ít request chạy đồng thời: lock và queue đổi throughput lấy tính đúng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-contention-ladder.svg",
+      caption: "Thang chọn: bắt đầu bằng atomic update, chỉ lên lock, distributed lock hay queue khi bậc dưới không đủ, và chốt cuối vẫn là câu UPDATE có điều kiện.",
+      source: "https://www.postgresql.org/docs/current/transaction-iso.html",
+    },
+  ],
   table: {
     head: ["Kỹ thuật", "Cơ chế", "Hợp khi", "Giá phải trả"],
     rows: [
