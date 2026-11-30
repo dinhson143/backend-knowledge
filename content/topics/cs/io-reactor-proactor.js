@@ -1,0 +1,101 @@
+BK.topic({
+  id: "io-reactor-proactor",
+  track: "cs",
+  section: "cs-os",
+  title: "Reactor & Proactor",
+  goal: "Nhận ra mô hình I/O của Nginx, Netty, libuv",
+  needs: ["io-epoll-kqueue"],
+  tldr: {
+    t: "**Reactor**: kernel báo \"socket đọc được rồi\", handler tự `read()`. **Proactor**: app nhờ đọc, kernel đọc xong rồi báo **kết quả**. Reactor đi với epoll/kqueue, Proactor đi với IOCP, io_uring.",
+    why: "Hai mẫu khớp với hai kiểu thông báo readiness và completion ở `io-blocking-models`. Thư viện đa nền tảng thường giả lập Proactor trên Reactor (https://www.boost.org/doc/libs/1_86_0/doc/html/boost_asio/overview/core/async.html).",
+  },
+  story: {
+    problem: "Đọc code Nginx, Netty hay Node mà không thấy thread nào chờ socket, khó đoán request đi đâu.",
+    idea: "Một vòng lặp chờ sự kiện I/O rồi gọi handler đã đăng ký; mỗi framework chỉ khác ai làm phần đọc.",
+    tradeoff: "Handler chạy trên thread của vòng lặp, nên một handler chậm làm trễ mọi kết nối khác.",
+  },
+  table: {
+    head: ["", "Reactor", "Proactor"],
+    rows: [
+      {
+        cells: ["Kernel báo gì", "fd **sẵn sàng**", "Thao tác **đã xong**"],
+        why: "Reactor chỉ hứa \"đọc bây giờ không chặn\"; Proactor trả luôn số byte đã đọc vào buffer.",
+      },
+      {
+        cells: ["Ai gọi `read()`", "Handler, trên thread vòng lặp", "Hệ điều hành"],
+      },
+      {
+        cells: ["Buffer cấp khi nào", "Khi socket đã có dữ liệu", "Ngay lúc bắt đầu thao tác"],
+        why: "Proactor giữ buffer suốt thời gian chờ, mỗi thao tác đang chạy một buffer. Reactor chưa cần buffer tới khi socket sẵn sàng (https://www.boost.org/doc/libs/1_86_0/doc/html/boost_asio/overview/core/async.html).",
+      },
+      {
+        cells: ["Cơ chế bên dưới", "`select`, `epoll`, `kqueue`", "IOCP (Windows), io_uring (Linux)"],
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**Nginx là Reactor nhiều process**: mỗi worker một vòng lặp sự kiện, `worker_processes auto` lấy theo số core.",
+      why: "Nginx tự chọn epoll trên Linux, kqueue trên BSD/macOS (https://nginx.org/en/docs/events.html, https://nginx.org/en/docs/ngx_core_module.html).",
+    },
+    {
+      t: "**Nginx đọc file bằng thread pool** (`thread_pool`, mặc định 32 thread, queue 65536) để worker không bị chặn.",
+      why: "File thường không non-blocking được, nên epoll không giúp. Queue đầy thì tác vụ kết thúc với lỗi.",
+    },
+    {
+      t: "**Netty**: mỗi `EventLoop` xử lý mọi I/O của các channel đã đăng ký vào nó, thường nhiều channel một loop.",
+      why: "Channel nhớ EventLoop nó đã đăng ký; mọi thao tác I/O trả về ngay một `ChannelFuture` (https://netty.io/4.1/api/io/netty/channel/EventLoop.html, https://netty.io/4.1/api/io/netty/channel/Channel.html).",
+    },
+    {
+      t: "**libuv** (Node.js): network I/O luôn chạy trên thread của loop, dùng epoll, kqueue hoặc IOCP tuỳ nền tảng.",
+      why: "Trên Windows libuv dùng IOCP, tức kiểu completion, nhưng API cho app vẫn giống nhau (https://docs.libuv.org/en/v1.x/design.html).",
+    },
+    {
+      t: "**libuv đẩy file I/O và DNS sang thread pool**, mặc định **4** thread, đổi bằng `UV_THREADPOOL_SIZE`.",
+      why: "Bốn lệnh `fs.readFile` chậm có thể làm lệnh thứ năm và `dns.lookup` phải xếp hàng, vì `dns.lookup` gọi `getaddrinfo` trên chính pool đó (https://docs.libuv.org/en/v1.x/threadpool.html, https://nodejs.org/api/dns.html).",
+    },
+    {
+      t: "**IOCP là Proactor gốc**: I/O xong thì gói completion vào queue; thread chờ bằng `GetQueuedCompletionStatus`.",
+      why: "Microsoft gợi ý concurrency value bằng số CPU, pool ít nhất gấp đôi số CPU (https://learn.microsoft.com/en-us/windows/win32/fileio/i-o-completion-ports).",
+    },
+  ],
+  sections: [
+    {
+      title: "Reactor tối giản với Python `selectors`",
+      code: {
+        lang: "python",
+        lines: [
+          "import selectors, socket",
+          "",
+          ["sel = selectors.DefaultSelector()", "epoll trên Linux, kqueue trên macOS"],
+          "",
+          ["def on_read(conn):", "handler: được gọi khi conn đã sẵn sàng"],
+          ["    data = conn.recv(1024)", "app tự đọc: đây là điểm khác Proactor"],
+          "    if data:",
+          "        conn.sendall(data.upper())",
+          "    else:",
+          "        sel.unregister(conn)",
+          "        conn.close()",
+          "",
+          "server, client = socket.socketpair()",
+          "server.setblocking(False)",
+          ["sel.register(server, selectors.EVENT_READ, on_read)", "gắn handler vào fd"],
+          "",
+          "client.sendall(b\"ping\")",
+          ["for key, mask in sel.select(timeout=1):", "demultiplex"],
+          ["    key.data(key.fileobj)", "dispatch"],
+          ["print(client.recv(1024))", "b'PING'"],
+        ],
+      },
+    },
+  ],
+  tips: [
+    "Được hỏi Node có đơn luồng không: network I/O chạy trên một thread loop, còn file và DNS chạy trên thread pool 4 thread.",
+    "So hai mẫu bằng một câu: Reactor báo **sẵn sàng**, Proactor báo **đã xong**.",
+  ],
+  cards: [
+    ["Nginx dùng Reactor hay Proactor?", "Reactor: mỗi worker process một vòng lặp trên epoll hoặc kqueue; file I/O có thể đẩy sang thread pool."],
+    ["Vì sao Proactor tốn bộ nhớ buffer hơn Reactor?", "Buffer phải cấp từ lúc bắt đầu thao tác và giữ tới khi xong, mỗi thao tác một buffer."],
+    ["Vì sao `fs.readFile` nhiều có thể làm chậm `dns.lookup` trong Node?", "Cả hai dùng chung thread pool của libuv, mặc định chỉ 4 thread."],
+  ],
+});
