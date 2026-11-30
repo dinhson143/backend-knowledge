@@ -6,63 +6,59 @@ BK.topic({
   goal: "Đặt probe, requests/limits, rollout, StatefulSet để pod không chết oan",
   needs: ["k8s-core"],
   tldr: {
-    t: "Pod \"chết oan\" thường vì cấu hình, không vì code: **liveness probe** quá gắt làm kubelet restart pod đang bận; thiếu **readiness probe** nên traffic vào pod chưa sẵn sàng; **memory limit** thấp nên bị OOM kill; không có **requests** nên scheduler xếp quá tải và HPA không tính được utilization; drain node mà không có **PodDisruptionBudget** nên mọi replica tắt cùng lúc. Workload có dữ liệu riêng từng bản (database, broker) thì dùng **StatefulSet**, không dùng Deployment.",
-    why: "Kubernetes chỉ làm đúng điều bạn khai báo: kubelet tin probe, scheduler tin requests, kernel áp limits, controller tôn trọng PDB. Khai báo sai thì cơ chế tự chữa lành trở thành thứ giết pod. Trang probe ghi thẳng: liveness probe cài sai \"can lead to cascading failures\" (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
+    t: "Pod “chết oan” thường do cấu hình: **liveness** quá gắt, thiếu **readiness**, **memory limit** thấp, thiếu **requests**, thiếu **PodDisruptionBudget**. Dữ liệu riêng từng bản thì dùng **StatefulSet**.",
+    why: "Kubelet tin probe, scheduler tin requests, kernel áp limits, controller tôn trọng PDB. Liveness cài sai có thể gây cascading failure (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
   },
   story: {
-    problem: "Black Friday, tải tăng gấp 5. Service Payment trả lời chậm hơn, liveness probe `/healthz` timeout 1 giây thất bại 3 lần liên tiếp, kubelet restart container. Pod mới khởi động mất 40 giây, trong lúc đó các pod còn lại gánh thêm tải, chậm thêm, và tới lượt chúng bị restart. Cùng lúc, HPA không scale vì Deployment không khai báo CPU request.",
-    idea: "Mỗi cơ chế trả lời một câu hỏi riêng và phải cấu hình theo đúng câu hỏi đó: startup probe \"đã khởi động xong chưa\", readiness \"nhận traffic được chưa\", liveness \"có kẹt tới mức phải restart không\"; requests \"cần bao nhiêu để xếp chỗ\", limits \"tối đa được dùng bao nhiêu\"; PDB \"được thiếu bao nhiêu pod khi bảo trì\"; HPA \"cần bao nhiêu pod cho tải này\".",
-    tradeoff: "Probe lỏng thì pod kẹt lâu mới bị thay; probe gắt thì restart oan. Requests cao thì tốn node, thấp thì node quá tải và pod bị evict. Limit CPU giữ công bằng giữa các pod nhưng gây throttle làm tăng latency. Mỗi con số là một đánh đổi cần đo bằng metric thật, không có giá trị mặc định đúng cho mọi app.",
+    problem: "Black Friday tải gấp 5, liveness timeout 1 giây làm pod bị restart dây chuyền; HPA không scale vì thiếu CPU request.",
+    idea: "Mỗi cơ chế trả lời một câu riêng: khởi động xong chưa, nhận traffic chưa, kẹt tới mức restart chưa, cần bao nhiêu tài nguyên.",
+    tradeoff: "Probe lỏng thì pod kẹt lâu, gắt thì restart oan; mỗi con số phải đo bằng metric thật.",
   },
   table: {
     head: ["Probe", "Thất bại thì", "Dùng để kiểm", "Đừng"],
     rows: [
       {
-        cells: ["`startupProbe`", "Kubelet kill container, áp restart policy", "App đã khởi động xong (nạp cache, migrate, JIT)", "Bỏ qua cho app khởi động chậm rồi bù bằng liveness rất lỏng"],
-        why: "Khi có startup probe, \"Kubernetes does not execute liveness or readiness probes until the startup probe succeeds\", và nó chỉ chạy lúc khởi động (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/). Nhờ vậy cho app 2 phút để lên (`periodSeconds: 5` × `failureThreshold: 24`) mà liveness sau đó vẫn phát hiện kẹt trong khoảng 30 giây.",
+        cells: ["`startupProbe`", "Kill container, áp restart policy", "Đã khởi động xong (cache, migrate, JIT)", "Bù app chậm bằng liveness rất lỏng"],
+        why: "Liveness và readiness chỉ chạy sau khi startup thành công (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/). Cho 2 phút để lên (`periodSeconds: 5` × `failureThreshold: 24`) mà liveness vẫn bắt kẹt trong khoảng 30 giây.",
       },
       {
-        cells: ["`readinessProbe`", "Pod bị rút khỏi EndpointSlice của mọi Service; **không** restart", "Lúc này nhận request được không (đã warm up, còn connection tới DB)", "Dùng chung endpoint với liveness khi hai câu hỏi khác nhau"],
-        why: "Readiness thất bại thì \"the EndpointSlice controller removes the Pod's IP address from the EndpointSlices of all Services that match the Pod\" (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/), và readiness \"run on the container during its whole lifecycle\" (https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Pod tạm quá tải thì nghỉ nhận traffic rồi quay lại, không mất trạng thái.",
+        cells: ["`readinessProbe`", "Rút khỏi EndpointSlice; **không** restart", "Nhận request được chưa", "Dùng chung endpoint với liveness"],
+        why: "Chạy suốt vòng đời container (https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Pod tạm quá tải thì nghỉ nhận traffic rồi quay lại, không mất trạng thái.",
       },
       {
-        cells: ["`livenessProbe`", "Kubelet restart container", "App kẹt không tự thoát được (deadlock, event loop treo)", "Kiểm DB, cache, service khác trong liveness; timeout quá ngắn"],
-        why: "Liveness chỉ nên báo lỗi \"truly indicate unrecoverable application failure, for example a deadlock\". Nếu liveness phụ thuộc DB, DB chậm làm mọi pod cùng bị restart, đúng kiểu cascading failure: restart dưới tải cao, request lỗi, các pod còn lại nhận thêm tải (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
+        cells: ["`livenessProbe`", "Kubelet restart container", "Kẹt không tự thoát (deadlock, event loop treo)", "Kiểm DB, service khác; timeout quá ngắn"],
+        why: "Chỉ báo lỗi khi app hỏng không phục hồi được. Phụ thuộc DB thì DB chậm làm mọi pod cùng restart: cascading failure (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
       },
     ],
   },
   points: [
     {
-      t: "**Giá trị mặc định của probe**: `periodSeconds` 10 giây, `timeoutSeconds` 1 giây, `failureThreshold` 3, `successThreshold` 1 (với liveness và startup **bắt buộc** là 1). HTTP probe coi mã 200–399 là thành công.",
-      why: "Các mặc định này lấy từ API reference của Pod (https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/); mã 200–399 từ trang cấu hình probe (https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Với mặc định, liveness restart container sau khoảng 30 giây liên tục lỗi; timeout 1 giây rất dễ vượt khi GC dừng lâu hoặc CPU bị throttle, nên endpoint probe phải rẻ và timeout nên đặt theo p99 thực tế.",
+      t: "**Mặc định của probe**: `periodSeconds` 10, `timeoutSeconds` 1, `failureThreshold` 3, `successThreshold` 1 (liveness và startup **bắt buộc** 1). HTTP 200–399 là thành công.",
+      why: "Nguồn: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/ và https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/. Timeout 1 giây dễ vượt khi GC dừng hay CPU throttle, nên đặt theo p99 thật.",
     },
     {
-      t: "**`requests` để xếp lịch, `limits` để chặn trần.** Scheduler chỉ nhìn requests khi chọn node; kernel áp limits qua cgroup: vượt CPU limit thì bị **throttle**, vượt memory limit thì có thể bị **OOM kill**. Chỉ khai limit mà không khai request thì Kubernetes lấy request bằng limit.",
-      why: "Trang quản lý tài nguyên ghi kube-scheduler dùng request \"to decide which node to place the Pod on\"; CPU limit \"enforced by CPU throttling\"; memory limit \"enforced by the kernel with out of memory (OOM) kills\", và kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Cơ chế cgroup bên dưới ở bài `container-basics`.",
+      t: "**`requests` để xếp lịch, `limits` để chặn trần**: vượt CPU limit bị **throttle** (kể cả node còn rảnh), vượt memory limit có thể bị **OOM kill**. Chỉ khai limit thì request lấy bằng limit.",
+      why: "OOM kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Memory không nén được nên đặt request sát limit; cgroup bên dưới ở bài `container-basics`.",
     },
     {
-      t: "**QoS class quyết định pod nào bị evict trước** khi node thiếu tài nguyên: **BestEffort** (không request/limit nào) → **Burstable** (có ít nhất một request/limit) → **Guaranteed** (mọi container có CPU và memory request = limit).",
-      why: "Khi node cạn tài nguyên, Kubernetes \"will first evict BestEffort Pods running on that Node, followed by Burstable and finally Guaranteed Pods\", và khi evict vì resource pressure thì \"only Pods exceeding resource requests are candidates\" (https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/). Không khai requests là tự xếp pod vào nhóm bị đuổi đầu tiên.",
+      t: "**QoS class quyết định ai bị evict trước**: **BestEffort** → **Burstable** → **Guaranteed** (mọi container CPU và memory request = limit).",
+      why: "Khi evict vì thiếu tài nguyên, chỉ pod vượt requests mới là ứng viên (https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/). Không khai requests là tự vào nhóm bị đuổi đầu tiên.",
     },
     {
-      t: "**CPU limit thấp gây throttle, kể cả khi node còn CPU rảnh.** Triệu chứng: p99 latency tăng theo từng chu kỳ, CPU usage trung bình vẫn thấp. Memory thì ngược lại: đặt request gần bằng limit để scheduler không xếp quá tay.",
-      why: "CPU limit là trần cứng: \"Containers may not use more CPU than is specified in their cpu limit\" (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/), nên request đột biến dùng hết quota trong chu kỳ phải chờ chu kỳ sau. Memory không nén được: nếu tổng memory thật vượt node, kernel phải giết ai đó; request sát limit giữ tổng request gần với tổng dùng thật.",
+      t: "**`CrashLoopBackOff`**: restart với độ trễ 10s, 20s, 40s… tối đa 300 giây, reset khi chạy ổn 10 phút.",
+      why: "Nguồn: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/. Sửa xong vẫn có thể chờ tới 5 phút; debug bằng `kubectl logs --previous`, exit code 137 thường là OOM.",
     },
     {
-      t: "**Container crash liên tục vào `CrashLoopBackOff`**: kubelet restart với độ trễ tăng gấp đôi 10s, 20s, 40s… tối đa 300 giây, và reset khi container chạy ổn 10 phút.",
-      why: "Backoff tránh một container lỗi chiếm CPU node vì khởi động lại liên tục (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/). Hệ quả: sửa lỗi xong vẫn có thể phải chờ tới 5 phút mới thấy pod lên lại, nên khi debug hãy đọc `kubectl logs --previous` và `kubectl describe pod` (exit code 137 thường là OOM kill).",
+      t: "**Rollout an toàn**: `minReadySeconds` (mặc định 0), `progressDeadlineSeconds` (mặc định 600), CI chạy `kubectl rollout status` rồi rollback khi mã khác 0.",
+      why: "Kubernetes **không tự rollback**, chỉ báo condition (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). `minReadySeconds: 0` thì pod ready rồi crash sau 3 giây vẫn tính thành công; xem thêm `k8s-core`, `deployment-safety`.",
     },
     {
-      t: "**Rollout an toàn**: đặt `minReadySeconds` (mặc định 0) để pod phải ready một lúc mới tính là available; `progressDeadlineSeconds` (mặc định 600) để rollout kẹt bị báo `ProgressDeadlineExceeded`; trong CI chạy `kubectl rollout status`, mã thoát khác 0 thì rollback.",
-      why: "Kubernetes **không tự rollback**: nó \"takes no action on a stalled Deployment other than to report a status condition\", việc rollback là của công cụ bên trên; `kubectl rollout status` trả mã khác 0 khi vượt deadline (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Với `minReadySeconds: 0`, pod ready rồi crash sau 3 giây vẫn được tính là thành công và rollout đi tiếp. `maxSurge`/`maxUnavailable` ở bài `k8s-core`; graceful shutdown và expand/contract ở bài `deployment-safety`.",
+      t: "**PodDisruptionBudget** giới hạn số pod tắt cùng lúc khi **gián đoạn chủ động** (drain, nâng cấp node); không chặn node chết, rolling update hay `kubectl delete pod`.",
+      why: "PDB áp qua Eviction API như `kubectl drain`; xoá pod trực tiếp bỏ qua nó (https://kubernetes.io/docs/concepts/workloads/pods/disruptions/). Không có PDB, nâng cấp node pool có thể drain cả 3 replica trong vài phút.",
     },
     {
-      t: "**PodDisruptionBudget (PDB)** giới hạn số pod được tắt cùng lúc trong **gián đoạn chủ động** (drain node, nâng cấp node). Nó không chặn được node chết, cũng không chặn rolling update hay `kubectl delete pod`.",
-      why: "PDB được tôn trọng khi công cụ gọi Eviction API, như `kubectl drain`; \"deleting deployments or pods bypasses Pod Disruption Budgets\", gián đoạn không chủ động thì không ngăn được nhưng vẫn tính vào budget, và Deployment/StatefulSet \"are not limited by PDBs when doing rolling upgrades\" (https://kubernetes.io/docs/concepts/workloads/pods/disruptions/). Không có PDB, nâng cấp node pool có thể drain cả 3 replica của một service trong vài phút.",
-    },
-    {
-      t: "**HPA tính số replica bằng `ceil(currentReplicas × currentMetric / desiredMetric)`**, chạy mỗi 15 giây, bỏ qua chênh lệch dưới 10%, và khi giảm thì chọn đề xuất cao nhất trong cửa sổ ổn định (mặc định 300 giây). Utilization CPU tính **theo request**: container không có request thì HPA không làm gì với metric đó.",
-      why: "Công thức, chu kỳ 15 giây, tolerance 10% và cửa sổ ổn định 300 giây khi scale down đều ở trang HPA; controller xét mọi đề xuất trong cửa sổ và \"choosing the highest recommendation from within that window\" (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Cửa sổ 300 giây chặn việc scale lên xuống liên tục khi tải dao động. Cùng trang khuyên **xoá `spec.replicas`** khỏi manifest Deployment khi dùng HPA, vì mỗi lần `kubectl apply` sẽ kéo số pod về giá trị trong file. Scale node (Karpenter, Cluster Autoscaler) ở bài `eks`.",
+      t: "**HPA**: `ceil(currentReplicas × currentMetric / desiredMetric)`, mỗi 15 giây, bỏ qua lệch dưới 10%, scale down lấy đề xuất cao nhất trong 300 giây. Utilization tính **theo request**.",
+      why: "Nguồn: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/. Cùng trang khuyên **xoá `spec.replicas`** khỏi Deployment khi dùng HPA; scale node ở bài `eks`.",
     },
   ],
   sections: [
@@ -154,20 +150,20 @@ BK.topic({
         head: ["Đặc điểm", "Hành vi", "Hệ quả khi vận hành"],
         rows: [
           {
-            cells: ["Tên và DNS cố định", "Pod tên `<statefulset>-<ordinal>` (`db-0`, `db-1`), DNS `<pod>.<service>.<ns>.svc.cluster.local`", "Cần một headless Service do bạn tự tạo"],
-            why: "Hostname theo mẫu `$(statefulset name)-$(ordinal)` và mỗi pod có subdomain dưới domain của Service quản lý nó; StatefulSet \"currently require a Headless Service to be responsible for the network identity of the Pods. You are responsible for creating this Service\" (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/). Client nhờ đó gọi đúng primary `db-0` thay vì một pod bất kỳ.",
+            cells: ["Tên và DNS cố định", "`db-0`, `db-1`, DNS `<pod>.<service>.<ns>.svc.cluster.local`", "Phải tự tạo headless Service"],
+            why: "StatefulSet cần headless Service lo danh tính mạng và bạn tự tạo nó (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/). Client nhờ đó gọi đúng primary `db-0`.",
           },
           {
-            cells: ["Volume riêng theo pod", "`volumeClaimTemplates` tạo một PVC cho mỗi pod; pod `db-1` được tạo lại vẫn gắn đúng PVC cũ", "Scale down hay xoá StatefulSet **không** xoá PVC"],
-            why: "Trang StatefulSet ghi xoá hoặc scale down \"will not delete the volumes associated with the StatefulSet\" để bảo vệ dữ liệu. Hệ quả: scale từ 5 về 3 vẫn giữ PVC của pod 3, 4 (vẫn tốn dung lượng), và scale lên lại thì pod nhận lại dữ liệu cũ.",
+            cells: ["Volume riêng theo pod", "`volumeClaimTemplates` tạo PVC mỗi pod; tạo lại vẫn gắn PVC cũ", "Scale down, xoá **không** xoá PVC"],
+            why: "Để bảo vệ dữ liệu. Scale 5 về 3 vẫn giữ PVC của pod 3, 4 (vẫn tốn dung lượng); scale lên lại thì nhận dữ liệu cũ.",
           },
           {
-            cells: ["Thứ tự", "Tạo từ 0 tới N-1, xoá từ N-1 về 0; pod sau chỉ tạo khi các pod trước Running và Ready (mặc định `OrderedReady`)", "Pod 0 kẹt thì cả StatefulSet kẹt; `Parallel` bỏ ràng buộc này"],
-            why: "\"Before a scaling operation is applied to a Pod, all of its predecessors must be Running and Ready\" (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/). Thứ tự giúp cụm database khởi tạo primary trước replica; app không cần thứ tự thì `podManagementPolicy: Parallel` khởi động nhanh hơn.",
+            cells: ["Thứ tự", "Tạo 0 tới N-1, xoá ngược lại (`OrderedReady`)", "Pod 0 kẹt thì cả StatefulSet kẹt"],
+            why: "Pod sau chỉ tạo khi các pod trước Running và Ready (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/). Không cần thứ tự thì `podManagementPolicy: Parallel` nhanh hơn.",
           },
           {
-            cells: ["Rolling update", "Cập nhật từng pod, từ ordinal lớn nhất về nhỏ nhất; `partition` giữ các pod ordinal nhỏ hơn ở bản cũ", "Dùng `partition` làm canary; template lỗi có thể kẹt và phải xoá pod lỗi bằng tay"],
-            why: "Pod có ordinal ≥ `partition` mới được cập nhật. Với `OrderedReady`, template lỗi làm rollout dừng ở pod hỏng; sửa template thôi chưa đủ, phải \"delete any Pods that StatefulSet had already attempted to run with the bad configuration\" (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/).",
+            cells: ["Rolling update", "Từ ordinal lớn về nhỏ; `partition` giữ pod nhỏ ở bản cũ", "`partition` làm canary; template lỗi phải xoá pod tay"],
+            why: "Pod có ordinal ≥ `partition` mới được cập nhật. Với `OrderedReady`, sửa template chưa đủ, phải xoá pod đã chạy cấu hình lỗi (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/).",
           },
         ],
       },
@@ -177,62 +173,42 @@ BK.topic({
       points: [
         {
           t: "Liveness và readiness dùng chung một endpoint kiểm cả DB.",
-          why: "DB chậm thì readiness rút pod (đúng), nhưng liveness cũng restart pod (sai): restart không làm DB nhanh hơn, chỉ thêm thời gian khởi động và dồn tải lên pod còn lại.",
+          why: "DB chậm thì readiness rút pod (đúng) nhưng liveness cũng restart pod (sai), chỉ dồn tải lên pod còn lại.",
         },
         {
           t: "Để `spec.replicas` trong manifest khi đã có HPA.",
-          why: "Mỗi lần deploy bằng `kubectl apply`, số pod bị kéo về giá trị trong file (ví dụ 3) giữa lúc HPA đang giữ 15 vì tải cao.",
+          why: "Mỗi lần `kubectl apply` kéo số pod về giá trị trong file (ví dụ 3) giữa lúc HPA đang giữ 15.",
         },
         {
           t: "Không đặt requests cho container.",
-          why: "Pod thành BestEffort (bị evict đầu tiên), scheduler xếp quá nhiều pod lên một node, và HPA theo CPU utilization không hoạt động vì không có mẫu số.",
+          why: "Pod thành BestEffort, scheduler xếp quá tải, HPA theo CPU không có mẫu số.",
         },
         {
           t: "Chạy database trên StatefulSet mà không có kế hoạch backup và failover.",
-          why: "StatefulSet chỉ giữ tên và volume; nó không biết replication, bầu leader hay khôi phục dữ liệu. Phần đó vẫn do database (hoặc operator của nó) lo; nhiều đội chọn dịch vụ managed thay vì tự chạy.",
+          why: "StatefulSet chỉ giữ tên và volume, không biết replication hay bầu leader; phần đó do database hoặc operator lo.",
         },
       ],
     },
   ],
   tips: [
     {
-      t: "Được hỏi \"pod cứ bị restart\", đi theo thứ tự: `kubectl describe pod` (lý do: OOMKilled, liveness failed, exit code), `kubectl logs --previous`, rồi xem probe và limits.",
-      why: "Ba nguyên nhân phổ biến nhất (OOM, liveness quá gắt, app crash lúc khởi động) đều hiện ra ở `describe` và log của lần chạy trước. Trả lời theo quy trình cho thấy bạn đã vận hành thật.",
+      t: "Pod cứ bị restart: `kubectl describe pod` (OOMKilled, liveness failed, exit code), `kubectl logs --previous`, rồi xem probe và limits.",
+      why: "OOM, liveness quá gắt, crash lúc khởi động đều hiện ra ở `describe` và log lần chạy trước.",
     },
-    {
-      t: "Nói rõ ba probe trả lời ba câu hỏi khác nhau, và liveness không được phụ thuộc thứ bên ngoài pod.",
-      why: "Đây là lỗi cấu hình gây sự cố hay gặp nhất và là câu hỏi tiếp theo gần như chắc chắn sau \"Kubernetes tự chữa lành thế nào\".",
-    },
-    "Khi nói autoscaling, nói cả hai lớp: HPA thêm pod theo metric (cần requests), node autoscaler thêm node khi pod Pending.",
+    "Autoscaling có hai lớp: HPA thêm pod theo metric (cần requests), node autoscaler thêm node khi pod Pending.",
   ],
   cards: [
     [
-      "Readiness probe thất bại và liveness probe thất bại khác nhau thế nào?",
-      "Readiness: pod bị rút khỏi EndpointSlice, không nhận traffic, không restart. Liveness: kubelet restart container.",
-    ],
-    [
-      "Vì sao liveness probe không nên kiểm DB?",
-      "DB chậm làm mọi pod fail liveness cùng lúc và bị restart; restart không sửa được DB, chỉ gây cascading failure.",
-    ],
-    [
-      "Vượt CPU limit và vượt memory limit khác nhau thế nào?",
-      "CPU: bị throttle (chậm, không chết). Memory: có thể bị OOM kill (exit code 137).",
-    ],
-    [
       "Ba QoS class và thứ tự bị evict?",
-      "BestEffort (không request/limit) bị evict trước, rồi Burstable, cuối cùng Guaranteed (mọi container có request = limit cho cả CPU và memory).",
+      "BestEffort (không request/limit) trước, rồi Burstable, cuối cùng Guaranteed (mọi container request = limit cho cả CPU và memory).",
     ],
     [
       "HPA không scale dù CPU cao. Nguyên nhân hay gặp?",
-      "Container không khai CPU request (utilization không tính được), Metrics API chưa có (thường do metrics-server cung cấp), hoặc đã chạm `maxReplicas`.",
-    ],
-    [
-      "PDB có chặn rolling update không?",
-      "Không. PDB chỉ áp cho eviction qua Eviction API (như `kubectl drain`); rolling update và xoá pod trực tiếp không bị PDB giới hạn, dù pod bị tắt vẫn tính vào budget.",
+      "Không khai CPU request, Metrics API chưa có (thường do metrics-server), hoặc đã chạm `maxReplicas`.",
     ],
     [
       "Rollout kẹt quá `progressDeadlineSeconds` thì Kubernetes có tự rollback không?",
-      "Không. Nó chỉ đặt condition `ProgressDeadlineExceeded`; `kubectl rollout status` trả mã khác 0 để CI hoặc công cụ khác rollback.",
+      "Không. Nó chỉ đặt condition `ProgressDeadlineExceeded`; `kubectl rollout status` trả mã khác 0 để CI rollback.",
     ],
   ],
   related: ["k8s-reconcile", "eks-flow"],

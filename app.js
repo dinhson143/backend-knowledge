@@ -90,9 +90,7 @@
   let glSeen = null;
   const glossify = (html) => html.replace(glRe, (m) => {
     const tag = `<abbr class="g" tabindex="0" data-g="${m}">${m}</abbr>`;
-    if (!glSeen || glSeen.has(m)) return tag;
-    glSeen.add(m);
-    return `${tag}<span class="g-full"> (${esc(GL[m].full)})</span>`;
+    return tag; // nhánh slim: không chèn tên đầy đủ vào câu, rê chuột/focus để xem
   });
   // ── cite:start — URL viết trong câu → chú thích [n] (D92). check.mjs nạp đúng đoạn này để soát câu sau khi tách ──
   // Trả về { text, urls }: text thay mỗi URL bằng \u0001k\u0002 (k = chỉ số trong urls) và bỏ phần thừa quanh nó
@@ -204,18 +202,18 @@
   const levelBadge = (l) => `<span class="lvl lvl-${l}">${LEVELS[l]}</span>`;
   // Chip chủ đề có trạng thái: ✓/○ + chữ ẩn cho trình đọc màn hình + viền khác nhau, không chỉ khác màu.
   // Trong thẻ <a> thì dùng <span> (tag = "span") để không lồng link
-  const needChip = (id, tag = "a") => { const ok = done.has(id); return `<${tag} class="chip need-chip ${ok ? "ok" : ""}"${tag === "a" ? ` href="#/t/${id}"` : ""}><span aria-hidden="true">${ok ? "✓" : "○"}</span> ${esc(byId[id].title)}<span class="sr-only">${ok ? " (đã nắm)" : " (chưa nắm)"}</span></${tag}>`; };
-  const readyBadge = (p) => { const m = missing(p).length; return m ? `<span class="ready miss">Còn thiếu ${m}</span>` : `<span class="ready ok">✓ Đủ nền</span>`; };
+  const needChip = (id, tag = "a") => { const ok = done.has(id); return `<${tag} class="chip need-chip ${ok ? "ok" : ""}"${tag === "a" ? ` href="#/t/${id}"` : ""}>${ok ? '<span aria-hidden="true">✓</span> ' : ""}${esc(byId[id].title)}<span class="sr-only">${ok ? " (đã nắm)" : " (chưa nắm)"}</span></${tag}>`; };
+  const readyBadge = (p) => { const m = missing(p).length; return m ? `<span class="ready miss">Còn thiếu ${m}</span>` : `<span class="ready ok">Đủ nền</span>`; };
   const practiceBox = () => { const h = practiceHint(); return !h ? "" : `<div class="panel practice-box"><div class="l">${h.title}</div>
     ${h.list.map((p) => `<div class="pb-item"><a href="#/p/${p.id}">${esc(p.title)}</a> ${levelBadge(p.level)}${h.showMissing ? `<div class="muted small">Còn thiếu: ${missing(p).map((id) => esc(byId[id].title)).join(", ")}</div>` : ""}</div>`).join("")}</div>`; };
   // Tiến độ giai đoạn: topic + bài (giai đoạn có `problems`) — B0, Q7
   const stageKeys = (s) => (s.problems ? [...s.topics, ...PROBLEMS.map((p) => `p:${p.id}`)] : s.topics);
   const deepTag = (p) => (p && p.optional && !/^Đào sâu/.test(p.title || "") ? `<span class="tag deep">Đào sâu</span>` : ""); // chặng có tên bắt đầu bằng "Đào sâu" thì không lặp nhãn
   // Vị trí topic: "Giai đoạn N · tên" (+ " › chặng") — dùng cho crumb, thẻ Tiếp tục, tìm kiếm
-  const stageText = (s) => `${s.parallel ? "Song song" : `Giai đoạn ${stageNum(s)}`} · ${s.title}`;
-  const placeText = (t) => stageText(t.stage) + (t.part ? ` › ${t.part.title}` : "");
+  const stageText = (s) => `${s.parallel ? "Song song" : `Giai đoạn ${stageNum(s)}`}: ${s.title}`;
+  const placeText = (t) => stageText(t.stage) + (t.part ? ` / ${t.part.title}` : "");
   const goalLine = (t) => (t.goal ? `<p class="goal"><b>Làm được:</b> ${inline(t.goal)}</p>` : "");
-  const stageNum = (s) => (s.parallel ? "∥" : STAGES.filter((x) => !x.parallel).indexOf(s) + 1);
+  const stageNum = (s) => (s.parallel ? "" : STAGES.filter((x) => !x.parallel).indexOf(s) + 1);
 
   // Hộp "Viết tắt trong bài này" chèn sau phần mở đầu của trang
   function abbrBox(after) {
@@ -315,7 +313,7 @@
     sidebar.querySelectorAll(".sb-group").forEach((g) => { let el = g.nextElementSibling, vis = false; while (el && el.matches(".sb-stage")) { vis ||= !el.hidden; el = el.nextElementSibling; } g.hidden = !vis; });
     const empty = sidebar.querySelector(".sb-empty");
     empty.hidden = !q || hits > 0;
-    if (q && !hits) empty.innerHTML = `Không có chủ đề khớp “${esc(sb.filter.trim())}”. <a href="#/search/${encodeURIComponent(sb.filter.trim())}">Tìm trong toàn bộ nội dung →</a>`;
+    if (q && !hits) empty.innerHTML = `Không có chủ đề khớp “${esc(sb.filter.trim())}”. <a href="#/search/${encodeURIComponent(sb.filter.trim())}">Tìm trong toàn bộ nội dung</a>`;
     $("#sbFilterN").textContent = q ? (hits ? `${hits} chủ đề khớp` : "Không có chủ đề khớp") : "";
   }
   // Bỏ lọc: trả các giai đoạn về trạng thái mở/gập trước khi lọc
@@ -347,6 +345,7 @@
   sidebar.addEventListener("scroll", () => (sb.scroll = sidebar.scrollTop), { passive: true });
   function setNav(mode, side) {
     glSeen = mode === "glossary" ? null : new Set();
+    document.body.classList.toggle("is-home", mode === "home"); // trang chủ đã là cây lộ trình: ẩn sidebar trùng lặp trên màn rộng
     refs = null; // trang topic/problem/sim tự bật lại sau setNav
     document.querySelectorAll(".modes a").forEach((a) => { const on = a.dataset.mode === mode; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     // Màn hẹp: 5 tab nằm đầu drawer ☰ (bản sao của .modes, CSS chỉ hiện một trong hai) — D28
@@ -380,15 +379,15 @@
           <summary class="rm-head"><span class="rm-title"><span class="sr-only">${s.parallel ? "Nhánh song song" : `Giai đoạn ${stageNum(s)}`}: </span>${esc(s.title)}</span><span class="muted">${d}/${keys.length}</span></summary>
           <p class="muted">${esc(s.goal)}</p>
           ${items}
-          ${checkpoint(s).length ? `<div class="rm-check"><span class="muted">✔ Kiểm tra chặng:</span> ${checkpoint(s).map((p) => `<a class="rm-chip ${done.has(`p:${p.id}`) ? "done" : ""}" href="#/p/${p.id}">${esc(p.title.split(" (")[0])}</a>`).join("")}</div>` : ""}
+          ${checkpoint(s).length ? `<div class="rm-check"><span class="muted">Bài kiểm tra:</span> ${checkpoint(s).map((p) => `<a class="rm-chip ${done.has(`p:${p.id}`) ? "done" : ""}" href="#/p/${p.id}">${esc(p.title.split(" (")[0])}</a>`).join("")}</div>` : ""}
         </details>
       </div>`;
     };
     const where = step.topic ? esc(placeText(step.topic))
-      : step.problem ? `Luyện đề · ${LEVELS[step.problem.level]}` : "Đã xong lộ trình chính và các bài đủ nền";
+      : step.problem ? `Luyện đề, mức ${LEVELS[step.problem.level]}` : "Đã xong lộ trình chính và các bài đủ nền";
     main.innerHTML = `
       <h1>Lộ trình ôn System Design & Backend</h1>
-      <p class="lead">Học theo giai đoạn 1 → 5; Low-Level Design và DSA học song song. Mọi chủ đề dùng chung một khung nên ôn lại nhanh.</p>
+      <p class="lead">Học lần lượt ${STAGES.filter((s) => !s.parallel).length} giai đoạn chính. Các nhánh song song học xen khi cần.</p>
 
       <div class="home-top">
         <a class="panel continue" href="${step.href}">
@@ -396,9 +395,8 @@
           <div class="crumb">${where}</div>
           <div class="c-title">${esc(step.title)}</div>
           ${step.topic && step.topic.goal ? `<div class="c-goal">Làm được: ${noTip(step.topic.goal)}</div>` : ""}
-          <span class="btn primary">${step.topic ? "Học tiếp" : step.problem ? "Luyện tiếp" : "Xem bài luyện"} →</span>
+          <span class="btn primary">${step.topic ? "Học tiếp" : step.problem ? "Luyện tiếp" : "Xem bài luyện"}</span>
         </a>
-        ${practiceBox()}
       </div>
       <div class="progress-line">
         <div><b>Chủ đề ${tDone}/${ALL.length}</b><div class="bar"><i style="width:${pct(tDone, ALL.length)}%"></i></div></div>
@@ -407,7 +405,7 @@
 
       <h2 class="rm-group">Lộ trình chính</h2>
       <div class="roadmap">${STAGES.filter((s) => !s.parallel).map(stage).join("")}</div>
-      <h2 class="rm-group">Nhánh song song <span class="small">· học xen kẽ khi cần</span></h2>
+      <h2 class="rm-group">Nhánh song song</h2>
       <div class="roadmap">${STAGES.filter((s) => s.parallel).map(stage).join("")}</div>
 
       <details class="panel scope">
@@ -438,15 +436,15 @@
     refs = new Map();
     const group = groupOf(t), i = group.indexOf(t), prev = group[i - 1], next = group[i + 1];
     // Cuối nhóm: lộ trình chính sang luyện đề, nhánh song song về trang chủ (không nhảy sang nhánh khác)
-    const end = t.stage.parallel ? { href: "#/", label: "Về lộ trình →" } : { href: "#/problems", label: "Sang luyện đề →" };
+    const end = t.stage.parallel ? { href: "#/", label: "Về lộ trình" } : { href: "#/problems", label: "Sang luyện đề" };
     const sims = simsFor(id);
     const related = (t.related || []).map((sid) => simById[sid]).filter(Boolean);
     const probs = problemsFor(id);
     let n = 0;
     const h = (title) => `<h2><span class="h-n">${++n}</span>${esc(title)}</h2>`;
     main.innerHTML = `
-      <div class="crumb t-crumb ${t.part ? "has-part" : ""}"><span class="cr-long">${esc(stageText(t.stage))}</span><span class="cr-short">${t.stage.parallel ? "∥" : `GĐ${stageNum(t.stage)}`}</span>${t.part
-        ? ` › <span class="cr-part">${esc(t.part.title)}</span><span class="cr-n">&nbsp;· ${t.part.topics.indexOf(id) + 1}/${t.part.topics.length}</span>` : ""}</div>
+      <div class="crumb t-crumb ${t.part ? "has-part" : ""}"><span class="cr-long">${esc(stageText(t.stage))}</span><span class="cr-short">${t.stage.parallel ? "Song song" : `GĐ${stageNum(t.stage)}`}</span>${t.part
+        ? ` / <span class="cr-part">${esc(t.part.title)}</span><span class="cr-n">, bài ${t.part.topics.indexOf(id) + 1}/${t.part.topics.length}</span>` : ""}</div>
       <h1>${esc(t.title)}</h1>
       ${goalLine(t)}
       ${(t.needs || []).filter((x) => byId[x]).length ? `<div class="needs"><span class="muted">Cần trước:</span> ${t.needs.filter((x) => byId[x]).map((x) => needChip(x)).join("")}</div>` : ""}
@@ -476,12 +474,11 @@
 
       ${nextCard(t, next, end)}
       <div class="pager">
-        ${prev ? `<a href="#/t/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}
-        ${next ? `<a href="#/t/${next.id}" style="text-align:right">${esc(next.title)} →</a>` : `<a href="${end.href}" style="text-align:right">${end.label}</a>`}
+        ${prev ? `<a href="#/t/${prev.id}"><span class="pg-k">Bài trước</span>${esc(prev.title)}</a>` : "<span></span>"}
+        ${next ? `<a href="#/t/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : `<a href="${end.href}" style="text-align:right"><span class="pg-k">Hết nhóm</span>${end.label}</a>`}
       </div>
       ${refList()}`;
     mountAll(sims);
-    abbrBox(main.querySelector(".tldr"));
     $("#doneBtn").onclick = () => { toggleDone(id); keepPlace(() => viewTopic(id)); };
     // Một chạm: chỉ THÊM vào done (không đảo), rồi để link chuyển trang
     $("#goNext").onclick = () => { if (!done.has(id)) { done.add(id); store.set("ip.done", [...done]); } };
@@ -499,22 +496,16 @@
     const ck = lastOfStage ? checkpoint(t.stage) : [];
     const verb = !next ? end.label.replace(" →", "").toLowerCase()
       : next.stage !== t.stage ? `sang Giai đoạn ${stageNum(next.stage)}: ${next.stage.title}` : "sang bài tiếp";
-    const label = (isDone ? verb[0].toUpperCase() + verb.slice(1) : `✓ Đã nắm, ${verb}`) + " →";
-    // Bài sắp mở: dùng topic này và chỉ còn thiếu tối đa 1 chủ đề khác
-    const soon = problemsFor(id).filter((p) => !done.has(`p:${p.id}`) && missing(p).filter((x) => x !== id).length <= 1).slice(0, 2);
+    const label = isDone ? verb[0].toUpperCase() + verb.slice(1) : `Đã nắm, ${verb}`;
     return `<section class="panel next-card" aria-labelledby="nextH">
-      <h2 id="nextH" class="nc-h">${lastOfStage ? `Hết giai đoạn ${stageNum(t.stage)} · ${esc(t.stage.title)}` : "Tiếp theo"}</h2>
+      <h2 id="nextH" class="nc-h">${lastOfStage ? `Hết giai đoạn ${stageNum(t.stage)}: ${esc(t.stage.title)}` : "Tiếp theo"}</h2>
       ${ck.length ? `<p class="small">Kiểm tra chặng trước khi đi tiếp (tự làm 15–20 phút mỗi bài):</p>
-        <div class="rm-chips">${ck.map((p) => `<a class="chip" href="#/p/${p.id}">${esc(p.title)} · ${LEVELS[p.level]}</a>`).join("")}</div>` : ""}
+        <div class="rm-chips">${ck.map((p) => `<a class="chip" href="#/p/${p.id}">${esc(p.title)}</a>`).join("")}</div>` : ""}
       <div class="nc-btns">
         <a class="btn primary" id="goNext" href="${next ? `#/t/${next.id}` : end.href}">${esc(label)}</a>
-        <button class="btn ${isDone ? "done" : ""}" id="doneBtn" aria-pressed="${isDone}">${isDone ? "✓ Đã nắm" : "Chỉ đánh dấu đã nắm"}</button>
+        <button class="btn ${isDone ? "done" : ""}" id="doneBtn" aria-pressed="${isDone}">${isDone ? "Đã nắm" : "Đánh dấu đã nắm"}</button>
       </div>
       ${deep.length ? `<div class="small"><span class="muted">Đào sâu (tuỳ chọn):</span> ${deep.map((x) => `<a href="#/t/${x}">${esc(byId[x].title)}</a>`).join(", ")}</div>` : ""}
-      ${next && !lastOfStage ? `<div class="small"><span class="muted">Tiếp:</span> ${esc(next.title)}${next.goal ? ` — ${inline(next.goal)}` : ""}</div>` : ""}
-      ${(() => { const opens = ALL.filter((x) => (x.needs || []).includes(id)); return opens.length ? `<div class="small"><span class="muted">Bài này mở đường cho:</span> ${opens.map((x) => `<a href="#/t/${x.id}">${esc(x.title)}</a>`).join(", ")}</div>` : ""; })()}
-      ${soon.length ? `<div class="small"><span class="muted">Sắp mở:</span> ${soon.map((p) => { const rest = missing(p).filter((x) => x !== id);
-        return `<a href="#/p/${p.id}">${esc(p.title)}</a> · ${LEVELS[p.level]} ${rest.length ? `(còn ${esc(byId[rest[0]].title)})` : isDone ? "(đã đủ nền)" : "(đủ nền sau bài này)"}`; }).join("; ")}</div>` : ""}
     </section>`;
   }
 
@@ -523,7 +514,7 @@
     setNav("problems", sideProblems("all"));
     main.innerHTML = `
       <h1>Luyện bài System Design</h1>
-      <p class="lead">Tự làm trước, xem lời giải sau: nói Requirements → HLD trong 15–20 phút, rồi so với HLD mẫu và đáp án Deep Dives. Bài nào cũng đi đủ Delivery Framework.</p>
+      <p class="lead">Tự làm trước 15–20 phút, rồi mới so với lời giải mẫu.</p>
       <div class="filter" role="group" aria-label="Lọc bài">
         ${[["all", `Tất cả (${PROBLEMS.length})`], ["ready", `Đã đủ nền (${PROBLEMS.filter(isReady).length})`], ["todo", `Chưa luyện (${PROBLEMS.filter((p) => !done.has(`p:${p.id}`)).length})`]]
           .map(([f, l]) => `<button class="chip ${f === "all" ? "on" : ""}" data-f="${f}" aria-pressed="${f === "all"}">${l}</button>`).join("")}
@@ -532,7 +523,7 @@
         <h2>${levelBadge(l)} <span class="muted small">${{ 1: "ít thành phần, một pattern chính", 2: "nhiều luồng, phải chọn trade-off rõ", 3: "nhiều pattern kết hợp, deep dive khó" }[l]}</span></h2>
         <div class="grid">${PROBLEMS.filter((p) => p.level === l).map((p) => `
           <a class="panel sim-card" href="#/p/${p.id}" data-ready="${isReady(p)}" data-done="${done.has(`p:${p.id}`)}">
-            <div class="t"><span class="sb-dot ${done.has(`p:${p.id}`) ? "done" : ""}" style="display:inline-block;margin-right:6px"></span>${esc(p.title)} ${readyBadge(p)}</div>
+            <div class="t">${esc(p.title)} ${readyBadge(p)}</div>
             <div class="s">${noTip(p.summary)}</div>
             <div class="tags">${p.topics.map((id) => needChip(id, "span")).join("")}</div>
           </a>`).join("")}</div></section>`).join("")}
@@ -566,7 +557,7 @@
     const sims = (p.sims || []).map((sid) => simById[sid]).filter(Boolean);
     const lvl = (k, text, w) => `<div class="dd-col dd-${k}"><b>${{ bad: "Bad", good: "Good", great: "Great" }[k]}</b>${inline(text)}${w ? `<div class="why"><b>Vì sao</b>${inline(w)}</div>` : ""}</div>`;
     main.innerHTML = `
-      <div class="crumb"><a href="#/problems">Luyện bài</a> · ${LEVELS[p.level]}</div>
+      <div class="crumb"><a href="#/problems">Luyện bài</a> / ${LEVELS[p.level]}</div>
       <h1>${esc(p.title)}</h1>
       <p class="lead">${inline(p.summary)}</p>
       <div class="prob-meta">
@@ -601,14 +592,13 @@
 
       ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}
 
-      <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn">${done.has(key) ? "✓ Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
+      <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn">${done.has(key) ? "Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
       <div class="pager">
-        ${prev ? `<a href="#/p/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}
-        ${next ? `<a href="#/p/${next.id}" style="text-align:right">${esc(next.title)} →</a>` : "<span></span>"}
+        ${prev ? `<a href="#/p/${prev.id}"><span class="pg-k">Bài trước</span>${esc(prev.title)}</a>` : "<span></span>"}
+        ${next ? `<a href="#/p/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : "<span></span>"}
       </div>
       ${refList()}`;
     mountAll([p.hld, ...sims]);
-    abbrBox(main.querySelector(".needs-hint") || main.querySelector(".needs"));
     $("#doneBtn").onclick = () => { toggleDone(key); keepPlace(() => viewProblem(id)); };
   }
 
@@ -632,7 +622,7 @@
           </a>`;
         // Có chặng: nhóm con theo chặng của topic đứng sớm nhất (B1)
         const groups = st.parts ? st.parts.map((p) => [p, list.filter((s) => simTopic(s).part === p)]).filter(([, l]) => l.length) : [[null, list]];
-        return `<h2>${stageNum(st)} · ${esc(st.title)}</h2>${groups.map(([p, l]) => `${p ? `<h3>${esc(p.title)}</h3>` : ""}<div class="grid">${l.map(card).join("")}</div>`).join("")}`;
+        return `<h2>${st.parallel ? "" : `Giai đoạn ${stageNum(st)}: `}${esc(st.title)}</h2>${groups.map(([p, l]) => `${p ? `<h3>${esc(p.title)}</h3>` : ""}<div class="grid">${l.map(card).join("")}</div>`).join("")}`;
       }).join("")}`;
   }
 
@@ -642,7 +632,7 @@
     setNav("sims", sideKnowledge(sim.topics[0]));
     refs = new Map();
     main.innerHTML = `
-      <div class="crumb"><a href="#/sims">Mô phỏng</a> · ${esc(sim.title)}</div>
+      <div class="crumb"><a href="#/sims">Mô phỏng</a> / ${esc(sim.title)}</div>
       <h1 class="sr-only">${esc(sim.title)}</h1>
       ${simBox(sim)}
       <div class="topic-actions">${sim.topics.filter((tid) => byId[tid]).map((tid) => `<a class="btn" href="#/t/${tid}">Ôn chủ đề: ${esc(byId[tid].title)}</a>`).join("")}</div>
@@ -704,8 +694,8 @@
       .replace(new RegExp(`(${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"), "<mark>$1</mark>");
     main.innerHTML = `<h1>Kết quả cho “${esc(q)}”</h1><p class="lead">${hits.length} kết quả</p>
       ${hits.map((x) => `<a class="panel search-hit" href="${x.href}"${x.gl ? ` data-gl="${esc(x.gl)}"` : ""}>
-        <div class="t"><span class="type-badge">${x.type}</span>${esc(x.title)} <span class="s">· ${esc(x.where)}</span></div>
-        <div class="s">${x.m.slice(0, 2).map(hl).join(" · ")}</div></a>`).join("") || `<div class="empty">Không tìm thấy “${esc(q)}”.<br>Thử từ khoá ngắn hơn hoặc tên tiếng Anh (vd. <a href="#/search/cache">cache</a>, <a href="#/search/kafka">kafka</a>), hoặc tra từ viết tắt ở <a href="#/glossary">Thuật ngữ</a>.</div>`}`;
+        <div class="t"><span class="type-badge">${x.type}</span>${esc(x.title)} <span class="s">${esc(x.where)}</span></div>
+        <div class="s">${x.m.slice(0, 2).map(hl).join(" … ")}</div></a>`).join("") || `<div class="empty">Không tìm thấy “${esc(q)}”.<br>Thử từ khoá ngắn hơn hoặc tên tiếng Anh (vd. <a href="#/search/cache">cache</a>, <a href="#/search/kafka">kafka</a>), hoặc tra từ viết tắt ở <a href="#/glossary">Thuật ngữ</a>.</div>`}`;
   }
 
   let glPrefill = "";
@@ -723,7 +713,7 @@
   function route() {
     render();
     const h1 = main.querySelector("h1");
-    document.title = h1 ? `${h1.textContent} · Backend Knowledge` : "Backend Knowledge";
+    document.title = h1 && !document.body.classList.contains("is-home") ? `${h1.textContent} – Backend Pool` : "Backend Pool";
   }
   function render() {
     const h = decodeURIComponent(location.hash.slice(1) || "/");

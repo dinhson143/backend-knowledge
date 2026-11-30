@@ -5,64 +5,58 @@ BK.topic({
   title: "Thiết kế cấu trúc dữ liệu",
   goal: "Cài LRU cache O(1), min stack, hit counter",
   tldr: {
-    t: "Bài \"design\" cho một danh sách thao tác kèm yêu cầu độ phức tạp (thường O(1)) và bắt bạn **ghép hai cấu trúc** để mỗi cái lo một việc: **hash map** cho tra cứu theo key, cộng một cấu trúc **giữ thứ tự** (doubly linked list, stack, deque, heap) cho thao tác \"cũ nhất / nhỏ nhất / mới nhất\". Mẫu kinh điển: **LRU cache** = dict + doubly linked list (Python: `collections.OrderedDict`), **min stack** = stack lưu kèm min hiện tại, **hit counter** = deque timestamp, **LFU cache** = dict + một danh sách theo từng tần suất.",
-    why: "Không cấu trúc đơn lẻ nào làm O(1) được cả hai việc: dict không biết thứ tự dùng gần đây, linked list tìm node mất O(n). Ghép lại: dict trỏ thẳng tới node, nên vừa tìm O(1) vừa gỡ/chèn node O(1). Python ghi `OrderedDict` xử lý việc sắp xếp lại thường xuyên tốt hơn `dict`, \"phù hợp để cài nhiều kiểu LRU cache\" (https://docs.python.org/3/library/collections.html).",
+    t: "Bài design bắt **ghép hai cấu trúc**: **hash map** tra theo key, cộng một cấu trúc **giữ thứ tự**. Mẫu chuẩn: LRU = dict + doubly linked list.",
+    why: "Dict không biết thứ tự, linked list tìm node mất O(n); ghép lại thì cả hai O(1). `OrderedDict` hợp để cài LRU cache (https://docs.python.org/3/library/collections.html).",
   },
   story: {
-    problem: "Đề: cache dung lượng `k`, `get`/`put` O(1), đầy thì bỏ phần tử lâu không dùng nhất. Cài bằng dict + list thứ tự: mỗi `get` phải `list.remove(key)` để đưa key lên cuối, O(n); với 10⁵ thao tác và cache lớn thì quá giờ.",
-    idea: "Giữ thứ tự bằng doubly linked list, dict ánh xạ key → node. `get`: tra dict ra node, gỡ node ra (đổi 4 con trỏ), gắn vào cuối. Đầy thì bỏ node đầu danh sách và xoá key của nó khỏi dict. Mọi bước O(1).",
-    tradeoff: "Mỗi phần tử tốn thêm hai con trỏ và một mục dict, gấp mấy lần dữ liệu gốc. Code linked list dễ sai con trỏ; trong Python, `OrderedDict` làm sẵn đúng việc này, chỉ tự viết khi interviewer yêu cầu.",
+    problem: "LRU bằng dict + list thì mỗi `get` gọi `list.remove(key)` O(n), 10⁵ thao tác là quá giờ.",
+    idea: "Dict ánh xạ key → node của doubly linked list; gỡ node, gắn vào cuối, bỏ node đầu đều O(1).",
+    tradeoff: "Mỗi phần tử tốn thêm hai con trỏ và một mục dict; code con trỏ dễ sai.",
   },
   table: {
     head: ["Bài", "Thao tác cần O(1)", "Ghép", "Ý chính"],
     rows: [
       {
-        cells: ["LRU cache", "`get`, `put`, bỏ phần tử ít dùng gần đây nhất", "dict + doubly linked list (hoặc `OrderedDict`)", "Dùng tới là chuyển xuống cuối; bỏ ở đầu"],
-        why: "`OrderedDict.move_to_end(key)` đưa key về cuối, `popitem(last=False)` lấy ra theo thứ tự FIFO, tức phần tử đầu (https://docs.python.org/3/library/collections.html). Bản cài thuần Python của `OrderedDict` trong CPython chính là dict ánh xạ key tới node của một doubly linked list vòng có sentinel (https://github.com/python/cpython/blob/main/Lib/collections/__init__.py).",
+        cells: ["LRU cache", "`get`, `put`, bỏ cái lâu không dùng", "dict + doubly linked list", "Dùng tới thì chuyển cuối; bỏ ở đầu"],
+        why: "`move_to_end(key)` đưa về cuối, `popitem(last=False)` lấy phần tử đầu (https://docs.python.org/3/library/collections.html). Bản thuần Python của `OrderedDict` chính là dict + linked list vòng có sentinel (https://github.com/python/cpython/blob/main/Lib/collections/__init__.py).",
       },
       {
-        cells: ["LFU cache", "`get`, `put`, bỏ phần tử dùng ít lần nhất (hoà thì bỏ cái lâu nhất)", "dict key → (value, freq) + dict freq → `OrderedDict` các key + biến `min_freq`", "Tăng freq là chuyển key sang danh sách freq+1"],
-        why: "`min_freq` chỉ tăng đúng 1 khi danh sách của nó rỗng sau một lần tăng freq, và reset về 1 khi thêm key mới, nên không phải dò tìm. Mỗi danh sách theo freq giữ thứ tự LRU để phá hoà.",
+        cells: ["LFU cache", "`get`, `put`, bỏ cái dùng ít nhất", "dict key, dict freq → `OrderedDict`, `min_freq`", "Tăng freq thì chuyển sang danh sách freq+1"],
+        why: "`min_freq` tăng 1 khi danh sách của nó rỗng, reset về 1 khi thêm key mới. Mỗi danh sách giữ thứ tự LRU để phá hoà.",
       },
       {
-        cells: ["Min stack", "`push`, `pop`, `top`, `get_min`", "Stack các cặp `(x, min tới lúc này)`", "Min chỉ đổi khi push/pop, nên lưu kèm từng tầng"],
-        why: "Pop phần tử nhỏ nhất thì min mới chính là min đã lưu ở tầng dưới; không phải tìm lại.",
+        cells: ["Min stack", "`push`, `pop`, `top`, `get_min`", "Stack cặp `(x, min tới lúc này)`", "Lưu min kèm từng tầng"],
+        why: "Pop phần tử nhỏ nhất thì min mới đã nằm sẵn ở tầng dưới.",
       },
       {
-        cells: ["Hit counter (đếm hit trong 300 giây gần nhất)", "`hit(t)`, `get_hits(t)` (khấu hao)", "deque timestamp, hoặc 300 ô vòng tròn", "Bỏ timestamp quá hạn ở đầu deque"],
-        why: "Timestamp đến theo thứ tự tăng nên phần quá hạn luôn ở đầu; mỗi hit vào và ra deque đúng một lần, O(1) khấu hao. Bản 300 ô dùng bộ nhớ cố định dù hit dồn dập.",
+        cells: ["Hit counter (300 giây gần nhất)", "`hit(t)`, `get_hits(t)` (khấu hao)", "deque timestamp, hoặc 300 ô vòng", "Bỏ timestamp quá hạn ở đầu"],
+        why: "Mỗi hit vào và ra deque đúng một lần, O(1) khấu hao. Bản 300 ô dùng bộ nhớ cố định.",
       },
       {
-        cells: ["Insert / delete / get random", "`insert`, `remove`, `get_random`", "list giá trị + dict giá trị → chỉ số", "Xoá: đổi chỗ với phần tử cuối rồi `pop()`"],
-        why: "Xoá giữa list là O(n), nhưng xoá cuối là O(1); đổi chỗ phần tử cần xoá với phần tử cuối rồi sửa chỉ số của phần tử bị dời trong dict. List liền mạch thì `random.choice` chọn đều.",
+        cells: ["Insert / delete / get random", "`insert`, `remove`, `get_random`", "list giá trị + dict chỉ số", "Đổi với phần tử cuối rồi `pop()`"],
+        why: "Xoá cuối list là O(1); nhớ sửa chỉ số của phần tử bị dời.",
       },
       {
-        cells: ["Median của luồng số", "`add`, `median`", "Max-heap nửa dưới + min-heap nửa trên", "Giữ hai heap lệch nhau tối đa 1 phần tử"],
-        why: "`add` O(log n), `median` O(1) vì median nằm ở đỉnh heap. `heapq` mặc định là min-heap: trước Python 3.14 nửa dưới lưu số âm; từ 3.14 có `heappush_max`, `heappop_max` (https://docs.python.org/3/library/heapq.html); cách số âm chạy được trên mọi phiên bản.",
+        cells: ["Median của luồng số", "`add`, `median`", "Max-heap dưới + min-heap trên", "Hai heap lệch tối đa 1"],
+        why: "`add` O(log n), `median` O(1). Trước Python 3.14 nửa dưới lưu số âm; từ 3.14 có `heappush_max` (https://docs.python.org/3/library/heapq.html).",
       },
     ],
   },
   points: [
     {
-      t: "**Quy trình cho bài design** — (1) liệt kê thao tác và độ phức tạp yêu cầu; (2) với mỗi thao tác, hỏi cấu trúc nào làm được nhanh; (3) ghép, và quyết định **cái nào trỏ vào cái nào** (dict lưu node, hay lưu chỉ số); (4) viết bất biến giữa hai cấu trúc; (5) mỗi method phải giữ bất biến đó.",
-      why: "Bug hay gặp nhất của bài design là hai cấu trúc lệch nhau: xoá khỏi linked list mà quên xoá khỏi dict, hoặc ngược lại. Ghi bất biến (\"mọi key trong dict có đúng một node trong list\") rồi kiểm từng method theo nó.",
+      t: "**Quy trình**: liệt kê thao tác, chọn cấu trúc cho từng cái, quyết định **cái nào trỏ vào cái nào**, rồi viết bất biến.",
+      why: "Bug hay gặp nhất là hai cấu trúc lệch nhau, như xoá khỏi list mà quên xoá khỏi dict.",
     },
     {
-      t: "**Dùng `OrderedDict` hay tự viết linked list?** — trước tiên hỏi interviewer. Nhiều người chấp nhận `OrderedDict` nếu bạn giải thích được bên trong nó là gì; một số yêu cầu tự viết để xem bạn thao tác con trỏ.",
-      why: "Từ Python 3.7, `dict` thường cũng nhớ thứ tự chèn (https://docs.python.org/3/library/collections.html), nhưng không có `move_to_end`; đưa key về cuối phải `pop` rồi chèn lại. Viết được cả hai bản là an toàn nhất.",
+      t: "**`OrderedDict` hay tự viết?** Hỏi interviewer trước; nhiều người chấp nhận `OrderedDict` nếu bạn giải thích được bên trong.",
+      why: "`dict` từ 3.7 nhớ thứ tự chèn nhưng không có `move_to_end`, phải `pop` rồi chèn lại.",
     },
+    "**Sentinel**: `head` và `tail` giả, phần tử thật nằm giữa, nên `remove` chỉ là hai phép gán, không xét danh sách rỗng.",
     {
-      t: "**Node đầu/cuối giả (sentinel)** — doubly linked list có sẵn `head` và `tail` rỗng, phần tử thật nằm giữa. Chèn và gỡ không bao giờ phải xét \"danh sách rỗng\" hay \"node là đầu\".",
-      why: "Mọi node thật luôn có `prev` và `next` khác `None`, nên `remove` chỉ là hai phép gán. Bỏ sentinel thì mỗi thao tác thêm hai ba nhánh `if`, đúng chỗ dễ sai nhất.",
+      t: "**`functools.lru_cache` không thay được bài design**: nó cache kết quả hàm theo tham số hashable, mặc định `maxsize=128`.",
+      why: "Bài phỏng vấn cần API `get`/`put` trên key tuỳ ý (https://docs.python.org/3/library/functools.html).",
     },
-    {
-      t: "**`functools.lru_cache` là LRU cache cho hàm, không thay được bài design** — nó cache kết quả theo tham số, mặc định `maxsize=128`; tham số phải hashable.",
-      why: "Tài liệu `functools` (https://docs.python.org/3/library/functools.html). Bài phỏng vấn cần API `get`/`put` trên key tuỳ ý và kiểm soát việc loại bỏ, nên vẫn phải tự dựng.",
-    },
-    {
-      t: "**Bản thread-safe** — một lock quanh mỗi method public. Lưu ý `get` của LRU cũng **ghi** (đổi thứ tự), nên không dùng được readers–writer lock đơn giản cho `get`.",
-      why: "Hai thread cùng `get` cùng gỡ một node khỏi linked list là hỏng con trỏ. Khuôn lock và các bài thread-safe: `conc-classic-problems`.",
-    },
+    "**Thread-safe**: một lock quanh mỗi method public. `get` của LRU cũng **ghi** thứ tự, nên không dùng readers–writer lock được; xem `conc-classic-problems`.",
   ],
   sections: [
     {
@@ -362,46 +356,35 @@ BK.topic({
     {
       title: "Bài LeetCode tiêu biểu",
       points: [
-        "**146. LRU Cache** (https://leetcode.com/problems/lru-cache/) — bài design hay gặp nhất.",
-        "**155. Min Stack** (https://leetcode.com/problems/min-stack/) — stack kèm min.",
-        "**460. LFU Cache** (https://leetcode.com/problems/lfu-cache/) — freq → danh sách LRU, `min_freq`.",
-        "**380. Insert Delete GetRandom O(1)** (https://leetcode.com/problems/insert-delete-getrandom-o1/) — list + dict chỉ số.",
-        "**295. Find Median from Data Stream** (https://leetcode.com/problems/find-median-from-data-stream/) — hai heap.",
+        "**146. LRU Cache** (https://leetcode.com/problems/lru-cache/): bài design hay gặp nhất.",
+        "**155. Min Stack** (https://leetcode.com/problems/min-stack/): stack kèm min.",
+        "**460. LFU Cache** (https://leetcode.com/problems/lfu-cache/): freq → danh sách LRU, `min_freq`.",
+        "**380. Insert Delete GetRandom O(1)** (https://leetcode.com/problems/insert-delete-getrandom-o1/): list + dict chỉ số.",
+        "**295. Find Median from Data Stream** (https://leetcode.com/problems/find-median-from-data-stream/): hai heap.",
         "Design Hit Counter là bài trả phí trên LeetCode; luyện bằng khối code ở trên.",
       ],
     },
     {
       title: "Lỗi hay gặp",
       points: [
-        { t: "**Quên cập nhật thứ tự khi `get`** (LRU) hoặc khi `put` đè key cũ.", why: "Cả hai đều là \"dùng\"; bỏ sót thì phần tử vừa dùng lại bị loại sớm. Test đối chiếu ở khối code trên bắt được lỗi này." },
-        { t: "**Node không lưu `key`.**", why: "Khi bỏ node đầu danh sách, bạn cần key để xoá khỏi dict; không có thì phải dò dict O(n)." },
-        { t: "**LFU: quên reset `min_freq = 1` khi thêm key mới, hoặc tăng `min_freq` khi danh sách chưa rỗng.**", why: "`min_freq` sai thì `popitem` chạy trên danh sách rỗng (`KeyError`) hoặc bỏ nhầm key có freq cao hơn." },
-        { t: "**LFU với `capacity = 0`.**", why: "Không có chỗ cho key nào; `put` phải không làm gì. Không xét trước thì code sẽ bỏ một phần tử từ danh sách rỗng." },
-        { t: "**Min stack chỉ lưu một biến `min`.**", why: "Pop đúng phần tử nhỏ nhất thì không biết min mới là gì nếu không duyệt lại; lưu min theo từng tầng giải quyết điều đó." },
+        "**Quên cập nhật thứ tự** khi `get` hoặc khi `put` đè key cũ; phần tử vừa dùng bị loại sớm.",
+        "**Node không lưu `key`**: bỏ node đầu xong không biết xoá key nào khỏi dict.",
+        { t: "**LFU sai `min_freq`**: quên reset về 1 khi thêm key, hoặc tăng khi danh sách chưa rỗng.", why: "`popitem` chạy trên danh sách rỗng (`KeyError`) hoặc bỏ nhầm key." },
+        "**LFU với `capacity = 0`**: `put` phải không làm gì.",
+        "**Min stack chỉ lưu một biến `min`**: pop đúng phần tử nhỏ nhất thì mất min mới.",
       ],
     },
   ],
   tips: [
+    "Mở đầu bằng bảng \"thao tác → cấu trúc\", nêu bất biến khi ghép, rồi mới code; viết `OrderedDict` trước, còn giờ thì tự viết linked list.",
     {
-      t: "Mở đầu bằng bảng \"thao tác → cấu trúc làm nhanh việc đó\", rồi nói \"ghép lại thì cần bất biến X\". Code sau.",
-      why: "Interviewer muốn thấy bạn suy ra thiết kế từ yêu cầu độ phức tạp, không thuộc lòng lời giải; bất biến cũng là checklist để bạn tự kiểm từng method.",
-    },
-    {
-      t: "Viết `OrderedDict` trước cho chắc điểm, rồi đề nghị viết lại bằng linked list nếu còn thời gian.",
-      why: "Có bản đúng trong vài phút; phần tự viết là điểm cộng thể hiện bạn hiểu `OrderedDict` làm gì bên trong.",
-    },
-    {
-      t: "Nối sang System Design: Redis có chính sách loại bỏ `allkeys-lru` và `allkeys-lfu`, nhưng cài **gần đúng** bằng cách lấy mẫu ngẫu nhiên vài key thay vì giữ linked list, vì LRU chính xác tốn bộ nhớ hơn (https://redis.io/docs/latest/develop/reference/eviction/). Xem thêm bài `caching`.",
-      why: "Câu hỏi DSA về LRU thường bị hỏi tiếp \"cache thật làm vậy không?\"; trả lời được thì nối hai vòng phỏng vấn lại với nhau.",
+      t: "Nối sang System Design: Redis có `allkeys-lru`, `allkeys-lfu` nhưng cài **gần đúng** bằng lấy mẫu vài key.",
+      why: "LRU chính xác tốn bộ nhớ hơn (https://redis.io/docs/latest/develop/reference/eviction/). Xem thêm `caching`.",
     },
   ],
   cards: [
-    ["LRU cache O(1) ghép những gì?", "Dict key → node và doubly linked list giữ thứ tự dùng; Python có sẵn `OrderedDict` với `move_to_end` và `popitem(last=False)`."],
-    ["Vì sao node trong LRU phải lưu key?", "Để khi bỏ node đầu danh sách còn xoá được key tương ứng khỏi dict trong O(1)."],
-    ["Sentinel node giúp gì?", "Danh sách luôn có node đầu/cuối giả, nên chèn/gỡ không phải xét rỗng hay biên."],
-    ["LFU cache O(1) cần gì?", "Dict key → (value, freq), dict freq → OrderedDict các key (LRU để phá hoà), và `min_freq`."],
-    ["Min stack lấy min O(1) thế nào?", "Mỗi tầng lưu cặp (giá trị, min từ đáy tới tầng đó)."],
-    ["Hit counter 300 giây cài thế nào?", "Deque timestamp, bỏ phần quá hạn ở đầu khi đếm; hoặc 300 ô vòng tròn để bộ nhớ cố định."],
+    ["LRU cache O(1) ghép những gì?", "Dict key → node và doubly linked list giữ thứ tự dùng; hoặc `OrderedDict` với `move_to_end`, `popitem(last=False)`."],
+    ["LFU cache O(1) cần gì?", "Dict key → (value, freq), dict freq → OrderedDict các key (LRU phá hoà), và `min_freq`."],
     ["Xoá phần tử khỏi list O(1) trong RandomizedSet?", "Đổi chỗ với phần tử cuối, sửa chỉ số của phần tử bị dời, rồi `pop()`."],
   ],
 });
