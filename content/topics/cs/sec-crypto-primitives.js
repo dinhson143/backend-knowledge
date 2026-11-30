@@ -130,7 +130,10 @@ BK.topic({
       t: "Mật khẩu cần hash chậm có salt, không mã hoá.",
       why: "Hash là một chiều và không có key; encryption có key và đảo ngược được, nên lộ key là lộ mọi mật khẩu.",
     },
-    "Thiết kế thì nói rõ **key nằm đâu, ai giữ**: secret HMAC ở cả hai bên, private key chỉ ở người ký, key dữ liệu bọc bằng KMS.",
+    {
+      t: "Thiết kế thì nói rõ **key nằm đâu, ai giữ**.",
+      why: "Secret HMAC nằm ở cả hai bên, private key chỉ ở người ký, key dữ liệu được bọc bằng KMS.",
+    },
   ],
   cards: [
     ["Vì sao kiểm webhook bằng `sha256(body)` là sai?", "Không có key: kẻ tấn công tính được hash của body giả. Dùng HMAC với secret chung."],
