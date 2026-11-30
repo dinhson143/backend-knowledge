@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Resolve đệ quy: client hỏi recursive resolver, resolver hỏi root rồi TLD rồi authoritative server bằng các referral, và lưu cache từng câu trả lời theo TTL trước khi trả lời client</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .n { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .r { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .c { fill: #fff4e0; stroke: #e0932b; stroke-width: 1.2; }
+      .life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 4 4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .cc { font-size: 11px; fill: #8a5a0a; font-weight: 600; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="28">Resolve <tspan class="code">example.com</tspan>: resolver đi hỏi thay client</text>
+
+  <!-- Đầu cột -->
+  <rect class="n" x="20" y="44" width="100" height="40" rx="9"/><text class="tb" x="70" y="62" text-anchor="middle">Client</text><text class="s" x="70" y="76" text-anchor="middle">stub resolver</text>
+  <rect class="r" x="190" y="44" width="100" height="40" rx="9"/><text class="tb" x="240" y="62" text-anchor="middle">Resolver</text><text class="s" x="240" y="76" text-anchor="middle">recursive</text>
+  <rect class="n" x="350" y="44" width="100" height="40" rx="9"/><text class="tb" x="400" y="62" text-anchor="middle">Root</text><text class="s" x="400" y="76" text-anchor="middle">server gốc</text>
+  <rect class="n" x="500" y="44" width="100" height="40" rx="9"/><text class="tb" x="550" y="62" text-anchor="middle">TLD</text><text class="s" x="550" y="76" text-anchor="middle">.com</text>
+  <rect class="n" x="640" y="44" width="110" height="40" rx="9"/><text class="tb" x="695" y="62" text-anchor="middle">Authoritative</text><text class="s" x="695" y="76" text-anchor="middle">example.com</text>
+  <g>
+    <line class="life" x1="70" y1="84" x2="70" y2="440"/><line class="life" x1="240" y1="84" x2="240" y2="440"/>
+    <line class="life" x1="400" y1="84" x2="400" y2="440"/><line class="life" x1="550" y1="84" x2="550" y2="440"/><line class="life" x1="695" y1="84" x2="695" y2="440"/>
+  </g>
+
+  <!-- 1 -->
+  <path d="M70,112 L238,112" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="m" x="154" y="106" text-anchor="middle">1 example.com A?</text>
+  <!-- 2,3 root -->
+  <path d="M240,152 L398,152" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="m" x="319" y="146" text-anchor="middle">2 example.com A?</text>
+  <path d="M398,182 L242,182" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+  <text class="m" x="320" y="176" text-anchor="middle">3 referral: NS của .com</text>
+  <!-- 4,5 TLD -->
+  <path d="M240,222 L548,222" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="m" x="394" y="216" text-anchor="middle">4 example.com A?</text>
+  <path d="M548,252 L242,252" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+  <text class="m" x="395" y="246" text-anchor="middle">5 referral: NS của example.com</text>
+  <!-- 6,7 auth -->
+  <path d="M240,292 L693,292" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="m" x="466" y="286" text-anchor="middle">6 example.com A?</text>
+  <path d="M693,322 L242,322" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+  <text class="m" x="466" y="316" text-anchor="middle">7 bản ghi A kèm TTL</text>
+  <!-- 8 -->
+  <path d="M238,372 L72,372" stroke="#14a37f" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <text class="m" x="155" y="366" text-anchor="middle">8 bản ghi A, TTL còn lại</text>
+
+  <!-- Cache -->
+  <rect class="c" x="90" y="160" width="136" height="34" rx="7"/><text class="cc" x="158" y="175" text-anchor="middle">cache NS .com</text><text class="cc" x="158" y="188" text-anchor="middle">theo TTL</text>
+  <rect class="c" x="90" y="230" width="136" height="34" rx="7"/><text class="cc" x="158" y="245" text-anchor="middle">cache NS example.com</text><text class="cc" x="158" y="258" text-anchor="middle">theo TTL</text>
+  <rect class="c" x="90" y="300" width="136" height="34" rx="7"/><text class="cc" x="158" y="315" text-anchor="middle">cache bản ghi A</text><text class="cc" x="158" y="328" text-anchor="middle">theo TTL</text>
+  <rect class="c" x="14" y="384" width="112" height="34" rx="7"/><text class="cc" x="70" y="399" text-anchor="middle">client cache A</text><text class="cc" x="70" y="412" text-anchor="middle">theo TTL</text>
+
+  <text class="s" x="20" y="448">Lần sau, cache còn hạn thì resolver trả luôn, không hỏi lại root, TLD hay authoritative.</text>
+  <text class="s" x="20" y="466">Đổi IP thì client và resolver vẫn dùng bản cũ tới khi TTL hết, nên cần hạ TTL từ trước.</text>
+</svg>

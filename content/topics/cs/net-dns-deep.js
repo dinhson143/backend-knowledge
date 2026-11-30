@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hạ TTL trước khi đổi, đợi TTL cũ hết hạn, rồi mới đổi record.",
     tradeoff: "TTL ngắn làm resolver hỏi lại nhiều hơn và phụ thuộc authoritative server hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-dns-deep.svg",
+      caption: "Resolver đi hỏi root, TLD rồi authoritative bằng các referral thay client, và cache từng câu trả lời theo TTL.",
+      source: "https://www.rfc-editor.org/rfc/rfc1034",
+    },
+  ],
   table: {
     head: ["Record", "Chứa gì", "Dùng khi"],
     rows: [
