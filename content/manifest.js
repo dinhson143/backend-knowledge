@@ -29,6 +29,7 @@
     "content/topics/sd/numbers.js",
     "content/topics/sd/core-db.js",
     "content/topics/sd/blob.js",
+    "content/topics/sd/pattern-blobs.js",
     "content/topics/sd/search.js",
     "content/topics/sd/queue.js",
     "content/topics/sd/streams.js",
