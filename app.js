@@ -590,7 +590,7 @@
 
       ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}
 
-      <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn">${done.has(key) ? "Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
+      <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn" aria-pressed="${done.has(key)}">${done.has(key) ? "Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
       <div class="pager">
         ${prev ? `<a href="#/p/${prev.id}"><span class="pg-k">Bài trước</span>${esc(prev.title)}</a>` : "<span></span>"}
         ${next ? `<a href="#/p/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : "<span></span>"}

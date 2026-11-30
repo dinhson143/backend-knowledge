@@ -729,7 +729,7 @@
       <div class="dc-wrap"><div class="dc-qs"></div><div class="dc-out panel"></div></div>`;
     function render() {
       root.querySelector(".dc-qs").innerHTML = Q.map((x) => `<div class="dc-q"><span>${esc(x.q)}</span>
-        <div class="dc-btns"><button class="chip ${ans[x.id] === true ? "on" : ""}" data-q="${x.id}" data-v="1">Có</button><button class="chip ${ans[x.id] === false ? "on" : ""}" data-q="${x.id}" data-v="0">Không</button></div></div>`).join("");
+        <div class="dc-btns"><button class="chip ${ans[x.id] === true ? "on" : ""}" data-q="${x.id}" data-v="1" aria-pressed="${ans[x.id] === true}">Có</button><button class="chip ${ans[x.id] === false ? "on" : ""}" data-q="${x.id}" data-v="0" aria-pressed="${ans[x.id] === false}">Không</button></div></div>`).join("");
       const yes = Q.filter((x) => ans[x.id]);
       let eks = 0, ecs = 1; // nghiêng về ECS khi không có lý do rõ ràng
       yes.forEach((x) => { eks += x.eks || 0; ecs += x.ecs || 0; });
