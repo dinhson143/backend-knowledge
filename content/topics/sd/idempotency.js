@@ -92,7 +92,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Client timeout rồi gửi lại: nói lần lượt key do client sinh, lưu key + response cùng transaction, so payload, xử lý đồng thời, hết hạn key.",
+    {
+      t: "Client timeout rồi gửi lại: nói key client sinh, lưu key và response chung transaction, so payload, hết hạn key.",
+      why: "Key do client sinh nên mọi lần gửi lại mang cùng key. Lưu key cùng response trong một transaction để không có lúc đã xử lý mà chưa ghi key. So payload để bắt cùng key khác nội dung, và hai request cùng key đến cùng lúc phải được xử lý đồng thời an toàn.",
+    },
     "Đừng hứa exactly-once; nói “at-least-once delivery + idempotent processing = **effectively-once**”.",
   ],
   cards: [
