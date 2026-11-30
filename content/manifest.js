@@ -47,6 +47,7 @@
     "content/topics/sd/pattern-scaling-reads.js",
     "content/topics/sd/pattern-scaling-writes.js",
     "content/topics/sd/pattern-realtime.js",
+    "content/topics/sd/pattern-long-tasks.js",
     "content/topics/sd/wf-chain.js",
     "content/topics/sd/wf-fan-out-fan-in.js",
     "content/topics/sd/wf-map-batch.js",
