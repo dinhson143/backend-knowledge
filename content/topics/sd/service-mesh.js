@@ -1,0 +1,80 @@
+BK.topic({
+  id: "service-mesh",
+  track: "sd",
+  section: "sd-core",
+  title: "Sidecar & Service Mesh",
+  goal: "Quyết định có đưa retry, mTLS, metrics, traffic split ra sidecar proxy hay không",
+  needs: ["service-discovery", "resilience", "k8s-core"],
+  tldr: {
+    t: "**Service mesh**: mọi traffic vào ra service đi qua proxy (**data plane**), **control plane** đẩy cấu hình xuống. App không cần thư viện retry, mTLS, metrics cho từng ngôn ngữ.",
+    why: "Mesh \"mediates all communication in and out of each service\", thường cài bằng sidecar (https://microservices.io/patterns/deployment/service-mesh.html).",
+  },
+  story: {
+    problem: "Ba mươi service viết bằng bốn ngôn ngữ, mỗi team tự cài retry, TLS, tracing theo cách riêng và lệch nhau.",
+    idea: "Đặt một proxy cạnh mỗi instance; chính sách mạng cấu hình một chỗ, áp đồng loạt.",
+    tradeoff: "Thêm một hop proxy mỗi lời gọi, thêm tài nguyên mỗi pod, và một hệ thống phức tạp phải vận hành.",
+  },
+  table: {
+    head: ["Việc", "Mesh làm", "Vẫn là việc của app"],
+    rows: [
+      {
+        cells: ["mTLS giữa service", "Cấp chứng chỉ, mã hoá tự động", "Quyết định ai được gọi gì"],
+        why: "istiod đóng vai CA, cấp chứng chỉ cho mTLS ở data plane (https://istio.io/latest/docs/ops/deployment/architecture/).",
+      },
+      {
+        cells: ["Retry, timeout", "Retry lỗi tạm, áp timeout", "Idempotency, deadline nghiệp vụ"],
+        why: "Proxy không biết thao tác nào gửi lại an toàn; xem `idempotency`.",
+      },
+      {
+        cells: ["Traffic split", "Chia theo trọng số 90/10", "Feature flag theo user"],
+        why: "Istio chia traffic theo \"weight\" cho canary và A/B (https://istio.io/latest/docs/concepts/traffic-management/).",
+      },
+      ["Metrics, trace", "Đo latency, lỗi mỗi hop", "Truyền trace header qua code"],
+      ["Service discovery", "Proxy biết instance sống", "Gọi theo tên service"],
+    ],
+  },
+  points: [
+    {
+      t: "**Sidecar** là process hoặc container chạy cạnh app, chung vòng đời. Mesh dùng sidecar làm data plane, ví dụ Envoy.",
+      why: "Envoy chạy cạnh mỗi app server và \"works with any application language\" (https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy).",
+    },
+    {
+      t: "**Control plane** không chạm traffic: nó dịch luật routing cấp cao thành cấu hình proxy, đẩy xuống lúc chạy, và cấp chứng chỉ.",
+      why: "Trong Istio, Envoy là thành phần duy nhất chạm traffic; istiod chỉ cấu hình và cấp chứng chỉ (https://istio.io/latest/docs/ops/deployment/architecture/).",
+    },
+    {
+      t: "**Retry hai tầng nhân nhau**: app thử 3 lần, mỗi lần mesh thử 3 lần là 9 request vào service đang quá tải.",
+      why: "Istio mặc định retry HTTP **hai lần** trước khi trả lỗi. Azure khuyên tầng dưới fail fast, tầng trên quyết định (https://learn.microsoft.com/en-us/azure/architecture/patterns/retry).",
+    },
+    {
+      t: "**Timeout HTTP của Envoy tắt mặc định trong Istio.** Không cấu hình thì mesh không cắt request treo.",
+      why: "Istio ghi rõ timeout bị tắt mặc định; chính sách của app và mesh chạy độc lập nên có thể xung đột.",
+    },
+    {
+      t: "**Ambient mode** của Istio bỏ sidecar: ztunnel mỗi node lo L4 và mTLS, waypoint proxy chỉ thêm khi cần L7.",
+      why: "Pod không cần sidecar mới vào mesh được (https://istio.io/latest/docs/ambient/overview/).",
+    },
+    {
+      t: "**Không đáng** khi: ít service, một ngôn ngữ đã có thư viện tốt, hoặc nền tảng đã cung cấp sẵn tính năng.",
+      why: "Azure: app nhỏ thì tài nguyên sidecar mỗi instance lớn hơn lợi ích cô lập (https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar).",
+    },
+  ],
+  tips: [
+    "Nói rõ mesh **không** thay idempotency và deadline: proxy chỉ thấy request HTTP, không thấy nghĩa nghiệp vụ.",
+  ],
+  cards: [
+    [
+      "Service mesh giải bài gì mà library không giải?",
+      "Cùng một chính sách mTLS, retry, metrics cho mọi ngôn ngữ, đổi cấu hình không phải build lại app.",
+    ],
+    [
+      "Chi phí của sidecar?",
+      "Thêm một hop proxy mỗi lời gọi, thêm CPU và RAM mỗi pod, thêm control plane phải vận hành.",
+    ],
+    [
+      "Retry ở cả app và mesh gây gì?",
+      "Số request nhân nhau: 3 × 3 = 9 vào service đang lỗi. Chọn một tầng retry, tầng kia fail fast.",
+    ],
+  ],
+  related: ["retry-storm"],
+});
