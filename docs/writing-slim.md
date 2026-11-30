@@ -43,7 +43,7 @@ Các trần từ của dòng chính trong bảng này (tldr 45, ý 40, ô 20, ca
 | `cards` | ≤ 3 (lỗi); câu hỏi 1 dòng, đáp án ≤ 40 từ |
 | `diagrams[].caption` | 1 câu |
 | Problem `nfr`, `deep.why.bad/good/great` | ≤ 3 câu mỗi mục (`nfr` ≤ 2 câu cho phần `t`) |
-| Problem `hldWhy` | ≤ 4 câu |
+| Problem `hldWhy` | chuỗi ≤ 4 câu, hoặc mảng ≤ 5 ý, mỗi ý 1 câu (hiện thành danh sách, D820) |
 | Sim `context`, `detail` | ≤ 3 câu |
 | Sim `scenario`, `note`, `lesson` | 1 câu |
 | Cụm đậm | ≤ 3 mỗi ý hoặc tldr |

@@ -872,3 +872,4 @@ body.hide-why tr.has-why td { padding-bottom: var(--space-3); }
 .muted { color: var(--muted); }
 .small { font-size: var(--step--1); }
 }
+.why-hld .plist > li { padding-bottom: var(--space-2); line-height: 1.65; }

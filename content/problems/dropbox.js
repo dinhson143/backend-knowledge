@@ -32,7 +32,12 @@ BK.problem({
     "POST /files/{id}/share { userId }",
     "GET /changes?cursor → file thay đổi",
   ],
-  hldWhy: "**S3** giữ nội dung; Metadata DB chỉ giữ tên, chunk và version. File Service chỉ cấp **presigned URL** nên backend không gánh băng thông. Sync Service tách riêng vì giữ kết nối lâu (long-poll, WebSocket). CDN làm download nhanh và giảm egress.",
+  hldWhy: [
+    "**S3** giữ nội dung; Metadata DB chỉ giữ tên, chunk và version.",
+    "File Service chỉ cấp **presigned URL** nên backend không gánh băng thông.",
+    "Sync Service tách riêng vì giữ kết nối lâu (long-poll, WebSocket).",
+    "CDN làm download nhanh và giảm egress.",
+  ],
   hld: {
     id: "hld-dropbox",
     title: "HLD — File Storage & Sync",

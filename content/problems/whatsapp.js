@@ -36,7 +36,12 @@ BK.problem({
     "WS → createChat(participants) → chatId",
     "WS ← newMessage(message) → client ack(messageId)",
   ],
-  hldWhy: "**Chat Server** chỉ giữ vài trăm nghìn WebSocket nên cần hàng nghìn server. **Redis Pub/Sub** định tuyến: server của Alice chỉ cần publish vào kênh của Bob. **Messages DB** dùng Cassandra vì ghi nhiều và đọc theo `chatId` theo thời gian. **Inbox** giữ tin vì Pub/Sub không lưu gì.",
+  hldWhy: [
+    "**Chat Server** chỉ giữ vài trăm nghìn WebSocket nên cần hàng nghìn server.",
+    "**Redis Pub/Sub** định tuyến: server của Alice chỉ cần publish vào kênh của Bob.",
+    "**Messages DB** dùng Cassandra vì ghi nhiều và đọc theo `chatId` theo thời gian.",
+    "**Inbox** giữ tin vì Pub/Sub không lưu gì.",
+  ],
   hld: {
     id: "hld-whatsapp",
     title: "HLD — Chat App",

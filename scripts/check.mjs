@@ -374,7 +374,7 @@ Object.values(sims).forEach((s) => {
 });
 Object.values(problems).forEach((p) => {
   p.nfr.forEach((x, i) => { maxS(p.id, `nfr[${i}]`, txt(x), 2); maxS(p.id, `nfr[${i}].why`, whyOf(x), 3); });
-  maxS(p.id, "hldWhy", p.hldWhy, 4);
+  if (Array.isArray(p.hldWhy)) { if (p.hldWhy.length > 5) W_(p.id, "hldWhy", `${p.hldWhy.length} ý > 5`); p.hldWhy.forEach((x, i) => maxS(p.id, `hldWhy[${i}]`, x, 1)); } else maxS(p.id, "hldWhy", p.hldWhy, 4);
   (p.deep || []).forEach((d, i) => d.why && ["bad", "good", "great"].forEach((k) => maxS(p.id, `deep[${i}].why.${k}`, d.why[k], 3)));
 });
 

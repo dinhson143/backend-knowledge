@@ -41,7 +41,7 @@ Adding a file = create it + add one line to `FILES` in `content/manifest.js` (ch
 
 ## Data shape
 
-- A point (`tldr`, `points`, `tips`, problem `nfr`) is a string, or `{ t, why }` when it has a "Vì sao". A table row is an array of cells, or `{ cells, why }`. Topic `story` = `{ problem, idea, tradeoff }`. Problem: `hldWhy`, `deep[k].why = { bad, good, great }`.
+- A point (`tldr`, `points`, `tips`, problem `nfr`) is a string, or `{ t, why }` when it has a "Vì sao". A table row is an array of cells, or `{ cells, why }`. Topic `story` = `{ problem, idea, tradeoff }`. Problem: `hldWhy` (string or array of one-sentence strings, D820), `deep[k].why = { bad, good, great }`.
 - Roadmap: stage `{ id, title, goal, parallel?, problems?, parts }`, part `{ id: "<stage>.<name>", title, optional?, topics }`. Add a part only together with its first topic. Topic `title` ≤ 40 chars, optional `goal` (≤ 90, starts with a verb) and `needs` (≤ 3 topic ids, no cycles). Placement rules and the full planned tree: `docs/proposals/product-learning-flow.md` §3.1, §7.2.
 - Section (D610, D670): `points` mặc định là danh sách thường (không rail); `intro` (đoạn dẫn); rail chỉ khi `flow: true` (node đánh số, `<ol>`, bước nối tiếp có thứ tự), `as: "flow"` (bảng các bước nhiều thuộc tính, cột 1 là tên, thành node); bảng liệt kê/so sánh dùng `table` thường; ý `{ t, why, note }`. `t` dạng `**Tiêu đề** — thân` thì tách tiêu đề. Cách viết: `docs/writing-flow.md`.
 - Inline markup: `**bold**` and `` `code` `` only (rendered by `inline()` in `app.js`).

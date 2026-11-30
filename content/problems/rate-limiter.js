@@ -30,7 +30,12 @@ BK.problem({
   capacity: "1M req/s, mỗi lần kiểm tra 1 round-trip Redis → cần Redis cluster shard theo clientId.",
   entities: ["Rule", "Client identity", "Bucket / counter"],
   api: ["isAllowed(clientId, ruleId) → { allowed, remaining, resetAt }"],
-  hldWhy: "Limiter là middleware trong **API Gateway**, chặn trước backend mà không thêm hop. Bucket ở **Redis Cluster** vì đếm local thì N gateway cho client N lần quota. Kho in-memory vì chỉ loại này đọc-ghi dưới vài ms ở 1M req/s. Rule ít đổi nên cache trong gateway.",
+  hldWhy: [
+    "Limiter là middleware trong **API Gateway**, chặn trước backend mà không thêm hop.",
+    "Bucket ở **Redis Cluster** vì đếm local thì N gateway cho client N lần quota.",
+    "Kho in-memory vì chỉ loại này đọc-ghi dưới vài ms ở 1M req/s.",
+    "Rule ít đổi nên cache trong gateway.",
+  ],
   hld: {
     id: "hld-rate-limiter",
     title: "HLD — Distributed Rate Limiter",

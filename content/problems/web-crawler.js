@@ -34,7 +34,12 @@ BK.problem({
     "Input: seed URLs → Output: text trong S3",
     "Data flow: frontier → fetch → lưu raw → parse → link mới → frontier",
   ],
-  hldWhy: "**URL Frontier** là queue bền: URL không mất khi worker chết và 10B URL không nằm trong RAM. **Crawler** (giới hạn bởi mạng) tách khỏi **Parser** (giới hạn bởi CPU) để scale riêng. **S3** giữ raw HTML để parse lại không phải crawl lại. **Domain + URL DB** phục vụ politeness và dedupe.",
+  hldWhy: [
+    "**URL Frontier** là queue bền: URL không mất khi worker chết và 10B URL không nằm trong RAM.",
+    "**Crawler** (giới hạn bởi mạng) tách khỏi **Parser** (giới hạn bởi CPU) để scale riêng.",
+    "**S3** giữ raw HTML để parse lại không phải crawl lại.",
+    "**Domain + URL DB** phục vụ politeness và dedupe.",
+  ],
   hld: {
     id: "hld-web-crawler",
     title: "HLD — Web Crawler",

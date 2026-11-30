@@ -32,7 +32,12 @@ BK.problem({
     "POST /drivers/location { lat, lng }",
     "PATCH /rides/{id} { accept | decline }",
   ],
-  hldWhy: "Location Service ghi **Redis GEO**, vì ~400k write/s vượt sức DB quan hệ. **Matching** tách riêng, vì vòng ghép kéo dài vài giây và scale theo lượng đặt xe. **Redis Lock** chặn nhiều instance Matching cùng chọn một tài xế. **Ride DB** dùng Postgres, vì trạng thái chuyến cần transaction.",
+  hldWhy: [
+    "Location Service ghi **Redis GEO**, vì ~400k write/s vượt sức DB quan hệ.",
+    "**Matching** tách riêng, vì vòng ghép kéo dài vài giây và scale theo lượng đặt xe.",
+    "**Redis Lock** chặn nhiều instance Matching cùng chọn một tài xế.",
+    "**Ride DB** dùng Postgres, vì trạng thái chuyến cần transaction.",
+  ],
   hld: {
     id: "hld-uber",
     title: "HLD — Ride Sharing",

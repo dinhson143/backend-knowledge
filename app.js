@@ -626,7 +626,7 @@
       <pre class="api">${p.api.map(esc).join("\n")}</pre>
 
       <h2><span class="h-n">4</span>High-Level Design</h2>
-      ${p.hldWhy ? `<div class="panel why-hld"><b>Vì sao kiến trúc như vậy</b>${inline(p.hldWhy)}</div>` : ""}
+      ${p.hldWhy ? `<div class="panel why-hld"><b>Vì sao kiến trúc như vậy</b>${Array.isArray(p.hldWhy) ? `<ul class="plist">${p.hldWhy.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>` : inline(p.hldWhy)}</div>` : ""}
       ${(p.diagrams || []).map(figure).join("")}${simBox(p.hld)}
 
       <h2><span class="h-n">5</span>Deep Dives</h2>

@@ -27,7 +27,12 @@ BK.problem({
   capacity: "~864M click/ngày → raw event phải vào log bền vững; query chạy trên bảng đã aggregate.",
   entities: ["Ad", "Click event", "Aggregated metric (ad, minute, count)"],
   api: ["GET /click?adId&impressionId → 302 advertiser URL", "GET /ads/{id}/metrics?from&to&granularity"],
-  hldWhy: "Click Processor chỉ ghi vào **Kafka** rồi redirect. Kafka là log bền nên không mất click. Flink aggregate theo phút, còn S3 raw cùng Spark dùng để đối soát batch. **OLAP DB** (ClickHouse) trả lời dưới 1s vì columnar chỉ đọc cột cần và nén tốt.",
+  hldWhy: [
+    "Click Processor chỉ ghi vào **Kafka** rồi redirect.",
+    "Kafka là log bền nên không mất click.",
+    "Flink aggregate theo phút, còn S3 raw cùng Spark dùng để đối soát batch.",
+    "**OLAP DB** (ClickHouse) trả lời dưới 1s vì columnar chỉ đọc cột cần và nén tốt.",
+  ],
   hld: {
     id: "hld-ad-click",
     title: "HLD — Ad Click Aggregator",
