@@ -41,7 +41,7 @@ BK.topic({
     },
     "**Code legacy chưa có test**: viết test chốt hành vi hiện tại, kể cả chỗ sai, rồi refactor; sửa chỗ sai ở commit riêng.",
     {
-      t: "**Tìm seam để đưa code vào test**: tách phụ thuộc chậm thành tham số hoặc hàm truyền vào, rồi stub nó.",
+      t: "**Tìm seam để test code**: tách phụ thuộc chậm thành tham số hoặc hàm truyền vào, rồi stub nó.",
       why: "Seam là chỗ đổi được hành vi mà không sửa code tại đó (https://martinfowler.com/bliki/LegacySeam.html); xem `code-testable-design`.",
     },
     "**Dùng công cụ IDE** cho rename, extract, move: công cụ đổi đủ mọi chỗ gọi, ít sai hơn sửa tay.",
