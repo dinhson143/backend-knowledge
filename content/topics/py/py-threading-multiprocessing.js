@@ -10,7 +10,7 @@ BK.topic({
   goal: "Dùng đúng threading, multiprocessing, concurrent.futures và tránh lỗi pickle, fork",
   needs: ["thr-gil", "thr-io-vs-cpu-bound"],
   tldr: {
-    t: "**`threading`** cho I/O-bound. **`multiprocessing`** cho CPU-bound: mỗi process một GIL, dữ liệu phải **pickle**. **`concurrent.futures`** bọc cả hai sau `submit()` và `Future`.",
+    t: "**`threading`** cho I/O-bound. **`multiprocessing`** cho CPU-bound: mỗi process một GIL, dữ liệu phải pickle. `concurrent.futures` bọc cả hai sau `submit()` và `Future`.",
     why: "Process \"side-step[s] the GIL\" nhưng chỉ chạy được object picklable (https://docs.python.org/3/library/concurrent.futures.html). Thread vẫn hợp cho I/O-bound (https://docs.python.org/3/library/threading.html).",
   },
   story: {
@@ -56,11 +56,11 @@ BK.topic({
         why: "Con chỉ nhận resource cần cho `run()`. Thiếu guard thì `start()` ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
       },
       {
-        cells: ["`fork`", "`os.fork()` chép process cha", "Linux, POSIX **tới 3.13**", "Nguy hiểm khi cha có thread; 3.12 cảnh báo"],
+        cells: ["`fork`", "`os.fork()` chép process cha", "Linux, POSIX **tới 3.13**", "Cha đa thread dễ hỏng; 3.12 cảnh báo"],
         why: "Con chỉ có thread gọi `fork`, lock thread khác giữ bị khoá vĩnh viễn (https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html). Trộn thread với `os.fork()` chưa bao giờ an toàn trên POSIX (https://docs.python.org/3/library/os.html).",
       },
       {
-        cells: ["`forkserver`", "Server đơn thread dựng trước, fork ra con", "POSIX trừ macOS **từ 3.14**", "Như `spawn`; 3.15.1 lùi về `spawn` khi thiếu thư mục tạm"],
+        cells: ["`forkserver`", "Server đơn thread dựng trước, fork ra con", "POSIX trừ macOS **từ 3.14**", "Như `spawn`; 3.15.1: thiếu thư mục tạm → `spawn`"],
         why: "Server đơn thread nên fork an toàn; 3.14 đổi mặc định để giữ hiệu năng (https://docs.python.org/3/library/multiprocessing.html; https://docs.python.org/3/whatsnew/3.14.html).",
       },
     ],

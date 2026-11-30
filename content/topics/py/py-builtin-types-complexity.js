@@ -49,7 +49,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Key phải hashable** — key đổi value thì hash đổi và tìm sai ô. `{[1]: 2}` → `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.",
+      t: "**Key phải hashable** — key đổi thì hash đổi, tra sai ô. `{[1]: 2}` → `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.",
       why: "Hash của key phải bất biến (https://docs.python.org/3/reference/datamodel.html). Đổi list thành tuple, set thành frozenset.",
     },
     "**Key bằng nhau là một key** — `d = {1: \"a\"}; d[1.0] = \"b\"; d[True] = \"c\"` → `{1: 'c'}`: key gốc giữ, value bị ghi đè (https://docs.python.org/3/library/stdtypes.html).",
@@ -74,7 +74,7 @@ BK.topic({
           ["Đếm tần suất", "`collections.Counter`", "`Counter(\"banana\").most_common(2)` → `[('a', 3), ('n', 2)]`"],
           ["Gom nhóm", "`collections.defaultdict(list)`", "`g = defaultdict(list); g[\"a\"].append(1)` → `{'a': [1]}`"],
           {
-            cells: ["Queue FIFO, BFS, cửa sổ trượt", "`collections.deque`", "`q = deque(maxlen=3)` rồi append 0…4 → `deque([2, 3, 4], maxlen=3)`"],
+            cells: ["Queue FIFO, BFS, cửa sổ trượt", "`collections.deque`", "`q = deque(maxlen=3)`, append 0…4 → `deque([2, 3, 4], maxlen=3)`"],
             why: "Đầy thì thêm một đầu sẽ bỏ phần tử đầu kia (https://docs.python.org/3/library/collections.html).",
           },
           {

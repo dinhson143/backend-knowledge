@@ -8,7 +8,7 @@ BK.topic({
   goal: "Giải thích CPython giải phóng object khi nào và tìm chỗ phình bộ nhớ bằng tracemalloc",
   needs: ["py-object-model", "os-memory-layout"],
   tldr: {
-    t: "**Refcount** về 0 thì object được giải phóng **ngay**. **Cyclic GC** định kỳ dọn vòng tham chiếu. Bộ nhớ tăng dần thì đo bằng `tracemalloc` trước khi đoán.",
+    t: "**Refcount** về 0 thì object được giải phóng ngay. **Cyclic GC** định kỳ dọn vòng tham chiếu. Bộ nhớ tăng dần thì đo bằng `tracemalloc` trước khi đoán.",
     why: "Đây là chi tiết của CPython; implementation khác có thể dọn trễ, đừng dựa vào nó (https://docs.python.org/3/reference/datamodel.html).",
   },
   story: {
@@ -24,7 +24,7 @@ BK.topic({
         why: "`del x` chỉ giảm refcount; `__del__` chạy khi về 0 (https://docs.python.org/3/reference/datamodel.html). Dựa vào điều này để đóng file sẽ rò trên PyPy.",
       },
       {
-        cells: ["Cyclic GC (`gc`)", "Cấp phát trừ giải phóng vượt `threshold0`, hoặc `gc.collect()`", "Vòng không ai trỏ tới, kể cả có `__del__`", "Object còn với tới: cache toàn cục"],
+        cells: ["Cyclic GC (`gc`)", "Cấp phát ròng vượt `threshold0`, hoặc `gc.collect()`", "Vòng không ai trỏ, kể cả có `__del__`", "Object còn với tới: cache toàn cục"],
         why: "GC bổ sung cho refcount (https://docs.python.org/3/library/gc.html). Từ 3.4 (PEP 442) dọn được vòng có `__del__`.",
       },
       {
@@ -47,7 +47,7 @@ BK.topic({
       why: "Đa số object chết trẻ nên quét nhóm mới hiệu quả hơn (https://docs.python.org/3/library/gc.html). `gc.get_threshold()` → `(2000, 10, 10)` trên 3.14.6, docs không cam kết.",
     },
     {
-      t: "**3.14 đổi rồi đổi lại GC** — 3.14.0–3.14.4 dùng GC **incremental**; từ **3.14.5** quay về GC theo thế hệ của 3.13 vì tốn bộ nhớ.",
+      t: "**3.14 đổi rồi đổi lại GC** — 3.14.0–3.14.4 dùng GC incremental; từ **3.14.5** quay về GC theo thế hệ của 3.13 vì tốn bộ nhớ.",
       why: "Đã revert vì báo cáo production (https://docs.python.org/3/whatsnew/3.14.html). Áp cho bản build mặc định (https://docs.python.org/3/library/gc.html).",
     },
     {

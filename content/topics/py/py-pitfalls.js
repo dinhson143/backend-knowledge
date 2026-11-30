@@ -24,7 +24,7 @@ BK.topic({
         why: "\"The default value is evaluated only once\" (https://docs.python.org/3/tutorial/controlflow.html). List nằm trong `__defaults__` nên sống suốt đời hàm.",
       },
       {
-        cells: ["**Sửa list khi đang duyệt**", "`L = [1, 2, 2, 3]` rồi `for x in L:` với thân `if x == 2: L.remove(x)` → `[1, 2, 3]`", "`L = [x for x in L if x != 2]` hoặc duyệt `L[:]`"],
+        cells: ["**Sửa list khi đang duyệt**", "`L = [1, 2, 2, 3]`, `for x in L:` gặp `2` thì `L.remove(x)` → `[1, 2, 3]`", "`L = [x for x in L if x != 2]` hoặc duyệt `L[:]`"],
         why: "Iterator đi theo index; xoá làm phần tử sau dịch lên và bị nhảy qua (https://docs.python.org/3/tutorial/controlflow.html). Với dict thì ném `RuntimeError`.",
       },
       {
@@ -40,11 +40,11 @@ BK.topic({
         why: "Số nhỏ và chuỗi interned trùng identity chỉ là implementation detail. `int` và `str` \"aren't guaranteed to be singletons\" (https://docs.python.org/3/faq/programming.html).",
       },
       {
-        cells: ["**`+=` trên phần tử tuple**", "`t = ([1],)` rồi `t[0] += [2]` → `TypeError: 'tuple' object does not support item assignment`, nhưng sau đó `t` là `([1, 2],)`", "`t[0].extend([2])`"],
+        cells: ["**`+=` trên phần tử tuple**", "`t = ([1],); t[0] += [2]` → `TypeError: 'tuple' object does not support item assignment`, nhưng `t` thành `([1, 2],)`", "`t[0].extend([2])`"],
         why: "`__iadd__` sửa list thành công, rồi bước gán `t[0] = result` mới lỗi (https://docs.python.org/3/faq/programming.html).",
       },
       {
-        cells: ["**Class attribute mutable dùng chung**", "Class `A` có `items = []` ở thân class và method `add` gọi `self.items.append(x)`: `a1.add(1)` thì `a2.items` → `[1]`", "`self.items = []` trong `__init__`"],
+        cells: ["**Class attribute mutable dùng chung**", "`A.items = []`, `add` gọi `self.items.append(x)`: `a1.add(1)` thì `a2.items` → `[1]`", "`self.items = []` trong `__init__`"],
         why: "Instance không có `items` nên tra lên class, mọi instance dùng chung một list (https://docs.python.org/3/tutorial/classes.html).",
       },
       {

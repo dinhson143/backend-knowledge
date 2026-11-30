@@ -9,7 +9,7 @@ BK.topic({
   goal: "Biết khi nào multithreading Python có ích và khi nào không",
   needs: ["thr-io-vs-cpu-bound"],
   tldr: {
-    t: "**GIL** cho phép **một thread chạy bytecode** tại một thời điểm. Thread vẫn có ích cho I/O-bound; CPU-bound Python thuần thì không nhanh hơn. Bản **free-threaded** chính thức từ 3.14 nhưng chưa mặc định.",
+    t: "**GIL** cho **một thread chạy bytecode** mỗi lúc. Thread vẫn có ích cho I/O-bound; CPU-bound Python thuần không nhanh hơn. Bản free-threaded chính thức từ 3.14 nhưng chưa mặc định.",
     why: "\"the GIL is always released when doing I/O\" (https://docs.python.org/3/glossary.html). Free-threading ở 3.14 \"officially supported but still optional\" (https://peps.python.org/pep-0779/).",
   },
   story: {
@@ -25,11 +25,11 @@ BK.topic({
         why: "Đo bằng khối code bên dưới trên 3.14.6. Do GIL \"only one thread can execute Python code at once\" (https://docs.python.org/3/library/threading.html).",
       },
       {
-        cells: ["I/O-bound: chờ network, disk, `time.sleep`", "Nhanh theo số thread (4 × 0,5 s xong trong 0,50 s)", "Như bản mặc định"],
+        cells: ["I/O-bound: chờ network, disk, `time.sleep`", "Song song: 4 × 0,5 s mất 0,50 s", "Như bản mặc định"],
         why: "Thread nhả GIL khi chờ I/O (https://docs.python.org/3/glossary.html), nên `ThreadPoolExecutor` hợp với HTTP client, driver DB đồng bộ.",
       },
       {
-        cells: ["Thư viện C tính nặng: `hashlib`, `zlib`, NumPy", "Song song nếu thư viện nhả GIL", "Song song; extension chưa hỗ trợ thì GIL bật lại"],
+        cells: ["Thư viện C tính nặng: `hashlib`, `zlib`, NumPy", "Song song nếu thư viện nhả GIL", "Song song; extension không hỗ trợ bật GIL"],
         why: "`hashlib` nhả GIL với dữ liệu trên 2047 byte (https://docs.python.org/3/library/hashlib.html). Extension chưa đánh dấu làm GIL bật lại kèm cảnh báo (https://docs.python.org/3/howto/free-threading-python.html).",
       },
       {
@@ -44,7 +44,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Vì sao có GIL** — refcount bị sửa trên mọi phép gán; hai thread sửa không khoá thì số đếm sai. Một khoá chung rẻ nhất cho code đơn thread.",
+      t: "**Vì sao có GIL** — refcount đổi mỗi phép gán; hai thread sửa không khoá thì đếm sai. Khoá chung rẻ nhất cho code đơn thread.",
       why: "Khoá chung \"simplifies the CPython implementation\" (https://docs.python.org/3/glossary.html). PEP 703 phải thay phần này bằng biased reference counting (https://peps.python.org/pep-0703/).",
     },
     {
@@ -64,7 +64,7 @@ BK.topic({
       why: "Hai giá trị có thể khác khi extension bật lại GIL (https://docs.python.org/3/howto/free-threading-python.html). `-X gil` thắng biến môi trường, có từ 3.13 (https://docs.python.org/3/using/cmdline.html).",
     },
     {
-      t: "**Free-threaded không làm code tự an toàn** — dùng chung iterator giữa thread có thể sót hoặc lặp phần tử. Code từng \"đúng nhờ GIL\" cần lock tường minh.",
+      t: "**Free-threaded không làm code tự an toàn** — iterator dùng chung giữa thread có thể sót hoặc lặp. Code \"đúng nhờ GIL\" cần lock tường minh.",
       why: "Nằm trong \"Known limitations\" của HOWTO (https://docs.python.org/3/howto/free-threading-python.html). Bỏ GIL thì khoảng chen ngang nhiều hơn hẳn.",
     },
     {

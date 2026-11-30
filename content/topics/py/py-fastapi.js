@@ -9,7 +9,7 @@ BK.topic({
   goal: "Chọn async def hay def, dùng Depends, lifespan và biết giới hạn của BackgroundTasks",
   needs: ["py-wsgi-asgi", "py-decorators"],
   tldr: {
-    t: "**`async def`** chạy trên event loop, cấm blocking; **`def`** chạy trong threadpool 40 thread. **`Depends`** cache trong một request, **`lifespan`** mở resource theo app, **`BackgroundTasks`** mất khi process chết.",
+    t: "**`async def`** chạy trên event loop, cấm blocking; **`def`** chạy trong threadpool 40 thread. `Depends` cache trong một request, `lifespan` mở resource theo app, `BackgroundTasks` mất khi process chết.",
     why: "Endpoint `def` chạy trong threadpool rồi được await (https://fastapi.tiangolo.com/async/); pool mặc định 40 token (https://starlette.dev/threadpool/). Background task chạy trong process web (https://fastapi.tiangolo.com/tutorial/background-tasks/).",
   },
   story: {
