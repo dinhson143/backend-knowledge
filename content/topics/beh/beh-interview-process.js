@@ -25,12 +25,12 @@ BK.topic({
         why: "Interviewer cảnh giác với câu trả lời học thuộc nên đào vào lý do và trade-off (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
       },
       {
-        cells: ["LLD", "Requirements, class design, verification, extensibility", "Hello Interview"],
-        why: "Hello Interview ghi nhiều interviewer chấm verification: tự chạy tay một kịch bản để kiểm logic (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery).",
+        cells: ["LLD", "Problem analysis, class design, code quality, extensibility, communication", "Hello Interview"],
+        why: "Năm mục theo phần Interview Assessment (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Nhiều interviewer còn chấm verification: tự chạy tay một kịch bản (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery).",
       },
       {
-        cells: ["Behavioral", "Motivation, proactivity, ownership, perseverance, conflict, growth", "Tech Interview Handbook"],
-        why: "Communication được chấm xuyên suốt cách bạn kể (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Khung kể chuyện: `beh-star-stories`.",
+        cells: ["Behavioral", "Motivation, proactivity, unstructured work, perseverance, conflict, growth", "Tech Interview Handbook"],
+        why: "Conflict đi cùng empathy; communication được chấm xuyên suốt cách bạn kể (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Khung kể chuyện: `beh-star-stories`.",
       },
     ],
   },

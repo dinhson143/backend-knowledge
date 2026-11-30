@@ -32,18 +32,15 @@ BK.topic({
   },
   sections: [
     {
-      title: "Ví dụ khung 2 phút",
-      table: {
-        head: ["Phần", "Câu mẫu của một kỹ sư backend"],
-        rows: [
-          ["Nền tảng", "Backend 4 năm, đang ở team thanh toán"],
-          {
-            cells: ["Điểm nổi bật", "Thông báo qua queue, p99 còn 250 ms"],
-            why: "Một con số chốt là đủ; interviewer thấy hay thì sẽ hỏi tiếp.",
-          },
-          ["Vì sao hợp", "Cần event-driven, đúng việc tôi làm hằng ngày"],
-        ],
-      },
+      title: "Ví dụ khung 2 phút của một kỹ sư backend",
+      points: [
+        "Nền tảng: “Tôi làm backend 4 năm, hiện ở team thanh toán, lo phần đặt hàng và thông báo.”",
+        {
+          t: "Điểm nổi bật: “Tôi tách gửi thông báo khỏi đặt hàng bằng queue, p99 giảm từ 1,8 s xuống 250 ms.”",
+          why: "Một con số chốt là đủ; interviewer thấy hay thì sẽ hỏi tiếp.",
+        },
+        "Vì sao hợp: “Vị trí này cần hệ thống event-driven, đúng việc tôi làm hằng ngày.”",
+      ],
     },
     {
       title: "Câu hỏi ngược cho interviewer",

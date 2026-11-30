@@ -51,7 +51,7 @@ BK.topic({
   points: [
     {
       t: "+ Khi vẽ: chấm đen đặc là **trạng thái đầu**, vòng tròn bọc chấm là **trạng thái cuối**, mũi tên ghi `trigger [guard] / effect`.",
-      why: "UML 2.5.1 §14.2.4.5 và §14.2.4.8. Vẽ trạng thái cuối cho thấy ngay đơn nào không đổi được nữa.",
+      why: "UML 2.5.1 §14.2.4.5, §14.2.4.6 và §14.2.4.8. Vẽ trạng thái cuối cho thấy ngay đơn nào không đổi được nữa.",
     },
     {
       t: "+ Lưu **lịch sử chuyển** (từ, sự kiện, sang, thời điểm) cạnh trạng thái hiện tại.",

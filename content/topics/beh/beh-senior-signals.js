@@ -44,15 +44,15 @@ BK.topic({
         },
         {
           t: "**Mentoring**: bạn giúp một người cụ thể tiến bộ thế nào, đo bằng gì.",
-          why: "Senior được chấm cả trên dải lãnh đạo: dẫn dắt, kèm người, không chỉ code giỏi.",
+          why: "Handbook xếp mentoring vào people leadership, một trong bốn mảng lãnh đạo mà chuyện của senior nên phủ.",
         },
         {
           t: "**Quyết định kỹ thuật**: tiêu chí, phương án đã cân, dữ liệu dùng để chốt, rủi ro chấp nhận.",
-          why: "Người hỏi tìm khung ra quyết định lặp lại được; “tôi thấy X tốt hơn” không có khung.",
+          why: "Handbook dặn senior cho thấy khung ra quyết định dẫn tới hành động; bốn ý trên là cách tách của site.",
         },
         {
           t: "Kèm một chuyện **sai lầm** của chính bạn và thay đổi sau đó.",
-          why: "Handbook dặn nhận lỗi kèm bài học; đổ lỗi hoặc không có thất bại nào là tín hiệu ownership yếu.",
+          why: "Handbook dặn nhận lỗi và kể thay đổi quy trình đã làm sau đó.",
         },
       ],
     },

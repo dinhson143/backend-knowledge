@@ -48,7 +48,10 @@ BK.topic({
       t: "+ **Visibility** trước tên: `+` public, `-` private, `#` protected, `~` package.",
       why: "UML 2.5.1 §9.5.4. Field để `-`, method public để `+` cho thấy encapsulation ngay trên sơ đồ.",
     },
-    "+ **Multiplicity** ở đầu đường nối: `1`, `0..1`, `*`, `1..*`. `Order 1 —— 1..* OrderLine` nghĩa là đơn có ít nhất một dòng.",
+    {
+      t: "+ **Multiplicity** ở đầu đường nối: `1`, `0..1`, `*`, `1..*`. `Order 1 —— 1..* OrderLine` nghĩa là đơn có ít nhất một dòng.",
+      why: "UML 2.5.1 §7.5.4.1: `*` viết gọn cho `0..*`, tức không giới hạn trên.",
+    },
     {
       t: "+ Trong phỏng vấn, mỗi box chỉ ghi field quan trọng và method public; bỏ getter, setter (gợi ý của site).",
       why: "Sơ đồ để giải thích ai giữ trạng thái, ai gọi ai. Chi tiết còn lại sẽ lộ ra khi viết code.",
@@ -77,9 +80,9 @@ BK.topic({
       ],
     },
     {
-      title: "Viết bằng chữ khi phỏng vấn online: Mermaid",
+      title: "Viết bằng chữ khi phỏng vấn online: Mermaid class diagram",
       points: [
-        "Editor không có bảng vẽ thì viết sơ đồ bằng cú pháp Mermaid; ký hiệu theo tài liệu Mermaid (https://mermaid.js.org/syntax/classDiagram.html, https://mermaid.js.org/syntax/sequenceDiagram.html).",
+        "Editor không có bảng vẽ thì viết sơ đồ bằng cú pháp Mermaid, mỗi sơ đồ một khối riêng (https://mermaid.js.org/syntax/classDiagram.html).",
       ],
       code: {
         lang: "text",
@@ -93,7 +96,17 @@ BK.topic({
           "        -id: str",
           "        +add_line(item, qty)",
           "    }",
-          "",
+        ],
+      },
+    },
+    {
+      title: "Mermaid sequence diagram",
+      points: [
+        "Cùng luồng checkout, có nhánh thanh toán lỗi (https://mermaid.js.org/syntax/sequenceDiagram.html).",
+      ],
+      code: {
+        lang: "text",
+        lines: [
           "sequenceDiagram",
           ["    Client->>OrderService: checkout()", "Sync: mũi tên đặc."],
           "    OrderService->>Payment: charge()",
