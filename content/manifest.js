@@ -44,6 +44,8 @@
     "content/topics/sd/resilience.js",
     "content/topics/sd/idempotency.js",
     "content/topics/sd/pattern-multi-step.js",
+    "content/topics/sd/wf-branch-wait.js",
+    "content/topics/sd/wf-dag.js",
     "content/topics/sd/outbox-cdc.js",
     "content/topics/sd/durable-execution.js",
     "content/topics/sd/observability.js",
