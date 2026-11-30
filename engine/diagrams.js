@@ -70,14 +70,14 @@
     const detailOf = (v, k) => variants[v].steps[k]?.detail;
 
     root.classList.add("sim");
+    // Nút điều khiển nằm ngay dưới sơ đồ, trước lời dẫn và log: lời dẫn dài ra không đẩy nút khỏi màn hình (mobile)
     root.innerHTML = `
       <div class="sim-title">${esc(sim.title)}</div>
       <div class="sim-scn">${inline(sim.scenario)}</div>
       ${sim.context ? `<details class="sim-context"><summary>Bối cảnh</summary><div>${inline(sim.context)}</div></details>` : ""}
       ${variants.length > 1 ? `<div class="sim-variants">${variants.map((v, k) => `<button class="chip" data-v="${k}">${esc(v.name)}</button>`).join("")}</div>` : ""}
       <div class="sim-stage"></div>
-      <div class="sim-note" aria-live="polite"></div>
-      <ol class="sim-log"></ol>
+      <p class="sim-hint">Kéo ngang để xem đủ sơ đồ</p>
       <div class="sim-ctrl">
         <button class="btn" data-a="reset" title="Về đầu" aria-label="Về đầu">⟲</button>
         <button class="btn" data-a="prev" title="Bước trước" aria-label="Bước trước">◀</button>
@@ -85,7 +85,9 @@
         <button class="btn" data-a="next" title="Bước sau" aria-label="Bước sau">▶|</button>
         <span class="sim-step"></span>
         <select data-a="speed" aria-label="Tốc độ"><option value="0.6">0.5×</option><option value="1" selected>1×</option><option value="1.8">2×</option></select>
-      </div>`;
+      </div>
+      <div class="sim-note" aria-live="polite"></div>
+      <ol class="sim-log"></ol>`;
     const stage = root.querySelector(".sim-stage");
     const noteEl = root.querySelector(".sim-note");
     const logEl = root.querySelector(".sim-log");
@@ -143,6 +145,12 @@
         n.g.setAttribute("class", "sn" + (involved.has(n.id) ? " hl" : "") + ((s.bad || []).includes(n.id) ? " bad" : "") + ((s.good || []).includes(n.id) ? " good" : ""));
       });
       gLinks.querySelectorAll(".sl").forEach((l) => l.classList.toggle("cut", cut.has(l.dataset.l)));
+      // Sơ đồ rộng hơn khung (mobile): cuộn ngang tới giữa các node của bước này
+      if (involved.size && stage.scrollWidth > stage.clientWidth) {
+        const xs = nodes.filter((n) => involved.has(n.id)).map((n) => n.x);
+        const mid = ((Math.min(...xs) + Math.max(...xs)) / 2) * (svg.clientWidth / 800);
+        stage.scrollTo({ left: mid - stage.clientWidth / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
       stepEl.textContent = i < 0 ? `0 / ${steps().length}` : `${i + 1} / ${steps().length}`;
       if (i < 0) {
         noteEl.innerHTML = `<span class="muted">Bấm <b>▶ Chạy</b> để xem từng bước, hoặc <b>▶|</b> để đi tay.</span>`;
@@ -721,7 +729,7 @@
       <div class="dc-wrap"><div class="dc-qs"></div><div class="dc-out panel"></div></div>`;
     function render() {
       root.querySelector(".dc-qs").innerHTML = Q.map((x) => `<div class="dc-q"><span>${esc(x.q)}</span>
-        <div class="dc-btns"><button class="chip ${ans[x.id] === true ? "on" : ""}" data-q="${x.id}" data-v="1">Có</button><button class="chip ${ans[x.id] === false ? "on" : ""}" data-q="${x.id}" data-v="0">Không</button></div></div>`).join("");
+        <div class="dc-btns"><button class="chip ${ans[x.id] === true ? "on" : ""}" data-q="${x.id}" data-v="1" aria-pressed="${ans[x.id] === true}">Có</button><button class="chip ${ans[x.id] === false ? "on" : ""}" data-q="${x.id}" data-v="0" aria-pressed="${ans[x.id] === false}">Không</button></div></div>`).join("");
       const yes = Q.filter((x) => ans[x.id]);
       let eks = 0, ecs = 1; // nghiêng về ECS khi không có lý do rõ ràng
       yes.forEach((x) => { eks += x.eks || 0; ecs += x.ecs || 0; });

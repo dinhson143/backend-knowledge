@@ -86,11 +86,13 @@
   const GL = {};
   (window.GLOSSARY || []).forEach((g) => g.items.forEach(([k, full, vi, ex]) => (GL[k] = { k, full, vi, ex, group: g.group })));
   const glRe = new RegExp(`(?<![\\w.])(${Object.keys(GL).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "g");
-  // Lần đầu một từ viết tắt xuất hiện trên trang: ghi luôn tên đầy đủ ngay trong câu
+  // Chỉ lần đầu mỗi từ viết tắt trên trang nằm trong thứ tự Tab; các lần sau tabindex="-1" (vẫn chạm/bấm được để xem tooltip).
+  // glSeen = null (plain(), trang Thuật ngữ) thì coi mọi lần là lặp lại — D282
   let glSeen = null;
   const glossify = (html) => html.replace(glRe, (m) => {
-    const tag = `<abbr class="g" tabindex="0" data-g="${m}">${m}</abbr>`;
-    return tag; // nhánh slim: không chèn tên đầy đủ vào câu, rê chuột/focus để xem
+    const first = !!glSeen && !glSeen.has(m);
+    if (first) glSeen.add(m);
+    return `<abbr class="g" tabindex="${first ? 0 : -1}" data-g="${m}">${m}</abbr>`;
   });
   // ── cite:start — URL viết trong câu → chú thích [n] (D92). check.mjs nạp đúng đoạn này để soát câu sau khi tách ──
   // Trả về { text, urls }: text thay mỗi URL bằng \u0001k\u0002 (k = chỉ số trong urls) và bỏ phần thừa quanh nó
@@ -215,31 +217,25 @@
   const goalLine = (t) => (t.goal ? `<p class="goal"><b>Làm được:</b> ${inline(t.goal)}</p>` : "");
   const stageNum = (s) => (s.parallel ? "" : STAGES.filter((x) => !x.parallel).indexOf(s) + 1);
 
-  // Hộp "Viết tắt trong bài này" chèn sau phần mở đầu của trang
-  function abbrBox(after) {
-    const keys = [...new Set([...main.querySelectorAll("abbr.g")].map((a) => a.dataset.g))].sort();
-    if (!keys.length || !after) return;
-    const d = document.createElement("details");
-    d.className = "panel abbr-box";
-    d.open = keys.length <= 8;
-    d.innerHTML = `<summary>Viết tắt trong bài này (${keys.length})</summary><div class="abbr-grid">${keys.map((k) => `<div><b>${esc(k)}</b> <span class="muted">${esc(GL[k].full)}</span><br>${plain(GL[k].vi)}</div>`).join("")}</div>`;
-    after.insertAdjacentElement("afterend", d);
-  }
-
   // Tooltip dùng chung, đặt fixed để không bị cắt bởi bảng cuộn ngang
   const tip = document.createElement("div");
   tip.id = "gtip";
+  tip.setAttribute("role", "tooltip");
   document.body.appendChild(tip);
+  let tipFor = null; // phần tử đang được tooltip mô tả (aria-describedby)
   function showTip(el) {
     const g = GL[el.dataset.g];
     if (!g) return;
+    if (tipFor && tipFor !== el) tipFor.removeAttribute("aria-describedby");
+    tipFor = el;
+    el.setAttribute("aria-describedby", "gtip");
     tip.innerHTML = `<b>${esc(g.k)}</b> · ${esc(g.full)}<div>${plain(g.vi).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")}</div>${g.ex ? `<div class="ex">Ví dụ: ${plain(g.ex).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")}</div>` : ""}`;
     tip.classList.add("on");
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
     tip.style.top = `${r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8}px`;
   }
-  const hideTip = () => tip.classList.remove("on");
+  const hideTip = () => { tip.classList.remove("on"); if (tipFor) { tipFor.removeAttribute("aria-describedby"); tipFor = null; } };
   document.addEventListener("mouseover", (e) => { const a = e.target.closest("abbr.g"); if (a) showTip(a); });
   document.addEventListener("mouseout", (e) => { if (e.target.closest("abbr.g")) hideTip(); });
   document.addEventListener("focusin", (e) => { const a = e.target.closest("abbr.g"); if (a) showTip(a); });
@@ -259,6 +255,8 @@
   const sb = { open: new Set(), filter: "", scroll: 0 };
   // Bỏ dấu để lọc: "bo nho" khớp "Bộ nhớ"
   const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  const FOLDED = new Map(); // nhớ chuỗi đã fold cho tìm kiếm (nội dung không đổi trong phiên)
+  const foldC = (s) => { let f = FOLDED.get(s); if (f === undefined) FOLDED.set(s, (f = fold(s))); return f; };
   const sbCount = (d, n) => `<span class="sb-n"><span aria-hidden="true">${d}/${n}</span><span class="sr-only">, đã nắm ${d} trên ${n}</span></span>`;
   // Trạng thái không chỉ bằng màu: ✓ trong vòng tròn + chữ ẩn "đã nắm"
   const sbLink = (href, title, ok, active) => `<a class="sb-topic${active ? " active" : ""}" href="${href}"${active ? ' aria-current="page"' : ""}>` +
@@ -268,7 +266,8 @@
   function sideKnowledge(active) {
     const cur = active && byId[active] ? byId[active].stage : currentStage();
     const block = (s) => {
-      const d = s.topics.filter((id) => done.has(id)).length, n = s.topics.length;
+      // Cùng cách đếm với trang chủ: giai đoạn có bài luyện tính cả bài (stageKeys) — D286
+      const keys = stageKeys(s), d = keys.filter((k) => done.has(k)).length, n = keys.length;
       const parts = (s.parts || [{ topics: s.topics }]).map((p) => `<div class="sb-part">
         ${p.title ? `<div class="sb-part-t" data-q="${esc(fold(p.title))}"><span>${esc(p.title)}${deepTag(p)}</span>${sbCount(p.topics.filter((id) => done.has(id)).length, p.topics.length)}</div>` : ""}
         <ul class="sb-list">${p.topics.map((id) => `<li data-q="${esc(fold(`${byId[id].title} ${id}`))}">${sbLink(`#/t/${id}`, byId[id].title, done.has(id), id === active)}</li>`).join("")}</ul></div>`).join("");
@@ -592,7 +591,7 @@
 
       ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}
 
-      <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn">${done.has(key) ? "Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
+      <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn" aria-pressed="${done.has(key)}">${done.has(key) ? "Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
       <div class="pager">
         ${prev ? `<a href="#/p/${prev.id}"><span class="pg-k">Bài trước</span>${esc(prev.title)}</a>` : "<span></span>"}
         ${next ? `<a href="#/p/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : "<span></span>"}
@@ -672,12 +671,13 @@
   function viewSearch(q) {
     setNav(null, sideKnowledge(null));
     if ($("#search").value.trim() !== q) $("#search").value = q; // mở thẳng #/search/x thì ô tìm vẫn hiện từ khoá
-    const needle = q.toLowerCase();
+    // Không phân biệt dấu (D283): so khớp trên chuỗi đã fold() cả hai phía, "bo nho" khớp "Bộ nhớ"
+    const needle = fold(q);
     const textOf = (t) => [t.title, txt(t.tldr), ...(t.points || []).map(txt), ...(t.tips || []).map(txt),
       ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head, ...x.rows.flatMap(cellsOf)]),
       ...(t.sections || []).flatMap((s) => [s.title, ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
     // A8: chủ đề, bài, mô phỏng, thuật ngữ. Xếp hạng: khớp tiêu đề (0) > khớp tóm tắt (1) > khớp thân (2); cùng hạng giữ thứ tự gốc
-    const has = (s) => !!s && s.toLowerCase().includes(needle);
+    const has = (s) => !!s && foldC(s).includes(needle);
     const hit = (type, href, title, where, head, lead, body, gl) => {
       const m = [...new Set([lead, ...body])].filter((s) => s !== title && has(s));
       // Chỉ khớp tiêu đề thì hiện tóm tắt (với thuật ngữ: nghĩa) làm đoạn trích
@@ -689,9 +689,11 @@
       ...SIMS.map((s) => hit("Mô phỏng", `#/sim/${s.id}`, s.title, byId[s.topics[0]] ? byId[s.topics[0]].title : "", s.title, s.scenario, [s.context])),
       ...Object.values(GL).map((g) => hit("Thuật ngữ", "#/glossary", `${g.k} · ${g.full}`, g.group, `${g.k} ${g.full}`, g.vi, [g.ex], g.k)),
     ].filter(Boolean).sort((a, b) => a.rank - b.rank);
-    // Bỏ tooltip trong kết quả tìm kiếm và chỉ tô sáng phần chữ, không đụng vào thẻ HTML
+    // Bỏ tooltip trong kết quả tìm kiếm và chỉ tô sáng phần chữ, không đụng vào thẻ HTML.
+    // Tô sáng không dấu: tách HTML sang NFD, sau mỗi ký tự của từ khoá cho phép dấu kết hợp (d ↔ đ), rồi gộp lại NFC
+    const hlRe = new RegExp(`(${[...needle].map((c) => (c === "d" ? "[dđ]" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "[\\u0300-\\u036f]*").join("")})(?![^<]*>)`, "gi");
     const hl = (s) => plain(s.replace(/^[+!] /, "")).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")
-      .replace(new RegExp(`(${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"), "<mark>$1</mark>");
+      .normalize("NFD").replace(hlRe, "<mark>$1</mark>").normalize("NFC");
     main.innerHTML = `<h1>Kết quả cho “${esc(q)}”</h1><p class="lead">${hits.length} kết quả</p>
       ${hits.map((x) => `<a class="panel search-hit" href="${x.href}"${x.gl ? ` data-gl="${esc(x.gl)}"` : ""}>
         <div class="t"><span class="type-badge">${x.type}</span>${esc(x.title)} <span class="s">${esc(x.where)}</span></div>
@@ -710,13 +712,21 @@
   });
 
   // ── Router ──
+  // Link "Bỏ qua tới nội dung": không đổi hash (router coi mọi hash là một trang), chỉ chuyển focus
+  $("#skipLink").onclick = (e) => { e.preventDefault(); main.focus(); };
+  let firstRoute = true;
   function route() {
     render();
     const h1 = main.querySelector("h1");
     document.title = h1 && !document.body.classList.contains("is-home") ? `${h1.textContent} – Backend Pool` : "Backend Pool";
+    // Đổi trang: đưa focus vào h1 để trình đọc màn hình và người dùng bàn phím bắt đầu từ nội dung mới.
+    // Bỏ qua lần tải đầu và khi đang gõ ô tìm (mỗi lần gõ đổi hash)
+    if (!firstRoute && document.activeElement !== $("#search") && h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    firstRoute = false;
   }
   function render() {
-    const h = decodeURIComponent(location.hash.slice(1) || "/");
+    let h = location.hash.slice(1) || "/";
+    try { h = decodeURIComponent(h); } catch {} // vd. #/search/50%: % lẻ làm decodeURIComponent ném URIError
     if (h.startsWith("/t/")) return viewTopic(h.slice(3));
     // replace: không để lại mục #/learn trong lịch sử, nếu không Back sẽ bị đẩy tới lại
     if (h === "/learn") { location.replace(nextStep().href); return; }

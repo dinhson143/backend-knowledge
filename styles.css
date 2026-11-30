@@ -548,7 +548,7 @@ tr.why-row td { padding-top: 0; font-weight: 400 !important; }
 .dd-bad .why { border-left-color: var(--err); } .dd-good .why { border-left-color: var(--fix); } .dd-great .why { border-left-color: var(--added); }
 .why-hld { margin-bottom: 12px; font-size: 15px; border-left: 3px solid var(--accent); }
 .why-hld b { display: block; font-size: 14px;  color: var(--accent); margin-bottom: 4px; }
-@media (max-width: 860px) { .story { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .story { grid-template-columns: 1fr; } } /* 3 cột chỉ khi đủ rộng (D285) */
 
 /* ── Thuật ngữ ── */
 abbr.g { text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: help; border-radius: 3px; }
@@ -558,10 +558,6 @@ abbr.g:hover, abbr.g:focus { background: var(--accent-soft); }
 #gtip b { color: #8fb4ff; }
 #gtip .ex { margin-top: 4px; color: #aab0bb; font-size: 12px; }
 #gtip code { background: #262a33; color: #eceef2; }
-.abbr-box { margin-top: 12px; font-size: 15px; }
-.abbr-box summary { cursor: pointer; font-weight: 600; }
-.abbr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 18px; margin-top: 10px; }
-.abbr-grid b { color: var(--accent); }
 .gl-filter { width: 100%; max-width: 360px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; }
 .g-full { color: var(--muted); font-size: .92em; }
 .tldr .g-full, .why .g-full { color: inherit; opacity: .75; }
@@ -671,3 +667,49 @@ main p, .points li, .tips li, .qa details > div { max-width: 68ch; }
 .story .panel:nth-child(n) b { color: var(--muted); font-weight: 600; }
 .why-hld { border-left: 2px solid var(--border); }
 .why-hld b { color: var(--muted); }
+
+/* ── Sim flow trên màn hẹp (D280): giữ cuộn ngang để nhãn đọc được, nhưng có bóng mép + dòng gợi ý;
+   engine tự cuộn tới node của bước đang xem. Nút điều khiển nằm ngay dưới sơ đồ ── */
+.sim-stage + .sim-hint + .sim-ctrl { margin-top: 10px; }
+.sim-hint { display: none; margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.sim-stage {
+  background:
+    linear-gradient(to right, var(--bg) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right / 12px 100% no-repeat scroll,
+    var(--bg);
+}
+@media (max-width: 640px) { .sim-hint { display: block; } }
+
+/* Link bỏ qua tới nội dung: ẩn cho tới khi được focus bằng Tab (D281) */
+.skip { position: absolute; left: 8px; top: -100px; z-index: 50; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.skip:focus { top: 8px; }
+main:focus, main h1:focus { outline: none; } /* focus do code chuyển, không phải phần tử tương tác */
+
+/* ── Bố cục 861–1000px (D285): sidebar co theo màn, lề main bớt, sơ đồ co theo khung thay vì cuộn trên desktop ── */
+@media (min-width: 861px) {
+  .layout { grid-template-columns: clamp(240px, 24vw, 300px) minmax(0, 1fr); }
+  .diagram img, .sim-svg { min-width: 0; }
+}
+@media (min-width: 861px) and (max-width: 1000px) { main { padding: 28px 28px 80px; } }
+
+/* ── Bảng ở màn hẹp (D284): mỗi ô tối thiểu 7.5em, bảng cuộn ngang trong .table-wrap (đã có bóng mép)
+   thay vì bóp mỗi dòng một từ. Ô ma trận của sim tự vẽ giữ hẹp ── */
+@media (max-width: 600px) {
+  .table-wrap td:not(.st-cell):not(.ar-cell) { min-width: 7.5em; }
+}
+
+/* iOS Safari tự phóng to khi focus ô nhập chữ < 16px */
+@media (max-width: 860px) {
+  #search, .sb-filter input, .sim-ctrl select { font-size: 16px; }
+}
+
+/* Ảnh SVG tĩnh trong theme tối: giảm sáng nhẹ, không đảo màu (D11 giữ nền sáng trong file) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .diagram img { filter: brightness(.85) contrast(1.05); } }
+:root[data-theme="dark"] .diagram img { filter: brightness(.85) contrast(1.05); }
+
+/* Ma trận sim stack/arch: class trạng thái (.st-y, .ar-good…) chỉ đổi màu chữ, không đổi màu đường kẻ hàng */
+.st-matrix td, .ar-matrix td { border-color: var(--border); }
+.st-layer { gap: 10px; }
+.st-layer b { flex: none; }
