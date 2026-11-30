@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách deploy khỏi release bằng feature flag, đổi schema theo expand → migrate → contract, canary trước rồi tự rollback.",
     tradeoff: "Một lần đổi tên cột thành 3–4 lần deploy cách nhau nhiều ngày, và flag là nợ kỹ thuật nếu không dọn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/deployment-safety-blue-green-canary.svg",
+      caption: "Blue/green đổi toàn bộ traffic một lần và rollback bằng đảo router; canary đưa phần nhỏ traffic sang v2, so với đối chứng rồi tăng dần.",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/introduction.html",
+    },
+  ],
   table: {
     head: ["Chiến lược", "Cách làm", "Rollback", "Giá phải trả"],
     rows: [

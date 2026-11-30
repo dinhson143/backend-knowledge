@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gọi đúng tên anomaly rồi chọn biện pháp rẻ nhất chặn được nó.",
     tradeoff: "Level cao hoặc khoá nhiều thì giảm concurrency, thêm deadlock hoặc lỗi serialization phải retry.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-isolation-anomalies-matrix.svg",
+      caption: "PostgreSQL: bốn level nhân năm anomaly; Repeatable Read chặn lost update bằng lỗi phải retry nhưng vẫn lọt write skew, chỉ Serializable chặn hết.",
+      source: "https://www.postgresql.org/docs/current/transaction-iso.html",
+    },
+  ],
   table: {
     head: ["Level (PostgreSQL)", "Dirty read", "Non-repeatable read", "Phantom", "Serialization anomaly"],
     rows: [

@@ -105,5 +105,5 @@ BK.topic({
       "Có. Xoá nhầm hay migration hỏng cũng được replicate. Backup + WAL archive mới quay về trước sự cố.",
     ],
   ],
-  related: ["cap", "kafka-acks", "redis-cluster", "redlock"],
+  related: ["cap", "split-brain", "kafka-acks", "redis-cluster", "redlock"],
 });

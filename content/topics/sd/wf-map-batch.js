@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đọc file từ object store, gom dòng thành batch, chạy batch song song có trần, cho phép một tỉ lệ lỗi.",
     tradeoff: "Phải chọn cỡ batch, trần song song và ngưỡng lỗi; dòng lỗi phải có chỗ lưu để chạy lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/wf-map-batch-distributed-map.svg",
+      caption: "Distributed Map gom 1.130 phần tử thành 12 batch, chỉ cho 4 child chạy cùng lúc, ghi kết quả theo trạng thái và so phần tử lỗi với ngưỡng.",
+      source: "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
+    },
+  ],
   table: {
     head: ["Núm chỉnh", "Làm gì", "Đặt sai thì"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tính duy nhất đến từ cấu trúc id: thời gian ở đầu, machine id hoặc số ngẫu nhiên ở giữa, bộ đếm ở cuối.",
     tradeoff: "Id lộ thời điểm tạo, chỉ gần có thứ tự giữa các máy; Snowflake sợ đồng hồ lùi, UUID to gấp đôi `bigint`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/id-generation-snowflake-bits.svg",
+      caption: "Snowflake gốc chia 64 bit thành timestamp 41 bit, machine id 10 bit, sequence 12 bit; timestamp ở đầu nên id gần tăng dần.",
+      source: "https://github.com/twitter-archive/snowflake/tree/snowflake-2010",
+    },
+  ],
   table: {
     head: ["Cách", "Kích thước", "Có thứ tự?", "Cần phối hợp", "Hợp khi"],
     rows: [

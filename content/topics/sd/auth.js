@@ -14,6 +14,13 @@ BK.topic({
     idea: "Access token ngắn hạn để service kiểm tại chỗ, refresh token dài hạn ở server cấp và thu hồi được.",
     tradeoff: "Token tự chứa bỏ được tra DB nhưng chỉ thu hồi khi hết hạn, trừ khi thêm denylist.",
   },
+  diagrams: [
+    {
+      src: "content/svg/auth-oauth-code-pkce.svg",
+      caption: "Authorization code + PKCE: code đi qua trình duyệt, nhưng chỉ ai có code_verifier khớp với code_challenge đã lưu mới đổi được token.",
+      source: "https://www.rfc-editor.org/rfc/rfc7636",
+    },
+  ],
   table: {
     head: ["", "Session (cookie + kho session)", "Token tự chứa (JWT)"],
     rows: [
