@@ -1,0 +1,131 @@
+BK.topic({
+  id: "distributed-transactions",
+  track: "sd",
+  section: "sd-core",
+  title: "Distributed Transactions & 2PC",
+  goal: "Giải thích 2PC, vì sao nó kẹt khi coordinator chết và khi nào chuyển sang saga",
+  needs: ["db-isolation-anomalies", "replication"],
+  tldr: {
+    t: "**Two-phase commit (2PC)** làm atomic commit trên nhiều node: coordinator hỏi mọi participant prepare, tất cả đồng ý mới commit. Đúng nhưng chậm, và kẹt khi coordinator chết.",
+    why: "Participant đã vote YES không được tự commit hay abort, vì coordinator có thể đã quyết định. Nó phải giữ lock và chờ.",
+  },
+  story: {
+    problem: "Chuyển tiền giữa hai shard: trừ bên A xong thì crash, bên B chưa cộng, tiền biến mất.",
+    idea: "Tách commit làm hai pha: mọi bên ghi bền trạng thái “sẵn sàng” trước, rồi mới cùng commit.",
+    tradeoff: "Thêm round trip và lần ghi đĩa bắt buộc, giữ lock suốt hai pha, coordinator chết thì mọi bên chờ.",
+  },
+  sections: [
+    {
+      title: "2PC chạy thế nào",
+      table: {
+        head: ["Pha", "Coordinator", "Participant"],
+        rows: [
+          {
+            cells: ["1. Prepare", "Gửi PREPARE cho mọi bên", "Ghi bền, giữ lock, vote YES/NO"],
+            why: "Vote YES là hứa commit được dù crash sau đó, nên trạng thái phải nằm trên đĩa trước khi trả lời.",
+          },
+          {
+            cells: ["Quyết định", "Ghi COMMIT/ABORT xuống đĩa", "Chờ"],
+            why: "Coordinator phải ghi quyết định trước khi gửi đi, để sau crash vẫn nhắc lại đúng quyết định (https://pdos.csail.mit.edu/6.824/notes/l-2pc.txt).",
+          },
+          ["2. Commit", "Gửi COMMIT (hoặc ABORT)", "Commit, nhả lock, ack"],
+        ],
+      },
+      points: [
+        {
+          t: "**Kẹt (blocking)** — coordinator chết sau khi participant vote YES thì participant chờ vô hạn, **lock vẫn giữ**.",
+          why: "Commit một mình có thể sai nếu bên khác vote NO; abort có thể sai nếu coordinator đã quyết commit.",
+        },
+        {
+          t: "**Chậm** — nhiều vòng message và nhiều lần ghi đĩa bắt buộc; lock giữ suốt hai pha chặn transaction khác.",
+          why: "Latency của transaction bằng participant chậm nhất cộng hai round trip.",
+        },
+        {
+          t: "Ghi chú MIT 6.5840: 2PC thường chỉ dùng trong một miền nhỏ, không giữa các ngân hàng, hãng bay hay qua WAN.",
+          why: "Bên ngoài không chịu để lock của mình phụ thuộc vào coordinator của người khác.",
+        },
+      ],
+    },
+    {
+      title: "2PC trong PostgreSQL",
+      code: {
+        lang: "sql",
+        lines: [
+          "BEGIN;",
+          "UPDATE accounts SET balance = balance - 100 WHERE id = 1;",
+          ["PREPARE TRANSACTION 'tx-42';", "Trạng thái ghi hết xuống đĩa, tách khỏi session; lock vẫn giữ."],
+          "",
+          ["COMMIT PREPARED 'tx-42';", "Coordinator gọi từ session bất kỳ sau khi mọi bên đã prepare."],
+          ["-- ROLLBACK PREPARED 'tx-42';", "Hoặc huỷ nếu có bên vote NO."],
+          "",
+          ["SELECT gid, prepared FROM pg_prepared_xacts;", "Tìm prepared transaction bị bỏ quên."],
+        ],
+      },
+      points: [
+        {
+          t: "Docs ghi rõ `PREPARE TRANSACTION` dành cho transaction manager bên ngoài, không cho code app (https://www.postgresql.org/docs/current/sql-prepare-transaction.html).",
+          why: "Không dùng thì để `max_prepared_transactions = 0` để không ai lỡ tạo rồi quên.",
+        },
+        {
+          t: "Prepared transaction bị quên giữ lock, chặn VACUUM, cực đoan thì dẫn tới XID wraparound.",
+          why: "Nó vẫn là transaction đang mở, nên mọi dead tuple mới hơn nó không dọn được.",
+        },
+      ],
+    },
+    {
+      title: "Spanner: 2PC trên nhóm Paxos và TrueTime",
+      points: [
+        {
+          t: "Spanner là hệ đầu tiên chia dữ liệu toàn cầu mà vẫn có **externally-consistent** distributed transaction (https://research.google/pubs/spanner-googles-globally-distributed-database-2/).",
+          why: "External consistency: transaction commit sau thì có timestamp lớn hơn, khớp thời gian thật như strict serializable.",
+        },
+        {
+          t: "Mỗi shard là một nhóm Paxos; coordinator của 2PC cũng được nhân bản bằng Paxos, nên coordinator chết không làm kẹt.",
+          why: "Nhóm Paxos còn đa số thì có leader mới mang đúng quyết định cũ (https://pdos.csail.mit.edu/6.824/notes/l-spanner.txt).",
+        },
+        {
+          t: "**TrueTime** trả một khoảng `[earliest, latest]` chứa thời gian thật. **Commit wait**: chờ tới khi timestamp commit chắc chắn đã qua rồi mới trả kết quả.",
+          why: "Khoảng sai số đồng hồ càng nhỏ thì chờ càng ngắn; đổi thời gian chờ lấy thứ tự khớp thời gian thật.",
+        },
+        "Transaction chỉ đọc lấy snapshot theo timestamp, nên đọc serializable mà **không cần lock**.",
+      ],
+    },
+    {
+      title: "Giữa các service: saga thay 2PC",
+      table: {
+        head: ["", "2PC / XA", "Saga"],
+        rows: [
+          ["Atomic", "Có, all-or-nothing", "Không; bù bằng compensation"],
+          ["Lock", "Giữ suốt hai pha", "Mỗi bước commit cục bộ ngay"],
+          {
+            cells: ["Một bên chết", "Mọi bên chờ", "Bước khác vẫn chạy, retry sau"],
+            why: "Service khác team, khác database thường không hỗ trợ XA, và không chịu giữ lock vì service khác.",
+          },
+          ["Thấy trạng thái dở", "Không", "Có; cần thiết kế trạng thái trung gian"],
+          ["Hợp với", "Nhiều shard một database", "Nhiều service, nhiều database"],
+        ],
+      },
+      points: [
+        "Saga, orchestration và compensation chi tiết ở bài Multi-step Processes; ghi event cùng transaction cục bộ thì dùng outbox.",
+      ],
+    },
+  ],
+  tips: [
+    "Nghe “cập nhật hai database cùng lúc” thì hỏi lại: cùng một hệ (2PC nội bộ được) hay hai service (saga + outbox)?",
+    "Nói được câu “2PC kẹt với lock khi coordinator chết sau prepare” là đủ cho phần lớn câu hỏi phỏng vấn.",
+  ],
+  cards: [
+    [
+      "2PC bị kẹt khi nào?",
+      "Coordinator chết sau khi participant vote YES; participant không tự quyết được và giữ lock tới khi coordinator quay lại.",
+    ],
+    [
+      "Vì sao ít dùng XA giữa các service?",
+      "Mỗi service phải hỗ trợ XA và giữ lock theo coordinator của bên khác; một bên chậm hay chết làm cả chuỗi chờ.",
+    ],
+    [
+      "Spanner đạt external consistency bằng gì?",
+      "TrueTime cho khoảng sai số đồng hồ và commit wait chờ qua khoảng đó; coordinator 2PC nhân bản bằng Paxos.",
+    ],
+  ],
+});
