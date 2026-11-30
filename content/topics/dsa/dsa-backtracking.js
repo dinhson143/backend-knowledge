@@ -27,7 +27,7 @@ BK.topic({
   points: [
     { t: "**Bỏ chọn đúng thứ chọn**: `path.append(x)` thì sau lời gọi phải `path.pop()`.", why: "Mọi nhánh dùng chung một list. Quên bỏ chọn thì nhánh sau thấy rác của nhánh trước." },
     "**Sao chép khi ghi kết quả**: `res.append(path[:])`, không phải `res.append(path)`.",
-    { t: "**Bỏ trùng khi input có phần tử lặp**: sort, rồi bỏ qua `nums[i] == nums[i - 1]` ở cùng tầng (`i > start`).", why: "Hai phần tử bằng nhau ở cùng một vị trí quyết định sinh ra cùng một cây con." },
+    { t: "**Bỏ trùng khi input lặp**: sort, rồi bỏ qua `nums[i] == nums[i - 1]` ở cùng tầng (`i > start`).", why: "Hai phần tử bằng nhau ở cùng một vị trí quyết định sinh ra cùng một cây con." },
     { t: "**Cắt nhánh**: sort tăng dần rồi `break` khi phần tử hiện tại đã vượt phần còn thiếu.", why: "Phần tử sau còn lớn hơn nên cũng vượt. Cả đoạn còn lại bị bỏ, không chỉ một nhánh." },
     "Độ phức tạp thường viết là số lá × chi phí sao chép mỗi lời giải, ví dụ tập con O(n · 2ⁿ).",
   ],
