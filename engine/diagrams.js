@@ -45,12 +45,12 @@
   // Ô bấm được trong ma trận / chấm bước (không phải <button>): role="button" + tabindex, Enter/Space = click (D289).
   // Renderer vẽ lại innerHTML sau click nên focus được trả về phần tử cùng vị trí trong sim
   const kb = (label, pressed) => `role="button" tabindex="0"${label ? ` aria-label="${esc(label)}"` : ""}${pressed === undefined ? "" : ` aria-pressed="${pressed}"`}`;
-  document.addEventListener("keydown", (e) => {
+  const kbKeys = (root) => root.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
-    const c = e.target.closest && e.target.closest('.sim [role="button"]:not(button)');
+    const c = e.target.closest('[role="button"]:not(button)');
     if (!c) return;
     e.preventDefault();
-    const root = c.closest(".sim"), all = () => [...root.querySelectorAll('[role="button"]:not(button)')], k = all().indexOf(c);
+    const all = () => [...root.querySelectorAll('[role="button"]:not(button)')], k = all().indexOf(c);
     c.click();
     if (!c.isConnected) all()[k]?.focus();
   });
@@ -725,6 +725,7 @@
       root.querySelector(".st-matrix").innerHTML = `<table><thead><tr><th>Lớp</th>${OPTS.map((x) => `<th class="${x.id === cur ? "st-cur" : ""}" data-o="${x.id}"><span ${kb(null, x.id === cur)}>${x.label}</span></th>`).join("")}</tr></thead>
         <tbody>${LAYERS.map(([name, m]) => `<tr><td>${esc(name)}</td>${OPTS.map((x) => `<td class="st-cell st-${m[x.id]} ${x.id === cur ? "st-cur" : ""}">${NAME[m[x.id]]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }
+    kbKeys(root);
     root.addEventListener("click", (e) => { const o = e.target.closest("[data-o]"); if (o) { cur = o.dataset.o; render(); } });
     render();
   }
@@ -833,6 +834,7 @@
       root.querySelector(".ar-matrix").innerHTML = `<table><thead><tr><th>Tình huống</th>${sim.options.map((x, k) => `<th class="${k === oi ? "st-cur" : ""}" data-o="${k}"><span ${kb(null, k === oi)}>${esc(x.label)}</span></th>`).join("")}</tr></thead>
         <tbody>${sim.scenarios.map((sc, r) => `<tr class="${r === si ? "ar-row" : ""}"><td data-s="${r}" class="ar-sc"><span ${kb(null, r === si)}>${esc(sc.label)}</span></td>${sim.options.map((x, k) => { const v = sc.res[x.id]; return `<td class="ar-cell ar-${v.score} ${k === oi ? "st-cur" : ""}" data-o="${k}" data-s="${r}"><span ${kb(`${sc.label}, ${x.label}: ${SC[v.score][1]}`, k === oi && r === si)}>${SC[v.score][0]}</span></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
     }
+    kbKeys(root);
     root.addEventListener("click", (e) => {
       const c = e.target.closest("[data-o],[data-s]");
       if (!c) return;
@@ -879,6 +881,7 @@
       root.querySelector('[data-a="prev"]').disabled = i === 0;
       root.querySelector('[data-a="next"]').disabled = i === steps.length - 1;
     }
+    kbKeys(root);
     root.addEventListener("click", (e) => {
       const v = e.target.closest("[data-v]"); if (v) { vi = +v.dataset.v; i = 0; return render(); }
       const d = e.target.closest("[data-i]"); if (d) { i = +d.dataset.i; return render(); }
