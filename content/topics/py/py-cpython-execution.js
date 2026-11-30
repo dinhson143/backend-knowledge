@@ -16,38 +16,62 @@ BK.topic({
     idea: "Profile tìm hàm nóng, rồi dùng `dis` xem vòng lặp chạy những lệnh nào, như tra global hay gọi hàm.",
     tradeoff: "Bytecode là chi tiết nội bộ, đổi mỗi phiên bản; không viết code dựa vào nó.",
   },
-  table: {
-    head: ["Giai đoạn", "Làm gì", "Xem bằng"],
-    rows: [
-      ["Parse", "Source thành AST", "`ast.parse`"],
-      ["Compile", "AST thành code object chứa bytecode", "`compile()`, `dis`"],
-      { cells: ["Cache", "Ghi `.pyc` cho module được import", "`__pycache__`, `py_compile`"], why: "Script chạy thẳng từ command line không được cache (https://docs.python.org/3/tutorial/modules.html)." },
-      ["Eval loop", "Chạy từng lệnh trên value stack", "`dis.dis(f)`"],
-      { cells: ["Specialize (3.11+)", "Thay lệnh chung bằng lệnh theo kiểu", "`dis.dis(f, adaptive=True)`"], why: "Lệnh chạy đủ số lần thì được specialize theo kiểu gặp được; đoán sai thì quay về dạng chung (https://peps.python.org/pep-0659/)." },
-      { cells: ["JIT (thử nghiệm)", "Dịch đoạn nóng ra mã máy", "`PYTHON_JIT=1`, `sys._jit`"], why: "Có trong bản chính thức Windows, macOS của 3.14, không khuyên dùng production (https://docs.python.org/3/whatsnew/3.14.html)." },
-    ],
-  },
-  points: [
-    {
-      t: "**`.pyc` chỉ làm load nhanh hơn**, không làm chạy nhanh hơn. Tên file có tag phiên bản: `m.cpython-314.pyc`.",
-      why: "Tutorial nói rõ chỗ nhanh duy nhất là tốc độ load (https://docs.python.org/3/tutorial/modules.html).",
-    },
-    {
-      t: "**`.pyc` được tạo lại khi source đổi** — mặc định so mtime và kích thước source lưu trong `.pyc`; build tái lập dùng bản theo hash.",
-      why: "Mục Cached bytecode invalidation (https://docs.python.org/3/reference/import.html); hash-based từ PEP 552 (https://peps.python.org/pep-0552/).",
-    },
-    {
-      t: "**3.11 nhanh hơn 3.10 trung bình 1.25 lần** trên pyperformance, tuỳ workload 10–60%, nhờ specializing adaptive interpreter và `try` không tốn chi phí.",
-      why: "Số liệu từ What's New 3.11 (https://docs.python.org/3/whatsnew/3.11.html).",
-    },
-    {
-      t: "**JIT của 3.14** bật bằng `PYTHON_JIT=1`; ảnh hưởng từ chậm 10% tới nhanh 20% tuỳ workload.",
-      why: "What's New 3.14 (https://docs.python.org/3/whatsnew/3.14.html). Thiết kế copy-and-patch trong PEP 744 (https://peps.python.org/pep-0744/).",
-    },
-    "**`dis` cho thấy cách tra tên** — biến local đọc bằng họ lệnh `LOAD_FAST` theo vị trí, biến global bằng `LOAD_GLOBAL` theo tên (https://docs.python.org/3/library/dis.html).",
-    "**Bytecode không ổn định** — opcode thêm, bớt, đổi giữa các bản; đừng lưu hay sinh bytecode bằng tay (https://docs.python.org/3/library/dis.html).",
-  ],
   sections: [
+    {
+      title: "Từ source tới lúc chạy",
+      intro: "CPython đi qua sáu giai đoạn; mỗi giai đoạn có công cụ để xem tận mắt.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Giai đoạn", "Làm gì", "Xem bằng"],
+        rows: [
+          { cells: ["Parse", "Biến source thành AST.", "`ast.parse`."] },
+          { cells: ["Compile", "Biến AST thành code object chứa bytecode.", "`compile()` và `dis`."] },
+          {
+            cells: ["Cache", "Ghi `.pyc` cho module được import.", "`__pycache__` và `py_compile`."],
+            why: "Script chạy thẳng từ command line không được cache, chỉ module được import mới có `.pyc` (https://docs.python.org/3/tutorial/modules.html).",
+          },
+          { cells: ["Eval loop", "Chạy từng lệnh bytecode trên value stack.", "`dis.dis(f)`."] },
+          {
+            cells: ["Specialize (3.11+)", "Thay lệnh chung bằng lệnh theo kiểu dữ liệu.", "`dis.dis(f, adaptive=True)`."],
+            why: "Lệnh chạy đủ số lần thì được specialize theo kiểu gặp được; đoán sai thì quay về dạng chung (https://peps.python.org/pep-0659/).",
+          },
+          {
+            cells: ["JIT (thử nghiệm)", "Dịch đoạn nóng ra mã máy.", "`PYTHON_JIT=1` và `sys._jit`."],
+            why: "Có trong bản chính thức cho Windows và macOS của 3.14 nhưng không khuyên dùng ở production (https://docs.python.org/3/whatsnew/3.14.html).",
+          },
+        ],
+      },
+    },
+    {
+      title: ".pyc, tốc độ và bytecode",
+      points: [
+        {
+          t: "**`.pyc` chỉ làm load nhanh hơn**, không làm chạy nhanh hơn.",
+          why: "Tutorial nói rõ chỗ nhanh duy nhất là tốc độ load. Tên file có tag phiên bản, ví dụ `m.cpython-314.pyc` (https://docs.python.org/3/tutorial/modules.html).",
+        },
+        {
+          t: "**`.pyc` tạo lại khi source đổi**: so mtime và kích thước source lưu trong `.pyc`.",
+          why: "Đó là mặc định; build tái lập dùng `.pyc` theo hash thay vì mtime. Chi tiết ở mục Cached bytecode invalidation (https://docs.python.org/3/reference/import.html); hash-based từ PEP 552 (https://peps.python.org/pep-0552/).",
+        },
+        {
+          t: "**3.11 nhanh hơn 3.10** trung bình 1.25 lần trên pyperformance.",
+          why: "Tuỳ workload nhanh hơn 10–60%, nhờ specializing adaptive interpreter và `try` không tốn chi phí khi không có exception. Số liệu từ What's New 3.11 (https://docs.python.org/3/whatsnew/3.11.html).",
+        },
+        {
+          t: "**JIT của 3.14** bật bằng `PYTHON_JIT=1`; kết quả tuỳ workload.",
+          why: "Ảnh hưởng từ chậm 10% tới nhanh 20% (https://docs.python.org/3/whatsnew/3.14.html). Thiết kế copy-and-patch nằm trong PEP 744 (https://peps.python.org/pep-0744/).",
+        },
+        {
+          t: "**`dis` cho thấy cách tra tên**: biến local đọc bằng `LOAD_FAST` theo vị trí, biến global bằng `LOAD_GLOBAL` theo tên.",
+          why: "`LOAD_FAST` là cả một họ lệnh (như `LOAD_FAST_BORROW` ở 3.14) đọc theo chỉ số trong mảng local, nhanh hơn tra tên trong dict global (https://docs.python.org/3/library/dis.html).",
+        },
+        {
+          t: "**Bytecode không ổn định**: opcode thêm, bớt, đổi giữa các bản.",
+          why: "Vì vậy đừng lưu hay sinh bytecode bằng tay; tài liệu `dis` nói đây là chi tiết cài đặt của CPython (https://docs.python.org/3/library/dis.html).",
+        },
+      ],
+    },
     {
       title: "dis, specialize, .pyc và JIT",
       code: {
