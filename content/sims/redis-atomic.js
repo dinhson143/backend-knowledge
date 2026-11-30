@@ -69,7 +69,7 @@ BK.sim({
           detail: "Trong lúc script của A chạy, không lệnh nào khác được thực thi; thực tế dùng `EVALSHA` để khỏi gửi lại thân script. Script lâu sẽ **chặn toàn bộ Redis**, và ở Cluster mọi key trong script phải cùng hash slot.",
         },
         {
-          note: "A tới trước: 9 < 10 → tăng lên 10, cho qua. B chạy sau: 10 ≥ 10 → từ chối.",
+          note: "A tới trước tăng 9 lên 10 và qua, B tới sau thấy 10 ≥ 10 nên bị từ chối.",
           msgs: [["redis", "a", "allowed", "ok"], ["redis", "b", "denied", "err"]],
           set: { redis: "rl:u42 = 10" },
           lesson: "Lua = atomic + một round-trip; dùng cho rate limiter, nhả lock, check-and-set.",

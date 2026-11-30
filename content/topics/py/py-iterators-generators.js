@@ -7,7 +7,7 @@ BK.topic({
   goal: "Xử lý dữ liệu lớn từng phần bằng generator và tránh bẫy iterator chỉ duyệt được một lần",
   needs: ["py-data-model"],
   tldr: {
-    t: "`iter()` trên iterable cho ra **iterator**, chỉ duyệt được **một lần**. **Generator** là hàm có `yield`: dừng tại chỗ, giữ biến local. Sinh phần tử khi được hỏi nên xử lý được dữ liệu lớn hơn RAM.",
+    t: "`iter()` cho ra **iterator**, chỉ duyệt **một lần**. Generator: hàm có `yield`, dừng tại chỗ, giữ biến local. Sinh dần nên xử lý được dữ liệu lớn hơn RAM.",
     why: "Iterator \"is good for one pass\"; duyệt lại thì như container rỗng (https://docs.python.org/3/glossary.html). Generator khỏi tự quản lý trạng thái bằng class (https://peps.python.org/pep-0255/).",
   },
   story: {
@@ -26,7 +26,7 @@ BK.topic({
         cells: ["Generator expression cạn sau một lần", "`g = (x * x for x in range(3)); print(sum(g), sum(g))`", "`5 0`, không ném lỗi"],
       },
       {
-        cells: ["Lazy: thân hàm chưa chạy khi gọi", "Hàm `gen()` có `print(\"start\"); yield 1; print(\"mid\"); yield 2`. Gọi `g = gen()` không in gì; `next(g)` in `start` rồi trả 1", "`next` thứ ba ném `StopIteration`"],
+        cells: ["Lazy: thân hàm chưa chạy khi gọi", "`gen()` có `print(\"start\"); yield 1; print(\"mid\"); yield 2`: `g = gen()` không in gì, `next(g)` in `start`, trả 1", "`next` thứ ba ném `StopIteration`"],
         why: "Gọi hàm chỉ tạo generator object (https://peps.python.org/pep-0255/). Kiểm tham số trong generator chỉ báo lỗi lúc bắt đầu duyệt.",
       },
       {
@@ -34,7 +34,7 @@ BK.topic({
         why: "Đo trên CPython 3.14 64-bit; `getsizeof` của list chưa tính các int bên trong.",
       },
       {
-        cells: ["`yield from` ủy quyền cho generator con", "`inner()` yield 1, 2 rồi `return \"done\"`; `outer()` viết `r = yield from inner(); yield r` → `list(outer())` là `[1, 2, 'done']`", "`return` của con thành giá trị `yield from`"],
+        cells: ["`yield from` ủy quyền cho generator con", "`inner()` yield 1, 2 rồi `return \"done\"`; `outer()`: `r = yield from inner(); yield r`; `list(outer())` → `[1, 2, 'done']`", "`return` của con thành giá trị `yield from`"],
         why: "`yield from` chuyển cả `next`, `send`, `throw` xuống generator con (https://peps.python.org/pep-0380/).",
       },
       {
@@ -65,7 +65,7 @@ BK.topic({
       table: {
         head: ["Hàm", "Ví dụ chạy được", "Dùng khi"],
         rows: [
-          ["`itertools.islice`", "`list(islice(count(10), 3))` → `[10, 11, 12]`", "Lấy N phần tử đầu, không nhận index âm"],
+          ["`itertools.islice`", "`list(islice(count(10), 3))` → `[10, 11, 12]`", "Lấy N phần tử đầu, cấm index âm"],
           {
             cells: ["`itertools.batched` (3.12+)", "`list(batched(range(7), 3))` → `[(0, 1, 2), (3, 4, 5), (6,)]`", "Gom lô để insert DB, gọi API"],
             why: "`strict=True` (3.13) ném `ValueError` khi lô cuối thiếu (https://docs.python.org/3/library/itertools.html).",

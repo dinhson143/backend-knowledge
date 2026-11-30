@@ -6,7 +6,7 @@ BK.topic({
   goal: "Ghi DB và phát event mà không mất hay lệch nhau",
   needs: ["core-db", "kafka"],
   tldr: {
-    t: "Ghi DB rồi publish là **dual write**: crash ở giữa làm hai bên lệch mãi. **Outbox** ghi event vào bảng `outbox` cùng transaction; relay (polling hoặc **CDC**) đẩy ra broker.",
+    t: "Ghi DB rồi publish là **dual write**: crash ở giữa làm hai bên lệch mãi. **Outbox** ghi event vào bảng `outbox` cùng transaction; relay (polling hoặc CDC) đẩy ra broker.",
     why: "Transaction DB chỉ bao những gì trong DB, nên đưa event vào DB biến hai lần ghi thành một. Relay retry vô hạn được; consumer phải idempotent.",
   },
   story: {
@@ -52,7 +52,7 @@ BK.topic({
       why: "`SKIP LOCKED` cho mỗi worker một lô khác nhau (https://www.postgresql.org/docs/current/sql-select.html). Đổi lại thêm tải quét lên DB, nhiều worker thì mất thứ tự giữa các lô.",
     },
     {
-      t: "**Relay bằng CDC**: PostgreSQL **logical decoding** giải mã WAL, cần `wal_level = logical` (hoặc `replica` kèm logical slot) và một **replication slot**. Debezium đọc slot rồi ghi Kafka.",
+      t: "**Relay bằng CDC**: PostgreSQL logical decoding giải mã WAL, cần `wal_level = logical` (hoặc `replica` kèm logical slot) và **replication slot**. Debezium đọc slot, ghi Kafka.",
       why: "WAL đã có mọi thay đổi theo thứ tự commit, nên trễ thấp, không quét bảng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Cái giá là Kafka Connect và slot phải theo dõi.",
     },
     {
@@ -60,15 +60,15 @@ BK.topic({
       why: "Connector dừng vài giờ thì WAL dồn tới đầy đĩa và primary dừng ghi. Cảnh báo theo độ trễ slot hoặc đặt giới hạn.",
     },
     {
-      t: "**At-least-once ở cả hai kiểu relay.** Polling chết trước khi đánh dấu thì gửi lại; CDC sau crash có thể lùi slot về LSN cũ và **gửi lại**.",
+      t: "**Relay nào cũng at-least-once.** Polling chết trước khi đánh dấu thì gửi lại; CDC sau crash có thể lùi về LSN cũ và gửi lại.",
       why: "Luôn có khe giữa \"đã gửi\" và \"đã ghi nhận đã gửi\". Consumer dedupe theo `id` (bảng `processed_events` hoặc upsert).",
     },
     {
-      t: "**CDC thẳng bảng nghiệp vụ**: nhanh, không sửa code, hợp đồng bộ search index hay warehouse. Nhưng schema bảng nội bộ thành **hợp đồng** với consumer.",
+      t: "**CDC thẳng bảng nghiệp vụ**: nhanh, không sửa code, hợp đồng bộ search index hay warehouse. Nhưng schema nội bộ thành **hợp đồng** với consumer.",
       why: "Đổi tên cột là vỡ consumer service khác. Outbox tách `payload` thành hợp đồng riêng, mang nghĩa nghiệp vụ (`OrderPaid`).",
     },
     {
-      t: "**Dọn outbox**: polling xoá hoặc đánh dấu sau khi gửi. CDC xoá ngay sau insert được: Debezium Quarkus có `remove-after-insert` (mặc định `true`); Event Router bỏ qua `DELETE`.",
+      t: "Polling xoá hoặc đánh dấu outbox sau khi gửi. CDC xoá ngay sau insert: Debezium Quarkus `remove-after-insert` (mặc định `true`); Event Router bỏ qua `DELETE`.",
       why: "CDC đọc log, không đọc bảng (https://debezium.io/documentation/reference/stable/integrations/outbox.html). Polling xoá trước khi gửi là mất event.",
     },
   ],

@@ -16,7 +16,7 @@ BK.sim({
       name: "Retry ở mọi tầng",
       steps: [
         {
-          note: "User bấm \"Đặt hàng\" một lần. Payment trả lỗi.",
+          note: "User bấm \"Đặt hàng\" một lần, Payment lỗi.",
           msgs: [["client", "gw", "POST /orders"], ["gw", "order", "POST"], ["order", "pay", "charge"], ["pay", "order", "503", "err"]],
           set: { pay: "đã nhận: 1" },
           bad: ["pay"],
@@ -48,13 +48,13 @@ BK.sim({
       name: "Một tầng retry + circuit breaker",
       steps: [
         {
-          note: "Chỉ Order service retry (tối đa 2 lần, backoff + jitter). Gateway và Client không tự retry.",
+          note: "Chỉ Order service retry (tối đa 2 lần, backoff + jitter), Gateway và Client thì không.",
           msgs: [["client", "gw", "POST /orders"], ["gw", "order", "POST"], ["order", "pay", "charge"], ["pay", "order", "503", "err"], ["order", "pay", "charge (thử 2, sau 120ms)", "warn"], ["pay", "order", "503", "err"]],
           set: { order: "breaker: closed · lỗi 2", pay: "đã nhận: 2" },
           detail: "Order là tầng retry vì `charge` có idempotency key nên gửi lại an toàn; jitter giữ các instance không retry cùng nhịp. Breaker đang **closed** và đếm lỗi trong cửa sổ gần nhất.",
         },
         {
-          note: "Lỗi vượt ngưỡng trong cửa sổ → breaker **open**. Order trả fallback ngay.",
+          note: "Lỗi vượt ngưỡng trong cửa sổ → breaker **open**, Order trả fallback ngay.",
           msgs: [["gw", "order", "POST (user khác)"], ["order", "gw", "503 + Retry-After (không gọi Payment)", "warn"]],
           set: { order: "breaker: OPEN", pay: "đã nhận: 2 (đang hồi phục)" },
           detail: "Lời gọi `charge` tiếp theo bị trả lỗi **ngay**, không giữ thread chờ timeout, không thêm tải lên Payment. Fallback: lưu đơn \"chờ thanh toán\" rồi xử lý sau qua queue.",

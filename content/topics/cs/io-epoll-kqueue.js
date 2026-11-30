@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích vì sao epoll scale hơn select, level vs edge triggered",
   needs: ["io-blocking-models"],
   tldr: {
-    t: "**epoll** (Linux) và **kqueue** (BSD, macOS) giữ danh sách fd **trong kernel**, chỉ trả fd sẵn sàng. `select`, `poll` phải gửi lại cả danh sách mỗi lần.",
+    t: "**epoll** (Linux) và **kqueue** (BSD, macOS) giữ danh sách fd trong kernel, chỉ trả fd sẵn sàng. `select`, `poll` phải gửi lại cả danh sách mỗi lần.",
     why: "Chi phí mỗi lần chờ của `select` tăng theo số fd theo dõi; epoll chỉ trả ready list nên scale với số fd lớn (https://man7.org/linux/man-pages/man7/epoll.7.html).",
   },
   story: {

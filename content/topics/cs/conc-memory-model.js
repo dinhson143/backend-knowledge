@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích visibility, reordering và volatile đảm bảo gì",
   needs: ["conc-atomic-cas"],
   tldr: {
-    t: "**Memory model** quy định một lần đọc được phép thấy lần ghi nào. Compiler và CPU đổi thứ tự lệnh, nên chỉ **happens-before** bảo đảm thread khác thấy giá trị mới. Lock, `volatile`, atomic, channel tạo cạnh đó.",
+    t: "**Memory model**: lần đọc được thấy lần ghi nào. Compiler, CPU đảo lệnh, chỉ **happens-before** bảo đảm thread khác thấy giá trị mới. Lock, `volatile`, atomic, channel tạo cạnh đó.",
     why: "A happens-before B thì B thấy mọi thứ A ghi (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html). Hai truy cập cùng biến, có ghi, không có cạnh đó là **data race**.",
   },
   story: {
@@ -18,11 +18,11 @@ BK.topic({
     head: ["Ngôn ngữ", "Cạnh happens-before có sẵn", "Không đồng bộ thì sao"],
     rows: [
       {
-        cells: ["Java (JLS §17.4)", "Unlock → lock, ghi → đọc `volatile`, `start()`, `join()`", "Thấy giá trị cũ, sai thứ tự; `long`/`double` có thể bị xé"],
+        cells: ["Java (JLS §17.4)", "Unlock → lock, ghi → đọc `volatile`, `start()`, `join()`", "Đọc cũ, đảo lệnh; `long`/`double` có thể xé"],
         why: "Không có data race thì mọi lần chạy trông như sequentially consistent (§17.4.3). Đây là đảm bảo DRF-SC (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html).",
       },
       {
-        cells: ["Go (go.dev/ref/mem)", "Send → receive, `Unlock` → `Lock`, `once.Do`, atomic", "Giá trị nhiều word có thể hỏng bộ nhớ"],
+        cells: ["Go (go.dev/ref/mem)", "Send → receive, `Unlock` → `Lock`, `once.Do`, atomic", "Biến nhiều word có thể hỏng bộ nhớ"],
         why: "Go cũng có DRF-SC; mọi thao tác `sync/atomic` sequentially consistent (https://go.dev/ref/mem).",
       },
       {
@@ -37,7 +37,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Reordering có thật.** JLS Table 17.4-A: `A == B == 0`, thread 1 `r2 = A; B = 1;`, thread 2 `r1 = B; A = 2;`. Kết quả `r2 == 2` và `r1 == 1` **được phép**.",
+      t: "**Có reordering.** JLS 17.4-A: `A == B == 0`, thread 1 `r2 = A; B = 1;`, thread 2 `r1 = B; A = 2;`. `r2 == 2`, `r1 == 1` **được phép**.",
       why: "Compiler được đổi chỗ hai lệnh độc lập trong một thread, vì trong thread đó kết quả không đổi.",
     },
     {

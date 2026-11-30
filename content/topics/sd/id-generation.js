@@ -6,13 +6,13 @@ BK.topic({
   goal: "Chọn UUIDv7, Snowflake hay dải ID theo yêu cầu sắp xếp và shard",
   needs: ["sharding", "indexing"],
   tldr: {
-    t: "Nhiều shard thì `AUTO_INCREMENT` không đủ. Ba lựa chọn: **UUIDv7** (128 bit, không phối hợp), **Snowflake** (64 bit = timestamp + machine id + sequence), **dải ID**.",
+    t: "Nhiều shard thì `AUTO_INCREMENT` không đủ. Ba lựa chọn: **UUIDv7** (128 bit, không phối hợp), **Snowflake** (64 bit = timestamp + machine id + sequence), dải ID.",
     why: "Mỗi node phải tự sinh id duy nhất, không hỏi máy trung tâm. Timestamp ở đầu làm id gần tăng dần, nên ghi vào B-Tree dồn về cuối index.",
   },
   story: {
-    problem: "16 shard tự `AUTO_INCREMENT` thì shard 3 và shard 7 cùng có đơn 1001; UUIDv4 thì hết trùng nhưng index phình và ghi chậm dần.",
-    idea: "Tính duy nhất đến từ cấu trúc id: thời gian ở đầu, machine id hoặc số ngẫu nhiên ở giữa, bộ đếm ở cuối.",
-    tradeoff: "Id lộ thời điểm tạo, chỉ gần có thứ tự giữa các máy; Snowflake sợ đồng hồ lùi, UUID to gấp đôi `bigint`.",
+    problem: "16 shard tự `AUTO_INCREMENT` thì shard 3 và 7 cùng có đơn 1001; UUIDv4 hết trùng nhưng index phình, ghi chậm dần.",
+    idea: "Id duy nhất nhờ cấu trúc: thời gian ở đầu, machine id hoặc số ngẫu nhiên ở giữa, bộ đếm ở cuối.",
+    tradeoff: "Id lộ thời điểm tạo, chỉ gần có thứ tự giữa các máy; Snowflake sợ đồng hồ lùi, UUID gấp đôi `bigint`.",
   },
   diagrams: [
     {
@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Bước nhảy theo node (`offset + N × increment`)", "64 bit", "Không theo thời gian", "Cấu hình tĩnh", "Vài node cố định"],
-        why: "MySQL `auto_increment_increment` / `auto_increment_offset`: A sinh 1, 3, 5…, B sinh 2, 4, 6… (https://dev.mysql.com/doc/refman/8.4/en/replication-options-source.html). Thêm node phải đổi cấu hình mọi node.",
+        why: "MySQL `auto_increment_increment` / `auto_increment_offset`: A sinh số lẻ (1, 3, 5), B sinh số chẵn (2, 4, 6) (https://dev.mysql.com/doc/refman/8.4/en/replication-options-source.html). Thêm node phải đổi cấu hình mọi node.",
       },
       {
         cells: ["UUIDv4", "128 bit", "Không", "Không", "Id công khai khó đoán, ít ghi"],
@@ -52,7 +52,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Id có thứ tự ghi nhanh hơn** — id tăng dần chèn vào page cuối luôn nóng trong cache; id ngẫu nhiên chèn vào page bất kỳ và gây tách page.",
+      t: "**Id tăng dần ghi nhanh hơn** — chèn vào page cuối luôn nằm trong cache; id ngẫu nhiên chèn page bất kỳ, gây tách page.",
       why: "RFC 9562 ghi chênh lệch có thể từ một bậc độ lớn trở lên. InnoDB lưu cả dòng theo PK, nên PK ngẫu nhiên rải cả dữ liệu bảng.",
     },
     {
@@ -64,7 +64,7 @@ BK.topic({
       why: "Autoscaling tạo pod liên tục; lease có hạn để pod chết thì id được trả lại.",
     },
     {
-      t: "**Hết sequence trong 1ms** (quá 4096 id/ms) thì chờ sang ms kế. UUIDv7 giữ thứ tự trong cùng ms bằng một trong ba cách của RFC 9562 §6.2.",
+      t: "**Hết sequence trong 1ms** (quá 4096 id/ms) thì chờ ms kế. UUIDv7 giữ thứ tự trong ms bằng một trong ba cách (RFC 9562 §6.2).",
       why: "Thiếu bộ đếm thì thứ tự trong cùng ms là ngẫu nhiên, không ổn khi dùng id làm con trỏ phân trang.",
     },
     {
@@ -76,7 +76,7 @@ BK.topic({
       why: "Dòng gắn chặt với shard sinh ra nó, nên muốn chia lại phải dùng shard logic.",
     },
     {
-      t: "**Id công khai và nội bộ** — id tăng dần trên URL cho người ngoài đếm số đơn mỗi ngày. RFC 9562 §8 khuyên UUIDv4 cho chỗ nhạy cảm bảo mật.",
+      t: "**Id công khai và nội bộ** — id tăng dần trên URL lộ số đơn mỗi ngày. RFC 9562 §8 khuyên UUIDv4 cho chỗ nhạy cảm.",
       why: "Dùng PK nội bộ có thứ tự và id công khai ngẫu nhiên riêng. Vẫn phải kiểm quyền trên từng tài nguyên.",
     },
   ],

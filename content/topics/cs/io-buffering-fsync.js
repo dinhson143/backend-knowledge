@@ -6,7 +6,7 @@ BK.topic({
   goal: "Biết dữ liệu \"đã ghi\" thật sự nằm ở đâu và fsync tốn gì",
   needs: ["os-file-descriptors"],
   tldr: {
-    t: "Dữ liệu \"đã ghi\" đi qua 3 chặng: **buffer của thư viện**, **page cache**, rồi mới tới đĩa. `flush()` đẩy chặng 1 xuống kernel; chỉ **`fsync()`** chờ tới đĩa.",
+    t: "Dữ liệu \"đã ghi\" đi qua 3 chặng: buffer của thư viện, page cache, rồi mới tới đĩa. `flush()` đẩy chặng 1 xuống kernel; chỉ **`fsync()`** chờ tới đĩa.",
     why: "`write()` trả về thành công không hứa dữ liệu đã nằm trên đĩa (https://man7.org/linux/man-pages/man2/write.2.html). Mất điện lúc dữ liệu còn trong RAM là mất.",
   },
   story: {

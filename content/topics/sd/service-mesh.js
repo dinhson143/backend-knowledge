@@ -6,7 +6,7 @@ BK.topic({
   goal: "Quyết định có đưa retry, mTLS, metrics, traffic split ra sidecar proxy hay không",
   needs: ["service-discovery", "resilience", "k8s-core"],
   tldr: {
-    t: "**Service mesh**: mọi traffic vào ra service đi qua proxy (**data plane**), **control plane** đẩy cấu hình xuống. App không cần thư viện retry, mTLS, metrics cho từng ngôn ngữ.",
+    t: "Service mesh: mọi traffic vào ra service đi qua proxy (**data plane**), **control plane** đẩy cấu hình xuống. App không cần thư viện retry, mTLS, metrics cho từng ngôn ngữ.",
     why: "Mesh \"mediates all communication in and out of each service\", thường cài bằng sidecar (https://microservices.io/patterns/deployment/service-mesh.html).",
   },
   story: {

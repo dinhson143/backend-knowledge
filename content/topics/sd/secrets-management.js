@@ -6,7 +6,7 @@ BK.topic({
   goal: "Lưu, cấp và xoay vòng secret an toàn, mã hoá dữ liệu bằng KMS và envelope encryption",
   needs: ["auth", "sec-crypto-primitives"],
   tldr: {
-    t: "Secret (mật khẩu DB, API key) nằm trong **secret store tập trung**, cấp theo quyền tối thiểu, **xoay vòng** định kỳ. Dữ liệu mã hoá bằng **envelope encryption** với KMS.",
+    t: "Secret (mật khẩu DB, API key) nằm trong **secret store tập trung**, cấp theo quyền tối thiểu, xoay vòng định kỳ. Dữ liệu mã hoá bằng **envelope encryption** với KMS.",
     why: "Secret rải trong code, config, env thì không biết ai đọc, không xoay được, lộ một chỗ là lộ mãi (https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).",
   },
   story: {

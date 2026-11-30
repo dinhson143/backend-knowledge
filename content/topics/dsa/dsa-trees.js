@@ -6,7 +6,7 @@ BK.topic({
   goal: "Duyệt cây DFS/BFS, kiểm tra BST và tìm LCA",
   needs: ["dsa-recursion"],
   tldr: {
-    t: "Hai khuôn: **DFS đệ quy** ghép đáp án hai cây con, hoặc **BFS theo tầng**. **BST**: inorder ra dãy tăng, mỗi bước một nhánh. O(n) thời gian, O(h) bộ nhớ.",
+    t: "Hai khuôn: **DFS đệ quy** ghép đáp án hai cây con, hoặc **BFS theo tầng**. BST: inorder ra dãy tăng, mỗi bước một nhánh. O(n) thời gian, O(h) bộ nhớ.",
     why: "Cây con cũng là cây, nên ghép được từ lời giải hai cây con. h là log n nếu cây cân bằng, n nếu lệch.",
   },
   story: {

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Khoá tài nguyên xuyên nhiều máy an toàn với TTL và fencing token",
   needs: ["redis", "cap"],
   tldr: {
-    t: "Nhiều server tranh một tài nguyên thì khoá bằng Redis (`SET key NX PX ttl`) hoặc DB (`SELECT ... FOR UPDATE`). Lock có TTL không an toàn khi process pause, nên cần **fencing token**.",
+    t: "Nhiều server tranh tài nguyên thì khoá bằng Redis (`SET key NX PX ttl`) hoặc DB (`SELECT ... FOR UPDATE`). Process pause làm lock TTL mất an toàn, cần **fencing token**.",
     why: "Redis chạy lệnh tuần tự nên chỉ một client tạo được key. Nhưng GC pause có thể vượt TTL mà holder không biết.",
   },
   story: {
@@ -20,7 +20,7 @@ BK.topic({
       why: "Không cần hạ tầng thêm, lock tự nhả khi connection chết. Nhưng phải giữ connection suốt thời gian lock.",
     },
     {
-      t: "**Redlock** — lấy lock có TTL trên N node Redis độc lập (ví dụ 5); thành công khi đa số (≥3) chấp nhận trong thời gian ngắn hơn TTL.",
+      t: "**Redlock** — lấy lock trên N node Redis độc lập (ví dụ 5); thành công khi đa số (≥3) chấp nhận trong thời gian dưới TTL.",
       why: "Một node chết hoặc failover sang replica chưa sync thì hai client cùng giữ lock. Redlock chịu được thiểu số node chết.",
     },
     {

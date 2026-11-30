@@ -19,15 +19,15 @@ BK.topic({
     rows: [
       {
         cells: ["Redis (1 node)", "~100k+ ops/s, < 1ms, RAM hàng trăm GB"],
-        why: "Dữ liệu trong RAM, một thread chính không tốn lock. Latency chủ yếu là round-trip mạng.",
+        why: "Dữ liệu trong RAM, một thread chính không tốn lock. Latency chủ yếu là round-trip mạng (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/).",
       },
       {
         cells: ["PostgreSQL / MySQL (1 node tốt)", "~10k–50k TPS đơn giản, vài TB"],
-        why: "Mỗi transaction phải fsync WAL, giữ lock, cập nhật index. Working set vượt RAM thì throughput giảm.",
+        why: "Mỗi transaction phải fsync WAL (https://www.postgresql.org/docs/current/wal-intro.html), giữ lock, cập nhật index. Working set vượt RAM thì throughput giảm.",
       },
       {
         cells: ["Kafka (1 broker)", "~hàng trăm MB/s; scale theo broker, partition"],
-        why: "Append tuần tự, page cache, zero-copy và batching nên gần bằng băng thông disk/mạng.",
+        why: "Append tuần tự, page cache, zero-copy và batching nên gần bằng băng thông disk/mạng (https://kafka.apache.org/41/design/design/).",
       },
       {
         cells: ["App server", "~vài nghìn đến chục nghìn concurrent request"],

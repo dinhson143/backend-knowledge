@@ -6,7 +6,7 @@ BK.topic({
   goal: "Dựng pipeline, fan-out/fan-in bằng channel và tránh goroutine leak",
   needs: ["thr-green-threads"],
   tldr: {
-    t: "**Channel** là queue FIFO an toàn giữa các goroutine. **Pipeline** nối các stage bằng channel. Mỗi goroutine phải có đường thoát khi bên kia bỏ đi, không thì **leak**.",
+    t: "**Channel** là queue FIFO an toàn giữa các goroutine. Pipeline nối các stage bằng channel. Mỗi goroutine phải có đường thoát khi bên kia bỏ đi, không thì **leak**.",
     why: "Goroutine không bị garbage collect: goroutine chặn mãi giữ stack và mọi dữ liệu nó tham chiếu (https://go.dev/blog/pipelines).",
   },
   story: {

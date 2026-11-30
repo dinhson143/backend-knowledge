@@ -8,7 +8,7 @@ BK.topic({
   goal: "Đọc output của dis, giải thích .pyc và vì sao Python 3.11 nhanh hơn 3.10",
   needs: ["py-object-model"],
   tldr: {
-    t: "CPython compile source thành **bytecode**, cache ở `__pycache__/*.pyc`, rồi eval loop chạy từng lệnh trên stack. Từ 3.11 interpreter **tự specialize** lệnh theo kiểu gặp được. JIT vẫn là thử nghiệm.",
+    t: "CPython compile source thành **bytecode**, cache ở `__pycache__/*.pyc`, eval loop chạy từng lệnh trên stack. Từ 3.11 interpreter **tự specialize** lệnh theo kiểu gặp được. JIT vẫn là thử nghiệm.",
     why: "Python có bước compile, chỉ là ra bytecode chứ không ra mã máy (https://docs.python.org/3/library/dis.html).",
   },
   story: {

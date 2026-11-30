@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích một thread phục vụ nhiều request nhờ event loop",
   needs: ["async-concurrency-models"],
   tldr: {
-    t: "**Event loop** là vòng `while` trên một thread: hỏi kernel socket nào sẵn sàng, đưa việc tương ứng vào hàng đợi, chạy **từng cái một** tới `await`, rồi lặp. Lúc chờ I/O, request chỉ là một mục đăng ký trong kernel.",
+    t: "**Event loop** là vòng `while` một thread: hỏi kernel socket nào sẵn sàng, xếp hàng việc đó, chạy **từng việc** tới `await`. Request chờ I/O chỉ là mục trong kernel.",
     why: "Trong lúc một Task chạy, không Task nào khác chạy được trên cùng thread (https://docs.python.org/3/library/asyncio-dev.html). Gọi `read()` chặn thì mọi request khác phải đợi.",
   },
   story: {
@@ -22,7 +22,7 @@ BK.topic({
         why: "`epoll` chỉ trả về fd sẵn sàng, nên kết nối im lặng không tốn gì (https://man7.org/linux/man-pages/man7/epoll.7.html). Timeout theo timer gần nhất để `setTimeout` không trễ.",
       },
       {
-        cells: ["Đưa việc vào hàng đợi sẵn sàng", "Socket sẵn sàng hoặc timer hết hạn thì đánh dấu chạy được", "Không biết chạy gì tiếp"],
+        cells: ["Đưa việc vào hàng đợi sẵn sàng", "Socket sẵn sàng, timer hết hạn: chạy được", "Không biết chạy gì tiếp"],
         why: "Loop chỉ nối sự kiện kernel với việc đã đăng ký chờ (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
       },
       {
@@ -37,15 +37,15 @@ BK.topic({
       why: "Socket phải non-blocking: hết dữ liệu thì `read()` trả `EAGAIN` thay vì chặn loop.",
     },
     {
-      t: "**File trên đĩa thì khác.** Không có file I/O async chung, nên Node.js chạy fs, `dns.lookup()`, một số `crypto`, `zlib` trên **worker pool**; asyncio bảo dùng `run_in_executor`.",
+      t: "**File trên đĩa khác.** Không có file I/O async chung, Node.js chạy fs, `dns.lookup()`, một số `crypto`, `zlib` trên **worker pool**; asyncio bảo dùng `run_in_executor`.",
       why: "Nên \"Node.js single-thread\" chỉ đúng với code JavaScript (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop, https://docs.python.org/3/library/asyncio-eventloop.html).",
     },
     {
-      t: "**Trình duyệt: một task rồi hết microtask.** Mỗi vòng chạy **một** task, rồi chạy **hết** microtask queue (`Promise.then`, phần sau `await`), kể cả microtask mới sinh.",
+      t: "**Trình duyệt: một task rồi hết microtask.** Mỗi vòng chạy một task, rồi **hết** microtask queue (`Promise.then`, phần sau `await`), kể cả microtask mới sinh.",
       why: "Nên `Promise.then` luôn chạy trước `setTimeout(g, 0)` (https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model). Microtask đăng ký mãi sẽ chặn task kế (https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide).",
     },
     {
-      t: "**Node.js có phase**: timers, pending callbacks, idle/prepare, **poll**, **check** (`setImmediate`), close. `process.nextTick` chạy ngay sau thao tác hiện tại.",
+      t: "**Node.js có phase**: timers, pending callbacks, idle/prepare, poll, check (`setImmediate`), close. `process.nextTick` chạy ngay sau thao tác hiện tại.",
       why: "Trong callback I/O, `setImmediate` luôn trước `setTimeout(…, 0)`; ở module chính thì không xác định. `nextTick` đệ quy có thể bỏ đói I/O.",
     },
     {

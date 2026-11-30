@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải 3-sum, phát hiện chu trình bằng hai con trỏ",
   needs: ["dsa-arrays-hashing"],
   tldr: {
-    t: "Hai chỉ số trên cùng một dãy thay vòng lặp lồng O(n²) bằng một lượt O(n). Ba dạng: **hai đầu đi vào**, **nhanh–chậm**, **đọc–ghi** tại chỗ.",
+    t: "Hai chỉ số trên cùng một dãy thay vòng lặp lồng O(n²) bằng một lượt O(n). Ba dạng: hai đầu đi vào, nhanh–chậm, đọc–ghi tại chỗ.",
     why: "Mảng đã sắp, `a[lo] + a[hi]` nhỏ hơn đích thì `a[lo]` không ghép được với phần tử nào còn lại, bỏ an toàn. Mỗi con trỏ đi một chiều nên tổng ≤ n bước.",
   },
   story: {

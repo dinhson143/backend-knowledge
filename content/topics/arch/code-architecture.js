@@ -30,7 +30,7 @@ BK.topic({
       {
         cells: [
           "Hexagonal (Ports & Adapters)",
-          "Core nói chuyện qua **port**; **adapter** cài đặt port",
+          "Core gọi qua **port**; **adapter** cài đặt port",
           "Đổi hạ tầng không chạm core",
           "Nhiều interface, mapping DTO",
           "Nhiều tích hợp, cần test nghiệp vụ kỹ",
@@ -78,7 +78,7 @@ BK.topic({
           why: "Interface nằm trong core nên core biên dịch được mà không cần thư viện DB.",
         },
         {
-          t: "**Hexagonal** (Alistair Cockburn, 2005) chia trong/ngoài, phân biệt adapter **driving** (REST, CLI, consumer) với **driven** (DB, payment, email).",
+          t: "Hexagonal (Alistair Cockburn, 2005) chia trong/ngoài, phân biệt adapter **driving** (REST, CLI, consumer) với **driven** (DB, payment, email).",
           why: "Driving gọi use case, use case gọi driven qua port, nên test thay được cả hai đầu bằng đồ giả (https://alistair.cockburn.us/hexagonal-architecture).",
         },
         {

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải bài in theo thứ tự, readers–writers, rate limiter thread-safe",
   needs: ["concurrency", "conc-producer-consumer"],
   tldr: {
-    t: "Mọi bài coding concurrency giải bằng **một khuôn**: gọi tên trạng thái chung và bất biến, bảo vệ bằng **một lock**, chờ bằng **condition trong vòng `while`**, ai đổi trạng thái thì `notify`.",
+    t: "Mọi bài coding concurrency dùng **một khuôn**: gọi tên trạng thái chung và bất biến, bảo vệ bằng một lock, chờ **condition trong `while`**, ai đổi trạng thái thì `notify`.",
     why: "`wait()` có thể trả về muộn và điều kiện lúc đó có thể đã sai, nên phải dùng `while` (https://docs.python.org/3/library/threading.html). Học một khuôn thay vì nhớ từng lời giải.",
   },
   story: {

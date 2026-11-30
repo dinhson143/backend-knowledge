@@ -10,7 +10,7 @@ BK.topic({
   goal: "Viết test pytest có fixture, parametrize và patch đúng chỗ bằng unittest.mock",
   needs: ["code-testing-fundamentals", "py-decorators"],
   tldr: {
-    t: "**Fixture** được tiêm theo tên tham số: trước `yield` là setup, sau là teardown. `parametrize` chạy một test nhiều bộ dữ liệu. **Patch tên ở chỗ nó được tra cứu**, không phải chỗ định nghĩa.",
+    t: "**Fixture** tiêm theo tên tham số: `yield` tách setup và teardown. `parametrize` chạy một test nhiều bộ dữ liệu. **Patch tên ở chỗ tra cứu**, không phải chỗ định nghĩa.",
     why: "pytest rewrite `assert` để in giá trị từng vế khi sai (https://docs.pytest.org/en/stable/how-to/assert.html). `from a import f` chép tên vào module của bạn, nên patch `a.f` không đụng bản chép (https://docs.python.org/3/library/unittest.mock.html#where-to-patch).",
   },
   story: {

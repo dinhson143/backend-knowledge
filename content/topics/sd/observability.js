@@ -6,11 +6,11 @@ BK.topic({
   goal: "Đặt SLO, đo p99 và lần theo một request qua nhiều service",
   needs: ["numbers", "system-architecture"],
   tldr: {
-    t: "**Metric**: có vấn đề không. **Trace**: chậm ở đâu. **Log**: chuyện gì đã xảy ra. SLI đo, SLO là mục tiêu, SLA là cam kết; **error budget** = 1 − SLO.",
+    t: "Metric báo có vấn đề, trace chỉ chậm ở đâu, log kể chuyện đã xảy ra. SLI đo, SLO là mục tiêu, SLA là cam kết. **Error budget** = 1 − SLO.",
     why: "Metric rẻ, gộp được nên dùng để cảnh báo; log chi tiết nhất nhưng đắt. Đếm lỗi bằng grep log thì vừa tốn vừa chậm phát hiện.",
   },
   story: {
-    problem: "Request đi qua 6 service, user kêu chậm mà dashboard từng team đều \"bình thường\"; cảnh báo CPU 80% kêu suốt đêm vô ích.",
+    problem: "Request qua 6 service, user kêu chậm mà dashboard nào cũng \"bình thường\"; cảnh báo CPU 80% kêu suốt đêm vô ích.",
     idea: "Đo từ góc nhìn user, đặt SLO, gắn **trace id** vào mỗi request và log, truyền qua mọi service.",
     tradeoff: "Telemetry tốn tiền, nên phải sampling trace, giới hạn label metric, chọn mức log và thời gian lưu.",
   },
@@ -48,7 +48,7 @@ BK.topic({
       why: "Percentile không cộng được; cộng bucket mọi instance rồi mới `histogram_quantile` (https://prometheus.io/docs/practices/histograms/).",
     },
     {
-      t: "**SLI → SLO → SLA.** SLI: tỉ lệ request `2xx` trong 300ms. SLO: 99.9% trong 30 ngày. SLA: có hậu quả như hoàn tiền; không hậu quả thì là SLO.",
+      t: "**SLI, SLO, SLA.** SLI: tỉ lệ request `2xx` trong 300ms. SLO: 99.9% trong 30 ngày. SLA: SLO kèm hậu quả như hoàn tiền.",
       why: "SLO nội bộ đặt chặt hơn SLA để còn biên trước khi vi phạm hợp đồng.",
     },
     {
@@ -56,7 +56,7 @@ BK.topic({
       why: "Biến tranh luận \"nhanh hay ổn định\" thành một con số chung. Mỗi số 9 thêm tốn tăng vọt mà user không thấy khác.",
     },
     {
-      t: "**Cảnh báo bằng burn rate.** SLO 99.9%: page khi tiêu **2% budget trong 1 giờ** (14.4) hoặc 5% trong 6 giờ (6); ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/).",
+      t: "**Burn rate**, SLO 99.9%: page khi tiêu **2% budget trong 1 giờ** (14.4) hoặc 5% trong 6 giờ (6); ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/).",
       why: "0.02 × 720 giờ = 14.4, giữ tốc độ đó thì hết budget trong ~2 ngày. CPU 80% chỉ là nguyên nhân có thể, không chắc user bị ảnh hưởng.",
     },
     {
@@ -64,7 +64,7 @@ BK.topic({
       why: "RED cho biết **có** vấn đề, USE tìm **tài nguyên** gây ra. Dùng 70% vẫn có thể có queue dài.",
     },
     {
-      t: "**Tracing**: W3C `traceparent` = `version-traceid-parentid-flags`, trace id 16 byte, parent id 8 byte. **Head sampling** rẻ nhưng bỏ sót trace lỗi; **tail sampling** giữ được nhưng tốn bộ nhớ.",
+      t: "Tracing: W3C `traceparent` = `version-traceid-parentid-flags`, trace id 16 byte, parent id 8 byte. **Head sampling** rẻ nhưng sót trace lỗi; **tail sampling** giữ được, tốn RAM.",
       why: "Một service quên truyền header là trace đứt tại đó. Lúc bắt đầu chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi (https://opentelemetry.io/docs/concepts/sampling/).",
     },
   ],

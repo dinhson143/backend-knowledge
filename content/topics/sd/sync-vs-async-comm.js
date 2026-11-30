@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn sync hay async communication giữa service theo availability, latency, consistency",
   needs: ["api-design", "queue", "resilience"],
   tldr: {
-    t: "**Sync**: A gọi B rồi chờ response; availability và latency **nhân dồn** theo chuỗi. **Async**: A gửi message qua broker rồi đi tiếp, đổi lại eventual consistency và message trùng.",
+    t: "**Sync**: A gọi B rồi chờ response; availability và latency nhân dồn theo chuỗi. **Async**: A gửi message qua broker rồi đi tiếp, đổi lại eventual consistency và message trùng.",
     why: "Sync bắt client và service cùng sống suốt lời gọi; messaging để broker giữ message tới khi consumer sẵn sàng (https://microservices.io/patterns/communication-style/rpi.html, https://microservices.io/patterns/communication-style/messaging.html).",
   },
   story: {
@@ -53,7 +53,7 @@ BK.topic({
       why: "Giả sử lỗi độc lập. Async đưa service ra khỏi đường đi của request nên chúng ra khỏi tích.",
     },
     {
-      t: "**Chọn**: gọi sync khi user cần câu trả lời để đi tiếp hoặc bước sau phụ thuộc kết quả. Gửi message khi được trễ, nhiều bên nhận, cần **load leveling**, hoặc việc lâu hơn timeout.",
+      t: "**Sync** khi user hay bước sau cần kết quả ngay. **Async** khi được trễ, nhiều bên nhận, cần load leveling, hoặc việc lâu hơn timeout.",
       why: "Drone Delivery của Azure gọi REST vì Scheduler cần response của từng service. Đẩy những việc đó qua queue thì user vẫn phải chờ.",
     },
     {
@@ -61,7 +61,7 @@ BK.topic({
       why: "Đặt tên event kiểu `SendEmail` làm producer ngầm phụ thuộc việc của consumer.",
     },
     {
-      t: "**Hai kiểu lai.** (1) API trả `202 Accepted` kèm link trạng thái, worker xử lý sau. (2) Request/reply qua messaging với **correlation ID** và reply queue.",
+      t: "**Hai kiểu lai.** (1) API trả `202 Accepted` kèm link trạng thái, worker xử lý sau. (2) Request/reply qua messaging: **correlation ID** và reply queue.",
       why: "RFC 9110 §15.3.3: đã nhận nhưng chưa xử lý xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). Mỗi reply mang Correlation Identifier (https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).",
     },
     {
@@ -102,7 +102,7 @@ BK.topic({
           t: "Chuỗi sync sâu giữa service nội bộ (A → B → C → D cho một request đọc).",
           why: "Sửa: gom dữ liệu về service gọi bằng bản sao cập nhật qua event (CQRS), hoặc gọi đồng thời khi các lời gọi độc lập.",
         },
-        "Gửi message rồi đứng chờ reply trong request của user: temporal coupling còn nguyên, chỉ thêm broker. Cần ngay thì gọi sync, không thì trả `202`.",
+        "Gửi message rồi chờ reply trong request của user: temporal coupling còn nguyên, chỉ thêm broker. Cần ngay thì gọi sync, không thì trả `202`.",
         {
           t: "Coi broker là thứ \"luôn sống\".",
           why: "Broker chết thì mọi producer cùng lỗi, nên cần replication và outbox giữ event tới khi gửi được.",

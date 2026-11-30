@@ -6,7 +6,7 @@ BK.topic({
   goal: "Dùng CAS đúng chỗ và biết bài toán ABA",
   needs: ["conc-race-condition"],
   tldr: {
-    t: "**Atomic**: thread khác chỉ thấy trước hoặc sau, không thấy giữa chừng. **CAS** ghi chỉ khi ô nhớ còn bằng giá trị đã đọc. Bẫy kinh điển: **ABA**.",
+    t: "Atomic: thread khác chỉ thấy trước hoặc sau, không thấy giữa chừng. **CAS** ghi chỉ khi ô nhớ còn bằng giá trị đã đọc. Bẫy kinh điển: **ABA**.",
     why: "So sánh và ghi là một bước nên khe check-then-act biến mất (https://pkg.go.dev/sync/atomic). Người thua chỉ thử lại, không ai ngủ chờ lock.",
   },
   story: {
@@ -37,19 +37,19 @@ BK.topic({
       why: "Hàm tính có thể chạy nhiều lần, nên không được gửi email hay làm gì không lặp lại được.",
     },
     {
-      t: "**Lock-free không luôn nhanh hơn.** Tranh chấp thấp thì CAS rẻ hơn lock; tranh chấp cao thì CAS thất bại liên tục, các core tranh một cache line.",
+      t: "**Lock-free không luôn nhanh hơn.** Tranh chấp thấp thì CAS rẻ hơn lock; cao thì CAS thất bại liên tục, các core giành cache line.",
       why: "`LongAdder` chia counter nhiều ô, throughput cao hơn khi tranh chấp cao, đổi lại tốn bộ nhớ (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html).",
     },
     {
-      t: "**Lock-free**: luôn có **ít nhất một** thread tiến triển. **Wait-free**: **mọi** thread xong trong số bước hữu hạn.",
+      t: "Lock-free: luôn có **ít nhất một** thread tiến triển. Wait-free: **mọi** thread xong trong số bước hữu hạn.",
       why: "Lock-free chịu được thread bị dừng giữa chừng. Thread giữ lock bị dời khỏi CPU thì mọi thread khác chờ.",
     },
     {
-      t: "**ABA**: giá trị đổi A → B → A giữa lúc đọc và lúc CAS, CAS vẫn thành công. Stack lock-free mất phần tử; số dư 100 → 50 → 100 qua hai giao dịch.",
+      t: "**ABA**: A → B → A giữa đọc và CAS, CAS vẫn thành công. Stack lock-free mất node; số dư 100 → 50 → 100 qua hai giao dịch.",
       why: "CAS chỉ so giá trị. Sửa bằng version tăng mỗi lần ghi, như `AtomicStampedReference` hay cột `version` trong DB.",
     },
     {
-      t: "**Hai biến atomic không thành một thao tác atomic.** Bất biến nhiều biến cần lock, hoặc gói vào object bất biến rồi CAS một tham chiếu.",
+      t: "**Hai biến atomic không thành một thao tác atomic.** Bất biến nhiều biến cần lock, hoặc gói vào object bất biến rồi CAS tham chiếu.",
       why: "Khoảng giữa hai thao tác là khe check-then-act như bài `conc-race-condition`.",
     },
     {
@@ -74,7 +74,7 @@ BK.topic({
             why: "Không sửa tại chỗ nên không có trạng thái nửa cũ nửa mới.",
           },
           ["Nhiều biến ràng buộc, hoặc chờ điều kiện", "Lock (`threading.Lock`, `ReentrantLock`)", "CAS không bao nhiều biến, không ngủ chờ"],
-          ["Python, nhiều thread tăng một số", "`with lock: n += 1`, hoặc đếm riêng rồi cộng", "Không có atomic int"],
+          ["Python, nhiều thread tăng một số", "`with lock: n += 1`; đếm riêng rồi cộng", "Không có atomic int"],
         ],
       },
     },

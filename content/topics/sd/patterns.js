@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "Bài nào cũng trông mới lạ, thiết kế lại từ đầu thì dễ sót vấn đề cốt lõi và hết giờ.",
-    idea: "Phần lớn bài lặp lại vài vấn đề: realtime, việc chạy lâu, contention, đọc nhiều, ghi nhiều, file lớn, nhiều bước, tìm gần.",
+    idea: "Bài thường lặp lại vài vấn đề: realtime, việc chạy lâu, contention, đọc nhiều, ghi nhiều, file lớn, nhiều bước, tìm gần.",
     tradeoff: "Áp pattern máy móc dễ thêm thành phần thừa; lock giảm throughput, saga phức tạp, replica có lag.",
   },
   table: {
@@ -60,9 +60,9 @@ BK.topic({
       t: "**Pessimistic locking** — khoá dòng, người sau xếp hàng. Đúng nhưng dễ nghẽn khi xung đột nhiều.",
       why: "`SELECT ... FOR UPDATE` giữ lock tới hết transaction. Mỗi người chờ giữ một kết nối, dễ cạn pool hoặc deadlock.",
     },
-    "**Read replicas** — ghi qua primary, đọc chia ra replica. Replica nhận bất đồng bộ, trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy dữ liệu cũ.",
+    "**Read replicas** — ghi vào primary, đọc từ replica. Replica trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy bản cũ.",
     {
-      t: "**Geohash** — (lat, long) thành chuỗi; prefix chung là gần nhau, dùng B-Tree thường. Điểm sát biên ô có prefix khác, nên tra thêm 8 ô láng giềng.",
+      t: "**Geohash** — (lat, long) thành chuỗi; chung prefix là gần nhau, index B-Tree thường. Điểm sát biên có prefix khác, nên tra thêm 8 ô kề.",
       why: "Mỗi ký tự thêm thu nhỏ ô chứa điểm, nên tìm gần thành query prefix (`LIKE 'w3gv%'`).",
     },
     {

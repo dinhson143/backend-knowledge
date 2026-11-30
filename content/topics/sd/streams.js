@@ -10,7 +10,7 @@ BK.topic({
     why: "Log không bị xoá khi đọc, offset thuộc từng group. Lưu đủ event thì trạng thái lúc nào cũng tính lại được.",
   },
   story: {
-    problem: "Queue xoá message sau khi đọc, nên service thứ hai không có event, consumer có bug không xử lý lại được hôm qua.",
+    problem: "Queue xoá message sau khi đọc, nên service thứ hai không có event, consumer lỗi không xử lý lại được hôm qua.",
     idea: "Ghi event vào log append-only giữ theo retention; mỗi group chỉ nhớ offset của mình, tua lại được.",
     tradeoff: "Tốn storage, thứ tự chỉ trong partition; Event Sourcing làm query trạng thái khó hơn và phải hỗ trợ schema cũ mãi.",
   },

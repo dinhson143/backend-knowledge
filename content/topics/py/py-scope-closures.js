@@ -32,15 +32,15 @@ BK.topic({
         why: "`partial` chốt tham số lúc tạo, không lộ tham số mặc định (https://docs.python.org/3/library/functools.html).",
       },
       {
-        cells: ["Gán làm tên thành local", "`x = 10` rồi `def foo(): print(x); x = 1` và gọi `foo()`", "`UnboundLocalError: cannot access local variable 'x' where it is not associated with a value`"],
+        cells: ["Gán làm tên thành local", "`x = 10`; `def foo(): print(x); x = 1`; `foo()`", "`UnboundLocalError: cannot access local variable 'x' where it is not associated with a value`"],
         why: "Có `x = 1` nên `x` là local cả hàm; `x += 1` cũng vậy (https://docs.python.org/3/faq/programming.html). `UnboundLocalError` là subclass của `NameError` (https://docs.python.org/3/reference/executionmodel.html).",
       },
       {
-        cells: ["`nonlocal` cho closure có trạng thái", "Hàm `counter()` gán `n = 0`, bên trong định nghĩa `def inc(): nonlocal n; n += 1; return n` rồi `return inc`", "1, 2, 3; `inc.__code__.co_freevars` → `('n',)`"],
+        cells: ["`nonlocal` cho closure có trạng thái", "`counter()`: `n = 0`, `def inc(): nonlocal n; n += 1; return n`, `return inc`", "1, 2, 3; `inc.__code__.co_freevars` → `('n',)`"],
         why: "Hàm bao không có binding thì `SyntaxError` ngay lúc compile (https://docs.python.org/3/reference/executionmodel.html). Thiếu `nonlocal` thì `n += 1` gây `UnboundLocalError`.",
       },
       {
-        cells: ["Mutate thì không cần `nonlocal`", "Hàm `outer()` gán `items = []`, bên trong định nghĩa `def add(x): items.append(x); return items` rồi `return add`", "`add(1); add(2)` → `[1, 2]`"],
+        cells: ["Mutate thì không cần `nonlocal`", "`outer()`: `items = []`, `def add(x): items.append(x); return items`, `return add`", "`add(1); add(2)` → `[1, 2]`"],
         why: "`append` chỉ đọc tên rồi sửa object. `nonlocal`/`global` chỉ cần khi **gán lại** tên.",
       },
     ],

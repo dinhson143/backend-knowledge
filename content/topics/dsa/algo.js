@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận dạng pattern thuật toán từ đề bài",
   needs: ["ds"],
   tldr: {
-    t: "Đọc dấu hiệu đề: **sorted** thì binary search hoặc two pointers; **ngắn nhất không trọng số** thì BFS; **mọi tổ hợp** thì backtracking; **subproblem chồng nhau** thì DP.",
+    t: "Đọc dấu hiệu đề: **sorted** thì binary search hoặc two pointers; ngắn nhất không trọng số thì BFS; mọi tổ hợp thì backtracking; **subproblem chồng nhau** thì DP.",
     why: "Mỗi dấu hiệu trỏ tới một tính chất mà kỹ thuật khai thác được. Ví dụ sorted cho phép loại nửa không gian tìm kiếm.",
   },
   story: {
@@ -53,7 +53,7 @@ BK.topic({
       why: "Partition hoán đổi trong mảng nhưng stack đệ quy vẫn tốn O(log n). Pivot tệ đẩy lên O(n²).",
     },
     "**Selection / Insertion / Bubble sort**: O(n²). Insertion vẫn nhanh trên mảng gần sắp xếp vì vòng trong dừng sớm.",
-    "**Linear search** O(n), **binary search** O(log n) nhưng cần sort O(n log n) trước, chỉ đáng khi tra nhiều lần.",
+    "**Linear search** O(n) (https://docs.python.org/3/builtins/time-complexity.html), **binary search** O(log n) nhưng cần sort O(n log n) trước, chỉ đáng khi tra nhiều lần (https://docs.python.org/3/library/bisect.html).",
     {
       t: "+ Pattern hay gặp thêm: Two pointers, Sliding window, Prefix sum, Monotonic stack, Topological sort, Union-Find.",
       why: "Chúng biến O(n²) thành O(n) bằng cách tái dùng việc đã làm. Topo sort và Union-Find giải bài phụ thuộc và nhóm liên thông.",

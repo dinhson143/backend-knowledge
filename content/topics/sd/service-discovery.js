@@ -6,7 +6,7 @@ BK.topic({
   goal: "Cho service tìm instance đang sống của nhau bằng registry, load balancer hoặc DNS",
   needs: ["lb-gateway-cdn", "sync-vs-async-comm"],
   tldr: {
-    t: "Instance lên xuống liên tục, mỗi lần IP mới. **Registry** giữ danh sách instance sống; tra theo **client-side** (client tự chọn) hoặc **server-side** (qua router). Kubernetes có sẵn cả hai.",
+    t: "Instance lên xuống liên tục, mỗi lần IP mới. Registry giữ danh sách instance sống; tra theo **client-side** (client tự chọn) hoặc **server-side** (qua router). Kubernetes có sẵn cả hai.",
     why: "Registry là \"a database of services, their instances and their locations\" và phải HA (https://microservices.io/patterns/service-registry.html). Không có nó thì IP viết cứng, đổi IP là gọi vào chỗ trống.",
   },
   story: {
@@ -43,7 +43,7 @@ BK.topic({
       why: "Registry chết là cả hệ không tìm được nhau. Cache chỉ là lớp đệm vì dữ liệu cũ dần.",
     },
     {
-      t: "**Vì sao không chỉ DNS round-robin**: DNS hay bị cache quá TTL, có app tra một lần rồi cache mãi, TTL thấp tạo tải lớn lên DNS.",
+      t: "**DNS round-robin chưa đủ**: DNS hay bị cache quá TTL, có app tra một lần rồi giữ mãi, TTL thấp thì tải DNS lớn.",
       why: "Kubernetes nêu ba lý do này và chọn virtual IP + proxy (https://kubernetes.io/docs/reference/networking/virtual-ips/).",
     },
     {
@@ -59,7 +59,7 @@ BK.topic({
       why: "Client tự dùng cả tập IP hoặc round-robin trong đó (https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/).",
     },
     {
-      t: "**gRPC qua ClusterIP dồn hết vào một pod.** ClusterIP chọn pod **lúc mở kết nối**, mà gRPC dùng một kết nối HTTP/2 dài. Sửa: headless + client-side LB, hoặc proxy L7.",
+      t: "**gRPC dồn vào một pod.** ClusterIP chọn pod **lúc kết nối**, gRPC giữ một kết nối HTTP/2 dài. Sửa: headless + client-side LB, hoặc proxy L7.",
       why: "kube-proxy không nhìn từng stream HTTP/2 (https://grpc.io/blog/grpc-load-balancing/). Dấu hiệu: scale 3 lên 10 pod mà chỉ 3 pod bận CPU.",
     },
   ],
@@ -99,7 +99,7 @@ BK.topic({
           t: "Pod đang tắt vẫn nhận request trong vài giây.",
           why: "Rút khỏi EndpointSlice và gửi `SIGTERM` diễn ra cùng lúc, kube-proxy cập nhật sau. App phải phục vụ thêm một lúc hoặc dùng `preStop` (xem `deployment-safety`).",
         },
-        "Client cache danh sách instance mà không bao giờ làm mới: instance mới không nhận tải, instance chết vẫn bị gọi. Làm mới định kỳ và khi gọi lỗi.",
+        "Cache danh sách instance mà không làm mới: instance mới không nhận tải, instance chết vẫn bị gọi. Làm mới định kỳ và khi lỗi.",
         "Health check của registry chỉ kiểm process còn sống. Nên kiểm **readiness** (nhận request được không), không chỉ liveness.",
       ],
     },

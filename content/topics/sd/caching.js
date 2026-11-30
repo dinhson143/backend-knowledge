@@ -22,11 +22,11 @@ BK.topic({
         why: "Chỉ trả lời khi cả hai đã ghi xong, nên lần đọc sau luôn thấy giá trị mới.",
       },
       {
-        cells: ["Write-Around", "Ghi thẳng DB, bỏ qua cache", "Cache không bị chiếm bởi dữ liệu ít đọc", "Lần đọc đầu miss"],
+        cells: ["Write-Around", "Ghi thẳng DB, bỏ qua cache", "Cache không chứa dữ liệu ít đọc", "Lần đọc đầu miss"],
         why: "Dữ liệu chỉ vào cache khi có người đọc thật.",
       },
       {
-        cells: ["Write-Back", "Ghi cache, trả lời, ghi DB sau", "Ghi cực nhanh", "Cache chết trước khi flush là mất dữ liệu"],
+        cells: ["Write-Back", "Ghi cache, trả lời, ghi DB sau", "Ghi cực nhanh", "Cache chết trước flush là mất dữ liệu"],
         why: "Trong lúc chờ flush, bản duy nhất của dữ liệu nằm trong RAM.",
       },
     ],
@@ -56,7 +56,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói rõ: cache **cái gì**, **key** nào, **TTL** bao lâu, **xoá khi nào**.",
+    "Nói rõ: cache cái gì, key nào, **TTL** bao lâu, **xoá khi nào**.",
   ],
   diagrams: [
     {

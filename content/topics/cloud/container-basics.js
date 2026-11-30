@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích container khác VM nhờ namespace, cgroup và image nhiều layer",
   needs: ["networking"],
   tldr: {
-    t: "Container là **một process Linux** được **namespace** cho thấy thế giới riêng và **cgroup** giới hạn tài nguyên. Filesystem đến từ **image** nhiều layer chỉ đọc. Mọi container trên máy **dùng chung kernel**.",
+    t: "Container là **một process Linux**: namespace cho thế giới riêng, cgroup giới hạn tài nguyên. Filesystem là các layer image chỉ đọc. Container cùng máy **dùng chung kernel**.",
     why: "Không có gì phải boot: tạo container chỉ là tạo process trong namespace mới và gắn cgroup (https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/). Chung kernel nên lỗ hổng kernel có thể cho container thoát ra host.",
   },
   story: {
@@ -67,7 +67,7 @@ BK.topic({
             cells: ["IPC", "System V IPC, POSIX message queue", "Shared memory không lọt giữa container"],
           },
           {
-            cells: ["User", "UID/GID", "root bên trong có thể là user thường ngoài"],
+            cells: ["User", "UID/GID", "root trong có thể là user thường ngoài"],
             why: "Thoát container cũng chỉ có quyền user thường. Docker **không bật mặc định** (https://docs.docker.com/engine/security/), nên vẫn chạy app bằng user không phải root.",
           },
           {
@@ -85,7 +85,7 @@ BK.topic({
           why: "Theo tài liệu cgroup v2, chạm trần mà không giảm được thì OOM killer chạy (https://docs.kernel.org/admin-guide/cgroup-v2.html); vượt `memory.high` chỉ bị throttle. Ví dụ của Kubernetes cho thấy `exitCode: 137` và kubelet restart liên tục (https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/).",
         },
         {
-          t: "**CPU**: `cpu.max` dạng `$MAX $PERIOD` (mặc định 100 ms). Hết quota thì bị **throttle** tới chu kỳ sau, **không bị kill**.",
+          t: "CPU: `cpu.max` dạng `$MAX $PERIOD` (mặc định 100 ms). Hết quota thì bị **throttle** tới chu kỳ sau, **không bị kill**.",
           why: "Hệ quả: p99 tăng vọt dù CPU trung bình thấp. `cpu.weight` (mặc định 100) chỉ chia tỉ lệ khi tranh nhau, không phải trần.",
         },
         {
@@ -123,7 +123,7 @@ BK.topic({
       title: "Chuẩn OCI và ai chạy container",
       points: [
         {
-          t: "**OCI** có ba spec: **image-spec** (định dạng), **runtime-spec** (chạy bundle thành container), **distribution-spec** (API registry).",
+          t: "**OCI** có ba spec: image-spec (định dạng), runtime-spec (chạy bundle thành container), distribution-spec (API registry).",
           why: "Nhờ chuẩn chung, image build bằng Docker chạy trên containerd, Podman, Kubernetes và đẩy lên ECR, GHCR, Docker Hub (https://opencontainers.org/about/overview/).",
         },
         {
@@ -140,7 +140,7 @@ BK.topic({
       title: "Bảo mật ở mức cần nói trong phỏng vấn",
       points: [
         {
-          t: "Root trong container **bớt quyền hơn** root thật (Docker bỏ capability không cần), nhưng vẫn là UID 0 trên kernel chung nếu không có user namespace.",
+          t: "Root trong container **bớt quyền hơn** root thật (Docker bỏ capability thừa), nhưng vẫn là UID 0 trên kernel chung nếu thiếu user namespace.",
           why: "Nguồn: https://docs.docker.com/engine/security/. Lỗ hổng kernel hay mount sai (`/var/run/docker.sock`, `--privileged`) vẫn biến nó thành root trên host.",
         },
         {

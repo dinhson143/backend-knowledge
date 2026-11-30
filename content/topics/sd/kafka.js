@@ -38,7 +38,7 @@ BK.topic({
             why: "Partitioner hash key (murmur2) rồi chia lấy dư cho N. Đổi N thì key cũ chạy sang partition khác.",
           },
           {
-            cells: ["Consumer group", "Nhóm consumer chia nhau partition", "1 partition 1 consumer; group khác đọc độc lập"],
+            cells: ["Consumer group", "Nhóm consumer chia nhau partition", "1 partition 1 consumer; group khác đọc riêng"],
             why: "Hai consumer cùng group đọc chung partition sẽ giành message và phá thứ tự. Mỗi group có offset riêng.",
           },
           {

@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Client gọi `POST /charges` 100.000đ, timeout rồi thử lại; lần đầu đã trừ tiền, lần hai trừ thêm.",
     idea: "Client gắn một key cho mỗi thao tác logic; server ghi key cùng kết quả trong cùng transaction với nghiệp vụ.",
-    tradeoff: "Thêm bảng key ở mọi thao tác có side effect, chính sách hết hạn, và xử lý hai request cùng key đồng thời.",
+    tradeoff: "Thêm bảng key cho mọi thao tác có side effect, chính sách hết hạn, xử lý hai request cùng key đồng thời.",
   },
   table: {
     head: ["Thao tác", "Tự nhiên idempotent?", "Gửi lại an toàn khi nào"],
@@ -37,11 +37,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Key do client sinh**, một key cho một thao tác logic, giữ nguyên qua mọi lần retry. Stripe gợi ý UUID v4, tối đa 255 ký tự, không dùng email làm key (https://docs.stripe.com/api/idempotent_requests).",
+      t: "**Key do client sinh**, mỗi thao tác logic một key, giữ qua mọi retry. Stripe: UUID v4, tối đa 255 ký tự, không dùng email (https://docs.stripe.com/api/idempotent_requests).",
       why: "Sinh key mới mỗi lần retry thì mỗi lần là một thao tác mới.",
     },
     {
-      t: "**Server lưu** key, fingerprint request, trạng thái và response. Stripe lưu kết quả lần đầu sau khi endpoint bắt đầu chạy, kể cả `500`; lỗi validate thì không lưu.",
+      t: "**Server lưu** key, fingerprint request, trạng thái và response. Stripe lưu kết quả lần đầu, kể cả `500`; lỗi validate thì không lưu.",
       why: "Lần gửi lại phải nhận đúng câu trả lời cũ (id charge) để client đi tiếp. Request bị từ chối ở validate chưa gây side effect.",
     },
     {
@@ -53,7 +53,7 @@ BK.topic({
       why: "Trả kết quả cũ thì client tưởng thao tác mới đã chạy. Lưu hash body để so.",
     },
     {
-      t: "**Hai request cùng key đồng thời** — (a) `INSERT` key trong transaction nghiệp vụ: request sau chờ rồi nhận lỗi trùng khoá; (b) commit dòng “đang xử lý” trước: request sau nhận `409`.",
+      t: "**Cùng key đồng thời** — (a) `INSERT` key trong transaction: request sau chờ, lỗi trùng khoá; (b) commit “đang xử lý” trước: request sau nhận `409`.",
       why: "Check-then-act cho cả hai cùng chạy. PostgreSQL bắt transaction chèn trùng chờ bên giữ key xong (https://www.postgresql.org/docs/current/index-unique-checks.html); cách (b) phải dọn dòng bỏ dở.",
     },
     {
@@ -61,7 +61,7 @@ BK.topic({
       why: "Thời hạn phải dài hơn cửa sổ retry dài nhất, kể cả retry từ queue sau nhiều giờ.",
     },
     {
-      t: "**Consumer (queue, Kafka)** — dedupe theo message id bằng `INSERT … ON CONFLICT DO NOTHING` cùng transaction với kết quả. Kafka EOS (`enable.idempotence`, `acks=all`, `read_committed`) chỉ phủ bên trong Kafka (https://kafka.apache.org/44/configuration/producer-configs/).",
+      t: "**Consumer** — dedupe message id bằng `INSERT … ON CONFLICT DO NOTHING` cùng transaction với kết quả. Kafka EOS (`enable.idempotence`, `acks=all`, `read_committed`) chỉ phủ trong Kafka (https://kafka.apache.org/44/configuration/producer-configs/).",
       why: "Crash sau khi ghi Postgres, trước khi commit offset, thì message được đọc lại. Lưu offset cùng chỗ với output (https://kafka.apache.org/44/design/design/#message-delivery-semantics).",
     },
   ],
@@ -85,13 +85,13 @@ BK.topic({
     },
   ],
   tips: [
-    "Client timeout rồi gửi lại: key do client sinh → lưu key + response cùng transaction → so payload → xử lý đồng thời → hết hạn key.",
+    "Client timeout rồi gửi lại: nói lần lượt key do client sinh, lưu key + response cùng transaction, so payload, xử lý đồng thời, hết hạn key.",
     "Đừng hứa exactly-once; nói “at-least-once delivery + idempotent processing = **effectively-once**”.",
   ],
   cards: [
     [
       "Vì sao ghi key và nghiệp vụ cùng transaction?",
-      "Ghi riêng thì crash ở giữa để lại tiền đã trừ mà không có key (retry trừ lần hai), hoặc key có mà thao tác chưa chạy.",
+      "Ghi riêng, crash giữa chừng để lại tiền đã trừ nhưng thiếu key (retry trừ lần hai), hoặc có key mà thao tác chưa chạy.",
     ],
     [
       "Cùng key nhưng body khác thì sao?",

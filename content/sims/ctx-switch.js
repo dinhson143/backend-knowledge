@@ -17,25 +17,25 @@ BK.sim({
       name: "Hai thread cùng process",
       steps: [
         {
-          note: "Dữ liệu tới socket của B. Ngắt từ card mạng, kernel đưa B vào hàng Ready.",
+          note: "Card mạng ngắt báo dữ liệu tới socket của B, kernel đưa B vào hàng Ready.",
           msgs: [["NIC", "K", "interrupt: có gói tin"], ["K", "B", "đánh thức", "ok"]],
           set: { B: "ready", K: "ready: B" },
           detail: "B chỉ chuyển từ Blocked sang Ready, chưa chạy. A giữ CPU tới khi hết time slice hoặc tự nhường.",
         },
         {
-          note: "Timer interrupt: A hết time slice. CPU nhảy vào kernel.",
+          note: "A hết time slice, timer interrupt đưa CPU vào kernel.",
           msgs: [["CPU", "K", "timer interrupt", "warn"]],
           set: { A: "bị ngắt", CPU: "trong kernel" },
           detail: "Phần cứng tự lưu một phần thanh ghi của A lên kernel stack và vào kernel mode. Không có timer, một vòng lặp vô tận sẽ giữ CPU mãi.",
         },
         {
-          note: "Scheduler chọn B. Lưu thanh ghi, PC, stack pointer của A; nạp của B.",
+          note: "Scheduler chọn B, lưu thanh ghi, PC, stack pointer của A rồi nạp của B.",
           msgs: [["K", "A", "lưu context A"], ["K", "B", "nạp context B", "ok"]],
           set: { A: "ready (involuntary)", B: "running", K: "ready: A", CPU: "chạy B · cache: vẫn A" },
           detail: "Context switch **involuntary**: A không muốn dừng. Cùng process nên **không đổi bảng trang** và TLB vẫn đúng cho B, nhưng cache vẫn chứa dữ liệu của A.",
         },
         {
-          note: "B chạy, đọc dữ liệu socket. Lần đầu chạm dữ liệu của nó: cache miss.",
+          note: "B đọc dữ liệu socket và cache miss vì lần đầu chạm dữ liệu này.",
           msgs: [["B", "CPU", "đọc buffer, xử lý"]],
           set: { CPU: "chạy B · cache: A → B" },
           bad: ["CPU"],
@@ -71,7 +71,7 @@ BK.sim({
           msgs: [["P", "CPU", "truy cập bộ nhớ"], ["CPU", "K", "TLB miss → đi page table", "warn"]],
           set: { CPU: "chạy P · TLB + cache lạnh" },
           bad: ["CPU"],
-          lesson: "Process ↔ process đắt hơn thread ↔ thread vì phải đổi bảng trang; coroutine ↔ coroutine rẻ nhất vì không vào kernel.",
+          lesson: "Đổi process đắt hơn đổi thread vì phải đổi bảng trang, đổi coroutine rẻ nhất vì không vào kernel.",
           detail: "Mỗi TLB miss phải đi qua page table trong RAM, thêm vài lần truy cập bộ nhớ cho một lệnh đọc. Vì vậy nhiều process đổi CPU liên tục chạy kém hơn cùng số thread, và kém xa event loop hay goroutine.",
         },
       ],

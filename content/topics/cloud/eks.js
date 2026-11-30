@@ -6,7 +6,7 @@ BK.topic({
   goal: "Hiểu EKS quản lý gì, bạn quản lý gì và scale 2 lớp",
   needs: ["ecs", "k8s-core"],
   tldr: {
-    t: "EKS là **Kubernetes do AWS quản lý**: AWS chạy control plane đa AZ, tính phí theo giờ mỗi cluster. Mạnh ở hệ sinh thái và chạy được ngoài AWS, đổi lại vận hành phức tạp hơn ECS.",
+    t: "EKS là **Kubernetes do AWS quản lý**: control plane đa AZ, phí theo giờ mỗi cluster. Hệ sinh thái mạnh, chạy được ngoài AWS; vận hành phức tạp hơn ECS.",
     why: "API server và etcd là thành phần riêng của mỗi cluster nên AWS tính phí. API chuẩn nên manifest, Helm chart mang sang GKE/AKS được, kèm toàn bộ độ phức tạp của Kubernetes.",
   },
   story: {
@@ -31,7 +31,7 @@ BK.topic({
           {
             cells: [
               "Managed node group",
-              "EKS quản ASG; bạn chọn instance, cập nhật AMI",
+              "EKS quản ASG; bạn chọn instance, nâng AMI",
               "Vẫn trả EC2; rolling update tự động",
             ],
             why: "EKS tạo node mới, cordon, evict pod theo PodDisruptionBudget, rồi xoá node cũ.",
@@ -48,7 +48,7 @@ BK.topic({
             cells: [
               "Auto Mode",
               "AWS quản cả node (dựa trên Karpenter)",
-              "Ít vận hành nhất; có phí quản lý thêm",
+              "Ít vận hành nhất; thêm phí quản lý",
             ],
             why: "AWS chạy sẵn Karpenter, VPC CNI, CoreDNS, tự chọn, vá, thay node. Phí tính thêm theo mỗi instance, trên giá EC2.",
           },
@@ -56,7 +56,7 @@ BK.topic({
             cells: [
               "Karpenter",
               "Bạn cài (có sẵn trong Auto Mode)",
-              "Tạo node vừa khít pod Pending trong khoảng một phút",
+              "Tạo node khít pod Pending, khoảng một phút",
             ],
             why: "Cluster Autoscaler chỉ tăng size node group có sẵn; Karpenter đọc yêu cầu pod rồi gọi EC2 Fleet API chọn instance. Nó cũng gom pod để xoá node thừa (consolidation).",
           },
@@ -109,7 +109,7 @@ BK.topic({
           why: "Access Entries quản qua EKS API nên không lo sửa nhầm `aws-auth` rồi khoá cả admin ra ngoài.",
         },
         {
-          t: "**Pod gọi AWS**: gắn IAM role cho ServiceAccount qua **EKS Pod Identity** hoặc **IRSA**. Không đặt access key trong pod.",
+          t: "Pod gọi AWS: gắn IAM role cho ServiceAccount qua **EKS Pod Identity** hoặc **IRSA**. Không đặt access key trong pod.",
           why: "Pod Identity không cần OIDC provider và trust policy từng cluster như IRSA. Agent là DaemonSet nên pod Fargate phải dùng IRSA (https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html).",
         },
         {

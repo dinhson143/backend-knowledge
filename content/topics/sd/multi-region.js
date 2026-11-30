@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn chiến lược DR theo RPO/RTO và chạy hệ thống trên nhiều region",
   needs: ["replication", "lb-gateway-cdn"],
   tldr: {
-    t: "Multi-region để sống sót khi mất cả region (DR) hoặc cho latency thấp toàn cầu. Đo bằng **RPO** (mất bao nhiêu dữ liệu) và **RTO** (ngừng bao lâu). Bốn mức: backup, pilot light, warm standby, active/active.",
+    t: "Multi-region để sống sót khi mất region hoặc giảm latency toàn cầu. **RPO**: mất bao nhiêu dữ liệu; **RTO**: ngừng bao lâu. Bốn mức: backup, pilot light, warm standby, active/active.",
     why: "Gọi chéo region chậm theo khoảng cách, nên không thể đồng bộ mọi lần ghi mà vẫn nhanh. Phải chọn: ghi chờ region khác (RPO gần 0, chậm) hay bất đồng bộ (nhanh, mất vài giây dữ liệu).",
   },
   story: {
@@ -37,19 +37,19 @@ BK.topic({
   },
   points: [
     {
-      t: "**Định nghĩa** (AWS): **RTO** là độ trễ tối đa từ lúc gián đoạn tới lúc phục hồi; **RPO** là thời gian tối đa kể từ điểm khôi phục dữ liệu gần nhất (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html).",
+      t: "**RTO** (AWS): tối đa bao lâu từ gián đoạn tới phục hồi. **RPO**: tối đa bao lâu kể từ điểm khôi phục gần nhất (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html).",
       why: "Nghiệp vụ quyết định hai con số: thanh toán cần RPO gần 0, thống kê nội bộ chịu mất một ngày. Đừng chọn DR đắt hơn thiệt hại nó phòng.",
     },
     {
-      t: "**Ghi khi active/active**: **write global** (mọi ghi về một region), **write local** (ghi gần, giải xung đột), **write partitioned** (mỗi bản ghi có region \"nhà\" theo `user_id`).",
+      t: "**Ghi active/active**: write global (mọi ghi về một region), write local (ghi gần, giải xung đột), write partitioned (bản ghi có region \"nhà\" theo `user_id`).",
       why: "Global nhất quán nhưng user xa ghi chậm. Local nhanh nhưng cần last-writer-wins; partitioned tránh xung đột vì mỗi bản ghi chỉ một nơi ghi.",
     },
     {
-      t: "**Replication bất đồng bộ quyết định RPO**: Aurora Global Database ghi ở region chính, sang tối đa 10 region phụ, trễ thường dưới 1 giây. DynamoDB MREC ghi mọi region, last writer wins.",
+      t: "**Async quyết định RPO.** Aurora Global Database: ghi một region, tối đa 10 region phụ, trễ thường < 1 giây. DynamoDB MREC ghi mọi region, LWW.",
       why: "Region chết trước khi kịp gửi thì mất phần đó: RPO bằng độ trễ replication, MREC thường vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
     },
     {
-      t: "**RPO bằng 0 có giá**: DynamoDB MRSC ghi đồng bộ sang ít nhất một region, cần đúng 3 region (hoặc 2 + witness), không hỗ trợ transaction.",
+      t: "**RPO bằng 0 có giá**: DynamoDB MRSC ghi đồng bộ sang ít nhất một region, cần đúng 3 region (hoặc 2 + witness), không có transaction.",
       why: "Mỗi lần ghi chịu ít nhất một round-trip chéo region. Hai nơi thì không phân biệt được \"bên kia chết\" với \"mạng đứt\".",
     },
     {
@@ -57,7 +57,7 @@ BK.topic({
       why: "Replication gửi theo từng item, không theo transaction.",
     },
     {
-      t: "**Chuyển traffic**: DNS failover (Route 53), anycast (Global Accelerator), origin failover ở CDN. Chỉ dùng **data plane**, kích hoạt **thủ công** với các bước đã tự động.",
+      t: "**Chuyển traffic**: DNS failover (Route 53), anycast (Global Accelerator), origin failover ở CDN. Chỉ dùng data plane, **bấm tay** rồi các bước tự chạy.",
       why: "Control plane có thể hỏng cùng region. Failover nhầm vì báo động giả cũng làm mất dữ liệu chưa kịp sang.",
     },
     {

@@ -29,11 +29,11 @@ BK.topic({
         why: "Giữ 10 ReplicaSet cũ (`revisionHistoryLimit`), báo thất bại sau `progressDeadlineSeconds` 600 (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Chi tiết ở `k8s-core`.",
       },
       {
-        cells: ["Blue/green", "Dựng môi trường mới cạnh cũ, chuyển router", "Chuyển router về blue, gần tức thì", "Gấp đôi tài nguyên; vẫn cần schema tương thích"],
+        cells: ["Blue/green", "Dựng môi trường mới cạnh cũ, chuyển router", "Chuyển router về blue, gần tức thì", "Gấp đôi tài nguyên; cần schema tương thích"],
         why: "Blue vẫn chạy nguyên nên rollback chỉ là đảo router (https://sre.google/workbook/canarying-releases/). Hai môi trường cùng ghi một DB.",
       },
       {
-        cells: ["Canary", "Phần nhỏ traffic, so với đối chứng, tăng dần", "Rút canary; ít user bị ảnh hưởng", "Cần metric theo phiên bản, đủ traffic"],
+        cells: ["Canary", "Phần nhỏ traffic, so đối chứng, tăng dần", "Rút canary; ít user bị ảnh hưởng", "Cần metric theo phiên bản, đủ traffic"],
         why: "Thiệt hại tỉ lệ với phần traffic tiếp xúc. So SLI giữa canary và đối chứng, đừng so trước–sau vì thời gian gây nhiễu.",
       },
       {
@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Expand/contract** — expand thêm cái mới cạnh cái cũ, migrate chuyển dần, contract xoá cái cũ (https://martinfowler.com/bliki/ParallelChange.html).",
-      why: "Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill theo lô; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
+      why: "Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
     },
     {
       t: "**Migration bảng lớn có thể khoá bảng** — `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; `DEFAULT` volatile như `clock_timestamp()` viết lại cả bảng (https://www.postgresql.org/docs/current/sql-altertable.html). Index dùng `CREATE INDEX CONCURRENTLY` (https://www.postgresql.org/docs/current/sql-createindex.html).",
@@ -68,7 +68,7 @@ BK.topic({
       why: "Message trong Kafka sống lâu hơn lần deploy. Protobuf không đổi số hiệu trường, trường đã xoá phải `reserved` (https://protobuf.dev/programming-guides/proto3/).",
     },
     {
-      t: "**Rollback luôn khả thi** — giữ artifact bản trước, migration chỉ thêm khi đi cùng code mới, tự rollback khi canary vượt ngưỡng (ECS circuit breaker, Kubernetes progress deadline).",
+      t: "**Rollback luôn khả thi** — giữ artifact cũ, migration cùng code mới chỉ thêm, canary vượt ngưỡng thì tự rollback (ECS circuit breaker, Kubernetes progress deadline).",
       why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được. Vì vậy contract luôn là lần deploy riêng, đi cuối.",
     },
   ],
@@ -101,7 +101,7 @@ BK.topic({
   cards: [
     [
       "Vì sao đổi tên cột không làm trong một lần deploy?",
-      "Bản cũ và mới cùng chạy khi rolling và rollback. Phải thêm cột, ghi cả hai, backfill, đọc cột mới, thôi ghi cột cũ, xoá cột cũ.",
+      "Bản cũ và mới cùng chạy khi rolling, rollback. Phải thêm cột, ghi cả hai, backfill, đọc cột mới, thôi ghi, xoá cột cũ.",
     ],
     [
       "Blue/green và canary khác nhau thế nào?",

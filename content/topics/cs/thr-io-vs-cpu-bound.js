@@ -49,7 +49,7 @@ BK.topic({
       why: "+4 giữ ít nhất 5 worker cho I/O, trần 32 tránh dùng quá tài nguyên (https://docs.python.org/3/library/concurrent.futures.html). Từ 3.13 có bản free-threaded nhưng không mặc định.",
     },
     {
-      t: "**Bẫy container**: `os.cpu_count()` trả CPU của **hệ thống**, pod 2 CPU trên node 64 core vẫn thấy 64. Ghi đè bằng `PYTHON_CPU_COUNT`; Go 1.25 tự theo CPU limit.",
+      t: "**Bẫy container**: `os.cpu_count()` trả CPU **hệ thống**, pod 2 CPU trên node 64 core thấy 64. Sửa bằng `PYTHON_CPU_COUNT`; Go 1.25 tự theo CPU limit.",
       why: "Tài liệu không nói hàm nào đọc cgroup (https://docs.python.org/3/library/os.html). Go xét CPU limit, không xét CPU request (https://go.dev/doc/go1.25).",
     },
     {

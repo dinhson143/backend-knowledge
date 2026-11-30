@@ -10,7 +10,7 @@ BK.topic({
     why: "Mặc định chọn cho hiệu năng. App phải tự biết đoạn nào là đọc–kiểm tra–ghi rồi chọn công cụ cho riêng đoạn đó.",
   },
   story: {
-    problem: "Hai request rút tiền cùng đọc số dư 100, trừ trong code rồi ghi lại: một lần rút biến mất, không lỗi nào báo.",
+    problem: "Hai request rút tiền cùng đọc số dư 100, trừ trong code rồi ghi: một lần rút biến mất, không báo lỗi.",
     idea: "Gọi đúng tên anomaly rồi chọn biện pháp rẻ nhất chặn được nó.",
     tradeoff: "Level cao hoặc khoá nhiều thì giảm concurrency, thêm deadlock hoặc lỗi serialization phải retry.",
   },
@@ -56,7 +56,7 @@ BK.topic({
       why: "Ghi tương đối gộp đọc và ghi thành một câu atomic. Version không giữ khoá, hợp khi xung đột hiếm.",
     },
     {
-      t: "**Write skew** — hai transaction đọc cùng **điều kiện** (≥ 2 bác sĩ trực), rồi mỗi bên ghi một **dòng khác nhau**.",
+      t: "**Write skew** — hai transaction đọc cùng điều kiện (≥ 2 bác sĩ trực), rồi mỗi bên ghi một **dòng khác nhau**.",
       why: "Snapshot isolation chỉ phát hiện hai bên ghi cùng một dòng. Ở đây không ai ghi đè ai.",
     },
     {

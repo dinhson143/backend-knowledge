@@ -47,11 +47,11 @@ BK.topic({
       },
       {
         cells: ["ZooKeeper", "Leader election, config, service discovery", "ZAB, ephemeral node, watch"],
-        why: "Ephemeral node biến mất khi session chết, nên phát hiện node chết. Kafka đã thay bằng KRaft, Kubernetes dùng etcd (Raft).",
+        why: "Ephemeral node biến mất khi session chết, nên phát hiện node chết (https://zookeeper.apache.org/doc/r3.9.3/zookeeperProgrammers.html). Kafka đã thay bằng KRaft, Kubernetes dùng etcd (Raft) (https://kubernetes.io/docs/concepts/overview/components/).",
       },
       {
         cells: ["Temporal", "Workflow nhiều bước bền (saga, retry dài)", "Durable execution, activity retry, timer dài"],
-        why: "Ghi mọi bước vào event history, worker crash thì replay tới chỗ dừng. \"Chờ 7 ngày rồi nhắc\" không cần cron.",
+        why: "Ghi mọi bước vào event history, worker crash thì replay tới chỗ dừng (https://docs.temporal.io/workflow-execution). \"Chờ 7 ngày rồi nhắc\" không cần cron.",
       },
       {
         cells: ["API Gateway", "Cửa vào duy nhất cho client", "Routing, auth, rate limit, không business logic"],
@@ -92,7 +92,7 @@ BK.topic({
   cards: [
     [
       "Kafka khác Redis Pub/Sub thế nào?",
-      "Kafka lưu theo retention, nhiều group, replay theo offset. Redis Pub/Sub không ai subscribe thì mất.",
+      "Kafka lưu theo retention, nhiều group, replay theo offset (https://kafka.apache.org/41/getting-started/introduction/). Redis Pub/Sub không ai subscribe thì mất (https://redis.io/docs/latest/develop/pubsub/).",
     ],
     [
       "Cassandra hợp với loại dữ liệu nào?",

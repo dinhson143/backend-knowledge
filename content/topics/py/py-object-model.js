@@ -7,7 +7,7 @@ BK.topic({
   title: "Names, Objects & Mutability",
   goal: "Giải thích biến, identity, mutability và vì sao sửa một list làm đổi list khác",
   tldr: {
-    t: "**Biến là tên gắn vào object**, không phải ô nhớ. Object có identity (`is`), type và value (`==`). Gán và truyền tham số không copy, nên hai tên có thể cùng sửa một list.",
+    t: "**Biến là tên gắn vào object**, không phải ô nhớ. Object có identity (`is`), type và value (`==`). Gán và truyền tham số không copy: hai tên cùng sửa một list.",
     why: "\"Names refer to objects\" (https://docs.python.org/3/reference/executionmodel.html); identity không đổi sau khi tạo (https://docs.python.org/3/reference/datamodel.html). Mọi bất ngờ aliasing suy ra từ đây.",
   },
   story: {
@@ -23,7 +23,7 @@ BK.topic({
         why: "\"Doing `y = x` doesn't create a copy of the list\" (https://docs.python.org/3/faq/programming.html).",
       },
       {
-        cells: ["Gán lại (rebind)", "`x = [1]; y = x; x = x + [2]; print(y)` → `[1]`", "`x + [2]` tạo list mới, `y` giữ list cũ"],
+        cells: ["Gán lại (rebind)", "`x = [1]; y = x; x = x + [2]; print(y)` → `[1]`", "`x + [2]` là list mới, `y` không đổi"],
         why: "Gán đổi chỗ tên trỏ tới, không đụng object cũ. Hầu hết bug aliasing là nhầm **rebind** với **mutate**.",
       },
       {
@@ -31,7 +31,7 @@ BK.topic({
         why: "`+=` gọi `__iadd__` nếu có, không thì `__add__` (https://docs.python.org/3/reference/datamodel.html). int, str, tuple không có `__iadd__` nên tạo object mới.",
       },
       {
-        cells: ["Truyền tham số", "`def f(l): l.append(1); l = [9]; return l` rồi `m = []; f(m); print(m)` → `[1]`", "`append` sửa object caller; `l = [9]` chỉ gán tên cục bộ"],
+        cells: ["Truyền tham số", "`def f(l): l.append(1); l = [9]; return l` rồi `m = []; f(m); print(m)` → `[1]`", "`append` sửa list caller; `l = [9]` chỉ rebind"],
         why: "\"arguments are passed by assignment\", không có call-by-reference (https://docs.python.org/3/faq/programming.html). Không phải by value vì object không bị copy.",
       },
       {
@@ -70,7 +70,7 @@ BK.topic({
       table: {
         head: ["Immutable (hashable nếu mọi phần tử bên trong hashable)", "Mutable"],
         rows: [
-          ["`int`, `float`, `bool`, `complex`, `str`, `bytes`, `tuple`, `frozenset`, `range`, `None`", "`list`, `dict`, `set`, `bytearray`, instance class tự viết, `collections.deque`"],
+          ["`int`, `float`, `bool`, `complex`, `str`, `bytes`, `tuple`, `frozenset`, `range`, `None`", "`list`, `dict`, `set`, `bytearray`, instance class riêng, `collections.deque`"],
           {
             cells: ["Dataclass `frozen=True`, `typing.NamedTuple`", "Dataclass thường, module, function"],
             why: "Instance, module, function vẫn hashable theo identity dù mutable. Chỉ thành unhashable khi có `__eq__` mà thiếu `__hash__` (https://docs.python.org/3/reference/datamodel.html).",

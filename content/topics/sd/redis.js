@@ -10,8 +10,8 @@ BK.topic({
     why: "Một thread nên `INCR` không bao giờ race. Primary ack client trước khi gửi sang replica, nên failover có thể mất write vừa ack.",
   },
   story: {
-    problem: "Truy cập lặp lại (session, đếm view, top 10) làm DB quá tải, còn cache riêng từng server thì không chia sẻ được counter hay lock.",
-    idea: "Một server dùng chung giữ dữ liệu trong RAM, có sẵn cấu trúc dữ liệu, chạy lệnh tuần tự nên vừa nhanh vừa atomic.",
+    problem: "Truy cập lặp lại (session, đếm view, top 10) làm DB quá tải; cache từng server không share được counter hay lock.",
+    idea: "Server dùng chung giữ dữ liệu trong RAM, có sẵn cấu trúc dữ liệu, chạy lệnh tuần tự nên nhanh và atomic.",
     tradeoff: "RAM đắt, persistence và replication bất đồng bộ nên có thể mất dữ liệu; một lệnh chậm chặn mọi client.",
   },
   sections: [
@@ -84,11 +84,11 @@ BK.topic({
         head: ["Pattern", "Cách làm", "Lưu ý"],
         rows: [
           {
-            cells: ["Cache-aside", "`GET` → miss → đọc DB → `SET key val EX 300`", "TTL + jitter; xoá key khi ghi"],
+            cells: ["Cache-aside", "`GET` → miss → DB → `SET key val EX 300`", "TTL + jitter; xoá key khi ghi"],
             why: "Jitter ±10% tránh nhiều key hết hạn cùng lúc. Xoá thay vì set để hai lần ghi không đặt giá trị cũ vào cache.",
           },
           {
-            cells: ["Distributed lock", "`SET lock token NX PX 30000`; nhả bằng Lua", "Failover, GC pause: cần fencing token"],
+            cells: ["Distributed lock", "`SET lock token NX PX 30000`; Lua nhả", "Failover, GC pause: cần fencing token"],
             why: "Lua so token rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock.",
           },
           {
@@ -118,7 +118,7 @@ BK.topic({
       title: "TTL & eviction",
       points: [
         {
-          t: "**TTL** — `EXPIRE key 60`. Xoá theo **lazy** (khi truy cập) + **active** (lấy mẫu định kỳ), nên RAM có thể chưa giải phóng ngay.",
+          t: "**TTL** — `EXPIRE key 60`. Xoá theo lazy (khi truy cập) + active (lấy mẫu định kỳ), nên RAM có thể chưa giải phóng ngay.",
           why: "Active lấy mẫu ~10 lần/s vì quét mọi key sẽ chặn thread chính.",
         },
       ],
@@ -137,7 +137,7 @@ BK.topic({
             cells: ["allkeys-lfu", "Đuổi key ít dùng nhất", "Có tập key hot ổn định"],
             why: "Một đợt quét nhiều key mới không đẩy được key hot ra như LRU.",
           },
-          ["volatile-lru / volatile-ttl", "Chỉ đuổi key có TTL; hết thì báo lỗi", "Trộn cache và dữ liệu cần giữ"],
+          ["volatile-lru / volatile-ttl", "Chỉ đuổi key TTL; hết thì báo lỗi", "Trộn cache và dữ liệu cần giữ"],
         ],
       },
     },
@@ -199,7 +199,7 @@ BK.topic({
           why: "`HGETALL`, `DEL` trên big key chặn main thread hàng trăm ms.",
         },
         "**Chi phí RAM** — đắt hơn SSD hàng chục lần mỗi GB, nên chỉ giữ dữ liệu nóng có TTL.",
-        "**Cache hay nguồn sự thật?** — mặc định là cache. Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` + replica.",
+        "**Cache hay nguồn sự thật?** — mặc định cache. Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` + replica.",
       ],
     },
     {

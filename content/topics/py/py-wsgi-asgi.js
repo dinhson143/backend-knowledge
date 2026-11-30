@@ -8,11 +8,11 @@ BK.topic({
   goal: "Chọn WSGI hay ASGI và tính số process, thread, event loop cho app server Python",
   needs: ["py-asyncio", "py-threading-multiprocessing"],
   tldr: {
-    t: "**WSGI**: mỗi request giữ một thread tới khi xong, đồng thời = process × thread. **ASGI**: coroutine trên **event loop**, giữ nghìn kết nối chờ I/O và WebSocket. Gunicorn cho WSGI, Uvicorn cho ASGI.",
+    t: "**WSGI**: mỗi request chiếm trọn một thread, đồng thời = process × thread. **ASGI**: coroutine trên event loop, giữ nghìn kết nối chờ I/O và WebSocket. Gunicorn cho WSGI, Uvicorn cho ASGI.",
     why: "WSGI app là callable trả iterable bytes (https://peps.python.org/pep-3333/). ASGI ra đời vì WebSocket không theo mẫu request/response (https://asgi.readthedocs.io/en/latest/specs/main.html).",
   },
   story: {
-    problem: "4 worker `sync` cùng chờ API đối tác 3 giây, request trang chủ 5 ms phải xếp hàng 3 giây dù CPU rảnh.",
+    problem: "4 worker `sync` chờ API đối tác 3 giây, request trang chủ 5 ms phải xếp hàng 3 giây dù CPU rảnh.",
     idea: "Việc chờ I/O cần thêm chỗ chờ (thread, greenlet, event loop); việc nặng CPU mới cần thêm process.",
     tradeoff: "ASGI chỉ lợi khi cả đường đi async; một lệnh blocking chặn **mọi** request của worker.",
   },

@@ -17,11 +17,11 @@ BK.topic({
     head: ["Bước", "Làm gì"],
     rows: [
       {
-        cells: ["Requirements", "Hỏi phạm vi, thao tác chính, lỗi, ngoài phạm vi"],
+        cells: ["Requirements", "Hỏi thao tác chính, lỗi, ngoài phạm vi"],
         why: "Đề LLD cố tình mơ hồ. Ghi rõ “ngoài phạm vi” cho bạn quyền từ chối khi bị hỏi lan man.",
       },
       {
-        cells: ["Entities & Relationships", "Danh từ thành class; has-a, is-a; ai giữ trạng thái"],
+        cells: ["Entities & Relationships", "Danh từ → class; has-a, is-a; chủ trạng thái"],
         why: "Danh từ thường là thực thể có trạng thái (Ticket, Spot, Vehicle). Chốt ai giữ trạng thái để hai class không cùng sửa một field.",
       },
       {
@@ -47,7 +47,7 @@ BK.topic({
   cards: [
     [
       "5 bước trả lời Low-Level Design?",
-      "Requirements → Entities & relationships → Class design → Implementation → Extensibility.",
+      "Requirements → Entities & relationships → Class design → Implementation → Extensibility (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery).",
     ],
   ],
 });

@@ -30,7 +30,7 @@ BK.topic({
         why: "Theo OCI distribution spec, manifest được `PUT` sau cùng và chỉ trỏ tới blob đã có (https://github.com/opencontainers/distribution-spec/blob/main/spec.md). Registry không bao giờ có image nửa vời.",
       },
       {
-        cells: ["Scan", "Quét CVE và secret; fail khi lỗ hổng nặng", "Chặn lỗ hổng đã biết trước cluster"],
+        cells: ["Scan", "Quét CVE, secret; fail khi lỗ hổng nặng", "Chặn lỗ hổng đã biết trước cluster"],
         why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/latest/docs/target/container_image/) nhưng thoát mã 0 kể cả khi có lỗi. Phải thêm `--exit-code 1 --severity CRITICAL` (https://trivy.dev/latest/docs/configuration/others/).",
       },
       {
@@ -38,7 +38,7 @@ BK.topic({
         why: "Attestation nằm trong image index; BuildKit thêm provenance `mode=min` **mặc định** (https://docs.docker.com/build/metadata/attestations/). CVE mới công bố thì tra SBOM là biết image nào dính.",
       },
       {
-        cells: ["Ký", "`cosign sign` theo digest; cluster chỉ chạy image có chữ ký", "Chứng minh image do pipeline tạo"],
+        cells: ["Ký", "`cosign sign` digest; chỉ chạy image đã ký", "Chứng minh image do pipeline tạo"],
         why: "Cosign ký keyless qua OIDC, chữ ký lưu cạnh image theo OCI 1.1 referrers (https://docs.sigstore.dev/cosign/signing/signing_with_containers/). Verify mặc định kiểm digest khớp (https://docs.sigstore.dev/cosign/verifying/verify/), nên ký theo `image@sha256:…`.",
       },
       {
@@ -53,7 +53,7 @@ BK.topic({
       why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Client nên kiểm nội dung khớp digest (https://github.com/opencontainers/distribution-spec/blob/main/spec.md), nên proxy ở giữa không lén đổi được image.",
     },
     {
-      t: "**`imagePullPolicy` tự đặt lúc tạo object**: có digest thì `IfNotPresent`; `:latest` hoặc không tag thì `Always`; tag khác thì `IfNotPresent`. Sửa image sau đó **không** đổi policy.",
+      t: "**`imagePullPolicy` đặt lúc tạo object**: digest thì `IfNotPresent`; `:latest` hoặc không tag thì `Always`; tag khác `IfNotPresent`. Sửa image sau **không** đổi policy.",
       why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới.",
     },
     {

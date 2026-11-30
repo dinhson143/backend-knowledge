@@ -34,19 +34,19 @@ BK.sim({
           detail: "Kernel thay text, data, heap, stack bằng `ls`, PID vẫn 101 và fd 1 vẫn trỏ `out.txt` (trừ fd gắn `FD_CLOEXEC`). `execve` thành công không trả về vì code gọi nó đã bị ghi đè.",
         },
         {
-          note: "`ls` ghi kết quả ra fd 1, tức vào file. Cha đang chặn trong `waitpid()`.",
+          note: "`ls` ghi kết quả ra fd 1 (tức file) trong khi cha chặn ở `waitpid()`.",
           msgs: [{ par: [["C", "F", "write(1, …)"], ["bash", "K", "waitpid(101)", "warn"]] }],
           set: { bash: "chờ con ⏳", F: "có dữ liệu" },
           detail: "`ls` tưởng ghi ra màn hình, thực ra ghi vào file. Bash nằm trạng thái S trong `waitpid`, không tốn CPU.",
         },
         {
-          note: "`ls` gọi `exit(0)`. Kernel trả bộ nhớ, đóng fd, báo `SIGCHLD` cho cha.",
+          note: "`ls` gọi `exit(0)`, kernel trả bộ nhớ, đóng fd và báo `SIGCHLD` cho cha.",
           msgs: [["C", "K", "exit(0)"], ["K", "bash", "SIGCHLD", "ok"]],
           set: { C: "zombie (đã thoát)", T: "100: bash · 101: Z, status 0" },
           detail: "Kernel chỉ giữ bản ghi nhỏ (PID, exit status, thống kê tài nguyên) phòng khi cha muốn đọc. Lúc này 101 là zombie, hoàn toàn bình thường.",
         },
         {
-          note: "`waitpid` trả về 101 và status 0. Kernel xoá bản ghi.",
+          note: "`waitpid` trả về 101 và status 0, kernel xoá bản ghi.",
           msgs: [["K", "bash", "101, status 0", "ok"]],
           set: { bash: "$? = 0", C: "đã dọn", T: "100: bash" },
           good: ["bash", "T"],
@@ -65,7 +65,7 @@ BK.sim({
           detail: "Node bash ở đây là một server viết vội: chạy lệnh ngoài (ví dụ convert ảnh) cho mỗi request rồi quên `wait()`.",
         },
         {
-          note: "Con chạy xong và `exit`. Kernel báo `SIGCHLD`, server bỏ qua.",
+          note: "Con `exit` xong, kernel báo `SIGCHLD` nhưng server bỏ qua.",
           msgs: [["C", "K", "exit(0)"], ["K", "bash", "SIGCHLD", "warn"]],
           set: { C: "zombie <defunct>", T: "100 · 101: Z" },
           bad: ["C"],

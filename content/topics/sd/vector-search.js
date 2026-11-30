@@ -6,7 +6,7 @@ BK.topic({
   goal: "Tìm theo độ tương đồng bằng embedding và chọn index ANN",
   needs: ["search", "indexing"],
   tldr: {
-    t: "Model biến dữ liệu thành **embedding**, thứ giống nghĩa nằm gần nhau. Tìm k vector gần nhất (k-NN); **ANN** như HNSW, IVF đổi chút **recall** lấy tốc độ.",
+    t: "Model biến dữ liệu thành **embedding**, thứ giống nghĩa nằm gần nhau. Tìm k vector gần nhất (k-NN); **ANN** như HNSW, IVF đổi chút recall lấy tốc độ.",
     why: "Full-text khớp **từ**: \"giày chạy bộ\" không ra \"sneaker running\". Không gian nhiều chiều không có thứ tự như B-Tree, nên cần index riêng, và index nhanh đều xấp xỉ.",
   },
   story: {
@@ -23,10 +23,10 @@ BK.topic({
       },
       {
         cells: ["HNSW", "Đồ thị nhiều tầng, trên thưa dưới dày", "Recall cao, latency thấp; chèn dần được", "Tốn RAM, build chậm"],
-        why: "Đi từ tầng thưa xuống nên số bước ~logarit theo số vector (https://arxiv.org/abs/1603.09320). pgvector: HNSW đánh đổi tốt hơn IVFFlat, tạo được trên bảng rỗng (https://github.com/pgvector/pgvector).",
+        why: "Đi từ tầng thưa xuống nên số bước ~logarit theo số vector (https://arxiv.org/abs/1603.09320). Với pgvector, HNSW đánh đổi tốt hơn IVFFlat, tạo được trên bảng rỗng (https://github.com/pgvector/pgvector).",
       },
       {
-        cells: ["IVF (inverted file)", "Phân cụm k-means, quét `probes` cụm gần nhất", "Build nhanh, ít bộ nhớ", "Recall theo số cụm quét; cần dữ liệu trước"],
+        cells: ["IVF (inverted file)", "Phân cụm k-means, quét `probes` cụm gần nhất", "Build nhanh, ít bộ nhớ", "Recall theo số cụm quét; cần data trước"],
         why: "Tạo IVFFlat sau khi có dữ liệu. Mặc định `ivfflat.probes = 1`; gợi ý `lists` = số dòng / 1000 (tới 1 triệu dòng), `probes` = căn bậc hai `lists`.",
       },
       {
@@ -49,7 +49,7 @@ BK.topic({
       why: "Duyệt đồ thị là đọc ngẫu nhiên, nên index phải nằm trong RAM; tràn ra đĩa thì mỗi bước nhảy là một lần đọc đĩa.",
     },
     {
-      t: "**Lọc kết hợp vector là phần khó.** Với index xấp xỉ, `WHERE` áp **sau** khi quét, nên `LIMIT 10` có thể ra ít hơn; `hnsw.iterative_scan` quét tiếp tới khi đủ.",
+      t: "**Lọc kèm vector khó.** Index xấp xỉ áp `WHERE` **sau** khi quét, nên `LIMIT 10` có thể thiếu; `hnsw.iterative_scan` quét tiếp tới khi đủ.",
       why: "Chỉ 1% là `shoes` thì 40 ứng viên gần nhất có thể không có đôi giày nào. Sửa: quét lặp, partition theo tenant, hoặc lọc trước rồi brute force.",
     },
     {
@@ -57,11 +57,11 @@ BK.topic({
       why: "Vector kém với mã sản phẩm, \"lỗi E1234\". RRF chỉ dùng thứ hạng nên không phải chỉnh trọng số (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion).",
     },
     {
-      t: "**Embedding là dữ liệu dẫn xuất**: lưu kèm phiên bản model. Đổi model thì sinh lại toàn bộ vector vào index mới, chạy song song rồi chuyển đọc.",
+      t: "**Embedding là dữ liệu dẫn xuất**: lưu kèm version model. Đổi model: sinh lại mọi vector vào index mới, chạy song song rồi chuyển đọc.",
       why: "Vector hai model không so được; trộn trong một index thì kết quả vô nghĩa mà không báo lỗi.",
     },
     {
-      t: "**Chọn kho**: pgvector khi dữ liệu đã ở PostgreSQL, cỡ vừa; Elasticsearch/OpenSearch khi cần hybrid; vector DB chuyên dụng hoặc FAISS khi hàng trăm triệu tới hàng tỷ vector.",
+      t: "**Chọn kho**: pgvector khi dữ liệu ở PostgreSQL, cỡ vừa; Elasticsearch/OpenSearch khi cần hybrid; vector DB riêng hoặc FAISS cho trăm triệu tới tỷ vector.",
       why: "Thêm kho là thêm chỗ đồng bộ và giám sát. pgvector `vector` tối đa 2.000 chiều (`halfvec` tới 4.000), kiểm khi chọn model.",
     },
   ],

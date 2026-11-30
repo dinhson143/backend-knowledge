@@ -18,7 +18,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Decorator có tham số = ba lớp hàm** — `retry(times)` trả `deco`, `deco(fn)` trả `wrapper`. Hàm `flaky` lỗi hai lần đầu: gọi một lần → `ok`, chạy 3 lần.",
+      t: "**Decorator có tham số = ba lớp hàm** — `retry(times)` trả `deco`, `deco(fn)` trả `wrapper`. `flaky` lỗi hai lần đầu: gọi một lần → `ok`, chạy 3 lần.",
       why: "Biểu thức sau `@` được tính trước, kết quả mới là decorator (https://docs.python.org/3/reference/compound_stmts.html). `times` sống trong closure.",
     },
     "**Quên ngoặc** — `@retry` thay vì `@retry(...)` thì gọi `oops()` → `TypeError: retry.<locals>.deco() missing 1 required positional argument: 'fn'`, lỗi chỉ lộ lúc gọi.",
@@ -71,27 +71,27 @@ BK.topic({
         head: ["Ý", "Ví dụ chạy được", "Cơ chế"],
         rows: [
           {
-            cells: ["`@cache` (3.9+): memoize không giới hạn", "`@functools.cache` trên `def fib(n)` đệ quy: `fib(100)` → `354224848179261915075`, `cache_info()` → `hits=98, misses=101`", "= `lru_cache(maxsize=None)`, nhỏ và nhanh hơn"],
+            cells: ["`@cache` (3.9+): memoize không giới hạn", "`fib` đệ quy: `fib(100)` → `354224848179261915075`, `cache_info()` → `hits=98, misses=101`", "= `lru_cache(maxsize=None)`, nhỏ và nhanh hơn"],
             why: "Không giới hạn thì RAM tăng theo số input khác nhau (https://docs.python.org/3/library/functools.html). An toàn cho `fib`, nguy hiểm cho hàm nhận user id.",
           },
           {
-            cells: ["`@lru_cache(maxsize=N)`: giữ N kết quả gần nhất", "`maxsize=2`, gọi `sq(1); sq(2); sq(1); sq(3)` → `hits=1, misses=3, currsize=2`", "Mặc định `maxsize=128`"],
+            cells: ["`@lru_cache(maxsize=N)`: giữ N kết quả gần nhất", "`maxsize=2`, `sq(1); sq(2); sq(1); sq(3)` → `hits=1, misses=3, currsize=2`", "Mặc định `maxsize=128`"],
             why: "Mỗi process (worker Gunicorn) một cache riêng, không chia sẻ (https://docs.python.org/3/library/functools.html).",
           },
           {
-            cells: ["Tham số phải hashable", "`@cache` trên `def f(x)`, gọi `f([1])` → `TypeError: unhashable type: 'list'`", "Cache là dict, key từ tham số"],
+            cells: ["Tham số phải hashable", "`f([1])` với `@cache` → `TypeError: unhashable type: 'list'`", "Cache là dict, key từ tham số"],
             why: "Truyền tuple thay list, frozenset thay set (https://docs.python.org/3/library/functools.html).",
           },
           {
-            cells: ["**`lru_cache` trên method giữ instance sống**", "Class `Svc` có `@lru_cache` trên `def get(self, k)`; gọi `s.get(1)`, `del s`, `gc.collect()`: weakref tới `s` vẫn sống, tới khi `Svc.get.cache_clear()`", "`self` nằm trong key"],
+            cells: ["**`lru_cache` trên method giữ instance sống**", "`s.get(1)`, `del s`, `gc.collect()`: `s` sống tới `Svc.get.cache_clear()`", "`self` nằm trong key"],
             why: "Instance sống tới khi age out hoặc `cache_clear()` (https://docs.python.org/3/faq/programming.html). `maxsize=None` thì leak; method không tham số dùng `cached_property`.",
           },
           {
-            cells: ["Không dùng cho hàm có side effect hoặc không thuần", "Không cache `time()`, `random()`, hàm trả object mutable mới mỗi lần, generator, hàm async", "Trả y nguyên kết quả cũ"],
+            cells: ["Không dùng cho hàm có side effect", "`time()`, `random()`, hàm trả object mutable, generator, async", "Trả y nguyên kết quả cũ"],
             why: "Hàm trả list rồi caller sửa list thì lần sau nhận list đã sửa (https://docs.python.org/3/library/functools.html).",
           },
           {
-            cells: ["Thread-safe nhưng không bảo đảm gọi một lần", "Hai thread cùng miss một key có thể cùng chạy hàm gốc", "Không giữ lock khi gọi hàm"],
+            cells: ["Thread-safe nhưng không bảo đảm gọi một lần", "Miss cùng lúc: hàm có thể chạy lặp", "Không giữ lock khi gọi hàm"],
             why: "\"it is possible for the wrapped function to be called more than once\" (https://docs.python.org/3/library/functools.html). Đây là cache stampede trong một process.",
           },
         ],

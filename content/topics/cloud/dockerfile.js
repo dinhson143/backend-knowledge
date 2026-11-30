@@ -6,7 +6,7 @@ BK.topic({
   goal: "Viết Dockerfile nhỏ, chạy non-root và build lại nhanh nhờ cache layer",
   needs: ["container-basics"],
   tldr: {
-    t: "Cache đi **theo thứ tự**: một lệnh đổi thì mọi lệnh sau build lại. Bước ít đổi lên trước, **multi-stage**, **non-root**, secret qua `RUN --mount=type=secret`, pin base theo **digest**.",
+    t: "Cache đi **theo thứ tự**: một lệnh đổi thì mọi lệnh sau build lại. Bước ít đổi lên trước, multi-stage, non-root, secret qua `RUN --mount=type=secret`, pin base theo **digest**.",
     why: "Cache gắn với layer cha cộng input của lệnh, nên cha đổi là con chạy lại (https://docs.docker.com/build/cache/invalidation/). `ARG`/`ENV` được ghi vào image, ai có image cũng đọc được (https://docs.docker.com/build/building/secrets/).",
   },
   story: {
@@ -89,7 +89,7 @@ BK.topic({
       title: "HEALTHCHECK và tín hiệu dừng",
       points: [
         {
-          t: "`HEALTHCHECK [--interval=30s --timeout=30s --start-period=0s --start-interval=5s --retries=3] CMD …`, mặc định như trong ngoặc. Exit `0` healthy, `1` unhealthy, `2` không dùng; chỉ cái cuối có hiệu lực.",
+          t: "`HEALTHCHECK [--interval=30s --timeout=30s --start-period=0s --start-interval=5s --retries=3] CMD …`, ngoặc là mặc định. Exit `0` healthy, `1` unhealthy, `2` không dùng; chỉ cái cuối có hiệu lực.",
           why: "Trạng thái đi `starting`, rồi `healthy`, fail đủ `retries` lần thì `unhealthy` (https://docs.docker.com/reference/dockerfile/). Fail trong `--start-period` không bị tính.",
         },
         {

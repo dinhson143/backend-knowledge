@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Kế thừa", "Implement nhiều interface", "Đơn kế thừa"],
-        why: "Interface không có state nên implement nhiều cái không xung đột field. Java/C# chỉ cho đơn kế thừa class để tránh hai cha cùng field.",
+        why: "Interface không có state nên implement nhiều cái không xung đột field. Java/C# chỉ cho đơn kế thừa class để tránh hai cha cùng field (https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html).",
       },
       {
         cells: [
@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "! *Java 8+ và C# 8+ cho interface có `default` method; “interface chỉ có hàm rỗng” là định nghĩa nguyên thuỷ.",
-      why: "`default` method cho thêm method vào interface cũ mà không vỡ class đã implement (ví dụ `Collection.stream()` trong Java 8). Interface vẫn không giữ state.",
+      why: "`default` method cho thêm method vào interface cũ mà không vỡ class đã implement (ví dụ `Collection.stream()` trong Java 8) (https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html). Interface vẫn không giữ state.",
     },
   ],
   cards: [

@@ -27,7 +27,7 @@ BK.sim({
           detail: "Stop-the-world GC (hoặc swap, VM bị tạm dừng, mạng nghẽn) dừng mọi thread, kể cả code kiểm tra hay gia hạn lock. Đồng hồ Redis vẫn chạy, lock chỉ sống 10s.",
         },
         {
-          note: "Lock hết TTL. B lấy lock hợp lệ và ghi.",
+          note: "Lock hết TTL nên B lấy được lock và ghi.",
           msgs: [["B", "redis", "SET lock NX"], ["redis", "B", "OK", "ok"], ["B", "db", "write x=2", "ok"]],
           set: { redis: "owner=B", B: "giữ lock", db: "x=2" },
           detail: "Ở giây thứ 10 key hết TTL, `SET lock NX` của B thành công hợp lệ và B ghi `x=2`. Tới đây hệ vẫn đúng.",
@@ -58,7 +58,7 @@ BK.sim({
           detail: "Pause dài hơn TTL 10s, và A lại không biết thời gian đã trôi.",
         },
         {
-          note: "Lock hết TTL. B lấy lock, nhận **token 34**, ghi kèm token.",
+          note: "Hết TTL, B lấy lock với **token 34** và ghi kèm token.",
           msgs: [
             ["B", "redis", "acquire"],
             ["redis", "B", "OK token=34", "ok"],
@@ -68,7 +68,7 @@ BK.sim({
           detail: "Điểm mấu chốt: Storage **nhớ** token lớn nhất từng thấy. 34 > 0 nên nó nhận `x=2` và lưu `max token=34`.",
         },
         {
-          note: "A ghi với token 33. Storage thấy 33 < 34 → **từ chối**.",
+          note: "A ghi với token 33 nhưng storage thấy 33 < 34 → **từ chối**.",
           msgs: [["A", "db", "write x=1 · t33", "warn"], ["db", "A", "REJECT 33 < 34", "err"]],
           set: { db: "x=2 ✓ · max token=34" },
           good: ["db"],

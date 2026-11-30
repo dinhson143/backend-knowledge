@@ -6,7 +6,7 @@ BK.topic({
   goal: "Vẽ class và sequence diagram tối thiểu đủ cho phỏng vấn",
   needs: ["oop-pillars"],
   tldr: {
-    t: "Phỏng vấn LLD chỉ cần một **tập con nhỏ** của UML: **class diagram** (box, field, method, các loại đường nối) và **sequence diagram** (lifeline, message, alt, loop).",
+    t: "Phỏng vấn LLD chỉ cần một tập con nhỏ của UML: **class diagram** (box, field, method, các loại đường nối) và **sequence diagram** (lifeline, message, alt, loop).",
     why: "Hello Interview không dùng UML đầy đủ, khuyên ký hiệu giản lược và hỏi lại nếu interviewer đòi UML (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery). Ký hiệu dưới đây theo spec UML 2.5.1 của OMG.",
   },
   story: {
@@ -73,7 +73,7 @@ BK.topic({
           why: "UML 2.5.1 §17.3.4.1. Thứ tự dọc là thứ tự message, nên đọc là thấy luồng một request.",
         },
         {
-          t: "Message **sync** đầu mũi tên đặc, **async** đầu mũi tên mở, **reply** nét đứt.",
+          t: "Message **sync** đầu mũi tên đặc, **async** đầu mũi tên mở, reply nét đứt.",
           why: "UML 2.5.1 §17.4.4.1. Phân biệt sync và async cho thấy chỗ nào caller phải chờ.",
         },
         {

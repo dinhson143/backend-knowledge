@@ -10,7 +10,7 @@ BK.topic({
     why: "Chúng xếp lớp được, không thay nhau. TDD, BDD, ATDD khác ở mức được kiểm chứng trước; DDD trả lời câu khác: mô hình nghiệp vụ trông thế nào.",
   },
   story: {
-    problem: "Viết test sau code thì test bám code có sẵn, bỏ sót edge case; yêu cầu mơ hồ thì làm sai ý business.",
+    problem: "Test viết sau code thì bám code có sẵn, sót edge case; yêu cầu mơ hồ thì làm sai ý business.",
     idea: "Đặt kiểm chứng trước khi code; DDD đặt mô hình nghiệp vụ làm trung tâm để code nói ngôn ngữ business.",
     tradeoff: "Tốn thời gian đầu; test mọi getter, Gherkin mọi thứ, DDD cho CRUD thì chi phí lớn hơn lợi ích.",
   },
@@ -60,7 +60,7 @@ BK.topic({
       {
         cells: [
           "Consumer-Driven Contract Testing",
-          "Consumer khai báo hợp đồng (Pact), provider kiểm trong CI",
+          "Consumer khai contract (Pact), provider kiểm trong CI",
           "Bắt breaking change, không cần E2E",
           "Cần contract broker và kỷ luật",
           "Microservices nhiều team",
@@ -112,7 +112,7 @@ BK.topic({
           {
             cells: [
               "Bounded context",
-              "Phạm vi một mô hình có nghĩa nhất quán",
+              "Phạm vi mô hình có nghĩa nhất quán",
             ],
             why: "“Customer” ở Billing khác ở Shipping. Một model Customer cho mọi nơi sẽ thành class khổng lồ.",
           },
@@ -124,8 +124,8 @@ BK.topic({
             cells: ["Anti-Corruption Layer", "Lớp dịch model giữa hai context"],
             why: "Model của hệ cũ hay bên ngoài không lọt vào domain của bạn. Đổi lại thêm latency và một thành phần phải vận hành (https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer).",
           },
-          ["Entity", "Có danh tính, sống qua thời gian (Order #123)"],
-          ["Value object", "Định nghĩa bằng giá trị, bất biến (Money 50 USD)"],
+          ["Entity", "Có danh tính xuyên thời gian (Order #123)"],
+          ["Value object", "Không danh tính, bất biến (Money 50 USD)"],
           {
             cells: ["Aggregate", "Cụm entity và value object, sửa qua root"],
             why: "Mọi thay đổi qua root nên luật bất biến (tổng đơn = tổng item) luôn được kiểm. Một transaction chỉ sửa một aggregate để giữ khoá nhỏ.",
@@ -166,7 +166,7 @@ BK.topic({
   cards: [
     [
       "TDD khác BDD thế nào?",
-      "TDD bắt đầu từ unit test dev viết, kiểm từng đơn vị code. BDD bắt đầu từ kịch bản Given/When/Then viết cùng business, kiểm hành vi hệ thống.",
+      "TDD đi từ unit test dev viết, kiểm từng đơn vị code. BDD đi từ kịch bản Given/When/Then viết cùng business, kiểm hành vi.",
     ],
     [
       "DDD có phải kiến trúc không?",
