@@ -21,59 +21,70 @@ BK.topic({
       source: "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
     },
   ],
-  table: {
-    head: ["Bước", "Chuyện gì xảy ra", "Tốn gì", "Bỏ qua/giảm nhờ"],
-    rows: [
-      {
-        cells: ["1. Phân tích URL", "Tách scheme, host, path; HSTS nâng lên `https`", "Không tốn mạng", "Không có"],
-        why: "HSTS cho trình duyệt tự đổi sang `https`, bỏ một vòng redirect `301` (https://www.rfc-editor.org/rfc/rfc6797#section-8.3).",
-      },
-      {
-        cells: ["2. DNS", "Cache trình duyệt, OS, resolver; resolver theo referral", "0 RTT nếu cache, nhiều RTT nếu không", "TTL, cache ở mọi tầng"],
-        why: "TTL dài thì nhanh nhưng đổi IP chậm có hiệu lực. Resolver nhận referral từ root xuống, mỗi bước một vòng mạng (https://www.rfc-editor.org/rfc/rfc1034).",
-      },
-      {
-        cells: ["3. TCP", "Bắt tay SYN, SYN-ACK, ACK", "1 RTT", "Keep-alive, HTTP/2 dùng chung kết nối"],
-        why: "Hai bên thống nhất số thứ tự trước khi gửi dữ liệu. Tái dùng kết nối bỏ hẳn chi phí này.",
-      },
-      {
-        cells: ["4. TLS", "Chọn thuật toán, kiểm chứng chỉ, tạo khoá", "TLS 1.3: 1 RTT; TLS 1.2: 2 RTT", "TLS 1.3, resumption, HTTP/3"],
-        why: "QUIC gộp handshake transport với TLS 1.3, có 0-RTT khi quen (https://www.rfc-editor.org/rfc/rfc9000). 0-RTT có thể bị replay.",
-      },
-      {
-        cells: ["5. HTTP request tới server", "Qua CDN, LB, gateway tới app, cache, DB", "Xử lý server + lời gọi nội bộ", "CDN cache, cache app, index DB"],
-        why: "Đoạn backend kiểm soát: edge cache trả lời không cần origin, mỗi lời gọi nội bộ cộng thêm latency.",
-      },
-      {
-        cells: ["6. Response", "Byte đầu về (TTFB), HTML về dần", "Mạng + xử lý server", "Nén, streaming, nội dung quan trọng sớm"],
-        why: "Slow start chỉ gửi ít ở vòng đầu, nên MDN khuyên đặt đủ thứ để render vào khoảng 14KB đầu.",
-      },
-      {
-        cells: ["7. Parse và tải tài nguyên", "HTML thành DOM, CSS thành CSSOM", "Thêm request mỗi tài nguyên", "`async`/`defer`, preload"],
-        why: "`<script>` thường dừng parse tới khi chạy xong vì có thể sửa DOM. CSS chặn chạy JS và chặn render.",
-      },
-      {
-        cells: ["8. Render", "Render tree, layout, paint, composite", "CPU/GPU máy user", "Khai kích thước ảnh, JS nhỏ"],
-        why: "Ảnh không khai kích thước gây reflow. Mỗi khung hình chỉ có khoảng 16.67ms trên main thread.",
-      },
-    ],
-  },
-  points: [
+  sections: [
     {
-      t: "**Đếm theo RTT**: kết nối HTTPS mới ≈ **3 RTT** trước byte HTML đầu. RTT 100ms là 300ms, chưa tính server xử lý.",
-      why: "Băng thông không rút ngắn vòng. Hai tối ưu chính: **bớt vòng** (tái dùng kết nối, TLS 1.3, QUIC) và rút ngắn vòng (CDN gần user).",
+      title: "Từ URL tới trang hiện ra: 8 bước",
+      intro: "Mỗi bước chờ bước trước xong: trước byte HTML đầu là mạng, sau đó là trình duyệt.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Bước", "Làm gì", "Tốn gì", "Giảm nhờ"],
+        rows: [
+          {
+            cells: ["Phân tích URL", "Tách scheme, host, path; HSTS nâng `http` lên `https`.", "Không tốn mạng.", "HSTS bỏ luôn một redirect `301`."],
+            why: "HSTS cho trình duyệt tự đổi sang `https` trước khi gửi, nên không cần vòng redirect `301` (https://www.rfc-editor.org/rfc/rfc6797#section-8.3).",
+          },
+          {
+            cells: ["Tra DNS", "Hỏi cache trình duyệt, OS, resolver; resolver đi theo referral.", "0 RTT nếu có cache, nhiều RTT nếu không.", "Cache ở mọi tầng, theo TTL."],
+            why: "Resolver nhận referral từ root xuống tới name server của domain, mỗi bước một vòng mạng (https://www.rfc-editor.org/rfc/rfc1034). TTL dài thì nhanh nhưng đổi IP chậm có hiệu lực.",
+          },
+          {
+            cells: ["Bắt tay TCP", "Client và server trao SYN, SYN-ACK, ACK.", "1 RTT.", "Keep-alive, hoặc HTTP/2 dùng chung kết nối."],
+            why: "Hai bên thống nhất số thứ tự trước khi gửi dữ liệu. Tái dùng kết nối đã mở bỏ hẳn chi phí này.",
+          },
+          {
+            cells: ["Bắt tay TLS", "Chọn thuật toán, kiểm chứng chỉ, tạo khoá phiên.", "TLS 1.3 mất 1 RTT, TLS 1.2 mất 2 RTT.", "TLS 1.3, session resumption, HTTP/3."],
+            why: "QUIC gộp handshake transport với TLS 1.3 và có 0-RTT khi đã quen server (https://www.rfc-editor.org/rfc/rfc9000). 0-RTT có thể bị replay nên chỉ hợp request idempotent.",
+          },
+          {
+            cells: ["Gửi request tới server", "Request đi qua CDN, LB, gateway tới app, cache, DB.", "Thời gian xử lý server cộng các lời gọi nội bộ.", "CDN cache, cache ở app, index DB."],
+            why: "Đây là đoạn backend kiểm soát. Edge cache trả lời mà không cần chạm origin; mỗi lời gọi nội bộ cộng thêm latency.",
+          },
+          {
+            cells: ["Nhận response", "Byte đầu về (TTFB), rồi HTML về dần.", "Thời gian mạng cộng xử lý server.", "Nén, streaming, đặt nội dung quan trọng lên đầu."],
+            why: "TCP slow start chỉ gửi ít gói ở vòng đầu, nên MDN khuyên nhét đủ thứ để render vào khoảng 14KB đầu (https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work).",
+          },
+          {
+            cells: ["Parse và tải tài nguyên", "HTML thành DOM, CSS thành CSSOM, tải tiếp tài nguyên.", "Thêm request cho mỗi tài nguyên.", "`async`/`defer` cho script, preload."],
+            why: "`<script>` thường dừng parse tới khi chạy xong vì có thể sửa DOM. CSS chặn việc chạy JS và chặn render.",
+          },
+          {
+            cells: ["Render", "Dựng render tree, layout, paint, composite.", "CPU và GPU của máy user.", "Khai báo kích thước ảnh, giữ JS nhỏ."],
+            why: "Ảnh không khai kích thước làm layout tính lại (reflow). Mỗi khung hình chỉ có khoảng 16.67ms trên main thread.",
+          },
+        ],
+      },
     },
     {
-      t: "**Cache mọi tầng cắt bước**: DNS cache bỏ bước 2, kết nối còn mở bỏ bước 3–4, `Cache-Control`/`ETag` bỏ cả request, CDN khỏi tới origin.",
-      why: "Phân biệt lần đầu với lần sau cho thấy bạn biết cache nào bỏ bước nào.",
-    },
-    {
-      t: "**Phía server là phần backend sở hữu**: DNS trỏ CDN hoặc LB, LB kết thúc TLS, app đọc cache, DB, gọi service khác.",
-      why: "Interviewer hay hỏi tiếp \"tới server rồi sao\" để chuyển sang System Design.",
-    },
-    {
-      t: "**Phiên bản HTTP** đổi bước 3–7: HTTP/2 ghép request trên một kết nối, **không** gỡ HOL của TCP (https://www.rfc-editor.org/rfc/rfc9113); HTTP/3 trên QUIC tin cậy theo stream (https://www.rfc-editor.org/rfc/rfc9114).",
-      why: "Trên TCP, một gói mất làm mọi request trên kết nối phải chờ.",
+      title: "Cách đếm và cách kể",
+      points: [
+        {
+          t: "**Đếm theo RTT**: kết nối HTTPS mới tốn khoảng **3 RTT** trước byte HTML đầu.",
+          why: "Với RTT 100ms thì mất 300ms, chưa tính server xử lý. Băng thông không rút ngắn vòng. Hai hướng tối ưu: **bớt vòng** (tái dùng kết nối, TLS 1.3, QUIC) và rút ngắn vòng (CDN gần user).",
+        },
+        {
+          t: "**Cache mọi tầng cắt bước**: mỗi cache hit bỏ qua các bước phía sau nó.",
+          why: "DNS cache bỏ bước tra DNS; kết nối còn mở bỏ cả bắt tay TCP và TLS; `Cache-Control`/`ETag` bỏ cả request; CDN khỏi tới origin. Phân biệt lần đầu với lần sau cho thấy bạn biết cache nào bỏ bước nào.",
+        },
+        {
+          t: "**Phía server là của backend**: DNS trỏ CDN hoặc LB, LB kết thúc TLS, app đọc cache và DB.",
+          why: "App còn có thể gọi service khác. Interviewer hay hỏi tiếp \"tới server rồi sao\" để chuyển sang System Design.",
+        },
+        {
+          t: "**Phiên bản HTTP** đổi cách gửi request: HTTP/2 ghép nhiều request trên một kết nối, HTTP/3 chạy trên QUIC.",
+          why: "HTTP/2 vẫn chạy trên TCP nên **không** gỡ head-of-line blocking: một gói mất làm mọi request trên kết nối chờ (https://www.rfc-editor.org/rfc/rfc9113). HTTP/3 tin cậy theo từng stream nên gói mất chỉ chặn stream của nó (https://www.rfc-editor.org/rfc/rfc9114).",
+        },
+      ],
     },
   ],
   tips: [
