@@ -25,7 +25,7 @@ BK.topic({
     head: ["", "Reactor", "Proactor"],
     rows: [
       {
-        cells: ["Kernel báo gì", "fd **sẵn sàng**", "Thao tác **đã xong**"],
+        cells: ["Kernel báo gì", "Kernel báo fd **sẵn sàng**, app tự đọc", "Kernel báo thao tác **đã xong**, dữ liệu nằm trong buffer"],
         why: "Reactor chỉ hứa \"đọc bây giờ không chặn\"; Proactor trả luôn số byte đã đọc vào buffer.",
       },
       {
@@ -43,7 +43,7 @@ BK.topic({
   points: [
     {
       t: "**Nginx là Reactor nhiều process**: mỗi worker một event loop, `worker_processes auto` lấy theo số core.",
-      why: "Nginx tự chọn epoll trên Linux, kqueue trên BSD/macOS (https://nginx.org/en/docs/events.html, https://nginx.org/en/docs/ngx_core_module.html).",
+      why: "Nginx tự chọn epoll trên Linux, kqueue trên BSD/macOS, nên không cần cấu hình cơ chế. Mỗi worker độc lập, một worker chết không kéo theo worker khác (https://nginx.org/en/docs/events.html, https://nginx.org/en/docs/ngx_core_module.html).",
     },
     {
       t: "**Nginx đọc file bằng thread pool** (`thread_pool`, mặc định 32 thread, queue 65536) để worker không bị chặn.",
