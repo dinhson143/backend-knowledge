@@ -31,6 +31,7 @@
     "content/topics/sd/blob.js",
     "content/topics/sd/pattern-blobs.js",
     "content/topics/sd/search.js",
+    "content/topics/sd/pattern-proximity.js",
     "content/topics/sd/queue.js",
     "content/topics/sd/streams.js",
     "content/topics/sd/dist-lock.js",
