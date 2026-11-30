@@ -32,6 +32,8 @@ window.ROADMAP = [
       { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "id-generation"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["cap", "replication", "multi-region"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
+      { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["linearizability"] },
+      { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra"] },
     ] },
   { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy và xử lý contention giữa nhiều máy.",
     parts: [
