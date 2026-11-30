@@ -67,7 +67,7 @@ BK.topic({
     {
       title: "Ví dụ: đơn hàng của user, mới nhất trước",
       table: {
-        head: ["PK", "SK", "Thuộc tính", "Phục vụ query"],
+        head: ["Partition key", "SK", "Thuộc tính", "Phục vụ query"],
         rows: [
           ["`USER#42`", "`PROFILE`", "tên, email", "Lấy hồ sơ user"],
           {
@@ -112,7 +112,7 @@ BK.topic({
     ],
     [
       "Thiết kế bảng cho đơn hàng của user, sắp theo ngày?",
-      "PK = `USER#id`, SK = `ORDER#<ngày ISO>#<id>`; query PK, đọc ngược để lấy mới nhất trước.",
+      "Partition key = `USER#id`, SK = `ORDER#<ngày ISO>#<id>`; query theo partition key, đọc ngược để lấy mới nhất trước.",
     ],
     [
       "Partition key nào gây hot partition?",
