@@ -37,16 +37,16 @@ BK.topic({
       why: "Đặt `Forbid` khi hai lần chạy chồng nhau gây hỏng dữ liệu.",
     },
     {
-      t: "**CronJob tạo Job xấp xỉ một lần mỗi lịch**: có lúc tạo hai, có lúc không tạo, nên Job phải **idempotent**.",
-      why: "Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem `idempotency`.",
+      t: "**CronJob chạy xấp xỉ một lần**: mỗi lịch tạo khoảng một Job, nên Job phải **idempotent**.",
+      why: "Có lúc CronJob tạo hai Job, có lúc không tạo; Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem `idempotency`.",
     },
     {
       t: "**Scheduler Agent Supervisor** gồm scheduler (sắp bước, ghi trạng thái và hạn `complete-by`), agent (gọi dịch vụ ngoài, retry trong hạn), supervisor (quét bước trễ).",
       why: "Trạng thái bước nằm trong kho bền nên khởi động lại scheduler vẫn tiếp tục được việc dở.",
     },
     {
-      t: "**Chiếm lần chạy bằng ghi có điều kiện**: scheduler đặt `LockedBy` và trạng thái trong một cập nhật có điều kiện nên không lấy trùng.",
-      why: "Mỗi cập nhật tiếp theo cũng kiểm `LockedBy` còn khớp, để lần chạy đã quá hạn không đè lên lần thay thế.",
+      t: "**Chiếm lần chạy có điều kiện**: một lần ghi có điều kiện đặt `LockedBy`, nên không lấy trùng.",
+      why: "Scheduler đặt `LockedBy` và trạng thái trong cùng một cập nhật có điều kiện. Mỗi cập nhật tiếp theo cũng kiểm `LockedBy` còn khớp, để lần chạy đã quá hạn không đè lên lần thay thế.",
     },
     {
       t: "**Hẹn giờ hàng triệu việc** thì supervisor quét có giới hạn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",
