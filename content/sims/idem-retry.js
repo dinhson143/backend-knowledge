@@ -64,7 +64,7 @@ BK.sim({
       name: "Key đúng cách",
       steps: [
         {
-          note: "Client gửi `POST` 100k kèm `key=k1`. API commit trước một dòng key trạng thái **đang xử lý**.",
+          note: "Client gửi `POST` 100k kèm `key=k1`, API commit trước dòng key **đang xử lý**.",
           msgs: [["client", "api", "POST 100k · key=k1"], ["api", "db", "INSERT key k1 (processing, hash body); COMMIT"]],
           set: { db: "keys: k1 processing" },
           detail: "Dòng `processing` kèm hash body commit trước nghiệp vụ, unique constraint bảo đảm chỉ một request giành được key. Dòng này phải có hạn để server chết giữa chừng thì client vẫn thử lại được.",

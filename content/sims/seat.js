@@ -20,7 +20,7 @@ BK.sim({
           detail: "Hai transaction chạy song song, không có thứ tự nào được đảm bảo.",
         },
         {
-          note: "Cả hai đọc thấy ghế trống, `v=1`. Không ai bị khoá.",
+          note: "Cả hai đọc thấy ghế trống `v=1` mà không bị khoá.",
           msgs: [
             { par: [["api", "db", "SELECT (Alice)"], ["api", "db", "SELECT (Bob)"]] },
             { par: [["db", "api", "free · v=1", "ok"], ["db", "api", "free · v=1", "ok"]] },

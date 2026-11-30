@@ -27,7 +27,7 @@ BK.sim({
           detail: "Mỗi thread theo quy tắc hợp lý cục bộ \"khoá nguồn trước\", nhưng hướng chuyển ngược nên **thứ tự lấy lock ngược nhau**. Đây là mầm của deadlock.",
         },
         {
-          note: "T1 cần B → chờ T2. T2 cần A → chờ T1.",
+          note: "T1 chờ T2 nhả B, T2 chờ T1 nhả A.",
           msgs: [{ par: [["T1", "B", "acquire…", "warn"], ["T2", "A", "acquire…", "warn"]] }],
           set: { T1: "giữ A · chờ B ⏳", T2: "giữ B · chờ A ⏳" },
           detail: "Mỗi bên giữ một lock trong khi chờ lock kia, và không ai bị buộc nhả. Không lỗi, không exception, cả hai chỉ đứng chờ.",
@@ -44,7 +44,7 @@ BK.sim({
       name: "Lock ordering",
       steps: [
         {
-          note: "Quy tắc: luôn lấy lock **theo thứ tự cố định** (A trước B). T1 lấy A.",
+          note: "Luật lấy lock **theo thứ tự cố định** (A trước B), nên T1 lấy A.",
           msgs: [["T1", "A", "acquire"], ["A", "T1", "OK", "ok"]],
           set: { A: "held by T1", T1: "giữ A" },
           detail: "Ví dụ theo account id tăng dần, bất kể chiều chuyển tiền. Quy tắc không bỏ lock nào, chỉ ép cùng một thứ tự.",

@@ -16,7 +16,7 @@ BK.sim({
       name: "Luôn đọc replica",
       steps: [
         {
-          note: "User đổi tên thành **Son**. App ghi vào primary.",
+          note: "App ghi tên mới **Son** vào primary.",
           msgs: [
             ["user", "app", "PATCH name=Son"],
             ["app", "primary", "UPDATE"],
@@ -50,7 +50,7 @@ BK.sim({
       name: "Read-your-writes",
       steps: [
         {
-          note: "User đổi tên thành **Son**. App ghi vào primary.",
+          note: "App ghi tên mới **Son** vào primary.",
           msgs: [
             ["user", "app", "PATCH name=Son"],
             ["app", "primary", "UPDATE"],

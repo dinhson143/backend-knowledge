@@ -33,7 +33,7 @@ BK.sim({
           detail: "Client làm mới bảng qua `CLUSTER SHARDS`/`CLUSTER SLOTS`, nên topology đổi mà không phải cấu hình lại client. Đang di chuyển slot thì node trả `ASK`: chuyển hướng một lần, không cập nhật bảng.",
         },
         {
-          note: "Lệnh nhiều key phải cùng slot. **Hash tag** `{user42}` ép mọi key của user42 vào cùng slot.",
+          note: "Lệnh nhiều key phải cùng slot, nên **hash tag** `{user42}` ép mọi key của user42 vào một slot.",
           msgs: [["client", "m2", "MGET {user42}:cart {user42}:profile"], ["m2", "client", "2 values", "ok"]],
           lesson: "Smart client cache bảng slot để đi thẳng đúng node; MOVED giúp tự sửa khi topology đổi.",
           detail: "`MGET`, `MULTI`, Lua chạm key khác slot bị lỗi `CROSSSLOT`; key có `{...}` chỉ hash phần trong ngoặc nên `{user42}:cart` và `{user42}:profile` cùng nằm trên Master B. Lạm dụng (cả hệ thống dùng `{app}`) dồn mọi key vào một slot, thành **hot shard**.",
