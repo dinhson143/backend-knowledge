@@ -48,6 +48,10 @@ BK.topic({
       t: "+ **PACELC** — khi không có partition (Else) vẫn phải chọn giữa Latency và Consistency.",
       why: "Muốn đọc luôn mới thì mỗi lần ghi phải chờ replica xác nhận, thêm round-trip mạng.",
     },
+    {
+      t: "+ **Linearizability**: một object, đúng thứ tự thời gian thực. **Serializability**: transaction nhiều object, không ràng buộc thời gian thực.",
+      why: "Serializable chỉ cần tương đương một thứ tự tuần tự nào đó, nên vẫn có thể đọc bản cũ. Strict serializable gộp cả hai (https://jepsen.io/consistency/models/strict-serializable).",
+    },
   ],
   diagrams: [
     {
