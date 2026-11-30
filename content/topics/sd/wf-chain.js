@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi bước là một filter đọc queue vào, ghi queue ra; message chỉ mang tham chiếu tới ảnh trong blob store.",
     tradeoff: "Thêm queue, thêm deploy, và mỗi bước phải chịu được message trùng hoặc đến sai thứ tự.",
   },
+  diagrams: [
+    {
+      src: "content/svg/wf-chain-pipeline.svg",
+      caption: "Pipeline ảnh: mỗi tầng một queue, Resize chạy 3 instance, message chỉ mang tham chiếu tới blob store, queue trước tầng chậm nhất phình ra.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters",
+    },
+  ],
   table: {
     head: ["Quyết định", "Lựa chọn", "Chọn khi"],
     rows: [

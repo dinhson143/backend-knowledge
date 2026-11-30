@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline xử lý ảnh: mỗi tầng đọc một queue và ghi queue kế tiếp, Resize chạy 3 instance, message chỉ mang tham chiếu tới ảnh trong blob store, queue trước tầng chậm nhất phình ra, message hỏng sau vài lần retry vào DLQ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .q { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.1; }
+      .qhot { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .m { fill: #94a3b8; }
+      .mhot { fill: #d64545; }
+      .slow { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .dlq { fill: #fdecea; stroke: #d64545; stroke-dasharray: 4 3; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .se { font-size: 11px; fill: #64748b; text-anchor: end; }
+      .sl { font-size: 11px; fill: #64748b; }
+      .lr { font-size: 12px; fill: #b42318; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi tầng đọc một queue, ghi queue kế tiếp; tầng nặng thêm instance riêng.</text>
+
+  <!-- Claim check: message chỉ mang tham chiếu -->
+  <rect class="box" x="24" y="40" width="206" height="40" rx="7"/>
+  <text class="code" x="34" y="56">{ id: 42, img: "img/42.jpg" }</text>
+  <text class="s" x="34" y="73">message chỉ mang tham chiếu</text>
+  <path d="M138,80 L138,110" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Tầng nghẽn -->
+  <text class="lr" x="268" y="56">Q2 phình: Resize là tầng chậm nhất</text>
+  <text class="s" x="268" y="73">throughput cả pipeline bằng tầng yếu nhất</text>
+
+  <!-- Hàng pipeline -->
+  <rect class="box" x="24" y="104" width="78" height="50" rx="8"/>
+  <text class="cb" x="63" y="126">Upload</text>
+  <text class="sc" x="63" y="142">API</text>
+  <rect class="q" x="118" y="112" width="40" height="34" rx="5"/>
+  <rect class="m" x="146" y="118" width="6" height="22" rx="1"/>
+  <text class="sc" x="138" y="164">Q1</text>
+  <rect class="box" x="174" y="104" width="78" height="50" rx="8"/>
+  <text class="cb" x="213" y="126">Kiểm duyệt</text>
+  <text class="sc" x="213" y="142">1 instance</text>
+  <rect class="qhot" x="268" y="112" width="76" height="34" rx="5"/>
+  <rect class="mhot" x="332" y="118" width="6" height="22" rx="1"/>
+  <rect class="mhot" x="323" y="118" width="6" height="22" rx="1"/>
+  <rect class="mhot" x="314" y="118" width="6" height="22" rx="1"/>
+  <rect class="mhot" x="305" y="118" width="6" height="22" rx="1"/>
+  <rect class="mhot" x="296" y="118" width="6" height="22" rx="1"/>
+  <rect class="mhot" x="287" y="118" width="6" height="22" rx="1"/>
+  <rect class="mhot" x="278" y="118" width="6" height="22" rx="1"/>
+  <text class="sc" x="306" y="164">Q2</text>
+  <rect class="slow" x="360" y="96" width="78" height="50" rx="8"/>
+  <rect class="slow" x="360" y="100" width="78" height="50" rx="8"/>
+  <rect class="slow" x="360" y="104" width="78" height="50" rx="8"/>
+  <text class="cb" x="399" y="126">Resize</text>
+  <text class="sc" x="399" y="142">3 instance</text>
+  <rect class="q" x="454" y="112" width="40" height="34" rx="5"/>
+  <rect class="m" x="482" y="118" width="6" height="22" rx="1"/>
+  <text class="sc" x="474" y="164">Q3</text>
+  <rect class="box" x="510" y="104" width="78" height="50" rx="8"/>
+  <text class="cb" x="549" y="126">Watermark</text>
+  <text class="sc" x="549" y="142">1 instance</text>
+  <rect class="q" x="604" y="112" width="40" height="34" rx="5"/>
+  <text class="sc" x="624" y="164">Q4</text>
+  <rect class="box" x="660" y="104" width="78" height="50" rx="8"/>
+  <text class="cb" x="699" y="126">Publish</text>
+  <text class="sc" x="699" y="142">CDN</text>
+
+  <!-- DLQ -->
+  <rect class="dlq" x="590" y="190" width="84" height="40" rx="6"/>
+  <text class="c" x="632" y="206">DLQ</text>
+  <text class="sc" x="632" y="222">hỏng sau N lần</text>
+
+  <!-- Blob store -->
+  <rect class="grp" x="24" y="270" width="714" height="44" rx="10"/>
+  <text class="cb" x="381" y="289">Blob store</text>
+  <text class="code" x="262" y="306">img/42.jpg, img/42-small.jpg, img/42-wm.jpg</text>
+
+  <path d="M63,154 L63,268" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="sl" x="69" y="258">ghi gốc trước</text>
+  <path d="M213,268 L213,154" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="sl" x="219" y="258">đọc</text>
+  <path d="M399,154 L399,268" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="sl" x="405" y="258">đọc gốc, ghi bản nhỏ</text>
+  <path d="M549,154 L549,268" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="sl" x="555" y="258">đọc, ghi</text>
+  <path d="M699,268 L699,154" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="se" x="693" y="258">đọc bản cuối</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="342">Filter gửi kết quả rồi chết trước khi báo xong thì retry gửi lại: mỗi filter phải idempotent.</text>
+  <text class="t" x="20" y="362">Claim check thêm việc: chỉ publish tham chiếu sau khi ghi blob xong, và phải có người xoá blob.</text>
+  <text class="s" x="20" y="380">Gắn tracking id cho mỗi ảnh và ghi vào log mọi tầng để thấy ảnh kẹt ở đâu.</text>
+
+  <!-- Mũi tên luồng (vẽ sau để nằm trên khung) -->
+  <path d="M103,129 L116,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M159,129 L172,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M253,129 L266,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M345,129 L358,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M439,129 L452,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M495,129 L508,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M589,129 L602,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M645,129 L658,129" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M575,154 L610,188" stroke="#d64545" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>
