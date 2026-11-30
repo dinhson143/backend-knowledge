@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai heap tính median luồng 5, 9, 4, 12, 8, 9: median lần lượt 5, 7, 5, 7, 8, 8.5; nửa nhỏ trong max-heap, nửa lớn trong min-heap</title>
+  <rect x="1" y="1" width="758" height="452" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <defs><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}
+.nb{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1.3}.nr{fill:#fde8e8;stroke:#d64545;stroke-width:1.3;stroke-dasharray:4 3}
+.ng{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1.3}.nw{fill:#fff;stroke:#94a3b8;stroke-width:1.3}.no{fill:#fff4dc;stroke:#e08a00;stroke-width:1.5}
+.e{stroke:#94a3b8;stroke-width:1.3;fill:none}.er{stroke:#d64545;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.ar{stroke:#1d4ed8;stroke-width:1.8;fill:none}.band{fill:#f8fafc}
+</style></defs>
+<text class="h" x="20" y="30">Median của luồng bằng hai heap: <tspan class="m">lo</tspan> (nửa nhỏ, max-heap) và <tspan class="m">hi</tspan> (nửa lớn, min-heap)</text>
+<text class="s" x="20" y="48">Mỗi hàng là trạng thái sau một lần add. Giá trị xếp tăng dần cho dễ đọc; đỉnh heap (ô cam) luôn sát vạch giữa.</text>
+<text class="s c" x="200" y="80">lo: đỉnh là số lớn nhất của nửa nhỏ</text>
+<text class="s c" x="460" y="80">hi: đỉnh là số nhỏ nhất của nửa lớn</text>
+<text class="s" x="20" y="80">thao tác</text>
+<text class="s" x="610" y="80">median</text>
+<text class="t m" x="20" y="116">add(5)</text>
+<rect class="no" x="284" y="96" width="40" height="30" rx="5"/>
+<text class="t m c" x="304.0" y="116">5</text>
+<line class="e" x1="330" y1="92" x2="330" y2="132"/>
+<text class="t m" x="610" y="116">5</text>
+<text class="t m" x="20" y="170">add(9)</text>
+<rect class="no" x="284" y="150" width="40" height="30" rx="5"/>
+<text class="t m c" x="304.0" y="170">5</text>
+<rect class="no" x="336" y="150" width="40" height="30" rx="5"/>
+<text class="t m c" x="356.0" y="170">9</text>
+<line class="e" x1="330" y1="146" x2="330" y2="186"/>
+<text class="t m" x="610" y="170">7 = (5 + 9) / 2</text>
+<text class="t m" x="20" y="224">add(4)</text>
+<rect class="no" x="284" y="204" width="40" height="30" rx="5"/>
+<text class="t m c" x="304.0" y="224">5</text>
+<rect class="nb" x="240" y="204" width="40" height="30" rx="5"/>
+<text class="t m c" x="260.0" y="224">4</text>
+<rect class="no" x="336" y="204" width="40" height="30" rx="5"/>
+<text class="t m c" x="356.0" y="224">9</text>
+<line class="e" x1="330" y1="200" x2="330" y2="240"/>
+<text class="t m" x="610" y="224">5</text>
+<text class="t m" x="20" y="278">add(12)</text>
+<rect class="no" x="284" y="258" width="40" height="30" rx="5"/>
+<text class="t m c" x="304.0" y="278">5</text>
+<rect class="nb" x="240" y="258" width="40" height="30" rx="5"/>
+<text class="t m c" x="260.0" y="278">4</text>
+<rect class="no" x="336" y="258" width="40" height="30" rx="5"/>
+<text class="t m c" x="356.0" y="278">9</text>
+<rect class="ng" x="380" y="258" width="40" height="30" rx="5"/>
+<text class="t m c" x="400.0" y="278">12</text>
+<line class="e" x1="330" y1="254" x2="330" y2="294"/>
+<text class="t m" x="610" y="278">7 = (5 + 9) / 2</text>
+<text class="t m" x="20" y="332">add(8)</text>
+<rect class="no" x="284" y="312" width="40" height="30" rx="5"/>
+<text class="t m c" x="304.0" y="332">8</text>
+<rect class="nb" x="240" y="312" width="40" height="30" rx="5"/>
+<text class="t m c" x="260.0" y="332">5</text>
+<rect class="nb" x="196" y="312" width="40" height="30" rx="5"/>
+<text class="t m c" x="216.0" y="332">4</text>
+<rect class="no" x="336" y="312" width="40" height="30" rx="5"/>
+<text class="t m c" x="356.0" y="332">9</text>
+<rect class="ng" x="380" y="312" width="40" height="30" rx="5"/>
+<text class="t m c" x="400.0" y="332">12</text>
+<line class="e" x1="330" y1="308" x2="330" y2="348"/>
+<text class="t m" x="610" y="332">8</text>
+<text class="t m" x="20" y="386">add(9)</text>
+<rect class="no" x="284" y="366" width="40" height="30" rx="5"/>
+<text class="t m c" x="304.0" y="386">8</text>
+<rect class="nb" x="240" y="366" width="40" height="30" rx="5"/>
+<text class="t m c" x="260.0" y="386">5</text>
+<rect class="nb" x="196" y="366" width="40" height="30" rx="5"/>
+<text class="t m c" x="216.0" y="386">4</text>
+<rect class="no" x="336" y="366" width="40" height="30" rx="5"/>
+<text class="t m c" x="356.0" y="386">9</text>
+<rect class="ng" x="380" y="366" width="40" height="30" rx="5"/>
+<text class="t m c" x="400.0" y="386">9</text>
+<rect class="ng" x="424" y="366" width="40" height="30" rx="5"/>
+<text class="t m c" x="444.0" y="386">12</text>
+<line class="e" x1="330" y1="362" x2="330" y2="402"/>
+<text class="t m" x="610" y="386">8.5 = (8 + 9) / 2</text>
+<text class="t" x="20" y="434">Số phần tử lẻ: median là đỉnh lo. Chẵn: trung bình hai đỉnh. len(lo) luôn bằng len(hi) hoặc hơn 1: median O(1), add O(log n).</text>
+</svg>
