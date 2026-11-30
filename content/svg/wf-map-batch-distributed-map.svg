@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Distributed Map: đọc 1.130 phần tử từ S3, gom thành 12 batch, chỉ 4 child workflow chạy cùng lúc, kết quả ghi ra S3 theo trạng thái SUCCEEDED, FAILED, PENDING, và ngưỡng lỗi quyết định Map Run có lỗi hay không</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; }
+      .bad { fill: #fdecea; stroke: #d64545; }
+      .run { fill: #e8f0fe; stroke: #3b6fd8; }
+      .wait { fill: #f1f5f9; stroke: #94a3b8; stroke-dasharray: 4 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .ch { font-size: 11.5px; fill: #1f2937; }
+      .tg { font-size: 11px; fill: #475569; text-anchor: end; }
+      .tr { font-size: 11px; fill: #b42318; text-anchor: end; }
+      .tb { font-size: 11px; fill: #1d4ed8; text-anchor: end; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lb { font-size: 11.5px; fill: #1d4ed8; }
+      .lg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="27">Distributed Map đọc 1.130 phần tử từ S3; mỗi child workflow nhận một batch và có history riêng.</text>
+
+  <!-- A. Input -->
+  <rect class="grp" x="16" y="42" width="152" height="350" rx="12"/>
+  <text class="hc" x="92" y="64">Input (S3)</text>
+  <text class="sc" x="92" y="81">ItemReader</text>
+  <rect class="box" x="28" y="94" width="128" height="48" rx="7"/>
+  <text class="codec" x="92" y="114">orders.json</text>
+  <text class="sc" x="92" y="132">1.130 phần tử</text>
+  <text class="sc" x="92" y="172">Đọc thẳng từ S3,</text>
+  <text class="sc" x="92" y="188">không nhét cả mảng</text>
+  <text class="sc" x="92" y="204">vào input 256 KiB</text>
+
+  <!-- B. ItemBatcher: 12 batch -->
+  <rect class="grp" x="180" y="42" width="166" height="350" rx="12"/>
+  <text class="hc" x="263" y="64">ItemBatcher</text>
+  <text class="codec" x="263" y="81">MaxItemsPerBatch = 100</text>
+
+  <rect class="ok" x="192" y="92" width="142" height="20" rx="5"/><text class="ch" x="200" y="106">batch 1: 100</text><text class="tg" x="327" y="106">xong</text>
+  <rect class="ok" x="192" y="116" width="142" height="20" rx="5"/><text class="ch" x="200" y="130">batch 2: 100</text><text class="tg" x="327" y="130">xong</text>
+  <rect class="ok" x="192" y="140" width="142" height="20" rx="5"/><text class="ch" x="200" y="154">batch 3: 100</text><text class="tg" x="327" y="154">xong</text>
+  <rect class="ok" x="192" y="164" width="142" height="20" rx="5"/><text class="ch" x="200" y="178">batch 4: 100</text><text class="tg" x="327" y="178">xong</text>
+  <rect class="bad" x="192" y="188" width="142" height="20" rx="5"/><text class="ch" x="200" y="202">batch 5: 100</text><text class="tr" x="327" y="202">lỗi</text>
+  <rect class="run" x="192" y="212" width="142" height="20" rx="5"/><text class="ch" x="200" y="226">batch 6: 100</text><text class="tb" x="327" y="226">đang chạy</text>
+  <rect class="run" x="192" y="236" width="142" height="20" rx="5"/><text class="ch" x="200" y="250">batch 7: 100</text><text class="tb" x="327" y="250">đang chạy</text>
+  <rect class="run" x="192" y="260" width="142" height="20" rx="5"/><text class="ch" x="200" y="274">batch 8: 100</text><text class="tb" x="327" y="274">đang chạy</text>
+  <rect class="run" x="192" y="284" width="142" height="20" rx="5"/><text class="ch" x="200" y="298">batch 9: 100</text><text class="tb" x="327" y="298">đang chạy</text>
+  <rect class="wait" x="192" y="308" width="142" height="20" rx="5"/><text class="ch" x="200" y="322">batch 10: 100</text><text class="tg" x="327" y="322">chờ</text>
+  <rect class="wait" x="192" y="332" width="142" height="20" rx="5"/><text class="ch" x="200" y="346">batch 11: 100</text><text class="tg" x="327" y="346">chờ</text>
+  <rect class="wait" x="192" y="356" width="142" height="20" rx="5"/><text class="ch" x="200" y="370">batch 12: 30</text><text class="tg" x="327" y="370">chờ</text>
+
+  <!-- C. Map Run: trần song song -->
+  <rect class="grp" x="358" y="42" width="208" height="350" rx="12"/>
+  <text class="hc" x="462" y="64">Map Run</text>
+  <text class="codec" x="462" y="81">MaxConcurrency = 4</text>
+  <text class="s" x="372" y="106">child xong</text>
+  <text class="s" x="372" y="130">child xong</text>
+  <text class="s" x="372" y="154">child xong</text>
+  <text class="s" x="372" y="178">child xong</text>
+  <text class="lr" x="372" y="202">child lỗi</text>
+  <path d="M334,222 L364,222" stroke="#3b6fd8" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M334,246 L364,246" stroke="#3b6fd8" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M334,270 L364,270" stroke="#3b6fd8" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M334,294 L364,294" stroke="#3b6fd8" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect class="run" x="368" y="212" width="188" height="92" rx="7"/>
+  <text class="lb" x="378" y="226">slot 1: child batch 6</text>
+  <text class="lb" x="378" y="250">slot 2: child batch 7</text>
+  <text class="lb" x="378" y="274">slot 3: child batch 8</text>
+  <text class="lb" x="378" y="298">slot 4: child batch 9</text>
+  <text class="s" x="372" y="322">chờ slot trống</text>
+  <text class="s" x="372" y="346">chờ slot trống</text>
+  <text class="s" x="372" y="370">chờ slot trống</text>
+
+  <!-- D. ResultWriter -->
+  <rect class="grp" x="578" y="42" width="166" height="350" rx="12"/>
+  <text class="hc" x="661" y="64">ResultWriter</text>
+  <text class="sc" x="661" y="81">ghi ra S3 theo trạng thái</text>
+  <rect class="box" x="590" y="92" width="142" height="48" rx="7"/>
+  <text class="codec" x="661" y="111">manifest.json</text>
+  <text class="sc" x="661" y="129">metadata của Map Run</text>
+  <rect class="ok" x="590" y="152" width="142" height="48" rx="7"/>
+  <text class="codec" x="661" y="171">SUCCEEDED_0.json</text>
+  <text class="sc" x="661" y="189">child thành công</text>
+  <rect class="bad" x="590" y="212" width="142" height="62" rx="7"/>
+  <text class="codec" x="661" y="231">FAILED_0.json</text>
+  <text class="sc" x="661" y="248">lỗi, timeout, abort:</text>
+  <text class="sc" x="661" y="264">dùng để chạy lại</text>
+  <rect class="wait" x="590" y="286" width="142" height="62" rx="7"/>
+  <text class="codec" x="661" y="305">PENDING_0.json</text>
+  <text class="sc" x="661" y="322">chưa được chạy vì</text>
+  <text class="sc" x="661" y="338">Map Run lỗi hoặc dừng</text>
+  <text class="sc" x="661" y="366">Không ghi ra S3: output</text>
+  <text class="sc" x="661" y="381">quá 256 KiB là lỗi</text>
+
+  <!-- Ngưỡng lỗi -->
+  <rect class="grp" x="16" y="404" width="728" height="64" rx="12"/>
+  <text class="t" x="30" y="426">Ngưỡng lỗi = phần tử lỗi hoặc timeout / tổng phần tử. Batch 5 lỗi: 100 / 1.130 ≈ 8,8%.</text>
+  <text class="lg" x="30" y="446">ToleratedFailurePercentage = 10: dưới ngưỡng, Map Run chạy tiếp, batch 5 nằm trong FAILED_0.json.</text>
+  <text class="lr" x="30" y="461">Đặt 5 (hoặc mặc định 0): vượt ngưỡng, Map Run lỗi States.ExceedToleratedFailureThreshold.</text>
+  <path d="M156,118 L190,118" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M566,206 L588,206" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+</svg>
