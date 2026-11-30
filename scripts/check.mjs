@@ -312,24 +312,43 @@ const maxBold = (id, path, s) => { const k = ((s || "").replace(/`[^`]*`/g, "").
 const whyOf = (p) => (p && typeof p === "object" ? p.why : null);
 // Ô cụt (D592): cột mô tả (từ cột 2) chỉ 1–3 từ thuần chữ, không code/số, và không bắt đầu bằng chữ hoa (tên riêng/thuật ngữ như "Kafka", "Redis Cluster") → thường là mảnh câu, không tự đọc hiểu được
 const stub = (c) => typeof c === "string" && !/^\p{Lu}/u.test(c.trim()) && !/^(Có|Không).?$/.test(c.trim()) && !/[`\d()/+=<>≤≥:]/.test(c) && !/\p{Lu}.*\p{Lu}/u.test(c.replace(/^\P{L}*\p{L}/u, "")) && words(c) <= 3 && words(c) >= 1;
+// Catch-up (D660–D663): dòng chính ngắn để quét, "Vì sao" dài hơn được. Ngưỡng cảnh báo, không phải lỗi.
+const WHY_S = 5, WHY_W = 35;
+const REF = /(ngay dưới|bên dưới|ở dưới|dưới đây|ở trên|bên trên|như trên|mục kế|mục sau|mục trước|ở bước kế|bước kế tiếp|bảng trên|bảng dưới)/i;
+const CATCH = { title: 6, body: 22, bare: 25, cell: 15, tldr: 35, tip: 24, intro: 30, card: 30, story: 25 };
+const catchW = (id, path, s, n) => { const k = words(s); if (k > n) W_(id, path, `catch-up: dòng chính ${k} từ > ${n}, chuyển cơ chế/ví dụ xuống "Vì sao"`); };
+const thinWhy = (id, path, main, wy) => { if (wy === undefined || wy === null) return; const m = words(main), k = words(wy); if (m >= 15 && k < 10) W_(id, path, `catch-up: "Vì sao" ${k} từ, mỏng so với dòng chính ${m} từ (viết cơ chế → điều kiện → hệ quả, hoặc bỏ why)`); };
+// Ý có tiêu đề node ("**Tiêu đề** — thân" hoặc "**Tiêu đề**: thân") thì đo tiêu đề và thân riêng
+const splitPoint = (s) => { const m = (s || "").match(/^(?:[+!] )?\*\*([^*]+)\*\*\s*(?:—|:)\s*([\s\S]*)$/); return m ? { title: m[1], body: m[2] } : { title: null, body: (s || "").replace(/^[+!] /, "") }; };
 const slimTable = (id, path, tb) => tb && tb.rows.forEach((r, i) => {
   (cellsOf(r) || []).forEach((c, j) => {
     if (typeof c !== "string" || /^`[^`]*`$/.test(c.trim())) return;
-    maxW(id, `${path}.rows[${i}][${j}]`, c, 20); maxS(id, `${path}.rows[${i}][${j}]`, c, 2);
+    maxS(id, `${path}.rows[${i}][${j}]`, c, 2);
     if (j >= 1 && stub(c)) W_(id, `${path}.rows[${i}][${j}] "${c}"`, "ô cụt (≤ 3 từ, không phải mã/số): viết thành câu có vị ngữ");
   });
-  maxS(id, `${path}.rows[${i}].why`, whyOf(r), 3); maxSW(id, `${path}.rows[${i}].why`, whyOf(r), 30);
+  maxS(id, `${path}.rows[${i}].why`, whyOf(r), WHY_S); maxSW(id, `${path}.rows[${i}].why`, whyOf(r), WHY_W);
+  thinWhy(id, `${path}.rows[${i}]`, (cellsOf(r) || []).filter((c) => typeof c === "string").join(" "), whyOf(r));
+  (cellsOf(r) || []).forEach((c, j) => j >= 1 && typeof c === "string" && catchW(id, `${path}.rows[${i}][${j}]`, c, CATCH.cell));
 });
 Object.values(topics).forEach((t) => {
   const id = t.id;
   pointLists(t).forEach((list) => { if (list.length > 7) E(id, `${id}.points`, `${list.length} ý > 7 (writing-slim): gộp ý trùng`); });
   if ((t.tips || []).length > 2) E(id, `${id}.tips`, `${t.tips.length} tip > 2 (writing-slim)`);
   if ((t.cards || []).length > 3) E(id, `${id}.cards`, `${t.cards.length} card > 3 (writing-slim)`);
-  maxW(id, "tldr.t", txt(t.tldr), 45); maxS(id, "tldr.t", txt(t.tldr), 3); maxS(id, "tldr.why", whyOf(t.tldr), 3); maxSW(id, "tldr.why", whyOf(t.tldr), 30); maxBold(id, "tldr.t", txt(t.tldr));
-  ["problem", "idea", "tradeoff"].forEach((k) => t.story && maxW(id, `story.${k}`, t.story[k], 30));
-  pointLists(t).flat().forEach((p, i) => { maxW(id, `points[${i}] "${(txt(p) || "").slice(0, 24)}"`, txt(p), 40); maxS(id, `points[${i}]`, txt(p), 2); maxS(id, `points[${i}].why`, whyOf(p), 3); maxSW(id, `points[${i}].why`, whyOf(p), 30); maxBold(id, `points[${i}]`, txt(p)); });
-  (t.tips || []).forEach((p, i) => { maxS(id, `tips[${i}]`, txt(p), 2); maxS(id, `tips[${i}].why`, whyOf(p), 3); });
-  (t.cards || []).forEach((c, i) => maxW(id, `cards[${i}][1]`, c[1], 40));
+  maxS(id, "tldr.t", txt(t.tldr), 3); maxS(id, "tldr.why", whyOf(t.tldr), WHY_S); maxSW(id, "tldr.why", whyOf(t.tldr), WHY_W); catchW(id, "tldr.t", txt(t.tldr), CATCH.tldr); thinWhy(id, "tldr", txt(t.tldr), whyOf(t.tldr)); maxBold(id, "tldr.t", txt(t.tldr));
+  pointLists(t).flat().forEach((p, i) => { maxS(id, `points[${i}]`, txt(p), 2); maxS(id, `points[${i}].why`, whyOf(p), WHY_S); maxSW(id, `points[${i}].why`, whyOf(p), WHY_W); maxBold(id, `points[${i}]`, txt(p)); });
+  (t.tips || []).forEach((p, i) => { maxS(id, `tips[${i}]`, txt(p), 2); maxS(id, `tips[${i}].why`, whyOf(p), WHY_S); catchW(id, `tips[${i}]`, txt(p), CATCH.tip); });
+  (t.cards || []).forEach((c, i) => { catchW(id, `cards[${i}][1]`, c[1], CATCH.card); });
+  ["problem", "idea", "tradeoff"].forEach((k) => t.story && catchW(id, `story.${k}`, t.story[k], CATCH.story));
+  (t.sections || []).forEach((s, si) => s.intro && catchW(id, `sections[${si}].intro`, s.intro, CATCH.intro));
+  // Dòng chính: cô đọng (tiêu đề ≤ 6 từ, thân ≤ 22 từ) và cô lập (không tham chiếu ô/mục khác, không cụt)
+  pointLists(t).flat().forEach((p, i) => {
+    const { title, body } = splitPoint(txt(p) || ""), at = `points[${i}] "${(title || body).slice(0, 24)}"`;
+    if (title) { catchW(id, at + ".title", title, CATCH.title); catchW(id, at, body, CATCH.body); } else catchW(id, at, body, CATCH.bare);
+    if (title && words(body) < 3) W_(id, at, "tự đủ nghĩa: thân dưới 3 từ, viết thành câu có vị ngữ");
+    if (REF.test(plain(txt(p)))) W_(id, at, "tự đủ nghĩa: dòng chính trỏ sang mục/ô khác (\"bên dưới\", \"mục kế\"…), viết lại cho đứng một mình");
+    thinWhy(id, at, txt(p), whyOf(p));
+  });
   ["table", "table2"].forEach((k) => slimTable(id, k, t[k]));
   (t.sections || []).forEach((s, si) => slimTable(id, `sections[${si}].table`, s.table));
 });
