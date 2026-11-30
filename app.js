@@ -431,6 +431,29 @@
   }
 
   // ── Trang chủ đề: khung cố định ──
+  // Nút ẩn/hiện các dòng "Vì sao" trong bảng và danh sách (D572). Mặc định ẩn; nhớ lựa chọn trong ip.why
+  const whyOn = () => store.get("ip.why", false) === true;
+  const whyBar = () => `<p class="why-bar"><button type="button" class="btn" id="whyBtn" aria-pressed="${whyOn()}">Hiện giải thích “Vì sao”</button></p>`;
+  const mountWhyBar = () => {
+    document.body.classList.toggle("hide-why", !whyOn());
+    const b = $("#whyBtn");
+    if (b) b.onclick = () => { const on = !whyOn(); store.set("ip.why", on); b.setAttribute("aria-pressed", on); document.body.classList.toggle("hide-why", !on); };
+  };
+  // Mục lục trong trang (D573): chỉ khi trang có từ 4 mục; không đổi hash (router coi mọi hash là trang)
+  const mountToc = (toc) => {
+    if (toc.length < 4) return;
+    const box = $(".tldr");
+    box.insertAdjacentHTML("afterend", `<nav class="toc" aria-label="Trên trang này"><span class="muted">Trên trang này:</span>${toc.map((t, i) => `<a href="#sec-${i + 1}" data-sec="sec-${i + 1}">${esc(t)}</a>`).join("")}</nav>`);
+    $(".toc").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-sec]");
+      if (!a) return;
+      e.preventDefault();
+      const el = document.getElementById(a.dataset.sec);
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      el.focus({ preventScroll: true });
+    });
+  };
+
   function viewTopic(id) {
     const t = byId[id];
     if (!t) return viewHome();
@@ -443,7 +466,8 @@
     const related = (t.related || []).map((sid) => simById[sid]).filter(Boolean);
     const probs = problemsFor(id);
     let n = 0;
-    const h = (title) => `<h2><span class="h-n">${++n}</span>${esc(title)}</h2>`;
+    const toc = [];
+    const h = (title) => { toc.push(title); return `<h2 id="sec-${++n}" tabindex="-1"><span class="h-n">${n}</span>${esc(title)}</h2>`; };
     main.innerHTML = `
       <div class="crumb t-crumb ${t.part ? "has-part" : ""}"><span class="cr-long">${esc(stageText(t.stage))}</span><span class="cr-short">${t.stage.parallel ? "Song song" : `GĐ${stageNum(t.stage)}`}</span>${t.part
         ? ` / <span class="cr-part">${esc(t.part.title)}</span><span class="cr-n">, bài ${t.part.topics.indexOf(id) + 1}/${t.part.topics.length}</span>` : ""}</div>
@@ -457,13 +481,16 @@
         <div class="panel"><b>Ý tưởng</b>${inline(t.story.idea)}</div>
         <div class="panel"><b>Đánh đổi</b>${inline(t.story.tradeoff)}</div></div>` : ""}
 
-      ${sims.length || t.diagrams ? `${h("Hình dung")}${(t.diagrams || []).map(figure).join("")}${sims.map(simBox).join("")}` : ""}
+      ${t.diagrams && t.diagrams.length ? `${h("Hình dung")}${t.diagrams.map(figure).join("")}` : ""}
 
       ${h("Kiến thức cốt lõi")}
+      ${whyBar()}
       ${t.table ? `<div class="gap">${table(t.table)}</div>` : ""}
       ${t.points && t.points.length ? `<div class="gap">${points(t.points)}</div>` : ""}
-      ${t.table2 ? `<h3>${esc(t.table2Title || "Chi tiết")}</h3>${table(t.table2)}` : ""}
+      ${t.table2 ? `<details class="fold gap"><summary>${esc(t.table2Title || "Chi tiết")}</summary>${table(t.table2)}</details>` : ""}
       ${(t.sections || []).map((s) => `<h3>${esc(s.title)}</h3>${s.points ? `<div class="gap">${points(s.points)}</div>` : ""}${s.table ? `<div class="gap">${table(s.table)}</div>` : ""}${s.code ? `<div class="gap">${codeBlock(s.code)}</div>` : ""}`).join("")}
+
+      ${sims.length ? `${h("Mô phỏng tương tác")}${sims.map(simBox).join("")}` : ""}
 
       ${t.tips ? `${h("Mẹo khi phỏng vấn")}<div class="panel"><ul class="tips">${t.tips.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>` : ""}
 
@@ -481,6 +508,8 @@
       </div>
       ${refList()}`;
     mountAll(sims);
+    mountWhyBar();
+    mountToc(toc);
     $("#doneBtn").onclick = () => { toggleDone(id); keepPlace(() => viewTopic(id)); };
     // Một chạm: chỉ THÊM vào done (không đảo), rồi để link chuyển trang
     $("#goNext").onclick = () => { if (!done.has(id)) { done.add(id); store.set("ip.done", [...done]); } };
@@ -571,6 +600,7 @@
       <div class="panel practice-hint">Tự làm 15–20 phút trước khi đọc tiếp: liệt kê requirements, entities, API, phác HLD ra giấy.</div>
 
       <h2><span class="h-n">1</span>Requirements</h2>
+      ${p.nfr.some((x) => x.why) ? whyBar() : ""}
       <div class="req-grid">
         <div class="panel"><div class="req-h">Functional</div><ul class="tips">${p.fr.map((x) => `<li>${inline(x)}</li>`).join("")}</ul></div>
         <div class="panel"><div class="req-h">Non-functional</div><ul class="tips">${p.nfr.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>
@@ -601,6 +631,7 @@
       </div>
       ${refList()}`;
     mountAll([p.hld, ...sims]);
+    mountWhyBar();
     $("#doneBtn").onclick = () => { toggleDone(key); keepPlace(() => viewProblem(id)); };
   }
 

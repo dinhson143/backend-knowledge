@@ -726,3 +726,66 @@ main:focus, main h1:focus { outline: none; } /* focus do code chuyển, không p
 .st-matrix td, .ar-matrix td { border-color: var(--border); }
 .st-layer { gap: 10px; }
 .st-layer b { flex: none; }
+
+/* ── Bố cục 3 (D570–D575): khoảng thở, phân cấp, "Vì sao" gập, mục lục trong trang ── */
+/* D570: nhịp dọc rộng hơn — mục h2 cách xa khối trước, h3 là tiêu đề phụ nhỏ có vạch trái */
+main h2 { font-size: 22px; margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--border); }
+main h3 { font-size: 16px; margin: 32px 0 10px; padding-left: 10px; border-left: 3px solid var(--border-strong); color: var(--text); }
+.panel { padding: 20px 24px; }
+.gap { margin-bottom: 20px; }
+.points li { padding: 14px 0; }
+.points li:first-child { padding-top: 4px; }
+.points li:last-child { padding-bottom: 4px; }
+.tips li { margin: 10px 0; }
+.why { margin-top: 10px; line-height: 1.65; }
+.story { gap: 16px; }
+.story .panel { padding: 16px 18px; line-height: 1.7; }
+.sim-box { margin-bottom: 24px; }
+.diagram { margin-bottom: 24px; }
+.qa details { margin-bottom: 12px; }
+.next-card { margin-top: 56px; }
+.refs { margin-top: 56px; }
+.crumb { margin-bottom: 10px; }
+h1 { margin-bottom: 10px; }
+.goal { margin-bottom: 10px; }
+.needs { margin: 12px 0 0; }
+.tldr { margin-top: 20px; }
+th, td { padding: 11px 14px; }
+@media (max-width: 480px) {
+  main h2 { margin-top: 44px; padding-top: 20px; font-size: 21px; }
+  .panel { padding: 16px; }
+  th, td { padding: 10px 12px; }
+}
+
+/* D571: "Vì sao" trong bảng và danh sách ẩn mặc định, bật bằng nút (aria-pressed, nhớ ip.why). tldr, story, đào sâu bài luyện không ẩn */
+.why-bar { margin: 0 0 16px; }
+.why-bar .btn { font-size: 14px; padding: 5px 12px; }
+.why-bar .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.why-bar .btn::before { content: "+ "; }
+.why-bar .btn[aria-pressed="true"]::before { content: "− "; }
+body.hide-why .points .why, body.hide-why .tips .why, body.hide-why tr.why-row { display: none; }
+body.hide-why tr.has-why td { border-bottom: 1px solid var(--border); }
+body.hide-why tr:last-child.has-why td { border-bottom: 0; }
+
+/* D572: bảng thứ hai gập (details native) */
+details.fold { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+details.fold > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 16px; }
+details.fold > summary::marker { color: var(--accent); }
+details.fold > .table-wrap { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
+
+/* D573: mục lục trong trang, hàng chip; mobile cuộn ngang một hàng */
+.toc { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 16px 0 0; font-size: 14px; }
+.toc a { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+h2[id^="sec-"] { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+@media (max-width: 860px) { .toc { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .toc a, .toc span { white-space: nowrap; } }
+
+/* D574: sidebar thoáng hơn */
+.sb-part { margin: 6px 0 10px 20px; }
+.sb-part-t { padding: 10px 8px 4px; }
+.sb-topic { padding: 6px 8px; }
+.sb-stage > summary { padding: 10px 8px; }
+.sb-group ~ .sb-group { margin-top: 16px; padding-top: 20px; }
+
+/* D575: bài luyện — hai cột requirement không kéo cao bằng nhau */
+.req-grid { align-items: start; gap: 16px; }
