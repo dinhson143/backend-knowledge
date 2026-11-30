@@ -99,5 +99,12 @@ BK.topic({
     ["Có Diffie-Hellman rồi, sao còn cần chứng chỉ?", "DH không biết bên kia là ai, kẻ giữa có thể DH với cả hai phía. Chứng chỉ + CertificateVerify chứng minh giữ private key."],
     ["Vài client báo lỗi chứng chỉ, trình duyệt thì không. Nghi gì?", "Server không gửi intermediate; trình duyệt đã cache, client khác thì không."],
   ],
+  diagrams: [
+    {
+      src: "content/svg/net-tls-13-handshake.svg",
+      caption: "TLS 1.3 xong trong 1 RTT vì ClientHello gửi sẵn key_share; mọi tin sau ServerHello đều mã hoá, phần mTLS chỉ có khi server đòi chứng chỉ client.",
+      source: "https://www.rfc-editor.org/rfc/rfc8446#section-2",
+    },
+  ],
   related: ["lb"],
 });
