@@ -8,7 +8,7 @@ BK.topic({
   goal: "Sửa N+1 bằng select_related, prefetch_related và dùng transaction.atomic đúng trong Django",
   needs: ["py-wsgi-asgi", "indexing", "db-isolation-anomalies"],
   tldr: {
-    t: "Request đi qua **middleware** từ trên xuống, response đi ngược lại. **QuerySet lười**: chỉ chạy SQL khi được duyệt. Truy cập quan hệ trong vòng lặp sinh **N+1**.",
+    t: "Request đi qua middleware từ trên xuống, response đi ngược lại. **QuerySet lười**: chỉ chạy SQL khi được duyệt. Truy cập quan hệ trong vòng lặp sinh **N+1**.",
     why: "`select_related` gộp ForeignKey bằng JOIN; `prefetch_related` chạy query riêng rồi ghép trong Python (https://docs.djangoproject.com/en/stable/ref/models/querysets/).",
   },
   story: {
@@ -59,7 +59,7 @@ BK.topic({
       },
       {
         cells: ["`ATOMIC_REQUESTS = True`", "Bọc mỗi view trong một transaction", "Kém hiệu quả khi tải tăng"],
-        why: "Transaction giữ suốt view, kể cả lúc render và gọi ra ngoài (https://docs.djangoproject.com/en/stable/topics/db/transactions/).",
+        why: "Chỉ view nằm trong transaction; middleware và render template response ở ngoài. Mỗi view mở một transaction là thêm overhead (https://docs.djangoproject.com/en/stable/topics/db/transactions/).",
       },
       {
         cells: ["`select_for_update()`", "Khoá dòng tới hết transaction", "Phải nằm trong `atomic`"],
@@ -82,11 +82,11 @@ BK.topic({
     },
     "Chỉ cần đếm hay kiểm tra tồn tại thì `count()`, `exists()`; cần cả dữ liệu thì duyệt một lần và dùng lại cache (https://docs.djangoproject.com/en/stable/topics/db/optimization/).",
     {
-      t: "Đo số query: `django.db.connection.queries` khi `DEBUG=True`, và khoá lại bằng `assertNumQueries` trong test.",
+      t: "Đo số query bằng `django.db.connection.queries` (https://docs.djangoproject.com/en/stable/topics/db/optimization/), khoá lại bằng `assertNumQueries` trong test.",
       why: "Test đếm query bắt được N+1 quay lại khi ai đó thêm một field vào template (https://docs.djangoproject.com/en/stable/topics/testing/tools/).",
     },
     {
-      t: "Async: QuerySet có bản `a` (`aget`, `acount`) và `async for`. Gọi ORM đồng bộ trong coroutine ném `SynchronousOnlyOperation`.",
+      t: "Async: method chạy SQL có bản `a` (`afirst`, `acreate`) và `async for`. Gọi ORM đồng bộ trong coroutine ném `SynchronousOnlyOperation`.",
       why: "Bọc code đồng bộ bằng `sync_to_async`; view async dưới WSGI vẫn chạy nhưng mất lợi thế giữ kết nối dài (https://docs.djangoproject.com/en/stable/topics/async/).",
     },
     "**Transaction chưa chạy trong async mode**: viết phần cần transaction thành một hàm đồng bộ rồi gọi bằng `sync_to_async` (https://docs.djangoproject.com/en/stable/topics/async/).",
@@ -120,6 +120,11 @@ BK.topic({
           ["    return [(p.title, p.author.name, [t.name for t in p.tags.all()]) for p in qs]", "2 query: bài JOIN tác giả, rồi toàn bộ tag."],
           "",
           "class PostListTest(TestCase):",
+          "    @classmethod",
+          ["    def setUpTestData(cls):", "Cần dữ liệu: QuerySet rỗng thì không chạy query prefetch."],
+          "        post = Post.objects.create(title=\"a\", author=Author.objects.create(name=\"An\"))",
+          "        post.tags.add(Tag.objects.create(name=\"python\"))",
+          "",
           "    def test_no_n_plus_one(self):",
           ["        with self.assertNumQueries(2):", "Thêm quan hệ mà quên prefetch thì test đỏ."],
           "            list_good()",

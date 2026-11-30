@@ -55,14 +55,14 @@ BK.topic({
       why: "Đặt vào hàm `main()` hoặc factory; import chỉ nên định nghĩa tên.",
     },
     {
-      t: "Đo import chậm bằng `python -X importtime -c \"import app\"`: mỗi module một dòng, thời gian tính bằng micro giây.",
-      why: "Cột thứ hai là cumulative, gồm module con (https://docs.python.org/3/using/cmdline.html#cmdoption-X).",
+      t: "Đo import chậm bằng `python -X importtime -c \"import app\"`: mỗi module một dòng, có self time và cumulative time.",
+      why: "Cumulative gồm cả import lồng bên trong, self thì không (https://docs.python.org/3/using/cmdline.html#cmdoption-X).",
     },
     {
-      t: "+ **`lazy import json`** (3.15, PEP 810): tên gắn ngay, module chỉ nạp khi dùng lần đầu. CLI nhiều lệnh khởi động nhanh hơn.",
+      t: "**`lazy import json`** (3.15, PEP 810): tên gắn ngay, module chỉ nạp khi dùng lần đầu. CLI nhiều lệnh khởi động nhanh hơn.",
       why: "Chỉ dùng ở top-level module, không trong hàm, class hay `try`; `lazy from x import *` là `SyntaxError` (https://peps.python.org/pep-0810/).",
     },
-    "+ Bật lazy toàn cục bằng `-X lazy_imports=all`, tắt bằng `none`, hoặc `PYTHON_LAZY_IMPORTS`; `sys.set_lazy_imports()` ưu tiên hơn cả hai (https://peps.python.org/pep-0810/).",
+    "Bật lazy toàn cục bằng `-X lazy_imports=all`, tắt bằng `none`, hoặc `PYTHON_LAZY_IMPORTS`; `sys.set_lazy_imports()` ưu tiên hơn cả hai (https://peps.python.org/pep-0810/).",
   ],
   sections: [
     {

@@ -9,7 +9,7 @@ BK.topic({
   goal: "Tạo venv, khai báo dependency trong pyproject.toml và chốt phiên bản bằng lock file",
   needs: ["py-import-system"],
   tldr: {
-    t: "Mỗi project một **venv** có site-packages riêng. `pyproject.toml` khai báo **khoảng phiên bản** chấp nhận; **lock file** ghi đúng phiên bản và hash đã chọn.",
+    t: "Mỗi project một **venv** có site-packages riêng. `pyproject.toml` khai báo khoảng phiên bản chấp nhận; **lock file** ghi đúng phiên bản và hash đã chọn.",
     why: "Venv cách ly khỏi package của Python gốc (https://docs.python.org/3/library/venv.html). Có lock file thì lúc cài không cần resolve lại (https://peps.python.org/pep-0751/).",
   },
   story: {

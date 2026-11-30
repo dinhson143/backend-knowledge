@@ -9,7 +9,7 @@ BK.topic({
   goal: "Viết Celery task chịu được worker chết bằng acks_late, retry, idempotency",
   needs: ["queue", "idempotency"],
   tldr: {
-    t: "Web gửi message vào **broker**, **worker** lấy ra chạy. Mặc định worker ack **trước** khi chạy, chết giữa chừng là mất task. `acks_late` ack sau, nên task phải **idempotent**.",
+    t: "Web gửi message vào broker, worker lấy ra chạy. Mặc định worker ack **trước** khi chạy, chết giữa chừng là mất task. `acks_late` ack sau, nên task phải **idempotent**.",
     why: "Với `acks_late`, crash giữa task làm task chạy lại; docs yêu cầu task idempotent (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
   },
   story: {
@@ -56,10 +56,7 @@ BK.topic({
       why: "Hard limit là lưới an toàn; I/O nên có timeout riêng (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
     },
     "Không cần kết quả thì `ignore_result=True`: lưu kết quả tốn thời gian và tài nguyên (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
-    {
-      t: "**Không chờ task khác bên trong task** (`.get()`); ghép bằng canvas. Lý do ở mức hệ thống xem Bản đồ Multi-step Processes.",
-      why: "Task đứng chờ giữ slot worker; đủ nhiều task chờ thì không còn worker chạy task con (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
-    },
+    "**Không chờ task khác bên trong task** (`.get()`); ghép bằng canvas. Lý do ở mức hệ thống xem Bản đồ Multi-step Processes (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
     {
       t: "Theo dõi: `celery -A proj inspect active`, `reserved`, `scheduled`; Flower cho giao diện web; `task_track_started` để thấy trạng thái đang chạy.",
       why: "Mặc định task chỉ có pending rồi xong; task dài cần trạng thái started (https://docs.celeryq.dev/en/stable/userguide/configuration.html).",
@@ -102,12 +99,12 @@ BK.topic({
         lines: [
           "from celery import chain, chord, group",
           "",
-          ["chain(fetch.s(url), parse.s(), store.s()).delay()", "Kết quả bước trước thành tham số đầu của bước sau."],
+          ["chain(fetch.s(url), parse.s(), store.s()).delay()", "Kết quả bước trước thành tham số đầu của bước sau. Mặt hệ thống: Chain & Pipeline."],
           ["chain(resize.si(img_id), notify.si(user_id)).delay()", "`.si()` bất biến: bỏ qua kết quả bước trước."],
           "",
           ["group(thumbnail.s(img_id, size) for size in (64, 256, 1024)).delay()", "Fan-out: chạy song song, không gộp."],
           "",
-          ["chord(count_words.s(part) for part in parts)(merge_counts.s())", "Fan-in: `merge_counts` nhận list kết quả; một task lỗi thì callback nhận `ChordError`."],
+          ["chord(count_words.s(part) for part in parts)(merge_counts.s())", "`merge_counts` nhận list kết quả; một task lỗi thì kết quả callback thành failure với `ChordError`. Mặt hệ thống: Fan-out/Fan-in & Scatter-Gather."],
           "",
           "@app.task",
           ["def on_charge_failed(request, exc, traceback):", "Worker gọi thẳng hàm errback, không qua queue."],

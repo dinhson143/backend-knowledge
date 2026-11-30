@@ -9,7 +9,7 @@ BK.topic({
   goal: "Gắn vòng đời Session vào request, cấu hình connection pool và tránh lazy load trong async",
   needs: ["core-db", "py-context-managers"],
   tldr: {
-    t: "**Session** là unit of work: gom thay đổi, flush thành SQL, commit trong một transaction. Mỗi request một Session. **Engine** giữ connection pool, mỗi process một cái.",
+    t: "**Session** là unit of work: gom thay đổi, flush thành SQL, commit trong một transaction. Mỗi request một Session. Engine giữ connection pool, mỗi process một cái.",
     why: "Session là một transaction đang mở và có trạng thái, nên không dùng chung giữa thread hay asyncio task (https://docs.sqlalchemy.org/en/20/orm/session_basics.html).",
   },
   story: {
@@ -54,11 +54,11 @@ BK.topic({
       },
       {
         cells: ["`pool_pre_ping`", "Tắt", "Kiểm connection còn sống khi lấy"],
-        why: "Connection chết sau khi DB restart hoặc failover bị thay trước khi tới tay code (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
+        why: "Mặc định `False` (https://docs.sqlalchemy.org/en/20/core/engines.html). Bật thì connection chết sau khi DB restart bị thay trước khi tới tay code (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
       },
       {
         cells: ["`pool_recycle`", "Tắt", "Thay connection quá số giây"],
-        why: "Hợp với DB tự đóng connection rảnh lâu như MySQL (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
+        why: "Mặc định `-1`, không giới hạn tuổi (https://docs.sqlalchemy.org/en/20/core/engines.html). Hợp với DB tự đóng connection rảnh lâu như MySQL (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
       },
     ],
   },

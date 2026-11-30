@@ -52,7 +52,7 @@ BK.topic({
   points: [
     {
       t: "**Lặp trên mảng NumPy bằng `for` còn chậm hơn lặp trên list**: mỗi phần tử bị bọc thành object Python.",
-      why: "Đo trên 3.14.6: list 41 ms, mảng NumPy 78 ms, vectorize 0,5 ms cho 10⁶ phần tử. NumPy chỉ nhanh khi vòng lặp nằm trong NumPy.",
+      why: "Đo trên 3.14.6 cho 10⁶ phần tử: list khoảng 40 ms, mảng NumPy khoảng 80 ms, vectorize 0,5 ms. NumPy chỉ nhanh khi vòng lặp nằm trong NumPy.",
     },
     {
       t: "Gọi sang C tốn chi phí cố định mỗi lần; gọi cho từng phần tử nhỏ thì mất hết lợi. Gom lô, gọi một lần.",
@@ -87,14 +87,14 @@ BK.topic({
           "    total = 0",
           "    for x in xs:",
           "        total += x * x",
-          ["    return total", "Đo trên 3.14.6: 41 ms."],
+          ["    return total", "Đo trên 3.14.6: khoảng 40 ms."],
           "",
           "def builtin():",
-          ["    return sum(x * x for x in xs)", "56 ms: generator vẫn chạy bytecode mỗi phần tử."],
+          ["    return sum(x * x for x in xs)", "Khoảng 60 ms: generator vẫn chạy bytecode mỗi phần tử."],
           "",
           "def numpy_loop():",
           "    total = 0",
-          ["    for x in arr:", "78 ms: mỗi phần tử bị bọc thành object."],
+          ["    for x in arr:", "Khoảng 80 ms: mỗi phần tử bị bọc thành object."],
           "        total += x * x",
           "    return total",
           "",

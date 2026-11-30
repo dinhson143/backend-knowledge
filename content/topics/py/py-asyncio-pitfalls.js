@@ -60,7 +60,7 @@ BK.topic({
       t: "Debug mode thêm traceback nơi tạo coroutine vào cảnh báo `never awaited`; bật `tracemalloc` để có thêm dòng cấp phát.",
       why: "Không có debug mode thì cảnh báo chỉ nói tên coroutine, không nói ai gọi (https://docs.python.org/3/library/asyncio-dev.html).",
     },
-    "Task lỗi bị bỏ trong production: thêm `loop.set_exception_handler` để đẩy lỗi về hệ thống log thay vì chờ GC (https://docs.python.org/3/library/asyncio-eventloop.html).",
+    "Task nền trong production: `t.add_done_callback(cb)` với `cb` đọc `t.exception()` và log ngay khi task xong, không chờ GC (https://docs.python.org/3/library/asyncio-task.html).",
   ],
   sections: [
     {
@@ -103,7 +103,7 @@ BK.topic({
           "async def main():",
           ["    asyncio.create_task(bad())", "Không giữ, không `await`: lỗi không lên tới `main`."],
           "    await asyncio.sleep(0.1)",
-          ["    gc.collect()", "Log chỉ hiện khi task bị dọn: `ERROR asyncio: Task exception was never retrieved`."],
+          ["    gc.collect()", "Log chỉ hiện khi task bị dọn: `Task exception was never retrieved`."],
           ["    print(\"main vẫn chạy tiếp\")", "Với `debug=True` log có thêm `source_traceback` trỏ tới dòng `create_task`."],
           "",
           "asyncio.run(main(), debug=True)",
