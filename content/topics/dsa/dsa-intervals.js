@@ -28,7 +28,7 @@ BK.topic({
     { t: "**Hai khoảng [a, b] và [c, d] chồng nhau** khi `a <= d and c <= b` (khoảng đóng).", why: "Không chồng chỉ khi một khoảng nằm hẳn bên trái khoảng kia. Phủ định điều đó là công thức trên." },
     { t: "**Họp nửa mở [start, end)**: họp kết thúc lúc 10 thì phòng trống lúc 10, nên −1 xử lý trước +1 cùng thời điểm.", why: "Sort tuple `(t, delta)` với −1 < +1 làm đúng việc đó." },
     "Số phòng tối thiểu còn giải được bằng **min-heap thời điểm kết thúc**: cỡ heap lớn nhất là đáp án, cùng O(n log n).",
-    "**253. Meeting Rooms II** là bài trả phí; bài miễn phí cùng lời giải: 2406 và 1094 bên dưới, cộng template trong trang.",
+    "**253. Meeting Rooms II** là bài trả phí; bài miễn phí cùng lời giải là 2406 và 1094, cộng template trong trang.",
   ],
   sections: [
     {
@@ -101,7 +101,7 @@ BK.topic({
       points: [
         "**Quên `max` khi gộp**: `[1, 4]` rồi `[2, 3]` cho ra `[1, 3]` sai.",
         { t: "**Sai đầu đóng/mở**: 2406 dùng khoảng đóng, nên `[1, 5]` và `[5, 10]` cần hai nhóm.", why: "Khi đó +1 phải xử lý trước −1 cùng thời điểm: đổi sự kiện kết thúc thành `(e + 1, -1)`." },
-        "**Sort theo đầu cho bài chọn nhiều nhất**: một khoảng dài bắt đầu sớm có thể chặn nhiều khoảng ngắn.",
+        { t: "**Chọn nhiều nhất: sort theo cuối**: sort theo đầu cho đáp án sai.", why: "Một khoảng dài bắt đầu sớm có thể chặn nhiều khoảng ngắn; sort theo cuối thì luôn giữ khoảng kết thúc sớm nhất." },
       ],
     },
   ],

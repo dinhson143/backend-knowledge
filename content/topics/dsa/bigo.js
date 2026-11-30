@@ -21,7 +21,7 @@ BK.topic({
         why: "`arr[i]` tính địa chỉ `base + i × size` một lần. Hash map tính hash rồi nhảy thẳng vào bucket (trung bình) (https://docs.python.org/3/builtins/time-complexity.html).",
       },
       {
-        cells: ["O(log n)", "Binary search, push/pop heap", "rất lớn"],
+        cells: ["O(log n)", "Binary search, push/pop heap", "Hàng tỷ trở lên"],
         why: "n = 10⁹ chỉ cần ~30 bước binary search. Heap cao log n nên push/pop đi một đường lá–gốc (https://docs.python.org/3/library/heapq.html).",
       },
       {

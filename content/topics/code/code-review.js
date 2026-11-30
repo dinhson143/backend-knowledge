@@ -44,7 +44,7 @@ BK.topic({
     },
     {
       t: "**PR nhỏ**: khoảng 100 dòng là hợp lý, 1000 dòng thường quá lớn; refactor tách PR riêng.",
-      why: "PR lớn bị đọc lướt nên bug lọt (https://google.github.io/eng-practices/review/developer/small-cls.html).",
+      why: "PR nhỏ đọc kỹ được trong một lượt và được duyệt nhanh hơn. PR lớn bị đọc lướt nên bug lọt (https://google.github.io/eng-practices/review/developer/small-cls.html).",
     },
     "**Khen chỗ làm tốt**: chỉ ra cách làm hay để tác giả và người đọc lặp lại.",
     {
@@ -53,7 +53,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Câu hỏi hành vi \"bạn xử lý bất đồng trong review thế nào\": kể dùng số đo hoặc style guide để chốt, và khi nào gặp trực tiếp.",
+    { t: "Bất đồng trong review: kể dùng số đo hoặc style guide để chốt.", why: "Đây là câu trả lời mẫu cho câu hỏi hành vi \"bạn xử lý bất đồng thế nào\"; tranh luận kéo dài thì chuyển sang gặp trực tiếp." },
     "Tự review PR của mình trước khi gửi: đọc diff như người lạ, xoá code debug, thêm mô tả vì sao.",
   ],
   cards: [

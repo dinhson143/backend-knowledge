@@ -66,7 +66,7 @@ BK.topic({
     {
       title: "Object Kubernetes: phần riêng trên AWS",
       points: [
-        "Object chuẩn, namespace xem `k8s-core`; HPA, requests/limits xem `k8s-operations`. Bảng dưới chỉ giữ chỗ EKS khác hoặc thêm.",
+        "Object chuẩn, namespace xem `k8s-core`; HPA, requests/limits xem `k8s-operations`. Phần này chỉ giữ chỗ EKS khác hoặc thêm.",
       ],
       table: {
         head: ["Object", "Trên EKS"],
@@ -164,7 +164,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói EKS thì nói luôn compute (managed node group + Karpenter, Fargate, Auto Mode) và vì sao; chi phí và giới hạn nằm ở lớp đó.",
+    { t: "Nói EKS thì nói luôn compute: managed node group + Karpenter, Fargate, Auto Mode.", why: "Chi phí và giới hạn nằm ở lớp compute, nên cần nói vì sao chọn loại đó." },
     {
       t: "Đừng chọn EKS chỉ vì “chuẩn ngành”: nêu được thứ chỉ Kubernetes cho bạn.",
       why: "Operator, Helm, đa cloud, platform cho nhiều team. Không nêu được thì ECS rẻ hơn.",

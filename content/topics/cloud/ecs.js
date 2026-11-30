@@ -115,7 +115,7 @@ BK.topic({
         },
         {
           t: "**Trên EC2** còn phải scale máy: managed scaling của capacity provider cho ASG tự thêm instance.",
-          why: "Instance hết chỗ thì task kẹt ở PROVISIONING.",
+          why: "Managed scaling bật thì ECS tự scale ASG theo lượng task đang chờ chỗ. Không có nó, instance hết chỗ thì task kẹt ở PROVISIONING.",
         },
         {
           t: "**Quan sát**: log qua `awslogs` hoặc FireLens; metric qua Container Insights.",

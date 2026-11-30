@@ -32,7 +32,7 @@ BK.topic({
   points: [
     {
       t: "**Value object**: hai object bằng nhau khi giá trị field bằng nhau (`Money`, `DateRange`), khác **entity** so theo id.",
-      why: "Fowler: value object nên immutable để tránh aliasing bug (https://martinfowler.com/bliki/ValueObject.html).",
+      why: "Value object không có danh tính riêng nên đổi giá trị là đổi thành object khác. Nhiều chỗ cùng giữ một object sửa được thì sinh aliasing bug; Fowler vì thế khuyên immutable (https://martinfowler.com/bliki/ValueObject.html).",
     },
     {
       t: "**Đổi bằng bản mới**: `dataclasses.replace(m, amount=...)` trả object mới và chạy lại `__post_init__`.",

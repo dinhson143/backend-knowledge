@@ -43,7 +43,7 @@ BK.topic({
     "**Kế thừa nông**: một hai tầng, lớp cha ổn định; lớp cha đổi thường xuyên thì chuyển sang composition.",
     "**Công cụ functional của Python**: `map`, `filter`, comprehension, `functools.reduce`, `functools.partial`, `itertools`; comprehension thường dễ đọc hơn `map` + `lambda`.",
     {
-      t: "**FP thường đi cùng dữ liệu bất biến**: hàm trả dữ liệu mới thay vì sửa input.",
+      t: "**FP hay dùng dữ liệu immutable**: hàm trả dữ liệu mới thay vì sửa input.",
       why: "HOWTO: tránh side effect nghĩa là không dùng cấu trúc dữ liệu bị cập nhật khi chương trình chạy; xem `code-immutability`.",
     },
   ],
