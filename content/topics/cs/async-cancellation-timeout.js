@@ -37,8 +37,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Truyền deadline, đừng cộng dồn timeout.** Gateway cho 2 giây, A tốn 300 ms, B còn 1,7 giây. Mỗi lớp lấy `min(còn lại, timeout riêng)`.",
-      why: "Go `WithDeadline` tự lấy deadline sớm hơn của cha (https://pkg.go.dev/context). Không truyền thì lớp trong giữ kết nối cho kết quả không ai nhận.",
+      t: "**Truyền deadline, đừng cộng dồn timeout.** Mỗi lớp lấy `min(còn lại, timeout riêng)`.",
+      why: "Ví dụ: gateway cho 2 giây, A tốn 300 ms thì B còn 1,7 giây. Go `WithDeadline` tự lấy deadline sớm hơn của cha (https://pkg.go.dev/context). Không truyền thì lớp trong giữ kết nối cho kết quả không ai nhận.",
     },
     {
       t: "**Client bỏ đi thì huỷ việc của nó.** Go: `r.Context()` bị huỷ khi kết nối đóng, request HTTP/2 bị huỷ, hoặc handler trả về.",
