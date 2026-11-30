@@ -77,7 +77,7 @@ window.ROADMAP = [
       { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-asyncio-pitfalls"] },
       { id: "py.tooling", title: "Đóng gói & kiểm thử", topics: ["py-packaging-env", "py-pytest"] },
       { id: "py.perf", title: "Hiệu năng", topics: ["py-profiling", "py-performance"] },
-      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi"] },
+      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi", "py-django", "py-sqlalchemy", "py-task-queues"] },
     ] },
   { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR và trình bày sâu một dự án đã làm, có trade-off và số liệu.", parallel: true,
     parts: [
