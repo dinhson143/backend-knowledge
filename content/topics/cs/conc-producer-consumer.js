@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt queue có sức chứa ở giữa: đầy thì bên đọc tự chậm lại theo bên ghi.",
     tradeoff: "Thêm độ trễ xếp hàng, và phải tự lo cách dừng consumer cho sạch.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-producer-consumer.svg",
+      caption: "Producer chờ ở not_full khi buffer đầy, consumer chờ ở not_empty khi rỗng, và mỗi bên báo cho bên kia sau khi đổi buffer.",
+      source: "https://docs.python.org/3/library/queue.html",
+    },
+  ],
   table: {
     head: ["Runtime", "Queue chặn", "Đầy / rỗng", "Dừng consumer"],
     rows: [
