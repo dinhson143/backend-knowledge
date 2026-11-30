@@ -100,10 +100,15 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Multi-step Processes | workflow; saga, orchestration, choreography, compensation | quy trình nhiều bước qua nhiều service | "Quy trình nhiều bước", "Điều phối dịch vụ" | `pattern-multi-step`, `durable-execution` |
 | Saga | saga; compensating transaction, pivot transaction, semantic lock | chuỗi transaction cục bộ, lỗi thì chạy bước bù | "Giao dịch bù", "Giao dịch dài" | `pattern-multi-step` |
 | Chain / Pipeline | chain, pipeline; pipes and filters | các bước nối tiếp, output bước trước là input bước sau | "Đường ống", "Chuỗi tác vụ" | `wf-chain` |
-| Fan-in / Scatter-Gather | fan-in, scatter-gather; join, barrier, aggregator; chord (Celery) | gom kết quả của nhiều nhánh song song về một chỗ | "Gom kết quả", "Phân tán - thu thập" | `wf-fan-out-fan-in` |
-| Map / Batch | map, batch, chunk; splitter, aggregator | chạy cùng các bước cho từng phần tử của một danh sách | "Xử lý theo lô", "Ánh xạ" | `wf-map-batch` |
+| Fan-in / Scatter-Gather | fan-in, scatter-gather; join, barrier, aggregator, completeness condition, correlation id, quorum (N trên M); chord (Celery) | gom kết quả của nhiều nhánh song song về một chỗ | "Gom kết quả", "Phân tán - thu thập" | `wf-fan-out-fan-in` |
+| Map / Batch | map, batch, chunk; splitter, aggregator; inline map, distributed map, child workflow, tolerated failure threshold (Step Functions) | chạy cùng các bước cho từng phần tử của một danh sách | "Xử lý theo lô", "Ánh xạ" | `wf-map-batch` |
 | Choice / Wait / Callback | choice, wait, callback; task token, human-in-the-loop | rẽ nhánh theo dữ liệu, chờ thời gian hoặc chờ tín hiệu từ ngoài | "Rẽ nhánh", "Gọi lại" | `wf-branch-wait` |
 | DAG | DAG; task dependency, scheduler, backfill | quy trình là đồ thị phụ thuộc không có vòng | "Đồ thị có hướng không chu trình" | `wf-dag` |
+| Claim Check | claim check | lưu payload lớn vào blob store, message chỉ mang tham chiếu tới nó | "Phiếu gửi đồ", "Kiểm tra yêu cầu" | `wf-chain` |
+| Asynchronous Request-Reply | Asynchronous Request-Reply; `202 Accepted`, `Location`, status endpoint, `Retry-After` | API nhận việc, trả 202 kèm địa chỉ trạng thái; client poll tới khi xong | "Yêu cầu phản hồi bất đồng bộ", "Hỏi đáp bất đồng bộ" | `wf-branch-wait`, `sync-vs-async-comm` |
+| Routing Slip / Process Manager | Routing Slip, Process Manager (Enterprise Integration Patterns) | danh sách bước đi kèm message từ đầu / thành phần giữ trạng thái và quyết định bước kế theo kết quả | "Phiếu định tuyến", "Trình quản lý tiến trình", "Quản lý quy trình" | `wf-branch-wait` |
+| Trigger Rule / Data Interval / Backfill | trigger rule (`all_success`, `all_done`, `none_failed_min_one_success`); data interval; catchup, backfill (Airflow) | điều kiện upstream để task chạy / khoảng dữ liệu một lần chạy phụ trách / chạy lại một dải ngày cũ | "Quy tắc kích hoạt", "Khoảng dữ liệu", "Chạy bù", "Điền ngược" | `wf-dag` |
+| Sensor / Deferrable | sensor (`poke`, `reschedule`); deferrable operator, triggerer (Airflow) | task chờ điều kiện bên ngoài; bản deferrable trả slot và giao việc chờ cho triggerer | "Bộ cảm biến", "Toán tử trì hoãn" | `wf-dag` |
 | Transactional Outbox / CDC | outbox, CDC (glossary); dual write | ghi DB và phát event trong cùng một transaction | "Hộp thư đi" | `outbox-cdc` |
 | Durable Execution | Durable Execution; event history, replay | quy trình nhiều bước sống qua crash nhờ ghi lại lịch sử | "Thực thi bền" | `durable-execution` |
 | **Lưu trữ chuyên dụng** | | | | |
@@ -156,9 +161,14 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Event-driven Architecture | event-driven | service giao tiếp bằng event | "Kiến trúc hướng sự kiện" | `system-architecture` |
 | Clean Code | clean code | code dễ đọc, dễ đổi | "Code sạch" | (chặng sắp có) |
 | Error Handling | error handling | xử lý lỗi | "Xử lý lỗi" | `code-error-handling` |
+| Test Double | test double; dummy, stub, spy, mock, fake | object thay phụ thuộc thật trong test | "Đối tượng thay thế", "Bản sao kiểm thử" | `code-testing-fundamentals`, `py-pytest` |
+| Test Pyramid | test pyramid; unit, integration, end-to-end (e2e) test | nhiều unit test nhanh ở đáy, ít e2e chậm ở đỉnh | "Kim tự tháp kiểm thử", "Tháp kiểm thử" | `code-testing-fundamentals` |
+| Debugging | debugging, debug; reproduce, bisect (`git bisect`), root cause | tái hiện, thu hẹp rồi tìm nguyên nhân gốc của bug | "Gỡ lỗi", "Sửa lỗi" | `code-debugging` |
 | Machine Coding | machine coding round | vòng phỏng vấn viết code LLD chạy được trong thời gian giới hạn | "Lập trình máy" | `mc-machine-coding-round` |
 | **DSA** | | | | |
 | Dynamic Programming | dynamic programming, DP (glossary); memoization, tabulation, state, transition | chia bài thành subproblem chồng nhau, lưu kết quả để không tính lại | "Quy hoạch động" | `dsa-dp` |
+| Two Pointers | two pointers; opposite ends, fast–slow pointers | hai chỉ số cùng duyệt mảng hoặc danh sách để bỏ vòng lặp lồng | "Hai con trỏ", "Kỹ thuật hai con trỏ" | `dsa-two-pointers` |
+| Sliding Window | sliding window; fixed-size, variable-size window | đoạn liên tiếp co giãn hai đầu, cập nhật kết quả khi trượt thay vì tính lại | "Cửa sổ trượt" | `dsa-sliding-window` |
 | **Python** | | | | |
 | Mutability | mutable, immutable; identity, aliasing | object sửa được tại chỗ hay không; nhiều tên cùng trỏ một object | "Tính khả biến", "Tính bất biến" | `py-object-model` |
 | Data Model / Dunder Method | data model, special method, dunder method (`__eq__`, `__hash__`…) | method hai gạch dưới mà interpreter gọi ngầm cho `len()`, `==`, `for`… | "Phương thức đặc biệt", "Phương thức ma thuật" | `py-data-model` |
