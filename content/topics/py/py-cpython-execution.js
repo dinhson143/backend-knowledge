@@ -78,6 +78,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-cpython-execution.svg",
+      caption: "Source thành AST rồi bytecode (cache ở `.pyc` khi import), eval loop chạy bytecode và specialize lệnh nóng; JIT thử nghiệm chỉ chạy khi đặt `PYTHON_JIT=1`.",
+      source: "https://docs.python.org/3/library/dis.html",
+    },
+  ],
   tips: [
     "Hỏi \"Python có compile không\": có, ra bytecode cho một VM stack; khác Java ở chỗ không có JIT bật mặc định.",
     "Trước khi đọc `dis`, profile để chắc hàm đó nóng; `dis` giải thích vì sao chậm, không tìm chỗ chậm.",
