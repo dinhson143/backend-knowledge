@@ -50,7 +50,7 @@ BK.topic({
     "`loop.slow_callback_duration` mặc định 0,1 s; hạ xuống để bắt chỗ chặn ngắn hơn (https://docs.python.org/3/library/asyncio-eventloop.html).",
     {
       t: "**`timeout()` không cắt được hàm blocking**: việc huỷ chỉ xảy ra ở `await`, nên `time.sleep(5)` trong khối vẫn chạy đủ 5 giây.",
-      why: "Loop không giành lại được thread đang chạy code đồng bộ; nó chỉ ném `CancelledError` khi coroutine nhả quyền.",
+      why: "Loop không giành lại được thread đang chạy code đồng bộ; nó chỉ ném `CancelledError` vào coroutine ở lần chạy kế tiếp của event loop (https://docs.python.org/3/library/asyncio-task.html).",
     },
     {
       t: "**Huỷ `to_thread` không dừng thread**: task nhận `TimeoutError` ngay, nhưng hàm trong thread vẫn chạy tới xong.",
@@ -141,11 +141,11 @@ BK.topic({
   tips: [
     {
       t: "Service async chậm không rõ lý do: bật debug mode ở staging, chuyển lời gọi chậm ra thread hoặc thư viện async.",
-      why: "Debug mode log mọi callback chạy quá ngưỡng `slow_callback_duration`; log đó chỉ ra lời gọi blocking đang giữ event loop.",
+      why: "Debug mode log mọi callback chạy quá ngưỡng `slow_callback_duration` (mặc định 100 ms); log đó chỉ ra lời gọi blocking đang giữ event loop (https://docs.python.org/3/library/asyncio-dev.html).",
     },
     {
       t: "`create_task` rồi quên: task có thể bị GC, nên dùng `TaskGroup` hoặc giữ tham chiếu.",
-      why: "Event loop chỉ giữ weak reference tới task, nên task không ai trỏ tới có thể bị dọn giữa chừng và lỗi chỉ hiện khi nó bị dọn.",
+      why: "Event loop chỉ giữ weak reference tới task, nên task không ai trỏ tới có thể bị dọn bất cứ lúc nào, kể cả trước khi xong (https://docs.python.org/3/library/asyncio-task.html). `TaskGroup` giữ strong reference tới từng task.",
     },
   ],
   cards: [

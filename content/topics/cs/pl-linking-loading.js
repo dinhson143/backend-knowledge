@@ -36,19 +36,19 @@ BK.topic({
     "**Relocation**: linker dời symbol từ vị trí tương đối trong file `.o` sang địa chỉ cuối cùng và sửa mọi chỗ tham chiếu (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
     {
       t: "**Shared object** (`.so`, `.dll` trên Windows) nạp lúc khởi động hoặc sau đó bằng `dlopen()`. Trên Linux, dynamic linker `ld-linux.so` nạp (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
-      why: "Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện.",
+      why: "Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện trong RAM (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
     },
     {
-      t: "**Thứ tự tìm thư viện** của dynamic linker: `DT_RPATH`, `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib` và `/usr/lib`. `LD_DEBUG=libs` in từng bước tìm (https://man7.org/linux/man-pages/man8/ld.so.8.html).",
-      why: "Lỗi không tìm thấy thư viện lúc chạy là lỗi của bước nạp, không phải lỗi build. Bật `LD_DEBUG` để thấy nó đã tìm ở đâu.",
+      t: "**Thứ tự tìm thư viện** của dynamic linker: `DT_RPATH`, `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib` và `/usr/lib`. `LD_DEBUG=libs` in đường dẫn tìm (https://man7.org/linux/man-pages/man8/ld.so.8.html).",
+      why: "`DT_RPATH` chỉ được xét khi binary không có `DT_RUNPATH`, và `LD_LIBRARY_PATH` bị bỏ qua ở chế độ secure-execution (https://man7.org/linux/man-pages/man8/ld.so.8.html). Lỗi không tìm thấy thư viện là lỗi của bước nạp, không phải lỗi build.",
     },
     {
       t: "**ABI** (Application Binary Interface): giao diện nhị phân của mã biên dịch. Tag ABI của wheel cho biết extension cần ABI Python nào (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
-      why: "Extension gọi thẳng vào cấu trúc bên trong của interpreter, nên khác bản Python có thể khác ABI. `abi3` là stable ABI của CPython.",
+      why: "Extension gọi thẳng vào cấu trúc bên trong của interpreter, nên khác bản Python có thể khác ABI. `abi3` là tên của stable ABI CPython (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
     },
     {
       t: "Tên wheel có dạng `tên-phiên bản-python tag-abi tag-platform tag`. Wheel thuần Python dùng `py3-none-any`; C extension gắn với nền tảng như `manylinux_2_28_x86_64` (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
-      why: "`manylinux_x_y` ghi phiên bản glibc tối thiểu; nếu không có tag này, tag Linux đơn giản không đủ để phát hành công khai.",
+      why: "Trong `manylinux_x_y`, x và y là phiên bản glibc tối thiểu. Tag đơn giản như `linux_x86_64` không đủ để phát hành wheel công khai cho Linux (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
     },
   ],
   sections: [

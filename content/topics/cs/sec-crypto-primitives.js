@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Mã hoá bất đối xứng (RSA-OAEP, HPKE)", "Public mã hoá, private giải", "Chỉ người giữ private key đọc", "Ai gửi", "Trao key cho bên chưa chung bí mật"],
-        why: "RSA-OAEP chỉ mã hoá message ngắn hơn key (https://www.rfc-editor.org/rfc/rfc8017#section-7.1.1), nên dùng lai. OWASP khuyên HPKE, RSA ít nhất 2048 bit.",
+        why: "RSA-OAEP chỉ mã hoá message ngắn hơn key (https://www.rfc-editor.org/rfc/rfc8017#section-7.1.1), nên dùng lai. OWASP khuyên dùng HPKE; nếu buộc dùng RSA thì key ít nhất 2048 bit (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).",
       },
       {
         cells: ["Digital signature (Ed25519, ECDSA, RSA-PSS)", "Private ký, public kiểm", "Không sửa, đúng người ký, không chối", "Bí mật nội dung", "JWT RS256, ký bản phát hành"],
@@ -57,11 +57,11 @@ BK.topic({
     },
     {
       t: "**Một key AES-GCM không lặp nonce**: lặp một lần có thể bị giả mạo. IV 96 bit ngẫu nhiên: mỗi key ≤ 2³² lần mã hoá (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf).",
-      why: "Nhiều instance tự đếm nonce có thể trùng. Envelope encryption: DEK mã hoá dữ liệu, KEK bọc DEK và lưu tách riêng.",
+      why: "Nhiều instance tự đếm nonce có thể trùng. Envelope encryption: DEK mã hoá dữ liệu, KEK bọc DEK và phải lưu tách khỏi DEK (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).",
     },
     {
       t: "**Ngẫu nhiên bảo mật dùng `secrets`**, không dùng `random`.",
-      why: "`random` dùng Mersenne Twister, hoàn toàn tất định: quan sát đủ đầu ra thì đoán được giá trị kế tiếp, nên không dùng cho token hay key (https://docs.python.org/3/library/random.html). `secrets` lấy từ bộ sinh của hệ điều hành; 32 byte là đủ cho trường hợp thường gặp (https://docs.python.org/3/library/secrets.html).",
+      why: "`random` dùng Mersenne Twister, hoàn toàn tất định: quan sát đủ đầu ra thì đoán được giá trị kế tiếp, nên không dùng cho token hay key (https://docs.python.org/3/library/random.html). `secrets` dùng nguồn ngẫu nhiên bảo mật nhất của hệ điều hành; tài liệu cho rằng 32 byte là đủ cho trường hợp thường gặp (https://docs.python.org/3/library/secrets.html).",
     },
     "**Encoding không phải encryption**: base64 ai cũng giải được. Payload JWT được ký nhưng **không** mã hoá.",
   ],
@@ -128,11 +128,11 @@ BK.topic({
   tips: [
     {
       t: "Mật khẩu cần hash chậm có salt, không mã hoá.",
-      why: "Hash là một chiều và không có key; encryption có key và đảo ngược được, nên lộ key là lộ mọi mật khẩu.",
+      why: "Hash là một chiều và không có key; encryption có key và đảo ngược được, nên lộ key là lộ mọi mật khẩu (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
     },
     {
       t: "Thiết kế thì nói rõ **key nằm đâu, ai giữ**.",
-      why: "Secret HMAC nằm ở cả hai bên, private key chỉ ở người ký, key dữ liệu được bọc bằng KMS.",
+      why: "Secret HMAC nằm ở cả hai bên, private key chỉ ở người ký, key dữ liệu (DEK) được bọc bằng key khác (KEK) lưu riêng (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).",
     },
   ],
   cards: [

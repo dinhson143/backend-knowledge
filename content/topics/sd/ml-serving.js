@@ -34,7 +34,7 @@ BK.topic({
     },
     {
       t: "**Hai nút chỉnh**: `max_batch_size` và `batch_wait_timeout_s`. Hết thời gian chờ thì gửi batch dở.",
-      why: "Mặc định `max_batch_size` là 10 và `batch_wait_timeout_s` là 0,01 giây. Chờ lâu hơn làm batch đầy hơn nhưng cộng thêm độ trễ, nên docs khuyên đặt timeout thấp hơn nhiều so với ngân sách latency (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+      why: "Mặc định `max_batch_size` là 10 và `batch_wait_timeout_s` là 0,01 giây. Chờ lâu hơn làm batch đầy hơn nhưng cộng thêm độ trễ, nên docs bảo đặt timeout dựa trên latency SLO và chừa thời gian cho model chạy (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
     },
     {
       t: "**Feature store**: một nơi định nghĩa feature, tách kho offline (train) khỏi kho online (serving).",
@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Độ tươi**: hỏi hiệu năng giảm bao nhiêu nếu model cũ một ngày.",
-      why: "Đáp án quyết định tần suất train và kiểu serving: giảm ít thì batch và train thưa là đủ, giảm nhiều thì cần online và train thường xuyên (Rules of ML #8, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+      why: "Rule #8 dùng câu hỏi này để đặt mức ưu tiên giám sát: nếu mất một ngày làm chất lượng giảm rõ thì phải theo dõi và cập nhật model liên tục (https://developers.google.com/machine-learning/guides/rules-of-ml). Độ tươi dự đoán cần có cũng là lý do chọn batch hay online (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference).",
     },
   ],
   sections: [

@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Subdomain (DDD)", "Phần nào của bài toán nghiệp vụ?", "Core, supporting, generic", "Chỉ ra phần nào đáng tự viết"],
-        why: "Core là lợi thế cạnh tranh nên tự viết; generic nên mua hoặc dùng sẵn.",
+        why: "Core là lợi thế cạnh tranh nên tự viết; generic đã có lời giải sẵn nên mua hoặc dùng open source (https://www.oreilly.com/library/view/what-is-domain-driven/9781492057802/ch01.html).",
       },
       {
         cells: ["Service per team", "Team nào sở hữu?", "Mỗi service đúng một team sửa", "Team tự chủ, ít phối hợp"],
@@ -49,11 +49,11 @@ BK.topic({
     },
     {
       t: "**Dấu hiệu tách sai 2**: hai service gọi nhau liên tục (chatty) cho một thao tác. Hai phần đó có thể thuộc cùng một service.",
-      why: "Mỗi lời gọi mạng thêm latency và một điểm lỗi.",
+      why: "Nếu tách hai chức năng làm hai service gọi nhau quá nhiều, đó là dấu hiệu chúng thuộc cùng một service (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
     {
       t: "**Dấu hiệu tách sai 3**: một thay đổi dữ liệu cần transaction ACID qua nhiều service. Nhóm chức năng đó lại, hoặc chấp nhận saga.",
-      why: "Azure: đôi khi giữ consistency nghĩa là gom chức năng liên quan vào một service. Saga ở bài `pattern-multi-step`.",
+      why: "Azure: đôi khi giữ consistency nghĩa là gom chức năng liên quan vào một service, nhưng không phải lúc nào cũng cần strong consistency (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Saga ở bài `pattern-multi-step`.",
     },
     {
       t: "**Không chắc thì cắt thô trước.** Tách một service làm hai dễ hơn dời chức năng qua lại giữa nhiều service.",
@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "NFR có thể tách thêm hoặc gộp lại: tải khác nhau, dữ liệu khác nhau, yêu cầu bảo mật khác nhau.",
-      why: "Ví dụ Drone Delivery tách Delivery History vì lưu trữ phân tích khác hẳn dữ liệu đang giao.",
+      why: "Ví dụ Drone Delivery tách Delivery History vì yêu cầu lưu trữ phân tích khác hẳn dữ liệu đang giao (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
     "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
   ],

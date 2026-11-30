@@ -27,11 +27,11 @@ BK.topic({
       },
       {
         cells: ["Event", "Báo một lần cho nhiều task chờ", "`asyncio.Event`", "Một Promise dùng chung"],
-        why: "`set()` đánh thức mọi task đang chờ; `wait()` trả về ngay nếu cờ đã bật.",
+        why: "`set()` đánh thức mọi task đang chờ; `wait()` trả về ngay nếu cờ đã bật (https://docs.python.org/3/library/asyncio-sync.html).",
       },
       {
         cells: ["Condition", "Chờ điều kiện trên trạng thái chung", "`asyncio.Condition` + `wait_for`", "Không có sẵn"],
-        why: "Có thể bị đánh thức giả, nên kiểm lại điều kiện hoặc dùng `wait_for(predicate)`.",
+        why: "`wait()` có thể trả về giả, nên phải kiểm lại trạng thái hoặc dùng `wait_for(predicate)` (https://docs.python.org/3/library/asyncio-sync.html).",
       },
       {
         cells: ["Lock giữa tab, worker", "Nhiều tab cùng origin dùng chung tài nguyên", "Không áp dụng", "Web Locks API `navigator.locks`"],
@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Primitive asyncio không có tham số `timeout`.** Bọc bằng `asyncio.timeout()` hoặc `wait_for(lock.acquire(), 1)`.",
-      why: "Lock không có timeout thì một task giữ lock mãi kéo theo mọi task khác.",
+      why: "Các method của primitive asyncio không nhận tham số `timeout`; tài liệu chỉ dẫn dùng `asyncio.wait_for()` (https://docs.python.org/3/library/asyncio-sync.html). Không có timeout thì một task giữ lock mãi kéo theo mọi task khác.",
     },
     {
       t: "**Chống cache stampede trong process: single-flight.** Request đầu tạo Future cho key, request sau `await` cùng Future đó.",

@@ -43,15 +43,15 @@ BK.topic({
     "**ReBAC** lưu quyền dạng tuple `object#relation@user`. Ví dụ `doc:readme#viewer@group:eng#member` nghĩa là thành viên group `eng` xem được `readme`.",
     {
       t: "**Userset rewrite** suy ra quyền từ quyền khác: owner kéo theo editor, editor kéo theo viewer, viewer thư mục cha là viewer file con.",
-      why: "Namespace config của Zanzibar dùng `computed_userset` và `tuple_to_userset` cho hai kiểu suy diễn này.",
+      why: "Namespace config của Zanzibar dùng `computed_userset` và `tuple_to_userset` cho hai kiểu suy diễn này (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
     {
       t: "**Kiểm quyền đi qua nhiều bước**: group chứa group khác thì một check phải đi qua cả chuỗi.",
-      why: "Nhóm lồng nhau làm một check lan ra nhiều bước. Bài báo Zanzibar nêu việc đệ quy qua nhóm lồng nhau là thách thức chính về độ trễ.",
+      why: "Nhóm lồng nhau làm một check lan ra nhiều bước. Bài báo Zanzibar xem việc đi theo chuỗi nhóm lồng nhau là một trong các thách thức của hệ thống (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
     {
       t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
-      why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này.",
+      why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này, nhờ đó tránh được new enemy problem (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
     "Quy mô bài báo: hơn hai nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
   ],
