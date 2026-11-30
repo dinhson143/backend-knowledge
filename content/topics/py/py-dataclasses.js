@@ -1,13 +1,12 @@
 // Khối code (D13) đã chạy bằng `python -I -X utf8` trên CPython 3.14.6 (Windows), chỉ dùng stdlib.
 // Hành vi Pydantic chạy thử trên Pydantic 2.13.4 có sẵn trên máy, ghi bằng lời, không có khối code.
-// needs bỏ code-immutability: topic chưa có.
 BK.topic({
   id: "py-dataclasses",
   track: "py",
   section: "py-oop",
   title: "dataclass, NamedTuple & Pydantic",
   goal: "Chọn dataclass, NamedTuple, TypedDict hay Pydantic theo nhu cầu validate và bất biến",
-  needs: ["py-data-model"],
+  needs: ["py-data-model", "code-immutability"],
   tldr: {
     t: "`@dataclass` sinh `__init__`, `__repr__`, `__eq__`, **không kiểm kiểu**. `NamedTuple` là tuple có tên field; `TypedDict` chỉ là `dict` cho type checker. Cần validate dữ liệu vào thì dùng Pydantic.",
     why: "Docs `dataclasses`: annotation chỉ dùng để tìm field (https://docs.python.org/3/library/dataclasses.html).",
