@@ -468,7 +468,7 @@
       ${t.tips ? `${h("Mẹo khi phỏng vấn")}<div class="panel"><ul class="tips">${t.tips.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>` : ""}
 
       ${t.cards && t.cards.length ? `${h("Tự kiểm tra")}<p class="muted small">Trả lời thành tiếng trước, rồi mới mở đáp án.</p>
-        <div class="qa">${t.cards.map(([q, a]) => `<details class="panel"><summary>${inSummary(q)}</summary><div>${inline(a)}</div></details>`).join("")}</div>` : ""}
+        <div class="qa">${t.cards.map(([q, a]) => `<details class="panel"><summary>${inSummary(q)}<span class="qa-hint" aria-hidden="true"></span></summary><div>${inline(a)}</div></details>`).join("")}</div>` : ""}
 
       ${probs.length || related.length ? `${h("Áp dụng")}
         ${probs.length ? `<div class="apply"><span class="muted">Dùng trong bài:</span> ${probs.map((p) => `<a class="chip" href="#/p/${p.id}">${esc(p.title)}</a>`).join("")}</div>` : ""}
@@ -589,7 +589,7 @@
 
       <h2><span class="h-n">5</span>Deep Dives</h2>
       <p class="muted small">Trả lời từng câu trước, rồi mới mở 3 mức đáp án.</p>
-      ${p.deep.map((d, k) => `<details class="panel dd"><summary class="dd-q">${k + 1}. ${inSummary(d.q)}</summary>
+      ${p.deep.map((d, k) => `<details class="panel dd"><summary class="dd-q">${k + 1}. ${inSummary(d.q)}<span class="qa-hint" aria-hidden="true"></span></summary>
         <div class="dd-grid">${(() => { const w = d.why || {}; return lvl("bad", d.bad, w.bad) + lvl("good", d.good, w.good) + lvl("great", d.great, w.great); })()}</div></details>`).join("")}
 
       ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}

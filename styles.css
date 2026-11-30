@@ -419,8 +419,8 @@ h3 { font-size: 17px; margin: 22px 0 8px; }
 .qa details { margin-bottom: 8px; padding: 0; }
 .qa summary, details.dd summary { cursor: pointer; padding: 12px 16px; font-weight: 500; list-style: none; position: relative; padding-right: 40px; }
 .qa summary::-webkit-details-marker, details.dd summary::-webkit-details-marker { display: none; }
-.qa summary::after, details.dd summary::after { content: "Xem đáp án"; position: absolute; right: 14px; top: 13px; font-size: 12px; font-weight: 500; color: var(--accent); }
-.qa details[open] summary::after, details.dd[open] summary::after { content: "Ẩn"; }
+.qa summary .qa-hint::after, details.dd summary .qa-hint::after { content: "Xem đáp án"; position: absolute; right: 14px; top: 13px; font-size: 13px; font-weight: 500; color: var(--accent); } /* trong span aria-hidden: không bị đọc lẫn vào câu hỏi */
+.qa details[open] summary .qa-hint::after, details.dd[open] summary .qa-hint::after { content: "Ẩn"; }
 .qa summary { padding-right: 110px; }
 details.dd summary { padding-right: 110px; margin: 0; }
 .qa details > div { padding: 0 16px 14px; color: var(--text); border-top: 1px solid var(--border); padding-top: 10px; margin: 0 0; }
