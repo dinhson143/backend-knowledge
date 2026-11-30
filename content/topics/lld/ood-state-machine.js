@@ -24,16 +24,16 @@ BK.topic({
   table: {
     head: ["Từ", "Sự kiện", "Sang", "Ghi chú"],
     rows: [
-      ["created", "pay", "paid", "Thanh toán thành công"],
-      ["created", "cancel", "cancelled", "Chưa trả tiền, huỷ ngay"],
-      ["paid", "ship", "shipped", "Kho đã bàn giao"],
+      ["`created`", "`pay`", "`paid`", "Thanh toán thành công"],
+      ["`created`", "`cancel`", "`cancelled`", "Chưa trả tiền, huỷ ngay"],
+      ["`paid`", "`ship`", "`shipped`", "Kho đã bàn giao"],
       {
-        cells: ["paid", "cancel", "cancelled", "Kèm hoàn tiền"],
+        cells: ["`paid`", "`cancel`", "`cancelled`", "Kèm hoàn tiền"],
         why: "Cùng sự kiện `cancel` nhưng hành động đi kèm khác nhau theo trạng thái nguồn; UML gọi phần này là effect của transition.",
       },
-      ["shipped", "deliver", "delivered", "Trạng thái cuối"],
+      ["`shipped`", "`deliver`", "`delivered`", "Đơn đã giao, trạng thái cuối"],
       {
-        cells: ["shipped", "cancel", "(từ chối)", "Không có dòng nào trong bảng"],
+        cells: ["`shipped`", "`cancel`", "(từ chối)", "Không có dòng nào trong bảng"],
         why: "Huỷ sau khi giao cho vận chuyển là một quy trình khác (trả hàng), nên được mô hình thành sự kiện riêng nếu cần.",
       },
     ],
@@ -49,10 +49,10 @@ BK.topic({
         why: "Không có dòng nào cho `open_door` khi đang chạy, nên mở cửa lúc di chuyển bị chặn bởi chính bảng.",
       },
       {
-        cells: ["DoorOpen", "timeout", "Còn yêu cầu, cửa không bị chặn", "MovingUp hoặc MovingDown"],
+        cells: ["DoorOpen", "`timeout`", "Còn yêu cầu, cửa không bị chặn", "MovingUp hoặc MovingDown"],
         why: "Guard là điều kiện Boolean; UML viết transition là `trigger [guard] / effect` (UML 2.5.1 §14.2.4.8, https://www.omg.org/spec/UML/2.5.1/PDF).",
       },
-      ["DoorOpen", "timeout", "Hết yêu cầu", "Idle"],
+      ["DoorOpen", "`timeout`", "Hết yêu cầu", "Idle"],
     ],
   },
   points: [

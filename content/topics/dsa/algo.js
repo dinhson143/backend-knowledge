@@ -43,20 +43,43 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "**Merge sort O(n log n)**: chia đôi, sắp từng nửa rồi trộn; stable, tốn O(n) bộ nhớ.",
-      why: "log n tầng, mỗi tầng trộn O(n). Stable vì bằng nhau thì lấy nửa trái trước.",
+      title: "Sắp xếp và tìm kiếm",
+      table: {
+        head: ["Thuật toán", "Độ phức tạp", "Cần nhớ"],
+        rows: [
+          {
+            cells: ["Merge sort", "O(n log n)", "Chia đôi, sắp từng nửa rồi trộn; stable, tốn O(n) bộ nhớ."],
+            why: "Có log n tầng, mỗi tầng trộn O(n). Stable vì khi hai phần tử bằng nhau thì lấy nửa trái trước.",
+          },
+          {
+            cells: ["Quick sort", "O(n log n) trung bình, O(n²) tệ nhất", "Chọn pivot rồi chia hai phía; in-place, không stable."],
+            why: "Partition hoán đổi trong mảng nhưng stack đệ quy vẫn tốn O(log n). Pivot tệ liên tục đẩy thời gian lên O(n²).",
+          },
+          {
+            cells: ["Selection / Insertion / Bubble", "O(n²)", "Insertion vẫn nhanh trên mảng gần sắp xếp."],
+            why: "Vòng trong của insertion dừng sớm khi phần tử đã đúng chỗ, nên mảng gần sắp xếp chỉ tốn gần O(n).",
+          },
+          {
+            cells: ["Linear search", "O(n)", "Duyệt từng phần tử, không cần sort trước."],
+            why: "Độ phức tạp theo https://docs.python.org/3/builtins/time-complexity.html.",
+          },
+          {
+            cells: ["Binary search", "O(log n)", "Cần mảng đã sort; chỉ đáng khi tra nhiều lần."],
+            why: "Sort trước tốn O(n log n), nên một lần tra thì linear search rẻ hơn. Tra nhiều lần thì chi phí sort được chia ra (https://docs.python.org/3/library/bisect.html).",
+          },
+        ],
+      },
     },
     {
-      t: "**Quick sort O(n log n) trung bình, O(n²) tệ nhất**: chọn pivot, chia hai phía; in-place, không stable.",
-      why: "Partition hoán đổi trong mảng nhưng stack đệ quy vẫn tốn O(log n). Pivot tệ đẩy lên O(n²).",
-    },
-    "**Selection / Insertion / Bubble sort**: O(n²). Insertion vẫn nhanh trên mảng gần sắp xếp vì vòng trong dừng sớm.",
-    "**Linear search** O(n) (https://docs.python.org/3/builtins/time-complexity.html), **binary search** O(log n) nhưng cần sort O(n log n) trước, chỉ đáng khi tra nhiều lần (https://docs.python.org/3/library/bisect.html).",
-    {
-      t: "+ Pattern hay gặp thêm: Two pointers, Sliding window, Prefix sum, Monotonic stack, Topological sort, Union-Find.",
-      why: "Chúng biến O(n²) thành O(n) bằng cách tái dùng việc đã làm. Topo sort và Union-Find giải bài phụ thuộc và nhóm liên thông.",
+      title: "Pattern hay gặp thêm",
+      points: [
+        {
+          t: "+ **Pattern giảm O(n²)** gồm Two pointers, Sliding window, Prefix sum, Monotonic stack, Topological sort, Union-Find.",
+          why: "Chúng biến O(n²) thành O(n) bằng cách tái dùng việc đã làm. Topo sort và Union-Find giải bài phụ thuộc và nhóm liên thông.",
+        },
+      ],
     },
   ],
   cards: [

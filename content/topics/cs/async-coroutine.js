@@ -37,16 +37,16 @@ BK.topic({
   },
   points: [
     {
-      t: "**Suspend/resume**: gặp `await x` chưa xong, coroutine đăng ký \"gọi tôi khi `x` xong\" rồi về loop. `x` xong thì nó chạy tiếp sau `await`.",
-      why: "Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop. Nên một thread giữ được hàng nghìn coroutine.",
+      t: "**Suspend/resume**: `await x` chưa xong thì coroutine về loop; `x` xong thì nó chạy tiếp sau `await`.",
+      why: "Coroutine đăng ký \"gọi tôi khi `x` xong\" rồi trả quyền cho loop. Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop, nên một thread giữ được hàng nghìn coroutine.",
     },
     {
       t: "**Gốc gác: generator.** PEP 342 cho generator nhận giá trị, PEP 380 thêm `yield from`, PEP 492 (Python 3.5) thêm `async def`/`await`.",
       why: "`await` dùng hiện thực của `yield from`, thêm kiểm tra awaitable (https://peps.python.org/pep-0492/).",
     },
     {
-      t: "**Stackless và stackful.** Coroutine Python/JS/Kotlin chỉ dừng ở `await` trong chính nó. Goroutine, virtual thread có stack riêng, dừng được ở mọi độ sâu.",
-      why: "Nên `await` ngoài `async def` là `SyntaxError`, Kotlin chỉ gọi `suspend` từ `suspend` (https://kotlinlang.org/docs/coroutines-basics.html). Hệ quả: hàm chia hai \"màu\".",
+      t: "**Stackless** chỉ dừng ở `await` trong chính nó; **stackful** dừng được ở mọi độ sâu.",
+      why: "Coroutine Python, JS, Kotlin là stackless; goroutine và virtual thread có stack riêng nên là stackful. Vì vậy `await` ngoài `async def` là `SyntaxError`, Kotlin chỉ gọi `suspend` từ `suspend` (https://kotlinlang.org/docs/coroutines-basics.html), và hàm chia hai \"màu\".",
     },
     {
       t: "**Không race giữa hai `await`, nhưng có race qua `await`.** `x = await read(); await write(x + 1)`: coroutine khác có thể đổi dữ liệu lúc chờ.",
@@ -76,7 +76,7 @@ BK.topic({
     },
   ],
   tips: [
-    "\"Coroutine khác thread thế nào?\": trả lời theo **ai đổi việc** và **trạng thái nằm đâu**, rồi nêu hệ quả: rẻ hơn, nhưng đoạn không `await` chặn tất cả.",
+    { t: "\"Coroutine khác thread thế nào?\": trả lời theo **ai đổi việc** và **trạng thái nằm đâu**.", why: "Rồi nêu hệ quả: coroutine rẻ hơn thread, nhưng đoạn code không có `await` chặn mọi coroutine khác." },
     "Goroutine và virtual thread là coroutine **stackful** do runtime lên lịch: không cần `await`, chạy nhiều core.",
   ],
   related: ["ctx-switch"],

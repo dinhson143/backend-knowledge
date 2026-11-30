@@ -39,45 +39,82 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "**Atomicity** — lỗi một câu lệnh là rollback cả transaction.",
-      why: "DB ghi log và chỉ áp khi COMMIT. Chuyển tiền chỉ chạy được bước trừ A thì tiền biến mất.",
+      title: "ACID",
+      table: {
+        head: ["Tính chất", "Nghĩa"],
+        rows: [
+          {
+            cells: ["Atomicity", "Lỗi một câu lệnh thì rollback cả transaction."],
+            why: "DB ghi log và chỉ áp khi COMMIT. Chuyển tiền chỉ chạy được bước trừ A thì tiền biến mất.",
+          },
+          {
+            cells: ["Consistency", "Sau transaction, dữ liệu vẫn thoả mọi constraint (PK, FK, unique)."],
+            why: "Constraint áp cho mọi client, kể cả script chạy tay.",
+          },
+          {
+            cells: ["Isolation", "Transaction đồng thời không thấy dữ liệu tạm của nhau."],
+            why: "DB dùng lock hoặc MVCC. Thiếu isolation, B đọc số dư A vừa trừ rồi A rollback: B quyết định trên dữ liệu không bao giờ tồn tại.",
+          },
+          {
+            cells: ["Durability", "Đã commit thì mất điện vẫn không mất dữ liệu."],
+            why: "DB ghi WAL và `fsync` trước khi báo commit, nên mất điện vẫn replay được. Mỗi commit chờ một lần flush đĩa, nên group commit giúp tăng throughput.",
+          },
+        ],
+      },
     },
-    "**Consistency** — sau transaction dữ liệu vẫn thoả mọi constraint (PK, FK, unique), với mọi client kể cả script chạy tay.",
     {
-      t: "**Isolation** — transaction đồng thời không thấy dữ liệu tạm của nhau. DB dùng lock hoặc MVCC.",
-      why: "Thiếu isolation, B đọc số dư A vừa trừ rồi A rollback: B quyết định trên dữ liệu không bao giờ tồn tại.",
+      title: "Isolation levels",
+      table: {
+        head: ["Isolation level", "Cho phép", "Ngăn được", "Mặc định ở"],
+        rows: [
+          {
+            cells: ["Read Uncommitted", "Đọc dữ liệu chưa commit", "—", ""],
+            why: "Đọc được dữ liệu sắp rollback (dirty read). PostgreSQL coi mức này như Read Committed.",
+          },
+          {
+            cells: ["Read Committed", "Non-repeatable read, phantom", "Dirty read", "PostgreSQL, Oracle, SQL Server"],
+            why: "Mỗi **câu lệnh** đọc snapshot mới nhất đã commit, nên hai SELECT trong cùng transaction có thể khác nhau.",
+          },
+          {
+            cells: ["Repeatable Read", "Phantom (theo chuẩn SQL)", "Dirty + non-repeatable read", "MySQL InnoDB"],
+            why: "Cả **transaction** đọc một snapshot; InnoDB dùng next-key lock chặn phần lớn phantom. PostgreSQL ở mức này vẫn có write skew (https://www.postgresql.org/docs/current/transaction-iso.html).",
+          },
+          {
+            cells: ["Serializable", "—", "Mọi anomaly, như chạy tuần tự", "Hiếm khi mặc định (chậm nhất)"],
+            why: "DB khoá range hoặc phát hiện xung đột rồi abort (SSI ở PostgreSQL). Dùng cho chỗ cần tuyệt đối đúng như chống bán trùng.",
+          },
+        ],
+      },
     },
     {
-      t: "**Durability** — DB ghi WAL và `fsync` trước khi báo commit, mất điện vẫn replay được.",
-      why: "Mỗi commit chờ một lần flush đĩa, nên group commit giúp tăng throughput.",
+      title: "SQL join",
+      table: {
+        head: ["Join", "Giữ gì"],
+        rows: [
+          { cells: ["INNER", "Chỉ các dòng khớp ở cả hai bảng."] },
+          { cells: ["LEFT / RIGHT", "Mọi dòng của một bên; bên kia là NULL nếu không khớp."] },
+          { cells: ["FULL", "Mọi dòng của cả hai bảng."] },
+          {
+            cells: ["CROSS", "Mọi cặp dòng giữa hai bảng."],
+            why: "1000 dòng × 1000 dòng ra 1 triệu dòng.",
+          },
+        ],
+      },
     },
-    "**SQL joins** — INNER giữ dòng khớp, LEFT/RIGHT giữ một bên, FULL giữ cả hai, CROSS ghép mọi cặp (1000 × 1000 = 1 triệu dòng).",
-    "+ Ví dụ: PostgreSQL / MySQL (SQL); DynamoDB, Cassandra (write lớn), MongoDB (document, schema linh hoạt).",
+    {
+      title: "Ví dụ theo loại DB",
+      table: {
+        head: ["Database", "Hợp với"],
+        rows: [
+          { cells: ["PostgreSQL, MySQL", "SQL: quan hệ phức tạp và transaction."] },
+          { cells: ["DynamoDB, Cassandra", "NoSQL cho write lớn."] },
+          { cells: ["MongoDB", "Document, schema linh hoạt."] },
+        ],
+      },
+    },
   ],
-  table2Title: "Isolation levels",
-  table2: {
-    head: ["Isolation level", "Cho phép", "Ngăn được", "Mặc định ở"],
-    rows: [
-      {
-        cells: ["Read Uncommitted", "Đọc dữ liệu chưa commit", "—", ""],
-        why: "Đọc được dữ liệu sắp rollback (dirty read). PostgreSQL coi mức này như Read Committed.",
-      },
-      {
-        cells: ["Read Committed", "Non-repeatable read, phantom", "Dirty read", "PostgreSQL, Oracle, SQL Server"],
-        why: "Mỗi **câu lệnh** đọc snapshot mới nhất đã commit, nên hai SELECT trong cùng transaction có thể khác nhau.",
-      },
-      {
-        cells: ["Repeatable Read", "Phantom (theo chuẩn SQL)", "Dirty + non-repeatable read", "MySQL InnoDB"],
-        why: "Cả **transaction** đọc một snapshot; InnoDB dùng next-key lock chặn phần lớn phantom. PostgreSQL ở mức này vẫn có write skew (https://www.postgresql.org/docs/current/transaction-iso.html).",
-      },
-      {
-        cells: ["Serializable", "—", "Mọi anomaly, như chạy tuần tự", "Hiếm khi mặc định (chậm nhất)"],
-        why: "DB khoá range hoặc phát hiện xung đột rồi abort (SSI ở PostgreSQL). Dùng cho chỗ cần tuyệt đối đúng như chống bán trùng.",
-      },
-    ],
-  },
   diagrams: [
     {
       src: "content/svg/core-db-btree-vs-lsm.svg",

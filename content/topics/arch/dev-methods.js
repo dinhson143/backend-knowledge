@@ -139,21 +139,39 @@ BK.topic({
     },
     {
       title: "Không phải phương pháp code nhưng hay bị hỏi",
-      points: [
-        {
-          t: "**Agile / Scrum / Kanban**: cách tổ chức công việc (sprint, backlog, WIP limit), không quy định cách viết code.",
-          why: "Team Scrum vẫn có thể viết code không test, nên đừng trả lời “Scrum” khi hỏi về chất lượng code.",
-        },
-        {
-          t: "**XP (Extreme Programming)**: gói thực hành gồm TDD, pair programming, CI, refactor liên tục, release nhỏ.",
-          why: "XP là nơi TDD và CI xuất phát.",
-        },
-        "**Pair / Mob programming**: hai người hoặc cả nhóm cùng viết một đoạn code; review tức thời, lan truyền kiến thức.",
-        {
-          t: "**Trunk-based development**: merge vào nhánh chính nhiều lần mỗi ngày, ẩn tính năng dở bằng feature flag.",
-          why: "Nhánh chính luôn deploy được; nhánh sống lâu thì merge conflict lớn.",
-        },
-      ],
+      table: {
+        head: ["Thuật ngữ", "Là gì"],
+        rows: [
+          {
+            cells: [
+              "Agile / Scrum / Kanban",
+              "Cách tổ chức công việc (sprint, backlog, WIP limit), không quy định cách viết code.",
+            ],
+            why: "Team Scrum vẫn có thể viết code không test, nên đừng trả lời “Scrum” khi hỏi về chất lượng code.",
+          },
+          {
+            cells: [
+              "XP (Extreme Programming)",
+              "Gói thực hành gồm TDD, pair programming, CI, refactor liên tục, release nhỏ.",
+            ],
+            why: "XP là nơi TDD và CI xuất phát. Các thực hành của XP củng cố nhau: test tự động cho phép refactor liên tục, CI giữ release nhỏ an toàn.",
+          },
+          {
+            cells: [
+              "Pair / Mob programming",
+              "Hai người hoặc cả nhóm cùng viết một đoạn code.",
+            ],
+            why: "Review diễn ra ngay lúc viết thay vì sau khi xong, và kiến thức lan truyền trong nhóm.",
+          },
+          {
+            cells: [
+              "Trunk-based development",
+              "Merge vào nhánh chính nhiều lần mỗi ngày, ẩn tính năng dở bằng feature flag.",
+            ],
+            why: "Nhánh chính luôn deploy được; nhánh sống lâu thì merge conflict lớn.",
+          },
+        ],
+      },
     },
   ],
   tips: [

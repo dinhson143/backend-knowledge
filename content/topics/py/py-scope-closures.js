@@ -55,15 +55,15 @@ BK.topic({
       why: "\"scopes are determined textually\", còn tra tên diễn ra lúc chạy (https://docs.python.org/3/tutorial/classes.html).",
     },
     {
-      t: "**Biến `for` còn sống sau vòng lặp, biến comprehension thì không** — `print(j)` → `2`; sau `[i for i in range(3)]`, `print(i)` → `NameError`.",
+      t: "**Biến `for` còn sống sau vòng lặp**, biến comprehension thì không: `print(j)` → `2`, còn `print(i)` sau `[i for i in range(3)]` → `NameError`.",
       why: "Từ 3.12 CPython inline comprehension nhưng biến vẫn \"fully isolated\" (PEP 709 — https://peps.python.org/pep-0709/).",
     },
     {
-      t: "**`except E as err` xoá `err` khi ra khỏi khối** — sau khối, `print(err)` → `NameError`. Cần giữ thì gán sang tên khác.",
+      t: "**`except E as err` xoá `err`** khi ra khỏi khối: sau khối, `print(err)` → `NameError`. Cần giữ thì gán sang tên khác.",
       why: "Exception giữ traceback, traceback giữ frame chứa `err`: vòng tham chiếu. Xoá tên để cắt vòng (https://docs.python.org/3/reference/compound_stmts.html).",
     },
     {
-      t: "**Scope class không bao method và comprehension** — thân class có `cv = 42` thì `list(cv + k for k in range(3))` → `NameError`.",
+      t: "**Scope class không bao method** và comprehension: thân class có `cv = 42` thì `list(cv + k for k in range(3))` → `NameError`.",
       why: "Tên trong class block không lan vào method, comprehension và generator expression (https://docs.python.org/3/reference/executionmodel.html). Trong method dùng `self.cv`.",
     },
     "**Che built-in** — `list = [1]` làm `list(...)` hỏng vì L đứng trước B; ở mức module thì mọi hàm bị ảnh hưởng (https://docs.python.org/3/tutorial/classes.html).",

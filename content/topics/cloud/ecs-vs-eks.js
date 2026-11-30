@@ -99,7 +99,7 @@ BK.topic({
               "EKS (hoặc Kubernetes nói chung)",
               "Cùng manifest, cùng công cụ",
             ],
-            why: "ECS không có control plane chạy on-prem độc lập.",
+            why: "ECS Anywhere chạy task ngoài AWS nhưng control plane vẫn ở AWS, không có bản chạy on-prem độc lập. Kubernetes thì cùng manifest chạy được ở mọi nơi.",
           },
           {
             cells: ["Cần operator Kafka/Postgres trong cluster", "EKS", "Operator là khái niệm của Kubernetes"],
@@ -132,16 +132,16 @@ BK.topic({
       title: "Trả lời trong phỏng vấn",
       points: [
         {
-          t: "Đừng dừng ở “tuỳ”. Hỏi 3 câu: **team quen Kubernetes? cần chạy ngoài AWS? cần công cụ chỉ K8s có?** Cả ba “không” thì ECS.",
-          why: "Đây là ba lý do duy nhất khiến Kubernetes đáng tiền: kỹ năng sẵn, portability, hệ sinh thái.",
+          t: "**Hỏi ba câu** — team quen Kubernetes, cần chạy ngoài AWS, cần công cụ chỉ K8s có? Cả ba không thì ECS.",
+          why: "Đừng dừng ở “tuỳ”. Đây là ba lý do duy nhất khiến Kubernetes đáng tiền: kỹ năng sẵn, portability, hệ sinh thái.",
         },
         {
           t: "**Image giống hệt nhau**: bắt đầu ECS rồi chuyển EKS khi cần là hướng an toàn.",
           why: "Cả hai chạy OCI image chuẩn, chỉ viết lại cấu hình triển khai (task definition sang manifest).",
         },
         {
-          t: "**Chi phí**: nhỏ thì ECS rẻ hơn; lớn thì EKS với bin packing + Spot có thể rẻ hơn, nhưng tính cả chi phí con người.",
-          why: "Lương một kỹ sư platform vẫn có thể lớn hơn khoản tiết kiệm compute.",
+          t: "**Chi phí** — quy mô nhỏ thì ECS rẻ hơn; quy mô lớn thì EKS có thể rẻ hơn.",
+          why: "EKS rẻ hơn nhờ bin packing và Spot, nhưng phải tính cả chi phí con người. Lương một kỹ sư platform vẫn có thể lớn hơn khoản tiết kiệm compute.",
         },
       ],
     },

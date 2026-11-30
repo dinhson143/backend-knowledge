@@ -48,16 +48,16 @@ BK.topic({
       why: "`accept()` cần một fd mới, nên process đã chạm hạn mức không nhận thêm kết nối được (https://man7.org/linux/man-pages/man2/socket.2.html).",
     },
     {
-      t: "**Soft và hard limit**: process thường được nâng soft tới hard; nâng hard cần `CAP_SYS_RESOURCE` và không vượt `fs.nr_open`.",
-      why: "`fs.nr_open` mặc định 1048576 (https://man7.org/linux/man-pages/man5/proc_sys_fs.5.html).",
+      t: "**Soft limit** là mức kernel áp; **hard limit** là trần mà process thường được nâng soft tới.",
+      why: "Nâng hard cần `CAP_SYS_RESOURCE` và không vượt `fs.nr_open`, mặc định 1048576 (https://man7.org/linux/man-pages/man5/proc_sys_fs.5.html). Process thường chỉ hạ hard, không nâng lại được.",
     },
     {
       t: "**systemd** đặt hard limit mặc định 524288 và cảnh báo nâng soft quá 1024.",
       why: "`select()` không xử lý được fd từ 1024 trở lên (https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html). App dùng epoll thì tự nâng soft lúc khởi động.",
     },
     {
-      t: "**Rò fd** thường do quên đóng: response HTTP không đọc hết, file mở trong vòng lặp, kết nối lỗi không vào nhánh đóng.",
-      why: "Dùng `with`, `try-with-resources`, `defer f.Close()` để mọi nhánh đều đóng.",
+      t: "**Rò fd** thường do quên đóng fd ở một nhánh chạy.",
+      why: "Ba chỗ hay quên: response HTTP không đọc hết, file mở trong vòng lặp, kết nối lỗi không vào nhánh đóng. Dùng `with`, `try-with-resources`, `defer f.Close()` để mọi nhánh đều đóng, kể cả khi có lỗi.",
     },
     {
       t: "**Đếm theo loại**: `ls -l /proc/<pid>/fd` hiện `socket:[inode]`, `pipe:[inode]`, `anon_inode:[eventpoll]` hoặc đường dẫn file.",
@@ -68,8 +68,8 @@ BK.topic({
       why: "Đặt cờ ngay lúc `open` tránh race giữa `fork`/`exec` và lời gọi `fcntl` riêng trong chương trình nhiều thread (https://man7.org/linux/man-pages/man2/open.2.html).",
     },
     {
-      t: "**Không gọi lại `close()` khi nó lỗi.** Linux đã giải phóng số fd, thread khác có thể vừa nhận lại số đó.",
-      why: "Gọi lại sẽ đóng nhầm file của thread khác (https://man7.org/linux/man-pages/man2/close.2.html).",
+      t: "**Không gọi lại `close()` khi nó lỗi**, vì Linux đã giải phóng số fd.",
+      why: "Thread khác có thể vừa nhận lại đúng số đó từ `open()`, nên gọi lại `close()` sẽ đóng nhầm file của thread ấy. Lỗi của `close()` chỉ cho biết ghi dở, không cho biết fd còn mở (https://man7.org/linux/man-pages/man2/close.2.html).",
     },
   ],
   sections: [

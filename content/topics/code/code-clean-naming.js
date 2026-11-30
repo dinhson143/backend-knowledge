@@ -17,35 +17,35 @@ BK.topic({
     head: ["Loại tên", "Quy ước Python (PEP 8)", "Ví dụ tốt / tránh"],
     rows: [
       {
-        cells: ["Hàm, biến", "snake_case", "`retry_count` / `retryCnt`"],
+        cells: ["Hàm, biến", "Viết thường, nối từ bằng `_`.", "`retry_count` / `retryCnt`"],
         why: "PEP 8: tên hàm viết thường, nối bằng `_` (https://peps.python.org/pep-0008/#naming-conventions).",
       },
       {
-        cells: ["Class", "CapWords", "`InvoiceRepository` / `invoice_repo`"],
+        cells: ["Class", "Mỗi từ viết hoa chữ đầu, không có `_`.", "`InvoiceRepository` / `invoice_repo`"],
         why: "Nhìn `Invoice(...)` là biết tạo object, `invoice(...)` là gọi hàm.",
       },
-      ["Hằng số cấp module", "CHỮ_HOA có `_`", "`MAX_RETRIES = 3` / số 3 rải rác"],
+      ["Hằng số cấp module", "Viết hoa toàn bộ, nối từ bằng `_`.", "`MAX_RETRIES = 3` / số 3 rải rác"],
       {
-        cells: ["Exception", "hậu tố `Error` nếu là lỗi", "`PaymentDeclinedError` / `PaymentProblem`"],
+        cells: ["Exception", "Thêm hậu tố `Error` nếu là lỗi.", "`PaymentDeclinedError` / `PaymentProblem`"],
         why: "Google style thêm: không lặp tên module như `foo.FooError` (https://google.github.io/styleguide/pyguide.html).",
       },
       {
-        cells: ["Boolean", "đọc như câu hỏi có/không", "`is_active` / `flag`"],
+        cells: ["Boolean", "Đặt tên đọc như câu hỏi có/không.", "`is_active` / `flag`"],
         why: "Quy ước phổ biến, không phải luật PEP 8. `if user.is_active:` đọc thành câu.",
       },
       {
-        cells: ["Một ký tự", "chỉ cho phạm vi rất hẹp", "`i`, `e` / không dùng `l`, `O`, `I`"],
+        cells: ["Một ký tự", "Chỉ dùng trong phạm vi rất hẹp.", "`i`, `e` / không dùng `l`, `O`, `I`"],
         why: "PEP 8 cấm `l`, `O`, `I` vì dễ nhầm với 1 và 0.",
       },
     ],
   },
   points: [
     {
-      t: "**Tên nói ý định, không nói kiểu**: `active_users` thay vì `user_list`. Cần comment giải thích biến thì đổi tên trước.",
+      t: "**Tên nói ý định** — `active_users` thay vì `user_list`; cần comment giải thích biến thì đổi tên trước.",
       why: "Đổi `list` sang `set` mà tên vẫn là `user_list` thì tên thành sai.",
     },
     "**Không viết tắt mơ hồ**: `customer_count` thay vì `cust_cnt`; chỉ viết tắt thứ cả ngành hiểu (`url`, `id`).",
-    "**Hàm là động từ, class là danh từ**: `send_email()`, `PriceCalculator`. Hàm trả bool đặt như câu hỏi: `is_expired()`.",
+    "**Hàm động từ, class danh từ** — `send_email()`, `PriceCalculator`; hàm trả bool đặt như câu hỏi, `is_expired()`.",
     {
       t: "**Một hàm, một mức trừu tượng**: `checkout()` gọi `reserve_stock()`, `charge()`, `send_receipt()`, không tự nối chuỗi SQL.",
       why: "Mỗi dòng là một bước có tên, nên đọc hàm ngoài là hiểu luồng chính.",

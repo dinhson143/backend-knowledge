@@ -146,8 +146,8 @@ BK.topic({
       },
       points: [
         {
-          t: "**`dependency_overrides` thay cho `patch`**, không sợ patch sai chỗ. `httpx.AsyncClient` với `ASGITransport` thì **không** chạy lifespan.",
-          why: "https://fastapi.tiangolo.com/advanced/testing-dependencies/; lifespan chạy với `with TestClient(app)` (https://fastapi.tiangolo.com/advanced/testing-events/), không với `AsyncClient` (https://fastapi.tiangolo.com/advanced/async-tests/).",
+          t: "**`dependency_overrides` thay cho `patch`**, không sợ patch sai chỗ.",
+          why: "Khoá là dependency gốc nên không phụ thuộc chỗ import (https://fastapi.tiangolo.com/advanced/testing-dependencies/). Lifespan chỉ chạy khi dùng `with TestClient(app)` (https://fastapi.tiangolo.com/advanced/testing-events/); `httpx.AsyncClient` với `ASGITransport` thì không chạy lifespan (https://fastapi.tiangolo.com/advanced/async-tests/).",
         },
       ],
     },
@@ -158,10 +158,13 @@ BK.topic({
       why: "Docs khuyên việc nặng dùng Celery (https://fastapi.tiangolo.com/tutorial/background-tasks/). Broker của job queue giữ job tới khi worker xác nhận.",
     },
     {
-      t: "**Threadpool 40 token** dùng chung cho endpoint, dependency và background task `def`; DB chậm có thể chiếm hết.",
-      why: "Tăng được qua `total_tokens` nhưng tốn RAM (https://starlette.dev/threadpool/, https://anyio.readthedocs.io/en/stable/threads.html).",
+      t: "**Threadpool 40 token** dùng chung cho endpoint, dependency và background task `def`.",
+      why: "Mỗi lời gọi `def` chiếm một token cho tới khi xong, nên DB chậm có thể chiếm hết 40 token và request mới phải xếp hàng. Tăng được qua `total_tokens` nhưng tốn RAM (https://starlette.dev/threadpool/, https://anyio.readthedocs.io/en/stable/threads.html).",
     },
-    "**Hàm tiện ích tự gọi không vào threadpool** — `def` blocking gọi trong `async def` vẫn chặn loop; bọc bằng `asyncio.to_thread` (https://fastapi.tiangolo.com/async/).",
+    {
+      t: "**Hàm tự gọi không vào threadpool**: `def` blocking gọi trong `async def` vẫn chặn loop.",
+      why: "Chỉ endpoint và dependency do FastAPI gọi mới được đẩy vào threadpool. Hàm tiện ích bạn gọi tay thì chạy ngay trên loop, nên bọc bằng `asyncio.to_thread` (https://fastapi.tiangolo.com/async/).",
+    },
     "**`response_model` lọc output** — `password` không có trong `UserOut` thì không ra client; chặn rò dữ liệu nhạy cảm (https://fastapi.tiangolo.com/tutorial/response-model/).",
   ],
   tips: [

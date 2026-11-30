@@ -37,12 +37,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Blocking khác synchronous.** Blocking nói lời gọi có đợi không; sync/async nói ai làm pha chép. Non-blocking và multiplexing vẫn là I/O **đồng bộ**.",
-      why: "Chỉ async I/O (io_uring, IOCP, POSIX AIO) để kernel làm xong mọi thứ; còn lại app tự gọi `read()`.",
+      t: "**Blocking khác synchronous.** Non-blocking và multiplexing vẫn là I/O **đồng bộ**.",
+      why: "Blocking nói lời gọi có đợi không; sync/async nói ai làm pha chép. Chỉ async I/O (io_uring, IOCP, POSIX AIO) để kernel làm xong mọi thứ, còn lại app tự gọi `read()`.",
     },
     {
       t: "**`select` có trần 1.024 fd** (`FD_SETSIZE`) và phải gửi lại cả danh sách mỗi lần; epoll giữ interest list trong kernel.",
-      why: "https://man7.org/linux/man-pages/man2/select.2.html. Chi tiết epoll, kqueue ở bài `io-epoll-kqueue`.",
+      why: "`select` nhận bitmap fd nên phải dựng lại và gửi lại toàn bộ mỗi lần gọi, kernel lại quét cả danh sách, còn epoll chỉ nhận fd một lần qua `epoll_ctl` (https://man7.org/linux/man-pages/man2/select.2.html). Chi tiết epoll, kqueue ở bài `io-epoll-kqueue`.",
     },
     {
       t: "**Multiplexing đi với non-blocking.** Fd trong epoll vẫn đặt `O_NONBLOCK` để lỡ chưa có dữ liệu thì trả `EAGAIN`, không chặn loop.",
@@ -53,12 +53,12 @@ BK.topic({
       why: "`read()` vẫn chặn khi dữ liệu chưa có trong page cache (https://man7.org/linux/man-pages/man2/poll.2.html, https://man7.org/linux/man-pages/man2/epoll_ctl.2.html). Nên đẩy sang thread pool hoặc io_uring.",
     },
     {
-      t: "**POSIX AIO trên Linux là thread của glibc**, tốn và khó scale. io_uring mới là async I/O thật của kernel.",
-      why: "https://man7.org/linux/man-pages/man7/aio.7.html.",
+      t: "**POSIX AIO trên Linux là thread của glibc**, còn io_uring mới là async I/O thật của kernel.",
+      why: "glibc cài POSIX AIO bằng thread user-space nên tốn thread và khó scale, không phải kernel làm thay (https://man7.org/linux/man-pages/man7/aio.7.html). io_uring dùng hàng đợi chung với kernel nên thật sự async.",
     },
     {
-      t: "**asyncio có cả hai kiểu**: Unix dùng `SelectorEventLoop` (readiness), Windows dùng `ProactorEventLoop` với IOCP (completion).",
-      why: "Code `await reader.read()` giống nhau, bên dưới khác (https://docs.python.org/3/library/asyncio-eventloop.html, https://docs.python.org/3/library/selectors.html).",
+      t: "**asyncio có cả hai kiểu**: Unix dùng readiness, Windows dùng completion.",
+      why: "Unix dùng `SelectorEventLoop` (readiness), Windows dùng `ProactorEventLoop` với IOCP (completion). Code `await reader.read()` giống nhau, bên dưới khác (https://docs.python.org/3/library/asyncio-eventloop.html, https://docs.python.org/3/library/selectors.html).",
     },
     "**Signal-driven I/O** (`SIGIO`) là mô hình thứ năm, hiếm dùng vì signal khó xử lý; xem `os-signals-shutdown`.",
   ],

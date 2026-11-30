@@ -29,27 +29,33 @@ BK.topic({
   },
   points: [
     {
-      t: "**Dynamic batching**: `@serve.batch` của Ray Serve xếp request vào hàng đợi, gọi model một lần với danh sách, phải trả danh sách cùng độ dài (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
-      why: "Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ.",
+      t: "**Dynamic batching**: gom nhiều request đang chờ vào một batch, gọi model một lần cho cả batch.",
+      why: "`@serve.batch` của Ray Serve xếp request vào hàng đợi rồi gọi hàm với một danh sách, và hàm phải trả danh sách cùng độ dài. Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
     },
     {
-      t: "**Hai nút chỉnh**: `max_batch_size` (mặc định 10) và `batch_wait_timeout_s` (mặc định 0,01 giây). Hết thời gian chờ thì gửi batch dở (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
-      why: "Chờ lâu hơn làm batch đầy hơn nhưng cộng thêm độ trễ; docs khuyên đặt timeout thấp hơn nhiều so với ngân sách latency.",
+      t: "**Hai nút chỉnh**: `max_batch_size` và `batch_wait_timeout_s`. Hết thời gian chờ thì gửi batch dở.",
+      why: "Mặc định `max_batch_size` là 10 và `batch_wait_timeout_s` là 0,01 giây. Chờ lâu hơn làm batch đầy hơn nhưng cộng thêm độ trễ, nên docs khuyên đặt timeout thấp hơn nhiều so với ngân sách latency (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
     },
     {
-      t: "**Feature store**: Feast tách offline store (lịch sử, cho train và batch scoring) khỏi online store (latency thấp, cho serving), cùng một định nghĩa feature (https://docs.feast.dev/).",
-      why: "Một nơi định nghĩa feature giữ train và serve nhất quán, giảm training-serving skew.",
-    },
-    "**Point-in-time correctness**: Feast sinh tập feature đúng theo thời điểm để dữ liệu tương lai không rò vào lúc train (https://docs.feast.dev/).",
-    {
-      t: "**Chống skew**: dùng chung code cho train và serve; ghi feature lúc serve rồi dùng lại lúc train (Rules of ML #32 và #29, https://developers.google.com/machine-learning/guides/rules-of-ml).",
-      why: "Feature tính bằng hai đoạn code khác nhau sẽ lệch dần, và model nhận đầu vào khác lúc đã học.",
+      t: "**Feature store**: một nơi định nghĩa feature, tách kho offline (train) khỏi kho online (serving).",
+      why: "Feast giữ offline store cho lịch sử, dùng cho train và batch scoring, và online store có latency thấp cho serving, cùng một định nghĩa feature. Nhờ vậy train và serve nhất quán, giảm training-serving skew (https://docs.feast.dev/).",
     },
     {
-      t: "**Rollout model mới**: so điểm với model cũ trước khi người dùng thấy; chốt khi metric không tệ đi (Rules of ML #24 và #39, https://developers.google.com/machine-learning/guides/rules-of-ml).",
-      why: "Metric offline chỉ là proxy; thí nghiệm trên traffic thật là thước đo cuối.",
+      t: "**Point-in-time correctness**: tập feature lúc train chỉ chứa dữ liệu đã có tại thời điểm của từng mẫu.",
+      why: "Feast sinh tập feature đúng theo thời điểm để dữ liệu tương lai không rò vào lúc train, vì rò rỉ làm metric offline đẹp hơn thực tế (https://docs.feast.dev/).",
     },
-    "**Độ tươi**: hỏi hiệu năng giảm bao nhiêu nếu model cũ một ngày: đáp án chọn tần suất train, kiểu serving (Rules of ML #8, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    {
+      t: "**Chống skew**: dùng chung code cho train và serve, và ghi lại feature lúc serve để train lại.",
+      why: "Feature tính bằng hai đoạn code khác nhau sẽ lệch dần, và model nhận đầu vào khác lúc đã học (Rules of ML #32 và #29, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    },
+    {
+      t: "**Rollout model mới**: so điểm với model cũ trước khi người dùng thấy, chốt khi metric không tệ đi.",
+      why: "Metric offline chỉ là proxy; thí nghiệm trên traffic thật là thước đo cuối (Rules of ML #24 và #39, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    },
+    {
+      t: "**Độ tươi**: hỏi hiệu năng giảm bao nhiêu nếu model cũ một ngày.",
+      why: "Đáp án quyết định tần suất train và kiểu serving: giảm ít thì batch và train thưa là đủ, giảm nhiều thì cần online và train thường xuyên (Rules of ML #8, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    },
   ],
   sections: [
     {

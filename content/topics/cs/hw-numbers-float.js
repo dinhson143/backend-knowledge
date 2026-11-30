@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Decimal (`decimal`, `NUMERIC`, `BigDecimal`)", "Chữ số cơ số 10 + mũ", "Chậm hơn; vẫn làm tròn khi chia", "Tiền, thuế, tỉ giá"],
-        why: "`0.1 + 0.1 + 0.1 - 0.3` bằng đúng 0 (https://docs.python.org/3/library/decimal.html). PostgreSQL khuyên `numeric` cho tiền (https://www.postgresql.org/docs/current/datatype-numeric.html).",
+        why: "Decimal lưu chữ số cơ số 10 nên `0.1 + 0.1 + 0.1 - 0.3` bằng đúng 0 (https://docs.python.org/3/library/decimal.html). Chia vẫn phải làm tròn, và chậm hơn float. PostgreSQL khuyên `numeric` cho tiền (https://www.postgresql.org/docs/current/datatype-numeric.html).",
       },
     ],
   },
@@ -45,23 +45,23 @@ BK.topic({
     },
     {
       t: "**Id 64 bit gửi cho JavaScript dạng chuỗi.** Id trên 2⁵³ bị `JSON.parse` làm tròn thành id khác, không báo lỗi.",
-      why: "Xem topic Distributed ID Generation.",
+      why: "`JSON.parse` đọc mọi số thành binary64 nên id trên 2⁵³ − 1 đổi thành id gần nhất biểu diễn được, và không có lỗi nào. Gửi dạng chuỗi tránh việc đó; xem topic Distributed ID Generation.",
     },
     {
       t: "**So float bằng `math.isclose`, không bằng `==`.** Làm tròn trước cũng không cứu được.",
       why: "Sai số tuyệt đối tăng theo độ lớn, nên ngưỡng cố định `1e-9` sai với số rất lớn hay rất nhỏ. Thêm `abs_tol` khi so với 0.",
     },
     {
-      t: "**Làm tròn có chủ đích.** `round(2.5)` = 2 (half to even), `round(2.675, 2)` = `2.67`. Tiền dùng `quantize` với `rounding` tường minh.",
-      why: "Decimal mặc định `ROUND_HALF_EVEN`, 28 chữ số. Quy tắc hoá đơn, thuế do nghiệp vụ quyết định, có thể là half-up.",
+      t: "**Làm tròn có chủ đích.** Tiền dùng `quantize` với `rounding` tường minh.",
+      why: "`round(2.5)` = 2 (half to even), `round(2.675, 2)` = `2.67`. Decimal mặc định `ROUND_HALF_EVEN`, 28 chữ số. Quy tắc hoá đơn, thuế do nghiệp vụ quyết định, có thể là half-up.",
     },
     {
-      t: "**Đơn vị nhỏ nhất khác theo đồng tiền**: USD 2, JPY 0, VND 0, BHD 3 chữ số lẻ (https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml).",
-      why: "Nhân 100 cố định là sai với JPY, VND, BHD. Lưu kèm mã tiền tệ và tra số chữ số lẻ theo mã.",
+      t: "**Chữ số lẻ theo tiền tệ** — mỗi đồng tiền có đơn vị nhỏ nhất riêng, nên không nhân 100 cố định.",
+      why: "USD 2, JPY 0, VND 0, BHD 3 chữ số lẻ (https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml). Lưu kèm mã tiền tệ và tra số chữ số lẻ theo mã.",
     },
     {
-      t: "**`nan`, `inf`, `-0.0` là giá trị thật**: `nan == nan` là `False`, `1e308 * 10` là `inf`, `0.0 == -0.0` là `True`.",
-      why: "`nan` làm hỏng sort và `max()`. Kiểm `math.isfinite` ở biên nhận dữ liệu.",
+      t: "**`nan`, `inf`, `-0.0` có thật** — kiểm `math.isfinite` ở biên nhận dữ liệu.",
+      why: "`nan == nan` là `False`, `1e308 * 10` là `inf`, `0.0 == -0.0` là `True`. `nan` làm hỏng sort và `max()`.",
     },
   ],
   sections: [
@@ -98,7 +98,7 @@ BK.topic({
     },
   ],
   tips: [
-    "\"Lưu tiền bằng kiểu gì?\": Decimal/`NUMERIC` hoặc integer đơn vị nhỏ nhất, **kèm mã tiền tệ**, và nói rõ chỗ làm tròn với quy tắc nào.",
+    { t: "Hỏi lưu tiền: trả lời Decimal hoặc integer đơn vị nhỏ nhất, **kèm mã tiền tệ**.", why: "`NUMERIC` là kiểu Decimal của SQL. Nói rõ chỗ làm tròn và quy tắc làm tròn, vì đó là chỗ đối soát hay lệch." },
     "Nói id hay bộ đếm thì nêu lúc tràn: `int32` tự tăng 1 000 id/giây hết dải dương sau khoảng 25 ngày.",
   ],
   cards: [

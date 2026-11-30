@@ -40,24 +40,24 @@ BK.topic({
   },
   points: [
     {
-      t: "**Command** diễn tả việc nghiệp vụ (\"Đặt phòng\"), không phải cập nhật cột (\"Set status = Reserved\"). **Query** không bao giờ đổi dữ liệu.",
-      why: "Command theo ý định của user nên business rule nằm đúng một chỗ.",
+      t: "**Command và query** — command diễn tả việc nghiệp vụ; query không bao giờ đổi dữ liệu.",
+      why: "Command là \"Đặt phòng\", không phải cập nhật cột \"Set status = Reserved\". Command theo ý định của user nên business rule nằm đúng một chỗ.",
     },
     {
       t: "**Đồng bộ read model**: write side lưu thay đổi và event nguyên tử bằng outbox; consumer dựng view phải idempotent.",
       why: "DB và broker không chung một transaction, và broker có thể giao trùng. Xem `outbox-cdc`, `idempotency`.",
     },
     {
-      t: "**Read model trễ thì UI xử lý**: hiện kết quả từ response của command, hiện \"đang xử lý\", hoặc đọc write model cho người ghi.",
-      why: "Azure: phát hiện và xử lý lúc user hành động trên dữ liệu cũ cần thiết kế cẩn thận.",
+      t: "**UI xử lý read model trễ** — hiện kết quả từ response của command, hoặc trạng thái \"đang xử lý\".",
+      why: "Còn một cách là đọc write model cho người vừa ghi. Azure: phát hiện và xử lý lúc user hành động trên dữ liệu cũ cần thiết kế cẩn thận.",
     },
     {
       t: "**CQRS không bắt buộc event sourcing.** Hai pattern hay đi cùng: event store là write model, view dựng bằng replay.",
       why: "Ghép với event sourcing thì dựng lại view mới được bằng replay, nhưng độ phức tạp tăng mạnh.",
     },
     {
-      t: "**Chỉ dùng cho một phần hệ thống** (một bounded context), không phủ cả hệ. CRUD đơn giản thì đừng dùng.",
-      why: "Fowler: \"for most systems CQRS adds risky complexity\" (https://martinfowler.com/bliki/CQRS.html).",
+      t: "**Dùng cục bộ** — chỉ cho một bounded context, không phủ cả hệ thống.",
+      why: "CRUD đơn giản thì đừng dùng vì CQRS thêm kho dữ liệu, code dựng view và độ trễ. Fowler: \"for most systems CQRS adds risky complexity\" (https://martinfowler.com/bliki/CQRS.html).",
     },
     {
       t: "View dựng lại được từ đầu: giữ event đủ lâu hoặc có snapshot để rebuild khi đổi schema view.",
@@ -65,7 +65,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Gặp truy vấn cần JOIN dữ liệu nhiều service, nói: \"read model riêng, nghe event, trễ vài giây\", rồi nói UI xử lý độ trễ ra sao.",
+    "Truy vấn cần JOIN nhiều service thì nói: read model riêng, nghe event, trễ vài giây; rồi nêu cách UI xử lý độ trễ.",
   ],
   cards: [
     [

@@ -35,7 +35,7 @@ BK.problem({
     "GET /businesses/{id}",
     "POST /businesses/{id}/reviews { rating, text }",
   ],
-  hldWhy: "**Elasticsearch** với `geo_point` + inverted index kết hợp vị trí, text, filter trong một query, việc Postgres khó làm nhanh; **Postgres** giữ dữ liệu gốc vì review và rating cần transaction. Tách hai đường để scale search độc lập, và 10M business vài chục GB nên không cần sharding phức tạp.",
+  hldWhy: "**Elasticsearch** với `geo_point` và inverted index kết hợp vị trí, text, filter trong một query, việc Postgres khó làm nhanh. **Postgres** giữ dữ liệu gốc vì review và rating cần transaction. Tách hai đường để scale search độc lập. 10M business chỉ vài chục GB nên không cần sharding phức tạp.",
   hld: {
     id: "hld-yelp",
     title: "HLD — Local Business Search",
@@ -125,29 +125,29 @@ BK.problem({
       q: "Search theo vị trí nhanh?",
       bad: "Tính khoảng cách tới mọi business.",
       good: "PostGIS hoặc geohash index trong Postgres.",
-      great: "Elasticsearch geo_point kết hợp text + filter trong một query (hoặc Quadtree/Geohash); dữ liệu ít đổi nên index ổn định.",
+      great: "Elasticsearch `geo_point` kết hợp text và filter trong một query.",
       why: {
         bad: "Mỗi query tính khoảng cách tới 10M business, mất hàng giây ở 100M DAU.",
         good: "Chỉ xét business lân cận nên nhanh hơn nhiều. Planner gộp được index bằng bitmap AND/OR (https://www.postgresql.org/docs/current/indexes-bitmap-scans.html), nhưng xếp hạng trộn độ liên quan text với khoảng cách thì không index nào làm sẵn.",
-        great: "`geo_point` và inverted index cùng document nên một query lọc, khớp text và ranking cùng lúc. Dữ liệu ít đổi nên index không rebuild liên tục.",
+        great: "`geo_point` và inverted index cùng document nên một query lọc, khớp text và ranking cùng lúc. Dữ liệu ít đổi nên index ổn định, không rebuild liên tục. Quadtree hoặc Geohash là phương án thay thế.",
       },
     },
     {
       q: "Rating trung bình?",
       bad: "AVG() trên toàn bộ review mỗi lần xem.",
       good: "Cron tính lại định kỳ.",
-      great: "Cập nhật sum/count trong transaction khi ghi review bằng `UPDATE … SET sum = sum + ?, n = n + 1`: atomic, không cần lock riêng.",
+      great: "Cập nhật `sum` và `count` trong cùng transaction với ghi review.",
       why: {
         bad: "Mỗi lượt xem đọc toàn bộ review, nặng với quán hàng chục nghìn review.",
         good: "Lúc xem chỉ đọc một số. Nhưng trễ tới một chu kỳ cron, user vừa review không thấy rating đổi.",
-        great: "Cùng transaction với insert nên rating đúng ngay, đọc chỉ là `sum/count`. Cộng dồn atomic nên hai review đồng thời không mất cập nhật.",
+        great: "`UPDATE … SET sum = sum + ?, n = n + 1` chạy cùng transaction với insert nên rating đúng ngay, đọc chỉ là `sum/count`. Cộng dồn atomic nên hai review đồng thời không mất cập nhật.",
       },
     },
     {
       q: "Tìm theo tên thành phố / quận?",
       bad: "So khớp chuỗi tên địa điểm.",
       good: "Bảng location có polygon.",
-      great: "ES geo_shape với polygon thành phố/quận, kết hợp filter trong cùng query.",
+      great: "ES `geo_shape` với polygon thành phố hoặc quận, lọc trong cùng query.",
       why: {
         bad: "Tên không chuẩn hoá (\"Q1\", \"Quận 1\", \"District 1\") nên bỏ sót, và chuỗi không cho biết ranh giới thật.",
         good: "Polygon cho point-in-polygon chính xác. Nhưng polygon ở Postgres, search ở ES, phải query hai hệ rồi giao kết quả.",

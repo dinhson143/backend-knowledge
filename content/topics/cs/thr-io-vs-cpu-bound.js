@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["I/O-bound", "CPU thấp, thời gian thực ≫ CPU", "`ThreadPoolExecutor` hoặc `asyncio`", "Nhiều thread, virtual thread, goroutine"],
-        why: "GIL luôn được nhả khi làm I/O (https://docs.python.org/3/glossary.html#term-global-interpreter-lock).",
+        why: "GIL luôn được nhả khi thread làm I/O nên các thread chờ song song. Chỉ phần code Python giữa các lời gọi I/O mới tranh nhau GIL (https://docs.python.org/3/glossary.html#term-global-interpreter-lock).",
       },
       {
         cells: ["Lẫn lộn (gọi API rồi xử lý nặng)", "Có cả hai pha", "I/O ở loop, phần nặng `run_in_executor`", "Hai pool, cỡ theo loại việc"],
@@ -33,24 +33,24 @@ BK.topic({
   },
   points: [
     {
-      t: "**Đo trước khi đoán**: so `time.process_time()` với `time.perf_counter()`. Gần bằng là CPU-bound; CPU nhỏ hơn nhiều là đang chờ I/O hoặc lock.",
-      why: "`process_time()` không tính lúc ngủ (https://docs.python.org/3/library/time.html).",
+      t: "**Đo trước khi đoán**: `process_time()` gần bằng `perf_counter()` là CPU-bound, nhỏ hơn nhiều là đang chờ.",
+      why: "`time.process_time()` chỉ cộng thời gian CPU của process và không tính lúc ngủ, còn `time.perf_counter()` đo thời gian thực. Nếu CPU nhỏ hơn nhiều thì thời gian đang đi vào chờ I/O hoặc lock (https://docs.python.org/3/library/time.html).",
     },
     {
       t: "**Số thread cho I/O-bound** ≈ `N × (1 + W/C)`: chờ 90 ms, tính 10 ms, 8 core thì khoảng 80 thread.",
       why: "Đây là phép chia thời gian; trần thật thường là DB connection hay giới hạn của service kia.",
     },
     {
-      t: "**Little's Law**: đồng thời = throughput × latency. Latency 50 ms, 2.000 request/giây thì cần 100 request cùng lúc (https://openjdk.org/jeps/444).",
-      why: "Với I/O-bound, số thread hết trước CPU; đó là lý do có async và virtual thread.",
+      t: "**Little's Law**: đồng thời = throughput × latency. Latency 50 ms, 2.000 request/giây thì cần 100 request cùng lúc.",
+      why: "Với I/O-bound, số thread hết trước CPU; đó là lý do có async và virtual thread (https://openjdk.org/jeps/444).",
     },
     {
-      t: "**Mặc định Python nói lên loại tải**: `ThreadPoolExecutor` dùng `min(32, (os.process_cpu_count() or 1) + 4)`, `ProcessPoolExecutor` dùng `os.process_cpu_count()`.",
-      why: "+4 giữ ít nhất 5 worker cho I/O, trần 32 tránh dùng quá tài nguyên (https://docs.python.org/3/library/concurrent.futures.html). Từ 3.13 có bản free-threaded nhưng không mặc định.",
+      t: "**Mặc định của executor** phản ánh loại tải: thread pool thừa thread cho I/O, process pool bằng số core.",
+      why: "`ThreadPoolExecutor` dùng `min(32, (os.process_cpu_count() or 1) + 4)`, `ProcessPoolExecutor` dùng `os.process_cpu_count()`. +4 giữ ít nhất 5 worker cho I/O, trần 32 tránh dùng quá tài nguyên (https://docs.python.org/3/library/concurrent.futures.html). Từ 3.13 có bản free-threaded nhưng không mặc định.",
     },
     {
-      t: "**Bẫy container**: `os.cpu_count()` trả CPU **hệ thống**, pod 2 CPU trên node 64 core thấy 64. Sửa bằng `PYTHON_CPU_COUNT`; Go 1.25 tự theo CPU limit.",
-      why: "Tài liệu không nói hàm nào đọc cgroup (https://docs.python.org/3/library/os.html). Go xét CPU limit, không xét CPU request (https://go.dev/doc/go1.25).",
+      t: "**Bẫy container**: `os.cpu_count()` trả CPU **hệ thống**, không phải CPU limit của pod.",
+      why: "Pod 2 CPU trên node 64 core vẫn thấy 64, nên pool cỡ `cpu_count()` quá lớn. Sửa bằng `PYTHON_CPU_COUNT`; tài liệu không nói hàm nào đọc cgroup (https://docs.python.org/3/library/os.html). Go 1.25 tự theo CPU limit, không theo CPU request (https://go.dev/doc/go1.25).",
     },
     {
       t: "**Async không giúp CPU-bound**: coroutine tính 2 giây làm mọi request chờ 2 giây. Blocking đưa ra `asyncio.to_thread`, việc nặng đưa sang process pool.",

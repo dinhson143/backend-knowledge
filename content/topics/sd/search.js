@@ -14,21 +14,38 @@ BK.topic({
     idea: "Tách từ và chuẩn hoá lúc ghi, xây index từ sang danh sách document, lúc tìm chỉ tra từ khoá.",
     tradeoff: "Thêm một hệ thống và pipeline đồng bộ; search trễ DB vài giây, không có transaction.",
   },
-  points: [
+  sections: [
     {
-      t: "**Inverted index** — map từ sang danh sách document chứa nó: `{\"word1\": [doc1, doc2], ...}`.",
-      why: "B-Tree chỉ tìm theo prefix của cả cột. Query nhiều từ là giao/hợp các posting list đã sắp sẵn.",
-    },
-    "**Tokenization** — tách văn bản thành từ: 'iPhone 15 Pro Max' thành `iphone`, `15`, `pro`, `max`. Query đi qua cùng analyzer nên hai bên khớp.",
-    "**Stemming** — đưa từ về gốc: “running”, “runs” thành “run”, cả lúc index lẫn lúc query.",
-    {
-      t: "**Fuzzy search** — khớp gần đúng theo edit distance, chịu lỗi chính tả.",
-      why: "'iphnoe' cách 'iphone' 1–2 phép sửa. Term dictionary dạng automaton nên không so với từng term.",
-    },
-    "**Scaling** — shard index ra nhiều node, query fan-out rồi gộp top kết quả; replica vừa dự phòng vừa nhân năng lực đọc.",
-    {
-      t: "+ Đồng bộ từ DB chính sang index qua **CDC**, nên search là eventual consistent.",
-      why: "CDC đọc WAL/binlog, tránh dual-write lệch. Cộng refresh interval ~1s của ES, vừa ghi xong chưa tìm thấy ngay.",
+      title: "Khái niệm cốt lõi",
+      table: {
+        head: ["Khái niệm", "Là gì"],
+        rows: [
+          {
+            cells: ["Inverted index", "Map mỗi từ sang danh sách document chứa nó."],
+            why: "Dạng `{\"word1\": [doc1, doc2], ...}`. B-Tree chỉ tìm theo prefix của cả cột. Query nhiều từ là giao hoặc hợp các posting list đã sắp sẵn.",
+          },
+          {
+            cells: ["Tokenization", "Tách văn bản thành từ riêng để index."],
+            why: "'iPhone 15 Pro Max' thành `iphone`, `15`, `pro`, `max`. Query đi qua cùng analyzer nên hai bên khớp.",
+          },
+          {
+            cells: ["Stemming", "Đưa từ về gốc, ví dụ “running”, “runs” thành “run”."],
+            why: "Áp dụng cả lúc index lẫn lúc query, nên các biến thể của một từ khớp nhau.",
+          },
+          {
+            cells: ["Fuzzy search", "Khớp gần đúng theo edit distance, chịu lỗi chính tả."],
+            why: "'iphnoe' cách 'iphone' 1–2 phép sửa. Term dictionary dạng automaton nên không so với từng term.",
+          },
+          {
+            cells: ["Scaling", "Shard index ra nhiều node; replica nhân năng lực đọc."],
+            why: "Query fan-out tới các shard rồi gộp top kết quả. Replica vừa dự phòng vừa nhân năng lực đọc.",
+          },
+          {
+            cells: ["Đồng bộ qua CDC", "Index lấy dữ liệu từ DB chính qua CDC, nên search là eventual consistent."],
+            why: "CDC đọc WAL/binlog, tránh dual-write lệch. Cộng refresh interval ~1s của ES, vừa ghi xong chưa tìm thấy ngay.",
+          },
+        ],
+      },
     },
   ],
   cards: [

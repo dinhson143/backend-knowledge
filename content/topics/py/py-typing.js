@@ -9,7 +9,7 @@ BK.topic({
   needs: ["py-abc-protocols", "py-dataclasses"],
   tldr: {
     t: "Type hint dành cho type checker (mypy, pyright); interpreter **không kiểm** lúc chạy. Từ 3.12 viết generic `def first[T](xs: list[T]) -> T`. Từ 3.14 annotation được tính **lười**.",
-    why: "Docs `typing`: runtime không ép kiểu theo annotation (https://docs.python.org/3/library/typing.html).",
+    why: "Annotation chỉ là metadata gắn vào hàm, interpreter không ép kiểu theo nó, nên lỗi kiểu chỉ lộ khi chạy mypy hay pyright (https://docs.python.org/3/library/typing.html). Từ 3.14 annotation không được tính cho tới khi có ai đọc `__annotations__`.",
   },
   story: {
     problem: "Hàm khai báo trả `User` nhưng một nhánh trả `None`; production nổ `AttributeError` lúc 2 giờ sáng.",
@@ -31,19 +31,19 @@ BK.topic({
   points: [
     {
       t: "**`Any` khác `object`** — `Any` tắt kiểm cả hai chiều; `object` chỉ cho thao tác chung, phải thu hẹp bằng `isinstance` trước.",
-      why: "Docs `typing`, mục `Any` (https://docs.python.org/3/library/typing.html).",
+      why: "Checker coi `Any` vừa gán được cho mọi kiểu vừa nhận mọi kiểu, nên lỗi đi qua nó không bị báo. `object` là kiểu gốc nên checker chỉ cho thao tác mọi object có, đến khi `isinstance` thu hẹp kiểu (https://docs.python.org/3/library/typing.html).",
     },
     {
       t: "**Annotation lười từ 3.14** — annotation chỉ được tính khi đọc `__annotations__`; tham chiếu class định nghĩa sau không cần viết thành chuỗi.",
       why: "PEP 649 và PEP 749 (https://peps.python.org/pep-0649/). `from __future__ import annotations` bị deprecate, chưa gỡ trước khi 3.13 hết hạn năm 2029 (https://docs.python.org/3/whatsnew/3.14.html).",
     },
-    "**Đọc annotation lúc chạy** dùng `annotationlib.get_annotations(f, format=Format.STRING)` (3.14): tên chưa định nghĩa trả về chuỗi thay vì ném `NameError` (https://docs.python.org/3/whatsnew/3.14.html).",
+    { t: "**Đọc annotation lúc chạy** bằng `annotationlib.get_annotations` (3.14).", why: "Với `format=Format.STRING`, tên chưa định nghĩa trả về chuỗi thay vì ném `NameError` (https://docs.python.org/3/whatsnew/3.14.html)." },
     {
-      t: "**mypy mặc định bỏ qua hàm không có annotation**. `--strict` bật `--disallow-untyped-defs` để báo hàm thiếu hint.",
-      why: "Docs mypy: mặc định không kiểm hàm dynamically typed (https://mypy.readthedocs.io/en/stable/getting_started.html).",
+      t: "**mypy bỏ qua hàm không annotation** — `--strict` bật `--disallow-untyped-defs` để báo hàm thiếu hint.",
+      why: "Hàm không annotation được coi là dynamically typed và thân hàm không được kiểm, nên bug trong hàm cũ vẫn lọt dù CI chạy mypy. `--strict` buộc mọi hàm có hint để checker phủ hết (https://mypy.readthedocs.io/en/stable/getting_started.html).",
     },
-    "**Hint vẫn có tác dụng lúc chạy qua thư viện** — dataclass, Pydantic, FastAPI đọc annotation để sinh field, validate, sinh OpenAPI (https://docs.python.org/3/library/dataclasses.html).",
-    "**Import chỉ để hint** đặt trong `if TYPE_CHECKING:`; hằng này `False` lúc runtime nên module nặng không bị import (https://docs.python.org/3/library/typing.html).",
+    { t: "**Thư viện đọc hint lúc chạy** — dataclass, Pydantic, FastAPI sinh field, validate và OpenAPI từ annotation.", why: "Interpreter không kiểm hint, nhưng thư viện đọc `__annotations__` rồi tự hành động theo đó, nên hint thành một phần hành vi (https://docs.python.org/3/library/dataclasses.html)." },
+    { t: "**Import chỉ để hint** đặt trong `if TYPE_CHECKING:`.", why: "Hằng này `False` lúc runtime nên module nặng không bị import, còn checker vẫn coi nhánh đó là đúng (https://docs.python.org/3/library/typing.html)." },
   ],
   sections: [
     {
@@ -93,7 +93,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi type hint có làm chậm hay kiểm lúc chạy không: không kiểm; từ 3.14 annotation còn không được tính tới khi có ai đọc.",
+    { t: "Hỏi hint có kiểm lúc chạy không: không kiểm.", why: "Từ 3.14 annotation còn không được tính tới khi có ai đọc." },
     "Thêm hint dần từ biên module (hàm public) và bật mypy trong CI, thay vì bật `--strict` cho cả repo cũ một lần.",
   ],
   cards: [

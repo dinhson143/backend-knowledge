@@ -31,24 +31,27 @@ BK.topic({
   },
   points: [
     {
-      t: "**Allowlist, không denylist**: định nghĩa cái được nhận, từ chối mọi thứ khác.",
+      t: "**Allowlist, không denylist** — định nghĩa cái được nhận, từ chối mọi thứ khác.",
       why: "OWASP: đừng cố nhận diện mọi chuỗi độc; chặn dấu nháy không làm câu SQL an toàn.",
     },
     {
-      t: "**Validate không thay parameterized query hay output encoding**: dữ liệu hợp lệ vẫn có thể là `O'Brien`.",
+      t: "**Validate không thay phòng thủ khác** — dữ liệu hợp lệ vẫn có thể là `O'Brien`, nên vẫn cần parameterized query và output encoding.",
       why: "OWASP tách validate khỏi phòng thủ ở chỗ dùng dữ liệu; xem `code-secure-coding`.",
     },
-    "**Giới hạn kích thước trước khi parse**: body, số phần tử mảng, độ dài chuỗi; OWASP đặt giới hạn trước khi buffer hay parse.",
     {
-      t: "**Không xử lý dữ liệu kiểm dở**: lỗi một trường thì từ chối cả request, không lưu phần hợp lệ.",
+      t: "**Giới hạn kích thước** — đặt trần cho body, số phần tử mảng, độ dài chuỗi trước khi parse.",
+      why: "OWASP đặt giới hạn trước khi buffer hay parse, để input khổng lồ không tốn tài nguyên mới bị từ chối.",
+    },
+    {
+      t: "**Từ chối dữ liệu kiểm dở** — một trường lỗi thì từ chối cả request, không lưu phần hợp lệ.",
       why: "Lưu một nửa tạo trạng thái không ai thiết kế; OWASP khuyên từ chối thay vì xử lý dữ liệu kiểm chưa xong.",
     },
     {
-      t: "**Invariant nằm trong constructor**: `__post_init__` của dataclass ném lỗi, nên không tồn tại object sai.",
+      t: "**Invariant trong constructor** — `__post_init__` của dataclass ném lỗi nên không tồn tại object sai.",
       why: "`__post_init__` chạy trong `__init__` sinh ra, và `dataclasses.replace` cũng gọi nó (https://docs.python.org/3/library/dataclasses.html).",
     },
     {
-      t: "**Chỉ nhận trường được phép sửa**: bind request vào DTO riêng, không bind thẳng vào entity.",
+      t: "**Chỉ nhận trường được sửa** — bind request vào DTO riêng, không bind thẳng vào entity.",
       why: "Bind thẳng cho kẻ tấn công đặt cả `is_admin` (mass assignment) (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
     },
   ],

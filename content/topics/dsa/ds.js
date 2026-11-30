@@ -53,16 +53,25 @@ BK.topic({
   },
   points: [
     {
-      t: "**Array thường (C, Java `int[]`)**: ô nhớ liền kề chứa giá trị thô.",
+      t: "**Array thường** (C, Java `int[]`) lưu giá trị thô trong các ô nhớ liền kề.",
       why: "CPU nạp cả cache line nhiều phần tử nên duyệt rất nhanh. Đổi lại phần tử phải cùng kiểu, cùng kích thước.",
     },
     {
-      t: "**Python list**: mảng liền kề các con trỏ 8 byte tới object nằm nơi khác.",
+      t: "**Python list** là mảng liền kề các con trỏ 8 byte tới object nằm nơi khác.",
       why: "Con trỏ cùng kích thước nên vẫn index O(1). Mỗi lần truy cập phải nhảy thêm một bước, kém thân thiện cache.",
     },
-    "**Linked list**: mỗi Node có Data và Next. Truy cập phần tử thứ k là O(n) vì phải đi theo `next`.",
-    "+ `heapq` là min-heap; trước Python 3.14 thì đẩy `-x` để có max-heap, từ 3.14 có `heappush_max`/`heappop_max`.",
-    "+ Không dùng `list.pop(0)` làm queue: nó dịch n−1 phần tử, BFS thành O(n²). Dùng `deque.popleft()` O(1).",
+    {
+      t: "**Linked list** truy cập phần tử thứ k mất O(n).",
+      why: "Mỗi Node có Data và Next, nên phải đi theo `next` từ đầu k bước. Đổi lại chèn/xoá tại node đã có chỉ đổi con trỏ.",
+    },
+    {
+      t: "+ `heapq` là min-heap; muốn max-heap thì đẩy `-x`, hoặc dùng `heappush_max` từ 3.14.",
+      why: "Trước Python 3.14 `heapq` chỉ có min-heap nên phải đổi dấu khi push và pop. Từ 3.14 có `heappush_max` và `heappop_max` (https://docs.python.org/3/library/heapq.html).",
+    },
+    {
+      t: "+ Dùng `deque.popleft()` làm queue, không dùng `list.pop(0)`.",
+      why: "`list.pop(0)` dịch n−1 phần tử nên BFS thành O(n²), còn `popleft()` là O(1).",
+    },
   ],
   diagrams: [
     {

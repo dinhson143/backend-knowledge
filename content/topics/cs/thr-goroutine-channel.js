@@ -25,7 +25,7 @@ BK.topic({
     head: ["Thao tác", "Channel đang mở", "Channel `nil`", "Channel đã close"],
     rows: [
       {
-        cells: ["Gửi `ch <- v`", "Chờ người nhận hoặc buffer còn chỗ", "Chặn mãi", "**Panic**"],
+        cells: ["Gửi `ch <- v`", "Chờ người nhận hoặc buffer còn chỗ", "Chặn mãi", "**Panic** vì channel đã close"],
         why: "Spec: gửi trên channel đã close gây run-time panic, gửi trên `nil` chặn mãi (https://go.dev/ref/spec#Send_statements).",
       },
       {
@@ -33,7 +33,7 @@ BK.topic({
         why: "Giá trị gửi trước khi close vẫn nhận đủ, sau đó mới tới zero value (https://go.dev/ref/spec#Receive_operator). `for v := range ch` dừng đúng lúc này.",
       },
       {
-        cells: ["`close(ch)`", "Được, chỉ một lần", "**Panic**", "**Panic**"],
+        cells: ["`close(ch)`", "Được, chỉ một lần", "**Panic** vì channel là `nil`", "**Panic** vì đã close rồi"],
         why: "Channel chỉ nhận (`<-chan T`) thì không close được (https://go.dev/ref/spec#Close). Vì vậy bên gửi giữ quyền close.",
       },
     ],
@@ -41,7 +41,7 @@ BK.topic({
   points: [
     {
       t: "**Unbuffered** (`make(chan T)`): gửi và nhận phải gặp nhau, vừa truyền vừa đồng bộ. **Buffered** (`make(chan T, N)`) chỉ chặn khi đầy hoặc rỗng.",
-      why: "https://go.dev/ref/spec#Channel_types; https://go.dev/doc/effective_go#channels.",
+      why: "Unbuffered: người gửi chỉ chạy tiếp khi có người nhận, nên một lần gửi cũng là một điểm đồng bộ. Buffered: gửi chỉ chặn khi buffer đầy, nhận chỉ chặn khi buffer rỗng (https://go.dev/ref/spec#Channel_types; https://go.dev/doc/effective_go#channels).",
     },
     {
       t: "**`select`**: nhiều case cùng sẵn sàng thì chọn ngẫu nhiên đều; có `default` thì không chặn. Đây là chỗ gắn timeout và huỷ.",
@@ -63,8 +63,8 @@ BK.topic({
       why: "Mẫu `sem` trong Effective Go; đặt cổng trước lệnh `go` để không tạo goroutine vô hạn (https://go.dev/doc/effective_go#channels).",
     },
     {
-      t: "**Phát hiện leak**: `runtime.NumGoroutine()` tăng mãi, profile `/debug/pprof/goroutine` cho stack nơi chúng chờ. Quên gọi `cancel` cũng leak, `go vet` bắt được.",
-      why: "https://go.dev/doc/diagnostics; https://pkg.go.dev/context.",
+      t: "**Phát hiện leak**: `runtime.NumGoroutine()` tăng mãi, profile `/debug/pprof/goroutine` cho stack nơi chúng chờ. Quên gọi `cancel` cũng leak.",
+      why: "Số goroutine tăng mãi dù tải không tăng là dấu hiệu leak; profile cho biết chúng chặn ở dòng nào. Quên gọi hàm `cancel` của `context.WithCancel` giữ context sống, và `go vet` cảnh báo trường hợp này (https://go.dev/doc/diagnostics; https://pkg.go.dev/context).",
     },
   ],
   sections: [

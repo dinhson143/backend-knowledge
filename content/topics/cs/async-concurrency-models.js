@@ -37,20 +37,20 @@ BK.topic({
   },
   points: [
     {
-      t: "**Concurrency khác parallelism.** Concurrency là xen kẽ, parallelism là chạy cùng lúc trên nhiều core. Event loop một thread chỉ có concurrency.",
-      why: "Việc CPU-bound không có gì để xen kẽ, nên event loop không nhanh hơn thread thường.",
+      t: "**Concurrency là xen kẽ, parallelism là chạy cùng lúc** trên nhiều core.",
+      why: "Event loop một thread chỉ có concurrency. Việc CPU-bound không có gì để xen kẽ, nên event loop không nhanh hơn thread thường.",
     },
     {
-      t: "**Việc của bạn chờ hay tính?** I/O-bound dùng event loop/coroutine. CPU-bound cần nhiều core: thread pool cỡ số core hoặc nhiều process.",
-      why: "Async chỉ tiết kiệm thời gian chờ. asyncio khuyên đưa CPU-bound ra process pool (https://docs.python.org/3/library/asyncio-eventloop.html).",
+      t: "**I/O-bound** dùng event loop hoặc coroutine; **CPU-bound** cần nhiều core.",
+      why: "CPU-bound dùng thread pool cỡ số core hoặc nhiều process, vì async chỉ tiết kiệm thời gian chờ. asyncio khuyên đưa CPU-bound ra process pool (https://docs.python.org/3/library/asyncio-eventloop.html).",
     },
     {
       t: "**Cooperative và preemptive.** Kernel giành CPU của thread bất cứ lúc nào; coroutine chỉ nhường ở `await`.",
       why: "Cooperative nên không race giữa hai `await`, nhưng đoạn không nhường chặn tất cả. Goroutine và virtual thread tự đổi khi chặn I/O (https://go.dev/doc/faq#goroutines).",
     },
     {
-      t: "**Các mô hình hay trộn.** Node.js: event loop + worker pool của libuv. Python: asyncio + `to_thread`. Go: goroutine-per-request trên ít OS thread.",
-      why: "asyncio không có file I/O async, nên đọc file đi thread pool. Node.js cũng làm vậy (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop).",
+      t: "**Các mô hình hay được trộn** trong cùng một runtime.",
+      why: "Node.js: event loop + worker pool của libuv. Python: asyncio + `to_thread`. Go: goroutine-per-request trên ít OS thread. asyncio không có file I/O async, nên đọc file đi thread pool; Node.js cũng làm vậy (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop).",
     },
     "**Bộ nhớ mỗi việc chờ** giới hạn kết nối: OS thread cấp sẵn stack (`ulimit -s`), goroutine stack nhỏ lớn dần, coroutine Python/JS giữ frame.",
   ],

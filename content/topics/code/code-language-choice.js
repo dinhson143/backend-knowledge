@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["JavaScript / TypeScript", "`Map`, `Set`; bắt buộc cho frontend", "Không heap; `sort()` mặc định so **chuỗi**"],
-        why: "`[1, 30, 4, 21, 100000].sort()` cho `[1, 100000, 21, 30, 4]` (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort). Luôn viết `sort((a, b) => a - b)`.",
+        why: "Thư viện chuẩn không có heap, nên bài top-k phải tự cài. `sort()` không có hàm so sánh đổi phần tử thành chuỗi rồi so: `[1, 30, 4, 21, 100000].sort()` cho `[1, 100000, 21, 30, 4]` (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort). Luôn viết `sort((a, b) => a - b)`.",
       },
       {
         cells: ["Go", "Code rõ; `slices.Sort`, `BinarySearch`", "Không set; heap phải cài 5 method"],
@@ -60,10 +60,10 @@ BK.topic({
           { cells: ["Hash map", "`dict`, `defaultdict`, `Counter`", "`HashMap`", "`unordered_map`", "`Map`", "`map[K]V`"], why: "`Counter.most_common(k)` gọn cho bài đếm (https://docs.python.org/3/library/collections.html). Go phân biệt thiếu key bằng `v, ok := m[k]`." },
           ["Hash set", "`set`", "`HashSet`", "`unordered_set`", "`Set`", "`map[T]bool`"],
           { cells: ["Queue / deque", "`collections.deque`", "`ArrayDeque`", "`deque`", "mảng + chỉ số đầu", "slice hoặc `container/list`"], why: "`ArrayDeque` thường nhanh hơn `LinkedList`, không nhận `null` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html). JS `shift()` dời mọi phần tử nên BFS giữ chỉ số đầu (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift)." },
-          ["Stack", "`list` (`append`/`pop`)", "`ArrayDeque` (`push`/`pop`)", "`vector` hoặc `stack`", "`Array` (`push`/`pop`)", "slice"],
-          { cells: ["Heap", "`heapq` (min)", "`PriorityQueue` (min)", "`priority_queue` (**max**)", "không có", "`container/heap` (min, tự cài)"], why: "C++ ngược với phần còn lại, nguồn bug hay gặp nhất ở bài top-k." },
+          ["Stack", "`list` (`append`/`pop`)", "`ArrayDeque` (`push`/`pop`)", "`vector` hoặc `stack`", "`Array` (`push`/`pop`)", "slice, `append` và cắt cuối"],
+          { cells: ["Heap", "`heapq` (min)", "`PriorityQueue` (min)", "`priority_queue` (**max**)", "không có trong thư viện chuẩn", "`container/heap` (min, tự cài)"], why: "C++ ngược với phần còn lại, nguồn bug hay gặp nhất ở bài top-k." },
           { cells: ["Sort theo key", "`sorted(xs, key=…)`", "`list.sort(Comparator…)`", "`sort(…, cmp)`", "`sort((a, b) => …)`", "`slices.SortFunc`"], why: "Python dùng tuple `key=lambda p: (-p.score, p.name)`; Java dùng `thenComparing`. `sort()` của JS ổn định từ ES2019." },
-          { cells: ["Binary search / có thứ tự", "`bisect` (không có cây có thứ tự)", "`binarySearch`, `TreeMap`", "`lower_bound`, `set`, `map`", "không có", "`slices.BinarySearch`, `sort.Search`"], why: "`TreeMap` O(log n), có `floorKey`/`ceilingKey` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html). Python cần \"key lớn nhất ≤ x\" có cập nhật thì phải dùng cách khác." },
+          { cells: ["Binary search / có thứ tự", "`bisect` (không có cây có thứ tự)", "`binarySearch`, `TreeMap`", "`lower_bound`, `set`, `map`", "không có trong thư viện chuẩn", "`slices.BinarySearch`, `sort.Search`"], why: "`TreeMap` O(log n), có `floorKey`/`ceilingKey` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html). Python cần \"key lớn nhất ≤ x\" có cập nhật thì phải dùng cách khác." },
         ],
       },
     },

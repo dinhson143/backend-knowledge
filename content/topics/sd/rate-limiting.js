@@ -48,32 +48,32 @@ BK.topic({
   },
   points: [
     {
-      t: "**Key theo nghiệp vụ.** Đã xác thực: user hoặc API key; ẩn danh: IP; API đắt (search, login, OTP): endpoint. Nhiều tầng, thêm trần chung.",
-      why: "Chỉ dùng IP thì người sau cùng NAT bị chặn oan; chỉ dùng user thì trang login không được bảo vệ (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
+      t: "**Key theo nghiệp vụ** — user hoặc API key khi đã xác thực, IP khi ẩn danh, endpoint cho API đắt.",
+      why: "API đắt như search, login, OTP; dùng nhiều tầng và thêm trần chung. Chỉ dùng IP thì người sau cùng NAT bị chặn oan; chỉ dùng user thì trang login không được bảo vệ (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
     },
     {
       t: "**Đếm theo chi phí** khi request nặng nhẹ khác nhau: export CSV tính 50 đơn vị, `GET` tính 1.",
       why: "Bản nháp IETF RateLimit cho khai báo đơn vị quota (`qu`) và chi phí (`c`) vì lý do này (https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/).",
     },
     {
-      t: "**Trả `429` kèm `Retry-After`**: số giây (`Retry-After: 6`) hoặc HTTP-date. Response 429 **không được** cache.",
-      why: "Theo RFC 6585 và RFC 9110 (https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3). Thiếu `Retry-After` thì client đoán, đoán sai là retry dồn ngay.",
+      t: "**Trả `429` kèm `Retry-After`** — giá trị là số giây hoặc HTTP-date; response 429 không được cache.",
+      why: "Ví dụ `Retry-After: 6`. Theo RFC 6585 và RFC 9110 (https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3). Thiếu `Retry-After` thì client đoán, đoán sai là retry dồn ngay.",
     },
     {
       t: "**NGINX `limit_req` mặc định trả `503`**, không phải 429. Đặt `limit_req_status 429;`.",
       why: "503 nghĩa là server quá tải, nên client và LB có thể retry chỗ khác hoặc báo động nhầm.",
     },
     {
-      t: "**Header hạn mức chưa có chuẩn.** `X-RateLimit-Limit/Remaining/Reset` chỉ là quy ước. IETF đang soạn `RateLimit-Policy` và `RateLimit` (bản nháp -12, 11/2026, chưa thành RFC).",
-      why: "Redis ghi rõ không có chuẩn duy nhất. Phỏng vấn thì nói \"đang được chuẩn hoá\", đừng khẳng định một định dạng.",
+      t: "**Header hạn mức chưa có chuẩn** — `X-RateLimit-*` chỉ là quy ước; IETF đang soạn `RateLimit` (chưa thành RFC).",
+      why: "`X-RateLimit-Limit/Remaining/Reset` là quy ước. IETF soạn `RateLimit-Policy` và `RateLimit` (bản nháp -12, 11/2026). Redis ghi rõ không có chuẩn duy nhất. Phỏng vấn thì nói \"đang được chuẩn hoá\", đừng khẳng định một định dạng.",
     },
     {
       t: "**Limiter ở edge/API Gateway** chặn sớm; limiter trong service giữ hạn mức nghiệp vụ. Envoy đặt được local bucket trước global rate limit (Redis).",
       why: "Local hấp thụ burst nên limiter toàn cục đỡ tải (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting). Local của Envoy áp theo từng process, hạn mức thật nhân theo số proxy.",
     },
     {
-      t: "**Client cũng phải tôn trọng hạn mức**: đọc `Retry-After`, retry có giới hạn với backoff và jitter, tự giãn nhịp khi chạy batch.",
-      why: "Gửi 10.000 bản ghi vào dịch vụ nhận 2.000 mỗi lần kiểu \"gửi hết, retry phần lỗi\" thì tổng cộng gửi 30.000 (https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern).",
+      t: "**Client cũng tôn trọng hạn mức** — đọc `Retry-After`, retry có giới hạn với backoff và jitter.",
+      why: "Chạy batch thì client tự giãn nhịp. Gửi 10.000 bản ghi vào dịch vụ nhận 2.000 mỗi lần kiểu \"gửi hết, retry phần lỗi\" thì tổng cộng gửi 30.000 (https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern).",
     },
   ],
   sections: [
@@ -143,7 +143,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi \"chọn thuật toán nào\" thì so theo ba trục: **bộ nhớ mỗi key**, độ chính xác ở ranh giới, có cho burst không.",
-    "Đề là \"rate limiter phân tán\" thì chuyển sang bài Distributed Rate Limiter: state ở đâu, cập nhật atomic, Redis lỗi thì fail-open hay fail-closed.",
+    "Đề rate limiter phân tán: nói state ở đâu, cập nhật atomic, Redis lỗi thì fail-open hay fail-closed.",
   ],
   cards: [
     [

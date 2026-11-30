@@ -33,33 +33,36 @@ BK.topic({
   },
   points: [
     {
-      t: "**LWW mất dữ liệu khi hai ghi đồng thời**: bản timestamp thấp hơn bị bỏ, dù người dùng đều thấy ghi của mình thành công.",
-      why: "Chấp nhận được nếu bỏ cập nhật đồng thời là ổn với nghiệp vụ; Cassandra dùng timestamp vật lý nên cần đồng hồ đồng bộ.",
+      t: "**LWW mất ghi đồng thời**: bản timestamp thấp hơn bị bỏ dù người dùng thấy ghi thành công.",
+      why: "Chấp nhận được nếu bỏ cập nhật đồng thời là ổn với nghiệp vụ. Cassandra dùng timestamp vật lý nên cần đồng hồ đồng bộ.",
     },
     {
-      t: "**Version vector** (vector clock) nhận ra hai ghi là đồng thời và giữ cả hai giá trị làm conflict (sibling) để app gộp lại sau.",
+      t: "**Version vector** (vector clock) nhận ra hai ghi đồng thời và giữ cả hai làm sibling cho app gộp.",
       why: "Mỗi client cần một ô trong vector, nên hệ nhiều client có vector có thể lớn hơn chính dữ liệu.",
     },
     {
-      t: "**CRDT** (Conflict-free Replicated Data Type) cho cập nhật replica bất kỳ không cần phối hợp, rồi tự gộp về một trạng thái nhất quán.",
-      why: "Theo crdt.tech, nhờ đó cũng chạy được không cần server trung tâm (https://crdt.tech/).",
+      t: "**CRDT** (Conflict-free Replicated Data Type) cho phép cập nhật replica bất kỳ không cần phối hợp rồi tự gộp.",
+      why: "Mọi replica nhận cùng tập cập nhật thì về cùng một trạng thái nhất quán. Theo crdt.tech, nhờ đó CRDT cũng chạy được không cần server trung tâm (https://crdt.tech/).",
     },
     {
-      t: "**Counter** hội tụ tự nhiên vì tăng và giảm giao hoán: trạng thái là số lần tăng trừ số lần giảm.",
-      why: "Áp dụng theo thứ tự nào cũng ra cùng kết quả, nên không cần thứ tự giữa các replica (https://arxiv.org/pdf/1805.06358.pdf).",
+      t: "**Counter** hội tụ tự nhiên vì tăng và giảm giao hoán.",
+      why: "Trạng thái là số lần tăng trừ số lần giảm, áp dụng theo thứ tự nào cũng ra cùng kết quả nên không cần thứ tự giữa các replica (https://arxiv.org/pdf/1805.06358.pdf).",
     },
     {
-      t: "**Gán giá trị không tự hội tụ**: gán 1 và 2 đồng thời có nhiều đáp án nên phải chọn luật: add-wins, remove-wins, last-writer-wins.",
-      why: "Add-wins set cho phép thêm thắng xoá đồng thời; OR-Set là tên khác của nó (https://crdt.tech/glossary).",
+      t: "**Gán giá trị** không tự hội tụ nên phải chọn luật.",
+      why: "Gán 1 và 2 đồng thời có nhiều đáp án, nên phải chọn add-wins, remove-wins hoặc last-writer-wins. Add-wins set cho phép thêm thắng xoá đồng thời; OR-Set là tên khác của nó (https://crdt.tech/glossary).",
     },
     {
-      t: "**Hai cách đồng bộ**: state-based gửi cả trạng thái rồi merge (giao hoán, kết hợp, idempotent); operation-based gửi thao tác, không được mất hay lặp.",
-      why: "Operation-based cần mọi cặp thao tác đồng thời giao hoán, và thường cần giao theo thứ tự nhân quả.",
+      t: "**Hai cách đồng bộ**: state-based gửi cả trạng thái, operation-based gửi thao tác.",
+      why: "State-based gộp bằng merge giao hoán, kết hợp và idempotent. Operation-based không được mất hay lặp thao tác, cần mọi cặp thao tác đồng thời giao hoán và thường cần giao theo thứ tự nhân quả.",
     },
-    "**Tombstone** đánh dấu giá trị đã xoá, tốn bộ nhớ; có thuật toán dọn. Yjs là thư viện CRDT cho app cộng tác và local-first (https://docs.yjs.dev/).",
+    {
+      t: "**Tombstone** đánh dấu giá trị đã xoá và tốn bộ nhớ.",
+      why: "Có thuật toán dọn tombstone. Yjs là thư viện CRDT cho app cộng tác và local-first (https://docs.yjs.dev/).",
+    },
   ],
   tips: [
-    "Hỏi trước \"mất một ghi đồng thời có chấp nhận được không\": nếu có thì LWW đủ, nếu không thì chọn CRDT hoặc để app gộp.",
+    "Hỏi trước \"mất một ghi đồng thời có chấp nhận được không\": được thì LWW, không thì CRDT hoặc app gộp.",
   ],
   cards: [
     ["LWW làm mất dữ liệu khi nào?", "Khi hai ghi đồng thời cùng key: bản có timestamp lớn hơn thắng, bản kia bị bỏ dù cả hai đều báo thành công."],

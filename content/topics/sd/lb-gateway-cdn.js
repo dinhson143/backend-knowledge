@@ -14,27 +14,38 @@ BK.topic({
     idea: "LB chia request ra instance khoẻ, Gateway gom việc chung tại một cửa, CDN đưa nội dung tĩnh tới gần user.",
     tradeoff: "Mỗi lớp thêm một hop và một chỗ cấu hình sai; CDN kéo theo bài toán cache invalidation.",
   },
-  points: [
+  sections: [
     {
-      t: "**Dedicated LB · NLB (L4)** — chỉ đọc IP/port, hàng triệu request/giây, latency cực thấp.",
-      why: "Chỉ nhìn header TCP/UDP, không parse HTTP, nên mỗi kết nối tốn rất ít CPU (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html). Đổi lại không định tuyến theo URL được.",
-    },
-    {
-      t: "**Dedicated LB · ALB (L7)** — đọc HTTP (URL, cookie, header) để định tuyến thông minh.",
-      why: "Gửi được `/api/*` tới service A, `/images/*` tới B, sticky theo cookie. Phải kết thúc TLS và parse HTTP nên tốn CPU hơn L4; ở L4, kết thúc TLS là tuỳ chọn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html).",
-    },
-    {
-      t: "**Client-side LB** — service A lấy danh sách IP của B từ Service Discovery (Consul, Eureka) rồi tự chọn, không qua trung gian.",
-      why: "Bớt một hop và không có bottleneck trung tâm. Thường dùng cho gọi nội bộ (gRPC).",
-    },
-    {
-      t: "+ Thuật toán LB: round robin, least connections, consistent hashing (sticky theo user).",
-      why: "Least connections hợp khi request dài ngắn khác nhau (WebSocket). Consistent hashing thêm bớt node chỉ chuyển ~1/N key.",
-    },
-    "+ **API Gateway** — cửa vào duy nhất, gom việc chung (auth, rate limit, routing). BFF và API composition: xem API Gateway, BFF & API Composition.",
-    {
-      t: "+ **CDN** — cache ảnh, video, JS/CSS ở edge; giảm latency và tải origin. Ví dụ: CloudFront, Cloudflare.",
-      why: "Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms. Edge Singapore chỉ vài chục ms.",
+      title: "Các thành phần",
+      table: {
+        head: ["Thành phần", "Làm gì"],
+        rows: [
+          {
+            cells: ["Dedicated LB: NLB (L4)", "Chuyển tiếp theo IP và port, không đọc HTTP, chịu hàng triệu request mỗi giây."],
+            why: "Chỉ nhìn header TCP/UDP, không parse HTTP, nên mỗi kết nối tốn rất ít CPU và latency cực thấp (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html). Đổi lại không định tuyến theo URL được.",
+          },
+          {
+            cells: ["Dedicated LB: ALB (L7)", "Đọc HTTP (URL, cookie, header) để định tuyến theo nội dung."],
+            why: "Gửi được `/api/*` tới service A, `/images/*` tới B, sticky theo cookie. Phải kết thúc TLS và parse HTTP nên tốn CPU hơn L4; ở L4, kết thúc TLS là tuỳ chọn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html).",
+          },
+          {
+            cells: ["Client-side LB", "Service gọi tự chọn instance từ danh sách của Service Discovery, không qua trung gian."],
+            why: "Service A lấy danh sách IP của B từ Consul hoặc Eureka rồi tự chọn. Bớt một hop và không có bottleneck trung tâm; thường dùng cho gọi nội bộ (gRPC).",
+          },
+          {
+            cells: ["+ Thuật toán LB", "Round robin, least connections hoặc consistent hashing (sticky theo user)."],
+            why: "Least connections hợp khi request dài ngắn khác nhau (WebSocket). Consistent hashing thêm bớt node chỉ chuyển ~1/N key.",
+          },
+          {
+            cells: ["+ API Gateway", "Cửa vào duy nhất, gom việc chung như auth, rate limit, routing."],
+            why: "BFF và API composition: xem API Gateway, BFF & API Composition.",
+          },
+          {
+            cells: ["+ CDN", "Cache ảnh, video, JS/CSS ở edge gần user, giảm latency và tải origin."],
+            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms.",
+          },
+        ],
+      },
     },
   ],
   diagrams: [

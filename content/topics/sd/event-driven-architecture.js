@@ -40,30 +40,33 @@ BK.topic({
   },
   points: [
     {
-      t: "**Domain event** là sự kiện nghiệp vụ, đặt tên thì quá khứ (`OrderPlaced`), phát khi aggregate được tạo hoặc cập nhật.",
-      why: "Phân biệt command và event ở bài `sync-vs-async-comm` (https://microservices.io/patterns/data/domain-event.html).",
+      t: "**Domain event** — sự kiện nghiệp vụ đã xảy ra, đặt tên ở thì quá khứ (`OrderPlaced`).",
+      why: "Tên quá khứ vì event là việc đã xong, consumer không từ chối được; command (yêu cầu làm gì) thì đặt tên mệnh lệnh. Event được phát khi aggregate được tạo hoặc cập nhật. Phân biệt command và event ở bài `sync-vs-async-comm` (https://microservices.io/patterns/data/domain-event.html).",
     },
     {
-      t: "**Choreography**: mỗi service nghe event rồi phát event kế. **Orchestration**: một bên giữ trạng thái và gửi command. So sánh đầy đủ ở `pattern-multi-step`.",
-      why: "Choreography không có thành phần nào thấy toàn bộ giao dịch đang chạy; cần tracing và correlation ID (https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography).",
+      t: "**Choreography và orchestration** — choreography để mỗi service nghe event rồi phát event kế; orchestration để một bên giữ trạng thái và gửi command.",
+      why: "Choreography không có thành phần nào thấy toàn bộ giao dịch đang chạy, nên cần tracing và correlation ID (https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography). So sánh đầy đủ ở `pattern-multi-step`.",
     },
     {
-      t: "**Đổi schema event**: chỉ thêm field tùy chọn, không xoá hay đổi nghĩa field cũ; cần đổi lớn thì phát event version mới song song.",
-      why: "Producer và consumer deploy độc lập, nên consumer cũ phải đọc được event mới. Azure khuyên dùng schema registry và tiến hoá tương thích ngược.",
+      t: "**Đổi schema event** — chỉ thêm field tùy chọn, không xoá hay đổi nghĩa field cũ.",
+      why: "Producer và consumer deploy độc lập, nên consumer cũ phải đọc được event mới. Cần đổi lớn thì phát event version mới song song. Azure khuyên dùng schema registry và tiến hoá tương thích ngược.",
     },
     {
-      t: "**Ghi DB và phát event phải nguyên tử**: dùng outbox, đừng ghi DB rồi gọi broker riêng.",
+      t: "**Ghi DB kèm phát event** — phải nguyên tử: dùng outbox, không ghi DB rồi gọi broker riêng.",
       why: "Hai thao tác riêng có thể một thành công, một thất bại. Xem `outbox-cdc`.",
     },
     {
-      t: "**Consumer idempotent và chịu sai thứ tự**: lưu id message đã xử lý, mang version để bỏ event cũ.",
+      t: "**Consumer idempotent, chịu sai thứ tự** — lưu id message đã xử lý, mang version để bỏ event cũ.",
       why: "At-least-once và retry sinh bản trùng; nhiều consumer song song có thể xử lý sai thứ tự.",
     },
     {
-      t: "**Event storm**: service phản ứng lẫn nhau tạo vòng lặp. Chặn bằng lọc event, giới hạn concurrency, luật rõ ai phản ứng với gì.",
-      why: "Một event nhỏ có thể kéo theo dây chuyền phản ứng không ai thiết kế.",
+      t: "**Event storm** — service phản ứng lẫn nhau tạo vòng lặp; chặn bằng lọc event và giới hạn concurrency.",
+      why: "Một event nhỏ có thể kéo theo dây chuyền phản ứng không ai thiết kế. Cần luật rõ ai phản ứng với event nào.",
     },
-    "Không hợp khi luồng chỉ là request/response đơn giản, hoặc nghiệp vụ không chịu được lúc các service thấy trạng thái khác nhau.",
+    {
+      t: "**Không hợp khi** luồng chỉ là request/response đơn giản.",
+      why: "Cũng không hợp khi nghiệp vụ không chịu được lúc các service thấy trạng thái khác nhau (eventual consistency).",
+    },
   ],
   tips: [
     "Nói event mang gì và vì sao: \"`OrderPlaced` mang đủ địa chỉ và món để Shipping khỏi gọi lại Order\".",

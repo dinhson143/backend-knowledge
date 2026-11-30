@@ -27,7 +27,7 @@ BK.problem({
   capacity: "Đọc feed rất nhiều; một bài của celebrity có thể phải tới 100M feed → không fan-out ngây thơ được.",
   entities: ["User", "Follow", "Post", "Feed"],
   api: ["POST /posts { content }", "PUT /users/{id}/followers", "GET /feed?cursor&limit → posts + nextCursor"],
-  hldWhy: "Post Service lưu bài rồi đẩy event vào **Kafka**, Fan-out Worker phát bài phía sau vì đăng bài phải nhanh; **Feed Cache** giữ sẵn list post id nên mở feed không cần JOIN. Posts DB dùng DynamoDB vì chủ yếu get theo `postId` ở quy mô 2B user, Follow DB tách riêng cho worker quét follower và Feed Service lấy celebrity để merge.",
+  hldWhy: "**Post Service** lưu bài rồi đẩy event vào **Kafka**, để Fan-out Worker phát bài phía sau vì đăng bài phải nhanh. **Feed Cache** giữ sẵn list post id, nên mở feed không cần JOIN. **Posts DB** dùng DynamoDB vì chủ yếu get theo `postId` ở quy mô 2B user. **Follow DB** tách riêng cho worker quét follower và Feed Service lấy celebrity để merge.",
   hld: {
     id: "hld-news-feed",
     title: "HLD — News Feed",
@@ -161,18 +161,18 @@ BK.problem({
       q: "Fan-out on write hay on read?",
       bad: "JOIN follow + posts mỗi lần mở feed.",
       good: "Precompute feed (fan-out on write) bằng worker bất đồng bộ.",
-      great: "Hybrid: fan-out on write cho user thường, on read cho celebrity; bỏ qua follower không hoạt động, backfill khi follow mới; cache ~vài trăm id.",
+      great: "Hybrid: fan-out on write cho user thường, on read cho celebrity.",
       why: {
         bad: "Mỗi lần mở feed JOIN follow (có thể hàng nghìn người) với posts rồi sort. Query nặng chạy hàng tỷ lần mỗi ngày, không thể dưới 500ms.",
         good: "Đọc feed còn một lần đọc list, nhanh và rẻ. Nhưng bài của celebrity 100M follower làm worker tồn đọng hàng giờ, vượt mức 1 phút.",
-        great: "Celebrity và follower không hoạt động gây phần lớn lượt ghi phí, nên kéo bài lúc đọc hoặc dựng feed khi user quay lại. Follow mới thì chép vài bài gần nhất vào feed; cache vài trăm id là đủ vì ít ai cuộn xa.",
+        great: "Celebrity và follower không hoạt động gây phần lớn lượt ghi phí, nên kéo bài lúc đọc, bỏ qua follower không hoạt động và dựng feed khi họ quay lại. Follow mới thì backfill vài bài gần nhất vào feed; cache vài trăm id là đủ vì ít ai cuộn xa.",
       },
     },
     {
       q: "Một bài viral bị đọc hàng triệu lần?",
       bad: "Đọc thẳng Posts DB.",
       good: "Cache post trong Redis.",
-      great: "Cache post + key salting cho hot key (`post:88#1..N`) rải ra nhiều node để chia tải đọc.",
+      great: "Cache post, thêm key salting cho hot key để rải tải đọc ra nhiều node.",
       why: {
         bad: "Mọi lượt xem chạm cùng một row, vượt giới hạn một partition (DynamoDB ~3,000 RCU/partition).",
         good: "Redis hấp thụ phần lớn lượt đọc. Nhưng `post:88` vẫn nằm trên một node, node đó nghẽn khi bài viral (hot key).",
@@ -183,7 +183,7 @@ BK.problem({
       q: "Pagination cho feed?",
       bad: "OFFSET/LIMIT.",
       good: "Cursor theo timestamp.",
-      great: "Cursor theo (timestamp, postId) ổn định cả khi nhiều bài trùng timestamp (postId làm tie-breaker).",
+      great: "Cursor theo (timestamp, postId), postId làm tie-breaker khi trùng timestamp.",
       why: {
         bad: "`OFFSET n` đọc rồi bỏ n row nên trang càng sâu càng chậm. Bài mới chèn đầu đẩy mọi bài xuống, trang sau lặp bài đã xem.",
         good: "`WHERE ts < cursor` dùng index nên mọi trang nhanh như nhau, không lệch khi có bài mới. Nhưng nhiều bài cùng timestamp thì trùng hoặc sót ở ranh giới trang.",
