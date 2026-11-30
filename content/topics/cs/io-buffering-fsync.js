@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi file tạm, `fsync`, đổi tên đè file cũ, rồi `fsync` thư mục.",
     tradeoff: "Mỗi `fsync` phải chờ đĩa, nên gọi mỗi lần ghi làm throughput rơi mạnh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/io-buffering-fsync-layers.svg",
+      caption: "flush() chỉ đẩy buffer thư viện xuống page cache, fsync() mới chờ dữ liệu xuống đĩa; process chết mất chặng đầu, mất điện mất cả hai chặng RAM.",
+      source: "https://man7.org/linux/man-pages/man2/fsync.2.html",
+    },
+  ],
   table: {
     head: ["Chặng", "Nằm ở", "Đẩy xuống bằng", "Mất khi"],
     rows: [
