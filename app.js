@@ -497,7 +497,7 @@
     if (lastOfStage) next = MAIN.slice(MAIN.indexOf(t) + 1).find((x) => x.stage !== t.stage);
     const ck = lastOfStage ? checkpoint(t.stage) : [];
     const verb = !next ? end.label.replace(" →", "").toLowerCase()
-      : next.stage !== t.stage ? `sang Giai đoạn ${stageNum(next.stage)}: ${next.stage.title}` : "sang bài tiếp";
+      : next.stage !== t.stage ? `sang Giai đoạn ${stageNum(next.stage)}: ${next.stage.title}` : `sang: ${next.title}`;
     const label = isDone ? verb[0].toUpperCase() + verb.slice(1) : `Đã nắm, ${verb}`;
     return `<section class="panel next-card" aria-labelledby="nextH">
       <h2 id="nextH" class="nc-h">${lastOfStage ? `Hết giai đoạn ${stageNum(t.stage)}: ${esc(t.stage.title)}` : "Tiếp theo"}</h2>
