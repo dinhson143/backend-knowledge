@@ -160,7 +160,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi Session nên sống bao lâu: một request hoặc một đơn vị việc; tạo và đóng ở tầng ngoài, hàm nghiệp vụ nhận Session làm tham số.",
+    {
+      t: "Session sống một request hoặc một đơn vị việc, tạo và đóng ở tầng ngoài.",
+      why: "Hàm nghiệp vụ nhận Session làm tham số nên ranh giới transaction rõ ràng; Session sống lâu giữ connection và transaction không cần thiết.",
+    },
     "Được hỏi pool hết connection biểu hiện thế nào: request chờ `pool_timeout` rồi lỗi `QueuePool limit`, trong khi DB vẫn rảnh.",
   ],
   cards: [
