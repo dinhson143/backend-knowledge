@@ -46,6 +46,14 @@ BK.topic({
       t: "**Consistency** — update DB xong thì **xoá** cache, đừng ghi đè. TTL ngắn làm lưới an toàn.",
       why: "Hai request ghi cùng lúc có thể đặt giá trị cũ đè lên giá trị mới. Xoá thì lần đọc sau lấy bản mới.",
     },
+    {
+      t: "+ **Race xoá và đọc** — A miss, đọc DB bản cũ; B ghi DB rồi xoá cache; A ghi bản cũ vào cache.",
+      why: "Bản cũ nằm trong cache tới khi hết TTL, nên luôn cần TTL. Muốn chặn hẳn thì chỉ cho ghi cache khi key chưa bị xoá kể từ lúc đọc.",
+    },
+    {
+      t: "+ **Cache penetration** — key không tồn tại luôn miss, request dồn xuống DB. Sửa: cache kết quả rỗng (TTL ngắn) hoặc lọc bằng **Bloom filter**.",
+      why: "Bloom filter trả lời \"chắc chắn không có\" luôn đúng, chỉ \"có thể có\" mới sai, nên chặn được id rác trước khi chạm DB (https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/).",
+    },
   ],
   tips: [
     "Nói rõ: cache **cái gì**, **key** nào, **TTL** bao lâu, **xoá khi nào**.",
