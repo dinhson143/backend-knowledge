@@ -22,7 +22,7 @@ BK.topic({
         why: "Request sai thì trả `400` ngay, không đưa vào queue. `Retry-After` gợi ý client hỏi lại sau bao lâu (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
       },
       {
-        cells: ["Hàng đợi", "Giữ job tới khi worker rảnh", "Xem Message Queue"],
+        cells: ["Queue", "Giữ job tới khi worker rảnh", "Xem Message Queue"],
         why: "Queue hấp thụ đỉnh và cho thêm worker khi backlog dài, không đụng tới API.",
       },
       {

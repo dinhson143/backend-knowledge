@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn kênh đẩy tới client, fan-out giữa server và cho client bắt kịp sau khi rớt mạng",
   needs: ["networking", "lb-gateway-cdn", "streams"],
   tldr: {
-    t: "Realtime gồm ba khúc: **kênh tới client** (polling, SSE, WebSocket), **fan-out giữa server** qua Pub/Sub, và **bắt kịp** sau khi rớt mạng.",
+    t: "Realtime gồm ba khúc: kênh tới client (polling, SSE, WebSocket), **fan-out giữa server** qua Pub/Sub, và **bắt kịp** sau khi rớt mạng.",
     why: "Mỗi kết nối gắn với một server, còn event có thể sinh ở server khác. Thiếu một khúc thì user lỡ tin.",
   },
   story: {
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["SSE", "Server đẩy một chiều: feed, giá, tiến độ", "Chỉ server tới client, chỉ text"],
-        why: "Trình duyệt tự reconnect và gửi header `Last-Event-ID`; server đặt khoảng chờ bằng trường `retry` (https://html.spec.whatwg.org/multipage/server-sent-events.html).",
+        why: "Trình duyệt tự reconnect và gửi `Last-Event-ID` nếu event có trường `id`; trường `retry` đặt khoảng chờ (https://html.spec.whatwg.org/multipage/server-sent-events.html).",
       },
       {
         cells: ["WebSocket", "Hai chiều, tần suất cao: chat, game", "Proxy phải hỗ trợ Upgrade"],
@@ -57,7 +57,7 @@ BK.topic({
       why: "Hàng chục nghìn client nối lại cùng giây sẽ đè server mới khởi động, giống retry storm.",
     },
     {
-      t: "Nhiều server subscribe nhiều kênh thì Pub/Sub cũng phải scale: Redis 7.0 có sharded Pub/Sub, kênh gán vào slot như key.",
+      t: "Nhiều server subscribe nhiều kênh thì Pub/Sub cũng phải scale: Redis 7.0 có sharded Pub/Sub, kênh gán vào slot như key (https://redis.io/docs/latest/develop/pubsub/).",
       why: "Pub/Sub thường gửi mỗi tin tới mọi node trong cluster; sharded chỉ gửi trong shard của kênh, nên thêm shard là thêm sức.",
     },
   ],
