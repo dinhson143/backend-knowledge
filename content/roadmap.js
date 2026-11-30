@@ -72,8 +72,10 @@ window.ROADMAP = [
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
-      { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-data-model", "py-scope-closures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-pitfalls"] },
-      { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc"] },
+      { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-data-model", "py-scope-closures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-exceptions", "py-pitfalls"] },
+      { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms"] },
+      { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-typing"] },
+      { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc", "py-cpython-execution"] },
       { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio"] },
       { id: "py.tooling", title: "Đóng gói & kiểm thử", topics: ["py-pytest"] },
       { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi"] },
