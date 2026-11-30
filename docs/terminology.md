@@ -167,8 +167,8 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Machine Coding | machine coding round | vòng phỏng vấn viết code LLD chạy được trong thời gian giới hạn | "Lập trình máy" | `mc-machine-coding-round` |
 | **DSA** | | | | |
 | Dynamic Programming | dynamic programming, DP (glossary); memoization, tabulation, state, transition | chia bài thành subproblem chồng nhau, lưu kết quả để không tính lại | "Quy hoạch động" | `dsa-dp` |
-| Two Pointers | two pointers; opposite ends, fast–slow pointers | hai chỉ số cùng duyệt mảng hoặc danh sách để bỏ vòng lặp lồng | "Hai con trỏ", "Kỹ thuật hai con trỏ" | `dsa-two-pointers` |
-| Sliding Window | sliding window; fixed-size, variable-size window | đoạn liên tiếp co giãn hai đầu, cập nhật kết quả khi trượt thay vì tính lại | "Cửa sổ trượt" | `dsa-sliding-window` |
+| Two Pointers | two pointers; opposite ends, fast–slow pointers | hai chỉ số cùng duyệt mảng hoặc danh sách để bỏ vòng lặp lồng | "Kỹ thuật hai con trỏ" | `dsa-two-pointers` |
+| Sliding Window | sliding window; fixed-size, variable-size window | đoạn liên tiếp co giãn hai đầu, cập nhật kết quả khi trượt thay vì tính lại | — | `dsa-sliding-window` |
 | **Python** | | | | |
 | Mutability | mutable, immutable; identity, aliasing | object sửa được tại chỗ hay không; nhiều tên cùng trỏ một object | "Tính khả biến", "Tính bất biến" | `py-object-model` |
 | Data Model / Dunder Method | data model, special method, dunder method (`__eq__`, `__hash__`…) | method hai gạch dưới mà interpreter gọi ngầm cho `len()`, `==`, `for`… | "Phương thức đặc biệt", "Phương thức ma thuật" | `py-data-model` |
