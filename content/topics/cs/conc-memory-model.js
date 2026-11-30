@@ -37,8 +37,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Có reordering.** JLS 17.4-A: `A == B == 0`, thread 1 `r2 = A; B = 1;`, thread 2 `r1 = B; A = 2;`. `r2 == 2`, `r1 == 1` **được phép**.",
-      why: "Compiler được đổi chỗ hai lệnh độc lập trong một thread, vì trong thread đó kết quả không đổi.",
+      t: "**Có reordering.** Kết quả `r2 == 2`, `r1 == 1` **được phép** trong ví dụ JLS 17.4-A.",
+      why: "Ví dụ JLS 17.4-A: `A == B == 0`, thread 1 chạy `r2 = A; B = 1;`, thread 2 chạy `r1 = B; A = 2;`. Compiler được đổi chỗ hai lệnh độc lập trong một thread, vì trong thread đó kết quả không đổi.",
     },
     {
       t: "**Cờ không đồng bộ có thể không bao giờ được thấy.** `for !done {}` của Go không được đảm bảo kết thúc.",
@@ -115,7 +115,7 @@ BK.topic({
             why: "Chỗ double-checked locking hỏng kinh điển, dùng cấu trúc có sẵn.",
           },
           {
-            cells: ["Chuyển dữ liệu giữa thread", "`BlockingQueue`", "channel", "`queue.Queue`"],
+            cells: ["Chuyển dữ liệu giữa thread", "`BlockingQueue`", "`chan`: gửi xảy ra trước khi nhận xong", "`queue.Queue`"],
             why: "Queue mang sẵn happens-before; xem `conc-classic-problems`.",
           },
           {
