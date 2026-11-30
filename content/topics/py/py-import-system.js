@@ -106,6 +106,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-import-system.svg",
+      caption: "Module vào `sys.modules` trước khi code chạy, nên trong import vòng `import a` nhận module chạy dở còn `from c import Z` lỗi vì `Z` chưa được gán.",
+      source: "https://docs.python.org/3/reference/import.html",
+    },
+  ],
   tips: [
     "Được hỏi import vòng: nói module vào `sys.modules` trước khi chạy xong, rồi đưa ba cách sửa: tách module, dời import, `TYPE_CHECKING`.",
     "CLI khởi động chậm: đo bằng `-X importtime` trước, rồi dời import nặng vào hàm hoặc dùng `lazy import` trên 3.15.",

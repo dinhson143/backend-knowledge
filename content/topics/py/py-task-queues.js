@@ -115,6 +115,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-task-queues.svg",
+      caption: "Mặc định worker ack trước khi chạy nên chết giữa chừng là mất task; `task_acks_late` ack sau nên message được giao lại và task phải idempotent.",
+      source: "https://docs.celeryq.dev/en/stable/userguide/configuration.html",
+    },
+  ],
   tips: [
     "Được hỏi worker chết giữa task: mặc định mất vì đã ack; bật `acks_late` thì chạy lại, nên task phải idempotent và visibility timeout phải đủ dài.",
     "Được hỏi `BackgroundTasks` của FastAPI hay Celery: việc mất được và ngắn thì `BackgroundTasks`; cần retry, sống qua restart thì Celery.",

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Middleware Django dạng củ hành: request đi từ trên xuống theo thứ tự MIDDLEWARE tới view, response đi ngược lại; nếu middleware B trả response sớm mà không gọi get_response thì middleware C và view không chạy, response chỉ quay ra qua A</title>
+  <defs>
+    <style>
+      .mw { fill: #dbe8fd; stroke: #3b7ff5; stroke-width: 1.3; }
+      .vw { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.3; }
+      .skip { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 4; }
+      .stop { fill: #fde6c4; stroke: #e08a00; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .n { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; font-weight: 650; }
+      .cg { font-size: 12.5px; fill: #94a3b8; text-anchor: middle; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .rq { stroke: #3b7ff5; stroke-width: 1.6; fill: none; marker-end: url(#b); }
+      .rs { stroke: #14a37f; stroke-width: 1.6; fill: none; marker-end: url(#g); }
+    </style>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b7ff5"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14a37f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Middleware là củ hành: request đi xuống theo <tspan class="code" style="font-size:13.5px">MIDDLEWARE</tspan>, response đi ngược lên</text>
+
+  <!-- Cảnh 1 -->
+  <text class="n" x="20" y="58">1. Đi hết các lớp</text>
+  <text class="s" x="20" y="96" style="fill:#3b7ff5">request →</text>
+  <text class="s" x="20" y="132" style="fill:#14a37f">← response</text>
+  <rect class="mw" x="120" y="74" width="120" height="36" rx="8"/><text class="c" x="180" y="97">Middleware A</text>
+  <rect class="mw" x="280" y="74" width="120" height="36" rx="8"/><text class="c" x="340" y="97">Middleware B</text>
+  <rect class="mw" x="440" y="74" width="120" height="36" rx="8"/><text class="c" x="500" y="97">Middleware C</text>
+  <rect class="vw" x="600" y="74" width="120" height="36" rx="8"/><text class="c" x="660" y="97">View</text>
+  <path class="rq" d="M240 92H276"/><path class="rq" d="M400 92H436"/><path class="rq" d="M560 92H596"/>
+  <path class="rs" d="M660 112V132H520V114"/><path class="rs" d="M480 112V132H360V114"/><path class="rs" d="M320 112V132H200V114"/>
+  <text class="s" x="120" y="170">Trong mỗi lớp, code trước <tspan class="code">get_response(request)</tspan> chạy lúc request, code sau chạy lúc response.</text>
+
+  <!-- Cảnh 2 -->
+  <line x1="20" y1="212" x2="740" y2="212" stroke="#e2e8f0"/>
+  <text class="n" x="20" y="238">2. Một lớp trả sớm</text>
+  <rect class="mw" x="120" y="254" width="120" height="36" rx="8"/><text class="c" x="180" y="277">Middleware A</text>
+  <rect class="stop" x="280" y="254" width="120" height="36" rx="8"/><text class="c" x="340" y="277">Middleware B</text>
+  <rect class="skip" x="440" y="254" width="120" height="36" rx="8"/><text class="cg" x="500" y="277">Middleware C</text>
+  <rect class="skip" x="600" y="254" width="120" height="36" rx="8"/><text class="cg" x="660" y="277">View</text>
+  <text class="s" x="440" y="308" style="text-anchor:start">không chạy</text><text class="s" x="600" y="308">không chạy</text>
+  <path class="rq" d="M240 272H276"/>
+  <path class="rs" d="M320 292V312H200V294"/>
+  <text class="s" x="20" y="268" style="fill:#3b7ff5">request →</text>
+  <text class="s" x="20" y="316" style="fill:#14a37f">← response</text>
+  <text class="m" x="120" y="344"><tspan class="code">B</tspan> trả response (ví dụ 403) mà không gọi <tspan class="code">get_response</tspan>: C và view không thấy request.</text>
+  <text class="m" x="120" y="364">Response chỉ quay ra qua những lớp request đã đi vào, ở đây là A.</text>
+</svg>

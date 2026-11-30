@@ -152,6 +152,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-sqlalchemy.svg",
+      caption: "Mặc định `QueuePool` cho 5 connection trong pool và 10 connection tràn; request thứ 16 chờ `pool_timeout` 30 giây rồi bị lỗi.",
+      source: "https://docs.sqlalchemy.org/en/20/core/pooling.html",
+    },
+  ],
   tips: [
     "Được hỏi Session nên sống bao lâu: một request hoặc một đơn vị việc; tạo và đóng ở tầng ngoài, hàm nghiệp vụ nhận Session làm tham số.",
     "Được hỏi pool hết connection biểu hiện thế nào: request chờ `pool_timeout` rồi lỗi `QueuePool limit`, trong khi DB vẫn rảnh.",

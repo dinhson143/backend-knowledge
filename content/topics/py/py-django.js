@@ -177,6 +177,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-django.svg",
+      caption: "Request đi xuống các middleware theo `MIDDLEWARE` rồi tới view, response đi ngược lại; lớp trả response sớm thì các lớp trong và view không chạy.",
+      source: "https://docs.djangoproject.com/en/stable/topics/http/middleware/",
+    },
+  ],
   tips: [
     "Được hỏi trang chạy 101 query: nói N+1, đo bằng `assertNumQueries`, sửa bằng `select_related` cho FK và `prefetch_related` cho many-to-many.",
     "Được hỏi gửi email sau khi tạo đơn: dùng `transaction.on_commit` để task không chạy khi đơn bị rollback hoặc chưa commit.",
