@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lệnh nhỏ đi qua pipe hoặc socket; khối dữ liệu lớn đặt trong shared memory, chỉ gửi tên vùng nhớ.",
     tradeoff: "Shared memory không có lock sẵn và phải tự dọn; sai là race condition giữa process hoặc rò bộ nhớ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-ipc-copy-vs-shared.svg",
+      caption: "Pipe và socket chép dữ liệu vào rồi ra khỏi buffer của kernel, còn shared memory map cùng một đối tượng /dev/shm vào cả hai process nên không chép nhưng phải tự khoá và tự dọn.",
+      source: "https://man7.org/linux/man-pages/man7/shm_overview.7.html",
+    },
+  ],
   table: {
     head: ["Cách", "Hướng và phạm vi", "Hợp với", "Lưu ý"],
     rows: [

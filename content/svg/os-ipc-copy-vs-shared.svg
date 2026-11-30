@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipe và Unix socket chép dữ liệu hai lần qua buffer của kernel: write() chép vào, read() chép ra; shared memory map cùng một đối tượng trong /dev/shm vào không gian địa chỉ của cả hai process nên không chép, nhưng phải tự đồng bộ và tự shm_unlink</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .proc { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .data { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.2; }
+      .kern { fill: #fef3e2; stroke: #d97706; stroke-width: 1.4; }
+      .shm { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .map { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #92400e; font-weight: 600; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Gửi khối 50 MB từ process A sang process B</text>
+
+  <!-- Pipe / socket -->
+  <rect class="panel" x="20" y="44" width="355" height="318" rx="12"/>
+  <text class="tb" x="34" y="66">Pipe, Unix socket: chép qua kernel</text>
+  <rect class="proc" x="34" y="80" width="130" height="86" rx="9"/>
+  <text class="tb" x="46" y="100">Process A</text>
+  <rect class="data" x="46" y="110" width="106" height="44" rx="6"/><text class="m" x="99" y="137" text-anchor="middle">bản gốc</text>
+  <rect class="proc" x="231" y="80" width="130" height="86" rx="9"/>
+  <text class="tb" x="243" y="100">Process B</text>
+  <rect class="data" x="243" y="110" width="106" height="44" rx="6"/><text class="m" x="296" y="137" text-anchor="middle">bản sao</text>
+
+  <rect class="kern" x="80" y="236" width="235" height="56" rx="9"/>
+  <text class="tb" x="92" y="257">Buffer pipe trong kernel</text>
+  <text class="s" x="92" y="276">mặc định 65.536 byte; đầy thì A chặn</text>
+
+  <path d="M99,166 L130,234" stroke="#d97706" stroke-width="1.8" fill="none" marker-end="url(#o)"/>
+  <text class="lb" x="40" y="196">1. <tspan class="code" style="fill:#92400e">write()</tspan></text>
+  <text class="s" x="40" y="212">chép vào</text>
+  <path d="M265,234 L296,168" stroke="#d97706" stroke-width="1.8" fill="none" marker-end="url(#o)"/>
+  <text class="lb" x="286" y="196">2. <tspan class="code" style="fill:#92400e">read()</tspan></text>
+  <text class="s" x="286" y="212">chép ra</text>
+
+  <text class="m" x="34" y="316">Mỗi byte chép hai lần, qua nhiều syscall.</text>
+  <text class="s" x="34" y="334">Có sẵn đồng bộ: <tspan class="code" style="fill:#64748b">read()</tspan> chờ tới khi có dữ liệu.</text>
+  <text class="s" x="34" y="350">Luồng byte, không ranh giới message (trừ DGRAM, SEQPACKET).</text>
+
+  <!-- Shared memory -->
+  <rect class="panel" x="385" y="44" width="355" height="318" rx="12"/>
+  <text class="tb" x="399" y="66">Shared memory: cùng trang nhớ, hai process</text>
+  <rect class="proc" x="399" y="80" width="130" height="86" rx="9"/>
+  <text class="tb" x="411" y="100">Process A</text>
+  <rect class="map" x="411" y="110" width="106" height="44" rx="6"/><text class="m" x="464" y="129" text-anchor="middle">vùng</text><text class="code" x="464" y="145" text-anchor="middle">mmap</text>
+  <rect class="proc" x="596" y="80" width="130" height="86" rx="9"/>
+  <text class="tb" x="608" y="100">Process B</text>
+  <rect class="map" x="608" y="110" width="106" height="44" rx="6"/><text class="m" x="661" y="129" text-anchor="middle">vùng</text><text class="code" x="661" y="145" text-anchor="middle">mmap</text>
+
+  <rect class="shm" x="445" y="236" width="235" height="56" rx="9"/>
+  <text class="tb" x="457" y="257">Đối tượng <tspan class="code" style="font-size:12.5px">/dev/shm/frames</tspan></text>
+  <text class="s" x="457" y="276">tmpfs; một bản duy nhất trong RAM</text>
+
+  <path d="M464,166 L500,234" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+  <path d="M661,166 L625,234" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="5 3" fill="none" marker-end="url(#g)"/>
+  <text class="s" x="562" y="196" text-anchor="middle">cùng trỏ vào</text>
+  <text class="s" x="562" y="212" text-anchor="middle">một vùng nhớ</text>
+
+  <text class="m" x="399" y="316">A ghi xong, B đọc ngay: không chép.</text>
+  <text class="s" x="399" y="334">Phải tự khoá, thường bằng semaphore.</text>
+  <text class="s" x="399" y="350">Sống tới <tspan class="code" style="fill:#64748b">shm_unlink</tspan> hoặc tắt máy, kể cả khi A, B đã thoát.</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="376" width="720" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="400">Dựng shared memory: <tspan class="code" style="font-size:12.5px">shm_open</tspan> → <tspan class="code" style="font-size:12.5px">ftruncate</tspan> (đặt kích thước) → <tspan class="code" style="font-size:12.5px">mmap</tspan> ở mỗi process.</text>
+  <text class="t" x="34" y="424">Cách hay dùng: khối dữ liệu lớn đặt trong shared memory, lệnh nhỏ và tên vùng nhớ</text>
+  <text class="t" x="34" y="444">đi qua pipe hoặc socket.</text>
+</svg>
