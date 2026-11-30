@@ -57,7 +57,7 @@ BK.topic({
       why: "`python -O` bỏ hẳn `assert` (https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement). `return` trong `finally` nuốt exception; Python 3.14 cảnh báo `SyntaxWarning` (PEP 765).",
     },
     {
-      t: "**Log một lần, chỉ retry lỗi tạm thời**: tầng cuối gọi `logger.exception(...)`; retry timeout, 503, không retry 404 hay lỗi validate.",
+      t: "**Log một lần, retry chọn lọc**: tầng cuối gọi `logger.exception(...)`; retry timeout, 503, không retry 404 hay lỗi validate.",
       why: "`logger.exception()` ghi mức ERROR kèm stack (https://docs.python.org/3/library/logging.html). Retry lỗi vĩnh viễn chỉ nhân tải; xem `resilience`.",
     },
   ],
