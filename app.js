@@ -330,6 +330,7 @@
   }
   // Ghi nhớ khi người dùng bấm (chuột hoặc Enter/Space trên summary), không ghi khi code mở/gập
   sidebar.addEventListener("click", (e) => {
+    if (e.target.closest(".sb-close")) { setMenu(false); menuBtn.focus(); return; }
     const s = e.target.closest(".sb-stage > summary");
     if (!s || sb.filter.trim()) return;
     const st = s.parentElement;
@@ -349,7 +350,8 @@
     if (mode !== null) { $("#search").value = ""; searchFrom = false; } // rời trang tìm kiếm: ô tìm không giữ từ khoá cũ
     document.querySelectorAll(".modes a").forEach((a) => { const on = a.dataset.mode === mode; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     // Màn hẹp: 5 tab nằm đầu drawer ☰ (bản sao của .modes, CSS chỉ hiện một trong hai) — D28
-    sidebar.innerHTML = `<nav class="sb-modes" aria-label="Chế độ học">${$(".modes").innerHTML}</nav>${side}`;
+    // Nút đóng trong drawer (drawer che nút ☰; điện thoại không có Esc) — chỉ hiện ở màn hẹp
+    sidebar.innerHTML = `<button type="button" class="icon-btn sb-close" aria-label="Đóng mục lục">×</button><nav class="sb-modes" aria-label="Chế độ học">${$(".modes").innerHTML}</nav>${side}`;
     sidebar.querySelectorAll(".sb-stage[open]").forEach((st) => { if (!sb.open.has(st.dataset.id)) st.dataset.cur = "1"; });
     if (sb.filter.trim()) applyFilter();
     sidebar.scrollTop = sb.scroll;

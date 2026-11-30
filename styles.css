@@ -88,7 +88,8 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: .86em;
   border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 15px;
 }
 .icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
-.menu-btn, .sb-modes { display: none; }
+.menu-btn, .sb-modes, .sb-close { display: none; }
+@media (max-width: 860px) { .sb-close { display: block; margin: 12px 0 0 auto; font-size: 20px; line-height: 1; } } /* nút × đóng drawer */
 
 /* ── Layout ── */
 .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - var(--topbar-h)); }
