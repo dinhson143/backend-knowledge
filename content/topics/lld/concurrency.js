@@ -35,25 +35,49 @@ BK.topic({
       },
     ],
   },
-  points: [
-    "+ **Correctness**: giữ dữ liệu đúng khi nhiều thread cùng sửa (lock, atomic); xem Race Condition.",
+  sections: [
     {
-      t: "+ **Coordination**: cho thread chờ và báo nhau (producer–consumer, blocking queue, condition variable, thread pool).",
-      why: "Blocking queue gói sẵn lock và condition: `put()` chờ khi đầy, `get()` chờ khi rỗng (https://docs.python.org/3/library/queue.html). Java `BlockingQueue` gọi là `put()`/`take()`.",
+      title: "Ba nhóm bài toán",
+      table: {
+        head: ["Nhóm", "Bài toán", "Công cụ"],
+        rows: [
+          {
+            cells: ["Correctness", "Giữ dữ liệu đúng khi nhiều thread cùng sửa.", "Lock, atomic"],
+            why: "Xem topic Race Condition.",
+          },
+          {
+            cells: ["Coordination", "Cho thread chờ nhau và báo nhau.", "Blocking queue, condition variable, thread pool"],
+            why: "Blocking queue gói sẵn lock và condition: `put()` chờ khi đầy, `get()` chờ khi rỗng (https://docs.python.org/3/library/queue.html). Java `BlockingQueue` gọi là `put()`/`take()`.",
+          },
+          {
+            cells: ["Scarcity", "Chia tài nguyên có hạn cho nhiều thread.", "Semaphore, connection pool, rate limiting, backpressure"],
+            why: "Connection DB và quota API hữu hạn, không giới hạn thì phía sau sập. Backpressure báo bên gửi chậm lại thay vì đẩy vào queue vô hạn.",
+          },
+        ],
+      },
     },
     {
-      t: "+ **Scarcity**: chia tài nguyên có hạn (semaphore, connection pool, rate limiting, backpressure).",
-      why: "Connection DB, quota API hữu hạn, không giới hạn là phía sau sập. Backpressure báo bên gửi chậm lại thay vì đẩy vào queue vô hạn.",
+      title: "Deadlock",
+      points: [
+        {
+          t: "**4 điều kiện Coffman**: Mutual exclusion, Hold and wait, No preemption, Circular wait.",
+          why: "Deadlock cần cả bốn cùng đúng, nên phá một là đủ.",
+        },
+        {
+          t: "**Ba cách giải**: lock ordering, timeout, deadlock detection.",
+          why: "Lock ordering: mọi thread lấy lock1 trước lock2 thì không thành vòng chờ. Timeout: `lock.acquire(timeout=5)` bỏ cuộc thay vì chờ mãi. Detection: DB dựng wait-for graph, thấy chu trình thì kill một transaction.",
+        },
+      ],
     },
     {
-      t: "**4 điều kiện deadlock (Coffman)**: Mutual exclusion, Hold and wait, No preemption, Circular wait.",
-      why: "Deadlock cần cả bốn cùng đúng, nên phá một là đủ.",
+      title: "Nhiều server",
+      points: [
+        {
+          t: "`threading.Lock` chỉ có hiệu lực trong một **process**.",
+          why: "Process khác không thấy lock này. Nhiều server cần Distributed Lock và Idempotency.",
+        },
+      ],
     },
-    {
-      t: "**Giải deadlock**: lock ordering (thứ tự cố định), timeout (`lock.acquire(timeout=5)`), deadlock detection (DB kill transaction).",
-      why: "Mọi thread lấy lock1 trước lock2 thì không thành vòng. DB dựng wait-for graph, thấy chu trình thì kill một transaction.",
-    },
-    "**Multi-server**: `threading.Lock` chỉ nằm trong một process; xem Distributed Lock và Idempotency.",
   ],
   cards: [
     [

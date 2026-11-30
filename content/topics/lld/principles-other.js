@@ -14,33 +14,38 @@ BK.topic({
     idea: "Code đơn giản nhất đủ yêu cầu hiện tại, gom tri thức về một nơi, module chỉ biết hàng xóm trực tiếp.",
     tradeoff: "Các nguyên tắc kéo ngược nhau: DRY đẩy về trừu tượng, YAGNI kéo về cụ thể; LoD thêm method wrapper.",
   },
+  table: {
+    head: ["Nguyên tắc", "Ý chính"],
+    rows: [
+      {
+        cells: ["KISS (Keep It Simple, Stupid)", "Mục tiêu: thiết kế đơn giản."],
+        why: "Ít trạng thái, ít đường đi thì dễ đọc, dễ debug. Các nguyên tắc khác là cách đạt tới đích này.",
+      },
+      {
+        cells: ["YAGNI (You Aren't Gonna Need It)", "Hành động: cắt tính năng \"có thể sau này cần\"."],
+        why: "Fowler dẫn số liệu: chỉ khoảng ⅓ tính năng cải thiện được chỉ số nó nhắm tới (https://martinfowler.com/bliki/Yagni.html). Tới lúc dùng thì yêu cầu thường đã khác.",
+      },
+      {
+        cells: ["DRY (Don't Repeat Yourself)", "Logic lặp ở nhiều chỗ thì gom về một chỗ."],
+        why: "Regex email nằm 5 chỗ thì sót một chỗ là xử lý không nhất quán.",
+      },
+      {
+        cells: ["SoC (Separation of Concerns)", "Mỗi phần lo một việc, không biết nội bộ phần khác."],
+        why: "UI không biết DB lưu thế nào, nên đổi MySQL sang DynamoDB không phải sửa UI.",
+      },
+      {
+        cells: ["LoD (Law of Demeter)", "Tránh chuỗi gọi `order.getCustomer().getAddress().getZipCode()`."],
+        why: "Chuỗi gọi lộ cấu trúc nội bộ: đổi `Address` thành `List<Address>` làm vỡ controller. Gọi `order.getShippingZip()` thì chỉ `Order` phải sửa.",
+      },
+    ],
+  },
   points: [
     {
-      t: "**KISS** (Keep It Simple, Stupid) là **mục tiêu**: thiết kế đơn giản.",
-      why: "Ít trạng thái, ít đường đi thì dễ đọc, dễ debug. Các nguyên tắc khác là cách đạt tới đích này.",
+      t: "**LoD không cấm fluent chain** trả về cùng object, như `builder.setName(\"John\").build()`.",
+      why: "Mỗi lời gọi trả về chính `builder`, nên caller vẫn chỉ nói chuyện với một object. Ví dụ đầy đủ: `builder.setName(\"John\").setAge(30).build()`.",
     },
     {
-      t: "**YAGNI** (You Aren't Gonna Need It) là **hành động**: cắt tính năng “có thể sau này cần”.",
-      why: "Fowler dẫn số liệu: chỉ khoảng ⅓ tính năng cải thiện được chỉ số nó nhắm tới (https://martinfowler.com/bliki/Yagni.html). Tới lúc dùng thì yêu cầu thường đã khác.",
-    },
-    {
-      t: "**DRY** (Don't Repeat Yourself): logic lặp nhiều chỗ thì gom về một chỗ.",
-      why: "Regex email nằm 5 chỗ thì sót một chỗ là xử lý không nhất quán.",
-    },
-    {
-      t: "**SoC** (Separation of Concerns): mỗi phần lo một việc, không biết nội bộ phần khác.",
-      why: "UI không biết DB lưu thế nào, nên đổi MySQL sang DynamoDB không phải sửa UI.",
-    },
-    {
-      t: "**LoD** (Law of Demeter): tránh chuỗi `order.getCustomer().getAddress().getZipCode()` vì lộ cấu trúc nội bộ.",
-      why: "Đổi `Address` thành `List<Address>` làm vỡ controller. Gọi `order.getShippingZip()` thì chỉ `Order` phải sửa.",
-    },
-    {
-      t: "**LoD ngoại lệ**: fluent chain trả về cùng object (`builder.setName(\"John\").setAge(30).build()`) không vi phạm.",
-      why: "Mỗi lời gọi trả về chính `builder`, nên caller vẫn chỉ nói chuyện với một object.",
-    },
-    {
-      t: "+ DRY quá mức cũng hại: **DRY là trùng tri thức, không phải trùng chữ**.",
+      t: "+ **DRY là trùng tri thức, không phải trùng chữ**; gộp mã chỉ giống bề ngoài thì hại.",
       why: "`validateUserAge()` và `validateProductStock()` trông giống nhưng đổi theo hai bộ quy tắc khác nhau. Gộp lại thì sửa bên này phải thêm cờ `if` cho bên kia.",
     },
   ],

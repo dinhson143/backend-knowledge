@@ -52,7 +52,7 @@ BK.topic({
       t: "**`OrderedDict` hay tự viết?** Hỏi interviewer trước; nhiều người chấp nhận `OrderedDict` nếu bạn giải thích được bên trong.",
       why: "`dict` từ 3.7 nhớ thứ tự chèn nhưng không có `move_to_end`, phải `pop` rồi chèn lại.",
     },
-    "**Sentinel**: `head` và `tail` giả, phần tử thật nằm giữa, nên `remove` chỉ là hai phép gán, không xét danh sách rỗng.",
+    { t: "**Sentinel** là `head` và `tail` giả, phần tử thật nằm giữa.", why: "`remove` chỉ là hai phép gán và không cần xét danh sách rỗng." },
     {
       t: "**`functools.lru_cache` không thay được bài design**: nó cache kết quả hàm theo tham số hashable, mặc định `maxsize=128`.",
       why: "Bài phỏng vấn cần API `get`/`put` trên key tuỳ ý (https://docs.python.org/3/library/functools.html).",
@@ -362,7 +362,7 @@ BK.topic({
         "**460. LFU Cache** (https://leetcode.com/problems/lfu-cache/): freq → danh sách LRU, `min_freq`.",
         "**380. Insert Delete GetRandom O(1)** (https://leetcode.com/problems/insert-delete-getrandom-o1/): list + dict chỉ số.",
         "**295. Find Median from Data Stream** (https://leetcode.com/problems/find-median-from-data-stream/): hai heap.",
-        "Design Hit Counter là bài trả phí trên LeetCode; luyện bằng khối code ở trên.",
+        { t: "**Design Hit Counter** là bài trả phí trên LeetCode.", why: "Template hit counter của topic này cài đúng bài đó nên luyện bằng khối code đó." },
       ],
     },
     {
@@ -372,12 +372,12 @@ BK.topic({
         "**Node không lưu `key`**: bỏ node đầu xong không biết xoá key nào khỏi dict.",
         { t: "**LFU sai `min_freq`**: quên reset về 1 khi thêm key, hoặc tăng khi danh sách chưa rỗng.", why: "`popitem` chạy trên danh sách rỗng (`KeyError`) hoặc bỏ nhầm key." },
         "**LFU với `capacity = 0`**: `put` phải không làm gì.",
-        "**Min stack chỉ lưu một biến `min`**: pop đúng phần tử nhỏ nhất thì mất min mới.",
+        { t: "**Min stack một biến `min`** — pop phần tử nhỏ nhất thì mất min mới.", why: "Một biến `min` không nhớ min của các tầng dưới, nên phải lưu min kèm từng tầng." },
       ],
     },
   ],
   tips: [
-    "Mở đầu bằng bảng \"thao tác → cấu trúc\", nêu bất biến khi ghép, rồi mới code; viết `OrderedDict` trước, còn giờ thì tự viết linked list.",
+    { t: "Phỏng vấn: nêu bảng thao tác → cấu trúc và bất biến trước, rồi code `OrderedDict`, còn giờ thì tự viết linked list.", why: "Nêu thiết kế trước cho interviewer chặn hướng sai sớm. `OrderedDict` cho bản chạy được nhanh, bản tự viết cho thấy bạn hiểu bên trong." },
     {
       t: "Nối sang System Design: Redis có `allkeys-lru`, `allkeys-lfu` nhưng cài **gần đúng** bằng lấy mẫu vài key.",
       why: "LRU chính xác tốn bộ nhớ hơn (https://redis.io/docs/latest/develop/reference/eviction/). Xem thêm `caching`.",
