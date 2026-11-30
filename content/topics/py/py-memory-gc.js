@@ -21,11 +21,11 @@ BK.topic({
     rows: [
       {
         cells: ["Reference counting", "Mỗi lần thêm/bớt tham chiếu", "Mọi object không nằm trong vòng", "Vòng (`a.peer = b; b.peer = a`)"],
-        why: "`del x` chỉ giảm refcount; `__del__` chạy khi về 0 (https://docs.python.org/3/reference/datamodel.html). Dựa vào điều này để đóng file sẽ rò trên PyPy.",
+        why: "`del x` chỉ giảm refcount; `__del__` chạy khi về 0 (https://docs.python.org/3/reference/datamodel.html). Implementation khác xử lý khác, nên đừng dựa vào việc object bị giải phóng ngay mà phải đóng file tường minh.",
       },
       {
         cells: ["Cyclic GC (`gc`)", "Cấp phát ròng vượt `threshold0`, hoặc `gc.collect()`", "Vòng không ai trỏ, kể cả có `__del__`", "Object còn với tới: cache toàn cục"],
-        why: "GC bổ sung cho refcount (https://docs.python.org/3/library/gc.html). Từ 3.4 (PEP 442) dọn được vòng có `__del__`.",
+        why: "GC bổ sung cho refcount (https://docs.python.org/3/library/gc.html). Từ 3.4 (PEP 442) dọn được vòng có `__del__` (https://peps.python.org/pep-0442/).",
       },
       {
         cells: ["`weakref`", "Không chạy: tham chiếu không tăng refcount", "Object chỉ còn cache trỏ tới", "`list`, `dict`, `int`, `tuple`"],
@@ -59,7 +59,7 @@ BK.topic({
       why: "Gán `self.last_error = e` giữ vòng exception, traceback, frame; đây là nguồn vòng hay gặp (https://docs.python.org/3/reference/datamodel.html). Python tự xoá biến `except ... as e` để cắt vòng (https://docs.python.org/3/reference/compound_stmts.html).",
     },
     {
-      t: "**Đừng đóng resource bằng `__del__`** — không chắc chạy lúc thoát, exception bị nuốt. Dùng `with` hoặc `weakref.finalize(obj, fn, *args)`.",
+      t: "**Đừng đóng resource bằng `__del__`** — không chắc chạy lúc thoát, exception bị bỏ qua. Dùng `with` hoặc `weakref.finalize(obj, fn, *args)`.",
       why: "Cảnh báo ở `object.__del__` (https://docs.python.org/3/reference/datamodel.html). Callback của `finalize` không được giữ tham chiếu tới object (https://docs.python.org/3/library/weakref.html).",
     },
     {
