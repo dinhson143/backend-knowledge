@@ -45,8 +45,8 @@ BK.topic({
       why: "Node đặt `crypto.pbkdf2()`, `crypto.scrypt()` async trên worker pool của libuv. Python `hashlib.scrypt` đồng bộ, nên gọi qua pool.",
     },
     {
-      t: "**Thread pool cũng nghẽn.** libuv mặc định **4** thread (`UV_THREADPOOL_SIZE`), dùng chung cho fs, `dns.lookup`, crypto, zlib. asyncio mặc định `min(32, số CPU + 4)` worker.",
-      why: "4 lời gọi chậm đủ làm mọi `fs.readFile` khác chờ dù loop rảnh (https://docs.libuv.org/en/v1.x/threadpool.html, https://docs.python.org/3/library/concurrent.futures.html).",
+      t: "**Thread pool cũng nghẽn.** libuv mặc định **4** thread (`UV_THREADPOOL_SIZE`), dùng chung cho fs, `dns.lookup`, crypto, zlib.",
+      why: "asyncio mặc định `min(32, số CPU + 4)` worker. Với libuv, 4 lời gọi chậm đủ làm mọi `fs.readFile` khác chờ dù loop rảnh (https://docs.libuv.org/en/v1.x/threadpool.html, https://docs.python.org/3/library/concurrent.futures.html).",
     },
     {
       t: "**Đo, đừng đoán.** asyncio debug mode log callback quá `slow_callback_duration` (mặc định 100 ms); Node có `perf_hooks.monitorEventLoopDelay()`.",
@@ -140,7 +140,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi \"single-thread xử lý việc nặng thế nào?\": phân ba nhánh: I/O blocking ra thread pool, CPU-bound ra process/worker, rất lâu ra job queue + `202`.",
+    { t: "Hỏi \"single-thread xử lý việc nặng thế nào?\" thì chia ba nhánh: thread pool, process/worker, job queue.", why: "I/O blocking ra thread pool, CPU-bound ra process/worker, việc rất lâu ra job queue và trả `202`." },
     "Nói observability của service async thì nhắc metric **event loop lag**.",
   ],
   cards: [
