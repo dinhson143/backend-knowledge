@@ -13,33 +13,40 @@ BK.topic({
     idea: "Viết sẵn ba phần, chọn điểm nổi bật hợp vị trí, tập nói thành tiếng tới khi trôi chảy.",
     tradeoff: "Phải sửa lại cho từng công ty; thuộc từng chữ thì nghe như đọc bài.",
   },
-  table: {
-    head: ["Phần", "Nói gì", "Tránh"],
-    rows: [
-      {
-        cells: ["Nền tảng", "Đang làm gì, ở đâu, mảng nào", "Kể từng công việc theo năm"],
-        why: "Handbook gọi đây là bản rút gọn của CV và dặn tránh “bài học lịch sử” (https://www.techinterviewhandbook.org/self-introduction/).",
-      },
-      {
-        cells: ["Điểm nổi bật", "1–2 dự án, có số hoặc khó khăn", "Đi sâu chi tiết kỹ thuật"],
-        why: "Chỉ nói bản tóm tắt để interviewer tự hỏi tiếp; phần sâu để dành cho `beh-project-deep-dive`.",
-      },
-      {
-        cells: ["Vì sao hợp", "Kinh nghiệm, stack trùng, điểm riêng", "Chuyện không liên quan tới vị trí"],
-        why: "Câu này nối bạn với việc họ cần tuyển, nên nói cuối để người nghe nhớ.",
-      },
-    ],
-  },
   sections: [
     {
+      title: "Ba phần của lời tự giới thiệu",
+      intro: "Nói theo thứ tự nền tảng, điểm nổi bật, vì sao hợp.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Phần", "Nói gì", "Tránh"],
+        rows: [
+          {
+            cells: ["Nền tảng", "Nói bạn đang làm gì, ở đâu, mảng nào.", "Kể từng công việc theo năm."],
+            why: "Handbook gọi đây là bản rút gọn của CV và dặn tránh “bài học lịch sử” (https://www.techinterviewhandbook.org/self-introduction/).",
+          },
+          {
+            cells: ["Điểm nổi bật", "Nêu 1–2 dự án, có số hoặc khó khăn.", "Đi sâu chi tiết kỹ thuật."],
+            why: "Chỉ nói bản tóm tắt để interviewer tự hỏi tiếp; phần sâu để dành cho `beh-project-deep-dive`.",
+          },
+          {
+            cells: ["Vì sao hợp", "Nối kinh nghiệm, stack trùng và điểm riêng với vị trí.", "Chuyện không liên quan tới vị trí."],
+            why: "Câu này nối bạn với việc họ cần tuyển, nên nói cuối để người nghe nhớ.",
+          },
+        ],
+      },
+    },
+    {
       title: "Ví dụ khung 2 phút của một kỹ sư backend",
+      flow: true,
       points: [
-        "Nền tảng: “Tôi làm backend 4 năm, hiện ở team thanh toán, lo phần đặt hàng và thông báo.”",
+        "**Nền tảng**: “Tôi làm backend 4 năm, hiện ở team thanh toán, lo phần đặt hàng và thông báo.”",
         {
-          t: "Điểm nổi bật: “Tôi tách gửi thông báo khỏi đặt hàng bằng queue, p99 giảm từ 1,8 s xuống 250 ms.”",
+          t: "**Điểm nổi bật**: “Tôi tách gửi thông báo khỏi đặt hàng bằng queue, p99 giảm từ 1,8 s xuống 250 ms.”",
           why: "Một con số chốt là đủ; interviewer thấy hay thì sẽ hỏi tiếp.",
         },
-        "Vì sao hợp: “Vị trí này cần hệ thống event-driven, đúng việc tôi làm hằng ngày.”",
+        "**Vì sao hợp**: “Vị trí này cần hệ thống event-driven, đúng việc tôi làm hằng ngày.”",
       ],
     },
     {
