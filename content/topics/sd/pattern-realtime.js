@@ -14,6 +14,13 @@ BK.topic({
     idea: "Server nhận event publish lên kênh chung; server đang giữ kết nối của người nhận subscribe và đẩy xuống.",
     tradeoff: "Kết nối stateful làm LB, deploy và autoscale khó hơn, và Pub/Sub thêm một hệ thống phải giữ sống.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-realtime-pubsub-catchup.svg",
+      caption: "Tin đi từ server giữ kết nối người gửi qua Pub/Sub tới server giữ kết nối người nhận; tin lỡ khi rớt mạng được gửi bù từ kho bền theo id cuối.",
+      source: "https://redis.io/docs/latest/develop/pubsub/",
+    },
+  ],
   table: {
     head: ["Kênh", "Hợp khi", "Trả giá"],
     rows: [
