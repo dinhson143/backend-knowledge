@@ -63,6 +63,11 @@
 | `algo` | Nhận dạng pattern từ đề; sim `binary-search` đã có cho phần có thể vẽ |
 | `dist-cache` | Topic tự trỏ về `caching`; sơ đồ 4 tầng cache + `redis-cluster-slots` đã phủ |
 | `api-design`, `search` | `token-bucket`, `n-plus-one`, `inverted-index` đã phủ phần cơ chế |
+| `code-testing-fundamentals` | Test pyramid là tam giác ba tầng; bảng đã có tốc độ, độ ổn định và tỉ lệ 80/15/5, hình không thêm cơ chế |
+| `conc-memory-model` | Ví dụ reorder của JLS là hai dòng code mỗi thread, đã viết đủ trong bài; hình chỉ chép lại |
+| `dsa-two-pointers` | Hai con trỏ cùng chiều đã thấy ở `dsa-sliding-window-steps.svg`; hai con trỏ đối đầu chỉ là hai mũi tên |
+| `dsa-graphs` | Thứ tự BFS/DFS vẽ ở `dsa-trees` (tiên quyết của bài); phần còn lại (topo, union-find, Dijkstra) là template code |
+| `py-asyncio` | Vòng lặp event loop đã vẽ ở `async-event-loop`, worker ASGI ở `py-wsgi-asgi` |
 
 ## Không vẽ
 
