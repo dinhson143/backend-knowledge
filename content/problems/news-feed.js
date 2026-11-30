@@ -161,7 +161,7 @@ BK.problem({
       q: "Fan-out on write hay on read?",
       bad: "JOIN follow + posts mỗi lần mở feed.",
       good: "Precompute feed (fan-out on write) bằng worker bất đồng bộ.",
-      great: "Hybrid: fan-out on write cho user thường, on read cho celebrity; bỏ qua follower lâu không hoạt động; follow mới thì backfill bài gần đây; feed cache giữ ~vài trăm id.",
+      great: "Hybrid: fan-out on write cho user thường, on read cho celebrity; bỏ qua follower không hoạt động, backfill khi follow mới; cache ~vài trăm id.",
       why: {
         bad: "Mỗi lần mở feed JOIN follow (có thể hàng nghìn người) với posts rồi sort. Query nặng chạy hàng tỷ lần mỗi ngày, không thể dưới 500ms.",
         good: "Đọc feed còn một lần đọc list, nhanh và rẻ. Nhưng bài của celebrity 100M follower làm worker tồn đọng hàng giờ, vượt mức 1 phút.",
