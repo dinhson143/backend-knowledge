@@ -71,14 +71,14 @@ window.ROADMAP = [
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float"] },
       { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives"] },
     ] },
-  { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test.", parallel: true,
+  { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
     ] },
-  { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
+  { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
       { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-data-model", "py-scope-closures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-exceptions", "py-pitfalls"] },
       { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms"] },

@@ -122,7 +122,7 @@ BK.topic({
       title: "Scaling 2 lớp: pod và node",
       points: [
         {
-          t: "**HPA** chỉnh số pod theo metric; **KEDA** scale theo sự kiện (độ dài SQS, Kafka lag), kể cả về 0.",
+          t: "**KEDA** scale pod theo sự kiện (độ dài SQS, Kafka lag), kể cả về 0. HPA cơ bản xem Chạy ổn định trên Kubernetes.",
           why: "HPA phản ứng sau khi tải đã tăng. KEDA đọc thẳng nguồn sự kiện nên scale trước khi CPU tăng.",
         },
         {
