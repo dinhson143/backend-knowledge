@@ -67,13 +67,23 @@ BK.topics.forEach((tp) => {
 BK.problems.forEach((p) => { const want = `content/problems/${p.id}.js`; if (fileIn(p) !== want) at(fileIn(p), p.id, `problem phải nằm ở ${want}`); });
 BK.sims.forEach((s) => { const want = `content/sims/${s.id}.js`; if (fileIn(s) !== want) at(fileIn(s), s.id, `sim phải nằm ở ${want}`); });
 // Dạng { t, why } / { cells, why }
-const shapeP = (id, path, p) => { if (typeof p !== "string" && (typeof p?.t !== "string" || (p.why != null && typeof p.why !== "string"))) E(id, path, "ý phải là chuỗi hoặc { t, why }"); };
+const shapeP = (id, path, p) => { if (typeof p !== "string" && (typeof p?.t !== "string" || (p.why != null && typeof p.why !== "string") || (p.note != null && typeof p.note !== "string"))) E(id, path, "ý phải là chuỗi hoặc { t, why, note }"); };
 const shapeT = (id, path, t) => t && t.rows.forEach((r, i) => { if (!Array.isArray(cellsOf(r))) E(id, `${path}.rows[${i}]`, "dòng phải là mảng hoặc { cells, why }"); });
+// Section (D610): intro = chuỗi; flow = true chỉ với points/table và cần ≥ 2 node; as = "flow" chỉ với table có ≥ 2 cột
+const shapeS = (id, path, s) => {
+  if (s.intro != null && (typeof s.intro !== "string" || !s.intro.trim())) E(id, `${path}.intro`, "intro phải là chuỗi không rỗng");
+  if (s.flow != null && s.flow !== true) E(id, `${path}.flow`, "flow chỉ nhận true");
+  if (s.as != null && s.as !== "flow") E(id, `${path}.as`, 'as chỉ nhận "flow"');
+  if (s.as === "flow" && !(s.table && s.table.head.length >= 2)) E(id, `${path}.as`, 'as: "flow" cần table có ≥ 2 cột (cột 1 là tên khái niệm)');
+  if (s.flow && !s.points && s.as !== "flow") E(id, `${path}.flow`, 'flow: true cần points hoặc table với as: "flow"');
+  if (s.flow && (s.points?.length ?? s.table?.rows.length) < 2) E(id, `${path}.flow`, "flow cần ≥ 2 bước");
+  if (s.as === "flow" && s.table) s.table.rows.forEach((r, i) => { if (typeof cellsOf(r)[0] !== "string") E(id, `${path}.table.rows[${i}]`, "ô tên khái niệm phải là chuỗi"); });
+};
 BK.topics.forEach((t) => {
   shapeP(t.id, "tldr", t.tldr);
   ["points", "tips"].forEach((k) => (t[k] || []).forEach((p, i) => shapeP(t.id, `${k}[${i}]`, p)));
   ["table", "table2"].forEach((k) => shapeT(t.id, k, t[k]));
-  (t.sections || []).forEach((s, si) => { (s.points || []).forEach((p, i) => shapeP(t.id, `sections[${si}].points[${i}]`, p)); shapeT(t.id, `sections[${si}].table`, s.table); });
+  (t.sections || []).forEach((s, si) => { (s.points || []).forEach((p, i) => shapeP(t.id, `sections[${si}].points[${i}]`, p)); shapeT(t.id, `sections[${si}].table`, s.table); shapeS(t.id, `sections[${si}]`, s); });
 });
 BK.problems.forEach((p) => p.nfr.forEach((x, i) => shapeP(p.id, `nfr[${i}]`, x)));
 

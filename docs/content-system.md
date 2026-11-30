@@ -153,6 +153,10 @@ Kinh nghiệm: mỗi lần review phát hiện một loại lỗi mới, thêm m
 - **Thư mục mới = track mới.** Thêm `BK.track({ id, title })`, tạo `content/topics/<id>/`, thêm các giai đoạn vào `roadmap.js`, rồi chạy kiểm tra.
 - **Sơ đồ tĩnh = một file SVG.** Khi một hình vẽ cố định giải thích tốt hơn chữ (không cần tương tác như sim), vẽ `content/svg/<tên>.svg` và thêm `diagrams: [{ src, caption, source? }]` vào topic hoặc problem. App hiển thị bằng `<img>` vì `fetch` bị chặn trên `file://`. Ảnh trong `<img>` không nhận theme của trang, nên mỗi SVG tự vẽ nền trắng bo góc và dùng chữ màu tối (D11). Cách vẽ chi tiết ở cuối `content/_TEMPLATE.js`. `check.mjs` báo lỗi khi file không tồn tại, hoặc khi có SVG không ai tham chiếu.
 
+### Section dạng flow (D610)
+
+`sections[]` nhận thêm các trường tuỳ chọn: `intro` (chuỗi, một đoạn dẫn trước rail), `flow: true` (node đánh số, cần ≥ 2 bước, dùng cho đường ghi/đọc/vòng đời/quy trình), `as: "flow"` (bảng `table` có ≥ 2 cột thành node: cột 1 là tên, các cột còn lại là dòng có nhãn cột). Ý trong `points` là chuỗi hoặc `{ t, why, note }`; `t` dạng `**Tiêu đề** — thân` thì tiêu đề thành đầu node. Dữ liệu cũ không cần sửa. Hướng dẫn viết: `docs/writing-flow.md`.
+
 ## 7. Quy trình làm việc của dự án
 
 Những thói quen này tốn ít công nhưng tiết kiệm nhiều nhất khi dự án lớn dần:
