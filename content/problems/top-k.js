@@ -168,5 +168,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["queue"],
+  sims: ["kafka-group"],
 });

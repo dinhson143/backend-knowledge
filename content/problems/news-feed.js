@@ -191,5 +191,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["queue"],
+  sims: ["queue", "outbox"],
 });

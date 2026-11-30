@@ -34,7 +34,7 @@ window.ROADMAP = [
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "pattern-scaling-writes"] },
     ] },
-  { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy và xử lý contention giữa nhiều máy.",
+  { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy, xử lý contention giữa nhiều máy và điều phối quy trình nhiều bước.",
     parts: [
       { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "streams", "kafka"] },
       { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "idempotency"] },
@@ -43,14 +43,14 @@ window.ROADMAP = [
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
       { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime", "pattern-long-tasks"] },
     ] },
-  { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, và giữ dữ liệu nhất quán giữa các service.",
+  { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, chia sẻ dữ liệu qua event hoặc CQRS và kiểm thử hợp đồng giữa các service.",
     parts: [
       { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
       { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "api-gateway-bff", "service-mesh"] },
       { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs"] },
       { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing"] },
     ] },
-  { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
+  { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "pattern-blobs", "search", "pattern-proximity", "vector-search", "bigdata-ds"] },
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["llm-app-architecture"] },
@@ -60,7 +60,7 @@ window.ROADMAP = [
     parts: [
       { id: "s5.patterns", title: "Common Patterns", topics: ["patterns"] },
     ] },
-  { id: "cs", title: "Nền tảng CS", goal: "Học xong bạn giải thích được process, thread, I/O và viết code chạy đồng thời không race, không deadlock.", parallel: true,
+  { id: "cs", title: "Nền tảng CS", goal: "Học xong bạn giải thích được process, thread, I/O, mạng và viết code chạy đồng thời không race, không deadlock.", parallel: true,
     parts: [
       { id: "cs.process", title: "Process, Thread & Memory", topics: ["os-process-lifecycle", "thr-thread-vs-process", "os-context-switch", "os-memory-layout", "os-virtual-memory", "os-syscall-kernel-mode", "os-scheduling", "code-memory-gc"] },
       { id: "cs.thread", title: "Thread trong thực tế", topics: ["thr-io-vs-cpu-bound", "thr-thread-pool", "io-connection-pool", "thr-green-threads", "thr-goroutine-channel"] },
@@ -72,14 +72,14 @@ window.ROADMAP = [
       { id: "cs.lang", title: "Ngôn ngữ & trình thông dịch", topics: ["pl-compile-vs-interpret", "pl-parsing-ast"] },
       { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks"] },
     ] },
-  { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test.", parallel: true,
+  { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
     ] },
-  { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
+  { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
       { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-data-model", "py-scope-closures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-exceptions", "py-pitfalls"] },
       { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms"] },
@@ -90,7 +90,7 @@ window.ROADMAP = [
       { id: "py.perf", title: "Hiệu năng", topics: ["py-profiling", "py-performance"] },
       { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi", "py-django", "py-sqlalchemy", "py-task-queues"] },
     ] },
-  { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR và trình bày sâu một dự án đã làm, có trade-off và số liệu.", parallel: true,
+  { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR, trình bày sâu một dự án đã làm có trade-off và số liệu, và biết mỗi vòng phỏng vấn chấm gì theo cấp độ.", parallel: true,
     parts: [
       { id: "beh.stories", title: "Câu chuyện của bạn", topics: ["beh-star-stories", "beh-common-questions", "beh-project-deep-dive"] },
       { id: "beh.process", title: "Quy trình & cấp độ", topics: ["beh-interview-process", "beh-self-intro", "beh-senior-signals"] },
@@ -102,13 +102,13 @@ window.ROADMAP = [
       { id: "cloud.delivery", title: "Từ build tới deploy", topics: ["image-delivery"] },
       { id: "cloud.aws", title: "Trên AWS", topics: ["ecs", "eks", "ecs-vs-eks"] },
     ] },
-  { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, và deploy bản mới mà không làm gián đoạn người dùng.", parallel: true,
+  { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
-  { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, xử lý đồng thời.", parallel: true,
+  { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
     parts: [
       { id: "lld.oop", title: "Khung trả lời & OOP", topics: ["lld-delivery", "oop-pillars", "ood-uml-diagrams"] },
       { id: "lld.principles", title: "Design Principles", topics: ["solid", "principles-other"] },

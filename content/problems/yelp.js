@@ -155,5 +155,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["inverted-index"],
+  sims: ["inverted-index", "outbox"],
 });

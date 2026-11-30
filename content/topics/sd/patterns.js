@@ -69,10 +69,7 @@ BK.topic({
       t: "**Quadtree** — chia bản đồ thành ô nhiều cấp, ô dày đặc chia nhỏ hơn.",
       why: "Chỉ chia khi vượt ngưỡng điểm, nên mỗi lá chứa số điểm tương đương dù thành phố dày, nông thôn thưa.",
     },
-    {
-      t: "+ **Saga choreography**: mỗi service nghe event rồi phát event kế (lỏng, khó theo dõi). **Orchestration**: một orchestrator điều phối (dễ theo dõi, có điểm trung tâm).",
-      why: "Choreography muốn biết đơn ở bước nào phải ghép event nhiều nơi. Orchestrator thì phải được làm bền vững.",
-    },
+    "+ **Saga** (choreography hay orchestration): xem Bản đồ Multi-step Processes.",
   ],
   cards: [
     [

@@ -1,7 +1,7 @@
 BK.sim({
   id: "redlock",
   title: "Distributed lock: GC pause và fencing token",
-  topics: ["dist-lock", "concurrency"],
+  topics: ["dist-lock", "consensus"],
   scenario: "Hai server dùng Redis lock để ghi cùng storage, và server A bị GC pause dài hơn TTL của lock.",
   context: "A và B dùng Redis lock có **TTL** để mỗi lúc chỉ một bên ghi Storage, rồi so với **fencing token** (số tăng dần cấp kèm lock). Theo dõi dưới Storage: giá trị `x` và `max token` nó đã thấy.",
   nodes: [

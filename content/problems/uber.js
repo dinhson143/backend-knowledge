@@ -206,5 +206,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["redlock"],
+  sims: ["redlock", "durable-replay"],
 });

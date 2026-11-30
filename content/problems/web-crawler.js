@@ -4,7 +4,7 @@ BK.problem({
   title: "Web Crawler",
   hi: "web-crawler",
   summary: "Crawl 10 tỷ trang trong 5 ngày, lịch sự với từng domain, không mất tiến độ khi máy chết.",
-  topics: ["queue", "bigdata-ds", "blob"],
+  topics: ["queue", "bigdata-ds", "blob", "rate-limiting", "resilience"],
   fr: [
     "Crawl bắt đầu từ danh sách seed URL",
     "Lấy HTML, trích text và link mới",

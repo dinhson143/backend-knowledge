@@ -4,7 +4,7 @@ BK.problem({
   title: "Ticket Booking (Ticketmaster)",
   hi: "ticketmaster",
   summary: "Đọc cực nhiều, ghi tranh chấp gay gắt: không bán trùng ghế, chịu được hàng triệu người vào cùng lúc.",
-  topics: ["redis", "pattern-contention", "pattern-scaling-reads", "dist-lock", "search", "cap", "idempotency", "db-isolation-anomalies"],
+  topics: ["redis", "pattern-contention", "pattern-scaling-reads", "dist-lock", "search", "cap", "idempotency", "db-isolation-anomalies", "db-locking"],
   fr: ["Xem chi tiết event và seat map", "Tìm kiếm event", "Đặt vé: giữ ghế → thanh toán → xác nhận"],
   nfr: [
     {
@@ -224,5 +224,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["seat", "redlock"],
+  sims: ["seat", "redlock", "isolation", "idem-retry"],
 });

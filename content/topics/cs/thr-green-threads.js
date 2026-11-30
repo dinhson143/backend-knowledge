@@ -76,7 +76,7 @@ BK.topic({
           },
           {
             cells: ["Một triệu goroutine có vấn đề gì?", "Stack cộng dồn, leak, dồn tải phía sau", "Rẻ không có nghĩa là miễn phí"],
-            why: "Goroutine chờ channel mãi không tự chết; tránh leak ở bài `thr-goroutine-channel` (sắp viết).",
+            why: "Goroutine chờ channel mãi không tự chết; tránh leak ở bài `thr-goroutine-channel`.",
           },
         ],
       },
