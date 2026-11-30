@@ -190,7 +190,7 @@
       notes.push(note);
       return `${esc(src)}<span class="cn" data-n="${notes.length}" aria-hidden="true"></span>`;
     }).join("\n");
-    return `<div class="panel code-block"><div class="code-head"><span>${esc(c.lang || "code")}</span><button type="button" class="copy-btn">Copy</button></div>
+    return `<div class="panel code-block"><div class="code-head"><span>${esc(c.lang || "code")}</span><button type="button" class="copy-btn">Sao chép</button><span class="sr-only" aria-live="polite"></span></div>
       <pre><code>${body}</code></pre>${notes.length ? `<ol class="code-notes">${notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ol>` : ""}</div>`;
   };
   const points = (ps) => !ps || !ps.length ? "" : `<div class="panel"><ul class="points">${ps.map((p) => `<li>${tagged(txt(p))}${whyLine(p.why)}</li>`).join("")}</ul></div>`;
@@ -713,8 +713,10 @@
     const b = e.target.closest(".copy-btn");
     if (!b) return;
     const code = b.closest(".code-block").querySelector("code").textContent;
-    const ok = () => { b.textContent = "Đã copy"; setTimeout(() => (b.textContent = "Copy"), 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(code).then(ok, () => (b.textContent = "Không copy được"));
+    // Nhãn nút đổi tạm, và cùng chữ đó vào vùng aria-live để trình đọc màn hình báo kết quả (D287)
+    const say = (t) => { b.textContent = t; b.nextElementSibling.textContent = t; setTimeout(() => { b.textContent = "Sao chép"; b.nextElementSibling.textContent = ""; }, 2000); };
+    const fail = () => say("Bôi đen để chép"); // file:// hoặc trình duyệt chặn clipboard
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => say("Đã chép"), fail); else fail();
   });
 
   // ── Router ──

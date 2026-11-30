@@ -645,6 +645,15 @@ summary sup.cite { color: var(--muted); }
 .code-notes { margin: 0; padding: 10px 14px 12px 36px; border-top: 1px solid var(--border); font-size: .92rem; }
 .code-notes li + li { margin-top: 4px; }
 .code-notes li::marker { color: var(--accent); font-weight: 600; }
+/* Bóng mép khi dòng code dài còn khuất (cùng kỹ thuật .table-wrap, nền --surface-2) */
+.code-block pre {
+  background:
+    linear-gradient(to right, var(--surface-2) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--surface-2) 30%, transparent) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right / 12px 100% no-repeat scroll,
+    var(--surface-2);
+}
 
 /* ── Nhánh slim: bớt ký hiệu, đọc lâu dịu mắt ── */
 h2 .h-n { display: none; }                      /* bỏ vòng số trước tiêu đề mục */
