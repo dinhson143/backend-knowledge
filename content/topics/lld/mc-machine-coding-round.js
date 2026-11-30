@@ -6,7 +6,7 @@ BK.topic({
   goal: "Ra code chạy được trong 90 phút, chia module và mở rộng khi đổi đề",
   needs: ["lld-problems-list", "code-testing-fundamentals"],
   tldr: {
-    t: "**Machine coding round**: cùng đề LLD nhưng code phải **chạy và demo được** trong khung giờ cố định. Bí quyết là **cắt phạm vi sớm** và chạy happy path end-to-end trước.",
+    t: "**Machine coding round**: cùng đề LLD nhưng code phải chạy và demo được trong giờ cố định. Bí quyết: **cắt phạm vi sớm** và chạy happy path end-to-end trước.",
     why: "Vòng LLD ở Big Tech Mỹ thường là partial code, ở Ấn Độ/châu Á gần pseudocode có cấu trúc (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Machine coding phải chạy, nên mỗi quyết định thiết kế trả bằng thời gian gõ thật.",
   },
   story: {
@@ -18,7 +18,7 @@ BK.topic({
     head: ["Giai đoạn (khung 90 phút)", "Làm gì", "Ra được gì"],
     rows: [
       {
-        cells: ["0–10': Requirements", "Thao tác bắt buộc, ngoài phạm vi, input/output, thread-safe?", "4–6 thao tác, comment đầu file"],
+        cells: ["0–10': Requirements", "Thao tác chính, ngoài phạm vi, input/output, thread-safe?", "4–6 thao tác, comment đầu file"],
         why: "Mỗi tính năng tự thêm là thời gian không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ.",
       },
       {
@@ -41,11 +41,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Khung giờ trên là gợi ý, không phải luật**: độ dài vòng, IDE, Internet, input từ file khác nhau theo công ty. Hỏi recruiter trước, hỏi lại interviewer phút đầu.",
+      t: "**Khung giờ chỉ là gợi ý**: độ dài vòng, IDE, Internet, input từ file tuỳ công ty. Hỏi recruiter trước, hỏi lại interviewer phút đầu.",
       why: "Hello Interview cũng khuyên “just ask!” (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Biết luật chơi quyết định bạn chuẩn bị khung sẵn hay gõ từ đầu.",
     },
     {
-      t: "**Chia lớp theo vai trò**: **model** (dữ liệu), **service** (luật, trạng thái), **strategy** (điểm hay đổi), **repository** (`dict` trong RAM), **driver** (đọc lệnh, in kết quả).",
+      t: "**Chia lớp**: model (dữ liệu), service (luật, trạng thái), strategy (điểm hay đổi), repository (`dict` trong RAM), driver (đọc lệnh, in kết quả).",
       why: "Đổi luật sửa service/strategy, đổi cách nhập chỉ sửa driver, “lưu vào DB” thì thay repository. Mỗi thay đổi chạm một chỗ (SRP, OCP ở bài `solid`).",
     },
     {

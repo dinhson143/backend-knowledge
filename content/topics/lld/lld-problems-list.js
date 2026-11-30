@@ -21,7 +21,7 @@ BK.topic({
         cells: [
           "Connect Four",
           "Game, Board, Player, Move",
-          "Kiểm tra thắng 4 hướng từ ô vừa đặt",
+          "Xét thắng 4 hướng từ ô vừa đặt",
           "Bàn N, nhiều người chơi, undo",
         ],
         why: "Chỉ quân vừa đặt tạo được chuỗi thắng mới, nên đếm từ ô đó theo 4 hướng, mỗi phía tối đa 3 ô. Số bước cố định, O(1) thay vì O(rows×cols).",
