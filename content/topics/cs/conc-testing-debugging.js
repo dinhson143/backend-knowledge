@@ -108,7 +108,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Kể chuyện debug concurrency theo thứ tự: tái hiện bằng stress test, thu bằng chứng (dump, race report), sửa, rồi chạy lặp để xác nhận.",
+    { t: "Kể chuyện debug concurrency theo bốn bước: tái hiện, thu bằng chứng, sửa, chạy lặp xác nhận.", why: "Tái hiện bằng stress test; bằng chứng là thread dump hoặc race report; sau khi sửa, chạy lặp để chắc lỗi không còn." },
     "Đề xuất bật `-race` hoặc TSan trong một job CI riêng; đó là câu trả lời senior cho \"làm sao biết code không race\".",
   ],
   related: ["deadlock"],

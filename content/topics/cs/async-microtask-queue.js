@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Microtask đệ quy làm đói task.** Trình duyệt không vẽ lại, Node.js không tới được phase poll để đọc socket.",
-      why: "`process.nextTick` đệ quy cũng chặn I/O như vậy (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
+      why: "Loop chạy hết hàng đợi microtask rồi mới sang bước kế, mà microtask mới sinh ra vẫn vào hàng đợi đó nên không bao giờ hết. `process.nextTick` đệ quy cũng chặn I/O như vậy (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
     },
     {
       t: "**Node.js: ưu tiên `queueMicrotask` hoặc `setImmediate` hơn `process.nextTick`** khi chỉ cần \"chạy sau\".",

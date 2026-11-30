@@ -27,8 +27,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Normalization**: `é` có thể là 1 code point (U+00E9) hoặc `e` + dấu kết hợp U+0301. Hai chuỗi nhìn giống nhau nhưng `==` ra `False`.",
-      why: "So sánh, tìm kiếm, unique key phải normalize trước, thường về NFC (https://docs.python.org/3/howto/unicode.html).",
+      t: "**Normalization**: `é` là U+00E9 hoặc `e` + U+0301; hai chuỗi nhìn giống nhau nhưng `==` ra `False`.",
+      why: "Dấu kết hợp U+0301 là code point riêng. So sánh, tìm kiếm, unique key phải normalize trước, thường về NFC (https://docs.python.org/3/howto/unicode.html).",
     },
     {
       t: "**Grapheme cluster** là ký tự người dùng nhìn thấy (https://www.unicode.org/reports/tr29/). Emoji gia đình là một grapheme nhưng nhiều code point.",

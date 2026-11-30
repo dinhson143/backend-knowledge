@@ -45,8 +45,8 @@ BK.topic({
       why: "Lock-free chịu được thread bị dừng giữa chừng. Thread giữ lock bị dời khỏi CPU thì mọi thread khác chờ.",
     },
     {
-      t: "**ABA**: A → B → A giữa đọc và CAS, CAS vẫn thành công. Stack lock-free mất node; số dư 100 → 50 → 100 qua hai giao dịch.",
-      why: "CAS chỉ so giá trị. Sửa bằng version tăng mỗi lần ghi, như `AtomicStampedReference` hay cột `version` trong DB.",
+      t: "**ABA**: giá trị đổi A → B → A giữa lúc đọc và CAS mà CAS vẫn thành công.",
+      why: "CAS chỉ so giá trị. Hậu quả: stack lock-free mất node, hoặc số dư 100 → 50 → 100 qua hai giao dịch. Sửa bằng version tăng mỗi lần ghi, như `AtomicStampedReference` hay cột `version` trong DB.",
     },
     {
       t: "**Hai biến atomic không thành một thao tác atomic.** Bất biến nhiều biến cần lock, hoặc gói vào object bất biến rồi CAS tham chiếu.",

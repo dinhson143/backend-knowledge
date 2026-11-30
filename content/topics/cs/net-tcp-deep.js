@@ -49,8 +49,8 @@ BK.topic({
       why: "`tcp_tw_reuse` chỉ an toàn nhờ TCP Timestamps; tài liệu dặn không đổi nếu không có chuyên gia khuyên (https://man7.org/linux/man-pages/man7/tcp.7.html).",
     },
     {
-      t: "**CLOSE_WAIT tăng mãi là bug của app**: bên kia đã gửi FIN, kernel chờ app gọi `close()` (https://www.rfc-editor.org/rfc/rfc9293#section-3.3.2).",
-      why: "Exception bỏ qua `finally` hay response body không đọc hết làm socket nằm đó tới khi process chết.",
+      t: "**CLOSE_WAIT tăng mãi: bug app**: bên kia đã gửi FIN, kernel chờ app gọi `close()`.",
+      why: "Nhận FIN mà chưa `close()` thì socket ở CLOSE_WAIT (https://www.rfc-editor.org/rfc/rfc9293#section-3.3.2). Exception bỏ qua `finally` hay response body không đọc hết làm socket nằm đó tới khi process chết.",
     },
     {
       t: "**Hai queue khi `listen()`**: SYN queue và accept queue. `backlog` bị cắt bởi `somaxconn`, mặc định 4096 từ Linux 5.4, trước đó 128 (https://man7.org/linux/man-pages/man2/listen.2.html).",

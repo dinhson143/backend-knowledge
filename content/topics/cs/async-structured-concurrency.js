@@ -48,7 +48,7 @@ BK.topic({
       why: "Thiếu bảo đảm đầu là thread leak: việc con chạy tiếp, giữ tài nguyên và có thể ghi đè kết quả mới (https://openjdk.org/jeps/533).",
     },
     {
-      t: "**`gather` và `Promise.all` không có cấu trúc**: lỗi đầu tiên lên tới caller, các việc khác vẫn chạy.",
+      t: "**`gather`, `Promise.all` thiếu cấu trúc**: lỗi đầu tiên lên tới caller, các việc khác vẫn chạy.",
       why: "Tài liệu asyncio nói TaskGroup an toàn hơn `gather` vì nó huỷ các task còn lại, kể cả task con của task con (https://docs.python.org/3/library/asyncio-task.html).",
     },
     {
@@ -60,7 +60,7 @@ BK.topic({
       why: "Một deadline cho cả cây việc, thay vì mỗi việc con một timeout riêng.",
     },
     {
-      t: "**Việc nền dài hạn cũng cần chủ**: một scope sống cùng app (lifespan, supervisor), đóng khi app tắt.",
+      t: "**Việc nền cần scope dài hạn**: một scope sống cùng app (lifespan, supervisor), đóng khi app tắt.",
       why: "Shutdown chỉ cần huỷ scope đó rồi chờ; không có task nào bị bỏ quên khi process dừng (`os-signals-shutdown`).",
     },
     {

@@ -93,7 +93,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Gặp câu hỏi regex làm treo server, chỉ ra nhóm lặp lồng và nói cách chữa: sửa pattern, giới hạn độ dài, hoặc engine tuyến tính.",
+    { t: "Gặp câu hỏi regex làm treo server, chỉ ra nhóm lặp lồng và nêu cách chữa.", why: "Ba cách chữa: sửa pattern, giới hạn độ dài input, hoặc dùng engine thời gian tuyến tính." },
     "Nhắc ReDoS cùng rate limit và timeout: một request xấu giữ một core của event loop.",
   ],
   cards: [
