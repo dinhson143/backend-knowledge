@@ -161,18 +161,18 @@ BK.problem({
       q: "Fan-out on write hay on read?",
       bad: "JOIN follow + posts mỗi lần mở feed.",
       good: "Precompute feed (fan-out on write) bằng worker bất đồng bộ.",
-      great: "Hybrid: fan-out on write cho user thường, on read cho celebrity; feed cache chỉ giữ ~vài trăm id gần nhất.",
+      great: "Hybrid: fan-out on write cho user thường, on read cho celebrity; bỏ qua follower không hoạt động, backfill khi follow mới; cache ~vài trăm id.",
       why: {
         bad: "Mỗi lần mở feed JOIN follow (có thể hàng nghìn người) với posts rồi sort. Query nặng chạy hàng tỷ lần mỗi ngày, không thể dưới 500ms.",
         good: "Đọc feed còn một lần đọc list, nhanh và rẻ. Nhưng bài của celebrity 100M follower làm worker tồn đọng hàng giờ, vượt mức 1 phút.",
-        great: "Celebrity ít tài khoản nhưng gây phần lớn chi phí fan-out, nên kéo bài của họ lúc đọc. Ít ai cuộn xa nên cache vài trăm id là đủ, tiết kiệm RAM cho 2B user.",
+        great: "Celebrity và follower không hoạt động gây phần lớn lượt ghi phí, nên kéo bài lúc đọc hoặc dựng feed khi user quay lại. Follow mới thì chép vài bài gần nhất vào feed; cache vài trăm id là đủ vì ít ai cuộn xa.",
       },
     },
     {
       q: "Một bài viral bị đọc hàng triệu lần?",
       bad: "Đọc thẳng Posts DB.",
       good: "Cache post trong Redis.",
-      great: "Cache post + nhân bản key nóng ra nhiều node (post:88#1..N) để chia tải đọc.",
+      great: "Cache post + key salting cho key nóng (`post:88#1..N`) rải ra nhiều node để chia tải đọc.",
       why: {
         bad: "Mọi lượt xem chạm cùng một row, vượt giới hạn một partition (DynamoDB ~3,000 RCU/partition).",
         good: "Redis hấp thụ phần lớn lượt đọc. Nhưng `post:88` vẫn nằm trên một node, node đó nghẽn khi bài viral (hot key).",

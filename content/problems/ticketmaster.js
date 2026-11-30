@@ -125,7 +125,7 @@ BK.problem({
               ["booking", "stripe", "PaymentIntent $250"],
               ["stripe", "booking", "webhook: succeeded", "ok"],
             ],
-            detail: "PaymentIntent kèm idempotency key; kết quả lấy từ **webhook** vì client có thể đóng tab, còn Stripe retry tới 3 ngày (https://docs.stripe.com/webhooks). Thanh toán quá 10 phút thì lock có thể đã mất, bước sau phát hiện và refund.",
+            detail: "PaymentIntent kèm idempotency key; kết quả lấy từ **webhook** vì client có thể đóng tab, còn Stripe retry tới 3 ngày (https://docs.stripe.com/webhooks). Kiểm lock còn của mình rồi mới tạo PaymentIntent; quá 10 phút lock vẫn có thể mất, bước sau phát hiện và refund.",
           },
           {
             note: "Ghi DB bằng **conditional update** trong transaction, rồi xoá lock.",

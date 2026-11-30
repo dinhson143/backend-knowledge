@@ -67,7 +67,7 @@ BK.problem({
           {
             note: "Client chia file 2GB thành chunk 5MB, tính **fingerprint** (SHA-256) mỗi chunk.",
             set: { a: "report.mov · 400 chunk" },
-            detail: "**400 chunk 5MB** cho phép upload song song, chỉ gửi lại phần lỗi; hash cùng nhau thì server bỏ qua chunk đã có (dedup). 5MB là kích thước part tối thiểu của S3 multipart upload (trừ part cuối).",
+            detail: "**400 chunk 5MB** upload song song, lỗi chỉ gửi lại chunk đó (5MB là part tối thiểu của S3 multipart, trừ part cuối). Dedup giữa các user phải theo hash server tự tính, vì tin hash client khai thì ai biết hash cũng lấy được file.",
           },
           {
             note: "Gửi metadata + danh sách hash; nhận **presigned URL** cho từng chunk.",

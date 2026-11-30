@@ -66,7 +66,7 @@ BK.topic({
     {
       title: "Object Kubernetes: phần riêng trên AWS",
       points: [
-        "Object chuẩn hoạt động như mọi cluster, xem **Kubernetes cốt lõi** (`k8s-core`). Bảng dưới chỉ giữ chỗ EKS khác hoặc thêm.",
+        "Object chuẩn, namespace xem `k8s-core`; HPA, requests/limits xem `k8s-operations`. Bảng dưới chỉ giữ chỗ EKS khác hoặc thêm.",
       ],
       table: {
         head: ["Object", "Trên EKS"],
@@ -82,10 +82,6 @@ BK.topic({
           {
             cells: ["Secret", "Từ 1.28, envelope-encrypt bằng KMS"],
             why: "Kubernetes gốc chỉ lưu base64 trong etcd; EKS từ 1.28 mặc định mã hoá mọi dữ liệu API bằng KMS (https://docs.aws.amazon.com/eks/latest/userguide/envelope-encryption.html). Secrets Manager qua CSI driver vẫn hữu ích khi cần xoay vòng tập trung.",
-          },
-          {
-            cells: ["HPA", "Tăng giảm pod theo CPU hoặc metric tuỳ chỉnh"],
-            why: "Mặc định mỗi 15 giây tính `desired = ceil(current × metric / target)` (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). HPA thường không về 0, nên KEDA lo scale theo queue và scale-to-zero.",
           },
           {
             cells: ["DaemonSet", "Không chạy trên Fargate"],
@@ -162,14 +158,6 @@ BK.topic({
         {
           t: "**Pod Pending**: thiếu CPU/RAM, hết IP subnet, hoặc nodeSelector/taint không khớp.",
           why: "Scheduler chỉ đặt pod lên node đủ `requests` và khớp điều kiện. `kubectl describe pod` cho biết lý do.",
-        },
-        {
-          t: "**Noisy neighbor**: luôn đặt `requests` và `limits`; ResourceQuota theo namespace.",
-          why: "Scheduler xếp theo `requests`, còn `limits` chặn mức dùng thật. Thiếu cả hai thì một pod có thể ăn hết node.",
-        },
-        {
-          t: "**Multi-tenant**: namespace + RBAC + NetworkPolicy + ResourceQuota; cần cách ly mạnh thì tách cluster.",
-          why: "Đó chỉ là cách ly mềm: chung kernel và control plane, container escape vẫn chạm tenant khác.",
         },
         {
           t: "**Stateful**: EBS chỉ gắn trong 1 AZ; cân nhắc EFS hoặc dịch vụ managed (RDS, MSK).",

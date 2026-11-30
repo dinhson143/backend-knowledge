@@ -21,7 +21,7 @@ BK.topic({
     },
     {
       t: "**Dedicated LB · ALB (L7)** — đọc HTTP (URL, cookie, header) để định tuyến thông minh.",
-      why: "Gửi được `/api/*` tới service A, `/images/*` tới B, sticky theo cookie. Phải parse HTTP và kết thúc TLS nên tốn CPU hơn L4.",
+      why: "Gửi được `/api/*` tới service A, `/images/*` tới B, sticky theo cookie. Phải kết thúc TLS và parse HTTP nên tốn CPU hơn L4; ở L4, kết thúc TLS là tuỳ chọn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html).",
     },
     {
       t: "**Client-side LB** — service A lấy danh sách IP của B từ Service Discovery (Consul, Eureka) rồi tự chọn, không qua trung gian.",

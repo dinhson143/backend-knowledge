@@ -129,11 +129,11 @@ BK.problem({
       q: "Nhiều gateway cùng cập nhật một bucket?",
       bad: "GET rồi SET từ gateway (race condition).",
       good: "INCR + EXPIRE cho fixed window.",
-      great: "Lua script trong Redis: đọc–tính–ghi atomic trong một round-trip.",
+      great: "Lua script trong Redis: đọc–tính–ghi atomic trong một round-trip, giờ lấy từ `TIME` của Redis.",
       why: {
         bad: "Hai gateway cùng GET thấy còn 1 token, cùng trừ rồi cùng SET. Cả hai request đều lọt (lost update).",
         good: "`INCR` atomic nên fixed window không mất cập nhật. Nhưng không dùng được cho token bucket, và crash giữa `INCR` với `EXPIRE` thì key không bao giờ hết hạn.",
-        great: "Redis chạy Lua single-thread nên đọc, refill, trừ, ghi là một thao tác atomic. Chỉ một round-trip, giữ ngân sách < 10ms.",
+        great: "Lua chạy single-thread nên đọc, refill, trừ, ghi là một thao tác atomic, một round-trip dưới 10ms. Giờ refill lấy từ `TIME` của Redis vì đồng hồ các gateway lệch nhau làm bucket nạp sai (https://redis.io/docs/latest/commands/time/).",
       },
     },
     {

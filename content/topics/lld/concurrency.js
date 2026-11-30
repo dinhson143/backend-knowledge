@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Condition Variable", "Chờ tới khi điều kiện đúng", "`threading.Condition`"],
-        why: "Consumer ngủ bằng `wait()`, producer đánh thức bằng `notify()`, không busy-wait đốt CPU. `wait()` nhả lock khi ngủ nên producer vào được.",
+        why: "Consumer ngủ bằng `wait()` (nhả lock khi ngủ), producer đánh thức bằng `notify()`, không busy-wait. Gọi `wait()` trong vòng `while` kiểm điều kiện, hoặc `wait_for()`, vì lúc thức dậy điều kiện có thể đã sai (https://docs.python.org/3/library/threading.html#condition-objects).",
       },
     ],
   },

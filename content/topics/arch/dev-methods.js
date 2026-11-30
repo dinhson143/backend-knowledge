@@ -116,10 +116,18 @@ BK.topic({
             ],
             why: "“Customer” ở Billing khác ở Shipping. Một model Customer cho mọi nơi sẽ thành class khổng lồ.",
           },
+          {
+            cells: ["Context map", "Sơ đồ quan hệ giữa các bounded context"],
+            why: "Phần strategic design của DDD: ai phụ thuộc ai, ai theo model của ai (https://martinfowler.com/bliki/BoundedContext.html).",
+          },
+          {
+            cells: ["Anti-Corruption Layer", "Lớp dịch model giữa hai context"],
+            why: "Model của hệ cũ hay bên ngoài không lọt vào domain của bạn. Đổi lại thêm latency và một thành phần phải vận hành (https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer).",
+          },
           ["Entity", "Có danh tính, sống qua thời gian (Order #123)"],
           ["Value object", "Định nghĩa bằng giá trị, bất biến (Money 50 USD)"],
           {
-            cells: ["Aggregate", "Cụm sửa cùng nhau qua aggregate root"],
+            cells: ["Aggregate", "Cụm entity và value object, sửa qua root"],
             why: "Mọi thay đổi qua root nên luật bất biến (tổng đơn = tổng item) luôn được kiểm. Một transaction chỉ sửa một aggregate để giữ khoá nhỏ.",
           },
           {
