@@ -197,7 +197,10 @@
   };
   const node = (title, body, why, note, extra = "") => `<li class="node"><span class="dot" aria-hidden="true"></span><div class="nb">${title ? `<h4 class="nt">${inline(title)}</h4>` : ""}${body ? `<p>${tagged(body)}</p>` : ""}${extra}${note ? `<p class="nn">${inline(note)}</p>` : ""}${whyLine(why)}</div></li>`;
   const rail = (items, flow) => `<div class="panel"><${flow ? "ol" : "ul"} class="rail${flow ? " rail-flow" : ""}" role="list">${items.join("")}</${flow ? "ol" : "ul"}></div>`;
-  const points = (ps, flow) => !ps || !ps.length ? "" : rail(ps.map((p) => { const [t, b] = splitNode(txt(p)); return node(t, b, p.why, p.note); }), flow);
+  // D670: points không có `flow` là danh sách thường (<ul class="plist">), không rail; flow: true mới là rail đánh số.
+  const plistItem = (p) => { const [t, b] = splitNode(txt(p)); return `<li>${t ? `<span class="pl-t">${inline(t)}</span>` : ""}${t && b ? " " : ""}${b ? `<span class="pl-b">${tagged(b)}</span>` : ""}${p.note ? `<p class="nn">${inline(p.note)}</p>` : ""}${whyLine(p.why)}</li>`; };
+  const points = (ps, flow) => !ps || !ps.length ? "" : flow ? rail(ps.map((p) => { const [t, b] = splitNode(txt(p)); return node(t, b, p.why, p.note); }), true)
+    : `<div class="panel"><ul class="plist">${ps.map(plistItem).join("")}</ul></div>`;
   // Bảng định nghĩa (cột 1 là tên khái niệm): mỗi hàng một node, các cột còn lại thành dòng có nhãn cột
   const flowTable = (t, flow) => rail(t.rows.map((r) => { const c = cellsOf(r);
     const kv = `<dl class="kv">${c.slice(1).map((x, i) => `<div><dt>${esc(t.head[i + 1] || "")}</dt><dd>${tagged(x)}</dd></div>`).join("")}</dl>`;
