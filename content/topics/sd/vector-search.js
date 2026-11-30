@@ -44,7 +44,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Hàm khoảng cách phải khớp model**: L2, inner product, cosine. pgvector: `<->` (L2), `<#>` (inner product âm), `<=>` (cosine), `<+>` (L1); index dùng đúng operator class.",
+      t: "**Hàm khoảng cách phải khớp model**. pgvector: `<->` (L2), `<#>` (inner product âm), `<=>` (cosine), `<+>` (L1); index dùng đúng operator class.",
       why: "Dùng hàm khác thì \"gần\" không còn là \"giống nghĩa\". Vector chuẩn hoá độ dài 1 thì ba hàm cho cùng thứ hạng.",
     },
     {

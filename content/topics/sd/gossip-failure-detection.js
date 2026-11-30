@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích cách cụm lớn biết node nào sống bằng heartbeat, gossip và SWIM",
   needs: ["replication", "consistent-hashing"],
   tldr: {
-    t: "**Gossip** (lan tin kiểu tin đồn): mỗi node định kỳ trao đổi trạng thái với vài node ngẫu nhiên. **SWIM** thêm dò ping gián tiếp và bước nghi ngờ để giảm báo nhầm.",
+    t: "**Gossip** (tin đồn): mỗi node định kỳ trao đổi trạng thái với vài node ngẫu nhiên. **SWIM** thêm ping gián tiếp và bước nghi ngờ để giảm báo nhầm.",
     why: "Heartbeat tới mọi node làm tải mạng tăng theo bình phương số node; gossip giữ tải mỗi node gần như hằng số.",
   },
   story: {
@@ -33,11 +33,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Một vòng SWIM**: node M ping một node ngẫu nhiên; không có ack trong hạn thì nhờ k node khác ping hộ (**ping-req**). Không ai nhận được ack thì M coi node đó đã hỏng.",
-      why: "Ping gián tiếp tránh kết luận sai khi chỉ đường mạng giữa M và node đích có vấn đề.",
+      t: "**Một vòng SWIM**: node M ping một node ngẫu nhiên; không có ack trong hạn thì nhờ k node khác ping hộ (**ping-req**).",
+      why: "Không ai nhận được ack thì M coi node đó hỏng. Ping gián tiếp tránh kết luận sai khi chỉ đường mạng giữa M và node đích có vấn đề.",
     },
     {
-      t: "**Suspicion**: node không phản hồi trước tiên chỉ bị \"nghi ngờ\"; hết thời gian chờ định trước mới bị tuyên bố hỏng, và nếu nó trả lời kịp thì được hồi phục.",
+      t: "**Suspicion**: node không phản hồi chỉ bị \"nghi ngờ\" trước; hết thời gian chờ mới bị coi hỏng, trả lời kịp thì hồi phục.",
       why: "Timeout dài làm giảm báo nhầm nhưng tăng thời gian phát hiện; đây là điều chỉnh cốt lõi.",
     },
     {
@@ -49,12 +49,12 @@ BK.topic({
       why: "Bước nghi ngờ chuyển phần báo nhầm do gói trễ thành thời gian chờ thêm, thay vì kết luận ngay.",
     },
     {
-      t: "**Cassandra chạy gossip mỗi giây**: cập nhật heartbeat của chính nó, chọn một node ngẫu nhiên để trao đổi, thử node không liên lạc được, và nói chuyện với seed node nếu chưa.",
-      why: "Trạng thái được đánh phiên bản bằng `(generation, version)` để node bỏ qua thông tin cũ (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
+      t: "**Cassandra chạy gossip mỗi giây**: cập nhật heartbeat của mình, trao đổi với một node ngẫu nhiên, thử node không liên lạc được.",
+      why: "Mỗi vòng cũng nói chuyện với seed node nếu chưa. Trạng thái được đánh phiên bản bằng `(generation, version)` để node bỏ qua thông tin cũ (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
     },
     {
-      t: "**Mỗi node tự quyết định node khác sống hay chết** bằng Phi Accrual Failure Detector, dựa trên heartbeat nhận được. Trạng thái UP/DOWN là quyết định cục bộ, không lan bằng gossip.",
-      why: "Node bị coi là chết thì không nhận đọc, còn ghi được lưu thành hint cho tới khi nó quay lại.",
+      t: "**Mỗi node tự quyết định node khác sống hay chết** bằng Phi Accrual Failure Detector dựa trên heartbeat nhận được.",
+      why: "Trạng thái UP/DOWN là quyết định cục bộ, không lan bằng gossip. Node bị coi là chết thì không nhận đọc, còn ghi được lưu thành hint cho tới khi nó quay lại.",
     },
   ],
   tips: [

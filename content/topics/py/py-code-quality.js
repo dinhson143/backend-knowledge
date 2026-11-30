@@ -6,7 +6,7 @@ BK.topic({
   goal: "Dựng pipeline lint, format, type check bằng ruff, mypy và pre-commit rồi chạy lại trong CI",
   needs: ["py-typing", "py-pytest"],
   tldr: {
-    t: "**Formatter** (`ruff format`) lo kiểu chữ, **linter** (`ruff check`) bắt lỗi và code smell, **type checker** (`mypy`) bắt lỗi kiểu. **pre-commit** chạy chúng trước mỗi commit; CI chạy lại để chặn thứ lọt qua.",
+    t: "Formatter (`ruff format`) lo kiểu chữ, **linter** (`ruff check`) bắt lỗi và code smell, **type checker** (`mypy`) bắt lỗi kiểu. pre-commit chạy chúng trước commit; CI chạy lại chặn thứ lọt.",
     why: "pre-commit dùng được làm bước CI bằng `pre-commit run --all-files` (https://pre-commit.com/).",
   },
   story: {
@@ -31,7 +31,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**PEP 8** đặt chuẩn chung: 4 dấu cách mỗi cấp, dòng tối đa 79 ký tự (đội thống nhất được nâng lên 99), tên hàm `snake_case`, class `CapWords`, hằng `UPPER_CASE` (https://peps.python.org/pep-0008/).",
+      t: "**PEP 8** đặt chuẩn: 4 dấu cách mỗi cấp, dòng tối đa 79 ký tự (đội thống nhất: 99), hàm `snake_case`, class `CapWords`, hằng `UPPER_CASE` (https://peps.python.org/pep-0008/).",
       why: "PEP 8 xếp tính nhất quán: với guide, trong project, trong module; nhất quán trong project quan trọng hơn guide.",
     },
     "**Import** nhóm theo thứ tự stdlib, bên thứ ba, nội bộ, mỗi nhóm cách một dòng trống; tránh `from x import *` (https://peps.python.org/pep-0008/).",
@@ -44,7 +44,7 @@ BK.topic({
       why: "Đảo thứ tự thì lần commit sau format sẽ đổi lại kết quả và gây diff nhiễu.",
     },
     {
-      t: "**mypy cho codebase cũ**: bắt đầu với một phần nhỏ, ghim phiên bản mypy, check cấu hình vào repo, chạy trong CI sớm, tắt lỗi theo module bằng `ignore_errors = True` (https://mypy.readthedocs.io/en/stable/existing_code.html).",
+      t: "**mypy cho codebase cũ**: bắt đầu từ phần nhỏ, ghim phiên bản mypy, commit cấu hình, chạy CI sớm, tắt lỗi theo module (`ignore_errors = True`) (https://mypy.readthedocs.io/en/stable/existing_code.html).",
       why: "Chặn lỗi mới lọt vào trong khi nợ cũ còn lại; module nào xong thì bỏ khỏi danh sách tắt.",
     },
     "**Siết dần**: bật `check_untyped_defs` sớm, `disallow_untyped_defs` theo từng module đã annotate xong, đích cuối là `mypy --strict`; annotate module hay được import trước (https://mypy.readthedocs.io/en/stable/existing_code.html).",

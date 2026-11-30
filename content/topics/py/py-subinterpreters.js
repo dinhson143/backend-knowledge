@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn giữa thread, process và subinterpreter khi cần chạy song song trong Python",
   needs: ["py-threading-multiprocessing"],
   tldr: {
-    t: "**Subinterpreter** là nhiều interpreter Python trong một process, cô lập với nhau như process nhưng nhẹ hơn. Python 3.14 thêm module `concurrent.interpreters` và `InterpreterPoolExecutor`; mỗi interpreter có GIL riêng nên chạy song song thật.",
+    t: "**Subinterpreter** là nhiều interpreter Python trong một process, cô lập như process nhưng nhẹ hơn. Python 3.14 thêm `concurrent.interpreters` và `InterpreterPoolExecutor`; mỗi cái có GIL riêng nên song song thật.",
     why: "Docs ví von: cô lập của process, hiệu quả của thread (https://docs.python.org/3/whatsnew/3.14.html).",
   },
   story: {
@@ -27,23 +27,23 @@ BK.topic({
   },
   points: [
     {
-      t: "**Có từ lâu, mới mở ra Python**: CPython chạy nhiều interpreter trong một process hơn 20 năm, nhưng trước 3.14 chỉ qua C-API. PEP 684 (3.12) cho mỗi interpreter GIL riêng (https://peps.python.org/pep-0734/).",
-      why: "Có GIL riêng thì hai interpreter chạy song song trên hai core; PEP 734 chỉ làm nó dùng được từ Python.",
+      t: "**Có từ lâu, mới mở ra Python**: CPython chạy nhiều interpreter trong một process hơn 20 năm, nhưng trước 3.14 chỉ qua C-API (https://peps.python.org/pep-0734/).",
+      why: "PEP 684 (3.12) cho mỗi interpreter GIL riêng, nên hai interpreter chạy song song trên hai core. PEP 734 chỉ làm nó dùng được từ Python.",
     },
     {
       t: "**Cô lập**: mỗi interpreter có module, class và biến riêng; ngay cả class định nghĩa giống nhau cũng thành bản riêng (https://peps.python.org/pep-0734/).",
       why: "Docs cảnh báo đây không phải ranh giới bảo mật: đừng dùng khi các phần không được thấy dữ liệu của nhau (https://docs.python.org/3/library/concurrent.interpreters.html).",
     },
-    "**Chạy mã**: `create()` tạo interpreter; `exec()` chạy chuỗi mã, `call()` gọi hàm trong thread hiện tại, `call_in_thread()` chạy trong thread mới. Không có thread tự sinh (https://docs.python.org/3/library/concurrent.interpreters.html).",
+    "**Chạy mã**: `create()` tạo interpreter; `exec()` chạy chuỗi mã; `call()` gọi hàm trong thread hiện tại; `call_in_thread()` trong thread mới. Không tự sinh thread (https://docs.python.org/3/library/concurrent.interpreters.html).",
     {
-      t: "**Chia sẻ dữ liệu**: mặc định đối tượng được copy bằng pickle, nên đối tượng đổi được sẽ không đồng bộ. Chỉ `memoryview` và `Queue` chia sẻ dữ liệu đổi được (https://docs.python.org/3/library/concurrent.interpreters.html).",
-      why: "Không chia sẻ mặc định là cốt lõi của cô lập; Queue là kênh chính để truyền việc và kết quả.",
+      t: "**Chia sẻ dữ liệu**: mặc định đối tượng được copy bằng pickle, nên đối tượng đổi được sẽ không đồng bộ (https://docs.python.org/3/library/concurrent.interpreters.html).",
+      why: "Chỉ `memoryview` và `Queue` chia sẻ dữ liệu đổi được. Không chia sẻ mặc định là cốt lõi của cô lập; Queue là kênh chính để truyền việc và kết quả.",
     },
     {
       t: "**`InterpreterPoolExecutor`** (3.14) là `ThreadPoolExecutor` mà mỗi thread chạy trong interpreter riêng; callable, đối số và kết quả được pickle (https://docs.python.org/3/library/concurrent.futures.html).",
       why: "Dùng giống `ProcessPoolExecutor` nhưng không tạo process; `map` không nhận `chunksize` hiệu lực.",
     },
-    "**Giới hạn hiện tại**: khởi tạo interpreter chưa tối ưu, dùng nhiều bộ nhớ hơn cần thiết, ít cách chia sẻ đối tượng, nhiều extension trên PyPI chưa tương thích (extension trong stdlib đều tương thích) (https://docs.python.org/3/whatsnew/3.14.html).",
+    "**Giới hạn hiện tại**: khởi tạo chưa tối ưu, tốn bộ nhớ, ít cách chia sẻ, nhiều extension PyPI chưa tương thích (stdlib tương thích) (https://docs.python.org/3/whatsnew/3.14.html).",
     "**Không có trên WASI hoặc WebAssembly**; `sys.implementation.supports_isolated_interpreters` báo nền tảng có hỗ trợ không (https://peps.python.org/pep-0734/).",
   ],
   sections: [

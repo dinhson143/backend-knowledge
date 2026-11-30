@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn leader–follower, multi-leader hay quorum và xử lý replica lag",
   needs: ["core-db"],
   tldr: {
-    t: "Replication giữ nhiều bản sao để đạt **fault tolerance** (chịu lỗi) và **scale đọc**. Đồng bộ: an toàn, ghi chậm. Bất đồng bộ (mặc định PostgreSQL): nhanh, failover có thể mất commit cuối.",
+    t: "Replication giữ nhiều bản sao: **fault tolerance** (chịu lỗi) và **scale đọc**. Đồng bộ: an toàn, ghi chậm. Bất đồng bộ (mặc định PostgreSQL): nhanh, failover dễ mất commit cuối.",
     why: "Mọi đánh đổi đến từ một câu hỏi: leader trả \"ok\" **trước** hay **sau** khi bản sao có thay đổi. Trả trước thì leader chết đúng lúc đó là mất.",
   },
   story: {

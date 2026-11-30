@@ -5,7 +5,7 @@ BK.topic({
   title: "ML Basics for Engineers",
   goal: "Phân biệt train và inference, overfitting, precision/recall, metric offline và online",
   tldr: {
-    t: "**Training** (huấn luyện) học tham số từ dữ liệu có nhãn; **inference** (suy luận) dùng model đã học để dự đoán mẫu chưa có nhãn (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference). Model tốt **generalize**: đúng cả trên dữ liệu chưa từng thấy.",
+    t: "**Training** (huấn luyện) học tham số từ dữ liệu có nhãn; **inference** (suy luận) dùng model đã học dự đoán mẫu mới (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference). Model tốt generalize: đúng trên dữ liệu mới.",
     why: "Điểm cao trên dữ liệu đã học không chứng minh gì; chỉ dữ liệu model chưa thấy mới đo được khả năng dự đoán thật (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",
   },
   story: {
@@ -26,11 +26,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Overfitting**: model nhớ tập train quá sát nên dự đoán kém trên dữ liệu mới; đường loss train tiếp tục giảm trong khi loss validation tăng (https://developers.google.com/machine-learning/crash-course/overfitting/overfitting).",
+      t: "**Overfitting**: model nhớ tập train quá sát nên dự đoán kém trên dữ liệu mới; đường loss train giảm trong khi loss validation tăng (https://developers.google.com/machine-learning/crash-course/overfitting/overfitting).",
       why: "Hai đường loss tách nhau là dấu hiệu rõ nhất; model khớp tốt thì hai đường có hình dạng giống nhau.",
     },
     {
-      t: "**Data leakage**: bản sao của mẫu train nằm trong validation hoặc test làm điểm đo cao giả. Xoá mẫu trùng sau khi chia và trước khi đánh giá (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",
+      t: "**Data leakage**: mẫu train trùng trong validation hoặc test làm điểm đo cao giả. Xoá mẫu trùng sau khi chia, trước khi đánh giá (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",
       why: "Model được thi đúng đề đã học nên điểm không phản ánh dữ liệu mới.",
     },
     {
@@ -41,7 +41,7 @@ BK.topic({
       t: "**Ngưỡng quyết định**: nâng ngưỡng thì precision thường tăng và recall giảm; hạ ngưỡng thì ngược lại (https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall).",
       why: "Ngưỡng cao ít báo dương sai (FP giảm) nhưng bỏ sót nhiều dương thật (FN tăng).",
     },
-    "**Metric offline vs online**: Rules of ML dặn nếu một thay đổi cải thiện log loss nhưng làm hệ thống tệ đi thì tìm hướng khác; hệ thống thật mới là thước đo cuối (https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    "**Metric offline vs online**: Rules of ML: log loss tốt hơn mà hệ thống tệ thì đổi hướng. Hệ thống thật là thước đo cuối (https://developers.google.com/machine-learning/guides/rules-of-ml).",
     "**Training-serving skew** là chênh lệch giữa hiệu năng lúc train và lúc serve; Rules of ML khuyên đo nó thường xuyên (https://developers.google.com/machine-learning/guides/rules-of-ml).",
     "**Bắt đầu đơn giản**: đừng ngại ra sản phẩm không có ML, và model đầu tiên nên đơn giản, tập trung làm đúng hạ tầng (https://developers.google.com/machine-learning/guides/rules-of-ml).",
   ],

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Viết workflow Temporal đúng: tách activity, giữ determinism, đổi code an toàn",
   needs: ["durable-execution"],
   tldr: {
-    t: "Temporal chạy code **workflow** bền: mỗi bước ghi vào **Event History**; khi worker chết, code chạy lại từ đầu và replay history. Việc có tác dụng phụ nằm trong **activity**.",
+    t: "Temporal chạy code workflow bền: mỗi bước ghi vào **Event History**; khi worker chết, code chạy lại từ đầu và replay history. Việc có tác dụng phụ nằm trong **activity**.",
     why: "Replay chỉ đúng khi code ra cùng quyết định với cùng history, nên workflow phải deterministic. Khái niệm nền: xem `durable-execution`.",
   },
   story: {
@@ -37,7 +37,7 @@ BK.topic({
       why: "Khi code chạy lại, các lệnh nó phát ra được so với history; khớp thì execution đi tiếp (https://docs.temporal.io/workflows).",
     },
     {
-      t: "**Không dùng giờ hệ thống, số ngẫu nhiên hay gọi mạng trong workflow**; dùng API của SDK cho thời gian và ngẫu nhiên, còn lời gọi ngoài đặt trong activity.",
+      t: "**Workflow không dùng giờ hệ thống, số ngẫu nhiên hay gọi mạng**; lấy giờ và ngẫu nhiên từ SDK, lời gọi ngoài đặt trong activity.",
       why: "Giá trị không nằm trong history có thể khác ở lần replay và rẽ workflow sang nhánh khác.",
     },
     {
@@ -50,14 +50,14 @@ BK.topic({
     },
     {
       t: "**Retry của activity**: mặc định initial interval 1 giây, hệ số backoff 2,0, interval tối đa 100 lần initial, số lần thử không giới hạn.",
-      why: "Lỗi đánh dấu non-retryable trong code không bao giờ được retry, kể cả khi policy cho phép; chỉ dùng cho lỗi vĩnh viễn như đầu vào sai.",
+      why: "Lỗi đánh dấu non-retryable không bao giờ được retry, kể cả khi policy cho phép. Chỉ dùng cho lỗi vĩnh viễn như đầu vào sai.",
     },
     {
       t: "**Heartbeat** của activity ghi lại tiến độ để lần thử sau tiếp tục từ chỗ dừng thay vì làm lại từ đầu.",
       why: "Mỗi lần thử bắt đầu từ trạng thái ban đầu nếu không có heartbeat details.",
     },
     {
-      t: "**Event History có giới hạn**: cảnh báo ở 10.240 event, workflow bị dừng khi vượt 51.200 event. **Continue-As-New** đóng execution và mở execution mới để reset history.",
+      t: "**Event History có giới hạn**: cảnh báo ở 10.240 event, dừng khi vượt 51.200. **Continue-As-New** đóng execution, mở execution mới để reset history.",
       why: "Workflow chạy lâu hoặc lặp vô hạn phải gọi Continue-As-New định kỳ (https://docs.temporal.io/workflow-execution/event).",
     },
   ],

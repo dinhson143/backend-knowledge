@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích checkpoint, savepoint, watermark và exactly-once của Flink",
   needs: ["kafka"],
   tldr: {
-    t: "**Flink** xử lý luồng có **state**: state nằm cạnh operator, **checkpoint** chụp state và vị trí đọc nhất quán. Lỗi thì khôi phục từ checkpoint rồi đọc lại từ vị trí đã ghi.",
+    t: "**Flink** xử lý luồng có state: state nằm cạnh operator, **checkpoint** chụp state và vị trí đọc nhất quán. Lỗi: khôi phục rồi đọc lại từ vị trí đã ghi.",
     why: "Chụp state cùng vị trí input cho phép replay đúng chỗ, nên kết quả trong state không đếm trùng.",
   },
   story: {
@@ -38,7 +38,7 @@ BK.topic({
       why: "Flink chia state theo **key group**, số này bằng max parallelism, và dùng chúng để chia lại state khi đổi parallelism (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
     },
     {
-      t: "**Checkpoint** là ảnh chụp nhất quán của vị trí các luồng và state. Flink chèn **barrier** vào luồng để đánh dấu điểm chụp; barrier không vượt qua record.",
+      t: "**Checkpoint** là ảnh chụp nhất quán của vị trí luồng và state. Flink chèn **barrier** vào luồng đánh dấu điểm chụp; barrier không vượt record.",
       why: "Mặc định checkpointing tắt, phải bật.",
     },
     {
@@ -58,7 +58,7 @@ BK.topic({
       why: "Watermark là giá trị nhỏ nhất trên các input song song, nên input im lặng làm cả luồng đứng.",
     },
     {
-      t: "**Exactly-once ra Kafka** dùng giao dịch Kafka, commit khi checkpoint xong. Bản ghi chỉ hiện ra cho consumer đọc phần đã commit tại thời điểm checkpoint.",
+      t: "**Exactly-once ra Kafka** dùng giao dịch Kafka, commit khi checkpoint xong. Consumer chỉ đọc phần đã commit tại checkpoint.",
       why: "`transaction.timeout.ms` phải lớn hơn thời gian checkpoint tối đa cộng thời gian khởi động lại, nếu không có thể mất dữ liệu (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/).",
     },
   ],

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Tách cấu hình khỏi code và dựng service stateless, log ra stdout, dùng chassis",
   needs: ["container-basics", "system-architecture"],
   tldr: {
-    t: "**Externalized configuration**: cùng một build chạy ở mọi môi trường vì cấu hình (địa chỉ database, khoá) đọc từ bên ngoài. Process **stateless**, log ra **stdout**, nền tảng lo phần còn lại.",
+    t: "**Externalized configuration**: cùng build chạy mọi môi trường vì cấu hình (địa chỉ database, khoá) đọc từ bên ngoài. Process stateless, log ra stdout, nền tảng lo phần còn lại.",
     why: "Config đổi theo từng lần deploy còn code thì không (https://12factor.net/config); trộn hai thứ buộc phải build lại cho từng môi trường.",
   },
   story: {
@@ -33,7 +33,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Config là thứ khác nhau giữa các lần deploy**: địa chỉ database, thông tin dịch vụ ngoài, hostname. Wiring nội bộ không đổi giữa các lần deploy thì để trong code.",
+      t: "**Config là thứ khác nhau giữa các lần deploy**: địa chỉ database, dịch vụ ngoài, hostname. Wiring nội bộ không đổi thì để trong code.",
       why: "Phép thử: có thể mở mã nguồn ngay bây giờ mà không lộ thông tin đăng nhập không?",
     },
     {
@@ -56,7 +56,7 @@ BK.topic({
       t: "**Microservice chassis** là framework nền cho service mới: build logic dùng lại, cùng config, log, health check, metric, tracing, bảo mật, discovery, circuit breaker.",
       why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html).",
     },
-    "**Chassis phải có cho từng ngôn ngữ hoặc framework**, và việc này cản trở dùng ngôn ngữ mới. Service Template là mã mẫu copy ra, thay thế hoặc đặt trên chassis.",
+    "**Chassis riêng cho mỗi ngôn ngữ hoặc framework**, cản trở ngôn ngữ mới. Service Template: mã mẫu copy ra, thay thế hoặc đặt trên chassis.",
   ],
   tips: [
     "Hỏi về secret thì tách ngay: config thường để biến môi trường hoặc ConfigMap, còn secret xem `secrets-management`.",
