@@ -43,7 +43,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Test hành vi, không test cài đặt**: assert trên giá trị trả về và state; không test private method.",
+      t: "**Test hành vi, không cài đặt**: assert trên giá trị trả về và state; không test private method.",
       why: "Test như vậy sống qua refactor, nên chỉ đỏ khi hành vi thật sự đổi.",
     },
     "**Arrange–Act–Assert**, một hành vi mỗi test. Tên nói kịch bản: `test_expired_coupon_is_rejected`.",
@@ -56,7 +56,7 @@ BK.topic({
       why: "Với autospec, gọi sai chữ ký ném `TypeError` như đồ thật (https://docs.python.org/3/library/unittest.mock.html). Chi tiết `patch` xem `py-pytest`.",
     },
     "**Coverage là sàn, không phải đích**: nó chỉ đo dòng đã chạy; test không có `assert` vẫn tăng coverage.",
-    "**Viết test cho bug trước khi sửa**: test đỏ chứng minh hiểu đúng nguyên nhân, giữ lại để chặn bug quay lại.",
+    "**Test cho bug trước khi sửa**: test đỏ chứng minh hiểu đúng nguyên nhân, giữ lại để chặn bug quay lại.",
   ],
   sections: [
     {
