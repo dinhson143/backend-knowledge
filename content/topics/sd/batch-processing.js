@@ -24,18 +24,23 @@ BK.topic({
   sections: [
     {
       title: "MapReduce",
+      flow: true,
       points: [
         {
-          t: "**Map** nhận một cặp key/value, sinh các cặp key/value trung gian. **Reduce** gộp mọi value của cùng một key trung gian (https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/).",
-          why: "Người viết chỉ viết hai hàm; runtime lo chia input, lên lịch trên các máy, xử lý máy chết và truyền dữ liệu giữa máy.",
+          t: "**Map** — nhận một cặp key/value, sinh các cặp key/value trung gian.",
+          why: "Người viết chỉ viết hai hàm map và reduce; runtime lo chia input, lên lịch trên các máy, xử lý máy chết và truyền dữ liệu giữa máy (https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/).",
         },
         {
-          t: "**Shuffle** nằm giữa: mỗi cặp trung gian được gửi tới reducer phụ trách `hash(key) % R`.",
+          t: "**Combiner** (tuỳ chọn) — cộng sơ bộ ngay ở máy map, trước khi shuffle.",
+          why: "Phép cộng có tính kết hợp nên cộng trước một phần vẫn đúng. Đếm từ: gửi `(video, 1000)` thay vì 1000 lần `(video, 1)`, nên lượng dữ liệu qua mạng giảm mạnh.",
+        },
+        {
+          t: "**Shuffle** — gửi mỗi cặp trung gian tới reducer phụ trách `hash(key) % R`.",
           why: "Mọi value của một key phải về cùng một reducer thì mới cộng đúng.",
         },
         {
-          t: "**Combiner** cộng sơ bộ ngay ở máy map trước khi shuffle (đếm từ: gửi `(video, 1000)` thay vì 1000 lần `(video, 1)`).",
-          why: "Phép cộng có tính kết hợp nên cộng trước một phần vẫn đúng, và lượng dữ liệu qua mạng giảm mạnh.",
+          t: "**Reduce** — gộp mọi value của cùng một key trung gian thành kết quả.",
+          why: "Reducer chỉ chạy khi shuffle đã đưa đủ value của key về máy nó.",
         },
       ],
     },
