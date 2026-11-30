@@ -120,6 +120,12 @@ BK.topic({
       ],
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/dsa-trees-bfs-vs-dfs.svg",
+      caption: "BFS thăm theo tầng nhờ queue và tốn bộ nhớ bằng một tầng; DFS đi sâu nhánh trái trước, ghép đáp án khi node xong, stack sâu bằng chiều cao.",
+    },
+  ],
   tips: [
     "Trước khi code, nói \"mỗi lời gọi trả về gì\" và \"cần truyền xuống gì\"; hai câu đó xác định gần hết lời giải.",
     {
