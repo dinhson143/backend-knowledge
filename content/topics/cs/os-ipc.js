@@ -52,7 +52,7 @@ BK.topic({
       why: "POSIX chỉ bắt tối thiểu 512 byte. Ghi lớn hơn thì dữ liệu của các bên có thể xen nhau.",
     },
     {
-      t: "**Pipe và stream socket không có ranh giới message**: tự đóng khung bằng độ dài đứng trước hoặc ký tự xuống dòng.",
+      t: "**Pipe và stream socket không có ranh giới**: tự đóng khung bằng độ dài đứng trước hoặc ký tự xuống dòng.",
       why: "`SOCK_DGRAM` và `SOCK_SEQPACKET` của Unix socket giữ ranh giới message (https://man7.org/linux/man-pages/man7/unix.7.html).",
     },
     {
