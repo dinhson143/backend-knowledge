@@ -5,7 +5,7 @@ BK.topic({
   title: "Kiểm thử căn bản",
   goal: "Chọn unit, integration, e2e và mock, stub, fake đúng chỗ",
   tldr: {
-    t: "**Test pyramid**: nhiều unit test, ít integration, rất ít e2e. Test **hành vi quan sát được**. Thay phụ thuộc chậm theo thứ tự: đồ thật, **fake**, stub, mock.",
+    t: "**Test pyramid**: nhiều unit test, ít integration, rất ít e2e. Test **hành vi quan sát được**. Thay phụ thuộc chậm theo thứ tự: đồ thật, fake, stub, mock.",
     why: "Test càng rộng càng chậm và dễ flaky (https://martinfowler.com/articles/practical-test-pyramid.html). Google ước 80% unit, 15% integration, 5% e2e (https://abseil.io/resources/swe-book/html/ch11.html).",
   },
   story: {

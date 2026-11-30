@@ -5,7 +5,7 @@ BK.topic({
   title: "Debug có hệ thống",
   goal: "Tái hiện, thu hẹp, chia đôi bằng git bisect để tìm bug",
   tldr: {
-    t: "Debug là vòng lặp: **tái hiện** chắc chắn, **thu hẹp**, kiểm **một giả thuyết** bằng một thay đổi, rồi sửa kèm **regression test**. Chia đôi là công cụ chính.",
+    t: "Debug là vòng lặp: tái hiện chắc chắn, thu hẹp, kiểm một giả thuyết bằng một thay đổi, rồi sửa kèm regression test. Chia đôi là công cụ chính.",
     why: "Chia đôi cho log₂ bước: khoảng 675 commit cần tầm 10 bước (https://git-scm.com/docs/git-bisect). Test giữ lại chứng minh đã sửa đúng nguyên nhân.",
   },
   story: {

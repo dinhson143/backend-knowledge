@@ -5,7 +5,7 @@ BK.topic({
   title: "Error Handling",
   goal: "Chọn exception hay error value, không nuốt lỗi và thêm ngữ cảnh",
   tldr: {
-    t: "Ba luật: **không nuốt lỗi**, **bắt hẹp** ở đúng tầng biết xử lý, và **thêm ngữ cảnh** khi đẩy lỗi lên mà vẫn giữ lỗi gốc.",
+    t: "Ba luật: không nuốt lỗi, bắt hẹp ở đúng tầng biết xử lý, và thêm ngữ cảnh khi đẩy lỗi lên mà vẫn giữ lỗi gốc.",
     why: "Lỗi bị nuốt thành dữ liệu sai âm thầm (https://docs.python.org/3/tutorial/errors.html). Effective Go gọi bỏ qua error là \"terrible practice\" (https://go.dev/doc/effective_go#errors).",
   },
   story: {
