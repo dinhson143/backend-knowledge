@@ -46,6 +46,7 @@
     "content/topics/sd/pattern-multi-step.js",
     "content/topics/sd/wf-chain.js",
     "content/topics/sd/wf-fan-out-fan-in.js",
+    "content/topics/sd/wf-map-batch.js",
     "content/topics/sd/outbox-cdc.js",
     "content/topics/sd/durable-execution.js",
     "content/topics/sd/observability.js",
