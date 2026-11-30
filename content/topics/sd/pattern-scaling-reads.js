@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đưa câu trả lời lại gần người đọc: index trong DB, cache trong RAM, replica, edge của CDN.",
     tradeoff: "Mỗi bản sao thêm một chỗ có thể cũ, thêm đường invalidate và thêm chỗ phải giám sát.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-scaling-reads-ladder.svg",
+      caption: "Đường đọc từ client tới primary: miss ở tầng nào thì đi tiếp, và mỗi tầng ghi rõ dữ liệu được cũ bao lâu.",
+      source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+    },
+  ],
   table: {
     head: ["Tầng", "Giải gì", "Trả giá"],
     rows: [
