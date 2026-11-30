@@ -160,5 +160,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["queue"],
+  sims: ["kafka-delivery", "idem-retry"],
 });

@@ -206,5 +206,5 @@ BK.problem({
       },
     },
   ],
-  sims: ["saga", "queue"],
+  sims: ["saga", "idem-retry", "outbox", "durable-replay"],
 });
