@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn consistency level, thiết kế bảng theo query và tránh tombstone trong Cassandra",
   needs: ["nosql-data-modeling", "consistent-hashing", "replication"],
   tldr: {
-    t: "Cassandra là wide-column store **leaderless**: key hash lên **token ring**, mỗi node nhận ghi. Chọn **consistency level** cho từng request. Ghi kiểu LSM nên rất nhanh; xoá để lại **tombstone**.",
+    t: "Cassandra là wide-column store **leaderless**: key hash lên token ring, mỗi node nhận ghi. Chọn **consistency level** cho từng request. Ghi kiểu LSM nên rất nhanh; xoá để lại tombstone.",
     why: "Không có leader nên mất vài node vẫn ghi được. Đổi lại xung đột giải bằng timestamp, và lần xoá cũng phải được chép như lần ghi.",
   },
   story: {
@@ -20,7 +20,7 @@ BK.topic({
       points: [
         {
           t: "**Token ring** — hash partition key ra token, đi theo chiều kim đồng hồ để tìm đủ RF node giữ bản sao.",
-          why: "Mỗi node giữ nhiều token (vnode; `num_tokens` mặc định 16), nên thêm bớt node thì dữ liệu dời đều (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
+          why: "Mỗi node giữ nhiều token (vnode), nên thêm bớt node thì dữ liệu dời đều (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). `num_tokens` mặc định 16 (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html).",
         },
         {
           t: "**NetworkTopologyStrategy** đặt RF riêng cho từng datacenter và cố rải replica khác rack. `SimpleStrategy` chỉ để thử.",
@@ -44,8 +44,8 @@ BK.topic({
         rows: [
           ["ONE / LOCAL_ONE", "1 replica", "Log, metric; cần nhanh nhất"],
           {
-            cells: ["QUORUM", "Đa số trên mọi DC", "Cần đọc thấy ghi đã ack"],
-            why: "QUORUM tính trên tổng replica mọi datacenter, nên request phải chờ qua WAN.",
+            cells: ["QUORUM", "Đa số tổng replica (n/2 + 1)", "Cần đọc thấy ghi đã ack"],
+            why: "Tổng replica gồm cả datacenter khác, nên request có thể phải chờ qua WAN.",
           },
           ["LOCAL_QUORUM", "Đa số trong DC hiện tại", "Mặc định tốt cho multi-DC"],
           ["ALL", "Mọi replica", "Hiếm; một node chết là lỗi"],
@@ -68,7 +68,7 @@ BK.topic({
           why: "Time-window hợp dữ liệu time-series có TTL vì cả SSTable hết hạn cùng lúc và bị bỏ nguyên file.",
         },
         {
-          t: "**Hinted handoff**, **read repair**, **anti-entropy repair** (so Merkle tree) đưa replica lệch về cùng dữ liệu.",
+          t: "Hinted handoff, read repair và **anti-entropy repair** (so Merkle tree) đưa replica lệch về cùng dữ liệu.",
           why: "Hint và read repair chỉ là best-effort; chạy repair định kỳ mới bảo đảm hội tụ.",
         },
       ],
@@ -77,7 +77,7 @@ BK.topic({
       title: "Thiết kế bảng theo query",
       points: [
         {
-          t: "**Bắt đầu từ query**, không từ data model; không join được, nên một query thường có một bảng riêng (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html).",
+          t: "**Bắt đầu từ query**, không từ data model; không join được (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html). Logical model có một bảng cho mỗi query (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_logical.html).",
           why: "Cassandra chạy tốt nhất khi denormalize; cùng dữ liệu chép vào nhiều bảng theo từng cách đọc.",
         },
         {

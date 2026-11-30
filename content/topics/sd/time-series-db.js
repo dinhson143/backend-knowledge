@@ -7,7 +7,7 @@ BK.topic({
   needs: ["olap-columnar", "sharding"],
   tldr: {
     t: "**Time-series database (TSDB)** lưu chuỗi (timestamp, giá trị) theo từng series. Ghi append theo thời gian, nén mạnh, xoá theo khối cũ. Kẻ thù số một là **high cardinality**.",
-    why: "Mỗi tổ hợp label là một series riêng có index và bộ đệm riêng. Số series bùng nổ thì RAM và index bùng theo.",
+    why: "Mỗi tổ hợp label là một series riêng, có entry index và dữ liệu riêng. Số series bùng nổ thì index và dung lượng bùng theo.",
   },
   story: {
     problem: "Ghi metric mỗi 10 giây vào bảng PostgreSQL: bảng lên hàng tỷ dòng, index phình, xoá dữ liệu cũ sinh dead tuple.",
@@ -32,7 +32,7 @@ BK.topic({
         },
         {
           t: "Trung bình **1–2 byte mỗi mẫu**, nên dung lượng ≈ retention × số mẫu mỗi giây × byte mỗi mẫu.",
-          why: "Nhờ nén mẫu liên tiếp của cùng series; timestamp cách đều và giá trị ít đổi nén được rất nhiều.",
+          why: "Nhờ nén mẫu liên tiếp của cùng series. Timestamp cách đều hợp mã hoá delta, chỉ lưu hiệu số (https://clickhouse.com/docs/data-compression/compression-in-clickhouse).",
         },
         {
           t: "**Local storage không clustered, không replicated** — coi như database một node. Lưu dài hạn dùng remote write sang hệ khác.",
@@ -92,7 +92,7 @@ BK.topic({
   cards: [
     [
       "High cardinality làm TSDB chết thế nào?",
-      "Mỗi tổ hợp label là một series có index và bộ nhớ riêng; label như user ID nhân số series tới mức hết RAM.",
+      "Mỗi tổ hợp label là một series riêng; label như user ID nhân số series lên hàng triệu, index và dung lượng phình theo.",
     ],
     [
       "Giữ dữ liệu 1 năm mà không phình?",

@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Dashboard chạy `GROUP BY` trên bảng đơn hàng của DB chính, quét cả bảng và làm chậm luồng đặt hàng.",
     idea: "Chép dữ liệu sang kho cột chuyên cho analytics, tổng hợp sẵn ở đó, để DB chính chỉ lo transaction.",
-    tradeoff: "Dữ liệu analytics trễ vài giây tới vài giờ; update và delete từng dòng trên column store đắt.",
+    tradeoff: "Dữ liệu analytics trễ vài giây tới vài giờ; column store không hợp sửa từng dòng thường xuyên.",
   },
   table: {
     head: ["", "OLTP (row store)", "OLAP (column store)"],
@@ -33,8 +33,8 @@ BK.topic({
       why: "Row store phải đọc cả block chứa dòng, kéo theo 48 cột thừa.",
     },
     {
-      t: "**Nén cột** — giá trị cùng kiểu, sắp theo khoá thì giống nhau đứng cạnh nhau. Codec Delta hợp timestamp tăng đều (https://clickhouse.com/docs/data-compression/compression-in-clickhouse).",
-      why: "Ít byte trên đĩa thì đọc nhanh hơn. Thứ tự sắp (`ORDER BY` của bảng) là một trong ba yếu tố chính quyết định độ nén.",
+      t: "**Nén cột** — giá trị cùng kiểu, sắp theo `ORDER BY` của bảng thì giống nhau đứng cạnh nhau. Codec Delta hợp timestamp tăng đều (https://clickhouse.com/docs/data-compression/compression-in-clickhouse).",
+      why: "Ít byte trên đĩa thì đọc nhanh hơn. Thứ tự sắp là một trong ba yếu tố chính quyết định độ nén.",
     },
     {
       t: "**Xử lý theo lô** — engine chạy phép tính trên cả khối giá trị một cột thay vì từng dòng.",
@@ -45,8 +45,8 @@ BK.topic({
       why: "Dời chi phí tính từ lúc query sang lúc ghi; hợp với dashboard chạy lặp cùng một câu.",
     },
     {
-      t: "**Update/delete từng dòng đắt** — column store tối ưu cho append. Sửa dữ liệu bằng cách ghi lại phần chứa nó hoặc nạp lại partition.",
-      why: "Một dòng nằm rải trên nhiều file cột đã nén, sửa một dòng là đụng tới tất cả.",
+      t: "**Không hợp sửa từng dòng** — ClickHouse update/delete bằng mutation qua `ALTER TABLE`; sửa thường xuyên thì docs gợi ý lightweight update/delete hoặc deduplication (https://clickhouse.com/docs/guides/developer/mutations).",
+      why: "Một dòng nằm rải trên nhiều file cột đã nén, nên sửa một dòng chạm tới nhiều file.",
     },
   ],
   sections: [

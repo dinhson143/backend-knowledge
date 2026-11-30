@@ -27,7 +27,7 @@ BK.topic({
           why: "Khi không transaction nào còn cần, `VACUUM` đánh dấu chỗ đó dùng lại được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
         },
         {
-          t: "**VACUUM** chạy song song với đọc ghi và trả chỗ cho chính bảng đó. **VACUUM FULL** viết lại bảng, giữ `ACCESS EXCLUSIVE` lock suốt lúc chạy.",
+          t: "**VACUUM** chạy cùng lúc với đọc ghi và trả chỗ cho chính bảng đó. **VACUUM FULL** viết lại bảng, giữ `ACCESS EXCLUSIVE` lock suốt lúc chạy.",
           why: "VACUUM FULL chặn mọi truy cập và cần thêm chỗ đĩa cỡ bằng bảng, nên docs khuyên dùng VACUUM thường.",
         },
         {
@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**XID wraparound** — transaction ID 32-bit; mỗi bảng phải được vacuum ít nhất một lần mỗi 2 tỷ transaction.",
-          why: "Còn 100 triệu thì log cảnh báo; còn dưới 3 triệu thì database ngừng cấp XID mới, chỉ còn đọc được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+          why: "PostgreSQL 19: còn 100 triệu thì log cảnh báo; còn dưới 3 triệu thì database ngừng cấp XID mới, chỉ còn đọc được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
         },
         {
           t: "**HOT update** — update không đổi cột nào có index và trang còn chỗ thì không phải ghi index mới (https://www.postgresql.org/docs/current/storage-hot.html).",
@@ -106,7 +106,7 @@ BK.topic({
           },
           {
             cells: ["Logical replication", "Publish/subscribe theo bảng", "Nâng cấp version, chép vài bảng"],
-            why: "Logical replication dựng luồng thay đổi theo dòng từ WAL, chọn được từng bảng.",
+            why: "Logical replication dựng stream thay đổi theo dòng từ WAL, chọn được từng bảng.",
           },
           {
             cells: ["Partitioning", "Chia bảng trong một server", "Bảng lớn, xoá theo khoảng"],
@@ -129,7 +129,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi “vì sao bảng phình” thì trả lời theo chuỗi: MVCC tạo dead tuple, autovacuum không kịp hoặc bị transaction dài chặn.",
-    "Bản `/docs/current/` là PostgreSQL 19; nói về hành vi phụ thuộc phiên bản thì nêu số phiên bản.",
+    "Nói kèm cách theo dõi: `n_dead_tup`, tuổi XID (`age(datfrozenxid)`), tỉ lệ HOT update.",
   ],
   cards: [
     [

@@ -91,7 +91,7 @@ BK.topic({
           why: "Hai node cùng tin mình đúng là hỏng ngay: hai leader, hai người giữ lock, hai user cùng tên.",
         },
         {
-          t: "**Dùng consensus** (Raft, Paxos) hoặc một leader duy nhất cho từng key để có linearizable chịu được node chết.",
+          t: "**Dùng consensus** (Raft, Paxos) để có linearizable mà vẫn chịu được node chết; một leader đơn lẻ chỉ đúng khi nó còn sống.",
           why: "Quorum đa số bảo đảm hai bên của partition không cùng ra quyết định; phía thiểu số phải ngừng.",
         },
         {

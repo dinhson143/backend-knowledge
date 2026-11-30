@@ -79,8 +79,8 @@ BK.topic({
             why: "Tên và giá chép vào lúc đặt hàng, vì đơn cũ phải giữ giá lúc mua chứ không theo giá hiện tại.",
           },
           {
-            cells: ["GSI: `status`", "`createdAt`", "chiếu PK, SK", "Đơn đang chờ xử lý"],
-            why: "Query theo trạng thái không có trong key chính, nên cần index phụ với key khác.",
+            cells: ["GSI: `pendingShard`", "`createdAt`", "Chỉ đơn đang chờ có", "Đơn đang chờ xử lý"],
+            why: "Sparse index: xử lý xong thì xoá attribute, đơn rời khỏi GSI. Giá trị ngẫu nhiên `0..9` rải tải, đọc gom 10 partition.",
           },
         ],
       },

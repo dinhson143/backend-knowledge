@@ -6,7 +6,7 @@ BK.topic({
   goal: "Thiết kế bảng DynamoDB: partition key, GSI/LSI, capacity mode, transaction và stream",
   needs: ["nosql-data-modeling", "sharding"],
   tldr: {
-    t: "DynamoDB là key-value/document store managed: hash **partition key** để chia dữ liệu, **sort key** để sắp trong partition. Query ngoài key cần **GSI**. Mỗi partition có trần throughput riêng.",
+    t: "DynamoDB là key-value/document store managed: hash **partition key** để chia dữ liệu, sort key để sắp trong partition. Query ngoài key cần **GSI**. Mỗi partition có trần throughput riêng.",
     why: "Không có query planner hay join; mỗi request chỉ đi tới đúng partition qua key. Đổi lại latency ổn định ở mọi kích thước bảng.",
   },
   story: {
@@ -32,7 +32,7 @@ BK.topic({
           },
           {
             cells: ["Query / Scan", "Đọc theo key / đọc cả bảng", "1 MB mỗi lần gọi"],
-            why: "Kết quả lớn hơn phải phân trang bằng `LastEvaluatedKey`.",
+            why: "Kết quả lớn hơn phải đọc tiếp (pagination) bằng `LastEvaluatedKey`.",
           },
         ],
       },
@@ -80,7 +80,7 @@ BK.topic({
       ],
     },
     {
-      title: "Query một GSI, mới nhất trước",
+      title: "Query một GSI, điểm cao nhất trước",
       code: {
         lang: "json",
         lines: [
@@ -101,8 +101,8 @@ BK.topic({
       title: "Capacity, hot partition, transaction, stream",
       points: [
         {
-          t: "**On-demand** trả theo request, không phải đoán tải. **Provisioned** đặt RCU/WCU trước, có auto scaling; chuyển sang on-demand tối đa 4 lần mỗi 24 giờ.",
-          why: "Cả hai mode vẫn chịu trần mỗi partition, nên chọn mode không thay được chọn key đúng (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html).",
+          t: "**On-demand** tính theo request, không cần đoán tải. **Provisioned** đặt RCU/WCU trước, có auto scaling; đổi sang on-demand tối đa 4 lần/24 giờ (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html).",
+          why: "Cả hai mode vẫn chịu trần mỗi partition, nên chọn mode không thay được chọn key đúng.",
         },
         {
           t: "**Hot partition** — một key vượt trần partition thì bị throttle. Sửa bằng write sharding: thêm suffix `key#0..9`, đọc gom 10 key.",

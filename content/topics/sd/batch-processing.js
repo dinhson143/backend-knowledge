@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích map, shuffle, reduce, xử lý data skew và chọn batch hay stream",
   needs: ["sharding", "blob"],
   tldr: {
-    t: "**Batch processing** chạy job trên cả tập dữ liệu đã có: **map** song song, **shuffle** gom theo key qua mạng, **reduce** tổng hợp. Spark nối các bước thành DAG.",
+    t: "**Batch processing** chạy job trên cả tập dữ liệu đã có: map song song, **shuffle** gom theo key qua mạng, reduce tổng hợp. Spark nối các bước thành DAG.",
     why: "Dữ liệu không vừa một máy nên chia theo partition cho nhiều máy. Bước cần gom theo key thì buộc phải dời dữ liệu giữa các máy.",
   },
   story: {
@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**Lineage** — partition mất thì Spark tính lại từ chuỗi transformation tạo ra nó; `cache()` giữ kết quả trong memory để dùng lại.",
-          why: "Không cần chép dữ liệu trung gian để chịu lỗi, vì luôn dựng lại được từ input.",
+          why: "Fault tolerance không cần chép dữ liệu trung gian, vì luôn dựng lại được từ input.",
         },
         {
           t: "**Broadcast join** — bảng nhỏ hơn `spark.sql.autoBroadcastJoinThreshold` (mặc định 10 MB) được gửi tới mọi máy, bảng lớn không phải shuffle (https://spark.apache.org/docs/latest/sql-performance-tuning.html).",
@@ -95,7 +95,7 @@ BK.topic({
       table: {
         head: ["", "Batch", "Stream"],
         rows: [
-          ["Input", "Tập dữ liệu có hạn, đã có", "Luồng event không có điểm cuối"],
+          ["Input", "Tập dữ liệu có hạn, đã có", "Event liên tục, không có điểm cuối"],
           ["Độ trễ kết quả", "Phút tới giờ, theo chu kỳ", "Giây hoặc thấp hơn"],
           ["Chạy lại", "Dễ: chạy lại job trên input", "Khó: cần replay log, quản lý state"],
           ["Dùng khi", "Báo cáo, backfill, train model", "Cảnh báo, dashboard realtime, fraud"],

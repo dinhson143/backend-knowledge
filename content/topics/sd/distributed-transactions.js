@@ -106,6 +106,7 @@ BK.topic({
         ],
       },
       points: [
+        "**XA** là chuẩn giao diện để một transaction manager điều phối 2PC trên nhiều database hoặc broker.",
         "Saga, orchestration và compensation chi tiết ở bài Multi-step Processes; ghi event cùng transaction cục bộ thì dùng outbox.",
       ],
     },

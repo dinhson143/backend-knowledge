@@ -28,7 +28,7 @@ BK.topic({
         },
         {
           t: "**Đọc** từ bất kỳ bản nào, primary hay replica; thêm replica là thêm sức đọc.",
-          why: "Search fan-out tới một bản của mỗi shard rồi gộp kết quả, nên mỗi shard là một luồng việc song song.",
+          why: "Search fan-out tới một bản của mỗi shard rồi gộp kết quả, nên các shard chạy song song.",
         },
       ],
     },
@@ -37,7 +37,7 @@ BK.topic({
       points: [
         {
           t: "**Refresh** ghi buffer thành segment mới mở cho search; mặc định mỗi giây, chỉ với index có search trong 30 giây gần nhất (https://www.elastic.co/docs/manage-data/data-store/near-real-time-search).",
-          why: "Index không ai search thì bỏ qua refresh định kỳ để đỡ tốn; search đầu tiên sau đó có thể thấy dữ liệu cũ hơn.",
+          why: "Shard không ai search thì bỏ qua refresh nền; search chạm shard đó sẽ kích refresh cho riêng shard đó (https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules).",
         },
         {
           t: "Refresh nhẹ, **commit** (flush xuống đĩa) mới đắt. Vì vậy ES là **near real-time**, không phải realtime.",
@@ -81,7 +81,7 @@ BK.topic({
         rows: [
           {
             cells: ["Kích thước shard", "10–50 GB", "Shard to làm search và recovery chậm"],
-            why: "Theo hướng dẫn size shard của Elastic (https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/size-shards).",
+            why: "Theo hướng dẫn chọn kích thước shard trong docs (https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/size-shards).",
           },
           ["Document mỗi shard", "Dưới 200 triệu", "Giới hạn cứng Lucene khoảng 2,1 tỷ"],
           {
