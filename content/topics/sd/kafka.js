@@ -176,7 +176,7 @@ BK.topic({
           why: "Eager rebalance là stop-the-world: mọi consumer nhả hết partition rồi mới nhận lại, vì group coordinator phải đảm bảo không partition nào có hai chủ cùng lúc. Cooperative rebalance chỉ thu hồi các partition thực sự phải chuyển, nên consumer khác vẫn làm việc trong lúc chia lại.",
         },
         {
-          t: "**Consumer lag** = offset cuối của partition trừ offset consumer đã commit. Đây là metric quan trọng nhất để autoscale và cảnh báo.",
+          t: "**Consumer lag** — là offset cuối của partition trừ offset consumer đã commit. Đây là metric quan trọng nhất để autoscale và cảnh báo.",
           why: "Lag cho biết consumer có theo kịp producer không, điều CPU hay số request không cho biết, vì nó đo trực tiếp số message đang chờ. Lag tăng đều nghĩa là consumer chậm hơn tốc độ ghi, cần thêm consumer hoặc tối ưu xử lý.",
         },
         {
@@ -222,7 +222,7 @@ BK.topic({
       title: "Lưu trữ: retention và compaction",
       points: [
         {
-          t: "**Retention** theo thời gian hoặc dung lượng, ví dụ 7 ngày. Message **không bị xoá khi đọc**, khác hẳn queue.",
+          t: "**Retention** — giữ theo thời gian hoặc dung lượng, ví dụ 7 ngày. Message **không bị xoá khi đọc**, khác hẳn queue.",
           why: "Trong 7 ngày retention ai cũng replay được, vì dữ liệu chỉ bị dọn khi segment cũ hơn `retention.ms` hoặc topic vượt `retention.bytes`. Consumer chỉ giữ offset và broker không biết ai đã đọc, nên không có sự kiện \"đã đọc\" nào để xoá theo.",
         },
         {
@@ -239,19 +239,19 @@ BK.topic({
       title: "Vì sao Kafka nhanh",
       points: [
         {
-          t: "**Ghi và đọc tuần tự** trên đĩa, tận dụng OS page cache.",
+          t: "**Ghi và đọc tuần tự** — trên đĩa, tận dụng OS page cache.",
           why: "Đĩa (cả HDD) ghi và đọc tuần tự nhanh hơn ngẫu nhiên nhiều bậc, vì không phải seek và OS tự prefetch. Consumer đọc gần cuối log thường lấy thẳng từ page cache trong RAM, không chạm đĩa.",
         },
         {
-          t: "**Zero-copy** (`sendfile`) đẩy dữ liệu từ page cache ra socket, không copy qua user space.",
+          t: "**Zero-copy** — `sendfile` đẩy dữ liệu từ page cache ra socket, không copy qua user space.",
           why: "`sendfile` bỏ hai lần copy và context switch: thay vì đường thông thường đĩa, kernel, user space, rồi lại kernel socket buffer, kernel đẩy thẳng từ page cache ra NIC. Làm được vì broker lưu message đúng định dạng gửi qua mạng, không cần sửa, trừ khi bật TLS.",
         },
         {
-          t: "**Batching và compression** ở cả producer lẫn consumer: producer nén, broker giữ nguyên khối, consumer giải nén.",
+          t: "**Batching và compression** — ở cả producer lẫn consumer: producer nén, broker giữ nguyên khối, consumer giải nén.",
           why: "Broker không tốn CPU nén lại, vì nó lưu batch nén nguyên khối và gửi nguyên khối cho consumer. Kết quả là ít request hơn và ít byte hơn trên cả mạng lẫn đĩa.",
         },
         {
-          t: "**Partition** cho phép nhiều broker và consumer làm song song, nên throughput tăng gần tuyến tính theo số partition.",
+          t: "**Partition** — cho phép nhiều broker và consumer làm song song, nên throughput tăng gần tuyến tính theo số partition.",
           why: "100 partition rải trên 10 broker là 100 luồng ghi và đọc song song, vì mỗi partition là một log độc lập có leader riêng. Throughput của topic tăng gần tuyến tính theo số partition cho đến khi hết tài nguyên broker.",
         },
       ],
@@ -264,7 +264,7 @@ BK.topic({
           why: "Một key cực hot đẩy hết traffic lên một partition và một consumer, vì cùng key luôn vào cùng partition. Thêm hậu tố `#0..N` tách key đó ra N partition, nhưng event của nó giờ nằm ở N log khác nhau, nên mất thứ tự chung và phải gộp lại ở consumer.",
         },
         {
-          t: "**Chọn số partition** = throughput mục tiêu chia throughput mỗi partition (lấy phía chậm hơn giữa producer và consumer), cộng dư cho tăng trưởng. Không giảm được; tăng thì đổi mapping key và phá thứ tự theo key.",
+          t: "**Chọn số partition** — bằng throughput mục tiêu chia throughput mỗi partition (lấy phía chậm hơn giữa producer và consumer), cộng dư cho tăng trưởng. Không giảm được; tăng thì đổi mapping key và phá thứ tự theo key.",
           why: "Cần đủ partition để số consumer nhân throughput mỗi consumer không nhỏ hơn mục tiêu, ví dụ 100MB/s chia 10MB/s bằng 10, thường làm tròn lên cho dư, vì mỗi partition chỉ một consumer trong group đọc. Giảm partition thì phải gộp log và offset, Kafka không hỗ trợ; tăng thì `hash % N` đổi và key cũ đi sang partition mới.",
         },
         {

@@ -63,11 +63,11 @@ BK.topic({
       title: "Đồng bộ hay bất đồng bộ trong PostgreSQL",
       points: [
         {
-          t: "**Mặc định là bất đồng bộ.** Streaming replication trả \"ok\" trước khi standby có thay đổi, độ trễ thường dưới 1 giây nếu standby theo kịp (https://www.postgresql.org/docs/current/warm-standby.html). Bật đồng bộ bằng `synchronous_standby_names`.",
+          t: "**Mặc định là bất đồng bộ** — streaming replication trả \"ok\" trước khi standby có thay đổi, độ trễ thường dưới 1 giây nếu standby theo kịp (https://www.postgresql.org/docs/current/warm-standby.html). Bật đồng bộ bằng `synchronous_standby_names`.",
           why: "Bất đồng bộ là mặc định vì nó không làm chậm ghi và standby chết không chặn primary. Cái giá được tài liệu nói rõ: có một khoảng trễ giữa commit trên primary và lúc thay đổi hiện trên standby, và nếu primary chết trong khoảng đó thì các commit chưa sang standby mất khi failover.",
         },
         {
-          t: "**`synchronous_commit` chọn mức chờ** khi có standby đồng bộ: `remote_write` chờ standby ghi vào file system (chưa chắc tới đĩa); `on` (mặc định) chờ standby flush xuống đĩa; `remote_apply` chờ standby áp xong, để query trên standby thấy được thay đổi (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
+          t: "**`synchronous_commit` chọn mức chờ** — khi có standby đồng bộ: `remote_write` chờ standby ghi vào file system (chưa chắc tới đĩa); `on` (mặc định) chờ standby flush xuống đĩa; `remote_apply` chờ standby áp xong, để query trên standby thấy được thay đổi (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
           why: "Mỗi mức chờ thêm một bước nên đảm bảo thêm một điều: `remote_write` sống sót khi process standby chết nhưng không khi OS standby sập; `on` chỉ mất dữ liệu khi cả primary lẫn mọi standby đồng bộ cùng hỏng ổ; `remote_apply` cho đọc standby thấy ngay, đổi lại commit chậm hơn nhiều vì chờ replay. Tham số đặt được theo từng transaction, nên chỉ giao dịch tiền cần chạy đồng bộ.",
         },
       ],
