@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Write sharding bằng hậu tố: trước khi tách, mọi ghi của ngày hôm nay dồn vào một key nên một partition chạm trần; sau khi tách, key thêm hậu tố .1 tới .200 trải ghi ra nhiều partition, còn đọc cả ngày phải query đủ 200 key rồi gộp ở ứng dụng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .hot { fill: #fdecea; stroke: #d64545; stroke-width: 1.3; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .rd { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lr { font-size: 12px; fill: #b42318; text-anchor: middle; }
+      .lb { font-size: 12px; fill: #2851a3; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Trước -->
+  <rect class="grp" x="16" y="16" width="220" height="300" rx="12"/>
+  <text class="hc" x="126" y="38">Trước: một key nóng</text>
+  <rect class="box" x="56" y="54" width="140" height="34" rx="7"/>
+  <text class="cb" x="126" y="76">Ghi của hôm nay</text>
+  <path d="M96,88 L116,142" stroke="#d64545" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M126,88 L126,142" stroke="#d64545" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M156,88 L136,142" stroke="#d64545" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="hot" x="46" y="146" width="160" height="56" rx="8"/>
+  <text class="code" x="126" y="168">2026-11-30</text>
+  <text class="sc" x="126" y="188">một partition</text>
+  <text class="lr" x="126" y="226">chạm trần partition:</text>
+  <text class="lr" x="126" y="244">1.000 write unit/giây</text>
+  <text class="sc" x="126" y="270">dù bảng còn dư sức</text>
+  <text class="sc" x="126" y="288">ở các partition khác</text>
+
+  <!-- Sau -->
+  <rect class="grp" x="252" y="16" width="492" height="300" rx="12"/>
+  <text class="hc" x="498" y="38">Sau: thêm hậu tố .1 tới .200</text>
+  <rect class="box" x="378" y="50" width="240" height="40" rx="7"/>
+  <text class="cb" x="498" y="67">Ghi</text>
+  <text class="code" x="498" y="83">key = "2026-11-30." + rand(1..200)</text>
+
+  <rect class="ok" x="268" y="132" width="104" height="40" rx="7"/>
+  <text class="code" x="320" y="157">2026-11-30.1</text>
+  <rect class="ok" x="382" y="132" width="104" height="40" rx="7"/>
+  <text class="code" x="434" y="157">2026-11-30.2</text>
+  <rect class="ok" x="496" y="132" width="104" height="40" rx="7"/>
+  <text class="code" x="548" y="157">2026-11-30.3</text>
+  <text class="cb" x="614" y="157">…</text>
+  <rect class="ok" x="628" y="132" width="110" height="40" rx="7"/>
+  <text class="code" x="683" y="157">2026-11-30.200</text>
+  <text class="s" x="624" y="264">ghi trải đều</text>
+  <text class="s" x="624" y="282">ra nhiều partition</text>
+
+  <path d="M440,90 L320,130" stroke="#14a37f" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M480,90 L434,130" stroke="#14a37f" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M516,90 L548,130" stroke="#14a37f" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M560,90 L680,130" stroke="#14a37f" stroke-width="1.2" marker-end="url(#a)"/>
+
+  <!-- Đường đọc -->
+  <path d="M320,172 L320,200 L480,240" fill="none" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M434,172 L434,200 L488,240" fill="none" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M548,172 L548,200 L508,240" fill="none" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M683,172 L683,200 L516,240" fill="none" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <rect class="rd" x="388" y="240" width="220" height="56" rx="8"/>
+  <text class="cb" x="498" y="261">Đọc cả ngày</text>
+  <text class="sc" x="498" y="281">200 lần Query rồi gộp ở ứng dụng</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="342">Hậu tố ngẫu nhiên: đọc một item không biết nằm ở hậu tố nào.</text>
+  <text class="t" x="20" y="362">Hậu tố tính từ thuộc tính (vd. hash của OrderId mod 200 + 1): đọc một item tính lại được key,</text>
+  <text class="t" x="20" y="382">nhưng đọc cả ngày vẫn phải query đủ 200 key.</text>
+</svg>
