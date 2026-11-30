@@ -148,7 +148,7 @@ BK.topic({
   ],
   tips: [
     "Nói \"heap cỡ k, O(n log k)\" rồi so với sort O(n log n) và quickselect O(n) trung bình.",
-    "Với luồng số không biết trước độ dài, nhấn mạnh heap chỉ giữ k phần tử nên chạy được trên dữ liệu không vừa RAM.",
+    { t: "Luồng số không biết trước độ dài: nhấn mạnh heap chỉ giữ k phần tử.", why: "Nên chạy được trên dữ liệu không vừa RAM." },
   ],
   cards: [
     ["Top-K lớn nhất dùng min-heap hay max-heap?", "Min-heap cỡ k: đỉnh là ứng viên yếu nhất, bị thay khi có số lớn hơn."],

@@ -52,7 +52,8 @@ BK.topic({
       why: "Pool nhỏ, nhiều thread chờ là chủ ý: một demo của Oracle giảm pool mà response từ khoảng 100 ms còn khoảng 2 ms (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).",
     },
     {
-      t: "**Worker nhiều hơn kết nối thì phần dư đứng chờ**: 200 worker trên 50 kết nối là 150 worker chờ, như ở `thr-thread-pool`.",
+      t: "**Worker vượt số kết nối**: phần dư đứng chờ ở pool.",
+      why: "Ví dụ 200 worker trên 50 kết nối thì 150 worker chờ, như ở `thr-thread-pool`. Chờ ở pool rẻ hơn mở thêm kết nối.",
     },
     {
       t: "**Deadlock trong pool**: mỗi thread giữ nhiều kết nối cùng lúc thì pool phải ít nhất `Tn × (Cm − 1) + 1`.",
@@ -106,7 +107,10 @@ BK.topic({
   ],
   tips: [
     "Hỏi cỡ pool thì tính ngược từ `max_connections`: chia cho số instance, trừ dự trữ, rồi kiểm bằng công thức `core × 2 + số đĩa`.",
-    "Hỏi DB rảnh mà app báo hết kết nối: nói leak hoặc transaction giữ kết nối khi gọi dịch vụ ngoài, rồi cách đo bằng metric của pool.",
+    {
+      t: "Hỏi DB rảnh mà app báo hết kết nối: nói leak hoặc transaction giữ kết nối, rồi cách đo bằng metric pool.",
+      why: "Transaction giữ kết nối thường do gọi dịch vụ ngoài ngay trong transaction. Metric cần xem: kết nối đang dùng, số lần chờ, thời gian chờ.",
+    },
   ],
   cards: [
     ["Vì sao pool nhỏ thường nhanh hơn pool lớn?", "Kết nối vượt số core chỉ giành CPU và đĩa của nhau trên DB; thread chờ ở pool rẻ hơn."],

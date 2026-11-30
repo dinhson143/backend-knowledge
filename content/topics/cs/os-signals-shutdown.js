@@ -57,7 +57,7 @@ BK.topic({
       why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent.",
     },
     {
-      t: "**PID 1 không chết vì SIGTERM mặc định**: kernel chỉ giao cho init những signal **đã cài handler**.",
+      t: "**PID 1 bỏ qua SIGTERM**: kernel chỉ giao cho init những signal **đã cài handler**.",
       why: "`SIGKILL` và `SIGSTOP` luôn được giao (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). Ctrl+C chạy được ngoài container không có nghĩa trong container dừng gọn.",
     },
     {
@@ -69,7 +69,8 @@ BK.topic({
       why: "Handler có thể ngắt giữa `malloc` rồi gọi `malloc` lần nữa, hỏng heap (https://man7.org/linux/man-pages/man7/signal-safety.7.html).",
     },
     {
-      t: "**Python chạy handler muộn, chỉ main thread**: ở lệnh bytecode kế; lời gọi C dài hoãn handler. Từ 3.5 syscall bị `EINTR` tự gọi lại (https://peps.python.org/pep-0475/).",
+      t: "**Python hoãn handler**: chỉ chạy ở main thread, sau lệnh bytecode hiện tại.",
+      why: "Interpreter chỉ đặt cờ khi signal tới, rồi chạy handler ở lệnh bytecode kế, nên một lời gọi C dài hoãn handler tới khi nó xong. Từ 3.5 syscall bị `EINTR` được tự gọi lại (https://peps.python.org/pep-0475/).",
     },
   ],
   sections: [

@@ -217,7 +217,7 @@ BK.topic({
     {
       title: "Bài LeetCode tiêu biểu",
       points: [
-        "**70. Climbing Stairs** (https://leetcode.com/problems/climbing-stairs/) và **198. House Robber** (https://leetcode.com/problems/house-robber/): 1D.",
+        "**70. Climbing Stairs** (https://leetcode.com/problems/climbing-stairs/) và **House Robber #198** (https://leetcode.com/problems/house-robber/): 1D.",
         "**322. Coin Change** (https://leetcode.com/problems/coin-change/): unbounded knapsack, min.",
         "**416. Partition Equal Subset Sum** (https://leetcode.com/problems/partition-equal-subset-sum/): 0/1 knapsack, duyệt ngược.",
         "**300. Longest Increasing Subsequence** (https://leetcode.com/problems/longest-increasing-subsequence/): O(n²) rồi O(n log n).",

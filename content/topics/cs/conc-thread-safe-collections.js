@@ -49,7 +49,7 @@ BK.topic({
       why: "`putAll`, `clear` cũng không atomic cả khối; reader có thể thấy một nửa.",
     },
     {
-      t: "**Iterator của concurrent map là weakly consistent**: không ném lỗi, nhưng có thể thấy hoặc không thấy thay đổi xảy ra lúc đang duyệt.",
+      t: "**Iterator concurrent map: weakly consistent**: không ném lỗi, nhưng có thể thấy hoặc không thấy thay đổi xảy ra lúc đang duyệt.",
       why: "Muốn ảnh chụp nhất quán thì cần lock chung hoặc copy-on-write.",
     },
     {

@@ -39,7 +39,7 @@ BK.topic({
     },
     {
       t: "**Checkpoint** là ảnh chụp nhất quán của vị trí luồng và state. Flink chèn **barrier** vào luồng đánh dấu điểm chụp; barrier không vượt record.",
-      why: "Mặc định checkpointing tắt, phải bật.",
+      why: "Barrier chia luồng thành record thuộc checkpoint này và checkpoint sau, nên mỗi operator chụp state khi barrier tới thì bản chụp khớp một vị trí đọc duy nhất. Khi lỗi, Flink đặt lại state và đọc lại từ vị trí đó. Mặc định checkpointing tắt, phải bật.",
     },
     {
       t: "**Aligned** checkpoint: operator nhiều input chờ barrier từ mọi input rồi mới chụp. **Unaligned** cho barrier vượt record đang bay, giảm trễ nhưng tăng I/O.",

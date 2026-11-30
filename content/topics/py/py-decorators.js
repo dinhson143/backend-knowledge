@@ -18,8 +18,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Decorator có tham số = ba lớp hàm** — `retry(times)` trả `deco`, `deco(fn)` trả `wrapper`. `flaky` lỗi hai lần đầu: gọi một lần → `ok`, chạy 3 lần.",
-      why: "Biểu thức sau `@` được tính trước, kết quả mới là decorator (https://docs.python.org/3/reference/compound_stmts.html). `times` sống trong closure.",
+      t: "**Decorator tham số: ba lớp hàm** — `retry(times)` trả `deco`, `deco(fn)` trả `wrapper`.",
+      why: "Biểu thức sau `@` được tính trước, kết quả mới là decorator (https://docs.python.org/3/reference/compound_stmts.html). `times` sống trong closure. Ví dụ `flaky` lỗi hai lần đầu: gọi một lần → `ok`, chạy 3 lần.",
     },
     "**Quên ngoặc** — `@retry` thay vì `@retry(...)` thì gọi `oops()` → `TypeError: retry.<locals>.deco() missing 1 required positional argument: 'fn'`, lỗi chỉ lộ lúc gọi.",
     {
@@ -80,7 +80,7 @@ BK.topic({
           },
           {
             cells: ["Tham số phải hashable", "`f([1])` với `@cache` → `TypeError: unhashable type: 'list'`", "Cache là dict, key từ tham số"],
-            why: "Truyền tuple thay list, frozenset thay set (https://docs.python.org/3/library/functools.html).",
+            why: "Key của cache được băm từ tham số nên list, dict, set không dùng được. Truyền tuple thay list, frozenset thay set; nếu không thì `TypeError` ngay lần gọi đầu (https://docs.python.org/3/library/functools.html).",
           },
           {
             cells: ["**`lru_cache` trên method giữ instance sống**", "`s.get(1)`, `del s`, `gc.collect()`: `s` sống tới `Svc.get.cache_clear()`", "`self` nằm trong key"],

@@ -66,7 +66,10 @@ BK.topic({
     "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
   ],
   tips: [
-    "Phỏng vấn: kể tên service theo nghiệp vụ, nói ai sở hữu dữ liệu nào, rồi nói một luồng cần nhiều service xử lý ra sao.",
+    {
+      t: "Phỏng vấn: kể tên service theo nghiệp vụ, nói ai sở hữu dữ liệu nào, rồi nói luồng xuyên nhiều service chạy ra sao.",
+      why: "Ranh giới theo nghiệp vụ và dữ liệu có chủ rõ ràng là phần người phỏng vấn kiểm tra. Luồng xuyên nhiều service lộ ra chỗ khó nhất: nhất quán dữ liệu và xử lý lỗi giữa các service.",
+    },
   ],
   cards: [
     [

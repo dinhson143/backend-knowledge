@@ -60,7 +60,7 @@ BK.topic({
       why: "Upstream đổi giữa hai lần chạy thì đọc bản mới nhất cho kết quả khác. Ghi đè đúng partition thì backfill chạy lại bao nhiêu lần cũng vậy.",
     },
     {
-      t: "**Dữ liệu lớn ở storage, XCom chỉ chở đường dẫn** — không lưu file ở filesystem local vì task sau thường chạy máy khác.",
+      t: "**Dữ liệu lớn nằm ở storage** — XCom chỉ chở đường dẫn; không lưu file ở filesystem local vì task sau thường chạy máy khác.",
       why: "XCom mặc định nằm trong metadata DB; giá trị lớn hoặc nhiều XCom làm DB gặp vấn đề.",
     },
     {
@@ -68,7 +68,7 @@ BK.topic({
       why: "Skip lan qua `all_success`, nên join để mặc định sẽ bị skip theo nhánh không được chọn.",
     },
     {
-      t: "**Trigger rule cho dọn dẹp và báo lỗi** — `all_done` chạy dù upstream lỗi, hợp task dọn tài nguyên; `one_failed` chạy ngay khi một upstream lỗi.",
+      t: "**Trigger rule dọn dẹp, báo lỗi** — `all_done` chạy dù upstream lỗi, hợp task dọn tài nguyên; `one_failed` chạy ngay khi một upstream lỗi.",
       why: "`one_failed` không chờ các upstream còn lại xong, nên báo động sớm.",
     },
     {

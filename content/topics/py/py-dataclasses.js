@@ -9,7 +9,7 @@ BK.topic({
   needs: ["py-data-model", "code-immutability"],
   tldr: {
     t: "`@dataclass` sinh `__init__`, `__repr__`, `__eq__`, **không kiểm kiểu**. `NamedTuple` là tuple có tên field; `TypedDict` chỉ là `dict` cho type checker. Cần validate dữ liệu vào thì dùng Pydantic.",
-    why: "Docs `dataclasses`: annotation chỉ dùng để tìm field (https://docs.python.org/3/library/dataclasses.html).",
+    why: "Decorator đọc `__annotations__` của class chỉ để biết tên field và thứ tự, rồi sinh method; giá trị gán vào không bị kiểm kiểu lúc chạy. Muốn parse và kiểm dữ liệu ngoài thì cần thư viện validate như Pydantic (https://docs.python.org/3/library/dataclasses.html).",
   },
   story: {
     problem: "Request JSON gửi `\"qty\": \"abc\"`, dataclass nhận nguyên chuỗi, phép nhân nổ ở tầng tính tiền.",
@@ -32,7 +32,7 @@ BK.topic({
     },
     {
       t: "**`frozen=True` chỉ nông** — gán field ném `FrozenInstanceError`, nhưng list bên trong vẫn `append` được. Bất biến thật thì dùng `tuple`, `frozenset`.",
-      why: "frozen chỉ chặn `__setattr__` của chính object (https://docs.python.org/3/library/dataclasses.html).",
+      why: "`frozen=True` sinh `__setattr__` và `__delattr__` ném lỗi, nên chỉ chặn việc gán lại field của chính object. Object mà field trỏ tới (list, dict) vẫn mutable, và hash của instance frozen lấy từ field nên chứa list sẽ `TypeError` khi `hash()` (https://docs.python.org/3/library/dataclasses.html).",
     },
     {
       t: "**Hash** — mặc định `eq=True` nên `__hash__` bị đặt `None`, không bỏ vào `set` được. `frozen=True` thì có hash.",

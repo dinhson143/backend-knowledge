@@ -139,8 +139,14 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi service async chậm không rõ lý do: nói bật debug mode ở staging, đọc log callback chậm, rồi chuyển lời gọi đó ra thread hoặc thư viện async.",
-    "Được hỏi `create_task` rồi quên: nói task có thể bị GC và lỗi chỉ hiện khi bị dọn, nên dùng `TaskGroup` hoặc giữ tham chiếu.",
+    {
+      t: "Service async chậm không rõ lý do: bật debug mode ở staging, chuyển lời gọi chậm ra thread hoặc thư viện async.",
+      why: "Debug mode log mọi callback chạy quá ngưỡng `slow_callback_duration`; log đó chỉ ra lời gọi blocking đang giữ event loop.",
+    },
+    {
+      t: "`create_task` rồi quên: task có thể bị GC, nên dùng `TaskGroup` hoặc giữ tham chiếu.",
+      why: "Event loop chỉ giữ weak reference tới task, nên task không ai trỏ tới có thể bị dọn giữa chừng và lỗi chỉ hiện khi nó bị dọn.",
+    },
   ],
   cards: [
     ["`requests.get` trong `async def` gây gì?", "Giữ thread của loop tới khi có response; mọi task khác đứng chờ. Debug mode log nó là callback chậm."],

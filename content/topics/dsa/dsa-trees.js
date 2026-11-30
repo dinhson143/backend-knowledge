@@ -113,8 +113,8 @@ BK.topic({
     {
       title: "Lỗi hay gặp",
       points: [
-        "**Kiểm BST chỉ với con trực tiếp**: ràng buộc áp lên cả cây con. Truyền `(lo, hi)` xuống hoặc kiểm inorder tăng dần.",
-        { t: "**Đệ quy quá sâu trên cây lệch**: 10⁵ node xếp thành đường thì ném `RecursionError`.", why: "Giới hạn mặc định thường là 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Cây có thể sâu thì viết lặp với stack." },
+        "**Kiểm BST chỉ so với con**: so con trực tiếp thì sót ràng buộc áp lên cả cây con. Truyền `(lo, hi)` xuống hoặc kiểm inorder tăng dần.",
+        { t: "**Đệ quy sâu trên cây lệch**: 10⁵ node xếp thành đường thì ném `RecursionError`.", why: "Giới hạn mặc định thường là 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Cây có thể sâu thì viết lặp với stack." },
         "**Quên base case `None`**: kiểm `None` ở đầu hàm thay vì kiểm từng con trước khi gọi.",
         "**BFS bằng `list.pop(0)`**: O(n) mỗi lần, BFS thành O(n²). Dùng `deque.popleft()`.",
         "**Nhầm bộ nhớ**: DFS tốn O(h) stack; BFS tốn bằng tầng rộng nhất, tới khoảng n/2 ở tầng lá cây đầy đủ.",

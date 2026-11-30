@@ -90,7 +90,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói được hai ý: va chạm tới sớm cỡ căn bậc hai của không gian, và 64-bit random đủ cho vài tỷ ID chứ không cho vô hạn.",
+    { t: "Nêu hai ý: va chạm tới sớm cỡ căn bậc hai không gian; 64-bit random đủ cho vài tỷ ID.", why: "64-bit random không đủ cho số ID vô hạn: xác suất va chạm tăng dần theo bình phương số ID." },
     "Bài lấy mẫu từ luồng: nêu công thức k/i, giải thích vì sao đều, rồi mới code.",
   ],
   cards: [

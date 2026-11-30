@@ -48,8 +48,8 @@ BK.topic({
       why: "`if (now() > deadline)` có thể rẽ nhánh khác khi replay. API thời gian của SDK ghi giá trị vào history và trả lại đúng giá trị đó.",
     },
     {
-      t: "**Activity có side effect và có thể chạy nhiều lần** — phải idempotent; key gợi ý = Workflow Run Id + Activity Id (https://docs.temporal.io/activity-definition).",
-      why: "Gọi PSP xong rồi chết trước khi ghi history thì activity chạy lại. Exactly-once chỉ đúng trong engine, ở biên vẫn at-least-once.",
+      t: "**Activity phải idempotent** — vì activity có side effect và có thể bị chạy lại nhiều lần.",
+      why: "Gọi PSP xong rồi chết trước khi ghi history thì activity chạy lại. Exactly-once chỉ đúng trong engine, ở biên vẫn at-least-once, nên cần key gợi ý = Workflow Run Id + Activity Id (https://docs.temporal.io/activity-definition).",
     },
     {
       t: "**Timer bền và tín hiệu** — chờ không giữ thread; timer vẫn kích hoạt dù worker sập (https://docs.temporal.io/workflow-execution/timers-delays). Workflow nhận signal, query, update (https://docs.temporal.io/sending-messages).",
@@ -92,7 +92,10 @@ BK.topic({
       t: "Bài có quy trình nhiều bước: workflow engine, mỗi bước là activity idempotent có key, chờ bằng timer bền, lỗi thì compensation.",
       why: "Trả lời trước ba câu: worker chết giữa chừng, gọi ngoài có trùng không, chờ lâu giữ tài nguyên gì.",
     },
-    "Hỏi vì sao không dùng queue: 2 bước thì queue đủ; 6 bước có chờ và có bù thì engine rẻ hơn về lâu dài.",
+    {
+      t: "Hỏi vì sao không dùng queue: 2 bước thì queue đủ, 6 bước có chờ và bù thì engine rẻ hơn.",
+      why: "Queue không giữ trạng thái giữa các bước, nên chờ lâu và bù lỗi phải tự viết thêm. Engine ghi history bền nên các việc đó có sẵn, và công sức tiết kiệm tăng theo số bước.",
+    },
   ],
   cards: [
     [

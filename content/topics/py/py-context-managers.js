@@ -32,8 +32,8 @@ BK.topic({
     },
     "**Nhiều context manager một dòng** — `with A() as a, B() as b:` đóng ngược thứ tự, như `with` lồng nhau (https://docs.python.org/3/reference/compound_stmts.html). 3.10+ cho bọc trong ngoặc.",
     {
-      t: "**`ExitStack` cho số resource không biết trước** — `stack.enter_context(...)` mở a, b, c rồi đóng c, b, a. `stack.callback(fn)` đăng ký hàm dọn bất kỳ.",
-      why: "Mở tới cái thứ 3 lỗi thì hai cái đầu vẫn được đóng (https://docs.python.org/3/library/contextlib.html). `pop_all()` giữ resource mở sau khối.",
+      t: "**`ExitStack` quản resource số lượng động** — mở bao nhiêu thì đóng ngược thứ tự bấy nhiêu.",
+      why: "`stack.enter_context(...)` mở a, b, c rồi đóng c, b, a; `stack.callback(fn)` đăng ký hàm dọn bất kỳ. Mở tới cái thứ 3 lỗi thì hai cái đầu vẫn được đóng. `pop_all()` giữ resource mở sau khối (https://docs.python.org/3/library/contextlib.html).",
     },
     "**`async with`** — dùng `__aenter__`/`__aexit__` khi mở/đóng cần `await` (https://peps.python.org/pep-0492/); viết nhanh bằng `@asynccontextmanager`, có từ 3.7 (https://docs.python.org/3/library/contextlib.html).",
     "**Có sẵn và dùng một lần** — `open()`, `threading.Lock`, `closing`, `nullcontext`, `mock.patch`. Object từ `@contextmanager` chỉ dùng một lần (https://docs.python.org/3/library/contextlib.html).",

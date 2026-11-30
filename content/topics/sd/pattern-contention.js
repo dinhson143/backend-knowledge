@@ -95,7 +95,10 @@ BK.topic({
     "Mọi lock cần ba thứ: **TTL hoặc timeout**, thứ tự lấy lock cố định, và đường xử lý khi lấy lock thất bại.",
   ],
   tips: [
-    "Gặp đề đặt vé, đấu giá, ghép tài xế: nói atomic update trước, chỉ thêm lock hay giữ chỗ khi người phỏng vấn đẩy quy mô hoặc thời gian giữ.",
+    {
+      t: "Gặp đề đặt vé, đấu giá, ghép tài xế: nói atomic update trước, chỉ thêm lock khi người phỏng vấn đẩy quy mô.",
+      why: "Atomic update rẻ nhất và không giữ khoá lâu. Lock hay giữ chỗ chỉ cần thêm khi người phỏng vấn đẩy quy mô hoặc thời gian giữ lên cao, vì lúc đó atomic update đơn lẻ không đủ.",
+    },
     "Nhắc distributed lock thì nói luôn TTL và fencing token, vì thiếu hai thứ đó lock không an toàn khi process bị pause.",
   ],
   cards: [

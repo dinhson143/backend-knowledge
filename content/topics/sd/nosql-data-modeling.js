@@ -76,7 +76,7 @@ BK.topic({
       table: {
         head: ["Partition key", "SK", "Thuộc tính", "Phục vụ query"],
         rows: [
-          ["`USER#42`", "`PROFILE`", "tên, email", "Lấy hồ sơ user"],
+          ["`USER#42`", "`PROFILE`", "Chứa tên và email của user", "Lấy hồ sơ user"],
           {
             cells: ["`USER#42`", "`ORDER#2026-11-30#981`", "tổng tiền, trạng thái", "Đơn của user theo ngày"],
             why: "Sort key bắt đầu bằng ngày ISO nên sắp đúng thứ tự thời gian; đọc ngược (`ScanIndexForward=false`) ra đơn mới nhất trước.",

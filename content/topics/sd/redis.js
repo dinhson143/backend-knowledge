@@ -199,7 +199,10 @@ BK.topic({
           why: "`HGETALL`, `DEL` trên big key chặn main thread hàng trăm ms.",
         },
         "**Chi phí RAM** — đắt hơn SSD hàng chục lần mỗi GB, nên chỉ giữ dữ liệu nóng có TTL.",
-        "**Cache hay nguồn sự thật?** — mặc định cache. Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` + replica.",
+        {
+          t: "**Cache hay nguồn sự thật?** — mặc định coi Redis là cache, không phải nơi lưu chính.",
+          why: "Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` kèm replica để giảm cửa sổ mất dữ liệu.",
+        },
       ],
     },
     {

@@ -46,8 +46,8 @@ BK.topic({
       why: "Namespace config của Zanzibar dùng `computed_userset` và `tuple_to_userset` cho hai kiểu suy diễn này.",
     },
     {
-      t: "**Kiểm quyền có thể lan ra nhiều bước**: group chứa group khác thì một check phải đi qua cả chuỗi lồng nhau.",
-      why: "Bài báo Zanzibar nêu việc đệ quy qua nhóm lồng nhau là thách thức chính về độ trễ.",
+      t: "**Kiểm quyền đi qua nhiều bước**: group chứa group khác thì một check phải đi qua cả chuỗi.",
+      why: "Nhóm lồng nhau làm một check lan ra nhiều bước. Bài báo Zanzibar nêu việc đệ quy qua nhóm lồng nhau là thách thức chính về độ trễ.",
     },
     {
       t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
@@ -56,7 +56,10 @@ BK.topic({
     "Quy mô bài báo: hơn hai nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
   ],
   tips: [
-    "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên (kiểm quyền ở gateway hay service: xem `auth`).",
+    {
+      t: "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên.",
+      why: "RBAC đơn giản và đủ khi quyền chỉ phụ thuộc vai trò. Quyền theo quan hệ với từng tài nguyên làm số vai trò bùng nổ. Kiểm quyền ở gateway hay service: xem `auth`.",
+    },
   ],
   cards: [
     ["Khi nào RBAC không đủ?", "Khi quyền phụ thuộc quan hệ với từng tài nguyên (chủ sở hữu, người được chia sẻ), số vai trò sẽ bùng nổ."],

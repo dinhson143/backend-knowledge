@@ -31,7 +31,10 @@ BK.topic({
       t: "**Branch misprediction**: CPU chạy trước theo hướng đã đoán; đoán sai thì bỏ phần đã làm và nạp lại, mất hàng chục chu kỳ (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
       why: "Phần chạy trước là việc thừa nên phải xoá, và CPU nạp lại từ đầu nhánh đúng.",
     },
-    "**Cách đoán**: nhánh lùi (vòng lặp) đoán có nhảy, nhánh tiến (`if`) đoán không nhảy. Bộ đoán hiện đại theo dõi lịch sử từng nhánh (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
+    {
+      t: "**Cách đoán**: nhánh lùi (vòng lặp) đoán nhảy, nhánh tiến (`if`) đoán không nhảy.",
+      why: "Bộ đoán hiện đại còn theo dõi lịch sử từng nhánh (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
+    },
     "Chỉ nhánh phụ thuộc dữ liệu là không thể đoán (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     {
       t: "**Dữ liệu đã sort**: `x >= 128` đổi hướng một lần nên gần như luôn đoán đúng; dữ liệu ngẫu nhiên sai khoảng một nửa.",

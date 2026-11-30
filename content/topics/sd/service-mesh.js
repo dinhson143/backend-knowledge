@@ -59,7 +59,7 @@ BK.topic({
     },
     {
       t: "**Ambient mode** của Istio bỏ sidecar: ztunnel mỗi node lo L4 và mTLS, waypoint proxy chỉ thêm khi cần L7.",
-      why: "Pod không cần sidecar mới vào mesh được (https://istio.io/latest/docs/ambient/overview/).",
+      why: "Sidecar buộc mỗi pod chạy thêm một proxy riêng. Ambient dời phần L4 và mTLS sang ztunnel dùng chung trên node, nên pod không cần sidecar vẫn vào mesh được. Proxy L7 tốn hơn nên chỉ dựng waypoint cho workload thật sự cần (https://istio.io/latest/docs/ambient/overview/).",
     },
     {
       t: "**Không đáng** khi: ít service, một ngôn ngữ đã có thư viện tốt, hoặc nền tảng đã cung cấp sẵn tính năng.",

@@ -34,7 +34,7 @@ BK.topic({
   points: [
     {
       t: "**Rẻ vì stack**: OS thread có stack cố định (Linux thường 2 MB), goroutine vài KB, co giãn. Virtual thread để stack chunk trong heap.",
-      why: "Cỡ stack thread theo pthread_create(3) (https://man7.org/linux/man-pages/man3/pthread_create.3.html).",
+      why: "Stack OS thread phải cấp đủ trước vì kernel không co giãn được theo nhu cầu, nên mỗi thread tốn cỡ MB địa chỉ. Goroutine cấp vài KB rồi tự lớn khi gọi sâu, nên một process chứa được hàng trăm nghìn cái (https://man7.org/linux/man-pages/man3/pthread_create.3.html).",
     },
     {
       t: "**Rẻ vì chuyển trong user space**: runtime lưu vài thanh ghi, không syscall, không scheduler kernel.",
@@ -45,8 +45,8 @@ BK.topic({
       why: "Một số thao tác filesystem không unmount được, JDK bù bằng cách tạm thêm platform thread.",
     },
     {
-      t: "**Pinning**: JDK 21 ghim `synchronized`, native. **JDK 24 (JEP 491)** gỡ ghim `synchronized`; vẫn ghim khi native callback Java rồi chặn, nạp class, class initializer.",
-      why: "Lời khuyên thay `synchronized` bằng `ReentrantLock` chỉ còn đúng với JDK 21–23 (https://openjdk.org/jeps/444; https://openjdk.org/jeps/491).",
+      t: "**Pinning**: virtual thread bị ghim vào carrier thread nên không unmount được. **JDK 24 (JEP 491)** gỡ ghim `synchronized`.",
+      why: "JDK 21 ghim khi trong `synchronized` hoặc native. Từ JDK 24 vẫn ghim khi native callback Java rồi chặn, khi nạp class và trong class initializer. Lời khuyên thay `synchronized` bằng `ReentrantLock` chỉ còn đúng với JDK 21–23 (https://openjdk.org/jeps/444; https://openjdk.org/jeps/491).",
     },
     {
       t: "**Không phải thread nhanh hơn**: thêm green thread vượt số core không tăng throughput cho việc CPU-bound.",

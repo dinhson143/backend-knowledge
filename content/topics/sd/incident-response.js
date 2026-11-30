@@ -46,8 +46,8 @@ BK.topic({
       why: "Hệ thống đang chạy tốt thường tiếp tục tốt cho tới khi có thứ tác động vào nó.",
     },
     {
-      t: "**Ba lỗi của sự cố không quản lý**: tập trung kỹ thuật quá hẹp, giao tiếp kém, và freelancing (thay đổi không báo trước).",
-      why: "Ví dụ một lần deploy chưa kiểm tra mà trưởng nhóm xử lý không biết có thể làm sự cố tệ hơn.",
+      t: "**Ba lỗi khi không quản lý**: sự cố bị tập trung kỹ thuật quá hẹp, giao tiếp kém và freelancing.",
+      why: "Freelancing là thay đổi không báo trước. Ví dụ một lần deploy chưa kiểm tra mà trưởng nhóm xử lý không biết có thể làm sự cố tệ hơn.",
     },
     {
       t: "**Tài liệu trạng thái sự cố** nhiều người cùng sửa, tin quan trọng ở đầu. **Bàn giao** chỉ xong khi người nhận xác nhận rõ.",
@@ -63,7 +63,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời \"15 phút đầu\" bằng thứ tự: tuyên bố và giao vai, giảm thiểu, kiểm tra thay đổi gần đây, rồi mới tìm gốc.",
+    {
+      t: "Trả lời \"15 phút đầu\" theo thứ tự: tuyên bố và giao vai, giảm thiểu, kiểm tra thay đổi gần đây, rồi tìm gốc.",
+      why: "Mục tiêu đầu tiên là dừng thiệt hại, không phải hiểu nguyên nhân. Giao vai trước để mọi người không làm chồng chéo, và thay đổi gần đây là nghi phạm đầu tiên vì rẻ nhất để kiểm tra.",
+    },
   ],
   cards: [
     ["Sự cố lúc 2h sáng: 15 phút đầu làm gì?", "Tuyên bố sự cố, chỉ định chỉ huy và nhóm sửa, giảm thiểu tác động, rồi kiểm tra thay đổi gần đây."],

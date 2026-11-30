@@ -132,7 +132,7 @@ BK.topic({
     {
       title: "Khi nào không chọn DynamoDB",
       points: [
-        "**Query ad-hoc, báo cáo, join nhiều chiều** — không có join và query planner; đổ sang warehouse qua stream hoặc export.",
+        "**Query ad-hoc, báo cáo, join** — DynamoDB không có join và query planner; đổ sang warehouse qua stream hoặc export.",
         {
           t: "**Item cần lớn hơn 400 KB** — lưu file ở S3, item chỉ giữ metadata và key S3.",
           why: "Item to còn tốn RCU/WCU theo từng 4 KB và 1 KB.",

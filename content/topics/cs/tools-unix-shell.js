@@ -33,12 +33,15 @@ BK.topic({
       t: "**EOF và SIGPIPE**: mọi đầu ghi đóng thì `read` trả 0; mọi đầu đọc đóng thì `write` nhận `SIGPIPE`. Vì vậy `... | head -n 1` dừng lệnh trước (https://man7.org/linux/man-pages/man7/pipe.7.html).",
       why: "Không có tín hiệu này thì lệnh ghi cứ chờ mãi một pipe không còn ai đọc.",
     },
-    "**Redirect**: `> file` ghi, `>> file` ghi thêm, `< file` đọc, `2>` chuyển stderr. Shell mở file trước khi chạy lệnh nên `sudo echo 3 > f` vẫn lỗi quyền; dùng `echo 3 | sudo tee f` (https://missing.csail.mit.edu/2020/course-shell/).",
+    {
+      t: "**Redirect**: `> file` ghi, `>> file` ghi thêm, `< file` đọc, `2>` chuyển stderr.",
+      why: "Shell mở file trước khi chạy lệnh, bằng quyền của người dùng, nên `sudo echo 3 > f` vẫn lỗi quyền; dùng `echo 3 | sudo tee f` (https://missing.csail.mit.edu/2020/course-shell/).",
+    },
     "**xargs** chạy lệnh với stdin làm đối số. Tên file có khoảng trắng cần `find -print0 | xargs -0` hoặc `xargs -d '\\n'` (https://missing.csail.mit.edu/2020/shell-tools/).",
     "**ssh**: `ssh user@host lệnh` chạy lệnh từ xa và pipe hoạt động cả hai chiều. Đăng nhập bằng cặp khoá (`ssh-keygen -t ed25519`), server kiểm `.ssh/authorized_keys` (https://missing.csail.mit.edu/2020/command-line/).",
     {
-      t: "**Job control**: `Ctrl-C` gửi `SIGINT`, `Ctrl-Z` tạm dừng, `bg` và `fg` đưa job xuống nền hoặc lên trước, `nohup` giữ job sống khi đóng terminal (https://missing.csail.mit.edu/2020/command-line/).",
-      why: "Job nền nhận `SIGHUP` khi terminal đóng; `nohup` hoặc `disown` chặn việc đó.",
+      t: "**Job control**: `Ctrl-C` gửi `SIGINT`, `Ctrl-Z` tạm dừng, `bg`/`fg` đưa job xuống nền hoặc lên trước.",
+      why: "Job nền nhận `SIGHUP` khi terminal đóng; `nohup` hoặc `disown` chặn việc đó nên job sống tiếp (https://missing.csail.mit.edu/2020/command-line/).",
     },
   ],
   sections: [

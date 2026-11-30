@@ -25,7 +25,7 @@ BK.topic({
     rows: [
       {
         cells: ["Text", "Mã máy của chương trình", "Suốt đời process, chỉ đọc + thực thi"],
-        why: "Chỉ đọc để ghi nhầm vào code bị segfault ngay; nhiều process dùng chung trang. Dòng `r-xp` trong maps (https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html).",
+        why: "Chỉ đọc để ghi nhầm vào code thì bị segfault ngay, và nhiều process chạy cùng chương trình dùng chung các trang này nên tiết kiệm RAM. Trong maps vùng này hiện là dòng `r-xp`, tức đọc và thực thi, không ghi (https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html).",
       },
       {
         cells: ["Data / BSS", "Biến global và `static`", "Suốt đời process"],
@@ -79,7 +79,7 @@ BK.topic({
         rows: [
           {
             cells: ["C / C++", "Biến cục bộ, mảng cố định", "Mọi thứ từ `malloc`/`new`", "`SIGSEGV`, process chết"],
-            why: "Không có runtime kiểm tra độ sâu.",
+            why: "Không có runtime kiểm tra độ sâu lời gọi, nên chạm biên stack là truy cập trang không map. Kernel gửi `SIGSEGV` và process chết ngay, không có exception để bắt.",
           },
           {
             cells: ["Java", "Kiểu nguyên thuỷ và **tham chiếu**", "Mọi object, mọi mảng", "`StackOverflowError`"],
@@ -102,7 +102,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi \"object nằm ở đâu\" thì tách biến với thứ nó trỏ tới: Java, Python, JS gần như luôn là tham chiếu trên stack, object trên heap.",
+    {
+      t: "Hỏi \"object nằm ở đâu\" thì tách biến với thứ nó trỏ tới.",
+      why: "Java, Python, JS gần như luôn để tham chiếu trên stack và object trên heap.",
+    },
     "Viết DFS thì nói luôn: cây có thể sâu 10⁵ tầng thì dùng **stack tường minh**.",
   ],
   cards: [

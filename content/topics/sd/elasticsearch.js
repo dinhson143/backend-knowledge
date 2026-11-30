@@ -55,8 +55,8 @@ BK.topic({
           why: "`wait_for` chờ lần refresh kế tiếp; `true` ép refresh ngay, tạo segment tí hon phải merge sau.",
         },
         {
-          t: "**Nạp lô lớn**: tăng `refresh_interval` hoặc tắt (`-1`) trong lúc nạp, xong thì bật lại (https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed).",
-          why: "Ít refresh thì ít segment nhỏ, nạp nhanh hơn.",
+          t: "**Nạp lô lớn**: tăng `refresh_interval` hoặc tắt (`-1`) trong lúc nạp, xong thì bật lại.",
+          why: "Mỗi lần refresh tạo một segment nhỏ để dữ liệu mới tìm thấy được. Ít refresh thì ít segment nhỏ phải merge nên nạp nhanh hơn, đổi lại dữ liệu mới chưa tìm thấy cho tới khi bật lại (https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed).",
         },
       ],
     },

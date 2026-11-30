@@ -26,7 +26,7 @@ BK.topic({
   },
   points: [
     "**Vẽ ra 3 node** trước khi code: mỗi phép gán `x.next = y` là xoá một mũi tên và vẽ mũi tên mới.",
-    { t: "**Thứ tự gán quyết định đúng sai**: lưu `nxt = cur.next` trước, rồi mới ghi đè `cur.next`.", why: "Ghi đè trước thì không còn tham chiếu nào tới phần sau, list bị cắt." },
+    { t: "**Thứ tự gán là then chốt**: lưu `nxt = cur.next` trước, rồi mới ghi đè `cur.next`.", why: "Ghi đè trước thì không còn tham chiếu nào tới phần sau, list bị cắt." },
     "**Điều kiện dừng**: `while cur` khi xử lý mọi node, `while cur.next` khi cần đứng ở node trước node cần sửa.",
     "Nhanh–chậm và cycle đã có template trong `dsa-two-pointers`; LRU cache bằng doubly linked list ở `dsa-design-ds`.",
   ],

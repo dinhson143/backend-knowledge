@@ -48,7 +48,7 @@ BK.topic({
       why: "OOM kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Memory không nén được nên đặt request sát limit; cgroup bên dưới ở bài `container-basics`.",
     },
     {
-      t: "**QoS class quyết định ai bị evict trước**: BestEffort → Burstable → Guaranteed (mọi container CPU và memory request = limit).",
+      t: "**QoS class quyết định evict trước**: BestEffort → Burstable → Guaranteed (mọi container CPU và memory request = limit).",
       why: "Khi evict vì thiếu tài nguyên, chỉ pod vượt requests mới là ứng viên (https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/). Không khai requests là tự vào nhóm bị đuổi đầu tiên.",
     },
     {

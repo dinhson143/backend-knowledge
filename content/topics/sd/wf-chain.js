@@ -53,8 +53,8 @@ BK.topic({
       why: "Thêm instance cho tầng nghẽn chỉ giúp khi việc chia được và hệ thống phía sau chịu thêm tải.",
     },
     {
-      t: "**Backpressure**: queue chỉ đỡ đợt tăng ngắn; việc vào nhanh hơn tầng sau xử lý thì queue phình mãi, nên bắt producer chậm lại (https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters).",
-      why: "Giới hạn việc mỗi tầng nhận cùng lúc. Đo độ dài queue từng tầng để thấy tầng nào nghẽn.",
+      t: "**Backpressure**: việc vào nhanh hơn tầng sau xử lý thì queue phình mãi, nên bắt producer chậm lại.",
+      why: "Queue chỉ đỡ được đợt tăng ngắn. Giới hạn việc mỗi tầng nhận cùng lúc, và đo độ dài queue từng tầng để thấy tầng nào nghẽn (https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters).",
     },
     {
       t: "**Message trùng**: filter gửi kết quả xong rồi chết trước khi báo hoàn thành thì retry gửi lại kết quả. Mỗi filter phải **idempotent**.",
@@ -69,8 +69,8 @@ BK.topic({
       why: "Một tầng xử lý song song không theo key là đủ phá thứ tự đã giữ ở tầng trước.",
     },
     {
-      t: "**Ngữ cảnh**: filter chạy độc lập nên message phải mang đủ ngữ cảnh; đọc state ngoài thì mỗi tầng tốn một lượt tải và ghi.",
-      why: "Mang mọi thứ trong message thì message to; đọc DB mỗi tầng thì DB thành tầng nghẽn chung.",
+      t: "**Ngữ cảnh**: filter chạy độc lập nên message phải mang đủ ngữ cảnh, không bắt mỗi tầng đọc state ngoài.",
+      why: "Đọc state ngoài thì mỗi tầng tốn một lượt tải và ghi, DB thành tầng nghẽn chung. Mang mọi thứ trong message thì message to.",
     },
     "Gắn một **tracking id** cho mỗi item và ghi vào log mọi tầng, để thấy item kẹt ở bước nào.",
   ],
