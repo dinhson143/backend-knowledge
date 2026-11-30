@@ -35,7 +35,7 @@ BK.topic({
     },
     {
       t: "**Tuple trong heap bằng nhau ở phần đầu** thì so phần tử kế. Thêm số đếm `(prio, count, task)` để không phải so hai object.",
-      why: "Object không định nghĩa `<` sẽ làm `heappush` ném `TypeError` (https://docs.python.org/3/library/heapq.html, mục Priority Queue Implementation Notes).",
+      why: "Docs `heapq`: so tuple hỏng khi priority bằng nhau mà task không so được; số đếm làm trọng tài (https://docs.python.org/3/library/heapq.html).",
     },
     {
       t: "**`nlargest(k, xs)` hợp khi k nhỏ** — k gần n thì `sorted()` nhanh hơn; k = 1 dùng `max()`.",

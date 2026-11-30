@@ -34,11 +34,11 @@ BK.topic({
     },
     {
       t: "**`match` (3.10)** khớp theo cấu trúc: dict, sequence, class, kèm `if` guard. Mapping pattern khớp khi đủ key cần, **key thừa vẫn khớp**.",
-      why: "PEP 634 định nghĩa mapping pattern bỏ qua key không nêu (https://peps.python.org/pep-0634/). Hướng dẫn: https://peps.python.org/pep-0636/.",
+      why: "PEP 634: mapping pattern khớp khi mọi key nêu trong pattern có trong subject (https://peps.python.org/pep-0634/). Hướng dẫn: https://peps.python.org/pep-0636/.",
     },
     {
       t: "**Bẫy `case RED:`** — tên trần là **capture pattern**, khớp mọi giá trị. So hằng thì viết tên có chấm: `case Color.RED:`.",
-      why: "Capture đặt trước case khác làm interpreter báo `SyntaxError: name capture 'RED' makes remaining patterns unreachable` (https://peps.python.org/pep-0636/).",
+      why: "PEP 636 yêu cầu hằng là tên có chấm (https://peps.python.org/pep-0636/). Chạy trên 3.14.6, capture đứng trước case khác báo `SyntaxError: name capture 'RED' makes remaining patterns unreachable`.",
     },
     "**Chuỗi không khớp sequence pattern** — `case [cmd, *args]` không khớp `\"mv a b\"`; `str`, `bytes`, `bytearray` bị loại riêng (https://peps.python.org/pep-0634/).",
     "**`any()`/`all()` với generator** dừng sớm ở phần tử quyết định: `any(x < 0 for x in xs)` (https://docs.python.org/3/library/functions.html).",

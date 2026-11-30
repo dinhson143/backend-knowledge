@@ -23,7 +23,7 @@ BK.topic({
       ["Compile", "AST thành code object chứa bytecode", "`compile()`, `dis`"],
       { cells: ["Cache", "Ghi `.pyc` cho module được import", "`__pycache__`, `py_compile`"], why: "Script chạy thẳng từ command line không được cache (https://docs.python.org/3/tutorial/modules.html)." },
       ["Eval loop", "Chạy từng lệnh trên value stack", "`dis.dis(f)`"],
-      { cells: ["Specialize (3.11+)", "Thay lệnh chung bằng lệnh theo kiểu", "`dis.dis(f, adaptive=True)`"], why: "Dựa trên type stability: phần lớn code gặp cùng kiểu dữ liệu lặp đi lặp lại (https://peps.python.org/pep-0659/)." },
+      { cells: ["Specialize (3.11+)", "Thay lệnh chung bằng lệnh theo kiểu", "`dis.dis(f, adaptive=True)`"], why: "Lệnh chạy đủ số lần thì được specialize theo kiểu gặp được; đoán sai thì quay về dạng chung (https://peps.python.org/pep-0659/)." },
       { cells: ["JIT (thử nghiệm)", "Dịch đoạn nóng ra mã máy", "`PYTHON_JIT=1`, `sys._jit`"], why: "Có trong bản chính thức Windows, macOS của 3.14, không khuyên dùng production (https://docs.python.org/3/whatsnew/3.14.html)." },
     ],
   },
