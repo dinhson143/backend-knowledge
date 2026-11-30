@@ -172,7 +172,7 @@ BK.problem({
       q: "Một bài viral bị đọc hàng triệu lần?",
       bad: "Đọc thẳng Posts DB.",
       good: "Cache post trong Redis.",
-      great: "Cache post + nhân bản key nóng ra nhiều node (post:88#1..N) để chia tải đọc.",
+      great: "Cache post + key salting cho key nóng (`post:88#1..N`) rải ra nhiều node để chia tải đọc.",
       why: {
         bad: "Mọi lượt xem chạm cùng một row, vượt giới hạn một partition (DynamoDB ~3,000 RCU/partition).",
         good: "Redis hấp thụ phần lớn lượt đọc. Nhưng `post:88` vẫn nằm trên một node, node đó nghẽn khi bài viral (hot key).",

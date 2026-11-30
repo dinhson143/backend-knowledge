@@ -41,7 +41,7 @@ BK.topic({
       t: "**Stampede** — key nóng hết hạn, nghìn request cùng xuống DB. Sửa: **single flight**, chỉ một request nạp lại.",
       why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
     },
-    "**Hot key** — một key nằm trên một node, thêm node không giúp. Sửa: nhân bản key (`key#0..N`).",
+    "**Hot key** — một key nằm trên một node, thêm node không giúp. Sửa: key salting (`key#0..N`), mỗi bản nằm một node.",
     {
       t: "**Consistency** — update DB xong thì **xoá** cache, đừng ghi đè. TTL ngắn làm lưới an toàn.",
       why: "Hai request ghi cùng lúc có thể đặt giá trị cũ đè lên giá trị mới. Xoá thì lần đọc sau lấy bản mới.",
@@ -76,7 +76,7 @@ BK.topic({
     ],
     [
       "Xử lý hot key thế nào?",
-      "Nhân bản key ra nhiều node, thêm cache in-process, rate limit.",
+      "Key salting (`key#0..N`) rải ra nhiều node, thêm cache in-process, rate limit.",
     ],
   ],
 });
