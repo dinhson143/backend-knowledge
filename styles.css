@@ -671,3 +671,17 @@ main p, .points li, .tips li, .qa details > div { max-width: 68ch; }
 .story .panel:nth-child(n) b { color: var(--muted); font-weight: 600; }
 .why-hld { border-left: 2px solid var(--border); }
 .why-hld b { color: var(--muted); }
+
+/* ── Sim flow trên màn hẹp (D280): giữ cuộn ngang để nhãn đọc được, nhưng có bóng mép + dòng gợi ý;
+   engine tự cuộn tới node của bước đang xem. Nút điều khiển nằm ngay dưới sơ đồ ── */
+.sim-stage + .sim-hint + .sim-ctrl { margin-top: 10px; }
+.sim-hint { display: none; margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.sim-stage {
+  background:
+    linear-gradient(to right, var(--bg) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right / 12px 100% no-repeat scroll,
+    var(--bg);
+}
+@media (max-width: 640px) { .sim-hint { display: block; } }
