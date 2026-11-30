@@ -147,7 +147,7 @@ BK.problem({
       q: "Scale hàng triệu doc?",
       bad: "Một server giữ mọi doc.",
       good: "Nhiều server + pub/sub chuyển op giữa các server.",
-      great: "Consistent hashing docId → server (ZooKeeper quản lý membership): người cùng doc về cùng server để OT tại một chỗ; lease + fencing token theo doc khi đổi chủ, client gửi lại op chưa ack.",
+      great: "Consistent hashing docId → server (ZooKeeper quản lý membership): người cùng doc về cùng server để OT tại một chỗ; đổi chủ thì lease + fencing token, client gửi lại op chưa ack.",
       why: {
         bad: "Một máy giới hạn RAM và kết nối, lại là single point of failure.",
         good: "Nhiều server chia tải. Nhưng OT cần một thứ tự duy nhất mỗi doc, nhiều server cùng nhận op phải phối hợp qua mạng, chậm và phức tạp.",
