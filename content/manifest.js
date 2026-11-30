@@ -175,6 +175,7 @@
     "content/sims/saga.js",
     "content/sims/outbox.js",
     "content/sims/durable-replay.js",
+    "content/sims/fan-out-join.js",
     "content/sims/realtime.js",
     "content/sims/long-task.js",
     "content/sims/deadlock.js",

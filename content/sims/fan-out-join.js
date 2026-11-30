@@ -1,0 +1,115 @@
+BK.sim({
+  id: "fan-out-join",
+  title: "Fan-out/fan-in: ba điều kiện xong của join",
+  topics: ["wf-fan-out-fan-in"],
+  scenario: "Trang so sánh giá hỏi 5 nhà cung cấp cùng lúc, và NCC D không trả lời.",
+  context: "Aggregator gom câu trả lời theo correlation id `q42`; **điều kiện xong** quyết định khi nào nó trả kết quả cho client. Theo dõi dòng đếm dưới Aggregator và nhánh D trong từng variant.",
+  nodes: [
+    { id: "cli", x: 110, y: 60, label: "Client" },
+    { id: "agg", x: 420, y: 60, label: "Aggregator (join)", w: 190 },
+    { id: "a", x: 90, y: 230, label: "NCC A", w: 120 },
+    { id: "b", x: 245, y: 230, label: "NCC B", w: 120 },
+    { id: "c", x: 400, y: 230, label: "NCC C", w: 120 },
+    { id: "d", x: 555, y: 230, label: "NCC D", w: 120 },
+    { id: "e", x: 710, y: 230, label: "NCC E", w: 120 },
+  ],
+  h: 290,
+  variants: [
+    {
+      name: "Wait for all",
+      steps: [
+        {
+          note: "Client hỏi giá; Aggregator gửi cùng lúc tới 5 nhà cung cấp.",
+          msgs: [["cli", "agg", "so sánh giá"], { par: [["agg", "a", "giá?"], ["agg", "b", "giá?"], ["agg", "c", "giá?"], ["agg", "d", "giá?"], ["agg", "e", "giá?"]] }],
+          set: { agg: "q42: 0/5" },
+          detail: "Mỗi request mang `q42` và số nhánh dự kiến là 5. Counter nằm ở kho chung, không trong RAM của một worker.",
+        },
+        {
+          note: "Bốn nhánh trả lời, counter lên 4/5.",
+          msgs: [{ par: [["a", "agg", "320k", "ok"], ["b", "agg", "305k", "ok"], ["c", "agg", "298k", "ok"], ["e", "agg", "330k", "ok"]] }],
+          set: { agg: "q42: 4/5", a: "320k", b: "305k", c: "298k", e: "330k" },
+          detail: "Đã có đủ dữ liệu để trả trang, nhưng điều kiện xong là **mọi nhánh** đã trả lời.",
+        },
+        {
+          note: "NCC D treo, join đứng chờ nhánh cuối.",
+          set: { d: "treo" },
+          bad: ["d"],
+          detail: "Wait for all chờ đủ mọi câu trả lời (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html). Bốn giá đã về nằm yên trong state của join.",
+        },
+        {
+          note: "Hết timeout của request, client nhận lỗi dù đã có 4 giá.",
+          msgs: [["agg", "cli", "504 sau 10s", "err"]],
+          set: { agg: "q42: 4/5, hết giờ" },
+          bad: ["agg"],
+          lesson: "Wait for all làm cả lượt chậm bằng nhánh chậm nhất, nên vẫn phải có timeout và chính sách cho nhánh thiếu.",
+          detail: "Thời gian của lượt bằng nhánh chậm nhất. Không có timeout thì join treo mãi.",
+        },
+      ],
+    },
+    {
+      name: "Time out",
+      steps: [
+        {
+          note: "Aggregator gửi tới 5 nhánh và đặt hạn chờ 2 giây.",
+          msgs: [["cli", "agg", "so sánh giá"], { par: [["agg", "a", "giá?"], ["agg", "b", "giá?"], ["agg", "c", "giá?"], ["agg", "d", "giá?"], ["agg", "e", "giá?"]] }],
+          set: { agg: "q42: 0/5, hạn 2s" },
+          detail: "Hạn chờ được chọn trước theo trải nghiệm chấp nhận được, không theo nhánh chậm nhất.",
+        },
+        {
+          note: "Bốn nhánh về trong hạn.",
+          msgs: [{ par: [["a", "agg", "320k", "ok"], ["b", "agg", "305k", "ok"], ["c", "agg", "298k", "ok"], ["e", "agg", "330k", "ok"]] }],
+          set: { agg: "q42: 4/5", a: "320k", b: "305k", c: "298k", e: "330k" },
+          detail: "Counter ghi từng câu trả lời theo `q42`.",
+        },
+        {
+          note: "Hết 2 giây: Aggregator gộp 4 giá đã có, đánh dấu D thiếu.",
+          msgs: [["agg", "cli", "4 giá, D: không có", "ok"]],
+          set: { agg: "q42 đóng: 4/5", d: "chưa về" },
+          good: ["agg"],
+          detail: "Hết giờ thì quyết định với những gì đã về (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html). UI ghi rõ một nhà cung cấp không có giá.",
+        },
+        {
+          note: "D trả lời muộn, Aggregator bỏ qua vì `q42` đã đóng.",
+          msgs: [["d", "agg", "350k (muộn)", "warn"]],
+          set: { agg: "q42 đóng, bỏ câu muộn", d: "350k muộn" },
+          lesson: "Time out đổi kết quả đầy đủ lấy thời gian trả lời cố định; câu về muộn phải được nhận ra theo correlation id và bỏ.",
+          detail: "Không có correlation id thì câu muộn của `q42` có thể bị gộp nhầm vào lượt sau.",
+        },
+      ],
+    },
+    {
+      name: "First best",
+      nodes: [
+        { id: "cli", x: 110, y: 60, label: "Client" },
+        { id: "agg", x: 420, y: 60, label: "Aggregator (join)", w: 190 },
+        { id: "a", x: 90, y: 230, label: "Nguồn A", w: 120 },
+        { id: "b", x: 245, y: 230, label: "Nguồn B", w: 120 },
+        { id: "c", x: 400, y: 230, label: "Nguồn C", w: 120 },
+        { id: "d", x: 555, y: 230, label: "Nguồn D", w: 120 },
+        { id: "e", x: 710, y: 230, label: "Nguồn E", w: 120 },
+      ],
+      steps: [
+        {
+          note: "Năm nguồn giữ cùng dữ liệu; Aggregator hỏi cả năm.",
+          msgs: [["cli", "agg", "tra mã SP-7"], { par: [["agg", "a", "SP-7?"], ["agg", "b", "SP-7?"], ["agg", "c", "SP-7?"], ["agg", "d", "SP-7?"], ["agg", "e", "SP-7?"]] }],
+          set: { agg: "q43: chờ câu đầu" },
+          detail: "Câu trả lời nào cũng đúng như nhau, nên chỉ cần câu nhanh nhất.",
+        },
+        {
+          note: "Nguồn C về đầu tiên, Aggregator trả ngay cho client.",
+          msgs: [["c", "agg", "SP-7: còn 12", "ok"], ["agg", "cli", "còn 12", "ok"]],
+          set: { agg: "q43 đóng sau câu đầu", c: "nhanh nhất" },
+          good: ["agg"],
+          detail: "Chỉ lấy câu trả lời nhanh nhất, bỏ qua phần còn lại (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html).",
+        },
+        {
+          note: "Các câu về sau bị bỏ.",
+          msgs: [{ par: [["a", "agg", "còn 12", "warn"], ["b", "agg", "còn 12", "warn"], ["e", "agg", "còn 12", "warn"]] }],
+          set: { agg: "bỏ câu sau", d: "vẫn đang chạy" },
+          lesson: "First best cho latency của nhánh nhanh nhất, đổi lại gửi 5 request cho một câu trả lời.",
+          detail: "Các nhánh còn lại vẫn tốn tài nguyên tới khi xong, kể cả D đang chạy. Huỷ được thì huỷ, không thì chấp nhận tải gấp nhiều lần.",
+        },
+      ],
+    },
+  ],
+});
