@@ -53,7 +53,7 @@ BK.topic({
       why: "Partition hoán đổi trong mảng nhưng stack đệ quy vẫn tốn O(log n). Pivot tệ đẩy lên O(n²).",
     },
     "**Selection / Insertion / Bubble sort**: O(n²). Insertion vẫn nhanh trên mảng gần sắp xếp vì vòng trong dừng sớm.",
-    "**Linear search** O(n), **binary search** O(log n) nhưng cần sort O(n log n) trước, chỉ đáng khi tra nhiều lần.",
+    "**Linear search** O(n) (https://docs.python.org/3/builtins/time-complexity.html), **binary search** O(log n) nhưng cần sort O(n log n) trước, chỉ đáng khi tra nhiều lần (https://docs.python.org/3/library/bisect.html).",
     {
       t: "+ Pattern hay gặp thêm: Two pointers, Sliding window, Prefix sum, Monotonic stack, Topological sort, Union-Find.",
       why: "Chúng biến O(n²) thành O(n) bằng cách tái dùng việc đã làm. Topo sort và Union-Find giải bài phụ thuộc và nhóm liên thông.",
