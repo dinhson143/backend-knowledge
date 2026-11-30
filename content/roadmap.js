@@ -40,6 +40,7 @@ window.ROADMAP = [
       { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "idempotency"] },
       { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus"] },
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "wf-chain", "wf-fan-out-fan-in", "wf-map-batch", "wf-branch-wait", "wf-dag", "outbox-cdc", "durable-execution"] },
+      { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime"] },
     ] },
   { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, và giữ dữ liệu nhất quán giữa các service.",
     parts: [
