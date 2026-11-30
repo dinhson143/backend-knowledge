@@ -10,7 +10,7 @@ BK.topic({
     why: "OS có thể chuyển thread giữa hai lệnh bất kỳ, nên một core vẫn có race condition. Lock trong process không thấy được ở process khác.",
   },
   story: {
-    problem: "Thread 1 giữ lock A chờ lock B, thread 2 giữ B chờ A: cả hai đứng im mãi, không có lỗi nào.",
+    problem: "Thread 1 giữ lock A chờ lock B, thread 2 giữ B chờ A: cả hai đứng im mãi, không báo lỗi.",
     idea: "Chọn đúng primitive cho từng việc, lấy lock theo thứ tự cố định để không thành vòng chờ.",
     tradeoff: "Lock giảm throughput; nhiều lock lồng nhau thì phải giữ kỷ luật thứ tự, nếu không là deadlock.",
   },

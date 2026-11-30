@@ -6,12 +6,12 @@ BK.topic({
   goal: "Phân biệt static và dynamic link và giải thích vì sao wheel build riêng cho từng nền tảng",
   needs: ["pl-compile-vs-interpret", "os-process-lifecycle"],
   tldr: {
-    t: "Compiler tạo **object file**, **linker** nối chúng và gán địa chỉ thành file chạy được, **loader** nạp file vào bộ nhớ. Thư viện **static** nằm trong file chạy; **dynamic** (shared) được nạp lúc chạy.",
+    t: "Compiler tạo object file; **linker** nối chúng và gán địa chỉ; **loader** nạp file chạy vào bộ nhớ. Thư viện static nằm trong file chạy, dynamic (shared) nạp lúc chạy.",
     why: "Linker làm hai việc: symbol resolution và relocation (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
   },
   story: {
     problem: "Package Python có C extension cài được trên máy này nhưng báo lỗi không nạp được thư viện trên máy khác.",
-    idea: "C extension là shared library gắn với bản Python, kiến trúc CPU và hệ điều hành; tên wheel ghi rõ ba thứ đó.",
+    idea: "C extension là shared library gắn với bản Python, kiến trúc CPU và hệ điều hành; tên wheel ghi rõ cả ba.",
     tradeoff: "Dynamic link nhỏ và vá được một chỗ, nhưng máy chạy phải có đúng thư viện, đúng phiên bản.",
   },
   table: {
@@ -35,7 +35,7 @@ BK.topic({
     },
     "**Relocation**: linker dời symbol từ vị trí tương đối trong file `.o` sang địa chỉ cuối cùng và sửa mọi chỗ tham chiếu (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
     {
-      t: "**Shared object** (`.so`, `.dll` trên Windows) được nạp lúc chương trình khởi động hoặc sau đó bằng `dlopen()`. Trên Linux, dynamic linker `ld-linux.so` làm việc nạp (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+      t: "**Shared object** (`.so`, `.dll` trên Windows) nạp lúc khởi động hoặc sau đó bằng `dlopen()`. Trên Linux, dynamic linker `ld-linux.so` nạp (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
       why: "Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện.",
     },
     {
@@ -43,8 +43,8 @@ BK.topic({
       why: "Lỗi không tìm thấy thư viện lúc chạy là lỗi của bước nạp, không phải lỗi build. Bật `LD_DEBUG` để thấy nó đã tìm ở đâu.",
     },
     {
-      t: "**ABI** (Application Binary Interface): giao diện nhị phân mà mã đã biên dịch dựa vào. Tag ABI của wheel cho biết C extension cần ABI Python nào; `abi3` là stable ABI của CPython (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
-      why: "Extension gọi thẳng vào cấu trúc bên trong của interpreter, nên khác bản Python có thể khác ABI.",
+      t: "**ABI** (Application Binary Interface): giao diện nhị phân của mã biên dịch. Tag ABI của wheel cho biết extension cần ABI Python nào (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
+      why: "Extension gọi thẳng vào cấu trúc bên trong của interpreter, nên khác bản Python có thể khác ABI. `abi3` là stable ABI của CPython.",
     },
     {
       t: "Tên wheel có dạng `tên-phiên bản-python tag-abi tag-platform tag`. Wheel thuần Python dùng `py3-none-any`; C extension gắn với nền tảng như `manylinux_2_28_x86_64` (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",

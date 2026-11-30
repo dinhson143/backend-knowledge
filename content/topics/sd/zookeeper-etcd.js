@@ -6,7 +6,7 @@ BK.topic({
   goal: "Dùng kho cấu hình nhất quán cho leader election, lock và service registry với watch, lease",
   needs: ["consensus"],
   tldr: {
-    t: "**ZooKeeper** và **etcd** là kho key-value nhỏ, nhất quán, chạy consensus. Điểm mạnh là **watch** (nhận thay đổi) và **lease/ephemeral** (khoá tự mất khi chủ chết), không phải dung lượng.",
+    t: "**ZooKeeper** và **etcd** là kho key-value nhỏ, nhất quán, chạy consensus. Điểm mạnh là watch (nhận thay đổi) và lease/ephemeral (khoá tự mất khi chủ chết), không phải dung lượng.",
     why: "Điều phối giữa nhiều process cần một nguồn sự thật chung mà không tự cài consensus; đã có `consensus` giải thích phần bên dưới.",
   },
   story: {
@@ -37,8 +37,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**ZooKeeper bảo đảm** thứ tự cập nhật của client, tính nguyên tử, cùng một cái nhìn trên mọi server, và dữ liệu đã áp dụng được giữ cho tới khi bị ghi đè.",
-      why: "Dịch vụ còn sống khi đa số server còn sống, vì dữ liệu được nhân bản trên một ensemble.",
+      t: "**ZooKeeper bảo đảm** thứ tự cập nhật của client, tính nguyên tử và cùng một cái nhìn trên mọi server.",
+      why: "Dữ liệu đã áp dụng được giữ tới khi bị ghi đè. Dịch vụ còn sống khi đa số server còn sống, vì dữ liệu được nhân bản trên một ensemble.",
     },
     {
       t: "**Lock bằng ZooKeeper**: tạo znode tuần tự và ephemeral; nhỏ số nhất thì giữ khoá, còn lại watch node ngay trước mình.",
@@ -53,11 +53,11 @@ BK.topic({
       why: "Lease hết hạn khi session ngừng làm mới, nên leader chết sẽ mất quyền (https://pkg.go.dev/go.etcd.io/etcd/client/v3/concurrency).",
     },
     {
-      t: "**Revision của etcd là đồng hồ logic toàn cục** sắp mọi cập nhật; `mod_revision` và transaction If/Then/Else cho phép ghi có điều kiện và làm fencing token.",
+      t: "**Revision etcd là đồng hồ logic toàn cục** sắp mọi cập nhật; `mod_revision` và transaction If/Then/Else cho ghi có điều kiện, làm fencing token.",
       why: "Điều kiện so sánh giá trị, phiên bản hoặc revision rồi thực hiện nhánh thành công hoặc thất bại, nguyên tử.",
     },
     {
-      t: "**Đừng lưu dữ liệu ứng dụng**: request tối đa mặc định 1,5 MiB, quota lưu trữ mặc định 2 GiB và gợi ý tối đa 8 GiB.",
+      t: "**Đừng lưu dữ liệu ứng dụng**: request mặc định tối đa 1,5 MiB, quota mặc định 2 GiB, gợi ý tối đa 8 GiB.",
       why: "etcd được thiết kế cho cặp key-value nhỏ kiểu metadata (https://etcd.io/docs/latest/dev-guide/limit/).",
     },
   ],

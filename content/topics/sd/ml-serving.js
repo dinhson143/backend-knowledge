@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn batch hay online inference, gom request bằng dynamic batching và tránh lệch feature",
   needs: ["ml-basics-for-swe", "caching"],
   tldr: {
-    t: "**Model serving** có hai kiểu: **batch** (dự đoán trước, cache kết quả) và **online** (dự đoán khi có request). **Dynamic batching** gom request để dùng phần cứng hiệu quả; **feature store** giữ feature nhất quán giữa train và serve.",
+    t: "**Model serving** có hai kiểu: batch (dự đoán trước, cache) và online (dự đoán khi có request). **Dynamic batching** gom request; feature store giữ feature nhất quán.",
     why: "Batch rẻ nhưng cũ; online tươi nhưng phải đạt latency mọi request (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference).",
   },
   story: {
@@ -18,18 +18,18 @@ BK.topic({
     head: ["Kiểu", "Ưu điểm", "Nhược điểm"],
     rows: [
       {
-        cells: ["Batch (static)", "Kiểm kết quả trước khi đẩy; chi phí dễ đoán", "Chỉ phục vụ kết quả đã cache; cập nhật chậm"],
+        cells: ["Batch (static)", "Kiểm kết quả trước, chi phí dễ đoán", "Chỉ phát kết quả cache, cập nhật chậm"],
         why: "Hợp với model rất chậm, như model mất một giờ cho một dự đoán (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference).",
       },
       {
-        cells: ["Online (dynamic)", "Dự đoán được mẫu mới và mẫu hiếm", "Tốn compute, nhạy latency, cần giám sát nhiều"],
+        cells: ["Online (dynamic)", "Dự đoán cả mẫu mới và mẫu hiếm", "Tốn compute, nhạy latency, cần giám sát"],
         why: "Phải đạt yêu cầu latency ở mọi request; thêm server không phải lúc nào cũng sửa được độ trễ (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference).",
       },
     ],
   },
   points: [
     {
-      t: "**Dynamic batching**: `@serve.batch` của Ray Serve xếp request vào hàng đợi và gọi model một lần với danh sách; hàm phải trả danh sách cùng độ dài (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+      t: "**Dynamic batching**: `@serve.batch` của Ray Serve xếp request vào hàng đợi, gọi model một lần với danh sách, phải trả danh sách cùng độ dài (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
       why: "Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ.",
     },
     {
@@ -42,14 +42,14 @@ BK.topic({
     },
     "**Point-in-time correctness**: Feast sinh tập feature đúng theo thời điểm để dữ liệu tương lai không rò vào lúc train (https://docs.feast.dev/).",
     {
-      t: "**Chống skew**: dùng chung code cho pipeline train và serve; ghi lại feature lúc serve rồi dùng lại lúc train (Rules of ML #32 và #29, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+      t: "**Chống skew**: dùng chung code cho train và serve; ghi feature lúc serve rồi dùng lại lúc train (Rules of ML #32 và #29, https://developers.google.com/machine-learning/guides/rules-of-ml).",
       why: "Feature tính bằng hai đoạn code khác nhau sẽ lệch dần, và model nhận đầu vào khác lúc đã học.",
     },
     {
-      t: "**Rollout model mới**: so điểm model mới với model cũ trước khi người dùng thấy, rồi chỉ chốt khi mọi metric tốt hơn hoặc không tệ đi (Rules of ML #24 và #39, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+      t: "**Rollout model mới**: so điểm với model cũ trước khi người dùng thấy; chốt khi metric không tệ đi (Rules of ML #24 và #39, https://developers.google.com/machine-learning/guides/rules-of-ml).",
       why: "Metric offline chỉ là proxy; thí nghiệm trên traffic thật là thước đo cuối.",
     },
-    "**Độ tươi**: hỏi hiệu năng giảm bao nhiêu nếu model cũ một ngày; câu trả lời quyết định tần suất train và kiểu serving (Rules of ML #8, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    "**Độ tươi**: hỏi hiệu năng giảm bao nhiêu nếu model cũ một ngày: đáp án chọn tần suất train, kiểu serving (Rules of ML #8, https://developers.google.com/machine-learning/guides/rules-of-ml).",
   ],
   sections: [
     {

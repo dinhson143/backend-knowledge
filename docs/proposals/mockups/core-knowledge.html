@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Kiến thức cốt lõi, 6 kiểu trình bày</title>
+<style>
+:root{--sans:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+--bg:#f7f7f5;--surface:#fff;--surface-2:#f0efeb;--text:#24231f;--muted:#6b6a66;--text-2:#4a4944;--border:#e3e1db;--border-strong:#8d8b85;--on-accent:#fff;
+--accent:#2d62e0;--accent-soft:#e6edfc;--added:#0f7a55;--added-soft:#e1f3ec;--fix:#9a4708;--fix-soft:#fdf0dc;--err:#b02e2e;--err-soft:#fbe5e5;--radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--surface:#1c1c1c;--surface-2:#262626;--text:#ececea;--muted:#9b9a95;--text-2:#c9c8c3;--border:#2f2f2d;--border-strong:#6e6d68;--on-accent:#111;--accent:#7aa2ff;--accent-soft:#1e2a45;--added:#5fd3a3;--added-soft:#15322a;--fix:#f2b25c;--fix-soft:#3a2a14;--err:#ff7b7b;--err-soft:#3a1c1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--surface:#1c1c1c;--surface-2:#262626;--text:#ececea;--muted:#9b9a95;--text-2:#c9c8c3;--border:#2f2f2d;--border-strong:#6e6d68;--on-accent:#111;--accent:#7aa2ff;--accent-soft:#1e2a45;--added:#5fd3a3;--added-soft:#15322a;--fix:#f2b25c;--fix-soft:#3a2a14;--err:#ff7b7b;--err-soft:#3a1c1c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans)}
+code{font:.88em var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:24px;margin:0 0 4px}
+.lead{color:var(--text-2);margin:0 0 16px;max-width:70ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+.btn{font:600 14px var(--sans);color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.stage{container-type:inline-size;margin:20px auto 0}
+.stage.m{max-width:390px;border:2px solid var(--border-strong);border-radius:22px;padding:14px 12px}
+h2.g{font-size:20px;margin:36px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
+h2.g:first-child{margin-top:8px;border-top:0}
+p.gd{margin:0 0 14px;color:var(--text-2)}
+.why{margin:8px 0 0;padding-left:12px;border-left:3px solid var(--accent);color:var(--text-2);max-width:72ch;font-size:15px}
+.why b,.lbl{font-weight:650;color:var(--text)}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2)}
+b{font-weight:650}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.rem{margin:10px 0 0;background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:15px}
+details.f>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;margin-top:10px;min-height:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{font:600 15px var(--sans);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.mod{display:grid;grid-template-columns:240px 1fr;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.mlist{border-right:1px solid var(--border);background:var(--surface-2);display:flex;flex-direction:column}
+.mi{font:600 15px var(--sans);text-align:left;background:none;color:var(--text);border:0;border-left:4px solid transparent;padding:11px 14px;cursor:pointer}
+.mi[aria-selected="true"]{background:var(--surface);border-left-color:var(--accent)}
+.mdet{padding:18px 22px}
+.mdet h3{margin:0 0 8px;font-size:18px}
+.flow{list-style:none;margin:0 0 8px;padding:0}
+.flow li{position:relative;padding:0 0 22px 56px}
+.flow li:before{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:var(--border-strong)}
+.flow li:last-child:before{display:none}
+.flow .n{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;display:grid;place-items:center}
+.flow h3{margin:0 0 4px;font-size:17px}
+.actors{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 20px;font-weight:600}
+.actors span{background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;padding:3px 12px;font-size:14px}
+.actors .ar{border:0;background:none;padding:0}
+dl.gl{margin:0}
+dl.gl .r{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--border)}
+dl.gl dt{font-weight:650}
+dl.gl dd{margin:0}
+dl.gl .rm{margin-top:6px;font-size:15px}
+.qa{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px}
+.qa h3{margin:0;font-size:inherit}
+.qa button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 18px;font-weight:650;font-size:16px;line-height:1.5}
+.qa button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--radius)}
+.qa button:before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px}
+.qa button:after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:var(--text-2)}
+.qa button[aria-expanded="true"]:after{content:"\2212"}
+.qa .ans{padding:0 18px 16px 56px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.opt{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--border-strong);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.opt.good{border-top-color:var(--added)}.opt.mid{border-top-color:var(--fix)}.opt.bad{border-top-color:var(--err)}
+.opt h3{margin:0;font-size:18px}
+.badge{display:inline-block;font-size:13px;font-weight:650;border-radius:6px;padding:2px 8px;margin:0 6px 4px 0}
+.b-pro{background:var(--added-soft);color:var(--added)}.b-con{background:var(--err-soft);color:var(--err)}.b-mid{background:var(--fix-soft);color:var(--fix)}
+.when{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:15px;margin-top:auto}
+.note{font-size:14px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:8px 12px;margin:0 0 16px}
+@container (max-width:700px){.cards,.cmp{grid-template-columns:1fr}.mod{grid-template-columns:1fr}.mlist{border-right:0;border-bottom:1px solid var(--border);flex-direction:row;overflow-x:auto}.mi{border-left:0;border-bottom:4px solid transparent;white-space:nowrap}.mi[aria-selected="true"]{border-bottom-color:var(--accent)}.mdet{padding:14px}dl.gl .r{grid-template-columns:1fr;gap:2px}.qa .ans{padding-left:18px}.flow li{padding-left:48px}.flow .n{width:32px;height:32px}.flow li:before{left:15px;top:36px}}
+.eval{margin-top:56px;border-top:2px solid var(--border-strong);padding-top:8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface-2)}
+tbody th{white-space:nowrap}
+.rec{background:var(--accent-soft);border-radius:var(--radius);padding:14px 18px;margin-top:20px}
+.rec h3{margin:0 0 8px}
+.rec ol{margin:6px 0 6px 20px;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Kiến thức cốt lõi: 6 kiểu trình bày</h1>
+<p class="lead">Cùng một nội dung thật từ topic <code>kafka</code> và <code>cap</code>, viết lại thành câu đủ nghĩa. Chọn kiểu ở thanh dưới để so sánh. Kiểu C chỉ hợp nội dung dạng luồng và kiểu F chỉ hợp nội dung dạng lựa chọn, nên hai kiểu này chỉ hiện các nhóm tương ứng.</p>
+<div class="bar" role="toolbar" aria-label="Điều khiển mockup">
+ <div id="styles" role="group" aria-label="Kiểu trình bày" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+ <span class="sp"></span>
+ <button class="btn" id="theme" aria-pressed="false">Tối</button>
+ <button class="btn" id="mob" aria-pressed="false">Khung mobile 390px</button>
+</div>
+<div class="stage" id="stage"></div>
+
+<section class="eval" aria-labelledby="ev">
+<h2 id="ev">So sánh 6 kiểu</h2>
+<div class="tw"><table>
+<thead><tr><th>Kiểu</th><th>Dễ quét</th><th>Dễ học</th><th>Hợp loại nội dung</th><th>Chi phí trong app.js</th><th>A11y</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><th>A. Thẻ khái niệm</th><td>Tốt: tên thẻ nổi, mỗi thẻ một ý.</td><td>Tốt: định nghĩa đủ câu nằm cạnh tên, không phải nhìn qua cột.</td><td>Danh sách khái niệm song song (Broker, Topic, Partition...).</td><td>Thấp: một vòng lặp trên <code>table</code> hiện có, ô 1 là tên, ô 2 là định nghĩa, ô 3 là "cần nhớ".</td><td>Tốt: <code>details</code> gốc, không cần ARIA thêm.</td><td>Tốt: lưới về 1 cột.</td></tr>
+<tr><th>B. Tab và danh sách–chi tiết</th><td>Trung bình: phải bấm mới thấy, nhưng gom nhóm rõ.</td><td>Tốt cho người đã biết khung; chi tiết của một ý hiện ngay, không rối.</td><td>Topic dài từ 4 nhóm ý trở lên (Kafka có 6).</td><td>Cao: state chọn tab và chọn mục, điều hướng mũi tên, đồng bộ với "Trên trang này" (D574).</td><td>Cần làm đúng: <code>tablist</code>, <code>tab</code>, <code>tabpanel</code>, mũi tên, Home, End. Mockup đã làm.</td><td>Khá: tab và danh sách thành hàng cuộn ngang, hơi chật.</td></tr>
+<tr><th>C. Dòng chảy có số</th><td>Tốt: thứ tự đọc là thứ tự trong hệ thống.</td><td>Rất tốt: học theo quá trình, không phải tra bảng.</td><td>Chỉ luồng: đường ghi, đường đọc, commit offset, saga.</td><td>Thấp nếu <code>points</code> đã có thứ tự; thêm cờ <code>flow: true</code>.</td><td>Tốt: <code>ol</code> gốc, số thứ tự đọc được.</td><td>Rất tốt: vốn là một cột dọc.</td></tr>
+<tr><th>D. Chú giải</th><td>Tốt: cột trái là mục lục, quét một mắt.</td><td>Khá: đọc như từ điển, ít kẻ ô nên bớt nặng hơn bảng.</td><td>Thuật ngữ và định nghĩa ngắn (glossary, tham số cấu hình).</td><td>Thấp nhất: <code>dl</code> thay <code>table</code>, mobile chỉ cần xếp dọc.</td><td>Tốt: <code>dl</code>, <code>dt</code>, <code>dd</code> đúng ngữ nghĩa.</td><td>Tốt: xếp dọc.</td></tr>
+<tr><th>E. Hỏi–đáp</th><td>Khá: câu hỏi là mục lục, nhưng đáp bị gập.</td><td>Tốt nhất cho ôn tập chủ động: tự trả lời trước khi mở.</td><td>Ý có "vì sao", bẫy phỏng vấn, các ý cần giải thích.</td><td>Trung bình: phải viết câu hỏi cho từng ý (thêm trường <code>q</code>), không sinh tự động được.</td><td>Tốt: nút <code>aria-expanded</code> điều khiển vùng đáp.</td><td>Tốt: một cột, vùng chạm lớn.</td></tr>
+<tr><th>F. So sánh cạnh nhau</th><td>Tốt: ưu và nhược có màu và nhãn.</td><td>Tốt: thấy ngay "khi nào chọn", đúng cách người phỏng vấn hỏi.</td><td>Chỉ lựa chọn thay thế: acks, delivery semantics, consistency model.</td><td>Trung bình: cần thêm <code>when</code>, <code>pro</code>, <code>con</code>; bảng cũ không đủ dữ liệu.</td><td>Tốt: màu có kèm chữ Ưu/Nhược, không chỉ dựa vào màu.</td><td>Tốt: thẻ xếp dọc.</td></tr>
+</tbody></table></div>
+
+<div class="rec">
+<h3>Đề xuất: tổ hợp, chọn kiểu theo dạng dữ liệu của topic</h3>
+<p>Không kiểu nào hợp mọi nội dung. Dùng A làm mặc định, C và F khi dữ liệu có dạng luồng hoặc lựa chọn, D cho glossary và bảng tham số; B chỉ cho topic rất dài; E làm chế độ ôn tập chứ không phải trình bày chính.</p>
+<ol>
+<li><b>Tự động theo dữ liệu</b>: <code>table</code> 3 cột có cột đầu là tên riêng thì thành thẻ A. <code>table</code> có cờ <code>compare: true</code> (hoặc cột chứa "Rủi ro", "Đánh đổi") thì thành F.</li>
+<li><b>Cờ tác giả</b>: <code>points</code> có <code>flow: true</code> thì thành C (giữ thứ tự mảng, đánh số). Thiếu cờ thì là danh sách thường.</li>
+<li><b>Ngưỡng</b>: topic có từ 5 <code>sections</code> trở lên và hơn 12 ý thì bật B ở cấp topic, mỗi section là một tab.</li>
+<li><b>D</b> giữ cho trang Glossary và bảng tham số cấu hình (tên bên trái, nghĩa bên phải, không có cột thứ ba).</li>
+<li><b>E</b> là nút "Ôn tập" bật cho mọi ý có <code>why</code>: câu hỏi sinh từ tên ý, chưa cần dữ liệu mới ở bản đầu.</li>
+</ol>
+<p><b>Lý do</b>: lỗi chính của bảng là mắt phải đi qua đi lại giữa các cột để ghép nghĩa. A, C, D bỏ lỗi đó bằng cách đưa nghĩa về ngay cạnh tên, với chi phí thấp nhất trong <code>app.js</code> (một hàm render mỗi kiểu, dữ liệu cũ dùng lại). C và F không thay được A vì chỉ đúng với luồng và lựa chọn, nhưng khi đúng thì dễ học hơn rõ rệt. B tốn nhiều code và giấu nội dung sau thao tác bấm nên chỉ dùng khi trang quá dài. Thứ tự làm: A, rồi C, rồi F, rồi D.</p>
+</div>
+</section>
+</div>
+
+<script>
+/* Nội dung mẫu: lấy từ content/topics/sd/kafka.js và cap.js, viết lại thành câu đủ nghĩa. */
+const G=[
+{id:"model",title:"Mô hình tư duy",kind:"concept",desc:"Bảy khái niệm nền của Kafka. Hiểu rõ chúng thì phần còn lại chỉ là hệ quả.",items:[
+{t:"Broker",d:"Một server Kafka trong cluster; nhiều broker hợp lại thành cluster và chia nhau các partition.",r:"Mỗi partition có đúng một leader, nằm trên một broker.",w:"Mọi ghi và đọc của partition đi qua leader. Dồn leader vào một broker thì broker đó thành bottleneck."},
+{t:"Topic",d:"Kênh logic gom các event cùng loại, ví dụ topic `orders` chứa mọi event đơn hàng.",r:"Tên topic giống tên bảng trong database.",w:"Producer và consumer chỉ cần biết tên topic, không cần biết message nằm trên broker nào."},
+{t:"Partition",d:"Một log chỉ ghi nối thêm (append-only); topic chia thành nhiều partition, và mỗi partition là một đơn vị chạy song song.",r:"Số partition chính là số consumer song song tối đa trong một group.",w:"Mỗi partition chỉ giao cho một consumer trong group, nên 12 partition thì tối đa 12 consumer. Share group (KIP-932, production từ Kafka 4.2) cho nhiều consumer đọc chung một partition nhưng bỏ thứ tự (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/)."},
+{t:"Offset",d:"Số thứ tự của một message bên trong partition, cho biết consumer đã đọc tới đâu.",r:"Consumer tự giữ offset của mình, nên đọc lại được khi cần.",w:"Muốn đọc lại thì lùi offset (`--reset-offsets --to-datetime`). Message còn đó tới khi hết retention."},
+{t:"Producer",d:"Ứng dụng ghi message gồm key và value vào một topic, và chọn partition cho từng message.",r:"Cùng key thì cùng partition: `hash(key) % N`.",w:"Partitioner hash key (murmur2) rồi chia lấy dư cho N. Đổi N thì key cũ chạy sang partition khác."},
+{t:"Consumer group",d:"Một nhóm consumer cùng tên chia nhau các partition của topic để xử lý song song.",r:"Một partition chỉ có một consumer trong group; group khác đọc độc lập.",w:"Hai consumer cùng group đọc chung partition sẽ giành message và phá thứ tự. Mỗi group có offset riêng."},
+{t:"Replica và ISR",d:"Mỗi partition có nhiều bản sao (replica); ISR là tập replica đang theo kịp leader.",r:"`acks=all` chỉ ack khi đủ replica trong ISR đã ghi.",w:"Follower tụt quá `replica.lag.time.max.ms` bị loại khỏi ISR. Leader chết thì leader mới lấy từ ISR, nên vẫn có mọi message đã ack."},
+{t:"Controller (KRaft)",d:"Thành phần quản lý metadata của cluster và bầu leader cho từng partition.",r:"KRaft production từ Kafka 3.3; Kafka 4.0 bỏ hẳn ZooKeeper.",w:"KRaft đưa metadata vào log Raft nội bộ, nên failover nhanh hơn và chịu được hàng triệu partition."}]},
+{id:"write",title:"Đường ghi: producer → broker",kind:"flow",desc:"Đường đi của một message từ producer tới khi được ack.",actors:["Producer","Partitioner","Broker (leader)","Follower"],items:[
+{t:"Chọn partition",d:"Có key thì partition là `hash(key) % N`; không có key thì producer dùng sticky partitioner. Chọn key chính là chọn đơn vị được giữ thứ tự, ví dụ orderId hoặc userId.",w:"Sticky partitioner lấp đầy một batch cho một partition rồi mới đổi, nên batch to hơn."},
+{t:"Gom batch và nén",d:"Producer gom message theo `linger.ms` và `batch.size`, rồi nén bằng lz4 hoặc zstd trước khi gửi.",w:"Mỗi request mạng có chi phí cố định, nên 500 message một batch rẻ hơn 500 request. Message JSON giống nhau nén được nhiều."},
+{t:"Leader ghi, follower kéo",d:"Leader append tuần tự vào log qua page cache, còn follower fetch từ leader về để giữ bản sao.",w:"Kafka mặc định không fsync từng message. Độ bền dựa vào replication: một máy mất điện thì replica khác vẫn còn dữ liệu."},
+{t:"Producer idempotent",d:"Với `enable.idempotence=true` (mặc định từ Kafka 3), retry không tạo bản trùng trong cùng một partition.",w:"Broker nhớ sequence cuối của mỗi producer trên mỗi partition và bỏ batch trùng. Restart producer không có `transactional.id` thì nhận ID mới."}]},
+{id:"read",title:"Đường đọc: consumer group",kind:"flow",desc:"Consumer lấy message và quyết định khi nào coi là đã xử lý.",actors:["Consumer","Coordinator","Broker (leader)"],items:[
+{t:"Poll theo batch",d:"Consumer kéo message về theo batch và tự chọn lúc commit offset.",w:"Commit trước hay sau khi xử lý quyết định delivery semantics."},
+{t:"Nhận partition",d:"Mỗi partition được giao cho đúng một consumer trong group; consumer dư ra thì không có partition nào để đọc. Muốn scale thì phải có đủ partition từ đầu."},
+{t:"Rebalance",d:"Khi consumer vào, ra hoặc mất heartbeat, group chia lại partition. Kiểu eager dừng cả group; cooperative và KIP-848 (Kafka 4.0) chỉ dời những partition cần dời.",w:"Coordinator phải đảm bảo không partition nào có hai chủ, nên eager bắt mọi consumer nhả hết rồi nhận lại."},
+{t:"Theo dõi consumer lag",d:"Lag là offset cuối của partition trừ offset consumer đã commit; đây là metric quan trọng nhất để autoscale và cảnh báo.",w:"Lag đo trực tiếp số message đang chờ. Lag tăng đều nghĩa là consumer chậm hơn tốc độ ghi."},
+{t:"Nhiều group đọc một topic",d:"Mỗi group có offset riêng nên fan-out gần như miễn phí, và dữ liệu thường được phục vụ thẳng từ page cache."}]},
+{id:"acks",title:"Đảm bảo ghi: acks",kind:"compare",desc:"Producer chờ bao nhiêu xác nhận trước khi coi message đã ghi xong.",items:[
+{t:"acks=0",d:"Producer gửi xong là coi như thành công, không chờ broker xác nhận gì cả.",tone:"bad",pro:"Nhanh nhất",con:"Mất message mà không biết",when:"Chỉ hợp với metrics hoặc log có thể mất vài điểm.",w:"Lỗi gì cũng mất mà producer không biết để retry."},
+{t:"acks=1",d:"Leader ghi xong vào log của mình là ack ngay, không chờ follower.",tone:"mid",pro:"Latency thấp",con:"Mất nếu leader chết trước follower",when:"Dữ liệu chịu được mất hiếm hoi và cần latency thấp.",w:"Leader ack trước khi follower kịp fetch. Leader chết lúc đó thì leader mới không có message."},
+{t:"acks=all + min.insync.replicas=2",d:"Ack khi đủ số replica in-sync đã ghi; đây là cấu hình chuẩn khi replication factor là 3.",tone:"good",pro:"Bền nhất",con:"Latency cao hơn, từ chối ghi khi thiếu ISR",when:"Dữ liệu quan trọng như đơn hàng và thanh toán.",w:"RF=3, min ISR=2 cho mất 1 broker vẫn ghi được. Mất 2 thì broker từ chối ghi (`NotEnoughReplicas`)."}]},
+{id:"deliv",title:"Delivery semantics",kind:"compare",desc:"Thứ tự commit offset và xử lý quyết định message bị mất hay bị trùng.",items:[
+{t:"At-most-once",d:"Commit offset trước, xử lý sau.",tone:"bad",pro:"Không bao giờ trùng",con:"Crash giữa chừng thì mất message",when:"Chỉ khi mất một message không ảnh hưởng gì.",w:"Crash sau commit và trước khi xử lý xong thì offset đã nhích đi, message không được đọc lại."},
+{t:"At-least-once",d:"Xử lý xong rồi mới commit offset; đây là lựa chọn phổ biến nhất.",tone:"good",pro:"Không mất message",con:"Có thể trùng, consumer phải idempotent",when:"Mặc định cho hầu hết hệ thống, kèm upsert hoặc dedupe.",w:"Crash giữa lúc xử lý xong và commit thì consumer mới đọc lại từ offset cũ. Dùng upsert hoặc dedupe theo event ID."},
+{t:"Exactly-once",d:"Idempotent producer kết hợp transactions, đọc và ghi trong cùng một transaction.",tone:"mid",pro:"Không mất, không trùng",con:"Chỉ đúng trong phạm vi Kafka",when:"Pipeline Kafka sang Kafka cần kết quả chính xác.",w:"Output và offset nằm trong cùng một transaction; consumer `read_committed` không thấy output dở. Ghi ra ngoài Kafka vẫn cần idempotency key."}]},
+{id:"cap",title:"CAP: các mô hình consistency",kind:"concept",desc:"Từ topic `cap`: bốn mô hình consistency và nơi dùng từng loại.",items:[
+{t:"Strong",d:"Mọi lần đọc đều thấy lần ghi mới nhất.",r:"Dùng cho số dư, đặt chỗ, tồn kho.",w:"Mọi lần ghi và đọc đi qua leader hoặc quorum. Giá là latency cao hơn và mất availability khi thiếu node."},
+{t:"Causal",d:"Các thao tác có quan hệ nhân quả luôn được thấy đúng thứ tự.",r:"Ví dụ: câu trả lời luôn hiện sau comment gốc.",w:"Replica chỉ hiện thao tác khi đã có đủ thao tác nó phụ thuộc. Thao tác không liên quan thì khỏi chờ nhau, nên rẻ hơn strong."},
+{t:"Read-your-writes",d:"Người dùng luôn thấy ngay thứ chính mình vừa ghi, dù người khác có thể chưa thấy.",r:"Ví dụ: sửa profile xong thấy ngay.",w:"Định tuyến đọc của chính user đó về primary trong một khoảng ngắn. Người khác vẫn đọc replica."},
+{t:"Eventual",d:"Sau một lúc không có ghi mới, mọi replica sẽ hội tụ về cùng một giá trị.",r:"Dùng cho like count, feed, metrics.",w:"Replica nhận ghi rồi lan truyền bất đồng bộ, nên ghi nhanh và vẫn chạy khi mạng đứt."}]}
+];
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const inl=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" rel="noopener">nguồn</a>');
+const why=w=>w?`<p class="why"><b>Vì sao.</b> ${inl(w)}</p>`:"";
+const head=g=>`<h2 class="g">${g.title}</h2><p class="gd">${g.desc}</p>`;
+const extra=i=>i.r?`<p class="rem"><span class="lbl">Cần nhớ</span><br>${inl(i.r)}</p>`:i.when?`<p class="rem"><span class="lbl">Khi nào chọn</span><br>${inl(i.when)}</p>`:"";
+const R={};
+/* A: thẻ khái niệm, "vì sao" gập */
+R.a=()=>G.map(g=>head(g)+`<div class="cards">${g.items.map(i=>`<article class="card"><h3>${inl(i.t)}</h3><p style="margin:0">${inl(i.d)}</p>${extra(i)}${i.w?`<details class="f"><summary>Vì sao</summary>${why(i.w)}</details>`:""}</article>`).join("")}</div>`).join("");
+/* B: tab theo nhóm, danh sách trái và chi tiết phải */
+let bt=0,bi=0;
+R.b=()=>{const g=G[bt],it=g.items[bi];return `<div class="tabs" role="tablist" aria-label="Nhóm ý">${G.map((x,k)=>`<button class="tab" role="tab" id="bt${k}" aria-selected="${k==bt}" aria-controls="bp" tabindex="${k==bt?0:-1}" data-t="${k}">${x.title.split(":")[0]}</button>`).join("")}</div>
+<div id="bp" role="tabpanel" aria-labelledby="bt${bt}"><p class="gd">${g.desc}</p><div class="mod"><div class="mlist" role="listbox" aria-label="${g.title}">${g.items.map((x,k)=>`<button class="mi" role="option" aria-selected="${k==bi}" data-i="${k}" tabindex="${k==bi?0:-1}">${inl(x.t)}</button>`).join("")}</div>
+<div class="mdet" aria-live="polite"><h3>${inl(it.t)}</h3><p style="margin:0">${inl(it.d)}</p>${extra(it)}${why(it.w)}</div></div></div>`};
+/* C: dòng chảy có số (nhóm luồng, thêm delivery dạng bước) */
+R.c=()=>G.filter(g=>g.kind=="flow").map(g=>head(g)+`<div class="actors" aria-label="Các bên tham gia">${g.actors.map((a,k)=>(k?"<span class='ar' aria-hidden='true'>→</span>":"")+`<span>${a}</span>`).join("")}</div><ol class="flow">${g.items.map((i,k)=>`<li><span class="n" aria-hidden="true">${k+1}</span><h3>${inl(i.t)}</h3><p style="margin:0">${inl(i.d)}</p>${why(i.w)}</li>`).join("")}</ol>`).join("")
++head(G[4])+`<ol class="flow"><li><span class="n" aria-hidden="true">1</span><h3>Nhận batch từ <code>poll()</code></h3><p style="margin:0">Consumer có trong tay một batch message chưa xử lý, và offset trên broker chưa đổi.</p></li><li><span class="n" aria-hidden="true">2</span><h3>At-most-once: commit offset ngay</h3><p style="margin:0">Offset đã nhích đi trước khi xử lý. Crash lúc này thì message coi như đã đọc và bị mất.</p>${why(G[4].items[0].w)}</li><li><span class="n" aria-hidden="true">3</span><h3>Xử lý message</h3><p style="margin:0">Ghi database, gọi API hoặc tính toán. Đây là bước có thể crash.</p></li><li><span class="n" aria-hidden="true">4</span><h3>At-least-once: commit sau khi xử lý xong</h3><p style="margin:0">Crash trước bước này thì consumer mới đọc lại từ offset cũ và xử lý lần hai, nên message có thể trùng.</p>${why(G[4].items[1].w)}</li></ol><p class="note">Exactly-once nằm ngoài luồng đơn giản này vì cần transaction (xem kiểu F).</p>`;
+/* D: chú giải */
+R.d=()=>G.map(g=>head(g)+`<dl class="gl">${g.items.map(i=>`<div class="r"><dt>${inl(i.t)}</dt><dd>${inl(i.d)}${i.r?`<div class="rm"><b>Cần nhớ:</b> ${inl(i.r)}</div>`:""}${i.when?`<div class="rm"><b>Khi nào chọn:</b> ${inl(i.when)}</div>`:""}${why(i.w)}</dd></div>`).join("")}</dl>`).join("");
+/* E: hỏi đáp */
+const Q={"Broker":"Broker là gì và giữ vai trò gì với partition?","Topic":"Topic là gì, khác partition ở đâu?","Partition":"Vì sao số partition giới hạn số consumer chạy song song?","Offset":"Làm sao đọc lại message cũ khi có bug?","Producer":"Làm sao hai message cùng key luôn vào cùng một partition?","Consumer group":"Hai consumer cùng group có đọc chung một partition được không?","Replica và ISR":"ISR là gì và vì sao acks=all phụ thuộc vào nó?","Controller (KRaft)":"KRaft thay ZooKeeper để làm gì?","Chọn partition":"Producer chọn partition cho message như thế nào?","Gom batch và nén":"Vì sao Kafka gom message thành batch?","Leader ghi, follower kéo":"Kafka có bền không khi không fsync từng message?","Producer idempotent":"Retry có làm message bị ghi trùng không?","Poll theo batch":"Consumer quyết định lúc nào đã xử lý xong?","Nhận partition":"Điều gì xảy ra khi có nhiều consumer hơn partition?","Rebalance":"Rebalance xảy ra khi nào và vì sao nó làm chậm group?","Theo dõi consumer lag":"Nên theo dõi chỉ số nào để biết consumer có theo kịp?","Nhiều group đọc một topic":"Thêm một group đọc cùng topic có tốn kém không?","acks=0":"Khi nào chọn acks=0?","acks=1":"Khi nào chọn acks=1 và rủi ro là gì?","acks=all + min.insync.replicas=2":"Cấu hình nào là chuẩn cho dữ liệu quan trọng?","At-most-once":"At-most-once làm mất message ở đâu?","At-least-once":"Vì sao at-least-once cần consumer idempotent?","Exactly-once":"Exactly-once của Kafka đúng tới đâu?","Strong":"Strong consistency dùng cho dữ liệu nào và tốn gì?","Causal":"Causal khác strong ở điểm nào?","Read-your-writes":"Làm sao user sửa profile xong thấy ngay?","Eventual":"Eventual consistency hợp với dữ liệu nào?"};
+R.e=()=>G.map(g=>head(g)+g.items.map((i,k)=>{const id=`q${g.id}${k}`;return `<div class="qa"><h3><button aria-expanded="false" aria-controls="${id}" data-q>${esc(Q[i.t]||i.t)}</button></h3><div class="ans" id="${id}" hidden><p style="margin:0">${inl(i.d)}</p>${extra(i)}${why(i.w)}</div></div>`}).join("")).join("");
+/* F: so sánh cạnh nhau (chỉ nhóm lựa chọn) */
+R.f=()=>G.filter(g=>g.kind=="compare").map(g=>head(g)+`<div class="cmp">${g.items.map(i=>`<article class="opt ${i.tone}"><h3>${inl(i.t)}</h3><p style="margin:0">${inl(i.d)}</p><div><span class="badge b-pro">Ưu: ${i.pro}</span> <span class="badge ${i.tone=="good"?"b-mid":"b-con"}">Nhược: ${i.con}</span></div><div class="when"><span class="lbl">Khi nào chọn</span><br>${inl(i.when)}</div>${why(i.w)}</article>`).join("")}</div>`).join("");
+const NAMES={a:"A. Thẻ khái niệm",b:"B. Tab và chi tiết",c:"C. Dòng chảy",d:"D. Chú giải",e:"E. Hỏi–đáp",f:"F. So sánh thẻ"};
+const st={s:"a",theme:"",m:0};
+const hp=new URLSearchParams(location.hash.slice(1));if(R[hp.get("s")])st.s=hp.get("s");if(hp.get("theme"))st.theme=hp.get("theme");if(hp.get("m")=="1")st.m=1;
+if(hp.get("open"))bt=+hp.get("open");
+function draw(){const r=document.documentElement;st.theme?r.setAttribute("data-theme",st.theme):r.removeAttribute("data-theme");
+$("#styles").innerHTML=Object.keys(NAMES).map(k=>`<button class="btn" aria-pressed="${k==st.s}" data-s="${k}">${NAMES[k]}</button>`).join("");
+$("#theme").setAttribute("aria-pressed",st.theme=="dark");$("#theme").textContent=st.theme=="dark"?"Sáng":"Tối";
+$("#mob").setAttribute("aria-pressed",!!st.m);$("#stage").className="stage"+(st.m?" m":"");
+$("#stage").innerHTML=R[st.s]();
+if(hp.get("qa")){document.querySelectorAll("[data-q]").forEach((b,k)=>{if(k%3==0){b.setAttribute("aria-expanded","true");document.getElementById(b.getAttribute("aria-controls")).hidden=false}})}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.s){st.s=b.dataset.s;draw();}
+else if(b.id=="theme"){st.theme=st.theme=="dark"?"light":"dark";draw();}
+else if(b.id=="mob"){st.m=st.m?0:1;draw();}
+else if(b.dataset.t!=null){bt=+b.dataset.t;bi=0;draw();$("#bt"+bt).focus();}
+else if(b.dataset.i!=null){bi=+b.dataset.i;draw();$("#stage .mi[data-i='"+bi+"']").focus();}
+else if(b.dataset.q!=null){const o=b.getAttribute("aria-expanded")=="true";b.setAttribute("aria-expanded",!o);document.getElementById(b.getAttribute("aria-controls")).hidden=o;}});
+document.addEventListener("keydown",e=>{const t=e.target;const nav=(sel,set)=>{const n=[...document.querySelectorAll(sel)],i=n.indexOf(t),k=e.key;const j=k=="ArrowRight"||k=="ArrowDown"?(i+1)%n.length:k=="ArrowLeft"||k=="ArrowUp"?(i-1+n.length)%n.length:k=="Home"?0:k=="End"?n.length-1:-1;if(j<0)return;e.preventDefault();set(j);};
+if(t.matches(".tab"))nav(".tab",j=>{bt=j;bi=0;draw();$("#bt"+j).focus()});
+if(t.matches(".mi"))nav(".mi",j=>{bi=j;draw();$("#stage .mi[data-i='"+j+"']").focus()});});
+draw();
+</script>
+</body>
+</html>

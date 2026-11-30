@@ -6,7 +6,7 @@ BK.topic({
   goal: "Bắt race bằng race detector, stress test và đọc thread dump",
   needs: ["conc-race-condition"],
   tldr: {
-    t: "Test xanh không chứng minh hết race. **Race detector** bắt truy cập chưa đồng bộ, **stress test** tăng số lần xen kẽ, **thread dump** chỉ ai chờ ai khi treo.",
+    t: "Test xanh không chứng minh hết race. **Race detector** bắt truy cập chưa đồng bộ, **stress test** tăng số lần xen kẽ, thread dump chỉ ai chờ ai khi treo.",
     why: "Race chỉ lộ khi thứ tự xen kẽ xấu thật sự xảy ra. Công cụ không làm code đúng, chỉ làm thứ tự xấu dễ gặp hơn.",
   },
   story: {

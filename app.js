@@ -168,17 +168,13 @@
   const noTip = (s) => plain(s).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1");
   // Đánh dấu xong: render lại nhưng giữ vị trí đọc và focus của nút
   const keepPlace = (render) => { const y = window.scrollY; render(); window.scrollTo(0, y); $("#doneBtn").focus(); };
-  const tagged = (s) => {
-    if (s.startsWith("+ ")) return `<span class="tag added">Bổ sung</span>${inline(s.slice(2))}`;
-    if (s.startsWith("! ")) return `<span class="tag fix">Đính chính</span>${inline(s.slice(2))}`;
-    return inline(s);
-  };
+  const tagged = (s) => inline(s.replace(/^[+!] /, "")); // prefix "+ "/"! " không còn nhãn (D580, D581)
   // Một ý là chuỗi, hoặc { t, why } khi có giải thích "vì sao"; dòng bảng là mảng ô, hoặc { cells, why }
   const txt = (p) => (typeof p === "string" ? p : p.t);
   const cellsOf = (r) => (Array.isArray(r) ? r : r.cells);
   const whyLine = (w) => (w ? `<div class="why"><b>Vì sao</b>${inline(w)}</div>` : "");
-  const table = (t) => !t ? "" : `<div class="table-wrap"><table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-    <tbody>${t.rows.map((r) => `<tr class="${r.why ? "has-why" : ""}">${cellsOf(r).map((c) => `<td>${tagged(c)}</td>`).join("")}</tr>` +
+  const table = (t) => !t ? "" : `<div class="table-wrap"><table class="tbl"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${t.rows.map((r) => `<tr class="${r.why ? "has-why" : ""}">${cellsOf(r).map((c, i) => `<td data-label="${esc(t.head[i] || "")}">${tagged(c)}</td>`).join("")}</tr>` +
       (r.why ? `<tr class="why-row"><td colspan="${cellsOf(r).length}">${whyLine(r.why)}</td></tr>` : "")).join("")}</tbody></table></div>`;
   // Khối code nhiều dòng (D13): lines = chuỗi, hoặc [dòng code, chú thích]. Số chú thích vẽ bằng ::after (data-n)
   // nên bôi đen hay nút Copy đều chỉ lấy code; chú thích hiện thành danh sách đánh số bên dưới
@@ -193,7 +189,20 @@
     return `<div class="panel code-block"><div class="code-head"><span>${esc(c.lang || "code")}</span><button type="button" class="copy-btn">Sao chép</button><span class="sr-only" aria-live="polite"></span></div>
       <pre><code>${body}</code></pre>${notes.length ? `<ol class="code-notes">${notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ol>` : ""}</div>`;
   };
-  const points = (ps) => !ps || !ps.length ? "" : `<div class="panel"><ul class="points">${ps.map((p) => `<li>${tagged(txt(p))}${whyLine(p.why)}</li>`).join("")}</ul></div>`;
+  // Flow rail (D610): points và bảng `as: "flow"` thành các node trên một đường dọc. Có `flow: true` thì node đánh số
+  // (<ol>, thứ tự quan trọng); không thì chấm tròn (<ul>). Ý là chuỗi, { t, why, note }; "**Tiêu đề** — thân" tách thành tiêu đề + thân.
+  const splitNode = (s) => {
+    const m = s.replace(/^[+!] /, "").match(/^\*\*([^*]+)\*\*\s*[—–:]\s*([\s\S]+)$/);
+    return m ? [m[1], m[2].replace(/^\p{Ll}/u, (c) => c.toUpperCase())] : ["", s];
+  };
+  const node = (title, body, why, note, extra = "") => `<li class="node"><span class="dot" aria-hidden="true"></span><div class="nb">${title ? `<h4 class="nt">${inline(title)}</h4>` : ""}${body ? `<p>${tagged(body)}</p>` : ""}${extra}${note ? `<p class="nn">${inline(note)}</p>` : ""}${whyLine(why)}</div></li>`;
+  const rail = (items, flow) => `<div class="panel"><${flow ? "ol" : "ul"} class="rail${flow ? " rail-flow" : ""}" role="list">${items.join("")}</${flow ? "ol" : "ul"}></div>`;
+  const points = (ps, flow) => !ps || !ps.length ? "" : rail(ps.map((p) => { const [t, b] = splitNode(txt(p)); return node(t, b, p.why, p.note); }), flow);
+  // Bảng định nghĩa (cột 1 là tên khái niệm): mỗi hàng một node, các cột còn lại thành dòng có nhãn cột
+  const flowTable = (t, flow) => rail(t.rows.map((r) => { const c = cellsOf(r);
+    const kv = `<dl class="kv">${c.slice(1).map((x, i) => `<div><dt>${esc(t.head[i + 1] || "")}</dt><dd>${tagged(x)}</dd></div>`).join("")}</dl>`;
+    return node(c[0].replace(/^[+!] /, ""), "", r.why, "", kv); }), flow);
+  const section = (s) => `<h3>${esc(s.title)}</h3>${s.intro ? `<p class="sec-intro">${inline(s.intro)}</p>` : ""}${s.points ? `<div class="gap">${points(s.points, s.flow)}</div>` : ""}${s.table ? `<div class="gap">${s.as === "flow" ? flowTable(s.table, s.flow) : table(s.table)}</div>` : ""}${s.code ? `<div class="gap">${codeBlock(s.code)}</div>` : ""}`;
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   // Sơ đồ SVG tĩnh (content/svg/): <img> chạy được qua file://, nền sáng nằm sẵn trong file SVG (D11)
   // Nguồn của sơ đồ (`source`) vào cùng danh sách "Nguồn tham khảo", hiện thành [n] sau caption (D92)
@@ -420,7 +429,7 @@
 
       <details class="panel scope">
         <summary>Nguồn & phạm vi nội dung</summary>
-        <p class="muted">Hệ thống hoá từ Miro board <em>Backend</em> (mindmap “CS”, 512 node), sắp theo Hello Interview. Nhãn <span class="tag added">Bổ sung</span> là phần Miro chưa có; <span class="tag fix">Đính chính</span> là chỗ Miro dễ hiểu sai.</p>
+        <p class="muted">Hệ thống hoá từ Miro board <em>Backend</em> (mindmap “CS”, 512 node), sắp theo Hello Interview.</p>
         <h3>So với Hello Interview</h3>
         <div class="table-wrap"><table><thead><tr><th>Mảng</th><th>Hello Interview</th><th>Ở đây</th><th>Còn thiếu</th></tr></thead>
           <tbody>${window.HI_GAPS.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
@@ -431,6 +440,29 @@
   }
 
   // ── Trang chủ đề: khung cố định ──
+  // Nút ẩn/hiện các dòng "Vì sao" trong bảng và danh sách (D572). Mặc định hiện (D593); nhớ lựa chọn trong ip.why
+  const whyOn = () => store.get("ip.why", true) !== false;
+  const whyBar = () => `<p class="why-bar"><button type="button" class="btn" id="whyBtn" aria-pressed="${whyOn()}">Giải thích “Vì sao”</button></p>`;
+  const mountWhyBar = () => {
+    document.body.classList.toggle("hide-why", !whyOn());
+    const b = $("#whyBtn");
+    if (b) b.onclick = () => { const on = !whyOn(); store.set("ip.why", on); b.setAttribute("aria-pressed", on); document.body.classList.toggle("hide-why", !on); };
+  };
+  // Mục lục trong trang (D574): chỉ khi trang có từ 4 mục; không đổi hash (router coi mọi hash là trang)
+  const mountToc = (toc) => {
+    if (toc.length < 4) return;
+    const box = $(".tldr");
+    box.insertAdjacentHTML("afterend", `<nav class="toc" aria-label="Trên trang này"><span class="muted">Trên trang này:</span>${toc.map((t, i) => `<a href="${esc(location.hash)}" data-sec="sec-${i + 1}">${esc(t)}</a>`).join("")}</nav>`);
+    $(".toc").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-sec]");
+      if (!a) return;
+      e.preventDefault();
+      const el = document.getElementById(a.dataset.sec);
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      el.focus({ preventScroll: true });
+    });
+  };
+
   function viewTopic(id) {
     const t = byId[id];
     if (!t) return viewHome();
@@ -443,7 +475,8 @@
     const related = (t.related || []).map((sid) => simById[sid]).filter(Boolean);
     const probs = problemsFor(id);
     let n = 0;
-    const h = (title) => `<h2><span class="h-n">${++n}</span>${esc(title)}</h2>`;
+    const toc = [];
+    const h = (title) => { toc.push(title); return `<h2 id="sec-${++n}" tabindex="-1"><span class="h-n">${n}</span>${esc(title)}</h2>`; };
     main.innerHTML = `
       <div class="crumb t-crumb ${t.part ? "has-part" : ""}"><span class="cr-long">${esc(stageText(t.stage))}</span><span class="cr-short">${t.stage.parallel ? "Song song" : `GĐ${stageNum(t.stage)}`}</span>${t.part
         ? ` / <span class="cr-part">${esc(t.part.title)}</span><span class="cr-n">, bài ${t.part.topics.indexOf(id) + 1}/${t.part.topics.length}</span>` : ""}</div>
@@ -457,13 +490,16 @@
         <div class="panel"><b>Ý tưởng</b>${inline(t.story.idea)}</div>
         <div class="panel"><b>Đánh đổi</b>${inline(t.story.tradeoff)}</div></div>` : ""}
 
-      ${sims.length || t.diagrams ? `${h("Hình dung")}${(t.diagrams || []).map(figure).join("")}${sims.map(simBox).join("")}` : ""}
+      ${t.diagrams && t.diagrams.length ? `${h("Hình dung")}${t.diagrams.map(figure).join("")}` : ""}
 
       ${h("Kiến thức cốt lõi")}
+      ${whyBar()}
       ${t.table ? `<div class="gap">${table(t.table)}</div>` : ""}
       ${t.points && t.points.length ? `<div class="gap">${points(t.points)}</div>` : ""}
-      ${t.table2 ? `<h3>${esc(t.table2Title || "Chi tiết")}</h3>${table(t.table2)}` : ""}
-      ${(t.sections || []).map((s) => `<h3>${esc(s.title)}</h3>${s.points ? `<div class="gap">${points(s.points)}</div>` : ""}${s.table ? `<div class="gap">${table(s.table)}</div>` : ""}${s.code ? `<div class="gap">${codeBlock(s.code)}</div>` : ""}`).join("")}
+      ${t.table2 ? `<details class="fold gap"><summary>${esc(t.table2Title || "Chi tiết")}</summary>${table(t.table2)}</details>` : ""}
+      ${(t.sections || []).map(section).join("")}
+
+      ${sims.length ? `${h("Mô phỏng tương tác")}${sims.map(simBox).join("")}` : ""}
 
       ${t.tips ? `${h("Mẹo khi phỏng vấn")}<div class="panel"><ul class="tips">${t.tips.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>` : ""}
 
@@ -481,6 +517,8 @@
       </div>
       ${refList()}`;
     mountAll(sims);
+    mountWhyBar();
+    mountToc(toc);
     $("#doneBtn").onclick = () => { toggleDone(id); keepPlace(() => viewTopic(id)); };
     // Một chạm: chỉ THÊM vào done (không đảo), rồi để link chuyển trang
     $("#goNext").onclick = () => { if (!done.has(id)) { done.add(id); store.set("ip.done", [...done]); } };
@@ -571,6 +609,7 @@
       <div class="panel practice-hint">Tự làm 15–20 phút trước khi đọc tiếp: liệt kê requirements, entities, API, phác HLD ra giấy.</div>
 
       <h2><span class="h-n">1</span>Requirements</h2>
+      ${p.nfr.some((x) => x.why) ? whyBar() : ""}
       <div class="req-grid">
         <div class="panel"><div class="req-h">Functional</div><ul class="tips">${p.fr.map((x) => `<li>${inline(x)}</li>`).join("")}</ul></div>
         <div class="panel"><div class="req-h">Non-functional</div><ul class="tips">${p.nfr.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>
@@ -601,6 +640,7 @@
       </div>
       ${refList()}`;
     mountAll([p.hld, ...sims]);
+    mountWhyBar();
     $("#doneBtn").onclick = () => { toggleDone(key); keepPlace(() => viewProblem(id)); };
   }
 
@@ -681,7 +721,7 @@
       // Ô bảng ngắn (< 20 ký tự) ghép thêm ô đầu của dòng, để đoạn trích không chỉ là một từ ("Kafka")
       ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head,
         ...x.rows.flatMap((r) => cellsOf(r).map((c, k, a) => (k && c.length < 20 ? `${a[0].replace(/^[+!] /, "")}: ${c.replace(/^[+!] /, "")}` : c)))]),
-      ...(t.sections || []).flatMap((s) => [s.title, ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
+      ...(t.sections || []).flatMap((s) => [s.title, s.intro || "", ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
     // A8: chủ đề, bài, mô phỏng, thuật ngữ. Xếp hạng: khớp tiêu đề (0) > khớp tóm tắt (1) > khớp thân (2); cùng hạng giữ thứ tự gốc
     const has = (s) => !!s && foldC(s).includes(needle);
     const hit = (type, href, title, where, head, lead, body, gl) => {
@@ -724,6 +764,7 @@
   $("#skipLink").onclick = (e) => { e.preventDefault(); main.focus(); };
   let firstRoute = true;
   function route() {
+    document.body.classList.remove("hide-why"); // chỉ trang topic có nút "Vì sao" mới bật lại (mountWhyBar)
     render();
     const h1 = main.querySelector("h1");
     document.title = h1 && !document.body.classList.contains("is-home") ? `${h1.textContent} – Backend Pool` : "Backend Pool";

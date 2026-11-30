@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đảo, ghép linked list bằng dummy node và con trỏ",
   needs: ["ds"],
   tldr: {
-    t: "Bài linked list là bài **đổi con trỏ `next`** đúng thứ tự. Hai công cụ: **dummy node** trước head, và **lưu `next` trước khi ghi đè**.",
+    t: "Bài linked list là bài **đổi con trỏ `next`** đúng thứ tự. Hai công cụ: **dummy node** trước head, và lưu `next` trước khi ghi đè.",
     why: "Dummy node làm head giống mọi node khác, nên không cần nhánh riêng khi head bị xoá hay đổi. Mất `next` là mất cả phần còn lại của list.",
   },
   story: {

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn loại lock và độ mịn lock theo mức contention",
   needs: ["concurrency"],
   tldr: {
-    t: "**Monitor** là lock cộng condition gắn với một object. **RW lock** cho nhiều reader cùng lúc hoặc một writer. **Spinlock** chờ bằng vòng lặp, chỉ đáng khi giữ cực ngắn.",
+    t: "**Monitor** là lock cộng condition gắn với một object. **RW lock** cho nhiều reader cùng lúc hoặc một writer. Spinlock chờ bằng vòng lặp, chỉ đáng khi giữ cực ngắn.",
     why: "Mỗi loại đổi chi phí chờ lấy mức song song khác nhau. Chọn sai thì chậm hơn một mutex thường.",
   },
   story: {

@@ -7,7 +7,7 @@ BK.topic({
   title: "Names, Objects & Mutability",
   goal: "Giải thích biến, identity, mutability và vì sao sửa một list làm đổi list khác",
   tldr: {
-    t: "**Biến là tên gắn vào object**, không phải ô nhớ. Object có identity (`is`), type và value (`==`). Gán và truyền tham số không copy: hai tên cùng sửa một list.",
+    t: "**Biến là tên gắn vào object**, không phải ô nhớ. Object có identity (`is`), type và value (`==`). Gán và truyền tham số không copy: hai tên sửa chung list.",
     why: "\"Names refer to objects\" (https://docs.python.org/3/reference/executionmodel.html); identity không đổi sau khi tạo (https://docs.python.org/3/reference/datamodel.html). Mọi bất ngờ aliasing suy ra từ đây.",
   },
   story: {

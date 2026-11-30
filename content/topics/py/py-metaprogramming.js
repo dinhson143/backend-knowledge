@@ -6,7 +6,7 @@ BK.topic({
   goal: "Dùng __init_subclass__ và __set_name__ thay metaclass khi hook tạo class",
   needs: ["py-descriptors-properties"],
   tldr: {
-    t: "Class cũng là object, do `type` tạo ra. **Metaclass** là class của class. `__init_subclass__` và `__set_name__` đủ cho hầu hết nhu cầu hook lúc tạo class, nên hiếm khi cần metaclass.",
+    t: "Class cũng là object, do `type` tạo ra. **Metaclass** là class của class. `__init_subclass__` và `__set_name__` đủ cho hầu hết hook lúc tạo class, hiếm khi cần metaclass.",
     why: "PEP 487 thêm hai hook này vì tuỳ biến tạo class bằng metaclass dễ xung đột khi kết hợp nhiều class (https://peps.python.org/pep-0487/).",
   },
   story: {
@@ -34,7 +34,7 @@ BK.topic({
       why: "Vì class cũng là object nên có class của riêng nó; `type(type)` là `type`.",
     },
     {
-      t: "**`__init_subclass__`** là classmethod ngầm định; keyword argument ở dòng `class` được chuyển vào đó. Lấy tham số cần dùng rồi chuyển phần còn lại cho `super().__init_subclass__` (https://docs.python.org/3/reference/datamodel.html).",
+      t: "**`__init_subclass__`** là classmethod ngầm định; keyword argument ở dòng `class` chuyển vào đó. Lấy tham số cần dùng, chuyển phần còn lại cho `super().__init_subclass__` (https://docs.python.org/3/reference/datamodel.html).",
       why: "`object.__init_subclass__` lỗi nếu nhận tham số lạ, nên không chuyển tiếp thì tham số sai bị bắt sớm.",
     },
     {
@@ -46,7 +46,7 @@ BK.topic({
       t: "**Xung đột metaclass**: chọn metaclass là metaclass dẫn xuất nhất trong các candidate; không có cái nào là subtype của tất cả thì `TypeError` (https://docs.python.org/3/reference/datamodel.html).",
       why: "Hai thư viện mỗi bên một metaclass thì không kế thừa chung được; hook của PEP 487 tránh vấn đề này.",
     },
-    "**Khi nào cần metaclass**: chỉ khi phải đổi chính quá trình dựng class, như `__prepare__` hay namespace đặc biệt; docs liệt kê enum, interface checking, proxy, automatic property (https://docs.python.org/3/reference/datamodel.html).",
+    "**Khi nào cần metaclass**: chỉ khi phải đổi quá trình dựng class (`__prepare__`, namespace đặc biệt). Docs liệt kê enum, interface checking, proxy, automatic property (https://docs.python.org/3/reference/datamodel.html).",
   ],
   sections: [
     {

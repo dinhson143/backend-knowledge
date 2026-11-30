@@ -134,7 +134,7 @@ BK.topic({
   ],
   tips: [
     "Vẽ ba tầng đầu của cây lựa chọn lên bảng trước khi code; interviewer thấy ngay bạn chọn gì ở mỗi tầng.",
-    "Nói độ phức tạp bằng số lá: 2ⁿ cho tập con, n! cho hoán vị, rồi nói cắt nhánh giúp gì.",
+    "Nói độ phức tạp bằng số lá (2ⁿ cho tập con, `n!` cho hoán vị), rồi nói cắt nhánh giúp gì.",
   ],
   cards: [
     ["Ba bước của backtracking?", "Chọn (thêm vào `path`), đệ quy, bỏ chọn (`pop`) để nhánh sau dùng lại `path`."],

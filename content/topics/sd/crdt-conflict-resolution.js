@@ -6,8 +6,8 @@ BK.topic({
   goal: "Chọn LWW, version vector hay CRDT để gộp ghi đồng thời ở multi-leader hoặc offline",
   needs: ["replication"],
   tldr: {
-    t: "Khi hai replica nhận ghi đồng thời, phải gộp. **LWW** giữ bản mới nhất và âm thầm bỏ bản kia. **Version vector** giữ cả hai để app gộp. **CRDT** có luật gộp tự hội tụ.",
-    why: "Không bên nào thấy ghi của bên kia lúc ghi, nên thứ tự \"trước sau\" không tồn tại; chỉ còn chọn mất dữ liệu hay gộp có luật.",
+    t: "Hai replica nhận ghi đồng thời thì phải gộp: LWW giữ bản mới nhất, version vector giữ cả hai cho app gộp, **CRDT** có luật gộp tự hội tụ.",
+    why: "Không bên nào thấy ghi của bên kia lúc ghi nên thứ tự \"trước sau\" không tồn tại. Chỉ còn chọn mất dữ liệu hay gộp có luật.",
   },
   story: {
     problem: "Hai người sửa cùng một ghi chú khi mất mạng; lúc đồng bộ lại, một bản bị xoá mất.",
@@ -26,7 +26,7 @@ BK.topic({
         why: "Timestamp có thứ tự riêng phần cho biết khi nào bản mới ghi đè bản cũ và khi nào hai bản đồng thời (cùng nguồn).",
       },
       {
-        cells: ["CRDT", "Luật gộp của kiểu dữ liệu tự hội tụ", "Chỉ có cho vài kiểu dữ liệu"],
+        cells: ["CRDT", "Luật gộp riêng từng kiểu, tự hội tụ", "Chỉ có cho vài kiểu dữ liệu"],
         why: "Mọi replica nhận cùng tập cập nhật thì về cùng trạng thái, không cần phối hợp khi ghi (https://arxiv.org/abs/1805.06358).",
       },
     ],
@@ -41,7 +41,7 @@ BK.topic({
       why: "Mỗi client cần một ô trong vector, nên hệ nhiều client có vector có thể lớn hơn chính dữ liệu.",
     },
     {
-      t: "**CRDT** (Conflict-free Replicated Data Type) cho phép cập nhật replica bất kỳ mà không cần phối hợp, và gộp được về một trạng thái nhất quán mà không cần code xử lý xung đột riêng.",
+      t: "**CRDT** (Conflict-free Replicated Data Type) cho cập nhật replica bất kỳ không cần phối hợp, rồi tự gộp về một trạng thái nhất quán.",
       why: "Theo crdt.tech, nhờ đó cũng chạy được không cần server trung tâm (https://crdt.tech/).",
     },
     {
@@ -49,14 +49,14 @@ BK.topic({
       why: "Áp dụng theo thứ tự nào cũng ra cùng kết quả, nên không cần thứ tự giữa các replica (https://arxiv.org/pdf/1805.06358.pdf).",
     },
     {
-      t: "**Gán giá trị thì không tự hội tụ**: hai lần gán 1 và 2 đồng thời có nhiều đáp án hợp lý, nên CRDT phải chọn luật như add-wins, remove-wins hoặc last-writer-wins.",
+      t: "**Gán giá trị không tự hội tụ**: gán 1 và 2 đồng thời có nhiều đáp án nên phải chọn luật: add-wins, remove-wins, last-writer-wins.",
       why: "Add-wins set cho phép thêm thắng xoá đồng thời; OR-Set là tên khác của nó (https://crdt.tech/glossary).",
     },
     {
-      t: "**Hai cách đồng bộ**: state-based gửi cả trạng thái rồi merge (giao hoán, kết hợp, idempotent); operation-based gửi thao tác, không được mất hay áp dụng hai lần.",
+      t: "**Hai cách đồng bộ**: state-based gửi cả trạng thái rồi merge (giao hoán, kết hợp, idempotent); operation-based gửi thao tác, không được mất hay lặp.",
       why: "Operation-based cần mọi cặp thao tác đồng thời giao hoán, và thường cần giao theo thứ tự nhân quả.",
     },
-    "**Tombstone** đánh dấu giá trị đã xoá và làm tăng bộ nhớ; có thuật toán dọn tombstone. Yjs là thư viện CRDT cho ứng dụng cộng tác, dùng được cho phần mềm local-first (https://docs.yjs.dev/).",
+    "**Tombstone** đánh dấu giá trị đã xoá, tốn bộ nhớ; có thuật toán dọn. Yjs là thư viện CRDT cho app cộng tác và local-first (https://docs.yjs.dev/).",
   ],
   tips: [
     "Hỏi trước \"mất một ghi đồng thời có chấp nhận được không\": nếu có thì LWW đủ, nếu không thì chọn CRDT hoặc để app gộp.",

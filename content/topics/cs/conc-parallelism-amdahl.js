@@ -6,7 +6,7 @@ BK.topic({
   goal: "Ước lượng tăng tốc khi thêm core bằng định luật Amdahl",
   needs: ["thr-io-vs-cpu-bound"],
   tldr: {
-    t: "**Concurrency** là cấu trúc chương trình thành nhiều việc độc lập; **parallelism** là chạy cùng lúc trên nhiều core. **Định luật Amdahl**: phần tuần tự quyết định trần tăng tốc.",
+    t: "**Concurrency** là cấu trúc chương trình thành nhiều việc độc lập; **parallelism** là chạy cùng lúc trên nhiều core. Định luật Amdahl: phần tuần tự quyết định trần tăng tốc.",
     why: "Thêm vô hạn core thì phần song song về 0, còn phần tuần tự nguyên vẹn. Tăng tốc tối đa là 1 chia phần tuần tự (https://cvw.cac.cornell.edu/parallel/efficiency/amdahls-law).",
   },
   story: {

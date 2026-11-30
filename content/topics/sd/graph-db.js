@@ -6,11 +6,11 @@ BK.topic({
   goal: "Quyết định khi nào quan hệ nhiều bậc cần graph database thay vì join đệ quy trong SQL",
   needs: ["core-db"],
   tldr: {
-    t: "**Graph database** lưu dữ liệu thành **node**, **relationship** và **property**; quan hệ là dữ liệu hạng nhất. Hợp khi câu hỏi đi theo chuỗi quan hệ nhiều bậc, không biết trước độ sâu.",
-    why: "Quan hệ trong SQL chỉ ngầm hiểu qua khoá ngoại và bảng nối, nên mỗi bậc là một join; graph database dò quan hệ trực tiếp.",
+    t: "**Graph database** lưu thành node, relationship, property; quan hệ là dữ liệu hạng nhất. Hợp khi truy vấn đi theo chuỗi quan hệ nhiều bậc, chưa biết độ sâu.",
+    why: "Trong SQL quan hệ chỉ ngầm hiểu qua khoá ngoại và bảng nối, nên mỗi bậc là một join. Graph database dò quan hệ trực tiếp.",
   },
   story: {
-    problem: "Truy vấn \"người có quan hệ tới người này qua tối đa bốn bước\" thành một chuỗi join khó viết và khó chạy nhanh.",
+    problem: "Truy vấn \"người liên quan qua tối đa bốn bước\" thành chuỗi join khó viết và khó chạy nhanh.",
     idea: "Lưu mối quan hệ cùng node mà nó nối, rồi viết truy vấn bằng mẫu đồ thị.",
     tradeoff: "Ghi chỉ đi qua một writer nên mở rộng ghi khó hơn mở rộng đọc.",
   },
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Quan hệ lưu thế nào", "Khoá ngoại, bảng nối", "Relationship có type, hướng, property"],
-        why: "Quan hệ trong database quan hệ chỉ ngầm hiểu qua khoá ngoại và bảng nối; Cypher coi node và relationship đều là phần tử hạng nhất (https://neo4j.com/docs/getting-started/cypher/).",
+        why: "Quan hệ trong database quan hệ chỉ ngầm hiểu qua khoá ngoại và bảng nối. Cypher coi node và relationship đều là phần tử hạng nhất (https://neo4j.com/docs/getting-started/cypher/).",
       },
       {
         cells: ["Truy vấn nhiều bậc", "Join lặp hoặc CTE đệ quy", "Mẫu `MATCH` đồ thị"],
@@ -41,8 +41,8 @@ BK.topic({
       why: "Không ghi hướng thì mẫu khớp cả hai chiều, có thể trả cùng một kết quả hai lần và ảnh hưởng hiệu năng.",
     },
     {
-      t: "**`WITH RECURSIVE` trong SQL** đủ cho đồ thị nhỏ hoặc vài bậc: phần không đệ quy tạo bảng làm việc, phần đệ quy chạy lặp tới khi không ra dòng mới.",
-      why: "Với dữ liệu có vòng phải dùng `CYCLE` hoặc cột đường đi, nếu không truy vấn lặp mãi.",
+      t: "**`WITH RECURSIVE` trong SQL** đủ cho đồ thị nhỏ hoặc vài bậc.",
+      why: "Phần không đệ quy tạo bảng làm việc, phần đệ quy chạy lặp tới khi không ra dòng mới. Dữ liệu có vòng phải dùng `CYCLE` hoặc cột đường đi, nếu không truy vấn lặp mãi.",
     },
     {
       t: "**Ghi chỉ đi qua một writer**: trong cụm Neo4j chỉ primary được ghi, và đồng bộ qua Raft tới các primary khác trước khi commit.",

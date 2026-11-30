@@ -6,11 +6,11 @@ BK.topic({
   goal: "Chạy việc theo lịch hoặc hẹn giờ trên nhiều máy mà không chạy trùng, không sót",
   needs: ["queue", "dist-lock"],
   tldr: {
-    t: "Lịch chạy cần **một nơi quyết định** việc nào tới hạn, **trạng thái bền** cho từng lần chạy, và **job idempotent** vì scheduler vẫn có thể chạy trùng hoặc bỏ sót.",
+    t: "Lịch chạy cần **một nơi quyết định** việc nào tới hạn, trạng thái bền cho từng lần chạy, và job idempotent vì scheduler vẫn có thể chạy trùng hoặc sót.",
     why: "Không scheduler nào loại hẳn trùng và sót; K8s CronJob tự nói \"two Jobs might be created, or no Job might be created\".",
   },
   story: {
-    problem: "Cron cài trên ba instance nên cùng một job chạy ba lần mỗi đêm; tắt hai instance thì lại không ai chạy khi instance còn lại chết.",
+    problem: "Cron cài trên ba instance thì job chạy ba lần mỗi đêm; chỉ giữ một instance thì nó chết là hết chạy.",
     idea: "Tách ba vai: scheduler ghi trạng thái từng bước, agent chạy việc, supervisor quét việc quá hạn rồi cho chạy lại.",
     tradeoff: "Chạy lại an toàn đòi hỏi job idempotent, và supervisor cộng kho trạng thái là thêm phần phải vận hành.",
   },
@@ -41,19 +41,19 @@ BK.topic({
       why: "Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem `idempotency`.",
     },
     {
-      t: "**Scheduler Agent Supervisor** gồm scheduler (sắp bước, ghi trạng thái và hạn `complete-by`), agent (gọi dịch vụ ngoài, retry trong hạn), supervisor (quét bước quá hạn).",
+      t: "**Scheduler Agent Supervisor** gồm scheduler (sắp bước, ghi trạng thái và hạn `complete-by`), agent (gọi dịch vụ ngoài, retry trong hạn), supervisor (quét bước trễ).",
       why: "Trạng thái bước nằm trong kho bền nên khởi động lại scheduler vẫn tiếp tục được việc dở.",
     },
     {
-      t: "**Lần chạy bị chiếm bằng ghi có điều kiện**: scheduler đặt `LockedBy` và trạng thái trong một cập nhật có điều kiện, nên hai scheduler không lấy trùng một việc.",
+      t: "**Chiếm lần chạy bằng ghi có điều kiện**: scheduler đặt `LockedBy` và trạng thái trong một cập nhật có điều kiện nên không lấy trùng.",
       why: "Mỗi cập nhật tiếp theo cũng kiểm `LockedBy` còn khớp, để lần chạy đã quá hạn không đè lên lần thay thế.",
     },
     {
-      t: "**Hẹn giờ rất nhiều việc** (hàng triệu thông báo cùng một giờ) thì supervisor quét có giới hạn: theo cửa sổ thời gian `complete-by`, số kết quả tối đa và phân trang bằng continuation token.",
-      why: "Quét không giới hạn trên một kho lớn tạo tải và chi phí cho chính kho trạng thái; tần suất quét là đánh đổi giữa độ trễ phát hiện và tải.",
+      t: "**Hẹn giờ hàng triệu việc** thì supervisor quét có giới hạn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",
+      why: "Quét không giới hạn trên kho lớn tạo tải cho chính kho trạng thái. Tần suất quét là đánh đổi giữa độ trễ phát hiện và tải.",
     },
     {
-      t: "**Retry nhiều tầng nhân nhau**: agent, runtime, thư viện client và supervisor đều có retry riêng nên số lần gọi vào dịch vụ đang lỗi bị nhân lên.",
+      t: "**Retry nhiều tầng nhân nhau**: agent, runtime, thư viện client và supervisor đều có retry riêng nên số lần gọi bị nhân lên.",
       why: "Pattern khuyên scheduler giữ ngân sách retry end-to-end và tắt retry ở tầng khác; thêm admission control để backlog không phình vô hạn.",
     },
   ],
