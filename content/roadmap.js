@@ -61,8 +61,9 @@ window.ROADMAP = [
       { id: "cs.concurrency", title: "Concurrency", topics: ["conc-race-condition", "concurrency", "conc-livelock-starvation", "conc-atomic-cas", "conc-memory-model", "conc-classic-problems"] },
       { id: "cs.async", title: "Async Programming", topics: ["async-concurrency-models", "async-event-loop", "async-callback-promise-await", "async-coroutine", "async-cancellation-timeout", "async-backpressure", "async-blocking-in-loop"] },
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-http-semantics", "net-http-versions", "net-tls", "net-cors-cookies"] },
-      { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float"] },
-      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives"] },
+      { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float", "hw-text-encoding"] },
+      { id: "cs.lang", title: "Ngôn ngữ & trình thông dịch", topics: ["pl-compile-vs-interpret", "pl-parsing-ast"] },
+      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks"] },
     ] },
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test.", parallel: true,
     parts: [
