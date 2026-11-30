@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo phần tuần tự trước (đọc input, gộp kết quả, lock chung), rồi mới tính có đáng thêm core.",
     tradeoff: "Cắt phần tuần tự thường phải đổi thiết kế, khó hơn nhiều so với thêm máy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-parallelism-amdahl.svg",
+      caption: "Đường tăng tốc Amdahl với p = 50, 90, 95, 99% đều tiến sát trần 1/(1 − p) khi thêm core nhưng không bao giờ vượt.",
+      source: "https://cvw.cac.cornell.edu/parallel/efficiency/amdahls-law",
+    },
+  ],
   table: {
     head: ["Phần song song p", "8 core", "64 core", "Vô hạn core"],
     rows: [
