@@ -281,15 +281,15 @@
     return `<div class="sb-filter" role="search"><input id="sbFilter" type="search" placeholder="Lọc chủ đề…" aria-label="Lọc chủ đề trong mục lục" aria-describedby="sbFilterN" autocomplete="off" spellcheck="false" value="${esc(sb.filter)}">
         <span id="sbFilterN" class="sr-only" aria-live="polite"></span></div>
       <nav class="sb-nav" aria-label="Mục lục chủ đề">
-        <h2 class="sb-group">Lộ trình chính</h2>${withTopics.filter((s) => !s.parallel).map(block).join("")}
-        <h2 class="sb-group">Nhánh song song</h2>${withTopics.filter((s) => s.parallel).map(block).join("")}
+        <p class="sb-group">Lộ trình chính</p>${withTopics.filter((s) => !s.parallel).map(block).join("")}
+        <p class="sb-group">Nhánh song song</p>${withTopics.filter((s) => s.parallel).map(block).join("")}
         <p class="sb-empty" hidden></p>
       </nav>`;
   }
   function sideProblems(active) {
     return `<nav class="sb-nav" aria-label="Danh sách bài luyện"><ul class="sb-list sb-top"><li>${sbLink("#/problems", "Tất cả bài & cách luyện", null, active === "all")}</li></ul>` +
       [1, 2, 3].map((l) => { const ps = PROBLEMS.filter((p) => p.level === l), d = ps.filter((p) => done.has(`p:${p.id}`)).length;
-        return `<section class="sb-level"><h2 class="sb-level-t"><span>${LEVELS[l]}</span>${sbCount(d, ps.length).replace("đã nắm", "đã luyện")}</h2>
+        return `<section class="sb-level"><p class="sb-level-t"><span>${LEVELS[l]}</span>${sbCount(d, ps.length).replace("đã nắm", "đã luyện")}</p>
           <ul class="sb-list">${ps.map((p) => `<li>${sbLink(`#/p/${p.id}`, p.title, done.has(`p:${p.id}`), active === p.id).replace("(đã nắm)", "(đã luyện)")}</li>`).join("")}</ul></section>`; }).join("") + "</nav>";
   }
   // Lọc trong sidebar: ẩn topic không khớp (chặng khớp tên thì giữ cả chặng), mở mọi giai đoạn có kết quả
