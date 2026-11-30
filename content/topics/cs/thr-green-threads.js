@@ -4,7 +4,7 @@ BK.topic({
   section: "cs-os",
   title: "Goroutine & Virtual Thread",
   goal: "Giải thích M:N scheduling và vì sao goroutine rẻ hơn OS thread",
-  needs: ["thr-thread-vs-process", "os-context-switch"],
+  needs: ["os-context-switch"],
   tldr: {
     t: "**Green thread**: runtime chạy M việc trên N OS thread ≈ số core (**M:N**). Stack nhỏ, chuyển trong user space nên rẻ. Không nhanh hơn, chỉ chờ được nhiều việc.",
     why: "Goroutine bắt đầu với stack vài KB, nên hàng trăm nghìn cái là thực tế (https://go.dev/doc/faq#goroutines). Virtual thread tăng throughput, không giảm latency (https://openjdk.org/jeps/444).",

@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "API Gateway, BFF & API Composition",
   goal: "Thiết kế API Gateway: routing, offloading, API composition và BFF cho từng loại client",
-  needs: ["lb-gateway-cdn", "auth", "service-discovery"],
+  needs: ["auth", "service-discovery"],
   tldr: {
     t: "**API Gateway** là cửa vào duy nhất: routing, offloading, ghép response. **BFF** là một gateway riêng cho mỗi loại client. Gateway không chứa business logic.",
     why: "API của service thường khác thứ client cần, và client không nên biết hệ chia thành bao nhiêu service (https://microservices.io/patterns/apigateway.html).",

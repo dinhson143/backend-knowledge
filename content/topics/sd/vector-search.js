@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-tech",
   title: "Vector Search & ANN",
   goal: "Tìm theo độ tương đồng bằng embedding và chọn index ANN",
-  needs: ["search", "indexing"],
+  needs: ["search"],
   tldr: {
     t: "Model biến dữ liệu thành **embedding**, thứ giống nghĩa nằm gần nhau. Tìm k vector gần nhất (k-NN); **ANN** như HNSW, IVF đổi chút recall lấy tốc độ.",
     why: "Full-text khớp **từ**: \"giày chạy bộ\" không ra \"sneaker running\". Không gian nhiều chiều không có thứ tự như B-Tree, nên cần index riêng, và index nhanh đều xấp xỉ.",

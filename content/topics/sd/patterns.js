@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Common Patterns",
   goal: "Nhận ra dạng bài và gọi đúng pattern kèm trade-off",
-  needs: ["caching", "queue", "dist-lock"],
+  needs: ["queue", "dist-lock"],
   tldr: {
     t: "Mỗi bài system design là tổ hợp vài pattern. Nhận ra bài toán, gọi đúng pattern, nói **trade-off**.",
     why: "Ràng buộc vật lý (mạng, disk, lock, timeout HTTP) giống nhau ở mọi hệ thống, nên lời giải lặp lại. Trade-off mới là phần interviewer chấm.",

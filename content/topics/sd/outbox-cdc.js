@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Outbox & CDC",
   goal: "Ghi DB và phát event mà không mất hay lệch nhau",
-  needs: ["core-db", "kafka"],
+  needs: ["kafka"],
   tldr: {
     t: "Ghi DB rồi publish là **dual write**: crash ở giữa làm hai bên lệch mãi. **Outbox** ghi event vào bảng `outbox` cùng transaction; relay (polling hoặc CDC) đẩy ra broker.",
     why: "Transaction DB chỉ bao những gì trong DB, nên đưa event vào DB biến hai lần ghi thành một. Relay retry vô hạn được; consumer phải idempotent.",

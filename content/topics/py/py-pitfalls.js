@@ -6,7 +6,7 @@ BK.topic({
   section: "py-core",
   title: "Python Gotchas",
   goal: "Nhận ra và sửa các bẫy Python hay bị hỏi: mutable default, sửa list khi duyệt, `is` với số",
-  needs: ["py-scope-closures", "py-object-model"],
+  needs: ["py-scope-closures"],
   tldr: {
     t: "Hầu hết bẫy Python quy về hai cơ chế: **tên trỏ tới object, không copy** (aliasing) và **giá trị được tính lúc nào** (default lúc `def`, closure lúc gọi).",
     why: "Programming FAQ giải thích từng bẫy dưới đây bằng hai cơ chế này (https://docs.python.org/3/faq/programming.html).",

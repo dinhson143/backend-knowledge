@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Distributed ID Generation",
   goal: "Chọn UUIDv7, Snowflake hay dải ID theo yêu cầu sắp xếp và shard",
-  needs: ["sharding", "indexing"],
+  needs: ["sharding"],
   tldr: {
     t: "Nhiều shard thì `AUTO_INCREMENT` không đủ. Ba lựa chọn: **UUIDv7** (128 bit, không phối hợp), **Snowflake** (64 bit = timestamp + machine id + sequence), dải ID.",
     why: "Mỗi node phải tự sinh id duy nhất, không hỏi máy trung tâm. Timestamp ở đầu làm id gần tăng dần, nên ghi vào B-Tree dồn về cuối index.",

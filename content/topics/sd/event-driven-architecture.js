@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Event-Driven Architecture",
   goal: "Chọn event mang id hay mang đủ dữ liệu và đổi schema event mà không phá consumer",
-  needs: ["streams", "outbox-cdc", "sync-vs-async-comm"],
+  needs: ["outbox-cdc", "sync-vs-async-comm"],
   tldr: {
     t: "**Event-driven architecture** (service giao tiếp bằng event): producer phát **domain event**, không biết ai nghe. Quyết định chính: event mang gì, ai điều phối, schema đổi thế nào.",
     why: "Thêm consumer không phải sửa producer; đổi lại dữ liệu chỉ eventual consistent và luồng khó nhìn (https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven).",

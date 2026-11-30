@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-tech",
   title: "OLAP, Column Store & Warehouse",
   goal: "Tách analytics khỏi OLTP, giải thích vì sao column store quét và đếm nhanh",
-  needs: ["core-db", "indexing"],
+  needs: ["indexing"],
   tldr: {
     t: "**OLTP** đọc ghi vài dòng theo key; **OLAP** quét hàng triệu dòng để tổng hợp. Column store lưu từng cột liền nhau: query chỉ đọc cột cần, nén rất tốt.",
     why: "Đĩa đọc theo block; row store kéo cả dòng dù query chỉ cần hai cột. Giá trị cùng cột giống nhau nên nén được nhiều.",

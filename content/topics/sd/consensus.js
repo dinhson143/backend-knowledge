@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Consensus & Leader Election",
   goal: "Giải thích Raft, lease, fencing và vì sao cluster cần đa số",
-  needs: ["replication", "dist-lock"],
+  needs: ["dist-lock"],
   tldr: {
     t: "**Consensus**: các node thống nhất một giá trị dù có node chết. Raft, Paxos dùng **quorum đa số**, nên 5 node chịu được 2 node chết.",
     why: "Hai tập đa số luôn có một node chung, node đó chặn quyết định trái ngược. Hai nửa (2 trên 4) thì có thể mỗi bên tự quyết.",

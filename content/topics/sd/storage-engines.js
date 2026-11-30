@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Storage Engine: B-Tree, LSM, WAL",
   goal: "Giải thích vì sao DB này ghi nhanh, DB kia đọc nhanh và commit bền nhờ WAL",
-  needs: ["indexing", "core-db"],
+  needs: ["indexing"],
   tldr: {
     t: "**B-Tree** sửa page tại chỗ, đọc ổn định. **LSM-Tree** gom ghi trong RAM, xả thành file bất biến: ghi nhanh, đọc gộp nhiều file. WAL giữ cả hai bền.",
     why: "Ghi tuần tự rẻ hơn ghi rải rác. LSM chuyển mọi ghi thành tuần tự, đổi lại phần việc gộp dồn sang lúc đọc và lúc compaction.",

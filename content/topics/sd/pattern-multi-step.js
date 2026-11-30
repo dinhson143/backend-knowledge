@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Bản đồ Multi-step Processes",
   goal: "Nhận ra khối dựng của quy trình nhiều bước và chọn cách giữ trạng thái",
-  needs: ["queue", "idempotency"],
+  needs: ["idempotency"],
   tldr: {
     t: "Quy trình nhiều bước ghép từ 6 khối: chain, fan-out/fan-in, map, choice, wait, compensation. Rồi chọn ai giữ trạng thái: **orchestration** hay **choreography**.",
     why: "Celery, Step Functions, Temporal đặt tên khác nhau cho cùng các khối này. Nắm khối thì đọc được mọi engine.",

@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Timeout, Retry & Circuit Breaker",
   goal: "Đặt timeout, retry có jitter, circuit breaker để lỗi không lan dây chuyền",
-  needs: ["api-design", "queue"],
+  needs: ["queue"],
   tldr: {
     t: "Mọi lời gọi mạng cần **timeout**. Retry lỗi tạm thời, có backoff + jitter, ở **một tầng**. Phụ thuộc chết thì circuit breaker ngắt; quá tải thì load shedding.",
     why: "Lỗi lan dây chuyền nhờ vòng phản hồi: phụ thuộc chậm, pool cạn, client retry, tải tăng thêm. Mỗi cơ chế cắt một mắt xích (https://sre.google/sre-book/addressing-cascading-failures/).",

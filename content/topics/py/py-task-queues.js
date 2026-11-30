@@ -7,7 +7,7 @@ BK.topic({
   section: "py-backend",
   title: "Celery & Background Tasks",
   goal: "Viết Celery task chịu được worker chết bằng acks_late, retry, idempotency",
-  needs: ["queue", "idempotency"],
+  needs: ["idempotency"],
   tldr: {
     t: "Web gửi message vào broker, worker lấy ra chạy. Mặc định worker ack **trước** khi chạy, chết giữa chừng là mất task. `acks_late` ack sau, nên task phải **idempotent**.",
     why: "Với `acks_late`, crash giữa task làm task chạy lại; docs yêu cầu task idempotent (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",

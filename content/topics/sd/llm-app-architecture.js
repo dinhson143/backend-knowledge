@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-deep",
   title: "LLM Apps: RAG & Serving",
   goal: "Thiết kế app dùng LLM: RAG trên vector search, stream token, cache prompt, guardrail, eval",
-  needs: ["vector-search", "networking"],
+  needs: ["vector-search"],
   tldr: {
     t: "App LLM gồm hai đường: **pipeline nạp** (chunk, embed, lưu index) và **đường hỏi** (retrieve, ghép prompt, gọi model, stream token). Thêm cache, guardrail, eval.",
     why: "**RAG** (retrieval-augmented generation) đưa tài liệu model chưa biết vào prompt thay vì huấn luyện lại (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide).",

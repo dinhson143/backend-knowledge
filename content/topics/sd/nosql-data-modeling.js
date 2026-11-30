@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "NoSQL Data Modeling",
   goal: "Thiết kế bảng NoSQL từ access pattern: partition key, sort key, denormalize, single-table",
-  needs: ["data-modeling", "core-db"],
+  needs: ["core-db"],
   tldr: {
     t: "NoSQL thiết kế từ **access pattern**, không từ entity. Partition key chia tải, sort key gom và sắp item liên quan. Lưu trùng để mỗi query đọc một chỗ.",
     why: "NoSQL không có join và query ngoài key thì phải scan. Dữ liệu phải nằm sẵn đúng hình mà query cần.",

@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Idempotency",
   goal: "Cho phép gửi lại request/message mà không xử lý hai lần",
-  needs: ["api-design", "queue"],
+  needs: ["queue"],
   tldr: {
     t: "Mạng chỉ hứa **at-least-once**, nên phải gửi lại. Exactly-once ngoài đời = at-least-once + xử lý idempotent: server lưu kết quả lần đầu theo **idempotency key**.",
     why: "Request mất và response mất đều hiện ra là timeout. Chỉ server biết thao tác đã xảy ra hay chưa.",

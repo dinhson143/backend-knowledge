@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Linearizability & Consistency Models",
   goal: "Phân biệt linearizable, serializable, causal, read-your-writes và chọn mức đủ dùng",
-  needs: ["cap", "replication"],
+  needs: ["cap"],
   tldr: {
     t: "**Consistency model** là luật về kết quả được phép trả. Mạnh nhất cho một object là **linearizable**: mỗi thao tác như xảy ra tức thì, đúng thời gian thật.",
     why: "Mô hình càng mạnh càng loại bớt kết quả lạ, nên các node phải phối hợp nhiều hơn. Khi network partition, mô hình mạnh buộc một phía ngừng trả lời.",

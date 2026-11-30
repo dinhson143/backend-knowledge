@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Sync vs Async Communication",
   goal: "Chọn sync hay async communication giữa service theo availability, latency, consistency",
-  needs: ["system-architecture", "queue", "resilience"],
+  needs: ["system-architecture", "resilience"],
   tldr: {
     t: "**Sync**: A gọi B rồi chờ response; availability và latency nhân dồn theo chuỗi. **Async**: A gửi message qua broker rồi đi tiếp, đổi lại eventual consistency và message trùng.",
     why: "Sync bắt client và service cùng sống suốt lời gọi; messaging để broker giữ message tới khi consumer sẵn sàng (https://microservices.io/patterns/communication-style/rpi.html, https://microservices.io/patterns/communication-style/messaging.html).",

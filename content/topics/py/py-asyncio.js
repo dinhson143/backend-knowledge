@@ -7,7 +7,7 @@ BK.topic({
   section: "py-concurrency",
   title: "asyncio: Event Loop, Task, TaskGroup",
   goal: "Dùng asyncio.run, Task, TaskGroup, timeout và Semaphore đúng cách trong service Python",
-  needs: ["async-event-loop", "async-coroutine", "async-cancellation-timeout"],
+  needs: ["async-coroutine", "async-cancellation-timeout"],
   tldr: {
     t: "Gọi `async def` chỉ tạo coroutine, chạy khi `await` hoặc thành **Task**. Đồng thời dùng **`TaskGroup`** (3.11+): một task lỗi huỷ cả nhóm. Giới hạn bằng `timeout()` và `Semaphore`.",
     why: "TaskGroup \"provides stronger safety guarantees than gather\" (https://docs.python.org/3/library/asyncio-task.html). `asyncio.run` là entry point, lý tưởng chỉ gọi một lần (https://docs.python.org/3/library/asyncio-runner.html).",

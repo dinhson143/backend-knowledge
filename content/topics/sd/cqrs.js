@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "CQRS & Read Model",
   goal: "Tách mô hình ghi và đọc, dựng read model từ event và xử lý độ trễ trên UI",
-  needs: ["event-driven-architecture", "outbox-cdc"],
+  needs: ["event-driven-architecture"],
   tldr: {
     t: "CQRS (tách mô hình ghi và đọc): command vào **write model** có business rule; query đọc **read model** dựng sẵn cho màn hình, cập nhật từ event nên trễ.",
     why: "Ghi và đọc có hình dạng, tải và cách scale khác nhau; một model chung phải thoả hiệp cả hai (https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs).",
