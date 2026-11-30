@@ -31,6 +31,14 @@ BK.topic({
       t: "**Fencing token** — số tăng dần mỗi lần acquire; resource từ chối token nhỏ hơn token lớn nhất đã thấy.",
       why: "A cầm 33, B cầm 34 và ghi trước. Resource nhớ 34 nên từ chối A.",
     },
+    {
+      t: "+ **Nhả lock bằng compare-and-delete** — value ngẫu nhiên riêng mỗi holder; chỉ xoá khi value còn khớp, bằng Lua hoặc `DELEX … IFEQ` (Redis 8.4).",
+      why: "`DEL` trần có thể xoá lock của client khác khi lock cũ đã hết hạn (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/).",
+    },
+    {
+      t: "+ **Gia hạn lease** — TTL ngắn, việc dài thì gia hạn giữa chừng bằng script chỉ kéo TTL khi value còn là của mình.",
+      why: "Gia hạn không chứng minh lock còn đó khi process pause, nên vẫn cần fencing token. Giới hạn số lần gia hạn để lock không bị giữ mãi.",
+    },
     "+ Dùng cho: giữ ghế 10 phút khi checkout (Ticketmaster), tránh 2 worker xử lý cùng job (lock theo `job_id`).",
   ],
   cards: [
