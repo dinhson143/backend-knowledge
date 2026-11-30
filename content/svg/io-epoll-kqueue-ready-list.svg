@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">select và poll chép rồi quét cả danh sách fd mỗi lần chờ, còn epoll giữ interest list trong kernel và chỉ trả ready list; dòng thời gian ví dụ pipe 2 kB của epoll(7): đọc 1 kB rồi chờ tiếp thì level-triggered vẫn báo, edge-triggered có thể treo</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .u { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.4; }
+      .slow { fill: #fef3e2; stroke: #d97706; stroke-width: 1.4; }
+      .cell { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .sm { font-size: 12px; fill: #1f2937; }
+      .smb { font-size: 12px; fill: #1f2937; font-weight: 650; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #64748b; font-style: italic; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="30">Theo dõi 50.000 socket, chỉ 2 socket có dữ liệu</text>
+
+  <!-- select / poll -->
+  <rect class="panel" x="20" y="44" width="355" height="226" rx="12"/>
+  <text class="tb" x="34" y="66"><tspan class="code" style="font-size:13px">select</tspan> / <tspan class="code" style="font-size:13px">poll</tspan>: mỗi lần chờ</text>
+  <rect class="u" x="34" y="78" width="327" height="46" rx="8"/>
+  <text class="sm" x="46" y="97">Bitmask / mảng 50.000 fd ở user space</text>
+  <text class="s" x="46" y="114">dựng lại trước mỗi lần gọi</text>
+  <line x1="28" y1="144" x2="367" y2="144" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text class="lb" x="300" y="139">user space</text>
+  <text class="lb" x="314" y="157">kernel</text>
+  <path d="M120,124 L120,166" stroke="#d97706" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text class="s" x="128" y="138">chép cả danh sách</text>
+  <rect class="slow" x="34" y="168" width="327" height="46" rx="8"/>
+  <text class="sm" x="46" y="187">Kernel quét lần lượt cả 50.000 fd</text>
+  <text class="s" x="46" y="204">kể cả 49.998 fd im lặng</text>
+  <text class="sm" x="34" y="236">Trả về: ghi đè danh sách, app quét lại tìm 2 fd</text>
+  <text class="s" x="34" y="256">Chi phí mỗi lần chờ tăng theo số fd theo dõi</text>
+
+  <!-- epoll -->
+  <rect class="panel" x="385" y="44" width="355" height="226" rx="12"/>
+  <text class="tb" x="399" y="66"><tspan class="code" style="font-size:13px">epoll</tspan>: đăng ký một lần, nhận fd sẵn sàng</text>
+  <rect class="u" x="399" y="78" width="160" height="46" rx="8"/>
+  <text class="code" x="409" y="97">epoll_ctl(ADD)</text>
+  <text class="s" x="409" y="114">một lần cho mỗi fd</text>
+  <rect class="u" x="569" y="78" width="157" height="46" rx="8"/>
+  <text class="code" x="579" y="97">epoll_wait()</text>
+  <text class="s" x="579" y="114">nhận đúng 2 fd: 7, 912</text>
+  <line x1="393" y1="144" x2="732" y2="144" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect class="k" x="399" y="168" width="160" height="70" rx="8"/>
+  <text class="smb" x="409" y="188">Interest list</text>
+  <text class="s" x="409" y="206">50.000 fd, nằm lại</text>
+  <text class="s" x="409" y="222">trong kernel</text>
+  <rect class="ok" x="569" y="168" width="157" height="70" rx="8"/>
+  <text class="smb" x="579" y="188">Ready list</text>
+  <text class="code" x="579" y="206">fd 7, fd 912</text>
+  <text class="s" x="579" y="222">kernel thêm khi có I/O</text>
+  <path d="M479,124 L479,166" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+  <path d="M559,203 L567,203" stroke="#14a37f" stroke-width="1.4" fill="none" marker-end="url(#g)"/>
+  <path d="M647,166 L647,126" stroke="#14a37f" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <text class="s" x="639" y="160" text-anchor="end">chỉ chép ready list</text>
+  <text class="s" x="399" y="256">Không quét fd im lặng; chi phí theo số fd sẵn sàng</text>
+
+  <!-- Dòng thời gian -->
+  <text class="h" x="20" y="300">Ví dụ của epoll(7): pipe có 2 kB, đọc 1 kB rồi chờ tiếp</text>
+  <g class="smb">
+    <rect class="k" x="140" y="312" width="116" height="36" rx="7"/><text x="150" y="335">1. Đăng ký rfd</text>
+    <rect class="k" x="260" y="312" width="116" height="36" rx="7"/><text x="270" y="335">2. Writer ghi 2 kB</text>
+    <rect class="k" x="380" y="312" width="116" height="36" rx="7"/><text x="390" y="335" class="code" style="font-weight:650">3. epoll_wait</text>
+    <rect class="k" x="500" y="312" width="116" height="36" rx="7"/><text x="510" y="335">4. Đọc 1 kB</text>
+    <rect class="k" x="620" y="312" width="116" height="36" rx="7"/><text x="630" y="335" class="code" style="font-weight:650">5. epoll_wait</text>
+  </g>
+
+  <text class="smb" x="20" y="374">Dữ liệu</text>
+  <text class="s" x="20" y="389">trong pipe</text>
+  <g>
+    <rect class="cell" x="140" y="360" width="116" height="36" rx="6"/><text class="s" x="150" y="383">0 kB</text>
+    <rect class="cell" x="260" y="360" width="116" height="36" rx="6"/><rect x="268" y="370" width="100" height="16" rx="3" fill="#93c5fd"/><text class="sm" x="300" y="383">2 kB</text>
+    <rect class="cell" x="380" y="360" width="116" height="36" rx="6"/><rect x="388" y="370" width="100" height="16" rx="3" fill="#93c5fd"/><text class="sm" x="420" y="383">2 kB</text>
+    <rect class="cell" x="500" y="360" width="116" height="36" rx="6"/><rect x="508" y="370" width="50" height="16" rx="3" fill="#93c5fd"/><text class="sm" x="566" y="383">1 kB</text>
+    <rect class="cell" x="620" y="360" width="116" height="36" rx="6"/><rect x="628" y="370" width="50" height="16" rx="3" fill="#93c5fd"/><text class="sm" x="686" y="383">1 kB</text>
+  </g>
+
+  <text class="smb" x="20" y="424">Level-triggered</text>
+  <text class="s" x="20" y="440">mặc định</text>
+  <rect class="cell" x="140" y="406" width="116" height="46" rx="6"/>
+  <rect class="cell" x="260" y="406" width="116" height="46" rx="6"/>
+  <rect class="ok" x="380" y="406" width="116" height="46" rx="6"/><text class="smb" x="390" y="425">Trả rfd</text><text class="s" x="390" y="442">pipe có dữ liệu</text>
+  <rect class="cell" x="500" y="406" width="116" height="46" rx="6"/>
+  <rect class="ok" x="620" y="406" width="116" height="46" rx="6"/><text class="smb" x="630" y="425">Trả rfd</text><text class="s" x="630" y="442">vẫn còn 1 kB</text>
+
+  <text class="smb" x="20" y="478">Edge-triggered</text>
+  <text class="code" x="20" y="494">EPOLLET</text>
+  <rect class="cell" x="140" y="460" width="116" height="46" rx="6"/>
+  <rect class="cell" x="260" y="460" width="116" height="46" rx="6"/>
+  <rect class="ok" x="380" y="460" width="116" height="46" rx="6"/><text class="smb" x="390" y="479">Trả rfd</text><text class="s" x="390" y="496">có cạnh: dữ liệu mới</text>
+  <rect class="cell" x="500" y="460" width="116" height="46" rx="6"/>
+  <rect class="bad" x="620" y="460" width="116" height="46" rx="6"/><text class="smb" x="630" y="479" style="fill:#b91c1c">Có thể treo</text><text class="s" x="630" y="496">không có cạnh mới</text>
+
+  <rect x="20" y="522" width="720" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="549">Luật edge-triggered: fd non-blocking, đọc hoặc ghi tới khi gặp <tspan class="code" style="font-size:13px">EAGAIN</tspan> rồi mới gọi <tspan class="code" style="font-size:13px">epoll_wait</tspan>.</text>
+</svg>
