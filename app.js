@@ -173,9 +173,9 @@
   const txt = (p) => (typeof p === "string" ? p : p.t);
   const cellsOf = (r) => (Array.isArray(r) ? r : r.cells);
   const whyLine = (w) => (w ? `<div class="why"><b>Vì sao</b>${inline(w)}</div>` : "");
-  const table = (t) => !t ? "" : `<div class="table-wrap"><table class="tbl"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-    <tbody>${t.rows.map((r) => `<tr class="${r.why ? "has-why" : ""}">${cellsOf(r).map((c, i) => `<td data-label="${esc(t.head[i] || "")}">${tagged(c)}</td>`).join("")}</tr>` +
-      (r.why ? `<tr class="why-row"><td colspan="${cellsOf(r).length}">${whyLine(r.why)}</td></tr>` : "")).join("")}</tbody></table></div>`;
+  const table = (t) => !t ? "" : `<div class="table-wrap"><table class="tbl" role="table"><thead role="rowgroup"><tr role="row">${t.head.map((h) => `<th role="columnheader">${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${t.rows.map((r) => `<tr role="row" class="${r.why ? "has-why" : ""}">${cellsOf(r).map((c, i) => `<td role="cell" data-label="${esc(t.head[i] || "")}">${tagged(c)}</td>`).join("")}</tr>` +
+      (r.why ? `<tr role="row" class="why-row"><td role="cell" colspan="${cellsOf(r).length}">${whyLine(r.why)}</td></tr>` : "")).join("")}</tbody></table></div>`;
   // Khối code nhiều dòng (D13): lines = chuỗi, hoặc [dòng code, chú thích]. Số chú thích vẽ bằng ::after (data-n)
   // nên bôi đen hay nút Copy đều chỉ lấy code; chú thích hiện thành danh sách đánh số bên dưới
   const codeBlock = (c) => {
@@ -477,7 +477,7 @@
     let n = 0;
     const toc = [];
     const h = (title) => { toc.push(title); return `<h2 id="sec-${++n}" tabindex="-1"><span class="h-n">${n}</span>${esc(title)}</h2>`; };
-    main.innerHTML = `
+    main.innerHTML = `<div class="topic-body">
       <div class="crumb t-crumb ${t.part ? "has-part" : ""}"><span class="cr-long">${esc(stageText(t.stage))}</span><span class="cr-short">${t.stage.parallel ? "Song song" : `GĐ${stageNum(t.stage)}`}</span>${t.part
         ? ` / <span class="cr-part">${esc(t.part.title)}</span><span class="cr-n">, bài ${t.part.topics.indexOf(id) + 1}/${t.part.topics.length}</span>` : ""}</div>
       <h1>${esc(t.title)}</h1>
@@ -515,7 +515,7 @@
         ${prev ? `<a href="#/t/${prev.id}"><span class="pg-k">Bài trước</span>${esc(prev.title)}</a>` : "<span></span>"}
         ${next ? `<a href="#/t/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : `<a href="${end.href}" style="text-align:right"><span class="pg-k">Hết nhóm</span>${end.label}</a>`}
       </div>
-      ${refList()}`;
+      ${refList()}</div>`;
     mountAll(sims);
     mountWhyBar();
     mountToc(toc);
