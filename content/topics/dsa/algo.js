@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận dạng pattern thuật toán từ đề bài",
   needs: ["ds"],
   tldr: {
-    t: "Đọc dấu hiệu đề: **sorted** thì binary search hoặc two pointers; **ngắn nhất không trọng số** thì BFS; **mọi tổ hợp** thì backtracking; **subproblem chồng nhau** thì DP.",
+    t: "Đọc dấu hiệu đề: **sorted** thì binary search hoặc two pointers; ngắn nhất không trọng số thì BFS; mọi tổ hợp thì backtracking; **subproblem chồng nhau** thì DP.",
     why: "Mỗi dấu hiệu trỏ tới một tính chất mà kỹ thuật khai thác được. Ví dụ sorted cho phép loại nửa không gian tìm kiếm.",
   },
   story: {
