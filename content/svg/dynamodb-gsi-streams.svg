@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">DynamoDB: client ghi vào bảng gốc GameScores; GSI GameTitleIndex được cập nhật bất đồng bộ nên query GSI có thể trễ; DynamoDB Streams ghi mỗi thay đổi item, giữ 24 giờ, để consumer cập nhật search, cache hoặc analytics</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .w { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .r { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ev { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .row { fill: #fff; stroke: #cbd5e1; stroke-width: 1; }
+      .h { font-size: 12.5px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lr { font-size: 11.5px; fill: #b45309; }
+      .c { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <rect class="box" x="20" y="130" width="86" height="56" rx="8"/>
+  <text class="h" x="63" y="154" text-anchor="middle">Client</text>
+  <text class="s" x="63" y="172" text-anchor="middle">ghi item</text>
+
+  <!-- Bảng gốc -->
+  <rect class="w" x="150" y="40" width="250" height="150" rx="10"/>
+  <text class="h" x="164" y="62">Bảng gốc GameScores</text>
+  <text class="s" x="164" y="78">PK UserId · SK GameTitle</text>
+  <rect class="row" x="162" y="88" width="226" height="26" rx="4"/><text class="c" x="170" y="105">123 · Comet Quest · 0</text>
+  <rect class="row" x="162" y="118" width="226" height="26" rx="4"/><text class="c" x="170" y="135">201 · Meteor Blasters · 8200</text>
+  <rect class="row" x="162" y="148" width="226" height="26" rx="4"/><text class="c" x="170" y="165">301 · Meteor Blasters · 5100</text>
+  <path d="M107,158 L148,158" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <!-- GSI -->
+  <rect class="r" x="490" y="40" width="250" height="150" rx="10"/>
+  <text class="h" x="504" y="62">GSI GameTitleIndex</text>
+  <text class="s" x="504" y="78">PK GameTitle · SK TopScore</text>
+  <rect class="row" x="502" y="88" width="226" height="26" rx="4"/><text class="c" x="510" y="105">Comet Quest · 0 · 123</text>
+  <rect class="row" x="502" y="118" width="226" height="26" rx="4"/><text class="c" x="510" y="135">Meteor Blasters · 5100 · 301</text>
+  <rect class="row" x="502" y="148" width="226" height="26" rx="4"/><text class="c" x="510" y="165">Meteor Blasters · 8200 · 201</text>
+  <path d="M401,115 L488,115" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#o)"/>
+  <text class="lr" x="444" y="104" text-anchor="middle">bất đồng bộ</text>
+  <text class="s" x="444" y="132" text-anchor="middle">thường &lt; 1 giây</text>
+  <text class="s" x="492" y="206">Bản chép xếp theo key khác;</text>
+  <text class="s" x="492" y="221">thiếu TopScore thì không vào GSI.</text>
+  <text class="lr" x="492" y="238">Query GSI chỉ eventually consistent:</text>
+  <text class="lr" x="492" y="253">có thể chưa thấy item mới.</text>
+
+  <!-- Streams -->
+  <path d="M275,191 L275,262" stroke="#d97706" stroke-width="1.5" marker-end="url(#o)"/>
+  <text class="s" x="284" y="232">mỗi thay đổi item</text>
+  <rect class="ev" x="150" y="264" width="250" height="84" rx="10"/>
+  <text class="h" x="164" y="286">DynamoDB Streams</text>
+  <text class="s" x="164" y="304">Ghi create / update / delete từng item</text>
+  <text class="s" x="164" y="320">Giữ 24 giờ, đúng thứ tự trong từng item</text>
+  <text class="s" x="164" y="336">(không đảm bảo thứ tự giữa các item)</text>
+  <path d="M401,306 L478,306" stroke="#d97706" stroke-width="1.5" marker-end="url(#o)"/>
+  <rect class="box" x="480" y="264" width="260" height="84" rx="10"/>
+  <text class="h" x="494" y="286">Consumer (Lambda, ứng dụng)</text>
+  <text class="s" x="494" y="306">Cập nhật search index, cache,</text>
+  <text class="s" x="494" y="322">đẩy sang kho analytics (CDC).</text>
+</svg>

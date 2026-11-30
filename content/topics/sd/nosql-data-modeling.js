@@ -9,6 +9,13 @@ BK.topic({
     t: "NoSQL thiết kế từ **access pattern**, không từ entity. Partition key chia tải, sort key gom và sắp item liên quan. Lưu trùng để mỗi query đọc một chỗ.",
     why: "NoSQL không có join và query ngoài key thì phải scan. Dữ liệu phải nằm sẵn đúng hình mà query cần.",
   },
+  diagrams: [
+    {
+      src: "content/svg/nosql-data-modeling-single-table.svg",
+      caption: "Bảng single-table: partition key chọn partition, sort key sắp item trong partition, mỗi query chỉ chạm một partition.",
+      source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+    },
+  ],
   story: {
     problem: "Bê schema chuẩn hoá từ SQL sang DynamoDB thì mỗi màn hình cần nhiều lần đọc, có màn hình phải scan.",
     idea: "Liệt kê query trước, rồi đặt key sao cho mỗi query là một lần đọc theo partition key, lọc theo sort key.",

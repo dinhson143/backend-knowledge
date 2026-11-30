@@ -9,6 +9,13 @@ BK.topic({
     t: "**Time-series database (TSDB)** lưu chuỗi (timestamp, giá trị) theo từng series. Ghi append theo thời gian, nén mạnh, xoá theo khối cũ. Kẻ thù số một là **high cardinality**.",
     why: "Mỗi tổ hợp label là một series riêng, có entry index và dữ liệu riêng. Số series bùng nổ thì index và dung lượng bùng theo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/time-series-db-cardinality.svg",
+      caption: "Mỗi label nhân số series lên: 500.000 series từ bốn label, thêm user_id thì bùng nổ.",
+      source: "https://prometheus.io/docs/practices/naming/",
+    },
+  ],
   story: {
     problem: "Ghi metric mỗi 10 giây vào bảng PostgreSQL: bảng lên hàng tỷ dòng, index phình, xoá dữ liệu cũ sinh dead tuple.",
     idea: "Gom mẫu theo series và khối thời gian, nén liền nhau, hết hạn thì bỏ nguyên khối.",

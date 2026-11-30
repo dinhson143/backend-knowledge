@@ -9,6 +9,13 @@ BK.topic({
     t: "**Two-phase commit (2PC)** làm atomic commit trên nhiều node: coordinator hỏi mọi participant prepare, tất cả đồng ý mới commit. Đúng nhưng chậm, và kẹt khi coordinator chết.",
     why: "Participant đã vote YES không được tự commit hay abort, vì coordinator có thể đã quyết định. Nó phải giữ lock và chờ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/distributed-transactions-2pc-blocking.svg",
+      caption: "2PC hai pha, và chỗ coordinator chết sau khi participant vote YES làm cả hai kẹt giữ lock.",
+      source: "https://pdos.csail.mit.edu/6.824/notes/l-2pc.txt",
+    },
+  ],
   story: {
     problem: "Chuyển tiền giữa hai shard: trừ bên A xong thì crash, bên B chưa cộng, tiền biến mất.",
     idea: "Tách commit làm hai pha: mọi bên ghi bền trạng thái “sẵn sàng” trước, rồi mới cùng commit.",

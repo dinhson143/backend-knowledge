@@ -9,6 +9,13 @@ BK.topic({
     t: "**OLTP** đọc ghi vài dòng theo key; **OLAP** quét hàng triệu dòng để tổng hợp. Column store lưu từng cột liền nhau: query chỉ đọc cột cần, nén rất tốt.",
     why: "Đĩa đọc theo block; row store kéo cả dòng dù query chỉ cần hai cột. Giá trị cùng cột giống nhau nên nén được nhiều.",
   },
+  diagrams: [
+    {
+      src: "content/svg/olap-columnar-row-vs-column.svg",
+      caption: "Cùng một bảng lưu theo dòng và theo cột: query tổng hợp chỉ đọc hai cột ở column store.",
+      source: "https://clickhouse.com/docs/intro",
+    },
+  ],
   story: {
     problem: "Dashboard chạy `GROUP BY` trên bảng đơn hàng của DB chính, quét cả bảng và làm chậm luồng đặt hàng.",
     idea: "Chép dữ liệu sang kho cột chuyên cho analytics, tổng hợp sẵn ở đó, để DB chính chỉ lo transaction.",

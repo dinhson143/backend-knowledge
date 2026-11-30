@@ -9,6 +9,13 @@ BK.topic({
     t: "Elasticsearch chia index thành **shard** (mỗi shard là một index Lucene), chép thành replica. Document mới tìm được sau **refresh** (~1 giây). ES là index phụ, đồng bộ từ DB.",
     why: "Refresh mở segment mới cho search mà không commit đắt xuống đĩa. ES không có transaction nhiều document, nên dữ liệu gốc phải nằm ở DB.",
   },
+  diagrams: [
+    {
+      src: "content/svg/elasticsearch-refresh-and-sync.svg",
+      caption: "Buffer, refresh, segment, commit trong một shard; luồng DB qua CDC, Kafka tới Elasticsearch.",
+      source: "https://www.elastic.co/docs/manage-data/data-store/near-real-time-search",
+    },
+  ],
   story: {
     problem: "App ghi DB rồi ghi ES; một lần ghi ES lỗi là kết quả search lệch mãi mà không ai biết.",
     idea: "DB là nguồn gốc; thay đổi đi qua CDC hoặc outbox vào ES, kèm version để bản cũ không đè bản mới.",

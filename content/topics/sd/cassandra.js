@@ -9,6 +9,13 @@ BK.topic({
     t: "Cassandra là wide-column store **leaderless**: key hash lên token ring, mỗi node nhận ghi. Chọn **consistency level** cho từng request. Ghi kiểu LSM nên rất nhanh; xoá để lại tombstone.",
     why: "Không có leader nên mất vài node vẫn ghi được. Đổi lại xung đột giải bằng timestamp, và lần xoá cũng phải được chép như lần ghi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cassandra-ring-write-path.svg",
+      caption: "Key hash lên token ring chép tới RF=3 node, consistency level quyết định chờ bao nhiêu; ghi đi qua commit log, memtable rồi SSTable.",
+      source: "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+    },
+  ],
   story: {
     problem: "Hệ ghi hàng trăm nghìn event mỗi giây trên nhiều datacenter; một primary SQL không chịu nổi, failover làm gián đoạn ghi.",
     idea: "Chia dữ liệu theo hash lên ring, chép RF bản, để client chọn chờ bao nhiêu replica xác nhận.",

@@ -9,6 +9,13 @@ BK.topic({
     t: "**Batch processing** chạy job trên cả tập dữ liệu đã có: map song song, **shuffle** gom theo key qua mạng, reduce tổng hợp. Spark nối các bước thành DAG.",
     why: "Dữ liệu không vừa một máy nên chia theo partition cho nhiều máy. Bước cần gom theo key thì buộc phải dời dữ liệu giữa các máy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/batch-processing-shuffle-skew.svg",
+      caption: "Map, shuffle, reduce, và một key chiếm nửa dữ liệu làm một reducer gánh gần hết job.",
+      source: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
+    },
+  ],
   story: {
     problem: "Đếm lượt xem từng video trên 10 TB log trong S3; một máy đọc tuần tự mất nhiều ngày.",
     idea: "Chia file cho hàng trăm máy đếm song song, rồi gom số đếm theo video về đúng một máy để cộng.",

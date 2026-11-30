@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cassandra: key hash ra token trên ring, RF=3 chép tới ba node liền nhau theo chiều kim đồng hồ, consistency level quyết định chờ 1, 2 hoặc 3 replica; đường ghi vào commit log, memtable rồi flush thành SSTable bất biến</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .n { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .rep { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.8; }
+      .ev { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .h { font-size: 12.5px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .nt { font-size: 12px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="24" y="30">Token ring, RF = 3</text>
+  <circle cx="190" cy="215" r="110" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- 6 node: N1 trên cùng, đi theo chiều kim đồng hồ -->
+  <circle class="rep" cx="190" cy="105" r="22"/><text class="nt" x="190" y="110">N1</text>
+  <circle class="rep" cx="285.3" cy="160" r="22"/><text class="nt" x="285.3" y="165">N2</text>
+  <circle class="rep" cx="285.3" cy="270" r="22"/><text class="nt" x="285.3" y="275">N3</text>
+  <circle class="n" cx="190" cy="325" r="22"/><text class="nt" x="190" y="330">N4</text>
+  <circle class="n" cx="94.7" cy="270" r="22"/><text class="nt" x="94.7" y="275">N5</text>
+  <circle class="n" cx="94.7" cy="160" r="22"/><text class="nt" x="94.7" y="165">N6</text>
+  <!-- key -->
+  <rect class="ev" x="114" y="60" width="16" height="16" rx="3" transform="rotate(45 122 68)"/>
+  <text class="s" x="22" y="58">hash(key) = token</text>
+  <path d="M128,76 L158,96" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="s" x="190" y="215" text-anchor="middle">đi theo chiều</text>
+  <text class="s" x="190" y="231" text-anchor="middle">kim đồng hồ</text>
+  <text class="s" x="190" y="247" text-anchor="middle">lấy đủ 3 node</text>
+  <text class="s" x="24" y="372">Ghi gửi tới cả 3 replica (N1, N2, N3);</text>
+  <text class="s" x="24" y="388">consistency level chỉ quyết định chờ bao nhiêu.</text>
+
+  <!-- CL -->
+  <rect class="box" x="330" y="44" width="150" height="100" rx="8"/>
+  <text class="h" x="342" y="64">Chờ bao nhiêu?</text>
+  <text class="t" x="342" y="86">ONE: 1 replica</text>
+  <text class="t" x="342" y="104">QUORUM: 2 replica</text>
+  <text class="t" x="342" y="122">ALL: 3 replica</text>
+  <rect class="ok" x="330" y="154" width="150" height="80" rx="8"/>
+  <text class="h" x="342" y="174">R + W &gt; RF</text>
+  <text class="s" x="342" y="192">QUORUM đọc và ghi</text>
+  <text class="s" x="342" y="207">(2 + 2 &gt; 3): đọc thấy</text>
+  <text class="s" x="342" y="222">bản đã ack.</text>
+
+  <!-- Write path -->
+  <line x1="505" y1="30" x2="505" y2="400" stroke="#e2e8f0"/>
+  <text class="h" x="526" y="30">Đường ghi trên một replica</text>
+  <rect class="box" x="526" y="46" width="214" height="50" rx="8"/>
+  <text class="h" x="540" y="68">1. Commit log</text><text class="s" x="540" y="85">append tuần tự, giữ độ bền</text>
+  <path d="M633,97 L633,118" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="ev" x="526" y="120" width="214" height="50" rx="8"/>
+  <text class="h" x="540" y="142">2. Memtable</text><text class="s" x="540" y="159">buffer trong RAM</text>
+  <path d="M633,171 L633,192" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="s" x="643" y="186">đầy thì flush</text>
+  <rect class="ok" x="526" y="194" width="214" height="50" rx="8"/>
+  <text class="h" x="540" y="216">3. SSTable</text><text class="s" x="540" y="233">file bất biến trên đĩa</text>
+  <path d="M633,245 L633,266" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="box" x="526" y="268" width="214" height="50" rx="8"/>
+  <text class="h" x="540" y="290">Compaction</text><text class="s" x="540" y="307">gộp SSTable, bỏ bản cũ</text>
+  <text class="s" x="526" y="346">Chỉ append, không sửa tại chỗ</text>
+  <text class="s" x="526" y="362">nên ghi rất nhanh.</text>
+  <text class="s" x="526" y="384">Đọc gộp memtable với nhiều SSTable.</text>
+</svg>

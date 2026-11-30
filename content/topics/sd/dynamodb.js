@@ -9,6 +9,13 @@ BK.topic({
     t: "DynamoDB là key-value/document store managed: hash **partition key** để chia dữ liệu, sort key để sắp trong partition. Query ngoài key cần **GSI**. Mỗi partition có trần throughput riêng.",
     why: "Không có query planner hay join; mỗi request chỉ đi tới đúng partition qua key. Đổi lại latency ổn định ở mọi kích thước bảng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dynamodb-gsi-streams.svg",
+      caption: "Ghi vào bảng gốc cập nhật GSI bất đồng bộ và sinh stream record cho consumer.",
+      source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+    },
+  ],
   story: {
     problem: "Bảng chạy tốt lúc thử, lên production thì một key nóng bị throttle dù tổng capacity còn thừa.",
     idea: "Hiểu partition, index và capacity để chọn key chia tải đều ngay từ đầu.",
