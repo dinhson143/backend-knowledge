@@ -54,4 +54,5 @@ BK.section({ id: "py-oop", track: "py", title: "OOP & typing" });
 BK.section({ id: "py-runtime", track: "py", title: "Bên trong CPython" });
 BK.section({ id: "py-concurrency", track: "py", title: "Concurrency trong Python" });
 BK.section({ id: "py-tooling", track: "py", title: "Đóng gói & kiểm thử" });
+BK.section({ id: "py-perf", track: "py", title: "Hiệu năng" });
 BK.section({ id: "py-backend", track: "py", title: "Python cho backend" });
