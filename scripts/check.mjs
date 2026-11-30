@@ -349,6 +349,16 @@ Object.values(topics).forEach((t) => {
     if (REF.test(plain(txt(p)))) W_(id, at, "tự đủ nghĩa: dòng chính trỏ sang mục/ô khác (\"bên dưới\", \"mục kế\"…), viết lại cho đứng một mình");
     thinWhy(id, at, txt(p), whyOf(p));
   });
+  // D673: cảnh báo layout (flow chỉ cho bước nối tiếp; liệt kê/so sánh là danh sách hoặc bảng)
+  const secs = t.sections || [];
+  [["", t], ...secs.map((s, si) => [`sections[${si}].`, s])].forEach(([pre, s]) => {
+    if (Array.isArray(s.points) && !s.points.length) W_(id, `${pre}points`, "layout: points rỗng, xoá");
+    const nums = (s.points || []).filter((p) => /^\d+ ?[·.]/.test(txt(p) || "")).length;
+    if (nums >= 3 && !s.flow) W_(id, `${pre}points`, "layout: ≥ 3 ý đánh số mà không có flow: true");
+    const h0 = s.table && s.table.head && s.table.head[0] || "";
+    if (s.table && s.as !== "flow" && (/^\d+\./.test(h0) || /^(Bước|Giai đoạn|Chặng|Pha|Nhịp)$/i.test(h0.trim()))) W_(id, `${pre}table`, "layout: cột đầu là bước/giai đoạn mà không có as: \"flow\"");
+    if (s.table && s.as === "flow" && /^(Khái niệm|Cách|Kiểu|Mô hình|Mức)/i.test(h0.trim())) W_(id, `${pre}table`, "layout: as: \"flow\" trên bảng liệt kê/so sánh, bỏ as");
+  });
   ["table", "table2"].forEach((k) => slimTable(id, k, t[k]));
   (t.sections || []).forEach((s, si) => slimTable(id, `sections[${si}].table`, s.table));
 });
