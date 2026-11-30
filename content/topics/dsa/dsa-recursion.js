@@ -27,8 +27,8 @@ BK.topic({
   points: [
     "**Ba câu hỏi trước khi viết**: base case là gì, bài con nhỏ hơn thế nào, ghép kết quả bài con ra sao.",
     { t: "**Bộ nhớ = độ sâu stack**, không phải tổng số lời gọi: merge sort gọi O(n) lần nhưng chỉ sâu O(log n).", why: "Lời gọi đã trả về thì frame của nó được giải phóng. Tại một thời điểm chỉ có một nhánh từ gốc tới lá còn sống." },
-    { t: "+ CPython giới hạn độ sâu bằng `sys.getrecursionlimit()` để tránh tràn C stack (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit).", why: "Đo trên CPython 3.14.6 được 1000. Nâng bằng `sys.setrecursionlimit` vẫn có thể làm crash nếu C stack thật không đủ." },
-    { t: "+ Python **không tối ưu tail call**: viết `return f(n - 1)` vẫn tốn một frame mỗi tầng.", why: "Đệ quy đuôi chỉ có lợi ở ngôn ngữ có tối ưu tail call. Trong Python, đổi nó thành `while` là đủ." },
+    { t: "CPython giới hạn độ sâu bằng `sys.getrecursionlimit()` để tránh tràn C stack (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit).", why: "Đo trên CPython 3.14.6 được 1000. Nâng bằng `sys.setrecursionlimit` vẫn có thể làm crash nếu C stack thật không đủ." },
+    { t: "Python **không tối ưu tail call**: viết `return f(n - 1)` vẫn tốn một frame mỗi tầng.", why: "Đệ quy đuôi chỉ có lợi ở ngôn ngữ có tối ưu tail call. Trong Python, đổi nó thành `while` là đủ." },
     "**Bài con chồng nhau** (cùng tham số được gọi nhiều lần) thì thêm memo; đó là bước đầu của `dsa-dp`.",
   ],
   sections: [

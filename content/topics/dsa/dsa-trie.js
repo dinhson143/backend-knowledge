@@ -20,7 +20,7 @@ BK.topic({
       { cells: ["Có từ nào bắt đầu bằng p", "Đi xuống theo p", "Implement Trie"], why: "Đi hết p mà không rơi ra ngoài là có ít nhất một từ." },
       { cells: ["Gợi ý từ theo tiền tố", "Đi xuống p, DFS cây con", "Search Suggestions System"], why: "Mọi từ có tiền tố p nằm đúng trong cây con của node p." },
       { cells: ["Tìm với ký tự đại diện `.`", "DFS mọi nhánh con tại `.`", "Add and Search Words"], why: "`.` khớp mọi ký tự, nên rẽ vào mọi con thay vì một." },
-      { cells: ["Tìm nhiều từ trên lưới chữ", "DFS lưới song song trie", "Word Search II"], why: "Trie cắt nhánh ngay khi đường đi không còn là tiền tố của từ nào." },
+      { cells: ["Tìm nhiều từ trên lưới chữ", "DFS lưới, đi kèm trie", "Word Search II"], why: "Trie cắt nhánh ngay khi đường đi không còn là tiền tố của từ nào." },
     ],
   },
   points: [

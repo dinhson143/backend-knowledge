@@ -25,7 +25,7 @@ BK.topic({
   },
   points: [
     { t: "**Một template cho mọi bài**: khoảng nửa mở `[lo, hi)`, tìm chỉ số đầu tiên `ok` đúng; không có thì trả `hi`.", why: "Chỉ một kiểu biên thì không phải nhớ khi nào `mid + 1`, khi nào `<=`. Vòng lặp luôn dừng vì khoảng nhỏ dần." },
-    { t: "+ `bisect.bisect_left` có tham số `key` từ Python 3.10 (https://docs.python.org/3/library/bisect.html#bisect.bisect_left).", why: "Áp lên `range(lo, hi)` với `key=ok` là binary search đáp án trong một dòng." },
+    { t: "`bisect.bisect_left` có tham số `key` từ Python 3.10 (https://docs.python.org/3/library/bisect.html#bisect.bisect_left).", why: "Áp lên `range(lo, hi)` với `key=ok` là binary search đáp án trong một dòng." },
     { t: "`bisect.insort` tìm O(log n) nhưng chèn vào list O(n), nên tổng O(n).", why: "Tài liệu `bisect` ghi rõ bước chèn tuyến tính lấn át bước tìm logarit." },
     "**Độ phức tạp**: O(log(khoảng đáp án) × chi phí `ok`), ví dụ Koko là O(n log max).",
   ],

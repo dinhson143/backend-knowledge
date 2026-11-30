@@ -18,7 +18,7 @@ BK.topic({
     head: ["Thuật toán", "Thời gian", "Bộ nhớ thêm", "Ổn định"],
     rows: [
       { cells: ["Merge sort", "O(n log n) mọi trường hợp", "O(n)", "Có"], why: "Khi bằng nhau lấy nửa trái trước, nên thứ tự gốc được giữ." },
-      { cells: ["Quick sort", "O(n log n) TB, O(n²) tệ", "O(log n) stack", "Không"], why: "Partition đổi chỗ phần tử xa nhau, nhảy qua các phần tử bằng nó." },
+      { cells: ["Quick sort", "O(n log n) trung bình, O(n²) tệ nhất", "O(log n) stack", "Không"], why: "Partition đổi chỗ phần tử xa nhau, nhảy qua các phần tử bằng nó." },
       { cells: ["Heap sort", "O(n log n)", "O(1)", "Không"], why: "Tài liệu `heapq` ghi rõ heapsort bằng heap không ổn định, khác `sorted()`." },
       { cells: ["Insertion sort", "O(n²), O(n) khi gần sắp", "O(1)", "Có"], why: "Vòng trong dừng ngay khi gặp phần tử nhỏ hơn hoặc bằng." },
       { cells: ["Counting / bucket sort", "O(n + k), k = miền giá trị", "O(n + k)", "Có nếu cài đúng"], why: "Không so sánh nên vượt được giới hạn n log n, nhưng chỉ hợp miền giá trị nhỏ." },

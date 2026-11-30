@@ -6,7 +6,7 @@ BK.topic({
   goal: "Sinh tập con, hoán vị và cắt nhánh sớm",
   needs: ["dsa-recursion"],
   tldr: {
-    t: "**Backtracking** là DFS trên cây lựa chọn: **chọn**, **đệ quy**, **bỏ chọn**. Cắt nhánh sớm khi biết nhánh không thể ra lời giải.",
+    t: "**Backtracking** là DFS trên cây lựa chọn: chọn, đệ quy, **bỏ chọn**. Cắt nhánh sớm khi biết nhánh không thể ra lời giải.",
     why: "Mọi lời giải phải được liệt kê nên thời gian vẫn là mũ. Cắt nhánh làm cây nhỏ đi, không đổi bậc mũ nhưng nhanh hơn nhiều trong thực tế.",
   },
   story: {

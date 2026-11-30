@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải top-K, K-way merge và median của luồng số",
   needs: ["ds"],
   tldr: {
-    t: "**Heap** trả phần tử nhỏ nhất trong O(1), thêm/bớt O(log n). Ba pattern: **heap cỡ k** cho top-K, **heap đầu list** cho K-way merge, **hai heap** cho median.",
+    t: "**Heap** trả phần tử nhỏ nhất trong O(1), thêm/bớt O(log n). Ba pattern: heap cỡ k cho top-K, heap đầu list cho K-way merge, hai heap cho median.",
     why: "Top-K chỉ cần giữ k ứng viên tốt nhất, không cần sắp cả mảng. Nên O(n log k) thay vì O(n log n).",
   },
   story: {
@@ -25,7 +25,7 @@ BK.topic({
   },
   points: [
     { t: "`heapq` là **min-heap** trên list thường: `heap[0]` là nhỏ nhất; `heapify` chạy O(n) (https://docs.python.org/3/library/heapq.html).", why: "Có sẵn cả mảng thì `heapify` một lần rẻ hơn push từng phần tử O(n log n)." },
-    { t: "+ Max-heap: trước Python 3.14 thì đẩy `-x`; từ 3.14 có `heappush_max`, `heappop_max`.", why: "Template dưới dùng `-x` để chạy được trên mọi bản Python 3." },
+    { t: "Max-heap: trước Python 3.14 thì đẩy `-x`; từ 3.14 có `heappush_max`, `heappop_max`.", why: "Template dưới dùng `-x` để chạy được trên mọi bản Python 3." },
     { t: "**Phần tử hoà**: đẩy tuple `(ưu tiên, bộ đếm, việc)` để không bao giờ so sánh hai `việc` với nhau.", why: "Tài liệu `heapq` dùng bộ đếm tăng dần làm tie-breaker. Node linked list không so được bằng `<` nên thiếu nó là `TypeError`." },
     "`heapq.nlargest(k, xs)` và `heapq.merge(*lists)` đã cài sẵn hai pattern đầu; phỏng vấn thường yêu cầu tự viết.",
     "Bài k-th largest có thêm quickselect O(n) trung bình, O(n²) tệ nhất; heap O(n log k) ổn định hơn.",

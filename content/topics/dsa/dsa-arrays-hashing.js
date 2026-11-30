@@ -6,8 +6,8 @@ BK.topic({
   goal: "Giải bài đếm tần suất, two-sum, nhóm theo key trong O(n)",
   needs: ["bigo"],
   tldr: {
-    t: "Một lượt qua mảng, **hash map** nhớ những gì đã gặp: thay vòng lặp lồng O(n²) bằng O(n). Ba dạng: **tra phần bù**, **đếm tần suất**, **nhóm theo key**.",
-    why: "Tra `dict`/`set` trung bình O(1), nên câu hỏi \"đã gặp X chưa?\" không còn tốn một vòng lặp. Đổi lại tốn O(n) bộ nhớ.",
+    t: "Một lượt qua mảng, **hash map** nhớ những gì đã gặp: thay vòng lặp lồng O(n²) bằng O(n). Ba dạng: tra phần bù, đếm tần suất, nhóm theo key.",
+    why: "Tra `dict`/`set` trung bình O(1) (https://docs.python.org/3/faq/design.html#how-are-dictionaries-implemented-in-cpython), nên câu hỏi \"đã gặp X chưa?\" không còn tốn một vòng lặp. Đổi lại tốn O(n) bộ nhớ.",
   },
   story: {
     problem: "Two Sum bằng hai vòng lặp là O(n²): n = 10⁴ cho khoảng 5×10⁷ cặp, chậm và dễ quá giờ.",
@@ -17,17 +17,17 @@ BK.topic({
   table: {
     head: ["Dấu hiệu trong đề", "Dạng", "Key của dict"],
     rows: [
-      { cells: ["Tìm cặp có tổng / hiệu k", "Tra phần bù", "giá trị → chỉ số"], why: "Tra trước rồi mới ghi, nên phần tử không ghép với chính nó." },
-      { cells: ["Đếm, phần tử xuất hiện nhiều nhất", "Đếm tần suất", "giá trị → số lần"], why: "`Counter` là dict đếm; `most_common(k)` trả k phần tử nhiều nhất." },
-      { cells: ["Anagram, cùng \"hình dạng\" thì chung nhóm", "Nhóm theo key", "dạng chuẩn hoá → list"], why: "Hai phần tử cùng nhóm khi và chỉ khi dạng chuẩn hoá bằng nhau." },
+      { cells: ["Tìm cặp có tổng / hiệu k", "Tra phần bù", "key giá trị, value chỉ số"], why: "Tra trước rồi mới ghi, nên phần tử không ghép với chính nó." },
+      { cells: ["Đếm, phần tử xuất hiện nhiều nhất", "Đếm tần suất", "key giá trị, value số lần"], why: "`Counter` là dict đếm; `most_common(k)` trả k phần tử nhiều nhất." },
+      { cells: ["Anagram, cùng \"hình dạng\" thì chung nhóm", "Nhóm theo key", "key dạng chuẩn hoá, value list"], why: "Hai phần tử cùng nhóm khi và chỉ khi dạng chuẩn hoá bằng nhau." },
       { cells: ["Có trùng không, dãy liên tiếp dài nhất", "Tập đã gặp", "`set` giá trị"], why: "Chỉ cần biết có hay không, nên `set` gọn hơn dict." },
-      ["Đếm mảng con có tổng k", "Prefix sum + dict", "tổng tiền tố → số lần"],
+      ["Đếm mảng con có tổng k", "Prefix sum + dict", "key tổng tiền tố, value số lần"],
     ],
   },
   points: [
-    { t: "**Key phải hashable**: `list` không làm key được, đổi sang `tuple` hoặc chuỗi.", why: "Hash của key phải cố định suốt đời key. List sửa được tại chỗ nên Python không cho nó làm key." },
+    { t: "**Key phải hashable**: `list` không làm key được, đổi sang `tuple` hoặc chuỗi (https://docs.python.org/3/faq/design.html#why-must-dictionary-keys-be-immutable).", why: "Hash của key phải cố định suốt đời key. List sửa được tại chỗ nên hash có thể đổi và key bị lạc." },
     "**Chuẩn hoá key cho anagram**: `tuple(sorted(s))` tốn O(k log k); mảng đếm 26 chữ cái tốn O(k).",
-    { t: "+ `Counter.most_common()` xếp các phần tử bằng số lần theo thứ tự gặp đầu tiên (https://docs.python.org/3/library/collections.html#collections.Counter.most_common).", why: "Đề yêu cầu thứ tự ổn định khi hoà thì không cần tự sắp lại." },
+    { t: "`Counter.most_common()` xếp các phần tử bằng số lần theo thứ tự gặp đầu tiên (https://docs.python.org/3/library/collections.html#collections.Counter.most_common).", why: "Đề yêu cầu thứ tự ổn định khi hoà thì không cần tự sắp lại." },
     { t: "**O(1) là trung bình**: nhiều key va chạm cùng bucket thì một lần tra có thể tới O(n).", why: "Interviewer có thể hỏi worst case. Trả lời: O(n) mỗi lần tra, hiếm gặp với hash tốt." },
   ],
   sections: [
@@ -37,7 +37,7 @@ BK.topic({
         lang: "python",
         lines: [
           "def two_sum(nums, target):",
-          ["    seen = {}", "giá trị → chỉ số đã gặp."],
+          ["    seen = {}", "Key là giá trị đã gặp, value là chỉ số của nó."],
           "    for i, x in enumerate(nums):",
           ["        if target - x in seen: return [seen[target - x], i]", "Tra **trước** khi ghi: không ghép `x` với chính nó."],
           "        seen[x] = i",
