@@ -8,8 +8,8 @@ BK.topic({
   goal: "Giải bài top-K, đếm, BFS bằng collections, heapq, bisect thay vì tự viết cấu trúc",
   needs: ["py-builtin-types-complexity", "code-language-choice"],
   tldr: {
-    t: "Thuộc sẵn `Counter`, `defaultdict`, `deque`, `heapq`, `bisect`, `itertools`, `functools.cache` và `sorted(key=)`. `heapq` là **min-heap**. Đệ quy sâu quá 1000 tầng thì đổi sang stack tự quản.",
-    why: "Các module này cài bằng C và đã đúng độ phức tạp; tự viết heap giữa giờ phỏng vấn tốn thời gian và dễ sai.",
+    t: "Thuộc sẵn `Counter`, `defaultdict`, `deque`, `heapq`, `bisect`, `itertools`, `functools.cache` và `sorted(key=)`. `heapq` là **min-heap**. Đệ quy sâu quá giới hạn thì đổi sang stack tự quản.",
+    why: "Các module này đã đúng độ phức tạp và được test kỹ; tự viết heap giữa giờ phỏng vấn tốn thời gian và dễ sai.",
   },
   story: {
     problem: "Ứng viên tự cài heap cho bài top-K, mất 15 phút sửa lỗi index thay vì nói về độ phức tạp.",
@@ -41,7 +41,7 @@ BK.topic({
       t: "**`nlargest(k, xs)` hợp khi k nhỏ** — k gần n thì `sorted()` nhanh hơn; k = 1 dùng `max()`.",
       why: "Docs `heapq` nói rõ hai trường hợp này (https://docs.python.org/3/library/heapq.html).",
     },
-    "**Sort nhiều khoá** — `sorted(ps, key=lambda p: (-p.score, p.name))`: điểm giảm dần, tên tăng dần. Sort của Python **stable** nên sort hai lượt cũng được (https://docs.python.org/3/howto/sorting.html).",
+    "**Sort nhiều key** — `sorted(ps, key=lambda p: (-p.score, p.name))`: điểm giảm dần, tên tăng dần. Sort của Python **stable** nên sort hai lượt cũng được (https://docs.python.org/3/howto/sorting.html).",
     {
       t: "**Giới hạn đệ quy** — `sys.getrecursionlimit()` → `1000` (đo trên 3.14.6). DFS sâu 10⁵ ném `RecursionError`; đổi sang vòng `while` với stack là list.",
       why: "Docs không cam kết giá trị mặc định, và nâng quá cao có thể làm crash interpreter (https://docs.python.org/3/library/sys.html).",

@@ -34,7 +34,7 @@ BK.topic({
     },
     {
       t: "**`except Exception` khác bare `except:`** — bare bắt cả `KeyboardInterrupt`, `SystemExit` và `asyncio.CancelledError` vì chúng kế thừa `BaseException`.",
-      why: "Nuốt `CancelledError` làm task không huỷ được (https://docs.python.org/3/library/exceptions.html).",
+      why: "`TaskGroup` và `asyncio.timeout()` dựa vào huỷ task; nuốt `CancelledError` làm chúng chạy sai (https://docs.python.org/3/library/asyncio-task.html).",
     },
     "**Context ngầm** — lỗi mới ném trong `except` tự gắn `__context__`, traceback in \"During handling of the above exception\". `from e` đổi thành \"direct cause\" (https://docs.python.org/3/library/exceptions.html).",
     {

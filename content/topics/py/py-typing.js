@@ -8,7 +8,7 @@ BK.topic({
   goal: "Viết type hint cho hàm generic và giải thích vì sao hint không được kiểm lúc chạy",
   needs: ["py-abc-protocols", "py-dataclasses"],
   tldr: {
-    t: "Type hint dành cho **type checker** (mypy, pyright); interpreter **không kiểm** lúc chạy. Từ 3.12 viết generic `def first[T](xs: list[T]) -> T`. Từ 3.14 annotation được tính **lười**.",
+    t: "Type hint dành cho type checker (mypy, pyright); interpreter **không kiểm** lúc chạy. Từ 3.12 viết generic `def first[T](xs: list[T]) -> T`. Từ 3.14 annotation được tính **lười**.",
     why: "Docs `typing`: runtime không ép kiểu theo annotation (https://docs.python.org/3/library/typing.html).",
   },
   story: {
@@ -37,7 +37,7 @@ BK.topic({
       t: "**Annotation lười từ 3.14** — annotation chỉ được tính khi đọc `__annotations__`; tham chiếu class định nghĩa sau không cần viết thành chuỗi.",
       why: "PEP 649 và PEP 749 (https://peps.python.org/pep-0649/). `from __future__ import annotations` bị deprecate, chưa gỡ trước khi 3.13 hết hạn năm 2029 (https://docs.python.org/3/whatsnew/3.14.html).",
     },
-    "**Đọc annotation lúc chạy** dùng `annotationlib.get_annotations(f, format=Format.FORWARDREF)` (3.14): tên chưa định nghĩa không làm nổ `NameError` (https://docs.python.org/3/library/annotationlib.html).",
+    "**Đọc annotation lúc chạy** dùng `annotationlib.get_annotations(f, format=Format.STRING)` (3.14): tên chưa định nghĩa trả về chuỗi thay vì ném `NameError` (https://docs.python.org/3/whatsnew/3.14.html).",
     {
       t: "**mypy mặc định bỏ qua hàm không có annotation**. `--strict` bật `--disallow-untyped-defs` để báo hàm thiếu hint.",
       why: "Docs mypy: mặc định không kiểm hàm dynamically typed (https://mypy.readthedocs.io/en/stable/getting_started.html).",

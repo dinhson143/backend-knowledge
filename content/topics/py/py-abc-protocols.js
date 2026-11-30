@@ -7,7 +7,7 @@ BK.topic({
   goal: "Chọn duck typing, ABC hay Protocol để khai báo interface và biết mỗi cách kiểm lúc nào",
   needs: ["py-classes-mro"],
   tldr: {
-    t: "**Duck typing**: có method là dùng được. **ABC** bắt lớp con cài đủ abstract method, kiểm lúc **tạo object**. **Protocol** kiểm **tĩnh** theo cấu trúc, không cần kế thừa.",
+    t: "Duck typing: có method là dùng được. ABC bắt lớp con cài đủ abstract method, kiểm lúc **tạo object**. Protocol kiểm **tĩnh** theo cấu trúc, không cần kế thừa.",
     why: "ABC đến từ PEP 3119 (https://peps.python.org/pep-3119/); Protocol từ PEP 544, có từ 3.8 (https://peps.python.org/pep-0544/).",
   },
   story: {

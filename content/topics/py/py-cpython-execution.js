@@ -8,7 +8,7 @@ BK.topic({
   goal: "Đọc output của dis, giải thích .pyc và vì sao Python 3.11 nhanh hơn 3.10",
   needs: ["py-object-model"],
   tldr: {
-    t: "CPython compile source thành **bytecode**, cache ở `__pycache__/*.pyc`, rồi eval loop chạy từng lệnh trên stack. Từ 3.11 interpreter **tự specialize** lệnh theo kiểu gặp được. JIT vẫn **thử nghiệm**.",
+    t: "CPython compile source thành **bytecode**, cache ở `__pycache__/*.pyc`, rồi eval loop chạy từng lệnh trên stack. Từ 3.11 interpreter **tự specialize** lệnh theo kiểu gặp được. JIT vẫn là thử nghiệm.",
     why: "Python có bước compile, chỉ là ra bytecode chứ không ra mã máy (https://docs.python.org/3/library/dis.html).",
   },
   story: {
@@ -44,7 +44,7 @@ BK.topic({
       t: "**JIT của 3.14** bật bằng `PYTHON_JIT=1`; ảnh hưởng từ chậm 10% tới nhanh 20% tuỳ workload.",
       why: "What's New 3.14 (https://docs.python.org/3/whatsnew/3.14.html). Thiết kế copy-and-patch trong PEP 744 (https://peps.python.org/pep-0744/).",
     },
-    "**Biến local rẻ hơn global** — local đọc theo index (họ lệnh `LOAD_FAST`), global qua `LOAD_GLOBAL` tra dict. Vòng lặp nóng nên gán global vào local (https://docs.python.org/3/library/dis.html).",
+    "**`dis` cho thấy cách tra tên** — biến local đọc bằng họ lệnh `LOAD_FAST` theo vị trí, biến global bằng `LOAD_GLOBAL` theo tên (https://docs.python.org/3/library/dis.html).",
     "**Bytecode không ổn định** — opcode thêm, bớt, đổi giữa các bản; đừng lưu hay sinh bytecode bằng tay (https://docs.python.org/3/library/dis.html).",
   ],
   sections: [

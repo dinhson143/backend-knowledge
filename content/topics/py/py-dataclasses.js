@@ -40,7 +40,7 @@ BK.topic({
       why: "Object đổi được mà có hash sẽ nằm sai ô trong dict sau khi sửa (https://docs.python.org/3/library/dataclasses.html).",
     },
     "**`slots=True`, `kw_only=True`** có từ 3.10: object nhỏ hơn và buộc gọi bằng tên tham số (https://docs.python.org/3/library/dataclasses.html).",
-    "**`__post_init__`** chạy sau `__init__` sinh sẵn: kiểm điều kiện, tính field phụ. Với `frozen` phải gán qua `object.__setattr__` (https://docs.python.org/3/library/dataclasses.html).",
+    "**`__post_init__`** chạy sau `__init__` sinh sẵn: kiểm điều kiện, tính field phụ. Với `frozen`, gán thường trong `__post_init__` cũng ném `FrozenInstanceError` (https://docs.python.org/3/library/dataclasses.html).",
   ],
   sections: [
     {
