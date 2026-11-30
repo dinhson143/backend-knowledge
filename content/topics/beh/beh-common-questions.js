@@ -18,23 +18,23 @@ BK.topic({
     head: ["Nhóm câu hỏi", "Người hỏi tìm tín hiệu gì", "Nên kể", "Bẫy"],
     rows: [
       {
-        cells: ["**Xung đột / bất đồng**", "Bất đồng tôn trọng, dựa dữ liệu, cam kết", "Bất đồng kỹ thuật giải bằng dữ liệu", "Kể người kia sai hoàn toàn"],
+        cells: ["**Xung đột / bất đồng**", "Tôn trọng, dựa dữ liệu, rồi cam kết", "Bất đồng kỹ thuật giải bằng dữ liệu", "Kể người kia sai hoàn toàn"],
         why: "Chuyện tốt cho thấy bạn hiểu lý do bên kia và vẫn làm hết sức khi phương án mình không được chọn (“disagree and commit”).",
       },
       {
-        cells: ["**Thất bại / sai lầm**", "Nhận trách nhiệm, sửa gốc, thay đổi", "Lỗi thật, hậu quả vừa, thay đổi lâu dài", "Thất bại giả (“quá cầu toàn”); đổ lỗi"],
+        cells: ["**Thất bại / sai lầm**", "Nhận trách nhiệm, sửa gốc, thay đổi", "Lỗi thật, hậu quả vừa, đổi lâu dài", "Thất bại giả (“quá cầu toàn”); đổ lỗi"],
         why: "Postmortem không đổ lỗi, kèm checklist hay công cụ mới sau đó, là kết thúc mạnh.",
       },
       {
-        cells: ["**Dự án / bug khó nhất**", "Độ sâu kỹ thuật, tiếp cận có hệ thống", "Chuyện mạnh nhất, có quyết định, số liệu", "Kể dài hệ thống, ít suy luận"],
+        cells: ["**Dự án / bug khó nhất**", "Kỹ thuật sâu, tiếp cận có hệ thống", "Chuyện mạnh nhất, có quyết định, số liệu", "Kể dài hệ thống, ít suy luận"],
         why: "Đây là cửa vào `beh-project-deep-dive`. Với bug, cách thu hẹp (log, trace, tái hiện, chia đôi) quan trọng hơn con bug.",
       },
       {
-        cells: ["**Deadline / ưu tiên / áp lực**", "Cắt phạm vi, báo sớm, đánh đổi có ý thức", "Chọn giữa chất lượng và thời hạn", "“Tôi làm thêm giờ” là cả câu trả lời"],
+        cells: ["**Deadline / ưu tiên / áp lực**", "Cắt phạm vi, báo sớm, trade-off chủ động", "Chọn giữa chất lượng và thời hạn", "Chỉ trả lời “tôi làm thêm giờ”"],
         why: "Làm thêm giờ không lặp lại được. Tín hiệu tốt: báo rủi ro sớm, cắt phần ít giá trị, nói rõ nợ kỹ thuật nào trả lúc nào.",
       },
       {
-        cells: ["**Mơ hồ**", "Tự làm rõ, chia nhỏ, ra bản đầu sớm", "Việc không spec mà bạn tự định hình", "Chờ người khác; hoặc làm luôn không hỏi"],
+        cells: ["**Mơ hồ**", "Tự làm rõ, chia nhỏ, ra bản sớm", "Việc không spec mà bạn tự định hình", "Chờ người khác; hoặc làm luôn không hỏi"],
         why: "Càng lên cấp càng ít ai đưa yêu cầu rõ. Hỏi đúng người, ghi giả định, giao bản nhỏ để kiểm rồi mới làm lớn.",
       },
       {
@@ -42,7 +42,7 @@ BK.topic({
         why: "Ownership gồm cả phần không thú vị (monitoring, tài liệu, dọn dẹp). Tự ý làm không đồng bộ lại là tín hiệu xấu về hợp tác.",
       },
       {
-        cells: ["**Feedback**", "Nhận không phòng thủ; góp ý cụ thể, tử tế", "Góp ý làm bạn đổi cách làm", "Góp ý nhỏ nhặt; kể “chỉ ra lỗi” người khác"],
+        cells: ["**Feedback**", "Không phòng thủ; góp ý rõ, tử tế", "Góp ý làm bạn đổi cách làm", "Góp ý vặt; kể “bắt lỗi” người khác"],
         why: "Câu này đo khả năng tiến bộ: góp ý gì, bạn làm khác ra sao, kết quả thế nào.",
       },
       {
@@ -66,15 +66,15 @@ BK.topic({
         head: ["Câu hỏi", "Khung trả lời"],
         rows: [
           {
-            cells: ["“Kể về lần bạn bất đồng với tech lead.”", "Cache hay read replica: đo thử cả hai"],
-            why: "Hỏi rõ lo ngại (dữ liệu cũ), đo thử 2 ngày trên staging với TTL ngắn; cache giảm 80% tải đọc ở 3 endpoint, replica vẫn thêm sau cho báo cáo. Tín hiệu: cả hai ý được dùng đúng chỗ, không phải “tôi thắng”.",
+            cells: ["“Kể lần bạn bất đồng với tech lead.”", "Cache hay read replica: đo thử cả hai"],
+            why: "Hỏi rõ lo ngại (dữ liệu cũ), thử 2 ngày trên staging với TTL ngắn. Cache giảm 80% tải đọc ở 3 endpoint, replica thêm sau cho báo cáo; cả hai ý dùng đúng chỗ, không phải “tôi thắng”.",
           },
           {
             cells: ["“Kể về một sai lầm của bạn.”", "Migration khoá bảng, checkout lỗi 20 phút"],
-            why: "Rollback, báo sự cố, postmortem không đổ lỗi, rồi đề xuất checklist (cột nullable, backfill theo lô, thêm ràng buộc sau) và review bắt buộc; hai quý sau không còn sự cố. Thay đổi mang tính hệ thống, không chỉ “lần sau cẩn thận hơn”.",
+            why: "Rollback, báo sự cố, postmortem không đổ lỗi, rồi đề xuất checklist (cột nullable, backfill theo lô, thêm ràng buộc sau) và review bắt buộc. Hai quý sau hết sự cố: đổi hệ thống, không chỉ “lần sau cẩn thận hơn”.",
           },
           {
-            cells: ["“Bạn làm gì khi yêu cầu không rõ?”", "Báo cáo đối soát không spec: hỏi người dùng thật"],
+            cells: ["“Bạn làm gì khi yêu cầu không rõ?”", "Đối soát không spec: hỏi người dùng thật"],
             why: "Ngồi với người đối soát tay, viết 5 quy tắc để xác nhận, làm bản đầu một cổng thanh toán trong 1 tuần. Sau 3 vòng phản hồi, đối soát từ 2 ngày còn 2 giờ mỗi tháng.",
           },
         ],
@@ -105,7 +105,7 @@ BK.topic({
       title: "Không có câu chuyện phù hợp thì sao",
       points: [
         {
-          t: "Xin vài giây, chọn chuyện gần nhất và nói rõ gần ở điểm nào (“Tôi chưa xung đột với manager, nhưng từng bất đồng với tech lead…”).",
+          t: "Xin vài giây, chọn chuyện gần nhất, nói rõ gần chỗ nào (“Tôi chưa xung đột với manager, nhưng từng bất đồng với tech lead…”).",
           why: "Im lặng vài giây không bị trừ điểm; bịa hoặc lạc đề mới bị.",
         },
         {

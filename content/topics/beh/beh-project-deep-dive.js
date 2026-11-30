@@ -6,12 +6,12 @@ BK.topic({
   goal: "Vẽ lại kiến trúc dự án đã làm, nêu trade-off và số liệu",
   needs: ["beh-star-stories"],
   tldr: {
-    t: "“Dự án tự hào nhất” là system design **về hệ thống thật của bạn**. Chuẩn bị 6 phần: quy mô, kiến trúc, vai trò, **2–3 quyết định** kèm trade-off, kết quả, sai lầm.",
+    t: "“Dự án tự hào nhất” là system design **hệ thống thật của bạn**. 6 phần: quy mô, kiến trúc, vai trò, **2–3 quyết định** kèm trade-off, kết quả, sai lầm.",
     why: "Người hỏi đào tới giới hạn hiểu biết của bạn, nên ai đứng ngoài sẽ hụt ở “vì sao không dùng X”. Với senior, họ tìm thêm khung ra quyết định và phạm vi ảnh hưởng (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/).",
   },
   story: {
     problem: "Làm hai năm mà chỉ kể được danh sách công nghệ; hỏi “vì sao Kafka” thì đáp “vì team đã dùng”.",
-    idea: "Coi dự án là bài system design đã có đáp án: vẽ lại, tự trả lời mọi câu “vì sao”, ôn số chính.",
+    idea: "Coi dự án là system design đã có đáp án: vẽ lại, tự trả lời mọi câu “vì sao”, ôn số chính.",
     tradeoff: "Phải đào lại dashboard, ticket cũ; phần không do bạn quyết thì nói rõ; ẩn tên, làm tròn số.",
   },
   table: {
@@ -26,7 +26,7 @@ BK.topic({
         why: "Sơ đồ 5–8 khối là bản đồ cho cả buổi. Vẽ quá chi tiết từ đầu thì mất giờ và lộ phần không nắm.",
       },
       {
-        cells: ["3. Vai trò của bạn", "Sở hữu phần nào, quyết gì, làm với ai", "“Ai quyết định chỗ này?”"],
+        cells: ["3. Vai trò của bạn", "Sở hữu gì, quyết gì, làm với ai", "“Ai quyết định chỗ này?”"],
         why: "Người chấm đánh giá **bạn**. Nói thẳng “phần billing team khác làm, tôi chỉ biết interface” đáng tin hơn đoán.",
       },
       {
@@ -38,7 +38,7 @@ BK.topic({
         why: "Senior nên đặt kết quả kinh doanh lên trước, không giấu ở cuối (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/).",
       },
       {
-        cells: ["6. Sai lầm & nếu làm lại", "Quyết định chưa tốt, sự cố, sẽ đổi gì", "“Phần nào bạn chưa hài lòng?”"],
+        cells: ["6. Sai lầm & nếu làm lại", "Quyết định dở, sự cố, sẽ đổi gì", "“Phần nào bạn chưa hài lòng?”"],
         why: "Tự nói ra trước cho thấy bạn nhìn hệ thống trung thực; bị hỏi mới thừa nhận thì kém hơn nhiều.",
       },
     ],
@@ -95,7 +95,7 @@ BK.topic({
       title: "Khi bị hỏi tới chỗ bạn không biết",
       points: [
         {
-          t: "Nói rõ ranh giới: “Phần đó team hạ tầng làm, tôi biết nó cung cấp X; nếu đoán thì tôi nghĩ họ dùng Y vì Z.”",
+          t: "Nói rõ ranh giới: “Phần đó team hạ tầng làm, tôi biết nó cung cấp X; nếu đoán, tôi nghĩ họ dùng Y vì Z.”",
           why: "Chạm giới hạn là bình thường. Đoán có lý lẽ cho thấy cách nghĩ; bịa thì mất điểm cả phần đã đúng.",
         },
         {
