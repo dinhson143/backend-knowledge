@@ -255,6 +255,8 @@
   const sb = { open: new Set(), filter: "", scroll: 0 };
   // Bỏ dấu để lọc: "bo nho" khớp "Bộ nhớ"
   const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  const FOLDED = new Map(); // nhớ chuỗi đã fold cho tìm kiếm (nội dung không đổi trong phiên)
+  const foldC = (s) => { let f = FOLDED.get(s); if (f === undefined) FOLDED.set(s, (f = fold(s))); return f; };
   const sbCount = (d, n) => `<span class="sb-n"><span aria-hidden="true">${d}/${n}</span><span class="sr-only">, đã nắm ${d} trên ${n}</span></span>`;
   // Trạng thái không chỉ bằng màu: ✓ trong vòng tròn + chữ ẩn "đã nắm"
   const sbLink = (href, title, ok, active) => `<a class="sb-topic${active ? " active" : ""}" href="${href}"${active ? ' aria-current="page"' : ""}>` +
@@ -668,12 +670,13 @@
   function viewSearch(q) {
     setNav(null, sideKnowledge(null));
     if ($("#search").value.trim() !== q) $("#search").value = q; // mở thẳng #/search/x thì ô tìm vẫn hiện từ khoá
-    const needle = q.toLowerCase();
+    // Không phân biệt dấu (D283): so khớp trên chuỗi đã fold() cả hai phía, "bo nho" khớp "Bộ nhớ"
+    const needle = fold(q);
     const textOf = (t) => [t.title, txt(t.tldr), ...(t.points || []).map(txt), ...(t.tips || []).map(txt),
       ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head, ...x.rows.flatMap(cellsOf)]),
       ...(t.sections || []).flatMap((s) => [s.title, ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
     // A8: chủ đề, bài, mô phỏng, thuật ngữ. Xếp hạng: khớp tiêu đề (0) > khớp tóm tắt (1) > khớp thân (2); cùng hạng giữ thứ tự gốc
-    const has = (s) => !!s && s.toLowerCase().includes(needle);
+    const has = (s) => !!s && foldC(s).includes(needle);
     const hit = (type, href, title, where, head, lead, body, gl) => {
       const m = [...new Set([lead, ...body])].filter((s) => s !== title && has(s));
       // Chỉ khớp tiêu đề thì hiện tóm tắt (với thuật ngữ: nghĩa) làm đoạn trích
@@ -685,9 +688,11 @@
       ...SIMS.map((s) => hit("Mô phỏng", `#/sim/${s.id}`, s.title, byId[s.topics[0]] ? byId[s.topics[0]].title : "", s.title, s.scenario, [s.context])),
       ...Object.values(GL).map((g) => hit("Thuật ngữ", "#/glossary", `${g.k} · ${g.full}`, g.group, `${g.k} ${g.full}`, g.vi, [g.ex], g.k)),
     ].filter(Boolean).sort((a, b) => a.rank - b.rank);
-    // Bỏ tooltip trong kết quả tìm kiếm và chỉ tô sáng phần chữ, không đụng vào thẻ HTML
+    // Bỏ tooltip trong kết quả tìm kiếm và chỉ tô sáng phần chữ, không đụng vào thẻ HTML.
+    // Tô sáng không dấu: tách HTML sang NFD, sau mỗi ký tự của từ khoá cho phép dấu kết hợp (d ↔ đ), rồi gộp lại NFC
+    const hlRe = new RegExp(`(${[...needle].map((c) => (c === "d" ? "[dđ]" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "[\\u0300-\\u036f]*").join("")})(?![^<]*>)`, "gi");
     const hl = (s) => plain(s.replace(/^[+!] /, "")).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")
-      .replace(new RegExp(`(${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"), "<mark>$1</mark>");
+      .normalize("NFD").replace(hlRe, "<mark>$1</mark>").normalize("NFC");
     main.innerHTML = `<h1>Kết quả cho “${esc(q)}”</h1><p class="lead">${hits.length} kết quả</p>
       ${hits.map((x) => `<a class="panel search-hit" href="${x.href}"${x.gl ? ` data-gl="${esc(x.gl)}"` : ""}>
         <div class="t"><span class="type-badge">${x.type}</span>${esc(x.title)} <span class="s">${esc(x.where)}</span></div>
@@ -719,7 +724,8 @@
     firstRoute = false;
   }
   function render() {
-    const h = decodeURIComponent(location.hash.slice(1) || "/");
+    let h = location.hash.slice(1) || "/";
+    try { h = decodeURIComponent(h); } catch {} // vd. #/search/50%: % lẻ làm decodeURIComponent ném URIError
     if (h.startsWith("/t/")) return viewTopic(h.slice(3));
     // replace: không để lại mục #/learn trong lịch sử, nếu không Back sẽ bị đẩy tới lại
     if (h === "/learn") { location.replace(nextStep().href); return; }
