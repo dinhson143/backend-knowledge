@@ -92,7 +92,7 @@ Năm lỗi lập luận đã sửa trong `c6140d1`:
 
 ### A2. Cần quyết (chưa sửa)
 
-**Trạng thái 2026-11-30 (D235):** đã soát lại từng dòng "Đúng một phần" trên nội dung hiện tại: mọi dòng đã áp dụng (Q3–Q19), kể cả sim `container-stack` đã có ECS Managed Instances. Còn lại ngoài phạm vi A2: logic engine của Q25, nhãn "Admin" của Q26, Powersort của Q27.
+**Trạng thái 2026-11-30 (D235):** đã soát lại từng dòng "Đúng một phần" trên nội dung hiện tại. Hot key (Q6) và L4 TLS (Q9) chưa áp dụng hết, nay đã sửa (`6f13e48`, `b1337ff`); các dòng còn lại đã áp dụng, kể cả sim `container-stack` đã có ECS Managed Instances. Còn lại ngoài phạm vi A2: logic engine của Q25, nhãn "Admin" của Q26, Powersort của Q27.
 
 Các mục dưới đây là lựa chọn thiết kế hoặc cách diễn đạt; phần lớn là nhận định của reviewer, chưa tự kiểm chứng. Riêng sáu khẳng định ở bảng "đã xác minh" cuối mục đã được đối chiếu với trang gốc.
 
@@ -158,7 +158,7 @@ Cả sáu khẳng định đều đúng; không cái nào bị bác bỏ. Hai c�
 | `dist-lock` | Nhả lock bằng compare-and-delete (Lua); gia hạn lease | Đã làm `20cf57a` |
 | `dist-cache` | `maxmemory-policy` mặc định `noeviction`; LRU/LFU của Redis là xấp xỉ | Đã làm `4deaab0` |
 | problem `rate-limiter` | Lấy thời gian từ `TIME` của Redis thay vì đồng hồ của từng gateway | Đã làm `536e44b` |
-| problem `dropbox` | Dedupe theo hash do client khai là lỗ hổng truy cập, server phải tự tính hash | Đã làm `edfa0c1` |
+| problem `dropbox` | Dedupe theo hash do client khai là lỗ hổng truy cập, server phải tự tính hash | Đã làm `edfa0c1`, `069c169`: dedup giữa các user theo hash server tự tính |
 | problem `web-crawler` | DNS cache; chuẩn hoá URL trước khi tra Bloom filter | Đã làm `4308d7d` |
 | `concurrency` | `Condition.wait()` phải nằm trong vòng `while` | Đã làm `b171510` |
 | `code-architecture` | Gốc của từng kiến trúc: Hexagonal (Cockburn), Onion (Palermo), Clean (Martin) | Đã làm `96660ac` |
