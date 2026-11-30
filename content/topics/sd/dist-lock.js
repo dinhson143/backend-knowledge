@@ -20,8 +20,8 @@ BK.topic({
       why: "Không cần hạ tầng thêm, lock tự nhả khi connection chết. Nhưng phải giữ connection suốt thời gian lock.",
     },
     {
-      t: "**Redlock** — lấy lock trên N node Redis độc lập (ví dụ 5); thành công khi đa số (≥3) chấp nhận trong thời gian dưới TTL.",
-      why: "Một node chết hoặc failover sang replica chưa sync thì hai client cùng giữ lock. Redlock chịu được thiểu số node chết.",
+      t: "**Redlock** — lấy lock trên N node Redis độc lập; thành công khi đa số chấp nhận trong thời gian dưới TTL.",
+      why: "Ví dụ 5 node thì cần ít nhất 3 chấp nhận. Một node chết hoặc failover sang replica chưa sync thì hai client cùng giữ lock. Redlock chịu được thiểu số node chết.",
     },
     {
       t: "**Vấn đề** — A lấy lock TTL 10s, GC pause 11s; B lấy lock; A tỉnh dậy vẫn ghi. Hai bên cùng ghi.",
