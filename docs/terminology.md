@@ -131,7 +131,7 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Memory | memory; stack, heap | bộ nhớ của process | "Bộ nhớ" | `os-memory-layout` |
 | Virtual Memory / Paging | virtual memory, paging, page fault, TLB | mỗi process thấy không gian địa chỉ ảo riêng | "Bộ nhớ ảo", "Phân trang" | `os-virtual-memory` |
 | Address Translation | address translation | MMU đổi địa chỉ ảo ra địa chỉ vật lý | "Dịch địa chỉ ảo", "Dịch địa chỉ" | `os-virtual-memory` |
-| Garbage Collection | garbage collection, GC (glossary) | runtime tự dọn bộ nhớ không còn dùng | "Thu gom rác" | `code-memory-gc` (sắp viết) |
+| Garbage Collection | garbage collection, GC (glossary) | runtime tự dọn bộ nhớ không còn dùng | "Thu gom rác" | `code-memory-gc` |
 | Concurrency | concurrency; race condition, deadlock | nhiều việc tiến triển xen kẽ, không nhất thiết cùng lúc | "Xử lý đồng thời", "Lập trình đồng thời", "Tương tranh" | `concurrency` |
 | Parallelism | parallelism | nhiều việc chạy cùng lúc thật trên nhiều core | "Xử lý song song", "Song song" | `conc-parallelism-amdahl` (sắp viết) |
 | Async Programming | async/await, event loop, coroutine, Promise | viết code không chặn thread khi chờ I/O | "Lập trình bất đồng bộ", "Bất đồng bộ" | `async-event-loop` |

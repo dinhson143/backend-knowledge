@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**`select` có trần 1.024 fd** (`FD_SETSIZE`) và phải gửi lại cả danh sách mỗi lần; epoll giữ interest list trong kernel.",
-      why: "https://man7.org/linux/man-pages/man2/select.2.html. Chi tiết epoll, kqueue ở bài `io-epoll-kqueue` (sắp viết).",
+      why: "https://man7.org/linux/man-pages/man2/select.2.html. Chi tiết epoll, kqueue ở bài `io-epoll-kqueue`.",
     },
     {
       t: "**Multiplexing đi với non-blocking.** Fd trong epoll vẫn đặt `O_NONBLOCK` để lỡ chưa có dữ liệu thì trả `EAGAIN`, không chặn loop.",
