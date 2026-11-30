@@ -69,9 +69,9 @@
 
   <!-- notify chéo -->
   <path d="M330,270 L428,270" stroke="#14a37f" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
-  <text class="s" x="379" y="262" text-anchor="middle" fill="#0b7a5d">put xong</text>
+  <text class="s" x="379" y="262" text-anchor="middle" style="fill:#0b7a5d">put xong</text>
   <path d="M428,296 L330,296" stroke="#14a37f" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
-  <text class="s" x="379" y="312" text-anchor="middle" fill="#0b7a5d">get xong</text>
+  <text class="s" x="379" y="312" text-anchor="middle" style="fill:#0b7a5d">get xong</text>
 
   <text class="t" x="20" y="348">Producer: <tspan class="tb">put</tspan> xong thì <tspan class="code">not_empty.notify()</tspan> đánh thức một consumer.</text>
   <text class="t" x="20" y="370">Consumer: <tspan class="tb">get</tspan> xong thì <tspan class="code">not_full.notify()</tspan> đánh thức một producer.</text>

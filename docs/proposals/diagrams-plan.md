@@ -74,6 +74,17 @@
 | 53 | `api-gateway-bff` | `api-gateway-bff-compare.svg` | Trái: web + mobile → một API Gateway → Order/Payment/Shipping; phải: gateway chung (TLS, token, rate limit, log) → BFF web / BFF mobile → service; giá của mỗi bên | Tip của topic bảo vẽ client → gateway/BFF → service; bảng chỉ có một dòng BFF | https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends |
 | — | problem `web-crawler` | dùng lại `bigdata-ds-bloom-filter.svg` | Bảng "URL đã thấy" | Deep dive của bài nói đúng cơ chế này | Redis Bloom filter docs |
 | — | problem `top-k` | dùng lại `bigdata-ds-count-min-sketch.svg` | CMS + heap khi chấp nhận sai số | Deep dive nêu đúng phương án này | Redis Count-min sketch docs |
+| 301 | `async-microtask-queue` | `async-microtask-queue.svg` | Ba cột đồng bộ / microtask / task, đánh số 1 đến 8 theo log của ví dụ | Luật "chia ba cột" của topic nhìn là ra thứ tự | https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide |
+| 302 | `conc-parallelism-amdahl` | `conc-parallelism-amdahl.svg` | Đường tăng tốc S(N) theo số core với p = 50/90/95/99%, trần nằm ngang 1/(1 − p), thang log | Bảng chỉ có 8 và 64 core, hình cho thấy cả đường đi ngang | https://cvw.cac.cornell.edu/parallel/efficiency/amdahls-law |
+| 303 | `async-structured-concurrency` | `async-structured-concurrency.svg` | Cây cha–con: TaskGroup huỷ anh em khi một con lỗi so với gather để task mồ côi chạy tiếp | Khác biệt cốt lõi giữa hai cách là về thời gian sống của việc con | https://docs.python.org/3/library/asyncio-task.html |
+| 304 | `conc-producer-consumer` | `conc-producer-consumer.svg` | Producer, bounded buffer, consumer; một lock, hai condition not_full / not_empty và chiều notify | Chiều wait/notify chéo nhau khó hình dung bằng chữ | https://docs.python.org/3/library/queue.html |
+| 305 | `conc-actor-model` | `conc-actor-model.svg` | Hai bên gửi vào mailbox có giới hạn, actor lấy từng message; mailbox đầy thì sang dead letters | Chính sách mailbox đầy là điểm hay bị hỏi | https://doc.akka.io/libraries/akka-core/current/typed/mailboxes.html |
+| 306 | `net-dns-deep` | `net-dns-deep.svg` | Resolve đệ quy client → resolver → root → TLD → authoritative, cache theo TTL ở từng chặng | TTL nằm ở nhiều tầng nên đổi IP không có hiệu lực ngay | https://www.rfc-editor.org/rfc/rfc1034 |
+| 307 | `net-cors-cookies` | `net-cors-cookies.svg` | Simple request cạnh preflight OPTIONS và các header CORS ở mỗi bước | Phân biệt hai luồng và ai chặn ở đâu | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS |
+| 308 | `storage-engines` | `storage-engines.svg` | B-Tree (root, leaf, page split) cạnh LSM (WAL, memtable, SST L0 → L1, compaction, Bloom filter) | So sánh hai đường ghi và đường đọc | https://github.com/facebook/rocksdb/wiki/RocksDB-Overview |
+| 309 | `db-mvcc` | `db-mvcc.svg` | Hai phiên bản của một dòng với xmin/xmax; snapshot của A thấy 100, transaction mới thấy 50 | Ví dụ SQL của topic chỉ có số, hình cho thấy vì sao | https://www.postgresql.org/docs/current/ddl-system-columns.html |
+| 310 | `pl-parsing-ast` | `pl-parsing-ast.svg` | AST của `2 + 3 * (4 - 1)`, ba rule grammar và giá trị tính từ lá lên | Ưu tiên toán tử nằm ở hình dạng cây | https://craftinginterpreters.com/parsing-expressions.html |
+| 311 | `conc-monitor-rwlock` | `conc-monitor-rwlock.svg` | Dòng thời gian reader/writer trên RW lock: writer chờ chặn reader mới | Bẫy RLock lồng nhau chỉ thấy rõ khi có trục thời gian | https://pkg.go.dev/sync |
 
 ## Đã xem, không vẽ (sim đã thể hiện)
 
