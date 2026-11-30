@@ -21,59 +21,67 @@ BK.topic({
       source: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
     },
   ],
-  table: {
-    head: ["Bước", "Làm gì", "Quyết định chính"],
-    rows: [
-      {
-        cells: ["Chunk", "Cắt tài liệu thành đoạn một ý", "Theo câu, cố định, theo bố cục"],
-        why: "Chunk quá to thì lẫn nhiều ý; quá nhỏ thì mất ngữ cảnh khi retrieve.",
-      },
-      {
-        cells: ["Enrich + embed", "Thêm metadata, vector hoá chunk", "Chọn embedding model"],
-        why: "Embedding model ảnh hưởng mạnh tới độ liên quan của vector search. Xem `vector-search`.",
-      },
-      {
-        cells: ["Retrieve", "Tìm top N chunk", "Vector, full-text hay hybrid; lọc quyền"],
-        why: "Lọc theo quyền user ngay lúc search, để model không thấy tài liệu user không được đọc.",
-      },
-      ["Augment", "Ghép câu hỏi và chunk vào prompt", "Thứ tự, giới hạn token"],
-      {
-        cells: ["Generate", "Gọi model, stream kết quả", "Timeout, retry, model nào"],
-        why: "Đặt `\"stream\": true` thì API trả từng phần qua SSE (https://platform.claude.com/docs/en/build-with-claude/streaming).",
-      },
-    ],
-  },
-  points: [
-    {
-      t: "**Stream token qua SSE**: user thấy chữ đầu ngay khi model sinh ra, không chờ cả câu trả lời. SSE một chiều, trên HTTP thường.",
-      why: "Trình duyệt tự kết nối lại khi rớt. Không có HTTP/2 thì mỗi domain chỉ 6 kết nối SSE (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).",
-    },
-    {
-      t: "Backend làm proxy stream: nhận event từ model là chuyển tiếp ngay, không gom đủ. Load balancer tắt buffering, cho timeout dài.",
-      why: "Một proxy buffer response là mất hết lợi ích stream.",
-    },
-    {
-      t: "**Prompt caching**: giữ phần đầu prompt cố định (system, tài liệu dài) để API dùng lại. Phải khớp **100%** tới điểm đánh dấu.",
-      why: "Cache mặc định sống 5 phút, cải thiện time-to-first-token với tài liệu dài (https://platform.claude.com/docs/en/build-with-claude/prompt-caching). Đặt phần thay đổi ở cuối prompt.",
-    },
-    {
-      t: "**Prompt injection**: tài liệu retrieve được có thể chứa lệnh. Đánh dấu nội dung ngoài là dữ liệu, giữ quyền tối thiểu cho tool.",
-      why: "OWASP gọi đây là indirect injection; khuyên người duyệt hành động rủi ro cao và kiểm output bằng code (https://genai.owasp.org/llmrisk/llm01-prompt-injection/).",
-    },
-    {
-      t: "**Guardrail ở đầu ra**: ép định dạng (JSON schema) rồi validate bằng code trước khi dùng; không tin output như input đã kiểm.",
-      why: "Output đi vào SQL, HTML hay tool call thì sai định dạng là lỗi bảo mật, không chỉ lỗi hiển thị.",
-    },
-    {
-      t: "**Eval** trước mỗi lần đổi prompt, model hay cách chunk: bộ câu hỏi cố định, chấm groundedness và relevance.",
-      why: "Eval kiểm output theo tiêu chí bạn đặt, bắt regression khi đổi model (https://developers.openai.com/api/docs/guides/evals).",
-    },
-    {
-      t: "Gọi model là lời gọi sync chậm, có thể quá tải: đặt timeout, retry có backoff, rate limit theo user, queue cho việc chạy nền.",
-      why: "API có thể gửi event `error` giữa stream, ví dụ `overloaded_error`, nên client phải xử lý lỗi giữa chừng.",
-    },
-  ],
   sections: [
+    {
+      title: "Pipeline RAG từng bước",
+      flow: true,
+      as: "flow",
+      table: {
+        head: ["Bước", "Làm gì", "Quyết định chính"],
+        rows: [
+          {
+            cells: ["Chunk", "Cắt tài liệu thành đoạn một ý", "Theo câu, cố định, theo bố cục"],
+            why: "Chunk quá to thì lẫn nhiều ý; quá nhỏ thì mất ngữ cảnh khi retrieve.",
+          },
+          {
+            cells: ["Enrich + embed", "Thêm metadata, vector hoá chunk", "Chọn embedding model"],
+            why: "Embedding model ảnh hưởng mạnh tới độ liên quan của vector search. Xem `vector-search`.",
+          },
+          {
+            cells: ["Retrieve", "Tìm top N chunk", "Vector, full-text hay hybrid; lọc quyền"],
+            why: "Lọc theo quyền user ngay lúc search, để model không thấy tài liệu user không được đọc.",
+          },
+          ["Augment", "Ghép câu hỏi và chunk vào prompt", "Thứ tự, giới hạn token"],
+          {
+            cells: ["Generate", "Gọi model, stream kết quả", "Timeout, retry, model nào"],
+            why: "Đặt `\"stream\": true` thì API trả từng phần qua SSE (https://platform.claude.com/docs/en/build-with-claude/streaming).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Stream, cache và an toàn",
+      points: [
+        {
+          t: "**Stream token qua SSE**: user thấy chữ đầu ngay khi model sinh ra, không chờ cả câu trả lời. SSE một chiều, trên HTTP thường.",
+          why: "Trình duyệt tự kết nối lại khi rớt. Không có HTTP/2 thì mỗi domain chỉ 6 kết nối SSE (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).",
+        },
+        {
+          t: "Backend làm proxy stream: nhận event từ model là chuyển tiếp ngay, không gom đủ. Load balancer tắt buffering, cho timeout dài.",
+          why: "Một proxy buffer response là mất hết lợi ích stream.",
+        },
+        {
+          t: "**Prompt caching**: giữ phần đầu prompt cố định (system, tài liệu dài) để API dùng lại. Phải khớp **100%** tới điểm đánh dấu.",
+          why: "Cache mặc định sống 5 phút, cải thiện time-to-first-token với tài liệu dài (https://platform.claude.com/docs/en/build-with-claude/prompt-caching). Đặt phần thay đổi ở cuối prompt.",
+        },
+        {
+          t: "**Prompt injection**: tài liệu retrieve được có thể chứa lệnh. Đánh dấu nội dung ngoài là dữ liệu, giữ quyền tối thiểu cho tool.",
+          why: "OWASP gọi đây là indirect injection; khuyên người duyệt hành động rủi ro cao và kiểm output bằng code (https://genai.owasp.org/llmrisk/llm01-prompt-injection/).",
+        },
+        {
+          t: "**Guardrail ở đầu ra**: ép định dạng (JSON schema) rồi validate bằng code trước khi dùng; không tin output như input đã kiểm.",
+          why: "Output đi vào SQL, HTML hay tool call thì sai định dạng là lỗi bảo mật, không chỉ lỗi hiển thị.",
+        },
+        {
+          t: "**Eval** trước mỗi lần đổi prompt, model hay cách chunk: bộ câu hỏi cố định, chấm groundedness và relevance.",
+          why: "Eval kiểm output theo tiêu chí bạn đặt, bắt regression khi đổi model (https://developers.openai.com/api/docs/guides/evals).",
+        },
+        {
+          t: "Gọi model là lời gọi sync chậm, có thể quá tải: đặt timeout, retry có backoff, rate limit theo user, queue cho việc chạy nền.",
+          why: "API có thể gửi event `error` giữa stream, ví dụ `overloaded_error`, nên client phải xử lý lỗi giữa chừng.",
+        },
+      ],
+    },
     {
       title: "Stream SSE trông thế nào",
       code: {
