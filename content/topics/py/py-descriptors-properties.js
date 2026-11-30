@@ -114,6 +114,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/py-descriptors-properties.svg",
+      caption: "Python tra `obj.x` theo bốn bước: data descriptor, `obj.__dict__`, non-data descriptor hoặc class variable, rồi `__getattr__`; gặp trước thì trả ngay.",
+      source: "https://docs.python.org/3/howto/descriptor.html",
+    },
+  ],
   tips: [
     "Hỏi `property` chạy thế nào: nói nó là data descriptor đặt trên class, nên thắng `__dict__` của instance.",
     "Chỉ thêm `__slots__` khi đã đo thấy hàng triệu object nhỏ chiếm bộ nhớ; nó chặn gán attribute động.",

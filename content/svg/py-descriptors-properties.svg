@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thứ tự Python tra obj.x: data descriptor trên class, rồi obj.__dict__, rồi non-data descriptor hoặc class attribute, cuối cùng __getattr__; bước nào tìm thấy trước thì trả kết quả ngay</title>
+  <defs>
+    <style>
+      .st { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+      .hit { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .end { fill: #fde6c4; stroke: #e08a00; stroke-width: 1.2; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .n { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ar { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Python tra <tspan class="code" style="font-size:14px">obj.x</tspan> theo thứ tự nào? Gặp trước thì trả ngay</text>
+
+  <rect class="st" x="20" y="48" width="400" height="50" rx="9"/>
+  <text class="n" x="34" y="69">1. Data descriptor trên class</text>
+  <text class="s" x="34" y="88">có <tspan class="code">__set__</tspan> hoặc <tspan class="code">__delete__</tspan>, như <tspan class="code">property</tspan></text>
+  <rect class="st" x="20" y="118" width="400" height="50" rx="9"/>
+  <text class="n" x="34" y="139">2. Instance variable</text>
+  <text class="s" x="34" y="158"><tspan class="code">obj.__dict__["x"]</tspan>, gán trong <tspan class="code">__init__</tspan></text>
+  <rect class="st" x="20" y="188" width="400" height="50" rx="9"/>
+  <text class="n" x="34" y="209">3. Non-data descriptor, rồi class variable</text>
+  <text class="s" x="34" y="228">chỉ có <tspan class="code">__get__</tspan>: method, <tspan class="code">cached_property</tspan></text>
+  <rect class="st" x="20" y="258" width="400" height="50" rx="9" stroke-dasharray="5 4"/>
+  <text class="n" x="34" y="279">4. <tspan class="code" style="font-size:13px">__getattr__</tspan>, nếu có</text>
+  <text class="s" x="34" y="298">dấu chấm gọi nó khi các bước trên ném <tspan class="code">AttributeError</tspan></text>
+
+  <path class="ar" d="M220 98V116"/><path class="ar" d="M220 168V186"/><path class="ar" d="M220 238V256"/>
+  <text class="s" x="228" y="111">không có</text><text class="s" x="228" y="181">không có</text><text class="s" x="228" y="251">không có</text>
+
+  <rect class="hit" x="470" y="48" width="270" height="50" rx="9"/>
+  <text class="m" x="484" y="68">Thắng cả <tspan class="code">__dict__</tspan>: gán</text>
+  <text class="m" x="484" y="86"><tspan class="code">o.unit = 1</tspan> ném AttributeError</text>
+  <rect class="hit" x="470" y="118" width="270" height="50" rx="9"/>
+  <text class="m" x="484" y="138">Trả giá trị trong <tspan class="code">__dict__</tspan></text>
+  <text class="m" x="484" y="156">(cached_property tự lưu vào đây)</text>
+  <rect class="hit" x="470" y="188" width="270" height="50" rx="9"/>
+  <text class="m" x="484" y="208">Gọi <tspan class="code">__get__</tspan>, hoặc trả class variable</text>
+  <text class="m" x="484" y="226">Thua <tspan class="code">__dict__</tspan>: <tspan class="code">obj.f = ...</tspan> che method</text>
+  <rect class="end" x="470" y="258" width="270" height="50" rx="9"/>
+  <text class="m" x="484" y="278">Trả giá trị do <tspan class="code">__getattr__</tspan> tính</text>
+  <text class="m" x="484" y="296">Không có nữa: ném <tspan class="code">AttributeError</tspan></text>
+  <path class="ar" d="M420 73H466"/><path class="ar" d="M420 143H466"/><path class="ar" d="M420 213H466"/><path class="ar" d="M420 283H466"/>
+  <text class="s" x="436" y="66">có</text><text class="s" x="436" y="136">có</text><text class="s" x="436" y="206">có</text><text class="s" x="436" y="276">có</text>
+
+  <text class="s" x="20" y="336">Bước 1-3 nằm trong <tspan class="code">object.__getattribute__</tspan>, chạy cho mọi lần đọc; <tspan class="code">__getattr__</tspan> chỉ chạy khi tra thường thất bại.</text>
+  <text class="s" x="20" y="356">Bước 1 đứng trước bước 2 nên <tspan class="code">property</tspan> kiểm giá trị được dù instance có <tspan class="code">__dict__</tspan>.</text>
+</svg>
