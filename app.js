@@ -170,7 +170,7 @@
   const keepPlace = (render) => { const y = window.scrollY; render(); window.scrollTo(0, y); $("#doneBtn").focus(); };
   const tagged = (s) => {
     if (s.startsWith("+ ")) return inline(s.slice(2));
-    if (s.startsWith("! ")) return `<span class="tag fix">Đính chính</span>${inline(s.slice(2))}`;
+    if (s.startsWith("! ")) return inline(s.slice(2));
     return inline(s);
   };
   // Một ý là chuỗi, hoặc { t, why } khi có giải thích "vì sao"; dòng bảng là mảng ô, hoặc { cells, why }
@@ -420,7 +420,7 @@
 
       <details class="panel scope">
         <summary>Nguồn & phạm vi nội dung</summary>
-        <p class="muted">Hệ thống hoá từ Miro board <em>Backend</em> (mindmap “CS”, 512 node), sắp theo Hello Interview. Nhãn <span class="tag fix">Đính chính</span> là chỗ Miro dễ hiểu sai.</p>
+        <p class="muted">Hệ thống hoá từ Miro board <em>Backend</em> (mindmap “CS”, 512 node), sắp theo Hello Interview.</p>
         <h3>So với Hello Interview</h3>
         <div class="table-wrap"><table><thead><tr><th>Mảng</th><th>Hello Interview</th><th>Ở đây</th><th>Còn thiếu</th></tr></thead>
           <tbody>${window.HI_GAPS.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
