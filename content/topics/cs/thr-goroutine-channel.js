@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi lệnh gửi nằm trong `select` cùng `ctx.Done()`; stage nào gửi thì stage đó `close` channel của mình.",
     tradeoff: "Phải thiết kế rõ ai đóng channel và ai huỷ; sai một chỗ là panic hoặc leak.",
   },
+  diagrams: [
+    {
+      src: "content/svg/thr-goroutine-channel-pipeline.svg",
+      caption: "Mỗi stage close channel ra của mình, merge để goroutine thứ ba chờ wg.Wait() rồi close(out), còn main break sớm thì cancel() đóng ctx.Done() cho mọi stage thoát.",
+      source: "https://go.dev/blog/pipelines",
+    },
+  ],
   table: {
     head: ["Thao tác", "Channel đang mở", "Channel `nil`", "Channel đã close"],
     rows: [
