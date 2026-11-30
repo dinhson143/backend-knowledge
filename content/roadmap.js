@@ -60,7 +60,7 @@ window.ROADMAP = [
       { id: "cs.io", title: "I/O & hệ điều hành", topics: ["io-blocking-models", "os-signals-shutdown"] },
       { id: "cs.concurrency", title: "Concurrency", topics: ["conc-race-condition", "concurrency", "conc-livelock-starvation", "conc-atomic-cas", "conc-memory-model", "conc-classic-problems"] },
       { id: "cs.async", title: "Async Programming", topics: ["async-concurrency-models", "async-event-loop", "async-callback-promise-await", "async-coroutine", "async-cancellation-timeout", "async-backpressure", "async-blocking-in-loop"] },
-      { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-tcp-deep", "net-http-versions", "net-tls"] },
+      { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-http-semantics", "net-http-versions", "net-tls", "net-cors-cookies"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float"] },
       { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives"] },
     ] },
