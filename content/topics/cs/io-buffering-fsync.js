@@ -21,71 +21,82 @@ BK.topic({
       source: "https://man7.org/linux/man-pages/man2/fsync.2.html",
     },
   ],
-  table: {
-    head: ["Chặng", "Nằm ở", "Đẩy xuống bằng", "Mất khi"],
-    rows: [
-      {
-        cells: ["Buffer thư viện", "RAM của process", "`flush()`, đóng file, buffer đầy", "Process chết"],
-        why: "`BufferedWriter` chỉ ghi xuống khi buffer không đủ chỗ, khi `flush()`, khi đóng (https://docs.python.org/3/library/io.html).",
-      },
-      {
-        cells: ["Page cache", "RAM của kernel", "`fsync()`, kernel tự ghi sau", "Mất điện, kernel panic"],
-        why: "Process chết không sao vì kernel vẫn giữ dữ liệu. Máy chết thì mất.",
-      },
-      {
-        cells: ["Đĩa", "SSD, HDD", "Đã bền", "Hỏng phần cứng"],
-        why: "`fsync()` đẩy cả cache của ổ đĩa nếu có (https://man7.org/linux/man-pages/man2/fsync.2.html).",
-      },
-    ],
-  },
-  points: [
-    {
-      t: "**`close()` không phải `fsync()`.** Đóng file thành công vẫn không bảo đảm dữ liệu đã lên đĩa.",
-      why: "Kernel giữ dữ liệu trong cache và ghi sau (https://man7.org/linux/man-pages/man2/close.2.html).",
-    },
-    {
-      t: "**Python**: `f.flush()` rồi `os.fsync(f.fileno())`. Thiếu `flush()` thì byte còn trong buffer của Python, `fsync` không thấy.",
-      why: "https://docs.python.org/3/library/os.html.",
-    },
-    {
-      t: "**`fdatasync()`** bỏ qua metadata không cần để đọc lại (như mtime) nên rẻ hơn; kích thước file đổi thì vẫn ghi.",
-      why: "PostgreSQL dùng `fdatasync` làm `wal_sync_method` mặc định trên Linux (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
-    },
-    {
-      t: "**File mới cần `fsync` cả thư mục.** `fsync` file không bảo đảm mục tên file trong thư mục đã lên đĩa.",
-      why: "https://man7.org/linux/man-pages/man2/fsync.2.html. Thiếu bước này, file tạo mới có thể biến mất sau khi mất điện.",
-    },
-    {
-      t: "**Lỗi ghi có thể tới muộn**: `EIO` báo ở `write()`, `fsync()` hoặc `close()` sau đó. Luôn kiểm tra giá trị trả về của `fsync`.",
-      why: "Từ Linux 4.13, lỗi write-back được báo ở lần `fsync` tiếp theo (https://man7.org/linux/man-pages/man2/write.2.html).",
-    },
-    {
-      t: "**Group commit**: gom nhiều lần ghi vào một `fsync`. Redis `appendfsync always` gom các lệnh song song vào một `fsync`.",
-      why: "Chi phí `fsync` là chờ đĩa, chia đều cho nhiều giao dịch thì rẻ đi (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
-    },
-  ],
-  table2Title: "Database chọn mức bền thế nào",
-  table2: {
-    head: ["Cấu hình", "Khi nào `fsync`", "Mất tối đa"],
-    rows: [
-      {
-        cells: ["Redis `appendfsync always`", "Mỗi lô lệnh ghi", "Gần như không"],
-        why: "Rất chậm, rất an toàn theo tài liệu Redis.",
-      },
-      {
-        cells: ["Redis `appendfsync everysec` (mặc định)", "Mỗi giây, thread nền", "1 giây dữ liệu"],
-      },
-      {
-        cells: ["Redis `appendfsync no`", "Để kernel quyết", "Thường khoảng 30 giây"],
-        why: "Linux thường ghi xuống mỗi 30 giây, tuỳ cấu hình kernel (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
-      },
-      {
-        cells: ["PostgreSQL `synchronous_commit = off`", "WAL writer ghi sau", "3 × `wal_writer_delay`"],
-        why: "Mất vài commit gần nhất nhưng không hỏng dữ liệu. Tắt `fsync` thì có thể hỏng không cứu được (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
-      },
-    ],
-  },
   sections: [
+    {
+      title: "Dữ liệu đi qua ba chặng",
+      intro: "Một lần ghi đi từ buffer thư viện xuống page cache rồi tới đĩa; mỗi chặng cần một lời gọi riêng để đẩy xuống.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Chặng", "Nằm ở", "Đẩy xuống bằng", "Mất khi"],
+        rows: [
+          {
+            cells: ["Buffer thư viện", "RAM của process.", "`flush()`, đóng file hoặc buffer đầy.", "Process chết."],
+            why: "`BufferedWriter` chỉ ghi xuống khi buffer không đủ chỗ, khi `flush()` hoặc khi đóng (https://docs.python.org/3/library/io.html).",
+          },
+          {
+            cells: ["Page cache", "RAM của kernel.", "`fsync()`, hoặc kernel tự ghi sau.", "Mất điện hoặc kernel panic."],
+            why: "Process chết không sao vì kernel vẫn giữ dữ liệu và ghi tiếp. Máy chết thì phần chưa ghi xuống đĩa mất hết.",
+          },
+          {
+            cells: ["Đĩa", "SSD hoặc HDD.", "Không cần, dữ liệu đã bền.", "Hỏng phần cứng."],
+            why: "`fsync()` đẩy cả cache của ổ đĩa nếu ổ có (https://man7.org/linux/man-pages/man2/fsync.2.html).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Bẫy khi ghi file",
+      points: [
+        {
+          t: "**`close()` không phải `fsync()`**: đóng file thành công vẫn không bảo đảm dữ liệu đã lên đĩa.",
+          why: "Đóng file chỉ giải phóng fd; kernel vẫn giữ dữ liệu trong page cache và ghi sau. Cần bền thì phải gọi `fsync()` trước khi đóng (https://man7.org/linux/man-pages/man2/close.2.html).",
+        },
+        {
+          t: "**Python**: gọi `f.flush()` rồi `os.fsync(f.fileno())`.",
+          why: "`os.fsync` chỉ thấy dữ liệu đã nằm ở kernel. Thiếu `flush()` thì byte còn trong buffer của Python và `fsync` không đẩy được (https://docs.python.org/3/library/os.html).",
+        },
+        {
+          t: "**`fdatasync()`** rẻ hơn `fsync()` vì bỏ qua metadata không cần để đọc lại.",
+          why: "Metadata như mtime bị bỏ qua, nhưng kích thước file đổi thì vẫn ghi. PostgreSQL dùng `fdatasync` làm `wal_sync_method` mặc định trên Linux (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
+        },
+        {
+          t: "**File mới cần `fsync` cả thư mục**, vì `fsync` file không đảm bảo tên file đã lên đĩa.",
+          why: "Tên file là mục nằm trong thư mục. Thiếu bước này, file tạo mới có thể biến mất sau khi mất điện (https://man7.org/linux/man-pages/man2/fsync.2.html).",
+        },
+        {
+          t: "**Lỗi ghi có thể tới muộn**: `EIO` báo ở `write()`, `fsync()` hoặc `close()` sau đó.",
+          why: "Từ Linux 4.13, lỗi write-back được báo ở lần `fsync` tiếp theo, nên luôn kiểm tra giá trị trả về của `fsync` (https://man7.org/linux/man-pages/man2/write.2.html).",
+        },
+        {
+          t: "**Group commit** gom nhiều lần ghi vào một `fsync`.",
+          why: "Chi phí `fsync` là chờ đĩa; chia cho nhiều giao dịch thì mỗi giao dịch rẻ đi. Redis `appendfsync always` gom các lệnh song song vào một `fsync` (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
+        },
+      ],
+    },
+    {
+      title: "Database chọn mức bền thế nào",
+      table: {
+        head: ["Cấu hình", "Khi nào `fsync`", "Mất tối đa"],
+        rows: [
+          {
+            cells: ["Redis `appendfsync always`", "Mỗi lô lệnh ghi.", "Gần như không mất gì."],
+            why: "Rất chậm nhưng rất an toàn theo tài liệu Redis.",
+          },
+          {
+            cells: ["Redis `appendfsync everysec` (mặc định)", "Mỗi giây, ở thread nền.", "Khoảng 1 giây dữ liệu."],
+          },
+          {
+            cells: ["Redis `appendfsync no`", "Để kernel quyết định.", "Thường khoảng 30 giây."],
+            why: "Linux thường ghi xuống mỗi 30 giây, tuỳ cấu hình kernel (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
+          },
+          {
+            cells: ["PostgreSQL `synchronous_commit = off`", "WAL writer ghi sau.", "3 × `wal_writer_delay`."],
+            why: "Mất vài commit gần nhất nhưng không hỏng dữ liệu. Tắt `fsync` thì có thể hỏng không cứu được (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
+          },
+        ],
+      },
+    },
     {
       title: "Ghi file an toàn khi mất điện",
       code: {
