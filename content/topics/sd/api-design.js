@@ -38,11 +38,11 @@ BK.topic({
     },
     {
       t: "**Status code** — 5xx (nhất là 503) retry được; 4xx không retry, trừ 408 và 429. Đừng trả `200` kèm `{\"error\": ...}`.",
-      why: "429 và 503 thường kèm `Retry-After` — RFC 9110 §15: https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4.",
+      why: "401 thì đăng nhập lại, 403 thì đăng nhập lại vô ích. 429 và 503 thường kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4).",
     },
     {
-      t: "+ Status code cần nhớ: 200, 201, 204, 400, 401, 403, 404, 409, 429, 500, 503.",
-      why: "401 thì đăng nhập lại, 403 thì đăng nhập lại vô ích, 409 báo xung đột (vé đã bị đặt), 429 chờ rồi thử lại.",
+      t: "+ Việc dài trả **`202 Accepted`** kèm URL trạng thái để client poll. Sửa đồng thời dùng **ETag** + `If-Match`: bản đã đổi thì nhận `412`.",
+      why: "202 không giữ kết nối tới khi việc xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). `If-Match` chặn lost update: ghi đè bản người khác vừa sửa (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1).",
     },
     {
       t: "**Pagination** — offset (`?offset=20&limit=10`) chậm khi offset lớn và lệch khi có item mới; **cursor** (`?cursor=<id>`) ổn định, hợp infinite scroll.",
