@@ -33,7 +33,7 @@ BK.topic({
       },
       {
         cells: ["`tracemalloc`", "Khi bật (`start()`, `-X tracemalloc`)", "Không dọn: chỉ ra dòng cấp phát", "Bộ nhớ thư viện C tự `malloc`"],
-        why: "Có từ 3.4, so hai snapshot để tìm leak (https://docs.python.org/3/library/tracemalloc.html).",
+        why: "`tracemalloc` móc vào allocator của Python và lưu traceback cho từng block, nên chỉ thấy bộ nhớ cấp qua Python, không thấy `malloc` của extension C. Có từ 3.4; chụp hai snapshot rồi `compare_to` để tìm dòng làm bộ nhớ tăng, đổi lại là chậm và tốn thêm bộ nhớ (https://docs.python.org/3/library/tracemalloc.html).",
       },
     ],
   },
@@ -55,8 +55,8 @@ BK.topic({
       why: "GC ở process con ghi vào header object chung làm trang nhớ bị chép, phá copy-on-write (https://docs.python.org/3/library/gc.html).",
     },
     {
-      t: "**`gc.disable()` chỉ an toàn khi không tạo vòng** — gán `self.last_error = e` giữ vòng exception, traceback, frame.",
-      why: "Đây là nguồn vòng hay gặp (https://docs.python.org/3/reference/datamodel.html). Python tự xoá biến `except ... as e` để cắt vòng (https://docs.python.org/3/reference/compound_stmts.html).",
+      t: "**`gc.disable()` cần code không tạo vòng** — vòng sẽ rò vì không ai dọn.",
+      why: "Gán `self.last_error = e` giữ vòng exception, traceback, frame; đây là nguồn vòng hay gặp (https://docs.python.org/3/reference/datamodel.html). Python tự xoá biến `except ... as e` để cắt vòng (https://docs.python.org/3/reference/compound_stmts.html).",
     },
     {
       t: "**Đừng đóng resource bằng `__del__`** — không chắc chạy lúc thoát, exception bị nuốt. Dùng `with` hoặc `weakref.finalize(obj, fn, *args)`.",
