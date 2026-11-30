@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Số series nhân lên theo từng label: một metric nhân 5 method, 50 route, 20 status, 100 pod thành 500.000 series; thêm label user_id với 10 triệu giá trị nhân lên 10 triệu lần nữa; thanh vẽ theo thang logarit</title>
+  <defs>
+    <style>
+      .b { fill: #3b6fd8; }
+      .bad { fill: #b42318; }
+      .h { font-size: 12.5px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .r { font-size: 11.5px; fill: #b42318; }
+      .v { font-size: 12px; font-weight: 650; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="358" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="24" y="30">Mỗi tổ hợp label là một series riêng</text>
+  <text class="s" x="24" y="48">Thêm một label thì số series được nhân, không phải cộng. Độ dài thanh theo thang log: mỗi 36 px = ×10.</text>
+
+  <!-- trục -->
+  <line x1="250" y1="62" x2="250" y2="276" stroke="#cbd5e1"/>
+
+  <text class="t" x="24" y="90">Metric gốc</text>
+  <rect class="b" x="250" y="76" width="4" height="22" rx="2"/>
+  <text class="v" x="264" y="92">1 series</text>
+
+  <text class="t" x="24" y="124">× method (5)</text>
+  <rect class="b" x="250" y="110" width="25" height="22" rx="2"/>
+  <text class="v" x="285" y="126">5</text>
+
+  <text class="t" x="24" y="158">× route (50)</text>
+  <rect class="b" x="250" y="144" width="86" height="22" rx="2"/>
+  <text class="v" x="346" y="160">250</text>
+
+  <text class="t" x="24" y="192">× status (20)</text>
+  <rect class="b" x="250" y="178" width="133" height="22" rx="2"/>
+  <text class="v" x="393" y="194">5.000</text>
+
+  <text class="t" x="24" y="226">× pod (100)</text>
+  <rect class="b" x="250" y="212" width="205" height="22" rx="2"/>
+  <text class="v" x="465" y="228">500.000</text>
+
+  <text class="r" x="24" y="260" font-weight="650">× user_id (10 triệu giá trị)</text>
+  <rect class="bad" x="250" y="246" width="457" height="22" rx="2"/>
+  <text class="v" x="697" y="262" text-anchor="end" style="fill:#ffffff">5 nghìn tỷ</text>
+
+  <text class="s" x="24" y="300">Mỗi series có entry index và dữ liệu riêng: số series bùng nổ thì index và dung lượng bùng theo.</text>
+  <text class="s" x="24" y="318">Label ít giá trị (method, status) thì ổn; user ID, email là giá trị không giới hạn nên không dùng làm label.</text>
+  <text class="s" x="24" y="336">Dữ liệu theo từng user để ở log hoặc trace, không ở metric.</text>
+</svg>
