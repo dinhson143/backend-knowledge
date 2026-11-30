@@ -7,7 +7,7 @@ BK.topic({
   needs: ["observability"],
   tldr: {
     t: "Khi có sự cố: tuyên bố sớm, chia **vai trò** rõ (command, operations, communication, planning), **giảm thiểu trước, tìm gốc sau**, rồi viết postmortem không đổ lỗi.",
-    why: "Sự cố thiếu người điều phối thường hỏng vì mọi người cùng sửa, không ai báo tin, thay đổi không báo trước làm tệ hơn.",
+    why: "Sự cố thiếu người điều phối thường hỏng vì mọi người cùng sửa, không ai báo tin, thay đổi không báo trước làm tệ hơn (https://sre.google/sre-book/managing-incidents/).",
   },
   story: {
     problem: "Hai giờ sáng, năm kỹ sư cùng vào kênh chat, mỗi người thử một cách sửa, không ai biết ai làm gì.",
@@ -43,15 +43,15 @@ BK.topic({
     },
     {
       t: "**Kiểm tra thay đổi gần đây** đầu tiên: deploy, sửa cấu hình, thay đổi tải là nguyên nhân thường gặp.",
-      why: "Hệ thống đang chạy tốt thường tiếp tục tốt cho tới khi có thứ tác động vào nó.",
+      why: "Hệ thống đang chạy tốt có xu hướng tiếp tục chạy tốt cho tới khi có tác động bên ngoài, nên thay đổi gần đây là chỗ khởi đầu hiệu quả (https://sre.google/sre-book/effective-troubleshooting/).",
     },
     {
       t: "**Ba lỗi khi không quản lý**: sự cố bị tập trung kỹ thuật quá hẹp, giao tiếp kém và freelancing.",
-      why: "Freelancing là thay đổi không báo trước. Ví dụ một lần deploy chưa kiểm tra mà trưởng nhóm xử lý không biết có thể làm sự cố tệ hơn.",
+      why: "Freelancing là thay đổi không báo trước. Ví dụ một lần deploy chưa kiểm tra mà trưởng nhóm xử lý không biết có thể làm sự cố tệ hơn (https://sre.google/sre-book/managing-incidents/).",
     },
     {
       t: "**Tài liệu trạng thái sự cố** nhiều người cùng sửa, tin quan trọng ở đầu. **Bàn giao** chỉ xong khi người nhận xác nhận rõ.",
-      why: "Tài liệu này được giữ lại cho phân tích postmortem.",
+      why: "Mẫu tài liệu cho nhiều người sửa cùng lúc, tin quan trọng ở đầu, và được giữ lại cho phân tích postmortem; người giao xác nhận người nhận đã nhận lệnh (https://sre.google/sre-book/managing-incidents/).",
     },
     {
       t: "**Postmortem không đổ lỗi** ghi tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo; nhìn nguyên nhân góp phần, không nhìn cá nhân.",
@@ -59,13 +59,13 @@ BK.topic({
     },
     {
       t: "**Ngưỡng viết postmortem** đặt trước: ngừng hoặc suy giảm quá ngưỡng, mất dữ liệu, on-call can thiệp, xử lý lâu, giám sát lỗi.",
-      why: "Postmortem chưa được review coi như không tồn tại; bản nháp gửi cho kỹ sư cấp cao xem.",
+      why: "Postmortem chưa được review coi như không tồn tại; bản nháp gửi cho nhóm kỹ sư cấp cao kiểm tra đầy đủ, và ngưỡng phải định nghĩa trước khi sự cố xảy ra (https://sre.google/sre-book/postmortem-culture/).",
     },
   ],
   tips: [
     {
       t: "Trả lời \"15 phút đầu\" theo thứ tự: tuyên bố và giao vai, giảm thiểu, kiểm tra thay đổi gần đây, rồi tìm gốc.",
-      why: "Mục tiêu đầu tiên là dừng thiệt hại, không phải hiểu nguyên nhân. Giao vai trước để mọi người không làm chồng chéo, và thay đổi gần đây là nghi phạm đầu tiên vì rẻ nhất để kiểm tra.",
+      why: "Mục tiêu đầu tiên là dừng thiệt hại, không phải hiểu nguyên nhân. Giao vai trước để mọi người không làm chồng chéo, và thay đổi gần đây là chỗ khởi đầu hiệu quả (https://sre.google/sre-book/effective-troubleshooting/).",
     },
   ],
   cards: [
