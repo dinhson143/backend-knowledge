@@ -59,7 +59,7 @@ window.ROADMAP = [
       { id: "cs.thread", title: "Thread trong thực tế", topics: ["thr-io-vs-cpu-bound", "thr-thread-pool", "thr-green-threads"] },
       { id: "cs.io", title: "I/O & hệ điều hành", topics: ["io-blocking-models", "os-signals-shutdown"] },
       { id: "cs.concurrency", title: "Concurrency", topics: ["conc-race-condition", "concurrency", "conc-monitor-rwlock", "conc-livelock-starvation", "conc-atomic-cas", "conc-memory-model", "conc-thread-safe-collections", "conc-producer-consumer", "conc-parallelism-amdahl", "conc-classic-problems", "conc-testing-debugging"] },
-      { id: "cs.async", title: "Async Programming", topics: ["async-concurrency-models", "async-event-loop", "async-callback-promise-await", "async-coroutine", "async-cancellation-timeout", "async-backpressure", "async-blocking-in-loop"] },
+      { id: "cs.async", title: "Async Programming", topics: ["async-concurrency-models", "async-event-loop", "async-callback-promise-await", "async-microtask-queue", "async-coroutine", "async-future-combinators", "async-error-handling", "async-cancellation-timeout", "async-structured-concurrency", "async-backpressure", "async-blocking-in-loop", "async-sync-primitives", "conc-actor-model"] },
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-tcp-deep", "net-http-versions", "net-tls"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float"] },
       { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives"] },
