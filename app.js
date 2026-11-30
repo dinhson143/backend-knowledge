@@ -266,7 +266,8 @@
   function sideKnowledge(active) {
     const cur = active && byId[active] ? byId[active].stage : currentStage();
     const block = (s) => {
-      const d = s.topics.filter((id) => done.has(id)).length, n = s.topics.length;
+      // Cùng cách đếm với trang chủ: giai đoạn có bài luyện tính cả bài (stageKeys) — D286
+      const keys = stageKeys(s), d = keys.filter((k) => done.has(k)).length, n = keys.length;
       const parts = (s.parts || [{ topics: s.topics }]).map((p) => `<div class="sb-part">
         ${p.title ? `<div class="sb-part-t" data-q="${esc(fold(p.title))}"><span>${esc(p.title)}${deepTag(p)}</span>${sbCount(p.topics.filter((id) => done.has(id)).length, p.topics.length)}</div>` : ""}
         <ul class="sb-list">${p.topics.map((id) => `<li data-q="${esc(fold(`${byId[id].title} ${id}`))}">${sbLink(`#/t/${id}`, byId[id].title, done.has(id), id === active)}</li>`).join("")}</ul></div>`).join("");
