@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đổi API mà không phá service khác bằng consumer-driven contract thay cho E2E test",
   needs: ["api-design", "code-testing-fundamentals"],
   tldr: {
-    t: "**Contract testing** (kiểm thử hợp đồng API): kiểm từng service **riêng lẻ**: message gửi và nhận khớp thoả thuận chung. **Consumer-driven**: consumer viết kỳ vọng, provider chạy để xác minh.",
+    t: "**Contract testing** (kiểm thử hợp đồng API): kiểm từng service riêng lẻ: message gửi và nhận khớp thoả thuận chung. **Consumer-driven**: consumer viết kỳ vọng, provider chạy để xác minh.",
     why: "E2E test bật nhiều service thì \"difficult, slow, brittle, and expensive\" (https://microservices.io/patterns/testing/service-integration-contract-test.html).",
   },
   story: {

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chuyển dần monolith sang service qua facade và giữ model mới sạch bằng lớp dịch",
   needs: ["service-decomposition", "lb-gateway-cdn"],
   tldr: {
-    t: "**Strangler fig**: đặt **facade** trước monolith, chuyển dần từng route sang service mới rồi bỏ hệ cũ. **Anti-corruption layer** dịch giữa hai model để model mới không nhiễm model cũ.",
+    t: "Strangler fig: đặt **facade** trước monolith, chuyển dần từng route sang service mới rồi bỏ hệ cũ. **Anti-corruption layer** dịch giữa hai model để model mới không nhiễm model cũ.",
     why: "Thay toàn bộ một lần thường thất bại; chuyển từng phần cho giá trị sớm và học dần (https://martinfowler.com/bliki/StranglerFigApplication.html).",
   },
   story: {

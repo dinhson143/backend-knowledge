@@ -6,7 +6,7 @@ BK.topic({
   goal: "Nhận ra khối dựng của quy trình nhiều bước và chọn cách giữ trạng thái",
   needs: ["queue", "idempotency"],
   tldr: {
-    t: "Quy trình nhiều bước ghép từ **6 khối**: chain, fan-out/fan-in, map, choice, wait, compensation. Rồi chọn ai giữ trạng thái: **orchestration** hay **choreography**.",
+    t: "Quy trình nhiều bước ghép từ 6 khối: chain, fan-out/fan-in, map, choice, wait, compensation. Rồi chọn ai giữ trạng thái: **orchestration** hay **choreography**.",
     why: "Celery, Step Functions, Temporal đặt tên khác nhau cho cùng các khối này. Nắm khối thì đọc được mọi engine.",
   },
   story: {
@@ -53,7 +53,7 @@ BK.topic({
       why: "Mỗi service có database riêng nên không có transaction ACID chung. Bước bù do lập trình viên tự viết.",
     },
     {
-      t: "Ba loại bước: **compensable** (bù được), **pivot** (điểm không quay lại), **retryable** (sau pivot, idempotent, retry tới khi xong).",
+      t: "Ba loại bước: **compensable** (bù được), **pivot** (điểm không quay lại), retryable (sau pivot, idempotent, retry tới khi xong).",
       why: "Sau pivot không bù nữa, chỉ đi tiếp. Đặt bước không bù được làm pivot thì saga vẫn có đường về trạng thái nhất quán.",
     },
     {
@@ -68,7 +68,7 @@ BK.topic({
       t: "Fan-in tốn: Celery khuyên tránh chord khi có thể và **không để task chờ task khác** (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
       why: "Task đứng chờ giữ một slot worker; đủ nhiều task chờ thì hết worker chạy task con, hệ thống kẹt.",
     },
-    "Nhánh song song lỗi: `Parallel` của Step Functions coi cả state là lỗi và dừng các nhánh khác; header chord lỗi thì các task khác vẫn chạy, callback nhận `ChordError`.",
+    "Nhánh song song lỗi: Step Functions `Parallel` coi cả state lỗi, dừng nhánh khác; header chord lỗi thì task khác vẫn chạy, callback nhận `ChordError`.",
     "Chọn công cụ: chain 2–3 bước dùng queue và task là đủ; nhiều bước, chờ lâu, có bù thì dùng workflow engine (xem Durable Execution).",
   ],
   table2Title: "Orchestration hay choreography",

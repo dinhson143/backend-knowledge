@@ -12,14 +12,14 @@ BK.topic({
   story: {
     problem: "API chịu 2.000 request/giây, một script lỗi gọi 5.000/giây làm mọi người chậm và retry dồn thêm.",
     idea: "Đặt hạn mức mỗi key, đếm ở cửa vào trước backend, trả 429 kèm thời gian nên chờ.",
-    tradeoff: "Đếm chính xác trên nhiều instance cần Redis dùng chung, thêm một round-trip; đếm cục bộ thì hạn mức nhân theo số instance.",
+    tradeoff: "Đếm chính xác trên nhiều instance cần Redis dùng chung, thêm round-trip; đếm cục bộ thì hạn mức nhân theo số instance.",
   },
   table: {
     head: ["Thuật toán", "Trạng thái mỗi key", "Burst", "Dùng khi"],
     rows: [
       {
         cells: ["Fixed window counter", "1 số đếm (`INCR` + `EXPIRE`)", "Lọt tới **2× hạn mức** ở ranh giới", "Hạn mức thô, cần rẻ nhất"],
-        why: "Số đếm reset cứng đầu cửa sổ: 10 request ở giây 9 và 10 ở giây 11 là 20 trong 2 giây với hạn mức \"10 mỗi 10 giây\" (https://redis.io/tutorials/howtos/ratelimiting/).",
+        why: "Reset cứng đầu cửa sổ: hạn \"10 mỗi 10 giây\" lọt 20 request trong 2 giây (10 ở giây 9, 10 ở giây 11) (https://redis.io/tutorials/howtos/ratelimiting/).",
       },
       {
         cells: ["Sliding window log", "Timestamp **mọi** request (sorted set)", "Không burst ở ranh giới", "Cần chính xác, lưu lượng thấp"],
@@ -41,7 +41,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Chọn key là quyết định nghiệp vụ.** User hoặc API key khi đã xác thực, IP cho ẩn danh, endpoint cho API đắt (search, login, OTP). Thường nhiều tầng, thêm một trần chung.",
+      t: "**Key theo nghiệp vụ.** Đã xác thực: user hoặc API key; ẩn danh: IP; API đắt (search, login, OTP): endpoint. Nhiều tầng, thêm trần chung.",
       why: "Chỉ dùng IP thì người sau cùng NAT bị chặn oan; chỉ dùng user thì trang login không được bảo vệ (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
     },
     {
@@ -61,7 +61,7 @@ BK.topic({
       why: "Redis ghi rõ không có chuẩn duy nhất. Phỏng vấn thì nói \"đang được chuẩn hoá\", đừng khẳng định một định dạng.",
     },
     {
-      t: "**Đặt limiter ở edge/API Gateway** để chặn sớm, thêm limiter trong service cho hạn mức nghiệp vụ. Envoy cho đặt local bucket trước global rate limit dùng chung (Redis).",
+      t: "**Limiter ở edge/API Gateway** chặn sớm; limiter trong service giữ hạn mức nghiệp vụ. Envoy đặt được local bucket trước global rate limit (Redis).",
       why: "Local hấp thụ burst nên limiter toàn cục đỡ tải (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting). Local của Envoy áp theo từng process, hạn mức thật nhân theo số proxy.",
     },
     {
@@ -126,7 +126,7 @@ BK.topic({
           t: "Đọc rồi ghi số đếm bằng hai lệnh Redis riêng (`GET` rồi `SET`).",
           why: "Hai gateway cùng thấy còn 1 và cùng cho qua. Gói vào Lua script vì Redis chạy script nguyên tử (https://redis.io/tutorials/howtos/ratelimiting/).",
         },
-        "Chỉ giới hạn theo IP cho API đã đăng nhập: chặn một người là chặn cả NAT, còn kẻ nhiều IP vẫn vượt. Đếm theo user hoặc API key.",
+        "Chỉ giới hạn theo IP với API đã đăng nhập: chặn nhầm cả NAT, kẻ nhiều IP vẫn vượt. Đếm theo user hoặc API key.",
         {
           t: "Trả 429 không có `Retry-After`, hoặc `Retry-After` cố định không theo thuật toán.",
           why: "Token bucket tính được chính xác thời gian tới token kế tiếp, fixed window tính được thời gian tới cửa sổ sau.",

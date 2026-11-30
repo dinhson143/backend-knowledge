@@ -66,7 +66,7 @@ BK.topic({
     },
     {
       t: "Worker ghi kết quả vào **bucket hoặc prefix khác** với chỗ nhận upload.",
-      why: "S3 cảnh báo function ghi lại vào bucket kích hoạt nó sẽ tự gọi lại mình; dùng hai bucket hoặc giới hạn trigger theo prefix (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html).",
+      why: "S3 cảnh báo function ghi vào chính bucket kích hoạt nó sẽ tự gọi lại mình; dùng hai bucket hoặc lọc trigger theo prefix (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html).",
     },
     {
       t: "Kiểm toàn vẹn: client gửi **checksum** kèm upload, kho so lại và từ chối khi lệch.",

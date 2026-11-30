@@ -39,7 +39,7 @@ BK.topic({
   cards: [
     [
       "Vì sao cần virtual nodes?",
-      "Server vật lý trên ring nằm lệch, server ôm đoạn lớn bị quá tải. Vnode rải mỗi server thành nhiều điểm; server chết thì tải chia nhiều nơi.",
+      "Server nằm lệch trên ring, server ôm đoạn lớn quá tải. Vnode rải mỗi server thành nhiều điểm; server chết thì tải chia đều.",
     ],
     [
       "Consistent hashing có giải được hot key không?",

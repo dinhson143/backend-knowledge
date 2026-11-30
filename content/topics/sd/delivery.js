@@ -17,7 +17,7 @@ BK.topic({
     head: ["Bước", "Mục tiêu", "Thời gian", "Output trên bảng"],
     rows: [
       {
-        cells: ["1. Requirements", "Chốt functional + non-functional", "~5 phút", "3–5 FR “User có thể…”, 3–5 NFR có số"],
+        cells: ["1. Requirements", "Chốt functional + non-functional", "~5 phút", "3–5 FR “User có thể…”, NFR có số"],
         why: "“10M DAU, read-heavy” dẫn tới cache + replica. Chỉ 3–5 FR vì thời gian chỉ đủ làm kỹ vài luồng chính.",
       },
       {

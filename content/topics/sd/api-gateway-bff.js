@@ -37,7 +37,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Vì sao cần gateway** — service hạt mịn hơn thứ client cần, mạng di động chậm, instance đổi chỗ liên tục, service nội bộ có thể dùng gRPC.",
+      t: "**Cần gateway vì** service hạt mịn hơn thứ client cần, mạng di động chậm, instance đổi chỗ, service nội bộ có thể dùng gRPC.",
       why: "Gọi thẳng thì client gánh discovery, ghép dữ liệu, và vỡ mỗi khi ranh giới service đổi (https://microservices.io/patterns/apigateway.html).",
     },
     {
@@ -153,7 +153,7 @@ BK.topic({
     ],
     [
       "Gateway gom 3 service, một cái chậm thì trả gì?",
-      "Timeout từng lời gọi. Phần bắt buộc lỗi thì trả lỗi; phần tuỳ chọn hết giờ thì trả response một phần có đánh dấu, hoặc dữ liệu cache.",
+      "Timeout từng lời gọi. Phần bắt buộc lỗi thì trả lỗi; phần tuỳ chọn hết giờ thì trả một phần có đánh dấu, hoặc cache.",
     ],
     [
       "Gateway đã kiểm token, service còn kiểm gì?",

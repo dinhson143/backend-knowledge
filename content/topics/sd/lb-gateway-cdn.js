@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đặt đúng cửa vào và lớp phân phối nội dung cho hệ thống",
   needs: ["networking"],
   tldr: {
-    t: "**LB** chia tải giữa các instance. **API Gateway** là cửa vào duy nhất: auth, rate limit, routing. **CDN** cache nội dung tĩnh ở edge gần user.",
+    t: "LB chia tải giữa các instance. **API Gateway** là cửa vào duy nhất: auth, rate limit, routing. **CDN** cache nội dung tĩnh ở edge gần user.",
     why: "Client chỉ thấy một địa chỉ, nên phía sau thêm bớt instance tuỳ ý. CDN chặn request trước khi tới origin và rút ngắn đường mạng.",
   },
   story: {

@@ -53,7 +53,7 @@ BK.topic({
       t: "**Durability** — DB ghi WAL và `fsync` trước khi báo commit, mất điện vẫn replay được.",
       why: "Mỗi commit chờ một lần flush đĩa, nên group commit giúp tăng throughput.",
     },
-    "**SQL joins** — INNER giữ dòng khớp, LEFT/RIGHT giữ một bên (bên kia NULL), FULL giữ cả hai, CROSS ghép mọi cặp (1000 × 1000 = 1 triệu dòng).",
+    "**SQL joins** — INNER giữ dòng khớp, LEFT/RIGHT giữ một bên, FULL giữ cả hai, CROSS ghép mọi cặp (1000 × 1000 = 1 triệu dòng).",
     "+ Ví dụ: PostgreSQL / MySQL (SQL); DynamoDB, Cassandra (write lớn), MongoDB (document, schema linh hoạt).",
   ],
   table2Title: "Isolation levels",
@@ -88,11 +88,11 @@ BK.topic({
   cards: [
     [
       "Giải thích ACID trong 4 câu.",
-      "A: tất cả hoặc không gì. C: không vi phạm constraint. I: không thấy dữ liệu tạm của nhau. D: commit rồi thì bền dù mất điện.",
+      "A: tất cả hoặc không gì. C: không vi phạm constraint. I: không thấy dữ liệu tạm của nhau. D: commit rồi thì bền.",
     ],
     [
       "4 isolation level từ thấp đến cao? Mặc định PostgreSQL và MySQL?",
-      "Read Uncommitted → Read Committed (PostgreSQL) → Repeatable Read (MySQL InnoDB) → Serializable.",
+      "Read Uncommitted, Read Committed (PostgreSQL), Repeatable Read (MySQL InnoDB), Serializable.",
     ],
     [
       "LEFT JOIN khác INNER JOIN?",

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Vẽ ranh giới service theo business capability hoặc subdomain và nhận ra khi tách sai",
   needs: ["system-architecture", "data-modeling"],
   tldr: {
-    t: "**Service decomposition** (chia hệ thống thành service): cắt theo **business capability** hoặc **subdomain**, không theo tầng kỹ thuật. Mỗi service một team sở hữu, deploy độc lập.",
+    t: "Service decomposition (chia hệ thống thành service): cắt theo **business capability** hoặc **subdomain**, không theo tầng kỹ thuật. Mỗi service một team sở hữu, deploy độc lập.",
     why: "Thứ thay đổi cùng nhau nằm cùng một service, nên mỗi thay đổi chỉ chạm một service (https://microservices.io/patterns/decomposition/decompose-by-subdomain.html).",
   },
   story: {

@@ -10,7 +10,7 @@ BK.topic({
     why: "Giữa đọc và ghi, transaction khác có thể ghi đè. Pessimistic chặn người khác; optimistic phát hiện xung đột lúc ghi.",
   },
   story: {
-    problem: "Hai nhân viên cùng thấy tồn kho 10, một người cộng 5, người kia trừ 3: kết quả 15 hoặc 7, không phải 12.",
+    problem: "Hai nhân viên cùng thấy tồn kho 10, người cộng 5, người trừ 3: ra 15 hoặc 7, không phải 12.",
     idea: "Để DB làm trọng tài vì nó thấy mọi transaction: khoá dòng, hoặc điều kiện `version` trong `UPDATE`.",
     tradeoff: "Pessimistic giữ khoá lâu thì xếp hàng và deadlock; optimistic khi contention cao thì retry liên tục.",
   },
@@ -26,7 +26,7 @@ BK.topic({
         why: "Form sửa 5 phút không thể giữ khoá DB 5 phút, nên optimistic là lựa chọn hợp lý duy nhất.",
       },
       {
-        cells: ["Khi có contention", "Chờ, hoặc lỗi ngay với `NOWAIT`", "Nhận 0 dòng, đọc lại, thử lại", "Chờ vài ms rồi chạy trên giá trị mới"],
+        cells: ["Khi có contention", "Chờ, hoặc lỗi ngay với `NOWAIT`", "Nhận 0 dòng, đọc lại, thử lại", "Chờ vài ms, chạy trên giá trị mới"],
         why: "Câu atomic rẻ nhất cho bộ đếm và tồn kho: không có khe giữa đọc và ghi.",
       },
       {
@@ -37,11 +37,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Row lock không chặn người đọc thường** — trong PostgreSQL, `SELECT` thường vẫn đọc dòng đang bị `FOR UPDATE`. Bốn mức: `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE`, `FOR KEY SHARE` (https://www.postgresql.org/docs/current/explicit-locking.html).",
+      t: "**Row lock không chặn `SELECT` thường** (PostgreSQL). Bốn mức: `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE`, `FOR KEY SHARE` (https://www.postgresql.org/docs/current/explicit-locking.html).",
       why: "Muốn vào hàng chờ khoá thì chính bạn cũng phải đọc bằng `FOR UPDATE`. `UPDATE` thường chỉ lấy `FOR NO KEY UPDATE`, nên tự viết `FOR UPDATE` là khoá chặt hơn cần.",
     },
     {
-      t: "**Deadlock** — T1 khoá A chờ B, T2 khoá B chờ A. DB huỷ một bên. Phòng: **khoá theo thứ tự cố định** (id tăng dần) và retry.",
+      t: "**Deadlock** — T1 khoá A chờ B, T2 khoá B chờ A. DB huỷ một bên. Phòng: **khoá theo thứ tự cố định** và retry.",
       why: "Ai cũng khoá A trước B thì vòng chờ không hình thành. Chuyển tiền: luôn khoá tài khoản id nhỏ trước.",
     },
     {
@@ -49,7 +49,7 @@ BK.topic({
       why: "Transaction giữ khoá rồi treo làm mọi request cùng dòng chờ mãi, cạn connection pool. Đặt `lock_timeout` cho request online.",
     },
     {
-      t: "**`NOWAIT` và `SKIP LOCKED`** — `NOWAIT` lỗi ngay nếu dòng bị khoá; `SKIP LOCKED` bỏ qua dòng bị khoá, hợp cho nhiều worker lấy việc từ bảng queue (https://www.postgresql.org/docs/current/sql-select.html).",
+      t: "**`NOWAIT` và `SKIP LOCKED`** — `NOWAIT` lỗi ngay nếu dòng bị khoá; `SKIP LOCKED` bỏ qua nó, hợp nhiều worker lấy việc từ bảng queue (https://www.postgresql.org/docs/current/sql-select.html).",
       why: "Mười worker cùng `LIMIT 1 FOR UPDATE` thì xếp hàng sau một dòng. `SKIP LOCKED` cho chạy song song, nhưng kết quả thiếu dòng nên không dùng cho báo cáo.",
     },
     {
@@ -86,7 +86,7 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Hai người đặt ghế cuối: câu atomic `UPDATE … WHERE status = 'available'` → `FOR UPDATE` trong transaction ngắn → giữ chỗ nhiều phút thì trạng thái “held” có hạn.",
+      t: "Hai người đặt ghế cuối: câu atomic `UPDATE … WHERE status = 'available'`, rồi `FOR UPDATE` trong transaction ngắn, giữ chỗ nhiều phút thì dùng trạng thái “held” có hạn.",
       why: "Chọn cơ chế hẹp nhất đủ dùng, và không giữ khoá DB qua thời gian suy nghĩ của user.",
     },
     "Lock trong một DB trước; distributed lock chỉ khi tài nguyên không nằm trong một DB.",

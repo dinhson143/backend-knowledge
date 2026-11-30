@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn index cho truy vấn và biết nó làm chậm ghi bao nhiêu",
   needs: ["core-db"],
   tldr: {
-    t: "**B-Tree** là mặc định (range + equality). Hash chỉ cho equality. Composite theo **leftmost prefix**. Mỗi bảng chỉ có 1 clustered index.",
+    t: "**B-Tree** là mặc định, hash chỉ cho equality. Composite theo **leftmost prefix**. Mỗi bảng chỉ có 1 clustered index.",
     why: "B-Tree giữ key theo thứ tự nên làm được cả `=`, range và sort. Composite sắp theo cột đầu trước, nên phải có cột trái nhất.",
   },
   story: {
@@ -26,7 +26,7 @@ BK.topic({
         why: "Tra `=` là O(1), nhưng hai giá trị gần nhau cho hash khác hẳn nhau, nên không làm được range hay ORDER BY.",
       },
       {
-        cells: ["Clustered", "Dữ liệu nằm trong index theo PK; PostgreSQL không có", "PK `id`"],
+        cells: ["Clustered", "Dữ liệu xếp theo PK; PostgreSQL không có", "PK `id`"],
         why: "Lá chứa cả dòng, nên dòng nằm trên đĩa theo thứ tự key. Dữ liệu chỉ sắp vật lý được theo một thứ tự.",
       },
       {

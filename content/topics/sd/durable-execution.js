@@ -6,11 +6,11 @@ BK.topic({
   goal: "Chạy quy trình nhiều bước sống qua crash, deploy và chờ nhiều ngày",
   needs: ["queue", "idempotency"],
   tldr: {
-    t: "Viết quy trình như **một hàm tuần tự**; engine ghi kết quả từng bước vào **event history**. Worker chết thì worker khác replay và đi tiếp. Code phải deterministic, activity phải idempotent.",
+    t: "Viết quy trình như **một hàm tuần tự**; engine ghi kết quả từng bước vào **event history**. Worker chết thì worker khác replay, đi tiếp. Code phải deterministic, activity idempotent.",
     why: "Trạng thái quy trình dài phải bền hơn RAM của một process. Code deterministic và kết quả I/O lấy từ history nên replay đi đúng đường cũ.",
   },
   story: {
-    problem: "Trừ tiền, giữ hàng, gọi giao hàng, chờ 7 ngày: tự làm bằng queue + bảng + cron thì mỗi bước tự retry, crash giữa chừng cần code khôi phục riêng.",
+    problem: "Trừ tiền, giữ hàng, gọi giao hàng, chờ 7 ngày bằng queue, bảng, cron: crash giữa chừng thì tự lo khôi phục.",
     idea: "Engine (Temporal, Step Functions, Lambda durable functions) lưu mọi bước đã xong; chờ 7 ngày là timer bền, không giữ máy nào.",
     tradeoff: "Thêm hệ thống phải vận hành, ràng buộc determinism, và đổi code khi workflow đang chạy cần versioning.",
   },
@@ -52,7 +52,7 @@ BK.topic({
       why: "Gọi PSP xong rồi chết trước khi ghi history thì activity chạy lại. Exactly-once chỉ đúng trong engine, ở biên vẫn at-least-once.",
     },
     {
-      t: "**Timer bền và tín hiệu** — chờ không giữ thread; timer vẫn kích hoạt dù worker sập (https://docs.temporal.io/workflow-execution/timers-delays). Workflow nhận **signal**, **query**, **update** (https://docs.temporal.io/sending-messages).",
+      t: "**Timer bền và tín hiệu** — chờ không giữ thread; timer vẫn kích hoạt dù worker sập (https://docs.temporal.io/workflow-execution/timers-delays). Workflow nhận signal, query, update (https://docs.temporal.io/sending-messages).",
       why: "Worker có thể deploy, scale về 0 trong lúc chờ. Lambda durable functions không tính phí compute khi wait (https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html).",
     },
     {
@@ -63,7 +63,7 @@ BK.topic({
       t: "**Saga trên workflow** — compensation là `try/catch`: giữ hàng lỗi thì gọi activity hoàn tiền.",
       why: "Thứ tự bù hiện rõ trong code, và engine bảo đảm nhánh bù chạy xong dù worker chết giữa chừng.",
     },
-    "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện thông lượng rất cao mỗi cái một bước (dùng stream processing).",
+    "**Khi không nên dùng** — luồng ngắn trong một service (một transaction đủ), hoặc sự kiện thông lượng cao mỗi cái một bước (dùng stream processing).",
   ],
   table2Title: "Các lựa chọn",
   table2: {
@@ -74,7 +74,7 @@ BK.topic({
         why: "Viết bằng Go, Java, TypeScript, Python nên nhánh và `try/catch` tự nhiên. Determinism nằm trong tay lập trình viên.",
       },
       {
-        cells: ["AWS Step Functions Standard", "State machine bằng Amazon States Language", "Tối đa 1 năm; exactly-once theo state; history 90 ngày"],
+        cells: ["AWS Step Functions Standard", "State machine bằng Amazon States Language", "Tối đa 1 năm, exactly-once, history 90 ngày"],
         why: "Hợp cho thao tác **không idempotent** như thanh toán, vì state không chạy quá một lần trừ khi khai báo `Retry` (https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html).",
       },
       {

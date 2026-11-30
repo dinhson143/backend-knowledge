@@ -6,7 +6,7 @@ BK.topic({
   goal: "Thiết kế rẽ nhánh, chờ thời gian và chờ tín hiệu ngoài, mỗi lần chờ có timeout",
   needs: ["wf-chain"],
   tldr: {
-    t: "Ba khối điều khiển luồng: **choice** rẽ theo dữ liệu, **wait** chờ tới mốc giờ, **callback** chờ hệ thống ngoài hoặc người duyệt. Mọi chờ phải có **timeout**.",
+    t: "Ba khối điều khiển luồng: choice rẽ theo dữ liệu, wait chờ tới mốc giờ, callback chờ hệ thống ngoài hoặc người duyệt. Mọi chờ phải có **timeout**.",
     why: "Engine giữ trạng thái chờ bền nên không worker nào bị chiếm trong lúc chờ. Chờ không timeout thì quy trình kẹt mãi khi bên kia không trả lời.",
   },
   story: {

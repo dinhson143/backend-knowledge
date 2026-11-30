@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Geohash", "Xen kẽ bit kinh, vĩ thành chuỗi", "Index thường, tra theo prefix", "Điểm sát biên khác prefix"],
-        why: "Geohash dài 5 ký tự là ô khoảng 4,9 km x 4,9 km, dài 6 là 1,2 km x 609 m, đo ở xích đạo (https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-geohashgrid-aggregation).",
+        why: "Geohash 5 ký tự là ô khoảng 4,9 km x 4,9 km, 6 ký tự là 1,2 km x 609 m, ở xích đạo (https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-geohashgrid-aggregation).",
       },
       {
         cells: ["Quadtree", "Ô chia làm 4, ô dày chia tiếp", "Mật độ điểm rất chênh lệch", "Thêm, xoá điểm làm ô tách hoặc gộp"],
@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Redis GEO", "Geohash 52 bit làm score sorted set", "Vị trí đổi liên tục", "Sai số tới 0,5%"],
-        why: "Truy vấn kiểm 1+8 vùng phủ hình cần tìm rồi loại điểm nằm ngoài; khoảng cách tính bằng Haversine nên sai số tối đa 0,5% (https://redis.io/docs/latest/commands/geoadd/).",
+        why: "Truy vấn kiểm 1+8 vùng phủ hình cần tìm rồi loại điểm ngoài; tính khoảng cách bằng Haversine nên sai tối đa 0,5% (https://redis.io/docs/latest/commands/geoadd/).",
       },
       {
         cells: ["PostGIS", "Index GiST trên bounding box", "Cần JOIN, polygon, transaction", "Geography tính mét, geometry theo SRID"],

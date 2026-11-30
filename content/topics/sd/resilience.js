@@ -10,7 +10,7 @@ BK.topic({
     why: "Lỗi lan dây chuyền nhờ vòng phản hồi: phụ thuộc chậm, pool cạn, client retry, tải tăng thêm. Mỗi cơ chế cắt một mắt xích (https://sre.google/sre-book/addressing-cascading-failures/).",
   },
   story: {
-    problem: "Thanh toán chậm từ 50ms lên 5s, service đặt hàng không có timeout nên 200 thread treo, mọi tầng retry dồn thêm tải.",
+    problem: "Thanh toán chậm từ 50ms lên 5s, service đặt hàng không timeout nên 200 thread treo, mọi tầng retry dồn thêm tải.",
     idea: "Giới hạn thời gian chờ, số lần thử, tài nguyên cho mỗi phụ thuộc, và lượng việc nhận vào.",
     tradeoff: "Ngưỡng sai thì tự gây lỗi: timeout ngắn cắt request sắp xong, breaker nhạy tự gây downtime.",
   },
@@ -52,11 +52,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Retry storm nhân tải theo cấp số.** 5 tầng, mỗi tầng 3 lần: DB nhận gấp 3⁵ = 243 lần. Google SRE: 3 tầng × 4 lần thử = 64 lần gọi DB. Chỉ retry ở **một** tầng.",
+      t: "**Retry storm tăng lũy thừa.** 5 tầng × 3 lần: DB gấp 3⁵ = 243 lần (Google SRE: 3 tầng × 4 lần = 64). Chỉ retry **một** tầng.",
       why: "Mỗi tầng không biết tầng trên cũng retry, nên số lần nhân chứ không cộng.",
     },
     {
-      t: "**Retry budget** giới hạn tỉ lệ retry cả process. AWS SDK dùng token bucket cho retry từ 2016; Google SRE ví dụ 60 retry mỗi phút.",
+      t: "**Retry budget** giới hạn tỉ lệ retry cả process. AWS SDK dùng token bucket từ 2016; Google SRE ví dụ 60 retry mỗi phút.",
       why: "3 lần mỗi request vẫn gấp 3 tải khi mọi request cùng lỗi. Budget cho retry tự tắt khi lỗi lan rộng.",
     },
     {
@@ -68,14 +68,14 @@ BK.topic({
       why: "Timeout không cho biết lần đầu đã chạy chưa, nên retry `POST` không key có thể chạy hai lần.",
     },
     {
-      t: "**Circuit breaker**: **Closed** đếm lỗi theo khoảng thời gian; vượt ngưỡng thì **Open**, trả lỗi ngay; hết giờ thì **Half-open** cho ít request thử. Đủ thành công thì Closed, một lỗi thì Open.",
+      t: "**Circuit breaker**: Closed đếm lỗi, quá ngưỡng sang Open (lỗi ngay). Hết giờ, Half-open thử vài request: đủ thành công về Closed, lỗi về Open.",
       why: "Phụ thuộc vừa hồi phục chỉ chịu được ít tải; mở toang ngay thì nó sập lần nữa.",
     },
     {
-      t: "**Load shedding**: giới hạn độ dài và tuổi request trong queue, ưu tiên health check. Server kiểm deadline trước khi làm, client đã bỏ thì dừng và huỷ lời gọi con.",
+      t: "**Load shedding**: chặn queue dài và request quá tuổi, ưu tiên health check. Hết deadline hoặc client đã bỏ thì dừng, huỷ lời gọi con.",
       why: "Request chờ 10 giây thường đã bị bấm lại. Bỏ health check thì LB rút instance ra và dồn tải sang chỗ khác.",
     },
-    "**Rate limiter khác resilience**: rate limiter bảo vệ khỏi **client**; timeout, retry budget, breaker, bulkhead bảo vệ khỏi chính **phụ thuộc**.",
+    "Rate limiter khác resilience: rate limiter bảo vệ khỏi **client**; timeout, retry budget, breaker, bulkhead bảo vệ khỏi chính **phụ thuộc**.",
   ],
   tips: [
     {
