@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Reactor và Proactor cạnh nhau: Reactor, kernel báo fd sẵn sàng rồi handler trên thread event loop tự gọi read(); Proactor, app nộp yêu cầu đọc kèm buffer, kernel đọc xong rồi báo kết quả cho completion handler</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .lane { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .life { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .act { fill: #fef3e2; stroke: #d97706; stroke-width: 1.2; }
+      .note { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .tb { font-size: 13px; fill: #1f2937; font-weight: 650; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="508" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Reactor -->
+  <rect class="panel" x="20" y="20" width="355" height="408" rx="12"/>
+  <text class="h" x="34" y="44">Reactor: kernel báo "sẵn sàng"</text>
+  <text class="s" x="34" y="62">epoll, kqueue · Nginx, Netty, libuv</text>
+  <rect class="lane" x="40" y="74" width="140" height="30" rx="7"/><text class="tb" x="110" y="94" text-anchor="middle">Thread event loop</text>
+  <rect class="lane" x="220" y="74" width="140" height="30" rx="7"/><text class="tb" x="290" y="94" text-anchor="middle">Kernel</text>
+  <line class="life" x1="110" y1="104" x2="110" y2="372"/>
+  <line class="life" x1="290" y1="104" x2="290" y2="372"/>
+
+  <text class="m" x="200" y="128" text-anchor="middle"><tspan class="code">epoll_ctl</tspan>: đăng ký fd</text>
+  <path d="M110,135 L288,135" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+
+  <rect class="note" x="215" y="160" width="150" height="34" rx="7"/>
+  <text class="m" x="290" y="182" text-anchor="middle">dữ liệu tới socket</text>
+
+  <text class="m" x="200" y="216" text-anchor="middle"><tspan class="code">epoll_wait</tspan> trả: fd sẵn sàng</text>
+  <path d="M290,222 L112,222" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="6 3" fill="none" marker-end="url(#g)"/>
+
+  <rect class="act" x="104" y="252" width="12" height="58"/>
+  <text class="m" x="203" y="260" text-anchor="middle">handler gọi <tspan class="code">read(fd, buf)</tspan></text>
+  <path d="M116,266 L288,266" stroke="#d97706" stroke-width="1.6" fill="none" marker-end="url(#o)"/>
+  <text class="m" x="203" y="304" text-anchor="middle">chép byte vào buf, trả n</text>
+  <path d="M290,310 L118,310" stroke="#d97706" stroke-width="1.4" fill="none" marker-end="url(#o)"/>
+
+  <rect class="ok" x="35" y="332" width="150" height="34" rx="7"/>
+  <text class="m" x="110" y="354" text-anchor="middle">handler xử lý dữ liệu</text>
+
+  <text class="t" x="34" y="396">Thread của loop tự làm phần chép.</text>
+  <text class="s" x="34" y="414">buf chỉ cần khi socket đã có dữ liệu.</text>
+
+  <!-- Proactor -->
+  <rect class="panel" x="385" y="20" width="355" height="408" rx="12"/>
+  <text class="h" x="399" y="44">Proactor: kernel báo "đã xong"</text>
+  <text class="s" x="399" y="62">IOCP (Windows), io_uring (Linux)</text>
+  <rect class="lane" x="405" y="74" width="140" height="30" rx="7"/><text class="tb" x="475" y="94" text-anchor="middle">Thread của app</text>
+  <rect class="lane" x="585" y="74" width="140" height="30" rx="7"/><text class="tb" x="655" y="94" text-anchor="middle">Kernel</text>
+  <line class="life" x1="475" y1="104" x2="475" y2="372"/>
+  <line class="life" x1="655" y1="104" x2="655" y2="372"/>
+
+  <text class="m" x="565" y="128" text-anchor="middle">nộp yêu cầu: đọc vào buf</text>
+  <path d="M475,135 L653,135" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+
+  <rect class="note" x="400" y="160" width="150" height="34" rx="7"/>
+  <text class="m" x="475" y="182" text-anchor="middle">làm việc khác</text>
+
+  <rect class="act" x="580" y="204" width="150" height="40" rx="7"/>
+  <text class="m" x="655" y="221" text-anchor="middle">dữ liệu tới,</text>
+  <text class="m" x="655" y="237" text-anchor="middle">kernel chép vào buf</text>
+
+  <text class="m" x="565" y="260" text-anchor="middle">đã xong: n byte trong buf</text>
+  <path d="M655,266 L477,266" stroke="#14a37f" stroke-width="1.6" stroke-dasharray="6 3" fill="none" marker-end="url(#g)"/>
+  <text class="s" x="565" y="284" text-anchor="middle">gói completion vào queue</text>
+
+  <rect class="ok" x="400" y="300" width="150" height="40" rx="7"/>
+  <text class="m" x="475" y="317" text-anchor="middle">completion handler</text>
+  <text class="m" x="475" y="333" text-anchor="middle">dùng kết quả</text>
+
+  <text class="t" x="399" y="396">Hệ điều hành làm phần chép.</text>
+  <text class="s" x="399" y="414">buf cấp từ lúc nộp, giữ tới khi xong.</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="440" width="720" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="34" y="462">Boost.Asio giả lập Proactor trên Reactor (epoll, kqueue): fd sẵn sàng thì thư viện tự <tspan class="code">read()</tspan></text>
+  <text class="t" x="34" y="482">rồi xếp completion handler vào hàng đợi; trên Windows thì hệ điều hành làm, qua IOCP.</text>
+</svg>
