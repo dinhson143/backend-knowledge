@@ -17,60 +17,26 @@ BK.topic({
   sections: [
     {
       title: "Dockerfile mẫu, từng dòng",
-      table: {
-        head: ["Dòng", "Làm gì"],
-        rows: [
-          {
-            cells: ["`# syntax=docker/dockerfile:1`", "Dùng frontend Dockerfile mới nhất của BuildKit"],
-            why: "`RUN --mount` dùng được kể cả khi Docker Engine trên máy cũ hơn.",
-          },
-          {
-            cells: ["`FROM node:22-slim@sha256:… AS build`", "Stage build: base nhỏ, pin digest"],
-            why: "Publisher trỏ tag sang image khác được; digest luôn ra đúng một image (https://docs.docker.com/build/building/best-practices/). Bản `slim` ít gói nên ít CVE hơn.",
-          },
-          {
-            cells: ["`WORKDIR /app`", "Thư mục làm việc cố định"],
-          },
-          {
-            cells: ["`COPY package.json package-lock.json ./`", "Chỉ copy file khai báo dependency"],
-            why: "Input của `COPY` chỉ là file nó copy. Sửa code không chạm hai file này nên layer cài dependency phía sau hit.",
-          },
-          {
-            cells: ["`RUN --mount=type=cache,target=/root/.npm --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci`", "Cài đúng theo lock file"],
-            why: "**Cache mount** giữ cache npm qua các lần build mà không vào image; **secret mount** đưa token vào đúng lệnh này, không ghi vào layer (https://docs.docker.com/build/building/secrets/). Build: `docker build --secret id=npmrc,src=$HOME/.npmrc .`",
-          },
-          {
-            cells: ["`COPY . .`", "Copy mã nguồn, đặt sau"],
-            why: "Layer này miss mỗi lần sửa code. `.dockerignore` quyết định “`.`” gồm những gì.",
-          },
-          {
-            cells: ["`RUN npm run build && npm prune --omit=dev`", "Compile rồi bỏ dev dependency"],
-            why: "`node_modules` copy sang stage cuối chỉ còn dependency runtime.",
-          },
-          {
-            cells: ["`FROM gcr.io/distroless/nodejs22-debian13@sha256:…`", "Stage chạy: chỉ runtime Node"],
-            why: "Không có shell hay `apt` cho kẻ tấn công, ít gói nên ít CVE (https://github.com/GoogleContainerTools/distroless). Chỉ những gì `COPY --from` chỉ định mới đi theo.",
-          },
-          {
-            cells: ["`WORKDIR /app`", "Đặt lại thư mục ở stage chạy"],
-            why: "`WORKDIR` không đi theo sang stage mới; Docker khuyên luôn dùng đường dẫn tuyệt đối (https://docs.docker.com/build/building/best-practices/).",
-          },
-          {
-            cells: ["`COPY --from=build /app/node_modules ./node_modules` và `COPY --from=build /app/dist ./dist`", "Chỉ lấy artifact cần chạy"],
-            why: "Image cuối chỉ gồm layer của stage cuối (https://docs.docker.com/build/building/best-practices/).",
-          },
-          {
-            cells: ["`USER 10001:10001`", "Chạy bằng UID không phải root"],
-            why: "Root trong container vẫn là UID 0 trên kernel chung nếu không có user namespace (xem `container-basics`). Ghi UID dạng số; hoặc dùng tag `:nonroot` của distroless (README không ghi UID).",
-          },
-          {
-            cells: ["`EXPOSE 8080`", "Ghi chú port app nghe"],
-            why: "`EXPOSE` chỉ là tài liệu. Port > 1024 vì non-root không bind được port thấp.",
-          },
-          {
-            cells: ["`CMD [\"dist/server.js\"]`", "Exec form; distroless đặt entrypoint `node`"],
-            why: "Exec form chạy thẳng process nên app là PID 1, nhận `SIGTERM`. Shell form bọc trong shell không chuyển tín hiệu, `docker stop` phải chờ rồi `SIGKILL` (https://docs.docker.com/reference/dockerfile/).",
-          },
+      code: {
+        lang: "dockerfile",
+        lines: [
+          ["# syntax=docker/dockerfile:1", "Dùng frontend Dockerfile mới nhất của BuildKit: `RUN --mount` chạy được kể cả khi Docker Engine cũ hơn."],
+          ["FROM node:22-slim@sha256:… AS build", "Pin digest (điền digest thật vào `sha256:…`): tag trỏ sang image khác được, digest thì không (https://docs.docker.com/build/building/best-practices/)."],
+          "WORKDIR /app",
+          ["COPY package.json package-lock.json ./", "Chỉ copy file khai báo dependency: sửa code không chạm hai file này nên layer cài phía sau hit."],
+          ["RUN --mount=type=cache,target=/root/.npm \\", "**Cache mount** giữ cache npm qua các lần build mà không vào image."],
+          ["    --mount=type=secret,id=npmrc,target=/root/.npmrc \\", "**Secret mount** đưa token vào đúng lệnh này, không ghi vào layer; build bằng `docker build --secret id=npmrc,src=$HOME/.npmrc .` (https://docs.docker.com/build/building/secrets/)."],
+          ["    npm ci", "Cài đúng theo lock file."],
+          ["COPY . .", "Layer này miss mỗi lần sửa code, nên đặt sau. `.dockerignore` quyết định “`.`” gồm những gì."],
+          ["RUN npm run build && npm prune --omit=dev", "Compile rồi bỏ dev dependency: `node_modules` sang stage cuối chỉ còn dependency runtime."],
+          "",
+          ["FROM gcr.io/distroless/nodejs22-debian13@sha256:…", "Stage chạy: không shell, không `apt`, ít gói nên ít CVE (https://github.com/GoogleContainerTools/distroless)."],
+          ["WORKDIR /app", "`WORKDIR` không đi theo sang stage mới; luôn dùng đường dẫn tuyệt đối (https://docs.docker.com/build/building/best-practices/)."],
+          ["COPY --from=build /app/node_modules ./node_modules", "Chỉ lấy artifact cần chạy: image cuối chỉ gồm layer của stage cuối."],
+          "COPY --from=build /app/dist ./dist",
+          ["USER 10001:10001", "UID số, không phải root: root trong container vẫn là UID 0 trên kernel chung nếu không có user namespace (xem `container-basics`). Hoặc dùng tag `:nonroot` của distroless (README không ghi UID)."],
+          ["EXPOSE 8080", "Chỉ là tài liệu. Port > 1024 vì non-root không bind được port thấp."],
+          ["CMD [\"dist/server.js\"]", "Exec form, distroless đặt entrypoint `node`: app là PID 1 nên nhận `SIGTERM`. Shell form không chuyển tín hiệu, `docker stop` phải chờ rồi `SIGKILL` (https://docs.docker.com/reference/dockerfile/)."],
         ],
       },
     },
