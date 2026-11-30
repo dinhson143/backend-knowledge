@@ -578,7 +578,7 @@
       ${p.capacity ? `<div class="panel cap"><b>Ước lượng nhanh</b>${inline(p.capacity)}</div>` : ""}
 
       <h2><span class="h-n">2</span>Core Entities</h2>
-      <div class="prob-meta">${p.entities.map((e) => `<span class="chip on">${esc(e)}</span>`).join("")}</div>
+      <div class="prob-meta">${p.entities.map((e) => `<span class="chip ent">${esc(e)}</span>`).join("")}</div>
 
       <h2><span class="h-n">3</span>API</h2>
       <pre class="api">${p.api.map(esc).join("\n")}</pre>

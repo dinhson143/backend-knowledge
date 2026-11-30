@@ -490,6 +490,7 @@ a.need-chip:hover { border-color: var(--accent); }
 
 .chip { display: inline-block; border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 5px 12px; border-radius: 16px; font: inherit; font-size: 14px; cursor: pointer; }
 .chip.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.chip.ent { cursor: default; color: var(--text); background: var(--surface-2); } /* nhãn Entities của bài luyện: không phải nút */
 
 /* ECS/EKS: ai quản lý lớp nào */
 .st-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 6px 0 14px; }
