@@ -1,0 +1,72 @@
+BK.topic({
+  id: "zookeeper-etcd",
+  track: "sd",
+  section: "sd-deep",
+  title: "ZooKeeper & etcd",
+  goal: "Dùng kho cấu hình nhất quán cho leader election, lock và service registry với watch, lease",
+  needs: ["consensus", "dist-lock"],
+  tldr: {
+    t: "**ZooKeeper** và **etcd** là kho key-value nhỏ, nhất quán, chạy consensus. Điểm mạnh là **watch** (nhận thay đổi) và **lease/ephemeral** (khoá tự mất khi chủ chết), không phải dung lượng.",
+    why: "Điều phối giữa nhiều process cần một nguồn sự thật chung mà không tự cài consensus; đã có `consensus` giải thích phần bên dưới.",
+  },
+  story: {
+    problem: "Ba instance cùng chạy một job và cùng tự nhận mình là leader vì mỗi instance chỉ nhìn thấy bản thân.",
+    idea: "Mọi instance hỏi một kho nhất quán: ai giữ khoá còn sống thì người đó là leader.",
+    tradeoff: "Kho này là điểm phụ thuộc quan trọng và chỉ chứa dữ liệu điều phối nhỏ, không phải dữ liệu ứng dụng.",
+  },
+  table: {
+    head: ["Việc", "ZooKeeper", "etcd"],
+    rows: [
+      {
+        cells: ["Mô hình dữ liệu", "Cây znode, mỗi node có data và con", "Keyspace phẳng, truy vấn theo khoảng"],
+        why: "Znode có dữ liệu nhỏ, phiên bản và ACL (https://zookeeper.apache.org/doc/r3.9.3/zookeeperOver.html); etcd lập chỉ mục khoá trên không gian nhị phân phẳng (https://etcd.io/docs/latest/learning/api/).",
+      },
+      {
+        cells: ["Sống chết của chủ", "Ephemeral node gắn session", "Lease có TTL, cần keepAlive"],
+        why: "Ephemeral node mất khi session kết thúc; lease hết hạn thì mọi key gắn vào bị xoá và sinh sự kiện xoá.",
+      },
+      {
+        cells: ["Nhận thay đổi", "Watch kích hoạt một lần", "Watch stream từ một revision"],
+        why: "Watch của ZooKeeper bị gỡ sau khi kích hoạt; etcd cho client mất kết nối tiếp tục từ revision đã thấy cuối cùng.",
+      },
+      {
+        cells: ["Đọc", "Từ replica cục bộ", "Linearizable mặc định"],
+        why: "ZooKeeper phục vụ đọc từ database cục bộ của mỗi server nên có thể cũ; etcd Range linearizable trừ khi chọn serializable.",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**ZooKeeper bảo đảm** thứ tự cập nhật của client, tính nguyên tử, cùng một cái nhìn trên mọi server, và dữ liệu đã áp dụng được giữ cho tới khi bị ghi đè.",
+      why: "Dịch vụ còn sống khi đa số server còn sống, vì dữ liệu được nhân bản trên một ensemble.",
+    },
+    {
+      t: "**Lock bằng ZooKeeper**: tạo znode tuần tự và ephemeral; nhỏ số nhất thì giữ khoá, còn lại watch node ngay trước mình.",
+      why: "Mỗi node bị đúng một client watch, nên chủ khoá chết chỉ đánh thức một client, không phải cả đàn (herd effect) (https://zookeeper.apache.org/doc/r3.9.3/recipes.html).",
+    },
+    {
+      t: "**Leader election bằng ZooKeeper** cùng cách: znode tuần tự, ai nhỏ nhất là leader, các node khác watch node đứng ngay trước.",
+      why: "Leader chết thì ephemeral node biến mất, và client kế tiếp tự phát hiện qua watch.",
+    },
+    {
+      t: "**Leader election bằng etcd** dùng session (lease giữ sống suốt vòng đời client) rồi `Campaign`; `Resign` nhường, `Observe` theo dõi leader.",
+      why: "Lease hết hạn khi session ngừng làm mới, nên leader chết sẽ mất quyền (https://pkg.go.dev/go.etcd.io/etcd/client/v3/concurrency).",
+    },
+    {
+      t: "**Revision của etcd là đồng hồ logic toàn cục** sắp mọi cập nhật; `mod_revision` và transaction If/Then/Else cho phép ghi có điều kiện và làm fencing token.",
+      why: "Điều kiện so sánh giá trị, phiên bản hoặc revision rồi thực hiện nhánh thành công hoặc thất bại, nguyên tử.",
+    },
+    {
+      t: "**Đừng lưu dữ liệu ứng dụng**: request tối đa mặc định 1,5 MiB, quota lưu trữ mặc định 2 GiB và gợi ý tối đa 8 GiB.",
+      why: "etcd được thiết kế cho cặp key-value nhỏ kiểu metadata (https://etcd.io/docs/latest/dev-guide/limit/).",
+    },
+  ],
+  tips: [
+    "Trả lời \"vì sao Kafka bỏ ZooKeeper\" bằng sự kiện: Kafka 4.0 bỏ ZooKeeper, metadata do controller KRaft giữ (xem `kafka`).",
+  ],
+  cards: [
+    ["Leader election bằng etcd lease ra sao?", "Mỗi instance mở session có lease rồi Campaign; ai thắng là leader, và mất lease thì mất quyền."],
+    ["Khi nào không nên lưu dữ liệu app vào etcd?", "Khi dữ liệu lớn hoặc nhiều: request mặc định 1,5 MiB, quota 2 GiB. Chỉ lưu metadata điều phối."],
+    ["Vì sao lock ZooKeeper watch node đứng trước?", "Để mỗi chủ khoá chỉ đánh thức một client, tránh herd effect khi khoá được nhả."],
+  ],
+});

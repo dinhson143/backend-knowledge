@@ -1,0 +1,73 @@
+BK.topic({
+  id: "apache-flink",
+  track: "sd",
+  section: "sd-deep",
+  title: "Apache Flink Deep Dive",
+  goal: "Giải thích checkpoint, savepoint, watermark và exactly-once của Flink",
+  needs: ["streams", "kafka"],
+  tldr: {
+    t: "**Flink** xử lý luồng có **state**: state nằm cạnh operator, **checkpoint** chụp state và vị trí đọc nhất quán. Lỗi thì khôi phục từ checkpoint rồi đọc lại từ vị trí đã ghi.",
+    why: "Chụp state cùng vị trí input cho phép replay đúng chỗ, nên kết quả trong state không đếm trùng.",
+  },
+  story: {
+    problem: "Job đếm theo cửa sổ chạy nhiều tuần; máy chết thì phải đếm lại từ đầu hoặc đếm sai.",
+    idea: "Định kỳ chụp state và vị trí đọc, rồi phục hồi từ ảnh chụp đó.",
+    tradeoff: "State lớn đòi backend trên đĩa chậm hơn; exactly-once ra ngoài cần sink hợp tác.",
+  },
+  table: {
+    head: ["", "HashMapStateBackend", "EmbeddedRocksDBStateBackend"],
+    rows: [
+      {
+        cells: ["State nằm ở", "Heap JVM", "Đĩa cục bộ, dạng byte"],
+        why: "Backend mặc định lưu object trên heap; RocksDB lưu mảng byte đã serialize trong thư mục dữ liệu của TaskManager (https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/state/state_backends/).",
+      },
+      {
+        cells: ["Giới hạn dung lượng", "Bộ nhớ cụm", "Dung lượng đĩa"],
+        why: "RocksDB chỉ giới hạn bởi đĩa, mỗi key và mỗi value tối đa 2^31 byte (cùng nguồn).",
+      },
+      {
+        cells: ["Tốc độ", "Nhanh", "Chậm hơn do serialize"],
+        why: "Mỗi lần truy cập RocksDB phải serialize hoặc deserialize.",
+      },
+      ["Incremental checkpoint", "Không", "Có"],
+    ],
+  },
+  points: [
+    {
+      t: "**Keyed state** như kho key/value nhúng: operator chỉ truy cập entry của key đang xử lý.",
+      why: "Flink chia state theo **key group**, số này bằng max parallelism, và dùng chúng để chia lại state khi đổi parallelism (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
+    },
+    {
+      t: "**Checkpoint** là ảnh chụp nhất quán của vị trí các luồng và state. Flink chèn **barrier** vào luồng để đánh dấu điểm chụp; barrier không vượt qua record.",
+      why: "Mặc định checkpointing tắt, phải bật.",
+    },
+    {
+      t: "**Aligned** checkpoint: operator nhiều input chờ barrier từ mọi input rồi mới chụp. **Unaligned** cho barrier vượt record đang bay, giảm trễ nhưng tăng I/O.",
+      why: "Bỏ căn chỉnh có thể gây trùng lặp khi khôi phục, nghĩa là hành vi at-least-once.",
+    },
+    {
+      t: "**Savepoint** là checkpoint do bạn kích hoạt, không tự hết hạn, dời được, dùng để nâng cấp job hoặc đổi parallelism.",
+      why: "Đặt `uid(String)` cho mọi operator, nếu không ID tự sinh đổi theo cấu trúc chương trình và không phục hồi được savepoint cũ (https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/state/savepoints/).",
+    },
+    {
+      t: "**Watermark(t)** nói event time đã tới t: không còn phần tử nào có timestamp ≤ t. Phần tử tới sau đó là **late**.",
+      why: "Tiến độ theo event time phụ thuộc dữ liệu, không phụ thuộc đồng hồ máy (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/).",
+    },
+    {
+      t: "**`forBoundedOutOfOrderness(bound)`** phát watermark bằng timestamp lớn nhất đã thấy trừ bound; **`withIdleness`** tránh một input im lặng giữ watermark lại.",
+      why: "Watermark là giá trị nhỏ nhất trên các input song song, nên input im lặng làm cả luồng đứng.",
+    },
+    {
+      t: "**Exactly-once ra Kafka** dùng giao dịch Kafka, commit khi checkpoint xong. Bản ghi chỉ hiện ra cho consumer đọc phần đã commit tại thời điểm checkpoint.",
+      why: "`transaction.timeout.ms` phải lớn hơn thời gian checkpoint tối đa cộng thời gian khởi động lại, nếu không có thể mất dữ liệu (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/).",
+    },
+  ],
+  tips: [
+    "Nói rõ guarantee của checkpoint là về state của Flink; hiệu ứng ra hệ ngoài cần sink giao dịch hoặc idempotent.",
+  ],
+  cards: [
+    ["Checkpoint của Flink đảm bảo gì?", "State nhất quán với vị trí input: khôi phục từ checkpoint và replay thì state không đếm trùng."],
+    ["State lớn lưu ở đâu?", "EmbeddedRocksDB: đĩa cục bộ, serialize, hỗ trợ incremental checkpoint; HashMap chỉ vừa bộ nhớ."],
+    ["Watermark làm gì?", "Báo event time đã tới t, không còn phần tử ≤ t; phần tử tới sau là late."],
+  ],
+});

@@ -52,6 +52,7 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | API Gateway | API Gateway | cửa vào duy nhất: auth, rate limit, routing | "Cổng API" | `lb-gateway-cdn`, `api-gateway-bff` |
 | CDN | CDN (glossary) | mạng máy chủ biên cache nội dung gần user | "Mạng phân phối nội dung" | `lb-gateway-cdn` |
 | Authentication / Authorization | authentication (authn), authorization (authz) | xác thực (là ai) / phân quyền (được làm gì) | "Xác thực & phân quyền" | `auth` |
+| RBAC / ABAC / ReBAC | RBAC (vai trò), ABAC (thuộc tính), ReBAC (quan hệ); relation tuple, userset | phân quyền theo vai trò / thuộc tính / quan hệ giữa user và đối tượng | — | `authz-models` |
 | Rate Limiting | rate limiting (việc), rate limiter (thành phần); token bucket, leaky bucket, fixed window, sliding window | giới hạn số request mỗi khoảng thời gian | "Giới hạn tốc độ", "Giới hạn tần suất" | `rate-limiting`, `rate-limiter` (problem) |
 | Sync / Async Communication | sync (synchronous), async (asynchronous) communication; request/response, messaging, command, event | service gọi nhau rồi chờ response / gửi message qua broker rồi đi tiếp | "Giao tiếp đồng bộ", "Giao tiếp bất đồng bộ" | `sync-vs-async-comm` |
 | Service Discovery | service discovery; service registry, client-side / server-side discovery, self-registration, third-party registration | tìm địa chỉ các instance đang sống của một service | "Khám phá dịch vụ", "Phát hiện dịch vụ" | `service-discovery` |
@@ -63,6 +64,7 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Isolation Level | isolation level; Read Committed, Repeatable Read, Serializable | transaction thấy gì từ transaction chạy đồng thời | "Mức cô lập" | `db-isolation-anomalies` |
 | Database Locking | optimistic lock, pessimistic lock; `SELECT … FOR UPDATE` | khoá dòng trong một database | "Khoá lạc quan", "Khoá bi quan" | `db-locking` |
 | Query Tuning | query plan, `EXPLAIN` | đọc kế hoạch thực thi và sửa truy vấn chậm | "Tối ưu truy vấn" | `db-query-tuning` |
+| Join Algorithms | nested loop, hash join, merge join; query optimizer | ba cách nối hai bảng; optimizer chọn plan theo chi phí ước lượng | — | `db-join-algorithms` |
 | **Scale dữ liệu** | | | | |
 | Caching | caching (việc), cache (nơi lưu); cache-aside, write-through, write-around, write-back | giữ bản sao dữ liệu hay đọc ở chỗ nhanh hơn | "Bộ nhớ đệm", "Bộ đệm" | `caching` |
 | Cache Stampede | cache stampede; single flight | nhiều request cùng miss một key và cùng đập vào DB | "Dồn cache" | `caching` |
@@ -86,6 +88,9 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Linearizability / Consistency Model | linearizability; consistency model | mô hình mạnh nhất: mọi thao tác như xảy ra tức thì theo một thứ tự toàn cục | "Tuyến tính hoá" | `linearizability` |
 | Resharding | resharding | đổi số shard hoặc cách chia, kèm di chuyển dữ liệu | "Chia lại shard" | `sharding` |
 | Bottleneck | bottleneck (một từ) | thành phần chậm nhất, giới hạn thông lượng cả hệ | "Nút cổ chai", "Nút thắt" | `pattern-scaling-writes` |
+| Failure Model | crash-stop, crash-recovery, Byzantine; synchronous, partially synchronous, asynchronous; failure detector | giả định về cách node, mạng và thời gian hỏng | "Mô hình lỗi" | `dist-failure-models` |
+| Gossip / SWIM | gossip, SWIM; ping-req, suspicion | node trao đổi trạng thái với vài node ngẫu nhiên; SWIM dò ping gián tiếp và nghi ngờ trước khi kết luận hỏng | "Giao thức tin đồn" | `gossip-failure-detection` |
+| CRDT | CRDT; LWW, version vector, tombstone | kiểu dữ liệu tự gộp ghi đồng thời về cùng một trạng thái | — | `crdt-conflict-resolution` |
 | **Async & Coordination** | | | | |
 | Async Processing | async (tính từ); asynchronous processing | request trả lời ngay, việc chậm chạy sau qua queue/worker | "Bất đồng bộ", "Xử lý bất đồng bộ" | `queue` |
 | Message Queue | message queue, queue; producer, consumer, DLQ | hàng đợi message giữa producer và consumer | "Hàng đợi", "Hàng đợi tin nhắn" | `queue` |
@@ -121,6 +126,10 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Long-Running Tasks | long-running tasks | việc chạy quá lâu để làm trong một request | "Tác vụ chạy lâu" | `pattern-long-tasks` |
 | Two-phase Commit | two-phase commit; 2PC, prepare, commit | coordinator hỏi mọi bên "sẵn sàng chưa" rồi mới commit | "Cam kết hai pha" | `distributed-transactions` |
 | Log Compaction | log compaction | Kafka chỉ giữ bản ghi mới nhất cho mỗi key | "Nén log" | `kafka`, `streams` |
+| ZooKeeper / etcd | ZooKeeper, etcd; watch, lease, ephemeral node, znode | kho key-value nhỏ, nhất quán cho điều phối: leader election, lock, registry | — | `zookeeper-etcd` |
+| Job Scheduling | job scheduling; CronJob, delayed job, scheduler–agent–supervisor | chạy việc theo lịch hoặc hẹn giờ trên nhiều máy, không trùng không sót | "Lập lịch công việc" | `job-scheduling` |
+| Temporal | Temporal; workflow, activity, Event History, replay | nền tảng durable execution: workflow deterministic, activity có retry | — | `temporal` |
+| Apache Flink | Flink; checkpoint, savepoint, watermark, state backend | xử lý luồng có state, khôi phục từ checkpoint | — | `apache-flink` |
 | **Lưu trữ chuyên dụng** | | | | |
 | Blob Storage | blob storage, object storage; presigned URL, multipart upload | kho file lớn ngoài database | "Kho đối tượng" | `blob` |
 | Full-text Search | full-text search; inverted index | tìm kiếm theo từ trong văn bản | "Tìm kiếm toàn văn" | `search` |
@@ -133,6 +142,8 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Data Skew / Shuffle | data skew; shuffle | dữ liệu dồn lệch vào vài partition; shuffle là chuyển dữ liệu giữa các node | — | `batch-processing` |
 | Global Secondary Index | global secondary index; GSI | index phụ trải trên mọi partition, có key riêng | "Chỉ mục phụ toàn cục" | `dynamodb` |
 | RAG / LLM Serving | RAG; LLM serving | RAG: truy xuất tài liệu rồi đưa vào prompt; serving là chạy model cho request | "Sinh tăng cường truy xuất" | `llm-app-architecture` |
+| Graph Database | graph database; node, relationship, Cypher | lưu quan hệ như dữ liệu hạng nhất, truy vấn theo mẫu đồ thị | "Cơ sở dữ liệu đồ thị" | `graph-db` |
+| Data Pipeline | ETL, ELT; backfill, Parquet, Iceberg | chuỗi bước đọc, biến đổi, ghi dữ liệu theo lịch, chạy lại được | "Đường ống dữ liệu" | `data-pipelines` |
 | **Vận hành** | | | | |
 | Observability | observability; log, metric, trace; SLI, SLO, SLA | đo và lần theo hệ thống đang chạy | "Quan sát hệ thống", "Khả năng quan sát", "Giám sát hệ thống" | `observability` |
 | Zero-downtime Deployment | zero-downtime deployment; rolling, blue/green, canary, feature flag | deploy mà không ngừng phục vụ | "Triển khai an toàn", "Triển khai không gián đoạn" | `deployment-safety` |
@@ -144,6 +155,8 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Service Mesh / Sidecar | service mesh; sidecar | sidecar proxy cạnh mỗi service xử lý mTLS, retry, routing | "Lưới dịch vụ" | `service-mesh` |
 | Contract Testing | contract testing | kiểm consumer và provider khớp hợp đồng API mà không dựng cả hệ thống | — | `contract-testing` |
 | Secrets Management / Envelope Encryption | secrets management; envelope encryption | cất, xoay vòng bí mật; envelope: khoá dữ liệu được mã hoá bằng khoá chủ | "Quản lý bí mật" | `secrets-management` |
+| Incident Response / Postmortem | incident command; blameless postmortem | vai trò khi có sự cố, giảm thiểu trước sửa gốc, rút bài học không đổ lỗi | "Xử lý sự cố" | `incident-response` |
+| Twelve-Factor / Externalized Config | twelve-factor; externalized configuration; microservice chassis | cấu hình ngoài code, process stateless, log ra stdout, khung nền cho service mới | "Cấu hình ngoài" | `twelve-factor-config` |
 | **Nền tảng CS** | | | | |
 | Process | process; PID, fork, exec | chương trình đang chạy, có không gian địa chỉ riêng | "Tiến trình" | `os-process-lifecycle` |
 | Thread | thread; single-thread, multi-thread | luồng thực thi trong một process, dùng chung bộ nhớ | "Đa luồng", "Đơn luồng", "Luồng thực thi" | `thr-thread-vs-process` |

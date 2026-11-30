@@ -1,0 +1,73 @@
+BK.topic({
+  id: "incident-response",
+  track: "sd",
+  section: "sd-core",
+  title: "Incident Response & Postmortem",
+  goal: "Điều phối sự cố theo vai trò, giảm thiểu trước khi sửa gốc, viết postmortem không đổ lỗi",
+  needs: ["observability"],
+  tldr: {
+    t: "Khi có sự cố: tuyên bố sớm, chia **vai trò** rõ (command, operations, communication, planning), **giảm thiểu trước, tìm gốc sau**, rồi viết **postmortem** không đổ lỗi.",
+    why: "Sự cố không có người điều phối thường hỏng vì mọi người cùng sửa, không ai báo tin, và thay đổi không báo trước làm tệ hơn.",
+  },
+  story: {
+    problem: "Hai giờ sáng, năm kỹ sư cùng vào kênh chat, mỗi người thử một cách sửa và không ai biết ai đã làm gì.",
+    idea: "Một người giữ bức tranh chung, chỉ một nhóm được sửa hệ thống, và mọi thứ ghi vào một tài liệu sống.",
+    tradeoff: "Cần tập trước và chấp nhận giao phần sửa cho người khác thay vì tự làm.",
+  },
+  table: {
+    head: ["Vai trò", "Việc chính", "Ràng buộc"],
+    rows: [
+      {
+        cells: ["Incident Command", "Giữ bức tranh chung, phân việc, gỡ vướng", "Nắm mọi vai chưa giao cho ai"],
+        why: "Người chỉ huy giữ mọi vị trí mà họ chưa giao (https://sre.google/sre-book/managing-incidents/).",
+      },
+      {
+        cells: ["Operations", "Dùng công cụ để sửa hệ thống", "Chỉ nhóm này được sửa hệ thống"],
+        why: "Nhóm vận hành là nhóm duy nhất được thay đổi hệ thống trong sự cố (cùng nguồn).",
+      },
+      {
+        cells: ["Communication", "Báo tin định kỳ, giữ tài liệu sự cố", "Là bộ mặt của đội xử lý"],
+        why: "Giao tiếp cập nhật cho các bên liên quan và giữ tài liệu sự cố luôn mới (cùng nguồn).",
+      },
+      ["Planning", "Mở bug, sắp bàn giao, ghi thay đổi để hoàn tác", "Lo việc dài hơi"],
+    ],
+  },
+  points: [
+    {
+      t: "**Tuyên bố sự cố sớm** khi cần đội thứ hai, khách hàng nhìn thấy sự cố, hoặc một giờ phân tích tập trung vẫn chưa giải được.",
+      why: "Để vấn đề lớn dần hàng giờ rồi mới tuyên bố là lỗi phổ biến (https://sre.google/sre-book/managing-incidents/).",
+    },
+    {
+      t: "**Giảm thiểu trước, tìm gốc sau**: chuyển traffic khỏi cụm hỏng, giảm tải, tắt hệ phụ; giữ log làm bằng chứng cho phân tích sau.",
+      why: "Mục tiêu là làm hệ thống chạy tốt nhất có thể trong hoàn cảnh hiện tại, không phải hiểu ngay nguyên nhân (https://sre.google/sre-book/effective-troubleshooting/).",
+    },
+    {
+      t: "**Kiểm tra thay đổi gần đây** đầu tiên: deploy, sửa cấu hình, thay đổi tải là nguyên nhân thường gặp.",
+      why: "Hệ thống đang chạy tốt thường tiếp tục tốt cho tới khi có thứ tác động vào nó.",
+    },
+    {
+      t: "**Ba lỗi của sự cố không quản lý**: tập trung kỹ thuật quá hẹp, giao tiếp kém, và freelancing (thay đổi không báo trước).",
+      why: "Ví dụ một lần deploy chưa kiểm tra mà trưởng nhóm xử lý không biết có thể làm sự cố tệ hơn.",
+    },
+    {
+      t: "**Tài liệu trạng thái sự cố** nhiều người cùng sửa, thông tin quan trọng ở đầu. **Bàn giao** chỉ hoàn tất khi người nhận xác nhận rõ.",
+      why: "Tài liệu này được giữ lại cho phân tích postmortem.",
+    },
+    {
+      t: "**Postmortem không đổ lỗi** ghi tác động, giảm thiểu, nguyên nhân gốc và hành động tiếp theo; tập trung vào nguyên nhân góp phần, không vào cá nhân.",
+      why: "Bạn không sửa được con người nhưng sửa được hệ thống và quy trình; không sợ bị đổ lỗi thì người ta mới báo sớm (https://sre.google/sre-book/postmortem-culture/).",
+    },
+    {
+      t: "**Ngưỡng viết postmortem** đặt trước: ngừng dịch vụ hoặc suy giảm vượt ngưỡng, mất dữ liệu, on-call phải can thiệp (rollback, định tuyến lại), thời gian xử lý quá ngưỡng, hoặc lỗi giám sát.",
+      why: "Postmortem chưa được review coi như không tồn tại; bản nháp gửi cho kỹ sư cấp cao xem.",
+    },
+  ],
+  tips: [
+    "Trả lời \"15 phút đầu\" bằng thứ tự: tuyên bố và giao vai, giảm thiểu, kiểm tra thay đổi gần đây, rồi mới tìm gốc.",
+  ],
+  cards: [
+    ["Sự cố lúc 2h sáng: 15 phút đầu làm gì?", "Tuyên bố sự cố, chỉ định chỉ huy và nhóm sửa, giảm thiểu tác động, rồi kiểm tra thay đổi gần đây."],
+    ["Postmortem tốt có gì?", "Tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo; không đổ lỗi và có người review."],
+    ["Khi nào tuyên bố sự cố?", "Cần đội thứ hai, khách hàng thấy lỗi, hoặc một giờ phân tích vẫn chưa giải được."],
+  ],
+});
