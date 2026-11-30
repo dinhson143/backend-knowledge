@@ -6,8 +6,8 @@ BK.topic({
   goal: "Chọn mô hình phân quyền theo vai trò, thuộc tính hay quan hệ cho một hệ thống",
   needs: ["auth"],
   tldr: {
-    t: "**Authorization** (phân quyền) trả lời \"user này được làm gì với tài nguyên này\". **RBAC** theo vai trò, **ABAC** theo thuộc tính, **ReBAC** theo quan hệ giữa các đối tượng.",
-    why: "Vai trò chỉ đủ khi quyền gắn với chức danh; quyền kiểu \"người được chia sẻ tài liệu này\" phụ thuộc từng tài nguyên nên cần quan hệ.",
+    t: "**Authorization** (phân quyền) trả lời \"user này được làm gì với tài nguyên này\". RBAC theo vai trò, ABAC theo thuộc tính, **ReBAC** theo quan hệ giữa các đối tượng.",
+    why: "Vai trò chỉ đủ khi quyền gắn với chức danh. Quyền kiểu \"người được chia sẻ tài liệu này\" phụ thuộc từng tài nguyên nên cần quan hệ.",
   },
   story: {
     problem: "Thêm mỗi kiểu chia sẻ là thêm một vai trò mới, tới lúc số vai trò gần bằng số tài liệu.",
@@ -19,11 +19,11 @@ BK.topic({
     rows: [
       {
         cells: ["RBAC", "Vai trò của user", "Quyền theo chức danh", "Bùng nổ vai trò"],
-        why: "Mỗi user có một hay nhiều vai trò, mỗi vai trò có một hay nhiều quyền; quản trị theo cơ cấu tổ chức thay vì ACL từng user (https://csrc.nist.gov/projects/role-based-access-control).",
+        why: "Mỗi user có một hay nhiều vai trò, mỗi vai trò có một hay nhiều quyền. Quản trị theo cơ cấu tổ chức thay vì ACL từng user (https://csrc.nist.gov/projects/role-based-access-control).",
       },
       {
         cells: ["ABAC", "Thuộc tính user, tài nguyên, môi trường", "Luật theo ngữ cảnh", "Khó đọc, khó kiểm toán"],
-        why: "NIST SP 800-162 định nghĩa ABAC là quyết định dựa trên thuộc tính của chủ thể, đối tượng, thao tác và đôi khi điều kiện môi trường (https://csrc.nist.gov/pubs/sp/800/162/upd2/final).",
+        why: "NIST SP 800-162 định nghĩa ABAC là quyết định dựa trên thuộc tính của chủ thể, đối tượng, thao tác, đôi khi cả môi trường (https://csrc.nist.gov/pubs/sp/800/162/upd2/final).",
       },
       {
         cells: ["ReBAC", "Quan hệ user và đối tượng", "Chia sẻ, thư mục lồng nhau", "Cần kho quan hệ riêng"],
@@ -42,7 +42,7 @@ BK.topic({
     },
     "**ReBAC** lưu quyền dạng tuple `object#relation@user`. Ví dụ `doc:readme#viewer@group:eng#member` nghĩa là thành viên group `eng` xem được `readme`.",
     {
-      t: "**Userset rewrite** suy ra quyền từ quyền khác: owner kéo theo editor, editor kéo theo viewer, viewer của thư mục cha là viewer của file con.",
+      t: "**Userset rewrite** suy ra quyền từ quyền khác: owner kéo theo editor, editor kéo theo viewer, viewer thư mục cha là viewer file con.",
       why: "Namespace config của Zanzibar dùng `computed_userset` và `tuple_to_userset` cho hai kiểu suy diễn này.",
     },
     {
@@ -53,10 +53,10 @@ BK.topic({
       t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
       why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này.",
     },
-    "Quy mô trong bài báo: hơn hai nghìn tỷ ACL, hàng triệu check mỗi giây, p95 dưới 10 ms. Đó là một hệ thống chuyên dụng, không phải mức bạn cần có.",
+    "Quy mô bài báo: hơn hai nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
   ],
   tips: [
-    "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên. Kiểm quyền ở gateway hay service: xem `auth`.",
+    "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên (kiểm quyền ở gateway hay service: xem `auth`).",
   ],
   cards: [
     ["Khi nào RBAC không đủ?", "Khi quyền phụ thuộc quan hệ với từng tài nguyên (chủ sở hữu, người được chia sẻ), số vai trò sẽ bùng nổ."],

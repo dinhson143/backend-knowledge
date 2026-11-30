@@ -6,23 +6,23 @@ BK.topic({
   goal: "Giải thích nested loop, hash join, merge join và vì sao optimizer chọn sai plan",
   needs: ["db-query-tuning"],
   tldr: {
-    t: "Database nối hai bảng bằng một trong ba thuật toán: **nested loop**, **hash join**, **merge join**. **Optimizer** ước lượng chi phí từng plan bằng thống kê và chọn plan rẻ nhất.",
+    t: "Database nối hai bảng bằng một trong ba thuật toán: nested loop, hash join, merge join. **Optimizer** ước lượng chi phí từng plan bằng thống kê, chọn plan rẻ nhất.",
     why: "Chi phí tuỳ số dòng thật; thống kê sai thì ước lượng sai, và plan tưởng rẻ hoá ra rất đắt.",
   },
   story: {
     problem: "Cùng một truy vấn join chạy 20 ms hôm qua, hôm nay chạy 40 giây dù code không đổi.",
-    idea: "Optimizer chọn thuật toán join và thứ tự join theo số dòng ước lượng, nên bạn đọc plan bằng chính con số đó.",
+    idea: "Optimizer chọn thuật toán và thứ tự join theo số dòng ước lượng, nên bạn đọc plan bằng chính con số đó.",
     tradeoff: "Thống kê chỉ là mẫu gần đúng; càng nhiều bảng join, optimizer càng phải tìm kiếm gần đúng.",
   },
   table: {
     head: ["Thuật toán", "Cách chạy", "Hợp khi", "Hỏng khi"],
     rows: [
       {
-        cells: ["Nested loop", "Mỗi dòng bảng ngoài, tra bảng trong", "Bảng ngoài nhỏ, bảng trong có index", "Bảng trong quét tuần tự"],
+        cells: ["Nested loop", "Mỗi dòng ngoài, tra bảng trong", "Bảng ngoài nhỏ, trong có index", "Bảng trong quét tuần tự"],
         why: "Bảng phải được quét một lần cho mỗi dòng bên trái; nếu quét bảng phải bằng index scan thì đây là chiến lược tốt (https://www.postgresql.org/docs/current/planner-optimizer.html).",
       },
       {
-        cells: ["Hash join", "Nạp một bảng vào hash table, dò bảng kia", "Join bằng `=`, không cần thứ tự", "Hash table vượt bộ nhớ"],
+        cells: ["Hash join", "Nạp bảng vào hash table, dò bảng kia", "Join bằng `=`, không cần thứ tự", "Hash table vượt bộ nhớ"],
         why: "Bảng phải được nạp vào hash table theo khoá join, rồi mỗi dòng bảng trái dò vào đó (https://www.postgresql.org/docs/current/planner-optimizer.html).",
       },
       {
@@ -38,7 +38,7 @@ BK.topic({
     },
     {
       t: "**Số dòng ước lượng quyết định tất cả.** Thống kê cột lưu trong `pg_statistic` do `ANALYZE` cập nhật, và luôn chỉ gần đúng.",
-      why: "Số dòng và số trang của bảng trong `pg_class` không cập nhật tức thì nên thường hơi cũ; planner chỉ co giãn theo kích thước vật lý hiện tại.",
+      why: "Số dòng và số trang của bảng trong `pg_class` không cập nhật tức thì nên thường hơi cũ. Planner chỉ co giãn theo kích thước vật lý hiện tại.",
     },
     {
       t: "**Thống kê cũ làm plan sai.** Sau khi nạp hàng loạt, ước lượng vẫn thấp: optimizer chọn nested loop cho một tập thật sự lớn.",
@@ -49,10 +49,10 @@ BK.topic({
       why: "`CREATE STATISTICS ... (dependencies)` cho planner biết sự phụ thuộc; chỉ áp dụng cho điều kiện bằng hằng số.",
     },
     {
-      t: "**Join nhiều bảng làm số thứ tự join tăng rất nhanh.** Dưới `geqo_threshold` (mặc định 12 mục `FROM`) planner tìm gần như đầy đủ, vượt ngưỡng thì dùng heuristic.",
+      t: "**Join nhiều bảng làm số thứ tự join tăng rất nhanh.** Dưới `geqo_threshold` (mặc định 12) planner tìm gần đầy đủ, vượt thì dùng heuristic.",
       why: "`join_collapse_limit` (mặc định 8) giới hạn số mục được sắp lại; đặt 1 thì giữ đúng thứ tự `JOIN` bạn viết.",
     },
-    "Join hai bảng lớn không index: hash join (hoặc merge join sau khi sort cả hai) thường thắng nested loop, vì nested loop quét lại bảng trong cho mỗi dòng ngoài.",
+    "Hai bảng lớn không index: hash join (hoặc merge join sau sort) thường thắng nested loop, vốn quét lại bảng trong mỗi dòng ngoài.",
   ],
   sections: [
     {
