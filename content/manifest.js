@@ -73,6 +73,8 @@
     "content/topics/sd/distributed-transactions.js",
     "content/topics/sd/olap-columnar.js",
     "content/topics/sd/time-series-db.js",
+    "content/topics/sd/elasticsearch.js",
+    "content/topics/sd/batch-processing.js",
     "content/topics/lld/lld-delivery.js",
     "content/topics/lld/oop-pillars.js",
     "content/topics/lld/solid.js",

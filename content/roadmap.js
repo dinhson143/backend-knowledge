@@ -50,6 +50,8 @@ window.ROADMAP = [
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "search", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
+      { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch"] },
+      { id: "s4.bigdata", title: "Đào sâu: dữ liệu lớn", optional: true, topics: ["batch-processing"] },
     ] },
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
     parts: [
