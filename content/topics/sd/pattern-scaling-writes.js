@@ -14,6 +14,13 @@ BK.topic({
     idea: "Trải ghi ra nhiều shard, gom nhiều ghi nhỏ thành ít ghi lớn, và bỏ những ghi không cần lưu từng cái.",
     tradeoff: "Query xuyên shard đắt, batch thêm độ trễ và có thể mất dữ liệu đang nằm trong buffer.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-scaling-writes-suffix.svg",
+      caption: "Key nóng thêm hậu tố .1 tới .200 trải ghi ra nhiều partition, còn đọc cả ngày phải query đủ 200 key rồi gộp.",
+      source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html",
+    },
+  ],
   table: {
     head: ["Cách", "Giải gì", "Trả giá"],
     rows: [

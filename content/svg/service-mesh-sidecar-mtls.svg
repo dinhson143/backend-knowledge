@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Service mesh: mỗi pod có container app và sidecar proxy; app chỉ nói chuyện với sidecar trong pod, hai sidecar nói với nhau bằng mTLS; control plane đẩy cấu hình và chứng chỉ xuống sidecar nhưng không chạm traffic</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .cp { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .app { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .sc2 { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .pl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .lg { font-size: 12px; font-weight: 650; fill: #0f7a5f; text-anchor: middle; }
+      .lo { font-size: 11.5px; fill: #b45309; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="368" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Control plane -->
+  <rect class="cp" x="200" y="20" width="360" height="62" rx="10"/>
+  <text class="hc" x="380" y="42">Control plane (Istio: istiod)</text>
+  <text class="sc" x="380" y="60">dịch luật routing thành cấu hình proxy, làm CA cấp chứng chỉ</text>
+  <text class="sc" x="380" y="75">không chạm traffic</text>
+
+  <!-- Pod A -->
+  <rect class="grp" x="30" y="140" width="320" height="130" rx="12"/>
+  <text class="pl" x="44" y="160">Pod A</text>
+  <rect class="app" x="50" y="176" width="120" height="70" rx="8"/>
+  <text class="cb" x="110" y="203">App A</text>
+  <text class="sc" x="110" y="221">chỉ code nghiệp vụ</text>
+  <rect class="sc2" x="214" y="176" width="120" height="70" rx="8"/>
+  <text class="cb" x="274" y="203">Sidecar</text>
+  <text class="sc" x="274" y="221">proxy (Envoy)</text>
+
+  <!-- Pod B -->
+  <rect class="grp" x="410" y="140" width="320" height="130" rx="12"/>
+  <text class="pl" x="424" y="160">Pod B</text>
+  <rect class="sc2" x="426" y="176" width="120" height="70" rx="8"/>
+  <text class="cb" x="486" y="203">Sidecar</text>
+  <text class="sc" x="486" y="221">proxy (Envoy)</text>
+  <rect class="app" x="590" y="176" width="120" height="70" rx="8"/>
+  <text class="cb" x="650" y="203">App B</text>
+  <text class="sc" x="650" y="221">chỉ code nghiệp vụ</text>
+
+  <!-- Traffic -->
+  <path d="M171,211 L212,211" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="192" y="264">trong pod</text>
+  <path d="M335,211 L424,211" stroke="#14a37f" stroke-width="3" marker-end="url(#a)"/>
+  <text class="lg" x="380" y="203">mTLS</text>
+  <text class="sc" x="380" y="230">mã hoá,</text>
+  <text class="sc" x="380" y="245">xác thực</text>
+  <text class="sc" x="380" y="260">hai đầu</text>
+  <path d="M547,211 L588,211" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="sc" x="568" y="264">trong pod</text>
+
+  <!-- Đẩy cấu hình -->
+  <path d="M300,83 L274,174" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <path d="M460,83 L486,174" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="lo" x="80" y="112">đẩy cấu hình (route, retry,</text>
+  <text class="lo" x="80" y="127">timeout) và chứng chỉ</text>
+  <text class="lo" x="496" y="112">đẩy cấu hình và chứng chỉ</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="302">Sidecar lo mTLS, retry, timeout, metrics cho mọi ngôn ngữ; app vẫn lo idempotency và ai được gọi gì.</text>
+  <text class="t" x="20" y="322">Mỗi lời gọi đi qua proxy ở cả hai đầu: thêm độ trễ, thêm CPU và RAM cho từng pod.</text>
+  <text class="s" x="20" y="344">Ambient mode của Istio bỏ sidecar: ztunnel mỗi node lo L4 và mTLS, waypoint proxy chỉ thêm khi cần L7.</text>
+</svg>

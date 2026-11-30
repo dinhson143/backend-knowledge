@@ -14,6 +14,13 @@ BK.topic({
     idea: "Nhận việc, ghi job, trả id ngay; worker làm nền và cập nhật trạng thái cho client hỏi hoặc nhận đẩy.",
     tradeoff: "Thêm queue, bảng job, worker và đường báo kết quả; job có thể chạy hơn một lần.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-long-tasks-async-job.svg",
+      caption: "API trả 202 kèm Location rồi đẩy job vào queue; worker heartbeat, ghi tiến độ vào bảng job, client hỏi trạng thái và nhận 303 sang kết quả khi xong.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply",
+    },
+  ],
   table: {
     head: ["Khúc", "Làm gì", "Chi tiết"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Client gửi một request; gateway kiểm token, gọi các service đồng thời, ghép đúng thứ màn hình cần.",
     tradeoff: "Thêm một hop, một thành phần phải giữ HA, và dễ bị nhồi logic thành monolith mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-gateway-bff-compare.svg",
+      caption: "Một gateway chung phải hợp mọi client, còn BFF cho mỗi loại client một backend riêng sau lớp gateway lo việc cắt ngang.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+    },
+  ],
   table: {
     head: ["Việc", "Gateway làm gì", "Rủi ro cần nói"],
     rows: [

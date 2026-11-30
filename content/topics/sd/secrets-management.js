@@ -14,6 +14,13 @@ BK.topic({
     idea: "App xin secret từ store lúc chạy bằng danh tính của nó; khoá gốc nằm trong HSM, không rời ra.",
     tradeoff: "Store thành phụ thuộc quan trọng: nó chết thì app không khởi động; xoay vòng cần app nạp lại secret.",
   },
+  diagrams: [
+    {
+      src: "content/svg/secrets-management-envelope.svg",
+      caption: "Envelope encryption: KMS key trong HSM chỉ bọc data key, data key mã hoá dữ liệu ngay ở app, và bản data key đã mã hoá được lưu cạnh ciphertext.",
+      source: "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html",
+    },
+  ],
   table: {
     head: ["Vòng đời", "Làm gì", "Vì sao"],
     rows: [

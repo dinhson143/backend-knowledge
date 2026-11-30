@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">So sánh gateway chung và BFF: bên trái web và mobile cùng gọi một API gateway nên mọi nhu cầu dồn vào một chỗ; bên phải gateway chung chỉ lo việc cắt ngang như kiểm token và rate limit, mỗi loại client có một BFF riêng do team client sở hữu, BFF gọi các service phía sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .gw { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .bw { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .bm { fill: #f3e8ff; stroke: #8b5cf6; stroke-width: 1.2; }
+      .svc { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lr { font-size: 12px; fill: #b42318; text-anchor: middle; }
+      .lg { font-size: 12px; fill: #0f7a5f; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Gateway chung -->
+  <rect class="grp" x="16" y="16" width="356" height="310" rx="12"/>
+  <text class="hc" x="194" y="38">Một gateway cho mọi client</text>
+  <rect class="box" x="60" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="110" y="72">Web</text>
+  <rect class="box" x="228" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="278" y="72">Mobile</text>
+  <rect class="gw" x="60" y="120" width="268" height="62" rx="8"/>
+  <text class="cb" x="194" y="141">API Gateway</text>
+  <text class="sc" x="194" y="158">routing, kiểm token, rate limit, ghép</text>
+  <text class="sc" x="194" y="174">một API phải hợp cả web lẫn mobile</text>
+  <path d="M110,83 L150,118" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M278,83 L238,118" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="svc" x="40" y="226" width="90" height="36" rx="7"/>
+  <text class="cb" x="85" y="249">Order</text>
+  <rect class="svc" x="149" y="226" width="90" height="36" rx="7"/>
+  <text class="cb" x="194" y="249">Payment</text>
+  <rect class="svc" x="258" y="226" width="90" height="36" rx="7"/>
+  <text class="cb" x="303" y="249">Shipping</text>
+  <path d="M150,183 L95,224" stroke="#64748b" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M194,183 L194,224" stroke="#64748b" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M238,183 L293,224" stroke="#64748b" stroke-width="1.2" marker-end="url(#a)"/>
+  <text class="lr" x="194" y="290">Hai client đòi khác nhau thì gateway phình,</text>
+  <text class="lr" x="194" y="308">mọi team chờ nhau mỗi lần đổi.</text>
+
+  <!-- BFF -->
+  <rect class="grp" x="388" y="16" width="356" height="310" rx="12"/>
+  <text class="hc" x="566" y="38">Mỗi loại client một BFF</text>
+  <rect class="box" x="432" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="482" y="72">Web</text>
+  <rect class="box" x="600" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="650" y="72">Mobile</text>
+  <rect class="gw" x="408" y="104" width="316" height="28" rx="6"/>
+  <text class="c" x="566" y="123">Gateway chung: TLS, kiểm token, rate limit, log</text>
+  <path d="M482,83 L482,102" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M650,83 L650,102" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="bw" x="412" y="152" width="140" height="48" rx="8"/>
+  <text class="cb" x="482" y="172">BFF web</text>
+  <text class="sc" x="482" y="189">trang nhiều dữ liệu</text>
+  <rect class="bm" x="580" y="152" width="140" height="48" rx="8"/>
+  <text class="cb" x="650" y="172">BFF mobile</text>
+  <text class="sc" x="650" y="189">ít field, ít round-trip</text>
+  <path d="M482,133 L482,150" stroke="#3b6fd8" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M650,133 L650,150" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect class="svc" x="412" y="226" width="90" height="36" rx="7"/>
+  <text class="cb" x="457" y="249">Order</text>
+  <rect class="svc" x="521" y="226" width="90" height="36" rx="7"/>
+  <text class="cb" x="566" y="249">Payment</text>
+  <rect class="svc" x="630" y="226" width="90" height="36" rx="7"/>
+  <text class="cb" x="675" y="249">Shipping</text>
+  <path d="M462,201 L457,224" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <path d="M496,201 L556,224" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <path d="M530,201 L650,224" stroke="#3b6fd8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <path d="M600,201 L482,224" stroke="#8b5cf6" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <path d="M640,201 L578,224" stroke="#8b5cf6" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <path d="M680,201 L688,224" stroke="#8b5cf6" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="lg" x="566" y="290">Team client sở hữu BFF, đổi theo nhịp riêng;</text>
+  <text class="lr" x="566" y="308">đổi lại gần như chắc có code trùng.</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="350">Gateway và BFF không chứa business logic hay quyền trên từng tài nguyên.</text>
+  <text class="t" x="20" y="370">Chỉ một client, hoặc các client gửi request giống nhau, thì không cần BFF.</text>
+  <text class="s" x="20" y="390">GraphQL thay được một số BFF: client tự chọn field, đổi lại phải lo N+1 và độ sâu query.</text>
+</svg>

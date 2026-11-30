@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một service nghe event của cả ba, ghi sẵn một bảng đúng hình dạng trang cần.",
     tradeoff: "Thêm một kho dữ liệu, code dựng view, và user có thể thấy dữ liệu cũ vài giây.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cqrs-write-read-sync.svg",
+      caption: "Command đi qua write model và lưu cùng outbox trong một transaction; event tới projector dựng view trong read DB, còn query chỉ đọc view đó nên có thể trễ.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+    },
+  ],
   table: {
     head: ["Mức", "Cách làm", "Khi nào"],
     rows: [

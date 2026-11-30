@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt một proxy cạnh mỗi instance; chính sách mạng cấu hình một chỗ, áp đồng loạt.",
     tradeoff: "Thêm một hop proxy mỗi lời gọi, thêm tài nguyên mỗi pod, và một hệ thống phức tạp phải vận hành.",
   },
+  diagrams: [
+    {
+      src: "content/svg/service-mesh-sidecar-mtls.svg",
+      caption: "Mỗi pod có app và sidecar proxy, hai sidecar nói chuyện bằng mTLS, còn control plane chỉ đẩy cấu hình và chứng chỉ xuống, không chạm traffic.",
+      source: "https://istio.io/latest/docs/ops/deployment/architecture/",
+    },
+  ],
   table: {
     head: ["Việc", "Mesh làm", "Vẫn là việc của app"],
     rows: [
