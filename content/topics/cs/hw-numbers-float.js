@@ -90,6 +90,13 @@ BK.topic({
       },
     },
   ],
+  diagrams: [
+    {
+      src: "content/svg/hw-numbers-float-ieee754.svg",
+      caption: "Một double có 1 bit dấu, 11 bit mũ, 52 bit phần lẻ, nên 0.1 chỉ được lưu gần đúng và số nguyên trên 2⁵³ mất chính xác.",
+      source: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    },
+  ],
   tips: [
     "\"Lưu tiền bằng kiểu gì?\": Decimal/`NUMERIC` hoặc integer đơn vị nhỏ nhất, **kèm mã tiền tệ**, và nói rõ chỗ làm tròn với quy tắc nào.",
     "Nói id hay bộ đếm thì nêu lúc tràn: `int32` tự tăng 1 000 id/giây hết dải dương sau khoảng 25 ngày.",
