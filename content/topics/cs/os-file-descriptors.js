@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đếm fd trong `/proc/<pid>/fd`, tìm loại fd tăng mãi, đóng đúng chỗ rồi mới nâng hạn mức.",
     tradeoff: "Nâng `ulimit` chỉ hoãn lỗi nếu code rò fd; hạn mức cao còn làm `select()` hỏng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-file-descriptors-layers.svg",
+      caption: "dup() và fork() tạo fd mới trỏ chung một open file description nên chung offset, còn open() lần nữa tạo description riêng trên cùng inode.",
+      source: "https://man7.org/linux/man-pages/man2/open.2.html",
+    },
+  ],
   table: {
     head: ["Tầng", "Thứ gì", "Hỏng thì báo"],
     rows: [
