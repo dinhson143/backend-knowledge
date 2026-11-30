@@ -3,7 +3,7 @@ BK.topic({
   track: "cloud",
   section: "cloud-containers",
   title: "EKS chuyên sâu",
-  goal: "Hiểu EKS quản lý gì, bạn quản lý gì và scale 3 lớp",
+  goal: "Hiểu EKS quản lý gì, bạn quản lý gì và scale 2 lớp",
   needs: ["ecs", "k8s-core"],
   tldr: {
     t: "EKS là **Kubernetes do AWS quản lý**: AWS chạy control plane đa AZ, tính phí theo giờ mỗi cluster. Mạnh ở hệ sinh thái và chạy được ngoài AWS, đổi lại vận hành phức tạp hơn ECS.",
@@ -119,19 +119,19 @@ BK.topic({
       ],
     },
     {
-      title: "Scaling 3 lớp",
+      title: "Scaling 2 lớp: pod và node",
       points: [
         {
           t: "**HPA** chỉnh số pod theo metric; **KEDA** scale theo sự kiện (độ dài SQS, Kafka lag), kể cả về 0.",
           why: "HPA phản ứng sau khi tải đã tăng. KEDA đọc thẳng nguồn sự kiện nên scale trước khi CPU tăng.",
         },
         {
-          t: "**VPA**: gợi ý hoặc tự chỉnh CPU/RAM requests.",
+          t: "**VPA** (vẫn ở lớp pod, scale dọc): gợi ý hoặc tự chỉnh CPU/RAM requests.",
           why: "Requests cao thì phí node, thấp thì OOMKill/throttle. Không dùng VPA auto cùng HPA trên cùng metric CPU vì chỉnh đè nhau.",
         },
         {
           t: "**Node**: Karpenter (hoặc Cluster Autoscaler) thêm node khi có pod Pending, gom pod và xoá node thừa.",
-          why: "HPA tạo pod mà node đầy thì pod nằm Pending, nên cần lớp thứ ba.",
+          why: "HPA tạo pod mà node đầy thì pod nằm Pending, nên cần lớp thứ hai. Kubernetes chia autoscaling thành workload (ngang, dọc) và hạ tầng node (https://kubernetes.io/docs/concepts/workloads/autoscaling/).",
         },
       ],
     },
@@ -155,10 +155,7 @@ BK.topic({
     {
       title: "Câu hỏi hay bị hỏi sâu",
       points: [
-        {
-          t: "**Pod Pending**: thiếu CPU/RAM, hết IP subnet, hoặc nodeSelector/taint không khớp.",
-          why: "Scheduler chỉ đặt pod lên node đủ `requests` và khớp điều kiện. `kubectl describe pod` cho biết lý do.",
-        },
+        "**Pod Pending** riêng trên EKS: hết IP subnet do VPC CNI. Nguyên nhân chung (requests, taint) xem Chạy ổn định trên Kubernetes.",
         {
           t: "**Stateful**: EBS chỉ gắn trong 1 AZ; cân nhắc EFS hoặc dịch vụ managed (RDS, MSK).",
           why: "Pod lên node AZ khác sẽ không mount được và nằm Pending. EFS đa AZ; RDS tự lo HA.",
