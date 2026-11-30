@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Partial Failure & Failure Models",
   goal: "Mô tả hệ phân tán hỏng thế nào và vì sao không có \"exactly once\" miễn phí",
-  needs: ["cap", "replication"],
+  needs: ["cap"],
   tldr: {
     t: "Hệ phân tán hỏng **từng phần**: node chết, tin nhắn mất hoặc trễ. Mô hình lỗi gồm ba trục: **liên kết mạng**, **hành vi node**, **tính đồng bộ thời gian**.",
     why: "Timeout không phân biệt được node chết với node chậm hay mạng mất tin; mọi thiết kế phải chấp nhận điều đó.",

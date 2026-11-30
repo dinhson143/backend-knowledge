@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Long-Running Tasks",
   goal: "Tách việc chạy lâu khỏi request: 202 + job id, worker, báo tiến độ, retry và huỷ",
-  needs: ["queue", "resilience", "idempotency"],
+  needs: ["resilience", "idempotency"],
   tldr: {
     t: "Việc lâu hơn timeout của request thì API trả **202 + job id** ngay, đẩy job vào queue cho **worker**, client theo dõi trạng thái qua job id.",
     why: "LB, gateway và trình duyệt đều cắt request treo lâu. Tách ra thì API nhanh, worker scale và retry riêng.",

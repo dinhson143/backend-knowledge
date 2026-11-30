@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Scaling Writes",
   goal: "Chia tải ghi bằng shard key, store hợp ghi, batching và giảm số lần ghi",
-  needs: ["core-db", "sharding", "consistent-hashing"],
+  needs: ["consistent-hashing"],
   tldr: {
     t: "Ghi vượt sức một máy thì làm bốn việc: **chia** (shard key tốt), chọn store hợp ghi (LSM), gom (batch), **ghi ít đi** (pre-aggregate).",
     why: "Mọi ghi phải qua leader của dữ liệu đó, nên thêm replica không tăng sức ghi.",

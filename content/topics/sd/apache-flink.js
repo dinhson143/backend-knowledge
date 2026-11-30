@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-deep",
   title: "Apache Flink Deep Dive",
   goal: "Giải thích checkpoint, savepoint, watermark và exactly-once của Flink",
-  needs: ["streams", "kafka"],
+  needs: ["kafka"],
   tldr: {
     t: "**Flink** xử lý luồng có **state**: state nằm cạnh operator, **checkpoint** chụp state và vị trí đọc nhất quán. Lỗi thì khôi phục từ checkpoint rồi đọc lại từ vị trí đã ghi.",
     why: "Chụp state cùng vị trí input cho phép replay đúng chỗ, nên kết quả trong state không đếm trùng.",

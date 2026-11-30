@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Realtime Updates",
   goal: "Chọn kênh đẩy tới client, fan-out giữa server và cho client bắt kịp sau khi rớt mạng",
-  needs: ["networking", "lb-gateway-cdn", "streams"],
+  needs: ["lb-gateway-cdn", "streams"],
   tldr: {
     t: "Realtime gồm ba khúc: kênh tới client (polling, SSE, WebSocket), **fan-out giữa server** qua Pub/Sub, và **bắt kịp** sau khi rớt mạng.",
     why: "Mỗi kết nối gắn với một server, còn event có thể sinh ở server khác. Thiếu một khúc thì user lỡ tin.",

@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-tech",
   title: "Graph Database",
   goal: "Quyết định khi nào quan hệ nhiều bậc cần graph database thay vì join đệ quy trong SQL",
-  needs: ["core-db", "data-modeling"],
+  needs: ["core-db"],
   tldr: {
     t: "**Graph database** lưu dữ liệu thành **node**, **relationship** và **property**; quan hệ là dữ liệu hạng nhất. Hợp khi câu hỏi đi theo chuỗi quan hệ nhiều bậc, không biết trước độ sâu.",
     why: "Quan hệ trong SQL chỉ ngầm hiểu qua khoá ngoại và bảng nối, nên mỗi bậc là một join; graph database dò quan hệ trực tiếp.",

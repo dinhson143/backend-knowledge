@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-patterns",
   title: "Proximity-Based Services",
   goal: "Chọn index không gian và cách quét ô để tìm điểm gần một vị trí",
-  needs: ["indexing", "redis", "search"],
+  needs: ["redis", "search"],
   tldr: {
     t: "Tìm gần: chia bản đồ thành **ô**, tra ô chứa tâm cùng **8 ô kề**, rồi lọc bằng khoảng cách thật. Điểm di chuyển liên tục thì để trong RAM.",
     why: "Index B-Tree sắp theo một chiều, nên lọc hai khoảng vĩ độ và kinh độ vẫn đọc dải rộng. Mã ô gộp hai chiều thành một key.",

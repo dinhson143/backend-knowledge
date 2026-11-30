@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-deep",
   title: "ZooKeeper & etcd",
   goal: "Dùng kho cấu hình nhất quán cho leader election, lock và service registry với watch, lease",
-  needs: ["consensus", "dist-lock"],
+  needs: ["consensus"],
   tldr: {
     t: "**ZooKeeper** và **etcd** là kho key-value nhỏ, nhất quán, chạy consensus. Điểm mạnh là **watch** (nhận thay đổi) và **lease/ephemeral** (khoá tự mất khi chủ chết), không phải dung lượng.",
     why: "Điều phối giữa nhiều process cần một nguồn sự thật chung mà không tự cài consensus; đã có `consensus` giải thích phần bên dưới.",

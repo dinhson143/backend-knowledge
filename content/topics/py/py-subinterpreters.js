@@ -4,7 +4,7 @@ BK.topic({
   section: "py-concurrency",
   title: "Subinterpreters (PEP 734)",
   goal: "Chọn giữa thread, process và subinterpreter khi cần chạy song song trong Python",
-  needs: ["thr-gil", "py-threading-multiprocessing"],
+  needs: ["py-threading-multiprocessing"],
   tldr: {
     t: "**Subinterpreter** là nhiều interpreter Python trong một process, cô lập với nhau như process nhưng nhẹ hơn. Python 3.14 thêm module `concurrent.interpreters` và `InterpreterPoolExecutor`; mỗi interpreter có GIL riêng nên chạy song song thật.",
     why: "Docs ví von: cô lập của process, hiệu quả của thread (https://docs.python.org/3/whatsnew/3.14.html).",

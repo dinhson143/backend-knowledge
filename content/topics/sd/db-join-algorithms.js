@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Join Algorithms & Query Optimizer",
   goal: "Giải thích nested loop, hash join, merge join và vì sao optimizer chọn sai plan",
-  needs: ["db-query-tuning", "indexing"],
+  needs: ["db-query-tuning"],
   tldr: {
     t: "Database nối hai bảng bằng một trong ba thuật toán: **nested loop**, **hash join**, **merge join**. **Optimizer** ước lượng chi phí từng plan bằng thống kê và chọn plan rẻ nhất.",
     why: "Chi phí tuỳ số dòng thật; thống kê sai thì ước lượng sai, và plan tưởng rẻ hoá ra rất đắt.",
