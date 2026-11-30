@@ -189,7 +189,20 @@
     return `<div class="panel code-block"><div class="code-head"><span>${esc(c.lang || "code")}</span><button type="button" class="copy-btn">Sao chép</button><span class="sr-only" aria-live="polite"></span></div>
       <pre><code>${body}</code></pre>${notes.length ? `<ol class="code-notes">${notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ol>` : ""}</div>`;
   };
-  const points = (ps) => !ps || !ps.length ? "" : `<div class="panel"><ul class="points">${ps.map((p) => `<li>${tagged(txt(p))}${whyLine(p.why)}</li>`).join("")}</ul></div>`;
+  // Flow rail (D610): points và bảng `as: "flow"` thành các node trên một đường dọc. Có `flow: true` thì node đánh số
+  // (<ol>, thứ tự quan trọng); không thì chấm tròn (<ul>). Ý là chuỗi, { t, why, note }; "**Tiêu đề** — thân" tách thành tiêu đề + thân.
+  const splitNode = (s) => {
+    const m = s.replace(/^[+!] /, "").match(/^\*\*([^*]+)\*\*\s*[—–:]\s*([\s\S]+)$/);
+    return m ? [m[1], m[2].replace(/^\p{Ll}/u, (c) => c.toUpperCase())] : ["", s];
+  };
+  const node = (title, body, why, note, extra = "") => `<li class="node"><span class="dot" aria-hidden="true"></span><div class="nb">${title ? `<h4 class="nt">${inline(title)}</h4>` : ""}${body ? `<p>${tagged(body)}</p>` : ""}${extra}${note ? `<p class="nn">${inline(note)}</p>` : ""}${whyLine(why)}</div></li>`;
+  const rail = (items, flow) => `<div class="panel"><${flow ? "ol" : "ul"} class="rail${flow ? " rail-flow" : ""}" role="list">${items.join("")}</${flow ? "ol" : "ul"}></div>`;
+  const points = (ps, flow) => !ps || !ps.length ? "" : rail(ps.map((p) => { const [t, b] = splitNode(txt(p)); return node(t, b, p.why, p.note); }), flow);
+  // Bảng định nghĩa (cột 1 là tên khái niệm): mỗi hàng một node, các cột còn lại thành dòng có nhãn cột
+  const flowTable = (t, flow) => rail(t.rows.map((r) => { const c = cellsOf(r);
+    const kv = `<dl class="kv">${c.slice(1).map((x, i) => `<div><dt>${esc(t.head[i + 1] || "")}</dt><dd>${tagged(x)}</dd></div>`).join("")}</dl>`;
+    return node(c[0].replace(/^[+!] /, ""), "", r.why, "", kv); }), flow);
+  const section = (s) => `<h3>${esc(s.title)}</h3>${s.intro ? `<p class="sec-intro">${inline(s.intro)}</p>` : ""}${s.points ? `<div class="gap">${points(s.points, s.flow)}</div>` : ""}${s.table ? `<div class="gap">${s.as === "flow" ? flowTable(s.table, s.flow) : table(s.table)}</div>` : ""}${s.code ? `<div class="gap">${codeBlock(s.code)}</div>` : ""}`;
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   // Sơ đồ SVG tĩnh (content/svg/): <img> chạy được qua file://, nền sáng nằm sẵn trong file SVG (D11)
   // Nguồn của sơ đồ (`source`) vào cùng danh sách "Nguồn tham khảo", hiện thành [n] sau caption (D92)
@@ -484,7 +497,7 @@
       ${t.table ? `<div class="gap">${table(t.table)}</div>` : ""}
       ${t.points && t.points.length ? `<div class="gap">${points(t.points)}</div>` : ""}
       ${t.table2 ? `<details class="fold gap"><summary>${esc(t.table2Title || "Chi tiết")}</summary>${table(t.table2)}</details>` : ""}
-      ${(t.sections || []).map((s) => `<h3>${esc(s.title)}</h3>${s.points ? `<div class="gap">${points(s.points)}</div>` : ""}${s.table ? `<div class="gap">${table(s.table)}</div>` : ""}${s.code ? `<div class="gap">${codeBlock(s.code)}</div>` : ""}`).join("")}
+      ${(t.sections || []).map(section).join("")}
 
       ${sims.length ? `${h("Mô phỏng tương tác")}${sims.map(simBox).join("")}` : ""}
 
@@ -708,7 +721,7 @@
       // Ô bảng ngắn (< 20 ký tự) ghép thêm ô đầu của dòng, để đoạn trích không chỉ là một từ ("Kafka")
       ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head,
         ...x.rows.flatMap((r) => cellsOf(r).map((c, k, a) => (k && c.length < 20 ? `${a[0].replace(/^[+!] /, "")}: ${c.replace(/^[+!] /, "")}` : c)))]),
-      ...(t.sections || []).flatMap((s) => [s.title, ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
+      ...(t.sections || []).flatMap((s) => [s.title, s.intro || "", ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
     // A8: chủ đề, bài, mô phỏng, thuật ngữ. Xếp hạng: khớp tiêu đề (0) > khớp tóm tắt (1) > khớp thân (2); cùng hạng giữ thứ tự gốc
     const has = (s) => !!s && foldC(s).includes(needle);
     const hit = (type, href, title, where, head, lead, body, gl) => {
