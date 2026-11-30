@@ -13,31 +13,6 @@ BK.topic({
     idea: "Biến suy nghĩ thành thứ quan sát được, để interviewer thành người cộng tác gợi ý đúng lúc.",
     tradeoff: "Nói nhiều tốn thời gian, nên chỉ nói **quyết định và lý do**, không đọc từng ký tự.",
   },
-  table: {
-    head: ["Nhịp", "Làm gì", "Gợi ý thời gian (vòng 45 phút)"],
-    rows: [
-      {
-        cells: ["1. Làm rõ đề", "Nhắc lại đề, hỏi input/output, chốt ví dụ", "3–5 phút"],
-        why: "Chi tiết như \"mảng đã sắp xếp\" đổi cả độ phức tạp đạt được (https://www.techinterviewhandbook.org/coding-interview-techniques/). Ví dụ này dùng lại khi test.",
-      },
-      {
-        cells: ["2. Brute force", "Nói cách thẳng nhất và độ phức tạp", "1–2 phút"],
-        why: "Có lời giải đúng là có điểm sàn. Hỏi \"bước nào làm lại việc cũ?\" thường ra cách tối ưu.",
-      },
-      {
-        cells: ["3. Tối ưu và chốt hướng", "Thử hash map, heap; xin xác nhận", "5–10 phút"],
-        why: "Biết cận dưới lý thuyết (đọc hết input thì không dưới O(n)) giúp biết khi nào dừng. Xin xác nhận tránh code sai hướng 20 phút.",
-      },
-      {
-        cells: ["4. Code", "Khung hàm trước, tên rõ, nói quyết định", "15–20 phút"],
-        why: "Hàm nhỏ cho thấy cấu trúc lời giải kể cả khi chưa xong (https://google.github.io/eng-practices/review/reviewer/looking-for.html).",
-      },
-      {
-        cells: ["5. Tự test", "Chạy tay ví dụ, edge case, sửa bug", "5 phút"],
-        why: "Tự bắt bug là tín hiệu \"strong hire\" ở trục kiểm thử. Để interviewer chỉ ra thì cùng bug đó thành điểm trừ.",
-      },
-    ],
-  },
   points: [
     {
       t: "**Câu hỏi làm rõ có sẵn**: kích thước input, âm/trùng, rỗng hay `null`, đã sắp xếp chưa, không có đáp án thì trả gì.",
@@ -56,6 +31,37 @@ BK.topic({
     "**Code sạch ở mức đủ**: tên nói nghĩa (`left`, `seen`), hàm phụ `is_valid(r, c)`, edge case ở đầu hàm. Không cần class hay interface.",
   ],
   sections: [
+    {
+      title: "Nhịp năm bước của một bài code",
+      intro: "Đi theo thứ tự này trong vòng 45 phút; thời gian là gợi ý.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Nhịp", "Làm gì", "Gợi ý thời gian (vòng 45 phút)"],
+        rows: [
+          {
+            cells: ["Làm rõ đề", "Nhắc lại đề, hỏi input/output, chốt ví dụ.", "3–5 phút"],
+            why: "Chi tiết như \"mảng đã sắp xếp\" đổi cả độ phức tạp đạt được (https://www.techinterviewhandbook.org/coding-interview-techniques/). Ví dụ này dùng lại khi test.",
+          },
+          {
+            cells: ["Brute force", "Nói cách thẳng nhất và độ phức tạp của nó.", "1–2 phút"],
+            why: "Có lời giải đúng là có điểm sàn. Hỏi \"bước nào làm lại việc cũ?\" thường ra cách tối ưu.",
+          },
+          {
+            cells: ["Tối ưu và chốt hướng", "Thử hash map, heap, rồi xin interviewer xác nhận.", "5–10 phút"],
+            why: "Biết cận dưới lý thuyết (đọc hết input thì không dưới O(n)) giúp biết khi nào dừng. Xin xác nhận tránh code sai hướng 20 phút.",
+          },
+          {
+            cells: ["Code", "Viết khung hàm trước, đặt tên rõ, nói quyết định.", "15–20 phút"],
+            why: "Hàm nhỏ cho thấy cấu trúc lời giải kể cả khi chưa xong (https://google.github.io/eng-practices/review/reviewer/looking-for.html).",
+          },
+          {
+            cells: ["Tự test", "Chạy tay ví dụ và edge case, sửa bug.", "5 phút"],
+            why: "Tự bắt bug là tín hiệu \"strong hire\" ở trục kiểm thử. Để interviewer chỉ ra thì cùng bug đó thành điểm trừ.",
+          },
+        ],
+      },
+    },
     {
       title: "Câu nói mẫu theo tình huống",
       table: {

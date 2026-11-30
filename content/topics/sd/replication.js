@@ -6,8 +6,8 @@ BK.topic({
   goal: "Chọn leader–follower, multi-leader hay quorum và xử lý replica lag",
   needs: ["core-db"],
   tldr: {
-    t: "Replication giữ nhiều bản sao: **fault tolerance** (chịu lỗi) và **scale đọc**. Đồng bộ: an toàn, ghi chậm. Bất đồng bộ (mặc định PostgreSQL): nhanh, failover dễ mất commit cuối.",
-    why: "Mọi đánh đổi đến từ một câu hỏi: leader trả \"ok\" **trước** hay **sau** khi bản sao có thay đổi. Trả trước thì leader chết đúng lúc đó là mất.",
+    t: "Replication giữ nhiều bản sao để **fault tolerance** và **scale đọc**. Đồng bộ: an toàn, ghi chậm. Bất đồng bộ (mặc định PostgreSQL): nhanh, failover dễ mất commit cuối.",
+    why: "Fault tolerance là chịu được lỗi máy. Mọi đánh đổi đến từ một câu hỏi: leader trả \"ok\" **trước** hay **sau** khi bản sao có thay đổi. Trả trước thì leader chết đúng lúc đó là mất.",
   },
   story: {
     problem: "Một DB là SPOF: máy hỏng thì dừng, ổ hỏng thì mất, đọc tăng 10 lần thì không gánh nổi.",
@@ -24,8 +24,7 @@ BK.topic({
   sections: [
     {
       title: "Ba mô hình replication",
-      intro: "Ba mô hình khác nhau ở một điểm: ai được nhận ghi. Điều đó quyết định bạn có xung đột hay không, và failover khó hay dễ.",
-      as: "flow",
+      intro: "Ba mô hình khác nhau ở một điểm: ai được nhận ghi.",
       table: {
         head: ["Mô hình", "Ai nhận ghi", "Hợp khi", "Cái giá"],
         rows: [
@@ -34,7 +33,7 @@ BK.topic({
               "Single-leader (primary–replica)",
               "Một leader nhận mọi ghi; follower chỉ đọc.",
               "Mặc định của PostgreSQL, MySQL; đa số bài system design.",
-              "Ghi bị giới hạn ở một máy; failover có độ trễ và rủi ro.",
+              "Ghi giới hạn ở một máy; failover có độ trễ và rủi ro.",
             ],
             why: "Một leader thì mọi ghi có một thứ tự duy nhất, follower chỉ cần áp log theo thứ tự đó nên không bao giờ xung đột. Đây là lý do nó là mặc định: đơn giản nhất để đúng. Muốn scale ghi thì phải shard, không phải thêm replica.",
           },
@@ -42,10 +41,10 @@ BK.topic({
             cells: [
               "Multi-leader",
               "Nhiều leader, thường mỗi region một.",
-              "Ghi ở nhiều region với latency thấp, app offline-first.",
-              "Hai nơi sửa cùng một bản ghi thì xung đột và phải giải.",
+              "Ghi nhiều region với latency thấp, app offline-first.",
+              "Hai nơi sửa cùng bản ghi thì xung đột, phải giải.",
             ],
-            why: "Mỗi region ghi vào leader gần nó rồi đồng bộ chéo bất đồng bộ, nên ghi nhanh và một region đứt vẫn ghi được. Nhưng hai leader có thể nhận hai thay đổi trái nhau cho cùng một dòng trước khi thấy nhau, và không có thứ tự chung để biết cái nào \"sau\". Ví dụ PostgreSQL logical replication hai chiều (`origin = none`): khi một `UPDATE` đến dòng vừa bị node kia sửa, PostgreSQL **luôn áp** thay đổi đến và chỉ ghi `update_origin_differs`; trùng unique key thì dừng replication tới khi sửa tay (https://www.postgresql.org/docs/current/logical-replication-conflicts.html).",
+            why: "Mỗi region ghi vào leader gần nó rồi đồng bộ chéo bất đồng bộ, nên ghi nhanh và một region đứt vẫn ghi được. Nhưng hai leader có thể nhận hai thay đổi trái nhau cho cùng một dòng trước khi thấy nhau, và không có thứ tự chung để biết cái nào \"sau\". PostgreSQL logical replication hai chiều (`origin = none`) luôn áp thay đổi đến khi một `UPDATE` đụng dòng vừa bị node kia sửa, và chỉ ghi `update_origin_differs`. Trùng unique key thì replication dừng tới khi sửa tay (https://www.postgresql.org/docs/current/logical-replication-conflicts.html).",
           },
           {
             cells: [
@@ -63,12 +62,16 @@ BK.topic({
       title: "Đồng bộ hay bất đồng bộ trong PostgreSQL",
       points: [
         {
-          t: "**Mặc định là bất đồng bộ** — streaming replication trả \"ok\" trước khi standby có thay đổi, độ trễ thường dưới 1 giây nếu standby theo kịp (https://www.postgresql.org/docs/current/warm-standby.html). Bật đồng bộ bằng `synchronous_standby_names`.",
-          why: "Bất đồng bộ là mặc định vì nó không làm chậm ghi và standby chết không chặn primary. Cái giá được tài liệu nói rõ: có một khoảng trễ giữa commit trên primary và lúc thay đổi hiện trên standby, và nếu primary chết trong khoảng đó thì các commit chưa sang standby mất khi failover.",
+          t: "**Mặc định là bất đồng bộ** — streaming replication trả \"ok\" trước khi standby có thay đổi.",
+          why: "Bất đồng bộ không làm chậm ghi và standby chết không chặn primary. Độ trễ thường dưới 1 giây nếu standby theo kịp (https://www.postgresql.org/docs/current/warm-standby.html). Giữa commit trên primary và lúc thay đổi hiện trên standby có một khoảng trễ; primary chết trong khoảng đó thì commit chưa sang standby mất khi failover.",
         },
         {
-          t: "**`synchronous_commit` chọn mức chờ** — khi có standby đồng bộ: `remote_write` chờ standby ghi vào file system (chưa chắc tới đĩa); `on` (mặc định) chờ standby flush xuống đĩa; `remote_apply` chờ standby áp xong, để query trên standby thấy được thay đổi (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
-          why: "Mỗi mức chờ thêm một bước nên đảm bảo thêm một điều: `remote_write` sống sót khi process standby chết nhưng không khi OS standby sập; `on` chỉ mất dữ liệu khi cả primary lẫn mọi standby đồng bộ cùng hỏng ổ; `remote_apply` cho đọc standby thấy ngay, đổi lại commit chậm hơn nhiều vì chờ replay. Tham số đặt được theo từng transaction, nên chỉ giao dịch tiền cần chạy đồng bộ.",
+          t: "**Bật đồng bộ** — đặt `synchronous_standby_names` để primary chờ standby xác nhận.",
+          why: "Cấu hình này chọn standby nào là đồng bộ; primary chỉ trả \"ok\" cho commit sau khi standby đó xác nhận theo mức `synchronous_commit` ở dưới.",
+        },
+        {
+          t: "**`synchronous_commit` chọn mức chờ** — khi có standby đồng bộ, chọn `remote_write`, `on` (mặc định) hay `remote_apply`.",
+          why: "`remote_write` chờ standby ghi vào file system (chưa chắc tới đĩa): sống sót khi process standby chết, không khi OS standby sập. `on` chờ standby flush xuống đĩa, chỉ mất dữ liệu khi primary lẫn mọi standby đồng bộ cùng hỏng ổ. `remote_apply` chờ standby áp xong để query trên standby thấy ngay, đổi lại commit chậm hơn nhiều. Tham số đặt được theo từng transaction, nên chỉ giao dịch tiền cần chạy đồng bộ (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
         },
       ],
     },
@@ -76,12 +79,16 @@ BK.topic({
       title: "Replica lag làm đọc sai",
       points: [
         {
-          t: "**Hai lỗi do lag** — user sửa xong reload không thấy thay đổi (vi phạm **read-your-writes**); hai lần đọc liên tiếp rơi vào hai replica trễ khác nhau làm dữ liệu \"quay ngược\" (vi phạm **monotonic reads**: đọc sau không được thấy trạng thái cũ hơn đọc trước, https://jepsen.io/consistency/models/monotonic-reads).",
+          t: "**Read-your-writes bị vi phạm** — user sửa xong, reload vẫn thấy bản cũ.",
           why: "Mỗi replica áp log tới một vị trí khác nhau tại cùng thời điểm, nên đọc ở đâu thì thấy trạng thái tại vị trí đó. Lỗi chỉ xuất hiện khi đọc ngay sau ghi hoặc khi lag tăng lúc tải cao, nên rất khó tái hiện khi test.",
         },
         {
+          t: "**Monotonic reads bị vi phạm** — hai lần đọc liên tiếp, lần sau thấy bản cũ hơn lần trước.",
+          why: "Hai lần đọc rơi vào hai replica trễ khác nhau làm dữ liệu \"quay ngược\". Monotonic reads đòi đọc sau không được thấy trạng thái cũ hơn đọc trước (https://jepsen.io/consistency/models/monotonic-reads).",
+        },
+        {
           t: "**Chữa read-your-writes đơn giản** — đọc từ leader trong vài giây sau khi user ghi.",
-          why: "Route về leader theo thời gian là đoán: lag vượt ngưỡng thì lỗi quay lại. Cách chắc chắn hơn là so vị trí log, như ở mục kế tiếp.",
+          why: "Route về leader theo thời gian là đoán: lag vượt ngưỡng thì lỗi quay lại. Cách chắc chắn hơn là so vị trí log, như ở mục LSN bên dưới.",
         },
         {
           t: "**Chữa monotonic reads** — gắn mỗi user vào một replica cố định.",
@@ -91,7 +98,7 @@ BK.topic({
     },
     {
       title: "Chữa read-your-writes bằng LSN (PostgreSQL 19)",
-      intro: "Thay vì đoán thời gian, nhớ vị trí log của lần ghi rồi bắt standby chờ tới đó. PostgreSQL 19 có sẵn cách này (https://www.postgresql.org/docs/current/warm-standby.html, mục Read-Your-Writes Consistency).",
+      intro: "Nhớ vị trí log của lần ghi rồi bắt standby chờ tới đó, thay vì đoán thời gian. PostgreSQL 19 có sẵn cách này.",
       flow: true,
       points: [
         {
@@ -99,12 +106,12 @@ BK.topic({
           why: "Mọi ghi vẫn đi qua leader, nên có đúng một vị trí log (LSN) đánh dấu lần ghi này.",
         },
         {
-          t: "**Lấy LSN của lần ghi** — chạy `pg_current_wal_insert_lsn()` trên primary sau commit và trả LSN đó cho phía đọc.",
+          t: "**Lấy LSN của lần ghi** — chạy `pg_current_wal_insert_lsn()` trên primary sau commit, trả LSN cho phía đọc.",
           why: "LSN là vị trí trong WAL, nên nó là mốc tuyệt đối: standby nào đã áp tới LSN này thì có mọi thay đổi trước đó, kể cả lần ghi của user.",
         },
         {
           t: "**Chờ standby áp tới LSN** — trước khi đọc, chạy `WAIT FOR LSN '…'` trên standby.",
-          why: "Lệnh này chặn tới khi standby đã áp xong LSN, nên lần đọc ngay sau không thể thấy trạng thái cũ hơn lần ghi. Chắc chắn hơn việc route theo thời gian vì không phụ thuộc lag lúc đó là bao nhiêu.",
+          why: "Lệnh này chặn tới khi standby đã áp xong LSN, nên lần đọc ngay sau không thể thấy trạng thái cũ hơn lần ghi. Chắc chắn hơn route theo thời gian vì không phụ thuộc lag lúc đó là bao nhiêu (https://www.postgresql.org/docs/current/warm-standby.html, mục Read-Your-Writes Consistency).",
         },
         {
           t: "**Đọc trên standby** — lúc này đọc từ standby cho kết quả có lần ghi của user.",
@@ -114,7 +121,7 @@ BK.topic({
     },
     {
       title: "Failover",
-      intro: "Failover là ba việc nối tiếp nhau khi leader chết. PostgreSQL không tự làm việc phát hiện và chuyển; cần công cụ ngoài.",
+      intro: "Failover là ba việc nối tiếp khi leader chết. PostgreSQL không tự làm: cần công cụ ngoài.",
       flow: true,
       points: [
         {
@@ -135,25 +142,50 @@ BK.topic({
       title: "Split brain",
       points: [
         {
-          t: "**Hai leader cùng nhận ghi** — leader cũ chưa chết hẳn (chỉ bị cô lập) và vẫn nhận ghi trong khi leader mới đã lên. Tài liệu PostgreSQL gọi cơ chế báo cho leader cũ biết nó không còn là leader là **STONITH** (Shoot The Other Node In The Head), và cảnh báo hai bên cùng tưởng mình là primary sẽ dẫn tới mất dữ liệu (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
+          t: "**Hai leader cùng nhận ghi** — leader cũ chỉ bị cô lập, chưa chết, nên vẫn nhận ghi khi leader mới đã lên.",
           why: "Hai leader cùng nhận ghi tạo ra hai lịch sử khác nhau, không có cách gộp tự động.",
         },
         {
-          t: "**Cách chặn** — tước quyền ghi của leader cũ (tắt máy, rút IP, fencing token tăng dần mà storage kiểm tra), hoặc chỉ cho leader nào được đa số node công nhận mới được ghi.",
-          why: "Cách đầu loại bỏ leader cũ khỏi cuộc chơi; cách sau đảm bảo hai phía của một partition không thể cùng có đa số. Xem thêm sim fencing trong Distributed Lock.",
+          t: "**STONITH** — cơ chế báo cho leader cũ biết nó không còn là leader (Shoot The Other Node In The Head).",
+          why: "Tài liệu PostgreSQL cảnh báo hai bên cùng tưởng mình là primary sẽ dẫn tới mất dữ liệu (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
+        },
+        {
+          t: "**Cách chặn** — tước quyền ghi của leader cũ, hoặc chỉ cho leader được đa số node công nhận ghi.",
+          why: "Tước quyền có thể là tắt máy, rút IP, hoặc fencing token tăng dần mà storage kiểm tra; cách này loại leader cũ khỏi cuộc chơi. Cách đa số đảm bảo hai phía của một partition không thể cùng có đa số. Xem thêm sim fencing trong Distributed Lock.",
         },
       ],
     },
     {
-      title: "Quorum và xung đột khi nhiều nơi cùng ghi",
+      title: "Quorum khi không có leader",
       points: [
         {
-          t: "**Quorum R + W > N** (leaderless) — mỗi key có N bản sao, ghi thành công khi W node xác nhận, đọc hỏi R node. Dynamo dùng **sloppy quorum**: ghi vào N node khoẻ đầu tiên trong danh sách ưu tiên, có thể không phải N node \"đúng\"; node thay thế giữ bản ghi kèm gợi ý (**hinted handoff**) rồi trả lại khi node gốc sống lại.",
-          why: "R + W > N nghĩa là tập node đọc và tập node ghi luôn giao nhau ít nhất một node, nên lần đọc chạm ít nhất một bản có ghi mới nhất. Sloppy quorum phá điều kiện đó để luôn ghi được: các node ghi tạm có thể không nằm trong tập R node mà lần đọc sau hỏi, nên đọc vẫn có thể thấy bản cũ cho tới khi handoff xong.",
+          t: "**Quorum R + W > N** — mỗi key có N bản sao; ghi cần W node xác nhận, đọc hỏi R node.",
+          why: "R + W > N nghĩa là tập node đọc và tập node ghi luôn giao nhau ít nhất một node, nên lần đọc chạm ít nhất một bản có ghi mới nhất. Áp dụng cho kiểu leaderless.",
         },
         {
-          t: "**Giải xung đột** — **LWW** (last-writer-wins, giữ bản có timestamp lớn hơn) gọn nhưng âm thầm bỏ ghi; **vector clock** phát hiện hai phiên bản ghi đồng thời và trả cả hai cho app gộp (giỏ hàng của Dynamo); **CRDT** là kiểu dữ liệu tự gộp được.",
-          why: "LWW mất ghi vì hai lần ghi đồng thời không có cái nào thật sự \"sau\", timestamp chỉ chọn theo đồng hồ từng máy (vốn lệch nhau). Vector clock là danh sách cặp (node, bộ đếm) nên biết hai bản có quan hệ trước–sau hay đồng thời, đổi lại đẩy việc gộp sang app.",
+          t: "**Sloppy quorum** — Dynamo ghi vào N node khoẻ đầu tiên, không nhất thiết N node \"đúng\".",
+          why: "Danh sách ưu tiên của key có thể gồm node đang hỏng, nên Dynamo bỏ qua chúng để luôn ghi được. Các node ghi tạm có thể không nằm trong tập R node mà lần đọc sau hỏi, nên đọc vẫn có thể thấy bản cũ cho tới khi handoff xong.",
+        },
+        {
+          t: "**Hinted handoff** — node thay thế giữ bản ghi kèm gợi ý, rồi trả lại khi node gốc sống lại.",
+          why: "Gợi ý ghi rõ node gốc của bản ghi, nên node thay thế biết trả về đâu khi node gốc quay lại.",
+        },
+      ],
+    },
+    {
+      title: "Giải xung đột khi nhiều nơi cùng ghi",
+      points: [
+        {
+          t: "**LWW** (last-writer-wins) — giữ bản có timestamp lớn hơn.",
+          why: "LWW gọn nhưng âm thầm bỏ ghi: hai lần ghi đồng thời không có cái nào thật sự \"sau\", timestamp chỉ chọn theo đồng hồ từng máy (vốn lệch nhau).",
+        },
+        {
+          t: "**Vector clock** — phát hiện hai phiên bản ghi đồng thời và trả cả hai cho app gộp.",
+          why: "Vector clock là danh sách cặp (node, bộ đếm) nên biết hai bản có quan hệ trước–sau hay đồng thời; đổi lại đẩy việc gộp sang app. Ví dụ là giỏ hàng của Dynamo.",
+        },
+        {
+          t: "**CRDT** — kiểu dữ liệu tự gộp được mà không cần chọn bản thắng.",
+          why: "Mọi bản sao áp các thay đổi theo thứ tự bất kỳ vẫn hội tụ về cùng một giá trị, nên không cần app can thiệp.",
         },
       ],
     },
@@ -183,15 +215,15 @@ BK.topic({
         cells: [
           "Kafka",
           "Một leader mỗi partition cùng tập ISR.",
-          "Ghi được coi là commit khi **mọi** replica trong ISR đã có; `min.insync.replicas` chỉ có tác dụng với `acks=all`.",
+          "Commit khi mọi replica trong ISR đã có; `min.insync.replicas` chỉ tác dụng với `acks=all`.",
         ],
-        why: "Kafka không dùng quorum đa số: đa số cần 2f+1 bản để chịu f lỗi, còn ISR chỉ cần f+1 bản. Đổi lại, một replica chậm trong ISR làm chậm commit. Khi mọi replica chết, Kafka mặc định chờ một replica trong ISR quay lại thay vì bầu replica lệch (`unclean.leader.election.enable`), tức chọn consistency hơn availability (https://kafka.apache.org/44/design/design/#replication).",
+        why: "Kafka không dùng quorum đa số: đa số cần 2f+1 bản để chịu f lỗi, còn ISR chỉ cần f+1 bản. Đổi lại, một replica chậm trong ISR làm chậm commit. Khi mọi replica chết, Kafka mặc định chờ một replica trong ISR quay lại thay vì bầu replica lệch (`unclean.leader.election.enable`). Đó là chọn consistency hơn availability (https://kafka.apache.org/44/design/design/#replication).",
       },
       {
         cells: [
           "Redis",
           "Master–replica bất đồng bộ.",
-          "`WAIT n timeout` chờ n replica nhận ghi nhưng **không** biến Redis thành store có strong consistency.",
+          "`WAIT n timeout` chờ n replica nhận ghi, nhưng không cho strong consistency.",
         ],
         why: "Tài liệu `WAIT` nói rõ: failover qua Sentinel hay Cluster chỉ cố gắng chọn replica tốt nhất, nên vẫn có thể mất một ghi đã được replicate đồng bộ tới nhiều replica (https://redis.io/docs/latest/commands/wait/).",
       },
@@ -199,19 +231,19 @@ BK.topic({
         cells: [
           "Cassandra (kế thừa Dynamo)",
           "N bản sao theo consistent hashing; mọi replica nhận ghi cho key nó giữ.",
-          "Chọn `ONE`, `QUORUM` hay `ALL` cho từng thao tác; xung đột giải bằng LWW theo timestamp.",
+          "Chọn `ONE`, `QUORUM` hay `ALL` mỗi thao tác; xung đột giải bằng LWW.",
         ],
-        why: "Ghi luôn được gửi tới **mọi** replica, consistency level chỉ quyết định coordinator chờ bao nhiêu phản hồi; tập đọc và tập ghi giao nhau thì mọi ghi đã xác nhận đều thấy được ở lần đọc sau. Mỗi thay đổi mang timestamp và bản mới nhất thắng, nên đúng đắn phụ thuộc đồng hồ các máy được đồng bộ (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
+        why: "Ghi luôn được gửi tới **mọi** replica; consistency level chỉ quyết định coordinator chờ bao nhiêu phản hồi. Tập đọc và tập ghi giao nhau thì mọi ghi đã xác nhận đều thấy được ở lần đọc sau. Mỗi thay đổi mang timestamp và bản mới nhất thắng, nên đúng đắn phụ thuộc đồng hồ các máy được đồng bộ (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
       },
     ],
   },
   tips: [
     {
-      t: "Vẽ \"Primary + 2 Read Replica\" thì nói luôn ba câu: replicate đồng bộ hay không, failover mất tối đa bao nhiêu dữ liệu, và luồng nào cần **read-your-writes** thì đọc ở đâu.",
+      t: "Vẽ \"Primary + 2 Read Replica\" thì nói: đồng bộ hay không, failover mất bao nhiêu dữ liệu, luồng read-your-writes đọc ở đâu.",
       why: "Ba câu này là ba câu interviewer sẽ hỏi tiếp. Trả lời trước cho thấy bạn biết replica không miễn phí: nó đổi độ trễ ghi hoặc độ tươi của dữ liệu.",
     },
     {
-      t: "Hệ lớn dùng cả hai: replication để đạt **fault tolerance và scale đọc**, sharding để **scale ghi và dung lượng**.",
+      t: "Hệ lớn dùng cả hai: replication cho **fault tolerance và scale đọc**, sharding cho **scale ghi và dung lượng**.",
       why: "Thêm replica không giúp ghi vì mọi ghi vẫn qua một leader. Nhầm hai thứ này là lỗi phổ biến khi interviewer hỏi \"ghi tăng 10 lần thì sao\".",
     },
   ],

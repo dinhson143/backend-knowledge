@@ -100,7 +100,6 @@ BK.topic({
       },
     ],
   },
-  points: [],
   cards: [
     [
       "Elevator LLD dùng pattern nào?",

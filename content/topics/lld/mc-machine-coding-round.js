@@ -14,31 +14,6 @@ BK.topic({
     idea: "Chốt phạm vi 10 phút, nối luồng end-to-end sớm; điểm hay đổi đặt sau interface từ đầu.",
     tradeoff: "Interface tốn vài phút gõ thêm; chỉ tách ở chỗ đề có khả năng đổi, còn lại viết thẳng.",
   },
-  table: {
-    head: ["Giai đoạn (khung 90 phút)", "Làm gì", "Ra được gì"],
-    rows: [
-      {
-        cells: ["0–10': Requirements", "Thao tác chính, ngoài phạm vi, input/output, thread-safe?", "4–6 thao tác, comment đầu file"],
-        why: "Mỗi tính năng tự thêm là thời gian không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ.",
-      },
-      {
-        cells: ["10–20': Entities & class sketch", "Danh từ thành model, động từ thành method", "Tên class, method public, chưa có thân"],
-        why: "Chốt chữ ký trước để thấy class ôm quá nhiều việc; chỗ hay đổi thì đặt interface. Đây là bước 2–3 của `lld-delivery`, rút gọn.",
-      },
-      {
-        cells: ["20–55': Happy path end-to-end", "Model, service, một strategy, một driver", "`python main.py` in kết quả đúng"],
-        why: "Qua mốc này thì hết giờ lúc nào cũng có demo. Code từng phần chưa nối thì phút cuối mới lộ lỗi ghép nối.",
-      },
-      {
-        cells: ["55–75': Edge cases + test", "Exception nghiệp vụ riêng, unit test lõi", "Test xanh, thông báo lỗi rõ"],
-        why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình.",
-      },
-      {
-        cells: ["75–90': Mở rộng + trình bày", "Làm hoặc nói cách làm yêu cầu mới", "Demo, giải thích trade-off"],
-        why: "Mở rộng kiểm tra OCP: thêm một class, không sửa class cũ. Không kịp code thì nói rõ thêm class nào, sửa dòng nào.",
-      },
-    ],
-  },
   points: [
     {
       t: "**Khung giờ chỉ là gợi ý**: độ dài vòng, IDE, Internet, input từ file tuỳ công ty. Hỏi recruiter trước, hỏi lại interviewer phút đầu.",
@@ -49,8 +24,8 @@ BK.topic({
       why: "Đổi luật sửa service/strategy, đổi cách nhập chỉ sửa driver, “lưu vào DB” thì thay repository. Mỗi thay đổi chạm một chỗ (SRP, OCP ở bài `solid`).",
     },
     {
-      t: "**Dùng thư viện chuẩn để bớt gõ**: `@dataclass` (`frozen=True` cho vé), `field(default_factory=list)`, `Enum` cho trạng thái, `abc.ABC` + `@abstractmethod` cho interface.",
-      why: "Gán vào instance `frozen` ném `FrozenInstanceError`; default list trực tiếp ném `ValueError` (https://docs.python.org/3/library/dataclasses.html). Class `ABCMeta` chưa override hết method trừu tượng thì tạo object ném `TypeError` (https://docs.python.org/3/library/abc.html).",
+      t: "**Dùng thư viện chuẩn**: `@dataclass`, `Enum` cho trạng thái, `abc.ABC` cho interface.",
+      why: "Dùng `frozen=True` cho vé và `field(default_factory=list)` cho list mặc định, `@abstractmethod` cho method của interface. Gán vào instance `frozen` ném `FrozenInstanceError`; default list trực tiếp ném `ValueError` (https://docs.python.org/3/library/dataclasses.html). Class `ABCMeta` chưa override hết method trừu tượng thì tạo object ném `TypeError` (https://docs.python.org/3/library/abc.html).",
     },
     {
       t: "**Lỗi nghiệp vụ là exception có tên** (`ParkingError`, `InsufficientBalance`), không `print` hay `return None`. Driver bắt và in.",
@@ -70,6 +45,37 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Khung 90 phút theo giai đoạn",
+      intro: "Năm giai đoạn nối tiếp; khung giờ là gợi ý.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Giai đoạn (khung 90 phút)", "Làm gì", "Ra được gì"],
+        rows: [
+          {
+            cells: ["0–10': Requirements", "Hỏi thao tác chính, điều ngoài phạm vi, input/output, có cần thread-safe không.", "4–6 thao tác, ghi comment đầu file."],
+            why: "Mỗi tính năng tự thêm là thời gian không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ.",
+          },
+          {
+            cells: ["10–20': Entities & class sketch", "Đổi danh từ thành model, động từ thành method.", "Tên class và method public, chưa có thân."],
+            why: "Chốt chữ ký trước để thấy class ôm quá nhiều việc; chỗ hay đổi thì đặt interface. Đây là bước 2–3 của `lld-delivery`, rút gọn.",
+          },
+          {
+            cells: ["20–55': Happy path end-to-end", "Viết model, service, một strategy, một driver.", "`python main.py` in kết quả đúng."],
+            why: "Qua mốc này thì hết giờ lúc nào cũng có demo. Code từng phần chưa nối thì phút cuối mới lộ lỗi ghép nối.",
+          },
+          {
+            cells: ["55–75': Edge cases + test", "Thêm exception nghiệp vụ riêng và unit test cho phần lõi.", "Test xanh, thông báo lỗi rõ."],
+            why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình.",
+          },
+          {
+            cells: ["75–90': Mở rộng + trình bày", "Làm hoặc nói cách làm yêu cầu mới.", "Demo chạy được, giải thích trade-off."],
+            why: "Mở rộng kiểm tra OCP: thêm một class, không sửa class cũ. Không kịp code thì nói rõ thêm class nào, sửa dòng nào.",
+          },
+        ],
+      },
+    },
     {
       title: "Khung mẫu chạy được: Parking Lot rút gọn (một file, có test)",
       code: {

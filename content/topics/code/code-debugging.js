@@ -13,31 +13,6 @@ BK.topic({
     idea: "Lấy input tái hiện 100% từ log, `git bisect` ra commit, rồi bước qua bằng debugger tới dòng sai đầu tiên.",
     tradeoff: "Chậm hơn đoán khi bug dễ; bug chỉ có ở production cần đầu tư log và observability trước.",
   },
-  table: {
-    head: ["Bước", "Làm gì", "Dấu hiệu làm đúng"],
-    rows: [
-      {
-        cells: ["1. Đọc lỗi", "Đọc hết thông điệp và stack trace", "Nói được \"lỗi X ở dòng Y\""],
-        why: "Traceback Python in khung gần nhất ở cuối; có `__cause__` thì in cả lỗi gốc (https://docs.python.org/3/library/exceptions.html).",
-      },
-      {
-        cells: ["2. Tái hiện", "Một lệnh chạy được: script, test đỏ, `curl`", "Chạy 10 lần đỏ 10 lần"],
-        why: "Không tái hiện thì không kiểm được giả thuyết. Lúc đỏ lúc xanh là manh mối: phụ thuộc thời gian, thứ tự hoặc state chung.",
-      },
-      {
-        cells: ["3. Thu hẹp", "Input nhỏ nhất, commit hỏng, dòng sai", "Một input, một commit, một hàm"],
-        why: "So bản chạy được với bản hỏng thường nhanh hơn đọc code từ đầu.",
-      },
-      {
-        cells: ["4. Giả thuyết", "Nêu giả thuyết, đổi **một** thứ", "Dự đoán đúng hoặc sai rõ ràng"],
-        why: "Đổi nhiều thứ cùng lúc thì không biết thay đổi nào có tác dụng.",
-      },
-      {
-        cells: ["5. Sửa và khoá lại", "Test đỏ tái hiện bug, sửa cho xanh", "Đỏ trước khi sửa, xanh sau"],
-        why: "Test đỏ trước chứng minh nó bắt đúng bug. Sửa triệu chứng mà không hiểu nguyên nhân chỉ dời bug đi chỗ khác.",
-      },
-    ],
-  },
   points: [
     {
       t: "**`git bisect`**: `start`, `bad` (hiện tại hỏng), `good <tag>` (bản cũ đúng); Git checkout commit giữa, bạn đáp `good`/`bad`; xong thì `reset`.",
@@ -58,11 +33,42 @@ BK.topic({
     },
     {
       t: "**Bug production**: tìm request id, lấy payload và phiên bản code, tái hiện ở local. Không gắn debugger vào process production.",
-      why: "Debugger dừng cả process, request khác treo theo.",
+      why: "Debugger dừng cả process nên mọi request khác treo theo. Payload và phiên bản code đủ để tái hiện ở local, nơi gắn debugger thoải mái.",
     },
     "**Con vịt cao su**: nói từng dòng code làm gì; chỗ bạn ngập ngừng thường là giả định sai.",
   ],
   sections: [
+    {
+      title: "Vòng năm bước để debug",
+      intro: "Đi theo thứ tự này; mỗi bước có dấu hiệu cho biết bạn làm đúng.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Bước", "Làm gì", "Dấu hiệu làm đúng"],
+        rows: [
+          {
+            cells: ["Đọc lỗi", "Đọc hết thông điệp và stack trace.", "Nói được \"lỗi X ở dòng Y\"."],
+            why: "Traceback Python in khung gần nhất ở cuối; có `__cause__` thì in cả lỗi gốc (https://docs.python.org/3/library/exceptions.html).",
+          },
+          {
+            cells: ["Tái hiện", "Gói lỗi thành một lệnh chạy được: script, test đỏ, `curl`.", "Chạy 10 lần đỏ 10 lần."],
+            why: "Không tái hiện thì không kiểm được giả thuyết. Lúc đỏ lúc xanh là manh mối: phụ thuộc thời gian, thứ tự hoặc state chung.",
+          },
+          {
+            cells: ["Thu hẹp", "Tìm input nhỏ nhất, commit hỏng, dòng sai.", "Còn một input, một commit, một hàm."],
+            why: "So bản chạy được với bản hỏng thường nhanh hơn đọc code từ đầu.",
+          },
+          {
+            cells: ["Giả thuyết", "Nêu giả thuyết rồi đổi **một** thứ để kiểm.", "Dự đoán đúng hoặc sai rõ ràng."],
+            why: "Đổi nhiều thứ cùng lúc thì không biết thay đổi nào có tác dụng.",
+          },
+          {
+            cells: ["Sửa và khoá lại", "Viết test đỏ tái hiện bug, rồi sửa cho xanh.", "Test đỏ trước khi sửa, xanh sau."],
+            why: "Test đỏ trước chứng minh nó bắt đúng bug. Sửa triệu chứng mà không hiểu nguyên nhân chỉ dời bug đi chỗ khác.",
+          },
+        ],
+      },
+    },
     {
       title: "Bẫy hay gặp",
       points: [

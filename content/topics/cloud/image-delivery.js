@@ -21,66 +21,74 @@ BK.topic({
       source: "https://kubernetes.io/docs/concepts/containers/images/",
     },
   ],
-  table: {
-    head: ["Bước", "Làm gì", "Vì sao"],
-    rows: [
-      {
-        cells: ["Build", "`docker buildx build`, multi-stage, amd64 và arm64", "Một lần build cho mọi môi trường"],
-        why: "Twelve-Factor tách build, release, run; release đã tạo thì không sửa (https://12factor.net/build-release-run). Dockerfile và cache layer ở bài `dockerfile`.",
-      },
-      {
-        cells: ["Tag", "Commit SHA (`payment:3f9c2ab`), semver khi release", "Biết image từ commit nào"],
-        why: "Kubernetes khuyên tránh `:latest` ở production vì khó biết bản nào đang chạy và khó rollback (https://kubernetes.io/docs/concepts/containers/images/). Tag SHA duy nhất theo commit nên không ai vô tình ghi đè.",
-      },
-      {
-        cells: ["Push", "Blob trước, manifest sau; registry trả digest", "Layer đã có thì không tải lại"],
-        why: "Theo OCI distribution spec, manifest được `PUT` sau cùng và chỉ trỏ tới blob đã có (https://github.com/opencontainers/distribution-spec/blob/main/spec.md). Registry không bao giờ có image nửa vời.",
-      },
-      {
-        cells: ["Scan", "Quét CVE, secret; fail khi lỗ hổng nặng", "Chặn lỗ hổng đã biết trước cluster"],
-        why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/latest/docs/target/container_image/) nhưng thoát mã 0 kể cả khi có lỗi. Phải thêm `--exit-code 1 --severity CRITICAL` (https://trivy.dev/latest/docs/configuration/others/).",
-      },
-      {
-        cells: ["SBOM + provenance", "`--sbom=true`, `--provenance=mode=max`, gắn làm attestation", "Biết image chứa gì, build ra sao"],
-        why: "Attestation nằm trong image index; BuildKit thêm provenance `mode=min` **mặc định** (https://docs.docker.com/build/metadata/attestations/). CVE mới công bố thì tra SBOM là biết image nào dính.",
-      },
-      {
-        cells: ["Ký", "`cosign sign` digest; chỉ chạy image đã ký", "Chứng minh image do pipeline tạo"],
-        why: "Cosign ký keyless qua OIDC, chữ ký lưu cạnh image theo OCI 1.1 referrers (https://docs.sigstore.dev/cosign/signing/signing_with_containers/). Verify mặc định kiểm digest khớp (https://docs.sigstore.dev/cosign/verifying/verify/), nên ký theo `image@sha256:…`.",
-      },
-      {
-        cells: ["Deploy + promote", "Ghi `image@sha256:…` vào Git; cùng digest lên production", "Môi trường nào cũng chạy bản đã kiểm"],
-        why: "GitOps: trạng thái mong muốn có version, agent liên tục kéo thực tế về theo nó (https://opengitops.dev/). CI chỉ sửa digest trong Git, nên rollback là revert một commit.",
-      },
-    ],
-  },
-  points: [
-    {
-      t: "**Digest định danh theo nội dung**: `sha256:` + hash của manifest. Ghi cả tag và digest thì chỉ digest được dùng để kéo.",
-      why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Client nên kiểm nội dung khớp digest (https://github.com/opencontainers/distribution-spec/blob/main/spec.md), nên proxy ở giữa không lén đổi được image.",
-    },
-    {
-      t: "**`imagePullPolicy` đặt lúc tạo object**: digest thì `IfNotPresent`; `:latest` hoặc không tag thì `Always`; tag khác `IfNotPresent`. Sửa image sau **không** đổi policy.",
-      why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới.",
-    },
-    {
-      t: "**Bật tag immutability ở registry** để không ai push đè tag đã có.",
-      why: "ECR từ chối với `ImageTagAlreadyExistsException`, khai ngoại lệ bằng wildcard được (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html).",
-    },
-    {
-      t: "**Image nhiều kiến trúc là image index** trỏ tới nhiều manifest; node tự kéo đúng bản cho CPU. Deploy bằng digest của index.",
-      why: "Cùng tên chạy trên x86 lẫn Graviton (https://kubernetes.io/docs/concepts/containers/images/). Build bằng QEMU (chậm khi tính nặng), builder native, hoặc cross-compile (https://docs.docker.com/build/building/multi-platform/).",
-    },
-    {
-      t: "**Registry là phụ thuộc lúc chạy**: kéo lỗi thì pod kẹt `ImagePullBackOff`, thử lại với độ trễ tăng tới 300 giây.",
-      why: "Thường do sai tên hoặc thiếu `imagePullSecret` (https://kubernetes.io/docs/concepts/containers/images/). Registry sập lúc autoscale thì pod mới không lên, nên dùng registry cùng region, replication hoặc pull-through cache.",
-    },
-    {
-      t: "**Scan không phải việc một lần**: quét lại định kỳ image đang chạy, rebuild khi base có bản vá.",
-      why: "Danh sách CVE tăng theo thời gian còn image không đổi. Rebuild rồi đi lại đúng pipeline với digest mới.",
-    },
-  ],
   sections: [
+    {
+      title: "Pipeline từ build tới deploy",
+      flow: true,
+      as: "flow",
+      table: {
+        head: ["Bước", "Làm gì", "Mục đích"],
+        rows: [
+          {
+            cells: ["Build", "`docker buildx build`, multi-stage, amd64 và arm64", "Một lần build cho mọi môi trường"],
+            why: "Twelve-Factor tách build, release, run; release đã tạo thì không sửa (https://12factor.net/build-release-run). Dockerfile và cache layer ở bài `dockerfile`.",
+          },
+          {
+            cells: ["Tag", "Commit SHA (`payment:3f9c2ab`), semver khi release", "Biết image từ commit nào"],
+            why: "Kubernetes khuyên tránh `:latest` ở production vì khó biết bản nào đang chạy và khó rollback (https://kubernetes.io/docs/concepts/containers/images/). Tag SHA duy nhất theo commit nên không ai vô tình ghi đè.",
+          },
+          {
+            cells: ["Push", "Blob trước, manifest sau; registry trả digest", "Layer đã có thì không tải lại"],
+            why: "Theo OCI distribution spec, manifest được `PUT` sau cùng và chỉ trỏ tới blob đã có (https://github.com/opencontainers/distribution-spec/blob/main/spec.md). Registry không bao giờ có image nửa vời.",
+          },
+          {
+            cells: ["Scan", "Quét CVE, secret; fail khi lỗ hổng nặng", "Chặn lỗ hổng đã biết trước cluster"],
+            why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/latest/docs/target/container_image/) nhưng thoát mã 0 kể cả khi có lỗi. Phải thêm `--exit-code 1 --severity CRITICAL` (https://trivy.dev/latest/docs/configuration/others/).",
+          },
+          {
+            cells: ["SBOM + provenance", "`--sbom=true`, `--provenance=mode=max`, gắn làm attestation", "Biết image chứa gì, build ra sao"],
+            why: "Attestation nằm trong image index; BuildKit thêm provenance `mode=min` **mặc định** (https://docs.docker.com/build/metadata/attestations/). CVE mới công bố thì tra SBOM là biết image nào dính.",
+          },
+          {
+            cells: ["Ký", "`cosign sign` digest; chỉ chạy image đã ký", "Chứng minh image do pipeline tạo"],
+            why: "Cosign ký keyless qua OIDC, chữ ký lưu cạnh image theo OCI 1.1 referrers (https://docs.sigstore.dev/cosign/signing/signing_with_containers/). Verify mặc định kiểm digest khớp (https://docs.sigstore.dev/cosign/verifying/verify/), nên ký theo `image@sha256:…`.",
+          },
+          {
+            cells: ["Deploy + promote", "Ghi `image@sha256:…` vào Git; cùng digest lên production", "Môi trường nào cũng chạy bản đã kiểm"],
+            why: "GitOps: trạng thái mong muốn có version, agent liên tục kéo thực tế về theo nó (https://opengitops.dev/). CI chỉ sửa digest trong Git, nên rollback là revert một commit.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Digest, pull policy và vận hành",
+      points: [
+        {
+          t: "**Digest định danh theo nội dung**: `sha256:` + hash của manifest. Ghi cả tag và digest thì chỉ digest được dùng để kéo.",
+          why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Client nên kiểm nội dung khớp digest (https://github.com/opencontainers/distribution-spec/blob/main/spec.md), nên proxy ở giữa không lén đổi được image.",
+        },
+        {
+          t: "**`imagePullPolicy` đặt lúc tạo object**: digest thì `IfNotPresent`; `:latest` hoặc không tag thì `Always`; tag khác `IfNotPresent`. Sửa image sau **không** đổi policy.",
+          why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới.",
+        },
+        {
+          t: "**Bật tag immutability ở registry** để không ai push đè tag đã có.",
+          why: "ECR từ chối với `ImageTagAlreadyExistsException`, khai ngoại lệ bằng wildcard được (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html).",
+        },
+        {
+          t: "**Image nhiều kiến trúc là image index** trỏ tới nhiều manifest; node tự kéo đúng bản cho CPU. Deploy bằng digest của index.",
+          why: "Cùng tên chạy trên x86 lẫn Graviton (https://kubernetes.io/docs/concepts/containers/images/). Build bằng QEMU (chậm khi tính nặng), builder native, hoặc cross-compile (https://docs.docker.com/build/building/multi-platform/).",
+        },
+        {
+          t: "**Registry là phụ thuộc lúc chạy**: kéo lỗi thì pod kẹt `ImagePullBackOff`, thử lại với độ trễ tăng tới 300 giây.",
+          why: "Thường do sai tên hoặc thiếu `imagePullSecret` (https://kubernetes.io/docs/concepts/containers/images/). Registry sập lúc autoscale thì pod mới không lên, nên dùng registry cùng region, replication hoặc pull-through cache.",
+        },
+        {
+          t: "**Scan không phải việc một lần**: quét lại định kỳ image đang chạy, rebuild khi base có bản vá.",
+          why: "Danh sách CVE tăng theo thời gian còn image không đổi. Rebuild rồi đi lại đúng pipeline với digest mới.",
+        },
+      ],
+    },
     {
       title: "Pipeline tối giản (shell, chạy trong CI)",
       code: {

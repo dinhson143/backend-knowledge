@@ -35,7 +35,6 @@ BK.topic({
       },
     ],
   },
-  points: [],
   diagrams: [
     {
       src: "content/svg/bigdata-ds-bloom-filter.svg",

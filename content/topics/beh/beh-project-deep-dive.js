@@ -14,50 +14,65 @@ BK.topic({
     idea: "Coi dự án là system design đã có đáp án: vẽ lại, tự trả lời mọi câu “vì sao”, ôn số chính.",
     tradeoff: "Phải đào lại dashboard, ticket cũ; phần không do bạn quyết thì nói rõ; ẩn tên, làm tròn số.",
   },
-  table: {
-    head: ["Phần", "Nói gì", "Câu người hỏi sẽ đào"],
-    rows: [
-      {
-        cells: ["1. Bối cảnh & quy mô", "Làm gì cho ai; người dùng, request/giây, team", "“Tải cao điểm bao nhiêu?”"],
-        why: "Số quy mô cho biết bài toán khó tới đâu, như capacity estimation (xem `numbers`). Số team hay khối lượng giao dịch thể hiện scope.",
-      },
-      {
-        cells: ["2. Kiến trúc", "Khối chính, luồng một request, phần bạn làm", "“Service này chết thì sao?”"],
-        why: "Sơ đồ 5–8 khối là bản đồ cho cả buổi. Vẽ quá chi tiết từ đầu thì mất giờ và lộ phần không nắm.",
-      },
-      {
-        cells: ["3. Vai trò của bạn", "Sở hữu gì, quyết gì, làm với ai", "“Ai quyết định chỗ này?”"],
-        why: "Người chấm đánh giá **bạn**. Nói thẳng “phần billing team khác làm, tôi chỉ biết interface” đáng tin hơn đoán.",
-      },
-      {
-        cells: ["4. Quyết định kỹ thuật", "Chọn gì, loại gì, vì sao, mất gì", "“Vì sao không dùng X?”"],
-        why: "Mẫu trả lời: ràng buộc lúc đó, các phương án, tiêu chí, chọn, cái giá. Nói được cái giá (“phải tự lo idempotency”) mới là hiểu trade-off.",
-      },
-      {
-        cells: ["5. Kết quả", "Trước/sau có số: latency, chi phí, sự cố", "“Đo bằng gì?”"],
-        why: "Senior nên đặt kết quả kinh doanh lên trước, không giấu ở cuối (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/).",
-      },
-      {
-        cells: ["6. Sai lầm & nếu làm lại", "Quyết định dở, sự cố, sẽ đổi gì", "“Phần nào bạn chưa hài lòng?”"],
-        why: "Tự nói ra trước cho thấy bạn nhìn hệ thống trung thực; bị hỏi mới thừa nhận thì kém hơn nhiều.",
-      },
-    ],
-  },
   sections: [
     {
+      title: "Sáu phần kể một dự án",
+      intro: "Kể theo thứ tự này; mỗi phần kèm câu người hỏi hay đào.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Phần", "Nói gì", "Câu người hỏi hay đào"],
+        rows: [
+          {
+            cells: ["Bối cảnh & quy mô", "Hệ thống phục vụ ai, tải bao nhiêu, team mấy người.", "“Tải cao điểm bao nhiêu?”"],
+            why: "Số quy mô cho biết bài toán khó tới đâu, như capacity estimation (xem `numbers`). Số team hay khối lượng giao dịch thể hiện scope.",
+          },
+          {
+            cells: ["Kiến trúc", "Vẽ các khối chính, luồng một request, phần bạn làm.", "“Service này chết thì sao?”"],
+            why: "Sơ đồ 5–8 khối là bản đồ cho cả buổi. Vẽ quá chi tiết từ đầu thì mất giờ và lộ phần không nắm.",
+          },
+          {
+            cells: ["Vai trò của bạn", "Nói bạn sở hữu gì, quyết gì, làm với ai.", "“Ai quyết định chỗ này?”"],
+            why: "Người chấm đánh giá **bạn**. Nói thẳng “phần billing team khác làm, tôi chỉ biết interface” đáng tin hơn đoán.",
+          },
+          {
+            cells: ["Quyết định kỹ thuật", "Nêu đã chọn gì, loại gì, vì sao, mất gì.", "“Vì sao không dùng X?”"],
+            why: "Mẫu trả lời: ràng buộc lúc đó, các phương án, tiêu chí, chọn, cái giá. Nói được cái giá (“phải tự lo idempotency”) mới là hiểu trade-off.",
+          },
+          {
+            cells: ["Kết quả", "Nêu số trước và sau: latency, chi phí, sự cố.", "“Kết quả này đo bằng gì?”"],
+            why: "Senior nên đặt kết quả kinh doanh lên trước, không giấu ở cuối (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/).",
+          },
+          {
+            cells: ["Sai lầm & nếu làm lại", "Nêu quyết định dở, sự cố, và sẽ đổi gì.", "“Phần nào bạn chưa hài lòng?”"],
+            why: "Tự nói ra trước cho thấy bạn nhìn hệ thống trung thực; bị hỏi mới thừa nhận thì kém hơn nhiều.",
+          },
+        ],
+      },
+    },
+    {
       title: "Các con số nên thuộc về hệ thống của bạn",
-      points: [
-        {
-          t: "**Tải**: request/giây trung bình và cao điểm; tỉ lệ đọc/ghi; message/giây qua queue.",
-          why: "50 request/giây thì cần Kafka hay một bảng làm queue là đủ? Không biết số thì không bảo vệ được lựa chọn.",
-        },
-        {
-          t: "**Dữ liệu**: kích thước DB, tốc độ tăng, bảng lớn nhất, thời gian giữ.",
-          why: "Index, sharding, archive đều dựa vào số này (xem `sharding`, `indexing`).",
-        },
-        "**Chất lượng**: p50/p99 latency API chính, mục tiêu availability, tỉ lệ lỗi, sự cố mỗi quý, tần suất deploy.",
-        "**Con người**: team bao nhiêu người, dự án bao lâu, bạn tham gia giai đoạn nào.",
-      ],
+      table: {
+        head: ["Nhóm số", "Cần thuộc"],
+        rows: [
+          {
+            cells: ["Tải", "Request/giây trung bình và cao điểm, tỉ lệ đọc/ghi, message/giây qua queue."],
+            why: "Với 50 request/giây, một bảng làm queue có thể đủ, không cần Kafka. Không biết số thì không bảo vệ được lựa chọn.",
+          },
+          {
+            cells: ["Dữ liệu", "Kích thước DB, tốc độ tăng, bảng lớn nhất, thời gian giữ dữ liệu."],
+            why: "Index, sharding, archive đều dựa vào số này (xem `sharding`, `indexing`).",
+          },
+          {
+            cells: ["Chất lượng", "Latency p50/p99 của API chính, availability mục tiêu, tỉ lệ lỗi."],
+            why: "Thuộc thêm số sự cố mỗi quý và tần suất deploy để nói về độ ổn định khi bị hỏi.",
+          },
+          {
+            cells: ["Con người", "Số người trong team và độ dài dự án."],
+            why: "Thêm giai đoạn bạn tham gia, để phân biệt phần bạn quyết với phần bạn kế thừa.",
+          },
+        ],
+      },
     },
     {
       title: "Ví dụ khung: chuyển gửi thông báo sang queue",
@@ -115,7 +130,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Mỗi dự án lớn một trang ghi chú: sơ đồ, 5 con số, 3 quyết định, 1 sai lầm; tập vẽ kiến trúc trong 2 phút.",
+    {
+      t: "Mỗi dự án lớn một trang ghi chú: sơ đồ, 5 con số, 3 quyết định, 1 sai lầm.",
+      why: "Tập vẽ lại kiến trúc trong 2 phút chỉ nhìn trang này; chưa vẽ được thì còn chỗ chưa nắm.",
+    },
     {
       t: "Chọn dự án mà bạn **ra quyết định**, không nhất thiết là dự án nổi tiếng nhất.",
       why: "Dự án lớn mà bạn làm phần nhỏ thì dễ bị đào trúng chỗ không biết.",

@@ -21,53 +21,63 @@ BK.topic({
       source: "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html",
     },
   ],
-  table: {
-    head: ["Vòng đời", "Làm gì", "Vì sao"],
-    rows: [
-      ["Tạo", "Sinh ngẫu nhiên, lưu thẳng vào store", "Không qua tay người, không qua chat"],
-      {
-        cells: ["Cấp", "Theo danh tính workload, quyền tối thiểu", "Lộ một app không lộ hết"],
-        why: "OWASP: kỹ sư không được truy cập mọi secret; store phải phân quyền chi tiết.",
+  sections: [
+    {
+      title: "Vòng đời của một secret",
+      flow: true,
+      as: "flow",
+      table: {
+        head: ["Giai đoạn", "Làm gì", "Mục đích"],
+        rows: [
+          ["Tạo", "Sinh ngẫu nhiên, lưu thẳng vào store", "Không qua tay người, không qua chat"],
+          {
+            cells: ["Cấp", "Theo danh tính workload, quyền tối thiểu", "Lộ một app không lộ hết"],
+            why: "OWASP: kỹ sư không được truy cập mọi secret; store phải phân quyền chi tiết.",
+          },
+          {
+            cells: ["Xoay vòng", "Định kỳ, tự động", "Secret bị đánh cắp sớm hết hạn"],
+            why: "Dùng **dynamic secret** lease ngắn khi được: mỗi app một credential riêng, hết hạn tự thu hồi.",
+          },
+          ["Thu hồi", "Ngay khi lộ hoặc hết dùng", "Restart app không thu hồi bản đã lộ"],
+          {
+            cells: ["Audit", "Ghi ai đọc gì, lúc nào", "Điều tra khi có sự cố"],
+            why: "Log audit phải có timestamp đúng và chống sửa.",
+          },
+        ],
       },
-      {
-        cells: ["Xoay vòng", "Định kỳ, tự động", "Secret bị đánh cắp sớm hết hạn"],
-        why: "Dùng **dynamic secret** lease ngắn khi được: mỗi app một credential riêng, hết hạn tự thu hồi.",
-      },
-      ["Thu hồi", "Ngay khi lộ hoặc hết dùng", "Restart app không thu hồi bản đã lộ"],
-      {
-        cells: ["Audit", "Ghi ai đọc gì, lúc nào", "Điều tra khi có sự cố"],
-        why: "Log audit phải có timestamp đúng và chống sửa.",
-      },
-    ],
-  },
-  points: [
-    {
-      t: "**Envelope encryption**: data key mã hoá dữ liệu, KMS key mã hoá data key. Lưu data key đã mã hoá ngay cạnh dữ liệu.",
-      why: "KMS key không bao giờ rời HSM ở dạng rõ; muốn dùng phải gọi KMS (https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html).",
     },
     {
-      t: "Envelope cho phép **đổi khoá rẻ**: chỉ mã hoá lại data key, không mã hoá lại hàng TB dữ liệu.",
-      why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key.",
-    },
-    {
-      t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
-      why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử.",
-    },
-    {
-      t: "**Xoay mật khẩu DB không downtime**: chiến lược **alternating users** giữ hai user, mỗi lần xoay đổi mật khẩu user đang không dùng.",
-      why: "Trong lúc xoay, app lấy secret vẫn nhận credential hợp lệ; sau xoay cả hai user đều dùng được (https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html).",
-    },
-    {
-      t: "**Single user** đơn giản hơn nhưng có khoảng ngắn DB đã đổi mật khẩu mà secret chưa cập nhật. App cần retry có backoff.",
-      why: "Kết nối đang mở không bị ngắt; chỉ kết nối mới dùng credential mới.",
-    },
-    {
-      t: "**Không đưa secret vào env var hay `ENV`/`ARG` của Dockerfile** khi có cách khác: mount file hoặc nạp từ store vào bộ nhớ.",
-      why: "Env var thường mọi process đọc được và có thể lọt vào log hay dump.",
-    },
-    {
-      t: "CI/CD dùng credential ngắn hạn qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích. Bật quét secret trước commit.",
-      why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline.",
+      title: "Envelope encryption và vận hành",
+      points: [
+        {
+          t: "**Envelope encryption**: data key mã hoá dữ liệu, KMS key mã hoá data key. Lưu data key đã mã hoá ngay cạnh dữ liệu.",
+          why: "KMS key không bao giờ rời HSM ở dạng rõ; muốn dùng phải gọi KMS (https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html).",
+        },
+        {
+          t: "Envelope cho phép **đổi khoá rẻ**: chỉ mã hoá lại data key, không mã hoá lại hàng TB dữ liệu.",
+          why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key.",
+        },
+        {
+          t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
+          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử.",
+        },
+        {
+          t: "**Xoay mật khẩu DB không downtime**: chiến lược **alternating users** giữ hai user, mỗi lần xoay đổi mật khẩu user đang không dùng.",
+          why: "Trong lúc xoay, app lấy secret vẫn nhận credential hợp lệ; sau xoay cả hai user đều dùng được (https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html).",
+        },
+        {
+          t: "**Single user** đơn giản hơn nhưng có khoảng ngắn DB đã đổi mật khẩu mà secret chưa cập nhật. App cần retry có backoff.",
+          why: "Kết nối đang mở không bị ngắt; chỉ kết nối mới dùng credential mới.",
+        },
+        {
+          t: "**Không đưa secret vào env var hay `ENV`/`ARG` của Dockerfile** khi có cách khác: mount file hoặc nạp từ store vào bộ nhớ.",
+          why: "Env var thường mọi process đọc được và có thể lọt vào log hay dump.",
+        },
+        {
+          t: "CI/CD dùng credential ngắn hạn qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích. Bật quét secret trước commit.",
+          why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline.",
+        },
+      ],
     },
   ],
   tips: [

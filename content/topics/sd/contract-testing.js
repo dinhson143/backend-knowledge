@@ -6,8 +6,8 @@ BK.topic({
   goal: "Đổi API mà không phá service khác bằng consumer-driven contract thay cho E2E test",
   needs: ["api-design", "code-testing-fundamentals"],
   tldr: {
-    t: "**Contract testing** (kiểm thử hợp đồng API): kiểm từng service riêng lẻ: message gửi và nhận khớp thoả thuận chung. **Consumer-driven**: consumer viết kỳ vọng, provider chạy để xác minh.",
-    why: "E2E test bật nhiều service thì \"difficult, slow, brittle, and expensive\" (https://microservices.io/patterns/testing/service-integration-contract-test.html).",
+    t: "**Contract testing** (kiểm thử hợp đồng API) kiểm từng service riêng lẻ: message gửi và nhận phải khớp thoả thuận chung. **Consumer-driven**: consumer viết kỳ vọng, provider chạy để xác minh.",
+    why: "E2E test bật nhiều service thì \"difficult, slow, brittle, and expensive\". Nguồn: https://microservices.io/patterns/testing/service-integration-contract-test.html.",
   },
   story: {
     problem: "Ba mươi service, môi trường E2E chung luôn có một service hỏng; test đỏ mà không ai biết do đâu.",
@@ -21,44 +21,55 @@ BK.topic({
       source: "https://docs.pact.io/pact_broker/can_i_deploy",
     },
   ],
-  table: {
-    head: ["Bước (Pact)", "Ai chạy", "Kết quả"],
-    rows: [
-      {
-        cells: ["1. Consumer test với mock provider", "CI của consumer", "Pact file ghi các interaction"],
-        why: "Request thật bắn vào mock do Pact dựng; khớp kỳ vọng thì mock trả response mẫu (https://docs.pact.io/getting_started/how_pact_works).",
+  sections: [
+    {
+      title: "Bốn bước Pact",
+      intro: "Bốn bước nối tiếp từ consumer test tới chặn deploy.",
+      flow: true,
+      as: "flow",
+      table: {
+        head: ["Bước", "Ai chạy", "Kết quả"],
+        rows: [
+          {
+            cells: ["Consumer test với mock provider", "CI của consumer", "Pact file ghi các interaction"],
+            why: "Request thật bắn vào mock do Pact dựng; khớp kỳ vọng thì mock trả response mẫu (https://docs.pact.io/getting_started/how_pact_works).",
+          },
+          ["Đẩy pact file lên Pact Broker", "CI của consumer", "Contract có version"],
+          {
+            cells: ["Provider verification", "CI của provider", "Replay request vào provider thật"],
+            why: "Đạt nếu response chứa **ít nhất** dữ liệu consumer cần; provider state dựng dữ liệu trước mỗi interaction.",
+          },
+          {
+            cells: ["`can-i-deploy` trước deploy", "Pipeline deploy", "Exit 0 mới được deploy"],
+            why: "Kiểm phiên bản sắp deploy đã được xác minh với các phiên bản đang chạy ở môi trường đích (https://docs.pact.io/pact_broker/can_i_deploy).",
+          },
+        ],
       },
-      ["2. Đẩy pact file lên Pact Broker", "CI của consumer", "Contract có version"],
-      {
-        cells: ["3. Provider verification", "CI của provider", "Replay request vào provider thật"],
-        why: "Đạt nếu response chứa **ít nhất** dữ liệu consumer cần; provider state dựng dữ liệu trước mỗi interaction.",
-      },
-      {
-        cells: ["4. `can-i-deploy` trước deploy", "Pipeline deploy", "Exit 0 mới deploy"],
-        why: "Kiểm phiên bản sắp deploy đã được xác minh với các phiên bản đang chạy ở môi trường đích (https://docs.pact.io/pact_broker/can_i_deploy).",
-      },
-    ],
-  },
-  points: [
-    {
-      t: "**Chỉ phần consumer thực sự dùng** mới được kiểm. Field không consumer nào đọc thì provider xoá được mà không đỏ test.",
-      why: "Contract của provider hình thành từ kỳ vọng của consumer (https://martinfowler.com/articles/consumerDrivenContracts.html).",
     },
     {
-      t: "**Bắt được** đổi tên field, đổi kiểu, xoá endpoint, đổi status code. Unit test không bắt được vì mỗi bên tự mock bên kia.",
-      why: "Mock tự viết ghi giả định của một phía; contract buộc phía kia xác minh giả định đó.",
-    },
-    {
-      t: "**Không bắt được** lỗi nghiệp vụ trong provider, hiệu năng, cấu hình mạng. Pact là \"contract by example\", không phải đặc tả đầy đủ.",
-      why: "Richardson: test có thể xanh mà ứng dụng vẫn hỏng ở production.",
-    },
-    {
-      t: "Contract test **thay phần lớn** E2E, không thay hết: giữ vài smoke test luồng quan trọng nhất.",
-      why: "Contract kiểm từng cặp service; vài luồng xuyên suốt vẫn cần một lần chạy thật.",
-    },
-    {
-      t: "Message bất đồng bộ cũng kiểm được: consumer khai báo hình dạng event cần, producer xác minh event mình phát.",
-      why: "Pact gọi đây là message pact, cho kiến trúc tích hợp bất đồng bộ (https://docs.pact.io/getting_started/how_pact_works). Xem `event-driven-architecture`.",
+      title: "Điểm cần nhớ",
+      points: [
+        {
+          t: "**Chỉ kiểm phần consumer dùng** — field không consumer nào đọc thì provider xoá được mà không đỏ test.",
+          why: "Contract của provider hình thành từ kỳ vọng của consumer (https://martinfowler.com/articles/consumerDrivenContracts.html).",
+        },
+        {
+          t: "**Bắt được lệch hợp đồng** — đổi tên field, đổi kiểu, xoá endpoint, đổi status code.",
+          why: "Unit test không bắt được vì mỗi bên tự mock bên kia. Mock tự viết ghi giả định của một phía; contract buộc phía kia xác minh giả định đó.",
+        },
+        {
+          t: "**Giới hạn** — không bắt được lỗi nghiệp vụ trong provider, hiệu năng, cấu hình mạng.",
+          why: "Pact là \"contract by example\", không phải đặc tả đầy đủ. Richardson: test có thể xanh mà ứng dụng vẫn hỏng ở production.",
+        },
+        {
+          t: "**Thay phần lớn E2E** — giữ vài smoke test cho luồng quan trọng nhất.",
+          why: "Contract kiểm từng cặp service; vài luồng xuyên suốt vẫn cần một lần chạy thật.",
+        },
+        {
+          t: "**Kiểm cả message bất đồng bộ** — consumer khai báo hình dạng event cần, producer xác minh event mình phát.",
+          why: "Pact gọi đây là message pact, cho kiến trúc tích hợp bất đồng bộ (https://docs.pact.io/getting_started/how_pact_works). Xem `event-driven-architecture`.",
+        },
+      ],
     },
   ],
   tips: [

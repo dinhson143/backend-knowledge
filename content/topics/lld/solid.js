@@ -55,7 +55,6 @@ BK.topic({
       },
     ],
   },
-  points: [],
   cards: [
     [
       "OCP thường hiện thực bằng pattern nào?",

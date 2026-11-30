@@ -1,0 +1,7559 @@
+{
+ "delivery": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "khung 6 bước phỏng vấn, đi theo thứ tự"
+  }
+ ],
+ "networking": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "giao thức và khái niệm mạng cùng loại dạng 'Tên — nghĩa'"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "api-design": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "data-modeling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm flow:true",
+   "reason": "các bước 1 tới 6 của quy trình mô hình hoá dữ liệu"
+  }
+ ],
+ "indexing": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "caching": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "cache-aside, eviction, stampede, hot key là khái niệm ngang hàng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "sharding": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "partitioning ngang/dọc, thách thức là khái niệm ngang hàng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "consistent-hashing": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "mục tiêu, virtual nodes, replication là khái niệm ngang hàng"
+  }
+ ],
+ "cap": [
+  {
+   "section": "Khi mạng đứt thì chuyện gì xảy ra",
+   "part": "points",
+   "current": "flow",
+   "layout": "flow",
+   "change": null
+  },
+  {
+   "section": "Nguyên lý và mở rộng của CAP",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Các mức consistency",
+   "part": "table",
+   "current": "flow-bảng",
+   "layout": "bảng-so-sánh",
+   "change": "bỏ as:\"flow\"",
+   "reason": "các mức consistency là các lựa chọn so sánh theo đảm bảo và ví dụ, không phải bước"
+  }
+ ],
+ "numbers": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "core-db": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "bốn chữ ACID là bốn khái niệm ngang hàng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Isolation levels",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "blob": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "durability, scalability, security là thuộc tính ngang hàng"
+  }
+ ],
+ "pattern-blobs": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "xin upload, cấp URL, gửi byte, báo xong: đường upload"
+  }
+ ],
+ "search": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "inverted index, tokenization, stemming, fuzzy là thuật ngữ ngang hàng"
+  }
+ ],
+ "pattern-proximity": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Điểm tĩnh hay điểm di chuyển",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "queue": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "usage, ordering, retry, DLQ, backpressure là khái niệm ngang hàng"
+  }
+ ],
+ "streams": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "khái niệm stream ngang hàng (khác queue, compaction, event sourcing)"
+  }
+ ],
+ "dist-lock": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dist-cache": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "write strategy, invalidation, eviction là khái niệm ngang hàng"
+  }
+ ],
+ "lb-gateway-cdn": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "các loại LB và thuật toán là liệt kê loại"
+  }
+ ],
+ "patterns": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "tên pattern ngang hàng, mỗi cái một định nghĩa"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "kafka": [
+  {
+   "section": "Mô hình tư duy",
+   "part": "table",
+   "current": "flow-bảng",
+   "layout": "bảng",
+   "change": "bỏ as:\"flow\"",
+   "reason": "định nghĩa các khái niệm Broker, Topic, Partition, Offset: liệt kê, không nối tiếp; đường đi đã có ở 'Đường ghi/Đường đọc'"
+  },
+  {
+   "section": "Đường ghi: producer → broker",
+   "part": "points",
+   "current": "flow",
+   "layout": "flow",
+   "change": null
+  },
+  {
+   "section": "Đường ghi: producer → broker",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Đường đọc: consumer group",
+   "part": "points",
+   "current": "flow",
+   "layout": "flow",
+   "change": null
+  },
+  {
+   "section": "Vận hành consumer group",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Delivery semantics",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Lưu trữ: retention và compaction",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Vì sao Kafka nhanh",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Câu hỏi hay bị hỏi sâu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kafka hay lựa chọn khác?",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "apache-flink": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "redis": [
+  {
+   "section": "Cấu trúc dữ liệu → bài toán",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Vì sao nhanh và atomic",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Pattern hay dùng trong phỏng vấn",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "TTL & eviction",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "TTL & eviction",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Persistence",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "High availability & scale",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Câu hỏi hay bị hỏi sâu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Redis hay lựa chọn khác?",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Redis hay lựa chọn khác?",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "tech-cheatsheet": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "bigdata-ds": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bỏ",
+   "change": "xoá points rỗng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "replication": [
+  {
+   "section": "Các công nghệ đã học replicate thế nào",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ba mô hình replication",
+   "part": "table",
+   "current": "flow-bảng",
+   "layout": "bảng-so-sánh",
+   "change": "bỏ as:\"flow\"",
+   "reason": "ba mô hình replication so sánh theo ai nhận ghi, hợp khi, cái giá"
+  },
+  {
+   "section": "Đồng bộ hay bất đồng bộ trong PostgreSQL",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Replica lag làm đọc sai",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Chữa read-your-writes bằng LSN (PostgreSQL 19)",
+   "part": "points",
+   "current": "flow",
+   "layout": "flow",
+   "change": null
+  },
+  {
+   "section": "Failover",
+   "part": "points",
+   "current": "flow",
+   "layout": "flow",
+   "change": null
+  },
+  {
+   "section": "Split brain",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Quorum và xung đột khi nhiều nơi cùng ghi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Replication không thay backup",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "resilience": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "idempotency": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "pattern-multi-step": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Orchestration hay choreography",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "pattern-scaling-reads": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn tầng theo dữ liệu",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "pattern-scaling-writes": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn theo dạng tải ghi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "pattern-realtime": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn kênh",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "pattern-long-tasks": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "nhận việc, queue, worker, báo trạng thái: đường đi của một job"
+  },
+  {
+   "section": "Báo trạng thái cho client",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "wf-chain": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Cùng ý, khác tên",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "wf-fan-out-fan-in": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Cùng ý, khác tên",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "wf-map-batch": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Cùng ý, khác tên",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "wf-branch-wait": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chờ bằng gì",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "wf-dag": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "DAG pipeline hay workflow nghiệp vụ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "outbox-cdc": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "durable-execution": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Các lựa chọn",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "job-scheduling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "temporal": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "observability": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Mỗi số 9 cho phép bao nhiêu thời gian lỗi (kỳ 30 ngày)",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Log ở mức code",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "incident-response": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "db-isolation-anomalies": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Anomaly nào, chặn bằng gì",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "auth": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn luồng OAuth 2.0 / OIDC theo loại client",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "authz-models": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "db-query-tuning": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Quy trình sửa một truy vấn chậm",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "flow",
+   "change": "thêm flow:true",
+   "reason": "5 bước sửa truy vấn chậm đã đánh số"
+  }
+ ],
+ "db-join-algorithms": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: so plan và kiểm tra thống kê (PostgreSQL)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "id-generation": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "multi-region": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "db-locking": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "consensus": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Consensus dùng ở đâu",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "zookeeper-etcd": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "pattern-contention": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn cái nào",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "vector-search": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "graph-db": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: cùng một ý, hai ngôn ngữ",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Duyệt đồ thị bằng SQL, có chặn vòng",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "deployment-safety": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "sync-vs-async-comm": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn theo từng bước của một luồng nghiệp vụ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "service-discovery": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Client-side discovery tối giản (Python)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "rate-limiting": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Token bucket và sliding window counter (Python, một process)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "api-gateway-bff": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "API composition có timeout và response một phần (Python asyncio)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Gateway, load balancer, service mesh: đừng nhầm",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "service-decomposition": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "strangler-fig": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "bốn giai đoạn chuyển hệ cũ sang mới theo thứ tự"
+  }
+ ],
+ "service-mesh": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "event-driven-architecture": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "cqrs": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "contract-testing": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "bốn bước Pact nối tiếp (consumer test, đẩy pact, verify, can-i-deploy)"
+  }
+ ],
+ "twelve-factor-config": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "ml-basics-for-swe": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: precision và recall đổi theo ngưỡng (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "ml-serving": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: micro-batcher bằng asyncio (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "llm-app-architecture": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "chunk, embed, retrieve, augment: pipeline RAG"
+  },
+  {
+   "section": "Stream SSE trông thế nào",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Stream SSE trông thế nào",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "secrets-management": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "vòng đời secret: tạo, cấp, xoay, thu hồi"
+  }
+ ],
+ "db-sql-handwriting": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: ba câu hay gặp",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "storage-engines": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "db-mvcc": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: đọc không chờ ghi (PostgreSQL, hai session)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "nosql-data-modeling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: đơn hàng của user, mới nhất trước",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Partition key nào gây hot partition?",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "postgresql": [
+  {
+   "section": "MVCC và VACUUM",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiểm tra bảng phình và wraparound",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Chọn loại index",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Chọn loại index",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Replication và giới hạn scale",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Replication và giới hạn scale",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "dist-failure-models": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "linearizability": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Linearizable khác serializable",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Làm read-your-writes khi đọc từ replica",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Vì sao linearizable chậm và cái gì cần nó",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "crdt-conflict-resolution": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "gossip-failure-detection": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "dynamodb": [
+  {
+   "section": "Mô hình dữ liệu và giới hạn",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Mô hình dữ liệu và giới hạn",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "GSI hay LSI",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "GSI hay LSI",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Query một GSI, điểm cao nhất trước",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Capacity, hot partition, transaction, stream",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Khi nào không chọn DynamoDB",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "cassandra": [
+  {
+   "section": "Ring, replication, consistency level",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Ring, replication, consistency level",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Đường ghi, đường đọc, sửa lệch",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường",
+   "reason": "đường ghi và đường đọc mỗi cái là một ý; nếu viết lại nên tách flow cho đường ghi"
+  },
+  {
+   "section": "Thiết kế bảng theo query",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Ví dụ CQL: tin nhắn của một cuộc chat, chia theo tháng",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Tombstone",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "distributed-transactions": [
+  {
+   "section": "2PC chạy thế nào",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "2PC chạy thế nào",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "thêm as:\"flow\" và flow:true",
+   "reason": "2PC có hai pha nối tiếp (prepare rồi commit)"
+  },
+  {
+   "section": "2PC trong PostgreSQL",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "2PC trong PostgreSQL",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Spanner: 2PC trên nhóm Paxos và TrueTime",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Giữa các service: saga thay 2PC",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Giữa các service: saga thay 2PC",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "olap-columnar": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Đưa dữ liệu sang kho analytics",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Đưa dữ liệu sang kho analytics",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "time-series-db": [
+  {
+   "section": "Prometheus lưu thế nào",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường",
+   "reason": "đường lưu mẫu (memory, WAL, khối 2 giờ) có thứ tự nhưng chung với retention: tách khi viết lại"
+  },
+  {
+   "section": "High cardinality",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Giữ dữ liệu 1 năm mà không phình",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Vì sao không lưu metric vào PostgreSQL thường",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "elasticsearch": [
+  {
+   "section": "Shard, replica, đường ghi và đọc",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường",
+   "reason": "đường ghi và đọc là hai ý, chưa đủ bước để thành flow"
+  },
+  {
+   "section": "Refresh: vì sao ghi xong chưa tìm thấy",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Mapping và relevance",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Chọn số shard",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Đồng bộ DB với ES",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Đồng bộ DB với ES",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "batch-processing": [
+  {
+   "section": "MapReduce",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "flow",
+   "change": "thêm flow:true",
+   "reason": "Map rồi Shuffle rồi Reduce; Combiner là tối ưu, nên tách thành ý riêng"
+  },
+  {
+   "section": "Spark: transformation, action, shuffle",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Ví dụ PySpark: đếm lượt xem theo video",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Data skew",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Batch hay stream",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Batch hay stream",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "data-pipelines": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "lld-delivery": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "Requirements, Entities, Class Design, Implementation theo thứ tự"
+  }
+ ],
+ "oop-pillars": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "bốn trụ cột OOP ngang hàng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "ood-uml-diagrams": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Sequence diagram",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Viết bằng chữ khi phỏng vấn online: Mermaid class diagram",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Viết bằng chữ khi phỏng vấn online: Mermaid class diagram",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Mermaid sequence diagram",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Mermaid sequence diagram",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "solid": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bỏ",
+   "change": "xoá points rỗng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "principles-other": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "KISS, YAGNI, DRY, SoC là nguyên tắc ngang hàng"
+  }
+ ],
+ "patterns-gof": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "ood-state-machine": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Thang máy: cùng cách, thêm guard",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Code: bảng chuyển trạng thái trong Python",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Code: bảng chuyển trạng thái trong Python",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Chặn chuyển sai khi nhiều request cùng lúc",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Chặn chuyển sai khi nhiều request cùng lúc",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bảng chuyển hay State pattern",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "concurrency": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "các nhóm mối quan tâm và điều kiện deadlock là liệt kê khái niệm"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "lld-problems-list": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bỏ",
+   "change": "xoá points rỗng"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "mc-machine-coding-round": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "khung giờ theo giai đoạn nối tiếp"
+  },
+  {
+   "section": "Khung mẫu chạy được: Parking Lot rút gọn (một file, có test)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Khi interviewer đổi đề",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "net-url-to-page": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "từ nhập URL tới vẽ trang là chuỗi bước 1–8"
+  }
+ ],
+ "beh-star-stories": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "S, T, A, R là thứ tự kể"
+  },
+  {
+   "section": "Chọn câu chuyện nào",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Ngân hàng câu chuyện: một bảng chéo",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Ngân hàng câu chuyện: một bảng chéo",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ mẫu ngắn",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "beh-common-questions": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ba câu trả lời mẫu (rút gọn)",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Câu hỏi đào sâu nên chuẩn bị sẵn",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Không có câu chuyện phù hợp thì sao",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "beh-project-deep-dive": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "thứ tự kể một dự án (bối cảnh, kiến trúc, vai trò, quyết định)"
+  },
+  {
+   "section": "Các con số nên thuộc về hệ thống của bạn",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "bốn nhóm con số (tải, dữ liệu, chất lượng, con người) ngang hàng"
+  },
+  {
+   "section": "Ví dụ khung: chuyển gửi thông báo sang queue",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Khi bị hỏi tới chỗ bạn không biết",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Bảo mật thông tin",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "beh-interview-process": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Cấp độ đổi kỳ vọng thế nào",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "beh-self-intro": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "khung giới thiệu 2 phút nói theo thứ tự"
+  },
+  {
+   "section": "Ví dụ khung 2 phút của một kỹ sư backend",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "flow",
+   "change": "thêm flow:true",
+   "reason": "ví dụ 2 phút nói theo thứ tự nền tảng, điểm nổi bật, vì sao hợp"
+  },
+  {
+   "section": "Câu hỏi ngược cho interviewer",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "beh-senior-signals": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bốn loại chuyện cần có",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "bốn loại chuyện (scope, ảnh hưởng, mentoring, quyết định) ngang hàng"
+  },
+  {
+   "section": "Câu luyện (site tự soạn)",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "container-basics": [
+  {
+   "section": "Container và VM",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Namespace: process thấy gì",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Cgroup: dùng được bao nhiêu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Image, layer và container layer",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Chuẩn OCI và ai chạy container",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Bảo mật ở mức cần nói trong phỏng vấn",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dockerfile": [
+  {
+   "section": "Dockerfile mẫu, từng dòng",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "File .dockerignore đi kèm",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Những lỗi hay gặp và cách sửa",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "HEALTHCHECK và tín hiệu dừng",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Quy trình build lại và cache",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "k8s-core": [
+  {
+   "section": "Kiến trúc: control plane và node",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Reconcile loop: khai báo thay vì ra lệnh",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường",
+   "reason": "reconcile là vòng lặp; hiện mỗi ý là một khía cạnh, giữ danh sách"
+  },
+  {
+   "section": "Pod: đơn vị chạy nhỏ nhất",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Deployment → ReplicaSet → Pod",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Service: địa chỉ ổn định cho một nhóm pod",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ingress hay Gateway API",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "ConfigMap và Secret",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Namespace và RBAC",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Các workload khác",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "ecs": [
+  {
+   "section": "Khái niệm cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Fargate hay EC2?",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Networking, deploy, scaling",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "eks": [
+  {
+   "section": "Kiến trúc: control plane và data plane",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Object Kubernetes: phần riêng trên AWS",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Object Kubernetes: phần riêng trên AWS",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Networking & phân quyền",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Scaling 2 lớp: pod và node",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Cái giá vận hành",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Câu hỏi hay bị hỏi sâu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "ecs-vs-eks": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Tình huống → lựa chọn",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Trả lời trong phỏng vấn",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "k8s-operations": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Manifest mẫu: Deployment + HPA + PDB",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "StatefulSet: khi mỗi pod có danh tính và dữ liệu riêng",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "image-delivery": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "build, tag, push, scan: pipeline giao image"
+  },
+  {
+   "section": "Pipeline tối giản (shell, chạy trong CI)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "code-architecture": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Hexagonal, Onion, Clean khác nhau ở đâu?",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "Hexagonal, Onion, Clean là ba đối tượng so sánh theo cùng tiêu chí"
+  },
+  {
+   "section": "Cấu trúc thư mục ví dụ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Chọn thế nào",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "system-architecture": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Những điều hay bị hỏi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dev-methods": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chúng kết hợp với nhau thế nào",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "DDD: các khái niệm cần biết",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Không phải phương pháp code nhưng hay bị hỏi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "Agile, XP, Pair, Trunk-based là liệt kê thuật ngữ"
+  }
+ ],
+ "bigo": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "dsa-recursion": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: đệ quy chia đôi (lũy thừa nhanh) và memo",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: đổi đệ quy sang vòng lặp bằng stack tự quản",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "ds": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "danh sách cấu trúc dữ liệu, mỗi cái một mô tả"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "dsa-arrays-hashing": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: tra phần bù (Two Sum)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: nhóm theo key (Group Anagrams) và đếm tần suất",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: tập đã gặp (Longest Consecutive Sequence)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-linked-list": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: node, đảo list, ghép hai list đã sắp",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: xoá node thứ n từ cuối (dummy + hai con trỏ)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-stack-monotonic": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: stack cho ngoặc lồng nhau",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: monotonic stack giảm dần (next greater element)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: monotonic stack tăng dần (Largest Rectangle in Histogram)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-heap-topk": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: top-K bằng min-heap cỡ k",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: K-way merge (trộn k linked list đã sắp)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: median của luồng số bằng hai heap",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "algo": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "bảng",
+   "change": "chuyển points thành table (Khái niệm | Là gì)",
+   "reason": "danh sách thuật toán, mỗi cái một mô tả"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "dsa-trees": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: DFS đệ quy (chiều cao)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: BFS theo tầng",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: kiểm tra BST bằng khoảng (lo, hi)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: LCA của binary tree",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: inorder lặp (nhỏ thứ k trong BST)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-trie": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: trie với insert, search, starts_with và autocomplete",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp (L = độ dài từ, N = tổng ký tự đã thêm)",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-two-pointers": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: hai đầu đi vào (tổng hai số trên mảng đã sắp)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: 3-sum (cố định một số + hai đầu, bỏ trùng)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: nhanh–chậm (phát hiện cycle)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: đọc–ghi tại chỗ (xoá trùng trên mảng đã sắp)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-sliding-window": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: co giãn — đoạn dài nhất hợp lệ",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: co giãn — đoạn ngắn nhất chứa đủ (minimum window)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: cố định k — max của mỗi cửa sổ bằng deque đơn điệu",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-sorting": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: sort nhiều key, ổn định, và hàm so sánh",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: merge sort (ổn định, O(n log n))",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: counting sort cho miền nhỏ (Sort Colors)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-binary-search-answer": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: chỉ số đầu tiên thoả điều kiện, khoảng [lo, hi)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: cực tiểu hoá giá trị lớn nhất (Capacity To Ship Packages)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-intervals": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: gộp khoảng",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: số phòng họp tối thiểu bằng sweep line",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: bỏ ít khoảng nhất (greedy theo cuối khoảng)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-backtracking": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: tập con và hoán vị (chọn, đệ quy, bỏ chọn)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: tổ hợp có tổng, cắt nhánh sớm (Combination Sum)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: tập con khi input có trùng (Subsets II)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-graphs": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: BFS trên grid (đếm đảo)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: topological sort (Kahn) — có học hết được không",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: union-find (cạnh thừa tạo cycle)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: Dijkstra với heapq",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-dp": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: memoization và tabulation (House Robber)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: unbounded knapsack (Coin Change)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: 0/1 knapsack (Partition Equal Subset Sum)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: 2D trên hai chuỗi (LCS và Edit Distance)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: LIS — O(n²) DP và O(n log n) với `bisect`",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Độ phức tạp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "dsa-design-ds": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Template: LRU cache bằng `OrderedDict`",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: LRU cache tự viết (dict + doubly linked list có sentinel)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: min stack",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: hit counter (cửa sổ 300 giây)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: LFU cache O(1)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Template: insert / delete / get random O(1)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lỗi hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "math-probability": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: xác suất trùng và reservoir sampling (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "os-process-lifecycle": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "fork, execve, waitpid, exit là vòng đời process"
+  },
+  {
+   "section": "Trên Linux và trong các ngôn ngữ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "thr-thread-vs-process": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Mỗi ngôn ngữ chọn gì",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "os-context-switch": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Giảm context switch trong thực tế",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "os-memory-layout": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Mỗi ngôn ngữ đặt dữ liệu ở đâu",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "os-virtual-memory": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Tác động thực tế lên backend",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "os-syscall-kernel-mode": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "một syscall đi qua wrapper, vào kernel, đổi ngữ cảnh, làm việc, quay về"
+  },
+  {
+   "section": "Đo: ghi từng byte có và không có buffer",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Đo: ghi từng byte có và không có buffer",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "os-scheduling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn công cụ theo triệu chứng",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "code-memory-gc": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Refcount và vòng tham chiếu, chạy thử",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Refcount và vòng tham chiếu, chạy thử",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "thr-io-vs-cpu-bound": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn công cụ theo tải (Python)",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "thr-thread-pool": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Python: pool có backpressure",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "io-connection-pool": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: pool tối giản bằng queue, thấy leak làm pool cạn",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "thr-green-threads": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "So sánh nhanh khi phỏng vấn",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "thr-goroutine-channel": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Pipeline có fan-out, fan-in và huỷ bằng context (theo go.dev/blog/pipelines)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "os-file-descriptors": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Chẩn đoán \"too many open files\"",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "io-blocking-models": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Một event loop tối giản bằng `selectors` (Python)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "io-epoll-kqueue": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Vòng lặp edge-triggered (C, Linux)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "io-reactor-proactor": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Reactor tối giản với Python `selectors`",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "io-buffering-fsync": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "đường ghi từ buffer thư viện qua page cache xuống đĩa"
+  },
+  {
+   "section": "Database chọn mức bền thế nào",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ghi file an toàn khi mất điện",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "os-ipc": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: pipe và shared memory bằng stdlib Python (chạy cả trên Windows)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "os-signals-shutdown": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường",
+   "reason": "ý đầu là chuỗi dừng pod (preStop, TERM, grace, KILL): tách thành section flow riêng khi viết lại"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Python: dừng gọn một worker asyncio",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "conc-race-condition": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Python: sai và sửa",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "conc-livelock-starvation": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "conc-atomic-cas": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Chọn công cụ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "conc-memory-model": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Python: publish dữ liệu bằng `threading.Event` thay vì cờ tự chế",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bạn cần gì → dùng gì",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "conc-monitor-rwlock": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Lock striping: N lock cho một map lớn",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "conc-thread-safe-collections": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Python: đếm theo key có lock, duyệt trên bản sao",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "conc-producer-consumer": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Bounded blocking queue: một lock, hai condition, `put` có timeout và `close()`",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Producer có timeout, dừng bằng `Queue.shutdown()` (Python 3.13+)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "conc-parallelism-amdahl": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Tính trần tăng tốc",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "conc-classic-problems": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "In theo lượt: N thread luân phiên (Print in Order, FooBar)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Producer–consumer với `queue.Queue` và sentinel",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bounded blocking queue tự viết: một lock, hai condition",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Readers–writers lock (ưu tiên writer) từ `Condition`",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Dining philosophers: lock ordering",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Rate limiter thread-safe (token bucket, đồng hồ tiêm vào để test)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Bài LeetCode tiêu biểu (mục Concurrency)",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "conc-testing-debugging": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Stress test lộ check-then-act, kèm dump khi treo",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "async-concurrency-models": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Chọn mô hình cho một service",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "async-event-loop": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "một vòng event loop: chờ I/O, đưa vào ready queue, chạy"
+  },
+  {
+   "section": "Event loop trong các runtime",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Event loop trong các runtime",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "async-callback-promise-await": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Cùng một việc, ba cách viết (Python)",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "async-microtask-queue": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Đoán thứ tự (chạy bằng `node file.cjs`)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "async-coroutine": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Coroutine trong các ngôn ngữ",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Coroutine trong các ngôn ngữ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "async-future-combinators": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Python: `gather` để việc khác chạy tiếp, lấy thành công đầu tiên rồi huỷ phần thừa",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "async-error-handling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Python: fire-and-forget có chủ và gom lỗi từ TaskGroup",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "async-cancellation-timeout": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ba mẫu hay dùng",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "async-structured-concurrency": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Python: một con lỗi, anh em bị huỷ, không task nào sót",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "async-backpressure": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Dấu hiệu thiếu backpressure",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "async-blocking-in-loop": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: đo độ trễ của loop khi chặn, khi dùng to_thread, khi dùng process pool",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: chia nhỏ vòng lặp trong Node.js và đo event loop delay",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "async-sync-primitives": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Python: race qua `await`, sửa bằng Lock, và single-flight",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "conc-actor-model": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Python asyncio: actor với mailbox có giới hạn",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "net-tcp-deep": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ước lượng: một kết nối đi nhanh tới đâu?",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Ví dụ: tuỳ chọn socket hay dùng (Python)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "net-http-versions": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ảnh hưởng tới thiết kế backend",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "net-tls": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "bắt tay TLS 1.3 là chuỗi tin nhắn đánh số"
+  },
+  {
+   "section": "Ví dụ: context TLS phía client và phía server mTLS (Python `ssl`)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "hw-numbers-float": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: float, Decimal và integer trong Python",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "net-dns-deep": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: tra cứu bằng dig",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "net-sockets": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: xem các giới hạn trên Linux",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "net-http-semantics": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Cache-Control hay dùng",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "net-cors-cookies": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "hw-text-encoding": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: đếm và chuẩn hoá trong Python",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "pl-compile-vs-interpret": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: một dòng Python đi qua AST rồi bytecode",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "pl-parsing-ast": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: calculator bằng recursive descent",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "sec-crypto-primitives": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: thư viện chuẩn Python (hashlib, hmac, secrets)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: AEAD và chữ ký bằng thư viện `cryptography` (cài từ PyPI)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "sec-web-attacks": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: chặn SSRF tới địa chỉ không public (Python)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "hw-cpu-execution": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: mô phỏng bộ đoán nhánh (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "pl-regex-automata": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: đếm bước backtracking và mô phỏng automaton (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "pl-linking-loading": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: đọc tag của wheel và hậu tố extension (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "sec-threat-modeling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "net-ip-subnet-nat": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: chia VPC /16 thành subnet /24 (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "tools-unix-shell": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: top IP trong access log (bash, GNU coreutils)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-interview-communication": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "nhịp 4 bước của một bài code"
+  },
+  {
+   "section": "Câu nói mẫu theo tình huống",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Checklist trước khi nói \"xong\"",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "code-language-choice": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "8 cấu trúc phải thuộc, theo ngôn ngữ",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "code-clean-naming": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Trước và sau khi tách",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "code-error-handling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ Python: từ nuốt lỗi tới xử lý đúng",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "code-defensive-validation": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: parse ở biên thành kiểu có invariant",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-immutability": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ Python: aliasing bug và cách sửa",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-fp-vs-oop": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: kế thừa sang composition và pure function",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-api-design-code": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: đổi chữ ký mà không vỡ caller",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-testing-fundamentals": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Test double: năm loại",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ Python: fake thay vì mock",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-testable-design": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: từ phụ thuộc cứng sang inject",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-debugging": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "đọc lỗi, tái hiện, thu hẹp, giả thuyết: quy trình debug"
+  },
+  {
+   "section": "Bẫy hay gặp",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  }
+ ],
+ "code-refactoring": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: Extract Function có test chốt hành vi",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-review": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "code-complexity-perf": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: đo trước, đổi cấu trúc dữ liệu, đo lại",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "code-secure-coding": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ Python: SQL injection và cách chặn",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-object-model": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Bảng mutable / immutable hay gặp",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "py-builtin-types-complexity": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Chọn cấu trúc theo câu hỏi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "py-data-model": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "py-scope-closures": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "py-iterators-generators": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "itertools và built-in lazy hay dùng",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "py-decorators": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Decorator đo thời gian",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "functools.cache và lru_cache",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "py-context-managers": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "@contextmanager cho transaction",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-exceptions": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "raise from, from None, except*",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-pitfalls": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  }
+ ],
+ "py-coding-stdlib": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Top-K, max-heap, BFS và bisect",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-idioms": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "match, walrus, zip strict",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-classes-mro": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Kim cương, super() và class attribute",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-descriptors-properties": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "thứ tự tra cứu thuộc tính obj.x (bước 1, 2, 3, 4)"
+  },
+  {
+   "section": "Descriptor kiểm giá trị, property, __slots__",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-dataclasses": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "dataclass, NamedTuple, TypedDict",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-abc-protocols": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "ABC, Protocol và Mapping",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-typing": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Hint không kiểm, generic, annotation lười",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-memory-gc": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Refcount giải phóng ngay, vòng tham chiếu chờ GC",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Cache không giữ object sống: WeakValueDictionary",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Tìm chỗ phình bộ nhớ: so hai snapshot tracemalloc",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-cpython-execution": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "flow",
+   "change": "chuyển vào sections, thêm as:\"flow\" và flow:true",
+   "reason": "parse, compile, cache, eval: pipeline thực thi"
+  },
+  {
+   "section": "dis, specialize, .pyc và JIT",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-import-system": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Import vòng: import a chạy, from ... import lỗi",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Lazy import (3.15, chưa chạy trên máy viết bài)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "thr-gil": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Đo GIL: CPU-bound với thread, process; I/O-bound với thread",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-threading-multiprocessing": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Start method: process con được tạo thế nào",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Producer–consumer bằng threading và queue.Queue",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "ProcessPoolExecutor với start method tường minh",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-asyncio": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "await tuần tự, Task đồng thời",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "gather với TaskGroup khi một việc lỗi",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Giới hạn 3 request đồng thời, mỗi request tối đa 0,5 s",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-asyncio-pitfalls": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Debug mode bắt lời gọi blocking",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Task lỗi không ai await",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Huỷ to_thread không dừng thread",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-packaging-env": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Tạo venv và kiểm tra đang ở trong venv",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "pyproject.toml của một service",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Script một file có khai báo dependency",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-pytest": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Fixture: setup, teardown, fixture gọi fixture",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Fixture: setup, teardown, fixture gọi fixture",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "parametrize: một test, nhiều bộ dữ liệu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "parametrize: một test, nhiều bộ dữ liệu",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Patch đúng chỗ: tên được tra cứu ở đâu",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Patch đúng chỗ: tên được tra cứu ở đâu",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "unittest.mock: những gì hay dùng",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "unittest.mock: những gì hay dùng",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-profiling": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "timeit: x in list với x in set",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "cProfile: tìm hàm tự tốn thời gian",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "tracemalloc: dòng nào cấp phát nhiều nhất",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-performance": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Cùng một phép tính, bốn cách viết",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-wsgi-asgi": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Worker model: một request đang chờ I/O chiếm gì?",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "WSGI app tối giản (chỉ stdlib)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "ASGI app tối giản",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "ASGI app tối giản",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Một lệnh blocking chặn cả worker ASGI",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-fastapi": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Lifespan, Depends có yield, Pydantic model",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Lifespan, Depends có yield, Pydantic model",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Pydantic v2: validate, chuẩn hoá, báo lỗi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Pydantic v2: validate, chuẩn hoá, báo lỗi",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Test: TestClient và dependency_overrides",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Test: TestClient và dependency_overrides",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-django": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Transaction trong Django",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "N+1 và cách sửa",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "atomic lồng nhau, khoá dòng và on_commit",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Middleware đo thời gian request",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-sqlalchemy": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Connection pool (QueuePool)",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Session theo request, pool cấu hình rõ",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "AsyncSession: nạp trước, không lazy load",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-task-queues": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Task chịu được worker chết",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  },
+  {
+   "section": "Canvas: chain, group, chord, errback",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-metaprogramming": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  },
+  {
+   "section": "Ví dụ: model khai báo cột bằng class attribute (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-subinterpreters": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng-so-sánh",
+   "change": "tuỳ chọn compare:true khi renderer có kiểu F"
+  },
+  {
+   "section": "Ví dụ: interpreter phụ, Queue và pool (Python 3.14)",
+   "part": "code",
+   "current": "code",
+   "layout": "code",
+   "change": null
+  }
+ ],
+ "py-code-quality": [
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "points",
+   "current": "rail-chấm",
+   "layout": "danh sách",
+   "change": "renderer: points không flow = danh sách thường"
+  },
+  {
+   "section": "Kiến thức cốt lõi",
+   "part": "table",
+   "current": "bảng",
+   "layout": "bảng",
+   "change": null
+  }
+ ],
+ "p/bitly": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/ticketmaster": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/dropbox": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/whatsapp": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/uber": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/news-feed": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/rate-limiter": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/ad-click": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/top-k": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/web-crawler": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/yelp": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/google-docs": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ],
+ "p/payment": [
+  {
+   "section": "Functional",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "ý ngang hàng, không so sánh"
+  },
+  {
+   "section": "Non-functional (có Vì sao)",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "mỗi NFR một ý có Vì sao"
+  },
+  {
+   "section": "Ước lượng nhanh",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "một đoạn chữ, không phải bảng"
+  },
+  {
+   "section": "Core Entities",
+   "part": "problem",
+   "current": "danh sách",
+   "layout": "danh sách",
+   "change": null,
+   "reason": "chip liệt kê thực thể"
+  },
+  {
+   "section": "API",
+   "part": "problem",
+   "current": "code",
+   "layout": "code",
+   "change": null,
+   "reason": "khối endpoint"
+  },
+  {
+   "section": "High-Level Design (sim)",
+   "part": "problem",
+   "current": "flow",
+   "layout": "flow",
+   "change": null,
+   "reason": "luồng request đi qua các node, đúng kiểu flow"
+  },
+  {
+   "section": "Deep Dives (bad/good/great)",
+   "part": "problem",
+   "current": "bảng-so-sánh",
+   "layout": "bảng-so-sánh",
+   "change": null,
+   "reason": "ba mức đáp án so sánh theo cùng câu hỏi; accordion hiện tại chấp nhận được"
+  }
+ ]
+}

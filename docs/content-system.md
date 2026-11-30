@@ -155,7 +155,7 @@ Kinh nghiệm: mỗi lần review phát hiện một loại lỗi mới, thêm m
 
 ### Section dạng flow (D610)
 
-`sections[]` nhận thêm các trường tuỳ chọn: `intro` (chuỗi, một đoạn dẫn trước rail), `flow: true` (node đánh số, cần ≥ 2 bước, dùng cho đường ghi/đọc/vòng đời/quy trình), `as: "flow"` (bảng `table` có ≥ 2 cột thành node: cột 1 là tên, các cột còn lại là dòng có nhãn cột). Ý trong `points` là chuỗi hoặc `{ t, why, note }`; `t` dạng `**Tiêu đề** — thân` thì tiêu đề thành đầu node. Dữ liệu cũ không cần sửa. Hướng dẫn viết: `docs/writing-flow.md`.
+**Mặc định (D670): `points` không có `flow` là danh sách thường (`<ul>`, nhãn đậm đầu ý, "Vì sao" là dòng phụ dưới ý), không rail. Rail đánh số chỉ khi `flow: true` (bước nối tiếp) hoặc bảng `as: "flow"`; bảng và bảng so sánh vẫn là bảng.** `sections[]` nhận thêm các trường tuỳ chọn: `intro` (chuỗi, một đoạn dẫn trước rail), `flow: true` (node đánh số, cần ≥ 2 bước, dùng cho đường ghi/đọc/vòng đời/quy trình), `as: "flow"` (bảng `table` có ≥ 2 cột thành node: cột 1 là tên, các cột còn lại là dòng có nhãn cột). Ý trong `points` là chuỗi hoặc `{ t, why, note }`; `t` dạng `**Tiêu đề** — thân` thì tiêu đề thành đầu node. Dữ liệu cũ không cần sửa. Hướng dẫn viết: `docs/writing-flow.md`.
 
 ## 7. Quy trình làm việc của dự án
 

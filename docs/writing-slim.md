@@ -14,7 +14,22 @@ Gọn là cách viết, không phải mục tiêu đếm từ. Người học ph
 4. **Không tách một mạch lập luận thành nhiều ý vụn.** Nếu hai ý nối bằng "nên/vì/nhưng", viết chung một ý.
 5. **Giữ giới hạn số lượng** (số ý/topic, tips, cards): chặn nội dung phình, không chặn độ đầy đủ của từng ý.
 
+## Dòng chính cho catch-up, chi tiết ở "Vì sao" (D660)
+
+Site phục vụ **ôn tập nhanh**. Dòng chính (tiêu đề node, thân ý, ô bảng, tldr, tip, card) phải **cô lập** và **cô đọng**; mọi chi tiết thuộc "Vì sao". Phần này ghi đè D590 ở chỗ trần độ dài dòng chính (không nới) và ghi đè phần "chi tiết hơn" của D612: chi tiết nằm ở "Vì sao", không ở dòng chính. Báo cáo và công thức đầy đủ: `docs/proposals/content-review-4.md`.
+
+1. **Cô lập**: đọc một mình vẫn đủ chủ–vị và điều kiện chính. Không "như trên", "bảng dưới", "mục kế"; không mảnh câu ("Giống tên bảng"). Giữ D590 (đủ nghĩa trước).
+2. **Cô đọng**: một ý một câu, câu đầu là kết luận hoặc định nghĩa, động từ rõ, tối đa một cụm đậm cho ý chính.
+3. **Dòng chính chứa**: kết luận/định nghĩa, tên tham số hay điều kiện quyết định nghĩa ("chỉ với `acks=all`"). **Không chứa**: lý do ("vì", "nên"), cơ chế, ví dụ, ngoại lệ, số liệu phụ, URL nguồn dài.
+4. **"Vì sao" viết theo thứ tự**: cơ chế, điều kiện, hệ quả hoặc ngoại lệ, số liệu. Không nhắc lại nguyên văn dòng chính. Bỏ `why` nếu không có gì để thêm.
+
+Trần dòng chính (cảnh báo "catch-up", thay các trần từ của D590 cho dòng chính): tiêu đề node ≤ 6 từ; thân ý ≤ 22 từ (ý không tiêu đề ≤ 25); ô bảng ≤ 15 từ; `tldr.t` ≤ 35 từ; tip ≤ 24 từ; `intro` ≤ 30 từ; đáp án card ≤ 30 từ; `story.*` ≤ 25 từ. Cảnh báo "tự đủ nghĩa": thân dưới 3 từ, hoặc dòng chính trỏ sang mục/ô khác. Cảnh báo "Vì sao mỏng": dòng chính ≥ 15 từ mà `why` < 10 từ.
+
+Trần của "Vì sao" riêng và lỏng hơn: ≤ 5 câu, mỗi câu ≤ 35 từ.
+
 ## Giới hạn theo trường (cảnh báo, trừ mục có ghi "lỗi")
+
+Các trần từ của dòng chính trong bảng này (tldr 45, ý 40, ô 20, card 40, story 30) đã được thay bằng trần catch-up ở trên; `why` theo D660 là ≤ 5 câu, 35 từ mỗi câu.
 
 | Trường | Trần |
 |---|---|
