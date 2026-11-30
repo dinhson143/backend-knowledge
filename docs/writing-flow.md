@@ -99,13 +99,13 @@ Quy tắc lai (một topic có cả hai):
 
 - `intro`: một đoạn (1–2 câu) trước rail. Nói rail này kể chuyện gì và có bao nhiêu bước, hoặc vì sao một số thứ nằm ở mục khác. Không lặp lại tiêu đề section.
 - Node = `t` + `why` + `note?`. `t` có dạng `**Tiêu đề** — thân`. Phần in đậm đầu ý thành tiêu đề node (dấu tách là " — " hoặc ":"), phần sau là thân. Tiêu đề là danh từ hoặc cụm động từ ngắn ("Chọn partition", "Chờ standby áp tới LSN"). Ý chỉ là chuỗi không có " — " thì vẫn render, nhưng không có tiêu đề: chỉ dùng cho ý một câu.
-- Thân 1–3 câu, câu đủ chủ vị, giữ điều kiện, tên tham số và con số.
+- Thân một câu (tối đa hai), câu đủ chủ vị, giữ điều kiện chính; tham số phụ và số liệu phụ xuống `why`.
 - Bảng `as: "flow"`: `head` ≥ 2 cột; `cells[0]` là tên khái niệm (chuỗi, thành tiêu đề), các cột còn lại thành dòng có nhãn là `head[i]`. Vì nhãn là tên cột, đặt tên cột như câu hỏi người học hỏi ("Là gì", "Cần nhớ", "Đảm bảo", "Ví dụ dùng"). `why` đi kèm hàng như cũ. Mỗi ô là một câu hoặc cụm danh từ đọc hiểu được, kết bằng dấu chấm.
 - `flow: true` đi với `as: "flow"` (bảng các bước có số). `as: "flow"` không dùng cho bảng khái niệm hay bảng so sánh (D651).
 
-## 3. Độ dài đủ ý
+## 3. Dòng chính cô đọng và cô lập (D660)
 
-Các ngưỡng từ (ý 40, ô 20, why 30 từ mỗi câu, ...) chỉ là **cảnh báo** (D590). Viết đủ ý trước; cảnh báo vượt ngưỡng chấp nhận được khi mỗi chữ còn gánh nghĩa. Số lượng vẫn là lỗi: `points` ≤ 7, `tips` ≤ 2, `cards` ≤ 3. Cần thêm ý thì tách section, không nhồi vào một danh sách.
+Site phục vụ ôn tập nhanh. Dòng chính (tiêu đề node, thân ý, ô bảng) ngắn, một ý một câu, và **tự đọc hiểu một mình**: đủ chủ ngữ, vị ngữ và điều kiện chính, không cần nhìn ô khác. Trần cảnh báo và mười luật viết nằm ở `docs/writing-slim.md`. Chi tiết (cơ chế, điều kiện phụ, ngoại lệ, số liệu phụ, URL) xuống "Vì sao". Không làm dòng chính dài hơn để cho rõ: viết lại thành câu ngắn đủ nghĩa.
 
 ## 4. Viết "Vì sao"
 
@@ -117,21 +117,20 @@ Tốt (Kafka, node "Gửi kèm producer ID và sequence"):
 
 Không tốt: "Giúp hệ thống hiệu quả hơn." (không có cơ chế), hoặc nhắc lại nguyên ý ở thân bằng chữ khác. Nếu lý do hiển nhiên thì bỏ `why` (node vẫn đẹp); đừng viết cho đủ chỗ. `why` được bật/tắt bằng nút "Giải thích Vì sao" (D593), nên thân phải đứng một mình được.
 
-## 5. Khôi phục chữ từ bản cũ
+## 5. Dùng bản cũ chỉ để kiểm fact
 
-Bản slim đã cắt nhiều chữ. Trước khi viết, lấy bản cũ:
+Khi viết lại một topic, có thể xem bản trước để chắc không mất fact:
 
 ```bash
 git log -p -- content/topics/<track>/<id>.js
 git show 72ca162:content/topics/<track>/<id>.js   # trước slim
-git show 3855561:content/topics/<track>/<id>.js   # slim nhưng chưa nới D590
 ```
 
-Quy trình: (1) đọc bản hiện tại và bản `72ca162`; (2) liệt kê mọi fact, số, tham số, URL của cả hai; (3) viết lại thành node, giữ hết danh sách đó; (4) kiểm lại từng URL nguồn còn trong nội dung; (5) fact chỉ có ở bản cũ mà vẫn đúng thì đưa lại, fact không có nguồn chính thức thì không thêm mới. Có thể WebFetch docs chính thức để kiểm trước khi giữ một con số. Bỏ giọng "→" dày đặc và 「」 của bản cũ, nhưng giữ nghĩa.
+Quy trình: (1) liệt kê fact, số, tham số, URL của bản cũ và bản hiện tại; (2) viết lại dòng chính ngắn và tự đủ nghĩa, đưa chi tiết xuống "Vì sao"; (3) đối chiếu danh sách để không mất fact. **Không** chép lại câu dài của bản cũ vào dòng chính (D660).
 
 ## 6. Việc cấm
 
-- Cắt chữ cho vừa ngưỡng cảnh báo. Ngưỡng không phải chỉ tiêu.
+- Làm dòng chính dài hơn để cho rõ, hoặc cắt giữa câu cho vừa trần: viết lại thành câu ngắn đủ nghĩa, chi tiết xuống `why` (D660).
 - Bỏ fact, số liệu, điều kiện ("từ Kafka 3", "chỉ với `acks=all`", "khi đa số replica lưu") hoặc URL nguồn khi viết lại.
 - Thêm fact không có nguồn chính thức; ghi giá tiền.
 - Mảnh câu trong ô bảng ("Giống tên bảng") và ô cụt 1–3 từ ở cột mô tả.
