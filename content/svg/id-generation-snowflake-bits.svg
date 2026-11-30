@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bố cục 64 bit của Snowflake gốc: 1 bit dư, 41 bit timestamp mili giây (khoảng 69 năm), 10 bit machine id (1024 máy), 12 bit sequence (4096 id mỗi mili giây mỗi máy), kèm ví dụ ba id sinh trong cùng mili giây</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .fx { fill: #e2e8f0; stroke: #94a3b8; }
+      .ft { fill: #e8f0fe; stroke: #3b6fd8; }
+      .fm { fill: #e4f5ef; stroke: #14a37f; }
+      .fs { fill: #fff4e0; stroke: #d97706; }
+      .hb { font-size: 13px; font-weight: 650; text-anchor: middle; }
+      .tb { fill: #1d4ed8; }
+      .tg { fill: #0f7a5f; }
+      .ta { fill: #a15c00; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cb { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1d4ed8; }
+      .cg { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #0f7a5f; }
+      .ca { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #a15c00; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="338" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="27">Snowflake gốc: id 64 bit, mỗi máy tự sinh, không hỏi máy trung tâm.</text>
+
+  <!-- Thanh 64 bit: 1 + 41 + 10 + 12, mỗi bit ≈ 10,9 px -->
+  <rect class="fx" x="30" y="48" width="11" height="44" rx="3"/>
+  <rect class="ft" x="41" y="48" width="448" height="44" rx="3"/>
+  <rect class="fm" x="489" y="48" width="109" height="44" rx="3"/>
+  <rect class="fs" x="598" y="48" width="131" height="44" rx="3"/>
+  <text class="hb tb" x="265" y="68">timestamp</text>
+  <text class="sc" x="265" y="84">41 bit</text>
+  <text class="hb tg" x="543" y="68">machine id</text>
+  <text class="sc" x="543" y="84">10 bit</text>
+  <text class="hb ta" x="663" y="68">sequence</text>
+  <text class="sc" x="663" y="84">12 bit</text>
+
+  <path d="M35,92 L35,108" stroke="#94a3b8" stroke-width="1"/>
+  <text class="s" x="30" y="122">1 bit dư</text>
+  <text class="s" x="30" y="138">(41 + 10 + 12 = 63)</text>
+  <text class="c" x="265" y="116">mili giây tính từ epoch riêng</text>
+  <text class="sc" x="265" y="133">2⁴¹ ms ≈ 69 năm</text>
+  <text class="c" x="543" y="116">cấp cho từng máy</text>
+  <text class="sc" x="543" y="133">2¹⁰ = 1024 máy</text>
+  <text class="c" x="663" y="116">đếm trong cùng ms</text>
+  <text class="sc" x="663" y="133">2¹² = 4096 id/ms/máy</text>
+
+  <!-- Ví dụ -->
+  <rect class="grp" x="16" y="156" width="728" height="112" rx="12"/>
+  <text class="t" x="30" y="178">Ba id sinh trong cùng một mili giây</text>
+  <text class="cb" x="30" y="202">ts = …4711</text><text class="cg" x="140" y="202">machine = 7</text><text class="ca" x="260" y="202">seq = 0</text>
+  <text class="cb" x="30" y="224">ts = …4711</text><text class="cg" x="140" y="224">machine = 7</text><text class="ca" x="260" y="224">seq = 1</text>
+  <text class="cb" x="30" y="246">ts = …4711</text><text class="cg" x="140" y="246">machine = 12</text><text class="ca" x="260" y="246">seq = 0</text>
+  <text class="s" x="370" y="224">Cùng máy, cùng ms: sequence tăng để không trùng.</text>
+  <text class="s" x="370" y="246">Khác máy: machine id khác, không cần phối hợp.</text>
+  <text class="s" x="370" y="202">Hết 4096 sequence trong 1 ms: chờ sang ms kế.</text>
+
+  <!-- Ghi chú -->
+  <text class="t" x="20" y="294">Timestamp nằm ở đầu nên id sinh sau lớn hơn: ghi vào B-Tree dồn về cuối index.</text>
+  <text class="t" x="20" y="314">Đồng hồ lùi thì từ chối sinh id tới khi vượt mốc id cuối, nếu không sẽ trùng.</text>
+  <text class="s" x="20" y="331">Giữa các máy id chỉ gần có thứ tự (k-sorted): Snowflake hứa lệch trong 1 giây.</text>
+</svg>
