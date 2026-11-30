@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi consumer ghi lại đúng request nó gửi và phần response nó dùng; provider kiểm mình còn đáp ứng.",
     tradeoff: "Phải duy trì contract và broker; test xanh vẫn chưa chứng minh cả hệ chạy đúng ở production.",
   },
+  diagrams: [
+    {
+      src: "content/svg/contract-testing-pact-flow.svg",
+      caption: "Consumer sinh pact file đẩy lên broker, provider xác minh trong CI của mình, và can-i-deploy tra Matrix của broker trước khi cho deploy.",
+      source: "https://docs.pact.io/pact_broker/can_i_deploy",
+    },
+  ],
   table: {
     head: ["Bước (Pact)", "Ai chạy", "Kết quả"],
     rows: [

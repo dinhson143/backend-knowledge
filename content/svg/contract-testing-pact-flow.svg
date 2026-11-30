@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Contract testing với Pact trong CI: consumer test gọi mock provider và sinh pact file, đẩy lên Pact Broker; CI của provider lấy pact, replay request vào provider thật và gửi kết quả xác minh; trước khi deploy, can-i-deploy tra Matrix của broker, exit 0 thì deploy rồi record-deployment, exit 1 thì dừng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .lane { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .c1 { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
+      .br { fill: #fff4e0; stroke: #d97706; stroke-width: 1.3; }
+      .p1 { fill: #f3e8ff; stroke: #8b5cf6; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .no { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .file { fill: #fff; stroke: #64748b; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .se { font-size: 11.5px; fill: #64748b; text-anchor: end; }
+      .sl { font-size: 11.5px; fill: #64748b; }
+      .pl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .n { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #0f7a5f; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="408" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- CI consumer -->
+  <rect class="lane" x="16" y="16" width="220" height="200" rx="12"/>
+  <text class="pl" x="30" y="36">CI của consumer</text>
+  <rect class="c1" x="30" y="50" width="192" height="52" rx="8"/>
+  <text class="cb" x="126" y="72">1 Consumer test</text>
+  <text class="sc" x="126" y="90">request thật vào mock provider</text>
+  <rect class="file" x="30" y="140" width="192" height="52" rx="6"/>
+  <text class="cb" x="126" y="162">Pact file</text>
+  <text class="sc" x="126" y="180">request gửi + phần response dùng</text>
+  <path d="M126,103 L126,138" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <!-- Broker -->
+  <rect class="br" x="280" y="50" width="200" height="142" rx="10"/>
+  <text class="hc" x="380" y="74">Pact Broker</text>
+  <text class="sc" x="380" y="94">contract có version</text>
+  <text class="cb" x="380" y="128">Matrix</text>
+  <text class="sc" x="380" y="146">phiên bản consumer nào</text>
+  <text class="sc" x="380" y="162">đã xác minh với phiên bản</text>
+  <text class="sc" x="380" y="178">provider nào</text>
+
+  <!-- CI provider -->
+  <rect class="lane" x="524" y="16" width="220" height="200" rx="12"/>
+  <text class="pl" x="538" y="36">CI của provider</text>
+  <rect class="p1" x="538" y="50" width="192" height="68" rx="8"/>
+  <text class="cb" x="634" y="72">3 Provider verification</text>
+  <text class="sc" x="634" y="90">replay request vào provider thật</text>
+  <text class="sc" x="634" y="107">provider state dựng dữ liệu</text>
+  <text class="sl" x="538" y="146">Đạt khi response chứa</text>
+  <text class="sl" x="538" y="162">ít nhất dữ liệu consumer cần;</text>
+  <text class="sl" x="538" y="178">field thừa không làm đỏ test.</text>
+
+  <!-- Mũi tên CI -->
+  <path d="M223,166 L278,166" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="n" x="250" y="158">2 đẩy</text>
+  <path d="M481,72 L536,72" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="n" x="508" y="65">lấy pact</text>
+  <path d="M536,104 L482,104" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="n" x="508" y="122">kết quả</text>
+
+  <!-- Pipeline deploy -->
+  <rect class="lane" x="16" y="244" width="728" height="132" rx="12"/>
+  <text class="pl" x="30" y="264">Pipeline deploy (của consumer hoặc provider)</text>
+  <rect class="box" x="30" y="280" width="160" height="46" rx="8"/>
+  <text class="cb" x="110" y="299">Sắp deploy</text>
+  <text class="code" x="110" y="316">Foo v23 → production</text>
+  <path d="M380,272 L452,302 L380,332 L308,302 Z" fill="#fff4e0" stroke="#d97706" stroke-width="1.3"/>
+  <text class="cb" x="380" y="306">4 can-i-deploy</text>
+  <rect class="ok" x="500" y="280" width="100" height="46" rx="8"/>
+  <text class="cb" x="550" y="308">Deploy</text>
+  <rect class="ok" x="620" y="280" width="114" height="46" rx="8"/>
+  <text class="cb" x="677" y="299">5 record-</text>
+  <text class="cb" x="677" y="315">deployment</text>
+  <rect class="no" x="320" y="342" width="120" height="26" rx="6"/>
+  <text class="cb" x="380" y="360">Dừng, sửa trước</text>
+
+  <path d="M191,302 L306,302" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M453,302 L498,302" stroke="#14a37f" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="lg" x="458" y="295">exit 0</text>
+  <path d="M601,302 L618,302" stroke="#14a37f" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M380,333 L380,340" stroke="#d64545" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="lr" x="446" y="350">exit 1</text>
+
+  <!-- Broker trả lời / ghi deploy -->
+  <path d="M380,193 L380,270" stroke="#d97706" stroke-width="1.3" marker-end="url(#a)"/>
+  <text class="se" x="374" y="236">tra Matrix</text>
+  <path d="M677,279 L677,232 L430,232 L430,194" fill="none" stroke="#14a37f" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text class="sc" x="556" y="227">broker biết bản nào đang chạy ở đâu</text>
+
+  <text class="t" x="20" y="398">Bắt được đổi tên field, đổi kiểu, xoá endpoint; không bắt được lỗi nghiệp vụ, hiệu năng, cấu hình mạng.</text>
+</svg>
