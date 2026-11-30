@@ -22,6 +22,19 @@
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* Thứ tự lớp (D810): lớp sau thắng lớp trước bất kể thứ tự dòng; !important đảo ngược. Mọi luật (trừ @font-face) nằm trong một lớp. */
+@layer reset, tokens, base, components, utilities;
+
+@layer reset {
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* để thuộc tính hidden thắng display của class */
+html, body { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+}
+
+@layer tokens {
 :root {
   --sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* chữ trong SVG của sim: giữ số đo cũ để nhãn không tràn ô */
@@ -59,10 +72,15 @@
   --border: #2f2f2d; --accent: #7aa2ff; --accent-soft: #1e2a45; --added: #5fd3a3; --added-soft: #15322a;
   --fix: #f2b25c; --fix-soft: #3a2a14; --done: #5fd3a3; --shadow: none; color-scheme: dark; --border-strong: #6e6d68; --on-accent: #111;
 }
+:root { --scroll-shadow: rgba(0,0,0,.18); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --scroll-shadow: rgba(255,255,255,.16); } }
+:root[data-theme="dark"] { --scroll-shadow: rgba(255,255,255,.16); }
+:root { --err: #b02e2e; --err-soft: #fbe5e5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --err: #ff7b7b; --err-soft: #3a1c1c; } }
+:root[data-theme="dark"] { --err: #ff7b7b; --err-soft: #3a1c1c; }
+}
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; } /* để thuộc tính hidden thắng display của class */
-html, body { margin: 0; }
+@layer base {
 body {
   background: var(--bg); color: var(--text);
   /* 18px / 1.75 cho đọc lâu (trước: 17px / 1.7, D91). rem để theo cỡ chữ người dùng đặt trong trình duyệt */
@@ -74,6 +92,9 @@ main p, .rail li, .tips li, .why, .qa details > div, .dd-col, .sim-detail { text
 a { color: var(--accent); text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 code { font-family: var(--mono); font-variant-ligatures: none; font-size: .86em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+}
+
+@layer components {
 
 /* ── Top bar ── */
 .topbar {
@@ -139,7 +160,6 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: .86em;
 main { padding: 32px 40px 80px; max-width: 920px; width: 100%; } /* D41: dòng ~85–95 ký tự ở chữ 16px */
 h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.01em; }
 h2 { font-size: 24px; line-height: 1.35; margin: 32px 0 10px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .crumb { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
 .lead { color: var(--muted); margin: 0 0 24px; max-width: 70ch; }
 
@@ -173,12 +193,6 @@ h2 { font-size: 24px; line-height: 1.35; margin: 32px 0 10px; }
     radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / 12px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right / 12px 100% no-repeat scroll,
     var(--surface); }
-:root { --scroll-shadow: rgba(0,0,0,.18); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --scroll-shadow: rgba(255,255,255,.16); } }
-:root[data-theme="dark"] { --scroll-shadow: rgba(255,255,255,.16); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
-}
 table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { background: var(--surface-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
@@ -238,9 +252,6 @@ mark { background: var(--fix-soft); color: inherit; border-radius: 2px; }
 }
 
 /* ── Simulations ── */
-:root { --err: #b02e2e; --err-soft: #fbe5e5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --err: #ff7b7b; --err-soft: #3a1c1c; } }
-:root[data-theme="dark"] { --err: #ff7b7b; --err-soft: #3a1c1c; }
 
 .sim-box { margin-bottom: 16px; padding: 18px 20px 14px; }
 /* Sơ đồ SVG tĩnh: file SVG tự vẽ nền sáng nên đọc được ở cả hai theme (D11) */
@@ -267,7 +278,6 @@ mark { background: var(--fix-soft); color: inherit; border-radius: 2px; }
 .sim-ctrl .btn:disabled { opacity: .45; cursor: default; }
 .sim-ctrl select { margin-left: auto; font: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
 .sim-step { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.muted { color: var(--muted); }
 
 /* SVG parts */
 .sn rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
@@ -410,7 +420,6 @@ pre.api { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px
 h2 .h-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 13px; margin-right: 8px; vertical-align: 2px; }
 h3 { font-size: 20px; margin: 22px 0 8px; }
 .gap { margin-bottom: 12px; }
-.small { font-size: 14px; }
 .tldr { margin-top: 14px; }
 .qa details { margin-bottom: 8px; padding: 0; }
 .qa summary, details.dd summary { cursor: pointer; padding: 12px 16px; font-weight: 500; list-style: none; position: relative; padding-right: 40px; }
@@ -857,4 +866,12 @@ body.hide-why tr.has-why td { padding-bottom: 12px; }
   .rail-flow > li.node:not(:last-child)::after { left: 8px; }
   .kv > div { grid-template-columns: 1fr; gap: 0; }
   .nt { font-size: 19px; }
+}
+
+}
+
+@layer utilities {
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
 }
