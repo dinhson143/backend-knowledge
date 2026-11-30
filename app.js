@@ -669,13 +669,16 @@
   }
 
   // ── Tìm kiếm ──
+  const TYPE_ORDER = ["Chủ đề", "Bài", "Mô phỏng", "Thuật ngữ"];
   function viewSearch(q) {
     setNav(null, sideKnowledge(null));
     if ($("#search").value.trim() !== q) $("#search").value = q; // mở thẳng #/search/x thì ô tìm vẫn hiện từ khoá
     // Không phân biệt dấu (D283): so khớp trên chuỗi đã fold() cả hai phía, "bo nho" khớp "Bộ nhớ"
     const needle = fold(q);
     const textOf = (t) => [t.title, txt(t.tldr), ...(t.points || []).map(txt), ...(t.tips || []).map(txt),
-      ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head, ...x.rows.flatMap(cellsOf)]),
+      // Ô bảng ngắn (< 20 ký tự) ghép thêm ô đầu của dòng, để đoạn trích không chỉ là một từ ("Kafka")
+      ...[t.table, t.table2, ...(t.sections || []).map((s) => s.table)].filter(Boolean).flatMap((x) => [...x.head,
+        ...x.rows.flatMap((r) => cellsOf(r).map((c, k, a) => (k && c.length < 20 ? `${a[0].replace(/^[+!] /, "")}: ${c.replace(/^[+!] /, "")}` : c)))]),
       ...(t.sections || []).flatMap((s) => [s.title, ...(s.points || []).map(txt), ...(s.code ? s.code.lines.flat() : [])]), ...(t.cards || []).flat()];
     // A8: chủ đề, bài, mô phỏng, thuật ngữ. Xếp hạng: khớp tiêu đề (0) > khớp tóm tắt (1) > khớp thân (2); cùng hạng giữ thứ tự gốc
     const has = (s) => !!s && foldC(s).includes(needle);
@@ -689,7 +692,7 @@
       ...PROBLEMS.map((p) => hit("Bài", `#/p/${p.id}`, p.title, LEVELS[p.level], p.title, p.summary, [...p.fr, ...p.nfr.map(txt), ...p.entities, ...p.api, ...p.deep.flatMap((d) => [d.q, d.bad, d.good, d.great])])),
       ...SIMS.map((s) => hit("Mô phỏng", `#/sim/${s.id}`, s.title, byId[s.topics[0]] ? byId[s.topics[0]].title : "", s.title, s.scenario, [s.context])),
       ...Object.values(GL).map((g) => hit("Thuật ngữ", "#/glossary", `${g.k} · ${g.full}`, g.group, `${g.k} ${g.full}`, g.vi, [g.ex], g.k)),
-    ].filter(Boolean).sort((a, b) => a.rank - b.rank);
+    ].filter(Boolean).sort((a, b) => a.rank - b.rank || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type)); // cùng hạng: Chủ đề > Bài > Mô phỏng > Thuật ngữ
     // Bỏ tooltip trong kết quả tìm kiếm và chỉ tô sáng phần chữ, không đụng vào thẻ HTML.
     // Tô sáng không dấu: tách HTML sang NFD, sau mỗi ký tự của từ khoá cho phép dấu kết hợp (d ↔ đ), rồi gộp lại NFC
     const hlRe = new RegExp(`(${[...needle].map((c) => (c === "d" ? "[dđ]" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "[\\u0300-\\u036f]*").join("")})(?![^<]*>)`, "gi");
