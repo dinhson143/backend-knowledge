@@ -710,10 +710,17 @@
   });
 
   // ── Router ──
+  // Link "Bỏ qua tới nội dung": không đổi hash (router coi mọi hash là một trang), chỉ chuyển focus
+  $("#skipLink").onclick = (e) => { e.preventDefault(); main.focus(); };
+  let firstRoute = true;
   function route() {
     render();
     const h1 = main.querySelector("h1");
     document.title = h1 && !document.body.classList.contains("is-home") ? `${h1.textContent} – Backend Pool` : "Backend Pool";
+    // Đổi trang: đưa focus vào h1 để trình đọc màn hình và người dùng bàn phím bắt đầu từ nội dung mới.
+    // Bỏ qua lần tải đầu và khi đang gõ ô tìm (mỗi lần gõ đổi hash)
+    if (!firstRoute && document.activeElement !== $("#search") && h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    firstRoute = false;
   }
   function render() {
     const h = decodeURIComponent(location.hash.slice(1) || "/");

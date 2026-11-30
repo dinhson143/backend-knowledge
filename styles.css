@@ -685,3 +685,8 @@ main p, .points li, .tips li, .qa details > div { max-width: 68ch; }
     var(--bg);
 }
 @media (max-width: 640px) { .sim-hint { display: block; } }
+
+/* Link bỏ qua tới nội dung: ẩn cho tới khi được focus bằng Tab (D281) */
+.skip { position: absolute; left: 8px; top: -100px; z-index: 50; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.skip:focus { top: 8px; }
+main:focus, main h1:focus { outline: none; } /* focus do code chuyển, không phải phần tử tương tác */
