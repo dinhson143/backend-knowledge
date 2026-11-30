@@ -93,6 +93,10 @@ BK.topic({
           t: "**CQRS**: tách mô hình ghi và đọc, thường đi cùng event-driven để dựng read model riêng.",
           why: "Mô hình tốt cho ghi (chuẩn hoá) thường tệ cho đọc (join, aggregate). Đổi lại, read model trễ hơn write model một chút.",
         },
+        {
+          t: "+ **Strangler Fig**: tách monolith dần: tính năng mới viết bên ngoài, rồi chuyển từng phần hành vi cũ sang, không viết lại một lần.",
+          why: "Mỗi phần nhỏ nên rủi ro thấp và có giá trị sớm; viết lại toàn bộ một lần thường thất bại (https://martinfowler.com/bliki/StranglerFigApplication.html).",
+        },
       ],
     },
   ],
