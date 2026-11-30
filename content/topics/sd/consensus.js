@@ -87,5 +87,5 @@ BK.topic({
       "Ghi không commit được. Đọc có thể cũ nếu không hỏi đa số, nên Raft trao đổi heartbeat với đa số trước khi trả lời đọc.",
     ],
   ],
-  related: ["redlock", "cap"],
+  related: ["split-brain", "redlock", "cap"],
 });

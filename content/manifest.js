@@ -163,6 +163,7 @@
     "content/sims/stampede.js",
     "content/sims/hash-ring.js",
     "content/sims/cap.js",
+    "content/sims/split-brain.js",
     "content/sims/replica-lag.js",
     "content/sims/isolation.js",
     "content/sims/n-plus-one.js",
