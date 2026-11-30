@@ -95,5 +95,5 @@ BK.topic({
     ["Kể ba điều kiện xong của Aggregator.", "Wait for all, time out, first best; thêm time out with override và external event."],
     ["`Parallel` lỗi có huỷ được Lambda đang chạy không?", "Không. Engine dừng nhánh nhưng Lambda chạy tới hết; dọn dẹp phải chờ Lambda xong."],
   ],
-  related: ["fan-out-join", "queue", "saga"],
+  related: ["fan-out-join", "queue"],
 });

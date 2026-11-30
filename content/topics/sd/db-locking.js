@@ -105,5 +105,5 @@ BK.topic({
       "Nhiều worker lấy việc từ bảng queue không chờ nhau. Kết quả bỏ sót dòng bị khoá nên không dùng cho báo cáo hay đếm.",
     ],
   ],
-  related: ["isolation", "seat", "deadlock"],
+  related: ["isolation", "deadlock"],
 });

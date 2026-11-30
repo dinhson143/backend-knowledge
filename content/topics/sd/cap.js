@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "CAP & Consistency Models",
   goal: "Chọn consistency hay availability cho từng phần dữ liệu khi có network partition",
-  needs: ["sharding"],
+  needs: ["replication"],
   tldr: {
     t: "Khi **network partition**, chọn Consistency (trả dữ liệu mới nhất) hoặc Availability (node nào cũng trả lời). Mặc định chọn **A**; chọn C khi sai là mất tiền.",
     why: "Mạng đứt chắc chắn xảy ra, nên P bắt buộc. Feed cũ vài giây không hại ai, còn đặt vé đọc cũ là bán trùng.",

@@ -82,7 +82,7 @@ BK.topic({
     ],
     [
       "Long-running task nên thiết kế API thế nào?",
-      "POST trả job ID ngay (202 Accepted), job vào queue; client poll GET /jobs/{id} hoặc nhận webhook/SSE.",
+      "POST trả job ID ngay, job vào queue, client hỏi trạng thái hoặc nhận push. Chi tiết: xem Long-Running Tasks.",
     ],
   ],
 });

@@ -199,14 +199,15 @@ Tập topic của lộ trình chính không đổi (đã kiểm bằng script: c
 #### Thứ tự (lộ trình chính)
 
 ```text
-GĐ1  delivery → numbers → networking → api-design → lb-gateway-cdn → data-modeling → core-db → indexing
-GĐ2  caching → dist-cache → sharding → consistent-hashing → cap → redis
-GĐ3  queue → streams → kafka → dist-lock
-GĐ4  blob → search → bigdata-ds → tech-cheatsheet
-GĐ5  patterns → (luyện đề)
+GĐ1  delivery → numbers → networking → api-design → lb-gateway-cdn → auth → rate-limiting → data-modeling → core-db → indexing → db-isolation-anomalies → nosql-data-modeling → (Đào sâu: db-query-tuning … postgresql)
+GĐ2  caching → dist-cache → sharding → consistent-hashing → id-generation → replication → cap → multi-region → redis → (Đào sâu: linearizability, dynamodb, cassandra) → pattern-scaling-reads → pattern-scaling-writes
+GĐ3  queue → streams → kafka → resilience → idempotency → db-locking → dist-lock → consensus → pattern-contention → pattern-multi-step → outbox-cdc → wf-chain → wf-fan-out-fan-in → wf-branch-wait → durable-execution → distributed-transactions → (Đào sâu: wf-map-batch, wf-dag) → pattern-realtime → pattern-long-tasks
+GĐ4  (svc) service-decomposition → strangler-fig → sync-vs-async-comm → service-discovery → api-gateway-bff → service-mesh → event-driven-architecture → cqrs → contract-testing
+GĐ5  blob → pattern-blobs → search → pattern-proximity → vector-search → bigdata-ds → olap-columnar → time-series-db → llm-app-architecture → tech-cheatsheet → (Đào sâu: elasticsearch, batch-processing)
+GĐ6  patterns → (luyện đề)
 ```
 
-Nhánh song song giữ thứ tự hiện tại.
+Cập nhật 2026-11-30 theo `roadmap.js` (thứ tự bản gốc: GĐ1–GĐ5, `svc` chưa có). Nhánh song song giữ thứ tự hiện tại. Bảng `needs` bên dưới là bản gốc; giá trị hiện hành nằm ở từng file topic (đã đổi ở D550–D552: `cap` cần `replication`, bỏ needs bắc cầu).
 
 #### Trường mới `needs` (tuỳ chọn)
 
@@ -266,16 +267,16 @@ Một bài **đủ nền** khi mọi id trong `problem.topics` đã có trong `i
 
 **Cổ chai `patterns`:** 9/13 bài cần `patterns`, kể cả Yelp (mức Khởi động). Chấp nhận ở bước đầu vì không cần viết nội dung mới. Bước sau (§5, bước 9) tách `patterns` thành 8 topic pattern, mỗi pattern đặt ở cuối giai đoạn có đủ khái niệm cho nó, và `problem.topics` trỏ tới pattern cụ thể thay vì `patterns`:
 
-| Id mới (đề xuất) | Pattern | Đặt ở |
-|---|---|---|
-| `pattern-scaling-reads` | Scaling Reads | GĐ2 |
-| `pattern-scaling-writes` | Scaling Writes | GĐ2 |
-| `pattern-realtime` | Realtime Updates | GĐ3 |
-| `pattern-long-tasks` | Long-Running Tasks | GĐ3 |
-| `pattern-contention` | Dealing with Contention | GĐ3 |
-| `pattern-multi-step` | Multi-Step Processes (chỗ tự nhiên cho saga, durable execution) | GĐ3 |
-| `pattern-blobs` | Handling Large Blobs | GĐ4 |
-| `pattern-proximity` | Proximity-Based Services | GĐ4 |
+| Id mới (đề xuất) | Pattern | Đặt ở | Trạng thái 2026-11-30 |
+|---|---|---|---|
+| `pattern-scaling-reads` | Scaling Reads | GĐ2 | Đã viết |
+| `pattern-scaling-writes` | Scaling Writes | GĐ2 | Đã viết |
+| `pattern-realtime` | Realtime Updates | GĐ3 | Đã viết |
+| `pattern-long-tasks` | Long-Running Tasks | GĐ3 | Đã viết |
+| `pattern-contention` | Dealing with Contention | GĐ3 | Đã viết |
+| `pattern-multi-step` | Multi-Step Processes (chỗ tự nhiên cho saga, durable execution) | GĐ3 | Đã viết |
+| `pattern-blobs` | Handling Large Blobs | GĐ4 | Đã viết |
+| `pattern-proximity` | Proximity-Based Services | GĐ4 | Đã viết |
 
 Id `patterns` **giữ nguyên** và trở thành trang tổng hợp "Bản đồ Common Patterns" (bảng 8 dòng, mỗi dòng link sang topic pattern), nằm ở GĐ5 › 5.1. Tiến độ cũ của `patterns` trong `ip.done` vẫn đúng nghĩa ("đã nắm bản đồ pattern").
 
@@ -729,67 +730,93 @@ Những cặp **không** gộp dù gần nhau, vì khác tầng:
 
 ### 7.2 Cây danh mục sau khi gộp
 
-`+` = topic mới; không có dấu = topic có sẵn (id giữ nguyên). Chặng ghi "(Đào sâu)" là `optional: true`.
+Cập nhật 2026-11-30 cho khớp `content/roadmap.js` (D550, D552): cây dưới là **cây thực tế**, chỉ gồm topic đã viết. Chỗ cho topic chưa viết xem §7.3 và `tree-expansion.md`. Chặng "Đào sâu" là `optional: true`.
+
+Bản gốc ghi `+` cho topic mới; nay mọi topic trong cây đều đã có.
 
 ```text
 GĐ1 · Nền móng
   Khung trả lời: delivery, numbers
-  Networking & API: networking, api-design, lb-gateway-cdn, +auth
-  Database: data-modeling, core-db, indexing, +db-isolation-anomalies
-  Đào sâu: Database Internals (Đào sâu): +db-query-tuning, +db-sql-handwriting, +storage-engines, +db-mvcc
+  Networking & API: networking, api-design, lb-gateway-cdn, auth, rate-limiting
+  Database: data-modeling, core-db, indexing, db-isolation-anomalies, nosql-data-modeling
+  Đào sâu: Database Internals: db-query-tuning, db-sql-handwriting, storage-engines, db-mvcc, postgresql
 GĐ2 · Scale dữ liệu
   Caching: caching, dist-cache
-  Sharding: sharding, consistent-hashing, +id-generation
-  Consistency & Replication: cap, +replication, +multi-region
+  Sharding: sharding, consistent-hashing, id-generation
+  Consistency & Replication: replication, cap, multi-region
   Công nghệ trọng tâm: redis
-  Đào sâu: Distributed Systems (Đào sâu): +time-ordering
+  Đào sâu: Distributed Systems: linearizability
+  Đào sâu: công nghệ: dynamodb, cassandra
+  Common Patterns: pattern-scaling-reads, pattern-scaling-writes
 GĐ3 · Async & Coordination
   Message Queue & Streaming: queue, streams, kafka
-  Resilience & Idempotency: +resilience, +idempotency
-  Contention & Locking: +db-locking, dist-lock, +consensus
-  Multi-step Processes: +outbox-cdc, +durable-execution
-  Đào sâu: Stream Processing (Đào sâu): +stream-processing
-GĐ4 · Lưu trữ chuyên dụng
-  Kho chuyên dụng: blob, search, +vector-search, bigdata-ds
+  Resilience & Idempotency: resilience, idempotency
+  Contention & Locking: db-locking, dist-lock, consensus, pattern-contention
+  Multi-step Processes: pattern-multi-step, outbox-cdc, wf-chain, wf-fan-out-fan-in, wf-branch-wait, durable-execution, distributed-transactions
+  Đào sâu: workflow: wf-map-batch, wf-dag
+  Common Patterns: pattern-realtime, pattern-long-tasks
+GĐ4 · Hệ thống nhiều service
+  Tách service: service-decomposition, strangler-fig
+  Giao tiếp giữa service: sync-vs-async-comm, service-discovery, api-gateway-bff, service-mesh
+  Dữ liệu giữa các service: event-driven-architecture, cqrs
+  Kiểm thử & cấu hình: contract-testing
+GĐ5 · Lưu trữ chuyên dụng
+  Kho chuyên dụng: blob, pattern-blobs, search, pattern-proximity, vector-search, bigdata-ds, olap-columnar, time-series-db
+  Đào sâu: ML & LLM: llm-app-architecture
   Chọn công nghệ: tech-cheatsheet
-GĐ5 · Ghép pattern & luyện đề
+  Đào sâu: công nghệ: elasticsearch
+  Đào sâu: Big Data: batch-processing
+GĐ6 · Ghép pattern & luyện đề
   Common Patterns: patterns
-∥ Nền tảng CS
-  Process, Thread & Memory: +os-process-lifecycle, +thr-thread-vs-process, +os-context-switch, +os-memory-layout, +os-virtual-memory, +os-syscall-kernel-mode, +os-scheduling, +code-memory-gc, +os-cpu-cache-locality
-  Thread trong thực tế: +thr-io-vs-cpu-bound, +thr-thread-pool, +io-connection-pool, +thr-gil, +thr-green-threads, +thr-goroutine-channel, +thr-thread-local-context
-  I/O & hệ điều hành: +os-file-descriptors, +io-blocking-models, +io-epoll-kqueue, +io-reactor-proactor, +io-uring, +io-buffering-fsync, +os-filesystem, +io-zero-copy, +os-ipc, +os-signals-shutdown, +os-linux-diagnostics
-  Concurrency: +conc-race-condition, concurrency, +conc-monitor-rwlock, +conc-livelock-starvation, +conc-atomic-cas, +conc-memory-model, +conc-thread-safe-collections, +conc-producer-consumer, +conc-parallelism-amdahl, +conc-classic-problems, +conc-testing-debugging
-  Async Programming: +async-concurrency-models, +async-event-loop, +async-callback-promise-await, +async-microtask-queue, +async-coroutine, +async-future-combinators, +async-error-handling, +async-blocking-in-loop, +async-backpressure, +async-cancellation-timeout, +async-structured-concurrency, +async-sync-primitives, +conc-actor-model, +async-reactive-streams
-  Mạng máy tính: +net-url-to-page, +net-dns-deep, +net-tcp-deep, +net-sockets, +net-http-semantics, +net-http-versions, +net-tls, +net-cors-cookies
-∥ Kỹ năng viết code
-  Vòng coding: +code-interview-communication, +code-language-choice
-  Clean Code: +code-clean-naming, +code-error-handling, +code-defensive-validation, +code-immutability, +code-fp-vs-oop, +code-api-design-code, +code-generics-types
-  Kiểm thử & debug: +code-testing-fundamentals, +code-testable-design, +code-debugging, +code-refactoring, +code-review
-  Hiệu năng & an toàn: +code-complexity-perf, +code-secure-coding, +code-git-workflow
-∥ Behavioral
-  Câu chuyện của bạn: +beh-star-stories, +beh-common-questions, +beh-project-deep-dive
-  Quy trình & cấp độ: +beh-interview-process, +beh-self-intro, +beh-senior-signals
-∥ Container & Kubernetes
-  Container cơ bản: +container-basics, +dockerfile
-  Kubernetes: +k8s-core, +k8s-operations
-  Từ build tới deploy: +image-delivery
+∥ · Nền tảng CS
+  Process, Thread & Memory: os-process-lifecycle, thr-thread-vs-process, os-context-switch, os-memory-layout, os-virtual-memory, os-syscall-kernel-mode, os-scheduling, code-memory-gc
+  Thread trong thực tế: thr-io-vs-cpu-bound, thr-thread-pool, io-connection-pool, thr-green-threads, thr-goroutine-channel
+  I/O & hệ điều hành: os-file-descriptors, io-blocking-models, io-epoll-kqueue, io-reactor-proactor, io-buffering-fsync, os-ipc, os-signals-shutdown
+  Concurrency: conc-race-condition, concurrency, conc-monitor-rwlock, conc-livelock-starvation, conc-atomic-cas, conc-memory-model, conc-thread-safe-collections, conc-producer-consumer, conc-parallelism-amdahl, conc-classic-problems, conc-testing-debugging
+  Async Programming: async-concurrency-models, async-event-loop, async-callback-promise-await, async-microtask-queue, async-coroutine, async-future-combinators, async-error-handling, async-cancellation-timeout, async-structured-concurrency, async-backpressure, async-blocking-in-loop, async-sync-primitives, conc-actor-model
+  Mạng máy tính: net-url-to-page, net-dns-deep, net-tcp-deep, net-sockets, net-http-semantics, net-http-versions, net-tls, net-cors-cookies
+  Kiến trúc máy tính: hw-numbers-float, hw-text-encoding
+  Compiler & Interpreter: pl-compile-vs-interpret, pl-parsing-ast
+  Bảo mật & mật mã: sec-crypto-primitives, sec-web-attacks
+∥ · Kỹ năng viết code
+  Vòng coding: code-interview-communication, code-language-choice
+  Clean Code: code-clean-naming, code-error-handling, code-defensive-validation, code-immutability, code-fp-vs-oop, code-api-design-code
+  Kiểm thử & debug: code-testing-fundamentals, code-testable-design, code-debugging, code-refactoring, code-review
+  Hiệu năng & an toàn: code-complexity-perf, code-secure-coding
+∥ · Python
+  Ngôn ngữ cốt lõi: py-object-model, py-builtin-types-complexity, py-data-model, py-scope-closures, py-iterators-generators, py-decorators, py-context-managers, py-exceptions, py-pitfalls
+  Python cho vòng coding: py-coding-stdlib, py-idioms
+  OOP & typing: py-classes-mro, py-descriptors-properties, py-dataclasses, py-abc-protocols, py-typing
+  Bên trong CPython: py-memory-gc, py-cpython-execution, py-import-system
+  Concurrency trong Python: thr-gil, py-threading-multiprocessing, py-asyncio, py-asyncio-pitfalls
+  Đóng gói & kiểm thử: py-packaging-env, py-pytest
+  Hiệu năng: py-profiling, py-performance
+  Python cho backend: py-wsgi-asgi, py-fastapi, py-django, py-sqlalchemy, py-task-queues
+∥ · Behavioral
+  Câu chuyện của bạn: beh-star-stories, beh-common-questions, beh-project-deep-dive
+  Quy trình & cấp độ: beh-interview-process, beh-self-intro, beh-senior-signals
+∥ · Container & Kubernetes
+  Container cơ bản: container-basics, dockerfile
+  Kubernetes: k8s-core, k8s-operations
+  Từ build tới deploy: image-delivery
   Trên AWS: ecs, eks, ecs-vs-eks
-∥ Vận hành production
-  Observability: +observability
-  Deployment: +deployment-safety
-∥ Low-Level Design
-  Khung trả lời & OOP: lld-delivery, oop-pillars, +ood-uml-diagrams
+∥ · Vận hành production
+  Observability: observability
+  Deployment: deployment-safety
+  Bảo mật vận hành: secrets-management
+∥ · Low-Level Design
+  Khung trả lời & OOP: lld-delivery, oop-pillars, ood-uml-diagrams
   Design Principles: solid, principles-other
-  Design Patterns: patterns-gof, +ood-state-machine
-  Luyện đề LLD: lld-problems-list, +mc-machine-coding-round
-∥ Kiến trúc & phương pháp
+  Design Patterns: patterns-gof, ood-state-machine
+  Luyện đề LLD: lld-problems-list, mc-machine-coding-round
+∥ · Kiến trúc & phương pháp
   Tổ chức code: code-architecture
   Tổ chức hệ thống: system-architecture
   Phương pháp phát triển: dev-methods
-∥ Coding · DSA
-  Độ phức tạp: bigo, +dsa-recursion
-  Cấu trúc dữ liệu: ds, +dsa-arrays-hashing, +dsa-linked-list, +dsa-stack-monotonic, +dsa-heap-topk, +dsa-trees, +dsa-trie, +dsa-design-ds, +dsa-range-trees
-  Thuật toán: algo, +dsa-two-pointers, +dsa-sliding-window, +dsa-prefix-sum, +dsa-sorting, +dsa-binary-search-answer, +dsa-intervals, +dsa-greedy, +dsa-backtracking, +dsa-graphs, +dsa-matrix, +dsa-dp, +dsa-strings, +dsa-bit-manipulation
+∥ · Coding & DSA
+  Độ phức tạp: bigo, dsa-recursion
+  Cấu trúc dữ liệu: ds, dsa-arrays-hashing, dsa-linked-list, dsa-stack-monotonic, dsa-heap-topk, dsa-trees, dsa-trie, dsa-design-ds
+  Thuật toán: algo, dsa-two-pointers, dsa-sliding-window, dsa-sorting, dsa-binary-search-answer, dsa-intervals, dsa-backtracking, dsa-graphs, dsa-dp
 ```
 
 Thay đổi so với cây ở §3.1 (ở các điểm này §7 ghi đè §3.1):

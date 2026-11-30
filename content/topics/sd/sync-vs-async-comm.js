@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Sync vs Async Communication",
   goal: "Chọn sync hay async communication giữa service theo availability, latency, consistency",
-  needs: ["api-design", "queue", "resilience"],
+  needs: ["system-architecture", "queue", "resilience"],
   tldr: {
     t: "**Sync**: A gọi B rồi chờ response; availability và latency nhân dồn theo chuỗi. **Async**: A gửi message qua broker rồi đi tiếp, đổi lại eventual consistency và message trùng.",
     why: "Sync bắt client và service cùng sống suốt lời gọi; messaging để broker giữ message tới khi consumer sẵn sàng (https://microservices.io/patterns/communication-style/rpi.html, https://microservices.io/patterns/communication-style/messaging.html).",
@@ -61,7 +61,7 @@ BK.topic({
       why: "Đặt tên event kiểu `SendEmail` làm producer ngầm phụ thuộc việc của consumer.",
     },
     {
-      t: "**Hai kiểu lai.** (1) API trả `202 Accepted` kèm link trạng thái, worker xử lý sau. (2) Request/reply qua messaging: **correlation ID** và reply queue.",
+      t: "**Hai kiểu lai.** (1) API trả `202 Accepted`, worker xử lý sau (xem Long-Running Tasks). (2) Request/reply qua messaging: **correlation ID** và reply queue.",
       why: "RFC 9110 §15.3.3: đã nhận nhưng chưa xử lý xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). Mỗi reply mang Correlation Identifier (https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).",
     },
     {

@@ -166,5 +166,5 @@ BK.topic({
       "Shell form chạy qua `/bin/sh -c` và npm, app không là PID 1 nên không nhận `SIGTERM`; dừng phải chờ timeout rồi `SIGKILL`.",
     ],
   ],
-  related: ["docker-build-cache"],
+  related: [],
 });

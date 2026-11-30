@@ -2,14 +2,14 @@
 
 /* Nhánh trên Miro đang trống — đã bổ sung nội dung trong prototype này */
 window.MIRO_GAPS = [
-  ["Security", "Gốc CS › Security trống — phần auth/rate limit đã gom vào API Design."],
+  ["Security", "Gốc CS › Security trống — đã có topic auth và rate-limiting ở giai đoạn 1."],
   ["4 - Database", "Gốc CS › 4 - Database trống — nội dung DB nằm trong Key Technologies › Core Database."],
   ["Polymorphism, Inheritance, Encapsulation", "OOP › 4 tính chất — chỉ Abstraction có nội dung."],
   ["Factory Method", "Chỉ có link Hello Interview, chưa có định nghĩa."],
   ["CDN, Load Balancer, API Gateway", "Key Technologies — 3 node trống."],
-  ["Streams / Event Sourcing, Distributed Lock", "Key Technologies — node trống (Distributed Lock có nội dung ở nhánh Concurrency)."],
+  ["Streams / Event Sourcing, Distributed Lock", "Key Technologies — node trống; đã có topic Distributed Lock (giai đoạn 3) và Streams."],
   ["Core Entities, Data Flow", "Delivery Framework — chưa ghi nội dung."],
-  ["Graph, Binary Tree, DFS, BFS, Backtracking, Greedy, DP", "DSA — chỉ có tên, chưa có khi nào dùng."],
+  ["Graph, Binary Tree, DFS, BFS, Backtracking, Greedy, DP", "DSA — chỉ có tên; đã có topic khi nào dùng cho Binary Tree, Graph, Backtracking, DP (nhánh Coding & DSA)."],
   ["Numbers to Know, LLD Delivery Framework", "Hello Interview có, Miro chưa có nhánh."],
   ["Question Breakdowns, Technology Deep Dives", "Miro chưa có bài System Design / LLD nào và chưa có deep dive công nghệ — xem tab Bài SD."],
 ];
@@ -30,7 +30,7 @@ window.ROADMAP = [
     parts: [
       { id: "s2.cache", title: "Caching", topics: ["caching", "dist-cache"] },
       { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "id-generation"] },
-      { id: "s2.consistency", title: "Consistency & Replication", topics: ["cap", "replication", "multi-region"] },
+      { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "multi-region"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["linearizability"] },
       { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra"] },
@@ -125,7 +125,7 @@ window.ROADMAP = [
       { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture"] },
       { id: "arch.process", title: "Phương pháp phát triển", topics: ["dev-methods"] },
     ] },
-  { id: "dsa", title: "Coding · DSA", goal: "Học xong bạn nhận dạng pattern thuật toán từ ràng buộc đề bài.", parallel: true,
+  { id: "dsa", title: "Coding & DSA", goal: "Học xong bạn nhận dạng pattern thuật toán từ ràng buộc đề bài.", parallel: true,
     parts: [
       { id: "dsa.complexity", title: "Độ phức tạp", topics: ["bigo", "dsa-recursion"] },
       { id: "dsa.ds", title: "Cấu trúc dữ liệu", topics: ["ds", "dsa-arrays-hashing", "dsa-linked-list", "dsa-stack-monotonic", "dsa-heap-topk", "dsa-trees", "dsa-trie", "dsa-design-ds"] },
@@ -133,14 +133,14 @@ window.ROADMAP = [
     ] },
 ];
 
-/* So sánh với mục lục Hello Interview (kiểm tra ngày 2026-11-01) */
+/* So sánh với mục lục Hello Interview (mục lục kiểm ngày 2026-11-01, phần đã có đối chiếu repo ngày 2026-11-30) */
 window.HI_GAPS = [
   ["Question Breakdowns (System Design)", "32 bài", "13 bài có HLD chạy trực tiếp", "Còn 19: Local Delivery, Tinder, LeetCode, YouTube, FB Live Comments, FB Post Search, Instagram, Strava, Distributed Cache, Online Auction, Job Scheduler, News Aggregator, Price Tracker, Notification System, Robinhood, Metrics Monitoring, Online Chess, ChatGPT, Flash Sale"],
-  ["Technology Deep Dives", "15 bài", "Kafka, Redis chi tiết (6 mô phỏng) + bảng tóm tắt 15 công nghệ", "Chưa có bài sâu: Elasticsearch, Cassandra, DynamoDB, PostgreSQL, Flink, ZooKeeper, Temporal, Vector DB, Time-series DB, CDC"],
+  ["Technology Deep Dives", "15 bài", "Kafka, Redis chi tiết (6 mô phỏng) + bảng tóm tắt 15 công nghệ", "Đã có bài sâu: Elasticsearch, Cassandra, DynamoDB, PostgreSQL, Vector DB, Time-series DB; CDC (outbox-cdc) và Temporal (durable-execution) có một phần. Chưa có: Flink, ZooKeeper"],
   ["Delivery Framework", "Có Capacity Estimation", "Đã bổ sung", "—"],
   ["Core Concepts", "9", "9 (Numbers to Know là bổ sung)", "Miro thiếu Numbers to Know"],
   ["Key Technologies", "10", "10", "Miro để trống CDN, LB, API Gateway, Streams"],
-  ["Common Patterns", "7", "8 (thêm Proximity)", "—"],
+  ["Common Patterns", "7", "8 (thêm Proximity)", "Đã tách thành topic riêng cho từng pattern; `patterns` là bản đồ tổng hợp"],
   ["LLD Concurrency", "Correctness · Coordination · Scarcity", "Đã gom theo 3 nhóm", "Miro chỉ có primitive + deadlock"],
   ["LLD Problem Breakdowns", "9 bài", "Bảng entity + pattern", "Chưa có lời giải chi tiết từng bài"],
 ];

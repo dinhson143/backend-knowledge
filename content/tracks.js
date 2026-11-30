@@ -29,7 +29,7 @@ BK.track({
 });
 BK.section({ id: "arch-main", track: "arch", title: "Kiến trúc phần mềm" });
 
-BK.track({ id: "dsa", title: "Coding · DSA", subtitle: "Algorithms & Data Structures" });
+BK.track({ id: "dsa", title: "Coding & DSA", subtitle: "Algorithms & Data Structures" });
 BK.section({ id: "dsa-complexity", track: "dsa", title: "Complexity" });
 BK.section({ id: "dsa-ds", track: "dsa", title: "Data Structures" });
 BK.section({ id: "dsa-algo", track: "dsa", title: "Algorithms" });

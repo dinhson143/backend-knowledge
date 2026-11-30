@@ -31,7 +31,7 @@ BK.topic({
       t: "+ Thuật toán LB: round robin, least connections, consistent hashing (sticky theo user).",
       why: "Least connections hợp khi request dài ngắn khác nhau (WebSocket). Consistent hashing thêm bớt node chỉ chuyển ~1/N key.",
     },
-    "+ **API Gateway** — routing, authentication, rate limiting, validation, logging, làm một lần thay vì lặp ở 20 service. Ví dụ: AWS API Gateway, Kong.",
+    "+ **API Gateway** — cửa vào duy nhất cho API, gom việc chung (auth, rate limit, routing) một lần. BFF và API composition: xem API Gateway, BFF & API Composition.",
     {
       t: "+ **CDN** — cache ảnh, video, JS/CSS ở edge; giảm latency và tải origin. Ví dụ: CloudFront, Cloudflare.",
       why: "Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms. Edge Singapore chỉ vài chục ms.",
@@ -51,7 +51,7 @@ BK.topic({
     ],
     [
       "API Gateway làm những việc gì?",
-      "Routing, authentication, rate limiting, validation, logging: điểm vào duy nhất cho client.",
+      "Điểm vào duy nhất cho client: routing, auth, rate limit. Chi tiết: xem API Gateway, BFF & API Composition.",
     ],
   ],
 });

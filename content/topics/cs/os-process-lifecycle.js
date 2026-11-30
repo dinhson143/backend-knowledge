@@ -100,7 +100,7 @@ BK.topic({
     "Gõ một lệnh thì kể 4 nhịp: shell parse, `fork`, con chỉnh fd rồi `exec`, cha `wait`, rồi chốt bằng zombie.",
     "Zombie **gần như không tốn RAM** nhưng giữ PID; nguy hiểm khi tích luỹ.",
   ],
-  related: ["fork-exec"],
+  related: [],
   cards: [
     ["Vì sao Unix tách `fork` và `exec`?", "Để con chỉnh fd, pipe, biến môi trường giữa hai lời gọi; chương trình được exec không cần biết redirect."],
     ["Zombie là gì, dọn thế nào?", "Con đã chết nhưng cha chưa `wait()`. Cho cha `waitpid()`, hoặc cha chết để init dọn. `kill` vô tác dụng."],

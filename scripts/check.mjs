@@ -231,6 +231,7 @@ const banned = termTable.split("\n").filter((l) => l.startsWith("|")).flatMap((l
 if (!banned.length) at(TERMS, "", "không đọc được cụm nào ở cột \"Không dùng trong nhãn\" giữa <!-- terminology:start --> và <!-- terminology:end -->");
 const label = (file, path, title) => {
   if (typeof title !== "string") return;
+  if (/[→›∥·]/.test(title)) at(file, path, `nhãn "${title}" có ký tự bị D220 bỏ (→ › ∥ ·)`);
   for (const [re, p, term] of banned) if (re.test(norm(title))) at(file, path, `nhãn "${title}" dùng "${p}" — dùng key term "${term}" (docs/terminology.md)`);
 };
 W.ROADMAP.forEach((st) => { label(RM, `${st.id}.title`, st.title); (st.parts || []).forEach((p) => label(RM, `${p.id}.title`, p.title)); });

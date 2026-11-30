@@ -1,7 +1,7 @@
 BK.sim({
   id: "container-decide",
   custom: "decide",
-  title: "Trả lời 7 câu → ECS hay EKS",
+  title: "7 câu hỏi chọn ECS hay EKS",
   topics: ["ecs-vs-eks"],
   scenario: "Bấm Có/Không theo tình huống của bạn hoặc của đề để xem gợi ý orchestrator, kiểu compute và lý do.",
   questions: [

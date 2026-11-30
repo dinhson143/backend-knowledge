@@ -236,5 +236,5 @@ BK.topic({
       "Không ngay. Pod và luật mạng vẫn chạy; chỉ không deploy, scale, tự chữa lành được.",
     ],
   ],
-  related: ["k8s-reconcile", "eks-flow"],
+  related: ["eks-flow"],
 });

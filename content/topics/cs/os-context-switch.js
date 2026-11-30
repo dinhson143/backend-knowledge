@@ -91,7 +91,7 @@ BK.topic({
     "Hỏi vì sao nghìn thread làm chậm: nói 3 lớp (stack, switch trực tiếp, cache/TLB lạnh), cách đo, rồi giải pháp theo loại tải.",
     "Process vs thread khác ở **đổi bảng trang**; thread vs coroutine khác ở **có vào kernel không**.",
   ],
-  related: ["ctx-switch"],
+  related: [],
   cards: [
     ["Vì sao chuyển process đắt hơn thread?", "Phải đổi bảng trang, nên TLB không dùng được và cache không chứa dữ liệu process mới."],
     ["Voluntary và involuntary khác gì?", "Voluntary: task tự nhường vì chờ I/O, lock, sleep. Involuntary: bị giành CPU khi hết time slice."],

@@ -167,5 +167,5 @@ BK.topic({
       "Quyền trên từng tài nguyên, và request thật sự đến từ gateway; không tin header chuyển tiếp chưa kiểm.",
     ],
   ],
-  related: ["lb"],
+  related: ["lb", "n-plus-one"],
 });

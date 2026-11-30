@@ -102,7 +102,7 @@ BK.topic({
     "Kể theo đường đi của một địa chỉ: TLB, page table, page fault, kernel cấp trang hoặc đọc đĩa, chạy lại lệnh.",
     "Bàn database hay cache thì nói: dữ liệu nóng phải nằm trong RAM, **tắt swap**, theo dõi major fault.",
   ],
-  related: ["addr-translate"],
+  related: [],
   cards: [
     ["Page fault có phải lỗi không?", "Không. Kernel xử lý cấp trang lười, copy-on-write, nạp từ swap. Chỉ truy cập không hợp lệ mới thành `SIGSEGV`."],
     ["Vì sao swap làm p99 xấu đi nhiều?", "RAM 100 ns, đĩa cỡ mili giây; tỉ lệ nhỏ chờ đĩa đã làm vài request rất chậm."],
