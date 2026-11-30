@@ -35,49 +35,42 @@ html, body { margin: 0; }
 }
 
 @layer tokens {
+/* Theme (D811): cặp sáng/tối trong light-dark(), không còn ba khối lặp. Chủ đề do color-scheme quyết định:
+   mặc định theo hệ điều hành ("light dark"); app.js đặt data-theme (ip.theme) để ép một bên.
+   Tên màu theo vai trò kiểu Radix 12 bước: 1 nền app (--bg), 2 nền nhẹ (--surface, --surface-2), 3 nền thành phần (*-soft),
+   6-8 viền (--border, --border-strong), 9 nền đặc (--accent, --done, --err), 11 chữ nhạt (--muted, --text-2), 12 chữ đậm (--text). */
 :root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f5, #141414);                  /* 1 */
+  --surface: light-dark(#ffffff, #1c1c1c);             /* 2 */
+  --surface-2: light-dark(#f0efeb, #262626);           /* 2-3 */
+  --text: light-dark(#24231f, #ececea);                /* 12 */
+  --muted: light-dark(#6b6a66, #9b9a95);               /* 11 */
+  --text-2: light-dark(#4a4944, #c9c8c3);              /* 11-12: chữ phụ (Vì sao), ≥7:1 trên nền sáng */
+  --border: light-dark(#e3e1db, #2f2f2d);              /* 6 */
+  --border-strong: light-dark(#8d8b85, #6e6d68);       /* 7-8: viền ô nhập, chấm tiến độ, ≥3:1 (WCAG 1.4.11) */
+  --on-accent: light-dark(#fff, #111);                 /* chữ trên nền accent/done/err/fix */
+  --accent: light-dark(#2d62e0, #7aa2ff);              /* 9 */
+  --accent-soft: light-dark(#e6edfc, #1e2a45);         /* 3 */
+  --added: light-dark(#0f7a55, #5fd3a3);
+  --added-soft: light-dark(#e1f3ec, #15322a);
+  --fix: light-dark(#9a4708, #f2b25c);
+  --fix-soft: light-dark(#fdf0dc, #3a2a14);
+  --done: light-dark(#0f7a55, #5fd3a3);
+  --err: light-dark(#b02e2e, #ff7b7b);
+  --err-soft: light-dark(#fbe5e5, #3a1c1c);
+  --shadow-1: light-dark(rgba(0,0,0,.05), transparent);
+  --shadow-2: light-dark(rgba(0,0,0,.04), transparent);
+  --shadow: 0 1px 2px var(--shadow-1), 0 4px 16px var(--shadow-2);
+  --scroll-shadow: color-mix(in srgb, var(--text) 17%, transparent); /* bóng mép vùng cuộn: theo màu chữ nên tự đảo theo theme */
   --sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* chữ trong SVG của sim: giữ số đo cũ để nhãn không tràn ô */
-  --topbar-h: 60px; /* .topbar cao cố định để sidebar dính đúng chỗ */
-  --bg: #f7f7f5;
-  --surface: #ffffff;
-  --surface-2: #f0efeb;
-  --text: #24231f;
-  --muted: #6b6a66;
-  --text-2: #4a4944; /* chữ phụ (Vì sao): ≥7:1 trên nền sáng */
-  --border: #e3e1db;
-  --border-strong: #8d8b85; /* viền ô nhập, chấm tiến độ: ≥3:1 (WCAG 1.4.11) */
-  --on-accent: #fff;        /* chữ trên nền accent/done/err/fix */
-  --accent: #2d62e0;
-  --accent-soft: #e6edfc;
-  --added: #0f7a55;
-  --added-soft: #e1f3ec;
-  --fix: #9a4708;
-  --fix-soft: #fdf0dc;
-  --done: #0f7a55;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: light;
+  --topbar-h: 60px; /* .topbar cao cố định để sidebar dính đúng chỗ */
+  --radius: 10px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141414; --surface: #1c1c1c; --surface-2: #262626; --text: #ececea; --muted: #9b9a95; --text-2: #c9c8c3;
-    --border: #2f2f2d; --accent: #7aa2ff; --accent-soft: #1e2a45; --added: #5fd3a3; --added-soft: #15322a;
-    --fix: #f2b25c; --fix-soft: #3a2a14; --done: #5fd3a3; --shadow: none; color-scheme: dark; --border-strong: #6e6d68; --on-accent: #111;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141414; --surface: #1c1c1c; --surface-2: #262626; --text: #ececea; --muted: #9b9a95; --text-2: #c9c8c3;
-  --border: #2f2f2d; --accent: #7aa2ff; --accent-soft: #1e2a45; --added: #5fd3a3; --added-soft: #15322a;
-  --fix: #f2b25c; --fix-soft: #3a2a14; --done: #5fd3a3; --shadow: none; color-scheme: dark; --border-strong: #6e6d68; --on-accent: #111;
-}
-:root { --scroll-shadow: rgba(0,0,0,.18); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --scroll-shadow: rgba(255,255,255,.16); } }
-:root[data-theme="dark"] { --scroll-shadow: rgba(255,255,255,.16); }
-:root { --err: #b02e2e; --err-soft: #fbe5e5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --err: #ff7b7b; --err-soft: #3a1c1c; } }
-:root[data-theme="dark"] { --err: #ff7b7b; --err-soft: #3a1c1c; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 }
 
 @layer base {
