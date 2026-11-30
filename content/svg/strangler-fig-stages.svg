@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Strangler fig bốn giai đoạn: đặt facade trước hệ cũ và phần lớn request vẫn về hệ cũ; facade chuyển dần ngày càng nhiều route sang hệ mới; hệ cũ hết phụ thuộc thì tắt, facade đưa mọi request sang hệ mới; cuối cùng gỡ facade, client gọi thẳng hệ mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .fac { fill: #fff4e0; stroke: #d97706; stroke-width: 1.2; }
+      .ghost { fill: none; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .old { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; }
+      .dead { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .new { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cg { font-size: 12px; fill: #94a3b8; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .c { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Giai đoạn 1 -->
+  <rect class="grp" x="16" y="16" width="172" height="290" rx="12"/>
+  <text class="hc" x="102" y="38">1 · Đặt facade</text>
+  <rect class="box" x="52" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="102" y="72">Client</text>
+  <rect class="fac" x="46" y="112" width="112" height="32" rx="7"/>
+  <text class="cb" x="102" y="133">Facade</text>
+  <path d="M102,83 L102,109" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M78,145 L62,192" stroke="#64748b" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M126,145 L142,192" stroke="#14a37f" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect class="old" x="26" y="196" width="72" height="44" rx="7"/>
+  <text class="cb" x="62" y="215">Hệ cũ</text>
+  <text class="sc" x="62" y="231">monolith</text>
+  <rect class="new" x="106" y="196" width="72" height="44" rx="7"/>
+  <text class="cb" x="142" y="215">Hệ mới</text>
+  <text class="sc" x="142" y="231">service</text>
+  <text class="c" x="102" y="268">Phần lớn request vẫn</text>
+  <text class="c" x="102" y="285">về hệ cũ</text>
+  <!-- Giai đoạn 2 -->
+  <rect class="grp" x="201" y="16" width="172" height="290" rx="12"/>
+  <text class="hc" x="287" y="38">2 · Chuyển dần</text>
+  <rect class="box" x="237" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="287" y="72">Client</text>
+  <rect class="fac" x="231" y="112" width="112" height="32" rx="7"/>
+  <text class="cb" x="287" y="133">Facade</text>
+  <path d="M287,83 L287,109" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M263,145 L247,192" stroke="#64748b" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M311,145 L327,192" stroke="#14a37f" stroke-width="4.5" marker-end="url(#a)"/>
+  <rect class="old" x="211" y="196" width="72" height="44" rx="7"/>
+  <text class="cb" x="247" y="215">Hệ cũ</text>
+  <text class="sc" x="247" y="231">monolith</text>
+  <rect class="new" x="291" y="196" width="72" height="44" rx="7"/>
+  <text class="cb" x="327" y="215">Hệ mới</text>
+  <text class="sc" x="327" y="231">service</text>
+  <text class="c" x="287" y="268">Từng chức năng viết lại,</text>
+  <text class="c" x="287" y="285">đổi route sang hệ mới</text>
+  <!-- Giai đoạn 3 -->
+  <rect class="grp" x="386" y="16" width="172" height="290" rx="12"/>
+  <text class="hc" x="472" y="38">3 · Tắt hệ cũ</text>
+  <rect class="box" x="422" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="472" y="72">Client</text>
+  <rect class="fac" x="416" y="112" width="112" height="32" rx="7"/>
+  <text class="cb" x="472" y="133">Facade</text>
+  <path d="M472,83 L472,109" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M496,145 L512,192" stroke="#14a37f" stroke-width="5" marker-end="url(#a)"/>
+  <rect class="dead" x="396" y="196" width="72" height="44" rx="7"/>
+  <text class="cg" x="432" y="215">Hệ cũ</text>
+  <text class="cg" x="432" y="231">đã tắt</text>
+  <rect class="new" x="476" y="196" width="72" height="44" rx="7"/>
+  <text class="cb" x="512" y="215">Hệ mới</text>
+  <text class="sc" x="512" y="231">service</text>
+  <text class="c" x="472" y="268">Hết phụ thuộc thì tắt;</text>
+  <text class="c" x="472" y="285">facade đưa hết sang mới</text>
+  <!-- Giai đoạn 4 -->
+  <rect class="grp" x="571" y="16" width="172" height="290" rx="12"/>
+  <text class="hc" x="657" y="38">4 · Gỡ facade</text>
+  <rect class="box" x="607" y="52" width="100" height="30" rx="7"/>
+  <text class="cb" x="657" y="72">Client</text>
+  <rect class="ghost" x="601" y="112" width="112" height="32" rx="7"/>
+  <text class="cg" x="657" y="133">đã gỡ</text>
+  <path d="M697,83 L725,108 L725,156 L699,190" fill="none" stroke-linejoin="round" stroke="#14a37f" stroke-width="5" marker-end="url(#a)"/>
+  <rect class="dead" x="581" y="196" width="72" height="44" rx="7"/>
+  <text class="cg" x="617" y="215">Hệ cũ</text>
+  <text class="cg" x="617" y="231">đã tắt</text>
+  <rect class="new" x="661" y="196" width="72" height="44" rx="7"/>
+  <text class="cb" x="697" y="215">Hệ mới</text>
+  <text class="sc" x="697" y="231">service</text>
+  <text class="c" x="657" y="268">Client gọi thẳng hệ mới</text>
+  <text class="c" x="657" y="285">(hoặc giữ cho client cũ)</text>
+
+  <text class="t" x="20" y="332">Độ dày mũi tên là phần request. Rollback một bước: đổi route lại về hệ cũ.</text>
+  <text class="t" x="20" y="352">Facade nhận mọi request nên không được thành SPOF hay nút thắt: nhân bản và đo latency.</text>
+  <text class="s" x="20" y="370">Hai hệ gọi nhau trong lúc chuyển thì đi qua anti-corruption layer để model mới không nhiễm model cũ.</text>
+</svg>

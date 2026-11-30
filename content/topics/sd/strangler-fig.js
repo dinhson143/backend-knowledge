@@ -14,6 +14,13 @@ BK.topic({
     idea: "Proxy chắn mọi request; từng phần chức năng được viết lại rồi chuyển route, client không biết gì.",
     tradeoff: "Phải nuôi kiến trúc tạm: facade, đồng bộ dữ liệu hai chiều, lớp dịch, rồi tốn công gỡ chúng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/strangler-fig-stages.svg",
+      caption: "Bốn giai đoạn: facade chắn request, chuyển dần route sang hệ mới, tắt hệ cũ, rồi gỡ facade để client gọi thẳng hệ mới.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+    },
+  ],
   table: {
     head: ["Giai đoạn", "Facade route", "Việc chính"],
     rows: [
