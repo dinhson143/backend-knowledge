@@ -80,7 +80,6 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: .86em;
   height: var(--topbar-h); padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border);
 }
 .brand { font-weight: 600; color: var(--text); white-space: nowrap; }
-.brand span { font-weight: 400; color: var(--muted); }
 .modes { display: flex; gap: 2px; background: var(--surface-2); padding: 3px; border-radius: 8px; }
 .modes a { padding: 4px 12px; border-radius: 6px; color: var(--muted); font-size: 15px; }
 .modes a.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
@@ -90,8 +89,6 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: .86em;
 }
 .icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
 .menu-btn, .sb-modes { display: none; }
-/* 861–1200px: brand + 5 tab + ô tìm không vừa một hàng nếu giữ phụ đề */
-@media (max-width: 1200px) { .brand span { display: none; } }
 
 /* ── Layout ── */
 .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - var(--topbar-h)); }
@@ -217,7 +214,6 @@ mark { background: var(--fix-soft); color: inherit; border-radius: 2px; }
 /* ── Mobile ── */
 @media (max-width: 860px) {
   .menu-btn { display: inline-block; }
-  .brand span { display: none; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: fixed; left: 0; top: 0; height: 100vh; width: min(320px, 88vw); z-index: 30; transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
   /* đóng: visibility ẩn khỏi thứ tự Tab; mở: bóng phủ làm nền mờ */
