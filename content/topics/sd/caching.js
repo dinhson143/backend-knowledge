@@ -52,7 +52,7 @@ BK.topic({
     },
     {
       t: "+ **Cache penetration** — key không tồn tại luôn miss, request dồn xuống DB. Sửa: cache kết quả rỗng (TTL ngắn) hoặc lọc bằng **Bloom filter**.",
-      why: "Bloom filter trả lời \"chắc chắn không có\" luôn đúng, chỉ \"có thể có\" mới sai, nên chặn được id rác trước khi chạm DB (https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/).",
+      why: "Bloom filter nói \"không có\" thì chắc chắn đúng, chỉ \"có thể có\" mới sai, nên chặn id rác trước DB (https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/).",
     },
   ],
   tips: [
