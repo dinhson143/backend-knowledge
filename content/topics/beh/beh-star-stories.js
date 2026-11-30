@@ -13,32 +13,38 @@ BK.topic({
     idea: "Chọn sẵn chuyện, viết STAR dạng gạch đầu dòng, tập kể thành tiếng khoảng 2 phút.",
     tradeoff: "Mất vài buổi đào trí nhớ và số liệu; kể quá trơn như học thuộc thì mất tự nhiên.",
   },
-  table: {
-    head: ["Phần", "Nói gì", "Tỉ trọng gợi ý"],
-    rows: [
-      {
-        cells: ["**S**: Situation", "Bối cảnh gọn: team, hệ thống, quy mô", "~15%"],
-        why: "Mỗi câu bối cảnh là một câu không nói về bạn. Bối cảnh dài là lỗi phổ biến nhất.",
-      },
-      {
-        cells: ["**T**: Task", "Trách nhiệm **của bạn**, ràng buộc", "~10%"],
-        why: "Tách việc của bạn khỏi việc team. Tự phát hiện và tự nhận việc là tín hiệu ownership mạnh.",
-      },
-      {
-        cells: ["**A**: Action", "Từng bước, **vì sao**, đã loại gì", "~50–60%"],
-        why: "Đây là phần được chấm: nói “tôi đề xuất…, vì…” thay vì “team đã…”. Nêu phương án đã loại cho thấy quyết định có cân nhắc.",
-      },
-      {
-        cells: ["**R**: Result", "Kết quả đo được, ảnh hưởng người dùng", "~15%"],
-        why: "Con số biến “làm tốt” thành bằng chứng: p99 từ 2 s xuống 300 ms. Không có số thì nêu kết quả quan sát được (team áp dụng quy trình mới).",
-      },
-      {
-        cells: ["(+) Bài học", "Rút ra gì, lần sau làm khác gì", "1–2 câu"],
-        why: "Handbook gợi ý thêm Reflection vì nó thể hiện mức senior (https://www.techinterviewhandbook.org/behavioral-interview/). Với câu thất bại, phần này quan trọng ngang Action.",
-      },
-    ],
-  },
   sections: [
+    {
+      title: "Bốn phần của STAR",
+      intro: "Kể theo thứ tự S, T, A, R rồi thêm bài học; Action là phần dài nhất.",
+      as: "flow",
+      flow: true,
+      table: {
+        head: ["Phần", "Nói gì", "Tỉ trọng gợi ý"],
+        rows: [
+          {
+            cells: ["**S**: Situation", "Bối cảnh gọn: team, hệ thống, quy mô", "~15%"],
+            why: "Mỗi câu bối cảnh là một câu không nói về bạn. Bối cảnh dài là lỗi phổ biến nhất.",
+          },
+          {
+            cells: ["**T**: Task", "Trách nhiệm **của bạn**, ràng buộc", "~10%"],
+            why: "Tách việc của bạn khỏi việc team. Tự phát hiện và tự nhận việc là tín hiệu ownership mạnh.",
+          },
+          {
+            cells: ["**A**: Action", "Từng bước, **vì sao**, đã loại gì", "~50–60%"],
+            why: "Đây là phần được chấm: nói “tôi đề xuất…, vì…” thay vì “team đã…”. Nêu phương án đã loại cho thấy quyết định có cân nhắc.",
+          },
+          {
+            cells: ["**R**: Result", "Kết quả đo được, ảnh hưởng người dùng", "~15%"],
+            why: "Con số biến “làm tốt” thành bằng chứng: p99 từ 2 s xuống 300 ms. Không có số thì nêu kết quả quan sát được (team áp dụng quy trình mới).",
+          },
+          {
+            cells: ["(+) Bài học", "Rút ra gì, lần sau làm khác gì", "1–2 câu"],
+            why: "Handbook gợi ý thêm Reflection vì nó thể hiện mức senior (https://www.techinterviewhandbook.org/behavioral-interview/). Với câu thất bại, phần này quan trọng ngang Action.",
+          },
+        ],
+      },
+    },
     {
       title: "Chọn câu chuyện nào",
       points: [
@@ -62,9 +68,7 @@ BK.topic({
     },
     {
       title: "Ngân hàng câu chuyện: một bảng chéo",
-      points: [
-        "Mỗi chuyện một dòng, gắn nhãn chủ đề; trước buổi đọc lướt bảng thay vì kịch bản. Ví dụ của một kỹ sư backend:",
-      ],
+      intro: "Mỗi chuyện một dòng, gắn nhãn chủ đề; trước buổi đọc lướt bảng này thay vì kịch bản. Ví dụ của một kỹ sư backend.",
       table: {
         head: ["Câu chuyện", "Chủ đề trả lời được", "Con số chốt"],
         rows: [
