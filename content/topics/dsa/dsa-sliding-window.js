@@ -17,7 +17,7 @@ BK.topic({
   table: {
     head: ["Dấu hiệu trong đề", "Dạng", "Trạng thái cửa sổ"],
     rows: [
-      { cells: ["Đoạn **liên tiếp** dài nhất thoả điều kiện", "Co giãn, cập nhật sau khi hợp lệ", "`dict` đếm, số vi phạm"], why: "Subsequence (không liên tiếp) thường là DP." },
+      { cells: ["Đoạn **liên tiếp** dài nhất thoả điều kiện", "Co giãn, cập nhật sau khi hợp lệ", "`dict` đếm, số vi phạm"], why: "Cửa sổ chỉ biểu diễn đoạn liên tiếp, nên trạng thái phụ thuộc đúng hai đầu `left`, `right`. Subsequence (không liên tiếp) thường là DP." },
       { cells: ["Ngắn nhất chứa đủ / tổng ≥ k", "Co giãn, co khi còn hợp lệ", "`dict` còn thiếu, tổng hiện tại"], why: "Cập nhật đáp án bên trong vòng co, lúc cửa sổ hợp lệ và đang ngắn dần." },
       ["Mọi đoạn độ dài k: tổng, max", "Cố định k", "tổng chạy; `deque` đơn điệu"],
       ["Chứa hoán vị / anagram của p", "Cố định `len(p)`", "So hai bộ đếm"],
@@ -107,7 +107,7 @@ BK.topic({
       points: [
         { t: "**Dùng cửa sổ khi có số âm**, như \"tổng bằng k\".", why: "Thêm phần tử có thể làm tổng giảm nên không biết lúc nào co. Dùng prefix sum + hash map." },
         "Cập nhật đáp án sai chỗ: dài nhất cập nhật **sau** vòng co, ngắn nhất cập nhật **trong** vòng co.",
-        "**Quên bỏ phần tử khỏi trạng thái khi tăng `left`**: bộ đếm lệch, có thể lặp vô hạn hoặc co quá tay.",
+        { t: "**Tăng `left` quên bỏ phần tử**: bộ đếm lệch khỏi cửa sổ thật.", why: "Trạng thái còn giữ phần tử đã ra ngoài, nên điều kiện hợp lệ sai: vòng co có thể lặp vô hạn hoặc co quá tay." },
         "**Off-by-one**: độ dài `[left, right]` là `right - left + 1`.",
         { t: "**So hai `dict` mỗi bước** trong bài anagram tốn O(σ).", why: "26 chữ cái thì ổn; σ lớn thì giữ biến \"số ký tự đã khớp\" cập nhật O(1)." },
       ],
