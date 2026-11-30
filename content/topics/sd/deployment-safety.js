@@ -56,15 +56,15 @@ BK.topic({
       why: "Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
     },
     {
-      t: "**Migration bảng lớn có thể khoá bảng** — `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; `DEFAULT` volatile như `clock_timestamp()` viết lại cả bảng (https://www.postgresql.org/docs/current/sql-altertable.html). Index dùng `CREATE INDEX CONCURRENTLY` (https://www.postgresql.org/docs/current/sql-createindex.html).",
-      why: "Khoá này chặn cả `SELECT` (https://www.postgresql.org/docs/current/explicit-locking.html). Ràng buộc thì `NOT VALID` rồi `VALIDATE`; đặt `lock_timeout` ngắn vì mặc định chờ vô hạn.",
+      t: "**Migration lớn có thể khoá bảng** — `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; tạo index thì dùng `CREATE INDEX CONCURRENTLY`.",
+      why: "`DEFAULT` volatile như `clock_timestamp()` còn viết lại cả bảng (https://www.postgresql.org/docs/current/sql-altertable.html). Khoá này chặn cả `SELECT` (https://www.postgresql.org/docs/current/explicit-locking.html), còn `CREATE INDEX CONCURRENTLY` tránh chặn ghi (https://www.postgresql.org/docs/current/sql-createindex.html). Ràng buộc thì `NOT VALID` rồi `VALIDATE`; đặt `lock_timeout` ngắn vì mặc định chờ vô hạn.",
     },
     {
       t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại. Bốn loại: release (một, hai tuần), experiment, ops, permissioning (https://martinfowler.com/articles/feature-toggles.html).",
       why: "Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog.",
     },
     {
-      t: "**API và message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",
+      t: "**API, message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",
       why: "Message trong Kafka sống lâu hơn lần deploy. Protobuf không đổi số hiệu trường, trường đã xoá phải `reserved` (https://protobuf.dev/programming-guides/proto3/).",
     },
     {
