@@ -14,6 +14,13 @@ BK.topic({
     idea: "Truyền `clock` và `client` vào constructor; quy tắc nghiệp vụ là hàm thuần nhận giờ làm tham số.",
     tradeoff: "Constructor dài hơn và cần chỗ nối dây (main, container DI).",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-testable-design-core-shell.svg",
+      caption: "Quy tắc giờ vàng là lõi thuần, OrderService là vỏ mỏng nhận clock và repo qua constructor, nên test cắm giờ cố định và InMemoryRepo vào đúng hai seam đó.",
+      source: "https://martinfowler.com/bliki/LegacySeam.html",
+    },
+  ],
   table: {
     head: ["Dấu hiệu khó test", "Sửa bằng"],
     rows: [
