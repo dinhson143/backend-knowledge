@@ -89,6 +89,7 @@ window.ROADMAP = [
   { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR và trình bày sâu một dự án đã làm, có trade-off và số liệu.", parallel: true,
     parts: [
       { id: "beh.stories", title: "Câu chuyện của bạn", topics: ["beh-star-stories", "beh-common-questions", "beh-project-deep-dive"] },
+      { id: "beh.process", title: "Quy trình & cấp độ", topics: ["beh-interview-process", "beh-self-intro", "beh-senior-signals"] },
     ] },
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
     parts: [
@@ -105,9 +106,9 @@ window.ROADMAP = [
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, xử lý đồng thời.", parallel: true,
     parts: [
-      { id: "lld.oop", title: "Khung trả lời & OOP", topics: ["lld-delivery", "oop-pillars"] },
+      { id: "lld.oop", title: "Khung trả lời & OOP", topics: ["lld-delivery", "oop-pillars", "ood-uml-diagrams"] },
       { id: "lld.principles", title: "Design Principles", topics: ["solid", "principles-other"] },
-      { id: "lld.patterns", title: "Design Patterns", topics: ["patterns-gof"] },
+      { id: "lld.patterns", title: "Design Patterns", topics: ["patterns-gof", "ood-state-machine"] },
       { id: "lld.practice", title: "Luyện đề LLD", topics: ["lld-problems-list", "mc-machine-coding-round"] },
     ] },
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,

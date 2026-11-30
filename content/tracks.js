@@ -16,6 +16,7 @@ BK.section({ id: "lld-problems", track: "lld", title: "Problem Breakdowns" });
 
 BK.track({ id: "beh", title: "Behavioral", subtitle: "STAR · câu hỏi hay gặp · kể sâu dự án" });
 BK.section({ id: "beh-stories", track: "beh", title: "Câu chuyện của bạn" });
+BK.section({ id: "beh-process", track: "beh", title: "Quy trình & cấp độ" });
 
 BK.track({ id: "cloud", title: "Container trên AWS", subtitle: "ECS · EKS · Fargate" });
 BK.section({ id: "cloud-k8s", track: "cloud", title: "Container & Kubernetes" });
