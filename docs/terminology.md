@@ -144,6 +144,8 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | RAG / LLM Serving | RAG; LLM serving | RAG: truy xuất tài liệu rồi đưa vào prompt; serving là chạy model cho request | "Sinh tăng cường truy xuất" | `llm-app-architecture` |
 | Graph Database | graph database; node, relationship, Cypher | lưu quan hệ như dữ liệu hạng nhất, truy vấn theo mẫu đồ thị | "Cơ sở dữ liệu đồ thị" | `graph-db` |
 | Data Pipeline | ETL, ELT; backfill, Parquet, Iceberg | chuỗi bước đọc, biến đổi, ghi dữ liệu theo lịch, chạy lại được | "Đường ống dữ liệu" | `data-pipelines` |
+| ML Basics | overfitting, generalization, precision, recall, data leakage, training, inference | quá khớp tập train; precision: báo dương thì đúng bao nhiêu; recall: bắt được bao nhiêu dương thật | "Quá khớp", "Độ chính xác dương" | `ml-basics-for-swe` |
+| Model Serving / Feature Store | model serving, dynamic batching, feature store, training-serving skew | phục vụ model theo batch hoặc online; feature store giữ feature nhất quán giữa train và serve | "Kho đặc trưng", "Phục vụ mô hình" | `ml-serving` |
 | **Vận hành** | | | | |
 | Observability | observability; log, metric, trace; SLI, SLO, SLA | đo và lần theo hệ thống đang chạy | "Quan sát hệ thống", "Khả năng quan sát", "Giám sát hệ thống" | `observability` |
 | Zero-downtime Deployment | zero-downtime deployment; rolling, blue/green, canary, feature flag | deploy mà không ngừng phục vụ | "Triển khai an toàn", "Triển khai không gián đoạn" | `deployment-safety` |
@@ -215,6 +217,12 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | IDOR / SSRF / XSS | IDOR, SSRF, XSS | ba lỗ hổng web: đổi id xem dữ liệu người khác, ép server gọi URL nội bộ, chèn script vào trang | "Tấn công chèn script", "Giả mạo yêu cầu phía máy chủ" | `sec-web-attacks` |
 | Storage Engine / LSM-Tree / Compaction | storage engine; LSM-tree, compaction | phần của DB quyết định cách ghi dữ liệu xuống đĩa; LSM gom ghi rồi compaction gộp file | "Động cơ lưu trữ", "Công cụ lưu trữ" | `storage-engines` |
 | MVCC / Snapshot / VACUUM | MVCC, snapshot, VACUUM | mỗi transaction đọc một snapshot; VACUUM dọn phiên bản dòng cũ trong Postgres | "Kiểm soát đồng thời đa phiên bản" | `db-mvcc` |
+| Branch Prediction / SIMD | pipeline; branch prediction, branch misprediction; SIMD | CPU đoán hướng `if` để giữ pipeline đầy; SIMD là một lệnh cho nhiều phần tử | "Dự đoán nhánh" | `hw-cpu-execution` |
+| Catastrophic Backtracking / ReDoS | catastrophic backtracking, evil regex, automaton; ReDoS (glossary) | regex backtracking thử mọi đường trên input xấu nên chạy theo hàm mũ | "Quay lui thảm hoạ" | `pl-regex-automata` |
+| Static / Dynamic Linking | linker, loader; static link, dynamic link, shared library, ABI | nối object file thành file chạy; thư viện chép vào file chạy hoặc nạp lúc chạy | "Liên kết tĩnh", "Liên kết động" | `pl-linking-loading` |
+| Threat Modeling / STRIDE | threat modeling; STRIDE, trust boundary, data flow diagram | liệt kê mối đe doạ lúc thiết kế theo sáu loại STRIDE | "Mô hình hoá mối đe doạ" | `sec-threat-modeling` |
+| CIDR / Subnet | CIDR (glossary), prefix, subnet; NAT (glossary), NAPT | prefix `/n` là số bit mạng; subnet chia mạng nhỏ hơn; NAT dịch IP private ra public | "Mạng con", "Dịch địa chỉ mạng" | `net-ip-subnet-nat` |
+| Unix Shell Pipeline | pipe, redirect, stdin, stdout; grep, sed, awk, xargs | pipe nối stdout của lệnh này vào stdin của lệnh kia; redirect đổi nơi đọc ghi | "Đường ống lệnh" | `tools-unix-shell` |
 | **LLD & kiến trúc** | | | | |
 | Design Principles | SOLID, KISS, DRY, YAGNI, SoC, LoD | nguyên tắc giữ code dễ đổi | "Nguyên tắc thiết kế", "Giữ thiết kế đơn giản" | `solid`, `principles-other` |
 | Design Patterns | Design Patterns (GoF); Creational, Structural, Behavioral | lời giải lặp lại cho vấn đề thiết kế class | "Mẫu thiết kế" | `patterns-gof` |
@@ -254,6 +262,7 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Sweep Line | sweep line | quét điểm đầu/cuối của khoảng theo thứ tự | "Quét đường thẳng" | `dsa-intervals` |
 | Backtracking | backtracking | thử từng lựa chọn, sai thì quay lại | "Quay lui" | `dsa-backtracking` |
 | Interval | interval | đoạn [start, end]; bài gộp, chèn, đếm chồng lấp | "Bài khoảng" | `dsa-intervals` |
+| Birthday Paradox / Reservoir Sampling | birthday paradox, birthday principle; linearity of expectation; reservoir sampling | va chạm tới sớm cỡ căn bậc hai không gian; lấy mẫu đều k phần tử từ luồng | "Nghịch lý ngày sinh", "Lấy mẫu hồ chứa" | `math-probability` |
 | **Python** | | | | |
 | Mutability | mutable, immutable; identity, aliasing | object sửa được tại chỗ hay không; nhiều tên cùng trỏ một object | "Tính khả biến", "Tính bất biến" | `py-object-model` |
 | Data Model / Dunder Method | data model, special method, dunder method (`__eq__`, `__hash__`…) | method hai gạch dưới mà interpreter gọi ngầm cho `len()`, `==`, `for`… | "Phương thức đặc biệt", "Phương thức ma thuật" | `py-data-model` |
@@ -285,6 +294,9 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 | Key (mật mã, sort) | key (symmetric key, private key; sort key); `key=` trong Python | bí mật dùng để mã hoá/ký / giá trị để so sánh khi sort | "Khoá mật mã", "Khoá sắp xếp" | `sec-crypto-primitives`, `dsa-sorting` |
 | Lazy Import | lazy import | hoãn import tới lúc dùng để giảm thời gian khởi động | "Nhập lười" | `py-import-system` |
 | Vectorization | vectorization | một phép tính trên cả mảng thay cho vòng lặp Python | "Vector hoá" | `py-performance` |
+| Metaclass | metaclass; `__init_subclass__`, `__set_name__` | class của class; hook tạo class nhẹ hơn metaclass | "Siêu lớp" | `py-metaprogramming` |
+| Subinterpreter | subinterpreter; `concurrent.interpreters`, `InterpreterPoolExecutor` | nhiều interpreter trong một process, cô lập như process, GIL riêng | "Trình thông dịch con" | `py-subinterpreters` |
+| Linter / Formatter / Type Checker | linter, formatter, type checker; ruff, mypy, pre-commit | công cụ tự động bắt lỗi, chuẩn hoá kiểu chữ, kiểm kiểu trước khi merge | "Trình kiểm tra mã" | `py-code-quality` |
 <!-- terminology:end -->
 
 ## 4. Từ tiếng Việt nhiều nghĩa: không dùng cho khái niệm kỹ thuật

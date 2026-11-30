@@ -54,6 +54,6 @@ BK.section({ id: "py-interview", track: "py", title: "Python cho vòng coding" }
 BK.section({ id: "py-oop", track: "py", title: "OOP & typing" });
 BK.section({ id: "py-runtime", track: "py", title: "Bên trong CPython" });
 BK.section({ id: "py-concurrency", track: "py", title: "Concurrency trong Python" });
-BK.section({ id: "py-tooling", track: "py", title: "Packaging & kiểm thử" });
+BK.section({ id: "py-tooling", track: "py", title: "Packaging & Testing" });
 BK.section({ id: "py-perf", track: "py", title: "Hiệu năng" });
 BK.section({ id: "py-backend", track: "py", title: "Python cho backend" });

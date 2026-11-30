@@ -1,0 +1,87 @@
+BK.topic({
+  id: "pl-linking-loading",
+  track: "cs",
+  section: "cs-lang",
+  title: "Compile, Link & Load",
+  goal: "Phân biệt static và dynamic link và giải thích vì sao wheel build riêng cho từng nền tảng",
+  needs: ["pl-compile-vs-interpret", "os-process-lifecycle"],
+  tldr: {
+    t: "Compiler tạo **object file**, **linker** nối chúng và gán địa chỉ thành file chạy được, **loader** nạp file vào bộ nhớ. Thư viện **static** nằm trong file chạy; **dynamic** (shared) được nạp lúc chạy.",
+    why: "Linker làm hai việc: symbol resolution và relocation (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+  },
+  story: {
+    problem: "Package Python có C extension cài được trên máy này nhưng báo lỗi không nạp được thư viện trên máy khác.",
+    idea: "C extension là shared library gắn với bản Python, kiến trúc CPU và hệ điều hành; tên wheel ghi rõ ba thứ đó.",
+    tradeoff: "Dynamic link nhỏ và vá được một chỗ, nhưng máy chạy phải có đúng thư viện, đúng phiên bản.",
+  },
+  table: {
+    head: ["Khía cạnh", "Static link", "Dynamic link"],
+    rows: [
+      {
+        cells: ["Mã thư viện", "Chép vào file chạy", "Nằm ở file `.so` riêng"],
+        why: "Static library lặp lại mã trong từng file chạy và trong bộ nhớ khi chạy (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+      },
+      {
+        cells: ["Vá lỗi thư viện", "Phải link lại từng chương trình", "Thay thư viện, chương trình giữ nguyên"],
+        why: "Slide CS:APP nêu đúng ý này là nhược điểm của static library (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+      },
+      ["Thiếu thư viện lúc chạy", "Không xảy ra", "Có thể xảy ra"],
+    ],
+  },
+  points: [
+    {
+      t: "**Symbol resolution**: mỗi tham chiếu tới hàm hoặc biến toàn cục phải khớp đúng một định nghĩa trong symbol table (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+      why: "Không có định nghĩa thì linker báo undefined symbol; có hai định nghĩa mạnh thì báo trùng.",
+    },
+    "**Relocation**: linker dời symbol từ vị trí tương đối trong file `.o` sang địa chỉ cuối cùng và sửa mọi chỗ tham chiếu (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+    {
+      t: "**Shared object** (`.so`, `.dll` trên Windows) được nạp lúc chương trình khởi động hoặc sau đó bằng `dlopen()`. Trên Linux, dynamic linker `ld-linux.so` làm việc nạp (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+      why: "Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện.",
+    },
+    {
+      t: "**Thứ tự tìm thư viện** của dynamic linker: `DT_RPATH`, `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib` và `/usr/lib`. `LD_DEBUG=libs` in từng bước tìm (https://man7.org/linux/man-pages/man8/ld.so.8.html).",
+      why: "Lỗi không tìm thấy thư viện lúc chạy là lỗi của bước nạp, không phải lỗi build. Bật `LD_DEBUG` để thấy nó đã tìm ở đâu.",
+    },
+    {
+      t: "**ABI** (Application Binary Interface): giao diện nhị phân mà mã đã biên dịch dựa vào. Tag ABI của wheel cho biết C extension cần ABI Python nào; `abi3` là stable ABI của CPython (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
+      why: "Extension gọi thẳng vào cấu trúc bên trong của interpreter, nên khác bản Python có thể khác ABI.",
+    },
+    {
+      t: "Tên wheel có dạng `tên-phiên bản-python tag-abi tag-platform tag`. Wheel thuần Python dùng `py3-none-any`; C extension gắn với nền tảng như `manylinux_2_28_x86_64` (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
+      why: "`manylinux_x_y` ghi phiên bản glibc tối thiểu; nếu không có tag này, tag Linux đơn giản không đủ để phát hành công khai.",
+    },
+  ],
+  sections: [
+    {
+      title: "Ví dụ: đọc tag của wheel và hậu tố extension (Python 3.14)",
+      code: {
+        lang: "python",
+        lines: [
+            "import importlib.machinery",
+            "",
+            "def parse_wheel(name):",
+            "    stem = name.removesuffix(\".whl\")",
+            ["    dist, version, py, abi, plat = stem.split(\"-\")", "Tên wheel: tên-phiên bản-python tag-abi tag-platform tag."],
+            "    return py, abi, plat",
+            "",
+            ["assert parse_wheel(\"pure_lib-1.0-py3-none-any.whl\") == (\"py3\", \"none\", \"any\")", "Thuần Python: chạy mọi nơi."],
+            "cext = parse_wheel(\"fast_ext-2.1-cp314-cp314-manylinux_2_28_x86_64.whl\")",
+            ["assert cext == (\"cp314\", \"cp314\", \"manylinux_2_28_x86_64\")", "C extension: gắn với bản CPython và nền tảng."],
+            "",
+            "suffixes = importlib.machinery.EXTENSION_SUFFIXES",
+            ["print(suffixes)", "Ví dụ trên Windows: ['.cp314-win_amd64.pyd', '.pyd']; Linux: ['.cpython-314-x86_64-linux-gnu.so', ...]."],
+            "assert all(s.endswith((\".so\", \".pyd\")) for s in suffixes)",
+        ],
+      },
+    },
+  ],
+  tips: [
+    "Khi nghe lỗi không nạp được thư viện, hỏi ba điều: thư viện có trên máy không, đúng phiên bản không, linker tìm ở đâu.",
+    "Nhắc pip chọn wheel theo tag; không có wheel khớp thì phải build từ source và cần compiler.",
+  ],
+  cards: [
+    ["Static link khác dynamic link thế nào?", "Static chép mã thư viện vào file chạy lúc link; dynamic nạp file `.so` lúc chạy nên nhỏ hơn, cần đúng thư viện trên máy."],
+    ["Linker làm hai việc nào?", "Symbol resolution (khớp tham chiếu với định nghĩa) và relocation (gán địa chỉ cuối, sửa chỗ tham chiếu)."],
+    ["Vì sao C extension cần wheel riêng cho từng nền tảng?", "Nó là mã máy gắn với ABI của Python, kiến trúc CPU và hệ điều hành; tag trong tên wheel ghi cả ba."],
+  ],
+});
