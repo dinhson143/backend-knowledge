@@ -56,16 +56,16 @@ BK.topic({
       why: "Installer macOS/Windows có tuỳ chọn cài từ 3.13 (https://docs.python.org/3/howto/free-threading-python.html). 3.14 bật lại specializing interpreter (https://docs.python.org/3/whatsnew/3.14.html).",
     },
     {
-      t: "**Cái giá theo từng nguồn** — PEP 779: ngưỡng chậm ≤ 15%, RAM ≤ 20%. What's New 3.14: chậm 5–10%. HOWTO (docs 3.15): khoảng 1% tới 8%.",
-      why: "Ba thời điểm đo khác nhau (https://peps.python.org/pep-0779/, https://docs.python.org/3/whatsnew/3.14.html, https://docs.python.org/3/howto/free-threading-python.html). Trả lời \"vài phần trăm\" kèm phiên bản.",
+      t: "**Cái giá khác nhau theo nguồn** — chậm tối đa 15% (PEP 779), 5–10% (What's New 3.14), 1–8% (HOWTO docs 3.15).",
+      why: "PEP 779 đặt ngưỡng chấp nhận chậm ≤ 15% và RAM ≤ 20%; hai tài liệu kia là số đo. Ba thời điểm đo khác nhau (https://peps.python.org/pep-0779/, https://docs.python.org/3/whatsnew/3.14.html, https://docs.python.org/3/howto/free-threading-python.html). Trả lời \"vài phần trăm\" kèm phiên bản.",
     },
     {
       t: "**Kiểm tra bản đang chạy** — `sysconfig.get_config_var(\"Py_GIL_DISABLED\")` cho build, `sys._is_gil_enabled()` cho trạng thái thật. Ép bằng `PYTHON_GIL` hoặc `-X gil`.",
       why: "Hai giá trị có thể khác khi extension bật lại GIL (https://docs.python.org/3/howto/free-threading-python.html). `-X gil` thắng biến môi trường, có từ 3.13 (https://docs.python.org/3/using/cmdline.html).",
     },
     {
-      t: "**Free-threaded không làm code tự an toàn** — iterator dùng chung giữa thread có thể sót hoặc lặp. Code \"đúng nhờ GIL\" cần lock tường minh.",
-      why: "Nằm trong \"Known limitations\" của HOWTO (https://docs.python.org/3/howto/free-threading-python.html). Bỏ GIL thì khoảng chen ngang nhiều hơn hẳn.",
+      t: "**Free-threaded không tự thread-safe** — code \"đúng nhờ GIL\" cần lock tường minh.",
+      why: "Bỏ GIL thì khoảng chen ngang giữa các thread nhiều hơn hẳn, nên iterator dùng chung giữa thread có thể sót hoặc lặp phần tử. Điều này nằm trong \"Known limitations\" của HOWTO (https://docs.python.org/3/howto/free-threading-python.html).",
     },
     {
       t: "**Cách khác dùng nhiều core** — process, subinterpreter mỗi cái một GIL qua `InterpreterPoolExecutor` (3.14), hoặc thư viện C nhả GIL.",
