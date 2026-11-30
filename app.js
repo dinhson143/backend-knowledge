@@ -168,11 +168,7 @@
   const noTip = (s) => plain(s).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1");
   // Đánh dấu xong: render lại nhưng giữ vị trí đọc và focus của nút
   const keepPlace = (render) => { const y = window.scrollY; render(); window.scrollTo(0, y); $("#doneBtn").focus(); };
-  const tagged = (s) => {
-    if (s.startsWith("+ ")) return inline(s.slice(2));
-    if (s.startsWith("! ")) return inline(s.slice(2));
-    return inline(s);
-  };
+  const tagged = (s) => inline(s.replace(/^[+!] /, "")); // prefix "+ "/"! " không còn nhãn (D580, D581)
   // Một ý là chuỗi, hoặc { t, why } khi có giải thích "vì sao"; dòng bảng là mảng ô, hoặc { cells, why }
   const txt = (p) => (typeof p === "string" ? p : p.t);
   const cellsOf = (r) => (Array.isArray(r) ? r : r.cells);
@@ -439,11 +435,11 @@
     const b = $("#whyBtn");
     if (b) b.onclick = () => { const on = !whyOn(); store.set("ip.why", on); b.setAttribute("aria-pressed", on); document.body.classList.toggle("hide-why", !on); };
   };
-  // Mục lục trong trang (D573): chỉ khi trang có từ 4 mục; không đổi hash (router coi mọi hash là trang)
+  // Mục lục trong trang (D574): chỉ khi trang có từ 4 mục; không đổi hash (router coi mọi hash là trang)
   const mountToc = (toc) => {
     if (toc.length < 4) return;
     const box = $(".tldr");
-    box.insertAdjacentHTML("afterend", `<nav class="toc" aria-label="Trên trang này"><span class="muted">Trên trang này:</span>${toc.map((t, i) => `<a href="#sec-${i + 1}" data-sec="sec-${i + 1}">${esc(t)}</a>`).join("")}</nav>`);
+    box.insertAdjacentHTML("afterend", `<nav class="toc" aria-label="Trên trang này"><span class="muted">Trên trang này:</span>${toc.map((t, i) => `<a href="${esc(location.hash)}" data-sec="sec-${i + 1}">${esc(t)}</a>`).join("")}</nav>`);
     $(".toc").addEventListener("click", (e) => {
       const a = e.target.closest("a[data-sec]");
       if (!a) return;
@@ -755,6 +751,7 @@
   $("#skipLink").onclick = (e) => { e.preventDefault(); main.focus(); };
   let firstRoute = true;
   function route() {
+    document.body.classList.remove("hide-why"); // chỉ trang topic có nút "Vì sao" mới bật lại (mountWhyBar)
     render();
     const h1 = main.querySelector("h1");
     document.title = h1 && !document.body.classList.contains("is-home") ? `${h1.textContent} – Backend Pool` : "Backend Pool";

@@ -2,7 +2,7 @@
 
 Mục tiêu: người học nắm ý chính trong 30 giây, đọc lâu không mệt. Văn phong theo `~/.claude/skills/direct-voice/SKILL.md`: câu đầu là ý chính, câu chủ động, không từ đệm ("việc", "sự", "một cách", "nhằm"), không dạo đầu.
 
-Mẫu chuẩn: `content/topics/sd/caching.js` trên nhánh này. Bản cũ để so: `git show main:content/topics/sd/caching.js`.
+Nguyên tắc: đủ nghĩa trước, gọn sau; khi nghi ngờ, so với bản trước lượt slim bằng `git log -p -- <file>`.
 
 ## Nguyên tắc (D590): đủ nghĩa trước, gọn sau
 

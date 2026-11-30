@@ -300,8 +300,8 @@ const maxS = (id, path, s, n) => { const k = sentences(s); if (s && k > n) W_(id
 const maxSW = (id, path, s, n) => s && plain(s).split(/[.!?](?:\s+|$)/).forEach((x) => { const k = words(x); if (k > n) W_(id, path, `câu ${k} từ > ${n}`); });
 const maxBold = (id, path, s) => { const k = ((s || "").replace(/`[^`]*`/g, "").match(/\*\*/g) || []).length / 2; if (k > 3) W_(id, path, `${k} cụm đậm > 3`); };
 const whyOf = (p) => (p && typeof p === "object" ? p.why : null);
-// Ô cụt (D592): cột mô tả (từ cột 2) chỉ 1–3 từ thuần chữ, không code/số/tên riêng viết hoa → thường là mảnh câu, không tự đọc hiểu được
-const stub = (c) => typeof c === "string" && !/^(Có|Không).?$/.test(c.trim()) && !/[`\d()/+=<>≤≥:]/.test(c) && !/\p{Lu}.*\p{Lu}/u.test(c.replace(/^\P{L}*\p{L}/u, "")) && words(c) <= 3 && words(c) >= 1;
+// Ô cụt (D592): cột mô tả (từ cột 2) chỉ 1–3 từ thuần chữ, không code/số, và không bắt đầu bằng chữ hoa (tên riêng/thuật ngữ như "Kafka", "Redis Cluster") → thường là mảnh câu, không tự đọc hiểu được
+const stub = (c) => typeof c === "string" && !/^\p{Lu}/u.test(c.trim()) && !/^(Có|Không).?$/.test(c.trim()) && !/[`\d()/+=<>≤≥:]/.test(c) && !/\p{Lu}.*\p{Lu}/u.test(c.replace(/^\P{L}*\p{L}/u, "")) && words(c) <= 3 && words(c) >= 1;
 const slimTable = (id, path, tb) => tb && tb.rows.forEach((r, i) => {
   (cellsOf(r) || []).forEach((c, j) => {
     if (typeof c !== "string" || /^`[^`]*`$/.test(c.trim())) return;

@@ -165,8 +165,6 @@ h2 { font-size: 20px; line-height: 1.35; margin: 32px 0 10px; }
 .points li { padding: 9px 0; border-bottom: 1px solid var(--border); }
 .points li:last-child { border-bottom: 0; }
 .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 10px; margin-right: 6px; vertical-align: 1px; }
-.tag.added { background: var(--added-soft); color: var(--added); }
-.tag.fix { background: var(--fix-soft); color: var(--fix); }
 .legend { display: flex; gap: 14px; font-size: 14px; color: var(--muted); margin: 8px 0 0; flex-wrap: wrap; }
 
 /* ── Tables ── */
@@ -729,7 +727,7 @@ main:focus, main h1:focus { outline: none; } /* focus do code chuyển, không p
 .st-layer b { flex: none; }
 
 /* ── Bố cục 3 (D570–D575): khoảng thở, phân cấp, "Vì sao" gập, mục lục trong trang ── */
-/* D570: nhịp dọc rộng hơn — mục h2 cách xa khối trước, h3 là tiêu đề phụ nhỏ có vạch trái */
+/* D571: nhịp dọc rộng hơn — mục h2 cách xa khối trước, h3 là tiêu đề phụ nhỏ có vạch trái */
 main h2 { font-size: 22px; margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--border); }
 main h3 { font-size: 16px; margin: 32px 0 10px; padding-left: 10px; border-left: 3px solid var(--border-strong); color: var(--text); }
 .panel { padding: 20px 24px; }
@@ -758,7 +756,7 @@ th, td { padding: 11px 14px; }
   th, td { padding: 10px 12px; }
 }
 
-/* D571: "Vì sao" trong bảng và danh sách ẩn mặc định, bật bằng nút (aria-pressed, nhớ ip.why). tldr, story, đào sâu bài luyện không ẩn */
+/* D572 (đảo bởi D593: hiện mặc định): "Vì sao" trong bảng và danh sách có nút bật/tắt (aria-pressed, nhớ ip.why). tldr, story, đào sâu bài luyện không ẩn */
 .why-bar { margin: 0 0 16px; }
 .why-bar .btn { font-size: 14px; padding: 5px 12px; }
 .why-bar .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -768,27 +766,27 @@ body.hide-why .points .why, body.hide-why .tips .why, body.hide-why tr.why-row {
 body.hide-why tr.has-why td { border-bottom: 1px solid var(--border); }
 body.hide-why tr:last-child.has-why td { border-bottom: 0; }
 
-/* D572: bảng thứ hai gập (details native) */
+/* D573: bảng thứ hai gập (details native) */
 details.fold { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 details.fold > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 16px; }
 details.fold > summary::marker { color: var(--accent); }
 details.fold > .table-wrap { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
 
-/* D573: mục lục trong trang, hàng chip; mobile cuộn ngang một hàng */
+/* D574: mục lục trong trang, hàng chip; mobile cuộn ngang một hàng */
 .toc { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 16px 0 0; font-size: 14px; }
 .toc a { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); }
 .toc a:hover { border-color: var(--accent); color: var(--accent); }
 h2[id^="sec-"] { scroll-margin-top: calc(var(--topbar-h) + 12px); }
 @media (max-width: 860px) { .toc { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .toc a, .toc span { white-space: nowrap; } }
 
-/* D574: sidebar thoáng hơn */
+/* D575: sidebar thoáng hơn */
 .sb-part { margin: 6px 0 10px 20px; }
 .sb-part-t { padding: 10px 8px 4px; }
 .sb-topic { padding: 6px 8px; }
 .sb-stage > summary { padding: 10px 8px; }
 .sb-group ~ .sb-group { margin-top: 16px; padding-top: 20px; }
 
-/* D575: bài luyện — hai cột requirement không kéo cao bằng nhau */
+/* D575b: bài luyện — hai cột requirement không kéo cao bằng nhau */
 .req-grid { align-items: start; gap: 16px; }
 
 /* ── Kiến thức cốt lõi dễ đọc (D594–D597) ── */
@@ -803,7 +801,7 @@ h2[id^="sec-"] { scroll-margin-top: calc(var(--topbar-h) + 12px); }
 .tbl { font-size: 16px; }
 .tbl th { white-space: normal; color: var(--text); }
 .tbl td { padding: 12px 14px; line-height: 1.6; color: var(--text); }
-.tbl td:first-child { font-weight: 650; width: 19%; min-width: 7.5em; }
+.tbl tr:not(.why-row) td:first-child { font-weight: 650; width: 19%; min-width: 7.5em; }
 tr.has-why td { border-bottom: 0; padding-bottom: 8px; }
 tr.why-row td { padding: 0 14px 14px 14px; border-bottom: 1px solid var(--border); }
 tr.why-row .why { margin: 0; max-width: 72ch; }
@@ -815,7 +813,7 @@ body.hide-why tr.has-why td { padding-bottom: 12px; }
   .tbl tr:not(.why-row) { padding: 14px 14px 4px; border-top: 1px solid var(--border); }
   .tbl tbody tr:first-child { border-top: 0; }
   .tbl td { padding: 0 0 10px; border: 0 !important; }
-  .tbl td:first-child { font-size: 1.06em; width: auto; padding-bottom: 8px; }
+  .tbl tr:not(.why-row) td:first-child { font-size: 1.06em; width: auto; padding-bottom: 8px; }
   .tbl td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--text-2); }
   tr.why-row { padding: 0 14px 14px; }
   tr.why-row td { padding: 0; }
