@@ -14,6 +14,13 @@ BK.topic({
     idea: "App cấp URL có chữ ký, client gửi byte thẳng tới kho, DB chỉ theo dõi trạng thái file.",
     tradeoff: "DB và kho không chung transaction, nên phải tự xử lý trạng thái treo và file mồ côi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pattern-blobs-upload-flow.svg",
+      caption: "Sáu bước upload: ghi dòng PENDING, cấp presigned URL, client gửi byte thẳng tới kho, event qua queue tới worker, đánh dấu READY, tải về qua CDN bằng signed URL.",
+      source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    },
+  ],
   table: {
     head: ["Bước", "Ai làm", "Ghi gì"],
     rows: [
