@@ -6,44 +6,35 @@ BK.topic({
   goal: "Thêm tìm kiếm full-text bằng inverted index thay cho `LIKE '%x%'`",
   needs: ["indexing"],
   tldr: {
-    t: "Elasticsearch / OpenSearch dùng inverted index + tokenization + stemming để full-text search; không dùng `LIKE '%x%'` trên DB chính.",
-    why: "Inverted index tìm document chứa một từ bằng một lần tra cứu thay vì quét mọi dòng; tokenization và stemming quyết định 'từ' vào index ở dạng nào để query khớp được. `LIKE '%x%'` không dùng được B-Tree index nên thường full scan trên DB chính; index trigram (`pg_trgm` của PostgreSQL) tăng tốc được kiểu tìm này nhưng vẫn không có stemming hay xếp hạng độ liên quan (https://www.postgresql.org/docs/current/pgtrgm.html).",
+    t: "Elasticsearch / OpenSearch dùng **inverted index** + tokenization + stemming để full-text search. Không dùng `LIKE '%x%'` trên DB chính.",
+    why: "`LIKE '%x%'` không dùng được B-Tree nên thường full scan. `pg_trgm` tăng tốc được nhưng không có stemming hay xếp hạng (https://www.postgresql.org/docs/current/pgtrgm.html).",
   },
   story: {
-    problem: "`LIKE '%phone%'` buộc DB scan toàn bảng vì wildcard đầu khiến B-Tree index không dùng được: 100 triệu dòng là vài giây đến vài chục giây, và chạy trên DB chính làm chậm mọi query khác. Nó cũng không biết 'phones' khớp 'phone', không xếp hạng kết quả theo độ liên quan.",
-    idea: "Tiền xử lý văn bản lúc ghi: tách từ, chuẩn hoá, rồi xây inverted index từ → danh sách document. Lúc tìm chỉ tra từ khoá trong index → độ phức tạp theo số kết quả chứ không theo kích thước dữ liệu.",
-    tradeoff: "Phải duy trì thêm một hệ thống và một pipeline đồng bộ; dữ liệu search trễ hơn DB vài giây. Index tốn thêm storage, không phải nguồn sự thật, không có transaction.",
+    problem: "`LIKE '%phone%'` quét 100 triệu dòng mất vài giây, không khớp 'phones', không xếp hạng độ liên quan.",
+    idea: "Tách từ và chuẩn hoá lúc ghi, xây index từ sang danh sách document, lúc tìm chỉ tra từ khoá.",
+    tradeoff: "Thêm một hệ thống và pipeline đồng bộ; search trễ DB vài giây, không có transaction.",
   },
   points: [
     {
-      t: "**Inverted index** — map từ → danh sách document chứa từ đó: `{\"word1\": [doc1, doc2], ...}`.",
-      why: "Index kiểu B-Tree sắp theo giá trị cả cột nên chỉ hỗ trợ tìm theo prefix. Inverted index lật ngược quan hệ: từ 'phone' tra ngay ra `[doc1, doc7]`; query nhiều từ chỉ là giao/hợp các posting list đã sắp sẵn.",
+      t: "**Inverted index** — map từ sang danh sách document chứa nó: `{\"word1\": [doc1, doc2], ...}`.",
+      why: "B-Tree chỉ tìm theo prefix của cả cột. Query nhiều từ là giao/hợp các posting list đã sắp sẵn.",
     },
+    "**Tokenization** — tách văn bản thành từ: 'iPhone 15 Pro Max' thành `iphone`, `15`, `pro`, `max`. Query đi qua cùng analyzer nên hai bên khớp.",
+    "**Stemming** — đưa từ về gốc: “running”, “runs” thành “run”, cả lúc index lẫn lúc query.",
     {
-      t: "**Tokenization** — tách đoạn văn thành từng từ.",
-      why: "Phải chia văn bản thành từ trước khi index, vì inverted index lưu theo từ: 'iPhone 15 Pro Max' → `iphone`, `15`, `pro`, `max`. Query cũng đi qua cùng analyzer, nhờ vậy hai bên khớp nhau.",
+      t: "**Fuzzy search** — khớp gần đúng theo edit distance, chịu lỗi chính tả.",
+      why: "'iphnoe' cách 'iphone' 1–2 phép sửa. Term dictionary dạng automaton nên không so với từng term.",
     },
+    "**Scaling** — shard index ra nhiều node, query fan-out rồi gộp top kết quả; replica vừa dự phòng vừa nhân năng lực đọc.",
     {
-      t: "**Stemming** — đưa từ về gốc: “running”, “runs” → “run”.",
-      why: "Index 'running' nguyên dạng thì query 'run' không khớp. Đưa cả lúc index lẫn lúc query về gốc 'run' → các biến thể rơi vào cùng một entry, tăng recall mà không cần liệt kê mọi biến thể.",
-    },
-    {
-      t: "**Fuzzy search** — khớp gần đúng, chịu lỗi chính tả (edit distance).",
-      why: "User gõ 'iphnoe' thì tra chính xác ra rỗng. Fuzzy query tìm các term trong index cách query ≤ 1–2 phép sửa (thêm/xoá/thay/hoán vị ký tự); term dictionary tổ chức dạng automaton nên không phải so với từng term.",
-    },
-    {
-      t: "**Scaling** — shard index ra nhiều node, có replica.",
-      why: "Một node không chứa nổi index TB hay không chịu nổi QPS, nên index chia thành shard trên nhiều node; query fan-out tới các shard rồi gộp top kết quả. Replica vừa là bản dự phòng khi node chết, vừa nhân năng lực đọc.",
-    },
-    {
-      t: "+ Đồng bộ từ DB chính sang search index qua **CDC** (Change Data Capture) → dữ liệu search là eventual consistent.",
-      why: "DB chính vẫn là nguồn sự thật; CDC đọc WAL/binlog và đẩy thay đổi sang index, tránh dual-write lệch nhau. Pipeline này bất đồng bộ (cộng refresh interval ~1s của ES), nên vừa ghi xong search chưa thấy ngay, vài giây sau mới đúng.",
+      t: "+ Đồng bộ từ DB chính sang index qua **CDC**, nên search là eventual consistent.",
+      why: "CDC đọc WAL/binlog, tránh dual-write lệch. Cộng refresh interval ~1s của ES, vừa ghi xong chưa tìm thấy ngay.",
     },
   ],
   cards: [
     [
       "Inverted index là gì?",
-      "Cấu trúc map mỗi từ đến danh sách document chứa từ đó, giúp full-text search không phải quét toàn bộ.",
+      "Map mỗi từ tới danh sách document chứa nó, nên full-text search không phải quét toàn bộ.",
     ],
     [
       "Tokenization vs stemming?",

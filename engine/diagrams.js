@@ -73,7 +73,7 @@
     root.innerHTML = `
       <div class="sim-title">${esc(sim.title)}</div>
       <div class="sim-scn">${inline(sim.scenario)}</div>
-      ${sim.context ? `<details class="sim-context" open><summary>Bối cảnh — cần để ý gì</summary><div>${inline(sim.context)}</div></details>` : ""}
+      ${sim.context ? `<details class="sim-context"><summary>Bối cảnh</summary><div>${inline(sim.context)}</div></details>` : ""}
       ${variants.length > 1 ? `<div class="sim-variants">${variants.map((v, k) => `<button class="chip" data-v="${k}">${esc(v.name)}</button>`).join("")}</div>` : ""}
       <div class="sim-stage"></div>
       <div class="sim-note" aria-live="polite"></div>

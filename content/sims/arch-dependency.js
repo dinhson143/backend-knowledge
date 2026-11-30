@@ -3,7 +3,7 @@ BK.sim({
   custom: "arch",
   title: "5 kiến trúc code × tình huống thay đổi",
   topics: ["code-architecture"],
-  scenario: "Cùng một app bán hàng, tổ chức theo 5 cách. Chọn kiến trúc để xem hướng phụ thuộc, rồi chọn tình huống để thấy **phần nào phải sửa** (tô đỏ).",
+  scenario: "Cùng một app bán hàng theo 5 kiến trúc: chọn kiến trúc để xem hướng phụ thuộc, chọn tình huống để thấy **phần nào phải sửa** (tô đỏ).",
   options: [
     {
       id: "layered",
@@ -34,7 +34,7 @@ BK.sim({
       label: "Hexagonal",
       h: 330,
       idea: "Mọi mũi tên chỉ **vào core**: core ở giữa định nghĩa **port** (interface), adapter bên ngoài cài đặt port.",
-      pro: "Đổi DB, payment, kênh vào mà core không đổi; test core bằng adapter in-memory; REST, gRPC, consumer dùng chung use case.",
+      pro: "Đổi DB, payment, kênh vào mà core không đổi; test core bằng adapter in-memory.",
       con: "Nhiều interface và mapping DTO; code dài hơn; nặng nề với CRUD.",
       blocks: [
         {
@@ -208,7 +208,7 @@ BK.sim({
         layered: {
           touch: ["data", "biz", "db"],
           score: "bad",
-          text: "Phải viết lại repository và **sửa lan lên business**, vì service thường dùng thẳng ORM entity, query, annotation transaction. Rủi ro: chỉ định đổi DB mà làm hỏng luật nghiệp vụ.",
+          text: "Viết lại repository và **sửa lan lên business**, vì service thường dùng thẳng ORM entity và transaction. Rủi ro: chỉ định đổi DB mà làm hỏng luật nghiệp vụ.",
         },
         hex: {
           touch: ["pg"],
@@ -228,7 +228,7 @@ BK.sim({
         vslice: {
           touch: ["s1", "s2", "s3", "shared"],
           score: "mid",
-          text: "Mỗi slice tự truy vấn DB nên phải sửa trong **từng slice** dùng bảng đó, cộng khối Shared giữ kết nối DB. Sửa thẳng, ít abstraction, nhưng nhiều chỗ.",
+          text: "Mỗi slice tự truy vấn DB nên phải sửa **từng slice** dùng bảng đó, cộng khối Shared giữ kết nối DB.",
         },
       },
     },
@@ -238,7 +238,7 @@ BK.sim({
         layered: {
           touch: ["pres"],
           score: "mid",
-          text: "Thêm controller gRPC ở Presentation. Ổn nếu logic nằm trong service; nếu logic lỡ viết trong REST controller thì phải chuyển xuống hoặc copy.",
+          text: "Thêm controller gRPC ở Presentation; logic lỡ viết trong REST controller thì phải chuyển xuống hoặc copy.",
         },
         hex: {
           touch: ["grpc"],

@@ -6,67 +6,67 @@ BK.topic({
   goal: "Ra code chạy được trong 90 phút, chia module và mở rộng khi đổi đề",
   needs: ["lld-problems-list", "code-testing-fundamentals"],
   tldr: {
-    t: "**Machine coding round** (vòng viết code LLD chạy được) là biến thể của vòng LLD: cùng đề (Parking Lot, Splitwise, Snake & Ladder…), nhưng kết quả phải **chạy được và demo được** trong một khung giờ cố định. Bí quyết không phải gõ nhanh mà là **cắt phạm vi sớm**, chia lớp rõ (model, service, strategy, driver), làm **happy path end-to-end trước**, rồi mới thêm edge case, test và phần mở rộng.",
-    why: "Hello Interview mô tả vòng LLD ở Big Tech Mỹ thường là \"partial code\" trông như Java/Python dù không compile, còn ở Ấn Độ/châu Á gần với pseudocode có cấu trúc, và khuyên hỏi thẳng công ty xem họ kỳ vọng gì (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Machine coding thì khác ở chỗ code phải chạy, nên mọi quyết định thiết kế phải trả giá bằng thời gian gõ thật.",
+    t: "**Machine coding round**: cùng đề LLD nhưng code phải **chạy và demo được** trong khung giờ cố định. Bí quyết là **cắt phạm vi sớm** và chạy happy path end-to-end trước.",
+    why: "Vòng LLD ở Big Tech Mỹ thường là partial code, ở Ấn Độ/châu Á gần pseudocode có cấu trúc (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Machine coding phải chạy, nên mỗi quyết định thiết kế trả bằng thời gian gõ thật.",
   },
   story: {
-    problem: "Ứng viên dành 40 phút vẽ class diagram đẹp cho Parking Lot với 12 class, rồi bắt đầu code. Hết giờ, `main` chưa chạy được lần nào; interviewer không có gì để demo và đánh trượt dù thiết kế đúng. Ứng viên khác code một hàm 200 dòng chạy được ngay, nhưng khi được yêu cầu \"thêm cách tính phí theo giờ\" thì phải sửa khắp nơi.",
-    idea: "Chốt phạm vi trong 10 phút, dựng bộ khung lớp mỏng, nối một luồng chạy end-to-end càng sớm càng tốt, rồi tăng dần. Điểm có thể thay đổi (chọn chỗ, tính phí, luật thắng) đặt sau một interface từ đầu, nên yêu cầu mới là thêm một class.",
-    tradeoff: "Interface và lớp tách riêng tốn vài phút gõ thêm, và đề nhỏ thì trông cồng kềnh. Chỉ tách ở chỗ đề có khả năng đổi (hỏi interviewer), còn lại viết thẳng.",
+    problem: "Vẽ 12 class mất 40 phút, hết giờ `main` chưa chạy; hoặc hàm 200 dòng chạy ngay nhưng không mở rộng được.",
+    idea: "Chốt phạm vi 10 phút, nối luồng end-to-end sớm; điểm hay đổi đặt sau interface từ đầu.",
+    tradeoff: "Interface tốn vài phút gõ thêm; chỉ tách ở chỗ đề có khả năng đổi, còn lại viết thẳng.",
   },
   table: {
     head: ["Giai đoạn (khung 90 phút)", "Làm gì", "Ra được gì"],
     rows: [
       {
-        cells: ["0–10': Requirements", "Liệt kê thao tác bắt buộc, cái gì ngoài phạm vi, input/output (đọc lệnh từ stdin? gọi hàm?), có cần thread-safe không", "Danh sách 4–6 thao tác, ghi ở đầu file dạng comment"],
-        why: "Đề machine coding cố tình rộng; mỗi tính năng bạn tự thêm là thời gian không được chấm. Ghi lại phạm vi đã chốt giúp bạn từ chối khi bị kéo lan man, và là checklist để demo cuối giờ.",
+        cells: ["0–10': Requirements", "Thao tác bắt buộc, ngoài phạm vi, input/output, thread-safe?", "4–6 thao tác, comment đầu file"],
+        why: "Mỗi tính năng tự thêm là thời gian không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ.",
       },
       {
-        cells: ["10–20': Entities & class sketch", "Danh từ → model (`dataclass`, `Enum`); động từ → method của service; chỗ hay đổi → interface", "Tên class + method public, chưa có thân"],
-        why: "Chốt chữ ký method trước khi viết thân để thấy class nào ôm quá nhiều việc. Đây là bước 2–3 của khung `lld-delivery`, rút gọn vì thời gian.",
+        cells: ["10–20': Entities & class sketch", "Danh từ thành model, động từ thành method", "Tên class, method public, chưa có thân"],
+        why: "Chốt chữ ký trước để thấy class ôm quá nhiều việc; chỗ hay đổi thì đặt interface. Đây là bước 2–3 của `lld-delivery`, rút gọn.",
       },
       {
-        cells: ["20–55': Happy path end-to-end", "Viết đủ model, service, một strategy, một driver/demo; chạy được một kịch bản trọn vẹn", "Lệnh `python main.py` in ra kết quả đúng"],
-        why: "Có thứ chạy được sớm là bảo hiểm: hết giờ ở bất kỳ điểm nào sau mốc này bạn vẫn có demo. Code từng phần mà chưa nối thì tới phút cuối mới lộ lỗi ghép nối.",
+        cells: ["20–55': Happy path end-to-end", "Model, service, một strategy, một driver", "`python main.py` in kết quả đúng"],
+        why: "Qua mốc này thì hết giờ lúc nào cũng có demo. Code từng phần chưa nối thì phút cuối mới lộ lỗi ghép nối.",
       },
       {
-        cells: ["55–75': Edge cases + test", "Lỗi nghiệp vụ thành exception riêng; vài unit test cho logic lõi và lỗi", "Test xanh, thông báo lỗi rõ"],
-        why: "Interviewer thường thử input xấu (ticket sai, hết chỗ, rút quá số dư). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình, và test chứng minh nó chạy chứ không chỉ \"trông đúng\".",
+        cells: ["55–75': Edge cases + test", "Exception nghiệp vụ riêng, unit test lõi", "Test xanh, thông báo lỗi rõ"],
+        why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình.",
       },
       {
-        cells: ["75–90': Mở rộng + trình bày", "Làm hoặc nói cách làm yêu cầu mới (thêm strategy, thêm loại xe, thread-safe); dọn tên, chạy lại toàn bộ", "Demo + giải thích trade-off"],
-        why: "Yêu cầu mở rộng kiểm tra OCP: thiết kế tốt thì thêm một class, không sửa class cũ. Nếu không kịp code, nói rõ sẽ thêm class nào, sửa dòng nào.",
+        cells: ["75–90': Mở rộng + trình bày", "Làm hoặc nói cách làm yêu cầu mới", "Demo, giải thích trade-off"],
+        why: "Mở rộng kiểm tra OCP: thêm một class, không sửa class cũ. Không kịp code thì nói rõ thêm class nào, sửa dòng nào.",
       },
     ],
   },
   points: [
     {
-      t: "**Khung giờ trên là gợi ý của site, không phải luật** — độ dài vòng, có được dùng IDE/Internet không, có phải đọc input từ file không, khác nhau giữa các công ty. Hỏi recruiter trước buổi, và hỏi lại interviewer ở phút đầu.",
-      why: "Hello Interview cũng khuyên \"just ask!\" vì kỳ vọng khác nhau theo vùng và cỡ công ty (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Biết luật chơi quyết định bạn chuẩn bị bộ khung sẵn hay phải gõ từ đầu trong editor trơn.",
+      t: "**Khung giờ trên là gợi ý, không phải luật**: độ dài vòng, IDE, Internet, input từ file khác nhau theo công ty. Hỏi recruiter trước, hỏi lại interviewer phút đầu.",
+      why: "Hello Interview cũng khuyên “just ask!” (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Biết luật chơi quyết định bạn chuẩn bị khung sẵn hay gõ từ đầu.",
     },
     {
-      t: "**Chia lớp theo vai trò, mỗi lớp một lý do để đổi** — **model** (dữ liệu, không logic I/O), **service** (luật nghiệp vụ, giữ trạng thái), **strategy** (điểm hay đổi, sau một interface), **repository** (lưu trữ; trong vòng thi là `dict` trong RAM), **driver** (đọc lệnh, in kết quả).",
-      why: "Interviewer đổi đề ở các trục khác nhau: đổi luật → sửa service/strategy; đổi cách nhập lệnh → chỉ sửa driver; \"giờ lưu vào DB\" → thay repository. Tách đúng trục thì mỗi thay đổi chạm một chỗ (SRP, OCP ở bài `solid`).",
+      t: "**Chia lớp theo vai trò**: **model** (dữ liệu), **service** (luật, trạng thái), **strategy** (điểm hay đổi), **repository** (`dict` trong RAM), **driver** (đọc lệnh, in kết quả).",
+      why: "Đổi luật sửa service/strategy, đổi cách nhập chỉ sửa driver, “lưu vào DB” thì thay repository. Mỗi thay đổi chạm một chỗ (SRP, OCP ở bài `solid`).",
     },
     {
-      t: "**Dùng thư viện chuẩn để bớt gõ** — `@dataclass` sinh `__init__`, `__repr__`, `__eq__`; `frozen=True` cho object bất biến (vé, giao dịch); `field(default_factory=list)` cho field là list; `Enum` cho trạng thái; `abc.ABC` + `@abstractmethod` cho interface.",
-      why: "`dataclass` tự thêm các method trên và ném `FrozenInstanceError` khi gán vào instance `frozen`; default là list/dict trực tiếp thì ném `ValueError`, phải dùng `default_factory` (https://docs.python.org/3/library/dataclasses.html). Class có metaclass `ABCMeta` không tạo được instance khi chưa override hết method trừu tượng (https://docs.python.org/3/library/abc.html); CPython ném `TypeError` lúc tạo object, nên quên cài là lộ ngay.",
+      t: "**Dùng thư viện chuẩn để bớt gõ**: `@dataclass` (`frozen=True` cho vé), `field(default_factory=list)`, `Enum` cho trạng thái, `abc.ABC` + `@abstractmethod` cho interface.",
+      why: "Gán vào instance `frozen` ném `FrozenInstanceError`; default list trực tiếp ném `ValueError` (https://docs.python.org/3/library/dataclasses.html). Class `ABCMeta` chưa override hết method trừu tượng thì tạo object ném `TypeError` (https://docs.python.org/3/library/abc.html).",
     },
     {
-      t: "**Lỗi nghiệp vụ là exception có tên, không phải `print` hay `return None`** — `ParkingError`, `InsufficientBalance`. Driver bắt exception và in thông báo; service không biết gì về in ấn.",
-      why: "`return None` buộc mọi chỗ gọi phải nhớ kiểm, quên một chỗ là `AttributeError` xa nơi gây lỗi. Exception có tên còn cho test viết `assertRaises(ParkingError)` rõ ràng.",
+      t: "**Lỗi nghiệp vụ là exception có tên** (`ParkingError`, `InsufficientBalance`), không `print` hay `return None`. Driver bắt và in.",
+      why: "`return None` buộc mọi chỗ gọi nhớ kiểm, quên là `AttributeError` xa nơi gây lỗi. Exception có tên cho test viết `assertRaises(ParkingError)`.",
     },
     {
-      t: "**Test trong cùng file nếu không có cấu trúc dự án** — `unittest.TestCase` vài test cho happy path, lỗi nghiệp vụ và một test cho strategy thay được; chạy bằng `unittest.main()`.",
-      why: "Thư viện chuẩn, không cần cài gì (https://docs.python.org/3/library/unittest.html). Test cho strategy chứng minh bằng code rằng phần mở rộng thật sự cắm vào được, mạnh hơn lời nói. Cách chọn loại test và fake: bài `code-testing-fundamentals`.",
+      t: "**Test trong cùng file** bằng `unittest.TestCase`: happy path, lỗi nghiệp vụ, một test cho strategy thay được.",
+      why: "Thư viện chuẩn, không cần cài (https://docs.python.org/3/library/unittest.html). Test strategy chứng minh bằng code rằng phần mở rộng cắm vào được; chọn loại test xem `code-testing-fundamentals`.",
     },
     {
-      t: "**Thread-safe chỉ khi đề hỏi** — nếu có, đặt một lock quanh mỗi method public của service là đủ đúng; nói thêm hướng tách lock nếu bị hỏi hiệu năng.",
-      why: "Một lock quanh toàn bộ trạng thái biến chuỗi \"tìm chỗ trống → gán xe\" thành một bước, hết check-then-act. Khuôn chung và các bài thread-safe: `conc-classic-problems`.",
+      t: "**Thread-safe chỉ khi đề hỏi**: một lock quanh mỗi method public của service là đủ đúng.",
+      why: "Lock biến “tìm chỗ trống rồi gán xe” thành một bước, hết check-then-act. Khuôn chung ở `conc-classic-problems`.",
     },
     {
-      t: "**Đặt tên theo ngôn ngữ của đề** — đề nói \"spot\", \"ticket\", \"split\" thì class tên `Spot`, `Ticket`, `Split`; không đặt `Manager`, `Helper`, `Util`.",
-      why: "Interviewer đọc code trong vài phút; tên khớp đề giúp họ đối chiếu requirement với code mà không cần bạn giải thích. Tên chung chung như `Manager` thường là dấu hiệu class ôm nhiều trách nhiệm.",
+      t: "**Đặt tên theo đề**: đề nói “spot”, “ticket” thì class là `Spot`, `Ticket`; tránh `Manager`, `Helper`, `Util`.",
+      why: "Tên khớp đề giúp interviewer đối chiếu requirement với code. `Manager` thường là dấu hiệu class ôm nhiều trách nhiệm.",
     },
   ],
   sections: [
@@ -219,19 +219,18 @@ BK.topic({
         rows: [
           {
             cells: ["\"Ưu tiên chỗ gần cổng\"", "Thêm `NearestToGate(SpotPicker)`", "`ParkingLot`, driver, model"],
-            why: "Đây là lý do `SpotPicker` có từ đầu: luật chọn chỗ là trục hay đổi nhất của đề.",
+            why: "Luật chọn chỗ là trục hay đổi nhất, nên `SpotPicker` có từ đầu.",
           },
           {
-            cells: ["\"Tính phí theo giờ\"", "Thêm `entered_at` vào `Ticket`, interface `Pricing` + một cài đặt; `leave` trả phí", "Cách chọn chỗ"],
-            why: "Phí là trục đổi thứ hai (theo giờ, theo ngày, theo loại xe), nên cũng nằm sau interface. Đồng hồ truyền vào (như `clock` ở `conc-classic-problems`) để test không phụ thuộc giờ thật.",
+            cells: ["\"Tính phí theo giờ\"", "`entered_at` trong `Ticket`, interface `Pricing`", "Cách chọn chỗ"],
+            why: "Phí là trục đổi thứ hai nên cũng nằm sau interface; `leave` trả phí. Truyền đồng hồ vào (như `clock` ở `conc-classic-problems`) để test không phụ thuộc giờ thật.",
           },
           {
-            cells: ["\"Nhiều tầng\"", "Thêm `Floor` chứa spot; picker nhận danh sách tầng", "Luật vé, driver"],
-            why: "Nếu mỗi tầng có luật riêng thì mỗi tầng giữ picker riêng; còn không, chỉ cần phẳng hoá danh sách spot.",
+            cells: ["\"Nhiều tầng\"", "Thêm `Floor`; picker nhận danh sách tầng", "Luật vé, driver"],
+            why: "Tầng có luật riêng thì mỗi tầng giữ picker riêng; không thì phẳng hoá danh sách spot.",
           },
           {
-            cells: ["\"Nhập lệnh từ file\"", "Driver: đọc file, gọi `run_commands`", "Mọi thứ khác"],
-            why: "Driver tách khỏi service nên đổi nguồn input không chạm logic.",
+            cells: ["\"Nhập lệnh từ file\"", "Driver đọc file, gọi `run_commands`", "Mọi thứ khác"],
           },
           {
             cells: ["\"Nhiều cổng cùng lúc\"", "Lock trong service (đã có); test đồng thời", "Model, strategy"],
@@ -243,24 +242,17 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Chuẩn bị sẵn trong đầu một bộ khung (model `dataclass`, exception riêng, interface strategy, driver, test) và gõ nó trong 5 phút đầu sau khi chốt phạm vi.",
-      why: "Bộ khung giống nhau giữa các đề; thời gian suy nghĩ nên dành cho luật nghiệp vụ, không cho cú pháp. Luyện bằng các đề trong `lld-problems-list`.",
+      t: "Thuộc sẵn bộ khung (`dataclass`, exception riêng, interface strategy, driver, test) và gõ trong 5 phút đầu sau khi chốt phạm vi.",
+      why: "Khung giống nhau giữa các đề, thời gian nên dành cho luật nghiệp vụ. Luyện bằng các đề trong `lld-problems-list`.",
     },
     {
-      t: "Commit tinh thần theo mốc: sau mỗi mốc chạy lại toàn bộ test. Không để code ở trạng thái không chạy được quá 10 phút.",
-      why: "Lỗi ghép nối dồn lại sẽ lộ ra cùng lúc ở cuối giờ, đúng lúc bạn ít thời gian sửa nhất.",
-    },
-    {
-      t: "Nói to quyết định khi cắt phạm vi: \"Em bỏ phần thanh toán, để `Pricing` là interface, nếu còn thời gian sẽ cài\".",
-      why: "Interviewer chấm cả khả năng ưu tiên; phần bị cắt mà có chỗ cắm sẵn vẫn được tính là thiết kế mở rộng được.",
+      t: "Sau mỗi mốc chạy lại toàn bộ test; không để code không chạy được quá 10 phút.",
+      why: "Lỗi ghép nối dồn lại sẽ lộ cùng lúc ở cuối giờ, lúc ít thời gian sửa nhất.",
     },
   ],
   cards: [
-    ["Machine coding khác vòng LLD thường ở đâu?", "Code phải chạy và demo được trong khung giờ cố định; LLD thường có thể chỉ cần class design và code một phần hoặc pseudocode."],
-    ["Thứ tự làm trong vòng machine coding?", "Chốt phạm vi → phác class và method public → happy path chạy end-to-end → edge case + test → mở rộng và trình bày."],
+    ["Machine coding khác vòng LLD thường ở đâu?", "Code phải chạy và demo được trong khung giờ cố định; LLD thường chỉ cần class design, code một phần hoặc pseudocode."],
     ["Năm vai trò lớp nên tách?", "Model, service, strategy (điểm hay đổi), repository (dict trong RAM), driver (input/output)."],
-    ["Vì sao chạy được end-to-end sớm?", "Để luôn có demo nếu hết giờ, và lộ lỗi ghép nối sớm khi còn thời gian sửa."],
-    ["Lỗi nghiệp vụ nên báo thế nào?", "Exception có tên riêng do service ném; driver bắt và in. Không `print` trong service, không `return None`."],
     ["Mặc định là list trong `dataclass` viết sao?", "`field(default_factory=list)`; gán `[]` trực tiếp thì `dataclass` ném `ValueError`."],
   ],
 });
