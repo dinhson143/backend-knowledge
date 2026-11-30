@@ -96,7 +96,7 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         "**Thiếu base case** hoặc bài con không nhỏ đi: đệ quy vô hạn tới `RecursionError`.",
-        { t: "**Gọi hai lần cùng một bài con**: `power(x, n // 2) * power(x, n // 2)` thành O(n) thay vì O(log n).", why: "Hai lời gọi mỗi tầng cho T(n) = 2T(n/2) + O(1), tổng số node là O(n)." },
+        { t: "**Gọi hai lần cùng bài con**: `power(x, n // 2) * power(x, n // 2)` thành O(n) thay vì O(log n).", why: "Hai lời gọi mỗi tầng cho T(n) = 2T(n/2) + O(1), tổng số node là O(n)." },
         "**Dùng list mặc định làm tham số** `def f(x, acc=[])`: list đó dùng chung giữa mọi lần gọi.",
       ],
     },
