@@ -42,11 +42,15 @@ window.ROADMAP = [
     ] },
   { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, và giữ dữ liệu nhất quán giữa các service.",
     parts: [
-      { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "api-gateway-bff"] },
+      { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
+      { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "api-gateway-bff", "service-mesh"] },
+      { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs"] },
+      { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing"] },
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "search", "vector-search", "bigdata-ds"] },
+      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
     ] },
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
@@ -93,6 +97,7 @@ window.ROADMAP = [
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety"] },
+      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, xử lý đồng thời.", parallel: true,
     parts: [

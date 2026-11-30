@@ -1,0 +1,78 @@
+BK.topic({
+  id: "cqrs",
+  track: "sd",
+  section: "sd-core",
+  title: "CQRS & Read Model",
+  goal: "Tách mô hình ghi và đọc, dựng read model từ event và xử lý độ trễ trên UI",
+  needs: ["event-driven-architecture", "outbox-cdc"],
+  tldr: {
+    t: "**CQRS** (tách mô hình ghi và đọc): command vào **write model** có business rule; query đọc **read model** dựng sẵn cho màn hình, cập nhật từ event nên trễ.",
+    why: "Ghi và đọc có hình dạng, tải và cách scale khác nhau; một model chung phải thoả hiệp cả hai (https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs).",
+  },
+  story: {
+    problem: "Trang \"đơn của tôi\" cần dữ liệu của Order, Payment, Shipping; mỗi service giữ DB riêng nên không JOIN được.",
+    idea: "Một service nghe event của cả ba, ghi sẵn một bảng đúng hình dạng trang cần.",
+    tradeoff: "Thêm một kho dữ liệu, code dựng view, và user có thể thấy dữ liệu cũ vài giây.",
+  },
+  table: {
+    head: ["Mức", "Cách làm", "Khi nào"],
+    rows: [
+      {
+        cells: ["Tách model, chung DB", "Code ghi và đọc riêng, cùng bảng", "Domain phức tạp, tải vừa"],
+        why: "Mức nền tảng: write model lo validation và business rule, read model trả DTO không chứa logic.",
+      },
+      {
+        cells: ["Tách DB đọc", "Write DB phát event, read DB dựng view", "Đọc nhiều hơn ghi rất nhiều"],
+        why: "Read store dùng công nghệ khác được, ví dụ document DB cho đọc, relational cho ghi.",
+      },
+      {
+        cells: ["Read model xuyên service", "Nghe event nhiều service, gộp view", "Truy vấn cần dữ liệu nhiều service"],
+        why: "Richardson: read-only replica cập nhật bằng domain event của service sở hữu dữ liệu (https://microservices.io/patterns/data/cqrs.html).",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**Command** diễn tả việc nghiệp vụ (\"Đặt phòng\"), không phải cập nhật cột (\"Set status = Reserved\"). **Query** không bao giờ đổi dữ liệu.",
+      why: "Command theo ý định của user nên business rule nằm đúng một chỗ.",
+    },
+    {
+      t: "**Đồng bộ read model**: write side lưu thay đổi và event nguyên tử bằng outbox; consumer dựng view phải idempotent.",
+      why: "DB và broker không chung một transaction, và broker có thể giao trùng. Xem `outbox-cdc`, `idempotency`.",
+    },
+    {
+      t: "**Read model trễ thì UI xử lý**: hiện kết quả từ response của command, hiện \"đang xử lý\", hoặc đọc write model cho người ghi.",
+      why: "Azure: phát hiện và xử lý lúc user hành động trên dữ liệu cũ cần thiết kế cẩn thận.",
+    },
+    {
+      t: "**CQRS không bắt buộc event sourcing.** Hai pattern hay đi cùng: event store là write model, view dựng bằng replay.",
+      why: "Ghép với event sourcing thì dựng lại view mới được bằng replay, nhưng độ phức tạp tăng mạnh.",
+    },
+    {
+      t: "**Chỉ dùng cho một phần hệ thống** (một bounded context), không phủ cả hệ. CRUD đơn giản thì đừng dùng.",
+      why: "Fowler: \"for most systems CQRS adds risky complexity\" (https://martinfowler.com/bliki/CQRS.html).",
+    },
+    {
+      t: "View dựng lại được từ đầu: giữ event đủ lâu hoặc có snapshot để rebuild khi đổi schema view.",
+      why: "View là cache bền, chỉ đọc; sửa bug dựng view thì phải chạy lại từ event.",
+    },
+  ],
+  tips: [
+    "Gặp truy vấn cần JOIN dữ liệu nhiều service, nói: \"read model riêng, nghe event, trễ vài giây\", rồi nói UI xử lý độ trễ ra sao.",
+  ],
+  cards: [
+    [
+      "Truy vấn join dữ liệu của 3 service thế nào?",
+      "Dựng read model riêng nghe event của cả ba, lưu sẵn hình dạng cần đọc. Hoặc API composition nếu dữ liệu nhỏ.",
+    ],
+    [
+      "Read model trễ thì UI xử lý ra sao?",
+      "Hiện kết quả từ response của command, hiện trạng thái \"đang xử lý\", hoặc đọc write model cho người vừa ghi.",
+    ],
+    [
+      "CQRS có bắt buộc event sourcing không?",
+      "Không. CQRS chỉ tách model ghi và đọc; event sourcing là một cách lưu write model.",
+    ],
+  ],
+  related: ["outbox", "replica-lag"],
+});
