@@ -30,7 +30,12 @@ BK.problem({
   capacity: "1B URL × ~500B ≈ 500GB → một Postgres chứa được; bottleneck là lượng đọc, không phải dung lượng.",
   entities: ["Original URL", "Short URL", "User"],
   api: ["POST /urls { long_url, alias?, expires_at? } → { short_url }", "GET /{code} → 302 Location: long_url"],
-  hldWhy: "Tách **Read Service** và **Write Service** vì đọc gấp ~1000 lần ghi. Redis Counter sinh code không trùng mà không cần hỏi DB. **Redis Cache** gánh link hot. Postgres đủ dùng vì 500GB vừa một instance và truy vấn chỉ là lookup theo primary key.",
+  hldWhy: [
+    "Tách **Read Service** và **Write Service** vì đọc gấp ~1000 lần ghi.",
+    "Redis Counter sinh code không trùng mà không cần hỏi DB.",
+    "**Redis Cache** gánh link hot.",
+    "Postgres đủ dùng vì 500GB vừa một instance và truy vấn chỉ là lookup theo primary key.",
+  ],
   hld: {
     id: "hld-bitly",
     title: "HLD — URL Shortener",

@@ -32,7 +32,12 @@ BK.problem({
     "POST /bookings/reserve { ticketIds }",
     "PUT /bookings/confirm { bookingId, paymentMethodId }",
   ],
-  hldWhy: "**Waiting Room** admit theo đợt, vì lúc mở bán có thể 10M user ập vào. **Search + Elasticsearch** tách riêng để full-text và tải đọc không chạm luồng đặt vé. **Booking Service** dùng Postgres để không bán trùng, và Redis lock có TTL tự nhả khi user bỏ ngang. **Stripe** gánh PCI DSS.",
+  hldWhy: [
+    "**Waiting Room** admit theo đợt, vì lúc mở bán có thể 10M user ập vào.",
+    "**Search + Elasticsearch** tách riêng để full-text và tải đọc không chạm luồng đặt vé.",
+    "**Booking Service** dùng Postgres để không bán trùng, và Redis lock có TTL tự nhả khi user bỏ ngang.",
+    "**Stripe** gánh PCI DSS.",
+  ],
   hld: {
     id: "hld-ticketmaster",
     title: "HLD — Ticket Booking",

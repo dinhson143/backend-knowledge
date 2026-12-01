@@ -36,7 +36,12 @@ BK.problem({
     "WS /docs/{id} → insert(pos, text, version) / delete(pos, version)",
     "WS ← op đã transform từ người khác, cursor updates",
   ],
-  hldWhy: "**LB** route theo `docId` để cả doc về một **Document Service**, vì OT cần một nơi duy nhất xếp thứ tự op. Doc nằm trong RAM nên transform dưới 100ms. Ops log dùng Cassandra vì op là luồng append rất nhiều. Snapshot giúp mở doc không phải replay từ đầu.",
+  hldWhy: [
+    "**LB** route theo `docId` để cả doc về một **Document Service**, vì OT cần một nơi duy nhất xếp thứ tự op.",
+    "Doc nằm trong RAM nên transform dưới 100ms.",
+    "Ops log dùng Cassandra vì op là luồng append rất nhiều.",
+    "Snapshot giúp mở doc không phải replay từ đầu.",
+  ],
   hld: {
     id: "hld-google-docs",
     title: "HLD — Collaborative Editor",

@@ -37,7 +37,12 @@ BK.problem({
     "POST /refunds { paymentIntentId, amount }",
     "Webhook → merchant: payment.succeeded / payment.failed",
   ],
-  hldWhy: "**Payment Service** chạy state machine và ghi trạng thái trước mỗi lần gọi PSP, vì bên ngoài không tin cậy. **Card Vault** cô lập số thẻ để phần còn lại chỉ thấy token. **Postgres** vì intent và ledger cần ACID. Ledger cùng DB với intent để chuyển trạng thái và ghi bút toán nằm trong một transaction.",
+  hldWhy: [
+    "**Payment Service** chạy state machine và ghi trạng thái trước mỗi lần gọi PSP, vì bên ngoài không tin cậy.",
+    "**Card Vault** cô lập số thẻ để phần còn lại chỉ thấy token.",
+    "**Postgres** vì intent và ledger cần ACID.",
+    "Ledger cùng DB với intent để chuyển trạng thái và ghi bút toán nằm trong một transaction.",
+  ],
   hld: {
     id: "hld-payment",
     title: "HLD — Payment System",

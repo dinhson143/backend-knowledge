@@ -27,7 +27,12 @@ BK.problem({
   capacity: "Đọc feed rất nhiều; một bài của celebrity có thể phải tới 100M feed → không fan-out ngây thơ được.",
   entities: ["User", "Follow", "Post", "Feed"],
   api: ["POST /posts { content }", "PUT /users/{id}/followers", "GET /feed?cursor&limit → posts + nextCursor"],
-  hldWhy: "**Post Service** lưu bài rồi đẩy event vào **Kafka**, để Fan-out Worker phát bài phía sau vì đăng bài phải nhanh. **Feed Cache** giữ sẵn list post id, nên mở feed không cần JOIN. **Posts DB** dùng DynamoDB vì chủ yếu get theo `postId` ở quy mô 2B user. **Follow DB** tách riêng cho worker quét follower và Feed Service lấy celebrity để merge.",
+  hldWhy: [
+    "**Post Service** lưu bài rồi đẩy event vào **Kafka**, để Fan-out Worker phát bài phía sau vì đăng bài phải nhanh.",
+    "**Feed Cache** giữ sẵn list post id, nên mở feed không cần JOIN.",
+    "**Posts DB** dùng DynamoDB vì chủ yếu get theo `postId` ở quy mô 2B user.",
+    "**Follow DB** tách riêng cho worker quét follower và Feed Service lấy celebrity để merge.",
+  ],
   hld: {
     id: "hld-news-feed",
     title: "HLD — News Feed",

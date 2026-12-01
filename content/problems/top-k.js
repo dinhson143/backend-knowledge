@@ -27,7 +27,12 @@ BK.problem({
   capacity: "800k event/s vượt xa khả năng ghi của một DB → đếm in-memory trên stream, chia partition.",
   entities: ["View event", "Video", "Time window", "Top-K result"],
   api: ["GET /views/top?window=1h&k=100 → [{ videoId, views }]"],
-  hldWhy: "Event vào **Kafka** theo `videoId`. **Counter Workers** đếm in-memory, vì 800k view/s vượt xa khả năng ghi của DB. **Count Store** lưu theo (video, phút) để cửa sổ trượt cộng đầu trừ đuôi. **Top-K Merger** gộp top K cục bộ định kỳ vào Redis, vì tính lúc query trên hàng tỷ video không thể dưới 100ms.",
+  hldWhy: [
+    "Event vào **Kafka** theo `videoId`.",
+    "**Counter Workers** đếm in-memory, vì 800k view/s vượt xa khả năng ghi của DB.",
+    "**Count Store** lưu theo (video, phút) để cửa sổ trượt cộng đầu trừ đuôi.",
+    "**Top-K Merger** gộp top K cục bộ định kỳ vào Redis, vì tính lúc query trên hàng tỷ video không thể dưới 100ms.",
+  ],
   hld: {
     id: "hld-top-k",
     title: "HLD — YouTube Top K",
