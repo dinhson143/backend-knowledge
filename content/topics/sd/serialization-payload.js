@@ -7,7 +7,7 @@ BK.topic({
   needs: ["api-design", "capacity-estimation"],
   tldr: {
     t: "Băng thông bằng QPS nhân **kích thước payload trên dây**. Định dạng (JSON, Protobuf, MessagePack) và **nén** (gzip, Brotli, zstd) quyết định con số đó, nên **đo payload thật**.",
-    why: "Payload trên dây là byte sau khi serialize rồi nén theo `Content-Encoding` (https://www.rfc-editor.org/rfc/rfc9110#section-8.4). Cùng một object, JSON lặp lại tên field ở mọi bản ghi; Protobuf chỉ ghi số field (https://protobuf.dev/programming-guides/encoding/). Tỉ lệ nén phụ thuộc dữ liệu, nên số đoán có thể lệch nhiều lần.",
+    why: "Payload trên dây là byte sau khi serialize rồi nén theo `Content-Encoding` (https://www.rfc-editor.org/rfc/rfc9110#field.content-encoding). Cùng một object, JSON lặp lại tên field ở mọi bản ghi; Protobuf chỉ ghi số field (https://protobuf.dev/programming-guides/encoding/). Tỉ lệ nén phụ thuộc dữ liệu, nên số đoán có thể lệch nhiều lần.",
   },
   story: {
     problem: "Ước lượng 1 KB mỗi response, nhưng JSON thật nặng 6 KB nên băng thông và egress lệch sáu lần.",
@@ -103,7 +103,7 @@ BK.topic({
           "  brotli: zlib.brotliCompressSync(raw).length,",
           ["  zstd: zlib.zstdCompressSync(raw).length,", "Có từ Node 23.8.0 và 22.15.0, đang Experimental."],
           "});",
-          ["// { json: 6225, gzip: 806, brotli: 462, zstd: 505 } trên Node 24", "Mẫu lặp nhiều nên nén mạnh; dữ liệu thật thường nén kém hơn."],
+          ["// { json: 6225, gzip: 806, brotli: 462, zstd: 505 } trên Node 24", "Mẫu lặp nhiều nên nén mạnh; dữ liệu thật có thể nén kém hơn nhiều."],
         ],
       },
     },
@@ -131,7 +131,7 @@ BK.topic({
   ],
   tips: [
     "Khi ước lượng băng thông, nói rõ kích thước payload **sau nén** và cách bạn có con số đó.",
-    { t: "Hỏi \"vì sao gRPC nhanh hơn REST JSON\": trả lời bằng kích thước trên dây và chi phí parse, không chỉ nói \"nhị phân\".", why: "Protobuf bỏ tên field và dùng varint nên ít byte hơn (https://protobuf.dev/programming-guides/encoding/). Lợi thế còn lại của gRPC đến từ HTTP/2 multiplex. Xem gRPC: deadline, status, retry." },
+    { t: "Hỏi \"vì sao gRPC nhanh hơn REST JSON\": nói về số byte trên dây (Protobuf không gửi tên field), đừng chỉ nói \"nhị phân\".", why: "Protobuf bỏ tên field và dùng varint nên ít byte hơn (https://protobuf.dev/programming-guides/encoding/). Lợi thế còn lại của gRPC đến từ HTTP/2 multiplex. Xem gRPC: deadline, status, retry." },
   ],
   cards: [
     ["10.000 response/s, mỗi response 6 KB JSON trước nén. Băng thông ra là bao nhiêu?", "60 MB/s, tức khoảng 480 Mbit/s trước nén. Nén trên mẫu thật rồi nhân lại để có con số trên dây."],

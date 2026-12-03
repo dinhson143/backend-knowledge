@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "Một replica chết vài giờ, quay lại thiếu hàng nghìn lần ghi, và đọc trúng nó thì thấy dữ liệu cũ.",
-    idea: "Sửa cơ hội lúc ghi và lúc đọc, rồi chạy nền so hash từng vùng key để tìm phần lệch còn sót.",
+    idea: "Sửa cơ hội lúc ghi và lúc đọc, rồi chạy nền so hash từng key range để tìm phần lệch còn sót.",
     tradeoff: "Repair nền tốn đọc đĩa, CPU tính hash và mạng; bỏ qua nó thì dữ liệu đã xoá có thể sống lại.",
   },
   table: {
@@ -26,8 +26,8 @@ BK.topic({
         why: "Coordinator thấy bản cũ trong các response thì ghi bản mới vào replica đó (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Cassandra chỉ sửa replica tham gia lần đọc, và nói read repair không thay được full repair (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/read_repair.html).",
       },
       {
-        cells: ["Anti-entropy repair", "Chạy nền định kỳ, hoặc khi người vận hành gọi", "Mọi key lệch trong vùng key được so", "Tốn tài nguyên nên không chạy liên tục"],
-        why: "Hai replica so Merkle tree của cùng vùng key rồi chỉ chép phần khác nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Đây là cơ chế duy nhất trong ba cái quét cả key không ai đọc.",
+        cells: ["Anti-entropy repair", "Chạy nền định kỳ, hoặc khi người vận hành gọi", "Mọi key lệch trong key range được so", "Tốn tài nguyên nên không chạy liên tục"],
+        why: "Hai replica so Merkle tree của cùng key range rồi chỉ chép phần khác nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Đây là cơ chế duy nhất trong ba cái quét cả key không ai đọc.",
       },
     ],
   },
@@ -38,11 +38,11 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Dựng cây cho từng vùng key**: lá là hash giá trị từng key, nút cha là hash các con.",
-          why: "Dynamo giữ một Merkle tree riêng cho mỗi key range mà node phụ trách (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Hai replica cùng giữ một vùng key thì so được cây của vùng đó.",
+          t: "**Dựng cây cho từng key range**: lá là hash giá trị từng key, nút cha là hash các con.",
+          why: "Dynamo giữ một Merkle tree riêng cho mỗi key range mà node phụ trách (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Hai replica cùng giữ một key range thì so được cây của range đó.",
         },
         {
-          t: "**Đổi hash gốc**: hai gốc bằng nhau thì cả vùng key đã khớp, dừng.",
+          t: "**Đổi hash gốc**: hai gốc bằng nhau thì cả key range đã khớp, dừng.",
           why: "Hash gốc phụ thuộc mọi lá, nên gốc bằng nhau nghĩa là mọi key trong vùng giống nhau. So một giá trị hash thay cho đọc và gửi cả vùng dữ liệu.",
         },
         {
@@ -67,7 +67,7 @@ BK.topic({
           why: "Incremental repair của Cassandra chỉ so dữ liệu ghi từ lần repair trước và không kiểm lại phần đã đánh dấu repaired. Full repair định kỳ bắt lỗi đĩa, lỗi thao tác và bug (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
         },
         {
-          t: "**Thêm hoặc bớt node buộc dựng lại cây** của các vùng key bị đổi chủ.",
+          t: "**Thêm hoặc bớt node buộc dựng lại cây** của các key range bị đổi chủ.",
           why: "Dynamo ghi nhận nhược điểm này: nhiều key range đổi khi node vào hoặc ra, nên cây phải tính lại. Họ giảm nó bằng cách chia không gian hash thành các phần bằng nhau, cố định (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
         },
       ],

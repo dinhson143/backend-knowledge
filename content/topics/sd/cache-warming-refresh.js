@@ -26,7 +26,7 @@ BK.topic({
         why: "AWS gọi phần key ghi mà không ai đọc là cache churn và khuyên thêm TTL để giới hạn (https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html).",
       },
       {
-        cells: ["Warming", "Trước khi cache nhận traffic", "Cache mới không bắt đầu từ rỗng", "Phải biết trước key nào nóng"],
+        cells: ["Warming", "Trước khi cache nhận traffic", "Cache mới không bắt đầu từ rỗng", "Cần nguồn để nạp: bản sao cụm cũ hoặc danh sách key nóng"],
         why: "Netflix viết cachemover để dump toàn bộ key-value từ một memcached đang chạy, rồi nạp vào process trên máy khác khi bảo trì hoặc scale cụm EVCache (https://github.com/Netflix/cachemover).",
       },
       {
@@ -50,8 +50,8 @@ BK.topic({
           why: "Key từ 30 tới 60 giây tuổi được trả ngay và một lần nạp bất đồng bộ được lên lịch. Request không chờ lần nạp đó.",
         },
         {
-          t: "**Nạp xong thì ghi đè**; nạp lỗi thì giữ bản cũ.",
-          why: "Caffeine cũng làm vậy với `refreshAfterWrite`: bản cũ vẫn được trả trong lúc nạp, nạp lỗi thì giữ bản cũ và ghi log (https://github.com/ben-manes/caffeine/wiki/Refresh).",
+          t: "**Nạp xong thì ghi đè** bản trong cache, lần đọc sau thấy bản mới.",
+          why: "Với `refreshAfterWrite` của Caffeine, bản cũ vẫn được trả trong lúc nạp; nạp lỗi thì Caffeine giữ bản cũ và ghi log exception (https://github.com/ben-manes/caffeine/wiki/Refresh).",
         },
         {
           t: "**Không ai đọc thì key hết hạn**; lần đọc sau hạn phải nạp đồng bộ.",
@@ -68,7 +68,7 @@ BK.topic({
         },
         {
           t: "**Nạp danh sách key nóng** từ DB hoặc log truy cập trước khi mở cổng.",
-          why: "Đây là cách tự làm, không phải tính năng có sẵn của Redis hay Memcached. Danh sách lấy từ số liệu truy cập gần đây; nạp qua cùng hàm đọc DB để định dạng giống lúc chạy thật.",
+          why: "Suy luận: đây là cách tự làm, không lấy từ tài liệu của sản phẩm nào. Danh sách lấy từ số liệu truy cập gần đây; nạp qua cùng hàm đọc DB để định dạng giống lúc chạy thật.",
         },
         {
           t: "**Tăng traffic dần** cho instance mới bằng slow start của load balancer.",
@@ -87,7 +87,7 @@ BK.topic({
           },
           {
             cells: ["Push (upload lên storage của CDN)", "Bạn upload file trước; edge kéo từ storage đó", "File lớn, ít đổi, không muốn giữ origin riêng"],
-            why: "Bunny Storage nhận file qua HTTP API, FTP hoặc S3, rồi nối với pull zone để phát qua CDN (https://bunny.net/docs/storage/quickstart). Akamai NetStorage làm origin theo cách tương tự (https://techdocs.akamai.com/property-mgr/docs/the-netstorage-origin-server). Edge vẫn miss lần đầu, chỉ là không chạm server của bạn.",
+            why: "Bunny Storage nhận file qua HTTP API, FTP hoặc S3, rồi nối với pull zone để phát qua CDN (https://bunny.net/docs/storage/quickstart). Akamai NetStorage làm origin theo cách tương tự (https://techdocs.akamai.com/property-mgr/docs/the-netstorage-origin-server). Với Bunny, pull zone vẫn kéo file từ storage khi miss, chỉ là không chạm server của bạn.",
           },
           {
             cells: ["Prefetch", "Gọi API để CDN kéo file vào cache trước khi user hỏi", "Phát hành file lớn đã biết trước giờ"],
@@ -104,6 +104,6 @@ BK.topic({
   cards: [
     ["Refresh-ahead khác write-through thế nào?", "Write-through cập nhật cache khi ghi DB. Refresh-ahead nạp lại key khi nó được đọc lúc sắp hết hạn, kể cả khi DB không đổi."],
     ["Vì sao refresh-ahead có thể làm DB nặng hơn?", "Mỗi key được đọc gần hạn đều bị nạp lại. Key nạp lại mà không ai đọc nữa là request thừa xuống DB."],
-    ["Push CDN có hết miss lần đầu ở edge không?", "Không. File nằm sẵn trên storage của CDN, nhưng edge vẫn kéo khi miss; muốn có sẵn ở edge thì cần prefetch."],
+    ["Upload file lên storage của CDN (nối với pull zone) có hết miss lần đầu ở edge không?", "Không. File nằm sẵn trên storage, nhưng edge vẫn kéo từ storage khi miss; muốn có sẵn ở edge thì cần prefetch."],
   ],
 });
