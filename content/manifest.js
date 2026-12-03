@@ -81,6 +81,7 @@
     "content/topics/sd/adaptive-concurrency.js",
     "content/topics/sd/tail-latency.js",
     "content/topics/sd/prod-profiling.js",
+    "content/topics/sd/prod-leak-hunting.js",
     "content/topics/sd/incident-response.js",
     "content/topics/sd/chaos-engineering.js",
     "content/topics/sd/dr-drill.js",
