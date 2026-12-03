@@ -7,7 +7,7 @@ BK.topic({
   needs: ["modular-monolith"],
   tldr: {
     t: "**Fitness function** là phép đo khách quan cho biết kiến trúc còn đạt một đặc tính như latency, ranh giới module tới đâu. Viết nó thành **kiểm tra tự động có ngưỡng** chạy trong pipeline.",
-    why: "Thoughtworks định nghĩa fitness function mô tả kiến trúc tiến gần mục tiêu kiến trúc tới đâu, bằng một metric khách quan mà stakeholder quan tâm (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development). Khái niệm này đến từ sách Building Evolutionary Architectures (https://www.thoughtworks.com/radar/techniques/architectural-fitness-function).",
+    why: "Thoughtworks định nghĩa fitness function mô tả kiến trúc tiến gần mục tiêu kiến trúc tới đâu, bằng một metric khách quan mà stakeholder quan tâm (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development). Thoughtworks Radar dùng định nghĩa của sách Building Evolutionary Architectures; ý tưởng mượn từ evolutionary computing (https://www.thoughtworks.com/radar/techniques/architectural-fitness-function).",
   },
   story: {
     problem: "Quy ước \"domain không import hạ tầng\" chỉ nằm trong wiki; một năm sau không còn ai giữ.",
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Resiliency", "Bản deploy mới có tỉ lệ lỗi dưới 1%.", "Trong lúc rollout bản mới."],
-        why: "Phép đo đếm request lỗi trong lúc rollout dưới tải, nên chỉ có nghĩa khi đo trên traffic thật hoặc giả lập (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development).",
+        why: "Test đặt tải liên tục lên service trong lúc rollout bản mới, rồi đếm request thành công và thất bại (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development).",
       },
       {
         cells: ["Security", "SAST và quét image không còn lỗ hổng đã biết vượt mức cho phép.", "Gate trong CI."],
@@ -105,7 +105,7 @@ BK.topic({
       points: [
         {
           t: "**Incremental**: đổi kiến trúc bằng nhiều bước nhỏ, mỗi bước đi nhanh.",
-          why: "Evolutionary architecture coi đi được bước kế tiếp nhanh là điều quan trọng nhất (https://evolutionaryarchitecture.com/). Bước nhỏ cần deploy thường xuyên và rollback rẻ; xem Zero-downtime Deployment.",
+          why: "Evolutionary architecture coi tốc độ đi tới bước kế tiếp là then chốt (https://evolutionaryarchitecture.com/). Bước nhỏ cần deploy thường xuyên và rollback rẻ; xem Zero-downtime Deployment.",
         },
         {
           t: "**Fitness function**: nói rõ thế nào là \"đạt\" và tự động hoá nhiều nhất có thể.",
@@ -117,7 +117,7 @@ BK.topic({
         },
         {
           t: "**Bẫy**: chỉ đo thứ dễ đo rồi bỏ quên đặc tính khó đo như usability.",
-          why: "Thoughtworks liệt kê rủi ro: tốn công đầu và bảo trì, ngưỡng cứng làm kiến trúc khó đổi, và nghiêng về đặc tính đo được (https://www.thoughtworks.com/insights/decoder/f/fitness-functions).",
+          why: "Thoughtworks liệt kê rủi ro: tốn công đầu và bảo trì, luật quá chặt từ chối cả thay đổi hợp lệ, và nghiêng về đặc tính đo được (https://www.thoughtworks.com/insights/decoder/f/fitness-functions).",
         },
       ],
     },

@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Rebase rồi merge", "Từng commit được chép lên đầu nhánh đích, lịch sử thẳng.", "SHA gốc của các commit trên nhánh.", "Mỗi commit trong PR là một bước có nghĩa riêng."],
-        why: "GitHub luôn ghi lại commit khi rebase and merge, nên cập nhật committer và tạo SHA mới. Commit vốn rỗng bị bỏ, và commit mới không mang chữ ký của người viết (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github).",
+        why: "GitHub luôn ghi lại commit khi rebase and merge, nên cập nhật committer và tạo SHA mới. Commit vốn rỗng bị bỏ, và commit mới không được xác minh chữ ký (GitHub không có khoá riêng của người viết) (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github).",
       },
       {
         cells: ["Squash", "Cả nhánh thành một commit trên nhánh đích.", "Commit trung gian, SHA, thời điểm và tác giả gốc.", "PR là một thay đổi logic."],
