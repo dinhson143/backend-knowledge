@@ -348,6 +348,7 @@
     "content/topics/code/code-git-history.js",
     "content/topics/py/py-object-model.js",
     "content/topics/py/py-builtin-types-complexity.js",
+    "content/topics/py/py-str-bytes.js",
     "content/topics/py/py-data-model.js",
     "content/topics/py/py-scope-closures.js",
     "content/topics/py/py-function-signatures.js",
