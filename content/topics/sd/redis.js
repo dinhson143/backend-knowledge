@@ -126,12 +126,12 @@ BK.topic({
         head: ["maxmemory-policy", "Hành vi khi đầy RAM", "Hợp với"],
         rows: [
           {
-            cells: ["noeviction", "Báo lỗi khi ghi", "Redis là nơi lưu chính"],
-            why: "Lỗi ghi (`OOM`) lộ ra ngay, còn mất key thì im lặng.",
+            cells: ["noeviction (mặc định)", "Báo lỗi khi ghi", "Redis là nơi lưu chính"],
+            why: "Lỗi ghi (`OOM`) lộ ra ngay, còn mất key thì im lặng. Đây là giá trị mặc định trong `redis.conf`, và trên 64-bit `maxmemory` mặc định là 0 (không giới hạn), nên dùng làm cache phải tự đặt cả hai (https://github.com/redis/redis/blob/unstable/redis.conf, https://redis.io/docs/latest/develop/reference/eviction/).",
           },
           {
             cells: ["allkeys-lru", "Đuổi key lâu nhất chưa dùng", "Cache chung, phổ biến nhất"],
-            why: "LRU xấp xỉ: lấy mẫu `maxmemory-samples` (mặc định 5) rồi đuổi key cũ nhất trong mẫu.",
+            why: "Docs gọi đây là lựa chọn mặc định tốt khi một phần nhỏ key được đọc nhiều hơn hẳn. LRU xấp xỉ: lấy mẫu `maxmemory-samples` (mặc định 5) rồi đuổi key cũ nhất trong mẫu.",
           },
           {
             cells: ["allkeys-lfu", "Đuổi key ít dùng nhất", "Có tập key hot ổn định"],
