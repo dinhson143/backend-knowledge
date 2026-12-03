@@ -25,8 +25,8 @@ BK.topic({
           why: "AWS định nghĩa RTO là độ trễ tối đa từ lúc gián đoạn tới lúc phục hồi (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html). Suy ra từ định nghĩa: thời gian phát hiện, gọi người và họp quyết định đều nằm trong RTO. Drill bắt đầu đồng hồ từ lúc tiêm lỗi mới đo được phần này.",
         },
         {
-          t: "**Ghi điểm dữ liệu cuối** — đọc replication lag hoặc `LatestRestorableTime` ngay tại T0.",
-          why: "RPO là khoảng thời gian tối đa kể từ recovery point cuối (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html). Aurora Global Database báo lag bằng `AuroraGlobalDBRPOLag` tính theo mili giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html). RDS đẩy transaction log lên S3 mỗi năm phút (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html).",
+          t: "**Ghi điểm dữ liệu cuối** — đọc replication lag hoặc mốc restore được gần nhất ngay tại T0.",
+          why: "RPO là khoảng thời gian tối đa kể từ recovery point cuối (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html). DB replicate sang region khác thường có metric lag; backup thì có mốc restore được gần nhất. Đọc ngay tại T0 thì biết RPO thật, không phải ước đoán.",
         },
         {
           t: "**Chạy runbook như thật** — người trực ca thực hiện, ghi mọi bước phải ứng biến.",
@@ -53,15 +53,15 @@ BK.topic({
         rows: [
           {
             cells: ["Switchover có kế hoạch", "Hai region cùng khoẻ, diễn tập định kỳ.", "Không mất.", "Cấu hình, quota, traffic ở region kia."],
-            why: "Aurora chờ secondary đồng bộ xong mới đổi vai, nên RPO bằng 0; bản engine đủ mới thường xong dưới 30 giây. Nó không diễn tập được đường mất dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
+            why: "Ví dụ Aurora Global Database chờ secondary đồng bộ xong mới đổi vai, nên RPO bằng 0. Vì vậy nó không diễn tập được đường mất dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
           },
           {
             cells: ["Failover thật (`--allow-data-loss`)", "Region chính hỏng, hoặc drill sát thật nhất.", "Mất phần chưa replicate.", "Split brain, ghi lạc, tìm lại dữ liệu."],
-            why: "Aurora chặn ghi ở region cũ (write fencing) theo kiểu best-effort, nên vẫn có thể lọt ghi gây split brain. Aurora thử chụp snapshot volume cũ `rds:unplanned-global-failover-…` để vớt dữ liệu chưa sang (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
+            why: "Aurora chặn ghi ở region cũ (write fencing) chỉ theo kiểu best-effort, nên ghi vẫn có thể lọt vào region cũ gây split brain. Aurora thử chụp snapshot volume cũ để vớt dữ liệu chưa sang (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
           },
           {
             cells: ["Restore từ backup", "Dữ liệu bị xoá nhầm, hỏng hoặc bị mã hoá.", "Từ recovery point tới lúc lỗi.", "Backup có restore được, mất bao lâu."],
-            why: "Restore point-in-time của RDS tạo DB instance mới, không ghi đè bản gốc (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). Instance mới có tên riêng, nên runbook phải có bước trỏ app sang nó. Active/active vẫn cần bài này vì lỗi dữ liệu đã chép sang mọi region (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
+            why: "Restore point-in-time của RDS tạo DB instance mới, không ghi đè bản gốc, nên runbook phải có bước trỏ app sang nó (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). Active/active vẫn cần bài này vì lỗi dữ liệu đã chép sang mọi region (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
           },
         ],
       },
@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Đo cả lúc DB chạy chậm sau restore**, không chỉ lúc instance báo available.",
-          why: "Sau restore, volume RDS còn nạp block từ S3 ngầm, tối đa 4 TiB mỗi giờ với gp3 hoặc io2 Block Express; trong lúc đó DB chạy nhưng chưa đủ hiệu năng (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). RTO tính tới lúc phục vụ được tải thật.",
+          why: "Sau restore, volume RDS còn nạp block từ S3 ngầm; trong lúc đó DB chạy nhưng chưa đủ hiệu năng (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). RTO tính tới lúc phục vụ được tải thật.",
         },
       ],
     },
@@ -87,11 +87,7 @@ BK.topic({
   points: [
     {
       t: "**Region dự phòng lệch cấu hình** là lỗi drill hay bắt nhất: AMI, quota, secret, parameter group, alarm.",
-      why: "AWS dặn kiểm AMI và service quota ở region DR và dùng AWS Config bắt drift (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/testing-disaster-recovery.html). Cluster Aurora được promote không thừa hưởng parameter group, alarm và tích hợp Secrets Manager của primary cũ (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
-    },
-    {
-      t: "**Bản restore nhận parameter group mặc định** nếu không chỉ định, nên chạy khác production.",
-      why: "RDS gắn parameter group và option group mặc định cho instance restore; muốn dùng nhóm tuỳ chỉnh thì truyền khi gọi CLI hoặc API (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). Đưa tham số này vào script restore để drill và sự cố thật giống nhau.",
+      why: "AWS dặn kiểm AMI và service quota ở region DR và dùng AWS Config bắt drift (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/testing-disaster-recovery.html). Cluster DB được promote hay bản restore cũng không tự mang cấu hình của primary cũ, như parameter group và alarm (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html).",
     },
     {
       t: "**Ít đường khôi phục, chạy thường xuyên** tốt hơn nhiều đường hiếm khi chạy.",
@@ -103,7 +99,7 @@ BK.topic({
     },
     {
       t: "**Diễn tập cả failback** về region gốc, vì đó là lần chuyển thứ hai trong cùng sự cố.",
-      why: "Sau failover, Aurora dựng lại các secondary mất vài phút tới vài giờ tuỳ dung lượng, và chỉ thêm lại region cũ khi nó khoẻ. Sau đó mới switchover về được mà không mất dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
+      why: "Region cũ phải khoẻ lại và đồng bộ xong mới chuyển về được mà không mất dữ liệu; với Aurora, dựng lại secondary mất vài phút tới vài giờ tuỳ dung lượng (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html).",
     },
   ],
   tips: [

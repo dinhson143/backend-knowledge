@@ -49,7 +49,7 @@ BK.topic({
         rows: [
           {
             cells: ["Bỏ tin cũ, giữ bản mới nhất", "Event chỉ cần giá trị cuối: typing, presence, giá, vị trí", "Client thấy bước nhảy, không thấy từng thay đổi"],
-            why: "Gộp theo key (room, user) rồi ghi đè: buffer chỉ giữ một bản mỗi key nên không phình. Slack đi typing indicator cùng đường với tin nhưng không lưu (https://slack.engineering/real-time-messaging/).",
+            why: "Gộp theo key (room, user) rồi ghi đè: buffer chỉ giữ một bản mỗi key nên không phình. Slack cho typing indicator đi qua Channel Server tới các gateway như tin chat, nhưng không lưu vào DB (https://slack.engineering/real-time-messaging/).",
           },
           {
             cells: ["Ngắt kết nối, client bắt kịp", "Tin không được mất: chat, lệnh, thông báo", "Client phải reconnect và đọc lại phần thiếu từ kho bền"],
@@ -96,7 +96,7 @@ BK.topic({
         },
         {
           t: "**Client nối lại sau một khoảng chờ ngẫu nhiên**, kể cả lần nối đầu tiên.",
-          why: "AWS khuyên thêm jitter cho mọi timer và việc định kỳ, vì client cùng nhịp sẽ dồn request vào cùng thời điểm (https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter). Discord áp cùng ý cho heartbeat: heartbeat đầu tiên sau khi nối chờ `heartbeat_interval * jitter`, jitter ngẫu nhiên từ 0 tới 1 (https://docs.discord.com/developers/events/gateway).",
+          why: "AWS Builders' Library gợi ý cân nhắc thêm jitter cho mọi timer và việc định kỳ, vì client cùng nhịp sẽ dồn request vào cùng thời điểm (https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter). Discord áp cùng ý cho heartbeat: heartbeat đầu tiên sau khi nối chờ `heartbeat_interval * jitter`, jitter ngẫu nhiên từ 0 tới 1 (https://docs.discord.com/developers/events/gateway).",
         },
         {
           t: "**Resume thay vì full sync**: client gửi session id và seq cuối, server chỉ phát lại phần thiếu.",
