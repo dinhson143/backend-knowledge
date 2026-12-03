@@ -112,7 +112,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói chi phí mạng theo hai loại phí: theo giờ (NAT, interface endpoint, LB) và theo GB (NAT xử lý, chéo AZ); interface endpoint là trả phí giờ để bớt phí GB qua NAT.",
+    {
+      t: "Nói chi phí mạng theo hai loại phí: theo giờ và theo GB.",
+      why: "NAT, interface endpoint, LB tính theo giờ; NAT xử lý và traffic chéo AZ tính theo GB. Interface endpoint là trả phí giờ để bớt phí GB qua NAT, nên chỉ đáng khi traffic đủ lớn.",
+    },
   ],
   cards: [
     [
