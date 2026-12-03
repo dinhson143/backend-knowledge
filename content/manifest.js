@@ -262,6 +262,7 @@
     "content/topics/cs/io-blocking-models.js",
     "content/topics/cs/io-epoll-kqueue.js",
     "content/topics/cs/io-reactor-proactor.js",
+    "content/topics/cs/io-uring.js",
     "content/topics/cs/io-buffering-fsync.js",
     "content/topics/cs/os-ipc.js",
     "content/topics/cs/os-signals-shutdown.js",
