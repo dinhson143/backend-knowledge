@@ -68,7 +68,7 @@ BK.topic({
       points: [
         {
           t: "**Idle heartbeat** chiếm gần hết traffic nhưng chỉ cần câu trả lời \"chưa có việc\".",
-          why: "Nếu mỗi heartbeat là một transaction với 5 đến 7 câu SQL, số request mỗi giây nhân lên thành hàng chục nghìn câu SQL mỗi giây. Connection pool nhỏ cạn trước CPU của DB. Con số ở đây là ước lượng giả định, hãy tự tính theo hệ thống của bạn.",
+          why: "Nếu mỗi heartbeat là một transaction với vài câu SQL, số request mỗi giây nhân lên thành hàng chục nghìn câu SQL mỗi giây. Connection pool nhỏ cạn trước CPU của DB. Con số ở đây là ước lượng giả định, hãy tự tính theo hệ thống của bạn.",
         },
         {
           t: "Cache phân biệt **EMPTY** (biết là không có việc) với **MISS** (chưa biết).",
@@ -88,7 +88,7 @@ BK.topic({
   points: [
     {
       t: "Push chỉ là **gợi ý đánh thức**, pull mới là nguồn sự thật.",
-      why: "FCM giữ tin offline theo TTL (mặc định 4 tuần, tối đa 28 ngày) và có thể loại bỏ. Với APNs, tin nền (background) do hệ điều hành quyết định có đánh thức app hay không nên không thể dựa vào đó. Kiểm lại trang Apple Developer về background update trước khi viết ràng buộc cụ thể.",
+      why: "FCM giữ tin offline theo TTL (mặc định 4 tuần, tối đa 28 ngày) và có thể loại bỏ. Với APNs, tin nền (background) được coi là ưu tiên thấp, không đảm bảo giao và có thể bị throttle (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
     },
     {
       t: "Lệnh cũ bị lệnh mới **thay thế** theo version, không giao tuần tự hết.",
