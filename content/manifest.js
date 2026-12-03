@@ -295,6 +295,7 @@
     "content/problems/multi-tenant-auth.js",
     "content/problems/load-test-platform.js",
     "content/problems/secure-cicd-platform.js",
+    "content/problems/observability-pipeline.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
