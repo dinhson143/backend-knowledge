@@ -54,15 +54,15 @@ BK.topic({
   },
   points: [
     {
-      t: "+ **Lọc CV** là cửa đầu tiên. Sau đó là một vòng lọc: quiz, online assessment, take-home hoặc **phone screen**.",
+      t: "**Lọc CV** là cửa đầu tiên. Sau đó là một vòng lọc: quiz, online assessment, take-home hoặc **phone screen**.",
       why: "Phone screen phổ biến nhất, làm trên editor chung và thường không chạy được code; take-home hiếm, hay gặp ở startup (https://www.techinterviewhandbook.org/software-engineering-interview-guide/).",
     },
     {
-      t: "+ **Onsite** thường là bước cuối trước quyết định offer: vài giờ, gồm coding, system design, behavioral.",
+      t: "**Onsite** thường là bước cuối trước quyết định offer: vài giờ, gồm coding, system design, behavioral.",
       why: "System design thường có từ mid trở lên. Onsite có thể làm trên bảng trắng hoặc laptop.",
     },
     {
-      t: "+ Thang điểm thường 4 bậc từ **strong hire** tới **strong no hire**; tên bậc khác nhau tuỳ nơi.",
+      t: "Thang điểm thường 4 bậc từ **strong hire** tới **strong no hire**; tên bậc khác nhau tuỳ nơi.",
       why: "Qua phone screen thường cần từ leaning hire trở lên. Các vòng onsite lệch nhau thì người chấm họp bàn, không cộng điểm máy móc (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
     },
   ],

@@ -32,7 +32,7 @@ BK.topic({
   },
   sections: [
     {
-      title: "Bốn loại chuyện cần có",
+      title: "Năm loại chuyện cần có",
       table: {
         head: ["Loại chuyện", "Kể gì"],
         rows: [
@@ -50,7 +50,7 @@ BK.topic({
           },
           {
             cells: ["Quyết định kỹ thuật", "Tiêu chí, phương án đã cân, dữ liệu dùng để chốt, rủi ro chấp nhận."],
-            why: "Handbook dặn senior cho thấy khung ra quyết định dẫn tới hành động; bốn loại chuyện này là cách tách của site.",
+            why: "Handbook dặn senior cho thấy khung ra quyết định dẫn tới hành động; cách chia năm loại chuyện là của site.",
           },
           {
             cells: ["Sai lầm", "Một chuyện sai lầm của chính bạn và thay đổi bạn làm sau đó."],
