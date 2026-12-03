@@ -50,6 +50,7 @@
     "content/topics/sd/deep-dive-tradeoffs.js",
     "content/topics/sd/kafka.js",
     "content/topics/sd/message-ordering.js",
+    "content/topics/sd/message-priority.js",
     "content/topics/sd/apache-flink.js",
     "content/topics/sd/stream-windowing.js",
     "content/topics/sd/stream-reprocessing.js",
