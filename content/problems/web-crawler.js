@@ -225,14 +225,13 @@ BK.problem({
       points: [
         {
           t: "Chặn spider trap: giới hạn độ sâu, độ dài URL và số URL mỗi domain.",
-          why: "Trang lịch hay tham số phiên sinh ra URL vô hạn mà nội dung giống nhau. Hạn mức mỗi domain giữ crawler không kẹt ở một site.",
+          why: "Tham số phiên trong URL sinh ra URL vô hạn mà nội dung giống nhau. Hạn mức mỗi domain giữ crawler không kẹt ở một site.",
         },
         "Timeout cho mỗi fetch, giới hạn số lần chuyển hướng và kích thước tải về.",
         {
           t: "Gặp 429 hoặc 503 thì tôn trọng `Retry-After`, nếu không có thì lùi dần cho domain đó.",
           why: "Header `Retry-After` cho biết bao lâu nữa nên thử lại. Lùi theo domain bảo vệ site và tránh bị chặn IP.",
         },
-        "Trang làm parser lỗi liên tục thì đưa sang DLQ kèm tham chiếu S3 để sửa rồi parse lại.",
       ],
     },
     {

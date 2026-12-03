@@ -28,7 +28,7 @@ BK.problem({
       why: "Đối tượng vừa tạo xuất hiện sau vài giây là chấp nhận được. Nhờ vậy được phép đồng bộ bất đồng bộ sang index riêng khi cần.",
     },
   ],
-  capacity: "Giả định 2.000 tenant, tenant lớn nhất 20 triệu dòng, tổng 300 triệu dòng. Cao điểm 5.000 người dùng cùng gõ, mỗi người ~3 request/giây sau debounce = 15k QPS. Mỗi dòng có chuỗi tìm kiếm ~60 byte nên text cần index ~18 GB, trigram index thường lớn hơn dữ liệu gốc vài lần.",
+  capacity: "Giả định 2.000 tenant, tenant lớn nhất 20 triệu dòng, tổng 300 triệu dòng. Cao điểm 5.000 người dùng cùng gõ, mỗi người ~3 request/giây sau debounce = 15k QPS. Mỗi dòng có chuỗi tìm kiếm ~60 byte nên text cần index ~18 GB, chưa tính dung lượng trigram index.",
   entities: ["Tenant", "Device", "User", "Order", "SearchDoc (tenant_id, type, id, text)"],
   api: [
     "GET /search?q=abc&types=device,user&limit=5 (tenant lấy từ token, không từ query)",
@@ -144,7 +144,7 @@ BK.problem({
       why: {
         bad: "Pattern có wildcard đứng đầu không dùng được btree nên quét cả bảng. Với 20 triệu dòng mỗi tenant lớn thì vượt xa 200ms.",
         good: "`pg_trgm` cắt chuỗi thành bộ ba ký tự để GIN tra nhanh được `LIKE '%abc%'` (https://www.postgresql.org/docs/current/pgtrgm.html). Nhưng index toàn bảng lẫn mọi tenant, từ khóa phổ biến vẫn khớp rất nhiều dòng.",
-        great: "Thêm `tenant_id` vào index bằng `btree_gin` (https://www.postgresql.org/docs/current/btree-gin.html) để thu hẹp về một tenant. Pattern dưới 3 ký tự không có trigram nên thoái hoá thành quét rộng, nên yêu cầu tối thiểu 2-3 ký tự hoặc dùng tiền tố. Khi tenant lớn nhất vẫn quá chậm hoặc cần xếp hạng/chính tả thì tách engine.",
+        great: "Thêm `tenant_id` vào index bằng `btree_gin` (https://www.postgresql.org/docs/current/btree-gin.html) để thu hẹp về một tenant. Pattern không trích được trigram nào, như substring dưới 3 ký tự, thoái hoá thành quét toàn bộ index, nên yêu cầu tối thiểu 3 ký tự hoặc chỉ tìm tiền tố. Khi tenant lớn nhất vẫn quá chậm hoặc cần xếp hạng/chính tả thì tách engine.",
       },
     },
     {
@@ -177,7 +177,7 @@ BK.problem({
       why: {
         bad: "Thêm một hệ thống phải vận hành, đồng bộ và giữ nhất quán, trong khi Postgres với trigram đã đủ cho nhiều trường hợp.",
         good: "Đúng hướng nhưng thiếu tiêu chí. Chậm vì thiếu index thì tuning, không phải tách.",
-        great: "Tiêu chí: p99 của tenant lớn vượt ngân sách dù đã tuning, cần xếp hạng, chính tả hoặc ngôn ngữ, hoặc truy vấn search làm chậm giao dịch. Dữ liệu sang engine qua outbox/CDC với id ổn định để idempotent, và Postgres vẫn là nguồn sự thật (https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html).",
+        great: "Tiêu chí: p99 của tenant lớn vượt ngân sách dù đã tuning, cần xếp hạng, chính tả hoặc ngôn ngữ, hoặc truy vấn search làm chậm giao dịch. Dữ liệu sang engine qua outbox/CDC với id ổn định để idempotent, và Postgres vẫn là nguồn sự thật.",
       },
     },
   ],
@@ -193,23 +193,14 @@ BK.problem({
         },
         {
           t: "Tìm tiền tố bằng btree, substring bằng `pg_trgm`.",
-          why: "Tiền tố (`LIKE 'abc%'`) dùng btree với `text_pattern_ops` tốt hơn trigram; substring mới cần GIN trigram (https://www.postgresql.org/docs/current/pgtrgm.html).",
+          why: "Tiền tố (`LIKE 'abc%'`) dùng được btree; DB không dùng locale C thì cần `text_pattern_ops` (https://www.postgresql.org/docs/current/indexes-opclass.html). Substring mới cần GIN trigram (https://www.postgresql.org/docs/current/pgtrgm.html).",
         },
-        "Mỗi loại một truy vấn với LIMIT nhỏ, ghép nhóm ở API.",
       ],
     },
     {
       title: "Tenant lớn nhất làm chậm",
       angle: "Tải tăng 100× và dữ liệu lệch: tối ưu cho tenant lớn nhất, không cho trung bình.",
       points: [
-        {
-          t: "Index trigram có tiền tố `tenant_id` (`btree_gin`), không index chung mọi tenant.",
-          why: "Từ khóa phổ biến khớp nhiều dòng của mọi tenant nếu index chung; có tiền tố thì bitmap scan chỉ trong một tenant (https://www.postgresql.org/docs/current/btree-gin.html).",
-        },
-        {
-          t: "Yêu cầu tối thiểu 2-3 ký tự; dưới đó chỉ tìm tiền tố.",
-          why: "Pattern ngắn không có đủ trigram nên GIN phải quét rộng, đúng lúc người dùng mới gõ ký tự đầu.",
-        },
         "Chạy replica đọc cho search và cache kết quả ngắn hạn theo (tenant, q).",
         "Dùng `EXPLAIN (ANALYZE, BUFFERS)` trên tenant lớn nhất làm tiêu chí chấp nhận, không trên dữ liệu mẫu nhỏ.",
       ],
@@ -218,10 +209,6 @@ BK.problem({
       title: "Index và engine lệch hoặc chết",
       angle: "Lỗi từng phần: index trễ, engine chết, sự kiện giao lặp.",
       points: [
-        {
-          t: "Đồng bộ sang engine qua outbox + CDC, id ổn định để upsert idempotent.",
-          why: "Ghi dữ liệu và outbox cùng transaction nên không mất thay đổi; at-least-once giao lặp được nhờ id ổn định thay vì sinh bản trùng.",
-        },
         {
           t: "Xóa và đổi quyền cũng là sự kiện đi qua cùng đường.",
           why: "Nếu chỉ upsert thì đối tượng đã xóa vẫn hiện trong kết quả. Kết quả bấm vào vẫn kiểm quyền ở nguồn.",
@@ -235,14 +222,9 @@ BK.problem({
       angle: "Từ đúng và nhanh sang không thể lộ và chứng minh được.",
       points: [
         {
-          t: "Filter tenant do server gắn trong client bọc, không cho query tuỳ ý tới engine.",
-          why: "Nếu client truyền được filter thì có đường bỏ filter. Đóng gói để mọi truy vấn đều có điều kiện tenant, và tenant rất lớn hay nhạy cảm có thể có index riêng.",
-        },
-        {
           t: "Postgres bật RLS cho đường fallback.",
           why: "Chính sách ở tầng DB là lưới an toàn khi một truy vấn quên điều kiện (https://www.postgresql.org/docs/current/ddl-rowsecurity.html).",
         },
-        "Test cô lập tự động: hai tenant có dữ liệu trùng chuỗi, khẳng định không bao giờ thấy id chéo.",
         "Metric theo tenant: p99, tỷ lệ rỗng, độ trễ đồng bộ; audit log không chứa nội dung truy vấn nhạy cảm.",
       ],
     },
@@ -252,14 +234,13 @@ BK.problem({
       points: [
         {
           t: "Chỉ index những trường thực sự tìm.",
-          why: "Trigram index thường lớn vài lần dữ liệu gốc, và engine nhân bản lưu trữ; cắt trường thừa giảm cả chi phí lẫn độ trễ ghi.",
+          why: "Mỗi trường thêm vào trigram index hay engine đều tốn thêm lưu trữ; cắt trường thừa giảm cả chi phí lẫn độ trễ ghi.",
         },
         {
           t: "Lai: tenant nhỏ ở Postgres, tenant lớn mới đẩy sang engine.",
           why: "Phần lớn tenant không cần engine; định tuyến theo tenant tránh trả chi phí vận hành cho cả đội tenant nhỏ.",
         },
         "Di chuyển không gián đoạn: dựng index mới, đồng bộ lại, đọc song song so kết quả rồi chuyển.",
-        "Yêu cầu mới như chính tả, xếp hạng, đa ngôn ngữ là tín hiệu để dùng engine; ghi rõ ngưỡng đó trong decision.",
       ],
     },
   ],

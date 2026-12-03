@@ -167,7 +167,6 @@ BK.problem({
       points: [
         "Search vào Elasticsearch với `geo_distance` cộng text và category; Postgres giữ dữ liệu gốc.",
         "Review chỉ ghi qua Postgres; mỗi user một review nhờ unique `(user_id, business_id)`.",
-        "Rating lưu `sum` và `count`, cập nhật cùng transaction với review.",
       ],
     },
     {
@@ -180,7 +179,7 @@ BK.problem({
         },
         {
           t: "Phân trang bằng `search_after`, không dùng `from` lớn.",
-          why: "`from` cộng `size` mặc định không vượt 10,000 hit; qua đó docs khuyên dùng `search_after` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). Trang sâu cũng không làm mỗi shard sắp xếp lại từ đầu.",
+          why: "`from` cộng `size` mặc định không vượt 10,000 hit; qua đó docs khuyên dùng `search_after` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). Với `from`, mỗi shard phải nạp vào bộ nhớ cả hit của mọi trang trước.",
         },
         "Thêm replica cho index search để tăng thông lượng đọc; dữ liệu chỉ vài chục GB nên chưa cần chia shard sâu.",
         "Ảnh và trang chi tiết quán phục vụ qua CDN.",

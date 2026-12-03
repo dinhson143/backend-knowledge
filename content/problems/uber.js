@@ -238,7 +238,6 @@ BK.problem({
           t: "Ghép theo lô vài giây cho cả cụm thay vì tham lam từng chuyến.",
           why: "Chọn tài xế gần nhất cho chuyến đầu có thể làm chuyến sau thiệt. Gom lô vài giây cho phép tối ưu tổng thời gian chờ, đổi lại mỗi chuyến chờ thêm một chút.",
         },
-        "Tài xế gửi vị trí thưa hơn khi đứng yên, dày hơn khi gần điểm đón.",
       ],
     },
     {
@@ -249,7 +248,6 @@ BK.problem({
           t: "Redis GEO mất thì tự dựng lại từ heartbeat: vài giây sau tài xế đã gửi lại vị trí.",
           why: "Vị trí chỉ có giá trị vài giây nên không cần bền. Trong lúc dựng lại, ghép tạm bằng danh sách tài xế rảnh theo vùng từ lần cuối biết.",
         },
-        "Vòng ghép chạy trong durable workflow; worker chết thì worker khác tiếp tục đúng bước đang dở.",
         {
           t: "Lời nhận (`accept`) idempotent theo `rideId` và `driverId`, vì app gửi lại khi mạng chập chờn.",
           why: "Gửi lại cùng lời nhận phải cho cùng kết quả. Nếu không, tài xế thấy lỗi dù chuyến đã gán đúng.",
