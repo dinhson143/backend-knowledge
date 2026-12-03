@@ -58,8 +58,8 @@ BK.problem({
       { id: "price", x: 680, y: 70, label: "Price Service", s: "gộp tick" },
       { id: "order", x: 280, y: 330, label: "Order Service", w: 140 },
       { id: "db", x: 480, y: 330, label: "Orders DB", s: "lệnh · outbox" },
-      { id: "egw", x: 480, y: 200, label: "Exchange Gateway", s: "FIX session", w: 150 },
-      { id: "exch", x: 680, y: 260, label: "Sàn (bên ngoài)" },
+      { id: "egw", x: 600, y: 200, label: "Exchange Gateway", s: "FIX session", w: 150 },
+      { id: "exch", x: 720, y: 330, label: "Sàn (bên ngoài)" },
     ],
     links: [
       ["exch", "price"],
@@ -176,7 +176,7 @@ BK.problem({
               ["egw", "db", "c2 → NEW", "ok"],
             ],
             set: { db: "c2 NEW" },
-            lesson: "Timeout gọi ra ngoài thì hỏi trạng thái theo id cũ; chỉ gửi lại khi sàn trả lời chưa từng thấy lệnh.",
+            lesson: "Timeout gọi ra ngoài thì hỏi trạng thái theo id cũ, không gửi lệnh mới với id mới.",
             detail: "Một job quét lệnh UNKNOWN hoặc PENDING_NEW quá hạn và hỏi sàn, nên crash giữa chừng cũng được xử lý.",
           },
           {
@@ -214,7 +214,7 @@ BK.problem({
       great: "Một Price Service gộp tick, Pub/Sub theo mã, gateway subscribe theo nhu cầu và gửi một frame mỗi client.",
       why: {
         bad: "2 triệu request/s chỉ để hỏi giá, phần lớn trả về giá không đổi. Mỗi request tốn header, auth và một lượt DB hoặc cache.",
-        good: "SSE là kết nối một chiều server tới client, hợp với giá chỉ đi xuống (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). Nhưng 40 gateway cùng nghe feed nghĩa là 40 kết nối tới sàn và mỗi gateway xử lý cả 10.000 mã.",
+        good: "SSE là kết nối một chiều từ server tới client, hợp với dữ liệu giá chỉ cần đẩy một chiều (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). Nhưng 40 gateway cùng nghe feed nghĩa là 40 kết nối tới sàn và mỗi gateway xử lý cả 10.000 mã.",
         great: "Price Service gộp còn 1 cập nhật/mã/giây rồi publish theo mã; gateway chỉ subscribe mã có client xem. Redis Pub/Sub là at-most-once (https://redis.io/docs/latest/develop/pubsub/), chấp nhận được vì tick sau thay tick trước. Xem Realtime Gateway Ở Quy Mô Lớn.",
       },
     },
