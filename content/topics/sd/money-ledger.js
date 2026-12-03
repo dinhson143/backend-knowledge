@@ -6,13 +6,13 @@ BK.topic({
   goal: "Lưu, chia tiền không mất xu và giữ ledger khớp với báo cáo của PSP",
   needs: ["idempotency"],
   tldr: {
-    t: "Tiền là **số nguyên minor unit kèm mã ISO 4217**. Ledger **double-entry append-only**: mỗi transaction tổng bằng 0, sai thì ghi bút toán đảo. **Đối soát** với PSP theo id, không theo ngày.",
-    why: "Float, nhân 100 cố định hay làm tròn từng phần đều làm lệch vài xu, và vài xu đủ để sổ không khớp ngân hàng. Fowler gọi luật bảo toàn: tiền chỉ được chuyển giữa các account, không tự sinh hay mất (https://martinfowler.com/eaaDev/AccountingTransaction.html).",
+    t: "Tiền là **minor unit nguyên kèm mã ISO 4217**. Ledger **double-entry append-only**: entry của mỗi transaction tổng bằng 0, sai thì ghi entry đảo. Reconciliation với PSP khớp theo id.",
+    why: "Minor unit là đơn vị nhỏ nhất như cent, entry là bút toán, reconciliation là đối soát. Float, nhân 100 cố định hay làm tròn từng phần đều làm lệch vài xu, và vài xu đủ để sổ không khớp ngân hàng. Fowler gọi luật bảo toàn: tiền chỉ được chuyển giữa các account, không tự sinh hay mất (https://martinfowler.com/eaaDev/AccountingTransaction.html).",
   },
   story: {
     problem: "Chia 100 cent cho 3 người, mỗi phần 33 cent, mất 1 cent; cuối tháng sổ lệch với báo cáo PSP.",
-    idea: "Tiền là value object nguyên; mọi chuyển động là bút toán cân bằng không sửa; định kỳ so với nguồn bên ngoài.",
-    tradeoff: "Nhiều dòng hơn vì mỗi lần sửa thêm hai bút toán, số dư phải tính hoặc cache, và cần job đối soát.",
+    idea: "Tiền là value object nguyên; mọi chuyển động là các entry cân bằng, không sửa; định kỳ đối soát với nguồn bên ngoài.",
+    tradeoff: "Nhiều dòng hơn vì mỗi lần sửa thêm hai entry, số dư phải tính hoặc cache, và cần job đối soát.",
   },
   table: {
     head: ["Sai lầm", "Hỏng thế nào", "Làm đúng"],
@@ -38,8 +38,8 @@ BK.topic({
         why: "Mỗi lần làm tròn về minor unit mất dưới một đơn vị, cộng nhiều phần thì lệch cộng dồn. Stripe xử lý UGX lẻ sau proration bằng cách làm tròn rồi ghi phần chênh vào customer balance (https://docs.stripe.com/currencies): chênh lệch được ghi lại, không biến mất.",
       },
       {
-        cells: ["So `BigDecimal` bằng `equals`", "`2.0` và `2.00` khác nhau, key trong map bị trùng", "So bằng `compareTo` hoặc chuẩn hoá scale khi lưu"],
-        why: "Javadoc: `equals` đòi cùng giá trị và cùng biểu diễn, còn thứ tự tự nhiên coi chúng bằng nhau (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html). `divide` không có scale và rounding mode ném `ArithmeticException` khi thương vô hạn, như 1 chia 3.",
+        cells: ["So `BigDecimal` bằng `equals`", "`2.0` và `2.00` không bằng nhau, thành hai key trong `HashMap`", "So bằng `compareTo` hoặc chuẩn hoá scale khi lưu"],
+        why: "Javadoc: `equals` chỉ coi hai `BigDecimal` bằng nhau khi cùng giá trị và cùng scale, nên 2.0 khác 2.00; `compareTo` coi chúng bằng nhau (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html). `divide` không có scale và rounding mode ném `ArithmeticException` khi thương vô hạn, như 1 chia 3.",
       },
     ],
   },
@@ -55,14 +55,14 @@ BK.topic({
         },
         {
           t: "**Tính phần dư** — dư bằng tổng gốc trừ tổng các phần sàn.",
-          why: "Mỗi phần chỉ mất dưới một đơn vị khi lấy sàn, nên phần dư luôn nhỏ hơn số phần.",
+          why: "Mỗi phần chỉ mất dưới một đơn vị khi lấy sàn, phần tỉ lệ 0 không mất gì, nên phần dư nhỏ hơn số tỉ lệ khác 0.",
         },
         {
-          t: "**Phát phần dư** — cộng 1 minor unit cho từng phần theo thứ tự cố định.",
-          why: "Thứ tự xác định (phần đầu tiên, hoặc theo id) để chạy lại ra đúng kết quả cũ. Dinero.js chia 1003 theo `[50, 50]` ra 502 và 501 (https://www.dinerojs.com/docs/api/mutations/allocate).",
+          t: "**Phát phần dư** — cộng 1 minor unit cho từng phần có tỉ lệ khác 0, theo thứ tự cố định.",
+          why: "Thứ tự xác định (phần đầu tiên, hoặc theo id) để chạy lại ra đúng kết quả cũ. Dinero.js chia 1003 theo `[50, 50]` ra 502 và 501, và bỏ qua tỉ lệ 0 khi phát dư (https://www.dinerojs.com/docs/api/mutations/allocate).",
         },
         {
-          t: "**Kiểm tổng** — tổng các phần phải bằng tổng gốc trước khi ghi bút toán.",
+          t: "**Kiểm tổng** — tổng các phần phải bằng tổng gốc trước khi ghi entry.",
           why: "Đây là bất biến rẻ nhất để chặn lỗi chia. Ledger double-entry cũng từ chối transaction không cân.",
         },
       ],
@@ -75,8 +75,9 @@ BK.topic({
           "def allocate(total, ratios):",
           ["    s = sum(ratios)", "`total` là số nguyên minor unit."],
           ["    parts = [total * r // s for r in ratios]", "Phần sàn."],
-          ["    remainder = total - sum(parts)", "Luôn nhỏ hơn len(ratios)."],
-          "    for i in range(remainder):",
+          ["    remainder = total - sum(parts)", "Nhỏ hơn số tỉ lệ khác 0."],
+          ["    eligible = [i for i, r in enumerate(ratios) if r > 0]", "Tỉ lệ 0 không nhận phần dư."],
+          "    for i in eligible[:remainder]:",
           ["        parts[i] += 1", "Phát dư theo thứ tự cố định."],
           ["    assert sum(parts) == total", "Không mất xu nào."],
           "    return parts",
@@ -84,7 +85,7 @@ BK.topic({
           ["print([100 // 3] * 3)", "→ [33, 33, 33]: tổng 99, mất 1 cent."],
           ["print(allocate(100, [1, 1, 1]))", "→ [34, 33, 33]"],
           ["print(allocate(1003, [50, 50]))", "→ [502, 501]"],
-          ["print(allocate(1000, [70, 20, 10]))", "→ [700, 200, 100]"],
+          ["print(allocate(1003, [0, 50, 50]))", "→ [0, 502, 501]"],
         ],
       },
     },
@@ -119,7 +120,7 @@ BK.topic({
     },
     {
       title: "Đối soát với PSP",
-      intro: "Đối soát so ledger của bạn với báo cáo của PSP theo kỳ; chỗ lệch được sửa bằng bút toán điều chỉnh.",
+      intro: "Đối soát so ledger của bạn với báo cáo của PSP theo kỳ; chỗ lệch được sửa bằng entry điều chỉnh.",
       flow: true,
       points: [
         {
@@ -139,7 +140,7 @@ BK.topic({
           why: "Nguyên nhân hay gặp: mất webhook, intent kẹt `PROCESSING`, phí hoặc tỉ giá chưa ghi. Đây là gợi ý điều tra, mỗi ca vẫn phải xác minh với PSP.",
         },
         {
-          t: "**Ghi bút toán điều chỉnh** — không sửa entry cũ; ca chưa rõ chuyển người xử lý.",
+          t: "**Ghi entry điều chỉnh** — không sửa entry cũ; ca chưa rõ chuyển người xử lý.",
           why: "Stripe tính `net` bằng `amount - fee` (https://docs.stripe.com/api/balance_transactions/object). Fee phải là entry riêng vào account chi phí thì tổng mới khớp số tiền về ngân hàng.",
         },
       ],
@@ -162,10 +163,6 @@ BK.topic({
           {
             cells: ["Request cùng key đang chạy", "Không lưu kết quả, được retry", "HTTP 422 hoặc 409, mã lỗi 704"],
             why: "Stripe chỉ lưu kết quả khi endpoint đã bắt đầu chạy; request đụng request đồng thời thì không lưu. Adyen trả header `transient-error: true` khi được retry cùng key.",
-          },
-          {
-            cells: ["Cùng key, khác tham số", "Báo lỗi", "Docs không nói rõ"],
-            why: "Stripe so tham số với request gốc và báo lỗi nếu khác. Đừng dựa vào hành vi chưa ghi trong docs của PSP.",
           },
         ],
       },
