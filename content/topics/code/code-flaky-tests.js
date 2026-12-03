@@ -62,7 +62,7 @@ BK.topic({
         },
         {
           t: "**Tái hiện**: chạy lặp nhiều lần, xáo thứ tự test, chạy song song.",
-          why: "pytest-randomly xáo thứ tự test và in seed đầu lượt chạy; `--randomly-seed=<seed>` chạy lại đúng thứ tự đó (https://github.com/pytest-dev/pytest-randomly). pytest-flakefinder chạy lặp test; pytest-xdist chạy song song làm lộ phụ thuộc thứ tự.",
+          why: "pytest-randomly xáo thứ tự test và in seed đầu lượt chạy; `--randomly-seed=<seed>` chạy lại đúng thứ tự đó (https://github.com/pytest-dev/pytest-randomly). pytest-flakefinder chạy lặp test; pytest-xdist chạy song song làm lộ phụ thuộc thứ tự (https://docs.pytest.org/en/stable/explanation/flaky.html).",
         },
         {
           t: "**Sửa gốc**, hoặc xoá test nếu chỗ khác đã kiểm cùng hành vi.",
@@ -83,15 +83,15 @@ BK.topic({
         },
         {
           t: "**Sửa bằng `sleep` dài hơn** làm suite chậm mà vẫn đỏ trên máy chậm hơn.",
-          why: "Thời gian chờ đúng phụ thuộc tải của máy CI, không cố định được. Chờ theo điều kiện (poll, callback) thì nhanh khi việc xong sớm và vẫn đúng khi máy chậm.",
+          why: "Thời gian chờ đúng phụ thuộc tải của máy CI, không cố định được. Chờ theo điều kiện (poll, callback) thì nhanh khi việc xong sớm và vẫn đúng khi máy chậm (https://martinfowler.com/articles/nonDeterminism.html).",
         },
         {
           t: "**Dồn kiểm tra logic vào E2E** làm suite vừa chậm vừa dễ flaky.",
           why: "Test càng ở tầng cao càng dễ flaky vì phụ thuộc nhiều state hơn (https://docs.pytest.org/en/stable/explanation/flaky.html). Giữ E2E cho vài luồng chính, đẩy nhánh logic xuống unit test.",
         },
         {
-          t: "**Tách suite**: unit test làm cổng merge, integration chạy riêng; đổi lại code phá build có thể lọt vào main.",
-          why: "Pytest nêu thẳng đánh đổi này (https://docs.pytest.org/en/stable/explanation/flaky.html). Bù bằng cách chạy suite integration ngay sau merge và chặn release khi nó đỏ.",
+          t: "**Tách suite integration khỏi cổng merge** mà không cho nó chặn release.",
+          why: "Đưa integration ra khỏi cổng merge thì code phá build có thể lọt vào main, pytest nêu thẳng đánh đổi này (https://docs.pytest.org/en/stable/explanation/flaky.html). Chạy suite đó ngay sau merge và chặn release khi nó đỏ.",
         },
       ],
     },
