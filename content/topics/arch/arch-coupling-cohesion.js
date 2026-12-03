@@ -56,7 +56,7 @@ BK.topic({
           },
           {
             cells: ["Algorithm (static)", "Cùng một thuật toán.", "Client và server cùng tính checksum."],
-            why: "Hai bên tự cài cùng cách tính thì đổi một bên là hỏng. Gom về một hàm dùng chung để chỉ còn connascence of name (https://connascence.io/algorithm.html).",
+            why: "Định nghĩa và ví dụ checksum ở https://connascence.io/algorithm.html. Trang không ghi cách sửa; cách thường dùng (suy luận) là gom về một hàm dùng chung, khi đó hai bên chỉ còn connascence of name.",
           },
           {
             cells: ["Execution (dynamic)", "Thứ tự gọi.", "Gọi `set_subject` sau `send` thì vô tác dụng."],
@@ -71,7 +71,7 @@ BK.topic({
             why: "Đổi trạng thái đầu là test hỏng dù test không định kiểm điều đó. Cách sửa của connascence.io: class và test cùng tham chiếu một nhãn (https://connascence.io/value.html).",
           },
           {
-            cells: ["Identity (dynamic)", "Cùng tham chiếu một object.", "Hai service phải giữ đúng một instance cache."],
+            cells: ["Identity (dynamic)", "Cùng tham chiếu một object.", "Hai component trong một process phải dùng chung đúng một object cache."],
             why: "Định nghĩa ở https://connascence.io/identity.html; trang không có ví dụ, ví dụ trong ô là suy ra.",
           },
         ],

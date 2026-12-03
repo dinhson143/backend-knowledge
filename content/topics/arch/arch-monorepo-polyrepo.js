@@ -59,7 +59,7 @@ BK.topic({
           },
           {
             cells: ["Bazel", "Mỗi target khai `deps` trong file `BUILD`.", "`rdeps(u, x)` tìm mọi target phụ thuộc `x`."],
-            why: "Biết đồ thị đầy đủ nên CI chỉ build và test reverse dependency của phần vừa đổi (https://bazel.build/query/guide).",
+            why: "File `BUILD` phải khai đủ mọi dependency trực tiếp của từng rule (https://bazel.build/concepts/dependencies). Hàm `rdeps` có trong query guide (https://bazel.build/query/guide). Dùng nó để CI chỉ build phần bị ảnh hưởng là suy luận, trang không ghi quy trình CI.",
           },
         ],
       },
