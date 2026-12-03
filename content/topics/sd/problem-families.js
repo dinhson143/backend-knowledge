@@ -67,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Mở deep dive theo họ** — lấy hai ba câu hay bị hỏi của họ trội, nói phương án và trade-off.",
-          why: "Senior được kỳ vọng tự nêu chỗ cần cải thiện và dẫn deep dive (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery).",
+          why: "Senior được kỳ vọng tự nêu chỗ cần cải thiện và dẫn deep dive (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem Trình bày Deep Dive & trade-off.",
         },
       ],
     },
