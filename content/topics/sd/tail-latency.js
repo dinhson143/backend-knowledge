@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**Cache không chữa tail latency**, trừ khi toàn bộ working set nằm trong cache.",
-      why: "Request miss vẫn đi đường chậm, nên đuôi giữ nguyên dù trung bình giảm (https://research.google/pubs/the-tail-at-scale/).",
+      why: "Bài báo ghi cache hữu ích, có khi bắt buộc, nhưng không trực tiếp giải quyết tail latency (https://research.google/pubs/the-tail-at-scale/).",
     },
     {
       t: "**Chỉ hedge thao tác không đổi state** hoặc có idempotency key.",
@@ -76,7 +76,7 @@ BK.topic({
   sections: [
     {
       title: "Vì sao có đuôi dài",
-      intro: "Đuôi đến từ nhiễu tạm thời trên máy, không từ logic của request. Mỗi nguồn có cách giảm riêng.",
+      intro: "Đuôi đến từ nhiễu giữa các việc trên cùng máy và từ request đắt chặn request rẻ. Mỗi nguồn có cách giảm riêng.",
       table: {
         head: ["Nguồn", "Ví dụ", "Giảm bằng"],
         rows: [
