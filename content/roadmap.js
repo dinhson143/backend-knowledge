@@ -77,7 +77,7 @@ window.ROADMAP = [
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-http-semantics", "net-http-versions", "net-tls", "net-cors-cookies", "net-ip-subnet-nat"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float", "hw-text-encoding", "hw-cpu-execution"] },
       { id: "cs.lang", title: "Compiler & Interpreter", topics: ["pl-compile-vs-interpret", "pl-parsing-ast", "pl-regex-automata", "pl-linking-loading"] },
-      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-threat-modeling"] },
+      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging"] },
     ] },
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
