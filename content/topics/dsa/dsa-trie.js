@@ -26,9 +26,7 @@ BK.topic({
   points: [
     { t: "**Đánh dấu cuối từ** bằng cờ `end` ở node: \"app\" là tiền tố của \"apple\" nhưng chỉ là từ khi đã được thêm.", why: "Thiếu cờ thì `search(\"app\")` trả True sai sau khi chỉ thêm \"apple\"." },
     "**Con của node**: `dict` gọn và hợp mọi bảng chữ; mảng 26 ô nhanh hơn khi đề chỉ có chữ thường a–z.",
-    { t: "**Duyệt con theo thứ tự chữ cái** thì DFS trả từ theo thứ tự từ điển, đúng yêu cầu \"3 từ nhỏ nhất\" của autocomplete.", why: "Thứ tự từ điển so từng ký tự từ trái sang, đúng thứ tự DFS thăm con a trước b." },
-    "Trie là cây nên duyệt và đệ quy theo đúng mẫu ở `dsa-trees`.",
-  ],
+    { t: "**Duyệt con theo thứ tự chữ cái** thì DFS trả từ theo thứ tự từ điển, đúng yêu cầu \"3 từ nhỏ nhất\" của autocomplete.", why: "Thứ tự từ điển so từng ký tự từ trái sang, đúng thứ tự DFS thăm con a trước b." },  ],
   sections: [
     {
       title: "Template: trie với insert, search, starts_with và autocomplete",
@@ -98,9 +96,7 @@ BK.topic({
     },
     {
       title: "Lỗi hay gặp",
-      points: [
-        "**Quên cờ `end`**: `search` trả True cho mọi tiền tố.",
-        "**Tạo node trong `search`**: dùng `setdefault` ở chỗ chỉ đọc làm trie phình ra; đọc thì dùng `get`.",
+      points: [        "**Tạo node trong `search`**: dùng `setdefault` ở chỗ chỉ đọc làm trie phình ra; đọc thì dùng `get`.",
         { t: "**Word Search II ghi trùng từ**: không xoá từ đã tìm thì nó bị thêm nhiều lần vào kết quả.", why: "Tắt cờ `end` sau khi ghi nhận để mỗi từ chỉ được thêm một lần." },
       ],
     },
@@ -113,7 +109,7 @@ BK.topic({
   ],
   tips: [
     "Nghe \"tiền tố\", \"autocomplete\", \"nhiều từ cùng lúc\" thì nghĩ tới trie trước hash set.",
-    "Nêu trade-off bộ nhớ và phương án thay thế: list đã sắp cộng `bisect` cho tiền tố, O(log n) mỗi lần tra.",
+    "Nêu trade-off bộ nhớ và phương án thay thế: list đã sắp cộng `bisect` cho tiền tố, O(L log n) mỗi lần tra.",
   ],
   cards: [
     ["Vì sao trie cần cờ `end`?", "Một đường đi có thể là tiền tố mà chưa là từ; cờ phân biệt hai trường hợp."],
