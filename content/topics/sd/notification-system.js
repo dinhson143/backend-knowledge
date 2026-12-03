@@ -19,11 +19,11 @@ BK.topic({
     rows: [
       {
         cells: ["Giao dịch, khẩn", "OTP, cảnh báo bảo mật", "Queue và worker riêng, TTL ngắn, không gộp."],
-        why: "OTP quá vài phút là vô dụng nên TTL ngắn: tin hết hạn bị bỏ chứ không gửi trễ. FCM và APNs đều có TTL, `expiration` cho từng tin.",
+        why: "OTP quá vài phút là vô dụng nên TTL ngắn: tin hết hạn bị bỏ chứ không gửi trễ. FCM có `ttl`, APNs có `apns-expiration` cho từng tin; `apns-expiration: 0` thì APNs chỉ thử giao một lần, không lưu.",
       },
       {
         cells: ["Tương tác", "Tin nhắn mới, bình luận", "Gửi ngay, cho phép gộp tin cùng loại."],
-        why: "Có thể dùng collapse key: FCM thay tin cũ cùng `collapse_key` còn chờ bằng tin mới, APNs có `apns-collapse-id` tương tự. Người dùng chỉ thấy tin mới nhất.",
+        why: "Có thể dùng collapse key: FCM thay tin cũ cùng `collapse_key` còn chờ bằng tin mới, APNs gộp các tin cùng `apns-collapse-id` (tối đa 64 byte) thành một. Người dùng chỉ thấy tin mới nhất (https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns).",
       },
       {
         cells: ["Hàng loạt", "Khuyến mãi, bản tin", "Gửi dàn đều, ưu tiên thấp nhất, tôn trọng khung giờ."],
@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Worker gọi nhà cung cấp**, ghi trạng thái, retry có backoff.",
-          why: "Retry chỉ với lỗi tạm thời, tôn trọng `Retry-After`. Token thiết bị bị báo hết hiệu lực (FCM trả `NotRegistered`) thì xoá khỏi danh sách để khỏi gửi tiếp.",
+          why: "Retry chỉ với lỗi tạm thời, tôn trọng `Retry-After`. Token bị báo hết hiệu lực (FCM HTTP v1 trả `UNREGISTERED`, mã 404) thì xoá khỏi danh sách để khỏi gửi tiếp (https://firebase.google.com/docs/cloud-messaging/error-codes).",
         },
       ],
     },
@@ -82,7 +82,7 @@ BK.topic({
     },
     {
       t: "**Priority của nhà cung cấp** chỉ dùng cho tin cần ngay.",
-      why: "APNs có `apns-priority` 10 (gửi ngay) và 5 (tiết kiệm pin); tin nền phải dùng 5. Tin nào cũng ưu tiên cao thì thiết bị và nhà cung cấp giảm tốc bạn.",
+      why: "APNs có `apns-priority` 10 (gửi ngay, mặc định), 5 (theo mức pin của thiết bị) và 1 (không đánh thức máy); Apple yêu cầu tin nền dùng 5. Tin nền gửi quá nhiều sẽ bị hệ thống throttle (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
     },
     { t: "Lưu trạng thái từng tin để trả lời \"vì sao tôi không nhận được\".", why: "Các trạng thái: queued, sent, delivered, failed. `delivered` chỉ có khi nhà cung cấp báo về." },
   ],

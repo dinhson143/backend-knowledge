@@ -19,11 +19,11 @@ BK.topic({
     rows: [
       {
         cells: ["Thận trọng, cố ý", "Chọn đường tắt để kịp mốc, có kế hoạch trả", "Ghi lại và xếp lịch trả"],
-        why: "Nợ thận trọng là nợ vay có ý thức, biết chi phí trả (https://martinfowler.com/bliki/TechnicalDebtQuadrant.html).",
+        why: "Nợ vay có ý thức để ra bản sớm: giá trị đến sớm hơn nhưng phải trả càng sớm càng tốt (https://martinfowler.com/bliki/TechnicalDebtQuadrant.html).",
       },
       {
         cells: ["Liều lĩnh, cố ý", "Biết cách tốt nhưng nghĩ không đủ thời gian", "Dừng vay thêm, dọn dần"],
-        why: "Fowler cảnh báo vay chất lượng để ship nhanh thường phản tác dụng vì code bẩn làm chậm tính năng gấp (https://martinfowler.com/bliki/TechnicalDebt.html).",
+        why: "Fowler cảnh báo vay chất lượng để ship nhanh thường phản tác dụng: code bẩn làm chậm đội chỉ sau vài tuần, cuối cùng vẫn giao muộn hơn (https://martinfowler.com/bliki/TechnicalDebt.html).",
       },
       {
         cells: ["Liều lĩnh, vô ý", "Không biết nguyên tắc thiết kế", "Đào tạo, review code"],
@@ -37,31 +37,21 @@ BK.topic({
   },
   points: [
     {
-      t: "**Refactor cơ hội**: sửa chỗ khó hiểu khi đang đi qua, trong vài phút, khi test xanh.",
-      why: "Quy tắc trại: để code lại tốt hơn lúc bạn thấy nó. Nhiều cải thiện nhỏ ở vùng hay sửa cộng dồn thành khác biệt lớn (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
-    },
-    {
-      t: "**Refactor có kế hoạch** chỉ cho vấn đề lớn mà sửa nhỏ không giải được, khoảng một hai ngày.",
-      why: "Mặc định là refactor liên tục; đội làm tốt hiếm khi phải xếp lịch riêng (cùng nguồn).",
-    },
-    {
-      t: "**Test trước khi refactor**: viết characterization test ghi lại hành vi hiện tại của code cũ rồi mới đổi cấu trúc.",
-      why: "Refactor là đổi cấu trúc mà không đổi hành vi quan sát được (https://refactoring.com/); không có test thì không biết hành vi có đổi hay không.",
+      t: "**Trả lãi bằng refactor cơ hội**; chỉ xếp lịch riêng một hai ngày cho cục rối lớn mà sửa nhỏ không giải được.",
+      why: "Fowler ưu tiên dọn dần khi đi qua (camp site rule, test xanh, xem code-refactoring); đội refactor tốt hiếm khi cần đợt xếp lịch riêng (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
     },
     {
       t: "**Branch by abstraction** thay phần lớn khi vẫn deploy liên tục: bọc bản cũ sau abstraction, viết bản mới, chuyển dần, xoá bản cũ.",
-      why: "Hai cài đặt cùng tồn tại nên hệ thống luôn build và chạy được; có thể dùng feature flag để so sánh hai bản (https://martinfowler.com/bliki/BranchByAbstraction.html). Cùng tinh thần với strangler-fig ở mức module.",
+      why: "Hai cài đặt cùng tồn tại nên hệ thống luôn build và chạy được; có thể dùng feature flag chạy bản mới ở môi trường test để so với bản cũ (https://martinfowler.com/bliki/BranchByAbstraction.html). Cùng tinh thần với strangler-fig nhưng ở mức module.",
     },
     {
       t: "**Ưu tiên theo lãi**: nợ nằm ở vùng sửa nhiều nhất đáng trả trước; vùng ổn định mà bẩn thì để yên.",
-      why: "Ví dụ của Fowler: module rối biến tính năng 4 ngày thành 6 ngày; dọn mất 5 ngày chỉ có lợi khi còn từ hai tính năng tương tự (https://martinfowler.com/bliki/TechnicalDebt.html).",
+      why: "Ví dụ của Fowler: module rối biến tính năng 4 ngày thành 6 ngày; dọn mất 5 ngày nên chỉ có lợi khi sắp có thêm hai tính năng tương tự nữa (https://martinfowler.com/bliki/TechnicalDebt.html).",
     },
     "Nói với quản lý bằng thời gian: lãi là ngày làm thêm mỗi tính năng, không bằng chữ \"code xấu\".",
   ],
   tips: [
-    "Khi được hỏi xử lý legacy: viết test mô tả hành vi, bọc sau abstraction, thay dần, đo lại tốc độ giao việc.",
-    "Mỗi PR refactor tách riêng khỏi PR đổi hành vi để review và rollback dễ.",
-  ],
+    "Khi được hỏi xử lý legacy: viết test mô tả hành vi, bọc sau abstraction, thay dần, đo lại tốc độ giao việc.",  ],
   cards: [
     ["Lãi và gốc của nợ kỹ thuật là gì?", "Lãi là công thêm mỗi lần sửa vùng code đó; gốc là công dọn sạch vùng đó."],
     ["Khi nào nên để yên code bẩn?", "Khi vùng đó hiếm khi bị sửa, vì lãi chỉ phát sinh khi làm việc trong nó."],
