@@ -10,8 +10,8 @@ BK.topic({
     why: "Hello Interview nêu phần lớn buổi phỏng vấn là product design hoặc infrastructure design, và interviewer chấm khả năng dùng pattern quen để giải (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction). Bảng họ đề dưới đây do site tự soạn từ các đề trong mục Luyện bài.",
   },
   story: {
-    problem: "Gặp đề chưa luyện thì dựng lại từ đầu, mất giờ và dễ bỏ sót điểm nghẽn chính.",
-    idea: "Mỗi họ đề có cùng điểm nghẽn, nên mang theo một HLD khởi đầu và danh sách deep dive sẵn.",
+    problem: "Gặp đề chưa luyện thì dựng lại từ đầu, mất giờ và dễ bỏ sót bottleneck chính.",
+    idea: "Mỗi họ đề có cùng bottleneck, nên mang theo một HLD khởi đầu và danh sách deep dive sẵn.",
     tradeoff: "Ép đề vào họ sai thì giải sai bài; họ chỉ là điểm xuất phát, requirement mới quyết định.",
   },
   table: {
@@ -59,7 +59,7 @@ BK.topic({
         },
         {
           t: "**Đọc con số trong NFR** — tỉ lệ đọc/ghi, số người tranh một tài nguyên, độ trễ chọn họ trội.",
-          why: "Cùng là app đặt xe, tần suất cập nhật vị trí quyết định geo là điểm nghẽn chính; còn ghép chuyến quyết định phần contention. Xem Back-of-the-envelope Estimation.",
+          why: "Cùng là app đặt xe, tần suất cập nhật vị trí quyết định geo là bottleneck chính; còn ghép chuyến quyết định phần contention. Xem Back-of-the-envelope Estimation.",
         },
         {
           t: "**Vẽ HLD đơn giản** — đủ đường đi cho mọi FR, chưa áp pattern tối ưu của họ.",
@@ -67,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Mở deep dive theo họ** — lấy hai ba câu hay bị hỏi của họ trội, nói phương án và trade-off.",
-          why: "Senior được kỳ vọng tự nêu chỗ cần cải thiện và dẫn deep dive (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem Trình bày Deep Dive & trade-off.",
+          why: "Senior được kỳ vọng tự nêu chỗ cần cải thiện và dẫn deep dive (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem Trình bày Deep Dive & Trade-off.",
         },
       ],
     },
@@ -80,7 +80,7 @@ BK.topic({
         },
         {
           t: "Tên sản phẩm không quyết định họ: cùng là Instagram, phần feed và phần tin nhắn riêng thuộc hai họ khác nhau.",
-          why: "Requirement mới quyết định điểm nghẽn, nên hỏi rõ FR trước khi gọi tên họ.",
+          why: "Requirement mới quyết định bottleneck, nên hỏi rõ FR trước khi gọi tên họ.",
         },
         {
           t: "Đề infrastructure (rate limiter, cache, job scheduler) là **thành phần**, không phải sản phẩm: deep dive xoáy vào thuật toán và lỗi.",

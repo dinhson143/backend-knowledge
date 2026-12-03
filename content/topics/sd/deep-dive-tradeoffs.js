@@ -2,16 +2,16 @@ BK.topic({
   id: "deep-dive-tradeoffs",
   track: "sd",
   section: "sd-framework",
-  title: "Trình bày Deep Dive & trade-off",
-  goal: "Dẫn một deep dive từ điểm nghẽn có số tới phương án đã chọn, nói rõ được gì và mất gì",
+  title: "Trình bày Deep Dive & Trade-off",
+  goal: "Dẫn một deep dive từ bottleneck có số tới phương án đã chọn, nói rõ được gì và mất gì",
   needs: ["delivery", "problem-families"],
   tldr: {
-    t: "Mỗi deep dive là một vòng: **nêu điểm nghẽn có số**, đưa hai ba phương án từ đơn giản tới mạnh, chọn một kèm **trade-off**, nói nó hỏng thế nào.",
-    why: "Deep dive dùng khoảng 10 phút cuối để đáp ứng NFR, xử lý edge case và điểm nghẽn, và trả lời câu hỏi đào sâu của interviewer (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Vòng năm bước dưới đây do site tự soạn theo cấu trúc bad, good, great của các đề.",
+    t: "Mỗi deep dive là một vòng: **nêu bottleneck có số** (thành phần giới hạn cả hệ), đưa hai ba phương án từ đơn giản tới mạnh, chọn một kèm **trade-off**, nói nó hỏng thế nào.",
+    why: "Deep dive dùng khoảng 10 phút cuối để đáp ứng NFR, xử lý edge case và bottleneck, và trả lời câu hỏi đào sâu của interviewer (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Vòng năm bước dưới đây do site tự soạn theo cấu trúc bad, good, great của các đề.",
   },
   story: {
     problem: "Liệt kê công nghệ mà không nói vì sao chọn thì interviewer không thấy được tư duy thiết kế.",
-    idea: "Gắn mỗi quyết định với một điểm nghẽn đo được và một cái giá phải trả.",
+    idea: "Gắn mỗi quyết định với một bottleneck đo được và một cái giá phải trả.",
     tradeoff: "Một deep dive kỹ tốn vài phút, nên chỉ làm kỹ hai ba chỗ quan trọng nhất.",
   },
   sections: [
@@ -21,12 +21,12 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Nêu điểm nghẽn có số** — chỉ vào thành phần trên HLD và con số làm nó quá tải.",
+          t: "**Nêu bottleneck có số** — chỉ vào thành phần trên HLD và con số làm nó quá tải.",
           why: "Ví dụ \"bảng posts nhận 50k ghi/s, vượt sức một node\". Con số lấy từ NFR hoặc ước lượng, nên chỉ ước lượng khi nó đổi thiết kế. Xem Back-of-the-envelope Estimation.",
         },
         {
           t: "**Đưa hai ba phương án** — từ cách ngây thơ tới cách tốt rồi tốt nhất, mỗi cách một câu.",
-          why: "Đây là cấu trúc bad, good, great của phần Đào sâu ở mọi đề trên site. Nói cách ngây thơ trước cho thấy bạn biết vì sao nó hỏng.",
+          why: "Đây là cấu trúc bad, good, great của phần Deep Dives trong các đề trên site. Nói cách ngây thơ trước cho thấy bạn biết vì sao nó hỏng.",
         },
         {
           t: "**Chọn một và nói trade-off** — được gì, mất gì, khi nào phải đổi sang cách khác.",
@@ -79,11 +79,11 @@ BK.topic({
       title: "Theo cấp độ",
       points: [
         {
-          t: "**Mid-level** được phép đi chưa sâu, interviewer sẽ chỉ chỗ cần cải thiện.",
+          t: "**Mid-level** cần làm tốt phần cơ bản, chưa bắt buộc đi thật sâu.",
           why: "Hello Interview mô tả mid-level có thể làm tốt phần cơ bản nhưng chưa đi sâu (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
         },
         {
-          t: "**Senior** đi nhanh qua phần cơ bản, tự nêu điểm nghẽn và dẫn deep dive.",
+          t: "**Senior** đi nhanh qua phần cơ bản, tự nêu bottleneck và dẫn deep dive.",
           why: "Mức chủ động dẫn deep dive tăng theo cấp độ, nhưng vẫn phải chừa chỗ cho interviewer hỏi (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem Tín hiệu senior.",
         },
       ],
