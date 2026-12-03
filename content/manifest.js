@@ -127,6 +127,7 @@
     "content/topics/sd/api-gateway-bff.js",
     "content/topics/sd/graphql-production.js",
     "content/topics/sd/service-decomposition.js",
+    "content/topics/sd/event-storming.js",
     "content/topics/sd/strangler-fig.js",
     "content/topics/sd/service-mesh.js",
     "content/topics/sd/svc-to-svc-auth.js",
