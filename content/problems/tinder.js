@@ -189,7 +189,7 @@ BK.problem({
       why: {
         bad: "Check-then-act không nguyên tử: hai request song song có thể cùng thấy chiều kia và tạo hai match. Đọc từ replica trễ thì cả hai cùng không thấy nhau, match mất hẳn.",
         good: "Redis chặn mọi lệnh khác trong lúc script chạy, nên ghi và đọc trên cùng khoá không bị chen (https://redis.io/docs/latest/develop/programmability/eval-intro/). Nhưng Redis replication bất đồng bộ, failover có thể mất vài swipe vừa ghi.",
-        great: "Khoá `pair:{min}:{max}` gom hai chiều vào một khoá Redis và một partition Cassandra. Match dùng `INSERT … IF NOT EXISTS`, Paxos đắt nhưng chỉ chạy cho swipe ra match (https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html). Job đối soát quét swipe yes gần đây trong Cassandra để bắt match bị mất khi Redis failover.",
+        great: "Khoá `pair:{min}:{max}` gom hai chiều quẹt vào một khoá Redis. Match dùng `INSERT … IF NOT EXISTS`, Paxos đắt nhưng chỉ chạy cho swipe ra match (https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html). Job đối soát quét swipe yes gần đây trong Cassandra để bắt match bị mất khi Redis failover.",
       },
     },
     {
@@ -251,10 +251,7 @@ BK.problem({
           t: "Geo index chuyển sang Elasticsearch, đồng bộ qua CDC; chồng ứng viên tính sẵn và cache.",
           why: "Feed chấp nhận cũ vài phút nên đọc từ index phụ và cache được. Xem Outbox & CDC.",
         },
-        {
-          t: "Bloom filter theo user loại người đã quẹt.",
-          why: "Khoảng 6 KB mỗi user thay vì kéo cả lịch sử swipe mỗi lần tải chồng. Xem Probabilistic Data Structures.",
-        },
+        "Bloom filter theo user loại người đã quẹt.",
       ],
     },
     {
@@ -289,7 +286,7 @@ BK.problem({
         },
         {
           t: "API chỉ trả khoảng cách làm tròn theo km, không trả toạ độ người khác.",
-          why: "Khoảng cách chính xác đo từ nhiều điểm cho phép suy ra vị trí bằng trilateration. Làm tròn và thêm nhiễu nhỏ phá cách suy luận đó.",
+          why: "Khoảng cách chính xác đo từ nhiều điểm cho phép suy ra vị trí bằng trilateration. Làm tròn và thêm nhiễu nhỏ làm cách suy luận đó khó hơn nhiều.",
         },
         {
           t: "Rate limit swipe theo user và thiết bị, đánh dấu tài khoản quẹt phải hàng loạt.",
