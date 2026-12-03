@@ -56,7 +56,7 @@ BK.topic({
       why: "Thứ tự chỉ đảm bảo trong một key (SQS FIFO `MessageGroupId`, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagegroupid-property.html). Role riêng chỉ cần `SELECT`, `UPDATE`/`DELETE` trên outbox, không đụng bảng nghiệp vụ. Loại event tải khác nhau thì tách bảng outbox riêng để một loại chậm không chặn loại khác.",
     },
     {
-      t: "**Relay bằng CDC**: PostgreSQL logical decoding giải mã WAL, cần `wal_level = logical` (hoặc `replica` kèm logical slot) và **replication slot**. Debezium đọc slot, ghi Kafka.",
+      t: "**Relay bằng CDC**: PostgreSQL logical decoding giải mã WAL, cần `wal_level = logical` (từ PostgreSQL 19, `replica` cũng đủ khi đã có logical slot) và **replication slot**. Debezium đọc slot, ghi Kafka.",
       why: "WAL đã có mọi thay đổi theo thứ tự commit, nên trễ thấp, không quét bảng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Cái giá là Kafka Connect và slot phải theo dõi.",
     },
     {
@@ -82,8 +82,8 @@ BK.topic({
       "`finally` chạy trong chính process đó. Process chết sau commit thì `finally` không chạy.",
     ],
     [
-      "Relay crash sau publish, trước khi đánh dấu đã gửi thì sao?",
-      "Lần sau gửi lại event đó: trùng, không mất. Consumer dedupe theo `id`.",
+      "Polling relay chạy nhiều worker với `SKIP LOCKED` thì mất gì?",
+      "Thứ tự giữa các lô: hai event của cùng một đơn có thể được gửi đảo. Cần gửi theo key (Kafka key, FIFO message group) hoặc một worker cho mỗi key.",
     ],
     [
       "Connector CDC dừng 6 tiếng thì DB bị gì?",
