@@ -1,0 +1,165 @@
+BK.topic({
+  id: "production-readiness",
+  track: "sd",
+  section: "sd-core",
+  title: "Production Readiness Review",
+  goal: "Duyệt service theo checklist trước khi ra mắt và viết runbook người khác chạy được",
+  needs: ["oncall-toil", "deployment-safety", "capacity-planning"],
+  tldr: {
+    t: "**PRR** (production readiness review) duyệt service theo checklist trước khi ra mắt hoặc đổi người vận hành. Phát hiện nào chưa có **mitigation** thì chặn launch; checklist lớn lên từ sự cố cũ.",
+    why: "Google SRE dùng PRR làm điều kiện trước khi đội SRE nhận vận hành một service, để đạt chuẩn vận hành và giảm số sự cố (https://sre.google/sre-book/evolving-sre-engagement-model/). AWS gọi bản tương tự là ORR (operational readiness review), chạy ít nhất trước GA rồi chạy lại định kỳ để bắt drift (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+  },
+  story: {
+    problem: "Service lên production chiều thứ Sáu; đêm đó alert kêu, không ai biết ai sở hữu, runbook trống, rollback chưa từng chạy.",
+    idea: "Trước launch, đi qua một checklist cố định; mỗi câu hỏi cần bằng chứng mở ra xem được, không chỉ câu trả lời có.",
+    tradeoff: "Review tốn công và có thể dời ngày ra mắt; checklist quá dài thì thành thủ tục điền cho xong.",
+  },
+  sections: [
+    {
+      title: "Một lượt review trước launch",
+      intro: "Sáu bước theo mô hình PRR của Google SRE, thêm luật xử lý phát hiện của ORR bên AWS.",
+      flow: true,
+      points: [
+        {
+          t: "**Chốt phạm vi và SLO** — một đến ba reviewer cùng đội dev thống nhất SLO và thay đổi thiết kế cần làm.",
+          why: "Pha Engagement của PRR: thường một đến ba SRE được chọn, bàn với đội dev về SLO hoặc SLA, thay đổi thiết kế lớn và lịch đào tạo (https://sre.google/sre-book/evolving-sre-engagement-model/). Chưa có SLO thì không có thước để xét alert và capacity.",
+        },
+        {
+          t: "**Đối chiếu checklist và sự cố** — so thiết kế với từng mục, đọc postmortem và follow-up còn mở.",
+          why: "Pha Analysis dùng checklist riêng cho service, dựa trên kinh nghiệm với hệ thống tương tự; reviewer xem cả sự cố, postmortem và việc follow-up gần đây (https://sre.google/sre-book/evolving-sre-engagement-model/).",
+        },
+        {
+          t: "**Phân loại từng phát hiện** — đã có mitigation thì chấp nhận; chưa có thì vào backlog và làm xong trước launch.",
+          why: "Đây là bước trong hướng dẫn ORR của AWS (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Không có luật này thì review chỉ là danh sách góp ý, không có gì chặn ngày ra mắt.",
+        },
+        {
+          t: "**Sửa theo mức ảnh hưởng reliability** — hai đội thương lượng thứ tự và cùng làm.",
+          why: "Pha Improvements and Refactoring xếp việc theo tầm quan trọng với reliability của service, thương lượng với đội dev rồi hai bên cùng làm (https://sre.google/sre-book/evolving-sre-engagement-model/).",
+        },
+        {
+          t: "**Đào tạo đội sẽ trực** — đi qua thiết kế, luồng request, cấu hình production và bài tập thực hành.",
+          why: "Pha Training do chính reviewer dẫn, kèm tài liệu cần để vận hành; xong pha này đội mới được nhận service (https://sre.google/sre-book/evolving-sre-engagement-model/).",
+        },
+        {
+          t: "**Chuyển giao, rồi review định kỳ** — giao dần từng phần vận hành, sau đó chạy lại checklist để bắt drift.",
+          why: "Pha Onboarding chuyển dần vận hành, quản lý thay đổi và quyền truy cập, đội dev vẫn đứng sau hỗ trợ (https://sre.google/sre-book/evolving-sre-engagement-model/). Ví dụ của AWS: mỗi workload chạy ORR hằng năm với một phần checklist (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+        },
+      ],
+    },
+    {
+      title: "Checklist tối thiểu: câu hỏi và bằng chứng",
+      intro: "Tám nhóm gộp từ checklist ra mắt của Google và ORR của AWS. Bằng chứng là thứ reviewer mở ra xem được.",
+      table: {
+        head: ["Nhóm", "Câu hỏi phải trả lời", "Bằng chứng mở ra được"],
+        rows: [
+          {
+            cells: ["SLO", "SLI nào đo trải nghiệm người dùng, mục tiêu bao nhiêu?", "SLO đã ghi, dashboard SLI có dữ liệu thật."],
+            why: "PRR chốt SLO ngay pha đầu; availability, latency và efficiency là một mảng SRE xét khi review (https://sre.google/sre-book/evolving-sre-engagement-model/). Xem Observability: log, metric, trace.",
+          },
+          {
+            cells: ["Alert", "Lỗi người dùng thấy được có được đo và page không?", "Alert theo triệu chứng, mỗi alert có runbook."],
+            why: "Checklist mẫu của PRR hỏi đúng câu này (https://sre.google/sre-book/evolving-sre-engagement-model/). SRE workbook: mỗi alert cần một mục playbook tương ứng (https://sre.google/workbook/on-call/). Xem On-call, runbook & Toil.",
+          },
+          {
+            cells: ["Runbook", "Người không viết có chạy được lúc nửa đêm không?", "Runbook có owner và đã được người khác chạy thử."],
+            why: "AWS yêu cầu runbook ghi owner, để ở nơi tập trung và được một người khác trong đội chạy thử (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
+          },
+          {
+            cells: ["Capacity", "Peak ngày ra mắt là bao nhiêu, đã load test chưa?", "Kết quả load test và số instance cho đợt launch."],
+            why: "Google ghi nhận spike ngày ra mắt có lúc gấp 15 lần ước tính ban đầu, và mix traffic lúc spike khác lúc ổn định nên làm lệch kết quả load test (https://sre.google/sre-book/reliable-product-launches/). Xem Capacity Planning & Headroom.",
+          },
+          {
+            cells: ["Dependency", "Mỗi backend hỏng thì phát hiện và xử lý thế nào?", "Timeout, retry và fallback ghi rõ cho từng dependency."],
+            why: "Checklist ra mắt của Google hỏi cách phát hiện và xử lý lỗi của từng backend, cách giảm chức năng mềm, và cách tránh vô tình làm quá tải bên thứ ba (https://sre.google/sre-book/launch-checklist/).",
+          },
+          {
+            cells: ["Rollback", "Bản lỗi được rút về trong bao lâu?", "Kế hoạch rollback đã ghi và đã chạy thử trước launch."],
+            why: "AWS yêu cầu kế hoạch rollback hoặc fix forward được ghi lại và test trước khi lên production; chính sách nói rõ lúc nào được fix forward (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_mit_deploy_risks_plan_for_unsucessful_changes.html). Xem Zero-downtime Deployment.",
+          },
+          {
+            cells: ["Backup", "Dữ liệu hỏng thì restore về thời điểm nào, mất bao lâu?", "Lần restore test gần nhất đạt RTO và RPO."],
+            why: "Checklist ra mắt của Google có mục backup, restore và disaster recovery (https://sre.google/sre-book/launch-checklist/); AWS xếp kế hoạch DR vào nhóm yêu cầu ORR tốt (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Xem DR Drill & Backup Restore Test.",
+          },
+          {
+            cells: ["Ownership", "Ai trực, ai được leo thang tới, ai có quyền rollback?", "Lịch on-call, người leo thang và quyền đã cấp."],
+            why: "Kế hoạch rollout của Google yêu cầu chỉ rõ ai chịu trách nhiệm từng hạng mục (https://sre.google/sre-book/reliable-product-launches/). AWS đưa năng lực nhân sự vận hành vào danh sách yêu cầu ORR (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Runbook chạy được lúc 3 giờ sáng",
+      intro: "Các phần một runbook cần có để người trực mới, đang ngái ngủ, làm theo mà không phải đoán.",
+      table: {
+        head: ["Phần", "Ghi gì"],
+        rows: [
+          {
+            cells: ["Tác động", "Alert nghĩa là gì, người dùng bị ảnh hưởng ra sao, mức nghiêm trọng."],
+            why: "SRE workbook: playbook nêu mức nghiêm trọng và tác động của alert, kèm gợi ý điều tra và hành động giảm thiểu (https://sre.google/workbook/on-call/).",
+          },
+          {
+            cells: ["Kết quả mong muốn", "Trạng thái cần đạt và cách xác nhận đã đạt."],
+            why: "AWS định nghĩa runbook là quy trình dẫn tới một kết quả cụ thể và yêu cầu ghi rõ kết quả đó (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html). Thiếu bước xác nhận thì người trực không biết lúc nào được đi ngủ lại.",
+          },
+          {
+            cells: ["Công cụ và quyền", "Công cụ và quyền đặc biệt cần có, cấp sẵn trước ca trực."],
+            why: "AWS yêu cầu ghi rõ quyền và công cụ đặc biệt (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html). Xin quyền giữa sự cố nghĩa là phải đánh thức thêm một người.",
+          },
+          {
+            cells: ["Kiểm tra", "Lệnh và link dashboard chép dán được, không bắt tự gõ truy vấn."],
+            why: "SRE workbook khuyên page phải link tới console giám sát liên quan (https://sre.google/workbook/on-call/).",
+          },
+          {
+            cells: ["Giảm thiểu", "Hành động an toàn trước: rollback, tắt feature flag, chuyển traffic."],
+            why: "Giảm thiểu trước, tìm gốc sau. Xem Incident Response & Postmortem.",
+          },
+          {
+            cells: ["Lỗi và leo thang", "Bước nào thất bại thì làm gì, gọi ai, sau bao lâu."],
+            why: "AWS yêu cầu runbook có hướng dẫn xử lý lỗi và leo thang; mẫu runbook của AWS có ô người liên hệ leo thang (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
+          },
+          {
+            cells: ["Thông tin quản lý", "Owner, ngày cập nhật cuối, người đã chạy thử."],
+            why: "Mẫu runbook của AWS gồm ID, mô tả, công cụ, quyền đặc biệt, tác giả, ngày cập nhật cuối và người leo thang; runbook cập nhật theo quy trình quản lý thay đổi (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Bẫy hay gặp",
+      points: [
+        {
+          t: "**Checklist phình thì không ai đọc**: mỗi câu hỏi phải dẫn về được một sự cố thật.",
+          why: "Google từng bắt mọi câu hỏi mới vào checklist ra mắt phải qua một phó chủ tịch duyệt. Nay mỗi câu cần lý do, tốt nhất là một lần launch hỏng; một hai lần mỗi năm có người rà bỏ mục lỗi thời (https://sre.google/sre-book/reliable-product-launches/). AWS khuyên bản đầu không quá ba mươi mục (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+        },
+        {
+          t: "**Cùng một nguyên nhân gốc lặp ở nhiều service** nghĩa là checklist chưa học từ postmortem.",
+          why: "AWS liệt kê đây là anti-pattern của ORR; checklist của Amazon lớn lên chủ yếu từ quy trình Correction of Error, tức postmortem nội bộ (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+        },
+        {
+          t: "**Mục checklist lặp lại thì để máy kiểm**, tốt hơn nữa là thành mặc định của platform.",
+          why: "AWS khuyên dần biến yêu cầu ORR thành guardrail tự phát hiện và thành mặc định của kiến trúc (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Google gói giải pháp chuẩn cho mối lo production vào framework do SRE duy trì, thay cho việc sửa từng service theo chuẩn sau khi viết xong; PRR kiểu cũ mất hàng tháng (https://sre.google/sre-book/evolving-sre-engagement-model/).",
+        },
+        {
+          t: "**Alert mới chưa page ngay**: gửi cho tác giả một thời gian để đo báo động giả.",
+          why: "SRE workbook khuyên thử alert mới trên production, ví dụ gửi email cho tác giả khi alert kêu thay vì page người trực (https://sre.google/workbook/on-call/).",
+        },
+        {
+          t: "**Runbook và playbook** khác nhau: runbook dẫn tới kết quả định trước, playbook dùng để điều tra tìm gốc.",
+          why: "Đây là cách AWS phân biệt; runbook thường chạy sau khi playbook đã tìm ra gốc (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html). Sách SRE của Google gọi chung là playbook cho mục gắn với mỗi alert (https://sre.google/workbook/on-call/).",
+        },
+        {
+          t: "**Kế hoạch launch cần phương án dự phòng** cho từng bước rủi ro, kể cả bước không phải kỹ thuật.",
+          why: "Google yêu cầu nhận diện rủi ro từng bước launch và chuẩn bị phương án dự phòng. Ví dụ của họ: slide dự phòng báo tính năng sẽ ra trong vài ngày tới, phòng khi không bật kịp trước keynote (https://sre.google/sre-book/reliable-product-launches/).",
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Hỏi service đã sẵn sàng production chưa thì đi qua tám nhóm: SLO, alert, runbook, capacity, dependency, rollback, backup, owner.",
+  ],
+  cards: [
+    ["Phát hiện trong PRR được xử lý thế nào?", "Đã có mitigation thì chấp nhận và ghi lại; chưa có thì đưa vào backlog và làm xong trước launch."],
+    ["Câu hỏi nào đáng vào checklist ra mắt?", "Câu dẫn về được một sự cố hay một lần launch hỏng thật, viết thành hành động cụ thể; mục lỗi thời bị rà bỏ định kỳ."],
+    ["Runbook khác playbook ở đâu?", "Theo AWS, runbook dẫn tới một kết quả định trước; playbook dùng để điều tra tìm nguyên nhân gốc, thường chạy trước runbook."],
+  ],
+});
