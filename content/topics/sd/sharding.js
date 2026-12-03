@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Hash-based (mặc định)", "`hash(user_id) % N`", "Phân bố đều", "Range query khó; đổi N tốn"],
-        why: "Hash xáo trộn nên khoảng ID liền bị rải khắp shard. Đổi N từ 4 lên 5 làm ~80% key đổi chỗ, nên dùng consistent hashing.",
+        why: "Hash xáo trộn nên khoảng ID liền bị rải khắp shard. Đổi N từ 4 lên 5 làm ~80% key đổi chỗ, nên dùng consistent hashing. Xem Partition Rebalancing & Request Routing.",
       },
       {
         cells: ["Range-based", "Theo khoảng ID, chữ cái, thời gian", "Range query nhanh", "Dễ hot spot ở shard cuối"],
