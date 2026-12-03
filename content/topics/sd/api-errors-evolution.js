@@ -39,7 +39,7 @@ BK.topic({
   points: [
     {
       t: "**Problem details** có năm member tuỳ chọn: `type`, `title`, `status`, `detail`, `instance`; media type `application/problem+json`.",
-      why: "`type` là URI định danh loại lỗi, mặc định `about:blank`. `status` chỉ để tham khảo và phải trùng mã HTTP thật. Có thể thêm extension member, ví dụ `balance`; tên dài ít nhất 3 ký tự (https://www.rfc-editor.org/rfc/rfc9457.html).",
+      why: "`type` là URI định danh loại lỗi, mặc định `about:blank`. `status` chỉ để tham khảo và phải trùng mã HTTP thật. Có thể thêm extension member, ví dụ `balance`; tên nên dài từ 3 ký tự (https://www.rfc-editor.org/rfc/rfc9457.html).",
     },
     {
       t: "**Không lộ nội bộ**: không stack trace, không câu SQL trong `detail`.",
@@ -51,20 +51,19 @@ BK.topic({
     },
     {
       t: "**Cursor pagination** trả `next_cursor` mờ đục; server dùng keyset `WHERE (created_at, id) < (:a, :b)` kèm thứ tự ổn định.",
-      why: "Offset buộc DB đọc rồi bỏ từng dòng và lệch khi có dòng mới. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
+      why: "Offset và cursor so sánh ở topic api-design. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
     },
     {
       t: "**Link header** (`rel=\"next\"`) hoặc field trong body đều chấp nhận được; chọn một và giữ nhất quán.",
-      why: "Web linking định nghĩa `Link` header và quan hệ `next` (https://www.rfc-editor.org/rfc/rfc8288.html). Body dễ dùng hơn cho client mobile; header hợp với client generic.",
+      why: "RFC 8288 định nghĩa `Link` header và registry quan hệ link, trong đó có `next` (https://www.rfc-editor.org/rfc/rfc8288.html). Body dễ dùng hơn cho client mobile; header hợp với client generic.",
     },
     {
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
-      why: "Deprecation không đổi hành vi, chỉ là gợi ý (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt.",
+      why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt.",
     },
   ],
   tips: [
     "Hỏi \"đổi API thế nào không làm app cũ hỏng\" thì trả lời: chỉ thêm, giữ cũ qua Sunset, đo ai còn gọi.",
-    "Hỏi về pagination thì nêu cursor keyset, tie-breaker bằng id và đánh đổi không nhảy trang.",
   ],
   cards: [
     ["Vì sao `type` ổn định hơn `title`?", "`title` là chữ cho người đọc có thể đổi; `type` là URI định danh loại lỗi mà client dựa vào."],

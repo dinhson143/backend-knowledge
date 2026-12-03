@@ -41,11 +41,11 @@ BK.topic({
     },
     {
       t: "**`UNAVAILABLE`** retry với backoff; **`FAILED_PRECONDITION`** và **`INVALID_ARGUMENT`** không retry khi chưa sửa gì.",
-      why: "`INVALID_ARGUMENT` do chính input, không phụ thuộc trạng thái hệ thống. `FAILED_PRECONDITION` do trạng thái hiện tại, nên sửa trạng thái rồi mới gọi lại. Hai mã này không do thư viện gRPC sinh ra (https://grpc.io/docs/guides/status-codes/).",
+      why: "`INVALID_ARGUMENT` do chính input, không phụ thuộc trạng thái hệ thống. `FAILED_PRECONDITION` do trạng thái hiện tại, nên sửa trạng thái rồi mới gọi lại. `UNAVAILABLE` thường tạm thời, nhưng retry thao tác không idempotent vẫn có thể không an toàn (https://grpc.io/docs/guides/status-codes/).",
     },
     {
       t: "**Retry policy** đặt theo method trong service config: `maxAttempts`, backoff, `retryableStatusCodes`.",
-      why: "Không có policy thì gRPC chỉ retry trong suốt (transparent) khi lỗi mạng mức thấp. Backoff có jitter ±20%, và sau khi nhận header response thì RPC coi như đã chốt, không retry nữa (https://grpc.io/docs/guides/retry/).",
+      why: "Không có policy thì gRPC chỉ retry trong suốt (transparent) khi RPC hỏng do race mức thấp, chưa tới logic ứng dụng. Backoff có jitter ±20%, và sau khi nhận header response thì RPC coi như đã chốt, không retry nữa (https://grpc.io/docs/guides/retry/).",
     },
     {
       t: "**Retry throttling** cắt retry khi tỉ lệ lỗi cao, tránh retry storm.",

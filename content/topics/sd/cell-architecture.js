@@ -81,15 +81,15 @@ BK.topic({
     },
     {
       t: "**Deploy theo cell**: cell nhỏ trước, kiểm tra rồi mở rộng dần.",
-      why: "Bản lỗi dừng ở cell đầu. Cách này cũng áp cho thay đổi cấu hình, không chỉ code. AWS EC2 dùng lịch deploy theo AZ với ý tương tự.",
+      why: "Bản lỗi dừng ở cell đầu. Cách này cũng áp cho thay đổi cấu hình, không chỉ code. EC2 deploy theo ranh giới AZ, mỗi AZ vào một ngày khác nhau, với ý tương tự.",
     },
     {
       t: "**Khách lớn đặt cell riêng** hoặc chia trải nhiều cell.",
       why: "Một khách vượt kích thước cell thì cell đó thành điểm nghẽn. Đặt trần kích thước cell và có đường di chuyển khách là việc của control plane (suy luận thiết kế, không phải số liệu AWS).",
     },
     {
-      t: "**Mỗi lần gọi chéo vùng làm giảm xác suất thành công**; ưu tiên gọi trong cùng AZ.",
-      why: "AWS tính chuỗi N dịch vụ gọi tuỳ ý giữa các AZ có xác suất thuận lợi khoảng (2/3)^N khi một trong 3 AZ hỏng, còn chuỗi giữ trong zone vẫn ở 2/3. Đây là lý do NAT gateway là zonal.",
+      t: "**Mỗi lần gọi chéo AZ làm giảm xác suất thành công**; ưu tiên gọi trong cùng AZ.",
+      why: "AWS tính request đi qua N dịch vụ regional, mỗi dịch vụ trải 3 AZ, có xác suất né AZ hỏng là (2/3)^N; dịch vụ zonal giữ trong cùng AZ thì vẫn ở 2/3. Đây là lý do NAT gateway là zonal.",
     },
   ],
   tips: [

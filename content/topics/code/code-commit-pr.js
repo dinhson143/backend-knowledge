@@ -30,12 +30,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Một commit một thay đổi logic**; refactor tách riêng khỏi đổi hành vi.",
-      why: "Commit nhỏ dễ review, dễ revert và dễ `git bisect`. Google khuyên refactor đi trong CL riêng (https://google.github.io/eng-practices/review/developer/small-cls.html).",
+      t: "**Một commit một thay đổi logic**, đủ nhỏ để review và revert riêng.",
+      why: "Google: CL nhỏ được review nhanh hơn, ít bug hơn và rollback dễ hơn (https://google.github.io/eng-practices/review/developer/small-cls.html). Tách refactor khỏi đổi hành vi đã có ở topic code-refactoring.",
     },
     {
       t: "**Conventional Commits** gắn tiền tố `feat:`, `fix:` và `!` hoặc `BREAKING CHANGE:` cho thay đổi phá tương thích.",
-      why: "Quy ước này ánh xạ sang SemVer: `fix` là PATCH, `feat` là MINOR, breaking change là MAJOR, nên tool sinh changelog và số phiên bản tự động (https://www.conventionalcommits.org/en/v1.0.0/).",
+      why: "Quy ước này ánh xạ sang SemVer: `fix` là PATCH, `feat` là MINOR, breaking change (ở type bất kỳ) là MAJOR, nên tool sinh changelog và số phiên bản tự động (https://www.conventionalcommits.org/en/v1.0.0/).",
     },
     {
       t: "**Mô tả PR** dùng cùng khung với commit: vấn đề, giải pháp, cách kiểm chứng, rủi ro.",
@@ -51,7 +51,7 @@ BK.topic({
     "Tự đọc dòng đầu như một dòng của `git log --oneline`: nếu không hiểu change làm gì thì viết lại.",
   ],
   cards: [
-    ["Vì sao dòng đầu dùng mệnh lệnh?", "Đọc như một mệnh lệnh cho codebase (\"Delete the RPC\"), nhất quán trong lịch sử và đứng một mình khi lướt log."],
+    ["Vì sao dòng đầu dùng mệnh lệnh?", "Google eng-practices yêu cầu câu mệnh lệnh đầy đủ (\"Delete the RPC\"): nói change làm gì và đứng một mình khi lướt log."],
     ["Thân commit nên chứa gì?", "Vấn đề đang giải, vì sao chọn cách này, hạn chế còn lại và link tới bug hay design doc."],
     ["`feat!:` trong Conventional Commits nghĩa là gì?", "Thay đổi phá tương thích API, ánh xạ sang bản MAJOR của SemVer."],
   ],
