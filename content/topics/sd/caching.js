@@ -75,9 +75,47 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "Cache đúng khi ghi đồng thời",
+      points: [
+        {
+          t: "**Gắn version tăng dần** cho mỗi bản ghi, chỉ ghi cache khi version mới hơn.",
+          why: "Version đóng vai trò fencing token: sự kiện đến muộn hay request đọc DB chậm mang version cũ nên bị bỏ, không đè lên bản mới. Cách này chặn hẳn race xoá và đọc ở bảng trên.",
+        },
+        {
+          t: "**Ghi cache nguyên tử bằng Lua**, không GET rồi SET ở app.",
+          why: "Redis chạy script như một lệnh, không lệnh khác chen vào giữa (https://redis.io/docs/latest/develop/programmability/eval-intro/). GET rồi SET ở app thì hai instance cùng đọc version cũ và cùng ghi. Trên Redis Cluster, mọi key của script phải cùng hash slot, nên dùng hash tag `{id}`.",
+        },
+        {
+          t: "**Phân biệt EMPTY với MISS**: đã biết là không có dữ liệu khác với chưa biết.",
+          why: "EMPTY là negative cache có version và TTL ngắn kèm jitter, nên request hỏi key rỗng trả ngay mà không chạm DB. MISS mới phải xuống DB. Dữ liệu mới phát sinh thì ghi đè EMPTY bằng version cao hơn.",
+        },
+        {
+          t: "**Reconciler đối chiếu cache với DB** định kỳ.",
+          why: "Cache là dữ liệu dẫn xuất, ghi cache có thể lỗi sau khi DB đã commit. Job quét bản ghi DB cần có trong cache, thiếu hoặc version cũ thì dựng lại bằng cùng script upsert-if-newer, và đếm số lần sửa (drift) làm metric cảnh báo.",
+        },
+      ],
+    },
+    {
+      title: "Ghi cache nếu version mới hơn (Redis Lua)",
+      code: {
+        lang: "lua",
+        lines: [
+          "-- KEYS[1] = key, ARGV[1] = version mới, ARGV[2] = payload, ARGV[3] = TTL giây",
+          "local cur = redis.call('HGET', KEYS[1], 'v')",
+          ["if cur and tonumber(cur) >= tonumber(ARGV[1]) then", "Bản trong cache đã mới hơn hoặc bằng."],
+          ["  return 0", "Bỏ qua, không ghi lùi."],
+          "end",
+          "redis.call('HSET', KEYS[1], 'v', ARGV[1], 'data', ARGV[2])",
+          "redis.call('EXPIRE', KEYS[1], ARGV[3])",
+          "return 1",
+        ],
+      },
+    },
   ],
   tips: [
     "Nói rõ: cache cái gì, key nào, **TTL** bao lâu, **xoá khi nào**.",
+    "Hỏi ghi đồng thời thì đưa version vào cache và ghi bằng script nguyên tử, đừng chỉ dựa vào TTL.",
   ],
   diagrams: [
     {

@@ -64,8 +64,8 @@ BK.topic({
       why: "Check-then-act cho cả hai cùng chạy. PostgreSQL bắt transaction chèn trùng chờ bên giữ key xong (https://www.postgresql.org/docs/current/index-unique-checks.html); cách (b) phải dọn dòng bỏ dở.",
     },
     {
-      t: "**Hết hạn key** — Stripe API v1 có thể xoá key từ 24 giờ tuổi; gửi lại sau đó là request mới.",
-      why: "Thời hạn phải dài hơn cửa sổ retry dài nhất, kể cả retry từ queue sau nhiều giờ.",
+      t: "**Store có TTL** — Stripe API v1 có thể xoá key từ 24 giờ tuổi; gửi lại sau đó là request mới.",
+      why: "Không hết hạn thì bảng key phình mãi. Thời hạn phải dài hơn cửa sổ retry dài nhất, kể cả retry từ queue sau nhiều giờ. Dùng cột `expires_at` kèm job dọn, hoặc TTL của DynamoDB, vốn xoá trễ tới vài ngày nên vẫn phải kiểm hạn khi đọc (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html).",
     },
     {
       t: "**Consumer** — dedupe message id bằng `INSERT … ON CONFLICT DO NOTHING` cùng transaction với kết quả. Kafka EOS (`enable.idempotence`, `acks=all`, `read_committed`) chỉ phủ trong Kafka (https://kafka.apache.org/44/configuration/producer-configs/).",

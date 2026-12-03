@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Thu hồi", "Xoá bản ghi, hiệu lực ngay", "Chờ hết hạn, hoặc denylist / introspection"],
-        why: "Với token tự chứa, báo ngay cho resource server cần cơ chế chưa chuẩn hoá. RFC 7009 gợi ý access token sống ngắn (https://www.rfc-editor.org/rfc/rfc7009).",
+        why: "RFC 7009 chuẩn hoá việc thu hồi token ở authorization server, nhưng resource server kiểm token tại chỗ thì không biết token đã bị thu hồi. Muốn biết ngay phải gọi introspection (RFC 7662) hoặc tra denylist (https://www.rfc-editor.org/rfc/rfc7009).",
       },
       {
         cells: ["Hợp với", "Web app một domain, monolith", "Nhiều service, bên thứ ba, mobile"],
@@ -77,13 +77,34 @@ BK.topic({
     head: ["Client", "Luồng", "Ghi chú"],
     rows: [
       ["Web app có backend", "Authorization code (+ PKCE), OIDC", "Backend giữ secret; trình duyệt chỉ giữ cookie"],
-      ["SPA, mobile (public client)", "Authorization code + PKCE (bắt buộc)", "Không nhúng secret; refresh token phải rotation"],
+      { cells: ["SPA, mobile (public client)", "Authorization code + PKCE (bắt buộc)", "Không secret; `redirect_uri` whitelist; refresh token rotation"], why: "Mã nguồn SPA ai cũng đọc được nên secret nhúng vào là lộ. Callback URL phải đăng ký trước và authorization server so khớp chính xác từng ký tự (RFC 9700)." },
       ["Service gọi service, cron job", "Client credentials", "Chỉ confidential client, không có user"],
       ["Thiết bị không bàn phím (TV, CLI)", "Device authorization grant (RFC 8628)", "Nhập mã trên điện thoại (https://www.rfc-editor.org/rfc/rfc8628)"],
       { cells: ["Implicit, password grant", "Không dùng", "RFC 9700: implicit SHOULD NOT, password MUST NOT"], why: "Implicit trả token trên URL nên dễ lộ; password grant bắt user đưa mật khẩu cho client. Hệ cũ vẫn còn implicit vì nó chỉ là SHOULD NOT." },
     ],
   },
   sections: [
+    {
+      title: "Verify JWT tại resource server",
+      points: [
+        {
+          t: "**Checklist verify**: `alg` nằm trong allowlist, chữ ký đúng, `iss` đúng, `aud` đúng, `exp` chưa qua, `kid` có trong JWKS.",
+          why: "RFC 8725 yêu cầu cố định thuật toán và kiểm `iss`, `aud`, vì chữ ký đúng chưa nói token dành cho API này. Thứ tự: đọc header, chọn key theo `kid`, kiểm chữ ký, rồi mới đọc claim. Với access token của Amazon Cognito, tài liệu yêu cầu kiểm `iss`, `token_use`, `client_id` và `exp` (https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html).",
+        },
+        {
+          t: "**Cache JWKS theo `iss`** để verify chạy local. Gặp `kid` lạ thì tải lại có giới hạn tần suất.",
+          why: "JWKS (RFC 7517) là danh sách public key của issuer; xoay key làm xuất hiện `kid` mới. Tải lại không giới hạn thì kẻ gửi `kid` ngẫu nhiên biến service thành nguồn DDoS vào IdP. Không tải key theo `jku` hay `x5u` trong token nếu URL không nằm trong allowlist, vì dễ thành SSRF (RFC 8725 mục 3.10, https://www.rfc-editor.org/rfc/rfc7517).",
+        },
+        {
+          t: "**Issuer binding**: tenant suy từ host, `iss` phải khớp issuer của tenant đó. Lệch thì trả `403`.",
+          why: "Token của tenant A có chữ ký hợp lệ, nhưng gửi tới host tenant B thì chỉ qua được nếu service kiểm chữ ký mà bỏ qua `iss`. Tenant lấy từ host, không từ body hay token. Kiểm bước này trước RBAC.",
+        },
+        {
+          t: "**Identity multi-tenant có 3 mô hình**: pool (một IdP chung), silo (mỗi tenant một IdP), bridge (tenant nhỏ chung, tenant lớn riêng).",
+          why: "Pool rẻ nhưng tách tenant chỉ bằng claim. Silo có khoá ký, chính sách MFA, TTL token và quota riêng, đổi lại tốn vận hành và chạm giới hạn số IdP, số domain. Bridge cần fallback về IdP chung khi tenant chưa có cấu hình riêng (https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html).",
+        },
+      ],
+    },
     {
       title: "Bẫy hay gặp",
       points: [

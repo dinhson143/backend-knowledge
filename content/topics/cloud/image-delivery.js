@@ -90,6 +90,27 @@ BK.topic({
       ],
     },
     {
+      title: "Promote giữa môi trường và dọn registry",
+      points: [
+        {
+          t: "**Promote nguyên image đã test**, mỗi môi trường chỉ thêm một cổng kiểm (acceptance, scan, duyệt tay).",
+          why: "Staging và production nhận đúng digest đã qua QA, nên không có lần build lại nào chen vào giữa. Cổng kiểm đạt thì gắn thêm tag release (ví dụ semver) lên cùng digest, không build lại.",
+        },
+        {
+          t: "**Ghim cả bộ digest vào một release manifest** gồm mọi image và artifact của một lần phát hành.",
+          why: "Manifest có commit, digest từng image và người duyệt, nên biết chính xác production đang chạy gì. Bước trước deploy chỉ cần kiểm mọi digest trong manifest còn tồn tại trong registry.",
+        },
+        {
+          t: "**Một công cụ sở hữu image**: không để IaC và CI/CD cùng ghi.",
+          why: "Nếu pipeline CI cập nhật image còn IaC giữ giá trị cũ, lần apply sau đè bản mới bằng bản cũ và gây rollback ngoài ý muốn. Kubernetes dùng field ownership để phát hiện xung đột này (https://kubernetes.io/docs/reference/using-api/server-side-apply/); trước khi apply IaC, đối chiếu image đang chạy.",
+        },
+        {
+          t: "**Đặt lifecycle policy**: giữ N image tag gần nhất, hết hạn image không tag sau vài ngày.",
+          why: "ECR thực thi lifecycle policy trong vòng 24 giờ sau khi image đủ điều kiện hết hạn; nên chạy preview trước khi áp (https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html). Giữ đủ số tag để rollback tới bản cũ vẫn kéo được.",
+        },
+      ],
+    },
+    {
       title: "Pipeline tối giản (shell, chạy trong CI)",
       code: {
         lang: "sh",

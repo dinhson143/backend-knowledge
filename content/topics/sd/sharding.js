@@ -88,14 +88,43 @@ BK.topic({
       ],
     },
     {
+      title: "Shard directory trong thực tế",
+      points: [
+        {
+          t: "**Registry** ánh xạ tenant → shard (kèm thông tin kết nối), tách khỏi code.",
+          why: "Connection string hardcode thì thêm shard hay chuyển tenant phải deploy lại. Registry là key-value nhỏ, đọc nhiều ghi ít, giống service discovery cho shard.",
+        },
+        {
+          t: "**Cache trong RAM, refresh lười** khi gặp tenant hoặc shard chưa biết.",
+          why: "Tra registry mỗi request thêm một bước và một điểm chết. Cache miss thì tra registry, tạo pool cho shard mới ngay tại chỗ, nên thêm shard không cần restart. Registry down thì dùng bản cache cũ.",
+        },
+        {
+          t: "**Pool theo shard**, số kết nối thật = pod × shard × cỡ pool.",
+          why: "PostgreSQL giới hạn `max_connections` (https://www.postgresql.org/docs/current/runtime-config-connection.html). 20 pod × 10 shard × 10 kết nối là 2.000 kết nối, nên hạ cỡ pool mỗi shard và đặt proxy gom kết nối phía trước (ví dụ Amazon RDS Proxy, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html).",
+        },
+        {
+          t: "**Credential ngắn hạn** thay mật khẩu tĩnh cho từng shard.",
+          why: "Với RDS, token IAM auth sống 15 phút và chỉ cần cho lúc mở kết nối, kết nối đang mở không bị ngắt (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html). Pool phải lấy token mới khi tạo kết nối.",
+        },
+        {
+          t: "**Định danh duy nhất toàn cục** (serial, email) cần directory riêng vì unique index chỉ có tác dụng trong một shard.",
+          why: "Directory toàn cục nằm ở store có conditional write (ví dụ DynamoDB `ConditionExpression: attribute_not_exists`, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html). Hai request cùng định danh thì chỉ một bên claim được.",
+        },
+        {
+          t: "**Claim → confirm hai pha**: claim `PENDING` kèm TTL, ghi shard, rồi chuyển `ACTIVE`.",
+          why: "Claim trước để giữ chỗ, confirm sau khi dữ liệu shard đã commit. Crash ở giữa thì claim `PENDING` hết TTL và được giải phóng, không khoá định danh vĩnh viễn. Confirm đi qua outbox để khớp với DB shard.",
+        },
+      ],
+    },
+    {
       title: "Cần nhớ",
       points: [
         {
-          t: "! **Hash tất định** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
+          t: "**Hash tất định** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
           why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một hot key thì hash không chia nhỏ được tải.",
         },
         {
-          t: "+ **Global secondary index** — index theo cột khác shard key, chia partition riêng.",
+          t: "**Global secondary index** — index theo cột khác shard key, chia partition riêng.",
           why: "Query theo cột đó khỏi hỏi mọi shard. Đổi lại index cập nhật bất đồng bộ: GSI của DynamoDB chỉ eventually consistent, đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html).",
         },
       ],
@@ -109,7 +138,6 @@ BK.topic({
     },
   ],
   cards: [
-    ["Horizontal vs vertical partitioning?", "Horizontal: chia dòng, giữ cột. Vertical: chia cột, giữ dòng."],
     [
       "3 chiến lược sharding và nhược điểm chính?",
       "Hash: khó range query, resharding đắt. Range: hot spot. Directory: SPOF, thêm latency.",
@@ -117,6 +145,10 @@ BK.topic({
     [
       "Xử lý hot spot khi sharding?",
       "Dynamic splitting, key salting (`key#0..N`), cô lập hot key sang shard riêng.",
+    ],
+    [
+      "Làm sao thêm shard mà không restart app?",
+      "Registry tenant → shard, cache trong RAM; gặp shard chưa biết thì tra registry và tạo pool mới.",
     ],
   ],
 });

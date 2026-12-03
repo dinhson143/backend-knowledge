@@ -30,6 +30,7 @@ window.ROADMAP = [
     parts: [
       { id: "s2.cache", title: "Caching", topics: ["caching", "dist-cache"] },
       { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "id-generation"] },
+      { id: "s2.tenant", title: "Multi-tenant", topics: ["multi-tenant-isolation"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "multi-region"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "gossip-failure-detection", "crdt-conflict-resolution"] },
@@ -41,7 +42,7 @@ window.ROADMAP = [
       { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "streams", "kafka"] },
       { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "idempotency"] },
       { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus", "pattern-contention"] },
-      { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "outbox-cdc", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "job-scheduling"] },
+      { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "command-delivery-ack", "outbox-cdc", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "job-scheduling"] },
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
       { id: "s3.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["zookeeper-etcd", "temporal"] },
       { id: "s3.stream-deep", title: "Đào sâu: Stream Processing", optional: true, topics: ["apache-flink"] },
@@ -104,7 +105,7 @@ window.ROADMAP = [
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
     parts: [
       { id: "cloud.basics", title: "Container cơ bản", topics: ["container-basics", "dockerfile"] },
-      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-operations"] },
+      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-operations", "k8s-troubleshooting", "k8s-security"] },
       { id: "cloud.delivery", title: "Từ build tới deploy", topics: ["image-delivery"] },
       { id: "cloud.aws", title: "Trên AWS", topics: ["ecs", "eks", "ecs-vs-eks"] },
     ] },

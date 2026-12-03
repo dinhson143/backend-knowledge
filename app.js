@@ -29,6 +29,7 @@
   const simById = Object.fromEntries(SIMS.map((s) => [s.id, s]));
   const simsFor = (id) => SIMS.filter((s) => s.topics.includes(id));
   const LEVELS = { 1: "Khởi động", 2: "Trung bình", 3: "Nâng cao" };
+  const TIERS = ["Chạy được", "Chịu tải", "Chịu lỗi", "An toàn và vận hành", "Tiến hoá và chi phí"];
   const PROBLEMS = BK.problems.slice().sort((a, b) => a.level - b.level);
   const pById = Object.fromEntries(PROBLEMS.map((p) => [p.id, p]));
   const problemsFor = (id) => PROBLEMS.filter((p) => p.topics.includes(id));
@@ -605,7 +606,7 @@
       <p class="lead">${inline(p.summary)}</p>
       <div class="prob-meta">
         ${levelBadge(p.level)}
-        <a class="chip" href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/${p.hi}" target="_blank" rel="noopener">Bản gốc Hello Interview ↗</a>
+        ${p.hi ? `<a class="chip" href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/${p.hi}" target="_blank" rel="noopener">Bản gốc Hello Interview ↗</a>` : ""}
       </div>
       <div class="needs"><span class="muted">Cần nắm trước:</span> ${p.topics.map((tid) => needChip(tid)).join("")}</div>
       ${(() => { const m = missing(p).sort((a, b) => mainIdx(a) - mainIdx(b))[0]; return m ? `<p class="muted small needs-hint">Nên đọc <a href="#/t/${m}">${esc(byId[m].title)}</a> trước (không bắt buộc).</p>` : ""; })()}
@@ -633,6 +634,12 @@
       <p class="muted small">Trả lời từng câu trước, rồi mới mở 3 mức đáp án.</p>
       ${p.deep.map((d, k) => `<details class="panel dd"><summary class="dd-q">${k + 1}. ${inSummary(d.q)}<span class="qa-hint" aria-hidden="true"></span></summary>
         <div class="dd-grid">${(() => { const w = d.why || {}; return lvl("bad", d.bad, w.bad) + lvl("good", d.good, w.good) + lvl("great", d.great, w.great); })()}</div></details>`).join("")}
+
+      ${p.tiers ? `<h2><span class="h-n">6</span>Mở rộng theo 5 cấp độ</h2>
+      <p class="muted small">Cùng một đề, mỗi cấp thêm một góc nhìn. Làm lần lượt từ cấp 1; mỗi cấp trả lời trước khi mở.</p>
+      ${p.tiers.map((t, k) => `<details class="panel tier" name="tier"><summary class="dd-q"><span class="tier-n">Cấp ${k + 1}</span> ${TIERS[k]}: ${inSummary(t.title)}<span class="qa-hint" aria-hidden="true"></span></summary>
+        <p class="tier-angle">${inline(t.angle)}</p>
+        <ul class="plist">${t.points.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></details>`).join("")}` : ""}
 
       ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}
 
