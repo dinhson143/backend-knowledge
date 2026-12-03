@@ -3,10 +3,10 @@ BK.topic({
   track: "cs",
   section: "cs-security",
   title: "Vòng đời session: timeout và thu hồi",
-  goal: "Đặt idle và absolute timeout, thu hồi session ở server khi logout hay đổi mật khẩu",
+  goal: "Đặt idle và absolute timeout, thu hồi session ở server khi logout hay reset mật khẩu",
   needs: ["auth", "net-cors-cookies"],
   tldr: {
-    t: "Session hết hạn và bị thu hồi **ở server**: idle timeout, absolute timeout, xoá khi logout, thu hồi phiên khác khi đổi mật khẩu. Hạn của cookie chỉ là lớp phụ.",
+    t: "Session hết hạn và bị thu hồi **ở server**: idle timeout, absolute timeout, xoá khi logout, thu hồi phiên khác khi reset mật khẩu. Hạn của cookie chỉ là lớp phụ.",
     why: "NIST cấm dựa vào hạn của cookie để áp timeout (https://pages.nist.gov/800-63-4/sp800-63b/session/). OWASP: timeout đặt ở client thì kẻ tấn công sửa được để kéo dài phiên (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
   },
   story: {
@@ -52,7 +52,7 @@ BK.topic({
         rows: [
           {
             cells: ["Idle (inactivity)", "Request cuối cùng của user", "NIST AAL2: không quá 1 giờ; AAL3: 15 phút"],
-            why: "OWASP gợi ý 2–5 phút cho app giá trị cao và 15–30 phút cho app rủi ro thấp (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Ngưỡng NIST ở trang AAL (https://pages.nist.gov/800-63-4/sp800-63b/aal/).",
+            why: "AAL (Authentication Assurance Level) là mức tin cậy xác thực của NIST: AAL2 cần hai yếu tố, AAL3 thêm yêu cầu chống phishing. OWASP gợi ý 2–5 phút cho app giá trị cao và 15–30 phút cho app rủi ro thấp (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Ngưỡng NIST ở trang AAL (https://pages.nist.gov/800-63-4/sp800-63b/aal/).",
           },
           {
             cells: ["Absolute (overall)", "Lúc đăng nhập, bất kể hoạt động", "NIST AAL2: không quá 24 giờ; AAL3: 12 giờ"],
@@ -100,7 +100,7 @@ BK.topic({
   ],
   cards: [
     ["Idle timeout và absolute timeout khác nhau thế nào?", "Idle đếm từ request cuối và được hoạt động đặt lại. Absolute đếm từ lúc đăng nhập, chỉ xác thực lại mới đặt lại."],
-    ["Đổi mật khẩu xong cần làm gì với session?", "Cấp id mới cho phiên hiện tại, thu hồi hoặc hỏi user thu hồi các phiên khác, gửi thông báo."],
+    ["Reset mật khẩu xong cần làm gì với session?", "Thu hồi hoặc hỏi user thu hồi các phiên đang có, bắt đăng nhập lại, gửi email báo."],
     ["Vì sao không dựa vào hạn của cookie?", "Client sửa được hạn cookie và vẫn gửi lại id. Timeout phải kiểm ở server trên bản ghi phiên."],
   ],
 });
