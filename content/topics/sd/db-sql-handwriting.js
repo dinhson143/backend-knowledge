@@ -51,6 +51,10 @@ BK.topic({
       t: "**`NOT IN` gặp NULL** trong subquery thì ra NULL, không ra true, nên query trả rỗng. Dùng `NOT EXISTS` (https://www.postgresql.org/docs/current/functions-subquery.html).",
       why: "`x NOT IN (1, NULL)` là `x <> 1 AND x <> NULL`; vế sau là NULL nên không bao giờ ra true.",
     },
+    {
+      t: "**FULL JOIN** giữ mọi dòng của cả hai bảng; **CROSS JOIN** ghép mọi cặp dòng.",
+      why: "CROSS JOIN 1000 dòng với 1000 dòng ra một triệu dòng, nên quên điều kiện join là nổ kết quả (https://www.postgresql.org/docs/current/queries-table-expressions.html).",
+    },
     "`last_value` với frame mặc định chỉ nhìn tới dòng hiện tại; cần `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.",
   ],
   sections: [
@@ -89,7 +93,7 @@ BK.topic({
     "Trước khi viết, hỏi: đồng hạng xử lý sao, nhóm rỗng có cần hiện không, NULL có trong dữ liệu không.",
   ],
   cards: [
-    ["LEFT JOIN và INNER JOIN khác kết quả khi nào?", "Khi dòng bên trái không khớp: LEFT giữ lại với NULL, INNER bỏ đi."],
+    ["Vì sao `NOT IN (subquery)` có thể trả rỗng?", "Subquery chứa NULL thì `x <> NULL` ra NULL, cả điều kiện không bao giờ true. Dùng `NOT EXISTS`."],
     ["Vì sao không lọc `rank` ngay ở WHERE?", "WHERE chạy trước SELECT, và window function chỉ được dùng ở SELECT và ORDER BY."],
     ["`rank` khác `dense_rank`?", "Hai người đồng hạng 2: `rank` cho người sau hạng 4, `dense_rank` cho hạng 3."],
   ],
