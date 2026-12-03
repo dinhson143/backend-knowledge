@@ -222,7 +222,7 @@ BK.problem({
       },
     },
   ],
-  sims: ["outbox", "idem-retry", "stampede", "retry-storm"],
+  sims: ["outbox", "idem-retry", "command-ack", "stampede", "retry-storm"],
   tiers: [
     {
       title: "Giao được một lệnh tới một thiết bị",

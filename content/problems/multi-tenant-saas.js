@@ -204,7 +204,7 @@ BK.problem({
       },
     },
   ],
-  sims: ["token-bucket", "saga", "hash-ring"],
+  sims: ["token-bucket", "saga", "hash-ring", "tenant-guard"],
   tiers: [
     {
       title: "Một tenant chạy đúng",

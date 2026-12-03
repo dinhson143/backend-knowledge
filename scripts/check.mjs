@@ -297,6 +297,11 @@ svgOnDisk.forEach((f) => {
   }
   if (statSync(new URL(f, root)).size > MAX) at(f, "", "SVG > 40 KB");
 });
+// Ghi chú của người viết lọt vào nội dung (D991): bài phải sửa claim hoặc bỏ, không để lời nhắn cho chính mình
+const NOTE = /chưa kiểm lại|kiểm lại trang|lấy từ trí nhớ|chưa đối chiếu|TODO|FIXME/i;
+loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js")).forEach((f) => {
+  read(f).split(/\r?\n/).forEach((l, i) => { const m = l.match(NOTE); if (m) at(f, `dòng ${i + 1}`, `ghi chú người viết lọt vào nội dung: "${m[0]}"`); });
+});
 if (loaded.at(-1) !== "app.js") at("content/manifest.js", "FILES", "app.js phải là file nạp cuối cùng");
 
 // ── Viết gọn (docs/writing-slim.md, D420, D590): số mục là lỗi; số từ / số câu chỉ cảnh báo, ngưỡng là trần chứ không phải mục tiêu ──
