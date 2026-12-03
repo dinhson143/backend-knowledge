@@ -53,7 +53,7 @@ BK.problem({
   hld: {
     id: "hld-webhook-platform",
     title: "HLD — Nền tảng gửi webhook",
-    h: 430,
+    h: 440,
     scenario: "Event đi DB → outbox → fan-out → delivery theo endpoint → sender ký và POST qua egress proxy.",
     context: "Mỗi endpoint có lịch và giới hạn in-flight riêng trong Delivery store. Để ý Endpoint B chết mà Endpoint A vẫn nhận event bình thường.",
     nodes: [
@@ -64,8 +64,8 @@ BK.problem({
       { id: "sched", x: 300, y: 200, label: "Delivery store", s: "lịch theo endpoint", w: 160 },
       { id: "worker", x: 300, y: 340, label: "Sender pool", w: 140 },
       { id: "proxy", x: 540, y: 340, label: "Egress proxy", w: 140 },
-      { id: "epA", x: 760, y: 260, label: "Endpoint A" },
-      { id: "epB", x: 760, y: 400, label: "Endpoint B" },
+      { id: "epA", x: 720, y: 250, label: "Endpoint A" },
+      { id: "epB", x: 720, y: 380, label: "Endpoint B" },
     ],
     links: [
       ["src", "db"],
@@ -184,13 +184,13 @@ BK.problem({
       great: "Lịch theo endpoint trong store, giới hạn in-flight mỗi endpoint, scheduler chia lượt công bằng.",
       why: {
         bad: "Worker đứng chờ endpoint treo tới hết timeout. Với số liệu giả định, một khách 10% lưu lượng treo 15 s giữ ~8.700 kết nối, nhiều hơn cả pool nên mọi khách cùng trễ.",
-        good: "Endpoint khác partition không bị chặn, nhưng các endpoint chung partition vẫn kẹt sau message đang retry. Kafka chỉ giữ thứ tự trong một partition và consumer tiến theo offset, nên retry tại chỗ chặn mọi message phía sau (https://kafka.apache.org/documentation/#intro_concepts_and_terms).",
+        good: "Endpoint khác partition không bị chặn, nhưng các endpoint chung partition vẫn kẹt sau message đang retry. Kafka chỉ đảm bảo consumer đọc một partition đúng thứ tự đã ghi (https://kafka.apache.org/44/getting-started/introduction/), nên retry tại chỗ chặn mọi message phía sau.",
         great: "Delivery chờ trong store với `next_attempt_at`, không giữ worker nào. Worker lấy việc tới hạn bằng `FOR UPDATE SKIP LOCKED`, Postgres nói cách này tránh tranh khoá giữa nhiều consumer của bảng kiểu queue (https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE). Giới hạn N in-flight mỗi endpoint chặn trên số worker một khách chiếm được.",
       },
     },
     {
       q: "Endpoint chết 2 ngày thì retry thế nào?",
-      bad: "Retry ngay lập tức, không giới hạn số lần.",
+      bad: "Retry ngay vài lần rồi bỏ.",
       good: "Exponential backoff với số lần tối đa.",
       great: "Backoff có jitter trải nhiều ngày, xử lý theo mã lỗi, circuit theo endpoint, hết lịch thì disable và báo khách.",
       why: {
@@ -280,7 +280,7 @@ BK.problem({
       ],
     },
     {
-      title: "Khách tự gỡ lỗi, hạ tầng không bị lợi dụng",
+      title: "Không bị lợi dụng, khách tự gỡ lỗi",
       angle: "Từ \"gửi đúng\" sang \"không bị lợi dụng và khách tự xử lý được sự cố\".",
       points: [
         {
