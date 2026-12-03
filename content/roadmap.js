@@ -104,7 +104,7 @@ window.ROADMAP = [
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
     parts: [
       { id: "cloud.basics", title: "Container cơ bản", topics: ["container-basics", "dockerfile"] },
-      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-operations"] },
+      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-operations", "k8s-security"] },
       { id: "cloud.delivery", title: "Từ build tới deploy", topics: ["image-delivery"] },
       { id: "cloud.aws", title: "Trên AWS", topics: ["ecs", "eks", "ecs-vs-eks"] },
     ] },
