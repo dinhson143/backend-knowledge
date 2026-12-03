@@ -93,7 +93,7 @@ BK.topic({
       },
     },
     {
-      title: "Bước 4: implementation (Python 3.12+)",
+      title: "Bước 4: implementation (Python 3.9+)",
       intro: "Hai thuật toán đủ chứng minh đổi được qua Strategy; fixed window hay sliding window counter thêm theo cùng interface.",
       code: {
         lang: "python",
@@ -134,6 +134,8 @@ BK.topic({
           "",
           "class SlidingWindowLog:",
           "    def __init__(self, limit: int, window: float):",
+          ["        if limit < 1 or window <= 0:", "Thiếu kiểm này thì `limit=0` làm `log[0]` ném IndexError ở request đầu."],
+          "            raise ValueError(\"cần limit >= 1 và window > 0\")",
           "        self.limit, self.window = limit, window",
           "        self.log = deque()",
           "",
@@ -153,7 +155,7 @@ BK.topic({
           "",
           "",
           "class RateLimiter:",
-          ["    def __init__(self, clock=time.monotonic):", "`time.monotonic()` không chạy lùi khi đổi giờ hệ thống (https://docs.python.org/3/library/time.html); test truyền đồng hồ giả."],
+          ["    def __init__(self, clock=time.monotonic):", "`time.monotonic()` không chạy lùi và không bị ảnh hưởng khi đổi giờ hệ thống (https://docs.python.org/3/library/time.html#time.monotonic); test truyền đồng hồ giả."],
           "        self.clock = clock",
           "        self._rules: dict[str, Rule] = {}",
           "        self._entries: dict[tuple[str, str], tuple[threading.Lock, Algorithm]] = {}",
@@ -218,7 +220,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nhiều instance dùng chung một hạn mức?", "Thêm interface `Store`; bản Redis chạy thuật toán trong Lua script."],
-            why: "Lock trong process không bảo vệ được state ở máy khác. Redis chạy Lua script nguyên tử nên nạp và trừ vẫn là một bước; `RateLimiter` và interface Strategy giữ nguyên. Xem Rate Limiting.",
+            why: "Lock trong process không bảo vệ được state ở máy khác. Redis chạy Lua script nguyên tử (https://redis.io/docs/latest/develop/programmability/eval-intro/), nên nạp và trừ vẫn là một bước; `RateLimiter` và interface Strategy giữ nguyên. Xem Rate Limiting.",
           },
           {
             cells: ["Một request chịu hai rule, 10 mỗi giây và 1.000 mỗi ngày?", "Composite rule: chỉ cho qua khi mọi rule con cho qua."],

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lld-delivery", "concurrency", "ood-state-machine"],
   tldr: {
     t: "**Trạng thái ghế thuộc Show**, không thuộc Seat. `Booking` giữ ghế có hạn rồi xác nhận khi trả tiền; một lock trong `BookingService` chặn hai người giữ cùng ghế.",
-    why: "Cùng ghế A5 có thể trống ở suất 19h và đã bán ở suất 21h, nên state phải gắn với cặp (show, ghế). Hold có hạn là khoá nghiệp vụ kéo dài suốt lúc thanh toán; mutex chỉ bọc đoạn kiểm-rồi-ghi ngắn. Bản này đi đúng năm bước của Khung trả lời LLD.",
+    why: "Cùng ghế A5 có thể trống ở suất 19h và đã bán ở suất 21h, nên state phải gắn với cặp (show, ghế). Bản này đi đúng năm bước của Khung trả lời LLD.",
   },
   story: {
     problem: "Hai khách bấm A5 cách nhau một giây, cả hai trả tiền xong mới biết ghế bị bán hai lần.",
@@ -94,7 +94,7 @@ BK.topic({
         rows: [
           {
             cells: ["`Booking`", "`status`, `expires_at`, `seat_ids`.", "`blocks_seats(now)`, `confirm(now)`, `cancel(now)`.", "Chỉ hold còn hạn mới xác nhận được."],
-            why: "`blocks_seats` chuyển HELD quá hạn sang EXPIRED rồi trả lời ghế còn bị chặn không. Show hỏi Booking thay vì tự đọc `expires_at` (Tell, Don't Ask), nên luật hết hạn chỉ nằm một chỗ.",
+            why: "`blocks_seats` chuyển HELD quá hạn sang EXPIRED rồi trả lời ghế còn bị chặn không. Show gọi method này thay vì tự đọc `status` và `expires_at` (Tell, Don't Ask), nên luật hết hạn chỉ nằm ở Booking.",
           },
           {
             cells: ["`Show`", "`seat_ids`, `owner` (ghế → Booking).", "`free_seats(now)`, `hold(booking, now)`, `release(booking)`.", "Ghế trống hoặc hold đã hết hạn mới giữ được."],
@@ -318,9 +318,8 @@ BK.topic({
   tips: [
     {
       t: "Nói câu “trạng thái ghế thuộc Show, không thuộc Seat” ngay ở bước Entities.",
-      why: "Đặt status trên Seat là lỗi mô hình hay gặp nhất của đề này, và sửa nó về sau phải đổi gần hết class.",
+      why: "Đặt status trên Seat là lỗi mô hình hay gặp ở đề này, và sửa nó về sau phải đổi gần hết class.",
     },
-    "Khi bị hỏi thread-safe, tách rõ mutex vài micro giây với hold có hạn vài phút.",
   ],
   cards: [
     [
