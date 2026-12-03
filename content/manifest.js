@@ -304,6 +304,7 @@
     "content/topics/py/py-django.js",
     "content/topics/py/py-sqlalchemy.js",
     "content/topics/py/py-task-queues.js",
+    "content/topics/py/py-celery-ops.js",
     "content/topics/py/py-metaprogramming.js",
     "content/topics/py/py-subinterpreters.js",
     "content/topics/py/py-code-quality.js",
