@@ -45,7 +45,7 @@ BK.topic({
         "**R4**: mỗi lần gọi `step()`, mọi thang tiến một tick.",
         {
           t: "**R5**: thang phục vụ yêu cầu cùng chiều dọc đường, hết yêu cầu phía trước mới quay đầu.",
-          why: "Hello Interview gọi cách chạy này là SCAN. Theo tên trong lập lịch đĩa thì đây là LOOK: quay đầu ở yêu cầu xa nhất, còn SCAN chạy tới tận biên (https://en.wikipedia.org/wiki/LOOK_algorithm). Nhờ vậy thang không mất tick chạy tới tầng biên trống.",
+          why: "Hello Interview gọi cách chạy này là SCAN. Theo tên trong lập lịch đĩa thì đây là LOOK: quay đầu ở yêu cầu xa nhất, còn SCAN chạy tới tận biên. Nhờ vậy thang không mất tick chạy tới tầng biên trống.",
         },
         "**R6**: tầng ngoài 0–9, UP ở tầng trên cùng, DOWN ở tầng 0 bị từ chối.",
         {
