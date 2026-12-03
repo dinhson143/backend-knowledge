@@ -37,6 +37,7 @@ BK.topic({
       },
       {
         cells: ["Cơ chế bên dưới", "`select`, `epoll`, `kqueue`", "IOCP (Windows), io_uring (Linux)"],
+        why: "io_uring nhận cả lô yêu cầu qua hàng đợi chung với kernel. Xem io_uring.",
       },
     ],
   },
