@@ -51,7 +51,7 @@ window.ROADMAP = [
   { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, chia sẻ dữ liệu qua event hoặc CQRS và kiểm thử hợp đồng giữa các service.",
     parts: [
       { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
-      { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "api-gateway-bff", "service-mesh"] },
+      { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "lb-algorithms", "api-gateway-bff", "service-mesh"] },
       { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs", "schema-evolution-compat"] },
       { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config", "api-errors-evolution"] },
     ] },
