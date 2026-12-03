@@ -7,7 +7,7 @@ BK.topic({
   needs: ["multi-region"],
   tldr: {
     t: "**Backup strategy** trả lời: backup gì, bao lâu một lần theo **RPO**, giữ bao lâu, giữ ở đâu. Bản sao quan trọng phải **bất biến** và nằm ở account khác production.",
-    why: "AWS Well-Architected yêu cầu phân loại nguồn dữ liệu theo mức quan trọng rồi chọn backup hay tái tạo theo RPO (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html). Replication chép cả lệnh xoá nhầm; xem Replication & Failover. Diễn tập restore nằm ở DR Drill & Backup Restore Test.",
+    why: "AWS Well-Architected yêu cầu phân loại nguồn dữ liệu theo mức quan trọng rồi chọn backup hay tái tạo theo RPO (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html). Replication chép cả lệnh xoá nhầm nên không thay được backup. Xem Replication & Failover. Xem DR Drill & Backup Restore Test.",
   },
   story: {
     problem: "Kẻ tấn công chiếm quyền admin production, mã hoá database rồi xoá luôn backup cùng account.",
@@ -33,7 +33,7 @@ BK.topic({
           why: "Không backup thì phải có quy trình tái tạo rõ ràng và chạy xong trong RTO. AWS lấy ví dụ dữ liệu nạp từ S3 vào warehouse, ElastiCache và RDS read replica (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html).",
         },
         {
-          t: "**Đặt tần suất theo RPO** — kết hợp continuous backup cho PITR với snapshot định kỳ.",
+          t: "**Đặt tần suất theo RPO** — kết hợp continuous backup cho point-in-time recovery (PITR) với snapshot định kỳ.",
           why: "Tần suất backup phải theo RPO; không đặt RPO hoặc tần suất không đạt RPO là anti-pattern (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html). AWS Backup khuyên dùng cả rule continuous lẫn rule snapshot cho cùng tài nguyên (https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html).",
         },
         {
@@ -56,7 +56,7 @@ BK.topic({
             why: "Snapshot chụp được dày nhất mỗi giờ. Continuous backup không chuyển sang cold storage được vì cold storage cần giữ tối thiểu 90 ngày (https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html).",
           },
           {
-            cells: ["Copy sang account, region khác", "Bản copy thành snapshot, mất khả năng PITR.", "Copy được, lần đầu full, sau đó thường incremental."],
+            cells: ["Copy sang account, region khác", "Với RDS và S3, bản copy thành snapshot, mất PITR.", "Copy được, lần đầu full, sau đó thường incremental."],
             why: "Với RDS, AWS Backup không copy được transaction log nên tạo snapshot rồi copy; với S3, bản copy ở region hay account khác restore về lúc tạo copy (https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html, https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html).",
           },
         ],
@@ -97,12 +97,12 @@ BK.topic({
       why: "AWS cảnh báo backup trong vault đã khoá không xoá được tới khi hết lifecycle, nên chi phí lưu trữ kéo dài nếu đặt sai (https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html). Min và max retention của vault làm job có hạn giữ ngoài khoảng bị lỗi.",
     },
     {
-      t: "**Chặn account đích rời Organization** bằng SCP, nếu không nó mang theo bản backup.",
+      t: "**Chặn account đích rời Organization** bằng SCP (service control policy), nếu không nó mang theo bản backup.",
       why: "Account đích rời tổ chức vẫn giữ các backup đã nhận. AWS khuyên đặt SCP deny `organizations:LeaveOrganization` cho account đích (https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html).",
     },
     {
-      t: "**Backup chứa dữ liệu cá nhân** hết hạn theo vòng đời; xem Privacy Engineering & GDPR.",
-      why: "Bản bất biến không sửa được để xoá một người, nên hạn giữ ngắn nhất đủ dùng là cách giới hạn dữ liệu còn sót. Restore bản cũ thì phải chạy lại danh sách id đã xoá.",
+      t: "**Backup chứa dữ liệu cá nhân** chỉ hết đi theo vòng đời, nên hạn giữ nên ngắn nhất đủ dùng.",
+      why: "Bản bất biến không sửa được để xoá một người. Restore bản cũ thì phải chạy lại danh sách id đã xoá. Xem Privacy Engineering & GDPR.",
     },
   ],
   tips: [
