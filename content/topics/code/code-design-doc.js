@@ -24,7 +24,7 @@ BK.topic({
       },
       {
         cells: ["Design", "Tổng quan rồi chi tiết: sơ đồ context, phác API và lưu trữ"],
-        why: "Doc tập trung vào trade-off nên ít hoặc không có code; chi tiết cài đặt thuộc về tài liệu khác và lỗi thời nhanh (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+        why: "Doc hiếm khi chứa code hay pseudo-code, trừ khi mô tả thuật toán mới. Không chép nguyên định nghĩa API hay schema, chỉ phác phần liên quan tới trade-off (https://www.industrialempathy.com/posts/design-docs-at-google/).",
       },
       {
         cells: ["Alternatives considered", "Các hướng khác và lý do loại"],
@@ -40,15 +40,15 @@ BK.topic({
     },
     {
       t: "**Độ dài theo dự án**: dự án lớn khoảng 10–20 trang, thay đổi nhỏ dùng mini doc 1–3 trang.",
-      why: "Doc dài hơn mức cần thì reviewer đọc lướt và bỏ sót chỗ quan trọng. Tác giả nhấn mạnh viết rõ quan trọng hơn theo đúng khuôn mẫu (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+      why: "Bài viết coi khoảng 10–20 trang là vừa cho dự án lớn. Luật đầu tiên là viết theo hình thức hợp nhất với dự án, các mục chuẩn chỉ là gợi ý (https://www.industrialempathy.com/posts/design-docs-at-google/).",
     },
     {
       t: "**Review sớm** với người cộng tác gần, rồi mới tới reviewer rộng hơn.",
-      why: "Lỗi thiết kế bắt được sớm thì sửa rẻ. Khi design đổi lúc triển khai thì cập nhật doc và xem lại sau để học điều mình đoán đúng hay sai (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+      why: "Lỗi thiết kế bắt được sớm thì sửa rẻ. Hệ thống chưa ship mà design đổi thì cập nhật doc; một hai năm sau đọc lại để xem mình đoán đúng hay sai (https://www.industrialempathy.com/posts/design-docs-at-google/).",
     },
     {
       t: "**ADR** gồm tiêu đề, context, decision, status, consequences; mỗi bản một đến hai trang.",
-      why: "Michael Nygard đề xuất đặt ADR trong repo cùng code. Context nêu các lực đang giằng co, decision viết dạng \"We will...\", consequences ghi cả mặt tốt, xấu và trung tính (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
+      why: "Michael Nygard đề xuất đặt ADR trong repo cùng code (`doc/arch/adr-NNN.md`). Context nêu các lực đang giằng co, decision viết dạng \"We will...\", status là proposed, accepted, deprecated hoặc superseded. Consequences ghi cả mặt tốt, xấu và trung tính (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
     },
     {
       t: "**ADR không bị xoá**: quyết định đảo ngược thì đánh dấu superseded và trỏ tới bản thay thế.",
@@ -56,7 +56,7 @@ BK.topic({
     },
     {
       t: "**Doc là công cụ tranh luận**, không phải để xin chữ ký: nêu rõ điều chưa chắc và mời phản biện.",
-      why: "Mục đích là bắt vấn đề sớm và lan truyền hiểu biết của người có kinh nghiệm, không phải thủ tục (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+      why: "Bài viết nêu ba mục đích: bắt lỗi thiết kế khi sửa còn rẻ, đạt đồng thuận trong tổ chức, lan hiểu biết của kỹ sư senior ra cả nhóm (https://www.industrialempathy.com/posts/design-docs-at-google/).",
     },
   ],
   tips: [

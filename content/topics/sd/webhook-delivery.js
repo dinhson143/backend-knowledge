@@ -19,11 +19,11 @@ BK.topic({
     rows: [
       {
         cells: ["`2xx`", "Thành công, dừng retry."],
-        why: "Standard Webhooks coi mọi 200–299 là thành công. Stripe cũng yêu cầu bên nhận trả `2xx` trước khi chạy logic nặng (https://docs.stripe.com/webhooks).",
+        why: "Standard Webhooks coi mọi 200–299 là thành công; mọi kết quả khác, kể cả timeout và reset kết nối, là thất bại (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md).",
       },
       {
         cells: ["`3xx`", "Coi là thất bại, không theo redirect."],
-        why: "Stripe cũng coi redirect là lỗi và bảo khách đổi sang URL đích. Theo redirect còn mở đường cho SSRF khi redirect sang địa chỉ nội bộ.",
+        why: "Stripe và Standard Webhooks đều coi redirect là lỗi và bảo khách đổi sang URL đích (https://docs.stripe.com/webhooks). OWASP khuyên tắt theo redirect vì redirect né được bước kiểm URL, mở đường cho SSRF.",
       },
       {
         cells: ["`410 Gone`", "Vô hiệu hoá endpoint, ngừng gửi."],
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["`429`, `502`, `504`", "Giảm tốc độ gửi, tôn trọng `Retry-After`."],
-        why: "Các mã này báo bên nhận đang quá tải; retry dồn dập làm nó chết hẳn. Spec khuyên throttle thay vì retry đúng lịch.",
+        why: "`429` báo bị giới hạn tốc độ, `502` và `504` thường báo bên nhận quá tải. Retry dồn dập làm nó chết hẳn nên spec khuyên giảm tốc gửi.",
       },
       {
         cells: ["Timeout hoặc `4xx`/`5xx` khác", "Thất bại, lên lịch retry."],
@@ -78,8 +78,8 @@ BK.topic({
       why: "Gửi mãi vào endpoint chết tốn tài nguyên bên gửi. Spec khuyên báo bằng kênh khác (email) rồi cân nhắc disable.",
     },
     {
-      t: "**Chặn SSRF** khi khách khai báo URL: chỉ HTTPS, từ chối IP nội bộ, kiểm sau khi phân giải DNS.",
-      why: "URL do khách nhập làm server của bạn gọi tới địa chỉ tuỳ ý, kể cả metadata cloud hay dịch vụ nội bộ. OWASP SSRF Prevention Cheat Sheet mô tả allowlist và kiểm IP sau khi resolve (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).",
+      t: "**Chặn SSRF** khi khách khai báo URL: từ chối IP nội bộ, kiểm IP sau khi phân giải DNS, cách ly mạng worker gửi.",
+      why: "URL do khách nhập làm server của bạn gọi tới địa chỉ tuỳ ý, kể cả metadata cloud hay dịch vụ nội bộ. Đích không biết trước nên OWASP dùng blocklist dải nội bộ, kiểm mọi IP sau khi resolve và chỉ kết nối tới IP đã kiểm để chặn DNS rebinding (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Standard Webhooks khuyên thêm proxy lọc IP nội bộ và đặt worker gửi ở subnet không tới được dịch vụ nội bộ.",
     },
     "Khi khách không mở được cổng vào (sau firewall, trình duyệt), webhook không dùng được: cho thêm API poll hoặc `GET /events` để bù.",
   ],
