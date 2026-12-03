@@ -72,11 +72,11 @@ BK.topic({
     },
     {
       t: "**Tài nguyên mồ côi** như volume, snapshot cũ, môi trường test quên tắt là nguồn lãng phí hay gặp.",
-      why: "Well-Architected có nhóm \"Manage the lifecycle of resources\" để không tài nguyên nào chạy lâu hơn cần (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Tag owner và hạn dùng giúp tìm ra chúng.",
+      why: "Well-Architected có mục \"Manage the lifecycle of resources\" để không tài nguyên nào chạy lâu hơn cần (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Tag owner và hạn dùng giúp tìm ra chúng.",
     },
     {
       t: "**Data transfer** là chi phí dễ bị bỏ sót tới lúc lên hoá đơn.",
-      why: "Well-Architected tách \"Plan for data transfer\" thành một nhóm riêng vì loại chi phí này khó thấy trước (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Xem Mạng VPC và chi phí.",
+      why: "Well-Architected đặt \"Plan for data transfer\" thành một mục riêng, cạnh mục quản lý vòng đời tài nguyên (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Xem Mạng VPC và chi phí.",
     },
     {
       t: "**Telemetry cũng là chi phí**: cardinality của metric, mức log và tỉ lệ sampling trace quyết định nó.",
