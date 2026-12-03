@@ -193,12 +193,12 @@ BK.topic({
         head: ["Câu hỏi", "Đổi thiết kế", "Sửa ở đâu"],
         rows: [
           {
-            cells: ["Bàn N×M, cần K quân để thắng", "Đưa `rows`, `cols`, `k` thành tham số.", "Constructor `Board`; `wins_at` đã nhận `k`."],
-            why: "Xét thắng theo vector hướng không phụ thuộc kích thước bàn. Viết bốn hàm `check_horizontal`, `check_vertical`… riêng thì mỗi lần đổi luật phải sửa cả bốn.",
+            cells: ["Bàn N×M, cần K quân để thắng", "`Board` đã nhận `rows`, `cols`; chỉ cần đưa `k` thành field.", "Constructor `Board` và lời gọi `wins_at`."],
+            why: "`wins_at` đã có tham số `k` nhưng `make_move` chưa truyền, nên lưu `k` trong `Board` là đủ. Xét thắng theo vector hướng không phụ thuộc kích thước bàn. Viết bốn hàm `check_horizontal`, `check_vertical`… riêng thì mỗi lần đổi luật phải sửa cả bốn.",
           },
           {
             cells: ["Undo nước đi", "Stack lịch sử `(row, col)` trong `Game`, thêm `Board.clear(row, col)`.", "`Game`, `Board`; luật thắng giữ nguyên."],
-            why: "Undo trả lại lượt và đặt state về IN_PROGRESS nếu ván vừa kết thúc. Muốn undo và redo nhiều loại thao tác thì mỗi nước là một Command lưu state trước đó; xem Design Patterns (GoF).",
+            why: "Undo trả lại lượt và đặt state về IN_PROGRESS nếu ván vừa kết thúc. Muốn undo và redo nhiều loại thao tác thì dùng Command: mỗi nước là object có `execute()` và `undo()`, tự lưu state trước đó.",
           },
           {
             cells: ["Chơi với máy", "Interface `MoveStrategy.choose(board)`; bot là Player có strategy.", "Thêm class bot; `Game` chỉ nhận cột."],
