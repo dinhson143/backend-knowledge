@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Ảnh, video, JS/CSS cho user ở xa", "CDN"],
-            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms.",
+            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms. Xem CDN: cache key, purge, poisoning.",
           },
           {
             cells: ["Service gọi nhau trong hệ thống", "Client-side load balancing hoặc service mesh"],
@@ -54,7 +54,7 @@ BK.topic({
         rows: [
           {
             cells: ["Load balancer", "Trước instance của **một** service", "Chia tải, bỏ instance hỏng"],
-            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB.",
+            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB. Xem Load Balancing Algorithms. Xem LB Health Check & Outlier Detection.",
           },
           {
             cells: ["API Gateway / BFF", "Giữa **client ngoài** và service", "Routing, offloading, aggregation"],
@@ -66,19 +66,6 @@ BK.topic({
           },
         ],
       },
-    },
-    {
-      title: "Load balancer: hai điều hay bị hỏi",
-      points: [
-        {
-          t: "**Thuật toán** — round robin, least connections hoặc consistent hashing (sticky theo user).",
-          why: "Least connections hợp khi request dài ngắn khác nhau (WebSocket). Consistent hashing thêm bớt node chỉ chuyển ~1/N key.",
-        },
-        {
-          t: "**Health check** — chỉ gửi tới target khoẻ; mọi target cùng hỏng thì ALB fail open.",
-          why: "Mặc định ALB loại target sau 2 lần trượt liên tiếp và nhận lại sau 5 lần đạt. Fail open nghĩa là mọi target cùng trượt thì ALB gửi traffic tới tất cả, nên health check dựa vào dependency chung có thể không cứu được gì (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html).",
-        },
-      ],
     },
   ],
   diagrams: [
@@ -96,10 +83,6 @@ BK.topic({
     [
       "Load balancer, API Gateway, service mesh khác nhau ở đâu?",
       "LB chia tải trước instance của một service. Gateway đứng giữa client ngoài và service. Mesh lo traffic giữa các service.",
-    ],
-    [
-      "Mọi target của ALB cùng trượt health check thì sao?",
-      "ALB fail open: gửi traffic tới mọi target, nên health check dựa vào dependency chung không cứu được gì.",
     ],
   ],
 });
