@@ -7,7 +7,7 @@ BK.topic({
   needs: ["authz-models", "sharding", "postgresql"],
   tldr: {
     t: "**Multi-tenant** là nhiều khách hàng (tenant) dùng chung một hệ thống. Cô lập nhiều lớp: gateway xác định tenant, app lấy tenant từ token đã xác thực, database ép bằng **Row-Level Security** (RLS).",
-    why: "Một lớp duy nhất sẽ có lúc sai: quên một `WHERE tenant_id`, tin nhầm một header. Mỗi lớp thêm vào là một lần nữa mà lỗi của lớp trước không thành rò dữ liệu.",
+    why: "Một lớp duy nhất sẽ có lúc sai: quên một `WHERE tenant_id`, tin nhầm một header. Mỗi lớp thêm là một lần chặn lỗi của lớp trước trước khi nó thành rò dữ liệu.",
   },
   story: {
     problem: "Dữ liệu của mọi tenant nằm chung bảng; chỉ cần một câu SQL quên lọc `tenant_id` là tenant A đọc được dữ liệu tenant B.",
@@ -26,8 +26,8 @@ BK.topic({
         why: "Pool tối đa hóa dùng chung tài nguyên. Cô lập chỉ nằm ở cột `tenant_id`, nên phải có RLS và index bắt đầu bằng `tenant_id` để cô lập đủ mạnh và truy vấn vẫn nhanh.",
       },
       {
-        cells: ["Bridge", "Lai: schema riêng mỗi tenant, hoặc tenant lớn ra silo, phần còn lại ở pool", "Trung bình; tách được tenant đặc biệt", "Vừa; vẫn phải migrate nhiều schema", "Tenant không đồng đều, có vài tenant cần cô lập hơn"],
-        why: "Bridge là chỗ chuyển tiếp thực tế: bắt đầu bằng pool, thấy tenant nào cần cô lập thì chuyển riêng tenant đó sang silo.",
+        cells: ["Bridge", "Lai: một phần hệ thống silo, phần còn lại pool", "Trung bình; phần nhạy cảm được tách riêng", "Vừa; vận hành hai kiểu cùng lúc", "Một số service hoặc tenant cần cô lập hơn phần còn lại"],
+        why: "AWS gọi bridge là hệ thống lai: service có dữ liệu chịu quy định hoặc dễ gây noisy neighbor chạy silo, service khác chạy pool (https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html). Đưa riêng tenant lớn sang silo, còn lại ở pool, cũng là dạng lai hay gặp.",
       },
     ],
   },
@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Đặt tenant theo transaction** — Đầu transaction gọi `set_config('app.tenant_id', ..., true)`.",
-          why: "Đối số cuối `true` làm giá trị chỉ sống đến hết transaction, như `SET LOCAL`. Nhờ vậy connection trả về pool không mang tenant cũ sang request sau (https://www.postgresql.org/docs/current/functions-admin.html).",
+          why: "Đối số cuối `true` làm giá trị chỉ sống đến hết transaction, như `SET LOCAL` (https://www.postgresql.org/docs/current/functions-admin.html).",
         },
         {
           t: "**Database lọc bằng policy RLS** — Policy so `tenant_id` với giá trị vừa đặt.",
@@ -82,7 +82,6 @@ BK.topic({
           t: "**`SECURITY DEFINER` chạy bằng quyền chủ hàm**, nên có thể bỏ qua RLS nếu chủ là owner của bảng.",
           why: "Dùng nó để vượt chặn leakproof thì hàm phải tự khóa `tenant_id` thật chặt. Một lỗi trong hàm là lỗ hổng chéo tenant, vì không còn policy đỡ phía sau.",
         },
-        "RLS không miễn phí: thêm điều kiện vào mọi truy vấn, nên mọi index nên bắt đầu bằng `tenant_id`.",
       ],
     },
     {
@@ -121,17 +120,10 @@ BK.topic({
       ],
     },
   ],
-  points: [
-    "Tenant resolution lấy từ host đã đăng ký, không từ header do client gửi.",
-    "Token hợp lệ chưa đủ: claim tenant phải khớp tenant của host.",
-    "Tenant context đặt theo transaction, không theo session.",
-    "App và job xuyên tenant dùng hai role và hai pool riêng.",
-    "Mỗi lớp giả định lớp trước đã sai (defense in depth).",
-  ],
   tips: [
     {
-      t: "Nói rõ: pool + RLS cho tenant nhỏ, silo cho tenant lớn hoặc cần tuân thủ, bridge để chuyển dần.",
-      why: "Người phỏng vấn thường hỏi \"nếu một tenant đòi dữ liệu tách riêng thì sao\". Bridge cho phép trả lời mà không đổi toàn hệ thống.",
+      t: "Nói rõ: pool + RLS cho tenant nhỏ, silo cho tenant lớn hoặc cần tuân thủ, bridge khi chỉ một phần cần cô lập.",
+      why: "Người phỏng vấn thường hỏi \"nếu một tenant đòi dữ liệu tách riêng thì sao\". Mô hình lai cho phép tách tenant đó mà không đổi toàn hệ thống.",
     },
     {
       t: "Nhắc hai bẫy của RLS: owner bypass và connection pool.",
@@ -141,7 +133,7 @@ BK.topic({
   cards: [
     ["Vì sao không tin header tenant do client gửi?", "Client tự đặt được giá trị đó. Tenant phải đến từ host đã đăng ký và claim đã ký, rồi so khớp nhau."],
     ["RLS bật rồi nhưng app vẫn thấy dữ liệu mọi tenant. Nguyên nhân thường gặp?", "App kết nối bằng role là owner/superuser/`BYPASSRLS`, hoặc bảng chưa `FORCE ROW LEVEL SECURITY` với owner."],
-    ["Vì sao dùng `SET LOCAL` thay vì `SET` với connection pool?", "`SET` thường còn lại trên connection khi trả về pool và request sau thừa hưởng tenant sai; `SET LOCAL` hết hiệu lực khi transaction kết thúc."],
+    ["Bật RLS xong, truy vấn `ILIKE` chậm hẳn. Vì sao?", "Hàm không `LEAKPROOF` chỉ được chạy sau khi policy lọc, nên planner không dùng index cho điều kiện đó."],
   ],
   related: ["tenant-guard"],
 });
