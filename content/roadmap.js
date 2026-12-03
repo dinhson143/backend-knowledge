@@ -53,7 +53,7 @@ window.ROADMAP = [
       { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
       { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "api-gateway-bff", "service-mesh"] },
       { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs"] },
-      { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config"] },
+      { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config", "api-errors-evolution"] },
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
@@ -83,7 +83,7 @@ window.ROADMAP = [
     parts: [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code"] },
-      { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "code-review"] },
+      { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "technical-debt", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
       { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc"] },
     ] },
@@ -112,7 +112,7 @@ window.ROADMAP = [
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
-      { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response"] },
+      { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "oncall-toil"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
@@ -126,7 +126,7 @@ window.ROADMAP = [
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,
     parts: [
       { id: "arch.code", title: "Tổ chức code", topics: ["code-architecture"] },
-      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture"] },
+      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "design-doc-rfc"] },
       { id: "arch.process", title: "Phương pháp phát triển", topics: ["dev-methods"] },
     ] },
   { id: "dsa", title: "Coding & DSA", goal: "Học xong bạn nhận dạng pattern thuật toán từ ràng buộc đề bài.", parallel: true,

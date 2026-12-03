@@ -1,0 +1,74 @@
+BK.topic({
+  id: "api-errors-evolution",
+  track: "sd",
+  section: "sd-core",
+  title: "Lỗi API chuẩn & tiến hoá API",
+  goal: "Trả lỗi theo problem details, phân trang bằng cursor và đổi API mà không phá client",
+  needs: ["api-design", "contract-testing"],
+  tldr: {
+    t: "Trả lỗi bằng `application/problem+json` (RFC 9457), phân trang bằng cursor, và chỉ đổi API theo hướng **thêm**; muốn bỏ thì báo `Deprecation` và `Sunset` trước.",
+    why: "Client cũ không update được ngay (app mobile, đối tác), nên API là hợp đồng dài hạn. Lỗi có cấu trúc chung giúp client xử lý mà không đoán chuỗi (https://www.rfc-editor.org/rfc/rfc9457.html).",
+  },
+  story: {
+    problem: "Mỗi endpoint trả lỗi một kiểu, đổi tên field làm app cũ sập, và không ai biết endpoint nào còn người dùng.",
+    idea: "Một định dạng lỗi chung, quy tắc thay đổi tương thích, và vòng đời có thông báo trước khi tắt.",
+    tradeoff: "Phải giữ field cũ lâu hơn mong muốn và tốn công theo dõi ai còn gọi bản cũ.",
+  },
+  table: {
+    head: ["Thay đổi", "Tương thích?", "Cách làm"],
+    rows: [
+      {
+        cells: ["Thêm field vào response", "Có", "Client bỏ qua field lạ"],
+        why: "Tolerant reader: client chỉ đọc field mình cần và bỏ qua phần còn lại. RFC 9457 yêu cầu client bỏ qua extension member không biết, cùng nguyên tắc (https://www.rfc-editor.org/rfc/rfc9457.html).",
+      },
+      {
+        cells: ["Thêm field bắt buộc vào request", "Không", "Thêm field tuỳ chọn có mặc định"],
+        why: "Client cũ không gửi field mới nên request bị từ chối. Cho giá trị mặc định giữ nguyên hành vi cũ.",
+      },
+      {
+        cells: ["Đổi tên hoặc xoá field", "Không", "Thêm field mới, giữ field cũ qua thời hạn"],
+        why: "Chạy cả hai field song song rồi gỡ cái cũ sau Sunset; đây là cùng kiểu expand/contract như đổi schema (xem deployment-safety).",
+      },
+      {
+        cells: ["Đổi ý nghĩa hay kiểu dữ liệu", "Không", "Ra version mới của endpoint"],
+        why: "Không có cách tương thích ngược khi cùng tên mà khác nghĩa; chỉ còn tách version và chạy song song.",
+      },
+      ["Thêm giá trị vào enum", "Rủi ro", "Báo client xử lý giá trị lạ"],
+    ],
+  },
+  points: [
+    {
+      t: "**Problem details** có năm member tuỳ chọn: `type`, `title`, `status`, `detail`, `instance`; media type `application/problem+json`.",
+      why: "`type` là URI định danh loại lỗi, mặc định `about:blank`. `status` chỉ để tham khảo và phải trùng mã HTTP thật. Có thể thêm extension member, ví dụ `balance`; tên dài ít nhất 3 ký tự (https://www.rfc-editor.org/rfc/rfc9457.html).",
+    },
+    {
+      t: "**Không lộ nội bộ**: không stack trace, không câu SQL trong `detail`.",
+      why: "RFC 9457 cảnh báo chi tiết lỗi có thể làm lộ thông tin gây hại cho hệ thống hoặc quyền riêng tư; log đầy đủ ở server, trả cho client `type` và mã tương quan (https://www.rfc-editor.org/rfc/rfc9457.html).",
+    },
+    {
+      t: "**Client xử lý theo `type`**, không phân tích chuỗi `title` hay `detail`.",
+      why: "`title` và `detail` dành cho người đọc và có thể đổi lời. `type` là định danh ổn định, nên thêm loại lỗi mới là thay đổi tương thích.",
+    },
+    {
+      t: "**Cursor pagination** trả `next_cursor` mờ đục; server dùng keyset `WHERE (created_at, id) < (:a, :b)` kèm thứ tự ổn định.",
+      why: "Offset buộc DB đọc rồi bỏ từng dòng và lệch khi có dòng mới. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
+    },
+    {
+      t: "**Link header** (`rel=\"next\"`) hoặc field trong body đều chấp nhận được; chọn một và giữ nhất quán.",
+      why: "Web linking định nghĩa `Link` header và quan hệ `next` (https://www.rfc-editor.org/rfc/rfc8288.html). Body dễ dùng hơn cho client mobile; header hợp với client generic.",
+    },
+    {
+      t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
+      why: "Deprecation không đổi hành vi, chỉ là gợi ý (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt.",
+    },
+  ],
+  tips: [
+    "Hỏi \"đổi API thế nào không làm app cũ hỏng\" thì trả lời: chỉ thêm, giữ cũ qua Sunset, đo ai còn gọi.",
+    "Hỏi về pagination thì nêu cursor keyset, tie-breaker bằng id và đánh đổi không nhảy trang.",
+  ],
+  cards: [
+    ["Vì sao `type` ổn định hơn `title`?", "`title` là chữ cho người đọc có thể đổi; `type` là URI định danh loại lỗi mà client dựa vào."],
+    ["Đổi tên field response an toàn thế nào?", "Thêm field mới, trả cả hai, công bố Deprecation và Sunset, đo người gọi, rồi mới xoá."],
+    ["Vì sao cursor cần tie-breaker?", "Nhiều dòng có cùng giá trị sắp xếp thì thiếu id làm bỏ sót hoặc lặp dòng giữa các trang."],
+  ],
+});
