@@ -296,6 +296,7 @@
     "content/problems/load-test-platform.js",
     "content/problems/secure-cicd-platform.js",
     "content/problems/tenant-global-search.js",
+    "content/problems/bulk-import-pipeline.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
