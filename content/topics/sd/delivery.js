@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "+ **Capacity Estimation** — chỉ tính khi con số **đổi thiết kế**: 400k write/s thì không dùng Postgres; 500GB thì một DB đủ.",
-          why: "Một node Postgres ghi cỡ vài chục nghìn/s. Tính QPS không dẫn tới quyết định nào chỉ tốn 5 phút của deep dive.",
+          why: "Con số chỉ cần đủ để biết tải có vượt sức một node hay không. Tính QPS không dẫn tới quyết định nào chỉ tốn 5 phút của deep dive.",
         },
         {
           t: "+ NFR phải **có con số** và **ngữ cảnh**: “search < 500ms”, “10M DAU”, “strong khi đặt vé, eventual khi xem danh sách”.",
@@ -83,8 +83,8 @@ BK.topic({
   ],
   cards: [
     [
-      "Thứ tự 6 bước của Delivery Framework?",
-      "Requirements → Core Entities → API → (Data Flow, optional) → High-Level Design → Deep Dives.",
+      "Vì sao vẽ HLD đơn giản trước rồi mới tối ưu?",
+      "Có đường đi end-to-end cho mọi FR mới thấy chỗ nghẽn thật; tối ưu sớm tốn giờ và dễ tối ưu sai chỗ.",
     ],
     [
       "HLD và Deep Dives giải loại requirement nào?",

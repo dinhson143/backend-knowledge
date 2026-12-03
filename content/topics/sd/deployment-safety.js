@@ -56,7 +56,7 @@ BK.topic({
       why: "Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
     },
     {
-      t: "**Migration lớn có thể khoá bảng** — `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; tạo index thì dùng `CREATE INDEX CONCURRENTLY`.",
+      t: "**Migration lớn có thể khoá bảng** — phần lớn dạng `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; tạo index thì dùng `CREATE INDEX CONCURRENTLY`.",
       why: "`DEFAULT` volatile như `clock_timestamp()` còn viết lại cả bảng (https://www.postgresql.org/docs/current/sql-altertable.html). Khoá này chặn cả `SELECT` (https://www.postgresql.org/docs/current/explicit-locking.html), còn `CREATE INDEX CONCURRENTLY` tránh chặn ghi (https://www.postgresql.org/docs/current/sql-createindex.html). Ràng buộc thì `NOT VALID` rồi `VALIDATE`; đặt `lock_timeout` ngắn vì mặc định chờ vô hạn.",
     },
     {
@@ -68,8 +68,8 @@ BK.topic({
       why: "Message trong Kafka sống lâu hơn lần deploy. Protobuf không đổi số hiệu trường, trường đã xoá phải `reserved` (https://protobuf.dev/programming-guides/proto3/).",
     },
     {
-      t: "**Rollback luôn khả thi** — giữ artifact cũ, migration cùng code mới chỉ thêm, canary vượt ngưỡng thì tự rollback (ECS circuit breaker, Kubernetes progress deadline).",
-      why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được. Vì vậy contract luôn là lần deploy riêng, đi cuối.",
+      t: "**Rollback luôn khả thi** — giữ artifact cũ, migration cùng code mới chỉ thêm, canary vượt ngưỡng thì tự rollback.",
+      why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được, nên contract luôn là lần deploy riêng, đi cuối. ECS deployment circuit breaker tự rollback được; Kubernetes chỉ báo Deployment kẹt sau `progressDeadlineSeconds`, không tự rollback (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).",
     },
   ],
   sections: [
@@ -96,7 +96,6 @@ BK.topic({
       t: "Trả lời hai nửa: hạ tầng (rolling/canary, readiness, graceful shutdown) và **tương thích** (expand/contract, API hai chiều, feature flag).",
       why: "Phần lớn ứng viên chỉ nói nửa hạ tầng, trong khi deploy thật hỏng ở nửa tương thích.",
     },
-    "Kể ví dụ đổi tên cột qua 5 bước; bước không rollback được là xoá cột cũ, nên nó đi riêng và đi cuối.",
   ],
   cards: [
     [
