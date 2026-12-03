@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Chia chi phí dùng chung** — cluster, NAT gateway, bucket chung được chia theo mức dùng của từng workload.",
-          why: "Split cost allocation data chia chi phí EC2 cho pod EKS hoặc task ECS theo tỉ lệ CPU và memory chúng dùng, và tự tạo tag như `aws:eks:namespace` (https://docs.aws.amazon.com/cur/latest/userguide/split-cost-allocation-data.html). Request của pod vì vậy ảnh hưởng tới chi phí team; xem Rightsizing Pod trên Kubernetes.",
+          why: "Split cost allocation data chia chi phí EC2 cho pod EKS hoặc task ECS theo tỉ lệ CPU và memory chúng dùng, và tự tạo tag như `aws:eks:namespace` (https://docs.aws.amazon.com/cur/latest/userguide/split-cost-allocation-data.html). Xem Rightsizing Pod trên Kubernetes.",
         },
         {
           t: "**Showback cho từng team** — mỗi team thấy chi phí trong phạm vi của mình.",
@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Đo unit cost** — chi phí chia cho số giao dịch, user hoặc request phục vụ được.",
-          why: "AWS gợi ý báo cáo chi phí đã chuẩn hoá như chi phí mỗi workload, mỗi giao dịch, và đặt mục tiêu chi phí trên mỗi kết quả giảm dần (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_govern_usage_goal_target.html). Tổng chi phí tăng theo tăng trưởng vẫn có thể là tốt.",
+          why: "AWS đặt mục tiêu hiệu quả là chi phí trên mỗi kết quả kinh doanh giảm dần theo thời gian. AWS cũng khuyên kèm chỉ số kinh doanh, vì chỉ số hạ tầng không nói được giá trị tạo ra (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_govern_usage_goal_target.html). Tổng chi phí tăng theo tăng trưởng vẫn có thể là tốt.",
         },
         {
           t: "**Alert khi chi phí bất thường** — anomaly detection theo service, account hoặc tag, gửi về kênh của team.",
@@ -75,12 +75,12 @@ BK.topic({
       why: "Well-Architected có nhóm \"Manage the lifecycle of resources\" để không tài nguyên nào chạy lâu hơn cần (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Tag owner và hạn dùng giúp tìm ra chúng.",
     },
     {
-      t: "**Data transfer** dễ bị bỏ sót tới lúc lên hoá đơn; xem Mạng VPC và chi phí.",
-      why: "Well-Architected tách \"Plan for data transfer\" thành một nhóm riêng vì loại chi phí này khó thấy trước (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html).",
+      t: "**Data transfer** là chi phí dễ bị bỏ sót tới lúc lên hoá đơn.",
+      why: "Well-Architected tách \"Plan for data transfer\" thành một nhóm riêng vì loại chi phí này khó thấy trước (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Xem Mạng VPC và chi phí.",
     },
     {
       t: "**Telemetry cũng là chi phí**: cardinality của metric, mức log và tỉ lệ sampling trace quyết định nó.",
-      why: "Xem Observability: log, metric, trace và Distributed Tracing chuyên sâu. Đo chi phí telemetry theo service như mọi chi phí khác thì team mới thấy log debug quên tắt.",
+      why: "Đo chi phí telemetry theo service như mọi chi phí khác thì team mới thấy log debug quên tắt. Xem Observability: log, metric, trace. Xem Distributed Tracing chuyên sâu.",
     },
   ],
   tips: [
