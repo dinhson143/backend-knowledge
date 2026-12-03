@@ -6,7 +6,7 @@ BK.topic({
   goal: "Kể chuyện dùng AI trong công việc theo năm mảng: làm gì, kiểm thế nào, lan ra team",
   needs: ["beh-star-stories"],
   tldr: {
-    t: "Câu hỏi về AI chấm **năm mảng**: Work, Trust, Iteration, Growth, Scaling. Mảng mới nhất là **Trust**: bạn từng bắt được lỗi của AI và kiểm output bằng cách nào.",
+    t: "Câu hỏi về AI chấm **năm mảng**: Work, Trust, Iteration, Growth, Scaling. Mảng mới là **Trust**: bạn từng bắt được lỗi của AI và kiểm output bằng cách nào.",
     why: "Năm mảng theo Hello Interview (https://www.hellointerview.com/learn/behavioral/course/answering-ai-questions). Bốn mảng còn lại khớp với tín hiệu behavioral quen thuộc; Trust chỉ kể được khi đã thật sự dùng AI và gặp chỗ nó sai.",
   },
   story: {
@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["**Trust**", "Bạn kiểm output của AI thế nào và giữ an toàn ra sao.", "Mảng mới"],
-        why: "Hello Interview gọi đây là mảng mới vì cần kinh nghiệm thật với cách AI sai. Bạn phải từng bắt được lỗi AI và có thói quen kiểm chứng riêng.",
+        why: "Hello Interview gọi Trust là mảng mới. Muốn kể được, bạn phải từng bắt được lỗi AI và có thói quen kiểm chứng riêng.",
       },
       {
         cells: ["**Iteration**", "Bạn cải thiện cách dùng AI qua thời gian.", "Perseverance, Growth"],
