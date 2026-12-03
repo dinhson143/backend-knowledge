@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Ghi phiên bản vào repo config** — CI mở PR đổi tag hoặc digest image trong overlay của môi trường.",
-          why: "Argo CD khuyên tách repo config khỏi repo code: đổi replica không cần build lại, lịch sử audit sạch, quyền commit prod tách riêng (https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/). Chuỗi build, digest, ký image xem Build, tag, push, deploy.",
+          why: "Argo CD khuyên tách repo config khỏi repo code: đổi replica không cần build lại, lịch sử audit sạch, quyền commit prod tách riêng (https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/). Chuỗi build, digest, ký image ở topic khác. Xem Build, tag, push, deploy.",
         },
         {
           t: "**Agent phát hiện commit** — Argo CD poll Git tối đa mỗi 3 phút; Flux reconcile theo `spec.interval`.",
@@ -71,7 +71,7 @@ BK.topic({
         rows: [
           {
             cells: ["Một repo, thư mục overlay mỗi môi trường", "PR đổi tag trong `overlays/prod`.", "Đơn giản; quyền prod phải chặn bằng CODEOWNERS hoặc branch protection."],
-            why: "Flux mô tả cấu trúc `apps/base`, `apps/staging`, `apps/production` và một thư mục cho mỗi cluster (https://fluxcd.io/flux/guides/repository-structure/). Overlay theo Kustomize xem Helm & Kustomize.",
+            why: "Flux mô tả cấu trúc `apps/base`, `apps/staging`, `apps/production` và một thư mục cho mỗi cluster (https://fluxcd.io/flux/guides/repository-structure/). Overlay là khái niệm của Kustomize. Xem Helm & Kustomize.",
           },
           {
             cells: ["Repo prod riêng", "PR sang repo prod sau khi staging đạt.", "Giới hạn phạm vi thay đổi prod, nhưng promote chậm hơn."],
@@ -96,8 +96,8 @@ BK.topic({
           why: "Lệnh quay về History ID, bỏ trống thì về bản liền trước (https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_rollback/). Trang auto-sync ghi rõ không rollback được app đang bật auto-sync (https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/).",
         },
         {
-          t: "**Flux `HelmRelease`** tự rollback khi upgrade lỗi nếu khai `upgrade.remediation`.",
-          why: "`retries` mặc định 0; `strategy` mặc định `rollback`, hoặc `uninstall` rồi cài lại (https://fluxcd.io/flux/components/helm/helmreleases/). Rollback tự động không đổi Git, nên vẫn phải revert commit lỗi.",
+          t: "**Flux `HelmRelease`** tự rollback khi upgrade lỗi nếu `upgrade.remediation.retries` ≥ 1 hoặc `remediateLastFailure: true`.",
+          why: "`retries` mặc định 0 và `remediateLastFailure` mặc định `false`; `strategy` mặc định `rollback`, hoặc `uninstall` rồi cài lại (https://fluxcd.io/flux/components/helm/helmreleases/). Rollback tự động không đổi Git, nên vẫn phải revert commit lỗi.",
         },
       ],
     },
@@ -116,7 +116,7 @@ BK.topic({
     ],
     [
       "Vì sao rollback trong GitOps nên là revert commit, không phải lệnh trên cluster?",
-      "Agent kéo cluster theo Git; quay tay trên cluster thì lần reconcile sau lại áp bản lỗi, trừ khi tắt auto-sync.",
+      "Agent kéo cluster theo Git; với Flux hoặc Argo CD bật `selfHeal`, quay tay trên cluster thì lần reconcile sau lại áp bản lỗi.",
     ],
   ],
 });
