@@ -49,8 +49,8 @@ BK.topic({
           why: "Analyzer là bộ luật của cả quá trình, ví dụ 'Quick' thành 'quick', 'foxes' thành 'fox' (https://www.elastic.co/docs/manage-data/data-store/text-analysis). 'iPhone 15 Pro Max' thành `iphone`, `15`, `pro`, `max`.",
         },
         {
-          t: "**Dựng posting list** — mỗi từ trỏ tới danh sách document chứa nó, kèm vị trí.",
-          why: "GIN của Postgres là inverted index: mỗi lexeme một mục, kèm danh sách vị trí đã nén (https://www.postgresql.org/docs/current/textsearch-indexes.html). B-Tree chỉ tìm theo đầu giá trị nên không làm được việc này.",
+          t: "**Dựng posting list** — mỗi từ trỏ tới danh sách document chứa nó.",
+          why: "GIN của Postgres là inverted index: mỗi lexeme một mục, kèm danh sách dòng khớp đã nén (https://www.postgresql.org/docs/current/textsearch-indexes.html). B-Tree chỉ tìm theo đầu giá trị nên không làm được việc này.",
         },
         {
           t: "**Phân tích query như lúc ghi** — query đi qua cùng analyzer, nên 'phones' khớp document chứa 'phone'.",

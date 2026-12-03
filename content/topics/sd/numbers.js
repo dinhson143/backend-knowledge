@@ -67,7 +67,7 @@ BK.topic({
           },
           {
             cells: ["Redis một instance", "Khoảng 180.000 lệnh/s không pipeline; hơn 1,5 triệu khi pipeline 16 lệnh."],
-            why: "Số lấy từ output mẫu trong docs, đo trên một máy, không phải cam kết (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/). Docs nói throughput thường bị mạng chặn trước CPU.",
+            why: "Hai số lấy từ hai output mẫu trong docs, chạy trên hai máy khác nhau, không phải cam kết (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/). Docs nói throughput thường bị mạng chặn trước CPU.",
           },
           {
             cells: ["Ổ EBS gp3", "Nền 3.000 IOPS và 125 MiB/s; tối đa 80.000 IOPS, 2.000 MiB/s."],
@@ -86,8 +86,8 @@ BK.topic({
             why: "Kafka docs đo mảng sáu đĩa SATA 7200 rpm: ghi tuần tự ~600 MB/s, ghi ngẫu nhiên chậm hơn trên 6.000 lần (https://kafka.apache.org/41/design/design/). Đó là lý do Kafka chỉ append vào log.",
           },
           {
-            cells: ["PostgreSQL một node", "Không có con số chung; đo bằng `pgbench` với tải giống thật."],
-            why: "Throughput phụ thuộc truy vấn, index, phần cứng, và mỗi commit phải fsync WAL (https://www.postgresql.org/docs/current/wal-intro.html). `pgbench` có sẵn trong Postgres (https://www.postgresql.org/docs/current/pgbench.html).",
+            cells: ["PostgreSQL một node", "Không có con số chung; benchmark với tải giống thật."],
+            why: "Throughput phụ thuộc truy vấn, index, phần cứng, và mỗi commit phải fsync WAL (https://www.postgresql.org/docs/current/wal-intro.html).",
           },
           {
             cells: ["Một ngày", "86.400 giây, làm tròn 10⁵; 1 triệu request/ngày ≈ 12 request/s."],
@@ -122,7 +122,7 @@ BK.topic({
   cards: [
     [
       "100 triệu request/ngày đã cần shard Postgres chưa?",
-      "Chưa chắc: trung bình ≈ 1.200 request/s, đỉnh cao hơn trung bình. Đo bằng `pgbench`; thường read replica và cache đủ trước khi shard.",
+      "Chưa chắc: trung bình ≈ 1.200 request/s, đỉnh cao hơn trung bình. Benchmark với tải thật; thường read replica và cache đủ trước khi shard.",
     ],
     [
       "Gọi Redis 100 lần tuần tự trong một request tốn bao lâu?",
