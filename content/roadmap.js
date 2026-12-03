@@ -73,7 +73,7 @@ window.ROADMAP = [
     parts: [
       { id: "cs.process", title: "Process, Thread & Memory", topics: ["os-process-lifecycle", "thr-thread-vs-process", "os-context-switch", "os-memory-layout", "os-virtual-memory", "os-syscall-kernel-mode", "os-scheduling", "code-memory-gc"] },
       { id: "cs.thread", title: "Thread trong thực tế", topics: ["thr-io-vs-cpu-bound", "thr-thread-pool", "io-connection-pool", "thr-green-threads", "thr-goroutine-channel"] },
-      { id: "cs.io", title: "I/O & hệ điều hành", topics: ["os-file-descriptors", "io-blocking-models", "io-epoll-kqueue", "io-reactor-proactor", "io-buffering-fsync", "os-ipc", "os-signals-shutdown", "tools-unix-shell"] },
+      { id: "cs.io", title: "I/O & hệ điều hành", topics: ["os-file-descriptors", "io-blocking-models", "io-epoll-kqueue", "io-reactor-proactor", "io-buffering-fsync", "os-ipc", "os-signals-shutdown", "tools-unix-shell", "os-linux-diagnostics"] },
       { id: "cs.concurrency", title: "Concurrency", topics: ["conc-race-condition", "concurrency", "conc-monitor-rwlock", "conc-livelock-starvation", "conc-atomic-cas", "conc-memory-model", "conc-thread-safe-collections", "conc-producer-consumer", "conc-parallelism-amdahl", "conc-classic-problems", "conc-testing-debugging"] },
       { id: "cs.async", title: "Async Programming", topics: ["async-concurrency-models", "async-event-loop", "async-callback-promise-await", "async-microtask-queue", "async-coroutine", "async-future-combinators", "async-error-handling", "async-cancellation-timeout", "async-structured-concurrency", "async-backpressure", "async-blocking-in-loop", "async-sync-primitives", "conc-actor-model"] },
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-zero-copy", "net-http-semantics", "net-http-caching", "net-http-versions", "net-grpc", "net-tls", "net-cors-cookies", "net-ip-subnet-nat", "net-mtu-pmtud"] },
@@ -115,9 +115,9 @@ window.ROADMAP = [
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
-      { id: "ops.observe", title: "Observability", topics: ["observability", "structured-logging", "context-propagation", "distributed-tracing", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil", "slo-alerting"] },
+      { id: "ops.observe", title: "Observability", topics: ["observability", "structured-logging", "context-propagation", "distributed-tracing", "load-testing", "incident-response", "incident-communication", "prod-troubleshooting", "oncall-toil", "slo-alerting"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora", "production-readiness"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora", "change-management", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "backup-strategy", "dr-drill"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "dependency-management", "supply-chain-security", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
       { id: "ops.cost", title: "FinOps", topics: ["cost-awareness"] },
