@@ -38,21 +38,20 @@ BK.topic({
   points: [
     {
       t: "**Ký `id.timestamp.body` bằng HMAC-SHA256**, mỗi endpoint một secret riêng.",
-      why: "Standard Webhooks ký `msg_id.timestamp.payload`; Stripe ký `timestamp.payload` (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md). Đưa id vào phần ký thì không đổi id để né dedupe.",
+      why: "Standard Webhooks ký `msg_id.timestamp.payload` và gửi qua header `webhook-id`, `webhook-timestamp`, `webhook-signature` (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md). Stripe ký `timestamp.payload` trong header `Stripe-Signature` (https://docs.stripe.com/webhooks). Đưa id vào phần ký thì không đổi id để né dedupe.",
     },
     {
       t: "**Xoay secret không gián đoạn**: bên gửi ký bằng cả secret cũ và mới trong giai đoạn chuyển, bên nhận chấp nhận nếu một chữ ký khớp.",
-      why: "Stripe cho giữ secret cũ tối đa 7 ngày và gửi một chữ ký mỗi secret (https://docs.stripe.com/webhooks). Bên nhận phải thử mọi chữ ký vì không biết trước secret nào đang dùng.",
+      why: "Stripe cho giữ secret cũ tối đa 7 ngày và gửi một chữ ký mỗi secret (https://docs.stripe.com/webhooks). Standard Webhooks đặt các chữ ký cách nhau bằng dấu cách trong một header. Bên nhận phải thử mọi chữ ký vì không biết trước secret nào đang dùng.",
     },
     {
       t: "**So chữ ký bằng hàm hằng thời gian** (`hmac.compare_digest`), chỉ xét scheme biết trước.",
-      why: "Stripe dặn bỏ qua scheme khác `v1` để tránh downgrade và không tin các entry debug nằm ngoài phần được ký (https://docs.stripe.com/webhooks).",
+      why: "So bằng `==` có thể dừng ở byte sai đầu tiên, nên thời gian phản hồi lộ dần chữ ký đúng; Standard Webhooks yêu cầu so hằng thời gian vì lý do này. Stripe dặn bỏ qua scheme khác `v1` để tránh downgrade và không tin các entry debug nằm ngoài phần được ký (https://docs.stripe.com/webhooks).",
     },
     {
       t: "**Allowlist IP chỉ là lớp phụ** trên chữ ký.",
-      why: "Stripe khuyên dùng cả hai, nhưng chữ ký mới chứng minh nội dung không bị sửa; IP nguồn có thể đổi (https://docs.stripe.com/webhooks).",
+      why: "Stripe khuyên dùng cả hai, nhưng chỉ chữ ký mới chứng minh event không bị bên thứ ba gửi hay sửa (https://docs.stripe.com/webhooks). IP chỉ cho biết request đi từ dải mạng nào.",
     },
-    "**Đừng tin thứ tự**: event đến lệch thứ tự, nên lấy lại object mới nhất từ API khi cần thay vì suy từ event.",
     "**Route webhook miễn CSRF token** nhưng bắt buộc chữ ký; request không dựa vào cookie nên CSRF không áp dụng.",
     "**Phía gửi** (outbox, retry nhiều ngày, cách ly endpoint chậm, chặn SSRF): xem topic Webhook Delivery.",
   ],
@@ -94,7 +93,7 @@ BK.topic({
   tips: [
     {
       t: "Nói rõ ba lớp: **ai gửi** (chữ ký), **còn mới không** (timestamp), **đã xử lý chưa** (event id).",
-      why: "MAC chỉ chứng minh ai tạo chứ không chứng minh tạo lúc nào, nên replay và trùng cần hai lớp riêng (https://www.rfc-editor.org/rfc/rfc9421#section-7.2.2).",
+      why: "Chữ ký hợp lệ bị bắt được có thể gửi lại nguyên vẹn. RFC 9421 chống bằng thời điểm tạo, hạn dùng và nonce một lần, tức là lớp riêng ngoài chữ ký (https://www.rfc-editor.org/rfc/rfc9421#section-7.2.2).",
     },
   ],
   cards: [
