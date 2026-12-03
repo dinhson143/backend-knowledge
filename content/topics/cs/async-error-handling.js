@@ -52,10 +52,7 @@ BK.topic({
       t: "**Nhiều việc cùng lỗi: `ExceptionGroup` và `except*`** (3.11+). `TaskGroup` gom mọi lỗi con vào một group.",
       why: "Python chỉ lan truyền một exception mỗi lúc; group cho biết **tất cả** việc nào lỗi (https://peps.python.org/pep-0654/).",
     },
-    {
-      t: "**Không bắt `CancelledError` để nuốt.** Nó kế thừa `BaseException`; bắt thì dọn dẹp rồi `raise` lại (`async-cancellation-timeout`).",
-      why: "Nuốt nó thì TaskGroup và `timeout()` không huỷ được việc, cây task treo.",
-    },
+    "**Không nuốt `CancelledError`**: dọn dẹp rồi `raise` lại; xem Cancellation, Timeout & Deadline.",
     {
       t: "**Bật debug mode khi phát triển**: `PYTHONASYNCIODEBUG=1` hoặc `asyncio.run(main(), debug=True)`.",
       why: "Debug mode in thêm nơi tạo task có lỗi bị bỏ quên và cảnh báo coroutine chưa bao giờ được `await` (https://docs.python.org/3/library/asyncio-dev.html).",
