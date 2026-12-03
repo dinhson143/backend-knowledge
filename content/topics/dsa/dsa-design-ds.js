@@ -57,7 +57,10 @@ BK.topic({
       t: "**`functools.lru_cache` không thay được bài design**: nó cache kết quả hàm theo tham số hashable, mặc định `maxsize=128`.",
       why: "Bài phỏng vấn cần API `get`/`put` trên key tuỳ ý (https://docs.python.org/3/library/functools.html).",
     },
-    "**Thread-safe**: một lock quanh mỗi method public. `get` của LRU cũng **ghi** thứ tự, nên không dùng readers–writer lock được. Xem Bài coding concurrency kinh điển.",
+    {
+      t: "**Thread-safe**: một lock quanh mỗi method public, kể cả `get`.",
+      why: "`get` của LRU cũng **ghi** thứ tự, nên không dùng readers–writer lock được. Xem Bài coding concurrency kinh điển.",
+    },
   ],
   sections: [
     {
