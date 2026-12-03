@@ -28,7 +28,7 @@ BK.topic({
     "**Vẽ ra 3 node** trước khi code: mỗi phép gán `x.next = y` là xoá một mũi tên và vẽ mũi tên mới.",
     { t: "**Thứ tự gán là then chốt**: lưu `nxt = cur.next` trước, rồi mới ghi đè `cur.next`.", why: "Ghi đè trước thì không còn tham chiếu nào tới phần sau, list bị cắt." },
     "**Điều kiện dừng**: `while cur` khi xử lý mọi node, `while cur.next` khi cần đứng ở node trước node cần sửa.",
-    "Nhanh–chậm và cycle đã có template trong `dsa-two-pointers`; LRU cache bằng doubly linked list ở `dsa-design-ds`.",
+    "Nhanh–chậm và cycle: xem Two Pointers. LRU cache bằng doubly linked list: xem Thiết kế cấu trúc dữ liệu.",
   ],
   sections: [
     {
@@ -118,7 +118,6 @@ BK.topic({
     {
       title: "Lỗi hay gặp",
       points: [
-        "**Mất phần còn lại**: ghi `cur.next = prev` trước khi lưu `cur.next`.",
         "**Trả `head` cũ** sau khi đảo hay xoá head; trả `prev` hoặc `dummy.next`.",
         { t: "**`AttributeError` trên None**: truy cập `x.next.next` khi `x.next` có thể là None.", why: "Kiểm điều kiện vòng lặp trên đúng con trỏ sẽ được truy cập. Nhanh–chậm cần `fast and fast.next`." },
       ],
