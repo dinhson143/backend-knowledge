@@ -24,7 +24,7 @@ BK.topic({
       { cells: ["`async def`", "Thư viện đồng bộ (`requests`, psycopg2, `time.sleep`)", "**Sai**: chặn loop, mọi request đứng chờ"], why: "Đo trên Starlette 1.3: 4 request vào `async def` có `time.sleep(0.5)` mất 2,0 s; khai báo `def` mất 0,5 s (https://fastapi.tiangolo.com/async/)." },
       ["`def`", "Thư viện đồng bộ", "Đúng: chạy trong threadpool, giới hạn số thread"],
       ["`def`", "Hàm `async`", "Không `await` được; giữ `async def`"],
-      { cells: ["`async def`", "Tính toán nặng CPU", "Chặn loop; đẩy sang process pool"], why: "Threadpool không giúp CPU-bound vì GIL; xem `py-wsgi-asgi`." },
+      { cells: ["`async def`", "Tính toán nặng CPU", "Chặn loop; đẩy sang process pool"], why: "Threadpool không giúp CPU-bound vì GIL; xem WSGI, ASGI & Worker Models." },
     ],
   },
   sections: [
@@ -168,7 +168,6 @@ BK.topic({
     "**`response_model` lọc output** — `password` không có trong `UserOut` thì không ra client; chặn rò dữ liệu nhạy cảm (https://fastapi.tiangolo.com/tutorial/response-model/).",
   ],
   tips: [
-    "Câu `async def` gọi driver đồng bộ: nói cơ chế (loop bị chặn), cách sửa (`def`, driver async, `to_thread`) và giới hạn (threadpool 40).",
     "Câu background task mất khi restart: job queue bền có retry, task idempotent; đi cùng thay đổi DB thì dùng outbox.",
   ],
   cards: [
