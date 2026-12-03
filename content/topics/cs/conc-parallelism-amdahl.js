@@ -41,19 +41,19 @@ BK.topic({
     },
     {
       t: "**Thực tế còn tệ hơn Amdahl.** Thêm core thêm chi phí: đồng bộ, cache line nhảy giữa core, chia việc và gom kết quả.",
-      why: "Amdahl giả định phần song song chia đều không tốn gì. Đo thật thì đường tăng tốc thường đi ngang rồi đi xuống.",
+      why: "Amdahl giả định phần song song chia đều không tốn gì. Đo thật thì đường tăng tốc có thể đi ngang, thậm chí đi xuống khi thêm core.",
     },
     {
       t: "**Gustafson nhìn ngược lại**: có thêm core thì người ta làm bài lớn hơn, nên tăng tốc giới hạn chủ yếu bởi số core.",
       why: "Amdahl giữ cỡ bài cố định; Gustafson giữ thời gian cố định và tăng cỡ bài (https://cvw.cac.cornell.edu/parallel/efficiency/amdahls-law).",
     },
     {
-      t: "**Python: thread không cho parallelism với việc CPU-bound** trên bản build có GIL. Dùng `ProcessPoolExecutor`; số worker mặc định là `os.process_cpu_count()` (3.13+).",
+      t: "**Python: thread không cho parallelism với việc CPU-bound** trên bản build có GIL; dùng `ProcessPoolExecutor`.",
       why: "Process có interpreter riêng nên chạy được trên nhiều core; giá là chi phí gửi dữ liệu giữa process (https://docs.python.org/3/library/concurrent.futures.html). Xem `thr-gil`.",
     },
     {
       t: "**Đặt số worker CPU-bound bằng số core process được dùng**, không phải số core của cả máy.",
-      why: "Go mặc định `GOMAXPROCS` theo số CPU logic, CPU affinity và, trên Linux từ Go 1.25, quota cgroup (https://pkg.go.dev/runtime). Python 3.13+ có `os.process_cpu_count()`, nhỏ hơn số core máy khi bị giới hạn CPU affinity (https://docs.python.org/3/library/os.html).",
+      why: "Go mặc định `GOMAXPROCS` theo số CPU logic, CPU affinity và, trên Linux từ Go 1.25, quota cgroup (https://pkg.go.dev/runtime). Python 3.13+ có `os.process_cpu_count()`, nhỏ hơn số core máy khi bị giới hạn CPU affinity, và là số worker mặc định của `ProcessPoolExecutor` (https://docs.python.org/3/library/os.html).",
     },
   ],
   sections: [

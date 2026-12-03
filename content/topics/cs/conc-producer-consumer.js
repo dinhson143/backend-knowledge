@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Go", "`make(chan T, n)`", "Đầy: gửi chặn; rỗng: nhận chặn", "Producer `close(ch)`, consumer `range ch`"],
-        why: "Channel không buffer ghép trao dữ liệu với đồng bộ: bên gửi chờ tới khi có người nhận (https://go.dev/doc/effective_go).",
+        why: "Channel có buffer `n` chính là bounded queue. Với `n = 0` (không buffer), bên gửi chờ tới khi có người nhận, tức trao dữ liệu kèm đồng bộ (https://go.dev/doc/effective_go).",
       },
     ],
   },
