@@ -69,6 +69,7 @@
     "content/topics/sd/observability.js",
     "content/topics/sd/load-testing.js",
     "content/topics/sd/capacity-planning.js",
+    "content/topics/sd/adaptive-concurrency.js",
     "content/topics/sd/tail-latency.js",
     "content/topics/sd/prod-profiling.js",
     "content/topics/sd/incident-response.js",
