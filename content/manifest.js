@@ -390,6 +390,7 @@
     "content/problems/robinhood.js",
     "content/problems/strava.js",
     "content/problems/instagram.js",
+    "content/problems/local-delivery.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
