@@ -21,11 +21,11 @@ BK.topic({
     },
     {
       t: "**Redlock** — lấy lock trên N node Redis độc lập; thành công khi đa số chấp nhận trong thời gian dưới TTL.",
-      why: "Ví dụ 5 node thì cần ít nhất 3 chấp nhận. Một node chết hoặc failover sang replica chưa sync thì hai client cùng giữ lock. Redlock chịu được thiểu số node chết.",
+      why: "Ví dụ 5 node thì cần ít nhất 3. Các node là master độc lập, không replica: replication bất đồng bộ nên failover sang replica chưa nhận lock cho hai client cùng giữ. Node restart mất dữ liệu cũng phá an toàn, nên trì hoãn restart lâu hơn TTL (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/).",
     },
     {
-      t: "**Vấn đề** — A lấy lock TTL 10s, GC pause 11s; B lấy lock; A tỉnh dậy vẫn ghi. Hai bên cùng ghi.",
-      why: "Lock hết hạn theo đồng hồ của Redis. Với A, dòng code tiếp theo chạy ngay sau lần kiểm tra lock.",
+      t: "**Process pause vượt TTL** — A lấy lock TTL 10s, GC pause 11s, B lấy lock; A tỉnh dậy vẫn ghi.",
+      why: "Lock hết hạn theo đồng hồ của Redis, còn với A dòng code tiếp theo chạy ngay sau lần kiểm tra lock. Redis không dùng monotonic clock cho TTL, nên chỉnh giờ server cũng làm lock hết sớm.",
     },
     {
       t: "**Fencing token** — số tăng dần mỗi lần acquire; resource từ chối token nhỏ hơn token lớn nhất đã thấy.",

@@ -17,12 +17,12 @@ BK.topic({
   sections: [
     {
       title: "Ba quyết định của cache chung",
+      intro: "Giống cache thường; so sánh chi tiết từng lựa chọn ở topic Caching.",
       table: {
         head: ["Khái niệm", "Là gì"],
         rows: [
           {
             cells: ["Write strategy", "Write-Through, Write-Around (kèm invalidation hoặc TTL ngắn) hoặc Write-Back."],
-            why: "Through giữ cache luôn mới nhưng ghi chậm. Back ghi nhanh, nhưng cache chết trước flush là mất dữ liệu.",
           },
           {
             cells: ["Invalidation", "Xoá key sau khi ghi DB (cache-aside), hoặc nghe CDC."],
@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Eviction", "Bỏ key khi RAM đầy theo LRU, LFU hoặc FIFO."],
-            why: "LRU bỏ key lâu chưa dùng, LFU bỏ key ít dùng, FIFO bỏ key vào trước. LFU chống việc scan lớn đẩy bay key hot. FIFO dễ bỏ nhầm key hot vì chỉ xét thứ tự vào.",
+            why: "LFU chống việc một lần scan lớn đẩy bay key hot, điều LRU không làm được.",
           },
         ],
       },
@@ -46,7 +46,7 @@ BK.topic({
           },
           {
             cells: ["Việc khác ngoài cache", "Rate limiter, leaderboard, distributed lock, geo index, pub/sub."],
-            why: "Redis chạy lệnh tuần tự trên một thread nên mỗi lệnh atomic. Rate limiter dùng `INCR` + `EXPIRE` (counter + TTL); leaderboard dùng sorted set với `ZADD`/`ZRANGE` O(log n); lock dùng `SET NX`; geo index dùng `GEOSEARCH`.",
+            why: "Redis chạy lệnh tuần tự trên một thread nên mỗi lệnh atomic. Rate limiter dùng `INCR` + `EXPIRE` (counter + TTL); leaderboard dùng sorted set (`ZADD` O(log n)); lock dùng `SET NX`; geo index dùng `GEOSEARCH`.",
           },
         ],
       },
@@ -54,8 +54,8 @@ BK.topic({
   ],
   cards: [
     [
-      "Kể các việc Redis làm được ngoài cache.",
-      "Rate limiter, leaderboard (sorted set), distributed lock, geospatial search, pub/sub.",
+      "Đã xoá key sau mỗi lần ghi DB, vì sao vẫn cần TTL?",
+      "Lệnh xoá có thể lỗi, hoặc một lần đọc cũ chạy đua ghi lại bản cũ vào cache. TTL chặn trên thời gian dữ liệu lệch.",
     ],
   ],
 });
