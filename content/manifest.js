@@ -236,6 +236,7 @@
     "content/topics/cs/sec-webhook-signing.js",
     "content/topics/cs/sec-account-abuse.js",
     "content/topics/cs/sec-audit-logging.js",
+    "content/topics/cs/sec-session-lifecycle.js",
     "content/topics/cs/net-ip-subnet-nat.js",
     "content/topics/cs/tools-unix-shell.js",
     "content/topics/code/code-interview-communication.js",
