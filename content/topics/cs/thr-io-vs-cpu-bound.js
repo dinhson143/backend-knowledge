@@ -45,10 +45,6 @@ BK.topic({
       why: "Với I/O-bound, số thread hết trước CPU; đó là lý do có async và virtual thread (https://openjdk.org/jeps/444).",
     },
     {
-      t: "**Mặc định của executor** phản ánh loại tải: thread pool thừa thread cho I/O, process pool bằng số core.",
-      why: "`ThreadPoolExecutor` dùng `min(32, (os.process_cpu_count() or 1) + 4)`, `ProcessPoolExecutor` dùng `os.process_cpu_count()`. +4 giữ ít nhất 5 worker cho I/O, trần 32 tránh dùng quá tài nguyên (https://docs.python.org/3/library/concurrent.futures.html). Từ 3.13 có bản free-threaded nhưng không mặc định.",
-    },
-    {
       t: "**Bẫy container**: `os.cpu_count()` trả CPU **hệ thống**, không phải CPU limit của pod.",
       why: "Pod 2 CPU trên node 64 core vẫn thấy 64, nên pool cỡ `cpu_count()` quá lớn. Sửa bằng `PYTHON_CPU_COUNT`; tài liệu không nói hàm nào đọc cgroup (https://docs.python.org/3/library/os.html). Go 1.25 tự theo CPU limit, không theo CPU request (https://go.dev/doc/go1.25).",
     },
@@ -74,10 +70,6 @@ BK.topic({
           {
             cells: ["`await asyncio.gather(*(client.get(u) for u in urls))`", "Hàng nghìn kết nối, thư viện async", "Một thread giữ mọi kết nối"],
             why: "Event loop dùng epoll chờ nhiều socket. Một lời gọi blocking chặn cả loop.",
-          },
-          {
-            cells: ["`await loop.run_in_executor(proc_pool, render_pdf, data)`", "App async có bước tính nặng", "Loop vẫn phục vụ request khác"],
-            why: "Truyền `None` thì dùng thread pool mặc định, chỉ hợp cho blocking I/O.",
           },
         ],
       },

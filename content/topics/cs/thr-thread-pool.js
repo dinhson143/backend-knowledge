@@ -55,10 +55,6 @@ BK.topic({
       t: "**Dừng pool**: `shutdown(wait=True, cancel_futures=True)` huỷ task chưa bắt đầu, task đang chạy chạy tới hết (từ 3.9).",
       why: "Đây là bước drain của graceful shutdown khi nhận `SIGTERM`.",
     },
-    {
-      t: "**Không pool virtual thread**: mỗi task một cái, giới hạn bằng semaphore (https://openjdk.org/jeps/444).",
-      why: "Pool tồn tại vì platform thread đắt; thread rẻ thì chỉ còn nhu cầu giới hạn.",
-    },
   ],
   sections: [
     {
@@ -108,7 +104,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi cỡ pool thì nói **ba con số**: worker, độ dài queue, hành vi khi đầy, kèm lý do.",
-    "Sự cố OOM hay latency tăng dần: nhắc `newFixedThreadPool` dùng queue không giới hạn.",
   ],
   cards: [
     ["`ThreadPoolExecutor` vượt `corePoolSize` khi nào?", "Chỉ khi queue đầy. Queue vô hạn thì không bao giờ."],
