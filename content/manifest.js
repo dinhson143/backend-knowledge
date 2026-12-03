@@ -85,6 +85,7 @@
     "content/topics/sd/observability.js",
     "content/topics/sd/metric-types-histograms.js",
     "content/topics/sd/structured-logging.js",
+    "content/topics/sd/log-pipeline-retention.js",
     "content/topics/sd/context-propagation.js",
     "content/topics/sd/distributed-tracing.js",
     "content/topics/sd/load-testing.js",
