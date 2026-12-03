@@ -199,6 +199,7 @@
     "content/topics/cloud/devsecops-pipeline.js",
     "content/topics/cloud/vpc-network-cost.js",
     "content/topics/cloud/iac-terraform.js",
+    "content/topics/cloud/aws-iam.js",
     "content/topics/arch/code-architecture.js",
     "content/topics/arch/hexagonal-testing.js",
     "content/topics/arch/system-architecture.js",
