@@ -172,6 +172,7 @@ BK.topic({
         },
         {
           t: "**Hinted handoff** — node thay thế giữ bản ghi kèm gợi ý về node gốc, rồi trả lại khi node gốc sống lại.",
+          why: "Hint chỉ là best-effort; replica lệch lâu hơn cửa sổ hint cần read repair hoặc anti-entropy. Xem Anti-entropy & read repair.",
         },
       ],
     },
