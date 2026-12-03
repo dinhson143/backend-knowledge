@@ -1,7 +1,7 @@
 BK.topic({
   id: "aws-iam",
   track: "cloud",
-  section: "cloud-containers",
+  section: "cloud-aws",
   title: "AWS IAM: Policy, Role & Least Privilege",
   goal: "Giải thích IAM cho phép hay từ chối một request và cấp quyền tối thiểu bằng role",
   needs: ["auth", "devsecops-pipeline"],

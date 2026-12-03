@@ -1,7 +1,7 @@
 BK.topic({
   id: "aws-lambda",
   track: "cloud",
-  section: "cloud-containers",
+  section: "cloud-aws",
   title: "AWS Lambda & Serverless",
   goal: "Chọn Lambda khi hợp và xử lý đúng cold start, concurrency, timeout, retry",
   needs: ["aws-iam", "queue", "ecs-vs-eks"],
