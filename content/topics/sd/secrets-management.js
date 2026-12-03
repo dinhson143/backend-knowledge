@@ -71,7 +71,7 @@ BK.topic({
         },
         {
           t: "**Không đưa secret vào env var hay `ENV`/`ARG` của Dockerfile** khi có cách khác: mount file hoặc nạp từ store vào bộ nhớ.",
-          why: "Env var thường mọi process đọc được và có thể lọt vào log hay dump.",
+          why: "Env var được process con kế thừa, hiện trong `docker inspect` và dễ lọt vào log hay crash dump. `ENV`/`ARG` dùng lúc build còn nằm lại trong image cuối (https://docs.docker.com/build/building/secrets/).",
         },
         {
           t: "CI/CD dùng credential ngắn hạn qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích. Bật quét secret trước commit.",

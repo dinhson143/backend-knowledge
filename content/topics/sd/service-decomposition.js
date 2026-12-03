@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Dấu hiệu tách sai 3**: một thay đổi dữ liệu cần transaction ACID qua nhiều service. Nhóm chức năng đó lại, hoặc chấp nhận saga.",
-      why: "Azure: đôi khi giữ consistency nghĩa là gom chức năng liên quan vào một service, nhưng không phải lúc nào cũng cần strong consistency (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Saga ở bài `pattern-multi-step`.",
+      why: "Azure: đôi khi giữ consistency nghĩa là gom chức năng liên quan vào một service, nhưng không phải lúc nào cũng cần strong consistency (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Saga: xem Bản đồ Multi-step Processes.",
     },
     {
       t: "**Không chắc thì cắt thô trước.** Tách một service làm hai dễ hơn dời chức năng qua lại giữa nhiều service.",
@@ -68,7 +68,7 @@ BK.topic({
   tips: [
     {
       t: "Phỏng vấn: kể tên service theo nghiệp vụ, nói ai sở hữu dữ liệu nào, rồi nói luồng xuyên nhiều service chạy ra sao.",
-      why: "Ranh giới theo nghiệp vụ và dữ liệu có chủ rõ ràng là phần người phỏng vấn kiểm tra. Luồng xuyên nhiều service lộ ra chỗ khó nhất: nhất quán dữ liệu và xử lý lỗi giữa các service.",
+      why: "Luồng xuyên nhiều service lộ ra chỗ khó nhất: nhất quán dữ liệu và xử lý lỗi giữa các service.",
     },
   ],
   cards: [
