@@ -45,7 +45,7 @@ window.ROADMAP = [
       { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus", "pattern-contention"] },
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "command-delivery-ack", "outbox-cdc", "webhook-delivery", "notification-system", "email-deliverability", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "money-ledger", "job-scheduling"] },
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
-      { id: "s3.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["zookeeper-etcd", "temporal"] },
+      { id: "s3.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["zookeeper-etcd", "temporal", "rabbitmq"] },
       { id: "s3.stream-deep", title: "Đào sâu: Stream Processing", optional: true, topics: ["apache-flink", "stream-windowing", "stream-reprocessing"] },
       { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime", "realtime-gateway-scale", "realtime-presence", "pattern-long-tasks"] },
     ] },
