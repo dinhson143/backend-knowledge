@@ -183,4 +183,71 @@ BK.problem({
     },
   ],
   sims: ["realtime"],
+  tiers: [
+    {
+      title: "Gửi tin 1-1 không mất",
+      angle: "Thiết kế tối thiểu: tin đi qua server và có chỗ chờ khi người nhận offline.",
+      points: [
+        "Client gửi tin kèm `clientMsgId` qua WebSocket; server lưu rồi mới ack cho người gửi.",
+        "Redis Pub/Sub chỉ là đường nhanh khi người nhận online; mất tin trên đường này thì inbox bền vẫn còn.",
+      ],
+    },
+    {
+      title: "Hàng trăm triệu kết nối",
+      angle: "Từ đúng sang nhanh: định tuyến, nhóm và media phải scale.",
+      points: [
+        {
+          t: "Tin nhóm ghi vào inbox từng thành viên (fan-out on write), nhóm tối đa 100 người nên chi phí chấp nhận được.",
+          why: "Một lần gửi nhân lên số thành viên, nhưng đọc cực rẻ. Nhóm lớn hơn nhiều thì phải đổi sang fan-out lúc đọc.",
+        },
+        {
+          t: "Pub/Sub dùng sharded Pub/Sub trong Redis Cluster để tin không phát tới mọi node.",
+          why: "Từ Redis 7.0 kênh shard gán vào slot như key, và tin chỉ lan trong một shard (https://redis.io/docs/latest/develop/pubsub/). Pub/Sub thường thì mọi node đều nhận.",
+        },
+        "Media upload thẳng lên object storage bằng URL ký sẵn; tin chỉ mang tham chiếu và khoá giải mã.",
+        "Trạng thái online gộp theo lô và có độ trễ nhỏ, không đẩy từng thay đổi tới mọi người quen.",
+      ],
+    },
+    {
+      title: "Server rớt, mạng chập chờn",
+      angle: "Từ nhanh sang bền: kết nối chết hàng loạt và tin đến sai thứ tự.",
+      points: [
+        {
+          t: "Client kết nối lại với backoff cộng jitter, tránh cả triệu máy cùng quay lại một lúc.",
+          why: "Chat server chết làm mọi kết nối của nó đứt đồng thời. Retry đồng loạt tạo đợt sóng thứ hai đè nốt các server còn lại.",
+        },
+        {
+          t: "Mỗi chat có sequence tăng dần; client thấy hụt số thì xin phần thiếu từ server.",
+          why: "Sequence do server cấp nên không lệ thuộc đồng hồ máy. Reconnect có thể nhận trùng hoặc hụt, sequence giúp phát hiện cả hai.",
+        },
+        "Reconnect thì subscribe kênh trước rồi mới kéo inbox, để tin đến giữa chừng không lọt.",
+      ],
+    },
+    {
+      title: "Mã hoá đầu cuối và lạm dụng",
+      angle: "Từ bền sang an toàn: server không đáng tin để đọc nội dung, và có kẻ gửi spam.",
+      points: [
+        {
+          t: "Mã hoá đầu cuối: server chỉ giữ bản mã và chuyển tiếp, khoá nằm ở thiết bị.",
+          why: "Khoá riêng không rời thiết bị nên server không giải mã được. Hệ quả: server không tìm kiếm hay kiểm duyệt nội dung được.",
+        },
+        "Giới hạn tốc độ gửi theo tài khoản và theo số người lạ mới nhắn, để chặn spam hàng loạt.",
+        "Giữ ít metadata: ai nhắn ai chỉ lưu đến khi giao xong, tối đa 30 ngày.",
+        "Số liệu: độ trễ gửi p99, tuổi tin cũ nhất trong inbox, tỉ lệ ack, số kết nối mỗi server.",
+      ],
+    },
+    {
+      title: "Nhiều thiết bị và chi phí",
+      angle: "Từ an toàn sang tiến hoá: một người nhiều thiết bị, thêm tính năng, tối ưu chi phí.",
+      points: [
+        {
+          t: "Mỗi thiết bị có inbox riêng; tin mã hoá riêng cho từng thiết bị của người nhận.",
+          why: "Thiết bị gửi giữ một phiên mã hoá riêng với từng thiết bị nhận (https://signal.org/docs/specifications/sesame/). Điện thoại và máy tính cùng nhận một tin nhưng bản mã khác nhau. Thêm thiết bị mới thì chỉ nhận tin từ lúc đăng ký.",
+        },
+        "Typing indicator và presence là dữ liệu tạm: không lưu, mất cũng không sao.",
+        "Sửa hoặc xoá tin phát đi như event mới trỏ vào tin gốc, không ghi đè bản đã giao.",
+        "Media hết hạn cùng TTL tin nhắn; media trùng (cùng hash) lưu một lần để giảm chi phí lưu trữ.",
+      ],
+    },
+  ],
 });

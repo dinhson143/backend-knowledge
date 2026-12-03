@@ -166,4 +166,88 @@ BK.problem({
     },
   ],
   sims: ["kafka-delivery", "idem-retry"],
+  tiers: [
+    {
+      title: "Click vào log, số vào bảng",
+      angle: "Thiết kế tối thiểu: ghi nhận click nhanh, advertiser đọc số đã gộp.",
+      points: [
+        "Click Processor ghi event vào Kafka rồi trả 302 ngay, không chờ đếm.",
+        {
+          t: "Một job đếm theo (ad, phút) ghi vào bảng OLAP; dashboard chỉ query bảng này.",
+          why: "Query không bao giờ quét raw. Bảng gộp theo phút chỉ có 1440 dòng mỗi ad mỗi ngày.",
+        },
+        "Mỗi click mang `impressionId` ký HMAC để click không bịa được và mỗi impression tính một lần.",
+      ],
+    },
+    {
+      title: "Peak gấp 10 và ad cực hot",
+      angle: "Từ đúng sang nhanh: ingest và aggregate phải scale theo partition và theo tải lệch.",
+      points: [
+        {
+          t: "Chọn số partition Kafka từ peak mong muốn, vì consumer song song tối đa bằng số partition.",
+          why: "Tăng partition sau này đổi ánh xạ key sang partition nên thứ tự theo key bị xáo. Để dư partition từ đầu rẻ hơn migrate.",
+        },
+        "Gộp hai tầng cho ad hot: đếm cục bộ trên từng partition con, rồi cộng ở tầng sau.",
+        {
+          t: "Ghi OLAP theo lô lớn, không ghi từng dòng; đo consumer lag để tự scale.",
+          why: "ClickHouse tạo một part mỗi lần insert, nên docs khuyên lô tối thiểu 1,000 dòng và tốt nhất 10,000 đến 100,000 dòng (https://clickhouse.com/docs/concepts/features/operations/insert/bulkinserts). Lag tăng liên tục nghĩa là cần thêm consumer.",
+        },
+      ],
+    },
+    {
+      title: "Restart, event muộn, sink trùng",
+      angle: "Từ nhanh sang bền: số vẫn đúng khi stream restart hoặc event đến sai thứ tự.",
+      points: [
+        {
+          t: "Producer dùng `acks=all` và idempotent producer để retry không tạo bản ghi trùng.",
+          why: "`enable.idempotence` mặc định bật từ Kafka 3.0.1, 3.1.1 và 3.2.0 khi không có cấu hình xung đột; bản 3.0.0 và 3.1.0 có lỗi khiến mặc định này không áp dụng. Idempotence cần `acks=all`, và retry do timeout mạng khi đó không ghi trùng vào log (https://kafka.apache.org/32/getting-started/upgrade/).",
+        },
+        {
+          t: "Event muộn: đặt allowed lateness cho window, phần muộn hơn nữa đi side output để batch sửa.",
+          why: "Mặc định allowed lateness bằng 0 và event muộn bị bỏ. Window bắn lại khi có event muộn nên sink phải ghi đè theo khoá (ad, phút), không cộng dồn (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/).",
+        },
+        {
+          t: "Bảng OLAP dùng khoá (ad, phút) và đọc bằng `FINAL` hoặc `argMax` khi cần số khử trùng.",
+          why: "ReplacingMergeTree chỉ khử trùng khi merge nền, thời điểm không đoán trước, nên truy vấn thường vẫn có thể thấy dòng trùng (https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree).",
+        },
+        "Consumer restart đọc lại từ checkpoint hoặc offset; số liệu lệch còn lại do bước đối soát từ S3 sửa.",
+      ],
+    },
+    {
+      title: "Click giả và dữ liệu cá nhân",
+      angle: "Từ bền sang an toàn: kẻ gian bơm click, còn dữ liệu click chứa thông tin người dùng.",
+      points: [
+        {
+          t: "Gắn cờ click không hợp lệ (bot, trùng IP dồn dập) ở luồng riêng, giữ raw và loại khỏi số tính tiền.",
+          why: "Không xoá raw để còn bằng chứng khi advertiser tranh chấp. Quy tắc lọc đổi theo thời gian nên áp lại được lên raw khi rule mới ra.",
+        },
+        "HMAC của `impressionId` có thời hạn và khoá xoay vòng; click quá hạn hoặc sai chữ ký bị từ chối.",
+        {
+          t: "Giới hạn tốc độ click theo IP và theo ad ở Click Processor trước khi ghi Kafka.",
+          why: "Chặn sớm giữ log sạch và rẻ hơn lọc sau.",
+        },
+        "IP và user agent là dữ liệu cá nhân: băm hoặc cắt bớt, và áp thời hạn lưu cho raw.",
+        "Cảnh báo khi độ trễ OLAP so với Kafka vượt ngưỡng hoặc số đối soát lệch quá tỉ lệ cho phép.",
+      ],
+    },
+    {
+      title: "Raw phình và thêm chiều phân tích",
+      angle: "Từ an toàn sang tiến hoá: dữ liệu tích luỹ nhiều năm, schema và chiều số liệu tăng dần.",
+      points: [
+        {
+          t: "S3 raw chuyển dần sang lớp lưu trữ rẻ hơn bằng lifecycle rule, giữ đủ lâu cho đối soát.",
+          why: "Lifecycle chuyển object sang S3 Glacier sau số ngày cấu hình. Lớp Glacier có thời gian lưu tối thiểu nên đừng chuyển dữ liệu còn cần đối soát thường xuyên (https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html).",
+        },
+        {
+          t: "Bảng phút chỉ giữ ít tuần nhờ TTL; bảng giờ và ngày giữ lâu hơn.",
+          why: "TTL của ClickHouse xoá dòng hết hạn trong merge nền. Docs khuyên partition theo cùng mốc ngày hoặc tháng dùng trong TTL để bỏ cả partition (https://clickhouse.com/docs/concepts/features/operations/delete/ttl).",
+        },
+        {
+          t: "Event có trường phiên bản; thêm trường mới theo kiểu tương thích để consumer cũ vẫn đọc được.",
+          why: "Producer và consumer deploy lệch nhau nên schema phải đọc được cả hai chiều. Thiếu bước này, một trường mới làm dừng cả pipeline.",
+        },
+        "Thêm chiều (quốc gia, thiết bị) làm số dòng nhân theo tích cardinality, nên chỉ rollup chiều advertiser thực sự dùng.",
+      ],
+    },
+  ],
 });

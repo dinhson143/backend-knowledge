@@ -68,6 +68,10 @@ BK.topic({
       why: "Chuyển chi phí từ lúc đọc sang lúc ghi. Đáng khi số lần đọc vượt xa số lần ghi.",
     },
     "Replica và cache có thể dùng cùng lúc: cache đỡ hot key, replica đỡ phần đuôi dài đọc rải rác.",
+    {
+      t: "Tách **connection pool riêng** cho writer và reader, trỏ reader vào endpoint cân bằng nhiều replica.",
+      why: "Truy vấn đọc nặng không còn tranh connection với luồng ghi. Mỗi replica thêm vào endpoint không cần đổi code, và health check `SELECT 1` cả hai pool khi khởi động.",
+    },
   ],
   table2Title: "Chọn tầng theo dữ liệu",
   table2: {

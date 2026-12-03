@@ -212,4 +212,74 @@ BK.problem({
     },
   ],
   sims: ["redlock", "durable-replay"],
+  tiers: [
+    {
+      title: "Ghép một chuyến",
+      angle: "Thiết kế tối thiểu: tìm tài xế gần và không gán trùng.",
+      points: [
+        "Vị trí tài xế ghi vào Redis GEO; Matching dùng `GEOSEARCH` lấy tài xế trong bán kính rồi mời lần lượt.",
+        {
+          t: "Trạng thái chuyến `REQUESTED` rồi `ACCEPTED` ghi ở Postgres, mỗi lần chuyển bằng conditional update.",
+          why: "Hai lời nhận đến cùng lúc thì chỉ một bản ghi đổi được. Postgres là nguồn sự thật cho tài xế đang bận.",
+        },
+        "Offer có hạn vài giây; hết hạn thì mời tài xế kế.",
+      ],
+    },
+    {
+      title: "Thành phố đông, hàng trăm nghìn tài xế",
+      angle: "Từ đúng sang nhanh: dữ liệu vị trí nóng theo vùng.",
+      points: [
+        {
+          t: "Shard Redis GEO theo ô địa lý (H3 hoặc geohash thô), để thành phố đông trải ra nhiều node.",
+          why: "Một sorted set chung cho mọi tài xế là một key nóng. Tìm tài xế gần biên ô thì phải truy vấn thêm các ô kề.",
+        },
+        "Xếp hạng ứng viên theo ETA đường thật, đường chim bay chỉ để lọc thô.",
+        {
+          t: "Ghép theo lô vài giây cho cả cụm thay vì tham lam từng chuyến.",
+          why: "Chọn tài xế gần nhất cho chuyến đầu có thể làm chuyến sau thiệt. Gom lô vài giây cho phép tối ưu tổng thời gian chờ, đổi lại mỗi chuyến chờ thêm một chút.",
+        },
+      ],
+    },
+    {
+      title: "Redis mất, Matching chết",
+      angle: "Từ nhanh sang bền: dữ liệu vị trí và tiến độ ghép có thể biến mất.",
+      points: [
+        {
+          t: "Redis GEO mất thì tự dựng lại từ heartbeat: vài giây sau tài xế đã gửi lại vị trí.",
+          why: "Vị trí chỉ có giá trị vài giây nên không cần bền. Trong lúc dựng lại, ghép tạm bằng danh sách tài xế rảnh theo vùng từ lần cuối biết.",
+        },
+        {
+          t: "Lời nhận (`accept`) idempotent theo `rideId` và `driverId`, vì app gửi lại khi mạng chập chờn.",
+          why: "Gửi lại cùng lời nhận phải cho cùng kết quả. Nếu không, tài xế thấy lỗi dù chuyến đã gán đúng.",
+        },
+        "Mất mạng giữa chuyến: app tài xế lưu đệm vị trí và gửi bù khi có mạng để tính cước đúng.",
+      ],
+    },
+    {
+      title: "Vị trí là dữ liệu nhạy cảm",
+      angle: "Từ bền sang an toàn: vị trí lộ hay giả đều gây hại, và vận hành cần thấy rõ.",
+      points: [
+        {
+          t: "Rider chỉ thấy vị trí tài xế khi đã ghép, và vị trí đón làm tròn trước khi lộ.",
+          why: "Vị trí chính xác của tài xế rảnh cho phép theo dõi người. Làm tròn và trễ nhẹ giảm rủi ro mà vẫn đủ để rider thấy xe đang tới.",
+        },
+        "Phát hiện GPS giả: vận tốc phi thực tế, nhảy toạ độ, và đối chiếu với tín hiệu mạng.",
+        "Lịch sử vị trí giữ có thời hạn, truy cập có audit; chỉ chuyến đã kết thúc mới lưu tuyến đường.",
+        "Số liệu vận hành: thời gian ghép p95, tỉ lệ tài xế bỏ offer, số chuyến không ghép được theo vùng.",
+      ],
+    },
+    {
+      title: "Giá theo cung cầu và chi phí",
+      angle: "Từ an toàn sang tiến hoá: thêm sản phẩm mới trên cùng hạ tầng vị trí.",
+      points: [
+        {
+          t: "Giá tăng giờ cao điểm tính theo ô: số yêu cầu chia số tài xế rảnh, làm mượt theo thời gian.",
+          why: "Đổi giá theo từng giây gây giá nhảy loạn. Giá đã báo được khoá trong fare để rider không bị đổi giữa chừng.",
+        },
+        "Đi chung xe cần thêm bước ghép nhiều rider theo tuyến, dùng lại GEO và workflow hiện có.",
+        "Chia hệ thống thành cell theo thành phố để sự cố một vùng không lan, và dữ liệu ở gần người dùng.",
+        "Tuyến đường chi tiết ghi sample thưa vào kho lạnh; Redis chỉ giữ vị trí hiện tại.",
+      ],
+    },
+  ],
 });

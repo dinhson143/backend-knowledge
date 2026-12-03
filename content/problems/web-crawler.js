@@ -196,4 +196,72 @@ BK.problem({
     },
   ],
   sims: ["queue"],
+  tiers: [
+    {
+      title: "Crawl một trang đúng",
+      angle: "Thiết kế tối thiểu: vòng lặp lấy URL, fetch, parse, thêm link mới.",
+      points: [
+        "Vòng lặp: lấy URL từ frontier, fetch HTML, lưu raw, trích text và link, đưa link mới về frontier.",
+        "Kiểm robots.txt trước khi fetch; chuẩn hoá URL rồi mới tra trùng.",
+        "Frontier là queue bền, ack sau khi xử lý xong để crash không mất URL.",
+      ],
+    },
+    {
+      title: "Hàng chục nghìn trang mỗi giây",
+      angle: "Từ đúng sang nhanh: giới hạn là mạng và politeness theo domain.",
+      points: [
+        {
+          t: "Frontier chia queue theo domain, mỗi domain một luồng ra có giãn cách, kèm hàng ưu tiên phía trước.",
+          why: "Một queue chung khiến worker toàn gặp domain đang bị giới hạn. Hàng theo domain cho worker luôn lấy được URL hợp lệ.",
+        },
+        "Fetch bất đồng bộ, giữ kết nối sẵn (keep-alive) và cache DNS theo TTL để giảm chi phí mỗi trang.",
+        "Ưu tiên URL theo độ quan trọng (link vào, độ sâu) để tài nguyên đi vào trang đáng crawl trước.",
+        "Parser scale độc lập theo CPU, crawler theo băng thông.",
+      ],
+    },
+    {
+      title: "Bẫy, lỗi và site chậm",
+      angle: "Từ nhanh sang bền: web đầy trang lỗi, vòng lặp vô hạn và site không hợp tác.",
+      points: [
+        {
+          t: "Chặn spider trap: giới hạn độ sâu, độ dài URL và số URL mỗi domain.",
+          why: "Tham số phiên trong URL sinh ra URL vô hạn mà nội dung giống nhau. Hạn mức mỗi domain giữ crawler không kẹt ở một site.",
+        },
+        "Timeout cho mỗi fetch, giới hạn số lần chuyển hướng và kích thước tải về.",
+        {
+          t: "Gặp 429 hoặc 503 thì tôn trọng `Retry-After`, nếu không có thì lùi dần cho domain đó.",
+          why: "Header `Retry-After` cho biết bao lâu nữa nên thử lại. Lùi theo domain bảo vệ site và tránh bị chặn IP.",
+        },
+      ],
+    },
+    {
+      title: "Crawler lịch sự và an toàn",
+      angle: "Từ bền sang an toàn: crawler vừa có thể gây hại, vừa có thể bị lợi dụng.",
+      points: [
+        {
+          t: "robots.txt cache tối đa 24 giờ; 4xx coi như không có, 5xx coi như cấm toàn bộ.",
+          why: "RFC 9309 nói không nên dùng bản cache quá 24 giờ trừ khi file không truy cập được, 5xx thì phải giả định cấm hoàn toàn (https://www.rfc-editor.org/rfc/rfc9309). Làm đúng giúp tránh khiếu nại từ chủ site.",
+        },
+        "User-Agent nêu rõ tên crawler và trang liên hệ để chủ site biết và báo lỗi được.",
+        {
+          t: "Chặn fetch tới địa chỉ nội bộ sau khi phân giải DNS, và chỉ chấp nhận http, https.",
+          why: "Link độc có thể trỏ hostname về IP nội bộ hoặc metadata của cloud (SSRF). Kiểm IP sau phân giải và sau mỗi lần chuyển hướng.",
+        },
+        "Số liệu: trang mỗi giây, tỉ lệ lỗi theo domain, độ dài frontier, URL vào DLQ.",
+      ],
+    },
+    {
+      title: "Crawl lại và chi phí",
+      angle: "Từ an toàn sang tiến hoá: web đổi liên tục, crawl một lần là chưa đủ.",
+      points: [
+        {
+          t: "Lên lịch crawl lại theo tần suất thay đổi quan sát được, dùng conditional GET với `ETag` hoặc `If-Modified-Since`.",
+          why: "Server trả 304 không kèm nội dung nên tiết kiệm băng thông và lưu trữ. Trang hay đổi crawl dày, trang tĩnh crawl thưa.",
+        },
+        "Phát hiện trang gần trùng bằng simhash để bỏ nội dung lặp, ngoài hash nội dung chính xác.",
+        "Trang cần JavaScript để hiện nội dung chuyển sang pool render riêng, vì đắt gấp nhiều lần fetch thường.",
+        "S3 dùng vòng đời: raw cũ nén rồi chuyển lớp lưu trữ rẻ, giữ text đã trích.",
+      ],
+    },
+  ],
 });

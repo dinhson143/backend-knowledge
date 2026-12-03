@@ -84,6 +84,94 @@ BK.topic({
           t: "**Mức log** có nghĩa thống nhất; không log secret, token, mật khẩu, số thẻ.",
           why: "`ERROR` phải là thứ cần người xem. Log được nhiều người đọc và lưu lâu hơn dữ liệu gốc.",
         },
+        {
+          t: "**Logging contract**: bộ trường cố định, bỏ trường chưa biết, kiểm bằng một spec chung cho mọi ngôn ngữ.",
+          why: "Bộ trường gồm `ts`, `level`, `service`, `env`, `version`, `trace_id`, `span_id`, `route` (dạng template), `status`, `duration_ms`. Bỏ hẳn trường thiếu thay vì ghi `null` hoặc chuỗi rỗng để truy vấn không lẫn. Spec dùng chung để service Java và Python ra cùng schema.",
+        },
+        {
+          t: "**Một dòng tổng kết cho mỗi đơn vị công việc**, kèm `disposition` như `processed`, `retryable`, `poison`, `duplicate`, `rejected`.",
+          why: "Consumer message không có status HTTP, nên disposition thay vai trò đó và cảnh báo được theo loại lỗi. Định danh nhạy cảm như mã thiết bị ghi dưới dạng keyed hash để vẫn nối được các dòng mà không lộ giá trị gốc.",
+        },
+      ],
+    },
+    {
+      title: "Thu thập: app không tự gửi telemetry",
+      points: [
+        {
+          t: "**App chỉ ghi log JSON ra stdout, mở endpoint metric và gửi trace OTLP tới collector.**",
+          why: "Collector chạy cạnh app (agent hoặc DaemonSet) lo gửi tới backend, gắn thêm thuộc tính Kubernetes và chuẩn hóa `level`. Đổi backend log hay trace chỉ sửa cấu hình collector, không build lại app (https://opentelemetry.io/docs/collector/).",
+        },
+        {
+          t: "**Metric thường được kéo (pull)**: Prometheus scrape endpoint của app theo chu kỳ.",
+          why: "Pull cho biết ngay target nào chết vì scrape thất bại, và app không cần biết địa chỉ backend. Port metric nên có tên cố định để cấu hình scrape chung cho mọi service (https://prometheus.io/docs/introduction/faq/).",
+        },
+      ],
+    },
+    {
+      title: "Cardinality: label nào bị cấm",
+      points: [
+        {
+          t: "**Label metric** — chỉ nhận giá trị ít, biết trước: route template, method, nhóm status.",
+          why: "Mỗi tổ hợp label là một time series. Prometheus khuyên giữ cardinality mỗi metric dưới 10 và xem lại nếu vượt 100 (https://prometheus.io/docs/practices/instrumentation/). Nổ series làm tốn RAM và query chậm.",
+        },
+        {
+          t: "**Cấm trong metric label**: tenant id, user id, raw path, command id, trace id, nội dung exception.",
+          why: "Route chưa khớp phải báo một giá trị cố định như `NOT_FOUND`, không báo path thô, vì kẻ gọi sinh được vô hạn path.",
+        },
+        {
+          t: "**Dữ liệu cardinality cao đưa vào log và trace**, lọc bằng truy vấn thay vì label.",
+          why: "Backend log kiểu Loki chỉ lập chỉ mục trên vài label (cluster, namespace, service, env, level); phần còn lại nằm trong body JSON và lọc lúc truy vấn (https://grafana.com/docs/loki/latest/get-started/labels/).",
+        },
+      ],
+    },
+    {
+      title: "RED và PromQL cơ bản",
+      intro: "Mỗi route cần ba số: số request mỗi giây, tỉ lệ lỗi, độ trễ p95.",
+      code: {
+        lang: "promql",
+        lines: [
+          ["sum by (route) (rate(http_server_requests_seconds_count[5m]))", "Rate"],
+          [
+            "sum by (route) (rate(http_server_requests_seconds_count{outcome=\"SERVER_ERROR\"}[5m]))",
+            "Errors: chia cho Rate để ra tỉ lệ",
+          ],
+          [
+            "histogram_quantile(0.95, sum by (le, route) (rate(http_server_requests_seconds_bucket[5m])))",
+            "Duration p95",
+          ],
+        ],
+      },
+      points: [
+        {
+          t: "**Dùng `rate()` cho counter** và `histogram_quantile` trên bucket đã gộp theo `le`.",
+          why: "Counter chỉ tăng nên giá trị thô vô nghĩa, `rate` cho tốc độ trong cửa sổ. Phải giữ nhãn `le` khi `sum by` thì mới tính được quantile (https://prometheus.io/docs/prometheus/latest/querying/functions/). Tên metric ở đây là ví dụ và phải bật histogram bucket thì mới có `_bucket`.",
+        },
+      ],
+    },
+    {
+      title: "Trace qua hop bất đồng bộ",
+      points: [
+        {
+          t: "**Lưu `traceparent` cùng message** trong outbox hoặc header queue, consumer lấy ra làm context cha.",
+          why: "HTTP có header, nhưng hàng đợi không truyền ngữ cảnh tự động. Producer inject `traceparent` vào thuộc tính message, consumer extract để một trace phủ API, queue và worker. Với outbox, cột `traceparent` phải được ghi cùng giao dịch (https://www.w3.org/TR/trace-context/).",
+        },
+        {
+          t: "**Mỗi đơn vị công việc vào là một span SERVER hoặc CONSUMER**; tên span có cardinality thấp.",
+          why: "Tên dạng `METHOD /orders/{id}` (route template), không phải `/orders/42`. Business key như mã đơn đặt vào attribute, không chứa PII. Lỗi bị bắt rồi trả về thất bại phải đặt span status `Error`, nếu không trace trông như thành công (https://opentelemetry.io/docs/specs/semconv/http/http-spans/).",
+        },
+        {
+          t: "**Sampling theo hai tầng**: head giữ theo span cha, collector tail sampling giữ lỗi và trace chậm.",
+          why: "Luật thường dùng: giữ mọi trace lỗi, mọi trace quá ngưỡng chậm, và tỉ lệ nhỏ phần còn lại. Dev lấy 100%, môi trường test tải tăng tỉ lệ theo đợt, production theo luật trên (https://opentelemetry.io/docs/concepts/sampling/).",
+        },
+      ],
+    },
+    {
+      title: "Continuous profiling",
+      points: [
+        {
+          t: "**Profiler lấy mẫu stack liên tục** và vẽ flamegraph theo thời gian và theo version, như tín hiệu thứ tư.",
+          why: "Trace nói chậm ở span nào, flamegraph nói hàm nào tốn CPU trong span đó. Dùng sampling profiler ở tần số thấp cố định trong server đa luồng; bật profiler chi tiết như `cProfile` cho từng request dễ xung đột giữa các thread và tốn tài nguyên. OpenTelemetry mới đang chuẩn hóa profiles (https://opentelemetry.io/docs/concepts/signals/).",
+        },
       ],
     },
   ],

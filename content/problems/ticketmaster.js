@@ -230,4 +230,79 @@ BK.problem({
     },
   ],
   sims: ["seat", "redlock", "isolation", "idem-retry"],
+  tiers: [
+    {
+      title: "Một ghế chỉ bán một lần",
+      angle: "Thiết kế tối thiểu: vòng đời ghế đúng, chưa lo tải.",
+      points: [
+        {
+          t: "Ghế có ba trạng thái `AVAILABLE`, `RESERVED`, `SOLD`; đặt vé tách thành giữ ghế rồi xác nhận.",
+          why: "Giữ chỗ cho khách thời gian điền thẻ mà chưa trừ tiền. Hết hạn giữ thì ghế quay về `AVAILABLE`.",
+        },
+        {
+          t: "Chốt bán bằng `UPDATE ... WHERE status` đúng trạng thái và chỉ tin khi đổi được đúng một dòng.",
+          why: "Điều kiện nằm trong câu lệnh nên kiểm tra và ghi là một bước nguyên tử. Hai người cùng bấm thì một người nhận 0 dòng.",
+        },
+        "Kết quả thanh toán lấy từ webhook của Stripe, không tin lời client báo đã trả tiền.",
+      ],
+    },
+    {
+      title: "Mở bán: tải tăng hàng trăm lần",
+      angle: "Từ đúng sang nhanh: đọc, giữ ghế và lượng người vào đều tăng đột biến.",
+      points: [
+        {
+          t: "Seat map cache ngắn ở CDN hoặc Redis; trạng thái ghế chính xác chỉ kiểm lúc giữ.",
+          why: "Bản cũ vài giây vô hại vì bước giữ ghế luôn kiểm lại. Đổi lại giảm gần hết đọc lên Postgres.",
+        },
+        "Chế độ \"chọn giúp tôi ghế\" phân ghế phía server, để khách khỏi cùng tranh vài ghế đẹp.",
+        "Admit token từ waiting room chỉ cho một lượt vào, và hạn mức admit chỉnh theo số ghế còn.",
+        {
+          t: "Vé đứng (general admission) dùng bộ đếm còn lại thay vì một dòng cho mỗi vé.",
+          why: "Một bộ đếm trừ nguyên tử bằng `UPDATE ... SET remaining = remaining - n WHERE remaining >= n`. Tránh hàng chục nghìn dòng giống nhau.",
+        },
+      ],
+    },
+    {
+      title: "Lock mất và thanh toán lệch",
+      angle: "Từ nhanh sang bền: lock, thanh toán và ghi DB có thể lệch nhau.",
+      points: [
+        {
+          t: "Redis lock chỉ là tối ưu: failover có thể làm mất lock vừa cấp.",
+          why: "Redis nhân bản bất đồng bộ nên lock vừa ghi vào master có thể chưa tới replica được đưa lên thay (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Khi đó hai người cùng giữ một ghế cho tới bước chốt bán.",
+        },
+        "Khách trả tiền nhưng ghế đã mất thì tự động hoàn tiền và báo lý do, không để treo.",
+        {
+          t: "Webhook xử lý idempotent theo event id; lệnh gọi Stripe kèm idempotency key.",
+          why: "Với API v1, Stripe lưu kết quả theo key và trả lại phản hồi cũ khi retry; key có thể bị xoá sau tối thiểu 24 giờ (https://docs.stripe.com/api/idempotent_requests). Webhook trùng cũng không được ghi hai lần.",
+        },
+        "Job quét đơn `PENDING` quá hạn để đối soát với Stripe, vì webhook có thể đến muộn hoặc mất.",
+      ],
+    },
+    {
+      title: "Bot, scalper và vận hành",
+      angle: "Từ bền sang an toàn: người dùng xấu tranh vé và cần theo dõi từng đợt bán.",
+      points: [
+        "Giới hạn số vé mỗi tài khoản và mỗi thẻ; admit token ký số, gắn user và có hạn.",
+        {
+          t: "Phát hiện bot ở waiting room bằng thử thách và tín hiệu thiết bị, trước khi vào luồng giữ ghế.",
+          why: "Chặn ở cửa vào rẻ hơn chặn trong Booking. Bot chiếm ghế rồi để hết hạn làm người thật thấy hết vé.",
+        },
+        "Số liệu cho đợt bán: độ dài hàng chờ, tốc độ admit, tỉ lệ giữ ghế hết hạn, tỉ lệ hoàn tiền.",
+        "Dữ liệu thẻ không chạm hệ thống mình: client gửi thẳng cho Stripe, backend chỉ giữ mã token.",
+      ],
+    },
+    {
+      title: "Nhiều khu vực và chi phí",
+      angle: "Từ an toàn sang tiến hoá: nhiều thị trường, nhiều loại vé, chi phí cho đợt cao điểm.",
+      points: [
+        {
+          t: "Shard Booking theo `event_id`, vì mỗi lượt đặt chỉ chạm một event.",
+          why: "Event hot nằm shard riêng nên không kéo chậm event khác. Giao dịch không bao giờ cắt ngang hai shard.",
+        },
+        "Giá động và gói combo thêm bảng giá theo thời điểm; giá khách thấy được khoá lúc giữ ghế.",
+        "Waiting room là trang tĩnh trên CDN: chi phí tăng theo băng thông, không theo số instance Booking.",
+        "Event đã diễn ra chuyển sang kho lạnh, Elasticsearch chỉ giữ event sắp tới.",
+      ],
+    },
+  ],
 });

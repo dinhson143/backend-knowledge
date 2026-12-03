@@ -212,4 +212,86 @@ BK.problem({
     },
   ],
   sims: ["saga", "idem-retry", "outbox", "durable-replay"],
+  tiers: [
+    {
+      title: "Một intent đi tới kết quả",
+      angle: "Thiết kế tối thiểu: state machine của intent, một lần gọi PSP, một bút toán.",
+      points: [
+        "Intent đi `CREATED → PROCESSING → SUCCEEDED` hoặc `FAILED`; mỗi bước chuyển bằng một lệnh cập nhật có điều kiện trạng thái.",
+        {
+          t: "Merchant gửi `Idempotency-Key` unique để gọi lại không tạo intent thứ hai.",
+          why: "Retry do timeout là chuyện bình thường. Ràng buộc unique của DB đảm bảo hai request cùng key cho ra một intent.",
+        },
+        "Số thẻ chỉ đi vào Card Vault; Payment Service chỉ cầm token.",
+      ],
+    },
+    {
+      title: "10k TPS mà không đua nhau",
+      angle: "Từ đúng sang nhanh: nhiều request đồng thời trên cùng dữ liệu và nhiều việc nền cần chia.",
+      points: [
+        {
+          t: "Partition bảng intent và ledger theo thời gian; shard theo merchant khi một Postgres hết chỗ.",
+          why: "Dữ liệu tiền chỉ ghi thêm, nên partition theo thời gian giúp truy vấn gần đây nhanh và đưa dữ liệu cũ đi nơi khác dễ. Shard theo merchant giữ mọi bút toán của một merchant cùng chỗ.",
+        },
+        {
+          t: "Tránh một dòng số dư nóng cho mỗi merchant: tính số dư từ bút toán, kèm snapshot định kỳ.",
+          why: "Cập nhật một dòng số dư làm mọi giao dịch của merchant lớn xếp hàng chờ khoá. Bút toán chỉ INSERT nên không tranh nhau.",
+        },
+        {
+          t: "Reconciler và webhook dispatcher lấy việc bằng `FOR UPDATE SKIP LOCKED`.",
+          why: "Nhiều worker cùng đọc một bảng việc mà không chặn nhau, vì dòng đang bị khoá được bỏ qua (https://www.postgresql.org/docs/current/sql-select.html). Docs lưu ý cách này cho cái nhìn không nhất quán nên chỉ hợp với bảng kiểu hàng đợi.",
+        },
+        "Gọi PSP có timeout và pool riêng cho từng PSP, để một PSP chậm không chiếm hết thread của cả hệ thống.",
+      ],
+    },
+    {
+      title: "PSP lỗi và event đến lộn xộn",
+      angle: "Từ nhanh sang bền: hệ thống bên ngoài chậm, chết hoặc báo kết quả không theo thứ tự.",
+      points: [
+        {
+          t: "Event từ PSP gửi về được dedupe theo event id và không được giả định thứ tự.",
+          why: "Stripe nói event có thể tới trùng và không đảm bảo thứ tự. Khi event đến sớm hơn dự kiến, hãy lấy lại trạng thái hiện tại của object bằng API thay vì tin thứ tự tới (https://docs.stripe.com/webhooks).",
+        },
+        {
+          t: "PSP chết thì mở circuit breaker; chỉ intent chưa gửi mới chuyển được sang PSP khác.",
+          why: "Intent đã gửi đi mà chưa rõ kết quả có thể đã bị trừ tiền. Gửi sang PSP thứ hai lúc đó là rủi ro charge hai lần, nên phải hỏi lại PSP cũ trước.",
+        },
+        "Hoàn tiền là một saga có bước đền bù, có trạng thái riêng và idempotency key riêng.",
+        "Việc nhiều bước chạy trên durable execution để crash giữa chừng thì chạy tiếp, không làm lại từ đầu.",
+      ],
+    },
+    {
+      title: "Giả mạo, replay và xác thực thêm",
+      angle: "Từ bền sang an toàn: kẻ gian giả PSP, phát lại request, hoặc đổi số tiền.",
+      points: [
+        {
+          t: "Webhook vào và ra đều ký HMAC kèm timestamp; từ chối chữ ký sai hoặc timestamp quá cũ.",
+          why: "Stripe ký bằng HMAC-SHA256 trên timestamp cộng payload, thư viện mặc định chấp nhận lệch 5 phút. Timestamp nằm trong phần ký nên kẻ gian không đổi được để phát lại (https://docs.stripe.com/webhooks).",
+        },
+        "Số tiền và đơn vị lấy từ server, không bao giờ lấy từ client lúc confirm.",
+        {
+          t: "Thêm trạng thái chờ khách xác thực thêm (3-D Secure) giữa `CREATED` và `PROCESSING`.",
+          why: "Thanh toán thẻ có thể cần khách hoàn tất bước xác thực ngoài luồng trước khi charge. Intent đứng yên ở trạng thái chờ này cho tới khi có kết quả xác thực.",
+        },
+        "Khoá API của merchant có phạm vi hẹp, xoay vòng được, và mọi truy cập vào ledger ghi audit.",
+      ],
+    },
+    {
+      title: "Nhiều PSP, tiền tệ và dữ liệu cũ",
+      angle: "Từ an toàn sang tiến hoá: thị trường mở rộng và sổ cái dày lên theo năm.",
+      points: [
+        {
+          t: "Đặt PSP sau một interface chung và chọn theo quy tắc: tỉ lệ thành công, vùng, chi phí.",
+          why: "Thêm PSP mới chỉ là thêm một bộ chuyển đổi. Quy tắc chọn là dữ liệu cấu hình nên đổi được mà không deploy.",
+        },
+        {
+          t: "Lưu số tiền bằng số nguyên theo đơn vị nhỏ nhất của từng tiền tệ, kèm mã tiền tệ.",
+          why: "Stripe cũng dùng đơn vị nhỏ nhất, ví dụ 1099 là 10.99 USD, còn JPY là số nguyên yên (https://docs.stripe.com/currencies). Số thực dấu phẩy động làm bút toán không bao giờ cân chính xác.",
+        },
+        "Đổi tiền ghi tỉ giá tại thời điểm giao dịch vào bút toán, không tính lại về sau.",
+        "Ledger cũ chuyển sang kho lưu trữ nhưng vẫn bất biến và truy vấn được cho kiểm toán.",
+        "Tranh chấp và hoàn trả (chargeback) thêm trạng thái và bút toán mới, không sửa bút toán cũ.",
+      ],
+    },
+  ],
 });

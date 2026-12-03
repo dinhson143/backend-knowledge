@@ -174,4 +174,68 @@ BK.problem({
     },
   ],
   sims: ["kafka-group"],
+  tiers: [
+    {
+      title: "Đếm đúng trên một luồng",
+      angle: "Thiết kế tối thiểu: đếm chính xác và có top K để đọc.",
+      points: [
+        "Mỗi view là một event vào Kafka, key là `videoId`; worker cộng dồn trong RAM theo bucket phút.",
+        {
+          t: "Top K tính ra định kỳ và ghi vào Redis; query chỉ đọc một key.",
+          why: "Tính lúc query phải quét mọi video. Precompute mỗi phút đổi độ tươi vài chục giây lấy query dưới 100ms.",
+        },
+        "All-time giữ riêng một bộ đếm cộng dồn, không cộng lại từ bucket phút.",
+      ],
+    },
+    {
+      title: "Video viral và RAM",
+      angle: "Từ đúng sang nhanh: phân bố lệch và số video khổng lồ.",
+      points: [
+        {
+          t: "Gộp view trước khi vào Kafka (ở edge hoặc client) để partition của video viral không quá tải.",
+          why: "Hàng trăm nghìn event/s cho một video cùng vào một partition là điểm nghẽn. Gộp thành một event mang `+n` giảm hàng nghìn lần.",
+        },
+        {
+          t: "Cửa sổ tháng dùng bucket giờ hoặc ngày để số bucket không phình.",
+          why: "Cửa sổ 1 ngày với bucket phút là 1,440 bucket mỗi video. Bucket thô hơn đổi độ chính xác ở mép cửa sổ lấy bộ nhớ nhỏ.",
+        },
+      ],
+    },
+    {
+      title: "Worker chết, event đến muộn",
+      angle: "Từ nhanh sang bền: crash và event sai thứ tự không được làm lệch số đếm.",
+      points: [
+        {
+          t: "Event đến muộn xếp vào bucket theo thời điểm xảy ra, dùng watermark với độ lệch tối đa đã chọn.",
+          why: "Watermark là mốc tiến độ event time; với `forBoundedOutOfOrderness` nó bằng timestamp lớn nhất đã thấy trừ một khoảng cố định (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/). Event trễ hơn khoảng đó cần quy tắc riêng, ví dụ tính vào bucket hiện tại.",
+        },
+        "Merger chết thì cache giữ kết quả cũ kèm thời điểm tạo; API vẫn trả, cảnh báo khi quá cũ.",
+      ],
+    },
+    {
+      title: "View giả và độ tin cậy",
+      angle: "Từ bền sang an toàn: số view có thể bị thổi phồng và cần chứng minh là đúng.",
+      points: [
+        "Lọc view giả trước khi đếm: giới hạn view mỗi phiên, bỏ bot đã biết, tính một lần mỗi người trong khoảng ngắn.",
+        "Event đếm không mang thông tin định danh người xem; chỉ giữ `videoId`, thời điểm và vùng.",
+        "Theo dõi consumer lag và tuổi của top K trong cache; lag vượt ngưỡng thì cảnh báo trước khi trễ quá một phút.",
+        {
+          t: "Định kỳ so sketch với đếm chính xác trên mẫu để biết sai số thực tế.",
+          why: "Count-Min Sketch chỉ đếm dư, mức dư phụ thuộc kích thước bảng (https://redis.io/docs/latest/develop/data-types/probabilistic/count-min-sketch/). Đo thực tế mới biết có cần tăng kích thước.",
+        },
+      ],
+    },
+    {
+      title: "Chính xác dần và chi phí",
+      angle: "Từ an toàn sang tiến hoá: thêm chiều truy vấn và đổi chính xác lấy chi phí.",
+      points: [
+        {
+          t: "Job batch đêm tính lại đếm chính xác từ log event để sửa số liệu của luồng realtime.",
+          why: "Luồng realtime ưu tiên nhanh nên có thể sai nhẹ (sketch, event muộn). Log Kafka giữ lâu hoặc kho lạnh cho phép tính lại cho đúng.",
+        },
+        "Top K theo vùng hoặc danh mục chạy cùng pipeline, thêm chiều vào key đếm.",
+        "Cân bộ nhớ: đếm chính xác tốn RAM theo số video, sketch cố định; chọn theo sai số cho phép của từng cửa sổ.",
+      ],
+    },
+  ],
 });

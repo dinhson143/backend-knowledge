@@ -125,7 +125,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Hỏi bảo mật Kubernetes thì đi ba lớp: pod làm gì trên node, mạng cho gọi ai, workload cầm quyền gì.", why: "Cách chia này khớp CIS Kubernetes Benchmark và hướng dẫn hardening của NSA/CISA, nên dễ nối sang tiêu chuẩn người phỏng vấn biết (https://www.cisecurity.org/benchmark/kubernetes)." },
+    { t: "Hỏi bảo mật Kubernetes thì đi ba lớp: pod làm gì trên node, mạng cho gọi ai, workload cầm quyền gì.", why: "Cách chia này khớp CIS Kubernetes Benchmark và hướng dẫn hardening của NSA/CISA, nên dễ nối sang tiêu chuẩn người phỏng vấn biết (https://www.cisecurity.org/benchmark/kubernetes, https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF)." },
   ],
   cards: [
     ["Restricted profile đòi những gì ở container?", "Chạy non-root, `allowPrivilegeEscalation: false`, drop ALL capability và seccomp `RuntimeDefault`. Root filesystem chỉ đọc không bắt buộc."],
