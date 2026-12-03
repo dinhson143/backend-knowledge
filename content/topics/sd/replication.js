@@ -163,8 +163,8 @@ BK.topic({
           why: "Hai leader cùng nhận ghi tạo ra hai lịch sử khác nhau, không có cách gộp tự động.",
         },
         {
-          t: "**STONITH** (Shoot The Other Node In The Head) — buộc leader cũ ngừng hẳn, thường bằng cách tắt nguồn, trước khi leader mới nhận ghi.",
-          why: "Không thể chờ leader cũ tự biết mình bị thay, vì nó đang bị cô lập. Tài liệu PostgreSQL cảnh báo hai bên cùng tưởng mình là primary sẽ dẫn tới mất dữ liệu (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
+          t: "**STONITH** (Shoot The Other Node In The Head) — buộc leader cũ ngừng hẳn trước khi leader mới nhận ghi.",
+          why: "Không thể chờ leader cũ tự biết mình bị thay, vì nó đang bị cô lập và không trả lời lệnh; cách thường dùng là cắt điện, hoặc chặn mạng và storage (https://clusterlabs.org/projects/pacemaker/doc/2.1/Pacemaker_Explained/html/fencing.html). Thiếu bước này thì hai bên cùng tưởng mình là primary và mất dữ liệu (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
         },
         {
           t: "**Cách chặn** — tước quyền ghi của leader cũ, hoặc chỉ cho leader được đa số node công nhận ghi.",

@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Chuyển write** — đưa lượt ghi sang shard mới sau cùng.",
-          why: "Xong bước này mới chạy `Reshard complete` và gỡ shard cũ; trước đó vẫn còn đường lui.",
+          why: "Xong bước này mới chạy `Reshard complete` và gỡ shard cũ.",
         },
       ],
     },
