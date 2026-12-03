@@ -285,6 +285,7 @@
     "content/problems/yelp.js",
     "content/problems/google-docs.js",
     "content/problems/payment.js",
+    "content/problems/central-api-gateway.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
