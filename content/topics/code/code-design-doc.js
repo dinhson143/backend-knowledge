@@ -22,7 +22,10 @@ BK.topic({
         cells: ["Goals và non-goals", "Mục tiêu, và những thứ hợp lý nhưng cố ý không làm"],
         why: "Non-goal phải là thứ ai đó có thể muốn, không phải phủ định của goal. Có mục này thì tranh cãi phạm vi kết thúc sớm (https://www.industrialempathy.com/posts/design-docs-at-google/).",
       },
-      ["Design", "Tổng quan rồi chi tiết: sơ đồ context, phác API và lưu trữ"],
+      {
+        cells: ["Design", "Tổng quan rồi chi tiết: sơ đồ context, phác API và lưu trữ"],
+        why: "Doc tập trung vào trade-off nên ít hoặc không có code; chi tiết cài đặt thuộc về tài liệu khác và lỗi thời nhanh (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+      },
       {
         cells: ["Alternatives considered", "Các hướng khác và lý do loại"],
         why: "Tác giả bài \"Design Docs at Google\" xem đây là một trong những mục quan trọng nhất vì nó cho thấy trade-off đã được cân nhắc (https://www.industrialempathy.com/posts/design-docs-at-google/).",
@@ -51,9 +54,14 @@ BK.topic({
       t: "**ADR không bị xoá**: quyết định đảo ngược thì đánh dấu superseded và trỏ tới bản thay thế.",
       why: "Số thứ tự không tái sử dụng, bản cũ giữ lại để người đọc thấy nó từng đúng trong bối cảnh nào (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
     },
+    {
+      t: "**Doc là công cụ tranh luận**, không phải để xin chữ ký: nêu rõ điều chưa chắc và mời phản biện.",
+      why: "Mục đích là bắt vấn đề sớm và lan truyền hiểu biết của người có kinh nghiệm, không phải thủ tục (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+    },
   ],
   tips: [
     "Phỏng vấn senior: nêu một quyết định bạn đã chốt bằng doc, phương án bị loại và vì sao.",
+    "Mở đầu doc bằng đoạn tóm tắt hai ba câu để người bận chỉ cần đọc đoạn đó.",
   ],
   cards: [
     ["Design doc khác ADR thế nào?", "Design doc bàn một thiết kế lớn trước khi làm; ADR ghi ngắn một quyết định đã chốt để tra lại sau."],
