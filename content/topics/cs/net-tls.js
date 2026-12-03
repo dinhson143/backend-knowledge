@@ -51,7 +51,7 @@ BK.topic({
       points: [
         {
           t: "**Chuỗi chứng chỉ** đi từ leaf, qua intermediate, tới CA gốc có sẵn trong trust store.",
-          why: "Server có thể không gửi CA gốc (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2). Lỗi hay gặp: server quên gửi intermediate. Trình duyệt đã cache vẫn chạy, curl hay service backend thì báo lỗi (https://www.rfc-editor.org/rfc/rfc5280#section-6.1).",
+          why: "Server có thể không gửi CA gốc (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.2). Lỗi hay gặp: server quên gửi intermediate. Trình duyệt đã cache vẫn chạy, curl hay service backend thì báo lỗi (https://www.rfc-editor.org/rfc/rfc5280#section-6.1). Cấp, thu hồi chứng chỉ và CT: xem PKI & Certificate Lifecycle.",
         },
         {
           t: "**Kiểm tên miền là bước riêng**: so tên với **subjectAltName**, không dùng Common Name.",
