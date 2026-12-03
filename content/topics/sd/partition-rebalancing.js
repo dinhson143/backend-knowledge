@@ -7,11 +7,11 @@ BK.topic({
   needs: ["sharding", "consistent-hashing"],
   tldr: {
     t: "**Rebalancing** dời partition sang node khác khi cụm đổi cỡ hoặc dữ liệu lệch. Ba chiến lược: **số partition cố định**, partition động, theo số node. **Request routing** chỉ client tới node đang giữ partition.",
-    why: "Cả ba giữ ánh xạ key → partition ổn định và chỉ đổi partition → node, cách phân loại của DDIA chương 6 (Partitioning). `hash(key) mod N` thì khác: N đổi là phần lớn key đổi node. Rebalancing ở đây là dời dữ liệu, khác consumer group rebalance của Kafka chỉ chia lại partition cho consumer.",
+    why: "Cả ba tránh `hash(key) mod N`, nơi N đổi là phần lớn key đổi node; mỗi lần đổi cỡ cụm chỉ một phần dữ liệu phải dời. Chỉ số partition cố định giữ nguyên ánh xạ key → partition, hai cách kia tách partition hoặc cắt lại range. Cách chia ba nhóm theo DDIA chương 6 (Partitioning). Rebalancing ở đây là dời dữ liệu, khác consumer group rebalance của Kafka chỉ chia lại partition cho consumer.",
   },
   story: {
     problem: "Cụm 4 node chia bằng `hash mod N`, thêm node thứ năm thì phần lớn key phải chép sang node khác.",
-    idea: "Gắn key vào partition một lần; thêm node thì dời nguyên partition và cập nhật bảng partition → node.",
+    idea: "Chia dữ liệu thành nhiều phần nhỏ hơn một node; thêm node thì chỉ dời vài phần và cập nhật bảng partition → node.",
     tradeoff: "Phải chọn số hoặc cỡ partition từ đầu, dời dữ liệu tốn băng thông, và client phải biết bảng định tuyến mới.",
   },
   table: {

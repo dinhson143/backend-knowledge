@@ -55,11 +55,11 @@ BK.topic({
         },
         {
           t: "**Chờ upstream có timeout** — đặt giới hạn cho lúc kết nối và lúc chờ đọc response.",
-          why: "nginx mặc định `proxy_connect_timeout 60s` và `proxy_read_timeout 60s`; timeout đọc tính giữa hai lần đọc liên tiếp, không phải cả response. Backend treo thì proxy cắt kết nối thay vì giữ mãi.",
+          why: "nginx mặc định `proxy_connect_timeout 60s` và `proxy_read_timeout 60s`; timeout đọc tính giữa hai lần đọc liên tiếp, không phải cả response (https://nginx.org/en/docs/http/ngx_http_proxy_module.html). Backend treo thì proxy cắt kết nối thay vì giữ mãi.",
         },
         {
           t: "**Buffer response** — proxy đọc nhanh response từ upstream vào buffer rồi trả dần cho client.",
-          why: "nginx mặc định `proxy_buffering on`; response không vừa RAM thì ghi một phần ra file tạm. Nhờ vậy client chậm không giữ kết nối upstream. Tắt buffering thì response chuyển tới client ngay khi nhận, cần cho stream như SSE.",
+          why: "nginx mặc định `proxy_buffering on`; response không vừa RAM thì ghi một phần ra file tạm (https://nginx.org/en/docs/http/ngx_http_proxy_module.html). Nhờ vậy client chậm không giữ kết nối upstream. Tắt buffering thì response chuyển tới client ngay khi nhận, cần cho stream như SSE.",
         },
       ],
     },

@@ -28,7 +28,7 @@ BK.topic({
       ["Bài mới hiện khi nào", "Khi worker đã chép xong vào timeline.", "Ngay lần đọc kế tiếp."],
       {
         cells: ["Tốn tài nguyên ở đâu", "Bộ nhớ timeline, kể cả của user lâu không mở app.", "Query và CPU lúc đọc, nhân theo lượt mở feed."],
-        why: "Hello Interview ước lượng khoảng 200 id mỗi feed, 10 byte mỗi id, tức khoảng 2 KB mỗi user và khoảng 4 TB cho 2 tỷ user.",
+        why: "Hello Interview ước lượng khoảng 200 id mỗi feed, 10 byte mỗi id, tức khoảng 2 KB mỗi user và khoảng 4 TB cho 2 tỷ user (https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed).",
       },
       ["Hợp với", "Tác giả ít follower, feed được đọc nhiều hơn ghi.", "Tác giả rất nhiều follower, hoặc user hiếm khi đọc feed."],
     ],
@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Kiểm tác giả** — tác giả vượt ngưỡng follower thì dừng, không push.",
-          why: "Hello Interview không đưa ngưỡng cố định, chỉ nói ngưỡng chỉnh được theo từng tài khoản. Ngưỡng thấp thì đọc phải merge nhiều, ngưỡng cao thì vẫn có đợt fan-out khổng lồ làm worker tồn đọng.",
+          why: "Ngưỡng là tham số chỉnh theo tải thật, và hybrid chọn push hay pull cho từng tài khoản (https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed). Ngưỡng thấp thì đọc phải merge nhiều, ngưỡng cao thì vẫn có đợt fan-out khổng lồ làm worker tồn đọng.",
         },
         {
           t: "**Lấy follower theo trang** — mỗi trang follower thành một batch ghi riêng.",
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Chép id vào timeline** — thêm id bài vào timeline của từng follower, giữ vài trăm id mới nhất.",
-          why: "Timeline chỉ giữ id nên sửa hay xoá bài không phải sửa hàng triệu bản sao. Với Redis list, cặp `LPUSH` rồi `LTRIM key 0 99` giữ list không quá 100 phần tử và `LTRIM` khi đó là O(1) (https://redis.io/docs/latest/commands/ltrim/).",
+          why: "Timeline chỉ giữ id nên sửa hay xoá bài không phải sửa hàng triệu bản sao. Kho timeline có thể là Redis list hoặc sorted set; với list, cặp `LPUSH` rồi `LTRIM key 0 99` giữ list không quá 100 phần tử và `LTRIM` khi đó là O(1) (https://redis.io/docs/latest/commands/ltrim/).",
         },
       ],
     },
