@@ -33,10 +33,6 @@ BK.topic({
         cells: ["WireGuard (IPv4 / IPv6)", "60 / 80 byte", "1440 / 1420"],
         why: "WireGuard đặt bit DF, nên MTU đặt quá lớn làm gói bị rớt thay vì bị chia nhỏ (https://docs.tigera.io/calico/latest/networking/configuring/mtu).",
       },
-      {
-        cells: ["Trong AWS VPC, ra internet gateway hoặc VPN", "Không áp dụng", "9001 trong VPC; ra internet gateway, VPN chỉ 1500"],
-        why: "Instance đời mới hỗ trợ jumbo frame 9001 trong VPC; traffic qua internet gateway, VPN và giữa region (trừ qua transit gateway) bị giới hạn 1500 (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
-      },
     ],
   },
   sections: [
@@ -47,19 +43,19 @@ BK.topic({
       points: [
         {
           t: "**Handshake trao MSS** — mỗi bên báo MSS theo MTU link của chính nó, không biết các link ở giữa.",
-          why: "MSS option chỉ có trong SYN. Không nhận được option thì IPv4 phải giả định 536, IPv6 là 1220 (https://www.rfc-editor.org/rfc/rfc9293#section-3.7.1).",
+          why: "MSS option chỉ được gửi trong segment SYN (https://www.rfc-editor.org/rfc/rfc9293#section-3.2). Không nhận được option thì IPv4 phải giả định 536, IPv6 là 1220 (https://www.rfc-editor.org/rfc/rfc9293#section-3.7.1).",
         },
         {
           t: "**Gửi gói lớn với bit DF** — bên gửi lấy MTU link đầu tiên làm ước lượng và cấm router chia nhỏ gói.",
-          why: "DF (Don't Fragment) là cờ trong header IPv4 (https://www.rfc-editor.org/rfc/rfc1191). IPv6 không có cờ DF vì mạng IPv6 không chia gói giữa đường (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
+          why: "DF (Don't Fragment) là cờ trong header IPv4 (https://www.rfc-editor.org/rfc/rfc1191). IPv6 không có cờ DF (https://www.rfc-editor.org/rfc/rfc8201) và mạng IPv6 không chia gói giữa đường (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
         },
         {
           t: "**Router hẹp báo ICMP** — router rớt gói quá lớn và gửi về ICMP kèm MTU của chặng kế tiếp.",
-          why: "IPv4 dùng ICMP Destination Unreachable \"Fragmentation Needed\" (type 3, code 4); IPv6 dùng ICMPv6 Packet Too Big (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
+          why: "IPv4 dùng ICMP Destination Unreachable \"Fragmentation Needed\" (type 3, code 4) với trường Next-Hop MTU (https://www.rfc-editor.org/rfc/rfc1191#section-4). IPv6 dùng ICMPv6 Packet Too Big (https://www.rfc-editor.org/rfc/rfc8201).",
         },
         {
           t: "**Bên gửi hạ PMTU** — bên gửi gửi lại bằng segment nhỏ hơn, các gói sau đi qua được.",
-          why: "Bên gửi nhớ PMTU theo từng đích. RFC 1191 khuyên chờ khoảng 10 phút sau lần giảm rồi mới thử tăng lại (https://www.rfc-editor.org/rfc/rfc1191).",
+          why: "Tầng IP gắn mỗi PMTU đã học với một đường đi, thường lưu trong route theo đích (https://www.rfc-editor.org/rfc/rfc1191#section-6.2). RFC 1191 khuyên chờ khoảng 10 phút sau lần giảm rồi mới thử tăng lại.",
         },
         {
           t: "**ICMP bị chặn: black hole** — gói lớn rớt im lặng, TCP gửi lại mãi tới timeout.",
@@ -79,7 +75,7 @@ BK.topic({
           why: "AWS ghi rõ: network ACL chặn ICMP vẫn làm mất phản hồi PMTUD dù security group cho phép (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
         },
         {
-          t: "**MSS clamping** — gateway của tunnel sửa MSS trong SYN xuống vừa PMTU, nên hai đầu tự gửi segment nhỏ.",
+          t: "**MSS clamping** — gateway của tunnel sửa MSS trong SYN xuống vừa PMTU; hai đầu TCP gửi segment nhỏ theo MSS mới.",
           why: "Target `TCPMSS --clamp-mss-to-pmtu` đặt MSS = PMTU trừ 40 (IPv4) hoặc 60 (IPv6). Không chạy đúng khi đường đi và đường về có PMTU khác nhau (https://man7.org/linux/man-pages/man8/iptables-extensions.8.html).",
         },
         {
@@ -92,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Jumbo frame chỉ trong VPC**: chỉ lợi khi cả đường đi hỗ trợ, không dùng cho traffic ra internet.",
-          why: "Gói vượt giới hạn bị chia nhỏ ở thiết bị giữa đường, hoặc bị rớt nếu có DF. AWS khuyên đặt MTU theo route hoặc dùng ENI riêng cho traffic ra ngoài (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
+          why: "AWS: jumbo frame 9001 trong VPC; traffic qua internet gateway, VPN và giữa region (trừ qua transit gateway) chỉ tới 1500. Gói vượt giới hạn bị chia nhỏ ở thiết bị giữa đường, hoặc bị rớt nếu có DF. AWS khuyên đặt MTU theo route hoặc dùng ENI riêng cho traffic ra ngoài (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html).",
         },
       ],
     },

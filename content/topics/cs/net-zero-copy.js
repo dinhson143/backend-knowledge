@@ -48,20 +48,20 @@ BK.topic({
             why: "Đầu vào phải là file hỗ trợ kiểu `mmap`, không phải socket. Mỗi lần gọi chuyển tối đa 0x7ffff000 byte, app phải xử lý lần gửi thiếu (https://man7.org/linux/man-pages/man2/sendfile.2.html).",
           },
           {
-            cells: ["`splice()`", "Copy giữa hai fd, ví dụ proxy socket sang socket", "Không đầu nào là pipe"],
-            why: "`splice()` chuyển dữ liệu giữa hai fd không copy qua user space, nhưng một trong hai phải là pipe (https://man7.org/linux/man-pages/man2/splice.2.html).",
+            cells: ["`splice()`", "Copy qua user space khi chuyển dữ liệu giữa hai fd", "Không đầu nào là pipe"],
+            why: "`splice()` chuyển dữ liệu giữa hai fd không copy qua user space, nhưng một trong hai phải là pipe (https://man7.org/linux/man-pages/man2/splice.2.html). Vì vậy chuyển socket sang socket phải đi qua một pipe trung gian.",
           },
           {
             cells: ["`MSG_ZEROCOPY`", "Copy buffer của app khi `send()`", "Mỗi lần ghi nhỏ hơn khoảng 10 KB"],
             why: "Với buffer nhỏ, chi phí ghim trang nhớ lớn hơn chi phí copy. Phải bật `SO_ZEROCOPY` và không sửa buffer tới khi nhận thông báo hoàn tất qua error queue (https://docs.kernel.org/networking/msg_zerocopy.html).",
           },
           {
-            cells: ["kTLS (TLS trong kernel)", "Mã hoá ở user space, nên `sendfile` chạy được với TLS", "Kernel, thư viện TLS hoặc cipher không hỗ trợ"],
-            why: "Handshake vẫn ở user space; xong thì app trao key cho kernel qua `setsockopt` `TLS_TX`, `TLS_RX`. `sendfile()` trên socket kTLS cắt file thành record tối đa 2^14 byte (https://docs.kernel.org/networking/tls.html).",
+            cells: ["kTLS (TLS trong kernel)", "Mã hoá ở user space; `sendfile` chạy được với TLS", "Kernel, thư viện TLS hoặc cipher không hỗ trợ"],
+            why: "Handshake vẫn ở user space; xong thì app trao key cho kernel qua `setsockopt` `TLS_TX`, `TLS_RX`. `sendfile()` trên socket kTLS cắt file thành record tối đa 2^14 byte (https://docs.kernel.org/networking/tls.html). Danh sách cipher được hỗ trợ trên Nginx: https://www.f5.com/company/blog/nginx/improving-nginx-performance-with-kernel-tls.",
           },
           {
             cells: ["`SO_REUSEPORT`", "Tranh nhau `accept()` trên một listen socket chung", "Worker bị block vẫn nhận kết nối kernel chia cho nó"],
-            why: "Mỗi worker có listen socket riêng cùng port; kernel chia kết nối mới giữa các socket. Có từ Linux 3.9; mọi process bind phải cùng effective UID để chống chiếm port (https://man7.org/linux/man-pages/man7/socket.7.html).",
+            why: "Mỗi worker có listen socket riêng cùng port; kernel chia kết nối mới giữa các socket. Có từ Linux 3.9; mọi process bind phải cùng effective UID để chống chiếm port (https://man7.org/linux/man-pages/man7/socket.7.html). Worker bị block giữ cả kết nối đã được chia cho nó (https://www.f5.com/company/blog/nginx/socket-sharding-nginx-release-1-9-1).",
           },
         ],
       },
@@ -108,7 +108,7 @@ BK.topic({
         },
         {
           t: "**Nginx `backlog` mặc định 511** — trên Linux, nâng `somaxconn` thôi chưa đủ, phải đặt cả `backlog`.",
-          why: "`listen()` lấy số nhỏ hơn giữa `backlog` và `somaxconn` (https://man7.org/linux/man-pages/man2/listen.2.html). Nginx đặt 511 trên các nền không phải FreeBSD, DragonFly, macOS (https://nginx.org/en/docs/http/ngx_http_core_module.html).",
+          why: "`backlog` lớn hơn `somaxconn` bị cắt lặng lẽ về `somaxconn` (https://man7.org/linux/man-pages/man2/listen.2.html). Nginx đặt 511 trên các nền không phải FreeBSD, DragonFly, macOS (https://nginx.org/en/docs/http/ngx_http_core_module.html).",
         },
         {
           t: "**Accept queue tràn**: kernel rớt SYN và tăng `TcpExtListenOverflows`; xem bằng `nstat`.",
