@@ -26,11 +26,11 @@ BK.topic({
         },
         {
           t: "**Validate ngữ nghĩa** — ngoài cú pháp, kiểm schema, khoảng giá trị, ràng buộc giữa các trường; trường lạ là lỗi.",
-          why: "SRE workbook nhắc parse được JSON không bắt được nhiều lỗi, và khuyên không bỏ qua tên trường lạ vì có thể là gõ sai (https://sre.google/workbook/configuration-specifics/). AWS AppConfig chạy validator JSON Schema hoặc Lambda khi gọi `StartDeployment` (https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html).",
+          why: "SRE workbook nhắc parse được JSON không bắt được nhiều lỗi, và khuyên không bỏ qua tên trường lạ vì có thể là gõ sai (https://sre.google/workbook/configuration-specifics/). AWS AppConfig có validator JSON Schema và Lambda; validator Lambda chạy khi gọi `StartDeployment` (https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html).",
         },
         {
           t: "**Đóng thành version bất biến** — mỗi bản có số version; rollback là trỏ lại version cũ.",
-          why: "ConfigMap từ 1.19 đặt được `immutable: true`, và Kustomize gắn suffix theo nội dung vào tên ConfigMap sinh ra (https://kubernetes.io/docs/concepts/configuration/configmap/, https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/). Tên đổi theo nội dung làm pod template đổi, nên Deployment rollout và `rollout undo` mang config cũ về.",
+          why: "ConfigMap từ 1.19 đặt được `immutable: true`, và Kustomize gắn suffix theo nội dung vào tên ConfigMap sinh ra (https://kubernetes.io/docs/concepts/configuration/configmap/ và https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/). Tên đổi theo nội dung làm pod template đổi, nên Deployment rollout; `rollout undo` chỉ mang config cũ về khi ConfigMap cũ chưa bị xoá.",
         },
         {
           t: "**Rollout dần, có bake time** — áp cho một phần nhỏ, theo dõi alarm, rồi mới mở rộng.",
@@ -63,7 +63,7 @@ BK.topic({
             why: "AppConfig là ví dụ: có validator, deployment strategy và rollback theo alarm (https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.html). App vẫn phải có giá trị mặc định khi không gọi được dịch vụ.",
           },
           {
-            cells: ["Control plane đẩy (xDS)", "Có, gần như tức thì.", "Control plane đẩy lại version cũ."],
+            cells: ["Control plane đẩy (xDS)", "Có, ngay khi control plane đẩy.", "Control plane đẩy lại version cũ."],
             why: "Envoy báo ACK hoặc NACK cho từng lần cập nhật, nên control plane biết proxy nào đã nhận version nào (https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol).",
           },
         ],
@@ -85,8 +85,8 @@ BK.topic({
           why: "Dữ liệu quota của Google nhân bản toàn cầu gần như tức thì, nên mọi region crash cùng lúc (https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW). Tốc độ lan của config phải chậm hơn tốc độ phát hiện lỗi.",
         },
         {
-          t: "**Sửa ConfigMap mà Deployment không đổi**: pod cũ chạy config cũ, pod mới chạy config mới.",
-          why: "Helm mô tả đúng trường hợp này: deployment spec không đổi thì app tiếp tục chạy config cũ và cụm ở trạng thái không nhất quán (https://helm.sh/docs/howto/charts_tips_and_tricks/). Debug lúc đó khó vì không có version nào để so.",
+          t: "**Sửa ConfigMap mà Deployment không đổi**: app đọc config lúc khởi động sẽ chạy lệch bản giữa pod cũ và mới.",
+          why: "Helm mô tả đúng trường hợp này: deployment spec không đổi thì app tiếp tục chạy config cũ và cụm ở trạng thái không nhất quán (https://helm.sh/docs/howto/charts_tips_and_tricks/). Đúng với env var, `subPath`, hoặc app chỉ đọc file một lần; pod restart sau đó nhận bản mới còn pod cũ giữ bản cũ.",
         },
         {
           t: "**Lỗi chập chờn cũng do config**: config sinh định kỳ có thể lúc tốt lúc hỏng.",

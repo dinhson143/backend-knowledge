@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**CPU request theo usage thường gặp** — request là trọng số chia CPU khi tranh chấp và là mẫu số của HPA.",
-          why: "Khi nhiều container cùng muốn CPU, container có request lớn hơn được nhiều thời gian CPU hơn (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). HPA tính utilization theo request, nên request phóng đại làm HPA scale muộn.",
+          why: "Khi nhiều container cùng muốn CPU, container có request lớn hơn được nhiều thời gian CPU hơn (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). HPA tính utilization theo request, nên suy ra request phóng đại làm HPA scale muộn hơn.",
         },
         {
           t: "**Memory limit theo đỉnh cộng headroom** — memory request đặt sát limit cho service quan trọng.",
@@ -75,7 +75,7 @@ BK.topic({
           why: "Đây là suy luận từ định nghĩa quota: limit 1 CPU với 4 thread bận có thể hết 100 ms quota sau khoảng 25 ms, rồi đứng yên 75 ms. Metric trung bình theo phút vẫn thấp, còn request đúng lúc đó chịu thêm độ trễ.",
         },
         {
-          t: "**Đo throttling bằng tỉ lệ**: `throttled_periods` chia `periods`, không nhìn CPU usage trung bình.",
+          t: "**Đo throttling bằng tỉ lệ**: số chu kỳ bị throttle chia tổng số chu kỳ, không nhìn CPU usage trung bình.",
           why: "cgroup v2 ghi `nr_periods`, `nr_throttled`, `throttled_usec` trong `cpu.stat` (https://docs.kernel.org/admin-guide/cgroup-v2.html); cAdvisor xuất chúng thành `container_cpu_cfs_periods_total` và `container_cpu_cfs_throttled_periods_total`. Tài liệu chính thức không cho ngưỡng chung; đặt ngưỡng theo SLO latency của service.",
         },
         {
@@ -95,11 +95,11 @@ BK.topic({
         lines: [
           ["sum by (namespace, pod, container) (", "Gộp theo container, vì limit đặt cho từng container."],
           ["  rate(container_cpu_cfs_throttled_periods_total{container!=\"\"}[5m])", "Số chu kỳ bị throttle mỗi giây."],
-          [")", ""],
+          ")",
           ["/", "Chia cho tổng số chu kỳ để ra tỉ lệ 0 tới 1."],
-          ["sum by (namespace, pod, container) (", ""],
-          ["  rate(container_cpu_cfs_periods_total{container!=\"\"}[5m])", "Chỉ có giá trị khi container có CPU limit."],
-          [")", ""],
+          "sum by (namespace, pod, container) (",
+          "  rate(container_cpu_cfs_periods_total{container!=\"\"}[5m])",
+          ")",
         ],
       },
     },
@@ -120,7 +120,7 @@ BK.topic({
         },
         {
           t: "**`GOMEMLIMIT` thấp hơn limit 5–10%**: đây là limit mềm, Go GC cố giữ dưới nó nhưng không cam kết.",
-          why: "Go GC guide khuyên chừa 5–10% headroom cho memory runtime không thấy, và nói rõ memory limit là soft (https://go.dev/doc/gc-guide). Không đặt thì GC chỉ theo `GOGC`, heap có thể chạm limit container trước khi GC chạy.",
+          why: "Go GC guide khuyên chừa 5–10% headroom cho memory runtime không thấy, và nói rõ memory limit là soft (https://go.dev/doc/gc-guide). Guide khuyên dùng memory limit khi Go là chương trình duy nhất trong một vùng memory dành riêng, như container có memory limit.",
         },
         {
           t: "**Memory limit đặt bằng request cho service I/O nặng** để tránh evict oan vì page cache.",
@@ -157,7 +157,7 @@ BK.topic({
         },
         {
           t: "**Không dùng VPA và HPA trên cùng metric** CPU hoặc memory.",
-          why: "HPA tính utilization theo request, VPA lại đổi chính request đó, nên hai vòng điều khiển đẩy nhau (https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/docs/known-limitations.md). Được phép: VPA cho memory và HPA cho CPU, hoặc HPA theo custom metric.",
+          why: "HPA tính utilization theo request, VPA lại đổi chính request đó; tài liệu VPA chỉ ghi luật cấm, phần cơ chế là suy luận (https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/docs/known-limitations.md). Được phép: VPA cho memory và HPA cho CPU, hoặc HPA theo custom metric.",
         },
         {
           t: "**Chặn biên bằng `minAllowed`, `maxAllowed`**, và chọn `controlledValues: RequestsOnly` nếu muốn tự giữ limit.",
@@ -178,7 +178,7 @@ BK.topic({
   cards: [
     [
       "Pod CPU trung bình 30% limit mà p99 latency cao, nghi gì?",
-      "CPU throttling: thread đốt hết quota đầu chu kỳ rồi chờ. Xem tỉ lệ `throttled_periods` trên `periods`, không xem CPU trung bình.",
+      "CPU throttling: thread đốt hết quota đầu chu kỳ rồi chờ. Xem tỉ lệ `nr_throttled` trên `nr_periods`, không xem CPU trung bình.",
     ],
     [
       "JVM trong container 2 GiB, không đặt cờ nào, heap tối đa bao nhiêu?",
