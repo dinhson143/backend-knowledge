@@ -137,6 +137,8 @@
     "content/topics/cloud/k8s-troubleshooting.js",
     "content/topics/cloud/k8s-security.js",
     "content/topics/cloud/image-delivery.js",
+    "content/topics/cloud/devsecops-pipeline.js",
+    "content/topics/cloud/vpc-network-cost.js",
     "content/topics/arch/code-architecture.js",
     "content/topics/arch/system-architecture.js",
     "content/topics/arch/dev-methods.js",
