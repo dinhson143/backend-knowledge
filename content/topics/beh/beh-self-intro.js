@@ -28,7 +28,7 @@ BK.topic({
           },
           {
             cells: ["Điểm nổi bật", "Nêu 1–2 dự án, có số hoặc khó khăn.", "Đi sâu chi tiết kỹ thuật."],
-            why: "Chỉ nói bản tóm tắt để interviewer tự hỏi tiếp; phần sâu để dành cho `beh-project-deep-dive`.",
+            why: "Chỉ nói bản tóm tắt để interviewer tự hỏi tiếp; phần sâu xem Kể sâu về dự án.",
           },
           {
             cells: ["Vì sao hợp", "Nối kinh nghiệm, stack trùng và điểm riêng với vị trí.", "Chuyện không liên quan tới vị trí."],
@@ -44,7 +44,7 @@ BK.topic({
         "**Nền tảng**: “Tôi làm backend 4 năm, hiện ở team thanh toán, lo phần đặt hàng và thông báo.”",
         {
           t: "**Điểm nổi bật**: “Tôi tách gửi thông báo khỏi đặt hàng bằng queue, p99 giảm từ 1,8 s xuống 250 ms.”",
-          why: "Một con số chốt là đủ; interviewer thấy hay thì sẽ hỏi tiếp.",
+          why: "Một con số chốt là đủ; interviewer thấy hay thì sẽ hỏi tiếp. Khi bị hỏi tiếp, kể theo sáu phần ở Kể sâu về dự án.",
         },
         "**Vì sao hợp**: “Vị trí này cần hệ thống event-driven, đúng việc tôi làm hằng ngày.”",
       ],

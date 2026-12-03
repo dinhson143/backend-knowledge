@@ -61,21 +61,26 @@ BK.topic({
   },
   sections: [
     {
-      title: "Ba câu trả lời mẫu (rút gọn)",
+      title: "Cùng ngân hàng chuyện, nhấn đúng tín hiệu",
+      intro: "Chuyện lấy từ ngân hàng ở Khung STAR; ở đây chỉ ghi phần cần nhấn cho từng câu.",
       table: {
-        head: ["Câu hỏi", "Khung trả lời"],
+        head: ["Câu hỏi", "Chuyện chọn", "Nhấn vào"],
         rows: [
           {
-            cells: ["“Kể lần bạn bất đồng với tech lead.”", "Cache hay read replica: đo thử cả hai"],
-            why: "Hỏi rõ lo ngại (dữ liệu cũ), thử 2 ngày trên staging với TTL ngắn. Cache giảm 80% tải đọc ở 3 endpoint, replica thêm sau cho báo cáo; cả hai ý dùng đúng chỗ, không phải “tôi thắng”.",
+            cells: ["“Kể lần bạn bất đồng với tech lead.”", "Cache hay read replica", "Hỏi rõ lo ngại bên kia, đo thử, rồi cam kết"],
+            why: "Kết thúc tốt là mỗi phương án dùng đúng chỗ, không phải “tôi thắng”. Chi tiết kỹ thuật chỉ đủ để người nghe theo kịp.",
           },
           {
-            cells: ["“Kể về một sai lầm của bạn.”", "Migration khoá bảng, checkout lỗi 20 phút"],
-            why: "Rollback, báo sự cố, postmortem không đổ lỗi, rồi đề xuất checklist (cột nullable, backfill theo lô, thêm ràng buộc sau) và review bắt buộc. Hai quý sau hết sự cố: đổi hệ thống, không chỉ “lần sau cẩn thận hơn”.",
+            cells: ["“Kể về một sai lầm của bạn.”", "Migration khoá bảng", "Nhận lỗi, sửa gốc bằng quy trình"],
+            why: "Bản kể STAR đầy đủ của chuyện này: xem Khung STAR. Phần nhấn là thay đổi lâu dài, không phải kỹ thuật migration.",
           },
           {
-            cells: ["“Bạn làm gì khi yêu cầu không rõ?”", "Đối soát không spec: hỏi người dùng thật"],
-            why: "Ngồi với người đối soát tay, viết 5 quy tắc để xác nhận, làm bản đầu một cổng thanh toán trong 1 tuần. Sau 3 vòng phản hồi, đối soát từ 2 ngày còn 2 giờ mỗi tháng.",
+            cells: ["“Bạn làm gì khi yêu cầu không rõ?”", "Báo cáo đối soát không spec", "Hỏi người dùng thật, ghi giả định, giao bản đầu sớm"],
+            why: "Người chấm tìm cách bạn tự định hình việc; con số kết quả chỉ để chốt chuyện.",
+          },
+          {
+            cells: ["“Kể về dự án khó nhất.”", "Tách thông báo khỏi đặt hàng bằng queue", "Quyết định kỹ thuật, cái giá, số trước và sau"],
+            why: "Câu này mở cửa cho đào sâu kiến trúc: xem Kể sâu về dự án.",
           },
         ],
       },
