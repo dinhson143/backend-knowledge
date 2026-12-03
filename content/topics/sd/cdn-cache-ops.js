@@ -32,12 +32,12 @@ BK.topic({
           why: "Lớp giữa này gom request của các edge gần nhau (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html). User trải nhiều vùng thì mỗi regional cache vẫn tự gọi origin một lần cho cùng object.",
         },
         {
-          t: "**Origin shield** là lớp cuối trước origin; mọi vùng đi qua nó.",
-          why: "Request chưa có trong shield được gộp với nhau, có khi chỉ còn một request tới origin. AWS nói shield hợp với user nhiều vùng, origin xử lý ảnh hoặc video tại chỗ, origin on-premises; không hợp nội dung động hoặc ít người đọc (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html).",
+          t: "**Origin shield**, khi bật, là lớp cache cuối cùng trước origin.",
+          why: "Request từ regional cache ở vùng khác đi qua shield; regional cache cùng vùng với shield thì bỏ qua nó. Request chưa có trong shield được gộp với nhau, có khi chỉ còn một request tới origin. AWS nói shield hợp với user nhiều vùng, origin xử lý ảnh hoặc video tại chỗ, origin on-premises; không hợp nội dung động hoặc ít người đọc (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html).",
         },
         {
           t: "**Origin trả response**, CDN lưu theo header và TTL của cache policy.",
-          why: "CloudFront lấy `s-maxage` hoặc `max-age` nhưng kẹp trong khoảng minimum và maximum TTL; không có header thì dùng default TTL, mặc định 24 giờ khi không dùng cache policy (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html). Thiếu `Content-Length` mà kết nối đứt thì có thể lưu object chưa đầy đủ.",
+          why: "CloudFront lấy `s-maxage` hoặc `max-age` nhưng kẹp trong khoảng minimum và maximum TTL; không có header thì dùng default TTL, mặc định 24 giờ khi không dùng cache policy (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html). Thiếu `Content-Length` mà kết nối đứt thì có thể lưu object chưa đầy đủ (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#ResponseCustomDroppedTCPConnections).",
         },
       ],
     },
@@ -59,7 +59,7 @@ BK.topic({
             why: "CloudFront đọc tag từ header do bạn cấu hình, tối đa 50 tag mỗi object, invalidate bằng path có tiền tố `#` (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-by-tags.html). Fastly gọi cơ chế tương tự là surrogate key (https://www.fastly.com/documentation/guides/concepts/cache/purging/).",
           },
           {
-            cells: ["Soft purge", "Đánh dấu stale thay vì xoá, vẫn trả bản cũ khi tải lại", "Purge hàng loạt mà origin yếu"],
+            cells: ["Soft purge (Fastly)","Đánh dấu stale thay vì xoá, vẫn trả bản cũ khi tải lại", "Purge hàng loạt mà origin yếu"],
             why: "Hard purge buộc mọi request kế tiếp về origin; soft purge giữ bản cũ để phục vụ trong lúc tải lại, kể cả khi origin đang sập (https://www.fastly.com/documentation/guides/concepts/cache/purging/).",
           },
         ],
@@ -89,7 +89,7 @@ BK.topic({
         rows: [
           {
             cells: ["Web cache poisoning", "Input ngoài key làm đổi response; bản độc được lưu cho mọi user", "Origin không đọc input ngoài key, hoặc đưa nó vào key"],
-            why: "Ví dụ của James Kettle (2018): header `X-Forwarded-Host` được chèn vào thẻ `meta`, CDN lưu bản có script cho người xem sau (https://portswigger.net/research/practical-web-cache-poisoning). PortSwigger khuyên tắt header không dùng và không nhận GET có body.",
+            why: "Ví dụ của James Kettle (2018): header `X-Forwarded-Host` được chèn vào thẻ `meta`, CDN lưu bản có script cho người xem sau (https://portswigger.net/research/practical-web-cache-poisoning). PortSwigger khuyên tắt header không dùng và không nhận GET có body (https://portswigger.net/web-security/web-cache-poisoning).",
           },
           {
             cells: ["Web cache deception", "URL như `/profile/x.css`: origin trả trang cá nhân, CDN tưởng file tĩnh nên lưu", "`no-store, private` cho response động, rule cache khớp `Content-Type`"],
