@@ -48,6 +48,7 @@ Adding a file = create it + add one line to `FILES` in `content/manifest.js` (ch
 - Multi-line code: a `sections` entry with `code: { lang, lines }`, each line a string or `[line, note]` (D13). Indent with real spaces.
 - `points` prefixes: `"+ "` = added (no badge since D580), `"! "` = correction (no badge since D581; fix the text itself, don't annotate); plain = from the original Miro board.
 - Problem deep dives: bad / good / great = junior / mid / senior.
+- Problem `tiers` (D860, optional): exactly 5 `{ title, angle, points }` — Chạy được, Chịu tải, Chịu lỗi, An toàn và vận hành, Tiến hoá và chi phí; 2–5 points each (string or `{ t, why }`).
 
 ## Simulations
 

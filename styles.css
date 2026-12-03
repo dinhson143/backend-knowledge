@@ -873,3 +873,7 @@ body.hide-why tr.has-why td { padding-bottom: var(--space-3); }
 .small { font-size: var(--step--1); }
 }
 .why-hld .plist > li { padding-bottom: var(--space-2); line-height: 1.65; }
+.tier { margin-bottom: var(--space-3); }
+.tier-n { color: var(--accent); font-weight: 700; margin-right: var(--space-1); }
+.tier-angle { color: var(--muted); margin: 0 var(--space-4) var(--space-3); }
+.tier .plist { margin: 0 var(--space-4) var(--space-3); }

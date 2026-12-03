@@ -374,6 +374,15 @@ Object.values(sims).forEach((s) => {
 });
 Object.values(problems).forEach((p) => {
   p.nfr.forEach((x, i) => { maxS(p.id, `nfr[${i}]`, txt(x), 2); maxS(p.id, `nfr[${i}].why`, whyOf(x), 3); });
+  if (p.tiers) {
+    const T = (m, msg) => at(fileIn(p), `${p.id}.${m}`, msg);
+    if (!Array.isArray(p.tiers) || p.tiers.length !== 5) T("tiers", "phải có đúng 5 cấp");
+    else p.tiers.forEach((t, k) => {
+      if (!t.title || !t.angle) T(`tiers[${k}]`, "thiếu title hoặc angle");
+      if (!Array.isArray(t.points) || t.points.length < 2 || t.points.length > 5) T(`tiers[${k}].points`, "cần 2–5 ý");
+      else t.points.forEach((x, m) => { maxS(p.id, `tiers[${k}].points[${m}]`, txt(x), 2); maxS(p.id, `tiers[${k}].points[${m}].why`, whyOf(x), 5); });
+    });
+  }
   if (Array.isArray(p.hldWhy)) { if (p.hldWhy.length > 5) W_(p.id, "hldWhy", `${p.hldWhy.length} ý > 5`); p.hldWhy.forEach((x, i) => maxS(p.id, `hldWhy[${i}]`, x, 1)); } else maxS(p.id, "hldWhy", p.hldWhy, 4);
   (p.deep || []).forEach((d, i) => d.why && ["bad", "good", "great"].forEach((k) => maxS(p.id, `deep[${i}].why.${k}`, d.why[k], 3)));
 });
