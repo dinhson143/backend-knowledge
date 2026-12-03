@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy được local** — build, chạy test, gọi thử một endpoint; chỗ nào vấp thì ghi vào README.",
-          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Người mới thấy rõ bước thiếu trong tài liệu mà người cũ đã quen bỏ qua, nên ghi lại là đóng góp đầu tiên.",
+          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Google coi tài liệu như code: để cạnh source, có review, và sửa cùng change với code nó mô tả (https://abseil.io/resources/swe-book/html/ch10.html).",
         },
         {
           t: "**Vẽ bản đồ thô** — liệt kê các app, kho dữ liệu và hệ thống ngoài mà codebase gọi tới.",
@@ -30,19 +30,19 @@ BK.topic({
         },
         {
           t: "**Tìm hotspot** — file sửa nhiều nhất trong năm qua là chỗ cần hiểu kỹ trước.",
-          why: "CodeScene tìm hotspot bằng tần suất sửa và chất lượng code; ví dụ của họ có hotspot chiếm 1,2% codebase nhưng nhận 12,5% công sức phát triển (https://codescene.io/docs/guides/technical/hotspots.html). Việc sắp tới của bạn gần như chắc chạm vào đó.",
+          why: "CodeScene tìm hotspot bằng tần suất sửa và chất lượng code; ví dụ của họ có hotspot chiếm 1,2% codebase nhưng nhận 12,5% công sức phát triển và chứa 45% số bug được sửa (https://codescene.io/docs/guides/technical/hotspots.html). Việc sắp tới của bạn gần như chắc chạm vào đó.",
         },
         {
-          t: "**Lần theo một request** — chọn một luồng nghiệp vụ chính, đi từ route tới query bằng debugger hoặc trace.",
-          why: "Một luồng xuyên suốt cho thấy layer, convention, cách xử lý lỗi và transaction cùng lúc. Trace production cho biết hop thật, kể cả hop qua queue mà đọc code dễ bỏ sót.",
+          t: "**Lần theo một request** — chọn một use case chính, đi từ route tới query bằng debugger hoặc trace.",
+          why: "Một đường đi xuyên suốt cho thấy layer, convention, cách xử lý lỗi và transaction cùng lúc. Trace production cho biết hop thật, kể cả hop qua queue mà đọc code dễ bỏ sót (topic Observability).",
         },
         {
           t: "**Đọc test của vùng đó** — test cho biết hành vi được cam kết và các input biên.",
-          why: "Tên test thường là câu mô tả hành vi; test cho edge case lộ ra những luật nghiệp vụ không ghi ở đâu khác. Vùng không có test là vùng phải cẩn thận nhất khi sửa.",
+          why: "Software Engineering at Google viết rằng đọc tên các test method là đủ nắm hệ thống làm những hành vi gì; test rõ ràng là tài liệu và ví dụ dùng (https://abseil.io/resources/swe-book/html/ch12.html). Vùng không có test là vùng phải cẩn thận nhất khi sửa.",
         },
         {
           t: "**Hỏi git vì sao** — với dòng khó hiểu, tìm commit đưa nó vào và đọc PR, ticket đi kèm.",
-          why: "Code cho biết làm gì, commit message và PR cho biết vì sao. Dòng trông thừa thường là bản vá cho một sự cố cũ; xoá nó trước khi biết lý do là gọi lại sự cố đó.",
+          why: "Git yêu cầu commit message giải thích vấn đề, vì sao cách sửa tốt hơn và phương án đã bỏ (https://git-scm.com/docs/SubmittingPatches). Dòng trông thừa thường là bản vá cho một sự cố cũ; xoá nó trước khi biết lý do là gọi lại sự cố đó.",
         },
         {
           t: "**Thử bằng thay đổi nhỏ** — sửa một bug nhỏ hoặc thêm log, chạy test, gửi PR để người cũ review.",
@@ -61,7 +61,7 @@ BK.topic({
           },
           {
             cells: ["Dòng này được chuyển từ file khác sang?", "`git blame -C -C -C <file>`"],
-            why: "`-C` dò dòng chuyển hoặc chép từ file khác; lặp ba lần thì dò trong mọi commit, không chỉ commit hiện tại (https://git-scm.com/docs/git-blame).",
+            why: "Một `-C` dò dòng chép từ file sửa trong cùng commit; hai lần thêm file trong commit tạo ra file; ba lần dò file ở mọi commit (https://git-scm.com/docs/git-blame).",
           },
           {
             cells: ["Commit nào thêm hoặc xoá chuỗi này?", "`git log -S\"tên_hàm\"`"],
@@ -69,14 +69,14 @@ BK.topic({
           },
           {
             cells: ["Hàm này thay đổi qua những commit nào?", "`git log -L :tên_hàm:<file>`"],
-            why: "`-L` lần theo một khoảng dòng hoặc một hàm (tìm theo regex tên hàm) qua lịch sử và in patch (https://git-scm.com/docs/git-log).",
+            why: "`-L` lần theo một khoảng dòng hoặc một hàm, tìm theo regex tên hàm, và in patch (https://git-scm.com/docs/git-log). Mặc định git chỉ nhận dòng bắt đầu bằng chữ cái, `_` hoặc `$` làm đầu hàm; method thụt lề cần `*.py diff=python` trong `.gitattributes` (https://git-scm.com/docs/gitattributes).",
           },
           {
             cells: ["File này trước khi đổi tên có lịch sử gì?", "`git log --follow -- <file>`"],
             why: "`--follow` tiếp tục lịch sử qua lần đổi tên, chỉ dùng được cho một file (https://git-scm.com/docs/git-log).",
           },
           {
-            cells: ["File nào bị sửa nhiều nhất năm qua?", "`git log --since=1.year --format= --name-only | sort | uniq -c | sort -rn`"],
+            cells: ["File nào bị sửa nhiều nhất năm qua?", "`git log --since=1.year --format= --name-only | sort | uniq -c | sort -rn | head`"],
             why: "`--format=` bỏ phần thông tin commit, `--name-only` in tên file đổi trong mỗi commit; đếm số dòng trùng ra tần suất sửa (https://git-scm.com/docs/git-log).",
           },
         ],
@@ -95,7 +95,7 @@ BK.topic({
         },
         {
           t: "**Tin tài liệu hơn code** — docs và comment có thể lỗi thời; code đang chạy và test mới là sự thật.",
-          why: "Tài liệu không có test nào đánh đỏ khi nó sai. Thấy docs lệch code thì sửa docs trong cùng PR.",
+          why: "Theo Software Engineering at Google, tài liệu không có chủ sở hữu sẽ cũ dần và bị bỏ rơi; cách chữa là sửa code và tài liệu trong cùng một change (https://abseil.io/resources/swe-book/html/ch10.html).",
         },
       ],
     },
