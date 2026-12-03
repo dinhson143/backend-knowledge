@@ -7,7 +7,7 @@ BK.topic({
   needs: ["patterns-gof", "concurrency"],
   tldr: {
     t: "Mỗi bài chuẩn bị sẵn: entity chính, pattern then chốt, câu mở rộng hay gặp.",
-    why: "Danh sách lấy từ Hello Interview LLD; trang này chấm năm mặt, trong đó class design và extensibility (nhận yêu cầu mới không phải viết lại) lộ rõ nhất ở câu mở rộng (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction).",
+    why: "Danh sách lấy từ Hello Interview LLD; trang này chấm năm mặt, trong đó class design và extensibility (nhận yêu cầu mới không phải viết lại) lộ rõ nhất ở câu mở rộng (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Bài ngoài danh sách: xem Lời giải LLD: Game bàn cờ theo lượt, Lời giải LLD: Library Management.",
   },
   story: {
     problem: "Gặp bài chưa nghĩ qua thì mất nửa giờ định hình class, bị hỏi “nhiều thang máy?” là đập đi xây lại.",
