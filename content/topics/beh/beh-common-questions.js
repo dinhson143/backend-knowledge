@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-star-stories"],
   tldr: {
     t: "Câu hỏi behavioral gom lại khoảng **mười nhóm**, mỗi nhóm kiểm một tín hiệu. Nhận ra nhóm, chọn chuyện trong ngân hàng, kể STAR nhấn đúng tín hiệu.",
-    why: "Tech Interview Handbook gom câu hỏi phổ biến thành chừng ấy nhóm (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Cùng một chuyện, câu xung đột thì nhấn cách nói chuyện, câu kỹ thuật thì nhấn quyết định.",
+    why: "Mười nhóm là cách site gom danh sách khoảng 30 câu hay gặp của Tech Interview Handbook (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Cùng một chuyện, câu xung đột thì nhấn cách nói chuyện, câu kỹ thuật thì nhấn quyết định.",
   },
   story: {
     problem: "Bị hỏi “bất đồng với manager”, ứng viên kể thiết kế cache rất hay nhưng lạc đề.",

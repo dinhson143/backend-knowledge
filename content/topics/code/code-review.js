@@ -58,7 +58,7 @@ BK.topic({
   ],
   cards: [
     ["Khi nào nên approve một PR chưa hoàn hảo?", "Khi nó chắc chắn làm code tốt hơn; góp ý nhỏ ghi `Nit:` để tác giả tự chọn."],
-    ["Thứ tự xem khi review theo Google eng-practices?", "Design, functionality, complexity, tests, naming, comments, style, documentation."],
-    ["Mốc thời gian trả lời review của Google eng-practices?", "Tối đa một ngày làm việc; không bỏ dở việc đang tập trung để review."],
+    ["Vì sao xem design trước style?", "Design sai thì cả PR phải viết lại và mọi góp ý style thành vô ích; style giao cho linter."],
+    ["Reviewer không hiểu một đoạn code, tác giả nên làm gì?", "Sửa code cho rõ hoặc thêm comment vì sao; giải thích trong thread review thì người đọc sau không thấy."],
   ],
 });

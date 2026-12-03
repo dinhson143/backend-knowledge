@@ -98,6 +98,6 @@ BK.topic({
   cards: [
     ["Thêm tham số bắt buộc vào hàm công khai là thay đổi loại gì theo semver?", "Không tương thích ngược, tăng MAJOR. Muốn MINOR thì cho tham số default."],
     ["Dấu `*` trần trong `def f(a, *, b=1)` để làm gì?", "Buộc `b` truyền bằng tên, nên đổi thứ tự hay thêm tham số không làm sai lời gọi cũ."],
-    ["Parallel change gồm những bước nào?", "Expand: thêm API mới song song. Migrate: chuyển caller. Contract: xoá API cũ."],
+    ["Vì sao đổi kiểu exception ném ra là MAJOR dù chữ ký không đổi?", "Caller đang bắt exception cũ sẽ để lọt lỗi mới; tương thích là về hành vi quan sát được, không chỉ chữ ký."],
   ],
 });
