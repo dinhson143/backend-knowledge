@@ -22,7 +22,7 @@ BK.topic({
       ["`@dataclass`", "Class thường", "Không", "Khi `frozen=True`"],
       { cells: ["`typing.NamedTuple`", "Lớp con của `tuple`", "Không", "Có"], why: "Bản có kiểu của `collections.namedtuple` nên index và unpack như tuple, `p[0] == p.x` (https://docs.python.org/3/library/typing.html)." },
       { cells: ["`TypedDict`", "`dict` thường", "Không, chỉ type checker", "Không"], why: "Gọi `User(id=\"x\")` trả về dict, không lỗi (https://peps.python.org/pep-0589/)." },
-      { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Chạy thử trên Pydantic 2.13.4: `id=\"7\"` thành `7`, `id=\"x\"` ném `ValidationError` loại `int_parsing` (https://docs.pydantic.dev/latest/concepts/models/)." },
+      { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Chạy thử trên Pydantic 2.13.4: `id=\"7\"` thành `7`, `id=\"x\"` ném `ValidationError` loại `int_parsing` (https://docs.pydantic.dev/latest/concepts/models/). Đọc config từ env bằng Pydantic: xem Config service: pydantic-settings." },
     ],
   },
   points: [
