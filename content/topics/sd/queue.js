@@ -50,7 +50,7 @@ BK.topic({
           },
           {
             cells: ["Dead Letter Queue", "Message lỗi quá số lần retry sang DLQ, không chặn hàng."],
-            why: "Poison message lỗi mãi, chiếm worker và chặn FIFO phía sau. DLQ giữ lại để debug và replay sau khi fix.",
+            why: "Poison message lỗi mãi, chiếm worker và chặn FIFO phía sau. DLQ giữ lại để debug và replay sau khi fix. Dead letter exchange và delivery-limit trên RabbitMQ: xem RabbitMQ chuyên sâu.",
           },
           {
             cells: ["Backpressure", "Khi consumer chậm hơn producer: giới hạn queue, làm chậm producer hoặc autoscale consumer."],

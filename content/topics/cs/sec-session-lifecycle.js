@@ -86,7 +86,7 @@ BK.topic({
         },
         {
           t: "**Lưu thời điểm và cách xác thực** trong phiên, để quyết định khi nào cần step-up.",
-          why: "NIST: phiên không được coi ở mức cao hơn lần xác thực tạo ra nó (https://pages.nist.gov/800-63-4/sp800-63b/session/). OIDC có claim `auth_time` và tham số `max_age` cho việc này (https://openid.net/specs/openid-connect-core-1_0.html).",
+          why: "NIST: phiên không được coi ở mức cao hơn lần xác thực tạo ra nó (https://pages.nist.gov/800-63-4/sp800-63b/session/). OIDC có claim `auth_time` và tham số `max_age` cho việc này (https://openid.net/specs/openid-connect-core-1_0.html). Xem SAML và SSO doanh nghiệp.",
         },
         {
           t: "**Cho user xem và đăng xuất từng phiên đang mở**, báo khi có đăng nhập mới.",

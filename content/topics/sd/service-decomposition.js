@@ -41,11 +41,11 @@ BK.topic({
   points: [
     {
       t: "Bắt đầu từ **bounded context**: một service không nên trải qua hai bounded context. **Aggregate** thường là ứng viên service tốt.",
-      why: "Aggregate có độ gắn kết cao và là ranh giới persistence (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Service cắt ngang một aggregate thì một thay đổi cần transaction xuyên service.",
+      why: "Aggregate có độ gắn kết cao và là ranh giới persistence (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Service cắt ngang một aggregate thì một thay đổi cần transaction xuyên service. Tìm bounded context cùng domain expert: xem EventStorming tìm Bounded Context.",
     },
     {
       t: "**Dấu hiệu tách sai 1**: hai service luôn phải deploy cùng nhau. Đó là **lockstep change**, mất lợi ích deploy độc lập.",
-      why: "Richardson gọi đây là design-time coupling chặt, làm giảm năng suất (https://microservices.io/patterns/microservices.html).",
+      why: "Richardson gọi đây là design-time coupling chặt, làm giảm năng suất (https://microservices.io/patterns/microservices.html). Thư viện dùng chung chứa model domain cũng gây lockstep; xem Shared Library hay Service riêng?",
     },
     {
       t: "**Dấu hiệu tách sai 2**: hai service gọi nhau liên tục (chatty) cho một thao tác. Hai phần đó có thể thuộc cùng một service.",

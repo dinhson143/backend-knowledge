@@ -45,7 +45,7 @@ BK.topic({
     },
     {
       t: "**Percentile, không phải trung bình** — gộp nhiều máy bằng **histogram**, không trung bình p99.",
-      why: "Trung bình che đuôi chậm: request điển hình ~50ms nhưng 5% chậm gấp ~20 lần (https://sre.google/sre-book/service-level-objectives/). Percentile không cộng được; cộng bucket mọi instance rồi mới `histogram_quantile` (https://prometheus.io/docs/practices/histograms/).",
+      why: "Trung bình che đuôi chậm: request điển hình ~50ms nhưng 5% chậm gấp ~20 lần (https://sre.google/sre-book/service-level-objectives/). Percentile không cộng được; cộng bucket mọi instance rồi mới `histogram_quantile` (https://prometheus.io/docs/practices/histograms/). Xem Loại metric và histogram.",
     },
     {
       t: "**SLI, SLO, SLA** — SLI là số đo, SLO là mục tiêu, SLA là SLO kèm hậu quả như hoàn tiền.",

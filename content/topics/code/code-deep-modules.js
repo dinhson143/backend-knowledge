@@ -32,7 +32,7 @@ BK.topic({
     },
     {
       t: "**Information hiding** — mỗi module giấu một quyết định thiết kế.",
-      why: "Nếu cùng một quyết định (định dạng file, thứ tự bước) lộ ra ở hai module thì đó là information leakage: đổi một chỗ phải sửa chỗ kia. Cách sửa là gộp chúng hoặc tách thêm module giữ riêng quyết định đó.",
+      why: "Nếu cùng một quyết định (định dạng file, thứ tự bước) lộ ra ở hai module thì đó là information leakage: đổi một chỗ phải sửa chỗ kia. Cách sửa là gộp chúng hoặc tách thêm module giữ riêng quyết định đó. Gọi tên từng loại phụ thuộc: xem Coupling, Cohesion & Connascence.",
     },
     {
       t: "**Kéo độ phức tạp xuống** — module tự xử lý trường hợp khó thay vì đẩy cho người gọi.",
