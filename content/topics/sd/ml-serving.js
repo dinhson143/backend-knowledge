@@ -30,7 +30,7 @@ BK.topic({
   points: [
     {
       t: "**Dynamic batching**: gom nhiều request đang chờ vào một batch, gọi model một lần cho cả batch.",
-      why: "`@serve.batch` của Ray Serve xếp request vào hàng đợi rồi gọi hàm với một danh sách, và hàm phải trả danh sách cùng độ dài. Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+      why: "`@serve.batch` của Ray Serve xếp request vào hàng đợi rồi gọi hàm với một danh sách, và hàm phải trả danh sách cùng độ dài. Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html). Với LLM, xem LLM Inference: KV Cache & Batching.",
     },
     {
       t: "**Hai nút chỉnh**: `max_batch_size` và `batch_wait_timeout_s`. Hết thời gian chờ thì gửi batch dở.",
