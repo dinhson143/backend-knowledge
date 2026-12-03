@@ -45,7 +45,10 @@ BK.topic({
       t: "**Cập nhật mô tả** trước khi merge nếu review làm đổi nội dung.",
       why: "Change thường đổi trong lúc review nên mô tả cũ dễ lệch với code thực tế (https://google.github.io/eng-practices/review/developer/cl-descriptions.html).",
     },
-    "**Squash khi merge** chỉ hợp lý nếu PR là một thay đổi logic; PR nhiều bước thì giữ từng commit có nghĩa.",
+    {
+      t: "**Squash khi merge** chỉ hợp lý nếu PR là một thay đổi logic; PR nhiều bước thì giữ từng commit có nghĩa.",
+      why: "Squash gộp cả nhánh thành một commit, mất commit trung gian và tác giả gốc của từng commit. Xem Git: merge, rebase và squash.",
+    },
   ],
   tips: [
     "Tự đọc dòng đầu như một dòng của `git log --oneline`: nếu không hiểu change làm gì thì viết lại.",
