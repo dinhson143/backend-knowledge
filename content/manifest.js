@@ -291,6 +291,7 @@
     "content/problems/sharded-tenant-db.js",
     "content/problems/central-api-gateway.js",
     "content/problems/multi-tenant-auth.js",
+    "content/problems/load-test-platform.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
