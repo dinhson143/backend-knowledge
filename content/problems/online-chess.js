@@ -238,11 +238,11 @@ BK.problem({
         },
         {
           t: "Server kiểm luật, phát hiện chiếu hết và các luật hoà.",
-          why: "Client không đáng tin. Luật hoà gồm lặp ba lần, 50 nước, tự động khi lặp năm lần hoặc 75 nước (FIDE Điều 9, https://handbook.fide.com/chapter/E012023).",
+          why: "Client không đáng tin. Lặp ba lần và 50 nước chỉ hoà khi người chơi đòi; lặp năm lần hoặc 75 nước thì hoà tự động (FIDE Điều 9, https://handbook.fide.com/chapter/E012023).",
         },
         {
           t: "Đồng hồ do server giữ, cộng increment sau mỗi nước.",
-          why: "Server trừ thời gian theo lúc nhận nước và lên lịch timer cho deadline của bên đang đi. Hết giờ mà đối thủ không thể chiếu hết thì là hoà.",
+          why: "Server trừ thời gian theo lúc nhận nước và lên lịch timer cho deadline của bên đang đi.",
         },
         "Ghép cặp đơn giản: hàng chờ FIFO theo thể thức.",
       ],
@@ -260,10 +260,6 @@ BK.problem({
           why: "Tìm đối thủ là truy vấn khoảng score trên `ZADD`/`ZRANGE` (https://redis.io/docs/latest/commands/zadd/). Khoảng chấp nhận nới dần theo thời gian chờ để đổi chất lượng ván lấy thời gian chờ.",
         },
         {
-          t: "Lấy cặp bằng Lua script atomic để không ai vào hai ván.",
-          why: "Đọc rồi xoá ở hai lệnh riêng để hở cửa cho hai matchmaker cùng chọn một người.",
-        },
-        {
           t: "Move log phân mảnh theo `game_id`; mỗi ván nằm trọn một shard.",
           why: "67.000 câu ghi bền mỗi giây vượt sức một node DB. Mọi nước của một ván cùng shard nên khoá `(game_id, ply)` vẫn kiểm được trong một câu ghi (xem Sharding & Partitioning).",
         },
@@ -277,10 +273,6 @@ BK.problem({
       title: "Rớt mạng và server chết giữa ván",
       angle: "Giờ hỏi chuyện gì xảy ra khi kết nối, game server hoặc timer hỏng.",
       points: [
-        {
-          t: "Ghi nước bền theo `(game_id, ply)` rồi mới ack và phát.",
-          why: "Phát trước khi ghi thì server chết để lại một nước đối thủ đã thấy mà DB không có. Khoá ply làm lần gửi lại idempotent.",
-        },
         {
           t: "Vào lại bằng `lastPly`; đồng hồ vẫn chạy khi rớt mạng.",
           why: "Server gửi đủ nước còn thiếu và thời gian hiện tại. Quá một khoảng chờ mà chưa vào lại thì đối thủ được nhận thắng hoặc hoà tuỳ thế cờ.",
@@ -309,7 +301,7 @@ BK.problem({
         },
         {
           t: "Rating Glicko-2 cập nhật qua outbox, xử lý lặp an toàn.",
-          why: "Glicko-2 khởi đầu 1500, RD 350; RD tăng khi lâu không chơi (https://www.glicko.net/glicko/glicko2.pdf). Khoá theo `game_id` để một ván không cộng rating hai lần.",
+          why: "Người mới bắt đầu ở 1500, RD 350, volatility 0,06; RD tăng khi lâu không chơi (https://www.glicko.net/glicko/glicko2.pdf). Glickman tính theo rating period gồm nhiều ván, nên cập nhật sau từng ván là coi mỗi ván một kỳ. Khoá theo `game_id` để một ván không cộng rating hai lần.",
         },
         {
           t: "Metric: độ trễ nước p99, lag theo region, số ván không có chủ.",

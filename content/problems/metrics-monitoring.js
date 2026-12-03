@@ -88,7 +88,7 @@ BK.problem({
           {
             note: "Agent scrape cục bộ, ghi WAL rồi **đẩy lô** mẫu tới distributor.",
             msgs: [["agent", "dist", "remote write 2.000 mẫu"]],
-            detail: "Mẫu của cùng series phải gửi theo thứ tự thời gian; series khác nhau gửi song song được (https://prometheus.io/docs/specs/prw/remote_write_spec/). Agent đọc lại từ WAL nên mạng chập chờn không làm mất mẫu.",
+            detail: "Mẫu của cùng series phải gửi theo thứ tự thời gian; series khác nhau gửi song song được (https://prometheus.io/docs/specs/prw/remote_write_spec/). Agent đọc lại từ WAL nên mạng đứt ngắn, trong thời gian WAL còn giữ, không làm mất mẫu.",
           },
           {
             note: "Distributor kiểm label và **tốc độ ghi của tenant**, rồi băm label để chọn 3 ingester.",
@@ -248,10 +248,6 @@ BK.problem({
         {
           t: "Block 2 giờ lên object storage; ingester chỉ giữ dữ liệu gần đây.",
           why: "Object storage rẻ và bền nên retention dài không phụ thuộc đĩa của ingester. Querier đọc dữ liệu mới từ ingester, dữ liệu cũ từ block.",
-        },
-        {
-          t: "Query frontend chia query theo ngày, cache kết quả; compactor tạo bản 5 phút và 1 giờ.",
-          why: "Dashboard refresh 30 giây chỉ đổi đoạn cuối, phần cũ lấy từ cache.",
         },
         "Ruler chạy riêng, shard theo rule group, để dashboard nặng không làm trễ alert.",
       ],
