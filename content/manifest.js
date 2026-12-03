@@ -28,6 +28,7 @@
     "content/topics/sd/consistent-hashing.js",
     "content/topics/sd/cap.js",
     "content/topics/sd/numbers.js",
+    "content/topics/sd/capacity-estimation.js",
     "content/topics/sd/core-db.js",
     "content/topics/sd/blob.js",
     "content/topics/sd/pattern-blobs.js",
