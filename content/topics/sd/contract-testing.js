@@ -67,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Kiểm cả message bất đồng bộ** — consumer khai báo hình dạng event cần, producer xác minh event mình phát.",
-          why: "Pact gọi đây là message pact, cho kiến trúc tích hợp bất đồng bộ (https://docs.pact.io/getting_started/how_pact_works). Xem `event-driven-architecture`.",
+          why: "Pact gọi đây là message pact, cho kiến trúc tích hợp bất đồng bộ (https://docs.pact.io/getting_started/how_pact_works). Xem Event-Driven Architecture.",
         },
       ],
     },

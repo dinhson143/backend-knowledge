@@ -80,7 +80,7 @@ BK.topic({
       points: [
         {
           t: "**Gắn version tăng dần** cho mỗi bản ghi, chỉ ghi cache khi version mới hơn.",
-          why: "Version đóng vai trò fencing token: sự kiện đến muộn hay request đọc DB chậm mang version cũ nên bị bỏ, không đè lên bản mới. Race xoá và đọc chỉ bị chặn hẳn khi bên ghi upsert bản mới thay vì xoá key. Key đã xoá thì script không còn version để so, nên bản cũ vẫn ghi vào được.",
+          why: "Version đóng vai trò fencing token: sự kiện đến muộn hay request đọc DB chậm mang version cũ nên bị bỏ, không đè lên bản mới. Race xoá và đọc chỉ bị chặn hẳn khi bên ghi upsert bản mới thay vì xoá key; version làm upsert này an toàn. Key đã xoá thì script không còn version để so, nên bản cũ vẫn ghi vào được.",
         },
         {
           t: "**Ghi cache nguyên tử bằng Lua**, không GET rồi SET ở app.",

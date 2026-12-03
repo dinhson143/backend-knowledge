@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Cursor pagination** trả `next_cursor` mờ đục; server dùng keyset `WHERE (created_at, id) < (:a, :b)` kèm thứ tự ổn định.",
-      why: "Offset và cursor so sánh ở topic api-design. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
+      why: "Offset và cursor: xem API Design. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
     },
     {
       t: "**Link header** (`rel=\"next\"`) hoặc field trong body đều chấp nhận được; chọn một và giữ nhất quán.",

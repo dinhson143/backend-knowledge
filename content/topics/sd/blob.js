@@ -60,7 +60,7 @@ BK.topic({
         },
         {
           t: "**Chốt upload** — metadata ở trạng thái chờ, chỉ chuyển sang sẵn sàng khi S3 báo object đã được tạo.",
-          why: "Client có thể upload xong mà không gọi lại backend; S3 Event Notifications phát `s3:ObjectCreated:*` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Multipart bỏ dở vẫn giữ part và tốn dung lượng; lifecycle rule `AbortIncompleteMultipartUpload` dọn chúng sau số ngày đặt trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html).",
+          why: "Client có thể upload xong mà không gọi lại backend; S3 Event Notifications báo object mới, giao at-least-once nên handler phải idempotent (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Multipart bỏ dở vẫn giữ part và tốn dung lượng; lifecycle rule `AbortIncompleteMultipartUpload` dọn chúng sau số ngày đặt trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html).",
         },
       ],
     },

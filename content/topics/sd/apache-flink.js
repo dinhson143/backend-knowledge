@@ -43,7 +43,7 @@ BK.topic({
     },
     {
       t: "**Aligned** checkpoint chờ barrier từ mọi input rồi mới chụp. **Unaligned** cho barrier vượt record đang bay, lưu chúng vào checkpoint, vẫn exactly-once.",
-      why: "Unaligned rút ngắn checkpoint khi backpressure nhưng tăng I/O tới state storage, và chỉ bật được ở chế độ exactly-once (https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/state/checkpointing_under_backpressure/). Bỏ hẳn alignment là chế độ at-least-once: record tới sau barrier vào snapshot rồi bị replay, nên đếm trùng.",
+      why: "Unaligned rút ngắn checkpoint khi backpressure nhưng tăng I/O tới state storage, và chỉ bật được ở chế độ exactly-once (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/fault-tolerance/checkpointing/). Bỏ hẳn alignment là chế độ at-least-once: record tới sau barrier vào snapshot rồi bị replay, nên đếm trùng.",
     },
     {
       t: "**Savepoint** là checkpoint do bạn kích hoạt, không tự hết hạn, dời được, dùng để nâng cấp job hoặc đổi parallelism.",
