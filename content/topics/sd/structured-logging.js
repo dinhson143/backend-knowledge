@@ -19,19 +19,19 @@ BK.topic({
     rows: [
       {
         cells: ["DEBUG", "Chi tiết chỉ cần khi chẩn đoán", "Dev đọc khi điều tra", "Tắt; bật tạm cho một logger"],
-        why: "Định nghĩa mức theo bảng \"When it's used\" của Python logging (https://docs.python.org/3/howto/logging.html). Mức mặc định của root logger là `WARNING`, nên `info` và `debug` không in nếu chưa cấu hình.",
+        why: "Cột \"Nghĩa\" theo bảng \"When it's used\" của Python logging (https://docs.python.org/3/howto/logging.html); cột \"Hành động\" là quy ước thực hành, không trích từ tài liệu đó. Mức mặc định của root logger là `WARNING`, nên `info` và `debug` không in nếu chưa cấu hình.",
       },
       {
         cells: ["INFO", "Xác nhận hệ thống chạy đúng: request xong, job xong", "Không ai bị gọi dậy", "Bật; theo dõi khối lượng theo logger"],
-        why: "INFO là mức có nhiều dòng nhất khi chạy bình thường, nên quyết định phần lớn chi phí lưu trữ. Một dòng tổng kết mỗi request: xem Observability: log, metric, trace.",
+        why: "Khi DEBUG tắt, các mức còn lại chỉ ghi khi có bất thường, nên khối lượng log lúc chạy bình thường đến chủ yếu từ INFO. Một dòng tổng kết mỗi request: xem Observability: log, metric, trace.",
       },
       {
         cells: ["WARNING", "Bất thường nhưng phần mềm vẫn chạy đúng, ví dụ đĩa sắp đầy", "Xem trong giờ làm việc", "Bật"],
-        why: "Python ví dụ WARNING bằng \"disk space low\": chưa hỏng gì nhưng sắp có vấn đề (https://docs.python.org/3/howto/logging.html). Retry thành công ở lần hai thường là WARNING, không phải ERROR.",
+        why: "Python ví dụ WARNING bằng \"disk space low\": chưa hỏng gì nhưng sắp có vấn đề (https://docs.python.org/3/howto/logging.html). Theo định nghĩa đó, retry thành công ở lần hai hợp với WARNING hơn ERROR vì chức năng vẫn làm xong.",
       },
       {
         cells: ["ERROR", "Một chức năng không làm được", "Đếm bằng metric, cảnh báo theo tỉ lệ", "Bật"],
-        why: "Một dòng ERROR không nên tự page người trực: cảnh báo đi từ metric và SLO. ERROR cho lỗi phía client như validate sai làm nhiễu, vì service vẫn chạy đúng.",
+        why: "Quy ước thực hành: một dòng ERROR không tự page người trực, cảnh báo đi từ metric và burn rate của SLO (xem Observability: log, metric, trace). Request sai validate không phải ERROR của service: theo định nghĩa của Python, ERROR là phần mềm không làm được một chức năng (https://docs.python.org/3/howto/logging.html).",
       },
       {
         cells: ["CRITICAL / FATAL", "Chương trình có thể không chạy tiếp", "Xử lý ngay", "Bật"],
@@ -82,11 +82,11 @@ BK.topic({
         },
         {
           t: "**Hash không phải ẩn danh** khi không gian giá trị nhỏ như user id số hay số điện thoại.",
-          why: "OpenTelemetry cảnh báo hash đảo ngược được trên thực tế khi đầu vào nhỏ và đoán được; cân nhắc cắt bớt hoặc bỏ hẳn (https://opentelemetry.io/docs/security/handling-sensitive-data/). Cần nối các dòng log thì dùng keyed hash với key giữ bí mật.",
+          why: "OpenTelemetry cảnh báo hash đảo ngược được trên thực tế khi đầu vào nhỏ và đoán được; cân nhắc cắt bớt hoặc bỏ hẳn (https://opentelemetry.io/docs/security/handling-sensitive-data/). OWASP xếp hash chung với xoá, che, mã hoá là các cách xử lý trước khi ghi, không phải ẩn danh tự động (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
         },
         {
           t: "**Collector redaction là lưới cuối**: processor xoá attribute ngoài allow-list trước khi lưu.",
-          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric không nằm trong danh sách cho phép (https://opentelemetry.io/docs/security/handling-sensitive-data/). Nó không bắt được PII nằm trong message tự do, nên vẫn phải chặn ở code.",
+          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric không nằm trong danh sách cho phép (https://opentelemetry.io/docs/security/handling-sensitive-data/). README của processor mô tả lọc theo key của attribute, cộng regex `blocked_values` cho giá trị của key được phép; message dạng chuỗi tự do không có key để lọc (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/redactionprocessor/README.md).",
         },
       ],
     },
@@ -149,7 +149,7 @@ BK.topic({
     ],
     [
       "Vì sao không chỉ dựa vào redaction ở collector?",
-      "Collector chỉ xoá attribute ngoài allow-list hoặc khớp mẫu đã biết; PII trong message tự do vẫn lọt. Chặn ở code bằng allow-list trường.",
+      "Redaction processor lọc theo key của attribute; PII nằm trong message chuỗi tự do không có key để lọc. Chặn ở code bằng allow-list trường.",
     ],
   ],
 });
