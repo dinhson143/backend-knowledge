@@ -311,7 +311,7 @@ loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js")).forEach((f) 
 const TITLES = [...BK.topics, ...BK.problems, ...BK.sims].map((x) => x.title).filter(Boolean);
 loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js") && f !== "content/glossary.js").forEach((f) => {
   read(f).split(/\r?\n/).forEach((l, i) => {
-    for (const m of l.matchAll(/(?:^|[."(]\s*|^\s*")Xem (?=[A-ZĐ])/g)) {
+    for (const m of l.matchAll(/(?:^|[."(]\s*|^\s*")Xem (?=\p{Lu})/gu)) {
       const rest = l.slice(m.index + m[0].length).replace(/\\"/g, '"');
       if (!TITLES.some((t) => rest.startsWith(t))) at(f, `dòng ${i + 1}`, `"Xem ${rest.slice(0, 40)}…" không khớp title nào`);
     }
