@@ -45,8 +45,8 @@ BK.topic({
       why: "Hỏi một tên trước khi tạo record thì câu trả lời \"không tồn tại\" nằm trong cache, tạo xong vẫn chưa thấy.",
     },
     {
-      t: "DNS chạy **port 53**, UDP trước. Bản gốc giới hạn UDP **512 byte**; dài hơn thì bật bit TC, client hỏi lại qua TCP (https://www.rfc-editor.org/rfc/rfc1035).",
-      why: "EDNS(0) cho client báo nhận được gói UDP lớn hơn 512 byte, giảm số lần phải chuyển TCP (https://www.rfc-editor.org/rfc/rfc6891).",
+      t: "DNS chạy **port 53**, UDP trước. Bản gốc giới hạn UDP **512 byte**; dài hơn thì bật bit TC, client hỏi lại qua TCP.",
+      why: "Giới hạn 512 byte và bit TC ở RFC 1035 (https://www.rfc-editor.org/rfc/rfc1035). EDNS(0) cho client báo nhận được gói UDP lớn hơn 512 byte, giảm số lần phải chuyển TCP (https://www.rfc-editor.org/rfc/rfc6891).",
     },
     {
       t: "**DNS load balancing**: chọn record theo trọng số, độ trễ, sức khoẻ. Route 53 multivalue trả tối đa **8 record khoẻ** ngẫu nhiên (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html).",

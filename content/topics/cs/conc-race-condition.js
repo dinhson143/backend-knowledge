@@ -50,16 +50,13 @@ BK.topic({
     },
     {
       t: "**Bốn cách loại bỏ**: atomic hoá cả chuỗi, không chia sẻ (queue/channel), bất biến, đẩy xuống DB/Redis.",
-      why: "Race cần dữ liệu chung, có ghi, truy cập đồng thời; mỗi cách bỏ một thứ (https://pkg.go.dev/sync/atomic).",
+      why: "Race cần ba thứ: dữ liệu chung, có ghi, truy cập đồng thời. Không chia sẻ hoặc bất biến bỏ hai thứ đầu; atomic hoá hoặc đẩy xuống DB biến cả chuỗi thành một bước không chen được.",
     },
     {
       t: "**Test hiếm khi bắt được.** Xanh 1.000 lần vẫn có thể sai lần 1.001 dưới tải.",
-      why: "`go test -race` chỉ bắt race thực sự xảy ra, tốn 5–10 lần bộ nhớ và 2–20 lần thời gian (https://go.dev/doc/articles/race_detector).",
+      why: "Race chỉ lộ khi thứ tự xen kẽ xấu thật sự xảy ra. Race detector và stress test ở `conc-testing-debugging`.",
     },
-    {
-      t: "**Collection thread-safe vẫn race** với chuỗi `get` rồi `put`. Java có `putIfAbsent`, `computeIfAbsent`; Python thì lock bao cả hai bước.",
-      why: "Collection chỉ hứa từng phương thức (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html). Chọn loại ở `conc-thread-safe-collections` (sắp viết).",
-    },
+    "**Collection thread-safe vẫn race** với chuỗi `get` rồi `put`; dùng method gộp như `computeIfAbsent`. Xem `conc-thread-safe-collections`.",
   ],
   sections: [
     {
@@ -77,7 +74,7 @@ BK.topic({
           },
           {
             cells: ["`if user_id not in sessions: sessions[user_id] = create()`", "Sai: có thể `create()` hai lần", "Check và act tách rời"],
-            why: "Sửa bằng `with lock:` bao cả hai bước. Python không hứa `setdefault` atomic.",
+            why: "Sửa bằng `with lock:` bao cả hai bước. `sessions.setdefault(user_id, create())` an toàn với dict nhưng vẫn gọi `create()` mỗi lần, vì đối số được tính trước (https://docs.python.org/3/builtins/threadsafety.html).",
           },
           {
             cells: ["`UPDATE seats … WHERE id = %s AND user_id IS NULL`, kiểm `rowcount == 1`", "Đúng trên nhiều server", "DB check và act trong một lệnh"],

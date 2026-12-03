@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Số kết nối idle giữ lại", "Bằng tối đa: pool cố định", "Ít: tải tăng là mở kết nối mới"],
-        why: "HikariCP khuyên để pool cố định. Go mặc định chỉ giữ 2 kết nối idle (https://pkg.go.dev/database/sql).",
+        why: "HikariCP khuyên không đặt `minimumIdle` để pool chạy cố định (https://github.com/brettwooldridge/HikariCP). Go mặc định chỉ giữ 2 kết nối idle (https://pkg.go.dev/database/sql).",
       },
     ],
   },
@@ -49,11 +49,7 @@ BK.topic({
     },
     {
       t: "**Không tăng `max_connections` cho xong**: PostgreSQL cấp shared memory theo giá trị này, mỗi kết nối thêm một process.",
-      why: "Pool nhỏ, nhiều thread chờ là chủ ý: một demo của Oracle giảm pool mà response từ khoảng 100 ms còn khoảng 2 ms (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).",
-    },
-    {
-      t: "**Worker vượt số kết nối**: phần dư đứng chờ ở pool.",
-      why: "Ví dụ 200 worker trên 50 kết nối thì 150 worker chờ, như ở `thr-thread-pool`. Chờ ở pool rẻ hơn mở thêm kết nối.",
+      why: "Pool nhỏ, nhiều thread chờ là chủ ý: một demo của Oracle giảm pool từ 2048 xuống 96 kết nối mà response từ khoảng 100 ms còn khoảng 2 ms (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).",
     },
     {
       t: "**Deadlock trong pool**: mỗi thread giữ nhiều kết nối cùng lúc thì pool phải ít nhất `Tn × (Cm − 1) + 1`.",
