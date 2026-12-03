@@ -21,12 +21,12 @@ BK.problem({
       why: "Quét mẫu thô 10 giây của một tháng là hàng trăm nghìn điểm mỗi series. Phải đọc dữ liệu đã tổng hợp sẵn hoặc hạ độ phân giải, chia nhỏ query và cache kết quả.",
     },
     {
-      t: "Alert bắn trong khoảng một phút sau khi điều kiện đúng",
+      t: "Alert bắn trong khoảng một phút sau khi điều kiện đúng đủ thời gian `for`",
       why: "Alert là lý do hệ thống tồn tại, nên đường đánh giá rule phải tách khỏi tải dashboard. Dashboard chấp nhận eventual consistency, alert thì không được im lặng.",
     },
     {
       t: "Số series có trần theo tenant",
-      why: "Mỗi tổ hợp label là một series chiếm RAM ở ingester (https://prometheus.io/docs/practices/naming/#labels). Một deploy thêm label `user_id` có thể làm sập cả cụm, nên giới hạn phải được ép ở đường ghi.",
+      why: "Mỗi tổ hợp label là một series chiếm RAM ở ingester (https://prometheus.io/docs/practices/naming/#labels). Một deploy thêm label `user_id` có thể làm sập cả cụm, nên giới hạn phải được ép ở đường ghi. Cách chọn label: xem đề Pipeline observability cho nền tảng microservice trên Kubernetes.",
     },
   ],
   capacity: "Giả định 50.000 host, mỗi host ~1.000 series active (metric hệ thống và app), lấy mẫu mỗi 10 s: 50 triệu series, 5 triệu mẫu/s. Ở 1,5 byte/mẫu (Prometheus ghi trung bình 1–2 byte): 5.000.000 × 86.400 × 1,5 B ≈ 650 GB/ngày, giữ thô 30 ngày ≈ 19 TB trên object storage; giữ thô 1 năm ≈ 240 TB. Replication 3: 150 triệu bản series trong RAM; nếu mỗi ingester ôm ~1,5 triệu series thì cần ~100 ingester. Alert: 20.000 rule đánh giá mỗi phút ≈ 330 query/s. Dashboard: 2.000 dashboard đang mở × 20 panel, refresh 30 s ≈ 1.300 query/s. Số minh hoạ, không phải số đo.",
@@ -39,13 +39,13 @@ BK.problem({
     "Silence, Notification",
   ],
   api: [
-    "POST /api/v1/push (remote write: protobuf nén snappy) → 2xx | 400 (label sai, vượt trần series) | 429 (vượt tốc độ)",
+    "POST /api/v1/push (remote write: protobuf nén snappy) → 2xx | 4xx (label sai, vượt trần series) | 429 (vượt tốc độ ghi)",
     "GET /api/v1/query_range?query=&start=&end=&step= → matrix",
     "PUT /rules/{namespace} { groups: [{ name, interval, rules: [{ alert, expr, for, labels }] }] }",
     "Ruler → Alertmanager: POST /api/v2/alerts [{ labels, annotations, startsAt, endsAt }]",
   ],
   hldWhy: [
-    "**Distributor** kiểm label và trần theo tenant rồi băm label để chọn ingester, nên một host xấu không làm chết cả cụm.",
+    "**Distributor** kiểm label và trần tốc độ ghi theo tenant rồi băm label để chọn ingester, nên một host xấu không làm chết cả cụm.",
     "**Ingester** giữ khối đang ghi trong RAM kèm WAL, mỗi 2 giờ cắt thành block nén đẩy lên object storage.",
     "**Compactor** gộp block nhỏ và tạo bản hạ độ phân giải, để query dài không phải đọc mẫu thô.",
     "**Query frontend** chia query dài theo ngày, chạy song song và cache kết quả cho dashboard refresh lặp lại.",
@@ -59,7 +59,7 @@ BK.problem({
     context: "Đường ghi, đường đọc dashboard và đường alert dùng chung dữ liệu nhưng tách tải. Để ý ô Ruler đổi từ pending sang firing chỉ sau khi điều kiện đúng đủ thời gian `for`.",
     nodes: [
       { id: "agent", x: 80, y: 70, label: "Agent / host", s: "scrape · WAL" },
-      { id: "dist", x: 270, y: 70, label: "Distributor", s: "kiểm · trần · băm" },
+      { id: "dist", x: 270, y: 70, label: "Distributor", s: "kiểm · 429 · băm" },
       { id: "ing", x: 470, y: 70, label: "Ingester ×N", s: "RAM + WAL" },
       { id: "obj", x: 670, y: 70, label: "Object storage", s: "block 2 giờ" },
       { id: "dash", x: 80, y: 200, label: "Dashboard" },
@@ -91,7 +91,7 @@ BK.problem({
             detail: "Mẫu của cùng series phải gửi theo thứ tự thời gian; series khác nhau gửi song song được (https://prometheus.io/docs/specs/prw/remote_write_spec/). Agent đọc lại từ WAL nên mạng chập chờn không làm mất mẫu.",
           },
           {
-            note: "Distributor kiểm label, **trần theo tenant**, rồi băm label để chọn 3 ingester.",
+            note: "Distributor kiểm label và **tốc độ ghi của tenant**, rồi băm label để chọn 3 ingester.",
             msgs: [
               ["dist", "ing", "series → 3 replica"],
               ["ing", "dist", "2/3 ack", "ok"],
@@ -104,7 +104,7 @@ BK.problem({
             note: "Ingester giữ khối head trong RAM, **mỗi 2 giờ** cắt block nén đẩy lên object storage.",
             msgs: [["ing", "obj", "block 2 giờ", "ok"]],
             set: { obj: "block mới" },
-            detail: "WAL ghi mọi series tới khi block lên object storage, nên crash chỉ cần phát lại WAL (https://grafana.com/docs/mimir/latest/references/architecture/components/ingester/). Compactor sau đó gộp block và tạo bản 5 phút, 1 giờ.",
+            detail: "WAL ghi mọi series tới khi block lên object storage, nên crash chỉ cần phát lại WAL (https://grafana.com/docs/mimir/latest/references/architecture/components/ingester/). Compactor sau đó gộp block; compactor của Thanos còn tạo bản 5 phút và 1 giờ (https://thanos.io/tip/components/compact.md/).",
           },
           {
             note: "Ruler đánh giá rule mỗi phút; điều kiện vừa đúng thì alert chỉ ở **pending**.",
@@ -133,18 +133,22 @@ BK.problem({
         steps: [
           {
             note: "Một deploy thêm label `user_id`: số series của tenant **tăng vọt**.",
-            msgs: [["agent", "dist", "+3 triệu series mới", "err"]],
-            set: { dist: "tenant vượt trần" },
-            bad: ["dist"],
+            msgs: [
+              ["agent", "dist", "+3 triệu series mới", "err"],
+              ["dist", "ing", "series mới của tenant", "err"],
+            ],
+            set: { ing: "tenant vượt trần" },
+            bad: ["ing"],
             detail: "Số series bằng tích số giá trị của các label, nên một label nhiều giá trị nhân cả metric lên. Không chặn thì RAM ingester cạn và mọi tenant cùng chết.",
           },
           {
-            note: "Distributor **từ chối** series vượt trần của tenant đó; tenant khác ghi bình thường.",
+            note: "Ingester **từ chối** series vượt trần của tenant đó, distributor trả 4xx; tenant khác ghi bình thường.",
             msgs: [
-              ["dist", "agent", "4xx: vượt trần series", "warn"],
+              ["ing", "dist", "4xx: vượt trần series", "warn"],
+              ["dist", "agent", "4xx, không retry", "warn"],
               ["dist", "ing", "series cũ vẫn ghi", "ok"],
             ],
-            set: { dist: "chặn series mới" },
+            set: { ing: "chặn series mới" },
             detail: "Vượt `max_global_series_per_user` là lỗi phía client nên phần dư bị bỏ, không retry (https://grafana.com/docs/mimir/latest/manage/mimir-runbooks/). Ở agent, `sample_limit` làm cả lần scrape thất bại khi quá số mẫu.",
           },
           {
@@ -189,7 +193,7 @@ BK.problem({
       great: "Recording rule, block hạ độ phân giải 5 phút và 1 giờ, query frontend chia theo ngày và cache kết quả.",
       why: {
         bad: "Một tháng ở 10 giây là ~260.000 điểm mỗi series, nhân hàng nghìn series mỗi panel. Querier hết RAM trước khi vẽ xong.",
-        good: "Dashboard đọc một series đã tổng hợp thay vì hàng nghìn series gốc (https://prometheus.io/docs/practices/rules/). Nhưng chỉ có tác dụng với query biết trước, query tự do vẫn quét mẫu thô.",
+        good: "Dashboard đọc một series đã tổng hợp thay vì hàng nghìn series gốc (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/). Nhưng chỉ có tác dụng với query biết trước, query tự do vẫn quét mẫu thô.",
         great: "Compactor tạo bản 5 phút cho dữ liệu cũ hơn 40 giờ và 1 giờ cho dữ liệu cũ hơn 10 ngày; downsampling không tiết kiệm chỗ mà tăng tốc query dài (https://thanos.io/tip/components/compact.md/). Query frontend chia query theo 24 giờ, chạy song song và cache phần đã tính (https://grafana.com/docs/mimir/latest/references/architecture/components/query-frontend/).",
       },
     },
@@ -197,7 +201,7 @@ BK.problem({
       q: "Chặn cardinality bùng nổ ở đâu?",
       bad: "Nhận mọi label, xử lý khi RAM đầy.",
       good: "Review danh sách label trước khi merge.",
-      great: "Ép trần nhiều tầng: `sample_limit` mỗi scrape, trần series mỗi tenant ở distributor, relabel bỏ label xấu ở agent.",
+      great: "Ép trần nhiều tầng: relabel bỏ label xấu và `sample_limit` ở agent, trần series mỗi tenant ở ingester.",
       why: {
         bad: "Khi RAM ingester đầy thì mọi tenant cùng mất dữ liệu, kể cả tenant không làm gì sai. Lúc đó tìm ra label gây lỗi cũng cần chính hệ thống đang chết.",
         good: "Bắt được lỗi hiển nhiên nhưng không chặn label có giá trị lấy từ dữ liệu người dùng lúc chạy. Một lỗi lọt qua vẫn làm sập cụm.",
@@ -239,7 +243,7 @@ BK.problem({
       points: [
         {
           t: "Agent remote write tới distributor; distributor băm label để chia series cho ingester.",
-          why: "Băm theo label giữ mọi mẫu của một series ở cùng ingester nên chunk nén liền nhau. Thêm ingester chỉ chuyển một phần token (xem Consistent Hashing).",
+          why: "Mọi mẫu của một series về cùng nhóm ingester nên nén liền nhau. Xem Consistent Hashing.",
         },
         {
           t: "Block 2 giờ lên object storage; ingester chỉ giữ dữ liệu gần đây.",
@@ -247,7 +251,7 @@ BK.problem({
         },
         {
           t: "Query frontend chia query theo ngày, cache kết quả; compactor tạo bản 5 phút và 1 giờ.",
-          why: "Dashboard refresh 30 giây hầu như chỉ đổi đoạn cuối, nên phần cũ lấy từ cache. Query 30 ngày đọc bản 1 giờ thay vì mẫu 10 giây.",
+          why: "Dashboard refresh 30 giây chỉ đổi đoạn cuối, phần cũ lấy từ cache.",
         },
         "Ruler chạy riêng, shard theo rule group, để dashboard nặng không làm trễ alert.",
       ],
@@ -258,7 +262,7 @@ BK.problem({
       points: [
         {
           t: "Replication 3 với quorum 2, replica đặt ở 3 zone khác nhau.",
-          why: "Một node hay cả một zone chết vẫn còn đủ quorum để ghi và đọc (https://grafana.com/docs/mimir/latest/references/architecture/components/ingester/).",
+          why: "Zone-aware replication rải replica của một series sang các zone khác nhau (https://grafana.com/docs/mimir/latest/references/architecture/components/ingester/).",
         },
         {
           t: "Agent đệm bằng WAL và retry có backoff khi nhận 5xx; không retry 4xx.",
@@ -279,8 +283,8 @@ BK.problem({
       angle: "Hệ thống dùng chung nhiều team: một team không được làm sập team khác, và đường alert phải tự bị giám sát.",
       points: [
         {
-          t: "Trần theo tenant: tốc độ ghi (429), số series active (4xx, bỏ phần dư).",
-          why: "Lỗi của một tenant chỉ làm tenant đó mất dữ liệu. Distributor trả 429 khi vượt tốc độ ghi (https://grafana.com/docs/mimir/latest/references/architecture/components/distributor/).",
+          t: "Trần theo tenant: tốc độ ghi ở distributor (429), số series active ở ingester (4xx).",
+          why: "Lỗi của một tenant chỉ làm tenant đó mất dữ liệu (https://grafana.com/docs/mimir/latest/references/architecture/components/distributor/).",
         },
         {
           t: "Dashboard cardinality theo metric và label, báo khi tenant gần trần.",
@@ -299,11 +303,11 @@ BK.problem({
       points: [
         {
           t: "Retention theo độ phân giải: thô vài tuần, 5 phút và 1 giờ lâu hơn.",
-          why: "Downsampling thêm block chứ không thay block thô, nên chỉ tiết kiệm khi rút ngắn retention thô (https://thanos.io/tip/components/compact.md/). Thanos khuyến nghị giữ các mức bằng nhau nếu muốn phóng to dữ liệu cũ.",
+          why: "Downsampling thêm block chứ không thay block thô, nên chỉ tiết kiệm khi rút ngắn retention thô (https://thanos.io/tip/components/compact.md/). Thanos khuyến nghị giữ các mức bằng nhau, nên rút retention thô là đánh đổi mất chi tiết cũ.",
         },
         {
           t: "Tìm metric không ai query hay dùng trong rule, rồi bỏ ở agent.",
-          why: "Phần lớn series thường được ghi mà không bao giờ đọc. Bỏ bằng relabel ở agent rẻ hơn trả tiền lưu cho chúng.",
+          why: "Series được ghi mà không ai đọc vẫn tốn RAM ingester và chỗ lưu. Bỏ bằng relabel ở agent trước khi chúng rời host.",
         },
         {
           t: "Histogram thay summary cho latency.",
@@ -311,7 +315,7 @@ BK.problem({
         },
         {
           t: "Đặt Kafka giữa distributor và ingester để tách hẳn đường ghi khỏi đường đọc.",
-          why: "Distributor coi ghi thành công khi đã commit vào Kafka; replication do Kafka lo (https://grafana.com/docs/mimir/latest/references/architecture/hash-ring/). Query nặng không còn làm chậm đường ghi. Xem Kafka chuyên sâu.",
+          why: "Distributor coi ghi thành công khi đã commit vào Kafka; replication do Kafka lo (https://grafana.com/docs/mimir/latest/references/architecture/hash-ring/). Ingester đọc series từ partition Kafka. Xem Kafka chuyên sâu.",
         },
       ],
     },
