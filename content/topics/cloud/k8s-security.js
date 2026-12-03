@@ -125,7 +125,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Hỏi bảo mật Kubernetes thì đi ba lớp: pod làm gì trên node, mạng cho gọi ai, workload cầm quyền gì.", why: "Hướng dẫn hardening Kubernetes của NSA/CISA cũng có các mục pod security, network separation, authentication và authorization (https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF). Phần PodSecurityPolicy trong đó đã lỗi thời, nay dùng Pod Security Admission." },
+    { t: "Hỏi bảo mật Kubernetes thì đi ba lớp: pod làm gì trên node, mạng cho gọi ai, workload cầm quyền gì.", why: "Hướng dẫn hardening Kubernetes của NSA/CISA cũng có mục Kubernetes Pod security và Network separation and hardening (https://kubernetes.io/blog/2021/10/05/nsa-cisa-kubernetes-hardening-guidance/). Phần PodSecurityPolicy trong đó đã lỗi thời, nay dùng Pod Security Admission." },
   ],
   cards: [
     ["Restricted profile đòi những gì ở container?", "Chạy non-root, `allowPrivilegeEscalation: false`, drop ALL capability và seccomp `RuntimeDefault`. Root filesystem chỉ đọc không bắt buộc."],

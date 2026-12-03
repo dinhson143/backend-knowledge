@@ -55,7 +55,7 @@ BK.topic({
           "Tốn thời gian học; overkill cho CRUD",
           "Tài chính, bảo hiểm, logistics, đặt chỗ",
         ],
-        why: "Bounded context chia hệ thống theo chỗ thuật ngữ đổi nghĩa, nên ranh giới khớp cách business vận hành. Vô ích nếu nghiệp vụ chỉ là CRUD.",
+        why: "Ranh giới khớp cách business vận hành vì chia theo chỗ thuật ngữ đổi nghĩa. Vô ích nếu nghiệp vụ chỉ là CRUD. Khái niệm DDD xem Service Decomposition.",
       },
       {
         cells: [
@@ -95,44 +95,11 @@ BK.topic({
       ],
     },
     {
-      title: "DDD: các khái niệm cần biết",
-      table: {
-        head: ["Khái niệm", "Là gì"],
-        rows: [
-          {
-            cells: [
-              "Ubiquitous language",
-              "Từ ngữ chung giữa business và code",
-            ],
-            why: "Tên class, method dùng đúng thuật ngữ nghiệp vụ, nên trao đổi với chuyên gia domain chuyển thẳng thành code.",
-          },
-          {
-            cells: [
-              "Bounded context",
-              "Phạm vi mô hình có nghĩa nhất quán",
-            ],
-            why: "“Customer” ở Billing khác ở Shipping. Một model Customer cho mọi nơi sẽ thành class khổng lồ.",
-          },
-          {
-            cells: ["Context map", "Sơ đồ quan hệ giữa các bounded context"],
-            why: "Phần strategic design của DDD: ai phụ thuộc ai, ai theo model của ai (https://martinfowler.com/bliki/BoundedContext.html).",
-          },
-          {
-            cells: ["Anti-Corruption Layer", "Lớp dịch model giữa hai context"],
-            why: "Model của hệ cũ hay bên ngoài không lọt vào domain của bạn. Đổi lại thêm latency và một thành phần phải vận hành (https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer).",
-          },
-          ["Entity", "Có danh tính xuyên thời gian (Order #123)"],
-          ["Value object", "Không danh tính, bất biến (Money 50 USD)"],
-          {
-            cells: ["Aggregate", "Cụm entity và value object, sửa qua root"],
-            why: "Mọi thay đổi qua root nên luật bất biến (tổng đơn = tổng item) luôn được kiểm. Một transaction chỉ sửa một aggregate để giữ khoá nhỏ.",
-          },
-          {
-            cells: ["Domain event", "Sự kiện nghiệp vụ đã xảy ra (`OrderPlaced`)"],
-            why: "Phần khác phản ứng mà aggregate không phải biết tới; nền tảng cho event-driven giữa các service.",
-          },
-        ],
-      },
+      title: "DDD: khái niệm học ở đâu",
+      points: [
+        "**Bounded context và aggregate** (kèm entity, value object, domain event): xem Service Decomposition.",
+        "**Anti-Corruption Layer** (lớp dịch model giữa hai context): xem Strangler Fig & Anti-Corruption Layer.",
+      ],
     },
     {
       title: "Không phải phương pháp code nhưng hay bị hỏi",

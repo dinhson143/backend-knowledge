@@ -42,8 +42,8 @@ BK.topic({
             why: "Theo OCI distribution spec, manifest được `PUT` sau cùng và chỉ trỏ tới blob đã có (https://github.com/opencontainers/distribution-spec/blob/main/spec.md). Registry không bao giờ có image nửa vời.",
           },
           {
-            cells: ["Scan", "Quét CVE, secret; fail khi lỗ hổng nặng", "Chặn lỗ hổng đã biết trước cluster"],
-            why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/docs/latest/target/container_image/) nhưng thoát mã 0 kể cả khi có lỗi. Phải thêm `--exit-code 1 --severity CRITICAL` (https://trivy.dev/docs/latest/configuration/others/).",
+            cells: ["Scan", "Quét CVE và secret trên đúng digest vừa push", "Chặn lỗ hổng đã biết trước cluster"],
+            why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/docs/latest/target/container_image/). Quét theo digest nên kết quả gắn đúng bản sẽ deploy. Mức chặn và cờ để CI fail xem CI/CD an toàn (DevSecOps).",
           },
           {
             cells: ["SBOM + provenance", "`--sbom=true`, `--provenance=mode=max`, gắn làm attestation", "Biết image chứa gì, build ra sao"],
@@ -72,8 +72,8 @@ BK.topic({
           why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới.",
         },
         {
-          t: "**Bật tag immutability ở registry** để không ai push đè tag đã có.",
-          why: "ECR từ chối với `ImageTagAlreadyExistsException`, khai ngoại lệ bằng wildcard được (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html).",
+          t: "**Khoá tag và scan on push**: registry chặn push đè tag đã có và quét mọi image mới.",
+          why: "ECR từ chối push đè với `ImageTagAlreadyExistsException`, khai ngoại lệ bằng wildcard được (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). ECR quét khi push nên kết quả sẵn trước khi triển khai (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html).",
         },
         {
           t: "**Image nhiều kiến trúc là image index** trỏ tới nhiều manifest; node tự kéo đúng bản cho CPU. Deploy bằng digest của index.",
@@ -94,7 +94,7 @@ BK.topic({
       points: [
         {
           t: "**Promote nguyên image đã test**, mỗi môi trường chỉ thêm một cổng kiểm (acceptance, scan, duyệt tay).",
-          why: "Staging và production nhận đúng digest đã qua QA, nên không có lần build lại nào chen vào giữa. Cổng kiểm đạt thì gắn thêm tag release (ví dụ semver) lên cùng digest, không build lại.",
+          why: "Staging và production nhận đúng digest đã qua QA, nên không có lần build lại nào chen vào giữa. Cổng kiểm đạt thì gắn thêm tag release (ví dụ semver) lên cùng digest, không build lại. Cách đặt cổng kiểm và duyệt tay xem CI/CD an toàn (DevSecOps).",
         },
         {
           t: "**Ghim cả bộ digest vào một release manifest** gồm mọi image và artifact của một lần phát hành.",
@@ -160,8 +160,8 @@ BK.topic({
       "`IfNotPresent`. Node đã có `v1.2` cũ chạy bản cũ, node mới kéo bản mới: hai phiên bản lẫn nhau.",
     ],
     [
-      "Trivy tìm ra lỗ hổng CRITICAL nhưng CI vẫn xanh. Vì sao?",
-      "Trivy mặc định thoát với mã 0. Phải thêm `--exit-code 1` (kèm `--severity` để chọn mức chặn).",
+      "Vì sao ký và deploy theo digest, không theo tag?",
+      "Tag là con trỏ đổi được; digest là hash nội dung. Chữ ký và manifest theo digest luôn trỏ đúng một bản build.",
     ],
     [
       "Rollback trong GitOps làm thế nào?",

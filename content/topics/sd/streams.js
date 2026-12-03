@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Khác queue", "Message không bị xoá khi đọc, nên nhiều group đọc độc lập và replay được."],
-            why: "Mỗi consumer group giữ offset riêng; đặt offset về đầu là replay. Giới hạn song song theo partition và share group (Kafka 4.2): xem Kafka.",
+            why: "Mỗi consumer group giữ offset riêng; đặt offset về đầu là replay. Giới hạn song song theo partition và share group (Kafka 4.2): xem Kafka chuyên sâu.",
           },
           {
             cells: ["Log compaction", "Giữ bản mới nhất của mỗi key thay vì xoá theo thời gian."],

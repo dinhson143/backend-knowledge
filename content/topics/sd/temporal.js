@@ -7,7 +7,7 @@ BK.topic({
   needs: ["durable-execution"],
   tldr: {
     t: "Temporal chạy code workflow bền: mỗi bước ghi vào **Event History**; khi worker chết, code chạy lại từ đầu và replay history. Việc có tác dụng phụ nằm trong **activity**.",
-    why: "Replay chỉ đúng khi code ra cùng quyết định với cùng history, nên workflow phải deterministic. Khái niệm nền: xem `durable-execution`.",
+    why: "Replay chỉ đúng khi code ra cùng quyết định với cùng history, nên workflow phải deterministic. Event history, replay và quy tắc determinism chung cho mọi engine: xem Durable Execution.",
   },
   story: {
     problem: "Quy trình đặt hàng kéo dài nhiều ngày; worker khởi động lại, deploy bản mới, và trạng thái vẫn phải còn.",
@@ -33,16 +33,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Event History** là bản ghi đầy đủ, có thứ tự, của mọi điều đã xảy ra trong workflow; nó là nguồn sự thật.",
-      why: "Khi code chạy lại, các lệnh nó phát ra được so với history; khớp thì execution đi tiếp (https://docs.temporal.io/workflows).",
-    },
-    {
-      t: "**Workflow không dùng giờ hệ thống, số ngẫu nhiên hay gọi mạng**; lấy giờ và ngẫu nhiên từ SDK, lời gọi ngoài đặt trong activity.",
-      why: "Giá trị không nằm trong history có thể khác ở lần replay và rẽ workflow sang nhánh khác.",
-    },
-    {
-      t: "**Non-determinism error** xảy ra khi lệnh phát ra không khớp event trong history, ví dụ đổi thứ tự timer hoặc activity của execution đang chạy.",
-      why: "Timer là event trong history nên không chờ lại khi replay; thay đổi kiểu này làm history cũ không còn khớp.",
+      t: "**Non-determinism error** xảy ra khi lệnh code phát ra lúc replay không khớp event trong Event History, ví dụ đổi thứ tự timer hoặc activity.",
+      why: "Khi code chạy lại, Temporal so từng lệnh với history; khớp thì execution đi tiếp (https://docs.temporal.io/workflows). Timer là event trong history nên không chờ lại khi replay. Đổi cấu trúc lệnh của execution đang chạy làm history cũ không còn khớp.",
     },
     {
       t: "**Đổi code đang chạy** bằng Worker Versioning (khuyến nghị, gắn worker với phiên bản code) hoặc Patching với `Patched` hoặc `GetVersion`.",
@@ -62,10 +54,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời \"vì sao workflow phải deterministic\" bằng cơ chế: replay chạy lại code, mọi lệnh phải khớp history.",
+    "Nói rõ phần nào là workflow, phần nào là activity, và activity chạy lâu nào cần heartbeat.",
   ],
   cards: [
-    ["Vì sao workflow code phải deterministic?", "Replay chạy lại code từ đầu và so lệnh phát ra với Event History; khác nhau thì lỗi non-determinism."],
+    ["Workflow lặp vô hạn hoặc chạy nhiều tháng cần làm gì?", "Gọi Continue-As-New định kỳ: đóng execution, mở execution mới với history mới, trước khi chạm giới hạn 51.200 event hoặc 50 MB."],
     ["Đổi code workflow đang chạy thế nào?", "Worker Versioning hoặc Patching (`Patched`, `GetVersion`) để execution cũ vẫn khớp history."],
     ["Activity retry khác workflow retry ra sao?", "Activity retry mặc định theo Retry Policy. Workflow không retry mặc định; docs chỉ khuyên bật Retry Policy cho workflow trong vài trường hợp."],
   ],

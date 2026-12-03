@@ -74,7 +74,7 @@ BK.topic({
         rows: [
           {
             cells: ["Tách thông báo khỏi đặt hàng bằng queue", "Dự án tự hào, quyết định, ảnh hưởng", "p99 1,8 s → 250 ms"],
-            why: "Chuyện kỹ thuật mạnh trả lời cả “dự án khó nhất” lẫn “thuyết phục team”. Ứng viên tốt cho `beh-project-deep-dive`.",
+            why: "Chuyện kỹ thuật mạnh trả lời cả “dự án khó nhất” lẫn “thuyết phục team”. Bản kể đầy đủ theo sáu phần: xem Kể sâu về dự án.",
           },
           {
             cells: ["Migration khoá bảng, sập checkout 20 phút", "Thất bại, xử lý sự cố, quy trình", "0 sự cố migration trong 2 quý"],
@@ -102,26 +102,26 @@ BK.topic({
     {
       title: "Ví dụ mẫu ngắn",
       table: {
-        head: ["", "Câu hỏi: \"Kể về một lần bạn cải thiện hiệu năng hệ thống\""],
+        head: ["", "Câu hỏi: \"Kể về một sai lầm của bạn\""],
         rows: [
           {
-            cells: ["S", "Đặt hàng p99 1,8 s, thỉnh thoảng timeout"],
-            why: "Team 5 người; p99 tăng sau khi gửi email và push ngay trong request. Hai câu, có số, không kể lịch sử công ty.",
+            cells: ["S", "Migration của tôi khoá bảng đơn hàng, checkout lỗi 20 phút"],
+            why: "Migration chạy lâu hơn dự kiến nên request checkout chờ rồi timeout. Hai câu, có số, không kể lịch sử công ty.",
           },
           {
-            cells: ["T", "Tự đặt mục tiêu p99 dưới 300 ms"],
-            why: "Được giao điều tra, tự đặt mục tiêu không mất thông báo nào. Mục tiêu có số để cuối chuyện đối chiếu.",
+            cells: ["T", "Nhận cả khắc phục lẫn phòng ngừa"],
+            why: "Migration do tôi viết và chạy, nên tôi nhận luôn việc để nó không lặp lại. Mục tiêu có số để cuối chuyện đối chiếu: không còn sự cố do migration.",
           },
           {
-            cells: ["A", "Trace, outbox + worker, rollout 10% qua flag"],
-            why: "Trace: 70% thời gian ở hai lần gọi email/push; ghi đơn và outbox cùng transaction, bỏ async in-process vì process chết mất thông báo. Thống nhất retry và idempotency key với team, rồi rollout 10% traffic.",
+            cells: ["A", "Rollback, báo sự cố, postmortem, đề xuất checklist migration"],
+            why: "Rollback trước, báo kênh sự cố, rồi viết postmortem không đổ lỗi. Đề xuất checklist (cột nullable, backfill theo lô, thêm ràng buộc sau) và review bắt buộc cho migration chạm bảng lớn.",
           },
           {
-            cells: ["R", "p99 250 ms, hết timeout"],
-            why: "Hai tháng sau email provider sập nửa giờ mà đặt hàng không ảnh hưởng, thông báo gửi bù tự động. Bằng chứng thứ hai cho thấy thiết kế đúng, không phải may.",
+            cells: ["R", "0 sự cố migration trong 2 quý"],
+            why: "Kết quả là quy trình đổi, không chỉ “lần sau cẩn thận hơn”. Với câu thất bại, thay đổi lâu dài là bằng chứng mạnh nhất.",
           },
           {
-            cells: ["Bài học", "Đo trước khi sửa; thêm trace từ đầu"],
+            cells: ["Bài học", "Chạy thử migration trên dữ liệu cỡ thật trước"],
             why: "Một câu, có thay đổi hành vi về sau; “giao tiếp quan trọng” không thêm thông tin.",
           },
         ],
@@ -155,7 +155,7 @@ BK.topic({
       why: "Nói thành tiếng lộ chỗ lan man và thiếu số; mock interview còn lộ loại chuyện còn thiếu (https://www.techinterviewhandbook.org/behavioral-interview/).",
     },
     {
-      t: "Mở đầu bằng một câu tóm tắt (“Lần tôi giảm p99 đặt hàng từ 1,8 s xuống 250 ms”) rồi mới vào STAR.",
+      t: "Mở đầu bằng một câu tóm tắt (“Lần tôi giảm consumer lag từ 3 giờ xuống dưới 1 phút”) rồi mới vào STAR.",
       why: "Bị cắt ngang giữa chừng thì kết quả quan trọng nhất đã được nói.",
     },
   ],

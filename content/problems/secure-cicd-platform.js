@@ -55,8 +55,8 @@ BK.problem({
       { id: "reg", x: 510, y: 80, label: "Registry", s: "digest bất biến" },
       { id: "sec", x: 280, y: 250, label: "Scan + SBOM", s: "secret · CVE · IaC" },
       { id: "cd", x: 510, y: 250, label: "CD controller", w: 140 },
-      { id: "gate", x: 740, y: 250, label: "Cổng duyệt", s: "prod" },
-      { id: "stg", x: 740, y: 80, label: "dev / qa / staging", w: 150 },
+      { id: "gate", x: 720, y: 250, label: "Cổng duyệt", s: "prod" },
+      { id: "stg", x: 720, y: 80, label: "dev / qa / staging", w: 150 },
       { id: "prod", x: 510, y: 380, label: "Prod + DB", s: "snapshot · migration" },
     ],
     links: [

@@ -45,16 +45,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Kubernetes dừng pod**: chạy `preStop`, gửi TERM tới PID 1, **cùng lúc** gỡ endpoint; hết grace (30 giây, tính cả `preStop`) thì `SIGKILL`.",
-      why: "`preStop` còn chạy khi hết grace thì được thêm 2 giây (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/).",
-    },
-    {
-      t: "**Race giữa SIGTERM và gỡ endpoint**: app có thể nhận TERM khi LB vẫn gửi request; đóng listener ngay thì request lỗi.",
-      why: "Cho `preStop` ngủ vài giây, hoặc phục vụ thêm vài giây rồi mới đóng listener.",
+      t: "**Kubernetes dừng pod**: chạy `preStop` xong mới gửi TERM tới PID 1; hết grace (tính cả `preStop`) thì `SIGKILL`.",
+      why: "LB rút endpoint song song nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Dòng thời gian, `preStop` sleep, keep-alive và kết nối sống lâu: xem Graceful shutdown: drain traffic.",
     },
     {
       t: "**Drain trong app**: báo chưa sẵn sàng, ngừng nhận việc mới, chờ việc dở với **deadline** < grace, đóng tài nguyên, exit 0.",
-      why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent.",
+      why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent. Thứ tự dừng worker, consumer: xem Graceful shutdown: worker & consumer.",
     },
     {
       t: "**PID 1 bỏ qua SIGTERM**: kernel chỉ giao cho init những signal **đã cài handler**.",
@@ -123,7 +119,7 @@ BK.topic({
     "Dừng gọn chỉ giảm lỗi; OOM và `SIGKILL` vẫn xảy ra, nên việc phía sau phải **idempotent**.",
   ],
   cards: [
-    ["App bắt `SIGTERM` đúng mà deploy vẫn có 502. Vì sao?", "Endpoint được gỡ song song với TERM, LB còn gửi request vài giây. Cho `preStop` ngủ hoặc phục vụ thêm rồi mới đóng listener."],
+    ["Vì sao signal handler chỉ nên đặt cờ?", "Handler có thể ngắt giữa `malloc`; gọi lại `malloc` trong handler làm hỏng heap. Chỉ hàm async-signal-safe được phép."],
     ["Vì sao app làm PID 1 có thể không chết khi nhận `SIGTERM`?", "Kernel chỉ giao cho init signal đã cài handler; không có handler thì `SIGTERM` bị bỏ qua."],
     ["Mã thoát 137 và 143 nghĩa là gì?", "128 + số signal: 137 là `SIGKILL` (9), 143 là `SIGTERM` (15) không tự xử lý."],
   ],

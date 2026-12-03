@@ -68,9 +68,24 @@ BK.topic({
       why: "Chuyển chi phí từ lúc đọc sang lúc ghi. Đáng khi số lần đọc vượt xa số lần ghi.",
     },
     "Replica và cache có thể dùng cùng lúc: cache đỡ hot key, replica đỡ phần đuôi dài đọc rải rác.",
+  ],
+  sections: [
     {
-      t: "Tách **connection pool riêng** cho writer và reader, trỏ reader vào endpoint cân bằng nhiều replica.",
-      why: "Truy vấn đọc nặng không còn tranh connection với luồng ghi, và thêm replica vào endpoint không cần đổi code. Luồng nào được đi reader: xem Replication & Failover.",
+      title: "Read/write splitting ở tầng ứng dụng",
+      points: [
+        {
+          t: "**Hai pool, một chỗ chọn** — chỗ mở transaction quyết định đi reader pool (đọc-only) hay writer pool.",
+          why: "Gom quyết định vào một chỗ thì code nghiệp vụ không rải logic chọn DB. Reader pool trỏ vào endpoint cân bằng nhiều replica, nên thêm replica không cần đổi code. Môi trường chưa có replica thì reader trỏ về writer.",
+        },
+        {
+          t: "**Chỉ đọc chịu lag đi replica** — dashboard, search, listing, audit append-only.",
+          why: "Mọi luồng ghi và đọc-trước-khi-ghi (kiểm tra trùng tên, `SELECT ... FOR UPDATE`) phải ở writer vì replica có thể chưa thấy bản ghi mới. Response của POST/PUT đọc lại ngay trong cùng write transaction nên luôn mới.",
+        },
+        {
+          t: "**Bảo vệ bằng read-only transaction** — `SET TRANSACTION READ ONLY` làm câu ghi nhầm lỗi ngay.",
+          why: "PostgreSQL từ chối `INSERT`/`UPDATE`/`DELETE` trong transaction read-only với lỗi `cannot execute INSERT in a read-only transaction` (https://www.postgresql.org/docs/current/sql-set-transaction.html). Nhờ đó route sai bị phát hiện cả ở môi trường chưa có replica thật.",
+        },
+      ],
     },
   ],
   table2Title: "Chọn tầng theo dữ liệu",

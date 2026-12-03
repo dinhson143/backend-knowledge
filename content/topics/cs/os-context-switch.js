@@ -48,7 +48,7 @@ BK.topic({
       why: "Thanh ghi user được lưu lên kernel stack khi vào kernel, rồi thanh ghi kernel lưu vào cấu trúc task (PCB) lúc đổi task (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf). Bộ nhớ của task vẫn nằm nguyên trong RAM.",
     },
     {
-      t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy nay dưới 1 µs. Tần suất quan trọng hơn.",
+      t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy nay dưới 1 µs (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf). Tần suất quan trọng hơn.",
       why: "Nhiều thao tác OS phụ thuộc băng thông bộ nhớ, không tăng nhanh như CPU. Muốn số cụ thể thì đo trên máy của bạn.",
     },
     {
@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**Syscall không phải context switch**: `read()` vào kernel rồi về **cùng task**; chỉ khi phải chờ mới chuyển task.",
-      why: "Mode switch cũng tốn, lmbench 1996 đo syscall khoảng 4 µs, nhưng không làm lạnh cache.",
+      why: "Mode switch cũng tốn, lmbench 1996 đo syscall khoảng 4 µs, nhưng không làm lạnh cache (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf).",
     },
   ],
   sections: [

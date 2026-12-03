@@ -145,6 +145,11 @@ for (const s of Object.values(sims)) {
   if (s.custom) continue;
   variantsOf(s).forEach((v, vi) => {
     const ids = new Set((v.nodes || s.nodes || []).map((n) => n.id));
+    // Node nằm trong khung 800 × h (D1278): engine vẽ node quanh tâm (x, y), rộng w (mặc định 136), cao 48
+    (v.nodes || s.nodes || []).forEach((n) => {
+      const hw = (n.w || 136) / 2, H = s.h || 300;
+      if (n.x - hw < 0 || n.x + hw > 800 || n.y - 24 < 0 || n.y + 24 > H) E(s.id, `${s.id}.v${vi}.nodes.${n.id}`, `node tràn khung 800×${H} (x ${n.x}±${hw}, y ${n.y}±24)`);
+    });
     const node = (id, path) => { if (!ids.has(id)) E(s.id, `${s.id}.v${vi}.${path}`, `node "${id}" không tồn tại`); };
     (v.links || s.links || []).forEach(([a, b], k) => { node(a, `links[${k}]`); node(b, `links[${k}]`); });
     (v.steps || []).forEach((st, k) => {
@@ -301,6 +306,16 @@ svgOnDisk.forEach((f) => {
 const NOTE = /chưa kiểm lại|kiểm lại trang|lấy từ trí nhớ|chưa đối chiếu|TODO|FIXME/i;
 loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js")).forEach((f) => {
   read(f).split(/\r?\n/).forEach((l, i) => { const m = l.match(NOTE); if (m) at(f, `dòng ${i + 1}`, `ghi chú người viết lọt vào nội dung: "${m[0]}"`); });
+});
+// Câu trỏ "Xem <title>." phải trỏ đúng title đang có (D1176): đổi title hay viết tắt tên làm người đọc không tìm được bài
+const TITLES = [...BK.topics, ...BK.problems, ...BK.sims].map((x) => x.title).filter(Boolean);
+loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js") && f !== "content/glossary.js").forEach((f) => {
+  read(f).split(/\r?\n/).forEach((l, i) => {
+    for (const m of l.matchAll(/(?:^|[."(]\s*|^\s*")Xem (?=[A-ZĐ])/g)) {
+      const rest = l.slice(m.index + m[0].length).replace(/\\"/g, '"');
+      if (!TITLES.some((t) => rest.startsWith(t))) at(f, `dòng ${i + 1}`, `"Xem ${rest.slice(0, 40)}…" không khớp title nào`);
+    }
+  });
 });
 if (loaded.at(-1) !== "app.js") at("content/manifest.js", "FILES", "app.js phải là file nạp cuối cùng");
 

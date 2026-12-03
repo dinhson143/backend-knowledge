@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "10k request/s hỏi cùng một trang, DB làm lại cùng một việc rồi sập.",
-    idea: "Giữ dữ liệu nóng trong RAM: ~100ns so với ~100µs trên SSD.",
+    idea: "Giữ dữ liệu nóng trong RAM: ~100 ns mỗi lần đọc, so với vài ms cho một I/O trên ổ SSD qua mạng.",
     tradeoff: "Hai bản sao có thể lệch nhau (stale data).",
   },
   table: {

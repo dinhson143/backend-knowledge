@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đặt đúng cửa vào và lớp phân phối nội dung cho hệ thống",
   needs: ["networking"],
   tldr: {
-    t: "LB chia tải giữa các instance. **API Gateway** là cửa vào duy nhất: auth, rate limit, routing. **CDN** cache nội dung tĩnh ở edge gần user.",
+    t: "Chọn thành phần ở biên theo việc cần làm: **load balancer** chia tải giữa instance, **API Gateway** gom việc chung của API, **CDN** trả nội dung tĩnh từ edge gần user.",
     why: "Client chỉ thấy một địa chỉ, nên phía sau thêm bớt instance tuỳ ý. CDN chặn request trước khi tới origin và rút ngắn đường mạng.",
   },
   story: {
@@ -16,37 +16,53 @@ BK.topic({
   },
   sections: [
     {
-      title: "Các thành phần",
+      title: "Chọn thành phần theo việc cần làm",
       table: {
-        head: ["Thành phần", "Làm gì"],
+        head: ["Cần gì", "Chọn"],
         rows: [
           {
-            cells: ["Dedicated LB: NLB (L4)", "Chuyển tiếp theo IP và port, không đọc HTTP, chịu hàng triệu request mỗi giây."],
-            why: "Chỉ nhìn header TCP/UDP, không parse HTTP, nên mỗi kết nối tốn rất ít CPU và latency cực thấp (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html). Đổi lại không định tuyến theo URL được.",
+            cells: ["Chia tải theo IP và port, latency thấp nhất", "L4 load balancer (AWS NLB)"],
+            why: "Không parse HTTP nên rẻ CPU, nhưng không route theo URL được. Khác biệt L4 và L7: xem Networking căn bản.",
           },
           {
-            cells: ["Dedicated LB: ALB (L7)", "Đọc HTTP (URL, cookie, header) để định tuyến theo nội dung."],
-            why: "Gửi được `/api/*` tới service A, `/images/*` tới B, sticky theo cookie. Phải kết thúc TLS và parse HTTP nên tốn CPU hơn L4; ở L4, kết thúc TLS là tuỳ chọn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html).",
+            cells: ["Route theo path, host hoặc cookie", "L7 load balancer (AWS ALB)"],
+            why: "Phải kết thúc TLS và parse HTTP nên tốn CPU hơn L4. Xem Networking căn bản.",
           },
           {
-            cells: ["Client-side LB", "Service gọi tự chọn instance từ danh sách của Service Discovery, không qua trung gian."],
-            why: "Service A lấy danh sách IP của B từ Consul hoặc Eureka rồi tự chọn. Bớt một hop và không có bottleneck trung tâm; thường dùng cho gọi nội bộ (gRPC).",
+            cells: ["Auth, rate limit, ghép response cho client bên ngoài", "API Gateway"],
+            why: "Gateway gom việc chung để mỗi service khỏi cài lại. Routing, offloading, API composition: xem API Gateway, BFF & API Composition.",
           },
           {
-            cells: ["Thuật toán LB", "Round robin, least connections hoặc consistent hashing (sticky theo user)."],
-            why: "Least connections hợp khi request dài ngắn khác nhau (WebSocket). Consistent hashing thêm bớt node chỉ chuyển ~1/N key.",
+            cells: ["Web và mobile cần dữ liệu khác nhau nhiều", "BFF, mỗi loại client một backend"],
+            why: "Một gateway chung phải hợp mọi client; BFF cho mỗi loại trải nghiệm một backend riêng, đổi lại có code trùng. Xem API Gateway, BFF & API Composition.",
           },
           {
-            cells: ["Health check", "Chỉ gửi tới target khoẻ; mọi target cùng hỏng thì ALB fail open."],
-            why: "Mặc định ALB loại target sau 2 lần trượt liên tiếp và nhận lại sau 5 lần đạt. Fail open nghĩa là mọi target cùng trượt thì ALB gửi traffic tới tất cả, nên health check dựa vào dependency chung có thể không cứu được gì (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html).",
+            cells: ["Ảnh, video, JS/CSS cho user ở xa", "CDN"],
+            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms. Xem CDN: cache key, purge, poisoning.",
           },
           {
-            cells: ["API Gateway", "Cửa vào duy nhất, gom việc chung như auth, rate limit, routing."],
-            why: "BFF và API composition: xem API Gateway, BFF & API Composition.",
+            cells: ["Service gọi nhau trong hệ thống", "Client-side load balancing hoặc service mesh"],
+            why: "Service A lấy danh sách IP của B từ service registry rồi tự chọn, bớt một hop và không có bottleneck trung tâm; thường dùng cho gRPC. Xem Service Discovery và Sidecar & Service Mesh.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Gateway, load balancer, service mesh: đừng nhầm",
+      table: {
+        head: ["Thành phần", "Đứng ở đâu", "Việc chính"],
+        rows: [
+          {
+            cells: ["Load balancer", "Trước instance của **một** service", "Chia tải, bỏ instance hỏng"],
+            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB. Xem Load Balancing Algorithms. Xem LB Health Check & Outlier Detection.",
           },
           {
-            cells: ["CDN", "Cache ảnh, video, JS/CSS ở edge gần user, giảm latency và tải origin."],
-            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms.",
+            cells: ["API Gateway / BFF", "Giữa **client ngoài** và service", "Routing, offloading, aggregation"],
+            why: "Traffic bắc–nam (từ ngoài vào), nên làm được auth và rate limit theo client.",
+          },
+          {
+            cells: ["Service mesh", "Giữa **các service** với nhau", "Retry, mTLS, metric nội bộ"],
+            why: "Traffic đông–tây: mesh lo load balancing, retry, circuit breaking, mTLS giữa service (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication).",
           },
         ],
       },
@@ -65,8 +81,8 @@ BK.topic({
       "Client lấy danh sách instance từ service discovery, tự chọn và gọi thẳng, bỏ hop qua LB (phổ biến với gRPC).",
     ],
     [
-      "API Gateway làm những việc gì?",
-      "Điểm vào duy nhất cho client: routing, auth, rate limit. Chi tiết: xem API Gateway, BFF & API Composition.",
+      "Load balancer, API Gateway, service mesh khác nhau ở đâu?",
+      "LB chia tải trước instance của một service. Gateway đứng giữa client ngoài và service. Mesh lo traffic giữa các service.",
     ],
   ],
 });

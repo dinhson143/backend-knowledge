@@ -27,8 +27,8 @@ BK.topic({
             why: "Chỉ chạy kiểm rẻ và nhanh trên phần đổi để PR có phản hồi trong vài phút. Phần nặng hơn dồn về các bước sau.",
           },
           {
-            cells: ["Build một lần", "Build image, scan CVE, sinh SBOM, push", "Lỗ hổng đã biết trong image và dependency"],
-            why: "Image đã build được dùng lại ở mọi môi trường, không build lại (bài `image-delivery`). Lỗ hổng mới công bố sau này cần quét lại định kỳ.",
+            cells: ["Build và cổng image scan", "Build image một lần; scan fail thì pipeline dừng", "Lỗ hổng đã biết trong image và dependency"],
+            why: "Bước này chỉ là cổng kiểm: chọn mức chặn ở phần Shift-left. Tag, digest, SBOM, ký và push image xem Build, tag, push, deploy.",
           },
           {
             cells: ["Smoke test hardened", "Chạy image non-root, rootfs chỉ đọc, bỏ capability", "App cần quyền thừa hoặc ghi đĩa trái phép"],
@@ -36,6 +36,7 @@ BK.topic({
           },
           {
             cells: ["Deploy môi trường thấp", "Triển khai tự động dev, qa, staging bằng đúng digest", "Lỗi tích hợp trước khi tới production"],
+            why: "Promote cùng một digest qua các môi trường và ghi digest vào Git: xem Build, tag, push, deploy.",
           },
           {
             cells: ["Cổng duyệt tay", "Người có quyền xác nhận trước production", "Triển khai production ngoài ý muốn"],
@@ -89,7 +90,7 @@ BK.topic({
       points: [
         {
           t: "**Chặn theo mức và theo có bản vá**, tránh chặn vì lỗi chưa ai sửa được.",
-          why: "Trivy có `--severity` chọn mức và `--ignore-unfixed` bỏ lỗi chưa có bản vá (https://trivy.dev/docs/latest/configuration/filtering/); cần thêm `--exit-code 1` thì CI mới fail (xem `image-delivery`). Lỗi chưa có bản vá nên theo dõi và đánh giá riêng.",
+          why: "Trivy có `--severity` chọn mức và `--ignore-unfixed` bỏ lỗi chưa có bản vá (https://trivy.dev/docs/latest/configuration/filtering/); Trivy mặc định thoát mã 0 kể cả khi có lỗi, nên cần `--exit-code 1` thì CI mới fail (https://trivy.dev/docs/latest/configuration/others/). Lỗi chưa có bản vá nên theo dõi và đánh giá riêng.",
         },
       ],
     },
@@ -137,14 +138,9 @@ BK.topic({
           t: "**Giới hạn trust policy** theo repo, nhánh hoặc environment qua claim `sub`.",
           why: "Cloud kiểm điều kiện trên claim của token; nếu chỉ tin issuer thì repo nào của nhà cung cấp cũng đổi được token. Role chỉ cho phép đúng hành động cần, ví dụ push và promote một repo registry.",
         },
-      ],
-    },
-    {
-      title: "Registry",
-      points: [
         {
-          t: "**Scan on push**, tag immutability, và IAM tách quyền: chỉ CI được push, môi trường chạy chỉ được pull.",
-          why: "ECR quét khi push nên kết quả sẵn trước khi triển khai (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html). Workload bị chiếm mà có quyền push thì thay được image cho mọi môi trường. Tag immutability và lifecycle xem `image-delivery`.",
+          t: "**Tách quyền registry**: chỉ CI được push, môi trường chạy chỉ được pull.",
+          why: "Workload bị chiếm mà có quyền push thì thay được image cho mọi môi trường. Scan on push, tag immutability và lifecycle của registry xem Build, tag, push, deploy.",
         },
       ],
     },

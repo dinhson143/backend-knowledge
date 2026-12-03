@@ -24,7 +24,7 @@ BK.topic({
           "Xét thắng 4 hướng từ ô vừa đặt",
           "Bàn N, nhiều người chơi, undo",
         ],
-        why: "Chỉ quân vừa đặt tạo được chuỗi thắng mới, nên đếm từ ô đó theo 4 hướng, mỗi phía tối đa 3 ô. Số bước cố định, O(1) thay vì O(rows×cols).",
+        why: "Chỉ quân vừa đặt tạo được chuỗi thắng mới, nên đếm từ ô đó theo 4 hướng, mỗi phía tối đa 3 ô. Số bước cố định, O(1) thay vì O(rows×cols). Xem Lời giải LLD: Connect Four.",
       },
       {
         cells: [
@@ -33,7 +33,7 @@ BK.topic({
           "Strategy chọn ngăn vừa cỡ; mã hết hạn",
           "Nhiều kích thước, hết chỗ, trả hàng",
         ],
-        why: "Chính sách chọn ngăn có thể đổi (vừa nhất, gần nhất) nên tách Strategy. Mã có TTL để khách không đến thì ngăn không bị chiếm mãi.",
+        why: "Chính sách chọn ngăn có thể đổi (vừa nhất, gần nhất) nên tách Strategy. Mã có TTL để khách không đến thì ngăn không bị chiếm mãi. Xem Lời giải LLD: Amazon Locker.",
       },
       {
         cells: [
@@ -42,7 +42,7 @@ BK.topic({
           "State (Idle/Moving/DoorOpen) + Strategy (SCAN/LOOK)",
           "Nhiều thang, cao điểm, bảo trì",
         ],
-        why: "State chặn thao tác sai trạng thái (mở cửa khi đang chạy). Điều phối (SCAN: đi hết một chiều rồi quay đầu) là chính sách thay được nên dùng Strategy.",
+        why: "State chặn thao tác sai trạng thái (mở cửa khi đang chạy). Điều phối (SCAN: đi hết một chiều rồi quay đầu) là chính sách thay được nên dùng Strategy. Xem Lời giải LLD: Elevator.",
       },
       {
         cells: [
@@ -51,7 +51,7 @@ BK.topic({
           "Strategy tính phí, Factory tạo spot/vehicle",
           "Nhiều tầng, xe điện sạc, đặt trước",
         ],
-        why: "Phí đổi theo giờ, loại xe, ngày lễ nên Strategy cho thay mà không sửa `ParkingLot`. Factory gom logic tạo, thêm xe điện chỉ thêm class.",
+        why: "Phí đổi theo giờ, loại xe, ngày lễ nên Strategy cho thay mà không sửa `ParkingLot`. Factory gom logic tạo, thêm xe điện chỉ thêm class. Xem Parking Lot: lời giải LLD.",
       },
       {
         cells: [
@@ -60,7 +60,7 @@ BK.topic({
           "Composite (Directory chứa Entry)",
           "Quyền truy cập, symlink, tìm kiếm",
         ],
-        why: "File và Directory cùng implement `Entry` với `getSize()`. Directory đệ quy gọi `getSize()` của con, không cần phân biệt loại.",
+        why: "File và Directory cùng implement `Entry` với `getSize()`. Directory đệ quy gọi `getSize()` của con, không cần phân biệt loại. Xem Lời giải LLD: File System.",
       },
       {
         cells: [
@@ -69,7 +69,7 @@ BK.topic({
           "Giữ ghế có hạn theo show/seat",
           "Nhiều người chọn cùng ghế",
         ],
-        why: "Hai người có thể chọn A5 cách nhau vài giây, nên giữ ghế (lock hoặc `held_until`) trong lúc thanh toán. Hết hạn chưa trả tiền thì thả ghế.",
+        why: "Hai người có thể chọn A5 cách nhau vài giây, nên giữ ghế (lock hoặc `held_until`) trong lúc thanh toán. Hết hạn chưa trả tiền thì thả ghế. Xem Movie Ticket Booking (LLD).",
       },
       {
         cells: [
@@ -78,7 +78,7 @@ BK.topic({
           "Singleton + Chain of Responsibility / Strategy",
           "Ghi async (queue), xoay file",
         ],
-        why: "Mọi module ghi chung cấu hình nên Logger là Singleton (hoặc một instance inject qua DI để test). Chain cho message đi qua handler theo level; Strategy đổi đích ghi.",
+        why: "Mọi module ghi chung cấu hình nên Logger là Singleton (hoặc một instance inject qua DI để test). Chain cho message đi qua handler theo level; Strategy đổi đích ghi. Xem Logging Service ở mức class.",
       },
       {
         cells: [
@@ -87,7 +87,7 @@ BK.topic({
           "Strategy cho thuật toán (token bucket, sliding window)",
           "Thread-safe, nhiều rule, cấu hình động",
         ],
-        why: "Token bucket cho burst, sliding window đều hơn, và yêu cầu có thể đổi nên mỗi thuật toán là Strategy. Nhiều thread cùng trừ token nên Bucket phải thread-safe.",
+        why: "Token bucket cho burst, sliding window đều hơn, và yêu cầu có thể đổi nên mỗi thuật toán là Strategy. Nhiều thread cùng trừ token nên Bucket phải thread-safe. Xem Rate Limiter ở mức class.",
       },
       {
         cells: [
@@ -96,7 +96,7 @@ BK.topic({
           "Observer cảnh báo tồn thấp; trừ kho atomic",
           "Nhiều kho, đặt trước, trừ đồng thời",
         ],
-        why: "Observer cho nhiều bộ phận biết khi tồn thấp mà kho không phụ thuộc họ. Kiểm tra và trừ trong cùng transaction để hai đơn không cùng lấy món cuối.",
+        why: "Observer cho nhiều bộ phận biết khi tồn thấp mà kho không phụ thuộc họ. Kiểm tra và trừ trong cùng transaction để hai đơn không cùng lấy món cuối. Xem Inventory Management: lời giải LLD.",
       },
     ],
   },
