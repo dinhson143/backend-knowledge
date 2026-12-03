@@ -104,9 +104,6 @@ BK.topic({
       },
     },
   ],
-  tips: [
-    "Log in hai lần thì tìm handler gắn ở hai tầng của cây; log mất sau khi cấu hình thì kiểm `disable_existing_loggers`.",
-  ],
   cards: [
     ["Vì sao `getLogger(__name__)`?", "Tên logger theo cây package, nên đặt level hay handler cho cả một package bằng tên tổ tiên."],
     ["Thư viện nên cấu hình logging thế nào?", "Chỉ gắn `NullHandler` vào logger cấp cao của thư viện; ứng dụng quyết định handler."],

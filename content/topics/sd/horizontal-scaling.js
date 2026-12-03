@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Khi hỏng", "Một máy là SPOF: máy chết thì dịch vụ ngừng.", "Một instance chết thì load balancer bỏ nó, phần còn lại gánh."],
-        why: "Load balancer chỉ gửi request tới target khoẻ theo health check (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html). Xem LB Health Check & Outlier Detection.",
+        why: "ALB gửi request tới target khoẻ theo health check; khi không đủ target khoẻ, nó fail open và gửi tới mọi target (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#modify-target-group-health-settings). Xem LB Health Check & Outlier Detection.",
       },
       {
         cells: ["Chọn khi", "Database một node, tải còn vừa một máy.", "Tầng app, worker, mọi thứ stateless."],
@@ -71,7 +71,7 @@ BK.topic({
       points: [
         {
           t: "**Sticky session** (session affinity) gắn một user vào một target cố định bằng cookie của load balancer.",
-          why: "ALB có hai kiểu: cookie do load balancer sinh (`AWSALB`) với thời hạn từ 1 giây tới 7 ngày, và cookie do app đặt tên (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#sticky-sessions). Khi đã sticky, request sau bỏ qua thuật toán routing.",
+          why: "ALB có hai kiểu: cookie do load balancer sinh (`AWSALB`) và cookie do app đặt tên; thời hạn stickiness của cả hai đặt từ 1 giây tới 7 ngày (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#sticky-sessions). Khi đã sticky, request sau bỏ qua thuật toán routing.",
         },
         {
           t: "**Target chết, session mất** — load balancer chuyển user sang target khác; session trong RAM máy cũ mất theo.",

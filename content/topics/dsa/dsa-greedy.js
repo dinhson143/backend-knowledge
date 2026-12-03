@@ -121,8 +121,8 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         { t: "**Tin greedy vì nó đúng trên ví dụ của đề.**", why: "Ví dụ của đề hiếm khi chứa phản ví dụ. Coin Change `[1, 3, 4]` với tổng 6 cho greedy ba đồng, tối ưu chỉ cần hai đồng." },
-        { t: "**Sort sai tiêu chí**, ví dụ chọn khoảng theo điểm bắt đầu thay vì điểm kết thúc.", why: "Một khoảng bắt đầu sớm nhưng rất dài chặn mọi khoảng ngắn nằm trong nó. Sort theo điểm kết thúc không bị lỗi đó." },
-        { t: "**Gas Station thử từng điểm xuất phát** thành O(n²).", why: "Bình âm tại i loại luôn cả đoạn từ `start` tới i, nên một lượt quét là đủ." },
+        "**Sort sai tiêu chí**, ví dụ chọn khoảng theo điểm bắt đầu thay vì điểm kết thúc.",
+        "**Gas Station thử từng điểm xuất phát** thành O(n²).",
         { t: "**Đếm thừa một bước nhảy** khi Jump Game II duyệt tới cả ô cuối.", why: "Nếu `end` trùng ô cuối, vòng lặp tới ô đó sẽ cộng thêm một lần nhảy không cần thiết." },
       ],
     },

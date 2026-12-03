@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["`asyncio.Semaphore(n)`, `Lock`, `Event`, `Queue`", "Đồng bộ task trong **cùng một loop**", "Không thread-safe; không có `timeout`"],
-        why: "Primitive asyncio \"are not thread-safe\" và không nhận tham số timeout (https://docs.python.org/3/library/asyncio-sync.html).",
+        why: "Primitive asyncio \"are not thread-safe\" và không nhận tham số timeout (https://docs.python.org/3/library/asyncio-sync.html). Xem asyncio Queue & Streams.",
       },
       {
         cells: ["`await asyncio.to_thread(fn, *args)`", "Chạy hàm blocking trong thread riêng", "3.9+. Chỉ hợp I/O-bound do GIL"],

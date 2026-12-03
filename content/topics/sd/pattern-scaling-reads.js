@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "Tính sẵn khi đọc đắt hơn ghi nhiều lần: đếm like vào cột riêng, dựng feed sẵn cho từng user (fan-out on write).",
-      why: "Chuyển chi phí từ lúc đọc sang lúc ghi. Đáng khi số lần đọc vượt xa số lần ghi.",
+      why: "Chuyển chi phí từ lúc đọc sang lúc ghi. Đáng khi số lần đọc vượt xa số lần ghi. Xem Fan-out on Write & Fan-out on Read.",
     },
     "Replica và cache có thể dùng cùng lúc: cache đỡ hot key, replica đỡ phần đuôi dài đọc rải rác.",
   ],

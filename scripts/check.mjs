@@ -307,11 +307,20 @@ const NOTE = /chưa kiểm lại|kiểm lại trang|lấy từ trí nhớ|chưa 
 loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js")).forEach((f) => {
   read(f).split(/\r?\n/).forEach((l, i) => { const m = l.match(NOTE); if (m) at(f, `dòng ${i + 1}`, `ghi chú người viết lọt vào nội dung: "${m[0]}"`); });
 });
+// `**` nằm trong code span làm inline() ghép nhầm chữ đậm (D1770): app.js tô đậm SAU khi đã bọc <code>
+const strs = (v, out = []) => { if (typeof v === "string") out.push(v); else if (v && typeof v === "object") Object.values(v).forEach((x) => strs(x, out)); return out; };
+[...BK.topics, ...BK.problems].forEach((t) => strs(t).forEach((s) => {
+  const spans = [...s.matchAll(/`[^`]+`/g)].map((m) => [m.index, m.index + m[0].length]);
+  const inCode = (p) => spans.some(([a, b]) => p > a && p < b - 1);
+  for (const m of s.matchAll(/\*\*([^*]+)\*\*/g)) {
+    if (inCode(m.index) || inCode(m.index + m[0].length - 2)) { at(fileIn(t), t.id, `"**" trong \`code\` bị ghép thành chữ đậm: "${s.slice(0, 50)}…"`); break; }
+  }
+}));
 // Câu trỏ "Xem <title>." phải trỏ đúng title đang có (D1176): đổi title hay viết tắt tên làm người đọc không tìm được bài
 const TITLES = [...BK.topics, ...BK.problems, ...BK.sims].map((x) => x.title).filter(Boolean);
 loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js") && f !== "content/glossary.js").forEach((f) => {
   read(f).split(/\r?\n/).forEach((l, i) => {
-    for (const m of l.matchAll(/(?:^|[."(]\s*|^\s*")Xem (?=[A-ZĐ])/g)) {
+    for (const m of l.matchAll(/(?:^|[."(]\s*|^\s*")Xem (?=\p{Lu})/gu)) {
       const rest = l.slice(m.index + m[0].length).replace(/\\"/g, '"');
       if (!TITLES.some((t) => rest.startsWith(t))) at(f, `dòng ${i + 1}`, `"Xem ${rest.slice(0, 40)}…" không khớp title nào`);
     }

@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Communication", "Báo tin định kỳ, giữ tài liệu", "Là đầu mối của đội"],
-        why: "Giao tiếp cập nhật cho các bên liên quan và giữ tài liệu sự cố luôn mới (cùng nguồn).",
+        why: "Giao tiếp cập nhật cho các bên liên quan và giữ tài liệu sự cố luôn mới (cùng nguồn). Nhịp và nội dung tin: xem Incident communication & status page.",
       },
       ["Planning", "Mở bug, sắp bàn giao, ghi thay đổi", "Lo việc dài hơi"],
     ],
@@ -43,7 +43,7 @@ BK.topic({
     },
     {
       t: "**Kiểm tra thay đổi gần đây** đầu tiên: deploy, sửa cấu hình, thay đổi tải là nguyên nhân thường gặp.",
-      why: "Hệ thống đang chạy tốt có xu hướng tiếp tục chạy tốt cho tới khi có tác động bên ngoài, nên thay đổi gần đây là chỗ khởi đầu hiệu quả (https://sre.google/sre-book/effective-troubleshooting/).",
+      why: "Hệ thống đang chạy tốt có xu hướng tiếp tục chạy tốt cho tới khi có tác động bên ngoài, nên thay đổi gần đây là chỗ khởi đầu hiệu quả (https://sre.google/sre-book/effective-troubleshooting/). Cách ghi và tra thay đổi: xem Change management trong vận hành.",
     },
     {
       t: "**Ba lỗi khi không quản lý**: sự cố bị tập trung kỹ thuật quá hẹp, giao tiếp kém và freelancing.",

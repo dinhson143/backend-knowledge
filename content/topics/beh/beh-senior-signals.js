@@ -46,7 +46,7 @@ BK.topic({
           },
           {
             cells: ["Mentoring", "Bạn giúp một người cụ thể tiến bộ thế nào và đo bằng gì."],
-            why: "Handbook xếp mentoring vào people leadership, một trong bốn mảng lãnh đạo mà chuyện của senior nên phủ.",
+            why: "Handbook xếp mentoring vào people leadership, một trong bốn mảng lãnh đạo mà chuyện của senior nên phủ. Xem Mentoring & phát triển người khác.",
           },
           {
             cells: ["Quyết định kỹ thuật", "Tiêu chí, phương án đã cân, dữ liệu dùng để chốt, rủi ro chấp nhận."],

@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Dịch phải là floor division**: `x >> n` bằng `x // 2**n`, nên `-1 >> 1 == -1`.",
-          why: "Tài liệu Python định nghĩa dịch trái n bit là nhân `pow(2, n)`, dịch phải n bit là floor division cho `pow(2, n)`. Dịch với số bit âm ném `ValueError`.",
+          why: "Tài liệu Python định nghĩa dịch trái n bit là nhân `pow(2, n)`, dịch phải n bit là floor division cho `pow(2, n)` (https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types). Dịch với số bit âm ném `ValueError`.",
         },
         {
           t: "**Mô phỏng 32 bit** bằng `x & 0xFFFFFFFF`, rồi đổi lại số có dấu khi kết quả ≥ `1 << 31`.",

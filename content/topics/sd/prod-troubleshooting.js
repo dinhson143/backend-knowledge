@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Soi tài nguyên bằng USE** — với mỗi tài nguyên, xem utilization, saturation và errors.",
-          why: "Utilization là thời gian tài nguyên bận; saturation là việc phải chờ, thường đo bằng độ dài queue; errors là số sự kiện lỗi (https://www.brendangregg.com/usemethod.html). Lập danh sách tài nguyên trước (CPU, RAM, đĩa, mạng, connection pool) để biết mình chưa xem chỗ nào.",
+          why: "Utilization là thời gian tài nguyên bận; saturation là việc phải chờ, thường đo bằng độ dài queue; errors là số sự kiện lỗi (https://www.brendangregg.com/usemethod.html). Lập danh sách tài nguyên trước (CPU, RAM, đĩa, mạng, connection pool) để biết mình chưa xem chỗ nào. Lệnh và cột cần đọc trên một host: xem Chẩn đoán một host Linux.",
         },
         {
           t: "**Kiểm một giả thuyết** — ghi dự đoán trước, kiểm khả năng cao nhất trước, chỉ đổi một thứ mỗi lần.",
