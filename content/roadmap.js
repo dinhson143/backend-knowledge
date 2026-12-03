@@ -9,7 +9,7 @@ window.MIRO_GAPS = [
   ["CDN, Load Balancer, API Gateway", "Key Technologies — 3 node trống."],
   ["Streams / Event Sourcing, Distributed Lock", "Key Technologies — node trống; đã có topic Distributed Lock (giai đoạn 3) và Streams."],
   ["Core Entities, Data Flow", "Delivery Framework — chưa ghi nội dung."],
-  ["Graph, Binary Tree, DFS, BFS, Backtracking, Greedy, DP", "DSA — chỉ có tên; đã có topic khi nào dùng cho Binary Tree, Graph, Backtracking, DP (nhánh Coding & DSA)."],
+  ["Graph, Binary Tree, DFS, BFS, Backtracking, Greedy, DP", "DSA — chỉ có tên; đã có topic khi nào dùng cho Binary Tree, Graph, Backtracking, Greedy, DP (nhánh Coding & DSA)."],
   ["Numbers to Know, LLD Delivery Framework", "Hello Interview có, Miro chưa có nhánh."],
   ["Question Breakdowns, Technology Deep Dives", "Miro chưa có bài System Design / LLD nào và chưa có deep dive công nghệ — xem tab Bài SD."],
 ];
