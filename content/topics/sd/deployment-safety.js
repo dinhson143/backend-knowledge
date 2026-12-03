@@ -45,7 +45,7 @@ BK.topic({
   points: [
     {
       t: "**Rút instance trước khi tắt** — Kubernetes chạy `preStop`, gửi `SIGTERM`, **song song** rút endpoint; hết `terminationGracePeriodSeconds` (30 giây) thì `SIGKILL` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/).",
-      why: "Vài giây đầu vẫn có request tới pod đang tắt. App nhận `SIGTERM` thì ngừng nhận kết nối mới, xử lý xong request đang chạy; `preStop` ngủ vài giây cho LB kịp cập nhật.",
+      why: "Vài giây đầu vẫn có request tới pod đang tắt, nên `preStop` ngủ vài giây cho LB kịp cập nhật. App làm gì khi nhận `SIGTERM`: xem Signal & Graceful Shutdown.",
     },
     {
       t: "**Readiness probe** quyết định khi nào nhận traffic; rolling chỉ đi tiếp khi pod mới ready. Readiness phải nghĩa là phục vụ được thật.",
@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Rollback luôn khả thi** — giữ artifact cũ, migration cùng code mới chỉ thêm, canary vượt ngưỡng thì tự rollback.",
-      why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được, nên contract luôn là lần deploy riêng, đi cuối. ECS deployment circuit breaker tự rollback được; Kubernetes chỉ báo Deployment kẹt sau `progressDeadlineSeconds`, không tự rollback (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).",
+      why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được, nên contract luôn là lần deploy riêng, đi cuối. ECS deployment circuit breaker có tuỳ chọn tự rollback (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html); Kubernetes chỉ báo Deployment kẹt sau `progressDeadlineSeconds`, không tự rollback (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).",
     },
   ],
   sections: [
@@ -107,8 +107,8 @@ BK.topic({
       "Blue/green chuyển toàn bộ traffic một lần, rollback bằng chuyển lại. Canary đưa bản mới tới phần nhỏ traffic, so metric rồi tăng dần.",
     ],
     [
-      "Pod nhận `SIGTERM` thì app làm gì?",
-      "Ngừng nhận kết nối mới, xử lý xong request đang chạy, đóng kết nối, thoát trước grace period (30 giây), nếu không bị `SIGKILL`.",
+      "Readiness probe nên kiểm sâu tới DB chính không?",
+      "Thường không: DB chậm làm mọi pod cùng not-ready, rút hết traffic. Readiness kiểm pod tự phục vụ được; lỗi phụ thuộc xử lý bằng timeout, circuit breaker.",
     ],
   ],
 });

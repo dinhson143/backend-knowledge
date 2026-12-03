@@ -23,6 +23,7 @@ BK.topic({
       },
       {
         cells: ["Định dạng file", "Parquet", "Lưu theo cột, nén, mã hoá từng cột"],
+        why: "Nén và mã hoá chọn được riêng cho từng cột (https://parquet.apache.org/docs/overview/motivation/).",
       },
       {
         cells: ["Định dạng bảng", "Iceberg", "Schema evolution, partition ẩn, time travel"],

@@ -60,7 +60,7 @@ BK.topic({
     ],
     [
       "Tốc độ giao và độ ổn định đánh đổi nhau không?",
-      "Không. DORA thấy tốc độ và ổn định tương quan thuận ở đa số đội: đội deploy nhanh thường cũng ít lỗi hơn.",
+      "Không. DORA thấy các chỉ số tương quan thuận ở đa số đội: đội giỏi tốt cả năm chỉ số.",
     ],
   ],
 });

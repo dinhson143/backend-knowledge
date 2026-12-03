@@ -66,7 +66,7 @@ BK.topic({
   ],
   cards: [
     ["Khi nào hash join nhanh hơn nested loop?", "Khi bảng trong không có index và cả hai bảng lớn: nested loop quét lại bảng trong cho mỗi dòng ngoài."],
-    ["Vì sao join thêm bảng có thể làm plan tệ đột ngột?", "Số thứ tự join tăng rất nhanh, vượt `geqo_threshold` thì planner dùng heuristic; sai số ước lượng còn nhân lên qua mỗi bước join."],
+    ["Vì sao join thêm bảng có thể làm plan tệ đột ngột?", "Số thứ tự join tăng rất nhanh; từ `geqo_threshold` bảng trở lên planner bỏ tìm kiếm đầy đủ, chuyển sang heuristic."],
     ["Merge join cần gì?", "Hai bên được sắp theo khoá join, bằng bước sort hoặc quét qua index trên khoá đó."],
   ],
 });

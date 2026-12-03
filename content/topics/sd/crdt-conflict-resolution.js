@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Tombstone** đánh dấu giá trị đã xoá và tốn bộ nhớ.",
-      why: "Xoá hẳn thì replica chưa thấy lần xoá sẽ gộp giá trị cũ trở lại. Chỉ dọn tombstone khi mọi replica đã nhận lần xoá.",
+      why: "Xoá hẳn thì replica chưa thấy lần xoá sẽ gộp giá trị cũ trở lại, nên chỉ dọn được tombstone khi mọi replica đã nhận lần xoá (https://crdt.tech/glossary).",
     },
   ],
   tips: [

@@ -71,7 +71,8 @@ BK.topic({
         head: ["Isolation level", "Cho phép", "Ngăn được", "Mặc định ở"],
         rows: [
           {
-            cells: ["Read Uncommitted", "Đọc dữ liệu chưa commit", "—", "PostgreSQL coi như Read Committed"],
+            cells: ["Read Uncommitted", "Đọc dữ liệu chưa commit", "—", ""],
+            why: "PostgreSQL nhận tên mức này nhưng chạy như Read Committed.",
           },
           {
             cells: ["Read Committed", "Non-repeatable read, phantom", "Dirty read", "PostgreSQL, Oracle, SQL Server"],
