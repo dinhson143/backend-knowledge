@@ -19,11 +19,11 @@ BK.topic({
     rows: [
       {
         cells: ["**Xung đột / bất đồng**", "Tôn trọng, dựa dữ liệu, rồi cam kết", "Bất đồng kỹ thuật giải bằng dữ liệu", "Kể người kia sai hoàn toàn"],
-        why: "Chuyện tốt cho thấy bạn hiểu lý do bên kia và vẫn làm hết sức khi phương án mình không được chọn (“disagree and commit”).",
+        why: "Chuyện tốt cho thấy bạn hiểu lý do bên kia và vẫn làm hết sức khi phương án mình không được chọn (“disagree and commit”). Xem Ảnh hưởng & bất đồng ở mức senior.",
       },
       {
         cells: ["**Thất bại / sai lầm**", "Nhận trách nhiệm, sửa gốc, thay đổi", "Lỗi thật, hậu quả vừa, đổi lâu dài", "Thất bại giả (“quá cầu toàn”); đổ lỗi"],
-        why: "Postmortem không đổ lỗi, kèm checklist hay công cụ mới sau đó, là kết thúc mạnh.",
+        why: "Postmortem không đổ lỗi, kèm checklist hay công cụ mới sau đó, là kết thúc mạnh. Xem Kể chuyện thất bại & sai lầm.",
       },
       {
         cells: ["**Dự án / bug khó nhất**", "Kỹ thuật sâu, tiếp cận có hệ thống", "Chuyện mạnh nhất, có quyết định, số liệu", "Kể dài hệ thống, ít suy luận"],
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["**Deadline / ưu tiên / áp lực**", "Cắt phạm vi, báo sớm, trade-off chủ động", "Chọn giữa chất lượng và thời hạn", "Chỉ trả lời “tôi làm thêm giờ”"],
-        why: "Làm thêm giờ không lặp lại được. Tín hiệu tốt: báo rủi ro sớm, cắt phần ít giá trị, nói rõ nợ kỹ thuật nào trả lúc nào.",
+        why: "Làm thêm giờ không lặp lại được. Tín hiệu tốt: báo rủi ro sớm, cắt phần ít giá trị, nói rõ nợ kỹ thuật nào trả lúc nào. Xem Ưu tiên khi thiếu thời gian.",
       },
       {
         cells: ["**Mơ hồ**", "Tự làm rõ, chia nhỏ, ra bản sớm", "Việc không spec mà bạn tự định hình", "Chờ người khác; hoặc làm luôn không hỏi"],
@@ -47,7 +47,7 @@ BK.topic({
       },
       {
         cells: ["**Ảnh hưởng không cần quyền**", "Dẫn dắt bằng lý lẽ, dữ liệu, prototype", "Đề xuất kỹ thuật được áp dụng", "Thắng nhờ chức danh hoặc cấp trên ép"],
-        why: "Senior phải thuyết phục người không báo cáo cho mình. Nêu cách bạn giảm rủi ro cho từng bên (thử nhỏ, rollback dễ).",
+        why: "Senior phải thuyết phục người không báo cáo cho mình. Nêu cách bạn giảm rủi ro cho từng bên (thử nhỏ, rollback dễ). Xem Ảnh hưởng & bất đồng ở mức senior.",
       },
       {
         cells: ["**Học nhanh / công nghệ mới**", "Phương pháp học: nguồn, thử, hỏi", "Nắm thứ mới để giải việc thật", "Liệt kê công nghệ, không có vấn đề"],
