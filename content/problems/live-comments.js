@@ -27,7 +27,7 @@ BK.problem({
     },
     {
       t: "Comment đã nhận 202 thì không mất",
-      why: "Người gửi thấy comment của mình hiện rồi biến mất là lỗi rõ nhất. Chỉ trả 202 sau khi Kafka ghi với `acks=all` và đủ replica in-sync, còn đường đẩy được phép rơi tin vì có đường bắt kịp. Xem Kafka chuyên sâu.",
+      why: "Người gửi thấy comment của mình hiện rồi biến mất là lỗi rõ nhất. Chỉ trả 202 sau khi Kafka ghi với `acks=all` và topic đặt `min.insync.replicas` ≥ 2, còn đường đẩy được phép rơi tin vì có đường bắt kịp. Xem Kafka chuyên sâu.",
     },
   ],
   capacity: "Giả định giờ cao điểm: 1 triệu video phát cùng lúc, 100 triệu người xem, tổng 100.000 comment/s, mỗi comment ~200 B. Lưu: 100.000 × 200 B = 20 MB/s ≈ 1,7 TB/ngày. Kết nối: 100 triệu ÷ 100.000 kết nối mỗi gateway = 1.000 gateway. Video nóng: 5 triệu người xem, 2.000 comment/s; fan-out thô = 2.000 × 5 triệu = 10 tỷ lần gửi/s, nên lấy mẫu còn 20 comment/s (100 triệu lần gửi/s) và gom 2 lô/s mỗi kết nối (10 triệu event/s trên 50 gateway, ~200.000 event/s mỗi gateway). Ghi DB của video nóng: 2.000 item ≤ 1 KB = 2.000 WCU, vượt 1.000 WCU của một partition DynamoDB nên cần ít nhất 2 shard, chọn 4.",
@@ -93,7 +93,7 @@ BK.problem({
             note: "Ghi Kafka với key `video_id` rồi trả 202 cho người gửi.",
             msgs: [["api", "kafka", "produce key=42 acks=all"], ["kafka", "api", "ack", "ok"], ["api", "poster", "202 { comment_id }", "ok"]],
             set: { kafka: "partition 7: +1" },
-            detail: "Cùng key thì cùng partition, nên comment của một video giữ thứ tự ghi. `acks=all` cộng đủ replica in-sync mới cho phép hứa không mất sau 202.",
+            detail: "Cùng key thì cùng partition, nên comment của một video giữ thứ tự ghi. `acks=all` chờ mọi replica in-sync, nhưng chỉ khi `min.insync.replicas` ≥ 2 thì bản ghi mới chắc nằm trên hai broker trước khi trả 202.",
           },
           {
             note: "Persist Worker đọc theo lô và ghi DynamoDB vào một trong 4 shard của video.",
@@ -178,7 +178,7 @@ BK.problem({
       great: "Partition key `video_id#shard` với 4 shard, ghi theo lô qua Kafka, đọc trộn các shard.",
       why: {
         bad: "OFFSET vẫn đọc rồi bỏ n dòng nên trang càng sâu càng chậm. Comment mới chèn vào đầu làm trang sau lặp hoặc sót dòng.",
-        good: "Cursor theo `comment_id` sắp theo thời gian cho trang ổn định. Nhưng mỗi partition chỉ chịu 1.000 WCU/s, video 2.000 comment/s dồn vào một key sẽ bị throttle (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
+        good: "Cursor theo `comment_id` sắp theo thời gian cho trang ổn định. Nhưng mỗi partition chỉ chịu 1.000 WCU (1.000 lần ghi item ≤ 1 KB mỗi giây), video 2.000 comment/s dồn vào một key sẽ bị throttle (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
         great: "Thêm hậu tố shard rải ghi sang nhiều partition; đọc một trang phải query từng shard rồi trộn (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html). Số shard lưu trên `LiveVideo` và chỉ tăng cho video nóng, nên video thường vẫn đọc một key.",
       },
     },
@@ -213,12 +213,9 @@ BK.problem({
       points: [
         {
           t: "POST ghi comment vào DB, người xem giữ một kết nối SSE để nhận comment mới.",
-          why: "SSE là một response HTTP kéo dài nên không cần Upgrade như WebSocket, và trình duyệt tự nối lại. Comment chỉ đi một chiều từ server xuống, chiều gửi dùng POST riêng. Xem Realtime Updates.",
+          why: "SSE là một response HTTP kéo dài nên không cần Upgrade như WebSocket. Comment chỉ đi một chiều từ server xuống, chiều gửi dùng POST riêng. Xem Realtime Updates.",
         },
-        {
-          t: "Lịch sử phân trang bằng cursor `comment_id`, không dùng OFFSET.",
-          why: "Comment mới liên tục chèn vào đầu danh sách, OFFSET sẽ lặp hoặc sót dòng. `comment_id` sắp theo thời gian cho trang ổn định.",
-        },
+        "Lịch sử phân trang bằng cursor `comment_id`, không dùng OFFSET.",
         "Client hiện comment của chính mình ngay khi server xác nhận, không chờ vòng fan-out.",
       ],
     },
@@ -236,12 +233,9 @@ BK.problem({
         },
         {
           t: "Fan-out Worker gom lô vài trăm ms và lấy mẫu khi comment quá dày.",
-          why: "2.000 comment/s không ai đọc kịp, gửi hết chỉ tốn băng thông và pin điện thoại. Lấy mẫu ở worker thì mọi gateway nhận cùng một lô.",
+          why: "2.000 comment/s không ai đọc kịp, gửi hết chỉ tốn băng thông và pin điện thoại.",
         },
-        {
-          t: "Ghi DB qua Kafka theo lô, partition key DynamoDB thêm hậu tố shard cho video nóng.",
-          why: "Một partition DynamoDB chịu tối đa 1.000 WCU/s, video 2.000 comment/s cần ít nhất hai shard. Kafka hấp thụ đỉnh khi DB throttle.",
-        },
+        "Ghi DB qua Kafka theo lô, partition key DynamoDB thêm hậu tố shard cho video nóng.",
         {
           t: "Số người xem gần đúng: mỗi gateway đếm kết nối theo video, gửi tổng vài giây một lần.",
           why: "Đếm chính xác từng lượt vào ra là hàng triệu event mỗi phút không ai cần. Gộp theo cửa sổ thời gian ngắn như presence. Xem Presence: online, offline, last seen.",
@@ -254,11 +248,11 @@ BK.problem({
       points: [
         {
           t: "Pub/Sub là at-most-once nên Redis Stream giữ ~1.000 lô gần nhất mỗi video để gửi bù.",
-          why: "Gateway đang restart hoặc subscriber rớt mạng lúc publish thì mất lô. Client nối lại gửi `Last-Event-ID`, gateway đọc stream từ id đó và gửi phần thiếu.",
+          why: "Redis không gửi lại tin Pub/Sub: subscriber đang restart hoặc rớt mạng lúc publish thì mất lô vĩnh viễn (https://redis.io/docs/latest/develop/pubsub/). Stream lưu lại nên gateway đọc bù được theo id.",
         },
         {
           t: "Client nối lại sau khoảng chờ ngẫu nhiên, gateway mới giới hạn số handshake mỗi giây.",
-          why: "Gateway giữ 100.000 người xem chết thì cả 100.000 nối lại cùng giây. Jitter rải họ ra theo thời gian, trần handshake bảo vệ node mới khởi động.",
+          why: "Gateway giữ 100.000 người xem chết thì cả 100.000 nối lại cùng giây. Với SSE, server đặt thời gian chờ nối lại cho từng kết nối bằng trường `retry` (https://html.spec.whatwg.org/multipage/server-sent-events.html). Xem Realtime Gateway Ở Quy Mô Lớn.",
         },
         {
           t: "Worker chết thì consumer group chia lại partition, đọc tiếp từ offset đã commit.",
@@ -273,11 +267,11 @@ BK.problem({
       points: [
         {
           t: "Đồng bộ chỉ kiểm tra rẻ: hạn mức theo user và video, nội dung lặp, danh sách chặn.",
-          why: "Các lệnh Redis O(1) giữ đường gửi dưới vài ms. Tài khoản mới hoặc độ tin cậy thấp nhận hạn mức chặt hơn. Xem Rate Limiting.",
+          why: "Tài khoản mới hoặc độ tin cậy thấp nhận hạn mức chặt hơn. Xem Rate Limiting.",
         },
         {
-          t: "Bộ phân loại đọc Kafka song song; gắn cờ thì đánh dấu ẩn và publish event ẩn theo `comment_id`.",
-          why: "Comment xấu có thể hiện vài giây rồi biến mất, đổi lại đường gửi không phụ thuộc vào ML. Event ẩn đi cùng kênh và vào Redis Stream nên cả client đang xem lẫn client bắt kịp đều gỡ comment; API lịch sử lọc comment đã ẩn.",
+          t: "Event ẩn comment đi cùng kênh và vào Redis Stream như một lô thường.",
+          why: "Nhờ vậy cả client đang xem lẫn client bắt kịp đều gỡ comment. Cái giá: comment xấu có thể hiện vài giây trước khi bộ phân loại bất đồng bộ kịp gắn cờ.",
         },
         {
           t: "Đo độ trễ đầu cuối: từ lúc Kafka nhận tới lúc gateway ghi vào socket, theo p99.",
