@@ -23,7 +23,6 @@ BK.topic({
       },
       {
         cells: ["Định dạng file", "Parquet", "Lưu theo cột, nén, mã hoá từng cột"],
-        why: "Parquet nhắm tới biểu diễn cột nén hiệu quả; nén và mã hoá chọn được theo từng cột (https://parquet.apache.org/docs/overview/motivation/).",
       },
       {
         cells: ["Định dạng bảng", "Iceberg", "Schema evolution, partition ẩn, time travel"],
@@ -42,7 +41,7 @@ BK.topic({
     },
     {
       t: "**Backfill** chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ.",
-      why: "**Catchup** (mặc định tắt) tự chạy các khoảng bị lỡ. Cả hai chỉ an toàn khi task idempotent, vì chạy lại một khoảng đã xử lý mà ghi thêm thì nhân đôi dữ liệu.",
+      why: "**Catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ. Cả hai chỉ an toàn khi task idempotent, vì chạy lại một khoảng đã xử lý mà ghi thêm thì nhân đôi dữ liệu.",
     },
     {
       t: "**Task idempotent**: chạy lại cho cùng kết quả.",
@@ -50,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Không tính theo `datetime.now()`** trong task.",
-      why: "Chạy lại sẽ cho giá trị khác nên mất idempotency; dùng khoảng dữ liệu của lần chạy. Dữ liệu lớn ghi ra kho ngoài và chỉ truyền đường dẫn qua XCom, vì XCom chỉ dành cho thông điệp nhỏ giữa các task.",
+      why: "Chạy lại sẽ cho giá trị khác nên mất idempotency; dùng khoảng dữ liệu của lần chạy. Dữ liệu lớn ghi ra kho ngoài và chỉ truyền đường dẫn qua XCom, vì XCom chỉ dành cho thông điệp nhỏ giữa các task (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html).",
     },
     {
       t: "**Parquet** chia file thành row group, mỗi cột một column chunk.",
@@ -67,6 +66,6 @@ BK.topic({
   cards: [
     ["Chạy lại pipeline hôm qua mà không nhân đôi dữ liệu?", "Task idempotent: ghi đè đúng phân vùng của khoảng (hoặc UPSERT), khoá theo `data_interval_start`."],
     ["Vì sao Parquet đọc nhanh hơn định dạng theo dòng?", "Mỗi cột là một column chunk có nén riêng; metadata chỉ vị trí nên chỉ đọc các cột cần."],
-    ["Backfill là gì?", "Chạy lại Dag cho mọi khoảng thời gian trong một dải ngày quá khứ."],
+    ["Vì sao không truyền dataframe lớn qua XCom?", "XCom lưu ở metadata database và chỉ dành cho thông điệp nhỏ. Ghi dữ liệu ra kho ngoài, chỉ truyền đường dẫn."],
   ],
 });
