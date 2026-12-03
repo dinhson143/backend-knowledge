@@ -37,7 +37,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nối tiếp (hard dependency)", "Nhân availability của từng thành phần.", "Mỗi dependency thêm vào làm tổng giảm."],
-            why: "AWS gọi tích này là availability tối đa lý thuyết, và rút ra luật: giảm dependency giúp tăng availability (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html). Ví dụ 5 service sync nối tiếp nằm ở Sync vs Async Communication.",
+            why: "AWS gọi tích này là availability tối đa lý thuyết, và rút ra luật: giảm dependency giúp tăng availability (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html). Xem Sync vs Async Communication cho ví dụ 5 service sync nối tiếp.",
           },
           {
             cells: ["Song song (redundancy)", "1 trừ tích xác suất hỏng của từng bản.", "Hai bản 99% độc lập cho 99.99%."],
@@ -45,7 +45,7 @@ BK.topic({
           },
           {
             cells: ["Soft dependency", "Không nhân vào tổng.", "Hỏng thì hệ chạy kém đi, không ngừng."],
-            why: "AWS tách hard dependency (thiếu thì không chạy) với soft dependency (thiếu một lúc vẫn chịu được) (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html). Biến hard thành soft bằng cache, giá trị mặc định hoặc xử lý async.",
+            why: "AWS tách hard dependency (thiếu thì không chạy) với soft dependency (thiếu một lúc vẫn chịu được) (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html). Suy luận: cache, giá trị mặc định hoặc xử lý async biến một hard dependency thành soft.",
           },
         ],
       },
@@ -56,12 +56,12 @@ BK.topic({
         head: ["Kiểu", "Cách chạy", "Mất gì khi failover", "Hợp với"],
         rows: [
           {
-            cells: ["Active-passive", "Một bản phục vụ, bản standby chờ thay.", "Vài chục giây tới vài phút ngừng.", "Database một leader, thành phần khó chia ghi."],
+            cells: ["Active-passive", "Một bản phục vụ, bản standby chờ thay.", "Ngừng trong lúc promote standby, RDS Multi-AZ thường 1–2 phút.", "Database một leader, thành phần khó chia ghi."],
             why: "RDS Multi-AZ giữ standby đồng bộ ở AZ khác và standby không phục vụ đọc (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html). Failover thường mất 60–120 giây và đổi DNS sang standby; AWS khuyên JVM cache DNS không quá 60 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html).",
           },
           {
             cells: ["Active-active", "Mọi bản cùng phục vụ, load balancer chia tải.", "Chỉ request đang chạy trên bản hỏng.", "Tầng app stateless, cache, CDN."],
-            why: "Không có bước thăng cấp: load balancer chỉ bỏ bản không qua health check. Mỗi bản phải dư công suất để gánh phần của bản hỏng. Ghi active-active ở database cần giải xung đột, xem Replication & Failover.",
+            why: "Suy luận từ cách load balancer chạy: không có bước promote, chỉ bỏ bản không qua health check, nên các bản còn lại phải dư công suất. Xem Replication & Failover cho ghi active-active ở database, nơi phải giải xung đột.",
           },
         ],
       },
@@ -81,11 +81,11 @@ BK.topic({
         },
         {
           t: "**Thêm bản dự phòng** — stateless thì thêm instance, có state thì thêm replica và failover.",
-          why: "Tầng stateless thành active-active sau load balancer; xem Horizontal Scaling & Stateless Service. Tầng có state cần replication và cơ chế chọn leader mới; xem Replication & Failover.",
+          why: "Tầng stateless thành active-active sau load balancer. Xem Horizontal Scaling & Stateless Service. Tầng có state cần replication và cơ chế chọn leader mới. Xem Replication & Failover.",
         },
         {
           t: "**Tách failure domain** — đặt bản dự phòng khác máy, khác AZ, khác region theo mục tiêu.",
-          why: "AZ là ranh giới cô lập lỗi, nên cả AZ có thể hỏng cùng lúc; 10 instance trong một AZ không phải 10 bản dự phòng độc lập (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Mất cả region: xem Multi-region & DR.",
+          why: "AZ là ranh giới cô lập lỗi, nên cả AZ có thể hỏng cùng lúc; 10 instance trong một AZ không phải 10 bản dự phòng độc lập (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Xem Multi-region & DR khi mất cả region.",
         },
         {
           t: "**Dư công suất sẵn** — mất một failure domain thì phần còn lại phải gánh đủ tải đỉnh.",
@@ -96,7 +96,7 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Lỗi chung gốc phá phép nhân** — các bản cùng code, cùng config, cùng AZ thì hỏng cùng lúc.",
+      t: "**Correlated failure phá phép nhân** — các bản chung code, config hoặc AZ thì hỏng cùng lúc (lỗi tương quan).",
       why: "Công thức song song giả định các bản hỏng độc lập (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Suy luận: một bản deploy lỗi hay một config sai chạm mọi bản cùng lúc, nên cần deploy theo đợt để lỗi không lan hết.",
     },
     {
@@ -115,6 +115,6 @@ BK.topic({
   cards: [
     ["99.99% cho phép ngừng bao lâu mỗi năm?", "Khoảng 52,56 phút; mỗi 30 ngày khoảng 4,3 phút."],
     ["Hai bản 99% chạy song song cho availability bao nhiêu?", "99.99%, vì hệ chỉ ngừng khi cả hai cùng hỏng: 1% × 1%. Chỉ đúng khi hai bản hỏng độc lập."],
-    ["Active-passive khác active-active ở đâu khi hỏng?", "Active-passive phải thăng cấp standby, ngừng vài chục giây tới vài phút; active-active chỉ bỏ bản hỏng khỏi load balancer."],
+    ["Active-passive khác active-active ở đâu khi hỏng?", "Active-passive phải promote standby, ngừng một lúc (RDS Multi-AZ thường 60–120 giây); active-active chỉ bỏ bản hỏng khỏi load balancer."],
   ],
 });

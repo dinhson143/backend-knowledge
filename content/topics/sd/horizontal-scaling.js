@@ -26,10 +26,10 @@ BK.topic({
       },
       {
         cells: ["Trần", "Có trần cứng: máy lớn nhất của nhà cung cấp.", "Gần như không trần ở tầng app; trần chuyển xuống database."],
-        why: "Thêm app server nhân số kết nối tới database. Ví dụ tính số kết nối theo instance × shard × pool nằm ở Sharding & Partitioning.",
+        why: "Thêm app server nhân số kết nối tới database, nên trần chuyển xuống tầng có state. Xem Sharding & Partitioning cho phép tính instance × shard × pool.",
       },
       {
-        cells: ["Khi hỏng", "Một máy là SPOF; đổi cỡ máy thường phải dừng.", "Một instance chết thì load balancer bỏ nó, phần còn lại gánh."],
+        cells: ["Khi hỏng", "Một máy là SPOF: máy chết thì dịch vụ ngừng.", "Một instance chết thì load balancer bỏ nó, phần còn lại gánh."],
         why: "Load balancer chỉ gửi request tới target khoẻ theo health check (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html). Xem LB Health Check & Outlier Detection.",
       },
       {
@@ -45,11 +45,11 @@ BK.topic({
         rows: [
           {
             cells: ["Session đăng nhập", "RAM của một instance.", "Redis hoặc Memcached có TTL, hoặc token tự chứa."],
-            why: "Twelve-Factor gợi ý session state hợp với datastore có hết hạn như Memcached hoặc Redis (https://12factor.net/processes). Token tự chứa như JWT bỏ hẳn session store nhưng khó thu hồi. Xem Authentication & Authorization.",
+            why: "Twelve-Factor gợi ý session state hợp với datastore có hết hạn như Memcached hoặc Redis (https://12factor.net/processes). Token tự chứa như JWT bỏ hẳn session store nhưng khó thu hồi trước khi hết hạn. Xem Authentication & Authorization.",
           },
           {
             cells: ["File user tải lên", "Đĩa cục bộ của instance.", "Blob store như S3, client tải qua presigned URL."],
-            why: "Instance bị thay khi deploy hoặc autoscale thì đĩa cục bộ mất theo, và instance khác không đọc được file đó. Xem Blob Storage.",
+            why: "Twelve-Factor coi đĩa cục bộ chỉ là cache ngắn hạn, không giả định nó còn ở request sau (https://12factor.net/processes). Instance khác cũng không đọc được file đó. Xem Blob Storage.",
           },
           {
             cells: ["Cache dữ liệu", "Chỉ L1 trong process, không có cách xoá chung.", "Cache dùng chung, L1 chỉ giữ TTL ngắn."],
@@ -57,7 +57,7 @@ BK.topic({
           },
           {
             cells: ["Job định kỳ", "Cron trong mỗi instance.", "Scheduler riêng, hoặc lock để chỉ một instance chạy."],
-            why: "N instance cùng chạy cron thì job chạy N lần. Xem Job Scheduling & Delayed Jobs.",
+            why: "Hệ quả trực tiếp: N instance cùng chạy cron thì job chạy N lần. Xem Job Scheduling & Delayed Jobs.",
           },
           {
             cells: ["Kết nối dài (WebSocket)", "Không bỏ được: kết nối gắn với một instance.", "Gateway giữ kết nối, state của phiên ở pub/sub hoặc store."],
@@ -82,7 +82,7 @@ BK.topic({
           why: "Tài liệu ALB nói tăng nhiều target khi đang sticky có thể phân tải không đều, và hướng dẫn rút ngắn thời hạn stickiness để cân lại (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#sticky-sessions).",
         },
         {
-          t: "**Twelve-Factor cấm dựa vào sticky session**; chỉ dùng nó như tối ưu cache, không như nơi giữ dữ liệu.",
+          t: "**Twelve-Factor cấm sticky session** — không dùng và không dựa vào nó để giữ state.",
           why: "Nguyên văn: sticky session vi phạm twelve-factor, không bao giờ nên dùng hoặc dựa vào (https://12factor.net/processes). Xem Twelve-Factor & Externalized Config.",
         },
       ],
@@ -94,15 +94,15 @@ BK.topic({
       points: [
         {
           t: "**Đo metric** — lấy CPU, request mỗi giây hoặc độ dài queue trên mỗi instance.",
-          why: "Kubernetes HPA chạy vòng lặp định kỳ, mặc định 15 giây, đặt bằng `--horizontal-pod-autoscaler-sync-period` (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Worker đọc queue nên scale theo độ dài queue thay vì CPU.",
+          why: "Kubernetes HPA chạy vòng lặp định kỳ, mặc định 15 giây, đặt bằng `--horizontal-pod-autoscaler-sync-period` (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Suy luận: worker đọc queue thì độ dài queue phản ánh tải sát hơn CPU.",
         },
         {
           t: "**Tính số instance cần** — tỉ lệ metric hiện tại trên metric mục tiêu, nhân số instance đang có.",
-          why: "HPA dùng `desiredReplicas = ceil(currentReplicas × currentMetricValue / desiredMetricValue)`: metric gấp đôi mục tiêu thì số pod gấp đôi (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/).",
+          why: "Metric gấp đôi mục tiêu thì số instance gấp đôi (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Xem Chạy ổn định trên Kubernetes cho công thức HPA và các ngưỡng chống dao động.",
         },
         {
           t: "**Khởi động và vào load balancer** — instance mới chỉ nhận traffic sau khi qua health check.",
-          why: "Instance mới cần thời gian boot và làm nóng cache, nên autoscaling không cứu được đột biến vài giây. ALB có slow start để tăng dần phần request cho target mới (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#slow-start-mode).",
+          why: "Suy luận: instance mới cần thời gian boot và làm nóng cache, nên autoscaling khó đỡ đột biến ngắn hơn thời gian đó. ALB có slow start để tăng dần phần request cho target mới (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#slow-start-mode).",
         },
         {
           t: "**Rút bớt có drain** — ngừng gửi request mới, chờ request đang chạy xong rồi mới tắt.",
@@ -118,7 +118,7 @@ BK.topic({
     },
     {
       t: "**Instance chết bất cứ lúc nào** — thiết kế để mất một instance không mất dữ liệu.",
-      why: "Twelve-Factor coi bộ nhớ và đĩa của process chỉ là cache ngắn hạn cho một giao dịch (https://12factor.net/processes). Autoscaling, deploy và lỗi phần cứng đều huỷ instance.",
+      why: "Twelve-Factor coi bộ nhớ và đĩa của process chỉ là cache ngắn hạn cho một thao tác (https://12factor.net/processes). Autoscaling, deploy và lỗi phần cứng đều huỷ instance.",
     },
   ],
   tips: [
@@ -128,6 +128,6 @@ BK.topic({
   cards: [
     ["Vì sao app server phải stateless mới scale out dễ?", "Request nào tới instance nào cũng được, nên thêm, bớt, thay instance không làm mất session hay file."],
     ["Sticky session hỏng ở đâu?", "Target chết thì session trong RAM mất; thêm máy không chia lại tải ngay vì user cũ vẫn dính máy cũ."],
-    ["HPA tính số pod thế nào?", "`ceil(số pod hiện tại × metric hiện tại / metric mục tiêu)`; metric gấp đôi mục tiêu thì số pod gấp đôi."],
+    ["Thêm app server mãi có scale được không?", "Không: tầng app scale gần tuyến tính, nhưng database và số kết nối tới nó thành nút cổ chai kế tiếp."],
   ],
 });
