@@ -59,7 +59,7 @@ BK.topic({
     },
     {
       t: "**Onsite** thường là bước cuối trước quyết định offer: vài giờ, gồm coding, system design, behavioral.",
-      why: "System design thường có từ mid trở lên. Onsite có thể làm trên bảng trắng hoặc laptop.",
+      why: "System design thường có từ mid trở lên. Onsite có thể làm trên bảng trắng hoặc laptop. Cuộc gọi recruiter trước đó và bước nhận offer sau đó: xem Vòng recruiter screen, Đọc offer & đàm phán.",
     },
     {
       t: "Thang điểm thường 4 bậc từ **strong hire** tới **strong no hire**; tên bậc khác nhau tuỳ nơi.",
