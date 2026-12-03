@@ -7,7 +7,7 @@ BK.topic({
   needs: ["networking"],
   tldr: {
     t: "TCP biến mạng hay rơi gói thành **dòng byte tin cậy, đúng thứ tự**. Năm cơ chế: handshake, ACK + retransmit, flow control, congestion control, đóng kết nối với **TIME_WAIT**.",
-    why: "Thiếu congestion control thì mạng sụp (https://www.rfc-editor.org/rfc/rfc9293#section-3.8.2).",
+    why: "Mạng IP được phép rớt, lặp, đảo thứ tự gói; TCP che các lỗi đó bằng số thứ tự và gửi lại. Thiếu congestion control thì mọi bên cùng gửi lại khi nghẽn và mạng sụp (https://www.rfc-editor.org/rfc/rfc9293#section-3.8.2).",
   },
   story: {
     problem: "Mỗi request mở-đóng một kết nối: tải tăng thì `EADDRNOTAVAIL`, hàng chục nghìn socket TIME_WAIT.",
