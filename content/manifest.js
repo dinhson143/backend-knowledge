@@ -250,6 +250,7 @@
     "content/topics/cs/sec-session-lifecycle.js",
     "content/topics/cs/sec-mfa-passkeys.js",
     "content/topics/cs/sec-ssrf-egress.js",
+    "content/topics/cs/sec-file-upload.js",
     "content/topics/cs/net-ip-subnet-nat.js",
     "content/topics/cs/tools-unix-shell.js",
     "content/topics/code/code-interview-communication.js",
