@@ -94,9 +94,9 @@ window.ROADMAP = [
       { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-typing", "py-metaprogramming"] },
       { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc", "py-cpython-execution", "py-import-system"] },
       { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-asyncio-pitfalls", "py-subinterpreters"] },
-      { id: "py.tooling", title: "Packaging & Testing", topics: ["py-packaging-env", "py-pytest", "py-code-quality"] },
+      { id: "py.tooling", title: "Packaging & Testing", topics: ["py-packaging-env", "py-docker-image", "py-pytest", "py-code-quality"] },
       { id: "py.perf", title: "Hiệu năng", topics: ["py-profiling", "py-performance"] },
-      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi", "py-django", "py-sqlalchemy", "py-task-queues"] },
+      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-fastapi", "py-django", "py-sqlalchemy", "py-task-queues", "py-celery-ops"] },
     ] },
   { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR, trình bày sâu một dự án đã làm có trade-off và số liệu, và biết mỗi vòng phỏng vấn chấm gì theo cấp độ.", parallel: true,
     parts: [
