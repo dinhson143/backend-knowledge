@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Cô lập lỗi", "Process crash, process khác vẫn chạy", "Một thread segfault, cả process chết"],
-        why: "Handler signal thuộc về **process**, `SIGSEGV` mặc định kết thúc process (https://man7.org/linux/man-pages/man7/signal.7.html; https://docs.kernel.org/mm/page_tables.html).",
+        why: "Handler signal thuộc về **process**, `SIGSEGV` mặc định kết thúc process (https://man7.org/linux/man-pages/man7/signal.7.html).",
       },
       {
         cells: ["Bảo mật", "Có thể khác user, quyền, namespace", "Cùng quyền, cùng bộ nhớ"],
@@ -56,8 +56,8 @@ BK.topic({
       why: "Scheduler chia CPU theo thread, nên process 8 thread chạy song song được trên 8 core.",
     },
     {
-      t: "**Thread không miễn phí**: stack mặc định 2 MB trên đa số kiến trúc, một task kernel, chịu `RLIMIT_NPROC`, `threads-max`, `pid_max`.",
-      why: "Vượt giới hạn thì `pthread_create` trả `EAGAIN` (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Vì vậy server nhiều kết nối dùng event loop hay green thread.",
+      t: "**Thread không miễn phí**: mỗi thread giữ một stack cỡ MB, một task kernel, và bị giới hạn bởi `RLIMIT_NPROC`, `threads-max`, `pid_max`.",
+      why: "Stack mặc định lấy theo `RLIMIT_STACK` (`ulimit -s`); 2 MB chỉ là giá trị khi giới hạn đó unlimited. Vượt giới hạn thì `pthread_create` trả `EAGAIN` (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Vì vậy server nhiều kết nối dùng event loop hay green thread.",
     },
     {
       t: "**Ví dụ thật**: Nginx có master và nhiều worker process chạy event loop; PostgreSQL mỗi kết nối một backend process.",
@@ -76,7 +76,7 @@ BK.topic({
         rows: [
           {
             cells: ["Python (CPython có GIL)", "`multiprocessing`, `ProcessPoolExecutor`", "Thread hợp I/O-bound; 3.13 có free-threading"],
-            why: "GIL chỉ cho một thread chạy bytecode, nhả khi I/O (https://docs.python.org/3/glossary.html#term-global-interpreter-lock). Process chạy song song thật nhưng phải pickle (https://docs.python.org/3/library/multiprocessing.html).",
+            why: "Process chạy song song thật nhưng dữ liệu qua lại phải pickle (https://docs.python.org/3/library/multiprocessing.html). Chi tiết GIL xem GIL & Free-threading.",
           },
           {
             cells: ["Node.js", "`worker_threads`; `cluster`/`child_process`", "Chia sẻ chỉ qua `SharedArrayBuffer`"],
@@ -84,7 +84,7 @@ BK.topic({
           },
           {
             cells: ["Java", "OS thread 1:1; virtual thread từ 21", "Một JVM, nhiều thread chung heap"],
-            why: "Platform thread có stack `-Xss` 1024 KB trên Linux/x64 (https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html), nên giới hạn vài nghìn thread.",
+            why: "Platform thread có stack `-Xss` mặc định 1024 KB trên Linux/x64 (https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html), nên mười nghìn thread là khoảng 10 GB địa chỉ stack.",
           },
           {
             cells: ["Go", "Goroutine trên tối đa `GOMAXPROCS` thread", "Stack vài KB, tự lớn"],
