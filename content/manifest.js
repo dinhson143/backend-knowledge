@@ -296,6 +296,7 @@
     "content/topics/py/py-asyncio.js",
     "content/topics/py/py-asyncio-pitfalls.js",
     "content/topics/py/py-packaging-env.js",
+    "content/topics/py/py-docker-image.js",
     "content/topics/py/py-pytest.js",
     "content/topics/py/py-profiling.js",
     "content/topics/py/py-performance.js",
