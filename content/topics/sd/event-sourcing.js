@@ -87,7 +87,7 @@ BK.topic({
       points: [
         {
           t: "Khoá chính là cách tự dựng; Azure nói DB quan hệ phải tự làm đọc theo stream, concurrency và snapshot.",
-          why: "Đoạn SQL đã chạy trên SQLite; lệnh thứ ba lỗi UNIQUE constraint. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
+          why: "Hai request cùng đọc một version sẽ cùng tính ra version kế tiếp, nên `INSERT` của bên sau trùng khoá chính và bị database từ chối; bên đó nạp lại stream rồi thử lại. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
         },
       ],
     },
@@ -100,7 +100,7 @@ BK.topic({
         },
         {
           t: "**Chụp theo số event** — ví dụ mỗi N event, cân dung lượng snapshot với thời gian nạp.",
-          why: "Axon hiện chỉ có trigger theo số event, và khuyên chạy snapshotter ở thread khác vì mặc định nó chụp ngay trên thread gọi (https://docs.axoniq.io/axon-framework-reference/4.11/tuning/event-snapshots/).",
+          why: "Axon có trigger theo số event, và khuyên chạy snapshotter ở thread khác vì mặc định nó chụp ngay trên thread gọi (https://docs.axoniq.io/axon-framework-reference/4.11/tuning/event-snapshots/).",
         },
         {
           t: "**Đổi aggregate thì bỏ snapshot** — tăng revision của snapshot, store bỏ qua bản cũ và replay.",
@@ -159,8 +159,8 @@ BK.topic({
   ],
   cards: [
     [
-      "Đổi cấu trúc class aggregate thì snapshot cũ xử lý thế nào?",
-      "Bỏ qua snapshot cũ bằng cách tăng revision, rồi dựng lại từ stream. Stream mới là nguồn sự thật.",
+      "Vì sao đổi cấu trúc class aggregate thì phải bỏ snapshot cũ?",
+      "Snapshot cũ deserialize vào class mới sẽ sai. Tăng revision để store bỏ qua nó và dựng lại từ stream, vốn là nguồn sự thật.",
     ],
     [
       "Rebuild projection gửi lại email cho mọi khách. Sai ở đâu?",

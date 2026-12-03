@@ -152,12 +152,12 @@ BK.topic({
       "Để consumer tua lại từ đầu topic vẫn đọc được message cũ. FORWARD không đảm bảo điều đó.",
     ],
     [
-      "Sink connector gặp một record hỏng thì mặc định làm gì?",
-      "Task dừng ngay vì `errors.tolerance=none`. Đặt `all` kèm DLQ topic để bỏ qua và giữ lại record lỗi.",
+      "Vì sao một record hỏng làm sink connector dừng hẳn?",
+      "Mặc định `errors.tolerance=none` nên lỗi đầu tiên làm task dừng. Đặt `all` kèm DLQ topic để bỏ qua và giữ lại record lỗi.",
     ],
     [
-      "Message Kafka dùng registry chứa schema ở đâu?",
-      "Không chứa schema, chỉ có byte 0 và schema ID 4 byte; consumer lấy schema từ registry theo ID.",
+      "Vì sao message dùng Schema Registry không mang theo schema?",
+      "Message chỉ có byte 0 và schema ID 4 byte nên nhỏ; consumer lấy schema từ registry theo ID.",
     ],
   ],
 });
