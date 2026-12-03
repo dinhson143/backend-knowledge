@@ -1,4 +1,4 @@
-// Phần traffic HTTP/gRPC khi tắt pod nằm ở Graceful shutdown: drain traffic. Cấu hình Celery chi tiết ở Celery & Background Tasks.
+// Phần traffic HTTP/gRPC khi tắt pod nằm ở Graceful shutdown: drain traffic. Cấu hình shutdown của Celery (warm, soft, cold, REMAP_SIGTERM) chỉ giảng ở Vận hành Celery worker.
 BK.topic({
   id: "graceful-shutdown-workers",
   track: "sd",
@@ -27,7 +27,7 @@ BK.topic({
         },
         {
           t: "**Làm xong việc đang chạy** — có deadline, ngắn hơn grace trừ thời gian các bước sau.",
-          why: "Celery warm shutdown chờ mọi task đang chạy xong và không có hạn riêng (https://docs.celeryq.dev/en/stable/userguide/workers.html). Task dài hơn grace sẽ bị `SIGKILL` cắt giữa chừng.",
+          why: "Nhiều framework chờ việc dở mà không có hạn riêng, như warm shutdown của Celery (https://docs.celeryq.dev/en/stable/userguide/workers.html). Khi đó grace của pod là hạn duy nhất: việc dài hơn grace bị `SIGKILL` cắt giữa chừng.",
         },
         {
           t: "**Trả lại việc chưa làm** — message đã nhận mà chưa bắt đầu: SQS đặt visibility về 0; RabbitMQ nack hoặc đóng channel để requeue.",
@@ -54,7 +54,7 @@ BK.topic({
         rows: [
           {
             cells: ["Celery", "Warm shutdown: ngừng nhận, chờ task đang chạy xong, không có hạn.", "Mất nếu không bật `acks_late`; có thì giao lại."],
-            why: "Docs ghi `KILL` làm mất task đang chạy, trừ khi task có `acks_late` (https://docs.celeryq.dev/en/stable/userguide/workers.html). Cấu hình `acks_late`, `task_reject_on_worker_lost`: xem Celery & Background Tasks.",
+            why: "Docs ghi `KILL` làm mất task đang chạy, trừ khi task có `acks_late` (https://docs.celeryq.dev/en/stable/userguide/workers.html). Soft shutdown, `REMAP_SIGTERM` và thời gian chờ trên Redis: xem Vận hành Celery worker.",
           },
           {
             cells: ["Kafka consumer", "Tự cài: `wakeup()`, xử lý nốt, commit, `close()`.", "Record sau offset đã commit được xử lý lại."],
@@ -75,12 +75,8 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "**Celery trên Redis bị SIGKILL**: task `acks_late` chỉ chạy lại sau `visibility_timeout`, mặc định 1 giờ.",
-          why: "Visibility timeout là thời gian chờ worker ack trước khi giao lại (https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html). Ví dụ soft shutdown trong docs cho thấy worker dừng có kiểm soát thì log \"Restoring N unacknowledged message(s)\"; sau hard shutdown docs cảnh báo không chắc trả được (https://docs.celeryq.dev/en/stable/userguide/workers.html).",
-        },
-        {
-          t: "**Celery 5.5 có soft shutdown**: `worker_soft_shutdown_timeout` cho task chạy thêm có hạn rồi huỷ và trả message.",
-          why: "Soft shutdown tắt mặc định và chỉ chạy ngay trước cold shutdown; `REMAP_SIGTERM=SIGQUIT` biến `SIGTERM` thành cold shutdown (https://docs.celeryq.dev/en/stable/userguide/workers.html). Ghép hai thứ thì `SIGTERM` có hạn chờ; đây là suy luận từ docs, nên thử trên staging.",
+          t: "**Broker dùng visibility timeout** (SQS, Celery trên Redis): việc bị `SIGKILL` chỉ quay lại khi hết timeout.",
+          why: "Broker không biết consumer đã chết; message chưa xoá hay ack chỉ hiện lại khi hết hạn (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Timeout đặt dài để che việc dài thì việc bị cắt cũng chờ lâu. Trả lại chủ động lúc dừng gọn (bước 3) tránh được khoảng chờ này.",
         },
         {
           t: "**Auto-commit rồi close giữa batch** làm mất record: offset commit vượt record chưa xử lý.",
@@ -104,7 +100,7 @@ BK.topic({
     },
   ],
   cards: [
-    ["Worker Celery bị `SIGKILL` khi deploy, task mất hẳn. Vì sao?", "Mặc định ack trước khi chạy. Bật `acks_late` thì task được giao lại; với Redis phải chờ hết `visibility_timeout`."],
+    ["Consumer SQS giữ 10 message, đang làm 1 thì nhận `SIGTERM`. Chín message kia nên làm gì?", "Đặt visibility về 0 bằng `ChangeMessageVisibility` để consumer khác nhận ngay, thay vì chờ hết visibility timeout."],
     ["Consumer Kafka có `group.instance.id` dừng hẳn. Partition của nó ra sao?", "Không có LeaveGroup nên không rebalance ngay; partition chờ tới hết `session.timeout.ms` mới chia cho consumer khác."],
     ["Vì sao đóng DB pool là bước cuối khi dừng worker?", "Việc đang drain và lệnh commit còn cần kết nối; đóng sớm làm chúng lỗi, bị retry và sinh trùng."],
   ],

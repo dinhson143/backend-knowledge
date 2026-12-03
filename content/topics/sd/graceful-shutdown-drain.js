@@ -69,7 +69,7 @@ BK.topic({
         },
         {
           t: "**Drain luôn có deadline**, hết hạn thì đóng cứng: Go `Shutdown(ctx)`, gRPC `GracefulStop` rồi `Stop`.",
-          why: "Go `Shutdown` chờ vô hạn kết nối về idle nếu context không có hạn, và không chờ kết nối đã hijack như WebSocket (https://pkg.go.dev/net/http#Server.Shutdown). gRPC-Go `GracefulStop` chặn tới khi mọi RPC xong; stream không bao giờ xong, mã nguồn ghi gọi `Stop` là cách huỷ (https://github.com/grpc/grpc-go/blob/master/server.go).",
+          why: "Go `Shutdown` chờ vô hạn kết nối về idle nếu context không có hạn, và không chờ kết nối đã hijack như WebSocket (https://pkg.go.dev/net/http#Server.Shutdown). gRPC-Go `GracefulStop` chặn tới khi mọi RPC xong, nên stream không bao giờ xong giữ nó mãi; `Stop` đóng ngay mọi kết nối và huỷ RPC đang chạy (https://github.com/grpc/grpc-go/blob/master/server.go).",
         },
       ],
     },
