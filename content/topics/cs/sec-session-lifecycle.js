@@ -24,7 +24,7 @@ BK.topic({
         rows: [
           {
             cells: ["Tạo khi đăng nhập", "Cấp id mới, lưu `user_id`, giờ tạo, giờ hoạt động cuối", "Giữ id cấp trước lúc đăng nhập"],
-            why: "Giữ id cũ là session fixation (xem topic Authentication). NIST đòi session secret ít nhất 64 bit, sinh bằng bộ sinh ngẫu nhiên được duyệt (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
+            why: "Giữ id cũ là session fixation; xem Authentication & Authorization. NIST đòi session secret ít nhất 64 bit, sinh bằng bộ sinh ngẫu nhiên được duyệt (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
           },
           {
             cells: ["Mỗi request", "Kiểm cả idle lẫn absolute timeout, rồi cập nhật giờ hoạt động cuối", "Tin `Max-Age` của cookie hoặc timer JavaScript"],
@@ -52,7 +52,7 @@ BK.topic({
         rows: [
           {
             cells: ["Idle (inactivity)", "Request cuối cùng của user", "NIST AAL2: không quá 1 giờ; AAL3: 15 phút"],
-            why: "AAL (Authentication Assurance Level) là mức tin cậy xác thực của NIST: AAL2 cần hai yếu tố, AAL3 thêm yêu cầu chống phishing. OWASP gợi ý 2–5 phút cho app giá trị cao và 15–30 phút cho app rủi ro thấp (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Ngưỡng NIST ở trang AAL (https://pages.nist.gov/800-63-4/sp800-63b/aal/).",
+            why: "AAL (Authentication Assurance Level) là mức tin cậy xác thực của NIST: AAL2 cần hai yếu tố, AAL3 cần thêm authenticator mật mã chống phishing với khoá không xuất được. OWASP gợi ý 2–5 phút cho app giá trị cao và 15–30 phút cho app rủi ro thấp (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Ngưỡng NIST ở trang AAL (https://pages.nist.gov/800-63-4/sp800-63b/aal/).",
           },
           {
             cells: ["Absolute (overall)", "Lúc đăng nhập, bất kể hoạt động", "NIST AAL2: không quá 24 giờ; AAL3: 12 giờ"],
@@ -78,7 +78,7 @@ BK.topic({
         },
         {
           t: "**Giữ index `user_id` sang các session id** để chạy được \"đăng xuất mọi thiết bị\".",
-          why: "Kho session tra theo session id; không có index thì thu hồi theo user phải quét toàn kho. Index cần cùng TTL với phiên để không phình mãi.",
+          why: "Đây là cách làm thực tế, OWASP và NIST không quy định. Kho session tra theo session id; không có index thì thu hồi theo user phải quét toàn kho. Index cần hết hạn theo absolute timeout dài nhất để không phình mãi.",
         },
         {
           t: "**Sliding expiration phải có trần**: gia hạn theo hoạt động chỉ đặt lại idle timeout, không đặt lại absolute.",

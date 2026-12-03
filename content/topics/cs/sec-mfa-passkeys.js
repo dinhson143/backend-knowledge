@@ -46,7 +46,7 @@ BK.topic({
       points: [
         {
           t: "**Sinh challenge** ngẫu nhiên ít nhất 16 byte, gắn vào phiên chờ, chỉ dùng một lần.",
-          why: "MDN: challenge phải là dữ liệu ngẫu nhiên ít nhất 16 byte do server sinh (https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API). Challenge dùng lại được thì chữ ký cũ bị phát lại.",
+          why: "WebAuthn §13.4.3: challenge do server sinh ngẫu nhiên, nên dài ít nhất 16 byte, server giữ tạm đến khi xong thao tác (https://www.w3.org/TR/webauthn-3/). Challenge dùng lại được thì chữ ký cũ bị phát lại.",
         },
         {
           t: "Trình duyệt gọi `navigator.credentials.get()` với `rpId`; authenticator hỏi vân tay hoặc PIN rồi **ký**.",
@@ -54,7 +54,8 @@ BK.topic({
         },
         {
           t: "Server kiểm **challenge, origin, `rpId`, cờ UV**, rồi kiểm chữ ký bằng public key đã lưu.",
-          why: "OWASP: phải bật user verification và kiểm cờ UV ở server, vì chạm xác nhận có mặt không phải yếu tố thứ hai (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html). Server chỉ giữ public key nên DB lộ không đăng nhập được.",
+          why: "WebAuthn §7.2 liệt kê các bước: challenge khớp, origin đúng, `rpIdHash` là SHA-256 của RP ID, cờ UP bật, cờ UV bật khi đòi user verification (https://www.w3.org/TR/webauthn-3/). OWASP: chạm xác nhận có mặt không phải yếu tố thứ hai nên phải kiểm cờ UV (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).",
+          note: "Server chỉ giữ public key nên DB lộ không đăng nhập được.",
         },
         {
           t: "So `signCount` với giá trị đã lưu; không tăng thì nghi authenticator bị nhân bản.",
@@ -71,11 +72,11 @@ BK.topic({
       points: [
         {
           t: "**TOTP chấp nhận mỗi mã đúng một lần**, cửa sổ lệch tối đa một bước 30 giây.",
-          why: "RFC 6238 §5.2: bước mặc định 30 giây, cho tối đa một bước trễ mạng, và verifier MUST NOT nhận lần gửi thứ hai của cùng mã (https://www.rfc-editor.org/rfc/rfc6238). OWASP: cập nhật bước đã dùng cuối cùng một cách atomic.",
+          why: "RFC 6238 §5.2: bước mặc định 30 giây, cho tối đa một bước trễ mạng, và verifier MUST NOT nhận lần gửi thứ hai của cùng mã (https://www.rfc-editor.org/rfc/rfc6238). OWASP: cập nhật bản ghi atomic để hai instance verifier không cùng nhận một mã.",
         },
         {
-          t: "**Seed TOTP mã hoá bằng key trong KMS**, không trả lại client sau khi đăng ký.",
-          why: "OWASP: đổi mật khẩu không vô hiệu seed cũ; seed có thể đã lộ thì bắt user đăng ký seed mới (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).",
+          t: "**Seed TOTP lưu mã hoá**, key nằm trong HSM hoặc KMS, chỉ giải mã lúc kiểm mã.",
+          why: "OWASP khuyên giữ key mã hoá seed trong HSM. Đổi mật khẩu không vô hiệu seed cũ; seed có thể đã lộ thì bắt user đăng ký seed mới (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).",
         },
         {
           t: "**Push bắt user gõ số hiện trên màn hình đăng nhập**, và giới hạn số push mỗi tài khoản.",
@@ -91,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Khôi phục bằng recovery code dùng một lần** cấp lúc bật MFA; reset qua support phải xác minh danh tính chặt.",
-          why: "OWASP liệt kê recovery code dùng một lần, đăng ký nhiều loại factor và quy trình support kiểm danh tính. Recovery code có quyền như mật khẩu nên lưu dạng hash.",
+          why: "OWASP liệt kê recovery code dùng một lần, đăng ký nhiều loại factor và quy trình support kiểm danh tính. NIST: recovery code có ít nhất 64 bit ngẫu nhiên, lưu dạng hash bằng hàm một chiều được duyệt, vô hiệu sau khi dùng và cấp mã mới (https://pages.nist.gov/800-63-4/sp800-63b/events/).",
         },
         {
           t: "**Mật khẩu đúng mà MFA sai**: báo user kèm thời gian, trình duyệt, vị trí, gợi ý đổi mật khẩu.",
