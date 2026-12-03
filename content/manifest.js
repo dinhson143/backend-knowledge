@@ -286,6 +286,7 @@
     "content/topics/cs/async-cancellation-timeout.js",
     "content/topics/cs/async-structured-concurrency.js",
     "content/topics/cs/async-backpressure.js",
+    "content/topics/cs/async-reactive-streams.js",
     "content/topics/cs/async-blocking-in-loop.js",
     "content/topics/cs/async-sync-primitives.js",
     "content/topics/cs/conc-actor-model.js",
