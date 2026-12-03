@@ -10,7 +10,7 @@ BK.topic({
     why: "Google SRE workbook ghi nhận \"configuration changes tend to dominate outage root causes over time\" (https://sre.google/workbook/configuration-specifics/). Config thường đi đường tắt: không review, không canary, nhân bản tức thì tới mọi instance.",
   },
   story: {
-    problem: "Tháng 6/2025, một policy có trường trống nhân bản toàn cầu trong vài giây và làm binary Google Cloud crash ở mọi region.",
+    problem: "Tháng 6/2025, một policy có trường trống nhân bản toàn cầu trong vài giây, làm Service Control của Google Cloud crash ở mọi region.",
     idea: "Config đi qua review, validate, canary và bake như binary; app từ chối config hỏng và giữ bản cũ.",
     tradeoff: "Đổi config chậm hơn, và vẫn cần một đường khẩn cấp có kiểm soát cho lúc sự cố.",
   },
@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Áp nguyên khối, giữ bản tốt** — config mới không hợp lệ thì app từ chối, báo lỗi, chạy tiếp bản cũ.",
-          why: "Nginx nhận HUP thì kiểm cú pháp, thử áp; thất bại thì rollback và chạy tiếp config cũ (https://nginx.org/en/docs/control.html). Envoy trả NACK kèm `error_detail` và version cuối đã nhận (https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol).",
+          why: "Nginx nhận HUP thì kiểm cú pháp, thử áp; thất bại thì rollback và chạy tiếp config cũ (https://nginx.org/en/docs/control.html). Envoy trả NACK kèm `error_detail` và version đang dùng; NACK không có nghĩa mọi resource trong bản đó bị bỏ (https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol).",
         },
       ],
     },
@@ -82,7 +82,7 @@ BK.topic({
         },
         {
           t: "**Nhân bản toàn cầu tức thì**: lỗi config tới mọi region trước khi kịp phát hiện.",
-          why: "Dữ liệu quota của Google nhân bản toàn cầu gần như tức thì, nên mọi region crash cùng lúc (https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW). Tốc độ lan của config phải chậm hơn tốc độ phát hiện lỗi.",
+          why: "Metadata policy của Google nhân bản toàn cầu trong vài giây, nên mọi region crash gần như cùng lúc (https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW). Tốc độ lan của config phải chậm hơn tốc độ phát hiện lỗi.",
         },
         {
           t: "**Sửa ConfigMap mà Deployment không đổi**: app đọc config lúc khởi động sẽ chạy lệch bản giữa pod cũ và mới.",

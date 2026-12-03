@@ -89,7 +89,7 @@ BK.topic({
         },
         {
           t: "**Module test** dựng riêng một module: Spring Modulith `@ApplicationModuleTest`, mặc định `STANDALONE`.",
-          why: "`DIRECT_DEPENDENCIES` thêm module phụ thuộc trực tiếp, `ALL_DEPENDENCIES` thêm cả cây. Bean của module ngoài phạm vi phải mock (https://docs.spring.io/spring-modulith/reference/testing.html).",
+          why: "`DIRECT_DEPENDENCIES` thêm module phụ thuộc trực tiếp, `ALL_DEPENDENCIES` thêm cả cây. Bean tham chiếu sang module không được dựng thì tài liệu khuyên mock, thường tốt hơn nới phạm vi (https://docs.spring.io/spring-modulith/reference/testing.html).",
         },
       ],
     },

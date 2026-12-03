@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Dữ liệu riêng", "Mỗi module sở hữu bảng hoặc schema của mình.", "Join hoặc foreign key sang bảng của module khác."],
-        why: "Công cụ Wedge của Shopify coi association xuyên component luôn là vi phạm (https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity). microservices.io liệt kê bảng riêng, schema riêng, server riêng cho mỗi service (https://microservices.io/patterns/data/database-per-service.html). Trong một deployable, hai mức đầu là lựa chọn tự nhiên cho module.",
+        why: "Công cụ Wedge của Shopify coi association xuyên component luôn là vi phạm (https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity). microservices.io liệt kê bảng riêng, schema riêng, server riêng cho mỗi service (https://microservices.io/patterns/data/database-per-service.html). Trang này ghi hai mức đầu tốn ít công vận hành nhất, hợp với module trong một deployable.",
       },
       {
         cells: ["Không vòng phụ thuộc", "Đồ thị phụ thuộc giữa các module là DAG.", "`order` gọi `billing`, `billing` lại gọi `order`."],
@@ -59,11 +59,11 @@ BK.topic({
           },
           {
             cells: ["Go", "Thư mục `internal/`", "Package ngoài cây cha của `internal` không import được."],
-            why: "`a/b/c/internal/d` chỉ import được từ code trong cây `a/b/c`. Toolchain go cưỡng chế cho mọi repo từ Go 1.5, không cần công cụ ngoài (https://go.dev/doc/go1.4).",
+            why: "`a/b/c/internal/d` chỉ import được từ code trong cây `a/b/c`. Go 1.4 đưa luật này vào cho repo lõi, từ Go 1.5 lệnh `go` cưỡng chế cho mọi repo, không cần công cụ ngoài (https://go.dev/doc/go1.5).",
           },
           {
             cells: ["Ruby/Rails", "Packwerk", "Tham chiếu hằng tĩnh giữa các package."],
-            why: "Packwerk bỏ qua method call động nên chấp nhận vài false negative. Kiểm API công khai nằm ở gói `packwerk-extensions` (https://github.com/Shopify/packwerk).",
+            why: "Packwerk bỏ qua mọi method call và object truyền qua lại, chấp nhận vài false negative để tránh false positive. Kiểm API công khai nằm ở gói bên thứ ba `packwerk-extensions` (https://github.com/Shopify/packwerk).",
           },
         ],
       },
@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Chọn module ít gọi ngược** về phần còn lại của monolith.",
-          why: "Service mới phụ thuộc monolith thì bị buộc theo nhịp release chậm của monolith. Dehghani gợi ý tách promotions trước buy vì nó không gọi ngược (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
+          why: "Service mới phụ thuộc monolith thì bị buộc theo nhịp release chậm của monolith. Dehghani gợi ý tách promotions trước buy: buy gọi promotions, nên tách promotions trước thì service mới không gọi ngược về monolith (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
         },
         {
           t: "**Giữ interface API, thay cài đặt** bằng client HTTP hoặc gRPC; code gọi không đổi.",
@@ -87,7 +87,7 @@ BK.topic({
         },
         {
           t: "**Đẩy event ra broker** qua outbox thay cho event trong process.",
-          why: "Spring Modulith có `@Externalized` gửi event sang Kafka hoặc AMQP, được Event Publication Registry ghi lại (https://docs.spring.io/spring-modulith/reference/events.html). Thiếu outbox thì ghi DB xong mà gửi broker lỗi là mất event. Xem Outbox & CDC.",
+          why: "Spring Modulith có `@Externalized` gửi event sang Kafka, AMQP hoặc JMS, được Event Publication Registry ghi lại (https://docs.spring.io/spring-modulith/reference/events.html). Thiếu outbox thì ghi DB xong mà gửi broker lỗi là mất event. Xem Outbox & CDC.",
         },
         {
           t: "**Chuyển dữ liệu cùng service**: bảng của module sang DB của service, consumer đọc qua API.",
@@ -108,11 +108,11 @@ BK.topic({
         },
         {
           t: "**Listener đồng bộ** làm lỗi ở module nghe rollback giao dịch của module phát.",
-          why: "Spring publish event đồng bộ mặc định nên listener chạy trong transaction gốc. `@ApplicationModuleListener` chạy async, sau commit, transaction mới; Event Publication Registry giữ event để thử lại (https://docs.spring.io/spring-modulith/reference/events.html).",
+          why: "Spring publish event đồng bộ mặc định nên listener chạy trong transaction gốc. `@ApplicationModuleListener` chạy async, sau commit, transaction mới; Event Publication Registry ghi lại event listener chưa xử lý xong để thử lại hoặc publish lại (https://docs.spring.io/spring-modulith/reference/events.html).",
         },
         {
           t: "**Bật luật trên codebase cũ**: đóng băng vi phạm hiện có, chỉ chặn vi phạm mới.",
-          why: "ArchUnit có `FreezingArchRule`, import-linter có `ignore_imports`, Spring Modulith có module `OPEN` cho giai đoạn chuyển dần. Bật luật mà CI đỏ hàng trăm chỗ thì đội sẽ tắt luật.",
+          why: "ArchUnit có `FreezingArchRule`, import-linter có `ignore_imports`, Spring Modulith có module `OPEN` cho codebase đang chuyển dần sang cấu trúc module (https://docs.spring.io/spring-modulith/reference/fundamentals.html).",
         },
         {
           t: "**Module test phải mock nhiều bean** của module khác là dấu hiệu coupling cao.",

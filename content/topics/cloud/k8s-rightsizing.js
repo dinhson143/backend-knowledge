@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**CPU request theo usage thường gặp** — request là trọng số chia CPU khi tranh chấp và là mẫu số của HPA.",
-          why: "Khi nhiều container cùng muốn CPU, container có request lớn hơn được nhiều thời gian CPU hơn (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). HPA tính utilization theo request, nên suy ra request phóng đại làm HPA scale muộn hơn.",
+          why: "Khi nhiều container cùng muốn CPU, container có request lớn hơn được nhiều thời gian CPU hơn (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). HPA tính utilization theo request, nên request phóng đại làm HPA scale muộn hơn.",
         },
         {
           t: "**Memory limit theo đỉnh cộng headroom** — memory request đặt sát limit cho service quan trọng.",
@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**Chỉnh runtime theo limit** — heap JVM, `GOMEMLIMIT`, số thread phải khớp với limit của container.",
-          why: "Runtime không biết limit thì cấp phát theo RAM hoặc số core của node, rồi bị OOM kill hay throttle. JVM đọc memory limit nhưng mặc định chỉ lấy 25% làm heap; Go 1.25 đặt `GOMAXPROCS` theo CPU limit.",
+          why: "Runtime không biết limit thì cấp phát theo RAM hoặc số core của node, rồi bị OOM kill hay throttle.",
         },
         {
           t: "**Kiểm lại sau thay đổi** — so throttling, OOM, p99 latency trước và sau, rồi mới hạ tiếp.",
@@ -68,11 +68,11 @@ BK.topic({
       points: [
         {
           t: "**CPU limit là quota**: `cpu.max` cho dùng tối đa `$MAX` micro giây trong mỗi `$PERIOD`, mặc định 100 ms.",
-          why: "Theo tài liệu cgroup v2, hết quota thì group phải chờ tới chu kỳ sau (https://docs.kernel.org/admin-guide/cgroup-v2.html). Limit `500m` tương ứng 50 ms CPU trong mỗi 100 ms, tính gộp mọi thread.",
+          why: "Mặc định của `cpu.max` là `max 100000`: không giới hạn, chu kỳ 100 ms (https://docs.kernel.org/admin-guide/cgroup-v2.html). Vượt limit trong một chu kỳ thì kernel bắt cgroup chờ rồi mới cho chạy tiếp (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Limit `500m` tương ứng 50 ms CPU trong mỗi 100 ms, tính gộp mọi thread.",
         },
         {
           t: "**Nhiều thread dễ bị throttle**: dù CPU trung bình thấp, các thread đốt hết quota ở đầu chu kỳ rồi cùng chờ.",
-          why: "Đây là suy luận từ định nghĩa quota: limit 1 CPU với 4 thread bận có thể hết 100 ms quota sau khoảng 25 ms, rồi đứng yên 75 ms. Metric trung bình theo phút vẫn thấp, còn request đúng lúc đó chịu thêm độ trễ.",
+          why: "Ví dụ: limit 1 CPU với 4 thread bận có thể hết 100 ms quota sau khoảng 25 ms, rồi đứng yên 75 ms. Metric trung bình theo phút vẫn thấp, còn request đúng lúc đó chịu thêm độ trễ.",
         },
         {
           t: "**Đo throttling bằng tỉ lệ**: số chu kỳ bị throttle chia tổng số chu kỳ, không nhìn CPU usage trung bình.",
@@ -112,7 +112,7 @@ BK.topic({
         },
         {
           t: "**Node hết RAM thì QoS quyết định ai chết trước** qua `oom_score_adj`.",
-          why: "Kubelet đặt -997 cho Guaranteed, 1000 cho BestEffort; Burstable nằm giữa, càng gần 2 khi memory request càng lớn so với RAM node (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). Container dùng nhiều memory so với request bị giết trước.",
+          why: "Kubelet đặt -997 cho Guaranteed, 1000 cho BestEffort; Burstable nằm giữa, càng gần 2 khi memory request càng lớn so với RAM node (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). Vì vậy container trong pod QoS thấp dùng nhiều memory so với request bị giết trước.",
         },
         {
           t: "**Heap JVM mặc định 25% limit**: phải đặt `MaxRAMPercentage`, chừa chỗ cho phần ngoài heap.",
@@ -157,7 +157,7 @@ BK.topic({
         },
         {
           t: "**Không dùng VPA và HPA trên cùng metric** CPU hoặc memory.",
-          why: "HPA tính utilization theo request, VPA lại đổi chính request đó; tài liệu VPA chỉ ghi luật cấm, phần cơ chế là suy luận (https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/docs/known-limitations.md). Được phép: VPA cho memory và HPA cho CPU, hoặc HPA theo custom metric.",
+          why: "Tài liệu VPA cấm dùng chung trên cùng metric CPU hoặc memory (https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/docs/known-limitations.md). HPA tính utilization theo request, mà VPA lại đổi chính request đó. Được phép: VPA cho memory và HPA cho CPU, hoặc HPA theo custom metric.",
         },
         {
           t: "**Chặn biên bằng `minAllowed`, `maxAllowed`**, và chọn `controlledValues: RequestsOnly` nếu muốn tự giữ limit.",
