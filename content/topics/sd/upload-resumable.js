@@ -67,15 +67,15 @@ BK.topic({
         },
         {
           t: "**Hạn chỉ kiểm lúc bắt đầu** — request đang chạy không bị cắt khi quá hạn, nhưng retry sau hạn thì bị từ chối.",
-          why: "S3 kiểm hạn lúc nhận request, nên tải dở rồi rớt mạng sau hạn thì không nối tiếp được. Upload multipart nên ký URL ngắn hạn cho từng part và cấp lại khi client xin.",
+          why: "S3 kiểm hạn lúc nhận request; ví dụ của AWS là download dở rớt mạng sau hạn thì không tải tiếp được (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html). Upload multipart nên ký URL ngắn hạn cho từng part và cấp lại khi client xin.",
         },
         {
           t: "**URL là bearer token dùng lại** — ai cầm URL PUT cũng ghi được, và ghi đè object cùng key tới khi hết hạn.",
-          why: "S3 cho dùng URL nhiều lần tới hạn và PUT thay object cùng key (https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html). Key do server sinh, mỗi upload một key, thì URL lộ chỉ ghi đè được file đang chờ của chính nó. Session URI của GCS cũng là token xác thực.",
+          why: "S3 cho dùng URL nhiều lần tới hạn (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) và PUT thay object cùng key (https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html). Key do server sinh, mỗi upload một key, thì URL lộ chỉ ghi đè được file đang chờ của chính nó. Session URI của GCS cũng là token xác thực.",
         },
         {
           t: "**Ký kèm `Content-Type`** — client gửi `Content-Type` khác lúc ký thì S3 trả `SignatureDoesNotMatch`.",
-          why: "Không ký thì client tự chọn `Content-Type`, kể cả `text/html`. Ký chỉ cố định header, không chứng minh byte đúng loại; xem Kiểm và phục vụ file không tin cậy.",
+          why: "AWS liệt kê `Content-Type` lệch lúc ký là một nguyên nhân của lỗi này (https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html). Không ký thì client tự chọn `Content-Type`, kể cả `text/html`. Ký chỉ cố định header, không chứng minh byte đúng loại; xem Kiểm và phục vụ file không tin cậy.",
         },
         {
           t: "**Ép kích thước bằng presigned POST** — điều kiện `content-length-range` trong POST policy chặn file ngoài khoảng ngay tại S3.",
@@ -83,11 +83,11 @@ BK.topic({
         },
         {
           t: "**Bucket policy chặn chữ ký cũ** — điều kiện `s3:signatureAge` từ chối URL ký quá lâu, bất kể hạn ghi trong URL.",
-          why: "Ví dụ của AWS deny mọi request presigned có chữ ký cũ hơn 600000 ms, tức 10 phút. Đây là trần chung cho cả bucket khi code nào đó lỡ ký URL 7 ngày.",
+          why: "Ví dụ của AWS deny mọi request presigned có chữ ký cũ hơn 600000 ms, tức 10 phút (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html). Đây là trần chung cho cả bucket khi code nào đó lỡ ký URL 7 ngày.",
         },
         {
           t: "**Ghi lại ai được cấp URL** — log S3 chỉ ghi người ký; app phải tự ghi người dùng, key, thao tác và hạn lúc cấp.",
-          why: "Tạo presigned URL chạy cục bộ nên S3 không có event cấp phát. AWS gợi ý mỗi lần cấp dùng một role session riêng để nối log CloudTrail với bản ghi cấp phát của app.",
+          why: "Tạo presigned URL chạy cục bộ nên S3 không có event cấp phát. AWS gợi ý mỗi lần cấp dùng một role session riêng để nối log CloudTrail với bản ghi cấp phát của app (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html).",
         },
       ],
     },
