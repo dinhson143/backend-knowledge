@@ -115,7 +115,7 @@ BK.problem({
             note: "Client mở SSE; gateway chặn đọc Redis Stream và đẩy từng entry thành event có `id`.",
             msgs: [["client", "gw", "GET /runs/r9/events"], ["gw", "stream", "XREAD BLOCK 5000 STREAMS run:r9 0"], ["gw", "client", "id: 1733-0 data: Chào", "ok"]],
             good: ["client"],
-            detail: "Proxy phía trước phải tắt buffering cho đường SSE, nếu không token bị gom tới cuối mới tới client.",
+            detail: "Proxy phía trước phải tắt buffering cho đường SSE, nếu không token nằm trong buffer của proxy và tới client thành từng cục.",
           },
           {
             note: "Hết câu trả lời: worker ghi event `done`, lưu bản cuối vào Message DB và báo số token thật.",
@@ -183,7 +183,7 @@ BK.problem({
       good: "Gateway mở stream tới model và proxy từng token qua SSE trên cùng kết nối.",
       great: "Worker ghi token vào Redis Stream theo Run; gateway đọc lại theo `Last-Event-ID`.",
       why: {
-        bad: "User nhìn màn hình trống 10–30 giây, và proxy có `proxy_read_timeout` mặc định 60 s trong nginx có thể cắt request dài (https://nginx.org/en/docs/http/ngx_http_proxy_module.html).",
+        bad: "User nhìn màn hình trống 10–30 giây. Câu trả lời sinh lâu hơn 60 s bị nginx cắt, vì `proxy_read_timeout` mặc định 60 s tính giữa hai lần đọc mà upstream không gửi byte nào (https://nginx.org/en/docs/http/ngx_http_proxy_module.html).",
         good: "Token đầu hiện ngay, nhưng vòng đời lượt sinh gắn với một kết nối TCP. Rớt mạng hay deploy gateway là mất phần còn lại; nginx còn phải tắt `proxy_buffering` hoặc nhận header `X-Accel-Buffering: no` (https://nginx.org/en/docs/http/ngx_http_proxy_module.html).",
         great: "SSE cho trình duyệt tự nối lại và gửi `Last-Event-ID` (https://html.spec.whatwg.org/multipage/server-sent-events.html). Gateway gọi `XREAD BLOCK` từ id đó, nhận đúng các entry sau nó (https://redis.io/docs/latest/commands/xread/). Gateway không trạng thái, deploy chỉ làm client nối lại.",
       },
@@ -207,7 +207,7 @@ BK.problem({
       why: {
         bad: "Một câu hỏi kèm tài liệu dài 100.000 token và một câu \"cảm ơn\" bị tính như nhau. User nặng chiếm phần lớn GPU mà vẫn trong hạn mức.",
         good: "Token bucket chặn bùng nổ và nạp lại liên tục thay vì reset theo mốc cố định. Nhưng vẫn đếm request chứ không đếm công việc GPU thật. Xem Rate Limiting.",
-        great: "API của nhà cung cấp model cũng giới hạn theo request, token input và token output mỗi phút bằng token bucket, và trả 429 kèm `retry-after` (https://platform.claude.com/docs/en/api/rate-limits). Output chỉ biết khi sinh xong, nên giữ chỗ theo ước lượng rồi trả phần thừa. Giới hạn Run song song chặn một user mở 50 tab.",
+        great: "API của nhà cung cấp model cũng giới hạn theo request, token input và token output mỗi phút bằng token bucket, và trả 429, thường kèm `retry-after` (https://platform.claude.com/docs/en/api/rate-limits). Output chỉ biết khi sinh xong, nên giữ chỗ theo ước lượng rồi trả phần thừa. Giới hạn Run song song chặn một user mở 50 tab.",
       },
     },
     {
@@ -245,7 +245,7 @@ BK.problem({
       points: [
         {
           t: "Tách Inference Router giữ hàng đợi, chỉ giao việc cho replica còn chỗ trong batch.",
-          why: "GPU không scale tức thì như pod CPU. Hàng đợi trước GPU biến quá tải thành thời gian chờ đo được, thay vì replica bị preempt liên tục.",
+          why: "GPU không scale tức thì như pod CPU. Hàng đợi trước GPU biến quá tải thành thời gian chờ đo được, thay vì request trong replica bị preempt liên tục.",
         },
         {
           t: "Engine phục vụ dùng continuous batching và PagedAttention để chạy nhiều chuỗi trên một GPU.",
@@ -261,8 +261,8 @@ BK.problem({
       angle: "Giờ hỏi câu trả lời đang sinh có sống sót khi một thành phần chết, không hỏi nhanh hay chậm.",
       points: [
         {
-          t: "Worker ghi token vào Redis Stream theo Run; gateway đọc lại theo `Last-Event-ID`.",
-          why: "Vòng đời lượt sinh tách khỏi kết nối, nên client rớt mạng hay gateway restart chỉ làm client nối lại. Id của stream luôn tăng nên đọc tiếp không trùng không sót.",
+          t: "Client rớt mạng không dừng Run; chỉ lệnh `/cancel` mới dừng sinh.",
+          why: "Wi-Fi rớt hay gateway restart chỉ làm client nối lại vào Redis Stream đang được ghi. Cancel mới báo worker bỏ chuỗi khỏi batch để trả chỗ GPU.",
         },
         {
           t: "Deploy gateway: ngừng nhận kết nối mới, chờ một khoảng rồi đóng, client tự nối sang pod khác.",
@@ -280,8 +280,8 @@ BK.problem({
       angle: "Từ \"chạy đúng\" sang \"không ai lạm dụng GPU và biết khi nào user chờ lâu\".",
       points: [
         {
-          t: "Hạn mức theo token input và output theo gói, kèm giới hạn số Run song song mỗi user.",
-          why: "Token phản ánh công việc GPU thật, request thì không. Giữ chỗ lúc nhận, quyết toán khi xong. Xem Noisy Neighbor & Tenant Quota.",
+          t: "Hạn mức token theo gói có cửa sổ, và báo rõ khi nào mở lại.",
+          why: "User biết lúc nào dùng tiếp thì không bấm gửi liên tục, nên tải giả không dồn vào API. Xem Noisy Neighbor & Tenant Quota.",
         },
         {
           t: "Hàng đợi ưu tiên có trọng số: gói trả phí đi trước, gói miễn phí vẫn có phần tối thiểu.",
@@ -308,7 +308,7 @@ BK.problem({
         },
         {
           t: "Tách prefill và decode ra hai nhóm GPU khi prompt dài chiếm phần lớn công việc.",
-          why: "Prefill nặng tính toán, decode nặng băng thông bộ nhớ; chạy chung thì prefill dài làm chậm token của chuỗi khác. vLLM có hỗ trợ disaggregated prefill (https://docs.vllm.ai/en/latest/).",
+          why: "Prefill nặng tính toán, decode nặng băng thông bộ nhớ. vLLM V1 bật sẵn chunked prefill: chia prefill dài thành khúc và ưu tiên decode, nhưng prefill vẫn chiếm phần batch (https://docs.vllm.ai/en/latest/configuration/optimization.html). Tách hai nhóm cho mỗi nhóm scale riêng; vLLM có disaggregated prefill (https://docs.vllm.ai/en/latest/).",
         },
         "Việc không cần trả lời ngay, như tóm tắt nền hay đặt tiêu đề hội thoại, chạy lúc thấp điểm với ưu tiên thấp nhất.",
       ],

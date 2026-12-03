@@ -196,7 +196,7 @@ BK.problem({
       why: {
         bad: "Đỉnh tới trong vài giây, server mới chưa kịp sẵn sàng. Thêm server còn đẩy thêm tải xuống một bộ đếm tồn kho duy nhất.",
         good: "Origin sống, nhưng người bị 429 bấm lại liên tục nên tải không giảm, và ai bấm nhanh hơn thì thắng. Người dùng không biết mình còn cơ hội hay không.",
-        great: "Edge trả trang tĩnh và vị trí, origin chỉ nhận người có token (Cloudflare Waiting Room có chế độ FIFO và Random: https://developers.cloudflare.com/waiting-room/reference/queueing-methods/). Xếp ngẫu nhiên những ai tới trước giờ mở bán để F5 sớm không lợi. Kho hết thì chuyển waiting room sang trang hết hàng.",
+        great: "Edge trả trang tĩnh và vị trí, origin chỉ nhận người có token (Cloudflare Waiting Room có chế độ FIFO và Random: https://developers.cloudflare.com/waiting-room/reference/queueing-methods/). Xếp ngẫu nhiên những ai tới trước giờ mở bán để F5 sớm không lợi, và chuyển sang trang hết hàng khi kho hết. Xem Ticket Booking (Ticketmaster).",
       },
     },
     {
