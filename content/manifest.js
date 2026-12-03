@@ -43,6 +43,7 @@
     "content/topics/sd/cdn-cache-ops.js",
     "content/topics/sd/lb-gateway-cdn.js",
     "content/topics/sd/horizontal-scaling.js",
+    "content/topics/sd/availability-redundancy.js",
     "content/topics/sd/patterns.js",
     "content/topics/sd/kafka.js",
     "content/topics/sd/apache-flink.js",
