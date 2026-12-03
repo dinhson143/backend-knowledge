@@ -87,7 +87,7 @@ BK.topic({
       points: [
         {
           t: "**Theo dõi `active / max` và `pending`**: pending lớn hơn 0 kéo dài nghĩa là pool thiếu hoặc truy vấn chậm.",
-          why: "Pool đầy thì request xếp hàng chờ connection, nên độ trễ tăng dù CPU thấp. Với HikariCP, metric là `hikaricp_connections_active`, `_max`, `_pending` (https://github.com/brettwooldridge/HikariCP/wiki/Dropwizard-Metrics).",
+          why: "Pool đầy thì request xếp hàng chờ connection, nên độ trễ tăng dù CPU thấp. HikariCP qua Micrometer xuất `hikaricp.connections.active`, `.max`, `.pending`, Prometheus đổi dấu chấm thành `_` (https://github.com/brettwooldridge/HikariCP/blob/dev/src/main/java/com/zaxxer/hikari/metrics/micrometer/MicrometerMetricsTracker.java).",
         },
         {
           t: "**Đối chiếu với RED của route**: p95 tăng cùng lúc pending tăng thì nghẽn nằm ở pool.",

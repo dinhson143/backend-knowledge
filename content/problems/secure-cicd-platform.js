@@ -163,7 +163,7 @@ BK.problem({
       why: {
         bad: "Một workflow hay action bên thứ ba bị chiếm là mất khóa dùng được vô thời hạn, và khóa dùng chung nên không biết ai đã dùng.",
         good: "Giảm thời gian lộ nhưng vẫn là khóa tĩnh nằm trong CI, rotation chỉ thu hẹp cửa sổ chứ không xóa bỏ rủi ro.",
-        great: "Trust policy của role kiểm `sub` (repo, ref, environment) nên chỉ job hợp lệ mới lấy được token, và token hết hạn sau ít phút (https://docs.github.com/en/actions/concepts/security/openid-connect). Quyền tới cluster nằm ở CD, CI chỉ push được image.",
+        great: "Trust policy của role kiểm `sub` (repo, ref, environment) nên chỉ job hợp lệ mới lấy được token, và token chỉ dùng được trong một job (https://docs.github.com/en/actions/concepts/security/openid-connect). Quyền tới cluster nằm ở CD, CI chỉ push được image.",
       },
     },
     {
@@ -174,7 +174,7 @@ BK.problem({
       why: {
         bad: "Feedback nhiều chục phút làm dev gộp thay đổi lớn và né CI, nên lỗi bị phát hiện muộn hơn chứ không sớm hơn.",
         good: "Nhanh, nhưng quan hệ phụ thuộc không nằm hết trong cây thư mục (thư viện chung, migration), nên heuristic đường dẫn có thể bỏ sót.",
-        great: "Cổng cuối đầy đủ bù cho chỗ sót của heuristic. Gate trên new code để commit nhỏ pass mà không bị nợ cũ chặn (https://docs.sonarsource.com/sonarqube-server/latest/user-guide/quality-gates/).",
+        great: "Cổng cuối đầy đủ bù cho chỗ sót của heuristic. Gate trên new code để commit nhỏ pass mà không bị nợ cũ chặn (https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates).",
       },
     },
     {
@@ -244,7 +244,7 @@ BK.problem({
         },
         {
           t: "Ghim action theo commit SHA, `permissions` tối thiểu, không persist credential của checkout.",
-          why: "Tag của action có thể bị dời sang mã khác, còn SHA thì không. Quyền mặc định của token rộng hơn nhu cầu (https://docs.github.com/en/actions/reference/security/secure-use).",
+          why: "Tag của action có thể bị dời sang mã khác, còn SHA thì không. Quyền mặc định của token có thể rộng hơn nhu cầu (https://docs.github.com/en/actions/reference/security/secure-use).",
         },
         {
           t: "Ký image, đính SBOM; CD chỉ deploy digest có chữ ký hợp lệ.",
@@ -260,7 +260,7 @@ BK.problem({
       points: [
         {
           t: "Runner: hosted để khỏi vận hành, self-hosted khi cần tới tài nguyên private và cache bền.",
-          why: "Self-hosted gọi thẳng service trong mạng riêng và tái dùng cache, đổi lại phải tự vá và cô lập runner giữa các job. Runner dùng chung cho repo công khai là rủi ro (https://docs.github.com/en/actions/reference/security/secure-use).",
+          why: "Self-hosted gọi thẳng service trong mạng riêng và tái dùng cache, đổi lại phải tự vá và cô lập runner giữa các job. Self-hosted runner gần như không nên dùng cho repo công khai (https://docs.github.com/en/actions/reference/security/secure-use).",
         },
         {
           t: "Lifecycle policy cho registry: giữ digest đã lên prod, dọn phần còn lại.",

@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "Secret nằm trong repo, action ghim theo tag bị đổi mã, khoá cloud sống lâu trong biến CI: lộ một lần là mất production.",
-    idea: "Quét sớm trên phần thay đổi, ghim phụ thuộc theo hash, cấp quyền tối thiểu bằng token sống vài phút, thêm cổng duyệt trước production.",
+    idea: "Quét sớm trên phần thay đổi, ghim phụ thuộc theo hash, quyền tối thiểu bằng token cho một job, cổng duyệt trước production.",
     tradeoff: "Mỗi lớp kiểm thêm thời gian và false positive; phải chia theo mức thay đổi để PR vẫn phản hồi nhanh.",
   },
   sections: [
@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "**Quality gate áp lên new code**: coverage, bug, lỗ hổng, trùng lặp tính trên phần mới.",
-          why: "SonarQube định nghĩa gate trên new code để commit nhỏ vẫn qua mà không bị nợ cũ chặn (https://docs.sonarsource.com/sonarqube-server/latest/user-guide/quality-gates/). Nợ cũ xử lý bằng kế hoạch riêng.",
+          why: "SonarQube định nghĩa gate trên new code để commit nhỏ vẫn qua mà không bị nợ cũ chặn (https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates). Nợ cũ xử lý bằng kế hoạch riêng.",
         },
       ],
     },
@@ -125,7 +125,7 @@ BK.topic({
         },
         {
           t: "**`persist-credentials: false`** khi checkout nếu các bước sau không cần push.",
-          why: "Mặc định `actions/checkout` lưu token trong cấu hình git cục bộ để bước sau dùng (https://github.com/actions/checkout). Tắt đi thì script hoặc action về sau không đọc được token qua cấu hình git.",
+          why: "Mặc định `actions/checkout` lưu token cho các lệnh git ở bước sau dùng; từ v6 token nằm trong file riêng dưới `$RUNNER_TEMP` (https://github.com/actions/checkout). Tắt đi thì script hoặc action về sau không lấy được token đó.",
         },
         {
           t: "**`concurrency`** hủy lượt chạy cũ của cùng PR.",
@@ -150,7 +150,7 @@ BK.topic({
       points: [
         {
           t: "**OIDC**: job xin token JWT từ nhà cung cấp CI, cloud đổi lấy credential ngắn hạn.",
-          why: "Workflow cần `permissions: id-token: write` (https://docs.github.com/en/actions/concepts/security/openid-connect). Không có khoá dài hạn nào để lộ.",
+          why: "Workflow cần `permissions: id-token: write` (https://docs.github.com/en/actions/reference/security/oidc). Không có khoá dài hạn nào để lộ.",
         },
         {
           t: "**Giới hạn trust policy** theo repo, nhánh hoặc environment qua claim `sub`.",

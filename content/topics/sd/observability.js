@@ -157,7 +157,7 @@ BK.topic({
         },
         {
           t: "**Mỗi đơn vị công việc vào là một span SERVER hoặc CONSUMER**; tên span có cardinality thấp.",
-          why: "Tên dạng `METHOD /orders/{id}` (route template), không phải `/orders/42`. Business key như mã đơn đặt vào attribute, không chứa PII. Exception bị bắt mà không ném lại phải ghi vào span, nếu không trace trông như thành công (https://opentelemetry.io/docs/specs/semconv/http/http-spans/).",
+          why: "Tên dạng `METHOD /orders/{id}` (route template), không phải `/orders/42`. Business key như mã đơn đặt vào attribute, không chứa PII. Lỗi bị bắt rồi trả về thất bại phải đặt span status `Error`, nếu không trace trông như thành công (https://opentelemetry.io/docs/specs/semconv/http/http-spans/).",
         },
         {
           t: "**Sampling theo hai tầng**: head giữ theo span cha, collector tail sampling giữ lỗi và trace chậm.",
