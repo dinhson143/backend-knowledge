@@ -30,7 +30,9 @@
   const simsFor = (id) => SIMS.filter((s) => s.topics.includes(id));
   const LEVELS = { 1: "Khởi động", 2: "Trung bình", 3: "Nâng cao" };
   const TIERS = ["Chạy được", "Chịu tải", "Chịu lỗi", "An toàn và vận hành", "Tiến hoá và chi phí"];
-  const PROBLEMS = BK.problems.slice().sort((a, b) => a.level - b.level);
+  // Thứ tự luyện (D990): theo level, rồi theo topic muộn nhất của bài trong thứ tự đọc (bài cần nền sớm đứng trước)
+  const depthOf = (p) => Math.max(-1, ...p.topics.map((id) => ORDER.indexOf(byId[id])));
+  const PROBLEMS = BK.problems.slice().sort((a, b) => a.level - b.level || depthOf(a) - depthOf(b));
   const pById = Object.fromEntries(PROBLEMS.map((p) => [p.id, p]));
   const problemsFor = (id) => PROBLEMS.filter((p) => p.topics.includes(id));
 
@@ -558,7 +560,7 @@
     setNav("problems", sideProblems("all"));
     main.innerHTML = `
       <h1>Luyện bài System Design</h1>
-      <p class="lead">Tự làm trước 15–20 phút, rồi mới so với lời giải mẫu.</p>
+      <p class="lead">Tự làm trước 15–20 phút, rồi mới so với lời giải mẫu. Trong mỗi mức, bài cần nền sớm hơn đứng trước; mỗi bài có 5 cấp mở rộng ở cuối.</p>
       <div class="filter" role="group" aria-label="Lọc bài">
         ${[["all", `Tất cả (${PROBLEMS.length})`], ["ready", `Đã đủ nền (${PROBLEMS.filter(isReady).length})`], ["todo", `Chưa luyện (${PROBLEMS.filter((p) => !done.has(`p:${p.id}`)).length})`]]
           .map(([f, l]) => `<button class="chip ${f === "all" ? "on" : ""}" data-f="${f}" aria-pressed="${f === "all"}">${l}</button>`).join("")}
