@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy được local** — build, chạy test, gọi thử một endpoint; chỗ nào vấp thì ghi vào README.",
-          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Google coi tài liệu như code: để cạnh source, có review, và sửa cùng change với code nó mô tả (https://abseil.io/resources/swe-book/html/ch10.html).",
+          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Google coi tài liệu như code: đưa vào source control, có review, và sửa cùng change với code nó mô tả (https://abseil.io/resources/swe-book/html/ch10.html).",
         },
         {
           t: "**Vẽ bản đồ thô** — liệt kê các app, kho dữ liệu và hệ thống ngoài mà codebase gọi tới.",
@@ -30,11 +30,11 @@ BK.topic({
         },
         {
           t: "**Tìm hotspot** — file sửa nhiều nhất trong năm qua là chỗ cần hiểu kỹ trước.",
-          why: "CodeScene tìm hotspot bằng tần suất sửa và chất lượng code; ví dụ của họ có hotspot chiếm 1,2% codebase nhưng nhận 12,5% công sức phát triển và chứa 45% số bug được sửa (https://codescene.io/docs/guides/technical/hotspots.html). Việc sắp tới của bạn gần như chắc chạm vào đó.",
+          why: "CodeScene tìm hotspot bằng tần suất sửa và chất lượng code; ví dụ của họ có hotspot chiếm 1,2% codebase nhưng nhận 12,5% công sức phát triển và chứa 45% số bug được sửa (https://codescene.io/docs/guides/technical/hotspots.html). Việc sắp tới của bạn nhiều khả năng chạm vào đó.",
         },
         {
           t: "**Lần theo một request** — chọn một use case chính, đi từ route tới query bằng debugger hoặc trace.",
-          why: "Một đường đi xuyên suốt cho thấy layer, convention, cách xử lý lỗi và transaction cùng lúc. Trace production cho biết hop thật, kể cả hop qua queue mà đọc code dễ bỏ sót (topic Observability).",
+          why: "Một đường đi xuyên suốt cho thấy layer, convention, cách xử lý lỗi và transaction cùng lúc. Trace production cho biết hop thật, kể cả hop qua queue mà đọc code dễ bỏ sót. Xem Observability: log, metric, trace.",
         },
         {
           t: "**Đọc test của vùng đó** — test cho biết hành vi được cam kết và các input biên.",
@@ -42,11 +42,11 @@ BK.topic({
         },
         {
           t: "**Hỏi git vì sao** — với dòng khó hiểu, tìm commit đưa nó vào và đọc PR, ticket đi kèm.",
-          why: "Git yêu cầu commit message giải thích vấn đề, vì sao cách sửa tốt hơn và phương án đã bỏ (https://git-scm.com/docs/SubmittingPatches). Dòng trông thừa thường là bản vá cho một sự cố cũ; xoá nó trước khi biết lý do là gọi lại sự cố đó.",
+          why: "Hướng dẫn gửi patch của Git yêu cầu commit message giải thích vấn đề, vì sao cách sửa tốt hơn và phương án đã bỏ (https://git-scm.com/docs/SubmittingPatches). Dòng trông thừa thường là bản vá cho một sự cố cũ; xoá nó trước khi biết lý do là gọi lại sự cố đó.",
         },
         {
           t: "**Thử bằng thay đổi nhỏ** — sửa một bug nhỏ hoặc thêm log, chạy test, gửi PR để người cũ review.",
-          why: "Review của người cũ chỉ ra ngay chỗ bạn hiểu sai convention. Muốn sửa code chưa có test thì chốt hành vi bằng characterization test trước (topic Refactoring & Code Smell).",
+          why: "Review của người cũ chỉ ra ngay chỗ bạn hiểu sai convention. Muốn sửa code chưa có test thì chốt hành vi bằng characterization test trước. Xem Refactoring & Code Smell.",
         },
       ],
     },
@@ -91,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Refactor trước khi hiểu** — chưa biết vì sao code như vậy thì chưa đổi cấu trúc.",
-          why: "Code xấu có thể đang che một ràng buộc thật: thứ tự gọi, retry, xử lý dữ liệu cũ. Tìm commit gốc trước; nợ kỹ thuật thật thì xếp vào kế hoạch trả nợ (topic Nợ kỹ thuật).",
+          why: "Code xấu có thể đang che một ràng buộc thật: thứ tự gọi, retry, xử lý dữ liệu cũ. Tìm commit gốc trước; nợ kỹ thuật thật thì xếp vào kế hoạch trả nợ. Xem Nợ kỹ thuật & refactor an toàn.",
         },
         {
           t: "**Tin tài liệu hơn code** — docs và comment có thể lỗi thời; code đang chạy và test mới là sự thật.",

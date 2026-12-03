@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Tied request", "Gửi tới hai server; bản nào bắt đầu chạy thì huỷ bản kia.", "Server phải hỗ trợ huỷ chéo."],
-        why: "Biến động lớn nhất nằm ở thời gian đứng trong queue, nên huỷ lúc bắt đầu chạy là đủ. Gửi bản hai cách bản đầu khoảng hai lần độ trễ mạng (1 ms) để tránh cả hai cùng chạy. Bigtable: median giảm 16%, p99.9 giảm gần 40%, đĩa tốn thêm dưới 1% (https://research.google/pubs/the-tail-at-scale/).",
+        why: "Nguồn biến động phổ biến là thời gian chờ trong queue trước khi chạy, nên huỷ lúc bắt đầu chạy là đủ. Gửi bản hai sau khoảng hai lần độ trễ tin nhắn mạng trung bình (1 ms hoặc ít hơn) để tránh cả hai cùng chạy. Bigtable: median giảm 16%, p99.9 giảm gần 40%, đĩa tốn thêm dưới 1% (https://research.google/pubs/the-tail-at-scale/).",
       },
       {
         cells: ["Micro-partition", "Chia nhiều partition hơn số máy, rồi dời từng phần nhỏ.", "Cần lớp gán partition động."],
@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Đo p99 ở tầng gọi**, nơi gom kết quả, không chỉ ở từng backend.",
-      why: "Dịch vụ thật của Google: p99 của một leaf là 10 ms, nhưng p99 chờ đủ mọi leaf là 140 ms. Chờ 5% leaf chậm nhất chiếm một nửa con số đó (https://research.google/pubs/the-tail-at-scale/).",
+      why: "Dịch vụ thật của Google: p99 chờ một leaf ngẫu nhiên là 10 ms, nhưng p99 chờ đủ mọi leaf là 140 ms. Chờ 5% leaf chậm nhất chiếm một nửa con số đó (https://research.google/pubs/the-tail-at-scale/).",
     },
     {
       t: "**Cache không chữa tail latency**, trừ khi toàn bộ working set nằm trong cache.",
@@ -70,7 +70,7 @@ BK.topic({
     },
     {
       t: "**Hedge phải tự dừng khi backend lỗi nhiều**, nếu không nó thành retry storm.",
-      why: "`retryThrottling` của gRPC giữ token theo server: lỗi trừ 1, thành công cộng `tokenRatio`. Token dưới `maxTokens / 2` thì không gửi hedge (https://grpc.io/docs/guides/request-hedging/).",
+      why: "`retryThrottling` của gRPC giữ token theo server: lỗi trừ 1, thành công cộng `tokenRatio`. Token không quá `maxTokens / 2` thì không gửi hedge (https://grpc.io/docs/guides/request-hedging/).",
     },
   ],
   sections: [
