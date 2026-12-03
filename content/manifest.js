@@ -38,6 +38,7 @@
     "content/topics/sd/streams.js",
     "content/topics/sd/dist-lock.js",
     "content/topics/sd/dist-cache.js",
+    "content/topics/sd/cdn-cache-ops.js",
     "content/topics/sd/lb-gateway-cdn.js",
     "content/topics/sd/patterns.js",
     "content/topics/sd/kafka.js",
