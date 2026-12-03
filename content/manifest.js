@@ -232,6 +232,7 @@
     "content/topics/cs/net-dns-deep.js",
     "content/topics/cs/net-sockets.js",
     "content/topics/cs/net-http-semantics.js",
+    "content/topics/cs/net-http-caching.js",
     "content/topics/cs/net-cors-cookies.js",
     "content/topics/cs/hw-text-encoding.js",
     "content/topics/cs/pl-compile-vs-interpret.js",
