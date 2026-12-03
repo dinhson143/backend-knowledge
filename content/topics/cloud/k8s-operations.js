@@ -176,8 +176,47 @@ BK.topic({
       },
     },
     {
+      title: "Migration database trước rollout",
+      flow: true,
+      points: [
+        {
+          t: "**Làm schema tương thích hai bản**: bản app cũ và mới chạy được trên cùng schema (expand, rồi contract).",
+          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Không xoá hay đổi tên cột trong một lần phát hành: thêm cột và ghi cả hai, backfill, chuyển đọc, cuối cùng mới xoá cột cũ ở bản sau.",
+        },
+        {
+          t: "**Chạy migration bằng Job riêng**, không chạy trong lúc app khởi động.",
+          why: "Chạy lúc khởi động thì mỗi replica tranh nhau khoá schema, và lỗi DDL làm pod crash lặp. Job (`restartPolicy: Never` hoặc `OnFailure`) chạy một lần với `backoffLimit` mặc định 6 (https://kubernetes.io/docs/concepts/workloads/controllers/job/). Đặt `activeDeadlineSeconds` để Job treo không chặn mãi.",
+        },
+        {
+          t: "**Chờ Job xong rồi mới rollout** bằng `kubectl wait --for=condition=complete job/<tên> --timeout=...`.",
+          why: "Hết `--timeout` mà Job chưa xong thì lệnh báo lỗi, nên CI dừng pipeline thay vì deploy lên schema chưa sẵn sàng (https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/). Job fail thì không rollout, pod cũ vẫn phục vụ.",
+        },
+        {
+          t: "**Rollout app**: `kubectl set image` hoặc áp manifest mới, theo dõi bằng `kubectl rollout status`.",
+          why: "Rollout chỉ khởi động khi Pod template (`.spec.template`) đổi (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Đặt `ttlSecondsAfterFinished` cho Job để Kubernetes dọn Job và pod đã xong.",
+        },
+      ],
+    },
+    {
+      title: "Rollback và schema database",
+      points: [
+        {
+          t: "`kubectl rollout undo` chỉ quay Pod template, **không** hoàn tác schema.",
+          why: "Lệnh đưa Deployment về revision trước, kể cả `--to-revision=N` (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Vì schema đã tương thích hai bản, app cũ vẫn chạy được trên schema mới.",
+        },
+        {
+          t: "Migration hỏng thì viết migration tiến mới, không sửa tay hay xoá ngược.",
+          why: "Công cụ như Flyway lưu lịch sử và checksum từng file, nên sửa file đã chạy làm lệch lịch sử. Dữ liệu hỏng thì khôi phục từ snapshot hoặc point-in-time recovery sang cluster tạm để kiểm tra trước.",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
+        {
+          t: "Bật migration tự động khi app khởi động trên nhiều replica.",
+          why: "Nhiều pod cùng chạy DDL trên bảng lớn gây khoá và timeout. Tách migration thành Job một lần như ở trên.",
+        },
         {
           t: "Liveness và readiness dùng chung một endpoint kiểm cả DB.",
           why: "DB chậm thì readiness rút pod (đúng) nhưng liveness cũng restart pod (sai), chỉ dồn tải lên pod còn lại.",
