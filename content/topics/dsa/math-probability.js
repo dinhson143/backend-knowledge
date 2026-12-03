@@ -17,7 +17,7 @@ BK.topic({
   table: {
     head: ["Công cụ", "Trả lời câu hỏi", "Công thức"],
     rows: [
-      { cells: ["Birthday principle", "Bao nhiêu phần tử thì bắt đầu trùng", "n ≈ √(2d·ln 2) cho 50%"], why: "Với 2d người, xác suất có cặp trùng khoảng 1 - 1/e. Khi n² vượt một phần nhỏ của d, va chạm đã nhiều (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)." },
+      { cells: ["Birthday principle", "Bao nhiêu phần tử thì bắt đầu trùng", "n ≈ √(2d·ln 2) cho 50%"], why: "Với √(2d) phần tử, xác suất có cặp trùng khoảng 1 - 1/e. Khi n² vượt một phần nhỏ của d, va chạm đã nhiều (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)." },
       { cells: ["Linearity of expectation", "Kỳ vọng của một tổng", "E[X+Y] = E[X] + E[Y]"], why: "Đúng cả khi các biến không độc lập, nên đếm kỳ vọng số cặp trùng không cần tính độc lập (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)." },
       ["Reservoir sampling", "Mẫu đều k phần tử từ luồng", "giữ phần tử i với xác suất k/i"],
     ],
@@ -29,14 +29,12 @@ BK.topic({
     },
     {
       t: "**Hash table và ID**: n² phải nhỏ so với d. Với d = 2^64, n cỡ 5 tỷ đã có 50% trùng.",
-      why: "Không gian 2^64 lớn so với tập hiện tại nhưng căn bậc hai của nó chỉ cỡ 10^9.",
+      why: "Căn bậc hai của 2^64 chỉ cỡ 4×10^9. UUIDv4 chỉ có 122 bit ngẫu nhiên, không phải 128 (https://www.rfc-editor.org/rfc/rfc9562#section-5.4), nên ngưỡng 50% vào khoảng 2,7×10^18 ID.",
     },
-    "**Kỳ vọng số cặp trùng** bằng số cặp C(n,2) nhân 1/d, cộng theo từng cặp nhờ linearity of expectation (https://courses.csail.mit.edu/6.042/spring18/mcs.pdf).",
     {
-      t: "**Reservoir sampling** (Algorithm R): giữ k phần tử đầu; với phần tử thứ i, chọn j đều trong 1..i, nếu j ≤ k thì thay `R[j]` (https://en.wikipedia.org/wiki/Reservoir_sampling).",
-      why: "Mỗi phần tử được giữ với xác suất k/i, nên mọi tập con k phần tử cuối luồng đều đồng xác suất.",
+      t: "**Reservoir sampling** (Algorithm R): giữ k phần tử đầu; với phần tử thứ i, chọn j đều trong 1..i, nếu j ≤ k thì thay `R[j]`.",
+      why: "Mỗi phần tử được giữ với xác suất k/i, nên cuối luồng mọi phần tử đều có mặt với xác suất k/n. Chạy một lượt, bộ nhớ O(k), không cần biết trước độ dài luồng (https://doi.org/10.1145/3147.3165).",
     },
-    "**Một lượt, bộ nhớ O(k)**: reservoir sampling không cần biết độ dài luồng và không quay lại phần tử cũ (https://en.wikipedia.org/wiki/Reservoir_sampling).",
     {
       t: "**`random.sample`** lấy mẫu không lặp từ sequence có sẵn; luồng không biết độ dài thì dùng reservoir. ID khó đoán dùng `secrets`, không dùng `random` (https://docs.python.org/3/library/random.html).",
       why: "Bộ sinh của `random` hoàn toàn xác định, không phù hợp mật mã.",
@@ -90,7 +88,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Nêu hai ý: va chạm tới sớm cỡ căn bậc hai không gian; 64-bit random đủ cho vài tỷ ID.", why: "64-bit random không đủ cho số ID vô hạn: xác suất va chạm tăng dần theo bình phương số ID." },
+    { t: "Nêu: va chạm tới cỡ căn bậc hai không gian, nên 64-bit random chỉ an toàn khi số ID nhỏ hơn hẳn vài tỷ.", why: "Xác suất trùng xấp xỉ n²/2d khi còn nhỏ: 1 triệu ID 64-bit cỡ 3×10⁻⁸, nhưng 5 tỷ ID đã khoảng 50%." },
     "Bài lấy mẫu từ luồng: nêu công thức k/i, giải thích vì sao đều, rồi mới code.",
   ],
   cards: [
