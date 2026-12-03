@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["`--concurrency`", "Số CPU của máy", "Luôn đặt rõ khi chạy trong container"],
-        why: "Mặc định lấy số CPU của máy, không phải CPU limit của container (https://docs.celeryq.dev/en/stable/userguide/workers.html). Từ 5.7, `--concurrency=auto` đọc cgroup quota, chỉ Linux và pool prefork.",
+        why: "Mặc định lấy số CPU của máy; docs nói trong container có CPU limit, số CPU của host vượt quá phần worker được dùng. Từ 5.7, `--concurrency=auto` tính theo cgroup CPU quota, chỉ Linux và pool prefork (https://docs.celeryq.dev/en/stable/userguide/workers.html).",
       },
       {
         cells: ["`rate_limit=\"100/m\"`", "Không giới hạn", "Gọi API bên ngoài có quota"],
@@ -99,7 +99,7 @@ BK.topic({
   points: [
     {
       t: "**Rate limit cần giới hạn tổng** thì cho task vào queue riêng, chỉ một worker nghe queue đó.",
-      why: "Docs: muốn global rate limit thì phải giới hạn qua một queue (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Task đang chờ rate limit vẫn chiếm chỗ prefetch, có thể chặn task khác trên cùng worker.",
+      why: "Docs: muốn global rate limit thì phải giới hạn qua một queue (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Vì limit tính trên từng worker, N worker nghe queue đó cho N lần rate. Task chờ rate limit vẫn chiếm chỗ prefetch, chặn task khác trên cùng worker.",
     },
     {
       t: "**Priority ngược chiều theo broker**: RabbitMQ số lớn ưu tiên hơn, Redis số 0 ưu tiên nhất.",
@@ -111,11 +111,11 @@ BK.topic({
     },
     {
       t: "**Chỉ chạy một Celery beat** cho mỗi lịch; không dùng `worker -B` khi có nhiều worker.",
-      why: "Hai scheduler cùng chạy thì mỗi task định kỳ được gửi hai lần (https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html). Trên Kubernetes nên dùng strategy `Recreate`: rolling update tạo pod mới trước khi pod cũ dừng nên có lúc hai beat cùng chạy.",
+      why: "Hai scheduler cùng chạy thì mỗi task định kỳ được gửi hai lần (https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html). Trên Kubernetes dùng strategy `Recreate`: mọi pod cũ bị dừng trước khi tạo pod mới; `RollingUpdate` mặc định cho tạo thêm pod trước (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).",
     },
     {
       t: "**Pool prefork** là mặc định cho task CPU; task chủ yếu chờ I/O mới cân nhắc gevent hoặc eventlet.",
-      why: "Pool greenlet cho concurrency cao với I/O nhưng mất một số tính năng như soft time limit (https://docs.celeryq.dev/en/stable/userguide/concurrency/index.html). Code chặn không qua thư viện được patch sẽ chặn cả worker.",
+      why: "Pool greenlet cho concurrency cao với I/O nhưng mất một số tính năng như soft time limit (https://docs.celeryq.dev/en/stable/userguide/concurrency/index.html).",
     },
     {
       t: "Đặt `task_time_limit` và `task_soft_time_limit`: mặc định **không có** time limit.",
