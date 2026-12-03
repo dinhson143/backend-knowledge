@@ -56,7 +56,6 @@ BK.topic({
       why: "Với autospec, gọi sai chữ ký ném `TypeError` như đồ thật (https://docs.python.org/3/library/unittest.mock.html). Chi tiết `patch` xem `py-pytest`.",
     },
     "**Coverage là sàn, không phải đích**: nó chỉ đo dòng đã chạy; test không có `assert` vẫn tăng coverage.",
-    "**Test cho bug trước khi sửa**: test đỏ chứng minh hiểu đúng nguyên nhân, giữ lại để chặn bug quay lại.",
   ],
   sections: [
     {
@@ -121,6 +120,6 @@ BK.topic({
   cards: [
     ["Stub khác mock ở đâu?", "Stub trả câu đóng sẵn để vào một nhánh; mock mang kỳ vọng về lời gọi, không khớp thì fail."],
     ["Vì sao ưu tiên fake hơn mock?", "Fake hành xử như đồ thật nên test kiểm state; mock buộc test vào cài đặt."],
-    ["Làm sao test hàm dùng `datetime.now()`?", "Truyền đồng hồ vào như phụ thuộc; trong test truyền hàm trả giờ cố định."],
+    ["Vì sao không dồn hết vào e2e test?", "Chậm, dễ flaky, và khi đỏ khó biết hỏng ở đâu; Google thấy flaky gần 1% là test bắt đầu mất giá trị."],
   ],
 });

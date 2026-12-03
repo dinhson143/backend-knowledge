@@ -44,11 +44,7 @@ BK.topic({
       t: "**Seam**: chỗ đổi được hành vi mà không sửa code tại đó, như tham số, interface, hàm truyền vào.",
       why: "Định nghĩa của Michael Feathers; seam cho phép thay phụ thuộc chậm bằng stub (https://martinfowler.com/bliki/LegacySeam.html).",
     },
-    "**Ưu tiên fake hơn mock**: `InMemoryRepo` dùng `dict` không vỡ khi đổi cách gọi; mock kiểm từng lời gọi thì vỡ khi refactor (xem `code-testing-fundamentals`).",
-    {
-      t: "**Mock phải giữ chữ ký thật**: dùng `autospec=True` hoặc `create_autospec`, gọi sai tham số sẽ ném `TypeError`.",
-      why: "Mock trần nhận mọi lời gọi, nên test vẫn xanh khi hàm thật đã đổi chữ ký.",
-    },
+    "**Ưu tiên fake hơn mock**: thiết kế có seam thì test truyền được `InMemoryRepo` thay vì patch; so sánh test double xem `code-testing-fundamentals`.",
     "**DI không cần framework**: trong Python truyền tham số là đủ; framework như `Depends` của FastAPI chỉ tự động hoá việc nối dây.",
   ],
   sections: [
@@ -98,7 +94,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao `datetime.now()` trong logic làm code khó test?", "Kết quả đổi theo giờ chạy; test phải patch hoặc chỉ đúng vào một số giờ."],
-    ["Fowler nêu mấy dạng dependency injection?", "Ba: constructor, setter, interface injection; ông bắt đầu bằng constructor injection."],
+    ["Vì sao ưu tiên constructor injection hơn setter injection?", "Object tạo ra đã đủ phụ thuộc, dùng được ngay; setter injection để lộ object nửa vời nếu quên gọi setter."],
     ["Seam là gì?", "Chỗ đổi được hành vi mà không sửa code tại chỗ đó, như tham số hay interface; dùng để thay phụ thuộc khi test."],
   ],
 });
