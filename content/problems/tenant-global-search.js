@@ -53,7 +53,7 @@ BK.problem({
       { id: "api", x: 280, y: 190, label: "Search API", s: "tenant từ token" },
       { id: "pg", x: 520, y: 80, label: "Postgres", s: "pg_trgm GIN" },
       { id: "cdc", x: 520, y: 300, label: "Outbox + CDC" },
-      { id: "es", x: 740, y: 300, label: "Search engine", s: "lọc tenant" },
+      { id: "es", x: 720, y: 300, label: "Search engine", s: "lọc tenant" },
     ],
     links: [
       ["ui", "api"],

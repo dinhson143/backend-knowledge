@@ -55,7 +55,7 @@ BK.problem({
       { id: "gw", x: 300, y: 200, label: "API Gateway", w: 150, s: "ext_authz filter" },
       { id: "cache", x: 300, y: 55, label: "Decision cache", w: 140, s: "TTL ngắn" },
       { id: "authz", x: 540, y: 90, label: "Authz Service", w: 140 },
-      { id: "policy", x: 740, y: 90, label: "Policy store", s: "route → perm" },
+      { id: "policy", x: 720, y: 90, label: "Policy store", s: "route → perm" },
       { id: "svc", x: 600, y: 310, label: "Upstream service", w: 150 },
     ],
     links: [
