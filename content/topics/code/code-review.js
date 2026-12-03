@@ -28,7 +28,7 @@ BK.topic({
   points: [
     {
       t: "**Dữ liệu thắng ý kiến**: fact kỹ thuật và số đo thắng sở thích cá nhân; về style, style guide là luật cuối.",
-      why: "Không có căn cứ thì để tác giả quyết; tranh cãi sở thích chỉ làm chậm.",
+      why: "Không có căn cứ thì để tác giả quyết; tranh cãi sở thích chỉ làm chậm. Luật style nên chạy tự động trong CI. Xem Static analysis làm cổng CI.",
     },
     {
       t: "**Ghi mức độ góp ý**: `Nit:` (nhỏ), `Optional:` (gợi ý), `FYI:` (để sau); không ghi gì là phải sửa.",
