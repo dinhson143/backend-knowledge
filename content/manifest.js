@@ -104,6 +104,7 @@
     "content/topics/sd/event-driven-architecture.js",
     "content/topics/sd/cqrs.js",
     "content/topics/sd/schema-evolution-compat.js",
+    "content/topics/sd/event-versioning-erasure.js",
     "content/topics/sd/contract-testing.js",
     "content/topics/sd/api-errors-evolution.js",
     "content/topics/sd/oncall-toil.js",
