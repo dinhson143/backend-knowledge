@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "**Sửa**: cho dữ liệu ghi nhiều một cache line riêng, tách khỏi trường ít ghi, hoặc dùng bản sao theo từng CPU.",
-          why: "Cách nào cũng tốn thêm bộ nhớ và có thể sinh false sharing mới với trường khác; sửa xong điểm nóng có thể chỉ dời sang chỗ khác (https://docs.kernel.org/kernel-hacking/false-sharing.html). Counter chia ô như `LongAdder`: xem Atomic, CAS & Lock-free.",
+          why: "Cách nào cũng tốn thêm bộ nhớ và có thể sinh false sharing mới với trường khác; sửa xong điểm nóng có thể chỉ dời sang chỗ khác (https://docs.kernel.org/kernel-hacking/false-sharing.html). Counter chia ô như `LongAdder` dùng cách này. Xem Atomic, CAS & Lock-free.",
         },
       ],
     },

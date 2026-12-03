@@ -7,7 +7,7 @@ BK.topic({
   needs: ["net-tls", "sec-crypto-primitives"],
   tldr: {
     t: "**PKI** (hạ tầng khoá công khai) cho client tin một public key nhờ chuỗi chữ ký tới **CA gốc** trong trust store. Vòng đời chứng chỉ: cấp, kiểm, hết hạn hoặc bị thu hồi.",
-    why: "Với mỗi chứng chỉ trong chuỗi, client kiểm chữ ký bằng public key của mắt trên, hạn dùng, trạng thái thu hồi và tên issuer khớp (https://www.rfc-editor.org/rfc/rfc5280#section-6.1.3). Kiểm tên miền là bước riêng, xem TLS & mTLS.",
+    why: "Với mỗi chứng chỉ trong chuỗi, client kiểm chữ ký bằng public key của mắt trên, hạn dùng, trạng thái thu hồi và tên issuer khớp (https://www.rfc-editor.org/rfc/rfc5280#section-6.1.3). Kiểm tên miền là bước riêng. Xem TLS & mTLS.",
   },
   story: {
     problem: "Chứng chỉ một năm gia hạn bằng tay; người phụ trách nghỉ việc, chứng chỉ hết hạn lúc nửa đêm và mọi client báo lỗi.",
@@ -105,7 +105,7 @@ BK.topic({
           },
           {
             cells: ["Chứng chỉ ngắn hạn", "Không cần biết: chứng chỉ sớm hết hạn", "Bắt buộc tự động hoá gia hạn"],
-            why: "Hạn ngắn giới hạn thời gian một key lộ còn dùng được (https://letsencrypt.org/2025/12/02/from-90-to-45). Đây cũng là cách service mesh cấp chứng chỉ cho workload, xem Service-to-Service Authentication.",
+            why: "Hạn ngắn giới hạn thời gian một key lộ còn dùng được (https://letsencrypt.org/2025/12/02/from-90-to-45). Đây cũng là cách service mesh cấp chứng chỉ cho workload. Xem Service-to-Service Authentication.",
           },
         ],
       },

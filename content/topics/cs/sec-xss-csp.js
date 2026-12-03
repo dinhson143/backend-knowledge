@@ -6,7 +6,7 @@ BK.topic({
   goal: "Phân biệt ba loại XSS, đưa dữ liệu vào trang an toàn và bật strict CSP, Trusted Types",
   needs: ["sec-web-attacks", "net-cors-cookies"],
   tldr: {
-    t: "**XSS**: dữ liệu không tin được vào trang và trình duyệt chạy nó như code. Chặn chính bằng encode theo ngữ cảnh và sink an toàn; **CSP**, **Trusted Types** là lớp phụ.",
+    t: "**XSS**: dữ liệu không tin được vào trang và bị chạy như code. Chặn chính bằng encode theo ngữ cảnh và **sink** (API ghi vào trang) an toàn; CSP, Trusted Types là lớp phụ.",
     why: "Định nghĩa theo OWASP (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). MDN: CSP không thay được sanitize; làm cả hai để CSP vẫn bảo vệ khi sanitize lọt (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).",
   },
   story: {
@@ -56,11 +56,11 @@ BK.topic({
       points: [
         {
           t: "**Tránh ngữ cảnh nguy hiểm**: không đặt dữ liệu trong `<script>`, `<style>`, comment HTML, tên tag hay tên attribute, `eval()`, `setTimeout()` với chuỗi.",
-          why: "Ở các chỗ này encode không đủ, vì trình duyệt hiểu dữ liệu là code theo luật riêng của ngữ cảnh đó (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Cần truyền dữ liệu cho JS thì đặt vào data attribute đã encode rồi đọc ra.",
+          why: "Ở các chỗ này encode không đủ, vì trình duyệt hiểu dữ liệu là code theo luật riêng của ngữ cảnh đó (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Với event, OWASP khuyên dùng `addEventListener()` với hàm tin được và truyền giá trị của user như dữ liệu.",
         },
         {
-          t: "**Sink coi dữ liệu là text**: dùng `textContent`, `setAttribute`, `createTextNode` thay cho `innerHTML`.",
-          why: "Sink an toàn không parse chuỗi thành HTML nên `<img onerror>` chỉ hiện ra như chữ. OWASP khuyên refactor để bỏ hẳn tham chiếu tới `innerHTML`.",
+          t: "**Sink coi dữ liệu là text**: dùng `textContent`, `createTextNode` thay cho `innerHTML`.",
+          why: "Hai sink này không parse chuỗi thành HTML nên `<img onerror>` chỉ hiện ra như chữ. `setAttribute` chỉ an toàn khi tên attribute cố định: event handler và `srcdoc` hiểu giá trị là code, attribute chứa URL phải kiểm URL (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
         },
         {
           t: "**Lối thoát của framework**: `dangerouslySetInnerHTML` (React), `bypassSecurityTrustAs*` (Angular), `unsafeHTML` (Lit) mở lại lỗ XSS.",
