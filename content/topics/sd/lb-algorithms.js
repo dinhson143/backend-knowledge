@@ -26,7 +26,7 @@ BK.topic({
         why: "Envoy cho endpoint trọng số cao xuất hiện thường hơn trong vòng xoay (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers). Google cho backend tự báo QPS, lỗi, utilization để client tính trọng số động (https://sre.google/sre-book/load-balancing-datacenter/).",
       },
       {
-        cells: ["Random", "Ngẫu nhiên trong các backend còn sống", "Không có active health check", "Ít request, phân bố lệch theo xác suất"],
+        cells: ["Random", "Ngẫu nhiên trong các backend còn sống", "Không có active health check", "Không đọc tải, request nặng vẫn có thể dồn một chỗ"],
         why: "Envoy ghi random thường tốt hơn round robin khi không cấu hình health check, vì round robin dồn request của host lỗi sang host đứng ngay sau nó (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers).",
       },
       {
@@ -34,8 +34,8 @@ BK.topic({
         why: "ALB gọi là `least_outstanding_requests`. Với WebSocket, ALB chọn target theo thuật toán này một lần rồi gửi mọi message qua kết nối đó (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html).",
       },
       {
-        cells: ["Power of two choices (P2C)", "Bốc ngẫu nhiên 2 backend, lấy cái ít request hơn", "Nhiều LB cùng chọn, không chung trạng thái", "Ít backend thì gần như least request"],
-        why: "Envoy dùng P2C cho least request khi các trọng số bằng nhau; `choice_count` mặc định 2 (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Mitzenmacher chứng minh 2 lựa chọn tốt hơn 1 theo cấp số mũ, còn 3 chỉ hơn 2 một hằng số (https://www.eecs.harvard.edu/~michaelm/abstracts/tpds2001.html).",
+        cells: ["Power of two choices (P2C)", "Bốc ngẫu nhiên 2 backend, lấy cái ít request hơn", "Nhiều LB chọn độc lập, cần tránh cùng dồn một host", "Backend lỗi nhanh vẫn trông rảnh, như least request"],
+        why: "Envoy dùng P2C cho least request khi các trọng số bằng nhau; `choice_count` mặc định 2 (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Envoy chọn P2C vì nó gần tốt bằng quét cả N host và chống herding: nhiều LB không cùng lao vào một host ít tải nhất (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers). Mitzenmacher chứng minh 2 lựa chọn tốt hơn 1 theo cấp số mũ, còn 3 chỉ hơn 2 một hằng số (https://www.eecs.harvard.edu/~michaelm/abstracts/tpds2001.html).",
       },
       {
         cells: ["Ring hash, Maglev", "Hash của key (user, URL) trên vòng hoặc bảng", "Cần affinity: cache cục bộ, session", "Key nóng dồn một backend; hash không đọc tải"],

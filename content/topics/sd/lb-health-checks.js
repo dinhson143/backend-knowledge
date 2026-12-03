@@ -3,7 +3,7 @@ BK.topic({
   track: "sd",
   section: "sd-core",
   title: "LB Health Check & Outlier Detection",
-  goal: "Cấu hình health check, outlier detection, draining để LB loại backend hỏng không gây sập",
+  goal: "Cấu hình health check, outlier detection, draining để loại backend hỏng mà không sập",
   needs: ["lb-algorithms"],
   tldr: {
     t: "Health check của LB chỉ kiểm **chính instance**, không kiểm dependency chung. **Outlier detection** loại backend lỗi theo traffic thật. Fail open và **draining** giữ việc loại backend không gây sập hay rớt request.",
@@ -38,7 +38,7 @@ BK.topic({
   sections: [
     {
       title: "Vòng đời một target trong LB",
-      intro: "Một instance đi qua sáu bước từ lúc đăng ký tới lúc tắt; số liệu theo ALB.",
+      intro: "Một instance đi qua năm bước từ lúc đăng ký tới lúc tắt; số liệu theo ALB.",
       flow: true,
       points: [
         {
@@ -47,15 +47,11 @@ BK.topic({
         },
         {
           t: "**Slow start** — LB tăng dần phần traffic cho target mới trong 30–900 giây.",
-          why: "ALB tăng tuyến tính, mặc định tắt (0). Target chỉ vào slow start khi còn ít nhất một target healthy khác không ở slow start; deploy thay cả fleet thì không có tác dụng (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html). Khác TCP slow start: đây là trọng số của LB.",
+          why: "ALB tăng tuyến tính, mặc định tắt (0). Target chỉ vào slow start khi có ít nhất một target healthy khác không ở slow start, nên đăng ký cả loạt vào target group rỗng thì không có slow start (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html). Khác TCP slow start: đây là trọng số của LB.",
         },
         {
           t: "**Kiểm định kỳ khi phục vụ** — mặc định ALB kiểm mỗi 30 giây, trượt 2 lần liên tiếp thì loại.",
           why: "Timeout mặc định 5 giây, path `/`, mã thành công 200; cần 5 lần đạt liên tiếp mới nhận lại. Nghĩa là target hỏng có thể nhận traffic khoảng một phút trước khi bị loại (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html).",
-        },
-        {
-          t: "**Outlier detection loại theo traffic thật** — Envoy loại host sau 5 lỗi `5xx` liên tiếp.",
-          why: "Thời gian loại = 30 giây × số lần đã bị loại, tối đa 300 giây; mặc định không loại quá 10% cluster. Active health check đạt thì host được nhận lại ngay (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/outlier_detection.proto, https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier).",
         },
         {
           t: "**Deregister và draining** — LB ngừng gửi request mới, chờ request đang chạy tối đa `deregistration_delay` (mặc định 300 giây).",
@@ -63,16 +59,20 @@ BK.topic({
         },
         {
           t: "**Unused rồi tắt** — hết delay, target chuyển `unused` và mới được dừng an toàn.",
-          why: "Với NLB, kết nối cũ không idle vẫn nhận traffic suốt lúc draining; AWS khuyên delay tối thiểu 120 giây, và bật `connection_termination` nếu muốn LB đóng kết nối khi hết hạn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html).",
+          why: "Khác ALB, NLB vẫn chuyển traffic trên kết nối cũ không idle suốt lúc draining; AWS khuyên delay tối thiểu 120 giây và bật `deregistration_delay.connection_termination.enabled` nếu muốn LB đóng kết nối khi hết hạn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html).",
         },
       ],
     },
     {
-      title: "Khi nhiều backend cùng trượt",
+      title: "Loại backend mà không tự gây sập",
       points: [
         {
+          t: "**Outlier detection loại theo traffic thật** — Envoy loại host sau 5 lỗi `5xx` liên tiếp.",
+          why: "Thời gian loại = 30 giây × số lần đã bị loại, tối đa 300 giây; mặc định không loại quá 10% cluster. Active health check đạt thì host được nhận lại ngay (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/outlier_detection.proto, https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier).",
+        },
+        {
           t: "**Fail open** — mọi target của ALB cùng unhealthy thì ALB gửi traffic tới tất cả, bất kể health.",
-          why: "Ngưỡng chỉnh được qua `target_group_health.unhealthy_state_routing.minimum_healthy_targets.*`, mặc định là 1 target (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html). Fail open cứu khi check sai, nhưng AWS vẫn khuyên không dựa vào nó cho check sâu.",
+          why: "Ngưỡng chỉnh được qua `target_group_health.unhealthy_state_routing.minimum_healthy_targets.*`, mặc định là 1 target (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html). Fail open cứu khi check sai, nhưng AWS vẫn khuyên không dựa vào nó cho check sâu (https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks).",
         },
         {
           t: "**Panic threshold của Envoy** — dưới 50% host khoẻ thì Envoy bỏ qua health và chia cho mọi host.",
