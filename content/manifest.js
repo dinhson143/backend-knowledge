@@ -79,6 +79,7 @@
     "content/topics/sd/wf-branch-wait.js",
     "content/topics/sd/wf-dag.js",
     "content/topics/sd/outbox-cdc.js",
+    "content/topics/sd/inbox-pattern.js",
     "content/topics/sd/durable-execution.js",
     "content/topics/sd/job-scheduling.js",
     "content/topics/sd/temporal.js",
