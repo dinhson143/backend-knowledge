@@ -29,7 +29,7 @@ BK.topic({
           why: "Mẫu của AWS: mất 20% node trong node group EKS, API vẫn giữ p99 dưới 100 ms, node hồi trong năm phút và alert kêu trong ba phút. Giả thuyết phải nêu cơ chế giảm thiểu, nếu không thí nghiệm chỉ cho ra \"có vẻ ổn\" (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
         },
         {
-          t: "**Dựng guardrail** — giới hạn số target, đặt stop condition theo metric khách thấy, báo trước on-call và CSKH.",
+          t: "**Dựng guardrail** — giới hạn số target, đặt stop condition theo metric khách thấy, báo trước on-call và chăm sóc khách hàng.",
           why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html). Nên thêm synthetic canary làm đại diện người dùng.",
         },
         {
@@ -64,8 +64,8 @@ BK.topic({
             why: "FIS điều phối được cùng Chaos Mesh và Litmus, ví dụ ép CPU pod trong lúc terminate một phần node (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
           },
           {
-            cells: ["Lời gọi AWS API", "FIS `aws:fis:inject-api-throttle-error`", "API AWS trả throttle, kiểm retry và backoff của SDK."],
-            why: "Còn có `inject-api-internal-error` và `inject-api-unavailable-error` (https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html). Đây là cách rẻ để thấy code có retry đúng như Timeout, Retry & Circuit Breaker mô tả.",
+            cells: ["Lời gọi AWS API", "FIS `aws:fis:inject-api-throttle-error`", "Lời gọi API EC2 hoặc Kinesis của một IAM role nhận lỗi throttle."],
+            why: "Target là IAM role mà app dùng; tham số `service` hiện chỉ nhận `ec2` và `kinesis`, `percentage` từ 1 tới 100. Còn có `inject-api-internal-error` và `inject-api-unavailable-error` (https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html). Dùng để xem code retry có backoff như Timeout, Retry & Circuit Breaker mô tả.",
           },
         ],
       },
@@ -113,7 +113,7 @@ BK.topic({
   points: [
     {
       t: "**Chọn ngẫu nhiên một phần target**: FIS `selectionMode` là `COUNT(1)` hoặc `PERCENT(25)`, không `ALL`.",
-      why: "FIS chọn target lúc bắt đầu và giữ suốt thí nghiệm. `PERCENT` làm tròn xuống: 5 instance với 50% thì chọn 2; không khớp target nào thì thí nghiệm fail (https://docs.aws.amazon.com/fis/latest/userguide/targets.html).",
+      why: "Đây là cách thu nhỏ blast radius, tức phần khách bị ảnh hưởng nếu thí nghiệm gây lỗi; xem Cell-based & Static Stability. FIS chọn target lúc bắt đầu và giữ suốt thí nghiệm. `PERCENT` làm tròn xuống: 5 instance với 50% thì chọn 2; không khớp target nào thì thí nghiệm fail (https://docs.aws.amazon.com/fis/latest/userguide/targets.html).",
     },
     {
       t: "**Stop condition gồm metric khách thấy**, không chỉ metric của thành phần bị tiêm lỗi.",

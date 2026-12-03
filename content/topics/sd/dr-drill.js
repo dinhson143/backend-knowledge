@@ -61,7 +61,7 @@ BK.topic({
           },
           {
             cells: ["Restore từ backup", "Dữ liệu bị xoá nhầm, hỏng hoặc bị mã hoá.", "Từ recovery point tới lúc lỗi.", "Backup có restore được, mất bao lâu."],
-            why: "Restore point-in-time của RDS tạo DB instance mới, không ghi đè bản gốc, nên app phải đổi endpoint (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). Active/active vẫn cần bài này vì lỗi dữ liệu đã chép sang mọi region (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
+            why: "Restore point-in-time của RDS tạo DB instance mới, không ghi đè bản gốc (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). Instance mới có tên riêng, nên runbook phải có bước trỏ app sang nó. Active/active vẫn cần bài này vì lỗi dữ liệu đã chép sang mọi region (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
           },
         ],
       },
@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Đo cả lúc DB chạy chậm sau restore**, không chỉ lúc instance báo available.",
-          why: "Sau restore, volume RDS còn nạp block từ S3 ngầm, tối đa 4 TiB mỗi giờ với gp3 hoặc io2; trong lúc đó DB chạy nhưng chưa đủ hiệu năng (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). RTO tính tới lúc phục vụ được tải thật.",
+          why: "Sau restore, volume RDS còn nạp block từ S3 ngầm, tối đa 4 TiB mỗi giờ với gp3 hoặc io2 Block Express; trong lúc đó DB chạy nhưng chưa đủ hiệu năng (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). RTO tính tới lúc phục vụ được tải thật.",
         },
       ],
     },
