@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Replication không thay backup** — vẫn cần backup point-in-time ở account khác.",
-      why: "Replication chép cả lệnh xoá nhầm trong vài giây. DR chưa test là chưa có: chạy game day định kỳ; lỗi hay gặp là thiếu quota, secret chưa có ở region DR, DNS TTL dài.",
+      why: "Replication chép cả lệnh xoá nhầm trong vài giây. DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
     },
   ],
   tips: [

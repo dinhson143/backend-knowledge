@@ -75,8 +75,8 @@ BK.topic({
         head: ["Ngôn ngữ", "Song song CPU bằng", "Ghi chú"],
         rows: [
           {
-            cells: ["Python (CPython có GIL)", "`multiprocessing`, `ProcessPoolExecutor`", "Thread hợp I/O-bound; 3.13 có free-threading"],
-            why: "Process chạy song song thật nhưng dữ liệu qua lại phải pickle (https://docs.python.org/3/library/multiprocessing.html). Chi tiết GIL xem GIL & Free-threading.",
+            cells: ["Python (CPython có GIL)", "Nhiều process", "Thread không chạy song song code Python"],
+            why: "Chi tiết GIL và bản free-threaded: xem GIL & Free-threading. API process pool và lỗi pickle: xem threading, multiprocessing, futures.",
           },
           {
             cells: ["Node.js", "`worker_threads`; `cluster`/`child_process`", "Chia sẻ chỉ qua `SharedArrayBuffer`"],
@@ -104,6 +104,6 @@ BK.topic({
   cards: [
     ["Thread cùng process chung gì, riêng gì?", "Chung heap, global, code, fd, PID, handler signal. Riêng stack, thanh ghi, thread ID, `errno`."],
     ["Vì sao một thread segfault làm chết cả process?", "Handler signal thuộc process, `SIGSEGV` mặc định kết thúc process; thread chung bộ nhớ nên không có ranh giới."],
-    ["Python dùng 8 core cho việc nặng CPU thế nào?", "Nhiều process (`ProcessPoolExecutor`) vì GIL chặn thread chạy bytecode song song."],
+    ["Khi nào chọn process thay vì thread?", "Khi cần cô lập lỗi hoặc quyền, hoặc runtime không cho thread chạy song song (CPython có GIL)."],
   ],
 });

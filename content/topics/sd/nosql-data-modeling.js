@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Partition key** quyết định item nằm trên partition nào. Chọn key có nhiều giá trị và tải chia đều: `userId`, `orderId`.",
-      why: "Mỗi partition DynamoDB chịu tối đa 3.000 read unit và 1.000 write unit mỗi giây (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
+      why: "Mỗi partition DynamoDB có trần throughput riêng, nên key lệch làm một partition bị throttle dù cả bảng còn dư capacity (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html). Con số trần: xem DynamoDB Deep Dive.",
     },
     {
       t: "**Sort key** gom item cùng partition và sắp sẵn. Query theo khoảng hoặc tiền tố: `begins_with(SK, 'ORDER#2026')`.",
@@ -87,25 +87,19 @@ BK.topic({
           },
           {
             cells: ["GSI: `pendingShard`", "`createdAt`", "Chỉ đơn đang chờ có", "Đơn đang chờ xử lý"],
-            why: "Sparse index: xử lý xong thì xoá attribute, đơn rời khỏi GSI. Giá trị ngẫu nhiên `0..9` rải tải, đọc gom 10 partition.",
+            why: "Sparse index: xử lý xong thì xoá attribute, đơn rời khỏi GSI. `pendingShard` mang giá trị ngẫu nhiên `0..9` để rải ghi (write sharding), đọc phải gom đủ 10 giá trị.",
           },
         ],
       },
     },
     {
       title: "Partition key nào gây hot partition?",
-      table: {
-        head: ["Key", "Vấn đề", "Sửa"],
-        rows: [
-          ["`date`", "Mọi lần ghi hôm nay vào một partition", "Thêm suffix ngẫu nhiên `date#0..9`"],
-          ["`status`", "Vài giá trị, lệch nặng", "Không dùng làm key chính"],
-          ["`tenantId` (khách lớn)", "Một tenant chiếm phần lớn tải", "Ghép thêm `userId` hoặc bucket"],
-          {
-            cells: ["`userId`", "Thường ổn", "Theo dõi user cực nóng"],
-            why: "Một item 20 KB thì một partition chỉ chịu khoảng 600 lần đọc strongly consistent mỗi giây trên item đó (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Key ít giá trị hoặc lệch** như `date`, `status`, `tenantId` của khách lớn dồn tải vào một partition.",
+          why: "Ghi hôm nay cùng `date`, vài giá trị `status`, hay một tenant chiếm phần lớn tải đều rơi vào số ít partition. Key nhiều giá trị như `userId` thường ổn. Write sharding bằng suffix và cái giá khi đọc: xem DynamoDB Deep Dive.",
+        },
+      ],
     },
   ],
   tips: [
@@ -122,8 +116,8 @@ BK.topic({
       "Partition key = `USER#id`, SK = `ORDER#<ngày ISO>#<id>`; query theo partition key, đọc ngược để lấy mới nhất trước.",
     ],
     [
-      "Thêm suffix ngẫu nhiên `date#0..9` vào key thì đọc trả giá gì?",
-      "Ghi rải đều 10 partition, nhưng đọc cả ngày phải query đủ 10 suffix rồi gộp kết quả.",
+      "Log hoạt động gom theo `userId`, user lâu năm thành partition khổng lồ. Sửa thế nào?",
+      "Thêm bucket thời gian vào partition key (`userId#2026-11`) để mỗi partition có giới hạn.",
     ],
   ],
 });

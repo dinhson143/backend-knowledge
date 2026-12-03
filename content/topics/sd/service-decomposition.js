@@ -41,7 +41,7 @@ BK.topic({
   points: [
     {
       t: "Bắt đầu từ **bounded context**: một service không nên trải qua hai bounded context. **Aggregate** thường là ứng viên service tốt.",
-      why: "Aggregate có độ gắn kết cao và là ranh giới persistence (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
+      why: "Aggregate có độ gắn kết cao và là ranh giới persistence (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Service cắt ngang một aggregate thì một thay đổi cần transaction xuyên service.",
     },
     {
       t: "**Dấu hiệu tách sai 1**: hai service luôn phải deploy cùng nhau. Đó là **lockstep change**, mất lợi ích deploy độc lập.",
@@ -64,6 +64,39 @@ BK.topic({
       why: "Ví dụ Drone Delivery tách Delivery History vì yêu cầu lưu trữ phân tích khác hẳn dữ liệu đang giao (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
     "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
+  ],
+  sections: [
+    {
+      title: "DDD: bounded context, aggregate và các khái niệm đi kèm",
+      intro: "Bộ từ vựng DDD dùng để vẽ ranh giới service; mỗi dòng một khái niệm để tra.",
+      table: {
+        head: ["Khái niệm", "Là gì"],
+        rows: [
+          {
+            cells: ["Ubiquitous language", "Từ ngữ chung giữa business và code"],
+            why: "Tên class, method dùng đúng thuật ngữ nghiệp vụ, nên trao đổi với chuyên gia domain chuyển thẳng thành code.",
+          },
+          {
+            cells: ["Bounded context", "Phạm vi mà một model và thuật ngữ có nghĩa nhất quán"],
+            why: "DDD chia model lớn thành nhiều bounded context, mỗi context một model thống nhất (https://martinfowler.com/bliki/BoundedContext.html). “Customer” ở Billing khác ở Shipping; một model Customer cho mọi nơi sẽ thành class khổng lồ.",
+          },
+          {
+            cells: ["Context map", "Sơ đồ quan hệ giữa các bounded context"],
+            why: "Phần strategic design của DDD: ai phụ thuộc ai, ai theo model của ai (https://martinfowler.com/bliki/BoundedContext.html). Lớp dịch giữa hai context xem Strangler Fig & Anti-Corruption Layer.",
+          },
+          ["Entity", "Có danh tính xuyên thời gian (Order #123)"],
+          ["Value object", "Không danh tính, bất biến (Money 50 USD)"],
+          {
+            cells: ["Aggregate", "Cụm entity và value object, mọi tham chiếu từ ngoài đi qua root"],
+            why: "Root giữ toàn vẹn cả cụm, nên luật bất biến (tổng đơn = tổng item) luôn được kiểm. Aggregate được nạp và lưu nguyên khối; transaction không vượt ranh giới aggregate (https://martinfowler.com/bliki/DDD_Aggregate.html).",
+          },
+          {
+            cells: ["Domain event", "Sự kiện nghiệp vụ đã xảy ra (`OrderPlaced`)"],
+            why: "Phần khác phản ứng mà aggregate không phải biết tới; nền tảng cho event-driven giữa các service.",
+          },
+        ],
+      },
+    },
   ],
   tips: [
     {

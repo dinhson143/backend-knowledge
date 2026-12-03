@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**MAC không chống replay**: ký kèm timestamp và id sự kiện, từ chối request cũ.",
-      why: "MAC chỉ chứng minh ai tạo, không chứng minh tạo lúc nào. Cách làm đầy đủ ở topic Webhook: ký và kiểm ở phía nhận.",
+      why: "MAC chỉ chứng minh ai tạo, không chứng minh tạo lúc nào. Code ký, kiểm và chống replay: xem Webhook: ký và kiểm ở phía nhận.",
     },
     {
       t: "**JWT HS256 hay RS256**: HS256 thì mọi service kiểm đều **ký** được; RS256/ES256 thì chỉ auth server giữ private key (https://www.rfc-editor.org/rfc/rfc7518#section-3.1).",
@@ -67,27 +67,16 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Ví dụ: thư viện chuẩn Python (hashlib, hmac, secrets)",
+      title: "Ví dụ: thư viện chuẩn Python (hashlib, secrets)",
       code: {
         lang: "python",
         lines: [
-          "import hashlib, hmac, secrets, time",
+          "import hashlib, secrets",
           "",
           ["print(hashlib.sha256(b\"hello\").hexdigest()[:16])", "Hash: cùng input luôn cùng output."],
           "",
-          ["key = secrets.token_bytes(32)", "Key 256 bit từ CSPRNG."],
-          "def sign(body: bytes, ts: int) -> str:",
-          ["    msg = str(ts).encode() + b\".\" + body", "Ký kèm timestamp chống replay."],
-          "    return hmac.new(key, msg, hashlib.sha256).hexdigest()",
-          "",
-          "def verify(body: bytes, ts: int, tag: str, max_age=300) -> bool:",
-          "    if abs(time.time() - ts) > max_age:",
-          "        return False",
-          ["    return hmac.compare_digest(sign(body, ts), tag)", "So sánh thời gian hằng."],
-          "",
-          "ts = int(time.time())",
-          "tag = sign(b'{\"event\":\"paid\"}', ts)",
-          ["print(verify(b'{\"event\":\"paid\"}', ts, tag), verify(b'{\"event\":\"refund\"}', ts, tag))", "In True False"],
+          ["key = secrets.token_bytes(32)", "Key 256 bit từ CSPRNG; ký và kiểm HMAC xem Webhook: ký và kiểm ở phía nhận."],
+          "print(len(key))",
           "",
           ["salt = secrets.token_bytes(16)", "Salt riêng mỗi mật khẩu."],
           ["pw_hash = hashlib.scrypt(b\"correct horse\", salt=salt, n=2**17, r=8, p=1, maxmem=256 * 1024 * 1024, dklen=32)", "Cần 128 MiB, vượt mặc định 32 MiB nên nâng `maxmem`."],

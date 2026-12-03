@@ -67,6 +67,10 @@ BK.topic({
       t: "**Gateway không được thành SPOF** — nhiều instance sau LB, timeout, circuit breaker, bulkhead cho từng backend.",
       why: "Gateway chết là cả hệ chết, và một backend chậm có thể giữ hết connection của gateway. Authz tập trung cũng thành nút thắt: cache hết hạn đồng loạt thì mọi request dồn vào đó, nên gộp request trùng (single-flight) và tách pool riêng.",
     },
+    {
+      t: "**Gateway khác LB và mesh**: gateway đứng giữa client ngoài và service, LB trước instance, service mesh giữa các service.",
+      why: "Gateway nhận traffic bắc–nam (từ ngoài vào) nên làm được auth và rate limit theo client. Bảng so sánh ba thành phần: xem Load Balancer, API Gateway, CDN.",
+    },
   ],
   sections: [
     {
@@ -104,26 +108,6 @@ BK.topic({
           ["            \"partial\": shipping is None or review is None}", "Báo client phần nào thiếu."],
           "",
           ["print(asyncio.run(order_page(\"o-42\")))", "Sau ~0.3 giây: `review` = None, `partial` = True."],
-        ],
-      },
-    },
-    {
-      title: "Gateway, load balancer, service mesh: đừng nhầm",
-      table: {
-        head: ["Thành phần", "Đứng ở đâu", "Việc chính"],
-        rows: [
-          {
-            cells: ["Load balancer", "Trước instance của **một** service", "Chia tải, bỏ instance hỏng"],
-            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB.",
-          },
-          {
-            cells: ["API Gateway / BFF", "Giữa **client ngoài** và service", "Routing, offloading, aggregation"],
-            why: "Traffic bắc–nam (từ ngoài vào), nên làm được auth và rate limit theo client.",
-          },
-          {
-            cells: ["Service mesh", "Giữa **các service** với nhau", "Retry, mTLS, metric nội bộ"],
-            why: "Traffic đông–tây: mesh lo load balancing, retry, circuit breaking, mTLS giữa service (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication).",
-          },
         ],
       },
     },

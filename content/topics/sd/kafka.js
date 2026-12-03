@@ -343,7 +343,7 @@ BK.topic({
     {
       src: "content/svg/kafka-topic-partitions.svg",
       caption: "Producer hash key chọn partition; mỗi group đọc cùng log với offset riêng.",
-      source: "https://kafka.apache.org/documentation/#intro_concepts_and_terms",
+      source: "https://kafka.apache.org/44/getting-started/introduction/",
     },
   ],
   related: ["queue", "realtime", "long-task"],

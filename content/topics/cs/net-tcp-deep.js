@@ -46,7 +46,7 @@ BK.topic({
     },
     {
       t: "**`tcp_fin_timeout` không phải TIME_WAIT**: nó là thời gian FIN_WAIT_2 của kết nối mồ côi, mặc định 60 giây (https://docs.kernel.org/networking/ip-sysctl.html).",
-      why: "`tcp_tw_reuse` chỉ an toàn nhờ TCP Timestamps; tài liệu dặn không đổi nếu không có chuyên gia khuyên (https://man7.org/linux/man-pages/man7/tcp.7.html).",
+      why: "`tcp_tw_reuse` chỉ dùng lại socket TIME_WAIT khi an toàn về giao thức, mặc định 2 (chỉ loopback); tài liệu dặn không đổi nếu không có chuyên gia khuyên (https://docs.kernel.org/networking/ip-sysctl.html).",
     },
     {
       t: "**CLOSE_WAIT tăng mãi: bug app**: bên kia đã gửi FIN, kernel chờ app gọi `close()`.",
@@ -61,7 +61,7 @@ BK.topic({
       why: "Response 1 MB trên kết nối mới cần nhiều RTT để cwnd đủ lớn. Kết nối ấm lợi cả băng thông, không chỉ handshake.",
     },
     {
-      t: "**Mất gói hoặc nghỉ lâu thì cwnd giảm**. Linux mặc định **CUBIC** (https://www.rfc-editor.org/rfc/rfc9438), giảm theo hệ số 0.7; `tcp_slow_start_after_idle = 1` reset cwnd sau lúc im lặng.",
+      t: "**Mất gói hoặc nghỉ lâu thì cwnd giảm**. Linux mặc định **CUBIC**, giảm cwnd theo hệ số 0.7 (https://www.rfc-editor.org/rfc/rfc9438#section-4.6); `tcp_slow_start_after_idle = 1` reset cwnd sau lúc im lặng.",
       why: "Giải thích vì sao p99 nhảy sau mỗi lúc im lặng dù kết nối vẫn mở.",
     },
     {

@@ -28,6 +28,7 @@ BK.topic({
     { t: "Max-heap: trước Python 3.14 thì đẩy `-x`; từ 3.14 có `heappush_max`, `heappop_max`.", why: "Template dưới dùng `-x` để chạy được trên mọi bản Python 3 (https://docs.python.org/3/library/heapq.html)." },
     { t: "**Phần tử hoà**: đẩy tuple `(ưu tiên, bộ đếm, việc)` để không bao giờ so sánh hai `việc` với nhau.", why: "Tài liệu `heapq` dùng bộ đếm tăng dần làm tie-breaker. Node linked list không so được bằng `<` nên thiếu nó là `TypeError`." },
     "`heapq.nlargest(k, xs)` và `heapq.merge(*lists)` đã cài sẵn hai pattern đầu; phỏng vấn thường yêu cầu tự viết.",
+    "Quá nhiều key để đếm chính xác thì ước lượng tần suất bằng Count-Min Sketch, heap cỡ k vẫn giữ top-K. Xem Probabilistic Data Structures.",
   ],
   sections: [
     {

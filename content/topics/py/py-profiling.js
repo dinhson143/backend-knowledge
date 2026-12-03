@@ -37,7 +37,7 @@ BK.topic({
       },
       {
         cells: ["Bộ nhớ tăng ở dòng nào?", "`tracemalloc`", "So hai snapshot theo `lineno`"],
-        why: "`get_traced_memory()` trả `(current, peak)`; lưu nhiều frame thì tốn CPU và bộ nhớ hơn (https://docs.python.org/3/library/tracemalloc.html).",
+        why: "`get_traced_memory()` trả `(current, peak)`; lưu nhiều frame thì tốn CPU và bộ nhớ hơn (https://docs.python.org/3/library/tracemalloc.html). Ví dụ so hai snapshot: xem Reference Counting & GC.",
       },
     ],
   },
@@ -95,24 +95,6 @@ BK.topic({
           ["with cProfile.Profile() as pr:", "Context manager từ 3.8."],
           "    handler()",
           ["pstats.Stats(pr).sort_stats(\"cumulative\").print_stats(4)", "Đo trên 3.14.6: `dedupe` chiếm gần hết tổng thời gian (0,13–0,21 s tuỳ lần chạy); `sorted` gần 0."],
-        ],
-      },
-    },
-    {
-      title: "tracemalloc: dòng nào cấp phát nhiều nhất",
-      code: {
-        lang: "python",
-        lines: [
-          "import tracemalloc",
-          "",
-          "tracemalloc.start()",
-          "before = tracemalloc.take_snapshot()",
-          "cache = [str(i) * 10 for i in range(100_000)]",
-          "after = tracemalloc.take_snapshot()",
-          "for stat in after.compare_to(before, \"lineno\")[:1]:",
-          ["    print(stat)", "`...:5: size=9560 KiB (+9560 KiB), count=100001 (+100001)` (đo trên 3.14.6)."],
-          "current, peak = tracemalloc.get_traced_memory()",
-          "print(f\"current={current / 1e6:.1f} MB, peak={peak / 1e6:.1f} MB\")",
         ],
       },
     },

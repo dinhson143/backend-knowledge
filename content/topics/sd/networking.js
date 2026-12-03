@@ -59,6 +59,22 @@ BK.topic({
       },
     },
     {
+      title: "L4 hay L7 load balancing",
+      table: {
+        head: ["Loại", "Làm gì"],
+        rows: [
+          {
+            cells: ["L4 load balancer (AWS NLB)", "Chuyển tiếp theo IP và port, không đọc HTTP, chịu hàng triệu request mỗi giây."],
+            why: "Chỉ nhìn header TCP/UDP, không parse HTTP, nên mỗi kết nối tốn rất ít CPU và latency cực thấp (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html). Đổi lại không định tuyến theo URL được.",
+          },
+          {
+            cells: ["L7 load balancer (AWS ALB)", "Đọc HTTP (URL, cookie, header) để định tuyến theo nội dung."],
+            why: "Gửi được `/api/*` tới service A, `/images/*` tới B, sticky theo cookie. Phải kết thúc TLS và parse HTTP nên tốn CPU hơn L4; ở L4, kết thúc TLS là tuỳ chọn (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html).",
+          },
+        ],
+      },
+    },
+    {
       title: "Giao thức ứng dụng và realtime",
       table: {
         head: ["Khái niệm", "Là gì"],

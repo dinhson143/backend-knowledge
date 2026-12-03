@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["`async with asyncio.TaskGroup() as tg:`", "Chạy nhiều task, ra khối thì chờ hết", "3.11+. Lỗi đầu tiên huỷ phần còn lại"],
-        why: "Lỗi gom vào `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html). Đây là structured concurrency: không task nào sống lâu hơn khối.",
+        why: "Lỗi gom vào `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html). Không task nào sống lâu hơn khối; khái niệm xem Structured Concurrency.",
       },
       {
         cells: ["`asyncio.gather(*aws)`", "Trả kết quả theo thứ tự đầu vào", "Lỗi ném ngay nhưng **việc khác vẫn chạy**"],
@@ -66,7 +66,7 @@ BK.topic({
     },
     {
       t: "**Task nền phải có chủ** — `background.add(t)`; `t.add_done_callback(background.discard)`. Tốt hơn: đặt trong `TaskGroup` theo vòng đời app.",
-      why: "Mẫu này nằm ngay dưới cảnh báo weak reference (https://docs.python.org/3/library/asyncio-task.html). Lỗi của task không ai `await` dễ mất dấu.",
+      why: "Mẫu này nằm ngay dưới cảnh báo weak reference (https://docs.python.org/3/library/asyncio-task.html). Lỗi của task không ai `await` đi đâu: xem Async Error Handling.",
     },
     "**`await asyncio.sleep(0)` nhường loop** trong vòng tính toán dài; việc nặng CPU thật thì đẩy ra process (https://docs.python.org/3/library/asyncio-task.html).",
     {
