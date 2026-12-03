@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Nhận thay đổi", "Watch kích hoạt một lần", "Watch stream từ một revision"],
-        why: "Watch của ZooKeeper bị gỡ sau khi kích hoạt; etcd cho client mất kết nối tiếp tục từ revision đã thấy cuối cùng.",
+        why: "Watch chuẩn của ZooKeeper bị gỡ sau khi kích hoạt; từ 3.6 có persistent watch (`addWatch`) không bị gỡ (https://zookeeper.apache.org/doc/r3.9.3/zookeeperProgrammers.html). etcd cho client mất kết nối tiếp tục từ revision đã thấy cuối cùng.",
       },
       {
         cells: ["Đọc", "Từ replica cục bộ", "Linearizable mặc định"],

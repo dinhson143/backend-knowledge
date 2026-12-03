@@ -7,7 +7,7 @@ BK.topic({
   needs: ["container-basics", "system-architecture"],
   tldr: {
     t: "**Externalized configuration**: cùng build chạy mọi môi trường vì cấu hình (địa chỉ database, khoá) đọc từ bên ngoài. Process stateless, log ra stdout, nền tảng lo phần còn lại.",
-    why: "Config đổi theo từng lần deploy còn code thì không (https://12factor.net/config); trộn hai thứ buộc phải build lại cho từng môi trường.",
+    why: "Config đổi theo từng lần deploy còn code thì không (https://12factor.net/config); trộn hai thứ buộc phải build lại cho từng môi trường. Microservices.io gọi đây là pattern Externalized configuration (https://microservices.io/patterns/externalized-configuration.html).",
   },
   story: {
     problem: "Mỗi môi trường một bản build vì địa chỉ database nằm trong code, và thông tin đăng nhập bị commit vào repo.",
@@ -38,7 +38,7 @@ BK.topic({
     },
     {
       t: "**Không gom config thành môi trường có tên** (development, staging, production): mỗi deploy mới thêm tổ hợp, gây bùng nổ.",
-      why: "Nên dùng biến độc lập, quản lý riêng cho từng lần deploy.",
+      why: "Mỗi biến là một núm độc lập, đặt riêng cho từng deploy, nên thêm môi trường mới không phải nhân bản cả bộ config (https://12factor.net/config).",
     },
     {
       t: "**Process stateless, share-nothing**: dữ liệu cần bền nằm trong backing service; bộ nhớ hoặc đĩa cục bộ chỉ là cache ngắn trong một giao dịch.",
@@ -47,10 +47,6 @@ BK.topic({
     {
       t: "**Log là luồng sự kiện ghi ra stdout**; app không tự lo định tuyến hay lưu trữ log.",
       why: "Môi trường chạy thu luồng đó và gửi tới đích như file, màn hình hoặc hệ thống lập chỉ mục (https://12factor.net/logs).",
-    },
-    {
-      t: "**Externalized configuration** là pattern: app đọc toàn bộ config, kể cả khoá database, từ nguồn ngoài như biến môi trường khi khởi động.",
-      why: "Nhờ đó chạy nhiều môi trường mà không sửa hay biên dịch lại; điều phải kiểm là config cung cấp khớp mong đợi (https://microservices.io/patterns/externalized-configuration.html).",
     },
     {
       t: "**Microservice chassis** là framework nền cho service mới: build logic dùng lại, cùng config, log, health check, metric, tracing, bảo mật, discovery, circuit breaker.",

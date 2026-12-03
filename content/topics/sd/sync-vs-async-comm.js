@@ -28,10 +28,7 @@ BK.topic({
         cells: ["Ai phải sống cùng lúc", "Caller và callee, suốt lời gọi", "Producer và broker; consumer bắt kịp sau"],
         why: "Azure gọi đây là **failure isolation**: consumer chết thì sender vẫn gửi được (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication). Còn gọi là temporal coupling.",
       },
-      {
-        cells: ["Latency user thấy", "Tổng latency cả chuỗi", "Chỉ thời gian ghi vào broker"],
-        why: "A gọi B, B gọi C thì latency cộng theo độ sâu chuỗi.",
-      },
+      ["Latency user thấy", "Tổng latency cả chuỗi", "Chỉ thời gian ghi vào broker"],
       {
         cells: ["Consistency", "Đọc được kết quả ngay", "Eventual, cập nhật sau khoảng trễ"],
         why: "UI phải chịu được \"đơn đã đặt nhưng email chưa tới\" hoặc hiện \"đang xử lý\".",
@@ -44,10 +41,7 @@ BK.topic({
         cells: ["Số bên nhận", "Một callee mỗi lời gọi", "Một (queue) hoặc nhiều (pub/sub)"],
         why: "Thêm subscriber không ảnh hưởng luồng chính và không phải sửa producer.",
       },
-      {
-        cells: ["Request/reply", "Có sẵn", "Tự dựng: reply queue + correlation ID"],
-        why: "Richardson: request/reply qua messaging phức tạp hơn.",
-      },
+      ["Request/reply", "Có sẵn", "Tự dựng: reply queue + correlation ID"],
     ],
   },
   points: [

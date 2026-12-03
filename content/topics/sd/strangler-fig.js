@@ -24,7 +24,6 @@ BK.topic({
   sections: [
     {
       title: "Bốn giai đoạn chuyển hệ",
-      intro: "Bốn giai đoạn nối tiếp: facade đứng trước, chuyển dần route, tắt hệ cũ, gỡ facade.",
       flow: true,
       as: "flow",
       table: {
@@ -38,10 +37,7 @@ BK.topic({
             cells: ["Chuyển dần", "Ngày càng nhiều sang hệ mới", "Viết lại từng chức năng"],
             why: "Mỗi vòng chuyển một phần nhỏ nên lỗi chỉ ảnh hưởng phần đó và rollback được bằng đổi route.",
           },
-          {
-            cells: ["Bỏ hệ cũ", "Toàn bộ sang hệ mới", "Tắt monolith khi hết phụ thuộc"],
-            why: "Chỉ tắt khi không còn route hay dữ liệu nào phụ thuộc vào hệ cũ.",
-          },
+          ["Bỏ hệ cũ", "Toàn bộ sang hệ mới", "Tắt monolith khi hết phụ thuộc"],
           {
             cells: ["Gỡ facade", "Client gọi thẳng hệ mới", "Gỡ facade, hoặc giữ cho client cũ"],
             why: "Azure: có thể giữ facade làm adapter cho client cũ trong lúc nâng cấp client mới.",
@@ -70,14 +66,13 @@ BK.topic({
         },
         {
           t: "**Tránh SPOF ở facade** — nhân bản facade và lớp dịch, đo latency, theo dõi lỗi dịch bằng correlation ID.",
-          why: "Mọi request đi qua chúng, nên chúng chết là cả hệ chết, và chúng không được thành bottleneck.",
+          why: "Mọi request đi qua facade và lớp dịch, nên chúng chết là cả hệ chết; thêm một hop cũng cộng latency vào mọi request.",
         },
         "**Khi không hợp** — không chắn được request, không sửa được hệ cũ, hệ nhỏ hoặc phải bỏ hệ cũ gấp.",
       ],
     },
   ],
   tips: [
-    "Kể theo thứ tự: facade trước, chức năng mới ra service, tách từng domain kèm DB, gỡ facade cuối cùng.",
     "Nói rõ chiến lược rollback cho từng bước: đổi route lại, hoặc giữ bảng cũ tới khi kiểm khớp xong.",
   ],
   cards: [
