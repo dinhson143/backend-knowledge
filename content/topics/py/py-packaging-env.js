@@ -60,7 +60,6 @@ BK.topic({
       t: "Script một file khai báo dependency trong khối `# /// script`; `uv run script.py` dựng môi trường riêng cho nó.",
       why: "Khối là TOML nằm trong comment, có `dependencies` và `requires-python` (https://packaging.python.org/en/latest/specifications/inline-script-metadata/). `uv add --script` ghi khối này (https://docs.astral.sh/uv/guides/scripts/).",
     },
-    "Nghĩ kỹ trước khi đặt cận trên như `requires-python = \"<= 3.10\"` (https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).",
   ],
   sections: [
     {
@@ -128,10 +127,6 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Lock file giải bài gì: `pyproject.toml` cho một khoảng, lock file chốt một nghiệm cụ thể.",
-      why: "Lock file ghi phiên bản đã resolve kèm hash nên dev, CI và production cài giống hệt nhau.",
-    },
     "Được hỏi vì sao không cài vào Python hệ thống: nhắc PEP 668 và việc pip đè package mà công cụ của distro cần.",
   ],
   cards: [

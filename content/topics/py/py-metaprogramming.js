@@ -37,10 +37,7 @@ BK.topic({
       t: "**`__init_subclass__`** là classmethod ngầm định; keyword argument ở dòng `class` chuyển vào đó. Lấy tham số cần dùng, chuyển phần còn lại cho `super().__init_subclass__` (https://docs.python.org/3/reference/datamodel.html).",
       why: "`object.__init_subclass__` lỗi nếu nhận tham số lạ, nên không chuyển tiếp thì tham số sai bị bắt sớm.",
     },
-    {
-      t: "**Thứ tự**: `__set_name__` chạy trước `__init_subclass__`, nên hook của subclass thấy descriptor đã khởi tạo xong (https://peps.python.org/pep-0487/).",
-      why: "Nhờ vậy `__init_subclass__` đọc được tên cột ngay khi đăng ký model.",
-    },
+    "**Thứ tự**: `__set_name__` chạy trước `__init_subclass__`, nên hook của subclass thấy descriptor đã khởi tạo xong (https://peps.python.org/pep-0487/).",
     "**Gán sau khi tạo class** (`A.x = c`) thì `__set_name__` không tự gọi; phải gọi tay `c.__set_name__(A, 'x')` (https://docs.python.org/3/reference/datamodel.html).",
     {
       t: "**Xung đột metaclass**: chọn metaclass là metaclass dẫn xuất nhất trong các candidate; không có cái nào là subtype của tất cả thì `TypeError` (https://docs.python.org/3/reference/datamodel.html).",
@@ -100,9 +97,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Gặp câu ORM khai báo cột: nói `__set_name__` cho descriptor biết tên, `__init_subclass__` đăng ký model; metaclass là phương án cuối.",
-    "Thử `__init_subclass__` hoặc class decorator trước; chỉ dùng metaclass khi hai cái đó không đủ.",
-  ],
+    "Gặp câu ORM khai báo cột: nói `__set_name__` cho descriptor biết tên, `__init_subclass__` đăng ký model; metaclass là phương án cuối.",  ],
   cards: [
     ["Metaclass là gì?", "Class của class; mặc định là `type`. Nó quyết định cách dựng class lúc định nghĩa."],
     ["Khi nào `__init_subclass__` đủ thay metaclass?", "Khi chỉ cần đăng ký, kiểm tra hoặc gán thuộc tính cho subclass; không cần đổi namespace hay MRO."],
