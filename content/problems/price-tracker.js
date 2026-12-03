@@ -186,7 +186,7 @@ BK.problem({
       why: {
         bad: "Một vòng 200 triệu sản phẩm ở 3.500 fetch/s mất khoảng 16 giờ. Sản phẩm có người theo dõi phải chờ chung với sản phẩm không ai xem, nên NFR 1 giờ không đạt.",
         good: "Rate limit giữ đúng tốc độ, nhưng queue FIFO không phân biệt sản phẩm quan trọng. Khi sàn bắt giảm tốc, mọi sản phẩm cùng trễ như nhau.",
-        great: "Scheduler lấy sản phẩm có `next_crawl_at` nhỏ nhất trong từng mức ưu tiên; ưu tiên tăng theo số người theo dõi và tần suất đổi giá. robots.txt cache tối đa 24 giờ, và lỗi 5xx khi tải nó nghĩa là coi như cấm toàn bộ (https://www.rfc-editor.org/rfc/rfc9309.html). Gặp 429 thì chờ theo `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after).",
+        great: "Scheduler lấy sản phẩm có `next_crawl_at` nhỏ nhất trong từng mức ưu tiên; ưu tiên tăng theo số người theo dõi và tần suất đổi giá. Bản cache robots.txt không nên dùng quá 24 giờ, và lỗi 5xx khi tải nó thì phải coi như cấm toàn bộ (https://www.rfc-editor.org/rfc/rfc9309.html). Gặp 429 thì chờ theo `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after).",
       },
     },
     {
@@ -252,10 +252,6 @@ BK.problem({
           t: "Token bucket theo host dùng chung cho mọi worker.",
           why: "Rate limit đặt trong từng worker thì thêm worker là tăng tốc độ tới sàn. Bucket dùng chung trong Redis giữ tổng tốc độ cố định (xem Rate Limiting).",
         },
-        {
-          t: "Chỉ lưu điểm khi giá đổi, rollup theo ngày cho biểu đồ dài.",
-          why: "Giảm dữ liệu khoảng 20 lần theo giả định 5% lần fetch thấy giá đổi (xem Time-Series Database).",
-        },
         "Tách khớp ngưỡng thành consumer của sự kiện `price-changed`, tra bằng index (product_id, threshold).",
       ],
     },
@@ -268,16 +264,12 @@ BK.problem({
           why: "Retry ngay từng request làm sàn chặn lâu hơn. Hết hạn chờ thì tăng tốc lại từ từ để không chạm giới hạn lần nữa.",
         },
         {
-          t: "Giá giảm bất thường được fetch lại xác minh trước khi phát sự kiện.",
-          why: "Lỗi bố cục làm parser đọc nhầm phần tử; xác minh chặn thông báo sai tới hàng nghìn người.",
+          t: "Parser vỡ ở một host thì dừng phát sự kiện của host đó, crawl vẫn chạy.",
+          why: "Sàn đổi bố cục làm mọi trang của host đó parse sai cùng lúc. Dừng theo host giữ các sàn khác chạy bình thường trong lúc sửa parser.",
         },
         {
           t: "Job crawl có lease; worker chết thì job quay lại hàng đợi.",
           why: "Lease hết hạn mà chưa xong thì scheduler giao lại, nên sản phẩm không bị mất khỏi lịch (xem Message Queue).",
-        },
-        {
-          t: "Thông báo có khoá (subscription_id, price_event_id) và trạng thái armed/fired.",
-          why: "Consumer retry hoặc giá dao động quanh ngưỡng đều không tạo thông báo trùng (xem Idempotency).",
         },
       ],
     },

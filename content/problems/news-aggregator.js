@@ -215,7 +215,7 @@ BK.problem({
       why: {
         bad: "50.000 fetch/phút phần lớn trả về nội dung không đổi, và nguồn đăng mỗi ngày một bài bị poll 1.440 lần. Nguồn nhỏ có thể chặn vì bị gọi dồn.",
         good: "Lưu `ETag`/`Last-Modified` và gửi `If-None-Match`/`If-Modified-Since` nên nguồn không đổi chỉ trả 304 (https://www.rfc-editor.org/rfc/rfc9110#section-13). Nhưng chu kỳ cố định vẫn bắt nguồn nóng và nguồn nguội chịu cùng tần suất.",
-        great: "Lưu `nextPollAt` theo nguồn, rút ngắn khi lần poll gần đây có bài mới và giãn khi không, trần khoảng 15 phút để còn chỗ cho pipeline, snapshot và cache trong NFR 30 phút. WebSub cho hub đẩy nội dung tới callback, xác thực bằng HMAC `X-Hub-Signature` (https://www.w3.org/TR/websub/). Nguồn chỉ có HTML thì giao cho crawler riêng; xem Web Crawler.",
+        great: "Lưu `nextPollAt` theo nguồn, rút ngắn khi lần poll gần đây có bài mới và giãn khi không, trần khoảng 15 phút để còn chỗ cho pipeline, snapshot và cache trong NFR 30 phút. WebSub cho hub đẩy nội dung tới callback, ký HMAC trong `X-Hub-Signature` khi subscriber đăng ký kèm `hub.secret` (https://www.w3.org/TR/websub/). Nguồn chỉ có HTML thì giao cho crawler riêng; xem Web Crawler.",
       },
     },
     {
@@ -226,7 +226,7 @@ BK.problem({
       why: {
         bad: "Cùng một bài có nhiều URL (tham số tracking, bản AMP, bản mobile), và hãng thông tấn được hàng chục báo đăng lại. Feed lặp một tin nhiều lần.",
         good: "Atom bắt buộc mỗi entry có đúng một `atom:id` bất biến kể cả khi bài bị chuyển hay đăng lại (https://www.rfc-editor.org/rfc/rfc4287#section-4.2.6). `rel=canonical` cho URL ưu tiên (https://www.rfc-editor.org/rfc/rfc6596). Vẫn bỏ sót bài viết lại vài câu từ cùng một tin gốc.",
-        great: "Simhash cho văn bản gần giống ra fingerprint chỉ khác vài bit; Google dùng simhash 64-bit để phát hiện trang gần trùng ở kho hàng tỷ trang (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/). Chỉ so với story trong 48 giờ gần nhất để tập ứng viên nhỏ. Story giữ bài đại diện và danh sách nguồn.",
+        great: "Simhash cho văn bản gần giống ra fingerprint chỉ khác vài bit; bài báo của Google (Manku và cộng sự, 2007) chọn fingerprint 64-bit, lệch tối đa 3 bit, cho kho 8 tỷ trang (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/). Chỉ so với story trong 48 giờ gần nhất để tập ứng viên nhỏ. Story giữ bài đại diện và danh sách nguồn.",
       },
     },
     {

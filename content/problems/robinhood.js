@@ -226,7 +226,7 @@ BK.problem({
       why: {
         bad: "Response gửi lệnh chỉ nói sàn đã nhận; khớp xảy ra sau đó, có thể từng phần, có thể nhiều giờ sau. Trạng thái thật đến qua execution report.",
         good: "Đúng nguồn, nhưng report có thể lặp sau reconnect hoặc tới lệch thứ tự. Ghi đè mù quáng làm filledQty cộng hai lần hoặc FILLED bị kéo về PARTIAL.",
-        great: "ExecID là duy nhất trong ngày nên dùng làm unique key cho fill (https://www.onixs.biz/fix-dictionary/4.4/tagnum_17.html). Chỉ cho chuyển trạng thái đi tới theo bảng OrdStatus (https://www.onixs.biz/fix-dictionary/4.4/tagnum_39.html). Cuối ngày so số đã khớp với báo cáo của sàn, xem Money, Ledger & Reconciliation.",
+        great: "Ví dụ với FIX 4.4: ExecID là duy nhất trong ngày giao dịch hoặc vòng đời lệnh nhiều ngày, nên dùng làm unique key cho fill (https://www.onixs.biz/fix-dictionary/4.4/tagnum_17.html). Chỉ cho chuyển đi tới giữa các giá trị OrdStatus (https://www.onixs.biz/fix-dictionary/4.4/tagnum_39.html). Cuối ngày so số đã khớp với báo cáo của sàn, xem Money, Ledger & Reconciliation.",
       },
     },
     {
@@ -248,7 +248,7 @@ BK.problem({
       why: {
         bad: "Sàn có thể đã khớp trước khi nhận yêu cầu huỷ. App báo đã huỷ trong khi user thật ra đã mua.",
         good: "Đúng hướng, nhưng thiếu trạng thái trung gian thì app không biết hiện gì, và fill tới trong lúc chờ dễ bị áp sai.",
-        great: "Cancel Request có ClOrdID mới, OrigClOrdID trỏ lệnh gốc, và chỉ huỷ phần chưa khớp (https://www.onixs.biz/fix-dictionary/4.4/msgtype_f_70.html). Sàn từ chối thì gửi Cancel Reject, lệnh giữ trạng thái thật. Xem State machine trong LLD.",
+        great: "Trong FIX 4.4, Order Cancel Request có ClOrdID mới, OrigClOrdID trỏ lệnh cần huỷ, và huỷ toàn bộ phần chưa khớp (https://www.onixs.biz/fix-dictionary/4.4/msgtype_f_70.html). Sàn từ chối thì gửi Order Cancel Reject, lệnh giữ trạng thái thật. Xem State machine trong LLD.",
       },
     },
   ],
@@ -297,7 +297,7 @@ BK.problem({
       points: [
         {
           t: "FIX session đứt rồi nối lại: phát hiện gap sequence và xin gửi lại report đã lỡ.",
-          why: "Mỗi message FIX có số thứ tự; thấy gap thì gửi Resend Request để sàn phát lại (https://www.onixs.biz/fix-dictionary/4.4/msgtype_2_2.html). Report phát lại được dedup theo ExecID.",
+          why: "Trong FIX, mỗi message có số thứ tự; thấy gap thì gửi Resend Request để sàn phát lại (https://www.onixs.biz/fix-dictionary/4.4/msgtype_2_2.html). Report phát lại được dedup theo ExecID.",
         },
         {
           t: "Job quét lệnh kẹt ở PENDING_NEW hoặc UNKNOWN quá hạn và hỏi sàn.",
