@@ -116,8 +116,8 @@ BK.topic({
             why: "Điều 4(5) định nghĩa pseudonymisation: không gán được dữ liệu cho người nếu thiếu thông tin bổ sung, và thông tin đó phải giữ riêng, có biện pháp bảo vệ (https://gdpr-info.eu/art-4-gdpr/).",
           },
           {
-            cells: ["GDPR còn áp dụng?", "Có, vẫn là dữ liệu cá nhân", "Không"],
-            why: "Recital 26 coi dữ liệu pseudonymised là thông tin về người nhận ra được (https://gdpr-info.eu/recitals/no-26/). EDPB Guidelines 01/2025 nhắc lại điều này, kể cả khi bên khác giữ thông tin bổ sung (https://edpb.europa.eu/news/news/2025/edpb-adopts-pseudonymisation-guidelines-and-paves-way-improve-cooperation_en).",
+            cells: ["GDPR còn áp dụng?", "Có, ít nhất với bên giữ key hoặc bảng map", "Không"],
+            why: "Recital 26 coi dữ liệu pseudonymised là thông tin về người nhận ra được (https://gdpr-info.eu/recitals/no-26/). Bản nháp EDPB Guidelines 01/2025, đưa ra tham vấn đầu 2025, nói nó vẫn là dữ liệu cá nhân nếu controller hay ai khác nối lại được người (https://edpb.europa.eu/news/news/2025/edpb-adopts-pseudonymisation-guidelines-and-paves-way-improve-cooperation_en). Phán quyết CJEU C-413/23 P ngày 4/9/2025 nói bên nhận không có phương tiện hợp lý để nhận ra người thì có thể không coi là dữ liệu cá nhân (https://curia.europa.eu/juris/liste.jsf?num=C-413/23).",
           },
           {
             cells: ["Phải chống", "Lộ key hoặc bảng map", "Singling out, linkability, inference"],

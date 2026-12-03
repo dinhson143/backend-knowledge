@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**tz database là dependency** — cập nhật nó như thư viện, vì luật có khi đổi trước vài ngày.",
-          why: "Lebanon dời DST năm 2023: tzdb 2023b ra ngày 23/3 cho thay đổi từ 25/3, rồi 2023c ngày 28/3 hoàn lại (https://data.iana.org/time-zones/tzdb/NEWS). Python `zoneinfo` đọc tz của hệ điều hành hoặc gói `tzdata`; Windows không có sẵn (https://docs.python.org/3/library/zoneinfo.html).",
+          why: "Lebanon dời DST năm 2023: tzdb 2023b ra ngày 23/3 dời ngày bắt đầu DST từ 25/3 sang 20/4, rồi 2023c ngày 28/3 hoàn lại như cũ (https://data.iana.org/time-zones/tzdb/NEWS). Python `zoneinfo` đọc tz của hệ điều hành hoặc gói `tzdata`; Windows không có sẵn (https://docs.python.org/3/library/zoneinfo.html).",
         },
         {
           t: "**Không dùng `datetime.utcnow()`** — nó trả datetime naive; dùng `datetime.now(timezone.utc)`.",

@@ -94,7 +94,7 @@ BK.topic({
       points: [
         {
           t: "**Transaction** gồm ít nhất hai **entry** có tổng bằng 0; không cân thì từ chối ghi.",
-          why: "Two-legged có đúng hai entry ngược dấu; multi-legged cho nhiều entry nhưng khó tạo và kiểm hơn, Fowler khuyên bắt đầu từ two-legged (https://martinfowler.com/eaaDev/AccountingTransaction.html). Kiểm tổng trong cùng DB transaction với lệnh ghi entry.",
+          why: "Two-legged có đúng hai entry ngược dấu; multi-legged cho nhiều entry, tổng vẫn bằng 0. Fowler khuyên bắt đầu từ two-legged vì dễ làm nhất, đổi sang multi-legged sau cũng dễ (https://martinfowler.com/eaaDev/AccountingTransaction.html). Kiểm tổng trong cùng DB transaction với lệnh ghi entry.",
         },
         {
           t: "**Số dư là dẫn xuất** từ entry; nếu cache số dư thì cập nhật cùng transaction.",
@@ -127,17 +127,14 @@ BK.topic({
           t: "**Kéo báo cáo** — lấy mọi balance transaction của kỳ, gồm payment, refund, dispute và fee.",
           why: "Báo cáo itemized của Stripe liệt kê từng giao dịch nằm trong một payout (https://docs.stripe.com/reports/payout-reconciliation). Dữ liệu báo cáo có lịch xử lý riêng, nên payout có thể về trước khi báo cáo sẵn sàng.",
         },
-        {
-          t: "**Chuẩn hoá đơn vị** — đổi số tiền trong báo cáo về minor unit trước khi so.",
-          why: "Báo cáo Stripe dùng major unit, API dùng minor unit. So thẳng thì mọi dòng đều lệch.",
-        },
+        "**Chuẩn hoá đơn vị** — đổi số tiền trong báo cáo về minor unit trước khi so.",
         {
           t: "**Khớp theo id** — payment theo `payment_intent_id` hoặc metadata, payout theo `automatic_payout_id`.",
           why: "Stripe khuyên khớp theo `automatic_payout_id`, không giả định ngày báo cáo trùng ngày tiền về; lịch payout, cuối tuần, ngày lễ làm lệch ngày. Gắn id nội bộ vào metadata để nối dòng báo cáo với bản ghi của mình.",
         },
         {
           t: "**Phân loại lệch** — chỉ PSP có, chỉ ledger có, hoặc cùng có nhưng khác số tiền.",
-          why: "Nguyên nhân hay gặp: mất webhook, intent kẹt `PROCESSING`, phí hoặc tỉ giá chưa ghi. Đây là gợi ý điều tra, mỗi ca vẫn phải xác minh với PSP.",
+          why: "Nguyên nhân hay gặp: mất webhook, PaymentIntent kẹt ở trạng thái `processing`, phí hoặc tỉ giá chưa ghi. Đây là gợi ý điều tra, mỗi ca vẫn phải xác minh với PSP.",
         },
         {
           t: "**Ghi entry điều chỉnh** — không sửa entry cũ; ca chưa rõ chuyển người xử lý.",
@@ -184,10 +181,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi lưu tiền: nói **bigint minor unit kèm currency**, chỗ làm tròn, và cách phát phần dư khi chia.",
-    {
-      t: "Hỏi sửa giao dịch sai: trả lời **entry đảo cộng entry đúng**, nối về transaction gốc, không UPDATE.",
-      why: "Ledger bất biến giữ được cả lỗi lẫn lần sửa cho kiểm toán. UPDATE xoá dấu vết đó.",
-    },
   ],
   cards: [
     ["Chia 100 cent cho 3 người thế nào?", "Mỗi phần 33 cent, dư 1 cent cộng cho phần đầu: 34, 33, 33. Tổng vẫn 100."],
