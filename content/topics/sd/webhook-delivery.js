@@ -3,7 +3,7 @@ BK.topic({
   track: "sd",
   section: "sd-patterns",
   title: "Webhook Delivery",
-  goal: "Thiết kế gửi webhook tin cậy: ký, retry, dedup phía nhận, cách ly endpoint chậm",
+  goal: "Thiết kế phía gửi webhook: outbox, retry nhiều ngày, cách ly endpoint chậm, chặn SSRF",
   needs: ["idempotency", "resilience", "outbox-cdc"],
   tldr: {
     t: "**Webhook** là server của bạn POST event tới URL của khách. Giao **at-least-once**: ký bằng HMAC, retry nhiều ngày, id event không đổi để bên nhận dedup.",
@@ -69,21 +69,10 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Ký bằng HMAC-SHA256** trên `timestamp.body`, secret riêng từng endpoint.",
-      why: "Stripe ký chuỗi `t.payload` bằng secret `whsec_`, bên nhận so sánh constant-time và từ chối timestamp lệch quá 5 phút (mặc định thư viện). Phải ký trên raw body; parse lại JSON làm sai chữ ký.",
+      t: "**Không hứa thứ tự**: giao trùng và lệch thứ tự là bình thường, nên id event phải cố định.",
+      why: "Stripe nói rõ có thể giao trùng và không đảm bảo thứ tự; `created` chỉ chính xác tới giây nên không dùng để sắp xếp. Bên nhận cần thứ tự thì gọi API lấy trạng thái mới nhất.",
     },
-    {
-      t: "**Bên nhận dedup theo event id**, không theo timestamp.",
-      why: "Stripe nói rõ có thể giao trùng và không đảm bảo thứ tự; `created` chỉ chính xác tới giây nên không dùng để sắp xếp. Cần lệch thứ tự thì gọi API lấy trạng thái mới nhất.",
-    },
-    {
-      t: "**Bên nhận trả `2xx` ngay**, đẩy xử lý nặng vào queue nội bộ.",
-      why: "Làm đồng bộ thì đợt cao điểm (ví dụ đầu tháng gia hạn hàng loạt) làm quá tải endpoint, bên gửi thấy timeout và retry thêm tải. Stripe khuyên xử lý bất đồng bộ.",
-    },
-    {
-      t: "**Xoay secret** bằng cách ký song song hai secret trong thời gian chuyển.",
-      why: "Header chứa nhiều chữ ký; bên nhận chấp nhận nếu một chữ ký đúng. Stripe cho giữ secret cũ tới 7 ngày để khách kịp cập nhật code.",
-    },
+    "**Phía nhận** kiểm chữ ký, chống replay, dedupe và xoay secret: xem topic Webhook: ký và kiểm ở phía nhận.",
     {
       t: "**Endpoint lỗi kéo dài thì vô hiệu hoá** và báo khách qua kênh khác.",
       why: "Gửi mãi vào endpoint chết tốn tài nguyên bên gửi. Spec khuyên báo bằng kênh khác (email) rồi cân nhắc disable.",
@@ -111,8 +100,8 @@ BK.topic({
       "Queue và worker riêng từng endpoint (bulkhead), giới hạn tốc độ và số lần thử mỗi endpoint.",
     ],
     [
-      "Tại sao verify chữ ký cần raw body?",
-      "Chữ ký tính trên đúng chuỗi byte đã gửi. Framework parse rồi serialize lại có thể đổi khoảng trắng hay thứ tự khoá, chữ ký sai.",
+      "Vì sao bên gửi không theo redirect `3xx`?",
+      "Redirect có thể trỏ sang địa chỉ nội bộ, mở đường cho SSRF. Coi là lỗi và bảo khách đổi sang URL đích.",
     ],
   ],
   related: ["queue"],

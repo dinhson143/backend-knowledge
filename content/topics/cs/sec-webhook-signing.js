@@ -2,11 +2,11 @@ BK.topic({
   id: "sec-webhook-signing",
   track: "cs",
   section: "cs-security",
-  title: "Webhook: ký, kiểm và gửi an toàn",
-  goal: "Kiểm chữ ký webhook đúng, chống replay và gửi webhook không mở SSRF",
+  title: "Webhook: ký và kiểm ở phía nhận",
+  goal: "Kiểm chữ ký webhook đúng, chống replay, dedupe và xoay secret không gián đoạn",
   needs: ["sec-crypto-primitives", "idempotency"],
   tldr: {
-    t: "Bên nhận kiểm **HMAC trên raw body kèm timestamp**, so hằng thời gian, dedupe theo event id, rồi trả 2xx nhanh. Bên gửi coi URL của khách là **input không tin cậy**.",
+    t: "Bên nhận kiểm **HMAC trên raw body kèm timestamp**, so hằng thời gian, dedupe theo event id, rồi trả 2xx nhanh.",
     why: "Không kiểm thì ai biết URL cũng gửi được event giả như \"đã thanh toán\" (https://docs.stripe.com/webhooks). Cơ chế MAC nền ở topic sec-crypto-primitives.",
   },
   story: {
@@ -15,31 +15,23 @@ BK.topic({
     tradeoff: "Secret phải xoay định kỳ, cần dung sai đồng hồ, và bên nhận phải lưu event id đã xử lý.",
   },
   table: {
-    head: ["Phía", "Việc phải làm", "Bỏ qua thì"],
+    head: ["Việc phải làm ở bên nhận", "Bỏ qua thì"],
     rows: [
       {
-        cells: ["Nhận", "Kiểm chữ ký trên raw body, trước khi parse JSON", "Event giả được chấp nhận"],
+        cells: ["Kiểm chữ ký trên raw body, trước khi parse JSON", "Event giả được chấp nhận"],
         why: "Stripe yêu cầu raw body; framework parse rồi serialize lại làm đổi byte và chữ ký sai (https://docs.stripe.com/webhooks). Standard Webhooks cũng đòi kiểm byte-for-byte (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md).",
       },
       {
-        cells: ["Nhận", "Từ chối timestamp lệch quá dung sai (vài phút)", "Replay event cũ"],
+        cells: ["Từ chối timestamp lệch quá dung sai (vài phút)", "Replay event cũ"],
         why: "Timestamp nằm trong phần được ký nên kẻ tấn công không sửa được. Thư viện Stripe mặc định dung sai 5 phút và dung sai 0 là tắt kiểm (https://docs.stripe.com/webhooks).",
       },
       {
-        cells: ["Nhận", "Lưu event id đã xử lý, bỏ qua trùng", "Xử lý hai lần"],
+        cells: ["Lưu event id đã xử lý, bỏ qua trùng", "Xử lý hai lần"],
         why: "Webhook có thể đến trùng hoặc được gửi lại khi không nhận 2xx, nên handler phải idempotent (https://docs.stripe.com/webhooks). Xem topic idempotency.",
       },
       {
-        cells: ["Nhận", "Trả 2xx ngay, đẩy việc nặng vào queue", "Timeout, bên gửi retry dồn"],
+        cells: ["Trả 2xx ngay, đẩy việc nặng vào queue", "Timeout, bên gửi retry dồn"],
         why: "Stripe khuyên trả 2xx trước khi chạy logic phức tạp và xử lý bằng hàng đợi để chịu đợt tăng đột biến (https://docs.stripe.com/webhooks).",
-      },
-      {
-        cells: ["Gửi", "Chặn đích nội bộ, không theo redirect, đặt timeout", "SSRF qua URL khách đăng ký"],
-        why: "Khách tự nhập URL nên đây là SSRF kinh điển; Standard Webhooks dặn không theo 3xx và timeout khoảng 15 đến 30 giây (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md). Cách chặn ở topic sec-web-attacks.",
-      },
-      {
-        cells: ["Gửi", "Retry backoff có jitter nhiều ngày, tắt endpoint khi nhận 410", "Dồn tải, gửi mãi vào địa chỉ chết"],
-        why: "Standard Webhooks khuyên retry nhiều ngày với exponential backoff và jitter, throttle khi 429, 502, 504, và tắt endpoint khi nhận 410 (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md).",
       },
     ],
   },
@@ -62,6 +54,7 @@ BK.topic({
     },
     "**Đừng tin thứ tự**: event đến lệch thứ tự, nên lấy lại object mới nhất từ API khi cần thay vì suy từ event.",
     "**Route webhook miễn CSRF token** nhưng bắt buộc chữ ký; request không dựa vào cookie nên CSRF không áp dụng.",
+    "**Phía gửi** (outbox, retry nhiều ngày, cách ly endpoint chậm, chặn SSRF): xem topic Webhook Delivery.",
   ],
   sections: [
     {
@@ -107,6 +100,6 @@ BK.topic({
   cards: [
     ["Vì sao phải kiểm trên raw body?", "Parse rồi serialize lại có thể đổi byte (khoảng trắng, thứ tự key) nên HMAC không khớp."],
     ["Chữ ký hợp lệ vẫn có thể là replay. Chặn thế nào?", "Đưa timestamp vào phần được ký, từ chối khi lệch quá dung sai, dedupe theo event id."],
-    ["Bên gửi webhook cần phòng lỗ hổng nào?", "SSRF: URL do khách nhập, nên chặn IP nội bộ, không theo redirect và đặt timeout."],
+    ["Đang xoay secret, header có hai chữ ký. Bên nhận làm gì?", "Thử mọi chữ ký với mọi secret đang hoạt động; chỉ cần một cặp khớp là đạt."],
   ],
 });
