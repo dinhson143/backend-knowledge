@@ -3,7 +3,7 @@ BK.problem({
   level: 2,
   title: "Lịch và đặt hẹn (Calendar, Calendly)",
   summary: "Lưu sự kiện lặp qua nhiều múi giờ, tìm khung rảnh chung, cho khách đặt hẹn không trùng và nhắc đúng giờ.",
-  topics: ["pattern-contention", "job-scheduling", "idempotency", "notification-system", "db-locking", "dsa-intervals", "caching"],
+  topics: ["pattern-contention", "job-scheduling", "idempotency", "notification-system", "db-locking", "dsa-intervals", "code-time-zones"],
   fr: [
     "Tạo, sửa, xoá sự kiện; sự kiện lặp theo quy tắc (hằng tuần, ngày làm việc) và sửa riêng một lần lặp",
     "Xem lịch theo ngày, tuần, tháng ở múi giờ của người xem",
@@ -65,7 +65,7 @@ BK.problem({
       { id: "db", x: 530, y: 80, label: "Calendar DB", s: "series · booking", w: 150 },
       { id: "sched", x: 530, y: 220, label: "Reminder scheduler", s: "trống", w: 150 },
       { id: "queue", x: 530, y: 340, label: "Queue", w: 140 },
-      { id: "notif", x: 760, y: 340, label: "Notification service", w: 160 },
+      { id: "notif", x: 710, y: 340, label: "Notification service", w: 160 },
     ],
     links: [
       ["guest", "api"],
@@ -191,7 +191,7 @@ BK.problem({
       why: {
         bad: "Sự kiện không có ngày kết thúc thì không tạo hết được. Sửa cả chuỗi phải cập nhật hàng nghìn dòng, và một lần lặp bị sửa riêng dễ bị ghi đè.",
         good: "Lưu gọn và sửa chuỗi chỉ đổi một dòng, nhưng free/busy và nhắc phải expand mọi series của mọi người mỗi lần hỏi. Truy vấn \"ai bận lúc 10:00\" không dùng index được.",
-        great: "RFC 5545 tách RRULE, EXDATE và RECURRENCE-ID: ngoại lệ gắn với thời điểm gốc nên vẫn nhận ra khi bị dời (https://www.rfc-editor.org/rfc/rfc5545). Google Calendar dùng `recurringEventId` và `originalStartTime` cho cùng ý (https://developers.google.com/workspace/calendar/api/guides/recurringevents). Sửa \"từ lần này trở đi\" thì cắt series cũ bằng UNTIL và tạo series mới.",
+        great: "RFC 5545 tách RRULE, EXDATE và RECURRENCE-ID: ngoại lệ gắn với thời điểm gốc nên vẫn nhận ra khi bị dời (https://www.rfc-editor.org/rfc/rfc5545). Google Calendar dùng `recurringEventId` và `originalStartTime` cho cùng ý (https://developers.google.com/workspace/calendar/api/guides/recurringevents). Sửa \"từ lần này trở đi\" thì cắt series cũ bằng UNTIL và tạo series mới; RFC 5545 cũng có `RANGE=THISANDFUTURE` trên RECURRENCE-ID cho cùng ý.",
       },
     },
     {
@@ -202,7 +202,7 @@ BK.problem({
       why: {
         bad: "Họp 9:00 New York mùa đông là 14:00 UTC. Lưu cố định 14:00 UTC thì sau khi sang giờ mùa hè (UTC−4) lần lặp hiện thành 10:00 giờ địa phương.",
         good: "Offset là của một thời điểm, không phải của cả chuỗi; offset −05:00 không cho biết khi nào đổi sang −04:00. Luật múi giờ do chính phủ đổi thì offset đã lưu sai mãi.",
-        great: "Google Calendar bắt buộc `timeZone` dạng tên IANA cho sự kiện lặp và expand theo múi giờ đó (https://developers.google.com/workspace/calendar/api/v3/reference/events). Giờ không tồn tại khi đổi giờ thì RFC 5545 dùng offset trước khoảng trống. tzdata được phát hành lại khi luật đổi (https://www.iana.org/time-zones), nên cập nhật tzdata xong phải tính lại instance tương lai.",
+        great: "Google Calendar bắt buộc `timeZone` dạng tên IANA cho sự kiện lặp và expand theo múi giờ đó (https://developers.google.com/workspace/calendar/api/v3/reference/events). Giờ không tồn tại khi đổi giờ thì RFC 5545 dùng offset trước khoảng trống; tzdata được phát hành lại khi luật đổi (https://www.iana.org/time-zones), nên cập nhật xong phải tính lại instance tương lai. Xem Date, Time & Time Zone.",
       },
     },
     {
