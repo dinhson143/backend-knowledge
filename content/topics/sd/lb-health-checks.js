@@ -72,7 +72,7 @@ BK.topic({
         },
         {
           t: "**Fail open** — mọi target của ALB cùng unhealthy thì ALB gửi traffic tới tất cả, bất kể health.",
-          why: "Ngưỡng chỉnh được qua `target_group_health.unhealthy_state_routing.minimum_healthy_targets.*`, mặc định là 1 target (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html). Fail open cứu khi check sai, nhưng AWS vẫn khuyên không dựa vào nó cho check sâu (https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks).",
+          why: "Ngưỡng chỉnh được qua `target_group_health.unhealthy_state_routing.minimum_healthy_targets.*`, mặc định là 1 target (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html). Fail open cứu khi check sai, nhưng AWS vẫn thận trọng vì chưa kiểm được nó chạy đúng với mọi kiểu quá tải hay lỗi một phần (https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks).",
         },
         {
           t: "**Panic threshold của Envoy** — dưới 50% host khoẻ thì Envoy bỏ qua health và chia cho mọi host.",
@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Chủ động báo sắp tắt** — instance trả health check trượt trước khi dừng để LB rút nó sớm.",
-          why: "Google gọi trạng thái này là lame duck: vẫn phục vụ nhưng xin client ngừng gửi request mới (https://sre.google/sre-book/load-balancing-datacenter/). Envoy có `/healthcheck/fail` làm việc này (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/health_checking).",
+          why: "Google gọi trạng thái này là lame duck: vẫn phục vụ nhưng xin client ngừng gửi request mới (https://sre.google/sre-book/load-balancing-datacenter/). Envoy có `/healthcheck/fail` làm việc này trước khi tắt hay restart (https://www.envoyproxy.io/docs/envoy/latest/operations/admin).",
         },
       ],
     },

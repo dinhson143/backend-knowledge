@@ -31,11 +31,11 @@ BK.topic({
       },
       {
         cells: ["Token, dữ liệu nhạy cảm", "`Cache-Control: no-store`"],
-        why: "Chỉ `no-store` cấm lưu hẳn (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.5). MDN khuyên đừng rải `no-store` mọi nơi vì mất cả back/forward cache của browser; mặc định nên là `no-cache, private`.",
+        why: "Chỉ `no-store` cấm lưu hẳn (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.5). MDN khuyên đừng rải `no-store` mọi nơi vì mất cả back/forward cache của browser; nên ưu tiên `no-cache` kèm `private`.",
       },
       {
         cells: ["API công khai đổi vài phút một lần", "`max-age` ngắn kèm `stale-while-revalidate`"],
-        why: "Ví dụ RFC 5861: `max-age=600, stale-while-revalidate=30` cho trả bản cũ thêm 30 giây trong lúc revalidate ở nền (https://www.rfc-editor.org/rfc/rfc5861#section-3.1). Đừng thay `max-age` bằng `s-maxage` ở đây: `s-maxage` cấm shared cache trả bản cũ chưa xác nhận (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4).",
+        why: "Ví dụ RFC 5861: `max-age=600, stale-while-revalidate=30` cho trả bản cũ thêm 30 giây trong lúc revalidate ở nền (https://www.rfc-editor.org/rfc/rfc5861#section-3.1). RFC 9111 xếp `s-maxage` vào nhóm directive cấm cache trả bản cũ, nên ghép nó với `stale-while-revalidate` là hai chỉ dẫn ngược nhau (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4).",
       },
       {
         cells: ["Muốn shared cache giữ khác browser", "`max-age` cho browser, `s-maxage` cho CDN và proxy"],
