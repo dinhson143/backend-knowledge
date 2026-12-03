@@ -55,6 +55,53 @@ BK.topic({
     },
     "Quy mô bài báo: hơn hai nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
   ],
+  sections: [
+    {
+      title: "RBAC tại gateway",
+      points: [
+        {
+          t: "**Route → permission là contract**: bảng mà mỗi dòng gồm method, path pattern và permission cần có (hoặc `public`).",
+          why: "Authz service chỉ so quyền của user với bảng, nên đổi quyền là sửa dữ liệu, không build lại. Route chưa khai báo thì từ chối (deny by default). Permission không nhét vào JWT vì đổi động và làm token phình. Pattern cụ thể như `/users/me` phải khớp trước `/users/{id}`.",
+        },
+        {
+          t: "**Gateway chỉ forward header danh tính do chính nó gắn** và xoá header cùng tên client gửi. Lỗi authz service thì từ chối (fail closed).",
+          why: "Backend tin header tenant và actor, nên client mà tự gửi được header đó là giả mạo được danh tính. Với Envoy ext_authz, `failure_mode_allow: false` là mặc định, bật `true` sẽ cho request qua khi authz service chết (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
+        },
+        {
+          t: "**Cache quyết định authz với TTL ngắn**, nhưng trạng thái user (bị khoá hay không) vẫn kiểm mỗi request.",
+          why: "Cache rút một hop mạng xuống dưới mili-giây, đổi lại quyền thu hồi chậm tối đa bằng TTL. Kiểm cờ khoá user ở store nhanh mỗi request thì khoá tài khoản có hiệu lực ngay dù JWT còn hạn.",
+        },
+      ],
+    },
+    {
+      title: "Thứ tự quyết định tại gateway",
+      flow: true,
+      points: [
+        "**Route public** — cho qua, không cần token.",
+        "**Token thiếu hoặc sai** — trả `401` cho client.",
+        "**Tenant lệch host** — trả `403` vì token thuộc tenant khác.",
+        "**User bị khoá** — trả `403` dù token còn hạn.",
+        "**Permission của route** — thiếu thì `403`, đủ thì forward kèm header danh tính.",
+      ],
+    },
+    {
+      title: "Xác thực thiết bị bằng chữ ký",
+      points: [
+        {
+          t: "**Thiết bị ký từng request bằng private key** (method, path, timestamp, nonce, hash body); server verify bằng public key đã đăng ký.",
+          why: "Không có bearer secret nào đi qua mạng để bị trộm và dùng lại. Timestamp và nonce chống replay. Khuôn mẫu chuẩn hoá là HTTP Message Signatures (https://www.rfc-editor.org/rfc/rfc9421).",
+        },
+        {
+          t: "**Cache kết quả verify chữ ký**, nhưng kiểm trạng thái thu hồi của thiết bị ở mỗi request.",
+          why: "Verify chữ ký bất đối xứng tốn CPU nên cache được; key cache phải gồm toàn bộ nội dung được ký. Cache luôn cả \"thiết bị hợp lệ\" thì thiết bị đã thu hồi vẫn gọi được tới hết TTL.",
+        },
+        {
+          t: "**Route thiết bị bỏ qua luồng JWT** và backend tự verify; danh sách route bypass phải tường minh.",
+          why: "Hai loại client dùng hai cơ chế xác thực trên cùng gateway. Bypass là ngoại lệ có chủ đích; route mới không có trong danh sách thì phải đi đường JWT mặc định.",
+        },
+      ],
+    },
+  ],
   tips: [
     {
       t: "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên.",
