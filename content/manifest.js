@@ -385,6 +385,7 @@
     "content/problems/chatgpt.js",
     "content/problems/price-tracker.js",
     "content/problems/tinder.js",
+    "content/problems/post-search.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
