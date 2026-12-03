@@ -94,7 +94,7 @@ BK.topic({
           "",
           "s = Settings()",
           ["print(s.port, s.allowed_hosts, s.database_url.scheme)", "→ `9000 ['api.example.com'] postgresql`: port lấy từ `.env`."],
-          ["print(s.api_key, repr(s.api_key))", "→ `********** SecretStr('**********')`."],
+          ["print(s.api_key, repr(s.api_key))", "→ cả `str` lẫn `repr` chỉ hiện dãy dấu sao, không lộ giá trị."],
           ["print(s.api_key.get_secret_value())", "→ `s3cr3t`: giá trị env, không phải `from-dotenv`."],
           ["print(s.model_dump()[\"api_key\"])", "→ `**********`: dump vẫn giữ `SecretStr`."],
           ["print(Settings(port=7000).port)", "→ `7000`: tham số khởi tạo thắng mọi nguồn."],
