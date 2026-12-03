@@ -41,7 +41,7 @@ BK.topic({
   points: [
     {
       t: "**Mật khẩu: hash chậm, salt riêng**: OWASP hiện khuyên Argon2id, thiếu thì scrypt; bcrypt chỉ cho hệ thống cũ. Tham số ở `sec-crypto-primitives`.",
-      why: "Hash một chiều, mã hoá hai chiều; salt riêng buộc kẻ tấn công bẻ từng hash (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Đọc lại cheat sheet khi chọn tham số.",
+      why: "Hash một chiều, mã hoá hai chiều; salt riêng buộc kẻ tấn công bẻ từng hash (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
     },
     {
       t: "**So sánh token bằng `secrets.compare_digest`**, không dùng `==`.",
@@ -56,7 +56,6 @@ BK.topic({
       why: "Key đã lộ vẫn dùng được tới khi dịch vụ phía sau thu hồi; viết lại lịch sử git còn làm vỡ link tới commit.",
     },
     "**Không log dữ liệu nhạy cảm**: mật khẩu, token, số thẻ; lỗi trả client không kèm stack trace (xem `code-error-handling`).",
-    "**Validate ở biên vẫn cần**, nhưng không thay parameterized query; xem `code-defensive-validation`.",
     "**Kiểm quyền trên từng object**: user A gọi `GET /orders/123` của user B phải bị chặn; xem `auth`.",
   ],
   sections: [
