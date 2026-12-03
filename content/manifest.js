@@ -98,6 +98,7 @@
     "content/topics/sd/dr-drill.js",
     "content/topics/sd/prod-troubleshooting.js",
     "content/topics/sd/delivery-metrics-dora.js",
+    "content/topics/sd/change-management.js",
     "content/topics/sd/db-isolation-anomalies.js",
     "content/topics/sd/auth.js",
     "content/topics/sd/authz-models.js",

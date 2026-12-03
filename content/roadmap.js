@@ -116,7 +116,7 @@ window.ROADMAP = [
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "structured-logging", "context-propagation", "distributed-tracing", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil", "slo-alerting"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora", "production-readiness"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora", "change-management", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "backup-strategy", "dr-drill"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "dependency-management", "supply-chain-security", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
       { id: "ops.cost", title: "FinOps", topics: ["cost-awareness"] },
