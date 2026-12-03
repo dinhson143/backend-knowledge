@@ -396,6 +396,7 @@
     "content/problems/news-aggregator.js",
     "content/problems/online-chess.js",
     "content/problems/flash-sale.js",
+    "content/problems/distributed-cache.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
