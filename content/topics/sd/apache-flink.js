@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       t: "**Watermark(t)** nói event time đã tới t: không còn phần tử nào có timestamp ≤ t. Phần tử tới sau đó là **late**.",
-      why: "Tiến độ theo event time phụ thuộc dữ liệu, không phụ thuộc đồng hồ máy (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/).",
+      why: "Tiến độ theo event time phụ thuộc dữ liệu, không phụ thuộc đồng hồ máy (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/). Xem Windowing & Stream Join.",
     },
     {
       t: "**`forBoundedOutOfOrderness(bound)`** phát watermark bằng timestamp lớn nhất đã thấy trừ bound; **`withIdleness`** tránh một input im lặng giữ watermark lại.",
