@@ -22,18 +22,18 @@ BK.topic({
         rows: [
           {
             cells: ["CVSS Base", "Lỗi nặng tới đâu trong tình huống xấu nhất", "Không biết lỗi có bị khai thác hay có chạm tới không"],
-            why: "Base score phản ánh đặc tính nội tại và giả định tác động xấu nhất hợp lý trên mọi môi trường. Spec khuyên bổ sung metric Threat và Environmental (https://www.first.org/cvss/v4.0/specification-document).",
+            why: "CVSS (Common Vulnerability Scoring System) chấm mức nặng của lỗ hổng. Base score phản ánh đặc tính nội tại và giả định tác động xấu nhất hợp lý trên mọi môi trường. Spec khuyên bổ sung metric Threat và Environmental (https://www.first.org/cvss/v4.0/specification-document).",
           },
           {
             cells: ["CISA KEV", "Lỗi đã bị khai thác ngoài thực tế chưa", "Chỉ có lỗi đã thấy bị khai thác và có cách khắc phục rõ"],
-            why: "Ba điều kiện vào KEV: có CVE ID, có bằng chứng khai thác chủ động, có hướng khắc phục rõ (https://www.cisa.gov/known-exploited-vulnerabilities). CISA khuyên dùng KEV làm đầu vào cho việc xếp ưu tiên (https://www.cisa.gov/known-exploited-vulnerabilities-catalog).",
+            why: "KEV (Known Exploited Vulnerabilities) là danh mục CISA giữ các lỗ hổng đã bị khai thác. Ba điều kiện vào KEV: có CVE ID, có bằng chứng khai thác chủ động, có hướng khắc phục rõ (https://www.cisa.gov/known-exploited-vulnerabilities). CISA khuyên dùng KEV làm đầu vào cho việc xếp ưu tiên (https://www.cisa.gov/known-exploited-vulnerabilities-catalog).",
           },
           {
             cells: ["EPSS", "Xác suất bị khai thác trong 30 ngày tới", "Ước lượng thống kê, không biết hệ thống của bạn"],
-            why: "EPSS là mô hình machine learning, công bố hằng ngày một xác suất 0 đến 1 cho mỗi CVE (https://www.first.org/epss/).",
+            why: "EPSS (Exploit Prediction Scoring System) là mô hình machine learning, công bố hằng ngày một xác suất 0 đến 1 cho mỗi CVE (https://www.first.org/epss/).",
           },
           {
-            cells: ["Reachability", "Code của bạn có gọi tới hàm lỗi không", "Chỉ vài ngôn ngữ có tool phân tích call graph tốt"],
+            cells: ["Reachability", "Code của bạn có gọi tới hàm lỗi không", "Cần tool phân tích call graph cho đúng ngôn ngữ đó"],
             why: "`govulncheck` chỉ báo lỗ hổng khi code của bạn gọi, kể cả gián tiếp, tới hàm có lỗi (https://go.dev/doc/security/vuln/). Scanner chỉ đọc lockfile thì báo mọi package có trong cây.",
           },
         ],
@@ -61,7 +61,7 @@ BK.topic({
         },
         {
           t: "**Ghi lại bằng VEX**: trạng thái và lý do, để scanner lần sau không báo lại.",
-          why: "OpenVEX có bốn trạng thái `not_affected`, `affected`, `fixed`, `under_investigation`; `not_affected` bắt buộc kèm justification như `vulnerable_code_not_in_execute_path` hoặc impact statement (https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md). Trivy lọc kết quả theo VEX bằng `--vex` (https://trivy.dev/docs/latest/supply-chain/vex/).",
+          why: "VEX (Vulnerability Exploitability eXchange) là tài liệu nói một sản phẩm có bị một CVE ảnh hưởng không. OpenVEX có bốn trạng thái `not_affected`, `affected`, `fixed`, `under_investigation`; `not_affected` bắt buộc kèm justification như `vulnerable_code_not_in_execute_path` hoặc impact statement (https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md). Trivy lọc kết quả theo VEX bằng `--vex` (https://trivy.dev/docs/latest/supply-chain/vex/).",
         },
       ],
     },
@@ -80,7 +80,7 @@ BK.topic({
           },
           {
             cells: ["Chiếm tài khoản maintainer", "Token hoặc tài khoản bị lộ, kẻ tấn công phát hành version độc", "Cooldown version mới, MFA, trusted publishing"],
-            why: "Worm Shai-Hulud (9/2025) dùng token npm đánh cắp để tiêm mã vào hơn 500 package và đăng version độc (https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem). CISA khuyên ghim version an toàn, xoay credential, bắt MFA chống phishing.",
+            why: "Worm Shai-Hulud (9/2025) đăng nhập npm bằng danh tính developer bị nhiễm, tiêm mã vào package khác và đăng version độc; hơn 500 package bị ảnh hưởng (https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem). CISA khuyên ghim version an toàn, xoay credential, bắt MFA chống phishing.",
           },
           {
             cells: ["Maintainer độc hoặc bị cài cắm", "Mã độc nằm trong bản phát hành chính thức", "SBOM để khoanh vùng nhanh, staged rollout"],
@@ -110,7 +110,7 @@ BK.topic({
         },
         {
           t: "**Kiểm chữ ký và provenance** của package đã tải bằng `npm audit signatures`.",
-          why: "Lệnh kiểm chữ ký registry và provenance attestation của package đã cài (https://docs.npmjs.com/cli/v11/commands/npm-audit). Package từng có provenance mà bản mới mất nó là dấu hiệu bị chiếm; pnpm `trustPolicy: no-downgrade` chặn cài trong trường hợp này (https://pnpm.io/supply-chain-security).",
+          why: "Lệnh kiểm chữ ký registry và provenance attestation của package đã cài (https://docs.npmjs.com/cli/v11/commands/npm-audit). Package từng có provenance mà bản mới mất nó có thể là dấu hiệu bị chiếm; pnpm `trustPolicy: no-downgrade` chặn cài trong trường hợp này (https://pnpm.io/supply-chain-security).",
         },
         {
           t: "**Runner CI cài dependency không nên giữ secret deploy** ở cùng job.",
