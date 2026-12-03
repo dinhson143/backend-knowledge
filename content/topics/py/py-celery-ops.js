@@ -2,6 +2,7 @@
 // Khối lệnh worker là shell, không chạy. Tên cài đặt và mặc định theo docs Celery stable (5.7) tại docs.celeryq.dev.
 // Ranh giới: acks_late, prefetch, visibility timeout, idempotency, retry, canvas nằm ở py-task-queues; bài này là
 // phần vận hành: chia queue, rate limit, priority, tái tạo process con, dừng worker khi deploy, beat.
+// Chi tiết shutdown riêng của Celery chỉ giảng ở đây; nguyên tắc chung cho mọi consumer ở graceful-shutdown-workers.
 BK.topic({
   id: "py-celery-ops",
   track: "py",
@@ -43,7 +44,7 @@ BK.topic({
       },
       {
         cells: ["`worker_soft_shutdown_timeout`", "0: tắt", "Muốn cold shutdown có vài giây dọn dẹp"],
-        why: "Có từ 5.5: trước cold shutdown, worker cho task đang chạy thêm số giây này. Không có task đang chạy thì bỏ qua, trừ khi bật `worker_enable_soft_shutdown_on_idle` (https://docs.celeryq.dev/en/stable/userguide/workers.html).",
+        why: "Có từ 5.5: trước cold shutdown, worker cho task đang chạy thêm số giây này, hết hạn thì huỷ task. Không có task đang chạy thì bỏ qua, trừ khi bật `worker_enable_soft_shutdown_on_idle` (https://docs.celeryq.dev/en/stable/userguide/configuration.html).",
       },
     ],
   },
@@ -87,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Message chưa ack được giao lại**: RabbitMQ requeue ngay khi connection đóng; Redis, SQS chờ hết visibility timeout.",
-          why: "RabbitMQ tự requeue delivery chưa ack khi channel hoặc connection đóng (https://www.rabbitmq.com/docs/confirms). Visibility timeout của Redis: xem Celery & Background Tasks.",
+          why: "Trên Redis, message bị `SIGKILL` cắt chỉ quay lại sau `visibility_timeout`, mặc định 1 giờ; dừng gọn thì worker cố requeue ngay (https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html). RabbitMQ requeue khi connection đóng (https://www.rabbitmq.com/docs/confirms). Nguyên tắc chung cho mọi broker: xem Graceful shutdown: worker & consumer.",
         },
         {
           t: "**Task chạy lại từ đầu**: worker mới nhận message; task phải idempotent và chia nhỏ để kịp trong grace period.",
@@ -97,6 +98,10 @@ BK.topic({
     },
   ],
   points: [
+    {
+      t: "**`SIGTERM` có hạn chờ**: đặt `REMAP_SIGTERM=SIGQUIT` cùng `worker_soft_shutdown_timeout` nhỏ hơn grace của pod.",
+      why: "`REMAP_SIGTERM=SIGQUIT` cho `TERM` đi đường cold shutdown, và soft shutdown chạy ngay trước cold (https://docs.celeryq.dev/en/stable/userguide/workers.html). Release notes 5.5 nêu cách ghép này cho container, và cho Redis, SQS: worker kịp requeue task chưa xong thay vì chờ visibility timeout (https://docs.celeryq.dev/en/stable/history/whatsnew-5.5.html).",
+    },
     {
       t: "**Rate limit cần giới hạn tổng** thì cho task vào queue riêng, chỉ một worker nghe queue đó.",
       why: "Docs: muốn global rate limit thì phải giới hạn qua một queue (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Vì limit tính trên từng worker, N worker nghe queue đó cho N lần rate. Task chờ rate limit vẫn chiếm chỗ prefetch, chặn task khác trên cùng worker.",

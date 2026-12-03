@@ -92,7 +92,7 @@ BK.topic({
     },
     {
       t: "`--no-editable` chỉ cài code vào venv khi `pyproject.toml` có `[build-system]`; không có thì phải copy source sang stage chạy.",
-      why: "Không có build system thì uv chỉ cài dependency, không build project (https://docs.astral.sh/uv/concepts/projects/config/). Editable install trỏ về thư mục source, mà stage chạy không có nó.",
+      why: "Không có build system thì uv chỉ cài dependency, không build project, trừ khi đặt `tool.uv.package = true` (https://docs.astral.sh/uv/concepts/projects/config/). Editable install trỏ về thư mục source, mà stage chạy không có nó.",
     },
     {
       t: "`UV_COMPILE_BYTECODE=1` đổi thời gian build và dung lượng image lấy **khởi động nhanh hơn**.",
