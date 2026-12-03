@@ -30,7 +30,7 @@ BK.problem({
       why: "Dữ liệu tồn kho nhỏ, cái khó là tải đọc và tranh chấp ở món sắp hết.",
     },
   ],
-  capacity: "Giả định 10 triệu đơn/ngày, 5 món mỗi đơn, 20 lần xem hàng cho mỗi đơn, peak ×5, mỗi kho bán 5.000 mặt hàng, mỗi dòng tồn ~100 byte, bán kính giao 10 km. Đặt đơn: 10.000.000 / 86.400 ≈ 116 đơn/s, peak ≈ 580 đơn/s, tức ≈ 2.900 lệnh trừ tồn/s. Xem hàng: 200 triệu/ngày ≈ 2.300/s, peak ≈ 11.600/s. Tồn kho: 10.000 kho × 5.000 mặt hàng mỗi kho = 50 triệu dòng × ~100 byte ≈ 5 GB, vừa một database. ETA: bán kính 10 km phủ khoảng 314 km², với ô H3 độ phân giải 8 (~0,74 km²) là ~425 ô mỗi kho, tổng ≈ 4,25 triệu cặp (kho, ô). Ma trận tính theo origin × destination: một kho × 425 ô = 425 phần tử, dưới trần 625, nên một lần làm mới tốn ≈ 10.000 request.",
+  capacity: "Giả định 10 triệu đơn/ngày, 5 món mỗi đơn, 20 lần xem hàng cho mỗi đơn, peak ×5, mỗi kho bán 5.000 mặt hàng, mỗi dòng tồn ~100 byte, bán kính giao 10 km. Đặt đơn: 10.000.000 / 86.400 ≈ 116 đơn/s, peak ≈ 580 đơn/s, tức ≈ 2.900 lệnh trừ tồn/s. Xem hàng: 200 triệu/ngày ≈ 2.300/s, peak ≈ 11.600/s. Tồn kho: 10.000 kho × 5.000 mặt hàng mỗi kho = 50 triệu dòng × ~100 byte ≈ 5 GB, vừa một database. ETA: bán kính 10 km phủ khoảng 314 km², với ô H3 độ phân giải 8 (~0,74 km²) là ~425 ô mỗi kho, tổng ≈ 4,25 triệu cặp (kho, ô). Ma trận tính theo origin × destination: một kho × 425 ô = 425 phần tử, dưới trần 625 (trần chỉ 100 nếu dùng `TRAFFIC_AWARE_OPTIMAL`), nên một lần làm mới tốn ≈ 10.000 request.",
   entities: [
     "DistributionCenter (id, region, vị trí, giờ mở)",
     "Item (id, tên, giá)",
@@ -185,7 +185,7 @@ BK.problem({
       why: {
         bad: "Quét 10.000 kho mỗi request là phí, và sông hay cao tốc làm kho gần theo đường chim bay có thể xa theo đường đi.",
         good: "Geo index lọc nhanh (xem Proximity-Based Services) nhưng gọi API bản đồ trên đường đọc thêm độ trễ mạng và chi phí theo từng request.",
-        great: "Ô H3 độ phân giải 8 rộng khoảng 0,74 km² (https://h3geo.org/docs/core-library/restable/), nên vị trí khách đổi thành khoá tra cứu. Job dùng ma trận tuyến đường, tối đa 625 phần tử mỗi request ở chế độ thường (https://developers.google.com/maps/documentation/routes/compute_route_matrix). Tắc đường giờ cao điểm thì làm mới bảng theo khung giờ.",
+        great: "Ô H3 độ phân giải 8 có diện tích trung bình khoảng 0,74 km² (https://h3geo.org/docs/core-library/restable/), nên vị trí khách đổi thành khoá tra cứu. Job dùng ma trận tuyến đường, tối đa 625 phần tử mỗi request, chỉ 100 nếu chọn `TRAFFIC_AWARE_OPTIMAL` (https://developers.google.com/maps/documentation/routes/compute_route_matrix). Tắc đường giờ cao điểm thì làm mới bảng theo khung giờ.",
       },
     },
     {
@@ -233,18 +233,9 @@ BK.problem({
       title: "Hơn mười nghìn lượt xem mỗi giây",
       angle: "Tải đọc gấp khoảng 20 lần tải đặt đơn và tập trung vào giờ cao điểm.",
       points: [
-        {
-          t: "Tính sẵn bảng ô H3 → kho kèm thời gian đi đường.",
-          why: "Đường đọc thành lookup theo khoá, không gọi API bản đồ. Job làm mới theo lịch và theo khung giờ cao điểm.",
-        },
-        {
-          t: "Cache tồn theo kho trong Redis, CDC cập nhật sau commit.",
-          why: "Một `HMGET` mỗi kho ứng viên thay cho query cộng nhiều dòng. Đặt đơn vẫn kiểm trên leader nên cache lệch không gây bán quá tồn.",
-        },
-        {
-          t: "Shard tồn kho và đơn theo region, mỗi region một cụm Postgres.",
-          why: "Mỗi ô chỉ gán kho của một region, nên đơn nhiều kho vẫn nằm trong một database và một transaction.",
-        },
+        "Tính sẵn bảng ô H3 → kho kèm thời gian đi đường.",
+        "Cache tồn theo kho trong Redis, CDC cập nhật sau commit.",
+        "Shard tồn kho và đơn theo region, mỗi region một cụm Postgres.",
       ],
     },
     {

@@ -193,7 +193,7 @@ BK.problem({
       good: "Shard theo hash từ khoá: mỗi từ khoá nằm trọn một shard, truy vấn một từ chỉ chạm một shard.",
       great: "Shard theo từ khoá, thêm replica đọc cho từ khoá nóng, và giao các phép giao nhiều từ cho Search Service thay vì Redis.",
       why: {
-        bad: "Index nóng đã hàng chục TB, vượt RAM một máy. Một node chết là mất toàn bộ tìm kiếm.",
+        bad: "Index đầy đủ cỡ petabyte, vượt xa RAM một máy. Một node chết là mất toàn bộ tìm kiếm.",
         good: "Ghi một bài chạm ~20 shard nhưng đọc một từ chỉ chạm một shard. Từ khoá như tên sự kiện lớn dồn cả lượng đọc và ghi vào một shard.",
         great: "Redis Cluster chỉ chạy `ZINTERSTORE` khi mọi key cùng hash slot (https://redis.io/docs/latest/develop/using-commands/multi-key-operations/). Search Service lấy top vài nghìn mỗi từ rồi giao trong bộ nhớ; cache kết quả TTL ngắn gánh từ khoá nóng.",
       },
