@@ -52,15 +52,15 @@ BK.topic({
   },
   points: [
     {
-      t: "+ **Visibility** trước tên: `+` public, `-` private, `#` protected, `~` package.",
+      t: "**Visibility** trước tên: `+` public, `-` private, `#` protected, `~` package.",
       why: "UML 2.5.1 §9.5.4. Field để `-`, method public để `+` cho thấy encapsulation ngay trên sơ đồ.",
     },
     {
-      t: "+ **Multiplicity** ở đầu đường nối: `1`, `0..1`, `*`, `1..*`. `Order 1 —— 1..* OrderLine` nghĩa là đơn có ít nhất một dòng.",
+      t: "**Multiplicity** ở đầu đường nối: `1`, `0..1`, `*`, `1..*`. `Order 1 —— 1..* OrderLine` nghĩa là đơn có ít nhất một dòng.",
       why: "UML 2.5.1 §7.5.4.1: `*` viết gọn cho `0..*`, tức không giới hạn trên.",
     },
     {
-      t: "+ Trong phỏng vấn, mỗi box chỉ ghi field quan trọng và method public; bỏ getter, setter (gợi ý của site).",
+      t: "Trong phỏng vấn, mỗi box chỉ ghi field quan trọng và method public; bỏ getter, setter.",
       why: "Sơ đồ để giải thích ai giữ trạng thái, ai gọi ai. Chi tiết còn lại sẽ lộ ra khi viết code.",
     },
   ],
@@ -81,7 +81,7 @@ BK.topic({
           why: "Đây là các interactionOperator của CombinedFragment (§17.6.3). Đủ để vẽ nhánh thanh toán thất bại.",
         },
         {
-          t: "Vẽ sequence khi một use case đi qua từ ba object trở lên, như checkout (gợi ý của site).",
+          t: "Vẽ sequence khi một use case đi qua từ ba object trở lên, như checkout.",
           why: "Class diagram cho thấy cấu trúc nhưng không cho thấy thứ tự gọi; sequence lấp chỗ đó.",
         },
       ],
@@ -128,7 +128,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi interviewer muốn UML chuẩn hay box và mũi tên giản lược trước khi vẽ.",
     "Đặt tên đường nối bằng động từ (`owns`, `uses`) khi ký hiệu chưa đủ rõ.",
   ],
   cards: [
