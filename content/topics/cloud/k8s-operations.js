@@ -162,7 +162,7 @@ BK.topic({
           },
           {
             cells: ["Volume riêng theo pod", "`volumeClaimTemplates`: PVC mỗi pod, tạo lại giữ PVC", "Scale down, xoá **không** xoá PVC"],
-            why: "Để bảo vệ dữ liệu. Scale 5 về 3 vẫn giữ PVC của pod 3, 4 (vẫn tốn dung lượng); scale lên lại thì nhận dữ liệu cũ.",
+            why: "Để bảo vệ dữ liệu. Scale 5 về 3 vẫn giữ PVC của pod 3, 4 (vẫn tốn dung lượng); scale lên lại thì nhận dữ liệu cũ. Xem Kubernetes Storage: PV, PVC, CSI.",
           },
           {
             cells: ["Thứ tự", "Tạo 0 tới N-1, xoá ngược lại (`OrderedReady`)", "Pod 0 kẹt thì cả StatefulSet kẹt"],
