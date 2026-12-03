@@ -27,13 +27,16 @@ BK.topic({
       },
       {
         cells: ["Đổi tên hoặc xoá field", "Không", "Thêm field mới, giữ field cũ qua thời hạn"],
-        why: "Chạy cả hai field song song rồi gỡ cái cũ sau Sunset; đây là cùng kiểu expand/contract như đổi schema (xem deployment-safety).",
+        why: "Chạy cả hai field song song rồi gỡ cái cũ sau Sunset; đây là cùng kiểu expand/contract như đổi schema (xem Zero-downtime Deployment).",
       },
       {
         cells: ["Đổi ý nghĩa hay kiểu dữ liệu", "Không", "Ra version mới của endpoint"],
         why: "Không có cách tương thích ngược khi cùng tên mà khác nghĩa; chỉ còn tách version và chạy song song.",
       },
-      ["Thêm giá trị vào enum", "Rủi ro", "Báo client xử lý giá trị lạ"],
+      {
+        cells: ["Thêm giá trị vào enum", "Rủi ro", "Báo client xử lý giá trị lạ"],
+        why: "Client cũ `switch` hết các giá trị đã biết sẽ rơi vào nhánh lỗi khi gặp giá trị mới. Thiết kế enum từ đầu với nhánh mặc định thì thêm giá trị mới an toàn.",
+      },
     ],
   },
   points: [
@@ -61,9 +64,6 @@ BK.topic({
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
       why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt.",
     },
-  ],
-  tips: [
-    "Hỏi \"đổi API thế nào không làm app cũ hỏng\" thì trả lời: chỉ thêm, giữ cũ qua Sunset, đo ai còn gọi.",
   ],
   cards: [
     ["Vì sao `type` ổn định hơn `title`?", "`title` là chữ cho người đọc có thể đổi; `type` là URI định danh loại lỗi mà client dựa vào."],

@@ -42,8 +42,8 @@ BK.topic({
       why: "Barrier chia luồng thành record thuộc checkpoint này và checkpoint sau, nên mỗi operator chụp state khi barrier tới thì bản chụp khớp một vị trí đọc duy nhất. Khi lỗi, Flink đặt lại state và đọc lại từ vị trí đó. Mặc định checkpointing tắt, phải bật.",
     },
     {
-      t: "**Aligned** checkpoint: operator nhiều input chờ barrier từ mọi input rồi mới chụp. **Unaligned** cho barrier vượt record đang bay, giảm trễ nhưng tăng I/O.",
-      why: "Bỏ căn chỉnh có thể gây trùng lặp khi khôi phục, nghĩa là hành vi at-least-once.",
+      t: "**Aligned** checkpoint chờ barrier từ mọi input rồi mới chụp. **Unaligned** cho barrier vượt record đang bay, lưu chúng vào checkpoint, vẫn exactly-once.",
+      why: "Unaligned rút ngắn checkpoint khi backpressure nhưng tăng I/O tới state storage, và chỉ bật được ở chế độ exactly-once (https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/state/checkpointing_under_backpressure/). Bỏ hẳn alignment là chế độ at-least-once: record tới sau barrier vào snapshot rồi bị replay, nên đếm trùng.",
     },
     {
       t: "**Savepoint** là checkpoint do bạn kích hoạt, không tự hết hạn, dời được, dùng để nâng cấp job hoặc đổi parallelism.",
@@ -58,7 +58,7 @@ BK.topic({
       why: "Watermark là giá trị nhỏ nhất trên các input song song, nên input im lặng làm cả luồng đứng.",
     },
     {
-      t: "**Exactly-once ra Kafka** dùng giao dịch Kafka, commit khi checkpoint xong. Consumer chỉ đọc phần đã commit tại checkpoint.",
+      t: "**Exactly-once ra Kafka** dùng giao dịch Kafka, commit khi checkpoint xong. Consumer cần `isolation.level=read_committed` mới chỉ thấy phần đã commit.",
       why: "`transaction.timeout.ms` phải lớn hơn thời gian checkpoint tối đa cộng thời gian khởi động lại, nếu không có thể mất dữ liệu (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/).",
     },
   ],
@@ -66,8 +66,8 @@ BK.topic({
     "Nói rõ guarantee của checkpoint là về state của Flink; hiệu ứng ra hệ ngoài cần sink giao dịch hoặc idempotent.",
   ],
   cards: [
-    ["Checkpoint của Flink đảm bảo gì?", "State nhất quán với vị trí input: khôi phục từ checkpoint và replay thì state không đếm trùng."],
+    ["Aligned và unaligned checkpoint khác gì?", "Aligned chờ barrier từ mọi input; unaligned cho barrier vượt và lưu record đang bay vào checkpoint: nhanh khi backpressure, tốn I/O hơn, vẫn exactly-once."],
     ["State lớn lưu ở đâu?", "EmbeddedRocksDB: đĩa cục bộ, serialize, hỗ trợ incremental checkpoint; HashMap chỉ vừa bộ nhớ."],
-    ["Watermark làm gì?", "Báo event time đã tới t, không còn phần tử ≤ t; phần tử tới sau là late."],
+    ["Một partition Kafka im lặng làm window không đóng, vì sao?", "Watermark là giá trị nhỏ nhất trên các input song song, input im lặng giữ nó đứng yên. Sửa bằng `withIdleness`."],
   ],
 });
