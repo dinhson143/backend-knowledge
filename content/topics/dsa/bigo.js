@@ -29,7 +29,7 @@ BK.topic({
         why: "Bubble sort chỉ O(n) khi có cờ dừng sớm: một lượt không swap là mảng đã sắp xếp.",
       },
       {
-        cells: ["O(n log n)", "Merge sort, Quick sort, Timsort (`sorted()`)", "~10⁶"],
+        cells: ["O(n log n)", "Merge sort, Quick sort (trung bình), Timsort (`sorted()`)", "~10⁶"],
         why: "Sort bằng so sánh không nhanh hơn được, vì phân biệt n! hoán vị cần log₂(n!) ≈ n log n phép so sánh.",
       },
       {
@@ -40,12 +40,12 @@ BK.topic({
   },
   points: [
     {
-      t: "+ Luôn nói cả **time** và **space** khi chốt lời giải.",
+      t: "Luôn nói cả **time** và **space** khi chốt lời giải.",
       why: "Hash map biến O(n²) thành O(n) nhưng tốn O(n) RAM. Interviewer hay hỏi tiếp “giảm bộ nhớ được không?”.",
     },
     {
-      t: "! Quick sort worst case là **O(n²)** khi pivot tệ; Miro chỉ ghi O(n log n).",
-      why: "Pivot luôn là min hoặc max thì cần n tầng, mỗi tầng O(n). Pivot ngẫu nhiên hoặc median-of-three tránh được.",
+      t: "Phân biệt **worst case**, **trung bình** và **amortized**: `dict` get O(1) trung bình, `list.append` O(1) amortized.",
+      why: "Amortized là đảm bảo trên tổng một chuỗi thao tác: thỉnh thoảng resize tốn O(n) nhưng chia đều ra. Trung bình phụ thuộc hash phân bố tốt; mọi key cùng hash thì mỗi thao tác O(n) (https://docs.python.org/3/builtins/time-complexity.html).",
     },
   ],
   diagrams: [
@@ -55,7 +55,7 @@ BK.topic({
     },
   ],
   cards: [
-    ["Độ phức tạp Quick sort: trung bình và tệ nhất?", "Trung bình O(n log n), tệ nhất O(n²); space O(log n) trung bình, O(n) tệ nhất nếu không đệ quy phía nhỏ trước."],
+    ["Amortized O(1) khác trung bình O(1) ở đâu?", "Amortized đảm bảo tổng chi phí cả chuỗi thao tác (`list.append`); trung bình là kỳ vọng, worst case một lần vẫn có thể O(n) (`dict` va chạm)."],
     ["n = 10⁵ thì cần độ phức tạp bao nhiêu?", "O(n log n) hoặc O(n); O(n²) = 10¹⁰ là quá chậm."],
   ],
 });

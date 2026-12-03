@@ -57,7 +57,10 @@ BK.topic({
       t: "**`functools.lru_cache` không thay được bài design**: nó cache kết quả hàm theo tham số hashable, mặc định `maxsize=128`.",
       why: "Bài phỏng vấn cần API `get`/`put` trên key tuỳ ý (https://docs.python.org/3/library/functools.html).",
     },
-    "**Thread-safe**: một lock quanh mỗi method public. `get` của LRU cũng **ghi** thứ tự, nên không dùng readers–writer lock được; xem `conc-classic-problems`.",
+    {
+      t: "**Thread-safe**: một lock quanh mỗi method public, kể cả `get`.",
+      why: "`get` của LRU cũng **ghi** thứ tự, nên không dùng readers–writer lock được. Xem Bài coding concurrency kinh điển.",
+    },
   ],
   sections: [
     {
@@ -362,7 +365,6 @@ BK.topic({
         "**460. LFU Cache** (https://leetcode.com/problems/lfu-cache/): freq → danh sách LRU, `min_freq`.",
         "**380. Insert Delete GetRandom O(1)** (https://leetcode.com/problems/insert-delete-getrandom-o1/): list + dict chỉ số.",
         "**295. Find Median from Data Stream** (https://leetcode.com/problems/find-median-from-data-stream/): hai heap.",
-        { t: "**Design Hit Counter** là bài trả phí trên LeetCode.", why: "Template hit counter của topic này cài đúng bài đó nên luyện bằng khối code đó." },
       ],
     },
     {
@@ -372,7 +374,7 @@ BK.topic({
         "**Node không lưu `key`**: bỏ node đầu xong không biết xoá key nào khỏi dict.",
         { t: "**LFU sai `min_freq`**: quên reset về 1 khi thêm key, hoặc tăng khi danh sách chưa rỗng.", why: "`popitem` chạy trên danh sách rỗng (`KeyError`) hoặc bỏ nhầm key." },
         "**LFU với `capacity = 0`**: `put` phải không làm gì.",
-        { t: "**Min stack một biến `min`** — pop phần tử nhỏ nhất thì mất min mới.", why: "Một biến `min` không nhớ min của các tầng dưới, nên phải lưu min kèm từng tầng." },
+        "**Min stack một biến `min`**: pop phần tử nhỏ nhất thì không còn biết min mới; lưu min kèm từng tầng.",
       ],
     },
   ],
@@ -380,7 +382,7 @@ BK.topic({
     { t: "Phỏng vấn: nêu bảng thao tác → cấu trúc và bất biến trước, rồi code `OrderedDict`, còn giờ thì tự viết linked list.", why: "Nêu thiết kế trước cho interviewer chặn hướng sai sớm. `OrderedDict` cho bản chạy được nhanh, bản tự viết cho thấy bạn hiểu bên trong." },
     {
       t: "Nối sang System Design: Redis có `allkeys-lru`, `allkeys-lfu` nhưng cài **gần đúng** bằng lấy mẫu vài key.",
-      why: "LRU chính xác tốn bộ nhớ hơn (https://redis.io/docs/latest/develop/reference/eviction/). Xem thêm `caching`.",
+      why: "LRU chính xác tốn bộ nhớ hơn (https://redis.io/docs/latest/develop/reference/eviction/). Xem Caching.",
     },
   ],
   cards: [

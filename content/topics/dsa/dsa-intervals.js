@@ -28,7 +28,6 @@ BK.topic({
     { t: "**Hai khoảng [a, b] và [c, d] chồng nhau** khi `a <= d and c <= b` (khoảng đóng).", why: "Không chồng chỉ khi một khoảng nằm hẳn bên trái khoảng kia. Phủ định điều đó là công thức trên." },
     { t: "**Họp nửa mở [start, end)**: họp kết thúc lúc 10 thì phòng trống lúc 10, nên −1 xử lý trước +1 cùng thời điểm.", why: "Sort tuple `(t, delta)` với −1 < +1 làm đúng việc đó." },
     "Số phòng tối thiểu còn giải được bằng **min-heap thời điểm kết thúc**: cỡ heap lớn nhất là đáp án, cùng O(n log n).",
-    "**253. Meeting Rooms II** là bài trả phí; bài miễn phí cùng lời giải là 2406 và 1094, cộng template trong trang.",
   ],
   sections: [
     {
@@ -112,9 +111,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Câu đầu tiên với bài khoảng: \"sort theo đầu hay theo cuối, và khoảng đóng hay nửa mở?\".",
-    "Bài số phòng: nêu cả sweep line và min-heap, rồi chọn một.",
-  ],
+    "Câu đầu tiên với bài khoảng: \"sort theo đầu hay theo cuối, và khoảng đóng hay nửa mở?\".",  ],
   cards: [
     ["Gộp khoảng sort theo gì, độ phức tạp?", "Theo đầu khoảng; O(n log n) cho sort, O(n) cho lượt gộp."],
     ["Số phòng họp tối thiểu bằng sweep line?", "Mỗi họp thành (start, +1) và (end, −1), sort, quét; đáp án là tổng chạy lớn nhất."],

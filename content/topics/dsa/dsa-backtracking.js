@@ -18,7 +18,7 @@ BK.topic({
     head: ["Dấu hiệu trong đề", "Cây lựa chọn", "Số lá"],
     rows: [
       { cells: ["Mọi tập con", "Mỗi phần tử: lấy hoặc không", "2ⁿ"], why: "n quyết định độc lập, mỗi quyết định hai nhánh." },
-      { cells: ["Mọi hoán vị", "Vị trí i: chọn phần tử chưa dùng", "n!"], why: "Vị trí đầu n lựa chọn, vị trí sau n − 1, cứ thế." },
+      { cells: ["Mọi hoán vị", "Vị trí i: chọn phần tử chưa dùng", "`n!`"], why: "Vị trí đầu n lựa chọn, vị trí sau n − 1, cứ thế." },
       { cells: ["Tổ hợp có tổng / cỡ cho trước", "Chọn từ chỉ số `start` trở đi", "C(n, k)"], why: "Chỉ chọn tiến về phía sau nên `[1, 2]` và `[2, 1]` không bị đếm hai lần." },
       ["Đặt quân, điền ô (N-Queens, Sudoku)", "Ô i: thử mọi giá trị hợp lệ", "Bị cắt mạnh"],
       ["Tìm đường trên lưới (Word Search)", "Bốn hướng, đánh dấu đã đi", "Bị cắt mạnh"],
@@ -26,10 +26,8 @@ BK.topic({
   },
   points: [
     { t: "**Bỏ chọn đúng thứ chọn**: `path.append(x)` thì sau lời gọi phải `path.pop()`.", why: "Mọi nhánh dùng chung một list. Quên bỏ chọn thì nhánh sau thấy rác của nhánh trước." },
-    "**Sao chép khi ghi kết quả**: `res.append(path[:])`, không phải `res.append(path)`.",
     { t: "**Bỏ trùng khi input lặp**: sort, rồi bỏ qua `nums[i] == nums[i - 1]` ở cùng tầng (`i > start`).", why: "Hai phần tử bằng nhau ở cùng một vị trí quyết định sinh ra cùng một cây con." },
     { t: "**Cắt nhánh**: sort tăng dần rồi `break` khi phần tử hiện tại đã vượt phần còn thiếu.", why: "Phần tử sau còn lớn hơn nên cũng vượt. Cả đoạn còn lại bị bỏ, không chỉ một nhánh." },
-    "Độ phức tạp thường viết là số lá × chi phí sao chép mỗi lời giải, ví dụ tập con O(n · 2ⁿ).",
   ],
   sections: [
     {
@@ -134,7 +132,7 @@ BK.topic({
   ],
   tips: [
     "Vẽ ba tầng đầu của cây lựa chọn lên bảng trước khi code; interviewer thấy ngay bạn chọn gì ở mỗi tầng.",
-    "Nói độ phức tạp bằng số lá (2ⁿ cho tập con, `n!` cho hoán vị), rồi nói cắt nhánh giúp gì.",
+    "Nói độ phức tạp bằng số lá × chi phí sao chép mỗi lời giải (tập con O(n · 2ⁿ)), rồi nói cắt nhánh giúp gì.",
   ],
   cards: [
     ["Ba bước của backtracking?", "Chọn (thêm vào `path`), đệ quy, bỏ chọn (`pop`) để nhánh sau dùng lại `path`."],

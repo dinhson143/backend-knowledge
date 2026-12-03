@@ -45,38 +45,15 @@ BK.topic({
   },
   sections: [
     {
-      title: "Sắp xếp và tìm kiếm",
-      table: {
-        head: ["Thuật toán", "Độ phức tạp", "Cần nhớ"],
-        rows: [
-          {
-            cells: ["Merge sort", "O(n log n)", "Chia đôi, sắp từng nửa rồi trộn; stable, tốn O(n) bộ nhớ."],
-            why: "Có log n tầng, mỗi tầng trộn O(n). Stable vì khi hai phần tử bằng nhau thì lấy nửa trái trước.",
-          },
-          {
-            cells: ["Quick sort", "O(n log n) trung bình, O(n²) tệ nhất", "Chọn pivot rồi chia hai phía; in-place, không stable."],
-            why: "Partition hoán đổi trong mảng nhưng stack đệ quy vẫn tốn O(log n). Pivot tệ liên tục đẩy thời gian lên O(n²).",
-          },
-          {
-            cells: ["Selection / Insertion / Bubble", "O(n²)", "Insertion vẫn nhanh trên mảng gần sắp xếp."],
-            why: "Vòng trong của insertion dừng sớm khi phần tử đã đúng chỗ, nên mảng gần sắp xếp chỉ tốn gần O(n).",
-          },
-          {
-            cells: ["Linear search", "O(n)", "Duyệt từng phần tử, không cần sort trước."],
-            why: "Độ phức tạp theo https://docs.python.org/3/builtins/time-complexity.html.",
-          },
-          {
-            cells: ["Binary search", "O(log n)", "Cần mảng đã sort; chỉ đáng khi tra nhiều lần."],
-            why: "Sort trước tốn O(n log n), nên một lần tra thì linear search rẻ hơn. Tra nhiều lần thì chi phí sort được chia ra (https://docs.python.org/3/library/bisect.html).",
-          },
-        ],
-      },
-    },
-    {
-      title: "Pattern hay gặp thêm",
+      title: "Sắp xếp, tìm kiếm và pattern giảm O(n²)",
       points: [
+        "**Sort** (merge, quick, counting, độ ổn định) được giảng ở topic Sorting. Xem Sorting.",
         {
-          t: "+ **Pattern giảm O(n²)** gồm Two pointers, Sliding window, Prefix sum, Monotonic stack, Topological sort, Union-Find.",
+          t: "**Binary search** cần mảng đã sort, nên chỉ đáng khi tra nhiều lần trên cùng dữ liệu.",
+          why: "Sort trước tốn O(n log n), nên một lần tra thì linear search O(n) rẻ hơn. Tra nhiều lần thì chi phí sort được chia ra (https://docs.python.org/3/library/bisect.html).",
+        },
+        {
+          t: "**Pattern giảm O(n²)** gồm Two pointers, Sliding window, Prefix sum, Monotonic stack, Topological sort, Union-Find.",
           why: "Chúng biến O(n²) thành O(n) bằng cách tái dùng việc đã làm. Topo sort và Union-Find giải bài phụ thuộc và nhóm liên thông.",
         },
       ],
@@ -85,6 +62,6 @@ BK.topic({
   cards: [
     ["BFS vs DFS: khi nào chọn BFS?", "Đường ngắn nhất không trọng số hoặc xử lý theo tầng. DFS hợp duyệt toàn bộ, cycle, backtracking."],
     ["Dấu hiệu bài dùng Dynamic Programming?", "Hỏi số cách hoặc giá trị tối ưu, có optimal substructure và subproblem chồng nhau."],
-    ["Merge sort vs Quick sort?", "Merge: luôn O(n log n), stable, O(n) bộ nhớ. Quick: trung bình O(n log n), in-place, worst O(n²), thực tế thường nhanh hơn."],
+    ["Greedy hay DP: chọn thế nào?", "Greedy khi chứng minh được lựa chọn cục bộ không phá tối ưu (exchange argument); không chứng minh được, như Coin Change `[1, 3, 4]`, thì dùng DP."],
   ],
 });

@@ -79,21 +79,15 @@ BK.topic({
         },
         {
           t: "**Conway’s Law**: kiến trúc phản chiếu cấu trúc giao tiếp của tổ chức; ranh giới service nên khớp ranh giới team.",
-          why: "Hai team phải thống nhất mỗi lần đổi sẽ tạo ra hai module dính chặt.",
+          why: "Conway (1968): tổ chức thiết kế hệ thống sẽ tạo ra bản sao cấu trúc giao tiếp của chính nó (https://www.melconway.com/Home/Committees_Paper.html). Hai team phải thống nhất mỗi lần đổi sẽ tạo ra hai module dính chặt.",
         },
         {
           t: "**Database per service**: service khác lấy dữ liệu qua API hoặc event, không đọc thẳng bảng.",
-          why: "Đọc thẳng bảng thì đổi schema phá họ mà không ai biết.",
+          why: "Đọc thẳng bảng thì schema thành contract ngầm: đổi cột là phá service khác mà không ai biết. Xem Service Decomposition.",
         },
-        "**Transaction xuyên service**: không có ACID, dùng saga; xem Bản đồ Multi-step Processes.",
-        {
-          t: "**CQRS**: tách mô hình ghi và đọc, thường đi cùng event-driven để dựng read model riêng.",
-          why: "Mô hình tốt cho ghi (chuẩn hoá) thường tệ cho đọc (join, aggregate). Đổi lại, read model trễ hơn write model một chút.",
-        },
-        {
-          t: "+ **Strangler Fig**: tách monolith dần: tính năng mới viết bên ngoài, rồi chuyển từng phần hành vi cũ sang, không viết lại một lần.",
-          why: "Mỗi phần nhỏ nên rủi ro thấp và có giá trị sớm; viết lại toàn bộ một lần thường thất bại (https://martinfowler.com/bliki/StranglerFigApplication.html).",
-        },
+        "**Transaction xuyên service**: không có ACID, dùng saga. Xem Bản đồ Multi-step Processes.",
+        "**CQRS**: tách mô hình ghi và đọc, read model trễ hơn một chút. Xem CQRS & Read Model.",
+        "**Strangler Fig**: tách monolith dần từng phần, không viết lại một lần. Xem Strangler Fig & Anti-Corruption Layer.",
       ],
     },
   ],
