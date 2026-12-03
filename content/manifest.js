@@ -43,6 +43,7 @@
     "content/topics/sd/cdn-cache-ops.js",
     "content/topics/sd/lb-gateway-cdn.js",
     "content/topics/sd/patterns.js",
+    "content/topics/sd/problem-families.js",
     "content/topics/sd/kafka.js",
     "content/topics/sd/apache-flink.js",
     "content/topics/sd/stream-reprocessing.js",
