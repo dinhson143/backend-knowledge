@@ -37,7 +37,7 @@ BK.topic({
       },
       {
         cells: ["**`is` để so số, chuỗi**", "`a = 10_000_000; c = 5_000_000 + int(\"5000000\"); print(a == c, a is c)` → `True False`", "Dùng `==`; `is` chỉ cho `None`, bool, sentinel"],
-        why: "Số nhỏ và chuỗi interned trùng identity chỉ là implementation detail. `int` và `str` \"aren't guaranteed to be singletons\" (https://docs.python.org/3/faq/programming.html).",
+        why: "`int` và `str` \"aren't guaranteed to be singletons\" (https://docs.python.org/3/faq/programming.html). Xem Names, Objects & Mutability.",
       },
       {
         cells: ["**`+=` trên phần tử tuple**", "`t = ([1],); t[0] += [2]` → `TypeError: 'tuple' object does not support item assignment`, nhưng `t` thành `([1, 2],)`", "`t[0].extend([2])`"],
