@@ -161,7 +161,7 @@ BK.problem({
               ["target", "worker", "200 (kết quả cũ)", "ok"],
             ],
             set: { db: "10:05 RUNNING a2" },
-            detail: "Nếu lần thử 1 đã chạm dịch vụ đích, idempotency key chặn hiệu ứng lặp. Nếu chưa, lần thử 2 chạy thật.",
+            detail: "Scheduler chuyển dòng sang QUEUED trước khi gửi, nên claim lần này thắng. Nếu lần thử 1 đã chạm dịch vụ đích, idempotency key chặn hiệu ứng lặp; nếu chưa, lần thử 2 chạy thật.",
           },
           {
             note: "Worker cũ chậm chốt `attempt=1` bị **từ chối** (fencing).",
@@ -186,7 +186,7 @@ BK.problem({
       why: {
         bad: "Cron trên mỗi máy chạy trùng và mất khi máy chết. Quét toàn bảng 1,5 TB mỗi giây làm DB bận chỉ để tìm vài nghìn dòng tới hạn.",
         good: "Index cho truy vấn tới hạn rẻ; `SKIP LOCKED` bỏ qua dòng scheduler khác đang khoá nên nhiều consumer dùng bảng như queue được (https://www.postgresql.org/docs/current/sql-select.html). Nhưng quét từng giây thì độ chính xác phụ thuộc chu kỳ quét và đỉnh đầu giờ dồn vào một primary.",
-        great: "Scheduler đẩy trước việc của 5 phút tới với message timer, SQS giữ ẩn tối đa 15 phút rồi mới giao (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html). Shard theo `job_id` để chia tải ghi; phân vùng theo ngày để xoá lịch sử bằng drop partition. Jitter tuỳ chọn rải lịch `0 * * * *` ra vài giây.",
+        great: "Scheduler đẩy trước việc của 5 phút tới với message timer, SQS giữ ẩn tối đa 15 phút rồi mới giao, và chỉ standard queue có timer từng message, FIFO thì không (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html). Shard theo `job_id` để chia tải ghi; phân vùng theo ngày để xoá lịch sử bằng drop partition. Jitter tuỳ chọn rải lịch `0 * * * *` ra vài giây.",
       },
     },
     {
@@ -219,7 +219,7 @@ BK.problem({
       why: {
         bad: "Đổi máy hay đổi time zone máy chủ làm lịch lệch. Chạy bù 60 lần chạy lỡ cùng lúc dồn tải vào dịch vụ đích, còn bỏ hết thì mất việc quan trọng.",
         good: "Kubernetes CronJob cũng làm vậy: `.spec.timeZone` nhận tên time zone, không đặt thì dùng time zone của controller (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). Nhưng chưa nói lần lỡ và lần chồng xử lý thế nào.",
-        great: "Temporal Schedule có catchup window mặc định một năm và overlap policy mặc định Skip (https://docs.temporal.io/schedule). CronJob quá 100 lần lỡ thì chỉ chạy lần gần nhất. Cho mỗi job chọn rõ thay vì một mặc định ngầm.",
+        great: "Temporal Schedule có catchup window mặc định một năm và overlap policy mặc định Skip (https://docs.temporal.io/schedule). CronJob quá 100 lần lỡ thì ghi cảnh báo và chỉ chạy lần gần nhất (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). Cho mỗi job chọn rõ thay vì một mặc định ngầm.",
       },
     },
   ],

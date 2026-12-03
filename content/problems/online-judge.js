@@ -186,7 +186,7 @@ BK.problem({
       why: {
         bad: "Process thấy filesystem, mạng và các process khác của worker. Code chỉ cần đọc thư mục test hoặc gọi ra ngoài là lộ đáp án.",
         good: "Container cô lập bằng namespace và cgroup nhưng vẫn chung kernel với host. Lỗ hổng kernel cho phép thoát container, nên với code thù địch đây chưa đủ (xem Container là gì?).",
-        great: "gVisor chặn syscall và đóng vai guest kernel nên code không chạm kernel host (https://gvisor.dev/docs/). Thêm `--network none`, `--read-only`, `--pids-limit` và seccomp profile (https://docs.docker.com/reference/cli/docker/container/run/); seccomp chỉ lọc syscall, tự nó không phải sandbox (https://docs.kernel.org/userspace-api/seccomp_filter.html).",
+        great: "gVisor chặn syscall và đóng vai guest kernel chạy ở userspace, nên syscall của code không đi thẳng tới kernel host (https://gvisor.dev/docs/). Thêm `--network none`, `--read-only`, `--pids-limit` và seccomp profile (https://docs.docker.com/reference/cli/docker/container/run/); seccomp chỉ lọc syscall, tự nó không phải sandbox (https://docs.kernel.org/userspace-api/seccomp_filter.html).",
       },
     },
     {
@@ -197,7 +197,7 @@ BK.problem({
       why: {
         bad: "Thời gian kéo image, tải test và khởi động runtime bị tính cho thí sinh. Máy bận hơn thì cùng code thành TLE.",
         good: "Wall time vẫn đổi theo tải của máy, và container bị OOM kill chỉ thấy exit code nên dễ báo nhầm thành RE.",
-        great: "`cpu.max` giới hạn CPU theo chu kỳ, `memory.max` gọi OOM killer khi chạm trần, `memory.events` đếm `oom_kill` (https://docs.kernel.org/admin-guide/cgroup-v2.html). Máy chấm cùng cấu hình và mỗi sandbox giữ core riêng để số đo ổn định.",
+        great: "`cpu.stat` đếm `usage_usec` để đo CPU time, `memory.max` gọi OOM killer khi chạm trần, `memory.events` đếm `oom_kill` (https://docs.kernel.org/admin-guide/cgroup-v2.html). Máy chấm cùng cấu hình và mỗi sandbox giữ core riêng để số đo ổn định.",
       },
     },
     {

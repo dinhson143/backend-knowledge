@@ -198,7 +198,7 @@ BK.problem({
       why: {
         bad: "Request chạy hàng giờ sẽ timeout, và server restart là mất việc. Creator phải upload lại.",
         good: "Job bền trong queue nhưng một worker mất hàng giờ cho video dài. Worker chết ở 90% thì job hiện lại và chạy lại từ đầu.",
-        great: "Chunk cắt tại keyframe nên chạy độc lập; worker chết chỉ làm lại một chunk. Worker gọi `ChangeMessageVisibility` định kỳ để job không hiện lại khi còn chạy, tối đa 12 giờ (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Output ghi theo key cố định `videoId/rendition/chunk` nên chạy trùng chỉ ghi đè cùng kết quả.",
+        great: "Chunk cắt tại keyframe nên chạy độc lập; worker chết chỉ làm lại một chunk. Worker gọi `ChangeMessageVisibility` định kỳ để job không hiện lại khi còn chạy, tối đa 12 giờ tính từ lần nhận đầu (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Output ghi theo key cố định `videoId/rendition/chunk` nên chạy trùng chỉ ghi đè cùng kết quả.",
       },
     },
     {
@@ -270,10 +270,7 @@ BK.problem({
       title: "Worker, upload hay origin hỏng giữa chừng",
       angle: "Giờ hỏi điều gì xảy ra khi một bước hỏng, thay vì khi mọi thứ chạy tốt.",
       points: [
-        {
-          t: "Upload resume theo part; part đã nhận không gửi lại.",
-          why: "Server tra `ListParts` rồi client chỉ gửi phần thiếu. Upload bỏ dở được dọn bằng lifecycle rule.",
-        },
+        "Upload resume theo part; part đã nhận không gửi lại.",
         {
           t: "Job transcode idempotent theo `videoId/rendition/chunk`; worker chết thì job hiện lại.",
           why: "Event S3 và queue đều at-least-once nên job có thể chạy hai lần. Output theo key cố định làm lần chạy trùng vô hại (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html).",
