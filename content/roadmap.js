@@ -108,7 +108,7 @@ window.ROADMAP = [
       { id: "cloud.basics", title: "Container cơ bản", topics: ["container-basics", "dockerfile"] },
       { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-operations", "k8s-rightsizing", "k8s-troubleshooting", "k8s-security"] },
       { id: "cloud.delivery", title: "Từ build tới deploy", topics: ["image-delivery", "devsecops-pipeline", "iac-terraform"] },
-      { id: "cloud.aws", title: "Trên AWS", topics: ["aws-iam", "ecs", "eks", "ecs-vs-eks", "vpc-network-cost"] },
+      { id: "cloud.aws", title: "Trên AWS", topics: ["aws-iam", "ecs", "eks", "ecs-vs-eks", "vpc-network-cost", "aws-lambda"] },
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
