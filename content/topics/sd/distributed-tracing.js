@@ -87,7 +87,7 @@ BK.topic({
   points: [
     {
       t: "**Exemplar** gắn trace id vào một điểm của histogram, nên từ đỉnh p99 trên dashboard bấm thẳng sang trace chậm.",
-      why: "Prometheus nhận exemplar qua định dạng OpenMetrics cho counter và histogram; server cần từ v2.26.0 và cờ `--enable-feature=exemplar-storage` (https://prometheus.io/docs/instrumenting/exposition_formats/). Grafana hiện exemplar thành điểm trên đồ thị, bấm để mở trace (https://grafana.com/docs/grafana/latest/fundamentals/exemplars/).",
+      why: "Prometheus nhận exemplar qua định dạng OpenMetrics cho counter và histogram; server cần từ v2.26.0 và cờ `--enable-feature=exemplar-storage` (https://prometheus.io/docs/instrumenting/exposition_formats/). Grafana hiện exemplar thành dấu sao trên đồ thị, từ trace ID của nó mở được trace (https://grafana.com/docs/grafana/latest/fundamentals/exemplars/).",
     },
     {
       t: "**Đọc trace theo đường dài nhất**: tối ưu span không nằm trên đường đó thì tổng thời gian không giảm.",

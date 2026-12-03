@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Apply đúng plan** — `terraform apply tfplan` chạy đúng các thay đổi đã duyệt rồi ghi state mới.",
-          why: "Plan lưu ra file mới bảo đảm apply làm đúng những gì đã review (https://developer.hashicorp.com/terraform/cli/commands/plan). Chạy `apply` không có file thì Terraform plan lại, có thể khác bản đã duyệt.",
+          why: "Với file plan, apply chạy các thao tác đã chốt trong file và coi việc truyền file là đã duyệt (https://developer.hashicorp.com/terraform/cli/commands/apply). Chạy `apply` không có file thì Terraform plan lại, có thể khác bản đã duyệt.",
         },
       ],
     },

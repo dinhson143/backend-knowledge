@@ -7,7 +7,7 @@ BK.topic({
   needs: ["patterns", "delivery"],
   tldr: {
     t: "Đề product design thường thuộc vài **họ**: feed, chat, booking, geo, counter, workflow, file. Nhận họ qua động từ trong FR và con số trong NFR, rồi lấy pattern và deep dive của họ.",
-    why: "Hello Interview nêu phần lớn buổi phỏng vấn là product design hoặc infrastructure design, và interviewer chấm khả năng dùng pattern quen để giải (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction). Bảng họ đề dưới đây do site tự soạn từ các đề trong mục Luyện bài.",
+    why: "Hello Interview nêu đa số buổi phỏng vấn là product design, và interviewer chấm khả năng dùng pattern quen để giải (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction). Bảng họ đề dưới đây do site tự soạn từ các đề trong mục Luyện bài.",
   },
   story: {
     problem: "Gặp đề chưa luyện thì dựng lại từ đầu, mất giờ và dễ bỏ sót bottleneck chính.",
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Feed, timeline", "Theo dõi người khác, xem bài mới nhất, đọc gấp nhiều lần ghi.", "Scaling Reads, fan-out, cache.", "Fan-out on write hay on read; tài khoản có triệu follower."],
-        why: "Hello Interview chọn fan-out on read hay on write làm deep dive mẫu cho feed độ trễ thấp (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem News Feed (Facebook).",
+        why: "Hello Interview chọn fan-out on read hay on write làm deep dive mẫu trong ví dụ Twitter (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem News Feed (Facebook).",
       },
       {
         cells: ["Chat, realtime", "Tin nhắn, bình luận trực tiếp, trạng thái online, nhiều người sửa chung.", "Realtime Updates, WebSocket, Pub/Sub.", "Định tuyến tin tới đúng server giữ kết nối; giao tin cho user offline."],
