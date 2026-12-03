@@ -42,16 +42,13 @@ BK.topic({
     },
     {
       t: "**Việc đã tạo phải có người chờ.** Quên `await` Promise là unhandled rejection; Task bỏ mặc chỉ để lại log `Task exception was never retrieved`.",
-      why: "Loop chỉ giữ **weak reference** tới Task, không lưu tham chiếu thì Task có thể biến mất (https://docs.python.org/3/library/asyncio-dev.html). An toàn nhất là `TaskGroup` hoặc `Promise.all`.",
+      why: "An toàn nhất là `TaskGroup` hoặc `Promise.all`. Lỗi của việc không ai chờ đi đâu: xem Async Error Handling.",
     },
     {
       t: "**`await p1; await p2` vẫn có bẫy.** Nếu `p2` reject lúc đang chờ `p1` thì thành unhandled rejection, dù bên ngoài có `catch`.",
       why: "Lúc đó `p2` chưa có handler. `Promise.all` gắn handler cho mọi Promise ngay từ đầu.",
     },
-    {
-      t: "Một việc lỗi: `Promise.all` và `gather` để việc khác **chạy tiếp**; `TaskGroup` (3.11+) **huỷ** chúng. Lấy đủ kết quả: `Promise.allSettled`, `return_exceptions=True`.",
-      why: "Việc chạy tiếp sau khi kết quả bị bỏ là tài nguyên phí và có thể sinh side effect (https://docs.python.org/3/library/asyncio-task.html). Chi tiết ở topic Future Combinators.",
-    },
+    "Một việc lỗi thì việc còn lại chạy tiếp hay bị huỷ tuỳ combinator: xem Future Combinators.",
     "**Ngôn ngữ khác**: Java `CompletableFuture` là Promise, virtual thread thì viết blocking thường. Go không có `await`: goroutine + channel hoặc `errgroup`.",
   ],
   sections: [
@@ -68,12 +65,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Review code async thì tìm hai mẫu: nhiều `await` liền nhau không phụ thuộc nhau, và hàm async gọi mà không `await`.",
-    "Hỏi \"`await` có chặn thread không?\": không, nó trả quyền về event loop và chạy tiếp khi có kết quả.",
-  ],
+    "Review code async thì tìm hai mẫu: nhiều `await` liền nhau không phụ thuộc nhau, và hàm async gọi mà không `await`.",  ],
   cards: [
     ["Gọi `async def fetch()` trong Python mà không `await` thì sao?", "Chỉ tạo coroutine object, không chạy, kèm cảnh báo `never awaited`."],
-    ["`Promise.all` reject thì các Promise khác có dừng không?", "Không, chúng vẫn chạy; chỉ là kết quả bị bỏ."],
-    ["`gather` khác `TaskGroup` thế nào khi một việc lỗi?", "`gather` ném lỗi đầu, việc khác chạy tiếp; `TaskGroup` huỷ việc còn lại, gom lỗi vào `ExceptionGroup`."],
+    ["`const a = f(); const b = g(); await a; await b;` có bẫy gì?", "`b` reject lúc đang chờ `a` thì thành unhandled rejection vì chưa có handler. Dùng `Promise.all([a, b])`."],
+    ["`await` có chặn thread không?", "Không. Nó trả quyền về event loop; coroutine chạy tiếp khi kết quả có."],
   ],
 });

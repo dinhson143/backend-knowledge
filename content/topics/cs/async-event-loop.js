@@ -50,21 +50,14 @@ BK.topic({
           why: "Node.js chạy fs, `dns.lookup()`, một số `crypto` và `zlib` trên **worker pool**; asyncio bảo dùng `run_in_executor`. Nên \"Node.js single-thread\" chỉ đúng với code JavaScript (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop, https://docs.python.org/3/library/asyncio-eventloop.html).",
         },
         {
-          t: "**Trình duyệt: task rồi microtask**: mỗi vòng chạy một task, rồi chạy hết microtask queue.",
-          why: "Microtask gồm `Promise.then` và phần sau `await`, kể cả microtask mới sinh. Nên `Promise.then` luôn chạy trước `setTimeout(g, 0)` (https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model). Microtask đăng ký mãi sẽ chặn task kế (https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide).",
-        },
-        {
-          t: "**Node.js có phase**: timers, pending callbacks, idle/prepare, poll, check, close.",
-          why: "`setImmediate` chạy ở phase check; `process.nextTick` chạy ngay sau thao tác hiện tại. Trong callback I/O, `setImmediate` luôn trước `setTimeout(…, 0)`; ở module chính thì không xác định. `nextTick` đệ quy có thể bỏ đói I/O.",
+          t: "**JavaScript có hai tầng hàng đợi**: mỗi vòng chạy một task, rồi chạy hết microtask; Node.js chia vòng thành sáu phase.",
+          why: "Microtask (`Promise.then`, phần sau `await`) luôn chen trước task kế tiếp, nên microtask sinh mãi sẽ chặn cả I/O. Thứ tự chi tiết của `setTimeout`, `setImmediate`, `nextTick`: xem Microtask & Macrotask (https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model).",
         },
         {
           t: "**asyncio lấy Task làm đơn vị**: `asyncio.run(main())` tạo loop và chờ socket qua `selectors`.",
           why: "Gọi từ thread khác phải dùng `call_soon_threadsafe`, vì đối tượng asyncio không thread-safe (https://docs.python.org/3/library/asyncio-dev.html).",
         },
-        {
-          t: "**Đo loop bị chặn**: asyncio debug mode log callback chậm, Node có `monitorEventLoopDelay()`.",
-          why: "asyncio coi callback quá `slow_callback_duration` (mặc định 100 ms) là chậm. Loop bị chặn hiện ra là p99 tăng cho mọi endpoint cùng lúc, không phải CPU cao (https://nodejs.org/api/perf_hooks.html).",
-        },
+        "**Loop bị chặn** hiện ra là p99 của mọi endpoint tăng cùng lúc dù CPU thấp; cách tìm và gỡ ở Đừng chặn event loop.",
       ],
     },
     {
@@ -91,12 +84,12 @@ BK.topic({
     },
   ],
   tips: [
-    "Vẽ vòng 4 bước rồi nói ngay giới hạn: việc chạy lâu chặn cả vòng, nên CPU nặng hay blocking phải ra thread/process khác.",
+    "Vẽ vòng 3 bước rồi nói ngay giới hạn: việc chạy lâu chặn cả vòng, nên CPU nặng hay blocking phải ra thread/process khác.",
     "Phân biệt **non-blocking** (trả về ngay, như `EAGAIN`) với **async** (kết quả đến sau qua callback/await).",
   ],
   cards: [
     ["Vì sao một callback chậm làm chậm mọi request?", "Loop chạy một việc tại một thời điểm trên một thread, không giành lại được giữa chừng."],
     ["Vì sao Node.js cần worker pool?", "File, `dns.lookup`, một số crypto/zlib không có readiness hoặc là việc CPU."],
-    ["`Promise.then` và `setTimeout(…, 0)` cái nào chạy trước?", "`Promise.then`: microtask chạy hết ngay sau task hiện tại."],
+    ["`epoll` báo socket đọc được, vì sao socket vẫn phải non-blocking?", "Loop đọc tới khi hết dữ liệu (`EAGAIN`, bắt buộc với edge-triggered); lần `read()` cuối mà chặn thì treo cả loop."],
   ],
 });

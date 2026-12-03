@@ -70,8 +70,8 @@ BK.topic({
   ],
   related: ["queue"],
   cards: [
-    ["Backpressure là gì?", "Bên nhận báo bên gửi chậm lại, thay vì để dữ liệu dồn vào buffer không giới hạn."],
-    ["Queue đầy có những chính sách nào?", "Chặn bên gửi, từ chối ngay (429/503), bỏ phần tử, tràn ra đĩa/broker."],
+    ["Vì sao thêm queue vô hạn ở giữa không giải quyết quá tải?", "Nó nuốt mất tín hiệu backpressure: bên gửi không chậm lại, phần dư dồn vào RAM tới khi OOM."],
+    ["Vì sao không chặn bên gửi khi client là HTTP từ ngoài?", "Chặn chỉ dời hàng đợi vào socket backlog rồi client timeout. Từ chối sớm bằng 429/503 kèm `Retry-After`."],
     ["Go giới hạn số goroutine đồng thời bằng gì?", "Buffered channel làm semaphore, chặn **trước** khi tạo goroutine."],
   ],
 });

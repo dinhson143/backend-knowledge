@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Writer bị đói trong read-write lock**: reader mới cứ vào khi đang có reader, số reader không bao giờ về 0.",
-      why: "Nhiều cài đặt chặn reader mới khi có writer chờ. Chọn lock ở bài `conc-monitor-rwlock` (sắp viết).",
+      why: "Nhiều cài đặt chặn reader mới khi có writer chờ. Xem Monitor, RW Lock, Spinlock.",
     },
     {
       t: "**Đói trong thread pool và queue**: báo cáo 10 phút chiếm hết worker, request 50 ms chờ phía sau.",

@@ -146,7 +146,7 @@ BK.topic({
   cards: [
     ["`async def` gọi `requests.get(url)`, request khác ra sao?", "Đứng chờ, vì nó chặn thread của loop. Dùng `httpx.AsyncClient` hoặc `asyncio.to_thread`."],
     ["Vì sao `to_thread` không giúp việc CPU-bound Python thuần?", "GIL: thread tính toán vẫn tranh GIL với loop. Dùng `ProcessPoolExecutor`."],
-    ["Worker pool của libuv mặc định mấy thread?", "4 (`UV_THREADPOOL_SIZE`), dùng chung cho fs, `dns.lookup`, crypto, zlib."],
+    ["Vì sao vài lời gọi `crypto.pbkdf2` chậm làm `fs.readFile` cũng chậm?", "Cả hai dùng chung worker pool libuv (mặc định 4 thread); pool đầy thì fs xếp hàng dù loop rảnh."],
   ],
   related: ["long-task"],
 });
