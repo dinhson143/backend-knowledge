@@ -44,6 +44,7 @@
     "content/topics/sd/lb-gateway-cdn.js",
     "content/topics/sd/patterns.js",
     "content/topics/sd/kafka.js",
+    "content/topics/sd/message-ordering.js",
     "content/topics/sd/apache-flink.js",
     "content/topics/sd/stream-reprocessing.js",
     "content/topics/sd/redis.js",

@@ -39,7 +39,7 @@ window.ROADMAP = [
     ] },
   { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy, xử lý contention giữa nhiều máy và điều phối quy trình nhiều bước.",
     parts: [
-      { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "streams", "kafka"] },
+      { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "streams", "kafka", "message-ordering"] },
       { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "stability-antipatterns", "metastable-failures", "cell-architecture", "idempotency"] },
       { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus", "pattern-contention"] },
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "command-delivery-ack", "outbox-cdc", "webhook-delivery", "notification-system", "email-deliverability", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "money-ledger", "job-scheduling"] },
