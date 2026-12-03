@@ -44,10 +44,7 @@ BK.topic({
       t: "**Tin lan kèm gói ping và ack**, không cần multicast riêng. Độ trễ lan tin tăng theo logarit số node.",
       why: "Không phát thêm gói nào ngoài ping, ping-req, ack nên tải vẫn hằng số.",
     },
-    {
-      t: "**Timeout đặt thế nào**: SWIM chọn timeout dựa trên round-trip time đo được, nhỏ hơn protocol period.",
-      why: "Bước nghi ngờ chuyển phần báo nhầm do gói trễ thành thời gian chờ thêm, thay vì kết luận ngay.",
-    },
+    "**Timeout đặt thế nào**: SWIM chọn timeout dựa trên round-trip time đo được, nhỏ hơn protocol period.",
     {
       t: "**Cassandra chạy gossip mỗi giây**: cập nhật heartbeat của mình, trao đổi với một node ngẫu nhiên, thử node không liên lạc được.",
       why: "Mỗi vòng cũng nói chuyện với seed node nếu chưa. Trạng thái được đánh phiên bản bằng `(generation, version)` để node bỏ qua thông tin cũ (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
