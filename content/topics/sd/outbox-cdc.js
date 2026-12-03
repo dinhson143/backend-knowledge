@@ -52,6 +52,10 @@ BK.topic({
       why: "`SKIP LOCKED` cho mỗi worker một lô khác nhau (https://www.postgresql.org/docs/current/sql-select.html). Đổi lại thêm tải quét lên DB, nhiều worker thì mất thứ tự giữa các lô.",
     },
     {
+      t: "**Giữ thứ tự theo key**: gửi vào FIFO queue với message group theo `aggregateid`, hoặc Kafka key; relay chạy role và pool riêng.",
+      why: "Thứ tự chỉ đảm bảo trong một key (SQS FIFO `MessageGroupId`, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagegroupid-property.html). Role riêng chỉ cần `SELECT`, `UPDATE`/`DELETE` trên outbox, không đụng bảng nghiệp vụ. Loại event tải khác nhau thì tách bảng outbox riêng để một loại chậm không chặn loại khác.",
+    },
+    {
       t: "**Relay bằng CDC**: PostgreSQL logical decoding giải mã WAL, cần `wal_level = logical` (hoặc `replica` kèm logical slot) và **replication slot**. Debezium đọc slot, ghi Kafka.",
       why: "WAL đã có mọi thay đổi theo thứ tự commit, nên trễ thấp, không quét bảng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Cái giá là Kafka Connect và slot phải theo dõi.",
     },
@@ -66,10 +70,6 @@ BK.topic({
     {
       t: "**CDC thẳng bảng nghiệp vụ**: nhanh, không sửa code, hợp đồng bộ search index hay warehouse. Nhưng schema nội bộ thành **hợp đồng** với consumer.",
       why: "Đổi tên cột là vỡ consumer service khác. Outbox tách `payload` thành hợp đồng riêng, mang nghĩa nghiệp vụ (`OrderPaid`).",
-    },
-    {
-      t: "Polling xoá hoặc đánh dấu outbox sau khi gửi. CDC xoá ngay sau insert: Debezium Quarkus `remove-after-insert` (mặc định `true`); Event Router bỏ qua `DELETE`.",
-      why: "CDC đọc log, không đọc bảng (https://debezium.io/documentation/reference/stable/integrations/outbox.html). Polling xoá trước khi gửi là mất event.",
     },
   ],
   tips: [
