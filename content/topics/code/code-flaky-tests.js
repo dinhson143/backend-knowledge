@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["State dùng chung: DB, biến global, cache", "Chạy riêng xanh, chạy cả suite hoặc song song thì đỏ", "Mỗi test tự dựng state ban đầu"],
-        why: "Pytest xem đây là nguyên nhân chính: test dựa vào state hệ thống không được kiểm soát (https://docs.pytest.org/en/stable/explanation/flaky.html). Fowler khuyên dựng lại state trước mỗi test thay vì dọn sau, vì test hỏng sẽ đỏ ngay tại chỗ; bọc test trong transaction rồi rollback cũng được (https://martinfowler.com/articles/nonDeterminism.html).",
+        why: "Theo pytest, test flaky nói chung là test dựa vào state hệ thống không được kiểm soát (https://docs.pytest.org/en/stable/explanation/flaky.html). Fowler chuộng dựng lại state trước mỗi test hơn là để test tự dọn sau, vì dễ tìm test gây lỗi hơn; bọc test trong transaction rồi rollback cũng được (https://martinfowler.com/articles/nonDeterminism.html).",
       },
       {
         cells: ["Chờ việc bất đồng bộ bằng `sleep`", "Đỏ khi máy CI chậm hoặc bận", "Poll điều kiện với timeout tổng lớn"],
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Giờ hệ thống và số ngẫu nhiên", "Đỏ quanh nửa đêm, cuối tháng hoặc khi đổi múi giờ", "Tiêm đồng hồ giả, cố định seed"],
-        why: "Bọc đồng hồ hệ thống để test thay bằng giá trị cố định; có thể thêm kiểm tra tĩnh bắt chỗ gọi đồng hồ trực tiếp (https://martinfowler.com/articles/nonDeterminism.html). Cách tiêm đồng hồ ở `code-testing-fundamentals`.",
+        why: "Bọc đồng hồ hệ thống để test thay bằng giá trị cố định; có thể thêm kiểm tra tĩnh bắt chỗ gọi đồng hồ trực tiếp (https://martinfowler.com/articles/nonDeterminism.html). Xem Kiểm thử căn bản.",
       },
       {
         cells: ["Gọi service ngoài thật", "Đỏ khi mạng hoặc sandbox bên thứ ba chập chờn", "Dùng test double, thêm contract test"],
@@ -42,8 +42,8 @@ BK.topic({
         why: "Phép tính số thực và đo thời gian cho kết quả hơi khác giữa các máy và các lần chạy. Pytest gợi ý `pytest.approx()` cho số thực (https://docs.pytest.org/en/stable/explanation/flaky.html).",
       },
       {
-        cells: ["Race trong chính code đang test", "Hiếm, khó tái hiện, biến mất khi thêm log", "Sửa code, kiểm bằng stress test"],
-        why: "Lúc này test đúng, code sai. Tăng sleep hay rerun chỉ giấu bug sẽ gặp lại ở production. Cách bắt race ở `conc-testing-debugging`.",
+        cells: ["Race trong chính code đang test", "Hiếm, khó tái hiện, có khi biến mất khi thêm log", "Sửa code, kiểm bằng stress test"],
+        why: "Lúc này test đúng, code sai. Tăng sleep hay rerun chỉ giấu bug sẽ gặp lại ở production. Xem Test & debug concurrency.",
       },
     ],
   },
@@ -54,7 +54,7 @@ BK.topic({
       points: [
         {
           t: "**Phát hiện**: chạy lại trên cùng commit, kết quả khác nhau là flaky.",
-          why: "Ghi tỉ lệ flake của từng test để sửa test flaky nhiều nhất trước. Lưu bằng chứng khi đỏ: log, thứ tự chạy, seed, ảnh chụp với UI test (https://docs.pytest.org/en/stable/explanation/flaky.html).",
+          why: "Ghi tỉ lệ flake của từng test để sửa test flaky nhiều nhất trước. Lưu bằng chứng khi đỏ: log, thứ tự chạy, seed. Pytest gợi ý chụp màn hình lúc UI test lỗi, và pytest-replay để chạy lại ở máy local chuỗi test đã đỏ trên CI (https://docs.pytest.org/en/stable/explanation/flaky.html).",
         },
         {
           t: "**Cách ly có hạn**: chuyển test khỏi cổng merge, mở ticket có người chịu trách nhiệm.",

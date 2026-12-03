@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Monotonic (`CLOCK_MONOTONIC`, `time.monotonic()`)", "Timeout, đo latency, hạn của lease", "Chỉ so được trong một máy"],
-        why: "Không bị bước nhảy giờ hệ thống tác động, nhưng mốc bắt đầu không xác định nên chỉ hiệu hai lần đọc có nghĩa (https://docs.python.org/3/library/time.html#time.monotonic). `CLOCK_MONOTONIC` không đếm lúc máy suspend; cần đếm thì dùng `CLOCK_BOOTTIME`.",
+        why: "Không bị bước nhảy giờ hệ thống tác động, nhưng mốc bắt đầu không xác định nên chỉ hiệu hai lần đọc có nghĩa (https://docs.python.org/3/library/time.html#time.monotonic). `CLOCK_MONOTONIC` không đếm lúc máy suspend; cần đếm thì dùng `CLOCK_BOOTTIME` (https://man7.org/linux/man-pages/man2/clock_gettime.2.html).",
       },
       {
         cells: ["Lamport clock", "Thứ tự toàn phần khớp nhân quả", "Không nhận ra hai sự kiện đồng thời"],
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Vector clock", "Phát hiện hai ghi đồng thời", "Kích thước tăng theo số node"],
-        why: "Mỗi node một bộ đếm nên so được trước, sau hay đồng thời. Chi tiết và cách gộp ở bài `crdt-conflict-resolution`.",
+        why: "Mỗi node một bộ đếm nên so được trước, sau hay đồng thời. Xem Conflict Resolution & CRDT.",
       },
       {
         cells: ["Hybrid logical clock (HLC)", "Timestamp gần giờ thật mà vẫn giữ nhân quả", "Vẫn cần giới hạn độ lệch giữa các máy"],
@@ -39,7 +39,7 @@ BK.topic({
       },
       {
         cells: ["Đồng hồ có biên sai số (TrueTime, ClockBound)", "Kết luận trước–sau bằng khoảng `[earliest, latest]`", "Phải chờ qua biên khi cần chắc"],
-        why: "AWS ClockBound trả hai mốc mà giờ thật nằm giữa, kèm trạng thái đồng bộ (https://github.com/aws/clock-bound). Hai khoảng không chồng nhau mới kết luận được thứ tự. Spanner dùng ý này cho commit wait, xem `distributed-transactions`.",
+        why: "AWS ClockBound trả hai mốc mà giờ thật nằm giữa, kèm trạng thái đồng bộ (https://github.com/aws/clock-bound). Hai khoảng không chồng nhau mới kết luận được thứ tự. Spanner dùng ý này cho commit wait. Xem Distributed Transactions & 2PC.",
       },
     ],
   },
@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Không dùng timestamp để quyết định ghi nào thắng giữa nhiều máy** khi mất ghi là không chấp nhận được.",
-      why: "Máy chạy nhanh vài chục ms luôn thắng, dù nó ghi trước theo thời gian thật. Last-write-wins dựa trên giờ máy âm thầm bỏ ghi; xem `crdt-conflict-resolution`. Cần thứ tự chắc thì để một nơi cấp số: sequence, offset Kafka, revision etcd.",
+      why: "Máy chạy nhanh vài chục ms luôn thắng, dù nó ghi trước theo thời gian thật. Last-write-wins dựa trên giờ máy âm thầm bỏ ghi (xem Conflict Resolution & CRDT). Cần thứ tự chắc thì để một nơi cấp số: sequence, offset Kafka, revision etcd.",
     },
     {
       t: "**CockroachDB cho node tự dừng khi lệch giờ quá ngưỡng**, vì HLC chỉ đúng khi độ lệch có giới hạn.",
@@ -62,11 +62,11 @@ BK.topic({
     },
     {
       t: "**Leap second được smear**: mỗi giây dài thêm một chút trong 24 giờ thay vì có giây 23:59:60.",
-      why: "Google smear tuyến tính trưa tới trưa UTC, tốc độ lệch khoảng 11,6 ppm, giờ smear lệch UTC tối đa gần 0,5 giây (https://developers.google.com/time/smear). AWS khuyên không trộn nguồn smear và không smear trong lúc có leap second (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html).",
+      why: "Google smear tuyến tính trưa tới trưa UTC, tốc độ lệch khoảng 11,6 ppm, giờ smear lệch UTC tối đa gần 0,5 giây (https://developers.google.com/time/smear). AWS khuyên không cấu hình đồng thời nguồn có smear và nguồn không smear trong lúc có leap second (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html).",
     },
     {
       t: "**Lease TTL dựa vào đồng hồ** — GC pause hoặc đồng hồ nhảy làm hai process cùng tin mình giữ lease.",
-      why: "Process bị dừng lâu hơn TTL thì tỉnh dậy vẫn ghi như còn giữ lease, trong khi lease đã giao cho người khác. Kleppmann (2016) chỉ ra Redis khi đó tính hạn bằng `gettimeofday`, nên NTP step làm lease hết sớm hoặc muộn hơn dự tính (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Fencing token mới chặn ghi cũ, xem `dist-lock`.",
+      why: "Process bị dừng lâu hơn TTL thì tỉnh dậy vẫn ghi như còn giữ lease, trong khi lease đã giao cho người khác. Redis lưu hạn key bằng Unix timestamp tuyệt đối và so với đồng hồ máy: chỉnh giờ tới 2000 giây thì key TTL 1000 giây hết hạn ngay (https://redis.io/docs/latest/commands/expire/). Kleppmann chỉ ra điều này làm lock Redis không an toàn (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Fencing token mới chặn ghi cũ, xem Distributed Lock.",
     },
   ],
   tips: [

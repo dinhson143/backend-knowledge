@@ -21,7 +21,7 @@ BK.topic({
       points: [
         {
           t: "**Deploy canary và baseline** cùng cỡ, cùng lúc, cạnh bản production.",
-          why: "Spinnaker khuyên luôn so canary với baseline tương đương deploy cùng lúc: cùng cỡ, cùng loại và lượng traffic, baseline chạy đúng bản production (https://spinnaker.io/docs/guides/user/canary/best-practices/). So với cụm production chạy lâu thì khác biệt có thể do cache ấm hay thời gian chạy, không do code.",
+          why: "Spinnaker khuyên luôn so canary với baseline tương đương deploy cùng lúc: cùng cỡ, cùng loại và lượng traffic, baseline chạy đúng bản production (https://spinnaker.io/docs/guides/user/canary/best-practices/). Cách này loại bớt yếu tố gây nhiễu như thời gian làm ấm cache hay kích thước heap, chỉ còn phiên bản và cấu hình là khác.",
         },
         {
           t: "**Chuyển phần nhỏ traffic** sang canary, ví dụ 5–10%.",
@@ -29,7 +29,7 @@ BK.topic({
         },
         {
           t: "**Chờ và đo** đủ lâu, đủ điểm dữ liệu, phủ cả giờ tải cao.",
-          why: "Canary phải đại diện cho toàn bộ deploy; lỗi hiệu năng có khi chỉ lộ dưới tải cao (https://sre.google/workbook/canarying-releases/). Spinnaker cần ít nhất 50 điểm time series mỗi metric, gợi ý bắt đầu với canary 3 giờ, đo mỗi giờ (https://spinnaker.io/docs/guides/user/canary/best-practices/).",
+          why: "Canary phải đại diện cho toàn bộ deploy; lỗi hiệu năng có khi chỉ lộ dưới tải cao (https://sre.google/workbook/canarying-releases/). Spinnaker cần ít nhất 50 điểm time series mỗi metric, gợi ý bắt đầu với canary 3 giờ, phân tích mỗi giờ (https://spinnaker.io/docs/guides/user/canary/best-practices/).",
         },
         {
           t: "**Quyết định**: đạt thì tăng bậc, trượt thì abort, không rõ thì dừng.",
@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Lên 100%** qua vài bậc, mỗi bậc lặp lại đo và quyết định.",
-          why: "Bậc lớn hơn lộ lỗi chỉ xuất hiện ở tải lớn, như cạn connection pool của dependency. Lỗi lộ ở bậc nào thì abort ở bậc đó, chỉ phần traffic của bậc ấy bị ảnh hưởng (https://sre.google/workbook/canarying-releases/).",
+          why: "Mỗi bậc sau có nhóm canary lớn hơn để tăng độ tin cậy. Thiệt hại tỉ lệ với lượng traffic gặp bản lỗi, nên lỗi lộ ở bậc nào thì abort ở bậc đó (https://sre.google/workbook/canarying-releases/).",
         },
       ],
     },
@@ -78,7 +78,7 @@ BK.topic({
         },
         {
           t: "**Kiểm cả SLO tuyệt đối**, không chỉ chênh lệch giữa canary và baseline.",
-          why: "Canary và baseline dùng chung database, cache, client nên cách ly không trọn vẹn. Canary xấu có thể kéo cả baseline xấu theo, làm chênh lệch nhỏ mà hệ thống vẫn hỏng (https://sre.google/workbook/canarying-releases/).",
+          why: "Canary và baseline có thể dùng chung backend, frontend, mạng, kho dữ liệu nên cách ly không trọn vẹn. Canary xấu có thể kéo cả baseline xấu theo, làm chênh lệch nhỏ mà hệ thống vẫn hỏng (https://sre.google/workbook/canarying-releases/).",
         },
         {
           t: "**Một canary mỗi lúc** cho cùng một service.",
@@ -86,7 +86,7 @@ BK.topic({
         },
         {
           t: "**Canary cả thay đổi cấu hình**, không chỉ bản build mới.",
-          why: "Google SRE áp nguyên tắc canary cho mọi thay đổi của service, kể cả cấu hình và flag (https://sre.google/workbook/canarying-releases/). Bật flag theo phần trăm là canary ở tầng cấu hình (xem `feature-flags`).",
+          why: "Google SRE thấy phần lớn sự cố bắt đầu từ lần đẩy binary hoặc cấu hình, và coi cấu hình, dữ liệu là thành phần của bản release (https://sre.google/workbook/canarying-releases/). Bật flag theo phần trăm là canary ở tầng cấu hình. Xem Feature flag trong vận hành.",
         },
         {
           t: "**Thử metric mới ở chế độ dry-run** trước khi cho nó chặn rollout.",
@@ -127,7 +127,7 @@ BK.topic({
     ],
     [
       "Vì sao baseline nên deploy mới thay vì dùng cụm production đang chạy?",
-      "Cụm chạy lâu có cache ấm và thời gian chạy khác. Baseline mới, cùng cỡ, cùng traffic thì khác biệt mới quy được về code.",
+      "Cụm production khác canary ở cỡ, traffic, độ ấm cache, heap. Baseline mới cùng cỡ, cùng traffic thì khác biệt mới quy được về phiên bản.",
     ],
     [
       "Phân tích canary không ra kết luận thì làm gì?",
