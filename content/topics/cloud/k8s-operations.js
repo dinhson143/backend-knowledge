@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-core"],
   tldr: {
     t: "Pod “chết oan” thường do cấu hình: liveness quá gắt, thiếu readiness, memory limit thấp, thiếu requests, thiếu PodDisruptionBudget. Dữ liệu riêng từng bản thì dùng **StatefulSet**.",
-    why: "Kubelet tin probe, scheduler tin requests, kernel áp limits, controller tôn trọng PDB. Liveness cài sai có thể gây cascading failure (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
+    why: "Kubelet tin probe, scheduler tin requests, kernel áp limits, controller tôn trọng PDB. Liveness cài sai có thể gây cascading failure (https://kubernetes.io/docs/concepts/workloads/pods/probes/).",
   },
   story: {
     problem: "Black Friday tải gấp 5, liveness timeout 1 giây làm pod bị restart dây chuyền; HPA không scale vì thiếu CPU request.",
@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["`startupProbe`", "Kill container, áp restart policy", "Đã khởi động xong (cache, migrate, JIT)", "Bù app chậm bằng liveness rất lỏng"],
-        why: "Liveness và readiness chỉ chạy sau khi startup thành công (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/). Cho 2 phút để lên (`periodSeconds: 5` × `failureThreshold: 24`) mà liveness vẫn bắt kẹt trong khoảng 30 giây.",
+        why: "Liveness và readiness chỉ chạy sau khi startup thành công (https://kubernetes.io/docs/concepts/workloads/pods/probes/). Cho 2 phút để lên (`periodSeconds: 5` × `failureThreshold: 24`) mà liveness vẫn bắt kẹt trong khoảng 30 giây.",
       },
       {
         cells: ["`readinessProbe`", "Rút khỏi EndpointSlice; **không** restart", "Nhận request được chưa", "Dùng chung endpoint với liveness"],
@@ -34,14 +34,14 @@ BK.topic({
       },
       {
         cells: ["`livenessProbe`", "Kubelet restart container", "Kẹt không tự thoát (deadlock, event loop treo)", "Kiểm DB, service khác; timeout quá ngắn"],
-        why: "Chỉ báo lỗi khi app hỏng không phục hồi được. Phụ thuộc DB thì DB chậm làm mọi pod cùng restart: cascading failure (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
+        why: "Chỉ báo lỗi khi app hỏng không phục hồi được. Phụ thuộc DB thì DB chậm làm mọi pod cùng restart: cascading failure (https://kubernetes.io/docs/concepts/workloads/pods/probes/).",
       },
     ],
   },
   points: [
     {
       t: "**Mặc định của probe**: `periodSeconds` 10, `timeoutSeconds` 1, `failureThreshold` 3, `successThreshold` 1 (liveness và startup **bắt buộc** 1). HTTP 200–399 là thành công.",
-      why: "Nguồn: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/ và https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/. Timeout 1 giây dễ vượt khi GC dừng hay CPU throttle, nên đặt theo p99 thật.",
+      why: "Nguồn: https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/ và https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/. Timeout 1 giây dễ vượt khi GC dừng hay CPU throttle, nên đặt theo p99 thật.",
     },
     {
       t: "**`requests` xếp lịch, `limits` chặn trần**: vượt CPU bị throttle dù node rảnh, vượt memory có thể bị **OOM kill**. Request thiếu thì bằng limit.",
@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**HPA**: `ceil(currentReplicas × currentMetric / desiredMetric)`, mỗi 15 giây, bỏ lệch dưới 10%, scale down lấy đề xuất cao nhất trong 300 giây. Utilization tính **theo request**.",
-      why: "Nguồn: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/. Cùng trang khuyên **xoá `spec.replicas`** khỏi Deployment khi dùng HPA; scale node ở bài `eks`.",
+      why: "Nguồn: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/. Không khai CPU request thì HPA theo CPU không có mẫu số để tính; scale node ở bài `eks`.",
     },
   ],
   sections: [
@@ -181,7 +181,7 @@ BK.topic({
       points: [
         {
           t: "**Làm schema tương thích hai bản**: bản app cũ và mới chạy được trên cùng schema (expand, rồi contract).",
-          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Không xoá hay đổi tên cột trong một lần phát hành: thêm cột và ghi cả hai, backfill, chuyển đọc, cuối cùng mới xoá cột cũ ở bản sau.",
+          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Các bước expand/contract xem `deployment-safety`.",
         },
         {
           t: "**Chạy migration bằng Job riêng**, không chạy trong lúc app khởi động.",
@@ -214,20 +214,8 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "Bật migration tự động khi app khởi động trên nhiều replica.",
-          why: "Nhiều pod cùng chạy DDL trên bảng lớn gây khoá và timeout. Tách migration thành Job một lần như ở trên.",
-        },
-        {
-          t: "Liveness và readiness dùng chung một endpoint kiểm cả DB.",
-          why: "DB chậm thì readiness rút pod (đúng) nhưng liveness cũng restart pod (sai), chỉ dồn tải lên pod còn lại.",
-        },
-        {
           t: "Để `spec.replicas` trong manifest khi đã có HPA.",
-          why: "Mỗi lần `kubectl apply` kéo số pod về giá trị trong file (ví dụ 3) giữa lúc HPA đang giữ 15.",
-        },
-        {
-          t: "Không đặt requests cho container.",
-          why: "Pod thành BestEffort, scheduler xếp quá tải, HPA theo CPU không có mẫu số.",
+          why: "Mỗi lần `kubectl apply` kéo số pod về giá trị trong file (ví dụ 3) giữa lúc HPA đang giữ 15. Trang HPA khuyên xoá trường này khỏi manifest (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/).",
         },
         {
           t: "Chạy database trên StatefulSet mà không có kế hoạch backup và failover.",
@@ -237,10 +225,6 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Pod cứ bị restart: `kubectl describe pod` (OOMKilled, liveness failed, exit code), `kubectl logs --previous`, rồi xem probe và limits.",
-      why: "OOM, liveness quá gắt, crash lúc khởi động đều hiện ra ở `describe` và log lần chạy trước.",
-    },
     "Autoscaling có hai lớp: HPA thêm pod theo metric (cần requests), node autoscaler thêm node khi pod Pending.",
   ],
   cards: [

@@ -73,7 +73,7 @@ BK.topic({
         rows: [
           {
             cells: ["Subnet theo tầng", "Public chỉ cho load balancer; app và database ở subnet private", "VPC"],
-            why: "Không workload hay database nào nằm trong subnet public hoặc có IP public; traffic vào đi qua load balancer, CDN hoặc API gateway có WAF.",
+            why: "Không workload hay database nào có IP public; traffic vào đi qua load balancer, CDN hoặc API gateway có WAF. Bố cục subnet chi tiết xem `vpc-network-cost`.",
           },
           {
             cells: ["Security group nối chuỗi", "Tầng sau chỉ nhận traffic từ security group của tầng trước", "VPC"],
@@ -118,14 +118,14 @@ BK.topic({
       points: [
         "**Secret** nằm trong secret manager, vào container lúc chạy; không ở Git, Dockerfile hay file `.env`.",
         {
-          t: "**Quét image** ngay khi push và quét lại định kỳ; quét luôn file Dockerfile, Terraform và manifest Kubernetes để bắt cấu hình sai.",
-          why: "Scanner như Trivy có check cấu hình sai (`misconfig`) cho Dockerfile, Terraform và Kubernetes, ngoài quét CVE trong package (https://trivy.dev/latest/docs/scanner/misconfiguration/).",
+          t: "**Quét cấu hình** Dockerfile, Terraform và manifest Kubernetes để bắt pod chạy root hay thiếu `securityContext` trước khi apply.",
+          why: "Scanner như Trivy có check cấu hình sai (`misconfig`) cho cả ba loại file (https://trivy.dev/docs/latest/scanner/misconfiguration/). Quét CVE trong image xem `image-delivery`.",
         },
       ],
     },
   ],
   tips: [
-    { t: "Hỏi bảo mật Kubernetes thì đi ba lớp: pod làm gì trên node, mạng cho gọi ai, workload cầm quyền gì.", why: "Cách chia này khớp CIS Kubernetes Benchmark và hướng dẫn hardening của NSA/CISA, nên dễ nối sang tiêu chuẩn người phỏng vấn biết (https://www.cisecurity.org/benchmark/kubernetes, https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF)." },
+    { t: "Hỏi bảo mật Kubernetes thì đi ba lớp: pod làm gì trên node, mạng cho gọi ai, workload cầm quyền gì.", why: "Hướng dẫn hardening Kubernetes của NSA/CISA cũng có các mục pod security, network separation, authentication và authorization (https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF). Phần PodSecurityPolicy trong đó đã lỗi thời, nay dùng Pod Security Admission." },
   ],
   cards: [
     ["Restricted profile đòi những gì ở container?", "Chạy non-root, `allowPrivilegeEscalation: false`, drop ALL capability và seccomp `RuntimeDefault`. Root filesystem chỉ đọc không bắt buộc."],
