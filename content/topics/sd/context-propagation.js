@@ -19,10 +19,10 @@ BK.topic({
     rows: [
       {
         cells: ["Python", "`contextvars.ContextVar`", "`await`, `create_task`, `asyncio.to_thread`", "`run_in_executor`, `executor.submit`, `threading.Thread` mới"],
-        why: "Docs của `asyncio.to_thread` nói context hiện tại được truyền sang thread (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). Docs của `run_in_executor` không hứa điều đó; mục code bên dưới đo trên 3.14.6 cho thấy nó mất context. Từ 3.14, `Thread` có tham số `context`; bản free-threaded mặc định copy context của người gọi `start()`, bản thường thì bắt đầu rỗng (https://docs.python.org/3/library/threading.html#threading.Thread).",
+        why: "Docs của `asyncio.to_thread` nói context hiện tại được truyền sang thread (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). Docs của `run_in_executor` và `ThreadPoolExecutor` không hứa điều đó; mục code bên dưới đo trên 3.14.6 cho thấy cả hai mất context. Từ 3.14, `Thread` có tham số `context`; bản free-threaded mặc định copy context của người gọi `start()`, bản thường thì bắt đầu rỗng (https://docs.python.org/3/library/threading.html#threading.Thread).",
       },
       {
-        cells: ["Node.js", "`AsyncLocalStorage`", "Promise, `await`, timer tạo bên trong `run()`", "Callback API tự giữ hàng chờ: bọc bằng `AsyncLocalStorage.bind` hoặc `snapshot`"],
+        cells: ["Node.js", "`AsyncLocalStorage`", "Promise, `await`, timer tạo bên trong `run()`", "Callback API tự giữ queue: bọc bằng `AsyncLocalStorage.bind` hoặc `snapshot`"],
         why: "Store có mặt trong mọi thao tác async tạo bên trong callback của `run()` (https://nodejs.org/api/async_context.html). Docs thừa nhận hiếm khi store bị mất ở một thao tác async; cách sửa là `util.promisify` hoặc bind bằng `AsyncResource`. Cách dò: log `getStore()` sau từng lời gọi nghi ngờ, chỗ đầu tiên ra `undefined` là thủ phạm.",
       },
       {
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Java 25 `ScopedValue`", "Giá trị bất biến, sống trong `ScopedValue.where(...).run(...)`", "Thread con tạo bằng `StructuredTaskScope`", "Executor và `ForkJoinPool` cũ không kế thừa"],
-        why: "Scoped value chính thức từ JDK 25 (https://openjdk.org/jeps/506). Thread con của `StructuredTaskScope` đọc binding của cha mà không copy, nhưng API này vẫn là preview ở JDK 26 (https://openjdk.org/jeps/525). JEP 506 nói các lớp quản lý thread cũ như `ForkJoinPool` không kế thừa vì không bảo đảm thread con kết thúc trước scope cha.",
+        why: "Scoped value chính thức từ JDK 25 (https://openjdk.org/jeps/506). Thread con của `StructuredTaskScope` đọc binding của cha mà không copy, nhưng API này vẫn là preview: lần thứ sáu ở JDK 26 (https://openjdk.org/jeps/525), lần thứ bảy nhắm JDK 27 (https://openjdk.org/jeps/533). JEP 506 nói các lớp quản lý thread cũ như `ForkJoinPool` không kế thừa vì không bảo đảm thread con kết thúc trước scope cha.",
       },
       {
         cells: ["Giữa các service", "Header `traceparent`, `tracestate`, `baggage`", "Khi client và server có instrumentation OpenTelemetry", "Queue, cron, outbox: inject vào message"],
@@ -90,6 +90,7 @@ BK.topic({
           "    try:",
           "        loop = asyncio.get_running_loop()",
           ["        await loop.run_in_executor(pool, log, \"run_in_executor\")", "In `run_in_executor -`: mất context."],
+          ["        await asyncio.wrap_future(pool.submit(log, \"submit\"))", "In `submit -`: mất context."],
           ["        await asyncio.to_thread(log, \"to_thread\")", "In `to_thread req-42`."],
           "        ctx = contextvars.copy_context()",
           ["        await loop.run_in_executor(pool, ctx.run, log, \"copy_context\")", "In `copy_context req-42`."],
