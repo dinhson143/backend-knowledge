@@ -114,19 +114,19 @@ BK.topic({
           why: "CloudWatch tách `Failed` (canary tự lỗi khi chạy) khỏi `SuccessPercent` (lần chạy không thấy lỗi nào) (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_metrics.html). Với blackbox_exporter, IPv6 được ưu tiên mặc định (`preferred_ip_protocol: ip6`), nên đường probe có thể khác đường của user.",
         },
         {
-          t: "**Probe là SLI riêng**, không trộn vào SLI đo bằng traffic của user thật.",
-          why: "SLO Workbook cảnh báo traffic tổng hợp có thể che lỗi mà user thật gặp (https://sre.google/workbook/alerting-on-slos/). Giữ hai SLI tách nhau thì probe xanh không kéo tỉ lệ lỗi thật xuống.",
+          t: "**Probe thành công có thể che lỗi thật** khi cộng chung vào SLI của traffic user.",
+          why: "SLO Workbook: traffic tổng hợp cho thêm tín hiệu và dùng lại được SLO sẵn có, nhưng request tổng hợp thành công có thể che tín hiệu của user thật. Nó cũng chỉ tổng hợp được một phần nhỏ các loại request (https://sre.google/workbook/alerting-on-slos/). Vì vậy nên xem riêng tỉ lệ lỗi của traffic thật.",
         },
         {
-          t: "**Script giữ secret ngoài code** và chỉ gọi endpoint bạn kiểm soát, bằng account test.",
-          why: "Code canary gửi dạng zip hiện trong log CloudTrail; AWS khuyên lưu secret ở Secrets Manager và dùng IAM role hẹp. Kết quả chạy chứa URL, header, body, nên dùng `restrictedUrlParameters` để che tham số nhạy cảm (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/servicelens_canaries_security.html).",
+          t: "**Script giữ secret ngoài code** và chỉ gọi endpoint bạn kiểm soát.",
+          why: "Code canary gửi dạng zip hiện trong log CloudTrail; AWS khuyên lưu secret ở Secrets Manager và dùng IAM role hẹp. Log của canary ghi URL request, nên dùng `restrictedUrlParameters` để che tham số nhạy cảm; header và body mặc định không được ghi (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/servicelens_canaries_security.html).",
         },
       ],
     },
   ],
   tips: [
     "Nêu probe khi hỏi monitoring: nó bắt DNS, TLS, LB hỏng mà metric bên trong không thấy.",
-    "Nói rõ page khi probe lỗi từ nhiều vị trí, và probe là SLI riêng, không cộng vào traffic thật.",
+    "Nói rõ page khi probe lỗi từ nhiều vị trí, và xem riêng lỗi của traffic thật để probe không che nó.",
   ],
   cards: [
     [
