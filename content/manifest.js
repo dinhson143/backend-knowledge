@@ -217,6 +217,7 @@
     "content/topics/cloud/k8s-rightsizing.js",
     "content/topics/cloud/k8s-troubleshooting.js",
     "content/topics/cloud/k8s-security.js",
+    "content/topics/cloud/k8s-secrets-delivery.js",
     "content/topics/cloud/k8s-scheduling.js",
     "content/topics/cloud/image-delivery.js",
     "content/topics/cloud/helm-kustomize.js",
