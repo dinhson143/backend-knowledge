@@ -79,7 +79,6 @@ BK.topic({
     ],
   },
   tips: [
-    "Vẽ đủ ba khúc: client tới server kết nối, server tới Pub/Sub, và kho bền cho client bắt kịp.",
     "Tách tầng giữ kết nối khỏi tầng nghiệp vụ để scale riêng và deploy nghiệp vụ không làm rớt kết nối.",
   ],
   cards: [
