@@ -135,7 +135,7 @@ window.ROADMAP = [
     parts: [
       { id: "dsa.complexity", title: "Độ phức tạp", topics: ["bigo", "dsa-recursion", "math-probability"] },
       { id: "dsa.ds", title: "Cấu trúc dữ liệu", topics: ["ds", "dsa-arrays-hashing", "dsa-linked-list", "dsa-stack-monotonic", "dsa-heap-topk", "dsa-trees", "dsa-trie", "dsa-design-ds"] },
-      { id: "dsa.algo", title: "Thuật toán", topics: ["algo", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-sum", "dsa-sorting", "dsa-binary-search-answer", "dsa-intervals", "dsa-greedy", "dsa-backtracking", "dsa-graphs", "dsa-dp"] },
+      { id: "dsa.algo", title: "Thuật toán", topics: ["algo", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-sum", "dsa-sorting", "dsa-binary-search-answer", "dsa-intervals", "dsa-greedy", "dsa-backtracking", "dsa-graphs", "dsa-bit-manipulation", "dsa-dp"] },
     ] },
 ];
 
