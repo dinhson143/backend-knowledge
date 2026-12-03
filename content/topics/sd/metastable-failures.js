@@ -54,12 +54,12 @@ BK.topic({
         why: "Hit rate 90% cho DB 300 QPS phục vụ được 3.000 QPS. Mất cache thì query vào DB gấp 10 lần. Read-through cache có timeout rộng nên vẫn nạp dần và hit rate tăng trở lại.",
       },
       {
-        cells: ["Xử lý lỗi đắt", "Đường lỗi tốn CPU, I/O hơn đường thành công", "Đường lỗi rẻ: log lấy mẫu, không gọi thêm"],
-        why: "Đường lỗi thường viết cho dễ debug: lấy stack trace, tra DNS tên client, ghi đĩa, gửi log tập trung. Hết tài nguyên thì xử lý lỗi càng làm thiếu thêm.",
+        cells: ["Xử lý lỗi đắt", "Đường lỗi tốn CPU, I/O hơn đường thành công", "Giảm tải ngay; về lâu dài làm đường lỗi rẻ"],
+        why: "Đường lỗi thường viết cho dễ debug: lấy stack trace, tra DNS tên client, ghi đĩa, gửi log tập trung. Hết tài nguyên thì xử lý lỗi càng làm thiếu thêm. Bronson nói cách tức thời duy nhất là giảm tải; đường lỗi rẻ thì vòng này yếu đi.",
       },
       {
-        cells: ["GC trong lúc quá tải", "Hàng đợi dài giữ nhiều object, GC chạy nhiều, xử lý chậm hơn", "Giới hạn hàng đợi, bỏ request quá hạn"],
-        why: "Huang và cộng sự mô tả sự cố ở Twitter: hàng đợi dài tăng áp lực bộ nhớ và việc mark-and-sweep, job chậm đi nên hàng đợi càng dài. Đây là loại khuếch đại do giảm năng lực, khác loại do tăng tải như retry.",
+        cells: ["GC trong lúc quá tải", "Hàng đợi dài giữ nhiều object, GC chạy nhiều, xử lý chậm hơn", "Load shedding sâu, xuống dưới tải lúc bình thường"],
+        why: "Huang và cộng sự mô tả sự cố ở Twitter: hàng đợi dài tăng áp lực bộ nhớ và việc mark-and-sweep, job chậm đi nên hàng đợi càng dài. Khi load shedding, tải đã thấp hơn lúc trước sự cố hơn 20% mà GC vẫn bận hơn bình thường. Đây là khuếch đại do giảm năng lực, khác loại do tăng tải như retry.",
       },
     ],
   },

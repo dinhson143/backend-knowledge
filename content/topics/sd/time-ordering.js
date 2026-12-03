@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Lamport clock", "Thứ tự toàn phần khớp nhân quả", "Không nhận ra hai sự kiện đồng thời"],
-        why: "Mỗi sự kiện tăng bộ đếm; nhận message thì lấy max của mình và của người gửi rồi cộng một. A xảy ra trước B thì số của A nhỏ hơn, chiều ngược lại không đúng (https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/).",
+        why: "Mỗi process tăng bộ đếm giữa hai sự kiện; message mang timestamp, bên nhận đặt bộ đếm lớn hơn timestamp đó. A xảy ra trước B thì số của A nhỏ hơn, chiều ngược lại không đúng (https://lamport.azurewebsites.net/pubs/time-clocks.pdf).",
       },
       {
         cells: ["Vector clock", "Phát hiện hai ghi đồng thời", "Kích thước tăng theo số node"],
@@ -50,14 +50,14 @@ BK.topic({
     },
     {
       t: "**NTP thường slew, đôi khi step** — giờ có thể nhảy, nhất là lúc máy vừa khởi động.",
-      why: "chrony mặc định chỉnh dần bằng cách tăng giảm tốc độ đồng hồ; `makestep 0.1 3` cho phép nhảy thẳng khi lệch quá 0,1 giây trong ba lần cập nhật đầu (https://chrony-project.org/doc/4.6/chrony.conf.html). Tốc độ slew tối đa mặc định là 83333 ppm, nên trong lúc slew khoảng đo bằng wall clock cũng sai.",
+      why: "chrony mặc định chỉnh dần bằng cách tăng giảm tốc độ đồng hồ; `makestep 0.1 3` cho phép nhảy thẳng khi lệch quá 0,1 giây trong ba lần cập nhật đầu (https://chrony-project.org/doc/4.6/chrony.conf.html). Slew đổi tốc độ đồng hồ, nên `CLOCK_MONOTONIC` cũng chịu; chỉ `CLOCK_MONOTONIC_RAW` không bị chỉnh tần số (https://man7.org/linux/man-pages/man2/clock_gettime.2.html).",
     },
     {
       t: "**Không dùng timestamp để quyết định ghi nào thắng giữa nhiều máy** khi mất ghi là không chấp nhận được.",
       why: "Máy chạy nhanh vài chục ms luôn thắng, dù nó ghi trước theo thời gian thật. Last-write-wins dựa trên giờ máy âm thầm bỏ ghi; xem `crdt-conflict-resolution`. Cần thứ tự chắc thì để một nơi cấp số: sequence, offset Kafka, revision etcd.",
     },
     {
-      t: "**HLC cần node tự loại khi lệch giờ quá ngưỡng**, không chỉ cảnh báo.",
+      t: "**CockroachDB cho node tự dừng khi lệch giờ quá ngưỡng**, vì HLC chỉ đúng khi độ lệch có giới hạn.",
       why: "CockroachDB cho node crash ngay khi thấy đồng hồ mình lệch với ít nhất nửa cụm quá 80% max offset. Lệch vượt cấu hình có thể làm hỏng linearizability của một key giữa các transaction nhân quả. Đọc gặp giá trị trong vùng không chắc thì đẩy timestamp lên và có thể phải retry (https://docs.cockroachlabs.com/docs/stable/architecture/transaction-layer).",
     },
     {
@@ -65,8 +65,8 @@ BK.topic({
       why: "Google smear tuyến tính trưa tới trưa UTC, tốc độ lệch khoảng 11,6 ppm, giờ smear lệch UTC tối đa gần 0,5 giây (https://developers.google.com/time/smear). AWS khuyên không trộn nguồn smear và không smear trong lúc có leap second (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html).",
     },
     {
-      t: "**Lease TTL cần biên an toàn** — chủ lease đo bằng monotonic và tự coi hết hạn sớm hơn bên cấp.",
-      why: "Hai máy đếm cùng một khoảng TTL bằng hai đồng hồ trôi khác tốc độ, cộng thêm GC pause. Vì vậy chủ lease có thể còn tin mình giữ lease khi bên cấp đã giao cho người khác. Biên an toàn giảm rủi ro; fencing token mới chặn hẳn ghi cũ, xem `dist-lock`.",
+      t: "**Lease TTL dựa vào đồng hồ** — GC pause hoặc đồng hồ nhảy làm hai process cùng tin mình giữ lease.",
+      why: "Process bị dừng lâu hơn TTL thì tỉnh dậy vẫn ghi như còn giữ lease, trong khi lease đã giao cho người khác. Kleppmann (2016) chỉ ra Redis khi đó tính hạn bằng `gettimeofday`, nên NTP step làm lease hết sớm hoặc muộn hơn dự tính (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Fencing token mới chặn ghi cũ, xem `dist-lock`.",
     },
   ],
   tips: [
