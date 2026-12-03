@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Metric", "Có vấn đề không, xu hướng?", "Số theo thời gian, gộp được", "Label `user_id` làm nổ time series"],
-        why: "Mỗi tổ hợp label là một chuỗi: 10 triệu user là 1 tỉ chuỗi. Prometheus khuyên không dùng label cho user id, email (https://prometheus.io/docs/practices/naming/).",
+        why: "Mỗi tổ hợp giá trị label là một time series: 10 triệu user thành ít nhất 10 triệu chuỗi, nhân thêm với các label khác. Prometheus khuyên không dùng label cho user id, email (https://prometheus.io/docs/practices/naming/).",
       },
       {
         cells: ["Trace", "Chậm ở service nào, bước nào?", "Cây span của một request", "Giữ 100% trace thì tốn bằng tải thật"],
@@ -57,15 +57,15 @@ BK.topic({
     },
     {
       t: "**Burn rate** — cảnh báo theo tốc độ tiêu budget: page khi tiêu **2% trong 1 giờ**, SLO 99.9%.",
-      why: "Còn page khi 5% trong 6 giờ (burn rate 6) và ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/). 0.02 × 720 giờ = 14.4, giữ tốc độ đó thì hết budget trong ~2 ngày. CPU 80% chỉ là nguyên nhân có thể, không chắc user bị ảnh hưởng.",
+      why: "Còn page khi 5% trong 6 giờ (burn rate 6) và ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/). 0.02 × 720 giờ = 14.4, giữ tốc độ đó thì hết budget trong ~2 ngày.",
     },
     {
       t: "**RED và USE** — RED đo service (Rate, Errors, Duration); USE đo tài nguyên (Utilization, Saturation, Errors).",
       why: "RED (https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) và USE (https://www.brendangregg.com/usemethod.html). RED cho biết **có** vấn đề, USE tìm **tài nguyên** gây ra. Dùng 70% vẫn có thể có queue dài.",
     },
     {
-      t: "**Tracing** — `traceparent` mang trace id qua service; **tail sampling** giữ được trace lỗi, head sampling rẻ nhưng sót.",
-      why: "W3C `traceparent` = `version-traceid-parentid-flags`, trace id 16 byte, parent id 8 byte. Tail sampling tốn RAM. Một service quên truyền header là trace đứt tại đó. Lúc bắt đầu chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi (https://opentelemetry.io/docs/concepts/sampling/).",
+      t: "**Tracing** — header `traceparent` mang trace id qua mọi service; một service quên truyền là trace đứt tại đó.",
+      why: "W3C `traceparent` = `version-traceid-parentid-flags`, trace id 16 byte, parent id 8 byte (https://www.w3.org/TR/trace-context/). Head và tail sampling: xem mục \"Trace qua hop bất đồng bộ\".",
     },
   ],
   sections: [
@@ -112,7 +112,7 @@ BK.topic({
       points: [
         {
           t: "**Label metric** — chỉ nhận giá trị ít, biết trước: route template, method, nhóm status.",
-          why: "Mỗi tổ hợp label là một time series. Prometheus khuyên giữ cardinality mỗi metric dưới 10 và xem lại nếu vượt 100 (https://prometheus.io/docs/practices/instrumentation/). Nổ series làm tốn RAM và query chậm.",
+          why: "Prometheus khuyên giữ cardinality mỗi metric dưới 10 và tìm cách khác nếu vượt 100 (https://prometheus.io/docs/practices/instrumentation/). Nổ series làm tốn RAM và query chậm.",
         },
         {
           t: "**Cấm trong metric label**: tenant id, user id, raw path, command id, trace id, nội dung exception.",
@@ -161,7 +161,7 @@ BK.topic({
         },
         {
           t: "**Sampling theo hai tầng**: head giữ theo span cha, collector tail sampling giữ lỗi và trace chậm.",
-          why: "Luật thường dùng: giữ mọi trace lỗi, mọi trace quá ngưỡng chậm, và tỉ lệ nhỏ phần còn lại. Dev lấy 100%, môi trường test tải tăng tỉ lệ theo đợt, production theo luật trên (https://opentelemetry.io/docs/concepts/sampling/).",
+          why: "Head sampling quyết định lúc bắt đầu, khi chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi. Tail sampling quyết định khi trace xong nên giữ được mọi trace lỗi và trace chậm, đổi lại collector phải giữ span trong RAM (https://opentelemetry.io/docs/concepts/sampling/).",
         },
       ],
     },
@@ -195,8 +195,8 @@ BK.topic({
       "Percentile không cộng được, nhất là khi tải mỗi máy khác nhau. Cộng bucket histogram rồi tính quantile.",
     ],
     [
-      "SLO 99.9% trong 30 ngày cho phép bao nhiêu phút lỗi?",
-      "0.1% × 43200 phút ≈ 43 phút.",
+      "Head sampling 1% có đủ để điều tra lỗi hiếm không?",
+      "Không: head quyết định trước khi biết trace lỗi nên chỉ giữ 1% trace lỗi. Dùng tail sampling ở collector để giữ mọi trace lỗi.",
     ],
     [
       "Vì sao cảnh báo theo burn rate tốt hơn CPU 80%?",
