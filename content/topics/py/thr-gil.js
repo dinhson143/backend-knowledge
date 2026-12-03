@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Cái giá khác nhau theo nguồn** — chậm tối đa 15% (PEP 779), 5–10% (What's New 3.14), 1–8% (HOWTO docs 3.15).",
-      why: "PEP 779 đặt ngưỡng chấp nhận chậm ≤ 15% và RAM ≤ 20%; hai tài liệu kia là số đo. Ba thời điểm đo khác nhau (https://peps.python.org/pep-0779/, https://docs.python.org/3/whatsnew/3.14.html, https://docs.python.org/3/howto/free-threading-python.html). Trả lời \"vài phần trăm\" kèm phiên bản.",
+      why: "PEP 779 đặt ngưỡng chấp nhận chậm ≤ 15% và RAM ≤ 20%; hai tài liệu kia là số đo ở hai thời điểm khác nhau (https://peps.python.org/pep-0779/, https://docs.python.org/3/whatsnew/3.14.html, https://docs.python.org/3/howto/free-threading-python.html). Trả lời \"vài phần trăm\" kèm phiên bản.",
     },
     {
       t: "**Kiểm tra bản đang chạy** — `sysconfig.get_config_var(\"Py_GIL_DISABLED\")` cho build, `sys._is_gil_enabled()` cho trạng thái thật. Ép bằng `PYTHON_GIL` hoặc `-X gil`.",
