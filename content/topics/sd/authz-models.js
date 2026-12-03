@@ -53,7 +53,7 @@ BK.topic({
       t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
       why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này, nhờ đó tránh được new enemy problem (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
-    "Quy mô bài báo: hơn hai nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
+    "Quy mô bài báo Zanzibar: hàng nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
   ],
   sections: [
     {
@@ -62,10 +62,6 @@ BK.topic({
         {
           t: "**Route → permission là contract**: bảng mà mỗi dòng gồm method, path pattern và permission cần có (hoặc `public`).",
           why: "Authz service chỉ so quyền của user với bảng, nên đổi quyền là sửa dữ liệu, không build lại. Route chưa khai báo thì từ chối (deny by default). Permission không nhét vào JWT vì đổi động và làm token phình. Pattern cụ thể như `/users/me` phải khớp trước `/users/{id}`.",
-        },
-        {
-          t: "**Gateway chỉ forward header danh tính do chính nó gắn** và xoá header cùng tên client gửi. Lỗi authz service thì từ chối (fail closed).",
-          why: "Backend tin header tenant và actor, nên client mà tự gửi được header đó là giả mạo được danh tính. Với Envoy ext_authz, `failure_mode_allow: false` là mặc định, bật `true` sẽ cho request qua khi authz service chết (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
         },
         {
           t: "**Cache quyết định authz với TTL ngắn**, nhưng trạng thái user (bị khoá hay không) vẫn kiểm mỗi request.",
@@ -95,17 +91,13 @@ BK.topic({
           t: "**Cache kết quả verify chữ ký**, nhưng kiểm trạng thái thu hồi của thiết bị ở mỗi request.",
           why: "Verify chữ ký bất đối xứng tốn CPU nên cache được; key cache phải gồm toàn bộ nội dung được ký. Cache luôn cả \"thiết bị hợp lệ\" thì thiết bị đã thu hồi vẫn gọi được tới hết TTL.",
         },
-        {
-          t: "**Route thiết bị bỏ qua luồng JWT** và backend tự verify; danh sách route bypass phải tường minh.",
-          why: "Hai loại client dùng hai cơ chế xác thực trên cùng gateway. Bypass là ngoại lệ có chủ đích; route mới không có trong danh sách thì phải đi đường JWT mặc định.",
-        },
       ],
     },
   ],
   tips: [
     {
       t: "Bắt đầu bằng RBAC; chuyển sang ReBAC khi quyền phụ thuộc quan hệ với từng tài nguyên.",
-      why: "RBAC đơn giản và đủ khi quyền chỉ phụ thuộc vai trò. Quyền theo quan hệ với từng tài nguyên làm số vai trò bùng nổ. Kiểm quyền ở gateway hay service: xem `auth`.",
+      why: "RBAC đơn giản và đủ khi quyền chỉ phụ thuộc vai trò. Quyền theo quan hệ với từng tài nguyên làm số vai trò bùng nổ. Kiểm quyền ở gateway hay service: xem Authentication & Authorization.",
     },
   ],
   cards: [
