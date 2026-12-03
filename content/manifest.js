@@ -383,6 +383,7 @@
     "content/problems/notification-service.js",
     "content/problems/chatgpt.js",
     "content/problems/price-tracker.js",
+    "content/problems/tinder.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
