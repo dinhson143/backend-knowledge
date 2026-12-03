@@ -7,7 +7,7 @@ BK.topic({
   needs: ["auth", "rate-limiting"],
   tldr: {
     t: "Kẻ tấn công đổi cách đếm để né giới hạn, nên phòng thủ **nhiều lớp**: giới hạn theo tài khoản và nguồn, MFA, chặn mật khẩu đã lộ, **phản hồi giống nhau**.",
-    why: "OWASP nói không biện pháp đơn lẻ nào đủ và MFA là biện pháp mạnh nhất chống phần lớn tấn công mật khẩu (https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html).",
+    why: "OWASP gọi MFA là biện pháp mạnh nhất chống phần lớn tấn công mật khẩu; các biện pháp khác riêng lẻ đều kém MFA nên cần xếp nhiều lớp (https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html).",
   },
   story: {
     problem: "Bot thử cặp email và mật khẩu rò rỉ qua hàng nghìn IP, mỗi IP vài lần nên rate limit theo IP không báo động.",
@@ -38,15 +38,15 @@ BK.topic({
     },
     {
       t: "**Chặn mật khẩu đã lộ và phổ biến khi đặt**, không áp quy tắc thành phần ký tự.",
-      why: "NIST yêu cầu so mật khẩu mới với danh sách chặn mật khẩu phổ biến hoặc đã lộ. NIST cấm quy tắc bắt trộn loại ký tự và đặt độ dài tối thiểu 15 cho mật khẩu đơn yếu tố (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/).",
+      why: "NIST yêu cầu so mật khẩu mới với danh sách chặn mật khẩu phổ biến hoặc đã lộ. NIST cấm quy tắc bắt trộn loại ký tự, đặt độ dài tối thiểu 15 cho mật khẩu đơn yếu tố và 8 khi mật khẩu chỉ là một phần của MFA (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/).",
     },
     {
       t: "**Làm chậm thay vì khoá cứng**: chờ tăng dần, CAPTCHA khi nghi ngờ.",
-      why: "NIST liệt kê chờ tăng dần, bot detection và kỹ thuật theo rủi ro là cách giảm thiệt hại của lockout (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/). Khoá cứng theo tài khoản cho kẻ tấn công cách khoá nạn nhân.",
+      why: "NIST liệt kê chờ tăng dần, bot detection và kỹ thuật theo rủi ro để giảm khả năng kẻ tấn công khoá người dùng thật (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/). Khoá cứng theo tài khoản cho kẻ tấn công cách khoá nạn nhân.",
     },
     {
       t: "**Login và reset trả cùng thông báo, cùng thời gian** dù tài khoản có tồn tại hay không.",
-      why: "OWASP yêu cầu thông báo giống nhau và thời gian phản hồi đồng đều, chẳng hạn xử lý bất đồng bộ hoặc chạy cùng một đường code (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html).",
+      why: "OWASP yêu cầu thông báo lỗi chung cho login, reset và khôi phục mật khẩu, không thoát sớm khi user không tồn tại (https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html). Với reset, thời gian phản hồi đồng đều nhờ xử lý bất đồng bộ hoặc chạy cùng một đường code (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html).",
     },
     {
       t: "**Token reset**: CSPRNG, đủ dài, gắn một user, dùng một lần, có hạn, giới hạn số yêu cầu mỗi tài khoản.",
@@ -61,7 +61,7 @@ BK.topic({
       code: {
         lang: "python",
         lines: [
-          "import hmac, time",
+          "import time",
           "",
           "DUMMY_HASH = hash_password(\"x\")",
           ["fails: dict[str, list[float]] = {}", "Thực tế dùng Redis; ở đây minh hoạ trong bộ nhớ."],
@@ -72,7 +72,7 @@ BK.topic({
           "    return len(fails[key])",
           "",
           "def login(email, ip, password, users):",
-          ["    if recent(f\"acct:{email}\") >= 10 or recent(f\"ip:{ip}\") >= 50:", "Hai khoá đếm: tài khoản và nguồn."],
+          ["    if recent(f\"acct:{email}\") >= 10 or recent(f\"ip:{ip}\") >= 50:", "Hai khoá đếm: tài khoản và nguồn. Ngưỡng 10, 50 và cửa sổ 900 giây chỉ là ví dụ."],
           ["        return \"429: thử lại sau\"", "Chậm lại, không báo tài khoản có tồn tại."],
           "    user = users.get(email)",
           ["    stored = user.pw_hash if user else DUMMY_HASH", "Luôn tốn một lần hash."],
@@ -90,7 +90,7 @@ BK.topic({
   tips: [
     {
       t: "Bị hỏi \"khoá sau 5 lần sai\", nêu rủi ro **khoá nạn nhân** rồi đề xuất làm chậm và MFA.",
-      why: "Khoá cứng theo tài khoản là một vector từ chối dịch vụ; NIST cho phép chờ tăng dần và kỹ thuật theo rủi ro thay cho khoá vĩnh viễn (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/).",
+      why: "Khoá cứng theo tài khoản là một vector từ chối dịch vụ. NIST vẫn đặt trần 100 lần sai nhưng gợi ý chờ tăng dần và kỹ thuật theo rủi ro để ít khoá nhầm người thật (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/).",
     },
   ],
   cards: [

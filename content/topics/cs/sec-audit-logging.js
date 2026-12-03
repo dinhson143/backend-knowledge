@@ -41,8 +41,8 @@ BK.topic({
       why: "OWASP mô tả cấu trúc when, where, who, what và một interaction id để nối các sự kiện liên quan (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Id tương quan nối với trace id ở topic observability.",
     },
     {
-      t: "**Không ghi**: mật khẩu, session id, access token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm.",
-      why: "Log thường có nhiều người đọc hơn database; OWASP dặn che, băm hoặc giả danh hoá dữ liệu cần ghi và không ghi query nhạy cảm trong URL (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
+      t: "**Không ghi nguyên văn**: mật khẩu, session id, access token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm.",
+      why: "OWASP dặn bỏ, che, băm hoặc mã hoá các giá trị này trước khi ghi, giả danh hoá dữ liệu cá nhân và xoá tham số nhạy cảm trong URL (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
     },
     {
       t: "**Chống log injection**: dùng định dạng có cấu trúc (JSON) và mã hoá giá trị người dùng nhập.",
@@ -94,7 +94,7 @@ BK.topic({
   ],
   cards: [
     ["Audit log cần những trường nào?", "Khi nào, ở đâu, ai, làm gì lên đối tượng nào, kết quả, cộng id tương quan."],
-    ["Những gì tuyệt đối không ghi vào log?", "Mật khẩu, session id, token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm chưa che."],
+    ["Những gì không được ghi nguyên văn vào log?", "Mật khẩu, session id, token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm chưa che."],
     ["Làm sao biết log bị sửa?", "Gửi sang nơi ghi một chiều, dùng chuỗi băm hoặc chữ ký, và cảnh báo khi log ngừng hoặc mất bản ghi."],
   ],
 });
