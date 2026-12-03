@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Message ordering", "FIFO chỉ đảm bảo thứ tự trong một partition hoặc message group."],
-            why: "Partition key quyết định nhóm message nào giữ thứ tự với nhau, nên event cùng order phải chung partition key hoặc message group id.",
+            why: "Partition key quyết định nhóm message nào giữ thứ tự với nhau, nên event cùng order phải chung partition key hoặc message group id. Xem Message Ordering.",
           },
           {
             cells: ["Partition", "P partition cho tối đa P consumer cùng group chạy song song."],
