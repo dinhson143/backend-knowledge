@@ -207,7 +207,6 @@ BK.problem({
           t: "Mỗi user có một sorted set post id, điểm là thời điểm đăng.",
           why: "Chỉ lưu id nên sửa hoặc xoá bài không phải cập nhật nhiều feed. Đọc feed là một lần lấy list rồi batch-get nội dung.",
         },
-        "Phân trang bằng cursor theo `(timestamp, postId)`, không dùng OFFSET.",
       ],
     },
     {
@@ -220,7 +219,7 @@ BK.problem({
         },
         {
           t: "Worker gom nhiều `ZADD` vào một pipeline gửi cùng lúc.",
-          why: "Pipelining gói nhiều lệnh vào một round trip và giảm lượng system call (https://redis.io/faq/doc/1mebipyp1e/performance-tuning-best-practices). Trên Redis Cluster pipeline vẫn tốn một round trip cho mỗi shard.",
+          why: "Pipelining gói nhiều lệnh vào một round trip và giảm lượng system call (https://redis.io/faq/doc/1mebipyp1e/performance-tuning-best-practices).",
         },
         "Chỉ giữ feed trong cache cho user hoạt động gần đây; feed của người ngủ đông hết hạn.",
         "Shard Redis theo `userId`; một feed không bao giờ phải nằm trên hai node.",

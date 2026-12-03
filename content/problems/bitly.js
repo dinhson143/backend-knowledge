@@ -229,7 +229,7 @@ BK.problem({
       points: [
         {
           t: "Kiểm URL đích với danh sách link độc trước khi tạo, và quét lại link cũ định kỳ.",
-          why: "Google Safe Browsing Lookup API nhận tối đa 500 URL mỗi lần và chỉ cho dùng phi thương mại. Dịch vụ thương mại dùng Web Risk API (https://developers.google.com/safe-browsing/v4/lookup-api).",
+          why: "Google Safe Browsing Lookup API nhận tối đa 500 URL mỗi lần (https://developers.google.com/safe-browsing/v4/lookup-api). Safe Browsing chỉ cho dùng phi thương mại; dịch vụ thương mại dùng Web Risk (https://developers.google.com/safe-browsing/v4/usage-limits).",
         },
         "Giới hạn số link tạo theo API key và theo IP để bot không tạo hàng triệu link rác.",
         "Chặn đích trỏ về chính domain rút gọn và giữ danh sách alias dành riêng như `api`, `admin`.",
