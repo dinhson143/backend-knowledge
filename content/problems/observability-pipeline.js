@@ -75,17 +75,17 @@ BK.problem({
               ["app", "agent", "OTLP span A"],
               ["app", "agent", "log JSON trace_id=ab12"],
             ],
-            detail: "Span A gửi tới agent cục bộ trên cùng node, không đi qua mạng tới backend. Message mang `traceparent` để consumer nối tiếp cùng trace id (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
+            detail: "Span A gửi tới agent cục bộ trên cùng node, không đi qua mạng tới backend. Message mang context (`traceparent`) để consumer nối span của mình về span producer (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
           },
           {
-            note: "Worker lấy message, **extract context** và tạo span con.",
-            msgs: [["app", "agent", "OTLP span B (cùng ab12)"]],
-            detail: "Không extract thì worker mở trace mới và trace đứt ở queue, đúng chỗ khó debug nhất. Span name dùng template, không dùng id thật.",
+            note: "Worker lấy message, **extract context** và tạo span nối về span A.",
+            msgs: [["app", "agent", "OTLP span B (nối ab12)"]],
+            detail: "OpenTelemetry mặc định dùng span link; span con chỉ là tuỳ chọn khi xử lý từng message. Không extract thì span của worker không nối được về producer và trace đứt ở queue, đúng chỗ khó debug nhất. Span name dùng template, không dùng id thật.",
           },
           {
             note: "Agent đẩy lên **gateway**; gateway gom đủ span của trace rồi mới quyết định giữ.",
             msgs: [["agent", "gw", "span A,B"]],
-            detail: "Tail sampling cần thấy cả trace, nên mọi span cùng trace id phải tới cùng một gateway (định tuyến theo trace id). Chờ đủ span tốn bộ nhớ nên gateway có giới hạn thời gian chờ (https://opentelemetry.io/docs/concepts/sampling/).",
+            detail: "Tail sampling cần thấy cả trace, nên mọi span cùng trace id phải tới cùng một gateway, nhờ load-balancing exporter định tuyến theo trace id (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md). Chờ đủ span tốn bộ nhớ nên gateway có giới hạn thời gian chờ (https://opentelemetry.io/docs/concepts/sampling/).",
           },
           {
             note: "Trace có lỗi hoặc chậm thì **giữ**; trace bình thường chỉ giữ một tỉ lệ nhỏ.",
@@ -110,7 +110,7 @@ BK.problem({
             note: "Queue đệm giữ dữ liệu; collector giới hạn bộ nhớ và **bỏ có chủ đích** khi đầy.",
             msgs: [["gw", "buf", "đẩy vào đệm", "warn"]],
             set: { buf: "đang đầy dần" },
-            detail: "Collector có `memory_limiter` để từ chối dữ liệu mới trước khi hết RAM, và hàng đợi gửi có kích thước hữu hạn (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Bỏ log là chấp nhận được, app chết thì không.",
+            detail: "Collector có `memory_limiter` để từ chối dữ liệu mới trước khi hết RAM, (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Hàng đợi gửi của exporter có kích thước hữu hạn, đầy thì bỏ dữ liệu (https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md). Bỏ log là chấp nhận được, app chết thì không.",
           },
           {
             note: "Backend hồi phục, đệm xả dần; dashboard đo độ trễ và số mẫu bị bỏ.",
@@ -166,7 +166,7 @@ BK.problem({
       points: [
         {
           t: "App ghi log JSON ra stdout, mở `/metrics`, gửi trace OTLP tới collector.",
-          why: "App không biết backend là gì nên đổi backend không phải sửa app. Kubernetes khuyến nghị ghi log ra stdout/stderr để node agent thu thập (https://kubernetes.io/docs/concepts/cluster-administration/logging/).",
+          why: "App không biết backend là gì nên đổi backend không phải sửa app. Ghi stdout/stderr là cách phổ biến nhất trên Kubernetes, và agent chạy dạng DaemonSet trên mỗi node thu thập mà không phải sửa app (https://kubernetes.io/docs/concepts/cluster-administration/logging/).",
         },
         "Mỗi dòng log có `trace_id`, `service`, `env` để nhảy từ log sang trace.",
         "Dashboard RED (rate, errors, duration) theo route template, không theo đường dẫn thật.",
@@ -178,7 +178,7 @@ BK.problem({
       points: [
         {
           t: "Tách agent cục bộ (mỗi node) khỏi gateway collector (gom và lấy mẫu).",
-          why: "Agent nhận nhanh để app không chờ. Gateway làm việc cần nhìn toàn cục như tail sampling, định tuyến theo trace id để mọi span cùng trace tới cùng instance.",
+          why: "Agent nhận nhanh để app không chờ. Gateway làm việc cần nhìn toàn cục như tail sampling, định tuyến theo trace id để mọi span cùng trace tới cùng instance (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md).",
         },
         {
           t: "Tail sampling: giữ mọi lỗi, mọi request chậm, vài phần trăm phần còn lại.",
@@ -198,7 +198,7 @@ BK.problem({
         },
         {
           t: "Trace đi xuyên queue bằng `traceparent` trong message.",
-          why: "Consumer extract context rồi tạo span con để trace không đứt ở hop bất đồng bộ (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
+          why: "Consumer extract context rồi tạo span link (hoặc span con khi xử lý từng message) về span producer để trace không đứt ở hop bất đồng bộ (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
         },
         "Exception bị bắt mà không ném lại vẫn phải ghi vào span và log, nếu không lỗi biến mất khỏi dashboard.",
         "Pipeline có metric của chính nó: số bản ghi bị bỏ, độ trễ app → backend, độ sâu đệm.",
