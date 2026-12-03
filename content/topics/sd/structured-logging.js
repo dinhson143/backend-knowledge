@@ -1,0 +1,155 @@
+BK.topic({
+  id: "structured-logging",
+  track: "sd",
+  section: "sd-core",
+  title: "Structured Logging: mức, chi phí, PII",
+  goal: "Chọn mức log, giữ log rẻ khi tải cao và chặn PII ngay trong code",
+  needs: ["observability"],
+  tldr: {
+    t: "Mỗi **mức log** gắn với một hành động. Log ở hot path phải **không chặn request** và không tốn khi tắt. PII bị chặn bằng **allow-list trường** ở nguồn; collector chỉ là lưới cuối.",
+    why: "Handler ghi file hay gửi mạng có thể chặn thread gọi, kể cả event loop (https://docs.python.org/3/howto/logging-cookbook.html). Che bằng regex ở collector chỉ bắt được mẫu đã biết; trường không được chọn thì không bao giờ rời process.",
+  },
+  story: {
+    problem: "Bật DEBUG khi sự cố, log tăng gấp chục lần, handler chặn request làm p99 tăng, và email khách nằm trong log.",
+    idea: "Định nghĩa mức theo hành động, ghi qua queue, định dạng lười, và chỉ log trường nằm trong allow-list.",
+    tradeoff: "Queue đầy thì phải chọn chặn request hay bỏ log; allow-list thì thêm trường mới phải sửa code.",
+  },
+  table: {
+    head: ["Mức", "Nghĩa", "Hành động", "Ở production"],
+    rows: [
+      {
+        cells: ["DEBUG", "Chi tiết chỉ cần khi chẩn đoán", "Dev đọc khi điều tra", "Tắt; bật tạm cho một logger"],
+        why: "Định nghĩa mức theo bảng \"When it's used\" của Python logging (https://docs.python.org/3/howto/logging.html). Mức mặc định của root logger là `WARNING`, nên `info` và `debug` không in nếu chưa cấu hình.",
+      },
+      {
+        cells: ["INFO", "Xác nhận hệ thống chạy đúng: request xong, job xong", "Không ai bị gọi dậy", "Bật; theo dõi khối lượng theo logger"],
+        why: "INFO là mức có nhiều dòng nhất khi chạy bình thường, nên quyết định phần lớn chi phí lưu trữ. Một dòng tổng kết mỗi request: xem Observability: log, metric, trace.",
+      },
+      {
+        cells: ["WARNING", "Bất thường nhưng phần mềm vẫn chạy đúng, ví dụ đĩa sắp đầy", "Xem trong giờ làm việc", "Bật"],
+        why: "Python ví dụ WARNING bằng \"disk space low\": chưa hỏng gì nhưng sắp có vấn đề (https://docs.python.org/3/howto/logging.html). Retry thành công ở lần hai thường là WARNING, không phải ERROR.",
+      },
+      {
+        cells: ["ERROR", "Một chức năng không làm được", "Đếm bằng metric, cảnh báo theo tỉ lệ", "Bật"],
+        why: "Một dòng ERROR không nên tự page người trực: cảnh báo đi từ metric và SLO. ERROR cho lỗi phía client như validate sai làm nhiễu, vì service vẫn chạy đúng.",
+      },
+      {
+        cells: ["CRITICAL / FATAL", "Chương trình có thể không chạy tiếp", "Xử lý ngay", "Bật"],
+        why: "OpenTelemetry quy mọi thư viện về `SeverityNumber`: 1–4 TRACE, 5–8 DEBUG, 9–12 INFO, 13–16 WARN, 17–20 ERROR, 21–24 FATAL (https://opentelemetry.io/docs/specs/otel/logs/data-model/). Nhờ đó lọc theo mức được dù service viết bằng nhiều ngôn ngữ.",
+      },
+    ],
+  },
+  sections: [
+    {
+      title: "Chi phí log khi tải cao",
+      points: [
+        {
+          t: "**Định dạng lười**: truyền tham số `logger.debug(\"x %s\", v)` thay vì f-string; tham số đắt thì bọc `isEnabledFor`.",
+          why: "Python hoãn định dạng chuỗi tới khi chắc chắn ghi, nhưng vẫn tính tham số trước khi gọi (https://docs.python.org/3/howto/logging.html#optimization). SLF4J dùng `{}` cùng lý do: câu log bị tắt không tốn công nối chuỗi (https://www.slf4j.org/faq.html#logging_performance).",
+        },
+        {
+          t: "**Ghi log qua queue**: thread của request chỉ đẩy vào `QueueHandler`, một thread riêng chạy handler chậm.",
+          why: "Docs Python nêu handler gửi email, socket, thậm chí DNS lookup có thể chặn; trong code async, cả handler file cũng chặn event loop (https://docs.python.org/3/howto/logging-cookbook.html). `QueueListener` chạy handler thật ở thread riêng.",
+        },
+        {
+          t: "**Queue log đầy thì phải chọn**: chặn thread gọi hay bỏ bớt log, và mặc định của thư viện đã chọn sẵn.",
+          why: "Logback `AsyncAppender`: queue 256 sự kiện; đầy 80% thì bỏ TRACE, DEBUG, INFO; đầy hẳn thì chặn thread gọi vì `neverBlock` mặc định là `false` (https://logback.qos.ch/manual/appenders-async-sift.html). Python `QueueHandler` gặp queue có giới hạn đầy thì gọi `handleError`.",
+        },
+        {
+          t: "**Tắt thông tin caller** (file, dòng, hàm) ở hot path nếu không cần.",
+          why: "Logback để `includeCallerData` mặc định `false` vì lấy caller data đắt (https://logback.qos.ch/manual/appenders-async-sift.html). Python cho tắt bằng `logging._srcfile = None` để tránh `sys._getframe()` (https://docs.python.org/3/howto/logging.html#optimization).",
+        },
+        {
+          t: "**Sampling log lặp lại**: giữ N dòng đầu mỗi giây cho cùng mức và message, sau đó chỉ giữ một phần.",
+          why: "Zap bật sampling 100:100 trong cấu hình production: sau 100 dòng cùng mức và message trong một giây, chỉ giữ mỗi dòng thứ 100 (https://pkg.go.dev/go.uber.org/zap). Một lỗi lặp trong vòng lặp không còn đè lên mọi log khác.",
+        },
+      ],
+    },
+    {
+      title: "Chặn PII trong code",
+      points: [
+        {
+          t: "**Allow-list trường**: hàm log chỉ nhận key đã duyệt, không nhận cả object.",
+          why: "`log.info(user)` in mọi trường mà `__repr__` hoặc serializer có, kể cả trường thêm sau này. Allow-list làm trường mới mặc định không vào log. OpenTelemetry khuyên chỉ thu dữ liệu phục vụ observability (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
+        },
+        {
+          t: "**Đánh dấu trường nhạy cảm ngay ở model**, ví dụ dataclass `field(repr=False)`.",
+          why: "Trường có `repr=False` không xuất hiện trong `__repr__` sinh tự động, nên traceback hay log vô tình in object cũng không lộ (https://docs.python.org/3/library/dataclasses.html#dataclasses.field).",
+        },
+        {
+          t: "**Che query string**: log route template và bỏ tham số nhạy cảm khỏi URL.",
+          why: "OWASP dặn xoá tham số nhạy cảm trong URL trước khi ghi (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Token reset mật khẩu hay email thường nằm trong query string của access log.",
+        },
+        {
+          t: "**Hash không phải ẩn danh** khi không gian giá trị nhỏ như user id số hay số điện thoại.",
+          why: "OpenTelemetry cảnh báo hash đảo ngược được trên thực tế khi đầu vào nhỏ và đoán được; cân nhắc cắt bớt hoặc bỏ hẳn (https://opentelemetry.io/docs/security/handling-sensitive-data/). Cần nối các dòng log thì dùng keyed hash với key giữ bí mật.",
+        },
+        {
+          t: "**Collector redaction là lưới cuối**: processor xoá attribute ngoài allow-list trước khi lưu.",
+          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric không nằm trong danh sách cho phép (https://opentelemetry.io/docs/security/handling-sensitive-data/). Nó không bắt được PII nằm trong message tự do, nên vẫn phải chặn ở code.",
+        },
+      ],
+    },
+    {
+      title: "Ví dụ: log JSON qua queue, giữ request id (Python)",
+      code: {
+        lang: "python",
+        lines: [
+          "import contextvars, json, logging, queue",
+          "from logging.handlers import QueueHandler, QueueListener",
+          "",
+          "request_id = contextvars.ContextVar(\"request_id\", default=\"-\")",
+          ["ALLOWED = {\"order_id\", \"status\", \"duration_ms\"}", "Allow-list trường được ghi."],
+          "",
+          "def add_context(record):",
+          ["    record.request_id = request_id.get()", "Chạy ở thread gọi, nên còn context."],
+          "    return True",
+          "",
+          "class JsonFormatter(logging.Formatter):",
+          "    def format(self, r):",
+          "        doc = {\"level\": r.levelname, \"msg\": r.getMessage(),",
+          ["               \"request_id\": r.request_id}", "Đọc `request_id.get()` ở đây thì ra `-`: formatter chạy ở thread listener."],
+          "        doc.update({k: v for k, v in getattr(r, \"fields\", {}).items()",
+          "                    if k in ALLOWED})",
+          "        return json.dumps(doc, ensure_ascii=False)",
+          "",
+          ["q = queue.Queue(10_000)", "Có giới hạn: đầy thì `handleError`, không ăn hết RAM."],
+          "out = logging.StreamHandler()",
+          "out.setFormatter(JsonFormatter())",
+          ["listener = QueueListener(q, out)", "Thread riêng làm I/O."],
+          "qh = QueueHandler(q)",
+          "qh.addFilter(add_context)",
+          "log = logging.getLogger(\"orders\")",
+          "log.addHandler(qh)",
+          "log.setLevel(logging.INFO)",
+          "",
+          "listener.start()",
+          "request_id.set(\"req-42\")",
+          ["log.info(\"order paid\", extra={\"fields\": {\"order_id\": 7, \"email\": \"a@b.c\"}})", "In `{\"level\": \"INFO\", \"msg\": \"order paid\", \"request_id\": \"req-42\", \"order_id\": 7}`."],
+          ["log.debug(\"cart %s\", list(range(10**6)))", "Không in, nhưng vẫn dựng list một triệu phần tử."],
+          ["if log.isEnabledFor(logging.DEBUG):", "Chặn từ trước khi tính tham số."],
+          "    log.debug(\"cart %s\", list(range(10**6)))",
+          ["listener.stop()", "Xả queue trước khi thoát; đo trên CPython 3.14.6."],
+        ],
+      },
+    },
+  ],
+  tips: [
+    "Hỏi \"log gì\" thì trả lời theo hành động: mức nào gọi ai dậy, mức nào chỉ để điều tra.",
+    "Nói rõ queue log đầy thì chặn hay bỏ; đây là đánh đổi giữa latency và mất log.",
+  ],
+  cards: [
+    [
+      "Vì sao `logger.debug(f\"... {big}\")` vẫn tốn khi DEBUG đã tắt?",
+      "f-string được tính trước khi gọi hàm. Truyền tham số `%s` để hoãn định dạng; tham số đắt thì bọc `isEnabledFor`.",
+    ],
+    [
+      "Logback `AsyncAppender` mặc định làm gì khi queue gần đầy và đầy hẳn?",
+      "Đầy 80% thì bỏ TRACE, DEBUG, INFO; đầy hẳn thì chặn thread gọi, trừ khi bật `neverBlock`.",
+    ],
+    [
+      "Vì sao không chỉ dựa vào redaction ở collector?",
+      "Collector chỉ xoá attribute ngoài allow-list hoặc khớp mẫu đã biết; PII trong message tự do vẫn lọt. Chặn ở code bằng allow-list trường.",
+    ],
+  ],
+});
