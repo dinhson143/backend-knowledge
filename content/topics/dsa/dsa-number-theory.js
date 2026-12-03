@@ -6,8 +6,8 @@ BK.topic({
   goal: "Dùng GCD, sàng nguyên tố, lũy thừa nhanh và nghịch đảo modulo cho bài đếm lớn",
   needs: ["dsa-recursion"],
   tldr: {
-    t: "Năm công cụ hay gặp: GCD theo Euclid, sàng Eratosthenes, lấy **mod 10⁹+7** sau mỗi phép, **lũy thừa nhanh** O(log e), và **nghịch đảo modulo** để chia khi đã lấy mod.",
-    why: "Đề đếm tổ hợp thường có kết quả cỡ hàng trăm chữ số nên yêu cầu trả về theo mod 10⁹+7. Phép cộng, trừ, nhân giữ đúng khi lấy mod từng bước; phép chia thì không, nên phải nhân với nghịch đảo (https://cp-algorithms.com/algebra/module-inverse.html).",
+    t: "Năm công cụ: GCD, sieve (sàng Eratosthenes), lấy **mod 10⁹+7** từng bước, **binary exponentiation** (lũy thừa nhanh) O(log e), và **modular inverse** (nghịch đảo modulo) để chia khi đã lấy mod.",
+    why: "Khi đáp án vượt xa int 64 bit, đề yêu cầu trả kết quả theo mod, hay gặp nhất là 10⁹+7. Phép cộng, trừ, nhân giữ đúng khi lấy mod từng bước; phép chia thì không, nên phải nhân với nghịch đảo (https://cp-algorithms.com/algebra/module-inverse.html).",
   },
   story: {
     problem: "Đếm số cách rồi chia cho `k!` sau khi đã lấy mod cho kết quả sai, vì `(a % m) // b` khác `(a // b) % m`.",
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Ước chung lớn nhất, rút gọn phân số, chu kỳ lặp", "`math.gcd`, `math.lcm`, hoặc Euclid tự viết", "O(log min(a, b))"],
-        why: "Mỗi bước thay `(a, b)` bằng `(b, a % b)`; trường hợp xấu nhất là hai số Fibonacci liên tiếp (https://cp-algorithms.com/algebra/euclid-algorithm.html). `math.gcd` có từ 3.5, nhận nhiều đối số từ 3.9; `math.lcm` có từ 3.9 (https://docs.python.org/3/library/math.html).",
+        why: "Mỗi bước thay `(a, b)` bằng `(b, a % b)`; trường hợp xấu nhất là hai số Fibonacci liên tiếp (https://cp-algorithms.com/algebra/euclid-algorithm.html). `math.gcd` có từ 3.5, nhận nhiều đối số từ 3.9; `math.lcm` có từ 3.9; từ 3.15 các tên này là alias của module `math.integer`, vẫn dùng được (https://docs.python.org/3/library/math.html).",
       },
       {
         cells: ["Đếm hoặc liệt kê số nguyên tố đến n", "Sàng Eratosthenes", "O(n log log n) thời gian, O(n) bộ nhớ"],
@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["Lũy thừa với số mũ tới 10¹⁸", "`pow(a, e, m)` hoặc bình phương liên tiếp", "O(log e)"],
-        why: "Dạng ba đối số tính nhanh hơn `pow(a, e) % m` (https://docs.python.org/3/library/functions.html#pow). Tự viết thì duyệt bit của e từ thấp lên; bản đệ quy chia đôi ở topic Đệ quy.",
+        why: "Dạng ba đối số tính nhanh hơn `pow(a, e) % m` (https://docs.python.org/3/library/functions.html#pow). Tự viết thì duyệt bit của e từ thấp lên; bản đệ quy chia đôi nằm ở topic khác. Xem Đệ quy.",
       },
       {
         cells: ["Chia khi đã lấy mod, tính `C(n, k) % MOD`", "Nghịch đảo `pow(b, -1, MOD)` và bảng giai thừa", "O(n) dựng, O(1) mỗi lần hỏi"],
@@ -121,7 +121,7 @@ BK.topic({
       points: [
         { t: "**Chia sau khi đã lấy mod** bằng `//`.", why: "`(a % m) // b` không bằng `(a // b) % m`, vì phần bị mod đã mất. Nhân với `pow(b, -1, m)` thay cho chia." },
         { t: "**Chỉ lấy mod ở cuối** trong vòng lặp dài.", why: "Python không tràn nên kết quả vẫn đúng, nhưng số lớn hàng nghìn chữ số làm mỗi phép nhân chậm dần. Lấy mod sau mỗi phép giữ mọi tích trung gian ở cỡ 10¹⁸." },
-        { t: "**Kết quả âm sau phép trừ** khi port code từ Java hay C++.", why: "Trong Python, `%` với số chia dương luôn trả số không âm (https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations). Java và C++ giữ dấu số bị chia, nên phải viết `(a - b + m) % m`." },
+        { t: "**Kết quả âm sau phép trừ** khi port code sang Java.", why: "Trong Python, `%` với số chia dương luôn trả số không âm (https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations). Java `%` âm khi số bị chia âm (https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.3), nên phải viết `(a - b + m) % m`." },
         { t: "**Dùng Fermat khi m không nguyên tố.**", why: "`b ** (m - 2)` chỉ là nghịch đảo khi m nguyên tố. `pow(b, -1, m)` dùng được với mọi m, và báo `ValueError` khi `gcd(b, m) ≠ 1`." },
         { t: "**Sàng bắt đầu gạch từ `2 * i`** thay vì `i * i`.", why: "Vẫn đúng nhưng gạch thừa các bội đã bị số nguyên tố nhỏ hơn gạch rồi. Vòng ngoài cũng chỉ cần chạy tới √n." },
       ],

@@ -87,7 +87,7 @@ BK.topic({
       title: "Bài LeetCode tiêu biểu",
       points: [
         "**509. Fibonacci Number** (https://leetcode.com/problems/fibonacci-number/): so O(2ⁿ) với memo O(n).",
-        "**50. Pow(x, n)** (https://leetcode.com/problems/powx-n/): chia đôi, nhớ trường hợp n âm; bản theo mod xem Number Theory & Modular Arithmetic.",
+        { t: "**50. Pow(x, n)** (https://leetcode.com/problems/powx-n/): chia đôi, nhớ trường hợp n âm.", why: "Bài đếm lớn dùng cùng ý tưởng nhưng lấy mod sau mỗi phép nhân. Xem Number Theory & Modular Arithmetic." },
         "**21. Merge Two Sorted Lists** (https://leetcode.com/problems/merge-two-sorted-lists/): viết đệ quy rồi đổi sang vòng lặp.",
         "**394. Decode String** (https://leetcode.com/problems/decode-string/): ngoặc lồng nhau, đệ quy hoặc stack.",
       ],

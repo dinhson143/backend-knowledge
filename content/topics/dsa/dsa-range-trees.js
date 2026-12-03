@@ -35,11 +35,11 @@ BK.topic({
       },
       {
         cells: ["Cập nhật cả đoạn và hỏi cả đoạn", "Segment tree có lazy propagation", "O(log n) mỗi thao tác"],
-        why: "Lazy propagation ghi cập nhật ở node phủ cả đoạn và chỉ đẩy xuống con khi thao tác sau cần tới (https://cp-algorithms.com/data_structures/segment_tree.html). Hiếm gặp ở vòng phỏng vấn thường.",
+        why: "Lazy propagation ghi cập nhật ở node phủ cả đoạn và chỉ đẩy xuống con khi thao tác sau cần tới (https://cp-algorithms.com/data_structures/segment_tree.html).",
       },
       {
         cells: ["Đếm phần tử nhỏ hơn ở bên phải, đếm cặp nghịch thế", "Fenwick đếm trên rank sau khi nén giá trị", "O(n log n)"],
-        why: "Duyệt từ phải sang, hỏi số phần tử đã gặp có rank nhỏ hơn rồi thêm phần tử hiện tại. Nén giá trị về rank 0..k−1 để mảng đếm không phụ thuộc độ lớn giá trị.",
+        why: "Duyệt từ phải sang, hỏi số phần tử đã gặp có rank nhỏ hơn rồi thêm phần tử hiện tại. Nén giá trị (coordinate compression) về rank 0..k−1 để mảng đếm không phụ thuộc độ lớn giá trị.",
       },
     ],
   },
