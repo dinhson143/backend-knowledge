@@ -109,11 +109,10 @@ BK.topic({
   ],
   tips: [
     "Hỏi trước: dự đoán cần tươi cỡ nào và latency tối đa bao nhiêu; hai con số đó chọn batch hay online.",
-    "Nêu cả hai giá nút batching: kích thước batch tối đa và thời gian chờ tối đa, vì chúng đổi throughput lấy latency.",
   ],
   cards: [
     ["Feature lúc train và lúc serve lệch nhau thì sao?", "Đó là training-serving skew; chữa bằng chung code, chung định nghĩa feature và ghi feature lúc serve."],
     ["Batching request lên GPU đánh đổi gì?", "Throughput tăng nhờ dùng phần cứng tốt hơn, nhưng request đầu phải chờ batch đầy hoặc hết timeout."],
-    ["Rollout model mới an toàn thế nào?", "So với model cũ trước khi ra người dùng, thí nghiệm trên traffic thật, chỉ chốt khi metric không tệ đi."],
+    ["Online inference chậm, thêm server có chữa được không?", "Không chắc: thêm server tăng throughput, nhưng mỗi request vẫn tốn nguyên thời gian chạy model. Phải giảm độ phức tạp model hoặc chuyển sang batch."],
   ],
 });
