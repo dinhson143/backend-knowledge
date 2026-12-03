@@ -21,7 +21,7 @@ window.MIRO_GAPS = [
 window.ROADMAP = [
   { id: "s1", title: "Nền móng", goal: "Học xong bạn trình bày được một bài theo khung 6 bước và chọn giao thức, API, database cho bài đơn giản.",
     parts: [
-      { id: "s1.frame", title: "Khung trả lời", topics: ["delivery", "numbers"] },
+      { id: "s1.frame", title: "Khung trả lời", topics: ["delivery", "numbers", "capacity-estimation"] },
       { id: "s1.io", title: "Networking & API", topics: ["networking", "api-design", "lb-gateway-cdn", "auth", "authz-models", "rate-limiting"] },
       { id: "s1.data", title: "Database", topics: ["data-modeling", "core-db", "indexing", "db-isolation-anomalies", "nosql-data-modeling"] },
       { id: "s1.db-deep", title: "Đào sâu: Database Internals", optional: true, topics: ["db-query-tuning", "db-join-algorithms", "db-sql-handwriting", "storage-engines", "db-mvcc", "postgresql"] },
@@ -85,7 +85,7 @@ window.ROADMAP = [
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code", "code-deep-modules"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-flaky-tests", "code-debugging", "code-refactoring", "technical-debt", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
-      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc"] },
+      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc", "code-reading-codebase"] },
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
@@ -112,7 +112,7 @@ window.ROADMAP = [
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
-      { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "oncall-toil"] },
+      { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
