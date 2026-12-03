@@ -114,7 +114,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi import vòng: nói module vào `sys.modules` trước khi chạy xong, rồi đưa ba cách sửa: tách module, dời import, `TYPE_CHECKING`.",
     "CLI khởi động chậm: đo bằng `-X importtime` trước, rồi dời import nặng vào hàm hoặc dùng `lazy import` trên 3.15.",
   ],
   cards: [

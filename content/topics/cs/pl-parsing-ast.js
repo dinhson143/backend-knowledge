@@ -47,7 +47,7 @@ BK.topic({
       why: "Dùng `ast.dump` để xem cây mẫu khi tự thiết kế node.",
     },
     {
-      t: "`ast.literal_eval` không chạy code như `eval`, nhưng input nhỏ vẫn làm cạn bộ nhớ hoặc C stack; **không dùng** cho dữ liệu không tin cậy.",
+      t: "`ast.literal_eval` không chạy code như `eval`, nhưng input nhỏ vẫn làm cạn bộ nhớ hoặc C stack; **không dùng** cho dữ liệu không tin cậy (https://docs.python.org/3/library/ast.html).",
       why: "Parser đệ quy nào cũng vậy: ngoặc lồng rất sâu làm tràn stack. Giới hạn độ dài và độ sâu input.",
     },
   ],
@@ -102,7 +102,7 @@ BK.topic({
           "    if isinstance(node, int):",
           "        return node",
           "    op, a, b = node",
-          ["    return OPS[op](evaluate(a), evaluate(b))", "Chỉ tính phép cần dùng, nên `2 * 0` không chạm tới phép chia."],
+          ["    return OPS[op](evaluate(a), evaluate(b))", "Duyệt sau (post-order): tính hai cây con rồi mới áp toán tử."],
           "",
           "tree = Parser(\"2 + 3 * (4 - 1)\").expr()",
           ["print(tree)", "('+', 2, ('*', 3, ('-', 4, 1)))"],

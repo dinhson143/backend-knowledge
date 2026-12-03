@@ -117,7 +117,7 @@ BK.topic({
   points: [
     {
       t: "**Bao nhiêu worker?** — Gunicorn gợi ý bắt đầu `(2 × số core) + 1` rồi chỉnh theo đo; 4–12 worker thường đủ cho tải lớn.",
-      why: "Docs không giải thích công thức (https://gunicorn.org/design/). Quá nhiều worker thì tranh CPU và mỗi process tốn RAM một bản app.",
+      why: "Quá nhiều worker thì tranh CPU và mỗi process tốn RAM một bản app (https://gunicorn.org/design/).",
     },
     {
       t: "**Kubernetes: một process mỗi container**, scale bằng replica thay vì `--workers`.",
@@ -142,11 +142,9 @@ BK.topic({
     },
   ],
   tips: [
-    "Câu \"bao nhiêu worker\": `(2 × core) + 1` chỉ là điểm bắt đầu; chỉnh theo CPU, p99, hàng chờ, RAM, và hỏi lại app I/O-bound hay CPU-bound.",
-    "Tính connection DB phải nhân đủ: replica × worker × pool mỗi worker, so với `max_connections` của PostgreSQL.",
-  ],
+    "Câu \"bao nhiêu worker\": `(2 × core) + 1` chỉ là điểm bắt đầu; chỉnh theo CPU, p99, hàng chờ, RAM, và hỏi lại app I/O-bound hay CPU-bound.",  ],
   cards: [
-    ["Gunicorn nên chạy bao nhiêu worker?", "Bắt đầu `(2 × core) + 1`, chỉnh theo đo; trên Kubernetes thường 1 process mỗi container."],
+    ["Vì sao 4 worker `sync` vẫn xếp hàng khi CPU rảnh?", "Mỗi worker giữ một request suốt lúc chờ I/O. Cần thêm chỗ chờ (`gthread`, `gevent`, ASGI), không phải thêm process."],
     ["Một worker ASGI bị CPU-bound thì sao?", "Event loop bị chặn, mọi request của worker đứng chờ. Đẩy sang process pool hoặc job queue."],
     ["Lifespan startup chạy mấy lần khi có 4 worker?", "4 lần, mỗi process một pool riêng."],
   ],

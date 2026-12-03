@@ -54,10 +54,7 @@ BK.topic({
       t: "**`for` trên mảng NumPy chậm hơn trên list.** NumPy chỉ nhanh khi vòng lặp nằm trong NumPy.",
       why: "Mỗi phần tử bị bọc thành object Python khi lặp bằng `for`. Đo trên 3.14.6 cho 10⁶ phần tử: list khoảng 40 ms, mảng NumPy khoảng 80 ms, vectorize 0,5 ms.",
     },
-    {
-      t: "Gọi sang C tốn chi phí cố định mỗi lần; gọi cho từng phần tử nhỏ thì mất hết lợi. Gom lô, gọi một lần.",
-      why: "Cùng lý do NumPy cần phép toán trên cả mảng thay vì từng phần tử.",
-    },
+    "Gọi sang C tốn chi phí cố định mỗi lần; gọi cho từng phần tử nhỏ thì mất hết lợi. Gom lô, gọi một lần.",
     "Kết quả tính lại nhiều lần với cùng input: `functools.cache` (xem Decorators) thường rẻ hơn mọi cách tăng tốc khác.",
     {
       t: "**I/O-bound không cần tối ưu CPU.** Sửa query, batching, cache hoặc async.",
@@ -67,7 +64,6 @@ BK.topic({
       t: "Specializing adaptive interpreter chỉ tối ưu code \"nóng\" có kiểu ổn định; code quá động bị bỏ specialization.",
       why: "Interpreter thay thao tác chung bằng bản chuyên biệt khi thấy kiểu lặp lại (https://docs.python.org/3/whatsnew/3.11.html).",
     },
-    "CPU-bound trên bản có GIL: thread không chạy song song bytecode, dùng process hoặc extension nhả GIL (xem GIL & Free-threading).",
   ],
   sections: [
     {
@@ -110,12 +106,11 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Được hỏi vòng lặp 10⁸ phép tính: profile, đổi thuật toán, vectorize bằng NumPy, cuối cùng mới Cython hoặc Rust.", why: "Cần nhiều core thì chia process (`ProcessPoolExecutor`). Mỗi bậc xuống C thêm build và khó gỡ lỗi hơn." },
     { t: "Viết extension Rust khi profile chỉ ra một hàm CPU-bound chiếm phần lớn thời gian.", why: "Chỉ khi NumPy không biểu diễn được hàm đó; nếu được thì vectorize rẻ hơn." },
   ],
   cards: [
     ["Vì sao NumPy nhanh?", "Mảng cùng kiểu nằm liền trong bộ nhớ, vòng lặp chạy trong C biên dịch sẵn thay vì từng bytecode Python."],
-    ["Lặp `for` trên mảng NumPy có nhanh không?", "Không. Mỗi phần tử bị bọc thành object Python, còn chậm hơn list. Phải dùng phép toán trên cả mảng."],
+    ["Vì sao `sum(x * x for x in xs)` không nhanh hơn vòng `for`?", "Generator vẫn chạy bytecode cho từng phần tử. Builtin chỉ lợi khi việc của từng phần tử cũng chạy trong C."],
     ["Việc chờ DB chiếm 95% thời gian request thì tối ưu gì?", "Query, index, batching, cache hoặc async. Tăng tốc code Python không đổi được 95% đó."],
   ],
 });

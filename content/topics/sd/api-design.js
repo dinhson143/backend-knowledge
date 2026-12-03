@@ -38,7 +38,7 @@ BK.topic({
     },
     {
       t: "**Status code** — 5xx (nhất là 503) retry được; 4xx không retry, trừ 408 và 429. Đừng trả `200` kèm `{\"error\": ...}`.",
-      why: "401 thì đăng nhập lại, 403 thì đăng nhập lại vô ích. 429 và 503 thường kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4).",
+      why: "Client và proxy đọc status code để quyết định retry, nên lỗi bọc trong `200` sẽ bị coi là thành công. 429 và 503 thường kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4). 401 và 403: xem Authentication & Authorization.",
     },
     {
       t: "+ Việc dài trả **`202 Accepted`** kèm URL trạng thái để client poll. Sửa đồng thời dùng **ETag** + `If-Match`, bản đã đổi thì `412`.",
@@ -66,7 +66,6 @@ BK.topic({
       t: "Lấy `userId` từ token, đừng lấy từ body/path cho hành động của chính user.",
       why: "Token do server ký nên không giả được. Đổi id trong body thành của người khác là đọc được dữ liệu của họ (IDOR).",
     },
-    "Giải thích vì sao feed cập nhật liên tục cần cursor pagination, kèm trade-off: không nhảy thẳng tới trang 50.",
   ],
   cards: [
     [
@@ -74,8 +73,8 @@ BK.topic({
       "Mỗi resolver con gọi DB riêng: 1 query cha + N query con. DataLoader gom key trong một tick thành 1 query `WHERE id IN (...)`.",
     ],
     [
-      "Offset vs cursor pagination?",
-      "Offset nhảy trang được nhưng chậm ở offset lớn, lệch khi dữ liệu đổi. Cursor nhanh nhờ index, ổn định, không nhảy trang tuỳ ý.",
+      "Vì sao retry PUT an toàn còn POST thì không?",
+      "PUT idempotent: gửi lại cùng body cho cùng trạng thái. POST tạo mới mỗi lần, nên retry cần `Idempotency-Key` để server trả lại kết quả cũ.",
     ],
     [
       "Khi nào chọn gRPC thay REST?",

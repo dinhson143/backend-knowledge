@@ -33,8 +33,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Rẻ vì stack**: OS thread có stack cố định (Linux thường 2 MB), goroutine vài KB, co giãn. Virtual thread để stack chunk trong heap.",
-      why: "Stack OS thread phải cấp đủ trước vì kernel không co giãn được theo nhu cầu, nên mỗi thread tốn cỡ MB địa chỉ. Goroutine cấp vài KB rồi tự lớn khi gọi sâu, nên một process chứa được hàng trăm nghìn cái (https://man7.org/linux/man-pages/man3/pthread_create.3.html).",
+      t: "**Rẻ vì stack**: OS thread giữ sẵn stack cỡ MB, goroutine bắt đầu vài KB rồi co giãn. Virtual thread để stack chunk trong heap.",
+      why: "Trên Linux, stack thread mặc định lấy theo `RLIMIT_STACK` (`ulimit -s`); chỉ khi giới hạn này là unlimited mới dùng 2 MB trên đa số kiến trúc (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Goroutine tự lớn khi gọi sâu, nên một process chứa được hàng trăm nghìn cái (https://go.dev/doc/faq#goroutines).",
     },
     {
       t: "**Rẻ vì chuyển trong user space**: runtime lưu vài thanh ghi, không syscall, không scheduler kernel.",
@@ -53,33 +53,11 @@ BK.topic({
     },
     {
       t: "**Không pool, giới hạn bằng semaphore**: mỗi task một virtual thread; Go dùng channel có buffer N làm semaphore.",
-      why: "Pool tồn tại vì platform thread đắt; giới hạn tài nguyên phía sau vẫn phải làm. Một triệu virtual thread cũng là một triệu bản `ThreadLocal`.",
+      why: "Pool tồn tại vì platform thread đắt; giới hạn tài nguyên phía sau vẫn phải làm. Một triệu virtual thread cũng là một triệu bản `ThreadLocal`. Goroutine chờ channel mãi không tự chết: xem Goroutine & channel.",
     },
     {
       t: "**Python không có green thread chuẩn**: `asyncio` là coroutine hợp tác, phải viết `async`/`await`, hàm blocking chặn cả loop.",
       why: "Java đời đầu có green thread M:1, không dùng được nhiều core; virtual thread là M:N.",
-    },
-  ],
-  sections: [
-    {
-      title: "So sánh nhanh khi phỏng vấn",
-      table: {
-        head: ["Câu hỏi", "Trả lời ngắn", "Vì sao"],
-        rows: [
-          {
-            cells: ["Goroutine rẻ hơn thread ở đâu?", "Stack nhỏ, chuyển trong user space", "OS thread đắt ở stack, syscall, context switch"],
-            why: "Đủ ba ý cho thấy bạn hiểu chi phí nằm ở đâu.",
-          },
-          {
-            cells: ["Virtual thread thay được async không?", "I/O-bound: phần lớn có. CPU-bound: không", "Cùng bài: nhiều việc chờ, ít OS thread"],
-            why: "Virtual thread giữ API cũ; cái giá là phải biết chỗ còn ghim carrier.",
-          },
-          {
-            cells: ["Một triệu goroutine có vấn đề gì?", "Stack cộng dồn, leak, dồn tải phía sau", "Rẻ không có nghĩa là miễn phí"],
-            why: "Goroutine chờ channel mãi không tự chết; tránh leak ở bài `thr-goroutine-channel`.",
-          },
-        ],
-      },
     },
   ],
   tips: [

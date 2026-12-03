@@ -41,7 +41,7 @@ BK.topic({
   points: [
     {
       t: "**Domain event** — sự kiện nghiệp vụ đã xảy ra, đặt tên ở thì quá khứ (`OrderPlaced`).",
-      why: "Tên quá khứ vì event là việc đã xong, consumer không từ chối được; command (yêu cầu làm gì) thì đặt tên mệnh lệnh. Event được phát khi aggregate được tạo hoặc cập nhật. Phân biệt command và event ở bài `sync-vs-async-comm` (https://microservices.io/patterns/data/domain-event.html).",
+      why: "Tên quá khứ vì event là việc đã xong, consumer không từ chối được; command (yêu cầu làm gì) thì đặt tên mệnh lệnh. Phân biệt command và event ở bài `sync-vs-async-comm` (https://microservices.io/patterns/data/domain-event.html).",
     },
     {
       t: "**Choreography và orchestration** — choreography để mỗi service nghe event rồi phát event kế; orchestration để một bên giữ trạng thái và gửi command.",

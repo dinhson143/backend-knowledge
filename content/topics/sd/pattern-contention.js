@@ -80,11 +80,6 @@ BK.topic({
       why: "Distributed lock thêm một hệ thống phải sống và phải chọn TTL đúng. DB đã có lock và isolation level sẵn.",
     },
     {
-      t: "Optimistic hay pessimistic tuỳ **tỉ lệ xung đột**: ít thì optimistic, dày thì pessimistic.",
-      why: "Optimistic không chờ nhưng mỗi xung đột là một lần làm lại. Xung đột dày thì phần làm lại tốn hơn thời gian chờ lock.",
-    },
-    "Giữ chỗ có TTL tách hai bước: **giữ** (tự nhả khi hết hạn) và **xác nhận** (atomic update khi đã thanh toán).",
-    {
       t: "Serialize qua queue biến contention thành **xử lý tuần tự**: partition theo id tài nguyên, mỗi partition một consumer.",
       why: "Không còn hai bên ghi cùng lúc nên khỏi lock. Đổi lại client nhận kết quả async và consumer phải chịu được message trùng (xem Idempotency).",
     },
@@ -96,15 +91,14 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Gặp đề đặt vé, đấu giá, ghép tài xế: nói atomic update trước, chỉ thêm lock khi người phỏng vấn đẩy quy mô.",
-      why: "Atomic update rẻ nhất và không giữ khoá lâu. Lock hay giữ chỗ chỉ cần thêm khi người phỏng vấn đẩy quy mô hoặc thời gian giữ lên cao, vì lúc đó atomic update đơn lẻ không đủ.",
+      t: "Gặp đề đặt vé, đấu giá, ghép tài xế: nói atomic update trước, chỉ thêm lock khi thật cần.",
+      why: "Atomic update rẻ nhất và không giữ khoá lâu. Lock hay giữ chỗ cần khi quy trình nhiều bước hoặc người dùng phải giữ tài nguyên vài phút.",
     },
-    "Nhắc distributed lock thì nói luôn TTL và fencing token, vì thiếu hai thứ đó lock không an toàn khi process bị pause.",
   ],
   cards: [
     ["Đã có lock Redis, vì sao vẫn cần `UPDATE … WHERE`?", "Lock Redis có thể hết TTL hoặc mất khi failover. Điều kiện trong câu ghi là chốt cuối, chỉ một transaction thắng."],
     ["Khi nào chọn optimistic thay vì pessimistic lock?", "Khi xung đột hiếm: không phải chờ lock, chỉ thỉnh thoảng retry. Xung đột dày thì retry tốn hơn chờ."],
-    ["Chia nhỏ counter đổi lấy gì?", "Ghi rải ra N key nên hết hot spot; đọc phải gộp N phần và có thể lệch trong chốc lát."],
+    ["Giữ chỗ TTL hết hạn đúng lúc user vừa thanh toán thì sao?", "Câu chốt `UPDATE … WHERE` kiểm ghế còn đúng người giữ; không khớp dòng nào thì huỷ hoặc hoàn tiền thanh toán đó."],
   ],
   related: ["seat", "redis-atomic", "redlock", "isolation"],
 });

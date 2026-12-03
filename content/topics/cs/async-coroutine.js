@@ -50,10 +50,10 @@ BK.topic({
     },
     {
       t: "**Không race giữa hai `await`, nhưng có race qua `await`.** `x = await read(); await write(x + 1)`: coroutine khác có thể đổi dữ liệu lúc chờ.",
-      why: "Đây là check-then-act, cần `asyncio.Lock` hoặc thao tác nguyên tử. Chi tiết ở topic Lock trong code async (sắp viết).",
+      why: "Đây là check-then-act, cần `asyncio.Lock` hoặc thao tác nguyên tử. Xem Lock trong code async.",
     },
     {
-      t: "**Nhẹ, nhưng không miễn phí.** Kotlin chạy được hàng triệu coroutine, nhưng mỗi cái đang chờ vẫn giữ frame, buffer, kết nối.",
+      t: "**Nhẹ, nhưng không miễn phí.** Ví dụ của Kotlin chạy 50.000 coroutine cùng lúc, nhưng mỗi cái đang chờ vẫn giữ frame, buffer, kết nối.",
       why: "Vẫn phải giới hạn số việc đồng thời (xem Backpressure trong code).",
     },
   ],
@@ -67,22 +67,20 @@ BK.topic({
           ["JavaScript", "`async function`, `await`", "Event loop trình duyệt / Node.js", "Chạy ngay tới `await` đầu, trả Promise"],
           ["Kotlin", "`suspend fun`, `launch`, `async`", "Dispatcher (thread pool)", "Chạy tiếp được trên thread khác"],
           ["Go", "`go f()`", "Go runtime, nhiều OS thread", "Không có `await`, runtime tự đổi"],
-          ["Java 21", "`Thread.ofVirtual()`", "JVM, trên carrier thread", "`synchronized` có thể ghim vào carrier"],
+          ["Java 21", "`Thread.ofVirtual()`", "JVM, trên carrier thread", "Trước JDK 24, `synchronized` ghim vào carrier (JEP 491)"],
         ],
       },
       points: [
-        "Nguồn bảng: MDN async function (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function), asyncio (https://docs.python.org/3/library/asyncio-task.html), Kotlin coroutines basics, Go FAQ, Oracle virtual threads.",
+        "Nguồn bảng: MDN async function (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function), asyncio (https://docs.python.org/3/library/asyncio-task.html), Kotlin coroutines basics, Go FAQ, Oracle virtual threads, JEP 491 (https://openjdk.org/jeps/491).",
       ],
     },
   ],
   tips: [
-    { t: "\"Coroutine khác thread thế nào?\": trả lời theo **ai đổi việc** và **trạng thái nằm đâu**.", why: "Rồi nêu hệ quả: coroutine rẻ hơn thread, nhưng đoạn code không có `await` chặn mọi coroutine khác." },
-    "Goroutine và virtual thread là coroutine **stackful** do runtime lên lịch: không cần `await`, chạy nhiều core.",
-  ],
+    { t: "\"Coroutine khác thread thế nào?\": trả lời theo **ai đổi việc** và **trạng thái nằm đâu**.", why: "Rồi nêu hệ quả: coroutine rẻ hơn thread, nhưng đoạn code không có `await` chặn mọi coroutine khác." },  ],
   related: ["ctx-switch"],
   cards: [
     ["Coroutine `await` việc chưa xong, thread làm gì?", "Quay về event loop chạy việc khác; coroutine chỉ còn là đối tượng chờ đánh thức."],
     ["Stackful coroutine là gì?", "Có stack riêng, dừng được ở mọi độ sâu chuỗi gọi. Ví dụ goroutine, virtual thread."],
-    ["Coroutine trên event loop có race condition không?", "Không giữa hai `await`, nhưng có qua `await`."],
+    ["Vì sao `await` chỉ dùng được trong hàm `async`?", "Coroutine stackless chỉ dừng được ở frame của chính nó, nên mọi hàm trên đường chờ phải là async: hàm chia hai \"màu\"."],
   ],
 });

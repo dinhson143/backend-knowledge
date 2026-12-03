@@ -57,7 +57,7 @@ BK.topic({
   points: [
     {
       t: "**Quên `await` không báo lỗi ngay** — coroutine bị bỏ, chỉ in `RuntimeWarning: coroutine 'fetch' was never awaited` khi bị dọn.",
-      why: "Debug mode (`debug=True`, `PYTHONASYNCIODEBUG=1`, `-X dev`) thêm traceback và log callback quá 100 ms (https://docs.python.org/3/library/asyncio-dev.html).",
+      why: "Debug mode thêm traceback nơi tạo coroutine vào cảnh báo này (https://docs.python.org/3/library/asyncio-dev.html). Xem asyncio Pitfalls & Debug Mode.",
     },
     "**Bắt lỗi `TaskGroup` bằng `except*`** — `except* ValueError as eg:` nhận nhóm chỉ chứa `ValueError`, lấy từng lỗi qua `eg.exceptions` (https://peps.python.org/pep-0654/).",
     {
@@ -177,11 +177,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Câu `gather` khác `TaskGroup`: `gather` để việc khác chạy mồ côi, `TaskGroup` huỷ và chờ rồi ném `ExceptionGroup`; code 3.11+ dùng `TaskGroup`.",
     "Câu giới hạn 100 request: `Semaphore(100)` kèm `timeout`; input lớn thì `asyncio.Queue(maxsize)` và N worker để không phình RAM.",
   ],
   cards: [
-    ["`create_task` mà không lưu tham chiếu thì sao?", "Loop chỉ giữ weak reference nên task có thể bị GC trước khi xong. Giữ trong `set` hoặc dùng `TaskGroup`."],
+    ["Vì sao không dùng `asyncio.Lock` để khoá giữa hai thread?", "Primitive của asyncio không thread-safe, chỉ đồng bộ task trong cùng một loop; giữa thread dùng `threading.Lock`."],
     ["`gather` khác `TaskGroup` khi một task lỗi?", "`gather` ném lỗi đầu, việc khác vẫn chạy; `TaskGroup` huỷ phần còn lại và ném `ExceptionGroup`."],
     ["`asyncio.timeout` ném gì, bắt ở đâu?", "Đổi `CancelledError` thành `TimeoutError`; chỉ bắt được bên ngoài khối `async with`."],
   ],

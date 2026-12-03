@@ -47,7 +47,6 @@ BK.topic({
     { t: "Bắt đầu đo thủ công từ dữ liệu có sẵn (Git, CI, công cụ sự cố).", why: "Chờ tích hợp hoàn hảo thì không bao giờ bắt đầu. DORA gợi ý mở đầu bằng trao đổi trong đội và bài Quick Check." },
   ],
   tips: [
-    "Trả lời \"đo đội giao hàng thế nào\" bằng hai nhóm throughput và instability, rồi nói thêm cảnh báo Goodhart.",
     "Lead time dài thì xem CI chậm và PR lớn; fail rate cao thì xem test và canary.",
   ],
   cards: [

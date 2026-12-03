@@ -38,11 +38,11 @@ BK.topic({
           },
           {
             cells: ["Scaling", "Shard index ra nhiều node; replica nhân năng lực đọc."],
-            why: "Query fan-out tới các shard rồi gộp top kết quả. Replica vừa dự phòng vừa nhân năng lực đọc.",
+            why: "Query fan-out tới các shard rồi gộp top kết quả. Chọn số shard và routing: xem Elasticsearch Deep Dive.",
           },
           {
             cells: ["Đồng bộ qua CDC", "Index lấy dữ liệu từ DB chính qua CDC, nên search là eventual consistent."],
-            why: "CDC đọc WAL/binlog, tránh dual-write lệch. Cộng refresh interval ~1s của ES, vừa ghi xong chưa tìm thấy ngay.",
+            why: "CDC đọc WAL/binlog nên tránh dual-write lệch. Cộng thêm refresh của ES (mặc định 1 giây), vừa ghi xong chưa tìm thấy ngay.",
           },
         ],
       },
@@ -54,18 +54,22 @@ BK.topic({
       why: "Index tách chuỗi thành trigram nên pattern không cần neo đầu. Pattern quá ngắn không trích được trigram sẽ thoái hoá thành quét cả index (https://www.postgresql.org/docs/current/pgtrgm.html). Index nhiều cột kiểu `(tenant_id, col gin_trgm_ops)` cần extension `btree_gin` cho cột thường.",
     },
     {
-      t: "**Chặn kết quả bùng nổ** — từ khoá phổ biến có thể khớp hàng triệu dòng và gây timeout.",
-      why: "Đặt `LIMIT` ứng viên cho mỗi nhánh (vài trăm đến 1000) rồi mới xếp hạng; nhánh khớp chính xác tách riêng, lấy trước với `LIMIT 1`. Cần xếp hạng, stemming hay fuzzy thì chuyển sang Elasticsearch.",
+      t: "**Chặn kết quả bùng nổ** — từ khoá phổ biến khớp hàng triệu dòng; giới hạn số ứng viên rồi mới xếp hạng.",
+      why: "Xếp hạng toàn bộ tập khớp tốn thời gian tỉ lệ với số dòng khớp, dễ timeout. Cần xếp hạng relevance, stemming hay fuzzy thì chuyển sang Elasticsearch.",
     },
   ],
   cards: [
     [
-      "Inverted index là gì?",
-      "Map mỗi từ tới danh sách document chứa nó, nên full-text search không phải quét toàn bộ.",
+      "Vì sao `LIKE '%x%'` chậm mà inverted index nhanh?",
+      "B-Tree chỉ tìm theo prefix nên `LIKE '%x%'` quét cả bảng. Inverted index tra thẳng từ khoá ra danh sách document.",
     ],
     [
-      "Tokenization vs stemming?",
-      "Tokenization tách văn bản thành từ; stemming rút từ về gốc để các biến thể khớp nhau.",
+      "Vừa ghi DB xong, vì sao search chưa thấy?",
+      "Index đồng bộ qua CDC rồi refresh định kỳ (mặc định 1 giây), nên search là eventual consistent.",
+    ],
+    [
+      "Khi nào `pg_trgm` đủ, khi nào cần Elasticsearch?",
+      "`pg_trgm` đủ cho tìm substring trong vài bảng. Cần xếp hạng relevance, stemming, fuzzy trên tập lớn thì dùng Elasticsearch.",
     ],
   ],
 });

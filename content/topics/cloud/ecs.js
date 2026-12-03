@@ -50,7 +50,7 @@ BK.topic({
               "Chạy ở Fargate, Fargate Spot hoặc EC2 ASG",
               "Node group / Karpenter",
             ],
-            why: "Fargate Spot rẻ hơn tới 70% nhưng có thể bị thu hồi (https://aws.amazon.com/fargate/pricing/). Trộn tỉ lệ bằng base và weight.",
+            why: "Fargate Spot chạy trên năng lực dư nên có thể bị thu hồi, chỉ hợp task chịu được gián đoạn (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html). Trộn tỉ lệ bằng base và weight.",
           },
           {
             cells: [
@@ -81,7 +81,7 @@ BK.topic({
               "Không GPU, không daemon host, khởi động chậm",
               "GPU, instance đặc thù, daemon, Reserved/Spot",
             ],
-            why: "Fargate kéo image về micro-VM mới mỗi lần, không có cache, nên chậm hơn vài chục giây. EC2 cache image trên máy.",
+            why: "Mỗi task Fargate có môi trường riêng nên phải kéo image, không dùng được image đã cache trên host như EC2; image càng lớn thì khởi động càng chậm. Daemon host phải chuyển thành sidecar trong task.",
           },
           {
             cells: [
@@ -125,7 +125,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói rõ chọn Fargate hay EC2 và vì sao: đó là lớp compute, tách khỏi quyết định ECS hay EKS.",
     {
       t: "ECS không có version cluster để nâng cấp, lý do lớn khiến nó ít tốn công vận hành.",
       why: "AWS cập nhật control plane trong suốt; chỉ phải cập nhật ECS agent/AMI nếu chạy EC2.",

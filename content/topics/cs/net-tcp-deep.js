@@ -7,7 +7,7 @@ BK.topic({
   needs: ["networking"],
   tldr: {
     t: "TCP biến mạng hay rơi gói thành **dòng byte tin cậy, đúng thứ tự**. Năm cơ chế: handshake, ACK + retransmit, flow control, congestion control, đóng kết nối với **TIME_WAIT**.",
-    why: "Mỗi cơ chế chặn một kiểu hỏng. Thiếu congestion control thì mạng sụp (https://www.rfc-editor.org/rfc/rfc9293#section-3.8.2).",
+    why: "Thiếu congestion control thì khi mạng nghẽn mọi bên cùng gửi lại, router rớt thêm gói, băng thông dành hết cho bản gửi lại và mạng sụp (https://www.rfc-editor.org/rfc/rfc9293#section-3.8.2).",
   },
   story: {
     problem: "Mỗi request mở-đóng một kết nối: tải tăng thì `EADDRNOTAVAIL`, hàng chục nghìn socket TIME_WAIT.",
@@ -42,7 +42,7 @@ BK.topic({
   points: [
     {
       t: "**TIME_WAIT nằm ở bên đóng trước**, có thể là client. Mỗi socket giữ một ephemeral port 60 giây trên Linux; hết port thì `connect()` lỗi.",
-      why: "Khi IP và port đích cố định, chỉ port nguồn thay đổi được. Sửa gốc là **tái dùng kết nối**, không phải chỉnh kernel.",
+      why: "Sửa gốc là **tái dùng kết nối**, không phải chỉnh kernel. Vì sao client hết port trước: xem Socket & giới hạn kết nối.",
     },
     {
       t: "**`tcp_fin_timeout` không phải TIME_WAIT**: nó là thời gian FIN_WAIT_2 của kết nối mồ côi, mặc định 60 giây (https://docs.kernel.org/networking/ip-sysctl.html).",
@@ -112,7 +112,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi TIME_WAIT nhiều: tìm ai đóng trước, dùng connection pool, rồi mới nói `tcp_tw_reuse` và vì sao không tắt TIME_WAIT.",
     "Phân biệt **flow control** (bảo vệ bên nhận) với **congestion control** (bảo vệ mạng); lượng gửi là min của hai cửa sổ.",
   ],
   cards: [

@@ -42,7 +42,7 @@ BK.topic({
           },
           {
             cells: ["kubelet", "Mỗi node", "Chạy pod trên node, probe, báo trạng thái"],
-            why: "Gọi runtime qua **CRI** (https://kubernetes.io/docs/concepts/architecture/cri/). Heartbeat là Lease trong namespace `kube-node-lease`.",
+            why: "Gọi runtime qua **CRI** (https://kubernetes.io/docs/concepts/containers/cri/). Heartbeat là Lease trong namespace `kube-node-lease`.",
           },
           {
             cells: ["kube-proxy", "Mỗi node (tuỳ chọn)", "Cài luật để IP Service tới pod"],

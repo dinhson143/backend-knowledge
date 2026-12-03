@@ -68,8 +68,8 @@ BK.topic({
           why: "Process có thể tự nhận làm subreaper bằng `PR_SET_CHILD_SUBREAPER` (https://man7.org/linux/man-pages/man2/prctl.2.html).",
         },
         {
-          t: "**PID 1 trong container** nhận nuôi mọi orphan, và chỉ nhận signal đã cài handler.",
-          why: "App thường là PID 1 của namespace nhưng không `wait()` orphan, và kernel bảo vệ init (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). `docker run --init` chạy `docker-init` (xây trên `tini`) để chuyển signal và dọn con (https://docs.docker.com/reference/cli/docker/container/run/).",
+          t: "**PID 1 trong container** nhận nuôi mọi orphan; app làm PID 1 mà không `wait()` thì zombie tích luỹ.",
+          why: "Orphan trong PID namespace được gán cho init của namespace đó (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). `docker run --init` chạy `docker-init` (xây trên `tini`) để dọn con (https://docs.docker.com/reference/cli/docker/container/run/). Phần signal của PID 1: xem Signal & Graceful Shutdown.",
         },
         {
           t: "**Dọn con đúng**: handler `SIGCHLD` lặp `waitpid(-1, &st, WNOHANG)` tới khi trả 0.",
@@ -107,9 +107,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Gõ một lệnh thì kể 4 nhịp: shell parse, `fork`, con chỉnh fd rồi `exec`, cha `wait`, rồi chốt bằng zombie.",
-    "Zombie **gần như không tốn RAM** nhưng giữ PID; nguy hiểm khi tích luỹ.",
-  ],
+    "Gõ một lệnh thì kể 4 nhịp: shell parse, `fork`, con chỉnh fd rồi `exec`, cha `wait`, rồi chốt bằng zombie.",  ],
   related: [],
   cards: [
     ["Vì sao Unix tách `fork` và `exec`?", "Để con chỉnh fd, pipe, biến môi trường giữa hai lời gọi; chương trình được exec không cần biết redirect."],

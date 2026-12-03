@@ -89,15 +89,15 @@ BK.topic({
       points: [
         {
           t: "**Checklist verify**: `alg` nằm trong allowlist, chữ ký đúng, `iss` đúng, `aud` đúng, `exp` chưa qua, `kid` có trong JWKS.",
-          why: "RFC 8725 yêu cầu cố định thuật toán và kiểm `iss`, `aud`, vì chữ ký đúng chưa nói token dành cho API này. Thứ tự: đọc header, chọn key theo `kid`, kiểm chữ ký, rồi mới đọc claim. Với access token của Amazon Cognito, tài liệu yêu cầu kiểm `iss`, `token_use`, `client_id` và `exp` (https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html).",
+          why: "RFC 8725 yêu cầu cố định thuật toán và kiểm `iss`, `aud`, vì chữ ký đúng chưa nói token dành cho API này. Thứ tự: đọc header, chọn key theo `kid`, kiểm chữ ký, rồi mới đọc claim.",
         },
         {
           t: "**Cache JWKS theo `iss`** để verify chạy local. Gặp `kid` lạ thì tải lại có giới hạn tần suất.",
           why: "JWKS (RFC 7517, https://www.rfc-editor.org/rfc/rfc7517) là danh sách public key của issuer; xoay key làm xuất hiện `kid` mới. Tải lại không giới hạn thì kẻ gửi `kid` ngẫu nhiên biến service thành nguồn DDoS vào IdP. Không tải key theo `jku` hay `x5u` trong token nếu URL không nằm trong allowlist, vì dễ thành SSRF (RFC 8725 mục 3.10, https://www.rfc-editor.org/rfc/rfc8725#section-3.10).",
         },
         {
-          t: "**Issuer binding**: tenant suy từ host, `iss` phải khớp issuer của tenant đó. Lệch thì trả `403`.",
-          why: "Token của tenant A có chữ ký hợp lệ, nhưng gửi tới host tenant B thì chỉ qua được nếu service kiểm chữ ký mà bỏ qua `iss`. Tenant lấy từ host, không từ body hay token. Kiểm bước này trước RBAC.",
+          t: "**Issuer binding**: `iss` phải khớp issuer của tenant suy từ host; lệch thì trả `403`.",
+          why: "Token của tenant A có chữ ký hợp lệ vẫn qua được ở host tenant B nếu service chỉ kiểm chữ ký. Các lớp chặn chéo tenant còn lại: xem Cô lập multi-tenant.",
         },
         {
           t: "**Identity multi-tenant có 3 mô hình**: pool (một IdP chung), silo (mỗi tenant một IdP), bridge (tenant nhỏ chung, tenant lớn riêng).",

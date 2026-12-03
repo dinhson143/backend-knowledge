@@ -67,12 +67,11 @@ BK.topic({
   sections: [
     {
       title: "Chọn cấu trúc theo câu hỏi",
+      intro: "`Counter`, `defaultdict` và `heapq` cho bài đếm, gom nhóm, top-K nằm ở bài Python Stdlib for Coding Rounds.",
       table: {
         head: ["Bạn cần", "Dùng", "Ví dụ chạy được"],
         rows: [
           ["Kiểm \"đã thấy chưa\"", "`set`", "`seen = set(); seen.add(42); print(42 in seen)` → `True`"],
-          ["Đếm tần suất", "`collections.Counter`", "`Counter(\"banana\").most_common(2)` → `[('a', 3), ('n', 2)]`"],
-          ["Gom nhóm", "`collections.defaultdict(list)`", "`g = defaultdict(list); g[\"a\"].append(1)` → `{'a': [1]}`"],
           {
             cells: ["Queue FIFO, BFS, cửa sổ trượt", "`collections.deque`", "`q = deque(maxlen=3)`, append 0…4 → `deque([2, 3, 4], maxlen=3)`"],
             why: "Đầy thì thêm một đầu sẽ bỏ phần tử đầu kia (https://docs.python.org/3/library/collections.html).",
@@ -81,13 +80,11 @@ BK.topic({
             cells: ["LRU cache tự viết", "`collections.OrderedDict` (`move_to_end`, `popitem(last=False)`)", "`move_to_end(key)`; đầy thì `popitem(last=False)`"],
             why: "Docs đưa công thức LRU bằng đúng hai method này (https://docs.python.org/3/library/collections.html). Cache kết quả hàm thì dùng `functools.lru_cache`.",
           },
-          ["Luôn lấy phần tử nhỏ nhất", "`heapq` trên list", "`heappush` / `heappop` O(log n)"],
         ],
       },
     },
   ],
   tips: [
-    "Nói Big-O ngay lúc chọn cấu trúc: \"set để `in` O(1)\", \"deque vì `pop(0)` của list O(n)\".",
     "Hỏi \"dict O(1) thật không?\": trung bình khi hash đều, xấu nhất O(n), thêm key là amortized vì resize.",
   ],
   cards: [

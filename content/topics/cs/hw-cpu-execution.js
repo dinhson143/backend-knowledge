@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích pipeline, branch prediction, SIMD và vì sao mảng đã sort chạy nhanh hơn",
   needs: ["os-memory-layout"],
   tldr: {
-    t: "**Pipeline** cho CPU chạy chồng nhiều lệnh. **Branch prediction** đoán hướng `if` để pipeline đầy; đoán sai mất hàng chục chu kỳ. SIMD xử lý nhiều phần tử một lệnh.",
+    t: "**Pipeline** cho CPU chạy chồng nhiều lệnh. **Branch prediction** đoán hướng `if` để pipeline đầy; đoán sai thì xả pipeline, tốn nhiều chu kỳ. SIMD xử lý nhiều phần tử một lệnh.",
     why: "CPU phải biết lệnh kế tiếp mới nạp được; nhánh chưa rõ hướng buộc nó chờ hoặc đoán (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
   },
   story: {
@@ -24,31 +24,33 @@ BK.topic({
   },
   points: [
     {
-      t: "**Pipeline**: CS61C dạy pipeline 5 giai đoạn của RISC-V và hazard, tình huống lệnh sau phải chờ lệnh trước (https://cs61c.org/).",
-      why: "Mỗi giai đoạn làm một việc nhỏ nên nhiều lệnh chạy chồng nhau; hazard buộc dừng chuỗi chồng đó.",
+      t: "**Pipeline** chia lệnh thành nhiều giai đoạn để nhiều lệnh chạy chồng nhau; **hazard** buộc lệnh sau chờ lệnh trước.",
+      why: "CS61C dạy pipeline 5 giai đoạn của RISC-V và các loại hazard (https://cs61c.org/). Nhánh là hazard điều khiển: chưa biết hướng thì chưa biết nạp lệnh nào, và chờ kết quả so sánh có thể phí hàng chục chu kỳ (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     },
     {
-      t: "**Branch misprediction**: CPU chạy trước theo hướng đã đoán; đoán sai thì bỏ phần đã làm và nạp lại, mất hàng chục chu kỳ (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
-      why: "Phần chạy trước là việc thừa nên phải xoá, và CPU nạp lại từ đầu nhánh đúng.",
+      t: "**Branch misprediction**: CPU chạy trước theo hướng đoán; đoán sai thì bỏ phần đã làm và nạp lại pipeline từ hướng đúng.",
+      why: "Lệnh chạy trước chưa được ghi vào register hay bộ nhớ nên bỏ được, nhưng mỗi lần sai tốn nhiều chu kỳ và có thể là giới hạn hiệu năng chính (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     },
     {
-      t: "**Cách đoán**: nhánh lùi (vòng lặp) đoán nhảy, nhánh tiến (`if`) đoán không nhảy.",
-      why: "Bộ đoán hiện đại còn theo dõi lịch sử từng nhánh (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
+      t: "**Cách đoán**: heuristic đơn giản đoán nhánh lùi (vòng lặp) là nhảy, nhánh tiến (`if`) là không.",
+      why: "Bộ đoán hiện đại theo dõi lịch sử từng nhánh. Còn lại số ít nhánh gần như không đoán được: nhánh phụ thuộc mạnh vào dữ liệu, không tương quan với lịch sử (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     },
-    "Chỉ nhánh phụ thuộc dữ liệu là không thể đoán (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     {
       t: "**Dữ liệu đã sort**: `x >= 128` đổi hướng một lần nên gần như luôn đoán đúng; dữ liệu ngẫu nhiên sai khoảng một nửa.",
       why: "Bộ đoán dựa vào lịch sử. Chuỗi cùng hướng đoán được; chuỗi ngẫu nhiên thì không (mô phỏng bên dưới).",
     },
-    "**Tối ưu cho nhánh**: giảm số nhánh, làm nhánh dễ đoán, tránh nhánh gián tiếp, trải chi phí nhánh bằng unroll vòng lặp (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     {
-      t: "**SIMD** (Single Instruction, Multiple Data): một lệnh xử lý cả vector. NumPy viết kernel bằng universal intrinsics, lúc import dò CPU chọn kernel hợp (https://numpy.org/doc/stable/reference/simd/index.html).",
-      why: "Một lời gọi NumPy trên cả mảng chạy trong kernel đã biên dịch; vòng `for` Python từng phần tử không dùng được SIMD.",
+      t: "**Tối ưu cho nhánh**: giảm số nhánh, làm nhánh dễ đoán (sort dữ liệu), tránh nhánh gián tiếp, hoặc dùng conditional move (`cmov`).",
+      why: "`cmov` tính cả hai vế rồi chọn, không nhảy nên không có gì để đoán sai; CMU ghi rõ cách này không phải lúc nào cũng lợi. Nhánh gián tiếp là function pointer, virtual method (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
+    },
+    {
+      t: "**SIMD** (Single Instruction, Multiple Data): một lệnh xử lý cả vector; NumPy dò CPU lúc import để chọn kernel SIMD hợp.",
+      why: "NumPy viết kernel bằng universal intrinsics (https://numpy.org/doc/stable/reference/simd/index.html). Một lời gọi NumPy trên cả mảng chạy trong kernel đã biên dịch; vòng `for` Python từng phần tử không dùng được SIMD.",
     },
   ],
   sections: [
     {
-      title: "Ví dụ: mô phỏng bộ đoán nhánh (Python 3.14)",
+      title: "Ví dụ: mô phỏng bộ đoán nhánh (Python)",
       code: {
         lang: "python",
         lines: [
@@ -81,7 +83,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao vòng lặp qua mảng đã sort có thể nhanh hơn?", "Nhánh trong thân vòng đổi hướng rất ít nên bộ đoán nhánh đoán đúng, pipeline không bị xả."],
-    ["Đoán sai nhánh tốn gì?", "Phần đã chạy trước bị bỏ, CPU nạp lại lệnh từ nhánh đúng; mất hàng chục chu kỳ."],
+    ["Đoán sai nhánh tốn gì?", "Phần đã chạy trước bị bỏ, CPU nạp lại lệnh từ nhánh đúng; mất nhiều chu kỳ."],
     ["NumPy nhanh nhờ SIMD thế nào?", "Kernel đã biên dịch dùng lệnh vector của CPU; lúc import NumPy chọn kernel khớp CPU đang chạy."],
   ],
 });

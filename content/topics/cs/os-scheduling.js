@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Cooperative", "Task tự nhường ở `await`, `yield`", "asyncio, Node.js event loop", "Một task nặng chặn mọi task"],
-        why: "Không có timer interrupt giành CPU giữa chừng, nên task chỉ đổi ở điểm nhường như `await` hay `yield`. Một vòng lặp nặng không có điểm nhường làm cả loop đứng, và request khác chờ theo (xem `async-blocking-in-loop`).",
+        why: "Không có timer interrupt giành CPU giữa chừng, nên task chỉ đổi ở điểm nhường như `await` hay `yield`. Một vòng lặp nặng không có điểm nhường làm cả loop đứng, và request khác chờ theo. Xem Đừng chặn event loop.",
       },
       {
         cells: ["Lai (runtime)", "Runtime chèn điểm nhường, có thể giành", "Goroutine từ Go 1.14", "Có thêm signal, syscall gặp `EINTR`"],
@@ -56,10 +56,6 @@ BK.topic({
       t: "**Nhận ra đói CPU**: `nr_throttled` trong `cpu.stat` tăng, `/proc/pressure/cpu` dòng `some` cao, `vmstat` cột `r` lớn hơn số core.",
       why: "PSI `some` là phần trăm thời gian có task chờ CPU, tính trung bình 10, 60, 300 giây (https://docs.kernel.org/accounting/psi.html).",
     },
-    {
-      t: "**Đói trong cooperative**: một callback tính toán 2 giây thì mọi request khác trên loop chờ 2 giây.",
-      why: "Đẩy việc CPU-bound sang process hoặc thread pool riêng (`thr-io-vs-cpu-bound`).",
-    },
   ],
   sections: [
     {
@@ -77,14 +73,13 @@ BK.topic({
           },
           {
             cells: ["Event loop trễ, CPU một core 100%", "Profiler, log callback chậm", "Tách việc nặng khỏi loop"],
-            why: "Cooperative nên loop chỉ đổi task khi callback trả quyền.",
+            why: "Một callback tính 2 giây thì mọi request khác trên loop chờ 2 giây. Đẩy việc CPU-bound sang process hoặc thread pool riêng; xem I/O-bound hay CPU-bound?",
           },
         ],
       },
     },
   ],
   tips: [
-    { t: "Hỏi preemptive vs cooperative: nói ai giành CPU và cái giá của từng kiểu.", why: "Preemptive tốn context switch; cooperative để một task chặn tất cả. Ví dụ: thread OS và event loop." },
     "CPU trung bình thấp mà latency cao trong container: nghĩ ngay tới **throttling**.",
   ],
   cards: [

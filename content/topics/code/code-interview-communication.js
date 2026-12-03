@@ -53,11 +53,11 @@ BK.topic({
           },
           {
             cells: ["Code", "Viết khung hàm trước, đặt tên rõ, nói quyết định.", "15–20 phút"],
-            why: "Hàm nhỏ cho thấy cấu trúc lời giải kể cả khi chưa xong (https://google.github.io/eng-practices/review/reviewer/looking-for.html).",
+            why: "Khung hàm với tên rõ cho thấy cấu trúc lời giải kể cả khi hết giờ chưa viết xong thân hàm.",
           },
           {
             cells: ["Tự test", "Chạy tay ví dụ và edge case, sửa bug.", "5 phút"],
-            why: "Tự bắt bug là tín hiệu \"strong hire\" ở trục kiểm thử. Để interviewer chỉ ra thì cùng bug đó thành điểm trừ.",
+            why: "Rubric trục kiểm thử ghi nhận việc tự tìm và tự sửa bug; tuyên bố \"xong\" khi còn bug rõ là mức strong no hire (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
           },
         ],
       },
@@ -95,6 +95,6 @@ BK.topic({
   cards: [
     ["Bốn trục thường được chấm trong vòng coding?", "Giao tiếp, giải quyết vấn đề, kỹ năng code, kiểm thử."],
     ["Vì sao nên nói brute force dù biết nó chậm?", "Có lời giải đúng làm điểm sàn; chỗ lãng phí của nó thường chỉ ra cách tối ưu."],
-    ["Vì sao kích thước input là câu hỏi quan trọng?", "Nó quyết định độ phức tạp cần đạt: n tới 10⁵ thì O(n²) quá chậm."],
+    ["Kẹt giữa bài thì vì sao nên nói ra thay vì im lặng nghĩ?", "Interviewer chỉ gợi ý đúng chỗ khi biết bạn kẹt ở đâu; im lặng thì không có gì để chấm."],
   ],
 });

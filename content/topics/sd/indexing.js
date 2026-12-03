@@ -49,10 +49,6 @@ BK.topic({
       why: "Người tên “An” nằm rải rác dưới nhiều họ, không có đoạn liền nào để nhảy vào.",
     },
     {
-      t: "**Trade-off** — index tăng tốc đọc nhưng làm chậm ghi và tốn dung lượng.",
-      why: "Bảng có 5 index thì một lần ghi thành 6 lần ghi cấu trúc, đôi khi còn tách node B-Tree.",
-    },
-    {
       t: "Index đặc biệt: **Geospatial** (PostGIS, Geohash, Quadtree), **Inverted index** (full-text search).",
       why: "B-Tree chỉ sắp một chiều, không trả lời được “trong bán kính 2km” hay “văn bản chứa từ X”.",
     },
@@ -71,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Dọn index thừa và trùng** — mỗi index là thuế ghi, nên bỏ index trùng khoá hay không còn được dùng.",
-          why: "Hai index giống nhau làm mỗi lần ghi tốn gấp đôi. Tìm index trùng bằng truy vấn `pg_index` và index không dùng bằng `idx_scan = 0` trong `pg_stat_user_indexes` (https://www.postgresql.org/docs/current/monitoring-stats.html); kiểm lại thống kê đủ lâu trước khi xoá.",
+          why: "Bảng có 5 index thì một lần `INSERT` thành 6 lần ghi cấu trúc. Tìm index trùng bằng truy vấn `pg_index` và index không dùng bằng `idx_scan = 0` trong `pg_stat_user_indexes` (https://www.postgresql.org/docs/current/monitoring-stats.html); kiểm lại thống kê đủ lâu trước khi xoá.",
         },
         {
           t: "**Khoá join cần index dẫn đầu** — tra ngược từ bảng con sang cha cần index bắt đầu bằng cột join.",

@@ -48,8 +48,8 @@ BK.topic({
       why: "`==` dừng ở byte khác đầu tiên, nên thời gian trả lời lộ tag (timing attack).",
     },
     {
-      t: "**MAC không chống replay**: ký kèm timestamp và id sự kiện, từ chối request cũ, xử lý idempotent.",
-      why: "MAC chỉ chứng minh ai tạo, không chứng minh tạo lúc nào (https://www.rfc-editor.org/rfc/rfc9421#section-7.2.2).",
+      t: "**MAC không chống replay**: ký kèm timestamp và id sự kiện, từ chối request cũ.",
+      why: "MAC chỉ chứng minh ai tạo, không chứng minh tạo lúc nào. Cách làm đầy đủ ở topic Webhook: ký và kiểm ở phía nhận.",
     },
     {
       t: "**JWT HS256 hay RS256**: HS256 thì mọi service kiểm đều **ký** được; RS256/ES256 thì chỉ auth server giữ private key (https://www.rfc-editor.org/rfc/rfc7518#section-3.1).",
@@ -127,8 +127,8 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Mật khẩu cần hash chậm có salt, không mã hoá.",
-      why: "Hash là một chiều và không có key; encryption có key và đảo ngược được, nên lộ key là lộ mọi mật khẩu (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
+      t: "Hỏi vì sao mật khẩu hash chứ không mã hoá: mã hoá đảo ngược được, lộ key là lộ mọi mật khẩu.",
+      why: "Hash một chiều nên kẻ có DB chỉ còn cách đoán thử, và hash chậm làm mỗi lần đoán đắt (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
     },
     {
       t: "Thiết kế thì nói rõ **key nằm đâu, ai giữ**.",

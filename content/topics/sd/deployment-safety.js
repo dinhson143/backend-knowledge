@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Canary", "Phần nhỏ traffic, so đối chứng, tăng dần", "Rút canary; ít user bị ảnh hưởng", "Cần metric theo phiên bản, đủ traffic"],
-        why: "Thiệt hại tỉ lệ với phần traffic tiếp xúc. So SLI giữa canary và đối chứng, đừng so trước–sau vì thời gian gây nhiễu.",
+        why: "Thiệt hại tỉ lệ với phần traffic tiếp xúc. So SLI giữa canary và đối chứng, đừng so trước–sau vì thời gian gây nhiễu. Cách chọn metric và đọc kết quả: xem Canary analysis và progressive delivery.",
       },
       {
         cells: ["Recreate", "Tắt hết bản cũ rồi bật bản mới", "Deploy lại bản cũ", "Có downtime"],
@@ -45,7 +45,7 @@ BK.topic({
   points: [
     {
       t: "**Rút instance trước khi tắt** — Kubernetes chạy `preStop`, gửi `SIGTERM`, **song song** rút endpoint; hết `terminationGracePeriodSeconds` (30 giây) thì `SIGKILL` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/).",
-      why: "Vài giây đầu vẫn có request tới pod đang tắt. App nhận `SIGTERM` thì ngừng nhận kết nối mới, xử lý xong request đang chạy; `preStop` ngủ vài giây cho LB kịp cập nhật.",
+      why: "Vài giây đầu vẫn có request tới pod đang tắt, nên `preStop` ngủ vài giây cho LB kịp cập nhật. App làm gì khi nhận `SIGTERM`: xem Signal & Graceful Shutdown.",
     },
     {
       t: "**Readiness probe** quyết định khi nào nhận traffic; rolling chỉ đi tiếp khi pod mới ready. Readiness phải nghĩa là phục vụ được thật.",
@@ -56,20 +56,20 @@ BK.topic({
       why: "Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
     },
     {
-      t: "**Migration lớn có thể khoá bảng** — `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; tạo index thì dùng `CREATE INDEX CONCURRENTLY`.",
+      t: "**Migration lớn có thể khoá bảng** — phần lớn dạng `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; tạo index thì dùng `CREATE INDEX CONCURRENTLY`.",
       why: "`DEFAULT` volatile như `clock_timestamp()` còn viết lại cả bảng (https://www.postgresql.org/docs/current/sql-altertable.html). Khoá này chặn cả `SELECT` (https://www.postgresql.org/docs/current/explicit-locking.html), còn `CREATE INDEX CONCURRENTLY` tránh chặn ghi (https://www.postgresql.org/docs/current/sql-createindex.html). Ràng buộc thì `NOT VALID` rồi `VALIDATE`; đặt `lock_timeout` ngắn vì mặc định chờ vô hạn.",
     },
     {
       t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại. Bốn loại: release (một, hai tuần), experiment, ops, permissioning (https://martinfowler.com/articles/feature-toggles.html).",
-      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog.",
+      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog. Xem Feature flag trong vận hành.",
     },
     {
       t: "**API, message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",
       why: "Message trong Kafka sống lâu hơn lần deploy. Protobuf không đổi số hiệu trường, trường đã xoá phải `reserved` (https://protobuf.dev/programming-guides/proto3/).",
     },
     {
-      t: "**Rollback luôn khả thi** — giữ artifact cũ, migration cùng code mới chỉ thêm, canary vượt ngưỡng thì tự rollback (ECS circuit breaker, Kubernetes progress deadline).",
-      why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được. Vì vậy contract luôn là lần deploy riêng, đi cuối.",
+      t: "**Rollback luôn khả thi** — giữ artifact cũ, migration cùng code mới chỉ thêm, canary vượt ngưỡng thì tự rollback.",
+      why: "Xoá cột cùng lần với code mới thì code cũ hết chạy được, nên contract luôn là lần deploy riêng, đi cuối. ECS deployment circuit breaker có tuỳ chọn tự rollback (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html); Kubernetes chỉ báo Deployment kẹt sau `progressDeadlineSeconds`, không tự rollback (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).",
     },
   ],
   sections: [
@@ -96,7 +96,6 @@ BK.topic({
       t: "Trả lời hai nửa: hạ tầng (rolling/canary, readiness, graceful shutdown) và **tương thích** (expand/contract, API hai chiều, feature flag).",
       why: "Phần lớn ứng viên chỉ nói nửa hạ tầng, trong khi deploy thật hỏng ở nửa tương thích.",
     },
-    "Kể ví dụ đổi tên cột qua 5 bước; bước không rollback được là xoá cột cũ, nên nó đi riêng và đi cuối.",
   ],
   cards: [
     [
@@ -108,8 +107,8 @@ BK.topic({
       "Blue/green chuyển toàn bộ traffic một lần, rollback bằng chuyển lại. Canary đưa bản mới tới phần nhỏ traffic, so metric rồi tăng dần.",
     ],
     [
-      "Pod nhận `SIGTERM` thì app làm gì?",
-      "Ngừng nhận kết nối mới, xử lý xong request đang chạy, đóng kết nối, thoát trước grace period (30 giây), nếu không bị `SIGKILL`.",
+      "Readiness probe nên kiểm sâu tới DB chính không?",
+      "Thường không: DB chậm làm mọi pod cùng not-ready, rút hết traffic. Readiness kiểm pod tự phục vụ được; lỗi phụ thuộc xử lý bằng timeout, circuit breaker.",
     ],
   ],
 });

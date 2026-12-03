@@ -94,7 +94,6 @@ BK.topic({
   ],
   tips: [
     "Quy tắc chọn: parse dữ liệu từ ngoài vào bằng Pydantic, truyền nội bộ bằng dataclass, cần tuple thì NamedTuple.",
-    "Khi được hỏi `frozen=True` có bất biến thật không, trả lời: chỉ field, không phải object field trỏ tới.",
   ],
   cards: [
     ["dataclass khác Pydantic model ở đâu?", "dataclass chỉ sinh method, không kiểm kiểu; Pydantic validate và ép kiểu lúc tạo object."],

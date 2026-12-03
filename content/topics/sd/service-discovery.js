@@ -55,7 +55,7 @@ BK.topic({
     },
     {
       t: "**Kubernetes có sẵn discovery** — EndpointSlice là registry, Service có **ClusterIP** và tên DNS, kube-proxy chuyển gói tới pod.",
-      why: "Tên DNS dạng `my-svc.my-namespace.svc.cluster.local`. Mode `iptables` (mặc định Linux ở 1.37, bản sau đổi sang `nftables`) chọn backend ngẫu nhiên khi kết nối. Pod chưa ready bị rút khỏi EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/).",
+      why: "Tên DNS dạng `my-svc.my-namespace.svc.cluster.local`. Mode `iptables` (mặc định Linux ở 1.37; một bản sau sẽ đổi sang `nftables`, chưa nêu bản nào) chọn backend ngẫu nhiên khi kết nối. Pod chưa ready bị rút khỏi EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/).",
     },
     {
       t: "**Tên DNS ngắn** — chỉ tìm trong namespace của pod gọi; khác namespace thì phải thêm tên namespace.",
@@ -104,18 +104,14 @@ BK.topic({
       points: [
         {
           t: "Pod đang tắt vẫn nhận request trong vài giây.",
-          why: "Rút khỏi EndpointSlice và gửi `SIGTERM` diễn ra cùng lúc, kube-proxy cập nhật sau. App phải phục vụ thêm một lúc hoặc dùng `preStop` (xem `deployment-safety`).",
+          why: "Rút khỏi EndpointSlice và gửi `SIGTERM` diễn ra cùng lúc, kube-proxy cập nhật sau. App phải phục vụ thêm một lúc hoặc dùng `preStop` (xem Zero-downtime Deployment).",
         },
-        "Cache danh sách instance mà không làm mới: instance mới không nhận tải, instance chết vẫn bị gọi. Làm mới định kỳ và khi lỗi.",
-        "Health check của registry chỉ kiểm process còn sống. Nên kiểm **readiness** (nhận request được không), không chỉ liveness.",
+        "Registry chỉ dựa vào liveness (process còn sống) thì instance chưa sẵn sàng vẫn nhận tải; phải dựa vào **readiness**.",
       ],
     },
   ],
   tips: [
-    {
-      t: "Nói đủ ba phần: ai cập nhật **registry**, ai tra nó, registry chết thì sao.",
-      why: "Câu thứ ba cho thấy bạn nghĩ tới failure: client chạy tiếp bằng cache cũ, registry phải HA.",
-    },
+    "Nói đủ ba phần: ai cập nhật **registry**, ai tra nó, registry chết thì sao.",
     "Trên Kubernetes, nói thẳng Service + DNS đã là server-side discovery; chỉ thêm khi gọi gRPC hoặc cần chia tải theo request.",
   ],
   cards: [
@@ -126,10 +122,6 @@ BK.topic({
     [
       "Vì sao gRPC qua ClusterIP hay dồn tải vào một pod?",
       "ClusterIP chọn pod khi mở kết nối, gRPC dùng một kết nối HTTP/2 dài. Dùng headless + client-side LB, hoặc proxy L7.",
-    ],
-    [
-      "Registry chết thì sao?",
-      "Client chạy tiếp bằng danh sách cache, nhưng không thấy instance mới và có thể gọi instance chết. Registry phải HA.",
     ],
   ],
   related: ["lb", "k8s-reconcile"],

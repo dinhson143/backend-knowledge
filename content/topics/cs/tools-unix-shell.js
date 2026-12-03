@@ -21,7 +21,7 @@ BK.topic({
       { cells: ["`sed`", "Sửa dòng bằng `s/REGEX/THAY/`", "`sed 's/.*Disconnected from //'`"], why: "`sed` là stream editor; regex của nó hơi khác thường và không có non-greedy (https://missing.csail.mit.edu/2020/data-wrangling/)." },
       { cells: ["`awk`", "Xử lý cột và điều kiện", "`awk '{print $2}'`"], why: "`awk` là ngôn ngữ lập trình rất hợp xử lý luồng văn bản (https://missing.csail.mit.edu/2020/data-wrangling/)." },
       ["`sort`, `uniq -c`", "Sắp xếp, đếm dòng trùng liền nhau", "`sort | uniq -c`"],
-      ["`xargs`", "Biến stdin thành đối số", "`ls | xargs rm`"],
+      ["`xargs`", "Biến stdin thành đối số", "`find . -name '*.tmp' -print0 | xargs -0 rm`"],
     ],
   },
   points: [
@@ -39,6 +39,10 @@ BK.topic({
     },
     "**xargs** chạy lệnh với stdin làm đối số. Tên file có khoảng trắng cần `find -print0 | xargs -0` hoặc `xargs -d '\\n'` (https://missing.csail.mit.edu/2020/shell-tools/).",
     "**ssh**: `ssh user@host lệnh` chạy lệnh từ xa và pipe hoạt động cả hai chiều. Đăng nhập bằng cặp khoá (`ssh-keygen -t ed25519`), server kiểm `.ssh/authorized_keys` (https://missing.csail.mit.edu/2020/command-line/).",
+    {
+      t: "**Exit status của pipeline** là của lệnh cuối; `set -o pipefail` làm pipeline báo lỗi khi bất kỳ lệnh nào lỗi.",
+      why: "Không có `pipefail` thì `curl ... | grep x` trả 0 dù `curl` lỗi, và `set -e` không dừng script (https://www.gnu.org/software/bash/manual/html_node/Pipelines.html). Script vận hành nên mở đầu bằng `set -euo pipefail`.",
+    },
     {
       t: "**Job control**: `Ctrl-C` gửi `SIGINT`, `Ctrl-Z` tạm dừng, `bg`/`fg` đưa job xuống nền hoặc lên trước.",
       why: "Job nền nhận `SIGHUP` khi terminal đóng; `nohup` hoặc `disown` chặn việc đó nên job sống tiếp (https://missing.csail.mit.edu/2020/command-line/).",
@@ -70,12 +74,11 @@ BK.topic({
     },
   ],
   tips: [
-    "Đếm top 10 IP: `awk '{print $1}' log | sort | uniq -c | sort -nr | head`; giải thích từng khúc pipe là đủ điểm.",
     "Thử từng khúc pipe một trước khi nối; thêm `| head` khi khám file lớn để khỏi đọc hết.",
   ],
   cards: [
     ["Pipe nối hai process thế nào?", "Kernel tạo một kênh một chiều: process trước ghi vào đầu ghi, process sau đọc đầu đọc; đầy thì ghi chờ, rỗng thì đọc chờ."],
     ["Vì sao `sort` đứng trước `uniq -c`?", "`uniq -c` chỉ gộp các dòng trùng nằm liền nhau, nên phải sort để các dòng giống nhau đứng cạnh."],
-    ["Khác nhau giữa `>` và `>>`?", "`>` ghi đè file; `>>` ghi thêm vào cuối file."],
+    ["Vì sao `cmd | grep x` trong script vẫn thành công khi `cmd` lỗi?", "Exit status của pipeline là của lệnh cuối. Bật `set -o pipefail` để lỗi ở bất kỳ khúc nào làm cả pipeline lỗi."],
   ],
 });

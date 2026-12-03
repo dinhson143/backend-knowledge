@@ -117,7 +117,7 @@ BK.topic({
         { t: "**Hai đầu trên mảng chưa sắp**: có thể bỏ mất cặp đúng.", why: "Cần chỉ số gốc thì dùng hash map, hoặc sắp kèm chỉ số `sorted(range(n), key=nums.__getitem__)`." },
         { t: "**Bỏ trùng sai chỗ trong 3-sum**: bỏ trùng trước khi khớp, hoặc quên bỏ trùng số thứ nhất.", why: "Bỏ trùng sớm làm mất lời giải như `[-1, -1, 2]`. Chỉ nhảy qua giá trị trùng sau khi đã ghi một bộ." },
         "**Vòng lặp vô hạn**: mỗi nhánh `if/elif/else` phải dịch ít nhất một con trỏ, nhất là nhánh \"bằng\".",
-        "**Nhanh–chậm thiếu `fast.next`**: điều kiện phải là `fast and fast.next`, không thì `AttributeError` với danh sách độ dài chẵn.",
+        "**Nhanh–chậm thiếu `fast.next`**: điều kiện phải là `fast and fast.next`, không thì `AttributeError` với danh sách độ dài lẻ.",
       ],
     },
   ],

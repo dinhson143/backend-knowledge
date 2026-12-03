@@ -56,7 +56,6 @@ BK.topic({
   ],
   tips: [
     "Nói rõ ba đường dataflow (database, service call, message) và hỏi bên nào nâng cấp trước.",
-    "Với mọi thay đổi schema, hỏi: bản cũ đọc dữ liệu mới được không, bản mới đọc dữ liệu cũ được không.",
   ],
   cards: [
     [

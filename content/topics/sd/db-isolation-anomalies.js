@@ -44,8 +44,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Bốn hiện tượng chuẩn**: dirty read, non-repeatable read, phantom, serialization anomaly (kết quả không khớp thứ tự lần lượt nào).",
-      why: "Ba hiện tượng của chuẩn SQL không đủ mô tả level thực tế (https://arxiv.org/abs/cs/0701157). Vì thế lost update và write skew không có tên trong bảng chuẩn.",
+      t: "**Bốn hiện tượng PostgreSQL liệt kê**: dirty read, non-repeatable read, phantom, serialization anomaly (kết quả không khớp thứ tự lần lượt nào).",
+      why: "Chuẩn SQL chỉ định nghĩa ba hiện tượng đầu, không đủ mô tả level thực tế (https://arxiv.org/abs/cs/0701157). Vì thế lost update và write skew không có tên trong bảng chuẩn.",
     },
     {
       t: "**Lost update** — hai transaction đọc cùng giá trị, tính trong code, rồi ghi đè **cùng một dòng**.",

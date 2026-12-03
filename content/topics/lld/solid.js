@@ -6,8 +6,8 @@ BK.topic({
   goal: "Nhận ra class vi phạm SOLID và sửa cho dễ mở rộng",
   needs: ["oop-pillars"],
   tldr: {
-    t: "5 nguyên tắc giúp class dễ đổi, dễ mở rộng. **SRP** là nền.",
-    why: "Chi phí lớn nhất của phần mềm là sửa đổi, nên cả 5 đều khoanh vùng thay đổi. Mỗi class một lý do để đổi thì OCP, ISP, DIP mới có ranh giới rõ.",
+    t: "5 nguyên tắc khoanh vùng thay đổi để yêu cầu mới chạm ít code cũ. **SRP** là nền.",
+    why: "Thiếu ranh giới thì một thay đổi lan qua nhiều class đã test. Mỗi class một lý do để đổi thì OCP, ISP, DIP mới có ranh giới rõ.",
   },
   story: {
     problem: "`OrderService` vừa tính giá, ghi MySQL, gửi email: đổi template email phải deploy lại cả logic tính tiền.",

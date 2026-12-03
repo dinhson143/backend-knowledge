@@ -26,9 +26,8 @@ BK.topic({
   points: [
     { t: "**Giữ index thay vì giá trị**: từ chỉ số lấy được cả giá trị lẫn khoảng cách.", why: "Daily Temperatures hỏi số ngày phải chờ, nên cần `i − j`. Giá trị thì đọc lại từ mảng." },
     "**Chọn chiều**: tìm lớn hơn kế tiếp thì stack giảm dần; tìm nhỏ hơn kế tiếp thì stack tăng dần.",
-    { t: "**Max trong sliding window** là monotonic stack mở cả hai đầu: `collections.deque`, O(1) ở hai đầu (https://docs.python.org/3/library/collections.html#collections.deque).", why: "Template và cách chạy đầy đủ ở `dsa-sliding-window`. Ở đây chỉ cần thấy nó cùng một ý." },
-    "**Phần tử còn lại trong stack** cuối vòng là những phần tử không có đáp án; gán giá trị mặc định cho chúng.",
-    "Min stack (stack trả min O(1)) là bài design, có trong `dsa-design-ds`.",
+    "**Max trong sliding window** là monotonic stack mở hai đầu bằng `deque`. Xem Sliding Window.",
+    "Min stack (stack trả min O(1)) là bài design. Xem Thiết kế cấu trúc dữ liệu.",
   ],
   sections: [
     {
@@ -113,8 +112,7 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         "**Sai chiều so sánh**: `<` hay `<=` quyết định phần tử bằng nhau có được tính là \"lớn hơn\" không; đọc lại đề.",
-        "**Quên xử lý phần còn lại** trong stack cuối vòng; thêm phần tử canh ở cuối như cột 0.",
-        "**Đếm O(n²)** vì thấy `while` trong `for`: mỗi chỉ số chỉ pop một lần nên tổng vẫn O(n).",
+        { t: "**Quên xử lý phần còn lại** trong stack cuối vòng.", why: "Đó là các phần tử không có đáp án: gán giá trị mặc định, hoặc thêm phần tử canh ở cuối như cột 0." },
       ],
     },
   ],
@@ -125,9 +123,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Nghe \"next greater\", \"next smaller\", \"bao nhiêu ngày tới khi\" thì nói ngay \"monotonic stack, O(n)\".",
-    "Giải thích O(n) bằng câu: mỗi chỉ số vào stack một lần và ra tối đa một lần.",
-  ],
+    "Nghe \"next greater\", \"next smaller\", \"bao nhiêu ngày tới khi\" thì nói ngay \"monotonic stack, O(n)\".",  ],
   cards: [
     ["Vì sao monotonic stack là O(n) dù có vòng while lồng?", "Mỗi chỉ số push một lần, pop tối đa một lần: tổng ≤ 2n thao tác."],
     ["Tìm next greater thì stack tăng hay giảm dần?", "Giảm dần: phần tử mới lớn hơn đỉnh thì pop và trả lời cho đỉnh."],

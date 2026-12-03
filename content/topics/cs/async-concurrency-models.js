@@ -31,18 +31,14 @@ BK.topic({
       },
       {
         cells: ["Actor", "Tin nhắn trong message queue", "Erlang/Elixir process", "Gửi tin thay vì sửa chung, ít lock", "Thiết kế tin nhắn, queue có thể đầy"],
-        why: "Process Erlang giao tiếp bằng tín hiệu async và lấy tin bằng `receive` (https://www.erlang.org/doc/system/ref_man_processes.html). Chỉ actor sửa trạng thái của nó; chi tiết ở topic Actor Model (sắp viết).",
+        why: "Process Erlang giao tiếp bằng tín hiệu async và lấy tin bằng `receive` (https://www.erlang.org/doc/system/ref_man_processes.html). Chỉ actor sửa trạng thái của nó; xem Actor Model.",
       },
     ],
   },
   points: [
     {
-      t: "**Concurrency là xen kẽ, parallelism là chạy cùng lúc** trên nhiều core.",
-      why: "Event loop một thread chỉ có concurrency. Việc CPU-bound không có gì để xen kẽ, nên event loop không nhanh hơn thread thường.",
-    },
-    {
-      t: "**I/O-bound** dùng event loop hoặc coroutine; **CPU-bound** cần nhiều core.",
-      why: "CPU-bound dùng thread pool cỡ số core hoặc nhiều process, vì async chỉ tiết kiệm thời gian chờ. asyncio khuyên đưa CPU-bound ra process pool (https://docs.python.org/3/library/asyncio-eventloop.html).",
+      t: "**Async chỉ cho concurrency**: event loop và coroutine hợp I/O-bound; CPU-bound cần parallelism trên nhiều core.",
+      why: "Async chỉ tiết kiệm thời gian chờ; việc CPU-bound không có gì để xen kẽ. Xem Concurrency, Parallelism & Amdahl và I/O-bound hay CPU-bound?",
     },
     {
       t: "**Cooperative và preemptive.** Kernel giành CPU của thread bất cứ lúc nào; coroutine chỉ nhường ở `await`.",
@@ -50,7 +46,7 @@ BK.topic({
     },
     {
       t: "**Các mô hình hay được trộn** trong cùng một runtime.",
-      why: "Node.js: event loop + worker pool của libuv. Python: asyncio + `to_thread`. Go: goroutine-per-request trên ít OS thread. asyncio không có file I/O async, nên đọc file đi thread pool; Node.js cũng làm vậy (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop).",
+      why: "Node.js: event loop + worker pool của libuv. Python: asyncio + `to_thread`. Go: goroutine-per-request trên ít OS thread (https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop).",
     },
     "**Bộ nhớ mỗi việc chờ** giới hạn kết nối: OS thread cấp sẵn stack (`ulimit -s`), goroutine stack nhỏ lớn dần, coroutine Python/JS giữ frame.",
   ],
@@ -71,11 +67,10 @@ BK.topic({
   ],
   tips: [
     "\"Node.js single-thread sao chịu nhiều request?\": single-thread cho JavaScript, còn chờ I/O thì kernel (`epoll`) và worker pool làm thay.",
-    "So sánh mỗi mô hình bằng hai trục: việc chờ cất ở đâu, và ai quyết định đổi việc.",
   ],
   related: ["ctx-switch"],
   cards: [
-    ["Concurrency và parallelism khác nhau thế nào?", "Concurrency: xen kẽ, có thể một core. Parallelism: cùng lúc thật trên nhiều core."],
+    ["So bốn mô hình concurrency theo hai trục nào?", "Việc đang chờ cất ở đâu (stack thread, closure, frame, mailbox) và ai quyết định đổi việc (kernel, runtime hay code)."],
     ["Event loop có làm việc CPU-bound nhanh hơn không?", "Không, còn chặn mọi việc khác trên loop."],
     ["Virtual thread của Java làm request nhanh hơn không?", "Không. Cho throughput cao hơn, không cho latency thấp hơn."],
   ],

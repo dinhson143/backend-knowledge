@@ -59,8 +59,8 @@ BK.topic({
       why: "Stack tường minh nằm trên heap, giới hạn bởi RAM. Đặt recursion limit quá cao có thể làm Python crash (https://docs.python.org/3/library/sys.html#sys.setrecursionlimit).",
     },
     {
-      t: "**Stack thread phụ nhỏ**: pthread 2 MB (đa số kiến trúc), JVM `-Xss` 1024 KB (Linux/x64). Đệ quy: main thread ổn, pool dễ tràn.",
-      why: "Mỗi thread cần stack riêng nên không thể cấp lớn (https://man7.org/linux/man-pages/man3/pthread_create.3.html; https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html).",
+      t: "**Stack thread phụ cố định**: pthread lấy theo `ulimit -s`, JVM `-Xss` mặc định 1024 KB (Linux/x64). Đệ quy sâu dễ tràn trong thread pool.",
+      why: "glibc lấy soft limit `RLIMIT_STACK` lúc chương trình khởi động làm cỡ stack thread; chỉ khi limit là unlimited mới dùng 2 MB trên đa số kiến trúc (https://man7.org/linux/man-pages/man3/pthread_create.3.html). JVM đặt cỡ stack mỗi thread bằng `-Xss` (https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html).",
     },
     {
       t: "**Lỗi heap hay gặp**: leak, use-after-free, double free, trả con trỏ tới biến cục bộ.",

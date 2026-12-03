@@ -7,7 +7,7 @@ BK.topic({
   needs: ["solid"],
   tldr: {
     t: "Creational lo cách tạo object. Structural lo cách object nối nhau. Behavioral lo cách object giao tiếp và chia việc.",
-    why: "Ba nhóm khớp ba nguồn thay đổi: tạo, ghép, phối hợp. Biết vấn đề thuộc nhóm nào là thu hẹp được pattern.",
+    why: "Ba nhóm khớp ba nguồn thay đổi: tạo, ghép, phối hợp. Biết vấn đề thuộc nhóm nào là thu hẹp được pattern. Bảng dưới chọn các pattern hay gặp trong LLD theo Hello Interview (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns).",
   },
   story: {
     problem: "Mỗi dev tự chế: chỗ `if/else` đổi thuật toán, chỗ cờ boolean, chỗ constructor 10 tham số.",
@@ -33,8 +33,8 @@ BK.topic({
       {
         cells: [
           "Creational",
-          "! Simple Factory",
-          "+ Factory chọn class, caller chỉ biết interface",
+          "Simple Factory",
+          "Factory chọn class, caller chỉ biết interface",
           "`VehicleFactory.create(type)`",
         ],
         why: "`new Car()` rải khắp nơi thì thêm `Truck` phải sửa mọi chỗ. Factory Method của GoF để **subclass** override `createVehicle()`, nên thêm loại là thêm subclass, không sửa `switch`.",
@@ -60,7 +60,7 @@ BK.topic({
       {
         cells: [
           "Structural",
-          "+ Adapter",
+          "Adapter",
           "Bọc class khác interface cho khớp client",
           "Payment gateway bên thứ ba, legacy API",
         ],
@@ -69,7 +69,7 @@ BK.topic({
       {
         cells: [
           "Structural",
-          "+ Composite",
+          "Composite",
           "Lá và nhóm dùng chung interface",
           "File System, menu lồng nhau",
         ],
@@ -105,7 +105,7 @@ BK.topic({
       {
         cells: [
           "Behavioral",
-          "+ Chain of Responsibility",
+          "Chain of Responsibility",
           "Request qua chuỗi handler, xử lý hoặc chuyển",
           "Logger theo level, middleware HTTP",
         ],
@@ -115,19 +115,18 @@ BK.topic({
   },
   points: [
     {
-      t: "+ Cẩn thận Singleton: global state, khó test, multi-thread cần khởi tạo thread-safe.",
+      t: "Cẩn thận Singleton: global state, khó test, multi-thread cần khởi tạo thread-safe.",
       why: "`getInstance()` tĩnh nên không inject mock được, state rò giữa các test. Hai thread cùng thấy `instance == null` sẽ tạo hai instance: cần lock, double-checked locking hoặc khởi tạo sẵn.",
     },
     {
-      t: "+ Strategy vs State: Strategy do **client chọn**; State do **object tự chuyển** khi trạng thái đổi.",
+      t: "Strategy vs State: Strategy do **client chọn**; State do **object tự chuyển** khi trạng thái đổi.",
       why: "Cấu trúc class giống nhau, khác ở ai nắm quyền chuyển. Client gọi `setStrategy()`; còn state hiện tại tự quyết state kế tiếp sau mỗi event.",
     },
-    "Tham khảo: hellointerview.com/learn/low-level-design/in-a-hurry/patterns",
   ],
   cards: [
     [
-      "Strategy khác State thế nào?",
-      "Strategy: client đổi thuật toán từ ngoài. State: object tự chuyển trạng thái, mỗi trạng thái quyết định hành vi và trạng thái kế.",
+      "Vì sao Singleton khó test, thay bằng gì?",
+      "`getInstance()` tĩnh không inject được mock và state rò giữa các test. Tạo đúng một instance ở chỗ wiring rồi truyền vào qua constructor (DI).",
     ],
     [
       "Decorator khác kế thừa ở đâu?",

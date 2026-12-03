@@ -100,7 +100,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Bị hỏi \"đổi sang ConcurrentHashMap là xong chưa?\" thì chỉ ra chuỗi `get` rồi `put` và sửa bằng `merge` hoặc `computeIfAbsent`.",
     "Chọn theo tỉ lệ đọc/ghi: ghi hiếm thì copy-on-write hoặc immutable, ghi nhiều thì concurrent map.",
   ],
   cards: [

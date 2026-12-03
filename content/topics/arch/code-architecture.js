@@ -113,7 +113,6 @@ BK.topic({
               "Gộp thành `domain`, `application` (use cases, ports), `adapters` và cấu hình hạ tầng.",
               "Gọi chung \"Clean/Hexagonal\"",
             ],
-            why: "Tên vòng khác nhau nhưng cấu trúc phụ thuộc giống nhau.",
           },
           {
             cells: [
@@ -164,10 +163,13 @@ BK.topic({
       title: "Chọn thế nào",
       points: [
         {
-          t: "**Mặc định Layered** cho CRUD và app nhỏ: ít khái niệm, ship nhanh.",
-          why: "Code chủ yếu đọc/ghi bảng thì không có luật dày để bảo vệ.",
+          t: "**Mặc định Layered** cho CRUD; chuyển Hexagonal/Clean khi cần test nghiệp vụ mà không dựng DB.",
+          why: "Code chủ yếu đọc/ghi bảng thì không có luật dày để bảo vệ. Nghiệp vụ dày, nhiều tích hợp ngoài thì interface và mapping mới đáng chi phí.",
         },
-        "**Chuyển sang Hexagonal/Clean** khi nghiệp vụ dày, nhiều tích hợp ngoài, hoặc cần test nghiệp vụ mà không dựng DB.",
+        {
+          t: "**Transaction đặt ở use case** (application), qua port kiểu Unit of Work; domain không mở transaction.",
+          why: "Use case biết thao tác nào phải cùng commit. Unit of Work gom các thay đổi rồi ghi một lần (https://martinfowler.com/eaaCatalog/unitOfWork.html); adapter cài nó bằng transaction của DB.",
+        },
         {
           t: "**Vertical Slice** khi nhiều tính năng độc lập; bên trong slice phức tạp vẫn dùng port/adapter được.",
           why: "Slice giảm xung đột giữa tính năng, port/adapter giảm phụ thuộc hạ tầng.",

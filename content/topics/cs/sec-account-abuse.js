@@ -34,7 +34,7 @@ BK.topic({
   points: [
     {
       t: "**Bật MFA**, ưu tiên bước xác thực thêm theo rủi ro (thiết bị lạ, IP lạ, hành động nhạy cảm).",
-      why: "OWASP gọi MFA là biện pháp tốt nhất chống phần lớn tấn công liên quan mật khẩu và gợi ý step-up cho giao dịch lớn hay thao tác admin (https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html).",
+      why: "MFA làm mật khẩu lộ không còn đủ để vào. OWASP gợi ý step-up cho giao dịch lớn hay thao tác admin (https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html).",
     },
     {
       t: "**Chặn mật khẩu đã lộ và phổ biến khi đặt**, không áp quy tắc thành phần ký tự.",
@@ -88,10 +88,7 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Bị hỏi \"khoá sau 5 lần sai\", nêu rủi ro **khoá nạn nhân** rồi đề xuất làm chậm và MFA.",
-      why: "Khoá cứng theo tài khoản là một vector từ chối dịch vụ. NIST vẫn đặt trần 100 lần sai nhưng gợi ý chờ tăng dần và kỹ thuật theo rủi ro để ít khoá nhầm người thật (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/).",
-    },
+    "Bị hỏi \"khoá sau 5 lần sai\", nêu rủi ro **khoá nạn nhân** rồi đề xuất làm chậm và MFA.",
   ],
   cards: [
     ["Credential stuffing khác brute force ở đâu?", "Stuffing thử cặp email và mật khẩu rò rỉ từ nơi khác, mỗi tài khoản vài lần; brute force thử nhiều mật khẩu cho một tài khoản."],

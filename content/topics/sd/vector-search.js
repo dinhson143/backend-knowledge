@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Chọn kho**: pgvector khi dữ liệu ở PostgreSQL cỡ vừa; Elasticsearch/OpenSearch khi cần hybrid; vector DB riêng hoặc FAISS khi tới tỷ vector.",
-      why: "Thêm kho là thêm chỗ đồng bộ và giám sát, nên chỉ thêm kho riêng khi quy mô cỡ trăm triệu đến tỷ vector. pgvector `vector` tối đa 2.000 chiều (`halfvec` tới 4.000), kiểm khi chọn model.",
+      why: "Thêm kho là thêm chỗ đồng bộ và giám sát, nên chỉ thêm kho riêng khi quy mô cỡ trăm triệu đến tỷ vector. pgvector lưu `vector` tới 16.000 chiều nhưng HNSW, IVFFlat chỉ index được tới 2.000 chiều (`halfvec` tới 4.000), kiểm khi chọn model.",
     },
   ],
   tips: [

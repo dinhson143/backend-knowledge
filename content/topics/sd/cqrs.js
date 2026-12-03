@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**UI xử lý read model trễ** — hiện kết quả từ response của command, hoặc trạng thái \"đang xử lý\".",
-      why: "Còn một cách là đọc write model cho người vừa ghi. Azure: phát hiện và xử lý lúc user hành động trên dữ liệu cũ cần thiết kế cẩn thận.",
+      why: "Còn một cách là đọc write model cho người vừa ghi (read-your-writes).",
     },
     {
       t: "**CQRS không bắt buộc event sourcing.** Hai pattern hay đi cùng: event store là write model, view dựng bằng replay.",
@@ -77,8 +77,8 @@ BK.topic({
       "Hiện kết quả từ response của command, hiện trạng thái \"đang xử lý\", hoặc đọc write model cho người vừa ghi.",
     ],
     [
-      "CQRS có bắt buộc event sourcing không?",
-      "Không. CQRS chỉ tách model ghi và đọc; event sourcing là một cách lưu write model.",
+      "Vì sao consumer dựng read model phải idempotent?",
+      "Broker có thể giao trùng và outbox có thể phát lại; áp một event hai lần mà không dedup thì view sai, ví dụ cộng tiền hai lần.",
     ],
   ],
   related: ["outbox", "replica-lag"],

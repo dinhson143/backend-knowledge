@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Không nâng read lock lên write lock.** Java: reader xin write lock sẽ không bao giờ được; hạ write xuống read thì được.",
-      why: "Javadoc ghi reader xin write lock sẽ không bao giờ thành công (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html). Lý do: hai reader cùng chờ nâng cấp thì chờ nhau mãi.",
+      why: "Javadoc ghi reader xin write lock sẽ không bao giờ thành công, nên thread tự treo (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html). Lý do thiết kế: hai reader cùng chờ nâng cấp thì chờ nhau mãi. Cần ghi thì nhả read lock, lấy write lock rồi kiểm lại trạng thái.",
     },
     {
       t: "**Go: không `RLock` lồng nhau.** Có writer đang chờ thì `RLock` mới bị chặn, nên `RLock` lần hai chờ writer, writer chờ lần một.",
@@ -65,14 +65,14 @@ BK.topic({
     },
     {
       t: "**Fair hay non-fair.** Non-fair (mặc định của Java) cho throughput cao hơn nhưng có thể bắt một thread chờ mãi.",
-      why: "Fair xếp gần theo thứ tự đến, nên mỗi lần nhả lock phải đánh thức đúng người, chậm hơn (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html).",
+      why: "Fair cấp lock gần theo thứ tự đến nên không ai chờ mãi; Javadoc chỉ hứa non-fair \"thường\" có throughput cao hơn (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html).",
     },
     {
       t: "**Độ mịn: bắt đầu bằng một lock lớn.** Đo thấy nghẽn mới chia: lock striping, lock theo key, mỗi core một bản sao.",
       why: "Lock theo từng node của linked list (hand-over-hand) hiếm khi nhanh hơn một lock, vì lấy/nhả mỗi node quá tốn (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks-usage.pdf).",
     },
     {
-      t: "**Đọc nhiều, ghi hiếm: cân nhắc bỏ lock.** Giữ object bất biến, ghi thì thay cả tham chiếu (`conc-atomic-cas`).",
+      t: "**Đọc nhiều, ghi hiếm: bỏ lock cho reader.** Giữ object bất biến, ghi thì thay cả tham chiếu (`conc-atomic-cas`).",
       why: "Reader không chờ ai và luôn thấy trọn bản cũ hoặc bản mới.",
     },
   ],

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["networking"],
   tldr: {
     t: "Container là **một process Linux**: namespace cho thế giới riêng, cgroup giới hạn tài nguyên. Filesystem là các layer image chỉ đọc. Container cùng máy **dùng chung kernel**.",
-    why: "Không có gì phải boot: tạo container chỉ là tạo process trong namespace mới và gắn cgroup (https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/). Chung kernel nên lỗ hổng kernel có thể cho container thoát ra host.",
+    why: "Không có gì phải boot: tạo container chỉ là tạo process trong namespace mới và gắn cgroup (https://docs.docker.com/learn/content/what-is-a-container/). Chung kernel nên lỗ hổng kernel có thể cho container thoát ra host.",
   },
   story: {
     problem: "Service chạy trên máy dev nhưng hỏng trên server vì khác thư viện; mỗi service một VM thì nặng GB, boot chậm.",
@@ -132,7 +132,7 @@ BK.topic({
         },
         {
           t: "**Kubernetes không cần Docker**: kubelet gọi runtime (containerd, CRI-O) qua **CRI**, một giao thức gRPC.",
-          why: "Nguồn: https://kubernetes.io/docs/concepts/architecture/cri/. Image build bằng Docker vẫn chạy vì là image OCI.",
+          why: "Nguồn: https://kubernetes.io/docs/concepts/containers/cri/. Image build bằng Docker vẫn chạy vì là image OCI.",
         },
       ],
     },
@@ -144,18 +144,14 @@ BK.topic({
           why: "Nguồn: https://docs.docker.com/engine/security/. Lỗ hổng kernel hay mount sai (`/var/run/docker.sock`, `--privileged`) vẫn biến nó thành root trên host.",
         },
         {
-          t: "Lớp phòng thủ: user không phải root, bỏ capability thừa, seccomp/AppArmor, filesystem chỉ đọc; multi-tenant thì dùng micro-VM.",
-          why: "Không lớp nào biến container thành VM, nên code không tin cậy vẫn cần hypervisor (Firecracker, Fargate, gVisor).",
+          t: "Lớp phòng thủ: user không phải root, bỏ capability thừa, seccomp/AppArmor, filesystem chỉ đọc; multi-tenant thì dùng micro-VM hoặc sandbox.",
+          why: "Không lớp nào biến container thành VM, nên code không tin cậy cần micro-VM (Firecracker, Fargate) hoặc sandbox kernel ở user space như gVisor. Cấu hình cụ thể trên Kubernetes xem `k8s-security`.",
         },
       ],
     },
   ],
   tips: [
     "Mở đầu bằng “một process cách ly bằng namespace, giới hạn bằng cgroup” rồi mới so với VM.",
-    {
-      t: "Vượt memory limit là **bị kill**, vượt CPU limit là **bị chậm**.",
-      why: "Hai loại sự cố khác nhau: pod restart liên tục (OOMKilled) và latency tăng bí ẩn (CPU throttling).",
-    },
   ],
   diagrams: [
     {
@@ -172,7 +168,7 @@ BK.topic({
   cards: [
     [
       "Container vượt memory limit thì sao? Vượt CPU limit thì sao?",
-      "Memory: không thu hồi được thì OOM killer giết process (exit 137, OOMKilled). CPU: bị throttle tới chu kỳ sau, chậm nhưng không bị kill.",
+      "Memory: không thu hồi được thì OOM killer giết process (exit 137, OOMKilled), pod restart lặp. CPU: bị throttle tới chu kỳ sau, p99 tăng nhưng không bị kill.",
     ],
     [
       "App nghe ở 127.0.0.1 trong container, vì sao host gọi không được?",

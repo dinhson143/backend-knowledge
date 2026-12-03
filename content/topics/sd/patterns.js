@@ -66,10 +66,6 @@ BK.topic({
             why: "`SELECT ... FOR UPDATE` giữ lock tới hết transaction. Mỗi người chờ giữ một kết nối, dễ cạn pool hoặc deadlock.",
           },
           {
-            cells: ["Read replicas", "Ghi vào primary, đọc từ replica."],
-            why: "Replica trễ vài ms đến vài giây, nên đọc ngay sau ghi có thể thấy bản cũ.",
-          },
-          {
             cells: ["Geohash", "Đổi (lat, long) thành chuỗi; chung prefix thì gần nhau, index bằng B-Tree thường."],
             why: "Mỗi ký tự thêm thu nhỏ ô chứa điểm, nên tìm gần thành query prefix (`LIKE 'w3gv%'`). Điểm sát biên có prefix khác, nên tra thêm 8 ô kề.",
           },
@@ -78,7 +74,7 @@ BK.topic({
             why: "Chỉ chia khi vượt ngưỡng điểm, nên mỗi lá chứa số điểm tương đương dù thành phố dày, nông thôn thưa.",
           },
           {
-            cells: ["+ Saga", "Chuỗi giao dịch cục bộ kèm bước bù, theo choreography hoặc orchestration."],
+            cells: ["Saga", "Chuỗi giao dịch cục bộ kèm bước bù, theo choreography hoặc orchestration."],
             why: "Xem Bản đồ Multi-step Processes.",
           },
         ],
@@ -87,8 +83,8 @@ BK.topic({
   ],
   cards: [
     [
-      "Optimistic vs pessimistic: khi nào dùng cái nào?",
-      "Optimistic khi xung đột hiếm, đọc nhiều. Pessimistic (SELECT FOR UPDATE) khi xung đột thường xuyên và retry đắt.",
+      "Bài đọc nhiều, trả lời \"thêm cache\" đã đủ chưa?",
+      "Chưa. Phải nói trade-off: dữ liệu được cũ bao lâu, invalidate thế nào, và miss hay cache trống đổ tải vào đâu.",
     ],
     [
       "Tìm tài xế trong bán kính 2km?",

@@ -98,7 +98,7 @@ BK.topic({
       points: [
         {
           t: "**GIN thay B-tree** khi query hỏi một phần của giá trị: phần tử trong array, key trong jsonb, từ trong văn bản.",
-          why: "Ghi vào GIN đắt vì một dòng sinh nhiều entry. `fastupdate` hoãn vào pending list, đổi lại search phải quét thêm list đó. Với `gin_trgm_ops` (pg_trgm), GIN còn phục vụ `LIKE '%abc%'` và `ILIKE` (https://www.postgresql.org/docs/current/pgtrgm.html).",
+          why: "Ghi vào GIN đắt vì một dòng sinh nhiều entry. `fastupdate` hoãn vào pending list, đổi lại search phải quét thêm list đó. GIN với `gin_trgm_ops` phục vụ `LIKE '%abc%'`: xem Full-text Search.",
         },
       ],
     },
@@ -135,7 +135,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi “vì sao bảng phình” thì trả lời theo chuỗi: MVCC tạo dead tuple, autovacuum không kịp hoặc bị transaction dài chặn.",
     "Nói kèm cách theo dõi: `n_dead_tup`, tuổi XID (`age(datfrozenxid)`), tỉ lệ HOT update.",
   ],
   cards: [

@@ -35,13 +35,14 @@ BK.topic({
       t: "**Trust boundary** là chỗ mức tin cậy đổi: Internet vào gateway, service vào database, bên thứ ba. OWASP: thường là điểm tấn công khả dĩ (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
       why: "Dữ liệu qua ranh giới là dữ liệu chưa kiểm; mọi biện pháp xác thực, validate, mã hoá nên đặt tại đó.",
     },
-    "**STRIDE** là mnemonic của sáu loại đe doạ: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege.",
-    "Microsoft dùng STRIDE để đặt câu hỏi cho từng luồng (https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats).",
     {
       t: "**Biện pháp upload**: allowlist đuôi, kiểm loại file thật, không tin `Content-Type`, server đặt tên file, giới hạn size, lưu ngoài webroot, xác thực (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).",
-      why: "Header do client gửi nên giả được. Mỗi biện pháp chặn một dòng STRIDE, không cái nào đủ một mình.",
+      why: "Header do client gửi nên giả được. Mỗi biện pháp chặn một phần rủi ro, không cái nào đủ một mình.",
     },
-    "**Ghi lại và xếp hạng**: mỗi đe doạ ghi biện pháp, người phụ trách, mức ưu tiên; rủi ro chấp nhận thì ghi lý do.",
+    {
+      t: "**Bốn cách xử lý đe doạ**: mitigate (giảm), eliminate (bỏ tính năng), transfer (chuyển trách nhiệm cho bên khác), accept (chấp nhận, ghi lý do).",
+      why: "OWASP liệt kê bốn lựa chọn này cho câu hỏi \"sẽ làm gì với nó\" (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html). Transfer không làm rủi ro nhỏ đi; vẫn phải ghi ai giữ phần rủi ro còn lại.",
+    },
   ],
   tips: [
     "Khi được hỏi bảo mật cho một thiết kế, vẽ nhanh ba hộp, gạch trust boundary, rồi đi STRIDE theo từng mũi tên.",

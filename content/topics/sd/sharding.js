@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chia dữ liệu ra nhiều máy với shard key khớp access pattern",
   needs: ["indexing", "numbers"],
   tldr: {
-    t: "Partitioning chia dữ liệu trong một máy; sharding chia ra nhiều máy. **Hash** là mặc định. Shard key phải khớp **access pattern** chính.",
+    t: "Partitioning chia dữ liệu trong một máy; sharding chia ra nhiều máy. **Hash** là lựa chọn mặc định khi không cần range query. Shard key phải khớp **access pattern** chính.",
     why: "Chỉ sharding mới vượt giới hạn một máy. Query có shard key đi thẳng tới 1 shard, thiếu nó phải hỏi tất cả.",
   },
   story: {
@@ -55,7 +55,7 @@ BK.topic({
         rows: [
           {
             cells: ["Hot spot", "Một shard nhận tải quá lớn.", "Dynamic splitting, key salting (`user_id#0..N`) hoặc cô lập hot key sang máy riêng."],
-            why: "Hot spot là một shard nhận quá nhiều lượt vì dữ liệu hoặc key dồn về đó. Key salting thêm hậu tố vào key để trải một hot key ra nhiều shard; dynamic splitting tách shard đang nóng thành hai.",
+            why: "Key salting thêm hậu tố vào key để trải một hot key ra nhiều shard, đổi lại đọc phải gộp mọi hậu tố. Dynamic splitting tách shard đang nóng thành hai, nhưng không giúp khi cả tải dồn vào một key.",
           },
           {
             cells: ["Cross-shard operation", "Query hoặc transaction chạm nhiều shard thì đắt.", "Chọn shard key để query phổ biến chỉ chạm 1 shard."],
@@ -71,7 +71,7 @@ BK.topic({
       points: [
         {
           t: "**Copy** — chép dữ liệu sang shard mới khi vẫn phục vụ.",
-          why: "Vitess chạy đúng chuỗi này: Reshard, VDiff, SwitchTraffic (https://vitess.io/docs/user-guides/configuration-advanced/resharding/).",
+          why: "Vitess chạy đúng chuỗi này: Reshard, VDiff, SwitchTraffic. Bước copy chạy online, không chặn đọc ghi (https://vitess.io/docs/user-guides/configuration-advanced/resharding/).",
         },
         {
           t: "**So sánh** — đối chiếu dữ liệu nguồn với đích.",
@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Chuyển write** — đưa lượt ghi sang shard mới sau cùng.",
-          why: "Chuyển write sau cùng, khi đọc từ shard mới đã chạy đúng.",
+          why: "Xong bước này mới chạy `Reshard complete` và gỡ shard cũ.",
         },
       ],
     },

@@ -49,12 +49,16 @@ BK.topic({
       why: "Scheduler đặt `LockedBy` và trạng thái trong cùng một cập nhật có điều kiện. Mỗi cập nhật tiếp theo cũng kiểm `LockedBy` còn khớp, để lần chạy đã quá hạn không đè lên lần thay thế.",
     },
     {
-      t: "**Hẹn giờ hàng triệu việc** thì supervisor quét có giới hạn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",
+      t: "**Supervisor quét có giới hạn** khi kho trạng thái lớn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",
       why: "Quét không giới hạn trên kho lớn tạo tải cho chính kho trạng thái. Tần suất quét là đánh đổi giữa độ trễ phát hiện và tải.",
     },
     {
       t: "**Retry nhiều tầng nhân nhau**: agent, runtime, thư viện client và supervisor đều có retry riêng nên số lần gọi bị nhân lên.",
       why: "Pattern khuyên scheduler giữ ngân sách retry end-to-end và tắt retry ở tầng khác; thêm admission control để backlog không phình vô hạn.",
+    },
+    {
+      t: "**Delayed job**: SQS hoãn message tối đa 15 phút; hẹn xa hơn thì dùng scheduler bền, như one-time schedule `at(...)` của EventBridge Scheduler.",
+      why: "Delay queue chỉ ẩn message tới khi hết hạn (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html). EventBridge Scheduler gọi target với độ chính xác 60 giây, và one-time schedule đã chạy vẫn tính vào quota tới khi xoá (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html).",
     },
   ],
   tips: [

@@ -37,22 +37,13 @@ BK.topic({
       why: "Nó ưu tiên ghép hai bảng có điều kiện join trong `WHERE`; cặp không có điều kiện chỉ xét khi không còn lựa chọn khác.",
     },
     {
-      t: "**Số dòng ước lượng quyết định tất cả.** Thống kê cột lưu trong `pg_statistic` do `ANALYZE` cập nhật, và luôn chỉ gần đúng.",
-      why: "Số dòng và số trang của bảng trong `pg_class` không cập nhật tức thì nên thường hơi cũ. Planner chỉ co giãn theo kích thước vật lý hiện tại.",
-    },
-    {
-      t: "**Thống kê cũ làm plan sai.** Sau khi nạp hàng loạt, ước lượng vẫn thấp: optimizer chọn nested loop cho một tập thật sự lớn.",
-      why: "Chạy `ANALYZE` hoặc để auto-analyze làm việc; so `rows` ước lượng với `actual rows` trong `EXPLAIN ANALYZE`.",
-    },
-    {
-      t: "**Hai cột tương quan** (thành phố và mã bưu chính) khiến planner nhân hai độ chọn lọc và ước lượng quá thấp.",
-      why: "`CREATE STATISTICS ... (dependencies)` cho planner biết sự phụ thuộc; chỉ áp dụng cho điều kiện bằng hằng số.",
+      t: "**Số dòng ước lượng quyết định thuật toán.** Thống kê cũ làm ước lượng thấp, optimizer chọn nested loop cho tập lớn.",
+      why: "Thống kê cột nằm trong `pg_statistic` do `ANALYZE` cập nhật và luôn gần đúng (https://www.postgresql.org/docs/current/planner-stats.html). So `rows` với `actual rows` trong `EXPLAIN ANALYZE`. Cột tương quan và `CREATE STATISTICS`: xem EXPLAIN & Query Tuning.",
     },
     {
       t: "**Join nhiều bảng làm số thứ tự join tăng rất nhanh.** Dưới `geqo_threshold` (mặc định 12) planner tìm gần đầy đủ, vượt thì dùng heuristic.",
       why: "`join_collapse_limit` (mặc định 8) giới hạn số mục được sắp lại; đặt 1 thì giữ đúng thứ tự `JOIN` bạn viết.",
     },
-    "Hai bảng lớn không index: hash join (hoặc merge join sau sort) thường thắng nested loop, vốn quét lại bảng trong mỗi dòng ngoài.",
   ],
   sections: [
     {
@@ -75,7 +66,7 @@ BK.topic({
   ],
   cards: [
     ["Khi nào hash join nhanh hơn nested loop?", "Khi bảng trong không có index và cả hai bảng lớn: nested loop quét lại bảng trong cho mỗi dòng ngoài."],
-    ["Thống kê cũ làm plan sai thế nào?", "Số dòng ước lượng thấp hơn thật nên optimizer chọn nested loop cho tập lớn; `ANALYZE` sửa lại ước lượng."],
+    ["Vì sao join thêm bảng có thể làm plan tệ đột ngột?", "Số thứ tự join tăng rất nhanh; từ `geqo_threshold` bảng trở lên planner bỏ tìm kiếm đầy đủ, chuyển sang heuristic."],
     ["Merge join cần gì?", "Hai bên được sắp theo khoá join, bằng bước sort hoặc quét qua index trên khoá đó."],
   ],
 });

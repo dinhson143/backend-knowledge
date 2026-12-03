@@ -33,7 +33,7 @@ BK.topic({
     },
     {
       t: "**Bug production**: tìm request id, lấy payload và phiên bản code, tái hiện ở local. Không gắn debugger vào process production.",
-      why: "Debugger dừng cả process nên mọi request khác treo theo. Payload và phiên bản code đủ để tái hiện ở local, nơi gắn debugger thoải mái.",
+      why: "Debugger dừng cả process nên mọi request khác treo theo.",
     },
     "**Con vịt cao su**: nói từng dòng code làm gì; chỗ bạn ngập ngừng thường là giả định sai.",
   ],

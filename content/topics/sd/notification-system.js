@@ -73,25 +73,17 @@ BK.topic({
       why: "FCM giữ tin cho thiết bị offline tối đa 28 ngày, mặc định bốn tuần; TTL 0 nghĩa là không lưu, gửi một lần. Nguồn: https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan",
     },
     {
-      t: "**Gộp tin cùng loại** bằng collapse key khi chỉ tin mới nhất có giá trị.",
-      why: "Ví dụ số tin chưa đọc, điểm số trận đấu. Không dùng cho tin phải đọc từng cái như OTP. FCM và APNs đều hỗ trợ cơ chế này.",
-    },
-    {
       t: "**Giới hạn tốc độ theo người nhận** để không spam.",
       why: "Một sự cố ở producer có thể phát hàng trăm event cho cùng một user. Trần theo user và theo kênh bảo vệ trải nghiệm và danh tiếng gửi email. Xem Rate Limiting.",
     },
     {
       t: "**Priority của nhà cung cấp** chỉ dùng cho tin cần ngay.",
-      why: "APNs có `apns-priority` 10 (gửi ngay, mặc định), 5 (theo mức pin của thiết bị) và 1 (không đánh thức máy); Apple yêu cầu tin nền dùng 5. Tin nền gửi quá nhiều sẽ bị hệ thống throttle (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
+      why: "APNs có `apns-priority` 10 (gửi ngay, mặc định), 5 (theo mức pin của thiết bị) và 1 (không đánh thức máy); Apple yêu cầu tin nền dùng 5. Tin nền không được đảm bảo giao và bị throttle khi quá nhiều; Apple khuyên không quá hai, ba tin mỗi giờ (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
     },
     { t: "Lưu trạng thái từng tin để trả lời \"vì sao tôi không nhận được\".", why: "Các trạng thái: queued, sent, delivered, failed. `delivered` chỉ có khi nhà cung cấp báo về." },
   ],
   tips: [
     "Mở đầu bằng tách ba việc: nhận và quyết định có gửi không, xếp hàng, gọi nhà cung cấp.",
-    {
-      t: "Khi bị hỏi OTP và quảng cáo dùng chung hạ tầng không, trả lời bằng queue, worker và TTL riêng.",
-      why: "Đây là lỗi thiết kế phổ biến nhất: gộp hàng đợi làm tin khẩn xếp sau tin hàng loạt.",
-    },
   ],
   cards: [
     [
@@ -103,8 +95,8 @@ BK.topic({
       "Dedup bỏ event trùng của cùng một sự kiện ở phía bạn. Collapse key thay tin cũ chưa nhận bằng tin mới ở phía nhà cung cấp.",
     ],
     [
-      "Worker gửi xong nhưng chết trước khi ghi trạng thái thì sao?",
-      "Tin được gửi lại. Chấp nhận at-least-once, giảm trùng bằng dedup khoá và collapse key.",
+      "Dùng silent push để đồng bộ dữ liệu quan trọng có ổn không?",
+      "Không: tin nền là ưu tiên thấp, không được đảm bảo giao và bị throttle. Dữ liệu quan trọng phải để app tự kéo về khi mở.",
     ],
   ],
   related: ["queue"],

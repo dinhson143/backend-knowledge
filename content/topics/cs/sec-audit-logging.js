@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Chống sửa và xoá**: gửi log ngay tới nơi ghi một chiều, phát hiện bản ghi bị sửa hoặc mất, cảnh báo khi log ngừng.",
-      why: "OWASP yêu cầu tamper detection, chuyển log sang phương tiện chỉ đọc sớm nhất có thể, ghi lại mọi truy cập log và phát hiện khi việc ghi log dừng (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
+      why: "OWASP yêu cầu tamper detection, chuyển log sang phương tiện chỉ đọc sớm nhất có thể, ghi lại mọi truy cập log và phát hiện khi việc ghi log dừng (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Chuỗi băm chỉ có tác dụng khi hash mới nhất được neo ở nơi kẻ tấn công không ghi được; ai có quyền ghi cả kho thì tính lại được cả chuỗi.",
     },
     {
       t: "**Tách quyền**: tài khoản ghi log chỉ được thêm, người đọc log là nhóm khác, truy cập log cũng bị ghi.",
@@ -87,10 +87,7 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Phân biệt **log ứng dụng** (gỡ lỗi, xoay vòng nhanh) và **audit log** (trách nhiệm, giữ lâu, chỉ thêm).",
-      why: "Hai loại có người đọc, hạn lưu và yêu cầu toàn vẹn khác nhau; OWASP tách quyền ghi và quyền đọc log và khuyên lưu ở nơi riêng (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
-    },
+    "Phân biệt **log ứng dụng** (gỡ lỗi, xoay vòng nhanh) và **audit log** (trách nhiệm, giữ lâu, chỉ thêm).",
   ],
   cards: [
     ["Audit log cần những trường nào?", "Khi nào, ở đâu, ai, làm gì lên đối tượng nào, kết quả, cộng id tương quan."],

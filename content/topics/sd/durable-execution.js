@@ -56,8 +56,8 @@ BK.topic({
       why: "Worker có thể deploy, scale về 0 trong lúc chờ. Lambda durable functions không tính phí compute khi wait (https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html).",
     },
     {
-      t: "**Đổi code và history dài** — Worker Versioning (khuyên dùng) hoặc patching; history dài thì **Continue-As-New**: cùng Workflow Id, history mới (https://docs.temporal.io/workflow-execution/continue-as-new).",
-      why: "Thêm một activity vào giữa làm workflow cũ replay lệch history. Event History có giới hạn, và history dài hoặc lớn làm workflow chậm đi (https://docs.temporal.io/workflow-execution/continue-as-new).",
+      t: "**Đổi code và history dài** — code mới phải versioning; history dài thì **Continue-As-New**: cùng Workflow Id, history mới (https://docs.temporal.io/workflow-execution/continue-as-new).",
+      why: "Thêm một activity vào giữa làm workflow cũ replay lệch history. Cách versioning và giới hạn số event: xem Temporal Deep Dive.",
     },
     {
       t: "**Saga trên workflow** — compensation là `try/catch`: giữ hàng lỗi thì gọi activity hoàn tiền.",
@@ -94,7 +94,7 @@ BK.topic({
     },
     {
       t: "Hỏi vì sao không dùng queue: 2 bước thì queue đủ, 6 bước có chờ và bù thì engine rẻ hơn.",
-      why: "Queue không giữ trạng thái giữa các bước, nên chờ lâu và bù lỗi phải tự viết thêm. Engine ghi history bền nên các việc đó có sẵn, và công sức tiết kiệm tăng theo số bước.",
+      why: "Queue không giữ trạng thái giữa các bước, nên chờ lâu và bù lỗi phải tự viết thêm; engine có sẵn hai việc đó.",
     },
   ],
   cards: [

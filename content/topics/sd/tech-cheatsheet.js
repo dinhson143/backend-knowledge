@@ -6,7 +6,7 @@ BK.topic({
   goal: "Trả lời “vì sao dùng X mà không dùng Y” cho từng công nghệ phổ biến",
   needs: ["redis", "kafka", "search"],
   tldr: {
-    t: "+ Mỗi công nghệ trả lời được ba câu: dùng cho việc gì, vì sao không dùng cái khác, **giới hạn** ở đâu. Hello Interview có bài riêng cho từng cái.",
+    t: "Mỗi công nghệ trả lời được ba câu: dùng cho việc gì, vì sao không dùng cái khác, **giới hạn** ở đâu.",
     why: "Ba câu đó buộc nói ra cơ chế, và cơ chế cho thấy hiểu bản chất chứ không thuộc tên.",
   },
   story: {
@@ -30,8 +30,8 @@ BK.topic({
         why: "LSM-tree ghi tuần tự, không update tại chỗ. Clustering key sắp theo thời gian, nên \"50 tin mới nhất của chat X\" là một lần đọc tuần tự.",
       },
       {
-        cells: ["Redis", "Cache, counter, lock, leaderboard, geo", "Single-thread, sorted set, TTL, RDB/AOF, slot"],
-        why: "RAM + một thread nên sub-ms và atomic. Giới hạn là dung lượng RAM và persistence yếu hơn DB.",
+        cells: ["Redis", "Cache, counter, lock, leaderboard, geo", "Lệnh chạy single-thread, sorted set, TTL, RDB/AOF, slot"],
+        why: "Dữ liệu trong RAM và lệnh chạy trên một thread nên sub-ms và mỗi lệnh atomic. Giới hạn là dung lượng RAM và persistence yếu hơn DB.",
       },
       {
         cells: ["Elasticsearch", "Full-text search, faceted search", "Inverted index, analyzer, shard, đồng bộ qua CDC"],
@@ -63,7 +63,7 @@ BK.topic({
       },
       {
         cells: ["Vector Database", "Semantic search, RAG, recommendation", "Embedding, ANN (HNSW, IVF), cosine; pgvector"],
-        why: "So với mọi vector quá chậm, nên ANN chỉ duyệt một phần, đổi chút recall lấy tốc độ. Ví dụ: pgvector, Pinecone.",
+        why: "So với mọi vector quá chậm, nên ANN chỉ duyệt một phần, đổi chút recall lấy tốc độ. Xem Vector Search & ANN.",
       },
       {
         cells: ["Time-series DB", "Metrics, monitoring, IoT", "Append, downsampling, retention; InfluxDB, Prometheus"],
@@ -71,7 +71,7 @@ BK.topic({
       },
       {
         cells: ["Change Data Capture", "Đồng bộ DB sang search, cache, warehouse", "Debezium đọc WAL/binlog, đẩy Kafka"],
-        why: "Mọi thay đổi đã commit nằm trong log theo thứ tự, nên bắt đủ 100% mà app không ghi hai nơi.",
+        why: "Mọi thay đổi đã commit nằm trong log theo thứ tự, nên bắt đủ thay đổi mà app không phải ghi hai nơi.",
       },
       {
         cells: ["Blob + CDN", "File lớn, media", "Presigned URL, multipart, edge cache, signed URL"],
@@ -81,12 +81,12 @@ BK.topic({
   },
   points: [
     {
-      t: "+ **Dual-write problem** — ghi DB rồi ghi Kafka/ES trong code có thể lệch khi một bên lỗi. Giải bằng CDC hoặc **transactional outbox**.",
-      why: "DB commit xong mà crash trước khi publish thì event mất. Outbox ghi event cùng transaction nên cả hai cùng có hoặc cùng không.",
+      t: "**Dual-write problem** — ghi DB rồi ghi Kafka/ES trong code có thể lệch khi một bên lỗi. Giải bằng CDC hoặc **transactional outbox**.",
+      why: "DB commit xong mà crash trước khi publish thì event mất. Chi tiết ở Outbox & CDC.",
     },
     {
-      t: "+ Chọn DB: bắt đầu từ **PostgreSQL**; sang DynamoDB/Cassandra khi nêu được lý do (write throughput, truy cập theo key, scale ngang).",
-      why: "PostgreSQL chịu hàng chục nghìn write/s trên một máy tốt. Đổi sớm là mất JOIN và transaction không cần thiết.",
+      t: "Chọn DB: bắt đầu từ **PostgreSQL**; sang DynamoDB/Cassandra khi nêu được lý do (write throughput, truy cập theo key, scale ngang).",
+      why: "Đổi sớm là mất JOIN và transaction mà chưa có tải nào cần đổi. Muốn nói \"PostgreSQL không chịu nổi\" thì ước lượng QPS ghi trước (xem Numbers to Know).",
     },
   ],
   cards: [

@@ -46,8 +46,8 @@ BK.topic({
       why: "Nginx tự chọn epoll trên Linux, kqueue trên BSD/macOS, nên không cần cấu hình cơ chế. Mỗi worker độc lập, một worker chết không kéo theo worker khác (https://nginx.org/en/docs/events.html, https://nginx.org/en/docs/ngx_core_module.html).",
     },
     {
-      t: "**Nginx đọc file bằng thread pool** (`thread_pool`, mặc định 32 thread, queue 65536) để worker không bị chặn.",
-      why: "File thường không non-blocking được, nên epoll không giúp. Queue đầy thì tác vụ kết thúc với lỗi.",
+      t: "**Nginx đọc file bằng thread pool khi bật `aio threads`** (`thread_pool` mặc định 32 thread, queue 65536), để worker không bị chặn.",
+      why: "Mặc định `aio off`: worker tự đọc file và có thể chặn khi dữ liệu chưa nằm trong page cache, vì epoll không giúp với file thường. Queue đầy thì tác vụ kết thúc với lỗi (https://nginx.org/en/docs/ngx_core_module.html).",
     },
     {
       t: "**Netty**: mỗi `EventLoop` xử lý mọi I/O của các channel đã đăng ký vào nó, thường nhiều channel một loop.",
@@ -58,8 +58,8 @@ BK.topic({
       why: "Trên Windows libuv dùng IOCP, tức kiểu completion, nhưng API cho app vẫn giống nhau (https://docs.libuv.org/en/v1.x/design.html).",
     },
     {
-      t: "**libuv đẩy file I/O và DNS sang thread pool**, mặc định **4** thread, đổi bằng `UV_THREADPOOL_SIZE`.",
-      why: "Bốn lệnh `fs.readFile` chậm có thể làm lệnh thứ năm và `dns.lookup` phải xếp hàng, vì `dns.lookup` gọi `getaddrinfo` trên chính pool đó (https://docs.libuv.org/en/v1.x/threadpool.html, https://nodejs.org/api/dns.html).",
+      t: "**libuv đẩy file I/O và `dns.lookup` sang thread pool**, mặc định **4** thread, đổi bằng `UV_THREADPOOL_SIZE`.",
+      why: "`dns.lookup` gọi `getaddrinfo` trên chính pool đó, nên vài lệnh đọc file chậm làm nó xếp hàng (https://docs.libuv.org/en/v1.x/threadpool.html, https://nodejs.org/api/dns.html). Cách tránh chặn loop: `async-blocking-in-loop`.",
     },
     {
       t: "**IOCP là Proactor gốc**: I/O xong thì gói completion vào queue; thread chờ bằng `GetQueuedCompletionStatus`.",
@@ -97,12 +97,12 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi Node có single-thread không: network I/O chạy trên một thread loop, còn file và DNS chạy trên thread pool 4 thread.",
+    "Được hỏi Node có single-thread không: network I/O chạy trên thread của loop, còn file I/O và `dns.lookup` chạy trên thread pool 4 thread.",
     "So hai mẫu bằng một câu: Reactor báo **sẵn sàng**, Proactor báo **đã xong**.",
   ],
   cards: [
     ["Nginx dùng Reactor hay Proactor?", "Reactor: mỗi worker process một vòng lặp trên epoll hoặc kqueue; file I/O có thể đẩy sang thread pool."],
     ["Vì sao Proactor tốn bộ nhớ buffer hơn Reactor?", "Buffer phải cấp từ lúc bắt đầu thao tác và giữ tới khi xong, mỗi thao tác một buffer."],
-    ["Vì sao `fs.readFile` nhiều có thể làm chậm `dns.lookup` trong Node?", "Cả hai dùng chung thread pool của libuv, mặc định chỉ 4 thread."],
+    ["Vì sao Nginx vẫn cần thread pool dù đã có epoll?", "epoll không nhận file thường (`epoll_ctl` trả `EPERM`); đọc phần chưa có trong page cache vẫn chặn cả worker."],
   ],
 });

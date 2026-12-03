@@ -54,11 +54,11 @@ BK.topic({
     },
     {
       t: "**Heartbeat** của activity ghi lại tiến độ để lần thử sau tiếp tục từ chỗ dừng thay vì làm lại từ đầu.",
-      why: "Mỗi lần thử bắt đầu từ trạng thái ban đầu nếu không có heartbeat details.",
+      why: "Không có heartbeat details thì mỗi lần thử bắt đầu lại từ đầu. Heartbeat còn giúp Temporal phát hiện worker chết sớm qua heartbeat timeout, thay vì chờ hết start-to-close timeout.",
     },
     {
-      t: "**Event History có giới hạn**: cảnh báo ở 10.240 event, dừng khi vượt 51.200. **Continue-As-New** đóng execution, mở execution mới để reset history.",
-      why: "Workflow chạy lâu hoặc lặp vô hạn phải gọi Continue-As-New định kỳ (https://docs.temporal.io/workflow-execution/event).",
+      t: "**Event History có giới hạn** 51.200 event hoặc 50 MB; **Continue-As-New** đóng execution, mở execution mới để reset history.",
+      why: "Temporal cảnh báo từ 10.240 event hoặc 10 MB (https://docs.temporal.io/workflow-execution/limits). Workflow chạy lâu hoặc lặp vô hạn phải gọi Continue-As-New định kỳ (https://docs.temporal.io/workflow-execution/event).",
     },
   ],
   tips: [
@@ -67,7 +67,7 @@ BK.topic({
   cards: [
     ["Vì sao workflow code phải deterministic?", "Replay chạy lại code từ đầu và so lệnh phát ra với Event History; khác nhau thì lỗi non-determinism."],
     ["Đổi code workflow đang chạy thế nào?", "Worker Versioning hoặc Patching (`Patched`, `GetVersion`) để execution cũ vẫn khớp history."],
-    ["Activity retry khác workflow retry ra sao?", "Activity retry mặc định theo Retry Policy; workflow không retry mặc định, vì replay lặp lại cùng logic."],
+    ["Activity retry khác workflow retry ra sao?", "Activity retry mặc định theo Retry Policy. Workflow không retry mặc định; docs chỉ khuyên bật Retry Policy cho workflow trong vài trường hợp."],
   ],
   related: ["durable-replay", "saga"],
 });

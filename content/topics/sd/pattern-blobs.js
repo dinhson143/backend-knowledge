@@ -93,13 +93,9 @@ BK.topic({
   ],
   tips: [
     "Gặp đề upload ảnh, video, tài liệu: vẽ luồng xin URL, gửi thẳng tới kho, event, worker, và nói rõ cột `status`.",
-    {
-      t: "Bị hỏi URL lộ thì sao: giữ hạn ngắn, mỗi URL một key, đọc qua CDN có chữ ký.",
-      why: "URL đã cấp dùng được tới khi hết hạn, nên thu hẹp hạn và phạm vi là cách giới hạn thiệt hại.",
-    },
   ],
   cards: [
-    ["Vì sao không upload qua app server?", "App phải giữ connection và chuyển từng byte, nên scale theo dung lượng. Presigned URL để client gửi thẳng tới kho."],
+    ["Vì sao không đặt `READY` ngay khi client báo upload xong?", "Lời báo của client không chứng minh byte đã tới hay an toàn; chờ event của kho rồi worker quét xong mới `READY`."],
     ["Lifecycle `AbortIncompleteMultipartUpload` có dọn hết file mồ côi không?", "Không. Nó chỉ xoá part của upload chưa hoàn tất; object đã xong mà DB không biết cần job quét riêng."],
     ["Vì sao worker xử lý sau upload phải idempotent?", "Event của kho giao ít nhất một lần, nên cùng một file có thể tới worker hai lần."],
   ],

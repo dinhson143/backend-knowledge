@@ -78,7 +78,6 @@ BK.topic({
       t: "Hỏi chỉ một instance chạy cron: lease trên etcd/ZooKeeper, job **idempotent**, fencing token nếu ghi vào kho chung.",
       why: "Lease chặn hai leader, idempotent chịu leader mới chạy lại, fencing chặn leader cũ ghi muộn.",
     },
-    "Vì sao số lẻ: 4 node có fault tolerance như 3 node nhưng ghi chậm hơn, vì hai đa số luôn giao nhau.",
   ],
   cards: [
     [

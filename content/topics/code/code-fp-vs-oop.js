@@ -38,9 +38,8 @@ BK.topic({
     },
     {
       t: "**Composition over inheritance**: object chứa object khác và gọi nó, thay vì kế thừa để lấy method.",
-      why: "Kế thừa buộc lớp con vào chi tiết lớp cha; đổi lớp cha có thể làm vỡ mọi lớp con.",
+      why: "Kế thừa buộc lớp con vào chi tiết lớp cha (fragile base class): đổi lớp cha có thể làm vỡ mọi lớp con. Lớp cha đổi thường xuyên là dấu hiệu nên chuyển sang composition.",
     },
-    "**Kế thừa nông**: một hai tầng, lớp cha ổn định; lớp cha đổi thường xuyên thì chuyển sang composition.",
     "**Công cụ functional của Python**: `map`, `filter`, comprehension, `functools.reduce`, `functools.partial`, `itertools`; comprehension thường dễ đọc hơn `map` + `lambda`.",
     {
       t: "**FP hay dùng dữ liệu immutable**: hàm trả dữ liệu mới thay vì sửa input.",
@@ -86,6 +85,6 @@ BK.topic({
   cards: [
     ["Pure function là gì?", "Output chỉ phụ thuộc input và không có side effect như ghi file, sửa biến ngoài, gọi mạng."],
     ["Khi nào vẫn nên dùng inheritance?", "Quan hệ \"là một\" ổn định, ít tầng, lớp con thay được lớp cha (Liskov)."],
-    ["Go dùng lại implementation thế nào khi không có subclassing?", "Embedding: nhúng type vào struct; method được gọi với receiver là type bên trong."],
+    ["Đẩy side effect ra rìa có lợi gì khi test?", "Lõi thuần test bằng assert trên giá trị, không cần mock; chỉ lớp vỏ mỏng cần vài integration test."],
   ],
 });

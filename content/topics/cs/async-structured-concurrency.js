@@ -51,10 +51,7 @@ BK.topic({
       t: "**`gather`, `Promise.all` thiếu cấu trúc**: lỗi đầu tiên lên tới caller, các việc khác vẫn chạy.",
       why: "Tài liệu asyncio nói TaskGroup an toàn hơn `gather` vì nó huỷ các task còn lại, kể cả task con của task con (https://docs.python.org/3/library/asyncio-task.html).",
     },
-    {
-      t: "**Huỷ là hợp tác.** Scope chỉ gửi yêu cầu; việc con phải dừng ở điểm `await`, kiểm `ctx.Done()`, hoặc nhận interrupt.",
-      why: "Vòng lặp CPU không có điểm dừng sẽ chạy tới hết, và scope phải chờ nó (`async-cancellation-timeout`).",
-    },
+    "**Scope chỉ gửi yêu cầu huỷ**: việc con không có điểm dừng thì chạy tới hết và scope phải chờ nó (xem Cancellation, Timeout & Deadline).",
     {
       t: "**Timeout bọc ngoài scope**: `async with asyncio.timeout(2):` quanh TaskGroup huỷ cả nhóm khi hết giờ.",
       why: "Một deadline cho cả cây việc, thay vì mỗi việc con một timeout riêng.",

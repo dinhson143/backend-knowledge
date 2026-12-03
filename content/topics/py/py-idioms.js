@@ -42,7 +42,10 @@ BK.topic({
     },
     "**Chuỗi không khớp sequence pattern** — `case [cmd, *args]` không khớp `\"mv a b\"`; `str`, `bytes`, `bytearray` bị loại riêng (https://peps.python.org/pep-0634/).",
     "**`any()`/`all()` với generator** dừng sớm ở phần tử quyết định: `any(x < 0 for x in xs)` (https://docs.python.org/3/library/functions.html).",
-    "**PEP 8** — `snake_case` cho hàm và biến, thụt 4 dấu cách, so `None` bằng `is` (https://peps.python.org/pep-0008/).",
+    {
+      t: "**So với `None` bằng `is`**, không bằng `==`.",
+      why: "`None` là singleton nên so identity luôn đúng, còn `==` gọi `__eq__` mà class có thể ghi đè. PEP 8 yêu cầu so singleton bằng `is` (https://peps.python.org/pep-0008/). Phần còn lại của PEP 8: xem Linters, Formatters & CI.",
+    },
   ],
   sections: [
     {

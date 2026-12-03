@@ -125,7 +125,7 @@ BK.topic({
   ],
   cards: [
     ["Actor tránh lock bằng cách nào?", "Trạng thái chỉ do actor sở hữu, xử lý từng message một; bên ngoài chỉ gửi message."],
-    ["Mailbox đầy thì có những lựa chọn nào?", "Chặn bên gửi, bỏ message vào dead letters, hoặc trả lỗi cho bên gửi thử lại."],
+    ["Vì sao gửi object mutable qua message phá actor model?", "Hai actor cùng giữ tham chiếu nên lại chia sẻ bộ nhớ và race. Gửi dữ liệu bất biến hoặc bản sao."],
     ["Actor model còn deadlock được không?", "Có: hai actor cùng `ask` nhau và chờ trả lời. Dùng gửi một chiều hoặc timeout."],
   ],
 });

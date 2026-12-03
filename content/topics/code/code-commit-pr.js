@@ -39,7 +39,7 @@ BK.topic({
     },
     {
       t: "**Mô tả PR** dùng cùng khung với commit: vấn đề, giải pháp, cách kiểm chứng, rủi ro.",
-      why: "Reviewer cần biết xem gì trước và có thể kiểm bằng cách nào. Tự ghi sẵn cách test và chỗ chưa chắc chắn giúp review nhanh hơn.",
+      why: "Ghi sẵn cách test và chỗ chưa chắc để reviewer biết xem gì trước và tự kiểm được, không phải hỏi lại.",
     },
     {
       t: "**Cập nhật mô tả** trước khi merge nếu review làm đổi nội dung.",

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sec-web-attacks", "authz-models"],
   tldr: {
     t: "API lộ **object id, field và function** trực tiếp cho client, nên lỗi hay nằm ở **quyền theo object, theo field, theo function** và ở **giới hạn tài nguyên**, không ở cú pháp.",
-    why: "OWASP có danh sách riêng cho API vì rủi ro khác web truyền thống (https://api-security.owasp.org/editions/2023/en/0x11-t10). Danh sách 2023 mở đầu bằng BOLA, Broken Authentication và BOPLA.",
+    why: "OWASP có danh sách riêng cho API vì rủi ro khác web truyền thống (https://api-security.owasp.org/editions/2023/en/0x11-t10). API2 Broken Authentication nằm ở topic auth, API7 SSRF ở topic sec-web-attacks.",
   },
   story: {
     problem: "`PATCH /users/me` nhận nguyên JSON và gán thẳng vào model: client thêm `\"role\": \"admin\"` và thành admin.",
@@ -26,12 +26,12 @@ BK.topic({
         why: "API3 là thiếu kiểm quyền ở cấp từng thuộc tính của object (https://api-security.owasp.org/editions/2023/en/0x11-t10). Cheat sheet khuyên dùng DTO chỉ chứa field người dùng được sửa, không bind input thẳng vào domain object (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
       },
       {
-        cells: ["API5 BFLA", "User thường gọi được endpoint admin vì đoán đúng URL hoặc đổi method", "Một module phân quyền, mặc định từ chối, gán quyền theo function"],
-        why: "OWASP khuyên dùng một module phân quyền gọi từ mọi function, deny by default, và đừng coi đường dẫn là ranh giới vì endpoint admin có thể nằm dưới path thường (https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/).",
-      },
-      {
         cells: ["API4 Resource consumption", "Một request tốn CPU, bộ nhớ hoặc gọi dịch vụ trả tiền không giới hạn", "Trần kích thước body, `limit` phân trang, timeout, quota"],
         why: "API4 gồm cả băng thông, CPU, lưu trữ và gọi bên thứ ba có tính phí (https://api-security.owasp.org/editions/2023/en/0x11-t10). Thuật toán giới hạn tốc độ nằm ở topic rate-limiting.",
+      },
+      {
+        cells: ["API5 BFLA", "User thường gọi được endpoint admin vì đoán đúng URL hoặc đổi method", "Một module phân quyền, mặc định từ chối, gán quyền theo function"],
+        why: "OWASP khuyên dùng một module phân quyền gọi từ mọi function, deny by default, và đừng coi đường dẫn là ranh giới vì endpoint admin có thể nằm dưới path thường (https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/).",
       },
       {
         cells: ["API6 Business flows", "Bot gom vé, spam đăng ký, lạm dụng mã giới thiệu", "Xác định luồng nhạy cảm, giới hạn theo hành vi và thiết bị"],
@@ -50,18 +50,13 @@ BK.topic({
   points: [
     {
       t: "**Kiểm quyền ở service layer**, không rải ở từng controller: mọi đường vào cùng đi qua một hàm `authorize(user, action, object)`.",
-      why: "Kiểm rải rác thì endpoint mới quên kiểm là lỗ hổng. Một module chung, mặc định từ chối, làm lỗi quên lộ ra khi test (https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/).",
+      why: "Kiểm rải rác thì endpoint mới quên kiểm là lỗ hổng; đường vào khác như job, GraphQL resolver hay webhook cũng phải đi qua cùng hàm.",
     },
     {
       t: "**Response dùng serializer allowlist**, không trả thẳng model ORM.",
       why: "Trả nguyên model làm mỗi cột mới thêm vào bảng tự lộ ra ngoài. OWASP khuyên tránh hàm chung như `to_json()` và chọn đúng từng thuộc tính cần trả (https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/).",
     },
-    {
-      t: "**UUID không thay kiểm quyền**: chỉ làm khó dò, không ngăn người có id hợp lệ.",
-      why: "Id lộ qua log, email, referrer hay link chia sẻ. Lúc đó chỉ kiểm quyền mới chặn được (https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html).",
-    },
-    "**Phân trang bắt buộc có trần**: `limit` tối đa cố định, body và upload có kích thước tối đa, query có timeout.",
-    "**Mã lỗi thống nhất**: 403 và 404 không để lộ object có tồn tại hay không với người không có quyền.",
+    "**Mã lỗi thống nhất**: object không tồn tại và object không có quyền trả cùng một mã (thường 404), để không lộ id nào có thật.",
     "**Inventory là việc của pipeline**: sinh OpenAPI từ code, so với traffic thực để tìm endpoint không có trong tài liệu.",
   ],
   sections: [

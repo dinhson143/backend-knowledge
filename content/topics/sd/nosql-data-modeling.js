@@ -59,7 +59,7 @@ BK.topic({
     },
     {
       t: "**Single-table** — nhiều loại entity chung một bảng, phân biệt bằng tiền tố key (`USER#42`, `ORDER#…`).",
-      why: "DynamoDB khuyên giữ càng ít bảng càng tốt; ngoại lệ là dữ liệu time-series lớn hoặc access pattern rất khác nhau.",
+      why: "DynamoDB khuyên giữ càng ít bảng càng tốt; ngoại lệ là dữ liệu time-series lớn hoặc access pattern rất khác nhau (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html).",
     },
     {
       t: "**Index phụ** cho query theo thuộc tính khác key chính: GSI của DynamoDB, bảng thứ hai hoặc materialized view của Cassandra.",
@@ -114,16 +114,16 @@ BK.topic({
   ],
   cards: [
     [
-      "Vì sao NoSQL khuyên denormalize?",
-      "Không có join; mỗi query nên đọc một partition. Lưu trùng đổi thêm chi phí ghi lấy một lần đọc.",
+      "Khi nào không nên denormalize?",
+      "Khi dữ liệu chép đổi thường xuyên hoặc ghi nhiều hơn đọc: mỗi lần đổi phải sửa mọi bản chép, và app phải tự giữ chúng khớp nhau.",
     ],
     [
       "Thiết kế bảng cho đơn hàng của user, sắp theo ngày?",
       "Partition key = `USER#id`, SK = `ORDER#<ngày ISO>#<id>`; query theo partition key, đọc ngược để lấy mới nhất trước.",
     ],
     [
-      "Partition key nào gây hot partition?",
-      "Key ít giá trị hoặc lệch: ngày, trạng thái, tenant lớn. Sửa bằng key nhiều giá trị hoặc thêm suffix.",
+      "Thêm suffix ngẫu nhiên `date#0..9` vào key thì đọc trả giá gì?",
+      "Ghi rải đều 10 partition, nhưng đọc cả ngày phải query đủ 10 suffix rồi gộp kết quả.",
     ],
   ],
 });

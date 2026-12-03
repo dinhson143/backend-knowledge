@@ -83,7 +83,7 @@ BK.topic({
     "Chỉ cần đếm hay kiểm tra tồn tại thì `count()`, `exists()`; cần cả dữ liệu thì duyệt một lần và dùng lại cache (https://docs.djangoproject.com/en/stable/topics/db/optimization/).",
     {
       t: "Đo số query bằng `django.db.connection.queries` (https://docs.djangoproject.com/en/stable/topics/db/optimization/), khoá lại bằng `assertNumQueries` trong test.",
-      why: "Test đếm query bắt được N+1 quay lại khi ai đó thêm một field vào template (https://docs.djangoproject.com/en/stable/topics/testing/tools/).",
+      why: "`connection.queries` chỉ ghi lại query khi `DEBUG=True` (https://docs.djangoproject.com/en/stable/faq/models/). Test đếm query bắt được N+1 quay lại khi ai đó thêm một field vào template (https://docs.djangoproject.com/en/stable/topics/testing/tools/).",
     },
     {
       t: "Async: method chạy SQL có bản `a` (`afirst`, `acreate`) và `async for`. Gọi ORM đồng bộ trong coroutine ném `SynchronousOnlyOperation`.",
@@ -186,7 +186,6 @@ BK.topic({
   ],
   tips: [
     "Được hỏi trang chạy 101 query: nói N+1, đo bằng `assertNumQueries`, sửa bằng `select_related` cho FK và `prefetch_related` cho many-to-many.",
-    "Được hỏi gửi email sau khi tạo đơn: dùng `transaction.on_commit` để task không chạy khi đơn bị rollback hoặc chưa commit.",
   ],
   cards: [
     ["`select_related` khác `prefetch_related`?", "`select_related` JOIN trong một query, chỉ cho FK và one-to-one. `prefetch_related` chạy query riêng, ghép trong Python, cho many-to-many và FK ngược."],

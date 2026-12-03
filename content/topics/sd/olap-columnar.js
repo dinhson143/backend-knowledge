@@ -65,7 +65,7 @@ BK.topic({
           ["Batch ETL hằng đêm", "Giờ tới ngày", "Báo cáo tài chính, kế toán"],
           {
             cells: ["CDC qua Kafka", "Giây tới phút", "Dashboard gần realtime"],
-            why: "Đọc WAL của DB chính nên không thêm query nặng vào DB chính; xem bài outbox và CDC.",
+            why: "Đọc WAL của DB chính nên không thêm query nặng vào DB chính; xem Outbox & CDC.",
           },
           ["Ghi event thẳng vào kho", "Giây", "Click, view, log không cần ở OLTP"],
         ],
@@ -93,8 +93,8 @@ BK.topic({
       "Query quét lớn tranh CPU, I/O và cache với transaction, làm chậm luồng chính.",
     ],
     [
-      "Ad click aggregator lưu số liệu ở đâu?",
-      "Event thô và số đếm theo phút trong column store; DB chính chỉ giữ dữ liệu cần transaction như ngân sách.",
+      "Đã có warehouse, vì sao số dư, ngân sách vẫn đọc từ OLTP?",
+      "Warehouse trễ giây tới giờ; quyết định giao dịch cần giá trị đúng tại lúc ghi nên đọc từ nơi ghi.",
     ],
   ],
 });

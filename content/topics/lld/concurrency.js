@@ -38,6 +38,7 @@ BK.topic({
   sections: [
     {
       title: "Ba nhóm bài toán",
+      intro: "Cách chia của Hello Interview; đề thường mở bằng correctness, coordination và scarcity hay là câu hỏi nối tiếp (https://www.hellointerview.com/learn/low-level-design/concurrency/intro).",
       table: {
         head: ["Nhóm", "Bài toán", "Công cụ"],
         rows: [
@@ -66,15 +67,6 @@ BK.topic({
         {
           t: "**Ba cách giải**: lock ordering, timeout, deadlock detection.",
           why: "Lock ordering: mọi thread lấy lock1 trước lock2 thì không thành vòng chờ. Timeout: `lock.acquire(timeout=5)` bỏ cuộc thay vì chờ mãi. Detection: DB dựng wait-for graph, thấy chu trình thì kill một transaction.",
-        },
-      ],
-    },
-    {
-      title: "Nhiều server",
-      points: [
-        {
-          t: "`threading.Lock` chỉ có hiệu lực trong một **process**.",
-          why: "Process khác không thấy lock này. Nhiều server cần Distributed Lock và Idempotency.",
         },
       ],
     },

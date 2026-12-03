@@ -78,18 +78,16 @@ BK.topic({
         },
         {
           t: "**Phía server là của backend**: DNS trỏ CDN hoặc LB, LB kết thúc TLS, app đọc cache và DB.",
-          why: "App còn có thể gọi service khác. Interviewer hay hỏi tiếp \"tới server rồi sao\" để chuyển sang System Design.",
         },
         {
-          t: "**Phiên bản HTTP** đổi cách gửi request: HTTP/2 ghép nhiều request trên một kết nối, HTTP/3 chạy trên QUIC.",
-          why: "HTTP/2 vẫn chạy trên TCP nên **không** gỡ head-of-line blocking: một gói mất làm mọi request trên kết nối chờ (https://www.rfc-editor.org/rfc/rfc9113). HTTP/3 tin cậy theo từng stream nên gói mất chỉ chặn stream của nó (https://www.rfc-editor.org/rfc/rfc9114).",
+          t: "**Phiên bản HTTP** đổi cách gửi request: HTTP/2 ghép nhiều request trên một kết nối TCP, HTTP/3 chạy trên QUIC.",
+          why: "HTTP/2 gỡ head-of-line blocking tầng ứng dụng nhưng còn HOL của TCP: một gói mất làm mọi stream chờ (https://www.rfc-editor.org/rfc/rfc9113). Xem HTTP/1.1, HTTP/2, HTTP/3.",
         },
       ],
     },
   ],
   tips: [
     "Mở bằng khung 30 giây theo dòng thời gian, rồi hỏi muốn đào sâu phần mạng, server hay trình duyệt.",
-    "Gắn **con số** cho mỗi bước (số RTT, 14KB, 16.67ms) và nói cache nào bỏ được bước đó.",
   ],
   cards: [
     ["Kết nối HTTPS mới tốn mấy RTT trước byte HTML đầu?", "Khoảng 3 RTT (TCP, TLS 1.3, request), cộng DNS nếu chưa cache. TLS 1.2 thêm 1 RTT."],
