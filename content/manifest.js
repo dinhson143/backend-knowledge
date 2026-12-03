@@ -48,6 +48,7 @@
     "content/topics/sd/resilience.js",
     "content/topics/sd/cell-architecture.js",
     "content/topics/sd/stability-antipatterns.js",
+    "content/topics/sd/tail-latency-hedging.js",
     "content/topics/sd/idempotency.js",
     "content/topics/sd/pattern-multi-step.js",
     "content/topics/sd/command-delivery-ack.js",
