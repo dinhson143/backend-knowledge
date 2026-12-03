@@ -82,7 +82,7 @@ BK.topic({
     },
     {
       t: "**Priority của nhà cung cấp** chỉ dùng cho tin cần ngay.",
-      why: "APNs có `apns-priority` 10 (gửi ngay) và 5 (tiết kiệm pin); tin nền phải dùng 5. Tin nào cũng ưu tiên cao thì thiết bị và nhà cung cấp giảm tốc bạn. Chi tiết APNs lấy từ tài liệu Apple, chưa kiểm lại.",
+      why: "APNs có `apns-priority` 10 (gửi ngay) và 5 (tiết kiệm pin); tin nền phải dùng 5. Tin nào cũng ưu tiên cao thì thiết bị và nhà cung cấp giảm tốc bạn.",
     },
     { t: "Lưu trạng thái từng tin để trả lời \"vì sao tôi không nhận được\".", why: "Các trạng thái: queued, sent, delivered, failed. `delivered` chỉ có khi nhà cung cấp báo về." },
   ],
