@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["**Scaling**", "Bạn lan cách làm tốt sang người khác trong team.", "Leadership"],
-        why: "Hello Interview dặn ứng viên senior đừng bỏ quên Scaling, vì đây là phần chứng minh ảnh hưởng ra ngoài việc của mình.",
+        why: "Hello Interview dặn ứng viên senior đừng bỏ quên Scaling. Theo site, đây là chỗ chứng minh ảnh hưởng ra ngoài việc của mình.",
       },
     ],
   },
@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       title: "Câu hỏi mẫu",
-      intro: "Ba câu dưới đây là ví dụ của Hello Interview; mỗi câu nhắm một mảng chính.",
+      intro: "Ba câu dưới đây là ví dụ của Hello Interview; nhãn mảng trong ngoặc là site gắn.",
       points: [
         {
           t: "“Kể lần bạn dùng AI để làm ra thứ mà nếu không có AI thì không làm được.” (Work)",

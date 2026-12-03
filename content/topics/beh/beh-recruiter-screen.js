@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-interview-process"],
   tldr: {
     t: "Recruiter screen kiểm **điều kiện cơ bản**, độ phù hợp và cấp độ gần đúng. Bạn cần nói rõ vì sao hợp vị trí, rồi **thu thông tin** cho các vòng sau.",
-    why: "Theo Hello Interview, recruiter không chấm năng lực sâu hay triết lý lãnh đạo của bạn (https://www.hellointerview.com/learn/behavioral/course/special-interview-types). Cuộc gọi này còn là nguồn tin tốt nhất về quy trình phía trước.",
+    why: "Theo Hello Interview, recruiter không chấm năng lực sâu hay triết lý lãnh đạo của bạn (https://www.hellointerview.com/learn/behavioral/course/special-interview-types). Hello Interview cũng coi cuộc gọi này là lúc thu thông tin về các vòng còn lại.",
   },
   story: {
     problem: "Ứng viên coi cuộc gọi recruiter là thủ tục, nói lan man, rồi vào onsite không biết vòng nào chấm gì.",
@@ -53,8 +53,8 @@ BK.topic({
       title: "Khi bị hỏi về lương",
       points: [
         {
-          t: "Không tiết lộ thu nhập hiện tại; nói bạn muốn hiểu vị trí trước khi bàn con số.",
-          why: "Quy tắc “information is power” của Tech Interview Handbook: công ty có thể hỏi ở nhiều giai đoạn, kể cả rất sớm (https://www.techinterviewhandbook.org/negotiation-rules/). Câu trả lời cụ thể là gợi ý của site.",
+          t: "Giữ thông tin thu nhập; nói bạn muốn hiểu vị trí trước khi bàn con số.",
+          why: "Tech Interview Handbook ghi công ty có thể hỏi chuyện lương ở nhiều giai đoạn (https://www.techinterviewhandbook.org/negotiation-rules/). Lý do giữ thông tin: xem Đọc offer & đàm phán. Câu trả lời cụ thể là gợi ý của site.",
         },
         {
           t: "Ghi lại mọi thông tin recruiter nói về vị trí, team và quy trình.",

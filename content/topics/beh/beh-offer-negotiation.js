@@ -26,12 +26,12 @@ BK.topic({
         why: "Theo Handbook, mức thưởng nhân theo cấp bậc, kết quả cá nhân và kết quả công ty, nên con số thật có thể lệch xa mục tiêu.",
       },
       {
-        cells: ["**Equity: RSU**", "Cổ phần được cấp, nhận dần theo lịch vesting.", "Tổng số cổ phần và lịch vesting."],
+        cells: ["**Equity: RSU**", "Cổ phần được cấp thẳng, không phải trả tiền mua.", "Tổng số cổ phần và lịch vesting."],
         why: "Handbook gọi stock grant là Restricted Stock Unit. Ở công ty đại chúng, RSU bán được trong khung thời gian giao dịch công ty cho phép.",
       },
       {
         cells: ["**Equity: stock option**", "Quyền mua cổ phần ở **strike price**, phải trả tiền mới sở hữu.", "Strike price, công ty còn private không."],
-        why: "Handbook ghi equity ở công ty chưa IPO hoặc chưa được mua lại thường chưa thành tiền được; startup bù bằng lương cứng cao hơn.",
+        why: "Handbook ghi equity ở công ty chưa IPO hoặc chưa được mua lại thường chưa thành tiền được.",
       },
       {
         cells: ["**Vesting & cliff**", "Lịch nhận equity dần; cliff là thời gian tối thiểu trước lần nhận đầu.", "Cliff bao lâu, nhận theo tháng, quý hay năm."],
@@ -82,8 +82,8 @@ BK.topic({
           why: "Quy tắc 8: tiền là một trong nhiều thứ cần tối ưu. Những điều kiện này quyết định bạn học được gì trong năm đầu.",
         },
         {
-          t: "Signing bonus và stock thường dễ xin hơn lương cứng.",
-          why: "Quy tắc 9: signing bonus là cơ hội một lần, còn lương cứng tăng dần được khi đã vào làm. Stock dễ đưa vì gắn lợi ích hai bên và giữ tiền mặt cho công ty.",
+          t: "Signing bonus chỉ xin được một lần lúc vào; stock thường là thứ công ty dễ cho nhất.",
+          why: "Quy tắc 9: lương cứng còn tăng được khi đã vào làm, signing bonus thì không. Theo Handbook, stock dễ đưa vì gắn lợi ích hai bên và giữ tiền mặt cho công ty.",
         },
         {
           t: "Ngày bắt đầu và mốc trả lời offer cũng là điều khoản có thể đề nghị.",
@@ -96,7 +96,7 @@ BK.topic({
       points: [
         {
           t: "Đồng ý ngay trong cuộc gọi báo offer, trước khi biết hết các phần.",
-          why: "Đồng ý rồi mới hỏi thì gần như mất hết thế đàm phán, vì công ty đã biết bạn nhận.",
+          why: "Suy luận của site từ quy tắc 2: đã đồng ý thì công ty biết bạn nhận, đề nghị sau đó khó có trọng lượng.",
         },
         {
           t: "Coi equity của công ty private như tiền mặt khi so hai offer.",
@@ -119,11 +119,11 @@ BK.topic({
   cards: [
     [
       "RSU và stock option khác nhau ở đâu?",
-      "RSU là cổ phần được cấp, nhận dần theo vesting. Option là quyền mua cổ phần ở strike price, phải trả tiền mới sở hữu.",
+      "RSU là cổ phần được cấp, không phải trả tiền. Option chỉ là quyền mua cổ phần ở strike price, phải trả tiền mới sở hữu.",
     ],
     [
       "Vesting cliff là gì?",
-      "Thời gian tối thiểu trước lần nhận equity đầu tiên; nghỉ trước cliff thì không nhận phần nào.",
+      "Thời gian tối thiểu trước khi equity bắt đầu vest, ví dụ một năm trong lịch vesting 4 năm.",
     ],
     [
       "Vì sao mỗi đề nghị khi đàm phán nên kèm lý do?",
