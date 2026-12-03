@@ -21,7 +21,7 @@ BK.topic({
         head: ["Khái niệm", "Là gì"],
         rows: [
           {
-            cells: ["Usage", "Chia việc cho worker pool và đệm traffic đột biến."],
+            cells: ["Dùng để làm gì", "Chia việc cho worker pool và đệm traffic đột biến."],
             why: "Worker rảnh thì kéo việc, nên tự cân tải. Vào 10.000 request/s mà xử lý 2.000/s thì backlog tăng rồi xả dần, không rơi request.",
           },
           {
@@ -29,8 +29,8 @@ BK.topic({
             why: "Partition key quyết định nhóm message nào giữ thứ tự với nhau, nên event cùng order phải chung partition key hoặc message group id.",
           },
           {
-            cells: ["Partition", "P partition thì có P consumer chạy song song."],
-            why: "Mỗi partition giữ thứ tự riêng và chỉ giao cho một consumer, nên số partition chặn trên mức song song.",
+            cells: ["Partition", "P partition cho tối đa P consumer cùng group chạy song song."],
+            why: "Mỗi partition giữ thứ tự riêng và chỉ giao cho một consumer trong group, nên consumer thứ P+1 ngồi chờ.",
           },
         ],
       },
@@ -76,16 +76,16 @@ BK.topic({
   ],
   cards: [
     [
-      "Dead Letter Queue dùng để làm gì?",
-      "Chứa message lỗi quá số lần retry, tránh poison message chặn queue, cho phép điều tra và xử lý lại.",
+      "Visibility timeout ngắn hơn thời gian xử lý thì sao?",
+      "Message hiện lại khi worker đầu chưa xong, worker khác nhận và xử lý trùng. Gia hạn bằng `ChangeMessageVisibility`.",
     ],
     [
       "Queue giữ thứ tự thế nào khi scale?",
       "Chỉ trong cùng partition; chọn partition key (ví dụ order_id) để message liên quan vào cùng partition.",
     ],
     [
-      "Backpressure là gì?",
-      "Báo producer chậm lại khi consumer không theo kịp: giới hạn queue, reject, rate limit, hoặc autoscale consumer.",
+      "Vì sao consumer vẫn phải idempotent khi đã có queue?",
+      "Queue giao at-least-once: worker chết sau khi xử lý mà chưa ack thì message được giao lại. Kiểm `message_id` trước khi làm.",
     ],
   ],
 });
