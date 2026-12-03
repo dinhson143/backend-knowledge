@@ -198,6 +198,7 @@
     "content/topics/beh/beh-recruiter-screen.js",
     "content/topics/beh/beh-self-intro.js",
     "content/topics/beh/beh-senior-signals.js",
+    "content/topics/beh/beh-hiring-manager.js",
     "content/topics/beh/beh-offer-negotiation.js",
     "content/topics/cloud/container-basics.js",
     "content/topics/cloud/dockerfile.js",
