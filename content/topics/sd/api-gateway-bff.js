@@ -52,24 +52,24 @@ BK.topic({
       why: "Gateway không biết quan hệ dữ liệu, chỉ kiểm ở đó là lỗi IDOR. Đừng tin header chuyển tiếp chưa kiểm; chặn đường vòng bằng mTLS, private subnet (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading).",
     },
     {
-      t: "**API composition** — gọi đồng thời, timeout từng lời gọi, quyết định trước phần nào bắt buộc và phần nào được thiếu.",
-      why: "Gọi đồng thời thì latency bằng lời gọi chậm nhất. Trả dữ liệu một phần chấp nhận được nếu quyết định rõ trong policy (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation).",
+      t: "**External authorization (ext_authz)** — gateway tạm giữ request, hỏi một service quyết định, rồi chuyển tiếp kèm header đã chuẩn hóa.",
+      why: "Service authz trả allow hoặc deny; allow thì có thể kèm header (actor, tenant, roles) để gateway gắn vào request xuống upstream. Backend khỏi tự giải JWT và RBAC. Envoy có filter này, NGINX có `auth_request` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter, https://nginx.org/en/docs/http/ngx_http_auth_request_module.html).",
     },
     {
-      t: "**Ghép phức tạp đặt vào service sau gateway**, không viết trong gateway.",
-      why: "Ghép nặng tốn tài nguyên khác routing và làm chậm nó (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation). Gateway mỏng thì ít phải deploy.",
+      t: "**Cache quyết định authz với TTL ngắn**, thêm kiểm trạng thái user (khoá, đổi quyền) để thu hồi có hiệu lực nhanh.",
+      why: "JWT hết hạn mới mất hiệu lực thì quá chậm, còn hỏi service mỗi request thì thêm một hop. Cache quyết định giảm hop xuống dưới 1ms, đổi lại thu hồi chậm tối đa bằng TTL. Cần thu hồi nhanh hơn thì xoá cache khi quyền đổi.",
     },
     {
-      t: "**BFF: một trải nghiệm, một BFF**, do team client sở hữu. iOS và Android giống nhau thì dùng chung.",
-      why: "Team UI đổi API theo nhịp của mình, không chờ team khác (https://samnewman.io/patterns/architectural/bff/). Chỉ một client hoặc client gửi request giống nhau thì không cần BFF.",
+      t: "**API composition** — gọi đồng thời, timeout từng lời gọi, quyết định trước phần nào được thiếu.",
+      why: "Gọi đồng thời thì latency bằng lời gọi chậm nhất. Trả dữ liệu một phần chấp nhận được nếu quyết định rõ trong policy. Ghép phức tạp đặt vào service sau gateway, vì ghép nặng tốn tài nguyên khác routing và làm chậm nó (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation).",
     },
     {
-      t: "**GraphQL thay được một số BFF** — client tự chọn field thay vì mỗi client một endpoint.",
-      why: "Bỏ được lớp BFF riêng (https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends). Đổi lại phải lo N+1, độ sâu query, cache khó hơn.",
+      t: "**BFF: một trải nghiệm, một BFF**, do team client sở hữu. iOS và Android giống nhau thì dùng chung. GraphQL thay được một số BFF.",
+      why: "Team UI đổi API theo nhịp của mình, không chờ team khác (https://samnewman.io/patterns/architectural/bff/). Một client hoặc client giống nhau thì không cần BFF. GraphQL cho client tự chọn field, đổi lại thêm N+1 và cache khó hơn.",
     },
     {
-      t: "**Gateway không được thành SPOF** — nhiều instance sau LB, load test, có timeout, circuit breaker, bulkhead cho từng backend.",
-      why: "Gateway chết là cả hệ chết, và một backend chậm có thể giữ hết connection của gateway.",
+      t: "**Gateway không được thành SPOF** — nhiều instance sau LB, timeout, circuit breaker, bulkhead cho từng backend.",
+      why: "Gateway chết là cả hệ chết, và một backend chậm có thể giữ hết connection của gateway. Authz tập trung cũng thành nút thắt: cache hết hạn đồng loạt thì mọi request dồn vào đó, nên gộp request trùng (single-flight) và tách pool riêng.",
     },
   ],
   sections: [
@@ -127,6 +127,44 @@ BK.topic({
           {
             cells: ["Service mesh", "Giữa **các service** với nhau", "Retry, mTLS, metric nội bộ"],
             why: "Traffic đông–tây: mesh lo load balancing, retry, circuit breaking, mTLS giữa service (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Một request đi qua ext_authz",
+      flow: true,
+      points: [
+        {
+          t: "**Gateway xoá header tin cậy** do client tự gửi (actor, tenant, decision).",
+          why: "Nếu không xoá, client giả được danh tính chỉ bằng cách gửi header cùng tên.",
+        },
+        {
+          t: "**Hỏi service authz** với method, path, host, token.",
+          why: "Route public hoặc route bypass được khai báo tường minh thì bỏ qua bước này; bypass là ngoại lệ có danh sách.",
+        },
+        {
+          t: "**Phân xử**: thiếu token 401; sai tenant, user bị khoá hoặc thiếu permission 403.",
+          why: "Permission lấy từ bảng route sang permission; user nhiều role thì hợp (union) các permission. Bảng này là contract kiểm thử được.",
+        },
+        {
+          t: "**Allow thì gắn header đã xác thực** xuống upstream, kèm mã quyết định.",
+          why: "Backend ghi audit (ai làm gì) từ header này. Deny kèm mã lý do máy đọc được giúp debug và kiểm toán mà không lộ chi tiết nội bộ cho client.",
+        },
+      ],
+    },
+    {
+      title: "Hai loại client trên cùng gateway",
+      table: {
+        head: ["Client", "Cách xác thực", "Gateway làm gì"],
+        rows: [
+          {
+            cells: ["Người dùng", "JWT, qua ext_authz", "Hỏi service authz rồi chuyển tiếp"],
+            why: "Token của người dùng có hạn và gắn quyền, nên phù hợp quyết định tập trung.",
+          },
+          {
+            cells: ["Thiết bị", "Chữ ký từng request bằng khoá riêng của thiết bị", "Tắt ext_authz cho nhóm path thiết bị, backend tự verify"],
+            why: "Thiết bị không có JWT người dùng. Gateway tắt ext_authz theo route (Envoy có cờ `disabled` ở cấu hình per-route). Nhóm path bypass phải khai báo tường minh và backend phải kiểm chữ ký, timestamp.",
           },
         ],
       },
