@@ -19,19 +19,19 @@ BK.topic({
     rows: [
       {
         cells: ["Release", "Vài ngày, tối đa một hai tuần", "Thường giống nhau cho mọi request", "Ưu tiên tĩnh trong repo; bật dần thì cần dịch vụ flag"],
-        why: "Release flag giấu code dở để vẫn merge vào main hằng ngày. Fowler ưu tiên cấu hình trong source control khi được, vì cấu hình đi qua pipeline như code nên ít phải test riêng. Muốn bật cho 1% user ngẫu nhiên như canary release thì router phải quyết định theo từng user (https://martinfowler.com/articles/feature-toggles.html).",
+        why: "Release flag giấu code dở để vẫn merge vào main hằng ngày. Fowler cho rằng quyết định của release flag thường tĩnh, đổi bằng một lần deploy là chấp nhận được, và ưu tiên cấu hình trong source control khi được (https://martinfowler.com/articles/feature-toggles.html). Bật dần theo phần trăm user thì quyết định phải tính theo từng request.",
       },
       {
         cells: ["Experiment", "Đủ lâu để có kết quả thống kê", "Từng user, chia nhóm A/B", "Động, đổi không cần deploy"],
         why: "Cùng một user phải luôn rơi vào cùng nhóm, nếu không số liệu hai nhóm lẫn vào nhau (https://martinfowler.com/articles/feature-toggles.html).",
       },
       {
-        cells: ["Ops (kill switch)", "Phần lớn ngắn; kill switch có thể sống lâu", "Trạng thái hệ thống", "Động, đổi trong vài giây"],
-        why: "Kill switch lâu dài cho phép tắt tính năng không thiết yếu khi tải cao, như khối gợi ý sản phẩm, để giữ luồng chính (https://martinfowler.com/articles/feature-toggles.html).",
+        cells: ["Ops (kill switch)", "Phần lớn ngắn; kill switch có thể sống lâu", "Trạng thái hệ thống", "Động, đổi ngay không cần deploy"],
+        why: "Fowler nhấn mạnh ops flag phải đổi được cực nhanh, phải chờ release mới tắt được là hỏng mục đích. Kill switch lâu dài cho phép tắt tính năng không thiết yếu khi tải cao, như khối gợi ý sản phẩm, để giữ luồng chính (https://martinfowler.com/articles/feature-toggles.html).",
       },
       {
         cells: ["Permissioning", "Có thể nhiều năm", "Từng user hoặc gói dịch vụ", "Động, quyết định mỗi request"],
-        why: "Thực chất là quy tắc nghiệp vụ, nên viết như code thường (strategy, policy) thay vì rải `if` theo tên flag (https://martinfowler.com/articles/feature-toggles.html).",
+        why: "Flag sống lâu thì Fowler khuyên không rải `if/else` khắp nơi mà tách hai đường code bằng strategy, tiêm quyết định vào module từ lúc khởi tạo (https://martinfowler.com/articles/feature-toggles.html).",
       },
     ],
   },
@@ -45,11 +45,11 @@ BK.topic({
         },
         {
           t: "**Mặc định an toàn khi lỗi**: không đọc được flag thì trả giá trị mặc định, không ném exception.",
-          why: "Đặc tả OpenFeature yêu cầu lời gọi đánh giá flag không được ném lỗi, luôn trả giá trị mặc định khi bất thường, kèm mã lỗi trong evaluation details (https://openfeature.dev/specification/sections/flag-evaluation). Chọn mặc định là hành vi cũ đã chạy ổn, để dịch vụ flag sập không kéo tính năng mới bật theo.",
+          why: "Đặc tả OpenFeature yêu cầu lời gọi đánh giá flag không được ném lỗi, luôn trả giá trị mặc định khi bất thường, kèm mã lỗi trong evaluation details (https://openfeature.dev/specification/sections/flag-evaluation). Chọn mặc định là hành vi cũ đã chạy ổn, để khi dịch vụ flag sập app rơi về đường đã kiểm chứng.",
         },
         {
           t: "**Chia phần trăm theo user**: băm id user, không bốc ngẫu nhiên mỗi request.",
-          why: "Unleash băm một trường context (`userId`, rồi `sessionId`) cùng `groupId` ra số 0–100; tăng phần trăm thì user cũ vẫn ở trong, thêm user mới. Thiếu cả hai trường thì ra số ngẫu nhiên, user thấy tính năng lúc có lúc không (https://docs.getunleash.io/reference/stickiness).",
+          why: "Unleash băm một trường context (`userId`, rồi `sessionId`) cùng `groupId` ra số 0–100; tăng phần trăm thì user cũ vẫn ở trong, thêm user mới. Thiếu cả hai trường thì ra số ngẫu nhiên, user thấy tính năng lúc có lúc không (https://docs.getunleash.io/concepts/stickiness).",
         },
         {
           t: "**Cho xem cấu hình flag đang chạy**, kèm chủ sở hữu, ngày tạo, hạn gỡ.",
@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Bật dần**: nội bộ, vài phần trăm user, rồi 100%, theo dõi metric ở mỗi bậc.",
-          why: "Mỗi bậc giới hạn số user gặp lỗi. Tắt flag mất vài giây, nhanh hơn deploy lại; cách đọc metric từng bậc như canary (xem `canary-analysis`).",
+          why: "Mỗi bậc giới hạn số user gặp lỗi. Tắt flag không cần deploy nên thường nhanh hơn rollback. Xem Canary analysis và progressive delivery.",
         },
         {
           t: "**Xoá nhánh cũ và flag khỏi code** sau khi 100% chạy ổn đủ lâu.",

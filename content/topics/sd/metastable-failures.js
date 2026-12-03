@@ -7,10 +7,10 @@ BK.topic({
   needs: ["resilience", "caching"],
   tldr: {
     t: "**Metastable failure**: một **trigger** ngắn đẩy hệ thống vào trạng thái goodput gần 0, và một **sustaining effect** giữ nó ở đó dù trigger đã hết. Sửa vòng phản hồi, không chỉ sửa trigger.",
-    why: "Bronson và cộng sự đặt tên cho mẫu lỗi này sau nhiều năm vận hành ở Facebook (https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf). Vòng phản hồi thường sinh từ chính tính năng tối ưu ca thường: retry, cache, failover.",
+    why: "Bronson và cộng sự đặt tên cho mẫu lỗi này sau khoảng mười năm vận hành hệ phân tán cỡ rất lớn (https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf). Vòng phản hồi thường sinh từ chính tính năng tăng hiệu quả hoặc độ tin cậy: retry, cache, failover.",
   },
   story: {
-    problem: "Switch mất 10 giây rồi hồi phục, nhưng DB vẫn quá tải hàng giờ vì mọi query đều timeout và bị retry.",
+    problem: "Switch mất 10 giây rồi hồi phục, nhưng DB vẫn quá tải mãi vì mọi query đều timeout và bị retry.",
     idea: "Tìm vòng tự duy trì (retry, cache rỗng, xử lý lỗi đắt) và thiết kế để nó tự tắt khi quá tải.",
     tradeoff: "Chạy xa ngưỡng an toàn tốn tài nguyên; tắt retry, bỏ request khi quá tải làm một phần user thấy lỗi.",
   },
@@ -21,7 +21,7 @@ BK.topic({
       points: [
         {
           t: "**Stable** — tải thấp tới mức kể cả khi có trigger, hệ thống vẫn tự hồi phục.",
-          why: "Ví dụ trong bài báo: DB chịu 300 QPS, app retry query sau 1 giây. Dưới 150 QPS thì kể cả mọi request bị retry, DB vẫn gánh được.",
+          why: "Ví dụ trong bài báo: DB chịu 300 QPS, app retry query sau 1 giây. Dưới 150 QPS thì kể cả mọi request bị retry, DB vẫn gánh được (https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf).",
         },
         {
           t: "**Vulnerable** — vẫn khoẻ, nhưng chỉ cần một trigger là không tự về được.",
@@ -55,11 +55,11 @@ BK.topic({
       },
       {
         cells: ["Xử lý lỗi đắt", "Đường lỗi tốn CPU, I/O hơn đường thành công", "Giảm tải ngay; về lâu dài làm đường lỗi rẻ"],
-        why: "Đường lỗi thường viết cho dễ debug: lấy stack trace, tra DNS tên client, ghi đĩa, gửi log tập trung. Hết tài nguyên thì xử lý lỗi càng làm thiếu thêm. Bronson nói cách tức thời duy nhất là giảm tải; đường lỗi rẻ thì vòng này yếu đi.",
+        why: "Đường lỗi thường viết cho dễ debug: lấy stack trace, tra DNS tên client, ghi đĩa, gửi log tập trung. Hết tài nguyên thì xử lý lỗi càng làm thiếu thêm, và cách tức thời duy nhất là giảm tải. Bronson đề xuất tối ưu cả đường lỗi: đẩy lỗi qua hàng đợi có giới hạn, tràn thì chỉ tăng bộ đếm, lấy mẫu stack trace (https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf).",
       },
       {
-        cells: ["GC trong lúc quá tải", "Hàng đợi dài giữ nhiều object, GC chạy nhiều, xử lý chậm hơn", "Load shedding sâu, xuống dưới tải lúc bình thường"],
-        why: "Huang và cộng sự mô tả sự cố ở Twitter: hàng đợi dài tăng áp lực bộ nhớ và việc mark-and-sweep, job chậm đi nên hàng đợi càng dài. Khi load shedding, tải đã thấp hơn lúc trước sự cố hơn 20% mà GC vẫn bận hơn bình thường. Đây là khuếch đại do giảm năng lực, khác loại do tăng tải như retry.",
+        cells: ["GC trong lúc quá tải", "Hàng đợi dài giữ nhiều object, GC chạy nhiều, xử lý chậm hơn", "Giảm tải có thể chưa đủ, phải khởi động lại service"],
+        why: "Huang và cộng sự mô tả sự cố ở Twitter: hàng đợi dài tăng áp lực bộ nhớ và việc mark-and-sweep, job chậm đi nên hàng đợi càng dài. Load shedding đưa tải xuống thấp hơn trước đợt tăng tải hơn 20% mà GC vẫn bận, tỉ lệ thành công chỉ hồi khi service được khởi động lại (https://www.usenix.org/conference/osdi22/presentation/huang-lexiang). Đây là khuếch đại do giảm năng lực, khác loại do tăng tải như retry.",
       },
     ],
   },
@@ -74,7 +74,7 @@ BK.topic({
     },
     {
       t: "**Thử bằng trigger ở nhiều cỡ**: hệ thống hồi phục hay không có thể đổi chỉ vì chênh 2% CPU.",
-      why: "Thí nghiệm của Huang: trigger 10 giây giảm 78% CPU thì hồi phục; giảm 80% thì kẹt, goodput giảm khoảng 90%. Cùng trigger với tải thấp hơn khoảng 30% thì hệ thống chịu được.",
+      why: "Thí nghiệm của Huang: trigger 10 giây giảm 78% CPU thì hồi phục; giảm 80% thì kẹt, goodput giảm khoảng 90%. Cùng trigger với tải thấp hơn khoảng 30% thì hệ thống chịu được (https://www.usenix.org/conference/osdi22/presentation/huang-lexiang).",
     },
     {
       t: "**Tối ưu ca thường xong đừng cắt luôn phần dư** của tầng phía sau.",
