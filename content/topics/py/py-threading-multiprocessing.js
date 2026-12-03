@@ -43,7 +43,7 @@ BK.topic({
       },
       {
         cells: ["`InterpreterPoolExecutor` (3.14)", "CPU-bound, rẻ hơn process", "Subinterpreter mỗi cái một GIL; vẫn pickle"],
-        why: "Có \"true multi-core parallelism\" vì mỗi interpreter một GIL; callable, đối số và kết quả đều được pickle khi chuyển giữa các interpreter (https://docs.python.org/3/library/concurrent.futures.html).",
+        why: "Callable, đối số và kết quả đều được pickle khi chuyển giữa các interpreter (https://docs.python.org/3/library/concurrent.futures.html). Xem Subinterpreters (PEP 734).",
       },
     ],
   },
@@ -145,10 +145,7 @@ BK.topic({
   ],
   tips: [
     "Câu \"resize 10.000 ảnh\": process cỡ số core, gửi đường dẫn; phần tải từ S3 là I/O-bound nên dùng thread hoặc asyncio, pool riêng.",
-    {
-      t: "Câu \"vì sao `fork` có thread nguy hiểm\": con nhận cả lock đang bị giữ, nên 3.14 bỏ `fork` khỏi mặc định.",
-      why: "Process con chỉ có đúng thread gọi `fork`, các thread khác biến mất nhưng lock chúng đang giữ vẫn nằm trong bộ nhớ đã chép. Không còn thread nào nhả lock đó nên con deadlock ngay khi cần nó (https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html).",
-    },
+    "Câu \"vì sao `fork` có thread nguy hiểm\": con nhận lock đang giữ mà không thread nào nhả; 3.14 bỏ `fork` khỏi mặc định.",
   ],
   cards: [
     ["Vì sao lambda không gửi được sang `ProcessPoolExecutor`?", "Hàm được pickle theo tên để con import lại; lambda không có tên tra được, nên `PicklingError`."],
