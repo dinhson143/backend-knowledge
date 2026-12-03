@@ -153,6 +153,7 @@
     "content/topics/cloud/eks.js",
     "content/topics/cloud/ecs-vs-eks.js",
     "content/topics/cloud/k8s-operations.js",
+    "content/topics/cloud/k8s-rightsizing.js",
     "content/topics/cloud/k8s-troubleshooting.js",
     "content/topics/cloud/k8s-security.js",
     "content/topics/cloud/image-delivery.js",
