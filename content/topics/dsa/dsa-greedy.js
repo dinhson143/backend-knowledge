@@ -4,7 +4,7 @@ BK.topic({
   section: "dsa-algo",
   title: "Greedy",
   goal: "Nhận ra bài greedy và chứng minh tiêu chí chọn bằng exchange argument trước khi code",
-  needs: ["dsa-sorting", "dsa-intervals"],
+  needs: ["dsa-intervals"],
   tldr: {
     t: "**Greedy** chốt lựa chọn tốt nhất cục bộ ở mỗi bước và **không quay lui**. Chỉ dùng khi chứng minh được bằng **exchange argument**; không chứng minh được thì chuyển sang DP.",
     why: "Greedy chỉ đi một đường nên thường O(n) hoặc O(n log n) do sort. Đổi lại, một tiêu chí chọn sai cho đáp án sai mà không có dấu hiệu gì. Phản ví dụ kinh điển là Coin Change với mệnh giá `[1, 3, 4]`. Xem Dynamic Programming.",
@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Giả sử tối ưu khác greedy** — Lấy một lời giải tối ưu O khác lời giải greedy G.",
-          why: "Nếu mọi lời giải tối ưu đều trùng G thì không còn gì để chứng minh. Nguồn: https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf, mục General Pattern.",
+          why: "Nếu mọi lời giải tối ưu đều trùng G thì không còn gì để chứng minh. Nguồn: Erickson, mục General Pattern (https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf).",
         },
         {
           t: "**Tìm chỗ khác đầu tiên** — Xác định vị trí đầu tiên O chọn khác G.",
@@ -49,7 +49,7 @@ BK.topic({
           },
           {
             cells: ["Đi vòng qua các trạm, chọn điểm xuất phát", "Bình âm tại i thì xuất phát lại từ i + 1", "Gas Station (134)"],
-            why: "Mọi điểm xuất phát giữa start và i cũng hết xăng trước i + 1, vì tới đó chúng mang theo lượng xăng không âm mà vẫn thiếu. Tổng xăng không nhỏ hơn tổng chi phí thì luôn có đáp án.",
+            why: "Chạy từ start, xe tới mọi trạm j trước i với bình không âm mà vẫn hụt ở i. Xuất phát tại j với bình rỗng chỉ tệ hơn, nên cũng hụt trước i + 1. Tổng xăng không nhỏ hơn tổng chi phí thì luôn có đáp án.",
           },
           {
             cells: ["Cắt chuỗi thành nhiều đoạn nhất, mỗi ký tự chỉ ở một đoạn", "Cắt khi chạm vị trí cuối của mọi ký tự đã gặp", "Partition Labels (763)"],
@@ -135,8 +135,8 @@ BK.topic({
     },
   ],
   cards: [
-    ["Ba bước của exchange argument?", "Giả sử có lời giải tối ưu khác greedy; tìm chỗ khác đầu tiên; đổi sang lựa chọn greedy mà không làm tệ hơn."],
-    ["Greedy hay DP: dấu hiệu nên chọn DP?", "Tìm được phản ví dụ cho tiêu chí cục bộ, hoặc lựa chọn hiện tại phụ thuộc kết quả của các lựa chọn sau."],
+    ["Vì sao exchange argument chứng minh được greedy đúng?", "Mỗi lựa chọn khác greedy của một lời giải tối ưu đổi được sang lựa chọn greedy mà không tệ hơn; quy nạp ra lời giải greedy cũng tối ưu."],
+    ["Vì sao chọn khoảng theo điểm kết thúc, không theo điểm bắt đầu?", "Khoảng bắt đầu sớm có thể rất dài và chặn nhiều khoảng ngắn; khoảng kết thúc sớm nhất để lại nhiều chỗ nhất cho phần còn lại."],
     ["Vì sao Gas Station chỉ cần một lượt?", "Bình âm tại i nghĩa là mọi điểm từ `start` tới i đều hỏng, nên xuất phát lại từ i + 1."],
   ],
 });
