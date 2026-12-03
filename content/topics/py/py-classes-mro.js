@@ -22,7 +22,7 @@ BK.topic({
       ["Method thường", "`self`", "Đọc, ghi state của instance"],
       { cells: ["`@classmethod`", "`cls`", "Factory `from_dict`, constructor phụ"], why: "Lớp con gọi `Sub.from_dict(...)` thì `cls` là `Sub`, nên factory trả đúng lớp con (https://docs.python.org/3/library/functions.html)." },
       ["`@staticmethod`", "Không có", "Hàm tiện ích đặt trong namespace class"],
-      ["`@property`", "`self`", "Attribute tính toán, xem bài Descriptors"],
+      ["`@property`", "`self`", "Attribute tính toán, xem Descriptors, property & __slots__"],
     ],
   },
   points: [
