@@ -58,7 +58,7 @@ window.ROADMAP = [
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
-      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "pattern-blobs", "upload-resumable", "search", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
+      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "erasure-coding-durability", "pattern-blobs", "upload-resumable", "search", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch"] },
