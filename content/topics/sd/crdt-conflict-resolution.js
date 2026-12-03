@@ -19,26 +19,25 @@ BK.topic({
     rows: [
       {
         cells: ["LWW", "Giữ bản có timestamp lớn nhất", "Mất dữ liệu, cần đồng hồ tốt"],
-        why: "Bản có timestamp lớn nhất có hiệu lực, các bản đồng thời có timestamp thấp hơn bị bỏ; đơn giản nhưng mất dữ liệu (https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf).",
+        why: "Không cần phối hợp nên đơn giản; cái giá là mất ghi im lặng (https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf).",
       },
       {
-        cells: ["Version vector", "Phát hiện đồng thời, giữ mọi bản (sibling)", "App phải gộp; vector phình theo số client"],
+        cells: ["Version vector", "Phát hiện đồng thời, giữ mọi bản (sibling)", "App phải gộp; mỗi replica ghi thêm một ô vector"],
         why: "Timestamp có thứ tự riêng phần cho biết khi nào bản mới ghi đè bản cũ và khi nào hai bản đồng thời (cùng nguồn).",
       },
       {
         cells: ["CRDT", "Luật gộp riêng từng kiểu, tự hội tụ", "Chỉ có cho vài kiểu dữ liệu"],
-        why: "Mọi replica nhận cùng tập cập nhật thì về cùng trạng thái, không cần phối hợp khi ghi (https://arxiv.org/abs/1805.06358).",
       },
     ],
   },
   points: [
     {
       t: "**LWW mất ghi đồng thời**: bản timestamp thấp hơn bị bỏ dù người dùng thấy ghi thành công.",
-      why: "Chấp nhận được nếu bỏ cập nhật đồng thời là ổn với nghiệp vụ. Cassandra dùng timestamp vật lý nên cần đồng hồ đồng bộ.",
+      why: "Cassandra gắn timestamp cho mỗi mutation và giữ bản mới nhất, nên đồng hồ node lệch có thể làm bản ghi sau thua (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
     },
     {
       t: "**Version vector** (vector clock) nhận ra hai ghi đồng thời và giữ cả hai làm sibling cho app gộp.",
-      why: "Mỗi client cần một ô trong vector, nên hệ nhiều client có vector có thể lớn hơn chính dữ liệu.",
+      why: "Mỗi replica nhận ghi giữ một ô đếm. Nếu dùng id client làm ô thì vector phình theo số client, có thể lớn hơn chính dữ liệu.",
     },
     {
       t: "**CRDT** (Conflict-free Replicated Data Type) cho phép cập nhật replica bất kỳ không cần phối hợp rồi tự gộp.",
@@ -46,7 +45,7 @@ BK.topic({
     },
     {
       t: "**Counter** hội tụ tự nhiên vì tăng và giảm giao hoán.",
-      why: "Trạng thái là số lần tăng trừ số lần giảm, áp dụng theo thứ tự nào cũng ra cùng kết quả nên không cần thứ tự giữa các replica (https://arxiv.org/pdf/1805.06358.pdf).",
+      why: "Gửi thao tác thì cộng trừ theo thứ tự nào cũng ra cùng số. Gửi trạng thái thì cần PN-Counter: mỗi replica giữ ô tăng và ô giảm riêng, merge lấy max từng ô (https://arxiv.org/abs/1805.06358).",
     },
     {
       t: "**Gán giá trị** không tự hội tụ nên phải chọn luật.",
@@ -58,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Tombstone** đánh dấu giá trị đã xoá và tốn bộ nhớ.",
-      why: "Có thuật toán dọn tombstone. Yjs là thư viện CRDT cho app cộng tác và local-first (https://docs.yjs.dev/).",
+      why: "Xoá hẳn thì replica chưa thấy lần xoá sẽ gộp giá trị cũ trở lại, nên chỉ dọn được tombstone khi mọi replica đã nhận lần xoá (https://crdt.tech/glossary).",
     },
   ],
   tips: [

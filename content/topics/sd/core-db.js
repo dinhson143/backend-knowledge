@@ -26,7 +26,7 @@ BK.topic({
         why: "DynamoDB `TransactWriteItems` tối đa 100 item, 4 MB, một account và region (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html). MongoDB có transaction nhiều document nhưng tốn hơn (https://www.mongodb.com/docs/manual/core/transactions/).",
       },
       {
-        cells: ["Scale", "Dọc trước; rồi read replica, sharding", "Ngang tự nhiên qua consistent hashing"],
+        cells: ["Scale", "Dọc trước; rồi read replica, sharding", "Ngang tự nhiên theo partition key"],
         why: "Chia bảng SQL ra nhiều máy biến JOIN và transaction thành distributed. NoSQL thiết kế quanh partition key, mỗi item thuộc một node.",
       },
       {
@@ -46,8 +46,8 @@ BK.topic({
         head: ["Tính chất", "Nghĩa"],
         rows: [
           {
-            cells: ["Atomicity", "Lỗi một câu lệnh thì rollback cả transaction."],
-            why: "DB ghi log và chỉ áp khi COMMIT. Chuyển tiền chỉ chạy được bước trừ A thì tiền biến mất.",
+            cells: ["Atomicity", "Transaction áp dụng trọn vẹn, hoặc rollback không để lại gì."],
+            why: "DB ghi log để hoàn tác phần đã làm khi transaction bị huỷ. Thiếu nó, chuyển tiền chỉ chạy bước trừ A thì tiền biến mất.",
           },
           {
             cells: ["Consistency", "Sau transaction, dữ liệu vẫn thoả mọi constraint (PK, FK, unique)."],
@@ -59,46 +59,32 @@ BK.topic({
           },
           {
             cells: ["Durability", "Đã commit thì mất điện vẫn không mất dữ liệu."],
-            why: "DB ghi WAL và `fsync` trước khi báo commit, nên mất điện vẫn replay được. Mỗi commit chờ một lần flush đĩa, nên group commit giúp tăng throughput.",
+            why: "DB ghi WAL và `fsync` trước khi báo commit, nên mất điện vẫn replay được. Mỗi commit chờ một lần flush đĩa; group commit gộp nhiều commit vào một lần flush.",
           },
         ],
       },
     },
     {
       title: "Isolation levels",
+      intro: "Bốn mức theo chuẩn SQL và mặc định của từng DB. Anomaly cụ thể và cách chặn ở topic Transaction & Isolation Level.",
       table: {
         head: ["Isolation level", "Cho phép", "Ngăn được", "Mặc định ở"],
         rows: [
           {
             cells: ["Read Uncommitted", "Đọc dữ liệu chưa commit", "—", ""],
-            why: "Đọc được dữ liệu sắp rollback (dirty read). PostgreSQL coi mức này như Read Committed.",
+            why: "PostgreSQL nhận tên mức này nhưng chạy như Read Committed.",
           },
           {
             cells: ["Read Committed", "Non-repeatable read, phantom", "Dirty read", "PostgreSQL, Oracle, SQL Server"],
-            why: "Mỗi **câu lệnh** đọc snapshot mới nhất đã commit, nên hai SELECT trong cùng transaction có thể khác nhau.",
+            why: "Mỗi **câu lệnh** đọc snapshot mới nhất đã commit, nên hai SELECT trong cùng transaction có thể khác nhau (https://www.postgresql.org/docs/current/transaction-iso.html).",
           },
           {
             cells: ["Repeatable Read", "Phantom (theo chuẩn SQL)", "Dirty + non-repeatable read", "MySQL InnoDB"],
-            why: "Cả **transaction** đọc một snapshot; InnoDB dùng next-key lock chặn phần lớn phantom. PostgreSQL ở mức này vẫn có write skew (https://www.postgresql.org/docs/current/transaction-iso.html).",
+            why: "Cả **transaction** đọc một snapshot. PostgreSQL ở mức này vẫn lọt write skew.",
           },
           {
             cells: ["Serializable", "—", "Mọi anomaly, như chạy tuần tự", "Hiếm khi mặc định (chậm nhất)"],
-            why: "DB khoá range hoặc phát hiện xung đột rồi abort (SSI ở PostgreSQL). Dùng cho chỗ cần tuyệt đối đúng như chống bán trùng.",
-          },
-        ],
-      },
-    },
-    {
-      title: "SQL join",
-      table: {
-        head: ["Join", "Giữ gì"],
-        rows: [
-          { cells: ["INNER", "Chỉ các dòng khớp ở cả hai bảng."] },
-          { cells: ["LEFT / RIGHT", "Mọi dòng của một bên; bên kia là NULL nếu không khớp."] },
-          { cells: ["FULL", "Mọi dòng của cả hai bảng."] },
-          {
-            cells: ["CROSS", "Mọi cặp dòng giữa hai bảng."],
-            why: "1000 dòng × 1000 dòng ra 1 triệu dòng.",
+            why: "DB khoá range hoặc phát hiện xung đột rồi abort (SSI ở PostgreSQL).",
           },
         ],
       },
@@ -132,8 +118,8 @@ BK.topic({
       "Read Uncommitted, Read Committed (PostgreSQL), Repeatable Read (MySQL InnoDB), Serializable.",
     ],
     [
-      "LEFT JOIN khác INNER JOIN?",
-      "INNER chỉ giữ dòng khớp cả hai bảng. LEFT giữ mọi dòng bảng trái, cột bảng phải NULL nếu không khớp.",
+      "Vì sao NoSQL scale ngang dễ hơn SQL?",
+      "Mỗi item thuộc một partition theo key, không cần JOIN hay transaction xuyên node. Chia bảng SQL thì JOIN và transaction thành distributed.",
     ],
   ],
 });

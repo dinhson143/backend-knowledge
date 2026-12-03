@@ -37,7 +37,7 @@ BK.topic({
           why: "Ví dụ `WHERE user_id = ? ORDER BY created_at`. Index chỉ giúp query lọc đúng các cột đó, và mỗi index làm chậm mọi lần ghi.",
         },
         {
-          t: "**Cân nhắc denormalize** — chép dữ liệu sang bảng đọc để bỏ JOIN, khi đọc nhiều hơn ghi hàng trăm lần.",
+          t: "**Cân nhắc denormalize** — chép dữ liệu sang bảng đọc để bỏ JOIN, khi đọc nhiều hơn ghi rất nhiều.",
           why: "Ví dụ chép `venue_name` vào `events`. Venue đổi tên thì phải sửa mọi bản sao, nên chỉ làm khi đọc là bottleneck.",
         },
         {
@@ -65,8 +65,8 @@ BK.topic({
   ],
   cards: [
     [
-      "6 bước Data Modeling?",
-      "1) Loại DB 2) Cột theo FR 3) PK/FK 4) Index 5) Denormalize? 6) Sharding? + shard key theo access pattern chính.",
+      "Shard key chọn theo gì, chọn sai trả giá gì?",
+      "Theo query chính để nó chạm một shard. Query theo khoá khác phải scatter-gather mọi shard, và đổi shard key gần như phải chuyển lại toàn bộ dữ liệu.",
     ],
     [
       "Khi nào denormalize?",
