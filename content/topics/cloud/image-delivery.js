@@ -55,7 +55,7 @@ BK.topic({
           },
           {
             cells: ["Deploy + promote", "Ghi `image@sha256:…` vào Git; cùng digest lên production", "Môi trường nào cũng chạy bản đã kiểm"],
-            why: "GitOps: trạng thái mong muốn có version, agent liên tục kéo thực tế về theo nó (https://opengitops.dev/). CI chỉ sửa digest trong Git, nên rollback là revert một commit.",
+            why: "GitOps: trạng thái mong muốn có version, agent liên tục kéo thực tế về theo nó (https://opengitops.dev/). CI chỉ sửa digest trong Git, nên rollback là revert một commit. Xem GitOps với Argo CD & Flux.",
           },
         ],
       },

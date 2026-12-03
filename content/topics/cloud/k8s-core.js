@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["kube-scheduler", "Control plane", "Gán node cho pod chưa có node"],
-            why: "Chỉ ghi `nodeName`, không chạy container. Lọc node đủ `requests`, khớp affinity, chịu được taint, rồi chấm điểm; không node nào qua thì pod `Pending`.",
+            why: "Chỉ ghi `nodeName`, không chạy container. Lọc node đủ `requests`, khớp affinity, chịu được taint, rồi chấm điểm; không node nào qua thì pod `Pending`. Xem Scheduling nâng cao trên Kubernetes.",
           },
           {
             cells: ["kube-controller-manager", "Control plane", "Chạy Deployment, ReplicaSet, Node, Job controller…"],
