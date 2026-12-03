@@ -244,6 +244,7 @@
     "content/topics/dsa/dsa-backtracking.js",
     "content/topics/dsa/dsa-graphs.js",
     "content/topics/dsa/dsa-shortest-path-mst.js",
+    "content/topics/dsa/dsa-scc-bridges.js",
     "content/topics/dsa/dsa-bit-manipulation.js",
     "content/topics/dsa/dsa-dp.js",
     "content/topics/dsa/dsa-design-ds.js",
