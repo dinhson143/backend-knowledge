@@ -114,7 +114,7 @@ window.ROADMAP = [
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
