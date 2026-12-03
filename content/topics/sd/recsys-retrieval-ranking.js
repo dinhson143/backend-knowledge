@@ -40,8 +40,8 @@ BK.topic({
         head: ["Cách", "Làm thế nào", "Hợp khi"],
         rows: [
           {
-            cells: ["Two-tower model", "Hai mạng riêng biến query và item thành embedding; điểm là tích vô hướng.", "Query embedding phải tính lúc request từ feature của user."],
-            why: "Một mạng nhận feature của query, mạng kia nhận feature của item; output là dot product của hai embedding (https://developers.google.com/machine-learning/recommendation/dnn/softmax).",
+            cells: ["Two-tower model", "Hai mạng riêng biến query và item thành embedding; điểm là tích vô hướng.", "Có feature của user và item, cần chấm cả item mới."],
+            why: "Một mạng nhận feature của query, mạng kia nhận feature của item; output là dot product của hai embedding (https://developers.google.com/machine-learning/recommendation/dnn/softmax). Query embedding tính lúc request, nên chấm được user hoặc item chưa có lúc train.",
           },
           {
             cells: ["Nearest neighbor (ANN)", "Tìm item embedding gần query embedding nhất, đổi chút chính xác lấy tốc độ.", "Kho lớn, query embedding đổi theo từng request."],

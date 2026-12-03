@@ -21,7 +21,7 @@ BK.topic({
       ["Dùng khi", "Chia việc cho worker: resize ảnh, gửi email.", "Báo sự kiện cho nhiều service: `OrderPlaced`."],
       {
         cells: ["Thêm bên nhận", "Thêm worker thì chia tải, không nhân bản.", "Thêm subscriber, producer không đổi."],
-        why: "Với RabbitMQ, nhiều consumer trên một queue cùng chia message, còn mỗi queue gắn vào exchange nhận một bản (https://www.rabbitmq.com/tutorials/amqp-concepts).",
+        why: "Với RabbitMQ, nhiều consumer trên một queue nhận lần lượt từng message theo vòng (https://www.rabbitmq.com/tutorials/tutorial-two-python), còn mỗi queue bind vào fanout exchange nhận một bản (https://www.rabbitmq.com/tutorials/amqp-concepts).",
       },
     ],
   },
@@ -64,8 +64,8 @@ BK.topic({
             why: "Routing key là các từ nối bằng dấu chấm, tối đa 255 byte; `*` thay đúng một từ, `#` thay không hoặc nhiều từ. Bind `#` nhận mọi message như fanout (https://www.rabbitmq.com/tutorials/tutorial-five-python).",
           },
           {
-            cells: ["Headers", "Header của message; `x-match` là `all` hoặc `any`."],
-            why: "Dùng khi điều kiện route có nhiều thuộc tính không gói gọn được thành một chuỗi key (https://www.rabbitmq.com/tutorials/amqp-concepts).",
+            cells: ["Headers", "Header của message; `x-match` chọn khớp mọi header hay một header."],
+            why: "`all` đòi mọi header khớp, `any` chỉ cần một; `all-with-x`, `any-with-x` xét cả header bắt đầu bằng `x-`. Dùng khi điều kiện route có nhiều thuộc tính khó gói thành một routing key (https://www.rabbitmq.com/tutorials/amqp-concepts).",
           },
         ],
       },
