@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Máy gọi API hợp lệ", "Đối tác B2B, script của khách, uptime monitor", "Cấp API key với hạn mức riêng"],
-            why: "OWASP nhắc API cho máy gọi (developer, B2B) hay thiếu lớp bảo vệ nên dễ bị lạm dụng; cần xác thực và giới hạn riêng (https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/). Có key thì đếm và cắt theo key, không phải đoán theo IP.",
+            why: "OWASP nhắc API cho máy gọi (developer, B2B) hay thiếu lớp bảo vệ nên dễ bị lạm dụng; cần bảo vệ và giới hạn truy cập riêng (https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/). Có key thì đếm và cắt theo key, không phải đoán theo IP.",
           },
           {
             cells: ["Bot xấu đơn giản", "Scanner như `nmap`, `nessus`, request thiếu User-Agent", "Managed rule chặn theo dấu hiệu sẵn có"],

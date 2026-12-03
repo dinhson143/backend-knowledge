@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["L4 protocol", "SYN flood làm cạn bảng kết nối", "Edge kiểm bằng SYN cookie trước khi chuyển tiếp"],
-            why: "SYN flood làm cạn trạng thái kết nối của server, load balancer hay firewall (https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html). Edge của AWS xác thực kết nối bằng SYN cookie không giữ trạng thái rồi mới chuyển vào dịch vụ. Cơ chế SYN cookie: xem TCP chuyên sâu.",
+            why: "SYN flood làm cạn trạng thái kết nối của server, load balancer hay firewall (https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html). Edge của AWS xác thực kết nối bằng SYN cookie không giữ trạng thái rồi mới chuyển vào dịch vụ (https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/mitigation-techniques.html). Xem TCP chuyên sâu.",
           },
           {
             cells: ["L7 HTTP flood", "Rất nhiều request hợp lệ như `GET /search`", "WAF: rate-based rule, rule chống DDoS, challenge"],

@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["**DMARC**: TXT ở `_dmarc.<domain>`", "Domain trong From khớp domain của SPF hoặc DKIM đã pass.", "ESP gửi bằng Return-Path và `d=` của chính họ."],
-        why: "Chỉ cần một trong hai pass với domain aligned; relaxed (mặc định) chấp nhận cùng organizational domain, strict đòi khớp hẳn (RFC 7489 §3.1, §6.3). Policy `p=` là `none`, `quarantine`, `reject`; `rua` nhận báo cáo aggregate. RFC 9989 (5/2026) đã thay RFC 7489 và bỏ thẻ `pct` (https://www.rfc-editor.org/info/rfc9989).",
+        why: "Chỉ cần một trong hai pass với domain aligned; relaxed (mặc định) chấp nhận cùng organizational domain, strict đòi khớp hẳn (RFC 9989 §3.2.10). Policy `p=` là `none`, `quarantine`, `reject`; `rua` nhận báo cáo aggregate (§4.7). RFC 9989 (5/2026) thay RFC 7489 và 9091, bỏ thẻ `pct` (https://www.rfc-editor.org/info/rfc9989).",
       },
     ],
   },
@@ -60,15 +60,15 @@ BK.topic({
         },
         {
           t: "**Publish `p=none` kèm `rua`** rồi đọc báo cáo aggregate.",
-          why: "`p=none` không đổi cách xử lý mail nhưng receiver gửi báo cáo theo IP nguồn và kết quả SPF, DKIM (RFC 7489 §7.2). Gmail chấp nhận `p=none` cho yêu cầu bulk sender.",
+          why: "`p=none` không đổi cách xử lý mail nhưng receiver gửi báo cáo theo IP nguồn và kết quả SPF, DKIM (RFC 9990, https://www.rfc-editor.org/info/rfc9990). Gmail chấp nhận `p=none` cho yêu cầu bulk sender.",
         },
         {
           t: "**Sửa nguồn chưa aligned**, chuyển forward và mailing list sang dựa vào DKIM.",
-          why: "Forward đổi IP gửi nên SPF fail, còn DKIM sống sót nếu nội dung không bị sửa (RFC 6376 §1). Vì vậy mọi nguồn nên có DKIM aligned, không chỉ SPF.",
+          why: "Forward đổi IP gửi nên SPF fail, còn DKIM sống sót nếu nội dung không bị sửa. Vì vậy mọi nguồn nên có DKIM aligned, không chỉ SPF.",
         },
         {
           t: "**Nâng dần lên `quarantine` rồi `reject`** khi báo cáo sạch.",
-          why: "`reject` bảo receiver từ chối mail không aligned, chặn kẻ giả domain của bạn để phishing. Receiver vẫn có thể lệch khỏi policy, ví dụ với mail qua forward (RFC 7489 §6).",
+          why: "`reject` bảo receiver từ chối mail không aligned, chặn kẻ giả domain của bạn để phishing. Receiver vẫn có thể lệch khỏi policy, ví dụ với mail qua forward (RFC 9989 §5.3.6).",
         },
       ],
     },
@@ -83,11 +83,11 @@ BK.topic({
           },
           {
             cells: ["**Soft bounce**", "Mã `4.x.x`, ví dụ `4.2.2` hộp thư đầy.", "Retry có backoff, tự đặt ngưỡng lần fail liên tiếp."],
-            why: "Lớp 4 là lỗi tạm: gửi lại sau có thể thành (RFC 3463 §2). SES chỉ tự thêm hard bounce vào suppression list (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html), nên ngưỡng cho soft bounce kéo dài là chính sách của bạn.",
+            why: "Lớp 4 là lỗi tạm: gửi lại sau có thể thành (RFC 3463 §2). Suppression list của SES chỉ tự thêm hard bounce, không thêm soft bounce (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html), nên ngưỡng cho soft bounce kéo dài là chính sách của bạn.",
           },
           {
             cells: ["**Complaint**", "Người nhận bấm Spam, báo về qua feedback loop.", "Ngừng mọi mail không bắt buộc tới địa chỉ đó."],
-            why: "AWS khuyên không gửi cả mail xác nhận huỷ. Gmail không gửi complaint từng địa chỉ cho SES, nên spam rate Gmail chỉ xem được ở Postmaster Tools (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html).",
+            why: "AWS khuyên không gửi cả mail xác nhận huỷ (https://docs.aws.amazon.com/ses/latest/dg/faqs-enforcement.html). Gmail không gửi complaint data cho SES, nên spam rate Gmail chỉ xem được ở Postmaster Tools (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html).",
           },
           {
             cells: ["**Unsubscribe**", "POST one-click hoặc link trong body.", "Bỏ khỏi list đó trong 48 giờ."],
@@ -100,7 +100,7 @@ BK.topic({
   points: [
     {
       t: "**Tách transactional khỏi marketing**: địa chỉ From, IP hoặc pool và luồng gửi riêng.",
-      why: "Gmail khuyên dùng IP khác nhau cho từng loại khi có nhiều IP, From khác nhau theo loại mail, và không trộn quảng cáo vào biên lai (https://support.google.com/a/answer/81126). Complaint của đợt marketing khi đó không kéo email reset mật khẩu xuống.",
+      why: "Gmail khuyên dùng IP khác nhau cho từng loại khi có nhiều IP, cùng loại mail dùng cùng From, và không trộn quảng cáo vào biên lai (https://support.google.com/a/answer/81126). Complaint của đợt marketing khi đó không kéo email reset mật khẩu xuống.",
     },
     {
       t: "**Bulk sender tính theo primary domain**, đổi subdomain không thoát ngưỡng 5.000 mail mỗi ngày.",
@@ -124,7 +124,7 @@ BK.topic({
     },
     {
       t: "**Theo dõi spam rate dưới 0,1%**, không để chạm 0,3%.",
-      why: "0,3% là trần bắt buộc của Gmail và Yahoo; Google khuyên giữ dưới 0,1% (https://support.google.com/a/answer/81126). SES review tài khoản khi complaint rate từ 0,1% và có thể dừng gửi từ 0,5%.",
+      why: "0,3% là trần bắt buộc của Gmail và Yahoo; Google khuyên giữ dưới 0,1% (https://support.google.com/a/answer/81126). SES review tài khoản khi complaint rate từ 0,1% và có thể dừng gửi từ 0,5% (https://docs.aws.amazon.com/ses/latest/dg/faqs-enforcement.html).",
     },
   ],
   tips: [
