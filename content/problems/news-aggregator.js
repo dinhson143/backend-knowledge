@@ -9,7 +9,7 @@ BK.problem({
     "Thu bài mới từ hàng chục nghìn nguồn qua RSS, Atom hoặc WebSub",
     "Gộp các bài cùng nói một sự kiện thành một câu chuyện (story cluster)",
     "Xem feed theo vùng và chủ đề, cuộn vô hạn",
-    "Bấm vào bài thì chuyển sang trang gốc của nhà báo",
+    "Bấm vào bài thì chuyển sang trang của báo nguồn",
   ],
   nfr: [
     {
@@ -41,7 +41,7 @@ BK.problem({
     "**Fetcher** poll theo lịch riêng từng nguồn với conditional GET, nhận push qua WebSub khi nguồn hỗ trợ.",
     "**Kafka** tách thu bài khỏi xử lý để đợt bài dồn không làm chậm fetch và worker chết thì đọc lại được.",
     "**Dedup + Cluster** bỏ bài trùng chính xác bằng entry id, gom bài gần trùng thành một story bằng simhash.",
-    "**Feed Store** giữ sẵn danh sách story theo từng feed; **Snapshot Builder** đóng băng danh sách đó mỗi 60 giây.",
+    "**Feed Store** giữ sẵn danh sách story theo từng feed, kèm các snapshot bất biến mà Snapshot Builder tạo mỗi 60 giây.",
     "**CDN** trả gần hết request đọc vì feed không cá nhân hoá và trang của snapshot không bao giờ đổi.",
   ],
   hld: {
@@ -96,13 +96,13 @@ BK.problem({
             detail: "Key theo nguồn giữ thứ tự entry của cùng một nguồn trong một partition. Fetcher không parse sâu hay gộp trùng, chỉ thu và chuyển đi.",
           },
           {
-            note: "Entry đã thấy thì bỏ; bài mới **gần trùng** story s-42 thì gắn vào story đó.",
+            note: "Entry đã thấy thì bỏ; bài **gần trùng** s-42 gắn vào s-42, bài còn lại mở story **s-57**.",
             msgs: [
               ["kafka", "dedup", "3 entry"],
-              ["dedup", "db", "upsert theo entryId · simhash gần s-42", "ok"],
+              ["dedup", "db", "upsert theo entryId · simhash", "ok"],
             ],
-            set: { db: "s-42: 7 nguồn" },
-            detail: "Entry id trùng nghĩa là nguồn đăng lại hoặc sửa bài, chỉ cập nhật. Bài mới có simhash cách story s-42 vài bit nên thành nguồn thứ 7 của story thay vì một mục riêng trong feed.",
+            set: { db: "s-42: 7 nguồn · s-57 mới" },
+            detail: "Entry id trùng nghĩa là nguồn đăng lại hoặc sửa bài, chỉ cập nhật. Bài có simhash cách story s-42 vài bit thành nguồn thứ 7 của s-42 thay vì một mục riêng; bài không gần story nào mở story s-57.",
           },
           {
             note: "Story mới hoặc vừa được cập nhật được **ZADD** vào feed theo thời điểm hệ thống nhận.",
@@ -215,7 +215,7 @@ BK.problem({
       why: {
         bad: "50.000 fetch/phút phần lớn trả về nội dung không đổi, và nguồn đăng mỗi ngày một bài bị poll 1.440 lần. Nguồn nhỏ có thể chặn vì bị gọi dồn.",
         good: "Lưu `ETag`/`Last-Modified` và gửi `If-None-Match`/`If-Modified-Since` nên nguồn không đổi chỉ trả 304 (https://www.rfc-editor.org/rfc/rfc9110#section-13). Nhưng chu kỳ cố định vẫn bắt nguồn nóng và nguồn nguội chịu cùng tần suất.",
-        great: "Lưu `nextPollAt` theo nguồn, rút ngắn khi lần poll gần đây có bài mới và giãn khi không, trần là 30 phút theo NFR. WebSub cho hub đẩy nội dung tới callback, xác thực bằng HMAC `X-Hub-Signature` (https://www.w3.org/TR/websub/). Nguồn chỉ có HTML thì giao cho crawler riêng; xem Web Crawler.",
+        great: "Lưu `nextPollAt` theo nguồn, rút ngắn khi lần poll gần đây có bài mới và giãn khi không, trần khoảng 15 phút để còn chỗ cho pipeline, snapshot và cache trong NFR 30 phút. WebSub cho hub đẩy nội dung tới callback, xác thực bằng HMAC `X-Hub-Signature` (https://www.w3.org/TR/websub/). Nguồn chỉ có HTML thì giao cho crawler riêng; xem Web Crawler.",
       },
     },
     {
@@ -236,7 +236,7 @@ BK.problem({
       great: "Snapshot bất biến theo feed, trang đánh địa chỉ theo snapshot, tin mới hiện thành nút.",
       why: {
         bad: "Mỗi bài mới chèn lên đầu đẩy cả danh sách xuống, nên trang sau lặp lại mục cuối của trang trước. Offset lớn còn bắt DB đọc rồi bỏ các dòng phía trước.",
-        good: "Không trượt khi bài chèn lên đầu; xem News Feed. Nhưng bài nhận trễ có `publishedAt` cũ chen vào sau cursor và bị sót, story gộp lại làm mục đổi chỗ. Cursor riêng từng người cũng làm mỗi URL một cache key.",
+        good: "Không trượt khi bài chèn lên đầu; xem News Feed. Nhưng bài nhận trễ có `publishedAt` cũ rơi vào đoạn người đọc đã cuộn qua và bị sót, story gộp lại làm mục đổi chỗ. Cursor riêng từng người cũng làm mỗi URL một cache key.",
         great: "Builder đóng băng top story mỗi 60 giây thành snapshot có TTL; trang của snapshot không đổi nên trả `Cache-Control: immutable` được (https://www.rfc-editor.org/rfc/rfc8246). Sắp theo thời điểm hệ thống nhận nên bài trễ nổi lên snapshot sau. Client bỏ story id đã hiện để chặn trùng khi chuyển snapshot.",
       },
     },
@@ -272,12 +272,12 @@ BK.problem({
       points: [
         {
           t: "Scheduler chọn nguồn theo `nextPollAt` và chia cho nhiều Fetcher.",
-          why: "Một bảng nguồn có index trên `nextPollAt`, mỗi Fetcher lấy một lô đến hạn bằng `SELECT ... FOR UPDATE SKIP LOCKED` nên hai Fetcher không lấy trùng nguồn.",
+          why: "Một bảng nguồn có index trên `nextPollAt`, mỗi Fetcher lấy một lô đến hạn bằng `SELECT ... FOR UPDATE SKIP LOCKED`. Dòng đang bị khoá được bỏ qua nên hai Fetcher không lấy trùng nguồn (https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE).",
         },
         "Kafka đứng giữa Fetcher và Dedup để hai bên scale độc lập.",
         {
-          t: "Feed tính sẵn theo vùng và chủ đề, đặt CDN phía trước.",
-          why: "Tách đường đọc khỏi DB là bước chính; xem Scaling Reads.",
+          t: "Giới hạn kết nối đồng thời theo host, không chỉ theo nguồn.",
+          why: "Một báo lớn có hàng chục feed chuyên mục trên cùng host, chia việc theo nguồn vẫn có thể bắn dồn một máy chủ. Politeness theo domain dùng lại cách của Web Crawler.",
         },
       ],
     },
@@ -294,7 +294,10 @@ BK.problem({
           why: "Upsert theo entry id nên xử lý lại không tạo bài trùng. At-least-once cộng ghi idempotent là đủ, không cần exactly-once.",
         },
         "Feed Store là dữ liệu dẫn xuất, dựng lại được từ Article DB khi Redis mất.",
-        "CDN trả bản stale khi Feed API lỗi, feed trễ chứ không trắng.",
+        {
+          t: "Snapshot hết TTL thì API trả 410, client tải lại trang đầu của snapshot mới.",
+          why: "Người đọc để tab mở lâu rồi cuộn tiếp sẽ gặp snapshot đã xoá. Mã lỗi rõ ràng cho client biết phải chuyển snapshot và bỏ story id đã hiện, thay vì nhận trang rỗng.",
+        },
       ],
     },
     {
@@ -325,8 +328,8 @@ BK.problem({
           why: "Snapshot chung vẫn nằm trên CDN; chỉ bước xếp lại chạy theo người dùng và có thể làm ở client hoặc một service nhỏ. Feed riêng toàn phần làm mất cache dùng chung.",
         },
         {
-          t: "Chu kỳ poll thích ứng là cần gạt chi phí chính của đường thu bài.",
-          why: "Số lần fetch tỉ lệ với số nguồn chia chu kỳ; giãn nguồn nguội từ 5 lên 30 phút giảm phần lớn request mà không phạm NFR.",
+          t: "Chỉ dựng snapshot định kỳ cho feed có người đọc gần đây.",
+          why: "Lượt đọc dồn vào một phần nhỏ trong 2.000 feed. Feed không ai mở trong một giờ thì dựng snapshot khi có request đầu tiên, bớt việc của Builder và bộ nhớ Redis.",
         },
         {
           t: "Bài quá 30 ngày chuyển khỏi DB nóng, story cũ chỉ giữ metadata.",
