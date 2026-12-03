@@ -47,11 +47,11 @@ BK.topic({
         },
         {
           t: "**Ghi commit block** — chỉ transaction có commit block hợp lệ mới tính là xong.",
-          why: "Commit block đến sau các block của transaction. Checksum không khớp thì jbd2 coi như không có commit, transaction bị bỏ khi replay.",
+          why: "Commit block đến sau các block của transaction. Checksum không khớp thì jbd2 coi như không có commit, transaction bị bỏ khi replay. ext4 commit transaction đang chạy tối đa mỗi `commit` giây, mặc định 5 giây (https://docs.kernel.org/admin-guide/ext4.html).",
         },
         {
-          t: "**Checkpoint** — ghi các block đã commit về vị trí thật trong file system, rồi giải phóng chỗ trong journal.",
-          why: "ext4 commit transaction đang chạy tối đa mỗi `commit` giây, mặc định 5 giây (https://docs.kernel.org/admin-guide/ext4.html).",
+          t: "**Checkpoint** — ghi các block đã commit về vị trí thật trong file system.",
+          why: "Checkpoint bảo đảm mọi transaction và buffer của nó đã được gửi xuống đĩa; kernel cũng checkpoint khi recovery và khi resize file system (https://docs.kernel.org/filesystems/ext4/journal.html).",
         },
         {
           t: "**Replay khi mount lại** — áp lại transaction đã commit, bỏ transaction dở dang.",
@@ -88,10 +88,10 @@ BK.topic({
         },
         {
           t: "**`rename()` nguyên tử với process khác**: không lúc nào tên đích biến mất, nhưng chỉ trong cùng file system.",
-          why: "Khác mount thì `rename()` báo `EXDEV`, kể cả cùng file system mount hai nơi (https://man7.org/linux/man-pages/man2/rename.2.html). Man page không hứa gì về crash; ext4 có `auto_da_alloc` ép dữ liệu file mới xuống trước khi commit rename.",
+          why: "Khác mount thì `rename()` báo `EXDEV`, kể cả cùng file system mount hai nơi (https://man7.org/linux/man-pages/man2/rename.2.html). Man page không hứa gì về crash; ext4 có `auto_da_alloc` ép dữ liệu file mới xuống trước khi commit rename (https://docs.kernel.org/admin-guide/ext4.html).",
         },
         {
-          t: "**Xoá file đang mở**: dung lượng chưa được trả vì inode sống tới khi fd cuối cùng đóng.",
+          t: "**Xoá file đang mở**: inode và dung lượng còn tới khi fd cuối cùng đóng.",
           why: "`unlink()` chỉ xoá tên; file còn tồn tại tới khi fd cuối trỏ tới nó đóng (https://man7.org/linux/man-pages/man2/unlink.2.html). Xoá file log lớn mà process vẫn giữ fd thì đĩa chưa trống ra; restart process hoặc đóng fd mới trả chỗ.",
         },
         {

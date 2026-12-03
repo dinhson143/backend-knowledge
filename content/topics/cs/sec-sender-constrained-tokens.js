@@ -37,8 +37,8 @@ BK.topic({
           why: "`ath` là base64url của SHA-256 trên chuỗi access token, nên proof chỉ đi được với đúng token đó. Mỗi request một proof, vì `htm`, `htu`, `jti` đổi theo request.",
         },
         {
-          t: "**Resource server kiểm** — chữ ký proof, `htm`, `htu`, `iat`, `jti` chưa dùng, `ath`, và thumbprint khớp `cnf.jkt`.",
-          why: "RFC 9449 §7.1: thiếu một kiểm là không cho truy cập. Proof hỏng trả 401 với lỗi `invalid_dpop_proof` trong challenge `DPoP`.",
+          t: "**Resource server kiểm** — chữ ký proof, `htm`, `htu`, `iat` còn mới, `ath`, và thumbprint khớp `cnf.jkt`.",
+          why: "RFC 9449 §7.1: thiếu một kiểm là không cho truy cập; proof hỏng trả 401 với lỗi `invalid_dpop_proof`. Lưu `jti` để chặn proof dùng lại là tuỳ chọn (§11.1), vì nhiều server sau một endpoint không chung trạng thái.",
         },
       ],
     },
@@ -60,7 +60,7 @@ BK.topic({
             why: "RFC 8705 cho phép chứng chỉ tự ký đăng ký qua `jwks` khi không có CA (`self_signed_tls_client_auth`).",
           },
           {
-            cells: ["Điểm yếu", "Phải chống replay proof bằng `jti`, `iat` và nonce.", "Proxy kết thúc TLS làm mất chứng chỉ client."],
+            cells: ["Điểm yếu", "Phải chống replay proof bằng `iat`, nonce, và nếu được thì `jti`.", "Proxy kết thúc TLS làm mất chứng chỉ client."],
             why: "RFC 8705 để ngoài phạm vi cách proxy chuyển chứng chỉ vào app; tự chuyển qua header thì app phải chỉ tin header từ proxy. Đổi chứng chỉ làm token gắn chứng chỉ cũ hết dùng.",
           },
         ],

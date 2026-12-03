@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**ACS kiểm Response** — chữ ký, đích, audience, thời hạn, `InResponseTo`, chống replay.",
-          why: "Chi tiết từng điều kiện ở bảng ngay sau. Thiếu một điều kiện là mở đường cho assertion của SP khác hoặc assertion cũ.",
+          why: "Chữ ký chỉ chứng minh IdP đã phát assertion; các điều kiện còn lại chứng minh nó dành cho SP này, cho đúng request này và còn hạn. Thiếu một điều kiện là mở đường cho assertion của SP khác hoặc assertion cũ.",
         },
         {
           t: "**SP tạo session riêng** — từ đây request dùng cookie của SP, không gửi lại assertion.",
@@ -81,7 +81,7 @@ BK.topic({
         rows: [
           {
             cells: ["Danh tính đi dưới dạng", "Assertion XML ký bằng XML Signature.", "ID Token là JWT ký bằng JWS."],
-            why: "OIDC là lớp danh tính trên OAuth 2.0 (https://openid.net/specs/openid-connect-core-1_0.html). Xem Authentication & Authorization.",
+            why: "OIDC là lớp danh tính trên OAuth 2.0; ID Token là JWT bắt buộc ký bằng JWS (https://openid.net/specs/openid-connect-core-1_0.html). Xem Authentication & Authorization.",
           },
           {
             cells: ["Cấu hình đối tác", "Trao đổi file metadata XML có URL và chứng chỉ.", "Discovery JSON ở `/.well-known/openid-configuration`, key ở `jwks_uri`."],
@@ -110,8 +110,8 @@ BK.topic({
           why: "Ngay thư viện phổ biến cũng dính: CVE-2024-45409 của `ruby-saml` chọn sai phần tử qua XPath, ai có một tài liệu ký bởi IdP là giả được user bất kỳ (https://github.com/advisories/GHSA-jw9c-mfg7-9rx2). Bản vá: 1.12.3 và 1.17.0.",
         },
         {
-          t: "**IdP-initiated SSO** thiếu `InResponseTo`, nên dễ bị login CSRF; chỉ bật khi khách bắt buộc.",
-          why: "OWASP gọi response không được mời là kém an toàn theo thiết kế. Nếu bật: kiểm theo SAML Profiles 4.1.5, chống replay, và allowlist URL trong `RelayState` để tránh open redirect.",
+          t: "**IdP-initiated SSO** dễ bị login CSRF; chỉ bật khi khách bắt buộc.",
+          why: "Response không được mời không có `InResponseTo` để đối chiếu, nên OWASP gọi nó kém an toàn theo thiết kế. Nếu bật: kiểm theo SAML Profiles 4.1.5, chống replay, và allowlist URL trong `RelayState` để tránh open redirect.",
         },
       ],
     },
