@@ -388,6 +388,7 @@
     "content/problems/post-search.js",
     "content/problems/robinhood.js",
     "content/problems/strava.js",
+    "content/problems/instagram.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
