@@ -75,11 +75,12 @@ BK.topic({
       title: "Chạy load test an toàn và lặp lại được",
       points: [
         "**Môi trường tách riêng**, không trỏ vào production. Nếu buộc chạy trên production thì chỉ gọi API chỉ đọc.",
-        "**Kiểm tiền điều kiện trong `setup()`** và fail ngay nếu tenant thiếu dữ liệu, thay vì gửi ID giả.",
+        {
+          t: "**Kiểm tiền điều kiện trong `setup()`** và dừng test ngay nếu thiếu dữ liệu, thay vì gửi ID giả.",
+          why: "`setup()` chạy một lần trước mọi VU (https://grafana.com/docs/k6/latest/using-k6/test-lifecycle/). Gửi ID không tồn tại thì đo đường lỗi 404 rẻ, không phải đường thật.",
+        },
         "**Bí mật truyền bằng biến môi trường**, không nằm trên command line hay file kết quả.",
-        "**Cho phép bật/tắt nhóm API** và chạy thử khô (`--dry-run`) để xem cấu hình trước khi gây tải.",
-        "**Chạy từ pipeline có tham số** (môi trường, RPS), mỗi lần ra báo cáo lưu lại để so sánh.",
-        "**Kiểm kết quả theo quyền**: token thiếu quyền phải nhận 403 đúng, còn 404 luôn là lỗi của bài test.",
+        "**Chạy từ pipeline có tham số** (môi trường, RPS), mỗi lần lưu báo cáo để so sánh.",
       ],
     },
     {
