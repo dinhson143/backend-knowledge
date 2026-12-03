@@ -67,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Kiểm cả message bất đồng bộ** — consumer khai báo hình dạng event cần, producer xác minh event mình phát.",
-          why: "Pact gọi đây là message pact, cho kiến trúc tích hợp bất đồng bộ (https://docs.pact.io/getting_started/how_pact_works). Xem `event-driven-architecture`.",
+          why: "Pact gọi đây là message pact, cho kiến trúc tích hợp bất đồng bộ (https://docs.pact.io/getting_started/how_pact_works). Xem Event-Driven Architecture.",
         },
       ],
     },
@@ -81,8 +81,8 @@ BK.topic({
       "Phải bật cả 30 cùng phiên bản đúng; một service hỏng là cả bộ đỏ, chậm và khó tìm nguyên nhân.",
     ],
     [
-      "Consumer-driven contract chạy ở pipeline nào?",
-      "Consumer CI sinh pact, provider CI xác minh, bước `can-i-deploy` chặn deploy khi chưa tương thích.",
+      "Provider xoá một field response, khi nào contract test đỏ?",
+      "Chỉ khi pact của một consumer nào đó có dùng field đó. Không consumer nào dùng thì xoá an toàn.",
     ],
     [
       "Contract test bắt được lỗi gì mà unit test không?",

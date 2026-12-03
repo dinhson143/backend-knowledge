@@ -85,7 +85,7 @@ BK.topic({
     },
     {
       t: "**Khách lớn đặt cell riêng** hoặc chia trải nhiều cell.",
-      why: "Một khách vượt kích thước cell thì cell đó thành điểm nghẽn. Đặt trần kích thước cell và có đường di chuyển khách là việc của control plane (suy luận thiết kế, không phải số liệu AWS).",
+      why: "Một khách vượt kích thước cell thì cell đó thành điểm nghẽn. Đặt trần kích thước cell và di chuyển khách giữa cell là việc của control plane.",
     },
     {
       t: "**Mỗi lần gọi chéo AZ làm giảm xác suất thành công**; ưu tiên gọi trong cùng AZ.",
@@ -93,10 +93,7 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Hỏi \"nếu deploy lỗi thì bao nhiêu khách mất dịch vụ?\" rồi trả lời bằng 1/N.",
-      why: "Con số 1/N biến lập luận độ tin cậy thành thứ đo được và so sánh được giữa các thiết kế.",
-    },
+    "Hỏi \"nếu deploy lỗi thì bao nhiêu khách mất dịch vụ?\" rồi trả lời bằng 1/N.",
     "Phân biệt cell (cách ly lỗi ứng dụng, deploy) với multi-region (cách ly lỗi hạ tầng): hai cái bổ sung nhau, không thay nhau.",
   ],
   cards: [

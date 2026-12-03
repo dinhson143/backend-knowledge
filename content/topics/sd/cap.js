@@ -7,7 +7,7 @@ BK.topic({
   needs: ["replication"],
   tldr: {
     t: "Khi mạng đứt (**network partition**), hệ chọn **C** (trả dữ liệu mới nhất) hoặc **A** (luôn trả lời). Mặc định chọn A; chỉ chọn C ở chỗ sai dữ liệu là mất tiền.",
-    why: "P không phải lựa chọn: hệ nhiều máy chắc chắn có lúc mạng đứt, nên câu hỏi thật chỉ là C hay A. A là mặc định vì feed, like, profile cũ vài giây không hại ai. Đặt vé, tồn kho, thanh toán mà đọc cũ là bán trùng, mất tiền thật, nên chấp nhận từ chối request.",
+    why: "P không phải lựa chọn: hệ nhiều máy chắc chắn có lúc mạng đứt, hệ \"CA\" chỉ có khi chạy một máy. Feed, like, profile cũ vài giây không hại ai; đặt vé, tồn kho, thanh toán mà đọc cũ là bán trùng.",
   },
   story: {
     problem: "Mạng giữa các bản sao đứt, node nhận request không biết bản kia đã có ghi mới chưa.",
@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**Chọn C hoặc A** — từ chối để khỏi trả dữ liệu cũ (C), hoặc trả dữ liệu có thể cũ (A).",
-          why: "Chọn C thì có lúc hệ trả lỗi hoặc treo; chọn A thì user có thể thấy dữ liệu cũ, hoặc hai bên ghi xung đột cần merge sau. Không có lựa chọn thứ ba khi mạng còn đứt, nên thiết kế phải chọn trước cho từng loại dữ liệu.",
+          why: "Không có lựa chọn thứ ba khi mạng còn đứt, nên thiết kế phải chọn trước cho từng loại dữ liệu. Chọn A thì hai phía có thể ghi xung đột, phải merge khi mạng nối lại.",
         },
       ],
     },
@@ -42,12 +42,8 @@ BK.topic({
       title: "Nguyên lý và mở rộng của CAP",
       points: [
         {
-          t: "**Partition Tolerance** — hệ phân tán luôn phải chấp nhận mạng đứt, nên lựa chọn thật chỉ là C hay A.",
-          why: "Bỏ P là không có thật: hệ \"CA\" chỉ tồn tại khi chạy trên một máy.",
-        },
-        {
           t: "+ **Chọn theo từng phần** — cùng một hệ thống có thể chọn C cho phần này và A cho phần kia.",
-          why: "Ticketmaster dùng strong consistency khi đặt vé và availability khi xem sự kiện. Tách hai luồng thì chỉ trả giá latency và availability ở đúng chỗ cần, vì cái giá của dữ liệu cũ khác nhau theo chức năng. Số ghế trễ vài giây là vô hại; bước giữ ghế mà đọc cũ thì hai người mua trùng một ghế.",
+          why: "Ticketmaster dùng strong consistency khi đặt vé và availability khi xem sự kiện. Số ghế hiển thị trễ vài giây là vô hại; bước giữ ghế mà đọc cũ thì hai người mua trùng một ghế.",
         },
         {
           t: "+ **PACELC** — mở rộng CAP: khi không có partition (Else), vẫn phải chọn giữa Latency và Consistency.",
@@ -74,7 +70,7 @@ BK.topic({
               "Mọi lần đọc thấy lần ghi mới nhất.",
               "Số dư, đặt chỗ, tồn kho.",
             ],
-            why: "Mọi lần ghi phải được leader hoặc quorum xác nhận trước khi trả về, và lần đọc cũng đi qua đó, nên không ai đọc được bản cũ. Cái giá là latency cao hơn và mất availability khi không liên lạc đủ node. Đáng trả cho số dư hay ghế ngồi, vì đọc cũ ở đây là bán trùng.",
+            why: "Mọi lần ghi phải được leader hoặc quorum xác nhận trước khi trả về, và lần đọc cũng đi qua đó, nên không ai đọc được bản cũ. Cái giá là latency cao hơn và mất availability khi không liên lạc đủ node.",
           },
           {
             cells: [
@@ -98,7 +94,7 @@ BK.topic({
               "Sau một lúc mọi replica hội tụ về cùng dữ liệu.",
               "Like count, feed, metrics.",
             ],
-            why: "Replica nhận ghi rồi lan truyền bất đồng bộ, không ai phải chờ ai, nên ghi nhanh và hệ vẫn chạy khi mạng đứt. Like count lệch vài giây hay feed tạm thiếu một bài thì không ai nhận ra, nên đổi lấy latency thấp và availability cao là hời.",
+            why: "Replica nhận ghi rồi lan truyền bất đồng bộ, không ai phải chờ ai, nên ghi nhanh và hệ vẫn chạy khi mạng đứt.",
           },
         ],
       },
@@ -113,8 +109,8 @@ BK.topic({
   ],
   cards: [
     [
-      "Vì sao thực tế chỉ chọn giữa C và A?",
-      "Partition chắc chắn xảy ra nên P bắt buộc. Lúc đó phải chọn trả lỗi (C) hay trả dữ liệu có thể cũ (A).",
+      "PACELC thêm gì so với CAP?",
+      "Khi không có partition vẫn phải chọn latency hay consistency: đọc luôn mới nghĩa là mỗi lần ghi chờ replica xác nhận.",
     ],
     [
       "Read-your-writes là gì?",

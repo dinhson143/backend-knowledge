@@ -64,7 +64,7 @@ BK.topic({
       points: [
         {
           t: "**Ghi**: append commit log, ghi vào memtable, đầy thì flush ra **SSTable** bất biến (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
-          why: "Chỉ append tuần tự, không sửa tại chỗ, nên ghi rất nhanh. Bài storage engine nói kỹ LSM.",
+          why: "Chỉ append tuần tự, không sửa tại chỗ, nên ghi rất nhanh. Cơ chế LSM: xem Storage Engine: B-Tree, LSM, WAL.",
         },
         {
           t: "**Đọc** phải gộp memtable với nhiều SSTable; **Bloom filter** của mỗi SSTable cho bỏ qua file chắc chắn không có key.",

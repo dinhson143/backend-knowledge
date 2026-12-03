@@ -27,13 +27,16 @@ BK.topic({
       },
       {
         cells: ["Đổi tên hoặc xoá field", "Không", "Thêm field mới, giữ field cũ qua thời hạn"],
-        why: "Chạy cả hai field song song rồi gỡ cái cũ sau Sunset; đây là cùng kiểu expand/contract như đổi schema (xem deployment-safety).",
+        why: "Chạy cả hai field song song rồi gỡ cái cũ sau Sunset; đây là cùng kiểu expand/contract như đổi schema (xem Zero-downtime Deployment).",
       },
       {
         cells: ["Đổi ý nghĩa hay kiểu dữ liệu", "Không", "Ra version mới của endpoint"],
         why: "Không có cách tương thích ngược khi cùng tên mà khác nghĩa; chỉ còn tách version và chạy song song.",
       },
-      ["Thêm giá trị vào enum", "Rủi ro", "Báo client xử lý giá trị lạ"],
+      {
+        cells: ["Thêm giá trị vào enum", "Rủi ro", "Báo client xử lý giá trị lạ"],
+        why: "Client cũ `switch` hết các giá trị đã biết sẽ rơi vào nhánh lỗi khi gặp giá trị mới. Thiết kế enum từ đầu với nhánh mặc định thì thêm giá trị mới an toàn.",
+      },
     ],
   },
   points: [
@@ -51,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Cursor pagination** trả `next_cursor` mờ đục; server dùng keyset `WHERE (created_at, id) < (:a, :b)` kèm thứ tự ổn định.",
-      why: "Offset và cursor so sánh ở topic api-design. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
+      why: "Offset và cursor: xem API Design. Keyset đi thẳng vào index (https://use-the-index-luke.com/no-offset). Cursor mờ đục để đổi cách mã hoá sau này mà không phá client. Thứ tự phải duy nhất nên thêm `id` làm tie-breaker.",
     },
     {
       t: "**Link header** (`rel=\"next\"`) hoặc field trong body đều chấp nhận được; chọn một và giữ nhất quán.",
@@ -61,9 +64,6 @@ BK.topic({
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
       why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt.",
     },
-  ],
-  tips: [
-    "Hỏi \"đổi API thế nào không làm app cũ hỏng\" thì trả lời: chỉ thêm, giữ cũ qua Sunset, đo ai còn gọi.",
   ],
   cards: [
     ["Vì sao `type` ổn định hơn `title`?", "`title` là chữ cho người đọc có thể đổi; `type` là URI định danh loại lỗi mà client dựa vào."],

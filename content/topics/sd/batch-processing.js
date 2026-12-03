@@ -132,8 +132,8 @@ BK.topic({
       "Một task gánh nửa job, các task khác chờ. Sửa bằng AQE skew join, salting hoặc tách hot key.",
     ],
     [
-      "Batch khác stream ở đâu?",
-      "Batch xử lý tập dữ liệu có hạn theo chu kỳ, dễ chạy lại; stream xử lý liên tục, trễ thấp, phải giữ state.",
+      "Spark mất một partition giữa job thì làm gì?",
+      "Tính lại partition đó từ lineage (chuỗi transformation từ input), không cần chép dữ liệu trung gian sang máy khác.",
     ],
   ],
 });

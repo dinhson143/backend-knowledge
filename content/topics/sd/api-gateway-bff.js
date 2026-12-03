@@ -49,15 +49,11 @@ BK.topic({
     },
     {
       t: "**Gateway kiểm token, service kiểm quyền** từng tài nguyên (đơn 123 có thuộc user này không). Backend chỉ nhận request qua gateway.",
-      why: "Gateway không biết quan hệ dữ liệu, chỉ kiểm ở đó là lỗi IDOR. Đừng tin header chuyển tiếp chưa kiểm; chặn đường vòng bằng mTLS, private subnet (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading).",
+      why: "Gateway không biết đơn 123 thuộc ai, nên chỉ kiểm ở đó là lỗi IDOR. Chặn đường vòng vào backend bằng mTLS hoặc private subnet (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading).",
     },
     {
       t: "**External authorization (ext_authz)** — gateway tạm giữ request, hỏi một service quyết định, rồi chuyển tiếp kèm header đã chuẩn hóa.",
       why: "Service authz trả allow hoặc deny; allow thì có thể kèm header (actor, tenant, roles) để gateway gắn vào request xuống upstream. Backend khỏi tự giải JWT và RBAC. Envoy có filter này, NGINX có `auth_request` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter, https://nginx.org/en/docs/http/ngx_http_auth_request_module.html).",
-    },
-    {
-      t: "**Cache quyết định authz với TTL ngắn**, thêm kiểm trạng thái user (khoá, đổi quyền) để thu hồi có hiệu lực nhanh.",
-      why: "JWT hết hạn mới mất hiệu lực thì quá chậm, còn hỏi service mỗi request thì thêm một hop. Cache quyết định bỏ hop đó cho đa số request, đổi lại thu hồi chậm tối đa bằng TTL. Cần thu hồi nhanh hơn thì xoá cache khi quyền đổi.",
     },
     {
       t: "**API composition** — gọi đồng thời, timeout từng lời gọi, quyết định trước phần nào được thiếu.",
@@ -141,11 +137,11 @@ BK.topic({
         },
         {
           t: "**Hỏi service authz** với method, path, host, token.",
-          why: "Route public hoặc route bypass được khai báo tường minh thì bỏ qua bước này; bypass là ngoại lệ có danh sách.",
+          why: "Route public hoặc route bypass khai báo tường minh thì bỏ qua bước này. Service authz lỗi thì từ chối (fail closed): Envoy mặc định `failure_mode_allow: false`, bật `true` là cho request qua khi không ai kiểm quyền (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
         },
         {
-          t: "**Phân xử**: thiếu token 401; sai tenant, user bị khoá hoặc thiếu permission 403.",
-          why: "Permission lấy từ bảng route sang permission; user nhiều role thì hợp (union) các permission. Bảng này là contract kiểm thử được.",
+          t: "**Phân xử**: thiếu token hoặc token sai trả 401; thiếu quyền trả 403.",
+          why: "Thứ tự kiểm (tenant, user bị khoá, permission) và bảng route sang permission: xem RBAC, ABAC & ReBAC.",
         },
         {
           t: "**Allow thì gắn header đã xác thực** xuống upstream, kèm mã quyết định.",
@@ -201,8 +197,8 @@ BK.topic({
       "Timeout từng lời gọi. Phần bắt buộc lỗi thì trả lỗi; phần tuỳ chọn hết giờ thì trả một phần có đánh dấu, hoặc cache.",
     ],
     [
-      "Gateway đã kiểm token, service còn kiểm gì?",
-      "Quyền trên từng tài nguyên, và request thật sự đến từ gateway; không tin header chuyển tiếp chưa kiểm.",
+      "Service ext_authz chết thì gateway nên làm gì?",
+      "Fail closed: từ chối request. Cho qua (`failure_mode_allow: true`) nghĩa là lúc authz sập, mọi request đi xuống backend không ai kiểm quyền.",
     ],
   ],
   related: ["lb", "n-plus-one"],
