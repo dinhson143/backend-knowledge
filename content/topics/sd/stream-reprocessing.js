@@ -26,11 +26,11 @@ BK.topic({
           },
           {
             cells: ["Khôi phục savepoint", "Job Flink có state, chỉ sửa logic sau điểm chụp", "Không sửa được kết quả đã ghi trước savepoint"],
-            why: "Savepoint giữ state cùng vị trí đọc, nên job mới đi tiếp từ đó (https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/upgrading/). Bug đã làm hỏng state thì phải sửa state hoặc tính lại từ đầu.",
+            why: "Savepoint là checkpoint kích hoạt tay, giữ state cùng offset của từng source, nên job mới đi tiếp từ đó (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/). Bug đã làm hỏng state thì phải sửa state hoặc tính lại từ đầu.",
           },
           {
             cells: ["Chạy song song rồi đổi", "Đổi logic lớn, cần so kết quả, cần rollback", "Gấp đôi tài nguyên và tải lên sink trong lúc chạy"],
-            why: "Bản mới dùng group id và bảng output riêng, nên bản cũ vẫn phục vụ tới lúc đổi. Đây là cách Kappa architecture tính lại: một đường xử lý duy nhất, replay stream khi cần.",
+            why: "Kappa architecture tính lại toàn bộ bằng cách replay stream qua cùng một đường xử lý (https://learn.microsoft.com/en-us/azure/architecture/databases/guide/big-data-architectures). Chạy bản mới với group id và bảng output riêng giữ bản cũ phục vụ tới lúc đổi.",
           },
           {
             cells: ["Backfill từ kho lưu trữ", "Event cần đã quá retention của Kafka", "Hai đường code (batch và stream) dễ lệch nhau"],
@@ -49,8 +49,8 @@ BK.topic({
           why: "Retention xoá theo segment, không theo việc ai đã đọc (https://kafka.apache.org/44/configuration/topic-configs/). Thiếu một đoạn đầu thì v2 ra số khác v1 vì thiếu input, không phải vì logic.",
         },
         {
-          t: "**Deploy v2 tách biệt** — group id hoặc `application.id` mới, bảng output mới như `revenue_v2`.",
-          why: "Group mới không có offset đã commit nên đọc từ vị trí bạn chọn, và không cướp partition của v1. Output riêng giữ bảng v1 nguyên vẹn để so và để rollback.",
+          t: "**Deploy v2 tách biệt** — group id mới đọc từ đầu, bảng output mới như `revenue_v2`.",
+          why: "Group mới chưa có offset nên bắt đầu theo `auto.offset.reset`, mặc định `latest`: quên đặt `earliest` hoặc reset offset thì v2 không tính lại gì (https://kafka.apache.org/44/configuration/consumer-configs/). Output riêng giữ bảng v1 để so và rollback.",
         },
         {
           t: "**Tắt side effect của v2** — không gửi email, webhook, lệnh thanh toán khi đang tính lại.",
@@ -81,7 +81,7 @@ BK.topic({
           },
           {
             cells: ["Chạy thử trước", "Không có `--execute` thì lệnh chỉ in offset mới, không đổi gì."],
-            why: "`--dry-run` là mặc định; `--execute` mới áp dụng, `--export` ghi kế hoạch ra CSV để lưu lại offset cũ (https://kafka.apache.org/44/operations/basic-kafka-operations/).",
+            why: "`--dry-run` là mặc định; `--execute` mới áp dụng. `--export` in offset đích của kịch bản reset dưới dạng CSV, không phải offset cũ (https://kafka.apache.org/44/operations/basic-kafka-operations/).",
           },
           {
             cells: ["Kafka Streams reset tool", "Reset offset input và xoá internal topic, nhưng không đụng output topic."],
@@ -89,7 +89,7 @@ BK.topic({
           },
           {
             cells: ["Job Flink", "Reset offset của group không đổi chỗ job Flink đọc khi khôi phục."],
-            why: "Kafka source của Flink không dựa vào offset đã commit để chịu lỗi; offset commit chỉ để theo dõi tiến độ (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/). Vị trí đọc khôi phục từ checkpoint hoặc savepoint.",
+            why: "Kafka source của Flink không dựa vào offset đã commit để chịu lỗi; offset commit chỉ để theo dõi tiến độ (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/). Khi khôi phục, source đọc từ offset lưu trong checkpoint hoặc savepoint (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
           },
         ],
       },
@@ -133,7 +133,7 @@ BK.topic({
     },
     {
       t: "**Ghi lại offset trước khi tua** — lưu vị trí hiện tại để quay lại nếu chọn sai mốc.",
-      why: "`--export` của `kafka-consumer-groups.sh` ghi offset ra CSV, `--from-file` áp lại từ file đó (https://kafka.apache.org/44/operations/basic-kafka-operations/).",
+      why: "Chạy `--reset-offsets --to-current --dry-run --export` để lưu offset hiện tại ra CSV; muốn quay lại thì reset `--from-file` với file đó (https://kafka.apache.org/44/operations/basic-kafka-operations/).",
     },
   ],
   tips: [

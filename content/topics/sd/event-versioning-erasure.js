@@ -106,7 +106,7 @@ BK.topic({
         },
         {
           t: "**Xoá key** — event cũ, snapshot và cả event xoá thành không đọc được.",
-          why: "Akka gợi ý một job nền xoá key sau khi chắc event xoá đã lan, ví dụ một tuần sau. GDPR Điều 12(3) cho một tháng để trả lời yêu cầu, gia hạn thêm hai tháng nếu phức tạp (https://gdpr-info.eu/art-12-gdpr/).",
+          why: "Akka gợi ý một job nền xoá key sau khi chắc event xoá đã lan, ví dụ một tuần sau. Quyền được xoá ở GDPR Điều 17 đòi xoá không chậm trễ quá mức (https://gdpr-info.eu/art-17-gdpr/). Điều 12(3) cho một tháng để trả lời yêu cầu, gia hạn thêm hai tháng nếu phức tạp (https://gdpr-info.eu/art-12-gdpr/).",
         },
         {
           t: "**Reader trả giá trị thay thế** — key mất thì hiện \"người dùng đã xoá\", không ném lỗi.",
