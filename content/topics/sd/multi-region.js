@@ -7,7 +7,7 @@ BK.topic({
   needs: ["replication", "lb-gateway-cdn"],
   tldr: {
     t: "Multi-region để sống sót khi mất region hoặc giảm latency toàn cầu. **RPO**: mất bao nhiêu dữ liệu; **RTO**: ngừng bao lâu. Bốn mức: backup, pilot light, warm standby, active/active.",
-    why: "Gọi chéo region chậm theo khoảng cách, nên không thể đồng bộ mọi lần ghi mà vẫn nhanh. Phải chọn: ghi chờ region khác (RPO gần 0, chậm) hay bất đồng bộ (nhanh, mất vài giây dữ liệu).",
+    why: "Gọi chéo region chậm theo khoảng cách, nên không thể đồng bộ mọi lần ghi mà vẫn nhanh. Phải chọn: ghi chờ region khác (RPO gần 0, chậm) hay bất đồng bộ (nhanh, mất vài giây dữ liệu). Dự phòng trong một region theo AZ: xem High Availability & Redundancy.",
   },
   story: {
     problem: "Hệ thống 3 AZ vẫn sập khi cả region hỏng vài giờ, và dữ liệu mới nhất chỉ nằm ở đó.",

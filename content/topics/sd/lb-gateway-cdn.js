@@ -54,7 +54,7 @@ BK.topic({
         rows: [
           {
             cells: ["Load balancer", "Trước instance của **một** service", "Chia tải, bỏ instance hỏng"],
-            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB. Xem Load Balancing Algorithms. Xem LB Health Check & Outlier Detection.",
+            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB. Xem Load Balancing Algorithms. Xem LB Health Check & Outlier Detection. Xem Horizontal Scaling & Stateless Service.",
           },
           {
             cells: ["API Gateway / BFF", "Giữa **client ngoài** và service", "Routing, offloading, aggregation"],
