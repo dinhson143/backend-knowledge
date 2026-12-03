@@ -222,6 +222,7 @@
     "content/topics/arch/modular-monolith.js",
     "content/topics/arch/arch-fitness-functions.js",
     "content/topics/arch/dev-methods.js",
+    "content/topics/arch/arch-coupling-cohesion.js",
     "content/topics/dsa/bigo.js",
     "content/topics/dsa/dsa-recursion.js",
     "content/topics/dsa/ds.js",
