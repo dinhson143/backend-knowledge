@@ -56,8 +56,8 @@ BK.topic({
       why: "Thứ tự chỉ đảm bảo trong một key (SQS FIFO `MessageGroupId`, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagegroupid-property.html). Role riêng chỉ cần `SELECT`, `UPDATE`/`DELETE` trên outbox, không đụng bảng nghiệp vụ. Loại event tải khác nhau thì tách bảng outbox riêng để một loại chậm không chặn loại khác.",
     },
     {
-      t: "**Relay bằng CDC**: PostgreSQL logical decoding giải mã WAL, cần `wal_level = logical` (từ PostgreSQL 19, `replica` cũng đủ khi đã có logical slot) và **replication slot**. Debezium đọc slot, ghi Kafka.",
-      why: "WAL đã có mọi thay đổi theo thứ tự commit, nên trễ thấp, không quét bảng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Cái giá là Kafka Connect và slot phải theo dõi.",
+      t: "**Relay bằng CDC**: PostgreSQL logical decoding giải mã WAL qua **replication slot**; Debezium đọc slot, ghi Kafka.",
+      why: "Cần `wal_level = logical`; từ PostgreSQL 19, `replica` cũng đủ vì server tự nâng mức WAL khi có logical slot (https://www.postgresql.org/docs/current/runtime-config-wal.html). WAL đã có mọi thay đổi theo thứ tự commit, nên trễ thấp, không quét bảng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Cái giá là Kafka Connect và slot phải theo dõi.",
     },
     {
       t: "**Slot giữ WAL** tới khi được đọc; mặc định `max_slot_wal_keep_size = -1`, không giới hạn (https://www.postgresql.org/docs/current/runtime-config-replication.html).",
@@ -83,7 +83,7 @@ BK.topic({
     ],
     [
       "Polling relay chạy nhiều worker với `SKIP LOCKED` thì mất gì?",
-      "Thứ tự giữa các lô: hai event của cùng một đơn có thể được gửi đảo. Cần gửi theo key (Kafka key, FIFO message group) hoặc một worker cho mỗi key.",
+      "Thứ tự giữa các lô: hai event của cùng một đơn có thể bị gửi đảo. Muốn giữ thứ tự thì mỗi key chỉ do một worker gửi.",
     ],
     [
       "Connector CDC dừng 6 tiếng thì DB bị gì?",
