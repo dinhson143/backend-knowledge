@@ -10,7 +10,7 @@ BK.topic({
     why: "`a ^ a == 0` và `a ^ 0 == a`, XOR lại giao hoán, nên XOR cả dãy chỉ còn phần tử xuất hiện lẻ lần. Python tính phép bit như two's complement với vô hạn bit dấu (https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types).",
   },
   story: {
-    problem: "Code cộng hai số bằng XOR và AND chép từ Java chạy mãi không dừng trong Python khi có số âm.",
+    problem: "Code cộng hai số bằng XOR và AND chép từ Java chạy mãi không dừng trong Python với một số input âm.",
     idea: "Dùng phép bit đúng chỗ, và mô phỏng 32 bit bằng mask `0xFFFFFFFF` khi đề giả định số nguyên cố định độ rộng.",
     tradeoff: "Code bit ngắn và O(1) bộ nhớ nhưng khó đọc; cần chú thích từng biểu thức.",
   },
@@ -120,7 +120,7 @@ BK.topic({
         "**268. Missing Number** (https://leetcode.com/problems/missing-number/): XOR chỉ số với giá trị.",
         "**191. Number of 1 Bits** (https://leetcode.com/problems/number-of-1-bits/): `x & (x - 1)` hoặc `bit_count()`.",
         "**338. Counting Bits** (https://leetcode.com/problems/counting-bits/): `bits[i >> 1] + (i & 1)`.",
-        "**78. Subsets** (https://leetcode.com/problems/subsets/): duyệt mask từ 0 tới `2^n - 1`.",
+        "**78. Subsets** (https://leetcode.com/problems/subsets/): duyệt mask từ 0 tới `(1 << n) - 1`.",
         "**371. Sum of Two Integers** (https://leetcode.com/problems/sum-of-two-integers/): XOR, AND và mask 32 bit.",
       ],
     },
@@ -133,7 +133,7 @@ BK.topic({
     },
   ],
   cards: [
-    ["`x & (x - 1)` làm gì?", "Xoá bit 1 thấp nhất của x; bằng 0 khi x dương nghĩa là x là luỹ thừa của 2."],
+    ["Vì sao `x & (x - 1)` xoá bit 1 thấp nhất?", "Trừ 1 lật bit 1 thấp nhất thành 0 và các bit 0 dưới nó thành 1; AND với x xoá đúng phần đó, phần cao giữ nguyên."],
     ["Vì sao XOR cả mảng tìm được số xuất hiện một lần?", "`a ^ a = 0`, `a ^ 0 = a` và XOR giao hoán, nên mọi cặp triệt tiêu, chỉ số lẻ lần còn lại."],
     ["Vì sao `-1 >> 1` trong Python vẫn là −1?", "Dịch phải là chia cho 2 làm tròn xuống, và −1 chia 2 làm tròn xuống vẫn là −1."],
   ],
