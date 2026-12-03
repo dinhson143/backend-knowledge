@@ -86,7 +86,7 @@ BK.topic({
         },
         {
           t: "**Collector redaction là lưới cuối**: processor xoá attribute ngoài allow-list trước khi lưu.",
-          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric không nằm trong danh sách cho phép (https://opentelemetry.io/docs/security/handling-sensitive-data/). README của processor mô tả lọc theo key của attribute, cộng regex `blocked_values` cho giá trị của key được phép; message dạng chuỗi tự do không có key để lọc (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/redactionprocessor/README.md).",
+          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric không nằm trong danh sách cho phép (https://opentelemetry.io/docs/security/handling-sensitive-data/). README của processor mô tả lọc theo key của attribute, cộng regex `blocked_values` cho giá trị của key được phép. Body log chỉ được xét khi là map; message chuỗi tự do không có key để lọc (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/redactionprocessor/README.md).",
         },
       ],
     },
