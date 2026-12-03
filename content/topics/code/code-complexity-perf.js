@@ -7,7 +7,7 @@ BK.topic({
   needs: ["bigo"],
   tldr: {
     t: "**Đo trước, sửa sau**: profiler chỉ ra hàm tốn thời gian nhất, sửa đúng chỗ đó. Code chậm thường do sai cấu trúc dữ liệu hoặc I/O trong vòng lặp.",
-    why: "Đoán chỗ chậm thường sai; sửa sai chỗ làm code khó đọc mà không nhanh hơn. Đổi O(n) thành O(1) thắng mọi tinh chỉnh vi mô.",
+    why: "Đoán chỗ chậm thường sai; sửa sai chỗ làm code khó đọc mà không nhanh hơn. Với n lớn, đổi O(n) thành O(1) thường lợi hơn mọi tinh chỉnh vi mô.",
   },
   story: {
     problem: "Dev viết lại vòng lặp bằng mẹo khó đọc, API vẫn chậm vì mỗi request gọi DB 300 lần.",
@@ -31,7 +31,7 @@ BK.topic({
     },
     {
       t: "**Python 3.15 thêm `profiling.sampling`**: lấy mẫu call stack, gắn vào process đang chạy theo PID, overhead gần như không có.",
-      why: "Docs khuyên dùng profiler lấy mẫu cho hầu hết phân tích; `cProfile` thành alias của `profiling.tracing` (https://docs.python.org/3/library/profile.html).",
+      why: "Lấy mẫu đọc bộ nhớ process từ ngoài, không cần sửa hay restart process (https://docs.python.org/3/library/profiling.sampling.html). Docs khuyên `profiling.sampling` cho debug production, `profiling.tracing` cho dev và test; `cProfile` thành alias của `profiling.tracing` (https://docs.python.org/3/library/profile.html).",
     },
     {
       t: "**Đo đoạn nhỏ bằng `timeit`, lấy `min`** của nhiều lần lặp, không lấy trung bình.",
@@ -74,6 +74,6 @@ BK.topic({
   cards: [
     ["`tottime` khác `cumtime` thế nào?", "`tottime` chỉ tính thời gian trong chính hàm; `cumtime` gồm cả các hàm nó gọi."],
     ["Vì sao `timeit` nên lấy `min` thay vì trung bình?", "Số nhỏ nhất gần tốc độ thật; số lớn hơn thường do process khác chen vào."],
-    ["Cần thêm bớt ở đầu danh sách liên tục thì dùng gì?", "`collections.deque`: O(1) ở hai đầu; `list.pop(0)` là O(n)."],
+    ["Profiler cho thấy 90% thời gian ở truy vấn DB lặp trong vòng for; sửa gì trước?", "Gộp N+1 query thành một truy vấn; bỏ I/O lặp lợi hơn mọi tối ưu CPU trong vòng lặp."],
   ],
 });
