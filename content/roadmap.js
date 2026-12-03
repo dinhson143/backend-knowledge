@@ -102,8 +102,8 @@ window.ROADMAP = [
     ] },
   { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR, trình bày sâu một dự án đã làm có trade-off và số liệu, và biết mỗi vòng phỏng vấn chấm gì theo cấp độ.", parallel: true,
     parts: [
-      { id: "beh.stories", title: "Câu chuyện của bạn", topics: ["beh-star-stories", "beh-common-questions", "beh-project-deep-dive", "beh-ai-questions"] },
-      { id: "beh.process", title: "Quy trình & cấp độ", topics: ["beh-interview-process", "beh-recruiter-screen", "beh-self-intro", "beh-senior-signals", "beh-offer-negotiation"] },
+      { id: "beh.stories", title: "Câu chuyện của bạn", topics: ["beh-star-stories", "beh-common-questions", "beh-project-deep-dive", "beh-ai-questions", "beh-cross-functional", "beh-mentoring"] },
+      { id: "beh.process", title: "Quy trình & cấp độ", topics: ["beh-interview-process", "beh-recruiter-screen", "beh-self-intro", "beh-senior-signals", "beh-hiring-manager", "beh-offer-negotiation"] },
       { id: "beh.hard", title: "Tình huống khó", topics: ["beh-influence-disagreement", "beh-prioritization", "beh-failure-stories"] },
     ] },
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
