@@ -112,7 +112,7 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         "**Sai chiều so sánh**: `<` hay `<=` quyết định phần tử bằng nhau có được tính là \"lớn hơn\" không; đọc lại đề.",
-        "**Quên xử lý phần còn lại** trong stack cuối vòng: đó là phần tử không có đáp án; gán mặc định hoặc thêm phần tử canh như cột 0.",
+        { t: "**Quên xử lý phần còn lại** trong stack cuối vòng.", why: "Đó là các phần tử không có đáp án: gán giá trị mặc định, hoặc thêm phần tử canh ở cuối như cột 0." },
       ],
     },
   ],
