@@ -361,6 +361,7 @@
     "content/problems/job-scheduler.js",
     "content/problems/video-platform.js",
     "content/problems/online-judge.js",
+    "content/problems/calendar-booking.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
