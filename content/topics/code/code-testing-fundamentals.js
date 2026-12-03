@@ -120,6 +120,6 @@ BK.topic({
   cards: [
     ["Stub khác mock ở đâu?", "Stub trả câu đóng sẵn để vào một nhánh; mock mang kỳ vọng về lời gọi, không khớp thì fail."],
     ["Vì sao ưu tiên fake hơn mock?", "Fake hành xử như đồ thật nên test kiểm state; mock buộc test vào cài đặt."],
-    ["Vì sao không dồn hết vào e2e test?", "Chậm, dễ flaky, và khi đỏ khó biết hỏng ở đâu; Google thấy flaky gần 1% là test bắt đầu mất giá trị. Cách xử lý: xem Test flaky: tìm gốc và xử lý."],
+    ["Vì sao không dồn hết vào e2e test?", "Chậm, dễ flaky, và khi đỏ khó biết hỏng ở đâu; Google thấy flaky gần 1% là test mất giá trị. Xem Test flaky: tìm gốc và xử lý."],
   ],
 });
