@@ -174,6 +174,8 @@
     "content/topics/lld/lld-elevator.js",
     "content/topics/lld/lld-connect-four.js",
     "content/topics/lld/lld-file-system.js",
+    "content/topics/lld/lld-rate-limiter.js",
+    "content/topics/lld/lld-logging-service.js",
     "content/topics/lld/mc-machine-coding-round.js",
     "content/topics/cs/net-url-to-page.js",
     "content/topics/beh/beh-star-stories.js",
