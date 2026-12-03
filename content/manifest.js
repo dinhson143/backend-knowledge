@@ -91,6 +91,7 @@
     "content/topics/sd/vector-search.js",
     "content/topics/sd/graph-db.js",
     "content/topics/sd/deployment-safety.js",
+    "content/topics/sd/graceful-shutdown-drain.js",
     "content/topics/sd/feature-flags.js",
     "content/topics/sd/canary-analysis.js",
     "content/topics/sd/sync-vs-async-comm.js",
