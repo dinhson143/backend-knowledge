@@ -250,7 +250,6 @@ BK.problem({
           t: "Không stream từng điểm; tải lên một lần khi kết thúc.",
           why: "Peak 10 triệu điểm/s rút còn vài nghìn lần tải lên mỗi giây. Xem Scaling Writes.",
         },
-        "Tuyến thô vào object storage, Activity DB chỉ giữ tóm tắt và polyline rút gọn.",
         {
           t: "Chia sẻ trực tiếp gửi chunk 30 giây, chỉ khi người chạy bật.",
           why: "Bạn bè xem vị trí trễ 30 giây vẫn ổn. Server giữ vị trí mới nhất trong cache có TTL, không ghi từng chunk vào DB.",

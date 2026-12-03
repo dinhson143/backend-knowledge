@@ -3,7 +3,7 @@ BK.problem({
   level: 2,
   title: "Instagram",
   hi: "instagram",
-  summary: "Đăng ảnh và video, follow, xem feed dưới 500ms; trọng tâm là đường đi của media và feed hybrid cho celebrity.",
+  summary: "Đăng ảnh và video, follow, xem feed dưới 500ms; trọng tâm là đường đi của media từ upload tới CDN; cơ chế feed dùng lại đề News Feed.",
   topics: ["pattern-blobs", "upload-resumable", "pattern-long-tasks", "cdn-cache-ops", "pattern-scaling-reads", "sec-file-upload", "caching"],
   fr: [
     "Đăng bài gồm ảnh hoặc video kèm caption",
@@ -20,7 +20,7 @@ BK.problem({
       why: "Gửi ảnh gốc 8 MB cho ô feed rộng vài trăm pixel phí băng thông và chậm. Dẫn tới media pipeline tạo nhiều kích cỡ, phục vụ qua CDN.",
     },
     {
-      t: "Bài mới vào feed follower trong vài chục giây (eventual consistency)",
+      t: "Bài mới vào feed follower trong vài phút (eventual consistency)",
       why: "Người đăng không cần follower thấy bài tức thì. Nhờ vậy xử lý ảnh và fan-out chạy async, request đăng bài trả lời ngay.",
     },
     {
@@ -181,17 +181,6 @@ BK.problem({
       },
     },
     {
-      q: "Feed cho người follow celebrity hàng trăm triệu follower?",
-      bad: "Fan-out on write cho mọi tác giả.",
-      good: "Fan-out on read: dựng feed lúc mở app.",
-      great: "Hybrid: user thường fan-out on write, celebrity kéo lúc đọc rồi gộp.",
-      why: {
-        bad: "Một bài celebrity là hàng trăm triệu lần ghi feed, chiếm hết worker và kéo trễ feed của mọi người.",
-        good: "Không có ghi phí, nhưng mỗi lần mở feed phải query bài của hàng trăm người rồi sort. Ở 116.000 lần đọc/s thì không giữ được 500ms.",
-        great: "Celebrity ít nhưng bài của họ được đọc rất nhiều, nên cache list bài mới của họ và gộp lúc đọc là rẻ. Ngưỡng celebrity, backfill khi follow mới: xem News Feed (Facebook).",
-      },
-    },
-    {
       q: "Xoá bài hoặc tài khoản private: ảnh trên CDN thì sao?",
       bad: "URL ảnh công khai, xoá file ở storage là xong.",
       good: "Key ảnh khó đoán, xoá bài thì invalidate CDN.",
@@ -224,8 +213,7 @@ BK.problem({
       title: "Băng thông ảnh và feed dựng sẵn",
       angle: "Từ đúng sang nhanh: tải lớn nhất là byte ảnh và lượt đọc feed, không phải lượt đăng bài.",
       points: [
-        "Ảnh phục vụ qua CDN với key bất biến và TTL dài; origin chỉ thấy cache miss.",
-        "Tạo sẵn vài kích cỡ và WebP; client chọn bản khớp màn hình.",
+        "Ảnh tạo sẵn vài kích cỡ, phục vụ qua CDN với key bất biến; origin chỉ thấy cache miss.",
         {
           t: "Precompute feed thành sorted set post id; celebrity kéo lúc đọc.",
           why: "Cách dựng và giới hạn feed đã có ở News Feed (Facebook). Điểm riêng ở đây: fan-out chỉ chạy khi bài đã `ready`.",
@@ -261,7 +249,6 @@ BK.problem({
           why: "Re-encode tạo file mới từ pixel đã giải mã, nên phần lạ gắn trong file gốc khó đi tiếp tới người xem. Xem Kiểm và phục vụ file không tin cậy.",
         },
         "Xoá metadata EXIF như toạ độ GPS khỏi các bản phục vụ công khai.",
-        "Tài khoản private dùng signed URL hoặc signed cookie hạn ngắn; bucket chỉ mở cho CDN.",
         "Đo thời gian từ upload tới `ready` và tỉ lệ cache hit của CDN, đặt cảnh báo cho cả hai.",
       ],
     },
