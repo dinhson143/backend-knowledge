@@ -74,7 +74,7 @@ BK.topic({
           why: "Kích thước buffer mặc định lấy theo `blksize` của file nếu có (https://docs.python.org/3/library/io.html).",
         },
         {
-          t: "**io_uring gom nhiều I/O vào một lần vào kernel**: app ghi yêu cầu vào ring buffer chung, kernel đọc ra và trả kết quả qua ring khác.",
+          t: "**io_uring gom nhiều I/O**: app ghi yêu cầu vào ring buffer chung, kernel đọc ra và trả kết quả qua ring khác.",
           why: "Mỗi mục trong submission queue tương đương một syscall nhưng không phải vào kernel từng lần (https://man7.org/linux/man-pages/man7/io_uring.7.html). Cách nhẹ hơn: `writev` ghi nhiều buffer, `sendmmsg` gửi nhiều message trong một lời gọi.",
         },
         {
