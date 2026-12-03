@@ -10,7 +10,7 @@ BK.topic({
   needs: ["py-typing"],
   tldr: {
     t: "**Variance** cho biết `Box[Circle]` có thay được `Box[Shape]` không. `list` là **invariant** vì sửa được; `Sequence` là **covariant** vì chỉ đọc. Bound và constraint giới hạn kiểu mà type parameter nhận.",
-    why: "Generic do người dùng định nghĩa mặc định invariant; container bất biến như `Sequence`, `FrozenSet` là covariant (https://typing.python.org/en/latest/reference/generics.html). Cú pháp PEP 695 để type checker tự suy ra variance theo cách class dùng type parameter (https://peps.python.org/pep-0695/).",
+    why: "Generic khai bằng `TypeVar` không ghi variance thì invariant; container bất biến như `Sequence`, `FrozenSet` là covariant (https://typing.python.org/en/latest/reference/generics.html). Cú pháp PEP 695 để type checker tự suy ra variance theo cách class dùng type parameter (https://peps.python.org/pep-0695/).",
   },
   story: {
     problem: "Hàm nhận `list[Shape]` append một `Shape` vào list circle của bên gọi; code sau gọi `.r` và nổ `AttributeError`.",
@@ -21,7 +21,7 @@ BK.topic({
     head: ["Variance", "Nghĩa", "Ví dụ"],
     rows: [
       {
-        cells: ["Invariant", "Chỉ nhận đúng `X[Shape]`, không nhận `X[Circle]`.", "`list`, `dict`, generic tự viết"],
+        cells: ["Invariant", "Chỉ nhận đúng `X[Shape]`, không nhận `X[Circle]`.", "`list`, generic khai bằng `TypeVar` thường"],
         why: "Nếu `list[Circle]` gán được cho `list[Shape]`, hàm nhận nó có thể append một `Shape` và phá kiểu của list gốc (https://typing.python.org/en/latest/reference/generics.html).",
       },
       {
@@ -37,7 +37,7 @@ BK.topic({
   points: [
     {
       t: "**Tham số chỉ đọc dùng `Sequence`** — nhận `Sequence[Shape]` thay vì `list[Shape]` để bên gọi truyền được `list[Circle]`, `tuple`.",
-      why: "`Sequence` covariant nên checker chấp nhận list của lớp con. Kiểu trả về thì ngược lại: trả kiểu cụ thể như `list[T]` để bên gọi dùng được đủ method.",
+      why: "`Sequence` covariant nên checker chấp nhận list của lớp con. Quy ước thực hành: kiểu trả về thì ngược lại, trả kiểu cụ thể như `list[T]` để bên gọi dùng được đủ method.",
     },
     {
       t: "**Bound** — `def biggest[T: Shape](xs: Sequence[T]) -> T` nhận mọi lớp con của `Shape` và trả đúng lớp đó.",
@@ -112,7 +112,10 @@ BK.topic({
           "def apply(fn: Callable[[Circle], float], c: Circle) -> float:",
           "    return fn(c)",
           "",
-          ["print(apply(Shape.area, Circle(1)))", "→ `0.0`: hàm nhận `Shape` thay được hàm nhận `Circle` (contravariant)."],
+          "def describe(s: Shape) -> float:",
+          "    return s.area()",
+          "",
+          ["print(apply(describe, Circle(1)))", "→ `3.14`: hàm nhận `Shape` thay được hàm nhận `Circle` (contravariant)."],
         ],
       },
     },
