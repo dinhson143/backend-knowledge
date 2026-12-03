@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Stored", "Lưu trong database, ví dụ comment, rồi trả cho mọi người xem.", "Có, nằm trong dữ liệu đã lưu."],
-        why: "Payload nằm sẵn trong dữ liệu đã lưu nên chạy với mọi người mở trang, không cần dụ từng người mở link (https://community.owasp.org/Types_of_Cross-Site_Scripting).",
+        why: "Payload chạy với mọi người mở trang, không cần dụ từng người mở link (https://community.owasp.org/Types_of_Cross-Site_Scripting).",
       },
       {
         cells: ["Reflected", "Nằm trong request, server phản chiếu ngay vào response.", "Có, trong request đó."],

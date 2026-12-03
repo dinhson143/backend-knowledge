@@ -77,7 +77,7 @@ BK.topic({
         },
         {
           t: "**Dấu hiệu**: thêm thread mà throughput không tăng, dù các thread không chia sẻ biến nào về logic.",
-          why: "Dấu hiệu này suy ra từ cơ chế: mỗi lần ghi buộc core khác nạp lại line, nên các thread chờ nhau như dùng chung một biến. Điều kiện gây hại: nhiều CPU truy cập và có ít nhất một lần ghi; ví dụ trong kernel là vài biến global 4 byte gom chung một line (https://docs.kernel.org/kernel-hacking/false-sharing.html).",
+          why: "Mỗi lần ghi buộc core khác nạp lại line, nên các thread chờ nhau như dùng chung một biến. Điều kiện gây hại: nhiều CPU truy cập và có ít nhất một lần ghi; ví dụ trong kernel là vài biến global 4 byte gom chung một line (https://docs.kernel.org/kernel-hacking/false-sharing.html).",
         },
         {
           t: "**Tìm bằng `perf c2c`**: lệnh chỉ ra cache line bị tranh nhiều nhất, kèm hàm và offset.",
