@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**Eval** trước mỗi lần đổi prompt, model hay cách chunk: bộ câu hỏi cố định, chấm groundedness và relevance.",
-          why: "Eval kiểm output theo tiêu chí bạn đặt, bắt regression khi đổi model (https://developers.openai.com/api/docs/guides/evals).",
+          why: "Chấm riêng retrieval và câu trả lời cuối, ghi lại tham số cùng kết quả để so giữa các lần đổi (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
         },
         {
           t: "Gọi model là lời gọi sync chậm, có thể quá tải: đặt timeout, retry có backoff, rate limit theo user, queue cho việc chạy nền.",

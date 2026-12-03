@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       t: "**Tài liệu trạng thái sự cố** nhiều người cùng sửa, tin quan trọng ở đầu. **Bàn giao** chỉ xong khi người nhận xác nhận rõ.",
-      why: "Mẫu tài liệu cho nhiều người sửa cùng lúc, tin quan trọng ở đầu, và được giữ lại cho phân tích postmortem; người giao xác nhận người nhận đã nhận lệnh (https://sre.google/sre-book/managing-incidents/).",
+      why: "Tài liệu được giữ lại làm nguồn cho postmortem. Bàn giao ngầm để hai người cùng tưởng người kia đang chỉ huy (https://sre.google/sre-book/managing-incidents/).",
     },
     {
       t: "**Postmortem không đổ lỗi** ghi tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo; nhìn nguyên nhân góp phần, không nhìn cá nhân.",
@@ -59,17 +59,14 @@ BK.topic({
     },
     {
       t: "**Ngưỡng viết postmortem** đặt trước: ngừng hoặc suy giảm quá ngưỡng, mất dữ liệu, on-call can thiệp, xử lý lâu, giám sát lỗi.",
-      why: "Postmortem chưa được review coi như không tồn tại; bản nháp gửi cho nhóm kỹ sư cấp cao kiểm tra đầy đủ, và ngưỡng phải định nghĩa trước khi sự cố xảy ra (https://sre.google/sre-book/postmortem-culture/).",
+      why: "Postmortem chưa được review coi như không tồn tại; bản nháp gửi kỹ sư cấp cao kiểm tra đầy đủ (https://sre.google/sre-book/postmortem-culture/).",
     },
   ],
   tips: [
-    {
-      t: "Trả lời \"15 phút đầu\" theo thứ tự: tuyên bố và giao vai, giảm thiểu, kiểm tra thay đổi gần đây, rồi tìm gốc.",
-      why: "Mục tiêu đầu tiên là dừng thiệt hại, không phải hiểu nguyên nhân. Giao vai trước để mọi người không làm chồng chéo, và thay đổi gần đây là chỗ khởi đầu hiệu quả (https://sre.google/sre-book/effective-troubleshooting/).",
-    },
+    "Trả lời \"15 phút đầu\" theo thứ tự: tuyên bố và giao vai, giảm thiểu, kiểm tra thay đổi gần đây, rồi tìm gốc.",
   ],
   cards: [
-    ["Sự cố lúc 2h sáng: 15 phút đầu làm gì?", "Tuyên bố sự cố, chỉ định chỉ huy và nhóm sửa, giảm thiểu tác động, rồi kiểm tra thay đổi gần đây."],
+    ["Vì sao chỉ nhóm Operations được sửa hệ thống trong sự cố?", "Chặn freelancing: thay đổi không phối hợp có thể làm sự cố tệ hơn, và không ai biết thay đổi nào gây ra hiệu ứng."],
     ["Postmortem tốt có gì?", "Tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo; không đổ lỗi và có người review."],
     ["Khi nào tuyên bố sự cố?", "Cần đội thứ hai, khách hàng thấy lỗi, hoặc một giờ phân tích vẫn chưa giải được."],
   ],

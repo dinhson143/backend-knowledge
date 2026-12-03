@@ -7,7 +7,7 @@ BK.topic({
   needs: ["streams", "sharding"],
   tldr: {
     t: "Kafka là **distributed commit log**: producer append vào partition, consumer tự đọc theo offset. Dữ liệu bền, đọc lại được. Thứ tự chỉ đảm bảo **trong một partition**.",
-    why: "Producer chỉ append vào cuối file và consumer chỉ giữ một con số offset, nên broker không phải xoá hay đánh dấu từng message, và mỗi consumer group đọc độc lập. Kafka scale bằng cách thêm partition. Thứ tự chỉ định nghĩa được bên trong một partition, vì hai partition trên hai broker khác nhau không có đồng hồ chung để so thứ tự.",
+    why: "Broker không xoá hay đánh dấu từng message vì consumer chỉ giữ offset, nên mỗi consumer group đọc độc lập. Hai partition là hai log riêng, không có thứ tự chung.",
   },
   story: {
     problem: "Queue thường xoá message sau khi đọc, nên consumer thứ hai hay consumer cần replay sau bug không còn gì để đọc.",
@@ -26,7 +26,7 @@ BK.topic({
               "Một server Kafka; cluster gồm nhiều broker.",
               "Mỗi partition có một leader nằm trên đúng một broker.",
             ],
-            why: "Rải đều leader của các partition trên nhiều broker giúp chia tải, vì mọi ghi và đọc của một partition đều đi qua leader. Dồn leader vào một broker thì broker đó thành bottleneck dù cluster có 10 node.",
+            why: "Mặc định mọi ghi và đọc của một partition đi qua leader, nên leader dồn vào một broker thì broker đó thành bottleneck.",
           },
           {
             cells: [
@@ -34,7 +34,7 @@ BK.topic({
               "Kênh logic theo loại event, ví dụ `orders`, `clicks`.",
               "Topic chỉ là tên gom các partition cùng loại event.",
             ],
-            why: "Consumer subscribe theo topic, còn dữ liệu thật nằm trong các partition bên dưới. Vì vậy mọi quyết định về thứ tự và song song đều là quyết định ở mức partition, không phải mức topic.",
+            why: "Dữ liệu thật nằm trong các partition, nên thứ tự và song song đều quyết định ở mức partition.",
           },
           {
             cells: [
@@ -42,7 +42,7 @@ BK.topic({
               "Log append-only có thứ tự, là đơn vị song song của Kafka.",
               "Số partition chặn trên số consumer đọc song song trong một group.",
             ],
-            why: "Topic có 12 partition thì tối đa 12 consumer cùng làm việc, vì mỗi partition chỉ giao cho một consumer trong group để giữ thứ tự. Consumer thứ 13 không có partition nào để nhận. Share group (\"Kafka Queues\", KIP-932, sẵn sàng production từ Kafka 4.2) cho nhiều consumer cùng đọc một partition và ack từng record. Đổi lại, record có thể được giao không theo thứ tự, nhất là khi giao lại (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/ · KIP-932: https://cwiki.apache.org/confluence/display/KAFKA/KIP-932%3A+Queues+for+Kafka).",
+            why: "Mỗi partition chỉ giao cho một consumer trong group để giữ thứ tự, nên 12 partition thì consumer thứ 13 ngồi chơi. Share group (KIP-932, production-ready từ Kafka 4.2) cho nhiều consumer đọc chung partition và ack từng record, đổi lại mất thứ tự (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/).",
           },
           {
             cells: [
@@ -58,7 +58,7 @@ BK.topic({
               "Bên ghi message, mỗi message gồm key và value.",
               "Cùng key thì cùng partition, theo công thức `hash(key) % N`.",
             ],
-            why: "Cùng key luôn rơi vào cùng partition nên giữ được thứ tự theo key: partitioner tính hash của key (murmur2) rồi chia lấy dư cho số partition. Hệ quả là đổi N thì kết quả phép chia đổi, và key cũ chạy sang partition khác.",
+            why: "Partitioner mặc định băm key bằng murmur2 rồi chia lấy dư cho N, nên đổi N thì key cũ chạy sang partition khác.",
           },
           {
             cells: [
@@ -66,7 +66,7 @@ BK.topic({
               "Nhóm consumer chia nhau các partition của một topic.",
               "Mỗi partition chỉ một consumer trong group đọc.",
             ],
-            why: "Đây là consumer group cổ điển: hai consumer cùng group đọc chung một partition sẽ giành nhau message và phá thứ tự. Mỗi group có offset riêng, nên analytics và notification đọc cùng topic mà không ảnh hưởng nhau.",
+            why: "Hai consumer cùng group đọc chung một partition sẽ giành message và phá thứ tự.",
           },
           {
             cells: [
@@ -82,7 +82,7 @@ BK.topic({
               "Quản lý metadata của cluster và bầu leader cho partition.",
               "KRaft production-ready từ Kafka 3.3; Kafka 4.0 bỏ hẳn ZooKeeper.",
             ],
-            why: "KRaft đưa metadata vào một log Raft nội bộ của Kafka, nên failover controller nhanh hơn và cluster chịu được hàng triệu partition. ZooKeeper là hệ thống riêng phải vận hành song song và giới hạn số partition, vì metadata load chậm khi failover.",
+            why: "KRaft giữ metadata trong một log Raft nội bộ thay cho ZooKeeper, nên bớt một hệ thống phải vận hành song song.",
           },
         ],
       },
@@ -94,11 +94,11 @@ BK.topic({
       points: [
         {
           t: "**Chọn partition** — có key thì `hash(key) % N`; không key thì sticky partitioner.",
-          why: "Chọn key chính là chọn đơn vị được giữ thứ tự, ví dụ orderId hoặc userId: các event của một order luôn đúng thứ tự. Sticky partitioner lấp đầy một batch cho một partition rồi mới đổi sang partition khác, nên batch to hơn thay vì rải từng message.",
+          why: "Chọn key là chọn đơn vị giữ thứ tự, ví dụ orderId. Sticky partitioner lấp đầy batch cho một partition rồi mới đổi, nên batch to hơn.",
         },
         {
           t: "**Gom batch và nén** — producer gom message thành batch rồi nén trước khi gửi.",
-          why: "Producer gom theo `linger.ms` và `batch.size`, rồi nén bằng lz4 hoặc zstd, nên throughput cao. Gửi 500 message trong một batch rẻ hơn nhiều so với 500 request, vì mỗi request mạng có chi phí cố định. Nén cả batch cho tỉ lệ cao vì các message JSON giống nhau.",
+          why: "Producer gom theo `linger.ms` và `batch.size`, rồi nén bằng lz4 hoặc zstd. Một request chở 500 message rẻ hơn 500 request, và JSON giống nhau nên nén cả batch được tỉ lệ cao.",
         },
         {
           t: "**Gửi kèm producer ID và sequence** — idempotent producer nhờ đó không tạo bản trùng khi retry.",
@@ -106,15 +106,15 @@ BK.topic({
         },
         {
           t: "**Leader append vào log** — leader ghi message tuần tự vào cuối log qua page cache.",
-          why: "Ghi tuần tự vào cuối file rẻ hơn ghi ngẫu nhiên nhiều bậc, và OS gom ghi qua page cache thay vì fsync từng message. Kafka mặc định không fsync mỗi message, nên độ bền không đến từ đĩa mà từ bước kế tiếp.",
+          why: "Kafka mặc định không fsync từng message mà để OS flush từ page cache, nên độ bền đến từ replication ở bước kế.",
         },
         {
           t: "**Follower kéo về bản sao** — mỗi follower fetch dữ liệu từ leader và giữ một bản sao.",
-          why: "Một máy mất điện không làm mất dữ liệu đã có trên replica khác: độ bền của Kafka dựa vào **replication**, không dựa vào fsync. Follower nào kéo không kịp trong `replica.lag.time.max.ms` bị loại khỏi ISR, để ISR luôn là tập replica đáng tin.",
+          why: "Máy mất điện không làm mất dữ liệu đã có trên replica khác: độ bền dựa vào **replication**, không dựa vào fsync.",
         },
         {
           t: "**Ack về producer theo `acks`** — leader trả ack: không chờ, chờ leader ghi, hoặc chờ đủ ISR ghi.",
-          why: "`acks` là chỗ đổi latency lấy độ bền: ack càng sớm thì càng nhanh nhưng càng dễ mất message khi leader chết. Chọn mức theo giá trị của message; bảng acks bên dưới nêu từng mức mất message trong tình huống nào.",
+          why: "Ack càng sớm càng nhanh nhưng càng dễ mất message khi leader chết.",
         },
       ],
       table: {
@@ -126,7 +126,7 @@ BK.topic({
               "Producer không chờ phản hồi nào.",
               "Mất message khi có lỗi bất kỳ, nên chỉ hợp metrics không quan trọng.",
             ],
-            why: "Broker lỗi, mạng rớt hay leader đổi đều làm mất message mà producer không biết để retry, vì producer gửi xong là coi như thành công. Đổi lại latency thấp nhất, hợp metrics mà mất vài điểm không sao.",
+            why: "Producer gửi xong là coi như thành công, nên broker lỗi hay leader đổi thì mất message mà không biết để retry.",
           },
           {
             cells: [
@@ -134,7 +134,7 @@ BK.topic({
               "Leader ghi xong vào log của mình.",
               "Mất message nếu leader chết trước khi follower kịp kéo.",
             ],
-            why: "Message đã ack vẫn có thể biến mất, vì leader ack ngay khi ghi vào log của mình, trước khi follower fetch. Leader chết đúng lúc đó thì follower được bầu lên không có message, và leader cũ quay lại bị truncate theo leader mới.",
+            why: "Leader ack trước khi follower fetch. Leader chết lúc đó thì leader mới không có message, và leader cũ quay lại bị truncate theo leader mới.",
           },
           {
             cells: [
@@ -142,7 +142,7 @@ BK.topic({
               "Đủ số replica in-sync đã ghi xong.",
               "Bền nhất; ISR quá ít thì producer bị từ chối ghi.",
             ],
-            why: "Một broker chết vẫn còn bản sao có message, vì ack chỉ trả về khi mọi replica trong ISR đã ghi và ISR phải có ít nhất 2 replica. RF=3 với min ISR=2 cho phép mất 1 broker mà vẫn ghi được. Mất 2 thì ISR còn 1, nhỏ hơn 2, nên broker từ chối ghi (`NotEnoughReplicas`) để không ack thứ chỉ nằm trên một máy. Chuẩn là replication.factor=3.",
+            why: "RF=3 với min ISR=2 cho phép mất 1 broker mà vẫn ghi. Mất 2 thì ISR còn 1, broker trả `NotEnoughReplicas` thay vì ack thứ chỉ nằm trên một máy.",
           },
         ],
       },
@@ -158,11 +158,11 @@ BK.topic({
         },
         {
           t: "**Poll theo batch** — consumer kéo (pull) một batch message về và tự quyết định khi nào commit offset.",
-          why: "Consumer tự điều tốc theo sức xử lý thay vì bị broker đẩy ngập, vì nó là bên kéo. Offset do consumer commit, nên thời điểm commit quyết định delivery semantics ở bước kế.",
+          why: "Consumer là bên kéo nên tự điều tốc theo sức xử lý, không bị broker đẩy ngập.",
         },
         {
           t: "**Xử lý rồi commit offset** — commit trước khi xử lý cho at-most-once, sau khi xử lý cho at-least-once.",
-          why: "Crash giữa hai việc này là chỗ hai kiểu khác nhau: commit trước thì mất message, commit sau thì xử lý lại. Mục Delivery semantics bên dưới nêu đủ ba kiểu.",
+          why: "Crash giữa hai việc: commit trước thì mất message, commit sau thì xử lý lại.",
         },
       ],
     },
@@ -171,15 +171,15 @@ BK.topic({
       points: [
         {
           t: "**Rebalance** — khi consumer vào, ra hoặc chết, group chia lại partition.",
-          why: "Consumer chết được nhận ra qua mất heartbeat. Protocol cũ (eager) là stop-the-world: mọi consumer nhả hết partition rồi mới nhận lại, vì group coordinator phải đảm bảo không partition nào có hai chủ cùng lúc. Cooperative rebalancing và protocol mới KIP-848 (Kafka 4.0) chỉ thu hồi các partition thực sự phải chuyển, nên consumer khác vẫn làm việc trong lúc chia lại.",
+          why: "Protocol eager là stop-the-world: mọi consumer nhả hết partition rồi mới nhận lại. Cooperative rebalancing và protocol mới KIP-848 (Kafka 4.0) chỉ thu hồi partition phải chuyển, consumer khác vẫn chạy.",
         },
         {
           t: "**Consumer lag** — offset cuối của partition trừ offset consumer đã commit.",
-          why: "Đây là metric quan trọng nhất để autoscale và cảnh báo. Lag cho biết consumer có theo kịp producer không, điều CPU hay số request không cho biết, vì nó đo trực tiếp số message đang chờ. Lag tăng đều nghĩa là consumer chậm hơn tốc độ ghi, cần thêm consumer hoặc tối ưu xử lý.",
+          why: "Lag đo trực tiếp số message đang chờ, điều CPU hay số request không cho biết. Lag tăng đều nghĩa là consumer chậm hơn tốc độ ghi.",
         },
         {
           t: "**Nhiều group cùng đọc một topic** — analytics, search indexer và notification đọc cùng event.",
-          why: "Fan-out gần như miễn phí: thêm một group mới chỉ là thêm một người đọc file, broker không phải nhân bản message, vì message không bị xoá khi đọc và mỗi group có offset riêng. Chi phí chủ yếu là băng thông đọc, thường được phục vụ từ page cache.",
+          why: "Message không bị xoá khi đọc và mỗi group có offset riêng, nên thêm group không nhân bản message; chi phí chủ yếu là băng thông đọc, thường phục vụ từ page cache.",
         },
       ],
     },
@@ -195,7 +195,7 @@ BK.topic({
               "Commit offset **trước**, rồi mới xử lý.",
               "Crash giữa chừng thì mất message.",
             ],
-            why: "Offset đã commit trước khi xử lý, nên khi consumer crash giữa chừng và khởi động lại, nó đọc tiếp từ sau message đó và message không bao giờ được xử lý.",
+            why: "Consumer khởi động lại đọc tiếp từ sau message đó, nên message không bao giờ được xử lý.",
           },
           {
             cells: [
@@ -203,7 +203,7 @@ BK.topic({
               "Xử lý xong **rồi** mới commit offset.",
               "Crash trước khi commit thì xử lý lại, nên consumer phải idempotent.",
             ],
-            why: "Không mất message nhưng có thể trùng: crash giữa \"xử lý xong\" và \"commit\" làm consumer mới đọc lại từ offset cũ và xử lý lần hai. Vì vậy consumer phải idempotent, ví dụ upsert hoặc dedupe theo event ID.",
+            why: "Crash giữa \"xử lý xong\" và \"commit\" làm consumer mới đọc lại từ offset cũ. Dedupe bằng upsert hoặc event ID.",
           },
           {
             cells: [
@@ -211,7 +211,7 @@ BK.topic({
               "Idempotent producer + transaction (đọc, xử lý, ghi trong Kafka), hoặc at-least-once + dedupe.",
               "Chỉ đúng trong phạm vi Kafka; ghi ra hệ thống ngoài vẫn cần idempotency.",
             ],
-            why: "Output và offset hoặc cùng thành công, hoặc cùng bị huỷ, vì transaction ghi output và commit offset trong **cùng một transaction** Kafka; consumer `read_committed` không thấy output dở dang. Nhưng gửi email hay ghi Postgres nằm ngoài transaction đó nên vẫn có thể lặp, và cần idempotency key ở đích.",
+            why: "Transaction ghi output và commit offset cùng nhau; consumer `read_committed` không thấy output dở dang. Ghi Postgres hay gửi email nằm ngoài transaction đó nên vẫn cần idempotency ở đích (xem Idempotency).",
           },
         ],
       },
@@ -221,11 +221,11 @@ BK.topic({
       points: [
         {
           t: "**Retention** — giữ message theo thời gian hoặc dung lượng, và không xoá khi đọc.",
-          why: "Khác hẳn queue: trong 7 ngày retention ai cũng replay được, vì dữ liệu chỉ bị dọn khi segment cũ hơn `retention.ms` hoặc topic vượt `retention.bytes`. Consumer chỉ giữ offset và broker không biết ai đã đọc, nên không có sự kiện \"đã đọc\" nào để xoá theo.",
+          why: "Segment chỉ bị dọn khi cũ hơn `retention.ms` hoặc partition vượt `retention.bytes`; broker không biết ai đã đọc nên không xoá theo lần đọc.",
         },
         {
           t: "**Log compaction** — chỉ giữ bản mới nhất cho mỗi key, biến topic thành changelog.",
-          why: "Topic thành changelog hoặc state rebuild được (CDC, config). Dung lượng tỉ lệ với số key chứ không với số lần cập nhật, vì cleaner thread đọc các segment cũ, giữ bản ghi mới nhất cho mỗi key và bỏ các bản cũ hơn. Value null là tombstone xoá key. Consumer mới đọc từ đầu topic là dựng lại được trạng thái hiện tại.",
+          why: "Cleaner giữ bản ghi mới nhất của mỗi key, nên dung lượng tỉ lệ với số key chứ không với số lần cập nhật. Value null là tombstone xoá key; consumer mới đọc từ đầu là dựng lại trạng thái hiện tại.",
         },
         {
           t: "**Segment** — log chia thành các file segment; việc xoá và compact diễn ra theo segment.",
@@ -238,11 +238,11 @@ BK.topic({
       points: [
         {
           t: "**Ghi và đọc tuần tự** — trên đĩa, tận dụng OS page cache.",
-          why: "Đĩa (cả HDD) ghi và đọc tuần tự nhanh hơn ngẫu nhiên nhiều bậc, vì không phải seek và OS tự prefetch. Consumer đọc gần cuối log thường lấy thẳng từ page cache trong RAM, không chạm đĩa.",
+          why: "Không phải seek và OS tự prefetch. Consumer đọc gần cuối log thường lấy thẳng từ page cache, không chạm đĩa.",
         },
         {
           t: "**Zero-copy** — `sendfile` đẩy dữ liệu từ page cache ra socket, không copy qua user space.",
-          why: "`sendfile` bỏ hai lần copy và context switch: thay vì đường thông thường đĩa, kernel, user space, rồi lại kernel socket buffer, kernel đẩy thẳng từ page cache ra NIC. Làm được vì broker lưu message đúng định dạng gửi qua mạng, không cần sửa, trừ khi bật TLS.",
+          why: "Kernel đẩy thẳng từ page cache ra NIC, bỏ hai lần copy qua user space. Làm được vì broker lưu message đúng định dạng gửi qua mạng; bật TLS thì mất lợi thế này.",
         },
         {
           t: "**Batching và compression** — producer nén, broker giữ nguyên khối, consumer giải nén.",
@@ -259,7 +259,7 @@ BK.topic({
       points: [
         {
           t: "**Hot partition** — key lệch dồn vào một partition; salt key thành `adId#0..N` rồi gộp ở consumer.",
-          why: "Key lệch (celebrity, ad cực hot) đẩy hết traffic lên một partition và một consumer, vì cùng key luôn vào cùng partition. Hậu tố `#0..N` tách key đó ra N partition, đổi lại event của nó nằm ở N log khác nhau, nên mất thứ tự theo key gốc và phải gộp lại ở consumer.",
+          why: "Cùng key luôn vào cùng partition và một consumer. Hậu tố `#0..N` rải key ra N partition, đổi lại mất thứ tự theo key gốc.",
         },
         {
           t: "**Chọn số partition** — throughput mục tiêu chia throughput mỗi partition, cộng dư cho tăng trưởng.",
@@ -271,11 +271,11 @@ BK.topic({
         },
         {
           t: "**Message lớn** — Kafka hợp message nhỏ; file lớn để ở S3, chỉ gửi pointer.",
-          why: "Giữ message nhỏ (≤ 1MB) bằng cách đẩy file lên S3 rồi gửi URL (claim-check pattern). Lý do là broker mặc định giới hạn khoảng 1MB mỗi message (`message.max.bytes`), và message lớn làm hỏng lợi thế batch, chiếm page cache và làm chậm replication.",
+          why: "Broker mặc định giới hạn khoảng 1MB mỗi message (`message.max.bytes`). Message lớn làm hỏng lợi thế batch, chiếm page cache và làm chậm replication.",
         },
         {
           t: "**Poison message** — consumer Kafka không có DLQ sẵn; tự làm retry topic cộng DLQ topic.",
-          why: "Kafka Connect thì có DLQ. Một message lỗi mãi mà cứ retry tại chỗ sẽ chặn cả partition phía sau, vì consumer xử lý tuần tự theo offset. Consumer group cổ điển không có ack hay nack từng message như SQS (share group từ Kafka 4.2 thì có, nhưng bỏ thứ tự theo partition). Vì vậy phải tự đẩy message lỗi sang retry topic có delay rồi DLQ topic, và commit offset để đi tiếp.",
+          why: "Message lỗi mà retry tại chỗ thì chặn cả partition phía sau, vì consumer xử lý tuần tự theo offset. Nên đẩy nó sang retry topic có delay rồi DLQ topic, và commit offset để đi tiếp; Kafka Connect thì có sẵn DLQ.",
         },
         {
           t: "**Consumer chậm** — thêm partition và consumer, hoặc tách việc nặng sang worker pool.",
@@ -336,7 +336,7 @@ BK.topic({
     "Luôn nói rõ **partition key** là gì và vì sao (thứ tự theo order, theo user).",
     {
       t: "Vẽ Kafka thì nói luôn cấu hình bền: `acks=all`, RF=3, consumer idempotent, theo dõi lag.",
-      why: "Mặc định an toàn chưa đủ: thiếu `min.insync.replicas` thì `acks=all` vẫn ack khi ISR chỉ còn leader. Nêu đủ bộ RF=3, acks=all, consumer idempotent và giám sát lag cho thấy bạn hiểu mất dữ liệu đến từ đâu ở cả hai đầu.",
+      why: "`min.insync.replicas` mặc định là 1, nên thiếu nó thì `acks=all` vẫn ack khi ISR chỉ còn leader.",
     },
   ],
   diagrams: [

@@ -33,15 +33,19 @@ BK.topic({
             why: "Service A lấy danh sách IP của B từ Consul hoặc Eureka rồi tự chọn. Bớt một hop và không có bottleneck trung tâm; thường dùng cho gọi nội bộ (gRPC).",
           },
           {
-            cells: ["+ Thuật toán LB", "Round robin, least connections hoặc consistent hashing (sticky theo user)."],
+            cells: ["Thuật toán LB", "Round robin, least connections hoặc consistent hashing (sticky theo user)."],
             why: "Least connections hợp khi request dài ngắn khác nhau (WebSocket). Consistent hashing thêm bớt node chỉ chuyển ~1/N key.",
           },
           {
-            cells: ["+ API Gateway", "Cửa vào duy nhất, gom việc chung như auth, rate limit, routing."],
+            cells: ["Health check", "Chỉ gửi tới target khoẻ; mọi target cùng hỏng thì ALB fail open."],
+            why: "Mặc định ALB loại target sau 2 lần trượt liên tiếp và nhận lại sau 5 lần đạt. Fail open nghĩa là mọi target cùng trượt thì ALB gửi traffic tới tất cả, nên health check dựa vào dependency chung có thể không cứu được gì (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html).",
+          },
+          {
+            cells: ["API Gateway", "Cửa vào duy nhất, gom việc chung như auth, rate limit, routing."],
             why: "BFF và API composition: xem API Gateway, BFF & API Composition.",
           },
           {
-            cells: ["+ CDN", "Cache ảnh, video, JS/CSS ở edge gần user, giảm latency và tải origin."],
+            cells: ["CDN", "Cache ảnh, video, JS/CSS ở edge gần user, giảm latency và tải origin."],
             why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms.",
           },
         ],
