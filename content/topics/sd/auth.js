@@ -77,7 +77,7 @@ BK.topic({
     head: ["Client", "Luồng", "Ghi chú"],
     rows: [
       ["Web app có backend", "Authorization code (+ PKCE), OIDC", "Backend giữ secret; trình duyệt chỉ giữ cookie"],
-      { cells: ["SPA, mobile (public client)", "Authorization code + PKCE (bắt buộc)", "Không secret; `redirect_uri` whitelist; refresh token rotation"], why: "Mã nguồn SPA ai cũng đọc được nên secret nhúng vào là lộ. Mỗi domain của app phải đăng ký đúng callback URL và sign-out URL ở authorization server (RFC 9700)." },
+      { cells: ["SPA, mobile (public client)", "Authorization code + PKCE (bắt buộc)", "Không secret; `redirect_uri` whitelist; refresh token rotation"], why: "Mã nguồn SPA ai cũng đọc được nên secret nhúng vào là lộ. Callback URL phải đăng ký trước và authorization server so khớp chính xác từng ký tự (RFC 9700)." },
       ["Service gọi service, cron job", "Client credentials", "Chỉ confidential client, không có user"],
       ["Thiết bị không bàn phím (TV, CLI)", "Device authorization grant (RFC 8628)", "Nhập mã trên điện thoại (https://www.rfc-editor.org/rfc/rfc8628)"],
       { cells: ["Implicit, password grant", "Không dùng", "RFC 9700: implicit SHOULD NOT, password MUST NOT"], why: "Implicit trả token trên URL nên dễ lộ; password grant bắt user đưa mật khẩu cho client. Hệ cũ vẫn còn implicit vì nó chỉ là SHOULD NOT." },
@@ -93,7 +93,7 @@ BK.topic({
         },
         {
           t: "**Cache JWKS theo `iss`** để verify chạy local. Gặp `kid` lạ thì tải lại có giới hạn tần suất.",
-          why: "JWKS (RFC 7517) là danh sách public key của issuer; xoay key làm xuất hiện `kid` mới. Tải lại không giới hạn thì kẻ gửi `kid` ngẫu nhiên biến service thành nguồn DDoS vào IdP. Không lấy key từ `jku` hay `x5u` trong token (https://www.rfc-editor.org/rfc/rfc7517).",
+          why: "JWKS (RFC 7517) là danh sách public key của issuer; xoay key làm xuất hiện `kid` mới. Tải lại không giới hạn thì kẻ gửi `kid` ngẫu nhiên biến service thành nguồn DDoS vào IdP. Không tải key theo `jku` hay `x5u` trong token nếu URL không nằm trong allowlist, vì dễ thành SSRF (RFC 8725 mục 3.10, https://www.rfc-editor.org/rfc/rfc7517).",
         },
         {
           t: "**Issuer binding**: tenant suy từ host, `iss` phải khớp issuer của tenant đó. Lệch thì trả `403`.",
