@@ -232,6 +232,7 @@
     "content/topics/dsa/algo.js",
     "content/topics/dsa/dsa-trees.js",
     "content/topics/dsa/dsa-trie.js",
+    "content/topics/dsa/dsa-range-trees.js",
     "content/topics/dsa/dsa-two-pointers.js",
     "content/topics/dsa/dsa-sliding-window.js",
     "content/topics/dsa/dsa-prefix-sum.js",
