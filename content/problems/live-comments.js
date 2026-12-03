@@ -27,21 +27,21 @@ BK.problem({
     },
     {
       t: "Comment đã nhận 202 thì không mất",
-      why: "Người gửi thấy comment của mình hiện rồi biến mất là lỗi rõ nhất. Kafka giữ comment bền trước khi trả lời, đường đẩy realtime được phép rơi tin vì có đường bắt kịp.",
+      why: "Người gửi thấy comment của mình hiện rồi biến mất là lỗi rõ nhất. Chỉ trả 202 sau khi Kafka ghi với `acks=all` và đủ replica in-sync, còn đường đẩy được phép rơi tin vì có đường bắt kịp. Xem Kafka chuyên sâu.",
     },
   ],
   capacity: "Giả định giờ cao điểm: 1 triệu video phát cùng lúc, 100 triệu người xem, tổng 100.000 comment/s, mỗi comment ~200 B. Lưu: 100.000 × 200 B = 20 MB/s ≈ 1,7 TB/ngày. Kết nối: 100 triệu ÷ 100.000 kết nối mỗi gateway = 1.000 gateway. Video nóng: 5 triệu người xem, 2.000 comment/s; fan-out thô = 2.000 × 5 triệu = 10 tỷ lần gửi/s, nên lấy mẫu còn 20 comment/s (100 triệu lần gửi/s) và gom 2 lô/s mỗi kết nối (10 triệu event/s trên 50 gateway, ~200.000 event/s mỗi gateway). Ghi DB của video nóng: 2.000 item ≤ 1 KB = 2.000 WCU, vượt 1.000 WCU của một partition DynamoDB nên cần ít nhất 2 shard, chọn 4.",
-  entities: ["LiveVideo", "Comment (comment_id, video_id, user_id, text, created_at, status)", "User (độ tin cậy)", "ModerationDecision"],
+  entities: ["LiveVideo (shard_count)", "Comment (comment_id, video_id, user_id, text, created_at, status)", "User (độ tin cậy)", "ModerationDecision"],
   api: [
     "POST /videos/{id}/comments { text, client_msg_id } → 202 { comment_id }",
-    "GET /videos/{id}/comments/stream (SSE, header Last-Event-ID) → event: lô comment",
+    "GET /videos/{id}/comments/stream (SSE, header Last-Event-ID) → event: lô comment, số người xem",
     "GET /videos/{id}/comments?before={cursor}&limit=50 → { items, next_cursor }",
   ],
   hldWhy: [
     "**Comment Service** chỉ kiểm tra rẻ (rate limit, trùng lặp) rồi ghi Kafka, để đường gửi không chờ DB hay bộ lọc ML.",
     "**Kafka** với key `video_id` giữ thứ tự theo video và cho hai consumer group độc lập: một ghi DB, một đẩy realtime.",
     "**DynamoDB** lưu lịch sử với partition key `video_id#shard` để video nóng không dồn vào một partition.",
-    "**Fan-out Worker** gom lô, lấy mẫu rồi publish một bản mỗi lô lên kênh của video, kèm ghi Redis Stream giữ ~1.000 comment gần nhất để bắt kịp.",
+    "**Fan-out Worker** gom lô, lấy mẫu rồi publish một bản mỗi lô lên kênh của video, kèm ghi Redis Stream giữ ~1.000 lô gần nhất (khoảng 8 phút) để bắt kịp.",
     "**SSE Gateway** chỉ subscribe kênh của video có người xem trên node đó và chia tin cho các kết nối trong RAM.",
   ],
   hld: {
@@ -49,7 +49,7 @@ BK.problem({
     title: "HLD — Live Comments",
     h: 380,
     scenario: "Comment đi Comment Service → Kafka, rồi tách hai nhánh: lưu DynamoDB và fan-out qua Redis tới SSE Gateway.",
-    context: "Đường gửi chỉ chờ Kafka, đường đẩy là at-most-once nên Redis Stream giữ comment gần nhất để client bắt kịp. Để ý ô Fan-out Worker gom 2.000 comment/s thành vài lô mỗi giây.",
+    context: "Đường gửi chỉ chờ Kafka, đường đẩy là at-most-once nên Redis Stream giữ comment gần nhất để client bắt kịp. Để ý ô Fan-out Worker gom 2.000 comment/s thành 2 lô mỗi giây.",
     nodes: [
       { id: "poster", x: 80, y: 70, label: "Người comment" },
       { id: "api", x: 250, y: 70, label: "Comment Service" },
@@ -57,8 +57,8 @@ BK.problem({
       { id: "kafka", x: 430, y: 70, label: "Kafka", s: "key=video_id" },
       { id: "persist", x: 600, y: 70, label: "Persist Worker" },
       { id: "db", x: 710, y: 190, label: "DynamoDB", s: "video#shard" },
-      { id: "fanout", x: 430, y: 190, label: "Fan-out Worker", s: "lô 300 ms" },
-      { id: "recent", x: 600, y: 310, label: "Redis Stream", s: "~1.000 gần nhất" },
+      { id: "fanout", x: 430, y: 190, label: "Fan-out Worker", s: "lô 500 ms" },
+      { id: "recent", x: 600, y: 310, label: "Redis Stream", s: "~1.000 lô gần nhất" },
       { id: "pubsub", x: 430, y: 310, label: "Redis Pub/Sub", s: "kênh video:42" },
       { id: "gw", x: 250, y: 310, label: "SSE Gateway" },
       { id: "viewer", x: 80, y: 310, label: "Người xem" },
@@ -82,18 +82,18 @@ BK.problem({
           {
             note: "Người xem gửi comment kèm `client_msg_id` để retry không tạo bản trùng.",
             msgs: [["poster", "api", "POST /videos/42/comments"]],
-            detail: "Chỉ user đã đăng nhập mới gửi được; xem thì không cần. `client_msg_id` do client sinh, gửi lại khi timeout vẫn ra cùng một comment.",
+            detail: "Chỉ user đã đăng nhập mới gửi được; xem thì không cần. `client_msg_id` do client sinh, gửi lại khi timeout vẫn mang cùng giá trị.",
           },
           {
-            note: "Kiểm tra rẻ trong Redis: hạn mức theo user và theo video, cùng nội dung lặp lại.",
-            msgs: [["api", "limit", "INCR rl:u7:42 + SET dup NX EX"], ["limit", "api", "dưới hạn mức", "ok"]],
-            detail: "`INCR` kèm `EXPIRE` là mẫu rate limiter trong tài liệu Redis; `SET key NX EX 30` trên hash (user, text) trả null nếu đã gửi câu đó trong 30 giây. Hai lệnh đều O(1) nên không làm chậm đường gửi.",
+            note: "Kiểm tra rẻ trong Redis: `client_msg_id` đã gặp chưa, rồi hạn mức theo user và video, rồi nội dung lặp.",
+            msgs: [["api", "limit", "SET idem NX, INCR rl:u7:42, SET dup NX"], ["limit", "api", "mới, dưới hạn mức", "ok"]],
+            detail: "`SET idem:u7:<client_msg_id> NX EX 300` chạy trước: key đã có thì trả lại `comment_id` cũ, nên retry không bị lọc trùng nhầm. Sau đó `INCR` kèm `EXPIRE` (mẫu rate limiter của Redis) chặn gửi dồn, `SET NX EX 30` trên hash (user, text) chặn câu lặp.",
           },
           {
             note: "Ghi Kafka với key `video_id` rồi trả 202 cho người gửi.",
-            msgs: [["api", "kafka", "produce key=42"], ["kafka", "api", "ack", "ok"], ["api", "poster", "202 { comment_id }", "ok"]],
+            msgs: [["api", "kafka", "produce key=42 acks=all"], ["kafka", "api", "ack", "ok"], ["api", "poster", "202 { comment_id }", "ok"]],
             set: { kafka: "partition 7: +1" },
-            detail: "Cùng key thì cùng partition, nên comment của một video giữ thứ tự ghi. Client hiện ngay comment của chính mình, không chờ vòng fan-out quay về.",
+            detail: "Cùng key thì cùng partition, nên comment của một video giữ thứ tự ghi. `acks=all` cộng đủ replica in-sync mới cho phép hứa không mất sau 202.",
           },
           {
             note: "Persist Worker đọc theo lô và ghi DynamoDB vào một trong 4 shard của video.",
@@ -102,11 +102,11 @@ BK.problem({
             detail: "DB chậm hay bị throttle chỉ làm consumer group này tụt lag; comment vẫn nằm trong Kafka và đường realtime không bị ảnh hưởng.",
           },
           {
-            note: "Fan-out Worker gom lô 300 ms, ghi Redis Stream rồi publish một bản lên kênh của video.",
+            note: "Fan-out Worker gom lô 500 ms, ghi lô vào Redis Stream rồi publish một bản lên kênh của video.",
             msgs: [["kafka", "fanout", "poll"], ["fanout", "recent", "XADD MAXLEN ~ 1000"], ["fanout", "pubsub", "SPUBLISH video:42 lô"]],
-            set: { fanout: "600 → lô 20", recent: "id 1733-5" },
+            set: { fanout: "1.000 → lô 10", recent: "id 1733-5" },
             lesson: "Đường gửi chỉ chờ Kafka; lưu trữ và fan-out là hai consumer group chạy độc lập.",
-            detail: "Video nóng có 600 comment trong 300 ms, worker lấy mẫu còn ~20 rồi publish một lần. Lấy mẫu ở worker thì mọi gateway nhận cùng một lô, người xem thấy cùng nội dung.",
+            detail: "Video nóng có 1.000 comment trong 500 ms, worker lấy mẫu còn ~10 rồi publish một lần. Lấy mẫu ở worker thì mọi gateway nhận cùng một lô, người xem thấy cùng nội dung.",
           },
         ],
       },
@@ -121,13 +121,13 @@ BK.problem({
           },
           {
             note: "Mỗi lô tới gateway đúng một lần, dù node đó giữ 100.000 người xem video này.",
-            msgs: [["pubsub", "gw", "lô 20 comment", "ok"]],
+            msgs: [["pubsub", "gw", "lô 10 comment", "ok"]],
             set: { gw: "video:42 → 100.000 kết nối" },
             detail: "Số lần gửi qua mạng bằng số gateway có người xem, không bằng số người xem. LB băm theo `video_id` để gom người xem một video vào ít gateway.",
           },
           {
             note: "Gateway ghi lô vào buffer từng kết nối, event SSE mang `id` là id trong Redis Stream.",
-            msgs: [["gw", "viewer", "id: 1733-5 data: [20 comment]", "ok"]],
+            msgs: [["gw", "viewer", "id: 1733-5 data: [10 comment]", "ok"]],
             good: ["viewer"],
             lesson: "Fan-out theo gateway và gửi theo lô, không theo từng người xem và từng comment.",
             detail: "Buffer của kết nối đầy thì bỏ lô cũ, vì comment trôi nhanh và người xem không đọc kịp. Trình duyệt nhớ `id` cuối để gửi lại khi nối lại.",
@@ -168,7 +168,7 @@ BK.problem({
       why: {
         bad: "5 triệu request/s chỉ để hỏi \"có gì mới không\", phần lớn trả rỗng, và trễ trung bình nửa chu kỳ poll. Long polling đỡ hơn nhưng mỗi tin vẫn tốn một request mới (https://www.rfc-editor.org/rfc/rfc6202).",
         good: "SSE hợp vì người xem đọc nhiều hơn gửi, và trình duyệt tự nối lại (https://html.spec.whatwg.org/multipage/server-sent-events.html). Nhưng người xem rải đều trên 1.000 gateway thì mỗi comment vẫn phải tới gần như mọi gateway.",
-        great: "LB băm `video_id` nên một video nóng chỉ nằm trên vài chục gateway, Redis sharded Pub/Sub giữ kênh trong một shard (https://redis.io/docs/latest/develop/pubsub/). Worker gửi lô vài trăm ms và lấy mẫu khi comment dày hơn mức người đọc được, nên lưu lượng không tăng theo số comment.",
+        great: "LB băm `video_id` ra một nhóm gateway, nhóm nới thêm node khi video đông, nên video nóng chỉ nằm trên vài chục gateway. Redis sharded Pub/Sub giữ kênh trong một shard (https://redis.io/docs/latest/develop/pubsub/). Worker gửi lô 500 ms và lấy mẫu, nên lưu lượng không tăng theo số comment.",
       },
     },
     {
@@ -179,18 +179,18 @@ BK.problem({
       why: {
         bad: "OFFSET vẫn đọc rồi bỏ n dòng nên trang càng sâu càng chậm. Comment mới chèn vào đầu làm trang sau lặp hoặc sót dòng.",
         good: "Cursor theo `comment_id` sắp theo thời gian cho trang ổn định. Nhưng mỗi partition chỉ chịu 1.000 WCU/s, video 2.000 comment/s dồn vào một key sẽ bị throttle (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
-        great: "Thêm hậu tố shard rải ghi sang nhiều partition; đọc một trang phải query từng shard rồi trộn (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html). Video thường chỉ dùng shard 0 nên không trả giá đọc trộn.",
+        great: "Thêm hậu tố shard rải ghi sang nhiều partition; đọc một trang phải query từng shard rồi trộn (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html). Số shard lưu trên `LiveVideo` và chỉ tăng cho video nóng, nên video thường vẫn đọc một key.",
       },
     },
     {
       q: "Rớt mạng vài giây thì bắt kịp thế nào?",
       bad: "Nối lại rồi tải lại toàn bộ comment.",
       good: "Nối lại rồi gọi API lịch sử lấy 50 comment mới nhất.",
-      great: "Header `Last-Event-ID` cộng Redis Stream giữ ~1.000 comment gần nhất mỗi video.",
+      great: "Header `Last-Event-ID` cộng Redis Stream giữ ~1.000 lô gần nhất mỗi video.",
       why: {
         bad: "Gateway chết làm 100.000 client cùng nối lại và cùng tải lại, dồn tải vào DB đúng lúc hệ thống đang yếu.",
         good: "Tải vừa phải nhưng không biết client đã lỡ bao nhiêu: lỡ hơn 50 thì hổng, lỡ ít hơn thì trùng.",
-        great: "Trình duyệt tự gửi id event cuối khi nối lại, gateway đọc stream từ id đó và gửi bù đúng phần thiếu. `XADD MAXLEN ~ 1000` cắt gần đúng nên rẻ, và ID trong stream luôn tăng (https://redis.io/docs/latest/commands/xadd/).",
+        great: "Trình duyệt tự gửi id event cuối khi nối lại, gateway chạy `XRANGE` từ id đó (dấu `(` loại chính nó) và gửi bù đúng phần thiếu (https://redis.io/docs/latest/commands/xrange/). `XADD MAXLEN ~ 1000` cắt gần đúng nên rẻ, và ID trong stream luôn tăng (https://redis.io/docs/latest/commands/xadd/).",
       },
     },
     {
@@ -201,11 +201,11 @@ BK.problem({
       why: {
         bad: "Bộ phân loại trở thành phụ thuộc trên đường nóng: chậm thì mọi comment chậm, sập thì không ai comment được.",
         good: "Chặn được gửi dồn nhưng không chặn comment trùng từ nhiều tài khoản, hay nội dung xấu gửi chậm. Mẫu `INCR` kèm `EXPIRE` của Redis đủ rẻ để chạy mỗi request (https://redis.io/docs/latest/commands/incr/).",
-        great: "Đồng bộ chỉ chạy lệnh O(1): hạn mức theo user và video, `SET NX EX` trên hash nội dung để chặn lặp (https://redis.io/docs/latest/commands/set/). Bộ phân loại đọc Kafka song song, gắn cờ thì publish event ẩn theo `comment_id` và cập nhật trạng thái trong DB.",
+        great: "Đồng bộ chỉ chạy lệnh O(1): hạn mức theo user và video, `SET NX EX` trên hash nội dung để chặn lặp (https://redis.io/docs/latest/commands/set/). Bộ phân loại đọc Kafka song song, gắn cờ thì đánh dấu ẩn trong DB và publish event ẩn theo `comment_id`; client gỡ comment, API lịch sử lọc comment đã ẩn.",
       },
     },
   ],
-  sims: ["realtime", "token-bucket", "retry-storm"],
+  sims: ["realtime", "kafka-group", "retry-storm"],
   tiers: [
     {
       title: "Comment hiện cho người đang xem",
@@ -213,13 +213,13 @@ BK.problem({
       points: [
         {
           t: "POST ghi comment vào DB, người xem giữ một kết nối SSE để nhận comment mới.",
-          why: "SSE là HTTP thường nên qua được proxy, và trình duyệt tự nối lại. Comment chỉ đi một chiều từ server xuống, chiều gửi dùng POST riêng. Xem Realtime Updates.",
+          why: "SSE là một response HTTP kéo dài nên không cần Upgrade như WebSocket, và trình duyệt tự nối lại. Comment chỉ đi một chiều từ server xuống, chiều gửi dùng POST riêng. Xem Realtime Updates.",
         },
         {
           t: "Lịch sử phân trang bằng cursor `comment_id`, không dùng OFFSET.",
           why: "Comment mới liên tục chèn vào đầu danh sách, OFFSET sẽ lặp hoặc sót dòng. `comment_id` sắp theo thời gian cho trang ổn định.",
         },
-        "Client hiện comment của chính mình ngay khi nhận 202, không chờ vòng fan-out.",
+        "Client hiện comment của chính mình ngay khi server xác nhận, không chờ vòng fan-out.",
       ],
     },
     {
@@ -253,7 +253,7 @@ BK.problem({
       angle: "Giờ hỏi comment có mất hay trùng không khi một thành phần chết, thay vì hỏi có đủ nhanh không.",
       points: [
         {
-          t: "Pub/Sub là at-most-once nên Redis Stream giữ ~1.000 comment gần nhất mỗi video để gửi bù.",
+          t: "Pub/Sub là at-most-once nên Redis Stream giữ ~1.000 lô gần nhất mỗi video để gửi bù.",
           why: "Gateway đang restart hoặc subscriber rớt mạng lúc publish thì mất lô. Client nối lại gửi `Last-Event-ID`, gateway đọc stream từ id đó và gửi phần thiếu.",
         },
         {
@@ -276,8 +276,8 @@ BK.problem({
           why: "Các lệnh Redis O(1) giữ đường gửi dưới vài ms. Tài khoản mới hoặc độ tin cậy thấp nhận hạn mức chặt hơn. Xem Rate Limiting.",
         },
         {
-          t: "Bộ phân loại đọc Kafka song song; gắn cờ thì publish event ẩn theo `comment_id`.",
-          why: "Comment xấu có thể hiện vài giây rồi biến mất, đổi lại đường gửi không phụ thuộc vào ML. Event ẩn đi cùng kênh nên mọi gateway gỡ comment đó.",
+          t: "Bộ phân loại đọc Kafka song song; gắn cờ thì đánh dấu ẩn và publish event ẩn theo `comment_id`.",
+          why: "Comment xấu có thể hiện vài giây rồi biến mất, đổi lại đường gửi không phụ thuộc vào ML. Event ẩn đi cùng kênh và vào Redis Stream nên cả client đang xem lẫn client bắt kịp đều gỡ comment; API lịch sử lọc comment đã ẩn.",
         },
         {
           t: "Đo độ trễ đầu cuối: từ lúc Kafka nhận tới lúc gateway ghi vào socket, theo p99.",
