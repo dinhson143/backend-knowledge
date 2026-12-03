@@ -45,7 +45,7 @@ window.ROADMAP = [
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "command-delivery-ack", "outbox-cdc", "webhook-delivery", "notification-system", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "job-scheduling"] },
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
       { id: "s3.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["zookeeper-etcd", "temporal"] },
-      { id: "s3.stream-deep", title: "Đào sâu: Stream Processing", optional: true, topics: ["apache-flink"] },
+      { id: "s3.stream-deep", title: "Đào sâu: Stream Processing", optional: true, topics: ["apache-flink", "stream-reprocessing"] },
       { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime", "pattern-long-tasks"] },
     ] },
   { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, chia sẻ dữ liệu qua event hoặc CQRS và kiểm thử hợp đồng giữa các service.",
