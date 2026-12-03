@@ -50,7 +50,7 @@ BK.topic({
       why: "Hệ nội bộ chạy cùng phần mềm thường giả định crash-recovery; Byzantine dành cho nơi có node không tin cậy, như blockchain.",
     },
     {
-      t: "**FLP**: không có thuật toán consensus tất định nào đảm bảo kết thúc trong hệ asynchronous crash-stop.",
+      t: "**FLP**: trong hệ asynchronous, chỉ cần một node có thể crash là không thuật toán consensus tất định nào chắc chắn kết thúc.",
       why: "Paxos và Raft dùng đồng hồ chỉ cho timeout để có tiến triển; tính đúng không phụ thuộc thời gian. Xem `consensus`.",
     },
   ],
