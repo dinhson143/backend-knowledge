@@ -54,12 +54,12 @@ BK.topic({
         head: ["Giai đoạn (khung 90 phút)", "Làm gì", "Ra được gì"],
         rows: [
           {
-            cells: ["0–10': Requirements", "Hỏi thao tác chính, điều ngoài phạm vi, input/output, có cần thread-safe không.", "4–6 thao tác, ghi comment đầu file."],
-            why: "Mỗi tính năng tự thêm là thời gian không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ.",
+            cells: ["0–10': Requirements", "Chốt 4–6 thao tác, định dạng input/output, có cần thread-safe không.", "Phạm vi ghi thành comment đầu file."],
+            why: "Mỗi tính năng tự thêm là thời gian gõ không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ. Cách hỏi requirement và lập danh sách ngoài phạm vi: xem Khung trả lời LLD.",
           },
           {
-            cells: ["10–20': Entities & class sketch", "Đổi danh từ thành model, động từ thành method.", "Tên class và method public, chưa có thân."],
-            why: "Chốt chữ ký trước để thấy class ôm quá nhiều việc; chỗ hay đổi thì đặt interface. Đây là bước 2–3 của `lld-delivery`, rút gọn.",
+            cells: ["10–20': Class sketch", "Gõ tên class và method public, chưa viết thân.", "Bộ khung file gõ tiếp được ngay."],
+            why: "Cách lọc entity và đặt luật vào class: xem Khung trả lời LLD. Riêng machine coding, chỗ hay đổi phải nằm sau interface ngay từ đầu, vì tách ra sau là gõ lại.",
           },
           {
             cells: ["20–55': Happy path end-to-end", "Viết model, service, một strategy, một driver.", "`python main.py` in kết quả đúng."],
