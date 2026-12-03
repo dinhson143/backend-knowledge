@@ -382,6 +382,7 @@
     "content/problems/live-comments.js",
     "content/problems/notification-service.js",
     "content/problems/chatgpt.js",
+    "content/problems/price-tracker.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
