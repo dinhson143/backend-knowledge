@@ -41,10 +41,10 @@ BK.topic({
     },
     {
       t: "**`InterpreterPoolExecutor`** (3.14) là `ThreadPoolExecutor` mà mỗi thread chạy trong interpreter riêng; callable, đối số và kết quả được pickle (https://docs.python.org/3/library/concurrent.futures.html).",
-      why: "Dùng giống `ProcessPoolExecutor` nhưng không tạo process; `map` không nhận `chunksize` hiệu lực.",
+      why: "Dùng giống `ProcessPoolExecutor` nhưng không tạo process; `chunksize` của `map` không có tác dụng.",
     },
     "**Giới hạn hiện tại**: khởi tạo chưa tối ưu, tốn bộ nhớ, ít cách chia sẻ, nhiều extension PyPI chưa tương thích (stdlib tương thích) (https://docs.python.org/3/whatsnew/3.14.html).",
-    "**Không có trên WASI hoặc WebAssembly**; `sys.implementation.supports_isolated_interpreters` báo nền tảng có hỗ trợ không (https://peps.python.org/pep-0734/).",
+    "**Không có trên WASI hoặc WebAssembly** (https://docs.python.org/3/library/concurrent.interpreters.html); `sys.implementation.supports_isolated_interpreters` báo implementation Python có hỗ trợ không (https://peps.python.org/pep-0734/).",
   ],
   sections: [
     {
@@ -81,7 +81,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời ngắn: thread chung state, process cô lập tốn kém, subinterpreter cô lập mà rẻ hơn process (3.14, còn nhiều hạn chế).",
     "Việc CPU-bound mà cần chia dữ liệu lớn qua lại thì tính cả chi phí pickle trước khi chọn.",
   ],
   cards: [

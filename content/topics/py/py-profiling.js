@@ -32,8 +32,8 @@ BK.topic({
         why: "PEP 799 gom hai profiler vào package `profiling`; profiler sampling không chèn code vào từng lời gọi (https://peps.python.org/pep-0799/).",
       },
       {
-        cells: ["Thời gian nằm trong C, kernel?", "`perf` với `python -X perf`", "Từ 3.12; Linux, macOS một số kiến trúc"],
-        why: "Không bật thì `perf` chỉ thấy `_PyEval_EvalFrameDefault`; bật thì thấy tên hàm Python (https://docs.python.org/3/howto/perf_profiling.html).",
+        cells: ["Thời gian nằm trong C, kernel?", "`perf` với `python -X perf`", "Từ 3.12; `perf` chỉ có trên Linux"],
+        why: "Không bật thì `perf` chỉ thấy `_PyEval_EvalFrameDefault`; bật thì thấy tên hàm Python. Trên macOS dùng samply, hỗ trợ từ 3.15 (https://docs.python.org/3/howto/perf_profiling.html).",
       },
       {
         cells: ["Bộ nhớ tăng ở dòng nào?", "`tracemalloc`", "So hai snapshot theo `lineno`"],
@@ -55,8 +55,7 @@ BK.topic({
       t: "Benchmark phải giống thật: dữ liệu cùng cỡ, chạy nhiều lần, so trên cùng máy và cùng phiên bản Python.",
       why: "Dict 10 phần tử và 10 triệu phần tử có hành vi cache CPU khác nhau; một lần chạy dính nhiễu của process khác.",
     },
-    "Tìm leak: chụp snapshot trước và sau N request, `compare_to(old, \"lineno\")` liệt kê dòng tăng nhiều nhất (https://docs.python.org/3/library/tracemalloc.html).",
-    "Bật `tracemalloc` từ đầu bằng `python -X tracemalloc=25` để lưu 25 frame mỗi traceback (https://docs.python.org/3/library/tracemalloc.html).",
+    "Tìm leak: bật từ đầu bằng `python -X tracemalloc=25`, so snapshot trước và sau N request theo `lineno`; xem Reference Counting & GC (https://docs.python.org/3/library/tracemalloc.html).",
   ],
   sections: [
     {
@@ -123,7 +122,6 @@ BK.topic({
       t: "API chậm: đo bằng tracing hoặc metric trước, rồi mới profile phần CPU.",
       why: "Tracing hoặc metric cho biết thời gian nằm ở DB, mạng hay CPU; profile CPU vô ích khi thời gian nằm ở chờ I/O.",
     },
-    "Phân biệt rõ: deterministic đếm chính xác số lần gọi nhưng nặng; sampling nhẹ, hợp production, cho tỉ lệ tương đối.",
   ],
   cards: [
     ["`tottime` khác `cumtime`?", "`tottime` chỉ tính thân hàm; `cumtime` cộng cả hàm con. Tìm nhánh bằng `cumtime`, tìm chỗ tự tốn bằng `tottime`."],

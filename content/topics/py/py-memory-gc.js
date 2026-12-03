@@ -56,7 +56,7 @@ BK.topic({
     },
     {
       t: "**`gc.disable()` cần code không tạo vòng** — vòng sẽ rò vì không ai dọn.",
-      why: "Gán `self.last_error = e` giữ vòng exception, traceback, frame; đây là nguồn vòng hay gặp (https://docs.python.org/3/reference/datamodel.html). Python tự xoá biến `except ... as e` để cắt vòng (https://docs.python.org/3/reference/compound_stmts.html).",
+      why: "Gán `self.last_error = e` giữ vòng exception, traceback, frame; đây là nguồn vòng hay gặp (https://docs.python.org/3/reference/datamodel.html). Xem Scope, Closures & Late Binding.",
     },
     {
       t: "**Đừng đóng resource bằng `__del__`** — không chắc chạy lúc thoát, exception bị bỏ qua. Dùng `with` hoặc `weakref.finalize(obj, fn, *args)`.",
@@ -158,12 +158,11 @@ BK.topic({
     },
   ],
   tips: [
-    "Câu \"giải phóng khi nào?\": refcount về 0 thì ngay, vòng thì chờ cyclic GC; đó là chi tiết CPython nên vẫn dùng `with`.",
     "Câu \"service leak\": đo RSS và so snapshot `tracemalloc` trước khi sửa; thường là object còn với tới (cache toàn cục, `lru_cache` trên method).",
   ],
   cards: [
     ["`del x` có gọi `x.__del__()` không?", "Không trực tiếp: nó giảm refcount; `__del__` chạy khi refcount về 0."],
     ["Vì sao refcount không dọn được vòng tham chiếu?", "Object trong vòng còn tham chiếu lẫn nhau nên không về 0; cyclic GC phải tìm nhóm không với tới."],
-    ["Python 3.14 dùng GC nào?", "3.14.0–3.14.4: incremental; từ 3.14.5 quay về GC theo thế hệ như 3.13."],
+    ["Vì sao gọi `gc.freeze()` trước `fork`?", "GC ở process con ghi vào header object chung làm trang nhớ bị chép; freeze giữ được copy-on-write."],
   ],
 });

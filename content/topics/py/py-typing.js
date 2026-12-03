@@ -93,7 +93,6 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Hỏi hint có kiểm lúc chạy không: không kiểm.", why: "Từ 3.14 annotation còn không được tính tới khi có ai đọc." },
     "Thêm hint dần từ biên module (hàm public) và bật mypy trong CI, thay vì bật `--strict` cho cả repo cũ một lần.",
   ],
   cards: [

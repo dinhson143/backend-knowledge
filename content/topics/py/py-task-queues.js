@@ -123,10 +123,6 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Worker chết giữa task: mặc định mất vì đã ack, bật `acks_late` thì chạy lại.",
-      why: "Chạy lại nghĩa là task có thể được giao hơn một lần, nên task phải idempotent và visibility timeout phải đủ dài.",
-    },
     "Được hỏi `BackgroundTasks` của FastAPI hay Celery: việc mất được và ngắn thì `BackgroundTasks`; cần retry, sống qua restart thì Celery.",
   ],
   cards: [
