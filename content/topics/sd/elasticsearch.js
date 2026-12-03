@@ -123,7 +123,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Vẽ ES thì vẽ luôn đường đồng bộ từ DB (CDC hoặc outbox) và nói search trễ vài giây: độ trễ pipeline cộng refresh khoảng 1 giây.",
+    {
+      t: "Vẽ ES thì vẽ luôn đường đồng bộ từ DB (CDC hoặc outbox) và nói search trễ vài giây.",
+      why: "Độ trễ là thời gian đi qua pipeline cộng refresh khoảng 1 giây, không chỉ riêng refresh.",
+    },
     "Bị hỏi dùng ES làm DB chính thì trả lời không: không transaction nhiều document, đổi mapping phải reindex.",
   ],
   cards: [
