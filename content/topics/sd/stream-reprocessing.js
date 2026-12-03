@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn tốc độ v2** — chặn throughput để không đè DB và service đang phục vụ user.",
-          why: "LinkedIn ghi nhận reprocessing ghi vào serving DB làm tăng latency của site, còn gọi service sống thì cạn quota; họ cố ý giới hạn concurrency nên bootstrap mất hàng giờ (https://www.linkedin.com/blog/engineering/data-streaming-processing/stream-processing-hard-problems-part-1-killing-lambda).",
+          why: "LinkedIn cảnh báo reprocessing ghi vào DB đang phục vụ có thể làm tăng latency của site, còn gọi service sống dễ cạn quota. Họ cố ý giới hạn throughput nên bootstrap mất vài giờ (https://www.linkedin.com/blog/engineering/data-streaming-processing/stream-processing-hard-problems-part-1-killing-lambda).",
         },
         {
           t: "**So output khi bắt kịp** — chờ lag của v2 về gần 0, rồi so tổng và mẫu với v1.",
