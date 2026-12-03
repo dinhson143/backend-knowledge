@@ -60,7 +60,7 @@ BK.topic({
       points: [
         {
           t: "**Pod Security Admission** áp profile bằng label trên namespace, với ba mode: `enforce` từ chối pod, `audit` ghi log, `warn` cảnh báo.",
-          why: "Label có dạng `pod-security.kubernetes.io/<mode>: <level>`; tính năng stable từ Kubernetes 1.25 và thay PodSecurityPolicy (https://kubernetes.io/docs/concepts/security/pod-security-admission/). Mỗi mode đặt level riêng được, nên có thể `enforce: baseline` đồng thời `warn: restricted`.",
+          why: "Label có dạng `pod-security.kubernetes.io/<mode>: <level>`; tính năng stable từ Kubernetes 1.25 và thay PodSecurityPolicy (https://kubernetes.io/docs/concepts/security/pod-security-admission/). Mỗi mode đặt level riêng được, nên có thể `enforce: baseline` đồng thời `warn: restricted`. Luật tự viết ngoài ba profile: xem Admission Policy trên Kubernetes.",
         },
         "Rollout an toàn: `warn` và `audit` trước, sửa pod vi phạm, rồi mới `enforce`.",
       ],
