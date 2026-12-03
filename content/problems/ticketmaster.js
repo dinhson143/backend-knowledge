@@ -267,8 +267,8 @@ BK.problem({
       angle: "Từ nhanh sang bền: lock, thanh toán và ghi DB có thể lệch nhau.",
       points: [
         {
-          t: "Redis lock mất khi failover thì Postgres conditional update vẫn là chốt chặn cuối.",
-          why: "Redis nhân bản bất đồng bộ nên lock vừa cấp có thể mất khi replica lên làm master (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Vì vậy lock chỉ là tối ưu, không phải bảo đảm.",
+          t: "Redis lock chỉ là tối ưu: failover có thể làm mất lock vừa cấp.",
+          why: "Redis nhân bản bất đồng bộ nên lock vừa ghi vào master có thể chưa tới replica được đưa lên thay (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Khi đó hai người cùng giữ một ghế cho tới bước chốt bán.",
         },
         "Khách trả tiền nhưng ghế đã mất thì tự động hoàn tiền và báo lý do, không để treo.",
         {

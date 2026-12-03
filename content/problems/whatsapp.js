@@ -189,8 +189,7 @@ BK.problem({
       angle: "Thiết kế tối thiểu: tin đi qua server và có chỗ chờ khi người nhận offline.",
       points: [
         "Client gửi tin kèm `clientMsgId` qua WebSocket; server lưu rồi mới ack cho người gửi.",
-        "Mỗi người nhận có inbox; tin chỉ rời inbox khi client ack.",
-        "Redis Pub/Sub chỉ là đường nhanh khi người nhận online; mất tin trên đường này thì inbox vẫn còn.",
+        "Redis Pub/Sub chỉ là đường nhanh khi người nhận online; mất tin trên đường này thì inbox bền vẫn còn.",
       ],
     },
     {
@@ -222,7 +221,6 @@ BK.problem({
           why: "Sequence do server cấp nên không lệ thuộc đồng hồ máy. Reconnect có thể nhận trùng hoặc hụt, sequence giúp phát hiện cả hai.",
         },
         "Reconnect thì subscribe kênh trước rồi mới kéo inbox, để tin đến giữa chừng không lọt.",
-        "Tin sai thứ tự do hai thiết bị gửi cùng lúc vẫn nhất quán vì mọi người thấy cùng thứ tự sequence.",
       ],
     },
     {
@@ -231,10 +229,10 @@ BK.problem({
       points: [
         {
           t: "Mã hoá đầu cuối: server chỉ giữ bản mã và chuyển tiếp, khoá nằm ở thiết bị.",
-          why: "Mỗi thiết bị có khoá riêng nên tin được mã hoá cho từng thiết bị (https://signal.org/docs/specifications/sesame/). Hệ quả: server không tìm kiếm hay kiểm duyệt nội dung được.",
+          why: "Khoá riêng không rời thiết bị nên server không giải mã được. Hệ quả: server không tìm kiếm hay kiểm duyệt nội dung được.",
         },
         "Giới hạn tốc độ gửi theo tài khoản và theo số người lạ mới nhắn, để chặn spam hàng loạt.",
-        "Giữ ít metadata: ai nhắn ai chỉ lưu đến khi giao xong, rồi xoá theo TTL 30 ngày.",
+        "Giữ ít metadata: ai nhắn ai chỉ lưu đến khi giao xong, tối đa 30 ngày.",
         "Số liệu: độ trễ gửi p99, tuổi tin cũ nhất trong inbox, tỉ lệ ack, số kết nối mỗi server.",
       ],
     },
@@ -244,7 +242,7 @@ BK.problem({
       points: [
         {
           t: "Mỗi thiết bị có inbox riêng; tin mã hoá riêng cho từng thiết bị của người nhận.",
-          why: "Điện thoại và máy tính cùng nhận một tin nhưng bản mã khác nhau. Thêm thiết bị mới thì chỉ nhận tin từ lúc đăng ký.",
+          why: "Thiết bị gửi giữ một phiên mã hoá riêng với từng thiết bị nhận (https://signal.org/docs/specifications/sesame/). Điện thoại và máy tính cùng nhận một tin nhưng bản mã khác nhau. Thêm thiết bị mới thì chỉ nhận tin từ lúc đăng ký.",
         },
         "Typing indicator và presence là dữ liệu tạm: không lưu, mất cũng không sao.",
         "Sửa hoặc xoá tin phát đi như event mới trỏ vào tin gốc, không ghi đè bản đã giao.",

@@ -196,24 +196,15 @@ BK.problem({
           why: "Hàng trăm nghìn event/s cho một video cùng vào một partition là điểm nghẽn. Gộp thành một event mang `+n` giảm hàng nghìn lần.",
         },
         {
-          t: "Video cực hot chia sub-partition rồi cộng lại trước khi vào heap.",
-          why: "Chia ngẫu nhiên thì count nằm rải nhiều worker. Merger phải cộng đủ các phần trước khi so với top K.",
-        },
-        {
           t: "Cửa sổ tháng dùng bucket giờ hoặc ngày để số bucket không phình.",
           why: "Cửa sổ 1 ngày với bucket phút là 1,440 bucket mỗi video. Bucket thô hơn đổi độ chính xác ở mép cửa sổ lấy bộ nhớ nhỏ.",
         },
-        "Chấp nhận sai số thì Count-Min Sketch + heap đưa RAM về mức cố định bất kể số video.",
       ],
     },
     {
       title: "Worker chết, event đến muộn",
       angle: "Từ nhanh sang bền: crash và event sai thứ tự không được làm lệch số đếm.",
       points: [
-        {
-          t: "Checkpoint lưu state cùng offset Kafka, để worker mới nối tiếp mà không đếm thiếu hay trùng.",
-          why: "Cơ chế checkpoint của Flink ghi state và vị trí đọc nhất quán với nhau. Khôi phục xong thì đếm tiếp từ đúng offset đó.",
-        },
         {
           t: "Event đến muộn xếp vào bucket theo thời điểm xảy ra, dùng watermark với độ lệch tối đa đã chọn.",
           why: "Watermark là mốc tiến độ event time; với `forBoundedOutOfOrderness` nó bằng timestamp lớn nhất đã thấy trừ một khoảng cố định (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/). Event trễ hơn khoảng đó cần quy tắc riêng, ví dụ tính vào bucket hiện tại.",
@@ -243,7 +234,6 @@ BK.problem({
           why: "Luồng realtime ưu tiên nhanh nên có thể sai nhẹ (sketch, event muộn). Log Kafka giữ lâu hoặc kho lạnh cho phép tính lại cho đúng.",
         },
         "Top K theo vùng hoặc danh mục chạy cùng pipeline, thêm chiều vào key đếm.",
-        "Bucket cũ gom lên giờ, ngày rồi chuyển kho lạnh; chỉ giữ bucket phút cho cửa sổ ngắn.",
         "Cân bộ nhớ: đếm chính xác tốn RAM theo số video, sketch cố định; chọn theo sai số cho phép của từng cửa sổ.",
       ],
     },
