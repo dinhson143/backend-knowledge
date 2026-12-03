@@ -57,19 +57,15 @@ BK.topic({
       why: "CPU nạp cả cache line nhiều phần tử nên duyệt rất nhanh. Đổi lại phần tử phải cùng kiểu, cùng kích thước.",
     },
     {
-      t: "**Python list** là mảng liền kề các con trỏ 8 byte tới object nằm nơi khác.",
+      t: "**Python list** là mảng liền kề các con trỏ (8 byte trên máy 64-bit) tới object nằm nơi khác.",
       why: "Con trỏ cùng kích thước nên vẫn index O(1). Mỗi lần truy cập phải nhảy thêm một bước, kém thân thiện cache.",
     },
     {
-      t: "**Linked list** truy cập phần tử thứ k mất O(n).",
-      why: "Mỗi Node có Data và Next, nên phải đi theo `next` từ đầu k bước. Đổi lại chèn/xoá tại node đã có chỉ đổi con trỏ.",
-    },
-    {
-      t: "+ `heapq` là min-heap; muốn max-heap thì đẩy `-x`, hoặc dùng `heappush_max` từ 3.14.",
+      t: "`heapq` là min-heap; muốn max-heap thì đẩy `-x`, hoặc dùng `heappush_max` từ 3.14.",
       why: "Trước Python 3.14 `heapq` chỉ có min-heap nên phải đổi dấu khi push và pop. Từ 3.14 có `heappush_max` và `heappop_max` (https://docs.python.org/3/library/heapq.html).",
     },
     {
-      t: "+ Dùng `deque.popleft()` làm queue, không dùng `list.pop(0)`.",
+      t: "Dùng `deque.popleft()` làm queue, không dùng `list.pop(0)`.",
       why: "`list.pop(0)` dịch n−1 phần tử nên BFS thành O(n²), còn `popleft()` là O(1).",
     },
   ],
@@ -82,7 +78,7 @@ BK.topic({
   ],
   cards: [
     ["Python list lưu phần tử thế nào trong bộ nhớ?", "Mảng liền kề các con trỏ tới object thật nằm rải rác trong heap memory."],
-    ["Làm max-heap với heapq?", "Python ≤ 3.13: push `-x`, đổi dấu khi pop. Từ 3.14: `heappush_max`, `heappop_max` (https://docs.python.org/3/library/heapq.html)."],
+    ["Khi nào chọn adjacency list thay ma trận kề?", "Graph thưa (E ≪ V²): list tốn O(V + E) bộ nhớ, ma trận O(V²) nhưng kiểm cạnh (u, v) trong O(1)."],
     ["Vì sao dùng deque cho BFS thay vì list?", "`deque.popleft()` O(1); `list.pop(0)` O(n) do dịch toàn bộ phần tử."],
   ],
 });
