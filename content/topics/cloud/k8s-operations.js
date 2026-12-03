@@ -189,7 +189,7 @@ BK.topic({
         },
         {
           t: "**Chờ Job xong rồi mới rollout** bằng `kubectl wait --for=condition=complete job/<tên> --timeout=...`.",
-          why: "Hết `--timeout` mà Job chưa xong thì lệnh báo lỗi, nên CI dừng pipeline thay vì deploy lên schema chưa sẵn sàng (https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/). Job fail thì không rollout, pod cũ vẫn phục vụ.",
+          why: "Hết `--timeout` (mặc định 30s) thì lệnh bỏ chờ và báo `timed out waiting for the condition`; CI phải coi đó là lỗi để dừng pipeline, không deploy lên schema chưa sẵn sàng (https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/). Job fail thì không rollout, pod cũ vẫn phục vụ.",
         },
         {
           t: "**Rollout app**: `kubectl set image` hoặc áp manifest mới, theo dõi bằng `kubectl rollout status`.",
@@ -206,7 +206,7 @@ BK.topic({
         },
         {
           t: "Migration hỏng thì viết migration tiến mới, không sửa tay hay xoá ngược.",
-          why: "Công cụ như Flyway lưu lịch sử và checksum từng file, nên sửa file đã chạy làm lệch lịch sử. Dữ liệu hỏng thì khôi phục từ snapshot hoặc point-in-time recovery sang cluster tạm để kiểm tra trước.",
+          why: "Công cụ như Flyway lưu checksum từng migration đã chạy; sửa file đó làm `validate` báo lệch checksum (https://documentation.red-gate.com/flyway/reference/commands/validate). Dữ liệu hỏng thì khôi phục từ snapshot hoặc point-in-time recovery sang cluster tạm để kiểm tra trước.",
         },
       ],
     },

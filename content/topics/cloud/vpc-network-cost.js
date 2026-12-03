@@ -88,7 +88,7 @@ BK.topic({
       points: [
         {
           t: "**Traffic giữa các AZ bị tính phí** theo GB, nên chuỗi gọi hay đọc DB chéo AZ cộng dồn.",
-          why: "Cùng AZ thường không tính phí; khác AZ tính theo GB truyền (https://aws.amazon.com/ec2/pricing/on-demand/, mục Data Transfer). Chéo AZ cũng thêm độ trễ nên đọc từ reader cùng AZ là cả hai lợi.",
+          why: "Cùng AZ thường không tính phí; khác AZ tính phí theo GB truyền, cả hai chiều (https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/network-cost-reduction.html). Chéo AZ cũng thêm độ trễ nên đọc từ reader cùng AZ là cả hai lợi.",
         },
         {
           t: "**Topology-aware routing** của Kubernetes ưu tiên endpoint cùng zone khi đặt annotation `service.kubernetes.io/topology-mode: Auto`.",
@@ -108,7 +108,7 @@ BK.topic({
         },
         {
           t: "**SNI chọn cert trên một listener**: LB chọn cert theo tên miền client gửi lúc bắt tay.",
-          why: "ALB hỗ trợ nhiều cert qua SNI nên thêm domain của khách không cần restart gateway (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html).",
+          why: "ALB chọn cert trong certificate list theo hostname client gửi qua SNI, không khớp thì dùng cert mặc định; thêm domain của khách không cần restart gateway (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html).",
         },
         {
           t: "**Wildcard cert** phủ mọi subdomain một cấp; domain riêng của khách cần cert riêng.",

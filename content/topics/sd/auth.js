@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Thu hồi", "Xoá bản ghi, hiệu lực ngay", "Chờ hết hạn, hoặc denylist / introspection"],
-        why: "RFC 7009 chuẩn hoá việc thu hồi token ở authorization server, nhưng resource server kiểm token tại chỗ thì không biết token đã bị thu hồi. Muốn biết ngay phải gọi introspection (RFC 7662) hoặc tra denylist (https://www.rfc-editor.org/rfc/rfc7009).",
+        why: "RFC 7009 chuẩn hoá việc thu hồi token ở authorization server, nhưng resource server kiểm token tại chỗ thì không biết token đã bị thu hồi. Muốn biết ngay phải gọi introspection (RFC 7662, https://www.rfc-editor.org/rfc/rfc7662) hoặc tra denylist (https://www.rfc-editor.org/rfc/rfc7009).",
       },
       {
         cells: ["Hợp với", "Web app một domain, monolith", "Nhiều service, bên thứ ba, mobile"],
@@ -93,7 +93,7 @@ BK.topic({
         },
         {
           t: "**Cache JWKS theo `iss`** để verify chạy local. Gặp `kid` lạ thì tải lại có giới hạn tần suất.",
-          why: "JWKS (RFC 7517) là danh sách public key của issuer; xoay key làm xuất hiện `kid` mới. Tải lại không giới hạn thì kẻ gửi `kid` ngẫu nhiên biến service thành nguồn DDoS vào IdP. Không tải key theo `jku` hay `x5u` trong token nếu URL không nằm trong allowlist, vì dễ thành SSRF (RFC 8725 mục 3.10, https://www.rfc-editor.org/rfc/rfc7517).",
+          why: "JWKS (RFC 7517, https://www.rfc-editor.org/rfc/rfc7517) là danh sách public key của issuer; xoay key làm xuất hiện `kid` mới. Tải lại không giới hạn thì kẻ gửi `kid` ngẫu nhiên biến service thành nguồn DDoS vào IdP. Không tải key theo `jku` hay `x5u` trong token nếu URL không nằm trong allowlist, vì dễ thành SSRF (RFC 8725 mục 3.10, https://www.rfc-editor.org/rfc/rfc8725#section-3.10).",
         },
         {
           t: "**Issuer binding**: tenant suy từ host, `iss` phải khớp issuer của tenant đó. Lệch thì trả `403`.",
