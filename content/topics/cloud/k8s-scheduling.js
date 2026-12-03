@@ -62,7 +62,7 @@ BK.topic({
     },
     {
       t: "**Pod anti-affinity tốn CPU scheduler**: tài liệu không khuyên dùng ở cluster trên vài trăm node; rải replica thì dùng topology spread.",
-      why: "Tài liệu ghi luật này cần xử lý nhiều và làm chậm scheduling đáng kể ở cluster lớn (https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/). Anti-affinity `required` mặc định bị admission controller `LimitPodHardAntiAffinityTopology` giới hạn `topologyKey` ở `kubernetes.io/hostname`.",
+      why: "Tài liệu ghi luật này cần xử lý nhiều và làm chậm scheduling đáng kể ở cluster lớn (https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/). Khi cluster bật admission controller `LimitPodHardAntiAffinityTopology`, anti-affinity `required` chỉ được dùng `topologyKey` là `kubernetes.io/hostname`.",
     },
     {
       t: "**Topology spread có mặc định ngầm**: `maxSkew` 3 theo hostname và 5 theo zone, đều `ScheduleAnyway`, chỉ cho pod không tự khai constraint.",
@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "**Chọn nạn nhân** — ưu tiên nạn nhân không làm vỡ PodDisruptionBudget, nhưng không có thì vẫn đuổi.",
-          why: "Tài liệu ghi PDB được hỗ trợ nhưng không bảo đảm. Preemption chỉ xét priority, không xét QoS class (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/). Xem Chạy ổn định trên Kubernetes cho PDB và QoS.",
+          why: "Tài liệu ghi PDB được hỗ trợ nhưng không bảo đảm. Preemption chỉ xét priority, không xét QoS class (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/). PDB và QoS ở topic khác. Xem Chạy ổn định trên Kubernetes.",
         },
         {
           t: "**Đánh dấu `nominatedNodeName`** — pod mới ghi node dự kiến, nạn nhân tắt theo grace period của chúng.",
@@ -104,7 +104,7 @@ BK.topic({
         rows: [
           {
             cells: ["`value`", "Số nguyên 32 bit, tối đa 1000000000", "Số lớn hơn dành cho class hệ thống."],
-            why: "`system-cluster-critical` và `system-node-critical` có sẵn với giá trị trên 2 tỉ. Tên class do người dùng tạo không được bắt đầu bằng `system-` (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
+            why: "`system-cluster-critical` và `system-node-critical` có sẵn với giá trị 2000000000 và 2000001000. Tên class do người dùng tạo không được bắt đầu bằng `system-` (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
           },
           {
             cells: ["`globalDefault`", "`true` hoặc `false`", "Chỉ một class được làm mặc định cho pod không khai class."],
