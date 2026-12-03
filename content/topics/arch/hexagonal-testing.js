@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Driven adapter", "Adapter và DB, broker thật", "Không thay hạ tầng", "SQL sai, mapping cột sai, thiếu migration."],
-        why: "Fowler gọi đây là narrow integration test: chỉ phần code nói chuyện với hệ ngoài (https://martinfowler.com/bliki/IntegrationTest.html). Testcontainers dựng đúng loại DB như production thay cho H2 (https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/).",
+        why: "Fowler gọi đây là narrow integration test: chỉ phần code nói chuyện với hệ ngoài (https://martinfowler.com/bliki/IntegrationTest.html). Testcontainers dựng đúng loại DB như production thay cho mock hay DB in-memory (https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/).",
       },
       {
         cells: ["Driving adapter", "Controller hoặc consumer và framework", "Use case bằng stub hoặc fake", "Map request, status code, validate input."],
@@ -81,11 +81,11 @@ BK.topic({
         },
         {
           t: "**Dịch vụ ngoài** (payment, email): adapter test với double qua mạng, kèm kiểm định kỳ với sandbox thật.",
-          why: "Fowler nêu Mountebank là double qua mạng cho narrow integration test. Ông gợi ý chạy contract test với dịch vụ thật khoảng mỗi ngày, lỗi thì mở việc sửa chứ không nhất thiết chặn build (https://martinfowler.com/bliki/ContractTest.html).",
+          why: "Fowler nêu Mountebank là double qua mạng cho narrow integration test (https://martinfowler.com/bliki/IntegrationTest.html). Ông gợi ý chạy contract test với dịch vụ thật khoảng mỗi ngày, lỗi thì mở việc sửa chứ không nhất thiết chặn build (https://martinfowler.com/bliki/ContractTest.html).",
         },
         {
-          t: "**Không thay Postgres bằng H2** trong test adapter; dùng đúng loại DB như production.",
-          why: "Khác biệt cú pháp và hành vi SQL giữa hai DB làm test xanh mà production lỗi. Testcontainers dựng DB thật trong container rồi bỏ sau mỗi lần chạy.",
+          t: "**Không thay Postgres bằng DB in-memory** như H2 trong test adapter; dùng đúng loại DB như production.",
+          why: "Hai DB khác nhau về cú pháp và hành vi SQL, nên test có thể xanh mà production lỗi. Testcontainers dựng DB thật trong container dùng một lần (https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/).",
         },
         {
           t: "**Module test** dựng riêng một module: Spring Modulith `@ApplicationModuleTest`, mặc định `STANDALONE`.",
@@ -109,7 +109,7 @@ BK.topic({
     ],
     [
       "Test repository nên chạy với DB nào?",
-      "Đúng loại DB của production trong container, như Testcontainers; không dùng H2 thay Postgres.",
+      "Đúng loại DB của production trong container, như Testcontainers; không dùng DB in-memory thay Postgres.",
     ],
   ],
   related: ["arch-dependency", "tdd-codewalk"],
