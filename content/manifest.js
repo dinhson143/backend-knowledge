@@ -111,6 +111,7 @@
     "content/topics/sd/lb-health-checks.js",
     "content/topics/sd/rate-limiting.js",
     "content/topics/sd/api-gateway-bff.js",
+    "content/topics/sd/graphql-production.js",
     "content/topics/sd/service-decomposition.js",
     "content/topics/sd/strangler-fig.js",
     "content/topics/sd/service-mesh.js",
