@@ -106,5 +106,5 @@ BK.topic({
     ["Serve-is-ack hỏng ở đâu?", "Response rớt thì lệnh mất vĩnh viễn. Cần trạng thái DELIVERED và ack tường minh `(id, version)`, giao lại tới khi nhận ack."],
     ["Khi cache down thì bảo vệ DB thế nào?", "Timeout ngắn, semaphore giới hạn fallback, permit riêng cho ack, quá ngưỡng trả `429` kèm `Retry-After` có jitter."],
   ],
-  related: [],
+  related: ["command-ack"],
 });
