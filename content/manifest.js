@@ -25,6 +25,7 @@
     "content/topics/sd/caching.js",
     "content/topics/sd/sharding.js",
     "content/topics/sd/multi-tenant-isolation.js",
+    "content/topics/sd/tenant-quota-fairness.js",
     "content/topics/sd/consistent-hashing.js",
     "content/topics/sd/cap.js",
     "content/topics/sd/numbers.js",
