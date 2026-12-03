@@ -45,7 +45,7 @@ BK.topic({
         "**R4**: mỗi lần gọi `step()`, mọi thang tiến một tick.",
         {
           t: "**R5**: thang phục vụ yêu cầu cùng chiều dọc đường, hết yêu cầu phía trước mới quay đầu.",
-          why: "Hello Interview gọi cách chạy này là SCAN. Thang không chạy tới tầng biên khi phía trước không còn yêu cầu, nên không mất tick vô ích.",
+          why: "Hello Interview gọi cách chạy này là SCAN. Theo tên trong lập lịch đĩa thì đây là LOOK: quay đầu ở yêu cầu xa nhất, còn SCAN chạy tới tận biên (https://en.wikipedia.org/wiki/LOOK_algorithm). Nhờ vậy thang không mất tick chạy tới tầng biên trống.",
         },
         "**R6**: tầng ngoài 0–9, UP ở tầng trên cùng, DOWN ở tầng 0 bị từ chối.",
         {
@@ -261,7 +261,7 @@ BK.topic({
           },
           {
             cells: ["Thang express chỉ dừng vài tầng?", "Elevator thêm tập tầng được dừng, `add` từ chối tầng khác.", "Elevator và Dispatcher; Request giữ nguyên."],
-            why: "Dispatcher phải bỏ qua thang express khi tầng gọi không nằm trong tập đó. Giữ `set` request thay vì hàng đợi ưu tiên theo tầng, vì hàng đợi ưu tiên phá thứ tự quét một chiều.",
+            why: "Dispatcher phải bỏ qua thang express khi tầng gọi không nằm trong tập đó.",
           },
           {
             cells: ["Khách huỷ tầng đã bấm?", "Thêm `remove(req)` xoá khỏi `set`.", "Chỉ Elevator; `step()` không đổi."],
@@ -271,7 +271,6 @@ BK.topic({
             cells: ["Thêm cửa, quá tải, bảo trì?", "Đổi `Direction` thành state machine có DOOR_OPEN, OUT_OF_SERVICE.", "Elevator; Dispatcher bỏ qua thang OUT_OF_SERVICE."],
             why: "Lúc này mỗi trạng thái xử lý `step()` và `add()` khác nhau, như chặn chạy khi cửa mở, nên bảng chuyển hoặc State pattern đáng giá. Xem State machine trong LLD.",
           },
-          ["Nhiều hall call đến cùng lúc?", "Một lock quanh controller, hoặc queue thread-safe cho mỗi thang.", "Controller (lock) hoặc Elevator (queue)."],
         ],
       },
     },
@@ -292,7 +291,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi ngay hall call có chiều không: chiều quyết định luật dừng và tách Request thành ba loại.",
-    "Dò tay kịch bản thang đi lên gặp PICKUP_DOWN giữa đường: phải đi qua, đón khi quay về.",
   ],
   cards: [
     [
