@@ -136,7 +136,7 @@ BK.problem({
             note: "Sự cố: **rollback app** về digest cũ, schema giữ nguyên.",
             msgs: [["cd", "prod", "rollout undo → digest cũ", "warn"]],
             set: { prod: "A@digest cũ · schema mới" },
-            lesson: "Rollback app rẻ; rollback schema thì không. Expand/contract làm cho app cũ chạy được trên schema mới.",
+            lesson: "Rollback app rẻ còn rollback schema thì không, nên expand/contract giữ cho app cũ chạy được trên schema mới.",
             detail: "Digest cũ còn trong registry nhờ lifecycle policy giữ các bản đã từng lên prod. Nếu migration làm hỏng dữ liệu thì mới phải restore từ snapshot, và đó là quyết định có chủ ý chứ không phải rollback thường.",
           },
         ],
