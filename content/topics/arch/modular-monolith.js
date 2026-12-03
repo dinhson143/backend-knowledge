@@ -27,11 +27,11 @@ BK.topic({
       },
       {
         cells: ["Dữ liệu riêng", "Mỗi module sở hữu bảng hoặc schema của mình.", "Join hoặc foreign key sang bảng của module khác."],
-        why: "Công cụ Wedge của Shopify coi association xuyên component luôn là vi phạm. microservices.io liệt kê bảng riêng, schema riêng, server riêng cho service; module dùng được hai mức đầu (https://microservices.io/patterns/data/database-per-service.html).",
+        why: "Công cụ Wedge của Shopify coi association xuyên component luôn là vi phạm (https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity). microservices.io liệt kê bảng riêng, schema riêng, server riêng cho mỗi service (https://microservices.io/patterns/data/database-per-service.html). Trong một deployable, hai mức đầu là lựa chọn tự nhiên cho module.",
       },
       {
         cells: ["Không vòng phụ thuộc", "Đồ thị phụ thuộc giữa các module là DAG.", "`order` gọi `billing`, `billing` lại gọi `order`."],
-        why: "Đây là luật đầu tiên `verify()` của Spring Modulith kiểm (https://docs.spring.io/spring-modulith/reference/verification.html). Vòng thường được cắt bằng cách cho một chiều thành event.",
+        why: "Đây là luật đầu tiên `verify()` của Spring Modulith kiểm (https://docs.spring.io/spring-modulith/reference/verification.html). Cách cắt vòng phổ biến: đổi một chiều gọi thành event, vì bên phát không phụ thuộc bên nghe.",
       },
       {
         cells: ["Phản ứng qua event", "Module báo việc đã xảy ra bằng event; module khác tự nghe.", "Module phát gọi thẳng từng module quan tâm."],
@@ -128,7 +128,7 @@ BK.topic({
   cards: [
     [
       "Vì sao đặt class vào package `internal` vẫn chưa đủ giữ ranh giới?",
-      "Class `public` vẫn import được từ module khác; cần Spring Modulith, ArchUnit hoặc import-linter kiểm trong CI. Go là ngoại lệ: compiler chặn `internal/`.",
+      "Class `public` vẫn import được từ module khác; cần Spring Modulith, ArchUnit hoặc import-linter kiểm trong CI. Go là ngoại lệ: lệnh `go` chặn import `internal/`.",
     ],
     [
       "Module A cần dữ liệu của module B thì lấy thế nào?",
