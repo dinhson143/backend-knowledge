@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["`StrEnum` (3.11+)", "`str`", "Giá trị, như `paid`", "`True`"],
-        why: "`__str__()` và `__format__()` là của `str`, nên f-string và `json.dumps` ra giá trị; `auto()` sinh tên member viết thường (https://docs.python.org/3/library/enum.html).",
+        why: "`__str__()` và `__format__()` là của `str`, nên f-string in ra giá trị; `auto()` sinh tên member viết thường (https://docs.python.org/3/library/enum.html). Chạy thử: `json.dumps` ghi ra giá trị vì member là instance của `str`.",
       },
       {
         cells: ["`Flag`, `IntFlag`", "`IntFlag` là `int`", "Tổ hợp như `Perm.R|W`", "`IntFlag`: `True`"],
@@ -48,8 +48,8 @@ BK.topic({
       why: "Mặc định tên thứ hai cùng giá trị thành alias của member đầu, không báo gì; `@unique` gom alias và ném `ValueError` (https://docs.python.org/3/library/enum.html).",
     },
     {
-      t: "**`StrEnum` hợp cho biên JSON, DB, HTTP**; logic nội bộ thuần thì `Enum` an toàn hơn.",
-      why: "`StrEnum` là `str` nên `json.dumps` và driver DB nhận thẳng. Đổi lại, `Status.PAID == \"paid\"` đúng, nên chuỗi gõ tay vẫn lọt qua phép so sánh mà không ai thấy.",
+      t: "**`StrEnum` hợp cho biên JSON, HTTP**; logic nội bộ thuần thì `Enum` an toàn hơn.",
+      why: "`StrEnum` là `str` nên `json.dumps` và code nhận chuỗi dùng thẳng được. Đổi lại, `Status.PAID == \"paid\"` đúng, nên chuỗi gõ tay vẫn lọt qua phép so sánh mà không ai thấy.",
     },
     {
       t: "**`singledispatch` dispatch theo kiểu tham số đầu**; kiểu chưa đăng ký đi theo MRO, cuối cùng về hàm gốc (kiểu `object`).",

@@ -23,7 +23,7 @@ BK.topic({
     rows: [
       {
         cells: ["`await put(x)`", "Đầy thì chờ tới khi có chỗ", "Ném `QueueShutDown`, kể cả task đang chờ"],
-        why: "Task đang bị chặn ở `put()` được đánh thức và nhận `QueueShutDown` (https://docs.python.org/3/library/asyncio-queue.html).",
+        why: "Task đang bị chặn ở `put()` được đánh thức và nhận `QueueShutDown` (https://docs.python.org/3/library/asyncio-queue.html). Chọn `maxsize` và số worker: xem Backpressure trong code.",
       },
       ["`put_nowait(x)`", "Đầy thì ném `QueueFull`", "Ném `QueueShutDown`"],
       {
@@ -39,7 +39,7 @@ BK.topic({
   points: [
     {
       t: "**`asyncio.Queue` không thread-safe**: chỉ dùng giữa coroutine trong cùng event loop.",
-      why: "Tài liệu ghi rõ class này không thread-safe (https://docs.python.org/3/library/asyncio-queue.html). Thread khác muốn đưa việc vào thì gọi `loop.call_soon_threadsafe(q.put_nowait, x)`; giữa các thread thì dùng `queue.Queue`.",
+      why: "Tài liệu ghi rõ class này không thread-safe (https://docs.python.org/3/library/asyncio-queue.html). Giữa các thread thì dùng `queue.Queue`. Xem Producer–Consumer.",
     },
     {
       t: "**`write()` không chờ; `await drain()` mới là chỗ chịu backpressure** từ socket.",
@@ -59,7 +59,7 @@ BK.topic({
     },
     {
       t: "**Thứ tự tắt êm**: ngừng nhận việc mới, `await q.join()`, rồi `q.shutdown()` cho worker thoát.",
-      why: "`shutdown()` mặc định `immediate=False` cho worker lấy nốt phần còn lại; `QueueShutDown` chỉ ném khi queue đã rỗng, nên worker thoát vòng `get()` gọn (https://docs.python.org/3/library/asyncio-queue.html). Trước 3.13 phải gửi mỗi worker một sentinel.",
+      why: "`shutdown()` mặc định `immediate=False` cho worker lấy nốt phần còn lại; `QueueShutDown` chỉ ném khi queue đã rỗng, nên worker thoát vòng `get()` gọn (https://docs.python.org/3/library/asyncio-queue.html). Trước 3.13 phải dùng sentinel, hoặc `task.cancel()` từng worker sau `join()` như ví dụ trong docs.",
     },
   ],
   sections: [
@@ -127,7 +127,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi \"tắt worker asyncio thế nào?\": đáp ngừng nhận, `join()`, rồi `shutdown()` (3.13+) hoặc mỗi worker một sentinel.",
+    "Hỏi \"tắt worker asyncio thế nào?\": đáp ngừng nhận, `join()`, rồi `shutdown()` (3.13+), hoặc sentinel hay `cancel()`.",
   ],
   cards: [
     ["Chờ `get()` tối đa 1 giây trên `asyncio.Queue` viết thế nào?", "`await asyncio.wait_for(q.get(), 1)`; Queue của asyncio không có tham số `timeout`."],

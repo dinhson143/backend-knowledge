@@ -121,7 +121,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Hỏi \"config sai thì phát hiện lúc nào?\": trả lời lúc khởi động, trước khi nhận traffic.", why: "`Settings()` chạy trong lúc khởi động app; ném lỗi thì process thoát với mã khác 0 và bản deploy mới không nhận request." },
+    { t: "Hỏi \"config sai thì phát hiện lúc nào?\": trả lời lúc khởi động, trước khi nhận traffic.", why: "`Settings()` chạy trong lúc khởi động app; exception không ai bắt làm process thoát với mã khác 0 trước khi phục vụ request nào." },
   ],
   cards: [
     ["Biến môi trường và `.env` cùng có `APP_PORT`, giá trị nào thắng?", "Biến môi trường; `.env` chỉ đứng trên thư mục secret và default."],
