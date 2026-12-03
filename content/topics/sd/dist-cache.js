@@ -93,7 +93,7 @@ BK.topic({
         },
         {
           t: "**Cache nguội** — node mới bắt đầu rỗng; ghép lazy loading với write-through, gộp request để DB không bị dồn.",
-          why: "Node thay node lỗi hay thêm khi scale out không có dữ liệu. Lazy loading vẫn chạy với node rỗng, chỉ chậm hơn vì mỗi miss đọc DB rồi ghi lại cache. Write-through nạp sẵn key vừa ghi, nên AWS khuyên ghép hai cách kèm TTL (https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html).",
+          why: "Node thay node lỗi hay thêm khi scale out không có dữ liệu. Lazy loading vẫn chạy với node rỗng, chỉ chậm hơn vì mỗi miss đọc DB rồi ghi lại cache. Write-through nạp sẵn key vừa ghi, nên AWS khuyên ghép hai cách kèm TTL (https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html). Xem Cache warming & refresh-ahead.",
         },
       ],
     },

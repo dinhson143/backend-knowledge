@@ -172,6 +172,7 @@ BK.topic({
         },
         {
           t: "**Hinted handoff** — node thay thế giữ bản ghi kèm gợi ý về node gốc, rồi trả lại khi node gốc sống lại.",
+          why: "Xem Anti-entropy & read repair cho cách replica lệch hội tụ khi hint không đủ.",
         },
       ],
     },
