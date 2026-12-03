@@ -40,7 +40,7 @@ window.ROADMAP = [
   { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy, xử lý contention giữa nhiều máy và điều phối quy trình nhiều bước.",
     parts: [
       { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "streams", "kafka"] },
-      { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "cell-architecture", "idempotency"] },
+      { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "stability-antipatterns", "cell-architecture", "idempotency"] },
       { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus", "pattern-contention"] },
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "command-delivery-ack", "outbox-cdc", "webhook-delivery", "notification-system", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "job-scheduling"] },
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
@@ -52,7 +52,7 @@ window.ROADMAP = [
     parts: [
       { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
       { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "api-gateway-bff", "service-mesh"] },
-      { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs"] },
+      { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs", "schema-evolution-compat"] },
       { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config", "api-errors-evolution"] },
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
@@ -82,7 +82,7 @@ window.ROADMAP = [
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
-      { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code"] },
+      { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code", "code-deep-modules"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "technical-debt", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
       { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc"] },
@@ -113,7 +113,7 @@ window.ROADMAP = [
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "oncall-toil"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "delivery-metrics-dora"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
