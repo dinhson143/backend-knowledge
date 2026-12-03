@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Rate", "Số request của tenant trong một khoảng thời gian.", "Tự hồi khi bucket nạp lại token."],
-        why: "Đây là rate limiting với key là tenant; thuật toán và header xem Rate Limiting. RFC 6585 định nghĩa 429 cho trường hợp gửi quá nhiều request trong một khoảng thời gian (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
+        why: "Đây là rate limiting với key là tenant. Xem Rate Limiting. RFC 6585 định nghĩa 429 cho trường hợp gửi quá nhiều request trong một khoảng thời gian (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
       },
       {
         cells: ["Concurrency", "Số request hoặc job của tenant đang chạy cùng lúc.", "Hồi ngay khi một request của tenant chạy xong."],
@@ -27,27 +27,27 @@ BK.topic({
       },
       {
         cells: ["Count và storage", "Số đối tượng hoặc dung lượng tenant đang giữ.", "Không tự hồi; tenant phải xoá bớt hoặc nâng gói."],
-        why: "Kubernetes ResourceQuota giới hạn số object theo loại API và tổng tài nguyên mà object trong một namespace dùng (https://kubernetes.io/docs/concepts/policy/resource-quotas/). Namespace ở đây đóng vai tenant.",
+        why: "Kubernetes ResourceQuota giới hạn số object theo loại API và tổng tài nguyên mà object trong một namespace dùng (https://kubernetes.io/docs/concepts/policy/resource-quotas/). Đây là suy luận: namespace đóng vai tenant.",
       },
       {
-        cells: ["Cost", "Tổng đơn vị chi phí, request nặng trừ nhiều đơn vị.", "Theo chu kỳ, ví dụ mỗi ngày hoặc mỗi tháng."],
-        why: "AWS cho request đắt trừ nhiều hơn request rẻ: đọc dòng 1 KB khác hẳn kết quả 1 MB (https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems). Cách đếm theo đơn vị xem Rate Limiting.",
+        cells: ["Cost", "Tổng đơn vị chi phí, request nặng trừ nhiều đơn vị.", "Như rate: trừ vào bucket, hồi khi bucket nạp lại."],
+        why: "AWS cho request đắt trừ nhiều hơn request rẻ: đọc dòng 1 KB khác hẳn kết quả 1 MB (https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems). Xem Rate Limiting.",
       },
     ],
   },
   sections: [
     {
       title: "Một request qua quota theo tenant",
-      intro: "Sáu bước, áp ở API và worker như nhau. Bước sau dùng tenant và slot mà bước trước đã xác định.",
+      intro: "Sáu bước cho một request API. Bước sau dùng tenant và slot mà bước trước đã xác định.",
       flow: true,
       points: [
         {
           t: "**Xác định tenant** — Lấy tenant từ token đã xác thực, không từ header client tự gửi.",
-          why: "Quota theo tenant chỉ đúng khi key không giả được: client đổi header là sang được quota của tenant khác. Cách lấy tenant an toàn qua host và claim xem Cô lập multi-tenant.",
+          why: "Quota theo tenant chỉ đúng khi key không giả được: client đổi header là sang được quota của tenant khác. Xem Cô lập multi-tenant.",
         },
         {
           t: "**Kiểm rate của tenant** — Bucket theo key tenant hết token thì trả `429` kèm `Retry-After`.",
-          why: "Kiểm rate trước vì nó rẻ nhất: chỉ đọc và trừ một counter. RFC 6585 cho phép 429 kèm `Retry-After` để báo client chờ bao lâu (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
+          why: "Đây là suy luận: kiểm rate trước vì chỉ tốn đọc và trừ một counter. RFC 6585 cho phép 429 kèm `Retry-After` để báo client chờ bao lâu (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
         },
         {
           t: "**Giữ một slot concurrency** — Tenant hết slot thì từ chối ngay, không xếp hàng vô hạn.",
@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       title: "Fair queuing cho job nền",
-      intro: "Job nền chung queue và worker nên noisy neighbor đến chậm hơn nhưng kéo dài hơn ở API. Chọn cách chia worker theo bảng.",
+      intro: "Job nền dùng chung queue và worker. Tenant đẩy backlog lớn chiếm worker tới khi backlog cạn, nên cách chia worker quyết định tenant khác chờ bao lâu.",
       table: {
         head: ["Cách chia", "Tenant ồn ảnh hưởng tenant khác", "Tận dụng worker", "Chọn khi"],
         rows: [
@@ -82,15 +82,18 @@ BK.topic({
             why: "Đây là silo ở tầng worker. AWS SaaS Lens khuyên chỉ silo ở tầng đang là bottleneck, không silo cả stack (https://wa.aws.amazon.com/saas.question.PERF_1.en.html).",
           },
           {
-            cells: ["Hàng theo tenant, worker lấy xoay vòng", "Chỉ làm chậm job của chính nó.", "Cao; tenant ồn dùng phần worker rảnh.", "Nhiều tenant chung một nhóm worker."],
+            cells: ["Queue theo tenant, worker lấy xoay vòng", "Chỉ làm chậm job của chính nó.", "Cao; tenant ồn dùng phần worker rảnh.", "Nhiều tenant chung một nhóm worker."],
             why: "Đây là ý của fair queuing: các flow độc lập đều tiến triển khi tổng tải vượt công suất (https://kubernetes.io/docs/concepts/cluster-administration/flow-control/). SQS fair queues làm việc này tự động khi producer đặt `MessageGroupId` là tenant trên standard queue, consumer không phải sửa.",
           },
           {
-            cells: ["Shuffle sharding hàng", "Chỉ lấp các hàng trong nhóm hàng của nó.", "Cao", "Quá nhiều tenant để mỗi tenant một hàng."],
-            why: "Kubernetes hash mỗi flow vào một nhóm `handSize` hàng trong `queues` hàng; một flow giữ tối đa `handSize * queueLengthLimit` request chờ. `queues` bằng 1 là tắt fair queuing (https://kubernetes.io/docs/concepts/cluster-administration/flow-control/). Phép tính tổ hợp xem Cell-based & Static Stability.",
+            cells: ["Shuffle sharding queue", "Chỉ lấp các queue trong nhóm queue của nó.", "Cao", "Quá nhiều tenant để mỗi tenant một queue."],
+            why: "Kubernetes gán mỗi flow vào một nhóm `handSize` queue trong `queues` queue; một flow giữ tối đa `handSize * queueLengthLimit` request chờ. `queues` bằng 1 là tắt fair queuing (https://kubernetes.io/docs/concepts/cluster-administration/flow-control/). Xem Cell-based & Static Stability.",
           },
         ],
       },
+    },
+    {
+      title: "Bẫy khi chia worker cho tenant",
       points: [
         {
           t: "**Giới hạn job đang chạy của mỗi tenant** ở worker, không chỉ giới hạn job được đẩy vào.",
@@ -118,7 +121,7 @@ BK.topic({
           },
           {
             cells: ["Hết quota count hoặc storage", "Kubernetes `403`; Google `429` với `RESOURCE_EXHAUSTED`", "Không tự retry; xoá bớt hoặc nâng gói."],
-            why: "ResourceQuota từ chối bằng 403 kèm thông điệp nêu ràng buộc bị vi phạm (https://kubernetes.io/docs/concepts/policy/resource-quotas/). Google ánh xạ `RESOURCE_EXHAUSTED`, kể cả hết quota theo user, sang 429 (https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto). Hai bên khác mã nhưng đều không có thời điểm tự hồi.",
+            why: "ResourceQuota từ chối bằng 403 kèm thông điệp nêu ràng buộc bị vi phạm (https://kubernetes.io/docs/concepts/policy/resource-quotas/). Google ánh xạ `RESOURCE_EXHAUSTED`, kể cả hết quota theo user, sang 429 (https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto). Google không có mã riêng cho quota không tự hồi, nên body phải nói rõ loại quota.",
           },
           {
             cells: ["Gói của tenant không có tính năng", "`403`", "Không retry; đổi gói."],
@@ -130,6 +133,9 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Body của lỗi quota",
       points: [
         {
           t: "**Body nêu rõ quota nào hết**, limit, usage hiện tại và khi nào hồi, ở dạng máy đọc được.",
@@ -174,11 +180,11 @@ BK.topic({
     },
     {
       t: "**Tách tenant lớn ở tầng nghẽn**: queue, nhóm worker hoặc reserved concurrency riêng, không tách cả stack.",
-      why: "SaaS Lens khuyên chỉ silo ở tầng là bottleneck, ví dụ dùng reserved concurrency của Lambda cho tier cao (https://wa.aws.amazon.com/saas.question.PERF_1.en.html). Tách cả stack hay cả cell cho một tenant xem Cô lập multi-tenant.",
+      why: "SaaS Lens khuyên chỉ silo ở tầng là bottleneck, ví dụ dùng reserved concurrency của Lambda cho tier cao (https://wa.aws.amazon.com/saas.question.PERF_1.en.html). Xem Cell-based & Static Stability.",
     },
     {
       t: "**Chia quota cho số server** chỉ đúng khi traffic của tenant rải đều các server.",
-      why: "Mỗi server giữ quota bằng tổng chia N thì không cần gọi kho đếm chung, nhưng AWS nói rõ cách này giả định request phân bố đều (https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems). Load balancer dính phiên dồn một tenant vào một server thì tenant bị chặn sớm.",
+      why: "Mỗi server giữ quota bằng tổng chia N thì không cần gọi kho đếm chung, nhưng AWS nói rõ cách này giả định request phân bố đều (https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems). Suy ra: load balancer dính phiên dồn một tenant vào một server thì tenant bị chặn sớm.",
     },
     {
       t: "**Usage plan của API Gateway là best effort**, không dùng làm chặn chi phí hay chặn truy cập.",
@@ -187,12 +193,12 @@ BK.topic({
   ],
   tips: [
     "Bài multi-tenant: nêu ba loại quota (rate, concurrency, storage), mỗi loại áp ở đâu, và hết thì trả mã gì.",
-    "Khi có job nền, nói fair queuing: hàng theo tenant, worker lấy xoay vòng, giới hạn job đang chạy mỗi tenant.",
+    "Khi có job nền, nói fair queuing: queue theo tenant, worker lấy xoay vòng, giới hạn job đang chạy mỗi tenant.",
   ],
   cards: [
     [
       "Tenant A đẩy một triệu job, job của tenant B chờ hai giờ. Sửa thế nào?",
-      "Chia hàng theo tenant, worker lấy xoay vòng và giới hạn job đang chạy mỗi tenant. A chỉ làm chậm chính nó.",
+      "Chia queue theo tenant, worker lấy xoay vòng và giới hạn job đang chạy mỗi tenant. A chỉ làm chậm chính nó.",
     ],
     [
       "Hết quota dung lượng mà trả 429 kèm `Retry-After` thì sai ở đâu?",
