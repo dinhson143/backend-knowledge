@@ -151,8 +151,8 @@ BK.topic({
             why: "`fork()` với copy-on-write nên không chặn process chính, nhưng tốn thêm RAM khi ghi nhiều.",
           },
           {
-            cells: ["AOF", "Log mọi lệnh, `fsync everysec`", "Mất ~1s (tệ nhất ~2s); cần rewrite"],
-            why: "100 lần `INCR` là 100 dòng, nên phải rewrite định kỳ.",
+            cells: ["AOF", "Log mọi lệnh, `fsync everysec`", "Mất khoảng 1s ghi khi sự cố; cần rewrite"],
+            why: "100 lần `INCR` là 100 dòng, nên phải rewrite định kỳ (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
           },
           {
             cells: ["RDB + AOF", "Kết hợp", "Khuyến nghị khi cần bền"],
