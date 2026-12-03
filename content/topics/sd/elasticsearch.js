@@ -77,7 +77,7 @@ BK.topic({
         },
         {
           t: "**Relevance** mặc định là **BM25**, dạng TF/IDF có chuẩn hoá độ dài (https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity).",
-          why: "Từ hiếm trong cả index nặng điểm hơn từ phổ biến; field ngắn khớp được điểm cao hơn field dài.",
+          why: "Từ hiếm trong cả index nặng điểm hơn từ phổ biến; field ngắn khớp được điểm cao hơn field dài. Ý nghĩa hai tham số `k1`, `b`: xem Full-text Search.",
         },
       ],
     },
