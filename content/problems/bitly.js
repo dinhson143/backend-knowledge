@@ -175,4 +175,87 @@ BK.problem({
     },
   ],
   sims: ["cache-aside"],
+  tiers: [
+    {
+      title: "Tạo link và redirect",
+      angle: "Thiết kế tối thiểu: một bảng ánh xạ và hai API.",
+      points: [
+        "Bảng `urls` có `short_code` làm primary key, kèm `long_url`, `expires_at` và chủ sở hữu.",
+        "Redirect tra bảng theo primary key rồi trả 302.",
+        {
+          t: "Custom alias dùng chung ràng buộc unique; trùng thì trả 409.",
+          why: "Unique constraint là lưới an toàn cho cả mã sinh tự động lẫn alias do người dùng chọn, không cần bước kiểm tra riêng.",
+        },
+        "Chỉ nhận URL có scheme `http` hoặc `https` và độ dài giới hạn.",
+      ],
+    },
+    {
+      title: "Đọc gấp nghìn lần ghi",
+      angle: "Từ đúng sang nhanh: cache và replica lo đường đọc, đường ghi giữ đơn giản.",
+      points: [
+        {
+          t: "Cache cả kết quả không tồn tại, với TTL ngắn.",
+          why: "Kẻ quét mã ngẫu nhiên tạo hàng loạt cache miss và đập thẳng DB. Một key âm tính ngắn hạn chặn phần lớn lượt này.",
+        },
+        {
+          t: "Redis đặt `maxmemory-policy allkeys-lru` để cache tự đẩy link lâu không click.",
+          why: "Redis docs gợi ý `allkeys-lru` làm lựa chọn mặc định khi không có lý do khác. Mặc định `noeviction` sẽ báo lỗi khi đầy (https://redis.io/docs/latest/develop/reference/eviction/).",
+        },
+        {
+          t: "Replica trả không thấy mã thì đọc lại primary một lần trước khi trả 404.",
+          why: "Link vừa tạo có thể chưa kịp tới replica. Đường dự phòng này chỉ chạy khi miss nên không làm tăng tải primary lúc bình thường.",
+        },
+        "Ghi click vào queue và đếm bất đồng bộ để redirect không chờ analytics.",
+      ],
+    },
+    {
+      title: "Redis hay DB chết giữa chừng",
+      angle: "Từ nhanh sang bền: counter, cache và primary lỗi thì mã không được trùng và redirect vẫn chạy.",
+      points: [
+        {
+          t: "Counter lùi sau failover thì INSERT trùng key, Write Service xin số mới và thử lại.",
+          why: "Redis replicate bất đồng bộ nên một lệnh `INCR` đã trả lời vẫn có thể mất khi failover (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/). Primary key của Postgres biến lỗi này thành lỗi thử lại được thay vì mã trùng.",
+        },
+        "Cache chết thì redirect đọc replica; chặn bằng rate limit để DB không bị đè.",
+        {
+          t: "Primary Postgres chết thì promote replica; redirect không bị ảnh hưởng, tạo link chờ vài giây.",
+          why: "Đường đọc và đường ghi đã tách nên chỉ đường ghi gián đoạn. Điều này khớp với yêu cầu availability hơn consistency.",
+        },
+      ],
+    },
+    {
+      title: "Lạm dụng và kẻ đoán mã",
+      angle: "Từ bền sang an toàn: dịch vụ này bị dùng để che link độc và để dò link riêng tư.",
+      points: [
+        {
+          t: "Kiểm URL đích với danh sách link độc trước khi tạo, và quét lại link cũ định kỳ.",
+          why: "Google Safe Browsing Lookup API nhận tối đa 500 URL mỗi lần và chỉ cho dùng phi thương mại. Dịch vụ thương mại dùng Web Risk API (https://developers.google.com/safe-browsing/v4/lookup-api).",
+        },
+        "Giới hạn số link tạo theo API key và theo IP để bot không tạo hàng triệu link rác.",
+        "Chặn đích trỏ về chính domain rút gọn và giữ danh sách alias dành riêng như `api`, `admin`.",
+        {
+          t: "Link hết hạn trả 410 Gone, không trả 404.",
+          why: "RFC 9110 định nghĩa 410 là tài nguyên không còn và khả năng cao là vĩnh viễn. Trả 410 giúp crawler và người dùng phân biệt link hết hạn với mã gõ sai (https://www.rfc-editor.org/rfc/rfc9110#name-410-gone).",
+        },
+        "Giám sát hit ratio, p99 redirect và tỉ lệ 404 theo thời gian để phát hiện đợt quét mã.",
+      ],
+    },
+    {
+      title: "Nhiều năm, nhiều vùng, nhiều link",
+      angle: "Từ an toàn sang tiến hoá: dữ liệu tăng, người dùng toàn cầu, chi phí đáng kể.",
+      points: [
+        {
+          t: "Mã tự dài ra khi counter vượt 62^6, nên không cần migrate dữ liệu cũ.",
+          why: "62^6 ≈ 56.8 tỷ nên mã 6 ký tự hết ở khoảng đó; mã 7 ký tự dùng được tới 62^7 ≈ 3.5 nghìn tỷ. Route `/{code}` không đổi vì độ dài mã chỉ là dữ liệu.",
+        },
+        "Thêm read replica và CDN theo vùng; chỉ shard khi một Postgres không còn chứa được dữ liệu (500 GB vẫn vừa).",
+        "Tách analytics sang kho cột riêng khi cần báo cáo; Postgres chỉ giữ ánh xạ.",
+        {
+          t: "Link hết hạn hoặc bị xoá không bao giờ cấp lại mã cũ cho đích khác.",
+          why: "Người ta đã in, chia sẻ hoặc lưu mã đó. Cấp lại sẽ đưa họ tới nội dung họ không dự định, nên rủi ro lớn hơn lợi ích tiết kiệm không gian mã.",
+        },
+        "Cache chỉ nên đủ giữ phần link hot; đo hit ratio trước khi tăng RAM.",
+      ],
+    },
+  ],
 });

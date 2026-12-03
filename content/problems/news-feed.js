@@ -197,4 +197,81 @@ BK.problem({
     },
   ],
   sims: ["queue", "outbox"],
+  tiers: [
+    {
+      title: "Đăng bài và xem feed",
+      angle: "Thiết kế tối thiểu: feed dựng sẵn thành danh sách post id mỗi user.",
+      points: [
+        "Posts DB lưu bài; bảng follow lưu cả hai chiều (ai follow tôi, tôi follow ai).",
+        {
+          t: "Mỗi user có một sorted set post id, điểm là thời điểm đăng.",
+          why: "Chỉ lưu id nên sửa hoặc xoá bài không phải cập nhật nhiều feed. Đọc feed là một lần lấy list rồi batch-get nội dung.",
+        },
+        "Phân trang bằng cursor theo `(timestamp, postId)`, không dùng OFFSET.",
+      ],
+    },
+    {
+      title: "Hàng trăm triệu feed phải dựng",
+      angle: "Từ đúng sang nhanh: chi phí fan-out thành vấn đề chính, không phải chi phí đọc.",
+      points: [
+        {
+          t: "Chia danh sách follower thành các job nhỏ trên Kafka, mỗi job vài trăm user.",
+          why: "Một tác giả nhiều follower không giữ chết một worker, và các job chạy song song trên nhiều partition. Job nhỏ cũng retry rẻ hơn khi lỗi.",
+        },
+        {
+          t: "Worker gom nhiều `ZADD` vào một pipeline gửi cùng lúc.",
+          why: "Pipelining gói nhiều lệnh vào một round trip và giảm lượng system call (https://redis.io/faq/doc/1mebipyp1e/performance-tuning-best-practices). Trên Redis Cluster pipeline vẫn tốn một round trip cho mỗi shard.",
+        },
+        "Chỉ giữ feed trong cache cho user hoạt động gần đây; feed của người ngủ đông hết hạn.",
+        "Shard Redis theo `userId`; một feed không bao giờ phải nằm trên hai node.",
+      ],
+    },
+    {
+      title: "Worker chết, cache mất",
+      angle: "Từ nhanh sang bền: feed là dữ liệu dẫn xuất nên phải dựng lại được.",
+      points: [
+        {
+          t: "Fan-out chạy at-least-once; chạy lại cùng một bài không làm feed sai.",
+          why: "`ZADD` với member đã có chỉ cập nhật điểm, nên feed không có bài trùng (https://redis.io/docs/latest/commands/zadd/). Vì thế worker retry hoặc event gửi lại đều vô hại.",
+        },
+        {
+          t: "Feed cache mất thì dựng lại từ Posts DB và bảng follow, có giới hạn tốc độ.",
+          why: "Cache là bản sao tính được nên mất không mất dữ liệu. Giới hạn tốc độ dựng lại để một lần Redis restart không kéo sập Posts DB.",
+        },
+        "Event lỗi lặp lại sang dead-letter topic để không chặn partition.",
+        "Dùng outbox hoặc DynamoDB Streams để việc lưu bài và phát event không lệch nhau khi crash.",
+      ],
+    },
+    {
+      title: "Chặn, xoá bài và spam",
+      angle: "Từ bền sang an toàn: feed dựng sẵn chứa id mà quyền xem có thể đã đổi sau đó.",
+      points: [
+        {
+          t: "Lọc quyền xem lúc đọc: chặn, bài riêng tư và bài đã xoá bị bỏ khỏi kết quả.",
+          why: "Feed đã dựng sẵn không biết chuyện chặn hoặc xoá xảy ra sau. Đọc bài bằng batch-get rồi lọc cho phép quyền luôn có hiệu lực mà không phải sửa nhiều feed.",
+        },
+        "Giới hạn tốc độ đăng bài và follow theo user để bot không làm phình fan-out.",
+        {
+          t: "Đo độ trễ fan-out từ lúc có event đến lúc bài vào feed, đặt cảnh báo theo mục tiêu 1 phút.",
+          why: "Đây chính là SLO của yêu cầu eventual consistency. Consumer lag của Kafka là tín hiệu sớm trước khi người dùng thấy feed chậm.",
+        },
+      ],
+    },
+    {
+      title: "Xếp hạng và chi phí RAM",
+      angle: "Từ an toàn sang tiến hoá: feed không còn theo thời gian thuần và RAM là khoản tốn nhất.",
+      points: [
+        {
+          t: "Chuyển sang xếp hạng: feed lưu danh sách ứng viên, rerank lúc đọc bằng điểm tính theo user.",
+          why: "Cursor phải dùng thứ tự rerank thay vì timestamp, và phân trang cần giữ cố định tập ứng viên trong phiên. Phần lưu feed không đổi nên fan-out cũ dùng lại được.",
+        },
+        "Giữ vài trăm id mỗi feed; phần xa hơn dựng lại theo yêu cầu từ Posts DB.",
+        "Media nằm ở object storage và CDN; Posts DB chỉ giữ metadata và đường dẫn.",
+        {
+          t: "Ngưỡng celebrity chỉnh theo dữ liệu đo: chi phí fan-out so với chi phí gộp lúc đọc.",
+          why: "Ngưỡng thấp làm đọc phải gộp nhiều nguồn, ngưỡng cao làm fan-out quá lớn. Đo độ trễ đọc và số lần ghi mỗi bài rồi mới dời ngưỡng.",
+        },
+      ],
+    },
+  ],
 });

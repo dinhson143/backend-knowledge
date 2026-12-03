@@ -172,4 +172,82 @@ BK.problem({
     },
   ],
   sims: ["realtime"],
+  tiers: [
+    {
+      title: "Hai người sửa một doc",
+      angle: "Thiết kế tối thiểu: một server giữ doc và xếp thứ tự mọi op.",
+      points: [
+        "Doc là chuỗi op có số version tăng dần; server là nơi duy nhất cấp version.",
+        {
+          t: "Client áp op lên bản local ngay, rồi gửi kèm version nền để server transform.",
+          why: "Áp ngay giúp người gõ không thấy trễ mạng. Server dựa vào version nền để biết op cần dịch qua những op nào.",
+        },
+        "Mỗi op ghi vào ops log trước khi server ack và phát cho người khác.",
+      ],
+    },
+    {
+      title: "Doc nóng và người xem đông",
+      angle: "Từ đúng sang nhanh: giới hạn nằm ở số người xem và tần suất cursor, không ở số người sửa.",
+      points: [
+        {
+          t: "Tách người chỉ xem khỏi người sửa: viewer nhận bản phát chỉ đọc, không vào hàng đợi op.",
+          why: "Một doc có thể có hàng nghìn người đọc nhưng chỉ vài chục người sửa. Phát op tới viewer là việc rẻ và tách được ra node riêng, khỏi tranh CPU với việc transform.",
+        },
+        "Gom cursor thành cập nhật định kỳ vài chục mili giây, mỗi người chỉ gửi vị trí mới nhất.",
+        {
+          t: "Gộp các ký tự gõ liền nhau thành một op trước khi gửi.",
+          why: "Gõ nhanh sinh nhiều op nhỏ liên tiếp. Gộp giảm số message, số lần transform và số bản ghi ops log.",
+        },
+        "Doc không ai mở thì bị đuổi khỏi RAM, lần mở sau nạp lại từ snapshot cộng op mới.",
+      ],
+    },
+    {
+      title: "Server chết giữa phiên sửa",
+      angle: "Từ nhanh sang bền: server giữ doc có thể chết hoặc đổi chủ lúc đang có op chưa ack.",
+      points: [
+        {
+          t: "Client lưu op chưa ack, nối lại với `(clientId, last_acked_version)` rồi gửi lại.",
+          why: "Server mới nạp doc từ snapshot và ops log, nên mọi op đã ack đều còn. Op chưa ack gửi lại và server bỏ trùng theo `(clientId, seq)`.",
+        },
+        "Op chỉ được ack sau khi ghi bền, nên mất một server không làm mất chữ đã báo là lưu.",
+        {
+          t: "Deploy server bằng cách drain: ngừng nhận doc mới, chuyển doc đang mở sang node khác rồi mới tắt.",
+          why: "Mỗi lần restart ngắt toàn bộ kết nối WebSocket của node đó. Chuyển có kiểm soát tránh cả nghìn client cùng nối lại một lúc.",
+        },
+        "Client offline giữ op trong hàng đợi local; khi nối lại, server transform chúng qua các op đã xảy ra trong lúc đó.",
+      ],
+    },
+    {
+      title: "Quyền thay đổi giữa phiên",
+      angle: "Từ bền sang an toàn: kết nối kéo dài hàng giờ nên quyền và đầu vào phải kiểm lại.",
+      points: [
+        {
+          t: "Kiểm Origin khi bắt tay WebSocket và xác thực người dùng trước khi cho vào doc.",
+          why: "RFC 6455 nói server nên kiểm Origin và trả 403 nếu không hợp lệ. Thiếu bước này, trang web lạ có thể mở WebSocket bằng cookie của người dùng (Cross-Site WebSocket Hijacking) (https://www.rfc-editor.org/rfc/rfc6455#section-10.2).",
+        },
+        "Kiểm quyền sửa trên từng op, và ngắt hoặc hạ xuống chỉ đọc ngay khi quyền bị thu hồi giữa phiên.",
+        {
+          t: "Kiểm hợp lệ op: vị trí trong phạm vi, kích thước giới hạn, tốc độ theo từng kết nối.",
+          why: "Client có thể gửi op sai hoặc quá lớn để làm lỗi lúc transform hoặc làm đầy RAM. Từ chối sớm bảo vệ doc cho mọi người cùng sửa.",
+        },
+        "Giám sát p99 độ trễ op, số kết nối mỗi node và tỉ lệ op bị từ chối.",
+      ],
+    },
+    {
+      title: "Offline, rich text, chi phí RAM",
+      angle: "Từ an toàn sang tiến hoá: nhu cầu offline và định dạng phong phú làm đổi mô hình dữ liệu.",
+      points: [
+        {
+          t: "Khi cần sửa offline dài, chuyển sang CRDT ở tầng dữ liệu của doc, giữ nguyên lớp kết nối và ops log.",
+          why: "CRDT hội tụ không cần server xếp thứ tự, nên hợp offline. Đổi lại mỗi ký tự giữ metadata, và Yjs vẫn giữ tombstone cho phần đã xoá dù đã bỏ nội dung (https://github.com/yjs/yjs).",
+        },
+        {
+          t: "Cursor và presence để ở kênh riêng, không vào lịch sử doc dù đổi mô hình dữ liệu.",
+          why: "Yjs cũng tách awareness khỏi doc vì thông tin này không cần lưu qua các phiên (https://docs.yjs.dev/getting-started/adding-awareness).",
+        },
+        "Thêm loại op mới (định dạng, bảng, comment) bằng op có trường `type` và phiên bản để client cũ bỏ qua loại chưa biết.",
+        "Cân RAM giữ doc nóng với tốc độ nạp lại: đo thời gian mở doc từ snapshot trước khi tăng thời gian giữ.",
+      ],
+    },
+  ],
 });

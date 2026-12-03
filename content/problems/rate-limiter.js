@@ -154,4 +154,94 @@ BK.problem({
     },
   ],
   sims: ["token-bucket"],
+  tiers: [
+    {
+      title: "Một gateway, một rule",
+      angle: "Thiết kế tối thiểu: xác định client, đếm, và từ chối khi vượt.",
+      points: [
+        "Identity lấy theo thứ tự: API key, user id từ JWT, rồi mới tới IP.",
+        {
+          t: "Mỗi client có một token bucket trong RAM của gateway, theo rule của gói dịch vụ.",
+          why: "Bucket chỉ cần `tokens` và `lastRefill`, refill tính lười khi có request. Một gateway thì chưa cần chia sẻ trạng thái.",
+        },
+        {
+          t: "Vượt giới hạn trả 429 kèm `Retry-After` và header số còn lại.",
+          why: "RFC 6585 định nghĩa 429 Too Many Requests và cho phép kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc6585#section-4). Header còn lại giúp client tự giãn nhịp trước khi bị chặn.",
+        },
+      ],
+    },
+    {
+      title: "1M req/s qua nhiều gateway",
+      angle: "Từ đúng sang nhanh: quota phải dùng chung mà không thêm một round trip cho mỗi request.",
+      points: [
+        {
+          t: "Xếp hai tầng: bucket cục bộ hấp thụ burst, bucket chung ở Redis giữ quota thật.",
+          why: "Envoy cũng khuyên dùng local rate limit cùng global rate limit để giảm tải cho dịch vụ global (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting). Tầng cục bộ chặn rõ ràng vượt mức trước khi chạm Redis.",
+        },
+        {
+          t: "Gateway xin một lô token từ Redis rồi cấp dần trong RAM.",
+          why: "Mỗi lô thay cho hàng trăm round trip. Đổi lại quota có sai lệch tối đa bằng tổng lô còn dở trên các gateway.",
+        },
+        {
+          t: "Gọi Lua bằng `EVALSHA` thay vì gửi cả script mỗi lần.",
+          why: "Script cache của Redis mất khi restart hoặc failover, nên khi nhận lỗi script không tồn tại phải nạp lại bằng `SCRIPT LOAD` rồi thử lại (https://redis.io/docs/latest/commands/evalsha/).",
+        },
+        "Client cực lớn dồn vào một shard thì cho riêng nó một kênh hoặc tách key thành nhiều bucket nhỏ.",
+      ],
+    },
+    {
+      title: "Redis lỗi hoặc mất dữ liệu",
+      angle: "Từ nhanh sang bền: kho dùng chung có thể chậm, chết, hoặc quên trạng thái gần nhất.",
+      points: [
+        {
+          t: "Failover Redis có thể làm bucket vừa trừ bị mất, nên chấp nhận bucket đầy lại.",
+          why: "Redis replicate bất đồng bộ nên ghi vừa được xác nhận vẫn có thể mất khi failover (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/). Với rate limit, hậu quả chỉ là lọt thêm vài request.",
+        },
+        "Timeout 5ms, kèm circuit breaker để khi Redis chết gateway ngừng thử từng request.",
+        {
+          t: "Khi Redis chết, mỗi gateway dùng limiter cục bộ với hạn mức bằng quota chia cho số gateway.",
+          why: "Giữ được một mức bảo vệ thô thay vì hoàn toàn không giới hạn. Route nhạy cảm như login và OTP vẫn fail-closed.",
+        },
+      ],
+    },
+    {
+      title: "Giả IP, tràn key, rule sai",
+      angle: "Từ bền sang an toàn: kẻ tấn công né giới hạn, còn người vận hành sửa rule sai.",
+      points: [
+        {
+          t: "Chỉ đọc IP client từ `X-Forwarded-For` qua các proxy đã biết, không tin giá trị ngoài cùng bên trái.",
+          why: "MDN nói dùng header này cho rate limiting thì chỉ được dùng địa chỉ do proxy tin cậy thêm vào. Nếu không, kẻ tấn công đổi header mỗi request để né giới hạn (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For).",
+        },
+        {
+          t: "Mọi key bucket có TTL bằng thời gian refill đầy.",
+          why: "Kẻ tấn công tạo triệu identity khác nhau sẽ làm đầy RAM Redis nếu key sống mãi. Bucket đã đầy thì xoá cũng không mất gì.",
+        },
+        {
+          t: "Rule mới chạy chế độ bóng (chỉ ghi log, không chặn) trước khi bật thật.",
+          why: "Rule sai chặn nhầm khách hợp lệ là sự cố. Đếm số request sẽ bị chặn trên lưu lượng thật cho biết rule có hợp lý trước khi bật.",
+        },
+        "Với IPv6, đếm theo tiền tố mạng thay vì từng địa chỉ để một người không có hàng tỷ địa chỉ.",
+        "Giám sát số allowed và denied theo từng rule, cùng tỉ lệ request đi vào đường fail-open.",
+      ],
+    },
+    {
+      title: "Nhiều tầng quota, nhiều vùng",
+      angle: "Từ an toàn sang tiến hoá: sản phẩm cần quota phức tạp hơn và hạ tầng trải ra nhiều vùng.",
+      points: [
+        "Thêm tầng quota theo giây cho burst và theo ngày cho gói; một request phải qua cả hai.",
+        {
+          t: "Rule nằm trong kho cấu hình, gateway nạp lại nóng, không cần deploy.",
+          why: "Đổi hạn mức của một khách là việc hằng ngày. Cache rule trong RAM gateway nên việc nạp lại không thêm gì vào đường nóng.",
+        },
+        {
+          t: "Nhiều vùng: mỗi vùng giữ Redis riêng với phần quota chia sẵn, đồng bộ chậm giữa vùng.",
+          why: "Đồng bộ toàn cục từng request cộng độ trễ liên vùng vào mọi API. Chấp nhận sai lệch quota nhỏ giữa các vùng đúng với yêu cầu chính xác đủ dùng.",
+        },
+        {
+          t: "Cân nhắc dịch vụ có sẵn (Envoy global rate limit) trước khi tự viết lớp dùng chung.",
+          why: "Envoy có tích hợp gRPC với dịch vụ rate limit, và bản tham chiếu viết bằng Go dùng Redis làm kho (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting).",
+        },
+      ],
+    },
+  ],
 });
