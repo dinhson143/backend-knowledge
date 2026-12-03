@@ -209,6 +209,7 @@
     "content/topics/cs/net-tcp-deep.js",
     "content/topics/cs/net-http-versions.js",
     "content/topics/cs/net-tls.js",
+    "content/topics/cs/net-grpc.js",
     "content/topics/cs/hw-numbers-float.js",
     "content/topics/cs/net-dns-deep.js",
     "content/topics/cs/net-sockets.js",
