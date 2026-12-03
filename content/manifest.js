@@ -392,6 +392,7 @@
     "content/problems/instagram.js",
     "content/problems/local-delivery.js",
     "content/problems/news-aggregator.js",
+    "content/problems/online-chess.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
