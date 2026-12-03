@@ -45,7 +45,7 @@ BK.topic({
     },
     {
       t: "**Dấu hiệu tách sai 1**: hai service luôn phải deploy cùng nhau. Đó là **lockstep change**, mất lợi ích deploy độc lập.",
-      why: "Richardson gọi đây là design-time coupling chặt, làm giảm năng suất (https://microservices.io/patterns/microservices.html).",
+      why: "Richardson gọi đây là design-time coupling chặt, làm giảm năng suất (https://microservices.io/patterns/microservices.html). Thư viện dùng chung chứa model domain cũng gây lockstep; xem Shared Library hay Service riêng?",
     },
     {
       t: "**Dấu hiệu tách sai 2**: hai service gọi nhau liên tục (chatty) cho một thao tác. Hai phần đó có thể thuộc cùng một service.",

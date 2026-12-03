@@ -62,7 +62,7 @@ BK.topic({
         },
         {
           t: "**Tự động hoá trong pipeline** như một gate, không phải bước review tay.",
-          why: "Thoughtworks coi đây là phần mở rộng tự nhiên của CI: gate tự động nên không chặn dòng chảy lên production (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development).",
+          why: "Thoughtworks coi đây là phần mở rộng tự nhiên của CI: gate tự động nên không chặn dòng chảy lên production (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development). Ghi gate này vào mục Confirmation của ADR tương ứng; xem Vòng đời ADR & Tech Radar.",
         },
         {
           t: "**Codebase cũ**: đóng băng vi phạm hiện có, chỉ chặn vi phạm mới.",
