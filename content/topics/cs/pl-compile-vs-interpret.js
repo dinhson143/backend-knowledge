@@ -28,7 +28,7 @@ BK.topic({
       },
       {
         cells: ["JIT", "Dịch đoạn chạy nóng sang mã máy", "Nhanh ở hot path", "Khởi động chậm, tốn bộ nhớ"],
-        why: "JIT đo xem đoạn nào chạy nóng rồi mới tối ưu đoạn đó. Code chạy ngắn chưa kịp nóng thì không được lợi.",
+        why: "JIT đo xem đoạn nào chạy nóng rồi mới tối ưu đoạn đó.",
       },
       ["Transpiler", "Dịch sang source ngôn ngữ khác", "Dùng lại toolchain có sẵn", "Debug qua hai lớp"],
     ],
@@ -39,10 +39,7 @@ BK.topic({
       t: "**CPython** compile source ra bytecode, cache ở `__pycache__/*.pyc`, kiểm thời gian sửa source để biết khi nào compile lại (https://docs.python.org/3/tutorial/modules.html).",
       why: "`.pyc` chỉ giúp **nạp nhanh hơn**, không giúp chạy nhanh hơn. Script chạy trực tiếp từ dòng lệnh không được cache.",
     },
-    {
-      t: "Bytecode CPython là chi tiết implementation, đổi giữa các phiên bản; xem bằng `dis` (https://docs.python.org/3/library/dis.html).",
-      why: "Đừng viết code dựa vào bytecode cụ thể; nó chỉ để hiểu và debug.",
-    },
+    "Bytecode CPython là chi tiết implementation, đổi giữa các phiên bản; xem bằng `dis` (https://docs.python.org/3/library/dis.html).",
     "Python 3.11 có **specializing adaptive interpreter**: lệnh chạy nhiều được thay bằng bản chuyên biệt theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/).",
     "Python 3.13 có **JIT copy-and-patch** thử nghiệm, **không bật** trong bản build mặc định (https://peps.python.org/pep-0744/).",
   ],
@@ -63,9 +60,6 @@ BK.topic({
         ],
       },
     },
-  ],
-  tips: [
-    "Hỏi \"Python có compile không\": có, ra bytecode; sau đó interpreter của CPython chạy bytecode đó.",
   ],
   cards: [
     ["Python có compile không?", "Có. CPython compile source ra bytecode, cache trong `.pyc`, rồi VM chạy bytecode."],

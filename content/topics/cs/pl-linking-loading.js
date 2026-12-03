@@ -21,10 +21,7 @@ BK.topic({
         cells: ["Mã thư viện", "Chép vào file chạy", "Nằm ở file `.so` riêng"],
         why: "Static library lặp lại mã trong từng file chạy và trong bộ nhớ khi chạy (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
       },
-      {
-        cells: ["Vá lỗi thư viện", "Phải link lại từng chương trình", "Thay thư viện, chương trình giữ nguyên"],
-        why: "Slide CS:APP nêu đúng ý này là nhược điểm của static library (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
-      },
+      ["Vá lỗi thư viện", "Phải link lại từng chương trình", "Thay thư viện, chương trình giữ nguyên"],
       ["Thiếu thư viện lúc chạy", "Không xảy ra", "Có thể xảy ra"],
     ],
   },
@@ -48,7 +45,7 @@ BK.topic({
     },
     {
       t: "Tên wheel có dạng `tên-phiên bản-python tag-abi tag-platform tag`. Wheel thuần Python dùng `py3-none-any`; C extension gắn với nền tảng như `manylinux_2_28_x86_64` (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
-      why: "Trong `manylinux_x_y`, x và y là phiên bản glibc tối thiểu. Tag đơn giản như `linux_x86_64` không đủ để phát hành wheel công khai cho Linux (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
+      why: "Trong `manylinux_x_y`, x và y là phiên bản glibc tối thiểu. Distro dùng musl thay glibc, như Alpine, cần wheel `musllinux_x_y`; không có wheel khớp thì pip build từ source (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
     },
   ],
   sections: [
@@ -76,10 +73,7 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Lỗi không nạp được thư viện: hỏi thư viện có trên máy không, đúng phiên bản không.",
-      why: "Hỏi thêm điều thứ ba: linker tìm thư viện ở đâu (đường dẫn tìm kiếm).",
-    },
+    "Lỗi không nạp được thư viện: kiểm thư viện có trên máy, đúng phiên bản, và nằm trong đường tìm của dynamic linker.",
     "Nhắc pip chọn wheel theo tag; không có wheel khớp thì phải build từ source và cần compiler.",
   ],
   cards: [
