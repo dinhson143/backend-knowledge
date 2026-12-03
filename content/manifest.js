@@ -305,6 +305,7 @@
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
     "content/sims/hash-ring.js",
+    "content/sims/tenant-guard.js",
     "content/sims/cap.js",
     "content/sims/split-brain.js",
     "content/sims/replica-lag.js",

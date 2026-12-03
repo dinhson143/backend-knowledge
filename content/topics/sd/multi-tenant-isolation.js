@@ -143,5 +143,5 @@ BK.topic({
     ["RLS bật rồi nhưng app vẫn thấy dữ liệu mọi tenant. Nguyên nhân thường gặp?", "App kết nối bằng role là owner/superuser/`BYPASSRLS`, hoặc bảng chưa `FORCE ROW LEVEL SECURITY` với owner."],
     ["Vì sao dùng `SET LOCAL` thay vì `SET` với connection pool?", "`SET` thường còn lại trên connection khi trả về pool và request sau thừa hưởng tenant sai; `SET LOCAL` hết hiệu lực khi transaction kết thúc."],
   ],
-  related: [],
+  related: ["tenant-guard"],
 });
