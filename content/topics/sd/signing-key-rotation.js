@@ -10,14 +10,14 @@ BK.topic({
     why: "Mỗi token mang `kid` trong header để verifier chọn khoá trong JWKS (JSON Web Key Set). OIDC Core §10.1.1 để issuer tự chọn lúc dùng khoá mới và yêu cầu JWKS SHOULD giữ khoá vừa thôi dùng thêm một thời gian (https://openid.net/specs/openid-connect-core-1_0.html#RotateSigKeys).",
   },
   story: {
-    problem: "Issuer tạo khoá mới và ký ngay; service còn cache JWKS cũ từ chối mọi token mới tới khi cache làm mới.",
+    problem: "Issuer tạo khoá mới và ký ngay; service cache JWKS cũ mà không tự tải lại sẽ từ chối token mới.",
     idea: "Tách ba mốc publish, bắt đầu ký, gỡ khoá; giữa hai mốc chờ đủ lâu cho cache và token cũ hết hạn.",
     tradeoff: "Một vòng xoay kéo dài bằng cache cộng TTL token; khoá bị lộ thì phải chấp nhận rớt token để gỡ ngay.",
   },
   sections: [
     {
       title: "Xoay khoá định kỳ",
-      intro: "Năm bước phía issuer. Đảo thứ tự bất kỳ hai bước nào cũng có lúc verifier gặp token mà nó không có khoá để kiểm.",
+      intro: "Năm bước phía issuer; phía verifier xem Authentication & Authorization. Đảo hai bước là có lúc verifier không có khoá để kiểm token.",
       flow: true,
       points: [
         {
@@ -34,11 +34,11 @@ BK.topic({
         },
         {
           t: "**Giữ khoá cũ trong JWKS** ít nhất bằng TTL dài nhất của token ký bằng nó, cộng clock skew.",
-          why: "Token ký bằng khoá cũ vẫn hợp lệ tới khi khoá cũ bị thu hồi (https://auth0.com/docs/get-started/tenant-settings/signing-keys/rotate-signing-keys). Tính theo `exp` là suy luận: chuẩn chỉ nói giữ trong một khoảng hợp lý. Refresh token mà là JWT ký bằng cùng khoá thì TTL của nó mới là mốc dài nhất.",
+          why: "Token ký bằng khoá cũ vẫn hợp lệ tới khi khoá cũ bị thu hồi (https://auth0.com/docs/get-started/tenant-settings/signing-keys/rotate-signing-keys). Tính theo `exp` là suy luận: chuẩn chỉ nói giữ trong một khoảng hợp lý. Nếu issuer ký cả loại token sống lâu hơn bằng cùng khoá thì mốc là TTL của loại đó.",
         },
         {
-          t: "**Gỡ khoá cũ khỏi JWKS** — từ đây token ký bằng khoá cũ không còn kiểm được.",
-          why: "Auth0 chỉ cho thu hồi khoá đã thôi dùng, nghĩa là phải xoay trước rồi mới thu hồi, và khoá đã thu hồi không dùng lại được (https://auth0.com/docs/get-started/tenant-settings/signing-keys/revoke-signing-keys).",
+          t: "**Gỡ khoá cũ khỏi JWKS** — verifier làm mới cache xong thì token ký bằng khoá cũ bị từ chối.",
+          why: "Auth0 chỉ cho thu hồi khoá đã thôi dùng, nghĩa là phải xoay trước rồi mới thu hồi, và khoá đã thu hồi không dùng lại được (https://auth0.com/docs/get-started/tenant-settings/signing-keys/revoke-signing-keys). Verifier cache khoá theo `kid` có thể còn nhận khoá cũ tới khi entry hết hạn; với xoay định kỳ điều này vô hại vì token cũ đã hết hạn.",
         },
       ],
     },
@@ -73,7 +73,7 @@ BK.topic({
         },
         {
           t: "**Tải JWKS lỗi thì giữ bản tốt cuối cùng**, chỉ ghi log, không xoá cache.",
-          why: "Thuật toán của Microsoft tiếp tục chạy bằng cấu hình tốt cuối cùng khi không tải được bản mới. Xoá cache lúc IdP chập chờn biến sự cố của IdP thành sự cố của mọi service.",
+          why: "Thuật toán của Microsoft tiếp tục chạy bằng cấu hình tốt cuối cùng khi không tải được bản mới (https://learn.microsoft.com/en-us/entra/identity-platform/signing-key-rollover). Xoá cache lúc IdP chập chờn biến sự cố của IdP thành sự cố của mọi service.",
         },
         {
           t: "**Tách khoá cho ID token và access token không thay được** việc kiểm `typ` và `aud`.",
@@ -85,18 +85,18 @@ BK.topic({
         },
         {
           t: "**Diễn tập xoay khoá ở môi trường dev** trước khi làm ở production.",
-          why: "Auth0 khuyên thử xoay trên tenant dev trước; Microsoft có script ép app dùng từng khoá để kiểm app có tự xoay được không. Lần xoay đầu tiên thường lộ ra service nào đang hardcode khoá.",
+          why: "Auth0 khuyên thử xoay trên tenant dev trước (https://auth0.com/docs/get-started/tenant-settings/signing-keys/rotate-signing-keys). Microsoft có script ép app dùng từng khoá để kiểm app có tự xoay được không (https://learn.microsoft.com/en-us/entra/identity-platform/signing-key-rollover).",
         },
       ],
     },
   ],
   tips: [
-    "Nói thời gian chờ bằng quy tắc: publish trước ít nhất một chu kỳ cache JWKS, giữ khoá cũ bằng TTL token dài nhất.",
+    "Thời gian chờ: publish trước tối thiểu một chu kỳ cache JWKS; giữ khoá cũ tối thiểu bằng TTL token dài nhất.",
   ],
   cards: [
     [
       "Vì sao không ký bằng khoá mới ngay khi vừa tạo?",
-      "Verifier còn cache JWKS cũ chưa có `kid` mới. Tải lại bị chặn tần suất nên token mới bị từ chối tới khi cache làm mới.",
+      "Verifier có thể còn cache JWKS cũ chưa có `kid` mới. Nếu nó không tự tải lại, hoặc tải lại bị chặn tần suất, token mới bị từ chối.",
     ],
     [
       "Khi nào được gỡ khoá cũ khỏi JWKS?",
