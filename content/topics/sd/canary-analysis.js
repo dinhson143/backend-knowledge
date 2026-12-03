@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Lên 100%** qua vài bậc, mỗi bậc lặp lại đo và quyết định.",
-          why: "Bậc lớn hơn lộ lỗi chỉ xuất hiện ở tải lớn, như cạn connection pool của dependency. Không có canary, đội trong ví dụ của Google SRE không rollback được và phải vá bản lỗi giữa sự cố (https://sre.google/workbook/canarying-releases/).",
+          why: "Bậc lớn hơn lộ lỗi chỉ xuất hiện ở tải lớn, như cạn connection pool của dependency. Lỗi lộ ở bậc nào thì abort ở bậc đó, chỉ phần traffic của bậc ấy bị ảnh hưởng (https://sre.google/workbook/canarying-releases/).",
         },
       ],
     },
@@ -96,6 +96,7 @@ BK.topic({
     },
     {
       title: "Các bậc canary với Argo Rollouts",
+      intro: "Mẫu chỉ cho thấy cách điều khiển bậc; `success-rate` là AnalysisTemplate định nghĩa metric và ngưỡng đạt bằng `successCondition`.",
       code: {
         lang: "yaml",
         lines: [
