@@ -42,14 +42,17 @@ BK.topic({
       t: "**Simple request**: GET, HEAD, POST với `Content-Type` là form hoặc `text/plain`, không header tuỳ chỉnh. Còn lại phải **preflight** `OPTIONS` trước.",
       why: "Form HTML vốn gửi được những request này từ xưa, nên server không cần đồng ý để nhận. Preflight bảo vệ server khỏi kiểu request mà form không gửi được.",
     },
-    "`Access-Control-Max-Age` cho trình duyệt cache kết quả preflight, mặc định 5 giây (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).",
+    {
+      t: "`Access-Control-Max-Age` cho trình duyệt cache kết quả preflight; không gửi header này thì chỉ cache 5 giây.",
+      why: "Trình duyệt còn đặt trần riêng: Firefox 24 giờ, Chromium 2 giờ (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age). Thiếu header này thì gần như mọi request không đơn giản tốn thêm một vòng OPTIONS.",
+    },
     {
       t: "**Gửi kèm cookie** (`credentials: \"include\"`): server phải trả `Access-Control-Allow-Credentials: true` và **một origin cụ thể**, không được `*`.",
       why: "Phản chiếu nguyên header `Origin` mà không kiểm allowlist thì mọi trang đều đọc được dữ liệu của user đang đăng nhập.",
     },
     {
-      t: "Chống CSRF: **synchronizer token** (có session), **signed double-submit cookie** (stateless), kiểm `Sec-Fetch-Site` (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).",
-      why: "Trang lạ gửi được request nhưng không đọc được token trong trang hay cookie của origin khác, nên không đoán ra token.",
+      t: "Chống CSRF: **synchronizer token** (có session), **signed double-submit cookie** (stateless), kiểm `Sec-Fetch-Site`.",
+      why: "Trang lạ gửi được request nhưng không đọc được token trong trang hay cookie của origin khác, nên không đoán ra token. `Sec-Fetch-Site` do trình duyệt đặt, script không giả được (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).",
     },
     "API gọi bằng `fetch` có thể bắt **header tuỳ chỉnh** như `X-CSRF-Token`: header này kích hoạt preflight, mà CORS chặt sẽ từ chối.",
     "**XSS phá mọi lớp chống CSRF**, vì script chạy ngay trên origin của bạn (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).",
