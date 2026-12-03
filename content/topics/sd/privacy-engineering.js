@@ -90,19 +90,19 @@ BK.topic({
         },
         {
           t: "**Xoá ở nguồn, phát event xoá** — DB chính xoá trước, rồi phát event cho mọi consumer.",
-          why: "Xoá nguồn trước để job đồng bộ không chép lại bản ghi vào cache hay index vừa dọn. Phát event cùng transaction với lệnh xoá thì không mất event; xem Outbox & CDC. Event store bất biến thì xem Event Versioning & Crypto-Shredding.",
+          why: "Thứ tự này suy ra từ cơ chế đồng bộ: dọn cache hay index trước thì job đồng bộ có thể chép lại bản ghi từ nguồn chưa xoá. Phát event cùng transaction với lệnh xoá thì không mất event. Xem Outbox & CDC. Xem Event Versioning & Crypto-Shredding cho event store bất biến.",
         },
         {
           t: "**Dọn bản sao dẫn xuất** — cache, search index, warehouse, file export đều nhận event và xoá.",
           why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Search index còn doc đã xoá trên đĩa tới khi merge (https://www.elastic.co/guide/en/elasticsearch/reference/8.15/indices-forcemerge.html).",
         },
         {
-          t: "**Báo processor và bên nhận** — gọi API xoá của vendor email, analytics, CRM.",
-          why: "Điều 19 đòi báo việc xoá cho từng bên đã nhận dữ liệu, trừ khi không thể hoặc tốn công không tương xứng (https://gdpr-info.eu/art-19-gdpr/). Điều 28(3)(e) buộc processor hỗ trợ controller đáp ứng quyền của chủ thể dữ liệu (https://gdpr-info.eu/art-28-gdpr/).",
+          t: "**Báo processor và bên nhận** — gọi API xoá của vendor xử lý dữ liệu thay bạn: email, analytics, CRM.",
+          why: "Điều 19 đòi báo việc xoá cho từng bên đã nhận dữ liệu, trừ khi không thể hoặc tốn công không tương xứng (https://gdpr-info.eu/art-19-gdpr/). Controller là bên quyết định mục đích xử lý; processor xử lý thay controller. Điều 28(3)(e) buộc processor hỗ trợ controller đáp ứng quyền của chủ thể dữ liệu (https://gdpr-info.eu/art-28-gdpr/).",
         },
         {
           t: "**Backup hết hạn theo vòng đời** — không sửa backup hay log bất biến; giữ danh sách id đã xoá để chạy lại sau restore.",
-          why: "Theo ICO, dữ liệu trong backup chưa ghi đè được phải được đặt ngoài tầm sử dụng tới khi bị thay theo lịch, và phải nói rõ với người dùng (https://ico.org.uk/for-organisations/guide-to-dp/guide-to-the-uk-gdpr/individual-rights/right-to-erasure). Chạy lại danh sách xoá sau restore là cách làm phổ biến, không phải điều luật ghi.",
+          why: "Backup thường bất biến hoặc chỉ ghi theo lịch, nên bản ghi của người đã xoá nằm đó tới khi backup hết hạn. Restore một backup cũ sẽ đưa họ trở lại, vì vậy danh sách id đã xoá phải sống lâu hơn backup cũ nhất. Đây là cách làm kỹ thuật suy ra từ cơ chế, không phải điều văn bản luật ghi.",
         },
       ],
     },
@@ -121,24 +121,24 @@ BK.topic({
           },
           {
             cells: ["Phải chống", "Lộ key hoặc bảng map", "Singling out, linkability, inference"],
-            why: "WP29 Opinion 05/2014 nêu ba rủi ro: tách riêng được bản ghi một người, nối hai bản ghi của cùng người, suy ra thuộc tính từ thuộc tính khác. Xoá field định danh thôi thường chưa đủ (https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf).",
+            why: "WP29 là nhóm tư vấn của EU, tiền thân EDPB. Opinion 05/2014 của họ nêu ba rủi ro: tách riêng được bản ghi một người, nối hai bản ghi của cùng người, suy ra thuộc tính từ thuộc tính khác. Xoá field định danh thôi thường chưa đủ (https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf).",
           },
           {
             cells: ["Dùng khi", "Cần nối lại người sau này: support, phân tích theo user", "Chỉ cần xu hướng: báo cáo tổng hợp, dữ liệu công bố"],
-            why: "Pseudonymization là biện pháp bảo mật được Điều 25(1) và 32 nhắc tên, giảm rủi ro nhưng không đưa dữ liệu ra khỏi GDPR (https://gdpr-info.eu/art-25-gdpr/).",
+            why: "Điều 25(1) nêu pseudonymisation làm ví dụ biện pháp bảo vệ từ thiết kế (https://gdpr-info.eu/art-25-gdpr/); Điều 32(1)(a) nêu nó cùng mã hoá là biện pháp bảo mật (https://gdpr-info.eu/art-32-gdpr/). Nó giảm rủi ro nhưng không đưa dữ liệu ra khỏi GDPR.",
           },
         ],
       },
     },
     {
       title: "Data residency",
-      intro: "GDPR không bắt lưu trong EU, nhưng đưa dữ liệu ra ngoài EEA cần adequacy decision hoặc safeguard như standard contractual clauses.",
+      intro: "Đưa dữ liệu ra ngoài EEA (EU cùng Iceland, Liechtenstein, Na Uy) cần cơ sở ở Chương V GDPR. Phổ biến nhất là adequacy decision hoặc safeguard.",
       table: {
         head: ["Luồng dữ liệu", "Có là transfer?"],
         rows: [
           {
             cells: ["Vendor ở nước thứ ba truy cập từ xa DB đặt ở EU để support", "Có, kể cả chỉ xem trên màn hình"],
-            why: "EDPB Guidelines 05/2021 coi truy cập từ xa từ nước thứ ba và lưu trên cloud ngoài EEA là transfer, khi đủ ba tiêu chí. Example 11 là processor ngoài EU truy cập dữ liệu ở EU (https://edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf).",
+            why: "Adequacy decision là quyết định của Uỷ ban châu Âu rằng nước nhận bảo vệ đủ mức, khi đó không cần xin phép riêng (https://gdpr-info.eu/art-45-gdpr/). EDPB là hội đồng các cơ quan bảo vệ dữ liệu EU. Guidelines 05/2021 của EDPB coi truy cập từ xa từ nước thứ ba và lưu trên cloud ngoài EEA là transfer, khi đủ ba tiêu chí. Example 11 là processor ngoài EU truy cập dữ liệu ở EU (https://edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf).",
           },
           {
             cells: ["Nhân viên công ty mang laptop ra nước ngoài, truy cập DB công ty", "Không, nhưng vẫn chịu đủ GDPR"],
@@ -146,7 +146,7 @@ BK.topic({
           },
           {
             cells: ["Log, trace, error report gửi tới SaaS ngoài EEA", "Có nếu chứa dữ liệu cá nhân"],
-            why: "Đây là áp tiêu chí \"gửi hoặc làm sẵn cho bên khác ở nước thứ ba\" vào telemetry, là suy luận chứ EDPB không nêu ví dụ này. Điều 46(2) liệt kê safeguard như standard data protection clauses và binding corporate rules (https://gdpr-info.eu/art-46-gdpr/).",
+            why: "Đây là áp tiêu chí \"gửi hoặc làm sẵn cho bên khác ở nước thứ ba\" vào telemetry, là suy luận chứ EDPB không nêu ví dụ này. Không có adequacy decision thì Điều 46(2) cho dùng safeguard như standard contractual clauses (điều khoản mẫu do Uỷ ban ban hành) hoặc binding corporate rules (https://gdpr-info.eu/art-46-gdpr/).",
           },
         ],
       },
@@ -163,7 +163,7 @@ BK.topic({
     },
     {
       t: "**Minimization bắt đầu ở API** — chỉ cần biết đủ 18 tuổi thì đừng lưu ngày sinh đầy đủ.",
-      why: "Điều 25(2) đặt mặc định ở lượng dữ liệu thu (https://gdpr-info.eu/art-25-gdpr/). Field không lưu thì không phải phân loại, không phải xoá, không lộ được. Ví dụ tuổi là minh hoạ của người viết, không phải ví dụ trong luật.",
+      why: "Điều 25(2) đặt mặc định ở lượng dữ liệu thu (https://gdpr-info.eu/art-25-gdpr/). Field không lưu thì không phải phân loại, không phải xoá, không lộ được.",
     },
     {
       t: "**Hạn giữ trừ độ trễ xoá** — TTL và lifecycle xoá muộn hơn hạn vài giờ tới vài ngày.",
@@ -171,7 +171,7 @@ BK.topic({
     },
     {
       t: "**Crypto-shredding không thay danh mục** — bản đã giải mã trong cache, index, warehouse không biến mất khi xoá key.",
-      why: "Xoá key chỉ làm bản mã hoá không đọc được; mọi bản sao lưu dạng rõ vẫn cần luồng xoá riêng. Chi tiết xem Event Versioning & Crypto-Shredding.",
+      why: "Xoá key chỉ làm bản mã hoá không đọc được; mọi bản sao lưu dạng rõ vẫn cần luồng xoá riêng. Xem Event Versioning & Crypto-Shredding.",
     },
   ],
   tips: [
@@ -185,11 +185,11 @@ BK.topic({
     ],
     [
       "DB đặt ở region EU thì có tránh được transfer không?",
-      "Không chắc. Vendor ngoài EEA truy cập từ xa để support, hoặc telemetry gửi ra ngoài, vẫn là transfer.",
+      "Không chắc. Vendor ngoài EEA truy cập từ xa để support là transfer; telemetry chứa dữ liệu cá nhân gửi ra ngoài cũng vậy.",
     ],
     [
       "Vì sao xoá ở DB nguồn trước rồi mới dọn cache và search index?",
-      "Dọn bản sao trước thì job đồng bộ có thể chép lại bản ghi từ nguồn chưa xoá.",
+      "Suy ra từ cơ chế đồng bộ: dọn bản sao trước thì job đồng bộ có thể chép lại bản ghi từ nguồn chưa xoá.",
     ],
   ],
   related: ["outbox"],
