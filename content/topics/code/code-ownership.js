@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["Dòng sai và file lớn", "Dòng sai cú pháp bị bỏ qua; file từ 3 MB không được nạp."],
-        why: "GitHub tô lỗi ngay trong file và trả qua API, nên nên kiểm CODEOWNERS trong CI. File không nạp được thì không owner nào được hiện hay mời (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+        why: "GitHub tô lỗi ngay trong file và trả qua API, nên đáng kiểm CODEOWNERS trong CI. File không nạp được thì không owner nào được hiện hay mời (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
       },
       {
         cells: ["Pattern không ghi owner", "Vùng đó không cần owner duyệt; ai có quyền write cũng approve được."],
@@ -71,7 +71,7 @@ BK.topic({
       points: [
         {
           t: "**Tìm vùng sắp mồ côi**: pattern trỏ tới team giải thể hoặc người sắp rời.",
-          why: "Owner bị xoá hoặc mất quyền write thì GitHub không gán code owner nào cho vùng đó; vùng đó mất người duyệt mà không ai để ý (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+          why: "Owner bị xoá hoặc mất quyền write thì GitHub không gán code owner nào cho vùng đó, tức là vùng đó không còn người duyệt bắt buộc (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
         },
         {
           t: "**Chọn team nhận và chuyển giao**: pairing, runbook, review chung vài PR.",

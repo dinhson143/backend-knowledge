@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Formatter", "Cách trình bày: thụt lề, xuống dòng, thứ tự import.", "Mọi lỗi đúng sai, vì formatter không xét nghĩa của code."],
-        why: "Trong CI chạy formatter ở chế độ chỉ kiểm, không ghi file, để PR chưa format bị fail. Cấu hình cụ thể cho Python: xem Linters, Formatters & CI.",
+        why: "Trong CI chạy formatter ở chế độ chỉ kiểm, không ghi file, để PR chưa format bị fail. Xem Linters, Formatters & CI.",
       },
       {
         cells: ["Linter", "Mẫu lỗi và code smell: biến không dùng, so sánh sai, bắt exception quá rộng.", "Lỗi logic nghiệp vụ và lỗi chỉ lộ ra khi chạy."],
@@ -30,7 +30,7 @@ BK.topic({
         why: "mypy mặc định không kiểm thân hàm không có annotation; `--check-untyped-defs` bật kiểm giới hạn cho chúng (https://mypy.readthedocs.io/en/stable/getting_started.html). Vì vậy type checker xanh chưa chắc đã kiểm hết code.",
       },
       {
-        cells: ["SAST", "Mẫu lỗ hổng như SQL injection, dữ liệu bẩn chảy tới lệnh nguy hiểm.", "Lỗi authentication, access control, cấu hình và dùng crypto sai cách."],
+        cells: ["SAST", "Mẫu lỗ hổng đã biết như SQL injection, buffer overflow.", "Lỗi authentication, access control, cấu hình và dùng crypto sai cách."],
         why: "OWASP liệt kê đúng các loại này là khó tự động tìm, và ghi SAST chỉ tự tìm được một phần nhỏ lỗ hổng. Nhiều công cụ SAST cũng khó phân tích code không compile được (https://owasp.org/www-community/Source_Code_Analysis_Tools).",
       },
     ],
@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Co baseline** mỗi khi một vi phạm cũ được sửa.",
-          why: "Vi phạm đã sửa để lại suppression thừa; ESLint báo lỗi và thoát mã khác 0 tới khi chạy `--prune-suppressions` (https://eslint.org/docs/latest/use/suppressions). Nhờ vậy baseline chỉ co lại, nợ đã trả không quay lại được.",
+          why: "Vi phạm đã sửa để lại suppression thừa; ESLint báo lỗi và thoát mã khác 0 tới khi chạy `--prune-suppressions` (https://eslint.org/docs/latest/use/suppressions). Nhờ vậy file baseline luôn khớp với nợ thật còn lại.",
         },
       ],
     },
@@ -88,11 +88,11 @@ BK.topic({
         },
         {
           t: "**Quality gate tính trên new code**, không trên toàn repo.",
-          why: "Gate trên new code để PR nhỏ vẫn qua mà không bị nợ cũ chặn; cách SonarQube làm và các lớp quét SAST, SCA xem CI/CD an toàn (DevSecOps).",
+          why: "Gate trên new code để PR nhỏ vẫn qua mà không bị nợ cũ chặn; nợ cũ xử lý bằng kế hoạch riêng. Xem CI/CD an toàn (DevSecOps).",
         },
         {
           t: "**Chạy cùng lệnh, cùng phiên bản** ở máy dev và CI.",
-          why: "Hook ở máy chỉ chạy khi dev đã cài và bỏ qua được, nên CI là chốt cuối; lệch phiên bản thì hai nơi cho kết quả khác nhau. Pipeline mẫu cho Python xem Linters, Formatters & CI.",
+          why: "Hook ở máy chỉ chạy khi dev đã cài và bỏ qua được, nên CI là chốt cuối; lệch phiên bản thì hai nơi cho kết quả khác nhau. Xem Linters, Formatters & CI.",
         },
       ],
     },
