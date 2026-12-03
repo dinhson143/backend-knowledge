@@ -72,7 +72,7 @@ BK.topic({
           why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới.",
         },
         {
-          t: "**Bật tag immutability và scan on push ở registry**: không ai push đè tag đã có, image nào cũng được quét.",
+          t: "**Khoá tag và scan on push**: registry chặn push đè tag đã có và quét mọi image mới.",
           why: "ECR từ chối push đè với `ImageTagAlreadyExistsException`, khai ngoại lệ bằng wildcard được (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). ECR quét khi push nên kết quả sẵn trước khi triển khai (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html).",
         },
         {
