@@ -18,8 +18,8 @@ BK.topic({
     head: ["Loại flag", "Sống bao lâu", "Quyết định theo", "Cấu hình ở đâu"],
     rows: [
       {
-        cells: ["Release", "Vài ngày, tối đa một hai tuần", "Giống nhau cho mọi request", "Tĩnh, trong repo, đi qua pipeline"],
-        why: "Release flag giấu code dở để vẫn merge vào main hằng ngày. Fowler ưu tiên cấu hình trong source control khi được, vì cấu hình đi qua pipeline như code nên ít phải test riêng (https://martinfowler.com/articles/feature-toggles.html).",
+        cells: ["Release", "Vài ngày, tối đa một hai tuần", "Thường giống nhau cho mọi request", "Ưu tiên tĩnh trong repo; bật dần thì cần dịch vụ flag"],
+        why: "Release flag giấu code dở để vẫn merge vào main hằng ngày. Fowler ưu tiên cấu hình trong source control khi được, vì cấu hình đi qua pipeline như code nên ít phải test riêng. Muốn bật cho 1% user ngẫu nhiên như canary release thì router phải quyết định theo từng user (https://martinfowler.com/articles/feature-toggles.html).",
       },
       {
         cells: ["Experiment", "Đủ lâu để có kết quả thống kê", "Từng user, chia nhóm A/B", "Động, đổi không cần deploy"],
@@ -40,7 +40,7 @@ BK.topic({
       title: "Đánh giá flag an toàn",
       points: [
         {
-          t: "**Tách toggle point khỏi router**: code gọi hàm có tên nghiệp vụ, không đọc tên flag rải rác.",
+          t: "**Gom quyết định vào một hàm**: code gọi hàm có tên nghiệp vụ, không đọc tên flag rải rác.",
           why: "Fowler gọi chỗ rẽ nhánh là toggle point, chỗ cấp quyết định là toggle router. Gắn chặt hai thứ thì đổi logic phải sửa mọi nơi; một hàm như `includeOrderCancellationInEmail()` gom logic về một chỗ (https://martinfowler.com/articles/feature-toggles.html).",
         },
         {
@@ -62,7 +62,7 @@ BK.topic({
       ],
     },
     {
-      title: "Vòng đời một release flag",
+      title: "Vòng đời flag tung tính năng mới",
       flow: true,
       points: [
         {
