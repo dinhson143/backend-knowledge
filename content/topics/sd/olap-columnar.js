@@ -41,7 +41,7 @@ BK.topic({
     },
     {
       t: "**Nén cột** — giá trị cùng kiểu, sắp theo `ORDER BY` của bảng thì giống nhau đứng cạnh nhau. Codec Delta hợp timestamp tăng đều (https://clickhouse.com/docs/data-compression/compression-in-clickhouse).",
-      why: "Ít byte trên đĩa thì đọc nhanh hơn. Thứ tự sắp là một trong ba yếu tố chính quyết định độ nén.",
+      why: "Ít byte trên đĩa thì đọc nhanh hơn. ClickHouse nêu ba yếu tố chính quyết định độ nén: khoá sắp xếp, kiểu dữ liệu và codec.",
     },
     {
       t: "**Xử lý theo lô** — engine chạy phép tính trên cả khối giá trị một cột thay vì từng dòng.",

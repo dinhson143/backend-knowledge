@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Array (dynamic)", "`list`", "index O(1), append O(1)*, insert giữa O(n)", "Hầu hết bài"],
-        why: "Append O(1) amortized: đầy thì Python cấp mảng lớn hơn khoảng 1,125 lần rồi copy. Insert giữa phải dịch phần tử phía sau.",
+        why: "Append O(1) amortized: đầy thì CPython cấp mảng lớn hơn khoảng 1,125 lần rồi copy (https://github.com/python/cpython/blob/main/Objects/listobject.c). Insert giữa phải dịch phần tử phía sau.",
       },
       {
         cells: ["Hash map / set", "`dict()` / `set()`", "get/put/contains O(1) trung bình", "Two sum, đếm tần suất, dedupe"],

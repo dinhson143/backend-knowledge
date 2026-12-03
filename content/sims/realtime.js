@@ -46,7 +46,7 @@ BK.sim({
           note: "Client muốn gửi lên phải dùng **request riêng** (SSE chỉ một chiều).",
           msgs: [["client", "server", "POST /vote", "warn"]],
           lesson: "SSE đẩy server tới client trên HTTP thường và tự reconnect, hợp live score và notification.",
-          detail: "Live score hiếm khi gửi lên nên một chiều không thành vấn đề. HTTP/1.1 chỉ khoảng 6 kết nối mỗi domain nên nhiều tab SSE có thể chặn request khác; HTTP/2 ghép kênh theo `SETTINGS_MAX_CONCURRENT_STREAMS` (https://www.rfc-editor.org/rfc/rfc9113).",
+          detail: "Live score hiếm khi gửi lên nên một chiều không thành vấn đề. Không có HTTP/2 thì trình duyệt chỉ mở 6 kết nối SSE tới mỗi domain, chung mọi tab (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events); HTTP/2 ghép kênh theo `SETTINGS_MAX_CONCURRENT_STREAMS` (https://www.rfc-editor.org/rfc/rfc9113).",
         },
       ],
     },

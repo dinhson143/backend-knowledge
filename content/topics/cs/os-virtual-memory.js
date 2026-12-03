@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Swap và latency**: RAM 100 ns, HDD 10 ms; 10% truy cập đi đĩa đẩy trung bình lên khoảng 1 ms, chậm gần 10.000 lần.",
-      why: "Một tỉ lệ miss nhỏ đã chi phối (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf). Redis, database, Kafka thường tắt hoặc hạn chế swap.",
+      why: "Một tỉ lệ miss nhỏ đã chi phối (https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf). Redis lại khuyên bật swap bằng cỡ RAM: thiếu swap thì OOM killer có thể giết Redis, còn swap làm latency tăng để kịp phát hiện (https://redis.io/docs/latest/operate/oss_and_stack/management/admin/).",
     },
     {
       t: "**Thrashing**: working set vượt RAM, hệ thống đẩy rồi nạp trang liên tục. Hết cách thì **OOM killer** giết một process.",
@@ -100,7 +100,7 @@ BK.topic({
   ],
   tips: [
     "Kể theo đường đi của một địa chỉ: TLB, page table, page fault, kernel cấp trang hoặc đọc đĩa, chạy lại lệnh.",
-    "Bàn database hay cache thì nói: dữ liệu nóng phải nằm trong RAM, **tắt swap**, theo dõi major fault.",
+    "Bàn database hay cache thì nói: dữ liệu nóng phải nằm trong RAM, **không để chạm swap**, theo dõi major fault.",
   ],
   related: [],
   cards: [
