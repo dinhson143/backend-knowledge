@@ -331,6 +331,7 @@
     "content/sims/kafka-delivery.js",
     "content/sims/retry-storm.js",
     "content/sims/idem-retry.js",
+    "content/sims/command-ack.js",
     "content/sims/redis-play.js",
     "content/sims/redis-atomic.js",
     "content/sims/redis-cluster.js",
