@@ -150,6 +150,7 @@
     "content/topics/sd/dynamodb.js",
     "content/topics/sd/cassandra.js",
     "content/topics/sd/distributed-transactions.js",
+    "content/topics/sd/money-ledger.js",
     "content/topics/sd/olap-columnar.js",
     "content/topics/sd/time-series-db.js",
     "content/topics/sd/elasticsearch.js",
