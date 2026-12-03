@@ -1,0 +1,128 @@
+// Khối code (D13) đã chạy bằng `python -I -X utf8` trên CPython 3.14.6 (Windows). mypy và pyright không có trên
+// máy viết bài: lỗi của type checker chỉ viết bằng lời, có trích docs; code chỉ in hành vi lúc chạy.
+// Ranh giới: cú pháp hint cơ bản, ParamSpec, annotation lười ở py-typing; Protocol ở py-abc-protocols.
+BK.topic({
+  id: "py-typing-generics",
+  track: "py",
+  section: "py-oop",
+  title: "Generics: Variance, Bound & Constraint",
+  goal: "Giải thích vì sao list[Circle] không thay được list[Shape] và giới hạn type parameter",
+  needs: ["py-typing"],
+  tldr: {
+    t: "**Variance** cho biết `Box[Circle]` có thay được `Box[Shape]` không. `list` là **invariant** vì sửa được; `Sequence` là **covariant** vì chỉ đọc. Bound và constraint giới hạn kiểu mà type parameter nhận.",
+    why: "Generic do người dùng định nghĩa mặc định invariant; container bất biến như `Sequence`, `FrozenSet` là covariant (https://typing.python.org/en/latest/reference/generics.html). Cú pháp PEP 695 để type checker tự suy ra variance theo cách class dùng type parameter (https://peps.python.org/pep-0695/).",
+  },
+  story: {
+    problem: "Hàm nhận `list[Shape]` append một `Shape` vào list circle của bên gọi; code sau gọi `.r` và nổ `AttributeError`.",
+    idea: "Hàm chỉ đọc thì nhận `Sequence[Shape]`; checker cấm truyền `list[Circle]` vào chỗ cần `list[Shape]`.",
+    tradeoff: "Kiểu tham số phải chọn theo việc hàm làm với nó, nên chữ ký dài và khó đọc hơn.",
+  },
+  table: {
+    head: ["Variance", "Nghĩa", "Ví dụ"],
+    rows: [
+      {
+        cells: ["Invariant", "Chỉ nhận đúng `X[Shape]`, không nhận `X[Circle]`.", "`list`, `dict`, generic tự viết"],
+        why: "Nếu `list[Circle]` gán được cho `list[Shape]`, hàm nhận nó có thể append một `Shape` và phá kiểu của list gốc (https://typing.python.org/en/latest/reference/generics.html).",
+      },
+      {
+        cells: ["Covariant", "`X[Circle]` dùng được ở chỗ cần `X[Shape]`.", "`Sequence`, `FrozenSet`"],
+        why: "Không sửa được qua kiểu này, nên đọc ra luôn là `Circle`, vẫn là `Shape` hợp lệ.",
+      },
+      {
+        cells: ["Contravariant", "`X[Shape]` dùng được ở chỗ cần `X[Circle]`.", "Tham số của `Callable`"],
+        why: "Hàm nhận mọi `Shape` thì xử lý được `Circle`, nên `Callable[[Shape], float]` thay được `Callable[[Circle], float]` (https://typing.python.org/en/latest/reference/generics.html).",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**Tham số chỉ đọc dùng `Sequence`** — nhận `Sequence[Shape]` thay vì `list[Shape]` để bên gọi truyền được `list[Circle]`, `tuple`.",
+      why: "`Sequence` covariant nên checker chấp nhận list của lớp con. Kiểu trả về thì ngược lại: trả kiểu cụ thể như `list[T]` để bên gọi dùng được đủ method.",
+    },
+    {
+      t: "**Bound** — `def biggest[T: Shape](xs: Sequence[T]) -> T` nhận mọi lớp con của `Shape` và trả đúng lớp đó.",
+      why: "Trong thân hàm, `T` được coi là lớp con của bound nên gọi được `.area()` (https://typing.python.org/en/latest/reference/generics.html). Khai `xs: Sequence[Shape] -> Shape` thì bên gọi truyền `Circle` chỉ nhận lại `Shape`, mất kiểu.",
+    },
+    {
+      t: "**Constraint** — `def concat[S: (str, bytes)](a: S, b: S) -> S` chỉ nhận đúng `str` hoặc đúng `bytes`, không trộn.",
+      why: "Constraint giới hạn type variable vào một tập kiểu cố định; lớp con của `str` được đưa về `str` (https://typing.python.org/en/latest/reference/generics.html). Một type variable không được có cả bound lẫn constraint.",
+    },
+    {
+      t: "**Cú pháp 3.12 tự suy variance** — `class Box[T]` không cần khai `covariant=True`.",
+      why: "Type checker suy invariant, covariant hay contravariant từ chỗ `T` xuất hiện trong class (https://peps.python.org/pep-0695/). Lúc chạy, `Box.__type_params__[0].__infer_variance__` là `True`. Cú pháp cũ khai bằng `TypeVar(\"T_co\", covariant=True)`.",
+    },
+    {
+      t: "**Interpreter không kiểm variance** — truyền `list[Circle]` vào hàm nhận `list[Shape]` vẫn chạy, lỗi chỉ lộ ở dòng dùng sai sau đó.",
+      why: "Type hint không được kiểm lúc chạy (https://docs.python.org/3/library/typing.html), nên chỉ mypy hay pyright bắt được lỗi variance. Xem Type Hints & mypy.",
+    },
+  ],
+  sections: [
+    {
+      title: "Variance, bound, constraint lúc chạy",
+      code: {
+        lang: "python",
+        lines: [
+          "from collections.abc import Callable, Sequence",
+          "",
+          "class Shape:",
+          "    def area(self) -> float:",
+          "        return 0.0",
+          "",
+          "class Circle(Shape):",
+          "    def __init__(self, r: float) -> None:",
+          "        self.r = r",
+          "    def area(self) -> float:",
+          "        return 3.14 * self.r ** 2",
+          "",
+          "def add_one(things: list[Shape]) -> None:",
+          "    things.append(Shape())",
+          "",
+          "circles: list[Circle] = [Circle(1)]",
+          ["add_one(circles)", "Checker báo lỗi ở đây vì `list` invariant; interpreter vẫn chạy."],
+          "try:",
+          "    print(circles[-1].r)",
+          "except AttributeError as e:",
+          ["    print(\"AttributeError:\", e)", "→ `AttributeError: 'Shape' object has no attribute 'r'`."],
+          "",
+          ["def total(shapes: Sequence[Shape]) -> float:", "`Sequence` covariant: nhận được `list[Circle]`."],
+          "    return sum(s.area() for s in shapes)",
+          "",
+          ["print(total([Circle(1), Circle(2)]))", "→ `15.700000000000001`."],
+          "",
+          ["def biggest[T: Shape](xs: Sequence[T]) -> T:", "Bound: `T` là `Shape` hoặc lớp con."],
+          "    return max(xs, key=lambda s: s.area())",
+          "",
+          ["def concat[S: (str, bytes)](a: S, b: S) -> S:", "Constraint: đúng `str` hoặc đúng `bytes`."],
+          "    return a + b",
+          "",
+          ["print(type(biggest([Circle(1), Circle(2)])).__name__)", "→ `Circle`; checker cũng suy ra `Circle`."],
+          ["print(concat(\"ab\", \"cd\"), concat(b\"ab\", b\"cd\"))", "→ `abcd b'abcd'`; `concat(\"a\", b\"b\")` bị checker báo."],
+          "",
+          "class Box[T]:",
+          "    def __init__(self, item: T) -> None:",
+          "        self._item = item",
+          "    def get(self) -> T:",
+          "        return self._item",
+          "",
+          "T, = biggest.__type_params__",
+          "S, = concat.__type_params__",
+          "B, = Box.__type_params__",
+          ["print(T.__bound__, S.__constraints__, B.__infer_variance__)", "→ `<class '__main__.Shape'> (<class 'str'>, <class 'bytes'>) True`."],
+          "",
+          "def apply(fn: Callable[[Circle], float], c: Circle) -> float:",
+          "    return fn(c)",
+          "",
+          ["print(apply(Shape.area, Circle(1)))", "→ `0.0`: hàm nhận `Shape` thay được hàm nhận `Circle` (contravariant)."],
+        ],
+      },
+    },
+  ],
+  tips: [
+    "Hỏi vì sao `list[int]` không gán được cho `list[float]`: kể hàm append phá list gốc, rồi sửa bằng `Sequence`.",
+  ],
+  cards: [
+    ["Vì sao `list` invariant còn `Sequence` covariant?", "`list` sửa được nên nhận lớp cha có thể chèn phần tử sai kiểu; `Sequence` chỉ đọc nên an toàn."],
+    ["Bound khác constraint thế nào?", "Bound nhận mọi lớp con của một kiểu; constraint chỉ nhận đúng một trong vài kiểu liệt kê."],
+    ["`Callable[[Shape], float]` thay được `Callable[[Circle], float]` không?", "Được. Tham số của Callable là contravariant: hàm nhận mọi `Shape` xử lý được `Circle`."],
+  ],
+});

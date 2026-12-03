@@ -91,7 +91,7 @@ window.ROADMAP = [
     parts: [
       { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-data-model", "py-scope-closures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-exceptions", "py-pitfalls"] },
       { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms"] },
-      { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-typing", "py-metaprogramming"] },
+      { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-typing", "py-typing-generics", "py-metaprogramming"] },
       { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc", "py-cpython-execution", "py-import-system"] },
       { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-asyncio-pitfalls", "py-subinterpreters"] },
       { id: "py.tooling", title: "Packaging & Testing", topics: ["py-packaging-env", "py-docker-image", "py-pytest", "py-code-quality"] },
