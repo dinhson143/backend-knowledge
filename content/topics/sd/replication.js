@@ -35,7 +35,7 @@ BK.topic({
               "Mặc định của PostgreSQL, MySQL; đa số bài system design.",
               "Ghi giới hạn ở một máy; failover có độ trễ và rủi ro.",
             ],
-            why: "Một leader thì mọi ghi có một thứ tự duy nhất, follower chỉ cần áp log theo thứ tự đó nên không bao giờ xung đột. Đây là lý do nó là mặc định: đơn giản nhất để đúng. Muốn scale ghi thì phải shard, không phải thêm replica.",
+            why: "Một leader thì mọi ghi có một thứ tự duy nhất, follower chỉ cần áp log theo thứ tự đó nên không bao giờ xung đột. Muốn scale ghi thì phải shard, không phải thêm replica.",
           },
           {
             cells: [
@@ -44,7 +44,7 @@ BK.topic({
               "Ghi nhiều region với latency thấp, app offline-first.",
               "Hai nơi sửa cùng bản ghi thì xung đột, phải giải.",
             ],
-            why: "Mỗi region ghi vào leader gần nó rồi đồng bộ chéo bất đồng bộ, nên ghi nhanh và một region đứt vẫn ghi được. Nhưng hai leader có thể nhận hai thay đổi trái nhau cho cùng một dòng trước khi thấy nhau, và không có thứ tự chung để biết cái nào \"sau\". PostgreSQL logical replication hai chiều (`origin = none`) luôn áp thay đổi đến khi một `UPDATE` đụng dòng vừa bị node kia sửa, và chỉ ghi `update_origin_differs`. Trùng unique key thì replication dừng tới khi sửa tay (https://www.postgresql.org/docs/current/logical-replication-conflicts.html).",
+            why: "Hai leader có thể nhận hai thay đổi trái nhau cho cùng một dòng trước khi thấy nhau, và không có thứ tự chung để biết cái nào \"sau\". PostgreSQL logical replication vẫn áp `UPDATE` đụng dòng vừa bị nơi khác sửa và chỉ ghi log `update_origin_differs`. Trùng unique key thì replication dừng tới khi sửa tay (https://www.postgresql.org/docs/current/logical-replication-conflicts.html).",
           },
           {
             cells: [
@@ -63,7 +63,7 @@ BK.topic({
       points: [
         {
           t: "**Mặc định là bất đồng bộ** — streaming replication trả \"ok\" trước khi standby có thay đổi.",
-          why: "Bất đồng bộ không làm chậm ghi và standby chết không chặn primary. Độ trễ thường dưới 1 giây nếu standby theo kịp (https://www.postgresql.org/docs/current/warm-standby.html). Giữa commit trên primary và lúc thay đổi hiện trên standby có một khoảng trễ; primary chết trong khoảng đó thì commit chưa sang standby mất khi failover.",
+          why: "Bất đồng bộ không làm chậm ghi và standby chết không chặn primary. Độ trễ thường dưới 1 giây nếu standby theo kịp (https://www.postgresql.org/docs/current/warm-standby.html); primary chết trong khoảng trễ đó thì commit chưa sang standby mất khi failover.",
         },
         {
           t: "**Bật đồng bộ** — đặt `synchronous_standby_names` để primary chờ standby xác nhận.",
@@ -123,8 +123,8 @@ BK.topic({
       title: "Read/write splitting ở tầng ứng dụng",
       points: [
         {
-          t: "**Một seam mở transaction** — đường đọc đi replica (`readOnly`), đường ghi đi writer.",
-          why: "Interface persistence có thêm method đọc-only với mặc định gọi lại method thường, nên test fake và môi trường một node không phải sửa. Môi trường không khai báo reader thì dùng chung writer pool.",
+          t: "**Hai pool, một chỗ chọn** — chỗ mở transaction quyết định đi reader pool (đọc-only) hay writer pool.",
+          why: "Gom quyết định vào một chỗ thì code nghiệp vụ không rải logic chọn DB. Môi trường chưa có replica thì reader trỏ về writer, code không đổi.",
         },
         {
           t: "**Chỉ đọc chịu lag đi replica** — dashboard, search, listing, audit append-only.",
@@ -143,7 +143,7 @@ BK.topic({
       points: [
         {
           t: "**Phát hiện leader chết** — thường bằng timeout heartbeat.",
-          why: "Timeout ngắn thì một lần GC pause hay mạng chập chờn cũng gây failover không cần thiết; timeout dài thì downtime dài. Không có giá trị đúng cho mọi hệ, chỉ có giá trị hợp với tải và độ ổn định mạng của bạn.",
+          why: "Timeout ngắn thì một lần GC pause hay mạng chập chờn cũng gây failover không cần thiết; timeout dài thì downtime dài.",
         },
         {
           t: "**Chọn follower mới** — thường là follower có log mới nhất.",
@@ -151,7 +151,7 @@ BK.topic({
         },
         {
           t: "**Chuyển client sang leader mới** — đổi địa chỉ ghi để client gửi ghi tới leader mới.",
-          why: "Nếu leader cũ chưa chết hẳn mà vẫn nhận ghi từ client cũ thì có hai leader cùng lúc, đó là split brain ở mục kế.",
+          why: "Nếu leader cũ chưa chết hẳn mà vẫn nhận ghi từ client cũ thì có hai leader cùng lúc (split brain).",
         },
       ],
     },
@@ -163,12 +163,12 @@ BK.topic({
           why: "Hai leader cùng nhận ghi tạo ra hai lịch sử khác nhau, không có cách gộp tự động.",
         },
         {
-          t: "**STONITH** — cơ chế báo cho leader cũ biết nó không còn là leader (Shoot The Other Node In The Head).",
-          why: "Tài liệu PostgreSQL cảnh báo hai bên cùng tưởng mình là primary sẽ dẫn tới mất dữ liệu (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
+          t: "**STONITH** (Shoot The Other Node In The Head) — buộc leader cũ ngừng hẳn, thường bằng cách tắt nguồn, trước khi leader mới nhận ghi.",
+          why: "Không thể chờ leader cũ tự biết mình bị thay, vì nó đang bị cô lập. Tài liệu PostgreSQL cảnh báo hai bên cùng tưởng mình là primary sẽ dẫn tới mất dữ liệu (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
         },
         {
           t: "**Cách chặn** — tước quyền ghi của leader cũ, hoặc chỉ cho leader được đa số node công nhận ghi.",
-          why: "Tước quyền có thể là tắt máy, rút IP, hoặc fencing token tăng dần mà storage kiểm tra; cách này loại leader cũ khỏi cuộc chơi. Cách đa số đảm bảo hai phía của một partition không thể cùng có đa số. Xem thêm sim fencing trong Distributed Lock.",
+          why: "Tước quyền có thể là rút IP hoặc fencing token tăng dần mà storage kiểm tra. Cách đa số đúng vì hai phía của một network partition không thể cùng có đa số. Xem sim fencing trong Distributed Lock.",
         },
       ],
     },
@@ -184,8 +184,7 @@ BK.topic({
           why: "Danh sách ưu tiên của key có thể gồm node đang hỏng, nên Dynamo bỏ qua chúng để luôn ghi được. Các node ghi tạm có thể không nằm trong tập R node mà lần đọc sau hỏi, nên đọc vẫn có thể thấy bản cũ cho tới khi handoff xong.",
         },
         {
-          t: "**Hinted handoff** — node thay thế giữ bản ghi kèm gợi ý, rồi trả lại khi node gốc sống lại.",
-          why: "Gợi ý ghi rõ node gốc của bản ghi, nên node thay thế biết trả về đâu khi node gốc quay lại.",
+          t: "**Hinted handoff** — node thay thế giữ bản ghi kèm gợi ý về node gốc, rồi trả lại khi node gốc sống lại.",
         },
       ],
     },
@@ -257,7 +256,7 @@ BK.topic({
   tips: [
     {
       t: "Vẽ \"Primary + 2 Read Replica\" thì nói: đồng bộ hay không, failover mất bao nhiêu dữ liệu, luồng read-your-writes đọc ở đâu.",
-      why: "Ba câu này là ba câu interviewer sẽ hỏi tiếp. Trả lời trước cho thấy bạn biết replica không miễn phí: nó đổi độ trễ ghi hoặc độ tươi của dữ liệu.",
+      why: "Replica không miễn phí: nó đổi độ trễ ghi hoặc độ tươi của dữ liệu, và interviewer sẽ hỏi tiếp đúng ba câu này.",
     },
     {
       t: "Hệ lớn dùng cả hai: replication cho **fault tolerance và scale đọc**, sharding cho **scale ghi và dung lượng**.",
