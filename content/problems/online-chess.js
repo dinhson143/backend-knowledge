@@ -147,7 +147,8 @@ BK.problem({
             msgs: [
               ["pb", "gw", "resume g1 lastPly=4"],
               ["gw", "game", "route theo g1"],
-              ["game", "pb", "ply 5 + đồng hồ", "ok"],
+              ["game", "gw", "ply 5 + đồng hồ"],
+              ["gw", "pb", "ply 5 + đồng hồ", "ok"],
             ],
             set: { pb: "rating 1490" },
             detail: "Client chỉ cần nhớ ply cuối đã thấy. Tin rớt trên đường không làm hỏng ván vì luồng nước đi luôn tái dựng được từ ply.",
@@ -168,7 +169,8 @@ BK.problem({
               ["pb", "gw", "move ply 6 (gửi lại)"],
               ["gw", "game", "route tới chủ mới"],
               ["game", "db", "INSERT (g1, ply 6)", "ok"],
-              ["game", "pb", "ack ply 6", "ok"],
+              ["game", "gw", "ack ply 6"],
+              ["gw", "pb", "ack ply 6", "ok"],
             ],
             set: { game: "g1 · lượt trắng" },
             lesson: "Game server giữ ván để nhanh, DB giữ ván để không mất.",
@@ -220,7 +222,7 @@ BK.problem({
       why: {
         bad: "Mỗi nước phải đọc lại cả ván và hai nước tới cùng lúc ở hai server có thể cùng được chấp nhận.",
         good: "Hai người của một ván có thể dính vào hai server khác nhau, nên vẫn cần chỗ hợp nhất và khoá giữa chúng.",
-        great: "Gán ván cho server bằng consistent hashing hoặc bảng sở hữu, mỗi chủ giữ lease có hạn. Lease hết thì server khác nhận ván và dựng lại từ DB; ghi kèm epoch của lease để chủ cũ còn sống không ghi được nữa.",
+        great: "Gán ván cho server bằng consistent hashing hoặc bảng sở hữu, mỗi chủ giữ lease có hạn. Với etcd, lease hết hạn khi không nhận keepalive trong TTL và key gắn lease bị xoá, nên server khác nhận ván rồi dựng lại từ DB (https://etcd.io/docs/v3.5/learning/api/). Câu ghi nước kèm epoch của lease để chủ cũ còn sống không ghi được nữa.",
       },
     },
   ],
@@ -260,6 +262,10 @@ BK.problem({
         {
           t: "Lấy cặp bằng Lua script atomic để không ai vào hai ván.",
           why: "Đọc rồi xoá ở hai lệnh riêng để hở cửa cho hai matchmaker cùng chọn một người.",
+        },
+        {
+          t: "Move log phân mảnh theo `game_id`; mỗi ván nằm trọn một shard.",
+          why: "67.000 câu ghi bền mỗi giây vượt sức một node DB. Mọi nước của một ván cùng shard nên khoá `(game_id, ply)` vẫn kiểm được trong một câu ghi (xem Sharding & Partitioning).",
         },
         {
           t: "Người xem nhận nước qua pub/sub, tách khỏi đường của hai người chơi.",
@@ -311,7 +317,7 @@ BK.problem({
         },
         {
           t: "Deploy game server bằng drain: ngừng nhận ván mới, chuyển ván đang chơi.",
-          why: "Ván blitz kéo dài vài phút. `preStop` và `terminationGracePeriodSeconds` cho thời gian chuyển giao trước khi pod bị kill (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).",
+          why: "Ván blitz kéo dài vài phút. Pod có grace period, mặc định 30 giây, rồi mới bị gửi KILL, nên `terminationGracePeriodSeconds` phải đủ để chuyển hết ván (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).",
         },
       ],
     },
