@@ -50,7 +50,7 @@ BK.topic({
               "Chạy ở Fargate, Fargate Spot hoặc EC2 ASG",
               "Node group / Karpenter",
             ],
-            why: "Fargate Spot rẻ hơn tới 70% nhưng có thể bị thu hồi (https://aws.amazon.com/fargate/pricing/). Trộn tỉ lệ bằng base và weight.",
+            why: "Fargate Spot chạy trên năng lực dư nên có thể bị thu hồi, chỉ hợp task chịu được gián đoạn (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html). Trộn tỉ lệ bằng base và weight.",
           },
           {
             cells: [

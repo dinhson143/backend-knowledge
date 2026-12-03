@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Canary", "Phần nhỏ traffic, so đối chứng, tăng dần", "Rút canary; ít user bị ảnh hưởng", "Cần metric theo phiên bản, đủ traffic"],
-        why: "Thiệt hại tỉ lệ với phần traffic tiếp xúc. So SLI giữa canary và đối chứng, đừng so trước–sau vì thời gian gây nhiễu.",
+        why: "Thiệt hại tỉ lệ với phần traffic tiếp xúc. So SLI giữa canary và đối chứng, đừng so trước–sau vì thời gian gây nhiễu. Cách chọn metric và đọc kết quả: xem Canary analysis và progressive delivery.",
       },
       {
         cells: ["Recreate", "Tắt hết bản cũ rồi bật bản mới", "Deploy lại bản cũ", "Có downtime"],
@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại. Bốn loại: release (một, hai tuần), experiment, ops, permissioning (https://martinfowler.com/articles/feature-toggles.html).",
-      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog.",
+      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog. Xem Feature flag trong vận hành.",
     },
     {
       t: "**API, message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",
