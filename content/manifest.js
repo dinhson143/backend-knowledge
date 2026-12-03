@@ -35,6 +35,7 @@
     "content/topics/sd/pattern-blobs.js",
     "content/topics/sd/upload-resumable.js",
     "content/topics/sd/search.js",
+    "content/topics/sd/typeahead-system.js",
     "content/topics/sd/pattern-proximity.js",
     "content/topics/sd/queue.js",
     "content/topics/sd/pubsub-routing.js",
