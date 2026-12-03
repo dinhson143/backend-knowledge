@@ -64,8 +64,8 @@ BK.topic({
       why: "Gọi đồng thời thì latency bằng lời gọi chậm nhất. Trả dữ liệu một phần chấp nhận được nếu quyết định rõ trong policy. Ghép phức tạp đặt vào service sau gateway, vì ghép nặng tốn tài nguyên khác routing và làm chậm nó (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation).",
     },
     {
-      t: "**BFF: một trải nghiệm, một BFF**, do team client sở hữu. iOS và Android giống nhau thì dùng chung. GraphQL thay được một số BFF.",
-      why: "Team UI đổi API theo nhịp của mình, không chờ team khác (https://samnewman.io/patterns/architectural/bff/). Một client hoặc client giống nhau thì không cần BFF. GraphQL cho client tự chọn field, đổi lại thêm N+1 và cache khó hơn.",
+      t: "**BFF: một trải nghiệm, một BFF**, do team client sở hữu; GraphQL thay được một số BFF.",
+      why: "Team UI đổi API theo nhịp của mình, không chờ team khác (https://samnewman.io/patterns/architectural/bff/). iOS và Android giống nhau thì dùng chung BFF; GraphQL cho client tự chọn field, đổi lại thêm N+1 và cache khó hơn.",
     },
     {
       t: "**Gateway không được thành SPOF** — nhiều instance sau LB, timeout, circuit breaker, bulkhead cho từng backend.",
