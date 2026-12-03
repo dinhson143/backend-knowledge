@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Xoá", "Xoá trong page", "Ghi tombstone, dọn khi compaction"],
-        why: "Cassandra chỉ xoá tombstone khi compaction và sau `gc_grace_seconds`, mặc định 10 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
+        why: "Tombstone còn nằm đó thì mỗi lần đọc vẫn phải lướt qua, nên xoá nhiều làm đọc chậm. Cassandra chỉ xoá tombstone khi compaction và sau `gc_grace_seconds`, mặc định 10 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
       },
       ["Hợp với", "Đọc nhiều, query theo khoảng", "Ghi nhiều, dữ liệu dạng log"],
       ["Ví dụ", "PostgreSQL, InnoDB", "RocksDB, Cassandra"],
@@ -58,7 +58,6 @@ BK.topic({
       t: "**Ba loại amplification**: write (byte ghi thật so với dữ liệu logic), read (lượng phải đọc), space (dung lượng đĩa so với dữ liệu logic).",
       why: "Giảm một loại thường tăng loại khác: RocksDB leveled tối ưu space, universal tối ưu write (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview).",
     },
-    "Xoá nhiều trong LSM làm **đọc chậm**: tombstone vẫn nằm đó và phải được đọc qua cho tới khi compaction dọn.",
   ],
   tips: [
     "Chọn engine theo tỷ lệ đọc/ghi và kiểu query, rồi nói amplification nào bạn chấp nhận trả.",

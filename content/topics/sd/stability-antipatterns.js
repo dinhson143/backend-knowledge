@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Blocked threads", "Process còn sống nhưng mọi thread đều đang chờ", "Timeout cho mọi lần chờ pool, khoá, I/O"],
-        why: "Thread chờ connection pool, khoá hay socket mà không có hạn thì kẹt mãi. Health check nông có thể vẫn xanh trong khi không request nào được phục vụ. Rò rỉ tài nguyên khi chạy lâu xử lý bằng pattern steady state bên dưới.",
+        why: "Thread chờ connection pool, khoá hay socket mà không có hạn thì kẹt mãi. Health check nông có thể vẫn xanh trong khi không request nào được phục vụ.",
       },
       {
         cells: ["Self-denial attack", "Chính ta tạo đợt tải đột biến", "Báo trước, xếp hàng, rải thời điểm"],
@@ -58,13 +58,12 @@ BK.topic({
     },
     {
       t: "**Test harness** — dựng một đối tác giả cố tình lỗi để kiểm tra phản ứng của mình.",
-      why: "Mock thường chỉ trả đúng và nhanh. Harness thật phải mô phỏng kết nối nhận rồi im lặng, trả byte chậm từng giọt, đóng giữa chừng, trả dữ liệu rác. Chaos engineering mở rộng cùng ý này ra production.",
+      why: "Mock thường chỉ trả đúng và nhanh. Harness thật phải mô phỏng kết nối nhận rồi im lặng, trả byte chậm từng giọt, đóng giữa chừng, trả dữ liệu rác. Kèm soak test nhiều ngày và query trên dữ liệu cỡ production để lộ rò rỉ và unbounded result set.",
     },
     {
       t: "**Decoupling middleware** — đặt queue giữa hai bên để không phụ thuộc đồng bộ.",
       why: "Bên gọi không chờ bên nhận, nên bên nhận chậm hay chết không giữ thread bên gọi. Cái giá: tính nhất quán eventual và thêm một thành phần phải vận hành.",
     },
-    "Mỗi antipattern có test riêng: query với dữ liệu cỡ production, soak test nhiều ngày, đối tác giả chậm và rác.",
   ],
   tips: [
     "Hỏi phỏng vấn \"hệ thống chạy 3 tuần rồi chậm dần\": nghĩ steady state, rò rỉ, dữ liệu phình trước.",
