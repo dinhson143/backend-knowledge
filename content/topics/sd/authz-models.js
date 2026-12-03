@@ -53,7 +53,7 @@ BK.topic({
       t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
       why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này, nhờ đó tránh được new enemy problem (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
-    "Quy mô bài báo Zanzibar: hàng nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms. Đó là hệ thống chuyên dụng.",
+    "Quy mô bài báo Zanzibar: hàng nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/). Đó là hệ thống chuyên dụng.",
   ],
   sections: [
     {

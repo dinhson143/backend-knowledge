@@ -6,7 +6,7 @@ BK.topic({
   goal: "Triển khai, scale và tự phục hồi service trên ECS",
   needs: ["lb-gateway-cdn", "container-basics"],
   tldr: {
-    t: "ECS là orchestrator **riêng của AWS**, control plane **không tính phí**. Chạy trên Fargate, EC2 hoặc ECS Managed Instances (EC2 do AWS chọn, vá, thay định kỳ).",
+    t: "ECS là orchestrator **riêng của AWS**, control plane **không tính phí**. Chạy trên Fargate, EC2 hoặc ECS Managed Instances (EC2 do AWS chọn, vá, thay sau 14 ngày; https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ManagedInstances.html).",
     why: "ECS là dịch vụ đa tenant do AWS vận hành, nên bạn chỉ trả compute. Tích hợp sâu IAM, ALB, CloudWatch có sẵn, nhưng cũng khoá bạn vào AWS.",
   },
   story: {

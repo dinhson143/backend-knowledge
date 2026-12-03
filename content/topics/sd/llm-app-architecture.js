@@ -54,7 +54,7 @@ BK.topic({
       points: [
         {
           t: "**Stream token qua SSE**: user thấy chữ đầu ngay khi model sinh ra, không chờ cả câu trả lời. SSE một chiều, trên HTTP thường.",
-          why: "Trình duyệt tự kết nối lại khi rớt. Không có HTTP/2 thì mỗi domain chỉ 6 kết nối SSE (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).",
+          why: "Trình duyệt tự kết nối lại khi rớt. Không có HTTP/2 thì trình duyệt chỉ mở 6 kết nối SSE tới mỗi domain, chung mọi tab (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).",
         },
         {
           t: "Backend làm proxy stream: nhận event từ model là chuyển tiếp ngay, không gom đủ. Load balancer tắt buffering, cho timeout dài.",

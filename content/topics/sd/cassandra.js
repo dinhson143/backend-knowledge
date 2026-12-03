@@ -125,7 +125,7 @@ BK.topic({
           why: "Replica đang chết không nhận được lệnh xoá. Tombstone là bản ghi “đã xoá” để chép sang nó sau.",
         },
         {
-          t: "**`gc_grace_seconds`** mặc định 864000 (10 ngày); hết hạn thì compaction mới được bỏ tombstone.",
+          t: "**`gc_grace_seconds`** mặc định 864000 (10 ngày); hết hạn thì compaction mới được bỏ tombstone (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
           why: "Repair phải chạy trong khoảng này. Node chết lâu hơn mà quay lại thì dữ liệu đã xoá sống lại (zombie).",
         },
         {
