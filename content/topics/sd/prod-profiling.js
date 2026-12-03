@@ -87,7 +87,7 @@ BK.topic({
     },
     {
       t: "**Go `block` và `mutex` profile tắt mặc định**; bật bằng `runtime.SetBlockProfileRate` và `runtime.SetMutexProfileFraction`.",
-      why: "Hai profile này không bật sẵn như `cpu` hay `heap`; gọi hai hàm trên lúc khởi động để chọn tỉ lệ lấy mẫu (https://go.dev/doc/diagnostics).",
+      why: "Go diagnostics ghi rõ hai profile này không bật mặc định, phải gọi hai hàm trên để bật (https://go.dev/doc/diagnostics).",
     },
     {
       t: "**Đặt `net/http/pprof` trên mux riêng ở port nội bộ**, không chung với API public.",
