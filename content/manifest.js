@@ -168,6 +168,7 @@
     "content/topics/lld/ood-state-machine.js",
     "content/topics/lld/concurrency.js",
     "content/topics/lld/lld-problems-list.js",
+    "content/topics/lld/lld-movie-booking.js",
     "content/topics/lld/mc-machine-coding-round.js",
     "content/topics/cs/net-url-to-page.js",
     "content/topics/beh/beh-star-stories.js",
