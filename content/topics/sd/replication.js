@@ -94,6 +94,10 @@ BK.topic({
           t: "**Chữa monotonic reads** — gắn mỗi user vào một replica cố định.",
           why: "Một replica chỉ áp log tiến lên, không lùi, nên các lần đọc của cùng một user trên replica đó không bao giờ đi lùi.",
         },
+        {
+          t: "**Chỉ luồng chịu được lag mới đọc replica**; luồng ghi và đọc-trước-khi-ghi luôn ở leader.",
+          why: "Cách tách writer pool và reader pool ở tầng ứng dụng, và chặn ghi nhầm bằng read-only transaction: xem Scaling Reads.",
+        },
       ],
     },
     {
@@ -116,23 +120,6 @@ BK.topic({
         {
           t: "**Đọc trên standby** — lúc này đọc từ standby cho kết quả có lần ghi của user.",
           why: "Người khác không cần chờ, vẫn đọc replica bình thường; chỉ luồng cần read-your-writes mới trả giá chờ LSN.",
-        },
-      ],
-    },
-    {
-      title: "Read/write splitting ở tầng ứng dụng",
-      points: [
-        {
-          t: "**Hai pool, một chỗ chọn** — chỗ mở transaction quyết định đi reader pool (đọc-only) hay writer pool.",
-          why: "Gom quyết định vào một chỗ thì code nghiệp vụ không rải logic chọn DB. Môi trường chưa có replica thì reader trỏ về writer, code không đổi.",
-        },
-        {
-          t: "**Chỉ đọc chịu lag đi replica** — dashboard, search, listing, audit append-only.",
-          why: "Mọi luồng ghi và đọc-trước-khi-ghi (kiểm tra trùng tên, `SELECT ... FOR UPDATE`) phải ở writer vì replica có thể chưa thấy bản ghi mới. Response của POST/PUT đọc lại ngay trong cùng write transaction nên luôn mới.",
-        },
-        {
-          t: "**Bảo vệ bằng read-only transaction** — `SET TRANSACTION READ ONLY` làm câu ghi nhầm lỗi ngay.",
-          why: "PostgreSQL từ chối `INSERT`/`UPDATE`/`DELETE` trong transaction read-only với lỗi `cannot execute INSERT in a read-only transaction` (https://www.postgresql.org/docs/current/sql-set-transaction.html). Nhờ đó route sai bị phát hiện cả ở môi trường chưa có replica thật.",
         },
       ],
     },
