@@ -239,6 +239,8 @@
     "content/topics/code/code-debugging.js",
     "content/topics/code/code-refactoring.js",
     "content/topics/code/code-review.js",
+    "content/topics/code/code-commit-pr.js",
+    "content/topics/code/code-design-doc.js",
     "content/topics/code/code-complexity-perf.js",
     "content/topics/code/code-secure-coding.js",
     "content/topics/py/py-object-model.js",
