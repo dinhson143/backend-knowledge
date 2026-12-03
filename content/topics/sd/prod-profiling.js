@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Production Profiling",
   goal: "Chọn on-CPU, off-CPU hay wall-clock profile và đọc flame graph trên service đang chạy",
-  needs: ["observability", "code-complexity-perf"],
+  needs: ["prod-troubleshooting", "code-complexity-perf"],
   tldr: {
     t: "CPU profile chỉ thấy thread đang chạy. Request chậm vì chờ lock, I/O hay pool cần **off-CPU** hoặc **wall-clock** profile. Lấy mẫu ngắn trên một replica, đọc **flame graph** theo độ rộng.",
     why: "Sampling CPU chỉ ghi stack của thread đang chạy trên CPU, nên thời gian bị chặn không xuất hiện. On-CPU và off-CPU cộng lại mới phủ hết thời gian của thread (https://www.brendangregg.com/offcpuanalysis.html).",
@@ -18,12 +18,12 @@ BK.topic({
     head: ["Triệu chứng", "Loại profile", "Công cụ ví dụ"],
     rows: [
       {
-        cells: ["CPU cao, latency tăng theo tải", "On-CPU sampling", "Go `cpu`, async-profiler mặc định, `py-spy record`"],
+        cells: ["CPU cao, latency tăng theo tải", "On-CPU sampling", "Go `cpu`, async-profiler `-e cpu`, `py-spy record`"],
         why: "Profile CPU cho biết chương trình tiêu chu kỳ CPU ở đâu. Endpoint `/debug/pprof/profile` của Go chạy 30 giây nếu không truyền `seconds` (https://pkg.go.dev/net/http/pprof).",
       },
       {
         cells: ["CPU thấp mà request vẫn chậm", "Off-CPU hoặc wall-clock", "async-profiler `-e wall -t`, `py-spy record --idle`"],
-        why: "Wall-clock lấy mẫu mọi thread dù đang chạy, ngủ hay bị chặn, nên hợp để tìm latency (https://github.com/async-profiler/async-profiler/blob/master/docs/ProfilingModes.md). py-spy mặc định lọc frame idle; `--idle` giữ lại (https://github.com/benfred/py-spy).",
+        why: "Wall-clock lấy mẫu mọi thread như nhau, bất kể thread đang chạy, ngủ hay bị chặn, và hữu ích nhất ở chế độ theo thread `-t` (https://github.com/async-profiler/async-profiler/blob/master/docs/ProfilingModes.md). py-spy mặc định lọc frame idle; `--idle` giữ lại (https://github.com/benfred/py-spy).",
       },
       {
         cells: ["Nghi tranh lock", "Lock hoặc mutex profile", "Go `mutex`, `block`; async-profiler `lock`"],
@@ -42,24 +42,16 @@ BK.topic({
   sections: [
     {
       title: "Điều tra service chậm",
-      intro: "Sáu bước từ alert tới bản sửa. Khoanh vùng trước, profile sau, vì profile toàn hệ thống vừa tốn vừa nhiễu.",
+      intro: "Bốn bước, bắt đầu khi trace và USE đã chỉ ra service và route chậm. Profile toàn hệ thống vừa tốn vừa nhiễu.",
       flow: true,
       points: [
         {
-          t: "**Khoanh route và service** — dùng metric RED và trace để biết route nào, service nào, từ lúc nào chậm.",
-          why: "Trace chỉ ra span chiếm thời gian; profile chỉ có nghĩa khi đã biết process nào cần nhìn. Chậm sau một lần deploy thì so với version trước.",
-        },
-        {
-          t: "**Quét tài nguyên bằng USE** — mỗi tài nguyên xem utilization, saturation và errors.",
-          why: "Utilization là thời gian tài nguyên bận, saturation là việc đang chờ (thường là độ dài queue). Errors nhanh xem nhất nên xem trước. Áp được cho pool, lock, giới hạn fd (https://www.brendangregg.com/usemethod.html).",
-        },
-        {
           t: "**Phân biệt chạy hay chờ** — CPU gần bão hoà thì on-CPU; CPU thấp mà chậm thì off-CPU.",
-          why: "Off-CPU là thời gian thread chờ I/O, lock, timer hoặc paging. Chọn sai loại thì profile không chứa nguyên nhân (https://www.brendangregg.com/offcpuanalysis.html).",
+          why: "Off-CPU là thời gian thread chờ I/O, lock, timer hoặc paging. Chọn sai loại thì profile không chứa nguyên nhân (https://www.brendangregg.com/offcpuanalysis.html). Cách khoanh service và soi tài nguyên trước đó: xem Troubleshooting sự cố production.",
         },
         {
-          t: "**Profile một replica, có thời hạn** — ví dụ `asprof -d 30 -f flame.html <pid>`, mỗi lần một loại profile.",
-          why: "Go ghi rõ profile trong production an toàn nhưng tốn, nên lấy một replica ngẫu nhiên và chỉ một profile mỗi lần vì công cụ chẩn đoán có thể nhiễu nhau (https://go.dev/doc/diagnostics, https://github.com/async-profiler/async-profiler).",
+          t: "**Profile một replica, có thời hạn** — ví dụ `asprof -d 30 -f flamegraph.html <pid>`, mỗi lần một loại profile.",
+          why: "Go ghi rõ profile trong production an toàn nhưng tốn, nên định kỳ lấy một replica ngẫu nhiên. Mỗi lần chỉ một profile vì các profile có thể nhiễu nhau (https://go.dev/doc/diagnostics). Lệnh `asprof` mẫu lấy từ https://github.com/async-profiler/async-profiler.",
         },
         {
           t: "**Đọc flame graph theo độ rộng** — frame rộng là xuất hiện trong nhiều mẫu; cạnh trên là hàm đang chạy.",
@@ -79,7 +71,7 @@ BK.topic({
     },
     {
       t: "**Off-CPU gồm cả chờ CPU trong run queue**, nên CPU quá tải cũng hiện như đang chờ.",
-      why: "Thread bị preempt khi hết time slice cho ra stack off-CPU khó hiểu. Lọc theo trạng thái sleep để tách phần chờ thật (https://www.brendangregg.com/offcpuanalysis.html).",
+      why: "Context switch không tự nguyện vì CPU quá tải cho ra stack off-CPU khó hiểu. Trên Linux, lọc theo trạng thái `TASK_UNINTERRUPTIBLE` để chỉ giữ phần bị chặn thật (https://www.brendangregg.com/offcpuanalysis.html).",
     },
     {
       t: "**Trace mọi sự kiện scheduler rất đắt**; tóm tắt trong kernel bằng eBPF và chạy ngắn trước.",
@@ -99,12 +91,12 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi \"API chậm, làm gì?\" thì nói thứ tự: trace khoanh service, USE, chạy hay chờ, rồi mới profile đúng loại.",
+    "Hỏi \"service chậm, profile thế nào?\" thì nói thứ tự: chạy hay chờ, loại profile, một replica có thời hạn, flame graph.",
     "Nhắc off-CPU khi CPU thấp mà latency cao: đây là chỗ CPU profiler im lặng.",
   ],
   cards: [
     ["CPU 20% nhưng p99 cao gấp đôi, CPU profile không có gì lạ. Lấy profile gì?", "Off-CPU hoặc wall-clock: request đang chờ lock, I/O hay pool, phần mà CPU profiler không ghi."],
     ["Frame rộng nhất ở bên trái flame graph có nghĩa là nó chạy đầu tiên?", "Không. Trục ngang sắp theo alphabet; độ rộng mới là số mẫu."],
-    ["Vì sao chỉ profile một replica mỗi lần?", "Profiler tốn CPU và nhiễu số đo; một replica đủ đại diện và giới hạn ảnh hưởng tới người dùng."],
+    ["Vì sao chỉ profile một replica mỗi lần?", "Profile tốn thêm CPU; lấy một replica ngẫu nhiên giới hạn ảnh hưởng vào một phần nhỏ traffic."],
   ],
 });

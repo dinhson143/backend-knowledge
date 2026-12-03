@@ -7,7 +7,7 @@ BK.topic({
   needs: ["observability", "incident-response"],
   tldr: {
     t: "**Troubleshooting** (chẩn đoán sự cố) là vòng lặp: nói rõ triệu chứng, khoanh vùng theo tải, chia đôi đường đi request, soi từng tài nguyên, rồi kiểm **một giả thuyết** mỗi lần.",
-    why: "Google SRE mô tả quy trình gồm báo cáo, triage, quan sát, chẩn đoán, kiểm và sửa, và gọi nó là phương pháp giả thuyết–suy diễn (https://sre.google/sre-book/effective-troubleshooting/). Phần điều phối người và giảm thiểu nằm ở topic Incident Response.",
+    why: "Google SRE mô tả quy trình gồm báo cáo, triage, quan sát, chẩn đoán, kiểm và sửa, và gọi nó là phương pháp giả thuyết–suy diễn (https://sre.google/sre-book/effective-troubleshooting/). Điều phối người và giảm thiểu: xem Incident Response & Postmortem.",
   },
   story: {
     problem: "p99 tăng gấp năm, cả đội mở dashboard quen, mỗi người đổi một tham số, hai giờ sau vẫn không ai chắc vì sao.",
@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**Chia đôi đường đi request** — đo ở giữa chuỗi component, bỏ nửa còn khoẻ, lặp lại tới khi còn một chặng.",
-          why: "Google SRE gọi là divide and conquer: đi lần theo stack, hoặc bisection chia đôi hệ thống mỗi bước (https://sre.google/sre-book/effective-troubleshooting/). Trace có span cho từng hop chính là công cụ chia đôi sẵn có.",
+          why: "Google SRE gọi là divide and conquer: đi lần theo stack, hoặc bisection chia đôi hệ thống mỗi bước (https://sre.google/sre-book/effective-troubleshooting/). Trace có span cho từng hop chính là công cụ chia đôi sẵn có. Khi đã biết service nào chậm, xem Production Profiling.",
         },
         {
           t: "**Soi tài nguyên bằng USE** — với mỗi tài nguyên, xem utilization, saturation và errors.",
