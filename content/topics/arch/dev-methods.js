@@ -98,7 +98,7 @@ BK.topic({
       title: "DDD: khái niệm học ở đâu",
       points: [
         "**Bounded context và aggregate** (kèm entity, value object, domain event): xem Service Decomposition.",
-        "**Viết aggregate, repository, domain event trong code**: xem Tactical DDD trong code.",
+        "**Aggregate, repository trong code**: xem Tactical DDD trong code.",
         "**Anti-Corruption Layer** (lớp dịch model giữa hai context): xem Strangler Fig & Anti-Corruption Layer.",
       ],
     },
