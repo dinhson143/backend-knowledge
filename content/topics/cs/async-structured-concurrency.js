@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Python 3.11+", "`async with asyncio.TaskGroup()`", "Huỷ các con còn lại, ném `ExceptionGroup`", "Thay cho `gather` khi cần huỷ"],
-        why: "Sau lỗi đầu tiên, group không nhận thêm task; chờ mọi con xong rồi gom lỗi (https://docs.python.org/3/library/asyncio-task.html).",
+        why: "Sau lỗi đầu tiên, group không nhận thêm task; chờ mọi con xong rồi gom lỗi (https://docs.python.org/3/library/asyncio-task.html). API, `except*` và so với `gather`: xem asyncio: Event Loop, Task, TaskGroup.",
       },
       {
         cells: ["Kotlin", "`coroutineScope { launch { … } }`", "Huỷ cả cây con", "Coroutine chỉ được tạo trong một `CoroutineScope`"],
@@ -53,8 +53,8 @@ BK.topic({
     },
     "**Scope chỉ gửi yêu cầu huỷ**: việc con không có điểm dừng thì chạy tới hết và scope phải chờ nó (xem Cancellation, Timeout & Deadline).",
     {
-      t: "**Timeout bọc ngoài scope**: `async with asyncio.timeout(2):` quanh TaskGroup huỷ cả nhóm khi hết giờ.",
-      why: "Một deadline cho cả cây việc, thay vì mỗi việc con một timeout riêng.",
+      t: "**Timeout bọc ngoài scope**: hết giờ thì huỷ cả nhóm, không chỉ một việc con.",
+      why: "Một deadline cho cả cây việc, thay vì mỗi việc con một timeout riêng. Python viết `async with asyncio.timeout(2):` quanh `TaskGroup`, như khối code bên dưới.",
     },
     {
       t: "**Việc nền cần scope dài hạn**: một scope sống cùng app (lifespan, supervisor), đóng khi app tắt.",
@@ -115,7 +115,7 @@ BK.topic({
   ],
   cards: [
     ["Structured concurrency bảo đảm gì?", "Cha không xong trước con; con lỗi thì anh em bị huỷ; cha bị huỷ thì con bị huỷ."],
-    ["`TaskGroup` khác `gather` ở đâu khi một task lỗi?", "`TaskGroup` huỷ các task còn lại và gom lỗi; `gather` để chúng chạy tiếp."],
+    ["Vì sao `gather` hay `Promise.all` chưa phải structured concurrency?", "Lỗi đầu tiên lên caller nhưng không huỷ việc khác, nên chúng chạy mồ côi sau khi caller đã trả lời."],
     ["Go dùng gì cho structured concurrency?", "`errgroup.WithContext`: lỗi đầu tiên huỷ context chung, `Wait` chờ mọi goroutine và trả lỗi đó."],
   ],
 });
