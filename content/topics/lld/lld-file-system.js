@@ -32,7 +32,10 @@ BK.topic({
         head: ["#", "Yêu cầu"],
         rows: [
           ["R1", "Cây thư mục có một root; file chứa nội dung dạng chuỗi."],
-          ["R2", "Tạo và xoá file, thư mục; liệt kê nội dung một thư mục."],
+          {
+            cells: ["R2", "Tạo, xoá file và thư mục (xoá kèm cây con); liệt kê một thư mục."],
+            why: "Xoá thư mục có con là câu hỏi làm rõ; bản này chọn xoá cả cây con như `rm -r`. Muốn an toàn hơn thì từ chối xoá thư mục không rỗng, giống `rmdir`.",
+          },
           ["R3", "Resolve đường dẫn tuyệt đối như `/home/user/docs` ra entry."],
           ["R4", "Đổi tên và di chuyển file, thư mục."],
           ["R5", "Lấy đường dẫn đầy đủ từ bất kỳ entry nào."],
@@ -66,7 +69,7 @@ BK.topic({
     },
     {
       title: "Bước 3: Class design",
-      intro: "Luật cấu trúc cây (tên trùng trong một thư mục) ở `Directory`; luật luồng (path, không di chuyển root) ở `FileSystem`.",
+      intro: "Luật cấu trúc cây (tên trùng trong một thư mục) ở `Directory`; luật thao tác (path, không di chuyển root) ở `FileSystem`.",
       table: {
         head: ["Class", "State", "Method public", "Luật giữ"],
         rows: [
@@ -243,11 +246,11 @@ BK.topic({
         },
         {
           t: "**RW lock khi đọc nhiều** — `resolve`, `ls`, `size` lấy read lock; tạo, xoá, move lấy write lock.",
-          why: "Nhiều luồng đọc chạy song song, chỉ ghi mới chặn. Python không có RW lock sẵn trong `threading`; xem Monitor, RW Lock, Spinlock.",
+          why: "Nhiều thread đọc chạy song song, chỉ ghi mới chặn. Python không có RW lock sẵn trong `threading`; xem Monitor, RW Lock, Spinlock.",
         },
         {
           t: "**Lock theo từng thư mục** — Khi cần throughput, move lấy lock hai thư mục cha theo thứ tự cố định.",
-          why: "Hai luồng cùng move ngược chiều giữa `/a` và `/b` có thể mỗi bên giữ một lock rồi chờ nhau. Lấy lock theo thứ tự cố định (ví dụ theo `id()`) phá vòng chờ; xem Concurrency & Deadlock.",
+          why: "Hai thread cùng move ngược chiều giữa `/a` và `/b` có thể mỗi bên giữ một lock rồi chờ nhau. Lấy lock theo thứ tự cố định (ví dụ theo `id()`) phá vòng chờ; xem Concurrency & Deadlock. Riêng move thư mục sang cha khác vẫn cần một rename lock toàn cục, vì hai move song song có thể cùng qua bước kiểm vòng rồi tạo vòng.",
         },
       ],
     },
@@ -263,7 +266,7 @@ BK.topic({
           },
           {
             cells: ["Quyền truy cập và chủ sở hữu", "Thêm `owner`, `mode` vào `Entry`; kiểm trong `FileSystem`.", "`Entry` và các method của `FileSystem`."],
-            why: "Kiểm quyền là luật luồng nên đặt ở `FileSystem`, nơi mọi thao tác đi qua. Muốn tách hẳn khỏi luồng chính thì bọc `FileSystem` bằng Proxy kiểm quyền; xem Design Patterns (GoF).",
+            why: "Kiểm quyền là luật thao tác nên đặt ở `FileSystem`, nơi mọi thao tác đi qua. Muốn tách khỏi code thao tác thì dùng Proxy: object cùng interface với `FileSystem`, kiểm quyền rồi chuyển lời gọi vào object thật.",
           },
           {
             cells: ["Symbolic link", "Thêm `Symlink(Entry)` giữ path đích; resolve đi theo link.", "Lớp con mới và `resolve`."],
