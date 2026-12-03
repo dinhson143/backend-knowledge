@@ -7,7 +7,7 @@ BK.topic({
   needs: ["queue", "dist-lock"],
   tldr: {
     t: "Mỗi bài system design là tổ hợp vài pattern. Nhận ra bài toán, gọi đúng pattern, nói **trade-off**.",
-    why: "Ràng buộc vật lý (mạng, disk, lock, timeout HTTP) giống nhau ở mọi hệ thống, nên lời giải lặp lại. Trade-off mới là phần interviewer chấm.",
+    why: "Ràng buộc vật lý (mạng, disk, lock, timeout HTTP) giống nhau ở mọi hệ thống, nên lời giải lặp lại. Trade-off mới là phần interviewer chấm. Xem Nhận dạng họ đề System Design.",
   },
   story: {
     problem: "Bài nào cũng trông mới lạ, thiết kế lại từ đầu thì dễ sót vấn đề cốt lõi và hết giờ.",

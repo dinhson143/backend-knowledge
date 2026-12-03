@@ -59,7 +59,7 @@ window.ROADMAP = [
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "pattern-blobs", "upload-resumable", "search", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
-      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "llm-app-architecture"] },
+      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "recsys-retrieval-ranking", "llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch"] },
       { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines"] },
@@ -67,6 +67,7 @@ window.ROADMAP = [
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
     parts: [
       { id: "s5.patterns", title: "Common Patterns", topics: ["patterns"] },
+      { id: "s5.solve", title: "Cách giải đề", topics: ["problem-families", "deep-dive-tradeoffs"] },
     ] },
   { id: "cs", title: "Nền tảng CS", goal: "Học xong bạn giải thích được process, thread, I/O, mạng và viết code chạy đồng thời không race, không deadlock.", parallel: true,
     parts: [
