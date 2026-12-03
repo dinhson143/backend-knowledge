@@ -28,7 +28,7 @@ BK.topic({
     ],
   },
   points: [
-    "**Regex là automaton**: dịch được thành máy trạng thái đọc từng ký tự. Lexer trong Lexer, Parser & AST thường dựng theo cách này (https://swtch.com/~rsc/regexp/regexp1.html).",
+    "**Regex là automaton**: dịch được thành máy trạng thái đọc từng ký tự; lexer thường dựng theo cách này (https://swtch.com/~rsc/regexp/regexp1.html).",
     {
       t: "**Evil regex** là pattern có nhóm lặp, và bên trong nhóm có lặp khác hoặc nhánh `|` chồng nhau: `(a+)+$`, `([a-zA-Z]+)*$`, `(a|aa)+$` (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
       why: "Một chuỗi có nhiều cách khớp với nhóm lặp; khi khớp thất bại, engine lùi và thử từng cách còn lại.",
@@ -41,8 +41,10 @@ BK.topic({
       t: "**Atomic group** `(?>...)` và **possessive quantifier** `a++` (Python 3.11+) cấm lùi vào trong sau khi nhóm đã khớp (https://docs.python.org/3/library/re.html).",
       why: "Không còn điểm lùi trong nhóm nên số đường không nổ; đổi lại `a*+a` không khớp `aaaa` như `a*a`.",
     },
-    "**Phòng thủ**: giới hạn độ dài input, tránh lặp lồng lặp, chạy pattern do user cung cấp trên engine thời gian tuyến tính (https://swtch.com/~rsc/regexp/regexp1.html).",
-    "Không dựng regex từ input không tin cậy.",
+    {
+      t: "**Phòng thủ**: giới hạn độ dài input, tránh lặp lồng lặp, chạy pattern không tin cậy trên engine thời gian tuyến tính.",
+      why: "Không dựng regex từ input người dùng nếu tránh được. Package `regexp` của Go (cú pháp RE2) bảo đảm thời gian tuyến tính theo độ dài input, đổi lại không có backreference (https://pkg.go.dev/regexp). Module `re` của Python không có tham số timeout.",
+    },
     "Python docs nói `|` thử từ trái sang phải và nhận nhánh khớp đầu tiên, không chọn nhánh dài nhất (https://docs.python.org/3/library/re.html).",
   ],
   sections: [
@@ -93,7 +95,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Gặp câu hỏi regex làm treo server, chỉ ra nhóm lặp lồng và nêu cách chữa.", why: "Ba cách chữa: sửa pattern, giới hạn độ dài input, hoặc dùng engine thời gian tuyến tính." },
+    "Regex làm treo server: chỉ ra nhóm lặp lồng, rồi chữa bằng sửa pattern, giới hạn input hoặc engine tuyến tính.",
     "Nhắc ReDoS cùng rate limit và timeout: một request xấu giữ một core của event loop.",
   ],
   cards: [
