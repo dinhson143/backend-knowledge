@@ -65,8 +65,8 @@ BK.topic({
     },
     "**Ưu tiên request**: RFC 9113 deprecate priority dạng cây của RFC 7540 (https://www.rfc-editor.org/rfc/rfc9113#section-5.3.2); thay bằng header `Priority` của RFC 9218 (https://www.rfc-editor.org/rfc/rfc9218).",
     {
-      t: "**Flow control hai tầng**: theo stream và theo kết nối bằng `WINDOW_UPDATE` (https://www.rfc-editor.org/rfc/rfc9113#section-5.2). `SETTINGS_MAX_CONCURRENT_STREAMS` nên ≥ 100.",
-      why: "Thiếu flow control theo stream, một download đọc chậm chiếm hết window và chặn stream khác.",
+      t: "**Flow control hai tầng**: theo stream và theo kết nối bằng `WINDOW_UPDATE` (https://www.rfc-editor.org/rfc/rfc9113#section-5.2).",
+      why: "Thiếu flow control theo stream, một download đọc chậm chiếm hết window và chặn stream khác. Số stream song song do `SETTINGS_MAX_CONCURRENT_STREAMS` giới hạn, RFC khuyên không dưới 100 (https://www.rfc-editor.org/rfc/rfc9113#section-6.5.2).",
     },
   ],
   sections: [
@@ -86,7 +86,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời HTTP/2 bằng một câu **multiplexing** và một câu **giới hạn**: vẫn trên TCP nên mất gói chặn mọi stream.",
     "QUIC vẫn **tin cậy**, có ACK và congestion control; nó nhanh nhờ handshake gộp và khôi phục theo stream, không phải vì bỏ ACK.",
   ],
   cards: [

@@ -91,9 +91,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Gặp `EMFILE`, nói theo thứ tự: đếm fd, tìm loại rò, sửa chỗ quên đóng, sau cùng mới nâng `LimitNOFILE`.",
-    "Câu \"máy chịu được bao nhiêu kết nối\" luôn có một trần là số fd của process.",
-  ],
+    "Gặp `EMFILE`, nói theo thứ tự: đếm fd, tìm loại rò, sửa chỗ quên đóng, sau cùng mới nâng `LimitNOFILE`.",  ],
   cards: [
     ["`EMFILE` và `ENFILE` khác gì?", "`EMFILE`: process chạm `RLIMIT_NOFILE`. `ENFILE`: cả hệ thống chạm `fs.file-max`."],
     ["Vì sao `fork()` xong, cha và con đọc chung một file lại ảnh hưởng nhau?", "Fd của hai bên trỏ chung một open file description, nên chung offset."],

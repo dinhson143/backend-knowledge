@@ -17,7 +17,7 @@ BK.topic({
   sections: [
     {
       title: "Bắt tay TLS 1.3",
-      intro: "Bốn tin nhắn nối tiếp: client gửi sẵn khoá, server chọn rồi chứng minh danh tính, cả hai kiểm tra handshake.",
+      intro: "Theo thứ tự của RFC 8446: client gửi sẵn khoá, server chọn, đòi chứng chỉ nếu là mTLS, chứng minh danh tính, rồi hai bên kiểm handshake.",
       as: "flow",
       flow: true,
       table: {
@@ -32,16 +32,16 @@ BK.topic({
             why: "Mọi tin handshake sau ServerHello đều được mã hoá, kể cả chứng chỉ.",
           },
           {
+            cells: ["CertificateRequest (chỉ mTLS)", "Server đòi chứng chỉ client, ngay trước chứng chỉ của nó.", "Chuẩn bị để server xác thực được client."],
+            why: "Server MAY đòi chứng chỉ client (https://www.rfc-editor.org/rfc/rfc8446#section-4.3.2). Client trả `Certificate` và `CertificateVerify` của mình ngay trước Finished của client.",
+          },
+          {
             cells: ["Certificate và CertificateVerify", "Server gửi chuỗi chứng chỉ và chữ ký lên handshake.", "Chứng minh server giữ private key."],
             why: "Chứng chỉ ai cũng copy được; chỉ chữ ký lên toàn bộ handshake mới chứng minh sở hữu key (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.3).",
           },
           {
-            cells: ["Finished", "Cả hai gửi MAC tính trên transcript.", "Phát hiện handshake bị sửa giữa đường."],
-            why: "Kẻ giữa xoá bớt cipher suite thì transcript hai bên khác nhau, Finished không khớp.",
-          },
-          {
-            cells: ["CertificateRequest (chỉ mTLS)", "Server đòi chứng chỉ; client gửi chứng chỉ và chữ ký.", "Server xác thực được client."],
-            why: "Server MAY đòi chứng chỉ client (https://www.rfc-editor.org/rfc/rfc8446#section-4.3.2); client gửi thì MUST kèm `CertificateVerify`.",
+            cells: ["Finished", "Server rồi client gửi MAC tính trên transcript.", "Phát hiện handshake bị sửa giữa đường."],
+            why: "Kẻ giữa xoá bớt cipher suite thì transcript hai bên khác nhau, Finished không khớp (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.4).",
           },
         ],
       },
@@ -58,8 +58,8 @@ BK.topic({
           why: "Quy tắc nằm ở RFC 9525 (https://www.rfc-editor.org/rfc/rfc9525). Bỏ kiểm tên thì chứng chỉ hợp lệ của domain kẻ tấn công cũng qua. Python phải bật `check_hostname` (https://docs.python.org/3/library/ssl.html).",
         },
         {
-          t: "**TLS 1.3 so với 1.2**: chỉ còn AEAD, bỏ RSA và DH tĩnh nên luôn có forward secrecy, mã hoá handshake, thêm 0-RTT.",
-          why: "Mỗi thứ bị bỏ từng là nguồn lỗ hổng. Python từ 3.10 đặt TLS 1.2 làm tối thiểu mặc định.",
+          t: "**TLS 1.3 so với 1.2**: chỉ còn AEAD, bỏ trao khoá bằng RSA và DH tĩnh nên luôn có forward secrecy, mã hoá handshake, thêm 0-RTT.",
+          why: "Trao khoá bằng RSA dùng thẳng private key của server, nên lộ key là giải mã được mọi phiên đã ghi lại. RSA vẫn dùng để ký chứng chỉ. Python từ 3.10 đặt TLS 1.2 làm tối thiểu mặc định (https://docs.python.org/3/library/ssl.html).",
         },
         {
           t: "**0-RTT có thể bị replay** giữa các kết nối, nên chỉ dùng cho request idempotent.",

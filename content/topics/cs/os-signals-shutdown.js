@@ -53,12 +53,12 @@ BK.topic({
       why: "Cho `preStop` ngủ vài giây, hoặc phục vụ thêm vài giây rồi mới đóng listener.",
     },
     {
-      t: "**Drain trong app**: báo chưa sẵn sàng, phục vụ thêm vài giây, ngừng nhận việc, chờ việc dở, **deadline** < grace, đóng tài nguyên, exit 0.",
+      t: "**Drain trong app**: báo chưa sẵn sàng, ngừng nhận việc mới, chờ việc dở với **deadline** < grace, đóng tài nguyên, exit 0.",
       why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent.",
     },
     {
       t: "**PID 1 bỏ qua SIGTERM**: kernel chỉ giao cho init những signal **đã cài handler**.",
-      why: "`SIGKILL` và `SIGSTOP` luôn được giao (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). Ctrl+C chạy được ngoài container không có nghĩa trong container dừng gọn.",
+      why: "`SIGKILL` và `SIGSTOP` luôn được giao (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). App làm PID 1 mà không cài handler thì đứng nguyên tới khi bị `SIGKILL` lúc hết grace.",
     },
     {
       t: "**Ai là PID 1**: exec form `CMD [\"python\", \"app.py\"]` thì app là PID 1; shell form thì shell, và shell không chuyển signal.",
@@ -120,11 +120,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Kể theo dòng thời gian Kubernetes và nhấn **race** giữa SIGTERM với gỡ endpoint: nguồn của 502 khi deploy.",
     "Dừng gọn chỉ giảm lỗi; OOM và `SIGKILL` vẫn xảy ra, nên việc phía sau phải **idempotent**.",
   ],
   cards: [
-    ["Signal nào không bắt được?", "`SIGKILL` và `SIGSTOP`."],
+    ["App bắt `SIGTERM` đúng mà deploy vẫn có 502. Vì sao?", "Endpoint được gỡ song song với TERM, LB còn gửi request vài giây. Cho `preStop` ngủ hoặc phục vụ thêm rồi mới đóng listener."],
     ["Vì sao app làm PID 1 có thể không chết khi nhận `SIGTERM`?", "Kernel chỉ giao cho init signal đã cài handler; không có handler thì `SIGTERM` bị bỏ qua."],
     ["Mã thoát 137 và 143 nghĩa là gì?", "128 + số signal: 137 là `SIGKILL` (9), 143 là `SIGTERM` (15) không tự xử lý."],
   ],

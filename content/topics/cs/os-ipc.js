@@ -56,8 +56,8 @@ BK.topic({
       why: "`SOCK_DGRAM` và `SOCK_SEQPACKET` của Unix socket giữ ranh giới message (https://man7.org/linux/man-pages/man7/unix.7.html).",
     },
     {
-      t: "**Phân quyền Unix socket**: Linux kiểm quyền của thư mục chứa file socket, nhưng chương trình portable không nên dựa vào đó.",
-      why: "Muốn biết chắc ai đang gọi thì đọc `SCM_CREDENTIALS` do kernel điền (https://man7.org/linux/man-pages/man7/unix.7.html).",
+      t: "**Phân quyền Unix socket**: Linux đòi quyền ghi trên file socket mới cho `connect`, nhưng chương trình portable không nên dựa vào đó.",
+      why: "Một số hệ thống, như BSD cũ, bỏ qua quyền trên file socket. Muốn biết chắc ai đang gọi thì đọc `SCM_CREDENTIALS` do kernel điền (https://man7.org/linux/man-pages/man7/unix.7.html).",
     },
     {
       t: "**Shared memory phải dọn**: vùng nhớ sống tới khi `shm_unlink` hoặc tắt máy, kể cả khi mọi process đã thoát.",
@@ -101,7 +101,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi chọn IPC nào: nói theo ba trục, một chiều hay hai chiều, cùng máy hay khác máy, dữ liệu nhỏ hay lớn.",
-    "Nhắc Unix socket dùng cùng API với TCP, nên tách sang máy khác chỉ đổi địa chỉ.",
+    "Unix socket dùng cùng socket API với TCP; tách process sang máy khác thì mất `SCM_RIGHTS`, `SCM_CREDENTIALS` và quyền file.",
   ],
   cards: [
     ["Vì sao bên đọc pipe không bao giờ thấy EOF?", "Còn process giữ đầu ghi mở, thường do quên đóng sau `fork`."],
