@@ -364,6 +364,7 @@
     "content/topics/py/py-abc-protocols.js",
     "content/topics/py/py-typing.js",
     "content/topics/py/py-typing-generics.js",
+    "content/topics/py/py-type-narrowing.js",
     "content/topics/py/py-memory-gc.js",
     "content/topics/py/py-cpython-execution.js",
     "content/topics/py/py-import-system.js",
