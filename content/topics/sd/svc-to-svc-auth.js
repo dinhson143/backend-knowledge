@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["mTLS với X.509-SVID", "Workload giữ private key của chứng chỉ ngắn hạn", "Workload API cấp và xoay tự động", "Không"],
-        why: "X.509-SVID chứa đúng một SPIFFE ID ở URI SAN; validator gặp nhiều URI SAN phải từ chối (https://github.com/spiffe/spiffe/blob/main/standards/X509-SVID.md). Workload không cần deploy kèm secret nào để gọi Workload API (https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/).",
+        why: "SVID là giấy tờ danh tính SPIFFE cấp cho workload. X.509-SVID chứa đúng một SPIFFE ID ở URI SAN; validator gặp nhiều URI SAN phải từ chối (https://github.com/spiffe/spiffe/blob/main/standards/X509-SVID.md). Workload không cần deploy kèm secret nào để gọi Workload API (https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/).",
       },
       {
         cells: ["Token exchange (RFC 8693)", "Service đang gọi và user gốc", "Token mới đổi tại STS cho từng service đích", "Có: `sub` là user, `act` là service"],
@@ -41,8 +41,8 @@ BK.topic({
       why: "Chuẩn X.509-SVID chỉ định nghĩa cách kiểm chứng chỉ, không định nghĩa phân quyền; bảng SPIFFE ID sang quyền là việc của ứng dụng. Istio tách hai nguồn này: peer mTLS thành `source.principal`, JWT thành `request.auth.principal` (https://istio.io/latest/docs/concepts/security/).",
     },
     {
-      t: "**SPIFFE ID** có dạng `spiffe://<trust domain>/<path>`; SPIRE chỉ cấp SVID sau khi attest node và workload.",
-      why: "SPIRE agent hỏi kernel hoặc kubelet xem process đang gọi là ai, rồi so các selector (namespace, service account, UID) với registration entry (https://spiffe.io/docs/latest/spire-about/spire-concepts/). Danh tính suy từ nơi workload chạy, nên không có secret nào để rò.",
+      t: "**SPIFFE ID** (tên chuẩn của workload) có dạng `spiffe://<trust domain>/<path>`; SPIRE chỉ cấp SVID sau khi xác minh node và workload.",
+      why: "SVID (SPIFFE Verifiable Identity Document) là chứng chỉ X.509 hoặc JWT mang SPIFFE ID; SPIRE là bản cài đặt cấp SVID. Bước xác minh (attestation): agent hỏi kernel hoặc kubelet xem process đang gọi là ai, rồi so selector (UID, namespace, service account) với registration entry (https://spiffe.io/docs/latest/spire-about/spire-concepts/). Danh tính suy từ nơi workload chạy, nên không phải deploy kèm secret dài hạn nào.",
     },
     {
       t: "**Ưu tiên X.509-SVID hơn JWT-SVID**; chỉ dùng JWT-SVID khi có proxy L7 hoặc LB chen giữa hai workload.",
@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Client credentials nên dùng `private_key_jwt`** thay client secret khi authorization server hỗ trợ.",
-      why: "Client ký một JWT ngắn hạn với `client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer`; `sub` là `client_id`, `aud` phải là authorization server (https://www.rfc-editor.org/rfc/rfc7523). Private key không rời service, còn client secret đi qua mạng ở mỗi lần xin token.",
+      why: "`private_key_jwt` là tên phương thức trong OIDC Core §9 (https://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication): client ký một JWT ngắn hạn, gửi kèm `client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer`. Theo RFC 7523, `sub` là `client_id`, `aud` phải là authorization server (https://www.rfc-editor.org/rfc/rfc7523). Private key không rời service, còn client secret đi qua mạng ở mỗi lần xin token.",
     },
     {
       t: "**Mỗi service đích một `aud`**: xin token kèm `resource` của đích, và service từ chối token mà `aud` không có chính nó.",
@@ -76,7 +76,7 @@ BK.topic({
           why: "`grant_type=urn:ietf:params:oauth:grant-type:token-exchange`; `subject_token` và `subject_token_type` bắt buộc; `actor_token` tuỳ chọn để nêu bên đang hành động (https://www.rfc-editor.org/rfc/rfc8693#section-2.1).",
         },
         {
-          t: "**A tự xác thực với STS** bằng client credentials hoặc mTLS, không gửi token user trần.",
+          t: "**A tự xác thực với STS** bằng `private_key_jwt` hoặc mTLS, không chỉ gửi token user.",
           why: "RFC 8693 để STS tự chọn có bắt client xác thực hay không, nhưng cảnh báo bỏ bước này thì ai cầm được token bị lộ cũng đổi được.",
         },
         {
@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "**A gọi B bằng token mới** — B kiểm `aud`, rồi quyết quyền theo cả user lẫn service đang gọi.",
-          why: "B thấy cùng lúc user nào và service nào, nên viết được luật kiểu: chỉ `orders` mới được đọc địa chỉ của user. A cache token theo cặp user và đích tới gần `exp` để không gọi STS ở mọi request.",
+          why: "B thấy cùng lúc user nào và service nào, nên viết được luật kiểu: chỉ `orders` mới được đọc địa chỉ của user. Cách làm thường gặp (không phải yêu cầu của RFC): A cache token theo cặp user và đích tới gần `exp` để không gọi STS ở mọi request.",
         },
       ],
     },
