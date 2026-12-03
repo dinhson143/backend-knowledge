@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Integration points", "Mọi lời gọi ra ngoài process đều có thể treo", "Timeout, circuit breaker, bulkhead"],
-        why: "Nygard xếp đây là rủi ro số một: kể cả lời gọi DB. Phụ thuộc chậm giữ thread của bạn, pool cạn, rồi lỗi lan ngược lên (https://sre.google/sre-book/addressing-cascading-failures/).",
+        why: "Nygard gọi đây là \"number-one killer\", kể cả lời gọi DB cũng treo được (https://media.pragprog.com/titles/mnee2/antipatterns.pdf). Phụ thuộc chậm giữ thread của bạn, pool cạn, rồi lỗi lan ngược lên (https://sre.google/sre-book/addressing-cascading-failures/).",
       },
       {
         cells: ["Unbounded result sets", "Query chạy tốt ở dev, chậm dần khi dữ liệu thật lớn", "LIMIT và phân trang cho mọi query"],
@@ -27,11 +27,11 @@ BK.topic({
       },
       {
         cells: ["Slow responses", "Chậm còn nguy hơn lỗi hẳn", "Timeout theo cả cuộc gọi, fail fast"],
-        why: "Lỗi hẳn trả về ngay và giải phóng thread, còn phản hồi chậm giữ thread suốt. Timeout phải bao cả đọc dữ liệu, không chỉ bước kết nối.",
+        why: "Lỗi hẳn trả về ngay và giải phóng thread, còn phản hồi chậm giữ thread suốt (https://media.pragprog.com/titles/mnee2/antipatterns.pdf). Timeout phải bao cả đọc dữ liệu, không chỉ bước kết nối.",
       },
       {
-        cells: ["Steady state leaks", "Chạy lâu thì tài nguyên chỉ tăng", "Mỗi thứ tăng đều có cơ chế dọn"],
-        why: "Log, bảng dữ liệu, cache, session, bộ nhớ: cái nào chỉ thêm mà không bớt thì sớm muộn đầy. Xoay log, TTL, cache có trần, job dọn dữ liệu cũ.",
+        cells: ["Blocked threads", "Process còn sống nhưng mọi thread đều đang chờ", "Timeout cho mọi lần chờ pool, khoá, I/O"],
+        why: "Thread chờ connection pool, khoá hay socket mà không có hạn thì kẹt mãi. Health check nông có thể vẫn xanh trong khi không request nào được phục vụ. Rò rỉ tài nguyên khi chạy lâu xử lý bằng pattern steady state bên dưới.",
       },
       {
         cells: ["Self-denial attack", "Chính ta tạo đợt tải đột biến", "Báo trước, xếp hàng, rải thời điểm"],

@@ -35,12 +35,12 @@ BK.topic({
       why: "Mỗi sự cố tốn khoảng 6 giờ xử lý và hậu kiểm. Giữ số page thấp thì người trực có thời gian sửa gốc thay vì chữa cháy (https://sre.google/sre-book/being-on-call/).",
     },
     {
-      t: "**Cơ cấu ca**: tối thiểu 8 kỹ sư cho đội một site, 6 cho hai site; có primary và secondary.",
+      t: "**Cơ cấu ca**: tối thiểu 8 kỹ sư nếu một site, 6 kỹ sư mỗi site nếu hai site; có primary và secondary.",
       why: "Đủ người thì mỗi người trực ít tuần và có thời gian nghỉ. Hai site cho phép follow-the-sun, tránh trực đêm (https://sre.google/sre-book/being-on-call/).",
     },
     {
       t: "**Runbook** ghi triệu chứng, cách kiểm tra, cách giảm thiểu và khi nào leo thang, gắn thẳng vào alert.",
-      why: "Người trực lúc 3 giờ sáng không nên phải nhớ hay đoán. Runbook tốt dần được tự động hoá hẳn (https://sre.google/workbook/on-call/).",
+      why: "Người trực lúc 3 giờ sáng không nên phải nhớ hay đoán. Sách SRE gọi nó là playbook, tạo kèm mỗi alert và dần chuyển bước lặp thành tự động hoá (https://sre.google/workbook/on-call/).",
     },
     {
       t: "**Toil** là việc vận hành thủ công, lặp lại, tự động hoá được, không để lại giá trị lâu dài.",
@@ -48,7 +48,7 @@ BK.topic({
     },
     {
       t: "**Quá tải thì giảm tải**, không chịu đựng: đặt mục tiêu quý, mượn người, nhờ đội dev nhận lại pager.",
-      why: "Sách SRE mô tả việc trả pager về đội dev khi lỗi sinh ra từ code và đội SRE không thể giữ tải bền vững (https://sre.google/sre-book/being-on-call/).",
+      why: "Trả pager là biện pháp cực đoan, hiếm dùng: đội dev trực một mình đến khi hệ thống đạt chuẩn của SRE (https://sre.google/sre-book/being-on-call/).",
     },
     {
       t: "**Đo sức khoẻ ca trực**: số page mỗi ca, tỉ lệ page vô ích, thời gian xử lý.",

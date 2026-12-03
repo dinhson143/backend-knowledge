@@ -7,7 +7,7 @@ BK.topic({
   needs: ["deployment-safety"],
   tldr: {
     t: "DORA đo giao phần mềm bằng hai nhóm: **throughput** (lead time, tần suất deploy, thời gian hồi phục) và **instability** (tỉ lệ deploy lỗi, rework). Tốc độ và ổn định thường đi cùng nhau.",
-    why: "Sách Accelerate (Forsgren, Humble, Kim) ban đầu có bốn chỉ số. Trang DORA hiện tại liệt kê năm: thêm deployment rework rate, đổi MTTR thành thời gian hồi phục sau deploy lỗi (https://dora.dev/guides/dora-metrics/).",
+    why: "Sách Accelerate (Forsgren, Humble, Kim) ban đầu có bốn chỉ số. Năm 2023 DORA đổi time to restore service thành failed deployment recovery time, năm 2024 thêm deployment rework rate thành năm chỉ số (https://dora.dev/guides/dora-metrics/history/).",
   },
   story: {
     problem: "Ban lãnh đạo ép \"deploy nhiều hơn\" hoặc so sánh đội, nên đội chia nhỏ deploy vô nghĩa và giấu sự cố để số đẹp.",
@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**Chỉ số là triệu chứng** — năng lực kỹ thuật mới là nguyên nhân.",
-      why: "Nghiên cứu DORA gắn hiệu quả với năng lực như trunk-based development, CI, test tự động, deploy tự động, kiến trúc loosely coupled (https://dora.dev/capabilities/).",
+      why: "Nghiên cứu DORA gắn hiệu quả với năng lực như trunk-based development, CI, test tự động, deploy tự động, đội loosely coupled (https://dora.dev/capabilities/).",
     },
     { t: "Bắt đầu đo thủ công từ dữ liệu có sẵn (Git, CI, công cụ sự cố).", why: "Chờ tích hợp hoàn hảo thì không bao giờ bắt đầu. DORA gợi ý mở đầu bằng trao đổi trong đội và bài Quick Check." },
   ],
@@ -61,7 +61,7 @@ BK.topic({
     ],
     [
       "Tốc độ giao và độ ổn định đánh đổi nhau không?",
-      "Theo DORA, nhìn chung chúng tương quan thuận: đội giỏi tốt cả hai nhóm.",
+      "Không. DORA thấy các chỉ số tương quan thuận ở đa số đội: đội giỏi tốt cả năm chỉ số.",
     ],
   ],
 });
