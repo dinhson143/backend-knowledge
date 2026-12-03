@@ -112,6 +112,7 @@
     "content/topics/sd/llm-app-architecture.js",
     "content/topics/sd/secrets-management.js",
     "content/topics/sd/dependency-management.js",
+    "content/topics/sd/supply-chain-security.js",
     "content/topics/sd/db-sql-handwriting.js",
     "content/topics/sd/storage-engines.js",
     "content/topics/sd/db-mvcc.js",
