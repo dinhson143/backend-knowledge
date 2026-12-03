@@ -92,7 +92,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao join cần correlation id?", "Aggregator nhận message của nhiều lượt cùng lúc; thiếu id thì không biết câu trả lời nào thuộc lượt nào."],
-    ["Kể ba điều kiện xong của Aggregator.", "Wait for all, time out, first best; thêm time out with override và external event."],
+    ["Khi nào join dùng quorum thay vì wait for all?", "Khi đủ N trên M nhánh là kết quả đúng, như ghi nhân bản: khỏi chờ nhánh chậm nhất, nhưng phải đếm nhánh lỗi."],
     ["`Parallel` lỗi có huỷ được Lambda đang chạy không?", "Không. Engine dừng nhánh nhưng Lambda chạy tới hết; dọn dẹp phải chờ Lambda xong."],
   ],
   related: ["fan-out-join", "queue"],
