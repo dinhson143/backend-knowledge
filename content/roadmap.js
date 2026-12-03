@@ -51,7 +51,7 @@ window.ROADMAP = [
   { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, chia sẻ dữ liệu qua event hoặc CQRS và kiểm thử hợp đồng giữa các service.",
     parts: [
       { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
-      { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "lb-algorithms", "lb-health-checks", "api-gateway-bff", "service-mesh"] },
+      { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "lb-algorithms", "lb-health-checks", "api-gateway-bff", "service-mesh", "svc-to-svc-auth"] },
       { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs", "schema-evolution-compat"] },
       { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config", "api-errors-evolution"] },
     ] },
@@ -116,7 +116,7 @@ window.ROADMAP = [
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "dr-drill"] },
-      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
+      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "signing-key-rotation"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
     parts: [
