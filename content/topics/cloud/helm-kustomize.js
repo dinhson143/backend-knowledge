@@ -68,10 +68,10 @@ BK.topic({
       points: [
         {
           t: "**Render thử** — `helm template` hoặc `helm lint` để thấy YAML cuối trước khi đụng cluster.",
-          why: "Lỗi template và values sai kiểu lộ ra ở bước này. Đưa YAML render ra vào review giúp người duyệt thấy đúng thứ sẽ apply.",
+          why: "`helm lint` báo `[ERROR]` cho lỗi làm hỏng cài đặt và `[WARNING]` cho chỗ trái quy ước (https://helm.sh/docs/helm/helm_lint/). Lỗi template và values sai kiểu lộ ra ở bước này. Đưa YAML render ra vào review giúp người duyệt thấy đúng thứ sẽ apply.",
         },
         {
-          t: "**Upgrade có chờ** — `helm upgrade --install -f values-prod.yaml --wait`; quá `--timeout` thì release thành `FAILED`.",
+          t: "**Upgrade có chờ** — `helm upgrade --install <release> <chart> -f values-prod.yaml --wait`; quá `--timeout` thì release thành `FAILED`.",
           why: "`--install` tạo release nếu chưa có. `--wait` chờ pod ready, PVC bound, Service có IP, tới `--timeout` mặc định `5m0s` (https://helm.sh/docs/intro/using_helm/).",
         },
         {
@@ -99,7 +99,7 @@ BK.topic({
           },
           {
             cells: ["`images`", "Đổi tên, tag hoặc digest image mà không viết patch.", "CI chỉ cần sửa một dòng."],
-            why: "Mỗi mục đổi `newName`, `newTag` hoặc `digest` cho một image (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/). Ghi digest thay vì tag để image không đổi dưới chân; xem Build, tag, push, deploy.",
+            why: "Mỗi mục đổi `newName`, `newTag` hoặc `digest` cho một image (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/). Ghi digest thay vì tag để image không đổi dưới chân. Xem Build, tag, push, deploy.",
           },
           {
             cells: ["`configMapGenerator`", "Sinh ConfigMap kèm hậu tố hash nội dung.", "Đổi nội dung thì tên đổi, Deployment rollout lại."],
@@ -147,8 +147,8 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "Template Helm dùng `latest` hay để `image.tag` trống, nên cùng một revision có thể chạy image khác nhau.",
-          why: "Rollback về revision cũ chỉ quay values, không quay nội dung image nếu tag đã bị ghi đè. Ghi tag bất biến hoặc digest vào values.",
+          t: "Values ghi tag đổi được như `latest`, nên cùng một revision Helm có thể chạy image khác nhau.",
+          why: "Rollback về revision cũ chỉ quay values, không quay nội dung image nếu tag đã bị ghi đè. Ghi tag bất biến hoặc digest vào values. Xem Build, tag, push, deploy.",
         },
         {
           t: "Helm 4 dùng server-side apply cho release mới; release tạo từ Helm 3 vẫn giữ client-side apply.",
