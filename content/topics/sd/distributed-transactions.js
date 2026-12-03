@@ -125,7 +125,7 @@ BK.topic({
   ],
   tips: [
     "Nghe “cập nhật hai database cùng lúc” thì hỏi lại: cùng một hệ (2PC nội bộ được) hay hai service (saga + outbox)?",
-    "Nói được câu “2PC kẹt với lock khi coordinator chết sau prepare” là đủ cho phần lớn câu hỏi phỏng vấn.",
+    "Bắt buộc dùng 2PC thì nói coordinator được nhân bản (Paxos/Raft) như Spanner; coordinator đơn lẻ chết sau prepare là kẹt lock.",
   ],
   cards: [
     [
