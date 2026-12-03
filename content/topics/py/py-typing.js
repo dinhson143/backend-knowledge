@@ -21,7 +21,7 @@ BK.topic({
     rows: [
       { cells: ["Union, có thể `None`", "`int | None`", "3.10 (PEP 604)"], why: "Thay cho `Optional[int]`, `Union[int, str]` (https://peps.python.org/pep-0604/)." },
       ["Generic có sẵn", "`list[int]`, `dict[str, int]`", "3.9 (PEP 585)"],
-      { cells: ["Hàm, class generic", "`def first[T](xs: list[T]) -> T`", "3.12 (PEP 695)"], why: "Không cần khai `T = TypeVar(\"T\")` riêng (https://peps.python.org/pep-0695/)." },
+      { cells: ["Hàm, class generic", "`def first[T](xs: list[T]) -> T`", "3.12 (PEP 695)"], why: "Không cần khai `T = TypeVar(\"T\")` riêng (https://peps.python.org/pep-0695/). Variance, bound và constraint: xem Generics: Variance, Bound & Constraint." },
       ["Type alias", "`type UserId = int`", "3.12 (PEP 695)"],
       ["Dict có key cố định", "`TypedDict`", "3.8 (PEP 589)"],
       ["Chỉ vài giá trị", "`Literal[\"r\", \"w\"]`", "3.8 (PEP 586)"],

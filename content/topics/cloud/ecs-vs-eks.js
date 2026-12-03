@@ -123,7 +123,7 @@ BK.topic({
               "Lambda trước tiên",
               "Không cần container thường trực",
             ],
-            why: "Lambda tính theo request và thời gian chạy theo mili giây; container thường trực vẫn trả tiền lúc rảnh.",
+            why: "Lambda tính theo request và thời gian chạy theo mili giây; container thường trực vẫn trả tiền lúc rảnh. Xem AWS Lambda & Serverless.",
           },
         ],
       },

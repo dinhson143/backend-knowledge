@@ -99,7 +99,7 @@ BK.topic({
       points: [
         {
           t: "**Greedy** chọn tốt nhất cục bộ ở mỗi bước, chỉ đúng khi chứng minh được bằng exchange argument.",
-          why: "Thường sort trước, như sắp theo thời gian kết thúc trong bài chọn khoảng không chồng (xem Intervals). Không chứng minh được thì dùng DP.",
+          why: "Thường sort trước, như sắp theo thời gian kết thúc trong bài chọn khoảng không chồng (xem Intervals). Không chứng minh được thì dùng DP. Xem Greedy.",
         },
         {
           t: "**Binary search trên mảng** cần mảng đã sắp, nên chỉ đáng khi tra nhiều lần trên cùng dữ liệu.",
