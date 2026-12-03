@@ -223,7 +223,7 @@ BK.problem({
       why: {
         bad: "Hai mươi team cài hai mươi cách hiểu khác nhau về \"đã huỷ nhận\", và không team nào thấy tổng số tin một người nhận trong ngày.",
         good: "Tập trung được logic, nhưng tin chiến dịch nằm trong queue hàng chục phút. Người vừa huỷ nhận vẫn nhận tin đã vào queue trước đó.",
-        great: "Worker đọc tuỳ chọn qua cache TTL ngắn ngay trước khi gửi, và đếm số tin mỗi người theo cửa sổ trượt trong Redis, tính chung mọi team. Tin rơi vào giờ yên lặng theo múi giờ người nhận được lên lịch lại, trừ tin giao dịch. Với người gửi hơn 5.000 tin/ngày, Gmail bắt email quảng cáo và email đăng ký nhận hỗ trợ one-click unsubscribe theo RFC 8058 (https://support.google.com/a/answer/81126, https://www.rfc-editor.org/rfc/rfc8058).",
+        great: "Worker đọc tuỳ chọn qua cache TTL ngắn ngay trước khi gửi, và đếm số tin mỗi người theo cửa sổ trượt trong Redis, tính chung mọi team. Tin rơi vào giờ yên lặng theo múi giờ người nhận được lên lịch lại, trừ tin giao dịch. Email quảng cáo có one-click unsubscribe theo RFC 8058, Gmail bắt buộc với người gửi hơn 5.000 tin/ngày tới Gmail (https://support.google.com/a/answer/81126, https://www.rfc-editor.org/rfc/rfc8058).",
       },
     },
     {
@@ -234,7 +234,7 @@ BK.problem({
       why: {
         bad: "200 chỉ nghĩa là nhà cung cấp đã nhận tin để chuyển đi. Máy tắt, số điện thoại sai hay hộp thư đầy đều xảy ra sau đó.",
         good: "Có dữ liệu giao, nhưng ghi đè thẳng thì callback tới muộn kéo DELIVERED lùi về SENT. Twilio nói callback trạng thái không đảm bảo tới đúng thứ tự (https://www.twilio.com/docs/messaging/guides/track-outbound-message-status).",
-        great: "Trạng thái chỉ tiến lên theo thứ hạng, callback trùng là no-op. APNs trả 410 `Unregistered` và FCM trả `UNREGISTERED` khi token hết hiệu lực, nên xoá token đó (https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns, https://firebase.google.com/docs/cloud-messaging/error-codes). Suppression list của SES tự thêm địa chỉ hard bounce hoặc bị khiếu nại; soft bounce không vào, và Gmail không gửi khiếu nại cho SES, nên phải theo dõi spam rate riêng (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html).",
+        great: "Trạng thái chỉ tiến lên theo thứ hạng, callback trùng là no-op. APNs trả 410 `Unregistered` và FCM trả `UNREGISTERED` khi token hết hiệu lực, nên xoá token đó (https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns, https://firebase.google.com/docs/cloud-messaging/error-codes). Suppression list của SES tự thêm địa chỉ hard bounce và khiếu nại, không thêm soft bounce (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html).",
       },
     },
   ],
@@ -260,12 +260,8 @@ BK.problem({
       angle: "Tải chuyển từ từng tin lẻ sang chiến dịch hàng triệu tin chạy cùng lúc với tin giao dịch.",
       points: [
         {
-          t: "Queue tách theo kênh và mức ưu tiên, worker lấy queue ưu tiên cao trước.",
-          why: "Một kênh sập không kéo kênh khác, và tin giao dịch không xếp sau tin quảng cáo.",
-        },
-        {
-          t: "Chia hạn mức nhà cung cấp: phần giữ riêng cho tin giao dịch.",
-          why: "FCM mặc định 600.000 tin/phút mỗi project, khoảng 10.000 tin/s; chiến dịch 10 triệu push mất khoảng 17 phút dù dùng hết hạn mức. Không giữ phần riêng thì OTP nhận 429 cùng chiến dịch.",
+          t: "Queue tách theo kênh và mức ưu tiên, hạn mức nhà cung cấp giữ phần riêng cho tin giao dịch.",
+          why: "Giữ 2.000 trong 10.000 tin/s hạn mức FCM cho giao dịch thì chiến dịch 10 triệu push chạy khoảng 21 phút. Xem Notification System.",
         },
         {
           t: "Chiến dịch fan-out theo lô từ segment, dàn đều trong khung giờ.",
@@ -278,20 +274,12 @@ BK.problem({
       ],
     },
     {
-      title: "Worker chết, nhà cung cấp lỗi",
-      angle: "Giờ hỏi điều gì xảy ra khi worker, nhà cung cấp hoặc callback hỏng giữa chừng.",
+      title: "Nhà cung cấp lỗi hoặc sập",
+      angle: "Giờ hỏi điều gì xảy ra khi nhà cung cấp từ chối, chậm hoặc sập hẳn giữa chừng.",
       points: [
         {
-          t: "Dedup bằng `Idempotency-Key` ở API, sổ SENDING/SENT ở worker.",
-          why: "Hai tầng bắt hai loại trùng khác nhau: team gọi lại, và worker chết sau khi đã gửi. Xem Idempotency.",
-        },
-        {
           t: "Retry có exponential backoff và jitter, tôn trọng `Retry-After` khi có; quá số lần thì vào DLQ.",
-          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên chờ ít nhất 1 phút khi vượt hạn mức. Tin hết TTL thì bỏ thay vì gửi trễ.",
-        },
-        {
-          t: "Callback cập nhật trạng thái đơn điệu, trùng hay muộn đều vô hại.",
-          why: "Callback có thể tới trùng hoặc không đúng thứ tự, nên ghi đè thẳng sẽ làm trạng thái lùi.",
+          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên backoff với độ trễ ban đầu ít nhất 1 phút khi gặp `QUOTA_EXCEEDED`. Tin hết TTL thì bỏ thay vì gửi trễ.",
         },
         {
           t: "Email và SMS có nhà cung cấp dự phòng, chuyển khi tỉ lệ lỗi vượt ngưỡng.",
@@ -309,7 +297,7 @@ BK.problem({
         },
         {
           t: "Email có SPF, DKIM, DMARC và one-click unsubscribe; giữ spam rate dưới 0,3%.",
-          why: "Gmail yêu cầu những điều này với người gửi hơn 5.000 tin/ngày; one-click unsubscribe áp cho email quảng cáo và email đăng ký nhận. Một team gửi bừa làm hỏng danh tiếng domain của mọi team.",
+          why: "Một team gửi bừa làm hỏng danh tiếng domain của mọi team dùng chung. Xem Email Deliverability: SPF, DKIM, DMARC.",
         },
         {
           t: "Event chỉ mang id, dữ liệu cá nhân lấy lúc dựng nội dung.",
