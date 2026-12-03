@@ -29,7 +29,7 @@ BK.problem({
       why: "Bên nhận cần chứng minh event đến từ bạn và không bị sửa. URL do khách nhập khiến server của bạn gọi tới địa chỉ tuỳ ý, kể cả dịch vụ nội bộ.",
     },
   ],
-  capacity: "Giả định 50 triệu event/ngày, mỗi event khớp trung bình 2 endpoint: 100 triệu delivery/ngày ≈ 1.160/s, peak ×5 ≈ 5.800/s. Endpoint khoẻ trả lời trung bình 300 ms nên theo Little's law cần ~5.800 × 0,3 ≈ 1.740 kết nối đồng thời. Nếu một khách chiếm 10% lưu lượng (580/s) bị treo với timeout 15 s thì riêng khách đó giữ 580 × 15 ≈ 8.700 kết nối, gấp 5 lần cả hệ thống lúc bình thường: đây là lý do phải giới hạn concurrency theo endpoint. Payload trung bình 2 KB: 200 GB/ngày; giữ log lần thử 30 ngày cần cỡ vài TB.",
+  capacity: "Giả định 50 triệu event/ngày, mỗi event khớp trung bình 2 endpoint: 100 triệu delivery/ngày ≈ 1.160/s, peak ×5 ≈ 5.800/s. Endpoint khoẻ trả lời trung bình 300 ms nên theo Little's law cần ~5.800 × 0,3 ≈ 1.740 kết nối đồng thời. Nếu một khách chiếm 10% lưu lượng (580/s) bị treo với timeout 15 s thì riêng khách đó giữ 580 × 15 ≈ 8.700 kết nối, gấp 5 lần cả hệ thống lúc bình thường: đây là lý do phải giới hạn concurrency theo endpoint. Payload trung bình 2 KB: 100 triệu delivery ≈ 200 GB/ngày gửi ra; giữ log lần thử 30 ngày cần cỡ vài TB.",
   entities: [
     "Endpoint (url, eventTypes, status, secrets)",
     "Event (id, type, payload, createdAt)",
@@ -207,7 +207,7 @@ BK.problem({
       why: {
         bad: "Retry và replay làm event đến trễ hơn event sau nó, và timeout làm bên gửi phải gửi lại. Giữ thứ tự tuyệt đối nghĩa là một event lỗi chặn mọi event sau của endpoint đó.",
         good: "Đúng với thực tế: Stripe nói rõ có thể giao trùng và không đảm bảo thứ tự, khuyên dedup theo event id (https://docs.stripe.com/webhooks). Nhưng khách vẫn không biết event nào mới hơn khi hai event cùng giây.",
-        great: "Version tăng dần cho phép bên nhận bỏ cập nhật cũ hơn bản đang có. Thin event chỉ báo có thay đổi, khách đọc bản mới nhất qua API nên thứ tự không còn quan trọng; Standard Webhooks gọi thin payload là cách bền với thay đổi hơn.",
+        great: "Version tăng dần cho phép bên nhận bỏ cập nhật cũ hơn bản đang có. Thin event chỉ báo có thay đổi, khách đọc bản mới nhất qua API nên thứ tự không còn quan trọng. Standard Webhooks coi thin payload dễ tiến hoá hơn: đổi thin thành full được, ngược lại thì không.",
       },
     },
     {
