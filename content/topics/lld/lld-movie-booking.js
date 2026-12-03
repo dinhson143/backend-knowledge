@@ -181,7 +181,7 @@ BK.topic({
           "",
           "    def release(self, booking):",
           "        for s in booking.seat_ids:",
-          ["            if self.owner.get(s) is booking:","Ghế đã sang người khác sau khi hết hạn thì không xoá."],
+          ["            if self.owner.get(s) is booking:","Chốt chặn cho caller sau này: ghế đã sang chủ khác thì không xoá."],
           "                del self.owner[s]",
           "",
           ["class BookingService:","Điều phối: mọi method public đi qua cùng một lock."],
@@ -246,7 +246,7 @@ BK.topic({
           },
           {
             cells: ["Hold cũ hết hạn, người mới giữ ghế, rồi hold cũ bị huỷ.", "Huỷ bị từ chối, ghế vẫn thuộc người mới."],
-            why: "`release` so sánh `owner.get(s) is booking`, nên không xoá ghế đã sang chủ khác. Thiếu kiểm này thì huỷ muộn sẽ thả ghế người khác vừa giữ.",
+            why: "`Booking.cancel` gọi `blocks_seats`, thấy hold đã EXPIRED nên ném lỗi trước khi tới `release`. `release` vẫn kiểm `owner.get(s) is booking` làm chốt chặn thứ hai, để caller khác không thả nhầm ghế người khác vừa giữ.",
           },
           ["Danh sách ghế rỗng, trùng, hoặc ghế không tồn tại.", "Ném `BookingError`, không ghế nào đổi."],
           ["Vé đã xác nhận qua mốc hạn giữ.", "Vẫn chặn ghế; hạn chỉ áp cho HELD."],
@@ -274,7 +274,7 @@ BK.topic({
         },
         {
           t: "**Test xanh chưa đủ**: bỏ lock đi, test 50 thread giữ cùng ghế vẫn có thể xanh.",
-          why: "CPython chỉ đổi thread sau mỗi switch interval, mặc định 5 ms (https://docs.python.org/3/library/sys.html#sys.setswitchinterval), nên race hiếm lộ trong đoạn code ngắn. Khi chạy thử bản này, bỏ lock thì test vẫn xanh. Lập luận bằng check-then-act, đừng dựa vào test.",
+          why: "Ở bản CPython có GIL, thread đang chạy code Python thường giữ lượt tới hết switch interval hoặc tới lúc gọi hàm chặn (https://docs.python.org/3/library/sys.html#sys.setswitchinterval), nên race hiếm lộ trong đoạn code ngắn. Khi chạy thử bản này, bỏ lock thì test vẫn xanh. Lập luận bằng check-then-act, đừng dựa vào test.",
         },
       ],
       code: {
