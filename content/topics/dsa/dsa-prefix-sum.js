@@ -3,7 +3,7 @@ BK.topic({
   track: "dsa",
   section: "dsa-algo",
   title: "Prefix Sum & Difference Array",
-  goal: "Trả lời tổng đoạn trong O(1) và gộp nhiều lần cộng theo đoạn bằng mảng hiệu",
+  goal: "Trả lời tổng đoạn trong O(1) và gộp nhiều lần cộng theo đoạn bằng difference array",
   needs: ["dsa-arrays-hashing"],
   tldr: {
     t: "**Prefix sum** `P[i]` là tổng `a[0..i)`, nên tổng đoạn `a[l..r]` bằng `P[r + 1] − P[l]`. **Difference array** làm chiều ngược: cộng cả đoạn trong O(1), cuối cùng dựng lại bằng prefix sum.",
@@ -133,8 +133,8 @@ BK.topic({
     "Nói rõ quy ước đoạn đóng hay nửa mở trước khi viết chỉ số, rồi giữ đúng quy ước đó trong cả bài.",
   ],
   cards: [
-    ["Tổng đoạn `a[l..r]` từ mảng tiền tố `P` dài n + 1?", "`P[r + 1] - P[l]`, với `P[0] = 0` và `P[i]` là tổng các phần tử trước vị trí i."],
+    ["Vì sao tổng đoạn `a[l..r]` bằng `P[r + 1] - P[l]`?", "Hai tiền tố có chung phần `a[0..l)`; phép trừ triệt tiêu phần chung, còn đúng các phần tử từ l tới r."],
     ["Vì sao bài tổng bằng k có số âm không dùng sliding window?", "Số âm làm tổng không đơn điệu khi mở rộng cửa sổ; prefix sum cộng dict đếm `prefix - k` thì đúng trong O(n)."],
-    ["Difference array cộng v vào đoạn `[l, r]` thế nào?", "`D[l] += v` và `D[r + 1] -= v`; prefix sum của `D` ở cuối cho mảng kết quả."],
+    ["Vì sao difference array chỉ sửa hai ô cho mỗi đoạn?", "`D[l] += v` bắt đầu cộng v, `D[r + 1] -= v` huỷ nó; prefix sum của `D` lan v đúng qua `[l, r]`."],
   ],
 });
