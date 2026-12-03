@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**Page cache vào buffer của app** — `read()` copy sang user space.",
-          why: "Đây là copy app trả tiền dù không đọc nội dung, ví dụ khi chỉ trả file tĩnh.",
+          why: "Đây là copy app phải chịu dù không đọc nội dung, ví dụ khi chỉ trả file tĩnh.",
         },
         {
           t: "**Buffer của app vào socket buffer** — `write()` copy ngược lại kernel.",
@@ -57,7 +57,7 @@ BK.topic({
           },
           {
             cells: ["kTLS (TLS trong kernel)", "Mã hoá ở user space; `sendfile` chạy được với TLS", "Kernel, thư viện TLS hoặc cipher không hỗ trợ"],
-            why: "Handshake vẫn ở user space; xong thì app trao key cho kernel qua `setsockopt` `TLS_TX`, `TLS_RX`. `sendfile()` trên socket kTLS cắt file thành record tối đa 2^14 byte (https://docs.kernel.org/networking/tls.html). Danh sách cipher được hỗ trợ trên Nginx: https://www.f5.com/company/blog/nginx/improving-nginx-performance-with-kernel-tls.",
+            why: "Handshake vẫn ở user space; xong thì app trao key cho kernel qua `setsockopt` `TLS_TX`, `TLS_RX`. `sendfile()` trên socket kTLS cắt file thành record tối đa 2^14 byte (https://docs.kernel.org/networking/tls.html). Linux có kTLS từ 4.13, nên dùng từ 5.2; OpenSSL phải build với `enable-ktls` (https://github.com/nginx/nginx/commit/1fc61b7b1ff182e86078200a59d3c523419c7b3b).",
           },
           {
             cells: ["`SO_REUSEPORT`", "Tranh nhau `accept()` trên một listen socket chung", "Worker bị block vẫn nhận kết nối kernel chia cho nó"],
@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Nginx + kTLS**: từ 1.21.4 dùng `SSL_sendfile()` với OpenSSL 3.0, bật bằng `ssl_conf_command Options KTLS`.",
-          why: "Changelog 1.21.4 ghi hỗ trợ `SSL_sendfile()` với OpenSSL 3.0 (https://nginx.org/en/CHANGES). Blog của F5 hướng dẫn bật kèm `sendfile on` và nói lợi ích chỉ cho file tĩnh, response đã cache (https://www.f5.com/company/blog/nginx/improving-nginx-performance-with-kernel-tls).",
+          why: "Changelog 1.21.4 ghi hỗ trợ `SSL_sendfile()` với OpenSSL 3.0 (https://nginx.org/en/CHANGES). Commit gốc ghi OpenSSL phải build với `enable-ktls` và bật KTLS qua file cấu hình OpenSSL hoặc `ssl_conf_command` (https://github.com/nginx/nginx/commit/1fc61b7b1ff182e86078200a59d3c523419c7b3b). Lợi ích chỉ có khi Nginx gửi file bằng `sendfile`, tức file tĩnh hoặc response đã cache trên đĩa.",
         },
         {
           t: "**Trong code app, dùng API có sẵn** thay vòng `read`/`write`: Python `socket.sendfile()`, Java `FileChannel.transferTo()`.",
@@ -99,8 +99,8 @@ BK.topic({
       title: "Nhận kết nối: reuseport và backlog",
       points: [
         {
-          t: "**Nginx `listen ... reuseport`** tạo listen socket riêng cho mỗi worker và tắt `accept_mutex`.",
-          why: "Có từ Nginx 1.9.1 (https://nginx.org/en/docs/http/ngx_http_core_module.html). Bài benchmark của Nginx đo latency stdev giảm mạnh, nhưng đó là một phép đo của vendor (https://www.f5.com/company/blog/nginx/socket-sharding-nginx-release-1-9-1).",
+          t: "**Nginx `listen ... reuseport`** tạo listen socket riêng cho mỗi worker, nên không cần `accept_mutex`.",
+          why: "Có từ Nginx 1.9.1 (https://nginx.org/en/docs/http/ngx_http_core_module.html). `accept_mutex` mặc định `off` từ 1.11.3 và docs nói không cần bật khi dùng `reuseport` (https://nginx.org/en/docs/ngx_core_module.html#accept_mutex). Bài benchmark của Nginx đo latency stdev giảm mạnh, nhưng đó là một phép đo của vendor (https://www.f5.com/company/blog/nginx/socket-sharding-nginx-release-1-9-1).",
         },
         {
           t: "**`reuseport` hợp với tải nhẹ mỗi request**; worker hay block thì làm chậm cả kết nối chưa accept.",

@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Java 25 `ScopedValue`", "Giá trị bất biến, sống trong `ScopedValue.where(...).run(...)`", "Thread con tạo bằng `StructuredTaskScope`", "Executor và `ForkJoinPool` cũ không kế thừa"],
-        why: "Scoped value chính thức từ JDK 25 (https://openjdk.org/jeps/506). Thread con của `StructuredTaskScope` đọc binding của cha mà không copy, nhưng API này vẫn là preview: lần thứ sáu ở JDK 26 (https://openjdk.org/jeps/525), lần thứ bảy nhắm JDK 27 (https://openjdk.org/jeps/533). JEP 506 nói các lớp quản lý thread cũ như `ForkJoinPool` không kế thừa vì không bảo đảm thread con kết thúc trước scope cha.",
+        why: "Scoped value chính thức từ JDK 25 (https://openjdk.org/jeps/506). Thread con của `StructuredTaskScope` đọc binding của cha mà không copy, nhưng API này vẫn là preview: lần thứ sáu ở JDK 26 (https://openjdk.org/jeps/525), lần thứ bảy ở JDK 27 (https://openjdk.org/jeps/533). JEP 506 nói các lớp quản lý thread cũ như `ForkJoinPool` không kế thừa vì không bảo đảm thread con kết thúc trước scope cha.",
       },
       {
         cells: ["Giữa các service", "Header `traceparent`, `tracestate`, `baggage`", "Khi client và server có instrumentation OpenTelemetry", "Queue, cron, outbox: inject vào message"],
@@ -122,7 +122,7 @@ BK.topic({
         },
         {
           t: "**Baggage là input không tin cậy** và đi tới mọi hop phía sau, kể cả API bên thứ ba.",
-          why: "Baggage không có kiểm toàn vẹn, ai cũng sửa được; không dùng cho phân quyền, không đặt credential hay dữ liệu cá nhân (https://opentelemetry.io/docs/concepts/signals/baggage/). Baggage không tự vào attribute của span hay log. W3C chỉ bắt buộc truyền đủ khi tới 64 mục và 8192 byte (https://www.w3.org/TR/baggage/).",
+          why: "Baggage không có kiểm toàn vẹn, ai cũng sửa được; không dùng cho phân quyền, không đặt credential hay dữ liệu cá nhân (https://opentelemetry.io/docs/concepts/signals/baggage/). Baggage không tự vào attribute của span hay log. W3C chỉ bắt buộc truyền đủ baggage có tối đa 64 mục và 8192 byte; vượt mức tối thiểu này thì được bỏ bớt mục (https://www.w3.org/TR/baggage/).",
         },
         {
           t: "**`traceparent` từ internet** không được tin mù quáng, nhất là cờ `sampled`.",
