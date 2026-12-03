@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Dựng guardrail** — giới hạn số target, đặt stop condition theo metric khách thấy, báo trước on-call và chăm sóc khách hàng.",
-          why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html). Nên thêm synthetic canary làm đại diện người dùng.",
+          why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html).",
         },
         {
           t: "**Tiêm lỗi** — chạy ở staging trước, rồi production giờ thấp điểm trên phần nhỏ traffic.",
@@ -42,7 +42,7 @@ BK.topic({
         },
         {
           t: "**Khôi phục và ghi lại** — đưa hệ về trạng thái tốt, lưu kết quả, sửa rồi chạy lại.",
-          why: "FIS có post action đưa target về trạng thái cũ, nhưng không phải action nào cũng có: instance đã terminate thì không lấy lại được (https://docs.aws.amazon.com/fis/latest/userguide/action-sequence.html). Lưu thời điểm, điều kiện, ảnh dashboard để so xu hướng giữa các lần chạy.",
+          why: "Thí nghiệm hỏng có thể để hệ ở trạng thái lỗi mà không tự lành, nên kết thúc phải đưa về trạng thái tốt đã biết (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html). Lưu thời điểm, điều kiện, ảnh dashboard để so xu hướng giữa các lần chạy.",
         },
       ],
     },
