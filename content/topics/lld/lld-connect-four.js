@@ -84,7 +84,7 @@ BK.topic({
       },
     },
     {
-      title: "Bước 4: Implementation (Python 3.12)",
+      title: "Bước 4: Implementation (Python 3.12+)",
       intro: "Code chạy được; đã thử thắng ngang, dọc, hai chéo, quân lấp giữa chuỗi, hoà bàn đầy và bốn lỗi của R4.",
       code: {
         lang: "python",
