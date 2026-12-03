@@ -176,7 +176,7 @@ BK.problem({
       why: {
         bad: "User bị khoá vẫn gọi API tới khi token hết hạn, có thể hàng chục phút. Với tài khoản bị lộ thì quá dài.",
         good: "Độ trễ thu hồi tối đa bằng TTL, chấp nhận được khi TTL cỡ vài chục giây. Đổi lại thêm một lần tra cache mỗi request.",
-        great: "Sự kiện khoá đẩy tới các gateway để xoá key của user ngay, TTL chỉ là lưới an toàn khi thông báo mất. Đổi role tăng version trong key nên quyết định cũ không bao giờ trùng key mới. JWT nên ngắn hạn theo RFC 8725 (https://www.rfc-editor.org/rfc/rfc8725).",
+        great: "Sự kiện khoá đẩy tới các gateway để xoá key của user ngay, TTL chỉ là lưới an toàn khi thông báo mất. Đổi role tăng version trong key nên quyết định cũ không bao giờ trùng key mới.",
       },
     },
     {

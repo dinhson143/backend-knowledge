@@ -29,7 +29,7 @@ BK.problem({
       why: "Replication bất đồng bộ có độ trễ. Người vừa ghi mà đọc ra bản cũ sẽ tưởng mất dữ liệu và thử lại.",
     },
   ],
-  capacity: "Giả định: 2.000 tenant, 10 shard, 20 pod API. Mỗi pod mở 10 kết nối/shard thì tổng 2.000 kết nối, đủ vượt `max_connections` mặc định (100) của từng shard nếu dồn lại, nên cần proxy. Đăng ký định danh khoảng 50/giây, directory chịu thoải mái. Đọc gấp 20 lần ghi nên replica đáng giá.",
+  capacity: "Giả định: 2.000 tenant, 10 shard, 20 pod API. Mỗi pod mở 10 kết nối/shard thì tổng 2.000 kết nối, mỗi shard nhận 200, vượt `max_connections` mặc định (thường 100), nên cần proxy. Đăng ký định danh khoảng 50/giây, directory chịu thoải mái. Đọc gấp 20 lần ghi nên replica đáng giá.",
   entities: ["Tenant", "Shard", "TenantRegistry (tenant → shard)", "IdentifierClaim (PENDING/ACTIVE)", "Device"],
   api: [
     "POST /tenants { name } → gán shard, ghi registry",
