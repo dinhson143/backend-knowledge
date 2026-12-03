@@ -85,6 +85,7 @@
     "content/topics/sd/graph-db.js",
     "content/topics/sd/deployment-safety.js",
     "content/topics/sd/feature-flags.js",
+    "content/topics/sd/canary-analysis.js",
     "content/topics/sd/sync-vs-async-comm.js",
     "content/topics/sd/service-discovery.js",
     "content/topics/sd/rate-limiting.js",

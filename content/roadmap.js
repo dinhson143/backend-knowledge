@@ -113,7 +113,7 @@ window.ROADMAP = [
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "oncall-toil"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "delivery-metrics-dora"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
