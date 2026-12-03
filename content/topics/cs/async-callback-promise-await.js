@@ -33,16 +33,16 @@ BK.topic({
   },
   points: [
     {
-      t: "**Bước sau có cần kết quả bước trước không?** Cần thì `await` lần lượt, không thì chờ chung bằng `Promise.all`, `asyncio.gather` hay `TaskGroup`.",
+      t: "**Bước sau có cần kết quả bước trước không?** Cần thì `await` lần lượt, không thì khởi động hết rồi chờ chung (`Promise.all`, `asyncio.gather`).",
       why: "3 lời gọi 100 ms độc lập: tuần tự khoảng 300 ms, đồng thời khoảng 100 ms. Thời gian bằng việc chậm nhất, không bằng tổng.",
     },
     {
       t: "**JS khởi động ngay, Python thì không.** Hàm `async` JS chạy tới `await` đầu; `async def` Python chỉ tạo coroutine object, chưa chạy dòng nào.",
-      why: "Coroutine không được `await` thì không chạy, kèm `RuntimeWarning` (https://docs.python.org/3/library/asyncio-task.html). Nên `a = fetch(); b = fetch(); await a; await b` trong Python vẫn **tuần tự**.",
+      why: "Nên `a = fetch(); b = fetch(); await a; await b` trong Python vẫn **tuần tự**, còn trong JS thì hai việc đã chạy chồng nhau. API Python (`create_task`, cảnh báo quên `await`): xem asyncio: Event Loop, Task, TaskGroup.",
     },
     {
       t: "**Việc đã tạo phải có người chờ.** Quên `await` Promise là unhandled rejection; Task bỏ mặc chỉ để lại log `Task exception was never retrieved`.",
-      why: "An toàn nhất là `TaskGroup` hoặc `Promise.all`. Lỗi của việc không ai chờ đi đâu: xem Async Error Handling.",
+      why: "Lỗi của việc không ai chờ đi đâu: xem Async Error Handling. Gom việc vào một scope để không việc nào mồ côi: xem Structured Concurrency.",
     },
     {
       t: "**`await p1; await p2` vẫn có bẫy.** Nếu `p2` reject lúc đang chờ `p1` thì thành unhandled rejection, dù bên ngoài có `catch`.",
@@ -53,13 +53,13 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Cùng một việc, ba cách viết (Python)",
+      title: "Cùng ba việc độc lập, ba cách chờ",
       table: {
-        head: ["Cách", "Code", "Thời gian với 3 lời gọi 100 ms"],
+        head: ["Cách", "Ví dụ", "Thời gian với 3 lời gọi 100 ms"],
         rows: [
           ["Tuần tự", "Ba dòng `await` liên tiếp", "≈ 300 ms"],
-          ["`gather`", "`await asyncio.gather(get_user(id), get_orders(id), get_recs(id))`", "≈ 100 ms, việc khác chạy tiếp khi lỗi"],
-          ["`TaskGroup`", "`async with asyncio.TaskGroup() as tg:` + `tg.create_task(…)`", "≈ 100 ms, lỗi thì huỷ, gom `ExceptionGroup`"],
+          ["Chờ chung", "`Promise.all([...])`, `asyncio.gather(...)`", "≈ 100 ms; một việc lỗi thì việc khác vẫn chạy"],
+          ["Scope có huỷ", "`TaskGroup` (Python), `errgroup` (Go)", "≈ 100 ms; một việc lỗi thì huỷ phần còn lại"],
         ],
       },
     },
@@ -67,7 +67,7 @@ BK.topic({
   tips: [
     "Review code async thì tìm hai mẫu: nhiều `await` liền nhau không phụ thuộc nhau, và hàm async gọi mà không `await`.",  ],
   cards: [
-    ["Gọi `async def fetch()` trong Python mà không `await` thì sao?", "Chỉ tạo coroutine object, không chạy, kèm cảnh báo `never awaited`."],
+    ["Gọi hàm async mà chưa `await`: JS và Python khác nhau thế nào?", "JS chạy ngay tới `await` đầu và trả Promise; Python chỉ tạo coroutine object, chưa chạy dòng nào."],
     ["`const a = f(); const b = g(); await a; await b;` có bẫy gì?", "`b` reject lúc đang chờ `a` thì thành unhandled rejection vì chưa có handler. Dùng `Promise.all([a, b])`."],
     ["`await` có chặn thread không?", "Không. Nó trả quyền về event loop; coroutine chạy tiếp khi kết quả có."],
   ],

@@ -6,28 +6,28 @@ BK.topic({
   goal: "Chọn thread, process hay async theo loại tải",
   needs: ["thr-thread-vs-process"],
   tldr: {
-    t: "**CPU-bound** chỉ nhanh hơn khi thêm core, nên worker ≈ số core. **I/O-bound** nhanh hơn bằng cách chờ nhiều việc cùng lúc. Python: thread giúp I/O, CPU-bound cần process.",
-    why: "Thêm thread vượt số core không giúp việc tính toán (https://openjdk.org/jeps/444). CPython có GIL nên chỉ một thread chạy code Python tại một thời điểm (https://docs.python.org/3/library/threading.html).",
+    t: "**CPU-bound** chỉ nhanh hơn khi thêm core, nên worker ≈ số core. **I/O-bound** nhanh hơn bằng cách chờ nhiều việc cùng lúc.",
+    why: "Thêm thread vượt số core không giúp việc tính toán (https://openjdk.org/jeps/444). Runtime có global lock như CPython thì thread không chạy song song việc tính: xem GIL & Free-threading.",
   },
   story: {
     problem: "Thêm 32 thread: phần gọi service nhanh hẳn, phần thumbnail chậm như cũ và CPU chỉ lên một core.",
     idea: "Tách việc theo loại tải: phần chờ dùng thread hoặc async, phần tính đưa sang process pool cỡ số core.",
-    tradeoff: "Process tốn RAM và phải pickle dữ liệu; async cần thư viện async từ đầu đến cuối.",
+    tradeoff: "Process tốn RAM và phải serialize dữ liệu; async cần thư viện async từ đầu đến cuối.",
   },
   table: {
-    head: ["Loại tải", "Dấu hiệu", "Python", "Java / Go"],
+    head: ["Loại tải", "Dấu hiệu", "Công cụ", "Cỡ pool"],
     rows: [
       {
-        cells: ["CPU-bound", "CPU gần 100%, CPU ≈ thời gian thực", "`ProcessPoolExecutor` cỡ số core", "Pool cỡ số core; Go `GOMAXPROCS`"],
-        why: "Thread thứ (số core + 1) chỉ thêm context switch. `ProcessPoolExecutor` tránh GIL nhưng chỉ gửi được object pickle được (https://docs.python.org/3/library/concurrent.futures.html).",
+        cells: ["CPU-bound", "CPU gần 100%, CPU ≈ thời gian thực", "Thread hoặc process chạy song song thật", "≈ số core; Go `GOMAXPROCS`"],
+        why: "Thread thứ (số core + 1) chỉ thêm context switch. Runtime có global lock (CPython) thì phải dùng process; API Python xem threading, multiprocessing, futures.",
       },
       {
-        cells: ["I/O-bound", "CPU thấp, thời gian thực ≫ CPU", "`ThreadPoolExecutor` hoặc `asyncio`", "Nhiều thread, virtual thread, goroutine"],
-        why: "GIL luôn được nhả khi thread làm I/O nên các thread chờ song song. Chỉ phần code Python giữa các lời gọi I/O mới tranh nhau GIL (https://docs.python.org/3/glossary.html#term-global-interpreter-lock).",
+        cells: ["I/O-bound", "CPU thấp, thời gian thực ≫ CPU", "Nhiều thread, event loop, virtual thread, goroutine", "Theo giới hạn phía sau, không theo core"],
+        why: "Việc đang chờ không dùng CPU, nên nhiều việc chờ chồng lên nhau được. Trần thật là DB connection hay rate limit của service kia.",
       },
       {
-        cells: ["Lẫn lộn (gọi API rồi xử lý nặng)", "Có cả hai pha", "I/O ở loop, phần nặng `run_in_executor`", "Hai pool, cỡ theo loại việc"],
-        why: "Một pool cho cả hai thì cỡ nào cũng sai. Truyền `ProcessPoolExecutor` vào `run_in_executor` (https://docs.python.org/3/library/asyncio-eventloop.html).",
+        cells: ["Lẫn lộn (gọi API rồi xử lý nặng)", "Có cả hai pha", "I/O ở loop hoặc thread, phần nặng sang pool riêng", "Hai pool, cỡ theo loại việc"],
+        why: "Một pool cho cả hai thì cỡ nào cũng sai: cỡ theo core thì thiếu chỗ chờ, cỡ theo I/O thì tranh CPU.",
       },
     ],
   },
@@ -49,31 +49,10 @@ BK.topic({
       why: "Pod 2 CPU trên node 64 core vẫn thấy 64, nên pool cỡ `cpu_count()` quá lớn. Sửa bằng `PYTHON_CPU_COUNT`; tài liệu không nói hàm nào đọc cgroup (https://docs.python.org/3/library/os.html). Go 1.25 tự theo CPU limit, không theo CPU request (https://go.dev/doc/go1.25).",
     },
     {
-      t: "**Async không giúp CPU-bound**: coroutine tính 2 giây làm mọi request chờ 2 giây. Blocking đưa ra `asyncio.to_thread`, việc nặng đưa sang process pool.",
-      why: "Thread vẫn vướng GIL với code Python thuần, nên process pool mới chạy trên core khác (https://docs.python.org/3/library/asyncio-task.html).",
+      t: "**Async không giúp CPU-bound**: coroutine tính 2 giây làm mọi request chờ 2 giây. Việc blocking đưa ra thread, việc nặng đưa sang process hoặc worker.",
+      why: "Event loop chạy mọi coroutine trên một thread, nên một bước tính dài chặn cả loop. Xem Đừng chặn event loop.",
     },
-  ],
-  sections: [
-    {
-      title: "Chọn công cụ theo tải (Python)",
-      table: {
-        head: ["Code", "Dùng khi", "Vì sao"],
-        rows: [
-          {
-            cells: ["`with ThreadPoolExecutor(max_workers=50) as ex: list(ex.map(fetch, urls))`", "Gọi 1.000 URL", "50 lời gọi chờ cùng lúc"],
-            why: "Cỡ 50 do giới hạn của server kia quyết định, không phải số core.",
-          },
-          {
-            cells: ["`with ProcessPoolExecutor() as ex: list(ex.map(resize, paths))`", "Resize 10.000 ảnh bằng Python", "Mỗi process có GIL riêng"],
-            why: "Hàm và tham số phải pickle được: lambda hay hàm lồng không gửi được.",
-          },
-          {
-            cells: ["`await asyncio.gather(*(client.get(u) for u in urls))`", "Hàng nghìn kết nối, thư viện async", "Một thread giữ mọi kết nối"],
-            why: "Event loop dùng epoll chờ nhiều socket. Một lời gọi blocking chặn cả loop.",
-          },
-        ],
-      },
-    },
+    "**Python**: GIL làm thread chỉ giúp I/O-bound; CPU-bound cần process. Xem GIL & Free-threading và threading, multiprocessing, futures.",
   ],
   tips: [
     "Hỏi làm sao nhanh hơn: hỏi lại thời gian đi đâu, **CPU hay chờ**, rồi mới chọn công cụ.",
@@ -81,7 +60,7 @@ BK.topic({
   ],
   cards: [
     ["Phân biệt CPU-bound và I/O-bound bằng gì?", "So `process_time()` với `perf_counter()`: gần bằng là CPU-bound, chênh nhiều là đang chờ."],
-    ["Vì sao thêm thread không giúp Python thuần CPU-bound?", "GIL chỉ cho một thread chạy code Python; cần process hoặc thư viện C nhả GIL."],
-    ["App async có bước tính 2 giây thì sao?", "Đưa sang process pool bằng `run_in_executor`; để trong coroutine thì loop đứng 2 giây."],
+    ["Pool cho việc CPU-bound nên cỡ bao nhiêu?", "Khoảng số core; thêm nữa chỉ thêm context switch, không thêm tốc độ."],
+    ["App async có bước tính 2 giây thì sao?", "Đẩy sang process hoặc worker riêng; để trong coroutine thì event loop đứng 2 giây."],
   ],
 });

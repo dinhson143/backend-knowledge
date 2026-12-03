@@ -45,12 +45,12 @@ BK.topic({
       why: "Trạng thái có thể đã hỏng giữa chừng; tài liệu Node.js nói chạy tiếp là không an toàn (https://nodejs.org/api/process.html).",
     },
     {
-      t: "**Python: giữ tham chiếu tới Task fire-and-forget**, và gắn `add_done_callback` để ghi lỗi.",
-      why: "Loop chỉ giữ weak reference; Task không ai giữ có thể bị GC giữa chừng (https://docs.python.org/3/library/asyncio-task.html).",
+      t: "**Việc fire-and-forget phải có chủ**: giữ tham chiếu tới nó và gắn callback ghi lỗi khi xong.",
+      why: "Không ai đọc kết quả thì lỗi chỉ còn là một dòng log, hoặc mất hẳn. Python còn có bẫy weak reference: xem asyncio: Event Loop, Task, TaskGroup.",
     },
     {
-      t: "**Nhiều việc cùng lỗi: `ExceptionGroup` và `except*`** (3.11+). `TaskGroup` gom mọi lỗi con vào một group.",
-      why: "Python chỉ lan truyền một exception mỗi lúc; group cho biết **tất cả** việc nào lỗi (https://peps.python.org/pep-0654/).",
+      t: "**Nhiều việc cùng lỗi thì gom lỗi lại**, không chỉ giữ lỗi đầu. Python 3.11+ gom vào `ExceptionGroup`.",
+      why: "Python chỉ lan truyền một exception mỗi lúc; group cho biết **tất cả** việc nào lỗi (https://peps.python.org/pep-0654/). Cú pháp `except*` với `TaskGroup`: xem asyncio: Event Loop, Task, TaskGroup.",
     },
     "**Không nuốt `CancelledError`**: dọn dẹp rồi `raise` lại; xem Cancellation, Timeout & Deadline.",
     {
