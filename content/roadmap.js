@@ -74,7 +74,7 @@ window.ROADMAP = [
       { id: "cs.io", title: "I/O & hệ điều hành", topics: ["os-file-descriptors", "io-blocking-models", "io-epoll-kqueue", "io-reactor-proactor", "io-buffering-fsync", "os-ipc", "os-signals-shutdown", "tools-unix-shell"] },
       { id: "cs.concurrency", title: "Concurrency", topics: ["conc-race-condition", "concurrency", "conc-monitor-rwlock", "conc-livelock-starvation", "conc-atomic-cas", "conc-memory-model", "conc-thread-safe-collections", "conc-producer-consumer", "conc-parallelism-amdahl", "conc-classic-problems", "conc-testing-debugging"] },
       { id: "cs.async", title: "Async Programming", topics: ["async-concurrency-models", "async-event-loop", "async-callback-promise-await", "async-microtask-queue", "async-coroutine", "async-future-combinators", "async-error-handling", "async-cancellation-timeout", "async-structured-concurrency", "async-backpressure", "async-blocking-in-loop", "async-sync-primitives", "conc-actor-model"] },
-      { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-http-semantics", "net-http-versions", "net-tls", "net-cors-cookies", "net-ip-subnet-nat"] },
+      { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-http-semantics", "net-http-versions", "net-grpc", "net-tls", "net-cors-cookies", "net-ip-subnet-nat"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float", "hw-text-encoding", "hw-cpu-execution"] },
       { id: "cs.lang", title: "Compiler & Interpreter", topics: ["pl-compile-vs-interpret", "pl-parsing-ast", "pl-regex-automata", "pl-linking-loading"] },
       { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-threat-modeling"] },
@@ -85,6 +85,7 @@ window.ROADMAP = [
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
+      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc"] },
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
