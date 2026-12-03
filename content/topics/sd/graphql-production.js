@@ -7,7 +7,7 @@ BK.topic({
   needs: ["api-design", "api-gateway-bff"],
   tldr: {
     t: "Client tự chọn shape nên server phải tự lo: **DataLoader** chống N+1, **giới hạn độ sâu và chi phí** query, cache theo id thay vì URL, và đọc `errors` trong body thay vì HTTP status.",
-    why: "REST có sẵn các hàng rào này nhờ mỗi URL cố định một lượng việc; GraphQL dồn mọi query vào một endpoint nên lượng việc do client quyết định (https://graphql.org/learn/security/). Mỗi mục dưới đây là một hàng rào phải dựng lại bằng tay.",
+    why: "Mọi query đi vào một endpoint và lượng việc do client quyết định, nên rate limit theo request, cache theo URL và giám sát theo status không còn đủ. graphql.org khuyên xếp nhiều lớp phòng thủ chồng lên nhau (https://graphql.org/learn/security/).",
   },
   story: {
     problem: "Một query lồng `posts { author { posts } }` sinh hàng nghìn câu SQL, vượt rate limit theo request và vẫn trả 200.",
@@ -26,11 +26,11 @@ BK.topic({
         },
         {
           t: "**Hết tick, batch chạy một lần** — DataLoader gọi batch function với mọi key đã xin, thành một `WHERE id IN (...)`.",
-          why: "README của DataLoader ghi nó gom mọi lời gọi `load` trong cùng một frame thực thi, tức một tick của event loop (https://github.com/graphql/dataloader). Key trùng chỉ được gửi một lần.",
+          why: "README của DataLoader ghi nó gom mọi lời gọi `load` trong cùng một frame thực thi, tức một tick của event loop (https://github.com/graphql/dataloader). Cache memo làm key trùng chỉ tới batch function một lần.",
         },
         {
           t: "**Trả mảng đúng thứ tự key** — phần tử thứ i của kết quả phải ứng với key thứ i.",
-          why: "Batch function phải trả mảng cùng độ dài và cùng thứ tự với mảng key (https://github.com/graphql/dataloader). SQL `IN` không giữ thứ tự và bỏ qua id không tồn tại, nên phải map lại theo id và điền `null` cho chỗ thiếu.",
+          why: "Batch function phải trả mảng cùng độ dài và cùng thứ tự với mảng key (https://github.com/graphql/dataloader). SQL `IN` không giữ thứ tự và bỏ qua id không tồn tại, nên phải map lại theo id và điền `null` hoặc `Error` cho chỗ thiếu.",
         },
         {
           t: "**Cache trong request** — tạo loader mới mỗi request, gọi lại cùng key thì dùng kết quả đã có.",
@@ -58,7 +58,7 @@ BK.topic({
           },
           {
             cells: ["Trusted documents (allowlist)", "Mọi query chưa đăng ký trước lúc build", "Không dùng được cho API công khai"],
-            why: "Server chỉ chạy document ID đã biết; bên thứ ba viết query riêng nên không đăng ký trước được (https://graphql.org/learn/security/). graphql.org đánh giá allowlist hiệu quả hơn tắt introspection.",
+            why: "Client nộp document vào allowlist ở bước build, lúc chạy chỉ gửi ID và server từ chối ID lạ; bên thứ ba viết query riêng nên không đăng ký trước được (https://graphql.org/learn/security/). graphql.org đánh giá allowlist hiệu quả hơn tắt introspection.",
           },
           {
             cells: ["Timeout ở tầng ứng dụng", "Resolver chạy lâu bất thường", "Tài nguyên đã tốn trước lúc timeout"],
@@ -72,15 +72,15 @@ BK.topic({
       points: [
         {
           t: "**Lỗi field vẫn trả 2xx**: `data` có kết quả một phần, `errors` liệt kê lỗi kèm `path`.",
-          why: "Field nullable lỗi thì thành `null`; field non-null lỗi thì `null` lan lên cha nullable gần nhất (https://spec.graphql.org/October2021/). Bản nháp GraphQL over HTTP bắt 2xx khi `data` khác null và đề xuất mã `294`, client không biết mã này coi như 200 (https://http-spec.graphql.org/draft/).",
+          why: "Field nullable lỗi thì thành `null`; field non-null lỗi thì `null` lan lên cha nullable gần nhất (https://spec.graphql.org/October2021/). Bản nháp GraphQL over HTTP bắt 2xx khi `data` khác null, và với `application/graphql-response+json` đề xuất mã `294 Partial Success` mà client cũ coi như 200 (https://http-spec.graphql.org/draft/).",
         },
         {
-          t: "**Lỗi parse hoặc validation không có `data`**, nên server phải trả 4xx.",
+          t: "**Lỗi parse hoặc validation không có `data`**; bản nháp GraphQL over HTTP bắt trả 4xx.",
           why: "Lỗi request xảy ra trước khi chạy nên spec bắt bỏ `data` (https://spec.graphql.org/October2021/). Với `application/graphql-response+json`, bản nháp khuyên 400 cho lỗi parse và 422 cho lỗi validation (https://http-spec.graphql.org/draft/).",
         },
         {
           t: "**Đếm lỗi theo `errors` và tên operation**, không theo HTTP status.",
-          why: "Đây là suy luận từ hai ý trên: dashboard chỉ đếm 5xx bỏ sót mọi lỗi field. Gắn mã lỗi máy đọc được vào `extensions`, vùng spec dành cho implementer (https://spec.graphql.org/October2021/).",
+          why: "Lỗi field vẫn đi kèm mã 2xx, nên dashboard chỉ đếm 5xx không thấy chúng. Gắn mã lỗi máy đọc được vào `extensions`, vùng spec dành cho implementer (https://spec.graphql.org/October2021/).",
         },
         {
           t: "**Che chi tiết lỗi ngoài môi trường dev**, trả mã lỗi chung thay cho stack trace.",
@@ -104,15 +104,15 @@ BK.topic({
           why: "APQ lưu bất kỳ query nào client gửi lần đầu kèm hash, nên chỉ giảm kích thước request (https://www.apollographql.com/docs/apollo-server/performance/apq). Trusted documents đăng ký lúc build, server từ chối ID lạ (https://graphql.org/learn/security/).",
         },
         {
-          t: "**Phân quyền ở business layer**, resolver chỉ gọi xuống; kiểm cả node lẫn edge.",
-          why: "Kiểm trong resolver phải chép lại cho mọi đường vào, lệch nhau là lộ dữ liệu (https://graphql.org/learn/authorization/). OWASP dẫn ca edge có kiểm nhưng node tra theo id thì không; có id không có nghĩa là có quyền (https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).",
+          t: "**Phân quyền ở business layer**, resolver chỉ gọi xuống; kiểm đến từng field, cả node lẫn edge.",
+          why: "Ví dụ của graphql.org: `Post.body` chỉ trả cho tác giả, luật đặt ở repository chứ không ở resolver để mọi đường vào dùng chung (https://graphql.org/learn/authorization/). OWASP dẫn ca edge có kiểm nhưng node tra theo id thì không; có id không có nghĩa là có quyền (https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).",
         },
         {
           t: "**Tắt introspection ở production** khi API chỉ phục vụ client của mình.",
           why: "graphql.org gọi đây là bảo mật nhờ che giấu, không đủ một mình vì schema vẫn đoán được qua thông báo lỗi (https://graphql.org/learn/security/).",
         },
         {
-          t: "**Federation**: mỗi team sở hữu một subgraph, router ghép thành supergraph; entity có `@key` để nối field giữa các subgraph.",
+          t: "**Federation**: nhiều subgraph, mỗi cái một GraphQL API, ghép thành supergraph sau một router; entity có `@key` để nối field giữa các subgraph.",
           why: "Client gọi router như gọi một API; router tự gọi các subgraph cần thiết (https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation). Mỗi subgraph góp field cho entity cần reference resolver, có thể bị gọi nhiều lần mỗi query nên cũng cần DataLoader (https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/entities/intro).",
         },
       ],
