@@ -60,7 +60,7 @@ BK.topic({
       points: [
         {
           t: "**Trạng thái component** có năm mức: Operational, Under Maintenance, Degraded Performance, Partial Outage, Major Outage.",
-          why: "Statuspage tự tính trạng thái tổng của trang từ trạng thái từng component (https://support.atlassian.com/statuspage/docs/top-level-status-and-incident-impact-calculations). Chia component theo tính năng khách thấy thì khách tự biết mình có bị ảnh hưởng không.",
+          why: "Statuspage tự tính trạng thái tổng của trang từ trạng thái từng component (https://support.atlassian.com/statuspage/docs/top-level-status-and-incident-impact-calculations). Gợi ý tự suy, không lấy từ nguồn: chia component theo tính năng khách thấy để khách tự biết mình có bị ảnh hưởng không.",
         },
         {
           t: "**Gửi thông báo cho subscriber** chỉ bật được khi incident đánh dấu ít nhất một component bị ảnh hưởng.",
@@ -70,8 +70,9 @@ BK.topic({
     },
     {
       title: "Mỗi nhóm người nghe cần gì",
+      intro: "Nhóm người nghe và điều họ cần lấy từ Google SRE; cột kênh là gợi ý, trừ email cho lãnh đạo.",
       table: {
-        head: ["Người nghe", "Cần biết", "Kênh"],
+        head: ["Người nghe", "Cần biết", "Kênh gợi ý"],
         rows: [
           {
             cells: ["Lãnh đạo công ty", "Mức độ lớn của sự cố và tác động nghiệp vụ.", "Email hoặc thread tóm tắt định kỳ."],
@@ -118,8 +119,8 @@ BK.topic({
     "Hỏi \"báo khách thế nào\" thì nói: Communication Lead riêng, tin đầu trong vài phút, nhịp cố định, luôn hẹn giờ tin kế.",
   ],
   cards: [
-    ["Một tin cập nhật sự cố cần có gì?", "Tác động và phạm vi đổi gì, đã giảm thiểu hay khôi phục chưa, và khi nào có tin kế."],
-    ["Identified khác Monitoring ở đâu?", "Identified là đã biết nguyên nhân và đang sửa; Monitoring là đã sửa, đang chờ triệu chứng hết."],
+    ["Vì sao mỗi tin cập nhật phải hẹn giờ tin kế?", "Im lặng bị hiểu là không ai xử lý; có giờ hẹn thì khách và nội bộ chờ thay vì hỏi dồn."],
+    ["Vì sao chưa chuyển sang Resolved ngay khi vừa sửa xong?", "Đã sửa nhưng triệu chứng có thể chưa hết; Monitoring là lúc chờ xác nhận khôi phục hoàn toàn."],
     ["Vì sao tách Communication Lead khỏi người sửa?", "Người sửa tập trung giảm thiểu; người báo tin giữ nhịp cập nhật và trả lời câu hỏi, không ai phải im lặng."],
   ],
 });
