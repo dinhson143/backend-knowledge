@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["I/O multiplexing", "`epoll_wait` chờ **nhiều** fd, báo fd sẵn sàng", "App tự `read()`, không chặn", "`selectors`, asyncio trên Unix, Nginx, Node"],
-        why: "Mô hình **readiness**: kernel chỉ nói \"đọc bây giờ sẽ không chặn\" (https://man7.org/linux/man-pages/man2/open.2.html).",
+        why: "Mô hình **readiness**: kernel chỉ nói \"đọc bây giờ sẽ không chặn\" (https://man7.org/linux/man-pages/man2/select.2.html).",
       },
       {
         cells: ["Async I/O", "Kernel chờ thay app", "Kernel chép xong rồi báo **hoàn tất**", "io_uring, IOCP"],
@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**`select` có trần 1.024 fd** (`FD_SETSIZE`) và phải gửi lại cả danh sách mỗi lần; epoll giữ interest list trong kernel.",
-      why: "`select` nhận bitmap fd nên phải dựng lại và gửi lại toàn bộ mỗi lần gọi, kernel lại quét cả danh sách, còn epoll chỉ nhận fd một lần qua `epoll_ctl` (https://man7.org/linux/man-pages/man2/select.2.html). Chi tiết epoll, kqueue ở bài `io-epoll-kqueue`.",
+      why: "So sánh chi tiết `select`, `poll`, epoll, kqueue ở `io-epoll-kqueue`.",
     },
     {
       t: "**Multiplexing đi với non-blocking.** Fd trong epoll vẫn đặt `O_NONBLOCK` để lỡ chưa có dữ liệu thì trả `EAGAIN`, không chặn loop.",
