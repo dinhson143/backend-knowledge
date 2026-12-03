@@ -211,6 +211,7 @@
     "content/topics/cloud/k8s-security.js",
     "content/topics/cloud/k8s-scheduling.js",
     "content/topics/cloud/image-delivery.js",
+    "content/topics/cloud/helm-kustomize.js",
     "content/topics/cloud/devsecops-pipeline.js",
     "content/topics/cloud/vpc-network-cost.js",
     "content/topics/cloud/iac-terraform.js",
