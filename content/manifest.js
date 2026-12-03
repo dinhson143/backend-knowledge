@@ -100,6 +100,7 @@
     "content/topics/sd/service-decomposition.js",
     "content/topics/sd/strangler-fig.js",
     "content/topics/sd/service-mesh.js",
+    "content/topics/sd/svc-to-svc-auth.js",
     "content/topics/sd/event-driven-architecture.js",
     "content/topics/sd/cqrs.js",
     "content/topics/sd/schema-evolution-compat.js",
