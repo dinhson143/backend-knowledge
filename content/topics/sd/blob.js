@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Durability", "Mất đĩa hay server không mất dữ liệu, nhờ replication và erasure coding."],
-            why: "S3 công bố 11 số 9. Erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x.",
+            why: "S3 công bố 11 số 9. Ví dụ erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x.",
           },
           {
             cells: ["Scalability", "Namespace phẳng theo key, chia partition theo prefix, không JOIN hay index toàn cục."],
@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Consistency", "Strong read-after-write: đọc ngay sau PUT hoặc DELETE thấy bản mới."],
-            why: "Hai PUT cùng key thì bản sau thắng. S3 không có lock cho người ghi đồng thời, cũng không update atomic nhiều key, nên app tự lo phần đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel).",
+            why: "Hai PUT cùng key thì bản sau thắng, trừ khi dùng conditional write: `If-None-Match: *` chặn ghi đè, `If-Match` theo ETag chặn lost update (https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html). S3 không có lock và không update atomic nhiều key (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel).",
           },
           {
             cells: ["Cost", "Mỗi GB rẻ hơn DB nhiều lần; dữ liệu lạnh chuyển sang Glacier."],
@@ -58,6 +58,10 @@ BK.topic({
           t: "**Chunking** — S3 multipart upload chia file, upload song song, part lỗi chỉ retry part đó.",
           why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu. Part 100MB thì chỉ mất một part.",
         },
+        {
+          t: "**Chốt upload** — metadata ở trạng thái chờ, chỉ chuyển sang sẵn sàng khi S3 báo object đã được tạo.",
+          why: "Client có thể upload xong mà không gọi lại backend; S3 Event Notifications phát `s3:ObjectCreated:*` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Multipart bỏ dở vẫn giữ part và tốn dung lượng; lifecycle rule `AbortIncompleteMultipartUpload` dọn chúng sau số ngày đặt trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html).",
+        },
       ],
     },
   ],
@@ -67,8 +71,8 @@ BK.topic({
       "Phình DB, chậm backup/replication, nghẽn băng thông. Blob ở S3, metadata + URL ở DB.",
     ],
     [
-      "Chunking giúp gì khi upload file lớn?",
-      "Upload song song nhanh hơn, resume từ chunk lỗi thay vì làm lại từ đầu.",
+      "Client upload qua presigned URL xong, backend biết bằng cách nào?",
+      "Nghe S3 event `ObjectCreated` rồi chuyển metadata từ chờ sang sẵn sàng, thay vì chỉ dựa vào client gọi lại.",
     ],
   ],
 });
