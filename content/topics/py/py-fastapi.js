@@ -82,7 +82,10 @@ BK.topic({
           t: "**Dependency có `yield`** — teardown mặc định chạy **sau khi gửi response**; `scope=\"function\"` (0.121.0) chạy trước. Bắt exception thì phải `raise` lại.",
           why: "0.106.0 và 0.118.0 từng đổi qua lại vì `StreamingResponse` (https://fastapi.tiangolo.com/advanced/advanced-dependencies/). Nuốt lỗi thì client nhận 500 mà server không có log (https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/).",
         },
-        "**Lifespan một lần mỗi process**, chỉ cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/events/).",
+        {
+          t: "**Lifespan một lần mỗi process**, chỉ cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/events/).",
+          why: "Client HTTP gọi API ngoài cũng nên mở một lần ở lifespan để mọi request dùng chung pool. Xem HTTP Client: httpx, Pool & Timeout.",
+        },
       ],
     },
     {
