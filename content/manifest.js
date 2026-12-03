@@ -37,6 +37,7 @@
     "content/topics/sd/search.js",
     "content/topics/sd/pattern-proximity.js",
     "content/topics/sd/queue.js",
+    "content/topics/sd/pubsub-routing.js",
     "content/topics/sd/streams.js",
     "content/topics/sd/dist-lock.js",
     "content/topics/sd/dist-cache.js",
