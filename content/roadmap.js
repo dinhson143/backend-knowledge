@@ -30,6 +30,7 @@ window.ROADMAP = [
     parts: [
       { id: "s2.cache", title: "Caching", topics: ["caching", "dist-cache"] },
       { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "id-generation"] },
+      { id: "s2.tenant", title: "Multi-tenant", topics: ["multi-tenant-isolation"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "multi-region"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "gossip-failure-detection", "crdt-conflict-resolution"] },
