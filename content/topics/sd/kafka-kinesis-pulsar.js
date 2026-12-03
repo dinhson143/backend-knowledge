@@ -38,8 +38,8 @@ BK.topic({
         why: "Quota Kinesis tính trên mỗi shard ở provisioned mode; đọc còn bị giới hạn 5 lần `GetRecords` mỗi giây mỗi shard (https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html). On-demand mode tự scale số shard; trần throughput của stream khác nhau theo Region (https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html).",
       },
       {
-        cells: ["Nhiều consumer đọc", "Consumer group pull, mỗi group đọc độc lập.", "Shared fan-out chia 2 MB/s; enhanced fan-out riêng mỗi consumer.", "Subscription: Exclusive, Failover, Shared, Key_Shared."],
-        why: "Kinesis enhanced fan-out đẩy record qua HTTP/2 bằng `SubscribeToShard`, mỗi consumer đăng ký nhận tới 2 MB/s mỗi shard; trễ trung bình khoảng 70 ms so với khoảng 200 ms khi pull một consumer (https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html). Pulsar Shared chia message round-robin cho nhiều consumer, tức là hành vi queue (https://pulsar.apache.org/docs/next/concepts-messaging/).",
+        cells: ["Nhiều consumer đọc", "Consumer group pull, mỗi group đọc độc lập.", "Shared fan-out chia 2 MB/s; enhanced fan-out riêng; queue ack từng record.", "Subscription: Exclusive, Failover, Shared, Key_Shared."],
+        why: "Kinesis enhanced fan-out đẩy record qua HTTP/2 bằng `SubscribeToShard`, mỗi consumer đăng ký nhận tới 2 MB/s mỗi shard; trễ trung bình khoảng 70 ms so với khoảng 200 ms khi pull một consumer (https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html). Kinesis queue (chỉ ở On-demand) giao từng record cho queue consumer, giao lại record chưa ack, quá `MaxReceiveCount` thì chuyển dead-letter (https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html). Pulsar Shared chia message round-robin cho nhiều consumer, tức là hành vi queue (https://pulsar.apache.org/docs/next/concepts-messaging/).",
       },
       {
         cells: ["Tiered storage", "Có: segment cũ lên remote storage; không hỗ trợ compacted topic.", "Không có tier; muốn giữ lâu thì giao sang S3.", "Offload segment đã sealed sang S3, GCS, Azure, filesystem."],
@@ -69,7 +69,7 @@ BK.topic({
         },
         {
           t: "**Kinesis giới hạn consumer đăng ký**: 20 mỗi stream ở provisioned và On-demand Standard.",
-          why: "On-demand Advantage cho tới 50; enhanced fan-out consumer và queue cùng tính vào giới hạn này (https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html). Thiết kế có hàng chục team cùng đọc một stream thì phải tính trước con số này.",
+          why: "On-demand Advantage cho tới 50; enhanced fan-out consumer và queue (lớp giao từng record có ack, chỉ ở On-demand) cùng tính vào giới hạn này (https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html). Thiết kế có hàng chục team cùng đọc một stream thì phải tính trước con số này.",
         },
       ],
     },
@@ -88,8 +88,8 @@ BK.topic({
             why: "Kinesis tự scale ở on-demand mode và tính capacity theo shard ở provisioned mode (https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html). Retention tối đa 8760 giờ và số consumer đăng ký có trần (https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html).",
           },
           {
-            cells: ["Pulsar", "Nhiều tenant, cần geo-replication sẵn có, cần cả queue lẫn stream.", "Team nhỏ, không đủ người vận hành broker, bookie và metadata store."],
-            why: "Shared subscription cho hành vi queue, Exclusive và Failover cho hành vi stream có thứ tự trên cùng một topic (https://pulsar.apache.org/docs/next/concepts-messaging/). Kiến trúc gồm broker, BookKeeper và metadata store, nên nhiều thành phần hơn (https://pulsar.apache.org/docs/next/concepts-architecture-overview/).",
+            cells: ["Pulsar", "Nhiều tenant cần cách ly, cần geo-replication sẵn có giữa cluster.", "Team nhỏ, không đủ người vận hành broker, bookie và metadata store."],
+            why: "Tenant là đơn vị cấp capacity và áp authn/authz (https://pulsar.apache.org/docs/next/concepts-multi-tenancy/); geo-replication là cơ chế có sẵn (https://pulsar.apache.org/docs/next/concepts-replication/). Queue lẫn stream trên một hệ không còn là khác biệt riêng, vì Kinesis On-demand cũng có queue. Kiến trúc gồm broker, BookKeeper và metadata store, nên nhiều thành phần hơn (https://pulsar.apache.org/docs/next/concepts-architecture-overview/).",
           },
         ],
       },

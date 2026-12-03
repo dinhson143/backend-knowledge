@@ -54,7 +54,7 @@ BK.topic({
           "    errors = []",
           "    for num, text in sorted(adrs.items()):",
           "        m = STATUS.search(text)",
-          "        status = m.group(1).strip() if m else \"\"",
+          ["        status = m.group(1).strip().strip(\"\\\"'\") if m else \"\"", "MADR có thể bọc status trong dấu nháy."],
           "        if not status:",
           "            errors.append(f\"ADR-{num}: thiếu status\")",
           "        link = SUPERSEDED.search(status)",
@@ -127,7 +127,7 @@ BK.topic({
     { t: "Phỏng vấn senior: kể một ADR bạn viết, option bị loại, và cách bạn biết code vẫn theo quyết định đó.", why: "Câu trả lời mạnh nhắc tới phép kiểm tự động hoặc review định kỳ, và lần quyết định bị superseded khi bối cảnh đổi." },
   ],
   cards: [
-    ["Quyết định trong ADR accepted không còn đúng thì làm gì?", "Viết ADR mới; bản cũ chuyển sang superseded và link tới bản mới, không sửa nội dung bản cũ."],
+    ["Đưa một công nghệ từ Adopt sang Caution trên radar thì ADR nào thay đổi?", "Viết ADR mới thay ADR đã chọn công nghệ đó; bản cũ thành superseded, ADR mới ghi lộ trình bỏ dần."],
     ["Mục Confirmation của MADR dùng để làm gì?", "Nói cách kiểm code còn theo quyết định: review hoặc test tự động như test kiến trúc trong CI."],
     ["Luật duy nhất của advice process là gì?", "Ai cũng được ra quyết định kiến trúc, nhưng phải hỏi người bị ảnh hưởng và người có chuyên môn trước."],
   ],
