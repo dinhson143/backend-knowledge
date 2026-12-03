@@ -113,7 +113,7 @@ BK.topic({
         },
         {
           t: "**Xử lý survivor** — viết test giết nó, hoặc xác nhận đó là equivalent mutant rồi bỏ qua.",
-          why: "Equivalent mutant hành xử giống code gốc, như `i >= 1` và `i > 1` khi `i` luôn là 2, nên không test nào giết được (https://pitest.org/quickstart/basic_concepts/). mutmut cho đánh dấu bỏ qua bằng `# pragma: no mutate` (https://mutmut.readthedocs.io/en/latest/).",
+          why: "Equivalent mutant hành xử giống code gốc, hoặc chỉ khác ở chỗ ngoài phạm vi test như dòng log; PIT mặc định không mutate lời gọi logging (https://pitest.org/quickstart/basic_concepts/). Mutant đổi `>` thành `>=` sống sót thường là thiếu test biên, không phải equivalent. mutmut cho bỏ qua dòng bằng `# pragma: no mutate` (https://mutmut.readthedocs.io/en/latest/).",
         },
       ],
     },
@@ -122,11 +122,11 @@ BK.topic({
       points: [
         {
           t: "**Chỉ mutate code thay đổi** trong pull request, không chạy cả codebase mỗi lần.",
-          why: "Google chỉ mutate code đổi trong code review và giới hạn số mutant mỗi dòng (https://research.google/pubs/practical-mutation-testing-at-scale-a-view-from-google/). Họ bỏ dòng không có statement coverage và dòng ít giá trị như logging (https://research.google/pubs/state-of-mutation-testing-at-google/).",
+          why: "Google chỉ mutate code đổi trong code review và giới hạn số mutant mỗi dòng (https://research.google/pubs/practical-mutation-testing-at-scale-a-view-from-google/). Họ bỏ dòng không có statement coverage và dòng ít giá trị gọi là arid line (https://research.google/pubs/state-of-mutation-testing-at-google/).",
         },
         {
-          t: "**Đọc survivor như review comment**, không ép một mutation score tối thiểu ở cổng merge.",
-          why: "Google đưa survivor vào code review để người viết quyết định có cần test thêm (https://research.google/pubs/state-of-mutation-testing-at-google/).",
+          t: "**Đọc survivor trong code review** như một comment gợi ý test còn thiếu.",
+          why: "Hệ thống của Google hiện kết quả mutation ngay trong code review, cho người viết và người review mọi thay đổi (https://research.google/pubs/state-of-mutation-testing-at-google/).",
         },
         {
           t: "**mutmut chạy tăng dần**: `mutmut run` lần sau chỉ chạy lại mutant trong hàm có source đổi; `mutmut browse` để xem survivor.",
@@ -143,7 +143,7 @@ BK.topic({
         },
         {
           t: "**Đọc diff trước khi cập nhật** — test đỏ vì bug thì sửa bug trước, rồi mới ghi lại snapshot.",
-          why: "Ghi lại khi đang có bug là chụp luôn hành vi sai thành đáp án (https://jestjs.io/docs/snapshot-testing). Lệnh cập nhật: `jest -u`, `pytest --snapshot-update` với syrupy; giới hạn phạm vi bằng `--testNamePattern` hoặc `-k`.",
+          why: "Ghi lại khi đang có bug là chụp luôn hành vi sai thành đáp án (https://jestjs.io/docs/snapshot-testing). Lệnh cập nhật: `jest -u`, `pytest --snapshot-update` với syrupy; Jest giới hạn phạm vi bằng `--testNamePattern`, syrupy bằng `-m syrupy_snapshot`.",
         },
         {
           t: "**Che field động** như id, thời gian, UUID trước khi so, hoặc tiêm đồng hồ giả.",
@@ -186,9 +186,9 @@ BK.topic({
         lines: [
           ["import factory", "factory_boy: https://factoryboy.readthedocs.io/en/stable/introduction.html"],
           "",
-          "class OrderFactory(factory.Factory):",
+          "class OrderFactory(factory.django.DjangoModelFactory):",
           "    class Meta:",
-          ["        model = Order", "Class được dựng; `Factory` gọi `Order(**fields)`."],
+          ["        model = Order", "Model Django; `create()` gọi `Order.objects.create()` (https://factoryboy.readthedocs.io/en/stable/orms.html)."],
           ["    id = factory.Sequence(lambda n: f\"o{n}\")", "Mỗi object một id khác nhau."],
           ["    status = \"PAID\"", "Default hợp lệ: đơn đã thanh toán."],
           "    total = 100_000",
@@ -203,7 +203,7 @@ BK.topic({
       points: [
         {
           t: "**Unit test dùng `build`** — `create` dựng object rồi lưu vào database, chỉ dùng khi test cần DB.",
-          why: "Factory con kế thừa strategy của factory cha, nên `create` một order cũng lưu customer qua `SubFactory` (https://factoryboy.readthedocs.io/en/stable/introduction.html). Unit test gọi `create` là đã thành integration test chậm.",
+          why: "Factory con kế thừa strategy của factory cha, nên `create` một order cũng lưu customer qua `SubFactory` (https://factoryboy.readthedocs.io/en/stable/introduction.html). Lưu DB là việc của factory cho ORM như `DjangoModelFactory`; `factory.Factory` gốc không tự biết lưu vào đâu (https://factoryboy.readthedocs.io/en/stable/reference.html). Unit test gọi `create` là đã thành integration test chậm.",
         },
         {
           t: "**Ghi rõ giá trị test dựa vào**, kể cả khi trùng default của factory.",
