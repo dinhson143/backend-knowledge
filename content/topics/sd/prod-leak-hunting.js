@@ -7,7 +7,7 @@ BK.topic({
   needs: ["prod-profiling", "code-memory-gc"],
   tldr: {
     t: "**Memory leak** là bộ nhớ **còn sống sau GC** tăng mãi. RSS tăng chưa chắc là leak. Xác nhận bằng đường heap sau GC, rồi **so hai snapshot** để thấy cái đang lớn.",
-    why: "RSS gồm mọi object C++ và JavaScript cùng code của process, không riêng heap (https://nodejs.org/api/process.html). `free()` chỉ trả bộ nhớ cho OS khi vùng trống ở đỉnh heap đủ lớn (https://man7.org/linux/man-pages/man3/mallopt.3.html). Một snapshot chỉ cho thấy cái lớn; hiệu của hai snapshot mới chứa phần đang rò (https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot).",
+    why: "RSS gồm mọi object C++ và JavaScript cùng code của process, không riêng heap (https://nodejs.org/api/process.html). Với heap chính của glibc, `free()` chỉ trả bộ nhớ cho OS khi vùng trống liền ở đỉnh heap vượt `M_TRIM_THRESHOLD` (https://man7.org/linux/man-pages/man3/mallopt.3.html). Một snapshot chỉ cho thấy cái lớn; hiệu của hai snapshot mới chứa phần đang rò (https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot).",
   },
   story: {
     problem: "Pod bị OOMKilled mỗi ba ngày; đội tăng memory limit gấp đôi và giờ pod chết mỗi sáu ngày.",
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Số goroutine hoặc thread tăng theo thời gian", "Đơn vị chạy bị kẹt, không thoát", "Dump stack, gom theo dòng đang chờ"],
-        why: "Trường `Threads` trong `/proc/<pid>/status` là số thread của process (https://man7.org/linux/man-pages/man5/proc_pid_status.5.html). Go có profile `goroutine` và `threadcreate`; JVM có `jcmd <pid> Thread.print` (https://pkg.go.dev/runtime/pprof).",
+        why: "Trường `Threads` trong `/proc/<pid>/status` là số thread của process (https://man7.org/linux/man-pages/man5/proc_pid_status.5.html). Go có profile `goroutine` và `threadcreate` (https://pkg.go.dev/runtime/pprof); JVM có `jcmd <pid> Thread.print` (https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html).",
       },
       {
         cells: ["Số fd tăng, socket `CLOSE_WAIT` dồn lại", "Code quên đóng socket hoặc file", "Đếm fd theo loại, tìm nhánh không đóng"],
@@ -47,7 +47,7 @@ BK.topic({
       points: [
         {
           t: "**Rút một replica khỏi traffic** — snapshot dừng process và tốn thêm RAM.",
-          why: "Snapshot của Node chặn main thread, có thể quá một phút, và có thể làm heap gấp đôi (https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot). `GC.heap_dump` của JVM ghi impact High (https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html).",
+          why: "Snapshot của Node chặn main thread, có thể quá một phút, và có thể làm bộ nhớ dùng tăng gấp đôi (https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot). `GC.heap_dump` của JVM ghi impact High (https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html).",
         },
         {
           t: "**Snapshot lần một sau warm-up** — tránh nhầm cache đang nạp với leak.",
@@ -102,7 +102,7 @@ BK.topic({
     },
     {
       t: "**RSS cao do glibc arena không phải leak**; `MALLOC_ARENA_MAX` giới hạn số arena.",
-      why: "Mỗi arena là một pool cho `malloc`; nhiều arena giảm tranh chấp giữa thread nhưng tốn nhiều bộ nhớ hơn. Trần mặc định tính theo số CPU (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
+      why: "Mỗi arena là một pool cho `malloc`; nhiều arena giảm tranh chấp giữa thread nhưng tốn nhiều bộ nhớ hơn. Trần mặc định thường tính theo bội số của số CPU (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
     },
     {
       t: "**Cảnh báo `MaxListenersExceededWarning` là dấu hiệu leak**; đừng nâng `setMaxListeners` để tắt nó.",
@@ -114,7 +114,7 @@ BK.topic({
     },
     {
       t: "**Go 1.26 có profile `goroutineleak`** thử nghiệm, bật bằng `GOEXPERIMENT=goroutineleakprofile` khi build.",
-      why: "Runtime dùng GC tìm goroutine chặn trên primitive mà không goroutine chạy được nào với tới. Nó bỏ sót primitive với tới qua biến global (https://go.dev/doc/go1.26).",
+      why: "Runtime dùng GC tìm goroutine chặn trên primitive mà không goroutine chạy được nào với tới. Nó có thể bỏ sót primitive với tới qua biến global hoặc biến cục bộ của goroutine đang chạy được. Bật rồi thì có endpoint `/debug/pprof/goroutineleak` (https://go.dev/doc/go1.26).",
     },
   ],
   tips: [
