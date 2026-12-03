@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-star-stories"],
   tldr: {
     t: "Chuyện **mentoring** tốt nói về **một người cụ thể**: mục tiêu của họ, bạn đã làm gì, và sau đó **họ tự làm được gì**. Kết quả là tiến bộ của người kia.",
-    why: "Hello Interview nêu “develops others” là một signal interviewer phải chấm (https://hellointerview.substack.com/p/how-behavioral-interviews-really). Tech Interview Handbook xếp mentoring vào people leadership (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Chuyện chỉ có thành tích của bạn thì interviewer không thấy signal phát triển người khác.",
+    why: "Hello Interview lấy “develops others” làm ví dụ cho các signal interviewer phải chấm (https://hellointerview.substack.com/p/how-behavioral-interviews-really). Tech Interview Handbook xếp mentoring vào people leadership (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Chuyện chỉ có thành tích của bạn thì interviewer không thấy signal phát triển người khác.",
   },
   story: {
     problem: "“Tôi mentor ba bạn junior” không có tên ai, không có mục tiêu, không biết họ khá lên ra sao.",

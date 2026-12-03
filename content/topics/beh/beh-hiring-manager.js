@@ -77,8 +77,8 @@ BK.topic({
             why: "Bài viết nhắc manager thường ở “sell mode”, nên hỏi ví dụ cụ thể để xem bạn có thể ở vị trí đó không.",
           },
           {
-            cells: ["“Tôi nói chuyện thêm với một TL hoặc senior IC được không?”", "Bị ép nhận lời trước khi hỏi xong."],
-            why: "Hello Interview coi yêu cầu này là bình thường. Dùng cuộc nói chuyện đó để hỏi on-call thật, văn hoá code review, cách quyết định và chỗ dự án hay tắc.",
+            cells: ["“Tôi nói chuyện thêm với một tech lead (TL) hoặc senior IC được không?”", "Lời manager không khớp lời người trong team."],
+            why: "Hello Interview coi yêu cầu này là bình thường, vì manager được huấn luyện để “bán” team nên cần tín hiệu đối chiếu từ người trong team. IC là kỹ sư không quản lý người. Dùng cuộc nói chuyện đó để hỏi on-call thật, văn hoá code review, cách quyết định và chỗ dự án hay tắc.",
           },
         ],
       },
@@ -96,7 +96,7 @@ BK.topic({
         },
         {
           t: "Chỉnh nhỏ từng chỗ, không đổi cả cách nói chuyện của bạn.",
-          why: "Bài viết dặn điều chỉnh nhỏ thay vì thay đổi lớn. Có thể nhờ recruiter nhắm sang nhóm team khác.",
+          why: "Bài viết dặn điều chỉnh nhỏ thay vì thay đổi lớn. Nếu vẫn không tiến triển, nhờ recruiter nhắm sang nhóm team hợp kinh nghiệm của bạn hơn.",
         },
       ],
     },
@@ -119,7 +119,7 @@ BK.topic({
     ],
     [
       "Câu trả lời nào của manager là dấu hiệu xấu?",
-      "Không nói rõ được quý đầu bạn làm gì, chỉ hứa mà không có ví dụ, hoặc ép nhận lời trước khi bạn hỏi xong.",
+      "Không nói rõ được quý đầu bạn làm gì, chỉ hứa mà không có ví dụ, hoặc lời không khớp với người trong team.",
     ],
   ],
 });

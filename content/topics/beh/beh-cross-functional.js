@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-star-stories"],
   tldr: {
     t: "Câu hỏi **cross-functional** chấm cách bạn làm với người không viết code như PM, designer: vào sớm, rõ **ai quyết**, nói trade-off bằng ngôn ngữ người dùng và kinh doanh.",
-    why: "Tech Interview Handbook ghi vòng behavioral cấp senior có thể do đối tác XFN phỏng vấn, và PM sẽ hỏi về làm việc với đối tác không kỹ thuật (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Đây là leadership không cần chức danh: bạn không quản lý PM hay designer nhưng vẫn kéo việc tới kết quả.",
+    why: "Tech Interview Handbook ghi vòng behavioral cấp senior có thể do đối tác XFN (cross-functional, như PM, designer) phỏng vấn, và PM sẽ hỏi về làm việc với đối tác không kỹ thuật (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Đây là leadership không cần chức danh: bạn không quản lý PM hay designer nhưng vẫn kéo việc tới kết quả.",
   },
   story: {
     problem: "Kỹ sư nhận spec xong mới báo thiết kế không làm kịp, PM phải cắt tính năng sát ngày ra mắt.",
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["PM", "Vấn đề cần giải, ưu tiên, mục tiêu kinh doanh.", "Chi phí, rủi ro và phương án rẻ hơn đạt cùng mục tiêu."],
-        why: "Quy trình sản phẩm của GitLab giao người chịu trách nhiệm tìm giải pháp cân bằng trải nghiệm, giá trị khách hàng, giá trị kinh doanh và chi phí phát triển (https://handbook.gitlab.com/handbook/product-development/how-we-work/product-development-flow/). Chi phí và rủi ro là phần kỹ sư hiểu rõ nhất.",
+        why: "Quy trình sản phẩm của GitLab giao người chịu trách nhiệm tìm giải pháp cân bằng trải nghiệm, giá trị khách hàng, giá trị kinh doanh và chi phí phát triển (https://handbook.gitlab.com/handbook/product-development/how-we-work/product-development-flow/). Chi phí và rủi ro là phần kỹ sư hiểu rõ nhất. StaffEng mô tả tech lead là đối tác gần của PM, người được gọi đầu tiên khi roadmap phải xếp lại (https://staffeng.com/guides/staff-archetypes/).",
       },
       {
         cells: ["Designer", "Luồng người dùng và trải nghiệm.", "Ràng buộc kỹ thuật sớm: dữ liệu có sẵn, độ trễ, trạng thái lỗi."],
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Tech lead, kỹ sư team khác", "Hệ thống và lịch của team họ.", "Thay đổi cần từ họ, báo sớm kèm lý do."],
-        why: "StaffEng mô tả tech lead là đối tác gần của PM, người được gọi đầu tiên khi roadmap phải xếp lại (https://staffeng.com/guides/staff-archetypes/).",
+        why: "Gợi ý của site: việc cần từ team khác phải xếp vào lịch của họ, báo sớm thì họ còn kịp sắp xếp. Báo muộn thường thành tranh chấp ưu tiên giữa hai team.",
       },
     ],
   },
@@ -66,7 +66,7 @@ BK.topic({
         rows: [
           {
             cells: ["Driver", "Người gom stakeholder, thông tin, phạm vi và chốt quyết định đúng hạn."],
-            why: "Định nghĩa theo Atlassian Team Playbook (https://www.atlassian.com/team-playbook/plays/daci). Trong chuyện cross-functional, kỹ sư thường là Driver của phần kỹ thuật.",
+            why: "Định nghĩa theo Atlassian Team Playbook (https://www.atlassian.com/team-playbook/plays/daci). Nhận định của site: trong chuyện cross-functional, kỹ sư hay đóng vai Driver cho phần kỹ thuật.",
           },
           {
             cells: ["Approver", "Đúng một người ra quyết định."],
