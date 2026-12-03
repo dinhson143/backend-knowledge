@@ -38,7 +38,7 @@ BK.topic({
   points: [
     {
       t: "**Danh tính workload khác quyền user**: mTLS cho biết pod `payments` đang gọi, không cho biết user nào được làm gì.",
-      why: "Chuẩn X.509-SVID chỉ định nghĩa cách kiểm chứng chỉ, không định nghĩa phân quyền; bảng SPIFFE ID sang quyền là việc của ứng dụng. Istio tách hai nguồn này: peer mTLS thành `source.principal`, JWT thành `request.auth.principal` (https://istio.io/latest/docs/concepts/security/).",
+      why: "Chuẩn X.509-SVID chỉ quy định cấu trúc và cách kiểm chứng chỉ; quyền theo SPIFFE ID do policy của ứng dụng hoặc mesh quyết. Istio tách hai nguồn này: peer mTLS thành `source.principal`, JWT thành `request.auth.principal` (https://istio.io/latest/docs/concepts/security/).",
     },
     {
       t: "**SPIFFE ID** (tên chuẩn của workload) có dạng `spiffe://<trust domain>/<path>`; SPIRE chỉ cấp SVID sau khi xác minh node và workload.",

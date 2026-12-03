@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Sinh và publish khoá mới** — thêm vào JWKS với `kid` mới, chưa dùng để ký.",
-          why: "Auth0 luôn liệt kê cả khoá hiện tại và khoá kế tiếp trong JWKS (https://auth0.com/docs/get-started/tenant-settings/signing-keys/rotate-signing-keys). Entra ID cũng luôn có nhiều hơn một khoá hợp lệ, vì một khoá sắp xoay và khoá khác thay nó (https://learn.microsoft.com/en-us/entra/identity-platform/signing-key-rollover).",
+          why: "Auth0 luôn công bố cả khoá hiện tại và khoá kế tiếp trong discovery document (https://auth0.com/docs/get-started/tenant-settings/signing-keys/rotate-signing-keys). Entra ID cũng luôn có nhiều hơn một khoá hợp lệ, vì một khoá sắp xoay và khoá khác thay nó (https://learn.microsoft.com/en-us/entra/identity-platform/signing-key-rollover).",
         },
         {
           t: "**Chờ cache verifier làm mới** — thời gian chờ không ngắn hơn chu kỳ làm mới JWKS dài nhất của verifier.",
