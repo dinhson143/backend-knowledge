@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Lỡ rebase sai**: reflog còn giữ đầu nhánh cũ, `git reset --hard <nhánh>@{1}` quay lại.",
-          why: "Reflog ghi lại mỗi lần đầu nhánh đổi trong repo local; đầu nhánh trước rebase là `@{1}` (https://git-scm.com/docs/git-rebase). Mục reflog không còn với tới được mặc định hết hạn sau 30 ngày (https://git-scm.com/docs/git-gc).",
+          why: "Reflog ghi lại mỗi lần đầu nhánh đổi trong repo local; ngay sau rebase, trước khi nhánh đổi tiếp, đầu nhánh cũ là `@{1}` (https://git-scm.com/docs/git-rebase). Mục reflog không còn với tới được mặc định hết hạn sau 30 ngày (https://git-scm.com/docs/git-gc).",
         },
         {
           t: "**Sửa cùng một conflict nhiều lần**: bật `rerere.enabled` để Git nhớ và tự áp cách sửa cũ.",
