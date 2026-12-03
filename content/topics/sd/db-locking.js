@@ -33,7 +33,7 @@ BK.topic({
         why: "Form sửa 5 phút không thể giữ khoá DB 5 phút, nên optimistic là lựa chọn hợp lý duy nhất.",
       },
       {
-        cells: ["Khi có contention", "Chờ, hoặc lỗi ngay với `NOWAIT`", "Nhận 0 dòng, đọc lại, thử lại", "Chờ vài ms, chạy trên giá trị mới"],
+        cells: ["Khi có contention", "Chờ, hoặc lỗi ngay với `NOWAIT`", "Nhận 0 dòng, đọc lại, thử lại", "Chờ row lock ngắn, chạy trên giá trị mới"],
         why: "Câu atomic rẻ nhất cho bộ đếm và tồn kho: không có khe giữa đọc và ghi.",
       },
       {
@@ -82,7 +82,7 @@ BK.topic({
         },
         {
           t: "`FOR UPDATE` trên truy vấn không có index phù hợp.",
-          why: "InnoDB khoá mọi bản ghi index đã quét, không index thì khoá cả bảng (https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html).",
+          why: "InnoDB khoá mọi bản ghi index đã quét. Không có index phù hợp thì quét cả bảng nên mọi dòng bị khoá, chặn luôn insert của người khác (https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html).",
         },
         {
           t: "Optimistic lock không xử lý trường hợp 0 dòng.",
@@ -104,8 +104,8 @@ BK.topic({
       "Xung đột hiếm hoặc sửa lâu: optimistic. Xung đột thường xuyên, transaction ngắn: `FOR UPDATE`. Gói được trong một câu SQL: atomic update.",
     ],
     [
-      "Deadlock xảy ra thế nào, phòng ra sao?",
-      "Hai transaction khoá ngược thứ tự rồi chờ nhau; DB huỷ một bên. Khoá theo thứ tự cố định, transaction ngắn, retry.",
+      "Vì sao request online cần đặt `lock_timeout`?",
+      "Mặc định 0 là chờ vô hạn: một transaction treo giữ khoá làm mọi request cùng dòng chờ theo, cạn connection pool.",
     ],
     [
       "`SKIP LOCKED` dùng làm gì?",
