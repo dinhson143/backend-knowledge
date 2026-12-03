@@ -47,7 +47,7 @@ BK.topic({
           },
           {
             cells: ["`free -m`", "Cột `available`, `buff/cache`.", "`available` thấp và cache gần 0."],
-            why: "`available` ước lượng RAM còn cho app mới mà không phải swap; `free` thấp là bình thường vì Linux dùng RAM rảnh làm cache (https://man7.org/linux/man-pages/man1/free.1.html). Cache gần 0 thì đọc disk nhiều hơn.",
+            why: "`available` ước lượng RAM còn cho app mới mà không phải swap; `free` thấp là bình thường vì Linux dùng RAM rảnh làm cache (https://man7.org/linux/man-pages/man1/free.1.html). Gregg lưu ý cache gần 0 thì đọc disk nhiều hơn và chậm hơn (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
           },
           {
             cells: ["`sar -n DEV 1`", "`rxkB/s`, `txkB/s` từng card mạng.", "Throughput chạm giới hạn của card."],
@@ -101,15 +101,15 @@ BK.topic({
         },
         {
           t: "**`ss -tnp`** liệt kê kết nối TCP với số port thật và process sở hữu; thêm `-a` để có cả socket listen.",
-          why: "`-n` không phân giải tên service, `-p` hiện process dùng socket, `-l` chỉ socket listen (https://man7.org/linux/man-pages/man8/ss.8.html). Đếm kết nối theo đích giúp thấy pool rò hay một dependency giữ kết nối.",
+          why: "`-n` không phân giải tên service, `-p` hiện process dùng socket, `-l` chỉ socket listen (https://man7.org/linux/man-pages/man8/ss.8.html). Gợi ý tự suy: đếm kết nối theo địa chỉ đích để thấy pool rò hay một dependency giữ kết nối.",
         },
         {
           t: "**`ss -ti`** in thông tin TCP nội bộ mỗi kết nối như `rtt`, `cwnd`, `rto`.",
           why: "`rtt:<rtt>/<rttvar>` là RTT trung bình và độ lệch, đơn vị ms (https://man7.org/linux/man-pages/man8/ss.8.html). Số lần retransmit nằm ở trường timer khi thêm `-o`.",
         },
         {
-          t: "**`strace -c -f -p <pid>`** đếm số lần gọi, thời gian và lỗi của từng syscall.",
-          why: "`-f` theo cả thread và process con, `-T` ghi thời gian mỗi lời gọi, `-e trace=` lọc syscall (https://man7.org/linux/man-pages/man1/strace.1.html). Process bị trace chạy chậm hơn, nên chỉ chạy ngắn. Xem System Call & Kernel Mode.",
+          t: "**`strace -tt -e trace=<syscall> -p <pid>`** soi một nhóm syscall có giờ, ví dụ tìm lời gọi trả `EMFILE`.",
+          why: "`-tt` in giờ đến micro giây, `-e trace=` chỉ trace các syscall đã chọn, `-o` ghi ra file (https://man7.org/linux/man-pages/man1/strace.1.html). Process bị trace chạy chậm hơn, nên chỉ chạy ngắn. Đếm syscall bằng `strace -c`: xem System Call & Kernel Mode.",
         },
         {
           t: "**PSI** trong `/proc/pressure/{cpu,memory,io}` cho tỉ lệ thời gian task bị kẹt vì thiếu tài nguyên.",
@@ -144,7 +144,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao cột `r` của `vmstat` tốt hơn load average để đo CPU saturation?", "`r` chỉ đếm task chạy hoặc chờ CPU; load average trên Linux đếm cả task chờ disk I/O."],
-    ["`%util` 100% trên SSD có nghĩa là disk đã bão hoà không?", "Chưa chắc: SSD và RAID phục vụ song song; xem thêm `aqu-sz` và `await`."],
-    ["`free` gần 0 có phải hết RAM không?", "Không: Linux dùng RAM rảnh làm cache; xem cột `available` và `si`/`so` của `vmstat`."],
+    ["Vì sao `%util` 100% trên SSD chưa chắc là disk bão hoà?", "SSD và RAID phục vụ nhiều request song song; cần xem thêm `aqu-sz` và `await`."],
+    ["Vì sao `free` gần 0 chưa có nghĩa là hết RAM?", "Linux dùng RAM rảnh làm cache và lấy lại được; xem cột `available` và `si`/`so` của `vmstat`."],
   ],
 });
