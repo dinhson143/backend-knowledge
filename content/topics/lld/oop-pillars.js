@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Polymorphism (đa hình)", "Cùng lời gọi, mỗi object hành xử theo kiểu thật của nó.", "`shape.area()` cho `Circle`, `Square`."],
-            why: "Runtime (override) dùng dynamic dispatch qua vtable nên thêm `Triangle` không sửa code gọi. Compile-time (overload) chọn theo kiểu tham số lúc compile.",
+            why: "Runtime (override) chọn method theo kiểu thật lúc chạy (dynamic dispatch, thường cài bằng vtable) nên thêm `Triangle` không sửa code gọi. Compile-time (overload) chọn theo kiểu tham số lúc compile.",
           },
         ],
       },
@@ -45,8 +45,8 @@ BK.topic({
         head: ["", "Interface (CAN-DO)", "Abstract Class (IS-A)"],
         rows: [
           {
-            cells: ["Method", "Chỉ khai báo, không có thân hàm.", "Có cả abstract lẫn concrete method."],
-            why: "Abstract class chứa được logic chung cho con dùng lại. Từ Java 8+ interface có `default` method nên ranh giới mờ hơn.",
+            cells: ["Method", "Chủ yếu là khai báo; Java 8+, C# 8+ cho thêm `default` method có thân.", "Có cả abstract lẫn concrete method."],
+            why: "Abstract class chứa được logic chung cho con dùng lại. `default` method sinh ra để thêm method vào interface cũ mà không vỡ class đã implement, ví dụ `Collection.stream()` (https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html).",
           },
           {
             cells: ["Trạng thái", "Không có biến instance.", "Có biến instance."],
@@ -54,7 +54,7 @@ BK.topic({
           },
           {
             cells: ["Kế thừa", "Implement được nhiều interface.", "Chỉ đơn kế thừa."],
-            why: "Interface không có state nên implement nhiều cái không xung đột field. Java/C# chỉ cho đơn kế thừa class để tránh hai cha cùng field (https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html).",
+            why: "Java không cho extend nhiều class để tránh đa kế thừa state: hai cha cùng khởi tạo một field thì không rõ bên nào thắng (https://docs.oracle.com/javase/tutorial/java/IandI/multipleinheritance.html). Interface không có field nên implement nhiều cái không gặp vấn đề này.",
           },
           {
             cells: ["Dùng khi", "Năng lực chung cho class không liên quan.", "Chia sẻ code và state cùng họ."],
@@ -62,12 +62,6 @@ BK.topic({
           },
         ],
       },
-      points: [
-        {
-          t: "! Java 8+ và C# 8+ cho interface có `default` method; \"interface chỉ có hàm rỗng\" là định nghĩa nguyên thuỷ.",
-          why: "`default` method cho thêm method vào interface cũ mà không vỡ class đã implement (ví dụ `Collection.stream()` trong Java 8) (https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html). Interface vẫn không giữ state.",
-        },
-      ],
     },
   ],
   cards: [
@@ -76,8 +70,8 @@ BK.topic({
       "Interface: hợp đồng CAN-DO, không state, implement nhiều cái. Abstract class: IS-A, có state và concrete method, đơn kế thừa.",
     ],
     [
-      "Polymorphism là gì? Ví dụ.",
-      "Cùng interface, hành vi theo kiểu thật của object: `PaymentMethod.pay()` cho Card, Wallet, BankTransfer.",
+      "Thêm `Triangle` mà không sửa code gọi `shape.area()` là nhờ đâu?",
+      "Polymorphism: lời gọi chọn method theo kiểu thật lúc chạy, nên code gọi chỉ phụ thuộc interface `Shape`, không cần `if type == ...`.",
     ],
     [
       "Vì sao ưu tiên composition over inheritance?",

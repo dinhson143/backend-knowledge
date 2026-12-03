@@ -39,29 +39,14 @@ BK.topic({
           },
           {
             cells: ["Cổng duyệt tay", "Người có quyền xác nhận trước production", "Triển khai production ngoài ý muốn"],
-            why: "GitHub Environments cho khai báo required reviewers; job chỉ chạy sau khi được duyệt (https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment).",
+            why: "GitHub Environments cho khai báo required reviewers; job chỉ chạy sau khi được duyệt (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).",
           },
           {
-            cells: ["Release production", "Snapshot DB, chạy migration, rolling update", "Mất dữ liệu khi migration lỗi"],
+            cells: ["Release production", "Snapshot DB, chạy migration, rolling update, smoke test", "Mất dữ liệu khi migration lỗi"],
+            why: "Snapshot thủ công là điểm khôi phục khi migration làm hỏng dữ liệu, vì rollback code không hoàn tác dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html). Migration chạy bằng Job riêng trước rollout, xem `k8s-operations`; tương thích ngược kiểu expand/contract, xem `deployment-safety`.",
           },
         ],
       },
-    },
-    {
-      title: "Thứ tự release có database",
-      flow: true,
-      points: [
-        {
-          t: "**Snapshot DB** ngay trước khi đổi schema.",
-          why: "Snapshot thủ công là điểm khôi phục nếu migration làm hỏng dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html). Rollback code không hoàn tác được thay đổi dữ liệu.",
-        },
-        {
-          t: "**Chạy migration** như một job riêng, dùng đúng digest sẽ triển khai.",
-          why: "Job chờ xong rồi mới rollout nên app mới không khởi động trên schema cũ. Migration phải tương thích ngược theo kiểu expand/contract (bài `deployment-safety`) vì bản app cũ còn chạy trong lúc rolling update.",
-        },
-        "**Rolling update** các deployment sang cùng digest.",
-        "**Smoke test** sau triển khai; lỗi thì quay về digest cũ.",
-      ],
     },
     {
       title: "Chiến lược test theo thay đổi",
@@ -104,11 +89,7 @@ BK.topic({
       points: [
         {
           t: "**Chặn theo mức và theo có bản vá**, tránh chặn vì lỗi chưa ai sửa được.",
-          why: "Trivy có `--severity` chọn mức và `--ignore-unfixed` bỏ lỗi chưa có bản vá; mặc định Trivy thoát mã 0 kể cả khi thấy lỗi nên cần `--exit-code 1` (https://trivy.dev/latest/docs/configuration/filtering/, https://trivy.dev/latest/docs/configuration/others/). Lỗi chưa có bản vá nên theo dõi và đánh giá riêng.",
-        },
-        {
-          t: "**Sinh SBOM** để tra nhanh image nào chứa thư viện bị CVE.",
-          why: "SBOM liệt kê thành phần; khi CVE mới công bố, tra SBOM đã lưu thay vì quét lại mọi image (https://cyclonedx.org/specification/overview/).",
+          why: "Trivy có `--severity` chọn mức và `--ignore-unfixed` bỏ lỗi chưa có bản vá (https://trivy.dev/docs/latest/configuration/filtering/); cần thêm `--exit-code 1` thì CI mới fail (xem `image-delivery`). Lỗi chưa có bản vá nên theo dõi và đánh giá riêng.",
         },
       ],
     },
@@ -129,11 +110,11 @@ BK.topic({
         },
         {
           t: "**`concurrency`** hủy lượt chạy cũ của cùng PR.",
-          why: "Khoá `concurrency` với `cancel-in-progress` bỏ lượt chạy cũ khi có commit mới (https://docs.github.com/en/actions/using-jobs/using-concurrency), giảm tải runner và chi phí.",
+          why: "Khoá `concurrency` với `cancel-in-progress` bỏ lượt chạy cũ khi có commit mới (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency), giảm tải runner và chi phí.",
         },
         {
           t: "**Tách job theo `paths`** để chỉ chạy phần liên quan thay đổi.",
-          why: "Bộ lọc `paths` ở `on.push` và `on.pull_request` bỏ qua workflow khi file đổi không khớp. Nếu check đó là required thì workflow bị bỏ qua làm check nằm ở Pending và chặn merge (https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks).",
+          why: "Bộ lọc `paths` ở `on.push` và `on.pull_request` bỏ qua workflow khi file đổi không khớp. Nếu check đó là required thì workflow bị bỏ qua làm check nằm ở Pending và chặn merge (https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).",
         },
       ],
     },
@@ -159,31 +140,11 @@ BK.topic({
       ],
     },
     {
-      title: "Registry và cache",
+      title: "Registry",
       points: [
         {
-          t: "**Bật tag immutability** để không ai đè tag đã push.",
-          why: "ECR từ chối push đè tag đã có khi bật immutable (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). Tag kiểu con trỏ như `latest` thì khai vào exclusion filter (`IMMUTABLE_WITH_EXCLUSION`).",
-        },
-        {
-          t: "**Scan on push** và mã hoá repository bằng KMS.",
-          why: "ECR quét khi push (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html) nên kết quả sẵn trước khi triển khai. Policy IAM chỉ cho CI push, môi trường chạy chỉ pull.",
-        },
-        {
-          t: "**Build cache** cho build tool, Docker layer và package để build nhanh.",
-          why: "Docker dùng lại layer chưa đổi nên sắp xếp Dockerfile cho phần ít đổi lên trước (https://docs.docker.com/build/cache/). Runner thuần hosted mất cache mỗi lượt nếu không dùng cache từ xa.",
-        },
-      ],
-    },
-    {
-      title: "Nhánh nhiều môi trường",
-      points: [
-        {
-          t: "**Branch pollution**: nhánh integration chung ôm code dở của feature khác nên không đưa riêng một feature lên trước được.",
-        },
-        {
-          t: "**Rẽ feature từ nhánh baseline production**, chọn lọc feature đưa sang qa; hotfix từ main rồi back-merge.",
-          why: "Trunk-based kèm feature flag tránh được nhiều nhánh dài ngày nhưng đòi flag kỷ luật và dọn flag. Nhiều môi trường dài hạn thì thứ tự merge phải rõ.",
+          t: "**Scan on push**, tag immutability, và IAM tách quyền: chỉ CI được push, môi trường chạy chỉ được pull.",
+          why: "ECR quét khi push nên kết quả sẵn trước khi triển khai (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html). Workload bị chiếm mà có quyền push thì thay được image cho mọi môi trường. Tag immutability và lifecycle xem `image-delivery`.",
         },
       ],
     },

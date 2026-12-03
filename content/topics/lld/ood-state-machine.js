@@ -7,7 +7,7 @@ BK.topic({
   needs: ["patterns-gof"],
   tldr: {
     t: "**State machine** (máy trạng thái): trạng thái hữu hạn cộng bảng chuyển `(state, event) → state`. Mọi thay đổi đi qua một hàm; ngoài bảng thì từ chối.",
-    why: "Một chỗ kiểm tra thay cho `if status == ...` rải khắp code. Hello Interview xếp state transitions và trạng thái được quản lý tốt vào những thứ vòng LLD xem (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction).",
+    why: "Một chỗ kiểm tra thay cho `if status == ...` rải khắp code. Hello Interview tính state management vào tiêu chí Code Quality của vòng LLD (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction).",
   },
   story: {
     problem: "Đơn đã giao vẫn bị huỷ vì một endpoint mới quên kiểm tra trạng thái.",
@@ -57,11 +57,11 @@ BK.topic({
   },
   points: [
     {
-      t: "+ Khi vẽ: chấm đen đặc là **trạng thái đầu**, vòng tròn bọc chấm là **trạng thái cuối**, mũi tên ghi `trigger [guard] / effect`.",
+      t: "Khi vẽ: chấm đen đặc là **trạng thái đầu**, vòng tròn bọc chấm là **trạng thái cuối**, mũi tên ghi `trigger [guard] / effect`.",
       why: "UML 2.5.1 §14.2.4.5, §14.2.4.6 và §14.2.4.8. Vẽ trạng thái cuối cho thấy ngay đơn nào không đổi được nữa.",
     },
     {
-      t: "+ Lưu **lịch sử chuyển** (từ, sự kiện, sang, thời điểm) cạnh trạng thái hiện tại.",
+      t: "Lưu **lịch sử chuyển** (từ, sự kiện, sang, thời điểm) cạnh trạng thái hiện tại.",
       why: "Khi khách hỏi vì sao đơn bị huỷ, chỉ có trạng thái cuối thì không trả lời được.",
     },
   ],
@@ -69,7 +69,7 @@ BK.topic({
     {
       title: "Code: bảng chuyển trạng thái trong Python",
       points: [
-        "Chạy được với `python -I -X utf8` trên CPython 3.14.6; `StrEnum` có từ Python 3.11 (https://docs.python.org/3/library/enum.html).",
+        "Cần Python 3.11+ vì `StrEnum` có từ bản này (https://docs.python.org/3/library/enum.html).",
       ],
       code: {
         lang: "python",
@@ -167,12 +167,11 @@ BK.topic({
   ],
   tips: [
     "Vẽ bảng chuyển trạng thái trước khi viết class; hỏi interviewer những đường nào được phép.",
-    "Nói rõ chỗ chặn chuyển sai ở hai tầng: method `apply` trong code và điều kiện `UPDATE` trong DB.",
   ],
   cards: [
     [
-      "State machine gồm những phần nào?",
-      "Tập trạng thái hữu hạn, sự kiện, bảng chuyển (trạng thái, sự kiện) sang trạng thái mới; có thể thêm guard và effect.",
+      "Vì sao bảng chỉ liệt kê đường được phép, không liệt kê đường cấm?",
+      "Mọi cặp (trạng thái, sự kiện) ngoài bảng đều bị từ chối; danh sách cấm sẽ sót khi thêm trạng thái mới.",
     ],
     [
       "Chặn chuyển trạng thái sai ở đâu?",

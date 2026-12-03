@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Độ khó học", "Thấp: task, service, cluster", "Cao: pod, ingress, RBAC, Helm, CRD"],
-        why: "ECS học trong vài ngày. Kubernetes có hàng chục loại object và mở rộng bằng CRD.",
+        why: "ECS có vài khái niệm gắn sẵn với IAM, ALB. Kubernetes có hàng chục loại object và mở rộng bằng CRD.",
       },
       {
         cells: ["Vận hành", "Ít, không có version cluster", "Nâng version K8s + add-on định kỳ"],

@@ -43,7 +43,7 @@ BK.topic({
           },
           {
             cells: ["Scan", "Quét CVE, secret; fail khi lỗ hổng nặng", "Chặn lỗ hổng đã biết trước cluster"],
-            why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/latest/docs/target/container_image/) nhưng thoát mã 0 kể cả khi có lỗi. Phải thêm `--exit-code 1 --severity CRITICAL` (https://trivy.dev/latest/docs/configuration/others/).",
+            why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/docs/latest/target/container_image/) nhưng thoát mã 0 kể cả khi có lỗi. Phải thêm `--exit-code 1 --severity CRITICAL` (https://trivy.dev/docs/latest/configuration/others/).",
           },
           {
             cells: ["SBOM + provenance", "`--sbom=true`, `--provenance=mode=max`, gắn làm attestation", "Biết image chứa gì, build ra sao"],
@@ -142,12 +142,8 @@ BK.topic({
           why: "Base `:latest` hay dependency không ghim có thể đã đổi, nên production chạy thứ chưa test. Khác biệt môi trường để ở config (ConfigMap, Secret), không ở image.",
         },
         {
-          t: "Đưa secret vào image (`COPY .env`, `ARG TOKEN`) rồi push.",
-          why: "Ai kéo được image là đọc được secret trong layer, kể cả khi layer sau đã xoá. Lúc build dùng build secret mount (bài `dockerfile`).",
-        },
-        {
-          t: "Push đè `payment:v2` để “hotfix”.",
-          why: "Node đã có `v2` không kéo lại (`IfNotPresent`), node mới kéo bản mới: hai phiên bản cùng chạy. Hotfix là commit mới, tag mới, digest mới.",
+          t: "Push đè tag cũ để “hotfix” thay vì commit mới, tag mới, digest mới.",
+          why: "Hệ quả là hai phiên bản cùng chạy, như ở `imagePullPolicy` phía trên. Secret lọt vào layer là bẫy lúc build, xem `dockerfile`.",
         },
       ],
     },

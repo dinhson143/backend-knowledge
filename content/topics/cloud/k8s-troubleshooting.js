@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-operations"],
   tldr: {
     t: "Debugging pod đi theo thứ tự: trạng thái, **Events**, log lần chạy trước, cấu hình và phụ thuộc, cuối cùng mới `kubectl debug`.",
-    why: "Mỗi bước loại một nhóm nguyên nhân: Pending là chưa xếp được lên node, Waiting là kéo image lỗi, Terminated là chính ứng dụng chết (https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/). Đoán mò mà sửa trước khi đọc Events thường mất thêm một vòng deploy.",
+    why: "Mỗi bước loại một nhóm nguyên nhân. Pending là chưa xếp được lên node; Waiting là container chưa chạy được (kéo image lỗi, thiếu Secret, chờ backoff); Terminated là ứng dụng tự chết (https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/). Đoán mò mà sửa trước khi đọc Events thường mất thêm một vòng deploy.",
   },
   story: {
     problem: "Rollout xong pod mới nằm `CrashLoopBackOff`, cả đội đoán do code, mất một giờ mới thấy thiếu Secret.",
@@ -55,6 +55,10 @@ BK.topic({
             why: "`ImagePullBackOff` nghĩa là kubelet đã thử kéo, thất bại và đang chờ lâu dần giữa các lần thử (https://kubernetes.io/docs/concepts/containers/images/). Registry riêng cần `imagePullSecrets` hoặc quyền gắn với node.",
           },
           {
+            cells: ["`ContainerCreating` kéo dài, `CreateContainerConfigError`", "Secret hoặc ConfigMap không tồn tại, volume chưa mount được, CNI hết IP", "Events của `describe pod`"],
+            why: "Pod đã có node nhưng kubelet chưa dựng xong container, nên log app còn trống. Trên EKS, subnet hết IP làm CNI báo `failed to create pod sandbox` (https://repost.aws/knowledge-center/eks-failed-create-pod-sandbox).",
+          },
+          {
             cells: ["`CrashLoopBackOff`", "Process thoát liên tục: thiếu config, lỗi code, không tới được phụ thuộc", "`logs --previous`, exit code"],
             why: "Kubelet restart với độ trễ tăng dần nên pod luân phiên Running và Waiting (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/). Đây là triệu chứng chứ không phải nguyên nhân; lý do nằm ở log lần chạy trước.",
           },
@@ -99,7 +103,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Gặp `CrashLoopBackOff`, đọc `logs --previous` và exit code trước khi đoán nguyên nhân.",
+    {
+      t: "Phân biệt `Pending` (scheduler chưa chọn được node) với `ContainerCreating` (node đã nhận pod, chưa dựng xong container).",
+      why: "Hai trạng thái chỉ sang hai nhóm nguyên nhân khác nhau: tài nguyên, taint, PVC với scheduler; mount volume, Secret, cấp IP với kubelet và CNI. Events của `describe pod` cho biết nhóm nào.",
+    },
   ],
   cards: [
     [

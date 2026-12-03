@@ -34,8 +34,8 @@ BK.topic({
           ["WORKDIR /app", "`WORKDIR` không đi theo sang stage mới; luôn dùng đường dẫn tuyệt đối (https://docs.docker.com/build/building/best-practices/)."],
           ["COPY --from=build /app/node_modules ./node_modules", "Chỉ lấy artifact cần chạy: image cuối chỉ gồm layer của stage cuối."],
           "COPY --from=build /app/dist ./dist",
-          ["USER 10001:10001", "UID số, không phải root: root trong container vẫn là UID 0 trên kernel chung nếu không có user namespace (xem `container-basics`). Hoặc dùng tag `:nonroot` của distroless (README không ghi UID)."],
-          ["EXPOSE 8080", "Chỉ là tài liệu. Port > 1024 vì non-root không bind được port thấp."],
+          ["USER 10001:10001", "UID số, không phải root: root trong container vẫn là UID 0 trên kernel chung nếu không có user namespace (xem `container-basics`). Hoặc dùng tag `:nonroot` của distroless."],
+          ["EXPOSE 8080", "Chỉ là tài liệu, không mở port. Port > 1024 thì user non-root bind được trên mọi runtime, không phụ thuộc runtime có nới quyền bind port thấp hay không."],
           ["CMD [\"dist/server.js\"]", "Exec form, distroless đặt entrypoint `node`: app là PID 1 nên nhận `SIGTERM`. Shell form không chuyển tín hiệu, `docker stop` phải chờ rồi `SIGKILL` (https://docs.docker.com/reference/dockerfile/)."],
         ],
       },
@@ -139,7 +139,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Tối ưu Dockerfile theo ba trục: **build nhanh** (thứ tự layer, `.dockerignore`, cache mount), image nhỏ (multi-stage, distroless), an toàn (non-root, secret mount, digest).",
     {
       t: "Nhắc PID 1 và `SIGTERM` khi nói về deploy không downtime.",
       why: "Rolling update chỉ êm khi pod cũ nhận tín hiệu và tự đóng gọn; shell form làm hỏng điều này mà nhìn không ra.",

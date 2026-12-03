@@ -81,7 +81,7 @@ BK.topic({
               "Không GPU, không daemon host, khởi động chậm",
               "GPU, instance đặc thù, daemon, Reserved/Spot",
             ],
-            why: "Fargate kéo image về micro-VM mới mỗi lần, không có cache, nên chậm hơn vài chục giây. EC2 cache image trên máy.",
+            why: "Mỗi task Fargate có môi trường riêng nên phải kéo image, không dùng được image đã cache trên host như EC2; image càng lớn thì khởi động càng chậm. Daemon host phải chuyển thành sidecar trong task.",
           },
           {
             cells: [
@@ -125,7 +125,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói rõ chọn Fargate hay EC2 và vì sao: đó là lớp compute, tách khỏi quyết định ECS hay EKS.",
     {
       t: "ECS không có version cluster để nâng cấp, lý do lớn khiến nó ít tốn công vận hành.",
       why: "AWS cập nhật control plane trong suốt; chỉ phải cập nhật ECS agent/AMI nếu chạy EC2.",
