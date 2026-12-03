@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chốt cây dependency bằng lockfile và cập nhật đều đặn bằng Dependabot hoặc Renovate",
   tldr: {
     t: "Manifest khai báo **range** chấp nhận; **lockfile** chốt version và hash của cả cây, kể cả transitive. CI cài đúng lockfile; bot mở PR cập nhật nhỏ, đều, có test.",
-    why: "`npm ci` báo lỗi khi lockfile lệch `package.json` và không bao giờ ghi lại lockfile (https://docs.npmjs.com/cli/v11/commands/npm-ci). Lockfile chỉ có giá trị khi được cập nhật chủ động, nếu không nó giữ nguyên cả lỗ hổng đã có bản vá.",
+    why: "Lockfile chỉ có giá trị khi được cập nhật chủ động, nếu không nó giữ nguyên cả lỗ hổng đã có bản vá.",
   },
   story: {
     problem: "Build tuần trước xanh, hôm nay đỏ dù không ai sửa code: một dependency transitive vừa ra bản mới khớp range.",
@@ -92,8 +92,8 @@ BK.topic({
           why: "Auto-merge chuyển rủi ro sang test suite: test yếu thì bản lỗi vào thẳng nhánh chính. Major theo SemVer là thay đổi không tương thích (https://semver.org/), nên cần đọc breaking change.",
         },
         {
-          t: "**Version update và security update là hai luồng** với cooldown và giới hạn PR riêng.",
-          why: "Dependabot áp `cooldown` và giới hạn PR khác nhau cho hai loại (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Team chỉ bật security update thì tụt version dần, tới lúc vá CVE phải nhảy nhiều major cùng lúc.",
+          t: "**Bật cả version lẫn security update**: Dependabot chạy chúng thành hai luồng riêng.",
+          why: "Cooldown chỉ áp cho version update; security update có giới hạn PR riêng (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Team chỉ bật security update thì tụt version dần, tới lúc vá CVE phải nhảy nhiều major cùng lúc.",
         },
       ],
     },
@@ -103,10 +103,6 @@ BK.topic({
         {
           t: "Ghim exact mọi thứ rồi không ai nâng: lỗ hổng có bản vá vẫn nằm đó nhiều tháng.",
           why: "OWASP Top 10 2025 liệt kê vá theo chu kỳ tháng hoặc quý và không theo dõi dependency transitive là dấu hiệu supply chain yếu (https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures).",
-        },
-        {
-          t: "Chạy `npm install` trong CI rồi build: artifact có thể khác bản đã review.",
-          why: "`npm install` được phép resolve lại và ghi lockfile mới; `npm ci` thì báo lỗi khi lệch (https://docs.npmjs.com/cli/v11/commands/npm-ci).",
         },
       ],
     },
