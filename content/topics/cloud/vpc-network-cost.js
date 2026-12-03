@@ -59,9 +59,6 @@ BK.topic({
           t: "**Kéo image từ ECR** cần cả interface endpoint ECR và gateway endpoint S3.",
           why: "ECR lưu layer trên S3 nên cần endpoint `ecr.api`, `ecr.dkr` và S3 gateway khi không có NAT (https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html). Lần pull đầu qua pull-through cache vẫn cần đường ra internet.",
         },
-        {
-          t: "**Bật interface endpoint theo traffic**: production traffic lớn nên bật, dev traffic thấp thì dùng NAT.",
-        },
       ],
     },
     {
@@ -92,10 +89,7 @@ BK.topic({
         },
         {
           t: "**Topology-aware routing** của Kubernetes ưu tiên endpoint cùng zone khi đặt annotation `service.kubernetes.io/topology-mode: Auto`.",
-          why: "Control plane gắn hint theo zone cho EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/). Thiếu endpoint mỗi zone hoặc phân bổ lệch thì nó không gắn hint và quay về định tuyến toàn cụm.",
-        },
-        {
-          t: "**Đánh đổi là mất cân bằng tải** nếu một zone sinh nhiều traffic hơn số pod của nó.",
+          why: "Control plane gắn hint theo zone cho EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/). Thiếu endpoint mỗi zone hoặc phân bổ lệch thì nó không gắn hint và quay về định tuyến toàn cụm. Đánh đổi: zone sinh nhiều traffic hơn số pod của nó thì pod zone đó quá tải.",
         },
       ],
     },
@@ -108,14 +102,7 @@ BK.topic({
         },
         {
           t: "**SNI chọn cert trên một listener**: LB chọn cert theo tên miền client gửi lúc bắt tay.",
-          why: "ALB chọn cert trong certificate list theo hostname client gửi qua SNI, không khớp thì dùng cert mặc định; thêm domain của khách không cần restart gateway (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html).",
-        },
-        {
-          t: "**Wildcard cert** phủ mọi subdomain một cấp; domain riêng của khách cần cert riêng.",
-          why: "Cert `*.example.com` khớp `a.example.com` nhưng không khớp `a.b.example.com`. ACM tự gia hạn cert công khai khi điều kiện xác thực còn đủ (https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html).",
-        },
-        {
-          t: "**Host-based routing** chọn dịch vụ theo header Host, kèm rule mặc định cho domain lạ.",
+          why: "ALB chọn cert trong certificate list theo hostname client gửi qua SNI, không khớp thì dùng cert mặc định; thêm domain của khách không cần restart gateway (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html). Wildcard `*.example.com` chỉ phủ subdomain một cấp; domain riêng của khách cần cert riêng.",
         },
         {
           t: "**Shared ingress**: nhiều Ingress dùng chung một LB bằng group, giảm chi phí LB cố định.",
@@ -125,7 +112,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi thiết kế mạng thì kể: 3 tầng subnet, endpoint thay NAT, cùng AZ, phí theo giờ so với theo GB.",
+    "Nói chi phí mạng theo hai loại phí: theo giờ (NAT, interface endpoint, LB) và theo GB (NAT xử lý, chéo AZ); interface endpoint là trả phí giờ để bớt phí GB qua NAT.",
   ],
   cards: [
     [
