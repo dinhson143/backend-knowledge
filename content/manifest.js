@@ -286,6 +286,7 @@
     "content/problems/google-docs.js",
     "content/problems/payment.js",
     "content/problems/multi-tenant-saas.js",
+    "content/problems/device-command-sync.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
