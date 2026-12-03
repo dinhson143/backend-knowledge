@@ -7,7 +7,7 @@ BK.topic({
   needs: ["edge-ddos-waf", "sec-account-abuse"],
   tldr: {
     t: "Đừng chặn theo User-Agent: xác minh **bot tốt** bằng DNS hoặc dải IP công bố, chấm điểm bot xấu bằng nhiều tín hiệu, **challenge** trình duyệt, API thì **giới hạn theo danh tính** ở app.",
-    why: "User-Agent do client tự đặt nên ai cũng xưng được là Googlebot. robots.txt cũng không chặn ai: RFC 9309 ghi rõ các luật trong đó không phải cơ chế cấp quyền truy cập (https://www.rfc-editor.org/rfc/rfc9309.html#section-1.1).",
+    why: "User-Agent do client tự đặt nên ai cũng xưng được là Googlebot. robots.txt cũng không chặn ai: RFC 9309 ghi rõ các luật trong đó không phải cơ chế cấp quyền truy cập (https://www.rfc-editor.org/rfc/rfc9309.html#section-1).",
   },
   story: {
     problem: "Đối thủ cào giá cả catalog qua hàng nghìn IP; chặn theo IP vô ích, chặn theo User-Agent làm mất Googlebot.",
@@ -29,7 +29,7 @@ BK.topic({
             why: "OWASP nhắc API cho máy gọi (developer, B2B) hay thiếu lớp bảo vệ nên dễ bị lạm dụng; cần xác thực và giới hạn riêng (https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/). Có key thì đếm và cắt theo key, không phải đoán theo IP.",
           },
           {
-            cells: ["Bot xấu đơn giản", "`curl`, scanner, User-Agent rỗng hoặc `nmap`", "Managed rule chặn theo dấu hiệu sẵn có"],
+            cells: ["Bot xấu đơn giản", "Scanner như `nmap`, `nessus`, request thiếu User-Agent", "Managed rule chặn theo dấu hiệu sẵn có"],
             why: "Core rule set của AWS có `NoUserAgent_HEADER` và `UserAgent_BadBots_HEADER` (https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html). Nhóm này chỉ cần đổi header là lọt, nên đây là lớp rẻ nhất chứ không phải lớp chính.",
           },
           {
@@ -91,11 +91,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn dữ liệu ở server** — đặt trần page size, hạn mức theo tài khoản cho endpoint danh sách.",
-          why: "OWASP API4 yêu cầu kiểm ở server tham số quy định số bản ghi trả về và chỉnh rate limit theo nhu cầu nghiệp vụ (https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/). Scraping theo OWASP là thu nội dung để dùng nơi khác, nên đo lượng dữ liệu lấy đi chứ không chỉ số request (https://owasp.github.io/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-011_Scraping.html).",
-        },
-        {
-          t: "**Edge và app đếm khoá khác** — edge theo IP, fingerprint, cookie; app theo user, tenant, chi phí.",
-          why: "Edge chặn sớm trước khi tốn tài nguyên nhưng đếm thô và trễ. App biết danh tính đã xác thực và giá trị dữ liệu, nên hạn mức nghiệp vụ đặt ở app. Xem Rate Limiting.",
+          why: "OWASP API4 yêu cầu kiểm ở server tham số quy định số bản ghi trả về và chỉnh rate limit theo nhu cầu nghiệp vụ (https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/). OWASP định nghĩa scraping (OAT-011) là thu nội dung hoặc dữ liệu để dùng nơi khác (https://owasp.github.io/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-011_Scraping.html). Vì thiệt hại nằm ở lượng dữ liệu bị lấy, trần mỗi response giới hạn được cả bot đã đăng nhập.",
         },
         {
           t: "**Thiếu User-Agent bị chấm là bot** — proxy công ty, VPN có thể xoá header này và bị chặn nhầm.",

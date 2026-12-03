@@ -2,12 +2,12 @@ BK.topic({
   id: "edge-ddos-waf",
   track: "sd",
   section: "sd-core",
-  title: "DDoS và WAF ở biên",
+  title: "DDoS và WAF ở edge",
   goal: "Chặn DDoS theo tầng, khoá origin chỉ nhận CDN và bật rule WAF mà không chặn nhầm",
   needs: ["lb-gateway-cdn", "rate-limiting"],
   tldr: {
     t: "DDoS **L3/L4** do mạng edge của CDN hấp thụ; **L7** cần WAF đếm tần suất. Origin **chỉ nhận traffic từ CDN**, rule WAF mới chạy count trước khi block.",
-    why: "Shield Standard tự chặn các tấn công L3/L4 phổ biến cho mọi khách AWS, nhưng HTTP flood gồm request hợp lệ về cú pháp nên phải lọc theo tần suất và hành vi (https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html). Origin lộ IP thì kẻ tấn công đi vòng qua mọi lớp ở edge.",
+    why: "WAF (web application firewall) lọc request HTTP theo rule. Shield Standard tự chặn các tấn công L3/L4 phổ biến cho mọi khách AWS, nhưng HTTP flood gồm request hợp lệ về cú pháp nên phải lọc theo tần suất và hành vi (https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html). Origin lộ IP thì kẻ tấn công đi vòng qua mọi lớp ở edge.",
   },
   story: {
     problem: "Đã có CDN và WAF nhưng bot gọi thẳng IP origin, còn rule mới bật chặn luôn API upload của khách.",
@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["L3 volumetric", "UDP reflection làm nghẽn đường truyền", "Mạng edge của nhà cung cấp, tự động"],
-            why: "Tấn công volumetric có thể lên tới Tbps, vượt xa đường truyền của một region, nên chỉ mạng edge phân tán mới đủ dung lượng hấp thụ (https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/mitigation-techniques.html). Shield Standard bảo vệ đầy đủ nhất cho CloudFront, Route 53 và Global Accelerator.",
+            why: "Tấn công volumetric có thể lên tới Tbps; AWS dựa vào dung lượng giảm thiểu của toàn mạng edge để chặn cỡ này (https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/mitigation-techniques.html). Shield Standard bảo vệ đầy đủ nhất cho CloudFront, Route 53 và Global Accelerator (https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html).",
           },
           {
             cells: ["L4 protocol", "SYN flood làm cạn bảng kết nối", "Edge kiểm bằng SYN cookie trước khi chuyển tiếp"],
@@ -42,12 +42,12 @@ BK.topic({
         head: ["Lớp", "Chặn được", "Vẫn lọt khi"],
         rows: [
           {
-            cells: ["Allowlist IP của CDN", "Request không đi qua CDN", "Kẻ tấn công trỏ tài khoản CDN của họ vào origin của bạn"],
-            why: "Prefix list `com.amazonaws.global.cloudfront.origin-facing` chứa IP origin-facing của mọi CloudFront, không riêng distribution của bạn (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LocationsOfEdgeServers.html). Cloudflare xếp allowlist IP ở mức an toàn vừa phải (https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/).",
+            cells: ["Allowlist IP của CDN", "Request không đi qua CDN", "Request đi qua một cấu hình CDN không phải của bạn"],
+            why: "Prefix list `com.amazonaws.global.cloudfront.origin-facing` chứa IP origin-facing của mọi CloudFront, không riêng distribution của bạn (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LocationsOfEdgeServers.html). Suy ra: distribution của tài khoản khác cũng qua được lớp này, nên AWS hướng dẫn thêm header bí mật. Cloudflare xếp allowlist IP ở mức an toàn vừa phải (https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/).",
           },
           {
             cells: ["Header bí mật do CDN gắn", "Request qua CDN nhưng không qua distribution của bạn", "Header lộ qua log hoặc kết nối HTTP thường"],
-            why: "AWS bảo coi tên và giá trị header như mật khẩu, sinh ngẫu nhiên, dùng HTTPS tới origin và xoay định kỳ (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html). Xoay bằng cách thêm header mới, cho ALB nhận cả hai, rồi mới gỡ header cũ. Rule mặc định của ALB trả `403` cho request thiếu header.",
+            why: "AWS bảo coi tên và giá trị header như mật khẩu, sinh ngẫu nhiên, dùng HTTPS tới origin và xoay định kỳ (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html). Xoay bằng cách thêm header mới, cho ALB nhận cả hai, rồi mới gỡ header cũ. Bạn sửa rule mặc định của listener ALB thành fixed response `403` cho request thiếu header.",
           },
           {
             cells: ["mTLS từ CDN tới origin", "Client không có chứng chỉ của CDN", "Dùng chứng chỉ mặc định dùng chung của CDN"],
@@ -55,7 +55,7 @@ BK.topic({
           },
           {
             cells: ["Origin không có IP public", "Mọi kết nối trực tiếp từ internet", "Còn endpoint khác public bỏ qua CDN"],
-            why: "CloudFront VPC origins phục vụ từ subnet private không lộ ra internet (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html). Cloudflare Tunnel nối origin vào Cloudflare mà không cần IP định tuyến công khai.",
+            why: "CloudFront VPC origins phục vụ từ subnet private không lộ ra internet (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html). Cloudflare Tunnel nối origin vào Cloudflare mà không cần IP định tuyến công khai (https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/).",
           },
         ],
       },
@@ -77,15 +77,15 @@ BK.topic({
         },
         {
           t: "**Bật Count trên production** — rule ghi nhận match nhưng không chặn; managed rule group thì override action sang Count.",
-          why: "Count cho số liệu từ traffic thật mà không ảnh hưởng người dùng. Managed rule vẫn gắn label cho request khớp, rule chạy sau và metric CloudWatch đọc được label đó (https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html).",
+          why: "AWS gọi override sang Count là cách phổ biến nhất để thử rule group trước khi chạy thật. Count không kết thúc đánh giá nên request vẫn đi qua các rule sau, người dùng không bị ảnh hưởng (https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-group-override-options.html).",
         },
         {
           t: "**Đọc log tìm false positive** — gom request khớp theo rule và endpoint, xem cái nào là khách thật.",
           why: "Ví dụ `SizeRestrictions_BODY` trong Core rule set block body trên 8 KB, nên bật nguyên group là chặn API nhận JSON lớn hay upload (https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html).",
         },
         {
-          t: "**Thu hẹp rule gây nhầm** — để riêng rule đó ở Count, thêm rule tự viết có scope-down cho endpoint cần.",
-          why: "Tắt cả group là mất mọi rule còn lại. Giữ group, override một rule, rồi thêm rule riêng chỉ cho phép body lớn ở `/upload` chẳng hạn, đặt ưu tiên trước group (https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html).",
+          t: "**Thu hẹp rule gây nhầm** — giữ riêng rule đó ở Count, rồi block theo label của nó trừ endpoint cần.",
+          why: "Tắt cả group là mất mọi rule còn lại. Rule ở Count vẫn gắn label, nên một rule chạy sau group block request có label đó trừ path `/upload` (https://docs.aws.amazon.com/waf/latest/developerguide/waf-labels.html). Đừng Allow riêng `/upload`: Allow kết thúc đánh giá nên mọi rule sau bị bỏ qua (https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-group-override-options.html).",
         },
         {
           t: "**Chuyển Block từng rule** — theo dõi số request bị block và đặt alarm khi tăng đột biến.",
@@ -106,7 +106,7 @@ BK.topic({
         },
         {
           t: "**Rate limit edge thô, trễ** — dùng để chặn flood; hạn mức theo user, tenant để ở app.",
-          why: "AWS WAF ước lượng tốc độ, không khớp chính xác hạn mức, và có thể trễ tới vài phút, thường dưới 30 giây. Cửa sổ chỉ chọn 60, 120, 300 hoặc 600 giây, hạn mức thấp nhất là 10 (https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-caveats.html). Thuật toán và hạn mức nghiệp vụ: xem Rate Limiting.",
+          why: "AWS WAF ước lượng tốc độ, không khớp chính xác hạn mức, và có thể trễ tới vài phút, thường dưới 30 giây. Cửa sổ chỉ chọn 60, 120, 300 hoặc 600 giây, hạn mức thấp nhất là 10 (https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-high-level-settings.html, https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-caveats.html). Thuật toán và hạn mức nghiệp vụ: xem Rate Limiting.",
         },
       ],
     },
