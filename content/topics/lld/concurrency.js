@@ -3,59 +3,93 @@ BK.topic({
   track: "lld",
   section: "lld-concurrency",
   title: "Concurrency & Deadlock",
-  goal: "Dùng lock, semaphore, condition variable và tránh deadlock",
+  goal: "Nhận ra khi đề LLD cần thread-safe, chọn lock hay queue và tránh deadlock",
   needs: ["conc-race-condition"],
   tldr: {
-    t: "Concurrency là tác vụ xen kẽ, không nhất thiết song song. Một process: lock, semaphore, condition variable. Nhiều server: xem Distributed Lock.",
-    why: "OS có thể chuyển thread giữa hai lệnh bất kỳ, nên một core vẫn có race condition. Lock trong process không thấy được ở process khác.",
+    t: "Đề LLD cần thread-safe khi có **state dùng chung** mà nhiều thao tác chồng nhau. Chọn theo nhóm: correctness dùng lock, coordination dùng blocking queue, scarcity dùng semaphore.",
+    why: "Theo Hello Interview, concurrency không có ở mọi vòng LLD mà tuỳ công ty, team và level; vòng senior hay hỏi, trực tiếp hoặc thành câu nối tiếp (https://www.hellointerview.com/learn/low-level-design/concurrency/intro). Phạm vi là một process; nhiều server thì xem Distributed Lock.",
   },
   story: {
-    problem: "Thread 1 giữ lock A chờ lock B, thread 2 giữ B chờ A: cả hai đứng im mãi, không báo lỗi.",
-    idea: "Chọn đúng primitive cho từng việc, lấy lock theo thứ tự cố định để không thành vòng chờ.",
+    problem: "Parking Lot thêm “nhiều cổng cùng lúc”: hai xe được gán cùng một chỗ; thêm lock lồng nhau thì treo.",
+    idea: "Xác định nhóm bài toán trước, chọn primitive khớp nhóm, lấy lock theo thứ tự cố định.",
     tradeoff: "Lock giảm throughput; nhiều lock lồng nhau thì phải giữ kỷ luật thứ tự, nếu không là deadlock.",
-  },
-  table: {
-    head: ["Primitive", "Dùng để", "Python"],
-    rows: [
-      {
-        cells: ["Lock (Mutex)", "Bảo vệ critical section", "`threading.Lock`"],
-        why: "`count += 1` là ba bước đọc, cộng, ghi; hai thread có thể cùng đọc 5, cùng ghi 6. Lock cho mỗi lúc một thread trong critical section.",
-      },
-      {
-        cells: [
-          "Semaphore",
-          "Giới hạn N thread cùng vào",
-          "`threading.Semaphore(n)`",
-        ],
-        why: "Khác lock ở chỗ cho **N thread** cùng vào. DB chịu 10 connection thì khởi tạo 10 permit, thread thứ 11 chờ `release()`.",
-      },
-      {
-        cells: ["Condition Variable", "Chờ tới khi điều kiện đúng", "`threading.Condition`"],
-        why: "Consumer ngủ bằng `wait()` (nhả lock khi ngủ), producer đánh thức bằng `notify()`, không busy-wait. Gọi `wait()` trong vòng `while` kiểm điều kiện, hoặc `wait_for()`, vì lúc thức dậy điều kiện có thể đã sai (https://docs.python.org/3/library/threading.html#condition-objects).",
-      },
-    ],
   },
   sections: [
     {
-      title: "Ba nhóm bài toán",
-      intro: "Cách chia của Hello Interview; đề thường mở bằng correctness, coordination và scarcity hay là câu hỏi nối tiếp (https://www.hellointerview.com/learn/low-level-design/concurrency/intro).",
+      title: "Khi nào đề LLD đòi thread-safe",
+      points: [
+        {
+          t: "**State dùng chung là có concurrency**: các thread trong process chung heap và biến global, chỉ stack riêng.",
+          why: "Concurrency là tác vụ xen kẽ, không nhất thiết song song: OS có thể chuyển thread giữa hai lệnh bất kỳ, nên một core vẫn có race. Lỗi điển hình là check-then-act và read-modify-write; xem Race Condition.",
+        },
+        {
+          t: "**Hai dạng đề**: đề kinh điển thêm thao tác chồng nhau, hoặc đề dựng quanh concurrency như thread pool, rate limiter, scheduler.",
+          why: "Dạng thứ nhất thường là câu nối tiếp ở vòng senior, như Parking Lot nhiều cổng. Dạng thứ hai có lời giải mẫu ở Bài coding concurrency kinh điển.",
+        },
+        {
+          t: "**Hỏi ngay ở bước Requirements** có cần thread-safe không; không cần thì ghi vào danh sách ngoài phạm vi.",
+          why: "Hello Interview nêu concurrency là một mục thường được ghi ngoài phạm vi ở vòng LLD. Hỏi sớm tránh phải chèn lock vào thiết kế đã xong; khung các bước xem Khung trả lời LLD.",
+        },
+      ],
+    },
+    {
+      title: "Ba nhóm bài toán và công cụ",
+      intro: "Cách chia của Hello Interview: đề thường mở bằng correctness, coordination và scarcity hay đến sau như câu nối tiếp.",
       table: {
-        head: ["Nhóm", "Bài toán", "Công cụ"],
+        head: ["Nhóm", "Dấu hiệu trong đề", "Chọn"],
         rows: [
           {
-            cells: ["Correctness", "Giữ dữ liệu đúng khi nhiều thread cùng sửa.", "Lock, atomic"],
-            why: "Xem topic Race Condition.",
+            cells: ["Correctness", "Nhiều thread cùng sửa một state: đặt chỗ, trừ kho, cộng bộ đếm.", "Lock quanh cả thao tác; atomic nếu chỉ một biến."],
+            why: "Lock là công cụ mặc định cho state dùng chung. Atomic dựa trên compare-and-swap chỉ đủ khi một biến; hai biến phải đổi cùng nhau thì cần lock. Xem Atomic, CAS & Lock-free.",
           },
           {
-            cells: ["Coordination", "Cho thread chờ nhau và báo nhau.", "Blocking queue, condition variable, thread pool"],
-            why: "Blocking queue gói sẵn lock và condition: `put()` chờ khi đầy, `get()` chờ khi rỗng (https://docs.python.org/3/library/queue.html). Java `BlockingQueue` gọi là `put()`/`take()`.",
+            cells: ["Coordination", "Thread trao việc hoặc chờ nhau: xử lý bất đồng bộ, traffic dồn cục.", "Blocking queue."],
+            why: "Blocking queue gói sẵn lock và condition: `put()` chờ khi đầy, `get()` chờ khi rỗng (https://docs.python.org/3/library/queue.html). Java `BlockingQueue` gọi là `put()`/`take()`. Tự cài bằng condition variable: xem Producer–Consumer.",
           },
           {
-            cells: ["Scarcity", "Chia tài nguyên có hạn cho nhiều thread.", "Semaphore, connection pool, rate limiting, backpressure"],
-            why: "Connection DB và quota API hữu hạn, không giới hạn thì phía sau sập. Backpressure báo bên gửi chậm lại thay vì đẩy vào queue vô hạn.",
+            cells: ["Scarcity", "Tài nguyên có hạn: giới hạn số việc đồng thời, tái dùng object đắt.", "Semaphore hoặc pool kích thước cố định."],
+            why: "Connection DB và quota API hữu hạn, không giới hạn thì phía sau sập. Backpressure báo bên gửi chậm lại thay vì đẩy vào queue vô hạn. Chọn cỡ pool: xem Thread Pool và Connection Pool.",
           },
         ],
       },
+    },
+    {
+      title: "Bốn primitive trong Python",
+      intro: "Mỗi dòng chỉ đủ để chọn; cơ chế và biến thể nằm ở các bài cs.",
+      table: {
+        head: ["Primitive", "Làm gì", "Python"],
+        rows: [
+          {
+            cells: ["Lock (Mutex)", "Mỗi lúc một thread trong critical section.", "`threading.Lock`"],
+            why: "`count += 1` là ba bước đọc, cộng, ghi; hai thread có thể cùng đọc 5, cùng ghi 6. Lock mịn, RW lock, spinlock: xem Monitor, RW Lock, Spinlock.",
+          },
+          {
+            cells: ["Semaphore", "Cho tối đa N thread cùng vào.", "`threading.Semaphore(n)`"],
+            why: "DB chịu 10 connection thì khởi tạo 10 permit, thread thứ 11 chờ `release()`.",
+          },
+          {
+            cells: ["Condition Variable", "Ngủ tới khi điều kiện đúng, nhả lock khi ngủ.", "`threading.Condition`"],
+            why: "Producer đánh thức bằng `notify()`, không busy-wait. Gọi `wait()` trong vòng `while` kiểm điều kiện, hoặc `wait_for()`, vì lúc thức dậy điều kiện có thể đã sai (https://docs.python.org/3/library/threading.html#condition-objects).",
+          },
+          {
+            cells: ["Blocking queue", "Trao việc an toàn giữa producer và consumer.", "`queue.Queue(maxsize)`"],
+            why: "Hello Interview gọi blocking queue là công cụ mặc định để chuyển việc giữa các thread; condition variable ít khi dùng trực tiếp trong phỏng vấn.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Chọn độ mịn lock trong vòng LLD",
+      points: [
+        {
+          t: "**Bắt đầu bằng một lock quanh mỗi method public** của class giữ state; đủ đúng và dễ giải thích.",
+          why: "Lock thô biến “tìm chỗ trống rồi gán xe” thành một bước, hết check-then-act. Ví dụ chạy được có test đồng thời ở Vòng machine coding.",
+        },
+        {
+          t: "**Chỉ tách lock theo tài nguyên khi được hỏi throughput**, và nói rõ cái giá: nhiều lock thì phải giữ thứ tự lấy.",
+          why: "Hello Interview liệt kê lock thô, lock theo tài nguyên và RW lock nhưng không chọn sẵn, nên lựa chọn là thứ bạn phải tự biện luận. Lock striping cho map lớn: xem Monitor, RW Lock, Spinlock.",
+        },
+      ],
     },
     {
       title: "Deadlock",
@@ -68,21 +102,22 @@ BK.topic({
           t: "**Ba cách giải**: lock ordering, timeout, deadlock detection.",
           why: "Lock ordering: mọi thread lấy lock1 trước lock2 thì không thành vòng chờ. Timeout: `lock.acquire(timeout=5)` bỏ cuộc thay vì chờ mãi. Detection: DB dựng wait-for graph, thấy chu trình thì kill một transaction.",
         },
+        "Sửa deadlock bằng thử lại ngay dễ thành livelock: xem Livelock, Starvation, Fairness.",
       ],
     },
   ],
   cards: [
     [
       "3 nhóm bài toán concurrency trong LLD (Hello Interview)?",
-      "Correctness (lock, atomic), Coordination (blocking queue, condition variable), Scarcity (semaphore, pool, rate limit).",
+      "Correctness (lock, atomic), Coordination (blocking queue), Scarcity (semaphore, pool).",
     ],
     [
       "4 điều kiện deadlock, cách phòng phổ biến nhất?",
       "Mutual exclusion, Hold and wait, No preemption, Circular wait. Lock ordering phá circular wait.",
     ],
     [
-      "Mutex vs Semaphore?",
-      "Mutex: chỉ 1 thread vào critical section. Semaphore(n): tối đa n thread cùng lúc.",
+      "Đề LLD có state dùng chung, bắt đầu khoá thế nào?",
+      "Một lock quanh mỗi method public của class giữ state; chỉ tách lock mịn khi được hỏi throughput.",
     ],
   ],
 });
