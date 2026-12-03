@@ -378,6 +378,7 @@
     "content/problems/webhook-platform.js",
     "content/problems/online-auction.js",
     "content/problems/live-comments.js",
+    "content/problems/notification-service.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
