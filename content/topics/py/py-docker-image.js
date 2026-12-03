@@ -14,7 +14,7 @@ BK.topic({
     why: "Dependency ít đổi hơn code nên layer cài được cache (https://docs.astral.sh/uv/guides/integration/docker/). Venv chứa đường dẫn tuyệt đối tới interpreter nên không di chuyển được (https://docs.python.org/3/library/venv.html).",
   },
   story: {
-    problem: "`pip install -r requirements.txt` không ghim bản con: image hôm nay khác hôm qua, có gcc và cache pip, nặng gấp đôi.",
+    problem: "`pip install -r requirements.txt` không ghim bản con: image hôm nay khác hôm qua, kèm gcc và cache pip không cần lúc chạy.",
     idea: "Lock file kèm hash, cài vào venv ở stage build, chỉ mang venv sang stage chạy.",
     tradeoff: "Package không có wheel cho nền tảng thì stage build cần compiler và header.",
   },
@@ -74,8 +74,8 @@ BK.topic({
             why: "Slim không có package Debian để compile extension; `pip install` từ sdist có thể lỗi (https://hub.docker.com/_/python). Cài compiler ở stage build, không mang sang stage chạy.",
           },
           {
-            cells: ["`python:3.13`", "Debian đủ package build, dùng `glibc`", "Stage build cần compile nhiều extension"],
-            why: "Tag mặc định có sẵn các package Debian thường cần khi build (https://hub.docker.com/_/python). Quá nặng cho stage chạy.",
+            cells: ["`python:3.13`", "Debian đủ package build, dùng `glibc`", "Cần compile nhiều extension, chấp nhận image lớn"],
+            why: "Tag mặc định dựa trên `buildpack-deps`, có sẵn nhiều package Debian thường cần khi build (https://hub.docker.com/_/python). Muốn image nhỏ thì cài package build vào stage build slim, giữ hai stage cùng base.",
           },
           {
             cells: ["`python:3.13-alpine`", "Alpine, dùng `musl` thay `glibc`", "Mọi dependency có wheel `musllinux`"],
@@ -87,7 +87,7 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Venv không di chuyển được**: copy sang base image khác hoặc thư mục khác là hỏng.",
+      t: "**Venv không di chuyển được**: stage chạy cần cùng interpreter ở cùng đường dẫn; dùng cùng base image là cách chắc nhất.",
       why: "Script trong venv có shebang tuyệt đối, `pyvenv.cfg` trỏ về Python gốc; docs venv gọi venv là không di chuyển, không copy được (https://docs.python.org/3/library/venv.html). Copy sang cùng base, cùng `/app/.venv` thì các đường dẫn đó vẫn đúng.",
     },
     {
@@ -99,8 +99,8 @@ BK.topic({
       why: "Không có `.pyc` sẵn thì mỗi container mới phải compile module lúc import lần đầu. Docs uv: khởi động nhanh hơn, đổi lại cài lâu hơn và image lớn hơn (https://docs.astral.sh/uv/guides/integration/docker/).",
     },
     {
-      t: "Thiếu `PYTHONUNBUFFERED=1` thì log có thể kẹt trong buffer, mất khi container bị kill.",
-      why: "Biến này tương đương `python -u`: stdout và stderr không buffer (https://docs.python.org/3/using/cmdline.html). Stdout không phải terminal thì Python buffer theo khối, không theo dòng (https://docs.python.org/3/library/sys.html#sys.stdout).",
+      t: "Thiếu `PYTHONUNBUFFERED=1` thì `print()` ra stdout có thể kẹt trong buffer, mất khi container bị kill.",
+      why: "Biến này tương đương `python -u`: stdout và stderr không buffer (https://docs.python.org/3/using/cmdline.html). Stdout không phải terminal thì Python buffer theo khối; stderr luôn buffer theo dòng, nên handler `logging` mặc định (ghi stderr) ít bị ảnh hưởng (https://docs.python.org/3/library/sys.html#sys.stdout).",
     },
     {
       t: "Đưa `.venv` vào `.dockerignore`.",
@@ -112,7 +112,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao không `COPY . /app` rồi mới cài dependency?", "Sửa một dòng code làm layer cài dependency miss và cài lại toàn bộ. Cài từ lock file trước, copy code sau."],
-    ["Copy `.venv` từ `python:3.13` sang `python:3.13-alpine` được không?", "Không. Venv trỏ tới interpreter của base cũ, và wheel glibc không chạy trên musl."],
+    ["Build trên `python:3.13-slim`, copy `.venv` sang `python:3.13-alpine` được không?", "Không. Extension trong wheel `manylinux` cần glibc, Alpine dùng musl; venv cũng gắn với interpreter của base build."],
     ["`pip install --require-hashes` chặn được gì?", "Package bị thay trên đường tải hoặc dependency con chưa ghim: hash lệch hoặc thiếu đều làm lệnh cài lỗi."],
   ],
   related: ["docker-build-cache"],
