@@ -29,20 +29,16 @@ BK.topic({
   points: [
     {
       t: "**Chỉ refactor khi test xanh**: test đỏ thì sửa cho xanh trước, rồi mới đổi cấu trúc.",
-      why: "Fowler: cần bộ regression test tốt để refactor an toàn (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
+      why: "Fowler: refactor dựa vào bộ regression test tốt; vùng sắp sửa mà test yếu thì thêm một hai test trước (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
     },
     {
       t: "**Tách refactor khỏi đổi hành vi**: commit hoặc PR refactor riêng, PR tính năng riêng.",
       why: "Google eng-practices: refactoring nên ở change riêng, trừ dọn nhỏ như đổi tên biến cục bộ (https://google.github.io/eng-practices/review/developer/small-cls.html).",
     },
+    "**Camp site rule**: để code tốt hơn lúc mình đến, dọn ngay khi thấy, mỗi lần vài phút; xem `technical-debt`.",
     {
-      t: "**Camp site rule**: để code tốt hơn lúc mình đến, dọn ngay khi thấy, mỗi lần vài phút.",
-      why: "Cả team làm đều thì code khoẻ dần, không cần đợt \"tuần lễ refactor\".",
-    },
-    "**Code legacy chưa có test**: viết test chốt hành vi hiện tại, kể cả chỗ sai, rồi refactor; sửa chỗ sai ở commit riêng.",
-    {
-      t: "**Tìm seam để test code**: tách phụ thuộc chậm thành tham số hoặc hàm truyền vào, rồi stub nó.",
-      why: "Seam là chỗ đổi được hành vi mà không sửa code tại đó (https://martinfowler.com/bliki/LegacySeam.html); xem `code-testable-design`.",
+      t: "**Code legacy chưa có test**: viết test chốt hành vi hiện tại, kể cả chỗ sai, rồi refactor; sửa chỗ sai ở commit riêng.",
+      why: "Phụ thuộc chậm (DB, HTTP) chặn việc viết test thì tách qua seam rồi thay bằng stub; xem `code-testable-design`.",
     },
     "**Dùng công cụ IDE** cho rename, extract, move: công cụ đổi đủ mọi chỗ gọi, ít sai hơn sửa tay.",
   ],
