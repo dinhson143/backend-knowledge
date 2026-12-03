@@ -137,8 +137,8 @@ BK.topic({
       why: "Akka nhắc key trong backup cũng cần chính sách giữ hạn (https://doc.akka.io/libraries/akka-enhancements/1.1/gdpr/shredding.html). Crypto-shredding chỉ mạnh bằng cách mã hoá và cách quản lý key (https://verraes.net/2019/05/eventsourcing-patterns-throw-away-the-key/).",
     },
     {
-      t: "**Pháp lý chưa chắc chấp nhận** — crypto-shredding là kỹ thuật; hỏi bộ phận pháp lý trước khi coi nó là xoá.",
-      why: "Có ý kiến cho rằng dữ liệu cá nhân đã mã hoá vẫn là dữ liệu cá nhân dù không ai còn key (https://verraes.net/2019/05/eventsourcing-patterns-throw-away-the-key/). Cách thay thế là lưu payload nhạy cảm ở kho riêng xoá được, event chỉ giữ tham chiếu.",
+      t: "**Tính pháp lý còn tranh cãi** — crypto-shredding là kỹ thuật; hỏi bộ phận pháp lý trước khi coi nó là xoá.",
+      why: "Verraes dẫn ý kiến dựa trên một tài liệu của Ủy ban châu Âu: dữ liệu đã mã hoá vẫn là dữ liệu cá nhân, nên chỉ xoá key chưa chắc được tính là xoá (https://verraes.net/2019/05/eventsourcing-patterns-throw-away-the-key/). Ông gợi ý Forgettable Payloads cho dữ liệu cá nhân: lưu payload nhạy cảm ở kho riêng xoá được, event chỉ giữ tham chiếu.",
     },
   ],
   tips: [

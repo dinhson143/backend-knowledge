@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Phần mở rộng", "Allowlist theo nghiệp vụ, kiểm sau khi decode tên file", "Blocklist bỏ sót `.phtml`, `.pHp`, `.jpg.php`, `.php%00.jpg`"],
-            why: "OWASP coi blocklist là lớp yếu vì luôn thiếu một handler nào đó. Tên chứa dấu `:` nên bị từ chối vì NTFS alternate data stream (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).",
+            why: "OWASP coi chặn theo đuôi là bảo vệ yếu nếu dùng một mình. Tên chứa dấu `:` nên bị từ chối vì NTFS alternate data stream (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).",
           },
           {
             cells: ["`Content-Type`", "Chỉ dùng để bắt client gửi nhầm loại", "Header do client đặt, giả được dễ dàng"],
@@ -107,7 +107,7 @@ BK.topic({
         },
         {
           t: "**Quét sạch không thay kiểm quyền** — URL tải vẫn chỉ cấp cho người có quyền đọc file đó.",
-          why: "OWASP yêu cầu người upload và người tải đều được xác thực và kiểm quyền. File sạch malware vẫn có thể là dữ liệu riêng của người khác.",
+          why: "OWASP yêu cầu người dùng được xác thực và có quyền phù hợp mới được truy cập hay sửa file. File sạch malware vẫn có thể là dữ liệu riêng của người khác.",
         },
       ],
     },
