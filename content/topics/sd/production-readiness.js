@@ -7,7 +7,7 @@ BK.topic({
   needs: ["oncall-toil", "deployment-safety", "capacity-planning"],
   tldr: {
     t: "**PRR** (production readiness review) duyệt service theo checklist trước khi ra mắt hoặc đổi người vận hành. Phát hiện nào chưa có **mitigation** thì chặn launch; checklist lớn lên từ sự cố cũ.",
-    why: "Google SRE dùng PRR làm điều kiện trước khi đội SRE nhận vận hành một service, để đạt chuẩn vận hành và giảm số sự cố (https://sre.google/sre-book/evolving-sre-engagement-model/). AWS gọi bản tương tự là ORR (operational readiness review), chạy ít nhất trước GA rồi chạy lại định kỳ để bắt drift (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+    why: "Google SRE dùng PRR làm điều kiện trước khi đội SRE nhận vận hành một service, để đạt chuẩn vận hành và giảm số sự cố (https://sre.google/sre-book/evolving-sre-engagement-model/). AWS gọi bản tương tự là ORR (operational readiness review), chạy ít nhất trước GA (general availability, mở cho mọi người dùng) rồi chạy lại định kỳ để bắt drift (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
   },
   story: {
     problem: "Service lên production chiều thứ Sáu; đêm đó alert kêu, không ai biết ai sở hữu, runbook trống, rollback chưa từng chạy.",
@@ -16,13 +16,13 @@ BK.topic({
   },
   sections: [
     {
-      title: "Một lượt review trước launch",
-      intro: "Sáu bước theo mô hình PRR của Google SRE, thêm luật xử lý phát hiện của ORR bên AWS.",
+      title: "Một lượt PRR",
+      intro: "Sáu bước theo mô hình PRR của Google, chạy khi SRE nhận một service đã tới pha launch. Luật chặn launch ở bước ba lấy từ ORR của AWS.",
       flow: true,
       points: [
         {
           t: "**Chốt phạm vi và SLO** — một đến ba reviewer cùng đội dev thống nhất SLO và thay đổi thiết kế cần làm.",
-          why: "Pha Engagement của PRR: thường một đến ba SRE được chọn, bàn với đội dev về SLO hoặc SLA, thay đổi thiết kế lớn và lịch đào tạo (https://sre.google/sre-book/evolving-sre-engagement-model/). Chưa có SLO thì không có thước để xét alert và capacity.",
+          why: "Pha Engagement của PRR: thường một đến ba SRE được chọn, bàn với đội dev về SLO hoặc SLA, thay đổi thiết kế lớn và lịch đào tạo (https://sre.google/sre-book/evolving-sre-engagement-model/).",
         },
         {
           t: "**Đối chiếu checklist và sự cố** — so thiết kế với từng mục, đọc postmortem và follow-up còn mở.",
@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Phân loại từng phát hiện** — đã có mitigation thì chấp nhận; chưa có thì vào backlog và làm xong trước launch.",
-          why: "Đây là bước trong hướng dẫn ORR của AWS (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Không có luật này thì review chỉ là danh sách góp ý, không có gì chặn ngày ra mắt.",
+          why: "Đây là bước trong hướng dẫn ORR của AWS (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Suy ra: không có luật này thì review chỉ là danh sách góp ý, không chặn được ngày ra mắt.",
         },
         {
           t: "**Sửa theo mức ảnh hưởng reliability** — hai đội thương lượng thứ tự và cùng làm.",
@@ -82,7 +82,7 @@ BK.topic({
           },
           {
             cells: ["Ownership", "Ai trực, ai được leo thang tới, ai có quyền rollback?", "Lịch on-call, người leo thang và quyền đã cấp."],
-            why: "Kế hoạch rollout của Google yêu cầu chỉ rõ ai chịu trách nhiệm từng hạng mục (https://sre.google/sre-book/reliable-product-launches/). AWS đưa năng lực nhân sự vận hành vào danh sách yêu cầu ORR (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
+            why: "Kế hoạch rollout của Google yêu cầu chỉ rõ ai chịu trách nhiệm từng hạng mục (https://sre.google/sre-book/reliable-product-launches/). AWS coi năng lực của đội là ứng viên tốt cho một yêu cầu ORR (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html).",
           },
         ],
       },
@@ -99,15 +99,15 @@ BK.topic({
           },
           {
             cells: ["Kết quả mong muốn", "Trạng thái cần đạt và cách xác nhận đã đạt."],
-            why: "AWS định nghĩa runbook là quy trình dẫn tới một kết quả cụ thể và yêu cầu ghi rõ kết quả đó (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html). Thiếu bước xác nhận thì người trực không biết lúc nào được đi ngủ lại.",
+            why: "AWS định nghĩa runbook là quy trình dẫn tới một kết quả cụ thể và yêu cầu ghi rõ kết quả đó (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
           },
           {
-            cells: ["Công cụ và quyền", "Công cụ và quyền đặc biệt cần có, cấp sẵn trước ca trực."],
-            why: "AWS yêu cầu ghi rõ quyền và công cụ đặc biệt (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html). Xin quyền giữa sự cố nghĩa là phải đánh thức thêm một người.",
+            cells: ["Công cụ và quyền", "Công cụ và quyền đặc biệt cần có để chạy các bước."],
+            why: "AWS yêu cầu ghi rõ quyền và công cụ đặc biệt (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
           },
           {
-            cells: ["Kiểm tra", "Lệnh và link dashboard chép dán được, không bắt tự gõ truy vấn."],
-            why: "SRE workbook khuyên page phải link tới console giám sát liên quan (https://sre.google/workbook/on-call/).",
+            cells: ["Kiểm tra", "Lệnh viết sẵn để chép dán và link tới dashboard liên quan."],
+            why: "SRE workbook khuyên page link tới console giám sát liên quan, và console tô rõ chỗ hệ thống chạy ngoài ngưỡng (https://sre.google/workbook/on-call/). AWS nêu runbook giảm lỗi khi làm tay (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html); lệnh viết sẵn là cách áp dụng điều đó.",
           },
           {
             cells: ["Giảm thiểu", "Hành động an toàn trước: rollback, tắt feature flag, chuyển traffic."],
@@ -119,7 +119,7 @@ BK.topic({
           },
           {
             cells: ["Thông tin quản lý", "Owner, ngày cập nhật cuối, người đã chạy thử."],
-            why: "Mẫu runbook của AWS gồm ID, mô tả, công cụ, quyền đặc biệt, tác giả, ngày cập nhật cuối và người leo thang; runbook cập nhật theo quy trình quản lý thay đổi (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
+            why: "Mẫu runbook của AWS gồm ID, mô tả, công cụ, quyền đặc biệt, tác giả, ngày cập nhật cuối và người leo thang; runbook cập nhật theo quy trình quản lý thay đổi. Ô người đã chạy thử là gợi ý thêm, từ yêu cầu runbook phải được người khác chạy thử (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html).",
           },
         ],
       },
