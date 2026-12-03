@@ -219,6 +219,7 @@
     "content/topics/dsa/dsa-sorting.js",
     "content/topics/dsa/dsa-binary-search-answer.js",
     "content/topics/dsa/dsa-intervals.js",
+    "content/topics/dsa/dsa-greedy.js",
     "content/topics/dsa/dsa-backtracking.js",
     "content/topics/dsa/dsa-graphs.js",
     "content/topics/dsa/dsa-dp.js",
