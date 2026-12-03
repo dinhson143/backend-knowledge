@@ -130,6 +130,7 @@
     "content/topics/sd/svc-to-svc-auth.js",
     "content/topics/sd/event-driven-architecture.js",
     "content/topics/sd/cqrs.js",
+    "content/topics/sd/event-sourcing.js",
     "content/topics/sd/schema-evolution-compat.js",
     "content/topics/sd/event-versioning-erasure.js",
     "content/topics/sd/contract-testing.js",
