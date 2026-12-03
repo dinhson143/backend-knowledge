@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["`Index Only Scan`", "Đủ cột trong index, khỏi đọc heap", "`Heap Fetches` cao"],
-        why: "Page chưa all-visible trong visibility map vẫn phải đọc heap (https://www.postgresql.org/docs/current/indexes-index-only-scans.html). VACUUM chậm là mất lợi thế.",
+        why: "Chỉ `Heap Fetches: 0` khi bảng được VACUUM đủ gần. Page chưa all-visible trong visibility map vẫn phải đọc heap (https://www.postgresql.org/docs/current/indexes-index-only-scans.html). VACUUM chậm là mất lợi thế.",
       },
       {
         cells: ["`Bitmap Heap Scan`", "Gom vị trí thành bitmap, đọc theo page", "Bitmap lossy, xem `Recheck Cond`"],
@@ -50,7 +50,7 @@ BK.topic({
       },
       {
         cells: ["`Sort`", "Sắp cho `ORDER BY`, `DISTINCT`, merge join", "`Sort Method` cho thấy dùng đĩa"],
-        why: "Index B-Tree có thứ tự thay được bước sort: `ORDER BY created_at DESC LIMIT 20` chỉ đọc 20 phần tử đầu.",
+        why: "`Sort Method: external merge Disk` hoặc `temp read/written` (có `BUFFERS`) là tín hiệu spill ra đĩa; nên giảm dữ liệu cần sắp trước khi tăng `work_mem` (https://www.postgresql.org/docs/current/using-explain.html). Index B-Tree có thứ tự thay được bước sort: `ORDER BY created_at DESC LIMIT 20` chỉ đọc 20 phần tử đầu.",
       },
     ],
   },
@@ -86,6 +86,47 @@ BK.topic({
   ],
   sections: [
     {
+      title: "Mẫu viết lại hay gặp",
+      intro: "Tám lỗi viết truy vấn làm planner đọc hoặc sắp xếp dư. Luôn so plan trước và sau khi sửa.",
+      table: {
+        head: ["Mẫu", "Cách sửa"],
+        rows: [
+          {
+            cells: ["Join hai bảng lớn trong `EXISTS`", "Lồng `EXISTS` để mỗi dòng bảng nhỏ chỉ probe một dòng."],
+            why: "Planner thường đổi `EXISTS` thành semi-join dừng ở dòng khớp đầu tiên, nhưng `EXISTS (a JOIN b)` có thể vẫn hash join hai bảng lớn. Hiệu quả tuỳ plan nên phải đo bằng `EXPLAIN (ANALYZE, BUFFERS)`.",
+          },
+          {
+            cells: ["`count(DISTINCT x)` khi unique đã đảm bảo một-một", "Đổi thành `count(*)` để bỏ bước sort."],
+            why: "`DISTINCT` trong aggregate phải sắp hoặc hash giá trị, và sort lớn tràn ra đĩa. Chỉ đổi khi unique constraint thật sự bảo đảm không trùng, và đẩy điều kiện xuống `WHERE` để partial index dùng được.",
+          },
+          {
+            cells: ["View join lại chính bảng gốc (self-join ẩn)", "Bỏ join khi cột gốc đã có giá trị cần."],
+            why: "View tính giá trị hiệu lực bằng subplan trên bảng lớn, rồi join với bảng gốc dễ thành nested loop hàng triệu vòng. Đọc plan sau khi view được mở rộng, không đọc câu SQL bên ngoài.",
+          },
+          {
+            cells: ["Phân trang `OFFSET` kèm join nhiều bảng", "Deferred join: lấy `LIMIT` khoá trước, rồi join chi tiết."],
+            why: "Subquery chọn đúng 25 khoá theo thứ tự index (không sort), rồi `LEFT JOIN` bảng chi tiết chỉ cho 25 dòng đó. Hợp với index dạng `(tenant_id, parent_id, created_at DESC, id)`.",
+          },
+          {
+            cells: ["`COUNT(*)` tổng cho mọi trang", "Cache chỉ filter ít giá trị; trang đầu rỗng thì total = 0."],
+            why: "Đếm trên bảng lớn phải quét nhiều dòng. Cache đếm hợp với filter như trạng thái; tìm kiếm tự do thì đếm thật. Offset 0 mà không có dòng nào thì bỏ query đếm thứ hai.",
+          },
+          {
+            cells: ["CTE gọi hàm đắt", "Dùng `MATERIALIZED` để hàm chạy đúng một lần."],
+            why: "Từ PostgreSQL 12, CTE không đệ quy và không side effect được tham chiếu một lần sẽ bị inline; tham chiếu nhiều lần thì mặc định materialize. `MATERIALIZED` ép tính một lần, `NOT MATERIALIZED` ép inline (https://www.postgresql.org/docs/current/queries-with.html).",
+          },
+          {
+            cells: ["`WHERE (? IS NULL OR col = ?)` cho mọi filter", "Dựng `WHERE` động, chỉ gồm filter có giá trị."],
+            why: "Điều kiện `OR` kiểu kitchen-sink làm planner khó chọn index cho từng tổ hợp filter. Câu SQL động chỉ chứa điều kiện thật, giá trị vẫn truyền bằng tham số bind để tránh SQL injection.",
+          },
+          {
+            cells: ["Tra ngược từ bảng con sang cha bằng seq scan", "Thêm index dẫn đầu bằng cột khoá join."],
+            why: "Join theo `(tenant_id, parent_id)` mà index không bắt đầu bằng các cột đó thì planner phải quét bảng con. `Rows Removed by Filter` lớn là dấu hiệu.",
+          },
+        ],
+      },
+    },
+    {
       title: "Quy trình sửa một truy vấn chậm",
       intro: "Năm bước nối tiếp: đo, lấy plan, tìm node đáng ngờ, sửa, xác nhận.",
       flow: true,
@@ -109,7 +150,10 @@ BK.topic({
       t: "Query chậm thì đừng trả lời “thêm index” ngay: đo bằng `pg_stat_statements`, xem plan, so ước lượng với thực tế, rồi sửa.",
       why: "Thêm index sai khi nguyên nhân là thống kê cũ, hàm bọc cột, N+1 hay OFFSET lớn.",
     },
-    "Gắn index với access pattern: feed 20 bài mới nhất của user → index `(user_id, created_at DESC)`, keyset pagination.",
+    {
+      t: "Đo trước và sau trên dữ liệu đủ lớn, lệch giống thật: ghi ms, buffers, temp blocks, và kiểm cả end-to-end.",
+      why: "Plan ở bảng vài nghìn dòng khác hẳn bảng vài triệu dòng, và lần chạy cold khác warm cache. Buffers ổn định hơn ms nên là số đáng so sánh.",
+    },
   ],
   cards: [
     [

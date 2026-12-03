@@ -45,16 +45,39 @@ BK.topic({
   },
   points: [
     {
-      t: "+ **Leftmost prefix** — `(Ho, Ten)` phục vụ `WHERE Ho=?` và `Ho=? AND Ten=?`, thường không phục vụ `WHERE Ten=?` (trừ engine có skip scan).",
+      t: "**Leftmost prefix** — `(Ho, Ten)` phục vụ `WHERE Ho=?` và `Ho=? AND Ten=?`, thường không phục vụ `WHERE Ten=?` (trừ engine có skip scan).",
       why: "Người tên “An” nằm rải rác dưới nhiều họ, không có đoạn liền nào để nhảy vào.",
     },
     {
-      t: "+ **Trade-off** — index tăng tốc đọc nhưng làm chậm ghi và tốn dung lượng.",
+      t: "**Trade-off** — index tăng tốc đọc nhưng làm chậm ghi và tốn dung lượng.",
       why: "Bảng có 5 index thì một lần ghi thành 6 lần ghi cấu trúc, đôi khi còn tách node B-Tree.",
     },
     {
-      t: "+ Index đặc biệt: **Geospatial** (PostGIS, Geohash, Quadtree), **Inverted index** (full-text search).",
+      t: "Index đặc biệt: **Geospatial** (PostGIS, Geohash, Quadtree), **Inverted index** (full-text search).",
       why: "B-Tree chỉ sắp một chiều, không trả lời được “trong bán kính 2km” hay “văn bản chứa từ X”.",
+    },
+  ],
+  sections: [
+    {
+      title: "Thiết kế index cho truy vấn thật",
+      points: [
+        {
+          t: "**Covering index** — `INCLUDE` cột chỉ để đọc cho `Index Only Scan`; partial index (`WHERE state = 'LOCKED'`) cho trạng thái hiếm.",
+          why: "Index-only scan chỉ khỏi đọc heap khi page đã all-visible trong visibility map, nên `Heap Fetches` giảm nhờ VACUUM (https://www.postgresql.org/docs/current/indexes-index-only-scans.html). Partial index nhỏ vì chỉ chứa dòng thoả predicate.",
+        },
+        {
+          t: "**Cột trong `INCLUDE` làm mất deduplication** — index có `INCLUDE` không dùng được B-Tree deduplication.",
+          why: "Từ PostgreSQL 13, B-Tree gộp các key trùng thành posting list nên cột ít giá trị khác nhau nén rất nhỏ; index có `INCLUDE` thì không bao giờ dùng được (https://www.postgresql.org/docs/current/btree.html). Cột ít phân tán nên nằm trong key, đừng đưa cột gần unique (như id dòng) vào `INCLUDE` nếu chỉ để cho tiện.",
+        },
+        {
+          t: "**Dọn index thừa và trùng** — mỗi index là thuế ghi, nên bỏ index trùng khoá hay không còn được dùng.",
+          why: "Hai index giống nhau làm mỗi lần ghi tốn gấp đôi. Tìm index trùng bằng truy vấn `pg_index` và index không dùng bằng `idx_scan = 0` trong `pg_stat_user_indexes` (https://www.postgresql.org/docs/current/monitoring-stats.html); kiểm lại thống kê đủ lâu trước khi xoá.",
+        },
+        {
+          t: "**Khoá join cần index dẫn đầu** — tra ngược từ bảng con sang cha cần index bắt đầu bằng cột join.",
+          why: "Thiếu nó, planner seq scan bảng con cho mỗi lần tra. Index `(tenant_id, parent_id)` phục vụ tra theo cặp này, và theo `tenant_id` đứng một mình theo leftmost prefix.",
+        },
+      ],
     },
   ],
   diagrams: [

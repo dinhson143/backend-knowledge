@@ -48,6 +48,16 @@ BK.topic({
       },
     },
   ],
+  points: [
+    {
+      t: "**Substring trong Postgres** — `pg_trgm` với GIN `gin_trgm_ops` phục vụ `LIKE '%x%'` và `ILIKE` khi chưa cần Elasticsearch.",
+      why: "Index tách chuỗi thành trigram nên pattern không cần neo đầu. Pattern quá ngắn không trích được trigram sẽ thoái hoá thành quét cả index (https://www.postgresql.org/docs/current/pgtrgm.html). Index nhiều cột kiểu `(tenant_id, col gin_trgm_ops)` cần extension `btree_gin` cho cột thường.",
+    },
+    {
+      t: "**Chặn kết quả bùng nổ** — từ khoá phổ biến có thể khớp hàng triệu dòng và gây timeout.",
+      why: "Đặt `LIMIT` ứng viên cho mỗi nhánh (vài trăm đến 1000) rồi mới xếp hạng; nhánh khớp chính xác tách riêng, lấy trước với `LIMIT 1`. Cần xếp hạng, stemming hay fuzzy thì chuyển sang Elasticsearch.",
+    },
+  ],
   cards: [
     [
       "Inverted index là gì?",
