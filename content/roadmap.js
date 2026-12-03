@@ -22,7 +22,7 @@ window.ROADMAP = [
   { id: "s1", title: "Nền móng", goal: "Học xong bạn trình bày được một bài theo khung 6 bước và chọn giao thức, API, database cho bài đơn giản.",
     parts: [
       { id: "s1.frame", title: "Khung trả lời", topics: ["delivery", "numbers", "capacity-estimation"] },
-      { id: "s1.io", title: "Networking & API", topics: ["networking", "api-design", "lb-gateway-cdn", "auth", "authz-models", "rate-limiting"] },
+      { id: "s1.io", title: "Networking & API", topics: ["networking", "api-design", "lb-gateway-cdn", "forward-reverse-proxy", "auth", "authz-models", "rate-limiting"] },
       { id: "s1.data", title: "Database", topics: ["data-modeling", "core-db", "indexing", "db-isolation-anomalies", "nosql-data-modeling"] },
       { id: "s1.scale", title: "Scalability & Availability", topics: ["horizontal-scaling", "availability-redundancy"] },
       { id: "s1.db-deep", title: "Đào sâu: Database Internals", optional: true, topics: ["db-query-tuning", "db-join-algorithms", "db-sql-handwriting", "storage-engines", "db-mvcc", "postgresql"] },
@@ -30,13 +30,13 @@ window.ROADMAP = [
   { id: "s2", title: "Scale dữ liệu", goal: "Học xong bạn biết khi nào một database không đủ, mở rộng bằng cache, shard, replica và nói rõ consistency model.",
     parts: [
       { id: "s2.cache", title: "Caching", topics: ["caching", "dist-cache", "cdn-cache-ops"] },
-      { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "id-generation"] },
+      { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "partition-rebalancing", "id-generation"] },
       { id: "s2.tenant", title: "Multi-tenant", topics: ["multi-tenant-isolation", "tenant-quota-fairness"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "multi-region"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "gossip-failure-detection", "time-ordering", "crdt-conflict-resolution"] },
       { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra"] },
-      { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "pattern-scaling-writes"] },
+      { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "fan-out-timeline", "pattern-scaling-writes"] },
     ] },
   { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy, xử lý contention giữa nhiều máy và điều phối quy trình nhiều bước.",
     parts: [
