@@ -396,6 +396,7 @@
     "content/topics/py/py-profiling.js",
     "content/topics/py/py-performance.js",
     "content/topics/py/py-wsgi-asgi.js",
+    "content/topics/py/py-pydantic.js",
     "content/topics/py/py-fastapi.js",
     "content/topics/py/py-http-client.js",
     "content/topics/py/py-logging-config.js",

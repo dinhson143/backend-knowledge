@@ -118,7 +118,7 @@ BK.topic({
       points: [
         {
           t: "**Lax mode mặc định** — `\"3\"` thành `3`. `strict=True` thì báo `int_type`.",
-          why: "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/. Nhờ lax mode, `?page=2` thành `int` mà không cần code.",
+          why: "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/. Nhờ lax mode, `?page=2` thành `int` mà không cần code. Strict mode và validator mode: xem Pydantic v2: Validators & Serialization.",
         },
         "**Đổi tên v1 → v2** — `model_validate`, `model_dump`, `model_dump_json`, `field_validator`, `model_validator`, `model_config`, `from_attributes` (https://pydantic.dev/docs/validation/latest/get-started/migration/).",
       ],
