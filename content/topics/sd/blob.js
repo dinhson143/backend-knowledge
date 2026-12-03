@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Durability", "Mất đĩa hay server không mất dữ liệu, nhờ replication và erasure coding."],
-            why: "S3 công bố 11 số 9. Ví dụ erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x.",
+            why: "S3 công bố 11 số 9. Ví dụ erasure coding 10 data + 4 parity chịu mất 4 mảnh bất kỳ, tốn ~1.4x thay vì 3x. Xem Erasure Coding & Durability.",
           },
           {
             cells: ["Scalability", "Namespace phẳng theo key, chia partition theo prefix, không JOIN hay index toàn cục."],
