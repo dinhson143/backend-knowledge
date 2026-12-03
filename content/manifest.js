@@ -350,6 +350,7 @@
     "content/topics/py/py-performance.js",
     "content/topics/py/py-wsgi-asgi.js",
     "content/topics/py/py-fastapi.js",
+    "content/topics/py/py-http-client.js",
     "content/topics/py/py-django.js",
     "content/topics/py/py-sqlalchemy.js",
     "content/topics/py/py-task-queues.js",
