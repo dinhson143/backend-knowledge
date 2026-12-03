@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Viết problem statement** — mong đợi gì, thấy gì, từ lúc nào, ai bị ảnh hưởng, có tái hiện được không.",
-          why: "Brendan Gregg đặt các câu hỏi: đã từng chạy tốt chưa, gần đây đổi gì về phần mềm, phần cứng hay tải, đo được bằng latency không, chỉ mình bị hay cả người khác (https://www.brendangregg.com/methodology.html). Google SRE cũng đòi báo cáo nêu hành vi mong đợi, hành vi thực tế và cách tái hiện.",
+          why: "Brendan Gregg đặt các câu hỏi: đã từng chạy tốt chưa, gần đây đổi gì về phần mềm, phần cứng hay tải, đo được bằng latency không, chỉ mình bị hay cả người khác (https://www.brendangregg.com/methodology.html). Google SRE cũng đòi báo cáo nêu hành vi mong đợi, hành vi thực tế và cách tái hiện (https://sre.google/sre-book/effective-troubleshooting/).",
         },
         {
           t: "**Triage** — đánh giá mức ảnh hưởng; nặng thì ưu tiên cho hệ thống chạy lại, giữ log làm bằng chứng.",
