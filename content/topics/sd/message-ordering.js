@@ -78,7 +78,7 @@ BK.topic({
     },
     {
       t: "**Resequencer** — bộ lọc có state giữ message tới sớm trong buffer tới khi đủ chuỗi rồi mới phát.",
-      why: "Enterprise Integration Patterns mô tả resequencer gom và sắp lại message, rồi phát ra kênh giữ thứ tự (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html). Trang EIP không nói chuyện message mất; suy ra: cần sequence liên tục, trần buffer và timeout, nếu không buffer chờ mãi.",
+      why: "Enterprise Integration Patterns mô tả resequencer gom và sắp lại message, rồi phát ra kênh giữ thứ tự (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html). Suy ra: cần sequence liên tục, trần buffer và timeout, nếu không buffer chờ mãi.",
     },
     {
       t: "**Thứ tự giữa hai entity** — broker không giữ; `PaymentCaptured` và `OrderCreated` khác key có thể đảo nhau.",
