@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-architecture"],
   tldr: {
     t: "TDD: test trước, code sau (Red → Green → Refactor). BDD, ATDD kiểm chứng **hành vi** và tiêu chí nghiệm thu. DDD là cách **thiết kế mô hình nghiệp vụ**.",
-    why: "Chúng xếp lớp được, không thay nhau. TDD, BDD, ATDD khác ở mức được kiểm chứng trước; DDD trả lời câu khác: mô hình nghiệp vụ trông thế nào.",
+    why: "Chúng xếp lớp được, không thay nhau. TDD, BDD, ATDD khác ở mức được kiểm chứng trước; DDD trả lời câu khác: mô hình nghiệp vụ trông thế nào. Vòng TDD: https://martinfowler.com/bliki/TestDrivenDevelopment.html",
   },
   story: {
     problem: "Test viết sau code thì bám code có sẵn, sót edge case; yêu cầu mơ hồ thì làm sai ý business.",
@@ -65,7 +65,7 @@ BK.topic({
           "Cần contract broker và kỷ luật",
           "Microservices nhiều team",
         ],
-        why: "Đổi một field consumer cần là đỏ trong CI của provider, trước khi deploy.",
+        why: "Đổi một field consumer cần là đỏ trong CI của provider, trước khi deploy. Xem Contract Testing.",
       },
       {
         cells: [
@@ -91,10 +91,7 @@ BK.topic({
           t: "**DDD + Hexagonal/Clean**: DDD cho biết domain có gì; Hexagonal/Clean cho biết đặt nó ở đâu để không dính hạ tầng.",
           why: "Domain chỉ giữ thuần khi kiến trúc chặn nó import hạ tầng.",
         },
-        {
-          t: "**Testing pyramid**: nhiều unit test, ít integration test, rất ít E2E (chậm, dễ flaky).",
-          why: "Unit test chạy mili-giây và hỏng vì một lý do. E2E chạy vài giây tới vài phút và hỏng vì mạng, dữ liệu, timing.",
-        },
+        "**Testing pyramid**: nhiều unit test, ít integration, rất ít E2E. Xem Kiểm thử căn bản.",
       ],
     },
     {
@@ -154,7 +151,7 @@ BK.topic({
               "XP (Extreme Programming)",
               "Gói thực hành gồm TDD, pair programming, CI, refactor liên tục, release nhỏ.",
             ],
-            why: "XP là nơi TDD và CI xuất phát. Các thực hành của XP củng cố nhau: test tự động cho phép refactor liên tục, CI giữ release nhỏ an toàn.",
+            why: "XP phổ biến TDD và CI như thực hành hằng ngày. Các thực hành củng cố nhau: test tự động cho phép refactor liên tục, CI giữ release nhỏ an toàn.",
           },
           {
             cells: [
@@ -166,9 +163,9 @@ BK.topic({
           {
             cells: [
               "Trunk-based development",
-              "Merge vào nhánh chính nhiều lần mỗi ngày, ẩn tính năng dở bằng feature flag.",
+              "Merge vào nhánh chính ít nhất mỗi ngày một lần, ẩn tính năng dở bằng feature flag.",
             ],
-            why: "Nhánh chính luôn deploy được; nhánh sống lâu thì merge conflict lớn.",
+            why: "Nhánh chính luôn deploy được; nhánh sống lâu thì merge conflict lớn (https://dora.dev/capabilities/trunk-based-development/).",
           },
         ],
       },
