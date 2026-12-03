@@ -40,7 +40,7 @@ BK.topic({
   points: [
     {
       t: "**Effective level** — logger không đặt level thì dùng level của tổ tiên gần nhất có đặt.",
-      why: "Logger mới có level `NOTSET` (0); `getEffectiveLevel()` tra lên cây tới logger có level rõ ràng, root luôn có level, mặc định `WARNING` (https://docs.python.org/3/howto/logging.html).",
+      why: "Logger chưa đặt level có `level` bằng 0 (`NOTSET`, xem output `0 20` bên dưới); `getEffectiveLevel()` tra lên cây tới logger có level rõ ràng, root luôn có level, mặc định `WARNING` (https://docs.python.org/3/howto/logging.html).",
     },
     {
       t: "**Hai cửa lọc theo level** — logger lọc trước khi chuyển record cho handler, rồi từng handler lọc lại theo level của nó.",

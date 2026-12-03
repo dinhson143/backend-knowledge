@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Lifespan một lần mỗi process**, chỉ cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/events/).",
-          why: "Client HTTP gọi API ngoài cũng nên mở một lần ở lifespan để mọi request dùng chung pool. Xem HTTP Client: httpx, Pool & Timeout.",
+          why: "Client HTTP dùng chung cho mọi request cũng mở ở đây: xem HTTP Client: httpx, Pool & Timeout.",
         },
       ],
     },

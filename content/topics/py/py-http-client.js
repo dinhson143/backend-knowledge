@@ -23,7 +23,7 @@ BK.topic({
       ["connect", "Mở được socket tới host.", "`ConnectTimeout`"],
       {
         cells: ["read", "Nhận được một chunk dữ liệu.", "`ReadTimeout`"],
-        why: "Tính cho từng chunk, không cho cả response (https://www.python-httpx.org/advanced/timeouts/). Server nhỏ giọt từng chunk thì request kéo dài mãi; cần hạn tổng thì bọc bằng `asyncio.timeout()`.",
+        why: "Tính cho từng chunk, không cho cả response (https://www.python-httpx.org/advanced/timeouts/). Server nhỏ giọt từng chunk thì request kéo dài mãi; cần hạn tổng thì bọc bằng `asyncio.timeout()` (https://docs.python.org/3/library/asyncio-task.html).",
       },
       ["write", "Gửi được một chunk dữ liệu.", "`WriteTimeout`"],
       {
@@ -43,7 +43,7 @@ BK.topic({
     },
     {
       t: "**Không tạo client mỗi request** — dùng một client theo scope hoặc một client toàn cục, mở bằng `async with` hoặc đóng bằng `aclose()`.",
-      why: "Docs khuyên không tạo nhiều client để được lợi từ connection pooling (https://www.python-httpx.org/async/). Trong FastAPI, mở client ở `lifespan` và đóng khi app tắt. Xem FastAPI in Depth.",
+      why: "Docs khuyên không tạo nhiều client để được lợi từ connection pooling (https://www.python-httpx.org/async/). Quy ước thực hành trong FastAPI: mở client ở `lifespan`, đóng khi app tắt. Xem FastAPI in Depth.",
     },
     {
       t: "**`retries` chỉ cho lỗi kết nối** — transport thử lại `ConnectError`, `ConnectTimeout`, không thử lại read timeout hay 503.",
