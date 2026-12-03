@@ -56,7 +56,7 @@ BK.topic({
             why: "Mỗi truy vấn dài L sinh L tiền tố, nên đặt trần độ dài tiền tố để bảng không phình. Khối code dưới dựng đúng bảng này.",
           },
           {
-            cells: ["Redis sorted set với `BYLEX`", "`ZRANGE key [pre \"[pre\\xff\" BYLEX LIMIT 0 k`.", "Cần thêm, xoá từ ngay lập tức.", "Chỉ theo thứ tự từ điển, không theo tần suất."],
+            cells: ["Redis sorted set với `BYLEX`", "`ZRANGE key [tiền_tố + BYLEX LIMIT 0 k`, bỏ mục không khớp.", "Cần thêm, xoá từ ngay lập tức.", "Chỉ theo thứ tự từ điển, không theo tần suất."],
             why: "`BYLEX` chỉ đúng khi mọi phần tử cùng score, độ phức tạp O(log N + M). Chuỗi so theo byte nên UTF-8 không theo thứ tự từ điển tự nhiên (https://redis.io/docs/latest/commands/zrange/).",
           },
           {

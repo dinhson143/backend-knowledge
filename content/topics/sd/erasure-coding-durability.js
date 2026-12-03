@@ -3,7 +3,7 @@ BK.topic({
   track: "sd",
   section: "sd-tech",
   title: "Erasure Coding & Durability",
-  goal: "Chọn replication hay erasure coding theo dung lượng, số lỗi chịu được và đọc đúng số 9",
+  goal: "Chọn replication hay erasure coding theo dung lượng và độ bền; hiểu số 9 durability",
   needs: ["blob", "replication"],
   tldr: {
     t: "**Erasure coding** chia object thành k mảnh data, tính thêm m mảnh parity; còn đủ k mảnh là dựng lại được. Chịu lỗi như replication mà tốn ít đĩa hơn nhiều.",
@@ -21,8 +21,8 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Chia** — object được cắt thành k mảnh data bằng nhau; mảnh cuối được đệm cho đủ cỡ.",
-          why: "HDFS gọi đơn vị cắt là cell; mọi policy dựng sẵn đều có cell 1024k, như `RS-6-3-1024k` (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html).",
+          t: "**Chia** — object được cắt thành k phần data, mỗi phần sẽ nằm trên một máy khác nhau.",
+          why: "HDFS cắt file thành các striping cell rải qua các block của một block group. Tên policy gồm codec, số block data, số block parity và cỡ cell, như `RS-6-3-1024k` (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html).",
         },
         {
           t: "**Tính parity** — encoder như Reed-Solomon tính m mảnh parity từ k mảnh data.",
@@ -86,7 +86,7 @@ BK.topic({
           ["print(recovered + chunks[1])", "b'hello world!'"],
           "",
           "for name, k, m in [(\"3 bản sao\", 1, 2), (\"RS 6+3\", 6, 3), (\"RS 10+4\", 10, 4), (\"17+3\", 17, 3)]:",
-          ["    print(name, round((k + m) / k, 2), \"x, chịu mất\", m)", "3.0x, 1.5x, 1.4x, 1.18x"],
+          ["    print(name, round((k + m) / k, 2), \"x, chịu mất\", m)", "Hệ số 3.0, 1.5, 1.4, 1.18; chịu mất 2, 3, 4, 3."],
           "",
           ["objects, annual_loss = 10_000_000, 1e-11", "11 số 9 tức xác suất mất mỗi object mỗi năm là 1e-11."],
           ["print(round(1 / (objects * annual_loss)))", "10000: kỳ vọng mất một object mỗi 10.000 năm"],
@@ -125,7 +125,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi \"S3 lưu thế nào mà bền\" thì nói ba ý: erasure coding, trải qua nhiều zone, kiểm checksum và sửa nền.",
+    "Được hỏi object storage bền nhờ đâu thì nói ba ý: parity hoặc bản sao, trải qua nhiều zone, kiểm checksum và sửa nền.",
     "Nhắc ngay durability không chống xoá nhầm: versioning và backup là lớp riêng.",
   ],
   cards: [

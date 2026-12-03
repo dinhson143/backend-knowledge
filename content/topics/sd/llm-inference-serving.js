@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ml-serving"],
   tldr: {
     t: "LLM sinh câu trả lời qua hai pha: **prefill** xử lý cả prompt một lượt, **decode** sinh từng token. **KV cache** quyết định số chuỗi chạy cùng lúc trên một GPU.",
-    why: "Prefill nặng tính toán vì xử lý song song mọi token của prompt; decode nặng bộ nhớ vì mỗi bước chỉ xử lý một token mỗi chuỗi (Sarathi-Serve, https://arxiv.org/abs/2403.02310). KV cache lưu key và value của token cũ thay vì tính lại ở mỗi bước, nên lớn dần theo độ dài chuỗi (https://huggingface.co/docs/transformers/main/en/llm_optims).",
+    why: "Prefill nặng tính toán vì xử lý song song mọi token của prompt; decode nặng bộ nhớ vì mỗi bước chỉ xử lý một token mỗi chuỗi (Sarathi-Serve, https://arxiv.org/html/2403.02310). KV cache lưu key và value của token cũ thay vì tính lại ở mỗi bước, nên lớn dần theo độ dài chuỗi (https://huggingface.co/docs/transformers/main/en/llm_optims).",
   },
   story: {
     problem: "Gọi model từng request một thì GPU rảnh phần lớn thời gian; gom batch cố định thì chuỗi ngắn phải chờ chuỗi dài.",
@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**Prefill** — engine xử lý cả prompt trong một lượt, ghi key và value của mọi token vào KV cache, rồi ra token đầu.",
-          why: "Mọi token của prompt được xử lý song song nên pha này nặng tính toán (https://arxiv.org/abs/2403.02310). Prompt càng dài thì TTFT càng lớn (https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html).",
+          why: "Mọi token của prompt được xử lý song song nên pha này nặng tính toán (https://arxiv.org/html/2403.02310). Prompt càng dài thì TTFT càng lớn (https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html).",
         },
         {
           t: "**Decode** — mỗi bước sinh đúng một token cho mỗi chuỗi trong batch, đọc lại KV cache của chuỗi đó.",
@@ -139,7 +139,7 @@ BK.topic({
         },
         {
           t: "**Chunked prefill**: engine xếp decode trước, prefill lấp ngân sách token còn lại và bị chia khúc nếu không vừa.",
-          why: "Prefill dài chạy liền một mạch làm các chuỗi đang decode đứng chờ, Sarathi-Serve gọi là generation stall (https://arxiv.org/abs/2403.02310). vLLM V1 bật chunked prefill mặc định khi có thể (https://docs.vllm.ai/en/latest/configuration/optimization.html).",
+          why: "Prefill dài chạy liền một mạch làm các chuỗi đang decode đứng chờ, Sarathi-Serve gọi là generation stall (https://arxiv.org/html/2403.02310). vLLM V1 bật chunked prefill mặc định khi có thể (https://docs.vllm.ai/en/latest/configuration/optimization.html).",
         },
         {
           t: "**`max_num_batched_tokens`** nhỏ giữ ITL thấp; lớn thì TTFT và throughput tốt hơn.",
