@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["YAGNI (You Aren't Gonna Need It)", "Hành động: cắt tính năng \"có thể sau này cần\"."],
-        why: "Fowler dẫn số liệu: chỉ khoảng ⅓ tính năng cải thiện được chỉ số nó nhắm tới (https://martinfowler.com/bliki/Yagni.html). Tới lúc dùng thì yêu cầu thường đã khác.",
+        why: "Fowler dẫn nghiên cứu của Kohavi: chỉ khoảng ⅓ ý tưởng cải thiện được chỉ số nó nhắm tới (https://martinfowler.com/bliki/Yagni.html). YAGNI chỉ áp cho tính năng đoán trước, không áp cho refactor hay việc làm code dễ sửa.",
       },
       {
         cells: ["DRY (Don't Repeat Yourself)", "Logic lặp ở nhiều chỗ thì gom về một chỗ."],
@@ -42,10 +42,10 @@ BK.topic({
   points: [
     {
       t: "**LoD không cấm fluent chain** trả về cùng object, như `builder.setName(\"John\").build()`.",
-      why: "Mỗi lời gọi trả về chính `builder`, nên caller vẫn chỉ nói chuyện với một object. Ví dụ đầy đủ: `builder.setName(\"John\").setAge(30).build()`.",
+      why: "Mỗi lời gọi trả về chính `builder`, nên caller vẫn chỉ nói chuyện với một object và không phụ thuộc cấu trúc bên trong của object khác.",
     },
     {
-      t: "+ **DRY là trùng tri thức, không phải trùng chữ**; gộp mã chỉ giống bề ngoài thì hại.",
+      t: "**DRY là trùng tri thức, không phải trùng chữ**; gộp mã chỉ giống bề ngoài thì hại.",
       why: "`validateUserAge()` và `validateProductStock()` trông giống nhưng đổi theo hai bộ quy tắc khác nhau. Gộp lại thì sửa bên này phải thêm cờ `if` cho bên kia.",
     },
   ],
