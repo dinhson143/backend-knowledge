@@ -159,7 +159,7 @@ BK.topic({
           },
           {
             cells: ["State pattern", "Mỗi trạng thái xử lý method khác nhau", "Máy bán hàng, thang máy"],
-            why: "Mỗi trạng thái là một class implement cùng interface, thay chuỗi `if` trong từng method. Xem `patterns-gof` và mô phỏng máy bán hàng.",
+            why: "Mỗi trạng thái là một class implement cùng interface, thay chuỗi `if` trong từng method. Xem `patterns-gof` và mô phỏng máy bán hàng; lời giải đầy đủ: xem Vending Machine: lời giải LLD.",
           },
         ],
       },
