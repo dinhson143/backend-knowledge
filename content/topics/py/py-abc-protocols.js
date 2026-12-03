@@ -43,7 +43,7 @@ BK.topic({
     },
     {
       t: "**Duck typing là mặc định** — `len()` gọi được trên mọi object có `__len__`.",
-      why: "Python không kiểm kiểu lúc gọi mà chỉ tra method trên object, nên không cần kế thừa chung. Glossary khuyên dùng EAFP (cứ gọi rồi bắt lỗi) thay vì `type()` hay `isinstance` (https://docs.python.org/3/glossary.html).",
+      why: "Python không kiểm kiểu lúc gọi mà chỉ tra method trên object, nên không cần kế thừa chung. Glossary mô tả duck typing dùng `hasattr()` hoặc EAFP (cứ gọi rồi bắt lỗi) thay vì kiểm `type()` hay `isinstance` (https://docs.python.org/3/glossary.html).",
     },
   ],
   sections: [
@@ -106,7 +106,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi ABC khác Protocol: ABC kiểm khi chạy và buộc kế thừa; Protocol kiểm tĩnh theo cấu trúc, không cần kế thừa.",
     "Viết repository, gateway cho DI thì Protocol đủ: fake trong test không cần kế thừa class thật.",
   ],
   cards: [

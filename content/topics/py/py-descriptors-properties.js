@@ -144,7 +144,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi `property` chạy thế nào: nói nó là data descriptor đặt trên class, nên thắng `__dict__` của instance.",
     "Chỉ thêm `__slots__` khi đã đo thấy hàng triệu object nhỏ chiếm bộ nhớ; nó chặn gán attribute động.",
   ],
   cards: [
