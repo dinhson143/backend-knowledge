@@ -215,6 +215,7 @@
     "content/topics/dsa/dsa-trie.js",
     "content/topics/dsa/dsa-two-pointers.js",
     "content/topics/dsa/dsa-sliding-window.js",
+    "content/topics/dsa/dsa-prefix-sum.js",
     "content/topics/dsa/dsa-sorting.js",
     "content/topics/dsa/dsa-binary-search-answer.js",
     "content/topics/dsa/dsa-intervals.js",
