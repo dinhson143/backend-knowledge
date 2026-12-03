@@ -27,10 +27,10 @@ BK.problem({
     },
     {
       t: "Quy mô giả định: 10.000 kho, 100.000 mặt hàng, 10 triệu đơn mỗi ngày",
-      why: "Con số theo đề Hello Interview. Dữ liệu tồn kho nhỏ, cái khó là tải đọc và tranh chấp ở món sắp hết.",
+      why: "Dữ liệu tồn kho nhỏ, cái khó là tải đọc và tranh chấp ở món sắp hết.",
     },
   ],
-  capacity: "Giả định 10 triệu đơn/ngày, 5 món mỗi đơn, 20 lần xem hàng cho mỗi đơn, peak ×5. Đặt đơn: 10.000.000 / 86.400 ≈ 116 đơn/s, peak ≈ 580 đơn/s, tức ≈ 2.900 lệnh trừ tồn/s. Xem hàng: 200 triệu/ngày ≈ 2.300/s, peak ≈ 11.600/s. Tồn kho: 10.000 kho × 5.000 mặt hàng mỗi kho = 50 triệu dòng × ~100 byte ≈ 5 GB, vừa một database. ETA: bán kính 10 km phủ khoảng 314 km², với ô H3 độ phân giải 8 (~0,74 km²) là ~425 ô mỗi kho; 10.000 kho × 425 ≈ 4,25 triệu cặp (kho, ô), mỗi request ma trận 625 phần tử nên ≈ 6.800 request cho một lần làm mới.",
+  capacity: "Giả định 10 triệu đơn/ngày, 5 món mỗi đơn, 20 lần xem hàng cho mỗi đơn, peak ×5, mỗi kho bán 5.000 mặt hàng, mỗi dòng tồn ~100 byte, bán kính giao 10 km. Đặt đơn: 10.000.000 / 86.400 ≈ 116 đơn/s, peak ≈ 580 đơn/s, tức ≈ 2.900 lệnh trừ tồn/s. Xem hàng: 200 triệu/ngày ≈ 2.300/s, peak ≈ 11.600/s. Tồn kho: 10.000 kho × 5.000 mặt hàng mỗi kho = 50 triệu dòng × ~100 byte ≈ 5 GB, vừa một database. ETA: bán kính 10 km phủ khoảng 314 km², với ô H3 độ phân giải 8 (~0,74 km²) là ~425 ô mỗi kho, tổng ≈ 4,25 triệu cặp (kho, ô). Ma trận tính theo origin × destination: một kho × 425 ô = 425 phần tử, dưới trần 625, nên một lần làm mới tốn ≈ 10.000 request.",
   entities: [
     "DistributionCenter (id, region, vị trí, giờ mở)",
     "Item (id, tên, giá)",
@@ -49,7 +49,7 @@ BK.problem({
     "**Cell → DC** tính sẵn ô H3 nào được kho nào giao tới kèm thời gian đi đường, nên đường đọc không gọi API bản đồ.",
     "**Availability API** cộng tồn của các kho ứng viên từ **Inventory cache**, chịu được lệch vài giây.",
     "**Order Service** trừ tồn bằng UPDATE có điều kiện trong một transaction trên **Postgres leader**, nguồn sự thật duy nhất của tồn kho.",
-    "**Outbox + CDC** đẩy thay đổi tồn sang cache và đơn mới sang kho nhặt hàng sau khi transaction đã commit.",
+    "**Outbox + CDC** đẩy thay đổi tồn sang cache, và đơn đã thanh toán sang kho nhặt hàng, sau khi transaction đã commit.",
     "**Travel time job** làm mới ma trận thời gian đi đường theo lịch, tách khỏi request của khách.",
   ],
   hld: {
@@ -111,12 +111,14 @@ BK.problem({
               ["order", "client", "201 đơn #81, DC1", "ok"],
             ],
             set: { pg: "DC1 sữa: 0 · đơn #81" },
-            detail: "Đơn nhiều món thì trừ từng dòng theo thứ tự `(dc_id, item_id)`; một dòng trả 0 hàng là rollback cả đơn. Bản ghi outbox ghi cùng transaction.",
+            detail: "Đơn nhiều món thì trừ từng dòng theo thứ tự `(dc_id, item_id)`; một lệnh cập nhật 0 dòng là rollback cả đơn. Đơn ở `PENDING` giữ hàng tới khi thanh toán.",
           },
           {
-            note: "CDC đẩy tồn mới sang **cache** và đơn sang **kho**.",
+            note: "CDC đẩy tồn mới sang **cache**; thanh toán xong, đơn mới sang **kho**.",
             msgs: [
               ["pg", "cache", "DC1 sữa = 0", "ok"],
+              ["client", "order", "POST /orders/81/confirm"],
+              ["order", "pg", "PENDING → PAID + outbox", "ok"],
               ["pg", "dc", "đơn #81: nhặt hàng", "ok"],
             ],
             set: { cache: "DC1 sữa: 0", dc: "đang nhặt #81" },
@@ -172,7 +174,7 @@ BK.problem({
       why: {
         bad: "Hai request cùng đọc 1, cùng thấy đủ, cùng ghi 0: lost update và hai đơn cho một hộp sữa. Xem Dealing with Contention.",
         good: "Đúng nhưng tốn thêm một vòng đọc, và hai đơn khoá các dòng theo thứ tự khác nhau có thể deadlock.",
-        great: "Ở Read Committed, UPDATE thứ hai chờ rồi đánh giá lại `WHERE` trên dòng mới (https://www.postgresql.org/docs/current/transaction-iso.html). Khoá các dòng theo cùng thứ tự `(dc_id, item_id)` tránh deadlock (https://www.postgresql.org/docs/current/explicit-locking.html). Dòng nào trả 0 hàng thì rollback cả đơn.",
+        great: "Ở Read Committed, UPDATE thứ hai chờ rồi đánh giá lại `WHERE` trên dòng mới (https://www.postgresql.org/docs/current/transaction-iso.html). Khoá các dòng theo cùng thứ tự `(dc_id, item_id)` tránh deadlock (https://www.postgresql.org/docs/current/explicit-locking.html). Lệnh nào cập nhật 0 dòng thì rollback cả đơn.",
       },
     },
     {
@@ -194,7 +196,7 @@ BK.problem({
       why: {
         bad: "Đường đọc tranh tài nguyên với đường đặt đơn trên cùng leader, và peak làm cả hai chậm.",
         good: "Replica gánh được tải đọc nhưng lag không giới hạn trước, và mỗi request vẫn là một query cộng nhiều dòng. Xem Scaling Reads.",
-        great: "Hash `inv:{dc}` giữ tồn từng món; một `HMGET` mỗi kho ứng viên rồi cộng trong app. CDC cập nhật sau commit (xem Outbox & CDC). Cache lệch chỉ làm khách thấy sai vài giây, còn 409 ở bước đặt mới là câu trả lời đúng.",
+        great: "Hash `inv:{dc}` giữ tồn từng món; một `HMGET` mỗi kho ứng viên, O(N) theo số món hỏi (https://redis.io/docs/latest/commands/hmget/), rồi cộng trong app. CDC cập nhật sau commit (xem Outbox & CDC). Cache lệch chỉ làm khách thấy sai vài giây, còn 409 ở bước đặt mới là câu trả lời đúng.",
       },
     },
     {
@@ -204,12 +206,12 @@ BK.problem({
       great: "Ưu tiên một kho đủ hàng có ETA nhỏ nhất; chia kho chỉ trong cùng region để vẫn một transaction.",
       why: {
         bad: "Kho thứ hai cách thêm 6 phút vẫn có hàng mà khách bị từ chối, mất đơn vô ích.",
-        good: "Transaction thứ hai thất bại sau khi transaction đầu đã commit thì phải bù bằng saga, và hai shipper làm chi phí giao gấp đôi.",
-        great: "ETA = thời gian chờ nhặt (hàng đợi ở kho × thời gian nhặt trung bình) + thời gian đi đường. Region gom các kho cùng phục vụ một ô vào một partition, nên trừ tồn nhiều kho vẫn là một transaction. Xem Sharding & Partitioning.",
+        good: "Transaction thứ hai thất bại sau khi transaction đầu đã commit thì phải bù bằng compensating transaction của saga (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga). Hai shipper còn làm chi phí giao gấp đôi.",
+        great: "ETA = thời gian chờ nhặt (hàng đợi ở kho × thời gian nhặt trung bình) + thời gian đi đường. Shard theo region và gán mỗi ô cho kho của đúng một region, nên trừ tồn nhiều kho vẫn là một transaction trong một database. Xem Sharding & Partitioning.",
       },
     },
   ],
-  sims: ["seat", "outbox", "idem-retry", "cache-aside"],
+  sims: ["seat", "outbox", "idem-retry"],
   tiers: [
     {
       title: "Một database, bán đúng số hàng",
@@ -228,7 +230,7 @@ BK.problem({
       ],
     },
     {
-      title: "Hàng chục nghìn lượt xem mỗi giây",
+      title: "Hơn mười nghìn lượt xem mỗi giây",
       angle: "Tải đọc gấp khoảng 20 lần tải đặt đơn và tập trung vào giờ cao điểm.",
       points: [
         {
@@ -240,8 +242,8 @@ BK.problem({
           why: "Một `HMGET` mỗi kho ứng viên thay cho query cộng nhiều dòng. Đặt đơn vẫn kiểm trên leader nên cache lệch không gây bán quá tồn.",
         },
         {
-          t: "Partition tồn kho và đơn theo region.",
-          why: "Mỗi ô chỉ gán kho của một region, nên đơn nhiều kho vẫn nằm trong một partition và một transaction.",
+          t: "Shard tồn kho và đơn theo region, mỗi region một cụm Postgres.",
+          why: "Mỗi ô chỉ gán kho của một region, nên đơn nhiều kho vẫn nằm trong một database và một transaction.",
         },
       ],
     },
@@ -258,7 +260,7 @@ BK.problem({
           why: "Chuyển trạng thái có điều kiện và cộng tồn cùng transaction nên job chạy lặp vẫn chỉ trả một lần.",
         },
         {
-          t: "Outbox ghi cùng transaction với đơn để kho chắc chắn nhận đơn.",
+          t: "Thanh toán xong, outbox ghi cùng transaction chuyển `PAID` để kho chắc chắn nhận đơn.",
           why: "Commit rồi crash trước khi báo kho thì relay vẫn còn bản ghi để gửi lại. Kho xử lý theo `order_id` nên nhận trùng không sao.",
         },
         "Nhân viên nhặt báo thiếu hàng: trừ tồn về số thật, đổi món hoặc chuyển phần thiếu sang kho khác.",
@@ -289,7 +291,7 @@ BK.problem({
         },
         {
           t: "Chỉ làm mới cặp (kho, ô) có đơn, giãn lịch cho ô ít khách.",
-          why: "Làm mới toàn bộ ~4,25 triệu cặp tốn ~6.800 request mỗi lần; phần lớn ô hiếm khi có đơn.",
+          why: "Làm mới toàn bộ ~4,25 triệu cặp tốn ~10.000 request ma trận mỗi lần; phần lớn ô hiếm khi có đơn.",
         },
         {
           t: "Thêm kho mới: tính bảng ô → kho cho kho đó rồi mới mở bán.",
