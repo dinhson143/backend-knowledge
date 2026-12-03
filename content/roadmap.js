@@ -114,7 +114,7 @@ window.ROADMAP = [
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "dr-drill"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "signing-key-rotation"] },
     ] },
