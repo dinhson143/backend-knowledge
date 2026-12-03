@@ -56,7 +56,7 @@ BK.topic({
             cells: [
               "Karpenter",
               "Bạn cài (có sẵn trong Auto Mode)",
-              "Tạo node khít pod Pending, khoảng một phút",
+              "Tạo node vừa khít nhu cầu pod Pending",
             ],
             why: "Cluster Autoscaler chỉ tăng size node group có sẵn; Karpenter đọc yêu cầu pod rồi gọi EC2 Fleet API chọn instance. Nó cũng gom pod để xoá node thừa (consolidation).",
           },
@@ -73,7 +73,7 @@ BK.topic({
         rows: [
           {
             cells: ["Service `type: LoadBalancer`", "Tạo NLB qua AWS Load Balancer Controller"],
-            why: "Controller đọc Service, tạo NLB, đăng ký IP pod làm target (target type `ip`).",
+            why: "Controller đọc Service, tạo NLB, đăng ký IP pod làm target (target type `ip`). Traffic không qua NodePort và kube-proxy, nên health check phản ánh đúng từng pod.",
           },
           {
             cells: ["Ingress / Gateway", "Tạo ALB qua AWS Load Balancer Controller"],
@@ -88,7 +88,7 @@ BK.topic({
           },
           {
             cells: ["StatefulSet + PVC", "EBS qua CSI driver, gắn với 1 AZ"],
-            why: "Mỗi pod tên cố định (`db-0`) và PVC riêng đi theo. EBS nằm trong một AZ nên pod chỉ lên lại node cùng AZ.",
+            why: "EBS nằm trong một AZ nên pod chỉ lên lại node cùng AZ; không còn node AZ đó thì pod nằm Pending. Cần đa AZ thì dùng EFS hoặc dịch vụ managed (RDS, MSK).",
           },
         ],
       },
@@ -98,11 +98,7 @@ BK.topic({
       points: [
         {
           t: "**VPC CNI**: mỗi pod có IP thật trong VPC, nhưng **tốn IP** subnet và số pod/node giới hạn theo ENI.",
-          why: "`m5.large` tối đa 29 pod. Prefix delegation cấp cả khối /28 mỗi slot nên tăng mạnh mật độ pod.",
-        },
-        {
-          t: "**Ingress**: AWS Load Balancer Controller tạo ALB/NLB, target type `ip` đăng ký thẳng IP pod.",
-          why: "Traffic không qua NodePort và kube-proxy, health check phản ánh đúng từng pod.",
+          why: "`m5.large` tối đa 29 pod; chạm trần này thì pod Pending. Hết IP subnet thì CNI không cấp được IP và pod kẹt `ContainerCreating` với lỗi `failed to create pod sandbox` (https://repost.aws/knowledge-center/eks-failed-create-pod-sandbox). Prefix delegation cấp cả khối /28 mỗi slot nên tăng mạnh mật độ pod.",
         },
         {
           t: "**Hai lớp quyền**: IAM quyết ai gọi được API EKS; **RBAC** quyết ai làm gì trong cluster. Access Entries thay ConfigMap `aws-auth`.",
@@ -149,16 +145,6 @@ BK.topic({
         {
           t: "**Chi phí**: phí control plane + node; bin packing và Spot qua Karpenter có thể rẻ hơn ECS ở quy mô lớn.",
           why: "Spot giảm tới 90% so với on-demand (https://aws.amazon.com/ec2/spot/). Ở hàng trăm node, khoản này vượt xa phí control plane.",
-        },
-      ],
-    },
-    {
-      title: "Câu hỏi hay bị hỏi sâu",
-      points: [
-        "**Pod Pending** riêng trên EKS: hết IP subnet do VPC CNI. Nguyên nhân chung (requests, taint) xem Chạy ổn định trên Kubernetes.",
-        {
-          t: "**Stateful**: EBS chỉ gắn trong 1 AZ; cân nhắc EFS hoặc dịch vụ managed (RDS, MSK).",
-          why: "Pod lên node AZ khác sẽ không mount được và nằm Pending. EFS đa AZ; RDS tự lo HA.",
         },
       ],
     },
