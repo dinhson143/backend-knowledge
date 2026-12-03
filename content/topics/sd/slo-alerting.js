@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn SLI theo hành trình user, viết error budget policy và page theo burn rate hai cửa sổ",
   needs: ["observability", "oncall-toil"],
   tldr: {
-    t: "SLI là tỉ lệ **event tốt trên event hợp lệ**, đo theo hành trình user. Hết budget thì làm theo **policy đã ký trước**. Page khi **burn rate vượt ngưỡng ở cả hai cửa sổ**.",
+    t: "SLI là tỉ lệ **event tốt trên tổng event**, đo theo hành trình user. Hết budget thì làm theo **policy đã ký trước**. Page khi **burn rate vượt ngưỡng ở cả hai cửa sổ**.",
     why: "Định nghĩa SLI, SLO, error budget và ngưỡng 2%, 5%, 10%: xem Observability: log, metric, trace. Topic này lo phần còn thiếu: chọn SLI, viết policy, ráp alert và dọn alert ồn (https://sre.google/workbook/implementing-slos/, https://sre.google/workbook/alerting-on-slos/).",
   },
   story: {
@@ -33,8 +33,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**SLI là tỉ lệ** — event tốt chia event hợp lệ, chạy từ 0% đến 100%.",
-      why: "Dạng tỉ lệ giúp mọi SLI cùng thang đo và trừ thẳng vào error budget (https://sre.google/workbook/implementing-slos/). Định nghĩa event hợp lệ là quyết định của đội: request nào nằm ngoài phạm vi SLO thì không đáng trừ budget.",
+      t: "**SLI là tỉ lệ** — event tốt chia tổng event, chạy từ 0% đến 100%.",
+      why: "Dạng tỉ lệ giúp mọi SLI cùng thang đo và trừ thẳng vào error budget (https://sre.google/workbook/implementing-slos/). Đội tự quyết event nào được đếm; policy mẫu cho phép loại traffic ngoài phạm vi như load test (https://sre.google/workbook/error-budget-policy/).",
     },
     {
       t: "**Specification khác implementation** — specification nói user cần gì; implementation nói đo bằng metric nào, ở đâu.",
@@ -45,8 +45,8 @@ BK.topic({
       why: "Một ngưỡng duy nhất không thấy đuôi dài (https://sre.google/workbook/implementing-slos/). Bigtable từng đặt SLO trên latency trung bình trong khi 5% request chậm hơn hẳn, nên alert kêu liên tục mà vẫn bỏ sót lỗi user thật sự gặp (https://sre.google/sre-book/monitoring-distributed-systems/).",
     },
     {
-      t: "**Bắt đầu từ số đang đạt**, làm tròn cho dễ nhớ; đừng để số hiện tại thành trần của mục tiêu sau.",
-      why: "Hiệu năng hiện tại là điểm xuất phát hợp lý; SLI cũng nên chọn loại liên quan và rẻ để đo, rồi tinh chỉnh dần (https://sre.google/workbook/implementing-slos/). Suy luận: SLO chặt hơn mức đang đạt thì budget cạn ngay từ đầu, nên policy dừng release liên tục.",
+      t: "**Bắt đầu từ số đang đạt** khi chưa có căn cứ khác, rồi chỉnh dần theo thực tế.",
+      why: "Workbook coi hiệu năng hiện tại là điểm xuất phát được nếu có quy trình chỉnh lặp, nhưng cảnh báo nó có thể cho SLO chặt hơn mức user cần. SLI đầu tiên nên liên quan tới user, dễ đo và tốn ít công làm (https://sre.google/workbook/implementing-slos/).",
     },
     {
       t: "**Dependency lỗi vẫn tiêu budget** — critical dependency phải tin cậy ít nhất bằng journey dựa vào nó.",
@@ -73,7 +73,7 @@ BK.topic({
         },
         {
           t: "**Đặt ngưỡng và cửa sổ** — SLO trên cửa sổ trượt bốn tuần, kèm báo cáo tuần và quý.",
-          why: "Cửa sổ trượt phản ánh trải nghiệm user vì sự cố không biến mất khi sang tháng mới. Chọn số tuần chẵn để cửa sổ nào cũng có cùng số ngày cuối tuần. Cửa sổ theo lịch hợp lập kế hoạch nhưng khó đoán budget giữa kỳ (https://sre.google/workbook/implementing-slos/).",
+          why: "Cửa sổ trượt phản ánh trải nghiệm user vì sự cố không biến mất khi sang tháng mới. Chọn số tuần nguyên để cửa sổ nào cũng có cùng số ngày cuối tuần. Cửa sổ theo lịch hợp lập kế hoạch nhưng khó đoán budget giữa kỳ (https://sre.google/workbook/implementing-slos/).",
         },
         {
           t: "**Ký error budget policy** — product, dev và ops đồng ý trước sẽ làm gì khi hết budget.",
@@ -81,7 +81,7 @@ BK.topic({
         },
         {
           t: "**Gắn alert và runbook** — alert burn rate trên đúng SLI đó, annotation chứa link runbook.",
-          why: "Prometheus cho phép annotation chứa mô tả và link runbook, có template lấy giá trị label (https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/). Nội dung runbook: xem On-call, runbook & Toil.",
+          why: "Prometheus cho phép annotation chứa mô tả và link runbook, có template lấy giá trị label (https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/). Prometheus cũng khuyên alert link tới dashboard để dễ tìm thành phần hỏng (https://prometheus.io/docs/practices/alerting/). Nội dung runbook: xem On-call, runbook & Toil.",
         },
       ],
       table: {
@@ -142,8 +142,8 @@ BK.topic({
             why: "Lỗi 100% và lỗi 0.2% cùng phải chờ N phút; chỉ cần tỉ lệ lỗi thoáng về dưới ngưỡng là bộ đếm reset, nên lỗi chập chờn có thể không bao giờ kêu. Workbook không khuyên dùng duration trong alert theo SLO (https://sre.google/workbook/alerting-on-slos/).",
           },
           {
-            cells: ["Một burn rate, cửa sổ 1 giờ", "Burn rate 14.4 trên 1 giờ", "Burn rate 35 không bao giờ kêu; reset 58 phút."],
-            why: "Burn rate 35 đốt hết budget 30 ngày trong khoảng 20.5 giờ mà vẫn dưới ngưỡng page (https://sre.google/workbook/alerting-on-slos/).",
+            cells: ["Một burn rate, cửa sổ 1 giờ", "Burn rate 36 trên 1 giờ, tức 5% budget", "Burn rate 35 không bao giờ kêu; reset 58 phút."],
+            why: "Burn rate 35 đốt hết budget 30 ngày trong khoảng 20.5 giờ mà vẫn dưới ngưỡng 36 (https://sre.google/workbook/alerting-on-slos/).",
           },
           {
             cells: ["Nhiều burn rate", "2% trong 1 giờ, 5% trong 6 giờ; ticket 10% trong 3 ngày", "Nhiều tham số, phải chặn alert trùng, reset vẫn dài."],
@@ -195,7 +195,7 @@ BK.topic({
           why: "Cửa sổ 1 giờ xác nhận đã tiêu đủ budget đáng page; trung bình 5 phút rơi dưới ngưỡng 5 phút sau khi hết lỗi, nên vế `and` thành sai (https://sre.google/workbook/alerting-on-slos/). Mỗi cửa sổ là một recording rule riêng, tính sẵn để rule alert chạy nhẹ.",
         },
         {
-          t: "**Service ít traffic** — gộp service chung failure domain, thêm traffic tổng hợp, thêm retry ở client, hoặc nới SLO.",
+          t: "**Service ít traffic** — thêm traffic tổng hợp, gộp service liên quan, thêm retry ở client, hoặc nới SLO và cửa sổ.",
           why: "Với 10 request mỗi giờ, một request lỗi đã là 10% lỗi trong giờ đó và page ngay. Traffic tổng hợp có thể che lỗi của user thật; nới SLO là quyết định sản phẩm có ảnh hưởng rộng (https://sre.google/workbook/alerting-on-slos/).",
         },
         {
@@ -208,12 +208,8 @@ BK.topic({
       title: "Giảm alert ồn",
       points: [
         {
-          t: "**Page triệu chứng, cao trong stack** — latency chỉ page ở một điểm, gần user nhất.",
-          why: "Triệu chứng là \"cái gì hỏng\" như đang trả 500; nguyên nhân là \"vì sao\" như DB từ chối kết nối (https://sre.google/sre-book/monitoring-distributed-systems/). Thành phần dưới chậm mà latency của user vẫn ổn thì không đáng page (https://prometheus.io/docs/practices/alerting/).",
-        },
-        {
-          t: "**Lọc bằng bốn câu hỏi** — bỏ qua được không, user chắc bị ảnh hưởng không, có hành động được không, người khác đã bị page chưa.",
-          why: "Câu thứ ba kèm vế phụ: hành động đó chờ tới sáng được không. Page thường xuyên khiến người trực đọc lướt rồi bỏ qua, và page thật lạc trong nhiễu (https://sre.google/sre-book/monitoring-distributed-systems/).",
+          t: "**Lọc rule trước khi cho page** — bỏ qua được không, user chắc bị ảnh hưởng không, có hành động được không, người khác đã bị page chưa.",
+          why: "Câu hành động kèm vế phụ: việc đó chờ tới sáng được không. Page thường xuyên khiến người trực đọc lướt rồi bỏ qua, và page thật lạc trong nhiễu (https://sre.google/sre-book/monitoring-distributed-systems/). Latency chỉ page ở một điểm cao trong stack; thành phần dưới chậm mà user vẫn ổn thì không page (https://prometheus.io/docs/practices/alerting/).",
         },
         {
           t: "**Grouping và inhibition** — gộp alert cùng loại thành một thông báo; tắt alert con khi alert gốc đang kêu.",
@@ -228,10 +224,6 @@ BK.topic({
           why: "Không có nó, alert tắt ở lần đánh giá đầu tiên điều kiện sai, nên lỗi chập chờn tạo chuỗi firing rồi resolved (https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/).",
         },
         {
-          t: "**Alert dẫn tới chỗ điều tra** — annotation chứa link runbook và dashboard để thấy thành phần lỗi.",
-          why: "Prometheus khuyên alert link tới console liên quan để dễ tìm thành phần hỏng (https://prometheus.io/docs/practices/alerting/). Alert chỉ có tên và giá trị buộc người trực đoán lúc 3 giờ sáng.",
-        },
-        {
           t: "**Giám sát chính đường alert** — probe end-to-end đi từ Prometheus qua Alertmanager tới kênh nhận.",
           why: "Prometheus hay Alertmanager chết thì không alert nào kêu, và im lặng trông giống hệ khoẻ. Một kiểm tra theo triệu chứng xuyên suốt tốt hơn alert riêng cho từng thành phần (https://prometheus.io/docs/practices/alerting/).",
         },
@@ -239,7 +231,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi đặt SLO thì nêu journey, SLI dạng event tốt trên event hợp lệ, nơi đo, cửa sổ bốn tuần, policy.",
+    "Hỏi đặt SLO thì nêu journey, SLI dạng event tốt trên tổng event, nơi đo, cửa sổ bốn tuần, policy.",
     "Hỏi alert thì nói page khi burn rate 14.4 vượt ở cả cửa sổ 1 giờ và 5 phút, không dùng `for:`.",
   ],
   cards: [
@@ -253,7 +245,7 @@ BK.topic({
     ],
     [
       "Service 10 request mỗi giờ alert theo SLO thế nào?",
-      "Một lỗi đã là 10% lỗi giờ đó. Gộp service chung failure domain, thêm traffic tổng hợp, thêm retry ở client, hoặc nới SLO.",
+      "Một lỗi đã là 10% lỗi giờ đó. Thêm traffic tổng hợp, gộp service liên quan, thêm retry ở client, hoặc nới SLO và cửa sổ.",
     ],
   ],
 });
