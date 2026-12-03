@@ -111,6 +111,7 @@
     "content/topics/sd/linearizability.js",
     "content/topics/sd/crdt-conflict-resolution.js",
     "content/topics/sd/gossip-failure-detection.js",
+    "content/topics/sd/time-ordering.js",
     "content/topics/sd/dynamodb.js",
     "content/topics/sd/cassandra.js",
     "content/topics/sd/distributed-transactions.js",
