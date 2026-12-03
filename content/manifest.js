@@ -182,6 +182,7 @@
     "content/topics/beh/beh-star-stories.js",
     "content/topics/beh/beh-common-questions.js",
     "content/topics/beh/beh-project-deep-dive.js",
+    "content/topics/beh/beh-ai-questions.js",
     "content/topics/beh/beh-interview-process.js",
     "content/topics/beh/beh-self-intro.js",
     "content/topics/beh/beh-senior-signals.js",
