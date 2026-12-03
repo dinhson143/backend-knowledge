@@ -34,12 +34,16 @@ BK.topic({
         why: "Chỉ `no-store` cấm lưu hẳn (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.5). MDN khuyên đừng rải `no-store` mọi nơi vì mất cả back/forward cache của browser; mặc định nên là `no-cache, private`.",
       },
       {
-        cells: ["API công khai đổi vài phút một lần", "`s-maxage` ngắn kèm `stale-while-revalidate`"],
-        why: "`s-maxage` chỉ áp cho shared cache và đè `max-age` (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.10). Browser giữ `max-age` ngắn hoặc 0, CDN gánh phần lớn request.",
+        cells: ["API công khai đổi vài phút một lần", "`max-age` ngắn kèm `stale-while-revalidate`"],
+        why: "Ví dụ RFC 5861: `max-age=600, stale-while-revalidate=30` cho trả bản cũ thêm 30 giây trong lúc revalidate ở nền (https://www.rfc-editor.org/rfc/rfc5861#section-3.1). Đừng thay `max-age` bằng `s-maxage` ở đây: `s-maxage` cấm shared cache trả bản cũ chưa xác nhận (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4).",
+      },
+      {
+        cells: ["Muốn shared cache giữ khác browser", "`max-age` cho browser, `s-maxage` cho CDN và proxy"],
+        why: "`s-maxage` chỉ áp cho shared cache và đè `max-age`; nó kèm nghĩa `proxy-revalidate`, nên hết hạn là phải hỏi lại origin (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.10).",
       },
       {
         cells: ["Muốn CDN giữ lâu hơn mọi cache khác", "`CDN-Cache-Control` riêng, `Cache-Control` cho phần còn lại"],
-        why: "CDN hỗ trợ field này thì bỏ qua `Cache-Control` và `Expires` của response; browser vẫn theo `Cache-Control` (https://www.rfc-editor.org/rfc/rfc9213#section-2.2). Ví dụ trong RFC: `CDN-Cache-Control: max-age=600` cho CDN, `max-age=60` cho phần còn lại.",
+        why: "CDN hỗ trợ field này thì bỏ qua `Cache-Control` và `Expires` của response; browser vẫn theo `Cache-Control` (https://www.rfc-editor.org/rfc/rfc9213#section-2.2). Ví dụ trong RFC: `CDN-Cache-Control: max-age=600` cho CDN, `s-maxage=120` cho shared cache khác, `max-age=60` cho phần còn lại (https://www.rfc-editor.org/rfc/rfc9213#section-3.1).",
       },
     ],
   },
@@ -83,8 +87,8 @@ BK.topic({
             why: "RFC 9111 quy định bản lưu có `Vary` chứa `*` luôn trượt khi so (https://www.rfc-editor.org/rfc/rfc9111#section-4.1).",
           },
           {
-            cells: ["`Vary: User-Agent` hoặc `Cookie`", "Gần như mỗi user một bản, tỉ lệ hit về gần 0."],
-            why: "MDN khuyên tránh `Vary: User-Agent` vì số biến thể quá lớn, và với nội dung cá nhân thì dùng `private` thay vì `Vary` theo cookie (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching).",
+            cells: ["`Vary: User-Agent` hoặc `Cookie`", "Số biến thể rất lớn, tỉ lệ hit giảm mạnh."],
+            why: "MDN khuyên tránh `Vary: User-Agent` vì số biến thể quá lớn làm cơ hội dùng lại giảm mạnh, và với nội dung cá nhân thì dùng `private` thay vì `Vary` theo cookie (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching).",
           },
         ],
       },
