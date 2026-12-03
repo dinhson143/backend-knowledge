@@ -40,7 +40,7 @@ BK.topic({
           },
           {
             cells: ["Worker", "Làm việc, ghi tiến độ, xoá message", "Heartbeat gia hạn visibility timeout"],
-            why: "SQS mặc định ẩn message 30 giây; chưa xoá kịp thì message hiện lại cho worker khác. Gia hạn bằng `ChangeMessageVisibility`, tối đa 12 giờ (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).",
+            why: "Message chưa xoá trước khi hết visibility timeout thì hiện lại cho worker khác; worker gia hạn bằng `ChangeMessageVisibility` (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Mặc định và giới hạn: xem Message Queue.",
           },
           {
             cells: ["Báo trạng thái", "Poll, SSE hoặc webhook", "Xong thì `303` sang kết quả"],
@@ -96,12 +96,11 @@ BK.topic({
   ],
   tips: [
     "Vẽ API, bảng job, queue, worker, kho kết quả, rồi chỉ ra chỗ job chạy trùng và cách chặn.",
-    "Được hỏi worker chết giữa chừng: message hiện lại sau visibility timeout, worker khác làm lại, nên phải idempotent.",
   ],
   cards: [
     ["Vì sao xong job trả 303 thay vì 302?", "303 bắt client đổi sang GET để lấy kết quả. 302 có client gửi lại POST, tạo job trùng."],
     ["Heartbeat trong worker để làm gì?", "Gia hạn visibility timeout khi job còn chạy, để message không hiện lại cho worker khác giữa chừng."],
-    ["Khi nào job vào DLQ?", "Khi bị nhận quá maxReceiveCount lần mà chưa xoá, tức là retry nhiều lần vẫn lỗi."],
+    ["Huỷ job khi nó đã gửi email hay trừ tiền ở bước trước thì sao?", "Cờ huỷ chỉ dừng ở điểm kiểm tra kế tiếp; tác dụng phụ đã xảy ra cần bước bù, không tự hoàn tác."],
   ],
   related: ["long-task", "queue", "idem-retry"],
 });

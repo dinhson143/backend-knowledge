@@ -17,7 +17,7 @@ BK.topic({
     head: ["Tập dữ liệu", "Dùng để", "Lưu ý"],
     rows: [
       ["Training", "Model học tham số", "Điểm trên tập này không đáng tin"],
-      ["Validation", "Chỉnh siêu tham số, chọn model", "Dùng lặp nhiều thì bị khớp quá mức"],
+      ["Validation", "Chỉnh hyperparameter, chọn model", "Dùng lặp nhiều thì bị khớp quá mức"],
       {
         cells: ["Test", "Xác nhận một lần cuối", "Không dùng để chỉnh model"],
         why: "Dùng một test set càng nhiều lần thì model càng khớp riêng tập đó (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",
@@ -27,7 +27,7 @@ BK.topic({
   points: [
     {
       t: "**Overfitting**: model nhớ tập train quá sát nên dự đoán kém trên dữ liệu mới.",
-      why: "Dấu hiệu là loss train giảm trong khi loss validation tăng (https://developers.google.com/machine-learning/crash-course/overfitting/overfitting). Hai đường loss tách nhau là dấu hiệu rõ nhất; model khớp tốt thì hai đường có hình dạng giống nhau.",
+      why: "Dấu hiệu: loss train giảm hoặc đứng yên trong khi loss validation tăng; model khớp tốt có hai đường loss cùng hình dạng (https://developers.google.com/machine-learning/crash-course/overfitting/overfitting).",
     },
     {
       t: "**Data leakage**: mẫu train trùng trong validation hoặc test làm điểm đo cao giả. Xoá mẫu trùng sau khi chia, trước khi đánh giá (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",
@@ -39,10 +39,10 @@ BK.topic({
     },
     {
       t: "**Ngưỡng quyết định**: nâng ngưỡng thì precision thường tăng và recall giảm; hạ ngưỡng thì ngược lại (https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall).",
-      why: "Ngưỡng cao ít báo dương sai (FP giảm) nhưng bỏ sót nhiều dương thật (FN tăng).",
+      why: "Ngưỡng cao ít báo dương sai (FP giảm) nhưng bỏ sót nhiều dương thật (FN tăng). Với dữ liệu lệch lớp, accuracy gây hiểu sai: dương chỉ 1% thì model luôn đoán âm vẫn đạt 99% accuracy.",
     },
-    "**Metric offline vs online**: Rules of ML: log loss tốt hơn mà hệ thống tệ thì đổi hướng. Hệ thống thật là thước đo cuối (https://developers.google.com/machine-learning/guides/rules-of-ml).",
-    "**Training-serving skew** là chênh lệch giữa hiệu năng lúc train và lúc serve; Rules of ML khuyên đo nó thường xuyên (https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    "**Metric offline vs online**: thay đổi làm log loss tốt hơn mà hệ thống tệ đi thì bỏ, tìm feature khác (Rules of ML #25, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+    "**Training-serving skew** là chênh lệch hiệu năng lúc train và lúc serve; cách chống xem Model Serving & Feature Store (https://developers.google.com/machine-learning/guides/rules-of-ml).",
     "**Bắt đầu đơn giản**: đừng ngại ra sản phẩm không có ML, và model đầu tiên nên đơn giản, tập trung làm đúng hạ tầng (https://developers.google.com/machine-learning/guides/rules-of-ml).",
   ],
   sections: [
@@ -75,8 +75,8 @@ BK.topic({
     "Hỏi lại: metric offline này liên quan gì tới metric kinh doanh, và dữ liệu train có rò sang test không.",
   ],
   cards: [
-    ["Precision và recall đánh đổi thế nào?", "Nâng ngưỡng làm precision tăng, recall giảm; hạ ngưỡng thì ngược lại."],
+    ["Vì sao không chọn hyperparameter dựa trên test set?", "Quyết định nhiều lần trên cùng test set làm model khớp riêng tập đó; điểm test không còn đo được dữ liệu mới."],
     ["Model tốt offline mà online tệ vì sao?", "Có thể do dữ liệu rò sang test, chênh lệch train/serve, hoặc metric offline không khớp mục tiêu thật."],
-    ["Overfitting nhận ra thế nào?", "Loss train giảm nhưng loss validation tăng; hai đường loss tách nhau."],
+    ["Accuracy 99% trên dữ liệu chỉ 1% dương có tốt không?", "Chưa chắc: model luôn đoán âm cũng đạt 99%. Với dữ liệu lệch lớp, đo precision và recall."],
   ],
 });

@@ -6,8 +6,8 @@ BK.topic({
   goal: "Ước lượng tải để biết khi nào cần cache, shard hay thêm máy",
   needs: ["delivery"],
   tldr: {
-    t: "+ Dùng để ước lượng nhanh có cần shard hay cache. Không có trên Miro, bổ sung vì Hello Interview coi là core concept.",
-    why: "Chia tải ước lượng cho năng lực một node là ra câu trả lời. Ví dụ 100M request/ngày ≈ 1.2k req/s, gọn trong một Postgres.",
+    t: "Thuộc vài con số **bậc độ lớn**: throughput một node, latency RAM, SSD và mạng, số giây trong ngày. Từ đó ước lượng nhanh có cần cache, shard hay thêm máy.",
+    why: "Chia tải ước lượng cho năng lực một node là ra số máy cần, trước khi bàn thêm thành phần nào.",
   },
   story: {
     problem: "Không có con số trong đầu thì thấy \"1 triệu user\" là vội shard, thêm Kafka, thêm cache.",
@@ -45,14 +45,14 @@ BK.topic({
   },
   points: [
     {
-      t: "+ Đừng shard khi 1 Postgres còn chịu được. Phần cứng hiện đại mạnh hơn trực giác nhiều.",
+      t: "Đừng shard khi một Postgres còn chịu được; phần cứng hiện đại mạnh hơn trực giác nhiều.",
       why: "Shard sớm là trả ngay chi phí cross-shard query và vận hành. Read replica và cache thường đủ trước.",
     },
   ],
   cards: [
     [
-      "1 triệu request/ngày bằng bao nhiêu request/giây?",
-      "≈ 12 req/s (1M / 86,400). 100M/ngày ≈ 1,200 req/s.",
+      "100M request/ngày đã cần shard Postgres chưa?",
+      "Thường chưa: trung bình ≈ 1,200 req/s, cao điểm gấp 2–10 lần, vẫn trong tầm một node tốt kèm read replica và cache.",
     ],
   ],
 });

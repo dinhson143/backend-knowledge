@@ -41,11 +41,11 @@ BK.topic({
             why: "DB và service nội bộ nằm trong Private Subnet. Subnet đó không có route từ Internet vào, nên attacker biết IP cũng không nối thẳng được.",
           },
           {
-            cells: ["DNS", "Đổi tên miền thành IP; trả IP datacenter gần user (geo-routing)."],
+            cells: ["DNS", "Đổi tên miền thành IP; có thể trả IP datacenter gần user (geo-routing)."],
           },
           {
             cells: ["Port", "Số cổng chọn process nhận gói: 22 SSH, 80 HTTP, 443 HTTPS."],
-            why: "Các cổng này chạy trên TCP. HTTP/3 chạy QUIC trên UDP, thường cổng 443. QUIC giữ thứ tự riêng từng stream, nên mất một gói chỉ chặn stream đó, không chặn cả kết nối như TCP (https://www.rfc-editor.org/rfc/rfc9114).",
+            why: "Các cổng này chạy trên TCP; HTTP/3 chạy QUIC trên UDP, thường cổng 443 (https://www.rfc-editor.org/rfc/rfc9114). Vì sao QUIC chọn UDP: xem HTTP/1.1, HTTP/2, HTTP/3.",
           },
           {
             cells: ["TCP", "Giao thức tin cậy, có thứ tự: ACK và gửi lại gói mất."],
@@ -108,7 +108,7 @@ BK.topic({
   cards: [
     [
       "TCP khác UDP thế nào? Khi nào chọn UDP?",
-      "TCP có handshake, thứ tự, ACK, retransmit. UDP không có gì, nên nhanh. Chọn UDP khi mất vài gói được: video call, game.",
+      "TCP có handshake, thứ tự, ACK, retransmit. UDP chỉ có port và checksum, không handshake hay gửi lại. Chọn UDP khi mất vài gói được: video call, game.",
     ],
     [
       "L4 Load Balancer (NLB) khác L7 (ALB) ra sao?",

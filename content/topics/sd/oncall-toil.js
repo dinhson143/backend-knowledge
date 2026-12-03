@@ -36,7 +36,7 @@ BK.topic({
     },
     {
       t: "**Cơ cấu ca**: tối thiểu 8 kỹ sư nếu một site, 6 kỹ sư mỗi site nếu hai site; có primary và secondary.",
-      why: "Đủ người thì mỗi người trực ít tuần và có thời gian nghỉ. Hai site cho phép follow-the-sun, tránh trực đêm (https://sre.google/sre-book/being-on-call/).",
+      why: "Con số này giữ mỗi người trực không quá 25% thời gian: ca một tuần, tám người thì mỗi người trực một tuần mỗi tháng. Hai site cho phép follow-the-sun, tránh trực đêm (https://sre.google/sre-book/being-on-call/).",
     },
     {
       t: "**Runbook** ghi triệu chứng, cách kiểm tra, cách giảm thiểu và khi nào leo thang, gắn thẳng vào alert.",
@@ -57,11 +57,10 @@ BK.topic({
   ],
   tips: [
     "Nói về on-call thì nêu cả con người: giới hạn page, bàn giao rõ và quyền sửa gốc, không chỉ công cụ.",
-    "Hỏi alert nào nên page thì trả lời: triệu chứng ảnh hưởng người dùng và có hành động cụ thể.",
   ],
   cards: [
     ["Alert nào đáng page?", "Triệu chứng đe doạ SLO, cần người làm ngay và có hành động rõ; còn lại là ticket hoặc dashboard."],
     ["Toil khác việc vận hành thông thường ở đâu?", "Toil là thủ công, lặp, tự động hoá được và không để lại giá trị lâu dài; nó tăng theo quy mô dịch vụ."],
-    ["Ca trực quá tải thì làm gì?", "Đặt mục tiêu giảm page, dọn alert, tự động hoá, mượn người, hoặc trả pager về đội dev."],
+    ["Một sự cố bắn 10 alert thì sửa gì?", "Gom alert theo triệu chứng để tiến về tỉ lệ 1 alert cho 1 sự cố; alert lặp làm người trực mệt và dễ bỏ sót page thật."],
   ],
 });

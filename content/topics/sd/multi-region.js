@@ -53,11 +53,11 @@ BK.topic({
     },
     {
       t: "**Async quyết định RPO** — RPO bằng độ trễ replication của bản sao bất đồng bộ.",
-      why: "Region chết trước khi kịp gửi thì mất phần đó. Aurora Global Database ghi một region, tối đa 10 region phụ, trễ thường < 1 giây; DynamoDB MREC ghi mọi region theo LWW, thường trễ vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
+      why: "Region chết trước khi kịp gửi thì mất phần đó. Aurora Global Database ghi một region, tối đa 10 region phụ, trễ thường < 1 giây; DynamoDB MREC ghi mọi region theo LWW, thường trễ dưới một giây và AWS ước RPO vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
     },
     {
       t: "**RPO bằng 0 có giá** — phải ghi đồng bộ sang ít nhất một region khác.",
-      why: "DynamoDB MRSC ghi đồng bộ, cần đúng 3 region (hoặc 2 + witness), không có transaction. Mỗi lần ghi chịu ít nhất một round-trip chéo region; hai nơi thì không phân biệt được \"bên kia chết\" với \"mạng đứt\".",
+      why: "DynamoDB MRSC ghi đồng bộ, cần đúng 3 region (hoặc 2 + witness), không có transaction (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html). Mỗi lần ghi chịu ít nhất một round-trip chéo region; hai nơi thì không phân biệt được \"bên kia chết\" với \"mạng đứt\".",
     },
     {
       t: "**Transaction không qua region nguyên khối** — với MREC, `TransactWriteItems` chỉ atomic trong region gọi.",
@@ -82,8 +82,8 @@ BK.topic({
       "Pilot light chỉ chạy sẵn DB, app chưa bật. Warm standby chạy cả stack quy mô nhỏ, nhận traffic ngay rồi scale.",
     ],
     [
-      "Vì sao replication bất đồng bộ có RPO khác 0?",
-      "Ghi được xác nhận trước khi region khác nhận. Region chết lúc đó thì mất phần đang trên đường.",
+      "Vì sao ghi đồng bộ RPO 0 cần region thứ ba hoặc witness?",
+      "Hai region không phân biệt được bên kia chết hay mạng đứt; bên thứ ba tạo đa số để một phía tiếp tục ghi mà không split-brain.",
     ],
     [
       "Đã replicate liên tục, còn cần backup không?",

@@ -89,11 +89,10 @@ BK.topic({
   ],
   tips: [
     "Gặp đề tìm gần: hỏi ngay điểm tĩnh hay di chuyển, vì câu trả lời quyết định kho.",
-    "Nói geohash thì nói luôn chuyện điểm sát biên ô và cách giải bằng 8 ô kề.",
   ],
   cards: [
     ["Vì sao index B-Tree ghép trên (lat, lng) không đủ?", "B-Tree ghép sắp theo cột đầu: khoảng `lat` thu hẹp được, còn `lng` trong dải đó vẫn phải quét."],
     ["Vì sao quét thêm 8 ô kề?", "Điểm sát biên ô có mã khác dù rất gần tâm. Quét ô kề rồi lọc khoảng cách thì không sót."],
-    ["Điểm di chuyển liên tục nên lưu ở đâu?", "Kho trong RAM như Redis GEO: mỗi lần ghi O(log N), truy vấn theo khoảng score của sorted set."],
+    ["Shard theo vùng địa lý lợi gì và rủi ro gì?", "Truy vấn chỉ chạm vài ô kề nên thường nằm gọn một shard; nhưng vùng đông như trung tâm thành phố thành shard nóng, phải chia nhỏ hơn."],
   ],
 });
