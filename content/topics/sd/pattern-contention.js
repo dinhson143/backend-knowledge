@@ -91,7 +91,7 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Gặp đề đặt vé, đấu giá, ghép tài xế: nói atomic update trước, chỉ thêm lock khi người phỏng vấn đẩy quy mô.",
+      t: "Gặp đề đặt vé, đấu giá, ghép tài xế: nói atomic update trước, chỉ thêm lock khi thật cần.",
       why: "Atomic update rẻ nhất và không giữ khoá lâu. Lock hay giữ chỗ cần khi quy trình nhiều bước hoặc người dùng phải giữ tài nguyên vài phút.",
     },
   ],

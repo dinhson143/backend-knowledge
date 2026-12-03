@@ -17,7 +17,7 @@ BK.topic({
     head: ["Tập dữ liệu", "Dùng để", "Lưu ý"],
     rows: [
       ["Training", "Model học tham số", "Điểm trên tập này không đáng tin"],
-      ["Validation", "Chỉnh siêu tham số, chọn model", "Dùng lặp nhiều thì bị khớp quá mức"],
+      ["Validation", "Chỉnh hyperparameter, chọn model", "Dùng lặp nhiều thì bị khớp quá mức"],
       {
         cells: ["Test", "Xác nhận một lần cuối", "Không dùng để chỉnh model"],
         why: "Dùng một test set càng nhiều lần thì model càng khớp riêng tập đó (https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets).",

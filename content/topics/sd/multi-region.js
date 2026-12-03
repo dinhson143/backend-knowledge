@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Async quyết định RPO** — RPO bằng độ trễ replication của bản sao bất đồng bộ.",
-      why: "Region chết trước khi kịp gửi thì mất phần đó. Aurora Global Database ghi một region, tối đa 10 region phụ, trễ thường < 1 giây; DynamoDB MREC ghi mọi region theo LWW, thường trễ dưới một giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
+      why: "Region chết trước khi kịp gửi thì mất phần đó. Aurora Global Database ghi một region, tối đa 10 region phụ, trễ thường < 1 giây; DynamoDB MREC ghi mọi region theo LWW, thường trễ dưới một giây và AWS ước RPO vài giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
     },
     {
       t: "**RPO bằng 0 có giá** — phải ghi đồng bộ sang ít nhất một region khác.",

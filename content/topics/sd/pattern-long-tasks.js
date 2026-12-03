@@ -40,7 +40,7 @@ BK.topic({
           },
           {
             cells: ["Worker", "Làm việc, ghi tiến độ, xoá message", "Heartbeat gia hạn visibility timeout"],
-            why: "SQS mặc định ẩn message 30 giây; chưa xoá kịp thì message hiện lại cho worker khác. Gia hạn bằng `ChangeMessageVisibility`, tối đa 12 giờ (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).",
+            why: "Message chưa xoá trước khi hết visibility timeout thì hiện lại cho worker khác; worker gia hạn bằng `ChangeMessageVisibility` (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Mặc định và giới hạn: xem Message Queue.",
           },
           {
             cells: ["Báo trạng thái", "Poll, SSE hoặc webhook", "Xong thì `303` sang kết quả"],
