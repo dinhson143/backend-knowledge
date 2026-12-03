@@ -37,7 +37,7 @@ BK.topic({
         why: "Chỉ `Heap Fetches: 0` khi bảng được VACUUM đủ gần. Page chưa all-visible trong visibility map vẫn phải đọc heap (https://www.postgresql.org/docs/current/indexes-index-only-scans.html). VACUUM chậm là mất lợi thế.",
       },
       {
-        cells: ["`Bitmap Heap Scan`", "Gom vị trí thành bitmap, đọc theo page", "Bitmap lossy, xem `Recheck Cond`"],
+        cells: ["`Bitmap Heap Scan`", "Gom vị trí thành bitmap, đọc theo page", "`Heap Blocks: lossy` > 0 vì `work_mem` nhỏ"],
         why: "Đọc ngẫu nhiên thành gần tuần tự, hợp với số dòng trung bình hoặc kết hợp nhiều index.",
       },
       {
@@ -87,7 +87,7 @@ BK.topic({
   sections: [
     {
       title: "Mẫu viết lại hay gặp",
-      intro: "Tám lỗi viết truy vấn làm planner đọc hoặc sắp xếp dư. Luôn so plan trước và sau khi sửa.",
+      intro: "Bảy lỗi viết truy vấn làm planner đọc hoặc sắp xếp dư. Luôn so plan trước và sau khi sửa.",
       table: {
         head: ["Mẫu", "Cách sửa"],
         rows: [
@@ -97,11 +97,7 @@ BK.topic({
           },
           {
             cells: ["`count(DISTINCT x)` khi unique đã đảm bảo một-một", "Đổi thành `count(*)` để bỏ bước sort."],
-            why: "`DISTINCT` trong aggregate phải sắp hoặc hash giá trị, và sort lớn tràn ra đĩa. Chỉ đổi khi unique constraint thật sự bảo đảm không trùng, và đẩy điều kiện xuống `WHERE` để partial index dùng được.",
-          },
-          {
-            cells: ["View join lại chính bảng gốc (self-join ẩn)", "Bỏ join khi cột gốc đã có giá trị cần."],
-            why: "View tính giá trị hiệu lực bằng subplan trên bảng lớn, rồi join với bảng gốc dễ thành nested loop hàng triệu vòng. Đọc plan sau khi view được mở rộng, không đọc câu SQL bên ngoài.",
+            why: "`DISTINCT` trong aggregate phải sắp hoặc hash giá trị, và sort lớn tràn ra đĩa. Chỉ đổi khi unique constraint thật sự bảo đảm không trùng.",
           },
           {
             cells: ["Phân trang `OFFSET` kèm join nhiều bảng", "Deferred join: lấy `LIMIT` khoá trước, rồi join chi tiết."],
@@ -109,7 +105,7 @@ BK.topic({
           },
           {
             cells: ["`COUNT(*)` tổng cho mọi trang", "Cache chỉ filter ít giá trị; trang đầu rỗng thì total = 0."],
-            why: "Đếm trên bảng lớn phải quét nhiều dòng. Cache đếm hợp với filter như trạng thái; tìm kiếm tự do thì đếm thật. Offset 0 mà không có dòng nào thì bỏ query đếm thứ hai.",
+            why: "Đếm trên bảng lớn phải quét nhiều dòng. Cache đếm hợp với filter như trạng thái; tìm kiếm tự do thì đếm thật.",
           },
           {
             cells: ["CTE gọi hàm đắt", "Dùng `MATERIALIZED` để hàm chạy đúng một lần."],
@@ -133,10 +129,7 @@ BK.topic({
       points: [
         "**Lấy câu tốn nhất** — `pg_stat_statements` sắp theo `total_exec_time`, kèm tham số thật.",
         "**Lấy plan thật** — chạy `EXPLAIN (ANALYZE, BUFFERS)` trên dữ liệu thật; câu ghi thì `ROLLBACK`.",
-        {
-          t: "**Tìm node đáng ngờ** — node tốn thời gian nhất và node ước lượng lệch nhất.",
-          why: "Số liệu ở node trong là trung bình mỗi lần lặp, nên phải nhân `loops` mới ra tổng.",
-        },
+        "**Tìm node đáng ngờ** — node tốn thời gian nhất (nhân `loops`) và node ước lượng lệch nhất.",
         "**Sửa nguyên nhân** — viết lại điều kiện, index đúng thứ tự cột, `ANALYZE`, extended statistics hoặc keyset.",
         {
           t: "**Xác nhận** — chạy lại `EXPLAIN ANALYZE` và theo dõi chi phí ghi của index mới.",
