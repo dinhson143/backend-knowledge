@@ -160,6 +160,7 @@
     "content/topics/cloud/vpc-network-cost.js",
     "content/topics/arch/code-architecture.js",
     "content/topics/arch/system-architecture.js",
+    "content/topics/arch/modular-monolith.js",
     "content/topics/arch/dev-methods.js",
     "content/topics/dsa/bigo.js",
     "content/topics/dsa/dsa-recursion.js",
