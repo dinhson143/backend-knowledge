@@ -33,7 +33,7 @@ BK.topic({
         rows: [
           {
             cells: ["Kafka", "Một consumer group đọc toàn bộ topic.", "Partition chia cho các consumer của group."],
-            why: "Topic Kafka luôn có nhiều producer và nhiều subscriber, và event không bị xoá sau khi đọc (https://kafka.apache.org/44/getting-started/introduction/). Mỗi group giữ offset riêng nên group mới đọc lại được từ đầu.",
+            why: "Topic Kafka cho phép nhiều producer và nhiều subscriber, và event không bị xoá sau khi đọc (https://kafka.apache.org/44/getting-started/introduction/). Mỗi group giữ offset riêng nên group mới đọc lại được từ đầu.",
           },
           {
             cells: ["SNS + SQS", "Một SQS queue đăng ký vào SNS topic.", "Worker kéo message từ queue đó."],
@@ -82,7 +82,7 @@ BK.topic({
     },
     {
       t: "**Content-based router** — một thành phần đọc nội dung message để chọn kênh đích.",
-      why: "Router chọn đích theo field có mặt hay giá trị field, và dễ thành chỗ phải sửa thường xuyên khi đích đổi (https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html). Để subscriber tự lọc thì thêm bên nhận không phải sửa router.",
+      why: "Router chọn đích theo field có mặt hay giá trị field, và có thể thành chỗ phải sửa thường xuyên (https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html). Suy ra: để subscriber tự lọc thì thêm bên nhận không phải sửa router.",
     },
     {
       t: "**Producer publish một lần** — không tự gửi vào từng queue của từng subscriber.",

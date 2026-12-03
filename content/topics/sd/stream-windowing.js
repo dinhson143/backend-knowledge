@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Cộng dồn state** — window giữ tổng, đếm hoặc danh sách phần tử theo từng key.",
-          why: "Dùng hàm cộng dồn tăng dần thì mỗi window chỉ giữ một giá trị; giữ cả danh sách phần tử thì state lớn theo lượng dữ liệu.",
+          why: "`ReduceFunction`, `AggregateFunction` cộng dồn từng phần tử khi nó tới; `ProcessWindowFunction` phải buffer mọi phần tử của window tới lúc phát (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/). Đếm hay cộng thì dùng loại đầu.",
         },
         {
           t: "**Watermark qua cuối window** — trigger mặc định phát kết quả lần đầu.",
@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Trong allowed lateness** — phần tử tới muộn vẫn được cộng và làm window phát lại kết quả.",
-          why: "Allowed lateness mặc định là 0 trong Flink. Kafka Streams gọi là grace period: window 09:00–10:00 có grace 10 phút nhận record sai thứ tự tới 10:10 (https://kafka.apache.org/42/streams/developer-guide/dsl-api/).",
+          why: "Allowed lateness mặc định là 0 trong Flink (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/). Kafka Streams gọi là grace period: window 09:00–10:00 có grace 10 phút nhận record sai thứ tự tới 10:10 (https://kafka.apache.org/42/streams/developer-guide/dsl-api/).",
         },
         {
           t: "**Quá hạn thì dọn** — xoá state window; phần tử tới sau đó bị bỏ hoặc vào side output.",
@@ -91,7 +91,7 @@ BK.topic({
     },
     {
       t: "**Kết quả sớm hay chốt** — chọn trước sink nhận nhiều bản cập nhật hay một bản chốt.",
-      why: "Kafka Streams `suppress(untilWindowCloses)` không phát gì cho window tới khi nó đóng rồi phát kết quả cuối (https://kafka.apache.org/42/streams/developer-guide/dsl-api/). Không suppress thì sink nhận nhiều bản và phải upsert theo key window.",
+      why: "Kafka Streams `.suppress(Suppressed.untilWindowCloses(unbounded()))` không phát gì cho window tới khi nó đóng rồi phát kết quả cuối (https://kafka.apache.org/42/streams/developer-guide/dsl-api/). Không suppress thì sink nhận nhiều bản và phải upsert theo key window.",
     },
     {
       t: "**Hopping nhân state** — kích thước chia bước bằng số window một phần tử thuộc về.",

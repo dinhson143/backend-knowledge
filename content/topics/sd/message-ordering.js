@@ -25,8 +25,8 @@ BK.topic({
           why: "Kafka cảnh báo `max.in.flight.requests.per.connection` > 1 mà tắt `enable.idempotence` thì retry có thể đảo thứ tự. Bật idempotence (mặc định `true`) hoặc tắt retry thì thứ tự được giữ (https://kafka.apache.org/42/configuration/producer-configs/).",
         },
         {
-          t: "**Broker chọn partition** — message cùng key phải vào cùng partition hoặc cùng message group.",
-          why: "Kafka hash key để chọn partition; SQS FIFO xếp theo `MessageGroupId` và không cho gửi message thiếu group id (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html). Tăng số partition làm key đổi chỗ, xem Kafka chuyên sâu.",
+          t: "**Chọn partition theo key** — producer gửi message cùng key vào cùng partition hoặc cùng message group.",
+          why: "Partitioner của Kafka producer hash key để chọn partition; producer SQS FIFO đặt `MessageGroupId`, và SQS xếp theo `MessageGroupId` và không cho gửi message thiếu group id (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html). Tăng số partition làm key đổi chỗ, xem Kafka chuyên sâu.",
         },
         {
           t: "**Consumer nhận** — mỗi partition hoặc group chỉ giao cho một consumer tại một thời điểm.",
@@ -78,7 +78,7 @@ BK.topic({
     },
     {
       t: "**Resequencer** — bộ lọc có state giữ message tới sớm trong buffer tới khi đủ chuỗi rồi mới phát.",
-      why: "Enterprise Integration Patterns mô tả resequencer gom và sắp lại message, rồi phát ra kênh giữ thứ tự (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html). Cần sequence liên tục, trần buffer và timeout cho message mất, nếu không buffer chờ mãi.",
+      why: "Enterprise Integration Patterns mô tả resequencer gom và sắp lại message, rồi phát ra kênh giữ thứ tự (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html). Trang EIP không nói chuyện message mất; suy ra: cần sequence liên tục, trần buffer và timeout, nếu không buffer chờ mãi.",
     },
     {
       t: "**Thứ tự giữa hai entity** — broker không giữ; `PaymentCaptured` và `OrderCreated` khác key có thể đảo nhau.",
