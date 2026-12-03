@@ -112,7 +112,7 @@ BK.topic({
     },
     {
       t: "**`str(bytes)` không decode** — f-string, log và URL ghép từ `bytes` ra chuỗi dạng `b'...'`.",
-      why: "Không truyền `encoding` thì `str()` trả biểu diễn của object, như `str(b'Zoot!')` ra `\"b'Zoot!'\"` (https://docs.python.org/3/library/stdtypes.html#str). Chạy test với `python -b` để nhận `BytesWarning` ở những chỗ này.",
+      why: "Không truyền `encoding` thì `str()` trả biểu diễn của object, như `str(b'Zoot!')` ra `\"b'Zoot!'\"` (https://docs.python.org/3/library/stdtypes.html#str). `python -b` từng phát `BytesWarning` ở chỗ này, nhưng bị deprecate từ 3.15 và thành no-op ở 3.17; docs khuyên dùng type checker (https://docs.python.org/3/using/cmdline.html#cmdoption-b).",
     },
     {
       t: "**Tìm chỗ dựa vào encoding mặc định** bằng `-X warn_default_encoding`; Python phát `EncodingWarning` ở mỗi lần dùng.",

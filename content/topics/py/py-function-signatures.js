@@ -8,7 +8,7 @@ BK.topic({
   goal: "Thiết kế chữ ký hàm với `/`, `*`, `*args`, `**kwargs` để bên gọi khó gọi sai",
   needs: ["py-object-model"],
   tldr: {
-    t: "Chữ ký hàm Python có **năm loại tham số**: positional-only (trước `/`), positional-or-keyword, `*args`, keyword-only (sau `*`), `**kwargs`. Loại quyết định bên gọi truyền theo vị trí hay theo tên.",
+    t: "Chữ ký hàm Python có năm loại tham số:positional-only (trước `/`), positional-or-keyword, `*args`, keyword-only (sau `*`), `**kwargs`. Loại quyết định bên gọi truyền theo vị trí hay theo tên.",
     why: "Thứ tự năm loại trong `def` cố định, giống thứ tự của `inspect.Parameter.kind` (https://docs.python.org/3/library/inspect.html). Positional-only có từ 3.8 theo PEP 570 (https://peps.python.org/pep-0570/).",
   },
   story: {
@@ -50,7 +50,7 @@ BK.topic({
         },
         {
           t: "**Điền đối số theo tên** — mỗi keyword lấp ô cùng tên; ô đã lấp thì ném `TypeError`.",
-          why: "Đây là lỗi `got multiple values for keyword argument`. Keyword không khớp tên nào thì vào `**kwargs`; không có `**kwargs` thì ném `TypeError`.",
+          why: "Đây là lỗi `got multiple values for keyword argument`. Keyword không khớp tên nào thì vào tham số var-keyword (`**kwargs`); hàm không có tham số đó thì ném `TypeError`.",
         },
         {
           t: "**Lấp ô trống bằng default** — default được tính **một lần** lúc chạy `def`.",
@@ -73,8 +73,8 @@ BK.topic({
             why: "Mapping trải ra như keyword argument nên key phải là tên hợp lệ dạng chuỗi (https://docs.python.org/3/reference/expressions.html#calls).",
           },
           {
-            cells: ["`f(*a, *b, **c, **d)`", "Ghép nhiều lần unpacking trong một lời gọi.", "Có từ 3.5 theo PEP 448."],
-            why: "Key trùng giữa hai `**` hoặc giữa `**` và keyword viết tay ném `TypeError` lúc chạy, không phải lúc compile (https://peps.python.org/pep-0448/).",
+            cells: ["`f(*a, *b, **c)`","Ghép nhiều lần unpacking trong một lời gọi.", "Có từ 3.5 theo PEP 448."],
+            why: "Key trùng giữa hai mapping được trải ra, hoặc giữa mapping và keyword viết tay, ném `TypeError` lúc chạy, không phải lúc compile (https://peps.python.org/pep-0448/).",
           },
         ],
       },
@@ -119,11 +119,11 @@ BK.topic({
       why: "Tutorial khuyên keyword-only khi tên có nghĩa hoặc muốn bên gọi không dựa vào vị trí (https://docs.python.org/3/tutorial/controlflow.html#special-parameters). Thêm tham số keyword-only mới không làm lệch vị trí; chèn tham số vị trí vào giữa thì đổi nghĩa lời gọi cũ mà không báo lỗi.",
     },
     {
-      t: "**`**kwargs` nuốt lỗi chính tả** — `retires=5` không báo lỗi mà nằm im trong dict.",
-      why: "Mọi keyword không khớp tên đều vào `**kwargs`, nên tham số gõ sai không ném `TypeError` như hàm chữ ký đóng. Chỉ dùng `**kwargs` khi thật sự chuyển tiếp, như decorator hay wrapper.",
+      t: "**Var-keyword nuốt lỗi chính tả** — `retires=5` không báo lỗi mà nằm im trong `kwargs`.",
+      why: "Mọi keyword không khớp tên đều vào `**kwargs`, nên tham số gõ sai không ném `TypeError` như hàm chữ ký đóng. Chỉ dùng nó khi thật sự chuyển tiếp, như decorator hay wrapper.",
     },
     {
-      t: "**Gõ kiểu cho `**kwargs`** bằng `**kwargs: Unpack[Options]` với `Options` là `TypedDict` (3.12).",
+      t: "**Gõ kiểu cho var-keyword** bằng `**kwargs: Unpack[Options]`, với `Options` là `TypedDict` (3.12).",
       why: "PEP 692 cho checker biết `kwargs` gồm đúng các key của `TypedDict`; annotation không có tác dụng lúc chạy (https://peps.python.org/pep-0692/). Giữ chữ ký khi bọc hàm bằng `ParamSpec`: xem Type Hints & mypy.",
     },
   ],
@@ -133,6 +133,6 @@ BK.topic({
   cards: [
     ["`def f(a, /, b, *, c)`: lời gọi nào hợp lệ?", "`f(1, 2, c=3)` hoặc `f(1, b=2, c=3)`. `a` chỉ theo vị trí, `c` chỉ theo tên."],
     ["Vì sao thư viện dùng `/` cho tham số?", "Tên positional-only không thuộc API, nên đổi tên sau này không làm vỡ code bên gọi."],
-    ["`f(**a, **b)` với key trùng thì sao?", "Ném `TypeError: got multiple values for keyword argument` lúc chạy."],
+    ["Trải hai dict có key trùng vào cùng một lời gọi thì sao?", "Ném `TypeError: got multiple values for keyword argument` lúc chạy."],
   ],
 });
