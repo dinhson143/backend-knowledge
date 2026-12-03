@@ -83,7 +83,7 @@ window.ROADMAP = [
     parts: [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-immutability", "code-fp-vs-oop", "code-api-design-code", "code-deep-modules"] },
-      { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-debugging", "code-refactoring", "technical-debt", "code-review"] },
+      { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-flaky-tests", "code-debugging", "code-refactoring", "technical-debt", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
       { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc"] },
     ] },
@@ -114,7 +114,7 @@ window.ROADMAP = [
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "load-testing", "incident-response", "oncall-toil"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling"] },
-      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "delivery-metrics-dora"] },
+      { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "feature-flags", "canary-analysis", "delivery-metrics-dora"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
