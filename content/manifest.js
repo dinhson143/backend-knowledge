@@ -78,6 +78,7 @@
     "content/topics/sd/observability.js",
     "content/topics/sd/structured-logging.js",
     "content/topics/sd/context-propagation.js",
+    "content/topics/sd/distributed-tracing.js",
     "content/topics/sd/load-testing.js",
     "content/topics/sd/capacity-planning.js",
     "content/topics/sd/adaptive-concurrency.js",
