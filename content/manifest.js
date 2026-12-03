@@ -203,6 +203,7 @@
     "content/topics/arch/system-architecture.js",
     "content/topics/arch/arch-c4-model.js",
     "content/topics/arch/modular-monolith.js",
+    "content/topics/arch/arch-fitness-functions.js",
     "content/topics/arch/dev-methods.js",
     "content/topics/dsa/bigo.js",
     "content/topics/dsa/dsa-recursion.js",
