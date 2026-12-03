@@ -108,7 +108,7 @@ BK.topic({
     },
     {
       t: "**One-click unsubscribe là POST**, endpoint không cần cookie, không redirect.",
-      why: "Phần mềm chống spam tự fetch URL trong header, nên huỷ theo GET sẽ huỷ nhầm người không bấm (RFC 8058 §1). Request không mang cookie hay auth, server không được trả redirect (§3.1). Mail giao dịch như reset mật khẩu không cần one-click (https://www.rfc-editor.org/rfc/rfc8058.html).",
+      why: "Phần mềm chống spam tự fetch URL trong header, nên huỷ theo GET sẽ huỷ nhầm người không bấm (RFC 8058 §1). Request không mang cookie hay auth, server không được trả redirect (§3.1). Nguồn: https://www.rfc-editor.org/rfc/rfc8058.html. Gmail chỉ đòi one-click cho mail marketing, không cho mail giao dịch như reset mật khẩu (https://support.google.com/a/answer/14229414).",
     },
     {
       t: "**Suppression list dùng chung** cho mọi service gửi mail, kiểm ngay trước khi gửi.",
