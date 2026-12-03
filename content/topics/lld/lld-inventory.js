@@ -252,11 +252,11 @@ BK.topic({
         "**Gọi `reserve` lại cùng `order_id`**: trả reservation cũ, không giữ hàng lần hai.",
         {
           t: "**`commit` hai lần** là no-op; `release` sau `commit` thì ném lỗi.",
-          why: "`move_to` trả `False` khi đã ở trạng thái đích, ném lỗi khi đã sang trạng thái kia. Nhờ vậy job huỷ đơn hết hạn và thanh toán chạy đua thì chỉ một bên thắng.",
+          why: "`move_to` trả `False` khi đã ở trạng thái đích, ném lỗi khi đã sang trạng thái kia.",
         },
         {
           t: "**Cảnh báo chỉ bắn khi vừa vượt ngưỡng**, không bắn lại cho mỗi đơn sau đó.",
-          why: "Điều kiện là tồn trước ≥ ngưỡng và tồn sau < ngưỡng. Báo mỗi lần tồn dưới ngưỡng sẽ làm bộ phận mua hàng nhận cùng một tin hàng chục lần.",
+          why: "Báo mỗi lần tồn dưới ngưỡng sẽ làm bộ phận mua hàng nhận cùng một tin hàng chục lần.",
         },
       ],
     },
@@ -288,7 +288,7 @@ BK.topic({
         rows: [
           {
             cells: ["Chọn kho gần khách nhất?", "Thêm `NearestWarehouse` implement `AllocationStrategy`; service giữ nguyên."],
-            why: "Strategy cần thêm vị trí khách, nên `pick` nhận thêm tham số hoặc strategy được tạo theo từng đơn. Đây là lợi ích chính của việc tách Strategy từ đầu.",
+            why: "Strategy cần thêm vị trí khách, nên `pick` nhận thêm tham số hoặc strategy được tạo theo từng đơn.",
           },
           {
             cells: ["Một dòng lấy từ nhiều kho?", "Strategy trả danh sách (kho, số lượng); Reservation đã lưu nhiều dòng."],
