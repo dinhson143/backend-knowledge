@@ -25,10 +25,9 @@ BK.topic({
   },
   points: [
     { t: "`heapq` là **min-heap** trên list thường: `heap[0]` là nhỏ nhất; `heapify` chạy O(n) (https://docs.python.org/3/library/heapq.html).", why: "Có sẵn cả mảng thì `heapify` một lần rẻ hơn push từng phần tử O(n log n)." },
-    { t: "Max-heap: trước Python 3.14 thì đẩy `-x`; từ 3.14 có `heappush_max`, `heappop_max`.", why: "Template dưới dùng `-x` để chạy được trên mọi bản Python 3." },
+    { t: "Max-heap: trước Python 3.14 thì đẩy `-x`; từ 3.14 có `heappush_max`, `heappop_max`.", why: "Template dưới dùng `-x` để chạy được trên mọi bản Python 3 (https://docs.python.org/3/library/heapq.html)." },
     { t: "**Phần tử hoà**: đẩy tuple `(ưu tiên, bộ đếm, việc)` để không bao giờ so sánh hai `việc` với nhau.", why: "Tài liệu `heapq` dùng bộ đếm tăng dần làm tie-breaker. Node linked list không so được bằng `<` nên thiếu nó là `TypeError`." },
     "`heapq.nlargest(k, xs)` và `heapq.merge(*lists)` đã cài sẵn hai pattern đầu; phỏng vấn thường yêu cầu tự viết.",
-    "Bài k-th largest có thêm quickselect O(n) trung bình, O(n²) tệ nhất; heap O(n log k) ổn định hơn.",
   ],
   sections: [
     {
@@ -135,7 +134,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         "**Dùng max-heap cho k lớn nhất** rồi pop k lần: đúng nhưng tốn O(n) bộ nhớ thay vì O(k).",
-        "**Đẩy node trực tiếp** khi `val` có thể bằng nhau: `TypeError` vì node không so được; thêm chỉ số làm tie-breaker.",
         "**Quên đổi dấu** khi đọc max-heap giả: `self.lo[0]` là `-x`, phải lấy `-self.lo[0]`.",
       ],
     },
@@ -147,7 +145,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói \"heap cỡ k, O(n log k)\" rồi so với sort O(n log n) và quickselect O(n) trung bình.",
+    "Nói \"heap cỡ k, O(n log k)\" rồi so với sort O(n log n) và quickselect O(n) trung bình nhưng O(n²) tệ nhất.",
     { t: "Luồng số không biết trước độ dài: nhấn mạnh heap chỉ giữ k phần tử.", why: "Nên chạy được trên dữ liệu không vừa RAM." },
   ],
   cards: [

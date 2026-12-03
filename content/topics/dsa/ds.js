@@ -60,10 +60,7 @@ BK.topic({
       t: "**Python list** là mảng liền kề các con trỏ (8 byte trên máy 64-bit) tới object nằm nơi khác.",
       why: "Con trỏ cùng kích thước nên vẫn index O(1). Mỗi lần truy cập phải nhảy thêm một bước, kém thân thiện cache.",
     },
-    {
-      t: "`heapq` là min-heap; muốn max-heap thì đẩy `-x`, hoặc dùng `heappush_max` từ 3.14.",
-      why: "Trước Python 3.14 `heapq` chỉ có min-heap nên phải đổi dấu khi push và pop. Từ 3.14 có `heappush_max` và `heappop_max` (https://docs.python.org/3/library/heapq.html).",
-    },
+    "`heapq` là min-heap; cách làm max-heap: xem Heap & Top-K.",
     {
       t: "Dùng `deque.popleft()` làm queue, không dùng `list.pop(0)`.",
       why: "`list.pop(0)` dịch n−1 phần tử nên BFS thành O(n²), còn `popleft()` là O(1).",
