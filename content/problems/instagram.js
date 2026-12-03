@@ -48,7 +48,7 @@ BK.problem({
   ],
   hldWhy: [
     "**Post Service** tạo bài ở trạng thái `pending` và cấp presigned URL, nên byte ảnh đi thẳng lên **Blob Storage** mà không qua server ứng dụng.",
-    "**Media Workers** nhận event từ Blob Storage, tạo các kích cỡ ảnh rồi đánh dấu bài `ready`, vì xử lý ảnh chậm và không được chặn request.",
+    "**Media Workers** đọc queue nhận event ảnh gốc từ Blob Storage, tạo các kích cỡ rồi đánh dấu bài `ready`, vì xử lý ảnh chậm và không được chặn request.",
     "**Fan-out Worker** chỉ phát bài đã `ready` vào **Feed Cache**, trừ tác giả celebrity được kéo lúc đọc.",
     "**Feed Service** đọc list post id từ Feed Cache, gộp bài celebrity, rồi trả metadata kèm URL ảnh trên CDN.",
     "**CDN** phục vụ ảnh gần người xem; key ảnh không bao giờ đổi nội dung nên cache được rất lâu.",
@@ -101,15 +101,15 @@ BK.problem({
           },
           {
             note: "Client upload ảnh gốc **thẳng lên Blob Storage**.",
-            msgs: [["author", "blob", "PUT originals/m#7"], ["blob", "author", "200", "ok"]],
+            msgs: [["author", "blob", "PUT originals/m#7"], ["blob", "author", "200", "ok"], ["author", "post", "POST complete"], ["post", "author", "202", "ok"]],
             set: { blob: "gốc m#7" },
-            detail: "Server ứng dụng không giữ kết nối hàng chục giây cho mỗi lần upload. Video lớn dùng multipart upload để rớt mạng chỉ gửi lại part hỏng.",
+            detail: "Server ứng dụng không giữ kết nối hàng chục giây cho mỗi lần upload. `complete` chốt danh sách media của bài, nên bài chỉ `ready` khi mọi media trong danh sách đã xử lý xong.",
           },
           {
             note: "Blob Storage phát event; Media Workers tạo **các kích cỡ** ảnh.",
-            msgs: [["blob", "media", "ObjectCreated m#7"], ["media", "blob", "PUT 150/640/1080", "ok"]],
+            msgs: [["blob", "media", "ObjectCreated (qua queue)"], ["media", "blob", "PUT variants/…", "ok"]],
             set: { media: "3 kích cỡ + WebP" },
-            detail: "Event của S3 giao at-least-once nên worker phải idempotent: key đầu ra suy ra từ `mediaId`, chạy lại chỉ ghi đè cùng nội dung (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Video đi pipeline transcode riêng, lâu hơn.",
+            detail: "S3 gửi event vào queue chỉ cho prefix `originals/`; bản resize ghi vào prefix khác để không tự kích hoạt lại (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Event giao at-least-once nên worker idempotent: key đầu ra suy ra từ `mediaId`.",
           },
           {
             note: "Đánh dấu bài `ready` rồi mới **fan-out** vào feed follower.",
@@ -199,7 +199,7 @@ BK.problem({
       why: {
         bad: "Edge vẫn trả bản đã cache tới khi hết hạn dù file gốc đã xoá (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html). URL đoán được thì ai cũng tải được ảnh private.",
         good: "Invalidate rút ảnh khỏi edge sớm. Nhưng URL đã lộ thì vẫn dùng được mãi khi tài khoản chuyển sang private.",
-        great: "Chữ ký có hạn gắn quyền xem vào thời điểm cấp URL (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html). Chặn truy cập thẳng vào bucket để không ai vòng qua CDN.",
+        great: "CloudFront kiểm thời điểm hết hạn của signed URL ở mỗi request, nên URL lộ ra ngoài sớm vô dụng (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html). Chặn truy cập thẳng vào bucket để không ai vòng qua CDN.",
       },
     },
   ],
@@ -224,10 +224,7 @@ BK.problem({
       title: "Băng thông ảnh và feed dựng sẵn",
       angle: "Từ đúng sang nhanh: tải lớn nhất là byte ảnh và lượt đọc feed, không phải lượt đăng bài.",
       points: [
-        {
-          t: "Ảnh phục vụ qua CDN với key bất biến và TTL dài.",
-          why: "Đổi ảnh là đổi key nên không cần purge (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html). Mục tiêu là origin chỉ thấy cache miss trong 1,16 triệu request ảnh/s.",
-        },
+        "Ảnh phục vụ qua CDN với key bất biến và TTL dài; origin chỉ thấy cache miss.",
         "Tạo sẵn vài kích cỡ và WebP; client chọn bản khớp màn hình.",
         {
           t: "Precompute feed thành sorted set post id; celebrity kéo lúc đọc.",
@@ -242,7 +239,7 @@ BK.problem({
       points: [
         {
           t: "Worker idempotent theo `mediaId`; event trùng chỉ ghi đè cùng nội dung.",
-          why: "Event của S3 được thiết kế giao ít nhất một lần, đôi khi trễ tới một phút (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Key đầu ra suy ra từ `mediaId` và kích cỡ nên chạy lại vô hại.",
+          why: "Event S3 thường tới trong vài giây nhưng có thể trễ một phút hoặc lâu hơn, nên mục tiêu bài vào feed không đặt chặt hơn mức đó.",
         },
         {
           t: "Bài kẹt ở `pending` quá hạn thì job quét đổi sang `failed` và báo người đăng.",
@@ -261,13 +258,10 @@ BK.problem({
       points: [
         {
           t: "Kiểm định dạng bằng byte đầu file và re-encode, không tin `Content-Type` client gửi.",
-          why: "Re-encode tạo file mới từ pixel nên payload lạ trong file gốc không đi tiếp. Xem Kiểm và phục vụ file không tin cậy.",
+          why: "Re-encode tạo file mới từ pixel đã giải mã, nên phần lạ gắn trong file gốc khó đi tiếp tới người xem. Xem Kiểm và phục vụ file không tin cậy.",
         },
         "Xoá metadata EXIF như toạ độ GPS khỏi các bản phục vụ công khai.",
-        {
-          t: "Tài khoản private dùng signed URL hoặc signed cookie hạn ngắn; bucket chỉ mở cho CDN.",
-          why: "Chữ ký có hạn nên URL lộ ra ngoài cũng sớm hết tác dụng (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html). Xoá bài thì invalidate thêm để edge ngừng trả bản đã cache.",
-        },
+        "Tài khoản private dùng signed URL hoặc signed cookie hạn ngắn; bucket chỉ mở cho CDN.",
         "Đo thời gian từ upload tới `ready` và tỉ lệ cache hit của CDN, đặt cảnh báo cho cả hai.",
       ],
     },
@@ -277,7 +271,7 @@ BK.problem({
       points: [
         {
           t: "Lifecycle chuyển bản gốc cũ sang lớp lưu trữ rẻ hơn; bản resize nóng giữ ở lớp chuẩn.",
-          why: "Bản gốc gần như chỉ đọc lại khi tạo kích cỡ mới, nên đọc chậm hơn là chấp nhận được (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).",
+          why: "Bản gốc gần như chỉ đọc lại khi tạo kích cỡ mới. Transition action của S3 Lifecycle chuyển object sang lớp như Standard-IA sau số ngày định trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).",
         },
         {
           t: "Thêm định dạng hoặc kích cỡ mới bằng job backfill chạy lại từ bản gốc.",
