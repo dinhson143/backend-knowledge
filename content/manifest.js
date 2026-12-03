@@ -180,6 +180,7 @@
     "content/topics/lld/concurrency.js",
     "content/topics/lld/lld-problems-list.js",
     "content/topics/lld/lld-parking-lot.js",
+    "content/topics/lld/lld-splitwise.js",
     "content/topics/lld/lld-amazon-locker.js",
     "content/topics/lld/lld-inventory.js",
     "content/topics/lld/lld-elevator.js",
