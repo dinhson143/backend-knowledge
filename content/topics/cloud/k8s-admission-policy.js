@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-security", "k8s-operators"],
   tldr: {
     t: "**Admission control** chạy trong API server sau authn, authz và trước khi lưu: mutating sửa object, validating chặn object sai. Luật riêng của tổ chức viết bằng **ValidatingAdmissionPolicy** hoặc policy engine như Kyverno, Gatekeeper.",
-    why: "Pod Security Admission chỉ có ba profile cố định; xem Kubernetes Security. Luật như “image phải lấy từ registry nội bộ” hay “Deployment phải có label `owner`” cần policy tự viết. Bất kỳ admission controller nào từ chối thì cả request bị từ chối (https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/).",
+    why: "Pod Security Admission chỉ có ba profile cố định. Xem Kubernetes Security. Luật như “image phải lấy từ registry nội bộ” hay “Deployment phải có label `owner`” cần policy tự viết. Bất kỳ admission controller nào từ chối thì cả request bị từ chối (https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/).",
   },
   story: {
     problem: "Review YAML bằng mắt bỏ sót image `latest`, pod thiếu limits, Service `LoadBalancer` mở ra internet.",
@@ -25,7 +25,7 @@ BK.topic({
         },
         {
           t: "**Mutating admission** — mutating webhook sửa object, ví dụ gắn giá trị mặc định hay chèn sidecar.",
-          why: "Mutating webhook có `reinvocationPolicy: IfNeeded` có thể bị gọi lại khi webhook sau sửa object, nên phải idempotent (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). MutatingAdmissionPolicy viết bằng CEL làm được việc này ngay trong API server, stable từ 1.36.",
+          why: "Mutating webhook có `reinvocationPolicy: IfNeeded` có thể bị gọi lại khi webhook sau sửa object, nên phải idempotent (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). MutatingAdmissionPolicy làm việc này bằng CEL ngay trong API server, stable từ 1.36 (https://kubernetes.io/docs/reference/access-authn-authz/mutating-admission-policy/).",
         },
         {
           t: "**Kiểm schema** — API server validate object theo schema của kind đó.",
@@ -57,7 +57,7 @@ BK.topic({
             why: "Từ Kyverno v1.19, `ClusterPolicy` kiểu cũ bị deprecated và dự kiến gỡ ở v1.20; thay bằng ValidatingPolicy, MutatingPolicy, GeneratingPolicy, DeletingPolicy, ImageValidatingPolicy (https://kyverno.io/docs/guides/migration-to-cel/). ConstraintTemplate của Gatekeeper chứa code Rego hoặc CEL.",
           },
           {
-            cells: ["Làm được", "Chỉ validate.", "Validate, mutate, generate, xoá, kiểm chữ ký image.", "Validate và mutate."],
+            cells: ["Làm được", "Chỉ validate.", "Validate, mutate, generate, xoá, kiểm image.", "Validate và mutate."],
             why: "Gatekeeper mutate qua các CRD Assign, AssignMetadata, ModifySet, AssignImage (https://open-policy-agent.github.io/gatekeeper/website/docs/mutation). GeneratingPolicy của Kyverno tạo object kèm theo khi có object khớp luật.",
           },
           {
@@ -130,7 +130,7 @@ BK.topic({
           why: "Binding dùng `[Warn, Audit]` trước `[Deny]`; Gatekeeper có `enforcementAction` là `dryrun`, `warn`, `deny` (mặc định `deny`) (https://open-policy-agent.github.io/gatekeeper/website/docs/howto).",
         },
         {
-          t: "**Webhook sập thì cluster sập theo**: `failurePolicy` mặc định `Fail` nên mọi request khớp bị từ chối.",
+          t: "**Webhook chết thì chặn ghi**: `failurePolicy` mặc định `Fail` nên mọi request ghi khớp luật bị từ chối.",
           why: "Chạy policy engine nhiều replica sau Service, timeout nhỏ. `timeoutSeconds` nằm trong 1–30 giây, mặc định 10 giây (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Tài liệu khuyên mutating webhook “fail open” bằng `Ignore` và để validating kiểm trạng thái cuối.",
         },
         {
@@ -142,8 +142,8 @@ BK.topic({
           why: "Admin viết template một lần, rồi tạo nhiều Constraint với tham số khác nhau, ví dụ cùng một template đòi label khác nhau cho từng nhóm namespace.",
         },
         {
-          t: "**Luật đơn giản thì ưu tiên VAP hoặc validation rule của CRD** trước khi thêm webhook.",
-          why: "CEL chạy trong API server nên không thêm hop mạng, không có service phải giữ sống. CRD tự viết thì đặt luật thẳng vào schema bằng `x-kubernetes-validations`; xem CRD & Operator Pattern.",
+          t: "**Luật đơn giản dùng CEL trước**: ValidatingAdmissionPolicy hoặc validation rule của CRD, rồi mới tới webhook.",
+          why: "CEL chạy trong API server nên không thêm hop mạng, không có service phải giữ sống. CRD tự viết thì đặt luật thẳng vào schema bằng `x-kubernetes-validations`. Xem CRD & Operator Pattern.",
         },
       ],
     },
@@ -157,7 +157,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao luật bắt buộc nên ở validating chứ không ở mutating?", "Validating chạy sau mọi mutation nên thấy trạng thái cuối. Mutating webhook sau có thể sửa lại object đã kiểm."],
-    ["Pod Security Admission khác ValidatingAdmissionPolicy thế nào?", "PSA áp ba profile cố định theo label namespace. VAP cho tự viết luật CEL cho resource bất kỳ."],
+    ["Pod Security Admission khác ValidatingAdmissionPolicy thế nào?", "Pod Security Admission áp ba profile cố định theo label namespace. ValidatingAdmissionPolicy cho tự viết luật CEL cho resource bất kỳ."],
     ["Policy mới bật `Deny` thì pod vi phạm đang chạy có bị xoá không?", "Không. Admission chỉ xét request mới; object cũ cần audit để tìm, rồi sửa hay xoá tay."],
   ],
 });

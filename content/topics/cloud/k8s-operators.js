@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-core"],
   tldr: {
     t: "**CRD** (CustomResourceDefinition) thêm loại object mới vào Kubernetes API. **Operator** là controller theo dõi object đó và kéo hệ thống thật về đúng `spec`. Reconcile phải **idempotent**.",
-    why: "Operator là client của Kubernetes API đóng vai controller cho một custom resource, nên mở rộng hành vi cluster mà không sửa code Kubernetes (https://kubernetes.io/docs/concepts/extend-kubernetes/operator/). Thường chạy như một Deployment bình thường, ngoài control plane. Vòng reconcile chung: xem Kubernetes căn bản.",
+    why: "Operator là client của Kubernetes API đóng vai controller cho một custom resource, nên mở rộng hành vi cluster mà không sửa code Kubernetes (https://kubernetes.io/docs/concepts/extend-kubernetes/operator/). Thường chạy như một Deployment bình thường, ngoài control plane. Xem Kubernetes căn bản.",
   },
   story: {
     problem: "Vận hành database trong cluster cần tạo, backup, nâng version; làm tay theo runbook thì chậm và dễ sai.",
@@ -49,7 +49,7 @@ BK.topic({
           },
           {
             cells: ["`x-kubernetes-validations`", "Luật kiểm tra viết bằng CEL, chạy ngay trong API server."],
-            why: "CEL (Common Expression Language) là ngôn ngữ biểu thức nhỏ, không có vòng lặp vô hạn. Validation rules stable từ 1.29, thay được nhiều webhook validate đơn giản.",
+            why: "CEL (Common Expression Language) là ngôn ngữ biểu thức nhỏ, chạy ngay trong API server. Validation rules stable từ 1.29, thay được nhiều webhook validate đơn giản.",
           },
           {
             cells: ["`subresources.status`", "Tách endpoint `/status`: người dùng ghi `spec`, controller ghi `status`."],
@@ -93,7 +93,7 @@ BK.topic({
           "            spec:",
           "              type: object",
           "              x-kubernetes-validations:",
-          ["                - rule: \"self.replicas <= 10\"", "CEL, chạy trong API server"],
+          ["                - rule: \"!has(self.replicas) || self.replicas <= 10\"", "replicas không bắt buộc nên kiểm has() trước"],
           "                  message: \"replicas must be at most 10\"",
           "              properties:",
           "                cronSpec:",
@@ -162,7 +162,7 @@ BK.topic({
         },
         {
           t: "**Gỡ operator trước khi xoá object** thì object có finalizer nằm `Terminating` mãi.",
-          why: "Chỉ controller sở hữu finalizer mới gỡ nó; controller không còn chạy thì không ai làm danh sách `finalizers` rỗng. Sửa tay bằng cách xoá finalizer bỏ qua bước dọn tài nguyên ngoài.",
+          why: "Bình thường chỉ controller sở hữu finalizer gỡ nó; controller không còn chạy thì không ai làm danh sách `finalizers` rỗng. Sửa tay bằng cách xoá finalizer bỏ qua bước dọn tài nguyên ngoài.",
         },
       ],
     },

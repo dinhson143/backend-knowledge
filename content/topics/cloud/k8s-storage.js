@@ -85,7 +85,7 @@ BK.topic({
           },
           {
             cells: ["ReadWriteMany (RWX)", "Nhiều node, đọc ghi", "Cần storage mạng hỗ trợ, ví dụ NFS."],
-            why: "Ổ block như EBS gắn vào một máy tại một thời điểm, nên RWX thường đến từ file system mạng. Bảng plugin và mode hỗ trợ nằm ở trang Persistent Volumes.",
+            why: "Mỗi loại volume chỉ hỗ trợ một số access mode; NFS là ví dụ hỗ trợ nhiều client đọc ghi. Bảng plugin và mode hỗ trợ nằm ở https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes.",
           },
           {
             cells: ["ReadWriteOncePod (RWOP)", "Đúng một pod trong cả cluster", "Chỉ cho volume CSI; stable từ 1.29."],
@@ -119,7 +119,7 @@ BK.topic({
       points: [
         {
           t: "**Đang dùng thì không xoá được**: xoá PVC mà pod còn dùng thì PVC nằm `Terminating` tới khi pod thôi dùng.",
-          why: "Finalizer `kubernetes.io/pvc-protection` giữ PVC lại, và `kubernetes.io/pv-protection` giữ PV đang bind (https://kubernetes.io/docs/concepts/storage/persistent-volumes/#storage-object-in-use-protection). Cơ chế finalizer: xem CRD & Operator Pattern.",
+          why: "Finalizer `kubernetes.io/pvc-protection` giữ PVC lại, và `kubernetes.io/pv-protection` giữ PV đang bind (https://kubernetes.io/docs/concepts/storage/persistent-volumes/#storage-object-in-use-protection). Xem CRD & Operator Pattern.",
         },
         {
           t: "**Mở rộng PVC** bằng cách tăng `resources.requests.storage`, chỉ khi StorageClass có `allowVolumeExpansion: true`.",
@@ -127,7 +127,7 @@ BK.topic({
         },
         {
           t: "**StatefulSet** tạo một PVC cho mỗi pod từ `volumeClaimTemplates`; scale down hay xoá StatefulSet mặc định giữ PVC.",
-          why: "Trường `persistentVolumeClaimRetentionPolicy` có `whenDeleted` và `whenScaled`, mỗi trường `Retain` (mặc định) hoặc `Delete`; stable từ 1.32 (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention). Danh tính và thứ tự pod: xem Chạy ổn định trên Kubernetes.",
+          why: "Trường `persistentVolumeClaimRetentionPolicy` có `whenDeleted` và `whenScaled`, mỗi trường `Retain` (mặc định) hoặc `Delete`; stable từ 1.32 (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention). Xem Chạy ổn định trên Kubernetes.",
         },
         {
           t: "**VolumeSnapshot** chụp PVC tại một thời điểm; khôi phục bằng PVC mới có `dataSource` trỏ vào snapshot.",
@@ -139,7 +139,7 @@ BK.topic({
   tips: [
     {
       t: "Database trên Kubernetes thì nêu ba lựa chọn: StorageClass `WaitForFirstConsumer`, reclaim `Retain`, và backup ra ngoài cluster.",
-      why: "Ổ block gắn một zone, nên node chết mà zone đó hết node thì pod nằm `Pending`; xem EKS chuyên sâu. Snapshot cùng hệ storage không thay cho backup ở nơi khác.",
+      why: "Ổ block gắn một zone, nên node chết mà zone đó hết node thì pod nằm `Pending`. Xem EKS chuyên sâu. Snapshot cùng hệ storage không thay cho backup ở nơi khác.",
     },
     "PVC `Pending` thì chạy `kubectl describe pvc`: thiếu StorageClass, đang chờ pod đầu tiên, hoặc CSI driver lỗi.",
   ],
