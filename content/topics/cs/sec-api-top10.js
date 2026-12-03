@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["API3 BOPLA", "Response trả thừa field, request ghi được field không được phép (mass assignment)", "DTO và allowlist cho cả đầu vào lẫn đầu ra"],
-        why: "API3 là thiếu kiểm quyền ở cấp từng thuộc tính của object (https://api-security.owasp.org/editions/2023/en/0x11-t10). Cheat sheet khuyên dùng DTO chứa đúng field được sửa và không chỉ dựa vào blocklist (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
+        why: "API3 là thiếu kiểm quyền ở cấp từng thuộc tính của object (https://api-security.owasp.org/editions/2023/en/0x11-t10). Cheat sheet khuyên dùng DTO chỉ chứa field người dùng được sửa, không bind input thẳng vào domain object (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
       },
       {
         cells: ["API5 BFLA", "User thường gọi được endpoint admin vì đoán đúng URL hoặc đổi method", "Một module phân quyền, mặc định từ chối, gán quyền theo function"],
@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["API6 Business flows", "Bot gom vé, spam đăng ký, lạm dụng mã giới thiệu", "Xác định luồng nhạy cảm, giới hạn theo hành vi và thiết bị"],
-        why: "Tác hại là kinh doanh chứ không phải chiếm hệ thống; OWASP gợi ý phát hiện bước làm nhanh hơn người, chặn headless browser, xác minh người dùng cho luồng rủi ro cao (https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/).",
+        why: "Tác hại là kinh doanh chứ không phải chiếm hệ thống. OWASP gợi ý fingerprint thiết bị chặn headless browser, CAPTCHA, phát hiện thao tác nhanh hơn người, chặn Tor exit node và proxy (https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/).",
       },
       {
         cells: ["API9 Inventory", "Bản `/v1` cũ, host staging, endpoint debug không ai nhớ", "Danh mục API, tài liệu sinh tự động, gỡ bản cũ"],
@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Response dùng serializer allowlist**, không trả thẳng model ORM.",
-      why: "Trả nguyên model làm mỗi cột mới thêm vào bảng tự lộ ra ngoài. Allowlist buộc mỗi field lộ ra phải được chọn có chủ đích (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
+      why: "Trả nguyên model làm mỗi cột mới thêm vào bảng tự lộ ra ngoài. OWASP khuyên tránh hàm chung như `to_json()` và chọn đúng từng thuộc tính cần trả (https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/).",
     },
     {
       t: "**UUID không thay kiểm quyền**: chỉ làm khó dò, không ngăn người có id hợp lệ.",
@@ -100,7 +100,7 @@ BK.topic({
   ],
   cards: [
     ["BOLA khác BFLA ở đâu?", "BOLA: gọi đúng endpoint nhưng với object của người khác. BFLA: gọi endpoint mà vai trò của mình không được phép."],
-    ["Mass assignment chặn thế nào?", "DTO hoặc allowlist field được sửa; không bind nguyên JSON vào model và không chỉ dựa vào blocklist."],
+    ["Mass assignment chặn thế nào?", "DTO hoặc allowlist field được sửa; không bind nguyên JSON vào model."],
     ["Vì sao UUID không thay kiểm quyền?", "Id có thể lộ qua link, log, email; kiểm quyền trên object mới chặn được người có id hợp lệ."],
   ],
 });
