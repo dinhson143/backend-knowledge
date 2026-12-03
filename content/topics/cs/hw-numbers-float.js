@@ -45,7 +45,7 @@ BK.topic({
     },
     {
       t: "**Id 64 bit gửi cho JavaScript dạng chuỗi.** Id trên 2⁵³ bị `JSON.parse` làm tròn thành id khác, không báo lỗi.",
-      why: "`JSON.parse` đọc mọi số thành binary64 nên id trên 2⁵³ − 1 đổi thành id gần nhất biểu diễn được, và không có lỗi nào. Gửi dạng chuỗi tránh việc đó; xem topic Distributed ID Generation.",
+      why: "Cơ chế là giới hạn `MAX_SAFE_INTEGER` ở bảng trên: JavaScript `Number` chỉ giữ đúng số nguyên tới 2⁵³ − 1. Cách sinh id 64 bit ở topic Distributed ID Generation.",
     },
     {
       t: "**So float bằng `math.isclose`, không bằng `==`.** Làm tròn trước cũng không cứu được.",
