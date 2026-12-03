@@ -27,7 +27,7 @@ BK.topic({
   points: [
     { t: "**Key phải hashable**: `list` không làm key được, đổi sang `tuple` hoặc chuỗi (https://docs.python.org/3/faq/design.html#why-must-dictionary-keys-be-immutable).", why: "Hash của key phải cố định suốt đời key. List sửa được tại chỗ nên hash có thể đổi và key bị lạc." },
     { t: "`Counter.most_common()` xếp các phần tử bằng số lần theo thứ tự gặp đầu tiên (https://docs.python.org/3/library/collections.html#collections.Counter.most_common).", why: "Đề yêu cầu thứ tự ổn định khi hoà thì không cần tự sắp lại." },
-    { t: "**O(1) là trung bình**: nhiều key va chạm cùng bucket thì một lần tra có thể tới O(n).", why: "Python salt hash của `str` và `bytes` bằng giá trị ngẫu nhiên mỗi process, để kẻ tấn công khó dựng key va chạm làm dict chậm thành O(n²) (https://docs.python.org/3/reference/datamodel.html#object.__hash__)." },
+    { t: "**O(1) là trung bình**: nhiều key va chạm cùng bucket thì một lần tra có thể tới O(n).", why: "Worst case O(n) mỗi lần tra, hiếm với hash tốt; Python còn salt hash của `str` để chống key va chạm cố ý. Xem list, dict, set: Internals & Big-O." },
   ],
   sections: [
     {

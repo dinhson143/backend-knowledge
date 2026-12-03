@@ -29,7 +29,7 @@ BK.topic({
         why: "Bubble sort chỉ O(n) khi có cờ dừng sớm: một lượt không swap là mảng đã sắp xếp.",
       },
       {
-        cells: ["O(n log n)", "Merge sort, Quick sort, Timsort (`sorted()`)", "~10⁶"],
+        cells: ["O(n log n)", "Merge sort, Quick sort (trung bình), Timsort (`sorted()`)", "~10⁶"],
         why: "Sort bằng so sánh không nhanh hơn được, vì phân biệt n! hoán vị cần log₂(n!) ≈ n log n phép so sánh.",
       },
       {
