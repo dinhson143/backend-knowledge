@@ -37,7 +37,7 @@ BK.topic({
             cells: ["4", "Mã hết hạn sau 7 ngày; hàng nằm lại tới khi nhân viên dọn."],
             why: "Con số 7 ngày lấy theo đề của Hello Interview; trong phỏng vấn hãy hỏi lại và giữ hạn là tham số.",
           },
-          ["5", "Nhân viên mở mọi ngăn có mã hết hạn để lấy hàng ra."],
+          ["5", "Nhân viên mở mọi ngăn có mã hết hạn, lấy hàng trả người gửi."],
           ["6", "Mã sai, mã đã dùng, mã hết hạn báo lỗi riêng."],
         ],
       },
@@ -211,7 +211,7 @@ BK.topic({
             why: "Hai cờ boolean cho phép tổ hợp vô nghĩa như vừa hỏng vừa có hàng mà không ai quản. Enum cộng bảng chuyển chặn chuyển sai; xem State machine trong LLD.",
           },
           {
-            cells: ["Chỉ phát mã khi carrier xác nhận đã đặt hàng?", "Hai pha: giữ chỗ có timeout, xác nhận mới phát mã.", "Thêm trạng thái `RESERVED` cho `Compartment`."],
+            cells: ["Chỉ phát mã khi carrier xác nhận đã bỏ hàng vào ngăn?", "Hai pha: giữ chỗ có timeout, xác nhận mới phát mã.", "Thêm trạng thái `RESERVED` cho `Compartment`."],
             why: "Không xác nhận mà ngăn kẹt hoặc carrier bỏ đi thì khách nhận mã cho ngăn rỗng. Timeout trả ngăn giữ chỗ về trống nếu không có xác nhận.",
           },
           {
@@ -230,7 +230,7 @@ BK.topic({
       points: [
         {
           t: "**Chọn ngăn là check-then-act**: không khoá thì hai carrier được gán cùng một ngăn.",
-          why: "Giữa `not c.occupied` và `occupy()` thread khác có thể chen vào. `occupy()` ném lỗi khi ngăn đã có hàng là lưới an toàn, nhưng carrier thứ hai vẫn thất bại dù còn ngăn khác. Xem Concurrency & Deadlock.",
+          why: "Giữa `not c.occupied` và `occupy()` thread khác có thể chen vào. Phép kiểm trong `occupy()` cũng là check-then-act, nên không thay được lock. Xem Concurrency & Deadlock.",
         },
         {
           t: "**Một lock quanh mỗi method public** của `Locker` là đủ; pickup cùng mã hai lần thì lần sau nhận `TokenUsed`.",

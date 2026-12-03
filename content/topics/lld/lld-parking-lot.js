@@ -91,7 +91,7 @@ BK.topic({
         head: ["Class", "State", "Method", "Luật giữ"],
         rows: [
           {
-            cells: ["ParkingLot", "`levels`, `active` vé mở, `parked` biển số, `lock`", "`park`, `leave`, `available`", "R3, R4, R7: vé một lần, xe không vào hai lần."],
+            cells: ["ParkingLot", "`levels`, `fee_policy`, `clock`, `active` vé mở, `parked` biển số, `lock`", "`park`, `leave`, `available`", "R3, R4, R7: vé một lần, xe không vào hai lần."],
             why: "`ParkingLot` là nơi duy nhất thấy mọi tầng và mọi vé, nên giữ luật xuyên tầng. Nó không tự so cỡ xe với cỡ chỗ mà hỏi `Level` (Tell, Don't Ask).",
           },
           {
@@ -243,11 +243,12 @@ BK.topic({
             why: "Luật phí kết hợp được bằng Decorator, ví dụ `HolidaySurcharge(HourlyFee(...))`. Xem Design Patterns (GoF).",
           },
           {
-            cells: ["Xe điện cần chỗ có sạc", "Thêm `features` cho `Spot` và `Vehicle`; `can_fit` kiểm thêm.", "`Spot.can_fit`; tạo chỗ qua Factory từ cấu hình."],
+            cells: ["Xe điện cần chỗ có sạc", "Thêm `features` cho `Spot` và `Vehicle`; `can_fit` kiểm thêm.", "`Spot.can_fit` và chỗ tạo `Spot` từ cấu hình."],
             why: "Thêm field rẻ hơn thêm cây con `EVSpot` khi khác biệt chỉ là một thuộc tính. Tách subclass khi chỗ sạc có hành vi riêng, như tính thêm phí sạc.",
           },
           {
             cells: ["Chọn chỗ gần cổng vào", "Tách `SpotPicker` (Strategy) khỏi `Level.find_spot`; picker nhận cổng.", "`Level`, `ParkingLot.park` nhận thêm cổng."],
+            why: "Khung `SpotPicker` với hai cách chọn đã có trong bản rút gọn ở Vòng machine coding; ở đây chỉ thêm tham số cổng.",
           },
           {
             cells: ["Đặt chỗ trước", "Thêm `Reservation`; `Spot` có trạng thái AVAILABLE, RESERVED, OCCUPIED.", "`Spot` thành state machine; `ParkingLot` thêm `reserve`."],
@@ -264,9 +265,8 @@ BK.topic({
   tips: [
     {
       t: "Hỏi “xe nhỏ đỗ chỗ lớn được không” trước tiên; câu trả lời quyết định luật vừa cỡ và luật chọn chỗ.",
-      why: "Cho phép thì phải chọn chỗ nhỏ nhất vừa, không thì xe máy chiếm chỗ xe tải. Không cho phép thì `can_fit` so bằng và mỗi cỡ có danh sách riêng.",
+      why: "Không cho phép thì `can_fit` so bằng và mỗi cỡ có danh sách riêng.",
     },
-    "Không dựng cây `Car`, `Truck` khi chúng chỉ khác cỡ; enum `Size` là đủ.",
   ],
   cards: [
     [
