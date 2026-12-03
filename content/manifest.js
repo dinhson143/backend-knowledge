@@ -246,6 +246,7 @@
     "content/topics/dsa/dsa-dp.js",
     "content/topics/dsa/dsa-design-ds.js",
     "content/topics/dsa/math-probability.js",
+    "content/topics/dsa/dsa-number-theory.js",
     "content/topics/cs/os-process-lifecycle.js",
     "content/topics/cs/thr-thread-vs-process.js",
     "content/topics/cs/os-context-switch.js",
