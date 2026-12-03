@@ -22,7 +22,7 @@ BK.topic({
       ["Method thường", "`self`", "Đọc, ghi state của instance"],
       { cells: ["`@classmethod`", "`cls`", "Factory `from_dict`, constructor phụ"], why: "Lớp con gọi `Sub.from_dict(...)` thì `cls` là `Sub`, nên factory trả đúng lớp con (https://docs.python.org/3/library/functions.html)." },
       ["`@staticmethod`", "Không có", "Hàm tiện ích đặt trong namespace class"],
-      ["`@property`", "`self`", "Attribute tính toán, xem `py-descriptors-properties`"],
+      ["`@property`", "`self`", "Attribute tính toán, xem bài Descriptors"],
     ],
   },
   points: [
@@ -99,7 +99,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi `super()` gọi ai: in `type(self).__mro__` ra rồi chỉ vào class đứng ngay sau class hiện tại.",
-    "Default là list, dict thì tạo trong `__init__`; class attribute chỉ cho hằng số và cấu hình chung.",
   ],
   cards: [
     ["`super()` trong đa kế thừa gọi class nào?", "Class đứng sau class hiện tại trong MRO của `type(self)`, có thể là anh em chứ không phải cha."],

@@ -23,8 +23,8 @@ BK.topic({
         why: "`__repr__` nên \"look like a valid Python expression\" tạo lại object (https://docs.python.org/3/reference/datamodel.html). Log và debugger dùng nó.",
       },
       {
-        cells: ["`str(x)`, `print(x)`, `f\"{x}\"`", "`__str__`", "Cho người dùng; thiếu thì dùng `__repr__`"],
-        why: "`print(str(m), repr(m), [m])` → `5 VND Money(5) [Money(5)]`: list in phần tử bằng `repr`.",
+        cells: ["`str(x)`, `print(x)`", "`__str__`", "Cho người dùng; thiếu thì dùng `__repr__`"],
+        why: "`print(str(m), repr(m), [m])` → `5 VND Money(5) [Money(5)]`: list in phần tử bằng `repr`. `f\"{x}\"` gọi `__format__`, bản mặc định của `object` trả `str(x)` (https://docs.python.org/3/reference/datamodel.html).",
       },
       {
         cells: ["`==`, `!=`, `<`, `<=`…", "`__eq__`, `__ne__`, `__lt__`, `__le__`…", "Trả `NotImplemented` khi không so được"],
@@ -73,10 +73,9 @@ BK.topic({
   ],
   tips: [
     "Được yêu cầu class dùng với `len` và `for`: viết `__len__`, `__getitem__`, rồi thử `len(x)`, `list(x)`, `in`.",
-    "Class chứa dữ liệu: nhắc `@dataclass` và `frozen=True` để có `__hash__` (https://docs.python.org/3/library/dataclasses.html).",
   ],
   cards: [
-    ["Định nghĩa `__eq__` mà quên `__hash__` thì sao?", "Python đặt `__hash__ = None`, instance không làm key dict hay phần tử set được."],
+    ["Vì sao object mutable có `__eq__` không nên hashable?", "Sửa field làm hash đổi; object đã nằm trong dict hoặc set ở ô cũ nên tra lại không thấy."],
     ["`__repr__` khác `__str__`?", "`__repr__` cho developer, giống biểu thức tạo lại object; `__str__` cho người dùng, thiếu thì dùng `__repr__`."],
     ["`__add__` nên làm gì khi không cộng được?", "Trả `NotImplemented` để Python thử `__radd__`; cả hai không được thì `TypeError`."],
   ],
