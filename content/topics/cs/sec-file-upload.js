@@ -62,11 +62,11 @@ BK.topic({
         },
         {
           t: "**Nhận kết quả** — GuardDuty gắn tag kết quả và phát event lên EventBridge, giao ít nhất một lần.",
-          why: "Tag nhận một trong `NO_THREATS_FOUND`, `THREATS_FOUND`, `UNSUPPORTED`, `ACCESS_DENIED`, `FAILED`. Tagging phải bật trước khi object được upload; object đã đủ 10 tag thì chỉ còn event. Handler phải idempotent.",
+          why: "Tag nhận một trong `NO_THREATS_FOUND`, `THREATS_FOUND`, `UNSUPPORTED`, `ACCESS_DENIED`, `FAILED` (https://docs.aws.amazon.com/guardduty/latest/ug/monitoring-malware-protection-s3-scans-gdu.html). Tagging phải bật trước khi object được upload; object đã đủ 10 tag thì chỉ còn event (https://docs.aws.amazon.com/guardduty/latest/ug/tag-based-access-s3-malware-protection.html). Handler phải idempotent.",
         },
         {
           t: "**Chốt trạng thái** — chỉ `NO_THREATS_FOUND` chuyển file sang `READY`; mọi giá trị khác giữ chặn và báo người vận hành.",
-          why: "`UNSUPPORTED` hay `FAILED` nghĩa là chưa quét được, không phải là sạch. Antivirus chỉ bắt mẫu nó biết, nên OWASP đặt quét cạnh các lớp kiểm khác, không thay chúng.",
+          why: "`UNSUPPORTED` là bị bỏ qua, ví dụ file có mật khẩu, archive nén tỉ lệ quá cao hoặc vượt quota; `FAILED` là lỗi nội bộ (https://docs.aws.amazon.com/guardduty/latest/ug/monitoring-malware-protection-s3-scans-gdu.html). Cả hai trường hợp máy quét chưa đọc nội dung, nên coi mọi giá trị khác `NO_THREATS_FOUND` là chưa sạch.",
         },
       ],
     },
@@ -88,12 +88,12 @@ BK.topic({
             why: "Không có `allow-same-origin` thì trang có origin `null`, không đọc được cookie hay `localStorage`; không có `allow-scripts` thì script không chạy. Directive này chỉ có hiệu lực ở response header, không ở thẻ `meta` (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox).",
           },
           {
-            cells: ["Domain riêng cho file người dùng", "Script lọt qua không đọc được cookie hay gọi API của domain chính"],
+            cells: ["Domain riêng cho file người dùng", "Script lọt qua không đặt hay đọc được cookie của domain chính"],
             why: "Subdomain chưa đủ: subdomain đặt được cookie cho domain cha, nên GitHub chuyển Pages sang `github.io` để chặn cookie tossing (https://github.blog/news-insights/the-library/yummy-cookies-across-domains/).",
           },
           {
             cells: ["`Content-Type` do server đặt", "Không trả lại loại client khai lúc upload, như `text/html`"],
-            why: "Server lấy loại từ allowlist sau khi kiểm nội dung. Với S3, presigned GET đặt lại được bằng `response-content-type`.",
+            why: "Server lấy loại từ allowlist sau khi kiểm nội dung. Với S3, presigned GET đặt lại được bằng `response-content-type` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).",
           },
         ],
       },
