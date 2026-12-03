@@ -294,6 +294,7 @@
     "content/topics/cs/sec-ssrf-egress.js",
     "content/topics/cs/sec-file-upload.js",
     "content/topics/cs/sec-pki-certificates.js",
+    "content/topics/cs/sec-xss-csp.js",
     "content/topics/cs/net-ip-subnet-nat.js",
     "content/topics/cs/net-mtu-pmtud.js",
     "content/topics/cs/net-zero-copy.js",

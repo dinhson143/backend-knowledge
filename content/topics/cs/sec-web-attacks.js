@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**XSS**: encode theo nơi dữ liệu rơi vào (HTML, attribute, JS, CSS, URL). Framework escape sẵn; lối thoát như `dangerouslySetInnerHTML` mở lại lỗ (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
-      why: "Encode sai ngữ cảnh vẫn chạy được script. User cần nhập HTML thì dùng sanitizer như DOMPurify.",
+      why: "Encode sai ngữ cảnh vẫn chạy được script. User cần nhập HTML thì dùng sanitizer như DOMPurify. Ba loại XSS, sink an toàn và strict CSP: xem XSS & Content Security Policy.",
     },
     "**CSP và cookie `HttpOnly`** chỉ là lớp phụ cho XSS: giảm thiệt hại, không sửa gốc (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
     {
