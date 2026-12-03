@@ -57,7 +57,7 @@ window.ROADMAP = [
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
-      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "pattern-blobs", "search", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
+      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "pattern-blobs", "upload-resumable", "search", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch"] },
@@ -77,7 +77,7 @@ window.ROADMAP = [
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-http-semantics", "net-http-versions", "net-grpc", "net-tls", "net-cors-cookies", "net-ip-subnet-nat"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float", "hw-text-encoding", "hw-cpu-execution"] },
       { id: "cs.lang", title: "Compiler & Interpreter", topics: ["pl-compile-vs-interpret", "pl-parsing-ast", "pl-regex-automata", "pl-linking-loading"] },
-      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging", "sec-session-lifecycle", "sec-mfa-passkeys", "sec-ssrf-egress"] },
+      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging", "sec-session-lifecycle", "sec-mfa-passkeys", "sec-ssrf-egress", "sec-file-upload"] },
     ] },
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
