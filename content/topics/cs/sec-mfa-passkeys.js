@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sec-account-abuse", "sec-session-lifecycle"],
   tldr: {
     t: "MFA không ngang nhau: SMS, OTP và push vẫn bị lừa qua trang giả; **passkey (WebAuthn)** chống phishing vì chữ ký gắn với domain. Lỗ thường nằm ở **luồng khôi phục**.",
-    why: "NIST bắt verifier ở AAL2 phải cho ít nhất một lựa chọn chống phishing, AAL3 thì bắt buộc (https://pages.nist.gov/800-63-4/sp800-63b/aal/). OWASP: khôi phục MFA không được cho kẻ tấn công đường vòng chiếm tài khoản (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).",
+    why: "AAL là mức tin cậy xác thực của NIST; AAL2 cần hai yếu tố. NIST bắt verifier ở AAL2 phải cho ít nhất một lựa chọn chống phishing, AAL3 thì bắt buộc (https://pages.nist.gov/800-63-4/sp800-63b/aal/). OWASP: khôi phục MFA không được cho kẻ tấn công đường vòng chiếm tài khoản (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).",
   },
   story: {
     problem: "User nhập mã OTP vào trang đăng nhập giả; kẻ tấn công chuyển ngay mã đó sang trang thật và vào được.",
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["SMS, cuộc gọi", "Không", "SIM swap, user bị lừa đọc mã"],
-        why: "NIST xếp PSTN là authenticator bị hạn chế: phải có lựa chọn khác và báo rủi ro cho user (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/). OWASP khuyên không dùng cho app giữ dữ liệu cá nhân.",
+        why: "NIST xếp PSTN (mạng điện thoại, gồm SMS và cuộc gọi) là authenticator bị hạn chế: phải có lựa chọn khác và báo rủi ro cho user (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/). OWASP khuyên không dùng cho app giữ dữ liệu cá nhân.",
       },
       {
         cells: ["Mã qua email", "Không", "An toàn ngang hộp mail, thường không có MFA"],
@@ -50,7 +50,7 @@ BK.topic({
         },
         {
           t: "Trình duyệt gọi `navigator.credentials.get()` với `rpId`; authenticator hỏi vân tay hoặc PIN rồi **ký**.",
-          why: "Trình duyệt gắn origin vào dữ liệu được ký, và authenticator chỉ dùng khoá đã đăng ký cho đúng `rpId` đó.",
+          why: "Chữ ký phủ `clientDataJSON` (trình duyệt ghi lại những gì nó thấy, gồm challenge và origin) và `authenticatorData` (https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API/Attestation_and_Assertion). Vì vậy chữ ký đổi theo origin của trang.",
         },
         {
           t: "Server kiểm **challenge, origin, `rpId`, cờ UV**, rồi kiểm chữ ký bằng public key đã lưu.",
@@ -82,7 +82,7 @@ BK.topic({
           why: "Kẻ đã có mật khẩu spam push đến khi user bấm đồng ý cho xong. NIST khuyên giới hạn tốc độ hoặc tổng số push (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/); OWASP gợi ý number matching và theo dõi đợt push dồn dập.",
         },
         {
-          t: "**Mọi đường đăng nhập qua MFA**: web, mobile, API cũ, đăng nhập kiểu cũ.",
+          t: "**Mọi đường đăng nhập qua MFA**: web, app mobile, API riêng.",
           why: "OWASP nhấn mạnh phủ mọi đường đăng nhập, kể cả API và app mobile riêng (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html). Một endpoint cũ chỉ cần mật khẩu là đủ vô hiệu MFA.",
         },
         {
