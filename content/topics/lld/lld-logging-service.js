@@ -241,7 +241,7 @@ BK.topic({
           "",
           "",
           "console = AsyncAppender(StreamAppender(sys.stdout, TextFormatter()))",
-          "errors = StreamAppender(sys.stdout, JsonFormatter(), level=Level.ERROR)",
+          ["errors = StreamAppender(sys.stderr, JsonFormatter(), level=Level.ERROR)", "Stream riêng: lock nằm trong từng appender, hai appender chung một stream thì dòng vẫn có thể xen."],
           "log = get_logger(\"orders\")",
           "log.clock = lambda: 0.0",
           "log.appenders += [console, errors]",
@@ -284,7 +284,7 @@ BK.topic({
         rows: [
           {
             cells: ["Xoay file theo cỡ hoặc theo ngày?", "`RollingFileAppender` nhận một `RotationPolicy` (Strategy)."],
-            why: "Python có sẵn `RotatingFileHandler` theo cỡ và `TimedRotatingFileHandler` theo giờ (https://docs.python.org/3/library/logging.handlers.html). `Logger` và `Formatter` không đổi, chỉ appender biết file.",
+            why: "Python có sẵn `RotatingFileHandler` xoay khi file vượt `maxBytes` và `TimedRotatingFileHandler` xoay theo khoảng thời gian cấu hình (https://docs.python.org/3/library/logging.handlers.html). `Logger` và `Formatter` không đổi, chỉ appender biết file.",
           },
           {
             cells: ["Logger theo cây tên, `app.db` dùng appender của `app`?", "Registry giữ cây; record đi tiếp lên logger cha."],
@@ -300,7 +300,7 @@ BK.topic({
           },
           {
             cells: ["Đổi level lúc đang chạy?", "Gán `logger.level`; đổi cả cây thì registry duyệt và gán."],
-            why: "Gán một thuộc tính là đủ cho logger đơn. Có cây logger thì con không đặt level riêng sẽ lấy level của cha gần nhất.",
+            why: "Gán một thuộc tính là đủ cho logger đơn. Có cây logger thì con để `NOTSET` sẽ dùng level của tổ tiên gần nhất có đặt level, như `getEffectiveLevel()` của Python (https://docs.python.org/3/library/logging.html).",
           },
         ],
       },

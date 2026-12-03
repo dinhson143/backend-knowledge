@@ -153,7 +153,7 @@ BK.topic({
           "",
           "",
           "class RateLimiter:",
-          ["    def __init__(self, clock=time.monotonic):", "`time.monotonic()` không chạy lùi khi đổi giờ hệ thống; test truyền đồng hồ giả."],
+          ["    def __init__(self, clock=time.monotonic):", "`time.monotonic()` không chạy lùi khi đổi giờ hệ thống (https://docs.python.org/3/library/time.html); test truyền đồng hồ giả."],
           "        self.clock = clock",
           "        self._rules: dict[str, Rule] = {}",
           "        self._entries: dict[tuple[str, str], tuple[threading.Lock, Algorithm]] = {}",
