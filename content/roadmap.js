@@ -139,10 +139,10 @@ window.ROADMAP = [
     ] },
 ];
 
-/* So sánh với mục lục Hello Interview (mục lục kiểm ngày 2026-11-01, phần đã có đối chiếu repo ngày 2026-11-30) */
+/* So sánh với mục lục Hello Interview (mục lục kiểm ngày 2026-11-01, phần đã có đối chiếu repo ngày 2026-12-04) */
 window.HI_GAPS = [
-  ["Question Breakdowns (System Design)", "32 bài", "13 bài có HLD chạy trực tiếp", "Còn 19: Local Delivery, Tinder, LeetCode, YouTube, FB Live Comments, FB Post Search, Instagram, Strava, Distributed Cache, Online Auction, Job Scheduler, News Aggregator, Price Tracker, Notification System, Robinhood, Metrics Monitoring, Online Chess, ChatGPT, Flash Sale"],
-  ["Technology Deep Dives", "15 bài", "Kafka, Redis chi tiết (6 mô phỏng) + bảng tóm tắt 15 công nghệ", "Đã có bài sâu: Elasticsearch, Cassandra, DynamoDB, PostgreSQL, Vector DB, Time-series DB; CDC (outbox-cdc) và Temporal (durable-execution) có một phần. Chưa có: Flink, ZooKeeper"],
+  ["Question Breakdowns (System Design)", "32 bài", "19 bài có HLD chạy trực tiếp", "Còn 13: Local Delivery, Tinder, FB Post Search, Instagram, Strava, Distributed Cache, News Aggregator, Price Tracker, Robinhood, Metrics Monitoring, Online Chess, ChatGPT, Flash Sale"],
+  ["Technology Deep Dives", "15 bài", "Kafka, Redis chi tiết (6 mô phỏng) + bảng tóm tắt 15 công nghệ", "Đã có bài sâu: Elasticsearch, Cassandra, DynamoDB, PostgreSQL, Vector DB, Time-series DB; CDC (outbox-cdc) và Temporal (durable-execution) có một phần. Đã có thêm Flink (apache-flink) và ZooKeeper (zookeeper-etcd)"],
   ["Delivery Framework", "Có Capacity Estimation", "Đã bổ sung", "—"],
   ["Core Concepts", "9", "9 (Numbers to Know là bổ sung)", "Miro thiếu Numbers to Know"],
   ["Key Technologies", "10", "10", "Miro để trống CDN, LB, API Gateway, Streams"],
