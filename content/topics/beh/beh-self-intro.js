@@ -65,7 +65,7 @@ BK.topic({
         },
         {
           t: "Tránh câu tra được trên trang chủ công ty; lương và phúc lợi để hỏi recruiter (gợi ý của site).",
-          why: "Câu tra được cho thấy bạn chưa tìm hiểu. Interviewer kỹ thuật thường không quyết chuyện lương.",
+          why: "Câu tra được cho thấy bạn chưa tìm hiểu. Interviewer kỹ thuật thường không quyết chuyện lương. Khi đã có offer: xem Đọc offer & đàm phán.",
         },
       ],
     },
