@@ -8,7 +8,7 @@ BK.topic({
   needs: ["graceful-shutdown-drain", "queue"],
   tldr: {
     t: "Worker dừng gọn theo thứ tự: **ngừng lấy việc mới**, làm xong hoặc trả lại việc, commit, flush, rồi mới đóng pool. Việc bị cắt sẽ được giao lại, nên handler phải **idempotent**.",
-    why: "Message chưa ack được broker giao lại: RabbitMQ khi kết nối đóng, SQS và Celery trên Redis khi hết visibility timeout. Thứ tự sai thì mất việc (ack trước khi xong) hoặc làm trùng (xong mà chưa commit).",
+    why: "Message chưa ack được broker giao lại: RabbitMQ khi kết nối đóng (https://www.rabbitmq.com/docs/confirms), SQS khi hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Thứ tự sai thì mất việc (ack trước khi xong) hoặc làm trùng (xong mà chưa commit).",
   },
   story: {
     problem: "Mỗi lần deploy, vài task gửi email chạy hai lần và vài job mất hẳn, không log lỗi nào.",
@@ -58,14 +58,14 @@ BK.topic({
           },
           {
             cells: ["Kafka consumer", "Tự cài: `wakeup()`, xử lý nốt, commit, `close()`.", "Record sau offset đã commit được xử lý lại."],
-            why: "Offset là điểm bắt đầu cho consumer kế tiếp; mọi record sau offset commit cuối sẽ chạy lại sau rebalance.",
+            why: "Offset đã commit là vị trí consumer kế tiếp bắt đầu đọc khi nhận partition, nên mọi record sau đó chạy lại (https://kafka.apache.org/39/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html).",
           },
           {
             cells: ["SQS", "Tự cài: ngừng `ReceiveMessage`, xoá message đã xong, trả visibility 0 cho phần dư.", "Message hiện lại khi hết visibility timeout (mặc định 30 giây)."],
             why: "Visibility timeout tối đa 12 giờ tính từ lần nhận đầu (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).",
           },
           {
-            cells: ["RabbitMQ", "Hủy consumer, ack việc xong, đóng channel.", "Delivery chưa ack được requeue với cờ `redeliver`."],
+            cells: ["RabbitMQ", "Huỷ consumer, ack việc xong, đóng channel.", "Delivery chưa ack được requeue với cờ `redeliver`."],
             why: "Broker requeue khi channel hoặc kết nối TCP mất, kể cả process chết (https://www.rabbitmq.com/docs/confirms). Cờ `redeliver=true` báo message có thể đã được xử lý một phần.",
           },
         ],
@@ -76,7 +76,7 @@ BK.topic({
       points: [
         {
           t: "**Celery trên Redis bị SIGKILL**: task `acks_late` chỉ chạy lại sau `visibility_timeout`, mặc định 1 giờ.",
-          why: "Visibility timeout là thời gian chờ worker ack trước khi giao lại (https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html). Khi dừng gọn, worker trả message chưa ack về broker (log \"Restoring N unacknowledged message(s)\") nên không phải chờ (https://docs.celeryq.dev/en/stable/userguide/workers.html).",
+          why: "Visibility timeout là thời gian chờ worker ack trước khi giao lại (https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html). Ví dụ soft shutdown trong docs cho thấy worker dừng có kiểm soát thì log \"Restoring N unacknowledged message(s)\"; sau hard shutdown docs cảnh báo không chắc trả được (https://docs.celeryq.dev/en/stable/userguide/workers.html).",
         },
         {
           t: "**Celery 5.5 có soft shutdown**: `worker_soft_shutdown_timeout` cho task chạy thêm có hạn rồi huỷ và trả message.",
@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Việc dài hơn grace**: tăng `terminationGracePeriodSeconds` riêng cho pod worker, hoặc chia việc và lưu checkpoint.",
-          why: "Grace là giới hạn cứng cho cả quá trình dừng (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Pod worker không nhận traffic nên grace dài chỉ làm rollout chậm; việc nhiều giờ thì nên chạy như workflow bền, xem Durable execution.",
+          why: "Grace là giới hạn cứng cho cả quá trình dừng (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Pod worker không nhận traffic nên grace dài chỉ làm rollout chậm; việc nhiều giờ thì nên chạy như workflow bền, xem Durable Execution.",
         },
       ],
     },

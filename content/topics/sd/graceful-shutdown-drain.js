@@ -31,7 +31,7 @@ BK.topic({
           why: "Hook không chạy song song với signal: TERM chỉ được gửi khi hook kết thúc (https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/). Không có `preStop` thì `SIGTERM` tới gần như ngay, đúng lúc LB còn gửi request.",
         },
         {
-          t: "**Endpoint chuyển terminating** — cùng lúc bước 2, EndpointSlice đặt `ready=false` cho pod; proxy và LB ngừng gửi traffic mới.",
+          t: "**Endpoint chuyển terminating** — cùng lúc bước 2, EndpointSlice đặt `ready=false` cho pod đang xoá.",
           why: "Endpoint chưa bị xoá ngay mà mang điều kiện `terminating`; `serving` vẫn cho biết pod còn phục vụ được (https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/). Nên trong Kubernetes không cần tự làm fail readiness để rút pod khỏi Service.",
         },
         {
@@ -60,8 +60,8 @@ BK.topic({
           why: "Sleep action beta bật mặc định từ 1.30, GA ở 1.34 (https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/). Image distroless không có shell (https://github.com/GoogleContainerTools/distroless), nên `exec` gọi `sleep` lỗi và pod nhận TERM ngay.",
         },
         {
-          t: "**`deregistration_delay` của ALB** nên dài hơn request lâu nhất và ngắn hơn grace; mặc định 300 giây.",
-          why: "Trong lúc `draining`, ALB không gửi request mới nhưng chờ request dở. Target đóng kết nối trước khi hết delay thì client nhận lỗi 5xx (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html). Delay 300 giây với pod bị giết sau 30 giây chỉ làm rollout chậm, không cứu request nào.",
+          t: "**`deregistration_delay` của ALB** (mặc định 300 giây) phải đủ cho request lâu nhất, và pod phải sống tới lúc đó.",
+          why: "Trong lúc `draining`, ALB không gửi request mới nhưng chờ request dở. Target đóng kết nối trước khi hết delay thì client nhận lỗi 5xx; target hết request và kết nối thì ALB hoàn tất sớm (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html). Nên grace của pod cũng phải phủ request dài nhất, không chỉ delay của ALB.",
         },
         {
           t: "**Idle timeout của app lớn hơn idle timeout của LB** (ALB mặc định 60 giây), không thì có 502 ngẫu nhiên.",
@@ -81,19 +81,19 @@ BK.topic({
         rows: [
           {
             cells: ["HTTP/1.1 keep-alive", "Gửi `Connection: close` ở response cuối rồi đóng.", "Đóng kết nối idle có thể trùng lúc client vừa gửi request."],
-            why: "`close` báo bên gửi sẽ đóng kết nối sau response này (https://www.rfc-editor.org/rfc/rfc9112#section-9.6). RFC 9112 §9.5 nêu đúng race: server thấy kết nối idle, client thấy request đang đi; client cần retry request idempotent.",
+            why: "`close` báo bên gửi sẽ đóng kết nối sau response này (https://www.rfc-editor.org/rfc/rfc9112#section-9.6). RFC 9112 §9.5 nêu đúng race: server thấy kết nối idle, client thấy request đang đi. Điều kiện client được tự retry nằm ở RFC 9110 §9.2.2 (https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2).",
           },
           {
             cells: ["HTTP/2", "GOAWAY hai lần: lần đầu stream ID tối đa, sau một RTT gửi ID thật.", "Stream trên last-stream-id chưa được xử lý, retry an toàn."],
-            why: "Quy trình hai bước ở RFC 9113 §6.8 cho stream đang tạo kịp tới (https://www.rfc-editor.org/rfc/rfc9113.html#section-6.8). Go `net/http` gửi GOAWAY khi gọi `Shutdown` qua `RegisterOnShutdown` của gói http2 (https://github.com/golang/net/blob/master/http2/server.go).",
+            why: "Quy trình hai bước ở RFC 9113 §6.8 cho stream đang tạo kịp tới (https://www.rfc-editor.org/rfc/rfc9113.html#section-6.8). Go `net/http` gửi GOAWAY khi gọi `Shutdown`: gói http2 đăng ký hàm dừng gọn qua `RegisterOnShutdown` (https://github.com/golang/net/blob/master/http2/server.go).",
           },
           {
             cells: ["gRPC", "`GracefulStop` gửi GOAWAY; `MAX_CONNECTION_AGE` buộc client nối lại định kỳ.", "Không đặt max age thì pod mới scale lên gần như không nhận traffic."],
-            why: "Client giữ một kết nối HTTP/2 lâu dài, LB L4 chỉ chia theo kết nối. `MAX_CONNECTION_AGE` có jitter ±10%, `MAX_CONNECTION_AGE_GRACE` giới hạn thời gian chờ RPC dở; cả ba mặc định vô hạn (https://github.com/grpc/proposal/blob/master/A9-server-side-conn-mgt.md).",
+            why: "Client giữ một kết nối HTTP/2 lâu dài, LB L4 chỉ chia theo kết nối. `MAX_CONNECTION_AGE` có jitter ±10%, `MAX_CONNECTION_AGE_GRACE` giới hạn thời gian chờ RPC dở; cả hai cùng `MAX_CONNECTION_IDLE` đều mặc định vô hạn (https://github.com/grpc/proposal/blob/master/A9-server-side-conn-mgt.md).",
           },
           {
             cells: ["WebSocket", "Gửi close frame mã 1001 (going away) hoặc 1012 (service restart).", "Mọi client nối lại cùng lúc thành thundering herd."],
-            why: "1001 nghĩa là endpoint rời đi, như server tắt (https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1); 1012 có trong registry IANA (https://www.iana.org/assignments/websocket/websocket.xml). Client nên nối lại với backoff có jitter; server nên đóng dần theo lô chứ không đóng hết một lúc.",
+            why: "1001 nghĩa là endpoint rời đi, như server tắt (https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1); 1012 có trong registry IANA (https://www.iana.org/assignments/websocket/websocket.xml). Client nên nối lại với backoff có jitter (xem Timeout, Retry & Circuit Breaker); đóng dần theo lô phía server là cách làm thực tế, không phải quy định của RFC.",
           },
         ],
       },
