@@ -44,7 +44,7 @@ BK.topic({
     },
     {
       t: "**Review sớm** với người cộng tác gần, rồi mới tới reviewer rộng hơn.",
-      why: "Lỗi thiết kế bắt được sớm thì sửa rẻ. Hệ thống chưa ship mà design đổi thì cập nhật doc; một hai năm sau đọc lại để xem mình đoán đúng hay sai (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+      why: "Hệ thống chưa ship mà design đổi thì cập nhật doc; một hai năm sau đọc lại để xem mình đoán đúng hay sai (https://www.industrialempathy.com/posts/design-docs-at-google/).",
     },
     {
       t: "**ADR** gồm tiêu đề, context, decision, status, consequences; mỗi bản một đến hai trang.",

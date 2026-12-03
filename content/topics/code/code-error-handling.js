@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn exception hay error value, không nuốt lỗi và thêm ngữ cảnh",
   tldr: {
     t: "Ba luật: không nuốt lỗi, bắt hẹp ở đúng tầng biết xử lý, và thêm ngữ cảnh khi đẩy lỗi lên mà vẫn giữ lỗi gốc.",
-    why: "Lỗi bị nuốt thành dữ liệu sai âm thầm (https://docs.python.org/3/tutorial/errors.html). Effective Go gọi bỏ qua error là \"terrible practice\" (https://go.dev/doc/effective_go#errors).",
+    why: "Lỗi bị nuốt thành dữ liệu sai âm thầm (https://docs.python.org/3/tutorial/errors.html). Effective Go gọi bỏ qua error là \"terrible practice\" (https://go.dev/doc/effective_go#blank_assign).",
   },
   story: {
     problem: "`except Exception: pass` nuốt lỗi API đối tác; ba tuần sau kế toán mới thấy thiếu đơn.",
@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Dịch lỗi ở ranh giới tầng**: repository đổi `UniqueViolation` (SQLSTATE 23505) thành `EmailAlreadyUsedError`; handler đổi nó thành 409.",
-      why: "Wrap là đưa lỗi vào API, nên đừng `%w` chi tiết như `sql.ErrNoRows` (https://www.psycopg.org/psycopg3/docs/api/errors.html).",
+      why: "psycopg ném `UniqueViolation` cho SQLSTATE 23505 (https://www.psycopg.org/psycopg3/docs/api/errors.html). Go: wrap bằng `%w` biến lỗi gốc thành một phần API, nên đừng wrap chi tiết như `sql.ErrNoRows` nếu không muốn giữ nó mãi (https://go.dev/blog/go1.13-errors).",
     },
     "**Cây exception riêng**: gốc `AppError(Exception)`, dưới là `NotFoundError`, `ValidationError`; nghĩa trùng thì dùng `ValueError` có sẵn.",
     {
