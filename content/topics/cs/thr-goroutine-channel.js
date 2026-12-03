@@ -64,7 +64,7 @@ BK.topic({
     },
     {
       t: "**Phát hiện leak**: `runtime.NumGoroutine()` tăng mãi, profile `/debug/pprof/goroutine` cho stack nơi chúng chờ. Quên gọi `cancel` cũng leak.",
-      why: "Số goroutine tăng mãi dù tải không tăng là dấu hiệu leak; profile cho biết chúng chặn ở dòng nào. Quên gọi hàm `cancel` của `context.WithCancel` giữ context sống, và `go vet` cảnh báo trường hợp này (https://go.dev/doc/diagnostics; https://pkg.go.dev/context).",
+      why: "Profile cho biết hàng nghìn goroutine cùng chặn ở dòng nào. Quên gọi hàm `cancel` của `context.WithCancel` giữ context sống, và `go vet` cảnh báo trường hợp này (https://go.dev/doc/diagnostics; https://pkg.go.dev/context).",
     },
   ],
   sections: [
@@ -142,7 +142,6 @@ BK.topic({
   ],
   tips: [
     "Viết code channel trên bảng thì nói ngay **ai close** từng channel và goroutine nào thoát bằng đường nào.",
-    "Hỏi goroutine leak: kể ca gửi không ai nhận, cách sửa bằng `ctx.Done()`, và cách tìm bằng goroutine profile.",
   ],
   cards: [
     ["Gửi vào channel đã close thì sao? Nhận thì sao?", "Gửi thì panic. Nhận thì lấy hết giá trị còn lại, sau đó zero value ngay với `ok` là `false`."],
