@@ -68,11 +68,11 @@ BK.topic({
       points: [
         {
           t: "**Idle heartbeat** chiếm gần hết traffic nhưng chỉ cần câu trả lời \"chưa có việc\".",
-          why: "Nếu mỗi heartbeat là một transaction với vài câu SQL, số request mỗi giây nhân lên thành hàng chục nghìn câu SQL mỗi giây. Connection pool nhỏ cạn trước CPU của DB. Con số ở đây là ước lượng giả định, hãy tự tính theo hệ thống của bạn.",
+          why: "Nếu mỗi heartbeat là một transaction với vài câu SQL, số request mỗi giây nhân lên thành hàng chục nghìn câu SQL mỗi giây. Connection pool nhỏ cạn trước CPU của DB.",
         },
         {
           t: "Cache phân biệt **EMPTY** (biết là không có việc) với **MISS** (chưa biết).",
-          why: "Chỉ MISS mới đọc DB, EMPTY trả ngay từ cache nên đa số heartbeat không chạm DB. TTL của EMPTY ngắn và có jitter để các key không hết hạn cùng lúc. Mỗi trạng thái mang version đơn điệu, ghi vào cache chỉ áp nếu version mới hơn.",
+          why: "Chỉ MISS mới đọc DB, EMPTY trả ngay từ cache nên đa số heartbeat không chạm DB. TTL ngắn có jitter, version và ghi cache có điều kiện: xem Caching.",
         },
         {
           t: "Ghi liveness theo **write-behind coalescing**.",
