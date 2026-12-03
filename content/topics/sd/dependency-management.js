@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**CI cài ở chế độ frozen**: lockfile lệch manifest thì fail, không âm thầm resolve lại.",
-          why: "`npm ci` xoá `node_modules`, báo lỗi khi lock không khớp `package.json`, không ghi lại lock (https://docs.npmjs.com/cli/v11/commands/npm-ci). `npm install` trong CI có thể sửa lockfile và cài cây khác bản đã review. Bản Python của ý này nằm ở bài venv, pip, uv & pyproject.toml.",
+          why: "`npm ci` xoá `node_modules`, báo lỗi khi lock không khớp `package.json`, không ghi lại lock (https://docs.npmjs.com/cli/v11/commands/npm-ci). `npm install` trong CI có thể sửa lockfile và cài cây khác bản đã review. Bản Python: xem venv, pip, uv & pyproject.toml.",
         },
         {
           t: "**Lockfile ghi hash** của từng artifact; cài lại mà hash khác thì dừng.",
