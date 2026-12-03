@@ -99,7 +99,7 @@ BK.problem({
               ["api", "spa", "200", "ok"],
             ],
             lesson: "Verify chữ ký, rồi kiểm `iss` đúng tenant của host, rồi mới RBAC.",
-            detail: "JWKS cache theo issuer nên verify local, không gọi mạng mỗi request. Checklist còn `alg` allowlist, `aud`, `exp` (RFC 8725).",
+            detail: "JWKS cache theo issuer nên verify local, không gọi mạng mỗi request. Checklist còn `alg` allowlist, `aud` (RFC 8725) và `exp` (RFC 7519).",
           },
         ],
       },
@@ -218,7 +218,7 @@ BK.problem({
         "SPA dùng Authorization Code + PKCE, gọi endpoint config theo host để lấy `issuer` và `clientId`.",
         {
           t: "Verify đủ: chữ ký, `alg`, `iss`, `aud`, `exp`.",
-          why: "Đây là checklist tối thiểu của RFC 8725 (https://www.rfc-editor.org/rfc/rfc8725). Thiếu bất kỳ bước nào thì token chữ ký đúng vẫn có thể bị dùng sai chỗ.",
+          why: "RFC 8725 yêu cầu cố định `alg` và kiểm `iss`, `aud`; `exp` theo RFC 7519 (https://www.rfc-editor.org/rfc/rfc8725). Thiếu bất kỳ bước nào thì token chữ ký đúng vẫn có thể bị dùng sai chỗ.",
         },
       ],
     },

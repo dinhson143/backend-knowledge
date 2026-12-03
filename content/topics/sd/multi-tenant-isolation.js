@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Silo", "Mỗi tenant một database (hoặc cả stack) riêng", "Mạnh nhất; noisy neighbor gần như không có", "Đắt; migration phải chạy N lần", "Tenant lớn, yêu cầu tuân thủ hoặc SLA riêng"],
-        why: "Silo cho từng tenant tài nguyên riêng nên tải của tenant này không chiếm tài nguyên tenant khác. Đổi lại số database tăng theo số tenant (https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/saas-architecture-fundamentals.html).",
+        why: "Silo cho từng tenant tài nguyên riêng nên tải của tenant này không chiếm tài nguyên tenant khác. Đổi lại số database tăng theo số tenant (https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html).",
       },
       {
         cells: ["Pool", "Mọi tenant chung bảng, phân biệt bằng cột `tenant_id`", "Yếu nhất nếu không có RLS; noisy neighbor là rủi ro", "Rẻ nhất; một schema, một lần migration", "Nhiều tenant nhỏ, chi phí trên mỗi tenant phải thấp"],
@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Database lọc bằng policy RLS** — Policy so `tenant_id` với giá trị vừa đặt.",
-          why: "Policy chạy cho mọi câu SQL trên bảng, kể cả câu quên `WHERE`. Biến thiếu cho NULL, so sánh với NULL không khớp dòng nào nên truy vấn trả 0 dòng thay vì lộ dữ liệu (https://www.postgresql.org/docs/current/ddl-rowsecurity.html).",
+          why: "Policy chạy cho mọi câu SQL trên bảng, kể cả câu quên `WHERE`. Biến thiếu thì so sánh không khớp dòng nào hoặc báo lỗi ép kiểu, nên truy vấn không lộ dữ liệu (https://www.postgresql.org/docs/current/ddl-rowsecurity.html).",
         },
       ],
     },
