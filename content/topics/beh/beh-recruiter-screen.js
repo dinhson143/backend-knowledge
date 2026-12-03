@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Câu hỏi của bạn", "Hỏi điều recruiter trả lời được: quy trình, team, bối cảnh vị trí."],
-        why: "Hello Interview còn gợi ý hỏi hướng đi công ty, và dặn để câu kỹ thuật (nợ kỹ thuật, lịch on-call) cho thành viên team hoặc hiring manager.",
+        why: "Hello Interview còn gợi ý hỏi hướng đi công ty, và dặn để câu kỹ thuật (nợ kỹ thuật, lịch on-call) cho thành viên team hoặc hiring manager. Xem Vòng hiring manager & team match.",
       },
     ],
   },
