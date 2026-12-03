@@ -132,6 +132,7 @@
     "content/topics/sd/twelve-factor-config.js",
     "content/topics/sd/ml-basics-for-swe.js",
     "content/topics/sd/ml-serving.js",
+    "content/topics/sd/recsys-retrieval-ranking.js",
     "content/topics/sd/llm-app-architecture.js",
     "content/topics/sd/secrets-management.js",
     "content/topics/sd/signing-key-rotation.js",
