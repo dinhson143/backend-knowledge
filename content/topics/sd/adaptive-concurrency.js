@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Adaptive throttling ở client", "Client", "Số request gửi so với số được nhận", "Client tự từ chối một phần request."],
-        why: "Request bị bỏ ngay tại client không tốn mạng và không tốn CPU backend để từ chối (https://sre.google/sre-book/handling-overload/).",
+        why: "Request bị backend từ chối vẫn tốn tài nguyên, và nhiều request bị từ chối thì cộng lại rất nhanh. Request vượt hạn mức bị bỏ ngay tại client, không ra tới mạng (https://sre.google/sre-book/handling-overload/).",
       },
       {
         cells: ["Shedding theo criticality", "Server", "Utilization và mức quan trọng", "Từ chối request ít quan trọng trước."],
@@ -50,11 +50,11 @@ BK.topic({
         },
         {
           t: "**Tính gradient** — `(minRTT + B) / sampleRTT`, với B là phần đệm tính theo phần trăm minRTT.",
-          why: "Latency mẫu lớn hơn nhiều so với nền thì gradient nhỏ hơn 1, tức đang xếp hàng. Phần đệm B tránh hạ limit vì dao động nhỏ (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter).",
+          why: "Latency mẫu lớn hơn nhiều so với nền thì gradient nhỏ hơn 1, tức đang xếp hàng. Phần đệm B chừa chỗ cho dao động bình thường của latency mẫu trước khi gradient giảm (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter).",
         },
         {
           t: "**Cập nhật limit** — limit mới = gradient × limit cũ + headroom, headroom bằng căn bậc hai của limit.",
-          why: "Headroom cho limit dò lên khi latency ổn, còn gradient kéo limit xuống khi queue dài (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter).",
+          why: "Headroom là lực đẩy limit tăng, giữ limit không đứng yên ở mức nhỏ khi sampleRTT gần bằng minRTT (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter).",
         },
         {
           t: "**Chặn request vượt limit** — đếm vào `rq_blocked`, theo dõi `concurrency_limit` và `min_rtt_msecs`.",
@@ -74,7 +74,7 @@ BK.topic({
     },
     {
       t: "**Adaptive throttling**: client tự từ chối khi số request gửi vượt K lần số được nhận trong 2 phút.",
-      why: "Google chọn K = 2: backend nhận ít đi thì client giảm gửi gần như ngay. K nhỏ chặn mạnh hơn, K lớn để lọt nhiều request hơn tới backend (https://sre.google/sre-book/handling-overload/).",
+      why: "Google thường chọn K = 2: để lọt nhiều request hơn mức backend nhận thì tốn thêm tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Từ chối tốn gần bằng xử lý thì hạ K, ví dụ 1,1 (https://sre.google/sre-book/handling-overload/).",
     },
     {
       t: "**Queue chờ nên ngắn so với thread pool**, khoảng 50% số thread hoặc ít hơn.",
