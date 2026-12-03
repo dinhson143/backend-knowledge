@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Capacity Planning & Headroom",
   goal: "Tính số instance cho peak theo N+2, đo capacity bằng tài nguyên và tránh bẫy autoscaling",
-  needs: ["load-testing", "numbers"],
+  needs: ["load-testing", "capacity-estimation"],
   tldr: {
     t: "**Capacity planning**: dự báo peak xa hơn thời gian chờ có thêm capacity, đổi peak thành số instance bằng load test, rồi chừa **N+2**. Autoscaling không thay được nó.",
     why: "N+2 nghĩa là N instance gánh được peak, có thể ở chế độ giảm chức năng, khi 2 instance lớn nhất đang vắng: một bảo trì theo kế hoạch, một hỏng bất ngờ (https://sre.google/sre-book/service-best-practices/).",
@@ -41,6 +41,23 @@ BK.topic({
           why: "Chi phí mỗi request đổi theo client, giờ trong ngày và version phần mềm, nên tỉ lệ tài nguyên trên capacity trôi dần (https://sre.google/sre-book/handling-overload/).",
         },
       ],
+    },
+    {
+      title: "N+2 kéo utilization xuống",
+      intro: "Ví dụ của Google: service cần 100 rps, chịu được hai replica hỏng cùng lúc.",
+      table: {
+        head: ["Số replica", "Mỗi replica phải chịu", "Utilization tối đa lúc bình thường"],
+        rows: [
+          {
+            cells: ["3 replica", "100 rps, vì có thể chỉ còn 1 replica", "Khoảng 33%"],
+            why: "Tổng năng lực 3 × 100 = 300 rps cho tải 100 rps (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf).",
+          },
+          {
+            cells: ["5 replica", "Khoảng 34 rps, vì còn ít nhất 3 replica", "Khoảng 59%"],
+            why: "Tổng năng lực 5 × 34 = 170 rps cho tải 100 rps, chỉ tốn khoảng 56,6% so với cách 3 replica ở cùng mức N+2 (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf).",
+          },
+        ],
+      },
     },
   ],
   table: {
@@ -79,7 +96,7 @@ BK.topic({
     },
     {
       t: "**Instance mới chạy chậm** — cần làm nóng trước khi nhận đủ tải.",
-      why: "Process mới phải mở connection, JIT chưa chạy, cache lạnh thì mọi request đều đắt. Tăng tải từ từ để cache kịp nóng (https://sre.google/sre-book/addressing-cascading-failures/).",
+      why: "Process mới còn khởi tạo, JIT và nạp class trễ, cache lạnh thì mọi request đều đắt. Tăng tải từ từ để cache kịp nóng (https://sre.google/sre-book/addressing-cascading-failures/).",
     },
     {
       t: "**Đo nhu cầu gần client** — backend quá tải che mất nhu cầu thật.",
@@ -95,7 +112,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Ước lượng capacity trong phỏng vấn thì đi trọn: peak QPS, capacity một instance từ load test, N, rồi N+2.",
+    "Nói N+2 thì nói luôn cái giá: càng ít replica thì utilization tối đa lúc bình thường càng thấp.",
     "Nói autoscaling thì kèm giới hạn: độ trễ tạo instance, cache lạnh, database có scale theo không.",
   ],
   cards: [
