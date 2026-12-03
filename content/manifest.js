@@ -87,6 +87,7 @@
     "content/topics/sd/prod-leak-hunting.js",
     "content/topics/sd/incident-response.js",
     "content/topics/sd/chaos-engineering.js",
+    "content/topics/sd/backup-strategy.js",
     "content/topics/sd/dr-drill.js",
     "content/topics/sd/prod-troubleshooting.js",
     "content/topics/sd/delivery-metrics-dora.js",
