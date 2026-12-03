@@ -1,0 +1,117 @@
+BK.topic({
+  id: "load-testing",
+  track: "sd",
+  section: "sd-core",
+  title: "Load testing",
+  goal: "Thiết kế bài load test, đọc p95/p99 và tìm điểm gãy",
+  needs: ["observability"],
+  tldr: {
+    t: "Load test chứng minh hệ thống đạt mục tiêu độ trễ ở tải định trước. Dùng **open model** (giữ RPS cố định), đọc p95/p99, và so số liệu trước/sau mỗi thay đổi.",
+    why: "Closed model (số VU cố định) tự giảm tải khi server chậm nên che mất sự cố. Open model giữ tốc độ đến, đúng với người dùng thật không chờ nhau (https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/).",
+  },
+  story: {
+    problem: "Test với 50 VU báo p95 tốt, nhưng production có lúc nghìn request/s và hệ thống sập.",
+    idea: "Đặt tốc độ đến cố định, tăng bậc tải tới điểm gãy, đọc đuôi độ trễ.",
+    tradeoff: "Cần môi trường và dữ liệu giống thật, nên tốn công dựng và dọn.",
+  },
+  table: {
+    head: ["Mô hình", "Cách chạy", "k6 executor", "Dùng khi"],
+    rows: [
+      {
+        cells: ["Closed", "Mỗi VU chờ iteration xong mới bắt đầu iteration kế", "`constant-vus`, `ramping-vus`", "Kiểm số kết nối đồng thời tối đa"],
+        why: "Tốc độ đến bằng số VU chia thời gian một iteration. Server chậm thì tải tự giảm, đây là coordinated omission: test đánh giá thấp tải thật.",
+      },
+      {
+        cells: ["Open", "Iteration bắt đầu theo lịch, không chờ iteration trước", "`constant-arrival-rate`, `ramping-arrival-rate`", "Mô phỏng lưu lượng thật, tìm điểm gãy"],
+        why: "Phải đặt `preAllocatedVUs` và `maxVUs` đủ lớn. Hết VU thì k6 bỏ iteration và đếm vào metric `dropped_iterations`, tức tải thật đã thấp hơn mức đặt (https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/).",
+      },
+    ],
+  },
+  points: [
+    {
+      t: "**Đọc p95/p99, không đọc trung bình**; gộp nhiều lần chạy bằng histogram.",
+      why: "Trung bình và median có thể thấp trong khi 5% request chậm vài giây. Người dùng gặp đuôi chậm khi một trang gọi nhiều request (https://sre.google/sre-book/service-level-objectives/).",
+    },
+    {
+      t: "**Tìm điểm gãy** bằng cách chạy nhiều mức RPS tuần tự, mỗi mức đủ dài để ổn định.",
+      why: "Điểm gãy là mức RPS mà p95 vượt ngưỡng hoặc lỗi tăng. Ramp từ từ để phân biệt quá tải thật với hiệu ứng khởi động (cache lạnh, JIT, pool chưa đầy).",
+    },
+    {
+      t: "**Ngưỡng pass/fail** viết thành `thresholds` để CI tự đánh trượt.",
+      why: "Ngưỡng điển hình: tỉ lệ lỗi dưới 1% và p95, p99 dưới mục tiêu. Test không có ngưỡng chỉ cho ra con số, không ai biết có đạt hay không (https://grafana.com/docs/k6/latest/using-k6/thresholds/).",
+    },
+    {
+      t: "**Mọi thay đổi tối ưu cần số liệu trước và sau** trên cùng dữ liệu và cùng tải.",
+      why: "Plan truy vấn trên bảng nhỏ khác hẳn bảng lớn, nên số đo trên dữ liệu bé không chứng minh gì. Đo cả cache lạnh lẫn nóng và đo end-to-end qua gateway thật, không chỉ từng truy vấn.",
+    },
+    {
+      t: "**Dữ liệu seed phải đủ lớn và lệch giống thật** (hàng triệu dòng, tenant lớn nhỏ chênh nhau).",
+      why: "Index và phân trang chỉ lộ vấn đề khi dữ liệu vượt RAM và phân bố lệch. Seed bằng SQL một lần, tạo lại index sau đó cho nhanh. Dữ liệu sinh phải giả, không chép từ production.",
+    },
+  ],
+  sections: [
+    {
+      title: "Cấu hình open model và ngưỡng",
+      code: {
+        lang: "js",
+        lines: [
+          "export const options = {",
+          "  scenarios: {",
+          "    steady: {",
+          "      executor: 'constant-arrival-rate',",
+          ["      rate: 200, timeUnit: '1s', duration: '10m',", "200 iteration mỗi giây, giữ cố định"],
+          ["      preAllocatedVUs: 100, maxVUs: 500,", "đủ VU để không bỏ iteration"],
+          "    },",
+          "  },",
+          "  thresholds: {",
+          "    http_req_failed: ['rate<0.01'],",
+          "    http_req_duration: ['p(95)<300', 'p(99)<800'],",
+          "  },",
+          "};",
+        ],
+      },
+    },
+    {
+      title: "Chạy load test an toàn và lặp lại được",
+      points: [
+        "**Môi trường tách riêng**, không trỏ vào production. Nếu buộc chạy trên production thì chỉ gọi API chỉ đọc.",
+        "**Kiểm tiền điều kiện trong `setup()`** và fail ngay nếu tenant thiếu dữ liệu, thay vì gửi ID giả.",
+        "**Bí mật truyền bằng biến môi trường**, không nằm trên command line hay file kết quả.",
+        "**Cho phép bật/tắt nhóm API** và chạy thử khô (`--dry-run`) để xem cấu hình trước khi gây tải.",
+        "**Chạy từ pipeline có tham số** (môi trường, RPS), mỗi lần ra báo cáo lưu lại để so sánh.",
+        "**Kiểm kết quả theo quyền**: token thiếu quyền phải nhận 403 đúng, còn 404 luôn là lỗi của bài test.",
+      ],
+    },
+    {
+      title: "Đọc connection pool saturation",
+      points: [
+        {
+          t: "**Theo dõi `active / max` và `pending`**: pending lớn hơn 0 kéo dài nghĩa là pool thiếu hoặc truy vấn chậm.",
+          why: "Pool đầy thì request xếp hàng chờ connection, nên độ trễ tăng dù CPU thấp. Với HikariCP, metric là `hikaricp_connections_active`, `_max`, `_pending` (https://github.com/brettwooldridge/HikariCP/wiki/Dropwizard-Metrics).",
+        },
+        {
+          t: "**Đối chiếu với RED của route**: p95 tăng cùng lúc pending tăng thì nghẽn nằm ở pool.",
+          why: "Tăng kích thước pool không cứu nếu truy vấn chậm, vì database còn thêm kết nối tranh tài nguyên. Sửa truy vấn trước, rồi mới chỉnh pool. Với virtual thread, giới hạn dời sang pool vì thread không còn là hạn chế.",
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Hỏi capacity thì nêu: open model, bậc RPS, ngưỡng p95/p99, và dữ liệu seed giống thật.",
+    "Báo kết quả bằng p95/p99 và `dropped_iterations`, không báo trung bình.",
+  ],
+  cards: [
+    [
+      "Vì sao closed model che sự cố?",
+      "Server chậm thì mỗi VU chờ lâu hơn nên số request đến giảm, test tự giảm tải đúng lúc cần tải nhất.",
+    ],
+    [
+      "`dropped_iterations` tăng nghĩa là gì?",
+      "k6 hết VU để giữ tốc độ đặt, tải thật thấp hơn mức dự định. Tăng `maxVUs` hoặc xem server đang chậm.",
+    ],
+    [
+      "Dấu hiệu pool bị bão hòa?",
+      "`active` chạm `max` và `pending` lớn hơn 0 kéo dài, trong khi p95 của route tăng.",
+    ],
+  ],
+});

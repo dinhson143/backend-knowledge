@@ -63,6 +63,7 @@
     "content/topics/sd/job-scheduling.js",
     "content/topics/sd/temporal.js",
     "content/topics/sd/observability.js",
+    "content/topics/sd/load-testing.js",
     "content/topics/sd/incident-response.js",
     "content/topics/sd/db-isolation-anomalies.js",
     "content/topics/sd/auth.js",
