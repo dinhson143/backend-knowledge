@@ -56,8 +56,8 @@ BK.topic({
             why: "Tài liệu S3 backend khuyến nghị mạnh bật Bucket Versioning để khôi phục state (https://developer.hashicorp.com/terraform/language/backend/s3).",
           },
           {
-            cells: ["State chứa secret dạng rõ", "Không commit state; giới hạn quyền đọc backend", "Ai đọc được state là đọc được secret."],
-            why: "HashiCorp cảnh báo không giữ state trong version control hay nơi thiếu locking và kiểm soát truy cập, vì có thể mất dữ liệu hoặc lộ secret (https://developer.hashicorp.com/terraform/language/state).",
+            cells: ["State chứa secret", "Không commit state; backend mã hoá, giới hạn quyền đọc", "Ai đọc được state là đọc được secret."],
+            why: "Secret đưa vào cấu hình được lưu trong state và file plan; state local là file plaintext. Đánh dấu `sensitive` chỉ ẩn khỏi output, vẫn lưu trong state (https://developer.hashicorp.com/terraform/language/manage-sensitive-data). Không giữ state trong version control (https://developer.hashicorp.com/terraform/language/state).",
           },
           {
             cells: ["Một state cho mọi thứ", "Tách state theo môi trường và thành phần", "Plan nhanh hơn, apply lỗi ảnh hưởng ít hơn."],
@@ -92,7 +92,7 @@ BK.topic({
       points: [
         {
           t: "**Module** đóng gói một nhóm resource dùng lại được, ví dụ VPC chuẩn của công ty, nhận input và trả output.",
-          why: "Module gọi bằng `source`; chỉ module trên registry mới dùng được tham số `version` (https://developer.hashicorp.com/terraform/language/modules/syntax). Module từ Git thì ghim theo `ref`.",
+          why: "Module gọi bằng `source`; chỉ module trên registry mới dùng được tham số `version` (https://developer.hashicorp.com/terraform/language/modules/syntax). Module từ Git thì ghim bằng tham số `ref` trong `source`, ví dụ một tag (https://developer.hashicorp.com/terraform/language/modules/sources).",
         },
         {
           t: "**Ghim version** cho module và provider để plan hôm nay giống plan tuần sau.",
@@ -153,16 +153,16 @@ BK.topic({
   ],
   cards: [
     [
-      "Vì sao apply bằng file plan đã lưu thay vì chạy `terraform apply` trực tiếp?",
+      "Vì sao nên apply bằng file plan đã lưu thay vì chạy `terraform apply` trực tiếp?",
       "Apply không có file sẽ plan lại; hạ tầng hoặc code có thể đã đổi. File plan bảo đảm áp đúng những gì người duyệt đã đọc.",
     ],
     [
-      "Đổi tên một resource trong code thì Terraform làm gì, và tránh thế nào?",
-      "Nó hiểu là xoá object cũ, tạo object mới. Thêm block `moved` từ địa chỉ cũ sang địa chỉ mới để chỉ đổi state.",
+      "Vì sao đổi tên một resource trong code cần thêm block `moved`?",
+      "Không có `moved`, Terraform hiểu là xoá object cũ, tạo object mới. `moved` chỉ đổi địa chỉ trong state, giữ nguyên object.",
     ],
     [
-      "Phát hiện drift thế nào mà không sửa hạ tầng?",
-      "Chạy `terraform plan -refresh-only`: liệt kê thay đổi bên ngoài Terraform, không đổi gì. Sau đó sửa code cho khớp hoặc apply để hoàn tác.",
+      "Vì sao dò drift bằng `terraform plan -refresh-only` thay vì `plan` thường?",
+      "Refresh-only chỉ liệt kê thay đổi bên ngoài Terraform. Plan thường trộn chúng với thay đổi của code và đề xuất hoàn tác luôn.",
     ],
   ],
 });

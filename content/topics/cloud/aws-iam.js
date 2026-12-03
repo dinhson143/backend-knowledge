@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Gọi API bằng quyền của role** — caller tạm bỏ quyền của mình, chỉ còn quyền của role.",
-          why: "Lambda, ECS task, EC2 nhận credential tạm của role; app dùng AWS SDK tự tìm và dùng chúng (https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html). Pod trên EKS dùng Pod Identity hoặc IRSA, xem EKS chuyên sâu.",
+          why: "Lambda, ECS task, EC2 nhận credential tạm của role; app dùng AWS SDK tự tìm và dùng chúng (https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html). Pod trên EKS dùng Pod Identity hoặc IRSA. Xem EKS chuyên sâu.",
         },
       ],
     },
@@ -144,17 +144,17 @@ BK.topic({
     "Hỏi “service gọi S3 thế nào” thì trả lời: role gắn vào workload, credential tạm, policy chỉ cho đúng bucket và prefix.",
     {
       t: "Debug `AccessDenied` theo thứ tự đánh giá: explicit deny, SCP, resource policy, identity policy, boundary, session policy.",
-      why: "Mỗi lớp đều có thể là chỗ chặn. Đi đúng thứ tự IAM đánh giá thì không bỏ sót lớp nào, nhất là SCP mà team ứng dụng thường không thấy.",
+      why: "Mỗi lớp đều có thể là chỗ chặn. Đi đúng thứ tự IAM đánh giá thì không bỏ sót lớp nào (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html).",
     },
   ],
   cards: [
     [
-      "Identity policy cho phép `s3:GetObject`, nhưng SCP của OU không cho. Kết quả?",
-      "Deny. SCP là guardrail: không có allow trong SCP thì request bị từ chối dù identity policy cho phép.",
+      "Vì sao identity policy cho phép `s3:GetObject` mà request vẫn bị từ chối khi SCP của OU không cho?",
+      "SCP là guardrail: không có allow trong SCP thì request bị từ chối, dù identity policy cho phép.",
     ],
     [
-      "Trust policy và permissions policy của role khác nhau thế nào?",
-      "Trust policy nói ai được assume role. Permissions policy nói role làm được gì sau khi assume.",
+      "Vì sao một role cần cả trust policy lẫn permissions policy?",
+      "Trust policy nói ai được assume role; permissions policy nói role làm được gì sau khi assume. Thiếu một trong hai thì không dùng được.",
     ],
     [
       "Vì sao bên thứ ba yêu cầu `sts:ExternalId` trong trust policy?",

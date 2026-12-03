@@ -71,15 +71,15 @@ BK.topic({
         head: ["Cách gọi", "Ai retry", "Giới hạn và bẫy"],
         rows: [
           {
-            cells: ["Đồng bộ (API Gateway, SDK)", "Bên gọi tự retry", "Payload 6 MB mỗi chiều; bên gọi có timeout riêng."],
-            why: "Request và response đồng bộ tối đa 6 MB mỗi chiều (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Service gọi đồng bộ có thể thôi chờ trước khi function hết timeout (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html).",
+            cells: ["Đồng bộ (SDK, CLI, một số service AWS)", "Bên gọi kiểm lỗi và retry", "Payload 6 MB mỗi chiều; bên gọi có timeout riêng."],
+            why: "Request và response đồng bộ tối đa 6 MB mỗi chiều (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). AWS CLI và SDK tự retry khi client timeout, throttle hay lỗi service; một số service gọi đồng bộ thôi chờ trước khi function hết timeout (https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html).",
           },
           {
             cells: ["Bất đồng bộ (S3, SNS, `Event`)", "Lambda retry thêm 2 lần", "Payload 1 MB; event có thể tới hai lần."],
             why: "Lỗi của function thì thử lại sau 1 rồi 2 phút; throttle thì xếp lại tới 6 giờ. Hết lượt thì event bị bỏ, nên cấu hình DLQ hoặc on-failure destination (https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html).",
           },
           {
-            cells: ["Event source mapping (SQS, Kinesis)", "Lambda poll và gọi lại theo batch", "At-least-once; một message lỗi làm cả batch chạy lại."],
+            cells: ["Event source mapping (ví dụ SQS)", "Lambda poll và gọi lại theo batch", "At-least-once; một message lỗi làm cả batch chạy lại."],
             why: "Mặc định lỗi thì cả batch hiện lại sau visibility timeout. Bật `ReportBatchItemFailures` để chỉ trả lại message lỗi (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
           },
         ],
@@ -132,7 +132,7 @@ BK.topic({
         },
         {
           t: "**Việc dài hơn 30 phút** không hợp một lần gọi Lambda; chia bước bằng workflow hoặc chạy trên container.",
-          why: "Timeout tối đa của một lần gọi là 30 phút (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Chia bước xem Durable Execution; chạy dài liên tục xem ECS chuyên sâu.",
+          why: "Timeout tối đa của một lần gọi là 30 phút (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Việc dài thì chia thành nhiều bước có ghi lại tiến độ. Xem Durable Execution.",
         },
       ],
     },
@@ -146,12 +146,12 @@ BK.topic({
   ],
   cards: [
     [
-      "200 request/giây, mỗi request 0,25 giây. Concurrency là bao nhiêu?",
-      "50, vì concurrency bằng request mỗi giây nhân thời gian chạy trung bình.",
+      "Vì sao function nhận 200 request/giây, mỗi request 0,25 giây, chỉ cần concurrency 50?",
+      "Concurrency bằng request mỗi giây nhân thời gian chạy trung bình: 200 × 0,25 = 50 môi trường bận cùng lúc.",
     ],
     [
-      "Reserved concurrency và provisioned concurrency khác nhau thế nào?",
-      "Reserved giữ phần concurrency riêng và đặt trần, không khởi tạo sẵn. Provisioned khởi tạo sẵn môi trường để bỏ cold start.",
+      "Vì sao reserved concurrency không bỏ được cold start mà provisioned concurrency bỏ được?",
+      "Reserved chỉ giữ phần concurrency riêng và đặt trần, môi trường vẫn tạo khi có request. Provisioned khởi tạo sẵn môi trường trước khi request tới.",
     ],
     [
       "Vì sao handler xử lý SQS phải idempotent?",
