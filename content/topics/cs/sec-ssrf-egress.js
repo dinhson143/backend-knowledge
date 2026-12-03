@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Kiểm URL trong code", "Đích nội bộ viết rõ ràng", "Encoding lạ, parser lệch, resolve lần hai"],
-        why: "Phần này đã có ở topic OWASP Top 10: resolve, kiểm IP, kết nối đúng IP đã kiểm, tắt redirect.",
+        why: "Resolve, kiểm IP, kết nối đúng IP đã kiểm, tắt redirect. Xem OWASP Top 10: XSS, SSRF, IDOR.",
       },
       {
         cells: ["Egress proxy", "Mọi đích không public, host ngoài ACL của service", "App còn đường ra trực tiếp bỏ qua proxy"],
@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Hai parser đọc host khác nhau thì từ chối**, không cố hoà giải.",
-          why: "Ví dụ của OWASP: `http://example.com\\@evil.com` được parser WHATWG và parser RFC 3986 đọc ra hai host khác nhau. Validator dùng một parser, HTTP client dùng parser kia là lọt.",
+          why: "Ví dụ của OWASP: `http://example.com\\@evil.com` được parser WHATWG đọc host là `example.com`, còn `urllib` của Python đọc là `evil.com`. Validator dùng một parser, HTTP client dùng parser kia là lọt.",
         },
         {
           t: "**IMDSv2**: lấy token bằng `PUT` kèm header TTL, rồi gửi token trong mọi `GET`; đặt `HttpTokens=required`.",
@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Đặt hop limit IMDS là 1** khi pod không cần credential của node; lớn hơn thì container cũng lấy được.",
-          why: "Hop limit là số hop mạng response của `PUT` được đi; container qua thêm một hop nên limit 1 chặn nó (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html). AMI đăng ký `ImdsSupport=v2.0` mặc định đặt hop limit 2. Trên EKS, cấp quyền riêng cho pod bằng Pod Identity hoặc IRSA (xem topic EKS).",
+          why: "Hop limit là số hop mạng response của `PUT` được đi; container qua thêm một hop nên limit 1 chặn nó (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html). AMI đăng ký `ImdsSupport=v2.0` mặc định đặt hop limit 2. Trên EKS, cấp quyền riêng cho pod bằng Pod Identity hoặc IRSA. Xem EKS: deploy, scale 2 lớp và Pod Identity.",
         },
         {
           t: "**Blind SSRF vẫn nguy hiểm** dù app không trả response cho user.",
