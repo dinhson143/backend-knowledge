@@ -160,4 +160,70 @@ BK.problem({
     },
   ],
   sims: ["inverted-index", "outbox"],
+  tiers: [
+    {
+      title: "Tìm quán và viết review",
+      angle: "Thiết kế tối thiểu: search và ghi review tách đường.",
+      points: [
+        "Search vào Elasticsearch với `geo_distance` cộng text và category; Postgres giữ dữ liệu gốc.",
+        "Review chỉ ghi qua Postgres; mỗi user một review nhờ unique `(user_id, business_id)`.",
+        "Rating lưu `sum` và `count`, cập nhật cùng transaction với review.",
+      ],
+    },
+    {
+      title: "100 triệu người dùng mỗi ngày",
+      angle: "Từ đúng sang nhanh: đọc tăng, cache và phân trang phải rẻ.",
+      points: [
+        {
+          t: "Cache kết quả theo toạ độ làm tròn thành ô cộng từ khoá, TTL vài phút.",
+          why: "Hai người đứng cách vài chục mét hỏi gần như cùng một câu. Làm tròn toạ độ cho cache trúng nhiều hơn mà kết quả vẫn đủ gần.",
+        },
+        {
+          t: "Phân trang bằng `search_after`, không dùng `from` lớn.",
+          why: "`from` cộng `size` mặc định không vượt 10,000 hit; qua đó docs khuyên dùng `search_after` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). Trang sâu cũng không làm mỗi shard sắp xếp lại từ đầu.",
+        },
+        "Thêm replica cho index search để tăng thông lượng đọc; dữ liệu chỉ vài chục GB nên chưa cần chia shard sâu.",
+        "Ảnh và trang chi tiết quán phục vụ qua CDN.",
+      ],
+    },
+    {
+      title: "Elasticsearch lỗi hoặc lệch",
+      angle: "Từ nhanh sang bền: ES chỉ là bản sao, phải dựng lại được.",
+      points: [
+        {
+          t: "ES là dữ liệu dẫn xuất từ Postgres: hỏng thì dựng lại index từ Postgres, không cần sao lưu như nguồn gốc.",
+          why: "Mọi thay đổi đi theo CDC hoặc outbox nên có thể phát lại. Đổi mapping thì dựng index mới rồi chuyển alias, không dừng search.",
+        },
+        "ES chết thì search trả kết quả cache cũ hoặc danh sách theo category từ Postgres, kèm cờ \"kết quả giới hạn\".",
+        "Theo dõi độ trễ CDC; trễ quá ngưỡng thì cảnh báo, vì rating và quán mới sẽ không hiện.",
+        {
+          t: "Quán đóng cửa hay review bị xoá phải chạy qua cùng đường đồng bộ.",
+          why: "Đồng bộ chỉ cho thêm mà quên xoá thì ES hiện quán đã đóng. Xoá cũng là một event trong CDC.",
+        },
+      ],
+    },
+    {
+      title: "Review giả và quyền riêng tư",
+      angle: "Từ bền sang an toàn: dữ liệu do người dùng viết có thể giả, và vị trí là dữ liệu cá nhân.",
+      points: [
+        "Chống review giả: giới hạn số review mỗi ngày, phát hiện cụm review bất thường cho một quán.",
+        "Review mới qua bước kiểm duyệt tự động; nội dung bị báo cáo ẩn khỏi search cho tới khi xét xong.",
+        "Không log toạ độ chính xác của người tìm; chỉ giữ ô làm tròn cho phân tích.",
+        "Người dùng yêu cầu xoá dữ liệu thì xoá cả ở Postgres lẫn ES, và cập nhật lại `sum`, `count`.",
+      ],
+    },
+    {
+      title: "Xếp hạng thông minh và chi phí",
+      angle: "Từ an toàn sang tiến hoá: xếp hạng tốt hơn, nhiều quốc gia, chi phí hạ tầng.",
+      points: [
+        {
+          t: "Xếp hạng trộn độ khớp text, khoảng cách, rating có làm mượt và độ mới; chỉnh trọng số bằng thử nghiệm A/B.",
+          why: "Quán 1 review 5 sao không nên vượt quán 1,000 review 4.8 sao. Làm mượt rating bằng trung bình có trọng số kéo điểm về mặt bằng chung khi ít review.",
+        },
+        "Cá nhân hoá (món ưa thích, lịch sử xem) thêm vào bước xếp lại, không đổi index chính.",
+        "Chia index theo quốc gia khi dữ liệu và tải lớn lên; truy vấn chỉ chạm index của vùng.",
+        "Giảm chi phí: ít replica ngoài giờ cao điểm, và đo tỉ lệ cache trúng trước khi mua thêm node.",
+      ],
+    },
+  ],
 });
