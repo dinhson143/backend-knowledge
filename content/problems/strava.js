@@ -53,16 +53,16 @@ BK.problem({
     scenario: "App ghi GPS cục bộ, tải chunk lên khi có mạng; Track Processor xử lý sau và cập nhật bảng xếp hạng.",
     context: "Đường ghi nặng nằm trên máy người dùng; server chỉ nhận vài nghìn lần tải lên mỗi giây. Track Store giữ tuyến thô, Activity DB giữ tóm tắt và polyline, Redis giữ bảng xếp hạng. Để ý trạng thái `act#9` và số chunk trong Track Store.",
     nodes: [
-      { id: "app", x: 80, y: 200, label: "Mobile app", s: "local DB" },
-      { id: "gw", x: 240, y: 200, label: "API Gateway" },
-      { id: "act", x: 400, y: 100, label: "Activity Service", w: 150 },
-      { id: "feed", x: 400, y: 320, label: "Feed Service" },
-      { id: "store", x: 570, y: 40, label: "Track Store", s: "S3" },
-      { id: "db", x: 570, y: 160, label: "Activity DB", s: "Postgres" },
-      { id: "kafka", x: 720, y: 160, label: "Kafka" },
-      { id: "proc", x: 720, y: 280, label: "Track Processor" },
-      { id: "seg", x: 720, y: 400, label: "Segment Index", s: "PostGIS" },
-      { id: "lb", x: 570, y: 400, label: "Leaderboard", s: "Redis ZSET" },
+      { id: "app", x: 70, y: 200, label: "Mobile app", s: "local DB", w: 120 },
+      { id: "gw", x: 220, y: 200, label: "API Gateway", w: 120 },
+      { id: "act", x: 390, y: 100, label: "Activity Service", w: 150 },
+      { id: "feed", x: 390, y: 320, label: "Feed Service" },
+      { id: "store", x: 555, y: 40, label: "Track Store", s: "S3" },
+      { id: "db", x: 555, y: 160, label: "Activity DB", s: "Postgres" },
+      { id: "kafka", x: 725, y: 160, label: "Kafka" },
+      { id: "proc", x: 725, y: 280, label: "Track Processor" },
+      { id: "seg", x: 725, y: 400, label: "Segment Index", s: "PostGIS" },
+      { id: "lb", x: 555, y: 400, label: "Leaderboard", s: "Redis ZSET" },
     ],
     links: [
       ["app", "gw"],
@@ -87,7 +87,7 @@ BK.problem({
             note: "App ghi mỗi giây một điểm vào **local DB**, không gọi server nào.",
             set: { app: "act#9: 1.800 điểm, offline" },
             cut: [["app", "gw"]],
-            detail: "Pace và quãng đường tính ngay trên máy từ các điểm này. Điểm ghi xuống bộ nhớ bền theo lô vài giây, nên app bị kill chỉ mất vài giây cuối. Android cần foreground service kiểu `location` để tiếp tục nhận vị trí khi màn hình tắt (https://developer.android.com/develop/background-work/services/fgs/service-types#location).",
+            detail: "Pace và quãng đường tính ngay trên máy từ các điểm này. Điểm ghi xuống bộ nhớ bền theo lô vài giây, nên app bị kill chỉ mất vài giây cuối. Android 14 trở lên bắt khai báo kiểu foreground service; kiểu `location` dành cho việc dùng vị trí kéo dài (https://developer.android.com/develop/background-work/services/fgs/service-types#location).",
           },
           {
             note: "Có mạng lại: tạo hoạt động bằng **id do client sinh**, gọi lại bao nhiêu lần vẫn một bản ghi.",
@@ -151,10 +151,11 @@ BK.problem({
             msgs: [
               ["proc", "db", "UPSERT effort (act#9, seg#42)"],
               ["proc", "lb", "ZADD seg:42 LT 312 u7"],
-              ["lb", "proc", "u7: 312s, hạng 18", "ok"],
+              ["proc", "lb", "ZRANK seg:42 u7"],
+              ["lb", "proc", "17 (hạng 18)", "ok"],
             ],
             set: { lb: "seg:42 → u7 hạng 18" },
-            detail: "`LT` chỉ cập nhật khi điểm mới nhỏ hơn điểm cũ, có từ Redis 6.2 (https://redis.io/docs/latest/commands/zadd/). Effort có khoá `(activity, segment)` nên xử lý lại event không ghi đúp.",
+            detail: "`LT` chỉ cập nhật khi điểm mới nhỏ hơn điểm cũ, có từ Redis 6.2 (https://redis.io/docs/latest/commands/zadd/). Effort có unique key `(activity, segment)` nên xử lý lại event không ghi đúp.",
           },
           {
             note: "Lưu polyline rút gọn và chuyển hoạt động sang READY.",
@@ -184,11 +185,11 @@ BK.problem({
       q: "Ghi GPS khi mất mạng thế nào để không mất điểm?",
       bad: "Gửi từng điểm lên server ngay khi đo; mất mạng thì bỏ điểm.",
       good: "Giữ điểm trong bộ nhớ app, tải hết lên khi kết thúc.",
-      great: "Ghi điểm vào local DB theo lô, chạy foreground service kiểu `location`, tải chunk idempotent bằng job nền có retry.",
+      great: "Ghi điểm vào local DB theo lô trong foreground service, tải chunk idempotent bằng job nền có retry.",
       why: {
         bad: "Tuyến có lỗ đúng chỗ sóng yếu, quãng đường và pace sai. Mỗi điểm một request còn tốn pin và tạo tải khổng lồ cho server.",
         good: "Chạy được khi offline. Nhưng hệ điều hành kill app hoặc máy hết pin là mất cả buổi, vì RAM không bền.",
-        great: "Local DB bền qua lần kill app; foreground service `location` giữ app nhận vị trí khi màn hình tắt (https://developer.android.com/develop/background-work/services/fgs/service-types#location). WorkManager lưu job vào SQLite nội bộ nên job tải lên sống qua restart và reboot (https://developer.android.com/develop/background-work/background-tasks/persistent).",
+        great: "Local DB bền qua lần kill app; foreground service kiểu `location` là cách Android cho app dùng vị trí kéo dài (https://developer.android.com/develop/background-work/services/fgs/service-types#location). WorkManager lưu job vào SQLite nội bộ nên job tải lên sống qua restart và reboot (https://developer.android.com/develop/background-work/background-tasks/persistent).",
       },
     },
     {
@@ -199,7 +200,7 @@ BK.problem({
       why: {
         bad: "10 triệu hoạt động × 1 điểm/giây = 10 triệu insert/s, mỗi insert còn cập nhật index và WAL. Không DB quan hệ đơn lẻ nào chịu nổi.",
         good: "Lô 30 giây giảm request xuống ~333.000/s. Vẫn lớn, và phần lớn dữ liệu đó không ai xem trong lúc người chạy chưa xong.",
-        great: "20 triệu hoạt động/ngày chỉ còn ~2.300 lần tải lên mỗi giây lúc peak. Tuyến là blob đọc nguyên khối nên object storage hợp hơn DB; xem Blob Storage.",
+        great: "20 triệu hoạt động/ngày chỉ còn ~2.300 lần tải lên mỗi giây lúc peak. Tuyến là blob đọc nguyên khối nên object storage hợp hơn DB; xem Blob Storage. S3 chịu ít nhất 3.500 PUT/s mỗi prefix đã partition, nên key bắt đầu bằng id hoạt động rải tải ra nhiều prefix (https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html).",
       },
     },
     {
@@ -221,7 +222,7 @@ BK.problem({
       why: {
         bad: "Segment nổi tiếng có hàng triệu effort, mỗi lượt xem quét và gom lại từ đầu.",
         good: "Đọc top N nhanh nhờ index. Nhưng muốn biết hạng của chính mình vẫn phải đếm số dòng nhanh hơn, tốn với segment lớn.",
-        great: "Sorted set cho `ZADD` và tra hạng O(log N); `LT` chỉ ghi khi thời gian mới nhỏ hơn (https://redis.io/docs/latest/commands/zadd/). Bảng bạn bè lấy điểm của danh sách follow bằng một lệnh `ZMSCORE` rồi sắp xếp ở app.",
+        great: "`ZADD` O(log N), `LT` chỉ ghi khi thời gian mới nhỏ hơn (https://redis.io/docs/latest/commands/zadd/). `ZRANK` trả hạng theo điểm tăng dần trong O(log N) (https://redis.io/docs/latest/commands/zrank/). Bảng bạn bè lấy điểm của cả danh sách follow bằng một lệnh `ZMSCORE` (từ 6.2) rồi sắp xếp (https://redis.io/docs/latest/commands/zmscore/).",
       },
     },
   ],
@@ -234,7 +235,7 @@ BK.problem({
         "App ghi điểm `(lat, lng, time)` và tính quãng đường, pace ngay trên máy.",
         {
           t: "Hoạt động có id do client sinh lúc bấm bắt đầu.",
-          why: "Server dùng id này làm khoá nên lần tải lại sau mất mạng không tạo bản sao. Xem Idempotency.",
+          why: "Server dùng id này làm idempotency key nên lần tải lại sau mất mạng không tạo bản sao. Xem Idempotency.",
         },
         "Server tính lại chỉ số chính thức từ tuyến đã nhận, không tin số app gửi lên.",
         "Thời gian tạm dừng không tính vào moving time và không vẽ thành đường nối.",
@@ -268,7 +269,7 @@ BK.problem({
         "Chunk ghi theo key `activityId/seq` nên retry chỉ đè chính nó.",
         {
           t: "Event `activity.uploaded` đi qua outbox, processor xử lý idempotent.",
-          why: "Kafka giao ít nhất một lần nên processor có thể nhận lại event. Effort có khoá `(activity, segment)` và `ZADD LT` cho cùng kết quả khi chạy lại. Xem Outbox & CDC.",
+          why: "Processor crash trước khi commit offset thì nhận lại event đó (at-least-once). Effort có unique key `(activity, segment)` và `ZADD LT` cho cùng kết quả khi chạy lại. Xem Outbox & CDC.",
         },
         "Redis mất dữ liệu thì dựng lại bảng xếp hạng từ bảng effort trong DB.",
         "Reconciler quét hoạt động kẹt ở UPLOADED quá lâu và đẩy lại vào queue.",
