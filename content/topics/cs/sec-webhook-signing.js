@@ -83,7 +83,7 @@ BK.topic({
           ["    signed = ts.encode() + b\".\" + raw", "Ký trên raw body, không phải JSON đã parse."],
           "    for secret in secrets_:",
           "        expected = hmac.new(secret, signed, hashlib.sha256).hexdigest()",
-          ["        if any(hmac.compare_digest(expected, s) for s in sigs):", "So hằng thời gian, thử mọi chữ ký."],
+          ["        if any(hmac.compare_digest(expected.encode(), s.encode()) for s in sigs):", "So hằng thời gian trên bytes (str ngoài ASCII sẽ ném TypeError), thử mọi chữ ký."],
           ["            return abs(time.time() - int(ts)) <= tolerance", "Kiểm độ mới sau khi chữ ký đúng."],
           "    return False",
         ],
