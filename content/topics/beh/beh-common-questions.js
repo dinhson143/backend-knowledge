@@ -47,7 +47,7 @@ BK.topic({
       },
       {
         cells: ["**Ảnh hưởng không cần quyền**", "Dẫn dắt bằng lý lẽ, dữ liệu, prototype", "Đề xuất kỹ thuật được áp dụng", "Thắng nhờ chức danh hoặc cấp trên ép"],
-        why: "Senior phải thuyết phục người không báo cáo cho mình. Nêu cách bạn giảm rủi ro cho từng bên (thử nhỏ, rollback dễ). Xem Ảnh hưởng & bất đồng ở mức senior.",
+        why: "Senior phải thuyết phục người không báo cáo cho mình. Nêu cách bạn giảm rủi ro cho từng bên (thử nhỏ, rollback dễ).",
       },
       {
         cells: ["**Học nhanh / công nghệ mới**", "Phương pháp học: nguồn, thử, hỏi", "Nắm thứ mới để giải việc thật", "Liệt kê công nghệ, không có vấn đề"],

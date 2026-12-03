@@ -26,11 +26,11 @@ BK.topic({
         },
         {
           t: "**Viết RFC hoặc design doc** — nêu vấn đề, phương án chọn, phương án bị loại và lý do.",
-          why: "PEP 1 yêu cầu ghi ý tưởng bị loại kèm lý do và giao cho tác giả việc ghi lại ý kiến phản đối. Rust ghi nhận RFC né tránh nhược điểm hay phương án khác thường bị đón nhận kém. Xem Design doc & ADR.",
+          why: "PEP 1 yêu cầu ghi ý tưởng bị loại kèm lý do và giao cho tác giả việc ghi lại ý kiến phản đối (https://peps.python.org/pep-0001/). Rust ghi nhận RFC né tránh nhược điểm hay phương án khác thường bị đón nhận kém (https://github.com/rust-lang/rfcs/blob/master/README.md). Xem Design doc & ADR.",
         },
         {
           t: "**Giảm rủi ro bằng thử nhỏ** — prototype, đo thử hoặc rollout một phần để thay tranh luận bằng số liệu.",
-          why: "Amazon viết nhiều quyết định có thể đảo ngược và không cần nghiên cứu quá kỹ (Bias for Action). Ý “số liệu thử nhỏ thuyết phục hơn lời nói” là suy luận của site, không phải trích nguồn.",
+          why: "Amazon viết nhiều quyết định có thể đảo ngược và không cần nghiên cứu quá kỹ (Bias for Action, https://www.aboutamazon.com/about-us/leadership-principles). Ý “số liệu thử nhỏ thuyết phục hơn lời nói” là suy luận của site, không phải trích nguồn.",
         },
         {
           t: "**Đặt hạn chốt** — báo trước ngày quyết định để ai phản đối phải lên tiếng trước hạn.",
