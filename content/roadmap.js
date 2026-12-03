@@ -87,7 +87,7 @@ window.ROADMAP = [
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-time-zones", "code-immutability", "code-fp-vs-oop", "code-api-design-code", "code-deep-modules"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-flaky-tests", "code-advanced-testing", "code-debugging", "code-refactoring", "technical-debt", "code-review"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
-      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-design-doc", "code-reading-codebase"] },
+      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-git-history", "code-design-doc", "code-reading-codebase"] },
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
@@ -130,7 +130,7 @@ window.ROADMAP = [
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,
     parts: [
       { id: "arch.code", title: "Tổ chức code", topics: ["code-architecture", "hexagonal-testing"] },
-      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "modular-monolith"] },
+      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "arch-c4-model", "modular-monolith", "arch-fitness-functions"] },
       { id: "arch.process", title: "Phương pháp phát triển", topics: ["dev-methods"] },
     ] },
   { id: "dsa", title: "Coding & DSA", goal: "Học xong bạn nhận dạng pattern thuật toán từ ràng buộc đề bài.", parallel: true,

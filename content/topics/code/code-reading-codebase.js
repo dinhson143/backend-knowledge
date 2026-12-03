@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**Vẽ bản đồ thô** — liệt kê các app, kho dữ liệu và hệ thống ngoài mà codebase gọi tới.",
-          why: "C4 model nói không cần cả bốn mức sơ đồ; system context và container đủ cho phần lớn team (https://c4model.com/diagrams). Một trang vẽ tay đủ để biết request có thể đi đâu.",
+          why: "C4 model nói không cần cả bốn mức sơ đồ; system context và container đủ cho phần lớn team (https://c4model.com/diagrams). Một trang vẽ tay đủ để biết request có thể đi đâu. Xem C4 Model: vẽ sơ đồ kiến trúc.",
         },
         {
           t: "**Tìm hotspot** — file sửa nhiều nhất trong năm qua là chỗ cần hiểu kỹ trước.",
