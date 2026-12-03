@@ -68,7 +68,7 @@ BK.topic({
       why: "Gateway chết là cả hệ chết, và một backend chậm có thể giữ hết connection của gateway. Authz tập trung cũng thành nút thắt: cache hết hạn đồng loạt thì mọi request dồn vào đó, nên gộp request trùng (single-flight) và tách pool riêng.",
     },
     {
-      t: "**Gateway khác LB và mesh**: gateway đứng giữa client ngoài và service, LB trước instance, mesh giữa các service.",
+      t: "**Gateway khác LB và mesh**: gateway đứng giữa client ngoài và service, LB trước instance, service mesh giữa các service.",
       why: "Gateway nhận traffic bắc–nam (từ ngoài vào) nên làm được auth và rate limit theo client. Bảng so sánh ba thành phần: xem Load Balancer, API Gateway, CDN.",
     },
   ],

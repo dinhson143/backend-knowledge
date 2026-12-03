@@ -44,7 +44,7 @@ BK.topic({
       why: "Chỉ lưu **kết quả** từng bước. Gặp activity đã có kết quả thì trả luôn, nên code chạy tới đúng chỗ chưa xong.",
     },
     {
-      t: "**Determinism** — không đọc giờ hệ thống, không `random()`, không I/O trực tiếp; lệch history thì engine báo lỗi (https://docs.temporal.io/workflow-definition).",
+      t: "**Determinism** — không đọc giờ hệ thống, không `random()`, không I/O trực tiếp; lệch history thì Temporal báo lỗi (https://docs.temporal.io/workflow-definition).",
       why: "`if (now() > deadline)` có thể rẽ nhánh khác khi replay. API thời gian của SDK ghi giá trị vào history và trả lại đúng giá trị đó. Lỗi non-determinism của Temporal và ví dụ: xem Temporal Deep Dive.",
     },
     {

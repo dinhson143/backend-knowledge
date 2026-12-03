@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Partition key** quyết định item nằm trên partition nào. Chọn key có nhiều giá trị và tải chia đều: `userId`, `orderId`.",
-      why: "Mỗi partition có trần throughput riêng, nên key lệch làm một partition bị throttle dù cả bảng còn dư capacity. Con số trần của DynamoDB: xem DynamoDB Deep Dive.",
+      why: "Mỗi partition DynamoDB có trần throughput riêng, nên key lệch làm một partition bị throttle dù cả bảng còn dư capacity (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html). Con số trần: xem DynamoDB Deep Dive.",
     },
     {
       t: "**Sort key** gom item cùng partition và sắp sẵn. Query theo khoảng hoặc tiền tố: `begins_with(SK, 'ORDER#2026')`.",
@@ -117,7 +117,7 @@ BK.topic({
     ],
     [
       "Log hoạt động gom theo `userId`, user lâu năm thành partition khổng lồ. Sửa thế nào?",
-      "Thêm bucket thời gian vào partition key (`userId#2026-11`) để mỗi partition có giới hạn; đọc nhiều tháng thì query từng bucket.",
+      "Thêm bucket thời gian vào partition key (`userId#2026-11`) để mỗi partition có giới hạn.",
     ],
   ],
 });
