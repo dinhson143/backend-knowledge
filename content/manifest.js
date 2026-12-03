@@ -361,6 +361,7 @@
     "content/topics/py/py-descriptors-properties.js",
     "content/topics/py/py-dataclasses.js",
     "content/topics/py/py-abc-protocols.js",
+    "content/topics/py/py-enum-dispatch.js",
     "content/topics/py/py-typing.js",
     "content/topics/py/py-typing-generics.js",
     "content/topics/py/py-memory-gc.js",
