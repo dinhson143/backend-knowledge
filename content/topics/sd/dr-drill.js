@@ -7,7 +7,7 @@ BK.topic({
   needs: ["multi-region", "chaos-engineering"],
   tldr: {
     t: "**DR drill** chạy thật đường khôi phục và bấm giờ từng bước. Diễn tập riêng hai đường: **failover** sang region dự phòng và **restore backup** khi dữ liệu hỏng.",
-    why: "AWS đúc kết rằng chỉ đường khôi phục được chạy thường xuyên mới chạy được khi cần (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/testing-disaster-recovery.html). Replication chép cả lệnh xoá nhầm sang region kia, nên dữ liệu hỏng phải đi đường restore, một đường khác hẳn failover.",
+    why: "AWS đúc kết rằng chỉ đường khôi phục được chạy thường xuyên mới chạy được khi cần (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/testing-disaster-recovery.html). Replication chép cả lệnh xoá nhầm sang region kia, nên dữ liệu hỏng phải đi đường restore, một đường khác hẳn failover. Xem Backup Strategy & Immutable Backup.",
   },
   story: {
     problem: "Runbook DR chưa chạy lần nào; ngày region sập mới thấy region dự phòng thiếu quota và cấu hình lệch.",
