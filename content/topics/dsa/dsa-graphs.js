@@ -22,7 +22,7 @@ BK.topic({
       { cells: ["Nhiều điểm lan cùng lúc", "Multi-source BFS: mọi nguồn vào queue", "O(V + E)"], why: "Coi như một siêu-nguồn nối mọi nguồn bằng cạnh 0, chỉ BFS một lần." },
       { cells: ["\"A cần học trước B\", cycle có hướng", "Topological sort (Kahn / DFS ba màu)", "O(V + E)"], why: "Kahn lấy dần node có in-degree 0; DFS ba màu gặp cạnh về node đang xám là có cycle. Có cycle thì không có thứ tự topo, vì nó chỉ tồn tại trên DAG." },
       { cells: ["Cạnh đến dần, \"cùng nhóm chưa\"", "Union-find (disjoint set)", "gần O(1) amortized"], why: "Union by size + path compression: dưới 5 bước với n thực tế (https://algs4.cs.princeton.edu/15uf/). Template dưới chỉ có path halving; bài lớn thêm mảng `size`." },
-      { cells: ["Ngắn nhất, trọng số **không âm**", "Dijkstra với heap", "O(E log V)"], why: "Cạnh âm dùng Bellman-Ford O(E·V); DAG thì relax theo thứ tự topo O(E + V) (https://algs4.cs.princeton.edu/44sp/)." },
+      { cells: ["Ngắn nhất, trọng số **không âm**", "Dijkstra với heap", "O(E log V)"], why: "Cạnh âm dùng Bellman-Ford O(E·V); DAG thì relax theo thứ tự topo O(E + V) (https://algs4.cs.princeton.edu/44sp/). 0-1 BFS, Bellman-Ford và MST: xem Shortest Path & MST." },
     ],
   },
   sections: [
