@@ -30,7 +30,7 @@ BK.problem({
       why: "Khi kho đã giữ hết, hàng triệu người còn trong waiting room cần biết ngay. Báo sớm cũng cắt tải, vì người đã biết hết hàng thì ngừng bấm lại.",
     },
   ],
-  capacity: "Giả định 5.000 món và 10 triệu người vào trong 60 s đầu: 10.000.000 / 60 ≈ 167.000 lượt vào waiting room/s, tức 2.000 người tranh một món. Mỗi người hỏi vị trí mỗi 20 s: 10.000.000 / 20 = 500.000 request/s, edge phải trả lời phần này. Cho vào 1.000 người/s, mỗi người ~3 request (giữ hàng, xem, thanh toán) thì origin chỉ nhận ~3.000 request/s. Nếu 50% người được vào giữ thành công thì 5.000 món hết sau 5.000 / 500 = 10 s, sau đó waiting room chỉ cần báo hết hàng. Bảng giữ hàng chỉ ~5.000 dòng nên dữ liệu nhỏ; thách thức là contention trên bộ đếm và đỉnh tải.",
+  capacity: "Giả định 5.000 món và 10 triệu người vào trong 60 s đầu: 10.000.000 / 60 ≈ 167.000 lượt vào waiting room/s; 10.000.000 / 5.000 = 2.000 người tranh một món. Mỗi người hỏi vị trí mỗi 20 s: 10.000.000 / 20 = 500.000 request/s, edge phải trả lời phần này. Cho vào 1.000 người/s, mỗi người ~3 request (giữ hàng, xem, thanh toán) thì origin chỉ nhận ~3.000 request/s. Nếu 50% người được vào giữ thành công thì 5.000 món hết sau 5.000 / 500 = 10 s, sau đó waiting room chỉ cần báo hết hàng. Bảng giữ hàng chỉ ~5.000 dòng nên dữ liệu nhỏ; thách thức là contention trên bộ đếm và đỉnh tải.",
   entities: ["Sale (id, sku, start_at, total, status)", "InventoryBucket (sale_id, bucket, available)", "Reservation (id, sale_id, user_id, status, expires_at)", "Order (reservation_id, payment_id, status)", "AdmissionToken (user_id, sale_id, exp, chữ ký)"],
   api: [
     "GET /sales/{id} → { startAt, status, soldOut } (cache ở CDN vài giây)",
@@ -77,8 +77,8 @@ BK.problem({
           {
             note: "10 triệu người vào cùng lúc: **edge trả trang tĩnh** và xếp họ vào waiting room.",
             msgs: [
-              ["client", "edge", "GET /sales/42 + vào waiting room"],
-              ["edge", "client", "vị trí 812.345 · hỏi lại sau 20 s", "warn"],
+              ["client", "edge", "vào waiting room"],
+              ["edge", "client", "vị trí 812.345", "warn"],
             ],
             set: { edge: "10 triệu đang chờ" },
             detail: "Người tới trước giờ mở bán được xếp ngẫu nhiên lúc mở, nên bấm F5 sớm hay dùng bot cũng không lợi hơn. Origin chưa nhận request nào ở bước này.",
@@ -86,14 +86,14 @@ BK.problem({
           {
             note: "Edge cho vào **1.000 người/s** và cấp **admission token** đã ký.",
             msgs: [
-              ["edge", "client", "admissionToken (user, sale, exp 2 phút)", "ok"],
+              ["edge", "client", "admission token", "ok"],
             ],
-            detail: "Tốc độ cho vào lấy từ load test của đường giữ hàng, không phải từ lượng người đang chờ. Token ký nên Reserve API kiểm được mà không cần tra session store.",
+            detail: "Tốc độ cho vào lấy từ load test của đường giữ hàng, không phải từ lượng người đang chờ. Token chứa user, sale và hạn 2 phút, có chữ ký nên Reserve API kiểm được mà không cần tra session store.",
           },
           {
             note: "Reserve API kiểm token rồi gọi **Lua script**: còn hàng và user chưa mua thì trừ 1.",
             msgs: [
-              ["client", "api", "POST /reservations + token"],
+              ["client", "api", "giữ hàng + token"],
               ["api", "redis", "EVAL reserve.lua"],
               ["redis", "api", "OK · còn 4.999", "ok"],
             ],
@@ -103,21 +103,21 @@ BK.problem({
           {
             note: "Ghi DB bằng **conditional update** và tạo giữ hàng có `expires_at` trong một transaction.",
             msgs: [
-              ["api", "db", "UPDATE available-1 WHERE available>=1 + INSERT HELD"],
+              ["api", "db", "trừ có điều kiện + HELD"],
               ["db", "api", "1 row", "ok"],
               ["api", "client", "201 · giữ tới 10:05", "ok"],
             ],
             set: { db: "available: 4.999" },
             lesson: "Redis chặn nhanh cho số đông, nhưng chỉ câu UPDATE có điều kiện trên DB mới quyết định có bán quá hay không.",
-            detail: "Dưới Read Committed, request thứ hai chờ dòng bị khoá rồi kiểm lại `WHERE` trên bản mới, nên `available` không xuống dưới 0. Unique `(sale_id, user_id)` chặn một tài khoản giữ hai món dù Redis sai.",
+            detail: "Dưới Read Committed, request thứ hai chờ dòng bị khoá rồi kiểm lại `WHERE` trên bản mới, nên `available` không xuống dưới 0. Unique index một phần `(sale_id, user_id)` trên dòng HELD hoặc PAID chặn một tài khoản giữ hai món dù Redis sai.",
           },
           {
             note: "Thanh toán kèm idempotency key; webhook chốt đơn **chỉ khi giữ hàng còn HELD**.",
             msgs: [
               ["client", "api", "POST /pay"],
-              ["api", "pay", "charge + Idempotency-Key"],
+              ["api", "pay", "charge + key"],
               ["pay", "api", "webhook: succeeded", "ok"],
-              ["api", "db", "UPDATE PAID WHERE status=HELD", "ok"],
+              ["api", "db", "PAID nếu còn HELD", "ok"],
             ],
             set: { db: "available: 4.999 · 1 PAID" },
             detail: "Client có thể đóng tab nên kết quả lấy từ webhook. Điều kiện `status=HELD` làm chuyển trạng thái chỉ xảy ra một lần dù webhook gửi lặp.",
@@ -130,7 +130,7 @@ BK.problem({
           {
             note: "Kho đã giữ hết: Redis trả 0, API trả **409 ngay** mà không chạm DB.",
             msgs: [
-              ["client", "api", "POST /reservations"],
+              ["client", "api", "giữ hàng"],
               ["api", "redis", "EVAL reserve.lua"],
               ["redis", "api", "0 · hết hàng", "err"],
               ["api", "client", "409 hết hàng", "err"],
@@ -141,18 +141,18 @@ BK.problem({
           {
             note: "Giữ hàng quá hạn: worker quét DB, **đổi EXPIRED và cộng lại kho trong một transaction**.",
             msgs: [
-              ["worker", "db", "SELECT HELD hết hạn FOR UPDATE SKIP LOCKED"],
+              ["worker", "db", "HELD hết hạn (SKIP LOCKED)"],
               ["worker", "db", "EXPIRED + available+1", "ok"],
-              ["worker", "redis", "INCR stock", "ok"],
+              ["worker", "redis", "INCR stock + SREM user", "ok"],
             ],
             set: { db: "available: 1", redis: "stock: 1" },
-            detail: "Đổi trạng thái và cộng kho chung transaction nên một món chỉ được trả về một lần. `SKIP LOCKED` cho nhiều worker chạy song song mà không giành cùng dòng.",
+            detail: "Đổi trạng thái và cộng kho chung transaction nên một món chỉ được trả về một lần. Bỏ user khỏi set người đã giữ để họ được thử lại; `SKIP LOCKED` cho nhiều worker chạy song song.",
           },
           {
             note: "Webhook thanh toán tới **sau khi đã hết hạn**: điều kiện HELD không khớp, hoàn tiền.",
             msgs: [
-              ["pay", "api", "webhook: succeeded (muộn)", "warn"],
-              ["api", "db", "UPDATE PAID WHERE status=HELD"],
+              ["pay", "api", "webhook muộn", "warn"],
+              ["api", "db", "PAID nếu còn HELD"],
               ["db", "api", "0 row", "err"],
               ["api", "pay", "refund", "warn"],
             ],
@@ -160,14 +160,14 @@ BK.problem({
             detail: "Món đã quay về kho và có thể đã bán cho người khác, nên không được chốt đơn này. Hoàn tiền tự động rẻ hơn bán quá một món.",
           },
           {
-            note: "Redis failover **mất vài lần trừ**: Redis tưởng còn 3, DB còn 0.",
+            note: "Redis failover **mất vài lần trừ**: Redis tưởng còn 3, DB đã hết.",
             msgs: [
               ["api", "redis", "EVAL reserve.lua"],
-              ["redis", "api", "OK · còn 2", "warn"],
-              ["api", "db", "UPDATE WHERE available>=1"],
-              ["db", "api", "0 row → 409", "err"],
+              ["redis", "api", "OK (sai)", "warn"],
+              ["api", "db", "trừ có điều kiện"],
+              ["db", "api", "0 row: 409", "err"],
             ],
-            set: { redis: "stock: 3 (lệch)", db: "available: 0" },
+            set: { redis: "stock: 2 (lệch)", db: "available: 0" },
             bad: ["redis"],
             lesson: "Mất dữ liệu ở Redis chỉ làm vài request xuống DB rồi bị từ chối, không làm bán quá.",
             detail: "Redis replicate bất đồng bộ nên lần ghi đã ack vẫn có thể mất khi failover. Reconciler đặt lại bộ đếm Redis từ DB để cửa chặn nhanh đúng trở lại.",
@@ -184,7 +184,7 @@ BK.problem({
       great: "Redis Lua làm cửa chặn nhanh, DB conditional update là nguồn sự thật, kho chia thành nhiều bucket.",
       why: {
         bad: "Hai request cùng đọc còn 1 rồi cùng ghi, nên món cuối bán hai lần (lost update). Thêm cache tồn kho chỉ làm cửa sổ đọc cũ dài hơn.",
-        good: "Đúng: dưới Read Committed request sau chờ khoá dòng rồi kiểm lại `WHERE` trên bản mới (https://www.postgresql.org/docs/current/transaction-iso.html). Nhưng mọi request xếp hàng trên một dòng, kể cả khi đã hết hàng từ lâu.",
+        good: "Đúng: dưới Read Committed request sau chờ khoá dòng rồi kiểm lại `WHERE` trên bản mới (https://www.postgresql.org/docs/current/transaction-iso.html). Nhưng lúc còn hàng mọi request chờ khoá trên một dòng, và sau khi hết hàng mỗi request vẫn tốn một lượt gọi DB.",
         great: "Lua chạy atomic nên trả hết hàng ngay cho số đông (https://redis.io/docs/latest/develop/programmability/eval-intro/). Redis replicate bất đồng bộ, failover có thể mất lần ghi đã ack (https://redis.io/docs/latest/operate/oss_and_stack/management/replication/), nên DB vẫn chốt. Chia 5.000 món thành 10 dòng × 500 để khoá không dồn vào một dòng.",
       },
     },
@@ -218,7 +218,7 @@ BK.problem({
       why: {
         bad: "Widget phía client một mình không bảo vệ gì; Turnstile yêu cầu server gọi Siteverify (https://developers.cloudflare.com/turnstile/get-started/server-side-validation/). Bot gọi thẳng API là bỏ qua được.",
         good: "Bot xoay vòng proxy nên mỗi IP vẫn dưới ngưỡng, còn người dùng thật chung NAT lại bị chặn oan.",
-        great: "Token Turnstile sống 300 s và dùng một lần, nhưng hai lần verify sát nhau có thể cùng qua, nên giới hạn thật phải là unique `(sale_id, user_id)` ở DB. Admission token chứa user và hết hạn sớm để không bán lại được. Xem Bot management và chống scraping.",
+        great: "Token Turnstile sống 300 s và dùng một lần, nhưng hai lần verify sát nhau có thể cùng qua, nên giới hạn thật là unique index `(sale_id, user_id)` ở DB. Admission token chứa user và hết hạn sớm để không bán lại được. Xem Bot management và chống scraping.",
       },
     },
   ],
@@ -236,7 +236,10 @@ BK.problem({
           t: "Giữ hàng là một dòng `HELD` có `expires_at`, không trừ tiền ngay.",
           why: "Người dùng cần vài phút để thanh toán; giữ có hạn để món không bị khoá mãi khi họ bỏ ngang. Khác bài đặt ghế, ở đây giữ một đơn vị trong bộ đếm, không giữ một món đích danh. Xem Ticket Booking (Ticketmaster).",
         },
-        "Unique `(sale_id, user_id)` giới hạn mỗi tài khoản một món ngay từ đầu.",
+        {
+          t: "Unique index `(sale_id, user_id)` trên giữ hàng còn hiệu lực: mỗi tài khoản một món.",
+          why: "Index một phần chỉ xét dòng HELD hoặc PAID, nên người có giữ hàng hết hạn được thử lại (https://www.postgresql.org/docs/current/indexes-partial.html).",
+        },
       ],
     },
     {
@@ -280,8 +283,8 @@ BK.problem({
       angle: "Từ \"không sập, không bán quá\" sang \"người thật mua được và đội vận hành thấy rõ\".",
       points: [
         {
-          t: "Challenge kiểm ở server và admission token gắn với tài khoản.",
-          why: "Token gắn tài khoản nên bot không lấy một token rồi chia cho nhiều phiên. Tài khoản tạo sát giờ sale có thể bị xét thêm. Xem Bot management và chống scraping.",
+          t: "Điều kiện tài khoản của đợt sale công bố trước, không đổi giữa chừng.",
+          why: "Điều kiện như tuổi tài khoản hay xác minh số điện thoại phải công bố trước giờ mở bán, nếu không người thật bị chặn oan mà không biết vì sao. Xem Bot management và chống scraping.",
         },
         {
           t: "Cảnh báo theo bất biến `available + HELD + PAID = total` cho từng sale.",
