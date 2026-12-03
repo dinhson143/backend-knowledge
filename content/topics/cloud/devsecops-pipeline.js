@@ -104,7 +104,7 @@ BK.topic({
       points: [
         {
           t: "**Chặn theo mức và theo có bản vá**, tránh chặn vì lỗi chưa ai sửa được.",
-          why: "Trivy có `--severity` chọn mức và `--ignore-unfixed` bỏ lỗi chưa có bản vá; mặc định Trivy thoát mã 0 nên cần `--exit-code 1` (https://trivy.dev/latest/docs/configuration/filtering/). Lỗi chưa có bản vá nên theo dõi và đánh giá riêng.",
+          why: "Trivy có `--severity` chọn mức và `--ignore-unfixed` bỏ lỗi chưa có bản vá; mặc định Trivy thoát mã 0 kể cả khi thấy lỗi nên cần `--exit-code 1` (https://trivy.dev/latest/docs/configuration/filtering/, https://trivy.dev/latest/docs/configuration/others/). Lỗi chưa có bản vá nên theo dõi và đánh giá riêng.",
         },
         {
           t: "**Sinh SBOM** để tra nhanh image nào chứa thư viện bị CVE.",
@@ -133,7 +133,7 @@ BK.topic({
         },
         {
           t: "**Tách job theo `paths`** để chỉ chạy phần liên quan thay đổi.",
-          why: "Bộ lọc `paths` ở `on.push` và `on.pull_request` bỏ qua workflow khi file đổi không khớp. Nếu job là required check thì workflow bị bỏ qua có thể làm check kẹt ở trạng thái chờ, cần xử lý.",
+          why: "Bộ lọc `paths` ở `on.push` và `on.pull_request` bỏ qua workflow khi file đổi không khớp. Nếu check đó là required thì workflow bị bỏ qua làm check nằm ở Pending và chặn merge (https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks).",
         },
       ],
     },
@@ -163,7 +163,7 @@ BK.topic({
       points: [
         {
           t: "**Bật tag immutability** để không ai đè tag đã push.",
-          why: "ECR từ chối push đè tag đã có khi bật immutable (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). Tag môi trường kiểu con trỏ cần khai ngoại lệ.",
+          why: "ECR từ chối push đè tag đã có khi bật immutable (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). Tag kiểu con trỏ như `latest` thì khai vào exclusion filter (`IMMUTABLE_WITH_EXCLUSION`).",
         },
         {
           t: "**Scan on push** và mã hoá repository bằng KMS.",
@@ -192,7 +192,7 @@ BK.topic({
     {
       t: "Hỏi về CI an toàn thì kể bốn lớp: quét sớm, OIDC không khoá tĩnh, ghim phụ thuộc, cổng duyệt cộng snapshot trước migration.",
     },
-    "SLSA mô tả mức tin cậy chuỗi build; nhắc nó khi được hỏi về provenance (https://slsa.dev/spec/v1.0/).",
+    "SLSA mô tả mức tin cậy chuỗi build; nhắc nó khi được hỏi về provenance (https://slsa.dev/spec/v1.0/levels).",
   ],
   cards: [
     [
