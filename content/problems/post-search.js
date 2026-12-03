@@ -130,16 +130,16 @@ BK.problem({
             detail: "Unique key (user_id, post_id) chặn một người like hai lần khi client gửi lặp. Event mang luôn số like mới để indexer không phải đọc lại.",
           },
           {
-            note: "Indexer chỉ đẩy điểm khi số like **vượt mốc lũy thừa của 2**; 63 like trước bị bỏ qua.",
+            note: "Indexer chỉ đẩy điểm khi số like **vượt mốc lũy thừa của 2**; like giữa hai mốc bị bỏ qua.",
             msgs: [["kafka", "indexer", "Liked 42 ×64"]],
             set: { indexer: "post 42: 63 → 64, vượt mốc" },
             detail: "Bài có N like chỉ gây khoảng log₂ N lần cập nhật index: bài 1 triệu like tốn ~20 lần thay vì 1 triệu. Partition theo post_id nên một indexer thấy đủ thứ tự like của một bài.",
           },
           {
-            note: "Cập nhật `kw:likes` của mọi từ khoá trong bài bằng **ZADD XX**.",
-            msgs: [["indexer", "index", "ZADD redis:likes XX 64 42", "ok"], ["indexer", "index", "ZADD cache:likes XX 64 42", "ok"]],
+            note: "Ghi `kw:likes` của mọi từ khoá trong bài bằng **ZADD GT**, rồi cắt còn top K.",
+            msgs: [["indexer", "index", "ZADD redis:likes GT 64 42", "ok"], ["indexer", "index", "ZREMRANGEBYRANK giữ top K", "ok"]],
             set: { index: "redis:likes [… 42:64 …]" },
-            detail: "`XX` chỉ cập nhật phần tử đã có, nên bài đã bị cắt khỏi top không quay lại một mình. `ZINCRBY` thì tự thêm phần tử chưa có (https://redis.io/docs/latest/commands/zincrby/).",
+            detail: "`GT` chỉ nâng điểm, không hạ, nhưng vẫn thêm bài chưa có; nhờ vậy bài đang lên được nhận vào ở mốc kế tiếp (https://redis.io/docs/latest/commands/zadd/). Sau đó cắt theo rank để mỗi từ khoá chỉ giữ top K bài nhiều like nhất.",
           },
           {
             note: "Tìm theo like: lấy **100 ứng viên** từ `kw:likes`, đọc số like chính xác, xếp lại.",
@@ -150,7 +150,7 @@ BK.problem({
               ["search", "like", "MGET count × 100"],
               ["like", "search", "số chính xác", "ok"],
             ],
-            detail: "Điểm trong index chỉ là mốc gần đúng (64 có thể là 64 tới 127 like). Xếp lại 100 ứng viên bằng số thật cho top 25 đúng thứ tự mà không phải giữ điểm chính xác trong index.",
+            detail: "Điểm trong index chỉ là mốc gần đúng (64 có thể là 64 tới 127 like). Xếp lại 100 ứng viên bằng số thật cho top 25 gần đúng; bài cùng mốc nằm ngoài 100 ứng viên có thể bị sót.",
           },
           {
             note: "Trả top 25 và lưu cache với **TTL dưới 1 phút**.",
@@ -173,7 +173,7 @@ BK.problem({
       why: {
         bad: "`LIKE` có `%` ở đầu không dùng được B-tree index, nên quét toàn bộ hàng nghìn tỷ dòng. Không có cách nào đạt 500ms ở quy mô này.",
         good: "Tra từ khoá ra danh sách là O(1), nhưng từ phổ biến có hàng trăm triệu bài. Sắp lại cả danh sách theo like ở mỗi truy vấn vượt xa ngân sách độ trễ.",
-        great: "Sorted set giữ phần tử theo điểm, ghi O(log N) và đọc top K tốn O(log N + K) (https://redis.io/docs/latest/commands/zadd/). Giá phải trả là ghi hai lần mỗi từ khoá và phải giữ điểm like đủ mới.",
+        great: "Sorted set giữ phần tử theo điểm: ghi O(log N), `ZRANGE … REV` đọc top M tốn O(log N + M) (https://redis.io/docs/latest/commands/zrange/). Giá phải trả là ghi hai lần mỗi từ khoá và phải giữ điểm like đủ mới.",
       },
     },
     {
@@ -213,7 +213,7 @@ BK.problem({
   sims: ["inverted-index"],
   tiers: [
     {
-      title: "Index ngược tự xây",
+      title: "Inverted index tự xây",
       angle: "Thiết kế tối thiểu: một inverted index giữ sẵn hai thứ tự cho mỗi từ khoá.",
       points: [
         {
@@ -247,8 +247,8 @@ BK.problem({
           why: "Crash giữa ghi và commit thì event chạy lại. `ZADD` cùng điểm cho cùng phần tử chỉ ghi đè, nên chạy lặp không sinh bản trùng.",
         },
         {
-          t: "Điểm like ghi bằng `ZADD XX GT` để event cũ tới muộn không kéo điểm lùi.",
-          why: "`GT` chỉ cập nhật khi điểm mới lớn hơn, `XX` không thêm phần tử mới; `GT` có từ Redis 6.2 (https://redis.io/docs/latest/commands/zadd/).",
+          t: "Điểm like ghi bằng `ZADD GT` để event cũ tới muộn không kéo điểm lùi.",
+          why: "`GT` chỉ cập nhật phần tử đã có khi điểm mới lớn hơn, và có từ Redis 6.2 (https://redis.io/docs/latest/commands/zadd/). Replay cùng mốc không đổi gì nên ghi lặp an toàn.",
         },
         "Mất một shard Redis thì dựng lại phần nóng từ segment cold cộng replay Kafka từ mốc của segment cuối.",
         "Redis chết hẳn thì Search Service đọc thẳng segment cold, chậm hơn nhưng vẫn trả kết quả.",
@@ -271,8 +271,11 @@ BK.problem({
       title: "Petabyte index và từ khoá hiếm",
       angle: "Từ vận hành sang tiến hoá: index lớn hơn RAM cả cụm, chi phí phải theo tần suất tìm.",
       points: [
-        "Redis chỉ giữ vài nghìn phần tử đầu mỗi từ khoá; phần còn lại nằm trong segment cold.",
-        "Từ khoá nhiều tháng không ai tìm thì chuyển hẳn xuống cold, tìm lần sau mới nạp lại.",
+        "Redis chỉ giữ vài nghìn phần tử đầu mỗi từ khoá; từ khoá nhiều tháng không ai tìm thì xuống hẳn cold.",
+        {
+          t: "Sắp theo like chỉ phục vụ top K bài mỗi từ khoá; cuộn sâu hơn thì quét segment cold rồi sắp.",
+          why: "Segment cold xếp theo thời gian, nên sắp theo like ở phần đuôi phải đọc nhiều segment. Rất ít người cuộn quá vài trang kết quả theo like, nên trang sâu chậm là chấp nhận được.",
+        },
         {
           t: "Segment cũ chuyển sang lớp lưu trữ rẻ hơn bằng lifecycle rule của object storage.",
           why: "S3 Lifecycle chuyển object sang storage class khác theo tuổi mà không cần code (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html). Chọn lớp vẫn đọc được tức thì, vì bài cũ phải tìm được.",
