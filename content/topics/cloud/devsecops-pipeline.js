@@ -136,7 +136,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn trust policy** theo repo, nhánh hoặc environment qua claim `sub`.",
-          why: "Cloud kiểm điều kiện trên claim của token; nếu chỉ tin issuer thì repo nào của nhà cung cấp cũng đổi được token. Role chỉ cho phép đúng hành động cần, ví dụ push và promote một repo registry.",
+          why: "Cloud kiểm điều kiện trên claim của token; nếu chỉ tin issuer thì repo nào của nhà cung cấp cũng đổi được token. Role chỉ cho phép đúng hành động cần, ví dụ push và promote một repo registry. Xem AWS IAM: Policy, Role & Least Privilege.",
         },
         {
           t: "**Tách quyền registry**: chỉ CI được push, môi trường chạy chỉ được pull.",
