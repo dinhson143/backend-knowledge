@@ -28,13 +28,13 @@ BK.topic({
     },
     {
       t: "**Decorator chạy lúc import** — `register` thêm hàm vào `reg`: chỉ cần import là `reg` có `{'h': <function h>}`.",
-      why: "Flask `@app.route`, pytest fixture, Celery `@app.task` đăng ký kiểu này (https://peps.python.org/pep-0318/). Code nặng trong thân decorator chạy ngay lúc import.",
+      why: "Decorator được áp khi câu lệnh `def` chạy, tức lúc import module (https://docs.python.org/3/reference/compound_stmts.html). Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này; code nặng trong thân decorator làm import chậm.",
     },
     {
       t: "**Decorator bằng class** — `__init__` gọi `functools.update_wrapper(self, fn)`, `__call__` đếm: gọi hai lần thì `hi.n` → `2`.",
       why: "`update_wrapper` là dạng hàm của `wraps` (https://docs.python.org/3/library/functools.html). Đặt trên method sẽ không nhận `self` vì class không phải descriptor.",
     },
-    "**Class decorator** — `C = deco(C)`, như `@dataclass`, `@total_ordering` (https://peps.python.org/pep-3129/); thay metaclass trong đa số trường hợp.",
+    "**Class decorator** — `C = deco(C)`, như `@dataclass`, `@total_ordering` (https://peps.python.org/pep-3129/); làm được nhiều việc trước đây cần metaclass.",
   ],
   sections: [
     {
@@ -100,7 +100,6 @@ BK.topic({
   ],
   tips: [
     "Viết decorator trên bảng: luôn có `@functools.wraps(fn)`, `*args, **kwargs`, `return fn(...)`, rồi nói mỗi thứ tránh bug gì.",
-    "Câu `lru_cache` trên method leak: `self` trong key, cache sống suốt process; sửa bằng `cached_property` hoặc `maxsize` hữu hạn.",
   ],
   cards: [
     ["`@deco` trên `def f` tương đương gì?", "`f = deco(f)`, chạy một lần khi `def` được thực thi, thường lúc import."],

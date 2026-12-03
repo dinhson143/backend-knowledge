@@ -97,7 +97,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi \"`raise from None` dùng khi nào\": khi lỗi gốc là chi tiết cài đặt, như `KeyError` của cache bên trong.",
-    "Ở biên request, một handler bắt `AppError` để map status code; lỗi khác để framework log và trả 500.",
   ],
   cards: [
     ["Bare `except:` khác `except Exception:` ở đâu?", "Bare bắt cả `BaseException`: `KeyboardInterrupt`, `SystemExit`, `CancelledError`. Gần như luôn sai."],

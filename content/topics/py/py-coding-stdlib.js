@@ -103,11 +103,10 @@ BK.topic({
   ],
   tips: [
     "Nói độ phức tạp ngay khi gọi hàm thư viện: \"`heappush` O(log k), cả vòng O(n log k)\".",
-    "Bài DFS trên lưới lớn thì viết bản lặp ngay từ đầu, khỏi phải chống `RecursionError` giữa giờ.",
   ],
   cards: [
     ["`heapq` cần max-heap thì làm sao?", "Đẩy `-x` rồi đổi dấu khi lấy ra; từ 3.14 dùng `heappush_max`, `heappop_max`."],
-    ["Vì sao BFS dùng `deque` thay `list`?", "`popleft()` O(1); `list.pop(0)` dịch mọi phần tử nên O(n)."],
+    ["`bisect.insort` có làm chèn vào list đã sort thành O(log n) không?", "Không. Tìm vị trí O(log n) nhưng chèn phải dịch phần tử nên vẫn O(n)."],
     ["DFS đệ quy sâu 10⁵ bị gì?", "`RecursionError` vì giới hạn mặc định đo được là 1000; đổi sang vòng lặp với stack tự quản."],
   ],
 });

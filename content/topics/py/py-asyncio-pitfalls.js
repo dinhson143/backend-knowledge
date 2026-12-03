@@ -26,7 +26,7 @@ BK.topic({
       },
       {
         cells: ["Log `Task exception was never retrieved`", "Task lỗi không ai `await`", "`await` nó hoặc tạo trong `TaskGroup`"],
-        why: "Exception không ai nhận chỉ được log khi Future bị GC (https://docs.python.org/3/library/asyncio-dev.html). Có thể muộn hoặc không bao giờ.",
+        why: "Exception không ai nhận chỉ được log khi Future bị GC (https://docs.python.org/3/library/asyncio-dev.html). Có thể muộn hoặc không bao giờ. Gắn `add_done_callback` để log ngay: xem Async Error Handling.",
       },
       {
         cells: ["`to_thread` chậm dần khi tải cao", "Default executor hết thread", "Executor riêng cho việc nặng"],
@@ -60,7 +60,6 @@ BK.topic({
       t: "Debug mode thêm traceback nơi tạo coroutine vào cảnh báo `never awaited`; bật `tracemalloc` để có thêm dòng cấp phát.",
       why: "Không có debug mode thì cảnh báo chỉ nói tên coroutine, không nói ai gọi (https://docs.python.org/3/library/asyncio-dev.html).",
     },
-    "Task nền trong production: `t.add_done_callback(cb)` với `cb` đọc `t.exception()` và log ngay khi task xong, không chờ GC (https://docs.python.org/3/library/asyncio-task.html).",
   ],
   sections: [
     {
@@ -139,18 +138,11 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Service async chậm không rõ lý do: bật debug mode ở staging, chuyển lời gọi chậm ra thread hoặc thư viện async.",
-      why: "Debug mode log mọi callback chạy quá ngưỡng `slow_callback_duration` (mặc định 100 ms); log đó chỉ ra lời gọi blocking đang giữ event loop (https://docs.python.org/3/library/asyncio-dev.html).",
-    },
-    {
-      t: "`create_task` rồi quên: task có thể bị GC, nên dùng `TaskGroup` hoặc giữ tham chiếu.",
-      why: "Event loop chỉ giữ weak reference tới task, nên task không ai trỏ tới có thể bị dọn bất cứ lúc nào, kể cả trước khi xong (https://docs.python.org/3/library/asyncio-task.html). `TaskGroup` giữ strong reference tới từng task.",
-    },
+    "Service async chậm không rõ lý do: bật debug mode ở staging, chuyển lời gọi chậm ra thread hoặc thư viện async.",
   ],
   cards: [
     ["`requests.get` trong `async def` gây gì?", "Giữ thread của loop tới khi có response; mọi task khác đứng chờ. Debug mode log nó là callback chậm."],
     ["Bọc hàm blocking bằng `asyncio.timeout` có cắt được không?", "Không. Huỷ chỉ xảy ra ở `await`; hàm đồng bộ chạy đủ rồi timeout mới có hiệu lực."],
-    ["Bật debug mode bằng những cách nào?", "`asyncio.run(debug=True)`, `PYTHONASYNCIODEBUG=1`, `python -X dev`, `loop.set_debug(True)`."],
+    ["Vì sao `to_thread` chậm dần khi tải cao?", "Default executor chỉ có `min(32, process_cpu_count() + 4)` thread, dùng chung cả cho DNS; hết thread thì việc mới xếp hàng."],
   ],
 });
