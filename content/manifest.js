@@ -129,6 +129,7 @@
     "content/topics/sd/secrets-management.js",
     "content/topics/sd/signing-key-rotation.js",
     "content/topics/sd/edge-ddos-waf.js",
+    "content/topics/sd/edge-bot-scraping.js",
     "content/topics/sd/dependency-management.js",
     "content/topics/sd/supply-chain-security.js",
     "content/topics/sd/db-sql-handwriting.js",
