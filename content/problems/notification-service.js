@@ -14,25 +14,25 @@ BK.problem({
   nfr: [
     {
       t: "OTP và cảnh báo bảo mật tới trong vài giây, kể cả lúc chiến dịch lớn đang chạy",
-      why: "Tin giao dịch hết giá trị sau vài phút, tin quảng cáo trễ 20 phút không ai phàn nàn. Hai loại phải có đường đi và hạn mức nhà cung cấp riêng, không xếp chung hàng.",
+      why: "Tin giao dịch hết giá trị sau vài phút, tin quảng cáo trễ 20 phút không ai phàn nàn. Hai loại phải có đường đi và hạn mức nhà cung cấp riêng, không xếp chung một queue.",
     },
     {
       t: "Một team không được làm chậm hay làm hỏng tin của team khác",
-      why: "Dịch vụ dùng chung là bài toán multi-tenant: team là tenant. Hạn mức theo team và hàng đợi theo mức ưu tiên ngăn noisy neighbor.",
+      why: "Dịch vụ dùng chung là bài toán multi-tenant: team là tenant. Hạn mức theo team và queue theo mức ưu tiên ngăn noisy neighbor.",
     },
     {
       t: "Giao at-least-once, trùng phải hiếm và vô hại",
       why: "Gửi qua nhà cung cấp ngoài không có transaction chung với DB của mình. Worker chết sau khi gửi mà trước khi ghi trạng thái thì tin sẽ gửi lại, nên dedup phải có ở nhiều tầng.",
     },
     {
-      t: "Huỷ nhận có hiệu lực cả với tin đã nằm trong hàng đợi",
-      why: "Chiến dịch có thể xếp hàng hàng chục phút trước khi tới lượt gửi. Chỉ kiểm tuỳ chọn lúc nhận yêu cầu thì người vừa huỷ vẫn nhận tin.",
+      t: "Huỷ nhận có hiệu lực cả với tin đã nằm trong queue",
+      why: "Tin chiến dịch có thể nằm trong queue hàng chục phút trước khi tới lượt gửi. Chỉ kiểm tuỳ chọn lúc nhận yêu cầu thì người vừa huỷ vẫn nhận tin.",
     },
   ],
   capacity: "Giả định 50 triệu người dùng, 20 team, 200 triệu tin/ngày (150 triệu push, 45 triệu email, 5 triệu SMS): trung bình 200.000.000 / 86.400 s ≈ 2.300 tin/s. Hạn mức gửi mặc định của FCM là 600.000 tin/phút mỗi project, tức 10.000 tin/s; giữ 2.000 tin/s cho tin giao dịch thì chiến dịch 10 triệu push còn 8.000 tin/s và chạy hết 10.000.000 / 8.000 = 1.250 s ≈ 21 phút. Mỗi tin sinh khoảng 3 sự kiện trạng thái: 600 triệu/ngày ≈ 7.000 lần ghi/s trung bình; bản ghi tin 500 byte × 200 triệu ≈ 100 GB/ngày, giữ 30 ngày ≈ 3 TB. Khoá dedup giữ 24 giờ: 200 triệu khoá × ~100 byte ≈ 20 GB trong Redis.",
   entities: ["Team (hạn mức, kênh được dùng)", "Template (kênh, loại tin, ngôn ngữ)", "Notification (id, team, user, loại, ưu tiên, TTL)", "Delivery (notification × kênh, trạng thái, provider id)", "Preference (user × loại × kênh, giờ yên lặng, múi giờ)", "Suppression (địa chỉ, lý do)"],
   api: [
-    "POST /v1/notifications { templateId, userId, category, priority, data, ttl } + header Idempotency-Key → 202 { notificationId }",
+    "POST /v1/notifications { templateId, userId, data, ttl } + header Idempotency-Key → 202 { notificationId }",
     "POST /v1/campaigns { templateId, segmentId, window } → 202 { campaignId }",
     "GET /v1/notifications/{id} → trạng thái theo từng kênh",
     "PUT /v1/users/{id}/preferences { categories, quietHours, timezone }",
@@ -50,12 +50,12 @@ BK.problem({
     title: "HLD — Notification Service đa kênh",
     h: 400,
     scenario: "Team gọi Notify API, tin vào queue theo kênh và ưu tiên, worker gửi qua nhà cung cấp, callback chốt trạng thái giao.",
-    context: "Để ý hai hàng đợi: OTP đi đường ưu tiên cao với hạn mức giữ riêng, chiến dịch đi đường thấp. Trạng thái trong Delivery DB chỉ tiến lên.",
+    context: "Để ý hai queue: OTP đi đường ưu tiên cao với hạn mức giữ riêng, chiến dịch đi đường thấp. Trạng thái trong Delivery DB chỉ tiến lên.",
     nodes: [
       { id: "team", x: 70, y: 70, label: "Team nội bộ" },
       { id: "api", x: 260, y: 70, label: "Notify API", w: 130 },
       { id: "redis", x: 260, y: 200, label: "Redis", s: "dedup · đếm", w: 130 },
-      { id: "pref", x: 70, y: 200, label: "Preference DB" },
+      { id: "pref", x: 260, y: 320, label: "Preference DB", w: 130 },
       { id: "queue", x: 470, y: 70, label: "Queue", s: "kênh × ưu tiên", w: 140 },
       { id: "worker", x: 470, y: 200, label: "Worker", w: 140 },
       { id: "prov", x: 700, y: 200, label: "Nhà cung cấp", s: "FCM · APNs · email · SMS", w: 150 },
@@ -79,7 +79,7 @@ BK.problem({
         name: "OTP chen giữa chiến dịch",
         steps: [
           {
-            note: "Team marketing tạo chiến dịch 10 triệu push; API **kiểm hạn mức team** rồi đẩy vào hàng ưu tiên thấp.",
+            note: "Team marketing tạo chiến dịch 10 triệu push; API **kiểm hạn mức team** rồi đẩy vào queue ưu tiên thấp.",
             msgs: [
               ["team", "api", "POST /campaigns"],
               ["api", "queue", "10M tin · bulk"],
@@ -89,7 +89,7 @@ BK.problem({
             detail: "Fan-out theo lô từ segment nên API không phải giữ 10 triệu request. Hạn mức theo team chặn một team chiếm hết băng thông của dịch vụ dùng chung.",
           },
           {
-            note: "Team đăng nhập gửi OTP; API **dedup bằng `SET NX EX`** rồi đẩy vào hàng ưu tiên cao.",
+            note: "Team đăng nhập gửi OTP; API **dedup bằng `SET NX EX`** rồi đẩy vào queue ưu tiên cao.",
             msgs: [
               ["team", "api", "POST OTP · key k1"],
               ["api", "redis", "SET k1 NX EX 86400"],
@@ -100,7 +100,7 @@ BK.problem({
             detail: "`SET` với `NX` chỉ ghi khi khoá chưa có và trả null nếu đã có, nên lần gọi lại cùng khoá nhận lại notificationId cũ. Khoá gồm team và `Idempotency-Key` để hai team không đụng nhau.",
           },
           {
-            note: "Worker **lấy hàng cao trước** và gửi OTP trong phần hạn mức giữ riêng.",
+            note: "Worker **lấy queue ưu tiên cao trước** và gửi OTP trong phần hạn mức giữ riêng.",
             msgs: [
               ["queue", "worker", "OTP"],
               ["worker", "prov", "send · TTL ngắn"],
@@ -109,7 +109,7 @@ BK.problem({
             ],
             set: { ddb: "OTP SENT" },
             good: ["worker"],
-            lesson: "Ưu tiên phải có ở cả hàng đợi lẫn hạn mức nhà cung cấp, thiếu một thì OTP vẫn trễ.",
+            lesson: "Ưu tiên phải có ở cả queue lẫn hạn mức nhà cung cấp, thiếu một thì OTP vẫn trễ.",
             detail: "Hạn mức 10.000 tin/s chia 2.000 cho giao dịch và 8.000 cho chiến dịch. Chỉ tách queue mà dùng chung hạn mức thì OTP vẫn nhận 429 khi chiến dịch đã dùng hết.",
           },
           {
@@ -121,10 +121,10 @@ BK.problem({
               ["worker", "ddb", "SUPPRESSED", "ok"],
             ],
             set: { ddb: "user 42 SUPPRESSED" },
-            detail: "Tin này vào hàng từ trước lúc người dùng huỷ nhận. Kiểm lúc gửi là chỗ duy nhất bắt được thay đổi đó; preference đọc qua cache TTL ngắn để không đè DB.",
+            detail: "Tin này vào queue từ trước lúc người dùng huỷ nhận. Kiểm lúc gửi là chỗ duy nhất bắt được thay đổi đó; preference đọc qua cache TTL ngắn để không đè DB.",
           },
           {
-            note: "Nhà cung cấp trả **429**: worker giảm tốc theo `Retry-After`, không retry ngay.",
+            note: "Nhà cung cấp trả **429**: worker giảm tốc và backoff, không retry ngay.",
             msgs: [
               ["worker", "prov", "send bulk"],
               ["prov", "worker", "429 QUOTA_EXCEEDED", "err"],
@@ -162,10 +162,10 @@ BK.problem({
             msgs: [
               ["queue", "worker", "n7 (giao lại)"],
               ["worker", "ddb", "đọc n7: SENDING", "warn"],
-              ["worker", "prov", "gửi lại · cùng collapse id"],
+              ["worker", "prov", "gửi lại n7"],
             ],
             set: { ddb: "n7 SENT" },
-            detail: "Push gửi lại kèm cùng `apns-collapse-id` hoặc `collapse_key` để máy chỉ hiện một tin. Email và SMS chấp nhận trùng hiếm, hoặc bỏ gửi lại nếu tin đã quá TTL.",
+            detail: "Chính sách theo kênh: email và SMS chấp nhận trùng hiếm, hoặc bỏ gửi lại nếu tin đã quá TTL. Push gửi lại kèm cùng `apns-collapse-id` để máy iOS chỉ hiện một tin.",
           },
           {
             note: "Callback **delivered tới trước sent**; DB chỉ nhận trạng thái tiến lên.",
@@ -195,13 +195,13 @@ BK.problem({
   deep: [
     {
       q: "Chiến dịch của một team làm OTP của team khác tới trễ?",
-      bad: "Một hàng đợi FIFO chung cho mọi tin.",
-      good: "Tách hàng đợi theo kênh và mức ưu tiên.",
+      bad: "Một queue FIFO chung cho mọi tin.",
+      good: "Tách queue theo kênh và mức ưu tiên.",
       great: "Hàng đợi theo ưu tiên, hạn mức nhà cung cấp giữ riêng cho tin giao dịch, hạn mức theo team ở API.",
       why: {
-        bad: "OTP xếp sau 10 triệu tin quảng cáo nên tới sau khoảng 20 phút, khi đã hết hạn. Một team gửi nhầm cũng chặn mọi team còn lại.",
-        good: "Worker lấy hàng cao trước, nhưng hai lớp vẫn dùng chung hạn mức gửi của nhà cung cấp. FCM mặc định 600.000 tin/phút mỗi project và trả 429 khi vượt, nên chiến dịch dùng hết thì OTP vẫn bị từ chối (https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas).",
-        great: "Token bucket theo nhà cung cấp chia sẵn phần cho tin giao dịch, chiến dịch chỉ dùng phần còn lại. API kiểm hạn mức từng team và trả 429 kèm `Retry-After` khi vượt, để team ồn không đẩy tải xuống hàng đợi. Team cũng chỉ được gửi loại tin mà template của họ đã đăng ký, nên không tự gắn nhãn OTP cho tin quảng cáo.",
+        bad: "OTP xếp sau 10 triệu tin quảng cáo; ở 10.000 tin/s nó tới sau khoảng 17 phút, khi đã hết hạn. Một team gửi nhầm cũng chặn mọi team còn lại.",
+        good: "Worker lấy queue ưu tiên cao trước, nhưng hai lớp vẫn dùng chung hạn mức gửi của nhà cung cấp. FCM mặc định 600.000 tin/phút mỗi project và trả 429 khi vượt, nên chiến dịch dùng hết thì OTP vẫn bị từ chối (https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas).",
+        great: "Token bucket theo nhà cung cấp chia sẵn phần cho tin giao dịch, chiến dịch chỉ dùng phần còn lại. API kiểm hạn mức từng team và trả 429 kèm `Retry-After` khi vượt, để team ồn không đẩy tải xuống queue. Team cũng chỉ được gửi loại tin mà template của họ đã đăng ký, nên không tự gắn nhãn OTP cho tin quảng cáo.",
       },
     },
     {
@@ -222,8 +222,8 @@ BK.problem({
       great: "Kiểm lại lúc gửi, trần tần suất tính chung mọi team, giờ yên lặng thì hoãn thay vì bỏ, email có one-click unsubscribe.",
       why: {
         bad: "Hai mươi team cài hai mươi cách hiểu khác nhau về \"đã huỷ nhận\", và không team nào thấy tổng số tin một người nhận trong ngày.",
-        good: "Tập trung được logic, nhưng tin chiến dịch nằm trong hàng đợi hàng chục phút. Người vừa huỷ nhận vẫn nhận tin đã xếp hàng trước đó.",
-        great: "Worker đọc tuỳ chọn qua cache TTL ngắn ngay trước khi gửi, và đếm số tin mỗi người theo cửa sổ trượt trong Redis, tính chung mọi team. Tin rơi vào giờ yên lặng theo múi giờ người nhận được lên lịch lại, trừ tin giao dịch. Gmail bắt người gửi hơn 5.000 tin/ngày hỗ trợ one-click unsubscribe theo RFC 8058 (https://support.google.com/a/answer/81126, https://www.rfc-editor.org/rfc/rfc8058).",
+        good: "Tập trung được logic, nhưng tin chiến dịch nằm trong queue hàng chục phút. Người vừa huỷ nhận vẫn nhận tin đã vào queue trước đó.",
+        great: "Worker đọc tuỳ chọn qua cache TTL ngắn ngay trước khi gửi, và đếm số tin mỗi người theo cửa sổ trượt trong Redis, tính chung mọi team. Tin rơi vào giờ yên lặng theo múi giờ người nhận được lên lịch lại, trừ tin giao dịch. Với người gửi hơn 5.000 tin/ngày, Gmail bắt email quảng cáo và email đăng ký nhận hỗ trợ one-click unsubscribe theo RFC 8058 (https://support.google.com/a/answer/81126, https://www.rfc-editor.org/rfc/rfc8058).",
       },
     },
     {
@@ -234,7 +234,7 @@ BK.problem({
       why: {
         bad: "200 chỉ nghĩa là nhà cung cấp đã nhận tin để chuyển đi. Máy tắt, số điện thoại sai hay hộp thư đầy đều xảy ra sau đó.",
         good: "Có dữ liệu giao, nhưng ghi đè thẳng thì callback tới muộn kéo DELIVERED lùi về SENT. Twilio nói callback trạng thái không đảm bảo tới đúng thứ tự (https://www.twilio.com/docs/messaging/guides/track-outbound-message-status).",
-        great: "Trạng thái chỉ tiến lên theo thứ hạng, callback trùng là no-op. APNs trả 410 `Unregistered` và FCM trả `UNREGISTERED` khi token hết hiệu lực, nên xoá token đó (https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns, https://firebase.google.com/docs/cloud-messaging/error-codes). Danh sách suppression của SES chỉ tự thêm hard bounce và không nhận khiếu nại từ Gmail, nên vẫn cần theo dõi spam rate riêng (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html).",
+        great: "Trạng thái chỉ tiến lên theo thứ hạng, callback trùng là no-op. APNs trả 410 `Unregistered` và FCM trả `UNREGISTERED` khi token hết hiệu lực, nên xoá token đó (https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns, https://firebase.google.com/docs/cloud-messaging/error-codes). Suppression list của SES tự thêm địa chỉ hard bounce hoặc bị khiếu nại; soft bounce không vào, và Gmail không gửi khiếu nại cho SES, nên phải theo dõi spam rate riêng (https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html).",
       },
     },
   ],
@@ -242,7 +242,7 @@ BK.problem({
   tiers: [
     {
       title: "Gửi được một tin qua ba kênh",
-      angle: "Thiết kế tối thiểu đúng cho một team: nhận yêu cầu, xếp hàng, gửi, ghi trạng thái.",
+      angle: "Thiết kế tối thiểu đúng cho một team: nhận yêu cầu, đẩy vào queue, gửi, ghi trạng thái.",
       points: [
         {
           t: "API nhận yêu cầu, trả 202 và đẩy vào queue; worker gọi nhà cung cấp.",
@@ -260,12 +260,12 @@ BK.problem({
       angle: "Tải chuyển từ từng tin lẻ sang chiến dịch hàng triệu tin chạy cùng lúc với tin giao dịch.",
       points: [
         {
-          t: "Queue tách theo kênh và mức ưu tiên, worker lấy hàng cao trước.",
+          t: "Queue tách theo kênh và mức ưu tiên, worker lấy queue ưu tiên cao trước.",
           why: "Một kênh sập không kéo kênh khác, và tin giao dịch không xếp sau tin quảng cáo.",
         },
         {
           t: "Chia hạn mức nhà cung cấp: phần giữ riêng cho tin giao dịch.",
-          why: "FCM mặc định 10.000 tin/s mỗi project; chiến dịch 10 triệu push mất khoảng 20 phút dù chạy hết tốc độ. Không giữ phần riêng thì OTP nhận 429 cùng chiến dịch.",
+          why: "FCM mặc định 600.000 tin/phút mỗi project, khoảng 10.000 tin/s; chiến dịch 10 triệu push mất khoảng 17 phút dù dùng hết hạn mức. Không giữ phần riêng thì OTP nhận 429 cùng chiến dịch.",
         },
         {
           t: "Chiến dịch fan-out theo lô từ segment, dàn đều trong khung giờ.",
@@ -286,12 +286,12 @@ BK.problem({
           why: "Hai tầng bắt hai loại trùng khác nhau: team gọi lại, và worker chết sau khi đã gửi. Xem Idempotency.",
         },
         {
-          t: "Retry có backoff và jitter, tôn trọng `Retry-After`; quá số lần thì vào DLQ.",
-          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry. Tin hết TTL thì bỏ thay vì gửi trễ.",
+          t: "Retry có exponential backoff và jitter, tôn trọng `Retry-After` khi có; quá số lần thì vào DLQ.",
+          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên chờ ít nhất 1 phút khi vượt hạn mức. Tin hết TTL thì bỏ thay vì gửi trễ.",
         },
         {
           t: "Callback cập nhật trạng thái đơn điệu, trùng hay muộn đều vô hại.",
-          why: "Nhà cung cấp gửi callback theo at-least-once và không đảm bảo thứ tự, nên ghi đè thẳng sẽ làm trạng thái lùi.",
+          why: "Callback có thể tới trùng hoặc không đúng thứ tự, nên ghi đè thẳng sẽ làm trạng thái lùi.",
         },
         {
           t: "Email và SMS có nhà cung cấp dự phòng, chuyển khi tỉ lệ lỗi vượt ngưỡng.",
@@ -309,7 +309,7 @@ BK.problem({
         },
         {
           t: "Email có SPF, DKIM, DMARC và one-click unsubscribe; giữ spam rate dưới 0,3%.",
-          why: "Gmail yêu cầu những điều này với người gửi hơn 5.000 tin/ngày. Một team gửi bừa làm hỏng danh tiếng domain của mọi team.",
+          why: "Gmail yêu cầu những điều này với người gửi hơn 5.000 tin/ngày; one-click unsubscribe áp cho email quảng cáo và email đăng ký nhận. Một team gửi bừa làm hỏng danh tiếng domain của mọi team.",
         },
         {
           t: "Event chỉ mang id, dữ liệu cá nhân lấy lúc dựng nội dung.",
