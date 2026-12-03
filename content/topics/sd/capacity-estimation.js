@@ -7,7 +7,7 @@ BK.topic({
   needs: ["numbers"],
   tldr: {
     t: "**Capacity estimation** (ước lượng tải nhanh) là chuỗi: ghi giả định, đổi ra mỗi giây, nhân kích thước, chia cho năng lực một máy, cộng dự phòng. Chỉ tính khi con số **đổi thiết kế**.",
-    why: "Hello Interview khuyên chỉ tính khi kết quả ảnh hưởng trực tiếp tới design, như chọn một instance hay phải shard (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Google SRE gọi cách làm này là non-abstract large system design: design trên bảng phải ra được số đĩa, RAM, số máy (https://sre.google/workbook/non-abstract-design/).",
+    why: "Hello Interview khuyên chỉ tính khi kết quả ảnh hưởng trực tiếp tới design, như chọn một instance hay phải shard (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Google SRE gọi cách làm này là non-abstract large system design: mọi hệ thống cuối cùng chạy trên máy, datacenter và mạng thật (https://sre.google/workbook/non-abstract-design/).",
   },
   story: {
     problem: "Ứng viên tính QPS, dung lượng năm phút rồi không dùng con số nào, hoặc vội shard khi một máy còn dư sức.",
@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Tính tải đỉnh** — nhân QPS trung bình với hệ số đỉnh lấy từ lịch sử; chưa có dữ liệu thì nêu giả định.",
-          why: "Đỉnh phụ thuộc loại dịch vụ: dịch vụ công việc đỉnh đầu giờ sáng ngày thường, dịch vụ mạng xã hội đỉnh chiều tối và cuối tuần (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf). Size theo trung bình thì sập đúng giờ đông nhất.",
+          why: "Đỉnh phụ thuộc loại dịch vụ: dịch vụ công việc đỉnh đầu giờ sáng ngày thường, dịch vụ mạng xã hội đỉnh chiều muộn, ban đêm và cuối tuần (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf). Size theo trung bình thì sập đúng giờ đông nhất.",
         },
         {
           t: "**Nhân kích thước** — dung lượng bằng số bản ghi mỗi ngày nhân kích thước, số ngày lưu và số bản sao.",
@@ -38,34 +38,17 @@ BK.topic({
         },
         {
           t: "**Chia cho năng lực một máy** — số máy bằng tải đỉnh chia năng lực một máy ở utilization mục tiêu, không phải 100%.",
-          why: "Google khuyên không chạy service ở 100% kể cả lúc đỉnh: có runtime bắt đầu GC liên tục trước khi CPU chạm 100%, và chạm 100% RAM là OOM (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf). Utilization là tỉ lệ năng lực đang dùng; năng lực một máy lấy từ load test, không lấy từ trực giác.",
+          why: "Google khuyên không chạy service ở 100% kể cả lúc đỉnh: có runtime bắt đầu GC liên tục trước khi CPU chạm 100%, và chạm 100% RAM là OOM (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf). Năng lực một máy lấy từ load test; lúc phỏng vấn thì dùng con số bậc độ lớn. Xem Numbers to Know.",
         },
         {
           t: "**Cộng dự phòng N+k** — đủ máy để khi k máy hoặc k region hỏng, phần còn lại vẫn gánh tải đỉnh.",
-          why: "N+2 cho phép bảo trì một region trong khi region khác hỏng bất ngờ mà vẫn không ngừng dịch vụ (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf). Dự phòng làm giảm utilization tối đa lúc bình thường.",
+          why: "Dự phòng kéo utilization tối đa lúc bình thường xuống, nên ước lượng số máy phải tính cả nó. Xem Capacity Planning & Headroom.",
         },
         {
           t: "**Chốt quyết định** — nói con số buộc design làm gì: một Postgres đủ, phải shard ghi, hay cần cache.",
-          why: "Đây là phần chấm điểm: con số không dẫn tới quyết định thì chỉ tốn thời gian (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Bảng năng lực một node nằm ở topic Numbers to Know.",
+          why: "Con số không dẫn tới quyết định thì chỉ tốn thời gian (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery).",
         },
       ],
-    },
-    {
-      title: "Dự phòng N+2 kéo utilization xuống",
-      intro: "Ví dụ của Google: service cần 100 rps, chịu được hai replica hỏng.",
-      table: {
-        head: ["Số replica", "Mỗi replica phải chịu", "Utilization tối đa lúc bình thường"],
-        rows: [
-          {
-            cells: ["3 replica", "100 rps, vì có thể chỉ còn 1 replica", "Khoảng 33%"],
-            why: "Tổng năng lực 3 × 100 = 300 rps cho tải 100 rps (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf).",
-          },
-          {
-            cells: ["5 replica", "Khoảng 34 rps, vì còn ít nhất 3 replica", "Khoảng 59%"],
-            why: "Tổng năng lực 5 × 34 = 170 rps cho tải 100 rps. Nhiều replica nhỏ hơn thì phần năng lực để không ít hơn, cùng mức chịu lỗi N+2 (https://static.googleusercontent.com/media/sre.google/en//static/pdf/login_winter20_10_torres.pdf).",
-          },
-        ],
-      },
     },
     {
       title: "Little's Law: QPS chưa đủ, cần cả concurrency",
@@ -107,7 +90,7 @@ BK.topic({
     "Nói giả định trước khi nhân, để interviewer sửa giả định chứ không phải sửa phép tính.",
   ],
   cards: [
-    ["Service 3 replica, chịu được 2 replica hỏng: utilization tối đa lúc bình thường?", "Khoảng 33%, vì một replica phải gánh cả tải khi hai cái kia hỏng."],
+    ["1 tỉ request mỗi ngày là khoảng bao nhiêu QPS trung bình?", "Khoảng 10⁴ QPS, vì một ngày làm tròn 10⁵ giây; tải đỉnh còn cao hơn."],
     ["Little's Law nói gì và dùng để làm gì?", "L = λW: số request đồng thời bằng tốc độ đến nhân thời gian mỗi request ở trong hệ; dùng để size thread, connection pool."],
     ["Khi nào nên bỏ qua capacity estimation?", "Khi kết quả không đổi quyết định nào trong design."],
   ],

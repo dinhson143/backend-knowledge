@@ -7,7 +7,7 @@ BK.topic({
   needs: ["resilience", "capacity-planning"],
   tldr: {
     t: "Giới hạn **số request đang chạy** thay vì RPS cố định. Limit tự chỉnh theo latency như TCP congestion window; client theo dõi tỉ lệ bị từ chối và tự bỏ bớt request (**adaptive throttling**).",
-    why: "Ngưỡng RPS lấy từ load test nhanh chóng lỗi thời khi code đổi và hệ thống autoscale. Little's Law cho limit = RPS trung bình × latency trung bình, nên latency tăng là dấu hiệu queue đang dài (https://github.com/Netflix/concurrency-limits).",
+    why: "Ngưỡng RPS cố định nhanh chóng lỗi thời trong hệ thống autoscale. Little's Law cho limit = RPS trung bình × latency trung bình, nên latency tăng là dấu hiệu queue đang dài (https://github.com/Netflix/concurrency-limits). Xem Back-of-the-envelope Estimation.",
   },
   story: {
     problem: "Ngưỡng 500 RPS đặt từ load test cũ; sau vài release, service gãy ở 300 RPS mà limiter vẫn cho qua.",
@@ -66,7 +66,7 @@ BK.topic({
   points: [
     {
       t: "**Vegas ước lượng queue** bằng `limit × (1 − minRTT / sampleRTT)`: queue nhỏ thì tăng limit 1, lớn thì giảm 1.",
-      why: "Gradient2 của Netflix so trung bình latency ngắn hạn với dài hạn, ít phụ thuộc vào một lần đo minRTT. Thư viện khuyên Vegas cho server và AIMD cho client (https://github.com/Netflix/concurrency-limits).",
+      why: "Gradient2 của Netflix so trung bình latency ngắn hạn với dài hạn, ít phụ thuộc vào một lần đo minRTT. Với gRPC, thư viện khuyên Vegas cho server; client dùng AIMD hoặc limiter kết hợp lỗi và latency (https://github.com/Netflix/concurrency-limits).",
     },
     {
       t: "**Chia limit theo loại request**, ví dụ live 90%, batch 10%.",
@@ -74,7 +74,7 @@ BK.topic({
     },
     {
       t: "**Adaptive throttling**: client tự từ chối khi số request gửi vượt K lần số được nhận trong 2 phút.",
-      why: "Google thường chọn K = 2: để lọt nhiều request hơn mức backend nhận thì tốn thêm tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Từ chối tốn gần bằng xử lý thì hạ K, ví dụ 1,1 (https://sre.google/sre-book/handling-overload/).",
+      why: "Google thường chọn K = 2: để lọt nhiều request hơn mức backend nhận thì tốn thêm tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Hạ K xuống 1,1 thì throttle mạnh hơn: backend chỉ phải từ chối khoảng 1 request cho mỗi 10 request nhận (https://sre.google/sre-book/handling-overload/).",
     },
     {
       t: "**Queue chờ nên ngắn so với thread pool**, khoảng 50% số thread hoặc ít hơn.",
@@ -91,10 +91,10 @@ BK.topic({
   ],
   tips: [
     "Hỏi rate limit khác load shedding thế nào: rate limit chia hạn mức giữa client, concurrency limit bảo vệ sức chịu của server.",
-    "Nhắc Little's Law khi giải thích vì sao giới hạn số request đang chạy bền hơn giới hạn RPS.",
+    "Giới hạn số request đang chạy bền hơn giới hạn RPS: latency tăng thì limit tự hạ, ngưỡng RPS thì đứng yên.",
   ],
   cards: [
-    ["Vì sao limit RPS cố định dễ sai?", "Chi phí request và số instance đổi theo release và autoscale; ngưỡng từ load test cũ không còn đúng."],
+    ["Vì sao limit RPS cố định dễ sai?", "Chi phí mỗi request đổi theo version phần mềm, và số instance đổi theo autoscale; ngưỡng cũ không còn khớp sức chịu thật."],
     ["Gradient nhỏ hơn 1 nghĩa là gì?", "Latency mẫu vượt latency nền cộng đệm: request đang xếp hàng, nên limit giảm."],
     ["Adaptive throttling ở client với K = 2 làm gì?", "Khi số request gửi vượt hai lần số backend nhận trong 2 phút, client tự bỏ một phần request."],
   ],
