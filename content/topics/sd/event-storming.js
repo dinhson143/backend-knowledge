@@ -8,7 +8,7 @@ BK.topic({
   goal: "Chạy workshop EventStorming với domain expert và đọc ra ứng viên bounded context",
   needs: ["service-decomposition"],
   tldr: {
-    t: "**EventStorming** (workshop mô hình hoá bằng sticky note): domain expert và dev dán **domain event** lên một timeline chung. Các vùng event hình thành là ứng viên **bounded context**.",
+    t: "**EventStorming** (hay Event Storming, workshop dán sticky note): domain expert và dev dán **domain event** lên một timeline chung. Các vùng event hình thành là ứng viên **bounded context**.",
     why: "EventStorming là workshop linh hoạt để cùng khám phá một business domain phức tạp; sách chính thức là của Alberto Brandolini (https://www.eventstorming.com/). AWS Well-Architected đưa event storming vào bước đầu: kỹ sư và stakeholder cùng tìm event, command, aggregate để có nguyên liệu vẽ bounded context (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp02.html).",
   },
   story: {
@@ -19,7 +19,7 @@ BK.topic({
   sections: [
     {
       title: "Quy trình workshop Big Picture",
-      intro: "Sáu bước theo glossary của cộng đồng DDD Crew. Thêm ký hiệu dần, không đưa hết luật màu từ đầu.",
+      intro: "Bước 2–5 là bốn bước trong cheat sheet của DDD Crew; bước 1 và 6 ghép từ phần chuẩn bị và phần Big Picture của cùng glossary.",
       flow: true,
       points: [
         {
@@ -108,11 +108,11 @@ BK.topic({
     },
     {
       t: "**Pivotal event chia giai đoạn** — ranh giới ứng viên thường nằm quanh các event này.",
-      why: "Suy ra từ glossary: pivotal event là mốc nhiều bên quan tâm, như đặt hàng xong rồi giao hàng. Glossary dẫn chương \"Discovering Bounded Contexts with EventStorming\" của Brandolini cho phần này, nhưng chưa đọc được nguyên văn chương đó.",
+      why: "Glossary dùng pivotal event để chia luồng Big Picture thành các đoạn, dẫn chương \"Discovering Bounded Contexts with EventStorming\" của Brandolini (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra: trước và sau một mốc như \"Order Placed\" thường là việc của nhóm người khác, nên đáng xét làm ranh giới.",
     },
     {
-      t: "**Đừng lấy swimlane theo phòng ban làm ranh giới mặc định.**",
-      why: "Glossary gọi swimlane theo actor hoặc phòng ban là lựa chọn hấp dẫn vì dễ đọc, nhất là với người làm process modelling (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra: sơ đồ tổ chức không chắc trùng ranh giới ngôn ngữ, nên kiểm thêm bằng nghĩa của từ.",
+      t: "**Swimlane** — chia luồng thành làn ngang theo actor hoặc phòng ban cho dễ đọc.",
+      why: "Glossary gọi đây là lựa chọn hấp dẫn vì dễ đọc, quen nhất với người làm process modelling (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra: làn theo phòng ban là sơ đồ tổ chức, không chắc trùng ranh giới ngôn ngữ, nên vẫn kiểm bằng nghĩa của từ.",
     },
     {
       t: "**Vùng có lời giải sẵn** — mua hoặc dùng sẵn, không tự viết trừ khi cần khác biệt.",
@@ -124,7 +124,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Phỏng vấn hỏi tìm ranh giới service: kể workshop EventStorming, chỉ pivotal event và chỗ một từ đổi nghĩa làm ranh giới.",
+    "Phỏng vấn hỏi tìm ranh giới service: kể workshop EventStorming, các vùng event hình thành và chỗ một từ đổi nghĩa.",
   ],
   cards: [
     [

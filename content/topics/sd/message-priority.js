@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Nhiều queue, pool riêng mỗi queue", "Không, mỗi lớp có worker riêng.", "Worker lớp cao rảnh không giúp lớp thấp."],
-        why: "Azure khuyên pool riêng khi mỗi mức có yêu cầu hiệu năng độc lập hoặc cần cách ly lỗi giữa các queue; lớp cao được nhiều consumer hơn (https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue).",
+        why: "Azure khuyên pool riêng khi mỗi mức có yêu cầu hiệu năng độc lập hoặc cần cách ly lỗi giữa các queue; lớp cao được nhiều consumer hơn (https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue). Ví dụ OTP tách khỏi tin khuyến mãi: xem Notification System.",
       },
       {
         cells: ["Nhiều queue, đọc theo trọng số", "Không; lớp thấp luôn có phần nhỏ.", "Việc gấp đôi khi vẫn chờ một lượt việc thường."],
@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Aging", "Không; message chờ lâu được nâng mức.", "Phải chọn ngưỡng tuổi và chạy job nâng mức."],
-        why: "Azure khuyên, nếu được, tăng động priority của message cũ để message ưu tiên thấp cuối cùng được xử lý (https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue). Broker thường không tự làm, nên app phải publish lại message quá tuổi vào queue cao hơn.",
+        why: "Azure khuyên, nếu được, tăng động priority của message cũ để message ưu tiên thấp cuối cùng được xử lý (https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue). Suy ra: các broker trong bài không ghi có aging sẵn, nên app phải publish lại message quá tuổi vào queue cao hơn.",
       },
     ],
   },

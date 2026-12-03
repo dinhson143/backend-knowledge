@@ -63,8 +63,8 @@ BK.topic({
             why: "Exclusive queue gắn với vòng đời connection, không hợp với queue nhân bản (https://www.rabbitmq.com/docs/quorum-queues). Queue tạm, tạo và xoá liên tục nên dùng classic.",
           },
           {
-            cells: ["Poison message", "Requeue mãi nếu consumer cứ trả lại.", "`delivery-limit` mặc định 20 từ 4.0."],
-            why: "Quá limit thì message bị bỏ, hoặc sang DLX nếu có cấu hình. Đặt `-1` để tắt limit, docs không khuyên làm vậy (https://www.rabbitmq.com/docs/quorum-queues).",
+            cells: ["Poison message", "Không có `delivery-limit`; consumer tự đếm lần thử.", "`delivery-limit` mặc định 20 từ 4.0."],
+            why: "Docs liệt kê poison message handling là tính năng riêng của quorum queue. Quá limit thì message bị bỏ, hoặc sang DLX nếu có cấu hình. Đặt `-1` để tắt limit, docs không khuyên làm vậy (https://www.rabbitmq.com/docs/quorum-queues).",
           },
           {
             cells: ["Global QoS prefetch", "Có.", "Không; channel bật global QoS sẽ lỗi."],
