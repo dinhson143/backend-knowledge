@@ -87,7 +87,7 @@ BK.topic({
       ["Hợp khi", "Nhiều bước, hay thêm bước", "Ít service, luồng đơn giản"],
       {
         cells: ["Đau ở đâu", "Thêm điểm hỏng và logic điều phối", "Khó theo dõi, dễ vòng phụ thuộc"],
-        why: "Choreography cần chạy mọi service mới test tích hợp được một luồng (https://microservices.io/patterns/data/saga.html).",
+        why: "Choreography cần chạy mọi service mới test tích hợp được một luồng, và các service tiêu thụ lệnh của nhau nên dễ phụ thuộc vòng (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga).",
       },
     ],
   },
@@ -98,7 +98,7 @@ BK.topic({
   cards: [
     ["Fan-out và map khác nhau ở đâu?", "Fan-out chạy các nhánh khác nhau viết sẵn. Map chạy cùng các bước cho từng phần tử, số nhánh theo dữ liệu."],
     ["Pivot transaction là gì?", "Điểm không quay lại của saga. Trước nó bù được; sau nó chỉ có bước retryable chạy tới khi xong."],
-    ["Vì sao task không nên chờ kết quả task khác?", "Task chờ giữ slot worker. Đủ nhiều task chờ thì không còn worker chạy task con, cả hệ thống kẹt."],
+    ["Saga khác 2PC ở isolation thế nào?", "2PC giữ khoá tới khi mọi bên commit; saga commit từng bước nên saga khác thấy trạng thái trung gian, phải chống bằng semantic lock hoặc đọc lại giá trị."],
   ],
   related: ["saga", "long-task", "durable-replay"],
 });
