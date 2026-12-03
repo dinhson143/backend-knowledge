@@ -187,13 +187,10 @@ BK.problem({
           t: "Chọn số partition Kafka từ peak mong muốn, vì consumer song song tối đa bằng số partition.",
           why: "Tăng partition sau này đổi ánh xạ key sang partition nên thứ tự theo key bị xáo. Để dư partition từ đầu rẻ hơn migrate.",
         },
-        {
-          t: "Gộp hai tầng cho ad hot: đếm cục bộ trên từng partition con, rồi cộng ở tầng sau.",
-          why: "Salting rải ad hot ra N partition. Tầng hai cộng N count con nên đầu ra vẫn một dòng cho mỗi (ad, phút).",
-        },
+        "Gộp hai tầng cho ad hot: đếm cục bộ trên từng partition con, rồi cộng ở tầng sau.",
         {
           t: "Ghi OLAP theo lô lớn, không ghi từng dòng; đo consumer lag để tự scale.",
-          why: "ClickHouse tạo một part mỗi lần insert, nên docs khuyên lô tối thiểu 1,000 dòng và tốt nhất 10,000 đến 100,000 dòng (https://clickhouse.com/docs/optimize/bulk-inserts). Lag tăng liên tục nghĩa là cần thêm consumer.",
+          why: "ClickHouse tạo một part mỗi lần insert, nên docs khuyên lô tối thiểu 1,000 dòng và tốt nhất 10,000 đến 100,000 dòng (https://clickhouse.com/docs/concepts/features/operations/insert/bulkinserts). Lag tăng liên tục nghĩa là cần thêm consumer.",
         },
       ],
     },
@@ -203,7 +200,7 @@ BK.problem({
       points: [
         {
           t: "Producer dùng `acks=all` và idempotent producer để retry không tạo bản ghi trùng.",
-          why: "Từ Kafka 3.0, `enable.idempotence` mặc định bật và cần `acks=all`. Retry do timeout mạng khi đó không ghi trùng vào log (https://kafka.apache.org/documentation/#producerconfigs_enable.idempotence).",
+          why: "`enable.idempotence` mặc định bật từ Kafka 3.0.1, 3.1.1 và 3.2.0 khi không có cấu hình xung đột; bản 3.0.0 và 3.1.0 có lỗi khiến mặc định này không áp dụng. Idempotence cần `acks=all`, và retry do timeout mạng khi đó không ghi trùng vào log (https://kafka.apache.org/32/getting-started/upgrade/).",
         },
         {
           t: "Event muộn: đặt allowed lateness cho window, phần muộn hơn nữa đi side output để batch sửa.",
@@ -211,7 +208,7 @@ BK.problem({
         },
         {
           t: "Bảng OLAP dùng khoá (ad, phút) và đọc bằng `FINAL` hoặc `argMax` khi cần số khử trùng.",
-          why: "ReplacingMergeTree chỉ khử trùng khi merge nền, thời điểm không đoán trước, nên truy vấn thường vẫn có thể thấy dòng trùng (https://clickhouse.com/docs/engines/table-engines/mergetree-family/replacingmergetree).",
+          why: "ReplacingMergeTree chỉ khử trùng khi merge nền, thời điểm không đoán trước, nên truy vấn thường vẫn có thể thấy dòng trùng (https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree).",
         },
         "Consumer restart đọc lại từ checkpoint hoặc offset; số liệu lệch còn lại do bước đối soát từ S3 sửa.",
       ],
@@ -243,7 +240,7 @@ BK.problem({
         },
         {
           t: "Bảng phút chỉ giữ ít tuần nhờ TTL; bảng giờ và ngày giữ lâu hơn.",
-          why: "TTL của ClickHouse xoá dòng hết hạn trong merge nền, nên nên partition theo tháng để bỏ cả partition (https://clickhouse.com/docs/concepts/features/operations/delete/ttl).",
+          why: "TTL của ClickHouse xoá dòng hết hạn trong merge nền. Docs khuyên partition theo cùng mốc ngày hoặc tháng dùng trong TTL để bỏ cả partition (https://clickhouse.com/docs/concepts/features/operations/delete/ttl).",
         },
         {
           t: "Event có trường phiên bản; thêm trường mới theo kiểu tương thích để consumer cũ vẫn đọc được.",

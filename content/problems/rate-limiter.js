@@ -162,7 +162,7 @@ BK.problem({
         "Identity lấy theo thứ tự: API key, user id từ JWT, rồi mới tới IP.",
         {
           t: "Mỗi client có một token bucket trong RAM của gateway, theo rule của gói dịch vụ.",
-          why: "Bucket chỉ cần `tokens` và `lastRefill`, refill tính lười khi có request. Một gateway thì chưa cần chia sẻ trạng thái.",
+          why: "Một gateway thì chưa cần chia sẻ trạng thái, nên chưa cần Redis hay round trip mạng nào.",
         },
         {
           t: "Vượt giới hạn trả 429 kèm `Retry-After` và header số còn lại.",
@@ -184,7 +184,7 @@ BK.problem({
         },
         {
           t: "Gọi Lua bằng `EVALSHA` thay vì gửi cả script mỗi lần.",
-          why: "Script cache của Redis mất khi restart hoặc failover, nên khi nhận lỗi script không tồn tại phải nạp lại bằng `SCRIPT LOAD` rồi thử lại (https://redis.io/docs/latest/commands/evalsha/).",
+          why: "Script cache của Redis mất khi restart hoặc failover, nên khi nhận lỗi script không tồn tại phải nạp lại bằng `SCRIPT LOAD` rồi thử lại (https://redis.io/docs/latest/develop/programmability/eval-intro/).",
         },
         "Client cực lớn dồn vào một shard thì cho riêng nó một kênh hoặc tách key thành nhiều bucket nhỏ.",
       ],

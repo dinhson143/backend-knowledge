@@ -225,11 +225,11 @@ BK.problem({
       points: [
         {
           t: "Start queue đọc và chia lô; work queue xử lý từng lô song song.",
-          why: "Hai queue tách việc đọc tuần tự khỏi việc ghi song song. Lô vài nghìn dòng đủ nhỏ để thử lại rẻ, đủ lớn để không tốn chi phí message.",
+          why: "Hai queue tách việc đọc tuần tự khỏi việc ghi song song. Lô cỡ một nghìn dòng đủ nhỏ để thử lại rẻ, đủ lớn để không tốn chi phí message.",
         },
         {
           t: "Trần song song và rate limit ghi vào DB chính.",
-          why: "Tốc độ import bị giới hạn bởi sức DB chứ không phải số worker. Backpressure làm import chậm lại thay vì làm người dùng thường chậm.",
+          why: "Tốc độ import bị giới hạn bởi sức DB chứ không phải số worker, nên thêm worker quá trần chỉ làm DB chính chậm.",
         },
         "Pin `VersionId` của file khi bắt đầu để nội dung đầu vào không đổi giữa chừng.",
       ],
@@ -240,16 +240,13 @@ BK.problem({
       points: [
         {
           t: "Trạng thái theo lô trong DB, resume chỉ chạy lô chưa DONE.",
-          why: "Crash chỉ mất công của lô đang chạy. Bảng Batch được ghi trước khi gửi message nên không lô nào bị bỏ sót.",
+          why: "Bảng Batch được ghi trước khi gửi message nên không lô nào bị bỏ sót.",
         },
         {
           t: "Visibility timeout dài hơn lô chậm nhất và DLQ sau N lần nhận.",
-          why: "Timeout quá ngắn làm lô bị giao hai lần khi vẫn chạy; thiếu DLQ thì lô độc quay vòng mãi. DLQ giữ lô hỏng để xử lý riêng.",
+          why: "Thiếu DLQ thì lô độc quay vòng mãi. SQS chuyển message sang DLQ khi số lần nhận vượt `maxReceiveCount` (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html). Operation kết thúc PARTIAL khi còn lô trong DLQ.",
         },
-        {
-          t: "Upsert theo khoá tự nhiên, kết quả dòng ghi theo (operation, row).",
-          why: "At-least-once chỉ an toàn khi chạy lại cho cùng kết quả. Operation kết thúc PARTIAL khi còn lô trong DLQ.",
-        },
+        "Upsert theo khoá tự nhiên, kết quả dòng ghi theo (operation, row).",
       ],
     },
     {
@@ -262,7 +259,7 @@ BK.problem({
         },
         {
           t: "Coi nội dung CSV là input không tin cậy: giới hạn độ dài, kiểu, chống CSV injection khi xuất báo cáo.",
-          why: "Ô bắt đầu bằng `=` hoặc `+` có thể thành công thức khi mở báo cáo trong bảng tính. Tiền tố ký tự an toàn khi xuất.",
+          why: "Ô bắt đầu bằng `=` hoặc `+` có thể thành công thức khi mở báo cáo trong bảng tính. OWASP khuyên thêm dấu nháy đơn trước ô bắt đầu bằng ký tự nguy hiểm khi xuất (https://community.owasp.org/attacks/CSV_Injection).",
         },
         "Giới hạn số import đồng thời mỗi tenant để một tenant không chiếm hết worker.",
         "Metric: tuổi lô chờ lâu nhất, tỉ lệ dòng lỗi, số message trong DLQ; audit ai import file nào, lúc nào.",
