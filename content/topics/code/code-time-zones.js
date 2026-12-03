@@ -5,11 +5,11 @@ BK.topic({
   title: "Date, Time & Time Zone",
   goal: "Lưu, truyền và tính giờ đúng qua time zone, DST và lịch lặp",
   tldr: {
-    t: "Mốc **đã xảy ra** lưu dạng instant UTC. Giờ hẹn **tương lai** và lịch lặp lưu giờ local kèm **tên zone IANA**. API truyền giờ bằng RFC 3339 có offset.",
-    why: "Đổi giờ tương lai sang UTC là đóng băng luật time zone của hôm nay. tz database tự ghi rằng dự đoán hiện tại sẽ sai khi chính phủ đổi luật (https://data.iana.org/time-zones/theory.html). DST (daylight saving time, giờ mùa hè) là nguồn đổi luật hay gặp nhất.",
+    t: "Mốc **đã xảy ra** lưu dạng instant UTC (điểm thời gian tuyệt đối). Giờ hẹn **tương lai** và lịch lặp lưu giờ local kèm **tên zone IANA** (`Asia/Ho_Chi_Minh`). API truyền RFC 3339 có offset.",
+    why: "Đổi giờ tương lai sang UTC là đóng băng luật time zone của hôm nay. tz database của IANA tự ghi rằng dự đoán hiện tại sẽ sai khi chính phủ đổi luật (https://data.iana.org/time-zones/theory.html).",
   },
   story: {
-    problem: "Lịch họp 9:00 ở Cairo lưu sẵn dạng UTC; Ai Cập dùng lại DST và mọi lời nhắc lệch một giờ.",
+    problem: "Lịch họp 9:00 ở Cairo lưu sẵn dạng UTC; Ai Cập dùng lại DST (giờ mùa hè) và lời nhắc lệch một giờ.",
     idea: "Giữ đúng thông tin người dùng nhập: giờ local cộng tên zone; UTC chỉ là cột suy ra, tính lại được.",
     tradeoff: "Phải cập nhật tz database và chạy lại phép đổi sang UTC mỗi khi luật một zone thay đổi.",
   },
@@ -21,7 +21,7 @@ BK.topic({
         why: "PostgreSQL lưu `timestamp with time zone` bên trong dạng UTC và không giữ zone gốc. Kiểu `timestamp without time zone` lặng lẽ bỏ qua offset trong chuỗi nhập (https://www.postgresql.org/docs/current/datatype-datetime.html).",
       },
       {
-        cells: ["Giờ hẹn tương lai theo giờ người dùng", "Giờ local cộng tên zone IANA; UTC là cột suy ra", "Luật zone đổi thì UTC đã lưu chỉ sai giờ"],
+        cells: ["Giờ hẹn tương lai theo giờ người dùng", "Giờ local cộng tên zone IANA; UTC là cột suy ra", "Luật zone đổi thì UTC đã lưu trỏ sai giờ"],
         why: "Jon Skeet chỉ ra UTC tính trước cho sự kiện tương lai đóng băng luật hiện hành; giữ giờ local và zone ID, coi UTC là dữ liệu suy ra (https://codeblog.jonskeet.uk/2019/03/27/storing-utc-is-not-a-silver-bullet/). Ai Cập dùng lại DST từ năm 2023 (tzdb 2023a, https://data.iana.org/time-zones/tzdb/NEWS).",
       },
       {
@@ -82,7 +82,7 @@ BK.topic({
         },
         {
           t: "**Hôm nay theo zone người dùng** — cắt báo cáo theo nửa đêm ở zone của họ, không theo ngày UTC.",
-          why: "Ngày UTC của người ở `Asia/Ho_Chi_Minh` bắt đầu lúc 07:00 sáng. PostgreSQL `date_trunc('day', ts, 'Asia/Ho_Chi_Minh')` cắt theo nửa đêm của zone truyền vào (https://www.postgresql.org/docs/current/functions-datetime.html). Ở zone có DST, một ngày dài 23 hoặc 25 giờ.",
+          why: "Ngày UTC của người ở `Asia/Ho_Chi_Minh` bắt đầu lúc 07:00 sáng. PostgreSQL `date_trunc('day', ts, 'Asia/Ho_Chi_Minh')` cắt theo nửa đêm của zone truyền vào (https://www.postgresql.org/docs/current/functions-datetime.html). Ở zone có DST, ngày đổi giờ chỉ dài 23 hoặc 25 giờ (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html).",
         },
         {
           t: "**Đặt zone tường minh cho scheduler** — K8s CronJob không có `.spec.timeZone` thì chạy theo zone của kube-controller-manager.",
@@ -97,8 +97,8 @@ BK.topic({
       why: "Java có `Clock.fixed` và `Clock.offset` cho test (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html); Go từ 1.25 có `testing/synctest` với đồng hồ giả (https://pkg.go.dev/testing/synctest). Xem Viết code dễ test.",
     },
     {
-      t: "Job hằng ngày nên đặt ngoài khoảng 01:00–03:00 local, và chịu được chạy trùng hoặc bị bỏ.",
-      why: "Ví dụ ở `America/Los_Angeles`, giờ nhảy từ 01:59 lên 03:00 vào mùa xuân và lùi từ 02:59 về 02:00 vào mùa thu (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html). Đồng hồ máy và thứ tự sự kiện giữa nhiều máy: xem Clocks & Event Ordering.",
+      t: "Job hằng ngày nên đặt ngoài giờ chuyển DST của zone đó, và chịu được chạy trùng hoặc bị bỏ.",
+      why: "Giờ chuyển khác nhau theo zone. Ví dụ ở `America/Los_Angeles`, giờ nhảy từ 01:59 lên 03:00 vào mùa xuân và lùi từ 02:59 về 02:00 vào mùa thu (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html). Đồng hồ máy và thứ tự sự kiện giữa nhiều máy: xem Clocks & Event Ordering.",
     },
   ],
   cards: [
