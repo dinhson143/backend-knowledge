@@ -92,7 +92,7 @@ BK.topic({
           ["Black-box probe", "Bắt lỗi chặn đường vào mạng của bạn.", "Dễ bỏ sót lỗi chỉ một phần user gặp."],
           {
             cells: ["Đo ở client", "Sát trải nghiệm user nhất.", "Phải sửa code client và có hạ tầng nhận telemetry tin cậy."],
-            why: "Bốn nơi đo và đánh đổi theo https://sre.google/workbook/implementing-slos/. Black-box probe đi đường cố định nên không đại diện cho mọi user.",
+            why: "Bốn nơi đo và đánh đổi theo https://sre.google/workbook/implementing-slos/. Black-box probe đi đường cố định nên không đại diện cho mọi user. Xem Synthetic monitoring & black-box probe.",
           },
         ],
       },

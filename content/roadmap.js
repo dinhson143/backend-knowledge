@@ -114,7 +114,7 @@ window.ROADMAP = [
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
-      { id: "ops.observe", title: "Observability", topics: ["observability", "metric-types-histograms", "structured-logging", "context-propagation", "distributed-tracing", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil", "slo-alerting"] },
+      { id: "ops.observe", title: "Observability", topics: ["observability", "metric-types-histograms", "structured-logging", "context-propagation", "distributed-tracing", "load-testing", "incident-response", "prod-troubleshooting", "oncall-toil", "slo-alerting", "synthetic-monitoring"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "backup-strategy", "dr-drill"] },
