@@ -53,7 +53,7 @@ window.ROADMAP = [
       { id: "svc.split", title: "Tách service", topics: ["service-decomposition", "strangler-fig"] },
       { id: "svc.comm", title: "Giao tiếp giữa service", topics: ["sync-vs-async-comm", "service-discovery", "lb-algorithms", "lb-health-checks", "api-gateway-bff", "service-mesh", "svc-to-svc-auth"] },
       { id: "svc.data", title: "Dữ liệu giữa các service", topics: ["event-driven-architecture", "cqrs", "schema-evolution-compat", "event-versioning-erasure"] },
-      { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config", "api-errors-evolution"] },
+      { id: "svc.ops", title: "Kiểm thử & cấu hình", topics: ["contract-testing", "twelve-factor-config", "api-errors-evolution", "api-schema-governance"] },
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [

@@ -121,6 +121,7 @@
     "content/topics/sd/event-versioning-erasure.js",
     "content/topics/sd/contract-testing.js",
     "content/topics/sd/api-errors-evolution.js",
+    "content/topics/sd/api-schema-governance.js",
     "content/topics/sd/oncall-toil.js",
     "content/topics/sd/twelve-factor-config.js",
     "content/topics/sd/ml-basics-for-swe.js",
