@@ -29,12 +29,11 @@ BK.topic({
         cells: ["HyperLogLog", "Có **khoảng** bao nhiêu phần tử khác nhau?", "Sai số ~1%, ~12KB cho hàng tỷ", "Unique visitors, DAU (Redis `PFCOUNT`)"],
         why: "Số 0 đầu dài nhất của hash ước lượng log số phần tử khác nhau. 16384 register, tổng ~12KB, sai số chuẩn ~0.81%.",
       },
-      {
-        cells: ["Min-heap kích thước K", "Top K phần tử lớn nhất", "O(n log K), giữ K phần tử", "Top K video, trending"],
-        why: "Đỉnh heap là phần tử nhỏ nhất trong K; phần tử mới lớn hơn thì thay đỉnh, khỏi sort toàn bộ O(n log n).",
-      },
     ],
   },
+  points: [
+    "Count-Min Sketch chỉ ước lượng tần suất; giữ K phần tử lớn nhất cần thêm min-heap cỡ K. Xem Heap & Top-K.",
+  ],
   diagrams: [
     {
       src: "content/svg/bigdata-ds-bloom-filter.svg",
