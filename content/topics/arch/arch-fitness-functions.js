@@ -109,11 +109,11 @@ BK.topic({
         },
         {
           t: "**Fitness function**: nói rõ thế nào là \"đạt\" và tự động hoá nhiều nhất có thể.",
-          why: "Không có phép đo thì không biết mỗi bước nhỏ có làm hỏng đặc tính nào không (https://evolutionaryarchitecture.com/).",
+          why: "Trang gốc: hệ thống phải tối ưu để \"fit\" với môi trường ở mỗi giai đoạn đời của nó (https://evolutionaryarchitecture.com/). Không có phép đo thì không biết mỗi bước nhỏ có làm hỏng đặc tính nào không.",
         },
         {
           t: "**Nhiều chiều**: kiến trúc phải chịu được cả thay đổi kỹ thuật lẫn thay đổi nghiệp vụ.",
-          why: "Đổi database hay framework là chiều kỹ thuật; thêm sản phẩm, đổi quy trình là chiều nghiệp vụ (https://evolutionaryarchitecture.com/).",
+          why: "Trang gốc ghi kiến trúc tiến hoá phải hỗ trợ cả thay đổi kỹ thuật lẫn thay đổi domain (https://evolutionaryarchitecture.com/). Ví dụ: đổi database là chiều kỹ thuật, thêm sản phẩm là chiều nghiệp vụ.",
         },
         {
           t: "**Bẫy**: chỉ đo thứ dễ đo rồi bỏ quên đặc tính khó đo như usability.",
