@@ -123,7 +123,7 @@ window.ROADMAP = [
       { id: "lld.oop", title: "Khung trả lời & OOP", topics: ["lld-delivery", "oop-pillars", "ood-uml-diagrams"] },
       { id: "lld.principles", title: "Design Principles", topics: ["solid", "principles-other"] },
       { id: "lld.patterns", title: "Design Patterns", topics: ["patterns-gof", "ood-state-machine"] },
-      { id: "lld.practice", title: "Luyện đề LLD", topics: ["lld-problems-list", "mc-machine-coding-round"] },
+      { id: "lld.practice", title: "Luyện đề LLD", topics: ["lld-problems-list", "lld-movie-booking", "lld-rate-limiter", "lld-logging-service", "lld-connect-four", "lld-file-system", "lld-elevator", "lld-inventory", "lld-amazon-locker", "lld-parking-lot", "mc-machine-coding-round"] },
     ] },
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,
     parts: [
@@ -141,12 +141,12 @@ window.ROADMAP = [
 
 /* So sánh với mục lục Hello Interview (mục lục kiểm ngày 2026-11-01, phần đã có đối chiếu repo ngày 2026-12-04) */
 window.HI_GAPS = [
-  ["Question Breakdowns (System Design)", "32 bài", "19 bài có HLD chạy trực tiếp", "Còn 13: Local Delivery, Tinder, FB Post Search, Instagram, Strava, Distributed Cache, News Aggregator, Price Tracker, Robinhood, Metrics Monitoring, Online Chess, ChatGPT, Flash Sale"],
+  ["Question Breakdowns (System Design)", "32 bài", "Đủ 32 bài, mỗi bài có HLD chạy trực tiếp và 5 cấp mở rộng", "—"],
   ["Technology Deep Dives", "15 bài", "Kafka, Redis chi tiết (6 mô phỏng) + bảng tóm tắt 15 công nghệ", "Đã có bài sâu: Elasticsearch, Cassandra, DynamoDB, PostgreSQL, Vector DB, Time-series DB; CDC (outbox-cdc) và Temporal (durable-execution) có một phần. Đã có thêm Flink (apache-flink) và ZooKeeper (zookeeper-etcd)"],
   ["Delivery Framework", "Có Capacity Estimation", "Đã bổ sung", "—"],
   ["Core Concepts", "9", "9 (Numbers to Know là bổ sung)", "Miro thiếu Numbers to Know"],
   ["Key Technologies", "10", "10", "Miro để trống CDN, LB, API Gateway, Streams"],
   ["Common Patterns", "7", "8 (thêm Proximity)", "Đã tách thành topic riêng cho từng pattern; `patterns` là bản đồ tổng hợp"],
   ["LLD Concurrency", "Correctness · Coordination · Scarcity", "Đã gom theo 3 nhóm", "Miro chỉ có primitive + deadlock"],
-  ["LLD Problem Breakdowns", "9 bài", "Bảng entity + pattern", "Chưa có lời giải chi tiết từng bài"],
+  ["LLD Problem Breakdowns", "9 bài", "Bảng entity + pattern, và 9 topic lời giải đủ 5 bước có code Python đã chạy thử", "—"],
 ];
