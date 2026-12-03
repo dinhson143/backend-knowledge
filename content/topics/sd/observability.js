@@ -161,7 +161,7 @@ BK.topic({
         },
         {
           t: "**Sampling theo hai tầng**: head giữ theo span cha, collector tail sampling giữ lỗi và trace chậm.",
-          why: "Head sampling quyết định lúc bắt đầu, khi chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi. Tail sampling quyết định khi trace xong nên giữ được mọi trace lỗi và trace chậm, đổi lại collector phải giữ span trong RAM (https://opentelemetry.io/docs/concepts/sampling/). Cách chạy tail sampling ở collector: xem Distributed Tracing chuyên sâu.",
+          why: "Head sampling quyết định lúc bắt đầu, khi chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi. Tail sampling quyết định khi trace xong nên giữ được mọi trace lỗi và trace chậm, đổi lại collector phải giữ span trong RAM (https://opentelemetry.io/docs/concepts/sampling/). Xem Distributed Tracing chuyên sâu.",
         },
       ],
     },

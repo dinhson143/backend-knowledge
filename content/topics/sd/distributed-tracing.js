@@ -7,7 +7,7 @@ BK.topic({
   needs: ["observability", "context-propagation"],
   tldr: {
     t: "Trace có ích khi span **đúng ngữ nghĩa** và batch được nối bằng span link. Tail sampling cần mọi span của một trace về **cùng collector**. **Exemplar** nối metric với trace.",
-    why: "Truyền `traceparent` qua service và queue nằm ở hai topic khác; xem Observability: log, metric, trace và Context Propagation qua Async và Thread. Topic này đi sâu vào việc ghi span, giữ trace nào và tìm trace từ dashboard.",
+    why: "Truyền `traceparent` qua service và queue nằm ở hai topic khác. Xem Observability: log, metric, trace. Xem Context Propagation qua Async và Thread. Topic này đi sâu vào việc ghi span, giữ trace nào và tìm trace từ dashboard.",
   },
   story: {
     problem: "Có trace nhưng lỗi vẫn hiện xanh, trace của consumer batch bị đứt, và trace lỗi hiếm đã bị sampling bỏ.",
@@ -21,7 +21,7 @@ BK.topic({
         head: ["Trường", "Dùng để", "Lỗi hay gặp"],
         rows: [
           {
-            cells: ["Span kind", "Nói span là gọi ra, nhận vào, nội bộ, gửi job hay xử lý job.", "Mọi span để `INTERNAL` nên backend không vẽ được service map."],
+            cells: ["Span kind", "Nói span là gọi ra, nhận vào, nội bộ, gửi job hay xử lý job.", "Mọi span để `INTERNAL` nên mất dấu lời gọi giữa các service."],
             why: "OpenTelemetry có năm kind: `CLIENT` và `SERVER` cho lời gọi đồng bộ, `PRODUCER` cho việc tạo job xử lý sau, `CONSUMER` cho việc xử lý job đó, `INTERNAL` cho thao tác không qua biên process (https://opentelemetry.io/docs/concepts/signals/traces/).",
           },
           {
@@ -47,8 +47,8 @@ BK.topic({
           why: "Semantic convention của messaging ghi rõ: span \"Receive\" hoặc \"Process\" nên link tới creation context của mỗi message nó xử lý. Link là cách duy nhất nối producer với consumer khi xử lý theo batch (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
         },
         {
-          t: "**Parent mặc định của span \"Process\" là context đang chạy**, không phải context của message.",
-          why: "Chỉ khi xử lý từng message riêng lẻ, span \"Process\" mới được chọn context lúc tạo message làm parent, và đó là tuỳ chọn. Mặc định spec không khuyến nghị cách này; nếu dùng thì vẫn thêm context đang chạy làm link (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
+          t: "**Chỉ khi xử lý đúng một message**, span \"Process\" mới được lấy creation context của message làm parent.",
+          why: "Spec cho phép (MAY) cách này chỉ với kịch bản một message, và instrumentation nên ghi rõ nó có làm vậy không. Nếu việc xử lý chạy trong một span khác, như span HTTP server, spec không khuyến nghị làm mặc định. Khi vẫn dùng, phải thêm context đang chạy làm link (https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/).",
         },
         {
           t: "**Fan-in của job tổng hợp** cũng dùng link tới các span đầu vào.",
@@ -67,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Tầng 1 route theo trace id** — load balancing exporter đưa mọi span một trace về một collector.",
-          why: "README của tail sampling processor yêu cầu mọi span của một trace phải tới cùng một collector instance. Để scale, nó khuyên hai tầng collector: tầng load balancing exporter và tầng tail sampling (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md).",
+          why: "README của tail sampling processor yêu cầu mọi span của một trace phải tới cùng một collector instance. Để scale, nó khuyên hai tầng collector: tầng load balancing exporter và tầng tail sampling (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md). Với trace, exporter này mặc định dùng `routing_key` là `traceID` (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md).",
         },
         {
           t: "**Tầng 2 chặn bộ nhớ trước** — `memory_limiter` đứng đầu pipeline, quá ngưỡng thì từ chối nhận.",
@@ -109,7 +109,7 @@ BK.topic({
   cards: [
     [
       "Consumer đọc batch 100 message từ 100 request khác nhau. Span của nó nối thế nào?",
-      "Một span xử lý batch có parent là context đang chạy, và 100 link tới creation context của từng message.",
+      "Span xử lý batch có 100 link tới creation context của từng message, vì một span chỉ có một parent.",
     ],
     [
       "Vì sao tail sampling cần load balancing exporter phía trước?",
