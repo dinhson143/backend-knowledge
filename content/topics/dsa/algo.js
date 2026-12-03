@@ -77,7 +77,7 @@ BK.topic({
           },
           {
             cells: ["Đường ngắn nhất, thứ tự phụ thuộc, nhóm liên thông", "BFS, topo sort, Union-Find", "Graph"],
-            why: "BFS thăm hết đỉnh cách k cạnh trước đỉnh cách k+1, nên lần đầu chạm đích là ngắn nhất khi không có trọng số. Có trọng số thì dùng Dijkstra.",
+            why: "BFS thăm hết đỉnh cách k cạnh trước đỉnh cách k+1, nên lần đầu chạm đích là ngắn nhất khi không có trọng số; có trọng số thì dùng Dijkstra. DFS tìm cycle: đồ thị có hướng gặp lại đỉnh còn trên stack đệ quy, vô hướng gặp đỉnh đã thăm mà không phải cha.",
           },
           {
             cells: ["Duyệt cây, kiểm tra BST, tổ tiên chung", "DFS, BFS trên cây", "Tree & BST"],

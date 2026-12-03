@@ -16,7 +16,7 @@ BK.topic({
   sections: [
     {
       title: "Năm bước trả lời LLD",
-      intro: "Thứ rẻ để đổi (câu hỏi, danh sách class) đi trước thứ đắt (code). Bước dò tay nằm trong thời gian Implementation.",
+      intro: "Thứ rẻ để đổi (câu hỏi, danh sách class) đi trước thứ đắt (code). Khung giờ là gợi ý cho vòng khoảng 35 phút.",
       flow: true,
       points: [
         {
@@ -29,15 +29,12 @@ BK.topic({
         },
         {
           t: "**Class design (~10–15 phút)** — Đi từ class điều phối xuống; mỗi class trả lời hai câu: cần nhớ gì, cần làm gì.",
-          why: "State suy từ requirement: luật nào cần class này theo dõi gì. Behavior là API nhỏ, mỗi nhu cầu một method public. Luật đặt ở class giữ state liên quan (Tell, Don't Ask): luật luồng ở class điều phối, luật dữ liệu ở entity sở hữu dữ liệu. Ký hiệu class đơn giản là đủ; bị yêu cầu UML thì xem Class & Sequence Diagram.",
+          why: "State suy từ requirement: luật nào cần class này theo dõi gì. Behavior là API nhỏ, mỗi nhu cầu một method public. Luật đặt ở class giữ state liên quan (Tell, Don't Ask): luật luồng ở class điều phối, luật dữ liệu ở entity sở hữu dữ liệu. Chốt method public trước thân hàm làm lộ class ôm nhiều việc; kiểm bằng SRP, DIP ở bài SOLID. Ký hiệu class đơn giản là đủ; bị yêu cầu UML thì xem Class & Sequence Diagram.",
         },
         {
           t: "**Implementation (~10 phút)** — Hỏi mức chi tiết mong muốn, mặc định pseudocode; viết vài method chính, happy path trước rồi edge case.",
-          why: "Interviewer có thể muốn pseudocode, code gần đủ bằng một ngôn ngữ, hoặc chỉ nói logic, nên hỏi trước. Method chính là method thể hiện các class phối hợp, không phải getter. Edge case gồm input sai, thao tác trái luật, giá trị ngoài miền, gọi sai trạng thái. Dùng ngôn ngữ mình thạo.",
-        },
-        {
-          t: "**Dò tay kịch bản (1–2 phút)** — Đi qua trạng thái đầu, từng thao tác và từng thay đổi state của một kịch bản không tầm thường.",
-          why: "Dò tay bắt lỗi như quên đổi lượt hay đổi trạng thái sai thứ tự. Thấy bug thì sửa ngay tại chỗ; bỏ bước kiểm này là một lỗi Hello Interview liệt kê.",
+          why: "Interviewer có thể muốn pseudocode, code gần đủ bằng một ngôn ngữ, hoặc chỉ nói logic, nên hỏi trước. Method chính là method thể hiện các class phối hợp, không phải getter. Edge case gồm input sai, thao tác trái luật, giá trị ngoài miền, gọi sai trạng thái. Dò tay bắt lỗi như quên đổi lượt hay đổi trạng thái sai thứ tự; thấy bug thì sửa ngay.",
+          note: "Dành 1–2 phút cuối dò tay một kịch bản không tầm thường: trạng thái đầu, từng thao tác, từng thay đổi state.",
         },
         {
           t: "**Extensibility (~5 phút)** — Interviewer đưa yêu cầu mới; chỉ ra state đổi ở đâu và thêm class nào, không viết lại.",

@@ -28,7 +28,7 @@ BK.topic({
         },
         {
           t: "**Hỏi ngay ở bước Requirements** có cần thread-safe không; không cần thì ghi vào danh sách ngoài phạm vi.",
-          why: "Hello Interview nêu concurrency là một mục thường được ghi ngoài phạm vi ở vòng LLD. Hỏi sớm tránh phải chèn lock vào thiết kế đã xong; khung các bước xem Khung trả lời LLD.",
+          why: "Hello Interview nêu concurrency trong các ví dụ ngoài phạm vi của bước Requirements (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery). Hỏi sớm tránh phải chèn lock vào thiết kế đã xong; khung các bước xem Khung trả lời LLD.",
         },
       ],
     },
@@ -55,13 +55,13 @@ BK.topic({
     },
     {
       title: "Bốn primitive trong Python",
-      intro: "Mỗi dòng chỉ đủ để chọn; cơ chế và biến thể nằm ở các bài cs.",
+      intro: "Mỗi dòng chỉ đủ để chọn; cơ chế nằm ở Race Condition, Producer–Consumer và Monitor, RW Lock, Spinlock.",
       table: {
         head: ["Primitive", "Làm gì", "Python"],
         rows: [
           {
             cells: ["Lock (Mutex)", "Mỗi lúc một thread trong critical section.", "`threading.Lock`"],
-            why: "`count += 1` là ba bước đọc, cộng, ghi; hai thread có thể cùng đọc 5, cùng ghi 6. Lock mịn, RW lock, spinlock: xem Monitor, RW Lock, Spinlock.",
+            why: "Vì sao `count += 1` cần lock: xem Race Condition. Lock mịn, RW lock, spinlock: xem Monitor, RW Lock, Spinlock.",
           },
           {
             cells: ["Semaphore", "Cho tối đa N thread cùng vào.", "`threading.Semaphore(n)`"],
@@ -69,7 +69,7 @@ BK.topic({
           },
           {
             cells: ["Condition Variable", "Ngủ tới khi điều kiện đúng, nhả lock khi ngủ.", "`threading.Condition`"],
-            why: "Producer đánh thức bằng `notify()`, không busy-wait. Gọi `wait()` trong vòng `while` kiểm điều kiện, hoặc `wait_for()`, vì lúc thức dậy điều kiện có thể đã sai (https://docs.python.org/3/library/threading.html#condition-objects).",
+            why: "Bên kia đánh thức bằng `notify()`, không busy-wait (https://docs.python.org/3/library/threading.html#condition-objects). Vì sao `wait()` phải nằm trong `while`: xem Producer–Consumer.",
           },
           {
             cells: ["Blocking queue", "Trao việc an toàn giữa producer và consumer.", "`queue.Queue(maxsize)`"],
@@ -87,7 +87,7 @@ BK.topic({
         },
         {
           t: "**Chỉ tách lock theo tài nguyên khi được hỏi throughput**, và nói rõ cái giá: nhiều lock thì phải giữ thứ tự lấy.",
-          why: "Hello Interview liệt kê lock thô, lock theo tài nguyên và RW lock nhưng không chọn sẵn, nên lựa chọn là thứ bạn phải tự biện luận. Lock striping cho map lớn: xem Monitor, RW Lock, Spinlock.",
+          why: "Hello Interview liệt kê ba mức: một lock cho tất cả, lock theo tài nguyên, RW lock. Mức mịn hơn cho thêm song song nhưng thêm nguy cơ deadlock. Lock striping cho map lớn: xem Monitor, RW Lock, Spinlock.",
         },
       ],
     },
