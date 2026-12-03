@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Đào tạo đội sẽ trực** — đi qua thiết kế, luồng request, cấu hình production và bài tập thực hành.",
-          why: "Pha Training do chính reviewer dẫn, kèm tài liệu cần để vận hành; xong pha này đội mới được nhận service (https://sre.google/sre-book/evolving-sre-engagement-model/).",
+          why: "Pha Training do chính các SRE đã dẫn PRR phụ trách, thường có đội dev hỗ trợ (https://sre.google/sre-book/evolving-sre-engagement-model/).",
         },
         {
           t: "**Chuyển giao, rồi review định kỳ** — giao dần từng phần vận hành, sau đó chạy lại checklist để bắt drift.",
@@ -137,7 +137,7 @@ BK.topic({
         },
         {
           t: "**Mục checklist lặp lại thì để máy kiểm**, tốt hơn nữa là thành mặc định của platform.",
-          why: "AWS khuyên dần biến yêu cầu ORR thành guardrail tự phát hiện và thành mặc định của kiến trúc (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Google gói giải pháp chuẩn cho mối lo production vào framework do SRE duy trì, thay cho việc sửa từng service theo chuẩn sau khi viết xong; PRR kiểu cũ mất hàng tháng (https://sre.google/sre-book/evolving-sre-engagement-model/).",
+          why: "AWS khuyên dần biến yêu cầu ORR thành guardrail tự phát hiện và thành mặc định của kiến trúc (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_const_orr.html). Google gói giải pháp chuẩn cho mối lo production vào framework, nên PRR nhanh hơn hẳn mô hình cũ vốn mất hàng tháng (https://sre.google/sre-book/evolving-sre-engagement-model/).",
         },
         {
           t: "**Alert mới chưa page ngay**: gửi cho tác giả một thời gian để đo báo động giả.",
@@ -145,7 +145,7 @@ BK.topic({
         },
         {
           t: "**Runbook và playbook** khác nhau: runbook dẫn tới kết quả định trước, playbook dùng để điều tra tìm gốc.",
-          why: "Đây là cách AWS phân biệt; runbook thường chạy sau khi playbook đã tìm ra gốc (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html). Sách SRE của Google gọi chung là playbook cho mục gắn với mỗi alert (https://sre.google/workbook/on-call/).",
+          why: "Đây là cách AWS phân biệt; playbook tìm ra gốc rồi trỏ tới runbook để xử lý (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_playbooks.html). Sách SRE của Google gọi chung là playbook cho mục gắn với mỗi alert (https://sre.google/workbook/on-call/).",
         },
         {
           t: "**Kế hoạch launch cần phương án dự phòng** cho từng bước rủi ro, kể cả bước không phải kỹ thuật.",
