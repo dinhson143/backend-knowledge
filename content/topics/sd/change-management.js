@@ -39,14 +39,14 @@ BK.topic({
           },
           {
             cells: ["Cách rollback", "Lệnh hoặc version để quay lại, và có quay lại được không."],
-            why: "Migration xoá cột hay gửi email cho khách không rollback được; ghi rõ để người trực không tốn thời gian thử. Xem Zero-downtime Deployment cho cách giữ rollback khả thi.",
+            why: "Ví dụ tự suy ra, không lấy từ nguồn: migration xoá cột hay email đã gửi cho khách không rollback được, nên ghi rõ để người trực không tốn thời gian thử. Xem Zero-downtime Deployment cho cách giữ rollback khả thi.",
           },
         ],
       },
     },
     {
-      title: "Ba loại thay đổi theo ITIL",
-      intro: "Mô hình ITIL, theo cách ServiceNow mô tả, chia thay đổi theo rủi ro và độ khẩn.",
+      title: "Ba loại thay đổi trong công cụ ITSM",
+      intro: "Tài liệu ServiceNow chia thay đổi thành ba loại theo rủi ro và độ khẩn.",
       table: {
         head: ["Loại", "Là gì", "Duyệt thế nào"],
         rows: [
@@ -139,8 +139,8 @@ BK.topic({
     "Hỏi \"giảm sự cố do deploy thế nào\" thì nói rollout dần, peer review kèm test tự động, change log để tra nhanh.",
   ],
   cards: [
-    ["DORA nói gì về CAB?", "Không thấy duyệt bên ngoài làm giảm change fail rate; nó làm chậm giao hàng, release to và rủi ro hơn."],
-    ["Standard change khác normal change ở đâu?", "Standard rủi ro thấp, lặp lại, được duyệt trước; normal phải đánh giá và qua các bước duyệt mỗi lần."],
-    ["Rủi ro lớn nhất của freeze dài là gì?", "Thay đổi dồn lại ra cùng lúc khi mở băng, và bản vá trong freeze phải qua quy trình ngoại lệ ít dùng."],
+    ["Vì sao CAB duyệt mọi thay đổi không làm production an toàn hơn?", "DORA không thấy nó giảm change fail rate; nó làm release chậm, to và rủi ro hơn."],
+    ["Vì sao standard change được bỏ qua bước duyệt?", "Nó rủi ro thấp, lặp lại và làm theo quy trình đã được duyệt trước, nên duyệt từng lần chỉ tốn công."],
+    ["Vì sao freeze dài làm tăng rủi ro sau khi mở băng?", "Thay đổi bị giữ lại ra liền nhau, tương tác giữa chúng khó hiểu và sự cố khó gỡ."],
   ],
 });
