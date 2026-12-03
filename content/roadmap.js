@@ -126,7 +126,7 @@ window.ROADMAP = [
       { id: "lld.oop", title: "Khung trả lời & OOP", topics: ["lld-delivery", "oop-pillars", "ood-uml-diagrams"] },
       { id: "lld.principles", title: "Design Principles", topics: ["solid", "principles-other"] },
       { id: "lld.patterns", title: "Design Patterns", topics: ["patterns-gof", "ood-state-machine"] },
-      { id: "lld.practice", title: "Luyện đề LLD", topics: ["lld-problems-list", "lld-movie-booking", "lld-rate-limiter", "lld-logging-service", "lld-connect-four", "lld-file-system", "lld-elevator", "lld-inventory", "lld-amazon-locker", "lld-parking-lot", "lld-splitwise", "lld-vending-machine", "mc-machine-coding-round"] },
+      { id: "lld.practice", title: "Luyện đề LLD", topics: ["lld-problems-list", "lld-movie-booking", "lld-rate-limiter", "lld-logging-service", "lld-connect-four", "lld-file-system", "lld-elevator", "lld-inventory", "lld-amazon-locker", "lld-parking-lot", "lld-splitwise", "lld-vending-machine", "lld-board-games", "mc-machine-coding-round"] },
     ] },
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,
     parts: [
