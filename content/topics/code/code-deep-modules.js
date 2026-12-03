@@ -44,7 +44,7 @@ BK.topic({
     },
     {
       t: "**Lập trình chiến lược** — mỗi lần sửa dành chút công cải thiện thiết kế.",
-      why: "Lập trình chiến thuật (tactical) chỉ lo làm xong tính năng, mỗi lối tắt thêm một chút phức tạp và cộng dồn. Ousterhout gọi người code nhanh mà để lại mớ hỗn độn là tactical tornado.",
+      why: "Lập trình chiến thuật (tactical) chỉ lo làm xong tính năng, mỗi lối tắt thêm một chút phức tạp và cộng dồn. Ousterhout gọi người code nhanh mà để lại mớ hỗn độn là tactical tornado. Các ý chính của sách được tóm trong bài giảng CS190 của ông (https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=bookReview).",
     },
     "Comment mô tả điều code không nói: ý định, giao diện trừu tượng, lý do. Comment lặp tên hàm vô ích.",
   ],

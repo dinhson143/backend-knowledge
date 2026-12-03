@@ -37,8 +37,8 @@ BK.topic({
       why: "Deploy server trước thì client cũ gọi server mới (server phải đọc được dữ liệu cũ: backward). Deploy client trước thì ngược lại. Message trong queue cần cả hai vì producer và consumer nâng cấp lệch thời điểm.",
     },
     {
-      t: "**Thêm trường tuỳ chọn** — luôn an toàn; thêm trường bắt buộc thì phá vỡ.",
-      why: "Reader cũ không biết trường mới nên bỏ qua; writer cũ không gửi trường bắt buộc mới nên reader mới từ chối. Protobuf proto3 bỏ hẳn `required` vì lý do này.",
+      t: "**Thêm trường tuỳ chọn** — an toàn (Avro cần giá trị mặc định); thêm trường bắt buộc thì phá vỡ.",
+      why: "Reader cũ không biết trường mới nên bỏ qua; writer cũ không gửi trường bắt buộc mới nên reader mới từ chối. Protobuf khuyên không bao giờ thêm trường `required`, và proto3 đã bỏ hẳn nó (https://protobuf.dev/best-practices/dos-donts/).",
     },
     {
       t: "**Xoá hoặc đổi nghĩa trường** — làm theo nhiều bước, như expand/contract.",
