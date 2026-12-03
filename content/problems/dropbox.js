@@ -182,4 +182,88 @@ BK.problem({
     },
   ],
   sims: ["presigned"],
+  tiers: [
+    {
+      title: "Upload, download, chia sẻ",
+      angle: "Thiết kế tối thiểu: byte ở object storage, metadata ở DB.",
+      points: [
+        "Metadata DB giữ tên, kích thước, trạng thái và danh sách chunk; byte nằm ở S3.",
+        "Upload và download đi bằng presigned URL nên backend không gánh băng thông.",
+        {
+          t: "Bảng `SharedFiles` kiểm quyền trước khi cấp URL tải.",
+          why: "Quyền nằm ở backend, còn S3 chỉ biết URL đã ký. Vì vậy mọi lần cấp URL đều phải qua bước kiểm này.",
+        },
+      ],
+    },
+    {
+      title: "Hàng triệu thiết bị đồng bộ",
+      angle: "Từ đúng sang nhanh: số chunk, số kết nối và lượng byte lặp đều tăng.",
+      points: [
+        {
+          t: "Chunk là object riêng đặt tên theo hash nội dung, nên chunk giống nhau chỉ lưu một lần.",
+          why: "Dedup theo hash do server tự tính, không tin hash client khai. Hai file chia sẻ phần lớn chunk thì chỉ khác danh sách chunk trong metadata.",
+        },
+        {
+          t: "Sync Service báo thay đổi qua pub/sub tới các node đang giữ kết nối; thiết bị luôn lấy phần còn lại theo cursor.",
+          why: "Thông báo chỉ là tín hiệu nên mất vẫn không sao, vì lần sau cursor lấy đủ phần bỏ lỡ. Cách này tách lưu lượng kết nối ra khỏi độ đúng của dữ liệu.",
+        },
+        {
+          t: "Khi mất kết nối hàng loạt, thiết bị kết nối lại với backoff ngẫu nhiên.",
+          why: "Triệu thiết bị cùng kết nối lại một lúc làm Sync Service quá tải ngay khi vừa phục hồi (thundering herd). Jitter rải đều thời điểm kết nối lại.",
+        },
+        "Download đi qua CDN; chunk bất biến nên cache được lâu.",
+      ],
+    },
+    {
+      title: "Upload dở, S3 lệch metadata, xung đột",
+      angle: "Từ nhanh sang bền: các nơi lưu và các thiết bị có thể bất đồng với nhau.",
+      points: [
+        {
+          t: "Job đối soát định kỳ giữa danh sách object ở S3 và metadata để dọn chunk mồ côi.",
+          why: "Chunk upload xong mà metadata chưa ghi, hoặc file xoá mà chunk còn lại, đều tạo object không ai trỏ tới. Lifecycle `AbortIncompleteMultipartUpload` chỉ dọn upload chưa hoàn tất.",
+        },
+        "Handler event `ObjectCreated` phải idempotent, vì S3 event có thể tới nhiều lần.",
+        {
+          t: "Mỗi lần sửa gửi kèm `base_version`; lệch với bản hiện tại thì tạo `conflicted copy`.",
+          why: "Hai thiết bị cùng sửa khi offline cùng xuất phát từ một version. Kiểm `base_version` phát hiện xung đột mà không cần khoá toàn cục, và không file nào bị ghi đè.",
+        },
+        "Bật S3 Versioning để xoá hoặc ghi đè nhầm khôi phục được.",
+      ],
+    },
+    {
+      title: "Link lộ, file độc, lạm dụng",
+      angle: "Từ bền sang an toàn: nội dung do người dùng tải lên và URL có thể bị chuyền tay.",
+      points: [
+        {
+          t: "Giới hạn kích thước ngay ở S3 bằng presigned POST có điều kiện `content-length-range`.",
+          why: "POST policy cho khai báo khoảng kích thước nội dung cho phép, ví dụ 1 đến 10 MiB (https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.html). Nhờ đó client không tải lên file lớn hơn hạn mức đã cấp.",
+        },
+        {
+          t: "Mã hoá at rest dùng khoá tuỳ theo mức nhạy cảm: SSE-S3 là mặc định, SSE-KMS khi cần audit khoá.",
+          why: "S3 áp SSE-S3 cho mọi object mới từ ngày 5/1/2023 (https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html). SSE-KMS dùng khi cần kiểm soát khoá riêng.",
+        },
+        "Quét virus bất đồng bộ sau khi upload; file chưa quét xong không chia sẻ được ra ngoài.",
+        "Hạn mức dung lượng và giới hạn tốc độ upload theo user; ghi audit log mỗi lần cấp URL.",
+      ],
+    },
+    {
+      title: "Lịch sử, tầng lưu trữ, chunk mới",
+      angle: "Từ an toàn sang tiến hoá: dữ liệu cũ tích luỹ và thuật toán chia chunk đổi theo thời gian.",
+      points: [
+        {
+          t: "Lịch sử phiên bản chỉ giữ N bản hoặc N ngày; chunk không còn bản nào trỏ tới thì bị thu hồi.",
+          why: "Chunk dùng chung giữa nhiều file và nhiều phiên bản nên xoá theo từng file là sai. Cần đếm tham chiếu hoặc mark-and-sweep trước khi xoá chunk.",
+        },
+        {
+          t: "Lifecycle rule chuyển chunk lâu không đọc sang lớp lưu trữ lạnh.",
+          why: "Lớp Glacier có thời gian lưu tối thiểu và phí lấy lại, nên chỉ áp cho dữ liệu hiếm khi mở (https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html).",
+        },
+        {
+          t: "Metadata ghi `chunk_scheme` cho mỗi phiên bản để chuyển từ chunk cố định sang content-defined chunking mà không đụng dữ liệu cũ.",
+          why: "File mới dùng cách chia mới, file cũ vẫn đọc được theo cách cũ. Dedup giữa hai cách chia không khớp nên chỉ có lợi dần theo thời gian.",
+        },
+        "Đo egress qua CDN và dung lượng theo tầng trước khi đổi chính sách giữ lịch sử.",
+      ],
+    },
+  ],
 });
