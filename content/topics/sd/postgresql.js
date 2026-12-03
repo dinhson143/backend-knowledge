@@ -98,7 +98,7 @@ BK.topic({
       points: [
         {
           t: "**GIN thay B-tree** khi query hỏi một phần của giá trị: phần tử trong array, key trong jsonb, từ trong văn bản.",
-          why: "Ghi vào GIN đắt vì một dòng sinh nhiều entry. `fastupdate` hoãn vào pending list, đổi lại search phải quét thêm list đó.",
+          why: "Ghi vào GIN đắt vì một dòng sinh nhiều entry. `fastupdate` hoãn vào pending list, đổi lại search phải quét thêm list đó. Với `gin_trgm_ops` (pg_trgm), GIN còn phục vụ `LIKE '%abc%'` và `ILIKE` (https://www.postgresql.org/docs/current/pgtrgm.html).",
         },
       ],
     },

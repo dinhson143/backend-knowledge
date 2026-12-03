@@ -120,6 +120,23 @@ BK.topic({
       ],
     },
     {
+      title: "Read/write splitting ở tầng ứng dụng",
+      points: [
+        {
+          t: "**Một seam mở transaction** — đường đọc đi replica (`readOnly`), đường ghi đi writer.",
+          why: "Interface persistence có thêm method đọc-only với mặc định gọi lại method thường, nên test fake và môi trường một node không phải sửa. Môi trường không khai báo reader thì dùng chung writer pool.",
+        },
+        {
+          t: "**Chỉ đọc chịu lag đi replica** — dashboard, search, listing, audit append-only.",
+          why: "Mọi luồng ghi và đọc-trước-khi-ghi (kiểm tra trùng tên, `SELECT ... FOR UPDATE`) phải ở writer vì replica có thể chưa thấy bản ghi mới. Response của POST/PUT đọc lại ngay trong cùng write transaction nên luôn mới.",
+        },
+        {
+          t: "**Bảo vệ bằng read-only transaction** — `SET TRANSACTION READ ONLY` làm câu ghi nhầm lỗi ngay.",
+          why: "PostgreSQL từ chối `INSERT`/`UPDATE`/`DELETE` trong transaction read-only với lỗi `cannot execute INSERT in a read-only transaction` (https://www.postgresql.org/docs/current/sql-set-transaction.html). Nhờ đó route sai bị phát hiện cả ở môi trường chưa có replica thật.",
+        },
+      ],
+    },
+    {
       title: "Failover",
       intro: "Failover là ba việc nối tiếp khi leader chết. PostgreSQL không tự làm: cần công cụ ngoài.",
       flow: true,
