@@ -18,7 +18,7 @@ BK.problem({
       why: "Hai bid cùng đọc max cũ rồi cùng ghi thì bid thấp hơn có thể đè bid cao hơn. Sai người thắng là tranh chấp tiền thật, nặng hơn mọi độ trễ.",
     },
     {
-      t: "Đặt giá p99 dưới 200 ms kể cả khi một phiên nhận hàng trăm bid mỗi giây",
+      t: "Đặt giá p99 dưới 200 ms kể cả khi một phiên nhận hàng chục bid mỗi giây",
       why: "Giây cuối là lúc tranh nhau; request chậm đồng nghĩa bid tới DB sau giờ đóng và bị từ chối. Tải dồn vào đúng một dòng nên phải giữ lock thật ngắn.",
     },
     {
@@ -39,7 +39,7 @@ BK.problem({
     "GET /auctions/{id}/stream (SSE, `Last-Event-ID` = version đã thấy)",
   ],
   hldWhy: [
-    "**Bid Service** nhận giá bằng một câu `UPDATE` có điều kiện (cao hơn max và chưa tới `end_at`), nên không có lost update và không nhận giá muộn.",
+    "**Bid Service** nhận giá bằng một câu `UPDATE` có điều kiện (cao hơn max, còn `OPEN`, chưa tới `end_at`), nên không có lost update và không nhận giá muộn.",
     "**Redis** giữ max đã biết để chặn sớm bid thấp, vì max chỉ tăng nên giá trị cũ không bao giờ chặn nhầm.",
     "**Outbox** ghi cùng transaction với bid để thông báo và cập nhật giá không bị mất khi service crash.",
     "**Realtime GW** đẩy giá qua SSE theo version, gộp nhiều lần đổi giá thành một tin cho phiên hot.",
@@ -93,9 +93,9 @@ BK.problem({
             note: "Hai bid cao tới cùng lúc: cả hai chạy **`UPDATE` có điều kiện** trên cùng dòng.",
             msgs: [
               { par: [["bidder", "bid", "A: 120"], ["bidder", "bid", "B: 115"]] },
-              { par: [["bid", "db", "UPDATE … WHERE 120 > max_bid AND now() < end_at"], ["bid", "db", "UPDATE … WHERE 115 > max_bid AND now() < end_at"]] },
+              { par: [["bid", "db", "UPDATE … WHERE 120 > max_bid"], ["bid", "db", "UPDATE … WHERE 115 > max_bid"]] },
             ],
-            detail: "Không đọc max lên app rồi mới ghi: so sánh và ghi nằm trong một câu lệnh. Dòng bị khoá trong thời gian một câu `UPDATE`, không phải suốt một lượt gọi mạng.",
+            detail: "Điều kiện đầy đủ là `amount > max_bid AND status = 'OPEN' AND clock_timestamp() < end_at`. So sánh và ghi nằm trong một câu, không đọc max lên app rồi mới quyết định. Lock dòng giữ tới khi commit, nên transaction chỉ gồm câu này, bản ghi bid và outbox.",
           },
           {
             note: "A commit trước; B chờ lock rồi **kiểm lại `WHERE`** trên bản mới: 115 > 120 sai, 0 dòng.",
@@ -119,7 +119,7 @@ BK.problem({
               ["relay", "notif", "báo D bị vượt giá"],
             ],
             set: { cache: "max=120" },
-            detail: "Relay chỉ tăng max trong Redis, không bao giờ giảm, nên event tới trễ không làm cache lùi. Thông báo chống trùng theo `(auction, version)`.",
+            detail: "Relay so và ghi max trong một Lua script nên chỉ tăng, không bao giờ giảm; event tới trễ không làm cache lùi. Thông báo chống trùng theo `(auction, version)`.",
           },
           {
             note: "Realtime GW **gộp** các lần đổi giá rồi đẩy version mới nhất qua SSE.",
@@ -136,15 +136,15 @@ BK.problem({
         name: "Đóng phiên đúng giờ",
         steps: [
           {
-            note: "Bid tới DB sau `end_at` vài chục ms: **điều kiện `now() < end_at` sai**, bị từ chối.",
+            note: "Bid tới DB sau `end_at` vài chục ms: **`clock_timestamp() < end_at` sai**, bị từ chối.",
             msgs: [
               ["bidder", "bid", "E: 130 (20:00:00.050)"],
-              ["bid", "db", "UPDATE … AND now() < end_at"],
+              ["bid", "db", "UPDATE … AND clock_timestamp() < end_at"],
               ["db", "bid", "0 dòng", "err"],
               ["bid", "bidder", "410 phiên đã đóng", "warn"],
             ],
             lesson: "Giờ đóng được thực thi ngay trong câu ghi bid, không phụ thuộc job chạy lúc nào.",
-            detail: "Dùng đồng hồ của DB làm mốc duy nhất, không tin đồng hồ client hay từng app server. Phiên vẫn là OPEN trong bảng nhưng không ai thắng thêm được nữa.",
+            detail: "Đồng hồ DB là mốc duy nhất, không tin client hay từng app server. Không dùng `now()` vì nó cố định từ đầu transaction: bid chờ lock qua giờ đóng vẫn lọt. Phiên vẫn OPEN trong bảng nhưng không ai thắng thêm được.",
           },
           {
             note: "Close worker lấy các phiên đã quá giờ bằng **`FOR UPDATE SKIP LOCKED`**.",
@@ -153,7 +153,7 @@ BK.problem({
               ["closer", "db", "UPDATE status='CLOSED' WHERE status='OPEN' + outbox", "ok"],
             ],
             set: { db: "max=120 · v8 · CLOSED" },
-            detail: "Nhiều worker cùng quét mà không tranh cùng phiên, vì dòng đang bị worker khác khoá sẽ bị bỏ qua. Người thắng là `leader_id` lúc đóng.",
+            detail: "Nhiều worker cùng quét mà không tranh cùng phiên, vì dòng đang bị worker khác khoá sẽ bị bỏ qua. Bid đang chờ lock của worker sẽ thấy `status = 'CLOSED'` và trả 0 dòng. Người thắng là `leader_id` lúc đóng.",
           },
           {
             note: "Worker crash rồi chạy lại: `WHERE status='OPEN'` khớp **0 dòng**, không đổi gì.",
@@ -182,33 +182,33 @@ BK.problem({
       q: "Hai người đặt giá cùng lúc, giá cao nhất có bị ghi đè không?",
       bad: "Đọc max lên app, so sánh, rồi ghi.",
       good: "`SELECT … FOR UPDATE` rồi so sánh và ghi trong transaction.",
-      great: "Một câu `UPDATE` có điều kiện so giá và hạn chót, ghi bid và outbox cùng transaction.",
+      great: "Một câu `UPDATE` có điều kiện so giá, trạng thái và hạn chót; transaction ngắn gồm bid và outbox.",
       why: {
         bad: "Hai request cùng đọc 100, bid 120 ghi trước, bid 115 ghi sau và đè lên. Đây là lost update kinh điển (xem Dealing with Contention).",
         good: "Đúng, nhưng lock giữ qua nhiều lượt gọi giữa app và DB. Ở phiên hot, các bid xếp hàng sau lock đó và p99 tăng vọt.",
-        great: "So sánh nằm trong `WHERE` nên lock chỉ giữ trong một câu lệnh. Ở Read Committed, câu `UPDATE` thứ hai chờ rồi đánh giá lại `WHERE` trên bản mới (https://www.postgresql.org/docs/current/transaction-iso.html). Trả 0 dòng nghĩa là đã bị vượt hoặc phiên đã đóng.",
+        great: "So sánh nằm trong `WHERE` nên không có lượt đọc lên app rồi mới quyết định; lock dòng vẫn giữ tới commit nên transaction phải ngắn. Ở Read Committed, câu `UPDATE` thứ hai chờ rồi đánh giá lại `WHERE` trên bản mới (https://www.postgresql.org/docs/current/transaction-iso.html). Trả 0 dòng nghĩa là đã bị vượt hoặc phiên đã đóng.",
       },
     },
     {
-      q: "Phiên hot nhận hàng trăm bid mỗi giây ở giây cuối, một dòng chịu sao nổi?",
+      q: "Phiên hot nhận hàng chục bid mỗi giây ở giây cuối, một dòng chịu sao nổi?",
       bad: "Đưa mọi bid vào DB và tăng connection pool.",
       good: "Giữ câu ghi ngắn và giới hạn số bid của mỗi người.",
       great: "Chặn sớm bid thấp bằng max đã cache, chỉ bid có thể thắng mới chạm dòng nóng.",
       why: {
         bad: "Mọi bid vẫn xếp hàng trên cùng một row lock; thêm connection chỉ thêm người chờ. Pool cạn kéo theo cả các phiên khác.",
         good: "Lock ngắn và rate limit theo người giảm hàng đợi, nhưng bid đã thua chắc vẫn tốn một lượt khoá dòng.",
-        great: "Max chỉ tăng nên giá trị cũ trong Redis vẫn chặn đúng mọi bid thấp hơn; DB vẫn là nơi quyết định. Ở giây cuối phần lớn bid đã bị vượt, nên dòng nóng chỉ thấy số ít bid thật sự cao hơn.",
+        great: "Max chỉ tăng nên giá trị cũ trong Redis vẫn chặn đúng mọi bid thấp hơn; DB vẫn là nơi quyết định. Relay cập nhật max bằng Lua script so rồi ghi, chạy nguyên tử nên cache không lùi (https://redis.io/docs/latest/develop/programmability/eval-intro/). Dòng nóng chỉ thấy số ít bid thật sự cao hơn.",
       },
     },
     {
       q: "Làm sao đóng phiên đúng giờ khi job có thể chạy trễ hoặc chạy hai lần?",
       bad: "Cron mỗi phút quét và đóng; bid vẫn được nhận tới khi job chạy.",
       good: "Đặt delayed job đúng `end_at` cho mỗi phiên.",
-      great: "Kiểm `now() < end_at` trong câu ghi bid; job chỉ chốt người thắng, idempotent và quét bù.",
+      great: "Kiểm `status = 'OPEN'` và `clock_timestamp() < end_at` trong câu ghi bid; job chỉ chốt, idempotent và quét bù.",
       why: {
         bad: "Phiên thật sự đóng trễ tới gần một phút, người đặt giá sau giờ vẫn có thể thắng. Giờ đóng trở thành giờ job chạy.",
         good: "Chính xác hơn, nhưng job vẫn có thể trễ khi hàng đợi dồn vào giờ tròn, hoặc mất khi worker chết. Trong lúc đó bid vẫn lọt vào.",
-        great: "Giờ đóng nằm trong dữ liệu, nên job trễ chỉ làm thông báo trễ. Nhiều worker lấy việc bằng `FOR UPDATE SKIP LOCKED` (https://www.postgresql.org/docs/current/sql-select.html); `WHERE status='OPEN'` khiến chạy lại không đổi gì. Xem Job Scheduling & Delayed Jobs.",
+        great: "Giờ đóng nằm trong dữ liệu nên job trễ chỉ làm thông báo trễ; câu ghi dùng `clock_timestamp()` vì `now()` cố định từ đầu transaction (https://www.postgresql.org/docs/current/functions-datetime.html). Nhiều worker lấy việc bằng `FOR UPDATE SKIP LOCKED` (https://www.postgresql.org/docs/current/sql-select.html); `WHERE status='OPEN'` khiến chạy lại không đổi gì. Xem Job Scheduling & Delayed Jobs.",
       },
     },
     {
@@ -230,12 +230,12 @@ BK.problem({
       angle: "Thiết kế tối thiểu trên một DB: giá cao nhất đúng và không nhận giá sau giờ đóng.",
       points: [
         {
-          t: "Nhận bid bằng một câu `UPDATE` có điều kiện: cao hơn `max_bid` và `now() < end_at`.",
-          why: "So sánh và ghi trong một câu nên hai bid đồng thời không đè nhau. Hạn chót theo đồng hồ DB, không theo client.",
+          t: "Nhận bid bằng một câu `UPDATE` có điều kiện: cao hơn `max_bid`, còn `OPEN`, chưa tới `end_at`.",
+          why: "So sánh và ghi trong một câu nên hai bid đồng thời không đè nhau. Hạn chót theo `clock_timestamp()` của DB, không theo client.",
         },
         {
           t: "Mỗi bid có `bid_id` do client sinh, unique trong bảng `bids`.",
-          why: "Client bấm lại hoặc retry khi timeout thì lần sau trả kết quả cũ thay vì tạo bid mới (xem Idempotency).",
+          why: "Tra `bid_id` trước câu ghi có điều kiện: đã có thì trả kết quả cũ. Không vậy thì retry của bid đang dẫn gặp `amount > max_bid` sai và nhận 409 nhầm (xem Idempotency).",
         },
         "Trang phiên tự hỏi lại giá vài giây một lần; job định kỳ đóng các phiên đã quá giờ.",
       ],
