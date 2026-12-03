@@ -31,7 +31,7 @@ BK.topic({
   points: [
     {
       t: "**`Any` khác `object`** — `Any` tắt kiểm cả hai chiều; `object` chỉ cho thao tác chung, phải thu hẹp bằng `isinstance` trước.",
-      why: "Checker coi `Any` vừa gán được cho mọi kiểu vừa nhận mọi kiểu, nên lỗi đi qua nó không bị báo. `object` là kiểu gốc nên checker chỉ cho thao tác mọi object có, đến khi `isinstance` thu hẹp kiểu (https://docs.python.org/3/library/typing.html).",
+      why: "Checker coi `Any` vừa gán được cho mọi kiểu vừa nhận mọi kiểu, nên lỗi đi qua nó không bị báo. `object` là kiểu gốc nên checker chỉ cho thao tác mọi object có, đến khi `isinstance` thu hẹp kiểu (https://docs.python.org/3/library/typing.html). Thu hẹp bằng hàm tự viết: xem Type Narrowing & Exhaustiveness.",
     },
     {
       t: "**Annotation lười từ 3.14** — annotation chỉ được tính khi đọc `__annotations__`; tham chiếu class định nghĩa sau không cần viết thành chuỗi.",
