@@ -50,8 +50,8 @@ BK.topic({
           why: "`npm ci` xoá `node_modules`, báo lỗi khi lock không khớp `package.json`, không ghi lại lock (https://docs.npmjs.com/cli/v11/commands/npm-ci). `npm install` trong CI có thể sửa lockfile và cài cây khác bản đã review. Bản Python: xem venv, pip, uv & pyproject.toml.",
         },
         {
-          t: "**Lockfile ghi hash** của từng artifact; cài lại mà hash khác thì dừng.",
-          why: "Mỗi mục trong `package-lock.json` có trường `integrity` là chuỗi Subresource Integrity sha512 hoặc sha1 (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Registry hay proxy trả file khác cùng version thì bị phát hiện.",
+          t: "**Lockfile ghi hash** của từng artifact để kiểm file tải về đúng bản đã khoá.",
+          why: "Mỗi mục trong `package-lock.json` có trường `integrity` là chuỗi Subresource Integrity sha512 hoặc sha1 (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Registry hay proxy trả file khác cùng version thì hash không khớp.",
         },
         {
           t: "**Go không cần lockfile**: minimal version selection chọn version thấp nhất thoả mọi `go.mod`; `go.sum` giữ hash.",
@@ -70,7 +70,7 @@ BK.topic({
         rows: [
           {
             cells: ["Dependabot `groups`, Renovate `groupName`", "Gom nhiều cập nhật vào một PR", "Bot mở quá nhiều PR lẻ"],
-            why: "Mặc định Dependabot mở một PR cho mỗi dependency; `groups` gom theo pattern, loại dependency hoặc `update-types` (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Gom patch và minor là phổ biến; major nên để PR riêng vì hay cần sửa code.",
+            why: "Mặc định Dependabot mở một PR cho mỗi dependency; `groups` gom theo pattern, loại dependency hoặc `update-types` (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Renovate gom mọi cập nhật cùng `groupName` vào một branch và PR (https://docs.renovatebot.com/configuration-options/). Major nên để PR riêng vì hay cần sửa code.",
           },
           {
             cells: ["Dependabot `cooldown`, Renovate `minimumReleaseAge`", "Chờ vài ngày sau khi version mới ra mới đề xuất", "Muốn tránh bản lỗi hoặc bị gỡ ngay sau phát hành"],
@@ -81,7 +81,7 @@ BK.topic({
             why: "Renovate xoá lockfile, chạy package manager để tạo lại với version mới nhất trong range, rồi mở PR; mặc định tắt (https://docs.renovatebot.com/configuration-options/). Không bật thì transitive chỉ đổi khi dependency trực tiếp đổi.",
           },
           {
-            cells: ["Dependabot `open-pull-requests-limit`", "Giới hạn số PR version update đang mở", "Bot dừng mở PR mới mà không báo"],
+            cells: ["Dependabot `open-pull-requests-limit`", "Giới hạn số PR version update đang mở", "PR cũ dồn lại làm bot ngừng đề xuất"],
             why: "Mặc định là 5 PR version update; security update có giới hạn riêng cố định 10 (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Để PR dồn đủ giới hạn thì không có cập nhật mới nào được đề xuất.",
           },
         ],
@@ -92,7 +92,7 @@ BK.topic({
           why: "Auto-merge chuyển rủi ro sang test suite: test yếu thì bản lỗi vào thẳng nhánh chính. Major theo SemVer là thay đổi không tương thích (https://semver.org/), nên cần đọc breaking change.",
         },
         {
-          t: "**Version update và security update là hai luồng**; tắt một luồng không tắt luồng kia.",
+          t: "**Version update và security update là hai luồng** với cooldown và giới hạn PR riêng.",
           why: "Dependabot áp `cooldown` và giới hạn PR khác nhau cho hai loại (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Team chỉ bật security update thì tụt version dần, tới lúc vá CVE phải nhảy nhiều major cùng lúc.",
         },
       ],
@@ -105,8 +105,8 @@ BK.topic({
           why: "OWASP Top 10 2025 liệt kê vá theo chu kỳ tháng hoặc quý và không theo dõi dependency transitive là dấu hiệu supply chain yếu (https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures).",
         },
         {
-          t: "Chạy `npm install` hay `uv lock` trong CI rồi build: artifact khác bản đã review.",
-          why: "Lệnh đó được phép resolve lại và ghi lockfile mới. Dùng chế độ frozen để lệch là fail.",
+          t: "Chạy `npm install` trong CI rồi build: artifact có thể khác bản đã review.",
+          why: "`npm install` được phép resolve lại và ghi lockfile mới; `npm ci` thì báo lỗi khi lệch (https://docs.npmjs.com/cli/v11/commands/npm-ci).",
         },
       ],
     },
