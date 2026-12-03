@@ -102,13 +102,13 @@ BK.topic({
     },
     {
       title: "Một tick của Elevator.step()",
-      intro: "Năm kiểm tra theo thứ tự; mỗi tick thang làm đúng một việc.",
+      intro: "Năm kiểm tra theo thứ tự; mỗi tick thang dừng, quay đầu hoặc đi một tầng.",
       flow: true,
       points: [
         "**Hết request** — Chuyển sang IDLE và đứng yên.",
         {
-          t: "**Đang IDLE** — Chọn chiều về request gần nhất, hoà thì lấy tầng thấp hơn.",
-          why: "Thang rảnh chưa có chiều nên cần một luật cố định để kết quả lặp lại được khi test.",
+          t: "**Đang IDLE** — Chọn chiều về request gần nhất rồi xét tiếp các bước sau ngay trong tick này.",
+          why: "Hoà khoảng cách thì lấy tầng thấp hơn. Thang rảnh chưa có chiều nên cần luật cố định để kết quả lặp lại được khi test.",
         },
         {
           t: "**Có request khớp ở tầng này** — Dừng, xoá DESTINATION và pickup cùng chiều, không đi tiếp tick này.",
@@ -213,7 +213,7 @@ BK.topic({
           "        self.floors = range(floors)",
           "        self.elevators = [Elevator(i, self.floors) for i in range(n)]",
           "        self.dispatcher = dispatcher or QueueAwareDispatcher()",
-          ["        self.lock = threading.Lock()", "Chỉ cần khi đề hỏi thread-safe; xem mục Concurrency bên dưới."],
+          ["        self.lock = threading.Lock()", "Chỉ cần khi đề hỏi thread-safe."],
           "",
           ["    def call(self, floor: int, kind: Kind) -> bool:", "Hall call ở sảnh."],
           "        if floor not in self.floors or kind is Kind.DESTINATION:",
@@ -251,7 +251,7 @@ BK.topic({
     },
     {
       title: "Bước 5: Extensibility",
-      intro: "Mỗi câu chỉ ra class nào đổi; không câu nào buộc viết lại `Elevator.step()`.",
+      intro: "Mỗi câu chỉ ra class nào đổi; Request và API của controller giữ nguyên.",
       table: {
         head: ["Câu hỏi mở rộng", "Đổi thiết kế", "Chạm class nào"],
         rows: [
@@ -271,7 +271,7 @@ BK.topic({
             cells: ["Thêm cửa, quá tải, bảo trì?", "Đổi `Direction` thành state machine có DOOR_OPEN, OUT_OF_SERVICE.", "Elevator; Dispatcher bỏ qua thang OUT_OF_SERVICE."],
             why: "Lúc này mỗi trạng thái xử lý `step()` và `add()` khác nhau, như chặn chạy khi cửa mở, nên bảng chuyển hoặc State pattern đáng giá. Xem State machine trong LLD.",
           },
-          ["Nhiều hall call đến cùng lúc?", "Một lock quanh controller, hoặc queue thread-safe cho mỗi thang.", "Controller hoặc Elevator; xem mục Concurrency."],
+          ["Nhiều hall call đến cùng lúc?", "Một lock quanh controller, hoặc queue thread-safe cho mỗi thang.", "Controller (lock) hoặc Elevator (queue)."],
         ],
       },
     },
