@@ -56,7 +56,7 @@ BK.topic({
           },
           {
             cells: ["Provisioned concurrency", "Số môi trường khởi tạo sẵn", "Bỏ cold start cho phần tải đó; tính thêm phí."],
-            why: "Vượt số đã cấp thì phần dư dùng concurrency thường và lại có cold start. Không bật chung với SnapStart trên cùng một version (https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html).",
+            why: "Vượt số đã cấp thì phần dư dùng concurrency thường và lại có cold start. Lambda vẫn có thể reset môi trường đã cấp, nên cold start hiếm chứ không tuyệt đối. Không bật chung với SnapStart trên cùng một version (https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html).",
           },
           {
             cells: ["Tốc độ scale", "1.000 môi trường mới mỗi 10 giây cho mỗi function", "Tải tăng đột ngột hơn mức này thì bị throttle."],
@@ -75,7 +75,7 @@ BK.topic({
             why: "Request và response đồng bộ tối đa 6 MB mỗi chiều (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). AWS CLI và SDK tự retry khi client timeout, throttle hay lỗi service; một số service gọi đồng bộ thôi chờ trước khi function hết timeout (https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html).",
           },
           {
-            cells: ["Bất đồng bộ (S3, SNS, `Event`)", "Lambda retry thêm 2 lần", "Payload 1 MB; event có thể tới hai lần."],
+            cells: ["Bất đồng bộ (S3, SNS, `Event`)", "Lambda retry thêm 2 lần", "Payload 1 MB; event có thể tới nhiều lần."],
             why: "Lỗi của function thì thử lại sau 1 rồi 2 phút; throttle thì xếp lại tới 6 giờ. Hết lượt thì event bị bỏ, nên cấu hình DLQ hoặc on-failure destination (https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html).",
           },
           {
@@ -99,7 +99,7 @@ BK.topic({
           "def process(order):",
           "    if order[\"qty\"] <= 0:",
           "        raise ValueError(\"qty phải dương\")",
-          ["    if order[\"id\"] in SEEN:", "Message có thể tới hai lần: bỏ qua bản trùng."],
+          ["    if order[\"id\"] in SEEN:", "Message có thể tới hơn một lần: bỏ qua bản trùng."],
           "        return",
           "    SEEN.add(order[\"id\"])",
           "",
@@ -132,7 +132,7 @@ BK.topic({
         },
         {
           t: "**Việc dài hơn 30 phút** không hợp một lần gọi Lambda; chia bước bằng workflow hoặc chạy trên container.",
-          why: "Timeout tối đa của một lần gọi là 30 phút (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Việc dài thì chia thành nhiều bước có ghi lại tiến độ. Xem Durable Execution.",
+          why: "Timeout tối đa của một lần gọi là 30 phút (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Xem Durable Execution.",
         },
       ],
     },

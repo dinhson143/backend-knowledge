@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Identity-based policy", "User, group, role", "Cho phép principal gọi action trên resource."],
-            why: "Đây là permissions policy của role. Principal là thực thể gọi API: root user, IAM user hoặc role session (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).",
+            why: "Đây là permissions policy của role. Principal là thực thể gọi API: root user, IAM user hoặc role (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).",
           },
           {
             cells: ["Resource-based policy", "Resource như S3 bucket, SQS queue, KMS key", "Cho phép principal, kể cả account khác, dùng resource này."],
@@ -70,7 +70,7 @@ BK.topic({
         },
         {
           t: "**Boundary và session policy** — nếu có, chúng cũng phải cho phép action.",
-          why: "Hai lớp này chỉ thu hẹp quyền. Thiếu action trong boundary thì bị implicit deny dù identity-based policy cho phép.",
+          why: "Hai lớp này chỉ thu hẹp quyền. Thiếu action trong boundary thì bị implicit deny dù identity-based policy cho phép. Ngoại lệ: resource-based policy cấp thẳng cho IAM user hoặc role session cùng account không bị implicit deny của boundary chặn (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html).",
         },
       ],
     },
@@ -143,7 +143,7 @@ BK.topic({
   tips: [
     "Hỏi “service gọi S3 thế nào” thì trả lời: role gắn vào workload, credential tạm, policy chỉ cho đúng bucket và prefix.",
     {
-      t: "Debug `AccessDenied` theo thứ tự đánh giá: explicit deny, SCP, resource policy, identity policy, boundary, session policy.",
+      t: "Debug `AccessDenied` theo thứ tự đánh giá: explicit deny, RCP, SCP, resource policy, identity policy, boundary, session policy.",
       why: "Mỗi lớp đều có thể là chỗ chặn. Đi đúng thứ tự IAM đánh giá thì không bỏ sót lớp nào (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html).",
     },
   ],
