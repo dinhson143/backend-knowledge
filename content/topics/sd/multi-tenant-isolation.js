@@ -115,7 +115,10 @@ BK.topic({
           t: "**Data plane** giữ dữ liệu nghiệp vụ của tenant. Nặng, lớn dần, scale ngang bằng thêm shard.",
           why: "Hai phần tách nhau nên scale và hỏng độc lập: registry chậm không làm chậm truy vấn dữ liệu, thêm shard không đụng tới logic định tuyến.",
         },
-        "Định tuyến tenant tới shard là việc của control plane; xem `sharding` về directory-based routing.",
+        {
+          t: "**Tenant registry** ánh xạ tenant → shard kèm thông tin kết nối, nên chuyển tenant sang shard khác chỉ sửa một dòng.",
+          why: "Registry là directory-based routing với key là tenant: không hardcode connection string, không deploy lại khi thêm shard. Cache, pool theo shard và định danh duy nhất xuyên shard: xem Sharding & Partitioning.",
+        },
         "Tenant mới không nên cần restart: app thấy tenant lạ thì tải lại từ registry theo yêu cầu.",
       ],
     },
