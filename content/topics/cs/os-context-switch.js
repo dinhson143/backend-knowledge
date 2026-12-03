@@ -45,7 +45,7 @@ BK.topic({
     },
     {
       t: "**Lưu gì**: thanh ghi, PC, con trỏ stack; process còn đổi con trỏ bảng trang.",
-      why: "Các giá trị này được lưu lên kernel stack của task cũ. Bộ nhớ vẫn nằm nguyên trong RAM, không bị chép đi đâu.",
+      why: "Thanh ghi user được lưu lên kernel stack khi vào kernel, rồi thanh ghi kernel lưu vào cấu trúc task (PCB) lúc đổi task (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf). Bộ nhớ của task vẫn nằm nguyên trong RAM.",
     },
     {
       t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy nay dưới 1 µs. Tần suất quan trọng hơn.",
@@ -91,9 +91,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi vì sao nghìn thread làm chậm: nói 3 lớp (stack, switch trực tiếp, cache/TLB lạnh), cách đo, rồi giải pháp theo loại tải.",
-    "Process vs thread khác ở **đổi bảng trang**; thread vs coroutine khác ở **có vào kernel không**.",
-  ],
+    "Hỏi vì sao nghìn thread làm chậm: nói 3 lớp (stack, switch trực tiếp, cache/TLB lạnh), cách đo, rồi giải pháp theo loại tải.",  ],
   related: [],
   cards: [
     ["Vì sao chuyển process đắt hơn thread?", "Phải đổi bảng trang, nên TLB không dùng được và cache không chứa dữ liệu process mới."],

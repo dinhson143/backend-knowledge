@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đặt deadline, chọn status code và cấu hình retry cho lời gọi gRPC",
   needs: ["net-http-versions"],
   tldr: {
-    t: "gRPC **không có deadline mặc định**: client phải tự đặt. Deadline đi theo chuỗi lời gọi, status code quyết định có retry không, và retry cần chính sách rõ ràng.",
+    t: "gRPC **không có deadline mặc định**: client phải tự đặt. Deadline đi theo chuỗi lời gọi, status code quyết định có retry không, retry khai trong service config.",
     why: "Thiếu deadline thì một service chậm giữ mọi caller đứng chờ vô hạn (https://grpc.io/docs/guides/deadlines/).",
   },
   story: {

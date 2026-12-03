@@ -70,12 +70,12 @@ BK.topic({
           why: "Kernel đặt dữ liệu thời gian vào vùng nhớ process đọc được, nên đọc giờ chỉ là vài lần đọc RAM (https://man7.org/linux/man-pages/man7/vdso.7.html).",
         },
         {
-          t: "**Syscall không phải context switch**: xong việc thì về **cùng task**.",
-          why: "Chỉ khi phải chờ (I/O, lock) kernel mới chuyển sang task khác; khi đó mới là context switch, xem `os-context-switch`. Syscall chỉ là đổi mode, không đổi task.",
-        },
-        {
           t: "**Buffer giảm số syscall**: I/O có buffer của Python đọc ghi theo khối lớn, kể cả khi app ghi từng byte.",
           why: "Kích thước buffer mặc định lấy theo `blksize` của file nếu có (https://docs.python.org/3/library/io.html).",
+        },
+        {
+          t: "**io_uring gom nhiều I/O vào một lần vào kernel**: app ghi yêu cầu vào ring buffer chung, kernel đọc ra và trả kết quả qua ring khác.",
+          why: "Mỗi mục trong submission queue tương đương một syscall nhưng không phải vào kernel từng lần (https://man7.org/linux/man-pages/man7/io_uring.7.html). Cách nhẹ hơn: `writev` ghi nhiều buffer, `sendmmsg` gửi nhiều message trong một lời gọi.",
         },
         {
           t: "**Đếm syscall bằng `strace -c -f -p <pid>`**: ra số lần gọi, thời gian và số lỗi từng syscall.",
@@ -110,8 +110,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi vì sao syscall chậm: nói đổi mode, đổi stack, kiểm tra tham số, rồi cách giảm là buffer và batch.",
-    "Phân biệt **mode switch** (vào kernel rồi về) với **context switch** (đổi sang task khác).",
+    "Phân biệt **mode switch** (vào kernel rồi về cùng task) với **context switch** (đổi sang task khác). Xem Context Switch.",
   ],
   cards: [
     ["App user mode làm sao đọc được file?", "Gọi syscall `read()`: CPU chuyển sang kernel mode, kernel đọc giúp, chép dữ liệu vào buffer của app rồi quay về."],
