@@ -5,8 +5,8 @@ BK.topic({
   title: "Khung trả lời LLD",
   goal: "Trình bày một bài LLD từ requirements tới class design",
   tldr: {
-    t: "+ Requirements → Entities → Class design → Implementation → Extensibility. Nhánh này không có trên Miro.",
-    why: "Đi từ thứ rẻ nhất để đổi (câu hỏi) tới đắt nhất (code). Interviewer chấm thiết kế ở bước **Extensibility**: yêu cầu mới chỉ cần thêm class.",
+    t: "Năm bước theo thứ tự: Requirements, Entities, Class design, Implementation, Extensibility.",
+    why: "Hello Interview gợi ý khoảng 5, 3, 10–15, 10 và 5 phút cho từng bước; Extensibility làm khi còn giờ và theo level (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery). Bước cuối kiểm thiết kế có nhận yêu cầu mới mà không phải viết lại không.",
   },
   story: {
     problem: "Nghe đề Parking Lot liền code 20 method, bị hỏi “xe máy thì sao?” là viết lại gần hết.",
@@ -47,15 +47,16 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "+ Bài kinh điển: Parking Lot, Elevator, Vending Machine (State), Rate Limiter (Strategy), Connect Four, LRU Cache.",
-      why: "Mỗi bài gắn một pattern rõ: có trạng thái thì State, đổi thuật toán thì Strategy. LRU Cache kiểm tra hash map + doubly linked list để đạt O(1).",
-    },
+    "Áp khung vào từng đề cụ thể: xem Bài LLD kinh điển.",
   ],
   cards: [
     [
-      "5 bước trả lời Low-Level Design?",
-      "Requirements → Entities & relationships → Class design → Implementation → Extensibility (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery).",
+      "Vì sao chốt method public trước khi viết thân hàm?",
+      "Method public là hợp đồng giữa các class; chốt sớm lộ ra class ôm nhiều việc, và sửa trên giấy rẻ hơn sửa code.",
+    ],
+    [
+      "Thêm yêu cầu mới mà phải sửa nhiều class cũ nói lên điều gì?",
+      "Coupling cao, thiết kế chưa theo OCP. Thiết kế tốt chỉ cần thêm class mới, ví dụ `EVSpot` cho xe điện.",
     ],
   ],
 });

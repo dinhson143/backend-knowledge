@@ -6,8 +6,8 @@ BK.topic({
   goal: "Chuẩn bị sẵn entity và pattern then chốt cho các bài LLD hay gặp",
   needs: ["patterns-gof", "concurrency"],
   tldr: {
-    t: "+ Mỗi bài chuẩn bị sẵn: entity chính, pattern then chốt, câu mở rộng hay gặp. Danh sách từ Hello Interview LLD (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction).",
-    why: "Interviewer chấm chủ yếu cách mô hình hoá entity và khả năng mở rộng. Câu mở rộng là nơi pattern được kiểm chứng.",
+    t: "Mỗi bài chuẩn bị sẵn: entity chính, pattern then chốt, câu mở rộng hay gặp.",
+    why: "Danh sách lấy từ Hello Interview LLD; trang này chấm năm mặt, trong đó class design và extensibility (nhận yêu cầu mới không phải viết lại) lộ rõ nhất ở câu mở rộng (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction).",
   },
   story: {
     problem: "Gặp bài chưa nghĩ qua thì mất nửa giờ định hình class, bị hỏi “nhiều thang máy?” là đập đi xây lại.",
@@ -102,12 +102,12 @@ BK.topic({
   },
   cards: [
     [
-      "Elevator LLD dùng pattern nào?",
-      "State cho trạng thái thang (Idle, Moving, DoorOpen), Strategy cho điều phối (SCAN/LOOK, gần nhất).",
+      "Vì sao Elevator dùng cả State lẫn Strategy?",
+      "State chặn thao tác sai trạng thái (mở cửa khi đang chạy); Strategy tách thuật toán điều phối (SCAN, LOOK, gần nhất) để thay mà không sửa thang.",
     ],
     [
-      "File System LLD dùng pattern nào?",
-      "Composite: Directory và File cùng implement Entry, Directory chứa danh sách Entry con.",
+      "Movie Ticket Booking: vì sao giữ ghế có hạn thay vì khoá tới khi thanh toán?",
+      "Khách bỏ dở thì ghế tự được thả khi hết hạn; khoá không hạn làm ghế bị chiếm mãi.",
     ],
   ],
 });
