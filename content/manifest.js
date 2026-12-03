@@ -388,6 +388,7 @@
     "content/topics/py/thr-gil.js",
     "content/topics/py/py-threading-multiprocessing.js",
     "content/topics/py/py-asyncio.js",
+    "content/topics/py/py-async-iterators.js",
     "content/topics/py/py-asyncio-pitfalls.js",
     "content/topics/py/py-asyncio-queue-streams.js",
     "content/topics/py/py-packaging-env.js",
