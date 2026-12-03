@@ -105,7 +105,7 @@ BK.topic({
     {
       title: "Lỗi hay gặp",
       points: [
-        { t: "**Dùng cửa sổ khi có số âm**, như \"tổng bằng k\".", why: "Thêm phần tử có thể làm tổng giảm nên không biết lúc nào co. Dùng prefix sum + hash map." },
+        { t: "**Dùng cửa sổ khi có số âm**, như \"tổng bằng k\".", why: "Thêm phần tử có thể làm tổng giảm nên không biết lúc nào co. Dùng prefix sum + hash map. Xem Prefix Sum & Difference Array." },
         "Cập nhật đáp án sai chỗ: dài nhất cập nhật **sau** vòng co, ngắn nhất cập nhật **trong** vòng co.",
         { t: "**Tăng `left` quên bỏ phần tử**: bộ đếm lệch khỏi cửa sổ thật.", why: "Trạng thái còn giữ phần tử đã ra ngoài, nên điều kiện hợp lệ sai: vòng co có thể lặp vô hạn hoặc co quá tay." },
         { t: "**So hai `dict` mỗi bước** trong bài anagram tốn O(σ).", why: "26 chữ cái thì ổn; σ lớn thì giữ biến \"số ký tự đã khớp\" cập nhật O(1)." },
