@@ -93,7 +93,7 @@ BK.topic({
       points: [
         {
           t: "**Không cache theo URL được**: mọi query đi qua một endpoint, nên cache theo id toàn cục của object.",
-          why: "Ở REST, URL là định danh toàn cục mà cache dựa vào; GraphQL không có thứ tương đương, nên graphql.org khuyên trả field `id` duy nhất toàn cục, ví dụ ghép `__typename` với id (https://graphql.org/learn/caching/).",
+          why: "Ở REST, URL là định danh toàn cục mà cache dựa vào; GraphQL không có thứ tương đương. graphql.org khuyên trả field `id` duy nhất toàn cục, ví dụ ghép tên type với id; client cũng tự ghép được `__typename` với id (https://graphql.org/learn/caching/).",
         },
         {
           t: "**Automatic persisted query (APQ)** gửi hash SHA-256 thay cho query, đủ ngắn để dùng GET và cache ở CDN.",
@@ -119,10 +119,7 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Hỏi GraphQL N+1 thì trả lời DataLoader gom theo tick, rồi nói luôn loader phải tạo mới mỗi request.",
-      why: "Vế sau tách người đã chạy production khỏi người chỉ đọc tutorial: loader dùng chung làm lộ dữ liệu giữa user (https://github.com/graphql/dataloader).",
-    },
+    "Hỏi GraphQL N+1 thì trả lời DataLoader gom theo tick, rồi nói luôn loader phải tạo mới mỗi request.",
     "Rate limit GraphQL theo điểm chi phí của query, không theo số request.",
   ],
   cards: [

@@ -46,7 +46,7 @@ BK.topic({
           },
           {
             cells: ["Duyệt thay đổi phá có chủ đích", "Người review, version mới", "Phá hợp đồng mà không tăng major version"],
-            why: "oasdiff có thể làm build đỏ khi breaking change ra mà không tăng major version (https://github.com/oasdiff/oasdiff). Với protobuf, phá thật thì mở package mới như `foo.v2` thay vì sửa `foo.v1`; luật `PACKAGE_VERSION_SUFFIX` của buf đòi package kết thúc bằng version.",
+            why: "`oasdiff breaking --fail-on MISSING-VERSION-BUMP` làm build đỏ khi có breaking change mà `info.version` không tăng major (https://github.com/oasdiff/oasdiff/blob/main/docs/VERSIONING.md). Với protobuf, phá thật thì mở package mới như `foo.v2` thay vì sửa `foo.v1`; luật `PACKAGE_VERSION_SUFFIX` của buf đòi package kết thúc bằng version.",
           },
           {
             cells: ["Sinh SDK và stub", "`buf generate`, `openapi-generator-cli generate`", "Client viết tay lệch spec"],
@@ -106,7 +106,7 @@ BK.topic({
         },
         {
           t: "**Dùng enum thay `bool`** khi trạng thái có thể có thêm giá trị sau này.",
-          why: "Đổi `bool` sang enum về sau là đổi kiểu field, tức breaking change (https://protobuf.dev/best-practices/dos-donts/).",
+          why: "Protobuf khuyên dùng enum ngay cả khi lúc đầu chỉ có hai giá trị, vì đổi kiểu field về sau khó rollout an toàn (https://protobuf.dev/best-practices/dos-donts/). AIP-180 cấm hẳn việc đổi kiểu field.",
         },
       ],
     },

@@ -70,7 +70,7 @@ BK.topic({
       points: [
         {
           t: "**Shrinking** — gặp lỗi, Hypothesis thu input về ví dụ nhỏ nhất vẫn làm test đỏ rồi mới báo.",
-          why: "Ví dụ hỏng được lưu ở `.hypothesis/examples` và chạy lại đầu tiên ở lần sau (https://hypothesis.readthedocs.io/en/latest/reference/api.html). Thư mục này chỉ có trên máy đã chạy, nên CI không biết ví dụ đó.",
+          why: "Ví dụ hỏng được lưu ở `.hypothesis/examples` và chạy lại đầu tiên ở lần sau (https://hypothesis.readthedocs.io/en/latest/reference/api.html).",
         },
         {
           t: "**Ghim bug đã gặp bằng `@example`** để mọi máy, kể cả CI, luôn chạy lại đúng input đó.",
@@ -78,7 +78,7 @@ BK.topic({
         },
         {
           t: "**Profile `ci` trên CI** — Hypothesis tự bật `derandomize=True`, `deadline=None` và không dùng example database.",
-          why: "Hypothesis nhận CI qua biến môi trường như `CI` rồi dùng profile này (https://hypothesis.readthedocs.io/en/latest/_modules/hypothesis/_settings.html). Ở máy dev, mặc định là 100 ví dụ mỗi test và deadline 200 ms mỗi ví dụ (https://hypothesis.readthedocs.io/en/latest/reference/api.html). Derandomize làm CI chạy cùng bộ input cho tới khi code test đổi, nên CI ổn định nhưng tìm được ít bug mới hơn.",
+          why: "Hypothesis nhận CI qua biến môi trường như `CI` rồi dùng profile này (https://hypothesis.readthedocs.io/en/latest/reference/api.html). Ở máy dev, mặc định là 100 ví dụ mỗi test và deadline 200 ms mỗi ví dụ (https://hypothesis.readthedocs.io/en/latest/reference/api.html). Derandomize làm CI chạy cùng bộ input cho tới khi code test đổi, nên CI ổn định nhưng tìm được ít bug mới hơn.",
         },
         {
           t: "**Stateful test** sinh chuỗi thao tác: `RuleBasedStateMachine` với `@rule` cho thao tác, `@invariant` kiểm sau mỗi bước.",
@@ -143,7 +143,7 @@ BK.topic({
         },
         {
           t: "**Đọc diff trước khi cập nhật** — test đỏ vì bug thì sửa bug trước, rồi mới ghi lại snapshot.",
-          why: "Ghi lại khi đang có bug là chụp luôn hành vi sai thành đáp án (https://jestjs.io/docs/snapshot-testing). Lệnh cập nhật: `jest -u`, `pytest --snapshot-update` với syrupy; Jest giới hạn phạm vi bằng `--testNamePattern`, syrupy bằng `-m syrupy_snapshot`.",
+          why: "Ghi lại khi đang có bug là chụp luôn hành vi sai thành đáp án (https://jestjs.io/docs/snapshot-testing). Lệnh cập nhật: `jest -u`, `pytest --snapshot-update` với syrupy; Jest chỉ ghi lại test khớp `--testNamePattern`; syrupy dùng `-m syrupy_snapshot` để chỉ chạy test có dùng snapshot.",
         },
         {
           t: "**Che field động** như id, thời gian, UUID trước khi so, hoặc tiêm đồng hồ giả.",
