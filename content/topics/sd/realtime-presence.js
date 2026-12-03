@@ -36,8 +36,8 @@ BK.topic({
           why: "Redis phát `expired` khi thật sự xoá key, không đúng lúc TTL về 0, và có thể trễ đáng kể khi nhiều key có TTL. Event này cũng fire-and-forget và chỉ phát trên node giữ key trong cluster (https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/). Sorted set với score là giờ heartbeat cuối cho phép sweeper quét theo khoảng thời gian.",
         },
         {
-          t: "**Gộp thay đổi theo cửa sổ ngắn** rồi đẩy một lô cho subscriber.",
-          why: "Slack gửi presence dạng lô: event `presence_change` mang mảng `users` thay vì một `user`, bật bằng `batch_presence_aware=1` (https://docs.slack.dev/apis/web-api/user-presence-and-status). Online rồi offline trong cùng cửa sổ thì triệt tiêu, không gửi gì.",
+          t: "**Gộp thay đổi theo cửa sổ ngắn** rồi đẩy một lô; cặp online, offline trong cùng cửa sổ thì bỏ.",
+          why: "Slack gửi presence dạng lô: event `presence_change` mang mảng `users` thay vì một `user`, bật bằng `batch_presence_aware=1` (https://docs.slack.dev/apis/web-api/user-presence-and-status).",
         },
       ],
     },
@@ -48,7 +48,7 @@ BK.topic({
         rows: [
           {
             cells: ["Đẩy tới mọi người quen", "Danh bạ nhỏ, ít người dùng", "Một thay đổi nhân với số người quen"],
-            why: "Người nổi tiếng có hàng trăm nghìn người theo dõi, nên một lần đổi trạng thái thành một đợt fan-out lớn, phần lớn tới người không mở app.",
+            why: "Tài khoản có nhiều người theo dõi biến mỗi lần đổi trạng thái thành một đợt fan-out lớn, phần lớn tới người không mở app.",
           },
           {
             cells: ["Chỉ người đang xem subscribe", "Mặc định cho chat và cộng tác", "Client phải subscribe lại khi đổi màn hình"],

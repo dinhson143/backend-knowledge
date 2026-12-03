@@ -3,7 +3,7 @@ BK.topic({
   track: "sd",
   section: "sd-patterns",
   title: "Realtime Gateway Ở Quy Mô Lớn",
-  goal: "Fan-out tới room lớn, chặn client chậm và deploy gateway không gây reconnect storm",
+  goal: "Đẩy tin tới room lớn, chặn client chậm và deploy gateway không gây reconnect storm",
   needs: ["pattern-realtime"],
   tldr: {
     t: "Gateway **fan-out theo node** chứ không theo user, mỗi kết nối có **buffer gửi có trần** (đầy thì bỏ tin hoặc ngắt), và deploy **rút kết nối dần** để client không nối lại cùng lúc.",
@@ -95,8 +95,8 @@ BK.topic({
           why: "`1012` và `1013` có trong IANA WebSocket Close Code registry (https://www.iana.org/assignments/websocket/websocket.xhtml). Kubernetes mặc định chỉ chờ 30 giây rồi gửi SIGKILL, nên cửa sổ drain dài hơn phải tăng `terminationGracePeriodSeconds` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/).",
         },
         {
-          t: "**Client chờ ngẫu nhiên trước lần nối đầu**, không chỉ khi retry.",
-          why: "Discord yêu cầu heartbeat đầu tiên chờ `heartbeat_interval * jitter` với jitter ngẫu nhiên từ 0 tới 1 (https://docs.discord.com/developers/events/gateway). AWS khuyên thêm jitter cho mọi timer và việc định kỳ để rải đỉnh tải (https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter).",
+          t: "**Client nối lại sau một khoảng chờ ngẫu nhiên**, kể cả lần nối đầu tiên.",
+          why: "AWS khuyên thêm jitter cho mọi timer và việc định kỳ, vì client cùng nhịp sẽ dồn request vào cùng thời điểm (https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter). Discord áp cùng ý cho heartbeat: heartbeat đầu tiên sau khi nối chờ `heartbeat_interval * jitter`, jitter ngẫu nhiên từ 0 tới 1 (https://docs.discord.com/developers/events/gateway).",
         },
         {
           t: "**Resume thay vì full sync**: client gửi session id và seq cuối, server chỉ phát lại phần thiếu.",
@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "**Gateway mới giới hạn số handshake mỗi giây**, quá thì đóng với `1013` (Try Again Later).",
-          why: "Handshake gồm TLS, xác thực và nạp danh sách room nên đắt hơn nhiều so với giữ kết nối. Không có trần thì node mới khởi động bị đè bởi chính client vừa rời node cũ.",
+          why: "Handshake gồm TLS, xác thực và nạp danh sách room, tốn hơn hẳn việc giữ một kết nối đã mở. Không có trần thì node mới khởi động bị đè bởi chính client vừa rời node cũ.",
         },
       ],
     },
@@ -120,7 +120,7 @@ BK.topic({
     },
     {
       t: "**Room cực lớn** (livestream, kênh thông báo) gửi số đếm hoặc bản tóm tắt thay vì từng event nhỏ.",
-      why: "Danh sách người xem hay từng lượt thả tim nhân với số người xem thành lưu lượng lớn hơn chính nội dung. Gộp theo cửa sổ vài trăm mili giây giữ băng thông gần như hằng số.",
+      why: "Danh sách người xem hay từng lượt thả tim nhân với số người xem thành lưu lượng lớn hơn chính nội dung. Gộp theo cửa sổ thời gian ngắn thì băng thông không tăng theo số event.",
     },
   ],
   tips: [
