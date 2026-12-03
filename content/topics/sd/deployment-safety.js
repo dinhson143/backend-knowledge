@@ -44,8 +44,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Rút instance trước khi tắt** — Kubernetes chạy `preStop`, gửi `SIGTERM`, **song song** rút endpoint; hết `terminationGracePeriodSeconds` (30 giây) thì `SIGKILL` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/).",
-      why: "Vài giây đầu vẫn có request tới pod đang tắt, nên `preStop` ngủ vài giây cho LB kịp cập nhật. App làm gì khi nhận `SIGTERM`: xem Signal & Graceful Shutdown.",
+      t: "**Rút instance trước khi tắt** — `preStop` ngủ vài giây cho LB rút pod, rồi app drain có deadline trong `terminationGracePeriodSeconds`.",
+      why: "Kubernetes rút endpoint song song với lúc tắt pod, nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Dòng thời gian, ngân sách grace, keep-alive, GOAWAY: xem Graceful shutdown: drain traffic. App bắt `SIGTERM` thế nào: xem Signal & Graceful Shutdown.",
     },
     {
       t: "**Readiness probe** quyết định khi nào nhận traffic; rolling chỉ đi tiếp khi pod mới ready. Readiness phải nghĩa là phục vụ được thật.",
