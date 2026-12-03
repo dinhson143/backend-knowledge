@@ -7,7 +7,7 @@ BK.topic({
   needs: ["caching"],
   tldr: {
     t: "Cụm cache **dùng chung** (Redis, Memcached) cho mọi instance, thường kèm **L1 in-process** phía trước. Thiết kế cho ba việc: xoá L1 khắp fleet, cụm cache chết, cache nguội.",
-    why: "Cache trong RAM từng instance lệch nhau giữa các máy; cache ngoài giữ một giá trị cho cả fleet và không nguội khi deploy (https://aws.amazon.com/builders-library/caching-challenges-and-strategies/). Write strategy, eviction, stampede: xem Caching.",
+    why: "Cache trong RAM từng instance lệch nhau giữa các máy; cache ngoài giữ một giá trị cho cả fleet và không nguội khi deploy (https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies). Write strategy, eviction, stampede: xem Caching.",
   },
   story: {
     problem: "Cache local mỗi instance một bản: sửa profile qua A, B vẫn trả bản cũ; mỗi lần deploy cache nguội lại.",
@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["L1 in-process", "Nhanh nhất, không qua mạng, không thêm hệ.", "Mỗi instance một bản, lệch nhau và nguội khi deploy."],
-            why: "Tải xuống DB tỉ lệ với số instance, vì mỗi máy tự miss và tự nạp (https://aws.amazon.com/builders-library/caching-challenges-and-strategies/).",
+            why: "Tải xuống DB tỉ lệ với số instance, vì mỗi máy tự miss và tự nạp (https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies).",
           },
           {
             cells: ["L2 dùng chung (Redis, Memcached)", "Mọi instance thấy một giá trị; deploy không làm nguội.", "Thêm network hop; độ sẵn sàng khác service dùng nó."],
@@ -48,7 +48,7 @@ BK.topic({
         },
         {
           t: "**Miss L2 thì nạp từ DB** — một request nạp, các request cùng key chờ kết quả đó, rồi ghi cả L2 và L1.",
-          why: "Request coalescing giữ đúng một request đang chờ cho mỗi key chưa có trong cache (https://aws.amazon.com/builders-library/caching-challenges-and-strategies/). Chống stampede chi tiết: xem Caching.",
+          why: "Request coalescing giữ đúng một request đang chờ cho mỗi key chưa có trong cache (https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies). Chống stampede chi tiết: xem Caching.",
         },
         {
           t: "**Ghi DB rồi xoá L2** — xoá key ở L2 để lần đọc sau nạp lại bản mới.",
@@ -85,15 +85,15 @@ BK.topic({
       points: [
         {
           t: "**Cache chết, tải dồn về DB** — giới hạn tốc độ gửi xuống DB và bỏ bớt request thừa (load shedding).",
-          why: "Cache ngừng lâu thì DB nhận đợt tải bất thường, thường lớn hơn nhiều mức nó được thiết kế. AWS khuyên test hệ thống với cache tắt để chắc các lớp bảo vệ chặn được (https://aws.amazon.com/builders-library/caching-challenges-and-strategies/).",
+          why: "Cache ngừng lâu thì DB nhận một đợt tải tăng vọt bất thường. AWS khuyên test hệ thống với cache tắt để chắc các lớp bảo vệ chặn được (https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies).",
         },
         {
           t: "**L1 làm lưới đỡ** — giữ L1 để phục vụ key nóng khi L2 lỗi.",
           why: "AWS gợi ý ghép cache ngoài với cache trong RAM làm dự phòng. Soft TTL hết thì thử nạp lại; nạp lỗi vẫn trả bản cũ tới hard TTL.",
         },
         {
-          t: "**Cache nguội** — node mới hoặc cụm mới bắt đầu rỗng; gộp request để miss không đổ hết xuống DB.",
-          why: "Node thêm vào khi scale out hay thay node lỗi không có dữ liệu cho tới khi được nạp (https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/Strategies.html). Lazy loading vẫn chạy với node rỗng, chỉ chịu miss.",
+          t: "**Cache nguội** — node mới bắt đầu rỗng; ghép lazy loading với write-through, gộp request để DB không bị dồn.",
+          why: "Node thay node lỗi hay thêm khi scale out không có dữ liệu. Lazy loading vẫn chạy với node rỗng, chỉ chậm hơn vì mỗi miss đọc DB rồi ghi lại cache. Write-through nạp sẵn key vừa ghi, nên AWS khuyên ghép hai cách kèm TTL (https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html).",
         },
       ],
     },
