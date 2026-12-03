@@ -25,7 +25,7 @@ BK.topic({
     },
     {
       t: "**Dùng thư viện chuẩn**: `@dataclass`, `Enum` cho trạng thái, `abc.ABC` cho interface.",
-      why: "Dùng `frozen=True` cho vé và `field(default_factory=list)` cho list mặc định, `@abstractmethod` cho method của interface. Gán vào instance `frozen` ném `FrozenInstanceError`; default list trực tiếp ném `ValueError` (https://docs.python.org/3/library/dataclasses.html). Class `ABCMeta` chưa override hết method trừu tượng thì tạo object ném `TypeError` (https://docs.python.org/3/library/abc.html).",
+      why: "Bớt code thủ công mà lỗi vẫn lộ sớm: gán vào `dataclass(frozen=True)` ném `FrozenInstanceError` (https://docs.python.org/3/library/dataclasses.html), class con quên override `@abstractmethod` thì tạo object ném `TypeError` (https://docs.python.org/3/library/abc.html).",
     },
     {
       t: "**Lỗi nghiệp vụ là exception có tên** (`ParkingError`, `InsufficientBalance`), không `print` hay `return None`. Driver bắt và in.",
@@ -259,6 +259,6 @@ BK.topic({
   cards: [
     ["Machine coding khác vòng LLD thường ở đâu?", "Code phải chạy và demo được trong khung giờ cố định; LLD thường chỉ cần class design, code một phần hoặc pseudocode."],
     ["Năm vai trò lớp nên tách?", "Model, service, strategy (điểm hay đổi), repository (dict trong RAM), driver (input/output)."],
-    ["Mặc định là list trong `dataclass` viết sao?", "`field(default_factory=list)`; gán `[]` trực tiếp thì `dataclass` ném `ValueError`."],
+    ["Vì sao nối happy path end-to-end trước khi làm edge case?", "Qua mốc đó thì hết giờ lúc nào cũng có demo chạy được, và lỗi ghép nối giữa các phần lộ sớm thay vì phút cuối."],
   ],
 });
