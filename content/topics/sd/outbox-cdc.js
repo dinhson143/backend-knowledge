@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Relay nào cũng at-least-once.** Polling chết trước khi đánh dấu thì gửi lại; CDC sau crash có thể lùi về LSN cũ và gửi lại.",
-      why: "Luôn có khe giữa \"đã gửi\" và \"đã ghi nhận đã gửi\". Consumer dedupe theo `id` (bảng `processed_events` hoặc upsert).",
+      why: "Luôn có khe giữa \"đã gửi\" và \"đã ghi nhận đã gửi\". Consumer dedupe theo `id` (bảng `processed_events` hoặc upsert). Xem Inbox Pattern & Consumer Dedup.",
     },
     {
       t: "**CDC thẳng bảng nghiệp vụ**: nhanh, không sửa code, hợp đồng bộ search index hay warehouse. Nhưng schema nội bộ thành **hợp đồng** với consumer.",

@@ -42,7 +42,7 @@ BK.topic({
           },
           {
             cells: ["Event Sourcing", "Trạng thái là kết quả fold các event (`Deposited`, `Withdrawn`)."],
-            why: "`Deposited(+100)`, `Withdrawn(-30)` cho 70 và biết vì sao: có audit đầy đủ, rebuild được. 1 triệu event thì fold mỗi lần quá chậm, nên cần snapshot và chỉ fold phần sau snapshot.",
+            why: "`Deposited(+100)`, `Withdrawn(-30)` cho 70 và biết vì sao: có audit đầy đủ, rebuild được. 1 triệu event thì fold mỗi lần quá chậm, nên cần snapshot và chỉ fold phần sau snapshot. Xem Event Sourcing chuyên sâu.",
           },
           {
             cells: ["Ghi đồng thời", "Append kèm version đã đọc; stream đổi từ lúc đọc thì event store từ chối."],
