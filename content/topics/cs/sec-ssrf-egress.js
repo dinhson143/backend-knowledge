@@ -79,11 +79,11 @@ BK.topic({
         },
         {
           t: "**IMDSv2**: lấy token bằng `PUT` kèm header TTL, rồi gửi token trong mọi `GET`; đặt `HttpTokens=required`.",
-          why: "Token sống tối đa 6 giờ và chỉ hợp lệ trên instance tạo ra nó; `PUT` có `X-Forwarded-For` bị từ chối (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html). Mặc định máy chấp nhận cả v1 lẫn v2.",
+          why: "Token sống tối đa 6 giờ và chỉ hợp lệ trên instance tạo ra nó; `PUT` có `X-Forwarded-For` bị từ chối (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html). Giá trị khi launch lấy theo thứ tự: cấu hình instance, mặc định của account, rồi AMI; nên đặt `required` ở account hoặc ép bằng IAM.",
         },
         {
-          t: "**Hop limit của IMDS mặc định là 1**; nâng lên cho container thì pod cũng lấy được credential của node.",
-          why: "Response của `PUT` có TTL tầng IP bằng 1, nên không đi qua thêm một hop mạng như bridge của container (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html). Trên EKS cấp quyền cho pod bằng Pod Identity hoặc IRSA thay vì nâng hop limit.",
+          t: "**Đặt hop limit IMDS là 1** khi pod không cần credential của node; lớn hơn thì container cũng lấy được.",
+          why: "Hop limit là số hop mạng response của `PUT` được đi; container qua thêm một hop nên limit 1 chặn nó (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html). AMI đăng ký `ImdsSupport=v2.0` mặc định đặt hop limit 2. Trên EKS, cấp quyền riêng cho pod bằng Pod Identity hoặc IRSA (xem topic EKS).",
         },
         {
           t: "**Blind SSRF vẫn nguy hiểm** dù app không trả response cho user.",
@@ -98,7 +98,7 @@ BK.topic({
   cards: [
     ["Vì sao cần egress proxy khi code đã kiểm URL?", "Validator lọt vì encoding, parser lệch hay thư viện resolve lại. Proxy kiểm IP tập trung và app không có đường ra khác."],
     ["IMDSv2 chặn SSRF thế nào?", "Phải `PUT` lấy token kèm header rồi gửi token trong `GET`. SSRF chỉ điều khiển URL không làm được hai bước này."],
-    ["Nâng hop limit IMDS lên 2 có rủi ro gì?", "Container trên node cũng lấy được credential của node. Cấp quyền cho pod bằng Pod Identity hoặc IRSA."],
+    ["Hop limit IMDS bằng 2 có rủi ro gì?", "Container trên node cũng lấy được credential của node. Đặt 1 và cấp quyền riêng cho pod."],
   ],
   related: ["eks-flow"],
 });
