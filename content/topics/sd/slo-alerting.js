@@ -34,7 +34,7 @@ BK.topic({
   points: [
     {
       t: "**SLI là tỉ lệ** — event tốt chia event hợp lệ, chạy từ 0% đến 100%.",
-      why: "Dạng tỉ lệ giúp mọi SLI cùng thang đo và trừ thẳng vào error budget (https://sre.google/workbook/implementing-slos/). Event không hợp lệ, như traffic load test hay pentest nằm ngoài phạm vi SLO, không được tính vào mẫu số (https://sre.google/workbook/error-budget-policy/).",
+      why: "Dạng tỉ lệ giúp mọi SLI cùng thang đo và trừ thẳng vào error budget (https://sre.google/workbook/implementing-slos/). Định nghĩa event hợp lệ là quyết định của đội: request nào nằm ngoài phạm vi SLO thì không đáng trừ budget.",
     },
     {
       t: "**Specification khác implementation** — specification nói user cần gì; implementation nói đo bằng metric nào, ở đâu.",
@@ -45,8 +45,8 @@ BK.topic({
       why: "Một ngưỡng duy nhất không thấy đuôi dài (https://sre.google/workbook/implementing-slos/). Bigtable từng đặt SLO trên latency trung bình trong khi 5% request chậm hơn hẳn, nên alert kêu liên tục mà vẫn bỏ sót lỗi user thật sự gặp (https://sre.google/sre-book/monitoring-distributed-systems/).",
     },
     {
-      t: "**Bắt đầu từ số đang đạt**, làm tròn, rồi siết dần; đừng coi số hiện tại là trần.",
-      why: "Mục tiêu đầu tiên chỉ cần đo được và rẻ, sau đó tinh chỉnh (https://sre.google/workbook/implementing-slos/). Đặt 99.99% ngay khi hệ đang đạt 99.5% thì budget âm từ ngày đầu và policy mất giá trị.",
+      t: "**Bắt đầu từ số đang đạt**, làm tròn cho dễ nhớ; đừng để số hiện tại thành trần của mục tiêu sau.",
+      why: "Hiệu năng hiện tại là điểm xuất phát hợp lý; SLI cũng nên chọn loại liên quan và rẻ để đo, rồi tinh chỉnh dần (https://sre.google/workbook/implementing-slos/). Suy luận: SLO chặt hơn mức đang đạt thì budget cạn ngay từ đầu, nên policy dừng release liên tục.",
     },
     {
       t: "**Dependency lỗi vẫn tiêu budget** — critical dependency phải tin cậy ít nhất bằng journey dựa vào nó.",
@@ -186,6 +186,9 @@ BK.topic({
           ")",
         ],
       },
+    },
+    {
+      title: "Cửa sổ ngắn và trường hợp đặc biệt",
       points: [
         {
           t: "**Cửa sổ ngắn giúp tắt sớm** — sửa xong khoảng 5 phút là hết kêu, thay vì gần một giờ.",
