@@ -49,6 +49,7 @@
     "content/topics/sd/idempotency.js",
     "content/topics/sd/pattern-multi-step.js",
     "content/topics/sd/command-delivery-ack.js",
+    "content/topics/sd/webhook-delivery.js",
     "content/topics/sd/pattern-scaling-reads.js",
     "content/topics/sd/pattern-scaling-writes.js",
     "content/topics/sd/pattern-realtime.js",
