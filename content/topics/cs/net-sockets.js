@@ -28,7 +28,7 @@ BK.topic({
       },
       {
         cells: ["`somaxconn` (trần `backlog`)", "4096, trước Linux 5.4 là 128", "Kết nối mới bị bỏ"],
-        why: "Accept queue đầy khi app gọi `accept()` chậm hơn tốc độ kết nối tới. Số mặc định theo https://docs.kernel.org/networking/ip-sysctl.html.",
+        why: "Accept queue đầy khi app gọi `accept()` chậm hơn tốc độ kết nối tới (https://man7.org/linux/man-pages/man2/listen.2.html). Hai queue của `listen()`: xem TCP chuyên sâu.",
       },
     ],
   },
@@ -43,10 +43,10 @@ BK.topic({
     },
     {
       t: "**Ephemeral port**: `connect()` trên socket chưa `bind()` được gán một port rảnh ngẫu nhiên (https://man7.org/linux/man-pages/man7/ip.7.html).",
-      why: "Mở-đóng liên tục tới cùng một đích làm port kẹt trong TIME_WAIT. Gọi qua một proxy càng dễ hết, vì mọi kết nối cùng đích.",
+      why: "Mở-đóng liên tục tới cùng một đích làm port kẹt trong TIME_WAIT ở phía đóng trước. Gọi qua một proxy càng dễ hết, vì mọi kết nối cùng đích.",
     },
     "Sửa hết port: **connection pool**, keep-alive, thêm IP nguồn hoặc IP đích. Mở rộng `ip_local_port_range` chỉ là giải pháp tạm.",
-    "Sửa hết fd: nâng `nofile` trong systemd hoặc container, đóng kết nối rò rỉ, đặt idle timeout.",
+    "Sửa hết fd: tìm chỗ rò trước, rồi mới nâng `nofile`. Xem File Descriptor & ulimit.",
   ],
   sections: [
     {
@@ -69,6 +69,6 @@ BK.topic({
   cards: [
     ["Server port 443 có bị giới hạn 65 535 kết nối không?", "Không. Kết nối khác nhau ở IP, port của client; giới hạn thật là fd và bộ nhớ."],
     ["Client hết ephemeral port khi nào?", "Mở nhiều kết nối ngắn tới cùng IP, port đích; port kẹt TIME_WAIT, `connect()` lỗi."],
-    ["`EMFILE` khác `ENFILE`?", "`EMFILE`: process hết fd. `ENFILE`: cả hệ thống hết chỗ cho file mở."],
+    ["Vì sao service gọi mọi thứ qua một proxy dễ hết port hơn?", "Mọi kết nối có chung IP và port đích, nên chỉ port nguồn thay đổi được, khoảng 28 nghìn port."],
   ],
 });

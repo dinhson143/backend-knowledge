@@ -12,35 +12,40 @@ BK.topic({
   story: {
     problem: "Đọc sơ đồ VPC có `10.0.0.0/16`, hai subnet public và hai subnet private mà không biết con số nào nghĩa gì.",
     idea: "Prefix cho biết bao nhiêu bit thuộc mạng; dải private không đi ra Internet nên cần NAT khi muốn gọi ra ngoài.",
-    tradeoff: "Chọn prefix nhỏ quá thì hết địa chỉ, lớn quá thì khó ghép mạng khi hai mạng trùng dải.",
+    tradeoff: "Khối quá nhỏ (prefix dài như /28) thì hết địa chỉ; khối quá lớn dễ chồng dải khi nối hai mạng.",
   },
   table: {
     head: ["CIDR", "Số địa chỉ", "Gợi nhớ"],
     rows: [
-      { cells: ["/16", "65536", "2^(32-16)"], why: "RFC 4632 dùng /24 làm ví dụ: 24 bit đầu là mạng, 8 bit còn lại là host, tức 256 địa chỉ (https://www.rfc-editor.org/rfc/rfc4632)." },
-      ["/24", "256", "2^8"],
+      ["/16", "65536", "2^(32-16)"],
+      { cells: ["/24", "256", "2^8"], why: "24 bit đầu là mạng, 8 bit còn lại đánh số host, tức 256 địa chỉ (https://www.rfc-editor.org/rfc/rfc4632)." },
       ["/28", "16", "2^4"],
     ],
   },
   points: [
     {
-      t: "**Địa chỉ dùng được**: `ipaddress` đếm `num_addresses` gồm cả địa chỉ mạng và broadcast; `hosts()` bỏ hai địa chỉ đó, trừ `/31` và `/32` (https://docs.python.org/3/library/ipaddress.html).",
-      why: "Địa chỉ đầu định danh mạng, địa chỉ cuối là broadcast, nên /24 có 254 host. Nhà cung cấp cloud có thể giữ thêm địa chỉ, xem tài liệu của họ.",
+      t: "**Địa chỉ host dùng được** ít hơn tổng: bỏ địa chỉ mạng và broadcast, trừ `/31` và `/32`.",
+      why: "Địa chỉ đầu định danh mạng, địa chỉ cuối là broadcast, nên /24 có 254 host. Trong Python, `num_addresses` đếm cả hai, `hosts()` bỏ chúng (https://docs.python.org/3/library/ipaddress.html). Nhà cung cấp cloud có thể giữ thêm địa chỉ.",
     },
-    "**Private range** theo RFC 1918: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Máy dùng dải này chỉ ra ngoài doanh nghiệp được qua gateway trung gian (https://www.rfc-editor.org/rfc/rfc1918).",
     {
-      t: "**Subnet private cho database**: database chỉ cần được service gọi tới, nên đặt ở dải private để không có đường vào từ Internet.",
-      why: "Địa chỉ private không có ý nghĩa toàn cục và không được định tuyến qua ranh giới enterprise (https://www.rfc-editor.org/rfc/rfc1918).",
+      t: "**Private range** (RFC 1918): `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`; database đặt ở đây để không có đường vào từ Internet.",
+      why: "Địa chỉ private không có ý nghĩa toàn cục và không được định tuyến qua ranh giới enterprise, nên ra ngoài phải qua gateway trung gian như NAT (https://www.rfc-editor.org/rfc/rfc1918).",
     },
     {
       t: "**NAT** kiểu NAPT ánh xạ (IP private, port) thành (IP public, port được cấp), nên nhiều máy dùng chung một IP public (https://www.rfc-editor.org/rfc/rfc3022).",
       why: "Binding sinh ra từ gói outbound đầu tiên. Gói trả về có đích là IP public và port đã cấp; NAT tra bảng binding để dịch ngược.",
     },
-    "**Giới hạn của NAT**: phiên gần như chỉ do phía trong khởi tạo, nên truy cập từ ngoài cần ánh xạ tĩnh trước (https://www.rfc-editor.org/rfc/rfc3022).",
-    "NAT làm mất addressing đầu-cuối; giao thức như FTP cần ALG (https://www.rfc-editor.org/rfc/rfc3022).",
     {
-      t: "**Hai dải chồng nhau** làm đích nhập nhằng khi nối hai mạng. Chọn dải không chồng nhau ngay từ đầu; `overlaps()` kiểm được (https://docs.python.org/3/library/ipaddress.html).",
-      why: "Internet chuyển tiếp theo longest match; hai dải giống nhau thì một địa chỉ khớp cả hai (https://www.rfc-editor.org/rfc/rfc4632).",
+      t: "**Giới hạn của NAT**: phiên gần như chỉ do phía trong khởi tạo; truy cập từ ngoài cần ánh xạ tĩnh trước.",
+      why: "NAT làm mất addressing đầu-cuối, nên giao thức nhúng địa chỉ IP trong payload như FTP cần ALG (https://www.rfc-editor.org/rfc/rfc3022).",
+    },
+    {
+      t: "**NAT hết port** khi nhiều máy cùng gọi một đích: mỗi IP public chỉ có hữu hạn port cho mỗi (IP, port) đích.",
+      why: "Ví dụ NAT gateway của AWS cho mỗi IPv4 tối đa 55.000 kết nối đồng thời tới mỗi đích; thêm IP cho NAT để nâng (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html). Connection pool phía app giảm nhu cầu này.",
+    },
+    {
+      t: "**Hai dải chồng nhau** làm đích nhập nhằng khi nối hai mạng, nên chọn dải không chồng ngay từ đầu.",
+      why: "Định tuyến theo longest match; hai dải giống nhau thì một địa chỉ khớp cả hai (https://www.rfc-editor.org/rfc/rfc4632). Python kiểm bằng `overlaps()` (https://docs.python.org/3/library/ipaddress.html).",
     },
   ],
   sections: [
@@ -78,12 +83,11 @@ BK.topic({
     },
   ],
   tips: [
-    "Tính nhanh số địa chỉ bằng 2^(32 - prefix); /24 là 256, mỗi bit bớt đi thì gấp đôi.",
-    "Vẽ sơ đồ: service ở subnet có đường ra Internet, database ở subnet private chỉ ra ngoài qua NAT khi cần.",
+    "Hỏi vì sao subnet private gọi ra được mà không bị gọi vào: NAT chỉ có binding cho phiên do phía trong mở.",
   ],
   cards: [
     ["/24 có bao nhiêu địa chỉ?", "256 (2^8), trong đó 254 địa chỉ host dùng được theo quy ước mạng và broadcast."],
     ["Vì sao DB đặt ở private subnet?", "Địa chỉ private không có đường định tuyến vào từ Internet; chỉ máy trong mạng gọi được tới."],
-    ["NAT làm gì?", "Dịch (IP private, port) thành (IP public, port) cho gói đi ra và dịch ngược gói trả về, nên nhiều máy chung một IP public."],
+    ["Nhiều pod gọi cùng một API ngoài qua một NAT thì hỏng gì trước?", "NAT hết port cho đích đó, kết nối mới lỗi. Thêm IP public cho NAT hoặc tái dùng kết nối."],
   ],
 });
