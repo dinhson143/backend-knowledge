@@ -21,7 +21,7 @@ BK.problem({
       why: "Cache chỉ là bản sao, DB mới là nguồn sự thật. Chọn replication bất đồng bộ để ghi nhanh, đổi lại có thể mất vài write cuối khi node chết.",
     },
     {
-      t: "Mở rộng tới ~1 TB và 100.000 request/s, thêm node chỉ dời một phần nhỏ key",
+      t: "Mở rộng tới ~1 TB và peak 100.000 request/s, thêm node chỉ dời một phần nhỏ key",
       why: "Dời gần hết key mỗi lần thêm node nghĩa là miss hàng loạt và DB nhận toàn bộ tải. Đây là lý do dùng consistent hashing thay cho `hash % N`.",
     },
     {
@@ -29,7 +29,7 @@ BK.problem({
       why: "Miss dồn về DB là cách cache sự cố lan sang cả hệ thống. Replica thay node chết trong vài giây, hot key được chia tải trước khi chạm trần một node.",
     },
   ],
-  capacity: "Giả định 1 TB dữ liệu, value trung bình 1 KB, tức ~1 tỷ key. Mỗi node 64 GB RAM nhưng `maxmemory` chỉ 48 GB, chừa 25% cho buffer replication và phân mảnh bộ nhớ: 1 TB / 48 GB ≈ 21, làm tròn lên 24 primary để có ~14% dư, cộng 24 replica thành 48 node. Tải 100.000 request/s, peak ×3 = 300.000/s, chia 24 primary ≈ 12.500/s mỗi node; giả định mỗi node chịu an toàn 50.000 ops/s nên RAM quyết định số node, không phải throughput. Một hot key chiếm 15% peak = 45.000/s dồn vào đúng một node, cộng tải sẵn có thành ~57.500/s, vượt trần 50.000.",
+  capacity: "Giả định 1 TB dữ liệu, value trung bình 1 KB, tức ~1 tỷ key. Mỗi node 64 GB RAM nhưng `maxmemory` chỉ 48 GB, chừa 25% cho buffer replication và phân mảnh bộ nhớ: 1 TB / 48 GB ≈ 21, làm tròn lên 24 primary để có ~14% dư, cộng 24 replica thành 48 node. Đề cho peak 100.000 request/s; thiết kế dư ×3 cho tăng trưởng = 300.000/s, chia 24 primary ≈ 12.500/s mỗi node; giả định mỗi node chịu an toàn 50.000 ops/s nên RAM quyết định số node, không phải throughput. Một hot key chiếm 15% tải đó = 45.000/s dồn vào đúng một node, cộng tải sẵn có thành ~57.500/s, vượt trần 50.000.",
   entities: [
     "Entry (key, value, expireAt, con trỏ LRU prev/next)",
     "Node (id, địa chỉ, vai trò primary/replica, vnode token)",
