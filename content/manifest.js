@@ -44,6 +44,7 @@
     "content/topics/sd/dist-cache.js",
     "content/topics/sd/cdn-cache-ops.js",
     "content/topics/sd/lb-gateway-cdn.js",
+    "content/topics/sd/forward-reverse-proxy.js",
     "content/topics/sd/horizontal-scaling.js",
     "content/topics/sd/availability-redundancy.js",
     "content/topics/sd/patterns.js",
