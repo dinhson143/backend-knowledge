@@ -163,9 +163,9 @@ BK.topic({
           {
             cells: [
               "Trunk-based development",
-              "Merge vào nhánh chính ít nhất mỗi ngày một lần, ẩn tính năng dở bằng feature flag.",
+              "Merge vào nhánh chính ít nhất mỗi ngày, ẩn tính năng dở bằng feature flag.",
             ],
-            why: "Nhánh chính luôn deploy được; nhánh sống lâu thì merge conflict lớn (https://dora.dev/capabilities/trunk-based-development/).",
+            why: "DORA khuyên merge ít nhất mỗi ngày một lần. Nhánh chính luôn deploy được; nhánh sống lâu thì merge conflict lớn (https://dora.dev/capabilities/trunk-based-development/).",
           },
         ],
       },
