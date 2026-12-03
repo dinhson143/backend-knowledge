@@ -70,7 +70,7 @@ BK.topic({
     "Replica và cache có thể dùng cùng lúc: cache đỡ hot key, replica đỡ phần đuôi dài đọc rải rác.",
     {
       t: "Tách **connection pool riêng** cho writer và reader, trỏ reader vào endpoint cân bằng nhiều replica.",
-      why: "Truy vấn đọc nặng không còn tranh connection với luồng ghi. Mỗi replica thêm vào endpoint không cần đổi code, và health check `SELECT 1` cả hai pool khi khởi động.",
+      why: "Truy vấn đọc nặng không còn tranh connection với luồng ghi, và thêm replica vào endpoint không cần đổi code. Luồng nào được đi reader: xem Replication & Failover.",
     },
   ],
   table2Title: "Chọn tầng theo dữ liệu",
@@ -86,7 +86,6 @@ BK.topic({
   },
   tips: [
     "Vẽ đường đọc từ client tới DB, ghi tên tầng và thời gian cũ chấp nhận được bên cạnh mỗi tầng.",
-    "Được hỏi DB đọc quá tải: nói index trước, cache sau, replica sau nữa, kèm cái giá của từng bước.",
   ],
   cards: [
     ["Vì sao index đứng trước cache?", "Index rẻ, không thêm hệ thống và không có dữ liệu cũ. Cache trên query thiếu index vẫn quét bảng mỗi lần miss."],

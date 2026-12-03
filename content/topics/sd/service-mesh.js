@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Retry, timeout", "Retry lỗi tạm, áp timeout", "Idempotency, deadline nghiệp vụ"],
-        why: "Proxy không biết thao tác nào gửi lại an toàn; xem `idempotency`.",
+        why: "Proxy không biết thao tác nào gửi lại an toàn; xem Idempotency.",
       },
       {
         cells: ["Traffic split", "Chia theo trọng số 90/10", "Feature flag theo user"],

@@ -53,7 +53,7 @@ BK.topic({
   points: [
     {
       t: "**Retry storm tăng lũy thừa** — chỉ retry ở một tầng, vì số lần thử nhân qua các tầng.",
-      why: "5 tầng × 3 lần thì DB nhận gấp 3⁵ = 243 lần (Google SRE: 3 tầng × 4 lần = 64). Mỗi tầng không biết tầng trên cũng retry, nên số lần nhân chứ không cộng.",
+      why: "5 tầng, mỗi tầng thử tối đa 3 lần thì DB nhận tới 3⁵ = 243 lần gọi (Google SRE: 3 tầng × 4 lần thử = 64). Mỗi tầng không biết tầng trên cũng retry, nên số lần nhân chứ không cộng.",
     },
     {
       t: "**Retry budget** — giới hạn tỉ lệ retry của cả process, không chỉ từng request.",
@@ -86,7 +86,7 @@ BK.topic({
   ],
   cards: [
     [
-      "Client, gateway, service đều retry 3 lần: DB nhận bao nhiêu lần gọi?",
+      "Client, gateway, service đều thử tối đa 3 lần: DB nhận bao nhiêu lần gọi?",
       "3 × 3 × 3 = 27. Chỉ retry ở một tầng và dùng retry budget.",
     ],
     [

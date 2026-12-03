@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Write sharding (hậu tố)", "Một key nhận quá nhiều ghi", "Đọc phải gộp mọi hậu tố"],
-        why: "Thêm hậu tố `.1` tới `.200` vào hot key trải ghi ra nhiều partition; đọc cả ngày phải query đủ 200 key rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html).",
+        why: "Số hậu tố là đánh đổi: càng nhiều hậu tố thì ghi càng trải đều, nhưng mỗi lần đọc phải gộp càng nhiều key (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html).",
       },
     ],
   },
@@ -69,20 +69,8 @@ BK.topic({
     },
     "Ghi đột biến ngắn thì đệm qua queue để DB ghi đều tốc độ; ghi cao liên tục thì phải shard, queue chỉ dời nghẽn.",
   ],
-  table2Title: "Chọn theo dạng tải ghi",
-  table2: {
-    head: ["Dạng tải", "Cách hợp", "Vì sao"],
-    rows: [
-      ["Đều, cao, vượt một máy", "Sharding", "Cần thêm sức ghi thật"],
-      ["Append nhiều, ít sửa", "Store LSM", "Ghi tuần tự, nén về sau"],
-      ["Đếm, thống kê", "Pre-aggregate", "Chỉ cần tổng, không cần event"],
-      ["Đột biến theo giờ", "Queue + worker ghi đều", "Hấp thụ đỉnh, DB không quá tải"],
-      ["Một key cực nóng", "Write sharding hậu tố", "Trải key ra nhiều partition"],
-    ],
-  },
   tips: [
     "Nói rõ shard key, ví dụ query chính đi trúng một shard, và query nào phải scatter-gather.",
-    "Được hỏi thêm replica có giúp ghi không: không, replica chỉ nhận lại mọi ghi của leader.",
   ],
   cards: [
     ["Vì sao read replica không giúp tải ghi?", "Mọi ghi vẫn qua leader, và replica phải áp lại từng ghi đó. Thêm replica còn thêm việc chép."],

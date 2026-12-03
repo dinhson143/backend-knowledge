@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**Hệ quả** — một lệnh chậm chặn mọi client: dùng `SCAN` thay `KEYS *`, `UNLINK` cho big key, không `LRANGE 0 -1` trên list triệu phần tử.",
-          why: "`KEYS *` trên 10 triệu key mất vài giây. `UNLINK` giải phóng bộ nhớ ở thread nền.",
+          why: "`KEYS *` quét mọi key nên trên keyspace lớn có thể chặn hàng giây. `UNLINK` giải phóng bộ nhớ ở thread nền.",
         },
       ],
     },
@@ -151,8 +151,8 @@ BK.topic({
             why: "`fork()` với copy-on-write nên không chặn process chính, nhưng tốn thêm RAM khi ghi nhiều.",
           },
           {
-            cells: ["AOF", "Log mọi lệnh, `fsync everysec`", "Mất ~1s (tệ nhất ~2s); cần rewrite"],
-            why: "100 lần `INCR` là 100 dòng, nên phải rewrite định kỳ.",
+            cells: ["AOF", "Log mọi lệnh, `fsync everysec`", "Mất khoảng 1s ghi khi sự cố; cần rewrite"],
+            why: "100 lần `INCR` là 100 dòng, nên phải rewrite định kỳ (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
           },
           {
             cells: ["RDB + AOF", "Kết hợp", "Khuyến nghị khi cần bền"],
@@ -198,7 +198,7 @@ BK.topic({
           t: "**Big key** — hash/list hàng triệu phần tử làm lệnh chậm, migrate khó. Chia `followers:{id}:{bucket}`.",
           why: "`HGETALL`, `DEL` trên big key chặn main thread hàng trăm ms.",
         },
-        "**Chi phí RAM** — đắt hơn SSD hàng chục lần mỗi GB, nên chỉ giữ dữ liệu nóng có TTL.",
+        "**Dataset phải vừa RAM** — chỉ giữ dữ liệu nóng có TTL, dữ liệu lạnh để ở DB.",
         {
           t: "**Cache hay nguồn sự thật?** — mặc định coi Redis là cache, không phải nơi lưu chính.",
           why: "Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` kèm replica để giảm cửa sổ mất dữ liệu.",
@@ -209,7 +209,7 @@ BK.topic({
       title: "Redis hay lựa chọn khác?",
       points: [
         {
-          t: "+ **License & Valkey** — Redis ≤ 7.2 là BSD; 7.4 sang RSALv2/SSPLv1; 8.0 thêm AGPLv3. **Valkey** tách từ mã BSD, do Linux Foundation bảo trợ.",
+          t: "**License & Valkey** — Redis ≤ 7.2 là BSD; 7.4 sang RSALv2/SSPLv1; 8.0 thêm AGPLv3. **Valkey** tách từ mã BSD, do Linux Foundation bảo trợ.",
           why: "Đây là câu hỏi license, không phải thiết kế; nói \"Redis (hoặc Valkey)\" là đủ. Nguồn: https://redis.io/legal/licenses/, https://valkey.io/",
         },
       ],
@@ -229,10 +229,6 @@ BK.topic({
   ],
   tips: [
     "Đưa Redis vào thiết kế thì nói rõ: **key**, cấu trúc, TTL, và **mất dữ liệu** thì sao.",
-    {
-      t: "Lock quan trọng thì nhắc fencing token, vì failover có thể làm mất lock.",
-      why: "Token tăng dần buộc storage từ chối ghi từ token cũ hơn.",
-    },
   ],
   diagrams: [
     {
@@ -252,8 +248,8 @@ BK.topic({
       "ZINCRBY để cập nhật, ZRANGE board 0 9 REV WITHSCORES lấy top 10; `ZREVRANGE` deprecated từ 6.2 (https://redis.io/docs/latest/commands/zrevrange/).",
     ],
     [
-      "RDB khác AOF thế nào?",
-      "RDB: snapshot, restart nhanh, mất từ snapshot cuối. AOF: log mọi lệnh, fsync mỗi giây, mất ~1s (tệ nhất ~2s).",
+      "Lock Redis cho thao tác quan trọng cần thêm gì?",
+      "Fencing token tăng dần để storage từ chối token cũ: failover bất đồng bộ có thể mất lock đã ack, GC pause làm hai client cùng giữ lock.",
     ],
   ],
 });

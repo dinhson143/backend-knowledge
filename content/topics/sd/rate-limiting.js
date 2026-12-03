@@ -49,7 +49,7 @@ BK.topic({
   points: [
     {
       t: "**Key theo nghiệp vụ** — user hoặc API key khi đã xác thực, IP khi ẩn danh, endpoint cho API đắt.",
-      why: "API đắt như search, login, OTP; dùng nhiều tầng và thêm trần chung. Chỉ dùng IP thì người sau cùng NAT bị chặn oan; chỉ dùng user thì trang login không được bảo vệ (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
+      why: "Endpoint đắt như search, login, OTP cần hạn mức riêng. Chỉ dùng IP thì người sau cùng NAT bị chặn oan còn kẻ có nhiều IP vẫn vượt; chỉ dùng user thì trang login không được bảo vệ.",
     },
     {
       t: "**Đếm theo chi phí** khi request nặng nhẹ khác nhau: export CSV tính 50 đơn vị, `GET` tính 1.",
@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Trả `429` kèm `Retry-After`** — giá trị là số giây hoặc HTTP-date; response 429 không được cache.",
-      why: "Ví dụ `Retry-After: 6`. Theo RFC 6585 và RFC 9110 (https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3). Thiếu `Retry-After` thì client đoán, đoán sai là retry dồn ngay.",
+      why: "Ví dụ `Retry-After: 6` (https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3). Token bucket tính được chính xác thời gian tới token kế tiếp, fixed window tính được thời gian tới cửa sổ sau. Thiếu header thì client đoán, đoán sai là retry dồn ngay.",
     },
     {
       t: "**NGINX `limit_req` mặc định trả `503`**, không phải 429. Đặt `limit_req_status 429;`.",
@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Header hạn mức chưa có chuẩn** — `X-RateLimit-*` chỉ là quy ước; IETF đang soạn `RateLimit` (chưa thành RFC).",
-      why: "`X-RateLimit-Limit/Remaining/Reset` là quy ước. IETF soạn `RateLimit-Policy` và `RateLimit` (bản nháp -12, 11/2026). Redis ghi rõ không có chuẩn duy nhất. Phỏng vấn thì nói \"đang được chuẩn hoá\", đừng khẳng định một định dạng.",
+      why: "Bản nháp -12 (11/2026) định nghĩa `RateLimit-Policy` và `RateLimit` (https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/). Phỏng vấn thì nói \"đang được chuẩn hoá\", đừng khẳng định một định dạng.",
     },
     {
       t: "**Limiter ở edge/API Gateway** chặn sớm; limiter trong service giữ hạn mức nghiệp vụ. Envoy đặt được local bucket trước global rate limit (Redis).",
@@ -132,11 +132,6 @@ BK.topic({
         {
           t: "Đọc rồi ghi số đếm bằng hai lệnh Redis riêng (`GET` rồi `SET`).",
           why: "Hai gateway cùng thấy còn 1 và cùng cho qua. Gói vào Lua script vì Redis chạy script nguyên tử (https://redis.io/tutorials/howtos/ratelimiting/).",
-        },
-        "Chỉ giới hạn theo IP với API đã đăng nhập: chặn nhầm cả NAT, kẻ nhiều IP vẫn vượt. Đếm theo user hoặc API key.",
-        {
-          t: "Trả 429 không có `Retry-After`, hoặc `Retry-After` cố định không theo thuật toán.",
-          why: "Token bucket tính được chính xác thời gian tới token kế tiếp, fixed window tính được thời gian tới cửa sổ sau.",
         },
       ],
     },
