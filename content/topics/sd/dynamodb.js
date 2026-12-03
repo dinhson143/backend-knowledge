@@ -116,7 +116,7 @@ BK.topic({
           why: "Suffix rải hot key ra nhiều partition, đổi lại mỗi lần đọc phải query đủ các suffix rồi gộp.",
         },
         {
-          t: "**Transaction** (`TransactWriteItems`) gom tối đa 100 action, tổng 4 MB, trong một region, all-or-nothing.",
+          t: "**Transaction** (`TransactWriteItems`) gom tối đa 100 item khác nhau, tổng 4 MB, trong một region, all-or-nothing.",
           why: "Mỗi item tốn hai lần ghi bên dưới: prepare và commit, kể cả khi bị huỷ (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html).",
         },
         {
@@ -146,11 +146,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Vẽ DynamoDB thì nói ngay PK, SK và GSI phục vụ query nào; thiếu ba thứ này là câu trả lời chưa xong.",
-    {
-      t: "Nói rõ đọc nào cần `ConsistentRead`, và GSI luôn có thể trễ.",
-      why: "Đọc GSI ngay sau khi ghi có thể chưa thấy item mới.",
-    },
+    "Vẽ DynamoDB thì nói ngay PK, SK và GSI phục vụ query nào, và đọc nào cần `ConsistentRead`.",
   ],
   cards: [
     [
@@ -162,8 +158,8 @@ BK.topic({
       "Chọn key nhiều giá trị; hot key thì thêm suffix ngẫu nhiên và đọc gom, hoặc cache phía trước.",
     ],
     [
-      "Khi nào không nên chọn DynamoDB?",
-      "Cần query ad-hoc, join, báo cáo, item trên 400 KB, transaction lớn hoặc qua region, hay access pattern chưa rõ.",
+      "Bảng gốc còn dư WCU mà ghi vẫn bị throttle, nghi gì?",
+      "Một GSI thiếu write capacity: mỗi lần ghi bảng phải chép sang GSI, GSI không theo kịp thì ghi vào bảng gốc bị throttle theo.",
     ],
   ],
 });
