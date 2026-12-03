@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Cache quyết định authz với TTL ngắn**, thêm kiểm trạng thái user (khoá, đổi quyền) để thu hồi có hiệu lực nhanh.",
-      why: "JWT hết hạn mới mất hiệu lực thì quá chậm, còn hỏi service mỗi request thì thêm một hop. Cache quyết định giảm hop xuống dưới 1ms, đổi lại thu hồi chậm tối đa bằng TTL. Cần thu hồi nhanh hơn thì xoá cache khi quyền đổi.",
+      why: "JWT hết hạn mới mất hiệu lực thì quá chậm, còn hỏi service mỗi request thì thêm một hop. Cache quyết định bỏ hop đó cho đa số request, đổi lại thu hồi chậm tối đa bằng TTL. Cần thu hồi nhanh hơn thì xoá cache khi quyền đổi.",
     },
     {
       t: "**API composition** — gọi đồng thời, timeout từng lời gọi, quyết định trước phần nào được thiếu.",
