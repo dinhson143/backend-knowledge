@@ -8,7 +8,7 @@ BK.topic({
   goal: "Thiết kế chữ ký hàm với `/`, `*`, `*args`, `**kwargs` để bên gọi khó gọi sai",
   needs: ["py-object-model"],
   tldr: {
-    t: "Chữ ký hàm Python có năm loại tham số:positional-only (trước `/`), positional-or-keyword, `*args`, keyword-only (sau `*`), `**kwargs`. Loại quyết định bên gọi truyền theo vị trí hay theo tên.",
+    t: "Chữ ký hàm Python có năm loại tham số: positional-only (trước `/`), positional-or-keyword, `*args`, keyword-only (sau `*`), `**kwargs`. Loại quyết định bên gọi truyền theo vị trí hay theo tên.",
     why: "Thứ tự năm loại trong `def` cố định, giống thứ tự của `inspect.Parameter.kind` (https://docs.python.org/3/library/inspect.html). Positional-only có từ 3.8 theo PEP 570 (https://peps.python.org/pep-0570/).",
   },
   story: {
@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Var-keyword", "`def f(**kwargs)`", "Mọi đối số tên thừa, gom thành `dict` mới.", "`VAR_KEYWORD`"],
-        why: "Mỗi lần gọi nhận một dict mới, kể cả khi rỗng, nên sửa `kwargs` không rò sang lần gọi sau (https://docs.python.org/3/reference/expressions.html#calls).",
+        why: "Mỗi lần gọi nhận một dict mới, kể cả khi rỗng, nên sửa `kwargs` không rò sang lần gọi sau (https://docs.python.org/3/reference/compound_stmts.html#function-definitions).",
       },
     ],
   },
@@ -50,7 +50,7 @@ BK.topic({
         },
         {
           t: "**Điền đối số theo tên** — mỗi keyword lấp ô cùng tên; ô đã lấp thì ném `TypeError`.",
-          why: "Đây là lỗi `got multiple values for keyword argument`. Keyword không khớp tên nào thì vào tham số var-keyword (`**kwargs`); hàm không có tham số đó thì ném `TypeError`.",
+          why: "Đây là lỗi `got multiple values for argument`. Keyword không khớp tên nào thì vào tham số var-keyword (`**kwargs`); hàm không có tham số đó thì ném `TypeError`.",
         },
         {
           t: "**Lấp ô trống bằng default** — default được tính **một lần** lúc chạy `def`.",
@@ -73,7 +73,7 @@ BK.topic({
             why: "Mapping trải ra như keyword argument nên key phải là tên hợp lệ dạng chuỗi (https://docs.python.org/3/reference/expressions.html#calls).",
           },
           {
-            cells: ["`f(*a, *b, **c)`","Ghép nhiều lần unpacking trong một lời gọi.", "Có từ 3.5 theo PEP 448."],
+            cells: ["`f(*a, *b, **c)`", "Ghép nhiều lần unpacking trong một lời gọi.", "Có từ 3.5 theo PEP 448."],
             why: "Key trùng giữa hai mapping được trải ra, hoặc giữa mapping và keyword viết tay, ném `TypeError` lúc chạy, không phải lúc compile (https://peps.python.org/pep-0448/).",
           },
         ],
