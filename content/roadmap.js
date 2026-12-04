@@ -35,7 +35,7 @@ window.ROADMAP = [
       { id: "s2.lifecycle", title: "Vòng đời dữ liệu", topics: ["data-tiering"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "multi-region"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
-      { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "gossip-failure-detection", "anti-entropy-repair", "time-ordering", "crdt-conflict-resolution"] },
+      { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "chain-replication", "gossip-failure-detection", "anti-entropy-repair", "time-ordering", "crdt-conflict-resolution"] },
       { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra"] },
       { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "fan-out-timeline", "pattern-scaling-writes"] },
     ] },

@@ -63,6 +63,7 @@
     "content/topics/sd/tech-cheatsheet.js",
     "content/topics/sd/bigdata-ds.js",
     "content/topics/sd/replication.js",
+    "content/topics/sd/chain-replication.js",
     "content/topics/sd/resilience.js",
     "content/topics/sd/cell-architecture.js",
     "content/topics/sd/stability-antipatterns.js",
