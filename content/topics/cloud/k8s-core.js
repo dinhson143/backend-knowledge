@@ -178,7 +178,7 @@ BK.topic({
         },
         {
           t: "Role / ClusterRole **liệt kê quyền**; RoleBinding / ClusterRoleBinding **gán** cho user, group hoặc ServiceAccount.",
-          why: "RBAC chỉ cộng quyền, không có “deny” (https://kubernetes.io/docs/reference/access-authn-authz/rbac/). RoleBinding trỏ tới ClusterRole chỉ cấp quyền trong namespace của binding.",
+          why: "RBAC chỉ cộng quyền, không có “deny” (https://kubernetes.io/docs/reference/access-authn-authz/rbac/). RoleBinding trỏ tới ClusterRole chỉ cấp quyền trong namespace của binding. Xem RBAC chuyên sâu trên Kubernetes.",
         },
       ],
     },
