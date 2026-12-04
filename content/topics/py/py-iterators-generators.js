@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**Dọn dẹp trong generator** — `finally` quanh `yield` chạy khi chạy hết, khi `close()`, hoặc khi bị GC.",
-      why: "`close()` ném `GeneratorExit` vào điểm dừng (https://peps.python.org/pep-0342/). Không ai gọi `close()` thì giờ dọn không chắc; file, connection nên dùng `with`.",
+      why: "`close()` ném `GeneratorExit` vào điểm dừng (https://peps.python.org/pep-0342/). Không ai gọi `close()` thì giờ dọn không chắc; file, connection nên dùng `with`. Bản async dùng `aclosing()`: xem Async Iterators & Async Generators.",
     },
     "**`send()` đẩy giá trị vào** — `x = yield total`, phải `next()` một lần trước; `a.send(5), a.send(3)` → `5 8`. Đây là nền lịch sử của `asyncio` (https://peps.python.org/pep-0342/).",
   ],
