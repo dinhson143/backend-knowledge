@@ -29,6 +29,7 @@
     "content/topics/sd/tenant-quota-fairness.js",
     "content/topics/sd/consistent-hashing.js",
     "content/topics/sd/partition-rebalancing.js",
+    "content/topics/sd/data-tiering.js",
     "content/topics/sd/cap.js",
     "content/topics/sd/numbers.js",
     "content/topics/sd/capacity-estimation.js",
