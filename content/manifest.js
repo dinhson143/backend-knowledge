@@ -55,6 +55,7 @@
     "content/topics/sd/apache-flink.js",
     "content/topics/sd/stream-windowing.js",
     "content/topics/sd/stream-reprocessing.js",
+    "content/topics/sd/kafka-streams.js",
     "content/topics/sd/redis.js",
     "content/topics/sd/tech-cheatsheet.js",
     "content/topics/sd/bigdata-ds.js",
