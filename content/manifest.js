@@ -352,6 +352,7 @@
     "content/topics/cs/sec-pki-certificates.js",
     "content/topics/cs/sec-saml-sso.js",
     "content/topics/cs/sec-scim-provisioning.js",
+    "content/topics/cs/sec-ldap-kerberos.js",
     "content/topics/cs/sec-sender-constrained-tokens.js",
     "content/topics/cs/sec-xss-csp.js",
     "content/topics/cs/net-ip-subnet-nat.js",
