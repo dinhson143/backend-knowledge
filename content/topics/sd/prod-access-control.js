@@ -29,8 +29,8 @@ BK.topic({
             why: "`ssh -J` kết nối tới jump host trước rồi forward TCP tới máy đích (https://man.openbsd.org/ssh.1). Man page khuyên dùng `-J` thay cho agent forwarding `-A`, vì ai bỏ qua được quyền file trên máy trung gian có thể dùng agent của bạn để xác thực.",
           },
           {
-            cells: ["Session Manager", "Agent trên máy mở kênh ra ngoài; người dùng mở phiên bằng quyền IAM.", "Phụ thuộc agent và dịch vụ của AWS."],
-            why: "Session Manager không cần mở cổng inbound, không cần bastion hay SSH key; quyền cấp và thu hồi bằng IAM policy ở một chỗ (https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html). Cách viết policy hẹp: xem AWS IAM: Policy, Role & Least Privilege.",
+            cells: ["Session Manager", "Máy chỉ cần HTTPS đi ra; người dùng mở phiên bằng quyền IAM.", "Phụ thuộc SSM Agent và dịch vụ của AWS."],
+            why: "Session Manager không cần mở cổng inbound, không cần bastion hay SSH key; quyền cấp và thu hồi bằng IAM policy ở một chỗ (https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html). Máy được quản lý phải cho HTTPS port 443 đi ra tới các endpoint của Systems Manager (https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html). Cách viết policy hẹp: xem AWS IAM: Policy, Role & Least Privilege.",
           },
           {
             cells: ["Proxy hoặc API hẹp", "Người gọi công cụ chỉ làm được một nhóm thao tác đã định.", "Phải xây công cụ cho từng loại việc vận hành."],
@@ -78,8 +78,8 @@ BK.topic({
           why: "AWS gọi đây là anti-pattern. Cách làm đề xuất: account riêng cho truy cập khẩn cấp, role cross-account tạo sẵn, SCP chặn xoá các role đó (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_emergency_process.html).",
         },
         {
-          t: "**Mỗi lần dùng đều alert** cho đội bảo mật, kể cả lần đăng nhập thất bại.",
-          why: "AWS coi break-glass có thể là cửa hậu nên yêu cầu audit log cho mọi lần thử và alert khi account khẩn cấp được dùng ngoài sự cố. Khi về bình thường, credential khẩn cấp được tự xoay (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_emergency_process.html).",
+          t: "**Ghi log mọi lần thử** và alert đội bảo mật khi account khẩn cấp được dùng ngoài sự cố.",
+          why: "AWS coi break-glass có thể là cửa hậu nên yêu cầu audit log chi tiết cho cả lần thành công lẫn thất bại, và đối chiếu với sự cố đang mở. Khi về bình thường, credential khẩn cấp được tự xoay (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_emergency_process.html).",
         },
         {
           t: "**Diễn tập định kỳ** để chắc đường khẩn cấp còn chạy khi cần.",
@@ -113,7 +113,7 @@ BK.topic({
     "Hỏi \"kỹ sư vào production thế nào\": nói quyền tạm có duyệt, Session Manager thay SSH, ghi phiên, rồi break-glass có alert.",
   ],
   cards: [
-    ["Session Manager thay bastion được nhờ đâu?", "Agent trên máy mở kênh ra ngoài nên không cần cổng inbound hay SSH key; quyền kiểm bằng IAM và phiên được ghi log."],
+    ["Session Manager thay bastion được nhờ đâu?", "Máy chỉ cần HTTPS đi ra, không cần cổng inbound hay SSH key; quyền kiểm bằng IAM và phiên được ghi log."],
     ["Vì sao đường break-glass không được dùng chung IdP với đường thường?", "IdP sập thì cả hai cùng hỏng, đúng lúc cần đường khẩn cấp nhất."],
     ["Quyền tạm có lợi gì so với quyền thường trực?", "Giảm quyền có sẵn mà không ai cần, giới hạn thời gian rủi ro và tạo điểm audit gắn với lý do."],
   ],
