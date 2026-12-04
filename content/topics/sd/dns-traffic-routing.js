@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Cần ổn định thì dùng geolocation** — latency-based có thể đưa cùng một user sang region khác theo thời gian.",
-          why: "Dữ liệu latency đổi thường xuyên nên một user có thể chuyển region; AWS khuyên geolocation hoặc geoproximity khi cần định tuyến ổn định (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html).",
+          why: "Dữ liệu latency đổi thường xuyên nên một user có thể chuyển region; AWS khuyên geolocation hoặc geoproximity khi cần định tuyến ổn định (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html). Dữ liệu có home region: xem Geo-partitioning & Data Residency.",
         },
         {
           t: "**Health check nông báo khoẻ sai** — trả 200 từ web server không chứng minh region phục vụ được.",

@@ -114,6 +114,7 @@
     "content/topics/sd/id-generation.js",
     "content/topics/sd/multi-region.js",
     "content/topics/sd/dns-traffic-routing.js",
+    "content/topics/sd/geo-partitioning.js",
     "content/topics/sd/db-locking.js",
     "content/topics/sd/consensus.js",
     "content/topics/sd/zookeeper-etcd.js",
