@@ -232,6 +232,7 @@
     "content/topics/cloud/k8s-security.js",
     "content/topics/cloud/k8s-scheduling.js",
     "content/topics/cloud/k8s-operators.js",
+    "content/topics/cloud/k8s-rbac.js",
     "content/topics/cloud/k8s-admission-policy.js",
     "content/topics/cloud/k8s-upgrade.js",
     "content/topics/cloud/image-delivery.js",
