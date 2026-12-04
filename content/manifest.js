@@ -383,6 +383,7 @@
     "content/topics/py/py-pitfalls.js",
     "content/topics/py/py-coding-stdlib.js",
     "content/topics/py/py-idioms.js",
+    "content/topics/py/py-regex.js",
     "content/topics/py/py-classes-mro.js",
     "content/topics/py/py-descriptors-properties.js",
     "content/topics/py/py-dataclasses.js",
