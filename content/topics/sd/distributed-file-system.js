@@ -45,7 +45,7 @@ BK.topic({
           why: "Master cấp **lease** cho một replica gọi là primary; lease ban đầu 60 giây và được gia hạn qua HeartBeat khi chunk còn đang ghi (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf). Chưa ai giữ lease thì master chọn một replica và cấp.",
         },
         {
-          t: "**Tăng version của chunk** — master tăng chunk version mỗi lần cấp lease mới và báo các replica còn sống.",
+          t: "**Tăng version của chunk** — master tăng chunk version mỗi lần cấp lease mới và báo các replica đang cập nhật.",
           why: "Replica nằm trên máy chết lúc cấp lease giữ version cũ. Khi máy đó quay lại báo cáo chunk, master nhận ra replica stale, không trả nó cho client và dọn ở lượt garbage collection (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf).",
         },
         {
