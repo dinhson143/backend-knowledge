@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Ghi active/active** — chọn write global, write local hoặc write partitioned.",
-      why: "Global: mọi ghi về một region, nhất quán nhưng user xa ghi chậm. Local: ghi gần, nhanh nhưng cần giải xung đột như last-writer-wins. Partitioned: mỗi bản ghi có region \"nhà\" theo `user_id`, nên chỉ một nơi ghi và tránh xung đột.",
+      why: "Global: mọi ghi về một region, nhất quán nhưng user xa ghi chậm. Local: ghi gần, nhanh nhưng cần giải xung đột như last-writer-wins. Partitioned: mỗi bản ghi có region \"nhà\" theo `user_id`, nên chỉ một nơi ghi và tránh xung đột. Xem Geo-partitioning & Data Residency.",
     },
     {
       t: "**Async quyết định RPO** — RPO bằng độ trễ replication của bản sao bất đồng bộ.",
