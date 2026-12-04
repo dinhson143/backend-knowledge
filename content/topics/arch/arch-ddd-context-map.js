@@ -75,7 +75,7 @@ BK.topic({
       points: [
         {
           t: "**Liệt kê model** — đặt tên mỗi bounded context, kể cả model ngầm trong hệ cũ.",
-          why: "Evans yêu cầu tính cả model ngầm của subsystem không hướng đối tượng, và đưa tên context vào ubiquitous language (https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf). Cách tìm ranh giới context nằm ở Service Decomposition.",
+          why: "Evans yêu cầu tính cả model ngầm của subsystem không hướng đối tượng, và đưa tên context vào ubiquitous language (https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf). Cách tìm ranh giới context nằm ở Service Decomposition; tìm ứng viên bằng workshop: xem EventStorming tìm Bounded Context.",
         },
         {
           t: "**Vẽ điểm tiếp xúc** — nối các context có trao đổi, ghi chiều upstream và downstream.",
@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "**Shared kernel phình to** — phần chung lớn dần biến hai service thành distributed monolith.",
-          why: "Evans nhấn mạnh giữ kernel nhỏ và mọi thay đổi phải hỏi team kia; shared kernel không khả thi với team không làm việc sát nhau (https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf).",
+          why: "Evans nhấn mạnh giữ kernel nhỏ và mọi thay đổi phải hỏi team kia; khi kiểm soát hoặc giao tiếp giữa hai team không đủ thì không giữ nổi shared kernel (https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf).",
         },
         {
           t: "**Big ball of mud** — khoanh ranh giới quanh vùng lộn xộn, không mô hình hoá tinh tế bên trong.",

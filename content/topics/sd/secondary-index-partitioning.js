@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sharding", "indexing"],
   tldr: {
     t: "Query theo cột ngoài shard key cần secondary index. **Local index** nằm cùng partition với dữ liệu: đọc phải scatter-gather. **Global index** chia theo giá trị cột: đọc một partition, ghi chạm nhiều partition.",
-    why: "Hai tên gọi khác là document-partitioned (local) và term-partitioned (global), theo DDIA chương 6. Local index chỉ biết document của partition mình, nên query theo cột index không biết partition nào có kết quả. Global index gom mọi document có cùng giá trị về một partition index, nên một lần ghi có thể phải sửa index ở partition khác partition dữ liệu.",
+    why: "Hai tên gọi khác là document-partitioned (local) và term-partitioned (global), theo chương 6 sách DDIA (bản 1). Local index chỉ biết document của partition mình, nên query theo cột index không biết partition nào có kết quả. Global index gom mọi document có cùng giá trị về một partition index, nên một lần ghi có thể phải sửa index ở partition khác partition dữ liệu.",
   },
   story: {
     problem: "Bảng `orders` shard theo `user_id`; tìm đơn theo `merchant_id` phải hỏi cả 64 shard.",
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Đọc ngay sau ghi", "Thấy ngay; DynamoDB LSI cho đọc strongly consistent.", "Thường trễ; DynamoDB GSI chỉ eventually consistent."],
-        why: "GSI nhận thay đổi bất đồng bộ, thường dưới một giây, lâu hơn khi có sự cố (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). Spanner cập nhật global index cùng transaction, đổi lại ghi có thể cần two-phase commit qua nhiều split (https://docs.cloud.google.com/spanner/docs/secondary-indexes).",
+        why: "GSI nhận thay đổi bất đồng bộ, thường dưới một giây, lâu hơn khi có sự cố (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). Spanner cập nhật index ngay khi ghi row; entry index có thể nằm ở split khác row nên ghi có thể cần two-phase commit qua nhiều split (https://docs.cloud.google.com/spanner/docs/secondary-indexes).",
       },
       {
         cells: ["Unique trên cột ngoài shard key", "Chỉ đảm bảo trong từng partition.", "Kiểm được khi index cập nhật đồng bộ."],

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["system-architecture"],
   tldr: {
     t: "**Architecture characteristic** (các \"-ility\": scalability, availability, security) là yêu cầu phi chức năng kiến trúc phải đạt. Chọn **vài đặc tính ưu tiên**, viết thành **scenario đo được**, rồi nói rõ đánh đổi.",
-    why: "arc42 khuyên gom yêu cầu chất lượng theo nhóm của ISO 25010:2023 và cụ thể hoá chúng thành quality scenario đo được (https://docs.arc42.org/section-10/). Các đặc tính kéo nhau: Azure Well-Architected liệt kê, ví dụ, replica tăng reliability nhưng thêm chi phí, latency và bề mặt tấn công (https://learn.microsoft.com/en-us/azure/well-architected/reliability/tradeoffs).",
+    why: "arc42 gợi ý gom yêu cầu chất lượng theo nhóm của ISO 25010:2023 (hoặc Q42) và cụ thể hoá chúng thành quality scenario đo được (https://docs.arc42.org/section-10/). Các đặc tính kéo nhau: Azure Well-Architected liệt kê, ví dụ, replica tăng reliability nhưng thêm chi phí, latency và bề mặt tấn công (https://learn.microsoft.com/en-us/azure/well-architected/reliability/tradeoffs).",
   },
   story: {
     problem: "Đề ghi \"nhanh, an toàn, dễ mở rộng\"; khi hai mục tiêu đụng nhau, không ai biết chọn bên nào.",
@@ -97,7 +97,7 @@ BK.topic({
     },
     {
       title: "Cặp đánh đổi hay gặp",
-      intro: "Lấy từ trang reliability tradeoffs của Azure Well-Architected; mỗi dòng một cơ chế.",
+      intro: "Năm dòng đầu lấy từ trang reliability tradeoffs của Azure Well-Architected; mỗi dòng một cơ chế.",
       table: {
         head: ["Muốn tăng", "Đặc tính bị kéo xuống", "Cơ chế"],
         rows: [
