@@ -57,7 +57,7 @@ BK.topic({
           why: "Thứ tự toàn cục của các mutation trên một chunk do thứ tự cấp lease và số thứ tự trong lease quyết định. Master mất liên lạc với primary thì chờ lease cũ hết hạn rồi mới cấp cho replica khác (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf).",
         },
         {
-          t: "**Lỗi thì client retry** — vùng ghi lỗi có thể khác nhau giữa các replica cho tới lần ghi sau.",
+          t: "**Lỗi thì client retry** — vùng ghi lỗi có thể khác nhau giữa các replica.",
           why: "Record append của GFS chỉ hứa ghi **ít nhất một lần** như một khối liền; replica có thể chứa bản trùng hoặc padding (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf). Ứng dụng tự chèn checksum và id vào record để bỏ trùng khi đọc.",
         },
       ],
@@ -106,12 +106,12 @@ BK.topic({
           why: "Bản đầu nằm trên máy của writer nếu đó là DataNode, bản hai ở rack khác, bản ba ở máy khác cùng rack thứ hai. Cách này giảm ghi qua rack mà vẫn chịu được mất cả một rack (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html).",
         },
         {
-          t: "**File nhỏ là kẻ thù**: hàng triệu file vài KB làm đầy RAM metadata node và tạo hot spot.",
-          why: "GFS ghi nhận file một chunk được hàng trăm máy đọc cùng lúc làm quá tải vài chunkserver; cách sửa là tăng replication cho file đó (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf). HDFS Federation thêm nhiều NameNode độc lập cho cụm có nhiều file nhỏ (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/Federation.html).",
+          t: "**File nhỏ là kẻ thù**: cùng dung lượng mà file nhỏ cần nhiều entry metadata hơn; file nhỏ đọc nhiều thành hot spot.",
+          why: "Khối code dưới cho thấy 1 PB file 64 KB cần RAM gấp hơn nghìn lần 1 PB file 1 GB. GFS ghi nhận một file một chunk bị hàng trăm máy đọc cùng lúc làm quá tải vài chunkserver; cách sửa là tăng replication cho file đó (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf). HDFS Federation thêm NameNode độc lập cho cụm nhiều file nhỏ (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/Federation.html).",
         },
         {
           t: "**Chunk lớn chọn throughput, bỏ latency**: hợp đọc tuần tự file lớn, không hợp đọc ngẫu nhiên nhiều file nhỏ.",
-          why: "GFS giả định vài triệu file, mỗi file thường từ 100 MB trở lên, chủ yếu ghi nối đuôi và đọc tuần tự (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf). Workload kiểu này là đầu vào của MapReduce & Spark.",
+          why: "GFS giả định vài triệu file, mỗi file thường từ 100 MB trở lên, và kết luận thiết kế cho throughput tổng cao với nhiều reader, writer đồng thời (https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf). Workload kiểu này là đầu vào của MapReduce & Spark.",
         },
       ],
     },

@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Chunk cố định", "Mỗi N byte một chunk.", "Mọi chunk sau chỗ chèn đổi hash.", "Dropbox `content_hash` chia block 4 MB."],
-            why: "Dropbox tính `content_hash` bằng cách chia file thành block 4 MB, SHA-256 từng block rồi SHA-256 chuỗi hash ghép lại (https://www.dropbox.com/developers/reference/content-hash). Borg cũng có chunker `fixed`, rẻ CPU, hợp với ảnh đĩa máy ảo (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).",
+            why: "Dropbox tính `content_hash` bằng cách chia file thành block 4 MB, SHA-256 từng block rồi SHA-256 chuỗi hash ghép lại (https://www.dropbox.com/developers/reference/content-hash). Borg cũng có chunker `fixed`, cắt ở các offset cách đều, ví dụ mỗi 4 MiB (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).",
           },
           {
             cells: ["Content-defined chunking", "Nơi rolling hash của cửa sổ byte thoả điều kiện.", "Thường chỉ một, hai chunk đổi.", "LBFS, restic, Borg."],
@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["rsync", "Bên nhận chia block cố định; bên gửi dò mọi offset.", "Chỉ gửi byte mới, phần còn lại là tham chiếu block.", "Đồng bộ một file giữa hai máy."],
-            why: "Bên nhận gửi checksum rolling 32 bit và checksum MD4 của từng block. Bên gửi tìm block khớp ở mọi offset rồi gửi tham chiếu block hoặc byte mới, trong một round trip (https://rsync.samba.org/tech_report/node2.html). Không dedup được giữa nhiều file hay nhiều user.",
+            why: "Bên nhận gửi checksum rolling 32 bit và checksum MD4 của từng block. Bên gửi tìm block khớp ở mọi offset rồi gửi tham chiếu block hoặc byte mới, trong một round trip (https://rsync.samba.org/tech_report/node2.html). Thuật toán so một cặp file A và B, không giữ index chunk chung.",
           },
         ],
       },
@@ -127,7 +127,7 @@ BK.topic({
       points: [
         {
           t: "**Chunk nhỏ tốn metadata**: dedup tốt hơn nhưng mỗi chunk thêm một id trong index và một dòng manifest.",
-          why: "LBFS nêu trường hợp xấu nhất: cắt quá dày thì index to bằng file và gửi hash tốn băng thông như gửi file (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). Vì vậy restic và Borg chọn chunk trung bình cỡ MiB.",
+          why: "LBFS nêu trường hợp xấu nhất: cắt quá dày thì index to bằng file và gửi hash tốn băng thông như gửi file (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). LBFS chặn bằng cỡ min và max; restic, Borg đặt chunk trung bình cỡ MiB.",
         },
         {
           t: "**Cỡ chunk lộ nội dung**: người thấy chuỗi cỡ chunk có thể đoán file đã biết, kể cả khi dữ liệu đã mã hoá.",

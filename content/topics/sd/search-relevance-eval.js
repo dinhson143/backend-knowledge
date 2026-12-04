@@ -26,11 +26,11 @@ BK.topic({
         },
         {
           t: "**Dựng judgment list** — người chấm cho mỗi cặp query, tài liệu một điểm, như 0 là không liên quan, 3 là rất liên quan.",
-          why: "Điểm là số nguyên theo thang tự chọn; metric nhị phân chỉ cần 0 và 1, metric như DCG dùng được thang nhiều mức (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval). Judgment list cũng dựng được từ click hay conversion, nhưng phải cân bằng ví dụ dương và âm.",
+          why: "Điểm là số nguyên theo thang tự chọn; metric nhị phân chỉ cần 0 và 1, metric như DCG dùng được thang nhiều mức (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval). Judgment list cũng dựng được từ click hay conversion, nhưng phải cân bằng ví dụ dương và âm (https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr).",
         },
         {
           t: "**Đo offline** — chạy bộ query trên bản cũ và bản mới, so metric trên cùng judgment list.",
-          why: "Tài liệu chưa chấm mà lọt top k mặc định bị tính là không liên quan khi `ignore_unlabeled` là `false` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval). Đổi ranking nhiều thì phải chấm thêm tài liệu mới lên top.",
+          why: "Với metric `precision`, tài liệu chưa chấm lọt top k bị tính là không liên quan khi `ignore_unlabeled` là `false`, giá trị mặc định (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval, https://github.com/elastic/elasticsearch/blob/main/modules/rank-eval/src/main/java/org/elasticsearch/index/rankeval/PrecisionAtK.java). Đổi ranking nhiều thì phải chấm thêm tài liệu mới lên top.",
         },
         {
           t: "**Đo độ lệch so với production** — kết quả gần như trùng thì khỏi thử nghiệm; lệch nhiều thì xem kỹ query lệch nhất.",
@@ -140,7 +140,7 @@ BK.topic({
         },
         {
           t: "**Judgment list cũ dần**: ranking mới đưa tài liệu chưa chấm lên top, metric bị kéo xuống oan.",
-          why: "Với `ignore_unlabeled` mặc định `false`, tài liệu chưa chấm bị tính là không liên quan; đặt `true` thì bỏ qua chúng (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval). Xem số tài liệu chưa chấm trong top k trước khi tin kết quả.",
+          why: "Tham số `ignore_unlabeled` của metric `precision` mặc định `false`, nên tài liệu chưa chấm bị tính là không liên quan; đặt `true` thì bỏ qua chúng (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval). Xem số tài liệu chưa chấm trong top k trước khi tin kết quả.",
         },
       ],
     },
