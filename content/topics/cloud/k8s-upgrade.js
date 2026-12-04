@@ -61,7 +61,7 @@ BK.topic({
         },
         {
           t: "**Nâng node theo đợt** — `kubectl drain`, nâng kubelet, khởi động lại kubelet, rồi `kubectl uncordon`.",
-          why: "Drain đi qua Eviction API nên tôn trọng PodDisruptionBudget; xem Chạy ổn định trên Kubernetes. Hướng dẫn kubeadm khuyên nâng một hoặc vài node một lúc để không tụt dưới capacity tối thiểu. Trên cloud thường thay node bằng node mới chạy bản mới.",
+          why: "Drain đi qua Eviction API nên tôn trọng PodDisruptionBudget; xem Chạy ổn định trên Kubernetes. Hướng dẫn kubeadm khuyên nâng một hoặc vài node một lúc để không tụt dưới capacity tối thiểu.",
         },
         {
           t: "**Nâng add-on và client** — CNI, CoreDNS, kube-proxy, autoscaler và `kubectl` lên bản khớp minor mới.",
@@ -70,11 +70,14 @@ BK.topic({
       ],
     },
     {
-      title: "Lệnh kubeadm cho một node",
-      intro: "Rút từ hướng dẫn nâng kubeadm 1.36 lên 1.37 trên Debian/Ubuntu; thay `x` bằng bản patch.",
+      title: "Lệnh kubeadm trên node control plane đầu tiên",
+      intro: "Rút từ hướng dẫn nâng kubeadm 1.36 lên 1.37 trên Debian/Ubuntu; thay `x` bằng bản patch. Node khác bỏ hai lệnh `upgrade plan` và `apply`.",
       code: {
         lang: "bash",
         lines: [
+          ["sudo apt-mark unhold kubeadm", "Cần bật repo pkgs.k8s.io của minor 1.37 trước"],
+          "sudo apt-get update && sudo apt-get install -y kubeadm='1.37.x-*'",
+          "sudo apt-mark hold kubeadm",
           ["sudo kubeadm upgrade plan", "Chỉ trên node control plane đầu: kiểm điều kiện, liệt kê version đích"],
           ["sudo kubeadm upgrade apply v1.37.x", "Node control plane đầu; node control plane khác dùng `kubeadm upgrade node`"],
           ["kubectl drain <node> --ignore-daemonsets", "Đuổi pod qua Eviction API, tôn trọng PDB"],
@@ -112,8 +115,8 @@ BK.topic({
           why: "Ba tín hiệu này có từ 1.19; metric có label `removed_release` cho biết bản nào gỡ (https://kubernetes.io/docs/reference/using-api/deprecation-policy/). Metric chỉ thấy request đã gửi, nên vẫn phải quét manifest trong Git. EKS upgrade insights quét việc gọi API deprecated trong cửa sổ 30 ngày.",
         },
         {
-          t: "**Object đã lưu không mất** khi version API bị gỡ; thứ hỏng là manifest, chart và client còn gọi version cũ.",
-          why: "Trang migration ghi rõ object đã lưu vẫn đọc được qua API mới, như Ingress chuyển sang `networking.k8s.io/v1`. `kubectl convert` đổi file sang version mới nhưng là plugin cài riêng và có thể điền giá trị mặc định chưa tối ưu.",
+          t: "**Object đã lưu không mất** khi resource có version thay thế; thứ hỏng là manifest, chart và client còn gọi version cũ.",
+          why: "Trang migration ghi object Ingress đã lưu vẫn đọc được qua `networking.k8s.io/v1`. Resource bị gỡ hẳn không có version thay thế, như PodSecurityPolicy, thì phải chuyển sang cơ chế khác trước khi nâng. `kubectl convert` đổi file sang version mới nhưng là plugin cài riêng và có thể điền giá trị mặc định chưa tối ưu.",
         },
         {
           t: "**Helm release** lưu manifest có API đã gỡ thì `helm upgrade` báo `current release manifest contains removed kubernetes api(s)`.",
@@ -126,7 +129,7 @@ BK.topic({
       points: [
         {
           t: "**Bỏ node lại quá lâu**: kubelet cũ hơn đủ 3 minor thì lần nâng control plane kế tiếp bị chặn.",
-          why: "Trang skew policy cảnh báo node lệch 3 minor thường xuyên phải được nâng trước khi nâng control plane. EKS còn chặt hơn: node managed và Fargate phải cùng minor với control plane trước khi nâng.",
+          why: "Trang skew policy cảnh báo node lệch 3 minor thường xuyên phải được nâng trước khi nâng control plane. EKS yêu cầu node managed và Fargate cùng minor với control plane trước khi nâng, dù cùng trang cũng nêu kubelet từ 1.25 được giữ lại tới ba minor.",
         },
         {
           t: "**Không ghi rõ mode kube-proxy**: bản sau có thể đổi mặc định từ iptables sang nftables.",
@@ -138,7 +141,7 @@ BK.topic({
         },
         {
           t: "**Node chỉ có cgroup v1**: kubelet 1.37 mặc định từ chối chạy.",
-          why: "Từ 1.37 cờ `FailCgroupV1` mặc định `true`, nên trên Linux kubelet chỉ hỗ trợ cgroup v2 nếu không cấu hình khác (https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/). Release notes là nơi bắt các thay đổi kiểu này trước khi nâng.",
+          why: "Ở 1.37 cờ `FailCgroupV1` mặc định `true`, nên trên Linux kubelet chỉ hỗ trợ cgroup v2 nếu không cấu hình khác (https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/). Release notes là nơi bắt các thay đổi kiểu này trước khi nâng.",
         },
       ],
     },
@@ -149,6 +152,6 @@ BK.topic({
   cards: [
     ["Cluster 1.35, muốn lên 1.37 trong một lần được không?", "Không. kube-apiserver không được bỏ qua minor, nên phải nâng 1.35 lên 1.36 rồi mới lên 1.37."],
     ["Vì sao nâng control plane trước node?", "kubelet được cũ hơn API server tới 3 minor nhưng không được mới hơn, nên node mới chạy trước sẽ vi phạm version skew."],
-    ["Version API bị gỡ thì object đang lưu trong cluster có mất không?", "Không, object vẫn đọc được qua version mới. Hỏng là manifest, Helm release và client còn gọi version cũ."],
+    ["Version API bị gỡ thì object đang lưu trong cluster có mất không?", "Không, nếu resource có version thay thế: object đọc được qua version mới. Hỏng là manifest, Helm release và client còn gọi version cũ."],
   ],
 });
