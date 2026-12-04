@@ -284,6 +284,7 @@
     "content/topics/cs/os-virtual-memory.js",
     "content/topics/cs/os-syscall-kernel-mode.js",
     "content/topics/cs/os-scheduling.js",
+    "content/topics/cs/os-containers-primitives.js",
     "content/topics/cs/code-memory-gc.js",
     "content/topics/cs/thr-io-vs-cpu-bound.js",
     "content/topics/cs/thr-thread-pool.js",
