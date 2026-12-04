@@ -54,7 +54,7 @@ BK.topic({
         },
         {
           t: "**Tech lead duyệt** — tech lead của service duyệt danh sách item và priority.",
-          why: "Checklist của Google SRE yêu cầu action item được tech lead của service xem và chấp thuận. Reviewer cũng hỏi bug fix có priority phù hợp chưa (https://sre.google/sre-book/postmortem-culture/).",
+          why: "Checklist của Google SRE yêu cầu action item được tech lead của service xem và chấp thuận (https://sre.google/workbook/postmortem-culture/). Reviewer cũng hỏi bug fix có priority phù hợp chưa (https://sre.google/sre-book/postmortem-culture/).",
         },
         {
           t: "**Mở bug P0 hoặc P1** — sự cố ảnh hưởng user phải có ít nhất một bug priority cao.",
@@ -73,22 +73,22 @@ BK.topic({
     {
       title: "Các chỉ số thời gian của sự cố",
       table: {
-        head: ["Chỉ số", "Đo khoảng nào", "Muốn giảm thì làm gì"],
+        head: ["Chỉ số", "Đo khoảng nào"],
         rows: [
           {
-            cells: ["MTTD", "Từ lúc lỗi xảy ra tới lúc bắt đầu sửa.", "Alert theo triệu chứng user thấy."],
+            cells: ["MTTD", "Từ lúc lỗi xảy ra tới lúc bắt đầu sửa."],
             why: "AWS định nghĩa MTTD là phần đầu của MTTR (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/understanding-availability.html). Alert theo burn rate: xem SLO & Alerting thực chiến.",
           },
           {
-            cells: ["MTTM", "Từ tác động đầu tiên tới khi hết tác động nặng.", "Có sẵn cách giảm thiểu như rollback, drain region."],
+            cells: ["MTTM", "Từ tác động đầu tiên tới khi hết tác động nặng."],
             why: "Báo cáo Incident Metrics in SRE định nghĩa mitigation là lúc không còn tác động nặng tới sản phẩm dù hệ thống có thể chưa khỏi hẳn (https://sre.google/resources/practices-and-processes/incident-metrics-in-sre/).",
           },
           {
-            cells: ["MTTR", "Từ tác động đầu tiên tới khi hệ thống chạy bình thường.", "Runbook, công cụ khôi phục đã diễn tập."],
+            cells: ["MTTR", "Từ tác động đầu tiên tới khi hệ thống chạy bình thường."],
             why: "Cùng báo cáo tính MTTR bằng thời điểm recovery trừ thời điểm tác động đầu tiên, lấy trung bình qua các sự cố. AWS đọc chữ R là repair hoặc recovery (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/understanding-availability.html), nên cần ghi rõ định nghĩa đang dùng.",
           },
           {
-            cells: ["MTBF", "Thời gian trung bình giữa hai lần hỏng.", "Đóng item prevent, giảm thay đổi rủi ro."],
+            cells: ["MTBF", "Thời gian trung bình giữa hai lần hỏng."],
             why: "AWS viết availability = MTBF / (MTBF + MTTR); tăng MTBF, giảm MTTD và MTTR là ba cách tăng availability (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/understanding-availability.html).",
           },
         ],
