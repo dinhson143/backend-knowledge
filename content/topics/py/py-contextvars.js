@@ -33,7 +33,7 @@ BK.topic({
       },
       {
         cells: ["`var.reset(token)`", "Trả biến về giá trị trước lần `set` tạo token.", "Token dùng một lần; từ 3.14 dùng được `with var.set(v):`."],
-        why: "Gọi lại token đã dùng ném `RuntimeError` (https://docs.python.org/3/library/contextvars.html). Đo trên 3.14.6: reset bằng token tạo trong Task khác ném `ValueError` \"created in a different Context\".",
+        why: "Docs: một token không reset được hai lần (https://docs.python.org/3/library/contextvars.html). Đo trên 3.14.6: dùng lại token ném `RuntimeError`; token tạo trong Task khác ném `ValueError` \"created in a different Context\".",
       },
       {
         cells: ["`copy_context()`", "Chụp bản copy context hiện tại.", "O(1), không phụ thuộc số biến."],
@@ -61,7 +61,7 @@ BK.topic({
         },
         {
           t: "**`await` giữ nguyên context** — coroutine được `await` chạy trong cùng context với coroutine gọi nó.",
-          why: "`await` không tạo Task mới nên không copy; hàm con đọc được giá trị và `set` của nó cũng thấy ở hàm cha. Chỉ `create_task`, `gather` với coroutine, `TaskGroup.create_task` mới copy.",
+          why: "`await` không tạo Task mới nên không copy; hàm con đọc được giá trị và `set` của nó cũng thấy ở hàm cha. Các API tạo Task như `create_task`, `TaskGroup.create_task`, `gather` với coroutine mới copy.",
         },
         {
           t: "**Task con nhận bản copy** — đọc được giá trị của cha, `set` trong task con không chảy ngược về cha.",
@@ -128,10 +128,6 @@ BK.topic({
         {
           t: "**Thread mới, `run_in_executor` và `executor.submit`** không mang context theo; `asyncio.to_thread` thì có.",
           why: "Docs `to_thread` nói context hiện tại được truyền sang thread (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). Đo từng cách và cách bọc `copy_context().run`: xem Context Propagation qua Async và Thread.",
-        },
-        {
-          t: "**Không dùng chung một `Context` cho hai task chạy song song** bằng `ctx.run`; mỗi lần cần bản copy riêng.",
-          why: "Vào một context đang được vào, kể cả từ thread khác, ném `RuntimeError` (https://docs.python.org/3/library/contextvars.html). Truyền cùng `ctx` vào `create_task(context=)` thì không lỗi nhưng các Task thấy `set` của nhau.",
         },
         {
           t: "**`ContextVar` không thay cho tham số hàm**; chỉ dùng cho dữ liệu cắt ngang như request id, trace, locale.",
