@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-security", "secrets-management"],
   tldr: {
     t: "Secret gốc nằm ở **secret store** ngoài cluster. **External Secrets Operator** chép nó thành Kubernetes Secret; **Secrets Store CSI Driver** mount thẳng thành file. Xoay vòng không restart chỉ được khi app đọc file.",
-    why: "Kubernetes Secret mặc định lưu không mã hoá trong etcd; ai tạo được Pod trong namespace là đọc được mọi Secret ở đó (https://kubernetes.io/docs/concepts/configuration/secret/). Hai công cụ giữ bản gốc ở store có audit và xoay vòng. Nguyên tắc cấp và xoay secret nói chung xem Secrets & Key Management.",
+    why: "Kubernetes Secret mặc định lưu không mã hoá trong etcd (https://kubernetes.io/docs/concepts/configuration/secret/). Hai công cụ giữ bản gốc ở store có audit và xoay vòng. Nguyên tắc cấp và xoay secret nói chung xem Secrets & Key Management.",
   },
   story: {
     problem: "Mật khẩu DB nằm trong Secret YAML commit lên Git, đổi một lần phải sửa tay ở mọi cluster.",
@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["**Secrets Store CSI Driver**", "File trên volume `tmpfs` của pod; không cần object Secret.", "Không muốn bản sao secret nằm trong etcd."],
-            why: "Khi pod khởi động, driver gọi provider qua gRPC để lấy secret theo `SecretProviderClass`, rồi mount dạng `tmpfs` (https://secrets-store-csi-driver.sigs.k8s.io/concepts). CSI (Container Storage Interface) là chuẩn plugin volume. Đồng bộ ngược thành Kubernetes Secret là tính năng alpha tuỳ chọn (https://secrets-store-csi-driver.sigs.k8s.io/introduction).",
+            why: "Khi pod khởi động, driver gọi provider qua gRPC để lấy secret theo `SecretProviderClass`, rồi mount dạng `tmpfs` trên Linux; trên Windows secret được ghi xuống filesystem của node (https://secrets-store-csi-driver.sigs.k8s.io/concepts). CSI (Container Storage Interface) là chuẩn plugin volume. Đồng bộ ngược thành Kubernetes Secret là tính năng alpha tuỳ chọn (https://secrets-store-csi-driver.sigs.k8s.io/introduction).",
           },
         ],
       },
@@ -55,7 +55,7 @@ BK.topic({
           },
           {
             cells: ["Volume của CSI Driver", "Chỉ đổi khi bật auto rotation.", "Bật `--enable-secret-rotation`; app theo dõi file."],
-            why: "Rotation là tính năng alpha, tắt mặc định; `--rotation-poll-interval` mặc định `2m` (https://secrets-store-csi-driver.sigs.k8s.io/topics/secret-auto-rotation).",
+            why: "Rotation là tính năng alpha, tắt mặc định. Driver lấy lại secret khi kubelet gọi republish volume; `--rotation-poll-interval` (mặc định `2m`) là khoảng tối thiểu giữa hai lần xoay (https://secrets-store-csi-driver.sigs.k8s.io/topics/secret-auto-rotation).",
           },
         ],
       },
@@ -65,7 +65,7 @@ BK.topic({
       points: [
         {
           t: "**Quyền tạo Pod lộ Secret**: ai tạo được Deployment trong namespace là mount được mọi Secret ở đó.",
-          why: "Tài liệu Kubernetes nêu cả quyền gián tiếp như tạo Deployment (https://kubernetes.io/docs/concepts/configuration/secret/). Vì vậy tách namespace theo nhóm quyền, và RBAC `get` trên Secret chỉ cấp cho đúng ServiceAccount cần.",
+          why: "Tài liệu Kubernetes nêu cả quyền gián tiếp như tạo Deployment (https://kubernetes.io/docs/concepts/configuration/secret/). Quyền `list` hoặc `watch` Secret cũng đọc được mọi Secret trong namespace. Vì vậy tách namespace theo nhóm quyền, và chỉ cấp quyền trên Secret cho đúng ServiceAccount cần.",
         },
         {
           t: "**ESO `creationPolicy` mặc định `Owner`**: xoá `ExternalSecret` là xoá luôn Secret, pod đang dùng sẽ hỏng ở lần khởi động sau.",
@@ -88,7 +88,7 @@ BK.topic({
   cards: [
     [
       "ESO và Secrets Store CSI Driver khác nhau chỗ nào?",
-      "ESO tạo Kubernetes Secret trong etcd và cập nhật theo chu kỳ. CSI Driver mount secret thành file `tmpfs` lúc pod khởi động, không cần object Secret.",
+      "ESO tạo Kubernetes Secret trong etcd và cập nhật theo chu kỳ. CSI Driver mount secret thành file (`tmpfs` trên Linux) lúc pod khởi động, không cần object Secret.",
     ],
     [
       "Đã xoay mật khẩu trong store mà app vẫn dùng mật khẩu cũ. Vì sao?",
