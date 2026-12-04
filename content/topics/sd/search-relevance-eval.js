@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Đo offline** — chạy bộ query trên bản cũ và bản mới, so metric trên cùng judgment list.",
-          why: "Với metric `precision`, tài liệu chưa chấm lọt top k bị tính là không liên quan khi `ignore_unlabeled` là `false`, giá trị mặc định (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval, https://github.com/elastic/elasticsearch/blob/main/modules/rank-eval/src/main/java/org/elasticsearch/index/rankeval/PrecisionAtK.java). Đổi ranking nhiều thì phải chấm thêm tài liệu mới lên top.",
+          why: "Với metric `precision`, tài liệu chưa chấm lọt top k bị tính là không liên quan khi `ignore_unlabeled` là `false`, giá trị mặc định (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-rank-eval). Đổi ranking nhiều thì phải chấm thêm tài liệu mới lên top.",
         },
         {
           t: "**Đo độ lệch so với production** — kết quả gần như trùng thì khỏi thử nghiệm; lệch nhiều thì xem kỹ query lệch nhất.",
@@ -61,7 +61,7 @@ BK.topic({
           },
           {
             cells: ["NDCG@k", "Tổng điểm liên quan giảm dần theo vị trí, chia cho bản xếp lý tưởng.", "Quan hệ giữa các tài liệu cùng danh sách.", "Thang điểm nhiều mức, cần thứ tự tốt."],
-            why: "Elasticsearch tính gain `2^rating - 1` chia `log2(rank + 1)`, `k` mặc định 10; bật `normalize` thì chia cho DCG của top k lý tưởng lấy từ judgment list (https://github.com/elastic/elasticsearch/blob/main/modules/rank-eval/src/main/java/org/elasticsearch/index/rankeval/DiscountedCumulativeGain.java).",
+            why: "`k` mặc định 10, `normalize` mặc định `false` (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-rank-eval). Mã nguồn Elasticsearch tính gain `2^rating - 1` chia `log2(rank + 1)`; bật `normalize` thì chia cho DCG của top k lý tưởng lấy từ judgment list (https://github.com/elastic/elasticsearch/blob/main/modules/rank-eval/src/main/java/org/elasticsearch/index/rankeval/DiscountedCumulativeGain.java).",
           },
           {
             cells: ["ERR", "Kỳ vọng 1 / vị trí user dừng đọc.", "Nhu cầu cần nhiều kết quả cùng lúc.", "Câu hỏi có một đáp án, query điều hướng."],
@@ -102,7 +102,7 @@ BK.topic({
     },
     {
       title: "Learning to rank ở mức khái niệm",
-      intro: "Bốn bước đưa model học máy vào xếp hạng. Model chỉ xếp lại vài trăm kết quả đầu, không thay index.",
+      intro: "Bốn bước đưa model học máy vào xếp hạng. Model chỉ xếp lại top N kết quả đầu, không thay index.",
       flow: true,
       points: [
         {
@@ -140,7 +140,7 @@ BK.topic({
         },
         {
           t: "**Judgment list cũ dần**: ranking mới đưa tài liệu chưa chấm lên top, metric bị kéo xuống oan.",
-          why: "Tham số `ignore_unlabeled` của metric `precision` mặc định `false`, nên tài liệu chưa chấm bị tính là không liên quan; đặt `true` thì bỏ qua chúng (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval). Xem số tài liệu chưa chấm trong top k trước khi tin kết quả.",
+          why: "Tham số `ignore_unlabeled` của metric `precision` mặc định `false`, nên tài liệu chưa chấm bị tính là không liên quan; đặt `true` thì bỏ qua chúng (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-rank-eval). Xem số tài liệu chưa chấm trong top k trước khi tin kết quả.",
         },
       ],
     },

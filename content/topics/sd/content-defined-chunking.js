@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Chunk cố định", "Mỗi N byte một chunk.", "Mọi chunk sau chỗ chèn đổi hash.", "Dropbox `content_hash` chia block 4 MB."],
-            why: "Dropbox tính `content_hash` bằng cách chia file thành block 4 MB, SHA-256 từng block rồi SHA-256 chuỗi hash ghép lại (https://www.dropbox.com/developers/reference/content-hash). Borg cũng có chunker `fixed`, cắt ở các offset cách đều, ví dụ mỗi 4 MiB (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).",
+            why: "Dropbox tính `content_hash` bằng cách chia file thành block 4 MB, SHA-256 từng block rồi SHA-256 chuỗi hash ghép lại (https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/content-hash). Borg cũng có chunker `fixed`, cắt ở các offset cách đều, ví dụ mỗi 4 MiB (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).",
           },
           {
             cells: ["Content-defined chunking", "Nơi rolling hash của cửa sổ byte thoả điều kiện.", "Thường chỉ một, hai chunk đổi.", "LBFS, restic, Borg."],
@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Chỉ gửi chunk chưa có** — client gửi danh sách id, server trả id thiếu; phiên bản file là manifest các id theo thứ tự.",
-          why: "LBFS có RPC `GETHASH` trả danh sách hash chunk và `CONDWRITE` gửi hash thay vì dữ liệu; server thiếu chunk thì trả `HASHNOTFOUND` để client gửi byte (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). Upload phần thiếu có thể dùng multipart. Xem Resumable upload và presigned URL.",
+          why: "Khi ghi, LBFS gửi `CONDWRITE` mang hash thay vì dữ liệu; server thiếu chunk thì trả `HASHNOTFOUND` để client gửi byte. Khi đọc, `GETHASH` trả danh sách hash để client chỉ tải chunk chưa có (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). Upload phần thiếu có thể dùng multipart. Xem Resumable upload và presigned URL.",
         },
       ],
     },
