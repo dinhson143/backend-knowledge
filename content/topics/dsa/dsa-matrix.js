@@ -192,7 +192,6 @@ BK.topic({
   ],
   tips: [
     "Chạy tay với ma trận 1 × 3 và 3 × 1 trước khi nói xong, vì xoắn ốc và đường chéo hay sai ở đó.",
-    "Nói cách đánh dấu đã thăm trước khi code BFS: sửa tại chỗ hay dùng mảng `seen` riêng.",
   ],
   cards: [
     ["Xoay ma trận vuông 90° chiều kim đồng hồ tại chỗ thế nào?", "Transpose qua đường chéo chính, rồi đảo từng hàng."],
