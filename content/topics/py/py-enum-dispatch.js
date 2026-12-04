@@ -33,8 +33,8 @@ BK.topic({
         why: "`__str__()` và `__format__()` là của `str`, nên f-string in ra giá trị; `auto()` sinh tên member viết thường (https://docs.python.org/3/library/enum.html). Chạy thử: `json.dumps` ghi ra giá trị vì member là instance của `str`.",
       },
       {
-        cells: ["`Flag`, `IntFlag`", "`IntFlag` là `int`", "Tổ hợp như `Perm.R|W`", "`IntFlag`: `True`"],
-        why: "Member hỗ trợ `&`, `|`, `^`, `~` và kết quả vẫn là member, hợp cho quyền đọc, ghi, chạy (https://docs.python.org/3/library/enum.html).",
+        cells: ["`Flag`, `IntFlag`", "`IntFlag` là `int`", "`Flag`: `Perm.R|W`; `IntFlag`: số như `3`", "`IntFlag`: `True`"],
+        why: "Member hỗ trợ `&`, `|`, `^`, `~` và kết quả vẫn là member, hợp cho quyền đọc, ghi, chạy (https://docs.python.org/3/library/enum.html). Như `IntEnum`, từ 3.11 `str()` của `IntFlag` in ra số.",
       },
     ],
   },
