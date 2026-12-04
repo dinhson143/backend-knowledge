@@ -99,6 +99,7 @@
     "content/topics/sd/prod-leak-hunting.js",
     "content/topics/sd/incident-response.js",
     "content/topics/sd/incident-communication.js",
+    "content/topics/sd/postmortem-followup.js",
     "content/topics/sd/chaos-engineering.js",
     "content/topics/sd/backup-strategy.js",
     "content/topics/sd/dr-drill.js",
