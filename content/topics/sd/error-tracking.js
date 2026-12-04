@@ -20,7 +20,7 @@ BK.topic({
       ["Đơn vị", "Mỗi dòng log là một bản ghi riêng.", "Mỗi issue gom mọi event cùng fingerprint."],
       {
         cells: ["Ngữ cảnh", "Chỉ có các trường bạn tự ghi.", "Stack trace, release, environment, request và breadcrumb."],
-        why: "SDK tự gắn `release` và `environment`; Python SDK lấy `release` từ biến `SENTRY_RELEASE` hoặc tự suy ra commit SHA, `environment` mặc định `production` (https://docs.sentry.io/platforms/python/configuration/options/).",
+        why: "SDK tự gắn `release` và `environment`; Python SDK lấy `release` từ biến `SENTRY_RELEASE` hoặc tự suy ra commit SHA, `environment` mặc định `production` (https://docs.sentry.io/platforms/python/configuration/options/). Breadcrumb là chuỗi sự kiện xảy ra trước lỗi, giống log nhưng có cấu trúc (https://docs.sentry.io/platforms/python/enriching-events/breadcrumbs/).",
       },
       {
         cells: ["Vòng đời", "Không có trạng thái; lỗi cũ và mới trông như nhau.", "Issue có trạng thái New, Resolved, Regressed, Archived."],
@@ -71,7 +71,7 @@ BK.topic({
           },
           {
             cells: ["Hai issue cũ thực ra là một bug.", "Merge issue trên giao diện.", "Cùng lỗi timeout ở hai đường gọi."],
-            why: "Fingerprint rule, stack trace rule và SDK fingerprint chỉ áp cho event mới, không sửa issue đã tạo; merge là cách duy nhất gộp issue có sẵn (https://docs.sentry.io/concepts/data-management/event-grouping/).",
+            why: "Fingerprint rule, stack trace rule và SDK fingerprint chỉ áp cho event mới, không sửa issue đã tạo; muốn gộp issue có sẵn thì merge trên giao diện (https://docs.sentry.io/concepts/data-management/event-grouping/).",
           },
           {
             cells: ["Decorator thêm frame làm đổi issue.", "Ẩn frame không liên quan khỏi stack trace.", "Python: biến cục bộ `__traceback_hide__ = True`."],
@@ -141,11 +141,11 @@ BK.topic({
         },
         {
           t: "**JavaScript minify cần source map**, nếu không stack trace không đọc được và gom issue sai.",
-          why: "Code minify phá hỏng cách gom theo stack trace (https://docs.sentry.io/concepts/data-management/event-grouping/). Bản build chèn cùng một **Debug ID** vào file JS và source map, nên event tự khớp đúng source map; artifact không được dùng trong 90 ngày thì hết hạn (https://docs.sentry.io/platforms/javascript/sourcemaps/troubleshooting_js/debug-ids/).",
+          why: "Code minify phá hỏng cách gom theo stack trace (https://docs.sentry.io/concepts/data-management/event-grouping/). Công cụ upload chèn cùng một **Debug ID** vào file JS và source map, nên event tự khớp đúng source map; artifact không được dùng trong 90 ngày thì hết hạn (https://docs.sentry.io/platforms/javascript/sourcemaps/troubleshooting_js/debug-ids/).",
         },
         {
           t: "**Upload source map lúc build, không deploy chúng lên web công khai.**",
-          why: "Plugin webpack của Sentry tự đặt `hidden-source-map`, upload rồi xoá source map khỏi thư mục build khi có auth token (https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/webpack/). Source map công khai để lộ mã nguồn gốc cho mọi người; đây là suy luận, không phải câu trích tài liệu.",
+          why: "Khi chưa đặt `devtool`, plugin webpack của Sentry tự đặt `hidden-source-map`, upload rồi xoá source map khỏi thư mục build, nếu có auth token (https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/webpack/). Source map công khai để lộ mã nguồn gốc cho mọi người; đây là suy luận, không phải câu trích tài liệu.",
         },
       ],
     },
@@ -157,7 +157,7 @@ BK.topic({
   cards: [
     [
       "Vì sao bundle JS minify làm gom issue sai?",
-      "Fingerprint mặc định dựa trên frame của stack trace; tên hàm và dòng minify vô nghĩa và đổi theo mỗi bản build. Upload source map để khôi phục frame gốc.",
+      "Fingerprint mặc định dựa trên frame của stack trace, và Sentry ghi rõ code minify phá cách gom này. Upload source map để khôi phục frame gốc.",
     ],
     [
       "Vì sao số crash event không khớp số session crashed?",

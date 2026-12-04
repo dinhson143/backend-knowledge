@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Sang trace và log** — bấm điểm chậm để mở trace, rồi lọc log theo `trace_id`.",
-          why: "Data link mở hệ khác với giá trị của điểm được bấm. Exemplar nối histogram với trace; xem Distributed Tracing chuyên sâu.",
+          why: "Grafana có ba loại link: dashboard link, panel link và data link (https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/manage-dashboard-links/). Exemplar nối histogram với trace. Xem Distributed Tracing chuyên sâu.",
         },
       ],
     },

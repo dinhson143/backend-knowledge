@@ -6,8 +6,8 @@ BK.topic({
   goal: "Ghép node_exporter, kube-state-metrics, cAdvisor và chọn alert hạ tầng đáng đặt",
   needs: ["k8s-rightsizing", "slo-alerting"],
   tldr: {
-    t: "Monitoring Kubernetes cần ba nguồn: **node_exporter** đo máy, **cAdvisor** trong kubelet đo container, **kube-state-metrics** đo trạng thái object. Page theo triệu chứng của service; alert hạ tầng phần lớn là ticket.",
-    why: "Mỗi nguồn trả lời một câu khác nhau: máy còn tài nguyên không, container dùng bao nhiêu, object có đạt trạng thái mong muốn không. Thiếu một nguồn thì có câu không trả lời được. SRE book khuyên page theo triệu chứng, còn nguyên nhân chỉ khi chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/).",
+    t: "Monitoring Kubernetes cần bốn nguồn: **node_exporter** đo máy, cAdvisor trong kubelet đo container, **kube-state-metrics** đo trạng thái object, control plane đo chính Kubernetes. Page theo triệu chứng; alert hạ tầng phần lớn là ticket.",
+    why: "Mỗi nguồn trả lời một câu khác nhau: máy còn tài nguyên không, container dùng bao nhiêu, object có đạt trạng thái mong muốn không, API server có chậm không. Thiếu một nguồn thì có câu không trả lời được. SRE book khuyên page theo triệu chứng, còn nguyên nhân chỉ khi chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/).",
   },
   story: {
     problem: "Dashboard CPU node xanh nhưng một Deployment chỉ còn 1 trên 3 pod Ready từ hai giờ trước mà không ai biết.",
@@ -38,7 +38,7 @@ BK.topic({
   points: [
     {
       t: "**metrics-server chỉ phục vụ autoscaling** và `kubectl top`, không phải nguồn cho hệ monitoring.",
-      why: "README ghi rõ không dùng metrics-server để chuyển metric sang hệ monitoring; cần thì scrape thẳng `/metrics/resource` của kubelet. Nó lấy số mỗi 15 giây và chỉ giữ giá trị mới nhất trong RAM (https://github.com/kubernetes-sigs/metrics-server, https://github.com/kubernetes/kube-state-metrics).",
+      why: "README ghi rõ không dùng metrics-server để chuyển metric sang hệ monitoring; cần thì scrape thẳng `/metrics/resource` của kubelet. Nó lấy số mỗi 15 giây và chỉ giữ giá trị mới nhất trong RAM (https://github.com/kubernetes-sigs/metrics-server, https://github.com/kubernetes/kube-state-metrics). `kubectl top` đọc Metrics API do metrics-server cung cấp (https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/).",
     },
     {
       t: "**Join theo label** để nối usage của cAdvisor với request, limit, owner từ kube-state-metrics.",
@@ -46,13 +46,13 @@ BK.topic({
     },
     {
       t: "**Giám sát chính hệ monitoring**: alert khi target scrape chết hoặc Prometheus không gửi được alert.",
-      why: "Exporter chết thì metric biến mất, và rule dựa trên metric đó im lặng thay vì kêu. Metric `up` bằng 0 khi scrape thất bại. Đường alert end-to-end: xem SLO & Alerting thực chiến.",
+      why: "Exporter chết thì metric biến mất, và rule dựa trên metric đó im lặng thay vì kêu. Metric `up` bằng 0 khi scrape thất bại (https://prometheus.io/docs/concepts/jobs_instances/). Đường alert end-to-end: xem SLO & Alerting thực chiến.",
     },
   ],
   sections: [
     {
       title: "Alert hạ tầng đáng đặt",
-      intro: "Tên và điều kiện lấy từ kubernetes-mixin và node-mixin, bộ rule mà kube-prometheus dùng.",
+      intro: "Tên, điều kiện và mức lấy từ kubernetes-mixin và node-mixin, hai bộ rule cộng đồng.",
       table: {
         head: ["Alert", "Điều kiện", "Mức mặc định"],
         rows: [
@@ -61,7 +61,7 @@ BK.topic({
             why: "Dựa trên `kube_pod_container_status_waiting_reason{reason=\"CrashLoopBackOff\"}` của KSM (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Cách chẩn đoán: xem Debugging pod trên Kubernetes.",
           },
           {
-            cells: ["`KubeDeploymentReplicasMismatch`", "Số replica sẵn sàng khác số mong muốn trong 15 phút.", "`warning`"],
+            cells: ["`KubeDeploymentReplicasMismatch`", "Replica available ít hơn spec và rollout không tiến triển, kéo dài 15 phút.", "`warning`"],
             why: "Bắt đúng ca rollout kẹt hoặc pod Pending mà CPU node không cho thấy. Cùng nhóm có `KubeDeploymentRolloutStuck`, `KubeStatefulSetReplicasMismatch`, `KubeHpaReplicasMismatch` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet).",
           },
           {
@@ -78,7 +78,7 @@ BK.topic({
           },
           {
             cells: ["`KubePersistentVolumeFillingUp`", "Volume còn dưới 15% và dự báo đầy trong 4 ngày.", "`warning`; `critical` khi còn dưới 3%."],
-            why: "Dựa trên `kubelet_volume_stats_available_bytes`, cửa sổ dự báo 6 giờ (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/storage_alerts.libsonnet). Database trên PV đầy đĩa là sự cố mất ghi, nên alert này đáng page sớm.",
+            why: "Dựa trên `kubelet_volume_stats_available_bytes`, cửa sổ dự báo 6 giờ (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/storage_alerts.libsonnet). Suy luận, không phải câu trích: PV chứa database đầy thì ghi thất bại, nên cân nhắc nâng alert này lên page.",
           },
           {
             cells: ["`CPUThrottlingHigh`", "Container bị throttle trên 25% số chu kỳ CFS trong 15 phút.", "`info`"],
@@ -91,26 +91,22 @@ BK.topic({
       title: "Chọn mức page cho alert hạ tầng",
       points: [
         {
-          t: "**Page khi user bị ảnh hưởng** — user đã hoặc sắp gặp lỗi: SLO burn rate, đĩa database sắp đầy, quá nửa node NotReady.",
+          t: "**Page khi user bị ảnh hưởng** — user đã hoặc sắp gặp lỗi: SLO burn rate tăng, đĩa database sắp đầy.",
           why: "Một node NotReady thường chỉ làm pod bị dời sang node khác; đây là suy luận, không phải câu trích tài liệu. SRE book: chỉ lo nguyên nhân khi nó rất chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/).",
         },
         {
           t: "**Ticket cho lệch kéo dài** — replica mismatch, pod crash loop ở service có dư replica.",
-          why: "Các rule này cần người xem trong giờ làm việc, không cần đánh thức ai. Mức `warning` và `info` của mixin ứng với hướng này; tự nâng lên page cho workload quan trọng.",
+          why: "Suy luận: các rule này cần người xem trong giờ làm việc, không cần đánh thức ai. Mỗi alert của prometheus-operator có runbook công khai tại runbooks.prometheus-operator.dev. Xem On-call, runbook & Toil. Mức `warning` và `info` của mixin ứng với hướng này; tự nâng lên page cho workload quan trọng.",
         },
         {
           t: "**Dùng `for` và cửa sổ dài** để rule không kêu khi pod restart một lần hay rollout bình thường.",
           why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Rollout đổi số replica trong vài phút, nên cửa sổ ngắn biến mỗi deploy thành một alert.",
         },
-        {
-          t: "**Mỗi alert gắn runbook** ghi cách kiểm, cách giảm thiểu, khi nào leo thang.",
-          why: "Bộ rule của prometheus-operator có runbook công khai cho từng alert tại runbooks.prometheus-operator.dev; đội nên viết thêm phần riêng của cluster mình. Xem On-call, runbook & Toil.",
-        },
       ],
     },
   ],
   tips: [
-    "Hỏi monitoring Kubernetes thì kể ba nguồn metric, rồi nói page theo SLO, alert hạ tầng phần lớn là ticket.",
+    "Hỏi monitoring Kubernetes thì kể bốn nguồn metric, rồi nói page theo SLO, alert hạ tầng phần lớn là ticket.",
     "Nhắc metrics-server chỉ cho HPA và `kubectl top`; hệ monitoring scrape kubelet, node_exporter và kube-state-metrics.",
   ],
   cards: [
