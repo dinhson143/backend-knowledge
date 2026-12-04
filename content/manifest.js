@@ -212,6 +212,7 @@
     "content/topics/beh/beh-self-intro.js",
     "content/topics/beh/beh-senior-signals.js",
     "content/topics/beh/beh-hiring-manager.js",
+    "content/topics/beh/beh-online-followup.js",
     "content/topics/beh/beh-offer-negotiation.js",
     "content/topics/beh/beh-influence-disagreement.js",
     "content/topics/beh/beh-prioritization.js",
