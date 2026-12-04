@@ -38,6 +38,7 @@
     "content/topics/sd/erasure-coding-durability.js",
     "content/topics/sd/pattern-blobs.js",
     "content/topics/sd/upload-resumable.js",
+    "content/topics/sd/content-defined-chunking.js",
     "content/topics/sd/search.js",
     "content/topics/sd/typeahead-system.js",
     "content/topics/sd/pattern-proximity.js",
