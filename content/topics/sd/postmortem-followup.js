@@ -58,15 +58,15 @@ BK.topic({
         },
         {
           t: "**Mở bug P0 hoặc P1** — sự cố ảnh hưởng user phải có ít nhất một bug priority cao.",
-          why: "Đây là quy định của Ben Treynor Sloss, ngoại lệ do ông tự duyệt (https://sre.google/workbook/postmortem-culture/). Error budget policy có ngưỡng tương tự: xem SLO & Alerting thực chiến.",
+          why: "Đây là quy định của Ben Treynor Sloss, ngoại lệ rất ít và do ông tự xem xét (https://sre.google/workbook/postmortem-culture/). Error budget policy có ngưỡng tương tự: xem SLO & Alerting thực chiến.",
         },
         {
-          t: "**Theo dõi tới khi đóng** — dashboard hoặc burndown hiện item mở theo team và tuổi item.",
-          why: "Google dùng công cụ theo dõi việc đóng item và tổ chức tuần FixIt hai lần mỗi năm cho việc đóng item. Chỉ thưởng việc viết postmortem mà không thưởng đóng item thì item mở tích tụ (https://sre.google/workbook/postmortem-culture/).",
+          t: "**Theo dõi tới khi đóng** — dashboard hiện các item còn mở của từng postmortem.",
+          why: "Item nằm trong bug tracker chung nên Google theo dõi được việc đóng item của từng postmortem. Tuần FixIt hai lần mỗi năm thưởng nhỏ cho người đóng nhiều item nhất. Chỉ thưởng việc viết postmortem mà không thưởng đóng item thì item mở tích tụ (https://sre.google/workbook/postmortem-culture/).",
         },
         {
           t: "**Hỏi lại khi sự cố lặp** — item đóng có quá chậm không, có ghi đúng item không.",
-          why: "Đây là hai câu hỏi Google SRE gợi ý khi gặp sự cố lặp lại. Ví dụ trong sách: item của postmortem cũ giảm mạnh blast radius của sự cố tương tự ba năm sau (https://sre.google/workbook/postmortem-culture/).",
+          why: "Đây là hai trong năm câu hỏi Google SRE gợi ý khi gặp sự cố lặp lại. Ví dụ trong sách: item của postmortem cũ giảm mạnh blast radius của sự cố tương tự ba năm sau (https://sre.google/workbook/postmortem-culture/).",
         },
       ],
     },
@@ -89,7 +89,7 @@ BK.topic({
           },
           {
             cells: ["MTBF", "Thời gian trung bình giữa hai lần hỏng."],
-            why: "AWS viết availability = MTBF / (MTBF + MTTR); tăng MTBF, giảm MTTD và MTTR là ba cách tăng availability (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/understanding-availability.html).",
+            why: "Tăng MTBF, giảm MTTD và MTTR là ba cách AWS nêu để tăng availability (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/understanding-availability.html). Công thức availability: xem High Availability & Redundancy.",
           },
         ],
       },
