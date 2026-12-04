@@ -216,6 +216,7 @@
     "content/topics/beh/beh-influence-disagreement.js",
     "content/topics/beh/beh-prioritization.js",
     "content/topics/beh/beh-failure-stories.js",
+    "content/topics/beh/beh-leaving-gaps.js",
     "content/topics/cloud/container-basics.js",
     "content/topics/cloud/dockerfile.js",
     "content/topics/cloud/k8s-core.js",
