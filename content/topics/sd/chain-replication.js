@@ -94,7 +94,7 @@ BK.topic({
     "Hệ đọc nhiều cần strong consistency thì nêu chain replication hoặc CRAQ, và nói rõ ghi chậm hơn vì đi nối tiếp.",
     {
       t: "Nhắc chuỗi không tự chọn head mới: cần dịch vụ chạy consensus đổi cấu hình.",
-      why: "Chain replication giả định node fail-stop và không xử lý network partition; quyết định ai là head, tail nằm ở master. Xem Consensus & Leader Election.",
+      why: "Chain replication giả định node fail-stop và không chạy tiếp êm khi mạng bị chia cắt; quyết định ai là head, tail nằm ở master. Xem Consensus & Leader Election.",
     },
   ],
   cards: [
