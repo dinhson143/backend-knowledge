@@ -221,6 +221,7 @@
     "content/topics/cloud/container-basics.js",
     "content/topics/cloud/dockerfile.js",
     "content/topics/cloud/k8s-core.js",
+    "content/topics/cloud/k8s-networking.js",
     "content/topics/cloud/ecs.js",
     "content/topics/cloud/eks.js",
     "content/topics/cloud/ecs-vs-eks.js",
