@@ -56,7 +56,7 @@ BK.topic({
         },
         {
           t: "**Chunking** — S3 multipart upload chia file, upload song song, part lỗi chỉ retry part đó.",
-          why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu. Part 100MB thì chỉ mất một part.",
+          why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu. Part 100MB thì chỉ mất một part. Xem Content-Defined Chunking & Dedup khi cần dedup và delta sync.",
         },
         {
           t: "**Chốt upload** — metadata ở trạng thái chờ, chỉ chuyển sang sẵn sàng khi S3 báo object đã được tạo.",
