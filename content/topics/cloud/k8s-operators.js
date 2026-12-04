@@ -49,7 +49,7 @@ BK.topic({
           },
           {
             cells: ["`x-kubernetes-validations`", "Luật kiểm tra viết bằng CEL, chạy ngay trong API server."],
-            why: "CEL (Common Expression Language) là ngôn ngữ biểu thức nhỏ, chạy ngay trong API server. Validation rules stable từ 1.29, thay được nhiều webhook validate đơn giản.",
+            why: "CEL (Common Expression Language) là ngôn ngữ biểu thức nhỏ. Validation rules stable từ 1.29, thay được nhiều webhook validate đơn giản.",
           },
           {
             cells: ["`subresources.status`", "Tách endpoint `/status`: người dùng ghi `spec`, controller ghi `status`."],
@@ -137,7 +137,7 @@ BK.topic({
         },
         {
           t: "**Trả kết quả** — lỗi hoặc cần kiểm lại sau thì requeue; xong thì chờ thay đổi kế tiếp.",
-          why: "Kết quả rỗng và không lỗi nghĩa là không cần chạy lại cho tới khi có gì đổi. Controller định kỳ như HPA thì requeue theo thời gian.",
+          why: "Kết quả rỗng và không lỗi nghĩa là không cần chạy lại cho tới khi có gì đổi (https://book.kubebuilder.io/cronjob-tutorial/controller-overview). Muốn kiểm lại theo lịch thì trả `RequeueAfter`.",
         },
       ],
     },
@@ -154,7 +154,7 @@ BK.topic({
         },
         {
           t: "**Lưu dữ liệu app vào CR**: custom resource nằm trong etcd, chiếm chỗ như ConfigMap.",
-          why: "Tài liệu Kubernetes khuyên không dùng custom resource để lưu dữ liệu ứng dụng, người dùng hay monitoring; tạo quá nhiều có thể làm quá tải storage của API server.",
+          why: "Tài liệu Kubernetes khuyên không dùng custom resource để lưu dữ liệu ứng dụng, người dùng hay monitoring; tạo quá nhiều có thể làm quá tải storage của API server (https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/).",
         },
         {
           t: "**Xoá CRD** là xoá luôn mọi custom object của loại đó.",

@@ -131,7 +131,7 @@ BK.topic({
         },
         {
           t: "**Webhook chết thì chặn ghi**: `failurePolicy` mặc định `Fail` nên mọi request ghi khớp luật bị từ chối.",
-          why: "Chạy policy engine nhiều replica sau Service, timeout nhỏ. `timeoutSeconds` nằm trong 1–30 giây, mặc định 10 giây (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Tài liệu khuyên mutating webhook “fail open” bằng `Ignore` và để validating kiểm trạng thái cuối.",
+          why: "Chạy policy engine nhiều replica sau Service, timeout nhỏ. `timeoutSeconds` nằm trong 1–30 giây, mặc định 10 giây (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Trang good practices khuyên mutating webhook “fail open” bằng `Ignore` và để validating kiểm trạng thái cuối (https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/).",
         },
         {
           t: "**Loại trừ `kube-system` và namespace của chính webhook** để webhook không tự chặn mình.",
