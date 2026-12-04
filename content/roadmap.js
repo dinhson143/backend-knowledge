@@ -92,13 +92,13 @@ window.ROADMAP = [
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
       { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-str-bytes", "py-data-model", "py-scope-closures", "py-function-signatures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-exceptions", "py-pitfalls"] },
-      { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms"] },
+      { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms", "py-regex"] },
       { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-enum-dispatch", "py-typing", "py-typing-generics", "py-type-narrowing", "py-metaprogramming"] },
       { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc", "py-cpython-execution", "py-import-system"] },
-      { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-async-iterators", "py-asyncio-pitfalls", "py-asyncio-queue-streams", "py-subinterpreters"] },
+      { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-async-iterators", "py-asyncio-pitfalls", "py-asyncio-queue-streams", "py-contextvars", "py-subinterpreters"] },
       { id: "py.tooling", title: "Packaging & Testing", topics: ["py-packaging-env", "py-docker-image", "py-pytest", "py-code-quality"] },
       { id: "py.perf", title: "Hiệu năng", topics: ["py-profiling", "py-performance"] },
-      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-pydantic", "py-fastapi", "py-http-client", "py-subprocess", "py-logging-config", "py-settings", "py-django", "py-sqlalchemy", "py-task-queues", "py-celery-ops"] },
+      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-pydantic", "py-fastapi", "py-http-client", "py-subprocess", "py-logging-config", "py-settings", "py-serialization", "py-django", "py-sqlalchemy", "py-task-queues", "py-celery-ops"] },
     ] },
   { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR, trình bày sâu một dự án đã làm có trade-off và số liệu, và biết mỗi vòng phỏng vấn chấm gì theo cấp độ.", parallel: true,
     parts: [

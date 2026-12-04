@@ -72,7 +72,7 @@ BK.topic({
     },
     {
       t: "**Pickle là hợp đồng ngầm** — hàm phải ở mức module; `submit(lambda x: x, 1)` → `PicklingError`. Gửi id hoặc đường dẫn thay vì dữ liệu lớn.",
-      why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html).",
+      why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html). Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
     },
     {
       t: "**Exception đi theo `Future`** — `future.result()` ném lại đúng exception, kể cả qua process. Không gọi `result()` thì lỗi nằm im.",

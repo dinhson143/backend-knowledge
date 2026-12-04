@@ -70,7 +70,7 @@ BK.topic({
   ],
   tips: [
     "Câu `[lambda: i for i in range(3)]`: nói `[2, 2, 2]`, giải thích cell và late binding, đưa hai cách sửa và nhược điểm lộ tham số của `i=i`.",
-    "Hạn chế `global` trong backend: state module-level dùng chung giữa mọi request và thread; dùng tham số, object hoặc `contextvars`.",
+    "Hạn chế `global` trong backend: state module-level dùng chung giữa mọi request và thread; dùng tham số, object hoặc `contextvars`. Xem contextvars: ContextVar & Context.",
   ],
   cards: [
     ["`[lambda: i for i in range(3)]` gọi từng hàm ra gì?", "`[2, 2, 2]`, vì lambda đọc `i` lúc gọi. Sửa: `lambda i=i: i` hoặc `functools.partial`."],
