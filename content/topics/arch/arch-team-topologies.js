@@ -47,11 +47,11 @@ BK.topic({
           },
           {
             cells: ["X-as-a-Service", "Một team cung cấp, team kia dùng như một dịch vụ.", "Interface đã ổn định, cần ít trao đổi."],
-            why: "Một team cung cấp và một team dùng thứ gì đó \"as a Service\" (https://teamtopologies.com/key-concepts). Suy luận từ Conway's Law: ít giao tiếp nhất nên ranh giới giữa hai phần code cũng rõ nhất.",
+            why: "Một team cung cấp và một team dùng thứ gì đó \"as a Service\", với tương tác tối thiểu nên chi phí phối hợp thấp và ranh giới rõ (https://teamtopologies.com/key-concepts).",
           },
           {
             cells: ["Facilitating", "Một team giúp và mentor team khác.", "Enabling team đưa kỹ năng mới vào stream-aligned team."],
-            why: "Facilitating mang vai trò coaching (https://martinfowler.com/bliki/TeamTopologies.html). Key Concepts của Team Topologies gọi là facilitation (https://teamtopologies.com/key-concepts).",
+            why: "Facilitating mang vai trò coaching để team được giúp tự chủ hơn, không phải ép chuẩn (https://martinfowler.com/bliki/TeamTopologies.html). Trang Key Concepts dùng cả tên facilitation (https://teamtopologies.com/key-concepts).",
           },
         ],
       },
@@ -88,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Tách service khi chỉ một team** — một nhóm nói chuyện dày đặc sẽ tạo ra monolith.",
-          why: "Fowler: vài chục người giao tiếp sâu và không chính thức được, nên Conway's Law cho thấy họ sẽ tạo ra monolith (https://martinfowler.com/bliki/ConwaysLaw.html). Xem Monolith hay Microservices?.",
+          why: "Fowler: một hai chục người vẫn giao tiếp sâu và không chính thức được, nên Conway's Law cho thấy họ sẽ tạo ra monolith (https://martinfowler.com/bliki/ConwaysLaw.html). Xem Monolith hay Microservices?.",
         },
         {
           t: "**Platform không làm như sản phẩm** — team dùng phải mở ticket chờ, cognitive load không giảm.",
