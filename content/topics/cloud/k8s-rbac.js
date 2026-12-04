@@ -134,8 +134,8 @@ BK.topic({
           why: "Tutorial Kubebuilder sinh RBAC từ marker như `+kubebuilder:rbac:groups=batch,resources=jobs,verbs=get;list;watch;create;update;patch;delete` và `cronjobs/status` với `get;update;patch` (https://book.kubebuilder.io/cronjob-tutorial/controller-implementation.html). Marker không đặt `namespace` thì sinh ClusterRole.",
         },
         {
-          t: "**Đặt `blockOwnerDeletion`** trong `ownerReferences` cần quyền `update` trên `<owner>/finalizers`.",
-          why: "Admission plugin `OwnerReferencesPermissionEnforcement` chỉ cho người có quyền đó đổi trường này (https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/). Tutorial Kubebuilder vì thế cấp `update` trên `cronjobs/finalizers`.",
+          t: "**Đặt `blockOwnerDeletion`** cần quyền `update` trên `<owner>/finalizers` khi cluster bật `OwnerReferencesPermissionEnforcement`.",
+          why: "Admission plugin này chỉ cho người có quyền đó đổi trường `blockOwnerDeletion`, nhưng nó không nằm trong danh sách bật mặc định của 1.37 (https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/). Tutorial Kubebuilder cấp sẵn `update` trên `cronjobs/finalizers`, nên controller chạy được cả khi plugin bật.",
         },
         {
           t: "**Chỉ quản vài namespace** thì dùng Role và RoleBinding ở từng namespace thay cho ClusterRoleBinding.",
