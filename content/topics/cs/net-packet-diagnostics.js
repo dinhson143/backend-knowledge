@@ -6,7 +6,7 @@ BK.topic({
   goal: "Bắt gói để tìm ai gửi RST, gói nào bị retransmit, chặng nào mất gói, conntrack có đầy",
   needs: ["net-tcp-deep", "os-linux-diagnostics"],
   tldr: {
-    t: "Log chỉ ghi reset hay timeout thì bắt gói: **tcpdump** cho biết ai gửi RST, gói nào gửi lại; **mtr** chỉ chặng có loss; **conntrack** cho biết bảng NAT có đầy không.",
+    t: "Log chỉ ghi reset hay timeout thì bắt gói: **tcpdump** cho biết ai gửi RST, gói nào gửi lại; **mtr** chỉ chặng có loss; **conntrack** cho biết bảng connection tracking có đầy không.",
     why: "tcpdump ghi gói thô ra file để đọc lại bằng `-r` (https://www.tcpdump.org/manpages/tcpdump.1.html). mtr gộp traceroute và ping trong một công cụ (https://www.bitwizard.nl/mtr/). conntrack là giao diện userspace tới bảng connection tracking của Netfilter (https://manpages.debian.org/bookworm/conntrack/conntrack.8.en.html).",
   },
   story: {
@@ -76,11 +76,11 @@ BK.topic({
           },
           {
             cells: ["App abort hoặc đóng khi còn dữ liệu chưa đọc", "RST giữa kết nối, ngay sau một gói dữ liệu.", "Log crash, code đóng socket sớm."],
-            why: "Abort gửi RST và bỏ ngay trạng thái kết nối (https://www.rfc-editor.org/rfc/rfc9293#section-3.6). RFC khuyên host gửi RST khi app gọi CLOSE lúc dữ liệu nhận còn nằm trong buffer chưa đọc (mục 3.6.1).",
+            why: "Abort gửi RST và bỏ ngay trạng thái kết nối (https://www.rfc-editor.org/rfc/rfc9293#section-3.6). Với host cài half-duplex close, RFC khuyên gửi RST khi app gọi CLOSE lúc dữ liệu nhận còn trong buffer chưa đọc (mục 3.6.1).",
           },
           {
             cells: ["Accept queue đầy và bật `tcp_abort_on_overflow`", "Handshake xong rồi nhận RST.", "`ss -ltn` xem queue của socket listen."],
-            why: "`tcp_abort_on_overflow` reset kết nối khi service accept chậm; mặc định tắt (https://docs.kernel.org/networking/ip-sysctl.html). Khi tắt, kernel bỏ kết nối im lặng nên client thấy timeout thay vì RST. Hai queue của `listen()`: xem TCP chuyên sâu.",
+            why: "`tcp_abort_on_overflow` reset kết nối khi service accept chậm; mặc định tắt để kết nối tự hồi phục khi tràn chỉ do burst (https://docs.kernel.org/networking/ip-sysctl.html). Tài liệu dặn chỉ bật khi chắc daemon không thể tăng tốc accept. Hai queue của `listen()`: xem TCP chuyên sâu.",
           },
           {
             cells: ["Middlebox hết idle timeout", "Gói đầu tiên sau một lúc im lặng nhận RST.", "Idle timeout của LB, NAT so với keep-alive."],
@@ -115,7 +115,7 @@ BK.topic({
       points: [
         {
           t: "**`mtr -n -r -c 100 <đích>`** chạy 100 vòng rồi in bảng loss và latency từng chặng.",
-          why: "`-r` là chế độ report chạy đúng số vòng của `-c`, mỗi vòng một giây; `-n` không phân giải tên (https://manpages.debian.org/bookworm/mtr-tiny/mtr.8.en.html). Man page không ghi mặc định của `-c` nên luôn đặt rõ.",
+          why: "`-r` là chế độ report chạy đúng số vòng của `-c`, mỗi vòng một giây; `-n` không phân giải tên (https://manpages.debian.org/bookworm/mtr-tiny/mtr.8.en.html). Man page cũng nhắc mỗi instance mtr tạo khá nhiều traffic.",
         },
         {
           t: "**Loss ở một chặng giữa** mà chặng cuối không loss thường không phải mất gói thật.",
