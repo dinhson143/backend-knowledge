@@ -411,6 +411,7 @@
     "content/topics/py/py-http-client.js",
     "content/topics/py/py-logging-config.js",
     "content/topics/py/py-settings.js",
+    "content/topics/py/py-serialization.js",
     "content/topics/py/py-django.js",
     "content/topics/py/py-sqlalchemy.js",
     "content/topics/py/py-task-queues.js",
