@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-review"],
   tldr: {
     t: "Code ownership ghi rõ ai chịu trách nhiệm từng vùng code. File CODEOWNERS tự mời owner duyệt PR chạm vùng của họ và có thể **bắt buộc owner duyệt** trước khi merge.",
-    why: "Bật \"Require review from Code Owners\" trong branch protection thì PR cần approval của owner, và một owner bất kỳ trong danh sách là đủ. GitHub đọc CODEOWNERS trên base branch của PR (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+    why: "Bật \"Require review from Code Owners\" trong branch protection thì PR cần approval của owner, và một owner bất kỳ trong danh sách là đủ. GitHub đọc CODEOWNERS trên base branch của PR (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). Xem Branch Protection & Merge Queue.",
   },
   story: {
     problem: "PR sửa module thanh toán được người không hiểu nó duyệt; người duy nhất hiểu nghỉ việc thì không ai dám sửa nữa.",

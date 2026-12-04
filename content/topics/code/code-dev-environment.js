@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Lệnh vào", "`Makefile` hoặc script `bin/dev`", "Chuỗi lệnh dài trong README mà mỗi người gõ một kiểu."],
-        why: "Lệnh vào là tài liệu chạy được: README chỉ cần ghi `make dev`. CI chạy cùng lệnh đó nên lệnh hỏng thì CI đỏ ngay (suy luận, không phải chuẩn chính thức).",
+        why: "Lệnh vào là tài liệu chạy được: README chỉ cần ghi `make dev`. CI chạy cùng lệnh đó nên lệnh hỏng thì CI đỏ ngay (suy luận, không phải chuẩn chính thức). Xem Docs-as-Code & tài liệu sống.",
       },
     ],
   },
