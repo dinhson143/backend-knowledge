@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn counter, gauge, histogram hay summary và đặt bucket để percentile đủ chính xác",
   needs: ["observability"],
   tldr: {
-    t: "**Counter** chỉ tăng và đọc bằng `rate()`; **gauge** lên xuống và đọc giá trị hiện tại. Latency đo bằng **histogram** vì gộp được giữa instance; sai số percentile bằng độ rộng bucket chứa nó.",
+    t: "**Counter** chỉ tăng và đọc bằng `rate()`; **gauge** lên xuống và đọc giá trị hiện tại. Latency đo bằng **histogram** vì gộp được giữa instance; sai số percentile tối đa bằng độ rộng bucket.",
     why: "Summary tính quantile sẵn trong process nên không gộp được giữa instance (https://prometheus.io/docs/practices/histograms/). Vì sao percentile thắng trung bình: xem Observability: log, metric, trace.",
   },
   story: {
@@ -86,7 +86,7 @@ BK.topic({
           why: "Bucket cố định cho phép tính chính xác tỉ lệ request dưới ngưỡng (https://prometheus.io/docs/practices/histograms/). Apdex với mục tiêu 300ms và mức chịu được 1.2 giây cần bucket ở đúng 0.3 và 1.2.",
         },
         {
-          t: "**Sai số bằng độ rộng bucket**: percentile ước lượng chỉ chính xác tới bucket chứa nó, nên bucket thưa làm p95 lệch xa.",
+          t: "**Sai số tối đa một bucket**: percentile ước lượng chỉ chính xác tới bucket chứa nó, nên bucket thưa làm p95 lệch xa.",
           why: "Ví dụ của Prometheus: request dồn quanh 220ms, bucket cổ điển 0.2–0.3 cho p95 ước 295ms; native histogram hệ số 1.1 cho 228ms. Dồn quanh 320ms thì bucket 0.3–0.45 cho 443ms (https://prometheus.io/docs/practices/histograms/).",
         },
         {
@@ -112,7 +112,7 @@ BK.topic({
         },
         {
           t: "**Schema quyết định độ mịn**: schema n có hệ số giữa hai cận là 2^(2^-n), từ -4 tới 8.",
-          why: "Hệ số 2 ứng với schema 0, 1.1 với schema 3, 1.005 với schema 8. Schema n thô bằng nửa schema n+1, nên gộp bucket kề nhau là hạ schema, và histogram khác schema vẫn gộp được (https://prometheus.io/docs/specs/native_histograms/).",
+          why: "Schema 0 có hệ số 2, schema 3 khoảng 1.09, schema 8 khoảng 1.003. Schema n thô bằng nửa schema n+1, nên gộp bucket kề nhau là hạ schema, và histogram khác schema vẫn gộp được (https://prometheus.io/docs/specs/native_histograms/).",
         },
         {
           t: "**Phải bật ở server**: stable từ Prometheus v3.8; từ v3.9 cần đặt `scrape_native_histograms: true`.",
