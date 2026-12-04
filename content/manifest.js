@@ -34,6 +34,7 @@
     "content/topics/sd/capacity-estimation.js",
     "content/topics/sd/core-db.js",
     "content/topics/sd/blob.js",
+    "content/topics/sd/distributed-file-system.js",
     "content/topics/sd/erasure-coding-durability.js",
     "content/topics/sd/pattern-blobs.js",
     "content/topics/sd/upload-resumable.js",
