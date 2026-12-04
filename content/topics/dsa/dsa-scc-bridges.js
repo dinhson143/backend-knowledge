@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Gặp đỉnh đã thăm** — Đó là back edge: `low[v] = min(low[v], tin[to])`.",
-          why: "Graph vô hướng chỉ có cạnh cây và back edge, nên đỉnh đã thăm luôn là tổ tiên. Bỏ qua đúng cạnh cha theo **id cạnh**, không theo đỉnh cha: cạnh song song với cạnh cha vẫn là back edge và làm cạnh cha hết là bridge.",
+          why: "DFS trên graph vô hướng không có cross edge: đỉnh đã thăm là tổ tiên, hoặc con cháu đã xong có `tin` lớn hơn nên không làm `low` giảm. Bỏ qua đúng cạnh cha theo **id cạnh**, không theo đỉnh cha: cạnh song song với cạnh cha vẫn là back edge và làm cạnh cha hết là bridge.",
         },
         {
           t: "**Rời đỉnh con** — Đẩy `low` lên cha: `low[v] = min(low[v], low[to])`.",
@@ -113,7 +113,7 @@ BK.topic({
           },
           {
             cells: ["Ý tưởng", "Đỉnh rời muộn nhất thuộc SCC nguồn; đảo chiều để DFS không tràn.", "Đỉnh có `low == tin` là gốc một SCC; pop stack tới nó."],
-            why: "Tarjan dùng cùng ý low-link như bridge, nhưng chỉ tính `low` qua đỉnh còn trong stack. Đỉnh đã thuộc SCC xong thì bị loại khỏi phép `min`.",
+            why: "Tarjan dùng cùng ý low-link như bridge, nhưng chỉ tính `low` qua đỉnh chưa được gán SCC, tức đỉnh còn trong stack. Gặp gốc thì pop tới chính nó; cp-algorithms ghi Tarjan đề xuất năm 1972.",
           },
           ["Bộ nhớ thêm", "Graph đảo chiều, cỡ E.", "Stack đỉnh và cờ “đang trong stack”, cỡ V."],
           ["Dễ sai ở", "Quên đảo chiều, hoặc lượt hai duyệt sai thứ tự.", "Dùng `tin[to]` của đỉnh đã ra khỏi stack."],
@@ -163,7 +163,7 @@ BK.topic({
       title: "Bài LeetCode tiêu biểu",
       points: [
         "**1192. Critical Connections in a Network** (https://leetcode.com/problems/critical-connections-in-a-network/): liệt kê bridge.",
-        { t: "**1568. Minimum Number of Days to Disconnect Island** (https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): tìm articulation point trên grid.", why: "Đáp án tối đa là 2. Đáp án là 1 khi có ô đất là articulation point, hoặc đảo chỉ có một ô." },
+        "**1568. Minimum Number of Days to Disconnect Island** (https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): tìm articulation point trên grid.",
         "**2360. Longest Cycle in a Graph** (https://leetcode.com/problems/longest-cycle-in-a-graph/): mỗi đỉnh có tối đa một cạnh ra, nên SCC từ hai đỉnh trở lên chính là một cycle.",
       ],
     },
@@ -183,7 +183,7 @@ BK.topic({
         },
         {
           t: "**DFS đệ quy trên graph sâu**: một đường thẳng 10⁵ đỉnh vượt giới hạn đệ quy của Python.",
-          why: "Giới hạn mặc định thường là 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Hai template trên dùng stack và iterator nên không phụ thuộc giới hạn này.",
+          why: "`sys.getrecursionlimit()` trả độ sâu tối đa của stack interpreter (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit); CPython 3.14 mặc định trả 1000. Hai template trên dùng stack và iterator nên không phụ thuộc giới hạn này.",
         },
       ],
     },
