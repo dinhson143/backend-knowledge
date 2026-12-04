@@ -378,6 +378,7 @@
     "content/topics/code/code-static-analysis.js",
     "content/topics/code/code-commit-pr.js",
     "content/topics/code/code-design-doc.js",
+    "content/topics/code/code-dev-environment.js",
     "content/topics/code/code-reading-codebase.js",
     "content/topics/code/code-deep-modules.js",
     "content/topics/code/code-complexity-perf.js",
