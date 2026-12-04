@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Warming", "Trước khi cache nhận traffic", "Cache mới không bắt đầu từ rỗng", "Cần nguồn để nạp: bản sao cụm cũ hoặc danh sách key nóng"],
-        why: "Netflix viết cachemover để dump toàn bộ key-value từ một memcached đang chạy, rồi nạp vào process trên máy khác khi bảo trì hoặc scale cụm EVCache (https://github.com/Netflix/cachemover).",
+        why: "Netflix dùng cachemover để dump toàn bộ key-value của một memcached đang chạy ra file khi bảo trì hoặc scale cụm EVCache; phần nạp file vào process khác vẫn đang được viết (https://github.com/Netflix/cachemover).",
       },
       {
         cells: ["Refresh-ahead", "Key được đọc khi sắp hết hạn", "Key nóng không bao giờ miss vì hết hạn", "Key nạp lại mà không được đọc nữa là request thừa"],
@@ -64,11 +64,11 @@ BK.topic({
       points: [
         {
           t: "**Chép từ cụm đang chạy** sang cụm mới trước khi chuyển traffic.",
-          why: "cachemover của Netflix dump dữ liệu từ memcached đang chạy ra đĩa, có thể đẩy lên S3 và báo qua SQS để bên nạp đọc (https://github.com/Netflix/cachemover). Không cần đoán key nào nóng vì chép cả bản sao.",
+          why: "cachemover của Netflix dump dữ liệu từ memcached đang chạy ra đĩa, có thể đẩy lên S3 và báo qua SQS (https://github.com/Netflix/cachemover). Không cần đoán key nào nóng vì chép cả bản sao.",
         },
         {
           t: "**Nạp danh sách key nóng** từ DB hoặc log truy cập trước khi mở cổng.",
-          why: "Suy luận: đây là cách tự làm, không lấy từ tài liệu của sản phẩm nào. Danh sách lấy từ số liệu truy cập gần đây; nạp qua cùng hàm đọc DB để định dạng giống lúc chạy thật.",
+          why: "Danh sách lấy từ số liệu truy cập gần đây. Nạp qua cùng hàm đọc DB để giá trị trong cache có định dạng giống lúc chạy thật.",
         },
         {
           t: "**Tăng traffic dần** cho instance mới bằng slow start của load balancer.",

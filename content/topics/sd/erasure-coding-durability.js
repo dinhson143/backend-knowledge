@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Rải theo failure domain** — k + m mảnh nằm trên k + m host hoặc rack khác nhau.",
-          why: "Hai mảnh chung một host thì host chết là mất hai mảnh cùng lúc. Ceph đặt `crush-failure-domain=host` mặc định và cần ít nhất k + m failure domain (https://docs.ceph.com/en/latest/rados/operations/erasure-code/).",
+          why: "Hai mảnh chung một host thì host chết là mất hai mảnh cùng lúc. Ceph đặt `crush-failure-domain=host` mặc định, và phần lớn pool erasure coding cần ít nhất k + m failure domain (https://docs.ceph.com/en/latest/rados/operations/erasure-code/).",
         },
         {
           t: "**Kiểm và sửa nền** — hệ thống định kỳ kiểm checksum, dựng lại mảnh hỏng từ các mảnh còn lại.",
@@ -126,7 +126,6 @@ BK.topic({
   ],
   tips: [
     "Được hỏi object storage bền nhờ đâu thì nói ba ý: parity hoặc bản sao, trải qua nhiều zone, kiểm checksum và sửa nền.",
-    "Nhắc ngay durability không chống xoá nhầm: versioning và backup là lớp riêng.",
   ],
   cards: [
     ["RS 6+3 so với 3 bản sao: tốn bao nhiêu dung lượng và chịu mất bao nhiêu?", "RS 6+3 tốn 1,5 lần và chịu mất 3 mảnh bất kỳ; 3 bản sao tốn 3 lần và chịu mất 2 bản."],

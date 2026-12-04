@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Tra cache hoặc CDN** — tiền tố ngắn và phổ biến trả thẳng từ cache.",
-          why: "Đây là suy luận từ cách người dùng gõ: tiền tố một hai ký tự được rất nhiều người gõ giống nhau, nên tỉ lệ trúng cache cao. Kết quả không theo user thì cache chung được. Xem HTTP Caching: freshness, Vary, stale.",
+          why: "Tiền tố một hai ký tự được rất nhiều người gõ giống nhau, nên tỉ lệ trúng cache cao. Kết quả không theo user thì cache chung được. Xem HTTP Caching: freshness, Vary, stale.",
         },
         {
           t: "**Đọc top-k đã tính sẵn** — tra danh sách gợi ý của đúng tiền tố đó bằng một lần đọc theo key.",

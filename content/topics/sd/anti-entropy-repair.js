@@ -60,11 +60,11 @@ BK.topic({
       points: [
         {
           t: "**Dữ liệu đã xoá sống lại** nếu repair không chạy trước khi tombstone bị dọn.",
-          why: "Lệnh xoá là ghi một tombstone; Cassandra dọn tombstone sau `gc_grace_seconds`, mặc định 10 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html). Replica lỡ lệnh xoá quay lại sau đó thì bản cũ của nó bị coi là dữ liệu mới. Cassandra khuyên repair mọi node ít nhất mỗi 7 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
+          why: "Lệnh xoá là ghi một tombstone; Cassandra dọn tombstone sau `gc_grace_seconds`, mặc định 10 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html). Replica lỡ lệnh xoá quay lại sau đó thì bản cũ của nó bị coi là dữ liệu mới. Với mặc định đó, Cassandra khuyên repair mọi node ít nhất mỗi 7 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
         },
         {
           t: "**Repair chỉ phần mới vẫn cần full repair định kỳ.**",
-          why: "Incremental repair của Cassandra chỉ so dữ liệu ghi từ lần repair trước và không kiểm lại phần đã đánh dấu repaired. Full repair định kỳ bắt lỗi đĩa, lỗi thao tác và bug (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
+          why: "Incremental repair của Cassandra chỉ so dữ liệu ghi từ lần repair trước và không kiểm lại phần đã đánh dấu repaired. Full repair định kỳ bắt dữ liệu hỏng trên đĩa, mất dữ liệu do thao tác sai và bug của Cassandra (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
         },
         {
           t: "**Thêm hoặc bớt node buộc dựng lại cây** của các key range bị đổi chủ.",
