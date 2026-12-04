@@ -51,15 +51,15 @@ BK.topic({
       points: [
         {
           t: "Chờ lead nói từng bước thay vì tự thu hẹp ẩn số.",
-          why: "Hello Interview xếp đây là lỗi hay gặp. Chuyện như vậy cho thấy bạn làm tốt việc đã rõ, không cho thấy bạn xử lý được việc mơ hồ.",
+          why: "Đây là nhận xét của site. Chuyện như vậy cho thấy bạn làm tốt việc đã rõ, không cho thấy bạn xử lý được việc mơ hồ.",
         },
         {
           t: "Làm luôn phần đã hiểu và hy vọng phần còn lại tự rõ.",
-          why: "Phần chưa hiểu thường là phần rủi ro nhất. Bắt đầu từ phần dễ khiến rủi ro lộ ra muộn, khi đã tốn công.",
+          why: "Đây là nhận xét của site: phần chưa hiểu thường là phần rủi ro nhất. Bắt đầu từ phần dễ khiến rủi ro lộ ra muộn, khi đã tốn công.",
         },
         {
           t: "Chép pattern của tính năng khác và đoán requirement để khỏi chậm.",
-          why: "Hello Interview cũng liệt kê lỗi này. Đoán mà không ghi giả định và không kiểm thì không có gì để kể về cách bạn ra quyết định.",
+          why: "Hello Interview dùng đúng tình huống này làm câu trả lời kém mẫu. Đoán mà không ghi giả định và không kiểm thì không có gì để kể về cách bạn ra quyết định.",
         },
         {
           t: "Chỉ kể kết quả cuối, không kể cách quyết khi thiếu thông tin.",

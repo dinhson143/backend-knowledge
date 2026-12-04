@@ -84,8 +84,8 @@ BK.topic({
           why: "Tech Interview Handbook viết quyết định của một interviewer chưa phải cuối cùng; sau khi gom đủ feedback, các interviewer bàn điểm mạnh và lo ngại với một “debrief committee”. Thang điểm và việc họp khi các vòng lệch nhau: Quy trình & rubric phỏng vấn.",
         },
         {
-          t: "**Chốt kết quả và cấp** — có thể là tuyển đúng cấp, tuyển cấp thấp hơn, hoặc không tuyển.",
-          why: "Tech Interview Handbook ghi ứng viên staff thiếu tín hiệu ở mức staff thì nhận no-hire ở staff nhưng vẫn có thể nhận hire ở senior. Đó là down-level.",
+          t: "**Chốt kết quả và cấp** — theo cách hiểu của site: tuyển đúng cấp, tuyển cấp thấp hơn, hoặc không tuyển.",
+          why: "Tech Interview Handbook ghi ứng viên staff thiếu tín hiệu ở mức staff thì nhận no-hire ở staff nhưng vẫn có thể nhận hire ở senior. Site gọi kết quả này là down-level, theo cách dùng phổ biến trong ngành.",
         },
       ],
     },
@@ -93,7 +93,7 @@ BK.topic({
       title: "Hiểu đúng về down-level",
       points: [
         {
-          t: "**Down-level** là được đề nghị tuyển ở cấp thấp hơn cấp đã phỏng vấn.",
+          t: "**Down-level** (định nghĩa của site) là được đề nghị tuyển ở cấp thấp hơn cấp đã phỏng vấn.",
           why: "Rubric chấm scope theo từng cấp, nên bằng chứng đủ cho senior mà thiếu cho staff vẫn dẫn tới đề xuất hire ở senior (Tech Interview Handbook).",
         },
         {
@@ -102,7 +102,7 @@ BK.topic({
         },
         {
           t: "Interviewer phải bảo vệ đề xuất của mình trước người khác bằng ghi chú.",
-          why: "Hello Interview viết interviewer phải thuyết phục hiring committee, bar raiser hoặc hiring manager. Chi tiết cụ thể (con số, số team, vai trò của bạn) dễ ghi lại và dễ bảo vệ hơn lời khen chung.",
+          why: "Hello Interview viết interviewer phải thuyết phục những người khác như hiring committee hoặc hiring manager. Chi tiết cụ thể (con số, số team, vai trò của bạn) dễ ghi lại và dễ bảo vệ hơn lời khen chung.",
         },
       ],
     },

@@ -17,7 +17,7 @@ BK.topic({
   sections: [
     {
       title: "Nhận feedback",
-      intro: "Năm bước theo hướng dẫn nhận feedback của GitLab. Chuyện mạnh dừng ở bước cuối: bạn đổi gì và kết quả ra sao.",
+      intro: "Bốn bước đầu theo hướng dẫn nhận feedback của GitLab, bước cuối site thêm. Chuyện mạnh dừng ở bước cuối: bạn đổi gì và kết quả ra sao.",
       flow: true,
       points: [
         {
@@ -54,12 +54,12 @@ BK.topic({
           },
           {
             cells: ["Behavior", "Hành vi quan sát được, không đoán động cơ.", "“…bạn trả lời thay hai bạn junior ba lần…”"],
-            why: "CCL dặn mô tả hành vi thật, quan sát được (https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/). GitLab dặn tránh từ tuyệt đối như “bạn luôn”, “bạn không bao giờ”.",
+            why: "GitLab định nghĩa Behavior là hành vi quan sát được và cách nó được thể hiện. GitLab cũng dặn tránh từ tuyệt đối như “bạn luôn”, “bạn không bao giờ”.",
           },
           ["Impact", "Hành vi đó ảnh hưởng tới bạn hoặc người khác ra sao.", "“…nên họ không nói gì cho tới hết buổi.”"],
           {
             cells: ["Intent (tuỳ chọn)", "Hỏi ý định ban đầu của người kia.", "“Lúc đó bạn định làm gì?”"],
-            why: "CCL gọi bản mở rộng này là SBII: hỏi ý định để hiểu khoảng cách giữa ý định và tác động.",
+            why: "CCL gọi bản mở rộng này là SBII: hỏi ý định ban đầu để hiểu khoảng cách giữa ý định và tác động (https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/).",
           },
         ],
       },
@@ -100,7 +100,7 @@ BK.topic({
         },
         {
           t: "Kể đưa feedback như bắt lỗi người khác trước đám đông.",
-          why: "Người chấm tìm sự tử tế và cụ thể. Feedback sửa sai nên nói riêng, dựa trên hành vi chứ không dựa trên tính cách.",
+          why: "Người chấm tìm sự tử tế và cụ thể. Gợi ý của site: feedback sửa sai nói riêng, dựa trên hành vi chứ không dựa trên tính cách.",
         },
         {
           t: "Liệt kê công nghệ đã học mà không có vấn đề cần giải.",

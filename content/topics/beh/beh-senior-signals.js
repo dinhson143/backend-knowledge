@@ -29,7 +29,7 @@ BK.topic({
       },
       {
         cells: ["Growth", "Học một công nghệ mới", "Kỹ năng mới có lợi cho cả team"],
-        why: "Chuyện growth còn gồm nhận và đưa feedback. Xem Feedback & học nhanh. Mức staff: Tín hiệu staff & hiring committee.",
+        why: "Xem Feedback & học nhanh. Xem Tín hiệu staff & hiring committee.",
       },
     ],
   },
