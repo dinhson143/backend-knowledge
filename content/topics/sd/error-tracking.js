@@ -23,8 +23,8 @@ BK.topic({
         why: "SDK tự gắn `release` và `environment`; Python SDK lấy `release` từ biến `SENTRY_RELEASE` hoặc tự suy ra commit SHA, `environment` mặc định `production` (https://docs.sentry.io/platforms/python/configuration/options/). Breadcrumb là chuỗi sự kiện xảy ra trước lỗi, giống log nhưng có cấu trúc (https://docs.sentry.io/platforms/python/enriching-events/breadcrumbs/).",
       },
       {
-        cells: ["Vòng đời", "Không có trạng thái; lỗi cũ và mới trông như nhau.", "Issue có trạng thái New, Resolved, Regressed, Archived."],
-        why: "Issue đã resolve mà xuất hiện lại thì chuyển Regressed; archive thì Sentry tự đưa issue lên lại khi số event tăng mạnh (https://docs.sentry.io/product/issues/states-triage/).",
+        cells: ["Vòng đời", "Không có trạng thái; lỗi cũ và mới trông như nhau.", "Issue có trạng thái như New, Escalating, Regressed, Archived, Resolved."],
+        why: "Issue đã resolve mà xuất hiện lại thì chuyển Regressed; archive mặc định kéo dài tới khi event tăng mạnh, lúc đó issue thành Escalating (https://docs.sentry.io/product/issues/states-triage/).",
       },
       ["Dùng để", "Kể chuyện một request cụ thể qua `trace_id`.", "Biết bug nào mới, bug nào nhiều user gặp, bản nào gây ra."],
     ],
@@ -125,7 +125,7 @@ BK.topic({
       points: [
         {
           t: "**Crash-free sessions** là tỉ lệ session không kết thúc bằng crash; **crash-free users** là tỉ lệ user không gặp crash.",
-          why: "Server-mode session ứng với một request: bắt đầu khi nhận request, kết thúc khi trả response. Session có trạng thái healthy, errored, crashed, abnormal; có thể đặt monitor khi tỉ lệ crash-free xuống dưới ngưỡng (https://docs.sentry.io/product/releases/health/).",
+          why: "Server-mode session gần như ứng với một HTTP request hay RPC call. Session có trạng thái healthy, errored, crashed, unhandled, abnormal; có thể đặt monitor khi tỉ lệ crash-free xuống dưới ngưỡng (https://docs.sentry.io/product/releases/health/).",
         },
         {
           t: "**Session không bị lấy mẫu**, còn error event thì có, nên số crash không khớp số session crashed.",
@@ -133,19 +133,19 @@ BK.topic({
         },
         {
           t: "**Adoption** cho biết release mới đã nhận bao nhiêu phần traffic, nên so crash-free giữa hai bản mới công bằng.",
-          why: "Adoption tính theo session hoặc user của release trong 24 giờ qua so với mọi release của project (https://docs.sentry.io/product/releases/health/). Đọc crash-free khi bản mới mới nhận 1% traffic thì mẫu quá nhỏ.",
+          why: "Adoption đếm session hoặc user của release trong 24 giờ qua (https://docs.sentry.io/product/releases/health/). Đọc crash-free khi bản mới mới nhận 1% traffic thì mẫu quá nhỏ.",
         },
         {
-          t: "**Suspect commit** chỉ commit gần nhất chạm vào code trong stack trace, kèm tác giả và pull request.",
-          why: "Cần tích hợp repo và gửi commit kèm release; commit hay PR ghi `fixes <SHORT-ID>` thì issue được resolve khi release chứa commit đó ra (https://docs.sentry.io/product/issues/suspect-commits/, https://docs.sentry.io/product/releases/associate-commits/).",
+          t: "**Suspect commit** là commit gần nhất, dưới một năm tuổi, chạm vào dòng code của frame in-app, kèm tác giả và pull request.",
+          why: "Sentry chạy blame trên file và dòng của frame, nên cần tích hợp GitHub hoặc GitLab có code mapping; commit gửi kèm release chỉ là đường dự phòng. PR ghi `fixes <SHORT-ID>` thì issue được resolve khi merge commit vào một release (https://docs.sentry.io/product/issues/suspect-commits/, https://docs.sentry.io/product/releases/associate-commits/).",
         },
         {
           t: "**JavaScript minify cần source map**, nếu không stack trace không đọc được và gom issue sai.",
-          why: "Code minify phá hỏng cách gom theo stack trace (https://docs.sentry.io/concepts/data-management/event-grouping/). Công cụ upload chèn cùng một **Debug ID** vào file JS và source map, nên event tự khớp đúng source map; artifact không được dùng trong 90 ngày thì hết hạn (https://docs.sentry.io/platforms/javascript/sourcemaps/troubleshooting_js/debug-ids/).",
+          why: "Code minify phá hỏng cách gom theo stack trace (https://docs.sentry.io/concepts/data-management/event-grouping/). Công cụ upload chèn cùng một **Debug ID** vào file JS và source map, nên event tự khớp đúng source map. Debug ID không được dùng để xử lý event trong ít nhất 90 ngày thì hết hạn và có thể bị xoá (https://docs.sentry.io/platforms/javascript/sourcemaps/troubleshooting_js/debug-ids/).",
         },
         {
           t: "**Upload source map lúc build, không deploy chúng lên web công khai.**",
-          why: "Khi chưa đặt `devtool`, plugin webpack của Sentry tự đặt `hidden-source-map`, upload rồi xoá source map khỏi thư mục build, nếu có auth token (https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/webpack/). Source map công khai để lộ mã nguồn gốc cho mọi người; đây là suy luận, không phải câu trích tài liệu.",
+          why: "Khi chưa đặt `devtool`, plugin webpack của Sentry tự đặt `hidden-source-map`, upload rồi xoá source map khỏi thư mục build, khi có auth token, organization và project (https://docs.sentry.io/platforms/javascript/sourcemaps/uploading/webpack/). Source map công khai để lộ mã nguồn gốc cho mọi người; đây là suy luận, không phải câu trích tài liệu.",
         },
       ],
     },
