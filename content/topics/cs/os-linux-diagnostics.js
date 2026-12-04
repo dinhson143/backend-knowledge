@@ -55,7 +55,7 @@ BK.topic({
           },
           {
             cells: ["`sar -n TCP,ETCP 1`", "`active/s`, `passive/s`, `retrans/s`.", "`retrans/s` tăng."],
-            why: "`active/s` xấp xỉ kết nối đi ra, `passive/s` xấp xỉ kết nối nhận vào. Retransmit là dấu hiệu mạng kém hoặc server quá tải đang drop gói (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
+            why: "`active/s` xấp xỉ kết nối đi ra, `passive/s` xấp xỉ kết nối nhận vào. Retransmit là dấu hiệu mạng kém hoặc server quá tải đang drop gói (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf). Tìm gói nào bị gửi lại: xem Packet Capture: tcpdump, mtr, conntrack.",
           },
           {
             cells: ["`top`", "Tóm tắt load, CPU, RAM và process nặng nhất.", "Số liệu khác hẳn các lệnh trước: tải đang dao động."],

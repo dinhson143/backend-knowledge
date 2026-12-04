@@ -345,6 +345,7 @@
     "content/topics/cs/sec-xss-csp.js",
     "content/topics/cs/net-ip-subnet-nat.js",
     "content/topics/cs/net-mtu-pmtud.js",
+    "content/topics/cs/net-packet-diagnostics.js",
     "content/topics/cs/net-zero-copy.js",
     "content/topics/cs/tools-unix-shell.js",
     "content/topics/cs/os-linux-diagnostics.js",
