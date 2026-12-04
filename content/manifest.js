@@ -385,6 +385,7 @@
     "content/topics/code/code-git-history.js",
     "content/topics/code/code-release-branches.js",
     "content/topics/code/code-ownership.js",
+    "content/topics/code/code-branch-protection.js",
     "content/topics/py/py-object-model.js",
     "content/topics/py/py-builtin-types-complexity.js",
     "content/topics/py/py-str-bytes.js",
