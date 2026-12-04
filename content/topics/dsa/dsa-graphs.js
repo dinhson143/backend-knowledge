@@ -17,7 +17,7 @@ BK.topic({
   table: {
     head: ["Dấu hiệu trong đề", "Khuôn", "Độ phức tạp"],
     rows: [
-      { cells: ["Grid, \"số vùng\", flood fill", "BFS/DFS từ mỗi ô chưa thăm", "O(R·C)"], why: "Mỗi lần bắt đầu từ ô chưa thăm là một thành phần mới." },
+      { cells: ["Grid, \"số vùng\", flood fill", "BFS/DFS từ mỗi ô chưa thăm", "O(R·C)"], why: "Mỗi lần bắt đầu từ ô chưa thăm là một thành phần mới. Xoay, xoắn ốc và BFS ngắn nhất trên lưới: xem Matrix: xoay, xoắn ốc, duyệt lưới." },
       { cells: ["\"ít bước nhất\", cạnh như nhau", "BFS từ nguồn", "O(V + E)"], why: "Cạnh có trọng số khác nhau thì BFS sai." },
       { cells: ["Nhiều điểm lan cùng lúc", "Multi-source BFS: mọi nguồn vào queue", "O(V + E)"], why: "Coi như một siêu-nguồn nối mọi nguồn bằng cạnh 0, chỉ BFS một lần." },
       { cells: ["\"A cần học trước B\", cycle có hướng", "Topological sort (Kahn / DFS ba màu)", "O(V + E)"], why: "Kahn lấy dần node có in-degree 0; DFS ba màu gặp cạnh về node đang xám là có cycle. Có cycle thì không có thứ tự topo, vì nó chỉ tồn tại trên DAG." },
