@@ -59,7 +59,7 @@ BK.topic({
         },
         {
           t: "**`ProducerFencedException` là lỗi fatal** — đóng producer và thoát; lỗi `KafkaException` khác thì abort rồi thử lại.",
-          why: "Lỗi fatal đưa producer vào trạng thái hỏng, gọi tiếp chỉ ném lại cùng lỗi (https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html). Danh sách gồm cả `OutOfOrderSequenceException` và `AuthorizationException`.",
+          why: "Ví dụ trong javadoc xếp `ProducerFencedException`, `OutOfOrderSequenceException` và `AuthorizationException` vào nhóm không phục hồi được, chỉ còn cách đóng producer. Sau lỗi fatal, lời gọi tiếp theo ném `KafkaException` (https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html).",
         },
       ],
     },
@@ -95,7 +95,7 @@ BK.topic({
   points: [
     {
       t: "**Transaction mở lâu chặn consumer `read_committed`** — consumer không đọc qua last stable offset.",
-      why: "LSO dừng ngay trước transaction mở đầu tiên, nên một producer treo giữ mọi record sau nó tới khi timeout abort (https://kafka.apache.org/42/configuration/consumer-configs/). Lag của consumer `read_committed` tính theo LSO, không theo high watermark.",
+      why: "LSO dừng ngay trước transaction mở đầu tiên, nên một producer treo giữ mọi record sau nó tới khi timeout abort (https://kafka.apache.org/42/configuration/consumer-configs/). Ở chế độ này `seekToEnd` cũng trả LSO, không trả high watermark.",
     },
     {
       t: "**Chỉ đúng trong Kafka** — ghi DB hay gọi API ngoài không nằm trong transaction Kafka.",
