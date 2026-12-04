@@ -38,7 +38,7 @@ BK.topic({
   points: [
     {
       t: "**metrics-server chỉ phục vụ autoscaling** và `kubectl top`, không phải nguồn cho hệ monitoring.",
-      why: "README ghi rõ không dùng metrics-server để chuyển metric sang hệ monitoring; cần thì scrape thẳng `/metrics/resource` của kubelet. Nó lấy số mỗi 15 giây và chỉ giữ giá trị mới nhất trong RAM (https://github.com/kubernetes-sigs/metrics-server, https://github.com/kubernetes/kube-state-metrics). `kubectl top` đọc Metrics API do metrics-server cung cấp (https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/).",
+      why: "README ghi rõ không dùng metrics-server để chuyển metric sang hệ monitoring; cần thì scrape thẳng `/metrics/resource` của kubelet. Nó lấy số mỗi 15 giây và chỉ giữ giá trị mới nhất trong RAM (https://github.com/kubernetes-sigs/metrics-server). `kubectl top` đọc Metrics API do metrics-server cung cấp (https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/).",
     },
     {
       t: "**Join theo label** để nối usage của cAdvisor với request, limit, owner từ kube-state-metrics.",
@@ -62,7 +62,7 @@ BK.topic({
           },
           {
             cells: ["`KubeDeploymentReplicasMismatch`", "Replica available ít hơn spec và rollout không tiến triển, kéo dài 15 phút.", "`warning`"],
-            why: "Bắt đúng ca rollout kẹt hoặc pod Pending mà CPU node không cho thấy. Cùng nhóm có `KubeDeploymentRolloutStuck`, `KubeStatefulSetReplicasMismatch`, `KubeHpaReplicasMismatch` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet).",
+            why: "\"Không tiến triển\" nghĩa là số replica updated không đổi trong 10 phút, nên rollout đang chạy không bị tính. Cùng nhóm có `KubeDeploymentRolloutStuck`, `KubeStatefulSetReplicasMismatch`, `KubeHpaReplicasMismatch` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet).",
           },
           {
             cells: ["`KubeNodeNotReady`", "Node có điều kiện `Ready` khác true trong 15 phút, trừ node đã cordon.", "`warning`"],
@@ -100,7 +100,7 @@ BK.topic({
         },
         {
           t: "**Dùng `for` và cửa sổ dài** để rule không kêu khi pod restart một lần hay rollout bình thường.",
-          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Rollout đổi số replica trong vài phút, nên cửa sổ ngắn biến mỗi deploy thành một alert.",
+          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Suy luận: rollout bình thường cũng làm replica lệch tạm thời, cửa sổ ngắn sẽ biến mỗi deploy thành một alert.",
         },
       ],
     },
