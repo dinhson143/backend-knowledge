@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Chọn chỗ ngồi** — phòng đủ sáng, yên tĩnh, ít thứ gây xao nhãng.",
-          why: "Lời khuyên của trang phỏng vấn từ xa của Amazon (https://atoz.amazon/en-us/jobs/hiring-process/remote-interview). Cắm sạc máy và báo người cùng mạng tránh tải nặng là gợi ý của site.",
+          why: "Lời khuyên của trang phỏng vấn từ xa của Amazon (https://atoz.amazon/en-us/jobs/hiring-process/remote-interview). Trang đó cũng dặn kiểm mạng, webcam và sạc đầy máy.",
         },
       ],
     },
@@ -52,7 +52,7 @@ BK.topic({
           },
           {
             cells: ["**Vẫn không vào được**", "Gọi số điện thoại dial-in trong lời mời, hoặc báo recruiter."],
-            why: "Amazon dặn gọi số miễn phí ghi trong lời mời khi vẫn không kết nối được (https://atoz.amazon/en-us/jobs/hiring-process/remote-interview). Lưu sẵn số recruiter để báo khi cả hai cách đều hỏng (gợi ý của site).",
+            why: "Amazon dặn gọi số miễn phí ghi trong lời mời khi vẫn không kết nối được (https://atoz.amazon/en-us/jobs/hiring-process/remote-interview). Gọi điện cũng hỏng thì email recruiter ngay.",
           },
           {
             cells: ["**Lộ cửa sổ riêng**", "Chia sẻ đúng một cửa sổ ứng dụng thay vì toàn màn hình."],
