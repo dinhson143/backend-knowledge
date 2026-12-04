@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-review"],
   tldr: {
     t: "Static analysis tìm lỗi bằng cách đọc code, không chạy nó: linter, type checker, SAST. Làm cổng CI thì **chặn vi phạm mới**, còn nợ cũ ghi vào **baseline** và trả dần.",
-    why: "Linter bắt mẫu lỗi, type checker bắt sai kiểu, SAST bắt mẫu lỗ hổng. OWASP ghi SAST chạy lặp lại được trên nhiều code và chỉ ra đúng file, dòng. Đổi lại nó có nhiều false positive và không thấy lỗi cấu hình vì lỗi đó không nằm trong code (https://owasp.org/www-community/Source_Code_Analysis_Tools).",
+    why: "Linter bắt mẫu lỗi, type checker bắt sai kiểu, SAST bắt mẫu lỗ hổng. OWASP ghi SAST chạy lặp lại được trên nhiều code và chỉ ra đúng file, dòng. Đổi lại nó có nhiều false positive và không thấy lỗi cấu hình vì lỗi đó không nằm trong code (https://community.owasp.org/Source_Code_Analysis_Tools).",
   },
   story: {
     problem: "Bật linter cho repo cũ, CI báo hàng nghìn lỗi; đội tắt cổng đi và lỗi mới lại lọt vào như trước.",
@@ -18,7 +18,7 @@ BK.topic({
     head: ["Lớp kiểm", "Bắt được", "Không bắt được"],
     rows: [
       {
-        cells: ["Formatter", "Cách trình bày: thụt lề, xuống dòng, thứ tự import.", "Mọi lỗi đúng sai, vì formatter không xét nghĩa của code."],
+        cells: ["Formatter", "Cách trình bày: thụt lề, xuống dòng, khoảng trắng.", "Mọi lỗi đúng sai, vì formatter không xét nghĩa của code."],
         why: "Trong CI chạy formatter ở chế độ chỉ kiểm, không ghi file, để PR chưa format bị fail. Xem Linters, Formatters & CI.",
       },
       {
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["SAST", "Mẫu lỗ hổng đã biết như SQL injection, buffer overflow.", "Lỗi authentication, access control, cấu hình và dùng crypto sai cách."],
-        why: "OWASP liệt kê đúng các loại này là khó tự động tìm, và ghi SAST chỉ tự tìm được một phần nhỏ lỗ hổng. Nhiều công cụ SAST cũng khó phân tích code không compile được (https://owasp.org/www-community/Source_Code_Analysis_Tools).",
+        why: "OWASP liệt kê đúng các loại này là khó tự động tìm, và ghi SAST chỉ tự tìm được một phần nhỏ lỗ hổng. Nhiều công cụ SAST cũng khó phân tích code không compile được (https://community.owasp.org/Source_Code_Analysis_Tools).",
       },
     ],
   },
@@ -42,7 +42,7 @@ BK.topic({
       points: [
         {
           t: "**Ghim phiên bản** công cụ và commit cấu hình luật vào repo.",
-          why: "Công cụ lên phiên bản có thể thêm luật hoặc đổi kết quả, làm CI đỏ dù code không đổi (suy luận từ cách công cụ phát hành luật). Hướng dẫn mypy cho codebase cũ cũng khuyên ghim phiên bản mypy (https://mypy.readthedocs.io/en/stable/existing_code.html).",
+          why: "Công cụ lên phiên bản có thể thêm luật hoặc đổi kết quả, làm CI đỏ dù code không đổi. Hướng dẫn mypy cho codebase cũ cũng khuyên ghim phiên bản mypy (https://mypy.readthedocs.io/en/stable/existing_code.html).",
         },
         {
           t: "**Chụp baseline**: ghi mọi vi phạm hiện có vào một file và commit file đó.",

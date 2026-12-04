@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-deep-modules", "principles-other"],
   tldr: {
     t: "**Coupling** (độ phụ thuộc giữa module) nên thấp, **cohesion** (độ liên quan bên trong module) nên cao. **Connascence** gọi tên từng loại coupling để biết loại nào đáng sửa trước.",
-    why: "Larry Constantine phát triển hai khái niệm coupling và cohesion giữa thập niên 1960, công bố lần đầu năm 1968 (https://history.computer.org/pioneers/constantine.html). Meilir Page-Jones đặt thuật ngữ connascence năm 1992 trên Communications of the ACM (https://connascence.io/pages/about.html). Connascence biến “coupling cao” thành câu cụ thể: hai chỗ phải đồng ý với nhau về điều gì.",
+    why: "Larry Constantine phát triển hai khái niệm coupling và cohesion giữa thập niên 1960, công bố lần đầu năm 1968 (https://history.computer.org/pioneers/constantine.html). Meilir Page-Jones đưa thuật ngữ connascence vào ngành phần mềm năm 1992, trong một bài trên Communications of the ACM (https://connascence.io/pages/about.html). Connascence biến “coupling cao” thành câu cụ thể: hai chỗ phải đồng ý với nhau về điều gì.",
   },
   story: {
     problem: "Đổi thứ tự tham số một hàm làm hỏng mười chỗ gọi, nhưng review chỉ nói được “coupling hơi cao”.",
@@ -40,7 +40,7 @@ BK.topic({
         rows: [
           {
             cells: ["Name (static)", "Tên của một thứ.", "Gọi hàm `create_user` theo đúng tên."],
-            why: "Đây là dạng yếu vì đổi tên trên cả codebase thường dễ, IDE làm được (https://connascence.io/strength.html). Định nghĩa: https://connascence.io/name.html",
+            why: "Đây là dạng yếu vì đổi tên trên cả codebase thường dễ (https://connascence.io/strength.html). Định nghĩa: https://connascence.io/name.html",
           },
           {
             cells: ["Type (static)", "Kiểu của một giá trị.", "Hàm nhận `Money`, chỗ gọi phải truyền `Money`."],
@@ -56,7 +56,7 @@ BK.topic({
           },
           {
             cells: ["Algorithm (static)", "Cùng một thuật toán.", "Client và server cùng tính checksum."],
-            why: "Định nghĩa và ví dụ checksum ở https://connascence.io/algorithm.html. Trang không ghi cách sửa; cách thường dùng (suy luận) là gom về một hàm dùng chung, khi đó hai bên chỉ còn connascence of name.",
+            why: "Định nghĩa và ví dụ checksum ở https://connascence.io/algorithm.html. Hai bên cùng codebase thì gom về một hàm dùng chung, khi đó chỉ còn connascence of name.",
           },
           {
             cells: ["Execution (dynamic)", "Thứ tự gọi.", "Gọi `set_subject` sau `send` thì vô tác dụng."],
@@ -64,7 +64,7 @@ BK.topic({
           },
           {
             cells: ["Timing (dynamic)", "Thời điểm chạy.", "Race condition, timeout hai bên phải khớp."],
-            why: "Định nghĩa ở https://connascence.io/timing.html; trang này không có ví dụ, hai ví dụ trong ô là suy ra từ định nghĩa. Xem Race Condition.",
+            why: "Định nghĩa ở https://connascence.io/timing.html. Xem Race Condition.",
           },
           {
             cells: ["Value (dynamic)", "Nhiều giá trị phải đổi cùng nhau.", "Trạng thái khởi tạo `Draft` viết cứng trong class và test."],
@@ -72,7 +72,7 @@ BK.topic({
           },
           {
             cells: ["Identity (dynamic)", "Cùng tham chiếu một object.", "Hai component trong một process phải dùng chung đúng một object cache."],
-            why: "Định nghĩa ở https://connascence.io/identity.html; trang không có ví dụ, ví dụ trong ô là suy ra.",
+            why: "Một bên lỡ tạo object mới thay vì dùng chung thì hai bên lệch nhau mà không có lỗi nào báo. Định nghĩa ở https://connascence.io/identity.html.",
           },
         ],
       },

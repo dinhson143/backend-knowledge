@@ -89,7 +89,7 @@ BK.topic({
           ["git commit -q --allow-empty -m \"Bản 1.0\" && git tag v1.0", "Cần sẵn `user.name`, `user.email`."],
           ["git switch -q -c release-1.0 v1.0 && git switch -q main", "Cắt release branch từ tag."],
           ["echo fix > fix.txt && git add fix.txt && git commit -q -m \"Sửa lỗi tính tổng\"", "Sửa trên trunk trước."],
-          ["git switch -q release-1.0 && git cherry-pick -x main", "Backport commit đầu của `main`."],
+          ["git switch -q release-1.0 && git cherry-pick -x main", "Backport commit mới nhất của `main`."],
           ["git log -1 --format=%B", "Message có thêm dòng \"(cherry picked from commit …)\"."],
           ["git cherry -v release-1.0 main", "In \"- <sha> Sửa lỗi tính tổng\": đã có ở release."],
         ],
