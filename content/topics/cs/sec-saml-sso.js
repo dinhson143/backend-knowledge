@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**SP tạo session riêng** — từ đây request dùng cookie của SP, không gửi lại assertion.",
-          why: "Spec mô tả SP tạo \"local logon security context\" sau khi kiểm xong. Session SP có vòng đời riêng, nên khoá user ở IdP không tự cắt session đang mở trừ khi có Single Logout hoặc TTL ngắn.",
+          why: "Spec mô tả SP tạo \"local logon security context\" sau khi kiểm xong. Session SP có vòng đời riêng, nên khoá user ở IdP không tự cắt session đang mở trừ khi có Single Logout hoặc TTL ngắn. Xem SCIM và User Provisioning.",
         },
       ],
     },
