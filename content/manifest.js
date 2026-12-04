@@ -248,6 +248,7 @@
     "content/topics/arch/arch-monorepo-polyrepo.js",
     "content/topics/arch/arch-ddd-tactical.js",
     "content/topics/arch/arch-characteristics.js",
+    "content/topics/arch/arch-team-topologies.js",
     "content/topics/dsa/bigo.js",
     "content/topics/dsa/dsa-recursion.js",
     "content/topics/dsa/ds.js",
