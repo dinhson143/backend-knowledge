@@ -151,6 +151,7 @@
     "content/topics/sd/production-readiness.js",
     "content/topics/sd/slo-alerting.js",
     "content/topics/sd/synthetic-monitoring.js",
+    "content/topics/sd/error-tracking.js",
     "content/topics/sd/twelve-factor-config.js",
     "content/topics/sd/ml-basics-for-swe.js",
     "content/topics/sd/ml-serving.js",
