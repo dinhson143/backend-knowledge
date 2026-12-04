@@ -79,7 +79,7 @@ window.ROADMAP = [
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-zero-copy", "net-http-semantics", "net-http-caching", "net-http-versions", "net-grpc", "net-tls", "net-cors-cookies", "net-ip-subnet-nat", "net-mtu-pmtud"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float", "hw-text-encoding", "hw-cpu-execution", "os-cpu-cache-locality"] },
       { id: "cs.lang", title: "Compiler & Interpreter", topics: ["pl-compile-vs-interpret", "pl-parsing-ast", "pl-regex-automata", "pl-linking-loading"] },
-      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-xss-csp", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging", "sec-session-lifecycle", "sec-mfa-passkeys", "sec-ssrf-egress", "sec-file-upload", "sec-pki-certificates", "sec-saml-sso", "sec-sender-constrained-tokens"] },
+      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-xss-csp", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging", "sec-session-lifecycle", "sec-mfa-passkeys", "sec-ssrf-egress", "sec-file-upload", "sec-pki-certificates", "sec-saml-sso", "sec-scim-provisioning", "sec-sender-constrained-tokens"] },
     ] },
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
