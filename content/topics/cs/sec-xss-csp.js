@@ -130,7 +130,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi chống XSS: kể encode theo ngữ cảnh và sink an toàn trước, rồi strict CSP và Trusted Types như lớp phụ.",
-    "Nói cookie `HttpOnly` chỉ giảm thiệt hại: script lọt vẫn gửi request kèm cookie thay user được.",
   ],
   cards: [
     ["DOM-based XSS khác reflected XSS ở đâu?", "Reflected: server chèn payload vào response. DOM-based: script phía client tự ghi payload vào DOM, response có thể không đổi."],
