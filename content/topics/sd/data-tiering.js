@@ -22,8 +22,8 @@ BK.topic({
         why: "Node hot của Elasticsearch gánh tải ghi index cho dữ liệu chuỗi thời gian như log, metric, và giữ dữ liệu mới, đọc nhiều nhất (https://www.elastic.co/docs/manage-data/lifecycle/data-tiers).",
       },
       {
-        cells: ["Warm", "Ít đọc, hiếm khi sửa.", "Node rẻ hơn hoặc object storage lớp truy cập thưa.", "Vẫn đọc trực tiếp, có phí mỗi lần đọc."],
-        why: "Google Cloud Storage mô tả Nearline cho dữ liệu đọc hoặc sửa trung bình một lần mỗi tháng hoặc ít hơn, đổi lấy thời gian lưu tối thiểu 30 ngày và phí truy cập (https://cloud.google.com/storage/docs/storage-classes).",
+        cells: ["Warm", "Ít đọc, hiếm khi sửa.", "Node rẻ hơn hoặc object storage lớp truy cập thưa.", "Vẫn đọc trực tiếp; object storage tính thêm phí truy xuất."],
+        why: "Google Cloud Storage mô tả Nearline cho dữ liệu đọc hoặc sửa trung bình một lần mỗi tháng hoặc ít hơn, đổi lấy thời gian lưu tối thiểu 30 ngày và phí truy cập (https://docs.cloud.google.com/storage/docs/storage-classes).",
       },
       {
         cells: ["Cold", "Hiếm khi đọc, không sửa.", "Object storage, snapshot đọc được, file nén.", "Chậm hơn, giữ ít hoặc không có replica."],
@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Archive", "Giữ vì luật, audit hoặc DR, gần như không đọc.", "Lớp lưu trữ như S3 Glacier Deep Archive.", "Phải restore trước, mất phút tới giờ."],
-        why: "Object ở S3 Glacier Flexible Retrieval và Deep Archive không đọc được ngay; phải restore một bản tạm trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html). Không phải lớp archive nào cũng chậm: Archive của GCS vẫn đọc trong mili giây nhưng lưu tối thiểu 365 ngày (https://cloud.google.com/storage/docs/storage-classes).",
+        why: "Object ở S3 Glacier Flexible Retrieval và Deep Archive không đọc được ngay; phải restore một bản tạm trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html). Không phải lớp archive nào cũng chậm: Archive của GCS vẫn đọc trong mili giây nhưng lưu tối thiểu 365 ngày (https://docs.cloud.google.com/storage/docs/storage-classes).",
       },
     ],
   },

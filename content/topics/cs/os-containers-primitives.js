@@ -53,7 +53,7 @@ BK.topic({
         rows: [
           {
             cells: ["`/proc/<pid>/ns/*`", "Mỗi file là một symlink như `uts:[4026531838]`; cùng inode là cùng namespace."],
-            why: "So hai process có chung namespace không bằng cách so inode trong `readlink` (https://man7.org/linux/man-pages/man7/namespaces.7.html). Có từ Linux 3.0 cho ipc, net, uts; 3.8 cho mnt, pid, user; 4.6 cho cgroup; 5.6 cho time.",
+            why: "So chính xác thì dùng `stat` để so cả device ID lẫn inode (https://man7.org/linux/man-pages/man7/namespaces.7.html). Có từ Linux 3.0 cho ipc, net, uts; 3.8 cho mnt, pid, user; 4.6 cho cgroup; 5.6 cho time.",
           },
           {
             cells: ["`setns()`", "Cho process gọi nhập vào namespace có sẵn qua file descriptor của file trong `/proc/<pid>/ns/`."],
