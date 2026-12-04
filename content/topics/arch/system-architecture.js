@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Conway’s Law**: kiến trúc phản chiếu cấu trúc giao tiếp của tổ chức; ranh giới service nên khớp ranh giới team.",
-          why: "Conway (1968): tổ chức thiết kế hệ thống sẽ tạo ra bản sao cấu trúc giao tiếp của chính nó (https://www.melconway.com/Home/Committees_Paper.html). Hai team phải thống nhất mỗi lần đổi sẽ tạo ra hai module dính chặt.",
+          why: "Conway (1968): tổ chức thiết kế hệ thống sẽ tạo ra bản sao cấu trúc giao tiếp của chính nó (https://www.melconway.com/Home/Committees_Paper.html). Hai team phải thống nhất mỗi lần đổi sẽ tạo ra hai module dính chặt. Xem Team Topologies & Inverse Conway.",
         },
         {
           t: "**Database per service**: service khác lấy dữ liệu qua API hoặc event, không đọc thẳng bảng.",
