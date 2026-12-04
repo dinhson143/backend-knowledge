@@ -79,7 +79,7 @@ BK.topic({
           },
           {
             cells: ["Staging tự động, prod duyệt tay", "Bot cập nhật image ở staging, mở PR cho prod.", "Nhanh ở staging, vẫn có người duyệt prod."],
-            why: "Flux đưa release mới tự động vào staging và đẩy thay đổi prod lên nhánh mới để mở PR duyệt tay (https://fluxcd.io/flux/guides/repository-structure/). Promote vẫn là commit, nên ai duyệt và lúc nào đều nằm trong Git.",
+            why: "Flux đưa release mới tự động vào staging và đẩy thay đổi prod lên nhánh mới để mở PR duyệt tay (https://fluxcd.io/flux/guides/repository-structure/). Promote vẫn là commit, nên ai duyệt và lúc nào đều nằm trong Git. Deploy cùng app ra nhiều cluster xem Multi-cluster & ApplicationSet.",
           },
         ],
       },

@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Consumer** — dedupe message id bằng `INSERT … ON CONFLICT DO NOTHING` cùng transaction với kết quả. Kafka EOS (`enable.idempotence`, `acks=all`, `read_committed`) chỉ phủ trong Kafka (https://kafka.apache.org/44/configuration/producer-configs/).",
-      why: "Crash sau khi ghi Postgres, trước khi commit offset, thì message được đọc lại. Lưu offset cùng chỗ với output (https://kafka.apache.org/44/design/design/#message-delivery-semantics).",
+      why: "Crash sau khi ghi Postgres, trước khi commit offset, thì message được đọc lại. Lưu offset cùng chỗ với output (https://kafka.apache.org/44/design/design/#message-delivery-semantics). Cơ chế EOS trong Kafka xem Kafka Transactions.",
     },
   ],
   sections: [

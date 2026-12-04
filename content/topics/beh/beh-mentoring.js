@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Kiểm tiến bộ** — giao câu hỏi hoặc việc nhỏ, bạn xem lại trước khi sang phần sau.",
-          why: "SRE book gợi ý bài tập hỏi về cách service chạy, và cấp quyền production theo từng bậc khi học xong từng phần.",
+          why: "SRE book gợi ý checklist học on-call, và cấp quyền production theo từng bậc khi người học hoàn thành từng phần checklist.",
         },
         {
           t: "**Giao dần trách nhiệm** — họ quan sát bạn làm, rồi đổi vai để bạn quan sát họ.",

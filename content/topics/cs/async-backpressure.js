@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Bên nhận xin dữ liệu (pull)", "Async iterator", "Stream chế độ paused, async iterator", "Consumer tự đọc channel", "`java.util.concurrent.Flow`: `request(n)`"],
-        why: "Reactive Streams cấm Publisher gửi nhiều hơn số Subscriber đã `request` (https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/master/README.md). Bên nhận nắm nhịp nên không bị đẩy quá sức.",
+        why: "Reactive Streams cấm Publisher gửi nhiều hơn số Subscriber đã `request` (https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/master/README.md). Bên nhận nắm nhịp nên không bị đẩy quá sức. Xem Reactive Streams.",
       },
     ],
   },

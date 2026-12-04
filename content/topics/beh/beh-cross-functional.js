@@ -88,7 +88,7 @@ BK.topic({
       points: [
         {
           t: "Kể PM hay designer là người sai, bạn là người cứu dự án.",
-          why: "Người nghe đoán bạn sẽ kể về họ theo cách đó. Bất đồng và thuyết phục là nhóm câu riêng: xem Câu hỏi behavioral hay gặp.",
+          why: "Người nghe đoán bạn sẽ kể về họ theo cách đó. Bất đồng và thuyết phục là nhóm câu riêng: xem Ảnh hưởng & bất đồng ở mức senior.",
         },
         {
           t: "Chỉ kể “tôi làm đúng spec được giao”, không có đóng góp vào giải pháp.",

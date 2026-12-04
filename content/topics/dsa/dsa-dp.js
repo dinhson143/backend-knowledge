@@ -43,7 +43,7 @@ BK.topic({
       },
       {
         cells: ["Khoảng / bitmask", "`dp[l][r]` / `dp[mask][i]`", "Chia tại `k` / thêm phần tử", "Burst Balloons; traveling salesman n nhỏ"],
-        why: "Ít gặp ở vòng thường; nhận ra dạng là đủ.",
+        why: "Ít gặp ở vòng thường; nhận ra dạng là đủ. Xem DP nâng cao: bitmask, khoảng, cây.",
       },
     ],
   },

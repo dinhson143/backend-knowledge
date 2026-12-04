@@ -175,7 +175,7 @@ BK.topic({
         },
         {
           t: "**Consumer lag** — offset cuối của partition trừ offset consumer đã commit.",
-          why: "Lag đo trực tiếp số message đang chờ, điều CPU hay số request không cho biết. Lag tăng đều nghĩa là consumer chậm hơn tốc độ ghi.",
+          why: "Lag đo trực tiếp số message đang chờ, điều CPU hay số request không cho biết. Lag tăng đều nghĩa là consumer chậm hơn tốc độ ghi. Scale số consumer theo lag xem Consumer Autoscaling theo Lag.",
         },
         {
           t: "**Nhiều group cùng đọc một topic** — analytics, search indexer và notification đọc cùng event.",
