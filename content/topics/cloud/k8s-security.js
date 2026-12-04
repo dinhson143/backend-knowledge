@@ -116,7 +116,10 @@ BK.topic({
         ],
       },
       points: [
-        "**Secret** nằm trong secret manager, vào container lúc chạy; không ở Git, Dockerfile hay file `.env`.",
+        {
+          t: "**Secret** nằm trong secret manager, vào container lúc chạy; không ở Git, Dockerfile hay file `.env`.",
+          why: "Cách đưa secret từ store vào pod và xoay vòng không restart tay có topic riêng. Xem Kubernetes Secrets: ESO & CSI Driver.",
+        },
         {
           t: "**Quét cấu hình** Dockerfile, Terraform và manifest Kubernetes để bắt pod chạy root hay thiếu `securityContext` trước khi apply.",
           why: "Scanner như Trivy có check cấu hình sai (`misconfig`) cho cả ba loại file (https://trivy.dev/docs/latest/scanner/misconfiguration/). Quét CVE trong image xem `image-delivery`.",
