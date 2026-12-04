@@ -89,6 +89,7 @@
     "content/topics/sd/temporal.js",
     "content/topics/sd/kafka-connect-schema-registry.js",
     "content/topics/sd/kafka-transactions.js",
+    "content/topics/sd/kafka-consumer-autoscaling.js",
     "content/topics/sd/observability.js",
     "content/topics/sd/structured-logging.js",
     "content/topics/sd/context-propagation.js",
