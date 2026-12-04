@@ -54,7 +54,7 @@ BK.topic({
       points: [
         {
           t: "**Chọn đặc tính** mà product team hoặc stakeholder thực sự quan tâm.",
-          why: "Fitness function nên nói rõ ý định của một \"-ility\" như scalability, security (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development). Đặc tính không ai cần thì gate chỉ làm chậm team.",
+          why: "Fitness function nên nói rõ ý định của một \"-ility\" như scalability, security (https://www.thoughtworks.com/insights/articles/fitness-function-driven-development). Đặc tính không ai cần thì gate chỉ làm chậm team. Xem Architecture Characteristics & Trade-off.",
         },
         {
           t: "**Định nghĩa phép đo khách quan** và ngưỡng: con số hoặc luật có/không.",
