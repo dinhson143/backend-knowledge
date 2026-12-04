@@ -49,7 +49,7 @@ BK.topic({
             cells: ["Copy", "Class có `status`.", "Cuốn vật lý: AVAILABLE, LOANED hoặc ON_HOLD."],
             why: "Status là enum ba giá trị thay cho hai cờ `is_loaned`, `is_held`: hai cờ cho phép tổ hợp vô nghĩa vừa đang mượn vừa đang giữ.",
           },
-          ["Member", "Class.", "Giữ số tiền phạt còn nợ và giới hạn mượn."],
+          ["Member", "Class.", "Giữ số tiền phạt còn nợ; giới hạn mượn là hằng của `Library`."],
           {
             cells: ["Loan", "Dataclass.", "Bản sao nào, ai mượn, hạn trả."],
             why: "Loan là object riêng thay vì field trên Copy, vì nó có dữ liệu của chính nó (hạn trả) và là đơn vị để tính phạt, thống kê, lịch sử.",
@@ -73,10 +73,10 @@ BK.topic({
             cells: ["`return_copy(copy_id, today)`", "Đóng Loan, tính phạt, chuyển cuốn cho hàng chờ hoặc lên kệ.", "Cuốn không đang được mượn."],
             why: "Chuyển cho hàng chờ ngay lúc trả, không đặt lên kệ rồi chờ người đặt tới. Nếu lên kệ trước, người không xếp hàng có thể mượn mất cuốn đó.",
           },
-          ["`reserve(member, isbn)`", "Thêm member vào cuối hàng chờ của đầu sách.", "Đã có trong hàng, hoặc còn cuốn trên kệ."],
+          ["`reserve(member, isbn, today)`", "Thêm member vào cuối hàng chờ của đầu sách.", "Đã có trong hàng, hoặc còn cuốn trên kệ."],
           {
-            cells: ["`expire_holds(today)`", "Giữ quá hạn thì chuyển cho người kế tiếp.", "Không từ chối; gọi đầu mỗi thao tác."],
-            why: "Hết hạn kiểu lười: không cần timer, mỗi thao tác dọn trước khi đọc trạng thái. Hệ thống thật có thêm job định kỳ để báo người kế tiếp đúng lúc.",
+            cells: ["`expire_holds(today)`", "Giữ quá hạn thì chuyển cho người kế tiếp.", "Không từ chối; gọi đầu `checkout` và `reserve`."],
+            why: "Hết hạn kiểu lười: không cần timer, thao tác nào đọc trạng thái kệ và hàng chờ thì dọn trước. Hệ thống thật có thêm job định kỳ để báo người kế tiếp đúng lúc.",
           },
         ],
       },
