@@ -136,7 +136,7 @@ BK.topic({
       points: [
         {
           t: "**Nâng version** khoảng mỗi năm (standard support ~14 tháng/version), kèm add-on CoreDNS, kube-proxy, VPC CNI, LB Controller.",
-          why: "Upstream ra minor version khoảng mỗi 4 tháng. Nâng control plane mà quên add-on có thể hỏng DNS hoặc networking.",
+          why: "Upstream ra minor version khoảng mỗi 4 tháng. Nâng control plane mà quên add-on có thể hỏng DNS hoặc networking. Xem Nâng version cluster Kubernetes.",
         },
         {
           t: "**Tự lắp ghép**: ingress, autoscaler, GitOps, monitoring là các component riêng.",
