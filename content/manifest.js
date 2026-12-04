@@ -223,6 +223,7 @@
     "content/topics/cloud/image-delivery.js",
     "content/topics/cloud/helm-kustomize.js",
     "content/topics/cloud/gitops.js",
+    "content/topics/cloud/k8s-multi-cluster.js",
     "content/topics/cloud/devsecops-pipeline.js",
     "content/topics/cloud/vpc-network-cost.js",
     "content/topics/cloud/iac-terraform.js",
