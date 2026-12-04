@@ -26,7 +26,7 @@ BK.topic({
       },
       {
         cells: ["`re.match(p, s)`", "Chỉ khớp tại đầu chuỗi.", "Hiếm khi cần; dễ nhầm với `search`."],
-        why: "`re.match(r\"\\d+\", \"id 42\")` trả `None` dù chuỗi có số (đo trên 3.14.6). Docs 3.15 đổi tên thành `prefixmatch` và soft-deprecate `match`, hành vi không đổi (https://docs.python.org/3/library/re.html).",
+        why: "`re.match(r\"\\d+\", \"id 42\")` trả `None` dù chuỗi có số (đo trên 3.14.6). Từ 3.15 hàm này có thêm tên `prefixmatch`, còn tên `match` bị soft-deprecate nhưng không bị gỡ (https://docs.python.org/3/library/re.html).",
       },
       {
         cells: ["`re.fullmatch(p, s)`", "Khớp khi pattern phủ hết chuỗi.", "Validate input: mã, email, số."],
@@ -107,7 +107,7 @@ BK.topic({
       points: [
         {
           t: "**Group lặp lồng nhau** như `(\\w+\\s?)*$` có thể treo CPU trên dòng log dài không khớp.",
-          why: "Module `re` là engine backtracking và không có tham số timeout; input gần khớp buộc engine thử mọi cách chia. Đo trên 3.14.6: 22 ký tự `a` kèm `!` mất khoảng 0,4 giây, mỗi 2 ký tự thêm thì gấp khoảng 4 lần. Cơ chế và cách chặn: xem Regex & Finite Automata.",
+          why: "Module `re` là engine backtracking và không có tham số timeout; input gần khớp buộc engine thử mọi cách chia. Đo trên 3.14.6: 22 ký tự `a` kèm `!` mất khoảng 0,3 giây, mỗi 2 ký tự thêm thì gấp khoảng 4 lần. Cơ chế và cách chặn: xem Regex & Finite Automata.",
         },
         {
           t: "**Chuỗi người dùng ghép vào pattern** phải qua `re.escape`, nếu không `.` và `*` thành ký tự đặc biệt.",

@@ -25,7 +25,7 @@ BK.topic({
         why: "`dumps` luôn trả `str`; `loads` nhận cả `bytes` mã hoá UTF-8, UTF-16 hoặc UTF-32 từ 3.6 (https://docs.python.org/3/library/json.html).",
       },
       {
-        cells: ["orjson", "`bytes` UTF-8", "Tự serialize dataclass, datetime, UUID, numpy.", "`NaN` và `Infinity` thành `null`; thụt lề chỉ 2 khoảng trắng."],
+        cells: ["orjson", "`bytes` UTF-8", "Tự serialize dataclass, datetime, UUID; numpy cần bật cờ.", "`NaN` và `Infinity` thành `null`; thụt lề chỉ 2 khoảng trắng."],
         why: "README: `dumps` trả `bytes`, datetime theo RFC 3339, numpy cần `OPT_SERIALIZE_NUMPY`, key không phải `str` cần `OPT_NON_STR_KEYS` (https://github.com/ijl/orjson). Đổi từ `json` sang thì mọi chỗ ghi `str` phải đổi sang `bytes`.",
       },
       {
@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["`pickle` (stdlib)", "`bytes`", "Gần như mọi object Python, kể cả class tự viết.", "Chỉ Python đọc được; không an toàn với dữ liệu ngoài."],
-        why: "Docs so với JSON: pickle là định dạng nhị phân, không đọc được bằng mắt, chỉ dùng trong Python; JSON mặc định không biểu diễn class tự viết (https://docs.python.org/3/library/pickle.html). Protocol mặc định là 5, có từ 3.8.",
+        why: "Docs so với JSON: pickle là định dạng nhị phân, không đọc được bằng mắt, chỉ dùng trong Python; JSON mặc định không biểu diễn class tự viết (https://docs.python.org/3/library/pickle.html). Protocol 5 có từ 3.8 và thành mặc định từ 3.14.",
       },
     ],
   },
