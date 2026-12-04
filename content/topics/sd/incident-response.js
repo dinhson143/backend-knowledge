@@ -55,7 +55,7 @@ BK.topic({
     },
     {
       t: "**Postmortem không đổ lỗi** ghi tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo; nhìn nguyên nhân góp phần, không nhìn cá nhân.",
-      why: "Bạn không sửa được con người nhưng sửa được hệ thống và quy trình; không sợ bị đổ lỗi thì người ta mới báo sớm (https://sre.google/sre-book/postmortem-culture/).",
+      why: "Bạn không sửa được con người nhưng sửa được hệ thống và quy trình; không sợ bị đổ lỗi thì người ta mới báo sớm (https://sre.google/sre-book/postmortem-culture/). Theo dõi action item tới khi đóng: xem Postmortem Follow-up & Incident Metrics.",
     },
     {
       t: "**Ngưỡng viết postmortem** đặt trước: ngừng hoặc suy giảm quá ngưỡng, mất dữ liệu, on-call can thiệp, xử lý lâu, giám sát lỗi.",
