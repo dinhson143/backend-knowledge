@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Ghi ngày review cuối** và nhắc owner khi doc quá lâu không ai xem lại.",
-      why: "Google gắn \"freshness date\" vào doc và gửi email nhắc khi doc không được động tới, ví dụ ba tháng. Doc nằm trong source control nên đổi ngày cũng qua code review, buộc người sửa đọc lại (https://abseil.io/resources/swe-book/html/ch10.html).",
+      why: "Google gắn \"freshness date\" vào doc và gửi email nhắc khi doc không được động tới, ví dụ ba tháng. Doc nằm trong source control nên đổi ngày cũng phải qua code review, và doc được xem lại định kỳ (https://abseil.io/resources/swe-book/html/ch10.html).",
     },
     {
       t: "**Xoá doc chết**; chưa chắc thì đánh dấu lỗi thời và trỏ sang chỗ mới.",

@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Dependency: database, cache, queue", "`compose.yaml`", "Cài tay từng service, lệch phiên bản so với production."],
-        why: "Twelve-Factor khuyên mọi môi trường dùng cùng loại và phiên bản backing service, kể cả khi adapter trên lý thuyết che được khác biệt (https://12factor.net/dev-prod-parity). Ghim tag image theo đúng major version đang chạy production.",
+        why: "Twelve-Factor khuyên mọi môi trường dùng cùng loại và phiên bản backing service, kể cả khi adapter trên lý thuyết che được khác biệt (https://12factor.net/dev-prod-parity). Từ đó suy ra khuyến nghị: ghim tag image theo major version đang chạy production.",
       },
       {
         cells: ["Dữ liệu mẫu", "Seed script commit trong repo", "Database rỗng, hoặc dữ liệu chép từ production."],
@@ -71,7 +71,7 @@ BK.topic({
         lines: [
           "services:",
           "  db:",
-          ["    image: postgres:17", "Cùng major version với production."],
+          ["    image: postgres:17", "Khuyến nghị: ghim cùng major version với production."],
           "    environment:",
           "      POSTGRES_USER: app",
           ["      POSTGRES_PASSWORD: dev-only", "Mật khẩu chỉ dùng ở dev, không phải secret thật."],
@@ -96,8 +96,8 @@ BK.topic({
       code: {
         lang: "makefile",
         lines: [
-          [".PHONY: dev db-reset", "Hai target là tên lệnh, không phải tên file."],
-          ["dev: ; docker compose up --wait", "Lệnh đặt sau `;` cùng dòng; viết dòng riêng thì phải thụt bằng tab."],
+          [".PHONY: dev db-reset", "Phony target là tên lệnh, không phải tên file (https://www.gnu.org/software/make/manual/html_node/Phony-Targets.html)."],
+          ["dev: ; docker compose up --wait", "Lệnh đặt sau `;` cùng dòng; viết dòng riêng thì phải thụt bằng tab (https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html)."],
           ["db-reset: ; docker compose down -v && docker compose up --wait", "Xoá volume rồi dựng lại, seed chạy lại từ đầu."],
         ],
       },
