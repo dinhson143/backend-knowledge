@@ -37,6 +37,7 @@ BK.topic({
       },
       {
         cells: ["Cơ chế bên dưới", "`select`, `epoll`, `kqueue`", "IOCP (Windows), io_uring (Linux)"],
+        why: "Xem io_uring.",
       },
     ],
   },
