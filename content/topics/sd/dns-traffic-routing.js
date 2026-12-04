@@ -23,11 +23,11 @@ BK.topic({
       },
       {
         cells: ["Weighted", "Tỉ lệ trọng số của record trên tổng trọng số nhóm.", "Chuyển dần traffic, canary giữa hai stack."],
-        why: "Trọng số 1 và 255 cho record đầu 1/256 traffic; đặt 0 để ngừng gửi. Record trọng số 0 vẫn được trả khi mọi record trọng số dương đều hỏng (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html).",
+        why: "Trọng số 1 và 255 cho record đầu 1/256 traffic; đặt 0 để ngừng gửi. Khi mọi record trong nhóm có health check, record trọng số 0 vẫn được trả lúc mọi record trọng số dương đều hỏng (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html).",
       },
       {
         cells: ["Latency-based", "Region có latency tới user thấp nhất theo số đo của AWS.", "Active-active nhiều region, cần nhanh nhất."],
-        why: "Số đo là latency giữa user và data center AWS, lấy trong một khoảng thời gian, nên user tuần này vào Oregon tuần sau có thể vào Singapore (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html).",
+        why: "Số đo là latency giữa vị trí user và từng region AWS, lấy trong một khoảng thời gian, nên user tuần này vào Oregon tuần sau có thể vào Singapore (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html).",
       },
       {
         cells: ["Geolocation", "Vị trí nguồn query: châu lục, quốc gia, bang ở Mỹ.", "Nội dung theo nước, giới hạn vùng phân phối."],
@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Đủ ngưỡng thì đổi trạng thái** — endpoint unhealthy sau `FailureThreshold` lần lỗi liên tiếp, mặc định 3.",
-          why: "Ngưỡng nhận từ 1 đến 10. Route 53 coi endpoint khoẻ khi hơn 18% checker báo khoẻ, để vài nơi bị cô lập mạng không làm failover nhầm.",
+          why: "Ngưỡng nhận từ 1 đến 10. Route 53 coi endpoint khoẻ khi hơn 18% checker báo khoẻ, để vài nơi bị cô lập mạng không làm failover nhầm (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html).",
         },
         {
           t: "**Route 53 ngừng trả record hỏng** — query mới nhận IP của record khoẻ, không cần ai sửa record.",
@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Cần ổn định thì dùng geolocation** — latency-based có thể đưa cùng một user sang region khác theo thời gian.",
-          why: "Dữ liệu latency đổi thường xuyên nên một user có thể chuyển region; AWS khuyên geolocation hoặc geoproximity khi cần định tuyến ổn định (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html). Dữ liệu có home region: xem Geo-partitioning & Data Residency.",
+          why: "AWS khuyên geolocation hoặc geoproximity khi cần định tuyến ổn định (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html). Dữ liệu có home region: xem Geo-partitioning & Data Residency.",
         },
         {
           t: "**Health check nông báo khoẻ sai** — trả 200 từ web server không chứng minh region phục vụ được.",

@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Gặp đỉnh đã thăm** — Đó là back edge: `low[v] = min(low[v], tin[to])`.",
-          why: "DFS trên graph vô hướng không có cross edge: đỉnh đã thăm là tổ tiên, hoặc con cháu đã xong có `tin` lớn hơn nên không làm `low` giảm. Bỏ qua đúng cạnh cha theo **id cạnh**, không theo đỉnh cha: cạnh song song với cạnh cha vẫn là back edge và làm cạnh cha hết là bridge.",
+          why: "DFS trên graph vô hướng không có cross edge: đỉnh đã thăm là tổ tiên, hoặc con cháu đã xong có `tin` lớn hơn nên không làm `low` giảm. Cạnh cha bị bỏ qua theo id cạnh, không theo đỉnh cha.",
         },
         {
           t: "**Rời đỉnh con** — Đẩy `low` lên cha: `low[v] = min(low[v], low[to])`.",
@@ -172,7 +172,7 @@ BK.topic({
       points: [
         {
           t: "**Bỏ qua cạnh cha theo đỉnh** thay vì theo id cạnh: cạnh song song với cạnh cha bị báo nhầm là bridge.",
-          why: "cp-algorithms dùng cờ `parent_skipped` để chỉ bỏ qua đúng một cạnh cây; cạnh song song thứ hai được xử lý như back edge.",
+          why: "cp-algorithms dùng cờ `parent_skipped` để chỉ bỏ qua đúng một cạnh cây; cạnh song song thứ hai được xử lý như back edge, nên cạnh cha không còn là bridge (https://cp-algorithms.com/graph/bridge-searching.html).",
         },
         {
           t: "**Đổi dấu hai luật** — Bridge cần `>`, articulation point cần `>=`; lệch nhau đúng một dấu bằng.",
