@@ -23,7 +23,7 @@ BK.topic({
         rows: [
           {
             cells: ["Thời điểm", "Lúc bắt đầu và lúc xong, cùng một múi giờ với metric."],
-            why: "Đối chiếu với sự cố là so mốc thời gian: thay đổi nằm ngay trước lúc triệu chứng bắt đầu là nghi phạm đầu tiên. Trường này là suy luận từ cách tra thay đổi, không lấy từ một chuẩn.",
+            why: "Đối chiếu với sự cố là so mốc thời gian: thay đổi nằm ngay trước lúc triệu chứng bắt đầu là nghi phạm đầu tiên.",
           },
           {
             cells: ["Phạm vi", "Service, region, phần trăm traffic hoặc nhóm instance bị đổi."],
@@ -39,7 +39,7 @@ BK.topic({
           },
           {
             cells: ["Cách rollback", "Lệnh hoặc version để quay lại, và có quay lại được không."],
-            why: "Ví dụ tự suy ra, không lấy từ nguồn: migration xoá cột hay email đã gửi cho khách không rollback được, nên ghi rõ để người trực không tốn thời gian thử. Xem Zero-downtime Deployment cho cách giữ rollback khả thi.",
+            why: "Migration xoá cột hay email đã gửi cho khách không rollback được, nên ghi rõ để người trực không tốn thời gian thử. Xem Zero-downtime Deployment cho cách giữ rollback khả thi.",
           },
         ],
       },
@@ -118,7 +118,7 @@ BK.topic({
       points: [
         {
           t: "**Lấy mốc triệu chứng** — xác định lúc metric bắt đầu xấu, không phải lúc alert kêu.",
-          why: "Alert thường kêu sau một khoảng chờ; lấy mốc alert dễ bỏ sót thay đổi nằm ngay trước triệu chứng. Đây là suy luận từ cách alert đánh giá theo cửa sổ.",
+          why: "Alert thường kêu sau một khoảng chờ; lấy mốc alert dễ bỏ sót thay đổi nằm ngay trước triệu chứng.",
         },
         {
           t: "**Lọc change log** theo service lỗi và các service nó phụ thuộc, trong cửa sổ trước mốc đó.",

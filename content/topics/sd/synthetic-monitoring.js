@@ -24,7 +24,7 @@ BK.topic({
       },
       {
         cells: ["Bỏ sót", "Request không bao giờ tới được process.", "Lỗi chỉ một phần user gặp, như một shard hay một tenant."],
-        why: "Probe đi một đường cố định với dữ liệu cố định (https://sre.google/workbook/implementing-slos/). Phân biệt DB chậm với mạng chậm cần white-box ở cả hai phía (https://sre.google/sre-book/monitoring-distributed-systems/).",
+        why: "SLO Workbook nói prober có thể bỏ sót lỗi chỉ ảnh hưởng một phần user (https://sre.google/workbook/implementing-slos/). Phân biệt DB chậm với mạng chậm cần white-box ở cả hai phía (https://sre.google/sre-book/monitoring-distributed-systems/).",
       },
       ["Dùng để", "Chẩn đoán nguyên nhân và cảnh báo sớm.", "Page khi user chắc chắn đang bị ảnh hưởng."],
     ],
@@ -46,7 +46,7 @@ BK.topic({
           },
           {
             cells: ["Script nhiều bước", "Một hành trình: đăng nhập, tìm, thêm giỏ, thanh toán.", "CloudWatch Synthetics canary, script có trình duyệt headless."],
-            why: "AWS gọi script này là canary, khác canary release; xem Canary analysis và progressive delivery. Canary viết bằng Node.js, Python hoặc Java, chạy thành Lambda, dùng được Playwright, Puppeteer hoặc Selenium, và chạy dày nhất mỗi phút một lần (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html).",
+            why: "AWS gọi script này là canary, khác canary release; xem Canary analysis và progressive delivery. Canary viết bằng Node.js, Python hoặc Java, chạy thành Lambda; bản Node.js và Python dùng được Playwright, Puppeteer hoặc Selenium. Canary chạy dày nhất mỗi phút một lần (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html).",
           },
         ],
       },
@@ -115,11 +115,11 @@ BK.topic({
         },
         {
           t: "**Probe thành công có thể che lỗi thật** khi cộng chung vào SLI của traffic user.",
-          why: "SLO Workbook: traffic tổng hợp cho thêm tín hiệu và dùng lại được SLO sẵn có, nhưng request tổng hợp thành công có thể che tín hiệu của user thật. Nó cũng chỉ tổng hợp được một phần nhỏ các loại request (https://sre.google/workbook/alerting-on-slos/). Vì vậy nên xem riêng tỉ lệ lỗi của traffic thật.",
+          why: "SLO Workbook: traffic tổng hợp cho thêm tín hiệu và dùng lại được SLO sẵn có, nhưng request tổng hợp thành công có thể che tín hiệu của user thật. Nó cũng chỉ tổng hợp được một phần nhỏ các loại request (https://sre.google/workbook/alerting-on-slos/).",
         },
         {
           t: "**Script giữ secret ngoài code** và chỉ gọi endpoint bạn kiểm soát.",
-          why: "Code canary gửi dạng zip hiện trong log CloudTrail; AWS khuyên lưu secret ở Secrets Manager và dùng IAM role hẹp. Log của canary ghi URL request, nên dùng `restrictedUrlParameters` để che tham số nhạy cảm; header và body mặc định không được ghi (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/servicelens_canaries_security.html).",
+          why: "Code canary gửi dạng zip hiện trong log CloudTrail; AWS khuyên không để secret trong code, dùng Secrets Manager và IAM role hẹp. Log của canary ghi URL request, nên dùng `restrictedUrlParameters` để che tham số nhạy cảm; header và body mặc định không được ghi (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/servicelens_canaries_security.html).",
         },
       ],
     },
