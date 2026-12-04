@@ -42,7 +42,7 @@ BK.topic({
         },
         {
           t: "**Nhận phần tử** — Publisher gọi `onNext` tối đa bằng demand còn lại; Subscriber xử lý xong thì xin tiếp.",
-          why: "Luật 1.1: tổng `onNext` luôn không vượt tổng đã xin. Hết demand thì Publisher phải giữ, bỏ hoặc báo lỗi, không được đẩy thêm (https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/master/README.md).",
+          why: "Luật 1.1: tổng `onNext` luôn không vượt tổng đã xin. Subscriber xin thêm lúc nào cũng được; Subscription phải nhận demand tới `Long.MAX_VALUE` (luật 3.17, https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/master/README.md).",
         },
         {
           t: "**Kết thúc** — Publisher gửi `onComplete` hoặc `onError`, hoặc Subscriber gọi `cancel()`; sau đó không còn tín hiệu nào.",
@@ -52,13 +52,13 @@ BK.topic({
     },
     {
       title: "Khi nguồn không chậm lại được",
-      intro: "Spec chỉ đặt cơ chế; nguồn không chậm được thì phải chọn đệm, bỏ hay báo lỗi. Bảng dùng tên operator của Reactor.",
+      intro: "Spec chỉ đặt cơ chế; nguồn không chậm được thì phải giữ trong buffer, bỏ hay báo lỗi. Bảng dùng tên operator của Reactor.",
       table: {
         head: ["Operator", "Hết demand thì", "Hợp khi"],
         rows: [
           {
-            cells: ["`onBackpressureBuffer(maxSize)`", "Đệm tối đa `maxSize`, tràn thì lỗi overflow và huỷ nguồn.", "Không được mất phần tử, burst ngắn."],
-            why: "Spring nói rõ spec chỉ đặt cơ chế, nguồn không chậm được thì phải đệm, bỏ hoặc báo lỗi (https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html). Bản không tham số đệm vô hạn, tức chỉ dời chỗ OOM. Mọi operator `onBackpressure*` xin vô hạn từ phía trên rồi tự xử lý phần dư (https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Flux.html).",
+            cells: ["`onBackpressureBuffer(maxSize)`", "Giữ tối đa `maxSize` phần tử, tràn thì lỗi overflow và huỷ nguồn.", "Không được mất phần tử, burst ngắn."],
+            why: "Spring nói rõ spec chỉ đặt cơ chế, nguồn không chậm được thì phải buffer, bỏ hoặc báo lỗi (https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html). Bản không tham số dùng buffer vô hạn, tức chỉ dời chỗ OOM. Mọi operator `onBackpressure*` xin vô hạn từ phía trên rồi tự xử lý phần dư (https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Flux.html).",
           },
           ["`onBackpressureDrop()`", "Bỏ mọi phần tử đến trong lúc downstream chưa xin.", "Metric, mẫu đo bỏ vài điểm cũng được."],
           ["`onBackpressureLatest()`", "Chỉ giữ phần tử mới nhất.", "Giá, vị trí: chỉ cần trạng thái mới nhất."],
@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**RxJava tách hai loại**: `Flowable` có backpressure theo spec, `Observable` không có.",
-          why: "README của RxJava dành `Observable` cho chuỗi ngắn và sự kiện GUI. Chuyển `Observable` sang `Flowable` phải chọn chiến lược tràn: đệm, bỏ hoặc giữ mới nhất (https://github.com/ReactiveX/RxJava/blob/3.x/README.md).",
+          why: "README của RxJava dành `Observable` cho chuỗi ngắn và sự kiện GUI. Chuyển `Observable` sang `Flowable` phải chọn chiến lược tràn: buffer, bỏ hoặc giữ mới nhất (https://github.com/ReactiveX/RxJava/blob/3.x/README.md).",
         },
         {
           t: "**Cold** chạy lại từ đầu cho mỗi Subscriber; **hot** đang chạy sẵn, Subscriber đến muộn chỉ thấy tín hiệu sau lúc subscribe.",
@@ -90,11 +90,11 @@ BK.topic({
           why: "WebFlux chạy trên thread pool nhỏ, cỡ cố định, vì giả định app không bao giờ chặn. Có JPA hay JDBC blocking thì Spring khuyên giữ Spring MVC (https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html).",
         },
         {
-          t: "**Reactive đáng dùng** khi dữ liệu là stream nhiều phần tử theo thời gian và mọi tầng từ driver tới HTTP đều non-blocking.",
-          why: "Spring: app MVC đang chạy tốt thì không cần đổi, code tuần tự dễ viết, đọc và debug nhất. Bắt đầu nhỏ bằng `WebClient` gọi service khác rồi đo lợi ích (https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html).",
+          t: "**Chỉ đổi sang reactive khi cả stack non-blocking**; app MVC đang chạy tốt thì Spring khuyên giữ nguyên.",
+          why: "Spring: code tuần tự dễ viết, đọc và debug nhất, và phần lớn thư viện vốn blocking. Bắt đầu nhỏ bằng `WebClient` gọi service khác rồi đo lợi ích (https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html).",
         },
         {
-          t: "**Async/await hay virtual thread đủ** cho request–response thường: mỗi request chờ vài lời gọi rồi trả.",
+          t: "**Virtual thread** cho code tuần tự phục vụ nhiều request mà không cần chuỗi operator.",
           why: "JEP 444: ở kiểu pipeline async, stack trace không còn ngữ cảnh, debugger không bước qua được logic request, profiler không gán được chi phí. Virtual thread giữ code tuần tự mà vẫn phục vụ nhiều request (https://openjdk.org/jeps/444).",
         },
       ],
@@ -141,12 +141,12 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Hỏi backpressure trong reactive: nói **`request(n)` từ bên nhận**, Publisher không gửi quá demand.", why: "Rồi nêu ba lựa chọn khi nguồn không chậm được: đệm có giới hạn, bỏ phần tử, hoặc báo lỗi." },
+    "Hỏi backpressure trong reactive: nói **`request(n)` từ bên nhận** và luật Publisher không gửi quá demand.",
     "Hỏi có nên chuyển sang WebFlux: kiểm tra dependency blocking trước, vì một driver JDBC là đủ phá event loop.",
   ],
   cards: [
     ["Publisher được gửi bao nhiêu `onNext`?", "Không quá tổng số Subscriber đã xin qua `request(n)` trừ số đã giao, tức demand còn lại."],
     ["Vì sao `subscribe(consumer)` trong Reactor không có backpressure?", "Nó xin `Long.MAX_VALUE`, spec cho phép coi là vô hạn nên nguồn đẩy hết tốc độ."],
-    ["Nguồn hot không chậm lại được thì làm gì?", "Chọn một chiến lược tràn: đệm có giới hạn, bỏ phần tử, chỉ giữ mới nhất, hoặc báo lỗi overflow."],
+    ["Nguồn hot không chậm lại được thì làm gì?", "Chọn một chiến lược tràn: buffer có giới hạn, bỏ phần tử, chỉ giữ mới nhất, hoặc báo lỗi overflow."],
   ],
 });

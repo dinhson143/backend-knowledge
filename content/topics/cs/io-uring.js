@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Server epoll vẫn tốn một syscall cho mỗi `read()` và `write()`, còn đọc file thường vẫn chặn thread.",
     idea: "Xếp nhiều thao tác vào queue chung với kernel, gửi một lần, rồi đọc kết quả hoàn tất ở queue kia.",
-    tradeoff: "Kết quả về không theo thứ tự, API khó hơn epoll, và nhiều môi trường tắt io_uring vì bảo mật.",
+    tradeoff: "Kết quả về không theo thứ tự, API khó hơn epoll, và Docker chặn io_uring mặc định vì bảo mật.",
   },
   sections: [
     {
@@ -81,8 +81,8 @@ BK.topic({
           why: "Docker ghi lý do là lỗ hổng có thể dùng để thoát container (https://docs.docker.com/engine/security/seccomp/). App chạy trong container cần đường lùi về epoll hoặc thread pool.",
         },
         {
-          t: "**Admin có thể tắt hẳn** bằng sysctl `kernel.io_uring_disabled`: 0 là bật, 1 chỉ cho nhóm được phép, 2 tắt mọi process.",
-          why: "Khi tắt, `io_uring_setup()` trả `-EPERM`; instance đã tạo vẫn dùng được. Tài liệu kernel nêu mục đích là thu nhỏ bề mặt tấn công (https://docs.kernel.org/admin-guide/sysctl/kernel.html).",
+          t: "**Admin có thể tắt hẳn** bằng sysctl `kernel.io_uring_disabled`: 0 là bật, 1 chặn process không đặc quyền, 2 chặn mọi process.",
+          why: "Mức 1 vẫn cho process có `CAP_SYS_ADMIN` hoặc thuộc `io_uring_group`. Khi bị chặn, `io_uring_setup()` trả `-EPERM`; instance đã tạo vẫn dùng được. Tài liệu kernel nêu mục đích là thu nhỏ bề mặt tấn công (https://docs.kernel.org/admin-guide/sysctl/kernel.html).",
         },
         {
           t: "**Ít khi gọi syscall thô.** liburing bọc việc dựng ring và logic SQPOLL trong `io_uring_submit`.",
@@ -93,7 +93,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi io_uring khác epoll gì: nói **readiness với completion**, rồi **gửi cả lô** trong một syscall và đọc được file thường.",
-    "Đề xuất io_uring thì nói luôn đường lùi về epoll, vì container và nhiều kernel tắt nó.",
+    "Đề xuất io_uring thì nói luôn đường lùi về epoll, vì Docker chặn nó mặc định và admin có thể tắt bằng sysctl.",
   ],
   cards: [
     ["Vì sao io_uring bớt được syscall?", "SQ và CQ là ring chung với kernel: app xếp nhiều SQE rồi gửi bằng một `io_uring_enter`, hoặc không gọi gì khi bật SQPOLL."],

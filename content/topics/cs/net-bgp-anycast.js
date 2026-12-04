@@ -36,7 +36,7 @@ BK.topic({
   sections: [
     {
       title: "BGP chọn route thế nào",
-      intro: "Mỗi router BGP lặp lại ba pha của RFC 4271 mục 9.1 mỗi khi nhận UPDATE. Policy đứng trước độ dài đường.",
+      intro: "Mỗi khi nhận UPDATE, router BGP đi qua bốn bước; ba bước sau là ba pha của RFC 4271 mục 9.1. Policy đứng trước độ dài đường.",
       flow: true,
       points: [
         {
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Quảng bá tiếp** — route được chọn đi tiếp tới láng giềng mà policy cho phép, kèm AS của mình trên AS_PATH.",
-          why: "Pha 3 của mục 9.1 quyết định route đi ra ngoài (https://www.rfc-editor.org/rfc/rfc4271#section-9.1.3). Quảng bá vượt phạm vi dự định ở bước này chính là route leak.",
+          why: "Pha 3 của mục 9.1 quyết định route đi ra ngoài (https://www.rfc-editor.org/rfc/rfc4271#section-9.1.3). Gửi sang AS khác thì router chèn số AS của mình vào đầu AS_PATH (https://www.rfc-editor.org/rfc/rfc4271#section-5.1.2). Quảng bá vượt phạm vi dự định ở bước này chính là route leak.",
         },
       ],
     },
@@ -68,7 +68,7 @@ BK.topic({
           },
           {
             cells: ["Ví dụ", "Root DNS server, Cloudflare, AWS Global Accelerator.", "CloudFront, Route 53 latency routing."],
-            why: "Cuối 2007 đã có ít nhất 10 trên 13 root server dùng anycast (https://www.rfc-editor.org/rfc/rfc7094). Cloudflare quảng bá cùng IP từ các data center khắp thế giới (https://developers.cloudflare.com/learning-paths/get-started/concepts/cloudflare-ips/); IP tĩnh của Global Accelerator cũng là anycast (https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html).",
+            why: "Cuối 2007 đã có ít nhất 10 trên 13 root server dùng anycast (https://www.rfc-editor.org/rfc/rfc7094). Cloudflare quảng bá cùng IP từ các data center khắp thế giới (https://developers.cloudflare.com/learning-paths/get-started/concepts/cloudflare-ips/); IP tĩnh của Global Accelerator cũng là anycast (https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html). Route 53 có latency routing policy (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html).",
           },
           ["IP client nhìn thấy", "Một IP cố định cho mọi nơi.", "IP khác nhau theo vị trí user."],
           {
@@ -87,7 +87,7 @@ BK.topic({
         },
         {
           t: "**TCP sống lâu có thể đứt** khi route đổi giữa chừng và gói sau tới site khác.",
-          why: "Site mới không có trạng thái kết nối nên thường trả reset, và kết nối chắc chắn bị gián đoạn (https://www.rfc-editor.org/rfc/rfc7094#section-4.2). Client của WebSocket hay gRPC stream qua anycast cần tự reconnect.",
+          why: "Site mới không có trạng thái kết nối nên thường trả reset, và kết nối chắc chắn bị gián đoạn (https://www.rfc-editor.org/rfc/rfc7094#section-4.2). Suy ra: client WebSocket hay gRPC stream qua anycast nên có sẵn logic reconnect.",
         },
         {
           t: "**Anycast chia nhỏ DDoS**: mỗi site chỉ nhận phần tấn công từ vùng của nó.",
