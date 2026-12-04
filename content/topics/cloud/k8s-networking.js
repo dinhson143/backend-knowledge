@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**NodeLocal DNSCache** chạy cache DNS trên từng node, bỏ qua DNAT và conntrack cho truy vấn DNS.",
-          why: "Cache giảm conntrack race, tránh entry UDP của DNS làm đầy bảng conntrack và nối tới CoreDNS bằng TCP (https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/). Gói UDP bị rơi thường gây timeout DNS tới 30 giây, gồm 3 lần thử và 10 giây timeout.",
+          why: "Cache giảm conntrack race, tránh entry UDP của DNS làm đầy bảng conntrack, và kết nối từ cache tới CoreDNS có thể nâng lên TCP (https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/). Gói UDP bị rơi thường gây timeout DNS tới 30 giây, gồm 3 lần thử và 10 giây timeout.",
         },
       ],
     },

@@ -106,7 +106,7 @@ BK.topic({
           },
           {
             cells: ["`impersonate` trên users, groups, serviceaccounts", "Gửi request mang danh người khác và nhận quyền của họ."],
-            why: "Request mang header `Impersonate-User`, `Impersonate-Group`; `kubectl --as` đặt header này (https://kubernetes.io/docs/reference/access-authn-authz/user-impersonation/). Được impersonate group tuỳ ý là đặt được `system:masters`; giới hạn bằng `resourceNames`.",
+            why: "Request mang header `Impersonate-User`, `Impersonate-Group`; `kubectl --as` và `--as-group` đặt các header này (https://kubernetes.io/docs/reference/access-authn-authz/user-impersonation/). Được impersonate group tuỳ ý là đặt được `system:masters`; giới hạn bằng `resourceNames`.",
           },
           {
             cells: ["`list` hoặc `watch` Secret", "Đọc nội dung mọi Secret, không chỉ tên."],
@@ -143,7 +143,7 @@ BK.topic({
         },
         {
           t: "**Pod không gọi API** thì đặt `automountServiceAccountToken: false`.",
-          why: "Mặc định RBAC không cấp quyền gì cho ServiceAccount ngoài `kube-system` (https://kubernetes.io/docs/reference/access-authn-authz/rbac/), và token không dùng thì không nên nằm trong pod. Đặt trường này ở pod sẽ ghi đè cài đặt của ServiceAccount (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
+          why: "Mặc định RBAC không cấp quyền gì cho ServiceAccount ngoài `kube-system`, trừ quyền API discovery (https://kubernetes.io/docs/reference/access-authn-authz/rbac/), và token không dùng thì không nên nằm trong pod. Đặt trường này ở pod sẽ ghi đè cài đặt của ServiceAccount (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
         },
         {
           t: "**Kiểm bằng `kubectl auth can-i`** với `--as=system:serviceaccount:<ns>:<tên>` trước khi deploy.",

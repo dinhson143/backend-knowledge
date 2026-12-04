@@ -71,7 +71,7 @@ BK.topic({
     },
     {
       title: "Lệnh kubeadm trên node control plane đầu tiên",
-      intro: "Rút từ hướng dẫn nâng kubeadm 1.36 lên 1.37 trên Debian/Ubuntu; thay `x` bằng bản patch. Node khác bỏ hai lệnh `upgrade plan` và `apply`.",
+      intro: "Rút từ hướng dẫn nâng kubeadm 1.36 lên 1.37 trên Debian/Ubuntu; thay `x` bằng bản patch. Node control plane khác thay `upgrade plan` và `apply` bằng `kubeadm upgrade node`.",
       code: {
         lang: "bash",
         lines: [
