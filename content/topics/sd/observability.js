@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**RED và USE** — RED đo service (Rate, Errors, Duration); USE đo tài nguyên (Utilization, Saturation, Errors).",
-      why: "RED (https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) và USE (https://www.brendangregg.com/usemethod.html). RED cho biết **có** vấn đề, USE tìm **tài nguyên** gây ra. Dùng 70% vẫn có thể có queue dài.",
+      why: "RED (https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) và USE (https://www.brendangregg.com/usemethod.html). RED cho biết **có** vấn đề, USE tìm **tài nguyên** gây ra. Dùng 70% vẫn có thể có queue dài. Xem Dashboard theo tầng và dashboard-as-code.",
     },
     {
       t: "**Tracing** — header `traceparent` mang trace id qua mọi service; một service quên truyền là trace đứt tại đó.",
