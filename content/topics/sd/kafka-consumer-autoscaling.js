@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Đọc lag** — KEDA hỏi Kafka tổng lag của consumer group trên topic.",
-          why: "`lagThreshold` là mục tiêu cho tổng lag, tức tổng lag mọi partition, mặc định 10 (https://keda.sh/docs/2.18/scalers/apache-kafka/). `consumerGroup` phải đúng group mà pod đang dùng.",
+          why: "`lagThreshold` là mục tiêu cho tổng lag, tức tổng lag mọi partition (https://keda.sh/docs/2.18/scalers/apache-kafka/). `consumerGroup` phải đúng group mà pod đang dùng.",
         },
         {
           t: "**Kích hoạt từ 0** — lag vượt `activationLagThreshold` thì KEDA đưa workload từ 0 lên 1.",
