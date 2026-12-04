@@ -206,6 +206,7 @@
     "content/topics/beh/beh-ai-questions.js",
     "content/topics/beh/beh-cross-functional.js",
     "content/topics/beh/beh-mentoring.js",
+    "content/topics/beh/beh-company-values.js",
     "content/topics/beh/beh-interview-process.js",
     "content/topics/beh/beh-recruiter-screen.js",
     "content/topics/beh/beh-self-intro.js",
