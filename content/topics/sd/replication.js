@@ -35,7 +35,7 @@ BK.topic({
               "Mặc định của PostgreSQL, MySQL; đa số bài system design.",
               "Ghi giới hạn ở một máy; failover có độ trễ và rủi ro.",
             ],
-            why: "Một leader thì mọi ghi có một thứ tự duy nhất, follower chỉ cần áp log theo thứ tự đó nên không bao giờ xung đột. Muốn scale ghi thì phải shard, không phải thêm replica.",
+            why: "Một leader thì mọi ghi có một thứ tự duy nhất, follower chỉ cần áp log theo thứ tự đó nên không bao giờ xung đột. Muốn scale ghi thì phải shard, không phải thêm replica. Biến thể xếp replica thành chuỗi: xem Chain Replication & CRAQ.",
           },
           {
             cells: [

@@ -60,7 +60,7 @@ BK.topic({
       points: [
         {
           t: "**Trạng thái component** có năm mức: Operational, Under Maintenance, Degraded Performance, Partial Outage, Major Outage.",
-          why: "Statuspage tự tính trạng thái tổng của trang từ trạng thái từng component (https://support.atlassian.com/statuspage/docs/top-level-status-and-incident-impact-calculations). Gợi ý tự suy, không lấy từ nguồn: chia component theo tính năng khách thấy để khách tự biết mình có bị ảnh hưởng không.",
+          why: "Statuspage tự tính trạng thái tổng của trang từ trạng thái từng component (https://support.atlassian.com/statuspage/docs/top-level-status-and-incident-impact-calculations). Nên chia component theo tính năng khách thấy để khách tự biết mình có bị ảnh hưởng không.",
         },
         {
           t: "**Gửi thông báo cho subscriber** chỉ bật được khi incident đánh dấu ít nhất một component bị ảnh hưởng.",
@@ -102,7 +102,7 @@ BK.topic({
         },
         {
           t: "**Tiêu chí đăng công khai** — số sản phẩm và khách bị ảnh hưởng, mức nặng, mức khách nhận ra.",
-          why: "PagerDuty thêm một tiêu chí: khách có cần kích hoạt phương án dự phòng của họ không (https://docs.pagerduty.com/ops-guides/incident-response-guide/external-comms).",
+          why: "PagerDuty thêm một tiêu chí: khách có thể muốn chuẩn bị phương án dự phòng của họ (https://docs.pagerduty.com/ops-guides/incident-response-guide/external-comms).",
         },
         {
           t: "**Đường duyệt bài công khai** — ai viết, ai duyệt, ai đăng blog hay thông cáo, quyết từ trước.",
@@ -110,7 +110,7 @@ BK.topic({
         },
         {
           t: "**Status page không chạy chung hạ tầng** với hệ thống nó báo trạng thái.",
-          why: "Đây là suy luận, không lấy từ tài liệu đã dẫn: nếu status page dùng chung region, DNS hay tài khoản cloud thì nó sập cùng lúc với sự cố nó cần báo.",
+          why: "Nếu status page dùng chung region, DNS hay tài khoản cloud thì nó sập cùng lúc với sự cố nó cần báo.",
         },
       ],
     },

@@ -69,7 +69,7 @@ BK.topic({
         },
         {
           t: "**PID 1 trong container** nhận nuôi mọi orphan; app làm PID 1 mà không `wait()` thì zombie tích luỹ.",
-          why: "Orphan trong PID namespace được gán cho init của namespace đó (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). `docker run --init` chạy `docker-init` (xây trên `tini`) để dọn con (https://docs.docker.com/reference/cli/docker/container/run/). Phần signal của PID 1: xem Signal & Graceful Shutdown.",
+          why: "Orphan trong PID namespace được gán cho init của namespace đó (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). `docker run --init` chạy `docker-init` (xây trên `tini`) để dọn con (https://docs.docker.com/reference/cli/docker/container/run/). Phần signal của PID 1: xem Signal & Graceful Shutdown. Xem Container Primitives trong Linux.",
         },
         {
           t: "**Dọn con đúng**: handler `SIGCHLD` lặp `waitpid(-1, &st, WNOHANG)` tới khi trả 0.",

@@ -131,7 +131,7 @@ BK.topic({
   ],
   tips: [
     "Khi ước lượng băng thông, nói rõ kích thước payload **sau nén** và cách bạn có con số đó.",
-    { t: "Hỏi \"vì sao gRPC nhanh hơn REST JSON\": nói về số byte trên dây (Protobuf không gửi tên field), đừng chỉ nói \"nhị phân\".", why: "Protobuf bỏ tên field và dùng varint nên ít byte hơn (https://protobuf.dev/programming-guides/encoding/). Lợi thế còn lại của gRPC đến từ HTTP/2 multiplex. Xem gRPC: deadline, status, retry." },
+    { t: "Hỏi \"vì sao gRPC nhanh hơn REST JSON\": nói về số byte trên dây (Protobuf không gửi tên field), đừng chỉ nói \"nhị phân\".", why: "Protobuf bỏ tên field và dùng varint nên ít byte hơn (https://protobuf.dev/programming-guides/encoding/). Một lợi thế khác của gRPC là HTTP/2 multiplex. Xem gRPC: deadline, status, retry." },
   ],
   cards: [
     ["10.000 response/s, mỗi response 6 KB JSON trước nén. Băng thông ra là bao nhiêu?", "60 MB/s, tức khoảng 480 Mbit/s trước nén. Nén trên mẫu thật rồi nhân lại để có con số trên dây."],

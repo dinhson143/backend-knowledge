@@ -97,7 +97,7 @@ BK.topic({
         },
         {
           t: "**Flux `HelmRelease`** tự rollback khi upgrade lỗi nếu `upgrade.remediation.retries` ≥ 1 hoặc `remediateLastFailure: true`.",
-          why: "`retries` mặc định 0 và `remediateLastFailure` mặc định `false`; `strategy` mặc định `rollback`, hoặc `uninstall` rồi cài lại (https://fluxcd.io/flux/components/helm/helmreleases/). Rollback tự động không đổi Git, nên vẫn phải revert commit lỗi.",
+          why: "`retries` mặc định 0; `remediateLastFailure` mặc định `false` trừ khi `retries` > 0; `strategy` mặc định `rollback`, hoặc `uninstall` rồi cài lại (https://fluxcd.io/flux/components/helm/helmreleases/). Rollback tự động không đổi Git, nên vẫn phải revert commit lỗi.",
         },
       ],
     },

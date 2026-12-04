@@ -120,7 +120,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Async generator giữ connection hoặc cursor thì luôn dùng `async with aclosing(gen) as g: async for ...`.", why: "Cleanup chạy khi rời khối, kể cả khi `break` hay exception, thay vì chờ finalizer của event loop." },
+    "Async generator giữ connection hoặc cursor thì luôn dùng `async with aclosing(gen) as g: async for ...`.",
   ],
   cards: [
     ["`__aiter__` có được là `async def` không?", "Không. Từ 3.7 `__aiter__` phải trả thẳng async iterator; chỉ `__anext__` trả awaitable."],

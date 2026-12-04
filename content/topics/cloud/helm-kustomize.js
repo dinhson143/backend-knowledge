@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["Chọn khi", "Phát hành gói cho nhiều người cài, nhiều tuỳ chọn.", "Tự quản app của team, khác biệt môi trường ít."],
-        why: "Hai thứ ghép được: `helm install --post-renderer` cho Kustomize vá YAML Helm vừa render mà không fork chart (https://helm.sh/docs/topics/advanced/).",
+        why: "Hai thứ ghép được: post-renderer cho Kustomize vá YAML Helm vừa render mà không fork chart. Từ Helm 4, `--post-renderer` nhận tên một plugin loại postrenderer, không nhận đường dẫn file chạy (https://helm.sh/docs/helm/helm_upgrade/).",
       },
     ],
   },

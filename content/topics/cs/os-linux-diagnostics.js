@@ -23,7 +23,7 @@ BK.topic({
         rows: [
           {
             cells: ["`uptime`", "Load average 1, 5, 15 phút.", "Số 1 phút cao hơn nhiều số 15 phút: tải vừa tăng."],
-            why: "Load average trên Linux đếm task đang chạy hoặc chờ CPU (trạng thái R) và task chờ disk I/O (trạng thái D) (https://man7.org/linux/man-pages/man5/proc_loadavg.5.html). Vì vậy load cao chưa chắc là thiếu CPU.",
+            why: "Load average trên Linux đếm task đang chạy hoặc chờ CPU (trạng thái R) và task chờ disk I/O (trạng thái D) (https://man7.org/linux/man-pages/man5/proc_loadavg.5.html).",
           },
           {
             cells: ["`dmesg | tail`", "Lỗi kernel gần nhất.", "Có OOM killer hoặc TCP drop request."],
@@ -47,7 +47,7 @@ BK.topic({
           },
           {
             cells: ["`free -m`", "Cột `available`, `buff/cache`.", "`available` thấp và cache gần 0."],
-            why: "`available` ước lượng RAM còn cho app mới mà không phải swap; `free` thấp là bình thường vì Linux dùng RAM rảnh làm cache (https://man7.org/linux/man-pages/man1/free.1.html). Gregg lưu ý cache gần 0 thì đọc disk nhiều hơn và chậm hơn (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
+            why: "`available` ước lượng RAM còn cho app mới mà không phải swap (https://man7.org/linux/man-pages/man1/free.1.html). Gregg lưu ý Linux dùng RAM rảnh làm cache và lấy lại nhanh khi app cần; cache gần 0 thì đọc disk nhiều hơn và chậm hơn (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
           },
           {
             cells: ["`sar -n DEV 1`", "`rxkB/s`, `txkB/s` từng card mạng.", "Throughput chạm giới hạn của card."],
@@ -55,11 +55,11 @@ BK.topic({
           },
           {
             cells: ["`sar -n TCP,ETCP 1`", "`active/s`, `passive/s`, `retrans/s`.", "`retrans/s` tăng."],
-            why: "`active/s` xấp xỉ kết nối đi ra, `passive/s` xấp xỉ kết nối nhận vào. Retransmit là dấu hiệu mạng kém hoặc server quá tải đang drop gói (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
+            why: "`active/s` xấp xỉ kết nối đi ra, `passive/s` xấp xỉ kết nối nhận vào. Retransmit là dấu hiệu mạng kém hoặc server quá tải đang drop gói (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf). Tìm gói nào bị gửi lại: xem Packet Capture: tcpdump, mtr, conntrack.",
           },
           {
             cells: ["`top`", "Tóm tắt load, CPU, RAM và process nặng nhất.", "Số liệu khác hẳn các lệnh trước: tải đang dao động."],
-            why: "Gregg chạy `top` để xem có gì khác hẳn các lệnh trước, dấu hiệu tải dao động. `top` xoá màn hình mỗi lần cập nhật nên khó thấy xu hướng hơn output cuộn của `vmstat` hay `pidstat` (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
+            why: "`top` xoá màn hình mỗi lần cập nhật nên khó thấy xu hướng hơn output cuộn của `vmstat` hay `pidstat` (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
           },
         ],
       },

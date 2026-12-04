@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Lúc đăng bài", "Ghi id bài vào timeline của từng follower.", "Chỉ lưu bài một lần theo tác giả."],
-        why: "Tác giả có F follower thì một bài thành F lần ghi. Worker sau queue làm việc này để request đăng bài trả về ngay.",
+        why: "Tác giả có F follower thì một bài thành F lần ghi, do worker sau queue làm.",
       },
       {
         cells: ["Lúc đọc feed", "Đọc một list id đã sắp sẵn.", "Query bài mới của mọi người mình follow rồi merge."],

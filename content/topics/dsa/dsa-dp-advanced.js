@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Bitmask DP", "n rất nhỏ, cần nhớ tập phần tử đã dùng", "`dp[mask][last]`: đã thăm `mask`, đang ở `last`", "O(2ⁿ·n²) thời gian, O(2ⁿ·n) bộ nhớ"],
-        why: "Đây là thuật toán Bellman–Held–Karp (1962) cho traveling salesman, Θ(n²·2ⁿ) thời gian và Θ(n·2ⁿ) bộ nhớ (https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm). USACO Guide giải Hamiltonian Flights cùng độ phức tạp (https://usaco.guide/gold/dp-bitmasks). Ngưỡng n khoảng 15–20 là suy ra từ 2ⁿ·n², không phải con số của nguồn.",
+        why: "Đây là thuật toán Held–Karp cho traveling salesman. USACO Guide giải Hamiltonian Flights trong O(2ⁿ·n²) với bảng `2ⁿ × n` (https://usaco.guide/gold/dp-bitmasks). Ngưỡng n khoảng 15–20 là suy ra từ 2ⁿ·n², không phải con số của nguồn.",
       },
       {
         cells: ["Bitmask duyệt submask", "Chia tập thành các nhóm, ghép hai tập con", "`dp[mask]` lấy từ `dp[sub]` với `sub` ⊂ `mask`", "O(3ⁿ) cho mọi mask và submask"],
@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**DP trên cây trong Python**: lấy thứ tự DFS bằng stack, rồi duyệt ngược để con luôn tính trước cha.",
-      why: "Cây dạng đường thẳng sâu n tầng, đệ quy vượt giới hạn mặc định 1000 của CPython (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Thứ tự pop từ stack luôn đặt cha trước con.",
+      why: "Cây dạng đường thẳng sâu n tầng, đệ quy vượt giới hạn mặc định của CPython, `sys.getrecursionlimit()` trả 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Thứ tự pop từ stack luôn đặt cha trước con.",
     },
     {
       t: "**Rerooting**: đổi gốc từ cha `p` sang con `u` chỉ cần sửa phần đóng góp của `u`.",
