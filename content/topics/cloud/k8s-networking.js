@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Đổi đích ClusterIP** — luật kube-proxy hoặc chương trình eBPF trên node gửi gói tới IP một pod ready.",
-          why: "ClusterIP không gắn với card mạng nào; luật trong kernel ghi lại đích, nên không có tiến trình proxy nằm trên đường đi. Với `internalTrafficPolicy: Local`, chỉ endpoint trên cùng node được chọn, không có thì gói bị bỏ (https://kubernetes.io/docs/reference/networking/virtual-ips/).",
+          why: "Service proxy lập trình data plane để chặn hoặc ghi lại gói tin bằng API của hệ điều hành, nên việc chọn pod diễn ra ngay trên node gửi (https://kubernetes.io/docs/concepts/services-networking/). Với `internalTrafficPolicy: Local`, chỉ endpoint trên cùng node được chọn, không có thì gói bị bỏ (https://kubernetes.io/docs/reference/networking/virtual-ips/).",
         },
         {
           t: "**Mạng pod chở gói** — CNI plugin đã cấp IP cho pod; pod khác node vẫn nhận gói tới thẳng IP của nó.",
@@ -49,7 +49,7 @@ BK.topic({
           },
           {
             cells: ["kube-proxy `nftables`", "Bản kế nhiệm iptables, xử lý thay đổi endpoint nhanh hơn.", "Kernel từ 5.13, cluster có rất nhiều Service."],
-            why: "GA từ 1.33 (https://kubernetes.io/blog/2025/02/28/nftables-kube-proxy/). Khác iptables: NodePort mặc định chỉ nghe IP chính của node và kube-proxy không tự mở firewall cho dải NodePort.",
+            why: "GA từ 1.33 (https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/). Khác iptables: NodePort mặc định chỉ nghe IP chính của node và kube-proxy không tự mở firewall cho dải NodePort.",
           },
           {
             cells: ["kube-proxy `ipvs`", "Bộ cân bằng tải IPVS trong kernel.", "Không chọn cho cluster mới."],
