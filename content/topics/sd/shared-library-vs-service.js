@@ -68,7 +68,7 @@ BK.topic({
       points: [
         {
           t: "**SemVer**: MAJOR khi phá API, MINOR khi thêm tương thích ngược, PATCH khi sửa lỗi tương thích.",
-          why: "Bản `0.y.z` là giai đoạn phát triển đầu, mọi thứ có thể đổi bất cứ lúc nào (https://semver.org/). Sách Software Engineering at Google coi SemVer chỉ là ước lượng của con người về rủi ro, không bảo đảm tương thích thật (https://abseil.io/resources/swe-book/html/ch21.html).",
+          why: "Bản `0.y.z` là giai đoạn phát triển đầu, mọi thứ có thể đổi bất cứ lúc nào (https://semver.org/). Sách Software Engineering at Google coi số version SemVer chỉ là ước lượng mức tương thích, không chứng minh được tương thích thật (https://abseil.io/resources/swe-book/html/ch21.html).",
         },
         {
           t: "**Diamond dependency**: hai thư viện cần hai bản không tương thích của cùng một thư viện nền.",

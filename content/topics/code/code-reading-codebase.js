@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy được local** — build, chạy test, gọi thử một endpoint; chỗ nào vấp thì ghi vào README.",
-          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Google coi tài liệu như code: đưa vào source control, có review, và sửa cùng change với code nó mô tả (https://abseil.io/resources/swe-book/html/ch10.html).",
+          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Google coi tài liệu như code: đưa vào source control, có review, và sửa cùng change với code nó mô tả (https://abseil.io/resources/swe-book/html/ch10.html). Xem Reproducible Dev Environment.",
         },
         {
           t: "**Vẽ bản đồ thô** — liệt kê các app, kho dữ liệu và hệ thống ngoài mà codebase gọi tới.",

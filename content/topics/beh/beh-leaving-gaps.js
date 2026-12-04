@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-common-questions"],
   tldr: {
     t: "Trả lời bằng **ba câu thật**: chuyện gì đã xảy ra, bạn đã làm gì, vì sao muốn vị trí này. Không nói xấu chỗ cũ, không sửa mốc thời gian.",
-    why: "Ở Mỹ, nhà tuyển dụng có thể hỏi hoặc kiểm lịch sử làm việc qua background check, sau khi có đồng ý bằng văn bản của bạn (https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights). IEEE Spectrum khuyên không nói dối, nhưng cũng không cần kể hết mọi chi tiết (https://spectrum.ieee.org/ace-this-tricky-interview-question). Khung ba câu là gợi ý của site.",
+    why: "Ở Mỹ, nhà tuyển dụng có thể hỏi hoặc kiểm lịch sử làm việc; muốn thuê công ty làm background check thì phải có đồng ý bằng văn bản của bạn (https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights). IEEE Spectrum khuyên không nói dối, nhưng cũng không cần kể hết mọi chi tiết (https://spectrum.ieee.org/ace-this-tricky-interview-question). Khung ba câu là gợi ý của site.",
   },
   story: {
     problem: "Bị hỏi “vì sao nghỉ”, ứng viên kể năm phút về sếp cũ, hoặc nói vòng vo về khoảng trống tám tháng.",
@@ -52,7 +52,7 @@ BK.topic({
           },
           {
             cells: ["**Khoảng trống CV**", "Tự nêu lý do một câu, rồi việc đã làm và hiện đã sẵn sàng.", "Che khoảng trống bằng cách chỉ ghi năm."],
-            why: "Khảo sát toàn cầu của LinkedIn năm 2022: 51% người tuyển dụng dễ liên hệ hơn với ứng viên nói rõ bối cảnh khoảng nghỉ, 52% hiring manager muốn ứng viên tự nhắc tới nó (https://news.linkedin.com/2022/march/new-way-to-represent-career-breaks-on-linkedin). LinkedIn có mục career break trong phần Experience.",
+            why: "Khảo sát toàn cầu LinkedIn (3/2022): 51% người tuyển dụng dễ liên hệ hơn với ứng viên nói rõ bối cảnh khoảng nghỉ, 52% hiring manager muốn ứng viên tự nhắc tới nó (https://news.linkedin.com/2022/march/new-way-to-represent-career-breaks-on-linkedin). LinkedIn có mục career break trong phần Experience.",
           },
           {
             cells: ["**Đổi ngành, đổi mảng**", "Kỹ năng mang sang được, việc đã làm để lấp phần thiếu.", "Chê ngành cũ, hoặc giả vờ đã có kinh nghiệm."],

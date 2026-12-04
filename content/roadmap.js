@@ -59,7 +59,7 @@ window.ROADMAP = [
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
-      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "erasure-coding-durability", "pattern-blobs", "upload-resumable", "search", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
+      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "distributed-file-system", "erasure-coding-durability", "pattern-blobs", "upload-resumable", "content-defined-chunking", "search", "search-relevance-eval", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch"] },
@@ -88,7 +88,7 @@ window.ROADMAP = [
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-time-zones", "code-immutability", "code-fp-vs-oop", "code-api-design-code", "code-deep-modules"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-flaky-tests", "code-advanced-testing", "code-debugging", "code-refactoring", "technical-debt", "code-review", "code-static-analysis"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
-      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-git-history", "code-release-branches", "code-design-doc", "code-reading-codebase", "code-ownership"] },
+      { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-git-history", "code-release-branches", "code-design-doc", "code-living-docs", "code-dev-environment", "code-reading-codebase", "code-ownership", "code-branch-protection"] },
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
@@ -110,13 +110,13 @@ window.ROADMAP = [
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
     parts: [
       { id: "cloud.basics", title: "Container cơ bản", topics: ["container-basics", "dockerfile"] },
-      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-operations", "k8s-storage", "k8s-rightsizing", "k8s-troubleshooting", "k8s-security", "k8s-secrets-delivery", "k8s-operators", "k8s-admission-policy", "k8s-scheduling", "k8s-backup-velero"] },
+      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-networking", "k8s-operations", "k8s-storage", "k8s-rightsizing", "k8s-troubleshooting", "k8s-security", "k8s-secrets-delivery", "k8s-operators", "k8s-rbac", "k8s-admission-policy", "k8s-scheduling", "k8s-upgrade", "k8s-backup-velero"] },
       { id: "cloud.delivery", title: "Từ build tới deploy", topics: ["image-delivery", "devsecops-pipeline", "iac-terraform", "helm-kustomize", "gitops", "k8s-multi-cluster"] },
       { id: "cloud.aws", title: "Trên AWS", topics: ["aws-iam", "ecs", "eks", "ecs-vs-eks", "vpc-network-cost", "aws-lambda"] },
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
-      { id: "ops.observe", title: "Observability", topics: ["observability", "metric-types-histograms", "structured-logging", "log-pipeline-retention", "context-propagation", "distributed-tracing", "load-testing", "incident-response", "incident-communication", "prod-troubleshooting", "oncall-toil", "slo-alerting", "postmortem-followup", "synthetic-monitoring"] },
+      { id: "ops.observe", title: "Observability", topics: ["observability", "metric-types-histograms", "structured-logging", "log-pipeline-retention", "context-propagation", "distributed-tracing", "error-tracking", "load-testing", "incident-response", "incident-communication", "prod-troubleshooting", "oncall-toil", "slo-alerting", "postmortem-followup", "synthetic-monitoring", "dashboard-design", "k8s-monitoring"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "delivery-metrics-dora", "change-management", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "backup-strategy", "dr-drill"] },

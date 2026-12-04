@@ -62,7 +62,7 @@ BK.topic({
         },
         {
           t: "**Hết hạn và rà lại** — quyền tự thu hồi; log phiên được đối chiếu với lý do ban đầu.",
-          why: "Quyền tạm tạo một điểm audit tự nhiên: biết ai có quyền, vì sao và trong bao lâu (https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html).",
+          why: "Quyền tạm tạo một điểm audit tự nhiên: log cho biết rõ ai có quyền vào lúc nào (https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html).",
         },
       ],
     },

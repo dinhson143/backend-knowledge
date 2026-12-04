@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["ERROR", "Một chức năng không làm được", "Đếm bằng metric, cảnh báo theo tỉ lệ", "Bật"],
-        why: "Quy ước thực hành: một dòng ERROR không tự page người trực, cảnh báo đi từ metric và burn rate của SLO (xem Observability: log, metric, trace). Request sai validate không phải ERROR của service: theo định nghĩa của Python, ERROR là phần mềm không làm được một chức năng (https://docs.python.org/3/howto/logging.html).",
+        why: "Quy ước thực hành: một dòng ERROR không tự page người trực, cảnh báo đi từ metric và burn rate của SLO (xem Observability: log, metric, trace). Request sai validate không phải ERROR của service: theo định nghĩa của Python, ERROR là phần mềm không làm được một chức năng (https://docs.python.org/3/howto/logging.html). Gom exception thành issue theo release: xem Error Tracking: fingerprint và release.",
       },
       {
         cells: ["CRITICAL / FATAL", "Chương trình có thể không chạy tiếp", "Xử lý ngay", "Bật"],

@@ -76,7 +76,7 @@ BK.topic({
         },
         {
           t: "**Đo throttling bằng tỉ lệ**: số chu kỳ bị throttle chia tổng số chu kỳ, không nhìn CPU usage trung bình.",
-          why: "cgroup v2 ghi `nr_periods`, `nr_throttled`, `throttled_usec` trong `cpu.stat` (https://docs.kernel.org/admin-guide/cgroup-v2.html); cAdvisor xuất chúng thành `container_cpu_cfs_periods_total` và `container_cpu_cfs_throttled_periods_total`. Tài liệu chính thức không cho ngưỡng chung; đặt ngưỡng theo SLO latency của service.",
+          why: "cgroup v2 ghi `nr_periods`, `nr_throttled`, `throttled_usec` trong `cpu.stat` (https://docs.kernel.org/admin-guide/cgroup-v2.html); cAdvisor xuất chúng thành `container_cpu_cfs_periods_total` và `container_cpu_cfs_throttled_periods_total`. Tài liệu chính thức không cho ngưỡng chung; đặt ngưỡng theo SLO latency của service. Xem Monitoring hạ tầng Kubernetes.",
         },
         {
           t: "**Số thread runtime theo CPU limit**: Go 1.25 đặt `GOMAXPROCS` theo CPU limit, không theo request.",

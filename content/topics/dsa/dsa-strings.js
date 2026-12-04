@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Nối `+=` trong vòng lặp** là O(n²) theo tổng độ dài; dùng list và `\"\".join` hoặc `io.StringIO`.",
-      why: "Docs: nối dãy bất biến luôn tạo object mới, nên ghép dần là bậc hai theo tổng độ dài (https://docs.python.org/3/library/stdtypes.html#common-sequence-operations). CPython đôi khi tối ưu tại chỗ, nhưng không được bảo đảm. Xem Hiệu năng ở mức code.",
+      why: "Docs: nối dãy bất biến luôn tạo object mới, nên ghép dần là bậc hai theo tổng độ dài (https://docs.python.org/3/library/stdtypes.html#common-sequence-operations). PEP 8 ghi CPython có tối ưu `a += b` tại chỗ nhưng mong manh, không có ở bản cài khác (https://peps.python.org/pep-0008/#programming-recommendations). Xem Hiệu năng ở mức code.",
     },
     {
       t: "**Slice tạo chuỗi mới**: `s[i:j]` tốn O(j − i), nên trong vòng lặp hãy giữ chỉ số và chỉ cắt một lần khi trả kết quả.",
@@ -179,7 +179,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói rõ substring hay subsequence ngay khi đọc đề, vì hai từ này quyết định thuật toán.",
     "Viết expand-around-center trước, rồi nói Manacher đạt O(n) nếu người phỏng vấn hỏi tối ưu thêm.",
   ],
   cards: [

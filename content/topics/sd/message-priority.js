@@ -62,7 +62,7 @@ BK.topic({
           },
           {
             cells: ["Celery trên Redis", "Xấp xỉ, gộp mức thành vài queue con.", "Số 0 là ưu tiên nhất, ngược RabbitMQ."],
-            why: "Celery mặc định gộp 10 mức priority thành 4 queue con trên Redis và gọi đây là xấp xỉ (https://docs.celeryq.dev/en/stable/userguide/routing.html). Cấu hình chi tiết xem Vận hành Celery worker.",
+            why: "Celery mặc định gộp 10 mức priority thành 4 queue con trên Redis, và nói cách này chỉ xấp xỉ so với priority của broker (https://docs.celeryq.dev/en/stable/userguide/routing.html). Cấu hình chi tiết xem Vận hành Celery worker.",
           },
         ],
       },

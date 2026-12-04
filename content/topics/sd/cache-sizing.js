@@ -84,7 +84,7 @@ BK.topic({
       points: [
         {
           t: "**Định cỡ theo cả DB** — cache bằng cỡ DB là trả RAM cho phần không ai đọc.",
-          why: "Truy cập thường lệch: Redis lấy nguyên lý Pareto làm lý do chọn `allkeys-lru` làm mặc định, vì một phần nhỏ key nhận phần lớn truy cập (https://redis.io/docs/latest/develop/reference/eviction/).",
+          why: "Truy cập thường lệch: Redis dựa vào nguyên lý Pareto, một phần nhỏ key nhận phần lớn truy cập, để khuyên `allkeys-lru` khi chưa có lý do chọn policy khác (https://redis.io/docs/latest/develop/reference/eviction/).",
         },
         {
           t: "**Ngoại suy tuyến tính** — gấp đôi RAM không gấp đôi hit ratio.",

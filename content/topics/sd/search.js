@@ -62,7 +62,7 @@ BK.topic({
         },
         {
           t: "**Xếp hạng tập khớp** — tính điểm relevance rồi trả top K; giới hạn số ứng viên trước khi xếp.",
-          why: "Từ phổ biến khớp hàng triệu document, và xếp hạng phải đọc từng document khớp. Postgres docs nói chi phí này gần như không tránh được (https://www.postgresql.org/docs/current/textsearch-controls.html).",
+          why: "Từ phổ biến khớp hàng triệu document, và xếp hạng phải đọc từng document khớp. Postgres docs nói chi phí này gần như không tránh được (https://www.postgresql.org/docs/current/textsearch-controls.html). Xem Search Relevance & Ranking Metrics để đo thứ hạng tốt tới đâu.",
         },
       ],
     },

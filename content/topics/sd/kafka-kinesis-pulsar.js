@@ -43,7 +43,7 @@ BK.topic({
       },
       {
         cells: ["Tiered storage", "Có: segment cũ lên remote storage; không hỗ trợ compacted topic.", "Không có tier; muốn giữ lâu thì giao sang S3.", "Offload segment đã sealed sang S3, GCS, Azure, filesystem."],
-        why: "Kafka bật bằng `remote.log.storage.system.enable` ở broker và `remote.storage.enable` ở topic; `local.retention.ms` là thời gian log nằm ở đĩa local (https://kafka.apache.org/43/operations/tiered-storage/). Kinesis có data delivery sang S3 cho lưu lâu dài và replay (https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html). Pulsar chỉ ghi vào segment cuối, segment trước đã sealed nên copy được; client đọc backlog như cũ (https://pulsar.apache.org/docs/next/tiered-storage-overview/).",
+        why: "Kafka bật bằng `remote.log.storage.system.enable` ở broker và `remote.storage.enable` ở topic; `local.retention.ms` là thời gian log nằm ở đĩa local (https://kafka.apache.org/43/operations/tiered-storage/). Kinesis có data delivery sang S3 cho lưu lâu dài và replay, chỉ ở On-demand (https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html). Pulsar chỉ ghi vào segment cuối, segment trước đã sealed nên copy được; client đọc backlog như cũ (https://pulsar.apache.org/docs/next/tiered-storage-overview/).",
       },
     ],
   },

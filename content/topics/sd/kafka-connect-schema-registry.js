@@ -51,7 +51,7 @@ BK.topic({
         rows: [
           {
             cells: ["`errors.tolerance`", "`none`: lỗi đầu tiên làm task dừng.", "`all`: bỏ qua record lỗi và đi tiếp."],
-            why: "`all` bỏ qua record lỗi thay vì dừng task; ở sink connector nên đi kèm DLQ để không mất record âm thầm (https://kafka.apache.org/44/configuration/kafka-connect-configs/).",
+            why: "Ở sink connector, `all` nên đi kèm DLQ để không mất record âm thầm (https://kafka.apache.org/44/configuration/kafka-connect-configs/).",
           },
           {
             cells: ["`errors.retry.timeout`", "`0`: không retry.", "Số ms tối đa để thử lại, `-1` là mãi mãi."],
@@ -100,7 +100,7 @@ BK.topic({
             why: "Confluent chọn mặc định này để consumer tua lại từ đầu topic vẫn đọc được message cũ (https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html).",
           },
           {
-            cells: ["FORWARD", "Thêm field, xoá field tuỳ chọn.", "Producer trước, chờ dữ liệu cũ hết rồi mới tới consumer."],
+            cells: ["FORWARD", "Thêm field, xoá field tuỳ chọn.", "Producer trước, rồi consumer."],
             why: "FORWARD không đảm bảo consumer mới đọc được message cũ còn trong topic.",
           },
           {
@@ -120,7 +120,7 @@ BK.topic({
   points: [
     {
       t: "**Debezium là source connector** — CDC chạy trên Kafka Connect, cùng cơ chế task, offset, converter.",
-      why: "Debezium đọc log thay đổi của database và ghi vào Kafka như mọi source connector khác, nên task, offset, converter và transform hoạt động như mọi connector khác. Replication slot và Outbox Event Router xem Outbox & CDC.",
+      why: "Debezium đọc log thay đổi của database rồi ghi vào Kafka như mọi source connector khác. Replication slot và Outbox Event Router xem Outbox & CDC.",
     },
     {
       t: "**Exactly-once source** — bật `exactly.once.source.support=enabled`, chỉ có ở distributed mode.",

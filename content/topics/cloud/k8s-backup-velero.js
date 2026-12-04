@@ -44,7 +44,7 @@ BK.topic({
           why: "Lần backup đầu chạy sau một chu kỳ, không chạy ngay; tên backup là `<tên schedule>-<timestamp>`. Bộ dọn backup hết hạn mặc định chạy mỗi giờ (https://velero.io/docs/main/how-velero-works/).",
         },
         {
-          t: "**Backup hook** chạy lệnh trong container trước và sau khi chụp, ví dụ `fsfreeze` để dồn hết ghi xuống disk.",
+          t: "**Backup hook** chạy lệnh trong container trước và sau khi chụp, ví dụ `fsfreeze` để tạm chặn ghi lúc chụp.",
           why: "Khai bằng annotation `pre.hook.backup.velero.io/command` và `post.hook.backup.velero.io/command` trên pod. Timeout mặc định 30 giây, `on-error` mặc định `Fail` (https://velero.io/docs/main/backup-hooks/).",
         },
       ],
@@ -60,7 +60,7 @@ BK.topic({
         },
         {
           t: "**Cài Velero ở cluster đích** — trỏ vào cùng bucket và region, đặt location `ReadOnly`.",
-          why: "`--access-mode=ReadOnly` chặn restore vô tình xoá backup trong bucket. Snapshot không chuyển được giữa các nhà cung cấp; khi đó dùng File System Backup hoặc data mover (https://velero.io/docs/main/migration-case/).",
+          why: "`--access-mode=ReadOnly` chặn tạo hoặc xoá backup trong bucket lúc đang restore (https://velero.io/docs/main/migration-case/).",
         },
         {
           t: "**Chờ đồng bộ** — Velero đọc bucket và tạo lại object Backup ở cluster đích.",
@@ -72,7 +72,7 @@ BK.topic({
         },
         {
           t: "**Kiểm kết quả** — xem `velero restore describe`, chạy restore hook, kiểm app đọc được dữ liệu.",
-          why: "Hook restore lỗi chỉ được ghi vào kết quả, restore vẫn chạy tiếp (https://velero.io/docs/main/restore-reference/). Vì vậy phải đọc kỹ warning thay vì chỉ nhìn trạng thái.",
+          why: "Exec hook của restore mặc định `on-error: Continue`: lỗi chỉ ghi log, restore vẫn chạy tiếp. Đặt `Fail` thì các hook còn lại dừng và restore thành `PartiallyFailed`. `velero restore describe` cho số `HooksFailed` (https://velero.io/docs/main/restore-hooks/).",
         },
       ],
     },
@@ -92,7 +92,7 @@ BK.topic({
           why: "Controller ở cluster đích sẽ tự tính lại `status`; NodePort cấp mới có thể khác cổng cũ mà client ngoài đang gọi (https://velero.io/docs/main/restore-reference/).",
         },
         {
-          t: "**Restore thử định kỳ**: chạy restore định kỳ vào cluster hay namespace riêng.",
+          t: "**Restore thử định kỳ** vào cluster hay namespace riêng, không chờ tới lúc có sự cố.",
           why: "Lỗi như version API, snapshot khác region hay thiếu CRD chỉ lộ ra lúc restore. Cách bấm giờ và ghi kết quả một lần diễn tập xem DR Drill & Backup Restore Test.",
         },
       ],

@@ -93,10 +93,6 @@ BK.topic({
       title: "Hiểu đúng về down-level",
       points: [
         {
-          t: "**Down-level** (định nghĩa của site) là được đề nghị tuyển ở cấp thấp hơn cấp đã phỏng vấn.",
-          why: "Rubric chấm scope theo từng cấp, nên bằng chứng đủ cho senior mà thiếu cho staff vẫn dẫn tới đề xuất hire ở senior (Tech Interview Handbook).",
-        },
-        {
           t: "Hello Interview cho rằng đa số quyết định down-level đến từ vòng behavioral, không phải thiếu kỹ thuật.",
           why: "Đây là nhận định của Hello Interview, không phải số liệu công bố. Hello Interview cũng viết làm tốt coding mà behavioral yếu vẫn có thể làm bạn mất cấp.",
         },

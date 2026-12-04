@@ -39,7 +39,7 @@ BK.topic({
       points: [
         {
           t: "**Gán home region lúc tạo** — chọn theo nơi user đăng ký hoặc theo nghĩa vụ lưu trữ của hợp đồng.",
-          why: "Mặc định theo gateway thì tiện nhưng có thể sai: user đăng ký khi đang du lịch sẽ bị gán region khác. Dữ liệu cần residency nên gán tường minh từ hồ sơ user (suy luận từ cách mặc định của `crdb_region`).",
+          why: "Mặc định theo gateway thì tiện nhưng có thể sai: user đăng ký khi đang du lịch sẽ bị gán region khác. Dữ liệu cần residency nên gán tường minh từ hồ sơ user.",
         },
         {
           t: "**Định tuyến request về home region** — gateway tra bảng user → region rồi chuyển tiếp.",
@@ -64,7 +64,7 @@ BK.topic({
         },
         {
           t: "**Báo cáo toàn cầu qua pipeline** — gom số liệu tổng hợp hoặc đã ẩn danh về kho phân tích.",
-          why: "Chạy query phân tích xuyên vùng trên DB giao dịch vừa chậm vừa có thể đưa dữ liệu cá nhân ra khỏi vùng. Đây là cách làm phổ biến, không phải yêu cầu của một sản phẩm.",
+          why: "Chạy query phân tích xuyên vùng trên DB giao dịch vừa chậm vừa có thể đưa dữ liệu cá nhân ra khỏi vùng.",
         },
         {
           t: "**Rehoming là dời dữ liệu** — user chuyển nước thì dòng của họ phải chuyển replica.",
@@ -76,11 +76,11 @@ BK.topic({
         },
         {
           t: "**Residency và region survival** — đặt replica ở nhiều region trong cùng vùng pháp lý.",
-          why: "Super region của CockroachDB buộc mọi replica của bảng regional chỉ nằm trong các region thành viên, và vẫn hỗ trợ region survival (https://docs.cockroachlabs.com/docs/stable/data-domiciling).",
+          why: "Super region của CockroachDB buộc mọi replica của bảng regional chỉ nằm trong các region thành viên, và vẫn hỗ trợ region survival khi super region có ít nhất 3 region (https://docs.cockroachlabs.com/docs/stable/data-domiciling).",
         },
         {
           t: "**Residency khác transfer** — đặt DB ở EU chưa đủ nếu nơi khác vẫn truy cập dữ liệu đó.",
-          why: "Chương V GDPR đặt điều kiện cho việc đưa dữ liệu cá nhân ra ngoài EEA (https://gdpr-info.eu/chapter-5/). Truy cập từ xa từ nước thứ ba cũng có thể là transfer. Xem Privacy Engineering & GDPR.",
+          why: "Chương V GDPR đặt điều kiện cho việc chuyển dữ liệu cá nhân sang nước thứ ba hoặc tổ chức quốc tế (https://gdpr-info.eu/chapter-5/). EDPB coi processor ở nước thứ ba truy cập từ xa dữ liệu lưu ở EU, kể cả để hỗ trợ, là transfer (https://edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf). Xem Privacy Engineering & GDPR.",
         },
         {
           t: "**Sản phẩm hỗ trợ sẵn** — CockroachDB `REGIONAL BY ROW`, Spanner geo-partitioning theo placement key.",
