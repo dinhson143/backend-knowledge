@@ -42,7 +42,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Đọc về team** — xem manager, mảng sản phẩm, bản phát hành gần đây và tài liệu recruiter gửi.",
+          t: "**Đọc về team** — xem manager, mảng sản phẩm, bản phát hành gần đây, bài toán và ràng buộc chính của team.",
           why: "Danh sách này theo bài team match của Hello Interview. Ứng viên chưa đọc gì về team thì manager khó hình dung bạn làm gì ở đó.",
         },
         {
@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Nối thành tích với giả thuyết** — chọn vài thành tích lớn liên quan, không kể CV theo năm.",
-          why: "Manager đã đọc CV; kể lại theo năm tốn thời gian. Hello Interview khuyên nói về kết quả như revenue, retention, cost, vì manager nhớ kỹ sư nói bằng ngôn ngữ người dùng và kinh doanh.",
+          why: "Manager đã đọc CV; kể lại theo năm tốn thời gian. Hello Interview khuyên cho thấy bạn quan tâm kết quả như revenue, retention, cost, vì manager nhớ kỹ sư nghĩ bằng ngôn ngữ kinh doanh.",
         },
         {
           t: "**Hỏi để kiểm giả thuyết** — dùng câu hỏi cho thấy bạn sẽ đóng góp ở đâu.",
@@ -103,7 +103,7 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Đừng mở đầu bằng địa điểm, lịch on-call hay tài liệu; để các câu đó cuối buổi.",
+      t: "Đừng mở đầu bằng địa điểm, lịch on-call hay điểm khảo sát nội bộ; để các câu đó cuối buổi.",
       why: "Hello Interview cảnh báo năm phút đầu toàn câu hậu cần làm bạn trông khó chiều.",
     },
     "Hỏi recruiter từ sớm công ty có team match không, để biết sau onsite còn bước nào (gợi ý của site).",

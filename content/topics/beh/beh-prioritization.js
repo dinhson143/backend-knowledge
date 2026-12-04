@@ -64,7 +64,7 @@ BK.topic({
         rows: [
           ["Có, nếu đổi một việc khác", "“Làm báo cáo này thì tính năng export lùi hai tuần.”", "Yêu cầu hợp lý nhưng hết chỗ"],
           {
-            cells: ["Chưa, theo một con số chung", "“Error budget tháng này đã hết, tuần sau mới release.”", "Hai bên đã thống nhất SLO"],
+            cells: ["Chưa, theo một con số chung", "“Error budget quý này đã hết, quý sau mới release tính năng mới.”", "Hai bên đã thống nhất SLO"],
             why: "Google SRE dùng error budget làm thước đo khách quan hai bên cùng đồng ý, gỡ chính trị khỏi thương lượng. Hết budget thì release tạm dừng (https://sre.google/sre-book/embracing-risk/). Xem SLO & Alerting thực chiến.",
           },
           {
@@ -84,8 +84,8 @@ BK.topic({
   ],
   cards: [
     [
-      "Vì sao “làm thêm giờ” là câu trả lời yếu?",
-      "Không lặp lại được và không cho thấy đánh đổi. Câu mạnh nêu phần cắt, lúc báo rủi ro, và nợ trả khi nào.",
+      "Theo MoSCoW, phần Must nên chiếm bao nhiêu công sức?",
+      "Thường không quá 60%; phần Could khoảng 20% làm dự phòng để cắt khi trễ.",
     ],
     [
       "Scope hammering hỏi những gì?",

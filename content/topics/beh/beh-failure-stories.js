@@ -82,8 +82,8 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Chuẩn bị sẵn câu trả lời cho “nếu làm lại bạn làm khác gì?”.",
-      why: "Câu này gần như luôn đi sau câu thất bại; trả lời bằng một hành động cụ thể, không phải “cẩn thận hơn”.",
+      t: "Trả lời “nếu làm lại bạn làm khác gì?” bằng một thay đổi cụ thể như test, alert hay bước review.",
+      why: "Câu đào sâu này gần như luôn theo sau chuyện thất bại. Các câu đào sâu khác: xem Câu hỏi behavioral hay gặp.",
     },
     "Đừng dùng chuyện thất bại của dự án bị huỷ vì lý do kinh doanh; đó không phải sai lầm của bạn.",
   ],
