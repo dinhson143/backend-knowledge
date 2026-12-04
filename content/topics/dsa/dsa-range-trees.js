@@ -140,14 +140,13 @@ BK.topic({
       points: [
         { t: "**Fenwick dùng chỉ số 0** làm `add(0, …)` lặp mãi.", why: "`0 & -0` bằng 0 nên `i += i & -i` không tăng. Template dịch sang chỉ số 1 bên trong `add` để tránh lỗi này." },
         { t: "**Ghi đè giá trị bằng `add(i, value)`.**", why: "`add` cộng thêm chứ không gán. Muốn đặt `nums[i] = v` thì gọi `add(i, v - nums[i])` và giữ một bản `nums` để biết giá trị cũ." },
-        { t: "**Dùng Fenwick cho min hay max đoạn bất kỳ.**", why: "Fenwick tính đoạn bằng hiệu hai prefix; min không có phép trừ ngược. Segment tree không cần phép trừ nên dùng được." },
         { t: "**Đảo thứ tự ghép trong segment tree lặp** khi phép không giao hoán.", why: "Template lặp ghép biên trái và biên phải vào cùng một biến, chỉ đúng với phép giao hoán như min, max, sum, gcd. Phép như nối chuỗi cần hai biến kết quả trái và phải." },
         { t: "**Không nén giá trị** trước khi dùng Fenwick đếm.", why: "Giá trị âm hoặc tới 10⁹ làm chỉ số âm hoặc mảng quá lớn. Sort rồi `bisect_left` đưa giá trị về rank liên tục." },
       ],
     },
   ],
   tips: [
-    { t: "Hỏi trước hai câu: mảng có đổi không, và truy vấn là tổng hay min?", why: "Mảng không đổi thì prefix sum; tổng thì Fenwick; min, max thì segment tree." },
+    "Hỏi trước hai câu: mảng có đổi không, và truy vấn là tổng hay min?",
     "Nêu O(log n) kèm lý do là đủ; chỉ viết lazy propagation khi interviewer yêu cầu.",
   ],
   cards: [
