@@ -58,8 +58,8 @@ BK.topic({
             why: "Member cài dạng editable. uv ép một `requires-python` chung là giao của mọi member. Member cần dependency xung đột hoặc venv riêng thì dùng path dependency thay cho workspace (https://docs.astral.sh/uv/concepts/projects/workspaces/).",
           },
           {
-            cells: ["Bazel", "Mỗi target khai `deps` trong file `BUILD`.", "`rdeps(u, x)` tìm mọi target phụ thuộc `x`."],
-            why: "File `BUILD` phải khai đủ mọi dependency trực tiếp của từng rule (https://bazel.build/concepts/dependencies). Hàm `rdeps` có trong query guide (https://bazel.build/query/guide). Dùng nó để CI chỉ build phần bị ảnh hưởng là suy luận, trang không ghi quy trình CI.",
+            cells: ["Bazel", "Mỗi target khai `deps` trong file `BUILD`.", "`rdeps(u, x)` tìm target phụ thuộc `x` trong phạm vi `u`."],
+            why: "File `BUILD` phải khai đủ mọi dependency trực tiếp của từng rule (https://bazel.build/concepts/dependencies). CI dùng `rdeps` để chỉ build target bị ảnh hưởng (https://bazel.build/query/guide).",
           },
         ],
       },
@@ -86,11 +86,11 @@ BK.topic({
       points: [
         {
           t: "**Chỉ build phần bị ảnh hưởng** bởi diff, không build cả repo mỗi PR.",
-          why: "Nx so diff với nhánh base; từ sau Nx 23 nó chọn task theo input bị chạm, Nx 23 trở về trước chọn theo project và các project phụ thuộc (https://nx.dev/docs/features/ci-features/affected).",
+          why: "Nx so diff với nhánh base; từ Nx 24 nó chọn task theo input bị chạm, Nx 23 trở về trước chọn theo project và các project phụ thuộc (https://nx.dev/docs/features/ci-features/affected).",
         },
         {
           t: "**CODEOWNERS** gán team review cho từng thư mục, tự được mời khi PR chạm code của họ.",
-          why: "File đặt ở `.github/`, gốc repo hoặc `docs/`; pattern khớp sau cùng thắng. Bật “Require review from Code Owners” trong branch protection để bắt buộc duyệt (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+          why: "Bật “Require review from Code Owners” trong branch protection để bắt buộc owner duyệt. Xem Code ownership & CODEOWNERS.",
         },
         {
           t: "**Sparse checkout** chỉ lấy thư mục cần làm khi repo quá lớn.",
