@@ -36,7 +36,7 @@ BK.topic({
         },
         {
           t: "**Đánh dấu hotspot** — facilitator dán sticky hồng ở chỗ có xung đột, câu hỏi hoặc điểm đau.",
-          why: "Hotspot ghi lại tranh cãi để nhóm đi tiếp thay vì sa vào một chỗ. Brandolini mô tả hotspot là vấn đề, rủi ro, vùng cần tìm hiểu thêm hoặc chỗ thiếu thông tin để quyết định (https://leanpub.com/introducing_eventstorming).",
+          why: "Hotspot ghi lại tranh cãi để nhóm đi tiếp thay vì sa vào một chỗ. Glossary DDD Crew nói hotspot ghi lại xung đột từ ngôn ngữ không nhất quán, va chạm, câu hỏi, phản đối, hoặc chỗ để dành tìm hiểu sau (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet).",
         },
         {
           t: "**Thêm khái niệm khi cần** — actor, system, opportunity chỉ vào legend khi nhóm bắt đầu nói tới chúng.",
@@ -44,19 +44,19 @@ BK.topic({
         },
         {
           t: "**Tìm pivotal event và vùng** — chọn vài event then chốt, khoanh các vùng làm ứng viên bounded context.",
-          why: "Pivotal event là vài event quan trọng nhất trong luồng, thường có nhiều người quan tâm nhất, như \"Order Placed\", \"Order Shipped\". Từ Big Picture ta thấy emerging bounded context: dấu hiệu đầu tiên để bắt đầu thiết kế sâu (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet).",
+          why: "Pivotal event là vài event quan trọng nhất trong luồng, như \"Order Placed\", \"Order Shipped\". Từ Big Picture ta thấy emerging bounded context: dấu hiệu đầu tiên để bắt đầu thiết kế sâu (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet).",
         },
       ],
     },
     {
       title: "Ký hiệu sticky note",
-      intro: "Màu theo glossary DDD Crew và sách Introducing EventStorming; nhóm có thể đổi màu, miễn legend treo trên tường.",
+      intro: "Màu theo glossary DDD Crew; nhóm có thể đổi màu, miễn legend treo trên tường.",
       table: {
         head: ["Khái niệm", "Màu", "Là gì"],
         rows: [
           {
             cells: ["Domain event", "Cam", "Việc nghiệp vụ đã xảy ra, viết động từ quá khứ: \"Order Placed\"."],
-            why: "Đây là khái niệm chính của EventStorming và phải có nghĩa với domain expert (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Viết bằng ngôn ngữ nghiệp vụ như \"Submitted Order\", không phải \"Saved to Database\" (https://leanpub.com/eventstorming_handbook).",
+            why: "Đây là khái niệm chính của EventStorming và phải có nghĩa với domain expert (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Vì vậy event viết bằng ngôn ngữ nghiệp vụ, không phải thao tác kỹ thuật như \"Saved to Database\".",
           },
           {
             cells: ["Command", "Xanh dương", "Ý định hay quyết định gây ra event: `PlaceOrder`."],
@@ -65,7 +65,7 @@ BK.topic({
           ["Actor", "Vàng nhỏ", "Người, nhóm hay phòng ban liên quan tới event."],
           {
             cells: ["Policy", "Tím nhạt (lilac)", "Phản ứng \"mỗi khi X xảy ra thì làm Y\", nối event với command."],
-            why: "Policy có thể tự động hoặc thủ công. Brandolini nhận ra policy qua chữ \"whenever\", như mỗi khi user đăng nhập từ máy mới thì gửi SMS cảnh báo (https://leanpub.com/introducing_eventstorming).",
+            why: "Policy có thể tự động hoặc thủ công. Glossary định nghĩa policy là phản ứng \"whenever X happens, we do Y\", nằm giữa domain event và command (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet).",
           },
           ["Read model", "Xanh lá", "Thông tin actor cần xem để quyết định ra command."],
           {
@@ -75,7 +75,7 @@ BK.topic({
           ["Hotspot", "Hồng neon (magenta)", "Xung đột, câu hỏi, rủi ro chưa giải quyết."],
           {
             cells: ["Aggregate", "Vàng nhạt, khổ lớn", "Khối giữ luật nghiệp vụ, nhận command và sinh event."],
-            why: "Brandolini dùng màu vàng nhạt truyền thống cho aggregate (https://leanpub.com/introducing_eventstorming). Glossary DDD Crew gọi nó là constraint và coi \"aggregate\" là từ cũ, để tránh thuật ngữ DDD khi nói với người nghiệp vụ.",
+            why: "Glossary DDD Crew gọi nó là constraint (sticky vàng nhạt khổ lớn) và coi \"aggregate\" là từ cũ, để tránh thuật ngữ DDD khi nói với người nghiệp vụ (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet).",
           },
         ],
       },
@@ -108,7 +108,7 @@ BK.topic({
     },
     {
       t: "**Pivotal event chia giai đoạn** — ranh giới ứng viên thường nằm quanh các event này.",
-      why: "Glossary dùng pivotal event để chia luồng Big Picture thành các đoạn, dẫn chương \"Discovering Bounded Contexts with EventStorming\" của Brandolini (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra: trước và sau một mốc như \"Order Placed\" thường là việc của nhóm người khác, nên đáng xét làm ranh giới.",
+      why: "Suy ra từ định nghĩa pivotal event: trước và sau một mốc như \"Order Placed\" thường là việc của nhóm người khác, nên đáng xét làm ranh giới.",
     },
     {
       t: "**Swimlane** — chia luồng thành làn ngang theo actor hoặc phòng ban cho dễ đọc.",
@@ -116,7 +116,7 @@ BK.topic({
     },
     {
       t: "**Vùng có lời giải sẵn** — mua hoặc dùng sẵn, không tự viết trừ khi cần khác biệt.",
-      why: "Trong ví dụ startup của Brandolini, vài phần của luồng đã có giải pháp bán sẵn, không cần làm in-house trừ khi cần khác biệt (https://leanpub.com/introducing_eventstorming). Gọi vùng đó là generic subdomain là cách đọc theo DDD; phân loại core, supporting, generic xem Service Decomposition.",
+      why: "Đây là cách đọc theo DDD: vùng không tạo khác biệt cho doanh nghiệp là generic subdomain, nên mua sẵn rẻ hơn tự viết. Phân loại core, supporting, generic xem Service Decomposition.",
     },
     {
       t: "**Kiểm ứng viên trước khi tách** — vùng trên tường chưa phải là service.",
