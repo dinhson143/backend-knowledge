@@ -90,7 +90,6 @@ BK.topic({
   ],
   tips: [
     "Được hỏi \"token bị lộ thì sao\": nói TTL ngắn trước, rồi sender-constrained token để token lộ ra không dùng được.",
-    "Chọn mTLS cho service-to-service đã có PKI; chọn DPoP cho SPA và mobile.",
   ],
   cards: [
     ["Bearer token khác sender-constrained token ở đâu?", "Bearer ai cầm cũng dùng được. Sender-constrained chỉ dùng được bởi bên chứng minh giữ private key ghi trong `cnf`."],

@@ -279,7 +279,7 @@ BK.topic({
           },
           {
             cells: ["Nhiều loại tiền", "Số dư theo `(người, loại tiền)`; simplify chạy riêng từng loại.", "`Group`, `Expense` thêm `currency`."],
-            why: "Splitwise ghi simplify debts xử lý từng loại tiền riêng, không gộp hay quy đổi số dư.",
+            why: "Splitwise ghi simplify debts xử lý từng loại tiền riêng, không gộp hay quy đổi số dư (https://kb.splitwise.com/balances-and-expenses/what-is-simplify-debts).",
           },
           {
             cells: ["Báo cho người liên quan", "Observer: `Group` phát sự kiện sau `add_expense`.", "`Group` thêm danh sách subscriber."],
