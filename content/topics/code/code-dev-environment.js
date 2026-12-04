@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Dựng dependency** — `docker compose up --wait` chờ service healthy rồi mới trả về.",
-          why: "Compose mặc định chỉ chờ container running, không chờ ready. Service cần healthcheck; service phụ thuộc dùng `depends_on` với `condition: service_healthy` (https://docs.docker.com/compose/how-tos/startup-order/).",
+          why: "Compose mặc định chỉ chờ container running, không chờ ready. Service cần healthcheck; service phụ thuộc dùng `depends_on` với `condition: service_healthy` (https://docs.docker.com/compose/how-tos/startup-order/). `--wait` chờ service running hoặc healthy (https://docs.docker.com/reference/cli/docker/compose/up/).",
         },
         {
           t: "**Nạp schema và seed** — chạy migration rồi seed, cùng con đường schema đi lên production.",
@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       title: "Ví dụ: compose.yaml cho Postgres có seed",
-      intro: "Đã chạy thật: `up --wait` báo Healthy, bảng `users` có 2 dòng từ file seed.",
+      intro: "Chạy `docker compose up --wait`: db báo Healthy và bảng `users` có 2 dòng từ file seed.",
       code: {
         lang: "yaml",
         lines: [

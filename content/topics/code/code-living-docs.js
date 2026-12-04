@@ -91,7 +91,7 @@ BK.topic({
     },
     {
       title: "Ví dụ Python: docstring tự kiểm bằng doctest",
-      intro: "Đã chạy `python -m doctest -v slug.py`: 2 ví dụ, 2 passed.",
+      intro: "Chạy `python -m doctest -v slug.py`: cả 2 ví dụ đều passed.",
       code: {
         lang: "python",
         lines: [
@@ -112,8 +112,8 @@ BK.topic({
     "Được hỏi giữ doc khỏi lỗi thời: đặt doc trong repo, sửa cùng PR, có owner, cho CI chạy ví dụ, xoá doc chết.",
   ],
   cards: [
-    ["Docstring khác comment inline thế nào?", "Docstring là hợp đồng cho người gọi: nhận gì, trả gì, lỗi gì. Comment inline giải thích vì sao code viết như vậy."],
+    ["Vì sao tách docstring khỏi comment inline?", "Hai thứ phục vụ hai người đọc. Docstring là hợp đồng cho người gọi: nhận gì, trả gì, lỗi gì. Comment inline giải thích vì sao code viết như vậy."],
     ["Vì sao doc nên nằm trong repo thay vì wiki?", "Doc được sửa cùng PR với code, có review và owner; wiki không có owner nên lỗi thời mà không ai sửa."],
-    ["Làm sao biết ví dụ trong docstring còn đúng?", "Chạy chúng bằng doctest, hoặc `pytest --doctest-modules`, trong CI."],
+    ["Vì sao chạy ví dụ trong docstring bằng doctest trong CI?", "Đổi hàm mà quên sửa ví dụ thì build đỏ, nên doc không lặng lẽ sai."],
   ],
 });

@@ -62,8 +62,8 @@ BK.topic({
           why: "`merge_group` tách khỏi `pull_request` và `push`; thiếu nó thì required check không bao giờ được báo và merge thất bại. `Build concurrency` giới hạn số `merge_group` chạy song song, từ 1 tới 100 (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue).",
         },
         {
-          t: "**Xanh thì merge** — PR vào main theo thứ tự vào hàng; nhóm sau xanh thì các PR trước nằm trong nhóm đó cũng vào main.",
-          why: "Queue merge theo first-in-first-out và luôn giữ required check thoả. Ví dụ của GitHub: `main/pr-2` chứa cả PR #1, nên khi nó xanh thì cả hai được merge (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue).",
+          t: "**Xanh thì merge** — PR vào main theo thứ tự vào hàng, chỉ khi required check của nhóm đã xanh.",
+          why: "Queue merge theo first-in-first-out và luôn giữ required check thoả. Ví dụ của GitHub: `main/pr-2` chứa cả PR #1; khi cả `main/pr-1` và `main/pr-2` cùng xanh thì merge `main/pr-2`, đưa cả hai PR vào main (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue).",
         },
         {
           t: "**Đỏ thì loại, dựng lại** — PR lỗi rời hàng, nhánh tạm phía sau được tạo lại không có nó.",
@@ -112,7 +112,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao hai PR cùng xanh vẫn làm main đỏ?", "Mỗi PR chỉ được test trên base cũ; gộp cả hai mới lộ xung đột như PR này đổi hàm mà PR kia gọi."],
-    ["Merge queue hơn \"Require branches up to date\" ở đâu?", "Cùng giữ main xanh, nhưng tác giả không phải tự update nhánh và chờ CI lại mỗi lần main đổi."],
-    ["PR nằm trong queue mãi không merge, nghi gì đầu tiên?", "Workflow chưa nghe sự kiện `merge_group`, nên required check không bao giờ được báo trên nhánh tạm."],
+    ["Vì sao chọn merge queue thay vì \"Require branches up to date\"?", "Cả hai giữ main xanh, nhưng với queue tác giả không phải tự update nhánh và chờ CI lại mỗi lần main đổi."],
+    ["Vì sao PR nằm trong queue mãi không merge?", "Thường do workflow chưa nghe sự kiện `merge_group`, nên required check không bao giờ được báo trên nhánh tạm."],
   ],
 });
