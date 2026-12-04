@@ -400,6 +400,7 @@
     "content/topics/py/py-pydantic.js",
     "content/topics/py/py-fastapi.js",
     "content/topics/py/py-http-client.js",
+    "content/topics/py/py-subprocess.js",
     "content/topics/py/py-logging-config.js",
     "content/topics/py/py-settings.js",
     "content/topics/py/py-django.js",
