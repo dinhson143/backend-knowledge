@@ -40,6 +40,7 @@
     "content/topics/sd/upload-resumable.js",
     "content/topics/sd/content-defined-chunking.js",
     "content/topics/sd/search.js",
+    "content/topics/sd/search-relevance-eval.js",
     "content/topics/sd/typeahead-system.js",
     "content/topics/sd/pattern-proximity.js",
     "content/topics/sd/queue.js",
