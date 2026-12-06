@@ -46,8 +46,8 @@ BK.topic({
             why: "`asyncio.Barrier` không thread-safe; primitive của asyncio chỉ dùng giữa các task trong một event loop (https://docs.python.org/3/library/asyncio-sync.html). `TaskGroup` (3.11) chờ mọi task khi thoát khối `async with` (https://docs.python.org/3/library/asyncio-task.html); xem Structured Concurrency.",
           },
           {
-            cells: ["Go", "`sync.WaitGroup`: `Add`, `Done`, `Wait`.", "Gói `sync` không có barrier; ghép từ `WaitGroup` mỗi vòng hoặc `Cond`."],
-            why: "`Add` dương khi bộ đếm đang 0 phải xảy ra trước `Wait`, nên gọi `Add` trước khi `go`. Go 1.25 thêm `wg.Go(f)` làm cả hai việc (https://pkg.go.dev/sync#WaitGroup).",
+            cells: ["Go", "`sync.WaitGroup`: `Add`, `Done`, `Wait`.", "Gói `sync` không có kiểu barrier riêng."],
+            why: "`Add` dương khi bộ đếm đang 0 phải xảy ra trước `Wait`, nên gọi `Add` trước khi `go`. Go 1.25 thêm `wg.Go(f)` làm cả hai việc (https://pkg.go.dev/sync#WaitGroup). Gói `sync` chỉ có `Cond`, `Map`, `Mutex`, `Once`, `Pool`, `RWMutex`, `WaitGroup` (https://pkg.go.dev/sync).",
           },
         ],
       },
@@ -60,8 +60,8 @@ BK.topic({
           why: "Java gọi đây là mô hình all-or-none (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Python tương tự với `BrokenBarrierError`, và khuyên tạo barrier có `timeout` thay vì tự `abort()` (https://docs.python.org/3/library/threading.html).",
         },
         {
-          t: "**Thread pool nhỏ hơn số bên** của barrier thì treo vĩnh viễn: thread thứ n không bao giờ được chạy.",
-          why: "Các worker đã tới barrier giữ hết thread của pool trong lúc chờ, task còn lại nằm trong queue không có thread chạy (suy luận từ cơ chế). Pool phải có ít nhất `parties` thread.",
+          t: "**Thread pool nhỏ hơn số bên** thì barrier không bao giờ đủ: có timeout thì vỡ, không có thì treo.",
+          why: "Worker đã tới barrier giữ hết thread của pool, task cuối nằm trong queue không có thread chạy. Chạy code bên dưới với pool `n - 1`: sau 5 giây một thread nhận `TimeoutException`, thread khác nhận `BrokenBarrierException`, latch trả `false`. Pool phải có ít nhất `parties` thread.",
         },
         {
           t: "**Barrier vỡ thì tạo cái mới** thay vì `reset()` khi còn thread chưa rõ trạng thái.",
@@ -92,7 +92,7 @@ BK.topic({
           "        var round = new AtomicInteger();",
           ["        var barrier = new CyclicBarrier(n,", "action chạy khi đủ n thread"],
           "            () -> System.out.println(\"vòng \" + round.incrementAndGet() + \": đủ \" + n + \" worker\"));",
-          ["        try (var pool = Executors.newFixedThreadPool(n)) {", "pool phải có ít nhất n thread"],
+          ["        try (var pool = Executors.newFixedThreadPool(n)) {", "Java 19+; pool phải có ít nhất n thread"],
           "            for (int i = 0; i < n; i++) {",
           "                pool.submit(() -> {",
           "                    for (int r = 0; r < 2; r++) {",
