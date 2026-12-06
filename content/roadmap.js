@@ -63,7 +63,7 @@ window.ROADMAP = [
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch", "query-understanding", "ab-testing-platform"] },
-      { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines"] },
+      { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines", "data-lakehouse"] },
     ] },
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
     parts: [
