@@ -499,6 +499,7 @@
     "content/topics/py/py-metaprogramming.js",
     "content/topics/py/py-subinterpreters.js",
     "content/topics/py/py-code-quality.js",
+    "content/topics/py/py-cli-scripts.js",
     "content/problems/bitly.js",
     "content/problems/ticketmaster.js",
     "content/problems/dropbox.js",
