@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["Theo tầng (không nên)", "Một task UI, một task API, một task DB.", "Không có trường hợp nào, vì không lát nào tự ra giá trị."],
-        why: "Humanizing Work: chia theo tầng kiến trúc có thể đủ nhỏ nhưng hỏng tiêu chí độc lập và có giá trị (https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/). Tầng cuối mới lộ lỗi tích hợp, khi đã hết thời gian.",
+        why: "Humanizing Work: chia theo tầng kiến trúc có thể đủ nhỏ nhưng hỏng tiêu chí độc lập và có giá trị (https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/). Hệ quả thường gặp: lỗi tích hợp chỉ lộ khi tầng cuối xong, lúc đã hết thời gian (suy luận).",
       },
     ],
   },
@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**Người làm tự ước lượng** — báo khoảng kèm giả định, cập nhật khi giả định đổi.",
-          why: "Scrum Guide: Developers làm việc đó chịu trách nhiệm ước lượng kích thước (https://scrumguides.org/scrum-guide.html). Fowler: kế hoạch và ước lượng mất giá trị nhanh, nên phải ước lượng lại khi dùng để theo dõi tiến độ (https://martinfowler.com/bliki/PurposeOfEstimation.html).",
+          why: "Scrum Guide: Developers làm việc đó chịu trách nhiệm ước lượng kích thước (https://scrumguides.org/scrum-guide.html). Fowler: kế hoạch và ước lượng mất giá trị nhanh, nên phải ước lượng lại khi dùng để theo dõi tiến độ (https://martinfowler.com/bliki/PurposeOfEstimation.html). Báo khoảng thay cho một con số cho người nghe thấy độ chắc chắn (suy luận).",
         },
       ],
     },
@@ -89,7 +89,7 @@ BK.topic({
     },
     {
       title: "Việc hay bị quên khi ước lượng",
-      intro: "Các phần dưới không hiện trong mô tả tính năng nhưng vẫn tốn thời gian trước khi việc thật sự xong.",
+      intro: "Danh sách kiểm rút từ thực hành: các phần không hiện trong mô tả tính năng nhưng vẫn tốn thời gian.",
       points: [
         "**Test và review**: viết test, chờ review, sửa theo góp ý.",
         "**Dữ liệu cũ**: migration, backfill, giữ tương thích với bản đang chạy.",
