@@ -56,7 +56,7 @@ BK.topic({
         },
         {
           t: "**Gọi `main()` không đối số** — nên `main` phải tự lấy `argv` khi không được truyền.",
-          why: "Docs packaging: callable được gọi không có đối số nào. Vì vậy chữ ký `main(argv=None)` vừa hợp wrapper, vừa cho test truyền list.",
+          why: "Packaging guide: callable được gọi không có đối số nào (https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#creating-executable-scripts). Vì vậy chữ ký `main(argv=None)` vừa hợp wrapper, vừa cho test truyền list.",
         },
         {
           t: "**`parse_args(argv)` đọc đối số** — `argv=None` thì lấy từ `sys.argv`.",

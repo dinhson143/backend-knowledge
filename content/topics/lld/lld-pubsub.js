@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Group mới bắt đầu đọc từ đâu?", "Từ cuối log, như mặc định `auto.offset.reset=latest` của Kafka."],
-            why: "Kafka dùng cấu hình này cả khi offset đã rơi khỏi log; giá trị khác có `earliest`, `none` (https://kafka.apache.org/41/configuration/consumer-configs/). Bản này chọn khác cho trường hợp đó: offset bị cắt thì nhảy về message cũ nhất còn giữ, như `earliest`.",
+            why: "Kafka dùng cấu hình này cả khi offset đã rơi khỏi log; giá trị khác có `earliest`, `by_duration:<duration>`, `none` (https://kafka.apache.org/41/configuration/consumer-configs/). Bản này chọn khác cho trường hợp đó: offset bị cắt thì nhảy về message cũ nhất còn giữ, như `earliest`.",
           },
           ["Đọc lại được không?", "Có: `seek(topic, group, offset)` đặt lại offset của group."],
           ["Log giữ bao lâu?", "Giữ tối đa `retention` message mỗi topic, đầy thì bỏ cũ nhất."],

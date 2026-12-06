@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lld-delivery", "concurrency"],
   tldr: {
     t: "Task nằm trong **min-heap theo giờ chạy**; một worker ngủ bằng `Condition.wait(timeout)` tới task sớm nhất. Huỷ chỉ **đánh dấu**, task lặp tính lại giờ rồi đẩy vào heap.",
-    why: "Heap cho task sớm nhất ở đỉnh, thêm và lấy O(log n) theo phần lý thuyết của `heapq` (https://docs.python.org/3/library/heapq.html). Bản nhiều máy, lưu bền và retry là bài khác: xem Distributed Job Scheduler.",
+    why: "Min-heap luôn giữ phần tử nhỏ nhất ở gốc `heap[0]` (https://docs.python.org/3/library/heapq.html), nên task sớm nhất ở đỉnh; thêm và lấy tốn O(log n). Bản nhiều máy, lưu bền và retry là bài khác: xem Distributed Job Scheduler.",
   },
   story: {
     problem: "Mỗi task một thread `sleep(delay)`: nghìn task là nghìn thread, và huỷ một task đang ngủ không có cách nào.",
