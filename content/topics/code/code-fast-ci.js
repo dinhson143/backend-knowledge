@@ -2,7 +2,7 @@ BK.topic({
   id: "code-fast-ci",
   track: "code",
   section: "code-collab",
-  title: "CI nhanh: Test Sharding & Remote Cache",
+  title: "CI nhanh: test sharding & remote cache",
   goal: "Rút ngắn CI bằng chạy test song song, chia shard, cache dependency và remote build cache",
   needs: ["code-branch-protection", "code-flaky-tests"],
   tldr: {
@@ -54,8 +54,8 @@ BK.topic({
           why: "`circleci tests split --split-by=timings` dùng dữ liệu thời gian mới nhất để chia đều. Lượt đầu chưa có dữ liệu nên chia chưa đều, các lượt sau mới tốt dần (https://circleci.com/docs/guides/optimize/parallelism-faster-jobs/).",
         },
         {
-          t: "**Chạy N shard song song** — mỗi job matrix chạy một phần bằng `--shard=i/N`.",
-          why: "Playwright không bật `fullyParallel` thì chia theo file, nên file to làm lệch shard; bật lên thì chia theo từng test. Test bỏ qua tĩnh bằng `test.skip()` không được tính khi cân shard (https://playwright.dev/docs/test-sharding).",
+          t: "**Chạy N shard song song** — mỗi máy chạy đúng danh sách test mà bộ chia giao cho nó.",
+          why: "Ví dụ CircleCI: `go test -v $(go list ./... | circleci tests split --split-by=timings)`; `parallelism` đặt số máy, mỗi máy chỉ giữ phần của mình (https://circleci.com/docs/guides/optimize/parallelism-faster-jobs/). Không có dữ liệu thời gian thì dùng `--shard=i/N` có sẵn của Jest hoặc Playwright; Playwright chia theo file, bật `fullyParallel` mới chia theo từng test (https://playwright.dev/docs/test-sharding).",
         },
         {
           t: "**Gộp báo cáo** — mỗi shard lưu báo cáo riêng, một job sau gộp thành một báo cáo đọc được.",
@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**Một job tổng làm required check** — job này `needs` mọi shard, chạy với `if: always()` và đỏ khi có shard không `success`.",
-          why: "Job cần một job đã đỏ hoặc bị bỏ qua thì cũng bị bỏ qua, trừ khi dùng `always()` (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax). Check bị bỏ qua tính là qua, nên phải đọc `needs.<job>.result` (https://docs.github.com/en/actions/reference/workflows-and-actions/contexts). Xem Branch Protection & Merge Queue.",
+          why: "Job cần một job đã đỏ hoặc bị bỏ qua thì cũng bị bỏ qua, trừ khi dùng `always()` (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax). Job bị bỏ qua do điều kiện `if` báo Success cho required check (https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), nên job tổng phải tự đọc `needs.<job>.result` (https://docs.github.com/en/actions/reference/workflows-and-actions/contexts). Xem Branch Protection & Merge Queue.",
         },
       ],
     },
@@ -108,6 +108,6 @@ BK.topic({
   cards: [
     ["Vì sao thêm shard mà suite không nhanh hơn?", "Suite xong khi shard chậm nhất xong; chia theo file thì một file to giữ nguyên thời gian đó."],
     ["Vì sao job tổng của các shard cần `if: always()`?", "Không có nó, shard đỏ làm job tổng bị bỏ qua, mà check bị bỏ qua tính là qua nên PR vẫn merge được."],
-    ["Vì sao chỉ CI được ghi remote cache?", "Máy dev có tool và biến môi trường không được tính vào key, nên có thể đẩy kết quả sai cho mọi người dùng."],
+    ["Vì sao chỉ CI được ghi remote cache?", "Bazel không theo dõi tool ngoài workspace và input đổi giữa lúc build, nên máy dev có thể đẩy kết quả sai cho mọi người."],
   ],
 });
