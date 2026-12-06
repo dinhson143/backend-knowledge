@@ -75,8 +75,8 @@ BK.topic({
             why: "Không bật được khi dùng least outstanding requests hay weighted random. Target đăng ký vào target group rỗng không vào slow start; cần ít nhất một target khoẻ ngoài slow start (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html).",
           },
           {
-            cells: ["Envoy", "`slow_start_config`: `slow_start_window`, `aggression`, `min_weight_percent`", "Round robin, least request, client-side weighted round robin"],
-            why: "`min_weight_percent` mặc định 10%. Có active health check thì host vào slow start khi chuyển từ unhealthy sang healthy; không có thì vào ngay khi gia nhập cluster (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/slow_start).",
+            cells: ["Envoy", "`slow_start_config`: `slow_start_window`, `aggression`, `min_weight_percent`", "Round robin, least request"],
+            why: "`aggression` mặc định 1.0 là tăng tuyến tính; `min_weight_percent` mặc định 10% (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Có active health check thì host vào slow start khi chuyển từ unhealthy sang healthy; không có thì vào ngay khi gia nhập cluster (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/slow_start).",
           },
           {
             cells: ["EC2 Auto Scaling", "Instance warmup cho scaling policy", "Chỉ ảnh hưởng metric autoscaling, không chia traffic"],

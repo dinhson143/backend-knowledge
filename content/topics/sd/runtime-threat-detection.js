@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "Kẻ tấn công khai thác lỗ RCE, mở shell trong pod và đọc token service account; không log ứng dụng nào ghi lại.",
-    idea: "Agent trên mỗi node bắt syscall, gắn tên container, pod và báo ngay khi có shell hay đọc file nhạy cảm.",
+    idea: "Agent trên mỗi node bắt syscall, gắn tên container và báo ngay khi có shell hay đọc file nhạy cảm.",
     tradeoff: "Agent cần quyền kernel cao, tốn CPU theo lượng syscall, và rule thô sinh nhiều alert giả cần tinh chỉnh.",
   },
   sections: [
@@ -24,8 +24,8 @@ BK.topic({
           why: "Modern eBPF probe là mặc định, đóng gói sẵn trong binary nhờ CO-RE; thường cần kernel từ 5.8. Kernel module cần kernel từ 3.10 trên x86_64 và aarch64 (https://falco.org/docs/concepts/event-sources/kernel/). Kernel cũ hơn có thể đã backport tính năng cần cho eBPF.",
         },
         {
-          t: "**Gắn ngữ cảnh** container và Kubernetes vào từng sự kiện.",
-          why: "Rule và output dùng được trường như `container.id`, `container.name`, `proc.pname`, `proc.cmdline` (https://falco.org/docs/concepts/rules/basic-elements/). Thiếu ngữ cảnh thì alert chỉ có PID trên node, không biết pod nào bị tấn công.",
+          t: "**Gắn ngữ cảnh** container và process cha vào từng sự kiện.",
+          why: "Rule và output dùng được trường như `container.id`, `container.name`, `proc.pname`, `proc.cmdline` (https://falco.org/docs/concepts/rules/basic-elements/). Thiếu ngữ cảnh thì alert chỉ có PID trên node, không biết workload nào bị tấn công.",
         },
         {
           t: "**So với rule**: mỗi sự kiện chạy qua `condition` của các rule đã nạp.",
@@ -75,7 +75,7 @@ BK.topic({
             why: "Tetragon lọc, chặn và phản ứng với sự kiện ngay trong kernel; policy có thể giết process trước khi syscall hoàn tất (https://tetragon.io/docs/overview/).",
           },
           {
-            cells: ["Linux audit (auditd)", "Ghi log syscall theo rule, gắn key để tra bằng `ausearch`", "Không biết container hay pod"],
+            cells: ["Linux audit (auditd)", "Ghi log syscall theo rule, gắn key để tra bằng `ausearch`", "Nhiều rule syscall làm chậm cả máy"],
             why: "Rule syscall được kiểm ở mọi syscall của mọi chương trình, nên nhiều rule làm chậm máy; dạng watch `-w` đã deprecated vì hiệu năng kém (https://man7.org/linux/man-pages/man8/auditctl.8.html).",
           },
         ],
@@ -83,17 +83,17 @@ BK.topic({
     },
     {
       title: "Rule mặc định nên biết",
-      intro: "Vài rule trong bộ `stable` của Falco và hành vi tấn công mà tên rule chỉ tới.",
+      intro: "Vài rule trong bộ `stable` của Falco, mô tả theo tài liệu rule mặc định.",
       table: {
         head: ["Rule", "Bắt hành vi"],
         rows: [
-          ["Terminal shell in container", "Có người mở shell tương tác trong container"],
-          ["Read sensitive file untrusted", "Process lạ đọc file nhạy cảm như file mật khẩu"],
-          ["Contact K8S API Server From Container", "Container gọi thẳng API server của Kubernetes"],
-          ["Drop and execute new binary in container", "Chạy binary không có trong image gốc"],
+          ["Terminal shell in container", "Shell có terminal được dùng làm entrypoint hoặc exec vào container"],
+          ["Read sensitive file untrusted", "Đọc file nhạy cảm chứa thông tin user, mật khẩu, xác thực"],
+          ["Contact K8S API Server From Container", "Container gọi API server bởi user chưa được khai báo"],
+          ["Drop and execute new binary in container", "Chạy file thực thi không thuộc image gốc của container"],
           {
-            cells: ["Find AWS Credentials", "Tìm file credential AWS trên máy"],
-            why: "Danh sách rule stable và trạng thái bật của từng rule ở https://falco.org/docs/reference/rules/default-rules/. Container immutable hiếm khi có shell hay binary mới hợp lệ, nên các rule này ít báo giả hơn trên host thường.",
+            cells: ["Find AWS Credentials", "Dùng `grep` hoặc `find` tìm file credential AWS"],
+            why: "Mô tả và trạng thái bật của từng rule ở https://falco.org/docs/reference/rules/default-rules/. Theo suy luận: container immutable hiếm khi cần shell hay binary mới, nên hai rule đó ít báo giả nhất.",
           },
         ],
       },
@@ -149,7 +149,7 @@ BK.topic({
       "Falco phát hiện và gửi alert theo rule, không chặn. Tetragon chặn được ngay trong kernel, kể cả giết process trước khi syscall xong.",
     ],
     [
-      "Vì sao alert runtime cần tên pod và container?",
+      "Vì sao alert runtime cần tên container và process cha?",
       "Syscall chỉ có PID trên node. Không có ngữ cảnh container thì không biết workload nào bị chiếm để cô lập.",
     ],
     [

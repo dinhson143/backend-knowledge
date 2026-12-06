@@ -7,10 +7,10 @@ BK.topic({
   needs: ["incident-response", "secrets-management"],
   tldr: {
     t: "Sự cố bảo mật có **kẻ tấn công còn hoạt động**. Thứ tự: giữ bằng chứng, **cô lập**, **thu hồi credential** cả phiên đã cấp, xoá điểm bám, khôi phục sạch, thông báo.",
-    why: "NIST SP 800-61 Rev. 3 (tháng 4/2025) thay vòng bốn pha cũ bằng sáu function của CSF 2.0; Detect, Respond, Recover là phần phản ứng (https://csrc.nist.gov/pubs/sp/800/61/r3/final). Sửa nhanh kiểu sự cố availability, như restart hay restore, xoá luôn dấu vết cần để biết kẻ tấn công đã vào đâu. Vai trò chỉ huy và postmortem dùng chung với sự cố thường. Xem Incident Response & Postmortem.",
+    why: "NIST SP 800-61 Rev. 3 (tháng 4/2025) thay vòng bốn pha cũ bằng sáu function của CSF 2.0; Detect, Respond, Recover là phần phản ứng (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf). Sửa nhanh kiểu sự cố availability, như restart hay restore, xoá luôn dấu vết cần để biết kẻ tấn công đã vào đâu. Vai trò chỉ huy và postmortem dùng chung với sự cố thường. Xem Incident Response & Postmortem.",
   },
   story: {
-    problem: "Access key lộ trên repo công khai; đội xoá commit, đổi key, nhưng phiên tạm cấp từ key cũ vẫn chạy.",
+    problem: "Access key lộ trên repo công khai; đội lo xoá commit trước, kẻ tấn công đã kịp lấy phiên tạm và tạo thêm user.",
     idea: "Làm theo thứ tự cố định: giữ bằng chứng, cô lập, thu hồi mọi credential và phiên, xoá điểm bám, rồi khôi phục.",
     tradeoff: "Giữ bằng chứng và tìm hết phạm vi làm chậm khôi phục; cô lập rộng tay làm gián đoạn cả user hợp lệ.",
   },
@@ -21,7 +21,7 @@ BK.topic({
       points: [
         {
           t: "**Ước phạm vi** — tìm dấu hiệu xâm nhập trên host bị nhắm và cả host khác có thể bị lan tới.",
-          why: "NIST RS.AN-08 coi ước độ lớn sự cố là việc khó nhất. Nó khuyên tìm indicator of compromise (IoC, dấu hiệu bị xâm nhập) và cơ chế bám trụ trên mọi mục tiêu tiềm năng (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf). Sửa một host mà bỏ sót host khác thì kẻ tấn công quay lại qua chỗ còn lại.",
+          why: "NIST RS.AN-08 coi ước độ lớn sự cố là một trong những việc khó nhất. Nó khuyên tìm indicator of compromise (IoC, dấu hiệu bị xâm nhập) và cơ chế bám trụ trên mọi mục tiêu tiềm năng (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf). Sửa một host mà bỏ sót host khác thì kẻ tấn công quay lại qua chỗ còn lại.",
         },
         {
           t: "**Giữ bằng chứng** theo độ bay hơi: memory, process, kết nối mạng trước, disk sau.",
@@ -75,7 +75,7 @@ BK.topic({
             why: "Policy deny mọi phiên assume trước thời điểm revoke cộng khoảng 30 giây; phiên mới sau đó không bị chặn, nên phải khoá luôn đường assume nếu kẻ tấn công còn quyền đó (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html).",
           },
           {
-            cells: ["Access key của IAM user", "Tắt key, rồi deny phiên tạm theo `aws:userid` hoặc `aws:TokenIssueTime`", "Phiên tạm đã cấp vẫn sống tới khi hết hạn"],
+            cells: ["Access key của IAM user", "Tắt key, rồi deny theo `aws:userid` hoặc `aws:TokenIssueTime`", "Chỉ tắt key mà không đổi quyền"],
             why: "Deny theo `aws:userid` của user chặn cả phiên tạo bằng `GetSessionToken`. `aws:TokenIssueTime` chỉ có trong request ký bằng credential tạm, nên không chặn key dài hạn (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html).",
           },
           {
@@ -130,7 +130,7 @@ BK.topic({
   tips: [
     {
       t: "Hỏi \"key bị lộ thì làm gì\": thu hồi cả phiên đã cấp, tra audit log xem key gọi gì, rồi dọn git.",
-      why: "Câu \"đổi key\" bỏ sót hai phần người phỏng vấn chờ: phiên tạm còn sống tới khi hết hạn, và phạm vi thiệt hại chỉ biết qua audit log như CloudTrail.",
+      why: "Câu \"đổi key\" bỏ sót hai phần người phỏng vấn chờ: phiên tạm chỉ bị chặn khi đổi quyền của user hoặc role, và phạm vi thiệt hại chỉ biết qua audit log như CloudTrail.",
     },
   ],
   cards: [
@@ -139,8 +139,8 @@ BK.topic({
       "Restart xoá memory, process và file tạm: mất bằng chứng về đường vào. RFC 3227 khuyên thu bằng chứng xong mới tắt máy.",
     ],
     [
-      "Đã tắt access key AWS bị lộ, kẻ tấn công còn gọi API được không?",
-      "Còn, nếu đã lấy temporary credentials từ key đó: chúng sống tới khi hết hạn. Phải deny bằng policy theo `aws:userid` hoặc thời điểm cấp.",
+      "Đã tắt access key AWS bị lộ, vì sao vẫn phải đổi quyền?",
+      "Temporary credentials đã cấp dùng được tới khi hết hạn; AWS yêu cầu đổi quyền của user hoặc role, như deny theo `aws:userid`, để chặn chúng.",
     ],
     [
       "GDPR cho bao lâu để báo cơ quan giám sát về vi phạm dữ liệu cá nhân?",
