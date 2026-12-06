@@ -54,7 +54,7 @@ BK.topic({
         },
         {
           t: "**Dữ liệu dùng chung** — service mới dùng DB cũ trước, rồi tách DB riêng.",
-          why: "Tách DB theo thứ tự: ETL nạp, CDC đồng bộ, kiểm khớp, cutover. Rollback được tới khi xoá bảng cũ; xoá là bước cuối có chủ đích. Chi tiết CDC ở `outbox-cdc`.",
+          why: "Tách DB theo thứ tự: ETL nạp, CDC đồng bộ, kiểm khớp, cutover. Rollback được tới khi xoá bảng cũ; xoá là bước cuối có chủ đích. Chi tiết CDC ở `outbox-cdc`. Chọn chủ cho từng bảng: xem Tách database dùng chung.",
         },
         {
           t: "**Anti-corruption layer** — lớp ở ranh giới hai hệ, chỉ dịch model, không chứa business rule.",

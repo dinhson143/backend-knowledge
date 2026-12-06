@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**Thay phần lớn E2E** — giữ vài smoke test cho luồng quan trọng nhất.",
-          why: "Contract kiểm từng cặp service; vài luồng xuyên suốt vẫn cần một lần chạy thật.",
+          why: "Contract kiểm từng cặp service; vài luồng xuyên suốt vẫn cần một lần chạy thật. Các tầng còn lại: xem Test một service giữa nhiều service.",
         },
         {
           t: "**Kiểm cả message bất đồng bộ** — consumer khai báo hình dạng event cần, producer xác minh event mình phát.",
