@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sync-vs-async-comm"],
   tldr: {
     t: "**Fallacies of distributed computing** (tám ngộ nhận về mạng): mạng tin cậy, latency bằng 0, bandwidth vô hạn, mạng an toàn, topology không đổi, một administrator, transport cost bằng 0, mạng đồng nhất.",
-    why: "Peter Deutsch ở Sun soạn bảy giả định mà người thiết kế hệ phân tán hay mắc và về lâu dài thành sai; James Gosling thêm cái thứ tám (https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf). Tách service thay lời gọi hàm trong process bằng lời gọi mạng, nên cả tám đều áp vào (https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/communication-patterns).",
+    why: "Theo whitepaper của Arnon Rotem-Gal-Oz, Peter Deutsch ở Sun soạn bảy giả định mà người thiết kế hệ phân tán hay mắc và về lâu dài thành sai; James Gosling thêm cái thứ tám (https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf). Tách service thay lời gọi hàm trong process bằng lời gọi mạng, nên cả tám đều áp vào (https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/communication-patterns).",
   },
   story: {
     problem: "Tách monolith xong, code vẫn gọi service khác như gọi hàm: không timeout, gọi tuần tự hàng chục lần.",
@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**Server xử lý request** — kiểm tra, đổi trạng thái, có thể chết giữa chừng.",
-          why: "Bước VALIDATE REQUEST và UPDATE SERVER STATE: request sai bị từ chối, server có thể crash sau khi nhận (https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems).",
+          why: "Bước VALIDATE REQUEST và UPDATE SERVER STATE: request sai bị từ chối, cập nhật trạng thái có thể thất bại, server có thể crash ngay sau khi nhận (https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems).",
         },
         {
           t: "**Server gửi reply** — reply có thể mất dù server đã làm xong.",
