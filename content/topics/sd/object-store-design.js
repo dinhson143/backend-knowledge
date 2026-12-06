@@ -6,7 +6,7 @@ BK.topic({
   goal: "Thiết kế object store: tách metadata khỏi byte, tính chỗ đặt object, đọc thấy ngay sau ghi",
   needs: ["blob", "erasure-coding-durability", "consistent-hashing"],
   tldr: {
-    t: "Object store kiểu S3 tách **metadata service** (bucket, key sang vị trí byte) khỏi **data node** giữ byte. Chỗ đặt byte được tính bằng hash; **strong read-after-write** đến từ điểm commit metadata.",
+    t: "Object store kiểu S3 tách **metadata service** (bucket, key sang vị trí byte) khỏi **data node** giữ byte. Chỗ đặt byte tính bằng hash; **strong read-after-write** đến từ điểm commit nguyên tử của từng object.",
     why: "S3 giữ metadata của từng object trong một subsystem riêng nằm trên đường GET, PUT, DELETE và phục vụ LIST, HEAD (https://www.allthingsdistributed.com/2021/04/s3-strong-consistency.html). Ceph tính vị trí object bằng hash và CRUSH thay vì tra bảng (https://docs.ceph.com/en/latest/architecture/dynamic-cluster-management/).",
   },
   story: {
@@ -21,7 +21,7 @@ BK.topic({
         head: ["Tầng", "Giữ gì", "Scale bằng cách"],
         rows: [
           {
-            cells: ["Gateway", "Không giữ state; xác thực, chia part, ghép metadata với byte.", "Thêm máy sau load balancer."],
+            cells: ["Gateway", "Nhận request S3, ghép metadata với byte của object.", "Thêm gateway trước cùng một cụm lưu trữ."],
             why: "Trong Ceph, RADOS Gateway (RGW) ghép một object S3 từ nhiều RADOS object: object đầu là `HEAD`, giữ manifest, ACL, content type, ETag và metadata của user trong xattr (https://docs.ceph.com/en/latest/radosgw/layout/).",
           },
           {
@@ -29,7 +29,7 @@ BK.topic({
             why: "Bucket index của RGW nằm trong omap; một RADOS object chỉ giữ thực tế khoảng 100.000 entry nên index được shard (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Dynamic resharding tự thêm shard, mặc định tối đa 1999; lúc reshard ghi có thể bị chặn một lúc, đọc thì không (https://docs.ceph.com/en/latest/radosgw/dynamicresharding/).",
           },
           {
-            cells: ["Data node", "Byte của object, chép nhiều bản hoặc erasure coding.", "Thêm node; placement tự rải lại dữ liệu."],
+            cells: ["Data node", "Byte của object, chép nhiều bản hoặc erasure coding.", "Thêm node vào cluster map; CRUSH tính lại chỗ đặt."],
             why: "Chọn replication hay erasure coding và đọc số 9 durability: xem Erasure Coding & Durability.",
           },
         ],
@@ -68,12 +68,12 @@ BK.topic({
           why: "Mọi lần ghi hay xoá object đều phải cập nhật index, mà index và `HEAD` nằm ở hai RADOS object khác nhau nên cần giao dịch hai pha (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
         },
         {
-          t: "**Ghi object HEAD** — ghi byte và metadata của object; lỗi thì huỷ entry pending.",
-          why: "Object lớn được trải qua nhiều RADOS object; manifest trong `HEAD` ghi cách trải (https://docs.ceph.com/en/latest/radosgw/layout/).",
+          t: "**Ghi byte, HEAD sau cùng** — ghi các phần dữ liệu trước, object HEAD cuối cùng; từ lúc HEAD ghi xong, GET thấy object.",
+          why: "RGW ghi object `HEAD` sau cùng và dùng nó làm điểm commit nguyên tử cho request đọc (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Object lớn trải qua nhiều RADOS object; manifest trong `HEAD` ghi cách trải (https://docs.ceph.com/en/latest/radosgw/layout/). Ghi lỗi thì huỷ entry pending.",
         },
         {
-          t: "**Complete trên index** — chốt entry; từ đây GET và LIST thấy bản mới.",
-          why: "Gateway chết giữa chừng thì entry kẹt ở pending. Lúc LIST, RGW kiểm object `HEAD` có tồn tại không rồi gửi gợi ý \"dir suggest\" để index tự sửa (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
+          t: "**Complete trên index** — chốt entry; LIST đọc entry đã chốt mà không phải kiểm thêm.",
+          why: "Gateway chết giữa chừng thì entry kẹt ở pending. Lúc LIST, RGW kiểm object `HEAD` của entry pending có tồn tại không trước khi đưa vào kết quả, rồi gửi gợi ý \"dir suggest\" để index tự sửa (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
         },
         {
           t: "**Trả thành công cho client** — mọi GET, LIST bắt đầu sau lúc này phải thấy bản vừa ghi.",
@@ -101,7 +101,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Đề thiết kế S3: vẽ gateway, metadata service shard theo bucket, data node; nói placement bằng hash và điểm commit metadata.",
+    "Đề thiết kế S3: vẽ gateway, metadata service shard theo bucket, data node; nói placement bằng hash và điểm commit của mỗi object.",
   ],
   cards: [
     [
@@ -110,7 +110,7 @@ BK.topic({
     ],
     [
       "Strong read-after-write của object store đến từ đâu?",
-      "Từ điểm commit metadata: object chỉ hiện ra sau khi entry index được chốt, và cache metadata không trả giá trị cũ.",
+      "Từ một điểm commit nguyên tử: RGW ghi object HEAD sau cùng; S3 thêm cache coherence và witness để cache không trả bản cũ.",
     ],
     [
       "Vì sao bucket index phải shard?",
