@@ -133,6 +133,7 @@
     "content/topics/sd/business-impact-analysis.js",
     "content/topics/sd/failure-mode-analysis.js",
     "content/topics/sd/chaos-engineering.js",
+    "content/topics/sd/deterministic-simulation-testing.js",
     "content/topics/sd/backup-strategy.js",
     "content/topics/sd/dr-drill.js",
     "content/topics/sd/prod-troubleshooting.js",
