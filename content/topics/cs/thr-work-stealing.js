@@ -6,8 +6,8 @@ BK.topic({
   goal: "Giải thích cách runtime chia việc vào queue riêng từng worker và lấy trộm khi rảnh",
   needs: ["thr-thread-pool", "thr-green-threads"],
   tldr: {
-    t: "**Work stealing**: mỗi worker giữ một **deque** (hàng đợi hai đầu) riêng; worker hết việc thì **lấy trộm** từ deque của worker khác. Task không còn phải qua một queue chung bị mọi thread tranh lock.",
-    why: "Deque chỉ hỗ trợ ba thao tác: chủ deque push và pop, thread khác chỉ poll (lấy trộm). ForkJoinPool dựa trên thiết kế deque của Chase và Lev, SPAA 2005 (https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ForkJoinPool.java).",
+    t: "**Work stealing**: mỗi worker giữ một **deque** (hàng đợi hai đầu) riêng; worker hết việc thì **lấy trộm** từ deque của worker khác. Không còn một queue chung để mọi thread tranh lock.",
+    why: "Deque chỉ hỗ trợ ba thao tác: chủ deque push và pop, thread khác chỉ poll (lấy trộm). Deque của ForkJoinPool gần giống thiết kế của Chase và Lev, SPAA 2005 (https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ForkJoinPool.java).",
   },
   story: {
     problem: "Pool một queue chung: 32 core cùng tranh một lock, task con sinh ra phải xếp cuối hàng.",

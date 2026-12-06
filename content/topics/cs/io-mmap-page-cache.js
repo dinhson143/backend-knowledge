@@ -7,7 +7,7 @@ BK.topic({
   needs: ["os-virtual-memory", "io-buffering-fsync"],
   tldr: {
     t: "**mmap** (ánh xạ file vào bộ nhớ) gắn trang của **page cache** vào vùng địa chỉ của process: đọc file như đọc mảng. Chờ đĩa và lỗi truy cập thành page fault hoặc signal.",
-    why: "`read()` chép byte từ page cache sang buffer của app; với `MAP_SHARED`, app đọc và ghi thẳng lên trang được chia sẻ, thay đổi đi xuống file (https://man7.org/linux/man-pages/man2/mmap.2.html). Cả hai đường dùng chung một page cache.",
+    why: "`read()` chép byte từ page cache sang buffer của app; với `MAP_SHARED`, app đọc và ghi thẳng lên trang được chia sẻ, thay đổi đi xuống file (https://man7.org/linux/man-pages/man2/mmap.2.html). Cả hai đường dùng chung trang trong page cache: kernel đưa trang cho app bằng cách chép hoặc map (https://docs.kernel.org/filesystems/vfs.html).",
   },
   story: {
     problem: "Service tra ngẫu nhiên file index vài GB; mỗi lần tra là một `read()` nhỏ, tốn syscall và một lần copy.",
@@ -91,7 +91,7 @@ BK.topic({
           why: "Ghi 1 xoá page cache, 2 xoá slab gồm dentry và inode, 3 xoá cả hai (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html). Page cache vốn tự nhả khi app cần RAM.",
         },
         {
-          t: "**DBMS dùng mmap thay buffer pool** thường phải đổi lại sau, vì gặp lỗi correctness và giới hạn hiệu năng khó thấy trước.",
+          t: "**DBMS dùng mmap thay buffer pool** dễ gặp lỗi correctness và giới hạn hiệu năng khó thấy trước; nhiều hệ đã phải đổi lại.",
           why: "Nhóm CMU ghi nhận nhiều DBMS phổ biến ban đầu dùng mmap rồi chuyển sang tự quản lý file I/O, và kết luận mmap không thay được buffer pool (https://db.cs.cmu.edu/mmap-cidr2022/).",
         },
       ],
