@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["H2.CL, H2.TE", "Độ dài của frame HTTP/2.", "`content-length` hoặc `transfer-encoding` sau khi proxy hạ xuống HTTP/1.1."],
-        why: "Khi proxy viết lại request HTTP/2 thành HTTP/1.1, cùng một request có tới ba cách báo độ dài (https://portswigger.net/web-security/request-smuggling/advanced/http2-downgrading). RFC 9113 coi `content-length` lệch tổng DATA frame và mọi `transfer-encoding` là malformed; intermediary không được chuyển tiếp chúng (https://www.rfc-editor.org/rfc/rfc9113#section-8.1.1).",
+        why: "Khi proxy viết lại request HTTP/2 thành HTTP/1.1, cùng một request có tới ba cách báo độ dài (https://portswigger.net/web-security/request-smuggling/advanced/http2-downgrading). RFC 9113 coi `content-length` lệch tổng DATA frame là malformed và intermediary không được chuyển tiếp (https://www.rfc-editor.org/rfc/rfc9113#section-8.1.1). Message HTTP/2 chứa `transfer-encoding` cũng là malformed (https://www.rfc-editor.org/rfc/rfc9113#section-8.2.2).",
       },
     ],
   },
@@ -111,7 +111,7 @@ BK.topic({
         rows: [
           {
             cells: ["Từ chối framing mơ hồ", "Trả 400 rồi đóng kết nối khi có cả CL lẫn TE hoặc CL sai."],
-            why: "Server được phép từ chối request có cả hai header, và dù xử lý thế nào cũng phải đóng kết nối sau khi trả lời. `Content-Length` không hợp lệ trong request thì phải trả 400 và đóng kết nối (https://www.rfc-editor.org/rfc/rfc9112#section-6.3).",
+            why: "Server được phép từ chối request có cả hai header, và dù xử lý thế nào cũng phải đóng kết nối sau khi trả lời (https://www.rfc-editor.org/rfc/rfc9112#section-6.1). `Content-Length` không hợp lệ trong request thì phải trả 400 và đóng kết nối (https://www.rfc-editor.org/rfc/rfc9112#section-6.3).",
           },
           {
             cells: ["Proxy chuẩn hoá trước khi chuyển tiếp", "Proxy bỏ `Content-Length` khi có `Transfer-Encoding`, rồi gửi một độ dài duy nhất."],
@@ -126,8 +126,8 @@ BK.topic({
             why: "ALB phân loại request thành Compliant, Acceptable, Ambiguous, Severe theo RFC 7230 bằng thư viện http_desync_guardian. `monitor` cho qua tất cả; `defensive` chặn Severe bằng 400, Ambiguous vẫn route nhưng đóng kết nối client và target; `strictest` chỉ nhận Compliant (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#desync-mitigation-mode).",
           },
           {
-            cells: ["ALB `routing.http.drop_invalid_header_fields.enabled`", "Bật để ALB bỏ header có tên không hợp lệ thay vì chuyển cho target."],
-            why: "Mặc định là `false`, tức header không hợp lệ được route tới target (https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_LoadBalancerAttribute.html).",
+            cells: ["ALB `routing.http.drop_invalid_header_fields.enabled`", "Bật để ALB bỏ header không hợp lệ thay vì chuyển cho target."],
+            why: "Mặc định là `false`, tức header không hợp lệ được route tới target (https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_LoadBalancerAttribute.html). AWS không gọi đây là biện pháp chống desync; đặt ở đây là suy luận: bớt header lệch chuẩn thì bớt chỗ cho hai tầng hiểu khác nhau.",
           },
         ],
       },
