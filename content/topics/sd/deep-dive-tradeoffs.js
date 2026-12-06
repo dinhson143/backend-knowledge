@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Senior** đi nhanh qua phần cơ bản, tự nêu bottleneck và dẫn deep dive.",
-          why: "Mức chủ động dẫn deep dive tăng theo cấp độ, nhưng vẫn phải chừa chỗ cho interviewer hỏi (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem Tín hiệu senior.",
+          why: "Mức chủ động dẫn deep dive tăng theo cấp độ, nhưng vẫn phải chừa chỗ cho interviewer hỏi (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Xem Tín hiệu senior. Bốn trục chấm của cả buổi: xem Tiêu chí chấm vòng System Design.",
         },
       ],
     },
