@@ -65,8 +65,8 @@ BK.topic({
           why: "Well-Architected nêu ví dụ nâng version database trên RDS hay runtime của Lambda (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_securely_operate_reduce_management_scope.html).",
         },
         {
-          t: "**Bảo trì vẫn gây gián đoạn** — RDS có **cửa sổ bảo trì 30 phút** mỗi tuần; patch bắt buộc có thể làm instance offline ngắn.",
-          why: "Với Multi-AZ, RDS vá standby trước rồi failover, thường dưới một phút. Nâng engine version thì primary và standby cùng ngừng tới khi xong. Update bắt buộc tự áp sau apply date (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html).",
+          t: "**Bảo trì vẫn gây gián đoạn** — RDS có **cửa sổ bảo trì** hằng tuần; patch bắt buộc có thể làm instance offline ngắn.",
+          why: "Cửa sổ mặc định dài 30 phút, và việc bảo trì có thể chạy quá giờ kết thúc. Với Multi-AZ, RDS vá OS ở standby trước rồi failover, thường dưới một phút. Nâng engine version thì primary và standby cùng ngừng tới khi xong. Update bắt buộc tự áp sau apply date (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html).",
         },
         {
           t: "**Phần của bạn tuỳ dịch vụ** — đọc shared responsibility model của từng dịch vụ trước khi dùng.",
