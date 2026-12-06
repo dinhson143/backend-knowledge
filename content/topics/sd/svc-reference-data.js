@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn cách service dùng chung reference data: gọi chủ, cache, bản sao từ event hay file",
   needs: ["service-data-ownership", "event-driven-architecture"],
   tldr: {
-    t: "**Reference data** (dữ liệu tham chiếu): tập nhỏ, ít đổi, nhiều service đọc, như mã quốc gia, tiền tệ, danh mục. Vẫn có **một service sở hữu**; service khác giữ bản sao chỉ đọc.",
+    t: "**Reference data** (dữ liệu tham chiếu): dữ liệu ít đổi mà nhiều service đọc, như mã quốc gia, tiền tệ, danh mục. Vẫn có **một service sở hữu**; service khác giữ bản sao chỉ đọc.",
     why: "Azure nêu reference information như thông tin sản phẩm và giá là loại dữ liệu ít đổi, hợp để cache và nạp lúc khởi động (https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching). Khi cần strong consistency, một service là nguồn sự thật; bản sao ở service khác chỉ eventually consistent (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
   },
   story: {
@@ -69,8 +69,8 @@ BK.topic({
           why: "Mô hình truyền thống giữ một sự thật ở một nơi nên chỉ cập nhật một chỗ; nhiều bản thì phải tính cách lan cập nhật giữa service (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
         },
         {
-          t: "**Nhét reference data vào shared library** — đổi một giá trị phải build lại mọi service.",
-          why: "Thư viện chạy trong process nên bản sửa chỉ có hiệu lực khi từng service build lại. Xem Shared Library hay Service riêng?.",
+          t: "**Đóng gói dữ liệu còn hay đổi** vào shared library — đổi một giá trị phải build lại mọi service.",
+          why: "Thư viện chạy trong process nên bản sửa chỉ có hiệu lực khi từng service build lại. Chỉ đóng gói khi dữ liệu gần như không đổi; xem Shared Library hay Service riêng?.",
         },
         {
           t: "**Không xử lý mã chưa biết** — bản sao trễ nên từ chối mã chủ vừa thêm.",
@@ -92,8 +92,8 @@ BK.topic({
       "Có. Không có chủ thì mỗi service giữ một bản và lệch dần; chủ là nơi duy nhất được ghi.",
     ],
     [
-      "Vì sao không đóng reference data vào shared library?",
-      "Đổi một giá trị phải build và deploy lại mọi service dùng thư viện đó.",
+      "Khi nào không nên đóng reference data vào bản deploy?",
+      "Khi dữ liệu còn đổi: mỗi lần đổi phải build và deploy lại mọi service dùng nó.",
     ],
     [
       "Bản sao dựng từ event hơn gọi API chủ ở đâu?",
