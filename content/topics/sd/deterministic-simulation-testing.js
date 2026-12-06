@@ -39,7 +39,7 @@ BK.topic({
         head: ["Nguồn bất định", "Thay bằng"],
         rows: [
           {
-            cells: ["Clock và timer", "Clock giả, simulator tự nhảy thời gian tới sự kiện kế tiếp."],
+            cells: ["Clock và timer", "Clock giả do simulator điều khiển, tua nhanh được thời gian."],
             why: "TigerBeetle stub clock, network và disk, nên VOPR tăng tốc thời gian tuỳ ý (https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vopr.md). Trang safety của TigerBeetle ghi tốc độ khoảng 1000 lần thời gian thật (https://docs.tigerbeetle.com/concepts/safety/).",
           },
           {
@@ -93,11 +93,11 @@ BK.topic({
       points: [
         {
           t: "**Dựng cluster** — control node SSH vào các DB node, cài và khởi động bản build cần kiểm.",
-          why: "Test là chương trình Clojure chạy trên control node (https://github.com/jepsen-io/jepsen). Suy ra: chạy bản build thật trên node thật chạm được những lỗi mà simulation không mô hình hoá.",
+          why: "Mỗi test có phần `os` và `db` dạng plug-in để cài đặt hệ cần kiểm trên các DB node (https://github.com/jepsen-io/jepsen).",
         },
         {
           t: "**Sinh thao tác đồng thời** — generator đưa read, write, CAS hoặc transaction cho nhiều process.",
-          why: "Mỗi process thực hiện thao tác qua client riêng của nó (https://github.com/jepsen-io/jepsen). Workload list-append ghi phần tử duy nhất vào list, nên một lần đọc lộ ra thứ tự các lần ghi.",
+          why: "Mỗi process thực hiện thao tác qua client riêng của nó (https://github.com/jepsen-io/jepsen). Workload list-append ghi phần tử duy nhất vào list, nên một lần đọc lộ ra thứ tự các lần ghi (https://github.com/jepsen-io/elle).",
         },
         {
           t: "**Tiêm lỗi bằng nemesis** — partition, đổi clock, kill process trong lúc client vẫn chạy.",
@@ -105,7 +105,7 @@ BK.topic({
         },
         {
           t: "**Ghi history** — mỗi thao tác có lúc bắt đầu, lúc kết thúc và kết quả ok, fail hoặc chưa rõ.",
-          why: "Thao tác timeout có thể đã hoặc chưa có hiệu lực, nên ghi là chưa rõ; chỉ ghi `:fail` khi chắc chắn nó không xảy ra. Ghi sai thành fail làm checker kết luận sai (https://github.com/jepsen-io/jepsen/blob/main/doc/tutorial/05-nemesis.md).",
+          why: "Checker của Jepsen hiểu thao tác bị crash có thể đã hoặc chưa xảy ra; chỉ trả `:fail` khi biết chắc thao tác không xảy ra (https://github.com/jepsen-io/jepsen/blob/main/doc/tutorial/05-nemesis.md). Knossos gọi kết quả chưa rõ là `info`, ví dụ khi timeout (https://github.com/jepsen-io/knossos). Suy ra: ghi nhầm thành fail làm checker suy luận trên giả định sai.",
         },
         {
           t: "**Chạy checker** — Knossos kiểm linearizability, Elle kiểm anomaly của transaction isolation.",
@@ -117,7 +117,7 @@ BK.topic({
   points: [
     {
       t: "**Checker có giới hạn**: Knossos có thể trả `:unknown` khi hết bộ nhớ; Elle có thể bỏ sót anomaly.",
-      why: "Kiểm serializability là NP-complete, nên Elle chỉ suy luận trong thời gian gần tuyến tính và chấp nhận không đầy đủ (https://github.com/jepsen-io/elle). Knossos ghi `:unknown` nghĩa là không phân tích xong, ví dụ do hết bộ nhớ (https://github.com/jepsen-io/knossos). Giữ history ngắn và nhiều lần chạy.",
+      why: "Elle không complete vì kết quả transaction có thể không quan sát được, và vì kiểm serializability là NP-complete nên Elle chỉ suy luận trong thời gian tuyến tính hoặc log-tuyến tính (https://github.com/jepsen-io/elle). Knossos ghi `:unknown` nghĩa là không phân tích xong, ví dụ do hết bộ nhớ (https://github.com/jepsen-io/knossos). Giữ history ngắn và nhiều lần chạy.",
     },
     {
       t: "**Simulation cần chạy rất nhiều seed**: bug hiếm chỉ lộ ra sau hàng nghìn kịch bản.",
@@ -138,10 +138,6 @@ BK.topic({
     [
       "Vì sao simulation phải chạy đơn luồng?",
       "Scheduler của hệ điều hành không do seed điều khiển; một luồng event loop thì thứ tự sự kiện chỉ phụ thuộc seed.",
-    ],
-    [
-      "Thao tác timeout nên ghi vào history thế nào?",
-      "Ghi là chưa rõ, vì nó có thể đã có hiệu lực; ghi fail sai khiến checker kết luận sai.",
     ],
     [
       "Vì sao Jepsen dùng workload list-append?",

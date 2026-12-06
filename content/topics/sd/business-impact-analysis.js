@@ -7,7 +7,7 @@ BK.topic({
   needs: ["availability-redundancy"],
   tldr: {
     t: "**Business impact analysis** (BIA) đo doanh nghiệp mất gì khi một flow ngừng. Kết quả là hạng criticality và **RTO, RPO** cho từng flow; chiến lược DR chọn sau, theo đó.",
-    why: "NIST định nghĩa BIA là phân tích các chức năng vận hành và tác động khi chúng bị gián đoạn (https://csrc.nist.gov/glossary/term/business_impact_analysis). AWS yêu cầu BIA xác định workload cần phục hồi nhanh tới đâu và chịu mất bao nhiêu dữ liệu (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html). Không có BIA thì RTO, RPO là con số kỹ thuật tự đặt, không ai ở business ký.",
+    why: "NIST định nghĩa BIA là phân tích các chức năng vận hành và tác động khi chúng bị gián đoạn (https://csrc.nist.gov/glossary/term/business_impact_analysis). Theo AWS, BIA giúp xác định workload cần phục hồi nhanh tới đâu và chịu mất bao nhiêu dữ liệu (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html). Không có BIA thì RTO, RPO là con số kỹ thuật tự đặt, không ai ở business ký.",
   },
   story: {
     problem: "Team dựng multi-region active-active cho mọi service, kể cả job báo cáo đêm, còn checkout lại chỉ có backup hằng ngày.",
@@ -43,7 +43,7 @@ BK.topic({
         },
         {
           t: "**Nối flow với nghiệp vụ** — mỗi flow phục vụ quy trình nào và ai là process owner.",
-          why: "Ví dụ của Azure: flow xử lý đơn phục vụ order fulfillment, quy trình đó nuôi doanh thu và sự hài lòng của khách (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows). Process owner là người có quyền quyết MTD.",
+          why: "Ví dụ của Azure: flow xử lý đơn phục vụ order fulfillment, quy trình đó nuôi doanh thu và sự hài lòng của khách (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows). Process owner là người chịu trách nhiệm cho quy trình chạy thành công; NIST xác định downtime chấp nhận được cùng process owner (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf).",
         },
         {
           t: "**Ước lượng tác động** — theo thời gian: ví dụ mất tiền, mất khách, vi phạm pháp lý sau vài mốc thời gian.",
@@ -82,17 +82,17 @@ BK.topic({
     },
     {
       title: "Ví dụ một bảng BIA",
-      intro: "Mẫu rút từ bảng minh hoạ của NIST SP 800-34; mỗi quy trình có MTD, mỗi thành phần có RTO riêng.",
+      intro: "Mẫu rút từ Figure 3-2 của NIST SP 800-34; mỗi quy trình có MTD, mỗi thành phần có RTO riêng.",
       table: {
         head: ["Quy trình", "Tác động khi ngừng", "MTD", "Thành phần", "RTO"],
         rows: [
           {
             cells: ["Xử lý hoá đơn", "Vận hành: hơn 1.000 nhân viên bị ảnh hưởng.", "72 giờ", "Application server", "36 giờ"],
-            why: "Số liệu từ Figure 3-2 của NIST SP 800-34 Rev. 1 (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf). Suy luận từ NIST: khoảng chênh giữa RTO và MTD dành cho xử lý lại dữ liệu sau khi hệ chạy lại.",
+            why: "Số liệu minh hoạ (NIST ghi là notional) từ Figure 3-2 của NIST SP 800-34 Rev. 1 (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf). Khoảng chênh giữa RTO và MTD dành cho xử lý lại dữ liệu sau khi hệ chạy lại.",
           },
           {
-            cells: ["Lập báo cáo", "Uy tín: báo chí đưa tin lo ngại.", "30 giờ", "Web server", "24 giờ"],
-            why: "Cùng nguồn NIST. Tác động uy tín vẫn có MTD dù không quy được ra tiền.",
+            cells: ["Lập báo cáo", "Uy tín: báo chí đưa tin lo ngại.", "30 giờ", "Web server, database server, desktop", "24, 12, 30 giờ"],
+            why: "Cùng Figure 3-2: quy trình này phụ thuộc ba thành phần, mỗi thành phần có RTO riêng và không cái nào vượt MTD. Tác động uy tín vẫn có MTD dù không quy được ra tiền.",
           },
         ],
       },
@@ -119,7 +119,7 @@ BK.topic({
   tips: [
     {
       t: "Phỏng vấn hỏi \"RTO bao nhiêu\": hỏi lại flow nào và ngừng bao lâu thì hại, rồi mới chọn chiến lược DR.",
-      why: "AWS so bốn chiến lược backup and restore, pilot light, warm standby, active/active theo cả RTO lẫn chi phí; không có RTO thì không chọn được.",
+      why: "AWS so bốn chiến lược backup and restore, pilot light, warm standby, active/active theo cả RTO lẫn chi phí; không có RTO thì không chọn được (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html).",
     },
   ],
   cards: [
@@ -130,10 +130,6 @@ BK.topic({
     [
       "RPO có nằm trong MTD không?",
       "Không. MTD và RTO đo thời gian ngừng; RPO đo lượng dữ liệu được phép mất.",
-    ],
-    [
-      "Khi nào chọn không làm DR cho một workload?",
-      "Khi workload ít quan trọng, chi phí phục hồi lớn hơn thiệt hại và không có yêu cầu pháp lý.",
     ],
   ],
 });

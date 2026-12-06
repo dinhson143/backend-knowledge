@@ -9,7 +9,7 @@ BK.topic({
   needs: ["service-decomposition", "arch-characteristics"],
   tldr: {
     t: "**Granularity** là kích thước một service, khác modularity là chia hệ thành phần. Sáu **disintegrator** đẩy tách, bốn **integrator** kéo gộp; kích thước đúng là điểm cân bằng giữa hai lực.",
-    why: "Ford và Richards viết rằng phần lớn vấn đề của hệ phân tán đến từ granularity chứ không từ modularity (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Lỗi phổ biến là chỉ nhìn disintegrator mà quên integrator. Ranh giới theo nghiệp vụ xem Service Decomposition; topic này trả lời câu kế tiếp: cắt nhỏ tới đâu.",
+    why: "Nhóm tác giả Software Architecture: The Hard Parts viết rằng phần lớn vấn đề của hệ phân tán đến từ granularity chứ không từ modularity (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Lỗi phổ biến là chỉ nhìn disintegrator mà quên integrator. Ranh giới theo nghiệp vụ xem Service Decomposition; topic này trả lời câu kế tiếp: cắt nhỏ tới đâu.",
   },
   story: {
     problem: "Team chia Customer thành năm service vì \"mỗi service một việc\", rồi một màn hình phải gọi qua năm hop.",
@@ -37,7 +37,7 @@ BK.topic({
           },
           {
             cells: ["Fault tolerance", "Lỗi ở một phần có làm sập chức năng quan trọng khác không?", "Uptime tổng thể tốt hơn."],
-            why: "Email liên tục out-of-memory thì kéo sập cả SMS nếu chung process. Sau khi tách, phần còn lại phải đặt được tên tự mô tả; tên kiểu \"Non-Email Service\" báo hiệu cohesion yếu (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf).",
+            why: "Ví dụ trong sách: Email liên tục crash vì out-of-memory thì kéo sập cả SMS và thư giấy khi chung một service (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf).",
           },
           {
             cells: ["Security", "Có phần nào cần mức bảo mật cao hơn phần còn lại không?", "Kiểm soát truy cập chặt cho chức năng nhạy cảm."],
@@ -66,7 +66,7 @@ BK.topic({
           },
           {
             cells: ["Shared code", "Các phần có dùng chung nhiều code nghiệp vụ không?", "Maintainability, tránh deploy dây chuyền."],
-            why: "Chỉ code nghiệp vụ dùng chung mới tính; logging, auth, monitoring dùng chung thì không. Sách lấy ví dụ code chung chiếm hơn 40% codebase, đổi thường xuyên, hoặc có lỗi không version được (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Xem Shared Library hay Service riêng?",
+            why: "Chỉ code nghiệp vụ dùng chung mới tính; logging, auth, monitoring dùng chung thì không. Sách nêu ba dấu hiệu: code nghiệp vụ chung chiếm tỉ lệ cao (ví dụ hơn 40% codebase), đổi thường xuyên, hoặc lỗi phải sửa đồng loạt nên không version được (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Xem Shared Library hay Service riêng?",
           },
           {
             cells: ["Data relationships", "Tách service rồi, dữ liệu có tách theo được không?", "Data integrity và correctness."],
@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "**Tìm lực tách có số liệu** — tần suất commit, tải theo endpoint, lịch sử crash, yêu cầu bảo mật.",
-          why: "Sách ghi lý do tách thường dựa trên nhiều lực, và service scope một mình hay chủ quan. Suy ra: một lực đơn lẻ, nhất là service scope, thường không đủ lý do. Lực có số đo cụ thể dễ thuyết phục hơn cảm giác \"service này to quá\".",
+          why: "Sách ghi lý do tách thường dựa trên nhiều lực, và service scope một mình rất chủ quan (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Lực có số đo cụ thể dễ thuyết phục hơn cảm giác \"service này to quá\".",
         },
         {
           t: "**Kiểm từng lực gộp** — vẽ transaction, luồng gọi, code chung và bảng dữ liệu sau khi tách.",
@@ -122,10 +122,6 @@ BK.topic({
     [
       "Vì sao shared logging library không phải lý do gộp service?",
       "Chỉ code nghiệp vụ dùng chung, đổi thường xuyên mới buộc deploy dây chuyền; code hạ tầng xuyên suốt thì không.",
-    ],
-    [
-      "Vì sao đếm dòng code là thước đo granularity kém?",
-      "Dòng code phụ thuộc phong cách viết; số statement và số public operation phản ánh service làm bao nhiêu việc.",
     ],
   ],
 });
