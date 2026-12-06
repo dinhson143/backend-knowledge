@@ -56,7 +56,7 @@ BK.topic({
           },
           {
             cells: ["Origin là S3 cùng region với regional edge cache", "POP bỏ qua tầng giữa, gọi thẳng S3."],
-            why: "AWS ghi hành vi này trong ghi chú về regional edge cache (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Suy luận: tầng giữa không rút ngắn đường khi nó nằm cạnh origin. Origin shield là lớp chung thêm vào trước origin. Xem CDN: cache key, purge, poisoning.",
+            why: "AWS ghi hành vi này trong ghi chú về regional edge cache (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Suy luận: tầng giữa không rút ngắn đường khi nó nằm cạnh origin. Xem CDN: cache key, purge, poisoning.",
           },
         ],
       },
@@ -69,8 +69,8 @@ BK.topic({
           why: "CloudFront cố giữ kết nối tới origin vài giây sau mỗi response; keep-alive timeout chỉnh được từ 1 tới 300 giây (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#request-custom-persistent-connections, https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html). Suy luận: user ở xa chỉ bắt tay với edge gần, đoạn edge tới origin dùng kết nối có sẵn.",
         },
         {
-          t: "**Đặt timeout tới origin ngắn** khi có origin dự phòng, vì mặc định chờ tới 30 giây mới chuyển.",
-          why: "Mặc định là 3 lần thử, mỗi lần 10 giây, trước khi sang origin phụ hoặc trả lỗi (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#custom-origin-timeout-attempts). `POST`, `PUT` hết response timeout thì CloudFront không thử lại, client phải tự gửi lại.",
+          t: "**Rút ngắn connection timeout** khi có origin dự phòng: mặc định CloudFront chờ tới 30 giây mới chuyển.",
+          why: "Mặc định là 3 lần thử kết nối, mỗi lần 10 giây, trước khi sang origin phụ trong origin group hoặc trả lỗi (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#custom-origin-timeout-attempts). `POST`, `PUT` hết response timeout thì CloudFront không thử lại, client phải tự gửi lại.",
         },
       ],
     },

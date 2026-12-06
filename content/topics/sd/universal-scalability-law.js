@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["α > 0, β > 0", "Lên đỉnh ở N* rồi đi xuống (retrograde).", "Coherency: thêm node làm mọi node tốn thêm công đồng bộ."],
-        why: "β là độ trễ để dữ liệu nhất quán giữa các tài nguyên phân tán qua trao đổi từng cặp (https://www.perfdynamics.com/Manifesto/USLscalability.html). Suy luận: N node trao đổi từng cặp thì có cỡ N(N − 1) cặp, đúng dạng số hạng β.",
+        why: "β là độ trễ để dữ liệu nhất quán giữa các tài nguyên phân tán qua trao đổi điểm-điểm (https://www.perfdynamics.com/Manifesto/USLscalability.html). Suy luận: mỗi node trao đổi với N − 1 node còn lại, tổng cỡ N(N − 1) lượt, đúng dạng số hạng β.",
       },
     ],
   },
