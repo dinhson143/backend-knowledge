@@ -29,27 +29,27 @@ BK.problem({
       why: "Top 100 là chỗ ai cũng nhìn và thường gắn phần thưởng, nên một điểm giả ở đó làm mất lòng tin vào cả bảng.",
     },
   ],
-  capacity: "Giả định 50 triệu người chơi có điểm trong mùa, 10 triệu DAU, mỗi người 8 trận/ngày: 80 triệu cập nhật/ngày ≈ 930/s, đỉnh buổi tối ×5 ≈ 4.600/s. Đọc: 10 triệu × 20 lần mở bảng = 200 triệu/ngày ≈ 2.300/s, đỉnh ≈ 12.000/s; mỗi lần đọc hạng trên 16 shard là 16 lệnh `ZCOUNT`, tức ~190.000 lệnh/s rải trên 16 master. Bộ nhớ: giả định ~100 B mỗi phần tử sorted set (member, score và chi phí cấu trúc, ước lượng chứ không phải số chính thức) nên 50 triệu × 100 B ≈ 5 GB mỗi bảng; bảng ngày, tuần, theo khu vực nhân con số này lên.",
+  capacity: "Giả định 50 triệu người chơi có điểm trong mùa, 10 triệu DAU, mỗi người 8 trận/ngày: 80 triệu cập nhật/ngày ≈ 930/s, đỉnh buổi tối ×5 ≈ 4.600/s. Đọc: 10 triệu × 20 lần mở bảng = 200 triệu/ngày ≈ 2.300/s, đỉnh ≈ 12.000/s; giả định chia 16 shard (con số ví dụ) thì mỗi lần đọc hạng là 16 lệnh `ZCOUNT`, tức ~190.000 lệnh/s rải trên 16 master. Bộ nhớ: giả định ~100 B mỗi phần tử sorted set (member, score và chi phí cấu trúc, ước lượng chứ không phải số chính thức) nên 50 triệu × 100 B ≈ 5 GB mỗi bảng; bảng ngày, tuần, theo khu vực nhân con số này lên.",
   entities: ["Match (match_id, kết thúc lúc, chữ ký game server)", "ScoreEvent (match_id, user_id, delta) unique (match_id, user_id)", "PeriodScore (board: day | week | season, period_id, user_id, points, reached_at)", "SeasonResult (season_id, user_id, rank cuối, phần thưởng)"],
   api: [
-    "Game server → Kafka: match-results { match_id, season_id, [ { user_id, delta } ], chữ ký }",
+    "Game server → Kafka: match-results, mỗi người chơi một message key `user_id` { match_id, season_id, user_id, delta, chữ ký }",
     "GET /seasons/{id}/top?limit=100 → [{ rank, user, points }]",
     "GET /seasons/{id}/me?around=5 → { rank, points, neighbors[] }",
     "WS /seasons/{id}/top/stream → đẩy top 100 khi đổi",
   ],
   hldWhy: [
-    "**Game server** chấm điểm và phát kết quả trận đã ký vào Kafka theo key `user_id`, client không bao giờ tự gửi điểm.",
+    "**Game server** chấm điểm và phát kết quả trận đã ký vào Kafka, mỗi người chơi một message key `user_id`, client không bao giờ tự gửi điểm.",
     "**Score Worker** kiểm chữ ký và giới hạn, ghi điểm vào Score DB với unique theo trận, rồi `ZADD` điểm tuyệt đối vào đúng shard.",
     "**Score DB** là nguồn sự thật để dựng lại Redis và chốt kết quả mùa; Redis chỉ giữ thứ tự để đọc nhanh.",
-    "**Redis Cluster** chia mỗi bảng thành 16 sorted set theo `hash(user_id)`, nên hạng toàn cục là tổng `ZCOUNT` trên mọi shard.",
-    "**Rank API** cache top 100 khoảng một giây, còn **Push** đẩy top 100 qua WebSocket khi nó đổi.",
+    "**Redis Cluster** chia mỗi bảng thành nhiều sorted set (ví dụ 16) theo `hash(user_id)`, nên hạng toàn cục là tổng `ZCOUNT` trên mọi shard.",
+    "**Rank API** cache top 100 trong thời gian ngắn (ví dụ một giây), còn **Push** đẩy top 100 qua WebSocket khi nó đổi.",
   ],
   hld: {
     id: "hld-leaderboard",
     title: "HLD — Real-time Leaderboard",
     h: 400,
     scenario: "Game server phát kết quả trận; worker ghi DB rồi cập nhật sorted set theo shard cho mỗi bảng ngày, tuần, mùa; Rank API ghép hạng toàn cục từ các shard.",
-    context: "Mỗi bảng (mùa 12) là 16 sorted set `lb:s12:0..15`, người chơi nằm ở shard `hash(user_id) % 16`. Để ý ô Score DB và Redis: DB giữ tổng điểm bền, Redis chỉ nhận điểm tuyệt đối tính từ DB nên chạy lại không làm sai.",
+    context: "Ví dụ mỗi bảng (mùa 12) là 16 sorted set `lb:s12:0..15`, người chơi nằm ở shard `hash(user_id) % 16`. Để ý ô Score DB và Redis: DB giữ tổng điểm bền, Redis chỉ nhận điểm tuyệt đối tính từ DB nên chạy lại không làm sai.",
     nodes: [
       { id: "client", x: 70, y: 70, label: "Client" },
       { id: "game", x: 250, y: 70, label: "Game Server", s: "chấm điểm trận", w: 140 },
@@ -156,7 +156,7 @@ BK.problem({
             note: "Kết quả trận vượt **giới hạn hợp lý** của chế độ chơi.",
             msgs: [
               ["kafka", "worker", "match 902: u9 +9.000"],
-              ["worker", "review", "giữ lại: vượt trần +500/trận", "warn"],
+              ["worker", "review", "giữ lại: vượt trần (ví dụ +500/trận)", "warn"],
             ],
             set: { review: "u9: chờ xét" },
             bad: ["review"],
@@ -198,13 +198,13 @@ BK.problem({
             detail: "Event của mùa 12 tới trễ trong thời gian chờ vẫn ghi vào s12. Sau khi chốt, event trễ hơn chỉ vào DB để đối soát, không đổi phần thưởng.",
           },
           {
-            note: "**`UNLINK`** 16 key của mùa 12, bộ nhớ thu hồi ở thread nền.",
+            note: "**`UNLINK`** từng key trong 16 key của mùa 12, bộ nhớ thu hồi ở thread nền.",
             msgs: [
-              ["worker", "redis", "UNLINK lb:s12:0 … lb:s12:15", "ok"],
+              ["worker", "redis", "16 × UNLINK lb:s12:i", "ok"],
             ],
             set: { redis: "chỉ còn s13" },
             lesson: "Reset theo kỳ là đổi tên key theo kỳ, không phải xoá dữ liệu giữa giờ cao điểm.",
-            detail: "`DEL` một sorted set 3 triệu phần tử chặn Redis trong lúc giải phóng; `UNLINK` chỉ gỡ key khỏi keyspace rồi giải phóng ở thread khác.",
+            detail: "`DEL` một sorted set 3 triệu phần tử chặn Redis trong lúc giải phóng; `UNLINK` chỉ gỡ key khỏi keyspace rồi giải phóng ở thread khác. Các key nằm ở slot khác nhau nên phải gọi riêng từng key, một lệnh nhiều key khác slot bị Redis Cluster từ chối.",
           },
         ],
       },
@@ -289,7 +289,7 @@ BK.problem({
       angle: "Một key nằm trên một master, nên tải đọc ghi của cả bảng không vượt được một node.",
       points: [
         {
-          t: "Chia mỗi bảng thành 16 sorted set theo `hash(user_id)`.",
+          t: "Chia mỗi bảng thành nhiều sorted set theo `hash(user_id)`, ví dụ 16.",
           why: "Redis Cluster đặt mỗi key vào đúng một trong 16.384 hash slot, nên muốn rải tải phải tự chia thành nhiều key. Xem Sharding & Partitioning.",
         },
         {
@@ -301,7 +301,7 @@ BK.problem({
           why: "`ZRANGE r−5 r+5` theo hạng chỉ đúng trên một key. Lấy theo score thì mỗi shard trả ứng viên gần mình nhất, ghép 160 ứng viên rồi giữ 5 người mỗi phía (https://redis.io/docs/latest/commands/zrange/).",
         },
         {
-          t: "Cache top 100 khoảng một giây ở Rank API.",
+          t: "Cache top 100 ngắn hạn ở Rank API, ví dụ một giây.",
           why: "Top 100 là trang ai cũng mở; một lần ghép mỗi giây thay cho hàng nghìn lần đọc 16 shard.",
         },
       ],
@@ -334,7 +334,7 @@ BK.problem({
         },
         {
           t: "Trần điểm mỗi trận và rate limit theo người chơi; vượt trần thì giữ lại chờ xét.",
-          why: "Play Games Services cũng cho đặt giới hạn dưới và trên của điểm để bỏ điểm rõ ràng gian lận. Xem Rate Limiting.",
+          why: "Trần bỏ điểm rõ ràng gian lận mà không cần người xét, rate limit chặn gửi dồn nhiều trận giả. Xem Rate Limiting.",
         },
         {
           t: "Ẩn người chơi là cập nhật DB rồi `ZREM` khỏi shard của người đó ở mọi bảng.",
