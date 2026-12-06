@@ -1,0 +1,173 @@
+BK.topic({
+  id: "dsa-game-dp",
+  track: "dsa",
+  section: "dsa-algo",
+  title: "Game DP: minimax hai người chơi",
+  goal: "Giải bài hai người chơi tối ưu bằng DP hiệu điểm và trạng thái thắng thua",
+  needs: ["dsa-dp-advanced"],
+  tldr: {
+    t: "Hai người chơi tối ưu thì lưu **hiệu điểm của người đang đi** cho mỗi trạng thái: `dp = max(điểm lấy − dp[trạng thái sau])`. Bài không có điểm: trạng thái **thắng** khi có nước dẫn tới trạng thái thua.",
+    why: "AtCoder DP L ghi người đi trước tối đa hoá X − Y và người sau tối thiểu hoá nó (https://atcoder.jp/contests/dp/tasks/dp_l). Nhìn từ người đang đi thì min của đối thủ thành max của chính họ, nên một hàm đủ cho cả hai lượt. Đây là suy luận; code bên dưới kiểm bằng minimax hai điểm số. Luật thắng thua theo cp-algorithms (https://cp-algorithms.com/game_theory/games_on_graphs.html).",
+  },
+  story: {
+    problem: "Viết hai hàm max và min cho hai người làm code dài gấp đôi và dễ lẫn lượt ai đi.",
+    idea: "Trạng thái chỉ là phần còn lại của ván; ai đang đi cũng tối đa hoá hiệu điểm của chính mình.",
+    tradeoff: "Độ phức tạp bằng số trạng thái nhân số nước; bài theo tập số đã dùng có 2ⁿ trạng thái.",
+  },
+  table: {
+    head: ["Dạng bài", "Trạng thái", "Chuyển"],
+    rows: [
+      {
+        cells: ["Lấy ở một trong hai đầu dãy (486, 877)", "Khoảng còn lại `[i, j]`", "`max(a[i] − dp[i+1][j], a[j] − dp[i][j−1])`"],
+        why: "Có O(n²) khoảng, mỗi khoảng hai nước, nên chạy O(n²). Đây là interval DP: xem DP nâng cao: bitmask, khoảng, cây.",
+      },
+      {
+        cells: ["Lấy 1 đến 3 phần tử đầu (1406)", "Hậu tố bắt đầu từ i", "`max` theo k của tổng k phần tử trừ `dp[i+k]`"],
+        why: "Đề 1406 cho giá trị có thể âm và cho phép hoà (https://leetcode.com/problems/stone-game-iii/). Trả Alice, Bob hay Tie theo dấu của `dp[0]`.",
+      },
+      {
+        cells: ["Không có điểm, chỉ hỏi ai thắng (292, 464)", "Phần còn lại, có thể là bitmask số đã dùng", "Thắng nếu có nước tới trạng thái thua"],
+        why: "Ở bài 292, người lấy viên cuối thắng nên trạng thái hết viên là thua với người phải đi. Bài 464 thắng khi làm tổng đạt hoặc vượt đích, nên nước đó thắng ngay; số không dùng lại nên trạng thái là mask các số đã chọn (https://leetcode.com/problems/can-i-win/).",
+      },
+      {
+        cells: ["Nhiều đống chơi độc lập (Nim)", "Từng đống riêng", "XOR các nimber; khác 0 thì người đi trước thắng"],
+        why: "USACO Guide ghi người đi trước thắng khi XOR kích thước các đống khác 0, và Sprague–Grundy đưa trò chơi khác về nimber (https://usaco.guide/adv/game-theory#sprague-grundy-theorem).",
+      },
+    ],
+  },
+  sections: [
+    {
+      title: "Dựng DP hiệu điểm",
+      intro: "Bốn bước cho mọi bài hai người có điểm và chơi luân phiên tối ưu.",
+      flow: true,
+      points: [
+        {
+          t: "**Chọn trạng thái** — Mô tả phần còn lại của ván, không ghi ai đang đi.",
+          why: "Hai người cùng luật nên phần còn lại giống nhau thì giá trị tối ưu với người đang đi giống nhau. Thêm cờ lượt đi làm số trạng thái gấp đôi mà không thêm thông tin.",
+        },
+        {
+          t: "**Định nghĩa giá trị** — `dp[s]` là điểm người đang đi trừ điểm người kia, tính từ s tới hết ván.",
+          why: "Sau một nước, người kia thành người đang đi ở trạng thái mới; hiệu của họ là `dp[next]`, nên hiệu của mình là điểm vừa lấy trừ `dp[next]`.",
+        },
+        {
+          t: "**Chuyển** — Lấy max trên mọi nước của điểm nhận được trừ `dp[trạng thái sau]`.",
+          why: "Đối thủ chơi tối ưu nghĩa là họ tối đa hoá hiệu của chính họ, đúng bằng việc tối thiểu hoá hiệu của mình. Duyệt theo độ dài khoảng hoặc từ hậu tố ngắn tới dài để trạng thái sau đã có.",
+        },
+        {
+          t: "**Đọc đáp án** — Ván trống có `dp = 0`; người đi trước thắng khi `dp[đầu] > 0`, điểm của họ là `(tổng + dp) / 2`.",
+          why: "Điểm hai người cộng lại bằng tổng, hiệu bằng dp, nên giải hệ hai phương trình ra điểm từng người. Bài 486 tính hoà là người 1 thắng nên so `>= 0` (https://leetcode.com/problems/predict-the-winner/).",
+        },
+      ],
+    },
+    {
+      title: "Hai bẫy có lời giải O(1)",
+      points: [
+        {
+          t: "**Stone Game (877)**: số đống chẵn và tổng lẻ thì Alice luôn thắng, trả `True` ngay.",
+          why: "Đánh số đống từ 0; Alice luôn lấy được trọn các đống chỉ số chẵn hoặc trọn các đống chỉ số lẻ, vì Bob chỉ để lộ đống của nhóm kia. Tổng lẻ nên hai nhóm khác tổng, Alice chọn nhóm lớn hơn. Đây là suy luận, không có trong đề (https://leetcode.com/problems/stone-game/); code bên dưới kiểm nó.",
+        },
+        {
+          t: "**Nim Game (292)**: người đi trước thua khi và chỉ khi n chia hết cho 4.",
+          why: "Mỗi lượt lấy 1 đến 3 viên (https://leetcode.com/problems/nim-game/). Đứng ở bội của 4, mình lấy k thì đối thủ lấy 4 − k để giữ bội của 4. Code bên dưới kiểm quy luật này với DP thắng thua.",
+        },
+      ],
+    },
+    {
+      title: "Template: hiệu điểm, thắng thua, so với minimax brute force",
+      code: {
+        lang: "python",
+        lines: [
+          "import random",
+          "",
+          ["def predict_the_winner(a):", "Bài 486: người 1 thắng khi hiệu ≥ 0."],
+          "    n = len(a)",
+          ["    dp = [[0] * (n + 1) for _ in range(n + 1)]", "`dp[i][j]`: hiệu của người đang đi trên `a[i:j]`."],
+          ["    for length in range(1, n + 1):", "Khoảng ngắn trước để khoảng con đã có."],
+          "        for i in range(n - length + 1):",
+          "            j = i + length",
+          "            dp[i][j] = max(a[i] - dp[i + 1][j], a[j - 1] - dp[i][j - 1])",
+          "    return dp[0][n]",
+          "",
+          ["def stone_game_iii(a):", "Bài 1406: lấy 1, 2 hoặc 3 phần tử đầu, giá trị có thể âm."],
+          "    n = len(a)",
+          "    dp = [0] * (n + 1)",
+          ["    for i in range(n - 1, -1, -1):", "Hậu tố ngắn trước."],
+          "        dp[i] = max(sum(a[i:i + k]) - dp[i + k] for k in (1, 2, 3) if i + k <= n)",
+          "    return \"Alice\" if dp[0] > 0 else \"Bob\" if dp[0] < 0 else \"Tie\"",
+          "",
+          ["def nim_wins(n):", "Bài 292: thắng nếu có nước tới trạng thái thua."],
+          ["    win = [False] * (n + 1)", "`win[0] = False`: không còn viên, người phải đi đã thua."],
+          "    for s in range(1, n + 1):",
+          "        win[s] = any(not win[s - k] for k in (1, 2, 3) if k <= s)",
+          "    return win",
+          "",
+          ["def brute(a, moves):", "Minimax giữ hai điểm số riêng, không dùng công thức hiệu."],
+          "    if not a:",
+          "        return 0, 0",
+          "    best = None",
+          "    for take, rest in moves(a):",
+          ["        other, me = brute(rest, moves)", "Ở ván con, người kia đi trước."],
+          "        cand = (me + sum(take), other)",
+          ["        if best is None or cand[0] - cand[1] > best[0] - best[1]:", "Tổng điểm không đổi theo nước đi, nên tối đa điểm mình cũng là tối đa hiệu."],
+          "            best = cand",
+          "    return best",
+          "",
+          "ends = lambda a: [(a[:1], a[1:]), (a[-1:], a[:-1])]",
+          "prefix = lambda a: [(a[:k], a[k:]) for k in (1, 2, 3) if k <= len(a)]",
+          "",
+          "assert predict_the_winner([1, 5, 2]) < 0",
+          "assert predict_the_winner([1, 5, 233, 7]) >= 0",
+          "assert stone_game_iii([1, 2, 3, 7]) == \"Bob\"",
+          "win = nim_wins(200)",
+          "assert all(win[n] == (n % 4 != 0) for n in range(1, 201))",
+          "random.seed(13)",
+          "for _ in range(1500):",
+          "    a = [random.randint(0, 20) for _ in range(random.randint(1, 9))]",
+          "    p1, p2 = brute(a, ends)",
+          "    d = predict_the_winner(a)",
+          "    assert d == p1 - p2 and (sum(a) + d) // 2 == p1",
+          "    if len(a) % 2 == 0 and sum(a) % 2 == 1:",
+          ["        assert d > 0", "Stone Game: đống chẵn, tổng lẻ thì người đi trước thắng."],
+          "    b = [random.randint(-10, 10) for _ in range(random.randint(1, 9))]",
+          "    p1, p2 = brute(b, prefix)",
+          "    assert stone_game_iii(b) == (\"Alice\" if p1 > p2 else \"Bob\" if p1 < p2 else \"Tie\")",
+        ],
+      },
+    },
+    {
+      title: "Bài LeetCode tiêu biểu",
+      points: [
+        "**486. Predict the Winner** (https://leetcode.com/problems/predict-the-winner/): interval DP hiệu điểm, hoà tính người 1 thắng.",
+        "**877. Stone Game** (https://leetcode.com/problems/stone-game/): cùng DP với 486, hoặc trả `True` nhờ lập luận chẵn lẻ.",
+        "**1140. Stone Game II** (https://leetcode.com/problems/stone-game-ii/): trạng thái gồm hậu tố và M, trả điểm của Alice.",
+        "**1406. Stone Game III** (https://leetcode.com/problems/stone-game-iii/): DP hậu tố, giá trị âm, có thể hoà.",
+        "**464. Can I Win** (https://leetcode.com/problems/can-i-win/): thắng thua trên bitmask số đã dùng.",
+      ],
+    },
+    {
+      title: "Lỗi hay gặp",
+      points: [
+        {
+          t: "**Lưu điểm Alice, không lưu hiệu**: phải thêm cờ lượt đi và hai công thức max, min.",
+          why: "Điểm Alice tăng khi Alice đi và giữ nguyên khi Bob đi, nên công thức phải rẽ hai nhánh max và min theo lượt. Hiệu của người đang đi chỉ cần một công thức cho mọi lượt.",
+        },
+        {
+          t: "**Tham lam lấy đầu lớn hơn**: sai với `[1, 5, 233, 7]`.",
+          why: "Lấy 7 trước để lộ 233 cho đối thủ. Đề 486 cho chính ví dụ này: người 1 lấy 1 trước rồi mới lấy được 233.",
+        },
+        {
+          t: "**Trả `dp` khi hỏi điểm**: `dp` là hiệu, không phải điểm của người đi trước.",
+          why: "Bài 1140 và CSES Removal Game hỏi điểm của người đi trước, tính bằng `(tổng + dp) / 2` (https://cses.fi/problemset/task/1097).",
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Nghe hai người chơi tối ưu: nói ngay trạng thái là phần còn lại, giá trị là hiệu điểm của người đang đi.",
+  ],
+  cards: [
+    ["Vì sao game DP không cần cờ lượt đi?", "Hai người cùng luật, nên giá trị của phần còn lại với người đang đi không phụ thuộc đó là ai."],
+    ["Trạng thái nào là thắng trong bài không có điểm?", "Trạng thái có ít nhất một nước dẫn tới trạng thái thua; không có nước nào như vậy là thua."],
+    ["Từ hiệu dp và tổng S, điểm người đi trước là bao nhiêu?", "`(S + dp) / 2`, vì hai điểm cộng lại bằng S và trừ nhau bằng dp."],
+  ],
+});
