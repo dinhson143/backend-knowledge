@@ -309,6 +309,7 @@
     "content/topics/cloud/k8s-multi-cluster.js",
     "content/topics/cloud/devsecops-pipeline.js",
     "content/topics/cloud/vpc-network-cost.js",
+  "content/topics/cloud/aws-security-groups-nacl.js",
     "content/topics/cloud/iac-terraform.js",
     "content/topics/cloud/aws-iam.js",
     "content/topics/cloud/aws-multi-account.js",
