@@ -273,6 +273,7 @@
     "content/topics/beh/beh-interview-process.js",
     "content/topics/beh/beh-recruiter-screen.js",
     "content/topics/beh/beh-self-intro.js",
+    "content/topics/beh/beh-mock-practice.js",
     "content/topics/beh/beh-senior-signals.js",
     "content/topics/beh/beh-staff-signals.js",
     "content/topics/beh/beh-hiring-manager.js",
