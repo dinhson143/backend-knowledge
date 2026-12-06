@@ -21,7 +21,7 @@ BK.topic({
       { cells: ["\"Theo từng tầng\", node gần gốc nhất", "BFS, xử lý theo `len(q)`", "Level Order, Right Side View"], why: "Chụp `len(q)` đầu mỗi vòng là biết tầng có bao nhiêu node." },
       { cells: ["BST + \"nhỏ thứ k\", \"liền kề\"", "Inorder (trái → node → phải)", "Kth Smallest, Validate BST"], why: "Inorder trên BST ra key tăng dần, như duyệt mảng đã sắp." },
       { cells: ["BST + tìm/chèn/xoá key", "Đi một nhánh theo so sánh", "Search, Insert into BST"], why: "So với node là biết key bên nào, nên tốn O(h)." },
-      { cells: ["Tổ tiên chung của hai node", "DFS trả lên \"đã thấy gì\"", "Lowest Common Ancestor"], why: "Node đầu tiên mà cả hai cây con báo đã thấy (hoặc chính nó là đích) là LCA." },
+      { cells: ["Tổ tiên chung của hai node", "DFS trả lên \"đã thấy gì\"", "Lowest Common Ancestor"], why: "Node đầu tiên mà cả hai cây con báo đã thấy (hoặc chính nó là đích) là LCA. Dựng cây từ thứ tự duyệt và serialize: xem Dựng lại & serialize cây nhị phân." },
     ],
   },
   sections: [

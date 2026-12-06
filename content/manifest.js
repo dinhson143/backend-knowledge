@@ -319,6 +319,7 @@
     "content/topics/dsa/dsa-greedy.js",
     "content/topics/dsa/dsa-backtracking.js",
     "content/topics/dsa/dsa-graphs.js",
+    "content/topics/dsa/dsa-state-space-bfs.js",
     "content/topics/dsa/dsa-matrix.js",
     "content/topics/dsa/dsa-shortest-path-mst.js",
     "content/topics/dsa/dsa-scc-bridges.js",

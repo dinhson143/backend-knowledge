@@ -18,7 +18,7 @@ BK.topic({
     head: ["Dấu hiệu trong đề", "Khuôn", "Độ phức tạp"],
     rows: [
       { cells: ["Grid, \"số vùng\", flood fill", "BFS/DFS từ mỗi ô chưa thăm", "O(R·C)"], why: "Mỗi lần bắt đầu từ ô chưa thăm là một thành phần mới. Xoay, xoắn ốc và BFS ngắn nhất trên lưới: xem Matrix: xoay, xoắn ốc, duyệt lưới." },
-      { cells: ["\"ít bước nhất\", cạnh như nhau", "BFS từ nguồn", "O(V + E)"], why: "Cạnh có trọng số khác nhau thì BFS sai." },
+      { cells: ["\"ít bước nhất\", cạnh như nhau", "BFS từ nguồn", "O(V + E)"], why: "Cạnh có trọng số khác nhau thì BFS sai. Đề không nhắc graph như khoá số hay đổi từ: xem BFS trên không gian trạng thái." },
       { cells: ["Nhiều điểm lan cùng lúc", "Multi-source BFS: mọi nguồn vào queue", "O(V + E)"], why: "Coi như một siêu-nguồn nối mọi nguồn bằng cạnh 0, chỉ BFS một lần." },
       { cells: ["\"A cần học trước B\", cycle có hướng", "Topological sort (Kahn / DFS ba màu)", "O(V + E)"], why: "Kahn lấy dần node có in-degree 0; DFS ba màu gặp cạnh về node đang xám là có cycle. Có cycle thì không có thứ tự topo, vì nó chỉ tồn tại trên DAG. Gộp mỗi cycle thành một đỉnh: xem SCC, Bridge & Articulation Point." },
       { cells: ["Cạnh đến dần, \"cùng nhóm chưa\"", "Union-find (disjoint set)", "gần O(1) amortized"], why: "Union by size + path compression: dưới 5 bước với n thực tế (https://algs4.cs.princeton.edu/15uf/). Template dưới chỉ có path halving; bài lớn thêm mảng `size`." },
