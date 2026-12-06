@@ -465,6 +465,7 @@
     "content/topics/code/code-flaky-tests.js",
     "content/topics/code/code-advanced-testing.js",
     "content/topics/code/code-testable-design.js",
+    "content/topics/code/code-test-coverage.js",
     "content/topics/code/code-debugging.js",
     "content/topics/code/code-refactoring.js",
     "content/topics/code/technical-debt.js",
