@@ -119,7 +119,7 @@ window.ROADMAP = [
       { id: "ops.observe", title: "Observability", topics: ["observability", "metric-types-histograms", "structured-logging", "log-pipeline-retention", "context-propagation", "distributed-tracing", "error-tracking", "load-testing", "incident-response", "incident-communication", "prod-troubleshooting", "oncall-toil", "slo-alerting", "postmortem-followup", "synthetic-monitoring", "dashboard-design", "k8s-monitoring", "prometheus-at-scale", "queue-lag-slo", "telemetry-cost-governance"] },
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting", "ebpf-observability"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "shadow-traffic", "delivery-metrics-dora", "change-management", "production-readiness"] },
-      { id: "ops.chaos", title: "Resilience Testing", topics: ["failure-mode-analysis", "chaos-engineering", "backup-strategy", "dr-drill"] },
+      { id: "ops.chaos", title: "Resilience Testing", topics: ["business-impact-analysis", "failure-mode-analysis", "chaos-engineering", "deterministic-simulation-testing", "backup-strategy", "dr-drill"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "prod-access-control", "dependency-management", "supply-chain-security", "node-image-patching", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
       { id: "ops.cost", title: "FinOps", topics: ["cost-awareness", "spot-interruption"] },
     ] },
@@ -133,7 +133,7 @@ window.ROADMAP = [
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,
     parts: [
       { id: "arch.code", title: "Tổ chức code", topics: ["arch-coupling-cohesion", "code-architecture", "hexagonal-testing", "arch-ddd-tactical", "arch-plugin-architecture"] },
-      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "arch-characteristics", "arch-c4-model", "modular-monolith", "arch-monorepo-polyrepo", "arch-team-topologies", "arch-ddd-context-map", "arch-fitness-functions", "arch-adr-lifecycle"] },
+      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "arch-characteristics", "arch-c4-model", "modular-monolith", "arch-monorepo-polyrepo", "arch-team-topologies", "arch-ddd-context-map", "arch-service-granularity", "arch-fitness-functions", "arch-adr-lifecycle"] },
       { id: "arch.process", title: "Phương pháp phát triển", topics: ["dev-methods"] },
     ] },
   { id: "dsa", title: "Coding & DSA", goal: "Học xong bạn nhận dạng pattern thuật toán từ ràng buộc đề bài.", parallel: true,
