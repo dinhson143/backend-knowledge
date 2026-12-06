@@ -58,11 +58,11 @@ BK.topic({
       points: [
         {
           t: "**Dùng khi** biết một đích cụ thể và tìm được trạng thái trước của một trạng thái bất kỳ.",
-          why: "Wikipedia ghi tìm hai chiều chỉ cần, với mỗi node, tìm được tập node cha của nó; thao tác không cần đảo ngược được (https://en.wikipedia.org/wiki/Bidirectional_search). Đổi một chữ cái và xoay bánh số đều tự đảo ngược nên dễ áp dụng.",
+          why: "Phía từ đích đi ngược cạnh, nên cần sinh được trạng thái trước; thao tác không bắt buộc tự đảo ngược. Đổi một chữ cái và xoay bánh số tự đảo ngược nên hai phía dùng chung hàm láng giềng.",
         },
         {
           t: "**Thăm ít hơn**: mỗi phía chỉ đi khoảng nửa quãng đường.",
-          why: "Theo Wikipedia, với hệ số rẽ nhánh b và khoảng cách d, mỗi phía tốn O(b^(d/2)), tổng nhỏ hơn nhiều so với O(b^d) của một phía (https://en.wikipedia.org/wiki/Bidirectional_search).",
+          why: "Với hệ số rẽ nhánh b và khoảng cách d, mỗi phía đi khoảng d/2 tầng, cỡ b^(d/2) trạng thái; hai phía cộng lại nhỏ hơn nhiều so với b^d của một phía.",
         },
         {
           t: "**Mỗi vòng mở rộng phía có biên nhỏ hơn**, cả tầng một lúc.",

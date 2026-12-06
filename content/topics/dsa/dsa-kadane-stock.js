@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-dp"],
   tldr: {
     t: "**Kadane**: `cur` là tổng lớn nhất của mảng con kết thúc tại i, `cur = max(x, cur + x)`. Bài cổ phiếu: vài biến **đang giữ / không giữ** cập nhật mỗi ngày. Cả hai O(n), O(1) bộ nhớ.",
-    why: "Mảng con tốt nhất kết thúc tại i hoặc chỉ gồm x, hoặc nối x vào mảng tốt nhất kết thúc tại i − 1. Đây là DP 1D mà mỗi ô chỉ đọc ô liền trước, nên một biến thay được cả bảng. Wikipedia ghi Kadane chạy O(n) thời gian, O(1) bộ nhớ (https://en.wikipedia.org/wiki/Maximum_subarray_problem).",
+    why: "Mảng con tốt nhất kết thúc tại i hoặc chỉ gồm x, hoặc nối x vào mảng tốt nhất kết thúc tại i − 1. Đây là DP 1D mà mỗi ô chỉ đọc ô liền trước, nên một biến thay được cả bảng. Một vòng lặp với vài biến nên O(n) thời gian, O(1) bộ nhớ; cp-algorithms trình bày cách này là thuật toán của Kadane (https://cp-algorithms.com/others/maximum_average_segment.html).",
   },
   story: {
     problem: "Thử mọi cặp đầu–cuối tốn O(n²): với n = 10⁵ là khoảng 10¹⁰ phép cộng.",
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Mảng con liên tiếp có tổng lớn nhất", "`cur`: tổng tốt nhất kết thúc tại i", "O(n), O(1)"],
-        why: "Bản không cho mảng rỗng khởi tạo `best` bằng âm vô cực, nên mọi số âm thì đáp án là số lớn nhất. Bản cho mảng rỗng khởi tạo `best = 0` và dùng `max(0, cur + x)` (https://en.wikipedia.org/wiki/Maximum_subarray_problem).",
+        why: "Bản không cho mảng rỗng khởi tạo `best` bằng âm vô cực, nên mọi số âm thì đáp án là số lớn nhất. Bản cho mảng rỗng khởi tạo `best = 0` và dùng `max(0, cur + x)`.",
       },
       {
         cells: ["Tích lớn nhất của mảng con", "`hi`, `lo`: tích lớn nhất và nhỏ nhất kết thúc tại i", "O(n), O(1)"],
