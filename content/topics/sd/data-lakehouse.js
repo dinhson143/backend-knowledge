@@ -134,7 +134,7 @@ BK.topic({
           why: "File log đặt tên theo version kế tiếp, đệm số 0 đủ 20 chữ số; writer không bao giờ được ghi đè log entry đã có và nên dùng thao tác nguyên tử của filesystem. Checkpoint cho reader dựng snapshot mà không đọc lại cả log (https://github.com/delta-io/delta/blob/master/PROTOCOL.md).",
         },
         {
-          t: "**Time travel và schema evolution** đã có ở topic pipeline; ở đây chỉ cần nhớ chúng đến từ việc giữ snapshot.",
+          t: "**Time travel** chỉ đọc được snapshot còn giữ; expire hay hết retention là mất đường quay lại.",
           why: "Đọc snapshot cũ chỉ được khi snapshot và data file của nó chưa bị expire. Delta mặc định giữ lịch sử 30 ngày và data file đã xoá logic 1 tuần (https://docs.delta.io/latest/table-properties.html). Xem ETL/ELT & Data Pipeline.",
         },
       ],

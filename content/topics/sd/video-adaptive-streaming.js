@@ -7,7 +7,7 @@ BK.topic({
   needs: ["pattern-blobs", "lb-gateway-cdn"],
   tldr: {
     t: "Transcode ra nhiều **rendition** (bitrate ladder), cắt thành **segment** ngắn khớp ranh giới, ghi **playlist** HLS hoặc DASH. Player tải từng segment và chọn rendition theo mạng.",
-    why: "Một file MP4 duy nhất buộc mọi người xem tải cùng một bitrate: mạng yếu thì đứng hình, mạng mạnh thì phí chất lượng. Segment là file HTTP tĩnh nên CDN cache được như ảnh. Player quyết định ở mỗi ranh giới segment, nên đổi chất lượng không cần server giữ trạng thái phiên.",
+    why: "Một file MP4 duy nhất buộc mọi người xem tải cùng một bitrate: mạng yếu thì đứng hình, mạng mạnh thì phí chất lượng. Segment là file HTTP tĩnh nên CDN cache được như ảnh. Player quyết định ở mỗi ranh giới segment, nên đổi chất lượng không cần server giữ trạng thái phiên. Luồng upload, queue transcode và CDN của cả hệ thống nằm ở đề Nền tảng video kiểu YouTube.",
   },
   story: {
     problem: "Người xem trên 4G yếu tải bản 1080p, buffer cạn sau vài giây và video đứng hình liên tục.",
@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Transcode ra ladder** — encode bản gốc thành nhiều cặp độ phân giải và bitrate.",
-          why: "Bảng mẫu của Apple đi từ 416x234 ở 145 tới 1920x1080 ở 7800, chín bậc, và ghi rõ đây chỉ là một cách chọn. Bảng không ghi đơn vị; các mục khác của tài liệu dùng kbit/s (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices).",
+          why: "Bảng mẫu của Apple đi từ 416x234 ở 145 tới 1920x1080 ở 7800, chín bậc, và ghi rõ đây chỉ là một cách chọn. Bảng không ghi đơn vị; các mục khác của tài liệu dùng kbit/s (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). Xem Image Pipeline: resize, format, CDN.",
         },
         {
           t: "**Đặt keyframe đều** — mọi rendition có IDR frame ở cùng thời điểm để segment bắt đầu bằng IDR.",
@@ -117,10 +117,7 @@ BK.topic({
           t: "**Segment ngắn hơn không miễn phí**: latency và độ nhạy đổi bậc tốt hơn nhưng số request và file tăng.",
           why: "Đây là suy luận từ cơ chế: mỗi segment là một request HTTP và một object trên CDN, và mỗi segment phải bắt đầu bằng IDR nên segment ngắn kéo theo IDR dày hơn. LL-HLS giữ segment thường và chỉ thêm partial segment ở live edge, rồi bỏ chúng khỏi playlist khi đã cách live edge quá ba target duration.",
         },
-        {
-          t: "**Toàn hệ thống ở đề YouTube**: upload, queue transcode, CDN và chi phí theo độ hot thuộc đề đó.",
-          why: "Topic này chỉ đi sâu phần đóng gói và phát; luồng upload resumable, job transcode chia chunk và cache CDN nằm ở đề Nền tảng video kiểu YouTube trong tab Bài SD. Xem Image Pipeline: resize, format, CDN cho bài toán tương tự với ảnh.",
-        },
+
       ],
     },
   ],

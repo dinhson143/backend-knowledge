@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Hash chính xác", "Trùng từng byte.", "Một hash mạnh, ví dụ SHA-256.", "Bỏ bản sao y hệt, dedup file."],
-            why: "Checksum chuẩn bắt được bản trùng do mirror hay sao chép, nhưng hai trang chỉ khác quảng cáo, bộ đếm hay timestamp vẫn ra hash khác (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/). Dedup theo chunk: xem Content-Defined Chunking & Dedup.",
+            why: "Checksum chuẩn bắt được bản trùng do mirror hay sao chép, nhưng hai trang chỉ khác quảng cáo, bộ đếm hay timestamp vẫn ra hash khác (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf). Xem Content-Defined Chunking & Dedup.",
           },
           {
             cells: ["MinHash + LSH", "Jaccard của hai tập shingle.", "K giá trị min-hash, chia thành band.", "Tìm mọi cặp vượt một ngưỡng Jaccard."],
@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["SimHash", "Độ giống của vector feature có trọng số.", "Một fingerprint f bit, thường 64.", "Kho rất lớn, cần chữ ký nhỏ."],
-            why: "Bài báo của Google (Manku và cộng sự, WWW 2007) dùng simhash 64 bit cho kho 8 tỉ trang và coi hai trang gần trùng khi fingerprint lệch tối đa 3 bit. Họ so với chữ ký shingle của Broder cần 24 byte mỗi văn bản (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/).",
+            why: "Bài báo của Google (Manku và cộng sự, WWW 2007) dùng simhash 64 bit cho kho 8 tỉ trang và coi hai trang gần trùng khi fingerprint lệch tối đa 3 bit. Họ so với chữ ký shingle của Broder cần 24 byte mỗi văn bản (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf).",
           },
           {
             cells: ["Embedding + ANN", "Độ giống về nghĩa.", "Vector từ model.", "Câu khác chữ nhưng cùng nghĩa."],
@@ -85,15 +85,15 @@ BK.topic({
       points: [
         {
           t: "**Trích feature có trọng số** — tách token, bỏ stop word, gán trọng số cho từng feature.",
-          why: "Bài báo dùng kỹ thuật IR chuẩn: tokenize, đưa về chữ thường, bỏ stop word, stemming, nhận cụm từ. Tập feature có trọng số là một vector nhiều chiều (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/).",
+          why: "Bài báo dùng kỹ thuật IR chuẩn: tokenize, đưa về chữ thường, bỏ stop word, stemming, nhận cụm từ. Tập feature có trọng số là một vector nhiều chiều (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf).",
         },
         {
           t: "**Cộng trừ theo bit** — băm mỗi feature ra f bit; bit 1 cộng trọng số, bit 0 trừ trọng số vào vector V.",
-          why: "Sau mọi feature, dấu của từng thành phần V cho bit tương ứng của fingerprint. Feature nặng kéo dấu về phía nó, nên đổi vài feature nhẹ chỉ lật vài bit (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/).",
+          why: "Sau mọi feature, dấu của từng thành phần V cho bit tương ứng của fingerprint. Feature nặng kéo dấu về phía nó, nên đổi vài feature nhẹ chỉ lật vài bit (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf).",
         },
         {
           t: "**Tìm theo khoảng cách Hamming** — chia 64 bit thành khối, lưu nhiều bảng đã hoán vị bit và sắp xếp.",
-          why: "Lệch tối đa 3 bit thì trong 4 khối 16 bit luôn có ít nhất một khối trùng hẳn, nên tra theo khối đó rồi chỉ đếm bit trên số ít kết quả. Bài báo đưa các thiết kế 4, 10, 16, 20 bảng cho 8 tỉ fingerprint, đánh đổi bộ nhớ lấy số kết quả mỗi lần tra (https://research.google/pubs/detecting-near-duplicates-for-web-crawling/).",
+          why: "Lệch tối đa 3 bit thì trong 4 khối 16 bit luôn có ít nhất một khối trùng hẳn, nên tra theo khối đó rồi chỉ đếm bit trên số ít kết quả. Bài báo đưa các thiết kế 4, 10, 16, 20 bảng cho 8 tỉ fingerprint, đánh đổi bộ nhớ lấy số kết quả mỗi lần tra (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf).",
         },
       ],
     },
