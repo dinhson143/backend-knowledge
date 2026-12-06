@@ -254,6 +254,7 @@
     "content/topics/beh/beh-failure-stories.js",
     "content/topics/beh/beh-leaving-gaps.js",
     "content/topics/beh/beh-resume.js",
+    "content/topics/beh/beh-perseverance.js",
     "content/topics/beh/beh-ownership-ambiguity.js",
     "content/topics/cloud/container-basics.js",
     "content/topics/cloud/dockerfile.js",
