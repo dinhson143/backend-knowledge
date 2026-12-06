@@ -7,7 +7,7 @@ BK.topic({
   needs: ["search", "secondary-index-partitioning"],
   tldr: {
     t: "Search engine chia index **theo document**, nên một query hỏi mọi shard. Pha **query** lấy id và điểm top-k của từng shard rồi gộp; pha **fetch** chỉ lấy nội dung của kết quả thắng.",
-    why: "Mỗi shard giữ priority queue cỡ `from + size`, trả id và giá trị sort; coordinator trộn thành một danh sách toàn cục (https://www.elastic.co/guide/en/elasticsearch/guide/current/_query_phase.html). Sau đó coordinator chỉ gửi multi-GET tới shard giữ document cần trả (https://www.elastic.co/guide/en/elasticsearch/guide/current/_fetch_phase.html).",
+    why: "Ở pha query, mỗi shard chỉ trả id và điểm, không kèm dữ liệu; coordinator gộp thành một kết quả, giữ document điểm cao và bỏ phần còn lại. Pha fetch quay lại data node lấy `_source` của document được giữ (https://www.elastic.co/search-labs/blog/elasticsearch-batched-query-phase).",
   },
   story: {
     problem: "Index chia 20 shard: trang 1 trả nhanh, trang 500 làm node tốn heap và query chậm hẳn.",
@@ -26,15 +26,15 @@ BK.topic({
         },
         {
           t: "**Pha query** — mỗi shard chấm điểm, giữ top `from + size`, trả id và giá trị sort.",
-          why: "Shard chưa biết kết quả của shard khác nên phải trả đủ `from + size` ứng viên (https://www.elastic.co/guide/en/elasticsearch/guide/current/_query_phase.html). `max_concurrent_shard_requests` mặc định giới hạn 5 request shard đồng thời trên mỗi node (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing).",
+          why: "Shard chưa biết kết quả của shard khác nên phải nạp cả hit của trang hiện tại lẫn mọi trang trước (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). `max_concurrent_shard_requests` mặc định giới hạn 5 request shard đồng thời trên mỗi node (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing).",
         },
         {
           t: "**Gộp ở coordinator** — trộn danh sách của mọi shard theo thứ tự toàn cục, cắt đúng trang.",
-          why: "Coordinator phải sắp `số shard × (from + size)` ứng viên rồi bỏ phần trước `from` (https://www.elastic.co/guide/en/elasticsearch/guide/current/_fetch_phase.html). `batched_reduce_size` mặc định 512 cho coordinator gộp từng lô kết quả shard (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search).",
+          why: "Coordinator nhận tới `số shard × (from + size)` ứng viên, sắp lại rồi bỏ phần trước `from`; đây là suy luận từ việc mỗi shard trả `from + size` hit. `batched_reduce_size` mặc định 512 cho coordinator gộp từng lô kết quả shard (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search).",
         },
         {
           t: "**Pha fetch** — chỉ hỏi shard giữ document thắng để lấy `_source` và highlight.",
-          why: "Với `from: 90, size: 10`, 90 kết quả đầu bị bỏ và chỉ 10 document cuối được lấy nội dung (https://www.elastic.co/guide/en/elasticsearch/guide/current/_fetch_phase.html). Tách pha giúp pha query chỉ chuyển id và điểm, không chuyển cả document.",
+          why: "Pha fetch quay lại data node lấy `_source` cho document được giữ sau khi gộp (https://www.elastic.co/search-labs/blog/elasticsearch-batched-query-phase). Với `from: 90, size: 10`, chỉ 10 document cần lấy nội dung, 90 ứng viên đầu chỉ dùng để xếp hạng.",
         },
         {
           t: "**Trả kết quả** — shard lỗi thì thử bản sao khác; hết bản sao thì trả kết quả một phần.",
@@ -49,7 +49,7 @@ BK.topic({
         rows: [
           {
             cells: ["Phân trang sâu", "Mỗi shard phải nạp `from + size` hit, cả hit của các trang trước.", "Dùng `search_after` kèm point in time."],
-            why: "`index.max_result_window` mặc định 10.000 chặn `from + size`, vì heap và thời gian tăng theo tổng này (https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules). Elastic không còn khuyên scroll cho phân trang sâu; không dùng PIT thì phải thêm field tiebreaker vào sort để không sót hay trùng hit (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results).",
+            why: "`index.max_result_window` mặc định 10.000 chặn `from + size`, vì heap và thời gian tỉ lệ với tổng này (https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules). Elastic không còn khuyên scroll cho phân trang sâu; không dùng PIT thì phải thêm field tiebreaker vào sort để không sót hay trùng hit (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results).",
           },
           {
             cells: ["Điểm lệch giữa shard", "Mỗi shard chấm IDF bằng thống kê term của riêng nó.", "Dùng `dfs_query_then_fetch` khi điểm cần chính xác."],
@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Custom routing** đưa dữ liệu và query của một tenant về một shard, bỏ được scatter-gather.",
-          why: "Ghi với giá trị `routing` và search với cùng giá trị thì search chỉ chạy trên shard đó (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing). Tenant quá lớn sẽ làm shard đó nóng; đây là suy luận.",
+          why: "Ghi với giá trị `routing` và search với cùng giá trị thì search chạy trên đúng shard đã dùng khi index (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing). Tenant quá lớn sẽ làm shard đó nóng; đây là suy luận.",
         },
         {
           t: "**Pre-filter** bỏ shard chắc chắn không khớp trước pha query, ví dụ shard nằm ngoài khoảng ngày của filter.",
