@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Throughput", "Số request hệ thống xử lý xong mỗi giây.", "request/s (QPS), MB/s"],
-        why: "SRE book đo system throughput bằng số request mỗi giây (https://sre.google/sre-book/service-level-objectives/). Throughput là số đã xử lý, không phải số đang gửi tới: quá tải thì hai số tách nhau.",
+        why: "SRE book đo system throughput bằng số request mỗi giây (https://sre.google/sre-book/service-level-objectives/). Khi quá tải, chỉ một phần throughput còn hữu ích: đó là goodput.",
       },
       {
         cells: ["Goodput", "Phần throughput trả đúng và đủ nhanh để client dùng được.", "request/s"],
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Fan-out khuếch đại đuôi** — request gọi nhiều backend chậm theo backend chậm nhất.",
-          why: "Một request chờ N lời gọi song song thì gần như chắc gặp ít nhất một lời gọi rơi vào đuôi của từng backend. Vì vậy p99 của từng backend thành latency điển hình của request gộp. Xem Tail Latency & Hedged Request.",
+          why: "Ví dụ trong The Tail at Scale: mỗi server có p99 là 1 giây, request gọi song song 100 server như vậy thì 63% request chậm quá 1 giây (https://research.google/pubs/the-tail-at-scale/). Xem Tail Latency & Hedged Request.",
         },
         {
           t: "**Đo ở client nữa** — metric phía server bỏ sót mạng, DNS, TLS và retry.",
@@ -76,7 +76,7 @@ BK.topic({
           },
           {
             cells: ["Kèm throughput", "p99 dưới 200 ms khi tải 5.000 request/s.", "Load test, ước lượng số máy."],
-            why: "Latency đổi theo tải: cùng một service nhanh lúc rảnh, chậm khi gần đầy. Con số latency không ghi tải đi kèm thì không so được. Xem Queueing Theory: Utilization & Latency.",
+            why: "Latency đổi theo tải: cùng một service nhanh lúc rảnh, chậm khi gần đầy. Con số latency không ghi tải đi kèm thì không so được. Xem Queueing Theory: utilization & latency.",
           },
         ],
       },
