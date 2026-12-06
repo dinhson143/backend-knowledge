@@ -35,7 +35,7 @@ BK.topic({
     },
     {
       t: "**Đo đoạn nhỏ bằng `timeit`, lấy `min`** của nhiều lần lặp, không lấy trung bình.",
-      why: "Docs: số nhỏ nhất là cận dưới máy chạy được; số lớn hơn thường do process khác chen vào (https://docs.python.org/3/library/timeit.html).",
+      why: "Docs: số nhỏ nhất là cận dưới máy chạy được; số lớn hơn thường do process khác chen vào (https://docs.python.org/3/library/timeit.html). Runtime có JIT cần thêm warmup và chống dead-code elimination: xem Microbenchmark: JIT, JMH & Go bench.",
     },
     "**Sửa theo thứ tự lợi ích**: bỏ I/O lặp (N+1 query), đổi cấu trúc dữ liệu, thêm cache, cuối cùng mới tối ưu vi mô.",
     "**Đo bằng dữ liệu cỡ thật**: O(n²) với 100 phần tử không ai thấy, với 100 000 phần tử thì timeout.",
