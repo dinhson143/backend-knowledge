@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       t: "**Data race trong C++ cũng là UB**; memory-safe với bộ nhớ đơn luồng chưa đủ cho code đa luồng.",
-      why: "Chương trình có data race thì cả chương trình mất nghĩa, không chỉ biến bị race (https://eel.is/c++draft/intro.races). Xem Memory Model & Happens-before.",
+      why: "Hai thao tác xung đột chạy đồng thời mà không cái nào happens-before cái kia là data race, và mọi data race đều dẫn tới UB (https://eel.is/c++draft/intro.races). Xem Memory Model & Happens-before.",
     },
   ],
   sections: [
@@ -61,7 +61,7 @@ BK.topic({
         head: ["Cách chặn", "Ngôn ngữ", "Giá phải trả"],
         rows: [
           {
-            cells: ["Kiểm biên lúc chạy", "Rust và Go panic khi index ngoài mảng.", "Một phép so mỗi lần index; chương trình dừng thay vì đọc bậy."],
+            cells: ["Kiểm biên lúc chạy", "Rust và Go panic khi index ngoài mảng.", "Kiểm lúc chạy mỗi lần index; chương trình dừng thay vì đọc bậy."],
             why: "Rust kiểm index nhỏ hơn độ dài và panic nếu không; nhiều ngôn ngữ cấp thấp không kiểm nên đọc phải bộ nhớ không hợp lệ (https://doc.rust-lang.org/book/ch03-02-data-types.html). Go panic khi index ngoài khoảng lúc chạy; index hằng ngoài mảng là lỗi compile (https://go.dev/ref/spec#Index_expressions).",
           },
           {
@@ -82,8 +82,8 @@ BK.topic({
     "Code C/C++: chạy test và fuzzing trong CI với ASan và UBSan bật sẵn.",
   ],
   cards: [
-    ["Undefined behavior khác implementation-defined thế nào?", "UB không bị ràng buộc gì; implementation-defined chọn một kết quả hợp lệ và compiler ghi tài liệu cách chọn."],
+    ["Vì sao nên chạy test C/C++ với ASan và UBSan?", "C/C++ không tự kiểm biên hay tràn số; sanitizer chèn kiểm lúc chạy, bắt lỗi trên đường code test đi qua."],
     ["Vì sao code có UB chạy đúng ở bản debug mà sai ở bản tối ưu?", "Optimizer giả định chương trình không có UB, nên xoá nhánh kiểm hoặc gộp phép so dựa trên giả định đó."],
-    ["Rust chặn double free thế nào mà không cần GC?", "Mỗi giá trị chỉ có một owner, owner ra khỏi scope thì drop; compiler từ chối code vi phạm."],
+    ["Vì sao Rust chặn được double free mà không cần GC?", "Mỗi giá trị chỉ có một owner, owner ra khỏi scope thì drop; compiler từ chối code vi phạm."],
   ],
 });

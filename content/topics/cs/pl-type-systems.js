@@ -2,7 +2,7 @@ BK.topic({
   id: "pl-type-systems",
   track: "cs",
   section: "cs-lang",
-  title: "Type System: tĩnh, động, mạnh, yếu",
+  title: "Type System",
   goal: "Phân loại ngôn ngữ theo lúc kiểm kiểu, chuyển kiểu ngầm và cách so hai kiểu",
   needs: ["pl-compile-vs-interpret"],
   tldr: {
@@ -26,7 +26,7 @@ BK.topic({
         why: "Type coercion là chuyển kiểu tự động hoặc ngầm; JavaScript đổi `9` thành chuỗi rồi nối (https://developer.mozilla.org/en-US/docs/Glossary/Type_coercion). Python từ chối nối `str` với `int`, như khối code bên dưới chạy thử.",
       },
       {
-        cells: ["Nominal hay structural", "Hai kiểu tương thích vì khai báo tên hay vì có cùng thành phần?", "Java nominal; TypeScript và interface của Go structural."],
+        cells: ["Nominal hay structural", "Hai kiểu tương thích vì khai báo tên hay vì có cùng thành phần?", "Java nominal; TypeScript structural; Go implement interface ngầm."],
         why: "TypeScript so kiểu bằng structural subtyping, khác nominal typing của C# và Java (https://www.typescriptlang.org/docs/handbook/type-compatibility.html). Go: mọi kiểu thuộc type set của một interface đều implement interface đó, không cần khai báo (https://go.dev/ref/spec#Interface_types).",
       },
     ],
@@ -37,7 +37,7 @@ BK.topic({
       why: "Strong static typing giúp phát hiện lỗi lúc compile (https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html). Cái giá là phải khai báo hoặc để compiler suy ra kiểu ở mọi chỗ.",
     },
     {
-      t: "**Dynamic typing**: giá trị mang kiểu, biến thì không; lỗi kiểu chỉ lộ khi đúng dòng đó chạy.",
+      t: "**Dynamic typing**: kiểu được kiểm khi chạy; lỗi kiểu chỉ lộ khi đúng dòng đó chạy.",
       why: "Nhánh code chưa chạy thì lỗi kiểu trong nó chưa lộ: `report(False)` ở khối code bên dưới trả `ok` dù nhánh kia chắc chắn lỗi. Vì vậy test phải chạy qua nhánh đó mới bắt được.",
     },
     {
@@ -93,8 +93,8 @@ BK.topic({
     "Dữ liệu vào từ mạng luôn kiểm lúc chạy bằng schema, dù ngôn ngữ kiểm kiểu tĩnh.",
   ],
   cards: [
-    ["Static typing khác dynamic typing thế nào?", "Static kiểm kiểu mọi biểu thức lúc compile; dynamic kiểm khi dòng code chạy, nên nhánh chưa chạy có thể giấu lỗi."],
-    ["Type hint Python có chặn sai kiểu lúc chạy không?", "Không. Hint chỉ cho type checker như mypy dùng; interpreter chạy như không có hint."],
-    ["Nominal khác structural typing thế nào?", "Nominal cần khai báo tên (`implements`); structural chỉ cần đủ thành phần, như TypeScript và interface của Go."],
+    ["Vì sao code Python có lỗi kiểu vẫn chạy qua được test?", "Python kiểm kiểu khi dòng code chạy; nhánh test chưa đi qua giấu lỗi, và hint không được ép lúc chạy."],
+    ["Vì sao code đã qua `tsc` vẫn phải kiểm JSON lúc chạy?", "Kiểu bị xoá khi compile và TypeScript không sound; dữ liệu từ ngoài không đi qua kiểm tĩnh."],
+    ["Vì sao TypeScript cho gán `Dog` vào `Pet` mà Java báo lỗi?", "TypeScript so kiểu theo cấu trúc (structural); Java là nominal, cần `Dog` khai báo `implements Pet`."],
   ],
 });

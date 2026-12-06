@@ -85,8 +85,8 @@ BK.topic({
     "Cần key sắp theo byte đúng thứ tự số: ghi số không âm cố định độ dài theo big-endian.",
   ],
   cards: [
-    ["Network byte order là gì?", "Big-endian, byte cao trước; `htonl`/`htons` đổi từ host sang network, `ntohl`/`ntohs` đổi ngược lại."],
+    ["Vì sao code mạng gọi `htonl` và `ntohl`?", "Network byte order là big-endian, còn host như i386 là little-endian; đổi thứ tự để mọi máy đọc ra cùng một số."],
     ["Vì sao không ghi thẳng byte của struct ra mạng?", "Layout native mang thứ tự byte và padding của máy ghi; máy đọc có thể khác cả hai."],
-    ["Protobuf mã hoá 150 dạng varint thế nào?", "Thành `96 01`: mỗi byte 7 bit dữ liệu và một bit nối tiếp, nhóm thấp đứng trước."],
+    ["Vì sao key số nên ghi big-endian khi store sắp theo byte?", "Big-endian đặt byte nặng nhất trước nên so từng byte giống so số; little-endian làm 256 đứng trước 1."],
   ],
 });
