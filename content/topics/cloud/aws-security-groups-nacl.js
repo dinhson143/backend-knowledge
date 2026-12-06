@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Cách xét rule", "Xét mọi rule rồi mới quyết định.", "Xét từ số nhỏ nhất, gặp rule khớp đầu tiên thì dừng."],
-            why: "Rule network ACL đánh số 1 tới 32766; AWS khuyên đánh cách 10 hoặc 100 để chèn rule sau. Rule `*` cuối cùng từ chối mọi gói không khớp và không xoá được (https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html).",
+            why: "Rule network ACL đánh số 1 tới 32766; AWS khuyên đánh cách 10 hoặc 100 để chèn rule sau (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html). Rule `*` cuối cùng từ chối mọi gói không khớp và không xoá được (https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html).",
           },
           {
             cells: ["Traffic trả về", "Tự cho qua (stateful).", "Phải có rule cho chiều về (stateless)."],
@@ -109,11 +109,11 @@ BK.topic({
         },
         {
           t: "**Bảng connection tracking có trần** theo loại instance; đầy thì gói của kết nối mới bị rơi.",
-          why: "Theo dõi bằng metric `conntrack_allowance_exceeded` và `conntrack_allowance_available`. Kết nối nhàn rỗi giữ chỗ tới hết timeout: TCP established mặc định 432000 giây, riêng Nitro v6 là 350 giây, nên kết nối sống lâu cần TCP keepalive dưới 5 phút.",
+          why: "Theo dõi bằng metric `conntrack_allowance_exceeded` và `conntrack_allowance_available`. Kết nối nhàn rỗi giữ chỗ tới hết timeout: TCP established mặc định 432000 giây, riêng Nitro v6 là 350 giây, nên kết nối sống lâu cần TCP keepalive dưới 5 phút (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html).",
         },
         {
-          t: "**Security group và network ACL không lọc** DNS tới Route 53 Resolver, DHCP và instance metadata.",
-          why: "Muốn lọc truy vấn DNS thì dùng Route 53 Resolver DNS Firewall (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html). Truy cập IMDS chỉnh bằng tuỳ chọn metadata của instance.",
+          t: "**Network ACL không lọc** DNS tới Route 53 Resolver, DHCP và instance metadata.",
+          why: "Security group cũng không chặn được DNS tới Resolver (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Muốn lọc truy vấn DNS thì dùng Route 53 Resolver DNS Firewall (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html). Truy cập IMDS chỉnh bằng tuỳ chọn metadata của instance.",
         },
         {
           t: "**Network ACL deny cả CIDR subnet** làm load balancer không health check được target.",
