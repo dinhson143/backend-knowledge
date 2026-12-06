@@ -130,6 +130,7 @@
     "content/topics/sd/incident-response.js",
     "content/topics/sd/incident-communication.js",
     "content/topics/sd/postmortem-followup.js",
+    "content/topics/sd/business-impact-analysis.js",
     "content/topics/sd/failure-mode-analysis.js",
     "content/topics/sd/chaos-engineering.js",
     "content/topics/sd/backup-strategy.js",
