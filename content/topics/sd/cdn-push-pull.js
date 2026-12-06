@@ -2,12 +2,12 @@ BK.topic({
   id: "cdn-push-pull",
   track: "sd",
   section: "sd-tech",
-  title: "CDN: push vs pull & nội dung động",
+  title: "CDN: push vs pull & dynamic content",
   goal: "Chọn pull hay push CDN cho từng loại nội dung và biết request nào CDN không cache",
   needs: ["lb-gateway-cdn"],
   tldr: {
     t: "**Pull CDN**: edge miss thì tự kéo từ origin rồi cache. **Push CDN**: bạn upload file lên storage của CDN trước, không cần origin. Pull hợp web; push hợp file lớn ít đổi.",
-    why: "CloudFront là kiểu pull: object không có trong cache thì edge chuyển request về origin như S3 bucket hoặc HTTP server (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Push zone của Vultr không dựa vào origin, file được nhân bản ra các edge (https://docs.vultr.com/support/products/network/cdn/when-should-i-use-a-vultr-cdn-push-zone-instead-of-a-pull-zone).",
+    why: "Suy luận: CloudFront chạy kiểu pull, dù AWS không dùng chữ này: object không có trong cache thì edge chuyển request về origin như S3 bucket hoặc HTTP server (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Push zone của Vultr không dựa vào origin, file được nhân bản ra các edge (https://docs.vultr.com/support/products/network/cdn/when-should-i-use-a-vultr-cdn-push-zone-instead-of-a-pull-zone).",
   },
   story: {
     problem: "Bản cài 2 GB phát hành lúc 9 giờ: pull CDN miss đồng loạt ở mọi edge và dồn về một origin nhỏ.",
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Cập nhật nội dung", "Sửa ở origin, chờ TTL hoặc đổi URL.", "Upload lại file hoặc file tên mới."],
-        why: "Pull dựa vào TTL và invalidation; xem CDN: cache key, purge, poisoning. Suy luận: push không có TTL tự làm mới từ origin, nên nơi upload là nơi quyết định bản nào đang phục vụ.",
+        why: "Pull dựa vào TTL và invalidation. Xem CDN: cache key, purge, poisoning. Suy luận: push không có TTL tự làm mới từ origin, nên nơi upload là nơi quyết định bản nào đang phục vụ.",
       },
       {
         cells: ["Hợp với", "Web, ảnh, JS/CSS, nội dung do user tạo.", "Bản cài, video, game asset cỡ lớn."],
@@ -43,8 +43,8 @@ BK.topic({
         head: ["Loại request", "CloudFront làm gì"],
         rows: [
           {
-            cells: ["`GET`, `HEAD`", "Luôn cache response."],
-            why: "`OPTIONS` cache được nếu bật; các method khác không bao giờ được cache (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#RequestCustomHTTPMethods).",
+            cells: ["`GET`, `HEAD`", "Được cache theo TTL và header."],
+            why: "AWS nói luôn cache response `GET`, `HEAD`, nhưng minimum TTL và header vẫn quyết định thời gian giữ. `OPTIONS` cache được nếu bật; các method khác không bao giờ được cache (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#RequestCustomHTTPMethods).",
           },
           {
             cells: ["`PUT`, `POST`, `PATCH`, `OPTIONS`, `DELETE`", "Đi thẳng từ POP về origin, bỏ qua regional edge cache."],
@@ -52,11 +52,11 @@ BK.topic({
           },
           {
             cells: ["Request động, xác định lúc nhận request", "Đi thẳng về origin, không qua regional edge cache."],
-            why: "Regional edge cache chỉ giúp nội dung cache được, nhất là nội dung mất dần độ phổ biến như ảnh do user tạo (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html).",
+            why: "Suy luận: regional edge cache chỉ có ích với nội dung cache được. AWS nói tầng này giúp nhất nội dung mất dần độ phổ biến như ảnh do user tạo (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html).",
           },
           {
             cells: ["Origin là S3 cùng region với regional edge cache", "POP bỏ qua tầng giữa, gọi thẳng S3."],
-            why: "Tầng giữa không rút ngắn đường khi nó nằm cạnh origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Origin shield là lớp chung thêm vào trước origin; xem CDN: cache key, purge, poisoning.",
+            why: "AWS ghi hành vi này trong ghi chú về regional edge cache (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Suy luận: tầng giữa không rút ngắn đường khi nó nằm cạnh origin. Origin shield là lớp chung thêm vào trước origin. Xem CDN: cache key, purge, poisoning.",
           },
         ],
       },
@@ -90,7 +90,7 @@ BK.topic({
   ],
   cards: [
     ["Pull CDN khác push CDN thế nào?", "Pull: edge miss thì tự kéo từ origin. Push: bạn upload file lên storage của CDN trước, không cần origin."],
-    ["Khi nào chọn push CDN?", "File tĩnh lớn, biết trước, ít đổi như bản cài hay video; KeyCDN bắt buộc push với file trên 100 MB."],
-    ["CloudFront có cache response của `POST` không?", "Không. Chỉ `GET`, `HEAD` luôn được cache, `OPTIONS` khi bật; `POST` đi thẳng từ POP về origin."],
+    ["Vì sao file cài đặt lớn hợp push CDN hơn pull?", "Push đưa file ra edge trước giờ phát hành nên không có loạt miss dồn về origin; KeyCDN còn không cache file trên 100 MB ở pull zone."],
+    ["CloudFront có cache response của `POST` không?", "Không. Chỉ `GET`, `HEAD` và `OPTIONS` (khi bật) được cache; `POST` đi thẳng từ POP về origin."],
   ],
 });
