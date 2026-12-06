@@ -424,6 +424,7 @@
     "content/topics/cs/pl-type-systems.js",
     "content/topics/cs/pl-memory-safety.js",
     "content/topics/cs/pl-calling-convention.js",
+    "content/topics/cs/pl-compiler-optimizations.js",
     "content/topics/cs/sec-threat-modeling.js",
     "content/topics/cs/sec-api-top10.js",
     "content/topics/cs/sec-webhook-signing.js",
