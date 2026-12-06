@@ -18,7 +18,7 @@ BK.topic({
     rows: [
       {
         cells: ["Integer cố định (`int32`, `int64`)", "Two's complement: −2ⁿ⁻¹ … 2ⁿ⁻¹−1", "Tràn: Java quay vòng, C là UB", "Bộ đếm, id, tiền đơn vị nhỏ nhất"],
-        why: "Java không báo tràn, `Integer.MAX_VALUE + 1` thành `-2147483648` (https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2). C tràn signed là UB, compiler có thể bỏ luôn phép kiểm tra (https://en.cppreference.com/w/c/language/operator_arithmetic).",
+        why: "Java không báo tràn, `Integer.MAX_VALUE + 1` thành `-2147483648` (https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2). C tràn signed là UB, compiler có thể bỏ luôn phép kiểm tra (https://en.cppreference.com/w/c/language/operator_arithmetic). Xem Memory Safety & Undefined Behavior.",
       },
       {
         cells: ["Python `int`", "Độ dài tuỳ ý", "Không tràn, chỉ chậm dần", "Mọi số nguyên trong Python"],
