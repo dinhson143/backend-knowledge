@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chia môi trường AWS thành nhiều account theo OU và đặt guardrail chung bằng SCP",
   needs: ["aws-iam"],
   tldr: {
-    t: "**AWS account** là ranh giới cô lập mạnh nhất: quyền, dữ liệu, quota và hoá đơn tách riêng. Organizations gom account vào **OU**, gắn **SCP** làm trần quyền; management account chỉ dùng để quản trị.",
+    t: "**AWS account** là ranh giới cô lập: quyền, dữ liệu, quota và hoá đơn tách riêng. Organizations gom account vào **OU**, gắn **SCP** làm trần quyền; management account chỉ dùng để quản trị.",
     why: "Sự cố, cấu hình sai hay kẻ tấn công trong một account bị giữ trong account đó, không lan sang workload ở account khác (https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html).",
   },
   story: {
@@ -50,10 +50,11 @@ BK.topic({
         rows: [
           {
             cells: ["Security", "Log Archive giữ log bất biến; Security Tooling chạy công cụ bảo mật chung."],
-            why: "Log Archive nhận mọi log bảo mật, phải bất biến và chỉ truy cập qua cơ chế tự động có giám sát (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/log-archive.html). Với Security Lake, người dùng truy vấn qua Security Tooling, không đọc thẳng ở Log Archive.",
+            why: "Security Tooling vận hành dịch vụ bảo mật, giám sát các account, tự động hoá cảnh báo và phản ứng (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html). Log Archive nhận mọi log bảo mật, phải bất biến và chỉ truy cập qua cơ chế tự động có giám sát (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/log-archive.html). Với Security Lake, người dùng truy vấn qua Security Tooling, không đọc thẳng ở Log Archive.",
           },
           {
             cells: ["Infrastructure", "Mạng và dịch vụ hạ tầng dùng chung cho cả tổ chức."],
+            why: "Danh sách OU lấy từ whitepaper của AWS; không cần tạo đủ ngay, mở rộng dần theo nhu cầu (https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/recommended-ous-and-accounts.html).",
           },
           {
             cells: ["Workloads", "Account của ứng dụng, tách prod và non-prod."],
@@ -67,7 +68,6 @@ BK.topic({
           },
           {
             cells: ["Suspended", "Account tạm khoá vì sự cố bảo mật hay vi phạm."],
-            why: "Danh sách OU lấy từ whitepaper của AWS; không cần tạo đủ ngay, mở rộng dần theo nhu cầu (https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/recommended-ous-and-accounts.html).",
           },
         ],
       },
@@ -109,8 +109,8 @@ BK.topic({
           why: "Nhóm làm việc trong account của họ mà không cần quyền vào management account. Lưu ý SCP vẫn áp lên account được giao quyền (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html).",
         },
         {
-          t: "**Control Tower dựng landing zone**: OU, account dùng chung, guardrail và Account Factory để cấp account mới.",
-          why: "Control có ba loại: preventive chặn trước, detective phát hiện sau, proactive kiểm resource trước khi tạo (https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html). Account Factory chuẩn hoá cấu hình mỗi account mới.",
+          t: "**Control Tower dựng landing zone** — môi trường nhiều account có sẵn OU, control và Account Factory cấp account mới.",
+          why: "Preventive control chặn hành động bằng SCP và RCP; detective control phát hiện bằng AWS Config rule; proactive control kiểm template CloudFormation trước khi tạo resource (https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html). Account Factory chuẩn hoá cấu hình mỗi account mới (https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html).",
         },
       ],
     },
@@ -123,16 +123,16 @@ BK.topic({
   ],
   cards: [
     [
-      "Identity policy cho phép `ec2:*`, SCP của OU cha không có allow cho EC2. Kết quả?",
-      "Bị từ chối. SCP cần allow ở mọi tầng từ root tới account; thiếu một tầng là chặn, dù IAM policy cho phép.",
+      "Root có Deny S3, OU con lại có Allow S3. Vì sao account trong OU vẫn không dùng được S3?",
+      "Deny ở bất kỳ tầng nào trên đường từ root xuống chặn cả nhánh dưới; Allow ở tầng thấp không gỡ được Deny ở tầng cao.",
     ],
     [
       "Vì sao không chạy workload trong management account?",
       "SCP không áp lên management account, nên không guardrail nào chặn được hành động ở đó; lộ account này là lộ cả tổ chức.",
     ],
     [
-      "Log Archive account khác account workload thế nào?",
-      "Chỉ nhận và giữ log bảo mật bất biến của cả tổ chức; quyền truy cập giới hạn ở cơ chế tự động, có giám sát.",
+      "Vì sao log bảo mật nằm ở Log Archive account riêng thay vì account workload?",
+      "Account riêng giữ log bất biến, chỉ mở qua cơ chế tự động có giám sát; ai chiếm được account workload cũng không sửa được log.",
     ],
   ],
 });

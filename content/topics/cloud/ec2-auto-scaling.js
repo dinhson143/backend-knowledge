@@ -6,13 +6,13 @@ BK.topic({
   goal: "Giữ đúng số EC2 khoẻ, scale theo tải và thay AMI cuốn chiếu bằng Auto Scaling group",
   needs: ["horizontal-scaling", "lb-health-checks"],
   tldr: {
-    t: "**Auto Scaling group** (ASG) giữ số EC2 trong khoảng `min`–`max`, quanh `desired`, dải đều các AZ. Instance hỏng health check thì bị thay; **scaling policy** đổi `desired` theo metric.",
+    t: "**Auto Scaling group** (ASG) giữ đúng `desired` EC2 trong khoảng `min`–`max`, rải đều các AZ. Instance hỏng health check thì bị thay; **scaling policy** đổi `desired` theo metric.",
     why: "Instance thay thế được tạo theo cấu hình hiện tại của ASG và **launch template** (https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html). Không có policy thì ASG chỉ giữ cố định `desired` và thay instance hỏng (https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html).",
   },
   story: {
     problem: "Một EC2 chết lúc 3 giờ sáng, không ai thay; giờ cao điểm thì phải tự bật thêm máy bằng tay.",
     idea: "Khai báo khuôn instance và số lượng mong muốn, để ASG tự thay máy hỏng và co giãn theo metric.",
-    tradeoff: "Instance phải stateless và khởi động tự động; boot chậm thì scale-out trễ so với tải.",
+    tradeoff: "Instance có thể bị thay bất cứ lúc nào nên state phải ra ngoài máy; boot chậm thì scale-out trễ.",
   },
   sections: [
     {
@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Step scaling", "Thêm bớt theo bậc khi alarm vượt ngưỡng", "Cần kiểm soát kỹ hơn target tracking."],
-            why: "Trang target tracking khuyên dùng step scaling khi muốn kiểm soát nhiều hơn; AWS khuyên tránh simple scaling vì nó dừng chờ lifecycle hook và cooldown (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html).",
+            why: "Bạn tự tạo CloudWatch alarm và bậc điều chỉnh theo độ vượt ngưỡng, ví dụ 60% thêm 10 máy, 85% thêm 40 máy (https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html). Chừa khoảng cách giữa ngưỡng scale-out và scale-in để tránh flapping.",
           },
           {
             cells: ["Predictive", "Tăng trước theo mẫu ngày hoặc tuần đã học", "Tải có chu kỳ và app boot lâu."],
@@ -59,10 +59,10 @@ BK.topic({
         },
         {
           t: "**Chờ khởi tạo** — launch lifecycle hook giữ instance ở trạng thái chờ tới khi script báo xong.",
-          why: "Script gọi `complete-lifecycle-action` để đi tiếp. Heartbeat timeout mặc định 1 giờ; tối đa 48 giờ hoặc 100 lần heartbeat, lấy số nhỏ hơn (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html). Kết quả `ABANDON` thì instance bị thay.",
+          why: "Script gọi `complete-lifecycle-action` để đi tiếp. Heartbeat timeout mặc định 1 giờ; tối đa 48 giờ hoặc 100 lần heartbeat timeout, lấy số nhỏ hơn (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html). Kết quả `ABANDON` thì instance bị thay.",
         },
         {
-          t: "**InService** — đăng ký vào load balancer; grace period và warmup bắt đầu.",
+          t: "**Đăng ký rồi InService** — instance vào target group của LB, sang `InService`; grace period và warmup bắt đầu.",
           why: "Grace period hoãn việc thay instance khi health check của LB chưa qua. Mặc định 300 giây trên console, 0 giây qua CLI hay SDK (https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html). Warmup hoãn việc tính metric của instance mới.",
         },
         {
@@ -100,7 +100,7 @@ BK.topic({
       points: [
         {
           t: "**Instance refresh** thay instance cuốn chiếu theo launch template mới, giữ `MinHealthyPercentage` (mặc định 90%).",
-          why: "Có checkpoint để dừng kiểm tra giữa chừng, alarm CloudWatch để dừng khi lỗi, và auto rollback; ba thứ này mặc định tắt (https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-instance-refresh-default-values.html).",
+          why: "Mức 90% là mặc định khi ASG không có instance maintenance policy. Có checkpoint để dừng kiểm tra giữa chừng, alarm CloudWatch để dừng khi lỗi, và auto rollback; ba thứ này mặc định tắt (https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-instance-refresh-default-values.html).",
         },
         {
           t: "**Warm pool** giữ sẵn instance đã khởi tạo ở trạng thái dừng để scale-out nhanh khi boot lâu.",
@@ -129,8 +129,8 @@ BK.topic({
       "Tổng request không giảm khi thêm instance nên policy không hội tụ. Dùng `ALBRequestCountPerTarget`, metric tính trên mỗi instance.",
     ],
     [
-      "Lifecycle hook khi launch giải quyết vấn đề gì?",
-      "Giữ instance ở trạng thái chờ tới khi bootstrap xong, nên LB không gửi traffic vào instance chưa sẵn sàng.",
+      "Vì sao dùng launch lifecycle hook thay vì grace period dài?",
+      "Grace period chỉ hoãn việc thay instance. Hook giữ instance ngoài `InService` tới khi bootstrap xong, nên có hook thì grace period đặt 0 được.",
     ],
   ],
 });

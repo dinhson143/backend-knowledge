@@ -29,7 +29,7 @@ BK.topic({
             why: "`-p` và `-P` bị bỏ qua kèm cảnh báo, vì app nghe thẳng trên port của host (https://docs.docker.com/engine/network/drivers/host/). Chạy trên Docker Engine Linux và Docker Desktop 4.34 trở lên khi bật trong Settings.",
           },
           {
-            cells: ["`none`", "Không có mạng, chỉ loopback", "Job xử lý dữ liệu không được gọi ra ngoài."],
+            cells: ["`none`", "Không nối mạng với host hay container khác", "Job xử lý dữ liệu không được gọi ra ngoài."],
             why: "Docker mô tả `none` là cách ly hoàn toàn container khỏi host và container khác (https://docs.docker.com/engine/network/).",
           },
           {
@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["`macvlan`, `ipvlan`", "Container hiện như thiết bị trên mạng vật lý hoặc VLAN", "App cũ cần IP thật trong mạng công ty."],
-            why: "Hai driver này nối container thẳng vào mạng ngoài, không qua NAT của bridge (https://docs.docker.com/engine/network/).",
+            why: "Docker mô tả `macvlan` là container hiện như thiết bị trên mạng của host, `ipvlan` là nối container vào VLAN bên ngoài (https://docs.docker.com/engine/network/).",
           },
         ],
       },
@@ -109,7 +109,7 @@ BK.topic({
   tips: [
     {
       t: "Lỗi \"connection refused\" giữa container: kiểm tra app nghe `0.0.0.0`, cùng network, và dùng container port.",
-      why: "Ba lỗi này hay gặp nhất: `localhost` trong container là chính nó, hai container khác network không thấy nhau, host port không có nghĩa bên trong network. Xem Container là gì?.",
+      why: "Ba lỗi này hay gặp nhất: `localhost` trong container là chính nó, hai container khác network không thấy nhau, host port không có nghĩa bên trong network (xem Container là gì?).",
     },
   ],
   cards: [
@@ -118,12 +118,12 @@ BK.topic({
       "Default bridge không dùng DNS nhúng của Docker; container chỉ nhận resolv.conf của host. User-defined network mới đổi tên container thành IP.",
     ],
     [
-      "Publish `-p 6379:6379` cho Redis lúc dev có rủi ro gì?",
+      "Vì sao publish `-p 6379:6379` cho Redis lúc dev là rủi ro?",
       "Port mở trên mọi địa chỉ của host, kể cả mạng ngoài, và ufw không chặn được. Bind `127.0.0.1:6379:6379` thay thế.",
     ],
     [
-      "Trong Compose với `8001:5432`, service `web` gọi DB bằng địa chỉ nào?",
-      "`db:5432`: tên service và container port. `localhost:8001` chỉ dùng từ máy host.",
+      "Compose map `8001:5432`: vì sao `web` gọi `db:5432` chứ không gọi `localhost:8001`?",
+      "Trong network, DNS của Docker đổi tên service thành IP và traffic đi thẳng tới container port. `localhost` trong `web` là chính `web`; host port chỉ dành cho máy host.",
     ],
   ],
 });
