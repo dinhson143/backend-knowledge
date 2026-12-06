@@ -541,6 +541,7 @@
     "content/problems/flash-sale.js",
     "content/problems/distributed-cache.js",
     "content/problems/metrics-monitoring.js",
+    "content/problems/typeahead.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
