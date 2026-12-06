@@ -165,6 +165,7 @@ BK.topic({
     "**`pytest.approx`** so số thực: `0.1 + 0.2 == pytest.approx(0.3)`, dùng được cho list, dict (https://docs.pytest.org/en/stable/how-to/assert.html).",
     "**Fixture có sẵn** — `tmp_path` (thư mục tạm riêng mỗi test), `tmp_path_factory`, `capsys`, `monkeypatch` (https://docs.pytest.org/en/stable/how-to/tmp_path.html, https://docs.pytest.org/en/stable/how-to/capture-stdout-stderr.html).",
     "**`unittest.TestCase`** chạy được nhưng không dùng được fixture qua tham số, `parametrize`, custom hook (https://docs.pytest.org/en/stable/how-to/unittest.html).",
+    "**Đo coverage** bằng plugin pytest-cov: `pytest --cov --cov-branch`. Xem Coverage: coverage.py & pytest-cov.",
   ],
   tips: [
     {
