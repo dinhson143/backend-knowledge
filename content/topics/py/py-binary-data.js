@@ -43,11 +43,11 @@ BK.topic({
           ["`=`", "Theo máy.", "Chuẩn, không padding.", "Hiếm khi cần."],
           {
             cells: ["`<`", "Little-endian.", "Chuẩn, không padding.", "Định dạng file ghi little-endian."],
-            why: "Docs: x86, AMD64, ARM, RISC-V phổ biến đều little-endian, byte thấp đứng trước (https://docs.python.org/3/howto/sockets.html). Kích thước chuẩn của `B`, `H`, `I`, `Q` là 1, 2, 4, 8 byte (https://docs.python.org/3/library/struct.html#format-characters).",
+            why: "Kích thước chuẩn của `B`, `H`, `I`, `Q` là 1, 2, 4, 8 byte (https://docs.python.org/3/library/struct.html#format-characters). Thứ tự byte của CPU, file và mạng: xem Endianness & Byte Order.",
           },
           {
             cells: ["`>` hoặc `!`", "Big-endian.", "Chuẩn, không padding.", "Giao thức mạng."],
-            why: "Docs: `!` là network byte order, luôn big-endian theo RFC 1700 (https://docs.python.org/3/library/struct.html#byte-order-size-and-alignment). Số 16 bit giá trị 1 gửi qua mạng là `00 01` (https://docs.python.org/3/howto/sockets.html).",
+            why: "Docs: `!` là network byte order, luôn big-endian theo RFC 1700 (https://docs.python.org/3/library/struct.html#byte-order-size-and-alignment).",
           },
         ],
       },
@@ -69,7 +69,6 @@ BK.topic({
           ["print(pkt[HDR.size:HDR.size + n].decode())", "→ `xin chào`."],
           "",
           ["print(struct.calcsize(\"@BI\"), struct.calcsize(\"<BI\"))", "→ `8 5`: `@` chèn 3 pad byte trước `I`."],
-          ["print((1).to_bytes(4, \"big\").hex(), (1).to_bytes(4, \"little\").hex())", "→ `00000001 01000000`."],
           ["print(int.from_bytes(b\"\\xff\\xfe\", \"big\", signed=True))", "→ `-2`."],
           "try:",
           "    struct.pack(\"!H\", 70_000)",
