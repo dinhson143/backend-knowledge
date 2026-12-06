@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["SCP và RCP", "Account, OU trong AWS Organizations", "Guardrail cho principal (SCP) và resource (RCP) của cả tổ chức."],
-            why: "SCP và RCP không cấp quyền; vẫn phải có identity-based hoặc resource-based policy cho phép (https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).",
+            why: "SCP và RCP không cấp quyền; vẫn phải có identity-based hoặc resource-based policy cho phép (https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html). Cách chia account theo OU xem Multi-account AWS với Organizations.",
           },
           {
             cells: ["Session policy", "Một lần assume role", "Thu hẹp thêm quyền của phiên đó."],
