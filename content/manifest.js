@@ -155,6 +155,7 @@
     "content/topics/sd/deployment-safety.js",
     "content/topics/sd/graceful-shutdown-drain.js",
     "content/topics/sd/graceful-shutdown-workers.js",
+    "content/topics/sd/deploy-warmup-cold-start.js",
     "content/topics/sd/feature-flags.js",
     "content/topics/sd/dynamic-config.js",
     "content/topics/sd/canary-analysis.js",
