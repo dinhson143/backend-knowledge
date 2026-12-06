@@ -29,7 +29,7 @@ BK.topic({
         },
         {
           t: "**So phản hồi** của bản mới với bản cũ và **lọc nhiễu** trước khi kết luận.",
-          why: "Diffy gửi mỗi request tới candidate và hai instance chạy code cũ. Hai bản cũ lệch nhau thì đó là nhiễu như timestamp hay id ngẫu nhiên; Diffy chỉ báo khác biệt vượt mức nhiễu đó (https://github.com/opendiffy/diffy).",
+          why: "Diffy gửi mỗi request tới candidate và hai instance chạy code cũ. Hai bản cũ cùng code mà lệch nhau thì đó là nhiễu; Diffy chỉ báo khác biệt vượt mức nhiễu đó (https://github.com/opendiffy/diffy).",
         },
         {
           t: "**So metric vận hành**: latency, lỗi, CPU, memory của bản shadow dưới tải thật.",
@@ -51,8 +51,8 @@ BK.topic({
             why: "Phản hồi bản mirror bị bỏ nên user không bị ảnh hưởng, đổi lại bản mới không bao giờ được kiểm hết vòng đời request (https://istio.io/latest/docs/tasks/traffic-management/mirroring/).",
           },
           {
-            cells: ["Canary", "Bản mới với một phần nhỏ user", "Mọi lỗi, kể cả đường ghi", "Không gì; nhưng user canary chịu lỗi"],
-            why: "Canary đánh đổi một phần nhỏ error budget lấy kiểm tra trọn vẹn (https://sre.google/workbook/canarying-releases/). Shadow chạy trước để canary ít gặp lỗi hiển nhiên.",
+            cells: ["Canary", "Bản mới với một phần nhỏ user", "Lỗi trên cả vòng đời request, kể cả đường ghi", "Lỗi chỉ lộ khi tải cao hay đo quá ngắn"],
+            why: "Canary chỉ tiêu một phần nhỏ error budget vì thiệt hại tỉ lệ với traffic gặp bản lỗi. Lỗi hiệu năng thường chỉ lộ dưới tải cao, nên canary giờ thấp điểm có thể bỏ sót (https://sre.google/workbook/canarying-releases/). Shadow chạy trước để canary ít gặp lỗi hiển nhiên.",
           },
           {
             cells: ["Replay log offline", "Không ai, chạy ngoài production", "Hồi quy trên tập request đã ghi", "Tải thật cùng lúc, request mới phát sinh"],

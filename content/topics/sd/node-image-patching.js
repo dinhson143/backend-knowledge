@@ -33,7 +33,7 @@ BK.topic({
         },
         {
           t: "**Thay node theo đợt** — tạo node mới, drain node cũ, dừng ở checkpoint để kiểm.",
-          why: "Instance refresh dùng `CheckpointPercentages` và `CheckpointDelay` để dừng giữa các đợt (https://docs.aws.amazon.com/autoscaling/ec2/userguide/enable-checkpoints-console-cli.html). EKS managed node group tạo node mới, cordon rồi drain node cũ qua Eviction API nên tôn trọng PDB. Xem Nâng version cluster Kubernetes.",
+          why: "Instance refresh dùng `CheckpointPercentages` và `CheckpointDelay` để dừng giữa các đợt (https://docs.aws.amazon.com/autoscaling/ec2/userguide/enable-checkpoints-console-cli.html). EKS managed node group tạo node mới, cordon rồi drain node cũ; PDB quá chặt làm bước drain thất bại. Xem Nâng version cluster Kubernetes.",
         },
         {
           t: "**Tự rollback** khi alarm kêu hoặc node mới không khoẻ.",

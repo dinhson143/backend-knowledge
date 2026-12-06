@@ -51,7 +51,7 @@ BK.topic({
             why: "bpftrace phân biệt static tracing (tracepoint, USDT) với dynamic tracing (kprobe, uprobe); điểm tĩnh cố định nên có thể thành API ổn định (https://github.com/bpftrace/bpftrace/blob/master/man/adoc/bpftrace.adoc).",
           },
           {
-            cells: ["kprobe", "Gần như mọi hàm kernel, gắn lúc chạy", "Không phải API ổn định; hàm có thể chỉ có tài liệu trong source."],
+            cells: ["kprobe", "Hàm kernel, gắn động lúc chạy", "Không phải API ổn định; hàm có thể chỉ có tài liệu trong source."],
             why: "Dùng kprobe khi không có tracepoint cho chỗ cần đo. Script dựa trên tên hàm kernel có thể phải sửa khi đổi kernel (https://github.com/bpftrace/bpftrace/blob/master/man/adoc/bpftrace.adoc).",
           },
           {
@@ -136,7 +136,7 @@ BK.topic({
     ],
     [
       "Nên gắn vào tracepoint hay kprobe?",
-      "Tracepoint nếu có, vì là điểm tĩnh ổn định. kprobe gắn được mọi hàm kernel nhưng có thể vỡ khi đổi kernel.",
+      "Tracepoint nếu có, vì là điểm tĩnh ổn định. kprobe gắn động vào hàm kernel nhưng không phải API ổn định, có thể vỡ khi đổi kernel.",
     ],
     [
       "eBPF auto-instrumentation có thay được OpenTelemetry SDK không?",
