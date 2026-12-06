@@ -261,6 +261,7 @@
     "content/topics/lld/lld-task-scheduler.js",
     "content/topics/lld/lld-pubsub.js",
     "content/topics/lld/lld-kv-store.js",
+    "content/topics/lld/lld-room-booking.js",
     "content/topics/lld/mc-machine-coding-round.js",
     "content/topics/cs/net-url-to-page.js",
     "content/topics/beh/beh-star-stories.js",
