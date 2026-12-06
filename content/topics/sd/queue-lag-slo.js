@@ -111,7 +111,7 @@ BK.topic({
         head: ["Trạng thái", "Điều kiện trong cửa sổ"],
         rows: [
           ["OK", "Có ít nhất một lần lag bằng 0."],
-          ["WARNING", "Offset vẫn tiến nhưng lag tăng giữa mọi cặp lần đo."],
+          ["WARNING", "Offset vẫn tiến nhưng lag không giảm giữa mọi cặp lần đo."],
           {
             cells: ["STALLED (group ERROR)", "Offset không tiến trong khi lag vẫn còn."],
             why: "Cửa sổ mặc định 10 offset; commit mỗi 60 giây thì cửa sổ dài khoảng 10 phút (https://github.com/linkedin/Burrow/wiki/Consumer-Lag-Evaluation-Rules).",
