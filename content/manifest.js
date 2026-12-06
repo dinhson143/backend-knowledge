@@ -477,6 +477,7 @@
     "content/topics/code/code-reading-codebase.js",
     "content/topics/code/code-deep-modules.js",
     "content/topics/code/code-complexity-perf.js",
+    "content/topics/code/code-microbenchmark.js",
     "content/topics/code/code-secure-coding.js",
     "content/topics/code/code-git-history.js",
     "content/topics/code/code-release-branches.js",

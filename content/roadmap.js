@@ -87,7 +87,7 @@ window.ROADMAP = [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
       { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-null-option-result", "code-time-zones", "code-immutability", "code-fp-vs-oop", "code-generics-types", "code-sum-types", "code-api-design-code", "code-dead-code-removal", "code-deep-modules"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-flaky-tests", "code-advanced-testing", "code-debugging", "code-refactoring", "technical-debt", "code-review", "code-static-analysis"] },
-      { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-secure-coding"] },
+      { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-microbenchmark", "code-secure-coding"] },
       { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-git-history", "code-release-branches", "code-library-release", "code-design-doc", "code-task-breakdown", "code-living-docs", "code-dev-environment", "code-reading-codebase", "code-ownership", "code-branch-protection", "code-fast-ci"] },
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
