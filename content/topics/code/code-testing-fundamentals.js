@@ -55,7 +55,7 @@ BK.topic({
       t: "**Mock có `spec`**: dùng `create_autospec(...)` hoặc `patch(..., autospec=True)`, vì `Mock()` trơn chấp nhận mọi tên hàm.",
       why: "Với autospec, gọi sai chữ ký ném `TypeError` như đồ thật (https://docs.python.org/3/library/unittest.mock.html). Chi tiết `patch` xem `py-pytest`.",
     },
-    "**Coverage là sàn, không phải đích**: nó chỉ đo dòng đã chạy; test không có `assert` vẫn tăng coverage.",
+    { t: "**Coverage là sàn, không phải đích**: nó chỉ đo dòng đã chạy; test không có `assert` vẫn tăng coverage.", why: "Line hay branch, đặt ngưỡng và chặn PR bằng diff coverage: xem Test Coverage: line, branch & diff." },
   ],
   sections: [
     {
