@@ -104,7 +104,7 @@ BK.topic({
   tips: [
     {
       t: "Đừng mở đầu bằng địa điểm, lịch on-call hay điểm khảo sát nội bộ; để các câu đó cuối buổi.",
-      why: "Hello Interview cảnh báo năm phút đầu toàn câu hậu cần làm bạn trông khó chiều.",
+      why: "Hello Interview cảnh báo năm phút đầu toàn câu hậu cần làm bạn trông khó chiều. Nếu chính bạn ứng tuyển vị trí EM: xem Vòng behavioral cho engineering manager.",
     },
     "Hỏi recruiter từ sớm công ty có team match không, để biết sau onsite còn bước nào (gợi ý của site).",
   ],
