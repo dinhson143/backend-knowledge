@@ -7,7 +7,7 @@ BK.topic({
   needs: ["tech-cheatsheet"],
   tldr: {
     t: "**Managed service** là dịch vụ nhà cloud vận hành giúp OS, patch, backup, failover; **self-managed** là tự cài trên VM và gánh hết phần đó. Mặc định managed, chỉ tự vận hành khi requirement buộc.",
-    why: "Well-Architected có nguyên tắc dùng managed service để giảm gánh vận hành (https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/operational-excellence.html). Tài liệu RDS khuyên chọn RDS làm mặc định cho đa số database quan hệ (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html).",
+    why: "Well-Architected có nguyên tắc dùng managed service để giảm gánh vận hành (https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-design-principles.html). Tài liệu RDS khuyên chọn RDS làm mặc định cho đa số database quan hệ (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html).",
   },
   story: {
     problem: "Tự chạy database trên VM thì team tự patch, backup, failover, và cập nhật tay dễ gây downtime.",
@@ -40,7 +40,7 @@ BK.topic({
         rows: [
           {
             cells: ["TCO", "Công patch, backup, trực vượt phần phí trả thêm cho dịch vụ.", "Team đã có người vận hành và quy mô đủ chia công."],
-            why: "TCO là phí dịch vụ cộng công vận hành và bảo trì. Well-Architected coi việc bỏ công bảo mật khỏi TCO khi so với managed là anti-pattern (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_securely_operate_reduce_management_scope.html). Vế tự vận hành là suy luận của site.",
+            why: "TCO là phí dịch vụ cộng công vận hành và bảo trì. Well-Architected coi việc bỏ công bảo mật khỏi TCO khi so với managed là anti-pattern (https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01-bp04.html). Vế tự vận hành là suy luận của site.",
           },
           {
             cells: ["Quyền và tuỳ biến", "Cấu hình qua API và parameter group là đủ.", "Cần vào host, quyền cao hoặc tính năng dịch vụ không hỗ trợ."],
@@ -48,7 +48,7 @@ BK.topic({
           },
           {
             cells: ["Compliance", "Muốn chuyển bớt control sang nhà cloud.", "Cần control mà dịch vụ không cho cấu hình hoặc kiểm tra."],
-            why: "Managed service chuyển một phần yêu cầu compliance sang AWS; audit report trong AWS Artifact dùng làm bằng chứng cho kiểm toán viên (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_securely_operate_reduce_management_scope.html).",
+            why: "Managed service chuyển một phần yêu cầu compliance sang AWS; audit report trong AWS Artifact dùng làm bằng chứng cho kiểm toán viên (https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01-bp04.html).",
           },
           {
             cells: ["Phụ thuộc nhà cung cấp", "Chấp nhận gắn với API của một cloud.", "Phải chạy giống nhau trên nhiều cloud hoặc on-premises."],
@@ -62,11 +62,11 @@ BK.topic({
       points: [
         {
           t: "**Chọn lúc cập nhật** — dịch vụ có thể tự nâng version, nhưng chọn thời điểm và hiểu ảnh hưởng là việc của bạn.",
-          why: "Well-Architected nêu ví dụ nâng version database trên RDS hay runtime của Lambda (https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_securely_operate_reduce_management_scope.html).",
+          why: "Well-Architected nêu ví dụ nâng engine version trên RDS hay runtime ngôn ngữ của function (https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01-bp04.html).",
         },
         {
           t: "**Bảo trì vẫn gây gián đoạn** — RDS có **cửa sổ bảo trì** hằng tuần; patch bắt buộc có thể làm instance offline ngắn.",
-          why: "Cửa sổ mặc định dài 30 phút, và việc bảo trì có thể chạy quá giờ kết thúc. Với Multi-AZ, RDS vá OS ở standby trước rồi failover, thường dưới một phút. Nâng engine version thì primary và standby cùng ngừng tới khi xong. Update bắt buộc tự áp sau apply date (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html).",
+          why: "Cửa sổ dài 30 phút, RDS tự gán nếu bạn không chọn; việc bảo trì có thể chạy quá giờ kết thúc. Với Multi-AZ, RDS vá OS ở standby trước rồi failover, thường dưới một phút. Nâng engine version thì primary và standby cùng ngừng tới khi xong. Update bắt buộc tự áp sau apply date (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html).",
         },
         {
           t: "**Phần của bạn tuỳ dịch vụ** — đọc shared responsibility model của từng dịch vụ trước khi dùng.",

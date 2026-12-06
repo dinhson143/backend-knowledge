@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Problem navigation", "Chia đề mơ hồ, ưu tiên phần quan trọng, đi tới hệ chạy được.", "Hỏi requirement quá ít, sa vào phần vụn, kẹt một chỗ."],
-        why: "Thêm một kiểu trượt nữa là hết giờ mà chưa có hệ chạy được cho các FR chính. Khung sáu bước giữ nhịp cho trục này. Xem Khung trả lời System Design.",
+        why: "Hello Interview còn nêu kiểu trượt không đưa ra được hệ chạy được. Khung sáu bước giữ nhịp cho trục này. Xem Khung trả lời System Design.",
       },
       {
         cells: ["Solution design", "Cách giải từng phần và cách các phần ghép lại.", "Hiểu core concept hời hợt, bỏ qua scale, thiết kế rối khó theo dõi."],
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Technical excellence", "Biết công nghệ, best practice hiện tại và pattern hợp đề.", "Không biết công nghệ sẵn có, dùng cách cũ, không nhận ra pattern quen."],
-        why: "Kiểu trượt \"dùng cách cũ\" gồm cả thiết kế bám theo giới hạn phần cứng đã lỗi thời. Xem Numbers to Know. Xem Bảng chọn công nghệ. Xem Common Patterns.",
+        why: "Hello Interview cho rằng nhiều tài liệu System Design vẫn bám giả định phần cứng cũ, nên \"dùng cách cũ\" gồm cả thiết kế theo giới hạn đã lỗi thời. Xem Numbers to Know. Xem Bảng chọn công nghệ. Xem Common Patterns.",
       },
       {
         cells: ["Communication and collaboration", "Giải thích rõ, đón góp ý, cùng interviewer giải bài.", "Nói khó hiểu, phòng thủ khi bị góp ý, lạc vào chi tiết một mình."],
@@ -64,7 +64,7 @@ BK.topic({
         "Cùng bốn trục nhưng mức mong đợi tăng theo cấp. Xem Trình bày Deep Dive & Trade-off.",
         {
           t: "Mỗi vòng cho ra một đề xuất trên thang điểm chung, rồi gộp với các vòng khác. Xem Quy trình & rubric phỏng vấn.",
-          why: "Thang thường bốn bậc từ strong hire tới strong no hire, tên bậc tuỳ nơi. Theo cách hiểu của site, một trục yếu rõ có thể kéo đề xuất của cả vòng xuống.",
+          why: "Tech Interview Handbook mô tả thang bốn bậc strong hire, hire, no hire, strong no hire; vài nơi thêm bậc giữa (https://www.techinterviewhandbook.org/coding-interview-rubrics/). Theo cách hiểu của site, một trục yếu rõ có thể kéo đề xuất của cả vòng xuống.",
         },
       ],
     },
@@ -75,7 +75,7 @@ BK.topic({
   ],
   cards: [
     ["Bốn trục chấm vòng System Design là gì?", "Problem navigation, solution design, technical excellence, communication and collaboration."],
-    ["Trục nào thường quan trọng nhất và trượt kiểu gì?", "Problem navigation: hỏi requirement quá ít, sa vào phần vụn, kẹt một chỗ, không ra hệ chạy được."],
+    ["Trục nào thường quan trọng nhất và trượt kiểu gì?", "Theo Hello Interview là problem navigation: hỏi requirement quá ít, sa vào phần vụn, kẹt một chỗ, không ra hệ chạy được."],
     ["Vì sao interviewer liên tục hỏi \"vì sao\" và trade-off?", "Để phân biệt người hiểu trade-off với người học thuộc lời giải mẫu."],
   ],
 });
