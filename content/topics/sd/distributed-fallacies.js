@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-core",
   title: "Fallacies of Distributed Computing",
   goal: "Rà từng mũi tên trong thiết kế service theo tám ngộ nhận về mạng và chọn biện pháp",
-  needs: ["sync-vs-async-comm", "resilience"],
+  needs: ["sync-vs-async-comm"],
   tldr: {
     t: "**Fallacies of distributed computing** (tám ngộ nhận về mạng): mạng tin cậy, latency bằng 0, bandwidth vô hạn, mạng an toàn, topology không đổi, một administrator, transport cost bằng 0, mạng đồng nhất.",
     why: "Peter Deutsch ở Sun soạn bảy giả định mà người thiết kế hệ phân tán hay mắc và về lâu dài thành sai; James Gosling thêm cái thứ tám (https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf). Tách service thay lời gọi hàm trong process bằng lời gọi mạng, nên cả tám đều áp vào (https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/communication-patterns).",
@@ -22,7 +22,7 @@ BK.topic({
         why: "Request và reply có thể mất ở bất kỳ bước nào trên đường đi (https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems). Xem Timeout, Retry & Circuit Breaker và Idempotency.",
       },
       {
-        cells: ["Latency bằng 0", "Chuỗi gọi tuần tự, API nói chuyện vụn", "Ít lời gọi hơn, gọi song song hoặc async"],
+        cells: ["Latency bằng 0", "Chuỗi gọi tuần tự, chatty API", "Ít lời gọi hơn, gọi song song hoặc async"],
         why: "Coi lời gọi mạng như gọi local dẫn tới rất nhiều lời gọi nhỏ tới đối tượng ở xa (https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf). Hai service trao đổi liên tục qua chatty API thì nên vẽ lại ranh giới (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
       },
       {
@@ -42,7 +42,7 @@ BK.topic({
         why: "Người vận hành thường không thuộc team phát triển nên cần công cụ chẩn đoán; các phần nâng cấp riêng nên contract phải tương thích ngược (https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf). Xem Observability: log, metric, trace.",
       },
       {
-        cells: ["Transport cost bằng 0", "Tách service cho việc vài micro giây", "Tính chi phí serialize và hạ tầng mạng"],
+        cells: ["Transport cost bằng 0", "Tách service cho việc rất nhỏ, gọi qua mạng liên tục", "Tính chi phí serialize và hạ tầng mạng"],
         why: "Mỗi message phải serialize rồi deserialize, việc này có thể tốn kém (https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/communication-patterns). Chi phí còn gồm thiết bị và vận hành mạng (https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf).",
       },
       {
@@ -70,8 +70,8 @@ BK.topic({
           why: "Bước POST REPLY và DELIVER REPLY. Reply mất thì server đã đổi trạng thái mà client không biết.",
         },
         {
-          t: "**Client nhận reply** — kiểm tra rồi cập nhật; timeout ở đây nghĩa là **UNKNOWN**.",
-          why: "AWS: timeout nghĩa là kết quả UNKNOWN, việc có thể đã xảy ra hoặc chưa, và client phải xử lý đúng trường hợp này (https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems). Vì vậy chỉ retry an toàn khi request idempotent.",
+          t: "**Client chờ reply** — không có reply kịp lúc thì timeout, kết quả là **UNKNOWN**.",
+          why: "AWS: không nhận được reply thì timeout, và timeout nghĩa là kết quả UNKNOWN, việc có thể đã xảy ra hoặc chưa; client không biết bước nào trước đó hỏng (https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems). Vì vậy chỉ retry an toàn khi request idempotent.",
         },
       ],
     },
@@ -85,8 +85,8 @@ BK.topic({
       "Chỉ khi request idempotent. Timeout nghĩa là UNKNOWN: Payment có thể đã trừ tiền.",
     ],
     [
-      "Ngộ nhận nào dẫn tới hard-code IP của service khác?",
-      "Topology không đổi. Instance đến và đi, nên gọi qua DNS hoặc service discovery.",
+      "Vì sao không hard-code IP của service khác?",
+      "Topology luôn đổi: instance đến và đi, nên gọi qua DNS hoặc service discovery."
     ],
     [
       "Vì sao gộp lời gọi không luôn tốt?",
