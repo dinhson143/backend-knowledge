@@ -61,7 +61,7 @@ window.ROADMAP = [
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "distributed-file-system", "erasure-coding-durability", "object-store-design", "pattern-blobs", "upload-resumable", "content-defined-chunking", "image-pipeline", "search", "search-distributed-query", "search-relevance-eval", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture"] },
-      { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet", "managed-vs-self-hosted"] },
+      { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet", "managed-vs-self-hosted", "compute-choice"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch", "query-understanding", "ab-testing-platform"] },
       { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines"] },
     ] },
