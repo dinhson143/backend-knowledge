@@ -190,6 +190,7 @@
     "content/topics/sd/supply-chain-security.js",
     "content/topics/sd/privacy-engineering.js",
     "content/topics/sd/cost-awareness.js",
+    "content/topics/sd/spot-interruption.js",
     "content/topics/sd/db-sql-handwriting.js",
     "content/topics/sd/storage-engines.js",
     "content/topics/sd/db-mvcc.js",
