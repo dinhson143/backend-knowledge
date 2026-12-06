@@ -47,15 +47,15 @@ BK.topic({
         },
         {
           t: "**Chỉ chủ được ghi** — chuyển mọi lệnh ghi từ ngoài thành lời gọi API của chủ.",
-          why: "Nhiều service cùng ghi một bảng thì luật nghiệp vụ của bảng đó bị chép ở nhiều nơi; đây là suy luận, không phải câu trích tài liệu. Thu hồi quyền ghi bằng database user riêng để vi phạm lộ ra ngay.",
+          why: "Nhiều service cùng ghi một bảng thì luật nghiệp vụ của bảng đó bị chép ở nhiều nơi; đây là suy luận, không phải câu trích tài liệu.",
         },
         {
           t: "**Chuyển lối đọc** — service khác đọc qua API, hoặc giữ bản sao dựng từ event.",
           why: "Dữ liệu của service chỉ được truy cập đồng bộ qua API hoặc bất đồng bộ qua messaging (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/data-sovereignty-per-microservice). Chọn event mang id hay mang đủ dữ liệu: xem Event-Driven Architecture.",
         },
         {
-          t: "**Tách vật lý** — dời bảng sang schema hoặc database riêng, đồng bộ, kiểm khớp rồi cutover.",
-          why: "Lúc này không còn ai ngoài chủ chạm vào bảng, nên dời đi không phá service khác. Thứ tự ETL, CDC, kiểm khớp, cutover: xem Strangler Fig & Anti-Corruption Layer.",
+          t: "**Tách vật lý** — dời bảng sang schema hoặc database riêng.",
+          why: "Lúc này không còn ai ngoài chủ chạm vào bảng, nên dời đi không phá service khác. Cách copy, đồng bộ và cutover khi hệ vẫn chạy: xem Migrate dữ liệu sang kho mới.",
         },
       ],
     },
