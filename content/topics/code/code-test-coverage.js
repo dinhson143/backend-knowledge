@@ -23,11 +23,11 @@ BK.topic({
     rows: [
       {
         cells: ["Line hay statement", "Dòng hoặc câu lệnh đã chạy ít nhất một lần.", "Hướng `false` của `if` không có `else`.", "Go `-cover`, coverage.py mặc định."],
-        why: "Go đo theo statement: tool `cover` viết lại source, chèn bộ đếm vào từng block, và in \"coverage: 42.9% of statements\" (https://go.dev/blog/cover).",
+        why: "Go đo theo statement: tool `cover` chèn bộ đếm vào từng block và in \"coverage: 42.9% of statements\". Nó không đo riêng `f()` và `g()` trong `f() && g()` (https://go.dev/blog/cover).",
       },
       {
-        cells: ["Branch", "Mỗi hướng đi của `if` và `switch`.", "Từng vế của `a && b`.", "JaCoCo, coverage.py `--branch`, Jest."],
-        why: "JaCoCo đếm branch của `if` và `switch` nhưng không coi exception handling là branch (https://www.jacoco.org/jacoco/trunk/doc/counters.html). Go không đo riêng `f()` và `g()` trong `f() && g()` (https://go.dev/blog/cover).",
+        cells: ["Branch", "Mỗi hướng đi của `if` và `switch`.", "Tổ hợp hướng đi qua nhiều `if` (path).", "JaCoCo, coverage.py `--branch`, Jest."],
+        why: "JaCoCo đếm branch của `if` và `switch` nhưng không coi exception handling là branch (https://www.jacoco.org/jacoco/trunk/doc/counters.html). Với `shipping_fee` ở ví dụ dưới, thêm test `(100, False)` đưa branch lên 100% mà đường member với đơn nhỏ vẫn chưa chạy.",
       },
       ["Function", "Hàm đã được gọi ít nhất một lần.", "Gần như mọi nhánh bên trong hàm.", "Jest `functions`, JaCoCo method."],
       {
@@ -114,6 +114,6 @@ BK.topic({
   cards: [
     ["Line coverage 100% thì branch coverage có 100% không?", "Không. `if` không có `else` chỉ đi hướng `True` vẫn đủ dòng, nhưng thiếu một branch."],
     ["Vì sao chặn PR bằng diff coverage thay vì coverage toàn repo?", "Repo nợ cũ thì số toàn repo làm mọi PR đỏ. Diff coverage chỉ đòi PR phủ code nó thêm, nên bật được ngay."],
-    ["Go `go test -cover` đo loại coverage nào?", "Statement coverage theo block; không đo riêng từng vế của `&&`, `||`."],
+    ["Go `go test -cover` đo loại coverage nào?", "Statement coverage theo block; không đo riêng từng vế của `f() && g()`."],
   ],
 });

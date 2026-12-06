@@ -30,7 +30,7 @@ BK.topic({
         why: "JMH sample 08: compiler đủ khôn để thấy phép tính thừa và xoá hẳn; kết quả trả về được Blackhole tiêu thụ ngầm (https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java).",
       },
       {
-        cells: ["Constant folding", "Kết quả giống nhau dù input đổi.", "Đọc input từ field không `final` của `@State`."],
+        cells: ["Constant folding", "Thời gian quá nhỏ so với phép tính phải làm.", "Đọc input từ field không `final` của `@State`."],
         why: "JMH sample 10: JVM thấy kết quả luôn như nhau thì tính một lần và kéo ra ngoài vòng lặp đo (https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_10_ConstantFold.java).",
       },
       {

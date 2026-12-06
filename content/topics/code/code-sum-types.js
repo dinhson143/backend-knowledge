@@ -6,10 +6,10 @@ BK.topic({
   track: "code",
   section: "code-clean",
   title: "Sum Type & trạng thái không hợp lệ",
-  goal: "Mô hình trạng thái bằng sum type để compiler chặn tổ hợp sai và nhánh quên xử lý",
+  goal: "Mô hình hoá trạng thái bằng sum type để compiler chặn tổ hợp sai và nhánh quên xử lý",
   needs: ["code-null-option-result", "code-defensive-validation"],
   tldr: {
-    t: "**Sum type** (kiểu tổng): giá trị là đúng một trong vài biến thể, mỗi biến thể mang dữ liệu riêng. Tổ hợp sai không tạo được, và `switch` thiếu nhánh thành lỗi compile.",
+    t: "**Sum type** (kiểu tổng): giá trị là đúng một trong vài biến thể (variant), mỗi biến thể mang dữ liệu riêng. Tổ hợp sai không tạo được; **exhaustiveness check** báo `switch` thiếu nhánh lúc compile.",
     why: "Rust gọi là `enum` có dữ liệu, TypeScript là discriminated union, Java và Kotlin là sealed hierarchy. Rust book: `match` phải phủ mọi khả năng, thiếu nhánh thì lỗi E0004 (https://doc.rust-lang.org/book/ch06-02-match.html).",
   },
   story: {
@@ -25,7 +25,7 @@ BK.topic({
         why: "Lỗi in ra là `error[E0004]: non-exhaustive patterns: None not covered`. `_` khớp mọi giá trị mà không gán biến, và phải đứng cuối vì các nhánh xét theo thứ tự (https://doc.rust-lang.org/book/ch06-02-match.html).",
       },
       {
-        cells: ["TypeScript", "Union các type có chung một trường literal như `kind`.", "Gán vào biến `never` ở `default`.", "Không có `never` thì thiếu nhánh vẫn qua."],
+        cells: ["TypeScript", "Union các type có chung một trường literal như `kind`.", "Gán vào biến `never` ở `default`.", "Kiểm đủ nhánh cần mẹo `never` này."],
         why: "Trường chung có kiểu literal gọi là discriminant; kiểm `kind === \"circle\"` thu hẹp về `Circle`. Thêm `Triangle` mà quên nhánh thì báo \"Type 'Triangle' is not assignable to type 'never'\" (https://www.typescriptlang.org/docs/handbook/2/narrowing.html).",
       },
       {
@@ -57,7 +57,7 @@ BK.topic({
       why: "Suy luận từ phép đếm: mỗi bool nhân đôi số tổ hợp, mỗi field nullable thêm một nhánh \"có hay không\". Code phải nhớ kiểm tổ hợp sai ở mọi chỗ ghi, còn sum type để compiler chặn.",
     },
     {
-      t: "**Bỏ nhánh `default`** — catch-all nuốt luôn biến thể thêm sau, compiler im lặng.",
+      t: "**Tránh `default` bắt tất cả** — catch-all nuốt luôn biến thể thêm sau, compiler im lặng.",
       why: "Kiểm đủ nhánh chỉ có ích khi không có nhánh bắt tất cả. TypeScript dùng `const x: never = shape` ở `default` để vừa có nhánh cuối vừa giữ lỗi compile khi thiếu biến thể.",
     },
     {
