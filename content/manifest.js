@@ -423,6 +423,7 @@
     "content/topics/code/code-time-zones.js",
     "content/topics/code/code-immutability.js",
     "content/topics/code/code-fp-vs-oop.js",
+    "content/topics/code/code-generics-types.js",
     "content/topics/code/code-api-design-code.js",
     "content/topics/code/code-testing-fundamentals.js",
     "content/topics/code/code-flaky-tests.js",
