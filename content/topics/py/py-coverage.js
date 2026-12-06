@@ -16,7 +16,7 @@ BK.topic({
   story: {
     problem: "Line coverage báo 100%, nhưng chưa test nào gọi hàm tính phí với khách không phải member.",
     idea: "Bật branch coverage: cột Missing chỉ ra `3->5`, tức `if` ở dòng 3 chưa từng đi thẳng xuống dòng 5.",
-    tradeoff: "Branch coverage cho con số thấp hơn và chạy chậm hơn một chút, nên ngưỡng cũ có thể phải hạ.",
+    tradeoff: "Branch coverage cộng thêm nhánh vào mẫu số nên tỉ lệ thường thấp hơn; ngưỡng cũ có thể phải chỉnh.",
   },
   sections: [
     {
@@ -24,7 +24,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Chạy test dưới coverage** — `pytest --cov` bật bộ đo trước khi import code cần đo.",
+          t: "**Chạy test dưới coverage** — `coverage run -m pytest` hoặc `pytest --cov`; chỉ dòng chạy sau khi bộ đo bật mới được ghi.",
           why: "Coverage chỉ ghi được dòng chạy sau khi nó bắt đầu đo. Hàm định nghĩa trước lúc đó thì dòng `def` không được tính, chỉ thân hàm được đo (https://coverage.readthedocs.io/en/latest/faq.html).",
         },
         {
@@ -109,11 +109,11 @@ BK.topic({
       ],
     },
     {
-      title: "Ví dụ: line 100%, branch bắt được nhánh thiếu",
+      title: "Ví dụ (1/3): pricing.py",
+      intro: "Ba file nằm chung một thư mục. Hai test đều truyền `member=True`, nên mọi dòng chạy nhưng một nhánh thì không.",
       code: {
         lang: "python",
         lines: [
-          "# pricing.py",
           "def shipping_fee(total: int, member: bool) -> int:",
           "    fee = 30",
           ["    if member:", "Dòng 3: chưa test nào đi nhánh member=False."],
@@ -121,8 +121,14 @@ BK.topic({
           "    if total >= 500:",
           "        return 0",
           "    return fee",
-          "",
-          "# test_pricing.py",
+        ],
+      },
+    },
+    {
+      title: "Ví dụ (2/3): test_pricing.py",
+      code: {
+        lang: "python",
+        lines: [
           "from pricing import shipping_fee",
           "",
           "def test_member_small_order():",
@@ -130,17 +136,24 @@ BK.topic({
           "",
           "def test_big_order():",
           "    assert shipping_fee(600, member=True) == 0",
+        ],
+      },
+    },
+    {
+      title: "Ví dụ (3/3): pyproject.toml và kết quả",
+      code: {
+        lang: "toml",
+        lines: [
+          "[tool.coverage.run]",
+          "branch = true",
+          "source = [\".\"]",
+          "omit = [\"test_*.py\"]",
           "",
-          "# pyproject.toml",
-          "# [tool.coverage.run]",
-          "# branch = true",
-          "# source = [\".\"]",
-          "# omit = [\"test_*.py\"]",
-          "# [tool.coverage.report]",
-          "# show_missing = true",
-          "# fail_under = 90",
+          "[tool.coverage.report]",
+          "show_missing = true",
+          "fail_under = 90",
           "",
-          "# $ python -I -m pytest -q --cov --cov-report=term-missing",
+          "# $ python -I -m pytest -q -p no:cacheprovider --cov --cov-report=term-missing",
           "# Name         Stmts   Miss Branch BrPart  Cover   Missing",
           ["# pricing.py       7      0      4      1    91%   3->5", "Không thiếu dòng nào, nhưng thiếu nhánh 3→5: (7 + 3) / (7 + 4) = 90,91%."],
           ["# Required test coverage of 90.0% reached. Total coverage: 90.91%", "Đặt `fail_under = 100` thì pytest in FAIL và thoát mã 1."],
