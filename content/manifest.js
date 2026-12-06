@@ -207,6 +207,7 @@
     "content/topics/sd/olap-columnar.js",
     "content/topics/sd/time-series-db.js",
     "content/topics/sd/elasticsearch.js",
+    "content/topics/sd/query-understanding.js",
     "content/topics/sd/ab-testing-platform.js",
     "content/topics/sd/batch-processing.js",
     "content/topics/sd/data-pipelines.js",

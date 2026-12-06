@@ -95,7 +95,7 @@ BK.topic({
     },
     {
       t: "**Fuzzy search** — khớp gần đúng theo edit distance để chịu lỗi chính tả.",
-      why: "Edit distance Levenshtein đếm phép thay, xoá, chèn một ký tự hoặc đổi chỗ hai ký tự kề nhau. Elasticsearch mở rộng tối đa 50 term mặc định (`max_expansions`) để giữ query nhanh (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-fuzzy-query).",
+      why: "Edit distance Levenshtein đếm phép thay, xoá, chèn một ký tự hoặc đổi chỗ hai ký tự kề nhau. Elasticsearch mở rộng tối đa 50 term mặc định (`max_expansions`) để giữ query nhanh (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-fuzzy-query). Sửa chính tả, synonym và tìm không dấu: xem Query Understanding & Analyzer.",
     },
   ],
   cards: [
