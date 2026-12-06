@@ -449,6 +449,7 @@
     "content/topics/py/py-builtin-types-complexity.js",
     "content/topics/py/py-str-bytes.js",
     "content/topics/py/py-files-pathlib.js",
+    "content/topics/py/py-binary-data.js",
     "content/topics/py/py-data-model.js",
     "content/topics/py/py-scope-closures.js",
     "content/topics/py/py-function-signatures.js",

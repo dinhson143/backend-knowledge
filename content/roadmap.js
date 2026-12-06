@@ -92,7 +92,7 @@ window.ROADMAP = [
     ] },
   { id: "py", title: "Python", goal: "Học xong bạn giải thích được Python chạy code thế nào, viết Python đúng idiom, có typing và test, và trả lời được câu hỏi về GIL, asyncio, framework backend.", parallel: true,
     parts: [
-      { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-str-bytes", "py-data-model", "py-scope-closures", "py-function-signatures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-files-pathlib", "py-exceptions", "py-pitfalls"] },
+      { id: "py.core", title: "Ngôn ngữ cốt lõi", topics: ["py-object-model", "py-builtin-types-complexity", "py-str-bytes", "py-binary-data", "py-data-model", "py-scope-closures", "py-function-signatures", "py-iterators-generators", "py-decorators", "py-context-managers", "py-files-pathlib", "py-exceptions", "py-pitfalls"] },
       { id: "py.interview", title: "Python cho vòng coding", topics: ["py-coding-stdlib", "py-idioms", "py-regex"] },
       { id: "py.oop", title: "OOP & typing", topics: ["py-classes-mro", "py-descriptors-properties", "py-dataclasses", "py-abc-protocols", "py-enum-dispatch", "py-typing", "py-typing-generics", "py-type-narrowing", "py-metaprogramming"] },
       { id: "py.runtime", title: "Bên trong CPython", topics: ["py-memory-gc", "py-cpython-execution", "py-import-system"] },
