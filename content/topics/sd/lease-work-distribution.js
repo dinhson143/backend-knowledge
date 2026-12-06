@@ -81,7 +81,7 @@ BK.topic({
             why: "KCL 2.x lấy ngẫu nhiên từ worker giữ nhiều lease nhất, mỗi lượt tối đa `maxLeasesToStealAtOneTime` (https://github.com/awslabs/amazon-kinesis-client/blob/master/docs/lease-lifecycle.md). Steal nhiều lần tăng ghi DynamoDB và có thể làm lại việc trên lease bị lấy.",
           },
           {
-            cells: ["Theo tải (KCL 3.x)", "CPU của worker lệch khỏi trung bình fleet quá ngưỡng.", "Cần thu metric từng worker, thêm một bảng metadata."],
+            cells: ["Theo tải (KCL 3.x)", "CPU của worker lệch khỏi trung bình fleet quá ngưỡng.", "Cần thu CPU từng worker vào bảng worker metrics."],
             why: "KCL 3.x ghi CPU vào bảng worker metrics và chuyển lease khỏi worker tải cao; không đo được CPU thì cân theo throughput. Bỏ `maxLeasesToStealAtOneTime`; `reBalanceThresholdPercentage` mặc định 10, `dampeningPercentage` 60 (https://docs.aws.amazon.com/streams/latest/dev/kcl-configuration.html).",
           },
         ],

@@ -114,7 +114,7 @@ BK.topic({
   points: [
     {
       t: "**Retry quota SDK là cục bộ** — mỗi SDK client có ngân sách riêng, không chia sẻ giữa process.",
-      why: "AWS SDK ghi rõ token budget của retry thường gắn với một SDK client, không chia sẻ giữa process hay host (https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html). Retry budget cục bộ vẫn cần, nhưng không thay được bucket dùng chung. Xem Timeout, Retry & Circuit Breaker.",
+      why: "AWS SDK ghi rõ token budget của retry thường gắn với một SDK client, không chia sẻ giữa process hay host (https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html). Với boto3, hành vi retry mới này thành mặc định từ botocore 1.44.0 (10/11/2026); bản cũ hơn phải đặt `AWS_NEW_RETRIES_2026=true` (https://github.com/boto/boto3/discussions/4789). SDK khác xem tracking issue trên trang AWS. Retry budget cục bộ vẫn cần, nhưng không thay được bucket dùng chung. Xem Timeout, Retry & Circuit Breaker.",
     },
     {
       t: "**Adaptive mode của AWS SDK** — chỉ hợp khi client gọi một tài nguyên, vì nó làm chậm mọi request của client.",
