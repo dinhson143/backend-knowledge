@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Nhận ngẫu nhiên một ít** — khoảng 1% ứng viên bị từ chối có tần suất vừa vẫn được nhận.",
-          why: "Kẻ tấn công có thể đẩy tần suất ước lượng của một key lên để chặn key khác vào cache. Nhận ngẫu nhiên phá kiểu tấn công đó (https://github.com/ben-manes/caffeine/wiki/Design).",
+          why: "Kẻ tấn công có thể dùng va chạm hash để đẩy tần suất ước lượng của victim lên, khiến mọi ứng viên mới đều thua. Nhận ngẫu nhiên một ít ứng viên bị từ chối phá kiểu tấn công đó (https://github.com/ben-manes/caffeine/wiki/Design).",
         },
         {
           t: "**Giảm dần định kỳ** — sau một cửa sổ mẫu, mọi counter bị chia đôi.",
@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**PostgreSQL** cho query đọc nhiều trang một lần dùng ring buffer nhỏ, không chiếm cả shared buffers.",
-          why: "Bulk read xin ring ít nhất 256 KB, bị chặn ở 1/8 `shared_buffers`; bulk write dùng ring 16 MB; VACUUM có ring riêng chỉnh bằng `vacuum_buffer_usage_limit` (https://github.com/postgres/postgres/blob/master/src/backend/storage/buffer/README).",
+          why: "Bulk read xin ring ít nhất 256 KB, bulk write xin ring 16 MB, và mọi ring bị chặn ở 1/8 `shared_buffers`; VACUUM có ring riêng chỉnh bằng `vacuum_buffer_usage_limit` (https://github.com/postgres/postgres/blob/master/src/backend/storage/buffer/README).",
         },
         {
           t: "**Cache ứng dụng** — job quét hay backfill đọc thẳng từ DB, không ghi kết quả vào cache chung.",

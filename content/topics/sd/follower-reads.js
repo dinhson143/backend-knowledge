@@ -18,12 +18,12 @@ BK.topic({
     head: ["Mức đảm bảo", "Đọc thấy", "Replica cần gì", "Gặp ở"],
     rows: [
       {
-        cells: ["Linearizable, đọc ở leader", "Bản commit mới nhất.", "Không dùng follower.", "Mức mặc định của etcd và Spanner."],
-        why: "etcd mặc định bảo đảm linearizable; request linearizable phải đi qua Raft nên latency cao hơn, throughput thấp hơn (https://etcd.io/docs/v3.6/learning/api_guarantees/). Spanner đọc strong là mặc định (https://docs.cloud.google.com/spanner/docs/timestamp-bounds).",
+        cells: ["Linearizable, đọc ở leader", "Bản commit mới nhất.", "Không dùng follower.", "Đọc strong của CockroachDB, chỉ ở leaseholder."],
+        why: "Tài liệu CockroachDB xếp `SELECT` strong vào loại chỉ đọc từ leaseholder; follower read chuyển nó sang replica gần nhất (https://docs.cockroachlabs.com/docs/stable/follower-reads). Leaseholder ở vùng khác thì mỗi lần đọc tốn một vòng xa.",
       },
       {
-        cells: ["Linearizable ở follower", "Bản commit mới nhất.", "Hỏi leader một read index an toàn, áp log tới đó rồi mới đọc.", "Thư viện raft của etcd."],
-        why: "Leader xác nhận với quorum mà không ghi vào Raft log; follower xin leader một read index an toàn trước khi trả lời. Biến thể dùng lease bỏ bước hỏi quorum nhưng dựa vào đồng hồ của mọi máy (https://github.com/etcd-io/raft). Vẫn tốn một vòng tới leader, chỉ đỡ phần đọc dữ liệu.",
+        cells: ["Linearizable ở follower", "Bản commit mới nhất.", "Hỏi leader một read index an toàn, áp log tới đó rồi mới đọc.", "Thư viện raft của etcd; etcd mặc định linearizable."],
+        why: "Leader xác nhận với quorum mà không ghi vào Raft log; follower xin leader một read index an toàn trước khi trả lời. Biến thể dùng lease bỏ bước hỏi quorum nhưng dựa vào đồng hồ của mọi máy (https://github.com/etcd-io/raft). Vẫn tốn một vòng tới leader; etcd nói request linearizable chậm hơn vì phải qua Raft (https://etcd.io/docs/v3.6/learning/api_guarantees/).",
       },
       {
         cells: ["Exact staleness", "Dữ liệu đúng như tại một thời điểm trong quá khứ.", "Đã nhận đủ mọi ghi tới thời điểm đó.", "CockroachDB `follower_read_timestamp()`, Spanner exact staleness."],
@@ -95,7 +95,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn ngắn hơn độ trễ đóng thời điểm** thì follower không phục vụ được, câu đọc phải tới leaseholder.",
-          why: "Replica chỉ phục vụ được thời điểm đã đóng, mà thời điểm đóng đi sau giờ hiện tại vài giây. CockroachDB nói đọc exact staleness chưa đủ cũ thì phải tới leaseholder, và khuyên cũ ít nhất 4,2 giây. Spanner khuyên staleness tối thiểu 10 giây mới thấy lợi.",
+          why: "Replica chỉ phục vụ được thời điểm đã đóng, mà thời điểm đóng đi sau giờ hiện tại vài giây. CockroachDB nói đọc exact staleness chưa đủ cũ thì phải tới leaseholder; cả CockroachDB lẫn Spanner đều khuyên một độ cũ tối thiểu, con số ở các bảng trên.",
         },
         {
           t: "**Dùng cho đọc chịu được cũ** — trang danh mục, báo cáo, dashboard; không dùng để kiểm tra trước khi ghi.",
