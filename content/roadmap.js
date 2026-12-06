@@ -110,9 +110,9 @@ window.ROADMAP = [
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
     parts: [
       { id: "cloud.basics", title: "Container cơ bản", topics: ["container-basics", "dockerfile", "container-networking"] },
-      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-networking", "k8s-operations", "k8s-storage", "k8s-rightsizing", "k8s-troubleshooting", "k8s-security", "k8s-secrets-delivery", "k8s-operators", "k8s-rbac", "k8s-admission-policy", "k8s-scheduling", "k8s-upgrade", "k8s-backup-velero"] },
+      { id: "cloud.k8s", title: "Kubernetes", topics: ["k8s-core", "k8s-networking", "k8s-ingress-gateway", "k8s-operations", "k8s-storage", "k8s-rightsizing", "k8s-troubleshooting", "k8s-security", "k8s-secrets-delivery", "k8s-operators", "k8s-rbac", "k8s-admission-policy", "k8s-scheduling", "k8s-upgrade", "k8s-backup-velero"] },
       { id: "cloud.delivery", title: "Từ build tới deploy", topics: ["image-delivery", "devsecops-pipeline", "iac-terraform", "helm-kustomize", "gitops", "k8s-multi-cluster"] },
-      { id: "cloud.aws", title: "Trên AWS", topics: ["aws-iam", "aws-multi-account", "ec2-auto-scaling","ecs","eks", "ecs-vs-eks", "vpc-network-cost", "aws-lambda"] },
+      { id: "cloud.aws", title: "Trên AWS", topics: ["aws-shared-responsibility", "aws-iam", "aws-multi-account", "ec2-auto-scaling","ecs","eks", "ecs-vs-eks", "vpc-network-cost", "aws-security-groups-nacl", "aws-lambda"] },
     ] },
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
