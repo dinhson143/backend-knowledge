@@ -6,8 +6,8 @@ BK.topic({
   goal: "Giải thích vì sao latency tăng vọt khi utilization gần 100% và chọn mức headroom",
   needs: ["latency-throughput", "capacity-estimation"],
   tldr: {
-    t: "Mỗi server, thread pool, connection pool là một **queue**. Với M/M/1, latency = service time / (1 − **utilization**): bận 50% thì gấp 2, bận 90% thì gấp 10.",
-    why: "Bảng kết quả M/M/1 của Raj Jain (Washington University) cho utilization ρ = λ/μ, điều kiện ổn định ρ < 1 và mean response time E[r] = (1/μ)/(1 − ρ) (https://classes.engineering.wustl.edu/~jain/cse567-17/ftp/k_31asq.pdf). λ là tốc độ đến, μ là tốc độ phục vụ, 1/μ là service time trung bình. M/M/1 là mô hình một server, request đến theo Poisson, service time phân phối mũ.",
+    t: "Mỗi server, thread pool, connection pool là một **queue**. Với M/M/1, latency trung bình = service time / (1 − **utilization**): bận 50% thì gấp 2, bận 90% thì gấp 10.",
+    why: "Slide bài giảng của Raj Jain (Washington University), theo Box 31.1 trong sách của ông, cho utilization ρ = λ/μ, điều kiện ổn định ρ < 1 và mean response time E[r] = (1/μ)/(1 − ρ) (https://classes.engineering.wustl.edu/~jain/cse567-17/ftp/k_31asq.pdf). λ là tốc độ đến, μ là tốc độ phục vụ, 1/μ là service time trung bình. M/M/1 là mô hình một server, request đến theo Poisson, service time phân phối mũ.",
   },
   story: {
     problem: "Server xử lý mỗi request 10 ms, CPU mới 90% mà p99 đã gần nửa giây.",
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn độ dài queue** — queue đầy thì từ chối sớm thay vì để request chờ quá timeout.",
-          why: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Ví dụ trong sách: queue đầy làm request mất 1,1 giây, phần lớn là chờ. Xem Timeout, Retry & Circuit Breaker.",
+          why: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Ví dụ con số trong sách xem Adaptive Concurrency Limit.",
         },
         {
           t: "**Đo thời gian chờ trong queue** riêng với thời gian xử lý.",
