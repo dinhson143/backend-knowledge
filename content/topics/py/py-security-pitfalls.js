@@ -42,12 +42,12 @@ BK.topic({
         why: "Python 3.12 thêm extraction filter; 3.12 và 3.13 không truyền filter thì cảnh báo `DeprecationWarning` rồi dùng `fully_trusted` (https://peps.python.org/pep-0706/). Từ 3.14 mặc định là `data` (https://docs.python.org/3/library/tarfile.html).",
       },
       {
-        cells: ["`zipfile.extractall()`", "Zip bomb làm đầy disk; ghi đè file trùng tên.", "Cộng `file_size` của mọi member trước khi giải nén."],
-        why: "`extract` bỏ `/` đầu, ổ đĩa và mọi thành phần `..` trong tên member, nhưng docs chỉ nói module cố ngăn ghi ra ngoài (https://docs.python.org/3/library/zipfile.html). Docs nêu zip bomb làm cạn disk mà không đưa giới hạn sẵn.",
+        cells: ["`zipfile.extractall()`", "Zip bomb làm đầy disk; ghi đè file trùng tên.", "Tự giới hạn số member và tổng cỡ trước khi giải nén."],
+        why: "`extract` bỏ `/` đầu, ổ đĩa và mọi thành phần `..` trong tên member, nhưng docs chỉ nói module cố ngăn ghi ra ngoài (https://docs.python.org/3/library/zipfile.html). Docs nêu zip bomb làm cạn disk mà không đưa giới hạn sẵn. Suy luận: cộng `ZipInfo.file_size` của mọi member là cách kiểm rẻ, nhưng trường này do archive khai nên vẫn cần giới hạn lúc ghi.",
       },
       {
-        cells: ["`xml.etree`, `xml.sax`, `minidom`", "Entity expansion tốn RAM, CPU; `sax` và `pulldom` xử lý được entity ngoài.", "`defusedxml.ElementTree.fromstring`."],
-        why: "Docs Python nói billion laughs và quadratic blowup ảnh hưởng parser dùng Expat dưới 2.7.2 (https://docs.python.org/3/library/xml.html). Bảng của defusedxml 0.7.1 (2021) ghi `sax` và `pulldom` xử lý entity ngoài, `etree` và `minidom` thì không (https://pypi.org/project/defusedxml/).",
+        cells: ["`xml.etree`, `xml.sax`, `minidom`", "Entity expansion tốn RAM và CPU khi Expat cũ.", "`defusedxml.ElementTree.fromstring`."],
+        why: "Docs Python nói billion laughs và quadratic blowup ảnh hưởng parser dùng Expat dưới 2.7.2 (https://docs.python.org/3/library/xml.html). Từ 3.7.1, SAX không xử lý external general entity trừ khi bật `feature_external_ges` (https://docs.python.org/3/library/xml.sax.html). Chạy thử trên 3.14: `sax` và `pulldom` bỏ qua entity trỏ tới file local, `etree` ném `ParseError`.",
       },
     ],
   },
@@ -87,6 +87,28 @@ BK.topic({
         {
           t: "**Không tự bật entity ngoài** cho parser stdlib; mặc định Expat không đọc file local hay gọi mạng.",
           why: "Docs Python ghi Expat mặc định không truy cập file local và không mở kết nối mạng (https://docs.python.org/3/library/xml.html). XXE nói chung và cách OWASP khuyên tắt DTD: xem Injection ngoài SQL: XXE, SSTI, NoSQL.",
+        },
+      ],
+    },
+    {
+      title: "Bẫy khác trong Security Considerations",
+      intro: "Docs Python gom các module có cảnh báo bảo mật vào một trang; các mục dưới chưa có ở topic khác.",
+      points: [
+        {
+          t: "**Chạy script bằng `python -I` hoặc `-P`** để thư mục hiện tại không vào đầu `sys.path`.",
+          why: "Không có cờ này, thư mục của script hoặc thư mục hiện tại đứng đầu `sys.path`, nên file `json.py` cài sẵn ở đó được import thay module chuẩn. Không dùng được `-I` thì dùng `-P` hoặc biến `PYTHONSAFEPATH` (https://docs.python.org/3/library/security_warnings.html).",
+        },
+        {
+          t: "**Config logging là code**: `fileConfig()` gọi `eval`, `dictConfig()` import callable có tên trong config.",
+          why: "Docs dặn coi file config từ nguồn không tin cậy với \"extreme caution\". `logging.config.listen()` nhận config qua socket localhost; luôn truyền `verify` để bỏ config không nhận ra (https://docs.python.org/3/library/logging.config.html).",
+        },
+        {
+          t: "**`multiprocessing` `Connection.recv()` unpickle dữ liệu nhận được**, nên chỉ nối với process tin cậy.",
+          why: "Docs liệt kê `Connection.recv()` dùng pickle trong danh sách cảnh báo (https://docs.python.org/3/library/security_warnings.html). Listener mở ra mạng mà không xác thực là chạy được code từ xa.",
+        },
+        {
+          t: "**`http.server` không dành cho production**, chỉ có kiểm tra bảo mật cơ bản.",
+          why: "Docs ghi rõ module này chỉ hiện thực các kiểm tra bảo mật cơ bản (https://docs.python.org/3/library/security_warnings.html). Dùng nó để chia sẻ file nhanh trong máy dev, đặt sau app server thật khi lên production.",
         },
       ],
     },
@@ -163,6 +185,6 @@ BK.topic({
   cards: [
     ["Vì sao `eval(s, {\"__builtins__\": {}})` vẫn nguy hiểm?", "Code đi từ object có sẵn như `()` qua `__subclasses__()` tới class nhập module; docs nói đây không phải cơ chế bảo mật."],
     ["`tarfile.extractall()` không có filter làm gì trên 3.13 và 3.14?", "3.13 cảnh báo `DeprecationWarning` rồi tin mọi metadata (`fully_trusted`); 3.14 mặc định dùng filter `data`."],
-    ["`zipfile.extractall()` đã chặn `..`, còn rủi ro gì?", "Zip bomb làm đầy disk và ghi đè file trùng tên; phải tự cộng `file_size` và giới hạn số member."],
+    ["`zipfile.extractall()` đã chặn `..`, còn rủi ro gì?", "Zip bomb làm đầy disk và ghi đè file trùng tên; phải tự giới hạn số member và tổng cỡ giải nén."],
   ],
 });
