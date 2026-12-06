@@ -30,8 +30,8 @@ BK.topic({
         why: "Plug-in khai `[project.entry-points.'myapp.plugins']`; host gọi `entry_points(group=\"myapp.plugins\")` rồi `.load()` từng mục. Lọc theo `group` có từ Python 3.10 (https://docs.python.org/3/library/importlib.metadata.html).",
       },
       {
-        cells: ["Đăng ký tường minh", "Plug-in gọi `register()` của core khi được import.", "Plug-in nội bộ, cần thứ tự nạp rõ ràng."],
-        why: "pluggy làm theo kiểu này: `add_hookspecs()` nạp hợp đồng, `register()` nạp implementation (https://pluggy.readthedocs.io/en/stable/).",
+        cells: ["Đăng ký tường minh", "Host hoặc plug-in gọi `register()` của registry.", "Plug-in nội bộ, cần thứ tự nạp rõ ràng."],
+        why: "Trong ví dụ của pluggy, host gọi `pm.add_hookspecs()` để nạp hợp đồng và `pm.register()` để nạp từng plug-in (https://pluggy.readthedocs.io/en/stable/). Decorator trong code bên dưới là biến thể: plug-in tự đăng ký khi module được import.",
       },
     ],
   },
@@ -125,19 +125,19 @@ BK.topic({
       title: "Extension ngoài process: ba kiểu của Kubernetes",
       intro: "Khi plug-in không được phép làm hỏng core, đưa nó ra process hoặc service riêng. Kubernetes dùng cả ba kiểu dưới đây.",
       table: {
-        head: ["Kiểu", "Cách chạy", "Ví dụ", "Rủi ro chính"],
+        head: ["Kiểu", "Cách chạy", "Ví dụ"],
         rows: [
           {
-            cells: ["Controller", "Đọc `.spec` của object, làm việc, cập nhật `.status`.", "Operator cho custom resource.", "Controller lỗi chỉ làm resource của nó lệch trạng thái."],
+            cells: ["Controller", "Đọc `.spec` của object, làm việc, cập nhật `.status`.", "Operator cho custom resource."],
             why: "Controller là client của API server, thường đi cùng custom resource (https://kubernetes.io/docs/concepts/extend-kubernetes/). Xem CRD & Operator Pattern.",
           },
           {
-            cells: ["Webhook", "Kubernetes gọi ra một service từ xa và chờ trả lời.", "Admission webhook kiểm hoặc sửa object.", "Thêm một điểm hỏng trên đường request."],
+            cells: ["Webhook", "Kubernetes gọi ra một service từ xa và chờ trả lời.", "Admission webhook kiểm hoặc sửa object."],
             why: "Tài liệu Kubernetes nói thẳng webhook, cũng như custom controller, thêm một điểm hỏng (https://kubernetes.io/docs/concepts/extend-kubernetes/). Xem Admission Policy trên Kubernetes.",
           },
           {
-            cells: ["Binary plugin", "Kubernetes chạy một chương trình theo giao thức cố định.", "CSI, CNI plugin của kubelet; plugin của kubectl.", "Binary sai version hoặc thiếu trên node thì tính năng đó hỏng."],
-            why: "kubelet chạy CSI plugin cho storage và CNI plugin cho network; kubectl cũng có cơ chế plugin riêng (https://kubernetes.io/docs/concepts/extend-kubernetes/).",
+            cells: ["Binary plug-in", "Kubernetes chạy một chương trình theo giao thức cố định.", "CSI, CNI plug-in của kubelet; plug-in của kubectl."],
+            why: "kubelet chạy CSI plug-in cho storage và CNI plug-in cho network; kubectl cũng có cơ chế plug-in riêng (https://kubernetes.io/docs/concepts/extend-kubernetes/).",
           },
         ],
       },
@@ -148,7 +148,7 @@ BK.topic({
         { t: "**Hợp đồng quá rộng**: lộ object nội bộ của core cho plug-in thì core không refactor được nữa.", why: "Plug-in phụ thuộc mọi thứ nó chạm tới, nên phần lộ ra đều thành API công khai. Xem Module sâu & độ phức tạp." },
         { t: "**Không version hợp đồng**: đổi một tham số hook làm vỡ plug-in đã cài mà không ai báo trước.", why: "Ghi `api_version` vào hợp đồng và kiểm lúc nạp để lỗi hiện sớm, có thông báo rõ thay vì hỏng lúc chạy. Đây là cách làm suy luận, không phải chuẩn của một công cụ cụ thể." },
         { t: "**Phụ thuộc thứ tự gọi ngầm**: plug-in giả định chạy trước hoặc sau plug-in khác.", why: "pluggy gọi theo thứ tự LIFO của lúc đăng ký, nên đổi thứ tự import là đổi kết quả (https://pluggy.readthedocs.io/en/stable/)." },
-        { t: "**Plug-in thay cho cấu hình**: tham số có sẵn đủ dùng thì không cần extension.", why: "Kubernetes tách configuration (tham số, file cấu hình, API resource) khỏi extension (chạy thêm chương trình); extension đắt hơn để vận hành (https://kubernetes.io/docs/concepts/extend-kubernetes/)." },
+        { t: "**Plug-in thay cho cấu hình**: tham số có sẵn đủ dùng thì không cần extension.", why: "Kubernetes tách configuration (tham số, file cấu hình, API resource) khỏi extension (chạy thêm chương trình, thêm service) (https://kubernetes.io/docs/concepts/extend-kubernetes/). Mỗi extension là thêm một thứ phải vận hành; đây là suy luận." },
       ],
     },
   ],
