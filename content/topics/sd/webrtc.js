@@ -2,7 +2,7 @@ BK.topic({
   id: "webrtc",
   track: "sd",
   section: "sd-core",
-  title: "WebRTC: Signaling, NAT Traversal & SFU",
+  title: "WebRTC: signaling, NAT traversal, SFU",
   goal: "Thiết kế phần kết nối cho gọi video: signaling, STUN/TURN và chọn mesh hay SFU",
   needs: ["networking"],
   tldr: {
@@ -93,8 +93,8 @@ BK.topic({
       why: "WebRTC không định nghĩa signaling (https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling). Phần này scale như mọi kết nối dài. Xem Realtime Gateway Ở Quy Mô Lớn.",
     },
     {
-      t: "**WebRTC chạy trên UDP** — chịu mất gói thay vì chờ retransmit như TCP.",
-      why: "Media realtime tới trễ thì vô dụng, nên mất một gói tốt hơn chặn mọi gói sau. Khi UDP bị chặn, client có thể nối tới TURN qua TCP hoặc TLS, còn chặng TURN tới peer luôn là UDP (https://www.rfc-editor.org/rfc/rfc8656).",
+      t: "**Media đi UDP khi có thể** — chịu mất gói thay vì chờ retransmit như TCP.",
+      why: "Suy luận: media realtime tới trễ thì vô dụng, nên mất một gói tốt hơn chặn mọi gói sau. Khi UDP bị chặn, client có thể nối tới TURN qua TCP hoặc TLS, còn chặng TURN tới peer luôn là UDP (https://www.rfc-editor.org/rfc/rfc8656).",
     },
   ],
   tips: [
