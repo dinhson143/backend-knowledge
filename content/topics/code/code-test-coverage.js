@@ -91,12 +91,12 @@ BK.topic({
       why: "Bài Code Coverage Best Practices của Google Testing Blog: đẩy con số sát 100% tạo cảm giác an toàn giả (https://testing.googleblog.com/2020/08/code-coverage-best-practices.html).",
     },
     {
-      t: "**Ngưỡng tham khảo** — 60% chấp nhận được, 75% đáng khen, 90% mẫu mực cho cả project.",
-      why: "Cùng bài viết: đó là hướng dẫn chung ở Google; họ thích đội tự chọn số hơn là áp từ trên xuống, và mục tiêu toàn project trên 90% nhiều khả năng không đáng công.",
+      t: "**Ngưỡng Google gợi ý** — 60% chấp nhận được, 75% đáng khen, 90% mẫu mực; đây là khuyến nghị, không phải chuẩn.",
+      why: "Cùng bài viết nói không có con số coverage lý tưởng và gọi đây là hướng dẫn chung ở Google. Họ tránh áp số từ trên xuống, để mỗi đội tự chọn theo nhu cầu nghiệp vụ.",
     },
     {
-      t: "**Ngưỡng cho từng commit cao hơn** — 99% là mục tiêu hợp lý, 90% là sàn tốt.",
-      why: "Cùng bài viết nêu hai số này cho per-commit coverage. Suy luận: dòng mới dễ phủ hơn code cũ vì người viết đang có ngữ cảnh và viết test cùng lúc.",
+      t: "**Ngưỡng cho từng commit cao hơn** — cùng nguồn gợi ý 99% là mục tiêu hợp lý, 90% là sàn tốt.",
+      why: "Bài viết cho rằng mục tiêu toàn project trên 90% nhiều khả năng không đáng công, còn per-commit thì 99% hợp lý. Suy luận: dòng mới dễ phủ hơn vì người viết đang có ngữ cảnh và viết test cùng lúc.",
     },
     {
       t: "**Go chỉ đo package đang test** — integration test gọi qua package khác cần `-coverpkg`.",
@@ -108,7 +108,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi \"coverage bao nhiêu là đủ\": nêu dải 60, 75, 90% toàn project, rồi nói bạn chặn trên dòng mới của PR.",
+    "Hỏi \"coverage bao nhiêu là đủ\": nêu dải 60, 75, 90% Google gợi ý, rồi nói bạn chặn trên dòng mới của PR.",
     "Khi review, mở report xem dòng nào chưa phủ trong diff thay vì chỉ nhìn phần trăm.",
   ],
   cards: [

@@ -25,8 +25,8 @@ BK.topic({
         why: "Lỗi in ra là `error[E0004]: non-exhaustive patterns: None not covered`. `_` khớp mọi giá trị mà không gán biến, và phải đứng cuối vì các nhánh xét theo thứ tự (https://doc.rust-lang.org/book/ch06-02-match.html).",
       },
       {
-        cells: ["TypeScript", "Union các type có chung một trường literal như `kind`.", "Gán vào biến `never` ở `default`.", "Kiểm đủ nhánh cần mẹo `never` này."],
-        why: "Trường chung có kiểu literal gọi là discriminant; kiểm `kind === \"circle\"` thu hẹp về `Circle`. Thêm `Triangle` mà quên nhánh thì báo \"Type 'Triangle' is not assignable to type 'never'\" (https://www.typescriptlang.org/docs/handbook/2/narrowing.html).",
+        cells: ["TypeScript", "Union các type có chung một trường literal như `kind`.", "Gán vào biến `never` ở `default`.", "Trường chung phải có kiểu literal như `\"circle\"`."],
+        why: "Trường chung đó gọi là discriminant; kiểm `kind === \"circle\"` thu hẹp về `Circle`. Thêm `Triangle` mà quên nhánh thì báo \"Type 'Triangle' is not assignable to type 'never'\" (https://www.typescriptlang.org/docs/handbook/2/narrowing.html).",
       },
       {
         cells: ["Java", "`sealed interface` liệt kê `permits`, biến thể là `record`.", "`switch` pattern trên sealed type, không cần `default`.", "Sealed từ Java 17, pattern `switch` từ Java 21."],
