@@ -86,7 +86,7 @@ BK.topic({
           ["`base-uri 'none'`", "Chặn thẻ `<base>` đổi gốc của URL tương đối."],
           {
             cells: ["`frame-ancestors 'none'`", "Không cho trang khác nhúng trang này vào `<iframe>`."],
-            why: "Chặn clickjacking: trang lạ nhúng trang của bạn trong suốt rồi lừa user bấm. Directive này thay `X-Frame-Options` và linh hoạt hơn (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).",
+            why: "Chặn clickjacking: trang lạ nhúng trang của bạn trong suốt rồi lừa user bấm. Directive này thay `X-Frame-Options` và linh hoạt hơn (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP). Xem Security Response Headers cho các header bảo mật khác.",
           },
           {
             cells: ["`require-trusted-types-for 'script'`", "Gán chuỗi thường vào sink như `innerHTML` sẽ ném `TypeError`."],
