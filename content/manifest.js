@@ -385,6 +385,7 @@
     "content/topics/cs/net-http-caching.js",
     "content/topics/cs/net-cors-cookies.js",
     "content/topics/cs/hw-text-encoding.js",
+    "content/topics/cs/hw-endianness.js",
     "content/topics/cs/pl-compile-vs-interpret.js",
     "content/topics/cs/pl-parsing-ast.js",
     "content/topics/cs/sec-crypto-primitives.js",
