@@ -51,7 +51,7 @@ BK.topic({
             why: "`instance-action` chứa hành động và thời điểm dự kiến; chưa bị đánh dấu thì trả HTTP 404. AWS khuyên kiểm mỗi 5 giây. Chọn hibernate thì không có cảnh báo hai phút vì hibernate bắt đầu ngay (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html).",
           },
           {
-            cells: ["GCP preemption notice", "Mặc định 0 giây; đặt được 120 giây khi tạo VM.", "Shutdown signal chạy shutdown script.", "Lưu trạng thái trong shutdown period."],
+            cells: ["GCP preemption notice", "Mặc định 0 giây; đặt được 120 giây khi tạo VM.", "Metadata `preempted`, rồi tín hiệu ACPI G2 Soft Off chạy shutdown script.", "Lưu trạng thái trong shutdown period."],
             why: "Shutdown period của Spot VM là best effort và tối đa 30 giây. Google khuyên đặt notice 120 giây nếu cần hơn 30 giây để xử lý (https://docs.cloud.google.com/compute/docs/instances/spot).",
           },
         ],
@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Instance dừng theo interruption behavior** — mặc định là terminate.",
-          why: "Có thể chọn stop hoặc hibernate; stop cần Spot request kiểu `persistent`, EC2 tự start lại khi có capacity cùng AZ và instance type (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/interruption-behavior.html).",
+          why: "Có thể chọn stop hoặc hibernate; stop cần Spot request kiểu `persistent` (EC2 Fleet: `maintain`), EC2 tự start lại khi có capacity cùng AZ và instance type (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/interruption-behavior.html).",
         },
       ],
     },

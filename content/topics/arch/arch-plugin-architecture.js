@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-architecture", "solid"],
   tldr: {
     t: "**Plug-in architecture**: core nhỏ định nghĩa **extension point** (hợp đồng), plug-in cài hành vi qua hợp đồng đó. Core **tìm plug-in lúc chạy** qua registry hoặc metadata, không import trực tiếp.",
-    why: "pytest là ví dụ quen thuộc: host định nghĩa hook, plug-in cài implementation, `PluginManager` gọi tất cả (https://pluggy.readthedocs.io/en/stable/). Kubernetes cũng chia hai đường: configuration chỉ đổi tham số, extension chạy thêm chương trình hoặc service tích hợp sâu (https://kubernetes.io/docs/concepts/extend-kubernetes/).",
+    why: "pytest là ví dụ quen thuộc: host định nghĩa hook, plug-in cài implementation, `PluginManager` gọi tất cả (https://pluggy.readthedocs.io/en/stable/). Kubernetes cũng chia hai đường: configuration chỉ đổi tham số, extension chạy thêm chương trình, network service hoặc cả hai (https://kubernetes.io/docs/concepts/extend-kubernetes/).",
   },
   story: {
     problem: "Mỗi định dạng export mới lại sửa một `if/elif` trong core, và mọi team phải chờ core release.",
@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Naming convention", "Module có tiền tố tên như `flask_`.", "Hệ sinh thái nhỏ, chấp nhận quét mọi module."],
-        why: "Host gọi `pkgutil.iter_modules()` rồi lọc theo tiền tố tên (https://packaging.python.org/en/latest/guides/creating-and-discovering-plugins/). Quét mọi module đã cài nên chậm và dễ bắt nhầm module trùng tiền tố.",
+        why: "Host gọi `pkgutil.iter_modules()` rồi lọc theo tiền tố tên (https://packaging.python.org/en/latest/guides/creating-and-discovering-plugins/). Lọc chỉ theo tên nên dễ bắt nhầm module khác trùng tiền tố.",
       },
       {
         cells: ["Namespace package", "Module nằm trong package con như `myapp.plugins`.", "Plug-in cùng tổ chức, chung cấu trúc thư mục."],
@@ -147,7 +147,7 @@ BK.topic({
       points: [
         { t: "**Hợp đồng quá rộng**: lộ object nội bộ của core cho plug-in thì core không refactor được nữa.", why: "Plug-in phụ thuộc mọi thứ nó chạm tới, nên phần lộ ra đều thành API công khai. Xem Module sâu & độ phức tạp." },
         { t: "**Không version hợp đồng**: đổi một tham số hook làm vỡ plug-in đã cài mà không ai báo trước.", why: "Ghi `api_version` vào hợp đồng và kiểm lúc nạp để lỗi hiện sớm, có thông báo rõ thay vì hỏng lúc chạy. Đây là cách làm suy luận, không phải chuẩn của một công cụ cụ thể." },
-        { t: "**Phụ thuộc thứ tự gọi ngầm**: plug-in giả định chạy trước hoặc sau plug-in khác.", why: "pluggy gọi theo thứ tự LIFO của lúc đăng ký, nên đổi thứ tự import là đổi kết quả (https://pluggy.readthedocs.io/en/stable/)." },
+        { t: "**Phụ thuộc thứ tự gọi ngầm**: plug-in giả định chạy trước hoặc sau plug-in khác.", why: "pluggy gọi theo thứ tự LIFO của lúc đăng ký, trừ hook đánh dấu `tryfirst` hoặc `trylast`; đổi thứ tự đăng ký là đổi thứ tự gọi (https://pluggy.readthedocs.io/en/stable/)." },
         { t: "**Plug-in thay cho cấu hình**: tham số có sẵn đủ dùng thì không cần extension.", why: "Kubernetes tách configuration (tham số, file cấu hình, API resource) khỏi extension (chạy thêm chương trình, thêm service) (https://kubernetes.io/docs/concepts/extend-kubernetes/). Mỗi extension là thêm một thứ phải vận hành; đây là suy luận." },
       ],
     },
