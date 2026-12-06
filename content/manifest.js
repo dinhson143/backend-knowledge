@@ -401,6 +401,7 @@
     "content/topics/cs/conc-monitor-rwlock.js",
     "content/topics/cs/conc-thread-safe-collections.js",
     "content/topics/cs/conc-producer-consumer.js",
+    "content/topics/cs/conc-barrier-latch.js",
     "content/topics/cs/conc-parallelism-amdahl.js",
     "content/topics/cs/conc-classic-problems.js",
     "content/topics/cs/conc-testing-debugging.js",
