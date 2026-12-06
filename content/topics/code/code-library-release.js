@@ -124,7 +124,7 @@ BK.topic({
           },
           {
             cells: ["Yank trên PyPI", "Installer bỏ qua bản bị yank khi có bản khác thoả yêu cầu.", "Có, khi pin đúng bản đó; yank gỡ lại được."],
-            why: "PEP 592 gợi ý chỉ dùng file bị yank khi nó là bản duy nhất khớp pin `==` hoặc `===`, hoặc khi lockfile chỉ định, và phải cảnh báo người dùng (https://peps.python.org/pep-0592/).",
+            why: "PEP 592 gợi ý hai cách: chỉ dùng file bị yank khi nó là file duy nhất khớp pin `==` hoặc `===`, hoặc khớp đúng lockfile chỉ định. Installer nên cảnh báo khi cài file bị yank (https://peps.python.org/pep-0592/).",
           },
         ],
       },

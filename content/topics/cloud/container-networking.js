@@ -7,7 +7,7 @@ BK.topic({
   needs: ["container-basics", "net-ip-subnet-nat"],
   tldr: {
     t: "Container gọi nhau qua **user-defined network** bằng tên service và container port. Chỉ **publish** (`-p`) port cần mở ra ngoài host, và bind `127.0.0.1` khi chỉ máy host dùng.",
-    why: "Trên network tự tạo, Docker có DNS nội bộ ở `127.0.0.11` để đổi tên container thành IP (https://docs.docker.com/engine/network/). Mặc định Docker publish port lên mọi địa chỉ của host, kể cả `0.0.0.0` (https://docs.docker.com/engine/network/port-publishing/).",
+    why: "Trên network tự tạo, Docker có DNS nội bộ ở `127.0.0.11` để đổi tên container thành IP (https://docs.docker.com/engine/network/). Mặc định Docker publish port lên mọi địa chỉ của host, tức `0.0.0.0` và `[::]` (https://docs.docker.com/engine/network/port-publishing/).",
   },
   story: {
     problem: "App gọi `localhost:5432` mà không thấy database, còn port Redis publish để debug lại lộ ra internet.",

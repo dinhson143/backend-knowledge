@@ -50,7 +50,7 @@ BK.topic({
         rows: [
           {
             cells: ["Security", "Log Archive giữ log bất biến; Security Tooling chạy công cụ bảo mật chung."],
-            why: "Security Tooling vận hành dịch vụ bảo mật, giám sát các account, tự động hoá cảnh báo và phản ứng (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html). Log Archive nhận mọi log bảo mật, phải bất biến và chỉ truy cập qua cơ chế tự động có giám sát (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/log-archive.html). Với Security Lake, người dùng truy vấn qua Security Tooling, không đọc thẳng ở Log Archive.",
+            why: "Security Tooling vận hành dịch vụ bảo mật, giám sát các account, tự động hoá cảnh báo và phản ứng (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html). Log Archive nhận mọi log bảo mật, phải bất biến và chỉ truy cập qua cơ chế tự động có giám sát (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/log-archive.html).",
           },
           {
             cells: ["Infrastructure", "Mạng và dịch vụ hạ tầng dùng chung cho cả tổ chức."],
@@ -106,7 +106,7 @@ BK.topic({
         },
         {
           t: "**Giao quản trị dịch vụ cho delegated administrator** thay vì làm mọi việc ở management account.",
-          why: "Nhóm làm việc trong account của họ mà không cần quyền vào management account. Lưu ý SCP vẫn áp lên account được giao quyền (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html).",
+          why: "Nhóm làm việc trong account của họ mà không cần quyền vào management account (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html). Lưu ý SCP vẫn áp lên member account được giao quyền delegated administrator (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).",
         },
         {
           t: "**Control Tower dựng landing zone** — môi trường nhiều account có sẵn OU, control và Account Factory cấp account mới.",
