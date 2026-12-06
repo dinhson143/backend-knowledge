@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Mã lỗi / giá trị đặc biệt", "C (`-1`, `errno`), trả `None`", "Đơn giản, không tốn chi phí", "Dễ quên kiểm; `None` nổ ở xa"],
-        why: "`None` lan đi rồi nổ thành `AttributeError` ở hàm khác, xa nguyên nhân.",
+        why: "`None` lan đi rồi nổ thành `AttributeError` ở hàm khác, xa nguyên nhân. Xem Null, Option & Result.",
       },
     ],
   },

@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["**Dự án / bug khó nhất**", "Kỹ thuật sâu, tiếp cận có hệ thống", "Chuyện mạnh nhất, có quyết định, số liệu", "Kể dài hệ thống, ít suy luận"],
-        why: "Đây là cửa vào `beh-project-deep-dive`. Với bug, cách thu hẹp (log, trace, tái hiện, chia đôi) quan trọng hơn con bug.",
+        why: "Đây là cửa vào `beh-project-deep-dive`. Với bug, cách thu hẹp (log, trace, tái hiện, chia đôi) quan trọng hơn con bug. Mạch kể đầy đủ: xem Kể chuyện bug khó & kiên trì.",
       },
       {
         cells: ["**Deadline / ưu tiên / áp lực**", "Cắt phạm vi, báo sớm, trade-off chủ động", "Chọn giữa chất lượng và thời hạn", "Chỉ trả lời “tôi làm thêm giờ”"],

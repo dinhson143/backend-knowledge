@@ -75,7 +75,7 @@ BK.topic({
     },
     {
       t: "**Trace mọi sự kiện scheduler rất đắt**; tóm tắt trong kernel bằng eBPF và chạy ngắn trước.",
-      why: "Context switch có thể lên hàng triệu sự kiện mỗi giây, mỗi sự kiện cộng thêm overhead. Đo ảnh hưởng lên throughput và latency trước khi chạy lâu (https://www.brendangregg.com/offcpuanalysis.html).",
+      why: "Context switch có thể lên hàng triệu sự kiện mỗi giây, mỗi sự kiện cộng thêm overhead. Đo ảnh hưởng lên throughput và latency trước khi chạy lâu (https://www.brendangregg.com/offcpuanalysis.html). Xem eBPF cho Observability.",
     },
     {
       t: "**Go `block` và `mutex` profile tắt mặc định**; bật bằng `runtime.SetBlockProfileRate` và `runtime.SetMutexProfileFraction`.",

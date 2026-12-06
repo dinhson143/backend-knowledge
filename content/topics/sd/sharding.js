@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**So sánh** — đối chiếu dữ liệu nguồn với đích.",
-          why: "Vitess dùng VDiff cho bước này.",
+          why: "Vitess dùng VDiff cho bước này. Chuyển sang một kho khác hẳn, kèm CDC và rollback: xem Migrate dữ liệu sang kho mới.",
         },
         {
           t: "**Chuyển read** — đưa lượt đọc sang shard mới trước.",

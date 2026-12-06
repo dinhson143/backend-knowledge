@@ -68,7 +68,7 @@ BK.topic({
   points: [
     {
       t: "**Chi phí là một NFR**: chọn service, cỡ instance, mô hình giá đều đổi unit cost của workload.",
-      why: "Trụ cột cost optimization của Well-Architected có nhóm \"Cost-efficient resources\": đánh giá chi phí khi chọn service, chọn đúng loại, cỡ, số lượng tài nguyên và chọn mô hình giá (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html).",
+      why: "Trụ cột cost optimization của Well-Architected có nhóm \"Cost-efficient resources\": đánh giá chi phí khi chọn service, chọn đúng loại, cỡ, số lượng tài nguyên và chọn mô hình giá (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html). Xem Spot Instance & Interruption.",
     },
     {
       t: "**Tài nguyên mồ côi** như volume, snapshot cũ, môi trường test quên tắt là nguồn lãng phí hay gặp.",

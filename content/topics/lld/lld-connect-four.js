@@ -198,7 +198,7 @@ BK.topic({
           },
           {
             cells: ["Undo nước đi", "Stack lịch sử `(row, col)` trong `Game`, thêm `Board.clear(row, col)`.", "`Game`, `Board`; luật thắng giữ nguyên."],
-            why: "Undo trả lại lượt và đặt state về IN_PROGRESS nếu ván vừa kết thúc. Muốn undo và redo nhiều loại thao tác thì dùng Command: mỗi nước là object có `execute()` và `undo()`, tự lưu state trước đó.",
+            why: "Undo trả lại lượt và đặt state về IN_PROGRESS nếu ván vừa kết thúc. Muốn undo và redo nhiều loại thao tác thì dùng Command: mỗi nước là object có `execute()` và `undo()`, tự lưu state trước đó. Xem Undo/Redo với Command Pattern.",
           },
           {
             cells: ["Chơi với máy", "Interface `MoveStrategy.choose(board)`; bot là Player có strategy.", "Thêm class bot; `Game` chỉ nhận cột."],

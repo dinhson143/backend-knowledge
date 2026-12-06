@@ -54,7 +54,7 @@ BK.topic({
         },
         {
           t: "**Chạy CI của release branch** rồi phát hành bản patch.",
-          why: "Code nền của release branch khác trunk nên bản sửa qua CI trunk vẫn có thể hỏng ở đây (https://trunkbaseddevelopment.com/branch-for-release/). SemVer tăng PATCH cho bản sửa lỗi tương thích ngược (https://semver.org/).",
+          why: "Code nền của release branch khác trunk nên bản sửa qua CI trunk vẫn có thể hỏng ở đây (https://trunkbaseddevelopment.com/branch-for-release/). SemVer tăng PATCH cho bản sửa lỗi tương thích ngược (https://semver.org/). Changelog và lộ trình bỏ API: xem Library Release & Deprecation.",
         },
         {
           t: "**Gắn tag rồi mới xoá nhánh** khi bản đó thôi chạy trên production.",
