@@ -38,7 +38,7 @@ BK.topic({
       points: [
         {
           t: "**Client chọn biến thể** — trình duyệt chọn URL theo `srcset`, `sizes` hoặc `<picture>`.",
-          why: "`srcset` liệt kê nhiều độ rộng, `sizes` cho biết ảnh chiếm bao nhiêu màn hình, trình duyệt tự chọn file nhỏ nhất đủ nét (https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images). `<picture>` với `<source type=\"image/avif\">` cho trình duyệt bỏ qua định dạng nó không đọc được.",
+          why: "`srcset` liệt kê nhiều độ rộng, `sizes` cho biết ảnh chiếm bao nhiêu màn hình, trình duyệt tự chọn file nhỏ nhất đủ nét (https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images). `<picture>` kèm `<source type=\"image/avif\">` và `<img>` JPEG cho trình duyệt có đường fallback (https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types).",
         },
         {
           t: "**CDN tra cache** — key gồm ảnh nguồn và tham số biến đổi; hit thì trả từ edge.",
@@ -46,7 +46,7 @@ BK.topic({
         },
         {
           t: "**Miss thì gọi service resize** — service kiểm tham số hoặc chữ ký URL rồi tải bản gốc.",
-          why: "Giải pháp của AWS có request signing để chặn URL tự chế (https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/solution-overview.html). Bản chạy trên Lambda nhận ảnh tới 6 MB, bản chạy trên ECS tới 100 MB (https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/architecture-overview.html).",
+          why: "Giải pháp của AWS có tính năng request signing (https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/solution-overview.html); dùng nó để từ chối URL không do server ký là suy luận về mục đích. Bản chạy trên Lambda nhận ảnh tới 6 MB, bản chạy trên ECS tới 100 MB (https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/architecture-overview.html).",
         },
         {
           t: "**Decode, resize, encode** — giữ tỉ lệ, không phóng to, nén theo quality đã chọn.",
@@ -105,7 +105,7 @@ BK.topic({
         },
         {
           t: "**Xử lý EXIF** — xoay ảnh theo orientation, rồi bỏ metadata như toạ độ GPS trước khi phục vụ.",
-          why: "`ImageOps.exif_transpose` xoay ảnh theo tag Orientation khác 1 rồi xoá tag đó (https://pillow.readthedocs.io/en/stable/reference/ImageOps.html). Không xoay thì ảnh từ điện thoại có thể hiện nằm ngang sau khi metadata bị bỏ.",
+          why: "`ImageOps.exif_transpose` xoay ảnh theo tag Orientation khác 1 rồi xoá tag đó (https://pillow.readthedocs.io/en/stable/reference/ImageOps.html). Bỏ metadata mà không xoay trước thì ảnh có thể hiện sai hướng; đây là suy luận từ việc hướng hiển thị nằm trong tag Orientation.",
         },
       ],
     },
