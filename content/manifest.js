@@ -597,6 +597,7 @@
     "content/problems/metrics-monitoring.js",
     "content/problems/typeahead.js",
     "content/problems/distributed-queue.js",
+    "content/problems/feature-flag-service.js",
     "content/sims/cache-aside.js",
     "content/sims/cache-write.js",
     "content/sims/stampede.js",
