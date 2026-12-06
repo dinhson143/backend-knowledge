@@ -327,6 +327,7 @@
     "content/topics/arch/dev-methods.js",
     "content/topics/arch/arch-coupling-cohesion.js",
     "content/topics/arch/arch-monorepo-polyrepo.js",
+    "content/topics/arch/arch-service-granularity.js",
     "content/topics/arch/arch-ddd-tactical.js",
     "content/topics/arch/arch-plugin-architecture.js",
     "content/topics/arch/arch-characteristics.js",
