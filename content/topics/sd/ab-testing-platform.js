@@ -33,8 +33,8 @@ BK.topic({
           why: "Phân tích chỉ tính user có exposure. Mất exposure nhiều hơn ở một nhóm, ví dụ trang chuyển đi trước khi SDK kịp gửi event, là một nguyên nhân gây SRM (https://developer.harness.io/feature-management-experimentation/use-fme/experimentation/experiment-results/analyzing-experiment-results/sample-ratio-check).",
         },
         {
-          t: "**Kiểm SRM trước** — so số user mỗi nhóm với tỉ lệ thiết kế bằng chi-square; p dưới 0,001 thì không đọc kết quả.",
-          why: "Harness dùng chi-square goodness of fit và ngưỡng 0,001 thay vì 0,05 để ít báo nhầm; vẫn còn 1 trên 1000 khả năng báo SRM giả. Khi có SRM thì không cần chờ hết thời gian chạy, vì kết quả đã không đáng tin (https://developer.harness.io/feature-management-experimentation/use-fme/experimentation/experiment-results/analyzing-experiment-results/sample-ratio-check).",
+          t: "**Kiểm SRM trước** — so số user mỗi nhóm với tỉ lệ thiết kế bằng chi-square; p dưới ngưỡng đã chọn thì không đọc kết quả.",
+          why: "Ngưỡng là lựa chọn của từng nền tảng: Harness dùng chi-square goodness of fit với 0,001 thay vì 0,05 để ít báo nhầm, vẫn còn 1 trên 1000 khả năng báo SRM giả. Khi có SRM thì không cần chờ hết thời gian chạy, vì kết quả đã không đáng tin (https://developer.harness.io/feature-management-experimentation/use-fme/experimentation/experiment-results/analyzing-experiment-results/sample-ratio-check).",
         },
         {
           t: "**Kiểm định metric** — so hai nhóm bằng t-test hai mẫu, đọc khoảng tin cậy của mức chênh chứ không chỉ p-value.",
@@ -129,7 +129,7 @@ BK.topic({
     ],
     [
       "Thử nghiệm 50/50 ra 50.000 và 48.800 user. Đọc kết quả được không?",
-      "Không. Chi-square bằng 14,57, vượt ngưỡng 10,828 (p < 0,001): có SRM, phải tìm nguyên nhân trước.",
+      "Không. Chi-square bằng 14,57, vượt 10,828 (p < 0,001, ngưỡng Harness dùng): có SRM, phải tìm nguyên nhân trước.",
     ],
     [
       "Peeking làm hỏng kết quả thế nào?",

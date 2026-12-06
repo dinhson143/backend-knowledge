@@ -7,7 +7,7 @@ BK.topic({
   needs: ["blob", "erasure-coding-durability", "consistent-hashing"],
   tldr: {
     t: "Object store kiểu S3 tách **metadata service** (bucket, key sang vị trí byte) khỏi **data node** giữ byte. Chỗ đặt byte tính bằng hash; **strong read-after-write** đến từ điểm commit nguyên tử của từng object.",
-    why: "S3 giữ metadata của từng object trong một subsystem riêng nằm trên đường GET, PUT, DELETE và phục vụ LIST, HEAD (https://www.allthingsdistributed.com/2021/04/s3-strong-consistency.html). Ceph tính vị trí object bằng hash và CRUSH thay vì tra bảng (https://docs.ceph.com/en/latest/architecture/dynamic-cluster-management/).",
+    why: "S3 cam kết GET hay LIST bắt đầu sau một PUT thành công trả dữ liệu mới, kể cả khi ghi đè hay DELETE (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel). Ceph tính vị trí object bằng hash và CRUSH thay vì tra bảng (https://docs.ceph.com/en/latest/architecture/dynamic-cluster-management/).",
   },
   story: {
     problem: "Hàng tỷ object trên nghìn đĩa hỏng dần: không máy nào giữ nổi bảng vị trí, mà client vẫn đòi đọc ngay bản vừa ghi.",
@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Metadata service", "Index (bucket, key, version) sang kích thước, ETag và vị trí byte.", "Shard index theo bucket; tách shard khi đầy."],
-            why: "Bucket index của RGW nằm trong omap; một RADOS object chỉ giữ thực tế khoảng 100.000 entry nên index được shard (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Dynamic resharding tự thêm shard, mặc định tối đa 1999; lúc reshard ghi có thể bị chặn một lúc, đọc thì không (https://docs.ceph.com/en/latest/radosgw/dynamicresharding/).",
+            why: "Bucket index của RGW nằm trong omap; omap của một RADOS object có giới hạn thực tế 100.000 entry, và shard còn tăng song song khi ghi (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Dynamic resharding tự thêm shard, mặc định tối đa 1999; lúc reshard ghi có thể bị chặn một lúc, đọc thì không (https://docs.ceph.com/en/latest/radosgw/dynamicresharding/).",
           },
           {
             cells: ["Data node", "Byte của object, chép nhiều bản hoặc erasure coding.", "Thêm node vào cluster map; CRUSH tính lại chỗ đặt."],
@@ -85,7 +85,7 @@ BK.topic({
   points: [
     {
       t: "**Cache metadata phải coherent** — chỉ phục vụ từ cache khi biết giá trị chưa cũ, nếu không thì đọc tầng lưu bền.",
-      why: "S3 trước đây có lúc trả bản cũ vì ghi đi qua một phần cache còn đọc hỏi phần khác. Bản strong consistency thêm cache coherence protocol và một witness được báo mỗi lần object đổi (https://www.allthingsdistributed.com/2021/04/s3-strong-consistency.html).",
+      why: "AWS docs chỉ nêu hợp đồng, không nêu cơ chế. Theo blog của CTO Amazon, S3 trước đây trả bản cũ vì ghi đi qua một phần cache còn đọc hỏi phần khác. Bản mới thêm cache coherence protocol và một witness được báo mỗi lần object đổi (https://www.allthingsdistributed.com/2021/04/s3-strong-consistency.html).",
     },
     {
       t: "**Ghi đồng thời: bản sau thắng** — hai PUT cùng key không có lock; tránh ghi đè bằng conditional write.",
@@ -114,7 +114,7 @@ BK.topic({
     ],
     [
       "Vì sao bucket index phải shard?",
-      "Một bucket có thể có hàng triệu key, mà một RADOS object chỉ giữ thực tế khoảng 100.000 entry omap.",
+      "Một bucket có thể có hàng triệu key, mà omap của một RADOS object có giới hạn thực tế 100.000 entry.",
     ],
   ],
 });
