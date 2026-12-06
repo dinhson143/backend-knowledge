@@ -199,6 +199,7 @@
     "content/topics/sd/dist-failure-models.js",
     "content/topics/sd/linearizability.js",
     "content/topics/sd/crdt-conflict-resolution.js",
+    "content/topics/sd/distributed-snapshot.js",
     "content/topics/sd/gossip-failure-detection.js",
     "content/topics/sd/anti-entropy-repair.js",
     "content/topics/sd/time-ordering.js",
