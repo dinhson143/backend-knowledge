@@ -6,7 +6,7 @@ BK.problem({
   topics: ["consistent-hashing", "replication", "cap", "anti-entropy-repair", "gossip-failure-detection", "storage-engines", "crdt-conflict-resolution", "cassandra"],
   fr: [
     "`PUT`, `GET`, `DELETE` theo key; value là blob nhỏ, không có truy vấn theo range hay index phụ",
-    "Mỗi request chọn mức nhất quán: chờ 1, đa số hay tất cả replica",
+    "Mỗi request chọn consistency level: chờ 1, đa số hay tất cả replica",
     "Ghi vẫn được nhận khi một node chết hoặc mạng chập chờn",
     "Thêm hoặc bớt node khi đang chạy, dữ liệu tự chia lại",
     "Replica lệch nhau tự hội tụ về cùng một giá trị",
@@ -17,8 +17,8 @@ BK.problem({
       why: "Khác cache, kho này là nguồn sự thật nên không có DB phía sau để nạp lại. Độ bền đến từ W bản ghi trên các máy khác nhau, không từ một đĩa.",
     },
     {
-      t: "Ưu tiên availability: node chết hay mạng chia đôi thì vẫn đọc ghi được",
-      why: "Dynamo đặt mục tiêu \"always writeable\": không từ chối ghi vì lỗi hay ghi đồng thời, đổi lại chấp nhận đọc bản cũ trong chốc lát (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Xem CAP & Consistency Models.",
+      t: "Một node hay cả một rack chết, đọc ghi ở mức `QUORUM` vẫn thành công",
+      why: "Ba replica ở ba rack nên mất một rack vẫn còn hai trên ba. Cần ghi được cả khi mất đa số thì chọn mức thấp hơn hoặc sloppy quorum như Dynamo, vốn đặt mục tiêu \"always writeable\" và chấp nhận đọc bản cũ (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Xem CAP & Consistency Models.",
     },
     {
       t: "p99.9 dưới vài trăm ms cho cả đọc và ghi",
@@ -40,7 +40,7 @@ BK.problem({
     "PUT /kv/{key}?cl=QUORUM body=value → 200 { timestamp }",
     "GET /kv/{key}?cl=QUORUM → 200 { value, timestamp } | 404",
     "DELETE /kv/{key}?cl=QUORUM → 200 (ghi tombstone)",
-    "Lỗi `UNAVAILABLE` khi không đủ replica sống để đạt mức nhất quán đã chọn",
+    "Lỗi `UNAVAILABLE` khi không đủ replica sống để đạt consistency level đã chọn",
     "Admin: thêm node (bootstrap), rút node (decommission), chạy repair theo token range",
   ],
   hldWhy: [
@@ -69,6 +69,7 @@ BK.problem({
       ["coord", "a"],
       ["coord", "b"],
       ["coord", "c"],
+      ["a", "b"],
       ["repair", "a"],
       ["repair", "b"],
       ["repair", "c"],
@@ -196,7 +197,7 @@ BK.problem({
       why: {
         bad: "W = N thì một replica chết là mọi ghi vào key đó lỗi. R = W = 1 thì tập đọc và tập ghi có thể không chung node nào, nên đọc thấy bản cũ.",
         good: "R + W > N cho hệ giống quorum, và (3,2,2) là cấu hình phổ biến của Dynamo (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Cassandra gọi đó là `QUORUM`: đa số n/2 + 1 replica (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). Nhưng hai trên ba replica chết thì key mất quorum.",
-        great: "Dynamo đọc ghi trên N node khoẻ đầu tiên của preference list; node thay thế giữ bản kèm hint và trả lại khi node gốc sống lại (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận từ đó: lúc có node thay thế, tập đọc và tập ghi có thể không chung node nào, nên R + W > N không còn bảo đảm đọc bản mới. Cassandra không làm vậy: ghi luôn gửi tới đúng các replica, và hint chỉ được tính đủ ở mức `ANY` (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
+        great: "Dynamo đọc ghi trên N node khoẻ đầu tiên của preference list; node thay thế giữ bản kèm hint và trả lại khi node gốc sống lại (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận từ đó: lúc có node thay thế, tập đọc và tập ghi có thể không chung node nào, nên R + W > N không còn bảo đảm đọc bản mới. Cassandra ghi rằng ghi luôn gửi tới mọi replica, và chỉ mức `ANY` mới cho phép một hint đã lưu thay cho replica trả lời (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
       },
     },
     {
@@ -252,11 +253,11 @@ BK.problem({
         },
         {
           t: "Mọi node biết ring qua gossip nên gửi thẳng tới replica, không qua hop định tuyến.",
-          why: "Dynamo gọi mình là zero-hop DHT vì định tuyến nhiều hop làm tăng latency ở phân vị cao (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Seed node giúp các node mới gia nhập không tạo ra hai ring tách biệt.",
+          why: "Dynamo gọi mình là zero-hop DHT vì định tuyến nhiều hop làm tăng latency ở percentile cao (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Seed node giúp các node mới gia nhập không tạo ra hai ring tách biệt.",
         },
         {
           t: "Bloom filter và compaction giữ số SSTable mỗi lần đọc phải chạm ở mức nhỏ.",
-          why: "Không compaction thì số file tăng mãi. Cassandra khuyên leveled compaction cho tải đọc nhiều hoặc cập nhật, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
+          why: "Không compaction thì số file tăng mãi. Mặc định là size-tiered (STCS); leveled (LCS) tối ưu cho tải đọc nhiều hoặc cập nhật, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
         },
       ],
     },
@@ -293,6 +294,10 @@ BK.problem({
         {
           t: "Đồng bộ đồng hồ mọi node và client sinh timestamp, theo dõi độ lệch.",
           why: "Suy luận từ LWW: ghi mang timestamp từ đồng hồ chạy nhanh sẽ thắng mọi ghi thật sự đến sau nó. Cần giữ đúng nhân quả thì dùng vector clock hoặc CRDT. Xem Conflict Resolution & CRDT.",
+        },
+        {
+          t: "Chỉ cho node trong cụm nói chuyện với nhau; client đi qua xác thực và mã hoá.",
+          why: "Dynamo giả định mọi node nằm trong một miền quản trị và đều đáng tin, nên giao thức gossip, hint và repair không tự kiểm tra ai gửi (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận: một máy lạ vào được mạng nội bộ là ghi được dữ liệu, nên ranh giới mạng phải chặn trước.",
         },
         {
           t: "Metric chính: p99.9 đọc ghi, số hint đang chờ, tuổi lần repair cuối, đĩa trống cho compaction.",
