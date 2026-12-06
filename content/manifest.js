@@ -305,6 +305,7 @@
     "content/topics/dsa/dsa-heap-topk.js",
     "content/topics/dsa/algo.js",
     "content/topics/dsa/dsa-trees.js",
+    "content/topics/dsa/dsa-tree-construction.js",
     "content/topics/dsa/dsa-trie.js",
     "content/topics/dsa/dsa-range-trees.js",
     "content/topics/dsa/dsa-two-pointers.js",
