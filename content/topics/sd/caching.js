@@ -43,7 +43,7 @@ BK.topic({
           },
           {
             cells: ["Eviction", "Khi RAM đầy, cache bỏ bớt mục theo LRU, LFU hoặc FIFO."],
-            why: "LRU bỏ mục lâu chưa dùng (phổ biến nhất), LFU bỏ mục ít dùng, FIFO bỏ mục vào trước. Chọn dung lượng để ít phải evict: xem Định cỡ cache: working set & hit ratio.",
+            why: "LRU bỏ mục lâu chưa dùng (phổ biến nhất), LFU bỏ mục ít dùng, FIFO bỏ mục vào trước. Chọn dung lượng để ít phải evict: xem Định cỡ cache: working set & hit ratio. Chọn policy và chống scan: xem Cache Eviction: LRU, LFU, TinyLFU.",
           },
         ],
       },

@@ -56,6 +56,7 @@
     "content/topics/sd/dist-lock.js",
     "content/topics/sd/dist-cache.js",
     "content/topics/sd/cache-sizing.js",
+    "content/topics/sd/cache-eviction-policies.js",
     "content/topics/sd/cdn-cache-ops.js",
     "content/topics/sd/cache-warming-refresh.js",
     "content/topics/sd/lb-gateway-cdn.js",
