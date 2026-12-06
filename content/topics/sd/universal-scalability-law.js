@@ -62,7 +62,7 @@ BK.topic({
       points: [
         {
           t: "**Đo nhiều mức tải** — load test ở ít nhất sáu mức N, ghi throughput ổn định mỗi mức.",
-          why: "Trang USL khuyên có ít nhất nửa tá điểm dữ liệu (https://www.perfdynamics.com/Manifesto/USLscalability.html). N có thể là số node, số thread hoặc số user ảo, miễn cố định các yếu tố khác. Xem Load testing.",
+          why: "Trang USL khuyên có ít nhất nửa tá điểm dữ liệu (https://www.perfdynamics.com/Manifesto/USLscalability.html). Suy luận: N có thể là số node, số thread hoặc số user ảo, miễn cố định các yếu tố khác. Xem Load testing.",
         },
         {
           t: "**Fit α, β, γ** bằng hồi quy phi tuyến, không ép đường cong đi qua mọi điểm.",
@@ -116,7 +116,7 @@ BK.topic({
   ],
   cards: [
     ["Contention và coherency khác nhau thế nào trong USL?", "Contention là chờ tài nguyên chung, làm throughput đi ngang. Coherency là đồng bộ giữa các node, tăng theo N² và làm throughput đi xuống."],
-    ["Công thức điểm đỉnh N* của USL?", "N* = √((1 − α)/β). Không có β thì không có đỉnh, chỉ có trần 1/α."],
+    ["Vì sao không có β thì USL không có điểm đỉnh?", "N* = √((1 − α)/β) tiến ra vô hạn khi β = 0; còn contention chỉ kéo throughput đi ngang về trần 1/α."],
     ["Vì sao Amdahl không giải thích được cụm 32 node chậm hơn 16 node?", "Amdahl chỉ có phần tuần tự nên throughput không bao giờ giảm. Giảm thật là do coherency, số hạng β mà USL thêm vào."],
   ],
 });
