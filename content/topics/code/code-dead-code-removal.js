@@ -50,11 +50,11 @@ BK.topic({
         },
         {
           t: "**Đo ở runtime** — gắn bộ đếm hoặc log lên nhánh nghi ngờ, chờ đủ chu kỳ và xem bằng không.",
-          why: "Bằng không trên dashboard là bằng chứng mạnh hơn \"grep không thấy\". Đoạn Power Peg của Knight bị bỏ dùng từ 2003 vẫn gọi được năm 2012 (https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf); xem Feature flag trong vận hành.",
+          why: "Bằng không trên dashboard là bằng chứng mạnh hơn \"grep không thấy\", vì runtime thấy cả lời gọi qua tên mà grep bỏ sót. Code bỏ dùng nhưng vẫn gọi được từng gây sự cố thật; xem Feature flag trong vận hành.",
         },
         {
           t: "**Đánh dấu deprecated** — dùng dấu máy đọc được, ghi bản thay thế và hạn xoá.",
-          why: "Python 3.13 có `@warnings.deprecated`: phát `DeprecationWarning` lúc gọi và type checker báo ở chỗ dùng (https://docs.python.org/3/library/warnings.html). Go dùng đoạn doc comment bắt đầu `Deprecated:`, staticcheck SA1019 báo chỗ dùng (https://go.dev/wiki/Deprecated). Java có `@Deprecated(since, forRemoval = true)`.",
+          why: "Python 3.13 có `@warnings.deprecated`: phát `DeprecationWarning` lúc gọi và type checker báo ở chỗ dùng (https://docs.python.org/3/library/warnings.html). Go dùng đoạn doc comment bắt đầu `Deprecated:`, staticcheck SA1019 báo chỗ dùng (https://go.dev/wiki/Deprecated). Java có `@Deprecated(since = ..., forRemoval = true)` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Deprecated.html).",
         },
         {
           t: "**Chuyển caller có hạn** — có owner, có ngày; caller không tự chuyển thì owner chuyển hộ.",
@@ -67,6 +67,27 @@ BK.topic({
         {
           t: "**Xoá trong commit riêng** — chỉ xoá, không kèm đổi hành vi; theo dõi lỗi sau deploy để revert nhanh.",
           why: "Commit chỉ xoá thì revert sạch nếu sót một caller. Tách thay đổi cấu trúc khỏi đổi hành vi giống luật của refactoring; xem Refactoring & Code Smell.",
+        },
+      ],
+    },
+    {
+      title: "Nguyên tắc khi xoá",
+      points: [
+        {
+          t: "**Không comment code thay vì xoá** — git đã giữ lịch sử; code bị comment chỉ thêm nhiễu khi đọc.",
+          why: "Code bị comment không được compile, test hay refactor cùng phần còn lại, nên khi bỏ comment ra nó thường đã sai. Đây là quy ước thực hành, không phải luật công cụ.",
+        },
+        {
+          t: "**Cảnh báo làm được, đúng lúc** — nói rõ thay bằng gì, hiện khi người dùng đang sửa chỗ đó.",
+          why: "SWE book gọi hai tính chất này là actionable và relevant; cảnh báo quá nhiều gây alert fatigue nên người ta bỏ qua tất cả (https://abseil.io/resources/swe-book/html/ch15.html).",
+        },
+        {
+          t: "**Hyrum's law** — càng nhiều người dùng, càng nhiều người phụ thuộc vào cả hành vi không được hứa.",
+          why: "SWE book dùng luật này để giải thích vì sao gỡ hệ thống cũ khó: code của caller \"tình cờ chạy\" chứ không được đảm bảo. Vì vậy đo runtime trước khi xoá, kể cả khi chữ ký hàm trông như không ai dùng.",
+        },
+        {
+          t: "**Xoá cả phần đi kèm** — test, config, flag, metric, migration dở và tài liệu của code đã bỏ.",
+          why: "Test của code đã chết vẫn chạy trong CI và vẫn phải sửa khi đổi kiểu dùng chung. Flag còn lại có thể bị dùng lại với nghĩa mới; xem Feature flag trong vận hành.",
         },
       ],
     },
@@ -106,24 +127,6 @@ BK.topic({
           ["print(dict(CALLS))", "In `{'price_v1': 1}`: lần gọi bị chặn không được đếm."],
         ],
       },
-    },
-  ],
-  points: [
-    {
-      t: "**Không comment code thay vì xoá** — git đã giữ lịch sử; code bị comment chỉ thêm nhiễu khi đọc.",
-      why: "Code bị comment không được compile, test hay refactor cùng phần còn lại, nên khi bỏ comment ra nó thường đã sai. Đây là quy ước thực hành, không phải luật công cụ.",
-    },
-    {
-      t: "**Cảnh báo làm được, đúng lúc** — nói rõ thay bằng gì, hiện khi người dùng đang sửa chỗ đó.",
-      why: "SWE book gọi hai tính chất này là actionable và relevant; cảnh báo quá nhiều gây alert fatigue nên người ta bỏ qua tất cả (https://abseil.io/resources/swe-book/html/ch15.html).",
-    },
-    {
-      t: "**Hyrum's law** — đủ nhiều người dùng thì mọi hành vi quan sát được, kể cả hành vi tình cờ, đều có người phụ thuộc.",
-      why: "SWE book dùng luật này để giải thích vì sao gỡ hệ thống cũ khó: code của caller \"tình cờ chạy\" chứ không được đảm bảo. Vì vậy đo runtime trước khi xoá, kể cả khi chữ ký hàm trông như không ai dùng.",
-    },
-    {
-      t: "**Xoá cả phần đi kèm** — test, config, flag, metric, migration dở và tài liệu của code đã bỏ.",
-      why: "Test của code đã chết vẫn chạy trong CI và vẫn phải sửa khi đổi kiểu dùng chung. Flag còn lại có thể bị dùng lại với nghĩa mới; xem Feature flag trong vận hành.",
     },
   ],
   tips: [

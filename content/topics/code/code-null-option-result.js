@@ -13,8 +13,8 @@ BK.topic({
     why: "Rust không có null; `Option<T>` và `T` là hai kiểu khác nhau nên không dùng nhầm được (https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html). Người tạo ra null reference, Tony Hoare, gọi nó là \"billion-dollar mistake\" trong bài nói năm 2009.",
   },
   story: {
-    problem: "`find_user` trả `None` khi không thấy; ba tầng sau một hàm gọi `.email` và nổ lúc 2 giờ sáng.",
-    idea: "Khai `-> User | None` và bật type checker; mọi chỗ dùng phải kiểm `None` trước khi qua CI.",
+    problem: "Service Kotlin gọi thư viện Java trả `null`; giá trị đi qua platform type rồi nổ NPE ở tầng khác.",
+    idea: "Khai rõ `String?` ngay ở chỗ nhận từ Java, để compiler bắt mọi chỗ dùng phải xử lý `null`.",
     tradeoff: "Phải kiểm hoặc unwrap ở mỗi chỗ dùng, và code cũ cần chú thích dần mới được kiểm.",
   },
   table: {
@@ -30,14 +30,14 @@ BK.topic({
       },
       {
         cells: ["TypeScript", "`T | undefined`, `T | null`", "Compiler, chỉ khi bật `strictNullChecks`.", "Toán tử `!` sau biểu thức."],
-        why: "Tắt `strictNullChecks` thì `null` và `undefined` bị bỏ qua; bật thì chúng có kiểu riêng. `strict` bật cờ này (https://www.typescriptlang.org/tsconfig/#strictNullChecks).",
+        why: "Tắt `strictNullChecks` thì `null` và `undefined` bị bỏ qua; bật thì chúng có kiểu riêng. `strict` bật cờ này (https://www.typescriptlang.org/tsconfig/#strictNullChecks). `x!` bỏ `null` khỏi kiểu mà không kiểm và không đổi hành vi runtime (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html).",
       },
       {
         cells: ["C#", "`string?` (nullable reference type)", "Chỉ cảnh báo lúc biên dịch.", "Toán tử `!` (null-forgiving)."],
         why: "Nullable reference type hoàn toàn ở compile time, hành vi runtime không đổi; `string` và `string?` đều là `System.String` (https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references). Template .NET mới đặt sẵn `<Nullable>enable</Nullable>`.",
       },
       {
-        cells: ["Java", "`Optional<T>` cho kiểu trả về", "Quy ước, compiler không kiểm.", "`get()`, `orElseThrow()` ném khi rỗng."],
+        cells: ["Java", "`Optional<T>` cho kiểu trả về", "Quy ước, compiler không kiểm.", "`orElseThrow()` ném `NoSuchElementException` khi rỗng."],
         why: "Javadoc: `Optional` chủ yếu dùng làm kiểu trả về khi cần biểu diễn \"không có kết quả\", và biến kiểu `Optional` không bao giờ được là `null` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html).",
       },
       {
@@ -49,10 +49,10 @@ BK.topic({
   points: [
     {
       t: "**Nullable type** hay **wrapper** — `T?` là cùng kiểu kèm cờ có thể null; `Option<T>` là kiểu mới phải mở ra.",
-      why: "Kotlin, TypeScript, C# đánh dấu ngay trên kiểu và thu hẹp sau `if`. Rust bắt đổi `Option<T>` sang `T` trước khi dùng phép toán của `T` (https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html).",
+      why: "Kotlin `String?`, TypeScript `string | null`, C# `string?` đánh dấu ngay trên kiểu; với C#, runtime vẫn là cùng `System.String`. Rust bắt đổi `Option<T>` sang `T` trước khi dùng phép toán của `T` (https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html).",
     },
     {
-      t: "**Kiểm một lần rồi thu hẹp** — sau `if x is not None` hay `?.`, compiler coi `x` là chắc chắn có giá trị.",
+      t: "**Kiểm một lần rồi thu hẹp** — sau `if x is not None`, type checker coi `x` là chắc chắn có giá trị.",
       why: "C# theo dõi null-state qua `if`, pattern và vòng lặp nhưng không đi vào thân hàm khác; cần attribute như `[NotNullWhen(true)]` để báo kết quả cho caller (https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references).",
     },
     {
@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Rỗng khác lỗi** — không tìm thấy dùng `Option`; tìm hỏng (timeout, dữ liệu sai) dùng `Result` hoặc exception.",
-      why: "Trả `None` cho cả hai trường hợp làm caller không phân biệt được \"user không tồn tại\" với \"DB sập\", nên dễ trả 404 cho lỗi 503.",
+      why: "Suy luận thực hành: trả `None` cho cả hai trường hợp làm caller không phân biệt được \"user không tồn tại\" với \"DB sập\", nên dễ trả 404 cho lỗi 503.",
     },
     {
       t: "**Không bọc mọi thứ** — field, tham số và collection nên non-null; dùng list rỗng thay `Optional<List>`.",
@@ -106,10 +106,10 @@ BK.topic({
           "    return Ok(age) if age <= 150 else Err(f\"out of range: {age}\")",
           "",
           "name = find_user(3)",
-          ["print(name.upper() if name is not None else \"guest\")", "In `guest`; bỏ kiểm `None` thì mypy báo lỗi ở `.upper()`."],
+          ["print(name.upper() if name is not None else \"guest\")", "In `guest`; bỏ kiểm `None` thì mypy báo lỗi ở `.upper()`, runtime nổ `AttributeError`."],
           "",
           "for raw in (\"42\", \"abc\", \"200\"):",
-          ["    match parse_age(raw):", "Caller buộc xử lý cả hai nhánh."],
+          ["    match parse_age(raw):", "Python không ép đủ nhánh; thiếu `case` thì im lặng. Xem Type Narrowing & Exhaustiveness."],
           "        case Ok(value=age):",
           "            print(\"ok\", age)",
           "        case Err(error=msg):",

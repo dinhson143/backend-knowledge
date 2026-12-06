@@ -21,10 +21,10 @@ BK.topic({
     rows: [
       {
         cells: ["Type erasure", "Java, Kotlin (JVM), TypeScript", "Không, `List<String>` và `List<Integer>` cùng class.", "Một bản code; không `new T()`, không `instanceof List<String>`."],
-        why: "javac thay type parameter bằng bound hoặc `Object`, chèn cast và sinh bridge method; không tạo class mới cho từng kiểu (https://docs.oracle.com/javase/tutorial/java/generics/erasure.html). Hệ quả: không tạo được `T`, không `instanceof` với kiểu có tham số, không overload hai hàm cùng erasure (https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html).",
+        why: "javac thay type parameter bằng bound hoặc `Object`, chèn cast và sinh bridge method; không tạo class mới cho từng kiểu (https://docs.oracle.com/javase/tutorial/java/generics/erasure.html). Hệ quả: không tạo được `T`, không `instanceof` với kiểu có tham số, không overload hai hàm cùng erasure (https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html). Kotlin xoá type argument trừ `reified` trong hàm `inline` (https://kotlinlang.org/docs/generics.html); TypeScript xoá mọi type annotation khi biên dịch (https://www.typescriptlang.org/docs/handbook/2/basic-types.html).",
       },
       {
-        cells: ["Monomorphization", "Rust", "Có, mỗi kiểu là một bản code riêng.", "Không tốn chi phí lúc chạy; binary có một bản cho mỗi kiểu."],
+        cells: ["Monomorphization", "Rust", "Kiểu được điền lúc biên dịch, mỗi kiểu một bản code.", "Không tốn chi phí lúc chạy; binary có một bản cho mỗi kiểu."],
         why: "Compiler tìm mọi chỗ gọi code generic và sinh code cho từng kiểu cụ thể, nên chạy như viết tay từng bản (https://doc.rust-lang.org/book/ch10-01-syntax.html). Code sinh ra là static dispatch, compiler biết hàm nào được gọi lúc biên dịch.",
       },
       {
@@ -112,6 +112,6 @@ BK.topic({
   cards: [
     ["Type erasure khác monomorphization thế nào?", "Erasure giữ một bản code, runtime không biết `T`. Monomorphization sinh một bản code cho mỗi kiểu, nên không tốn chi phí lúc chạy."],
     ["Declaration-site khác use-site variance thế nào?", "Declaration-site khai `out`/`in` một lần ở định nghĩa. Use-site để người gọi khai wildcard như `? extends T` ở từng chỗ dùng."],
-    ["Vì sao `List<Cat>` không gán được cho `List<Animal>`?", "List vừa đọc vừa ghi; nếu gán được, code có thể thêm `Dog` vào list mèo. Nên list là invariant."],
+    ["C# đọc được `T` lúc chạy, Java thì không. Vì sao?", ".NET giữ type argument trong runtime nên reflection đọc được. Java xoá `T` khi biên dịch, chỉ còn bound hoặc `Object`."],
   ],
 });
