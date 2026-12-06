@@ -2,7 +2,7 @@ BK.topic({
   id: "net-nic-rx-path",
   track: "cs",
   section: "cs-net",
-  title: "NIC Receive Path: NAPI & RSS",
+  title: "NIC Receive Path & NAPI",
   goal: "Lần theo gói từ NIC tới socket và tìm chỗ gói bị drop hoặc một CPU bị nghẽn",
   needs: ["os-syscall-kernel-mode", "net-sockets"],
   tldr: {
@@ -17,7 +17,7 @@ BK.topic({
   sections: [
     {
       title: "Đường nhận một gói trên Linux",
-      intro: "Sáu bước từ dây mạng tới stack giao thức. Bước 1 tới 3 do phần cứng và driver làm, bước 4 tới 6 chạy trong softirq.",
+      intro: "Sáu bước từ dây mạng tới socket. Bước 1 tới 3 do phần cứng và hard IRQ làm, bước 4 tới 6 chạy trong softirq.",
       flow: true,
       points: [
         {
@@ -34,15 +34,15 @@ BK.topic({
         },
         {
           t: "**Softirq `NET_RX` poll theo budget** — mỗi lần poll lấy tối đa `budget` gói; cả vòng dừng ở `netdev_budget` gói hoặc `netdev_budget_usecs`.",
-          why: "`net_rx_action` đăng ký cho `NET_RX_SOFTIRQ` và chạy các instance NAPI (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/core/dev.c). Mặc định 300 gói và `2 * USEC_PER_SEC / HZ` tức hai jiffy; máy chạy thử với kernel WSL 6.18 đọc ra 8000 µs. Hết hạn mức mà còn việc thì đếm `time_squeeze` và chạy tiếp ở vòng sau.",
+          why: "`net_rx_action` đăng ký cho `NET_RX_SOFTIRQ`, hết hạn mức mà còn việc thì đếm `time_squeeze` và chạy tiếp ở vòng sau (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/net/core/dev.c). Mặc định 300 gói và `2 * USEC_PER_SEC / HZ` tức hai jiffy (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/net/core/hotdata.c). Máy chạy thử với kernel WSL 6.18 đọc ra 8000 µs.",
+        },
+        {
+          t: "**Lên stack ngay trong poll** — GRO gộp gói cùng flow thành gói lớn, rồi IP và TCP xử lý và đưa dữ liệu vào socket.",
+          why: "GRO là chiều nhận của GSO: chuỗi gói GRO gộp lại phải tách ra được đúng như cũ (https://docs.kernel.org/networking/segmentation-offloads.html). Nếu bật RPS, gói được đẩy vào backlog của CPU khác ở bước này.",
         },
         {
           t: "**Hết gói thì bật lại IRQ** — poll dùng chưa hết budget thì gọi `napi_complete_done()` rồi mới unmask interrupt.",
           why: "Poll còn việc phải trả về đúng `budget` để NAPI poll tiếp mà không cần interrupt mới (https://docs.kernel.org/networking/napi.html). Tải cao thì kernel gần như chỉ poll, tải thấp thì quay về chờ interrupt.",
-        },
-        {
-          t: "**Lên stack giao thức** — GRO gộp gói cùng flow thành gói lớn, rồi IP và TCP xử lý và đưa dữ liệu vào socket.",
-          why: "GRO là chiều nhận của GSO: chuỗi gói GRO gộp lại phải tách ra được đúng như cũ (https://docs.kernel.org/networking/segmentation-offloads.html). Nếu bật RPS, gói được đẩy vào backlog của CPU khác ở bước này.",
         },
       ],
     },
@@ -93,7 +93,7 @@ BK.topic({
   points: [
     {
       t: "**Đọc `softnet_stat`**: cột 2 tăng là backlog đầy và bỏ gói; cột 3 tăng là softirq hết hạn mức khi còn việc.",
-      why: "Thứ tự cột lấy từ `softnet_seq_show` trong `net/core/net-procfs.c` (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/core/net-procfs.c). Backlog tối đa là `netdev_max_backlog`, mặc định 1000 gói trong `net/core/hotdata.c`.",
+      why: "Thứ tự cột lấy từ `softnet_seq_show` trong `net/core/net-procfs.c` (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/net/core/net-procfs.c). Backlog tối đa là `netdev_max_backlog`, mặc định 1000 gói (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/net/core/hotdata.c).",
     },
     {
       t: "**NAPI không tự gộp interrupt**: gộp chủ yếu nhờ interrupt coalescing của NIC, xem bằng `ethtool -c`, đổi bằng `-C`.",

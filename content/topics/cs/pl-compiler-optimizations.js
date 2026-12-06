@@ -18,7 +18,7 @@ BK.topic({
     head: ["Tối ưu", "Làm gì", "Được", "Giới hạn"],
     rows: [
       {
-        cells: ["**Inlining**", "Chép thân hàm được gọi vào chỗ gọi.", "Bỏ chi phí gọi hàm, mở đường cho tối ưu khác.", "Binary to hơn; hàm lớn hoặc gọi qua interface khó inline."],
+        cells: ["**Inlining**", "Chép thân hàm được gọi vào chỗ gọi.", "Bỏ chi phí gọi hàm, mở đường cho tối ưu khác.", "Binary to hơn khi inline nhiều chỗ gọi."],
         why: "GCC bật `-finline-small-functions` và `-finline-functions` ở `-O2` (https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html). Sau khi inline, tham số thành giá trị cụ thể nên constant folding và DCE áp được tiếp. Go PGO inline mạnh hơn các hàm nóng và có thể làm binary lớn hơn một chút (https://go.dev/doc/pgo).",
       },
       {
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["**Dead code elimination**", "Xoá code không ảnh hưởng kết quả.", "Code nhỏ và nhanh hơn.", "Benchmark bỏ quên kết quả có thể bị xoá luôn phần cần đo."],
-        why: "GCC bật `-ftree-dce` từ `-O1`. Tài liệu mẫu của JMH gọi DCE là cái bẫy của nhiều benchmark và khuyên trả kết quả về hoặc đưa vào `Blackhole` (https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java).",
+        why: "GCC bật `-ftree-dce` từ `-O1`. Tài liệu mẫu của JMH gọi DCE là cái bẫy của nhiều benchmark và khuyên trả kết quả về hoặc đưa vào `Blackhole` (https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java). Code có UB cũng có thể bị xoá; xem Memory Safety & Undefined Behavior.",
       },
       {
         cells: ["**Escape analysis**", "Xét object có sống ngoài hàm hay ngoài thread không.", "Cấp trên stack, bỏ hẳn cấp phát, hoặc bỏ lock.", "Chỉ áp khi chứng minh được; không chắc thì lên heap."],
@@ -47,8 +47,8 @@ BK.topic({
             why: "Go PGO đọc CPU profile pprof đặt tên `default.pgo` trong thư mục package main; `-pgo=auto` là mặc định từ Go 1.21 (https://go.dev/doc/pgo). V8 theo dõi hình dạng và kiểu object lúc chạy để sinh mã máy suy đoán (https://v8.dev/blog/maglev).",
           },
           {
-            cells: ["Đoán sai thì sao", "Không đoán: code phải đúng với mọi đầu vào.", "Deoptimize: quay về interpreter rồi compile lại."],
-            why: "Profile của PGO chỉ đổi quyết định như inline hàm nào, không đổi kết quả chương trình. Code tối ưu của V8 mang kèm trạng thái frame của interpreter; deoptimizer đọc giá trị từ thanh ghi và stack rồi đặt vào chỗ interpreter cần (https://v8.dev/blog/maglev).",
+            cells: ["Đoán sai thì sao", "Không có đường deoptimize lúc chạy.", "Deoptimize: quay về interpreter rồi compile lại."],
+            why: "Tài liệu Go PGO mô tả profile dùng để quyết định như inline mạnh hơn các hàm nóng (https://go.dev/doc/pgo). Code tối ưu của V8 mang kèm trạng thái frame của interpreter; deoptimizer đọc giá trị từ thanh ghi và stack rồi đặt vào chỗ interpreter cần (https://v8.dev/blog/maglev).",
           },
           {
             cells: ["Khởi động", "Nhanh ngay, không cần warm-up.", "Chậm lúc đầu, đạt tốc độ cao sau khi code nóng."],
