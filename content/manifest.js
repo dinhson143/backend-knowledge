@@ -157,6 +157,7 @@
     "content/topics/sd/event-storming.js",
     "content/topics/sd/shared-library-vs-service.js",
     "content/topics/sd/strangler-fig.js",
+    "content/topics/sd/service-data-ownership.js",
     "content/topics/sd/service-mesh.js",
     "content/topics/sd/svc-to-svc-auth.js",
     "content/topics/sd/event-driven-architecture.js",
