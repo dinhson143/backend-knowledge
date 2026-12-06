@@ -120,7 +120,7 @@ window.ROADMAP = [
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "shadow-traffic", "delivery-metrics-dora", "change-management", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "backup-strategy", "dr-drill"] },
-      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "prod-access-control", "dependency-management", "supply-chain-security", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
+      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "prod-access-control", "dependency-management", "supply-chain-security", "node-image-patching", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
       { id: "ops.cost", title: "FinOps", topics: ["cost-awareness"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
