@@ -31,7 +31,7 @@ BK.topic({
           },
           {
             cells: ["**Không đủ sâu**", "Hỏi thêm một tầng thì ứng viên không nhớ ai làm gì, vì sao.", "Chuẩn bị sẵn chi tiết sâu hơn bản kể một tầng."],
-            why: "Một lãnh đạo tuyển dụng của Amazon gọi việc không đi đủ sâu là “big miss” của nhiều ứng viên; họ muốn biết con số, ai làm dự án và kết quả bạn giao (https://www.aboutamazon.com/news/workplace/recruiters-offer-their-best-tips-for-interviewing-at-amazon).",
+            why: "Một lãnh đạo của Amazon gọi việc không đi đủ sâu là “big miss” của nhiều ứng viên; họ muốn biết con số, ai làm dự án và kết quả bạn giao (https://www.aboutamazon.com/news/workplace/recruiters-offer-their-best-tips-for-interviewing-at-amazon).",
           },
           {
             cells: ["**Không nói vì sao**", "Chỉ có chuỗi việc đã làm, không có lý do hay phương án đã loại.", "Mỗi bước chính thêm một câu “vì…” và phương án bỏ."],
