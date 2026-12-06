@@ -108,7 +108,7 @@ BK.topic({
     },
   ],
   tips: [
-    "CI 40 phút mà main hay đỏ: dùng merge queue, test nhóm PR trên main mới nhất, loại PR lỗi rồi dựng lại.",
+    { t: "CI 40 phút mà main hay đỏ: dùng merge queue, test nhóm PR trên main mới nhất, loại PR lỗi rồi dựng lại.", why: "Rút ngắn chính CI bằng shard và cache: xem CI nhanh: Test Sharding & Remote Cache." },
   ],
   cards: [
     ["Vì sao hai PR cùng xanh vẫn làm main đỏ?", "Mỗi PR chỉ được test trên base cũ; gộp cả hai mới lộ xung đột như PR này đổi hàm mà PR kia gọi."],
