@@ -37,7 +37,7 @@ BK.topic({
       },
       {
         cells: ["Vùng mmap", "`.so`, file map, khối lớn, stack thread phụ", "Tới khi `munmap`"],
-        why: "Khối lớn lấy bằng `mmap` riêng để trả thẳng về OS khi giải phóng.",
+        why: "Khối lớn lấy bằng `mmap` riêng để trả thẳng về OS khi giải phóng. Xem Memory Allocator & Fragmentation.",
       },
       {
         cells: ["Stack", "Tham số, biến cục bộ, return address", "Tới khi hàm trả về"],

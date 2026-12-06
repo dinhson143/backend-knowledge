@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Ai lập lịch", "Kernel (1:1)", "Runtime Go, M:N, `GOMAXPROCS`", "ForkJoinPool lên carrier thread, M:N", "Event loop trên một thread"],
-        why: "`GOMAXPROCS` mặc định bằng số core, từ Go 1.25 xét CPU limit của cgroup (https://go.dev/doc/go1.25; https://go.dev/doc/faq). Scheduler của virtual thread có parallelism bằng số processor.",
+        why: "`GOMAXPROCS` mặc định bằng số core, từ Go 1.25 xét CPU limit của cgroup (https://go.dev/doc/go1.25; https://go.dev/doc/faq). Scheduler của virtual thread có parallelism bằng số processor. Cách cả hai chia việc giữa các thread: xem Work-stealing Scheduler.",
       },
       {
         cells: ["Chuyển việc ở đâu", "Bất kỳ lúc nào (timer interrupt)", "Điểm chặn; preempt vòng lặp từ Go 1.14", "Khi chặn I/O, lock, `sleep`", "Chỉ ở `await`"],
