@@ -141,9 +141,11 @@ BK.problem({
             note: "Producer gửi lại seq=8 tới leader mới; broker **bỏ bản trùng** nếu đã có.",
             msgs: [
               ["prod", "b2", "batch seq=8 (retry)"],
+              ["b3", "b2", "fetch từ offset 101"],
+              ["b2", "b3", "offset 101", "ok"],
               ["b2", "prod", "ack offset 101", "ok"],
             ],
-            set: { b2: "log tới offset 101" },
+            set: { b2: "commit tới 101, ISR 2,3", b3: "có offset 101" },
             detail: "Broker nhớ sequence cuối của mỗi producer trên mỗi partition, nên batch đã ghi không được ghi lần hai. Nhờ vậy retry không đảo thứ tự và không tạo bản trùng.",
           },
           {
@@ -185,7 +187,7 @@ BK.problem({
             ],
             set: { cons: "replay từ 0" },
             lesson: "Remote storage cho giữ lâu để replay mà không phải thêm broker chỉ để chứa đĩa.",
-            detail: "Đọc dữ liệu cũ chậm hơn page cache nhưng hiếm, thường là backfill hoặc khôi phục. KIP-405 không đổi protocol của consumer cho đường đọc này.",
+            detail: "Đọc dữ liệu cũ chậm hơn page cache nhưng hiếm, thường là backfill hoặc khôi phục. Consumer vẫn fetch qua broker như thường, broker tự đọc từ remote tier.",
           },
         ],
       },
@@ -209,9 +211,9 @@ BK.problem({
       good: "Consumer group chia partition; commit offset sau khi xử lý vào topic nội bộ có replication.",
       great: "Consumer idempotent, scale theo lag trong giới hạn số partition, share group khi cần queue thật.",
       why: {
-        bad: "Trạng thái từng message làm broker tốn ghi gấp đôi và mỗi group thêm vào lại nhân lên. Offset trên đĩa local mất theo máy, consumer thay thế không biết đọc tiếp từ đâu.",
-        good: "Vị trí của consumer trong mỗi partition chỉ là một số nguyên, lưu như message trong topic nội bộ (https://kafka.apache.org/44/design/design/). Topic offset mặc định có replication factor 3, và offset của partition không còn được group đọc hết hạn sau 7 ngày (`offsets.retention.minutes=10080`, https://kafka.apache.org/44/configuration/broker-configs/).",
-        great: "Số consumer làm việc bị chặn bởi số partition, nên scale theo lag phải tính sẵn partition. Share group cho nhiều consumer đọc chung partition và ack từng record, đổi lại mất thứ tự (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/). Xem Consumer Autoscaling theo Lag.",
+        bad: "Trạng thái từng message buộc broker ghi thêm cho mỗi lần đọc, và mỗi group thêm vào lại nhân lượng ghi đó. Offset trên đĩa local mất theo máy, consumer thay thế không biết đọc tiếp từ đâu.",
+        good: "Vị trí của consumer trong mỗi partition chỉ là một số nguyên, lưu như message trong topic nội bộ (https://kafka.apache.org/44/design/design/). Topic offset mặc định có replication factor 3, và offset đã commit bị xoá 7 ngày sau khi group mất hết consumer hoặc thôi subscribe topic (`offsets.retention.minutes=10080`, https://kafka.apache.org/44/configuration/broker-configs/).",
+        great: "Số consumer làm việc bị chặn bởi số partition, nên scale theo lag phải tính sẵn partition. Share group, production-ready từ Kafka 4.2, cho nhiều consumer xử lý đồng thời cùng partition với ack riêng từng record (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/). Xem Consumer Autoscaling theo Lag.",
       },
     },
     {
@@ -231,7 +233,7 @@ BK.problem({
       good: "Retention theo thời gian hoặc dung lượng, compaction cho topic dạng trạng thái.",
       great: "Tiered storage: retention local ngắn, retention tổng dài ở remote storage.",
       why: {
-        bad: "7 ngày với RF 3 đã cần cỡ 1,8 PB, nên broker được thêm chỉ để chứa đĩa còn CPU nằm không. Thay một broker phải copy lại toàn bộ dữ liệu của nó.",
+        bad: "7 ngày với RF 3 đã cần cỡ 1,8 PB, nên broker được thêm chỉ để chứa đĩa còn CPU nằm không. Thay một broker phải copy lại mọi dữ liệu nó giữ từ replica khác.",
         good: "Mặc định giữ 168 giờ (`log.retention.hours`) và xoá theo segment tối đa 1 GiB (https://kafka.apache.org/44/configuration/broker-configs/). Compaction giữ bản mới nhất mỗi key nhưng không giúp topic event cần giữ mọi bản ghi. Xem Kafka chuyên sâu.",
         great: "Tiered storage production-ready từ Kafka 3.9 (https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/); `local.retention.ms` quy định phần ở đĩa broker, `retention.ms` cho remote, và chưa hỗ trợ compacted topic (https://kafka.apache.org/44/operations/tiered-storage/). KIP-405 nêu lợi ích: scale lưu trữ tách khỏi CPU và RAM, ít dữ liệu phải copy khi khôi phục (https://cwiki.apache.org/confluence/display/KAFKA/KIP-405%3A+Kafka+Tiered+Storage).",
       },
@@ -330,7 +332,7 @@ BK.problem({
         },
         {
           t: "Job queue cần ack từng message dùng share group thay vì tạo topic riêng.",
-          why: "Share group bỏ giới hạn một consumer mỗi partition, đổi lại mất thứ tự. Chọn nó khi các việc độc lập với nhau. Xem Kafka chuyên sâu.",
+          why: "Share group bỏ giới hạn một consumer mỗi partition. Nhiều consumer xử lý xen kẽ cùng partition nên không còn giữ thứ tự theo partition (suy luận); chọn nó khi các việc độc lập với nhau. Xem Kafka chuyên sâu.",
         },
       ],
     },
