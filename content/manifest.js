@@ -146,6 +146,7 @@
     "content/topics/sd/feature-flags.js",
     "content/topics/sd/dynamic-config.js",
     "content/topics/sd/canary-analysis.js",
+    "content/topics/sd/shadow-traffic.js",
     "content/topics/sd/sync-vs-async-comm.js",
     "content/topics/sd/service-discovery.js",
     "content/topics/sd/lb-algorithms.js",
