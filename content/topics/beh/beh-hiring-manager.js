@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-recruiter-screen"],
   tldr: {
     t: "Cuộc gọi với **hiring manager** trả lời câu hỏi: bạn có hợp team này không. Ở công ty có **team match**, cuộc gọi vừa là phỏng vấn, vừa là lúc bạn chọn team.",
-    why: "Hello Interview viết: ở vòng behavioral manager bị ràng buộc bởi rubric và signal, còn ở team match họ có rất nhiều quyền tự quyết (https://www.hellointerview.com/blog/team-match-survival-guide). Không phải công ty nào cũng có team match; bài nêu Meta và Google làm ví dụ.",
+    why: "Hello Interview viết: ở vòng behavioral manager bị ràng buộc bởi rubric và signal, còn ở team match họ có rất nhiều quyền tự quyết (https://www.hellointerview.com/blog/team-match-survival-guide). Không phải công ty nào cũng có team match; bài nêu Meta và Google làm ví dụ. Nếu chính bạn ứng tuyển vị trí EM: xem Vòng behavioral cho engineering manager.",
   },
   story: {
     problem: "Đậu onsite, ứng viên coi team match là thủ tục, kể CV theo năm, rồi kẹt chờ team nhiều tháng.",
