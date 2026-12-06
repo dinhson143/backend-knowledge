@@ -14,24 +14,6 @@ BK.topic({
     idea: "Shard chỉ trả ứng viên nhẹ gồm id và điểm; coordinator gộp, cắt đúng trang, rồi mới lấy nội dung.",
     tradeoff: "Mọi query chạm mọi shard, và chi phí gộp tăng theo `from + size` nhân số shard.",
   },
-  table: {
-    head: ["", "Chia theo document", "Chia theo term"],
-    rows: [
-      {
-        cells: ["Mỗi shard giữ", "Inverted index đầy đủ cho một phần document.", "Posting list của một dải term, cho mọi document."],
-        why: "Hai cách này là local và global index trong chương 6 sách DDIA (bản 1); bản cho database: xem Partitioning & Secondary Index. Elasticsearch chọn shard theo `hash(_routing) % num_primary_shards`, `_routing` mặc định là `_id` (https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field).",
-      },
-      {
-        cells: ["Query nhiều từ", "Mỗi shard tự giao posting list rồi trả top-k.", "Chỉ chạm shard có term, nhưng giao posting list qua mạng."],
-        why: "Posting list của hai term nằm ở hai shard thì phải chuyển ít nhất một danh sách qua mạng để lấy giao. Đây là suy luận từ cách chia, không phải số của một sản phẩm.",
-      },
-      ["Ghi một document", "Chạm đúng một shard.", "Chạm mọi shard giữ các term của document."],
-      {
-        cells: ["Term rất phổ biến", "Tải chia đều vì posting list cũng chia theo document.", "Shard giữ term đó thành điểm nóng."],
-        why: "Đây là suy luận: term như \"the\" xuất hiện trong gần mọi document, nên posting list của nó dồn trọn vào một shard khi chia theo term.",
-      },
-    ],
-  },
   sections: [
     {
       title: "Một search đi qua coordinator",
@@ -84,6 +66,10 @@ BK.topic({
       title: "Cần nhớ",
       points: [
         {
+          t: "**Chia theo document** — mỗi shard giữ inverted index đầy đủ cho một phần document, nên query nào cũng hỏi mọi shard.",
+          why: "Elasticsearch chọn shard theo `hash(_routing) % num_primary_shards`, `_routing` mặc định là `_id` (https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field). Chia theo term và đánh đổi giữa hai cách: xem Partitioning & Secondary Index.",
+        },
+        {
           t: "**Replica tăng sức đọc** — query QPS cao thì thêm replica; thêm shard chỉ tăng sức chứa.",
           why: "Search chạy trên một bản của mỗi shard, nên thêm shard làm mỗi query chạm nhiều shard hơn, còn thêm replica chia query cho nhiều bản. Index mặc định 1 primary shard và 1 replica (https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules). Chọn số shard: xem Elasticsearch Deep Dive.",
         },
@@ -92,8 +78,8 @@ BK.topic({
           why: "Ghi với giá trị `routing` và search với cùng giá trị thì search chỉ chạy trên shard đó (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing). Tenant quá lớn sẽ làm shard đó nóng; đây là suy luận.",
         },
         {
-          t: "**Pre-filter** bỏ shard chắc chắn không khớp trước pha query, hữu ích khi index chia theo thời gian.",
-          why: "Khi không đặt `pre_filter_shard_size`, pha pre-filter chạy nếu request chạm hơn 128 shard, chạm index read-only, hoặc sort chính theo field đã index (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search).",
+          t: "**Pre-filter** bỏ shard chắc chắn không khớp trước pha query, ví dụ shard nằm ngoài khoảng ngày của filter.",
+          why: "Pha này rewrite query trên từng shard; filter ngày bắt buộc mà khoảng ngày không giao với dữ liệu của shard thì shard bị loại. Khi không đặt `pre_filter_shard_size`, pha pre-filter chạy nếu request chạm hơn 128 shard, chạm index read-only, hoặc sort chính theo field đã index (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search).",
         },
       ],
     },
