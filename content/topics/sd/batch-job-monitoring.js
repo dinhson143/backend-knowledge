@@ -144,7 +144,7 @@ BK.topic({
             why: "`Replace` thay lần đang chạy bằng lần mới; policy chỉ áp cho Job của cùng một CronJob (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). Lần treo dưới `Forbid` làm mốc thành công cũ dần, nên alert tuổi mốc vẫn bắt được.",
           },
           {
-            cells: ["Lỡ quá 100 lịch", "Cố định, không chỉnh được.", "Chỉ chạy lần gần nhất, ghi event `TooManyMissedTimes`."],
+            cells: ["Lỡ quá 100 lịch", "Ngưỡng 100 lần.", "Chỉ chạy lần gần nhất, ghi event `TooManyMissedTimes`."],
             why: "Các lần lỡ trước đó không bao giờ được chạy bù (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). Job cần chạy bù từng kỳ phải tự kiểm kỳ nào còn thiếu.",
           },
           {

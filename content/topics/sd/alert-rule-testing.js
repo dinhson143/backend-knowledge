@@ -147,7 +147,7 @@ BK.topic({
         },
         {
           t: "**Kiểm với Prometheus thật** — `pint ci` xem series trong rule còn tồn tại.",
-          why: "Unit test dùng series tự khai nên vẫn xanh khi exporter đổi tên metric. pint nối được Prometheus để phát hiện series không còn, và `pint watch` kiểm định kỳ sau khi deploy (https://cloudflare.github.io/pint/).",
+          why: "Unit test dùng series tự khai nên vẫn xanh khi exporter đổi tên metric. Check `promql/series` của pint truy vấn Prometheus và báo selector không còn trả series; `pint ci` chặn PR vì lỗi này (https://cloudflare.github.io/pint/checks/promql/series.html). `pint watch` kiểm định kỳ sau khi deploy (https://cloudflare.github.io/pint/).",
         },
       ],
     },

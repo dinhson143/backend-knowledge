@@ -22,7 +22,7 @@ BK.topic({
         head: ["Kiểu", "Chạy ở đâu", "Được", "Mất"],
         rows: [
           {
-            cells: ["Agent", "Sidecar hoặc DaemonSet, cạnh app.", "Dựng nhanh, app gửi tới địa chỉ cục bộ.", "Khó scale và khó đổi khi hệ lớn dần."],
+            cells: ["Agent", "Sidecar hoặc DaemonSet, cạnh app.", "Dựng nhanh, mỗi app ghép với collector của mình.", "Khó scale và khó đổi khi hệ lớn dần."],
             why: "Trang deploy agent mô tả collector chạy cùng host với app và liệt kê đúng hai ưu, hai nhược này (https://opentelemetry.io/docs/collector/deploy/agent/).",
           },
           {
