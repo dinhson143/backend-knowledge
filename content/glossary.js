@@ -181,7 +181,7 @@ window.GLOSSARY = [
     ["HPA", "Horizontal Pod Autoscaler", "Tự tăng/giảm số pod theo CPU hoặc metric."],
     ["VPA", "Vertical Pod Autoscaler", "Tự chỉnh CPU/RAM requests của pod."],
     ["PDB", "PodDisruptionBudget", "Số pod tối thiểu phải còn chạy (hoặc tối đa được thiếu) khi có gián đoạn chủ động như drain node."],
-    ["QoS", "Quality of Service", "Ở Kubernetes: lớp Guaranteed, Burstable, BestEffort suy ra từ requests/limits; quyết định pod nào bị evict trước."],
+    ["QoS", "Quality of Service", "Ở Kubernetes: lớp Guaranteed, Burstable, BestEffort suy ra từ requests/limits, quyết định pod nào bị evict trước. Ở MQTT: mức đảm bảo giao message 0 (tối đa một lần), 1 (ít nhất một lần), 2 (đúng một lần)."],
     ["PVC", "PersistentVolumeClaim", "Yêu cầu volume lưu trữ bền cho pod."],
     ["IRSA", "IAM Roles for Service Accounts", "Gắn IAM role cho ServiceAccount của pod qua OIDC."],
     ["OIDC", "OpenID Connect", "Chuẩn xác thực dựa trên token, dùng để AWS tin token của cluster."],
