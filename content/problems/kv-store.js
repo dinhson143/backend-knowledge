@@ -150,7 +150,7 @@ BK.problem({
             ],
             set: { a: "v3 ts=200", coord: "hết hint" },
             good: ["a"],
-            detail: "Gossip báo A đã lên lại, coordinator gửi các mutation đã giữ. Nếu coordinator cũng chết trước khi phát, hint mất theo.",
+            detail: "Gossip báo A đã lên lại, coordinator gửi các mutation đã giữ. Hint nằm trên đĩa coordinator, nên coordinator mất hẳn trước khi phát thì hint mất theo.",
           },
           {
             note: "Hint bị mất ở key khác; repair so **Merkle tree** của cùng token range.",
@@ -184,9 +184,9 @@ BK.problem({
       good: "Vnode; preference list bỏ qua token thuộc cùng máy vật lý.",
       great: "Replica rải theo rack và datacenter, cấp token cân bằng theo RF, dời dữ liệu nền ưu tiên thấp.",
       why: {
-        bad: "Vị trí ngẫu nhiên một điểm mỗi node làm dữ liệu và tải chia lệch, và node mới chỉ nhận dữ liệu từ một hàng xóm (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Xem Consistent Hashing.",
+        bad: "Vị trí ngẫu nhiên một điểm mỗi node làm dữ liệu và tải chia lệch, và node mới chỉ lấy dữ liệu từ hàng xóm ngay cạnh trên ring (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Xem Consistent Hashing.",
         good: "Với vnode, N vị trí kế tiếp có thể thuộc ít hơn N máy, nên Dynamo dựng preference list bằng cách bỏ qua vị trí để chỉ còn máy khác nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Nhưng ba máy cùng rack vẫn chết cùng lúc khi rack mất điện.",
-        great: "`NetworkTopologyStrategy` chọn replica ở rack khác nhau trong mỗi datacenter, và docs Cassandra nói mọi production nên dùng nó (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). `num_tokens` mặc định 16 và `allocate_tokens_for_local_replication_factor` mặc định 3 (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html). Dynamo từng mất gần một ngày để bootstrap một node vì phải quét dữ liệu ở ưu tiên thấp, rồi chuyển sang Q phân vùng bằng nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
+        great: "`NetworkTopologyStrategy` chọn replica ở rack khác nhau trong mỗi datacenter, và docs Cassandra nói mọi production nên dùng nó (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). `num_tokens` mặc định 16 và `allocate_tokens_for_local_replication_factor` mặc định 3 (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html). Bootstrap ở Dynamo từng mất gần một ngày mùa cao điểm vì node bàn giao quét dữ liệu ở ưu tiên thấp nhất, nên Dynamo chuyển sang Q phân vùng bằng nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
       },
     },
     {
@@ -297,7 +297,7 @@ BK.problem({
         },
         {
           t: "Chỉ cho node trong cụm nói chuyện với nhau; client đi qua xác thực và mã hoá.",
-          why: "Dynamo giả định mọi node nằm trong một miền quản trị và đều đáng tin, nên giao thức gossip, hint và repair không tự kiểm tra ai gửi (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận: một máy lạ vào được mạng nội bộ là ghi được dữ liệu, nên ranh giới mạng phải chặn trước.",
+          why: "Dynamo giả định mọi node nằm trong một miền quản trị và đều đáng tin, và không đặt mục tiêu bảo mật (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận: giao thức nội bộ không xác thực thì máy lạ vào được mạng là ghi được dữ liệu.",
         },
         {
           t: "Metric chính: p99.9 đọc ghi, số hint đang chờ, tuổi lần repair cuối, đĩa trống cho compaction.",
@@ -311,7 +311,7 @@ BK.problem({
       points: [
         {
           t: "Bootstrap node mới bằng cách stream token range ở ưu tiên thấp.",
-          why: "Node bàn giao phải quét đĩa để lấy dữ liệu; Dynamo chạy việc này ưu tiên thấp và từng mất gần một ngày lúc cao điểm (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
+          why: "Node bàn giao phải quét đĩa để lấy dữ liệu; Dynamo chạy việc này ở ưu tiên thấp nhất để không ảnh hưởng khách, đổi lại từng mất gần một ngày mùa cao điểm (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
         },
         {
           t: "Nhiều datacenter: replica ở mỗi DC, request thường dùng `LOCAL_QUORUM`.",
