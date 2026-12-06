@@ -28,7 +28,7 @@ BK.problem({
       why: "Gợi ý xấu hiện cho hàng triệu người trước khi người dùng gõ xong, nên chặn sau khi build xong vẫn là quá muộn.",
     },
   ],
-  capacity: "Giả định 100 triệu DAU, mỗi người 10 lượt tìm/ngày: 1 tỉ lượt/ngày ≈ 11.600 lượt/s. Debounce còn ~4 request gợi ý mỗi lượt nên ~46.000 request/s trung bình, đỉnh ×3 ≈ 140.000/s. Chỉ giữ ~10 triệu cụm từ vượt ngưỡng tần suất, tiền tố cắt ở 20 ký tự: tối đa 200 triệu key, thực tế ít hơn vì tiền tố dùng chung. 100 triệu key × ~300 B (10 gợi ý) ≈ 30 GB, vừa RAM của vài node có replica. Log tìm kiếm ~100 B/lượt ≈ 100 GB/ngày.",
+  capacity: "Giả định 100 triệu DAU, mỗi người 10 lượt tìm/ngày: 1 tỉ lượt/ngày ≈ 11.600 lượt/s. Debounce còn ~4 request gợi ý mỗi lượt nên ~46.000 request/s trung bình, đỉnh ×3 ≈ 140.000/s. Chỉ giữ ~10 triệu cụm từ vượt ngưỡng tần suất, tiền tố cắt ở 20 ký tự: tối đa 200 triệu key, thực tế ít hơn vì tiền tố dùng chung. Giả định còn ~100 triệu key × ~300 B (10 gợi ý) ≈ 30 GB, vừa RAM của vài node có replica. Log tìm kiếm ~100 B/lượt ≈ 100 GB/ngày.",
   entities: [
     "QueryLog (query_norm, user_id?, locale, ts)",
     "QueryStat (query_norm, locale, score, updated_at)",
@@ -222,7 +222,7 @@ BK.problem({
       why: {
         bad: "Index B-tree giúp tìm dòng khớp nhưng vẫn phải đếm và sắp hàng nghìn dòng cho tiền tố ngắn. Duyệt cây con của trie tốn theo số từ bên dưới, tiền tố \"a\" có thể có hàng triệu từ. Xem Trie.",
         good: "Lưu top-k ở node đổi bộ nhớ lấy latency: đi xuống theo tiền tố rồi đọc danh sách. Nhưng ~30 GB và 140.000 request/s lúc đỉnh vượt một máy, và build lại trie là việc lớn trên máy đang phục vụ.",
-        great: "Một lần get theo key, scale bằng store sẵn có; tiền tố dài hơn trần thì đọc tiền tố cắt ngắn rồi lọc tiếp. Elasticsearch completion suggester cũng nằm trọn trong heap và build tốn, đổi lại có fuzzy và context (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-suggesters). Xem Typeahead & Autocomplete.",
+        great: "Một lần get theo key, scale bằng store sẵn có; tiền tố dài hơn trần thì đọc tiền tố cắt ngắn rồi lọc tiếp. Elasticsearch completion suggester cũng giữ cấu trúc dữ liệu trong bộ nhớ và build tốn, đổi lại có fuzzy và context (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-suggesters). Xem Typeahead & Autocomplete.",
       },
     },
     {
@@ -240,7 +240,7 @@ BK.problem({
       q: "Giữ p99 dưới 100 ms khi đỉnh 140.000 request/s thế nào?",
       bad: "Mọi phím gõ là một request thẳng tới API, không cache.",
       good: "Debounce ở client, cache gợi ý chung theo tiền tố ở CDN.",
-      great: "Debounce và huỷ request cũ, cache trình duyệt và CDN với `s-maxage` ngắn, Prefix store trong RAM có replica, deadline cho trending và personal.",
+      great: "Debounce và huỷ request cũ, `max-age` ngắn cho trình duyệt và `s-maxage` cho CDN, Prefix store trong RAM có replica, deadline cho trending và personal.",
       why: {
         bad: "Gõ nhanh 6 phím thành 6 request, phần lớn trả kết quả mà người dùng không kịp thấy. Tiền tố một hai ký tự dồn tải lớn nhất vào một vài key.",
         good: "Debounce gộp các lần gọi sát nhau thành một (https://developer.mozilla.org/en-US/docs/Glossary/Debounce). Kết quả không theo user nên cache chung được; `s-maxage` đặt thời hạn riêng cho shared cache (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control).",
