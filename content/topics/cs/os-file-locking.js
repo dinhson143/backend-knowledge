@@ -53,6 +53,19 @@ BK.topic({
           why: "`_exit` đóng mọi fd của process (https://man7.org/linux/man-pages/man2/_exit.2.html), và `flock` nhả khi fd cuối đóng. Cách \"có file là đang chạy\" thì để lại file khi process bị `SIGKILL`, cần người dọn tay.",
         },
       ],
+      table: {
+        head: ["Cách dùng", "Lệnh", "Khi lock đang bị giữ"],
+        rows: [
+          {
+            cells: ["Bọc cả lệnh trong crontab", "`flock -n /var/lock/report.lock ./report.sh`", "Thoát mã 1, không chạy lệnh."],
+            why: "Mã thoát khi xin hụt chỉnh bằng `-E`, mặc định 1. `-w giây` chờ có hạn thay vì bỏ ngay (https://man7.org/linux/man-pages/man1/flock.1.html).",
+          },
+          {
+            cells: ["Khoá một đoạn trong script", "`( flock -n 9 || exit 1; ... ) 9>/var/lock/mylockfile`", "Subshell thoát mã 1."],
+            why: "Shell mở file trên fd 9 cho cả subshell, `flock` khoá fd đó; subshell kết thúc thì fd đóng và lock nhả (https://man7.org/linux/man-pages/man1/flock.1.html).",
+          },
+        ],
+      },
     },
     {
       title: "Bẫy hay gặp",
@@ -71,26 +84,13 @@ BK.topic({
         },
         {
           t: "**NFS và nhiều máy**: file lock chỉ đáng tin trong một host.",
-          why: "Từ Linux 2.6.12, NFS client giả lập `flock` bằng `fcntl` khoá cả file (https://man7.org/linux/man-pages/man2/flock.2.html), nên lại dính bẫy của `fcntl`. Job chạy trên nhiều máy cần lock qua mạng; xem Distributed Lock.",
+          why: "Từ Linux 2.6.12, NFS client giả lập `flock` bằng lock dải byte của `fcntl` trên cả file. Khi đó hai loại lock chặn nhau, và lock exclusive cần file mở để ghi (https://man7.org/linux/man-pages/man2/flock.2.html). Job chạy trên nhiều máy cần lock qua mạng; xem Distributed Lock.",
         },
         {
           t: "**`F_SETLKW` có thể trả `EDEADLK`** khi kernel thấy hai process chờ lock của nhau.",
           why: "Kernel chỉ dò vòng chờ có giới hạn độ sâu và không dò cho OFD lock (https://man7.org/linux/man-pages/man2/fcntl_locking.2.html). Xin nhiều lock thì xin theo một thứ tự cố định; xem Concurrency & Deadlock.",
         },
       ],
-      table: {
-        head: ["Cách dùng", "Lệnh", "Khi lock đang bị giữ"],
-        rows: [
-          {
-            cells: ["Bọc cả lệnh trong crontab", "`flock -n /var/lock/report.lock ./report.sh`", "Thoát mã 1, không chạy lệnh."],
-            why: "Mã thoát khi xin hụt chỉnh bằng `-E`, mặc định 1. `-w giây` chờ có hạn thay vì bỏ ngay (https://man7.org/linux/man-pages/man1/flock.1.html).",
-          },
-          {
-            cells: ["Khoá một đoạn trong script", "`( flock -n 9 || exit 1; ... ) 9>/var/lock/mylockfile`", "Subshell thoát mã 1."],
-            why: "Shell mở file trên fd 9 cho cả subshell, `flock` khoá fd đó; subshell kết thúc thì fd đóng và lock nhả (https://man7.org/linux/man-pages/man1/flock.1.html).",
-          },
-        ],
-      },
     },
     {
       title: "Thử trên Linux: flock theo fd, fcntl theo process",
@@ -110,7 +110,7 @@ BK.topic({
           ["        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)", "không chờ"],
           "    except OSError as e:",
           "        os.close(fd)",
-          ["        if e.errno in (errno.EAGAIN, errno.EACCES):", "Python khuyên kiểm cả hai errno"],
+          ["        if e.errno in (errno.EAGAIN, errno.EACCES):", "flock báo EWOULDBLOCK, trên Linux bằng EAGAIN"],
           ["            return None", "instance khác đang giữ"],
           "        raise",
           "    os.ftruncate(fd, 0)",
@@ -140,7 +140,7 @@ BK.topic({
           "    os._exit(0)",
           "os.waitpid(pid, 0)",
           "os.close(a)",
-          "os.remove(LOCK)",
+          ["os.remove(LOCK)", "chỉ dọn bản demo; job thật không xoá lock file"],
         ],
       },
     },
