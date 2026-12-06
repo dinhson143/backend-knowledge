@@ -18,7 +18,7 @@ BK.topic({
     head: ["Policy", "Giữ lại", "Hỏng khi", "Gặp ở"],
     rows: [
       {
-        cells: ["LRU", "Key được dùng gần đây nhất.", "Scan một lần đẩy key nóng ra.", "Redis `allkeys-lru`, mặc định hợp lý khi không rõ pattern."],
+        cells: ["LRU", "Key được dùng gần đây nhất.", "Scan một lần đẩy key nóng ra.", "Redis `allkeys-lru`, lựa chọn khởi đầu khi chưa rõ pattern."],
         why: "Redis không chạy LRU chính xác mà lấy mẫu vài key rồi bỏ key lâu chưa dùng nhất, mặc định `maxmemory-samples 5`; tăng lên 10 gần LRU thật hơn, đổi lại tốn CPU (https://redis.io/docs/latest/develop/reference/eviction/).",
       },
       {
@@ -45,7 +45,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Đếm tần suất** — mọi lượt truy cập tăng counter của key trong frequency sketch, kể cả key chưa có trong cache.",
+          t: "**Đếm tần suất** — mỗi lượt truy cập tăng counter của key trong frequency sketch.",
           why: "Sketch ước lượng tần suất theo xác suất, dựa trên lý thuyết Bloom filter nên rất gọn (https://arxiv.org/abs/1512.00727). Counter tối đa 15 vì chỉ có 4 bit (https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/FrequencySketch.java).",
         },
         {
@@ -54,7 +54,7 @@ BK.topic({
         },
         {
           t: "**So với victim** — window đầy thì ứng viên rời window đấu với victim của vùng main; key tần suất cao hơn ở lại.",
-          why: "TinyLFU so victim của window với victim của main và giữ entry có lượt dùng lịch sử cao hơn (https://github.com/ben-manes/caffeine/wiki/Design). Key của một lần scan có tần suất thấp nên thua và bị bỏ, không đẩy key nóng ra.",
+          why: "TinyLFU so victim của window với victim của main và giữ entry có lượt dùng lịch sử cao hơn (https://github.com/ben-manes/caffeine/wiki/Design). Suy luận: key của một lần scan có tần suất thấp nên thường thua và bị bỏ, không đẩy key nóng ra.",
         },
         {
           t: "**Nhận ngẫu nhiên một ít** — khoảng 1% ứng viên bị từ chối có tần suất vừa vẫn được nhận.",
@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Cache ứng dụng** — job quét hay backfill đọc thẳng từ DB, không ghi kết quả vào cache chung.",
-          why: "Suy luận từ hai cơ chế trên: dữ liệu chỉ đọc một lần không đáng chiếm chỗ của key nóng. Redis chưa có admission nên cách chắc nhất là không nạp chúng vào cache.",
+          why: "Suy luận từ hai cơ chế trên: dữ liệu chỉ đọc một lần không đáng chiếm chỗ của key nóng. Trang eviction của Redis không mô tả bước admission nào, nên cách chắc nhất là không nạp chúng vào cache.",
         },
       ],
     },

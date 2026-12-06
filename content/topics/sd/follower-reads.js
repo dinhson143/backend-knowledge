@@ -18,8 +18,8 @@ BK.topic({
     head: ["Mức đảm bảo", "Đọc thấy", "Replica cần gì", "Gặp ở"],
     rows: [
       {
-        cells: ["Linearizable qua leader", "Bản commit mới nhất.", "Không dùng follower; leader trả lời.", "Mặc định của etcd, Spanner."],
-        why: "etcd mặc định linearizable cho mọi request; request linearizable phải đi qua Raft nên latency cao hơn, throughput thấp hơn (https://etcd.io/docs/v3.6/learning/api_guarantees/). Spanner đọc strong là mặc định (https://docs.cloud.google.com/spanner/docs/timestamp-bounds).",
+        cells: ["Linearizable, đọc ở leader", "Bản commit mới nhất.", "Không dùng follower.", "Mức mặc định của etcd và Spanner."],
+        why: "etcd mặc định bảo đảm linearizable; request linearizable phải đi qua Raft nên latency cao hơn, throughput thấp hơn (https://etcd.io/docs/v3.6/learning/api_guarantees/). Spanner đọc strong là mặc định (https://docs.cloud.google.com/spanner/docs/timestamp-bounds).",
       },
       {
         cells: ["Linearizable ở follower", "Bản commit mới nhất.", "Hỏi leader một read index an toàn, áp log tới đó rồi mới đọc.", "Thư viện raft của etcd."],
@@ -95,7 +95,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn ngắn hơn độ trễ đóng thời điểm** thì follower không phục vụ được, câu đọc phải tới leaseholder.",
-          why: "Replica chỉ phục vụ được thời điểm đã đóng, mà thời điểm đóng đi sau giờ hiện tại vài giây; CockroachDB nói đọc exact staleness chưa đủ cũ thì phải tới leaseholder. Vì vậy Spanner khuyên ít nhất 10 giây và CockroachDB nói exact staleness cần ít nhất 4,2 giây.",
+          why: "Replica chỉ phục vụ được thời điểm đã đóng, mà thời điểm đóng đi sau giờ hiện tại vài giây. CockroachDB nói đọc exact staleness chưa đủ cũ thì phải tới leaseholder, và khuyên cũ ít nhất 4,2 giây. Spanner khuyên staleness tối thiểu 10 giây mới thấy lợi.",
         },
         {
           t: "**Dùng cho đọc chịu được cũ** — trang danh mục, báo cáo, dashboard; không dùng để kiểm tra trước khi ghi.",
