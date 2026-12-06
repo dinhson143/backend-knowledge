@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Đóng bằng close frame** — một bên gửi close kèm mã; bên kia gửi lại close rồi đóng TCP.",
-          why: "Bên nhận close mà chưa gửi close thì phải gửi lại một close frame; sau đó không gửi thêm data frame (https://www.rfc-editor.org/rfc/rfc6455#section-5.5.1).",
+          why: "Bên nhận close mà chưa gửi close thì phải gửi lại một close frame; đã gửi close thì không gửi thêm data frame. Sau đó server đóng TCP ngay, client nên chờ server đóng trước (https://www.rfc-editor.org/rfc/rfc6455#section-5.5.1).",
         },
       ],
     },
@@ -63,6 +63,7 @@ BK.topic({
     },
     {
       title: "Mã đóng hay gặp",
+      intro: "Cột \"Nghĩa\" theo RFC 6455 §7.4.1; cột \"Khi nào thấy\" là tình huống ví dụ. Deploy gateway không gây reconnect storm: xem Realtime Gateway Ở Quy Mô Lớn.",
       table: {
         head: ["Mã", "Nghĩa", "Khi nào thấy"],
         rows: [
@@ -91,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Ping ngắn hơn idle timeout** — Nginx và ALB mặc định cắt kết nối im lặng sau 60 giây.",
-          why: "Nginx đóng khi upstream không gửi gì trong 60 giây, chỉnh bằng `proxy_read_timeout` hoặc cho server gửi ping (https://nginx.org/en/docs/http/websocket.html). ALB: `idle_timeout.timeout_seconds` mặc định 60 (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html).",
+          why: "Nginx đóng khi upstream không gửi gì trong 60 giây, chỉnh bằng `proxy_read_timeout` hoặc cho server gửi ping (https://nginx.org/en/docs/http/websocket.html). ALB đóng kết nối không có byte nào đi qua trong idle timeout, mặc định 60 giây, chỉnh từ 1 tới 4000 giây; AWS khuyên gửi ít nhất 1 byte trước mỗi chu kỳ (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout).",
         },
         {
           t: "**HTTP/2 dùng extended CONNECT** — WebSocket chạy trên một stream, không có `Upgrade` và `Sec-WebSocket-Key`.",
@@ -112,7 +113,7 @@ BK.topic({
         },
         {
           t: "**Message là input không tin cậy** — đặt trần cỡ message và kiểm quyền cho từng action.",
-          why: "OWASP gợi ý trần thường 64 KB hoặc nhỏ hơn, kiểm lại session định kỳ khoảng 30 phút và đóng kết nối khi user logout (https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html). Kiểm quyền chỉ lúc handshake thì quyền bị thu hồi vẫn dùng được tới khi kết nối đóng.",
+          why: "OWASP gợi ý trần thường 64 KB hoặc nhỏ hơn, kiểm lại session định kỳ khoảng 30 phút và đóng kết nối khi user logout (https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html). Suy ra: kiểm quyền chỉ lúc handshake thì quyền bị thu hồi vẫn dùng được tới khi kết nối đóng.",
         },
       ],
     },
