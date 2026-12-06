@@ -18,11 +18,11 @@ BK.topic({
     head: ["Chỉ số", "Nghĩa", "Ai quyết"],
     rows: [
       {
-        cells: ["MTD", "Thời gian quy trình nghiệp vụ được ngừng mà chưa gây hại nghiêm trọng.", "Chủ quy trình nghiệp vụ."],
-        why: "Maximum Tolerable Downtime theo NIST SP 800-34 Rev. 1 (https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime). MTD gồm mọi loại tác động: tiền, vận hành, uy tín, pháp lý.",
+        cells: ["MTD", "Thời gian quy trình nghiệp vụ được ngừng mà chưa gây hại nghiêm trọng.", "Chủ hệ thống, cùng process owner và lãnh đạo."],
+        why: "Maximum Tolerable Downtime theo NIST SP 800-34 Rev. 1 (https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime). NIST SP 800-34 ghi MTD là thời gian ngừng mà system owner hoặc authorizing official chấp nhận, gồm mọi loại tác động, xác định cùng process owner và lãnh đạo (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf).",
       },
       {
-        cells: ["RTO", "Thời gian tối đa một thành phần hệ thống được ngừng, phải giữ trong MTD.", "Tổ chức, dựa trên MTD."],
+        cells: ["RTO", "Thời gian tối đa một thành phần hệ thống được ngừng, phải giữ trong MTD.", "Tổ chức, để giữ trong MTD."],
         why: "RTO phải giữ cho MTD không bị vượt nên thường ngắn hơn MTD. Phần xử lý lại dữ liệu sau khi hệ chạy lại cũng phải cộng vào trong giới hạn MTD (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf).",
       },
       {
@@ -46,8 +46,8 @@ BK.topic({
           why: "Ví dụ của Azure: flow xử lý đơn phục vụ order fulfillment, quy trình đó nuôi doanh thu và sự hài lòng của khách (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows). Process owner là người có quyền quyết MTD.",
         },
         {
-          t: "**Ước lượng tác động** — theo thời gian: mất tiền, mất khách, vi phạm pháp lý sau 15 phút, 1 giờ, 1 ngày.",
-          why: "Azure khuyên ghi cả tác động định lượng như doanh thu giảm và tác động khó đo như uy tín, kể cả ảnh hưởng gián tiếp lên quy trình liên quan (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows). Đường tác động theo thời gian cho thấy MTD nằm ở đâu.",
+          t: "**Ước lượng tác động** — theo thời gian: ví dụ mất tiền, mất khách, vi phạm pháp lý sau vài mốc thời gian.",
+          why: "Azure khuyên ghi cả tác động định lượng như doanh thu giảm và tác động khó đo như uy tín, kể cả ảnh hưởng gián tiếp lên quy trình liên quan (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows). Suy ra: ghi tác động ở vài mốc thời gian cho thấy MTD nằm ở đâu.",
         },
         {
           t: "**Gán hạng criticality** — high, medium, low dựa trên tác động, không dựa trên độ khó kỹ thuật.",
@@ -67,7 +67,7 @@ BK.topic({
         rows: [
           {
             cells: ["High", "Chạm thẳng trải nghiệm khách, giao dịch tài chính, bảo mật hoặc an toàn.", "Checkout, thanh toán, đăng nhập."],
-            why: "Hỏng flow loại này gây mất doanh thu, mất niềm tin hoặc rắc rối pháp lý ngay hoặc lâu dài (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows).",
+            why: "Hỏng flow loại này gây mất doanh thu, mất niềm tin hoặc rắc rối pháp lý ngay hoặc lâu dài (https://learn.microsoft.com/en-us/azure/well-architected/reliability/identify-flows). Ví dụ ở cột cuối là suy ra từ các tiêu chí đó.",
           },
           {
             cells: ["Medium", "Cần cho hệ chạy đủ nhưng không chạm thẳng khách hay giao dịch.", "Xử lý dữ liệu nội bộ chạy lại được."],

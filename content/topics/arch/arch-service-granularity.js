@@ -41,7 +41,7 @@ BK.topic({
           },
           {
             cells: ["Security", "Có phần nào cần mức bảo mật cao hơn phần còn lại không?", "Kiểm soát truy cập chặt cho chức năng nhạy cảm."],
-            why: "Tách nơi lưu dữ liệu nhạy cảm chưa đủ; đường truy cập vào dữ liệu đó cũng cần tách. Ví dụ trong sách: tách phần password khỏi customer profile (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf).",
+            why: "Tách nơi lưu dữ liệu nhạy cảm chưa đủ; đường truy cập vào dữ liệu đó cũng cần tách. Ví dụ trong sách: chức năng quản lý thẻ tín dụng nằm chung Customer Profile Service thì ai vào lấy tên khách cũng có thể chạm tới nó (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf).",
           },
           {
             cells: ["Extensibility", "Service có liên tục mở rộng thêm loại mới không?", "Thêm loại mới mà không chạm phần cũ."],
@@ -58,7 +58,7 @@ BK.topic({
         rows: [
           {
             cells: ["Database transactions", "Có cần ACID transaction giữa các phần không?", "Data integrity và consistency."],
-            why: "Tách ra thì mỗi service có transaction riêng; muốn atomic phải dùng saga và compensating transaction, phức tạp hơn nhiều (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Xem Distributed Transactions & 2PC.",
+            why: "Ví dụ trong sách: tách Password khỏi Customer Profile tốt cho bảo mật, nhưng đăng ký khách mới mất ACID transaction. Password Service lỗi giữa chừng thì phải tự viết xử lý lỗi để đảo ngược insert; business cần ACID thì gộp lại (https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf). Xem Distributed Transactions & 2PC.",
           },
           {
             cells: ["Workflow and choreography", "Các phần có phải gọi nhau để xong một request không?", "Fault tolerance, performance, reliability."],
@@ -85,11 +85,11 @@ BK.topic({
         },
         {
           t: "**Tìm lực tách có số liệu** — tần suất commit, tải theo endpoint, lịch sử crash, yêu cầu bảo mật.",
-          why: "Một lực đơn lẻ, nhất là service scope, thường không đủ lý do. Lực có số đo cụ thể dễ thuyết phục hơn cảm giác \"service này to quá\".",
+          why: "Sách ghi lý do tách thường dựa trên nhiều lực, và service scope một mình hay chủ quan. Suy ra: một lực đơn lẻ, nhất là service scope, thường không đủ lý do. Lực có số đo cụ thể dễ thuyết phục hơn cảm giác \"service này to quá\".",
         },
         {
           t: "**Kiểm từng lực gộp** — vẽ transaction, luồng gọi, code chung và bảng dữ liệu sau khi tách.",
-          why: "Lực gộp thường chỉ lộ ra khi vẽ phương án tách: bảng nào bị đọc chéo, request nào phải đi qua nhiều service, ghi nào cần atomic.",
+          why: "Suy ra từ các ví dụ chương 7: lực gộp thường chỉ lộ ra khi vẽ phương án tách: bảng nào bị đọc chéo, request nào phải đi qua nhiều service, ghi nào cần atomic.",
         },
         {
           t: "**Viết câu đánh đổi cho business** — \"tách để deploy nhanh hơn nhưng mất transaction; bên nào quan trọng hơn?\".",

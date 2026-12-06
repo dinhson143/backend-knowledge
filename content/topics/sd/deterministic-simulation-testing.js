@@ -23,10 +23,10 @@ BK.topic({
       },
       {
         cells: ["Jepsen", "Bản build thật trên nhiều node thật.", "Không chắc; dựa vào history đã ghi.", "Vi phạm consistency của hệ đã deploy."],
-        why: "Jepsen là chương trình Clojure chạy trên control node, dùng SSH dựng các DB node (https://github.com/jepsen-io/jepsen). Nó kiểm hệ như hộp đen, nên bắt được cả lỗi cấu hình, thư viện và hệ điều hành.",
+        why: "Jepsen là chương trình Clojure chạy trên control node, dùng SSH dựng các DB node (https://github.com/jepsen-io/jepsen). Suy ra: vì kiểm bản build thật như hộp đen, nó chạm được cả lỗi cấu hình, thư viện và hệ điều hành.",
       },
       {
-        cells: ["Chaos engineering", "Production hoặc staging với traffic thật.", "Không; đo bằng metric steady state.", "Điểm yếu resilience ở tầng hệ thống."],
+        cells: ["Chaos engineering", "Production hoặc staging với traffic thật.", "Không phải mục tiêu; đo bằng metric steady state.", "Điểm yếu resilience ở tầng hệ thống."],
         why: "Chaos engineering đo metric khách thấy chứ không kiểm từng thao tác có đúng consistency model không. Xem Chaos Engineering & Fault Injection.",
       },
     ],
@@ -93,7 +93,7 @@ BK.topic({
       points: [
         {
           t: "**Dựng cluster** — control node SSH vào các DB node, cài và khởi động bản build cần kiểm.",
-          why: "Test là chương trình Clojure chạy trên control node (https://github.com/jepsen-io/jepsen). Kiểm bản build thật trên node thật nên bắt được cả lỗi do cấu hình, thư viện và hệ điều hành mà simulation không mô hình hoá.",
+          why: "Test là chương trình Clojure chạy trên control node (https://github.com/jepsen-io/jepsen). Suy ra: chạy bản build thật trên node thật chạm được những lỗi mà simulation không mô hình hoá.",
         },
         {
           t: "**Sinh thao tác đồng thời** — generator đưa read, write, CAS hoặc transaction cho nhiều process.",
@@ -124,8 +124,8 @@ BK.topic({
       why: "FoundationDB chạy hàng chục nghìn simulation mỗi đêm (https://apple.github.io/foundationdb/testing.html). TigerBeetle chạy VOPR liên tục trên 1024 core (https://docs.tigerbeetle.com/concepts/safety/).",
     },
     {
-      t: "**Thiết kế cho simulation từ đầu**: thêm vào codebase có sẵn khó vì mọi I/O và thời gian phải đi qua abstraction.",
-      why: "Suy ra từ yêu cầu stub clock, network và disk của VOPR: code gọi thẳng system clock hay socket sẽ thoát khỏi seed và mất tính lặp lại.",
+      t: "**I/O và thời gian phải qua abstraction** để simulator thay được; codebase gọi thẳng clock, socket thì khó thêm sau.",
+      why: "Suy luận từ cách VOPR stub clock, network và disk: code gọi thẳng system clock hay socket sẽ thoát khỏi seed và mất tính lặp lại.",
     },
   ],
   tips: [
