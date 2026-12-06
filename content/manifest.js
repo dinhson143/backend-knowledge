@@ -56,6 +56,7 @@
     "content/topics/sd/lb-gateway-cdn.js",
     "content/topics/sd/forward-reverse-proxy.js",
     "content/topics/sd/latency-throughput.js",
+    "content/topics/sd/queueing-utilization.js",
     "content/topics/sd/horizontal-scaling.js",
     "content/topics/sd/availability-redundancy.js",
     "content/topics/sd/patterns.js",

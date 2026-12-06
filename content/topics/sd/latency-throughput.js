@@ -76,7 +76,7 @@ BK.topic({
           },
           {
             cells: ["Kèm throughput", "p99 dưới 200 ms khi tải 5.000 request/s.", "Load test, ước lượng số máy."],
-            why: "Latency đổi theo tải: cùng một service nhanh lúc rảnh, chậm khi gần đầy. Con số latency không ghi tải đi kèm thì không so được.",
+            why: "Latency đổi theo tải: cùng một service nhanh lúc rảnh, chậm khi gần đầy. Con số latency không ghi tải đi kèm thì không so được. Xem Queueing Theory: Utilization & Latency.",
           },
         ],
       },

@@ -59,7 +59,7 @@ BK.topic({
         },
         {
           t: "**2.000 req/s, mỗi request 50 ms** thì trung bình có 100 request đồng thời, cần ít nhất 100 slot xử lý.",
-          why: "2.000 × 0,05 = 100. Slot có thể là thread, connection tới DB hay worker; thiếu slot thì request xếp hàng và latency tăng tiếp.",
+          why: "2.000 × 0,05 = 100. Slot có thể là thread, connection tới DB hay worker; thiếu slot thì request xếp hàng và latency tăng tiếp. Xem Queueing Theory: Utilization & Latency.",
         },
         {
           t: "**Latency tăng thì concurrency tăng theo**: cùng QPS, DB chậm từ 5 ms lên 500 ms thì cần gấp 100 lần connection.",
