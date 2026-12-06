@@ -4,7 +4,7 @@ BK.topic({
   section: "sd-tech",
   title: "A/B Testing Platform",
   goal: "Chia user vào bucket ổn định, đọc kết quả đúng thống kê và bắt sample ratio mismatch",
-  needs: ["feature-flags", "search-relevance-eval"],
+  needs: ["feature-flags"],
   tldr: {
     t: "**A/B testing** chia user bằng hash của seed và user id, nên mỗi user luôn vào cùng nhóm. Trước khi đọc kết quả, kiểm **sample ratio mismatch** (SRM, tỉ lệ nhóm lệch thiết kế).",
     why: "GrowthBook hash bằng FNV-1a 32 bit ra một số trong [0, 1), mỗi variant giữ một khoảng số, nên không cần bảng lưu ai thuộc nhóm nào (https://docs.growthbook.io/lib/build-your-own). SRM cho thấy cách chọn user đã lệch, nên chênh lệch metric có thể đến từ chỗ lệch đó chứ không từ thay đổi (https://developer.harness.io/feature-management-experimentation/use-fme/experimentation/experiment-results/analyzing-experiment-results/sample-ratio-check).",
@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Chốt metric trước khi chạy** — một primary metric, vài guardrail metric và mức ý nghĩa α.",
-          why: "Guardrail metric như bounce rate, độ dài session, thời gian tải trang bắt tác dụng phụ mà primary metric bỏ sót (https://developer.harness.io/feature-management-experimentation/use-fme/experimentation/experiment-results/analyzing-experiment-results/sample-ratio-check). GrowthBook mặc định α là 5% (https://docs.growthbook.io/statistics/sequential). Chọn metric sau khi xem số là chọn metric đẹp, nên phải chốt trước.",
+          why: "Guardrail metric là metric không được xấu đi, như bounce rate, độ dài session, thời gian tải trang; Harness nhắc xem chúng khi điều tra SRM (https://developer.harness.io/feature-management-experimentation/use-fme/experimentation/experiment-results/analyzing-experiment-results/sample-ratio-check). GrowthBook mặc định α là 5% (https://docs.growthbook.io/statistics/sequential). Chọn metric sau khi xem số là chọn metric đẹp, nên phải chốt trước.",
         },
         {
           t: "**Gán bucket bằng hash** — hash(seed + user id) ra số trong [0, 1); số rơi vào khoảng của variant nào thì user vào variant đó.",

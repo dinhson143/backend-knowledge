@@ -7,7 +7,7 @@ BK.topic({
   needs: ["search", "elasticsearch"],
   tldr: {
     t: "**Query understanding** biến chữ người gõ thành query khớp được tài liệu: chuẩn hoá, sửa chính tả, mở rộng **synonym** rồi mới tìm. Tiếng Việt cần thêm luật cho **dấu** và từ nhiều âm tiết.",
-    why: "Elasticsearch có 36 language analyzer dựng sẵn nhưng không có tiếng Việt (https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer). Tokenizer `standard` tách theo ranh giới từ của Unicode UAX #29, nên khoảng trắng giữa hai âm tiết cũng là ranh giới (https://www.elastic.co/docs/reference/text-analysis/analysis-standard-tokenizer).",
+    why: "Danh sách language analyzer dựng sẵn của Elasticsearch không có tiếng Việt (https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer). Tokenizer `standard` tách theo ranh giới từ của Unicode UAX #29, nên khoảng trắng giữa hai âm tiết cũng là ranh giới (https://www.elastic.co/docs/reference/text-analysis/analysis-standard-tokenizer).",
   },
   story: {
     problem: "User gõ \"iphon\", \"ca phe\", \"laptop\" mà tài liệu ghi \"iPhone\", \"cà phê\", \"máy tính xách tay\" nên kết quả rỗng.",
@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Chuẩn hoá** — đưa về chữ thường và một dạng Unicode, để cùng một chữ luôn ra cùng chuỗi byte.",
-          why: "Filter `icu_folding` của plugin `analysis-icu` gập chữ hoa thường theo UTR#30 và tự chuẩn hoá Unicode, không cần filter chuẩn hoá riêng (https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-icu-folding). Plugin không đi kèm sẵn: phải cài trên mọi node rồi khởi động lại (https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-icu).",
+          why: "Filter `icu_normalizer` của plugin `analysis-icu` mặc định dùng dạng `nfkc_cf`: chuẩn hoá NFKC kèm gập chữ hoa thường (https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-icu-normalization). Đừng dùng `icu_folding` ở bước này: nó gập mạnh hơn cả `asciifolding` (https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-icu-folding). Plugin không đi kèm sẵn: phải cài trên mọi node rồi khởi động lại (https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-icu).",
         },
         {
           t: "**Tách token** — query đi qua cùng analyzer với tài liệu, nên hai bên ra cùng dạng token.",
@@ -48,7 +48,7 @@ BK.topic({
         head: ["Vấn đề", "Hậu quả nếu bỏ qua", "Cách xử lý trong Elasticsearch"],
         rows: [
           {
-            cells: ["Không có analyzer tiếng Việt dựng sẵn", "Dùng analyzer của ngôn ngữ khác thì stemming và stopword sai.", "Tự dựng custom analyzer: tokenizer `standard`, `lowercase`, `asciifolding`."],
+            cells: ["Không có analyzer tiếng Việt dựng sẵn", "Phải tự ghép custom analyzer từ tokenizer và filter.", "Field chính: tokenizer `standard` cộng filter `lowercase`."],
             why: "Danh sách analyzer dựng sẵn không có tiếng Việt (https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer). `icu_tokenizer` chỉ dùng từ điển cho tiếng Thái, Lào, Trung, Nhật, Hàn, nên không giúp tách từ tiếng Việt (https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-icu-tokenizer).",
           },
           {
@@ -57,7 +57,7 @@ BK.topic({
           },
           {
             cells: ["Một từ gồm nhiều âm tiết", "\"học sinh\" khớp tài liệu chỉ có \"học\" hoặc \"sinh\" rời nhau.", "Thêm `shingle` ghép hai âm tiết kề nhau, hoặc dùng `match_phrase`."],
-            why: "`shingle` mặc định ghép 2 token, cách nhau một khoảng trắng, và vẫn giữ token đơn (`output_unigrams: true`) (https://www.elastic.co/docs/reference/text-analysis/analysis-shingle-tokenfilter). Tách từ theo từ điển tiếng Việt cần plugin ngoài Elastic.",
+            why: "`shingle` mặc định ghép 2 token, cách nhau một khoảng trắng, và vẫn giữ token đơn (`output_unigrams: true`) (https://www.elastic.co/docs/reference/text-analysis/analysis-shingle-tokenfilter).",
           },
         ],
       },
