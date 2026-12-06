@@ -1,0 +1,178 @@
+BK.topic({
+  id: "dsa-cyclic-sort",
+  track: "dsa",
+  section: "dsa-algo",
+  title: "Cyclic sort & đánh dấu bằng index",
+  goal: "Tìm số thiếu hoặc trùng trong mảng giá trị 1..n với O(1) bộ nhớ phụ",
+  needs: ["dsa-arrays-hashing", "dsa-two-pointers"],
+  tldr: {
+    t: "Giá trị nằm trong 1..n thì **index chính là bảng băm**: đổi chỗ để `nums[v-1] = v` (cyclic sort) hoặc đổi dấu `nums[v-1]` để đánh dấu đã gặp.",
+    why: "Set đã gặp tốn O(n) bộ nhớ, còn đề 41 đòi O(n) thời gian và O(1) bộ nhớ phụ (https://leetcode.com/problems/first-missing-positive/). Mỗi lần swap đặt một giá trị vào đúng chỗ cố định của nó, nên tổng số swap không quá n; đây là suy luận, code bên dưới kiểm bằng brute force.",
+  },
+  story: {
+    problem: "Đề cấm sort O(n log n) và cấm set O(n), nhưng vẫn hỏi số dương nhỏ nhất bị thiếu.",
+    idea: "Giá trị v có chỗ cố định là ô v - 1, nên chính mảng đầu vào ghi được thông tin đã gặp.",
+    tradeoff: "Cách này sửa mảng đầu vào; đề cấm sửa mảng thì phải đổi sang Floyd trên `i → nums[i]`.",
+  },
+  table: {
+    head: ["Bài", "Kỹ thuật", "Đọc đáp án"],
+    rows: [
+      {
+        cells: ["41. First Missing Positive", "Cyclic sort, bỏ qua giá trị ngoài 1..n", "Ô đầu tiên có `nums[i] != i + 1` cho đáp án `i + 1`."],
+        why: "Đáp án luôn nằm trong 1..n+1 vì n ô chỉ chứa được n giá trị. Số âm, số 0 và số lớn hơn n không có chỗ nên để yên. Mọi ô đều đúng thì đáp án là n + 1.",
+      },
+      {
+        cells: ["448. Find All Numbers Disappeared", "Đổi dấu `nums[v-1]` thành âm", "Ô còn dương ở index i nghĩa là thiếu `i + 1`."],
+        why: "Đề cho mọi giá trị trong 1..n và gợi ý làm không cần bộ nhớ thêm (https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/). Đọc `abs(nums[i])` vì ô có thể đã bị đổi dấu trước đó.",
+      },
+      {
+        cells: ["442. Find All Duplicates", "Đổi dấu; gặp ô đã âm là trùng", "Giá trị v xuất hiện lần hai khi `nums[v-1]` đã âm."],
+        why: "Đề cho mỗi giá trị xuất hiện một hoặc hai lần, đòi O(n) và bộ nhớ phụ hằng số (https://leetcode.com/problems/find-all-duplicates-in-an-array/).",
+      },
+      {
+        cells: ["287. Find the Duplicate Number", "Floyd trên graph `i → nums[i]`", "Điểm vào cycle chính là giá trị trùng."],
+        why: "Đề cấm sửa mảng và chỉ cho bộ nhớ phụ hằng số (https://leetcode.com/problems/find-the-duplicate-number/), nên swap và đổi dấu đều không hợp lệ.",
+      },
+    ],
+  },
+  sections: [
+    {
+      title: "Cyclic sort",
+      intro: "Ba bước cho bài số thiếu; vòng `while` ở bước một là chỗ dễ sai nhất.",
+      flow: true,
+      points: [
+        {
+          t: "**Đưa giá trị về nhà** — Tại mỗi i, còn `nums[i]` trong 1..n và chưa đúng chỗ thì swap nó về ô `nums[i] - 1`.",
+          why: "Sau swap, ô đích giữ đúng giá trị và không bị đụng lại; ô i nhận giá trị mới nên phải kiểm tiếp bằng `while`, không phải `if`.",
+        },
+        {
+          t: "**Dừng khi không có nhà** — Giá trị ngoài 1..n, hoặc ô đích đã giữ đúng giá trị đó, thì sang i kế.",
+          why: "Điều kiện dừng phải là `nums[j] == nums[i]` với `j = nums[i] - 1`. Dùng `nums[i] != i + 1` thì giá trị trùng swap qua lại mãi, vì ô đích luôn chứa đúng bản sao kia.",
+        },
+        {
+          t: "**Quét tìm chỗ sai** — Duyệt lại từ đầu; ô đầu tiên có `nums[i] != i + 1` cho đáp án.",
+          why: "Sau bước một, mọi giá trị v trong 1..n có mặt đều nằm ở ô v - 1. Ô sai đầu tiên là số nhỏ nhất bị thiếu.",
+        },
+      ],
+    },
+    {
+      title: "Chọn kỹ thuật",
+      table: {
+        head: ["Kỹ thuật", "Sửa mảng", "Dùng khi"],
+        rows: [
+          {
+            cells: ["Cyclic sort (swap)", "Có, đổi thứ tự phần tử", "Giá trị có thể ngoài khoảng, cần biết ô nào thiếu."],
+            why: "Swap không đổi tập giá trị nên không cần khôi phục dấu. Bài 41 có số âm và số 0, nên đổi dấu trực tiếp không phân biệt được ô đã đánh dấu.",
+          },
+          {
+            cells: ["Đổi dấu tại index", "Có, đổi dấu, khôi phục được", "Mọi giá trị đều trong 1..n và dương."],
+            why: "Dấu là một bit thừa của số dương. Cần trả mảng nguyên vẹn thì chạy thêm một lượt `abs` ở cuối.",
+          },
+          {
+            cells: ["Floyd trên `i → nums[i]`", "Không", "Đề cấm sửa mảng, có n + 1 giá trị trong 1..n."],
+            why: "Mỗi index có đúng một cạnh ra nên đi từ ô 0 sẽ vào một cycle. Giá trị trùng có hai index trỏ tới, nên nó là điểm vào cycle. Hai pha nhanh–chậm: xem Two Pointers.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Template: cyclic sort, đổi dấu, Floyd, so với brute force",
+      code: {
+        lang: "python",
+        lines: [
+          "import random",
+          "",
+          "def first_missing_positive(nums):",
+          "    n = len(nums)",
+          "    for i in range(n):",
+          ["        while 1 <= nums[i] <= n:", "`while`: ô i vừa nhận giá trị mới, phải xét tiếp."],
+          "            j = nums[i] - 1",
+          ["            if nums[j] == nums[i]:", "Ô đích đã đúng, kể cả khi i == j hoặc đây là bản trùng."],
+          "                break",
+          ["            nums[i], nums[j] = nums[j], nums[i]", "Tính `j` trước; xem mục Lỗi hay gặp."],
+          "    for i in range(n):",
+          "        if nums[i] != i + 1:",
+          "            return i + 1",
+          "    return n + 1",
+          "",
+          ["def disappeared(nums):", "Mọi giá trị trong 1..n."],
+          "    for v in nums:",
+          ["        j = abs(v) - 1", "`abs`: ô này có thể đã bị đổi dấu."],
+          "        nums[j] = -abs(nums[j])",
+          "    return [i + 1 for i, v in enumerate(nums) if v > 0]",
+          "",
+          ["def find_duplicate(nums):", "n + 1 giá trị trong 1..n; không sửa mảng."],
+          "    slow = fast = 0",
+          ["    while True:", "Pha 1: nhanh đi hai bước, chậm một bước, tới khi gặp."],
+          "        slow, fast = nums[slow], nums[nums[fast]]",
+          "        if slow == fast:",
+          "            break",
+          ["    slow = 0", "Pha 2: cùng đi một bước, gặp nhau tại điểm vào cycle."],
+          "    while slow != fast:",
+          "        slow, fast = nums[slow], nums[fast]",
+          "    return slow",
+          "",
+          "def brute_missing(nums):",
+          "    seen, k = set(nums), 1",
+          "    while k in seen:",
+          "        k += 1",
+          "    return k",
+          "",
+          "assert first_missing_positive([3, 4, -1, 1]) == 2",
+          "assert first_missing_positive([7, 8, 9, 11, 12]) == 1",
+          "assert disappeared([4, 3, 2, 7, 8, 2, 3, 1]) == [5, 6]",
+          "assert find_duplicate([3, 3, 3, 3, 3]) == 3",
+          "random.seed(11)",
+          "for _ in range(3000):",
+          "    n = random.randint(1, 9)",
+          ["    a = [random.randint(-3, n + 3) for _ in range(n)]", "Có số âm, số 0, số trùng và số lớn hơn n."],
+          "    assert first_missing_positive(a[:]) == brute_missing(a)",
+          "    b = [random.randint(1, n) for _ in range(n)]",
+          "    assert disappeared(b[:]) == [k for k in range(1, n + 1) if k not in b]",
+          "    c = list(range(1, n + 1)) + [random.randint(1, n)]",
+          "    for k in random.sample(range(n + 1), random.randint(0, n)):",
+          ["        c[k] = c[n]", "Giá trị trùng có thể lặp nhiều lần, như đề cho phép."],
+          "    random.shuffle(c)",
+          "    before = c[:]",
+          "    dup = next(v for v in c if c.count(v) > 1)",
+          "    assert find_duplicate(c) == dup and c == before",
+        ],
+      },
+    },
+    {
+      title: "Bài LeetCode tiêu biểu",
+      points: [
+        "**41. First Missing Positive** (https://leetcode.com/problems/first-missing-positive/): cyclic sort, bỏ qua giá trị ngoài 1..n.",
+        "**448. Find All Numbers Disappeared in an Array** (https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/): đổi dấu, ô còn dương là số thiếu.",
+        "**442. Find All Duplicates in an Array** (https://leetcode.com/problems/find-all-duplicates-in-an-array/): đổi dấu, gặp ô đã âm là trùng.",
+        "**645. Set Mismatch** (https://leetcode.com/problems/set-mismatch/): một lượt đổi dấu cho cả số trùng và số thiếu.",
+        "**287. Find the Duplicate Number** (https://leetcode.com/problems/find-the-duplicate-number/): cấm sửa mảng, dùng Floyd.",
+      ],
+    },
+    {
+      title: "Lỗi hay gặp",
+      points: [
+        {
+          t: "**Swap viết gọn một dòng**: `nums[i], nums[nums[i] - 1] = nums[nums[i] - 1], nums[i]` ghi sai ô.",
+          why: "Python gán các đích từ trái sang phải, nên `nums[i]` đổi trước rồi index `nums[i] - 1` mới được tính lại (https://docs.python.org/3/reference/simple_stmts.html#assignment-statements). Với `[2, 1]` và `i = 0`, dòng này để mảng y nguyên nên vòng `while` không dừng. Tính `j` vào biến riêng trước khi swap.",
+        },
+        {
+          t: "**Dừng theo `nums[i] != i + 1`**: mảng có giá trị trùng làm vòng `while` chạy mãi.",
+          why: "Hai bản sao của v tranh nhau ô v - 1; ô i không bao giờ bằng i + 1. So ô đích với giá trị đang cầm thì bản thứ hai dừng ngay.",
+        },
+        {
+          t: "**Sửa mảng ở bài 287**: swap hay đổi dấu cho đúng đáp án nhưng vi phạm điều kiện đề.",
+          why: "Người phỏng vấn hỏi 287 chính để xem có nhận ra ràng buộc này không. Floyd chạy O(n) mà chỉ đọc mảng.",
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Giá trị trong 1..n và đòi O(1) bộ nhớ: nói ngay index là chỗ đánh dấu, rồi hỏi có được sửa mảng không.",
+  ],
+  cards: [
+    ["Vì sao đáp án First Missing Positive nằm trong 1..n+1?", "Mảng n ô chứa tối đa n giá trị dương khác nhau, nên một số trong 1..n+1 chắc chắn thiếu."],
+    ["Cyclic sort chạy O(n) dù có vòng while lồng trong for, vì sao?", "Mỗi swap đặt một giá trị vào đúng ô cuối cùng của nó, nên tổng số swap không quá n."],
+    ["Vì sao Find the Duplicate Number không dùng được cyclic sort?", "Đề cấm sửa mảng; Floyd trên `i → nums[i]` chỉ đọc mảng và tìm điểm vào cycle."],
+  ],
+});
