@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Job xong trong Y", "Batch hằng đêm xong trước 6 giờ sáng.", "Thời điểm lần chạy thành công gần nhất."],
-            why: "Hợp với job batch chạy theo lịch hơn là consumer chạy liên tục (https://sre.google/workbook/data-processing/).",
+            why: "Dạng SLO này lấy từ SRE workbook (https://sre.google/workbook/data-processing/). Chọn nó cho job batch theo lịch là suy luận: consumer chạy liên tục không có mốc \"xong\".",
           },
         ],
       },
@@ -81,7 +81,7 @@ BK.topic({
           },
           ["DLQ", "Có message hỏng bị đẩy ra không?", "`ApproximateNumberOfMessagesVisible` của chính DLQ."],
           {
-            cells: ["Lead (Kafka)", "Consumer có sắp bị retention xoá mất dữ liệu?", "`records-lead-min` của consumer."],
+            cells: ["Lead (Kafka)", "Consumer có sắp stall hoặc mất dữ liệu?", "`records-lead-min` của consumer."],
             why: "Lead là khoảng cách từ vị trí consumer tới offset đầu log; gần 0 nghĩa là consumer có thể sớm stall hoặc mất dữ liệu (https://cwiki.apache.org/confluence/display/KAFKA/KIP-223+-+Add+per-topic+min+lead+and+per-partition+lead+metrics+to+KafkaConsumer).",
           },
         ],
@@ -92,7 +92,7 @@ BK.topic({
       points: [
         {
           t: "**`records-lag-max` của client dùng vị trí hiện tại**, không dùng offset đã commit.",
-          why: "Docs Kafka ghi rõ điều này cho metric cấp client (https://kafka.apache.org/41/operations/monitoring/). Lag đo từ phía broker theo offset đã commit sẽ cao hơn khi consumer commit thưa.",
+          why: "Docs Kafka ghi rõ điều này cho metric cấp client (https://kafka.apache.org/41/operations/monitoring/). Suy luận từ đó: lag tính theo offset đã commit, như công cụ đọc từ broker, có thể lớn hơn số client báo khi consumer commit thưa.",
         },
         {
           t: "**Xem lag theo partition**, không chỉ tổng lag của group.",

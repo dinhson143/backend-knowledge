@@ -180,7 +180,7 @@ BK.topic({
     ],
     [
       "Thanos Querier và Mimir HA tracker khác nhau thế nào?",
-      "Querier lưu cả hai bản và gộp lúc đọc theo replica label; HA tracker chỉ ghi mẫu của replica leader.",
+      "Querier gộp lúc đọc các series chỉ khác replica label; HA tracker bỏ mẫu của replica không phải leader ngay lúc ghi.",
     ],
   ],
 });

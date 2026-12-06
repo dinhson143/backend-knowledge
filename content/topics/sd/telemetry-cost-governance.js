@@ -34,12 +34,12 @@ BK.topic({
             why: "`limit` bằng 0 là không giới hạn; khi vượt, Prometheus không ghi stale marker (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/). Trần này chặn một rule viết sai làm nổ series trong kho.",
           },
           {
-            cells: ["Ingest metric", "Trần series và tốc độ ghi theo tenant, như Mimir.", "Mẫu vượt của tenant đó bị từ chối."],
-            why: "Mimir mặc định `max_global_series_per_user` 150000, `ingestion_rate` 10000 mẫu mỗi giây, `ingestion_burst_size` 200000 (https://grafana.com/docs/mimir/latest/configure/configuration-parameters/). Vượt trần series là lỗi phía client nên phần dư bị bỏ, không retry (https://grafana.com/docs/mimir/latest/manage/mimir-runbooks/).",
+            cells: ["Ingest metric", "Trần series và tốc độ ghi theo tenant, như Mimir.", "Phần series vượt trần của tenant đó bị bỏ."],
+            why: "Mimir mặc định `max_global_series_per_user` 150000, `ingestion_rate` 10000 mẫu mỗi giây, `ingestion_burst_size` 200000 (https://grafana.com/docs/mimir/latest/configure/configuration-parameters/). Vượt trần series được coi là lỗi phía client (4xx) và phần dư bị bỏ (https://grafana.com/docs/mimir/latest/manage/mimir-runbooks/).",
           },
           {
-            cells: ["Ingest log", "Trần byte và số stream theo tenant, như Loki.", "Log vượt của tenant đó bị từ chối."],
-            why: "Loki mặc định `ingestion_rate_mb` 4, `ingestion_burst_size_mb` 6, `max_global_streams_per_user` 5000 và `per_stream_rate_limit` 3MB (https://grafana.com/docs/loki/latest/configure/).",
+            cells: ["Ingest log", "Trần byte và số stream theo tenant, như Loki.", "Request bị từ chối bằng HTTP 429; client gửi lại được."],
+            why: "Loki mặc định `ingestion_rate_mb` 4, `ingestion_burst_size_mb` 6, `max_global_streams_per_user` 5000 và `per_stream_rate_limit` 3MB (https://grafana.com/docs/loki/latest/configure/). Vượt tốc độ ghi thì cả request bị từ chối trước khi lưu; vượt trần stream thường chỉ chặn tạo stream mới (https://grafana.com/docs/loki/latest/operations/request-validation-rate-limits/).",
           },
         ],
       },
