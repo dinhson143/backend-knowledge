@@ -114,7 +114,7 @@ BK.topic({
   points: [
     {
       t: "**App trước, database sau** — scale out tầng app trước; database có state nên scale khó nhất.",
-      why: "Thêm app server rẻ và đảo ngược được; database thì cần replica cho đọc và shard cho ghi. Xem Scaling Reads và Sharding & Partitioning.",
+      why: "Thêm app server rẻ và đảo ngược được; database thì cần replica cho đọc và shard cho ghi. Xem Scaling Reads và Sharding & Partitioning. Xem Scale Cube: trục X, Y, Z.",
     },
     {
       t: "**Instance chết bất cứ lúc nào** — thiết kế để mất một instance không mất dữ liệu.",
