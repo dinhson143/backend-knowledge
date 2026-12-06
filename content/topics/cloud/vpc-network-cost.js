@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Isolated (data)", "Database, cache", "Chỉ route nội bộ, không có đường ra"],
-            why: "Không có route ra ngoài thì DB không thể rò dữ liệu hay vô tình đi qua NAT. Cần thứ gì từ AWS thì dùng endpoint riêng. Ai được gọi vào tầng nào thì chặn bằng firewall: xem Security Group & Network ACL.",
+            why: "Không có route ra ngoài thì DB không thể rò dữ liệu hay vô tình đi qua NAT. Cần thứ gì từ AWS thì dùng endpoint riêng. Ai được gọi vào tầng nào thì chặn bằng firewall. Xem Security Group & Network ACL.",
           },
         ],
       },

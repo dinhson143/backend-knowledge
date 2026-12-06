@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Mặc định khi tạo mới", "Không có inbound; outbound mở hết.", "Network ACL tự tạo từ chối hết tới khi thêm rule."],
-            why: "Security group mới có một rule outbound cho mọi traffic, xoá đi thì không gói nào ra được. Network ACL mặc định của VPC thì cho qua hết, còn network ACL tự tạo chỉ có rule `*` deny (https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html).",
+            why: "Security group mới có một rule outbound cho mọi traffic, xoá đi thì không gói nào ra được. Network ACL mặc định của VPC cho mọi traffic vào ra (https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html), còn network ACL tự tạo chỉ có rule `*` deny (https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html).",
           },
         ],
       },
@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Security group inbound** — một rule allow bất kỳ khớp nguồn và port thì gói tới instance.",
-          why: "Rule của mọi security group gắn trên network interface được gộp thành một tập (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Kết nối được cho phép thì được ghi vào bảng tracking.",
+          why: "Rule của mọi security group gắn trên network interface được gộp thành một tập (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Kết nối thường được track để nhận ra gói trả lời; ngoại lệ là rule mở `0.0.0.0/0` mà chiều ngược lại mở mọi port cho mọi IP, khi đó flow không track (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html).",
         },
         {
           t: "**Security group cho response ra** — gói trả lời đi ra mà không cần rule outbound.",

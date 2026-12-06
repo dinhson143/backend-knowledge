@@ -17,7 +17,7 @@ BK.topic({
   sections: [
     {
       title: "Chọn cửa vào",
-      intro: "Bảng so sánh ba cách mở service ra ngoài; khác biệt API giữa Ingress và Gateway API xem Kubernetes căn bản.",
+      intro: "Ba cách mở service ra ngoài trên EKS, so theo load balancer mà mỗi cách tạo ra.",
       table: {
         head: ["Cách", "Trên EKS tạo ra", "Chọn khi"],
         rows: [
@@ -31,7 +31,7 @@ BK.topic({
           },
           {
             cells: ["Gateway API", "HTTPRoute, GRPCRoute ra ALB; TCPRoute, UDPRoute, TLSRoute ra NLB.", "Việc mới, cần chia quyền giữa đội hạ tầng và đội app."],
-            why: "Trang Gateway của controller ghi bản tối thiểu là v2.13.3 cho route L4 và 2.14.0 cho route L7 (https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/gateway/gateway/). Controller tự bật khi CRD có mặt.",
+            why: "Trang Gateway của controller ghi bản tối thiểu là v2.13.3 cho route L4 và 2.14.0 cho route L7 (https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/gateway/gateway/). Controller tự bật khi CRD có mặt. Khác biệt API giữa Ingress và Gateway API nằm ở topic tổng quan. Xem Kubernetes căn bản.",
           },
         ],
       },
@@ -71,7 +71,7 @@ BK.topic({
             cells: ["Đường đi", "ALB tới NodePort của node, kube-proxy chuyển tiếp tới pod.", "ALB gửi thẳng tới IP pod."],
             why: "Chọn bằng annotation `alb.ingress.kubernetes.io/target-type`. Chế độ `ip` cần CNI cấp cho pod IP định tuyến được trong VPC, như VPC CNI dùng IP phụ trên ENI (https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/how-it-works/).",
           },
-          ["Service cần", "Kiểu `NodePort` hoặc `LoadBalancer`.", "ClusterIP là đủ."],
+          ["Service cần", "Kiểu `NodePort` hoặc `LoadBalancer`.", "Không đòi kiểu `NodePort`."],
           {
             cells: ["Bắt buộc khi", "Không có trường hợp bắt buộc.", "Pod chạy Fargate, Hybrid Nodes, hoặc cân bằng qua IPv6."],
             why: "EKS chỉ cân bằng IPv6 tới IP target, không tới instance target (https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html).",
@@ -136,12 +136,12 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "**Ingress NGINX đã ngừng bảo trì** từ tháng 3/2026: không còn bản vá bảo mật.",
+          t: "**Ingress NGINX ngừng bảo trì** từ tháng 3/2026 theo thông báo của SIG Network: không còn bản vá bảo mật.",
           why: "Deployment đang chạy không bị hỏng và Helm chart, image vẫn tải được, nhưng repo chuyển read-only (https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/). SIG Network khuyên chuyển sang Gateway API hoặc ingress controller khác ngay.",
         },
         {
           t: "**IngressGroup** gộp nhiều Ingress vào một ALB, chỉ an toàn khi mọi người sửa Ingress cùng ranh giới tin cậy.",
-          why: "Ai có quyền tạo Ingress cũng có thể gắn cùng `group.name` và chèn rule ưu tiên cao hơn, ghi đè rule có sẵn (https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html). Phần lợi về chi phí xem Mạng VPC và chi phí.",
+          why: "Ai có quyền tạo Ingress cũng có thể gắn cùng `group.name` và chèn rule ưu tiên cao hơn, ghi đè rule có sẵn (https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html). Lợi ích chi phí của việc gộp ALB nằm ở topic khác. Xem Mạng VPC và chi phí.",
         },
         {
           t: "**NLB do controller tạo mặc định là internal**; cần `aws-load-balancer-scheme: internet-facing` để mở ra internet.",
