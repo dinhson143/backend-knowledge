@@ -7,7 +7,7 @@ BK.topic({
   needs: ["service-decomposition", "twelve-factor-config"],
   tldr: {
     t: "**Service catalog** (danh mục service): mỗi service ghi owner, lifecycle, API, phụ thuộc trong file cạnh code. **Golden path** (lối đi được hỗ trợ): template dựng service mới đúng chuẩn và tự vào catalog.",
-    why: "Backstage, framework developer portal mã nguồn mở thuộc CNCF, mô tả catalog là hệ thống tập trung theo dõi ownership và metadata của mọi phần mềm; nguồn sự thật là file YAML trong source control (https://backstage.io/docs/features/software-catalog/). White paper platforms của CNCF gọi gói workflow kèm project template và tài liệu là golden path (https://tag-app-delivery.cncf.io/whitepapers/platforms/).",
+    why: "Backstage, framework mã nguồn mở để dựng developer portal và là project CNCF Incubation (https://backstage.io/docs/overview/what-is-backstage). Backstage mô tả catalog là hệ thống tập trung theo dõi ownership và metadata của mọi phần mềm, dựa trên file YAML nằm cùng code (https://backstage.io/docs/features/software-catalog/). Docs khuyên đặt tên file là `catalog-info.yaml` (https://backstage.io/docs/features/software-catalog/descriptor-format). White paper platforms của CNCF gọi gói workflow kèm project template và tài liệu là golden path (https://tag-app-delivery.cncf.io/whitepapers/platforms/).",
   },
   story: {
     problem: "Hệ có hàng trăm service; sự cố lúc nửa đêm mà không ai biết service đó của team nào, ai đang gọi nó.",
@@ -22,8 +22,8 @@ BK.topic({
         why: "Backstage định nghĩa `owner` là entity, thường là team, chịu trách nhiệm cuối cùng cho component; `type`, `lifecycle`, `owner` là ba trường bắt buộc của kind Component (https://backstage.io/docs/features/software-catalog/descriptor-format).",
       },
       {
-        cells: ["`lifecycle`: experimental, production, deprecated", "Service khác có nên phụ thuộc vào nó không?"],
-        why: "Ba giá trị là ví dụ trong descriptor format của Backstage. Đánh dấu deprecated trong catalog cho người dùng thấy trước khi service bị gỡ; đây là suy luận về cách dùng.",
+        cells: ["`lifecycle`, ví dụ experimental, production, deprecated", "Service khác có nên phụ thuộc vào nó không?"],
+        why: "Backstage gọi ba giá trị này là well-known values, nhưng catalog nhận mọi giá trị lifecycle (https://backstage.io/docs/features/software-catalog/descriptor-format). Đánh dấu deprecated trong catalog cho người dùng thấy trước khi service bị gỡ; đây là suy luận về cách dùng.",
       },
       {
         cells: ["`providesApis`, `consumesApis`", "Đổi API này thì service nào bị ảnh hưởng?"],
