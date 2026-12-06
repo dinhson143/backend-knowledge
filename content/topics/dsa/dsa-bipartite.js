@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-graphs"],
   tldr: {
     t: "Graph là **bipartite** khi tô được hai màu sao cho mọi cạnh nối hai màu khác nhau. BFS tô xen kẽ; gặp cạnh hai đầu cùng màu là có **cycle lẻ**.",
-    why: "cp-algorithms ghi graph bipartite khi và chỉ khi mọi cycle có độ dài chẵn, và kiểm bằng chuỗi BFS từ mỗi đỉnh chưa thăm (https://cp-algorithms.com/graph/bipartite-check.html). USACO Guide ghi lời giải BFS hoặc DFS chạy O(N + M) (https://usaco.guide/silver/graph-traversal#application-graph-two-coloring).",
+    why: "cp-algorithms ghi graph bipartite khi và chỉ khi mọi cycle có độ dài chẵn, và kiểm bằng chuỗi BFS từ mỗi đỉnh chưa thăm (https://cp-algorithms.com/graph/bipartite-check.html). USACO Guide ghi lời giải Building Teams bằng BFS hoặc DFS chạy O(N + M) (https://usaco.guide/silver/graph-traversal#application-graph-two-coloring).",
   },
   story: {
     problem: "Đề chia người thành hai nhóm sao cho ai ghét nhau không chung nhóm, thử mọi cách chia tốn 2ⁿ.",
