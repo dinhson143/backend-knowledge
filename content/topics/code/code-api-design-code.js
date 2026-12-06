@@ -41,7 +41,7 @@ BK.topic({
     },
     {
       t: "**Parallel change** (expand, migrate, contract): thêm API mới song song, chuyển caller, rồi mới xoá API cũ.",
-      why: "Mỗi bước release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html).",
+      why: "Mỗi bước release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html). Chứng minh không còn caller trước khi xoá: xem Xoá code chết & deprecation nội bộ.",
     },
     "**Ẩn chi tiết**: tên bắt đầu `_` là nội bộ; `__all__` liệt kê API công khai của module.",
   ],
