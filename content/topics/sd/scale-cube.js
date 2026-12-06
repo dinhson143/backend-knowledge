@@ -22,8 +22,8 @@ BK.topic({
         why: "AKF nói trục X tăng capacity và availability, nhưng mỗi bản phải thấy toàn bộ dữ liệu nên cache kém dần khi dữ liệu lớn (https://akfpartners.com/growth-blog/scale-cube). Xem Horizontal Scaling & Stateless Service.",
       },
       {
-        cells: ["Y: tách chức năng", "Tách theo động từ (checkout) hoặc danh từ (customer) thành service riêng.", "Độ phức tạp code, quy mô tổ chức, fault isolation.", "Một chức năng nóng vẫn cần X hoặc Z."],
-        why: "Microservices là cách áp trục Y; mỗi service lo một nhóm chức năng gần nhau (https://microservices.io/articles/scalecube.html). AKF yêu cầu mỗi service có dữ liệu riêng không chia sẻ để giữ fault isolation (https://akfpartners.com/growth-blog/scale-cube). Xem Service Decomposition.",
+        cells: ["Y: tách chức năng", "Tách theo động từ (checkout) hoặc danh từ (customer) thành service riêng.", "Độ phức tạp code, quy mô tổ chức, fault isolation.", "Chức năng nóng trong một service."],
+        why: "Suy luận: một service nóng vẫn phải nhân bản hoặc chia dữ liệu bên trong nó. Microservices là cách áp trục Y; mỗi service lo một nhóm chức năng gần nhau (https://microservices.io/articles/scalecube.html). AKF yêu cầu mỗi service có dữ liệu riêng không chia sẻ để giữ fault isolation (https://akfpartners.com/growth-blog/scale-cube). Xem Service Decomposition.",
       },
       {
         cells: ["Z: chia dữ liệu", "Cùng code, mỗi bản chỉ lo một phần dữ liệu; router chọn bản theo key.", "Cỡ dữ liệu, lượng ghi, fault isolation theo nhóm khách.", "Quy mô tổ chức: mọi shard chạy cùng phần mềm."],
@@ -39,7 +39,7 @@ BK.topic({
         rows: [
           {
             cells: ["CPU app server đầy, dữ liệu vẫn vừa một database.", "X: thêm instance stateless."],
-            why: "Trục X không cần sửa code nếu app đã stateless. Xem Horizontal Scaling & Stateless Service.",
+            why: "Suy luận: app đã stateless thì thêm bản sao không phải sửa code. Xem Horizontal Scaling & Stateless Service.",
           },
           {
             cells: ["Nhiều team giẫm chân nhau trong một codebase, deploy phải chờ nhau.", "Y: tách service theo nghiệp vụ."],
@@ -76,7 +76,7 @@ BK.topic({
   ],
   cards: [
     ["Ba trục của Scale Cube là gì?", "X: nhân bản cả app sau load balancer. Y: tách theo chức năng thành service. Z: cùng code nhưng mỗi bản lo một phần dữ liệu."],
-    ["Trục nào giúp nhiều team làm việc độc lập?", "Trục Y. Trục X và Z chạy cùng một phần mềm nên không giúp quy mô tổ chức."],
+    ["Vì sao trục Z không giúp nhiều team làm việc độc lập?", "Mọi shard chạy cùng một phần mềm, nên codebase và team vẫn chung. Chỉ trục Y chia code theo nghiệp vụ."],
     ["Vì sao chỉ thêm instance không cứu được cache khi dữ liệu lớn?", "Trục X để mỗi bản thấy toàn bộ dữ liệu, nên cache mỗi bản phải chứa tập lớn. Trục Z thu nhỏ tập dữ liệu mỗi bản."],
   ],
 });
