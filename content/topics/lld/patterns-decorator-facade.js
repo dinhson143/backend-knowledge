@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Proxy", "Giống hệt.", "Kiểm soát truy cập: tạo lười, kiểm quyền, gọi từ xa.", "Object nặng chỉ tạo khi gọi lần đầu."],
-        why: "Cấu trúc giống Decorator; khác ở ý định. Proxy thường tự quản lý object bên trong, Decorator nhận object từ ngoài truyền vào.",
+        why: "Cấu trúc giống Decorator, khác ở ý định: Proxy quyết định có gọi object bên trong hay không, Decorator luôn gọi và thêm việc quanh lời gọi.",
       },
       {
         cells: ["Adapter", "Khác: đổi sang interface caller cần.", "Ghép class sẵn có vào code không khớp chữ ký.", "SDK `makeCharge(cents)` thành `pay(amount)`."],
@@ -42,7 +42,7 @@ BK.topic({
         head: ["Vai", "Trong ví dụ", "Việc"],
         rows: [
           ["Component", "`Fetcher`: interface có `get(url)`.", "Hợp đồng chung mà caller dựa vào."],
-          ["Concrete component", "`FakeHttp`: gọi mạng thật.", "Làm việc chính, không biết có lớp bọc."],
+          ["Concrete component", "`FakeHttp`: bản giả đứng thay client mạng.", "Làm việc chính, không biết có lớp bọc."],
           {
             cells: ["Base decorator", "`FetcherDecorator`: giữ `inner`, chuyển tiếp `get`.", "Mặc định chuyển tiếp mọi method xuống `inner`."],
             why: "Có base thì decorator con chỉ override method nó cần đổi. Interface có mười method mà không có base thì mỗi decorator phải tự chuyển tiếp đủ mười.",
@@ -302,16 +302,16 @@ BK.topic({
   ],
   cards: [
     [
-      "Decorator khác Adapter ở đâu?",
-      "Decorator giữ nguyên interface và thêm hành vi; Adapter đổi sang interface khác và không thêm hành vi.",
+      "Vì sao caller không phải sửa khi thêm hoặc bỏ một Decorator?",
+      "Decorator giữ đúng interface của object nó bọc; Adapter thì đổi interface nên caller phải dùng chữ ký mới.",
     ],
     [
-      "`Logging(Caching(http))` và `Caching(Logging(http))` khác gì?",
-      "Bản đầu ghi log mọi lời gọi; bản sau chỉ ghi khi cache-miss vì lời gọi trúng cache không xuống tới lớp log.",
+      "Vì sao `Caching(Logging(http))` chỉ ghi log khi cache-miss?",
+      "Lời gọi trúng cache trả kết quả ngay ở lớp ngoài, không xuống tới lớp log; đảo thứ tự thì log thấy mọi lời gọi.",
     ],
     [
-      "Facade khác Decorator ở đâu?",
-      "Facade đưa interface mới, gọn, điều phối nhiều object; Decorator giữ interface của đúng một object.",
+      "Vì sao Facade không thay được Decorator?",
+      "Facade đưa interface mới để điều phối nhiều object; Decorator phải giữ interface của đúng một object để xếp chồng được.",
     ],
   ],
 });
