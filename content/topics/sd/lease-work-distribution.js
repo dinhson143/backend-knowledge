@@ -39,7 +39,7 @@ BK.topic({
           },
           {
             cells: ["`ownerSwitchesSinceCheckpoint`", "Số lần đổi chủ từ checkpoint cuối.", "Phát hiện shard bị chuyền qua lại mà không tiến."],
-            why: "Số này tăng liên tục nghĩa là worker nhận lease rồi mất trước khi kịp checkpoint, thường do xử lý chậm hoặc cân tải quá tay.",
+            why: "Theo định nghĩa của cột, số này lớn nghĩa là lease đổi chủ nhiều lần mà chưa có checkpoint mới. Suy luận: nguyên nhân hay gặp là xử lý chậm hơn failover time hoặc cân tải quá tay.",
           },
         ],
       },
@@ -143,7 +143,7 @@ BK.topic({
   points: [
     {
       t: "**Chủ cũ có thể vẫn chạy** sau khi mất lease, nên ghi kết quả và checkpoint cũng phải có điều kiện.",
-      why: "Process bị GC pause không biết mình đã mất lease cho tới lần renew sau. KCL kiểm concurrency token của lease khi cập nhật và báo mất lease nếu token đổi (https://github.com/awslabs/amazon-kinesis-client/blob/master/amazon-kinesis-client/src/main/java/software/amazon/kinesis/leases/dynamodb/DynamoDBLeaseRenewer.java). Ghi ra hệ thống ngoài thì cần fencing token, xem Distributed Lock.",
+      why: "Process bị GC pause không biết mình đã mất lease cho tới lần renew sau. KCL cập nhật trường ứng dụng của lease với điều kiện `leaseCounter` trong bảng khớp số worker đang giữ, nên chủ cũ ghi muộn sẽ thất bại (https://github.com/awslabs/amazon-kinesis-client/blob/master/amazon-kinesis-client/src/main/java/software/amazon/kinesis/leases/LeaseRefresher.java). Ghi ra hệ thống ngoài thì cần fencing token, xem Distributed Lock.",
     },
     {
       t: "**Xử lý phải idempotent** — chuyển lease luôn kéo theo xử lý lại phần sau checkpoint.",
@@ -154,7 +154,7 @@ BK.topic({
       why: "KCL khuyên tăng `failoverTimeMillis` khi có nhiều shard để giảm IOPS DynamoDB dùng cho theo dõi lease. Worker treo ngắn hơn failover time thì không mất lease.",
     },
     {
-      t: "**Nhường lease êm khi deploy** — chủ cũ checkpoint xong rồi mới giao.",
+      t: "**Nhường lease êm khi chuyển chủ** — chủ cũ checkpoint xong rồi mới giao.",
       why: "KCL 3.x bật `isGracefulLeaseHandoffEnabled` mặc định, chờ record processor tắt tối thiểu `gracefulLeaseHandoffTimeoutMillis` 30.000 ms; checkpoint phải làm trong `shutdownRequested()` mới được hưởng.",
     },
     {
@@ -162,8 +162,8 @@ BK.topic({
       why: "Leader election chỉ cần một lease cho cả cluster, như Kubernetes Lease cho `kube-scheduler` (https://kubernetes.io/docs/concepts/architecture/leases/). Bảng lease chia N đơn vị cho M worker. Xem Consensus & Leader Election.",
     },
     {
-      t: "**Kafka consumer group làm việc này trong broker**; bảng lease là cách tự làm khi nguồn không có coordinator.",
-      why: "KCL tự giữ trạng thái gán shard trong các bảng DynamoDB của chính ứng dụng. Với Kafka, group coordinator trong broker gán partition cho consumer; xem Kafka chuyên sâu.",
+      t: "**Kafka consumer group đã có sẵn cơ chế chia partition**; bảng lease là cách tự làm khi nguồn không có.",
+      why: "KCL tự giữ trạng thái gán shard trong các bảng DynamoDB của chính ứng dụng. Với Kafka, partition được chia cho các consumer trong group và chia lại khi group đổi; xem Kafka chuyên sâu.",
     },
   ],
   tips: [

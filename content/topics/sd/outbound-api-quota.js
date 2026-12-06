@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Xin token** — script nạp và trừ token nguyên tử, thiếu thì trả số giây phải chờ.",
-          why: "Redis chạy cả Lua script như một khối nguyên tử, chặn mọi lệnh khác trong lúc chạy (https://redis.io/docs/latest/develop/programmability/eval-intro/). Hai instance đọc rồi trừ bằng hai lệnh rời sẽ cùng thấy còn một token.",
+          why: "Redis chạy cả Lua script như một khối nguyên tử, chặn mọi lệnh khác trong lúc chạy (https://redis.io/docs/latest/develop/programmability/eval-intro/). Hai instance đọc rồi trừ bằng hai lệnh rời sẽ cùng thấy còn một token. Thuật toán bucket: xem Rate Limiting.",
         },
         {
           t: "**Chờ hoặc từ bỏ** — job nền ngủ đủ thời gian; request của người dùng quá hạn chờ thì báo lỗi sớm.",

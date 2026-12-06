@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Timing wheel một tầng", "O(1) cả hai.", "Rất nhiều timer ngắn, chấp nhận sai một tick."],
-            why: "Wheel kích thước n, tick u giữ được timer trong khoảng n × u; xa hơn là tràn. Netty `HashedWheelTimer` mặc định tick 100 ms và 512 ô (https://netty.io/4.1/api/io/netty/util/HashedWheelTimer.html).",
+            why: "Wheel n ô, tick u chỉ phủ n × u; timer xa hơn thì wheel đơn giản coi là tràn, còn Netty `HashedWheelTimer` gắn số vòng còn lại `remainingRounds` (https://github.com/netty/netty/blob/4.1/common/src/main/java/io/netty/util/HashedWheelTimer.java). Netty mặc định tick 100 ms và 512 ô (https://netty.io/4.1/api/io/netty/util/HashedWheelTimer.html).",
           },
           {
             cells: ["Hierarchical timing wheel", "Thêm O(m) với m là số tầng, huỷ O(1).", "Timer trải từ mili giây tới giờ."],
