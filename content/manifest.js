@@ -391,6 +391,7 @@
     "content/topics/cs/pl-parsing-ast.js",
     "content/topics/cs/sec-crypto-primitives.js",
     "content/topics/cs/sec-web-attacks.js",
+    "content/topics/cs/sec-injection.js",
     "content/topics/cs/hw-cpu-execution.js",
     "content/topics/cs/os-cpu-cache-locality.js",
     "content/topics/cs/pl-regex-automata.js",
