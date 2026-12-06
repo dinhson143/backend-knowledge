@@ -209,6 +209,7 @@
     "content/topics/sd/dependency-management.js",
     "content/topics/sd/supply-chain-security.js",
     "content/topics/sd/node-image-patching.js",
+    "content/topics/sd/security-incident-response.js",
     "content/topics/sd/privacy-engineering.js",
     "content/topics/sd/cost-awareness.js",
     "content/topics/sd/spot-interruption.js",
