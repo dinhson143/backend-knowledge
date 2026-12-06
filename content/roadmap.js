@@ -80,7 +80,7 @@ window.ROADMAP = [
       { id: "cs.net", title: "Mạng máy tính", topics: ["net-url-to-page", "net-dns-deep", "net-tcp-deep", "net-sockets", "net-udp", "net-zero-copy", "net-http-semantics", "net-http-caching", "net-http-versions", "net-websocket", "net-grpc", "net-tls", "net-cors-cookies", "net-ip-subnet-nat", "net-mtu-pmtud", "net-packet-diagnostics", "net-bgp-anycast"] },
       { id: "cs.arch", title: "Kiến trúc máy tính", topics: ["hw-numbers-float", "hw-text-encoding", "hw-endianness", "hw-cpu-execution", "os-cpu-cache-locality"] },
       { id: "cs.lang", title: "Compiler & Interpreter", topics: ["pl-compile-vs-interpret", "pl-type-systems", "pl-parsing-ast", "pl-regex-automata", "pl-linking-loading", "pl-memory-safety"] },
-      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-xss-csp", "sec-injection", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging", "sec-session-lifecycle", "sec-mfa-passkeys", "sec-ssrf-egress", "sec-file-upload", "sec-pki-certificates", "sec-saml-sso", "sec-scim-provisioning", "sec-ldap-kerberos", "sec-sender-constrained-tokens"] },
+      { id: "cs.security", title: "Bảo mật & mật mã", topics: ["sec-crypto-primitives", "sec-web-attacks", "sec-xss-csp", "sec-security-headers", "sec-injection", "sec-request-smuggling", "sec-threat-modeling", "sec-api-top10", "sec-account-abuse", "sec-webhook-signing", "sec-audit-logging", "sec-session-lifecycle", "sec-mfa-passkeys", "sec-ssrf-egress", "sec-file-upload", "sec-pki-certificates", "sec-saml-sso", "sec-scim-provisioning", "sec-ldap-kerberos", "sec-sender-constrained-tokens"] },
     ] },
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
@@ -120,7 +120,7 @@ window.ROADMAP = [
       { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting", "ebpf-observability"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "shadow-traffic", "delivery-metrics-dora", "change-management", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["business-impact-analysis", "failure-mode-analysis", "chaos-engineering", "deterministic-simulation-testing", "backup-strategy", "dr-drill"] },
-      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "prod-access-control", "dependency-management", "supply-chain-security", "node-image-patching", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
+      { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "zero-trust-architecture", "prod-access-control", "dependency-management", "supply-chain-security", "node-image-patching", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
       { id: "ops.cost", title: "FinOps", topics: ["cost-awareness", "spot-interruption"] },
     ] },
   { id: "lld", title: "Low-Level Design", goal: "Học xong bạn thiết kế lớp cho một bài LLD: entity, nguyên tắc, pattern, UML và state machine, rồi code xong trong vòng machine coding.", parallel: true,
