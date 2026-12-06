@@ -55,7 +55,7 @@ BK.topic({
           "Thêm hành vi mà không đổi class",
           "Thêm topping, logging wrapper",
         ],
-        why: "Subclass cho từng tổ hợp topping thì bùng nổ (`CheeseOlivePizza`…). Decorator bọc object gốc, cùng implement `Pizza`, xếp chồng lúc runtime.",
+        why: "Subclass cho từng tổ hợp topping thì bùng nổ (`CheeseOlivePizza`…). Decorator bọc object gốc, cùng implement `Pizza`, xếp chồng lúc runtime. Code chạy được: xem Decorator và Facade có code.",
       },
       {
         cells: [
