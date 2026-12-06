@@ -30,12 +30,12 @@ BK.topic({
             why: "Asana tìm manager biết lập quy trình và gỡ trở ngại để team chạy nhanh, đã giải xung đột, và giữ quan hệ tốt giữa kỹ sư và PM. Phối hợp với PM: xem Làm việc cross-functional.",
           },
           {
-            cells: ["**Xây team**", "Định nghĩa vị trí cần tuyển, tuyển người, phối hợp với recruiter.", "Một lần tuyển từ mô tả vị trí tới chốt người."],
-            why: "Asana coi tuyển người là phần lớn của vai trò và muốn nghe bạn từng phối hợp với recruiter ra sao. Amazon Hire and Develop the Best: nâng chuẩn với mỗi lần tuyển và thăng chức (https://atoz.amazon/en-us/discover/leadership-principles).",
+            cells: ["**Xây team**", "Lường trước nhu cầu team, tuyển người, phối hợp với recruiter.", "Một lần tuyển từ mô tả vị trí tới chốt người."],
+            why: "Asana ghi tuyển người và lập kế hoạch cho team là phần lớn của vai trò manager, và muốn nghe bạn từng phối hợp với recruiter ra sao. Amazon Hire and Develop the Best: nâng chuẩn với mỗi lần tuyển và thăng chức (https://atoz.amazon/en-us/discover/leadership-principles).",
           },
           {
-            cells: ["**Quyết định khi mơ hồ**", "Chọn ưu tiên và tạo rõ ràng cho team khi thông tin chưa đủ.", "Một lần bạn chọn việc team không làm."],
-            why: "Asana ghi manager phải ra quyết định khi còn mơ hồ để tạo rõ ràng cho người báo cáo và team. Project Oxygen của Google có “Make strong decisions” trong mười hành vi của manager hiệu quả.",
+            cells: ["**Tự chủ, phối hợp, giao tiếp**", "Quyết định khi còn mơ hồ, đặt ưu tiên, nhận trách nhiệm, giao tiếp rõ.", "Một lần bạn chọn việc team không làm."],
+            why: "Nhóm này của Asana ghi manager phải ra quyết định khi còn mơ hồ để tạo rõ ràng cho người báo cáo và team, đồng thời phối hợp và giao tiếp tốt. Project Oxygen của Google có “Make strong decisions” trong mười hành vi của manager hiệu quả.",
           },
         ],
       },
@@ -93,8 +93,8 @@ BK.topic({
       title: "Kỹ thuật vẫn bị chấm",
       points: [
         {
-          t: "Ở Asana, manager còn code gần đây gặp bài coding; manager lâu năm gặp system design và data modeling.",
-          why: "Đây là cách Asana chia trong bài 2019, nơi khác có thể khác; họ ghi không đòi cú pháp hoàn hảo, mà chấm cách phân tích vấn đề. Hỏi recruiter vòng kỹ thuật của chỗ bạn ứng tuyển.",
+          t: "Ở Asana, manager còn code trong vài năm gần đây gặp bài coding; manager lâu năm gặp system design và data modeling.",
+          why: "Đây là cách Asana chia trong bài 2019, nơi khác có thể khác. Họ ghi không đòi cú pháp hoàn hảo và coi trọng system design, data modeling hơn nhớ cấu trúc dữ liệu hay thuật toán. Hỏi recruiter vòng kỹ thuật của chỗ bạn ứng tuyển.",
         },
         {
           t: "Kể sâu một dự án phải có cả kiến trúc lẫn phần người: ai làm gì, bạn quyết gì, team đổi gì sau đó.",
@@ -120,7 +120,7 @@ BK.topic({
     ],
     [
       "Bốn nhóm chuyện EM nên chuẩn bị là gì?",
-      "Hỗ trợ người báo cáo, hỗ trợ team, xây team (tuyển người), và quyết định khi mơ hồ.",
+      "Hỗ trợ người báo cáo, hỗ trợ team, xây team (tuyển người), và tự chủ: quyết định khi mơ hồ, phối hợp, giao tiếp.",
     ],
     [
       "Kể ca hiệu suất thấp theo mạch nào?",

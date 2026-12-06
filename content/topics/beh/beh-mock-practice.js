@@ -22,7 +22,7 @@ BK.topic({
       points: [
         {
           t: "**Tự nói thành tiếng** — viết gạch đầu dòng cho mỗi chuyện, nói to và bấm giờ từng chuyện.",
-          why: "Handbook khuyên ghi gạch đầu dòng và tập nói gần ngày phỏng vấn thay vì học thuộc, để câu trả lời tự nhiên. Bài mẹo phỏng vấn của Amazon khuyên tập trước gương hoặc với một người (https://www.aboutamazon.com/news/workplace/recruiters-offer-their-best-tips-for-interviewing-at-amazon). Ghi âm rồi nghe lại là gợi ý của site.",
+          why: "Handbook khuyên ghi gạch đầu dòng và tập nói gần ngày phỏng vấn thay vì học thuộc, để câu trả lời tự nhiên. Bài mẹo phỏng vấn của Amazon khuyên tập kể một mình hoặc với người khác (https://www.aboutamazon.com/news/workplace/recruiters-offer-their-best-tips-for-interviewing-at-amazon). Ghi âm rồi nghe lại là gợi ý của site.",
         },
         {
           t: "**Bị hỏi dồn** — nhờ AI hoặc bạn bè hỏi câu chưa chuẩn bị và câu đào sâu sau mỗi chuyện.",
