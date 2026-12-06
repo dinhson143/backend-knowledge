@@ -175,6 +175,7 @@
     "content/topics/sd/k8s-monitoring.js",
     "content/topics/sd/dashboard-design.js",
     "content/topics/sd/prometheus-at-scale.js",
+    "content/topics/sd/queue-lag-slo.js",
     "content/topics/sd/twelve-factor-config.js",
     "content/topics/sd/ml-basics-for-swe.js",
     "content/topics/sd/ml-serving.js",
