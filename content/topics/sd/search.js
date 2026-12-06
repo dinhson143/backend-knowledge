@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Engine riêng (Elasticsearch, OpenSearch)", "BM25, fuzzy, facet, scale ngang bằng shard.", "Thêm một hệ và pipeline đồng bộ; search trễ DB.", "Relevance là tính năng chính, tập lớn."],
-            why: "Shard, refresh, mapping và cách đồng bộ: xem Elasticsearch Deep Dive.",
+            why: "Shard, refresh, mapping và cách đồng bộ: xem Elasticsearch Deep Dive. Một query chạy trên nhiều shard thế nào: xem Distributed Search: query & fetch.",
           },
         ],
       },

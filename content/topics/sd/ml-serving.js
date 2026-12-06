@@ -46,7 +46,7 @@ BK.topic({
     },
     {
       t: "**Chống skew**: dùng chung code cho train và serve, và ghi lại feature lúc serve để train lại.",
-      why: "Feature tính bằng hai đoạn code khác nhau sẽ lệch dần, và model nhận đầu vào khác lúc đã học (Rules of ML #32 và #29, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+      why: "Feature tính bằng hai đoạn code khác nhau sẽ lệch dần, và model nhận đầu vào khác lúc đã học (Rules of ML #32 và #29, https://developers.google.com/machine-learning/guides/rules-of-ml). Phát hiện skew khi model đã chạy: xem Model Monitoring & Drift.",
     },
     {
       t: "**Rollout model mới**: so điểm với model cũ trước khi người dùng thấy, chốt khi metric không tệ đi.",
