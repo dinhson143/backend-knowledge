@@ -140,7 +140,7 @@ window.ROADMAP = [
     parts: [
       { id: "dsa.complexity", title: "Độ phức tạp", topics: ["bigo", "dsa-recursion", "math-probability", "dsa-number-theory"] },
       { id: "dsa.ds", title: "Cấu trúc dữ liệu", topics: ["ds", "dsa-arrays-hashing", "dsa-linked-list", "dsa-stack-monotonic", "dsa-heap-topk", "dsa-trees", "dsa-tree-construction", "dsa-trie", "dsa-range-trees", "dsa-design-ds"] },
-      { id: "dsa.algo", title: "Thuật toán", topics: ["algo", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-sum", "dsa-strings", "dsa-string-matching", "dsa-sorting", "dsa-cyclic-sort", "dsa-binary-search-answer", "dsa-intervals", "dsa-greedy", "dsa-backtracking", "dsa-graphs", "dsa-state-space-bfs", "dsa-bipartite", "dsa-matrix", "dsa-shortest-path-mst", "dsa-scc-bridges", "dsa-bit-manipulation", "dsa-dp", "dsa-kadane-stock", "dsa-dp-advanced"] },
+      { id: "dsa.algo", title: "Thuật toán", topics: ["algo", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-sum", "dsa-strings", "dsa-string-matching", "dsa-sorting", "dsa-cyclic-sort", "dsa-binary-search-answer", "dsa-intervals", "dsa-greedy", "dsa-backtracking", "dsa-graphs", "dsa-state-space-bfs", "dsa-bipartite", "dsa-matrix", "dsa-shortest-path-mst", "dsa-scc-bridges", "dsa-bit-manipulation", "dsa-dp", "dsa-kadane-stock", "dsa-dp-advanced", "dsa-game-dp"] },
     ] },
 ];
 
