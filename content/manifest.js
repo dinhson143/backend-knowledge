@@ -182,6 +182,7 @@
     "content/topics/sd/telemetry-cost-governance.js",
     "content/topics/sd/otel-collector-ops.js",
     "content/topics/sd/batch-job-monitoring.js",
+    "content/topics/sd/alert-rule-testing.js",
     "content/topics/sd/twelve-factor-config.js",
     "content/topics/sd/ml-basics-for-swe.js",
     "content/topics/sd/ml-serving.js",
