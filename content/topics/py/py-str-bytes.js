@@ -108,7 +108,7 @@ BK.topic({
   points: [
     {
       t: "**Socket và stream trả byte theo chunk tuỳ ý**, có thể cắt giữa một ký tự nhiều byte.",
-      why: "`recv(bufsize)` chỉ giới hạn số byte tối đa mỗi lần (https://docs.python.org/3/library/socket.html#socket.socket.recv). Decode từng chunk sẽ ném `unexpected end of data`; dùng `codecs.getincrementaldecoder`, decode sau khi đã tách xong message, hoặc `makefile(encoding=...)`.",
+      why: "`recv(bufsize)` chỉ giới hạn số byte tối đa mỗi lần (https://docs.python.org/3/library/socket.html#socket.socket.recv). Decode từng chunk sẽ ném `unexpected end of data`; dùng `codecs.getincrementaldecoder`, decode sau khi đã tách xong message, hoặc `makefile(encoding=...)`. Tách message theo độ dài: xem bytes, struct & memoryview.",
     },
     {
       t: "**`str(bytes)` không decode** — f-string, log và URL ghép từ `bytes` ra chuỗi dạng `b'...'`.",

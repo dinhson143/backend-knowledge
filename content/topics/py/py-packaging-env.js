@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "Không cần activate: gọi thẳng `.venv/bin/python` (Windows: `.venv\\Scripts\\python`). Activate chỉ thêm thư mục `bin` vào `PATH`.",
-      why: "Script cài trong venv có shebang trỏ về interpreter của venv (https://docs.python.org/3/library/venv.html).",
+      why: "Script cài trong venv có shebang trỏ về interpreter của venv (https://docs.python.org/3/library/venv.html). Tự khai lệnh cho project bằng `[project.scripts]`: xem CLI: argparse & Entry Point.",
     },
     "Dependency trong `pyproject.toml` là **ràng buộc**; lock file là **một nghiệm** của nó. Library chỉ phát hành ràng buộc, app commit thêm lock file.",
     {
