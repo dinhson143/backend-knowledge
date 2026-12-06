@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Model quality", "Label thật ghép với dự đoán", "Có", "Accuracy, precision giảm thật sự."],
-        why: "SageMaker Model Monitor có loại giám sát riêng cho drift của metric chất lượng như accuracy (https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html).",
+        why: "SageMaker Model Monitor có loại giám sát riêng cho drift của metric chất lượng như accuracy (https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html). Dịch vụ này không còn nhận khách hàng mới, nhưng các bước capture, baseline, so, báo vẫn là khung chung.",
       },
       {
         cells: ["Feature attribution", "Mức đóng góp feature lúc baseline", "Không", "Model dựa vào feature khác với lúc train."],
@@ -131,6 +131,6 @@ BK.topic({
   cards: [
     ["Skew và drift khác nhau ở đâu?", "Skew so phân phối feature ở production với tập train; drift so với chính production ở giai đoạn trước."],
     ["Phân phối feature không đổi thì model có chắc ổn không?", "Không: quan hệ giữa feature và label có thể đổi. Chỉ label thật mới đo được chất lượng."],
-    ["Vertex AI đo khoảng cách phân phối bằng gì?", "L-infinity distance cho feature category, Jensen-Shannon divergence cho feature số; ngưỡng mặc định 0,3."],
+    ["Vertex AI đo khoảng cách phân phối bằng gì?", "Bản v1: L-infinity distance cho feature category, Jensen-Shannon divergence cho feature số; ngưỡng mặc định 0,3."],
   ],
 });
