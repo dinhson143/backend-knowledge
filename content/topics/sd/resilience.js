@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["Fallback / degrade", "Trắng trang khi tính năng phụ hỏng", "Cache cũ, giá trị mặc định, ẩn"],
-        why: "Gợi ý từ cache cũ tốt hơn lỗi cả trang. Không dùng cho số dư, tồn kho.",
+        why: "Gợi ý từ cache cũ tốt hơn lỗi cả trang. Không dùng cho số dư, tồn kho. Xem Graceful Degradation & Fallback.",
       },
     ],
   },
