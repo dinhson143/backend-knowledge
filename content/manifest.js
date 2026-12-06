@@ -102,6 +102,7 @@
     "content/topics/sd/temporal.js",
     "content/topics/sd/kafka-connect-schema-registry.js",
     "content/topics/sd/rabbitmq.js",
+    "content/topics/sd/sqs-sns.js",
     "content/topics/sd/kafka-kinesis-pulsar.js",
     "content/topics/sd/kafka-transactions.js",
     "content/topics/sd/kafka-consumer-autoscaling.js",
