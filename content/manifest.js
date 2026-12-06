@@ -241,6 +241,7 @@
     "content/topics/lld/solid.js",
     "content/topics/lld/principles-other.js",
     "content/topics/lld/patterns-gof.js",
+    "content/topics/lld/patterns-decorator-facade.js",
     "content/topics/lld/ood-state-machine.js",
     "content/topics/lld/lld-undo-redo.js",
     "content/topics/lld/concurrency.js",
