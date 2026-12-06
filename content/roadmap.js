@@ -37,7 +37,7 @@ window.ROADMAP = [
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "chain-replication", "gossip-failure-detection", "anti-entropy-repair", "time-ordering", "crdt-conflict-resolution"] },
       { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra"] },
-      { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "fan-out-timeline", "pattern-scaling-writes"] },
+      { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "fan-out-timeline", "pattern-scaling-writes", "distributed-counter"] },
     ] },
   { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy, xử lý contention giữa nhiều máy và điều phối quy trình nhiều bước.",
     parts: [

@@ -85,6 +85,7 @@
     "content/topics/sd/pattern-scaling-reads.js",
     "content/topics/sd/fan-out-timeline.js",
     "content/topics/sd/pattern-scaling-writes.js",
+    "content/topics/sd/distributed-counter.js",
     "content/topics/sd/pattern-realtime.js",
     "content/topics/sd/realtime-gateway-scale.js",
     "content/topics/sd/realtime-presence.js",
