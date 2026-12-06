@@ -341,6 +341,7 @@
     "content/topics/cs/thr-thread-pool.js",
     "content/topics/cs/io-connection-pool.js",
     "content/topics/cs/thr-green-threads.js",
+    "content/topics/cs/thr-work-stealing.js",
     "content/topics/cs/thr-goroutine-channel.js",
     "content/topics/cs/os-file-descriptors.js",
     "content/topics/cs/io-blocking-models.js",
