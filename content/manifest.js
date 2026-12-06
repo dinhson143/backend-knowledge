@@ -61,6 +61,7 @@
     "content/topics/sd/patterns.js",
     "content/topics/sd/problem-families.js",
     "content/topics/sd/deep-dive-tradeoffs.js",
+    "content/topics/sd/sd-interview-rubric.js",
     "content/topics/sd/kafka.js",
     "content/topics/sd/message-ordering.js",
     "content/topics/sd/message-priority.js",
