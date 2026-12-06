@@ -7,7 +7,7 @@ BK.topic({
   needs: ["problem-families", "sd-interview-rubric"],
   tldr: {
     t: "Học nền trước, rồi luyện **chủ động**: tự giải đề trên bảng vẽ, chỉ mở đáp án khi đã làm xong, ghi lỗi theo rubric, cuối cùng **mock** nói to trước người thật.",
-    why: "Hello Interview cho rằng tự làm giúp nhớ gấp khoảng 10 lần so với đọc hay xem thụ động (https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare). Họ cũng nêu lỗi hay gặp là đọc rất nhiều mà khi phỏng vấn không áp dụng được.",
+    why: "Hello Interview cho rằng tự làm giúp nhớ gấp khoảng 10 lần so với đọc hay xem thụ động (https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare). Họ cũng nêu lỗi hay gặp là đọc rất nhiều mà khi phỏng vấn không áp dụng được (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
   },
   story: {
     problem: "Đọc hết lời giải mẫu vẫn đứng hình khi phải tự vẽ trước interviewer trong 45 phút.",
@@ -57,7 +57,7 @@ BK.topic({
           },
           {
             cells: ["Đã có kinh nghiệm", "Có thể chuẩn bị dưới một tuần, dồn thời gian vào luyện đề."],
-            why: "Hello Interview khuyên đọc theo thứ tự nhưng bỏ qua phần đã nắm vững.",
+            why: "Hello Interview khuyên đọc theo thứ tự nhưng bỏ qua phần đã nắm vững (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
           },
           {
             cells: ["Còn rất ít thời gian", "Học khung trả lời, lướt key technology, phần còn lại cho core concept."],
@@ -78,7 +78,7 @@ BK.topic({
           why: "Đọc cho cảm giác đã hiểu; chỉ khi tự vẽ mới lộ chỗ không biết bước tiếp theo.",
         },
         {
-          t: "**Học thuộc HLD mẫu** — interviewer đổi một NFR là lời giải thuộc lòng hết đúng.",
+          t: "**Học thuộc HLD mẫu** — interviewer hỏi vì sao và trade-off là lời giải thuộc lòng lộ ngay.",
           why: "Interviewer hỏi lý do và trade-off để bắt câu trả lời học thuộc (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
         },
         {
