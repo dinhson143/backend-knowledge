@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Cache dependency", "Thời gian tải và cài package.", "Key chứa hash của lockfile."],
-        why: "`actions/cache` tìm key khớp đúng trước, không có thì thử từng `restore-keys` theo thứ tự và lấy bản mới nhất. Mặc định mỗi repo có 10 GB cache; entry không ai đọc quá 7 ngày bị xoá (https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching).",
+        why: "`actions/cache` tìm key khớp đúng, rồi khớp tiền tố của key, rồi thử từng `restore-keys` theo thứ tự và lấy bản mới nhất. Mặc định mỗi repo có 10 GB cache; entry không ai đọc quá 7 ngày bị xoá (https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching).",
       },
       {
         cells: ["Layer cache của Docker", "Build image trên runner mới mỗi lần.", "Đẩy cache ra ngoài runner bằng `--cache-to`."],

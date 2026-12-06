@@ -108,7 +108,7 @@ BK.topic({
         },
         {
           t: "**Spot** có thể bị thu hồi sau thông báo 2 phút; lifecycle hook không giữ được instance đó.",
-          why: "Bật Capacity Rebalancing để ASG thay sớm instance Spot có rủi ro bị thu hồi cao (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html). Một ASG trộn được nhiều instance type, cả Spot lẫn On-Demand.",
+          why: "Bật Capacity Rebalancing để ASG thay sớm instance Spot có rủi ro bị thu hồi cao (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html). Một ASG trộn được nhiều instance type, cả Spot lẫn On-Demand (https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html).",
         },
       ],
     },
