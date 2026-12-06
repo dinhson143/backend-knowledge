@@ -7,7 +7,7 @@ BK.topic({
   needs: ["problem-families", "sd-interview-rubric"],
   tldr: {
     t: "Học nền trước, rồi luyện **chủ động**: tự giải đề trên bảng vẽ, chỉ mở đáp án khi đã làm xong, ghi lỗi theo rubric, cuối cùng **mock** nói to trước người thật.",
-    why: "Hello Interview cho rằng tự làm giúp nhớ gấp khoảng 10 lần so với đọc hay xem thụ động (https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare). Họ cũng nêu lỗi hay gặp là đọc rất nhiều mà khi phỏng vấn không áp dụng được (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
+    why: "Hello Interview cho rằng tự làm giúp nhớ gấp 10 lần so với đọc hay xem thụ động; đây là nhận định của họ, không kèm số liệu đo (https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare). Họ cũng nêu lỗi hay gặp là đọc rất nhiều mà khi phỏng vấn không áp dụng được (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
   },
   story: {
     problem: "Đọc hết lời giải mẫu vẫn đứng hình khi phải tự vẽ trước interviewer trong 45 phút.",
@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**Đọc requirement, tự giải có giờ** — vẽ trên giấy hoặc bảng vẽ ảo theo khung sáu bước.",
-          why: "Hello Interview gợi ý tự làm trên bảng vẽ ảo như Excalidraw hoặc công cụ guided practice của họ. Bấm giờ theo buổi 45–60 phút là site đề xuất. Xem Khung trả lời System Design.",
+          why: "Hello Interview gợi ý tự làm trên bảng vẽ ảo như Excalidraw hoặc công cụ guided practice của họ (https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare). Bấm giờ theo buổi 45–60 phút là site đề xuất. Xem Khung trả lời System Design.",
         },
         {
           t: "**Làm xong mới mở đáp án** — so từng bước: FR, entity, API, HLD, deep dive.",
@@ -42,7 +42,7 @@ BK.topic({
         },
         {
           t: "**Mock với người thật** — nói to trước người đóng vai interviewer, có bấm giờ.",
-          why: "Hello Interview nhấn mạnh giải thích design thành lời dưới áp lực thời gian là kỹ năng riêng, đọc không luyện được. Họ gợi ý mock với người làm ở công ty bạn nhắm tới.",
+          why: "Hello Interview nhấn mạnh giải thích design thành lời dưới áp lực thời gian là kỹ năng riêng, đọc không luyện được. Họ gợi ý mock với người làm ở công ty bạn nhắm tới (https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare).",
         },
       ],
     },
@@ -57,15 +57,15 @@ BK.topic({
           },
           {
             cells: ["Đã có kinh nghiệm", "Có thể chuẩn bị dưới một tuần, dồn thời gian vào luyện đề."],
-            why: "Hello Interview khuyên đọc theo thứ tự nhưng bỏ qua phần đã nắm vững (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
+            why: "Hello Interview kể họ đã thấy ứng viên chuẩn bị thành công dưới một tuần, và khuyên đọc theo thứ tự nhưng bỏ qua phần đã vững (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
           },
           {
             cells: ["Còn rất ít thời gian", "Học khung trả lời, lướt key technology, phần còn lại cho core concept."],
-            why: "Thứ tự ưu tiên này lấy từ trang Introduction của Hello Interview.",
+            why: "Đây là thứ tự Hello Interview gợi ý khi gấp; common pattern không nằm trong gợi ý này, nên để lại nếu còn thời gian (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
           },
           {
             cells: ["Chưa kịp chuẩn bị", "Hỏi recruiter dời lịch phỏng vấn."],
-            why: "Hello Interview nêu recruiter thường muốn bạn có cơ hội đỗ cao hơn là phỏng vấn sớm.",
+            why: "Theo ý kiến của Hello Interview, recruiter thường muốn bạn có cơ hội đỗ cao hơn là phỏng vấn sớm, và đa số sẵn lòng dời (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
           },
         ],
       },
@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Chỉ luyện đề quen** — đề lạ mới kiểm khả năng xếp họ và tự dẫn bài.",
-          why: "Phỏng vấn thật hay ghép hai ba họ trong một đề, nên cần luyện cả đề chưa gặp.",
+          why: "Suy luận của site: đề thật có thể ghép nhiều họ hoặc là đề chưa gặp, nên cần luyện cả đề lạ.",
         },
       ],
     },
@@ -94,7 +94,7 @@ BK.topic({
   ],
   cards: [
     ["Khi nào mới mở đáp án mẫu?", "Khi đã tự giải xong có bấm giờ; mở sớm biến bài luyện thành đọc thụ động."],
-    ["Vì sao cần mock dù đã giải nhiều đề?", "Giải thích design thành lời dưới áp lực thời gian là kỹ năng riêng, đọc và tự giải không luyện được."],
+    ["Vì sao cần mock dù đã giải nhiều đề?", "Giải thích design thành lời dưới áp lực thời gian là kỹ năng riêng, đọc không luyện được."],
     ["Còn rất ít thời gian thì học gì trước?", "Khung trả lời, lướt key technology, phần còn lại cho core concept."],
   ],
 });
