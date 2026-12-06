@@ -458,6 +458,7 @@
     "content/topics/code/code-immutability.js",
     "content/topics/code/code-fp-vs-oop.js",
     "content/topics/code/code-generics-types.js",
+    "content/topics/code/code-sum-types.js",
     "content/topics/code/code-api-design-code.js",
     "content/topics/code/code-dead-code-removal.js",
     "content/topics/code/code-testing-fundamentals.js",
