@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Proxy", "Giống hệt.", "Kiểm soát truy cập: tạo lười, kiểm quyền, gọi từ xa.", "Object nặng chỉ tạo khi gọi lần đầu."],
-        why: "Cấu trúc giống Decorator, khác ở ý định: Proxy quyết định có gọi object bên trong hay không, Decorator luôn gọi và thêm việc quanh lời gọi.",
+        why: "Cấu trúc giống Decorator, khác ở ý định: Proxy thường tự quản vòng đời object bên trong, còn việc ghép các lớp Decorator luôn do client quyết định (https://refactoring.guru/design-patterns/proxy).",
       },
       {
         cells: ["Adapter", "Khác: đổi sang interface caller cần.", "Ghép class sẵn có vào code không khớp chữ ký.", "SDK `makeCharge(cents)` thành `pay(amount)`."],
