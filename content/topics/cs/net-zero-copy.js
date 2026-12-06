@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "**`reuseport` hợp với tải nhẹ mỗi request**; worker hay block thì làm chậm cả kết nối chưa accept.",
-          why: "Kernel đã gán kết nối cho socket của worker đó, nên worker kẹt giữ chúng chờ theo (https://www.f5.com/company/blog/nginx/socket-sharding-nginx-release-1-9-1).",
+          why: "Kernel đã gán kết nối cho socket của worker đó, nên worker kẹt giữ chúng chờ theo (https://www.f5.com/company/blog/nginx/socket-sharding-nginx-release-1-9-1). Phần chia gói cho CPU ở tầng dưới socket: xem NIC Receive Path: NAPI & RSS.",
         },
         {
           t: "**Nginx `backlog` mặc định 511** — trên Linux, nâng `somaxconn` thôi chưa đủ, phải đặt cả `backlog`.",
