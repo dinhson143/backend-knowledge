@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Microservice chassis** là framework nền cho service mới: build logic dùng lại, cùng config, log, health check, metric, tracing, bảo mật, discovery, circuit breaker.",
-      why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html).",
+      why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html). Dựng service mới từ template và ghi owner vào catalog: xem Service Catalog & Golden Path.",
     },
     "**Chassis riêng cho mỗi ngôn ngữ hoặc framework**, cản trở ngôn ngữ mới. Service Template: mã mẫu copy ra, thay thế hoặc đặt trên chassis.",
   ],
