@@ -216,7 +216,7 @@ BK.problem({
       why: {
         bad: "User thấy tính năng lúc có lúc không giữa hai lần tải trang. Số liệu hai nhóm A/B lẫn vào nhau, và bug chỉ tái hiện ngẫu nhiên.",
         good: "Ổn định cho một flag, nhưng mọi flag cùng chọn đúng nhóm 10% đầu: nhóm này gánh mọi tính năng mới và các thí nghiệm song song chồng lên nhau. 100 bucket cũng quá thô khi cần bật 0,1%.",
-        great: "LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính`, chia cho `0xFFFFFFFFFFFFFFF` ra bucket từ 0 tới 1 (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules); Unleash băm thuộc tính cùng `groupId`, mặc định là tên flag (https://docs.getunleash.io/concepts/stickiness). GrowthBook thay hash v1 bằng v2 vì v1 gây lệch khi chạy thí nghiệm song song (https://docs.growthbook.io/lib/build-your-own).",
+        great: "LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính`, chia cho `0xFFFFFFFFFFFFFFF` ra bucket từ 0 tới 1 (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules); Unleash băm thuộc tính cùng `groupId` (mặc định là tên flag) bằng MurmurHash ra số 0–100 (https://docs.getunleash.io/concepts/stickiness). GrowthBook thay hash v1 bằng v2 vì v1 gây lệch khi chạy thí nghiệm song song (https://docs.growthbook.io/lib/build-your-own).",
       },
     },
     {
@@ -247,7 +247,7 @@ BK.problem({
         },
         {
           t: "Rollout theo bucket băm từ flagKey và userId; lỗi thì trả mặc định trong code.",
-          why: "Băm kèm flagKey để mỗi flag chọn một nhóm user khác nhau. Mặc định là hành vi cũ đã chạy ổn, theo yêu cầu không ném lỗi của OpenFeature (https://openfeature.dev/specification/sections/flag-evaluation).",
+          why: "Băm kèm flagKey để mỗi flag chọn một nhóm user khác nhau. OpenFeature yêu cầu đánh giá không ném lỗi và trả mặc định khi lỗi (https://openfeature.dev/specification/sections/flag-evaluation); mặc định nên là hành vi cũ đã chạy ổn.",
         },
       ],
     },
@@ -269,7 +269,7 @@ BK.problem({
         },
         {
           t: "SDK gửi metric sử dụng theo lô, không gửi từng lần đánh giá.",
-          why: "Backend SDK của Unleash mặc định gửi metric mỗi 60 giây (https://docs.getunleash.io/sdks). Gộp lại thì 50 triệu lần đánh giá/s chỉ thành vài chục request/s.",
+          why: "Backend SDK của Unleash mặc định gửi metric mỗi 60 giây (https://docs.getunleash.io/sdks). Gộp lại thì 50 triệu lần đánh giá/s chỉ thành khoảng 83 request/s từ 5.000 instance.",
         },
       ],
     },

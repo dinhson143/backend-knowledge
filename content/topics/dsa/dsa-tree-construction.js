@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-trees"],
   tldr: {
     t: "Một thứ tự duyệt không đủ xác định cây. **Preorder + inorder** (giá trị khác nhau) thì đủ; preorder **kèm dấu null** cũng đủ, đó là cách serialize. Cả hai dựng lại trong O(n).",
-    why: "Wikipedia ghi: với cây có phần tử khác nhau, preorder hoặc postorder ghép với inorder xác định cây duy nhất; preorder ghép postorder vẫn còn mơ hồ (https://en.wikipedia.org/wiki/Tree_traversal). Dấu null ghi rõ chỗ hết nhánh, nên preorder có null đọc lại được từng bước mà không cần thêm dãy nào.",
+    why: "Preorder hoặc postorder cho biết gốc, inorder chia trái và phải quanh gốc, nên ghép với inorder thì xác định được cây khi giá trị khác nhau. Dấu null ghi rõ chỗ hết nhánh, nên preorder có null đọc lại được từng bước mà không cần thêm dãy nào.",
   },
   story: {
     problem: "Preorder `1, 2` ứng với hai cây: 2 là con trái hoặc con phải của 1.",
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Preorder và postorder", "Dựng được một cây khớp, không chắc là cây ban đầu", "O(n) với dict vị trí"],
-        why: "Node chỉ có một con cho cùng preorder và postorder dù con nằm trái hay phải, nên mỗi node một con là một chỗ mơ hồ. Wikipedia ghi preorder ghép postorder còn mơ hồ về cấu trúc (https://en.wikipedia.org/wiki/Tree_traversal).",
+        why: "Node chỉ có một con cho cùng preorder và postorder dù con nằm trái hay phải, nên mỗi node một con là một chỗ mơ hồ.",
       },
       ["Chuỗi preorder có dấu null", "Đọc lần lượt, mỗi token điền một chỗ trống", "O(n)"],
       {
@@ -193,7 +193,7 @@ BK.topic({
         },
         {
           t: "**Serialize bỏ dấu null**: preorder trần không dựng lại được cây tổng quát.",
-          why: "Wikipedia ghi không một thứ tự pre-, in- hay post-order đơn lẻ nào mô tả cây duy nhất (https://en.wikipedia.org/wiki/Tree_traversal). Bỏ null chỉ an toàn với BST.",
+          why: "Như ví dụ preorder `1, 2`: hai cây khác nhau cho cùng một dãy. Bỏ null chỉ an toàn với BST.",
         },
         {
           t: "**Deserialize đệ quy** trên cây lệch sâu: `RecursionError` khi độ sâu vượt giới hạn.",
