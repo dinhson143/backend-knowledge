@@ -133,7 +133,7 @@ BK.topic({
     },
     {
       t: "**Chọn lỗi để tiêm từ postmortem** và FMEA, xếp theo tần suất nhân tác động.",
-      why: "Postmortem cho biết lỗi nào đã xảy ra và đắt thế nào. FMEA (failure modes and effects analysis) liệt kê từng thành phần hỏng kiểu gì và ảnh hưởng ra sao (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
+      why: "Postmortem cho biết lỗi nào đã xảy ra và đắt thế nào. FMEA (failure modes and effects analysis) liệt kê từng thành phần hỏng kiểu gì và ảnh hưởng ra sao (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html). Xem Failure Mode Analysis (FMA).",
     },
   ],
   tips: [
