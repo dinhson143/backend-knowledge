@@ -6,8 +6,8 @@ BK.topic({
   goal: "Giải thích cách runtime chia việc vào queue riêng từng worker và lấy trộm khi rảnh",
   needs: ["thr-thread-pool", "thr-green-threads"],
   tldr: {
-    t: "**Work stealing**: mỗi worker giữ một **deque** (hàng đợi hai đầu) riêng; worker hết việc thì **lấy trộm** từ deque của worker khác. Không còn một queue chung mà mọi thread tranh lock.",
-    why: "Chủ deque push và pop ở một đầu, thread khác chỉ poll (lấy trộm) ở đầu kia. ForkJoinPool dựa trên thiết kế deque của Chase và Lev, SPAA 2005 (https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ForkJoinPool.java).",
+    t: "**Work stealing**: mỗi worker giữ một **deque** (hàng đợi hai đầu) riêng; worker hết việc thì **lấy trộm** từ deque của worker khác. Task không còn phải qua một queue chung bị mọi thread tranh lock.",
+    why: "Deque chỉ hỗ trợ ba thao tác: chủ deque push và pop, thread khác chỉ poll (lấy trộm). ForkJoinPool dựa trên thiết kế deque của Chase và Lev, SPAA 2005 (https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ForkJoinPool.java).",
   },
   story: {
     problem: "Pool một queue chung: 32 core cùng tranh một lock, task con sinh ra phải xếp cuối hàng.",
@@ -24,16 +24,12 @@ BK.topic({
           why: "Go cho goroutine này hưởng phần time slice còn lại, nên nhóm goroutine gửi rồi chờ nhau chạy liền như một khối (https://go.dev/src/runtime/runtime2.go). LIFO slot của Tokio không bị lấy trộm và tự tắt sau 3 lần dùng liên tiếp (https://docs.rs/tokio/latest/tokio/runtime/index.html).",
         },
         {
-          t: "**Queue riêng** — mỗi P của Go giữ tối đa 256 goroutine, mỗi worker Tokio 256 task.",
-          why: "Run queue của P được truy cập không cần lock (https://go.dev/src/runtime/runtime2.go). Queue của Tokio đầy thì một nửa chuyển sang queue chung (https://docs.rs/tokio/latest/tokio/runtime/index.html).",
-        },
-        {
-          t: "**Queue chung theo nhịp** — worker định kỳ lấy từ queue chung để task ở đó không bị đói.",
-          why: "Go kiểm queue chung mỗi 61 lượt lập lịch để giữ công bằng (https://go.dev/src/runtime/proc.go). Tokio mặc định tự tính nhịp, nhắm khoảng 10 ms giữa hai lần kiểm.",
+          t: "**Queue riêng** — mỗi P của Go giữ tối đa 256 goroutine, mỗi worker Tokio 256 task; queue chung được xem định kỳ.",
+          why: "Run queue của P truy cập không cần lock (https://go.dev/src/runtime/runtime2.go). Cứ 61 lượt lập lịch, Go lấy từ queue chung một lần để giữ công bằng (https://go.dev/src/runtime/proc.go). Tokio mặc định nhắm khoảng 10 ms giữa hai lần xem queue chung (https://docs.rs/tokio/latest/tokio/runtime/index.html).",
         },
         {
           t: "**Lấy trộm một nửa** — queue riêng và queue chung đều rỗng thì worker lấy một nửa queue của worker khác.",
-          why: "Go `runqsteal` lấy một nửa run queue của P khác, thử tối đa 4 vòng qua các P (https://go.dev/src/runtime/proc.go). Lấy một nửa thay vì một task giúp worker rảnh có đủ việc cho một lúc.",
+          why: "Go `runqsteal` lấy một nửa run queue của P khác, thử tối đa 4 vòng qua các P (https://go.dev/src/runtime/proc.go). Tokio cũng chuyển một nửa queue của worker bị lấy trộm sang queue của mình.",
         },
         {
           t: "**Ngủ chờ việc** — không lấy trộm được gì thì worker dừng tới khi có việc mới.",
@@ -58,7 +54,7 @@ BK.topic({
             why: "FIFO hợp với worker chỉ xử lý task kiểu sự kiện không bao giờ được join (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ForkJoinPool.html).",
           },
           {
-            cells: ["`Executors.newWorkStealingPool()`", "ForkJoinPool với parallelism bằng số CPU.", "Không bảo đảm thứ tự chạy task."],
+            cells: ["`Executors.newWorkStealingPool()`", "Pool work-stealing với parallelism bằng số CPU.", "Không bảo đảm thứ tự chạy task."],
             why: "Từ Java 8; số thread thực tế có thể tăng giảm (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html).",
           },
         ],
@@ -133,7 +129,7 @@ BK.topic({
     "Thấy `CompletableFuture` async chậm bất thường: kiểm tra common pool có task đang chặn I/O không.",
   ],
   cards: [
-    ["Worker Go hết việc trong queue riêng thì làm gì?", "Thử queue chung, rồi lấy trộm một nửa run queue của P khác; vẫn không có thì ngủ."],
+    ["Worker Go hết việc trong queue riêng thì làm gì?", "Thử queue chung, rồi lấy trộm một nửa run queue của P khác, thử tối đa 4 vòng."],
     ["Vì sao không nên chặn I/O trong ForkJoinPool?", "Worker bị chặn không chạy task khác, và pool không bảo đảm bù thread trừ khi dùng `ManagedBlocker`."],
     ["`runnext` của Go giải quyết gì?", "Goroutine vừa được đánh thức chạy ngay sau goroutine hiện tại, không phải xếp cuối run queue."],
   ],

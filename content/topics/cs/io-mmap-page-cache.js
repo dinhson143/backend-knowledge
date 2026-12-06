@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Service tra ngẫu nhiên file index vài GB; mỗi lần tra là một `read()` nhỏ, tốn syscall và một lần copy.",
     idea: "Map file vào bộ nhớ, để kernel nạp trang khi bị chạm và giữ trang trong page cache.",
-    tradeoff: "App mất quyền quyết định lúc nào chờ đĩa, lúc nào ghi xuống và xử lý lỗi I/O ra sao.",
+    tradeoff: "App mất quyền quyết định lúc nào chờ đĩa và lúc nào dữ liệu được ghi xuống.",
   },
   sections: [
     {
@@ -39,7 +39,7 @@ BK.topic({
           },
           {
             cells: ["Lỗi khi truy cập", "Lời gọi trả mã lỗi để app kiểm tra.", "Thành signal, ví dụ `SIGBUS` khi chạm trang ngoài cuối file."],
-            why: "File bị cắt ngắn sau khi map là cách hay gặp để chạm trang ngoài cuối file. Ghi vào vùng chỉ đọc nhận `SIGSEGV` (https://man7.org/linux/man-pages/man2/mmap.2.html).",
+            why: "`SIGBUS` báo lần chạm trang nằm ngoài cuối file đã map; ghi vào vùng chỉ đọc thì nhận `SIGSEGV` (https://man7.org/linux/man-pages/man2/mmap.2.html).",
           },
         ],
       },
@@ -91,7 +91,7 @@ BK.topic({
           why: "Ghi 1 xoá page cache, 2 xoá slab gồm dentry và inode, 3 xoá cả hai (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html). Page cache vốn tự nhả khi app cần RAM.",
         },
         {
-          t: "**DBMS dùng mmap thay buffer pool** thường phải đổi lại sau, vì mất kiểm soát lúc nạp, lúc ghi và lỗi I/O.",
+          t: "**DBMS dùng mmap thay buffer pool** thường phải đổi lại sau, vì gặp lỗi correctness và giới hạn hiệu năng khó thấy trước.",
           why: "Nhóm CMU ghi nhận nhiều DBMS phổ biến ban đầu dùng mmap rồi chuyển sang tự quản lý file I/O, và kết luận mmap không thay được buffer pool (https://db.cs.cmu.edu/mmap-cidr2022/).",
         },
       ],
@@ -124,12 +124,12 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi mmap có nhanh hơn `read()` không: nói nó bỏ syscall và copy, nhưng page fault và lỗi I/O khó kiểm soát.",
+    "Được hỏi mmap có nhanh hơn `read()` không: nói nó bỏ syscall và copy, nhưng page fault và lỗi truy cập khó kiểm soát.",
     "Nói về page cache thì nhắc cả hai đường `read()` và mmap cùng dùng một cache, và dirty page cần `fsync` hoặc `msync`.",
   ],
   cards: [
     ["`MAP_SHARED` và `MAP_PRIVATE` khác gì?", "`MAP_SHARED` ghi xuống file và process khác thấy. `MAP_PRIVATE` là copy-on-write, ghi chỉ sửa bản riêng."],
     ["Sửa vùng mmap xong, làm sao chắc dữ liệu đã lên đĩa?", "Gọi `msync` với `MS_SYNC`. Trên Linux, `MS_ASYNC` không chờ gì cả."],
-    ["Vì sao truy cập vùng mmap có thể nhận `SIGBUS`?", "Trang được chạm nằm ngoài cuối file, ví dụ file bị cắt ngắn sau khi map."],
+    ["Vì sao truy cập vùng mmap có thể nhận `SIGBUS`?", "Trang được chạm nằm ngoài phần cuối của file đã map vào bộ nhớ."],
   ],
 });

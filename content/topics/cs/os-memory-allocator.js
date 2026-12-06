@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Service xoá nửa dữ liệu trong RAM nhưng RSS không giảm, container vẫn sát memory limit.",
     idea: "Biết allocator giữ trang ở đâu, rồi chọn số arena, allocator và cách đo cho đúng.",
-    tradeoff: "Ít arena thì giữ ít RAM nhưng thread tranh lock; cache theo thread thì nhanh nhưng tốn RAM.",
+    tradeoff: "Ít arena thì thread tranh lock nhiều hơn; cache theo thread thì nhanh nhưng tốn thêm RAM.",
   },
   sections: [
     {
@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Không vượt `MMAP_THRESHOLD`", "Heap chính hoặc arena của thread.", "Về free list của allocator, RSS thường giữ nguyên."],
-            why: "Chỉ phần trống liền ở đỉnh heap vượt `M_TRIM_THRESHOLD` (mặc định 128 KiB) mới được trả lại kernel (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
+            why: "`free()` chỉ dùng `sbrk` trả phần trống liền ở đỉnh heap khi phần này đạt `M_TRIM_THRESHOLD` (mặc định 128 KiB) (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
           },
           {
             cells: ["Lớn hơn `MMAP_THRESHOLD` (mặc định 128 kB)", "Một `mmap` riêng cho từng khối.", "`munmap`, trả thẳng về OS."],
@@ -48,7 +48,7 @@ BK.topic({
         },
         {
           t: "**glibc tạo thêm arena** khi các thread tranh lock của allocator; mỗi arena giữ chỗ trống riêng.",
-          why: "Chỗ trống ở arena này không phục vụ thread đang dùng arena khác (https://man7.org/linux/man-pages/man3/malloc.3.html). Giới hạn mặc định là bội số của số CPU; `MALLOC_ARENA_MAX` đặt trần cố định (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
+          why: "Mỗi arena là vùng riêng có lock riêng (https://man7.org/linux/man-pages/man3/malloc.3.html); suy ra chỗ trống ở arena này không phục vụ thread đang dùng arena khác. Giới hạn mặc định là bội số của số CPU; `MALLOC_ARENA_MAX` đặt trần cố định, đánh đổi giữa số thread và số arena (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
         },
         {
           t: "**`malloc_trim(0)`** trả các trang trống nguyên vẹn ở mọi arena về OS.",
@@ -88,6 +88,6 @@ BK.topic({
   cards: [
     ["Vì sao `free()` không làm RSS giảm?", "Allocator giữ chỗ trống để tái dùng; trang còn object sống xen kẽ thì không trả về OS được."],
     ["glibc cấp khối lớn thế nào?", "Khối lớn hơn `MMAP_THRESHOLD` (mặc định 128 kB) lấy bằng `mmap` riêng, free là trả thẳng về OS."],
-    ["`MALLOC_ARENA_MAX` dùng để làm gì?", "Đặt trần số arena của glibc: ít arena thì ít chỗ trống bị giữ riêng, nhưng thread tranh lock nhiều hơn."],
+    ["`MALLOC_ARENA_MAX` dùng để làm gì?", "Đặt trần số arena của glibc, đánh đổi giữa số thread và số arena: ít arena thì thread tranh lock nhiều hơn."],
   ],
 });
