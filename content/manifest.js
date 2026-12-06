@@ -391,6 +391,7 @@
     "content/topics/cs/io-mmap-page-cache.js",
     "content/topics/cs/os-filesystem.js",
     "content/topics/cs/os-ipc.js",
+    "content/topics/cs/os-file-locking.js",
     "content/topics/cs/os-signals-shutdown.js",
     "content/topics/cs/conc-race-condition.js",
     "content/topics/cs/conc-livelock-starvation.js",
