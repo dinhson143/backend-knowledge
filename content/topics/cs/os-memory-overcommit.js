@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["`1`", "Luôn đồng ý, không kiểm.", "Mảng thưa lớn; Redis cần `fork` để snapshot."],
-        why: "Kernel coi như bộ nhớ luôn đủ cho tới khi thật sự cạn (https://docs.kernel.org/mm/overcommit-accounting.html). Redis khuyên đặt `vm.overcommit_memory = 1` trong `/etc/sysctl.conf` (https://redis.io/docs/latest/operate/oss_and_stack/management/admin/).",
+        why: "Kernel coi như bộ nhớ luôn đủ cho tới khi thật sự cạn (https://man7.org/linux/man-pages/man5/proc_sys_vm.5.html). Redis khuyên đặt `vm.overcommit_memory = 1` trong `/etc/sysctl.conf` (https://redis.io/docs/latest/operate/oss_and_stack/management/admin/).",
       },
       {
         cells: ["`2`", "Từ chối khi tổng đã hứa vượt `CommitLimit`.", "Hệ cần biết trước bộ nhớ có đủ."],
