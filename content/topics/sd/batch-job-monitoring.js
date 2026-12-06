@@ -122,7 +122,7 @@ BK.topic({
         },
         {
           t: "**Pushgateway là điểm chết mới** — mất `up` theo target, phải canh chính Pushgateway.",
-          why: "Một Pushgateway gom nhiều job vừa là single point of failure vừa có thể thành nút thắt (https://prometheus.io/docs/practices/pushing/). Docs khuyên alert cả cho Prometheus, Alertmanager và Pushgateway (https://prometheus.io/docs/practices/alerting/).",
+          why: "Một Pushgateway gom nhiều job vừa là single point of failure vừa có thể thành nút thắt, và mất health check tự động qua metric `up` sinh ra ở mỗi lần scrape (https://prometheus.io/docs/practices/pushing/). Docs khuyên alert cả cho Prometheus, Alertmanager và Pushgateway (https://prometheus.io/docs/practices/alerting/).",
         },
         {
           t: "**Không phải job nào cũng đẩy** — job theo máy dùng textfile collector, job chạy dày thành daemon.",

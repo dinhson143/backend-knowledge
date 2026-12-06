@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Gom batch ở exporter** — bật `sending_queue.batch`; `batch` processor đã deprecated.",
-          why: "Batch processor deprecated cho cả ba tín hiệu từ 2026-11-24 (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/batchprocessor/README.md). Nó chỉ đếm item, không giới hạn byte, không có backpressure hay báo lỗi ngược (https://opentelemetry.io/blog/2026/collector-batching-migration/). Mặc định của batch ở exporter: `flush_timeout` 200ms, `min_size` 8192.",
+          why: "Batch processor deprecated cho cả ba tín hiệu từ 2026-11-24 (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/batchprocessor/README.md). Nó chỉ đếm item, không giới hạn byte, không có backpressure hay báo lỗi ngược (https://opentelemetry.io/blog/2026/collector-batching-migration/). Mặc định của batch ở exporter: `flush_timeout` 200ms, `min_size` 8192. Cần gom trước một processor khác hoặc dùng chung batch cho nhiều exporter thì README chỉ sang processor `queue_batch`.",
         },
         {
           t: "**Queue rồi retry** — `sending_queue` có trần; đầy thì dữ liệu mới bị bỏ.",
@@ -76,7 +76,7 @@ BK.topic({
           "  memory_limiter:",
           "    check_interval: 1s",
           ["    limit_percentage: 75", "theo % RAM của container"],
-          "    spike_limit_percentage: 20",
+          ["    spike_limit_percentage: 15", "20% của hard limit 75"],
           "exporters:",
           "  otlp:",
           "    endpoint: gateway:4317",
@@ -113,8 +113,8 @@ BK.topic({
         head: ["Metric", "Nghĩa là", "Làm gì"],
         rows: [
           {
-            cells: ["`otelcol_processor_refused_spans`", "`memory_limiter` đang từ chối dữ liệu.", "Từ chối thường xuyên thì thêm RAM hoặc replica."],
-            why: "Trang scaling dùng metric này làm tín hiệu scale up; tín hiệu khác có cùng mẫu tên (https://opentelemetry.io/docs/collector/scaling/). Endpoint mặc định là `http://127.0.0.1:8888/metrics`, counter không có hậu tố `_total` (https://opentelemetry.io/docs/collector/internal-telemetry/).",
+            cells: ["`otelcol_processor_memory_limiter_refused_spans`", "`memory_limiter` đang từ chối dữ liệu.", "Từ chối thường xuyên thì thêm RAM hoặc replica."],
+            why: "Trang scaling dùng tín hiệu này để scale up nhưng ghi tên cũ `otelcol_processor_refused_spans` (https://opentelemetry.io/docs/collector/scaling/). Tên hiện hành nằm trong documentation.md của processor (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/documentation.md). Endpoint mặc định là `http://127.0.0.1:8888/metrics`, counter không có hậu tố `_total` (https://opentelemetry.io/docs/collector/internal-telemetry/).",
           },
           {
             cells: ["`otelcol_exporter_queue_size` chia `otelcol_exporter_queue_capacity`", "Queue gửi đi đang đầy dần.", "Quá 60–70% thì scale trước khi đầy."],
@@ -144,11 +144,11 @@ BK.topic({
         },
         {
           t: "**Scraper thì chia target**, tự chia hoặc dùng Target Allocator của OpenTelemetry Operator.",
-          why: "Scale khi thời gian scrape gần chạm scrape interval; nhiều replica cùng scrape một target chỉ nhân đôi dữ liệu (https://opentelemetry.io/docs/collector/scaling/).",
+          why: "Scale khi thời gian scrape hết target gần chạm scrape interval. Thêm replica cùng cấu hình thì replica nào cũng scrape mọi target, gây thêm lỗi như mẫu lệch thứ tự (https://opentelemetry.io/docs/collector/scaling/).",
         },
         {
           t: "**Backend nghẽn thì đừng scale** — thêm collector không làm backend nhận nhanh hơn.",
-          why: "Queue size tăng song song capacity nghĩa là phía sau không nhận kịp; thêm collector khi database hay mạng bão hoà có thể gây hại (https://opentelemetry.io/docs/collector/scaling/).",
+          why: "Database telemetry không theo kịp thì thêm collector vô ích nếu không scale database; mạng tới backend bão hoà thì thêm collector có thể gây hại (https://opentelemetry.io/docs/collector/scaling/).",
         },
       ],
     },

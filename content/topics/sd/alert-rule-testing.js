@@ -164,7 +164,7 @@ BK.topic({
         },
         {
           t: "**Hai vế tỉ lệ cùng label** — gộp tử và mẫu theo cùng bộ label trước khi chia.",
-          why: "Phép chia ghép series theo label giống nhau. Nếu chỉ tử số giữ `code=\"500\"`, mẫu số còn series `code=\"500\"` riêng và tỉ lệ luôn ra 1; promql_expr_test bắt được lỗi này.",
+          why: "Phép chia ghép series theo label giống nhau. Hai vế cùng giữ `code` thì series `code=\"500\"` chỉ ghép với chính nó và tỉ lệ luôn ra 1. Chỉ tử số giữ `code` thì không series nào khớp và kết quả rỗng; `promql_expr_test` bắt được cả hai lỗi.",
         },
       ],
     },
