@@ -179,6 +179,7 @@
     "content/topics/sd/event-sourcing.js",
     "content/topics/sd/schema-evolution-compat.js",
     "content/topics/sd/event-versioning-erasure.js",
+    "content/topics/sd/svc-reference-data.js",
     "content/topics/sd/contract-testing.js",
     "content/topics/sd/microservice-testing.js",
     "content/topics/sd/api-errors-evolution.js",
