@@ -323,6 +323,7 @@
     "content/topics/dsa/dsa-scc-bridges.js",
     "content/topics/dsa/dsa-bit-manipulation.js",
     "content/topics/dsa/dsa-dp.js",
+    "content/topics/dsa/dsa-kadane-stock.js",
     "content/topics/dsa/dsa-dp-advanced.js",
     "content/topics/dsa/dsa-design-ds.js",
     "content/topics/dsa/math-probability.js",
