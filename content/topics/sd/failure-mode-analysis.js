@@ -54,7 +54,7 @@ BK.topic({
         },
         {
           t: "**Hỏi từng thành phần theo SEEMS** — ghi mọi failure mode, thành phần và nguồn gây ra.",
-          why: "AWS khuyên hỏi hai góc: lỗi làm thành phần không phục vụ được flow thế nào, và làm hỏng tương tác với thành phần khác thế nào (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html). Xét riêng đường đọc và đường ghi vì tác động khác nhau.",
+          why: "AWS khuyên hỏi hai góc: lỗi làm thành phần không phục vụ được flow thế nào, và làm hỏng tương tác với thành phần khác thế nào (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html). Azure nhắc xét riêng lỗi đọc và lỗi ghi vì tác động và cách giảm khác nhau (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
         },
         {
           t: "**Ghi tác động và khả năng** — tác động viết theo điều user thấy, như \"không ai checkout được\".",
@@ -82,11 +82,11 @@ BK.topic({
           },
           {
             cells: ["Excessive load", "Sufficient capacity", "Cái gì làm nó quá tải? Quota nào có thể chạm trần?"],
-            why: "Gồm cả chạm limit và quota gây throttling. Câu hỏi khác: có backlog không bao giờ xử lý hết, có hành vi bimodal không (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html).",
+            why: "Gồm cả chạm limit và quota gây throttling (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/overview.html). Câu hỏi khác: có backlog không bao giờ xử lý hết, có hành vi bimodal không (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html).",
           },
           {
             cells: ["Excessive latency", "Timely output", "Dependency chậm thì sao? Timeout và retry đã đặt đúng chưa?"],
-            why: "Latency vượt mức kỳ vọng, SLO hoặc SLA. Hỏi thêm: fail fast có vô tình dồn mọi traffic vào chỗ đang hỏng không (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html). Xem Timeout, Retry & Circuit Breaker.",
+            why: "Latency vượt mức kỳ vọng, SLO hoặc SLA (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/overview.html). Hỏi thêm: fail fast có vô tình dồn mọi traffic vào chỗ đang hỏng không (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html). Xem Timeout, Retry & Circuit Breaker.",
           },
           {
             cells: ["Misconfiguration and bugs", "Correct output", "Rollback tự động được không? Credential, certificate nào sẽ hết hạn?"],
@@ -94,7 +94,7 @@ BK.topic({
           },
           {
             cells: ["Shared fate", "Fault isolation", "Ranh giới cô lập lỗi ở đâu? Thành phần này dùng chung với workload nào?"],
-            why: "Lỗi thuộc bốn nhóm trên vượt ranh giới cô lập rồi lan sang phần khác hoặc khách hàng khác. Hỏi thêm về partial failure và gray failure (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html).",
+            why: "Lỗi thuộc bốn nhóm trên vượt ranh giới cô lập rồi lan sang phần khác hoặc khách hàng khác (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/overview.html). Hỏi thêm về partial failure và gray failure (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html).",
           },
         ],
       },
@@ -110,16 +110,16 @@ BK.topic({
             why: "Dòng mẫu trong tài liệu Azure ghi mức outage là chỉ ảnh hưởng người dùng ngoài (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
           },
           {
-            cells: ["Database", "Mất một AZ", "Thấp", "Không ảnh hưởng nhờ triển khai zone-redundant."],
-            why: "Không có zone redundancy thì dòng này đổi thành có thể mất cả workload (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
+            cells: ["App server", "Mất một AZ", "Thấp", "Không ảnh hưởng nhờ triển khai zone-redundant."],
+            why: "Dòng App Service trong bảng mẫu của Azure ghi rõ: không có zone redundancy thì có thể bị ảnh hưởng (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
           },
           {
             cells: ["Database", "Mất region", "Rất thấp", "Failover sang region phụ; RTO và RPO đo bằng reliability test."],
             why: "Có thể mất dịch vụ trong lúc failover, nên con số phải lấy từ diễn tập (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis). Xem DR Drill & Backup Restore Test.",
           },
           {
-            cells: ["Recommendation service", "Service ngừng", "Trung bình", "Ẩn gợi ý; user vẫn tìm và mua được."],
-            why: "Đây là ví dụ thiết kế cho chế độ suy giảm của Azure: thành phần phụ hỏng, luồng chính vẫn chạy (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
+            cells: ["Recommendation service", "Service ngừng", "Tự đánh giá", "Ẩn gợi ý; user vẫn tìm và mua được."],
+            why: "Dòng này lấy từ ví dụ chế độ suy giảm trong phần mitigation của Azure, không có trong bảng mẫu nên không có mức khả năng (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
           },
         ],
       },
