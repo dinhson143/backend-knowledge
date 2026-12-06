@@ -54,7 +54,7 @@ BK.topic({
           },
           {
             cells: ["Network", "Card mạng, IP, port, route", "`localhost` trong container khác host"],
-            why: "Nghe `127.0.0.1:8080` thì host không gọi được; phải nghe `0.0.0.0` và map port. Container trong một Pod **chung** network namespace nên gọi nhau qua `localhost` (xem `k8s-core`).",
+            why: "Nghe `127.0.0.1:8080` thì host không gọi được; phải nghe `0.0.0.0` và map port. Container trong một Pod **chung** network namespace nên gọi nhau qua `localhost` (xem `k8s-core`). Network driver và publish port xem Mạng container trên Docker.",
           },
           {
             cells: ["Mount", "Điểm mount, cây thư mục", "Filesystem của image làm `/`"],
