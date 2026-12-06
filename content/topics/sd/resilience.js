@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Retry budget** — giới hạn tỉ lệ retry của cả process, không chỉ từng request.",
-      why: "AWS SDK dùng token bucket từ 2016; Google SRE ví dụ 60 retry mỗi phút. 3 lần mỗi request vẫn gấp 3 tải khi mọi request cùng lỗi. Budget cho retry tự tắt khi lỗi lan rộng.",
+      why: "AWS SDK dùng token bucket từ 2016; Google SRE ví dụ 60 retry mỗi phút. 3 lần mỗi request vẫn gấp 3 tải khi mọi request cùng lỗi. Budget cho retry tự tắt khi lỗi lan rộng. Budget nằm trong từng process; quota của API ngoài dùng chung cho cả fleet thì xem Outbound Throttling cho API Ngoài.",
     },
     {
       t: "**Exponential backoff + jitter** — chờ `base × 2^n` có trần, cộng phần ngẫu nhiên.",
