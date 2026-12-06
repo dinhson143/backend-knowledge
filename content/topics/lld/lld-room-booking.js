@@ -245,7 +245,7 @@ BK.topic({
           "def test_concurrent_booking():",
           "    s = make()",
           "    won = run_together(20, lambda i: s.book('B', 540 + i, 600 + i, 'u%d' % i))",
-          ["    assert len(won) == 1", "20 khoảng chồng nhau từng đôi: chỉ một thắng (R5)."],
+          ["    assert len(won) == 1", "20 khoảng chồng nhau từng đôi: chỉ một thắng. Khi chạy thử, bỏ lock test vẫn xanh: R5 dựa vào lập luận lock, không dựa vào test này."],
           "    won = run_together(10, lambda i: s.book_any(700, 760, 'v%d' % i))",
           "    assert sorted(b.room for b in won) == ['A', 'B', 'C']",
           "",
@@ -321,8 +321,8 @@ BK.topic({
       "Booking không giao nhau nên sắp theo start cũng là sắp theo end; booking bắt đầu ngay trước `end` kết thúc muộn nhất.",
     ],
     [
-      "Đặt hai phòng nguyên khối thì tránh deadlock thế nào?",
-      "Khoá các phòng theo một thứ tự cố định, ví dụ theo tên, để không có vòng chờ.",
+      "Vì sao đặt nhiều phòng nguyên khối phải khoá theo thứ tự cố định?",
+      "Hai request khoá ngược thứ tự sẽ chờ nhau mãi; cùng một thứ tự, ví dụ theo tên, thì không có vòng chờ.",
     ],
   ],
 });
