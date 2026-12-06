@@ -33,7 +33,8 @@ BK.topic({
   },
   sections: [
     {
-      title: "Nguyên tắc chính của NIST SP 800-207",
+      title: "Tenet của NIST SP 800-207",
+      intro: "NIST nêu bảy tenet; bảng là tenet 2 đến 6. Tenet 7: thu thập dữ liệu trạng thái tài sản và mạng để cải thiện policy.",
       table: {
         head: ["Nguyên tắc", "Nghĩa là"],
         rows: [
@@ -143,7 +144,7 @@ BK.topic({
         },
         {
           t: "**Workload cũng cần danh tính**: service gọi service phải chứng minh mình là ai, không dựa vào IP nội bộ.",
-          why: "NIST coi mọi dịch vụ là tài nguyên và client identity có thể là service identity (https://doi.org/10.6028/NIST.SP.800-207). Xem Service-to-Service Authentication cho mTLS và SPIFFE.",
+          why: "Tenet 1 của NIST coi mọi dịch vụ là tài nguyên và client identity có thể là service identity (https://doi.org/10.6028/NIST.SP.800-207). Xem Service-to-Service Authentication cho mTLS và SPIFFE.",
         },
       ],
     },

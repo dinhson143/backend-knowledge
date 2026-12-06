@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["`Referrer-Policy`", "`strict-origin-when-cross-origin`", "Path và query chứa token lộ sang site khác qua `Referer`."],
-        why: "Giá trị này gửi đủ URL cho request cùng origin, chỉ gửi origin khi sang origin khác qua HTTPS, và không gửi gì khi hạ xuống HTTP. Đây là mặc định của trình duyệt từ bản spec tháng 11/2020 (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy). OWASP vẫn khuyên đặt rõ thay vì dựa vào mặc định.",
+        why: "Giá trị này gửi đủ URL cho request cùng origin, chỉ gửi origin khi sang origin khác qua HTTPS, và không gửi gì khi hạ xuống HTTP. Đây là mặc định khi không đặt policy, theo bản sửa spec Fetch tháng 11/2020 (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy). OWASP vẫn khuyên đặt rõ thay vì dựa vào mặc định.",
       },
       {
         cells: ["`Permissions-Policy`", "`geolocation=(), camera=(), microphone=()`", "Script hoặc iframe lạ dùng tính năng trình duyệt site không cần."],

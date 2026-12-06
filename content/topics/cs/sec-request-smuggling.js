@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Request kế tiếp bị nối đuôi** — request của người dùng khác trên cùng kết nối được ghép sau phần giấu.",
-          why: "Hậu quả gồm vượt kiểm soát ở front-end, lấy được request của người khác kèm cookie, đầu độc cache (https://portswigger.net/web-security/request-smuggling). Kết nối từ proxy tới back-end được dùng lại cho nhiều người nên một người gửi làm hỏng request của người sau.",
+          why: "Hậu quả gồm vượt kiểm soát ở front-end, lấy được request của người khác kèm cookie, đầu độc cache (https://portswigger.net/web-security/request-smuggling/exploiting). Kết nối từ proxy tới back-end được dùng lại cho nhiều người nên một người gửi làm hỏng request của người sau.",
         },
       ],
     },
