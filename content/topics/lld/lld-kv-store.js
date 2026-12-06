@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lld-delivery", "lld-undo-redo"],
   tldr: {
     t: "Ghi thẳng vào dict, mỗi tầng `BEGIN` giữ **undo log** giá trị cũ. ROLLBACK trả lại giá trị cũ; COMMIT **gộp log vào tầng cha**. TTL lưu **hạn tuyệt đối**.",
-    why: "Key hết hạn bị coi như không có ngay lúc đọc (hết hạn lười). Undo log làm đọc và ghi đều O(1); ROLLBACK và COMMIT lồng tốn theo số key tầng đó đã đổi. Gộp log lên cha giống `RELEASE SAVEPOINT` của PostgreSQL: giữ thay đổi nhưng tầng ngoài vẫn huỷ được (https://www.postgresql.org/docs/current/sql-savepoint.html).",
+    why: "Key hết hạn bị coi như không có ngay lúc đọc (hết hạn lười). Undo log làm đọc và ghi đều O(1); ROLLBACK và COMMIT lồng tốn theo số key tầng đó đã đổi. Gộp log lên cha giống `RELEASE SAVEPOINT` của PostgreSQL: giữ thay đổi nhưng tầng ngoài vẫn huỷ được (https://www.postgresql.org/docs/current/sql-release-savepoint.html).",
   },
   story: {
     problem: "Chép cả dict mỗi lần `BEGIN` thì một triệu key là một triệu bản sao, dù transaction chỉ đổi hai key.",
@@ -295,7 +295,7 @@ BK.topic({
         },
         {
           t: "**Dùng đồng hồ monotonic** cho TTL trong process; đồng hồ hệ thống có thể bị chỉnh lùi.",
-          why: "`time.monotonic()` không chạy lùi khi đổi giờ hệ thống (https://docs.python.org/3/library/time.html#time.monotonic). Redis lưu hạn là Unix timestamp tuyệt đối nên chỉnh giờ máy làm key hết hạn sớm.",
+          why: "`time.monotonic()` không chạy lùi khi đổi giờ hệ thống (https://docs.python.org/3/library/time.html#time.monotonic). Redis lưu hạn là Unix timestamp tuyệt đối nên chỉnh giờ máy tiến lên làm key hết hạn sớm (https://redis.io/docs/latest/commands/expire/).",
         },
       ],
     },
