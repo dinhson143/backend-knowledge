@@ -55,7 +55,7 @@ BK.topic({
   points: [
     {
       t: "**Lọc CV** là cửa đầu tiên. Sau đó là một vòng lọc: quiz, online assessment, take-home hoặc **phone screen**.",
-      why: "Phone screen phổ biến nhất, làm trên editor chung và thường không chạy được code; take-home hiếm, hay gặp ở startup (https://www.techinterviewhandbook.org/software-engineering-interview-guide/).",
+      why: "Phone screen phổ biến nhất, làm trên editor chung và thường không chạy được code; take-home hiếm, hay gặp ở startup (https://www.techinterviewhandbook.org/software-engineering-interview-guide/). Cách viết CV qua vòng lọc: xem Viết CV kỹ sư phần mềm.",
     },
     {
       t: "**Onsite** thường là bước cuối trước quyết định offer: vài giờ, gồm coding, system design, behavioral.",
