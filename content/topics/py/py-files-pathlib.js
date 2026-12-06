@@ -44,7 +44,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nối đường dẫn", "`base / \"conf\" / \"app.toml\"`", "Đoạn tuyệt đối bỏ mọi đoạn đứng trước."],
-            why: "Docs: nếu đối số của `/` là đường dẫn tuyệt đối thì đường dẫn trước bị bỏ, như `os.path.join` (https://docs.python.org/3/library/pathlib.html#operators). Chạy thử: `base / \"/etc/passwd\"` cho ra `/etc/passwd`, nên tên file từ client không được nối thẳng.",
+            why: "Docs: nếu đối số của `/` là đường dẫn tuyệt đối thì đường dẫn trước bị bỏ, như `os.path.join` (https://docs.python.org/3/library/pathlib.html#operators). Ví dụ trong docs: `p / '/an_absolute_path'` cho ra `/an_absolute_path`; chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`. Vì vậy không nối thẳng tên file từ client.",
           },
           ["Tên và đuôi", "`p.name`, `p.stem`, `p.suffix`, `p.parent`", "Chỉ xử lý chuỗi, không đụng ổ đĩa."],
           {

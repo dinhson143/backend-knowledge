@@ -17,7 +17,7 @@ BK.topic({
     tradeoff: "`struct` chỉ tả layout cố định; phần dài thay đổi phải đọc độ dài trong header trước rồi mới cắt.",
   },
   table: {
-    head: ["Kiểu", "Sửa được", "Cắt lát", "Dùng cho"],
+    head: ["Kiểu", "Sửa được", "Slice", "Dùng cho"],
     rows: [
       {
         cells: ["`bytes`", "Không.", "Tạo bản sao.", "Dữ liệu gửi đi, key dict, hằng số."],
@@ -143,7 +143,7 @@ BK.topic({
   ],
   cards: [
     ["`struct.calcsize(\"BI\")` và `struct.calcsize(\"<BI\")` khác nhau thế nào?", "Không tiền tố là `@`: căn lề theo máy nên thường ra 8. `<` không padding nên ra 5."],
-    ["Cắt `bytes` và cắt `memoryview` khác gì?", "Cắt `bytes` copy ra object mới; cắt `memoryview` cho view con trỏ vào cùng buffer, không copy."],
+    ["Slice `bytes` và slice `memoryview` khác gì?", "Slice `bytes` copy ra object mới; slice `memoryview` cho view con trỏ vào cùng buffer, không copy."],
     ["Vì sao `sock.recv(8)` chưa chắc đủ header 8 byte?", "TCP là luồng byte, `recv` trả những gì đang có trong buffer. Phải đọc lặp tới đủ 8 byte."],
   ],
 });
