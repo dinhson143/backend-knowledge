@@ -16,8 +16,8 @@ BK.topic({
   },
   sections: [
     {
-      title: "Bốn bước một vòng luyện",
-      intro: "Làm theo thứ tự; mỗi bước tăng độ thật và dùng kết quả của bước trước.",
+      title: "Ba giai đoạn rồi sửa ngân hàng chuyện",
+      intro: "Ba bước đầu là ba giai đoạn, tăng dần độ thật; bước cuối dùng lỗi tìm được để sửa chuyện.",
       flow: true,
       points: [
         {
