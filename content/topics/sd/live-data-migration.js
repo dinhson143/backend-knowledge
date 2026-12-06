@@ -7,7 +7,7 @@ BK.topic({
   needs: ["replication", "sharding"],
   tldr: {
     t: "Đổi kho khi hệ thống vẫn chạy: copy nền dữ liệu cũ, **CDC** đuổi theo thay đổi mới, **kiểm khớp** hai bên, rồi **cutover** và giữ đường quay lại.",
-    why: "AWS DMS gọi kiểu này là full load cộng CDC: chuyển dữ liệu có sẵn rồi áp thay đổi đọc từ transaction log của nguồn (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html). Vitess MoveTables chạy cùng chuỗi: copy, replicate, VDiff, SwitchTraffic, rồi tạo luồng ngược để quay lại không mất dữ liệu (https://vitess.io/docs/user-guides/migration/move-tables/).",
+    why: "AWS DMS gọi kiểu này là full load cộng CDC: chuyển dữ liệu có sẵn rồi áp thay đổi đọc từ transaction log của nguồn (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html). Vitess MoveTables chạy cùng chuỗi: copy, replicate, VDiff, rồi SwitchTraffic kèm luồng ngược để quay lại không mất dữ liệu (https://vitess.io/docs/user-guides/migration/move-tables/).",
   },
   story: {
     problem: "Bảng 2 TB phải rời PostgreSQL sang kho khác; dừng ghi vài giờ để dump và nạp là không chấp nhận được.",
@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**Kiểm khớp** — so từng dòng nguồn với đích theo primary key, sửa phần lệch.",
-          why: "DMS validation so mỗi dòng nguồn với dòng tương ứng ở đích, cần primary key hoặc unique index, và tốn thêm tài nguyên ở cả hai bên. Dòng bị sửa liên tục không so được, app ghi thẳng vào đích làm kết quả sai (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html). Vitess dùng `VDiff` cho bước này.",
+          why: "DMS validation so mỗi dòng nguồn với dòng tương ứng ở đích, cần primary key hoặc unique index, và tốn thêm tài nguyên ở cả hai bên. Dòng bị sửa liên tục không so được; app ghi thẳng vào đích làm kết quả báo không chính xác (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html). Vitess dùng `VDiff` cho bước này.",
         },
         {
           t: "**Mirror traffic** — gửi bản sao một phần query sang đích, chỉ trả kết quả của nguồn.",
@@ -46,7 +46,7 @@ BK.topic({
         },
         {
           t: "**Dọn dẹp** — hết thời gian theo dõi mới tắt luồng ngược và xoá dữ liệu nguồn.",
-          why: "`Complete` của MoveTables xoá routing rule, xoá bảng nguồn và cả hai luồng; nó từ chối chạy nếu traffic chưa chuyển hết (https://vitess.io/docs/user-guides/migration/move-tables/). Sau bước này không còn rollback.",
+          why: "`Complete` của MoveTables xoá routing rule, xoá bảng nguồn và dọn luồng ngược; nó báo lỗi nếu traffic chưa chuyển hết (https://vitess.io/docs/user-guides/migration/move-tables/). Sau bước này không còn rollback.",
         },
       ],
     },

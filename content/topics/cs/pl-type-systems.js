@@ -7,7 +7,7 @@ BK.topic({
   needs: ["pl-compile-vs-interpret"],
   tldr: {
     t: "Type system khác nhau trên ba trục: kiểm kiểu **lúc compile** hay lúc chạy; có tự **đổi kiểu ngầm** không; hai kiểu tương thích theo tên hay theo **cấu trúc**.",
-    why: "Java là statically typed: mọi biến và biểu thức có kiểu biết lúc compile; Java cũng là strongly typed vì kiểu giới hạn giá trị và phép toán (https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html). Python vẫn là ngôn ngữ dynamically typed và không kiểm kiểu lúc chạy theo type hint (https://peps.python.org/pep-0484/). Strong hay weak là cách nói tương đối, nên hỏi câu kiểm được: phép toán sai kiểu bị từ chối hay bị đổi kiểu ngầm.",
+    why: "Java tự nhận là statically typed và strongly typed: kiểu giới hạn giá trị và phép toán (https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html). Strong hay weak là cách nói tương đối, nên hỏi câu kiểm được: phép toán sai kiểu bị từ chối hay bị đổi kiểu ngầm.",
   },
   story: {
     problem: "Hàm Python có hint `int` vẫn nhận hai chuỗi và trả `\"59\"`; không có lỗi nào cho tới khi dữ liệu sai lan ra.",
@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**Sound**: qua được kiểm kiểu thì không gặp lỗi kiểu lúc chạy; TypeScript chủ ý không sound ở vài chỗ.",
-      why: "TypeScript cho phép một số thao tác mà lúc compile không biết chắc là an toàn, ví dụ tham số hàm được so theo cả hai chiều (bivariance) (https://www.typescriptlang.org/docs/handbook/type-compatibility.html). Dữ liệu từ ngoài như JSON vẫn cần kiểm lúc chạy dù code đã qua `tsc`.",
+      why: "TypeScript cho phép một số thao tác mà lúc compile không biết chắc là an toàn, ví dụ tham số hàm được so theo cả hai chiều (bivariance) nếu không bật `strictFunctionTypes` (https://www.typescriptlang.org/docs/handbook/type-compatibility.html). Dữ liệu từ ngoài như JSON vẫn cần kiểm lúc chạy dù code đã qua `tsc`.",
     },
   ],
   sections: [

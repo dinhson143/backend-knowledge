@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       t: "**Data race trong C++ cũng là UB**; memory-safe với bộ nhớ đơn luồng chưa đủ cho code đa luồng.",
-      why: "Hai thao tác xung đột chạy đồng thời mà không cái nào happens-before cái kia là data race, và mọi data race đều dẫn tới UB (https://eel.is/c++draft/intro.races). Xem Memory Model & Happens-before.",
+      why: "Hai thao tác xung đột có thể chạy đồng thời, ít nhất một không atomic và không cái nào happens-before cái kia, là data race, và mọi data race đều dẫn tới UB (https://eel.is/c++draft/intro.races). Xem Memory Model & Happens-before.",
     },
   ],
   sections: [

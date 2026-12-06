@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["HyperLogLog", "`PFADD` id người dùng vào một sketch.", "`PFCOUNT` trả số phần tử khác nhau, xấp xỉ.", "Đếm unique visitor, không cần danh sách."],
-        why: "Redis HLL dùng tối đa 12 KB mỗi key, sai số chuẩn 0,81%, `PFMERGE` gộp nhiều sketch, ví dụ gộp theo ngày thành theo tuần (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/). Cơ chế: xem Probabilistic Data Structures.",
+        why: "Redis HLL dùng tối đa 12 KB mỗi key, sai số chuẩn 0,81%, `PFMERGE` gộp nhiều sketch thành một (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/), ví dụ bảy sketch ngày thành một sketch tuần. Cơ chế: xem Probabilistic Data Structures.",
       },
     ],
   },
@@ -49,8 +49,8 @@ BK.topic({
           why: "Khoá duy nhất chặn một người like hai lần và cho biết lượt này có mới thật không. Chỉ tăng counter khi insert thành công, nên retry của client không làm số phình ra. Xem Idempotency.",
         },
         {
-          t: "**Chọn shard** — lấy ngẫu nhiên một số từ 0 tới N−1, ghép thành key `likes:{video}:{i}`.",
-          why: "Chọn ngẫu nhiên rải đều lượt ghi lên N key, nên mỗi key chỉ nhận khoảng 1/N tải. Trên Redis Cluster các key khác nhau rơi vào slot khác nhau, nên tải chia được qua nhiều node.",
+          t: "**Chọn shard** — lấy ngẫu nhiên một số từ 0 tới N−1, ghép thành key `likes:<video>:<i>`.",
+          why: "Chọn ngẫu nhiên rải đều lượt ghi lên N key, nên mỗi key chỉ nhận khoảng 1/N tải. Trên Redis Cluster đừng bọc id video trong `{}`: hash tag đưa mọi shard về cùng một slot, tức cùng một node (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/).",
         },
         {
           t: "**Tăng shard nguyên tử** — `INCR` trên Redis hoặc `UPDATE ... SET n = n + 1` trên một dòng shard.",
@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Tính N từ trần ghi**: N ≈ lượt tăng mỗi giây chia trần một key, cộng biên dự phòng.",
-          why: "Ví dụ trên DynamoDB, một partition tối đa 1.000 write unit mỗi giây (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html); 20.000 lượt tăng mỗi giây cần ít nhất 20 shard. Các shard cũng phải rơi vào partition khác nhau mới có tác dụng.",
+          why: "Ví dụ trên DynamoDB, một partition tối đa 1.000 write unit mỗi giây, mỗi lần ghi item tới 1 KB tốn 1 unit (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html); 20.000 lượt tăng mỗi giây cần ít nhất 20 shard. Các shard cũng phải rơi vào partition khác nhau mới có tác dụng.",
         },
         {
           t: "**Shard động cho key nóng**: counter bình thường dùng một key, chỉ key vượt ngưỡng mới tách N.",
