@@ -293,6 +293,7 @@
     "content/topics/arch/arch-coupling-cohesion.js",
     "content/topics/arch/arch-monorepo-polyrepo.js",
     "content/topics/arch/arch-ddd-tactical.js",
+    "content/topics/arch/arch-plugin-architecture.js",
     "content/topics/arch/arch-characteristics.js",
     "content/topics/arch/arch-team-topologies.js",
     "content/topics/arch/arch-ddd-context-map.js",
