@@ -2,7 +2,7 @@ BK.topic({
   id: "microservice-testing",
   track: "sd",
   section: "sd-core",
-  title: "Test một service giữa nhiều service",
+  title: "Component Test & Stub cho Microservices",
   goal: "Test một service độc lập bằng stub cho service khác và chọn môi trường test cho từng tầng",
   needs: ["contract-testing", "hexagonal-testing"],
   tldr: {
@@ -20,7 +20,7 @@ BK.topic({
       ["Unit", "Một hàm hoặc một class", "Không liên quan", "Logic nghiệp vụ, nhánh lỗi"],
       {
         cells: ["Narrow integration", "Riêng code gọi sang service khác", "Stub HTTP trong test", "Map request, parse response, xử lý timeout"],
-        why: "Fowler: narrow integration test chỉ chạy phần code nói chuyện với service khác, dùng test double, nhỏ nên chạy nhanh và đặt sớm trong pipeline (https://martinfowler.com/bliki/IntegrationTest.html).",
+        why: "Martin Fowler: narrow integration test chỉ chạy phần code nói chuyện với service khác, dùng test double, nhỏ nên chạy nhanh và đặt sớm trong pipeline (https://martinfowler.com/bliki/IntegrationTest.html).",
       },
       {
         cells: ["Component", "Cả service, gọi qua API như client", "Stub qua mạng; database, broker thật", "Wiring, config, luồng nghiệp vụ trọn vẹn"],
@@ -65,8 +65,8 @@ BK.topic({
       ],
     },
     {
-      title: "Stub cả lỗi mạng, không chỉ đường vui",
-      intro: "Stub tốt giả lập được lỗi của service khác; bảng dưới là các lỗi WireMock dựng sẵn.",
+      title: "Stub cả lỗi mạng, không chỉ ca thành công",
+      intro: "Stub tốt giả lập được lỗi của service khác; WireMock dựng sẵn bốn nhóm lỗi mạng.",
       table: {
         head: ["Lỗi giả lập", "Cấu hình WireMock", "Kiểm điều gì ở service"],
         rows: [

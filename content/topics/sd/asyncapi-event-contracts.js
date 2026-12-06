@@ -2,12 +2,12 @@ BK.topic({
   id: "asyncapi-event-contracts",
   track: "sd",
   section: "sd-core",
-  title: "AsyncAPI: hợp đồng cho event",
+  title: "AsyncAPI & Event Contract",
   goal: "Mô tả channel, message, operation của event bằng AsyncAPI và chặn breaking change trong CI",
   needs: ["api-schema-governance", "event-driven-architecture"],
   tldr: {
     t: "**AsyncAPI** là đặc tả mô tả API bất đồng bộ: channel nào, **message** hình dạng gì, ứng dụng `send` hay `receive`. Nó là bản OpenAPI cho event, độc lập giao thức.",
-    why: "Tài liệu AsyncAPI là hợp đồng giao tiếp giữa sender và receiver trong hệ event-driven (https://www.asyncapi.com/docs/concepts/asyncapi-document). Đặc tả protocol-agnostic nên dùng được cho Kafka, AMQP, MQTT, WebSocket (https://www.asyncapi.com/docs/reference/specification/v3.0.0). So sánh với OpenAPI là cách nói của bài này, không phải câu trong đặc tả.",
+    why: "Tài liệu AsyncAPI là hợp đồng giao tiếp giữa sender và receiver trong hệ event-driven (https://www.asyncapi.com/docs/concepts/asyncapi-document). Đặc tả protocol-agnostic nên dùng được cho Kafka, AMQP, MQTT, WebSocket (https://www.asyncapi.com/docs/reference/specification/v3.0.0). Ví von với OpenAPI là suy luận, không phải câu trích đặc tả.",
   },
   story: {
     problem: "Team mới muốn nghe event đơn hàng nhưng không biết topic nào, payload có field gì, phải đọc code producer.",

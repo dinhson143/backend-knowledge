@@ -2,11 +2,11 @@ BK.topic({
   id: "service-data-ownership",
   track: "sd",
   section: "sd-core",
-  title: "Tách database dùng chung",
+  title: "Database per Service & Data Ownership",
   goal: "Giao mỗi bảng cho đúng một service và thay join, khoá ngoại, transaction xuyên service",
   needs: ["service-decomposition", "strangler-fig"],
   tldr: {
-    t: "Mỗi bảng có **đúng một service sở hữu**; service khác lấy dữ liệu qua API, event hoặc bản sao chỉ đọc. Shared database chỉ là **bước tạm** khi tách monolith.",
+    t: "Mỗi bảng có **đúng một service sở hữu**; service khác lấy dữ liệu qua API, event hoặc bản sao chỉ đọc. Tách service mà **không tách dữ liệu** là anti-pattern.",
     why: "Nhiều service đọc ghi chung schema thì mỗi lần đổi schema phải phối hợp với mọi service đó, mất lợi ích deploy độc lập (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Không tách dữ liệu thì kiến trúc chưa phải microservices (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
   },
   story: {
@@ -39,7 +39,7 @@ BK.topic({
       points: [
         {
           t: "**Vẽ bản đồ đọc ghi** — liệt kê service nào đọc, service nào ghi từng bảng.",
-          why: "Bản đồ lộ ra hot table: bảng nhiều service cùng ghi, chỗ AWS khuyên tránh ngay cả khi tạm dùng chung database (https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/shared-database.html). Câu này là gợi ý cách làm, không phải bước do một nguồn quy định.",
+          why: "Bản đồ lộ ra hot table: bảng nhiều service cùng ghi, chỗ AWS khuyên tránh ngay cả khi tạm dùng chung database (https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/shared-database.html). Thứ tự năm bước này là suy luận từ các nguồn trong topic, không phải quy trình của một tài liệu.",
         },
         {
           t: "**Chọn chủ** — service giữ business rule ghi bảng đó thành single source of truth.",
@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Chỉ chủ được ghi** — chuyển mọi lệnh ghi từ ngoài thành lời gọi API của chủ.",
-          why: "Ghi từ nhiều nơi là nguồn coupling khó gỡ nhất: luật nghiệp vụ bị chép ở nhiều service. Thu hồi quyền ghi bằng database user riêng để vi phạm lộ ra ngay.",
+          why: "Nhiều service cùng ghi một bảng thì luật nghiệp vụ của bảng đó bị chép ở nhiều nơi; đây là suy luận, không phải câu trích tài liệu. Thu hồi quyền ghi bằng database user riêng để vi phạm lộ ra ngay.",
         },
         {
           t: "**Chuyển lối đọc** — service khác đọc qua API, hoặc giữ bản sao dựng từ event.",
@@ -79,7 +79,7 @@ BK.topic({
           },
           {
             cells: ["Báo cáo SQL trên toàn bộ dữ liệu", "Đẩy dữ liệu các service về kho phân tích", "Thêm pipeline phải vận hành"],
-            why: "Azure lấy ví dụ dữ liệu được lưu lần nữa cho analytics, reporting, archive; đó là dư thừa có chủ đích (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Xem ETL/ELT & Data Pipeline.",
+            why: "Azure lấy ví dụ dữ liệu được lưu lần nữa cho analytics, reporting, archive; Azure coi dư thừa đó là thách thức về integrity và consistency phải quản lý (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Xem ETL/ELT & Data Pipeline.",
           },
         ],
       },
@@ -89,7 +89,7 @@ BK.topic({
       points: [
         {
           t: "**Giữ database chung mãi** — hệ thành distributed monolith dù đã tách service.",
-          why: "Fowler gọi đây là anti-pattern: chỉ tách facade hoặc backend mà không bao giờ tách dữ liệu, nên team chỉ nhanh bằng phần chậm nhất là database chung (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
+          why: "Zhamak Dehghani gọi đây là anti-pattern trong bài trên trang của Fowler: chỉ tách facade hoặc backend mà không bao giờ tách dữ liệu, nên team chỉ nhanh bằng phần chậm nhất là database chung (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
         },
         {
           t: "**Đổi schema phá phiên bản cũ** khi còn dùng chung database.",
@@ -124,7 +124,7 @@ BK.topic({
     ],
     [
       "Khi nào shared database chấp nhận được?",
-      "Bước tạm khi tách monolith, với thay đổi schema backward-compatible và không có bảng nhiều service cùng ghi.",
+      "Khi khó tách vì service phụ thuộc nhau; AWS đòi thay đổi schema backward-compatible và tránh bảng nhiều service cùng ghi.",
     ],
   ],
 });
