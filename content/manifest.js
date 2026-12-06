@@ -447,6 +447,7 @@
     "content/topics/code/code-branch-protection.js",
     "content/topics/code/code-fast-ci.js",
     "content/topics/code/code-task-breakdown.js",
+    "content/topics/code/code-library-release.js",
     "content/topics/py/py-object-model.js",
     "content/topics/py/py-builtin-types-complexity.js",
     "content/topics/py/py-str-bytes.js",
