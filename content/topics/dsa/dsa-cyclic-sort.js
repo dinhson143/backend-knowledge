@@ -162,7 +162,7 @@ BK.topic({
         },
         {
           t: "**Sửa mảng ở bài 287**: swap hay đổi dấu cho đúng đáp án nhưng vi phạm điều kiện đề.",
-          why: "Người phỏng vấn hỏi 287 chính để xem có nhận ra ràng buộc này không. Floyd chạy O(n) mà chỉ đọc mảng.",
+          why: "Đề 287 ghi rõ không được sửa mảng và chỉ dùng bộ nhớ phụ hằng số. Floyd chỉ đọc mảng; mỗi pha đi không quá vài vòng quanh graph n + 1 đỉnh, nên suy ra O(n).",
         },
       ],
     },

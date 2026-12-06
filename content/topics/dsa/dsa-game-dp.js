@@ -26,8 +26,8 @@ BK.topic({
         why: "Đề 1406 cho giá trị có thể âm và cho phép hoà (https://leetcode.com/problems/stone-game-iii/). Trả Alice, Bob hay Tie theo dấu của `dp[0]`.",
       },
       {
-        cells: ["Không có điểm, ai đi nước cuối thắng (292, 464)", "Phần còn lại, có thể là bitmask số đã dùng", "Thắng nếu có nước tới trạng thái thua"],
-        why: "Trạng thái không còn nước đi là thua với người phải đi. Bài 464 cấm dùng lại số nên trạng thái là mask các số đã chọn (https://leetcode.com/problems/can-i-win/).",
+        cells: ["Không có điểm, chỉ hỏi ai thắng (292, 464)", "Phần còn lại, có thể là bitmask số đã dùng", "Thắng nếu có nước tới trạng thái thua"],
+        why: "Ở bài 292, người lấy viên cuối thắng nên trạng thái hết viên là thua với người phải đi. Bài 464 thắng khi làm tổng đạt hoặc vượt đích, nên nước đó thắng ngay; số không dùng lại nên trạng thái là mask các số đã chọn (https://leetcode.com/problems/can-i-win/).",
       },
       {
         cells: ["Nhiều đống chơi độc lập (Nim)", "Từng đống riêng", "XOR các nimber; khác 0 thì người đi trước thắng"],
@@ -64,7 +64,7 @@ BK.topic({
       points: [
         {
           t: "**Stone Game (877)**: số đống chẵn và tổng lẻ thì Alice luôn thắng, trả `True` ngay.",
-          why: "Đánh số đống từ 0; Alice luôn lấy được trọn các đống chỉ số chẵn hoặc trọn các đống chỉ số lẻ, vì Bob chỉ để lộ đống của nhóm kia. Tổng lẻ nên hai nhóm khác tổng, Alice chọn nhóm lớn hơn (https://leetcode.com/problems/stone-game/).",
+          why: "Đánh số đống từ 0; Alice luôn lấy được trọn các đống chỉ số chẵn hoặc trọn các đống chỉ số lẻ, vì Bob chỉ để lộ đống của nhóm kia. Tổng lẻ nên hai nhóm khác tổng, Alice chọn nhóm lớn hơn. Đây là suy luận, không có trong đề (https://leetcode.com/problems/stone-game/); code bên dưới kiểm nó.",
         },
         {
           t: "**Nim Game (292)**: người đi trước thua khi và chỉ khi n chia hết cho 4.",
@@ -149,7 +149,7 @@ BK.topic({
       points: [
         {
           t: "**Lưu điểm Alice, không lưu hiệu**: phải thêm cờ lượt đi và hai công thức max, min.",
-          why: "Điểm của Alice ở trạng thái sau phụ thuộc ai đi, nên một chiều `dp[i][j]` không đủ. Hiệu của người đang đi không phụ thuộc tên người chơi.",
+          why: "Điểm Alice tăng khi Alice đi và giữ nguyên khi Bob đi, nên công thức phải rẽ hai nhánh max và min theo lượt. Hiệu của người đang đi chỉ cần một công thức cho mọi lượt.",
         },
         {
           t: "**Tham lam lấy đầu lớn hơn**: sai với `[1, 5, 233, 7]`.",
