@@ -99,7 +99,7 @@ window.ROADMAP = [
       { id: "py.concurrency", title: "Concurrency trong Python", topics: ["thr-gil", "py-threading-multiprocessing", "py-asyncio", "py-async-iterators", "py-asyncio-pitfalls", "py-asyncio-queue-streams", "py-contextvars", "py-subinterpreters"] },
       { id: "py.tooling", title: "Packaging & Testing", topics: ["py-packaging-env", "py-docker-image", "py-pytest", "py-coverage", "py-code-quality", "py-cli-scripts"] },
       { id: "py.perf", title: "Hiệu năng", topics: ["py-profiling", "py-performance"] },
-      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-pydantic", "py-fastapi", "py-websocket-sse", "py-http-client", "py-subprocess", "py-logging-config", "py-settings", "py-serialization", "py-django", "py-sqlalchemy", "py-task-queues", "py-celery-ops"] },
+      { id: "py.backend", title: "Python cho backend", topics: ["py-wsgi-asgi", "py-pydantic", "py-fastapi", "py-websocket-sse", "py-http-client", "py-subprocess", "py-logging-config", "py-settings", "py-serialization", "py-security-pitfalls", "py-django", "py-sqlalchemy", "py-task-queues", "py-celery-ops"] },
     ] },
   { id: "beh", title: "Behavioral", goal: "Học xong bạn kể được câu chuyện theo STAR, trình bày sâu một dự án đã làm có trade-off và số liệu, và biết mỗi vòng phỏng vấn chấm gì theo cấp độ.", parallel: true,
     parts: [
