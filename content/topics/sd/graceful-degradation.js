@@ -46,7 +46,7 @@ BK.topic({
         },
         {
           t: "**Đếm response suy giảm** thành metric riêng và tính vào SLO quality.",
-          why: "Trả fallback vẫn là HTTP 200 nên metric availability không thấy gì. Google tách SLI quality để đếm response không bị suy giảm (https://sre.google/workbook/implementing-slos/). Xem SLO & Alerting thực chiến.",
+          why: "Suy luận: fallback vẫn trả HTTP 200 nên metric availability không thấy nó. Google tách SLI quality để đếm response không bị suy giảm (https://sre.google/workbook/implementing-slos/). Xem SLO & Alerting thực chiến.",
         },
       ],
     },
@@ -77,7 +77,7 @@ BK.topic({
           },
           {
             cells: ["Bỏ việc ít quan trọng", "Từ chối request có criticality thấp.", "Batch, đồng bộ nền khi quá tải."],
-            why: "Google gắn mỗi request một mức: `CRITICAL_PLUS`, `CRITICAL`, `SHEDDABLE_PLUS`, `SHEDDABLE`; backend gọi tiếp thì request con mặc định mang cùng mức (https://sre.google/sre-book/handling-overload/). Quá tải thì bỏ `SHEDDABLE` trước, giữ phiên người dùng tương tác.",
+            why: "Google SRE gợi ý bỏ việc ưu tiên thấp như đồng bộ nền nhưng vẫn phục vụ phiên người dùng tương tác (https://sre.google/sre-book/addressing-cascading-failures/). Bốn mức criticality và cách chúng truyền xuống request con xem Adaptive Concurrency Limit.",
           },
         ],
       },
@@ -123,7 +123,7 @@ BK.topic({
     },
     {
       t: "**Client cũng suy giảm**: hết cách thì client hiển thị kết quả suy giảm thay vì lỗi.",
-      why: "Google SRE liệt kê degraded response, tức response kém chính xác hơn hoặc ít dữ liệu hơn, là một cách xử lý quá tải (https://sre.google/sre-book/handling-overload/). App giữ bản đã tải lần trước và báo đang ngoại tuyến là dạng phổ biến ở phía client.",
+      why: "Google SRE liệt kê degraded response, tức response kém chính xác hơn hoặc ít dữ liệu hơn, là một cách xử lý quá tải (https://sre.google/sre-book/handling-overload/). Ví dụ suy luận ở phía client: app giữ bản đã tải lần trước và báo đang ngoại tuyến.",
     },
   ],
   tips: [

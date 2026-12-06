@@ -79,7 +79,7 @@ BK.topic({
         rows: [
           {
             cells: ["Fan-out SNS → SQS", "Mỗi queue subscribe nhận một bản message.", "Message bọc trong JSON có `Type`, `MessageId`, `TopicArn`."],
-            why: "SNS gửi một message SQS tới từng queue đã subscribe, gồm subject, message và metadata dạng JSON (https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html). Consumer phải bóc lớp JSON này, trừ khi bật raw message delivery.",
+            why: "SNS gửi một message SQS tới từng queue đã subscribe, gồm subject, message và metadata dạng JSON (https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html). Bật raw message delivery thì SNS bỏ metadata và gửi nguyên message (https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html).",
           },
           {
             cells: ["Filter policy", "Subscriber chỉ nhận message khớp policy.", "Lọc theo message attribute hoặc theo body JSON."],
@@ -120,7 +120,7 @@ BK.topic({
     },
     {
       t: "**Lambda đọc SQS nên bật `ReportBatchItemFailures`**, không thì một message lỗi làm cả batch chạy lại.",
-      why: "Mặc định batch lỗi thì mọi message hiện lại, kể cả message đã xử lý xong. Bật partial batch response thì function trả `batchItemFailures` chứa `itemIdentifier` của message lỗi. Với FIFO phải dừng ở lỗi đầu và trả cả phần chưa xử lý (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
+      why: "Mặc định batch lỗi thì mọi message hiện lại, kể cả message đã xong. Với FIFO phải dừng ở lỗi đầu và trả cả phần chưa xử lý (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html). Cách viết handler xem AWS Lambda & Serverless.",
     },
     {
       t: "**Fair queue**: standard queue có `MessageGroupId` theo tenant thì tenant ồn không đẩy dwell time của tenant khác.",
