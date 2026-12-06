@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Pipeline: batch, stream", "Freshness, correctness, coverage", "Dữ liệu đủ mới, ra đúng và được xử lý hết."],
-        why: "Pipeline không có request của user để đếm, nên event là bản ghi hoặc job. Job chạy xanh mà dữ liệu cũ vài giờ vẫn là lỗi với user (https://sre.google/workbook/implementing-slos/).",
+        why: "Pipeline không có request của user để đếm, nên event là bản ghi hoặc job. Job chạy xanh mà dữ liệu cũ vài giờ vẫn là lỗi với user (https://sre.google/workbook/implementing-slos/). Đo freshness cho queue và consumer: xem Queue Monitoring & Consumer Lag SLO.",
       },
       {
         cells: ["Storage", "Durability", "Bản ghi đã ghi thì đọc lại được."],

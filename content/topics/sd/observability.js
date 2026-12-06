@@ -112,7 +112,7 @@ BK.topic({
       points: [
         {
           t: "**Label metric** — chỉ nhận giá trị ít, biết trước: route template, method, nhóm status.",
-          why: "Prometheus khuyên giữ cardinality mỗi metric dưới 10 và tìm cách khác nếu vượt 100 (https://prometheus.io/docs/practices/instrumentation/). Nổ series làm tốn RAM và query chậm.",
+          why: "Prometheus khuyên giữ cardinality mỗi metric dưới 10 và tìm cách khác nếu vượt 100 (https://prometheus.io/docs/practices/instrumentation/). Nổ series làm tốn RAM và query chậm. Trần và quota để chặn nổ series: xem Telemetry Cost & Governance.",
         },
         {
           t: "**Cấm trong metric label**: tenant id, user id, raw path, command id, trace id, nội dung exception.",
