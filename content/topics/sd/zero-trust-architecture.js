@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Tin vào", "Vị trí mạng: đã ở trong là được tin.", "Danh tính user, thiết bị và ngữ cảnh của request."],
-        why: "BeyondCorp chỉ cho truy cập dựa trên credential của thiết bị và user, bất kể người dùng ở văn phòng, ở nhà hay quán cà phê (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+        why: "BeyondCorp chỉ cho truy cập dựa trên credential của thiết bị và user, bất kể người dùng ở văn phòng, ở nhà hay quán cà phê (https://research.google.com/pubs/archive/43231.pdf).",
       },
       {
         cells: ["Kiểm khi nào", "Một lần ở cổng vào mạng.", "Mỗi phiên hoặc mỗi request, ngay trước tài nguyên."],
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Lọt vào thì được gì", "Đi ngang tới mọi máy trong mạng.", "Chỉ tài nguyên mà danh tính đó được cấp."],
-        why: "Tường lửa chu vi bị vượt thì kẻ tấn công vào intranet đặc quyền khá dễ (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/). NIST: xác thực và phân quyền với một tài nguyên không tự động cho quyền vào tài nguyên khác.",
+        why: "Tường lửa chu vi bị vượt thì kẻ tấn công vào intranet đặc quyền khá dễ (https://research.google.com/pubs/archive/43231.pdf). NIST: xác thực và phân quyền với một tài nguyên không tự động cho quyền vào tài nguyên khác.",
       },
     ],
   },
@@ -94,38 +94,38 @@ BK.topic({
       points: [
         {
           t: "**Trình chứng chỉ thiết bị** — DNS public trỏ app về access proxy; laptop gửi chứng chỉ thiết bị cho proxy.",
-          why: "Chỉ thiết bị có mặt và đúng trong device inventory database mới nhận chứng chỉ, lưu trong TPM hoặc kho chứng chỉ đạt chuẩn. Chứng chỉ định danh thiết bị nhưng tự nó không cấp quyền (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+          why: "Chỉ thiết bị có mặt và đúng trong device inventory database mới nhận chứng chỉ, lưu trong TPM hoặc kho chứng chỉ đạt chuẩn. Chứng chỉ định danh thiết bị nhưng tự nó không cấp quyền (https://research.google.com/pubs/archive/43231.pdf).",
         },
         {
           t: "**Đăng nhập SSO có MFA** — proxy chưa biết user thì chuyển sang SSO, nhận token rồi quay lại.",
-          why: "Sau bước này proxy có cả chứng chỉ định danh thiết bị và token định danh user (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+          why: "Sau bước này proxy có cả chứng chỉ định danh thiết bị và token định danh user (https://research.google.com/pubs/archive/43231.pdf).",
         },
         {
           t: "**Access control engine kiểm từng request** — xét user, nhóm, chứng chỉ thiết bị và trust level của cả hai.",
-          why: "Trust level suy ra động từ nhiều nguồn: thiết bị thiếu bản vá OS có thể bị hạ mức. Rule có thể khác nhau trong cùng app, ví dụ xem bug dễ hơn sửa bug (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+          why: "Trust level suy ra động từ nhiều nguồn: thiết bị thiếu bản vá OS có thể bị hạ mức. Rule có thể khác nhau trong cùng app, ví dụ xem bug dễ hơn sửa bug (https://research.google.com/pubs/archive/43231.pdf).",
         },
         {
           t: "**Chuyển tới back-end** — qua kiểm tra thì proxy mới forward request tới ứng dụng.",
-          why: "Proxy còn lo mã hoá tới client, load balancing, health check và chống DoS cho mọi app (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+          why: "Proxy còn lo mã hoá tới client, load balancing, health check và chống DoS cho mọi app (https://research.google.com/pubs/archive/43231.pdf).",
         },
       ],
     },
     {
       title: "Ba cách triển khai theo NIST",
       table: {
-        head: ["Cách", "PEP là gì", "Hợp khi"],
+        head: ["Cách", "Cơ chế", "NIST lưu ý"],
         rows: [
           {
-            cells: ["Enhanced identity governance", "Policy theo danh tính và thuộc tính; thiết bị chỉ điều chỉnh mức tin.", "Dùng nhiều SaaS, không đặt được gateway riêng."],
+            cells: ["Enhanced identity governance", "Policy theo danh tính và thuộc tính; thiết bị chỉ điều chỉnh mức tin.", "Hợp với SaaS không cho đặt thành phần zero trust riêng."],
             why: "Mạng mở cho mọi thiết bị nên kẻ xấu vẫn dò mạng hoặc tấn công DoS được; tổ chức vẫn phải giám sát (https://doi.org/10.6028/NIST.SP.800-207).",
           },
           {
-            cells: ["Micro-segmentation", "Gateway, NGFW hoặc agent trên host bảo vệ từng nhóm tài nguyên.", "Có hạ tầng mạng tự quản, cần chặn đi ngang."],
-            why: "Gateway phải được quản lý và cấu hình lại nhanh; dùng firewall stateless cho việc này thì chi phí quản trị cao, NIST gọi là lựa chọn rất kém (https://doi.org/10.6028/NIST.SP.800-207).",
+            cells: ["Micro-segmentation", "Gateway, NGFW hoặc agent trên host làm PEP trước từng nhóm tài nguyên.", "Gateway phải được quản lý và cấu hình lại nhanh khi có mối đe doạ."],
+            why: "Dùng gateway kém linh hoạt hay firewall stateless cho việc này thì chi phí quản trị cao, khó thích ứng; NIST gọi đó là lựa chọn rất kém (https://doi.org/10.6028/NIST.SP.800-207).",
           },
           {
-            cells: ["Software defined perimeter", "PA đóng vai network controller dựng overlay network theo quyết định của PE.", "Muốn agent và gateway lập kênh riêng tới từng tài nguyên."],
-            why: "Ở tầng 7, mô hình hay gặp là agent trên client và gateway trước tài nguyên cùng làm một PEP (https://doi.org/10.6028/NIST.SP.800-207).",
+            cells: ["Software defined perimeter", "PA làm network controller, dựng overlay network theo quyết định của PE.", "Ở tầng 7 thường là agent trên client cùng gateway trước tài nguyên."],
+            why: "Agent và gateway cùng làm một PEP do PA cấu hình, lập kênh an toàn giữa client và tài nguyên (https://doi.org/10.6028/NIST.SP.800-207).",
           },
         ],
       },
@@ -135,11 +135,11 @@ BK.topic({
       points: [
         {
           t: "**Đo trước khi chặn**: phân tích traffic và chạy chế độ chỉ ghi log để tìm workflow còn phụ thuộc mạng cũ.",
-          why: "Google dựng traffic analysis pipeline từ netflow so với ACL của mạng không đặc quyền, và cài traffic monitor có chế độ log rồi enforcement trên máy người dùng. Thiết bị chạy enforcement ổn 30 ngày mới được chuyển mạng (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+          why: "Google dựng traffic analysis pipeline từ netflow so với ACL của mạng không đặc quyền, và cài traffic monitor có chế độ log rồi enforcement trên máy người dùng. Thiết bị chạy enforcement ổn 30 ngày mới được chuyển mạng (https://research.google.com/pubs/archive/43231.pdf).",
         },
         {
           t: "**Thu hẹp VPN dần**: chỉ giữ VPN cho người có nhu cầu đã chứng minh, gỡ quyền của người không dùng.",
-          why: "Khi app chuyển dần sang access proxy, Google theo dõi ai dùng VPN và khuyến khích người có đủ workflow qua proxy bỏ VPN (https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/).",
+          why: "Khi app chuyển dần sang access proxy, Google theo dõi ai dùng VPN và khuyến khích người có đủ workflow qua proxy bỏ VPN (https://research.google.com/pubs/archive/43231.pdf).",
         },
         {
           t: "**Workload cũng cần danh tính**: service gọi service phải chứng minh mình là ai, không dựa vào IP nội bộ.",
