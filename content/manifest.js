@@ -84,6 +84,7 @@
     "content/topics/sd/stability-antipatterns.js",
     "content/topics/sd/metastable-failures.js",
     "content/topics/sd/idempotency.js",
+    "content/topics/sd/outbound-api-quota.js",
     "content/topics/sd/pattern-multi-step.js",
     "content/topics/sd/command-delivery-ack.js",
     "content/topics/sd/webhook-delivery.js",
