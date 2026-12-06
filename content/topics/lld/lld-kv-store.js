@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lld-delivery", "lld-undo-redo"],
   tldr: {
     t: "Ghi thẳng vào dict, mỗi tầng `BEGIN` giữ **undo log** giá trị cũ. ROLLBACK trả lại giá trị cũ; COMMIT **gộp log vào tầng cha**. TTL lưu **hạn tuyệt đối**.",
-    why: "Key hết hạn bị coi như không có ngay lúc đọc (hết hạn lười). Undo log làm đọc và ghi đều O(1), chỉ ROLLBACK tốn theo số key đã đổi. Gộp log lên cha giống `RELEASE SAVEPOINT` của PostgreSQL: giữ thay đổi nhưng tầng ngoài vẫn huỷ được (https://www.postgresql.org/docs/current/sql-savepoint.html).",
+    why: "Key hết hạn bị coi như không có ngay lúc đọc (hết hạn lười). Undo log làm đọc và ghi đều O(1); ROLLBACK và COMMIT lồng tốn theo số key tầng đó đã đổi. Gộp log lên cha giống `RELEASE SAVEPOINT` của PostgreSQL: giữ thay đổi nhưng tầng ngoài vẫn huỷ được (https://www.postgresql.org/docs/current/sql-savepoint.html).",
   },
   story: {
     problem: "Chép cả dict mỗi lần `BEGIN` thì một triệu key là một triệu bản sao, dù transaction chỉ đổi hai key.",
@@ -66,7 +66,7 @@ BK.topic({
           },
           {
             cells: ["Undo log: ghi thẳng, nhớ giá trị cũ.", "O(1).", "O(số key đã đổi trong tầng).", "Mặc định cho bài này."],
-            why: "Log chỉ ghi lần đổi đầu tiên của mỗi key trong tầng, nên đổi một key nghìn lần vẫn là một entry. Đây là cùng ý với undo bằng Command: xem Undo/Redo với Command Pattern.",
+            why: "Log chỉ ghi lần đổi đầu tiên của mỗi key trong tầng, nên đổi một key nghìn lần vẫn là một entry. Mỗi entry đủ để đảo một thay đổi, giống dữ liệu Command giữ cho `undo()`, không phải snapshot cả state. Xem Undo/Redo với Command Pattern.",
           },
         ],
       },
@@ -78,7 +78,7 @@ BK.topic({
         rows: [
           {
             cells: ["`KVStore`", "`_data` (key → entry), `_undo` (stack log), `clock`.", "`get`, `set`, `delete`, `ttl`, `begin`, `rollback`, `commit`, `purge`."],
-            why: "Mọi lệnh ghi đi qua một hàm `_write`, nên ghi log không thể quên ở lệnh nào. `clock` truyền vào để test TTL không cần ngủ.",
+            why: "Lệnh của người dùng ghi qua `_write` (ghi log rồi đổi), ROLLBACK đổi qua `_apply` (không ghi log). Mọi thay đổi `_data` đều qua `_apply`, nên index hay persistence chỉ móc vào một chỗ. `clock` truyền vào để test TTL không cần ngủ.",
           },
           {
             cells: ["Entry", "Tuple `(value, expire_at)`; `expire_at` là `None` khi không hạn.", "Không có."],
@@ -86,7 +86,7 @@ BK.topic({
           },
           {
             cells: ["Undo log", "Dict key → entry cũ, hoặc `_MISSING` nếu key chưa có.", "Không có."],
-            why: "`_MISSING` là một sentinel riêng, vì `None` có thể là giá trị người dùng lưu. ROLLBACK gặp sentinel thì xoá key thay vì đặt lại.",
+            why: "Sentinel phân biệt “key chưa có” với một entry thật. ROLLBACK gặp sentinel thì xoá key thay vì đặt lại.",
           },
         ],
       },
@@ -131,13 +131,16 @@ BK.topic({
           "            return -1",
           "        return entry[1] - self.clock()",
           "",
-          ["    def _write(self, key, entry):", "Cửa ghi duy nhất: mọi thay đổi đều đi qua đây."],
-          ["        if self._undo and key not in self._undo[-1]:", "Chỉ nhớ giá trị trước lần đổi đầu tiên trong tầng."],
-          "            self._undo[-1][key] = self._data.get(key, _MISSING)",
-          "        if entry is None:",
+          ["    def _apply(self, key, entry):", "Chỗ duy nhất đổi `_data`: index hay persistence móc vào đây."],
+          "        if entry is _MISSING:",
           "            self._data.pop(key, None)",
           "        else:",
           "            self._data[key] = entry",
+          "",
+          ["    def _write(self, key, entry):", "Cửa ghi của mọi lệnh người dùng: ghi log rồi mới đổi."],
+          ["        if self._undo and key not in self._undo[-1]:", "Chỉ nhớ giá trị trước lần đổi đầu tiên trong tầng."],
+          "            self._undo[-1][key] = self._data.get(key, _MISSING)",
+          "        self._apply(key, entry)",
           "",
           "    def set(self, key, value, ttl=None):",
           "        if ttl is not None and ttl <= 0:",
@@ -147,7 +150,7 @@ BK.topic({
           "",
           "    def delete(self, key):",
           "        existed = self._alive(key) is not None",
-          "        self._write(key, None)",
+          "        self._write(key, _MISSING)",
           "        return existed",
           "",
           "    def begin(self):",
@@ -157,10 +160,7 @@ BK.topic({
           "        if not self._undo:",
           "            raise TxError('không có transaction')",
           "        for key, old in self._undo.pop().items():",
-          "            if old is _MISSING:",
-          "                self._data.pop(key, None)",
-          "            else:",
-          ["                self._data[key] = old", "Trả cả value lẫn `expire_at`: hạn cũ đã qua thì key vẫn đọc ra là hết hạn."],
+          ["            self._apply(key, old)", "Không qua `_write`: trả về không được ghi log vào tầng cha. Entry cũ gồm cả `expire_at`."],
           "",
           "    def commit(self):",
           "        if not self._undo:",
@@ -174,7 +174,7 @@ BK.topic({
           "        now = self.clock()",
           "        dead = [k for k, (_, exp) in self._data.items() if exp is not None and exp <= now]",
           "        for key in dead:",
-          "            self._write(key, None)",
+          "            self._write(key, _MISSING)",
           "        return len(dead)",
         ],
       },
@@ -210,6 +210,12 @@ BK.topic({
           ["    assert db.get('x') == 20", "Chỉ tầng trong bị huỷ (R2)."],
           "    db.rollback()",
           "    assert db.get('x') == 10",
+          "    db.begin()",
+          "    db.begin()",
+          "    db.set('y', 1)",
+          "    db.rollback()",
+          "    db.rollback()",
+          ["    assert db.get('y') is None", "Bắt lỗi ROLLBACK đi qua `_write`: tầng cha sẽ nhớ nhầm `y = 1`."],
           "",
           "",
           "def test_commit_merges_into_parent():",
@@ -280,8 +286,8 @@ BK.topic({
           why: "Entry của cha là giá trị trước khi cha bắt đầu. Đè bằng entry của con thì ROLLBACK tầng cha chỉ quay về giữa chừng.",
         },
         {
-          t: "**Đọc không được xoá key hết hạn** nếu xoá đó không đi qua log.",
-          why: "Xoá trong `get` mà không ghi log thì ROLLBACK không trả lại được entry đó. Code này chỉ coi key hết hạn như không có, việc xoá để `purge` làm qua `_write`.",
+          t: "**ROLLBACK trả giá trị qua `_apply`, không qua `_write`**, nếu không nó tự ghi log vào tầng cha.",
+          why: "Sau khi pop tầng con, tầng cha nằm ở đỉnh stack. Gọi `_write` lúc đó ghi giá trị của tầng con vào log cha, và ROLLBACK cha sẽ trả về giá trị sai.",
         },
         {
           t: "**Hết hạn lười cần thêm một lượt dọn chủ động**, nếu không key không ai đọc nằm mãi trong RAM.",
@@ -299,8 +305,8 @@ BK.topic({
         head: ["Câu hỏi mở rộng", "Đổi thiết kế"],
         rows: [
           {
-            cells: ["Đếm số key có giá trị v trong O(1)?", "Thêm index value → số key, cập nhật trong `_write`."],
-            why: "Vì mọi ghi đi qua `_write`, index đổi cùng chỗ và ROLLBACK chỉ cần gọi lại `_write` với entry cũ. Key hết hạn lười làm index lệch, nên chỉ đếm sau `purge` hoặc kiểm hạn khi đọc.",
+            cells: ["Đếm số key có giá trị v trong O(1)?", "Thêm index value → số key, cập nhật trong `_apply`."],
+            why: "Mọi thay đổi `_data`, kể cả ROLLBACK, đều qua `_apply`, nên index không bao giờ lệch với dữ liệu. Key hết hạn lười vẫn nằm trong index, nên chỉ đếm sau `purge` hoặc kiểm hạn khi đọc.",
           },
           {
             cells: ["`purge` quét O(n) quá chậm?", "Min-heap theo `expire_at`; mỗi lượt chỉ pop key đã hết hạn."],
@@ -324,7 +330,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi ngay COMMIT lồng đóng một tầng hay mọi tầng; hai cách khác code ở đúng hàm `commit`.",
-    "Đặt một cửa ghi `_write` duy nhất rồi nói: log, index, persistence đều móc vào đây.",
+    "Tách `_write` (ghi log) khỏi `_apply` (đổi dữ liệu) rồi nói: index và persistence móc vào `_apply`.",
   ],
   cards: [
     [
@@ -332,8 +338,8 @@ BK.topic({
       "ROLLBACK cần giá trị trước khi tầng bắt đầu; các lần đổi sau trong cùng tầng không cần nhớ.",
     ],
     [
-      "COMMIT tầng con gộp log thế nào để tầng cha vẫn huỷ đúng?",
-      "Thêm entry của con vào log cha chỉ khi cha chưa có key đó; entry sẵn có của cha cũ hơn nên giữ.",
+      "Vì sao COMMIT tầng con không được đè entry sẵn có trong log của cha?",
+      "Entry của cha là giá trị trước khi cha bắt đầu; đè bằng entry của con thì ROLLBACK cha chỉ quay về giữa chừng.",
     ],
     [
       "Vì sao lưu `expire_at` tuyệt đối thay vì số giây còn lại?",
