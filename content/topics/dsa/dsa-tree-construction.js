@@ -26,8 +26,8 @@ BK.topic({
         why: "Postorder là trái, phải, gốc; đọc ngược thành gốc, phải, trái. Nên khi đọc ngược phải dựng nhánh phải trước nhánh trái.",
       },
       {
-        cells: ["Preorder và postorder", "Không xác định duy nhất khi có node một con", "Đề phải cho phép trả một cây bất kỳ"],
-        why: "Node chỉ có một con cho cùng preorder và postorder dù con nằm trái hay phải. Bài 889 chấp nhận trả về bất kỳ cây nào khớp.",
+        cells: ["Preorder và postorder", "Dựng được một cây khớp, không chắc là cây ban đầu", "O(n) với dict vị trí"],
+        why: "Node chỉ có một con cho cùng preorder và postorder dù con nằm trái hay phải, nên mỗi node một con là một chỗ mơ hồ. Wikipedia ghi preorder ghép postorder còn mơ hồ về cấu trúc (https://en.wikipedia.org/wiki/Tree_traversal).",
       },
       ["Chuỗi preorder có dấu null", "Đọc lần lượt, mỗi token điền một chỗ trống", "O(n)"],
       {
@@ -181,7 +181,7 @@ BK.topic({
         "**106. Construct Binary Tree from Inorder and Postorder Traversal** (https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/): đọc ngược, dựng phải trước.",
         "**297. Serialize and Deserialize Binary Tree** (https://leetcode.com/problems/serialize-and-deserialize-binary-tree/): preorder có dấu null.",
         "**449. Serialize and Deserialize BST** (https://leetcode.com/problems/serialize-and-deserialize-bst/): bỏ null, dựng theo khoảng `(lo, hi)`.",
-        "**889. Construct Binary Tree from Preorder and Postorder Traversal** (https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/): trả một cây bất kỳ khớp.",
+        "**889. Construct Binary Tree from Preorder and Postorder Traversal** (https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/): dựng một cây khớp; node một con thì chọn một phía.",
       ],
     },
     {
