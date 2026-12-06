@@ -116,6 +116,7 @@
     "content/topics/sd/tail-latency.js",
     "content/topics/sd/prod-profiling.js",
     "content/topics/sd/prod-leak-hunting.js",
+    "content/topics/sd/ebpf-observability.js",
     "content/topics/sd/incident-response.js",
     "content/topics/sd/incident-communication.js",
     "content/topics/sd/postmortem-followup.js",

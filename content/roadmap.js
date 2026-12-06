@@ -117,7 +117,7 @@ window.ROADMAP = [
   { id: "ops", title: "Vận hành production", goal: "Học xong bạn đo được hệ thống đang chạy tốt tới đâu, tìm ra chỗ chậm và biết khi nào phải dừng lại sửa, deploy bản mới mà không làm gián đoạn người dùng và quản lý secret an toàn.", parallel: true,
     parts: [
       { id: "ops.observe", title: "Observability", topics: ["observability", "metric-types-histograms", "structured-logging", "log-pipeline-retention", "context-propagation", "distributed-tracing", "error-tracking", "load-testing", "incident-response", "incident-communication", "prod-troubleshooting", "oncall-toil", "slo-alerting", "postmortem-followup", "synthetic-monitoring", "dashboard-design", "k8s-monitoring"] },
-      { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting"] },
+      { id: "ops.perf", title: "Hiệu năng production", topics: ["capacity-planning", "adaptive-concurrency", "tail-latency", "prod-profiling", "prod-leak-hunting", "ebpf-observability"] },
       { id: "ops.deploy", title: "Deployment", topics: ["deployment-safety", "graceful-shutdown-drain", "graceful-shutdown-workers", "feature-flags", "dynamic-config", "canary-analysis", "shadow-traffic", "delivery-metrics-dora", "change-management", "production-readiness"] },
       { id: "ops.chaos", title: "Resilience Testing", topics: ["chaos-engineering", "backup-strategy", "dr-drill"] },
       { id: "ops.security", title: "Bảo mật vận hành", topics: ["secrets-management", "prod-access-control", "dependency-management", "supply-chain-security", "node-image-patching", "signing-key-rotation", "edge-ddos-waf", "edge-bot-scraping", "privacy-engineering"] },
