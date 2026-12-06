@@ -476,6 +476,7 @@
     "content/topics/code/code-language-choice.js",
     "content/topics/code/code-clean-naming.js",
     "content/topics/code/code-error-handling.js",
+    "content/topics/code/code-resource-cleanup.js",
     "content/topics/code/code-defensive-validation.js",
     "content/topics/code/code-null-option-result.js",
     "content/topics/code/code-time-zones.js",

@@ -85,7 +85,7 @@ window.ROADMAP = [
   { id: "code", title: "Kỹ năng viết code", goal: "Học xong bạn đi trọn một vòng coding có nhịp rõ ràng và viết code đọc được, có tự test, đủ nhanh và an toàn.", parallel: true,
     parts: [
       { id: "code.interview", title: "Vòng coding", topics: ["code-interview-communication", "code-language-choice"] },
-      { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-defensive-validation", "code-null-option-result", "code-time-zones", "code-immutability", "code-fp-vs-oop", "code-generics-types", "code-sum-types", "code-api-design-code", "code-dead-code-removal", "code-deep-modules"] },
+      { id: "code.clean", title: "Clean Code", topics: ["code-clean-naming", "code-error-handling", "code-resource-cleanup", "code-defensive-validation", "code-null-option-result", "code-time-zones", "code-immutability", "code-fp-vs-oop", "code-generics-types", "code-sum-types", "code-api-design-code", "code-dead-code-removal", "code-deep-modules"] },
       { id: "code.testing", title: "Kiểm thử & debug", topics: ["code-testing-fundamentals", "code-testable-design", "code-test-coverage", "code-flaky-tests", "code-advanced-testing", "code-debugging", "code-refactoring", "technical-debt", "code-review", "code-static-analysis"] },
       { id: "code.perf", title: "Hiệu năng & an toàn", topics: ["code-complexity-perf", "code-microbenchmark", "code-secure-coding"] },
       { id: "code.collab", title: "Làm việc nhóm", topics: ["code-commit-pr", "code-git-history", "code-release-branches", "code-library-release", "code-design-doc", "code-task-breakdown", "code-living-docs", "code-dev-environment", "code-reading-codebase", "code-ownership", "code-branch-protection", "code-fast-ci"] },
