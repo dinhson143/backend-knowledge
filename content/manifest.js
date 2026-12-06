@@ -31,6 +31,7 @@
     "content/topics/sd/partition-rebalancing.js",
     "content/topics/sd/secondary-index-partitioning.js",
     "content/topics/sd/data-tiering.js",
+    "content/topics/sd/live-data-migration.js",
     "content/topics/sd/cap.js",
     "content/topics/sd/numbers.js",
     "content/topics/sd/capacity-estimation.js",
