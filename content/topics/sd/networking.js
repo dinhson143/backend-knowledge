@@ -53,7 +53,7 @@ BK.topic({
           },
           {
             cells: ["UDP", "Giao thức không ACK nên nhanh, hợp video call và game."],
-            why: "Với video call, khung hình tới trễ còn tệ hơn mất khung, nên không cần gửi lại.",
+            why: "Với video call, khung hình tới trễ còn tệ hơn mất khung, nên không cần gửi lại. Xem WebRTC: Signaling, NAT Traversal & SFU.",
           },
         ],
       },

@@ -153,6 +153,7 @@
     "content/topics/sd/lb-algorithms.js",
     "content/topics/sd/lb-health-checks.js",
     "content/topics/sd/rate-limiting.js",
+    "content/topics/sd/webrtc.js",
     "content/topics/sd/api-gateway-bff.js",
     "content/topics/sd/graphql-production.js",
     "content/topics/sd/service-decomposition.js",
