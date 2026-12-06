@@ -151,6 +151,7 @@
     "content/topics/sd/consensus.js",
     "content/topics/sd/zookeeper-etcd.js",
     "content/topics/sd/pattern-contention.js",
+    "content/topics/sd/lease-work-distribution.js",
     "content/topics/sd/vector-search.js",
     "content/topics/sd/graph-db.js",
     "content/topics/sd/deployment-safety.js",
