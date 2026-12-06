@@ -139,6 +139,11 @@ BK.topic({
           "        return due",
           "",
           "    def _run(self, task):",
+          "        with self._cv:",
+          ["            if task.cancelled:", "Kiểm lại ngay trước khi chạy: task có thể bị huỷ khi task trước trong cùng lô đang chạy."],
+          "                return",
+          "            if task.mode is Mode.ONCE:",
+          ["                self._tasks.pop(task.id, None)", "Đã bắt đầu chạy thì `cancel` trả False."],
           ["        try:", "Chạy ngoài lock: task chậm không chặn `schedule` hay `cancel` của thread khác."],
           "            task.fn()",
           ["        except Exception as e:", "Bắt lỗi để worker sống tiếp (R5)."],
@@ -281,8 +286,8 @@ BK.topic({
       "Worker đang ngủ tới task cũ; task mới sớm hơn sẽ bị trễ nếu không đánh thức worker tính lại timeout.",
     ],
     [
-      "Fixed-rate khác fixed-delay thế nào?",
-      "Fixed-rate tính giờ kế tiếp từ giờ hẹn cũ; fixed-delay tính từ lúc lần trước chạy xong.",
+      "Vì sao fixed-rate có thể chạy dồn liên tiếp còn fixed-delay thì không?",
+      "Fixed-rate tính giờ kế tiếp từ giờ hẹn cũ, nên chạy trễ thì lần sau đã tới hạn; fixed-delay tính từ lúc chạy xong.",
     ],
     [
       "Vì sao huỷ task chỉ đánh dấu cờ?",

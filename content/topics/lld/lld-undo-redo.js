@@ -200,8 +200,8 @@ BK.topic({
       "Lệnh redo được ghi trên state cũ; lệnh mới đổi state nên chạy lại lệnh cũ có thể sai vị trí.",
     ],
     [
-      "Khi nào chọn snapshot thay vì Command?",
-      "State nhỏ mà luật đảo khó viết, như bàn cờ. State lớn như tài liệu dài thì lưu thao tác.",
+      "Vì sao bàn cờ hợp snapshot còn editor hợp Command?",
+      "Bàn cờ nhỏ nên chép rẻ và khỏi viết phép đảo; tài liệu dài chép mỗi bước quá tốn, lưu thao tác rẻ hơn.",
     ],
     [
       "Vì sao `Delete` lưu chữ đã xoá trong `execute()`?",

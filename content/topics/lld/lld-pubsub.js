@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lld-delivery", "concurrency"],
   tldr: {
     t: "Mỗi topic là một **log chỉ append**; mỗi consumer group giữ **một offset** trên log. Group khác nhau đều nhận đủ message; consumer cùng group chia nhau message.",
-    why: "Đây là mô hình Kafka thu nhỏ: vị trí của consumer chỉ là offset của message kế tiếp, và message không bị xoá khi đọc (https://kafka.apache.org/41/design/design/). Chọn broker thật và routing ở mức hệ thống: xem Pub/Sub & Message Routing.",
+    why: "Đây là mô hình Kafka thu nhỏ: vị trí của consumer chỉ là offset của message kế tiếp (https://kafka.apache.org/41/design/design/), và message không bị xoá khi đọc (https://kafka.apache.org/intro). Chọn broker thật và routing ở mức hệ thống: xem Pub/Sub & Message Routing.",
   },
   story: {
     problem: "Gọi thẳng từng subscriber trong `publish()`: một subscriber chậm làm publisher chờ, subscriber mới không đọc lại được gì.",
@@ -127,7 +127,7 @@ BK.topic({
           "",
           "    def seek(self, group: str, offset: int):",
           "        with self.cv:",
-          "            self.offsets[group] = offset",
+          ["            self.offsets[group] = max(self.base, min(offset, self.base + len(self.log)))", "Kẹp vào khoảng log còn giữ: offset quá cuối sẽ làm group bỏ lỡ message sắp tới."],
           "",
           "    def _position(self, group):",
           ["        pos = self.offsets.setdefault(group, self.base + len(self.log))", "Group mới bắt đầu từ cuối log."],
@@ -244,8 +244,8 @@ BK.topic({
       "Nhiều group đọc cùng log độc lập, và `seek` đọc lại được; xoá khi đọc thì chỉ một bên thấy message.",
     ],
     [
-      "Tăng offset trước hay sau khi xử lý?",
-      "Trước là at-most-once, có thể mất message. Sau là at-least-once, có thể trùng nên consumer phải idempotent.",
+      "Vì sao commit offset sau khi xử lý thì consumer phải idempotent?",
+      "Chết sau khi xử lý mà trước khi commit thì lô đó được đọc lại; commit trước thì không trùng nhưng có thể mất.",
     ],
     [
       "Vì sao `poll` dùng `wait_for` chứ không `wait` một lần?",
