@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "Ghi tên đầy đủ kèm viết tắt, ví dụ “Continuous Integration (CI)”.",
-          why: "Handbook dặn viết đủ tên của các viết tắt phổ biến và giữ viết tắt nếu có ích. Ghi cả hai dạng để khớp dù tin tuyển dùng dạng nào (suy luận của site).",
+          why: "Handbook dặn ghi cả tên đầy đủ của viết tắt phổ biến, như Amazon Web Services cho AWS. Ghi cả hai dạng để khớp dù tin tuyển dùng dạng nào (suy luận của site).",
         },
         {
           t: "Ứng tuyển một loại vai trò chung thì gom 3–5 tin tuyển và lấy các từ chung.",

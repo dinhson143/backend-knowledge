@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**Kiểm và cập nhật định kỳ** — bảng FMA ban đầu chỉ là giả thuyết, chaos test xác nhận nó.",
-          why: "Azure ghi tài liệu FMA lần đầu chủ yếu là lý thuyết; chaos test và sự cố thật giúp chỉnh lại. AWS gợi ý chạy hằng tuần hoặc hai tuần một lần, mỗi buổi tập trung một thành phần (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html). Xem Chaos Engineering & Fault Injection.",
+          why: "Azure ghi tài liệu FMA lần đầu chủ yếu là lý thuyết; chaos test và sự cố thật giúp chỉnh lại. AWS gợi ý chạy hằng tuần hoặc hai tuần một lần, mỗi buổi tập trung một failure mode hoặc một thành phần (https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/applying-framework.html). Xem Chaos Engineering & Fault Injection.",
         },
       ],
     },
