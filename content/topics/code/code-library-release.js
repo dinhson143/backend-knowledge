@@ -6,7 +6,7 @@ BK.topic({
   goal: "Phát hành thư viện nội bộ có changelog, cổng chặn breaking change và lộ trình deprecation",
   needs: ["code-commit-pr", "code-api-design-code"],
   tldr: {
-    t: "Phát hành thư viện là quy trình: **Release PR** gom commit thành version và changelog, CI chặn **breaking change** chưa khai báo, API cũ qua **deprecation** ít nhất một bản MINOR trước khi xoá.",
+    t: "Phát hành thư viện: **Release PR** gom commit thành version và changelog, CI so API với bản trước để chặn **breaking change**, API cũ qua **deprecation** ít nhất một bản MINOR trước khi xoá.",
     why: "SemVer FAQ: trước khi xoá một chức năng ở bản MAJOR, nên có ít nhất một bản MINOR chứa cảnh báo deprecation để người dùng chuyển dần (https://semver.org/). Nghĩa của MAJOR, MINOR, PATCH và diamond dependency: xem Shared Library hay Service riêng?. Cách giữ chữ ký hàm tương thích: xem Thiết kế API ở mức code.",
   },
   story: {
@@ -25,8 +25,8 @@ BK.topic({
           why: "Release Please đọc Conventional Commits: `fix` thành PATCH, `feat` thành MINOR, có `!` như `feat!:` hay `refactor!:` thành MAJOR (https://github.com/googleapis/release-please). Cách viết commit: xem Commit & mô tả PR.",
         },
         {
-          t: "**CI so API với tag trước** — breaking change thật mà commit không khai báo thì PR đỏ.",
-          why: "`griffe check mypackage` so code hiện tại với tag mới nhất, bắt tham số bị xoá, đổi default, thành bắt buộc, và object bị xoá. Chưa bắt đổi kiểu trả về (https://mkdocstrings.github.io/griffe/guide/users/checking/).",
+          t: "**CI so API với tag trước** — có thay đổi phá tương thích thì PR đỏ.",
+          why: "`griffe check mypackage` so code hiện tại với tag mới nhất, bắt tham số bị xoá, đổi default, thành bắt buộc, và object bị xoá. Chưa bắt đổi kiểu trả về (https://mkdocstrings.github.io/griffe/guide/users/checking/). Công cụ không đọc commit; cho qua khi commit có `!` và đang nhắm bản MAJOR là luật đội tự đặt (suy luận).",
         },
         {
           t: "**Release PR tự cập nhật** — mỗi lần merge vào main, bot sửa số version và changelog trong một PR mở sẵn.",
@@ -39,6 +39,15 @@ BK.topic({
         {
           t: "**Job publish đẩy lên registry** — chạy khi có tag mới, là bước riêng.",
           why: "Release Please không publish lên package manager (https://github.com/googleapis/release-please). Job publish nên xin credential ngắn hạn thay cho token lưu sẵn; xem CI/CD an toàn (DevSecOps).",
+        },
+      ],
+    },
+    {
+      title: "Bản dùng thử trước MAJOR",
+      points: [
+        {
+          t: "**Pre-release** như `2.0.0-rc.1` cho bên dùng thử bản MAJOR trước khi chốt, và đứng trước `2.0.0` khi so version.",
+          why: "SemVer: pre-release là phần sau dấu gạch, thứ tự ví dụ `1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0` (https://semver.org/). Lệnh `go` mặc định chọn bản chính thức, nên phải ghi rõ bản pre-release mới lấy được (https://go.dev/doc/modules/release-workflow).",
         },
       ],
     },
@@ -119,12 +128,6 @@ BK.topic({
           },
         ],
       },
-    },
-  ],
-  points: [
-    {
-      t: "**Pre-release** như `2.0.0-rc.1` cho bên dùng thử bản MAJOR trước khi chốt, và đứng trước `2.0.0` khi so version.",
-      why: "SemVer: pre-release là phần sau dấu gạch, thứ tự ví dụ `1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0` (https://semver.org/). Lệnh `go` mặc định chọn bản chính thức, nên phải ghi rõ bản pre-release mới lấy được (https://go.dev/doc/modules/release-workflow).",
     },
   ],
   tips: [
