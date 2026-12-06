@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-senior-signals", "beh-mentoring"],
   tldr: {
     t: "Ứng viên **engineering manager** (EM, quản lý trực tiếp kỹ sư) được chấm qua **kết quả của team**: phát triển người, xử lý hiệu suất, tuyển người và quyết định. Kỹ thuật chấm riêng.",
-    why: "Ví dụ công khai của Asana (2019): vòng onsite cho EM gồm 2–3 vòng kỹ thuật và 2–4 vòng quản lý (https://asana.com/inside-asana/hiring-engineering-managers-interview-process). Google mô tả ba kỳ vọng với mọi manager: Deliver Results, Develop People, Build Community (https://rework.withgoogle.com/intl/en/guides/following-the-data-the-research-behind-great-managers). Số vòng khác nhau tuỳ công ty.",
+    why: "Ví dụ công khai của Asana (2019): vòng onsite cho EM gồm 2–3 vòng kỹ thuật và 2–4 vòng quản lý (https://asana.com/inside-asana/hiring-engineering-managers-interview-process). Google mô tả ba kỳ vọng với mọi manager: Deliver Results, Develop People, Build Community (https://rework.withgoogle.com/intl/en/guides/following-the-data-the-research-behind-great-managers). Bộ kỳ vọng này và Project Oxygen mô tả manager đang làm việc, không phải rubric phỏng vấn; site dùng chúng để đối chiếu. Số vòng khác nhau tuỳ công ty.",
   },
   story: {
     problem: "Ứng viên EM kể chuyện như IC: tôi thiết kế, tôi code; người chấm không thấy team lớn lên nhờ bạn.",
@@ -93,8 +93,8 @@ BK.topic({
       title: "Kỹ thuật vẫn bị chấm",
       points: [
         {
-          t: "Manager còn code gần đây có thể gặp bài coding; manager lâu năm thường gặp system design và data modeling.",
-          why: "Đây là cách Asana chia trong bài 2019; họ ghi không đòi cú pháp hoàn hảo, mà chấm cách phân tích vấn đề. Hỏi recruiter vòng kỹ thuật của chỗ bạn ứng tuyển.",
+          t: "Ở Asana, manager còn code gần đây gặp bài coding; manager lâu năm gặp system design và data modeling.",
+          why: "Đây là cách Asana chia trong bài 2019, nơi khác có thể khác; họ ghi không đòi cú pháp hoàn hảo, mà chấm cách phân tích vấn đề. Hỏi recruiter vòng kỹ thuật của chỗ bạn ứng tuyển.",
         },
         {
           t: "Kể sâu một dự án phải có cả kiến trúc lẫn phần người: ai làm gì, bạn quyết gì, team đổi gì sau đó.",
