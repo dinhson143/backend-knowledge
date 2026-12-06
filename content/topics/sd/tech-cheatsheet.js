@@ -86,7 +86,7 @@ BK.topic({
     },
     {
       t: "Chọn DB: bắt đầu từ **PostgreSQL**; sang DynamoDB/Cassandra khi nêu được lý do (write throughput, truy cập theo key, scale ngang).",
-      why: "Đổi sớm là mất JOIN và transaction mà chưa có tải nào cần đổi. Muốn nói \"PostgreSQL không chịu nổi\" thì ước lượng QPS ghi trước (xem Numbers to Know). Chạy bản managed hay tự cài trên VM: xem Managed Service hay tự vận hành.",
+      why: "Đổi sớm là mất JOIN và transaction mà chưa có tải nào cần đổi. Muốn nói \"PostgreSQL không chịu nổi\" thì ước lượng QPS ghi trước (xem Numbers to Know). Chọn bản managed hay tự cài trên VM là một quyết định riêng. Xem Managed Service hay tự vận hành.",
     },
   ],
   cards: [
