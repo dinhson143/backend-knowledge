@@ -169,6 +169,7 @@
     "content/topics/sd/microservice-testing.js",
     "content/topics/sd/api-errors-evolution.js",
     "content/topics/sd/api-schema-governance.js",
+    "content/topics/sd/asyncapi-event-contracts.js",
     "content/topics/sd/oncall-toil.js",
     "content/topics/sd/production-readiness.js",
     "content/topics/sd/slo-alerting.js",
