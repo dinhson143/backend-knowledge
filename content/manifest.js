@@ -29,6 +29,7 @@
     "content/topics/sd/tenant-quota-fairness.js",
     "content/topics/sd/consistent-hashing.js",
     "content/topics/sd/partition-rebalancing.js",
+    "content/topics/sd/hot-key-skew.js",
     "content/topics/sd/secondary-index-partitioning.js",
     "content/topics/sd/data-tiering.js",
     "content/topics/sd/live-data-migration.js",

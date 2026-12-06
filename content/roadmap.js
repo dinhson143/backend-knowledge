@@ -30,7 +30,7 @@ window.ROADMAP = [
   { id: "s2", title: "Scale dữ liệu", goal: "Học xong bạn biết khi nào một database không đủ, mở rộng bằng cache, shard, replica và nói rõ consistency model.",
     parts: [
       { id: "s2.cache", title: "Caching", topics: ["caching", "dist-cache", "cache-sizing", "cdn-cache-ops", "cache-warming-refresh"] },
-      { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "partition-rebalancing", "secondary-index-partitioning", "id-generation"] },
+      { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "partition-rebalancing", "hot-key-skew", "secondary-index-partitioning", "id-generation"] },
       { id: "s2.tenant", title: "Multi-tenant", topics: ["multi-tenant-isolation", "tenant-quota-fairness"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "multi-region", "dns-traffic-routing", "geo-partitioning"] },
       { id: "s2.lifecycle", title: "Vòng đời dữ liệu", topics: ["data-tiering", "live-data-migration"] },

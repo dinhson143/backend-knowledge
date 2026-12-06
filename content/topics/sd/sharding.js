@@ -55,7 +55,7 @@ BK.topic({
         rows: [
           {
             cells: ["Hot spot", "Một shard nhận tải quá lớn.", "Dynamic splitting, key salting (`user_id#0..N`) hoặc cô lập hot key sang máy riêng."],
-            why: "Key salting thêm hậu tố vào key để trải một hot key ra nhiều shard, đổi lại đọc phải gộp mọi hậu tố. Dynamic splitting tách shard đang nóng thành hai, nhưng không giúp khi cả tải dồn vào một key.",
+            why: "Key salting thêm hậu tố vào key để trải một hot key ra nhiều shard, đổi lại đọc phải gộp mọi hậu tố. Dynamic splitting tách shard đang nóng thành hai, nhưng không giúp khi cả tải dồn vào một key. Xem Hot Key & Data Skew.",
           },
           {
             cells: ["Cross-shard operation", "Query hoặc transaction chạm nhiều shard thì đắt.", "Chọn shard key để query phổ biến chỉ chạm 1 shard."],
