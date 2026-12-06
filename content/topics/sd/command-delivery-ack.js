@@ -7,7 +7,7 @@ BK.topic({
   needs: ["queue", "idempotency"],
   tldr: {
     t: "Thiết bị **kéo** lệnh định kỳ, push (FCM/APNs) chỉ **đánh thức** cho kéo sớm. Server giao lại tới khi nhận ack tường minh `(id, version)`; thiết bị xử lý idempotent.",
-    why: "Push không đảm bảo giao nên không thể là nguồn sự thật. Pull từ DB mới là nguồn sự thật, còn heartbeat rỗng phải bị chặn trước khi chạm DB.",
+    why: "Push không đảm bảo giao nên không thể là nguồn sự thật. Pull từ DB mới là nguồn sự thật, còn heartbeat rỗng phải bị chặn trước khi chạm DB. Thiết bị giữ kết nối lâu dài tới broker thì xem MQTT cho thiết bị IoT.",
   },
   story: {
     problem: "Hàng triệu thiết bị hỏi lệnh định kỳ, gần hết lần hỏi là rỗng, nhưng mỗi lần vẫn chạy nhiều SQL và cạn connection pool.",
