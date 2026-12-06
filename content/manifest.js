@@ -395,6 +395,7 @@
     "content/topics/cs/pl-regex-automata.js",
     "content/topics/cs/pl-linking-loading.js",
     "content/topics/cs/pl-type-systems.js",
+    "content/topics/cs/pl-memory-safety.js",
     "content/topics/cs/sec-threat-modeling.js",
     "content/topics/cs/sec-api-top10.js",
     "content/topics/cs/sec-webhook-signing.js",
