@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["`dependsOn`, `system`", "Service dựa vào database, queue nào và thuộc hệ nào?"],
-        why: "`dependsOn` trỏ tới component hoặc resource như database; `system` gom các component cùng phục vụ một chức năng (https://backstage.io/docs/features/software-catalog/descriptor-format).",
+        why: "`dependsOn` trỏ tới component hoặc resource mà component phụ thuộc; `system` trỏ tới hệ mà component thuộc về (https://backstage.io/docs/features/software-catalog/descriptor-format).",
       },
     ],
   },
@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Publish repo** — đẩy code đã sinh lên GitHub hoặc GitLab.",
-          why: "Template chạy theo các bước, bước cuối thường là publish sang nơi như GitHub hoặc GitLab (https://backstage.io/docs/features/software-templates/).",
+          why: "Template chạy theo các bước, trong đó có bước publish sang nơi như GitHub hoặc GitLab (https://backstage.io/docs/features/software-templates/).",
         },
         {
           t: "**Đăng ký vào catalog** — service mới có owner và metadata ngay từ ngày đầu.",
@@ -90,16 +90,16 @@ BK.topic({
   ],
   cards: [
     [
-      "Ba trường bắt buộc của một Component trong Backstage catalog?",
-      "`type`, `lifecycle`, `owner`. Owner thường là một team, không phải một người.",
+      "Vì sao metadata của service nằm trong repo thay vì trên wiki?",
+      "Team sở hữu sửa nó cùng code bằng Git workflow, nên catalog không lệch khỏi thực tế.",
     ],
     [
-      "Golden path có bắt buộc không?",
-      "Không. Team được rời golden path nhưng tự lo phần hỗ trợ; lối chuẩn thắng vì nhanh nhất.",
+      "Vì sao golden path nên tuỳ chọn thay vì bắt buộc?",
+      "Team có nhu cầu khác vẫn đi được, chỉ mất hỗ trợ; lối chuẩn thắng vì nhanh nhất, không vì bị cấm.",
     ],
     [
-      "Template và microservice chassis khác nhau ở đâu?",
-      "Template sinh code một lần lúc tạo service; chassis là thư viện nền, nâng phiên bản là service nhận bản sửa.",
+      "Vì sao vẫn cần chassis khi đã có template?",
+      "Template chỉ sinh code một lần lúc tạo; chassis là thư viện, nâng phiên bản là service cũ nhận bản sửa.",
     ],
   ],
 });
