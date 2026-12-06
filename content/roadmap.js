@@ -68,7 +68,7 @@ window.ROADMAP = [
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
     parts: [
       { id: "s5.patterns", title: "Common Patterns", topics: ["patterns"] },
-      { id: "s5.solve", title: "Cách giải đề", topics: ["problem-families", "deep-dive-tradeoffs", "sd-interview-rubric", "sd-practice-method"] },
+      { id: "s5.solve", title: "Cách giải đề", topics: ["problem-families", "deep-dive-tradeoffs", "sd-interview-rubric", "sd-practice-method", "scaling-evolution"] },
     ] },
   { id: "cs", title: "Nền tảng CS", goal: "Học xong bạn giải thích được process, thread, I/O, mạng và viết code chạy đồng thời không race, không deadlock.", parallel: true,
     parts: [
