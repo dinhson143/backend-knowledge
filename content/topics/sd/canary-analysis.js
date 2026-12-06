@@ -21,7 +21,7 @@ BK.topic({
       points: [
         {
           t: "**Deploy canary và baseline** cùng cỡ, cùng lúc, cạnh bản production.",
-          why: "Spinnaker khuyên luôn so canary với baseline tương đương deploy cùng lúc: cùng cỡ, cùng loại và lượng traffic, baseline chạy đúng bản production (https://spinnaker.io/docs/guides/user/canary/best-practices/). Cách này loại bớt yếu tố gây nhiễu như thời gian làm ấm cache hay kích thước heap, chỉ còn phiên bản và cấu hình là khác.",
+          why: "Spinnaker khuyên luôn so canary với baseline tương đương deploy cùng lúc: cùng cỡ, cùng loại và lượng traffic, baseline chạy đúng bản production (https://spinnaker.io/docs/guides/user/canary/best-practices/). Cách này loại bớt yếu tố gây nhiễu như thời gian làm ấm cache hay kích thước heap, chỉ còn phiên bản và cấu hình là khác. Muốn thử bản mới với traffic thật trước cả canary, xem Shadow Traffic & Traffic Mirroring.",
         },
         {
           t: "**Chuyển phần nhỏ traffic** sang canary, ví dụ 5–10%.",
