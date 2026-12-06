@@ -28,7 +28,7 @@ BK.topic({
         },
         {
           t: "**SUBSCRIBE** — đăng ký topic filter kèm QoS tối đa muốn nhận.",
-          why: "`+` khớp đúng một level, `#` khớp mọi level còn lại và phải đứng cuối sau dấu `/` (https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html). Ví dụ `devices/+/cmd` khớp lệnh của mọi thiết bị.",
+          why: "`+` khớp đúng một level, `#` khớp mọi level còn lại, đứng riêng hoặc sau dấu `/` và luôn ở cuối filter (https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html). Ví dụ `devices/+/cmd` khớp lệnh của mọi thiết bị.",
         },
         {
           t: "**Nhận retained message** — broker gửi ngay message cuối cùng được giữ của topic.",
@@ -87,7 +87,7 @@ BK.topic({
           },
           {
             cells: ["Shared subscription", "Mỗi message chỉ tới một client trong nhóm.", "Nhiều worker backend chia tải một topic."],
-            why: "Cú pháp `$share/{ShareName}/{TopicFilter}`; AWS IoT Core chọn ngẫu nhiên một client trong nhóm (https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html). Chuẩn 5.0 định nghĩa message khớp shared subscription chỉ gửi tới một session (https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html).",
+            why: "Chuẩn 5.0 định nghĩa cú pháp `$share/{ShareName}/{filter}` và message khớp shared subscription chỉ gửi tới một session (https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html). AWS IoT Core hỗ trợ cả với MQTT 3.1.1 và chọn ngẫu nhiên một client trong nhóm (https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html).",
           },
           {
             cells: ["Message Expiry Interval", "Message quá hạn chưa giao thì broker xoá.", "Lệnh chỉ có nghĩa trong vài phút."],

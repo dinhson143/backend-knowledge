@@ -48,8 +48,8 @@ BK.topic({
         head: ["Candidate", "Là địa chỉ nào", "Lấy từ"],
         rows: [
           {
-            cells: ["Host", "IP và port trên chính máy, thường là IP private.", "Card mạng của máy."],
-            why: "RFC 8445 định nghĩa host candidate là candidate có được khi bind một port trên một IP của host (https://www.rfc-editor.org/rfc/rfc8445). Chỉ chạy khi hai máy cùng mạng hoặc có IP public.",
+            cells: ["Host", "IP và port trên chính máy; máy sau NAT thì đây là IP private.", "Card mạng của máy."],
+            why: "RFC 8445 định nghĩa host candidate là candidate có được khi bind một port trên một IP của host (https://www.rfc-editor.org/rfc/rfc8445). RFC cũng ghi hai máy cùng sau NAT thì địa chỉ interface khó nối thẳng với nhau, nên host candidate chủ yếu chạy khi cùng mạng hoặc có IP public.",
           },
           {
             cells: ["Server-reflexive", "IP và port public mà NAT cấp cho máy.", "Hỏi STUN server."],
@@ -69,15 +69,15 @@ BK.topic({
         rows: [
           {
             cells: ["Mesh", "Mỗi người nối thẳng tới mọi người khác.", "Uplink và encode của client tăng theo số người.", "Gọi 1-1 hoặc nhóm rất nhỏ."],
-            why: "RFC 7667 mô tả mesh là phiên chung qua nhiều luồng unicast, không cần server media (https://www.rfc-editor.org/rfc/rfc7667). Suy luận: với N người, mỗi client gửi N − 1 bản stream của mình, nên uplink di động nhanh chạm trần.",
+            why: "RFC 7667 mô tả mesh là phiên chung qua nhiều luồng unicast, không cần server media (https://www.rfc-editor.org/rfc/rfc7667). Suy luận: với N người, mỗi client gửi N − 1 bản stream của mình, nên uplink di động nhanh chạm trần; vì vậy mesh chỉ hợp nhóm rất nhỏ.",
           },
           {
             cells: ["SFU", "Server nhận stream rồi chọn và chuyển tiếp, không decode.", "Băng thông server; CPU server thấp.", "Mặc định cho gọi nhóm."],
-            why: "RFC 7667 gọi đây là Selective Forwarding Middlebox: chọn stream hoặc lớp simulcast để chuyển cho từng người, không xử lý tín hiệu, delay rất thấp và scale tới nhiều user (https://www.rfc-editor.org/rfc/rfc7667).",
+            why: "RFC 7667 gọi đây là Selective Forwarding Middlebox: chọn stream hoặc lớp simulcast để chuyển cho từng người, không xử lý tín hiệu, delay rất thấp và scale tới nhiều user (https://www.rfc-editor.org/rfc/rfc7667). Coi SFU là mặc định cho gọi nhóm là suy luận từ các ưu điểm đó.",
           },
           {
             cells: ["MCU (mixer)", "Server decode mọi stream, trộn thành một rồi encode lại.", "CPU server rất cao, chất lượng giảm.", "Client rất yếu, hoặc nối vào hệ thống cũ."],
-            why: "RFC 7667: mixer tốn nhiều tài nguyên xử lý media và giảm chất lượng vì decode rồi encode lại; ngược lại với MCU transcode, SFU có delay cực thấp (https://www.rfc-editor.org/rfc/rfc7667).",
+            why: "RFC 7667: mixer tốn nhiều tài nguyên xử lý media và giảm chất lượng vì decode rồi encode lại. Công dụng RFC nêu: cho người tham gia nhận phiên với ít tài nguyên hơn, và cho endpoint cũ chỉ nhận một stream tham gia hội nghị (https://www.rfc-editor.org/rfc/rfc7667).",
           },
         ],
       },

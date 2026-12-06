@@ -42,7 +42,7 @@ BK.topic({
         },
         {
           t: "**Chạy đường suy giảm thường xuyên** — đưa vào test, chaos drill hoặc cho một phần server chạy sát quá tải.",
-          why: "Google SRE khuyên thường xuyên cho một nhóm nhỏ server chạy gần quá tải để đường suy giảm luôn được dùng (https://sre.google/sre-book/addressing-cascading-failures/). Amazon khi buộc phải có fallback thì chạy nó trong production thường nhất có thể (https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems).",
+          why: "Google SRE khuyên thường xuyên cho một nhóm nhỏ server chạy gần quá tải để đường suy giảm luôn được dùng (https://sre.google/sre-book/addressing-cascading-failures/). Amazon viết rằng nếu có fallback thì phải chạy nó thường xuyên trong production (https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems).",
         },
         {
           t: "**Đếm response suy giảm** thành metric riêng và tính vào SLO quality.",
@@ -90,7 +90,7 @@ BK.topic({
         rows: [
           {
             cells: ["Fallback dồn tải sang hệ yếu hơn", "Đầu tư cho đường chính tin cậy hơn thay vì thêm đường phụ."],
-            why: "Khoảng năm 2001, cache của retail website hỏng cùng lúc, fallback truy vấn thẳng database làm database khoá cứng. Fallback biến sự cố một phần thành sập toàn site (https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems).",
+            why: "Khoảng năm 2001, cache của retail website hỏng cùng lúc, fallback truy vấn thẳng database làm database khoá cứng. Sự cố lan tới cả các trung tâm fulfillment (https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems).",
           },
           {
             cells: ["Đường fallback có bug ẩn", "Chạy cả hai đường liên tục: đổi fallback thành failover."],
