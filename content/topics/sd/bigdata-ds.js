@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Bloom filter", "Phần tử này **có thể** đã thấy?", "Có false positive, không false negative", "Web Crawler, chặn cache penetration"],
-        why: "Thêm phần tử là bật k bit. Phần tử khác có thể tình cờ bật đủ k bit đó; tắt bit để xoá sẽ hỏng phần tử dùng chung bit.",
+        why: "Thêm phần tử là bật k bit. Phần tử khác có thể tình cờ bật đủ k bit đó; tắt bit để xoá sẽ hỏng phần tử dùng chung bit. Bloom filter chỉ nhận ra phần tử y hệt; văn bản gần giống: xem Near-Duplicate: MinHash, LSH, SimHash.",
       },
       {
         cells: ["Count-Min Sketch", "Xuất hiện **khoảng** bao nhiêu lần?", "Chỉ đếm dư; bộ nhớ cố định", "YouTube Top K, heavy hitters"],
