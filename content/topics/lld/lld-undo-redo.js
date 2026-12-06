@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn số bước** để lịch sử không chiếm RAM mãi; đầy thì bỏ bước cũ nhất.",
-          why: "`UndoManager` mặc định giữ 100 edit (`setLimit`). Trong Python, `deque(maxlen=n)` đầy thì tự bỏ phần tử ở đầu kia khi thêm (https://docs.python.org/3/library/collections.html#collections.deque).",
+          why: "`UndoManager` mặc định giữ 100 edit (https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/undo/UndoManager.html), chỉnh bằng `setLimit`. Trong Python, `deque(maxlen=n)` đầy thì tự bỏ phần tử ở đầu kia khi thêm (https://docs.python.org/3/library/collections.html#collections.deque).",
         },
         {
           t: "**Gộp lệnh nhỏ** thành một bước: gõ từng phím nhưng undo theo từng từ.",
