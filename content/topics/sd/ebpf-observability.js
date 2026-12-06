@@ -84,7 +84,7 @@ BK.topic({
           },
           {
             cells: ["Pod nào gọi pod nào, bị drop ở đâu?", "Cilium Hubble", "Service map và flow L3, L4, L7 của cluster."],
-            why: "Hubble tự dựng đồ thị phụ thuộc giữa các service ở L3/L4 và cả L7, một cách trong suốt với app; Hubble Relay mở rộng ra cả cluster (https://docs.cilium.io/en/stable/observability/hubble/).",
+            why: "Hubble tự dựng đồ thị phụ thuộc giữa các service ở L3/L4 và cả L7, một cách trong suốt với app; Hubble Relay mở rộng ra cả cluster (https://docs.cilium.io/en/stable/observability/hubble/). `hubble observe --verdict DROPPED` lọc flow bị drop, kèm lý do như `Policy denied` (https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/).",
           },
         ],
       },
@@ -112,7 +112,7 @@ BK.topic({
     },
     {
       title: "Ba one-liner bpftrace",
-      intro: "Lấy từ tutorial bpftrace; chạy bằng root trên host, Ctrl-C để in map. Thay `18644` bằng PID cần đo.",
+      intro: "Lấy từ tutorial bpftrace (https://bpftrace.org/tutorial-one-liners); chạy bằng root trên host, Ctrl-C để in map. Thay `18644` bằng PID cần đo.",
       code: {
         lang: "bash",
         lines: [

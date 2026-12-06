@@ -48,7 +48,7 @@ BK.topic({
         rows: [
           {
             cells: ["Vá tại chỗ và reboot có điều phối", "Máy tự cài bản vá, kured reboot lần lượt từng node", "Không đổi được image, máy có state lâu dài", "Fleet lệch cấu hình, khó biết node chạy gì"],
-            why: "kured là DaemonSet: thấy file `/var/run/reboot-required` thì giữ lock trong API server, cordon, drain, reboot rồi uncordon. Mặc định kiểm mỗi `1h0m0s`, `--concurrency` là 1 (https://kured.dev/docs/configuration/).",
+            why: "kured là DaemonSet: thấy file `/var/run/reboot-required` thì giữ lock bằng annotation trên DaemonSet, cordon, drain, reboot rồi uncordon. Mặc định kiểm mỗi `1h0m0s`, `--concurrency` là 1 (https://kured.dev/docs/configuration/).",
           },
           {
             cells: ["Immutable, thay node theo đợt", "Build image mới, thay toàn bộ node bằng node mới", "Node stateless, có autoscaling group hay node group", "Cần capacity dư và workload chịu được drain"],
@@ -56,7 +56,7 @@ BK.topic({
           },
           {
             cells: ["OS image A/B, cập nhật nguyên khối", "Ghi image mới vào phân vùng còn lại rồi reboot sang", "Muốn cập nhật trên node đang có mà vẫn nguyên khối", "Vẫn reboot từng node, cần operator điều phối"],
-            why: "Bottlerocket không có package manager: tải nguyên image vào bộ phân vùng không dùng, đổi bảng phân vùng rồi reboot. Boot lỗi thì tự quay về bộ cũ; root filesystem chỉ đọc, kiểm bằng dm-verity (https://github.com/bottlerocket-os/bottlerocket).",
+            why: "Bottlerocket không có package manager: tải nguyên image vào bộ phân vùng không dùng, đổi bảng phân vùng rồi reboot. Boot lỗi thì tự quay về bộ cũ; root filesystem bất biến, kiểm bằng dm-verity (https://github.com/bottlerocket-os/bottlerocket).",
           },
         ],
       },
