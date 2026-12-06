@@ -146,7 +146,7 @@ BK.problem({
               ["b2", "prod", "ack offset 101", "ok"],
             ],
             set: { b2: "commit tới 101, ISR 2,3", b3: "có offset 101" },
-            detail: "Broker nhớ sequence cuối của mỗi producer trên mỗi partition, nên batch đã ghi không được ghi lần hai. Nhờ vậy retry không đảo thứ tự và không tạo bản trùng.",
+            detail: "Broker dedupe theo producer ID và sequence; producer ID và sequence nằm ngay trong batch ghi vào log nên được replicate sang follower (https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging). Leader mới vì vậy cũng suy ra được sequence kế tiếp và nhận ra batch đã ghi.",
           },
           {
             note: "Consumer nối lại leader mới và đọc tiếp từ **offset đã commit**.",
@@ -169,7 +169,7 @@ BK.problem({
             note: "Segment đầy thì **đóng lại**; leader tải segment đã đóng lên remote storage.",
             msgs: [["b1", "remote", "upload segment 0–999.999", "ok"]],
             set: { remote: "segment 0–999.999", b1: "segment đang ghi từ 1.000.000" },
-            detail: "Chỉ leader tải lên và chỉ segment đã đóng, segment đang ghi thì không. Segment mặc định tối đa 1 GiB (`log.segment.bytes`).",
+            detail: "Theo KIP-405, leader tải segment đã roll lên remote, follower chỉ theo dõi segment trên remote; segment đang ghi thì không (https://cwiki.apache.org/confluence/display/KAFKA/KIP-405%3A+Kafka+Tiered+Storage). Segment mặc định tối đa 1 GiB (`log.segment.bytes`).",
           },
           {
             note: "Quá `local.retention.ms`, broker **xoá bản local**; remote giữ tới hết `retention.ms`.",
