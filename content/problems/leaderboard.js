@@ -30,7 +30,7 @@ BK.problem({
     },
   ],
   capacity: "Giả định 50 triệu người chơi có điểm trong mùa, 10 triệu DAU, mỗi người 8 trận/ngày: 80 triệu cập nhật/ngày ≈ 930/s, đỉnh buổi tối ×5 ≈ 4.600/s. Đọc: 10 triệu × 20 lần mở bảng = 200 triệu/ngày ≈ 2.300/s, đỉnh ≈ 12.000/s; mỗi lần đọc hạng trên 16 shard là 16 lệnh `ZCOUNT`, tức ~190.000 lệnh/s rải trên 16 master. Bộ nhớ: giả định ~100 B mỗi phần tử sorted set (member, score và chi phí cấu trúc, ước lượng chứ không phải số chính thức) nên 50 triệu × 100 B ≈ 5 GB mỗi bảng; bảng ngày, tuần, theo khu vực nhân con số này lên.",
-  entities: ["Match (match_id, kết thúc lúc, chữ ký game server)", "ScoreEvent (match_id, user_id, delta) unique (match_id, user_id)", "SeasonScore (season_id, user_id, points, reached_at)", "SeasonResult (season_id, user_id, rank cuối, phần thưởng)"],
+  entities: ["Match (match_id, kết thúc lúc, chữ ký game server)", "ScoreEvent (match_id, user_id, delta) unique (match_id, user_id)", "PeriodScore (board: day | week | season, period_id, user_id, points, reached_at)", "SeasonResult (season_id, user_id, rank cuối, phần thưởng)"],
   api: [
     "Game server → Kafka: match-results { match_id, season_id, [ { user_id, delta } ], chữ ký }",
     "GET /seasons/{id}/top?limit=100 → [{ rank, user, points }]",
@@ -48,7 +48,7 @@ BK.problem({
     id: "hld-leaderboard",
     title: "HLD — Real-time Leaderboard",
     h: 400,
-    scenario: "Game server phát kết quả trận; worker ghi DB rồi cập nhật sorted set theo shard; Rank API ghép hạng toàn cục từ các shard.",
+    scenario: "Game server phát kết quả trận; worker ghi DB rồi cập nhật sorted set theo shard cho mỗi bảng ngày, tuần, mùa; Rank API ghép hạng toàn cục từ các shard.",
     context: "Mỗi bảng (mùa 12) là 16 sorted set `lb:s12:0..15`, người chơi nằm ở shard `hash(user_id) % 16`. Để ý ô Score DB và Redis: DB giữ tổng điểm bền, Redis chỉ nhận điểm tuyệt đối tính từ DB nên chạy lại không làm sai.",
     nodes: [
       { id: "client", x: 70, y: 70, label: "Client" },
@@ -145,7 +145,7 @@ BK.problem({
             ],
             set: { redis: "u7: 1.250" },
             lesson: "Ghi điểm tuyệt đối từ nguồn sự thật thì chạy lại bao nhiêu lần Redis cũng hội tụ.",
-            detail: "Nếu dùng `ZINCRBY` thì phải biết lần trước đã cộng chưa, và không có cách biết. Mất cả Redis thì dựng lại bảng từ bảng SeasonScore.",
+            detail: "Nếu dùng `ZINCRBY` thì phải biết lần trước đã cộng chưa, và không có cách biết. Mất cả Redis thì dựng lại bảng từ bảng PeriodScore.",
           },
         ],
       },
@@ -165,8 +165,9 @@ BK.problem({
           {
             note: "Người duyệt xác nhận gian lận; **ẩn người chơi** khỏi mọi bảng.",
             msgs: [
-              ["review", "db", "u9 hidden, huỷ event 902", "ok"],
-              ["worker", "redis", "ZREM lb:s12:* u9", "ok"],
+              ["review", "worker", "xác nhận gian lận u9", "warn"],
+              ["worker", "db", "u9 hidden, huỷ event 902", "ok"],
+              ["worker", "redis", "ZREM lb:s12:7 u9", "ok"],
             ],
             set: { db: "u9: hidden", redis: "không còn u9" },
             good: ["review"],
@@ -229,7 +230,7 @@ BK.problem({
       why: {
         bad: "Mỗi shard chỉ chứa một phần người chơi, nên hạng 10 ở shard 3 có thể là hạng 160 toàn cục. Top 100 lấy từ một shard cũng sai.",
         good: "`ZCOUNT` là O(log N) vì dựa vào rank chứ không duyệt khoảng (https://redis.io/docs/latest/commands/zcount/). Top 100 toàn cục chắc chắn nằm trong hợp các top 100 của từng shard, như cách ghép heap. Xem YouTube Top K.",
-        great: "Chia theo dải điểm cho hạng = số người ở dải cao hơn cộng hạng trong dải, chỉ một lệnh, nhưng đổi dải là xoá ở key này và thêm ở key khác thuộc slot khác, Redis Cluster không làm atomic lệnh nhiều key khác slot, và dải điểm thấp đông hơn hẳn dải cao. Đọc 16 shard không có snapshot chung nên hạng có thể lệch vài bậc trong một giây, chấp nhận được với bảng game. Xem Sharding & Partitioning.",
+        great: "Chia theo dải điểm cho hạng bằng một lệnh: số người ở dải cao hơn cộng hạng trong dải. Nhưng đổi dải là xoá ở key này và thêm ở key khác slot, Redis Cluster không làm atomic lệnh nhiều key khác slot, và dải điểm thấp đông hơn hẳn dải cao. Xem Sharding & Partitioning.",
       },
     },
     {
@@ -274,7 +275,7 @@ BK.problem({
       points: [
         {
           t: "Mỗi mùa một sorted set; `ZADD` khi có điểm, `ZREVRANK` và `ZRANGE … REV` khi đọc.",
-          why: "Cả ba lệnh có độ phức tạp theo log N nên bảng vài trăm nghìn người vẫn trả lời ngay. Xem Redis chuyên sâu.",
+          why: "`ZADD` và `ZREVRANK` là O(log N), `ZRANGE` là O(log N + M) nên bảng vài trăm nghìn người vẫn trả lời ngay (https://redis.io/docs/latest/commands/zrevrank/). Xem Redis chuyên sâu.",
         },
         {
           t: "Score ghép điểm và thời điểm đạt điểm để bằng điểm thì ai đạt trước xếp trên.",
@@ -293,7 +294,11 @@ BK.problem({
         },
         {
           t: "Hạng toàn cục bằng 1 cộng tổng `ZCOUNT` trên mọi shard, gọi song song.",
-          why: "`ZCOUNT` là O(log N) nên 16 lệnh vẫn rẻ. Top 100 ghép từ top 100 của từng shard.",
+          why: "`ZCOUNT` là O(log N) nên 16 lệnh vẫn rẻ. Top 100 ghép từ top 100 của từng shard. Đọc 16 shard không có snapshot chung nên hạng có thể lệch vài bậc trong một giây, chấp nhận được với bảng game.",
+        },
+        {
+          t: "Hàng xóm: mỗi shard lấy 5 người ngay trên và dưới score của mình bằng `ZRANGE … BYSCORE LIMIT 0 5`, rồi ghép.",
+          why: "`ZRANGE r−5 r+5` theo hạng chỉ đúng trên một key. Lấy theo score thì mỗi shard trả ứng viên gần mình nhất, ghép 160 ứng viên rồi giữ 5 người mỗi phía (https://redis.io/docs/latest/commands/zrange/).",
         },
         {
           t: "Cache top 100 khoảng một giây ở Rank API.",
@@ -314,7 +319,7 @@ BK.problem({
           why: "Ghi tuyệt đối thì chạy lại bao nhiêu lần cũng cùng kết quả, nên worker chết giữa DB và Redis chỉ làm Redis trễ một lúc.",
         },
         {
-          t: "Mất Redis thì dựng lại bảng từ bảng SeasonScore trong DB.",
+          t: "Mất Redis thì dựng lại bảng từ bảng PeriodScore trong DB.",
           why: "Trong lúc dựng lại, Rank API có thể trả top 100 cache cũ và báo hạng cá nhân tạm chưa có.",
         },
       ],
@@ -332,7 +337,7 @@ BK.problem({
           why: "Play Games Services cũng cho đặt giới hạn dưới và trên của điểm để bỏ điểm rõ ràng gian lận. Xem Rate Limiting.",
         },
         {
-          t: "Ẩn người chơi là cập nhật DB rồi `ZREM` khỏi mọi shard và mọi kỳ.",
+          t: "Ẩn người chơi là cập nhật DB rồi `ZREM` khỏi shard của người đó ở mọi bảng.",
           why: "Danh sách bị ẩn nằm trong DB nên dựng lại Redis không làm người bị cấm quay lại bảng.",
         },
         {
