@@ -43,7 +43,7 @@ BK.topic({
         },
         {
           t: "**Giữ datagram dưới PMTU** — payload tối đa bằng PMTU trừ header IP và 8 byte header UDP.",
-          why: "Không biết PMTU thì IPv4 dùng số nhỏ hơn giữa 576 byte và MTU chặng đầu, IPv6 dùng 1280 byte (https://www.rfc-editor.org/rfc/rfc8085#section-3.2). Xem MTU, PMTUD & MSS Clamping.",
+          why: "PMTU (path MTU) là gói IP lớn nhất đi trọn đường tới đích. Không biết PMTU thì IPv4 dùng số nhỏ hơn giữa 576 byte và MTU chặng đầu, IPv6 dùng 1280 byte (https://www.rfc-editor.org/rfc/rfc8085#section-3.2). Xem MTU, PMTUD & MSS Clamping.",
         },
         {
           t: "**Linux mặc định dò PMTU** — gửi datagram vượt MTU đã biết thì lời gọi gửi trả `EMSGSIZE`.",
@@ -60,7 +60,7 @@ BK.topic({
         },
         {
           t: "**Congestion control** — app phải giảm tốc khi mạng nghẽn, tính trên tổng traffic tới một đích.",
-          why: "Giới hạn áp cho mọi datagram tới cùng host, không riêng một socket (https://www.rfc-editor.org/rfc/rfc8085#section-3.1). Không có nó, app UDP gửi dồn sẽ chiếm băng thông của các luồng TCP biết nhường.",
+          why: "Giới hạn áp cho mọi datagram tới cùng host, không riêng một socket (https://www.rfc-editor.org/rfc/rfc8085#section-3.1). Suy ra từ cơ chế: TCP giảm tốc khi mất gói, nên app UDP gửi dồn không giảm tốc sẽ chiếm phần băng thông TCP nhường ra.",
         },
         {
           t: "**NAT timeout** — NAT xoá mapping UDP khi im lặng; keepalive không dày hơn 15 giây một lần.",
@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "**Request nhỏ, response lớn** — hệ số khuếch đại băng thông của DNS là 28–54, Memcached tới 51.000.",
-          why: "Cùng bảng của CISA: NTP khoảng 557, SSDP khoảng 31 (https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks). Hệ số là tỉ lệ byte response trên byte request.",
+          why: "Cùng bảng của CISA: NTP khoảng 557, SSDP khoảng 31 (https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks). Hệ số là tỉ lệ byte response trên byte request. Phía phòng thủ ở edge: xem DDoS và WAF ở edge.",
         },
         {
           t: "**Service UDP của mình** — không trả response lớn cho request ngắn chưa xác thực, và giới hạn số request trả lời.",
