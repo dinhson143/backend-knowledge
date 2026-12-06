@@ -17,7 +17,7 @@ BK.topic({
   sections: [
     {
       title: "Các mục theo thứ tự",
-      intro: "Thứ tự theo Tech Interview Handbook; người dưới 3 năm kinh nghiệm đưa Học vấn lên đầu.",
+      intro: "Thứ tự Tech Interview Handbook khuyên dùng; người dưới 3 năm kinh nghiệm có thể đưa Học vấn lên đầu.",
       table: {
         head: ["Mục", "Viết gì", "Lưu ý"],
         rows: [
@@ -56,7 +56,7 @@ BK.topic({
         },
         {
           t: "**Tóm thành tích** — mở dòng bằng một cụm ngắn nói bạn đạt được gì.",
-          why: "Công thức của Tech Interview Handbook: “[tóm tắt thành tích]: [hành động] dẫn tới [kết quả định lượng]” (https://www.techinterviewhandbook.org/resume/). Người lọc đọc lướt nên kết quả cần nằm đầu dòng.",
+          why: "Công thức của Tech Interview Handbook: “[tóm tắt thành tích]: [hành động] dẫn tới [kết quả định lượng]” (https://www.techinterviewhandbook.org/resume/). Đặt kết quả ở đầu dòng giúp người đọc lướt thấy ngay (gợi ý của site).",
         },
         {
           t: "**Nêu hành động của bạn** — động từ chủ động, nói phần bạn làm chứ không phải cả team.",
@@ -85,7 +85,7 @@ BK.topic({
         },
         {
           t: "Ghi tên đầy đủ kèm viết tắt, ví dụ “Continuous Integration (CI)”.",
-          why: "Handbook khuyên viết đủ tên thay vì chỉ viết tắt, giữ viết tắt nếu có ích, vì bộ lọc có thể chỉ tìm một trong hai dạng.",
+          why: "Handbook dặn viết đủ tên của các viết tắt phổ biến và giữ viết tắt nếu có ích. Ghi cả hai dạng để khớp dù tin tuyển dùng dạng nào (suy luận của site).",
         },
         {
           t: "Ứng tuyển một loại vai trò chung thì gom 3–5 tin tuyển và lấy các từ chung.",
@@ -97,7 +97,7 @@ BK.topic({
         },
         {
           t: "Thử dán CV vào file văn bản thuần, tìm chữ mất, ký tự hỏng, mục lộn xộn.",
-          why: "Handbook gọi đây là plain text test: ATS đọc chữ chứ không đọc bố cục, nên phần nào hỏng khi dán thì bộ lọc cũng đọc hỏng.",
+          why: "Handbook gọi đây là plain text test, vì chữ trích ra được là điều kiện để ATS phân tích CV. Phần nào hỏng khi dán thì nhiều khả năng bộ lọc cũng đọc hỏng (suy luận của site).",
         },
       ],
     },
@@ -108,11 +108,11 @@ BK.topic({
         rows: [
           {
             cells: ["Độ dài và file", "Một trang, soạn bằng Word hoặc Google Docs, nộp PDF có chữ chọn được."],
-            why: "Handbook dặn không dùng công cụ thiết kế đồ hoạ hay trình tạo CV trực tuyến, vì chữ cần giữ được để ATS đọc (https://www.techinterviewhandbook.org/resume/).",
+            why: "Handbook dặn không dùng công cụ thiết kế đồ hoạ hay trình tạo CV trực tuyến, và coi chữ trích ra được là điều kiện để phân tích dễ (https://www.techinterviewhandbook.org/resume/).",
           },
           {
             cells: ["Chữ và lề", "Arial, Calibri hoặc Garamond từ cỡ 10; lề 0,5 inch."],
-            why: "Handbook dặn không đặt thông tin ở header, footer mà để hết trong thân, và không thêm ký hiệu vào tiêu đề mục.",
+            why: "Handbook dặn không đặt thông tin ở header, footer mà để hết trong thân, và không thêm ký hiệu vào tiêu đề mục. Font lạ có thể biến chữ thành ký tự đặc biệt ATS không đọc được.",
           },
         ],
       },

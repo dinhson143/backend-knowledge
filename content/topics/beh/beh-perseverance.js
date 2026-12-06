@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-common-questions"],
   tldr: {
     t: "Câu “bug khó nhất” hay “việc phải kiên trì nhiều tháng” chấm **cách bạn tiếp cận**, không chấm độ hiếm của bug. Kể vòng **giả thuyết, thử, loại trừ**, lúc **đổi hướng**, rồi kết quả.",
-    why: "Tech Interview Handbook xếp hai câu này vào nhóm hay gặp: “bug khó nhất bạn sửa trong 6 tháng qua” và “việc bạn phải kiên trì nhiều tháng” (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Hello Interview gọi tên Perseverance là một trong tám signal area (https://www.hellointerview.com/learn/behavioral/overview/introduction).",
+    why: "Tech Interview Handbook xếp hai câu này vào nhóm hay gặp: “bug khó nhất bạn sửa trong 6 tháng qua” và “việc bạn phải kiên trì nhiều tháng” (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Hello Interview xếp Perseverance vào tám signal area mà interviewer chấm (https://www.hellointerview.com/learn/behavioral/course/decode-how-behavioral-interviews-work).",
   },
   story: {
     problem: "Kể bug khó, ứng viên tả hệ thống mười phút rồi kết “cuối cùng cũng tìm ra”; người nghe không thấy cách nghĩ.",
@@ -44,11 +44,11 @@ BK.topic({
         },
         {
           t: "**Giảm thiểu trước** — giữ hệ thống chạy tốt nhất có thể trong lúc tìm nguyên nhân gốc.",
-          why: "SRE book đặt ưu tiên đầu của triage là làm hệ thống chạy tốt nhất có thể trong hoàn cảnh đó, trước khi tìm gốc. Chi tiết này cho thấy bạn không để user chịu lỗi trong lúc điều tra.",
+          why: "SRE book đặt ưu tiên đầu của triage là làm hệ thống chạy tốt nhất có thể, trước khi tìm gốc. Một câu là đủ; nếu chuyện chủ yếu là điều phối sự cố thì xem Kể chuyện incident production.",
         },
         {
           t: "**Giả thuyết và phép thử** — mỗi vòng nói bạn nghi gì, thử gì, kết quả loại được gì.",
-          why: "SRE book gọi troubleshooting là áp dụng phương pháp giả thuyết–suy diễn: đưa giả thuyết rồi kiểm bằng cách so quan sát hoặc thay đổi có kiểm soát. Hai, ba vòng là đủ để người nghe thấy phương pháp.",
+          why: "Kể hai, ba vòng là đủ để người nghe thấy phương pháp; mỗi vòng một câu nghi gì và một câu kết quả (gợi ý của site). Bản thân phương pháp: xem Debug có hệ thống.",
         },
         {
           t: "**Ngõ cụt và đổi hướng** — kể một giả thuyết sai và dấu hiệu khiến bạn bỏ nó.",

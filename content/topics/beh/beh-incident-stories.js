@@ -6,8 +6,8 @@ BK.topic({
   goal: "Kể vai trò của bạn trong một sự cố: giảm thiểu, điều phối, báo tin và việc sau sự cố",
   needs: ["beh-failure-stories"],
   tldr: {
-    t: "Chuyện sự cố chấm cách bạn **làm dưới áp lực**: cầm máu trước khi tìm gốc, **rõ ai giữ vai nào**, báo tin đều, rồi việc sau sự cố. Điểm chấm là **vai bạn giữ**.",
-    why: "Google SRE book xếp ưu tiên: cầm máu, khôi phục dịch vụ, giữ bằng chứng để tìm gốc (https://sre.google/sre-book/managing-incidents/). Khác chuyện thất bại, lỗi gây sự cố có thể không phải của bạn; xem Kể chuyện thất bại & sai lầm. Quy trình kỹ thuật: xem Incident Response & Postmortem.",
+    t: "Chuyện sự cố cho thấy bạn **làm dưới áp lực**: cầm máu trước khi tìm gốc, **rõ ai giữ vai nào**, báo tin đều, rồi việc sau sự cố. Điểm chấm là **vai bạn giữ**.",
+    why: "Khung kể này là gợi ý của site, dựa trên quy trình incident của Google SRE book (https://sre.google/sre-book/managing-incidents/); quy trình đó giảng ở Incident Response & Postmortem. Khác chuyện thất bại, lỗi gây sự cố có thể không phải của bạn; xem Kể chuyện thất bại & sai lầm.",
   },
   story: {
     problem: "Kể sự cố, ứng viên tả cả đêm debug nhưng không rõ mình giữ vai gì, ai quyết rollback, khách được báo khi nào.",
@@ -16,27 +16,21 @@ BK.topic({
   },
   sections: [
     {
-      title: "Bốn vai trò trong sự cố",
-      intro: "Bốn vai theo Google SRE book; sự cố nhỏ thì một người giữ nhiều vai. Nói rõ bạn giữ vai nào.",
+      title: "Kể theo vai bạn đã giữ",
+      intro: "Vai lấy theo quy trình incident của Google SRE book; cột kể gì và câu đào sâu là gợi ý của site.",
       table: {
-        head: ["Vai trò", "Làm gì", "Chuyện của bạn nhấn vào"],
+        head: ["Vai bạn giữ", "Nhấn vào", "Câu đào sâu nên chuẩn bị"],
         rows: [
           {
-            cells: ["**Incident commander**", "Giữ bức tranh tổng, chia việc, tự giữ mọi việc chưa giao.", "Cách chia việc và quyết khi thiếu thông tin."],
-            why: "SRE book viết incident commander giữ trạng thái tổng của sự cố, chia việc theo nhu cầu và ưu tiên (https://sre.google/sre-book/managing-incidents/). Commander còn giữ live incident document: tài liệu chung nhiều người sửa cùng lúc, thông tin quan trọng nhất ở đầu.",
+            cells: ["**Incident commander**", "Cách bạn chia việc và quyết khi thiếu thông tin.", "“Vì sao chọn rollback thay vì sửa nóng?”"],
+            why: "Commander giữ bức tranh tổng và các việc chưa giao; định nghĩa đầy đủ bốn vai ở Incident Response & Postmortem. Chuyện commander hợp với cấp senior trở lên (gợi ý của site).",
           },
+          ["**Ops**", "Giả thuyết, thay đổi đã làm, cách tránh làm tệ hơn.", "“Làm sao biết thay đổi đó không gây thêm lỗi?”"],
           {
-            cells: ["**Ops lead**", "Thao tác trên hệ thống cùng commander.", "Giả thuyết, thay đổi đã làm, cách tránh làm tệ hơn."],
-            why: "SRE book dặn chỉ nhóm operations được sửa hệ thống trong sự cố, để các thay đổi không chồng lên nhau.",
+            cells: ["**Communication**", "Nhịp cập nhật, nội dung, ai được báo.", "“Khách hàng biết tin lúc nào, qua đâu?”"],
+            why: "Cách viết cập nhật cho stakeholder và status page: xem Incident communication & status page.",
           },
-          {
-            cells: ["**Communication**", "Gửi cập nhật định kỳ cho người xử lý và stakeholder.", "Nhịp cập nhật, nội dung, ai được báo."],
-            why: "SRE book gọi vai này là bộ mặt công khai của nhóm xử lý sự cố, thường cập nhật qua email. Cách viết cập nhật: xem Incident communication & status page.",
-          },
-          {
-            cells: ["**Planning**", "Lo việc dài hơn: mở bug, sắp bàn giao, ghi thay đổi tạm.", "Theo dõi thay đổi tạm để hoàn lại sau."],
-            why: "SRE book mô tả planning hỗ trợ ops bằng việc dài hạn, gồm ghi lại hệ thống đã lệch khỏi trạng thái bình thường ra sao để hoàn lại.",
-          },
+          ["**Người được gọi vào**", "Phần chuyên môn bạn đóng góp và cách bạn nhận việc từ commander.", "“Ai giao việc cho bạn, bạn báo lại thế nào?”"],
         ],
       },
     },
@@ -46,24 +40,24 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Phát hiện và tuyên bố** — ai phát hiện, khi nào tuyên bố sự cố, theo tiêu chí nào.",
-          why: "SRE book khuyên tuyên bố sớm và nêu ba dấu hiệu: cần thêm team thứ hai, khách thấy lỗi, chưa giải được sau một giờ phân tích tập trung (https://sre.google/sre-book/managing-incidents/).",
+          t: "**Phát hiện và tuyên bố** — ai phát hiện, khi nào tuyên bố sự cố, dựa vào dấu hiệu nào.",
+          why: "Nêu dấu hiệu cụ thể như khách thấy lỗi hay cần thêm team, vì đó là tiêu chí tuyên bố của SRE book (https://sre.google/sre-book/managing-incidents/). Người nghe thấy bạn quyết theo tiêu chí, không theo cảm giác.",
         },
         {
           t: "**Nhận vai** — nói bạn giữ vai nào và ai giữ các vai còn lại.",
-          why: "SRE book dặn mọi người luôn biết ai đang dẫn sự cố, và mỗi người được tự chủ trong vai đã nhận.",
+          why: "Một câu như “tôi làm commander, A làm ops, B báo tin” trả lời trước câu đào sâu về phần của bạn (gợi ý của site).",
         },
         {
           t: "**Cầm máu trước** — rollback, tắt feature flag hay chuyển traffic trước khi tìm nguyên nhân gốc.",
-          why: "SRE book ghi thứ tự “stop the bleeding, restore service, and preserve the evidence for root-causing”. Giữ log và trạng thái lúc lỗi để còn phân tích sau.",
+          why: "SRE book ghi thứ tự “stop the bleeding, restore service, and preserve the evidence for root-causing”. Khi kể, nêu thời điểm giảm thiểu xong và cái giá của lựa chọn đó.",
         },
         {
           t: "**Báo tin đều** — cập nhật stakeholder theo nhịp cố định, ghi diễn biến vào tài liệu chung.",
-          why: "Vai communication gửi cập nhật định kỳ; live incident document có thể lộn xộn nhưng phải dùng được, và được giữ lại cho postmortem.",
+          why: "Phần này hay bị bỏ khi kể, dù vai communication là một trong bốn vai của quy trình (gợi ý của site). Xem Incident communication & status page.",
         },
         {
-          t: "**Bàn giao rõ ràng** — sự cố kéo qua ca thì bàn giao trực tiếp và chờ người nhận xác nhận.",
-          why: "SRE book dặn người bàn giao không rời cuộc gọi tới khi người nhận xác nhận rõ ràng đã nhận vai commander.",
+          t: "**Bàn giao rõ ràng** — sự cố kéo qua ca thì kể bạn bàn giao hoặc nhận bàn giao ra sao.",
+          why: "SRE book dặn bàn giao chỉ xong khi người nhận xác nhận rõ ràng. Mốc này chỉ cần khi sự cố thật sự kéo dài.",
         },
         {
           t: "**Sau sự cố** — postmortem blameless, action item bạn nhận và kết quả đo được.",
@@ -76,7 +70,7 @@ BK.topic({
       points: [
         {
           t: "Kể như anh hùng thức trắng một mình sửa xong.",
-          why: "SRE book dặn tự theo dõi mức căng thẳng và gọi thêm người khi thấy quá tải. Một mình làm mọi vai là dấu hiệu quy trình yếu, không phải điểm cộng.",
+          why: "SRE book dặn tự theo dõi mức căng thẳng và gọi thêm người khi thấy quá tải. Người chấm có thể đọc chuyện một mình làm mọi vai là thiếu phối hợp (suy luận của site).",
         },
         {
           t: "Đổ lỗi cho team hay người gây ra sự cố.",
@@ -109,12 +103,12 @@ BK.topic({
       "Chuyện sự cố chấm vai trò của bạn khi xử lý dưới áp lực; lỗi gây sự cố có thể không phải của bạn.",
     ],
     [
-      "Thứ tự ưu tiên khi đang có sự cố là gì?",
-      "Cầm máu, khôi phục dịch vụ, rồi giữ bằng chứng để tìm nguyên nhân gốc sau.",
+      "Câu nào nên có ngay đầu chuyện sự cố?",
+      "Câu nói rõ bạn giữ vai nào và ai giữ các vai còn lại, để người nghe biết phần nào là của bạn.",
     ],
     [
-      "Ba dấu hiệu nên tuyên bố sự cố theo Google SRE book?",
-      "Cần thêm team thứ hai, khách hàng thấy lỗi, hoặc chưa giải được sau một giờ phân tích tập trung.",
+      "Vì sao không nên kể mình thức trắng sửa một mình?",
+      "Sự cố cần chia vai và gọi thêm người khi quá tải; làm một mình mọi vai dễ bị đọc là thiếu phối hợp.",
     ],
   ],
 });
