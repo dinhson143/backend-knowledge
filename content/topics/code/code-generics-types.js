@@ -21,7 +21,7 @@ BK.topic({
     rows: [
       {
         cells: ["Type erasure", "Java, Kotlin (JVM), TypeScript", "Không, `List<String>` và `List<Integer>` cùng class.", "Một bản code; không `new T()`, không `instanceof List<String>`."],
-        why: "javac thay type parameter bằng bound hoặc `Object`, chèn cast và sinh bridge method; không tạo class mới cho từng kiểu (https://docs.oracle.com/javase/tutorial/java/generics/erasure.html). Hệ quả: không tạo được `T`, không `instanceof` với kiểu có tham số, không overload hai hàm cùng erasure (https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html). Kotlin xoá type argument trừ `reified` trong hàm `inline` (https://kotlinlang.org/docs/generics.html); TypeScript xoá mọi type annotation khi biên dịch (https://www.typescriptlang.org/docs/handbook/2/basic-types.html).",
+        why: "javac thay type parameter bằng bound hoặc `Object`, chèn cast và sinh bridge method; không tạo class mới cho từng kiểu (https://docs.oracle.com/javase/tutorial/java/generics/erasure.html). Hệ quả: không tạo được `T`, không `instanceof` với kiểu có tham số, không overload hai hàm cùng erasure (https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html). Kotlin xoá type argument trừ `reified` trong hàm `inline` (https://kotlinlang.org/docs/generics.html); TypeScript cũng xoá kiểu khi biên dịch: xem Type System.",
       },
       {
         cells: ["Monomorphization", "Rust", "Kiểu được điền lúc biên dịch, mỗi kiểu một bản code.", "Không tốn chi phí lúc chạy; binary có một bản cho mỗi kiểu."],
@@ -52,7 +52,7 @@ BK.topic({
     },
     {
       t: "**Kiểu tham số hàm là contravariant** — hàm nhận `string | number` thay được hàm nhận `string`, không ngược lại.",
-      why: "TypeScript chỉ kiểm đúng chiều này khi bật `strictFunctionTypes` (bật theo `strict`), và chỉ với cú pháp function; method vẫn bivariant (https://www.typescriptlang.org/tsconfig/#strictFunctionTypes).",
+      why: "TypeScript chỉ kiểm đúng chiều này khi bật `strictFunctionTypes` (bật theo `strict`), và chỉ với cú pháp function; method vẫn bivariant (https://www.typescriptlang.org/tsconfig/#strictFunctionTypes). Vì sao bivariance làm TypeScript không sound: xem Type System.",
     },
     {
       t: "**Generic hay interface** — code giống hệt nhau cho mọi kiểu thì dùng type parameter; chỉ gọi method thì dùng interface.",
