@@ -56,11 +56,11 @@ BK.topic({
         },
         {
           t: "**Diff với bản trên main** — `asyncapi diff OLD NEW` phân loại breaking, non-breaking, unclassified.",
-          why: "Có breaking change thì lệnh báo lỗi, trừ khi thêm `--no-error`; `--type breaking` chỉ in phần phá vỡ. Đổi event có breaking change thì phải theo cách ở Tương thích schema & dataflow.",
+          why: "Cờ `--no-error` tắt báo lỗi khi có breaking change; `--type breaking` chỉ in phần phá vỡ (https://www.asyncapi.com/docs/tools/cli/usage). Đổi event có breaking change thì phải theo cách ở Tương thích schema & dataflow.",
         },
         {
           t: "**Sinh tài liệu, code** — `asyncapi generate fromTemplate` tạo trang HTML hoặc SDK.",
-          why: "Generator dùng template để sinh trang tài liệu, Markdown, SDK cho consumer hoặc khung code cho provider (https://www.asyncapi.com/docs/tools/generator). Ví dụ trong tài liệu dùng template `@asyncapi/html-template`.",
+          why: "Generator dùng template để sinh trang tài liệu, Markdown, SDK cho consumer hoặc khung code cho provider (https://www.asyncapi.com/docs/tools/generator). Lệnh CLI nhận tên template như `@asyncapi/html-template` (https://www.asyncapi.com/docs/tools/cli/usage).",
         },
       ],
     },

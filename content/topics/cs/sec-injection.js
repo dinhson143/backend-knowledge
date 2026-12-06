@@ -70,7 +70,7 @@ BK.topic({
           why: "OWASP: XXE có thể làm lộ file local, gây SSRF hoặc làm cạn tài nguyên (https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html). Suy ra từ tên gọi: parser tự nạp nội dung entity ngoài trỏ tới, nên đích là file hay URL nội bộ đều bị đọc. SSRF ở tầng hạ tầng: xem SSRF: egress proxy và metadata.",
         },
         {
-          t: "**XXE không phải DoS duy nhất** — entity lồng nhau (billion laughs) vẫn làm nổ bộ nhớ.",
+          t: "**Chặn entity ngoài chưa đủ** — entity lồng nhau (billion laughs) vẫn làm nổ bộ nhớ.",
           why: "Docs Python: Expat dưới 2.7.2 có thể dính billion laughs, quadratic blowup và large tokens; kiểm bằng `pyexpat.EXPAT_VERSION` (https://docs.python.org/3/library/xml.html). Module `xmlrpc` dính decompression bomb.",
         },
         {
@@ -91,37 +91,14 @@ BK.topic({
           why: "OWASP khuyên tránh đưa input vào lời gọi file system, chỉ nhận giá trị đã biết là tốt, và dùng index hay id thay tên file (https://community.owasp.org/attacks/Path_Traversal).",
         },
         {
-          t: "**Resolve trước rồi mới so** — `Path.resolve()` bỏ `..` và đi theo symlink.",
-          why: "Docs Python: `resolve()` là method duy nhất loại bỏ `..`. `is_relative_to()` chỉ so chuỗi, không coi `..` là đặc biệt, nên gọi trên đường dẫn chưa resolve sẽ cho kết quả sai (https://docs.python.org/3/library/pathlib.html).",
+          t: "**Chuẩn hoá trước rồi mới so** — đưa đường dẫn về dạng tuyệt đối, đã bỏ `..` và symlink, rồi kiểm nó nằm trong thư mục gốc.",
+          why: "OWASP khuyên chuẩn hoá input trước khi đưa vào API file I/O (https://community.owasp.org/attacks/Path_Traversal). So chuỗi trên đường dẫn chưa chuẩn hoá thì `base/../etc` vẫn bắt đầu bằng `base`.",
         },
         {
-          t: "**Bẫy đường dẫn tuyệt đối** — `base / \"/etc/passwd\"` cho ra `/etc/passwd`, bỏ mất thư mục gốc.",
-          why: "Toán tử `/` của pathlib bỏ phần trước khi đối số là đường dẫn tuyệt đối, giống `os.path.join()` (https://docs.python.org/3/library/pathlib.html). Vì vậy bước kiểm nằm trong thư mục gốc là bắt buộc, không chỉ lọc `..`.",
+          t: "**Bẫy đường dẫn tuyệt đối** — nối thư mục gốc với `/etc/passwd` có thể cho ra `/etc/passwd`, bỏ mất thư mục gốc.",
+          why: "Nhiều hàm nối đường dẫn bỏ phần trước khi đối số là đường dẫn tuyệt đối, như `os.path.join()` của Python (https://docs.python.org/3/library/os.path.html#os.path.join). Vì vậy bước kiểm nằm trong thư mục gốc là bắt buộc, không chỉ lọc `..`. Code mẫu: Xem pathlib, File I/O & shutil.",
         },
       ],
-      code: {
-        lang: "python",
-        lines: [
-          "import tempfile",
-          "from pathlib import Path",
-          "",
-          ["base = Path(tempfile.mkdtemp()).resolve()", "Thư mục gốc cũng phải resolve."],
-          "(base / \"a.txt\").write_text(\"ok\")",
-          "",
-          "def safe_path(name: str) -> Path:",
-          ["    p = (base / name).resolve()", "Bỏ `..`, đi theo symlink."],
-          ["    if not p.is_relative_to(base):", "Python 3.9+"],
-          "        raise PermissionError(name)",
-          "    return p",
-          "",
-          ["print(safe_path(\"a.txt\").read_text())", "ok"],
-          "for bad in [\"../etc/passwd\", \"/etc/passwd\"]:",
-          "    try:",
-          "        safe_path(bad)",
-          "    except PermissionError as e:",
-          ["        print(\"chặn\", e)", "In hai dòng \"chặn\"."],
-        ],
-      },
     },
   ],
   tips: [
@@ -130,6 +107,6 @@ BK.topic({
   cards: [
     ["OWASP khuyên chặn XXE thế nào?", "Tắt DTD khi có thể; cần DTD thì tắt entity ngoài. Python parse XML không tin cậy bằng `defusedxml`."],
     ["Vì sao kiểm kiểu input chặn được NoSQL injection?", "Kẻ tấn công gửi object chứa toán tử như `$ne` thay chuỗi; chỉ nhận chuỗi hoặc số thì toán tử không vào được filter."],
-    ["Vì sao phải `resolve()` trước `is_relative_to()`?", "`is_relative_to()` chỉ so chuỗi; `base/../etc` vẫn bắt đầu bằng `base` nên lọt nếu chưa bỏ `..` và symlink."],
+    ["Vì sao phải chuẩn hoá đường dẫn trước khi kiểm thư mục gốc?", "So chuỗi thì `base/../etc` vẫn bắt đầu bằng `base`; chỉ sau khi bỏ `..` và symlink mới biết file thật nằm đâu."],
   ],
 });
