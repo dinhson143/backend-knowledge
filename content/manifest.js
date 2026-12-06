@@ -160,6 +160,7 @@
     "content/topics/sd/canary-analysis.js",
     "content/topics/sd/shadow-traffic.js",
     "content/topics/sd/sync-vs-async-comm.js",
+    "content/topics/sd/distributed-fallacies.js",
     "content/topics/sd/service-discovery.js",
     "content/topics/sd/lb-algorithms.js",
     "content/topics/sd/lb-health-checks.js",
