@@ -155,7 +155,7 @@ BK.topic({
         },
         {
           t: "**Async**: test `async def` cần plugin pytest-asyncio hoặc `@pytest.mark.anyio`.",
-          why: "Thiếu plugin thì pytest báo lỗi thay vì chạy coroutine (https://docs.pytest.org/en/stable/deprecations.html, https://pytest-asyncio.readthedocs.io/en/stable/). `patch` tự dùng `AsyncMock` cho hàm async từ 3.8 (https://docs.python.org/3/library/unittest.mock.html).",
+          why: "Thiếu plugin thì pytest báo lỗi thay vì chạy coroutine (https://docs.pytest.org/en/stable/deprecations.html, https://pytest-asyncio.readthedocs.io/en/stable/). `patch` tự dùng `AsyncMock` cho hàm async từ 3.8 (https://docs.python.org/3/library/unittest.mock.html). Mode, loop scope và chặn test treo: xem Testing asyncio Code.",
         },
       ],
     },
