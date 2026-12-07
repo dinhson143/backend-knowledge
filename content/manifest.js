@@ -257,6 +257,7 @@
     "content/topics/sd/vuln-management.js",
     "content/topics/sd/security-detection.js",
     "content/topics/sd/privacy-engineering.js",
+    "content/topics/sd/data-classification-dlp.js",
     "content/topics/sd/cost-awareness.js",
     "content/topics/sd/spot-interruption.js",
     "content/topics/sd/db-sql-handwriting.js",
