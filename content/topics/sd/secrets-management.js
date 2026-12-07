@@ -59,7 +59,7 @@ BK.topic({
         },
         {
           t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
-          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử.",
+          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử. Xem Security Incident Response.",
         },
         {
           t: "**Xoay mật khẩu DB không downtime**: chiến lược **alternating users** giữ hai user, mỗi lần xoay đổi mật khẩu user đang không dùng.",

@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Readiness probe** quyết định khi nào nhận traffic; rolling chỉ đi tiếp khi pod mới ready. Readiness phải nghĩa là phục vụ được thật.",
-      why: "Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready.",
+      why: "Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready. Xem Warm-up & Cold Start khi Deploy.",
     },
     {
       t: "**Expand/contract** — expand thêm cái mới cạnh cái cũ, migrate chuyển dần, contract xoá cái cũ (https://martinfowler.com/bliki/ParallelChange.html).",
