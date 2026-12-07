@@ -534,6 +534,7 @@
     "content/topics/code/code-testable-design.js",
     "content/topics/code/code-test-coverage.js",
     "content/topics/code/code-debugging.js",
+    "content/topics/code/code-characterization-tests.js",
     "content/topics/code/code-refactoring.js",
     "content/topics/code/technical-debt.js",
     "content/topics/code/code-review.js",
