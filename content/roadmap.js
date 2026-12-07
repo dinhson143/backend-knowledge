@@ -133,7 +133,7 @@ window.ROADMAP = [
   { id: "arch", title: "Kiến trúc & phương pháp", goal: "Học xong bạn giải thích được code phụ thuộc theo hướng nào, khi nào tách service và cách TDD/DDD khớp với nhau.", parallel: true,
     parts: [
       { id: "arch.code", title: "Tổ chức code", topics: ["arch-coupling-cohesion", "code-architecture", "hexagonal-testing", "arch-ddd-tactical", "arch-plugin-architecture"] },
-      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "arch-characteristics", "arch-c4-model", "modular-monolith", "arch-monorepo-polyrepo", "arch-team-topologies", "arch-ddd-context-map", "arch-fitness-functions", "arch-adr-lifecycle"] },
+      { id: "arch.system", title: "Tổ chức hệ thống", topics: ["system-architecture", "arch-characteristics", "arch-c4-model", "modular-monolith", "arch-service-based", "arch-monorepo-polyrepo", "arch-team-topologies", "arch-ddd-context-map", "arch-fitness-functions", "arch-adr-lifecycle"] },
       { id: "arch.process", title: "Phương pháp phát triển", topics: ["dev-methods"] },
     ] },
   { id: "dsa", title: "Coding & DSA", goal: "Học xong bạn nhận dạng pattern thuật toán từ ràng buộc đề bài.", parallel: true,
