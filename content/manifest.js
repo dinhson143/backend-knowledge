@@ -474,6 +474,7 @@
     "content/topics/cs/sec-scim-provisioning.js",
     "content/topics/cs/sec-ldap-kerberos.js",
     "content/topics/cs/sec-sender-constrained-tokens.js",
+    "content/topics/cs/api-key-lifecycle.js",
     "content/topics/cs/sec-xss-csp.js",
     "content/topics/cs/net-ip-subnet-nat.js",
     "content/topics/cs/net-mtu-pmtud.js",
