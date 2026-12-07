@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["JSON Merge Patch (`application/merge-patch+json`)", "Object chỉ chứa field đổi; `null` nghĩa là xoá field.", "Không gán được giá trị `null`; mảng bị thay cả mảng."],
-        why: "RFC 7396 dành `null` để xoá member khỏi target, và không patch được từng phần tử mảng (https://www.rfc-editor.org/rfc/rfc7396). Việc không gán được `null` là suy ra từ luật đó, RFC không nói thẳng.",
+        why: "RFC 7396 dành `null` để xoá member khỏi target, và không patch được từng phần tử mảng (https://www.rfc-editor.org/rfc/rfc7396). RFC ghi định dạng này hợp với tài liệu không dùng giá trị `null` tường minh.",
       },
       {
         cells: ["JSON Patch (`application/json-patch+json`)", "Mảng thao tác `add`, `remove`, `replace`, `move`, `copy`, `test`.", "Client phải biết đường dẫn JSON Pointer và vị trí trong mảng."],
@@ -86,7 +86,7 @@ BK.topic({
       points: [
         {
           t: "**PATCH không tự idempotent** — retry an toàn cần `If-Match` hoặc idempotency key.",
-          why: "Patch kiểu \"thêm phần tử vào mảng\" chạy hai lần cho hai kết quả. RFC 5789 nói PATCH vẫn có thể gửi theo cách idempotent bằng conditional request (https://www.rfc-editor.org/rfc/rfc5789). Xem Idempotency.",
+          why: "RFC 5789 nói PATCH vẫn có thể gửi theo cách idempotent bằng conditional request (https://www.rfc-editor.org/rfc/rfc5789). Vì sao PATCH không idempotent: xem HTTP Semantics. Xem Idempotency.",
         },
         {
           t: "**Field cho phép `null`** thì Merge Patch không diễn tả được; dùng JSON Patch hoặc update mask.",
@@ -97,8 +97,8 @@ BK.topic({
           why: "AIP-134 nói an toàn nhất là liệt kê field cần cập nhật thay vì dùng `*` (https://google.aip.dev/134). Suy luận: client cũ không biết field mới, nên `*` gửi giá trị rỗng sẽ xoá dữ liệu của field đó.",
         },
         {
-          t: "**Google API chỉ dùng PATCH cho Update**, không hỗ trợ `PUT`.",
-          why: "AIP-134 chỉ cho dùng `PUT` khi method chỉ thay toàn bộ, và rất không khuyến khích kiểu đó (https://google.aip.dev/134). Suy luận: thêm field vào resource thì client `PUT` cũ sẽ vô tình xoá field mới.",
+          t: "**Google API thường chỉ dùng PATCH cho Update**, không hỗ trợ `PUT`.",
+          why: "AIP-134 chỉ cho dùng `PUT` khi method chỉ thay toàn bộ, và rất không khuyến khích vì khi đó thêm field vào resource thành thay đổi không tương thích ngược (https://google.aip.dev/134).",
         },
       ],
     },
