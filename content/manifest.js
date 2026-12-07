@@ -334,6 +334,7 @@
     "content/topics/arch/arch-fitness-functions.js",
     "content/topics/arch/arch-adr-lifecycle.js",
     "content/topics/arch/arch-service-based.js",
+    "content/topics/arch/arch-risk-storming.js",
     "content/topics/arch/dev-methods.js",
     "content/topics/arch/arch-coupling-cohesion.js",
     "content/topics/arch/arch-monorepo-polyrepo.js",
