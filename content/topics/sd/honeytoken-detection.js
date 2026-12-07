@@ -25,7 +25,7 @@ BK.topic({
       points: [
         {
           t: "**Tạo token kèm memo** ghi rõ token là gì và đặt ở đâu.",
-          why: "Canarytokens yêu cầu memo mô tả và tự giải thích, vì alert có thể tới sau nhiều tháng, khi không ai nhớ đã đặt gì (https://docs.canarytokens.org/guide/getting-started.html). Memo đi kèm trong nội dung alert.",
+          why: "Canarytokens dặn memo phải mô tả và tự giải thích: người dùng lâu sẽ có hàng nghìn token, alert ghi \"test\" thì không biết token nằm đâu (https://docs.canarytokens.org/guide/getting-started.html). Memo đi kèm trong nội dung alert.",
         },
         {
           t: "**Đặt nơi trông thật** — đúng tên file, đúng định dạng mà công cụ của kẻ tấn công tìm.",
@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       title: "Loại token và nơi đặt",
-      intro: "Ví dụ lấy từ danh sách loại token của Thinkst Canarytokens.",
+      intro: "Bốn dòng đầu lấy từ danh sách loại token của Thinkst Canarytokens; account mồi là tính năng của directory.",
       table: {
         head: ["Loại", "Kích hoạt khi", "Đặt ở"],
         rows: [
@@ -64,7 +64,7 @@ BK.topic({
           },
           {
             cells: ["File dump và tài liệu", "File được mở hoặc nạp lại.", "Thư mục backup, share chung."],
-            why: "Danh sách loại token gồm MySQL dump, tài liệu Word, Excel, PDF, thư mục Windows (https://docs.canarytokens.org/canarytokens/factory.html).",
+            why: "Danh sách loại token gồm MySQL dump, tài liệu Word, Excel, PDF, thư mục Windows (https://docs.canarytokens.org/guide/).",
           },
           {
             cells: ["Account mồi", "Có lần đăng nhập.", "Directory như Active Directory."],
@@ -128,7 +128,7 @@ BK.topic({
     ],
     [
       "Memo khi tạo token để làm gì?",
-      "Ghi token là gì và đặt ở đâu; alert có thể tới sau nhiều tháng, memo cho biết ngay chỗ nào bị lộ.",
+      "Ghi token là gì và đặt ở đâu; khi có hàng nghìn token, memo trong alert cho biết ngay chỗ nào bị lộ.",
     ],
   ],
 });
