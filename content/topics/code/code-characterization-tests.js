@@ -23,7 +23,7 @@ BK.topic({
       points: [
         {
           t: "**Đưa code vào test**: gọi được hàm từ test, cắt phụ thuộc chậm qua seam.",
-          why: "Hàm gọi thẳng DB hay HTTP thì chưa chụp được output; tách phụ thuộc qua tham số hay interface trước. Xem Viết code dễ test.",
+          why: "Feathers coi đây là bước khó nhất: cắt phụ thuộc đủ để chạy được đoạn code trong test harness (https://michaelfeathers.silvrback.com/characterization-testing). Hàm gọi thẳng DB hay HTTP thì tách phụ thuộc qua tham số hay interface trước. Xem Viết code dễ test.",
         },
         {
           t: "**Viết kỳ vọng giả**: assert với giá trị biết chắc sai, như `0` hoặc `\"x\"`.",
@@ -55,7 +55,7 @@ BK.topic({
           },
           {
             cells: ["File approved", "Đáp án đã duyệt, commit cùng code test."],
-            why: "Tên file theo dạng `<file test>.<tên test>.approved.txt` (https://github.com/approvals/ApprovalTests.Python/blob/main/docs/how_to/scrub_dates.md). Lần đầu chưa có file approved nên test luôn đỏ (https://github.com/approvals/ApprovalTests.Documentation/blob/main/explanations/approval_testing.md). Commit file này là suy luận từ vai trò đáp án, tài liệu không ghi.",
+            why: "Tên file theo dạng `<file test>.<tên test>.approved.txt` (https://github.com/approvals/ApprovalTests.Python/blob/main/docs/how_to/scrub_dates.md). Lần đầu chưa có file approved nên test luôn đỏ (https://github.com/approvals/ApprovalTests.Documentation/blob/main/explanations/approval_testing.md). README của ApprovalTests.Swift: file approved phải vào source control, file received đổi mỗi lần chạy nên ignore (https://github.com/approvals/ApprovalTests.Swift).",
           },
           {
             cells: ["File received", "Output của lần chạy này, đem so với file approved."],
