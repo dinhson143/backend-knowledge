@@ -256,6 +256,7 @@
     "content/topics/sd/ab-testing-platform.js",
     "content/topics/sd/batch-processing.js",
     "content/topics/sd/data-pipelines.js",
+    "content/topics/sd/data-quality-contracts.js",
     "content/topics/lld/lld-delivery.js",
     "content/topics/lld/oop-pillars.js",
     "content/topics/lld/ood-uml-diagrams.js",
