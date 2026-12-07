@@ -83,6 +83,7 @@
     "content/topics/sd/managed-vs-self-hosted.js",
     "content/topics/sd/compute-choice.js",
     "content/topics/sd/scaling-evolution.js",
+    "content/topics/sd/hld-spof-review.js",
     "content/topics/sd/bigdata-ds.js",
     "content/topics/sd/replication.js",
     "content/topics/sd/chain-replication.js",
