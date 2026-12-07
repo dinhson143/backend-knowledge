@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**Stress test: cho mọi thread xuất phát cùng lúc** bằng barrier, lặp hàng trăm lần, chạy nhiều thread hơn số core.",
-      why: "Thread khởi động lệch nhau thì gần như chạy tuần tự, khe race không bao giờ mở.",
+      why: "Thread khởi động lệch nhau thì gần như chạy tuần tự, khe race không bao giờ mở. Xem Barrier & Latch.",
     },
     {
       t: "**Test có thời gian thì tiêm đồng hồ giả** thay vì `sleep`. Test chờ thì luôn có timeout và kiểm `is_alive()` sau `join(timeout)`.",

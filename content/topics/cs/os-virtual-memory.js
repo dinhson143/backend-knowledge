@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**Thrashing**: working set vượt RAM, hệ thống đẩy rồi nạp trang liên tục. Hết cách thì **OOM killer** giết một process.",
-      why: "Kubernetes kết thúc container vượt memory limit với `OOMKilled`, exit code 137 (https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/).",
+      why: "Kubernetes kết thúc container vượt memory limit với `OOMKilled`, exit code 137 (https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/). Xem Memory Overcommit & OOM Killer.",
     },
     {
       t: "**VSZ và RSS**: VSZ là vùng ảo đã map, RSS là RAM thật. Java, Go thường có VSZ hàng chục GB, RSS vài trăm MB.",
