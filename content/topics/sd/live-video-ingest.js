@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lb-gateway-cdn", "net-udp"],
   tldr: {
     t: "**Live ingest** nhận luồng từ encoder qua RTMP (TCP), SRT (UDP có retransmit) hoặc WHIP (WebRTC), transcode thời gian thực rồi cắt segment. **Glass-to-glass latency**: tổng trễ từ camera tới màn hình người xem.",
-    why: "Khác VOD, live không có file gốc để làm lại: chặng nào chậm hơn thời gian thực thì trễ cộng dồn. Phần lớn trễ nằm ở chỗ phải chờ đủ một segment và chỗ player đứng lùi sau live edge. Ladder, playlist và cách player chọn bitrate (ABR): xem transcode & adaptive bitrate streaming.",
+    why: "Khác VOD, live không có file gốc để làm lại: chặng nào chậm hơn thời gian thực thì trễ cộng dồn. Phần lớn trễ nằm ở chỗ phải chờ đủ một segment và chỗ player đứng lùi sau live edge. Ladder, playlist và cách player chọn bitrate (ABR): xem Transcode & Adaptive Bitrate Streaming.",
   },
   story: {
     problem: "Streamer phát RTMP qua Wi-Fi chập chờn; TCP chờ gửi lại gói mất nên hình đứng.",
@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Transcode thời gian thực** — decode rồi encode ra nhiều rendition, ép keyframe về cùng mốc.",
-          why: "Apple yêu cầu segment video bắt đầu bằng IDR và khuyên IDR mỗi 2 giây (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). FFmpeg ép keyframe đều bằng `-force_key_frames expr:gte(t,n_forced*N)`, với N là số giây; docs lấy ví dụ N = 5 (https://ffmpeg.org/ffmpeg.html). Suy luận từ cơ chế: encoder chậm hơn thời gian thực thì hàng đợi khung hình dài ra và trễ tăng mãi. Vì sao mọi rendition cần cùng mốc: xem transcode & adaptive bitrate streaming.",
+          why: "Apple yêu cầu segment video bắt đầu bằng IDR và khuyên IDR mỗi 2 giây (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). FFmpeg ép keyframe đều bằng `-force_key_frames expr:gte(t,n_forced*N)`, với N là số giây; docs lấy ví dụ N = 5 (https://ffmpeg.org/ffmpeg.html). Suy luận từ cơ chế: encoder chậm hơn thời gian thực thì hàng đợi khung hình dài ra và trễ tăng mãi. Vì sao mọi rendition cần cùng mốc: xem Transcode & Adaptive Bitrate Streaming.",
         },
         {
           t: "**Packager cắt segment** — đóng gói fMP4 thành segment và partial segment, cập nhật playlist ở origin.",
@@ -109,7 +109,7 @@ BK.topic({
           },
           {
             cells: ["CDN tới player", "RTT và số lần hỏi playlist.", "Part target ít nhất bằng P95 RTT."],
-            why: "Mỗi lần player hỏi lại playlist tốn ít nhất một RTT tới CDN, nên part ngắn hơn RTT thì player không theo kịp. Cách LL-HLS bớt vòng hỏi playlist: xem transcode & adaptive bitrate streaming.",
+            why: "Mỗi lần player hỏi lại playlist tốn ít nhất một RTT tới CDN, nên part ngắn hơn RTT thì player không theo kịp. Cách LL-HLS bớt vòng hỏi playlist: xem Transcode & Adaptive Bitrate Streaming.",
           },
         ],
       },
