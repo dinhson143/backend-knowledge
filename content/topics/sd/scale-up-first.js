@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Tải dự kiến còn xa trần của máy lớn nhất.", "Thêm CPU, RAM không cần sửa code hay đổi mô hình dữ liệu."],
-        why: "Máy lớn nhất EC2 là `u7in-32tb.224xlarge`: 896 vCPU và 32.768 GiB RAM (https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html). Dòng `u-24tb1` cũ đã ngừng bán cho lần launch mới. Danh sách đổi theo thời gian, nên tra lại trước khi trích.",
+        why: "Trên trang memory optimized của EC2, loại lớn nhất là `u8inh-48tb.516xlarge`: 2.064 vCPU và 49.152 GiB RAM; `u7in-32tb.224xlarge` có 896 vCPU, 32.768 GiB (https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html). Dòng `u-24tb1` cũ đã ngừng bán cho lần launch mới. Danh sách đổi theo thời gian, nên tra lại trước khi trích.",
       },
       {
         cells: ["State khó chia: một primary ghi, transaction xuyên nhiều bảng.", "Một máy giữ transaction cục bộ, không cần shard key hay commit phân tán."],
