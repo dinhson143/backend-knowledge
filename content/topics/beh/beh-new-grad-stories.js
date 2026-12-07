@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-star-stories"],
   tldr: {
     t: "New grad và intern được chấm theo **kỳ vọng cấp junior**: một task là đủ scope. Lấy chuyện từ **đồ án, thực tập, open source**, nhấn phần việc của bạn và kết quả.",
-    why: "Rubric của Tech Interview Handbook mô tả chuyện mức junior là thay đổi trong phần việc của mình, bất đồng chi tiết implement với một đồng nghiệp (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Trang tuyển dụng của Amazon Ads viết ví dụ từ dự án đại học, thậm chí thời đi học, đều cho thấy năng lực (https://advertising.amazon.com/careers/re-exploring-careers/amazon-interview-preparation).",
+    why: "Rubric của Tech Interview Handbook ghi scope mức junior thường chỉ cần chính ứng viên làm, ví dụ bất đồng với một đồng nghiệp về chi tiết implement (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Trang tuyển dụng của Amazon Ads viết ví dụ từ việc cũ, đồ án đại học, thậm chí thời đi học đều cho thấy năng lực (https://advertising.amazon.com/careers/re-exploring-careers/amazon-interview-preparation).",
   },
   story: {
     problem: "Sinh viên nghĩ mình “chưa có kinh nghiệm” nên trả lời chung chung hoặc kể bài tập theo đề bài của thầy.",
@@ -19,11 +19,11 @@ BK.topic({
     rows: [
       {
         cells: ["**Đồ án nhóm**", "Chia việc, xử lý bất đồng, giữ deadline.", "Phần bạn làm theo commit, kết quả demo hoặc điểm."],
-        why: "Câu trả lời mẫu của Tech Interview Handbook mở đầu bằng “tôi là trưởng nhóm một đồ án” (https://www.techinterviewhandbook.org/behavioral-interview/). Đồ án nhóm có đủ người, mốc và xung đột nên khớp nhiều nhóm câu hỏi.",
+        why: "Câu trả lời mẫu của Tech Interview Handbook mở đầu bằng “tôi là trưởng nhóm một đồ án ở trường” (https://www.techinterviewhandbook.org/behavioral-interview/). Đồ án nhóm có đủ người, mốc và xung đột nên khớp nhiều nhóm câu hỏi.",
       },
       {
         cells: ["**Kỳ thực tập**", "Học nhanh, nhận feedback, giao việc thật cho người dùng thật.", "Thứ đã lên production, feedback của mentor."],
-        why: "Danh sách câu hỏi của Handbook có “Kể về kỳ thực tập của bạn” và “Ngoài kiến thức kỹ thuật, bạn học được gì khi thực tập?” (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Câu sau chờ bài học về cách làm việc, không phải tên công nghệ.",
+        why: "Danh sách câu hỏi của Handbook có “Kể đôi điều về kỳ thực tập của bạn” và “Ngoài kiến thức kỹ thuật, bạn học được gì khi thực tập?” (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Câu sau chờ bài học về cách làm việc, không phải tên công nghệ.",
       },
       {
         cells: ["**Open source**", "Giao tiếp bằng văn bản, nhận review, làm theo quy ước dự án.", "Link issue, pull request và thảo luận công khai."],
@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["**CLB, hackathon, việc làm thêm**", "Dẫn dắt, phối hợp, làm dưới áp lực thời gian.", "Quy mô sự kiện, vai trò, kết quả cụ thể."],
-        why: "Open Source Guide nêu việc tổ chức người và giải quyết xung đột là kỹ năng lãnh đạo luyện được ngoài code. Ý áp cho CLB, hackathon là suy luận của site.",
+        why: "Open Source Guide viết open source cho cơ hội luyện kỹ năng lãnh đạo và quản lý: giải quyết xung đột, tổ chức nhóm người, ưu tiên việc. Ý áp cho CLB, hackathon là suy luận của site.",
       },
     ],
   },
@@ -78,7 +78,7 @@ BK.topic({
             why: "Câu này có trong danh sách của Slack trên Handbook. Ví dụ hợp: viết mô tả pull request rõ hơn sau review, hỏi sớm khi bị chặn.",
           },
           {
-            cells: ["“Điều bạn không muốn lặp lại từ kỳ thực tập?”", "Bạn tự nhìn lại mà không đổ lỗi.", "Một điều trung tính và điều bạn tìm ở vị trí mới."],
+            cells: ["“Điều bạn không muốn có nữa từ kỳ thực tập trước?”", "Bạn tự nhìn lại mà không đổ lỗi.", "Một điều trung tính và điều bạn tìm ở vị trí mới."],
             why: "Câu này có trong danh sách của Airbnb trên Handbook. Chê mentor hay công ty cũ là bẫy giống câu vì sao nghỉ việc; xem Lý do nghỉ việc & khoảng trống CV.",
           },
         ],
@@ -90,10 +90,6 @@ BK.topic({
         {
           t: "Kể đồ án như bài tập: “thầy giao đề, nhóm làm theo đề”, không có quyết định nào của bạn.",
           why: "Behavioral chấm hành vi bạn chọn. Chọn công nghệ, chia việc, xử lý thành viên trễ việc là chỗ có quyết định để kể.",
-        },
-        {
-          t: "Đổ lỗi bạn cùng nhóm không làm việc trong chuyện xung đột.",
-          why: "Người hỏi nghe bạn đã làm gì để nhóm vẫn tới đích: hỏi lý do, chia lại việc, báo người hướng dẫn. Kể thành chuyện than phiền thì mất điểm hợp tác.",
         },
         {
           t: "Liệt kê công nghệ thay cho vấn đề và kết quả.",
