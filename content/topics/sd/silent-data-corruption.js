@@ -54,7 +54,7 @@ BK.topic({
         },
         {
           t: "**Kiểm khi đọc, lệch thì đọc bản sao khác** và sửa bản hỏng.",
-          why: "ZFS tự sửa block hỏng nếu pool có mirror, RAID-Z hoặc nhiều bản theo thuộc tính `copies` (https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Data%20Storage/Checksums.html). Không có bản dư thừa thì chỉ phát hiện được, không sửa được.",
+          why: "ZFS tự sửa block hỏng nếu pool có RAID protection (mirror, RAID-Z) hoặc nhiều bản theo thuộc tính `copies` (https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Data%20Storage/Checksums.html). Không có bản dư thừa thì chỉ phát hiện được, không sửa được.",
         },
         {
           t: "**Đếm lỗi checksum thành metric** và alert khi tăng.",
@@ -101,11 +101,11 @@ BK.topic({
           },
           {
             cells: ["Amazon S3", "Checksum mỗi object, mặc định `CRC64NVME`.", "Batch Operations Compute checksum kiểm dữ liệu đang nằm yên."],
-            why: "Compute checksum tính checksum cho danh sách object mà không phải tải về, rồi trả completion report để xác nhận dữ liệu còn nguyên (https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html). S3 cũng tự kiểm định kỳ phía nó; xem Erasure Coding & Durability.",
+            why: "Compute checksum tính checksum cho danh sách object mà không phải tải về, rồi trả completion report để xác nhận dữ liệu còn nguyên (https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html). S3 cũng tự kiểm định kỳ bằng checksum và sửa phần dư thừa bị mất (https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html). Xem Erasure Coding & Durability.",
           },
           {
-            cells: ["PostgreSQL", "Checksum mỗi data page, bật mặc định ở bản hiện tại.", "`pg_checksums` kiểm khi cluster tắt."],
-            why: "Checksum cập nhật khi ghi page và kiểm mỗi lần đọc; chỉ data page được bảo vệ, cấu trúc nội bộ và file tạm thì không (https://www.postgresql.org/docs/current/checksums.html). Bật hay tắt áp cho cả cluster, phải làm trên mọi node của replication.",
+            cells: ["PostgreSQL", "Checksum mỗi data page, bật mặc định từ PostgreSQL 18.", "`pg_checksums` kiểm khi cluster tắt."],
+            why: "`initdb` bật checksum mặc định từ bản 18, tắt bằng `--no-data-checksums` (https://www.postgresql.org/docs/18/app-initdb.html). Checksum cập nhật khi ghi page và kiểm mỗi lần đọc; chỉ data page được bảo vệ, cấu trúc nội bộ và file tạm thì không (https://www.postgresql.org/docs/current/checksums.html). Bật hay tắt áp cho cả cluster, phải làm trên mọi node của replication.",
           },
         ],
       },
