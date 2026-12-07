@@ -6,8 +6,8 @@ BK.topic({
   goal: "Xoá dữ liệu hàng loạt đúng hạn, tôn trọng legal hold và biết dữ liệu đã xoá còn sót ở đâu",
   needs: ["data-tiering"],
   tldr: {
-    t: "Xoá ở quy mô lớn là **pipeline**, không phải một lệnh: soft delete, cửa sổ khôi phục, xoá ở hệ thống đang chạy, rồi backup hết hạn. **Legal hold** thắng mọi TTL và lịch xoá.",
-    why: "Google Cloud mô tả cùng chuỗi này: project vào recovery period tới 30 ngày, xoá khỏi hệ thống đang chạy thường mất khoảng hai tháng, backup hết hạn theo chu kỳ. Tổng cộng Google cam kết xoá trong tối đa khoảng sáu tháng (180 ngày) (https://docs.cloud.google.com/docs/security/deletion).",
+    t: "Xoá quy mô lớn là **pipeline**, không phải một lệnh: soft delete, cửa sổ khôi phục, xoá ở hệ thống đang chạy, rồi backup hết hạn. **Legal hold** phải thắng mọi TTL và lịch xoá.",
+    why: "Google Cloud mô tả cùng chuỗi này: project vào recovery period tới 30 ngày, xoá khỏi hệ thống đang chạy thường mất khoảng hai tháng, backup hết hạn theo chu kỳ. Tổng cộng Google cam kết xoá trong tối đa khoảng sáu tháng (180 ngày) (https://docs.cloud.google.com/docs/security/deletion). TTL hay drop partition không biết hold, nên bản ghi bị hold phải được loại khỏi các cơ chế đó; đây là suy luận.",
   },
   story: {
     problem: "Job `DELETE` hàng tỉ dòng hết hạn làm database nghẽn, replica lag tăng, mà dung lượng đĩa không giảm.",
@@ -88,11 +88,11 @@ BK.topic({
       points: [
         {
           t: "**Retention thắng deletion** — một bản ghi vừa có hạn giữ vừa có lệnh xoá thì việc xoá vĩnh viễn bị treo.",
-          why: "Microsoft Purview ghi hai luật mặc định: retention luôn thắng xoá vĩnh viễn, và hạn giữ dài nhất thắng (https://learn.microsoft.com/en-us/purview/retention). Lệnh xoá vẫn có thể ẩn bản ghi khỏi người dùng trong lúc treo.",
+          why: "Microsoft Purview ghi hai luật mặc định: retention luôn thắng xoá vĩnh viễn, và hạn giữ dài nhất thắng, trừ khi dùng priority cleanup (https://learn.microsoft.com/en-us/purview/retention). Lệnh xoá vẫn có thể ẩn bản ghi khỏi người dùng trong lúc treo.",
         },
         {
           t: "**Kiểm hold lúc xoá** — job xoá kiểm hold ngay trước lệnh xoá, không dùng danh sách hold cache từ lúc lên lịch.",
-          why: "Đây là suy luận: hold có thể được đặt sau khi job đã chọn bản ghi để xoá. Kiểm lại ở bước xoá cuối là cách duy nhất không xoá mất dữ liệu đang bị điều tra.",
+          why: "Đây là suy luận: hold có thể được đặt sau khi job đã chọn bản ghi để xoá. Kiểm lại ở bước xoá cuối tránh xoá mất dữ liệu đang bị điều tra. TTL và drop partition không tự kiểm hold, nên bản ghi bị hold phải bỏ TTL hoặc dời khỏi partition sắp drop.",
         },
       ],
     },
@@ -125,14 +125,14 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Hỏi \"xoá dữ liệu cũ thế nào\": partition theo thời gian để drop, TTL cho bản ghi lẻ, legal hold chặn cả hai.",
+      t: "Hỏi \"xoá dữ liệu cũ thế nào\": drop partition theo thời gian, TTL cho bản ghi lẻ, loại bản ghi bị hold ra.",
       why: "Câu trả lời cho thấy xoá được thiết kế từ lúc lưu, không phải một job `DELETE` chạy đêm.",
     },
     "Khi hứa \"đã xoá\", nói rõ hạn thật gồm cả time travel, compaction và vòng đời backup.",
   ],
   cards: [
     ["Vì sao xoá dữ liệu cũ bằng `DELETE` hàng loạt là lựa chọn kém?", "Tốn I/O, sinh dead tuple hoặc tombstone cần dọn sau, tăng replica lag. Drop partition theo thời gian nhanh hơn và không cần `VACUUM`."],
-    ["Object có retention hết hạn nhưng còn legal hold. Xoá được không?", "Không. Legal hold độc lập với retention, giữ object tới khi người có quyền gỡ hold."],
-    ["User đã xoá tài khoản, dữ liệu còn ở đâu?", "Trong tombstone chờ compaction, time travel hoặc fail-safe, và backup chưa hết hạn. Crypto-shredding làm phần còn sót không đọc được."],
+    ["Vì sao object đã hết retention vẫn không xoá được?", "Vì còn legal hold. Legal hold độc lập với retention, giữ object tới khi người có quyền gỡ hold."],
+    ["Vì sao xoá tài khoản xong chưa thể hứa dữ liệu đã hết?", "Bản sao còn trong tombstone chờ compaction, time travel hoặc fail-safe, và backup chưa hết hạn. Crypto-shredding làm phần còn sót không đọc được."],
   ],
 });
