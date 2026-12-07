@@ -218,6 +218,7 @@
     "content/topics/sd/batch-job-monitoring.js",
     "content/topics/sd/alert-rule-testing.js",
     "content/topics/sd/rum-client-monitoring.js",
+    "content/topics/sd/otel-auto-instrumentation.js",
     "content/topics/sd/twelve-factor-config.js",
     "content/topics/sd/ml-basics-for-swe.js",
     "content/topics/sd/ml-serving.js",
