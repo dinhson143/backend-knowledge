@@ -49,7 +49,7 @@ BK.topic({
         rows: [
           {
             cells: ["Manifest", "Playlist `.m3u8`: một multivariant và mỗi rendition một media playlist.", "Một file MPD dạng XML."],
-            why: "RFC 8216 phân biệt hai loại playlist theo URI bên trong: trỏ tới segment là media playlist, trỏ tới media playlist là multivariant (trước gọi là master) playlist (https://www.rfc-editor.org/rfc/rfc8216).",
+            why: "RFC 8216 phân biệt hai loại playlist theo URI bên trong: trỏ tới segment là media playlist, trỏ tới media playlist là master playlist (https://www.rfc-editor.org/rfc/rfc8216). Bản sửa rfc8216bis đổi tên thành multivariant playlist. DASH-IF ghi MPD là file XML theo schema của chuẩn DASH, ISO/IEC 23009-1 (https://dashif.org/Guidelines-TimingModel/).",
           },
           {
             cells: ["Cấu trúc", "Variant stream cộng rendition audio, phụ đề qua `EXT-X-MEDIA`.", "Period chứa adaptation set, adaptation set chứa representation."],
@@ -67,7 +67,7 @@ BK.topic({
       },
     },
     {
-      title: "Multivariant playlist mẫu (rút từ tài liệu Apple)",
+      title: "Multivariant playlist mẫu",
       code: {
         lang: "text",
         lines: [
@@ -115,7 +115,7 @@ BK.topic({
         },
         {
           t: "**Segment ngắn hơn không miễn phí**: latency và độ nhạy đổi bậc tốt hơn nhưng số request và file tăng.",
-          why: "Đây là suy luận từ cơ chế: mỗi segment là một request HTTP và một object trên CDN, và mỗi segment phải bắt đầu bằng IDR nên segment ngắn kéo theo IDR dày hơn. LL-HLS giữ segment thường và chỉ thêm partial segment ở live edge, rồi bỏ chúng khỏi playlist khi đã cách live edge quá ba target duration.",
+          why: "Đây là suy luận từ cơ chế: mỗi segment là một request HTTP và một object trên CDN, và mỗi segment phải bắt đầu bằng IDR nên segment ngắn kéo theo IDR dày hơn. LL-HLS giữ segment thường và chỉ thêm partial segment ở live edge, rồi bỏ chúng khỏi playlist khi đã cách live edge quá ba target duration (https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis).",
         },
 
       ],
