@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**Sửa ngân hàng chuyện** — ghi lỗi lặp lại, sửa dàn ý, thêm chuyện cho nhóm câu còn thiếu.",
-          why: "Gợi ý của site. Lỗi lặp qua hai buổi là lỗi thật; sửa nó trước khi luyện thêm chuyện mới. Ngân hàng chuyện: xem Khung STAR.",
+          why: "Gợi ý của site. Lỗi lặp qua hai buổi là lỗi thật; sửa nó trước khi luyện thêm chuyện mới. Ngân hàng chuyện: xem Khung STAR. Phỏng vấn bằng tiếng Anh: xem Behavioral bằng tiếng Anh.",
         },
       ],
     },

@@ -70,7 +70,7 @@ BK.topic({
       points: [
         {
           t: "Kể như anh hùng thức trắng một mình sửa xong.",
-          why: "SRE book dặn tự theo dõi mức căng thẳng và gọi thêm người khi thấy quá tải. Người chấm có thể đọc chuyện một mình làm mọi vai là thiếu phối hợp (suy luận của site).",
+          why: "SRE book dặn tự theo dõi mức căng thẳng và gọi thêm người khi thấy quá tải. Người chấm có thể đọc chuyện một mình làm mọi vai là thiếu phối hợp (suy luận của site). Câu hỏi về tải kéo dài: xem Áp lực, on-call & burnout.",
         },
         {
           t: "Đổ lỗi cho team hay người gây ra sự cố.",
