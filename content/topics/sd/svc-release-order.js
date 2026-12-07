@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn service deploy trước và giữ mỗi release chạy được với bản N-1 của service lân cận",
   needs: ["schema-evolution-compat", "deployment-safety", "contract-testing"],
   tldr: {
-    t: "Mỗi release phải chạy được với **bản trước (N-1)** của mọi service lân cận. Thêm thì bên cung cấp lên trước; bỏ thì bên dùng ngừng trước; **feature flag** bật tính năng sau cùng.",
+    t: "Mỗi release phải chạy được với **bản trước (N-1)** của mọi service lân cận. API thêm thì provider lên trước, bỏ thì client ngừng trước; event theo mode của registry; **feature flag** bật sau cùng.",
     why: "Các service deploy độc lập nên luôn có lúc bản cũ và bản mới gọi nhau, rollback lại mở ra lần nữa. Parallel change (expand/contract) cho cái cũ và cái mới cùng tồn tại, nên consumer không phải nâng cấp lockstep (https://martinfowler.com/bliki/ParallelChange.html).",
   },
   story: {
