@@ -75,7 +75,7 @@ BK.topic({
           },
           {
             cells: ["PrivateLink", "Nhà cung cấp mở dịch vụ endpoint", "Một chiều, chỉ tới dịch vụ đó"],
-            why: "Bạn tạo interface endpoint tới dịch vụ của nhà cung cấp mà không cần so khớp CIDR (https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html). Cần nhà cung cấp hỗ trợ.",
+            why: "Bạn tạo interface endpoint tới dịch vụ của nhà cung cấp mà không cần so khớp CIDR (https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html). Cần nhà cung cấp hỗ trợ. So sánh đủ ba cách: xem Nối nhiều VPC: peering, TGW, PrivateLink.",
           },
         ],
       },
