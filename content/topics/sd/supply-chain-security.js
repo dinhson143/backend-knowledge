@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**Xếp mức khẩn**: có trong KEV hoặc EPSS cao đi trước, CVSS cao mà không ai khai thác đi sau.",
-          why: "KEV là bằng chứng đã bị khai thác; EPSS ước lượng khả năng sắp bị (https://www.first.org/epss/). Ngưỡng EPSS và hạn vá mỗi mức là chính sách của từng team, không có con số chuẩn.",
+          why: "KEV là bằng chứng đã bị khai thác; EPSS ước lượng khả năng sắp bị (https://www.first.org/epss/). Ngưỡng EPSS và hạn vá mỗi mức là chính sách của từng team, không có con số chuẩn. Cách đặt SLA vá: xem Vulnerability Management & Disclosure.",
         },
         {
           t: "**Kiểm chạm tới**: code có gọi hàm lỗi, với input kẻ tấn công điều khiển được không.",
