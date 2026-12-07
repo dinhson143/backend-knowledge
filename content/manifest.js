@@ -377,6 +377,7 @@
     "content/topics/dsa/dsa-intervals.js",
     "content/topics/dsa/dsa-greedy.js",
     "content/topics/dsa/dsa-backtracking.js",
+    "content/topics/dsa/dsa-meet-in-the-middle.js",
     "content/topics/dsa/dsa-graphs.js",
     "content/topics/dsa/dsa-state-space-bfs.js",
     "content/topics/dsa/dsa-bipartite.js",
