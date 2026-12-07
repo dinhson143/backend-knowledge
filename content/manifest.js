@@ -347,6 +347,7 @@
     "content/topics/cloud/aws-shared-responsibility.js",
     "content/topics/cloud/aws-iam.js",
     "content/topics/cloud/aws-multi-account.js",
+    "content/topics/cloud/ec2-foundations.js",
     "content/topics/cloud/ec2-auto-scaling.js",
     "content/topics/cloud/aws-lambda.js",
     "content/topics/arch/code-architecture.js",
