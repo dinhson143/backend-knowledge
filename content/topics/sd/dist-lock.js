@@ -7,7 +7,7 @@ BK.topic({
   needs: ["redis", "cap"],
   tldr: {
     t: "Nhiều server tranh tài nguyên thì khoá bằng Redis (`SET key NX PX ttl`) hoặc DB (`SELECT ... FOR UPDATE`). Process pause làm lock TTL mất an toàn, cần **fencing token**.",
-    why: "Redis chạy lệnh tuần tự nên chỉ một client tạo được key. Nhưng GC pause có thể vượt TTL mà holder không biết.",
+    why: "Redis chạy lệnh tuần tự nên chỉ một client tạo được key. Nhưng GC pause có thể vượt TTL mà holder không biết. Cho tối đa N holder cùng lúc thì xem Global Concurrency Limit.",
   },
   story: {
     problem: "`mutex` chỉ có tác dụng trong một server; 10 instance vẫn có thể cùng bán chiếc ghế cuối.",
