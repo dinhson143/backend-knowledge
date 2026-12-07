@@ -6,7 +6,7 @@ BK.topic({
   goal: "Gỡ một service mà không làm hỏng consumer sót lại hay để lại dữ liệu, quyền, DNS mồ côi",
   needs: ["api-errors-evolution", "distributed-tracing"],
   tldr: {
-    t: "Gỡ service theo thứ tự: báo trước bằng `Sunset`, **tìm hết consumer** qua trace và log, chuyển họ đi, ngừng traffic, dọn dữ liệu, **thu hồi quyền**, xoá DNS và cấu hình.",
+    t: "Gỡ service theo thứ tự: báo trước bằng `Sunset`, **tìm hết consumer** qua trace và log, chuyển họ đi, ngừng traffic, xoá DNS và route, dọn dữ liệu và hạ tầng, rồi **thu hồi quyền**.",
     why: "Tắt máy chủ là phần dễ nhất. Phần hay sót là consumer chạy theo tháng, bản sao dữ liệu, credential còn hiệu lực và bản ghi DNS trỏ vào tài nguyên đã xoá. Mỗi thứ là một sự cố hoặc lỗ hổng sau này.",
   },
   story: {
@@ -49,7 +49,7 @@ BK.topic({
       why: "Job theo tháng, quý hay năm (đối soát, báo cáo thuế) chỉ gọi vài lần mỗi năm. Đây là suy luận: cửa sổ đo phải dài hơn chu kỳ của consumer hiếm nhất.",
     },
     {
-      t: "**Gỡ ngược với lúc dựng**: consumer đi trước, rồi traffic, dữ liệu, quyền, cuối cùng DNS và cấu hình.",
+      t: "**Gỡ ngược với lúc dựng**: consumer đi trước, rồi traffic, DNS và route, dữ liệu và hạ tầng, cuối cùng quyền.",
       why: "Mỗi bước sau chỉ an toàn khi bước trước đã xong. Xoá quyền trước khi consumer đi thì họ lỗi; xoá tài nguyên trước khi xoá DNS thì để lại DNS mồ côi.",
     },
   ],
@@ -75,16 +75,16 @@ BK.topic({
           why: "RFC 8594 lấy ví dụ server trả 410, hoặc 404 nếu không theo dõi URI cũ (https://www.rfc-editor.org/rfc/rfc8594.html). Giữ artifact và cấu hình một thời gian để bật lại nếu lộ consumer sót.",
         },
         {
-          t: "**Dọn dữ liệu theo retention** — giữ bản cần lưu, xoá phần còn lại kể cả topic và bản sao.",
-          why: "Dữ liệu cá nhân không được giữ lâu hơn mục đích xử lý; xem Privacy Engineering & GDPR. Cron job, topic, bucket, snapshot và cache của service cũng là dữ liệu cần dọn.",
-        },
-        {
-          t: "**Thu hồi quyền và credential** — role, API key, secret của service và quyền người khác vào dữ liệu của nó.",
-          why: "Secrets Manager không xoá ngay mà khoá secret trong cửa sổ khôi phục tối thiểu bảy ngày; có thể đặt CloudWatch alarm báo ai còn truy cập (https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html). Xem Secrets & Key Management.",
-        },
-        {
-          t: "**Xoá DNS, cấu hình, catalog** — bản ghi DNS, route ở gateway, dashboard, alert, mục trong catalog.",
+          t: "**Gỡ lối vào trước tài nguyên** — xoá bản ghi DNS và route ở gateway trước khi xoá thứ chúng trỏ tới.",
           why: "Bản ghi CNAME trỏ vào tài nguyên đã xoá là dangling DNS; kẻ tấn công tạo lại tài nguyên cùng tên để chiếm subdomain. Azure khuyên đưa \"Remove DNS entry\" vào checklist gỡ service (https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover).",
+        },
+        {
+          t: "**Dọn dữ liệu và hạ tầng** — giữ bản cần lưu theo retention, rồi xoá compute, bucket, topic, cron job, snapshot.",
+          why: "Bản sao và job định kỳ là thứ hay sót nhất vì không nằm trong code của service. Thời hạn giữ dữ liệu cá nhân: xem Privacy Engineering & GDPR.",
+        },
+        {
+          t: "**Thu hồi quyền, dọn catalog** — role, API key, secret, quyền người khác vào dữ liệu cũ; xoá alert, dashboard, mục catalog.",
+          why: "Secrets Manager không xoá ngay mà khoá secret trong cửa sổ khôi phục tối thiểu bảy ngày; có thể đặt CloudWatch alarm báo ai còn truy cập (https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html). Xem Secrets & Key Management.",
         },
       ],
     },
