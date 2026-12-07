@@ -529,6 +529,7 @@
     "content/topics/code/code-api-design-code.js",
     "content/topics/code/code-dead-code-removal.js",
     "content/topics/code/code-testing-fundamentals.js",
+    "content/topics/code/code-readable-tests.js",
     "content/topics/code/code-flaky-tests.js",
     "content/topics/code/code-advanced-testing.js",
     "content/topics/code/code-testable-design.js",
