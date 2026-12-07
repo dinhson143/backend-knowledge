@@ -62,6 +62,7 @@
     "content/topics/sd/cache-warming-refresh.js",
     "content/topics/sd/lb-gateway-cdn.js",
     "content/topics/sd/cdn-push-pull.js",
+    "content/topics/sd/edge-compute.js",
     "content/topics/sd/forward-reverse-proxy.js",
     "content/topics/sd/latency-throughput.js",
     "content/topics/sd/queueing-utilization.js",
