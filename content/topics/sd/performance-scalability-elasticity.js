@@ -46,11 +46,11 @@ BK.topic({
         },
         {
           t: "**Nói scalability** — tầng nào thêm instance được, tầng nào có state và scale cách khác.",
-          why: "Azure nêu phần có state như database là nguyên nhân phổ biến nhất của vấn đề hiệu năng khi scale, cần optimistic concurrency hoặc partition (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Xem Horizontal Scaling & Stateless Service.",
+          why: "Azure nêu phần có state như database là nguyên nhân phổ biến nhất của vấn đề hiệu năng ở phụ thuộc khi scale, cần optimistic concurrency hoặc partition dữ liệu (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Xem Horizontal Scaling & Stateless Service.",
         },
         {
           t: "**Nói elasticity** — metric kích hoạt, giới hạn min, max và headroom chờ máy mới.",
-          why: "AWS cảnh báo đặt target sát mức dùng đầy làm capacity cạn trước khi máy mới phục vụ được, và metric như bộ nhớ có thể scale out mà không bao giờ scale in (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html). Xem Capacity Planning & Headroom.",
+          why: "AWS cảnh báo đặt target sát mức dùng đầy làm capacity cạn trước khi máy mới phục vụ được, nên cần headroom cho burst trong lúc chờ (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html). Xem Capacity Planning & Headroom.",
         },
       ],
     },
@@ -62,7 +62,7 @@ BK.topic({
     },
     {
       t: "**Elasticity gồm cả co lại**: không scale in thì chỉ là over-provisioning tự động.",
-      why: "AWS nêu lỗi hay gặp là metric không bám tải theo cả hai chiều nên workload scale out rồi không scale in (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html). Azure cảnh báo scaling vẫn có thể làm tổng chi phí tăng khi tải cao kéo dài.",
+      why: "AWS nêu lỗi hay gặp là metric không bám tải theo cả hai chiều, như bộ nhớ, nên workload scale out rồi không scale in (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html). Azure cảnh báo scaling vẫn có thể làm tổng chi phí tăng khi tải cao kéo dài.",
     },
     {
       t: "**Ngưỡng scale out và scale in phải cách xa nhau** để tránh flapping.",

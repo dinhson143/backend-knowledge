@@ -18,15 +18,15 @@ BK.topic({
     head: ["Tiêu chí", "CloudFront Functions", "Lambda@Edge", "Cloudflare Workers"],
     rows: [
       {
-        cells: ["Runtime", "JavaScript tương thích ECMAScript 5.1.", "Node.js và Python.", "JavaScript, WebAssembly trên V8 isolate."],
-        why: "Runtime của hai dịch vụ AWS lấy từ bảng so sánh chính thức (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html). Workers chạy trong V8 isolate, một runtime chứa hàng nghìn isolate nên bỏ được cold start kiểu máy ảo (https://developers.cloudflare.com/workers/reference/how-workers-works/).",
+        cells: ["Runtime", "JavaScript tương thích ECMAScript 5.1.", "Node.js và Python.", "JavaScript, TypeScript, Python, Rust; ngôn ngữ khác qua WebAssembly, chạy trên V8 isolate."],
+        why: "Runtime của hai dịch vụ AWS lấy từ bảng so sánh chính thức (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html). Workers chạy trong V8 isolate, một runtime chứa hàng nghìn isolate nên bỏ được cold start kiểu máy ảo (https://developers.cloudflare.com/workers/reference/how-workers-works/). Danh sách ngôn ngữ: https://developers.cloudflare.com/workers/languages/.",
       },
       {
         cells: ["Sự kiện gắn được", "Viewer request, viewer response.", "Viewer và origin, cả request lẫn response.", "Mọi request tới route của Worker."],
-        why: "Viewer event chạy ở mọi request; origin event chỉ chạy khi cache miss và CloudFront đi về origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html). Worker nhận request qua handler `fetch()` ở bất kỳ data center nào của Cloudflare (https://developers.cloudflare.com/workers/reference/how-workers-works/).",
+        why: "Lambda@Edge gắn tối đa bốn trigger cho mỗi cache behavior, một trigger cho mỗi sự kiện (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-cloudfront-trigger-events.html). Worker nhận request qua handler `fetch()` ở bất kỳ data center nào của Cloudflare (https://developers.cloudflare.com/workers/reference/how-workers-works/).",
       },
       {
-        cells: ["Thời gian chạy", "Dưới một mili giây, đo bằng compute utilization.", "Tối đa 30 giây.", "CPU 10 ms (Free); 30 giây mặc định, tới 5 phút (Paid)."],
+        cells: ["Thời gian chạy", "Dưới một mili giây, đo bằng compute utilization.", "Tối đa 30 giây.", "CPU time 10 ms (Free); Paid mặc định 30 giây, tối đa 5 phút."],
         why: "CloudFront Functions có trần thời gian, báo bằng compute utilization 0–100 là phần trăm của thời gian tối đa (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-function-restrictions.html). Lambda@Edge timeout 30 giây (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html). Workers chỉ tính CPU time, thời gian chờ `fetch()` không tính (https://developers.cloudflare.com/workers/platform/limits/).",
       },
       {
@@ -80,7 +80,7 @@ BK.topic({
     },
     {
       t: "**Viewer event chạy ở mọi request**, kể cả cache hit; origin event chỉ chạy khi cache miss.",
-      why: "Suy luận từ vị trí sự kiện trong bảng so sánh của AWS: viewer request đứng trước cache, origin request đứng sau cache. Logic đắt đặt ở origin event thì chỉ tốn ở lần miss.",
+      why: "AWS ghi viewer request chạy trước khi CloudFront tra cache; origin request chỉ chạy khi CloudFront chuyển request về origin, object có trong cache thì không chạy (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-cloudfront-trigger-events.html). Logic đắt đặt ở origin event thì chỉ tốn ở lần miss.",
     },
     {
       t: "**Edge không thay origin**: lỗi trong function làm hỏng mọi request đi qua behavior đó.",

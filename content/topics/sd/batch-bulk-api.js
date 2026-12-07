@@ -94,7 +94,7 @@ BK.topic({
   points: [
     {
       t: "**Client chỉ gửi lại phần tử lỗi tạm thời**, kèm exponential backoff; lỗi 4xx của phần tử thì sửa dữ liệu, không retry.",
-      why: "AWS khuyên mạnh dùng exponential backoff khi gửi lại `UnprocessedItems`, vì gửi ngay thì các thao tác vẫn bị throttle (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html). SQS báo `SenderFault` cho từng entry lỗi để client biết lỗi do mình hay do server.",
+      why: "AWS khuyên mạnh dùng exponential backoff khi gửi lại `UnprocessedItems`, vì gửi ngay thì các thao tác vẫn bị throttle (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html). SQS gắn `SenderFault` vào từng entry lỗi, cho biết lỗi do phía gọi hay không (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_BatchResultErrorEntry.html).",
     },
     {
       t: "**Giới hạn lô theo cả số phần tử lẫn byte**, và ghi giới hạn vào tài liệu API.",
