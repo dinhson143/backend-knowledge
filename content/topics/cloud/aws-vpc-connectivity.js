@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "Mỗi đội một account, một VPC; số VPC tăng thì lưới peering chồng chéo và CIDR bắt đầu trùng nhau.",
     idea: "Chọn theo bốn câu hỏi: có cần bắc cầu, CIDR có chồng, bao nhiêu VPC, ai được mở kết nối.",
-    tradeoff: "Transit Gateway gom quản lý một chỗ nhưng thêm hop và phí xử lý; PrivateLink hẹp, an toàn nhưng chỉ cho từng service.",
+    tradeoff: "Transit Gateway gom quản lý một chỗ nhưng tính phí theo attachment và GB xử lý; PrivateLink hẹp, an toàn nhưng chỉ cho từng service.",
   },
   sections: [
     {
@@ -41,7 +41,7 @@ BK.topic({
             why: "Peering cần chủ mỗi VPC tự thêm route trỏ sang dải của bên kia. Với PrivateLink, consumer gửi yêu cầu kết nối, provider chấp nhận hoặc từ chối; provider không gọi ngược vào VPC consumer được (https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html).",
           },
           {
-            cells: ["Hop và hiệu năng", "Không qua thiết bị trung gian.", "Thêm một hop; băng thông có quota mỗi attachment.", "Đi qua load balancer của provider."],
+            cells: ["Hiệu năng", "Hiệu năng tổng cao nhất trong ba cách.", "Băng thông có quota mỗi attachment mỗi AZ.", "Đi qua load balancer của provider."],
             why: "AWS ghi peering có chi phí thấp nhất và hiệu năng tổng cao nhất trong các cách nối VPC. TGW cho tới 100 Gbps mỗi chiều cho mỗi VPC attachment mỗi AZ (https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-quotas.html). Endpoint service phải chỉ định một load balancer.",
           },
         ],
@@ -89,7 +89,7 @@ BK.topic({
   tips: [
     {
       t: "Trả lời theo thứ tự: chỉ cần một service thì PrivateLink; vài VPC thì peering; nhiều VPC hoặc có on-prem thì Transit Gateway.",
-      why: "Kiến trúc thật thường trộn cả ba: PrivateLink cho API client-server, peering cho cặp cần băng thông cao, TGW gom kết nối VPC và hybrid ở quy mô lớn. Tham chiếu security group chéo VPC: xem Security Group & Network ACL.",
+      why: "Kiến trúc thật thường trộn cả ba: PrivateLink cho API client-server, peering cho cặp cần băng thông cao, TGW gom kết nối VPC và hybrid ở quy mô lớn. Tham chiếu security group chéo VPC đã nói ở topic khác. Xem Security Group & Network ACL.",
     },
   ],
   cards: [

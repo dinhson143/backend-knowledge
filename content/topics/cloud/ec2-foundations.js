@@ -33,12 +33,6 @@ BK.topic({
           },
         ],
       },
-      points: [
-        {
-          t: "**Nitro v6 đổi timeout TCP**: phiên bản này hạ timeout TCP nhàn rỗi mặc định từ 432.000 giây xuống 350 giây.",
-          why: "Suy ra từ con số đó: kết nối giữ lâu không gửi gì (pool DB, long-poll) trên Nitro v6 nên có keepalive dưới 350 giây. Cột Hypervisor trong trang thông số họ instance cho biết phiên bản Nitro.",
-        },
-      ],
     },
     {
       title: "IMDS: danh tính của instance",
@@ -53,11 +47,11 @@ BK.topic({
         },
         {
           t: "**Hop limit** là TTL IP của response `PUT`; mặc định 1, nên token không ra khỏi instance.",
-          why: "Container sau một bridge tính là thêm một hop, nên hop limit 1 có thể làm SDK trong container không nhận được token. AWS gợi ý tăng lên 2 hoặc truyền cấu hình thẳng vào container (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). AMI đặt `imds-support` là `v2.0` thì instance mặc định IMDSv2 và hop limit 2.",
+          why: "Container sau một bridge tính là thêm một hop, nên hop limit 1 có thể làm SDK trong container không nhận được token. AWS gợi ý tăng lên 2 hoặc truyền cấu hình thẳng vào container (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Đổi lại, hop limit 2 cho mọi container trên node lấy được credential của node. AMI đặt `imds-support` là `v2.0` thì instance mặc định IMDSv2 và hop limit 2.",
         },
         {
           t: "**Cache credential**, đừng gọi IMDS mỗi request: IMDS bị throttle theo instance.",
-          why: "Các dịch vụ link-local (IMDS, DNS Resolver, NTP) chung trần 1024 gói mỗi giây. Bị throttle thì retry với exponential backoff.",
+          why: "Các dịch vụ link-local (IMDS, DNS Resolver, NTP) chung trần 1024 gói mỗi giây (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Bị throttle thì retry với exponential backoff.",
         },
       ],
     },
@@ -67,8 +61,8 @@ BK.topic({
         head: ["Loại", "Dữ liệu sống tới khi", "Dùng cho"],
         rows: [
           {
-            cells: ["EBS volume", "Volume bị xoá; độc lập với vòng đời instance.", "Ổ boot, database, mọi dữ liệu cần giữ."],
-            why: "EBS tự nhân bản dữ liệu trên nhiều server trong một AZ; snapshot là bản sao lưu tại một thời điểm, khôi phục được sang AZ, Region hay account khác (https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html).",
+            cells: ["EBS volume", "Volume bị xoá; terminate chỉ xoá volume có `DeleteOnTermination`.", "Ổ boot, database, mọi dữ liệu cần giữ."],
+            why: "EBS tự nhân bản dữ liệu trên nhiều server trong một AZ; snapshot là bản sao lưu tại một thời điểm, khôi phục được sang AZ, Region hay account khác (https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html). Root volume gắn lúc launch mặc định bị xoá khi terminate; muốn giữ thì đặt `DeleteOnTermination=false` (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html).",
           },
           {
             cells: ["Instance store", "Instance stop, hibernate hay terminate; reboot thì còn.", "Cache, buffer, dữ liệu tạm đã có bản ở nơi khác."],
@@ -88,7 +82,7 @@ BK.topic({
           },
           {
             cells: ["`gp2`", "IOPS theo dung lượng (3 IOPS mỗi GiB), ổ nhỏ burst bằng credit.", "Hệ cũ; nên chuyển sang `gp3`."],
-            why: "Ổ dưới 1 TiB burst tới 3.000 IOPS bằng I/O credit; hết credit thì tụt về mức nền, theo dõi bằng metric `BurstBalance`. Chuyển sang `gp3` bằng Elastic Volumes không làm gián đoạn instance.",
+            why: "Ổ dưới 1 TiB burst tới 3.000 IOPS bằng I/O credit; hết credit thì tụt về mức nền, theo dõi bằng metric `BurstBalance`. Chuyển sang `gp3` bằng Elastic Volumes không làm gián đoạn instance (https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html).",
           },
           {
             cells: ["`io2`", "IOPS cấp sẵn tới 256.000, latency trung bình dưới 500 µs.", "Database cần latency ổn định hoặc trên 80.000 IOPS."],
@@ -107,7 +101,7 @@ BK.topic({
   tips: [
     {
       t: "Khi nói về SSRF trên AWS, nêu IMDSv2 bắt buộc, hop limit 1 và role tối thiểu.",
-      why: "SSRF thường chỉ điều khiển được URL của một `GET`, không gửi được `PUT` kèm header để lấy token. Phân tích chi tiết: xem SSRF: egress proxy và metadata.",
+      why: "SSRF thường chỉ điều khiển được URL của một `GET`, không gửi được `PUT` kèm header để lấy token. Egress proxy và các lớp chặn khác nằm ở topic bảo mật. Xem SSRF: egress proxy và metadata.",
     },
   ],
   cards: [

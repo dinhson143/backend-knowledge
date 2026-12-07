@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Native sidecar", "`initContainers` với `restartPolicy: Always`", "Khởi động trước app, chạy tới khi pod tắt.", "Có; readiness tính vào pod ready."],
-            why: "KEP-753 ghi sidecar vẫn được restart khi thoát dù pod đặt `restartPolicy` là `Never` hoặc `OnFailure`, vì `restartPolicy` của container ghi đè mức pod cho sidecar đó.",
+            why: "KEP-753 (https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/753-sidecar-containers/README.md) ghi sidecar vẫn được restart khi thoát dù pod đặt `restartPolicy` là `Never` hoặc `OnFailure`, vì `restartPolicy` của container ghi đè mức pod cho sidecar đó.",
           },
           {
             cells: ["App container", "`containers`", "Sau khi mọi init container xong và sidecar đã started.", "Có đủ ba loại."],
@@ -40,7 +40,7 @@ BK.topic({
       points: [
         {
           t: "**Init container chạy lần lượt** theo thứ tự khai báo; mỗi cái phải thoát thành công.",
-          why: "Dùng cho việc phải xong trước app: chờ dependency, sinh config, chạy migration nhỏ. Pod restart thì mọi init container chạy lại, nên code phải idempotent, ví dụ file trong `emptyDir` có thể đã tồn tại.",
+          why: "Dùng cho việc phải xong trước app: chờ dependency, sinh config, tải dữ liệu vào volume chung. Pod restart thì mọi init container chạy lại, nên code phải idempotent, ví dụ file trong `emptyDir` có thể đã tồn tại.",
         },
         {
           t: "**Gặp sidecar thì kubelet chờ nó started** rồi mới chạy init container kế tiếp.",
@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Sidecar chạy song song với app**, tự restart nếu thoát mà không làm app restart.",
-          why: "Sidecar có thể start, stop, restart độc lập với container chính. Readiness probe của sidecar góp vào trạng thái ready của pod.",
+          why: "Sidecar có vòng đời riêng: start, stop, restart không ảnh hưởng container chính hay init container khác (https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/). Readiness probe của sidecar góp vào trạng thái ready của pod.",
         },
         {
           t: "**Pod tắt: app dừng trước**, rồi sidecar tắt theo thứ tự ngược với khai báo.",
@@ -103,11 +103,11 @@ BK.topic({
       points: [
         {
           t: "**Sidecar khai báo trong `containers`** làm Job không bao giờ complete vì sidecar không tự thoát.",
-          why: "Đây là vấn đề đầu tiên KEP-753 nêu: xử lý chính xong nhưng pod không kết thúc tới khi sidecar thoát. Native sidecar không chặn Job complete sau khi container chính xong.",
+          why: "Đây là vấn đề đầu tiên phần Motivation của KEP-753 nêu: xử lý chính xong nhưng pod không kết thúc tới khi sidecar thoát. Native sidecar không chặn Job complete sau khi container chính xong.",
         },
         {
-          t: "**Không dùng `activeDeadlineSeconds` để chặn init container treo** ở Deployment.",
-          why: "Deadline tính cả thời gian init container nhưng vẫn có hiệu lực sau khi init xong, nên giết cả pod đang chạy tốt. Kubernetes chỉ khuyên dùng nó cho Job.",
+          t: "**`activeDeadlineSeconds` chặn init container treo** nhưng Kubernetes chỉ khuyên dùng cho Job.",
+          why: "Deadline tính cả thời gian init container nhưng vẫn có hiệu lực sau khi init xong, nên giết cả pod đang chạy tốt (https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).",
         },
       ],
     },
@@ -115,7 +115,7 @@ BK.topic({
   tips: [
     {
       t: "Chọn theo vòng đời: việc chạy một lần trước app là init container; việc chạy suốt cạnh app là native sidecar.",
-      why: "Sidecar dùng để làm gì và khi nào nên dùng mesh: xem Sidecar & Service Mesh.",
+      why: "Sidecar dùng để làm gì và khi nào nên dùng mesh là câu hỏi kiến trúc riêng. Xem Sidecar & Service Mesh.",
     },
   ],
   cards: [
