@@ -239,6 +239,7 @@
     "content/topics/sd/supply-chain-security.js",
     "content/topics/sd/node-image-patching.js",
     "content/topics/sd/runtime-threat-detection.js",
+    "content/topics/sd/honeytoken-detection.js",
     "content/topics/sd/security-incident-response.js",
     "content/topics/sd/privacy-engineering.js",
     "content/topics/sd/cost-awareness.js",
