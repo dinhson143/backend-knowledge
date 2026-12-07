@@ -47,7 +47,7 @@ BK.topic({
       points: [
         {
           t: "**Vượt trần một lần gọi?** — job dài hơn 30 phút hoặc giữ kết nối lâu thì bỏ function.",
-          why: "Trần 30 phút áp cho mỗi lần gọi Lambda (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html). Việc dài vẫn dùng function được nếu chia bước. Xem Durable Execution.",
+          why: "Trần 30 phút áp cho mỗi lần gọi Lambda (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html). Việc dài vẫn dùng function được nếu chia bước có checkpoint; Lambda durable functions chạy được tới một năm (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html). Xem Durable Execution.",
         },
         {
           t: "**Có cần quyền host không?** — kernel module, container `privileged`, agent cấp OS thì chọn VM.",
@@ -70,7 +70,7 @@ BK.topic({
         rows: [
           {
             cells: ["Lambda", "Timeout mỗi lần gọi", "Mặc định 3 giây, tối đa 1.800 giây (30 phút)."],
-            why: "Lambda Managed Instances gọi async hoặc qua event source mapping cho tới 5.400 giây (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html).",
+            why: "Ngoại lệ duy nhất: function chạy trên Lambda Managed Instances, khi gọi async hoặc qua event source mapping (trừ Amazon MQ, DocumentDB), được tới 5.400 giây (90 phút) (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html).",
           },
           {
             cells: ["Lambda", "Payload gọi đồng bộ", "6 MB mỗi chiều request và response; gọi async 1 MB."],
@@ -78,7 +78,7 @@ BK.topic({
           },
           {
             cells: ["Lambda", "Concurrency mặc định", "1.000 execution đồng thời mỗi region, xin tăng được."],
-            why: "Quota tính chung cho mọi function trong account ở region đó (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Xem AWS Lambda & Serverless.",
+            why: "Quota tính chung cho mọi function trong account ở region đó. Account mới có thể bắt đầu với quota thấp hơn, AWS tự nâng theo mức dùng (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). Xem AWS Lambda & Serverless.",
           },
           {
             cells: ["Cloud Run service", "Timeout mỗi request", "Mặc định 5 phút, tối đa 60 phút."],
