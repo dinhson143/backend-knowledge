@@ -60,15 +60,15 @@ BK.topic({
           },
           {
             cells: ["`XACKDEL`, `XTRIM … ACKED`", "Ack kèm xoá, hoặc chỉ trim mục mọi group đã ack", "8.2"],
-            why: "`KEEPREF` (mặc định) giữ tham chiếu trong PEL, `DELREF` xoá khỏi mọi PEL, `ACKED` chỉ xoá mục mọi group đã ack (https://redis.io/docs/latest/develop/data-types/streams/).",
+            why: "`KEEPREF` (mặc định) giữ tham chiếu trong PEL, `DELREF` xoá khỏi mọi PEL, `ACKED` chỉ xoá mục mọi group đã ack (https://redis.io/docs/latest/commands/xackdel/).",
           },
           {
             cells: ["`XREADGROUP … CLAIM`", "Một lệnh vừa lấy message idle vừa đọc message mới", "8.4"],
-            why: "Message idle trả trước, lâu nhất trước, rồi mới tới message mới. Mỗi mục claim kèm idle ms và số lần đã giao (https://redis.io/docs/latest/commands/xreadgroup/).",
+            why: "Message idle trả trước (message đã `XNACK` đứng đầu, rồi idle lâu nhất), sau đó mới tới message mới. Mỗi mục claim kèm idle ms và số lần đã giao trước đó (https://redis.io/docs/latest/commands/xreadgroup/).",
           },
           {
             cells: ["`XNACK`", "Trả message về group ngay, không chờ hết idle", "8.8"],
-            why: "`SILENT` giảm số lần giao, `FAIL` giữ nguyên, `FATAL` đặt lên tối đa để đánh dấu message độc. Message nack được ưu tiên giao lại trước (https://redis.io/docs/latest/develop/data-types/streams/).",
+            why: "`SILENT` giảm số lần giao, `FAIL` giữ nguyên, `FATAL` đặt lên tối đa để đánh dấu message độc. Message nack được ưu tiên giao lại trước (https://redis.io/docs/latest/commands/xnack/).",
           },
         ],
       },

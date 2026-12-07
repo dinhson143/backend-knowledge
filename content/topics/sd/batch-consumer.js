@@ -96,7 +96,7 @@ BK.topic({
       points: [
         {
           t: "**Ack trước khi ghi** thì consumer chết giữa chừng làm mất cả lô.",
-          why: "Kafka mặc định `enable.auto.commit=true`, commit offset định kỳ ở nền (https://kafka.apache.org/44/configuration/consumer-configs/). Chu kỳ mặc định là `auto.commit.interval.ms` 5000 ms. Gom lô qua nhiều lần `poll()` mà để auto commit thì offset có thể được commit trước khi lô được ghi xong.",
+          why: "Kafka mặc định `enable.auto.commit=true`, commit offset định kỳ ở nền (https://kafka.apache.org/44/configuration/consumer-configs/). Chu kỳ mặc định là `auto.commit.interval.ms` 5000 ms. Auto commit coi bản ghi là đã tiêu thụ ngay khi `poll()` trả về, nên gom lô qua nhiều lần `poll()` thì offset có thể được commit trước khi lô ghi xong (https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html).",
         },
         {
           t: "**Ghi lại cả lô sau lỗi** làm trùng phần đã ghi; sink phải idempotent.",

@@ -34,7 +34,7 @@ BK.topic({
         },
         {
           t: "**Gia hạn khi job dài** — `ZADD sem XX CH <now+ttl> <token>` theo nhịp ngắn hơn ttl.",
-          why: "`XX` chỉ cập nhật member đã có, không thêm mới; `CH` làm lệnh trả số member bị đổi (https://redis.io/docs/latest/commands/zadd/). Trả 0 nghĩa là slot đã bị dọn: dừng job, hoặc biết rằng lúc này đang vượt N.",
+          why: "`XX` chỉ cập nhật member đã có, không thêm mới; `CH` làm lệnh trả số member bị đổi (https://redis.io/docs/latest/commands/zadd/). Trả 0 nghĩa là slot đã bị dọn: dừng job, hoặc biết rằng lúc này đang vượt N. Lấy `now` bằng `TIME` trong script như lúc chiếm, không lấy giờ worker.",
         },
         {
           t: "**Trả slot trong `finally`** — `ZREM sem <token>` khi job xong hoặc lỗi.",
