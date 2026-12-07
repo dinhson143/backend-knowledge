@@ -489,6 +489,7 @@
     "content/topics/code/code-testing-fundamentals.js",
     "content/topics/code/code-flaky-tests.js",
     "content/topics/code/code-advanced-testing.js",
+    "content/topics/code/code-fuzz-testing.js",
     "content/topics/code/code-testable-design.js",
     "content/topics/code/code-test-coverage.js",
     "content/topics/code/code-debugging.js",
