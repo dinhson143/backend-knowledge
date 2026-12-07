@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-graphs"],
   tldr: {
     t: "**Euler path** đi qua **mỗi cạnh đúng một lần**; quay về điểm đầu thì là Euler circuit. Kiểm điều kiện bậc, rồi **Hierholzer** dựng đường đi trong O(E).",
-    why: "cp-algorithms: graph vô hướng có Euler cycle khi và chỉ khi mọi đỉnh bậc chẵn, có Euler path không khép vòng khi và chỉ khi đúng hai đỉnh bậc lẻ (https://cp-algorithms.com/graph/euler_path.html). USACO Guide ghi thuật toán là Hierholzer, độ phức tạp O(E) cho cả graph vô hướng và có hướng (https://usaco.guide/adv/eulerian-tours).",
+    why: "cp-algorithms: graph vô hướng, liên thông sau khi bỏ đỉnh cô lập, có Euler cycle khi và chỉ khi mọi đỉnh bậc chẵn, có Euler path không khép vòng khi đúng hai đỉnh bậc lẻ (https://cp-algorithms.com/graph/euler_path.html). USACO Guide ghi thuật toán là Hierholzer, độ phức tạp O(E) cho cả graph vô hướng và có hướng (https://usaco.guide/adv/eulerian-tours).",
   },
   story: {
     problem: "Thử mọi thứ tự cạnh để tìm đường đi qua mỗi cạnh một lần tốn E!, không chạy nổi với vài chục cạnh.",

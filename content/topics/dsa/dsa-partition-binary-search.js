@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Lấy trái quá nhiều từ `a`** — `a[i−1] > b[j]` thì giảm `hi = i − 1`.",
-          why: "Phần tử trái của `a` lớn hơn phần tử phải của `b`, nên `a` phải góp ít hơn. Tăng `i` chỉ làm `a[i−1]` lớn thêm và `b[j]` nhỏ đi, sai nặng hơn.",
+          why: "Phần tử trái của `a` lớn hơn phần tử phải của `b`, nên `a` phải góp ít hơn. Tăng `i` thì `a[i−1]` không giảm và `b[j]` không tăng, nên điều kiện vẫn sai.",
         },
         {
           t: "**Lấy trái quá ít từ `a`** — `b[j−1] > a[i]` thì tăng `lo = i + 1`.",

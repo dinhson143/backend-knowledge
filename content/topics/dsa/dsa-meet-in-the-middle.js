@@ -10,7 +10,7 @@ BK.topic({
     why: "USACO Guide định nghĩa kỹ thuật là tính lời giải ngây thơ trên hai nửa, ghép bằng binary search, độ phức tạp O(N·2^(N/2)) (https://usaco.guide/gold/meet-in-the-middle). Với n = 40, mỗi nửa có 2²⁰ = 1.048.576 tổng, trong khi 2⁴⁰ vượt 10¹².",
   },
   story: {
-    problem: "Đề cho n ≤ 40 và hỏi về tập con: 2⁴⁰ tập con quá nhiều, còn DP theo tổng chết vì tổng tới 10⁹.",
+    problem: "Đề cho n ≤ 40 và hỏi về tập con: 2⁴⁰ tập con quá nhiều, còn DP theo tổng chết vì mỗi phần tử tới 10⁹.",
     idea: "Mỗi tập con là một tập con nửa trái ghép một tập con nửa phải; chỉ cần tìm nửa phải hợp với từng nửa trái.",
     tradeoff: "Phải giữ 2^(n/2) tổng trong bộ nhớ, và chỉ dùng được khi phép ghép hai nửa tra nhanh được.",
   },
@@ -34,7 +34,7 @@ BK.topic({
       points: [
         {
           t: "**Chia đôi** — Tách mảng thành `nums[:n//2]` và `nums[n//2:]`.",
-          why: "Chia đều để hai nửa cùng cỡ 2^(n/2). Chia lệch thì nửa lớn hơn quyết định chi phí, và với n = 40 lệch 4 phần tử đã tốn gấp 16 lần ở nửa đó.",
+          why: "Chia đều để hai nửa cùng cỡ 2^(n/2). Chia lệch thì nửa lớn hơn quyết định chi phí: với n = 40, chia 24/16 thì nửa lớn có 2²⁴ tổng, gấp 16 lần 2²⁰.",
         },
         {
           t: "**Liệt kê tổng mỗi nửa** — Sinh 2^(n/2) tổng tập con bằng cách nhân đôi danh sách theo từng phần tử.",
