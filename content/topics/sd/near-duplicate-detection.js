@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["MinHash + LSH", "Jaccard của hai tập shingle.", "K giá trị min-hash, chia thành band.", "Tìm mọi cặp vượt một ngưỡng Jaccard."],
-            why: "Xác suất hai tập có cùng min-hash đúng bằng Jaccard của chúng, nên tỉ lệ vị trí trùng trong chữ ký ước lượng Jaccard (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf). Elasticsearch có token filter `min_hash` cho đúng việc này (https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-minhash-tokenfilter.html).",
+            why: "Xác suất hai tập có cùng min-hash đúng bằng Jaccard của chúng, nên tỉ lệ vị trí trùng trong chữ ký ước lượng Jaccard (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf). Elasticsearch có token filter `min_hash` cho đúng việc này (https://www.elastic.co/docs/reference/text-analysis/analysis-minhash-tokenfilter).",
           },
           {
             cells: ["SimHash", "Độ giống của vector feature có trọng số.", "Một fingerprint f bit, thường 64.", "Kho rất lớn, cần chữ ký nhỏ."],
@@ -72,8 +72,8 @@ BK.topic({
           ["0,5", "Khoảng 0,47.", "Gần nửa số cặp ở giữa ngưỡng lọt vào."],
           ["0,6", "Khoảng 0,80.", "Đa số cặp dưới ngưỡng một chút vẫn lọt vào."],
           {
-            cells: ["0,8", "Khoảng 0,9996.", "Chỉ khoảng 1/3000 cặp đủ giống bị bỏ sót."],
-            why: "Một band trùng hết với xác suất 0,8^5 ≈ 0,328; cả 20 band đều khác với xác suất (1 − 0,328)^20 ≈ 0,00035. Đổi sang 10 band 10 giá trị thì giảm false positive nhưng tăng false negative (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf).",
+            cells: ["0,8", "Khoảng 0,9996.", "Chỉ khoảng 1/2800 cặp đủ giống bị bỏ sót."],
+            why: "Một band trùng hết với xác suất 0,8^5 ≈ 0,328; cả 20 band đều khác với xác suất (1 − 0,328)^20 ≈ 0,00036. Đổi sang 10 band 10 giá trị thì giảm false positive nhưng tăng false negative (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf).",
           },
         ],
       },
