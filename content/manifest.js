@@ -519,6 +519,7 @@
     "content/topics/code/code-clean-naming.js",
     "content/topics/code/code-error-handling.js",
     "content/topics/code/code-defensive-validation.js",
+    "content/topics/code/code-design-by-contract.js",
     "content/topics/code/code-null-option-result.js",
     "content/topics/code/code-time-zones.js",
     "content/topics/code/code-immutability.js",
