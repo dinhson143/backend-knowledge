@@ -22,9 +22,9 @@ window.ROADMAP = [
   { id: "s1", title: "Nền móng", goal: "Học xong bạn trình bày được một bài theo khung 6 bước và chọn giao thức, API, database cho bài đơn giản.",
     parts: [
       { id: "s1.frame", title: "Khung trả lời", topics: ["delivery", "numbers", "capacity-estimation"] },
-      { id: "s1.io", title: "Networking & API", topics: ["networking", "api-design", "serialization-payload", "lb-gateway-cdn", "cdn-push-pull", "forward-reverse-proxy", "auth", "authz-models", "rate-limiting", "webrtc"] },
+      { id: "s1.io", title: "Networking & API", topics: ["networking", "api-design", "batch-bulk-api", "serialization-payload", "lb-gateway-cdn", "cdn-push-pull", "edge-compute", "forward-reverse-proxy", "auth", "authz-models", "rate-limiting", "webrtc"] },
       { id: "s1.data", title: "Database", topics: ["data-modeling", "core-db", "indexing", "db-isolation-anomalies", "nosql-data-modeling"] },
-      { id: "s1.scale", title: "Scalability & Availability", topics: ["latency-throughput", "queueing-utilization", "horizontal-scaling", "scale-cube", "universal-scalability-law", "availability-redundancy"] },
+      { id: "s1.scale", title: "Scalability & Availability", topics: ["latency-throughput", "queueing-utilization", "horizontal-scaling", "performance-scalability-elasticity", "scale-cube", "universal-scalability-law", "availability-redundancy"] },
       { id: "s1.db-deep", title: "Đào sâu: Database Internals", optional: true, topics: ["db-query-tuning", "db-join-algorithms", "db-sql-handwriting", "storage-engines", "db-mvcc", "postgresql"] },
     ] },
   { id: "s2", title: "Scale dữ liệu", goal: "Học xong bạn biết khi nào một database không đủ, mở rộng bằng cache, shard, replica và nói rõ consistency model.",
