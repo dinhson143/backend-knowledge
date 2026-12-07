@@ -233,15 +233,15 @@ BK.topic({
       points: [
         {
           t: "**Composite phải chặn vòng**: nhóm chứa tổ tiên của nó thì phép đệ quy không dừng.",
-          why: "Kiểm tra trong `add()`: phần tử thêm vào không được chứa nhóm hiện tại. Cây sâu tới hàng nghìn tầng thì đệ quy Python chạm giới hạn mặc định của `sys.getrecursionlimit()`, nên cần duyệt bằng stack.",
+          why: "Kiểm tra trong `add()`: phần tử thêm vào không được chứa nhóm hiện tại. Cây rất sâu thì đệ quy chạm giới hạn `sys.getrecursionlimit()` và ném `RecursionError` (https://docs.python.org/3/library/sys.html#sys.setrecursionlimit), nên cần duyệt bằng stack.",
         },
         {
           t: "**Method chỉ nhóm mới có** như `add()` là chỗ chọn: để ở interface chung hay chỉ ở nhóm.",
           why: "Để ở interface chung thì client đối xử đồng nhất nhưng lá phải ném lỗi khi bị `add()`. Để ở nhóm thì an toàn kiểu hơn nhưng client phải biết đang cầm nhóm. Ví dụ trên chọn cách thứ hai.",
         },
         {
-          t: "**Object adapter giữ SDK bằng composition**; class adapter kế thừa cả hai interface.",
-          why: "refactoring.guru ghi class adapter cần ngôn ngữ có đa kế thừa (https://refactoring.guru/design-patterns/adapter). Object adapter thay được SDK lúc runtime và không lộ method của SDK ra caller.",
+          t: "**Object adapter giữ SDK bằng composition**; class adapter kế thừa cả interface đích lẫn class SDK.",
+          why: "Class adapter cần đa kế thừa; Python có (https://docs.python.org/3/tutorial/classes.html#multiple-inheritance) nhưng adapter khi đó lộ mọi method của SDK ra caller. Object adapter thay được SDK lúc runtime và chỉ lộ interface của mình.",
         },
         {
           t: "**Adapter dịch cả lỗi và đơn vị**, không chỉ tên method.",

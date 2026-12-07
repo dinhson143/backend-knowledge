@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Abstract Factory", "Tạo một họ object phải đi cùng nhau.", "Thêm một factory mới tạo đủ cả họ."],
-        why: "Client chỉ cầm một factory nên không trộn được nút giao diện sáng với hộp thoại giao diện tối (https://refactoring.guru/design-patterns/abstract-factory). Thêm một loại sản phẩm vào họ thì phải sửa mọi factory.",
+        why: "Client chỉ cầm một factory nên không trộn được nút giao diện sáng với hộp thoại giao diện tối (https://refactoring.guru/design-patterns/abstract-factory).",
       },
       {
         cells: ["Builder", "Object nhiều tham số tuỳ chọn, cần kiểm tra chéo.", "Thêm method set có tên vào builder."],
@@ -285,11 +285,11 @@ BK.topic({
         },
         {
           t: "**Python thường không cần Builder**: keyword argument có giá trị mặc định đã đặt tên từng tham số.",
-          why: "`HttpRequest(url='/a', timeout_s=2)` đã tránh truyền nhầm vị trí. Builder đáng giá khi dựng từng bước qua nhiều chỗ, hoặc khi luật chéo giữa field cần một điểm kiểm tra.",
+          why: "`HttpRequest(url='/a', timeout_s=2)` đã tránh truyền nhầm vị trí. Hello Interview cũng ghi Builder ít gặp trong Python vì dataclass hay keyword argument thường hợp hơn (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns).",
         },
         {
           t: "**Singleton là global state** có tên đẹp: phụ thuộc ẩn, rò state giữa các test.",
-          why: "Code gọi `Settings.instance()` không khai báo phụ thuộc trong chữ ký, nên test không thay được. refactoring.guru cũng ghi Singleton khó unit test (https://refactoring.guru/design-patterns/singleton).",
+          why: "Code gọi `Settings.instance()` không khai báo phụ thuộc trong chữ ký, nên test không thay được.",
         },
         {
           t: "**Cần đúng một instance thì tạo nó ở chỗ wiring** rồi truyền vào; đó là DI, không phải Singleton.",

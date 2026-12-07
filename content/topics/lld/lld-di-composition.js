@@ -24,7 +24,7 @@ BK.topic({
       ["Đổi hành vi lúc runtime", "Không: lớp cha chốt lúc định nghĩa class.", "Có: truyền object khác vào constructor."],
       {
         cells: ["Phụ thuộc vào chi tiết bên trong", "Lớp con dựa vào cách lớp cha tự gọi method của nó.", "Chỉ dựa vào interface công khai của phần được ghép."],
-        why: "Gọi là fragile base class: lớp cha đổi cách cài đặt mà không đổi interface vẫn làm lớp con sai. Phần code dưới có ví dụ chạy được với `list` của Python.",
+        why: "Gọi là fragile base class: lớp cha đổi cách cài đặt mà không đổi interface vẫn làm lớp con sai. Phần code dưới có ví dụ chạy được với `list` của CPython.",
       },
       ["Test", "Phải dựng cả cây kế thừa thật.", "Truyền fake cho từng phần."],
       {
@@ -36,7 +36,7 @@ BK.topic({
   sections: [
     {
       title: "Code: lớp cha mong manh (Python 3.8+)",
-      intro: "Lớp con chỉ override `append` và tin rằng `extend` sẽ gọi `append`. Trong CPython điều đó không đúng.",
+      intro: "Lớp con chỉ override `append` và tin rằng `extend` sẽ gọi `append`. CPython hiện không làm vậy, và docs Python không hứa cách nào.",
       code: {
         lang: "python",
         lines: [
@@ -154,7 +154,7 @@ BK.topic({
           "    xs = CountingList()",
           "    xs.append(1)",
           "    xs.extend([2, 3])",
-          ["    assert len(xs) == 3 and xs.added == 1", "`list.extend` không gọi `append` của lớp con: đếm thiếu 2."],
+          ["    assert len(xs) == 3 and xs.added == 1", "Hành vi CPython hiện tại, không phải đảm bảo ngôn ngữ: `list.extend` không gọi `append` của lớp con, đếm thiếu 2."],
           "    bag = CountingBag()",
           "    bag.append(1)",
           "    bag.extend([2, 3])",
@@ -244,7 +244,7 @@ BK.topic({
   cards: [
     [
       "Vì sao `CountingList` đếm thiếu sau `extend`?",
-      "Lớp con tin `extend` gọi `append`, nhưng `list` của CPython không làm vậy; kế thừa buộc lớp con dựa vào chi tiết cài đặt của cha.",
+      "Lớp con tin `extend` gọi `append`, nhưng CPython hiện không làm vậy và docs không hứa; lớp con đã dựa vào chi tiết cài đặt của cha.",
     ],
     [
       "Vì sao composition root nên là chỗ duy nhất biết class cụ thể?",
@@ -252,7 +252,7 @@ BK.topic({
     ],
     [
       "Vì sao cây exception vẫn hợp với kế thừa?",
-      "`TimeoutError` là một `OSError` thật: mọi chỗ bắt lớp cha vẫn đúng với lớp con, nên kế thừa giữ được hợp đồng.",
+      "`TimeoutError` là lớp con của `OSError` (https://docs.python.org/3/library/exceptions.html#exception-hierarchy): mọi chỗ bắt lớp cha vẫn đúng với lớp con, nên kế thừa giữ được hợp đồng.",
     ],
   ],
 });
