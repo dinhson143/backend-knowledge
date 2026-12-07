@@ -70,12 +70,12 @@ BK.topic({
             why: "Giá trị mặc định 1 s hay 30 s làm test nhánh timeout chậm theo; tham số hoá cho test kiểm nhánh đó mà không chờ (suy luận). `asyncio.timeout` có từ 3.11 (https://docs.python.org/3/library/asyncio-task.html).",
           },
           {
-            cells: ["Từng test", "Bọc thân test bằng `async with asyncio.timeout(2)`", "Test đỏ với `TimeoutError`, test khác vẫn chạy"],
+            cells: ["Thân test","Bọc thân test bằng `async with asyncio.timeout(2)`", "Test đỏ với `TimeoutError`, test khác vẫn chạy"],
             why: "Hết hạn thì task bị huỷ và `TimeoutError` ra khỏi khối (https://docs.python.org/3/library/asyncio-task.html). Chỉ huỷ được ở `await`; hàm blocking thì không, xem asyncio Pitfalls & Debug Mode.",
           },
           {
-            cells: ["Cả lần chạy", "pytest-timeout: `--timeout=300` hoặc `@pytest.mark.timeout(60)`", "Method `thread` giết cả process, teardown không chạy"],
-            why: "Method `signal` cần SIGALRM và chỉ làm hỏng test đó; không có SIGALRM thì dùng `thread` (https://pypi.org/project/pytest-timeout/). Windows không có SIGALRM nên rơi vào `thread` (suy luận). `0` tắt timeout.",
+            cells: ["Lưới ngoài loop", "pytest-timeout: `--timeout=300` hoặc `@pytest.mark.timeout(60)`, tính cho từng test", "`signal`: chỉ test đó đỏ; `thread`: giết cả process"],
+            why: "Lớp này bắt cả code blocking mà `asyncio.timeout` không cắt được. Method `signal` cần SIGALRM; không có thì dùng `thread`, teardown không chạy (https://pypi.org/project/pytest-timeout/). Windows không có SIGALRM nên rơi vào `thread` (suy luận). Hạn cho cả lần chạy là `--session-timeout`.",
           },
         ],
       },
@@ -159,7 +159,7 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Test chậm thì bật `asyncio_debug = true`**: debug mode báo callback chạy lâu và coroutine chưa được await.",
+      t: "**Test chậm thì bật `asyncio_debug = true`**: debug mode log callback chạy quá 100 ms và chỉ chỗ tạo coroutine chưa await.",
       why: "Tuỳ chọn này bật asyncio debug mode cho loop mặc định của test và fixture, tắt sẵn (https://pytest-asyncio.readthedocs.io/en/stable/reference/configuration.html, https://docs.python.org/3/library/asyncio-dev.html). Chi tiết debug mode: xem asyncio Pitfalls & Debug Mode.",
     },
   ],
