@@ -114,7 +114,7 @@ BK.topic({
       ],
     },
     {
-      title: "Ví dụ: firewall stateful cho web server (nft, chưa chạy)",
+      title: "Ví dụ: firewall stateful cho web server (nft)",
       code: {
         lang: "text",
         lines: [
@@ -123,6 +123,7 @@ BK.topic({
           ["        type filter hook input priority 0; policy drop;", "Mặc định drop mọi gói vào"],
           ["        ct state vmap { established : accept, related : accept, invalid : drop }", "Verdict map theo trạng thái conntrack"],
           ["        iifname lo accept", "Cho loopback"],
+          ["        icmpv6 type { nd-neighbor-solicit, nd-router-advert, nd-neighbor-advert } accept", "Thiếu dòng này thì IPv6 mất kết nối"],
           ["        tcp dport { 22, 80, 443 } accept", "Set port, tra một lần"],
           "    }",
           "}",

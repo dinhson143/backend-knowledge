@@ -2,7 +2,7 @@ BK.topic({
   id: "net-quic-transport",
   track: "cs",
   section: "cs-net",
-  title: "QUIC: Connection ID, 0-RTT, Recovery",
+  title: "QUIC: connection ID, 0-RTT, recovery",
   goal: "Giải thích connection migration, rủi ro replay của 0-RTT và cách QUIC phát hiện mất gói",
   needs: ["net-udp", "net-http-versions", "net-tls"],
   tldr: {
@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Server HTTP có ba cách**: từ chối early data ở tầng TLS, hoãn xử lý tới khi handshake xong, hoặc trả **425 Too Early**.",
-          why: "RFC 8470 coi ba cách hiệu quả như nhau (https://www.rfc-editor.org/rfc/rfc8470#section-3). Tầng TLS chỉ nhận hết hoặc bỏ hết early data, nên chọn theo từng request phải dùng 425.",
+          why: "RFC 8470 coi ba cách hiệu quả như nhau (https://www.rfc-editor.org/rfc/rfc8470#section-3). Tầng TLS chỉ nhận hết hoặc bỏ hết early data; hoãn xử lý và 425 thì quyết được theo từng request.",
         },
         {
           t: "**Client chỉ gửi method an toàn** trong early data; nhận 425 thì MUST gửi lại sau handshake.",
