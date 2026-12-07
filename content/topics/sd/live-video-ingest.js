@@ -7,7 +7,7 @@ BK.topic({
   needs: ["lb-gateway-cdn", "net-udp"],
   tldr: {
     t: "**Live ingest** nhận luồng từ encoder qua RTMP (TCP), SRT (UDP có retransmit) hoặc WHIP (WebRTC), transcode thời gian thực rồi cắt segment. **Glass-to-glass latency**: tổng trễ từ camera tới màn hình người xem.",
-    why: "Khác VOD, live không có file gốc để làm lại: chặng nào chậm hơn thời gian thực thì trễ cộng dồn. Phần lớn trễ nằm ở chỗ phải chờ đủ một segment và chỗ player đứng lùi sau live edge. Ladder, playlist và cách player chọn bitrate (ABR) thuộc topic về adaptive bitrate streaming, không nhắc lại ở đây.",
+    why: "Khác VOD, live không có file gốc để làm lại: chặng nào chậm hơn thời gian thực thì trễ cộng dồn. Phần lớn trễ nằm ở chỗ phải chờ đủ một segment và chỗ player đứng lùi sau live edge. Ladder, playlist và cách player chọn bitrate (ABR): xem transcode & adaptive bitrate streaming.",
   },
   story: {
     problem: "Streamer phát RTMP qua Wi-Fi chập chờn; TCP chờ gửi lại gói mất nên hình đứng.",
@@ -30,11 +30,11 @@ BK.topic({
         },
         {
           t: "**Transcode thời gian thực** — decode rồi encode ra nhiều rendition, ép keyframe về cùng mốc.",
-          why: "Apple yêu cầu segment video bắt đầu bằng IDR và khuyên IDR mỗi 2 giây (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). FFmpeg ép keyframe đều bằng `-force_key_frames expr:gte(t,n_forced*2)` (https://ffmpeg.org/ffmpeg.html). Suy luận từ cơ chế: encoder chậm hơn thời gian thực thì hàng đợi khung hình dài ra và trễ tăng mãi.",
+          why: "Apple yêu cầu segment video bắt đầu bằng IDR và khuyên IDR mỗi 2 giây (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). FFmpeg ép keyframe đều bằng `-force_key_frames expr:gte(t,n_forced*N)`, với N là số giây; docs lấy ví dụ N = 5 (https://ffmpeg.org/ffmpeg.html). Suy luận từ cơ chế: encoder chậm hơn thời gian thực thì hàng đợi khung hình dài ra và trễ tăng mãi. Vì sao mọi rendition cần cùng mốc: xem transcode & adaptive bitrate streaming.",
         },
         {
           t: "**Packager cắt segment** — đóng gói fMP4 thành segment và partial segment, cập nhật playlist ở origin.",
-          why: "Apple khuyên segment 6 giây và bắt buộc fMP4 cho HEVC, AV1. LL-HLS: part target phải ít nhất bằng P95 RTT tới server, nên gấp ba P95 RTT, khuyên dùng 1 giây (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices).",
+          why: "LL-HLS: part target phải ít nhất bằng P95 RTT tới server, nên gấp ba P95 RTT, khuyên dùng 1 giây (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices).",
         },
         {
           t: "**CDN và player** — CDN phát segment; player bắt đầu cách live edge một khoảng hold back.",
@@ -109,7 +109,7 @@ BK.topic({
           },
           {
             cells: ["CDN tới player", "RTT và số lần hỏi playlist.", "Part target ít nhất bằng P95 RTT."],
-            why: "LL-HLS cho player giữ request playlist chờ phần mới và tải trước partial segment kế tiếp, nên bớt vòng hỏi lại (https://developer.apple.com/documentation/http-live-streaming/enabling-low-latency-http-live-streaming-hls).",
+            why: "Mỗi lần player hỏi lại playlist tốn ít nhất một RTT tới CDN, nên part ngắn hơn RTT thì player không theo kịp. Cách LL-HLS bớt vòng hỏi playlist: xem transcode & adaptive bitrate streaming.",
           },
         ],
       },
@@ -118,12 +118,8 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "**Keyframe từ encoder không đều**: packager không cắt được segment đúng nhịp.",
-          why: "Segment phải bắt đầu bằng IDR (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). Suy luận: keyframe không theo mốc cố định thì ranh giới segment lệch giữa các rendition, nên transcode ép keyframe về cùng mốc.",
-        },
-        {
           t: "**Latency SRT nhỏ hơn vài RTT**: gói mất không kịp gửi lại và bị bỏ.",
-          why: "Gói quá giờ phát bị TLPKTDROP bỏ qua và receiver giao tiếp gói sau (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md). Đổi lại, SRT giữ độ trễ end-to-end cố định (https://datatracker.ietf.org/doc/html/draft-sharabayko-srt).",
+          why: "Mỗi lần gửi lại tốn ít nhất một RTT: NAK về sender rồi gói mới quay lại. Đường có RTT lớn thì tăng latency bằng `SRTO_LATENCY`, option đặt cùng lúc giá trị bên nhận và bên gửi (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md).",
         },
         {
           t: "**Tối ưu ingest mà bỏ segment**: hold back của player mới là phần trễ lớn nhất.",
@@ -138,7 +134,5 @@ BK.topic({
   ],
   cards: [
     ["Vì sao SRT chạy trên UDP mà vẫn tin cậy?", "Thêm ARQ: receiver báo NAK, sender gửi lại trong cửa sổ latency; gói quá hạn thì bỏ để giữ trễ cố định."],
-    ["Segment 6 giây thì player HLS thường đứng lùi bao xa?", "`HOLD-BACK` mặc định ba target duration: khoảng 18 giây, chưa tính encode, đóng gói và mạng."],
-    ["Vì sao transcode live phải ép keyframe?", "Segment phải bắt đầu bằng IDR, và mọi rendition cần cắt cùng mốc để player đổi bậc liền mạch."],
-  ],
+    ["Segment 6 giây thì player HLS thường đứng lùi bao xa?", "`HOLD-BACK` mặc định ba target duration: khoảng 18 giây, chưa tính encode, đóng gói và mạng."],  ],
 });
