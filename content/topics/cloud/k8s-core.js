@@ -80,7 +80,7 @@ BK.topic({
         },
         {
           t: "**Sidecar** chạy cạnh app (proxy mesh, agent log); init container chạy xong trước khi app khởi động.",
-          why: "Cần chung vòng đời, chung `localhost` và volume với app. Sidecar khai báo đúng kiểu khởi động trước app và chạy tới khi pod tắt.",
+          why: "Cần chung vòng đời, chung `localhost` và volume với app. Sidecar khai báo đúng kiểu khởi động trước app và chạy tới khi pod tắt. Xem Init container và native sidecar.",
         },
         {
           t: "Pod **dùng một lần**: chết thì thay bằng pod mới. Gần như không tạo pod trực tiếp; dùng Deployment, Job, StatefulSet.",
