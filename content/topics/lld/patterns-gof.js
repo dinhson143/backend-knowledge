@@ -7,7 +7,7 @@ BK.topic({
   needs: ["solid"],
   tldr: {
     t: "Creational lo cách tạo object. Structural lo cách object nối nhau. Behavioral lo cách object giao tiếp và chia việc.",
-    why: "Ba nhóm khớp ba nguồn thay đổi: tạo, ghép, phối hợp. Biết vấn đề thuộc nhóm nào là thu hẹp được pattern. Bảng dưới chọn các pattern hay gặp trong LLD theo Hello Interview (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns).",
+    why: "Ba nhóm khớp ba nguồn thay đổi: tạo, ghép, phối hợp. Biết vấn đề thuộc nhóm nào là thu hẹp được pattern. Bảng dưới chọn các pattern hay gặp trong LLD theo Hello Interview (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns). Code chạy được cho Observer, Strategy, Chain of Responsibility, Template Method: xem Behavioral Pattern ở mức code.",
   },
   story: {
     problem: "Mỗi dev tự chế: chỗ `if/else` đổi thuật toán, chỗ cờ boolean, chỗ constructor 10 tham số.",
