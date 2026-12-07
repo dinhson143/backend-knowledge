@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Freshness", "Bản ghi mới nhất cũ bao lâu so với ngưỡng?", "dbt `warn_after`, `error_after`, `loaded_at_field`."],
-            why: "Có `loaded_at_field` thì dbt chạy `select max(...)`; không có thì dùng metadata của warehouse khi được. Từ dbt v2.0 lệnh là `dbt freshness`; `dbt source freshness` là lệnh cũ, chỉ kiểm source (https://docs.getdbt.com/reference/resource-properties/freshness). Xem Queue Monitoring & Consumer Lag SLO.",
+            why: "Có `loaded_at_field` thì dbt chạy `select max(...)`; không có thì dùng metadata của warehouse khi được. Tài liệu dbt v2.0 khuyên `dbt freshness`, kiểm cả source và model; `dbt source freshness` là lệnh cũ, chỉ kiểm source (https://docs.getdbt.com/reference/resource-properties/freshness). Xem Queue Monitoring & Consumer Lag SLO.",
           },
           {
             cells: ["Volume", "Số dòng có nằm trong khoảng thường thấy?", "Great Expectations `ExpectTableRowCountToBeBetween`."],
@@ -54,15 +54,15 @@ BK.topic({
         },
         {
           t: "**Build model** — ghi kết quả; schema được kiểm ngay lúc build nếu có contract.",
-          why: "Với contract enforced, dbt đưa tên cột, kiểu và constraint vào câu DDL gửi xuống data platform. Constraint nào được enforce thật tuỳ platform; nhiều cloud warehouse chỉ lưu constraint làm metadata (https://docs.getdbt.com/docs/mesh/govern/model-contracts).",
+          why: "Với contract enforced, dbt đưa tên cột, kiểu và constraint vào câu DDL gửi xuống data platform. Constraint nào được enforce thật tuỳ platform; trên nhiều platform `primary_key`, `foreign_key`, `unique` khai được nhưng chỉ là metadata (https://docs.getdbt.com/docs/mesh/govern/model-contracts).",
         },
         {
           t: "**Kiểm đầu ra** — chạy test null, unique, accepted values trên bảng vừa build.",
-          why: "`dbt build` chạy test ngay sau model của nó. Test của model upstream fail thì mọi model downstream bị SKIP, nên lỗi không lan tiếp (https://docs.getdbt.com/reference/commands/build).",
+          why: "`dbt build` chạy theo thứ tự DAG: test chạy khi model của nó build xong. Test của model upstream fail thì mọi model downstream bị SKIP, nên lỗi không lan tiếp (https://docs.getdbt.com/reference/commands/build).",
         },
         {
           t: "**Chặn hoặc báo** — lỗi mức `error` dừng nhánh downstream; mức `warn` vẫn chạy và báo.",
-          why: "dbt `severity` mặc định là `error`; `error_if` và `warn_if` mặc định `!=0` (https://docs.getdbt.com/reference/resource-configs/severity). GX có `severity` là `critical`, `warning`, `info`, mặc định `critical`; Checkpoint chạy Action như gửi Slack khi có Expectation fail (https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/create_a_checkpoint_with_actions).",
+          why: "dbt `severity` mặc định là `error`; `error_if` và `warn_if` mặc định `!=0` (https://docs.getdbt.com/reference/resource-configs/severity). GX có `severity` là `critical`, `warning`, `info`, mặc định `critical` (https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation). Checkpoint chạy Action như gửi Slack khi có Expectation fail (https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/create_a_checkpoint_with_actions).",
         },
       ],
     },
@@ -73,7 +73,7 @@ BK.topic({
         head: ["Phần", "Ghi gì"],
         rows: [
           {
-            cells: ["Fundamentals", "Version của contract, trạng thái, domain, data product, mục đích dùng."],
+            cells: ["Fundamentals", "Version của contract, trạng thái, domain, mục đích dùng."],
             why: "Ví dụ trong spec: `apiVersion: v3.2.0`, `kind: DataContract`, `version: 1.1.0`, `status: active`. `apiVersion` là version của chuẩn, `version` là version của chính contract (https://bitol-io.github.io/open-data-contract-standard/latest/fundamentals/).",
           },
           {
@@ -90,7 +90,7 @@ BK.topic({
           },
           {
             cells: ["Team, roles, support", "Thành viên và vai trò như owner, quyền truy cập, kênh hỗ trợ."],
-            why: "Team ghi thành viên và vai trò, ví dụ owner, data steward (https://bitol-io.github.io/open-data-contract-standard/latest/team/). ODCS thuộc LF AI & Data Foundation, giấy phép Apache 2.0, bản hiện hành v3.2.0 (https://bitol-io.github.io/open-data-contract-standard/latest/home/).",
+            why: "Team ghi thành viên và vai trò, ví dụ owner, data steward (https://bitol-io.github.io/open-data-contract-standard/latest/team/). Roles ghi các vai trò truy cập dataset và người duyệt (https://bitol-io.github.io/open-data-contract-standard/latest/roles/). ODCS thuộc LF AI & Data Foundation, giấy phép Apache 2.0, bản hiện hành v3.2.0 (https://bitol-io.github.io/open-data-contract-standard/latest/home/).",
           },
         ],
       },

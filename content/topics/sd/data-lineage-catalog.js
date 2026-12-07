@@ -136,7 +136,7 @@ BK.topic({
         },
         {
           t: "**Catalog** là chỗ tìm dataset: schema, owner, mô tả, lineage và tag ở cùng một nơi.",
-          why: "DataHub mô tả mình là metadata platform với discovery, governance và column-level lineage (https://github.com/datahub-project/datahub). OpenMetadata dùng lineage để truy vết và phân tích tác động (https://docs.open-metadata.org/latest/how-to-guides/data-lineage).",
+          why: "DataHub nêu discovery, governance và column-level lineage là các tính năng chính (https://github.com/datahub-project/datahub). OpenMetadata dùng lineage để truy vết và phân tích tác động (https://docs.open-metadata.org/latest/how-to-guides/data-lineage).",
         },
         {
           t: "**Không nhầm với lineage của Spark** hay service catalog: cùng tên, khác việc.",
