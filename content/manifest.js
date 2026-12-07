@@ -341,6 +341,7 @@
     "content/topics/cloud/devsecops-pipeline.js",
     "content/topics/cloud/vpc-network-cost.js",
     "content/topics/cloud/aws-security-groups-nacl.js",
+    "content/topics/cloud/aws-vpc-connectivity.js",
     "content/topics/cloud/iac-terraform.js",
     "content/topics/cloud/aws-shared-responsibility.js",
     "content/topics/cloud/aws-iam.js",
