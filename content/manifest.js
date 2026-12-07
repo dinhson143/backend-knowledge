@@ -442,6 +442,7 @@
     "content/topics/cs/conc-atomic-cas.js",
     "content/topics/cs/conc-memory-model.js",
     "content/topics/cs/conc-monitor-rwlock.js",
+    "content/topics/cs/conc-semaphore-condvar.js",
     "content/topics/cs/conc-thread-safe-collections.js",
     "content/topics/cs/conc-producer-consumer.js",
     "content/topics/cs/conc-barrier-latch.js",
