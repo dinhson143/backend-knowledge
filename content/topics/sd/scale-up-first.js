@@ -1,0 +1,105 @@
+BK.topic({
+  id: "scale-up-first",
+  track: "sd",
+  section: "sd-core",
+  title: "Khi nào Scale Up vẫn là đáp án",
+  goal: "Bảo vệ lựa chọn máy to hơn bằng trần đo được và cái giá phối hợp của scale out",
+  needs: ["horizontal-scaling", "universal-scalability-law"],
+  tldr: {
+    t: "**Scale up** vẫn đúng khi tải còn xa trần máy lớn nhất và phần khó chia là state, như database một primary. Scale out nâng trần nhưng thêm phối hợp và lỗi mạng.",
+    why: "Azure Well-Architected nói vertical scaling hợp với workload khó chia nhỏ hoặc kiến trúc không hỗ trợ horizontal scaling (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Cùng tài liệu đó ghi partitioning làm thiết kế phức tạp hơn và sinh skew, query xuyên partition.",
+  },
+  story: {
+    problem: "Database chạm 80% CPU; nhóm định shard ngay và mất nhiều tháng viết lại query, vận hành nhiều node.",
+    idea: "So tải dự kiến với trần máy lớn nhất; còn xa thì nâng máy, để dành shard cho lúc gần trần.",
+    tradeoff: "Một máy vẫn là SPOF, đổi cỡ máy cần dừng hoặc failover, và trần cứng sẽ tới.",
+  },
+  table: {
+    head: ["Dấu hiệu", "Vì sao scale up thắng"],
+    rows: [
+      {
+        cells: ["Tải dự kiến còn xa trần của máy lớn nhất.", "Thêm CPU, RAM không cần sửa code hay đổi mô hình dữ liệu."],
+        why: "Máy lớn nhất EC2 là `u7in-32tb.224xlarge`: 896 vCPU và 32.768 GiB RAM (https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html). Dòng `u-24tb1` cũ đã ngừng bán cho lần launch mới. Danh sách đổi theo thời gian, nên tra lại trước khi trích.",
+      },
+      {
+        cells: ["State khó chia: một primary ghi, transaction xuyên nhiều bảng.", "Một máy giữ transaction cục bộ, không cần shard key hay commit phân tán."],
+        why: "Azure Well-Architected nói workload có thành phần stateful thì vertical scaling có thể hợp hơn (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Chia ra cần shard key và xử lý query xuyên shard. Xem Sharding & Partitioning.",
+      },
+      {
+        cells: ["Chi phí phối hợp giữa node cao.", "Thêm node có lúc làm throughput giảm, còn máy to hơn tránh được phối hợp."],
+        why: "Trong USL, hệ số coherency β lớn làm đường throughput đi xuống khi thêm node. Azure cũng gọi contention và coherency là hai thứ giới hạn scale out (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out). Xem Universal Scalability Law (USL).",
+      },
+      {
+        cells: ["Code một luồng viết tốt đã đủ nhanh.", "Hệ phân tán có overhead riêng, cần nhiều core mới vượt được một luồng."],
+        why: "Bài COST (HotOS 2015) đo nhiều hệ xử lý dữ liệu song song cần tới hàng trăm core mới vượt một luồng viết tốt, có hệ không bao giờ vượt (https://www.usenix.org/conference/hotos15/workshop-program/presentation/mcsherry).",
+      },
+    ],
+  },
+  sections: [
+    {
+      title: "Cái giá của scale up",
+      table: {
+        head: ["Giới hạn", "Cách đỡ"],
+        rows: [
+          {
+            cells: ["Trần cứng: mọi tài nguyên có giới hạn trên.", "Lên kế hoạch partition trước khi chạm trần."],
+            why: "Azure viết: vượt scaling limit thì nên partition workload. Partition làm muộn khó hơn vì phải dời dữ liệu trong khi hệ vẫn chạy (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Xem Migrate dữ liệu sang kho mới.",
+          },
+          {
+            cells: ["Đổi cỡ EC2 phải dừng instance.", "Có standby để failover, hoặc chọn cửa sổ bảo trì."],
+            why: "AWS bắt stop instance trước khi đổi instance type; public IPv4 không phải Elastic IP sẽ đổi sau khi start lại (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html).",
+          },
+          {
+            cells: ["Một máy là SPOF.", "Thêm standby đồng bộ ở AZ khác."],
+            why: "RDS Multi-AZ giữ một standby đồng bộ ở AZ khác; standby này không phục vụ đọc nên không phải cách scale (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html). Xem High Availability & Redundancy.",
+          },
+          {
+            cells: ["Máy lớn tốn chi phí khi tải thấp.", "Scale out co giãn theo nhu cầu bằng máy nhỏ."],
+            why: "Azure ghi tradeoff: vertical scaling có thể tốn hơn vì cần tài nguyên lớn, còn horizontal scaling thêm bớt máy nhỏ theo nhu cầu (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Quyết định theo thứ tự",
+      intro: "Bốn bước; bước sau chỉ làm khi bước trước không gỡ được bottleneck.",
+      flow: true,
+      points: [
+        {
+          t: "**Tìm bottleneck** — đo xem tầng nào đầy trước khi thêm máy.",
+          why: "Azure nói database là bottleneck thì thêm web server không giúp gì; phần có state thường là thủ phạm (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out).",
+        },
+        {
+          t: "**Gỡ lãng phí** — sửa query chậm, thêm index, cache trước khi mua máy.",
+          why: "Suy luận: lãng phí theo cả lên máy to lẫn sang nhiều máy, nên gỡ trước rẻ hơn. Xem EXPLAIN & Query Tuning.",
+        },
+        {
+          t: "**Nâng máy kèm headroom** — chọn cỡ còn dư so với đỉnh dự kiến, có standby.",
+          why: "Azure khuyên giữ buffer cho đột biến ở cả vertical lẫn horizontal scaling (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Mức headroom: xem Queueing Theory: utilization & latency.",
+        },
+        {
+          t: "**Chuyển sang scale out** — khi đỉnh dự kiến gần trần máy lớn nhất hoặc cần chịu lỗi cả AZ.",
+          why: "Scale out qua nhiều AZ tăng cả throughput lẫn khả năng chịu lỗi zone (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out). Tầng app stateless thì scale out ngay từ đầu vì rẻ. Xem Horizontal Scaling & Stateless Service.",
+        },
+      ],
+    },
+  ],
+  points: [
+    {
+      t: "**Scale up hợp nhất cho tầng có state**; tầng app stateless gần như luôn scale out.",
+      why: "App stateless thêm máy sau load balancer là xong, còn database phải chia dữ liệu. Azure tách workload theo nhu cầu scale khác nhau (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out).",
+    },
+    {
+      t: "**Scale out kéo theo việc mới** — session ngoài máy, service discovery, lỗi mạng, autoscaling dao động.",
+      why: "Azure liệt kê các việc này khi thiết kế cho horizontal scaling, gồm bỏ session affinity và tránh flapping (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Xem Fallacies of Distributed Computing.",
+    },
+  ],
+  tips: [
+    "Bị hỏi \"sao không shard ngay\" thì đưa số: đỉnh dự kiến so với trần một máy, và mốc sẽ chuyển sang shard.",
+  ],
+  cards: [
+    ["Khi nào scale up database hợp lý hơn shard?", "Khi đỉnh dự kiến còn xa trần máy lớn nhất và dữ liệu cần transaction xuyên bảng."],
+    ["Đổi instance type EC2 có cần downtime không?", "Có: phải stop instance trước; giảm bằng cách failover sang standby."],
+    ["Bài COST đo điều gì?", "Cấu hình phần cứng một hệ phân tán cần để vượt một luồng viết tốt; nhiều hệ cần hàng trăm core."],
+  ],
+});

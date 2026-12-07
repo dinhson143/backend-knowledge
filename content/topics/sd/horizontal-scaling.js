@@ -34,6 +34,7 @@ BK.topic({
       },
       {
         cells: ["Chọn khi", "Database một node, tải còn vừa một máy.", "Tầng app, worker, mọi thứ stateless."],
+        why: "Database một primary khó chia, nên còn xa trần máy lớn nhất thì nâng máy rẻ công hơn shard. Xem Khi nào Scale Up vẫn là đáp án.",
       },
     ],
   },

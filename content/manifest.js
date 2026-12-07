@@ -69,6 +69,7 @@
     "content/topics/sd/latency-throughput.js",
     "content/topics/sd/queueing-utilization.js",
     "content/topics/sd/horizontal-scaling.js",
+    "content/topics/sd/scale-up-first.js",
     "content/topics/sd/scale-cube.js",
     "content/topics/sd/universal-scalability-law.js",
     "content/topics/sd/availability-redundancy.js",
