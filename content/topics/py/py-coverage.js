@@ -1,22 +1,21 @@
-// Khối code (D13) đã chạy bằng `python -I -m pytest -p no:cacheprovider --cov --cov-report=term-missing` trên CPython 3.14.6
-// (Windows) trong venv có pytest 9.2.0, pytest-cov 7.1.0, coverage 7.18.0. Output in ra lấy từ lần chạy đó.
-// Ranh giới: coverage không đo chất lượng test ở code-testing-fundamentals và code-advanced-testing (mutation testing);
-// viết test pytest ở py-pytest. Topic này chỉ giữ cách đo và cấu hình coverage cho Python.
+// Khối cấu hình (D13) đã parse bằng `tomllib` trên CPython 3.14.6; giá trị tuỳ chọn đối chiếu docs coverage.py và pytest-cov.
+// Ranh giới: line vs branch, cách đặt ngưỡng và diff coverage ở code-test-coverage; coverage không đo chất lượng test ở
+// code-advanced-testing (mutation testing); viết test pytest ở py-pytest. Topic này chỉ giữ cấu hình và bẫy riêng của Python.
 BK.topic({
   id: "py-coverage",
   track: "py",
   section: "py-tooling",
   title: "Coverage: coverage.py & pytest-cov",
-  goal: "Đo line và branch coverage bằng pytest-cov, đặt fail_under trong CI và đọc cột Missing",
-  needs: ["py-pytest"],
+  goal: "Cấu hình coverage.py trong pyproject, chạy qua pytest-cov và đo được cả subprocess",
+  needs: ["py-pytest", "code-test-coverage"],
   tldr: {
-    t: "**coverage.py** ghi dòng nào đã chạy khi test. Bật **branch coverage** để thấy nhánh `if` chưa đi qua. **`fail_under`** làm CI đỏ khi tổng dưới ngưỡng; pytest-cov gọi coverage.py qua cờ `--cov`.",
-    why: "Branch coverage so các bước nhảy có thể có, tìm bằng phân tích tĩnh, với bước nhảy đã thật sự chạy (https://coverage.readthedocs.io/en/latest/branch.html). `coverage report` thoát mã 2 khi tổng dưới `fail_under` (https://coverage.readthedocs.io/en/latest/config.html).",
+    t: "**coverage.py** đo, **pytest-cov** gọi nó qua cờ `--cov`; cấu hình nằm ở `[tool.coverage.*]` trong `pyproject.toml` hoặc `.coveragerc`. Test gọi subprocess cần **`patch = subprocess`**. Xem Test Coverage: line, branch & diff.",
+    why: "pytest-cov 7.0 bỏ hỗ trợ subprocess và chỉ sang tuỳ chọn `patch = subprocess` của coverage (https://pytest-cov.readthedocs.io/en/latest/subprocess-support.html). Tuỳ chọn `patch` có từ coverage 7.10 (https://coverage.readthedocs.io/en/latest/config.html).",
   },
   story: {
-    problem: "Line coverage báo 100%, nhưng chưa test nào gọi hàm tính phí với khách không phải member.",
-    idea: "Bật branch coverage: cột Missing chỉ ra `3->5`, tức `if` ở dòng 3 chưa từng đi thẳng xuống dòng 5.",
-    tradeoff: "Branch coverage cộng thêm nhánh vào mẫu số nên tỉ lệ thường thấp hơn; ngưỡng cũ có thể phải chỉnh.",
+    problem: "Test CLI gọi lệnh qua `subprocess.run` đều xanh, nhưng báo cáo coverage ghi module CLI gần như chưa chạy.",
+    idea: "Thêm `patch = subprocess` vào `[tool.coverage.run]`: mỗi process con ghi data file riêng, gộp lại trước khi báo cáo.",
+    tradeoff: "Có nhiều data file phải gộp, và process con bị kill vẫn mất số liệu.",
   },
   sections: [
     {
@@ -25,7 +24,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy test dưới coverage** — `coverage run -m pytest` hoặc `pytest --cov`; chỉ dòng chạy sau khi bộ đo bật mới được ghi.",
-          why: "Coverage chỉ ghi được dòng chạy sau khi nó bắt đầu đo. Hàm định nghĩa trước lúc đó thì dòng `def` không được tính, chỉ thân hàm được đo (https://coverage.readthedocs.io/en/latest/faq.html).",
+          why: "Hàm định nghĩa trước lúc coverage bắt đầu đo thì dòng `def` không được tính, chỉ thân hàm được đo (https://coverage.readthedocs.io/en/latest/faq.html).",
         },
         {
           t: "**Ghi data file** — kết quả nằm trong file `.coverage`; nhiều process thì mỗi process một file.",
@@ -37,11 +36,11 @@ BK.topic({
         },
         {
           t: "**Báo cáo** — `term-missing` in dòng và nhánh thiếu; `html`, `xml`, `json` cho người đọc và CI.",
-          why: "Tỉ lệ = (dòng đã chạy + nhánh đã đi) / (số statement + số nhánh) (https://coverage.readthedocs.io/en/latest/faq.html). `precision` mặc định 0 nên báo cáo hiện số làm tròn như `91%`.",
+          why: "`precision` mặc định 0 nên báo cáo hiện số làm tròn như `91%` (https://coverage.readthedocs.io/en/latest/config.html). Báo cáo JSON chứa đủ số liệu để tự tính lại tỉ lệ (https://coverage.readthedocs.io/en/latest/faq.html).",
         },
         {
           t: "**So với `fail_under`** — tổng dưới ngưỡng thì lệnh thoát mã khác 0, CI đỏ.",
-          why: "`fail_under` nhận số thực; `coverage report` thoát mã 2 khi không đạt (https://coverage.readthedocs.io/en/latest/config.html). Quan sát với pytest-cov 7.1.0: `fail_under` trong `pyproject.toml` cũng được áp, pytest thoát mã 1 và in `FAIL Required test coverage`.",
+          why: "Quan sát với pytest-cov 7.1.0: `fail_under` trong `pyproject.toml` cũng được áp, pytest thoát mã 1 và in `FAIL Required test coverage`. Chọn ngưỡng bao nhiêu: xem Test Coverage: line, branch & diff.",
         },
       ],
     },
@@ -60,7 +59,7 @@ BK.topic({
             why: "Đặt `source` còn giúp coverage báo cả file chưa từng chạy, tức module không test nào import (https://coverage.readthedocs.io/en/latest/source.html). `--cov=src` của pytest-cov ghi đè `source` (https://pytest-cov.readthedocs.io/en/latest/config.html).",
           },
           ["`omit`", "Bỏ file khớp pattern khỏi đo và báo cáo.", "Dùng cho migration, file sinh tự động."],
-          ["`fail_under = 90`", "Ngưỡng tổng tối thiểu, nhận số thực.", "Dưới ngưỡng thì lệnh báo cáo thoát lỗi."],
+          ["`fail_under = 90`", "Ngưỡng tổng tối thiểu, nhận số thực.", "`coverage report` thoát mã 2 khi dưới ngưỡng."],
           ["`show_missing`, `skip_covered`", "In số dòng thiếu; ẩn file đã 100%.", "Cả hai mặc định tắt."],
           {
             cells: ["`exclude_also`", "Thêm regex dòng không cần đo.", "Giữ mẫu mặc định như `pragma: no cover`."],
@@ -91,11 +90,11 @@ BK.topic({
       points: [
         {
           t: "**Test gọi subprocess** không được đo nếu thiếu `patch = subprocess` trong `[run]`.",
-          why: "pytest-cov 7.0 bỏ hỗ trợ subprocess và chỉ sang tuỳ chọn `patch = subprocess` của coverage; bật patch này thì `parallel = true` được đặt tự động (https://pytest-cov.readthedocs.io/en/latest/subprocess-support.html).",
+          why: "pytest-cov 7.0 bỏ hỗ trợ subprocess; bật patch này thì `parallel = true` được đặt tự động (https://pytest-cov.readthedocs.io/en/latest/subprocess-support.html). Patch còn bắt `os.system()`, họ `exec*` và `spawn*` (https://coverage.readthedocs.io/en/latest/subprocess.html).",
         },
         {
           t: "**Code dùng `multiprocessing`** cần `concurrency = multiprocessing` và process con phải thoát êm.",
-          why: "Process con bị kill thì data của nó không được ghi; đóng và `join` Pool trước khi thoát (https://coverage.readthedocs.io/en/latest/subprocess.html). `concurrency` mặc định là `thread`.",
+          why: "Process con không thoát êm thì data của nó không được ghi; với Pool, gọi `close()` rồi `join()` (https://coverage.readthedocs.io/en/latest/subprocess.html). `concurrency` mặc định là `thread`.",
         },
         {
           t: "**Vòng lặp luôn thoát bằng `break`** cần `# pragma: no branch` để không bị báo nhánh thiếu.",
@@ -105,68 +104,40 @@ BK.topic({
           t: "**Số liệu lạ sau khi sửa code** thường do data cũ; chạy `coverage erase` rồi đo lại.",
           why: "Data cũ có thể đánh dấu đã chạy cho dòng giờ không còn chạy được (https://coverage.readthedocs.io/en/latest/faq.html). pytest-cov xoá data cũ mỗi lần chạy trừ khi có `--cov-append`.",
         },
-        "**Coverage cao chưa chắc tốt**: test không `assert` vẫn tăng số. Xem Property, Mutation & Snapshot Test.",
       ],
     },
     {
-      title: "Ví dụ (1/3): pricing.py",
-      intro: "Ba file nằm chung một thư mục. Hai test đều truyền `member=True`, nên mọi dòng chạy nhưng một nhánh thì không.",
-      code: {
-        lang: "python",
-        lines: [
-          "def shipping_fee(total: int, member: bool) -> int:",
-          "    fee = 30",
-          ["    if member:", "Dòng 3: chưa test nào đi nhánh member=False."],
-          "        fee = 0",
-          "    if total >= 500:",
-          "        return 0",
-          "    return fee",
-        ],
-      },
-    },
-    {
-      title: "Ví dụ (2/3): test_pricing.py",
-      code: {
-        lang: "python",
-        lines: [
-          "from pricing import shipping_fee",
-          "",
-          "def test_member_small_order():",
-          "    assert shipping_fee(100, member=True) == 0",
-          "",
-          "def test_big_order():",
-          "    assert shipping_fee(600, member=True) == 0",
-        ],
-      },
-    },
-    {
-      title: "Ví dụ (3/3): pyproject.toml và kết quả",
+      title: "Ví dụ: pyproject.toml đo cả subprocess",
       code: {
         lang: "toml",
         lines: [
           "[tool.coverage.run]",
           "branch = true",
-          "source = [\".\"]",
-          "omit = [\"test_*.py\"]",
+          "source = [\"src\"]",
+          ["patch = [\"subprocess\"]", "Cần coverage 7.10 trở lên; tự bật `parallel`."],
+          "",
+          "[tool.coverage.paths]",
+          ["source = [\"src/\", \"/ci/build/*/src/\"]", "Khi combine, đường dẫn sau được quy về `src/`."],
           "",
           "[tool.coverage.report]",
           "show_missing = true",
           "fail_under = 90",
+          "exclude_also = [",
+          ["    \"if TYPE_CHECKING:\",", "Thêm vào mẫu mặc định, `# pragma: no cover` vẫn chạy."],
+          "    \"raise NotImplementedError\",",
+          "]",
           "",
-          "# $ python -I -m pytest -q -p no:cacheprovider --cov --cov-report=term-missing",
-          "# Name         Stmts   Miss Branch BrPart  Cover   Missing",
-          ["# pricing.py       7      0      4      1    91%   3->5", "Không thiếu dòng nào, nhưng thiếu nhánh 3→5: (7 + 3) / (7 + 4) = 90,91%."],
-          ["# Required test coverage of 90.0% reached. Total coverage: 90.91%", "Đặt `fail_under = 100` thì pytest in FAIL và thoát mã 1."],
+          "# $ pytest --cov --cov-report=term-missing",
         ],
       },
     },
   ],
   tips: [
-    "Bị hỏi \"đặt ngưỡng coverage bao nhiêu\": nói bật branch coverage, đặt sàn bằng `fail_under`, và nhìn cột Missing ở code mới.",
+    "Bị hỏi \"test CLI chạy subprocess mà coverage 0%\": nói pytest-cov 7 không tự đo nữa, bật `patch = subprocess` của coverage 7.10.",
   ],
   cards: [
-    ["Vì sao line coverage 100% vẫn sót nhánh?", "Mọi dòng đều chạy nhưng `if` chưa từng đi theo hướng còn lại; chỉ branch coverage báo `3->5` thiếu."],
-    ["coverage.py tính tỉ lệ khi bật branch thế nào?", "(dòng đã chạy + nhánh đã đi) chia (số statement + số nhánh)."],
+    ["`--cov=src` và `source` trong config, cái nào thắng?", "`--cov=src` ghi đè `source`; `--cov` không giá trị thì dùng `source` trong config."],
+    ["`exclude_lines` khác `exclude_also` thế nào?", "`exclude_lines` thay toàn bộ mẫu mặc định nên `# pragma: no cover` mất tác dụng; `exclude_also` chỉ thêm vào."],
     ["Test chạy subprocess mà coverage không thấy, sửa thế nào?", "Thêm `patch = subprocess` vào `[run]`; chế độ parallel tự bật và data được gộp bằng `coverage combine`."],
   ],
 });

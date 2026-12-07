@@ -108,7 +108,7 @@ BK.topic({
         },
         {
           t: "**`http.server` không dành cho production**, chỉ có kiểm tra bảo mật cơ bản.",
-          why: "Docs ghi rõ module này chỉ hiện thực các kiểm tra bảo mật cơ bản (https://docs.python.org/3/library/security_warnings.html). Dùng nó để chia sẻ file nhanh trong máy dev, đặt sau app server thật khi lên production.",
+          why: "Docs ghi rõ module này chỉ hiện thực các kiểm tra bảo mật cơ bản (https://docs.python.org/3/library/security_warnings.html). Chỉ dùng để chia sẻ file nhanh trên máy dev.",
         },
       ],
     },
@@ -180,7 +180,6 @@ BK.topic({
   ],
   tips: [
     "Bị hỏi \"có cách nào `eval` an toàn không\": trả lời không; xoá `__builtins__` vẫn bị vượt, nên đổi sang `json` hoặc parser riêng.",
-    "Code giải nén tar nên ghi rõ `filter=\"data\"` để chạy an toàn như nhau trên 3.12, 3.13 và 3.14.",
   ],
   cards: [
     ["Vì sao `eval(s, {\"__builtins__\": {}})` vẫn nguy hiểm?", "Code đi từ object có sẵn như `()` qua `__subclasses__()` tới class nhập module; docs nói đây không phải cơ chế bảo mật."],
