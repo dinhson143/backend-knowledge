@@ -262,6 +262,7 @@
     "content/topics/lld/lld-vending-machine.js",
     "content/topics/lld/lld-atm.js",
     "content/topics/lld/lld-board-games.js",
+    "content/topics/lld/lld-chess.js",
     "content/topics/lld/lld-library.js",
     "content/topics/lld/lld-amazon-locker.js",
     "content/topics/lld/lld-inventory.js",
