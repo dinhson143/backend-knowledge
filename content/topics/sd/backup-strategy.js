@@ -7,7 +7,7 @@ BK.topic({
   needs: ["multi-region"],
   tldr: {
     t: "**Backup strategy** trả lời: backup gì, bao lâu một lần theo **RPO**, giữ bao lâu, giữ ở đâu. Bản sao quan trọng phải **bất biến** và nằm ở account khác production.",
-    why: "AWS Well-Architected yêu cầu phân loại nguồn dữ liệu theo mức quan trọng rồi chọn backup hay tái tạo theo RPO (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html). Replication chép cả lệnh xoá nhầm và dữ liệu hỏng âm thầm nên không thay được backup. Xem Replication & Failover. Xem Silent Data Corruption & Scrubbing. Xem DR Drill & Backup Restore Test.",
+    why: "AWS Well-Architected yêu cầu phân loại nguồn dữ liệu theo mức quan trọng rồi chọn backup hay tái tạo theo RPO (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html). Replication chép cả lệnh xoá nhầm nên không thay được backup. Xem Replication & Failover. Xem Silent Data Corruption & Scrubbing. Xem DR Drill & Backup Restore Test.",
   },
   story: {
     problem: "Kẻ tấn công chiếm quyền admin production, mã hoá database rồi xoá luôn backup cùng account.",

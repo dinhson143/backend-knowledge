@@ -46,11 +46,11 @@ BK.topic({
         },
         {
           t: "**Kho tính lại và so** trước khi xác nhận ghi xong.",
-          why: "Lệch thì từ chối ghi, client gửi lại. Với multipart, S3 trả lỗi `BadDigest` khi checksum không khớp (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html). Xem Handling Large Blobs.",
+          why: "Lệch thì từ chối ghi, client gửi lại. Với multipart có full object checksum, S3 trả lỗi `BadDigest` khi không khớp (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html). Xem Handling Large Blobs.",
         },
         {
           t: "**Lưu checksum tách khỏi block dữ liệu** mà nó bảo vệ.",
-          why: "HDFS lưu checksum từng block trong file ẩn riêng cùng namespace (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html). ZFS lưu thuật toán checksum của block trong block pointer, là metadata trỏ tới block (https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Data%20Storage/Checksums.html). Checksum nằm cùng sector với dữ liệu thì có thể hỏng cùng lúc.",
+          why: "HDFS lưu checksum từng block trong file ẩn riêng cùng namespace (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html). Lưu riêng để một vùng đĩa hỏng không làm mất cả dữ liệu lẫn checksum của nó; đây là suy luận, HDFS không nêu lý do.",
         },
         {
           t: "**Kiểm khi đọc, lệch thì đọc bản sao khác** và sửa bản hỏng.",
@@ -92,8 +92,8 @@ BK.topic({
         head: ["Hệ thống", "Checksum", "Quét định kỳ"],
         rows: [
           {
-            cells: ["HDFS", "`CRC32C` mỗi 512 byte (`dfs.checksum.type`, `dfs.bytes-per-checksum`).", "Block scanner quét mỗi block ít nhất một lần mỗi 504 giờ."],
-            why: "`dfs.datanode.scan.period.hours` mặc định 504 (3 tuần); scanner đọc tối đa `dfs.block.scanner.volume.bytes.per.second`, mặc định 1048576 byte/giây mỗi volume, để không chiếm I/O của tải thật (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml).",
+            cells: ["HDFS", "`CRC32C` mỗi 512 byte (`dfs.checksum.type`, `dfs.bytes-per-checksum`).", "Block scanner quét mỗi block không quá một lần mỗi 504 giờ."],
+            why: "`dfs.datanode.scan.period.hours` mặc định 504 (3 tuần); scanner cố đọc theo `dfs.block.scanner.volume.bytes.per.second`, mặc định 1048576 byte/giây mỗi volume, để không chiếm I/O của tải thật (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml).",
           },
           {
             cells: ["ZFS", "Checksum mỗi block, `fletcher4` khi không dedup, `sha256` khi dedup.", "`zpool scrub` đọc và kiểm mọi block của pool."],
@@ -114,12 +114,12 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "**Replication không thay checksum**: replica chép nguyên dữ liệu đã hỏng từ primary.",
-          why: "Replica chỉ là bản sửa khi biết bản nào lành, và chỉ checksum hoặc so sánh mới cho biết điều đó. Xem Anti-entropy & read repair.",
+          t: "**Replication không thay checksum**: không có checksum thì không biết replica nào còn lành để sửa.",
+          why: "Suy luận từ cơ chế replication: dữ liệu ứng dụng ghi sai được chép sang mọi replica, nên chỉ backup cũ hoặc validation cứu được. Hỏng ở một đĩa thì replica khác còn lành nếu checksum chỉ ra được bản đó. Xem Anti-entropy & read repair.",
         },
         {
           t: "**Hỏng lan vào backup** nếu phát hiện chậm hơn thời gian giữ backup.",
-          why: "Google SRE: biết mất dữ liệu càng sớm thì khôi phục càng dễ và càng đủ (https://sre.google/sre-book/data-integrity/). Chu kỳ scrub phải ngắn hơn thời gian giữ bản backup cũ nhất; xem Backup Strategy & Immutable Backup.",
+          why: "Google SRE: biết mất dữ liệu càng sớm thì khôi phục càng dễ và càng đủ (https://sre.google/sre-book/data-integrity/). Suy ra: chu kỳ scrub nên ngắn hơn thời gian giữ bản backup cũ nhất, để còn bản lành khi phát hiện. Xem Backup Strategy & Immutable Backup.",
         },
         {
           t: "**Validator quá chặt bị tắt**: chỉ kiểm invariant mà vi phạm sẽ gây hại thật cho user.",
@@ -129,11 +129,11 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Được hỏi kho bền thế nào: nói checksum đầu cuối, scrub nền, sửa từ replica, chu kỳ scrub ngắn hơn hạn giữ backup.", why: "Scrub cần throttle để không chiếm I/O của tải thật, như block scanner của HDFS." },
+    { t: "Được hỏi kho bền thế nào: nói checksum đầu cuối, scrub nền, sửa từ replica, chu kỳ scrub ngắn hơn hạn giữ backup.", why: "Scrub cần throttle để không chiếm I/O của tải thật, như block scanner của HDFS. Mốc scrub so với hạn giữ backup là suy luận từ chương Data Integrity của Google SRE." },
   ],
   cards: [
-    ["Scrub khác resilver thế nào?", "Resilver chỉ đọc dữ liệu đã biết là cũ sau khi thay đĩa; scrub đọc mọi block để tìm lỗi âm thầm."],
+    ["Vì sao cần scrub khi đã kiểm checksum lúc đọc?", "Dữ liệu ít đọc có thể hỏng lâu không ai biết; scrub đọc mọi block, kể cả block không ai đọc."],
     ["Vì sao checksum phải tính ở client?", "Để bắt cả lỗi trên mạng và ở server; checksum tính tại đĩa không thấy hỏng xảy ra trước đó."],
-    ["Checksum đúng có nghĩa dữ liệu đúng không?", "Không. Nó chỉ chứng minh byte giống lúc ghi; dữ liệu sai do bug cần validation theo invariant nghiệp vụ."],
+    ["Vì sao checksum khớp chưa chứng minh dữ liệu đúng?", "Nó chỉ chứng minh byte giống lúc ghi; dữ liệu sai do bug cần validation theo invariant nghiệp vụ."],
   ],
 });
