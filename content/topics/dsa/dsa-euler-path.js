@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-graphs"],
   tldr: {
     t: "**Euler path** đi qua **mỗi cạnh đúng một lần**; quay về điểm đầu thì là Euler circuit. Kiểm điều kiện bậc, rồi **Hierholzer** dựng đường đi trong O(E).",
-    why: "cp-algorithms: graph vô hướng có Euler cycle khi và chỉ khi mọi đỉnh bậc chẵn, có Euler path khi và chỉ khi đúng hai đỉnh bậc lẻ (https://cp-algorithms.com/graph/euler_path.html). USACO Guide ghi thuật toán là Hierholzer, độ phức tạp O(E) cho cả graph vô hướng và có hướng (https://usaco.guide/adv/eulerian-tours).",
+    why: "cp-algorithms: graph vô hướng có Euler cycle khi và chỉ khi mọi đỉnh bậc chẵn, có Euler path không khép vòng khi và chỉ khi đúng hai đỉnh bậc lẻ (https://cp-algorithms.com/graph/euler_path.html). USACO Guide ghi thuật toán là Hierholzer, độ phức tạp O(E) cho cả graph vô hướng và có hướng (https://usaco.guide/adv/eulerian-tours).",
   },
   story: {
     problem: "Thử mọi thứ tự cạnh để tìm đường đi qua mỗi cạnh một lần tốn E!, không chạy nổi với vài chục cạnh.",
@@ -23,10 +23,10 @@ BK.topic({
       },
       {
         cells: ["Có hướng", "Mọi đỉnh có in-degree bằng out-degree", "Một đỉnh đầu ra hơn vào 1, một đỉnh cuối vào hơn ra 1"],
-        why: "USACO Guide ghi: tối đa một đỉnh có out − in = 1 và tối đa một đỉnh có in − out = 1. Các đỉnh còn lại in bằng out và các cạnh phải liên thông là phần suy luận; code dưới kiểm cả hai bằng brute force.",
+        why: "Theo USACO Guide, tối đa một đỉnh có out − in = 1 và tối đa một đỉnh có in − out = 1. Các đỉnh còn lại in bằng out và các cạnh phải liên thông là phần suy luận; code dưới kiểm cả hai bằng brute force.",
       },
       {
-        cells: ["Cả hai", "Mọi cạnh nằm trong một thành phần liên thông", "Như cột bên"],
+        cells: ["Cả hai", "Mọi cạnh nằm trong một thành phần liên thông", "Mọi cạnh nằm trong một thành phần liên thông"],
         why: "Đủ điều kiện bậc mà cạnh nằm ở hai thành phần rời thì vẫn không đi được. cp-algorithms kiểm sau khi chạy: còn cạnh chưa đi là graph không liên thông.",
       },
     ],
@@ -160,7 +160,7 @@ BK.topic({
     "Nghe dùng hết vé, đi mỗi đường đúng một lần, ghép mảnh chồng nhau: nghĩ Euler path, không phải backtracking.",
   ],
   cards: [
-    ["Graph vô hướng có Euler path khi nào?", "Khi các cạnh liên thông và có đúng 0 hoặc 2 đỉnh bậc lẻ; 0 đỉnh lẻ thì có cả Euler circuit."],
+    ["Graph vô hướng có Euler path khi nào?", "Khi các cạnh liên thông và có 0 hoặc 2 đỉnh bậc lẻ; 0 đỉnh lẻ thì đường đi khép thành Euler circuit."],
     ["Vì sao Hierholzer ghi đỉnh lúc rời rồi đảo ngược?", "Đỉnh kẹt là điểm cuối của đoạn đang đi; ghi lúc rời làm các vòng phụ tự chèn đúng chỗ."],
   ],
 });

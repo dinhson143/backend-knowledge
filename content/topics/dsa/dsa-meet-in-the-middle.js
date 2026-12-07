@@ -42,7 +42,7 @@ BK.topic({
         },
         {
           t: "**Sort một nửa** — Sort danh sách tổng của nửa phải.",
-          why: "Sort 2^(n/2) số tốn O(2^(n/2)·n/2), là phần lớn nhất của độ phức tạp O(n·2^(n/2)).",
+          why: "Sort 2^(n/2) số tốn O(2^(n/2)·n/2), cùng bậc với bước tra kế tiếp; cộng lại ra O(n·2^(n/2)).",
         },
         {
           t: "**Tra phần bù** — Với mỗi tổng `s` nửa trái, binary search `goal − s` trong nửa phải.",

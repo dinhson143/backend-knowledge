@@ -10,7 +10,7 @@ BK.topic({
     why: "Không gộp hai mảng nên không tốn O(m + n). Chỉ `i` là ẩn, `j` suy ra từ `i`, nên binary search trên `i` trong `[0, m]` tốn khoảng log₂(m + 1) vòng. Khuôn chung là tìm điểm chuyển của một điều kiện đơn điệu, như cp-algorithms mô tả (https://cp-algorithms.com/num_methods/binary_search.html).",
   },
   story: {
-    problem: "Gộp hai mảng đã sắp rồi lấy phần tử giữa tốn O(m + n), dù hai mảng đã sắp sẵn.",
+    problem: "Gộp hai mảng đã sắp rồi lấy phần tử giữa tốn O(m + n), chưa tận dụng thứ tự sẵn có.",
     idea: "Median chỉ cần biết ranh giới nửa trái; ranh giới đó xác định bởi một vị trí cắt trên mảng ngắn.",
     tradeoff: "Code ngắn nhưng nhiều biên: mảng rỗng, cắt ở đầu hoặc cuối, tổng lẻ hay chẵn.",
   },
