@@ -79,7 +79,7 @@ BK.topic({
       },
     },
     {
-      title: "Bước 4: Implementation (Python 3.12+)",
+      title: "Bước 4: Implementation (Python 3.9+)",
       intro: "Code đủ ba state, chuỗi cassette, hoàn tiền khi kẹt và test bằng `assert`; chạy được bằng `python -I`.",
       code: {
         lang: "python",

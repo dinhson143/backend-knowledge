@@ -7,7 +7,7 @@ BK.topic({
   needs: ["patterns-gof"],
   tldr: {
     t: "**Behavioral pattern** (pattern hành vi) chia việc giữa các object. Bốn pattern khác nhau ở **ai quyết định** gọi code nào: subject, client, chuỗi handler hay lớp cha.",
-    why: "Design Patterns (GoF) đã liệt kê pattern theo nhóm; topic này viết code chạy được bằng `python -I` (Python 3.12+) cho bốn pattern hay xuất hiện trong lời giải LLD. Hello Interview mô tả Observer là cho object đăng ký sự kiện và được báo khi có chuyện xảy ra (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns).",
+    why: "Design Patterns (GoF) đã liệt kê pattern theo nhóm; topic này viết code chạy được bằng `python -I` (Python 3.9+) cho bốn pattern hay xuất hiện trong lời giải LLD. Hello Interview mô tả Observer là cho object đăng ký sự kiện và được báo khi có chuyện xảy ra (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns).",
   },
   story: {
     problem: "Một method `checkout` vừa tính giá theo loại khách, vừa kiểm quyền, vừa gửi mail: thêm một yêu cầu là sửa cả khối.",
@@ -245,8 +245,8 @@ BK.topic({
       why: "Strategy đổi được lúc runtime và ghép nhiều strategy độc lập. Template Method cố định lúc định nghĩa class, mỗi tổ hợp bước cần một lớp con. Hai bước đổi độc lập, mỗi bước ba cách, là chín lớp con hoặc sáu strategy.",
     },
     {
-      t: "**Chain of Responsibility hay Decorator**: handler được phép dừng request; decorator luôn gọi object bọc bên trong.",
-      why: "Cấu trúc hai pattern giống nhau: object giữ reference tới object kế. Decorator thêm hành vi quanh lời gọi, như log hay đo thời gian, rồi luôn chuyển tiếp. Handler có thể trả lời sớm như Auth trả 401.",
+      t: "**Chain of Responsibility hay Decorator**: handler quyết request dừng ở bước nào; decorator thêm hành vi quanh lời gọi.",
+      why: "Cấu trúc giống nhau, khác ở ý định. Handler có thể từ chối thay cả chuỗi như Auth trả 401; decorator giữ nghĩa lời gọi, kể cả cache trả sớm. Bảng Decorator, Proxy, Adapter, Facade: xem Decorator và Facade có code.",
     },
   ],
   tips: [

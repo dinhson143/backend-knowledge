@@ -28,11 +28,11 @@ BK.topic({
           },
           {
             cells: ["Ván kết thúc khi nào?", "Chiếu hết thì thắng; hết nước mà không bị chiếu thì hoà pat."],
-            why: "FIDE định nghĩa mục tiêu là đặt vua đối phương bị tấn công sao cho đối phương không còn nước hợp lệ; hết nước hợp lệ mà vua không bị chiếu là hoà.",
+            why: "FIDE định nghĩa mục tiêu là tấn công vua đối phương sao cho đối phương hết nước hợp lệ (Điều 1.4). Hết nước hợp lệ mà vua không bị chiếu là hoà (Điều 5.2.1).",
           },
           {
             cells: ["Ngoài phạm vi", "Nhập thành, bắt tốt qua đường, phong cấp, đồng hồ, luật hoà theo số nước."],
-            why: "Ba luật đặc biệt đều cần thêm state (quân đã đi chưa, nước vừa đi) nên để sang bước mở rộng. Nói rõ ngay đầu để interviewer biết bạn biết chúng tồn tại.",
+            why: "Nhập thành và bắt tốt qua đường cần thêm state (quân đã đi chưa, nước vừa đi), phong cấp cần thêm input chọn quân, nên để sang bước mở rộng. Nói rõ ngay đầu để interviewer biết bạn biết chúng tồn tại.",
           },
         ],
       },
@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**Xét ô bị tấn công** — một ô bị tấn công khi quân đối phương nào đó có ô ấy trong `attacks()`.",
-          why: "Dùng ô tấn công, không dùng nước hợp lệ: FIDE tính vua bị chiếu cả khi quân chiếu đang bị ghim. Dùng nước hợp lệ còn gây đệ quy vì lọc nước lại cần xét chiếu.",
+          why: "Dùng ô tấn công, không dùng nước hợp lệ: FIDE tính vua bị chiếu cả khi quân chiếu đang bị ghim (Điều 3.9.1). Dùng nước hợp lệ còn gây đệ quy vì lọc nước lại cần xét chiếu.",
         },
         {
           t: "**Lọc nước hợp lệ** — đi thử trên bàn, kiểm vua mình có bị tấn công không, rồi hoàn lại.",
@@ -87,7 +87,7 @@ BK.topic({
       ],
     },
     {
-      title: "Bước 4: Implementation (Python 3.12+)",
+      title: "Bước 4: Implementation (Python 3.8+)",
       intro: "Code đủ sáu loại quân, lọc nước, chiếu hết, hoà pat và test bằng `assert`; chạy được bằng `python -I`.",
       code: {
         lang: "python",
