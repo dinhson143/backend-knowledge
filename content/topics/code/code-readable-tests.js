@@ -20,7 +20,7 @@ BK.topic({
     head: ["Nguyên tắc", "Làm thế nào", "Dấu hiệu vi phạm"],
     rows: [
       {
-        cells: ["Một hành vi mỗi test", "Viết test theo hành vi, không theo method", "Tên cần chữ \"and\", nhiều cặp act và assert"],
+        cells: ["Một hành vi mỗi test", "Viết test theo hành vi, không theo method", "Tên test phải dùng chữ \"and\" mới tả hết"],
         why: "Google: thay vì một test cho mỗi method, viết một test cho mỗi hành vi; tên cần \"and\" là dấu hiệu đang test nhiều hành vi (https://abseil.io/resources/swe-book/html/ch12.html).",
       },
       {
@@ -28,12 +28,12 @@ BK.topic({
         why: "Ví dụ của Google: `shouldNotAllowWithdrawalsWhenBalanceIsEmpty` đọc thành câu \"BankAccount should not allow withdrawals when balance is empty\". Python viết kiểu snake case: `test_withdraw_rejected_when_balance_empty`.",
       },
       {
-        cells: ["Arrange–Act–Assert", "Ba khối tách rõ: dựng dữ liệu, gọi một hành vi, kiểm kết quả", "Gọi hàm ngay trong assert, act và assert xen kẽ"],
-        why: "Google gọi ba khối này là given, when, then; Arrange–Act–Assert là cùng một cấu trúc. Gộp khối when vào then làm khó phân biệt hành động với kết quả mong đợi.",
+        cells: ["Arrange–Act–Assert", "Ba khối tách rõ: dựng dữ liệu, gọi một hành vi, kiểm kết quả", "Gọi hàm cần test ngay bên trong câu assert"],
+        why: "Google gọi ba khối này là given, when, then; Arrange–Act–Assert là cùng một cấu trúc. Gộp khối when vào then làm test kém rõ. Test kiểm từng bước của một quy trình nhiều bước thì được xen kẽ when và then.",
       },
       {
         cells: ["Không có logic trong test", "Code chạy thẳng, kỳ vọng là giá trị literal", "`for`, `if`, tự tính kỳ vọng bằng công thức"],
-        why: "Google: nếu thấy cần test để kiểm test thì đã có gì sai; chọn code thẳng thay vì logic khéo. Tính kỳ vọng bằng đúng công thức của code thì bug của code được chép sang test và test vẫn xanh.",
+        why: "Google: nếu thấy cần test để kiểm test thì đã có gì sai; chọn code thẳng thay vì logic khéo. Tính kỳ vọng bằng đúng công thức của code thì bug được chép sang test và test vẫn xanh. Nhiều input cho cùng hành vi thì dùng `parametrize` thay vòng `for`. Xem Testing with pytest.",
       },
       {
         cells: ["Thông báo lỗi rõ", "Nói kỳ vọng, thực tế và tham số liên quan", "Chỉ thấy `AssertionError`, phải mở code mới hiểu"],
@@ -68,10 +68,6 @@ BK.topic({
     ],
   },
   points: [
-    {
-      t: "**Dùng `parametrize` thay vòng `for`** khi cùng một hành vi chạy với nhiều input.",
-      why: "Mỗi bộ input thành một test riêng; bộ hỏng hiện tên kèm giá trị, như `test_eval[6*9-42]` (https://docs.pytest.org/en/stable/how-to/parametrize.html). Vòng `for` dừng ở bộ hỏng đầu tiên và giấu các bộ sau.",
-    },
     {
       t: "**Test đỏ phải tự giải thích**: đọc tên test và thông báo lỗi là biết luật nào hỏng.",
       why: "Google: test thường sống lâu hơn người viết nó, và tốc độ chẩn đoán test đỏ phụ thuộc độ rõ của test (https://abseil.io/resources/swe-book/html/ch12.html). Việc đầu tiên khi test đỏ là xác định lỗi nằm ở code hay ở test.",
