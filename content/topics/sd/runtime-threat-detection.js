@@ -52,7 +52,7 @@ BK.topic({
           },
           {
             cells: ["Kubernetes audit log", "Ai gọi API server làm gì: tạo pod, đọc secret, `exec` vào pod", "`--audit-policy-file` trên API server"],
-            why: "Level `Metadata` ghi user, thời điểm, resource, verb; `Request` và `RequestResponse` ghi thêm body. Không truyền `--audit-policy-file` thì không ghi sự kiện nào (https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/).",
+            why: "Level `Metadata` ghi user, thời điểm, resource, verb; `Request` ghi thêm request body, `RequestResponse` ghi cả response body. Không truyền `--audit-policy-file` thì không ghi sự kiện nào (https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/).",
           },
           {
             cells: ["Audit log của cloud", "Lời gọi API cloud: tạo key, đổi IAM, mở security group", "CloudTrail, qua plugin Falco hoặc SIEM"],
@@ -107,7 +107,7 @@ BK.topic({
         },
         {
           t: "**Agent là thành phần quyền cao**: bị chiếm thì kẻ tấn công nắm kernel của node.",
-          why: "Nạp chương trình eBPF cần `CAP_BPF`, `CAP_PERFMON` hoặc root. Giữ agent cập nhật và hạn chế ai sửa được rule. Xem eBPF cho Observability.",
+          why: "Nạp chương trình eBPF cần `CAP_BPF` và `CAP_PERFMON` (từ kernel 5.8) hoặc `CAP_SYS_ADMIN` (https://man7.org/linux/man-pages/man7/capabilities.7.html). Giữ agent cập nhật và hạn chế ai sửa được rule. Xem eBPF cho Observability.",
         },
         {
           t: "**Alert không ai nhận** thì phát hiện vô nghĩa: phải định tuyến theo priority và có runbook.",

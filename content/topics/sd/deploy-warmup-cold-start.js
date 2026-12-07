@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Cache local", "Mọi request đều miss, dồn xuống DB", "Nạp key nóng trước, hoặc dùng cache ngoài"],
-            why: "AWS Builders' Library gọi đây là cold start của cache in-memory: server mới có cache rỗng gây một đợt request dồn xuống dependency, nặng nhất khi deploy làm rỗng cache cả fleet (https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies). Xem Cache warming & refresh-ahead.",
+            why: "Bài caching của AWS gọi đây là cold start của cache in-memory: server mới có cache rỗng gây một đợt request dồn xuống dependency, nặng nhất khi deploy làm rỗng cache cả fleet (https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies). Xem Cache warming & refresh-ahead.",
           },
         ],
       },
@@ -79,7 +79,7 @@ BK.topic({
             why: "`aggression` mặc định 1.0 là tăng tuyến tính; `min_weight_percent` mặc định 10% (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Có active health check thì host vào slow start khi chuyển từ unhealthy sang healthy; không có thì vào ngay khi gia nhập cluster (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/slow_start).",
           },
           {
-            cells: ["EC2 Auto Scaling", "Instance warmup cho scaling policy", "Chỉ ảnh hưởng metric autoscaling, không chia traffic"],
+            cells: ["EC2 Auto Scaling", "Default instance warmup của Auto Scaling group", "Chỉ ảnh hưởng metric scaling, không chia traffic"],
             why: "Instance mới chỉ góp vào metric tổng sau thời gian warmup, để scaling không phản ứng với CPU cao lúc khởi động. Mặc định không bật; AWS gợi ý bắt đầu từ 300 giây (https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html). Xem EC2 Auto Scaling Group.",
           },
         ],

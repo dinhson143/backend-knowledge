@@ -25,7 +25,7 @@ BK.topic({
         },
         {
           t: "**Giữ bằng chứng** theo độ bay hơi: memory, process, kết nối mạng trước, disk sau.",
-          why: "RFC 3227 xếp thứ tự thu: register và cache, bảng route và process và memory, file system tạm, disk, log từ xa, archive. Nó khuyên không tắt máy trước khi thu xong và không tin chương trình trên máy bị xâm nhập (https://www.rfc-editor.org/rfc/rfc3227). NIST RS.AN-07 yêu cầu giữ toàn vẹn và nguồn gốc dữ liệu thu được.",
+          why: "RFC 3227 xếp thứ tự thu: register và cache, bảng route và process và memory, file system tạm, disk, log từ xa, cấu hình vật lý và topology mạng, archive. Nó khuyên không tắt máy trước khi thu xong và không tin chương trình trên máy bị xâm nhập (https://www.rfc-editor.org/rfc/rfc3227). NIST RS.AN-07 yêu cầu giữ toàn vẹn và nguồn gốc dữ liệu thu được.",
         },
         {
           t: "**Cô lập** host hoặc container: cắt mạng, rút khỏi traffic, nhưng chưa xoá.",
@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Khôi phục từ nguồn sạch**: image hoặc backup đã kiểm IoC, rồi theo dõi sát.",
-          why: "NIST RC.RP-03 yêu cầu kiểm IoC và toàn vẹn của backup trước khi restore; RC.RP-05 yêu cầu sửa nguyên nhân gốc trước khi đưa lại production. Kẻ tấn công tinh vi có thể buộc phải dựng lại cả phần cứng (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
+          why: "NIST RC.RP-03 yêu cầu kiểm IoC và toàn vẹn của backup trước khi restore; RC.RP-05 yêu cầu sửa nguyên nhân gốc trước khi đưa lại production. Với kẻ tấn công rất tinh vi, có thể phải thay cả phần cứng của mọi hệ thống bị xâm nhập (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
         },
         {
           t: "**Thông báo và chốt sự cố**: báo cơ quan quản lý, người bị ảnh hưởng theo luật, viết after-action report.",
