@@ -383,6 +383,7 @@
     "content/topics/dsa/dsa-matrix.js",
     "content/topics/dsa/dsa-shortest-path-mst.js",
     "content/topics/dsa/dsa-scc-bridges.js",
+    "content/topics/dsa/dsa-euler-path.js",
     "content/topics/dsa/dsa-bit-manipulation.js",
     "content/topics/dsa/dsa-dp.js",
     "content/topics/dsa/dsa-kadane-stock.js",
