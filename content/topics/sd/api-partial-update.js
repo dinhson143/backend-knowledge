@@ -42,8 +42,8 @@ BK.topic({
           why: "`Accept-Patch` liệt kê các định dạng patch server nhận cho resource đó (https://www.rfc-editor.org/rfc/rfc5789).",
         },
         {
-          t: "**Kiểm phiên bản** — `If-Match` với ETag cũ thì trả `412`, không ghi.",
-          why: "RFC 5789 khuyên dùng strong ETag trong `If-Match` để patch chỉ áp lên đúng bản client đã đọc (https://www.rfc-editor.org/rfc/rfc5789). Google API dùng field `etag` và trả `ABORTED` khi không khớp (https://google.aip.dev/134).",
+          t: "**Kiểm phiên bản** — `If-Match` với ETag cũ thì không ghi, thường trả `412`.",
+          why: "Điều kiện sai thì server không được thực hiện method và có thể báo bằng `412` (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1). RFC 5789 khuyên dùng strong ETag trong `If-Match` để patch chỉ áp lên đúng bản client đã đọc (https://www.rfc-editor.org/rfc/rfc5789). Google API dùng field `etag` và trả `ABORTED` khi không khớp (https://google.aip.dev/134).",
         },
         {
           t: "**Kiểm quyền từng field** — chỉ cho ghi field trong allowlist, bỏ field chỉ đọc.",
@@ -77,7 +77,7 @@ BK.topic({
           "const doc = { title: \"Goodbye!\", author: { givenName: \"John\", familyName: \"Doe\" }, tags: [\"example\", \"sample\"], content: \"This will be unchanged\" };",
           "const patch = { title: \"Hello!\", phoneNumber: \"+01-123-456-7890\", author: { familyName: null }, tags: [\"example\"] };",
           ["console.log(JSON.stringify(mergePatch(doc, patch)));", "Khớp kết quả ví dụ ở RFC 7396 §3"],
-          ["// {\"title\":\"Hello!\",\"author\":{\"givenName\":\"John\"},\"tags\":[\"example\"],\"content\":\"This will be unchanged\",\"phoneNumber\":\"+01-123-456-7890\"}", "Đã chạy bằng node"],
+          ["// {\"title\":\"Hello!\",\"author\":{\"givenName\":\"John\"},\"tags\":[\"example\"],\"content\":\"This will be unchanged\",\"phoneNumber\":\"+01-123-456-7890\"}", "Kết quả in ra"],
         ],
       },
     },
