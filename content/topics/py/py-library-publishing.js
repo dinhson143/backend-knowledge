@@ -1,6 +1,6 @@
 // Khối code (D13): khối pyproject.toml đã parse bằng `tomllib` (`python -I`, CPython 3.14.6); thứ tự version và
 // `~=` trong bảng PEP 440 kiểm bằng `packaging` 26.2 có sẵn trên máy. Workflow GitHub Actions chép từ guide của
-// PyPA, CHƯA chạy (cần repo, PyPI project và OIDC thật).
+// PyPA (thêm `fetch-depth: 0` theo docs setuptools-scm), CHƯA chạy (cần repo, PyPI project và OIDC thật).
 // Ranh giới: changelog, deprecation, yank ở code-library-release; venv, lock file ở py-packaging-env.
 BK.topic({
   id: "py-library-publishing",
@@ -39,7 +39,7 @@ BK.topic({
       points: [
         {
           t: "**Version lấy từ tag** — `hatch-vcs` đọc tag `v1.2.3` thành `1.2.3`, `pyproject.toml` khai `dynamic = [\"version\"]`.",
-          why: "Trường `version` bắt buộc nhưng thường được đánh dấu dynamic để lấy từ `__version__` hoặc git tag (https://packaging.python.org/en/latest/guides/writing-pyproject-toml/). hatch-vcs suy version từ VCS như Git (https://github.com/ofek/hatch-vcs).",
+          why: "Trường `version` bắt buộc nhưng thường được đánh dấu dynamic để lấy từ `__version__` hoặc git tag (https://packaging.python.org/en/latest/guides/writing-pyproject-toml/). hatch-vcs suy version từ Git qua setuptools-scm (https://github.com/ofek/hatch-vcs); docs setuptools-scm yêu cầu `fetch-depth: 0` trên GitHub Actions để có đủ lịch sử git (https://setuptools-scm.readthedocs.io/en/stable/integrations/).",
         },
         {
           t: "**Job build** — `python -m build` ra sdist và wheel trong `dist/`, rồi upload làm artifact.",
@@ -93,7 +93,7 @@ BK.topic({
           "      - uses: actions/checkout@v6",
           "        with:",
           "          persist-credentials: false",
-          ["          fetch-depth: 0", "hatch-vcs cần tag trong lịch sử git (suy luận)."],
+          ["          fetch-depth: 0", "Clone đủ lịch sử và tag cho hatch-vcs."],
           "      - uses: actions/setup-python@v6",
           "        with:",
           "          python-version: \"3.x\"",
@@ -144,7 +144,7 @@ BK.topic({
           },
           {
             cells: ["`1.0.0+internal.3`", "Local version: PyPI từ chối, chỉ dùng nội bộ."],
-            why: "Index công khai không được nhận local version identifier (https://packaging.python.org/en/latest/specifications/version-specifiers/, https://packaging.python.org/en/latest/tutorials/packaging-projects/).",
+            why: "Spec: PyPI không được nhận local version identifier; nó chỉ dùng cho bản build riêng từ mã nguồn (https://packaging.python.org/en/latest/specifications/version-specifiers/).",
           },
         ],
       },
@@ -157,7 +157,7 @@ BK.topic({
     },
     {
       t: "**Thử trên TestPyPI trước**: `twine upload --repository testpypi dist/*` đẩy lên một index riêng.",
-      why: "TestPyPI là instance riêng cho thử nghiệm và không phải nơi lưu trữ lâu dài (https://packaging.python.org/en/latest/tutorials/packaging-projects/).",
+      why: "TestPyPI là instance riêng cho thử nghiệm và thỉnh thoảng xoá package lẫn tài khoản (https://packaging.python.org/en/latest/tutorials/packaging-projects/).",
     },
     {
       t: "**Phát hành cả sdist và wheel**: wheel cho cài nhanh, sdist cho nền tảng không có wheel khớp tag.",

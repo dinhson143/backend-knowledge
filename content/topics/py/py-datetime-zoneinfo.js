@@ -110,9 +110,6 @@ BK.topic({
       why: "Docs ghi 3.11 mở rộng các định dạng được nhận và cho ví dụ `'2011-11-04T00:05:23Z'` ra `tzinfo=datetime.timezone.utc` (https://docs.python.org/3/library/datetime.html).",
     },
   ],
-  tips: [
-    "Được hỏi `utcnow()` sai ở đâu: nó trả naive, code khác hiểu là giờ máy; dùng `now(timezone.utc)` và giữ aware xuyên suốt.",
-  ],
   cards: [
     ["`dt + timedelta(days=1)` với `ZoneInfo` qua ngày DST có trôi đúng 24 giờ không?", "Không. Cùng tzinfo thì giữ giờ đồng hồ; cần 24 giờ thực thì đổi UTC, cộng, đổi lại."],
     ["Hai datetime 01:30 cùng zone, khác `fold`, so `==` ra gì?", "`True`, vì cùng tzinfo thì bỏ qua `fold`; so instant bằng `timestamp()` hoặc đổi sang UTC."],

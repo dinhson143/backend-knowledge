@@ -1,5 +1,5 @@
 // Khối code (D13): khối IsolatedAsyncioTestCase đã chạy bằng `python -I` trên CPython 3.14.6, 4 test qua trong
-// khoảng 0,15 s. Khối pytest-asyncio CHƯA chạy vì máy viết bài không cài pytest-asyncio; chỉ kiểm cú pháp.
+// khoảng 0,15 s. Khối pytest-asyncio đã chạy với pytest 9.2.0, pytest-asyncio 1.5.0: 1 test qua.
 // Ranh giới: fixture, parametrize, patch đúng chỗ ở py-pytest; TaskGroup, timeout() ở py-asyncio.
 BK.topic({
   id: "py-async-testing",
@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["`asyncio_default_fixture_loop_scope`", "Loop scope cho fixture async không khai riêng", "Bằng scope của fixture"],
-        why: "Giá trị: `function`, `class`, `module`, `package`, `session`, `fixture-scope`; bản sau sẽ đổi mặc định thành `function` (https://pytest-asyncio.readthedocs.io/en/stable/reference/configuration.html).",
+        why: "Giá trị: `function`, `class`, `module`, `package`, `session`, `fixture-scope`; bản sau sẽ đổi mặc định thành `function` (https://pytest-asyncio.readthedocs.io/en/stable/reference/configuration.html). Để trống thì bản 1.5.0 in `PytestDeprecationWarning` lúc khởi động.",
       },
       {
         cells: ["Fixture `event_loop`", "Đã bị xoá ở 1.0.0; chọn loop dùng chung bằng `loop_scope`", "Không còn"],
@@ -75,7 +75,7 @@ BK.topic({
           },
           {
             cells: ["Lưới ngoài loop", "pytest-timeout: `--timeout=300` hoặc `@pytest.mark.timeout(60)`, tính cho từng test", "`signal`: chỉ test đó đỏ; `thread`: giết cả process"],
-            why: "Lớp này bắt cả code blocking mà `asyncio.timeout` không cắt được. Method `signal` cần SIGALRM; không có thì dùng `thread`, teardown không chạy (https://pypi.org/project/pytest-timeout/). Windows không có SIGALRM nên rơi vào `thread` (suy luận). Hạn cho cả lần chạy là `--session-timeout`.",
+            why: "Lớp này bắt cả code blocking mà `asyncio.timeout` không cắt được. Method `signal` cần SIGALRM; không có thì dùng `thread`, teardown không chạy (https://pypi.org/project/pytest-timeout/). SIGALRM chỉ có trên Unix nên Windows dùng `thread` (https://docs.python.org/3/library/signal.html). Hạn cho cả lần chạy là `--session-timeout`.",
           },
         ],
       },
@@ -134,7 +134,9 @@ BK.topic({
       code: {
         lang: "python",
         lines: [
-          "# pyproject.toml: [tool.pytest.ini_options] asyncio_mode = \"strict\"",
+          "# pyproject.toml, [tool.pytest.ini_options]:",
+          "#   asyncio_mode = \"strict\"",
+          ["#   asyncio_default_fixture_loop_scope = \"function\"", "Khai rõ để khỏi cảnh báo deprecation."],
           "import asyncio",
           "import pytest",
           "import pytest_asyncio",
