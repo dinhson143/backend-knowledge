@@ -515,6 +515,7 @@
     "content/topics/cs/net-zero-copy.js",
     "content/topics/cs/tools-unix-shell.js",
     "content/topics/cs/os-linux-diagnostics.js",
+    "content/topics/cs/os-core-dump.js",
     "content/topics/code/code-interview-communication.js",
     "content/topics/code/code-language-choice.js",
     "content/topics/code/code-clean-naming.js",
