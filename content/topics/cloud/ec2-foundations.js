@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Hop limit** là TTL IP của response `PUT`; mặc định 1, nên token không ra khỏi instance.",
-          why: "Container sau một bridge tính là thêm một hop, nên hop limit 1 có thể làm SDK trong container không nhận được token. AWS gợi ý tăng lên 2 hoặc truyền cấu hình thẳng vào container (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Đổi lại, hop limit 2 cho mọi container trên node lấy được credential của node. AMI đặt `imds-support` là `v2.0` thì instance mặc định IMDSv2 và hop limit 2.",
+          why: "Container sau một bridge tính là thêm một hop, nên hop limit 1 có thể làm SDK trong container không nhận được token. AWS gợi ý tăng lên 2 hoặc truyền cấu hình thẳng vào container (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Đổi lại, hop limit 2 cho mọi container trên node lấy được credential của node. AMI đặt `imds-support` là `v2.0` thì instance mặc định IMDSv2 và hop limit 2 (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html).",
         },
         {
           t: "**Cache credential**, đừng gọi IMDS mỗi request: IMDS bị throttle theo instance.",

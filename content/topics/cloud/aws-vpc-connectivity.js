@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Bắc cầu (transitive)", "Không; B không đi qua A để tới C.", "Có, theo route table của TGW.", "Không áp dụng; chỉ tới đúng service."],
-            why: "Peering cũng không cho dùng internet gateway, NAT, VPN, Direct Connect hay gateway endpoint của VPC bên kia (https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html). TGW nối được VPC, VPN, Direct Connect gateway và TGW ở Region khác (https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html).",
+            why: "Peering cũng không cho dùng internet gateway, NAT, VPN, Direct Connect hay gateway endpoint của VPC bên kia (https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html). TGW nối được VPC, VPN, Direct Connect gateway và TGW khác qua peering (https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html).",
           },
           {
             cells: ["CIDR chồng nhau", "Không tạo được peering.", "Không định tuyến được, trừ khi bật 1:1 NAT.", "Được; consumer chỉ thấy IP của endpoint."],
@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Hướng truy cập", "Hai chiều, cả hai VPC thêm route.", "Hai chiều, theo association và propagation.", "Một chiều: chỉ consumer mở kết nối."],
-            why: "Peering cần chủ mỗi VPC tự thêm route trỏ sang dải của bên kia. Với PrivateLink, consumer gửi yêu cầu kết nối, provider chấp nhận hoặc từ chối; provider không gọi ngược vào VPC consumer được (https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html).",
+            why: "Peering cần chủ mỗi VPC tự thêm route trỏ sang dải của bên kia. Với PrivateLink, consumer gửi yêu cầu kết nối, provider chấp nhận hoặc từ chối (https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html). Chỉ client trong VPC consumer mở được kết nối tới service, không có chiều ngược lại (https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html).",
           },
           {
             cells: ["Hiệu năng", "Hiệu năng tổng cao nhất trong ba cách.", "Băng thông có quota mỗi attachment mỗi AZ.", "Đi qua load balancer của provider."],
@@ -73,7 +73,7 @@ BK.topic({
       points: [
         {
           t: "**Cấp CIDR không chồng ngay từ đầu** cho mọi VPC trong tổ chức; đổi CIDR sau rất tốn công.",
-          why: "Peering và TGW đều cần dải không trùng để định tuyến. Khi đã trùng (ví dụ sáp nhập công ty), lựa chọn còn lại là PrivateLink cho từng service hoặc 1:1 NAT của TGW, chỉ hỗ trợ IPv4.",
+          why: "Peering và TGW đều cần dải không trùng để định tuyến. Khi đã trùng (ví dụ sáp nhập công ty), lựa chọn còn lại là PrivateLink cho từng service hoặc 1:1 NAT của TGW. 1:1 NAT chỉ dịch IPv4 và không bật cùng appliance mode trên một VPC attachment (https://docs.aws.amazon.com/vpc/latest/tgw/tgw-nat.html).",
         },
         {
           t: "**Không dùng DNS của VPC peer**: không truy vấn được Amazon DNS server của VPC bên kia.",
