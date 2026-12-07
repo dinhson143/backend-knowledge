@@ -373,6 +373,7 @@
     "content/topics/dsa/dsa-sorting.js",
     "content/topics/dsa/dsa-cyclic-sort.js",
     "content/topics/dsa/dsa-binary-search-answer.js",
+    "content/topics/dsa/dsa-partition-binary-search.js",
     "content/topics/dsa/dsa-intervals.js",
     "content/topics/dsa/dsa-greedy.js",
     "content/topics/dsa/dsa-backtracking.js",
