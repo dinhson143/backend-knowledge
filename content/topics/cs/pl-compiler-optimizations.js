@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["**Dead code elimination**", "Xoá code không ảnh hưởng kết quả.", "Code nhỏ và nhanh hơn.", "Benchmark bỏ quên kết quả có thể bị xoá luôn phần cần đo."],
-        why: "GCC bật `-ftree-dce` từ `-O1`. Tài liệu mẫu của JMH gọi DCE là cái bẫy của nhiều benchmark và khuyên trả kết quả về hoặc đưa vào `Blackhole` (https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java). Code có UB cũng có thể bị xoá; xem Memory Safety & Undefined Behavior.",
+        why: "GCC bật `-ftree-dce` từ `-O1`. Tài liệu mẫu của JMH gọi DCE là cái bẫy của nhiều benchmark; trả kết quả về thì JMH tự đưa nó vào `Blackhole` (https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java). Code có UB cũng có thể bị xoá; xem Memory Safety & Undefined Behavior.",
       },
       {
         cells: ["**Escape analysis**", "Xét object có sống ngoài hàm hay ngoài thread không.", "Cấp trên stack, bỏ hẳn cấp phát, hoặc bỏ lock.", "Chỉ áp khi chứng minh được; không chắc thì lên heap."],
@@ -48,7 +48,7 @@ BK.topic({
           },
           {
             cells: ["Đoán sai thì sao", "Không có đường deoptimize lúc chạy.", "Deoptimize: quay về interpreter rồi compile lại."],
-            why: "Tài liệu Go PGO mô tả profile dùng để quyết định như inline mạnh hơn các hàm nóng (https://go.dev/doc/pgo). Code tối ưu của V8 mang kèm trạng thái frame của interpreter; deoptimizer đọc giá trị từ thanh ghi và stack rồi đặt vào chỗ interpreter cần (https://v8.dev/blog/maglev).",
+            why: "Maglev gắn trạng thái frame trừu tượng của interpreter vào các node có thể deoptimize (https://v8.dev/blog/maglev). Nhờ đó deoptimizer biết lấy giá trị nào từ frame và thanh ghi máy, đặt vào đâu để interpreter chạy tiếp.",
           },
           {
             cells: ["Khởi động", "Nhanh ngay, không cần warm-up.", "Chậm lúc đầu, đạt tốc độ cao sau khi code nóng."],
@@ -67,7 +67,7 @@ BK.topic({
           why: "Feedback này là đầu vào cho mọi tầng tối ưu phía sau (https://v8.dev/blog/maglev). Code chạy một lần không bao giờ cần rời tầng này.",
         },
         {
-          t: "**Sparkplug dịch nhanh** — chuyển bytecode sang mã máy tương đương gần như tức thì, không tối ưu.",
+          t: "**Sparkplug dịch nhanh** — baseline JIT chuyển bytecode sang mã máy tương đương gần như tức thì.",
           why: "Cách làm đơn giản nên mức tăng tốc có trần thấp. Tầng này chỉ bỏ chi phí giải mã bytecode.",
         },
         {
@@ -110,8 +110,8 @@ BK.topic({
   ],
   points: [
     {
-      t: "**IR** của LLVM ở dạng **SSA**: mỗi biến chỉ được gán một lần, nên pass tối ưu dễ lần theo giá trị.",
-      why: "LLVM IR có ba dạng: IR trong bộ nhớ của compiler, bitcode trên đĩa và assembly đọc được (https://llvm.org/docs/LangRef.html). Pass tối ưu chạy trên IR nên không phụ thuộc ngôn ngữ nguồn hay CPU đích.",
+      t: "**IR** của LLVM dựa trên **SSA**: mỗi biến chỉ được gán một lần (định nghĩa chung), nên pass dễ lần theo giá trị.",
+      why: "LangRef mô tả LLVM là biểu diễn dựa trên Static Single Assignment, dùng được ở ba dạng: IR trong bộ nhớ của compiler, bitcode trên đĩa và assembly đọc được (https://llvm.org/docs/LangRef.html). Pass tối ưu chạy trên IR nên không phụ thuộc ngôn ngữ nguồn hay CPU đích.",
     },
     {
       t: "**HotSpot tiered compilation** bật mặc định: client compiler dịch nhanh kèm thu profile, server compiler tối ưu sau.",
@@ -120,10 +120,6 @@ BK.topic({
     {
       t: "**Go PGO** cải thiện khoảng 2 tới 14% từ Go 1.22 khi build với CPU profile lấy từ production.",
       why: "Tài liệu khuyên lấy profile từ nhiều instance và nhiều thời điểm rồi gộp, vì microbenchmark thường là profile tồi (https://go.dev/doc/pgo).",
-    },
-    {
-      t: "**Benchmark phải dùng kết quả**: trả về hoặc đưa vào `Blackhole` để DCE không xoá phần cần đo.",
-      why: "Kết quả không ai đọc là code chết theo đúng định nghĩa, nên compiler được phép xoá cả phép tính. JMH tự đưa giá trị trả về vào `Blackhole`.",
     },
   ],
   tips: [
