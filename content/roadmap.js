@@ -31,7 +31,7 @@ window.ROADMAP = [
     parts: [
       { id: "s2.cache", title: "Caching", topics: ["caching", "dist-cache", "cache-sizing", "cache-eviction-policies", "cdn-cache-ops", "cache-warming-refresh"] },
       { id: "s2.split", title: "Sharding", topics: ["sharding", "consistent-hashing", "partition-rebalancing", "hot-key-skew", "secondary-index-partitioning", "id-generation"] },
-      { id: "s2.tenant", title: "Multi-tenant", topics: ["multi-tenant-isolation", "tenant-quota-fairness"] },
+      { id: "s2.tenant", title: "Multi-tenant", topics: ["multi-tenant-isolation", "tenant-quota-fairness", "tenant-lifecycle"] },
       { id: "s2.consistency", title: "Consistency & Replication", topics: ["replication", "cap", "follower-reads", "multi-region", "dns-traffic-routing", "geo-partitioning"] },
       { id: "s2.lifecycle", title: "Vòng đời dữ liệu", topics: ["data-tiering", "live-data-migration", "data-retention-deletion"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },

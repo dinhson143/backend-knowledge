@@ -27,6 +27,7 @@
     "content/topics/sd/sharding.js",
     "content/topics/sd/multi-tenant-isolation.js",
     "content/topics/sd/tenant-quota-fairness.js",
+    "content/topics/sd/tenant-lifecycle.js",
     "content/topics/sd/consistent-hashing.js",
     "content/topics/sd/partition-rebalancing.js",
     "content/topics/sd/hot-key-skew.js",
