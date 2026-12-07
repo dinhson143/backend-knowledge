@@ -59,11 +59,11 @@ window.ROADMAP = [
     ] },
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
-      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "distributed-file-system", "erasure-coding-durability", "object-store-design", "pattern-blobs", "upload-resumable", "content-defined-chunking", "image-pipeline", "search", "search-distributed-query", "search-relevance-eval", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "olap-columnar", "time-series-db", "graph-db"] },
+      { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "distributed-file-system", "erasure-coding-durability", "object-store-design", "pattern-blobs", "upload-resumable", "content-defined-chunking", "image-pipeline", "video-adaptive-streaming", "search", "search-distributed-query", "search-relevance-eval", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "near-duplicate-detection", "olap-columnar", "time-series-db", "graph-db"] },
       { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet", "managed-vs-self-hosted"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch", "query-understanding", "ab-testing-platform"] },
-      { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines"] },
+      { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines", "data-lakehouse"] },
     ] },
   { id: "s5", title: "Ghép pattern & luyện đề", goal: "Học xong bạn nhận ra dạng bài, gọi đúng pattern, tự giải từ Khởi động tới Nâng cao.", problems: true,
     parts: [
