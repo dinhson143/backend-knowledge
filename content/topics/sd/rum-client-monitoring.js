@@ -101,7 +101,7 @@ BK.topic({
       points: [
         {
           t: "**Instrumentation fetch** của OpenTelemetry JS chèn `traceparent` vào request, nên span client là cha của span server.",
-          why: "OpenTelemetry ghi rõ instrumentation cho trình duyệt còn experimental (https://opentelemetry.io/docs/languages/js/getting-started/browser/). Code fetch instrumentation chỉ chèn header cho request cùng origin, trừ URL khớp `propagateTraceHeaderCorsUrls` (https://github.com/open-telemetry/opentelemetry-js/blob/main/experimental/packages/opentelemetry-instrumentation-fetch/src/fetch.ts).",
+          why: "OpenTelemetry ghi rõ instrumentation cho trình duyệt còn experimental (https://opentelemetry.io/docs/languages/js/getting-started/browser/). URL khác origin phải liệt kê trong tuỳ chọn `propagateTraceHeaderCorsUrls` thì mới được chèn header. Package fetch cũ trong opentelemetry-js đã deprecated, chuyển sang `@opentelemetry/browser-instrumentation` (https://github.com/open-telemetry/opentelemetry-browser/tree/main/packages/instrumentation).",
         },
         {
           t: "**Request khác origin** cần server API cho phép `traceparent` trong `Access-Control-Allow-Headers`.",

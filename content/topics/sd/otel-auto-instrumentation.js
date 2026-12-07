@@ -50,11 +50,11 @@ BK.topic({
         },
         {
           t: "**Operator thêm init container** chép agent vào volume chung và đặt biến môi trường cho container app.",
-          why: "Với Java, init container chạy `cp /javaagent.jar` sang thư mục chung và Operator thêm ` -javaagent:/otel-auto-instrumentation-java/javaagent.jar` vào `JAVA_TOOL_OPTIONS` (https://github.com/open-telemetry/opentelemetry-operator/blob/main/internal/instrumentation/javaagent.go). Với Python, biến tương ứng là `PYTHONPATH` (https://github.com/open-telemetry/opentelemetry-operator/blob/main/internal/instrumentation/python.go).",
+          why: "Với Java, init container chạy `cp /javaagent.jar` sang thư mục chung và Operator thêm ` -javaagent:/otel-auto-instrumentation-java-<tên container>/javaagent.jar` vào `JAVA_TOOL_OPTIONS` (https://github.com/open-telemetry/opentelemetry-operator/blob/main/internal/instrumentation/javaagent.go). Với Python, biến tương ứng là `PYTHONPATH` (https://github.com/open-telemetry/opentelemetry-operator/blob/main/internal/instrumentation/python.go).",
         },
         {
           t: "**Rollout lại Deployment** để pod mới được tạo ra có agent.",
-          why: "Suy luận từ cơ chế: init container được thêm vào spec lúc tạo pod, nên pod đang chạy không đổi tới khi bị thay. Tài liệu Operator không ghi câu này trực tiếp.",
+          why: "Operator inject lúc pod khởi động, nên pod đang chạy không đổi tới khi bị thay bằng pod mới (https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/).",
         },
         {
           t: "**Kiểm event của init container** `opentelemetry-auto-instrumentation` khi không thấy trace.",
@@ -80,12 +80,12 @@ BK.topic({
             why: "Instrumentation tạo nhiều object sống ngắn; label nhiều giá trị trong metric tăng bộ nhớ. Đặt `@WithSpan` lên mọi method làm số span tăng vọt (https://opentelemetry.io/docs/zero-code/java/agent/performance/).",
           },
           {
-            cells: ["Span quá nhiều", "Instrumentation như JDBC hay Redis có thể sinh quá nhiều span.", "Tắt bằng `OTEL_INSTRUMENTATION_[NAME]_ENABLED=false`."],
-            why: "Muốn chỉ bật vài instrumentation: đặt `OTEL_INSTRUMENTATION_COMMON_DEFAULT_ENABLED=false` rồi bật từng cái. Tắt hẳn agent bằng `OTEL_JAVAAGENT_ENABLED=false` (https://opentelemetry.io/docs/zero-code/java/agent/disable/).",
+            cells: ["Span quá nhiều", "Một instrumentation như JDBC có thể sinh quá nhiều span.", "Tắt bằng `OTEL_INSTRUMENTATION_[NAME]_ENABLED=false`."],
+            why: "Tài liệu hiệu năng khuyên tắt instrumentation không cần hoặc sinh quá nhiều span (https://opentelemetry.io/docs/zero-code/java/agent/performance/). Muốn chỉ bật vài instrumentation: đặt `OTEL_INSTRUMENTATION_COMMON_DEFAULT_ENABLED=false` rồi bật từng cái. Tắt hẳn agent bằng `OTEL_JAVAAGENT_ENABLED=false` (https://opentelemetry.io/docs/zero-code/java/agent/disable/).",
           },
           {
-            cells: ["Python pre-fork server", "Gunicorn nhiều `--workers` có thể làm hỏng metric.", "Khởi tạo OpenTelemetry sau khi fork, như hook `post_fork`."],
-            why: "Fork để lại thread nền và lock ở trạng thái không nhất quán trong process con. Chế độ debug của Flask bật reloader cũng phá instrumentation; đặt `use_reloader=False` (https://opentelemetry.io/docs/zero-code/python/troubleshooting/).",
+            cells: ["Python pre-fork server", "Gunicorn nhiều `--workers` có thể làm hỏng metric.", "Khởi tạo OpenTelemetry trong từng worker sau khi fork, như gọi `initialize()` trong hook `post_fork`."],
+            why: "Sau fork, thread nền và lock của SDK không khớp giả định trong process con, ví dụ thread export metric không chạy. Chế độ debug của Flask bật reloader cũng phá instrumentation; đặt `use_reloader=False` (https://opentelemetry.io/docs/zero-code/python/troubleshooting/).",
           },
         ],
       },
