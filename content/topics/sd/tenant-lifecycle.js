@@ -151,7 +151,7 @@ BK.topic({
     },
   ],
   cards: [
-    ["Khách huỷ gói thì xoá dữ liệu ngay không?", "Không. Chuyển sang deactivated, giữ dữ liệu suốt retention để kích hoạt lại hoặc export, hết hạn mới offboard và xoá."],
+    ["Vì sao khách huỷ gói chưa được xoá dữ liệu ngay?", "Huỷ thường chưa phải quyết định cuối. Chuyển sang deactivated, giữ dữ liệu suốt retention để kích hoạt lại hoặc export, hết hạn mới offboard và xoá."],
     ["Sau khi đổi shard trong registry, ghi vẫn rơi vào shard cũ. Vì sao?", "Gateway hoặc app còn cache bản ghi registry cũ. Phải bỏ cache trước khi mở ghi, và shard cũ từ chối ghi theo version."],
     ["Vì sao provisioning phải idempotent?", "Job sẽ bị retry sau crash hay timeout. Tên tài nguyên theo tenant id cho phép kiểm đã có chưa thay vì tạo bản thứ hai."],
   ],
