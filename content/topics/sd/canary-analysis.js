@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Lên 100%** qua vài bậc, mỗi bậc lặp lại đo và quyết định.",
-          why: "Mỗi bậc sau có nhóm canary lớn hơn để tăng độ tin cậy. Thiệt hại tỉ lệ với lượng traffic gặp bản lỗi, nên lỗi lộ ở bậc nào thì abort ở bậc đó (https://sre.google/workbook/canarying-releases/).",
+          why: "Mỗi bậc sau có nhóm canary lớn hơn để tăng độ tin cậy. Thiệt hại tỉ lệ với lượng traffic gặp bản lỗi, nên lỗi lộ ở bậc nào thì abort ở bậc đó (https://sre.google/workbook/canarying-releases/). Ghép canary thành wave theo AZ và region: xem Wave Deployment & Bake Time.",
         },
       ],
     },
