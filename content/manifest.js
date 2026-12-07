@@ -242,6 +242,7 @@
     "content/topics/sd/recsys-retrieval-ranking.js",
     "content/topics/sd/llm-app-architecture.js",
     "content/topics/sd/secrets-management.js",
+    "content/topics/sd/field-level-encryption.js",
     "content/topics/sd/zero-trust-architecture.js",
     "content/topics/sd/prod-access-control.js",
     "content/topics/sd/signing-key-rotation.js",
