@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["**“Vì sao công ty này?”**", "Bạn đã tìm hiểu và có lý do riêng.", "Điều cụ thể về sản phẩm hay bài toán, nối với kinh nghiệm của bạn."],
-        why: "Câu này đứng đầu danh sách câu hay gặp của Tech Interview Handbook (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Với Airbnb, Handbook khuyên cho thấy mối gắn bó sâu với sản phẩm, hơn là chỉ thích du lịch hay khen công ty tăng trưởng.",
+        why: "Câu này đứng đầu danh sách câu hay gặp của Tech Interview Handbook (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Với Airbnb, Handbook ghi thích du lịch hay khen công ty tăng trưởng có thể là câu tốt, nhưng nên cho thấy mối gắn bó sâu với sản phẩm.",
       },
       {
         cells: ["**“Vì sao rời chỗ cũ?”**", "Bạn hướng tới điều gì, không chạy trốn.", "Câu trả lời ngắn, trung thực, hướng về vị trí mới."],
@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["**“5 năm nữa bạn ở đâu?”**", "Hướng phát triển của bạn khớp với vị trí.", "Một hướng kỹ năng hoặc scope, bước đầu chính là vị trí này."],
-        why: "Handbook ghi câu này cho nhiều công ty, nhưng không đưa cách trả lời. Khung ở cột bên là gợi ý của site.",
+        why: "Handbook ghi câu này cho vài công ty như Stripe, Stack Overflow, nhưng không đưa cách trả lời. Khung ở cột bên là gợi ý của site.",
       },
       {
         cells: ["**“Bạn tìm gì ở vị trí tiếp theo?”**", "Điều bạn cần có khớp với điều team có.", "Hai ba tiêu chí thật: loại bài toán, cách làm việc, cơ hội học."],
