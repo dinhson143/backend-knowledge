@@ -46,8 +46,8 @@ BK.topic({
             why: "Service-based có lợi của deploy riêng và chạy nhiều instance sau load balancer để tăng availability (https://csse6400.uqcloud.net/handouts/service-based.pdf). Xem Monolith hay Microservices?.",
           },
           {
-            cells: ["Số service", "Không có service, chỉ module.", "Ít, khoảng 4 tới 12 theo Richards và Ford.", "Nhiều, mỗi bounded context một hoặc vài service."],
-            why: "Richards và Ford ghi số service thường từ 4 tới 12, trung bình khoảng 7, vì các service dùng chung một database (https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ch13.html). Bài giảng UQ ghi sáu tới mười hai và nói không có giới hạn cứng: nhiều service hơn thì UI và database chung đều rối hơn (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+            cells: ["Số service", "Không có service, chỉ module.", "Ít, thường khoảng 6 tới 12.", "Nhiều, mỗi bounded context một hoặc vài service."],
+            why: "Bài giảng UQ ghi sáu tới mười hai và nói không có giới hạn cứng: nhiều service hơn thì UI và database chung đều rối hơn (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
           },
           {
             cells: ["Dữ liệu", "Module giữ bảng riêng trong một database.", "Database chung, chia bảng logic theo service.", "Database per service."],
