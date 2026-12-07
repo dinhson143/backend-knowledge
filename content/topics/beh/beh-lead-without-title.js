@@ -44,9 +44,9 @@ BK.topic({
     },
     {
       title: "RACI: ai giữ vai nào",
-      intro: "GitLab dùng RACI để chia vai trong dự án; khi kể, nói rõ bạn ở vai nào.",
+      intro: "GitLab mô tả RACI là cách chia vai phổ biến; khi kể, nói rõ bạn ở vai nào.",
       table: {
-        head: ["Vai", "Nghĩa", "Trong chuyện của bạn"],
+        head: ["Vai", "Nghĩa", "Trong chuyện của bạn (gợi ý của site)"],
         rows: [
           {
             cells: ["**Responsible**", "Người trực tiếp làm phần việc.", "Kỹ sư nhận từng phần; có thể có bạn."],
@@ -86,7 +86,7 @@ BK.topic({
       },
     },
     {
-      title: "Bẫy khi kể",
+      title: "Bẫy khi kể (gợi ý của site)",
       points: [
         {
           t: "Kể như lịch dự án: tuần một làm gì, tuần hai làm gì, không có quyết định của bạn.",
@@ -119,16 +119,16 @@ BK.topic({
   ],
   cards: [
     [
-      "DRI là gì?",
-      "Người chịu trách nhiệm cuối cho thành bại của một dự án; có quyền quyết cuối nhưng phải hỏi ý stakeholder.",
+      "Vì sao mỗi phần việc chỉ nên có một người chịu trách nhiệm cuối?",
+      "Hai người cùng chủ dễ thành không ai làm; GitLab ghi mỗi việc chỉ một người Accountable, thường là DRI.",
     ],
     [
-      "Kickoff cần chốt ba điều nào?",
-      "Vì sao làm, làm gì và thế nào là xong (vision, mission, mission tests theo Atlassian Team Playbook).",
+      "Vì sao kickoff phải chốt định nghĩa “xong”?",
+      "Thiếu mission tests thì cuối dự án mỗi người đo một kiểu, và phần Result của chuyện không có số.",
     ],
     [
-      "Bản cập nhật tiến độ tốt có gì?",
-      "Trạng thái ở dòng đầu, mốc đã đạt, rủi ro có người gỡ và hạn, câu cần quyết có người và hạn.",
+      "Vì sao báo tiến độ cả khi đang đúng hạn?",
+      "Stakeholder không phải hỏi, và rủi ro báo sớm còn nhiều lựa chọn hơn báo ở tuần cuối.",
     ],
   ],
 });
