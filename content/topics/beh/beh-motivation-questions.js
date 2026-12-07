@@ -22,7 +22,7 @@ BK.topic({
         why: "Câu này đứng đầu danh sách câu hay gặp của Tech Interview Handbook (https://www.techinterviewhandbook.org/behavioral-interview-questions/). Với Airbnb, Handbook khuyên cho thấy mối gắn bó sâu với sản phẩm, hơn là chỉ thích du lịch hay khen công ty tăng trưởng.",
       },
       {
-        cells: ["**“Vì sao rời chỗ cũ?”**", "Bạn hướng tới điều gì, không chạy trốn.", "Ba câu: sự thật, việc đã làm, hướng tới vị trí mới."],
+        cells: ["**“Vì sao rời chỗ cũ?”**", "Bạn hướng tới điều gì, không chạy trốn.", "Câu trả lời ngắn, trung thực, hướng về vị trí mới."],
         why: "Câu này có chủ đề riêng; xem Lý do nghỉ việc & khoảng trống CV.",
       },
       {
@@ -43,7 +43,7 @@ BK.topic({
       points: [
         {
           t: "**Đọc nguồn chính thức** — sản phẩm, blog kỹ thuật, trang giá trị và tin tuyển của đúng team.",
-          why: "Trang tuyển dụng của Amazon Ads khuyên tìm hiểu văn hoá, nguyên tắc của công ty và người sẽ phỏng vấn mình (https://advertising.amazon.com/careers/re-exploring-careers/amazon-interview-preparation). Cách đọc trang giá trị: xem Gắn chuyện vào giá trị công ty.",
+          why: "Trang tuyển dụng của Amazon Ads khuyên hiểu Leadership Principles, văn hoá của Amazon, công việc của tổ chức và tìm hiểu người sẽ phỏng vấn mình (https://advertising.amazon.com/careers/re-exploring-careers/amazon-interview-preparation). Cách đọc trang giá trị: xem Gắn chuyện vào giá trị công ty.",
         },
         {
           t: "**Chọn 2–3 điều cụ thể** — một bài toán kỹ thuật, một đặc điểm sản phẩm, một cách làm việc bạn muốn có.",
@@ -91,12 +91,12 @@ BK.topic({
   ],
   cards: [
     [
-      "Câu “vì sao công ty này” tốt gồm gì?",
-      "2–3 điều cụ thể về sản phẩm hay bài toán, mỗi điều nối với việc bạn đã làm hoặc muốn làm.",
+      "Vì sao phải nối mỗi lý do với việc bạn đã làm?",
+      "Câu nối biến lời khen công ty thành bằng chứng bạn hợp vị trí, thay vì chỉ cho thấy bạn đọc trang giới thiệu.",
     ],
     [
-      "Trả lời “5 năm nữa” nên nói gì?",
-      "Một hướng kỹ năng hoặc scope, không hứa chức danh, và nối hướng đó với vị trí đang tuyển.",
+      "Vì sao câu “5 năm nữa” nên nói hướng, không nói chức danh?",
+      "Chức danh khác nhau giữa các công ty nên dễ nghe xa thực tế; hướng nối với vị trí trả lời đúng mối lo bạn đi sớm.",
     ],
     [
       "Vì sao câu “công ty lớn, nhiều cơ hội học hỏi” yếu?",
