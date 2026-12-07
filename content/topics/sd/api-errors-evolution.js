@@ -62,7 +62,7 @@ BK.topic({
     },
     {
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
-      why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt.",
+      why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt. Gỡ cả một service: xem Service Decommission.",
     },
   ],
   cards: [

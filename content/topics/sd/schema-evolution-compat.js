@@ -34,7 +34,7 @@ BK.topic({
   points: [
     {
       t: "**Backward** và **forward** — cần cả hai khi hai phiên bản chạy song song.",
-      why: "Deploy server trước thì client cũ gọi server mới (server phải đọc được dữ liệu cũ: backward). Deploy client trước thì ngược lại. Message trong queue cần cả hai vì producer và consumer nâng cấp lệch thời điểm.",
+      why: "Deploy server trước thì client cũ gọi server mới (server phải đọc được dữ liệu cũ: backward). Deploy client trước thì ngược lại. Message trong queue cần cả hai vì producer và consumer nâng cấp lệch thời điểm. Service nào deploy trước: xem Deploy Order & N-1 Compatibility.",
     },
     {
       t: "**Thêm trường tuỳ chọn** — an toàn (Avro cần giá trị mặc định); thêm trường bắt buộc thì phá vỡ.",
