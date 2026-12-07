@@ -25,18 +25,18 @@ BK.topic({
           ["“Kể về ca on-call tệ nhất.”", "Gọi thêm người, quyết định khi mệt, sửa gốc sau ca", "Kể anh hùng một mình thức trắng"],
           {
             cells: ["“Bạn từng bị burnout chưa?”", "Tự nhận ra, đã hành động, giờ làm khác", "Phủ nhận hẳn, hoặc đổ hết cho công ty cũ"],
-            why: "Câu này hiếm khi hỏi thẳng; thường xuất hiện ở câu “lý do nghỉ việc”. Cách trả lời phần nghỉ việc: xem Lý do nghỉ việc & khoảng trống CV.",
+            why: "Gợi ý của site. Chủ đề này có thể đến gián tiếp qua câu “lý do nghỉ việc”. Cách trả lời phần nghỉ việc: xem Lý do nghỉ việc & khoảng trống CV.",
           },
           {
             cells: ["“Bạn ổn với lịch on-call không?”", "Đồng ý có điều kiện, hỏi lại tải và rotation", "Gật đầu mọi thứ mà không hỏi gì"],
-            why: "Hỏi lại về tải on-call cho thấy bạn hiểu on-call bền vững cần gì. Các mốc tải tham khảo: xem On-call, runbook & Toil.",
+            why: "Gợi ý của site. Hỏi lại về tải on-call cho thấy bạn hiểu on-call bền vững cần gì. Các mốc tải tham khảo: xem On-call, runbook & Toil.",
           },
         ],
       },
     },
     {
       title: "Kể một giai đoạn quá tải",
-      intro: "Năm bước theo thứ tự, từ bối cảnh tới nhịp làm việc mới.",
+      intro: "Năm bước theo thứ tự, từ bối cảnh tới nhịp làm việc mới; khung kể là gợi ý của site.",
       flow: true,
       points: [
         {
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Sửa gốc** — giảm alert vô ích, viết runbook, đề xuất dừng tính năng để trả nợ vận hành.",
-          why: "Đây là phần cho thấy bạn sửa hệ thống, không chỉ chịu đựng. Cách đề xuất khoản thời gian sửa: xem Kể chuyện trả nợ kỹ thuật.",
+          why: "Gợi ý của site. Đây là phần cho thấy bạn sửa hệ thống, không chỉ chịu đựng. Cách đề xuất khoản thời gian sửa: xem Kể chuyện trả nợ kỹ thuật.",
         },
         {
           t: "**Kết quả và nhịp mới** — số page sau thay đổi, và cách bạn giữ nhịp từ đó.",
@@ -78,7 +78,7 @@ BK.topic({
         },
         {
           t: "Không chê công ty hay quản lý cũ, kể cả khi lỗi thật ở phía họ.",
-          why: "Người chấm nghe cách bạn nói về người khác. Kể dữ kiện và phần bạn đã làm, như ở Lỗi hay gặp khi trả lời behavioral.",
+          why: "Gợi ý của site. Người chấm nghe cách bạn nói về người khác. Kể dữ kiện và phần bạn đã làm, như ở Lỗi hay gặp khi trả lời behavioral.",
         },
       ],
     },

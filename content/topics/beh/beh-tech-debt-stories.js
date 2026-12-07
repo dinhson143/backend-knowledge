@@ -6,7 +6,7 @@ BK.topic({
   goal: "Kể chuyện thuyết phục team đầu tư vào chất lượng bằng số đo trước và sau",
   needs: ["beh-influence-disagreement"],
   tldr: {
-    t: "Chuyện tech debt chấm cách bạn **biến nợ thành quyết định đầu tư**: đo lãi đang trả, xin một khoản có giới hạn, rồi **đo lại bằng cùng thước**.",
+    t: "Chuyện nợ kỹ thuật chấm cách bạn **biến nợ thành quyết định đầu tư**: đo lãi đang trả, xin một khoản có giới hạn, rồi **đo lại bằng cùng thước**.",
     why: "Fowler viết người dùng không thấy chất lượng bên trong, nhưng chất lượng bên trong tốt làm tính năng mới nhanh và rẻ hơn (https://martinfowler.com/articles/is-quality-worth-cost.html). Người duyệt cũng không thấy code, nên lý lẽ phải nói bằng thứ họ thấy: thời gian giao, sự cố. Mạch kể dưới đây là gợi ý của site.",
   },
   story: {
@@ -30,7 +30,7 @@ BK.topic({
         },
         {
           t: "**Xin khoản có giới hạn** — nêu phạm vi, thời gian, điều kiện dừng và việc tính năng nào lùi.",
-          why: "Khoản nhỏ, có hạn dễ được duyệt hơn “dọn tới khi sạch”, vì người duyệt biết mình mất gì (suy luận của site). Cách lấy thời gian: xem bảng bên dưới.",
+          why: "Khoản nhỏ, có hạn dễ được duyệt hơn “dọn tới khi sạch”, vì người duyệt biết mình mất gì (suy luận của site).",
         },
         {
           t: "**Trả dần mà vẫn giao** — chia việc thành bước nhỏ, mỗi bước vẫn release được.",
@@ -87,7 +87,7 @@ BK.topic({
         },
         {
           t: "Kể chất lượng và tốc độ như hai thứ đối lập phải chọn một.",
-          why: "Fowler viết lựa chọn chất lượng hay tốc độ là sai với chất lượng bên trong. Ông dẫn State of DevOps Report: team elite deploy nhiều lần mỗi ngày mà change failure rate thấp hơn hẳn.",
+          why: "Fowler viết lựa chọn chất lượng hay tốc độ là sai với chất lượng bên trong. Ông dẫn State of DevOps Report: team elite deploy nhiều lần mỗi ngày mà change fail rate thấp hơn hẳn.",
         },
         {
           t: "Chuyện là một lần viết lại toàn bộ, dừng tính năng nhiều tháng.",
@@ -112,7 +112,7 @@ BK.topic({
   ],
   cards: [
     [
-      "Chuyện tech debt chấm điều gì?",
+      "Chuyện trả nợ kỹ thuật chấm điều gì?",
       "Khả năng biến nợ thành quyết định đầu tư: đo lãi, xin khoản có giới hạn, trả dần mà vẫn giao, rồi đo lại.",
     ],
     [
