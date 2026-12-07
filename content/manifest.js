@@ -322,6 +322,7 @@
     "content/topics/beh/beh-perseverance.js",
     "content/topics/beh/beh-incident-stories.js",
     "content/topics/beh/beh-ownership-ambiguity.js",
+    "content/topics/beh/beh-tech-debt-stories.js",
     "content/topics/cloud/container-basics.js",
     "content/topics/cloud/dockerfile.js",
     "content/topics/cloud/container-networking.js",

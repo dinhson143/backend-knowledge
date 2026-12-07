@@ -105,7 +105,7 @@ window.ROADMAP = [
     parts: [
       { id: "beh.stories", title: "Câu chuyện của bạn", topics: ["beh-star-stories", "beh-common-questions", "beh-project-deep-dive", "beh-ai-questions", "beh-cross-functional", "beh-mentoring", "beh-feedback-growth", "beh-company-values", "beh-answer-mistakes"] },
       { id: "beh.process", title: "Quy trình & cấp độ", topics: ["beh-interview-process", "beh-resume", "beh-recruiter-screen", "beh-self-intro", "beh-mock-practice", "beh-senior-signals", "beh-staff-signals", "beh-em-round", "beh-hiring-manager", "beh-online-followup", "beh-offer-negotiation"] },
-      { id: "beh.hard", title: "Tình huống khó", topics: ["beh-influence-disagreement", "beh-prioritization", "beh-failure-stories", "beh-ownership-ambiguity", "beh-leaving-gaps", "beh-perseverance", "beh-incident-stories"] },
+      { id: "beh.hard", title: "Tình huống khó", topics: ["beh-influence-disagreement", "beh-prioritization", "beh-failure-stories", "beh-ownership-ambiguity", "beh-leaving-gaps", "beh-perseverance", "beh-incident-stories", "beh-tech-debt-stories"] },
     ] },
   { id: "cloud", title: "Container & Kubernetes", goal: "Học xong bạn giải thích được container, Kubernetes và chọn nền chạy container cho một hệ thống trên AWS.", parallel: true,
     parts: [
