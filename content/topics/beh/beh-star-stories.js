@@ -62,7 +62,7 @@ BK.topic({
         },
         {
           t: "Mới đi làm: dùng đồ án, thực tập, dự án cá nhân, open source.",
-          why: "Người hỏi chấm theo kỳ vọng của cấp độ, không đòi quy mô lớn.",
+          why: "Người hỏi chấm theo kỳ vọng của cấp độ, không đòi quy mô lớn. Xem Behavioral cho new grad và intern.",
         },
       ],
     },
