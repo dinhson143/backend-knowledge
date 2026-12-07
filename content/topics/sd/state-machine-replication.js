@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**Đọc cũng cần thứ tự** — replica chưa áp tới entry mới nhất có thể trả dữ liệu cũ.",
-          why: "Raft cho đọc không ghi vào log, nhưng leader phải commit no-op đầu term và hỏi đa số trước khi trả lời (https://raft.github.io/raft.pdf). Đọc ở follower: xem Follower Read & Bounded Staleness.",
+          why: "Trạng thái của một replica chỉ phản ánh tới index nó đã áp, nên đọc linearizable phải chờ áp tới điểm đã commit. Cách leader Raft làm việc này: xem Consensus & Leader Election. Đọc ở follower: xem Follower Read & Bounded Staleness.",
         },
         {
           t: "**Snapshot giữ log hữu hạn** — chụp trạng thái tới một index, rồi xoá mọi entry trước đó.",
@@ -86,11 +86,11 @@ BK.topic({
           ["SMR", "Lệnh, tức input của state machine.", "Mỗi replica tự tính trạng thái; lệnh phải deterministic."],
           {
             cells: ["Chép thay đổi vật lý", "Kết quả đã tính, như WAL record.", "Standby không chạy lại logic, nên lệnh gốc không cần deterministic."],
-            why: "PostgreSQL streaming replication gửi WAL record tới standby ngay khi sinh ra, và standby liên tục áp WAL nhận từ primary (https://www.postgresql.org/docs/current/warm-standby.html). WAL mô tả thay đổi ở file dữ liệu, không phải câu SQL.",
+            why: "PostgreSQL streaming replication gửi WAL record tới standby ngay khi sinh ra, và standby liên tục áp WAL nhận từ primary (https://www.postgresql.org/docs/current/warm-standby.html). Coi WAL là thay đổi đã tính chứ không phải câu SQL là suy luận từ cơ chế physical replication.",
           },
           {
             cells: ["Event sourcing", "Event nghiệp vụ của từng aggregate.", "Cùng ý trạng thái là fold của log; log là nguồn sự thật nghiệp vụ."],
-            why: "Event store thường không tự chạy consensus giữa nhiều node; thứ tự chỉ cần trong một aggregate. Đây là so sánh khái niệm. Xem Event Sourcing chuyên sâu.",
+            why: "Đây là so sánh khái niệm, không phải định nghĩa chính thức: event sourcing là mô hình dữ liệu nghiệp vụ, SMR là cách nhân bản chịu lỗi. Xem Event Sourcing chuyên sâu.",
           },
         ],
       },
@@ -110,7 +110,7 @@ BK.topic({
   ],
   cards: [
     ["Vì sao state machine phải deterministic?", "Replica chỉ chia sẻ log lệnh. Lệnh đọc đồng hồ hay random thì mỗi replica ra kết quả khác dù log giống nhau."],
-    ["Client retry sau khi leader chết. Làm sao lệnh không chạy hai lần?", "Client gắn số thứ tự cho từng lệnh; state machine nhớ số mới nhất và kết quả của từng client, gặp số cũ thì trả kết quả đã lưu."],
-    ["SMR khác streaming replication của PostgreSQL ở đâu?", "SMR chép lệnh và mỗi replica tự chạy lại; PostgreSQL chép WAL, tức thay đổi đã tính, standby chỉ áp."],
+    ["Vì sao state machine phải nhớ số thứ tự lệnh của từng client?", "Leader chết sau commit thì client retry, lệnh chạy hai lần. Nhớ số mới nhất và kết quả cho phép trả lại kết quả cũ."],
+    ["Vì sao standby PostgreSQL không cần lệnh deterministic như SMR?", "Vì PostgreSQL chép WAL, tức thay đổi đã tính, standby chỉ áp. SMR chép lệnh nên mỗi replica tự chạy lại."],
   ],
 });
