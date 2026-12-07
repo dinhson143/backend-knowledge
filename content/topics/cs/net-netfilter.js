@@ -25,7 +25,7 @@ BK.topic({
         },
         {
           t: "**prerouting** — ghép fragment, conntrack gán trạng thái, rồi DNAT đổi địa chỉ đích.",
-          why: "Trong một hook, netfilter chạy theo priority tăng dần: defrag -400, conntrack -200, nên chain `nat` phải có priority lớn hơn -200 (https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks). Routing chạy sau prerouting nên thấy đích đã đổi.",
+          why: "Trong một hook, netfilter chạy theo priority tăng dần: defrag -400, conntrack -200, nên chain `nat` phải có priority lớn hơn -200 (https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks). DNAT làm ở prerouting nên routing và filter phía sau thấy đích thật (https://www.netfilter.org/documentation/HOWTO/NAT-HOWTO-6.html).",
         },
         {
           t: "**Routing quyết định** — gói cho máy này đi tiếp sang `input`, gói cho máy khác sang `forward`.",
@@ -88,11 +88,11 @@ BK.topic({
         },
         {
           t: "**Mỗi kết nối chiếm một entry**; bảng đầy thì kết nối mới bị drop.",
-          why: "Entry TCP established giữ mặc định 5 ngày, đặt bằng `nf_conntrack_tcp_timeout_established` (https://wiki.nftables.org/wiki-nftables/index.php/Matching_connection_tracking_stateful_metainformation). Chẩn đoán bảng đầy: xem Packet Capture: tcpdump, mtr, conntrack.",
+          why: "Entry TCP established giữ mặc định 5 ngày, đặt bằng `nf_conntrack_tcp_timeout_established` (https://wiki.nftables.org/wiki-nftables/index.php/Matching_connection_tracking_stateful_metainformation). Chẩn đoán bảng đầy: Xem Packet Capture: tcpdump, mtr, conntrack.",
         },
         {
-          t: "**Traffic không cần trạng thái** như DNS nội bộ tải cao có thể đặt `notrack` ở priority `raw`.",
-          why: "Priority `raw` là -300, chạy trước conntrack -200, nên gói được đánh dấu untracked trước khi tạo entry (https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks). Đổi lại, gói đó không dùng được NAT hay rule `ct state`.",
+          t: "**Traffic không cần trạng thái** bỏ qua conntrack bằng `notrack` trong chain priority `raw`.",
+          why: "Priority `raw` là -300, chạy trước conntrack -200, nên gói được đánh dấu untracked trước khi tạo entry (https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks). Wiki nftables lấy ví dụ bỏ conntrack cho port 80 và 443 (https://wiki.nftables.org/wiki-nftables/index.php/Setting_packet_connection_tracking_metainformation). Đổi lại, gói đó không dùng được NAT hay rule `ct state`.",
         },
       ],
     },
@@ -101,7 +101,7 @@ BK.topic({
       points: [
         {
           t: "**Chương trình XDP trả một action**: `XDP_DROP`, `XDP_PASS`, `XDP_TX`, `XDP_REDIRECT` hoặc `XDP_ABORTED`.",
-          why: "DROP bỏ gói ngay ở driver, PASS cấp skb và đưa lên stack như bình thường, TX gửi lại ra card vừa nhận, REDIRECT gửi sang card hay CPU khác (https://docs.cilium.io/en/latest/reference-guides/bpf/progtypes/). ABORTED giống DROP nhưng bắn tracepoint báo lỗi.",
+          why: "DROP bỏ gói ngay ở driver, PASS cấp skb và đưa lên stack như bình thường, TX gửi lại ra card vừa nhận, REDIRECT gửi sang card khác (https://docs.cilium.io/en/latest/reference-guides/bpf/progtypes/). REDIRECT còn đưa được gói sang CPU khác hoặc socket AF_XDP (https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_XDP/). ABORTED giống DROP nhưng bắn tracepoint báo lỗi.",
         },
         {
           t: "**Dùng cho DDoS, LB L4** — nơi phần lớn gói bị drop hoặc chuyển tiếp.",
@@ -118,7 +118,7 @@ BK.topic({
       code: {
         lang: "text",
         lines: [
-          ["table inet firewall {", "Family inet: một chain cho cả IPv4 và IPv6"],
+          ["table inet firewall {", "Family inet: một chain cho cả IPv4 và IPv6; rút từ https://wiki.nftables.org/wiki-nftables/index.php/Simple_ruleset_for_a_server"],
           "    chain inbound {",
           ["        type filter hook input priority 0; policy drop;", "Mặc định drop mọi gói vào"],
           ["        ct state vmap { established : accept, related : accept, invalid : drop }", "Verdict map theo trạng thái conntrack"],

@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Swap và bộ nhớ rảnh", "Trang trong pool bị giữ riêng, không swap được.", "RAM chưa dùng vẫn làm cache được, trang vẫn swap được."],
-        why: "Pool hugetlb giữ trang cho riêng nó kể cả khi chưa ai dùng (https://docs.kernel.org/admin-guide/mm/hugetlbpage.html). THP không đặt trước nên giữ được các tính năng VM như paging (https://docs.kernel.org/admin-guide/mm/transhuge.html).",
+        why: "Pool hugetlb giữ trang cho riêng nó kể cả khi chưa ai dùng, và huge page không bị swap ra khi thiếu bộ nhớ (https://docs.kernel.org/admin-guide/mm/hugetlbpage.html). THP không đặt trước nên giữ được các tính năng VM như paging (https://docs.kernel.org/admin-guide/mm/transhuge.html).",
       },
       {
         cells: ["Rủi ro chính", "Đặt pool sai cỡ thì phí RAM hoặc app không khởi động.", "Phình bộ nhớ, compaction làm stall, copy-on-write lớn."],
@@ -86,8 +86,8 @@ BK.topic({
         head: ["Hệ thống", "Khuyến nghị", "Cách làm"],
         rows: [
           {
-            cells: ["Redis", "Tắt THP.", "`echo never` vào `enabled`; `disable-thp yes` tắt riêng cho Redis."],
-            why: "Checklist latency của Redis ghi phải tắt THP rồi restart Redis (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/). Theo `redis.conf`, khi hệ thống đặt `always`, `disable-thp yes` tắt THP riêng cho process Redis (https://github.com/redis/redis/blob/unstable/redis.conf).",
+            cells: ["Redis", "Tắt THP.", "`echo never` vào `enabled`; từ 6.2 có `disable-thp yes` (mặc định) tắt riêng cho Redis."],
+            why: "Checklist latency của Redis ghi phải tắt THP rồi restart Redis (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/). Theo `redis.conf` bản 6.2, khi hệ thống đặt `always`, `disable-thp yes` tắt THP riêng cho process Redis (https://github.com/redis/redis/blob/6.2.0/redis.conf).",
           },
           {
             cells: ["PostgreSQL", "Dùng explicit huge page cho shared memory.", "`huge_pages = try` (mặc định) hoặc `on`, đặt đủ `vm.nr_hugepages`."],

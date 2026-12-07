@@ -50,7 +50,7 @@ BK.topic({
         },
         {
           t: "**Server thấy địa chỉ lạ** — gói khớp connection ID nhưng source khác, server bắt buộc kiểm đường mới.",
-          why: "Endpoint MUST path validation khi thấy địa chỉ peer đổi, trừ khi đã kiểm địa chỉ đó trước (https://www.rfc-editor.org/rfc/rfc9000.html#section-9). Đổi chỉ do NAT rebinding cũng phải kiểm, vì server không phân biệt được với gói giả.",
+          why: "Endpoint MUST path validation khi thấy địa chỉ peer đổi, trừ khi đã kiểm địa chỉ đó trước (https://www.rfc-editor.org/rfc/rfc9000.html#section-9). Đổi địa chỉ do NAT rebinding cũng thuộc diện phải kiểm.",
         },
         {
           t: "**Thử thách đường mới** — server gửi `PATH_CHALLENGE`, client trả `PATH_RESPONSE` cùng 8 byte.",
@@ -160,10 +160,7 @@ BK.topic({
       t: "Bật 0-RTT ở edge thì nói rõ: chỉ cho `GET` idempotent, endpoint ghi dữ liệu trả 425 hoặc đợi handshake xong.",
       why: "Kẻ tấn công có thể chép early data sang instance server khác, và client tự retry làm request chạy hai lần (https://www.rfc-editor.org/rfc/rfc8470#section-4).",
     },
-    {
-      t: "Hỏi về HTTP/3 sau load balancer thì nhắc LB phải route theo connection ID, nếu không migration vô nghĩa.",
-      why: "Phần chung của HTTP/3 với HTTP/2 xem HTTP/1.1, HTTP/2, HTTP/3.",
-    },
+    "Hỏi về HTTP/3 sau load balancer thì nhắc LB phải route theo connection ID, nếu không migration vô nghĩa.",
   ],
   cards: [
     ["Vì sao QUIC sống được khi client đổi từ Wi-Fi sang 4G?", "Kết nối nhận diện bằng connection ID, không bằng 4-tuple. Server kiểm đường mới bằng `PATH_CHALLENGE` rồi reset congestion control."],
