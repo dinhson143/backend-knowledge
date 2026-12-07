@@ -75,7 +75,7 @@ BK.topic({
       points: [
         {
           t: "**Distributed monolith**: nhiều service nhưng chung DB hoặc phải deploy cùng lúc. Chịu đủ cái khó, không có cái lợi.",
-          why: "Đổi schema phải phối hợp mọi service, không team nào deploy độc lập.",
+          why: "Đổi schema phải phối hợp mọi service, không team nào deploy độc lập. Chung DB có chủ đích mà service vẫn deploy riêng: xem Service-based Architecture.",
         },
         {
           t: "**Conway’s Law**: kiến trúc phản chiếu cấu trúc giao tiếp của tổ chức; ranh giới service nên khớp ranh giới team.",
