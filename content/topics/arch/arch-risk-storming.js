@@ -21,7 +21,7 @@ BK.topic({
       points: [
         {
           t: "**Vẽ sơ đồ** thứ sắp build hoặc sắp đổi, ở vài mức trừu tượng.",
-          why: "Trang gốc khuyên dùng nhiều sơ đồ ở các mức khác nhau, gợi ý C4 model (https://riskstorming.com/). Ví dụ: rủi ro chọn database lộ ra ở mức container, rủi ro tích hợp hệ ngoài lộ ra ở mức system context. Xem C4 Model: vẽ sơ đồ kiến trúc.",
+          why: "Trang gốc khuyên dùng nhiều sơ đồ ở các mức khác nhau, gợi ý C4 model (https://riskstorming.com/). Xem C4 Model: vẽ sơ đồ kiến trúc.",
         },
         {
           t: "**Mỗi người tự ghi và chấm rủi ro** lên sticky note, im lặng, có timebox.",
@@ -32,8 +32,8 @@ BK.topic({
           why: "Dán gần phần bị ảnh hưởng để thấy rủi ro tập trung ở khối nào (https://riskstorming.com/). Cả team tham gia: architect, developer, tester, PM, người vận hành.",
         },
         {
-          t: "**Gộp thành risk register** với mức ưu tiên đã thống nhất, chú ý rủi ro chỉ một người thấy.",
-          why: "Trang gốc nhấn mạnh xem kỹ rủi ro chỉ một người nêu (https://riskstorming.com/). Rủi ro là cảm nhận theo kinh nghiệm, nên người đó có thể thấy điều cả team chưa gặp. Rủi ro bị đánh giá là không ảnh hưởng vẫn ghi lại, để biết team đã loại nó có chủ đích.",
+          t: "**Gộp thành risk register** với mức ưu tiên đã thống nhất, xem kỹ rủi ro chỉ một người thấy.",
+          why: "Trang gốc nhấn mạnh xem kỹ rủi ro chỉ một người nêu và chỗ bất đồng về mức ưu tiên (https://riskstorming.com/). Rủi ro là cảm nhận theo kinh nghiệm, nên người đó có thể thấy điều cả team chưa gặp. Rủi ro bị đánh giá là không ảnh hưởng vẫn ghi lại, để biết team đã loại nó có chủ đích.",
         },
         {
           t: "**Chọn cách giảm**, bắt đầu từ rủi ro ưu tiên cao: ngăn nó xảy ra hoặc chuẩn bị sửa khi nó xảy ra.",
@@ -77,7 +77,7 @@ BK.topic({
           },
           {
             cells: ["Technology", "Công nghệ đủ ổn định để xây trên đó chưa?", "Viết prototype hoặc walking skeleton, hoặc đổi kiến trúc."],
-            why: "Trang gốc liệt kê viết code (prototype, walking skeleton) và re-work kiến trúc là cách giảm rủi ro (https://riskstorming.com/).",
+            why: "Trang gốc liệt kê viết code (prototype, walking skeleton) và re-work kiến trúc là cách giảm rủi ro (https://riskstorming.com/). Đổi kiến trúc xong thì chạy lại risk storming để chắc không sinh rủi ro ưu tiên cao mới.",
           },
         ],
       },
@@ -86,7 +86,7 @@ BK.topic({
   points: [
     {
       t: "**Risk storming khác FMA**: risk storming tìm mọi loại rủi ro của dự án; FMA hỏi từng thành phần hỏng kiểu gì.",
-      why: "FMA đi theo critical flow của hệ thống đang chạy. Risk storming gồm cả rủi ro về con người và quy trình, làm từ đầu dự án và lặp lại trong iteration planning hoặc retrospective (https://riskstorming.com/). Xem Failure Mode Analysis (FMA).",
+      why: "FMA đi theo critical flow của hệ thống; risk storming gồm cả rủi ro về con người và quy trình (https://riskstorming.com/). Xem Failure Mode Analysis (FMA).",
     },
   ],
   tips: [
