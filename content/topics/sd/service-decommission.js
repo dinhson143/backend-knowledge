@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Service graph từ trace", "Cặp client và server của từng request", "Request không được sample, client không gắn tracing"],
-        why: "Service graph connector của OpenTelemetry Collector ghép client span với server span và sinh metric `traces_service_graph_request_total` có nhãn `client`, `server` (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/connector/servicegraphconnector/README.md). Trace thường được sample nên consumer gọi hiếm có thể không xuất hiện.",
+        why: "Service graph connector của OpenTelemetry Collector ghép client span với server span và sinh metric `traces_service_graph_request_total` có nhãn `client`, `server` (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/connector/servicegraphconnector/README.md). Trace không được sample thì không được xử lý hay export, nên consumer gọi hiếm có thể không xuất hiện (https://opentelemetry.io/docs/concepts/sampling/).",
       },
       {
         cells: ["Access log ở gateway, LB, mesh", "Mọi request kèm danh tính caller", "Caller dùng chung một credential"],
@@ -60,7 +60,7 @@ BK.topic({
       points: [
         {
           t: "**Công bố và gắn `Sunset`** — ghi ngày ngừng, hướng chuyển đổi, gắn header vào mọi response.",
-          why: "Client đọc header tự động, còn người đọc cần trang chính sách qua link `sunset`. Sau ngày đó client có thể nhận 4xx, 3xx hoặc không kết nối được (https://www.rfc-editor.org/rfc/rfc8594.html).",
+          why: "Client đọc header tự động, còn người đọc cần trang chính sách qua link `sunset`. Sau ngày đó client có thể nhận 4xx, 3xx hoặc không tương tác được nữa (https://www.rfc-editor.org/rfc/rfc8594.html). Đổi lifecycle sang deprecated trong catalog để service mới không phụ thuộc thêm: xem Service Catalog & Golden Path.",
         },
         {
           t: "**Tìm hết consumer** — gộp service graph, access log, consumer group và log truy cập cloud.",
@@ -72,7 +72,7 @@ BK.topic({
         },
         {
           t: "**Ngừng traffic, giữ đường lui** — trả `410 Gone` hoặc redirect, scale về 0 nhưng giữ artifact.",
-          why: "RFC 8594 lấy ví dụ server trả 410, hoặc 404 nếu không theo dõi URI cũ (https://www.rfc-editor.org/rfc/rfc8594.html). Giữ artifact và cấu hình một thời gian để bật lại nếu lộ consumer sót.",
+          why: "`410` báo resource không còn ở origin và nhiều khả năng là vĩnh viễn; không chắc vĩnh viễn thì dùng `404` (https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.11). Giữ artifact và cấu hình một thời gian để bật lại nếu lộ consumer sót.",
         },
         {
           t: "**Gỡ lối vào trước tài nguyên** — xoá bản ghi DNS và route ở gateway trước khi xoá thứ chúng trỏ tới.",
