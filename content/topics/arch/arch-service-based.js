@@ -7,7 +7,7 @@ BK.topic({
   needs: ["system-architecture", "modular-monolith"],
   tldr: {
     t: "**Service-based architecture**: chia hệ thống thành vài **domain service** thô, deploy riêng, thường dùng chung một database. Mỗi service làm trọn một quy trình nghiệp vụ và **không gọi service khác**.",
-    why: "Bài giảng Software Architecture của University of Queensland định nghĩa: hệ thống chia theo business domain, mỗi domain deploy thành một service phân tán, UI gọi các domain service (https://csse6400.uqcloud.net/handouts/service-based.pdf). Kiểu này do Mark Richards và Neal Ford mô tả trong sách Fundamentals of Software Architecture.",
+    why: "Bài giảng Software Architecture của University of Queensland định nghĩa: hệ thống chia theo business domain, mỗi domain deploy thành một service phân tán, UI gọi các domain service (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
   },
   story: {
     problem: "Monolith deploy chung đã chật, nhưng tách microservices thì phải tách dữ liệu, viết saga và dựng observability cùng lúc.",
@@ -106,12 +106,12 @@ BK.topic({
   tips: [
     {
       t: "Khi đề cần deploy riêng nhưng team nhỏ: đề xuất vài domain service thô, giữ database chung, nói rõ khi nào tách dữ liệu.",
-      why: "Tín hiệu để tách tiếp là database chung thành bottleneck, hoặc đổi bảng chung phải phối hợp nhiều team mỗi tuần.",
+      why: "Tín hiệu tách tiếp suy ra từ hai nhược điểm của database chung: bottleneck hiệu năng và data coupling khi đổi bảng chung (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
     },
   ],
   cards: [
-    ["Service-based khác microservices ở hai điểm nào?", "Service thô và ít hơn nhiều; thường dùng chung database nên giữ được transaction ACID trong từng service."],
-    ["Luật nào giữ service-based khỏi thành distributed monolith?", "Service không gọi nhau, mỗi quy trình nằm trọn trong một service, bảng dùng chung giữ tối thiểu."],
-    ["Database chung gây hại gì?", "Đổi bảng chung phải kiểm mọi service dùng nó, và service này có thể chặn tài nguyên database của service khác."],
+    ["Vì sao service-based giữ được transaction ACID?", "Mỗi quy trình nằm trọn trong một service dùng một database, nên service đó tự commit hoặc rollback."],
+    ["Vì sao domain service không được gọi nhau?", "Gọi nhau thì phải deploy cùng nhau hoặc thêm protocol giữa service; cả hai tăng coupling, dễ thành distributed monolith."],
+    ["Vì sao database chung giới hạn số service?", "Càng nhiều service thì thiết kế database chung càng rối và dễ thành bottleneck hiệu năng."],
   ],
 });
