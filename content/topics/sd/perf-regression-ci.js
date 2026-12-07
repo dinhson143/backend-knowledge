@@ -33,7 +33,7 @@ BK.topic({
         },
         {
           t: "**So bằng kiểm định thống kê** — benchstat cho Go, `pyperf compare_to` cho Python.",
-          why: "benchstat dùng Mann-Whitney U-test và in `~` khi không có khác biệt có ý nghĩa. `pyperf compare_to` dùng Student's t-test hai phía và in \"not significant\" (https://pyperf.readthedocs.io/en/latest/cli.html).",
+          why: "`pyperf compare_to` dùng Student's t-test hai phía và in \"not significant\" (https://pyperf.readthedocs.io/en/latest/cli.html). Cách đọc output benchstat: xem Microbenchmark: JIT, JMH & Go bench.",
         },
         {
           t: "**Áp ngưỡng độ lớn** — chỉ đỏ khi significant và chậm hơn quá ngưỡng.",
@@ -82,7 +82,7 @@ BK.topic({
           },
           {
             cells: ["Số lần và số byte cấp phát", "Gần như tất định với cùng input.", "Không thấy hồi quy CPU thuần."],
-            why: "Go in thống kê cấp phát bằng cờ `-benchmem` (https://pkg.go.dev/cmd/go/internal/test). Cấp phát tăng thường kéo GC tăng, nên đây là tín hiệu sớm rẻ; câu sau là suy luận.",
+            why: "Go in thống kê cấp phát bằng cờ `-benchmem` (https://pkg.go.dev/cmd/go#hdr-Testing_flags). Cấp phát tăng thường kéo GC tăng, nên đây là tín hiệu sớm rẻ; câu sau là suy luận.",
           },
           {
             cells: ["p99 latency từ load test", "Thấp, cần môi trường giống production.", "Hồi quy nhỏ trong một hàm."],
@@ -96,7 +96,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy lại tới khi xanh** biến gate thành trò may rủi.",
-          why: "benchstat gọi đây là multiple testing: chạy lại tới khi ra kết quả mong muốn làm kết luận lệch về dương tính giả (https://pkg.go.dev/golang.org/x/perf/cmd/benchstat). Đỏ thì điều tra, không bấm retry.",
+          why: "Mỗi lần retry là thêm một cơ hội dương tính giả lọt qua; benchstat gọi lỗi này là multiple testing. Đỏ thì điều tra, không bấm retry.",
         },
         {
           t: "**Nhiều benchmark thì luôn có vài cái đỏ** dù code không đổi.",
