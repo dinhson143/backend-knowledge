@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Event, registry mode `FORWARD`", "Producer", "Consumer không còn đọc dữ liệu cũ"],
-        why: "`FORWARD` cho consumer schema cũ đọc dữ liệu mới, nên producer lên trước; consumer nâng sau khi dữ liệu cũ không còn tới tay họ (https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html).",
+        why: "`FORWARD` cho consumer schema cũ đọc dữ liệu mới, nhưng consumer schema mới chưa chắc đọc được dữ liệu cũ. Nên producer lên trước; consumer nâng sau khi dữ liệu ghi bằng schema cũ không còn tới tay họ (https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html).",
       },
       {
         cells: ["Event, registry mode `FULL`", "Thứ tự nào cũng được", "Chỉ thêm hoặc bỏ field tuỳ chọn"],
@@ -62,7 +62,7 @@ BK.topic({
     },
     {
       t: "**Kiểm N-1 trước deploy** bằng contract test với version đang chạy ở môi trường đích, không chỉ với nhánh main.",
-      why: "Bản main của provider có thể chưa deploy, nên test xanh với main không chứng minh tương thích với production. Xem Contract Testing.",
+      why: "Bản main của provider có thể chưa deploy, nên test xanh với main không chứng minh tương thích với production. Pact `can-i-deploy` kiểm đúng điều này: bản sắp deploy đã verify thành công với các bản đang có ở môi trường đích chưa (https://docs.pact.io/pact_broker/can_i_deploy). Xem Contract Testing.",
     },
   ],
   sections: [
