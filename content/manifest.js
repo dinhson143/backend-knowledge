@@ -46,6 +46,7 @@
     "content/topics/sd/upload-resumable.js",
     "content/topics/sd/content-defined-chunking.js",
     "content/topics/sd/image-pipeline.js",
+    "content/topics/sd/live-video-ingest.js",
     "content/topics/sd/search.js",
     "content/topics/sd/search-distributed-query.js",
     "content/topics/sd/search-relevance-eval.js",
