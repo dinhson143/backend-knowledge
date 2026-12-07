@@ -55,6 +55,7 @@
     "content/topics/sd/pubsub-routing.js",
     "content/topics/sd/streams.js",
     "content/topics/sd/dist-lock.js",
+    "content/topics/sd/global-concurrency-limit.js",
     "content/topics/sd/dist-cache.js",
     "content/topics/sd/cache-sizing.js",
     "content/topics/sd/cache-eviction-policies.js",

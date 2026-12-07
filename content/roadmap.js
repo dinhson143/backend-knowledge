@@ -43,7 +43,7 @@ window.ROADMAP = [
     parts: [
       { id: "s3.async", title: "Message Queue & Streaming", topics: ["queue", "pubsub-routing", "streams", "kafka", "message-ordering", "message-priority"] },
       { id: "s3.resilience", title: "Resilience & Idempotency", topics: ["resilience", "stability-antipatterns", "metastable-failures", "cell-architecture", "graceful-degradation", "idempotency"] },
-      { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "consensus", "pattern-contention"] },
+      { id: "s3.contention", title: "Contention & Locking", topics: ["db-locking", "dist-lock", "global-concurrency-limit", "consensus", "pattern-contention"] },
       { id: "s3.workflow", title: "Multi-step Processes", topics: ["pattern-multi-step", "command-delivery-ack", "outbox-cdc", "inbox-pattern", "webhook-delivery", "notification-system", "email-deliverability", "wf-chain", "wf-fan-out-fan-in", "wf-branch-wait", "durable-execution", "distributed-transactions", "money-ledger", "job-scheduling"] },
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
       { id: "s3.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["zookeeper-etcd", "temporal", "kafka-kinesis-pulsar", "rabbitmq", "sqs-sns", "mqtt", "kafka-connect-schema-registry", "kafka-transactions", "kafka-consumer-autoscaling"] },
