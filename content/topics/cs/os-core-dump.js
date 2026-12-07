@@ -7,12 +7,12 @@ BK.topic({
   needs: ["os-signals-shutdown", "os-memory-layout"],
   tldr: {
     t: "**Core dump** là ảnh bộ nhớ của process lúc chết vì signal như `SIGSEGV`, `SIGABRT`. Kernel ghi theo `/proc/sys/kernel/core_pattern`; mở bằng gdb rồi gõ `bt` để thấy stack lúc chết.",
-    why: "Mười hai signal có hành động mặc định Core: kết thúc process và dump core (https://man7.org/linux/man-pages/man7/signal.7.html). Điều kiện ghi, tên file và cách pipe sang chương trình nằm trong core(5) (https://man7.org/linux/man-pages/man5/core.5.html).",
+    why: "Signal có hành động mặc định Core sẽ kết thúc process và dump core (https://man7.org/linux/man-pages/man7/signal.7.html). Điều kiện ghi, tên file và cách pipe sang chương trình nằm trong core(5) (https://man7.org/linux/man-pages/man5/core.5.html).",
   },
   story: {
     problem: "Worker có native extension chết lúc 3 giờ sáng, log chỉ có `Segmentation fault` và không tái hiện được.",
     idea: "Bật core dump để giữ bộ nhớ lúc chết, sáng hôm sau mở bằng gdb xem stack từng thread.",
-    tradeoff: "File core lớn cỡ bộ nhớ process và chứa mọi secret trong RAM, nên cần giới hạn dung lượng và quyền đọc.",
+    tradeoff: "File core có thể lớn gần bằng bộ nhớ process và chứa mọi secret trong RAM, nên cần giới hạn dung lượng và quyền đọc.",
   },
   sections: [
     {
@@ -21,7 +21,7 @@ BK.topic({
       points: [
         {
           t: "**Process nhận signal Core** — `SIGSEGV`, `SIGABRT`, `SIGBUS`, `SIGFPE`, `SIGILL`, `SIGQUIT` là hay gặp nhất.",
-          why: "signal(7) liệt kê mười hai signal có hành động mặc định Core, gồm cả `SIGSYS`, `SIGTRAP`, `SIGXCPU`, `SIGXFSZ` (https://man7.org/linux/man-pages/man7/signal.7.html). Python `os.abort()` gửi `SIGABRT` cho chính process (https://docs.python.org/3/library/os.html#os.abort).",
+          why: "signal(7) còn liệt kê `SIGSYS`, `SIGTRAP`, `SIGXCPU`, `SIGXFSZ` có hành động Core; `SIGIOT` và `SIGUNUSED` chỉ là tên khác của `SIGABRT` và `SIGSYS` (https://man7.org/linux/man-pages/man7/signal.7.html). Python `os.abort()` gửi `SIGABRT` cho chính process (https://docs.python.org/3/library/os.html#os.abort).",
         },
         {
           t: "**Kernel kiểm tra điều kiện** — `RLIMIT_CORE` bằng 0, thiếu quyền ghi hay đĩa đầy thì không có core.",
@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Mở bằng gdb, đọc `bt`** — `coredumpctl debug` hoặc `gdb <binary> <core>`, rồi xem stack mọi thread.",
-          why: "`coredumpctl debug` mở debugger trên core khớp gần nhất, mặc định là gdb, có từ systemd 239 (https://man7.org/linux/man-pages/man1/coredumpctl.1.html). gdb mở core cần đúng binary đã chạy để dịch địa chỉ ra tên hàm.",
+          why: "`coredumpctl debug` mở debugger trên core khớp gần nhất, mặc định là gdb, có từ systemd 239 (https://man7.org/linux/man-pages/man1/coredumpctl.1.html). Core thường chỉ chứa một phần bộ nhớ; gdb đọc symbol và phần còn lại từ file binary (https://sourceware.org/gdb/current/onlinedocs/gdb.html/Files.html). Suy ra binary phải đúng bản đã chạy.",
         },
       ],
     },
@@ -88,7 +88,7 @@ BK.topic({
           },
           {
             cells: ["`thread apply all bt`", "Stack của mọi thread, cần cho deadlock và process nhiều thread."],
-            why: "Mặc định `bt` chỉ in thread hiện tại; gdb gợi ý lệnh này khi xem core của chương trình nhiều thread (https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html).",
+            why: "Mặc định `bt` chỉ in thread hiện tại; docs gdb dùng `thread apply all backtrace` để in mọi thread, và `bt` là alias của `backtrace` (https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html).",
           },
         ],
       },
@@ -102,7 +102,7 @@ BK.topic({
         },
         {
           t: "**Container không tự có core**: `core_pattern` của host quyết định, pipe handler chạy ngoài container.",
-          why: "Chương trình nhận core qua pipe chạy trong namespace gốc của host, không trong namespace của process chết (https://man7.org/linux/man-pages/man5/core.5.html). Muốn lấy core từ pod thì phải cấu hình trên node.",
+          why: "Chương trình nhận core qua pipe chạy trong namespace gốc của host, không trong namespace của process chết (https://man7.org/linux/man-pages/man5/core.5.html). Suy ra muốn lấy core từ pod thì phải cấu hình `core_pattern` và handler trên node.",
         },
         {
           t: "**Go và Python có cách riêng**: Go cần `GOTRACEBACK=crash`, Python bật `faulthandler` để có traceback.",

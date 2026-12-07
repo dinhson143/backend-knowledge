@@ -46,7 +46,7 @@ BK.topic({
         },
         {
           t: "**`rename` đè file cũ** — tên `app.conf` giờ trỏ tới inode mới.",
-          why: "`rename` thay `newpath` đã tồn tại một cách nguyên tử, và chỉ chạy trong cùng một filesystem, khác thì báo `EXDEV` (https://man7.org/linux/man-pages/man2/rename.2.html).",
+          why: "`rename` thay `newpath` đã tồn tại một cách nguyên tử, và chỉ chạy trong cùng một mount; khác mount thì báo `EXDEV`, kể cả khi là cùng filesystem (https://man7.org/linux/man-pages/man2/rename.2.html).",
         },
         {
           t: "**Watch cũ nhận `IN_DELETE_SELF`** — inode cũ mất tên cuối cùng, kernel gỡ watch kèm `IN_IGNORED`.",
@@ -175,7 +175,7 @@ BK.topic({
     "Được hỏi hot reload config: watch thư mục, lọc theo tên với `IN_CLOSE_WRITE` và `IN_MOVED_TO`, đọc lại cả file, có poll dự phòng.",
   ],
   cards: [
-    ["Vì sao watch theo file hỏng sau khi editor lưu?", "Nhiều công cụ lưu bằng cách ghi file tạm rồi `rename` đè; watch gắn inode cũ nên nhận `IN_DELETE_SELF` rồi bị gỡ."],
+    ["Vì sao watch theo file hỏng sau khi editor lưu?", "Công cụ lưu kiểu atomic save ghi file tạm rồi `rename` đè; watch gắn inode cũ nên nhận `IN_DELETE_SELF` rồi bị gỡ."],
     ["`inotify_add_watch` báo `ENOSPC` nghĩa là gì?", "Hết hạn mức `max_user_watches` của user, không phải đĩa đầy."],
     ["Khi nào cần fanotify thay inotify?", "Khi cần theo dõi cả mount hoặc filesystem, hoặc chặn truy cập bằng permission event như phần mềm quét virus."],
   ],

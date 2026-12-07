@@ -81,7 +81,7 @@ BK.topic({
           },
           {
             cells: ["Hết `timeout`.", "Có thể vẫn sai."],
-            why: "Java `awaitNanos` trả số nano giây còn lại, để vòng lặp quyết định chờ tiếp bao lâu. Python `wait_for(predicate, timeout)` tự lặp và tự tính phần timeout còn lại (https://docs.python.org/3/library/threading.html).",
+            why: "Java `awaitNanos` trả số nano giây còn lại, để vòng lặp quyết định chờ tiếp bao lâu. Python `wait_for(predicate, timeout)` tự gọi `wait` lặp lại tới khi predicate đúng hoặc hết timeout (https://docs.python.org/3/library/threading.html).",
           },
         ],
       },
@@ -168,7 +168,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi semaphore khác mutex: semaphore đếm được và không có chủ, mutex có chủ và chỉ thread đã khoá mới mở.",
     "Viết `wait` thì viết luôn `while` quanh nó, hoặc dùng `wait_for(predicate)` trong Python.",
   ],
   cards: [
