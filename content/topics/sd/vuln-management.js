@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "**Disclosure policy có phạm vi, safe harbor và mốc phản hồi**, và cam kết không kiện người báo thiện chí.",
-          why: "OWASP liệt kê hệ thống trong phạm vi, điều khoản pháp lý cho kiểm thử thiện chí, mốc phản hồi đầu, xác nhận, sửa (https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html). Nội dung pháp lý cần luật sư duyệt.",
+          why: "OWASP gợi ý nêu hệ thống trong phạm vi, safe harbor cho kiểm thử thiện chí và mốc phản hồi đầu, triage (https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html). Nội dung pháp lý cần luật sư duyệt.",
         },
         {
           t: "**Bug bounty chỉ thêm sau khi quy trình disclosure đã chạy ổn**.",
@@ -142,7 +142,7 @@ BK.topic({
     },
     {
       t: "Nhà nghiên cứu thường có hạn công bố riêng; Google Project Zero công bố sau 90 ngày dù đã vá hay chưa.",
-      why: "Policy của Project Zero đặt hạn 90 ngày và công bố khi hết hạn bất kể lúc nào lỗi được sửa (https://projectzero.google/vulnerability-disclosure-policy.html).",
+      why: "Policy của Project Zero đặt hạn 90 ngày và công bố khi hết hạn bất kể lúc nào lỗi được sửa; lỗi đang bị khai thác thì công bố sau 7 ngày. Policy ghi kế hoạch rút hạn xuống 60 ngày từ 2/2/2027 (https://projectzero.google/vulnerability-disclosure-policy.html).",
     },
   ],
   cards: [

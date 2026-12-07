@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sec-audit-logging", "slo-alerting"],
   tldr: {
     t: "Security monitoring gom **log control plane, audit và mạng** về một chỗ, chạy **detection rule** và phát hiện bất thường, rồi tinh chỉnh để mỗi cảnh báo đáng được người xem.",
-    why: "Ghi log chưa đủ: không ai đọc thì xâm nhập vẫn lọt. Nhiều nguồn quan trọng mặc định không bật hoặc chỉ giữ ngắn, nên phải chọn và bật trước khi cần. Ghi sự kiện nào và chống sửa log: xem Audit log và log bảo mật.",
+    why: "Ghi log chưa đủ: không ai đọc thì xâm nhập vẫn lọt. Nhiều nguồn quan trọng mặc định không bật hoặc chỉ giữ ngắn, nên phải chọn và bật trước khi cần. Ghi sự kiện nào và chống sửa log: xem Audit log và log bảo mật. Phát hiện trên host và container bằng syscall: xem Runtime Security & Threat Detection.",
   },
   story: {
     problem: "Access key bị lộ, kẻ tấn công tạo user mới và tắt logging; ba tuần sau team mới biết qua hoá đơn.",
@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Kubernetes audit log", "Request tới kube-apiserver: ai, verb nào, resource nào.", "Không có `--audit-policy-file` thì không ghi gì."],
-            why: "Policy có bốn level: `None`, `Metadata` (không body), `Request` (thêm request body), `RequestResponse` (thêm response body); rule khớp đầu tiên quyết level (https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/). Theo định nghĩa đó, đặt Secret ở `Request` trở lên là chép nội dung secret vào log.",
+            why: "Rule khớp đầu tiên trong policy quyết level; level `Request` trở lên ghi cả request body (https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/). Vì vậy đặt Secret ở `Request` trở lên là chép nội dung secret vào log. Bốn level và cách dùng audit log để bắt `exec` vào pod: xem Runtime Security & Threat Detection.",
           },
           {
             cells: ["Log mạng và DNS", "Kết nối ra vào và tên miền máy chủ đã tra.", "Tuỳ nền tảng; phải bật nếu muốn tự phân tích."],
@@ -81,7 +81,7 @@ BK.topic({
         },
         {
           t: "**Gửi đúng kênh có runbook** — mức cao gọi người trực, mức thấp vào hàng đợi xem ban ngày.",
-          why: "Cùng nguyên tắc với alert vận hành: chỉ page khi cần người hành động ngay. Xem SLO & Alerting thực chiến. Sự cố bảo mật đã xác nhận thì chạy quy trình ở Incident Response & Postmortem.",
+          why: "Cùng nguyên tắc với alert vận hành: chỉ page khi cần người hành động ngay. Xem SLO & Alerting thực chiến. Sự cố bảo mật đã xác nhận thì chạy quy trình riêng: xem Security Incident Response.",
         },
       ],
     },
@@ -119,7 +119,7 @@ BK.topic({
   ],
   cards: [
     ["CloudTrail mặc định có ghi việc đọc object S3 không?", "Không. Đó là data event, phải bật riêng; mặc định chỉ có management events."],
-    ["Kubernetes không có `--audit-policy-file` thì sao?", "kube-apiserver không ghi audit event nào."],
+    ["Google Cloud mặc định có ghi Data Access audit log không?", "Không, trừ BigQuery; phải bật riêng cho từng dịch vụ. Admin Activity thì luôn ghi."],
     ["Khi nào tạo suppression rule?", "Khi một finding lặp lại nhiều lần đã xác nhận là báo giả; lọc hẹp theo loại finding và asset cụ thể."],
   ],
 });

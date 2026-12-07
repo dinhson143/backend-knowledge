@@ -22,7 +22,7 @@ BK.topic({
         rows: [
           {
             cells: ["Prefix như `sk_live_`", "Cho người và scanner biết đây là key của ai, loại gì, môi trường nào."],
-            why: "Stripe dùng `pk_`, `rk_`, `sk_` cho publishable, restricted, secret key, kèm `live` hoặc `test` (https://docs.stripe.com/keys). GitHub chọn dấu `_` vì nó không thuộc Base64 nên chuỗi ngẫu nhiên như SHA khó khớp nhầm (https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/).",
+            why: "Stripe dùng `pk_`, `rk_`, `sk_` cho publishable, restricted, secret key, kèm `live` hoặc `test` (https://docs.stripe.com/keys). GitHub chọn dấu `_` vì nó không thuộc Base64 nên token khó trùng chuỗi ngẫu nhiên; chỉ riêng prefix, GitHub kỳ vọng false positive của secret scanning xuống 0,5% (https://blog.github.com/engineering/platform-security/behind-githubs-new-authentication-token-formats/).",
           },
           {
             cells: ["Phần ngẫu nhiên", "Sinh bằng CSPRNG, đủ dài để không đoán được."],
@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Checksum cuối key", "Cho phép loại chuỗi giả ngay, không cần hỏi DB."],
-            why: "GitHub đặt checksum 32 bit (CRC32, mã Base62) ở 6 ký tự cuối token; tác giả kỳ vọng tỉ lệ false positive của secret scanning xuống 0,5% (https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/). Checksum không thay được xác thực: ai cũng tính được CRC32.",
+            why: "GitHub đặt checksum 32 bit (CRC32, mã Base62) ở 6 ký tự cuối token để secret scanning loại token giả mà không tra DB (https://blog.github.com/engineering/platform-security/behind-githubs-new-authentication-token-formats/). Checksum không thay được xác thực: ai cũng tính được CRC32.",
           },
         ],
       },
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Xoay vòng chồng lấn** — key mới chạy song song key cũ, đổi client, chờ key cũ hết lưu lượng rồi tắt.",
-          why: "Stripe để cả hai key chạy tới 7 ngày khi xoay trên Dashboard và khuyên chỉ cho key cũ hết hạn khi lưu lượng của nó về 0 vài giờ hoặc vài ngày (https://docs.stripe.com/keys). AWS khuyên deactivate key cũ trước, kiểm last used, rồi mới xoá (https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html).",
+          why: "Stripe để cả hai key chạy tới 7 ngày khi xoay trên Dashboard và khuyên chỉ cho key cũ hết hạn khi lưu lượng của nó về 0 vài giờ hoặc vài ngày (https://docs.stripe.com/keys). AWS khuyên kiểm last used của key cũ, deactivate thay vì xoá ngay, chờ chắc mọi app đã đổi rồi mới xoá (https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html).",
         },
         {
           t: "**Thu hồi** — key lộ hoặc người giữ key rời team thì xoay hoặc vô hiệu ngay, không chờ hết hạn.",
@@ -97,7 +97,7 @@ BK.topic({
           why: "GitHub khuyên coi mọi secret họ báo là công khai và đã bị lộ (https://docs.github.com/en/code-security/secret-scanning/secret-scanning-partnership-program/secret-scanning-partner-program). Quyết thu hồi tự động hay báo khách là chính sách của bạn.",
         },
         {
-          t: "**Push protection chặn key trước khi vào repo**, nhưng người có quyền ghi vẫn bypass được.",
+          t: "**Push protection chặn key trước khi vào repo**, nhưng mặc định người có quyền ghi vẫn bypass được.",
           why: "Push protection cho user bật mặc định trên GitHub.com với repo công khai; bản cấp repository mặc định tắt, và mỗi lần bypass sinh alert cùng audit log (https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection).",
         },
       ],
