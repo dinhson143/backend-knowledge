@@ -7,7 +7,7 @@ BK.topic({
   needs: ["api-design"],
   tldr: {
     t: "**Partial response** cho client chọn field cần lấy, như `$fields=name,author`, để response nhỏ lại. Google dùng **field mask**, JSON:API dùng `fields[TYPE]`, GraphQL bắt mọi query tự chọn field.",
-    why: "AIP-157 cho phép API hỗ trợ partial response nhưng không bắt buộc, và ưu tiên view enum trước field mask (https://google.aip.dev/157). Field mask là danh sách đường dẫn field; cú pháp nằm ở AIP-161 (https://google.aip.dev/161).",
+    why: "AIP-157 cho phép API hỗ trợ partial response nhưng không bắt buộc, và ưu tiên view enum trước field mask (https://google.aip.dev/157). Ở dạng JSON, field mask là một chuỗi các đường dẫn cách nhau bằng dấu phẩy (https://protobuf.dev/reference/protobuf/google.protobuf/#field-mask); luật đường dẫn nằm ở AIP-161 (https://google.aip.dev/161).",
   },
   story: {
     problem: "Màn hình danh sách chỉ cần tên và ảnh, nhưng API trả cả resource kèm mọi field con.",
