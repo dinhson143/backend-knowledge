@@ -94,7 +94,7 @@ BK.topic({
   points: [
     {
       t: "**Auto trước, span tay sau**: span cha dài mà span con thưa là chỗ cần thêm span tay.",
-      why: "Đây là cách làm suy luận từ giới hạn ở trên. Đọc khoảng trống giữa các span con: xem Distributed Tracing chuyên sâu. eBPF instrumentation không cần runtime agent nhưng cũng không thấy ý nghĩa nghiệp vụ: xem eBPF cho Observability.",
+      why: "Đây là cách làm suy luận từ giới hạn ở trên. Đọc khoảng trống giữa các span con: xem Distributed Tracing chuyên sâu. Agent gửi OTLP tới collector; chạy collector: xem OpenTelemetry Collector khi vận hành. eBPF instrumentation không cần runtime agent nhưng cũng không thấy ý nghĩa nghiệp vụ: xem eBPF cho Observability.",
     },
   ],
   tips: [
