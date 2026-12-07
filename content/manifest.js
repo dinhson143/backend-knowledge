@@ -404,6 +404,7 @@
     "content/topics/cs/os-context-switch.js",
     "content/topics/cs/os-memory-layout.js",
     "content/topics/cs/os-virtual-memory.js",
+    "content/topics/cs/os-huge-pages.js",
     "content/topics/cs/os-memory-allocator.js",
     "content/topics/cs/os-syscall-kernel-mode.js",
     "content/topics/cs/os-scheduling.js",

@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Huge page", "Trang 2 MB hoặc 1 GB", "Một mục TLB phủ rộng hơn 512 lần"],
-        why: "Giảm TLB miss cho database và JVM heap lớn; đổi lại có thể phí bộ nhớ và khó cấp phát.",
+        why: "Giảm TLB miss cho database và JVM heap lớn; đổi lại có thể phí bộ nhớ và khó cấp phát. Xem Huge Pages & THP.",
       },
     ],
   },
