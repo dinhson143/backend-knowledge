@@ -46,7 +46,7 @@ BK.topic({
         },
         {
           t: "**Ghi manifest** — liệt kê data file mới kèm partition và thống kê cột.",
-          why: "Manifest giữ đường dẫn từng data file cùng số liệu như min, max mỗi cột, nên planner bỏ được file không khớp điều kiện mà không mở file (https://iceberg.apache.org/spec/).",
+          why: "Manifest giữ đường dẫn từng data file cùng metrics mỗi cột, gồm cận dưới và cận trên (`lower_bounds`, `upper_bounds`; v4 gom vào `content_stats`). Nhờ đó planner bỏ được file không khớp điều kiện mà không mở file (https://iceberg.apache.org/spec/).",
         },
         {
           t: "**Ghi snapshot** — manifest list gom mọi manifest tạo thành trạng thái bảng tại một thời điểm.",
@@ -105,7 +105,7 @@ BK.topic({
         rows: [
           {
             cells: ["Compaction", "Gộp file nhỏ thành file lớn hơn.", "Iceberg nhắm file 512 MB."],
-            why: "File nhỏ tăng metadata và mỗi file có chi phí mở; `rewriteDataFiles` gộp chúng (https://iceberg.apache.org/docs/latest/maintenance/). `write.target-file-size-bytes` mặc định 536870912 (https://iceberg.apache.org/docs/latest/configuration/). Delta Lake có `OPTIMIZE` và auto compaction, mặc định nhắm 128 MB (https://docs.delta.io/latest/optimizations-oss.html).",
+            why: "File nhỏ tăng metadata và mỗi file có chi phí mở; `rewriteDataFiles` gộp chúng (https://iceberg.apache.org/docs/latest/maintenance/). `write.target-file-size-bytes` mặc định 536870912 (https://iceberg.apache.org/docs/latest/configuration/). Delta Lake có `OPTIMIZE`; riêng auto compaction mặc định nhắm file 128 MB (https://docs.delta.io/optimizations-oss/).",
           },
           {
             cells: ["Expire snapshot", "Xoá snapshot cũ và data file chỉ chúng dùng.", "Iceberg: snapshot quá 5 ngày, giữ tối thiểu 1."],
@@ -127,7 +127,7 @@ BK.topic({
       points: [
         {
           t: "**Catalog** ánh xạ tên bảng tới metadata hiện tại và là nơi thực hiện phép đổi con trỏ nguyên tử.",
-          why: "Iceberg trên Spark cấu hình catalog bằng `spark.sql.catalog.<name>.type`, nhận `hive`, `hadoop`, `rest`, `glue`, `jdbc` hoặc `nessie` (https://iceberg.apache.org/docs/latest/spark-configuration/). Catalog đứng giữa nên mọi engine đọc và ghi cùng một bảng cần trỏ tới cùng catalog đó.",
+          why: "Việc quan trọng nhất của catalog là theo dõi metadata hiện tại của bảng (https://iceberg.apache.org/terms/). Với metastore, phép đổi là check-and-put trên con trỏ lưu trong metastore hoặc database (https://iceberg.apache.org/spec/). Iceberg trên Spark cấu hình catalog bằng `spark.sql.catalog.<name>.type`, nhận `hive`, `hadoop`, `rest`, `glue`, `jdbc` hoặc `nessie` (https://iceberg.apache.org/docs/latest/spark-configuration/). Catalog đứng giữa nên mọi engine đọc và ghi cùng một bảng cần trỏ tới cùng catalog đó.",
         },
         {
           t: "**Delta Lake** ghi mỗi commit thành một file JSON đánh số trong `_delta_log/`; checkpoint Parquet tóm tắt log.",
@@ -135,7 +135,7 @@ BK.topic({
         },
         {
           t: "**Time travel** chỉ đọc được snapshot còn giữ; expire hay hết retention là mất đường quay lại.",
-          why: "Đọc snapshot cũ chỉ được khi snapshot và data file của nó chưa bị expire. Delta mặc định giữ lịch sử 30 ngày và data file đã xoá logic 1 tuần (https://docs.delta.io/latest/table-properties.html). Xem ETL/ELT & Data Pipeline.",
+          why: "Đọc snapshot cũ chỉ được khi snapshot và data file của nó chưa bị expire. Delta mặc định giữ lịch sử 30 ngày và data file đã xoá logic 1 tuần (https://docs.delta.io/table-properties/). Xem ETL/ELT & Data Pipeline.",
         },
       ],
     },
