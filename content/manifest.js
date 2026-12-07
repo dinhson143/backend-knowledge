@@ -274,6 +274,7 @@
     "content/topics/lld/patterns-decorator-facade.js",
     "content/topics/lld/patterns-creational.js",
     "content/topics/lld/patterns-composite-adapter.js",
+    "content/topics/lld/lld-di-composition.js",
     "content/topics/lld/ood-state-machine.js",
     "content/topics/lld/lld-undo-redo.js",
     "content/topics/lld/concurrency.js",
