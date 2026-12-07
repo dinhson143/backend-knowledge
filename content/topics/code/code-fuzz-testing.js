@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Jazzer (JVM)", "Method JUnit 5 có `@FuzzTest`", "Đặt `JAZZER_FUZZ=1` khi chạy test", "Thư mục inputs trong `src/test/resources`"],
-        why: "Mặc định Jazzer chạy regression mode: chỉ phát lại các input đã gây crash, như unit test (https://github.com/CodeIntelligenceTesting/jazzer). Cần JUnit 5.9.0 trở lên. Bug detector có sẵn báo SSRF, path traversal, OS command injection.",
+        why: "Mặc định Jazzer chạy regression mode: phát lại các input trong thư mục inputs như unit test, chỉ fuzz khi bật `JAZZER_FUZZ` (https://github.com/CodeIntelligenceTesting/jazzer). Cần JUnit 5.9.0 trở lên. Bug detector có sẵn báo SSRF, path traversal, OS command injection.",
       },
     ],
   },
@@ -197,7 +197,7 @@ BK.topic({
         },
         {
           t: "**Commit input hỏng vào repo** để CI phát lại mỗi lần, không cần bật chế độ fuzz.",
-          why: "Go chạy file trong `testdata/fuzz/` như unit test ở mọi lần `go test` (https://go.dev/doc/security/fuzz/); Jazzer làm tương tự ở regression mode (https://github.com/CodeIntelligenceTesting/jazzer). Chạy fuzz dài thì để job riêng, không chặn pull request.",
+          why: "Go chạy file trong `testdata/fuzz/` như unit test ở mọi lần `go test` (https://go.dev/doc/security/fuzz/); Jazzer làm tương tự ở regression mode (https://github.com/CodeIntelligenceTesting/jazzer).",
         },
       ],
     },

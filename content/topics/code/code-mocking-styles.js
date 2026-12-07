@@ -19,7 +19,7 @@ BK.topic({
     rows: [
       {
         cells: ["Collaborator trong test", "Object thật; test double khi đồ thật khó dùng", "Mock cho mọi object có hành vi đáng kể"],
-        why: "Tên Detroit và London chỉ nơi hai cách làm xuất hiện; nhiều người theo mockist không thích tên này (https://martinfowler.com/articles/mocksArentStubs.html).",
+        why: "Fowler ghi classical đôi khi được gọi là kiểu \"Detroit\", mockist là kiểu \"London\" (https://martinfowler.com/articles/mocksArentStubs.html). Nhiều người theo mockist không thích cách gọi ngụ ý hai trường phái tách biệt.",
       },
       {
         cells: ["Kiểm gì", "State verification: giá trị trả về, state sau khi chạy", "Behavior verification: SUT gọi đúng collaborator với đúng đối số"],

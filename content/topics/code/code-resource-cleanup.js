@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Go", "`defer f.Close()` ngay sau lệnh mở", "Hàm bao ngoài return hoặc panic", "Lỗi trả về của `Close` bị bỏ nếu không bắt"],
-        why: "Lệnh defer chạy theo thứ tự LIFO sau khi hàm bao ngoài return, đối số được tính ngay lúc gặp `defer` (https://go.dev/blog/defer-panic-and-recover). Muốn giữ lỗi của `Close`, defer một closure gán vào named return value, vì defer đọc và ghi được giá trị đó.",
+        why: "Lệnh defer chạy theo thứ tự LIFO khi hàm bao ngoài return, kể cả khi goroutine đang panic (https://go.dev/ref/spec#Defer_statements). Muốn giữ lỗi của `Close`, defer một closure gán vào named return value, vì defer đọc và ghi được giá trị đó.",
       },
       {
         cells: ["Rust", "RAII: trait `Drop` chạy khi value ra khỏi scope", "Value hết owner, không cần gọi", "`drop` không trả lỗi; cần lỗi thì gọi hàm đóng riêng"],
@@ -35,7 +35,7 @@ BK.topic({
       },
       {
         cells: ["C#", "`using` với `IDisposable`, `await using` với `IAsyncDisposable`", "Rời khối, hoặc cuối scope với using declaration", "Compiler sinh `try/finally`, nên `Dispose` chạy cả khi `return` sớm"],
-        why: "Compiler viết lại `using` thành `try/finally`, nên `return` hay exception trong khối vẫn gọi `Dispose` (https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using). Nhiều biến trong một `using` dispose ngược thứ tự khai báo. Biến khai báo bằng `using` là readonly, không gán lại được.",
+        why: "Exception trong khối cũng không bỏ qua được `Dispose` (https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using). Nhiều biến trong một `using` dispose ngược thứ tự khai báo. Biến khai báo bằng `using` là readonly, không gán lại được.",
       },
     ],
   },
@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Đóng ngược thứ tự mở** — `stmt` trước, `conn` sau, vì resource sau thường dựa vào resource trước.",
-          why: "Statement dùng connection; đóng connection trước thì statement đóng trên một connection đã chết. Python, Go, Rust, C# cũng đóng ngược thứ tự mở.",
+          why: "Statement dùng connection; đóng connection trước thì statement đóng trên một connection đã chết.",
         },
         {
           t: "**Lỗi lúc đóng thành suppressed** — exception của thân khối được giữ làm lỗi chính.",
@@ -104,11 +104,11 @@ BK.topic({
         },
         {
           t: "**Finalizer không phải cơ chế dọn**: `finalize()` của Java đã deprecated for removal, `__del__` của Python không chắc được gọi.",
-          why: "Javadoc của `Object.finalize` đánh dấu deprecated từ Java 9 và khuyên dùng `close` cùng try-with-resources, hoặc `Cleaner` khi object không còn ai giữ (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html). Python khuyên luôn đóng file tường minh bằng `with` hoặc `try/finally` (https://docs.python.org/3/reference/datamodel.html).",
+          why: "Javadoc của `Object.finalize` đánh dấu deprecated từ Java 9, thêm forRemoval theo JEP 421 ở Java 18 (https://openjdk.org/jeps/421). Javadoc khuyên dùng `close` cùng try-with-resources, hoặc `Cleaner` khi object không còn ai giữ (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html). Python khuyên luôn đóng file tường minh bằng `with` hoặc `try/finally` (https://docs.python.org/3/reference/datamodel.html).",
         },
         {
           t: "**Đối số của `defer` tính ngay lúc defer**, không phải lúc hàm return.",
-          why: "`defer log(x)` ghi lại giá trị `x` tại dòng đó (https://go.dev/blog/defer-panic-and-recover). Cần giá trị cuối cùng thì defer một closure đọc biến.",
+          why: "`defer log(x)` ghi lại giá trị `x` tại dòng đó, vì đối số được tính khi lệnh defer chạy (https://go.dev/ref/spec#Defer_statements). Cần giá trị cuối cùng thì defer một closure đọc biến.",
         },
         {
           t: "**C# `using (reader)` với biến khai báo ngoài** để lại object đã dispose vẫn còn trong scope.",
