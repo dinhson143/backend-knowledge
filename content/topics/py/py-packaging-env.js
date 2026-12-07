@@ -51,7 +51,10 @@ BK.topic({
       t: "Không cần activate: gọi thẳng `.venv/bin/python` (Windows: `.venv\\Scripts\\python`). Activate chỉ thêm thư mục `bin` vào `PATH`.",
       why: "Script cài trong venv có shebang trỏ về interpreter của venv (https://docs.python.org/3/library/venv.html). Tự khai lệnh cho project bằng `[project.scripts]`: xem CLI: argparse & Entry Point.",
     },
-    "Dependency trong `pyproject.toml` là **ràng buộc**; lock file là **một nghiệm** của nó. Library chỉ phát hành ràng buộc, app commit thêm lock file.",
+    {
+      t: "Dependency trong `pyproject.toml` là **ràng buộc**; lock file là **một nghiệm** của nó. Library chỉ phát hành ràng buộc, app commit thêm lock file.",
+      why: "Build wheel, sdist và đưa library lên PyPI: xem Publish Python Package lên PyPI.",
+    },
     {
       t: "CI dùng `uv sync --locked`: lock file lệch với `pyproject.toml` thì lỗi thay vì âm thầm resolve lại.",
       why: "`--frozen` thì dùng lock mà không kiểm tra; `uv run` tự lock và sync trước khi chạy (https://docs.astral.sh/uv/concepts/projects/sync/).",

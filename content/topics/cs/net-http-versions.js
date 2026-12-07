@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["Đổi mạng (Wi-Fi sang 4G)", "Kết nối chết, mở lại", "Kết nối chết, mở lại", "Giữ được nhờ connection ID"],
-        why: "TCP gắn với 4-tuple IP/port. QUIC nhận diện bằng connection ID nên sống qua đổi địa chỉ (https://www.rfc-editor.org/rfc/rfc9000#section-9).",
+        why: "TCP gắn với 4-tuple IP/port. QUIC nhận diện bằng connection ID nên sống qua đổi địa chỉ (https://www.rfc-editor.org/rfc/rfc9000#section-9). Xem QUIC: connection ID, 0-RTT, recovery.",
       },
     ],
   },

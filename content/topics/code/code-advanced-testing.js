@@ -60,7 +60,7 @@ BK.topic({
           },
           {
             cells: ["Không crash", "Input hợp lệ chỉ ném exception đã khai báo", "Parser query string, validator request."],
-            why: "Ghostwriter `fuzz()` kiểm đúng điều này (https://hypothesis.readthedocs.io/en/latest/reference/integrations.html). Exception lạ như `KeyError` từ input hợp lệ thường thành lỗi 500 trên production.",
+            why: "Ghostwriter `fuzz()` kiểm đúng điều này (https://hypothesis.readthedocs.io/en/latest/reference/integrations.html). Exception lạ như `KeyError` từ input hợp lệ thường thành lỗi 500 trên production. Chạy dài với coverage dẫn đường: xem Coverage-guided Fuzz Testing.",
           },
         ],
       },

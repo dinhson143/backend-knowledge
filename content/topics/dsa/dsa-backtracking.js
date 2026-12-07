@@ -17,7 +17,7 @@ BK.topic({
   table: {
     head: ["Dấu hiệu trong đề", "Cây lựa chọn", "Số lá"],
     rows: [
-      { cells: ["Mọi tập con", "Mỗi phần tử: lấy hoặc không", "2ⁿ"], why: "n quyết định độc lập, mỗi quyết định hai nhánh." },
+      { cells: ["Mọi tập con", "Mỗi phần tử: lấy hoặc không", "2ⁿ"], why: "n quyết định độc lập, mỗi quyết định hai nhánh. Với n khoảng 40, xem Meet in the Middle." },
       { cells: ["Mọi hoán vị", "Vị trí i: chọn phần tử chưa dùng", "`n!`"], why: "Vị trí đầu n lựa chọn, vị trí sau n − 1, cứ thế." },
       { cells: ["Tổ hợp có tổng / cỡ cho trước", "Chọn từ chỉ số `start` trở đi", "C(n, k)"], why: "Chỉ chọn tiến về phía sau nên `[1, 2]` và `[2, 1]` không bị đếm hai lần." },
       ["Đặt quân, điền ô (N-Queens, Sudoku)", "Ô i: thử mọi giá trị hợp lệ", "Bị cắt mạnh"],

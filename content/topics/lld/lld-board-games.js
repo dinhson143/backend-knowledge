@@ -234,7 +234,7 @@ BK.topic({
   tips: [
     {
       t: "Mở đầu bằng câu: phần nào chung mọi game theo lượt, phần nào là luật riêng của game này.",
-      why: "Interviewer hay hỏi tiếp “giờ làm thêm cờ caro, cờ vua”; tách sẵn vòng lượt khỏi luật cho câu trả lời là thêm class luật mới.",
+      why: "Interviewer hay hỏi tiếp “giờ làm thêm cờ caro, cờ vua”; tách sẵn vòng lượt khỏi luật cho câu trả lời là thêm class luật mới. Cờ vua: xem Lời giải LLD: Chess.",
     },
   ],
   cards: [

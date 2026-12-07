@@ -38,7 +38,7 @@ BK.topic({
       { cells: ["Fake", "Chạy được nhưng đi đường tắt", "`InMemoryUserRepository` dùng `dict`"], why: "Fake giống đồ thật nên không vỡ khi đổi cách gọi. Google ưu tiên fake nhất (https://abseil.io/resources/swe-book/html/ch13.html)." },
       { cells: ["Stub", "Trả câu trả lời đóng sẵn", "Đẩy vào nhánh: API trả 503"], why: "Lạm dụng stub làm test khó đọc và giòn." },
       ["Spy", "Stub có ghi lại lời gọi", "Đếm số email đã gửi"],
-      { cells: ["Mock", "Mang sẵn kỳ vọng về lời gọi", "Khi lời gọi chính là hành vi"], why: "Interaction testing buộc test vào cài đặt; Google xếp nó cuối." },
+      { cells: ["Mock", "Mang sẵn kỳ vọng về lời gọi", "Khi lời gọi chính là hành vi"], why: "Interaction testing buộc test vào cài đặt; Google xếp nó cuối. Hai trường phái và dấu hiệu mock quá tay: xem Classicist vs Mockist: Mock vừa đủ." },
     ],
   },
   points: [

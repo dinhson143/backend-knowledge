@@ -17,7 +17,7 @@ BK.topic({
   table: {
     head: ["Dấu hiệu trong đề", "Không gian tìm", "Điều kiện `ok(v)`"],
     rows: [
-      { cells: ["Mảng đã sắp, tìm vị trí chèn", "Chỉ số 0..n", "`a[i] >= x`"], why: "`bisect_left` chính là template này trên mảng." },
+      { cells: ["Mảng đã sắp, tìm vị trí chèn", "Chỉ số 0..n", "`a[i] >= x`"], why: "`bisect_left` chính là template này trên mảng. Tìm vị trí cắt trên hai mảng cùng lúc: xem Binary Search phân hoạch hai mảng." },
       { cells: ["\"Nhỏ nhất sao cho kịp/đủ\"", "Giá trị đáp án", "Mô phỏng với v, thoả không"], why: "Tốc độ, sức chứa lớn hơn thì càng dễ thoả." },
       { cells: ["\"Cực tiểu hoá giá trị lớn nhất\"", "Giá trị lớn nhất cho phép", "Chia tham lam được ≤ k nhóm"], why: "Cho phép giới hạn lớn hơn thì cần ít nhóm hơn." },
       { cells: ["Mảng sắp bị xoay", "Chỉ số", "`a[i] <= a[-1]`"], why: "Phần sau điểm xoay đều ≤ phần tử cuối, phần trước đều lớn hơn." },

@@ -55,7 +55,7 @@ BK.topic({
       },
       {
         cells: ["**Động lực / phù hợp**", "Lý do thật, hướng tới, không chạy trốn", "Điều cụ thể về sản phẩm, bài toán", "Chê công ty cũ; câu dùng mọi nơi"],
-        why: "Không cần STAR nhưng cần chuẩn bị 2–3 lý do cụ thể. Nói xấu chỗ cũ khiến người nghe đoán bạn cũng sẽ nói vậy về họ.",
+        why: "Không cần STAR nhưng cần chuẩn bị 2–3 lý do cụ thể. Nói xấu chỗ cũ khiến người nghe đoán bạn cũng sẽ nói vậy về họ. Xem Câu hỏi động lực & định hướng.",
       },
     ],
   },

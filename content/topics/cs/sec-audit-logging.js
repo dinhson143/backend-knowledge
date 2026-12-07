@@ -87,7 +87,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Phân biệt **log ứng dụng** (gỡ lỗi, xoay vòng nhanh) và **audit log** (trách nhiệm, giữ lâu, chỉ thêm).",
+    { t: "Phân biệt **log ứng dụng** (gỡ lỗi, xoay vòng nhanh) và **audit log** (trách nhiệm, giữ lâu, chỉ thêm).", why: "Dùng audit log để phát hiện tấn công bằng rule và cảnh báo: xem Security Monitoring & Detection." },
   ],
   cards: [
     ["Audit log cần những trường nào?", "Khi nào, ở đâu, ai, làm gì lên đối tượng nào, kết quả, cộng id tương quan."],

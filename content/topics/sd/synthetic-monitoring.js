@@ -115,7 +115,7 @@ BK.topic({
         },
         {
           t: "**Probe thành công có thể che lỗi thật** khi cộng chung vào SLI của traffic user.",
-          why: "SLO Workbook: traffic tổng hợp cho thêm tín hiệu và dùng lại được SLO sẵn có, nhưng request tổng hợp thành công có thể che tín hiệu của user thật. Nó cũng chỉ tổng hợp được một phần nhỏ các loại request (https://sre.google/workbook/alerting-on-slos/).",
+          why: "SLO Workbook: traffic tổng hợp cho thêm tín hiệu và dùng lại được SLO sẵn có, nhưng request tổng hợp thành công có thể che tín hiệu của user thật. Nó cũng chỉ tổng hợp được một phần nhỏ các loại request (https://sre.google/workbook/alerting-on-slos/). Đo trải nghiệm của user thật trên trình duyệt và app: xem RUM: Web Vitals, crash và ANR.",
         },
         {
           t: "**Script giữ secret ngoài code** và chỉ gọi endpoint bạn kiểm soát.",

@@ -65,7 +65,7 @@ BK.topic({
           },
           {
             cells: ["Đếm thay vì lưu", "Metric trong app, hoặc metric filter của kho log.", "Mất từng dòng, chỉ còn con số."],
-            why: "Câu hỏi \"bao nhiêu lỗi mỗi phút\" chỉ cần counter. CloudWatch metric filter chỉ có ở log class Standard (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html).",
+            why: "Câu hỏi \"bao nhiêu lỗi mỗi phút\" chỉ cần counter. CloudWatch metric filter chỉ có ở log class Standard (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html). Xem Log-based Metrics.",
           },
         ],
       },
