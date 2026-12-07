@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Chi phí phối hợp giữa node cao.", "Thêm node có lúc làm throughput giảm, còn máy to hơn tránh được phối hợp."],
-        why: "Trong USL, hệ số coherency β lớn làm đường throughput đi xuống khi thêm node. Azure cũng gọi contention và coherency là hai thứ giới hạn scale out (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out). Xem Universal Scalability Law (USL).",
+        why: "Trong USL, hệ số coherency β lớn làm đường throughput đi xuống khi thêm node. Azure khuyên đo scalability theo contention và coherency (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out). Xem Universal Scalability Law (USL).",
       },
       {
         cells: ["Code một luồng viết tốt đã đủ nhanh.", "Hệ phân tán có overhead riêng, cần nhiều core mới vượt được một luồng."],
@@ -51,7 +51,7 @@ BK.topic({
           },
           {
             cells: ["Một máy là SPOF.", "Thêm standby đồng bộ ở AZ khác."],
-            why: "RDS Multi-AZ giữ một standby đồng bộ ở AZ khác; standby này không phục vụ đọc nên không phải cách scale (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html). Xem High Availability & Redundancy.",
+            why: "RDS Multi-AZ DB instance deployment giữ một standby đồng bộ ở AZ khác; standby này không phục vụ đọc nên không phải cách scale đọc. Muốn đọc thêm thì AWS chỉ sang Multi-AZ DB cluster hoặc read replica (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html). Xem High Availability & Redundancy.",
           },
           {
             cells: ["Máy lớn tốn chi phí khi tải thấp.", "Scale out co giãn theo nhu cầu bằng máy nhỏ."],
@@ -86,12 +86,8 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Scale up hợp nhất cho tầng có state**; tầng app stateless gần như luôn scale out.",
-      why: "App stateless thêm máy sau load balancer là xong, còn database phải chia dữ liệu. Azure tách workload theo nhu cầu scale khác nhau (https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out).",
-    },
-    {
       t: "**Scale out kéo theo việc mới** — session ngoài máy, service discovery, lỗi mạng, autoscaling dao động.",
-      why: "Azure liệt kê các việc này khi thiết kế cho horizontal scaling, gồm bỏ session affinity và tránh flapping (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Xem Fallacies of Distributed Computing.",
+      why: "Azure liệt kê phần lớn các việc này khi thiết kế cho horizontal scaling: session ở store ngoài, bỏ session affinity, service discovery, tránh flapping (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition). Xem Fallacies of Distributed Computing.",
     },
   ],
   tips: [
