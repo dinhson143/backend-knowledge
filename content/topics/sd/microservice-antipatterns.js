@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Chatty calls", "Một thao tác gọi cùng một service nhiều lần qua mạng", "Gộp thành ít request lớn hơn, hoặc gộp hai service"],
-        why: "Azure: tách hai chức năng làm chúng gọi nhau quá nhiều là dấu hiệu chúng thuộc cùng service. Chatty I/O cộng dồn overhead mỗi request thành latency cao, throughput thấp (https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/). Gom ở phía client: xem API Gateway, BFF & API Composition.",
+        why: "Azure: tách hai chức năng làm chúng gọi nhau quá nhiều là dấu hiệu chúng thuộc cùng service (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Chatty I/O cộng dồn overhead mỗi request thành latency cao, throughput thấp (https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/). Gom ở phía client: xem API Gateway, BFF & API Composition.",
       },
       {
         cells: ["Shared database", "Nhiều service đọc, ghi cùng bảng", "Giao mỗi bảng cho một service, chia sẻ qua API hoặc event"],
@@ -31,11 +31,11 @@ BK.topic({
       },
       {
         cells: ["Nanoservice", "Service nhỏ tới mức chưa đủ cho một team sở hữu", "Gộp theo bounded context; cắt thô trước, tách sau"],
-        why: "Richardson gọi là \"More the merrier\": cố ý tạo kiến trúc rất mịn (https://microservices.io/microservices/general/2018/11/04/potholes-in-road-from-monolithic-hell.html). AWS: service nhỏ hơn thêm latency, khó debug, tăng gánh vận hành (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_monolith_soa_microservice.html). Chữ nanoservice là tên cộng đồng.",
+        why: "Richardson gọi là \"More the merrier\": cố ý tạo kiến trúc rất mịn (https://microservices.io/microservices/general/2018/11/04/potholes-in-road-from-monolithic-hell.html). AWS: lời gọi trong process thành lời gọi mạng thêm latency, một tương tác trải qua nhiều service nên khó debug, nhiều thành phần tăng gánh vận hành (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp01.html). Chữ nanoservice là tên cộng đồng; dấu hiệu \"chưa đủ cho một team\" là suy luận từ tiêu chí mỗi service do một team nhỏ làm độc lập. Cân lực tách và gộp: xem Service Granularity: tách hay gộp.",
       },
       {
         cells: ["Death Star", "Đồ thị gọi dày đặc; một service lỗi làm nhiều luồng lỗi", "Bỏ chuỗi gọi sync dài, dùng event, thêm timeout và circuit breaker"],
-        why: "AWS Well-Architected liệt kê Death Star: các thành phần phụ thuộc nhau tới mức một lỗi thành lỗi lớn, cứng và giòn như monolith (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_monolith_soa_microservice.html). Xem Sync vs Async Communication và Timeout, Retry & Circuit Breaker.",
+        why: "AWS Well-Architected gọi là over-decomposition: service phụ thuộc nhau tới mức một service lỗi kéo sập các service khác, giòn như monolith mà vẫn trả đủ giá phân tán (https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp01.html). Death Star là tên cộng đồng cho hình đồ thị gọi này. Cơ chế lỗi lan dây chuyền: xem Antipattern làm sập hệ thống.",
       },
     ],
   },
@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Gộp service là cách sửa hợp lệ**, không phải bước lùi.",
-      why: "Azure cho phép NFR khiến gộp vài microservice thành một, và khuyên khi phân vân thì cắt thô trước (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Ranh giới module trong một binary: xem Modular monolith: giữ ranh giới module.",
+      why: "Azure cho phép NFR khiến gộp vài microservice thành một, và khuyên khi phân vân thì cắt thô trước (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Lực nào kéo gộp: xem Service Granularity: tách hay gộp.",
     },
     {
       t: "**Thư viện dùng chung chứa model domain** gây lockstep giống shared database, chỉ khác là ở tầng code.",
@@ -74,11 +74,11 @@ BK.topic({
           },
           {
             cells: ["Quyền truy cập database", "Bao nhiêu service có credential vào cùng schema", "Shared database"],
-            why: "Mỗi credential của service khác trên schema của bạn là một người đọc mà bạn phải phối hợp khi đổi schema.",
+            why: "Suy luận từ giá của shared database: mỗi credential của service khác trên schema của bạn là một người đọc phải phối hợp khi đổi schema.",
           },
           {
             cells: ["Bảng sở hữu service", "Service nào không có team chủ rõ ràng", "Nanoservice"],
-            why: "Service quá nhỏ hay bị nhiều team chung nhau hoặc không ai nhận, nên không ai chịu trách nhiệm khi nó hỏng.",
+            why: "Suy luận: service quá nhỏ hay bị nhiều team chung nhau hoặc không ai nhận, nên không ai chịu trách nhiệm khi nó hỏng.",
           },
         ],
       },
