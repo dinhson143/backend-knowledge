@@ -10,7 +10,7 @@ BK.topic({
     why: "Khác VOD, live không có file gốc để làm lại: chặng nào chậm hơn thời gian thực thì trễ cộng dồn. Phần lớn trễ nằm ở chỗ phải chờ đủ một segment và chỗ player đứng lùi sau live edge. Ladder, playlist và cách player chọn bitrate (ABR) thuộc topic về adaptive bitrate streaming, không nhắc lại ở đây.",
   },
   story: {
-    problem: "Streamer phát RTMP qua Wi-Fi chập chờn; TCP nghẽn, hình đứng rồi trễ dần so với thực tế.",
+    problem: "Streamer phát RTMP qua Wi-Fi chập chờn; TCP chờ gửi lại gói mất nên hình đứng.",
     idea: "Chọn giao thức ingest chịu được mất gói, giữ keyframe đều, và cộng từng chặng trễ thành một ngân sách.",
     tradeoff: "Trễ thấp nghĩa là buffer mỏng: mạng chập chờn thì rơi gói, giật hình thay vì chờ.",
   },
@@ -26,7 +26,7 @@ BK.topic({
         },
         {
           t: "**Ingest nhận phiên** — xác thực người phát, giữ kết nối, chuyển luồng sang transcode.",
-          why: "WHIP gửi SDP offer bằng HTTP POST, nhận `201 Created` kèm SDP answer và URL phiên; kết thúc bằng HTTP DELETE tới URL đó. RFC khuyên dùng bearer token, URL phiên đủ ngẫu nhiên và rate limit cho POST (https://www.rfc-editor.org/rfc/rfc9725). Với RTMP và SRT, cách gửi stream key tuỳ nền tảng.",
+          why: "WHIP gửi SDP offer bằng HTTP POST, nhận `201 Created` kèm SDP answer và URL phiên; kết thúc bằng HTTP DELETE tới URL đó. Endpoint MAY đòi bearer token và client MUST hỗ trợ; URL phiên SHOULD đủ ngẫu nhiên, POST SHOULD có rate limit (https://www.rfc-editor.org/rfc/rfc9725). Với RTMP và SRT, cách gửi stream key tuỳ nền tảng.",
         },
         {
           t: "**Transcode thời gian thực** — decode rồi encode ra nhiều rendition, ép keyframe về cùng mốc.",
@@ -57,7 +57,7 @@ BK.topic({
           },
           {
             cells: ["WHIP", "WebRTC; signaling bằng một HTTP POST.", "Do lớp WebRTC xử lý.", "Phát từ trình duyệt hoặc hệ đã dùng WebRTC."],
-            why: "RFC 9725 là Standards Track, mô tả giao thức HTTP để ingest WebRTC vào dịch vụ streaming hoặc CDN (https://www.rfc-editor.org/rfc/rfc9725). Signaling, ICE và SFU: xem WebRTC: signaling, NAT traversal, SFU.",
+            why: "RFC 9725 là Standards Track, mô tả giao thức HTTP để ingest WebRTC vào dịch vụ streaming hoặc CDN (https://www.rfc-editor.org/rfc/rfc9725). Xem WebRTC: signaling, NAT traversal, SFU.",
           },
         ],
       },
@@ -92,12 +92,12 @@ BK.topic({
         head: ["Phần trễ", "Trễ do đâu", "Số tham chiếu"],
         rows: [
           {
-            cells: ["Encode ở nguồn", "Lookahead và B-frame của encoder.", "Không có số chung; đo trên encoder thật."],
-            why: "Mỗi encoder và preset cho trễ khác nhau, nên đây là chặng phải đo chứ không tra bảng.",
+            cells: ["Encode ở nguồn", "Encoder giữ khung hình để nén.", "Không có số chung; đo trên encoder thật."],
+            why: "Chưa mở được tài liệu chính thức nêu số trễ chung cho encoder, nên đây là chặng phải đo chứ không tra bảng.",
           },
           {
             cells: ["Ingest SRT", "Buffer chờ gói gửi lại.", "120 ms mặc định ở live mode."],
-            why: "Giá trị thật là max của hai đầu và thường phải tăng trên đường xa (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md).",
+            why: "Giá trị thật là max của hai đầu (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md). Suy luận từ cơ chế gửi lại: đường có RTT lớn cần latency lớn hơn mặc định.",
           },
           {
             cells: ["Đóng gói", "Phải đủ một segment hoặc part mới công bố.", "Segment 6 s; part khuyên 1 s."],
@@ -119,11 +119,11 @@ BK.topic({
       points: [
         {
           t: "**Keyframe từ encoder không đều**: packager không cắt được segment đúng nhịp.",
-          why: "Segment phải bắt đầu bằng IDR. Encoder đặt keyframe theo cảnh thì khoảng cách lệch nhau; transcode ép keyframe về mốc cố định để mọi rendition cắt cùng chỗ.",
+          why: "Segment phải bắt đầu bằng IDR (https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices). Suy luận: keyframe không theo mốc cố định thì ranh giới segment lệch giữa các rendition, nên transcode ép keyframe về cùng mốc.",
         },
         {
           t: "**Latency SRT nhỏ hơn vài RTT**: gói mất không kịp gửi lại và bị bỏ.",
-          why: "Gói quá giờ phát bị TLPKTDROP bỏ qua, nên người xem thấy hình vỡ thay vì trễ thêm (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md). Đổi lại, latency SRT cố định nên trễ không trôi dần như TCP nghẽn.",
+          why: "Gói quá giờ phát bị TLPKTDROP bỏ qua và receiver giao tiếp gói sau (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md). Đổi lại, SRT giữ độ trễ end-to-end cố định (https://datatracker.ietf.org/doc/html/draft-sharabayko-srt).",
         },
         {
           t: "**Tối ưu ingest mà bỏ segment**: hold back của player mới là phần trễ lớn nhất.",
@@ -134,11 +134,11 @@ BK.topic({
   ],
   tips: [
     "Hỏi \"giảm latency livestream\": cộng ngân sách từng chặng, chỉ ra hold back theo segment là phần lớn nhất.",
-    "Nêu rõ SRT bỏ gói quá hạn để giữ trễ cố định; RTMP trên TCP chờ gửi lại nên trễ có thể tăng dần.",
+    "Nêu rõ SRT bỏ gói quá hạn để giữ trễ cố định; RTMP trên TCP phải chờ gửi lại gói mất.",
   ],
   cards: [
     ["Vì sao SRT chạy trên UDP mà vẫn tin cậy?", "Thêm ARQ: receiver báo NAK, sender gửi lại trong cửa sổ latency; gói quá hạn thì bỏ để giữ trễ cố định."],
     ["Segment 6 giây thì player HLS thường đứng lùi bao xa?", "`HOLD-BACK` mặc định ba target duration: khoảng 18 giây, chưa tính encode, đóng gói và mạng."],
-    ["Vì sao transcode live phải ép keyframe?", "Segment phải bắt đầu bằng IDR và mọi rendition cắt cùng mốc; keyframe theo cảnh làm ranh giới lệch."],
+    ["Vì sao transcode live phải ép keyframe?", "Segment phải bắt đầu bằng IDR, và mọi rendition cần cắt cùng mốc để player đổi bậc liền mạch."],
   ],
 });

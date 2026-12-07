@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Dataset", "Bảng trong database, object trong bucket, hoặc thư mục.", "Namespace theo vị trí vật lý cộng name."],
-            why: "Namespace và name gộp lại phải đủ để định danh dataset trong cả hệ sinh thái dữ liệu (https://openlineage.io/docs/spec/object-model). Đổi cách đặt tên giữa chừng thì node cũ và node mới không nối được với nhau (https://openlineage.io/docs/spec/naming).",
+            why: "Namespace và name gộp lại phải đủ để định danh dataset trong cả hệ sinh thái dữ liệu (https://openlineage.io/docs/spec/object-model). Spec cảnh báo với Snowflake: đổi định dạng account giữa chừng thì node lineage cũ và mới không nối được (https://openlineage.io/docs/spec/naming).",
           },
           {
             cells: ["Facet", "Mẩu metadata gắn vào job, run hoặc dataset.", "Tên facet như `schema`, `sql`, `columnLineage`."],

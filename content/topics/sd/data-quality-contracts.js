@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["Freshness", "Bản ghi mới nhất cũ bao lâu so với ngưỡng?", "dbt `warn_after`, `error_after`, `loaded_at_field`."],
-            why: "Có `loaded_at_field` thì dbt chạy `select max(...)`; không có thì dùng metadata của warehouse khi được. Từ dbt v2.0 lệnh là `dbt freshness`; `dbt source freshness` là lệnh cũ, chỉ kiểm source (https://docs.getdbt.com/reference/resource-properties/freshness). SLO freshness và alert: xem Queue Monitoring & Consumer Lag SLO.",
+            why: "Có `loaded_at_field` thì dbt chạy `select max(...)`; không có thì dùng metadata của warehouse khi được. Từ dbt v2.0 lệnh là `dbt freshness`; `dbt source freshness` là lệnh cũ, chỉ kiểm source (https://docs.getdbt.com/reference/resource-properties/freshness). Xem Queue Monitoring & Consumer Lag SLO.",
           },
           {
             cells: ["Volume", "Số dòng có nằm trong khoảng thường thấy?", "Great Expectations `ExpectTableRowCountToBeBetween`."],
@@ -89,8 +89,8 @@ BK.topic({
             why: "Spec khuyên dùng `latency` thay cho freshness, cùng `frequency` và `timeToDetect`. `driver` ghi mức quan trọng: `regulatory`, `analytics` hoặc `operational` (https://bitol-io.github.io/open-data-contract-standard/latest/service-level-agreement/).",
           },
           {
-            cells: ["Team, roles, support", "Ai sở hữu, ai được cấp quyền, kênh hỏi khi dữ liệu lỗi."],
-            why: "Phần này biến contract thành chỗ tra người chịu trách nhiệm. ODCS thuộc LF AI & Data Foundation, giấy phép Apache 2.0, bản hiện hành v3.2.0 (https://bitol-io.github.io/open-data-contract-standard/latest/home/).",
+            cells: ["Team, roles, support", "Thành viên và vai trò như owner, quyền truy cập, kênh hỗ trợ."],
+            why: "Team ghi thành viên và vai trò, ví dụ owner, data steward (https://bitol-io.github.io/open-data-contract-standard/latest/team/). ODCS thuộc LF AI & Data Foundation, giấy phép Apache 2.0, bản hiện hành v3.2.0 (https://bitol-io.github.io/open-data-contract-standard/latest/home/).",
           },
         ],
       },
@@ -156,8 +156,8 @@ BK.topic({
           why: "dbt giải thích: như API, cấu trúc response là contract, còn chất lượng và uptime quan trọng nhưng không thuộc contract. Đổi contract không tương thích ngược là breaking change, cần tăng major version (https://docs.getdbt.com/docs/mesh/govern/model-contracts).",
         },
         {
-          t: "**Breaking change bị chặn lúc build**: xoá cột, đổi kiểu, xoá constraint.",
-          why: "dbt so với trạng thái project trước. Model có version thì báo lỗi, model không version chỉ cảnh báo. Xoá, đổi tên hay tắt model có contract cũng tính là breaking từ dbt v1.9 (https://docs.getdbt.com/docs/mesh/govern/model-contracts). Quy tắc thêm cột an toàn: xem Tương thích schema & dataflow.",
+          t: "**Phát hiện breaking change** khi so với trạng thái project trước: xoá cột, đổi kiểu, xoá constraint.",
+          why: "dbt so với trạng thái project trước. Model có version thì báo lỗi, model không version chỉ cảnh báo. Xoá, đổi tên hay tắt model có contract cũng tính là breaking từ dbt v1.9 (https://docs.getdbt.com/docs/mesh/govern/model-contracts). Xem Tương thích schema & dataflow.",
         },
         {
           t: "**Freshness đo dữ liệu**: job xanh mà nguồn ngừng gửi thì bảng vẫn cũ.",
