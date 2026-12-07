@@ -323,6 +323,7 @@
     "content/topics/cloud/eks.js",
     "content/topics/cloud/ecs-vs-eks.js",
     "content/topics/cloud/k8s-operations.js",
+    "content/topics/cloud/k8s-init-sidecar.js",
     "content/topics/cloud/k8s-storage.js",
     "content/topics/cloud/k8s-rightsizing.js",
     "content/topics/cloud/k8s-troubleshooting.js",
