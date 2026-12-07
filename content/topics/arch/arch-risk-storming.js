@@ -3,7 +3,7 @@ BK.topic({
   track: "arch",
   section: "arch-main",
   title: "Risk Storming: tìm rủi ro kiến trúc",
-  goal: "Cùng team tìm rủi ro trên sơ đồ kiến trúc, chấm điểm và chọn cách giảm trước khi build",
+  goal: "Tìm rủi ro kiến trúc cùng cả team trên sơ đồ, chấm điểm và chọn cách giảm",
   needs: ["arch-c4-model"],
   tldr: {
     t: "**Risk storming**: cả team tự ghi rủi ro, dán lên **sơ đồ kiến trúc**, rồi gộp và chấm điểm **probability × impact** thành risk register. Rủi ro điểm cao được giảm trước.",
@@ -24,39 +24,39 @@ BK.topic({
           why: "Trang gốc khuyên dùng nhiều sơ đồ ở các mức khác nhau, gợi ý C4 model (https://riskstorming.com/). Ví dụ: rủi ro chọn database lộ ra ở mức container, rủi ro tích hợp hệ ngoài lộ ra ở mức system context. Xem C4 Model: vẽ sơ đồ kiến trúc.",
         },
         {
-          t: "**Mỗi người tự ghi rủi ro** lên sticky note, im lặng, có timebox.",
-          why: "Ghi riêng và giấu note để không ai dẫn dắt suy nghĩ của người khác; trang gốc gợi ý timebox khoảng 10 phút (https://riskstorming.com/). Cả team tham gia: architect, developer, tester, PM, người vận hành.",
+          t: "**Mỗi người tự ghi và chấm rủi ro** lên sticky note, im lặng, có timebox.",
+          why: "Ghi riêng và giấu note để không ai dẫn dắt suy nghĩ của người khác; trang gốc gợi ý timebox khoảng 10 phút (https://riskstorming.com/). Mỗi rủi ro được chấm probability và impact, màu note chỉ mức ưu tiên, ví dụ hồng là cao, vàng là trung bình, xanh là thấp.",
         },
         {
           t: "**Dán note lên sơ đồ**, gần đúng phần bị ảnh hưởng.",
-          why: "Note dồn quanh một khối cho thấy chỗ cả team cùng lo. Màu note chỉ mức ưu tiên, ví dụ hồng là cao, vàng là trung bình, xanh là thấp (https://riskstorming.com/).",
+          why: "Dán gần phần bị ảnh hưởng để thấy rủi ro tập trung ở khối nào (https://riskstorming.com/). Cả team tham gia: architect, developer, tester, PM, người vận hành.",
         },
         {
-          t: "**Gộp và chấm điểm** thành risk register, chú ý rủi ro chỉ một người thấy.",
-          why: "Trang gốc nhấn mạnh xem kỹ rủi ro chỉ một người nêu, vì người đó có thể có kinh nghiệm người khác thiếu (https://riskstorming.com/). Rủi ro bị đánh giá là không ảnh hưởng vẫn ghi lại, để biết team đã loại nó có chủ đích.",
+          t: "**Gộp thành risk register** với mức ưu tiên đã thống nhất, chú ý rủi ro chỉ một người thấy.",
+          why: "Trang gốc nhấn mạnh xem kỹ rủi ro chỉ một người nêu (https://riskstorming.com/). Rủi ro là cảm nhận theo kinh nghiệm, nên người đó có thể thấy điều cả team chưa gặp. Rủi ro bị đánh giá là không ảnh hưởng vẫn ghi lại, để biết team đã loại nó có chủ đích.",
         },
         {
-          t: "**Chọn cách giảm** cho rủi ro cao trước: ngăn nó xảy ra hoặc chuẩn bị sửa khi nó xảy ra.",
-          why: "Mitigation có hai hướng: phòng trước, hoặc hành động khắc phục khi rủi ro thành sự thật (https://riskstorming.com/). Gắn mỗi việc giảm rủi ro với người nhận và mốc kiểm lại.",
+          t: "**Chọn cách giảm**, bắt đầu từ rủi ro ưu tiên cao: ngăn nó xảy ra hoặc chuẩn bị sửa khi nó xảy ra.",
+          why: "Mitigation có hai hướng: phòng trước, hoặc hành động khắc phục khi rủi ro thành sự thật (https://riskstorming.com/). Rủi ro đã xếp ưu tiên nên team tập trung vào nhóm cao nhất trước.",
         },
       ],
     },
     {
       title: "Chấm điểm rủi ro",
-      intro: "Probability và impact chấm từ 1 tới 3; tích của hai số là mức ưu tiên.",
+      intro: "Ví dụ chấm probability và impact từ 1 tới 3; tích của hai số cho mức ưu tiên.",
       table: {
-        head: ["Điểm (probability × impact)", "Mức ưu tiên", "Xử lý"],
+        head: ["Điểm (probability × impact)", "Mức ưu tiên", "Màu note gợi ý"],
         rows: [
           {
-            cells: ["6 hoặc 9", "Cao", "Giảm trước khi build phần liên quan."],
+            cells: ["6 hoặc 9", "Cao", "Hồng"],
             why: "Trang gốc chấm low, medium, high hoặc thang số 1–3, 1–5, rồi nhân trong risk matrix; với thang 1–3, điểm 6 hoặc 9 là ưu tiên cao (https://riskstorming.com/).",
           },
           {
-            cells: ["3 hoặc 4", "Trung bình", "Lên kế hoạch giảm, theo dõi ở các buổi sau."],
+            cells: ["3 hoặc 4", "Trung bình", "Vàng"],
             why: "Cùng nguồn: điểm 3 hoặc 4 là ưu tiên trung bình (https://riskstorming.com/).",
           },
           {
-            cells: ["1 hoặc 2", "Thấp", "Ghi vào register, chưa cần làm gì."],
+            cells: ["1 hoặc 2", "Thấp", "Xanh lá"],
             why: "Cùng nguồn: điểm 1 hoặc 2 là ưu tiên thấp (https://riskstorming.com/). Điểm chỉ dùng để xếp thứ tự, không phải xác suất thật.",
           },
         ],
@@ -77,7 +77,7 @@ BK.topic({
           },
           {
             cells: ["Technology", "Công nghệ đủ ổn định để xây trên đó chưa?", "Viết prototype hoặc walking skeleton, hoặc đổi kiến trúc."],
-            why: "Trang gốc liệt kê viết code (prototype, walking skeleton) và re-work kiến trúc là cách giảm rủi ro (https://riskstorming.com/). Walking skeleton là bản chạy thử nối đủ các thành phần chính từ đầu tới cuối.",
+            why: "Trang gốc liệt kê viết code (prototype, walking skeleton) và re-work kiến trúc là cách giảm rủi ro (https://riskstorming.com/).",
           },
         ],
       },
@@ -85,8 +85,8 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Risk storming khác FMA**: risk storming tìm mọi loại rủi ro của dự án; FMA chỉ hỏi từng thành phần hỏng kiểu gì.",
-      why: "FMA đi theo critical flow của hệ thống đang chạy. Risk storming gồm cả rủi ro về con người và quy trình, thường làm trước khi build. Xem Failure Mode Analysis (FMA).",
+      t: "**Risk storming khác FMA**: risk storming tìm mọi loại rủi ro của dự án; FMA hỏi từng thành phần hỏng kiểu gì.",
+      why: "FMA đi theo critical flow của hệ thống đang chạy. Risk storming gồm cả rủi ro về con người và quy trình, làm từ đầu dự án và lặp lại trong iteration planning hoặc retrospective (https://riskstorming.com/). Xem Failure Mode Analysis (FMA).",
     },
   ],
   tips: [
@@ -96,8 +96,8 @@ BK.topic({
     },
   ],
   cards: [
-    ["Vì sao bước ghi rủi ro phải im lặng và riêng từng người?", "Để không ai dẫn dắt suy nghĩ người khác; rủi ro là chủ quan nên càng nhiều góc nhìn càng đủ."],
-    ["Thang 1–3, probability 2 và impact 3 thì ưu tiên gì?", "Điểm 6 nên là ưu tiên cao, cần giảm trước khi build phần liên quan."],
-    ["Ba cách giảm rủi ro kiến trúc là gì?", "Học hoặc tuyển người có kinh nghiệm, viết code thử như prototype hay walking skeleton, và đổi kiến trúc."],
+    ["Vì sao bước ghi rủi ro phải im lặng và riêng từng người?", "Để không ai dẫn dắt suy nghĩ người khác; rủi ro là cảm nhận chủ quan nên càng nhiều góc nhìn càng đủ."],
+    ["Vì sao probability 2, impact 3 trên thang 1–3 là ưu tiên cao?", "Vì tích bằng 6, thuộc nhóm điểm 6 hoặc 9 mà riskstorming.com xếp ưu tiên cao."],
+    ["Vì sao phải xem kỹ rủi ro chỉ một người nêu?", "Rủi ro là cảm nhận theo kinh nghiệm; người đó có thể đã gặp điều cả team chưa gặp."],
   ],
 });
