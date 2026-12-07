@@ -293,6 +293,7 @@
     "content/topics/beh/beh-incident-stories.js",
     "content/topics/beh/beh-ownership-ambiguity.js",
     "content/topics/beh/beh-new-grad-stories.js",
+    "content/topics/beh/beh-lead-without-title.js",
     "content/topics/cloud/container-basics.js",
     "content/topics/cloud/dockerfile.js",
     "content/topics/cloud/container-networking.js",
