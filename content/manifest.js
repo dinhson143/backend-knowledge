@@ -21,6 +21,7 @@
     "content/topics/sd/networking.js",
     "content/topics/sd/api-design.js",
     "content/topics/sd/api-partial-response.js",
+    "content/topics/sd/api-partial-update.js",
     "content/topics/sd/serialization-payload.js",
     "content/topics/sd/data-modeling.js",
     "content/topics/sd/indexing.js",
