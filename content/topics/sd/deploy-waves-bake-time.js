@@ -36,7 +36,7 @@ BK.topic({
           why: "AWS ghi hai wave đầu tạo nhiều tự tin nhất về thay đổi. Region đông traffic lộ lỗi chỉ xuất hiện ở tải cao hoặc tổ hợp request hiếm mà region nhỏ không có.",
         },
         {
-          t: "**Wave 3 và 4** — ba region song song, rồi tới 12 region song song.",
+          t: "**Wave 3 và 4** — ba region song song, rồi tối đa 12 region song song.",
           why: "Sau khi hai wave đầu qua, pipeline tăng số region mỗi wave để thay đổi tới đích trong vài ngày thay vì vài tuần. Mỗi wave vẫn mở đầu bằng one-box.",
         },
         {
@@ -89,8 +89,8 @@ BK.topic({
           why: "AWS ghi người trực thường phản ứng chậm hơn vào ban đêm, ngày lễ và cuối tuần. Pipeline tự dừng ở ranh giới wave và chờ cửa sổ kế tiếp.",
         },
         {
-          t: "**Rolling trong một AZ** thay tối đa 33% box mỗi lần, giữ ít nhất 66% capacity khoẻ.",
-          why: "Một số đội deploy theo lô chỉ 5% nhưng vẫn rollback nhanh bằng cách thay 33% mỗi lần. Rolling thay box thế nào: xem Zero-downtime Deployment.",
+          t: "**Rolling theo lô** thay tối đa 33% box của service trong region mỗi lần, giữ ít nhất 66% capacity khoẻ.",
+          why: "Một số đội deploy lô chỉ 5%, còn khi rollback thì thay 33% box mỗi lần để quay lại nhanh. Rolling thay box thế nào: xem Zero-downtime Deployment.",
         },
       ],
     },
