@@ -146,9 +146,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi chống chạy chồng cron: nói `flock -n` trên một máy, còn nhiều máy thì cần distributed lock có lease.",
-    "Nhắc file lock là advisory và tự nhả khi process chết, đó là lý do nó tốt hơn PID file tự kiểm.",
-  ],
+    "Được hỏi chống chạy chồng cron: nói `flock -n` trên một máy, còn nhiều máy thì cần distributed lock có lease.",  ],
   cards: [
     ["Advisory lock nghĩa là gì?", "Kernel chỉ chặn process cũng xin lock; process không xin vẫn đọc ghi file bình thường."],
     ["Vì sao lock `fcntl` có thể mất bất ngờ?", "Nó thuộc về process; process đóng bất kỳ fd nào trỏ tới file là mọi lock trên file đó nhả."],

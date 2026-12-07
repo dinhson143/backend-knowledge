@@ -47,7 +47,7 @@ BK.topic({
           },
           {
             cells: ["Go", "`sync.WaitGroup`: `Add`, `Done`, `Wait`.", "Gói `sync` không có kiểu barrier riêng."],
-            why: "`Add` dương khi bộ đếm đang 0 phải xảy ra trước `Wait`, nên gọi `Add` trước khi `go`. Go 1.25 thêm `wg.Go(f)` làm cả hai việc (https://pkg.go.dev/sync#WaitGroup). Gói `sync` chỉ có `Cond`, `Map`, `Mutex`, `Once`, `Pool`, `RWMutex`, `WaitGroup` (https://pkg.go.dev/sync).",
+            why: "`Add` dương khi bộ đếm đang 0 phải xảy ra trước `Wait`, nên gọi `Add` trước khi `go`. Go 1.25 thêm `wg.Go(f)` làm cả hai việc (https://pkg.go.dev/sync#WaitGroup). Gói `sync` chỉ có `Cond`, `Locker`, `Map`, `Mutex`, `Once`, `Pool`, `RWMutex`, `WaitGroup` (https://pkg.go.dev/sync).",
           },
         ],
       },
@@ -65,11 +65,11 @@ BK.topic({
         },
         {
           t: "**Barrier vỡ thì tạo cái mới** thay vì `reset()` khi còn thread chưa rõ trạng thái.",
-          why: "`reset()` làm thread đang chờ nhận lỗi, và sau khi vỡ thì các thread phải tự đồng bộ để chọn ai reset. Cả Java lẫn Python đều nói tạo barrier mới có thể dễ hơn (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html).",
+          why: "`reset()` làm thread đang chờ nhận lỗi, và sau khi vỡ thì các thread phải tự đồng bộ để chọn ai reset. Cả Java lẫn Python đều nói tạo barrier mới có thể dễ hơn (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html, https://docs.python.org/3/library/threading.html).",
         },
         {
           t: "**Latch cũng là cạnh happens-before**: kết quả worker ghi trước `countDown` thấy được sau khi `await` trả về.",
-          why: "Java bảo đảm điều này cho `CountDownLatch`, và cho `CyclicBarrier` qua cả `action` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html). Xem Memory Model & Happens-before.",
+          why: "Java bảo đảm điều này cho `CountDownLatch` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html). Với `CyclicBarrier`, việc trước `await` thấy được trong `action` và sau khi `await` trả về (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Xem Memory Model & Happens-before.",
         },
         {
           t: "**Chọn một thread làm việc dọn dẹp** bằng giá trị trả về của `await` hay `wait()`.",
@@ -112,7 +112,6 @@ BK.topic({
   ],
   tips: [
     "Được hỏi chờ N việc song song: latch hoặc `WaitGroup` nếu chờ một lần, barrier nếu các thread phải chờ nhau mỗi vòng.",
-    "Nhắc luôn đặt timeout cho `await`, vì một thread chết là cả nhóm chờ mãi.",
   ],
   cards: [
     ["`CountDownLatch` khác `CyclicBarrier` ở đâu?", "Latch dùng một lần, bên đếm xuống không chờ. Barrier dùng lại mỗi vòng, mọi thread chờ nhau."],

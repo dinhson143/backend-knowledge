@@ -107,7 +107,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi `malloc` có trả NULL không: nói Linux mặc định overcommit, lỗi thật lộ ra khi chạm trang và OOM killer ra tay.",
     "Server Redis hay process hay `fork`: nhắc `vm.overcommit_memory = 1`, kèm swap và `maxmemory` để không bị OOM kill.",
   ],
   cards: [
