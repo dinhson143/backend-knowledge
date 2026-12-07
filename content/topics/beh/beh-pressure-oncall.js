@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-incident-stories"],
   tldr: {
     t: "Câu hỏi áp lực chấm **cách bạn giữ nhịp lâu dài**, không chấm sức chịu đựng. Kể một giai đoạn tải cao thật, **dấu hiệu bạn nhận ra**, và việc bạn đã đổi.",
-    why: "Google SRE book ghi stress có thể làm suy giảm nhận thức và dẫn tới quyết định kém (https://sre.google/sre-book/being-on-call/). Vì vậy chuyện “thức trắng nhiều tuần” không cho thấy cách làm lặp lại được; đây là suy luận của site. Khác chuyện sự cố một đêm: xem Kể chuyện incident production.",
+    why: "Google SRE book ghi hormone stress có thể làm suy giảm nhận thức và dẫn tới quyết định kém (https://sre.google/sre-book/being-on-call/). Vì vậy chuyện “thức trắng nhiều tuần” không cho thấy cách làm lặp lại được; đây là suy luận của site. Khác chuyện sự cố một đêm: xem Kể chuyện incident production.",
   },
   story: {
     problem: "Hỏi “bạn xử lý áp lực thế nào”, ứng viên đáp “tôi chịu áp lực tốt, làm tới khuya cũng được”.",
@@ -90,7 +90,7 @@ BK.topic({
     },
     {
       t: "Đừng khoe làm thêm giờ như thành tích chính của câu chuyện.",
-      why: "Gợi ý của site. Làm thêm giờ không lặp lại được; người chấm muốn thấy thứ bạn đổi để không phải làm thêm nữa.",
+      why: "Xem Câu hỏi behavioral hay gặp.",
     },
   ],
   cards: [

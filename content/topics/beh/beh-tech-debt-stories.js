@@ -81,13 +81,11 @@ BK.topic({
     {
       title: "Bẫy khi kể",
       points: [
-        {
-          t: "Lý do duy nhất là “code xấu”, không có triệu chứng ai cũng thấy.",
-          why: "Fowler: người dùng không phân biệt được chất lượng bên trong cao hay thấp. Người duyệt cũng vậy, nên lý lẽ phải là thời gian giao hoặc sự cố.",
-        },
+        "Lý do duy nhất là “code xấu”, không có triệu chứng ai cũng thấy như thời gian giao hay sự cố.",
+
         {
           t: "Kể chất lượng và tốc độ như hai thứ đối lập phải chọn một.",
-          why: "Fowler viết lựa chọn chất lượng hay tốc độ là sai với chất lượng bên trong. Ông dẫn State of DevOps Report: team elite deploy nhiều lần mỗi ngày mà change fail rate thấp hơn hẳn.",
+          why: "Fowler viết lựa chọn chất lượng hay tốc độ là sai với chất lượng bên trong. Ông dẫn State of DevOps Report: team elite cập nhật production nhiều lần mỗi ngày mà tỉ lệ thay đổi gây lỗi thấp hơn hẳn.",
         },
         {
           t: "Chuyện là một lần viết lại toàn bộ, dừng tính năng nhiều tháng.",

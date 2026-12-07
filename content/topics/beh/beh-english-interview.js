@@ -70,7 +70,7 @@ BK.topic({
           },
           {
             cells: ["Hiểu từ, chưa chắc ý", "`Just to check, do you mean a time I disagreed with my manager?`", "Diễn đạt lại để xác nhận"],
-            why: "Amazon khuyên hỏi lại để chắc cách hiểu của bạn khớp điều interviewer muốn biết. Câu hỏi mơ hồ mà không hỏi lại dễ dẫn tới chuyện hay nhưng lệch.",
+            why: "Amazon dặn kiểm tra cách hiểu của bạn khớp điều interviewer hỏi trước khi bắt tay giải, nhưng lời này viết cho vòng technical. Áp cho behavioral là gợi ý của site: câu hỏi mơ hồ mà không hỏi lại dễ dẫn tới chuyện hay nhưng lệch.",
           },
           ["Gặp từ lạ", "`What do you mean by \"bias for action\" here?`", "Hỏi nghĩa trong ngữ cảnh"],
           ["Câu hỏi nhiều vế", "`There are two parts. Let me start with the first.`", "Trả lời từng vế"],
