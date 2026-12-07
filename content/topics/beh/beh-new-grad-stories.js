@@ -47,7 +47,7 @@ BK.topic({
       points: [
         {
           t: "**Liệt kê nguồn** — ghi mọi đồ án, kỳ thực tập, đóng góp, CLB trong hai ba năm gần nhất.",
-          why: "Nhớ lại trước khi lọc giúp không bỏ sót chuyện tốt. Tech Interview Handbook khuyên chọn chuyện gần đây và có tác động (https://www.techinterviewhandbook.org/behavioral-interview/).",
+          why: "Nhớ lại trước khi lọc giúp không bỏ sót chuyện tốt. Tech Interview Handbook viết người hỏi muốn nghe một thử thách gần đây (https://www.techinterviewhandbook.org/behavioral-interview/).",
         },
         {
           t: "**Gắn nhóm câu hỏi** — mỗi chuyện ghi nhóm nó trả lời được: xung đột, thất bại, học nhanh, dẫn dắt.",
@@ -85,7 +85,7 @@ BK.topic({
       },
     },
     {
-      title: "Bẫy hay gặp",
+      title: "Bẫy hay gặp (gợi ý của site)",
       points: [
         {
           t: "Kể đồ án như bài tập: “thầy giao đề, nhóm làm theo đề”, không có quyết định nào của bạn.",
@@ -115,16 +115,16 @@ BK.topic({
   ],
   cards: [
     [
-      "New grad lấy chuyện behavioral từ đâu?",
-      "Đồ án nhóm, kỳ thực tập, open source, dự án cá nhân, CLB hay hackathon; người hỏi chấm theo kỳ vọng junior.",
+      "Vì sao new grad không cần chuyện quy mô lớn?",
+      "Người hỏi chấm theo kỳ vọng junior: một task trong phần việc của mình là đủ scope, nên đồ án, thực tập, open source đều dùng được.",
     ],
     [
       "Vì sao chuyện open source có sức nặng?",
       "Issue, pull request và thảo luận đều công khai nên người hỏi kiểm được phần bạn làm và cách bạn giao tiếp.",
     ],
     [
-      "Kể đồ án nhóm thế nào để không thành “chúng tôi”?",
-      "Tách việc bạn đề xuất, quyết định và tự làm; dùng commit, issue để nhớ đúng, kèm một bằng chứng đo được.",
+      "Vì sao phải tách phần của bạn khỏi việc cả nhóm?",
+      "Behavioral chấm hành vi của bạn; câu đào sâu “cụ thể bạn làm gì” sẽ lộ ngay nếu bạn chỉ đứng ngoài.",
     ],
   ],
 });
