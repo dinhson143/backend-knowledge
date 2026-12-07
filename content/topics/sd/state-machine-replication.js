@@ -39,7 +39,7 @@ BK.topic({
       points: [
         {
           t: "**Client gửi lệnh tới leader** — kèm client id và số thứ tự riêng cho từng lệnh.",
-          why: "Raft paper: client gửi mọi request tới leader; server không phải leader từ chối và chỉ địa chỉ leader gần nhất nó biết (https://raft.github.io/raft.pdf).",
+          why: "Raft paper: client gửi mọi request tới leader; server không phải leader từ chối và báo leader mới nhất mà nó nghe được (https://raft.github.io/raft.pdf).",
         },
         {
           t: "**Leader nối lệnh vào log** — consensus chép entry tới đa số rồi đánh dấu commit.",
@@ -69,7 +69,7 @@ BK.topic({
           why: "Trạng thái của một replica chỉ phản ánh tới index nó đã áp, nên đọc linearizable phải chờ áp tới điểm đã commit. Cách leader Raft làm việc này: xem Consensus & Leader Election. Đọc ở follower: xem Follower Read & Bounded Staleness.",
         },
         {
-          t: "**Snapshot giữ log hữu hạn** — chụp trạng thái tới một index, rồi xoá mọi entry trước đó.",
+          t: "**Snapshot giữ log hữu hạn** — chụp trạng thái tới một index, rồi xoá mọi entry tới index đó.",
           why: "Raft lưu kèm last included index và term để kiểm entry đầu tiên sau snapshot. Follower tụt quá xa thì leader gửi snapshot qua RPC InstallSnapshot (https://raft.github.io/raft.pdf).",
         },
         {

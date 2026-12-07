@@ -7,7 +7,7 @@ BK.topic({
   needs: ["data-tiering"],
   tldr: {
     t: "Xoá quy mô lớn là **pipeline**, không phải một lệnh: soft delete, cửa sổ khôi phục, xoá ở hệ thống đang chạy, rồi backup hết hạn. **Legal hold** phải thắng mọi TTL và lịch xoá.",
-    why: "Google Cloud mô tả cùng chuỗi này: project vào recovery period tới 30 ngày, xoá khỏi hệ thống đang chạy thường mất khoảng hai tháng, backup hết hạn theo chu kỳ. Tổng cộng Google cam kết xoá trong tối đa khoảng sáu tháng (180 ngày) (https://docs.cloud.google.com/docs/security/deletion). TTL hay drop partition không biết hold, nên bản ghi bị hold phải được loại khỏi các cơ chế đó; đây là suy luận.",
+    why: "Google Cloud mô tả cùng chuỗi này: project vào recovery period tới 30 ngày, xoá khỏi hệ thống đang chạy thường mất khoảng hai tháng, backup hết hạn theo chu kỳ. Tổng cộng Google cam kết xoá trong tối đa khoảng sáu tháng (180 ngày) (https://docs.cloud.google.com/docs/security/deletion).",
   },
   story: {
     problem: "Job `DELETE` hàng tỉ dòng hết hạn làm database nghẽn, replica lag tăng, mà dung lượng đĩa không giảm.",
@@ -101,10 +101,10 @@ BK.topic({
       points: [
         {
           t: "**Điều 17 đòi xoá \"without undue delay\"** khi có một căn cứ, như hết mục đích hoặc rút consent.",
-          why: "17(3) loại trừ trường hợp cần để tuân thủ nghĩa vụ pháp lý hoặc để lập, thực hiện, bảo vệ yêu cầu pháp lý (https://gdpr-info.eu/art-17-gdpr/). Luồng xoá một người qua mọi hệ thống: xem Privacy Engineering & GDPR.",
+          why: "17(1) liệt kê các căn cứ; 17(3) có ngoại lệ, như tự do ngôn luận, nghĩa vụ pháp lý, lưu trữ vì lợi ích công, yêu cầu pháp lý (https://gdpr-info.eu/art-17-gdpr/). Luồng xoá một người qua mọi hệ thống: xem Privacy Engineering & GDPR.",
         },
         {
-          t: "**Dữ liệu đã công khai** — controller phải báo controller khác đang giữ link, bản sao hoặc bản chép.",
+          t: "**Dữ liệu đã công khai** — controller phải báo các controller khác đang xử lý rằng người dùng đòi xoá mọi link và bản sao.",
           why: "17(2) đòi các bước hợp lý, tính theo công nghệ có sẵn và chi phí thực hiện (https://gdpr-info.eu/art-17-gdpr/).",
         },
       ],

@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**Chép và bám thay đổi** — copy dữ liệu của tenant sang đích, áp thay đổi mới tới khi lag gần 0.",
-          why: "Citus `citus_move_shard_placement` có hai cách: blocking dừng mọi thay đổi trên shard trong lúc chuyển, nonblocking dùng logical replication. `isolate_tenant_to_new_shard` tạo shard riêng cho một giá trị distribution column, tức một tenant (https://docs.citusdata.com/en/stable/develop/api_udf.html).",
+          why: "Citus `citus_move_shard_placement` có `shard_transfer_mode`: `block_writes` dừng ghi vào shard trong lúc chép, `auto` hay `force_logical` dùng logical replication. `isolate_tenant_to_new_shard` tạo shard riêng cho một giá trị distribution column, tức một tenant (https://docs.citusdata.com/en/stable/develop/api_udf.html).",
         },
         {
           t: "**Dừng ghi ngắn** — chặn ghi của riêng tenant này, chờ đích áp xong thay đổi cuối.",
@@ -139,7 +139,7 @@ BK.topic({
         },
         {
           t: "**Backup vẫn chứa tenant đã xoá** tới khi backup hết hạn; restore bản cũ phải lọc lại tenant đã offboard.",
-          why: "Backup thường không sửa từng bản ghi được. Danh sách tenant đã offboard phải sống lâu hơn backup cũ nhất; cách làm này suy ra từ cơ chế, giống luồng xoá một người trong Privacy Engineering & GDPR.",
+          why: "Danh sách tenant đã offboard phải sống lâu hơn backup cũ nhất, như luồng xoá một người. Xem Privacy Engineering & GDPR.",
         },
       ],
     },
