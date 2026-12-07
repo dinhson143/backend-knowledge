@@ -34,7 +34,7 @@ BK.topic({
           },
           {
             cells: ["Proxy hoặc API hẹp", "Người gọi công cụ chỉ làm được một nhóm thao tác đã định.", "Phải xây công cụ cho từng loại việc vận hành."],
-            why: "Google khuyên tránh giao diện tương tác mở, thiết kế quanh API chức năng nhỏ; proxy chặn được thao tác nguy hiểm, giới hạn tốc độ và ghi log chi tiết hơn (https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html).",
+            why: "Google khuyên tránh giao diện tương tác mở, thiết kế quanh API chức năng nhỏ; proxy chặn được thao tác nguy hiểm, giới hạn tốc độ và ghi log chi tiết hơn (https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html). Xem Zero Trust Architecture.",
           },
         ],
       },

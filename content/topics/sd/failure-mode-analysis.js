@@ -46,7 +46,7 @@ BK.topic({
       points: [
         {
           t: "**Chọn critical flow** — luồng user hoặc hệ thống quan trọng nhất, như checkout.",
-          why: "FMA giả định đã xác định và xếp hạng flow theo mức quan trọng; tác động luôn đánh giá trong bối cảnh của flow đó (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis).",
+          why: "FMA giả định đã xác định và xếp hạng flow theo mức quan trọng; tác động luôn đánh giá trong bối cảnh của flow đó (https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis). Xếp hạng flow xem Business Impact Analysis (BIA).",
         },
         {
           t: "**Phủ flow lên kiến trúc** — liệt kê mọi thành phần và dependency flow đi qua.",

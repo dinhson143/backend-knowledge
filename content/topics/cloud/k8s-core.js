@@ -151,7 +151,7 @@ BK.topic({
           },
           {
             cells: ["Cần controller", "Có", "Có (implementation của GatewayClass)"],
-            why: "Cả hai chỉ là khai báo; trên EKS, AWS Load Balancer Controller tạo ALB.",
+            why: "Cả hai chỉ là khai báo; trên EKS, AWS Load Balancer Controller tạo ALB. Xem Đưa traffic vào cluster Kubernetes.",
           },
         ],
       },

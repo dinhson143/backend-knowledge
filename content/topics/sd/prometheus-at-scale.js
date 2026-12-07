@@ -61,7 +61,7 @@ BK.topic({
       points: [
         {
           t: "**Kiểm rule trước khi deploy** bằng `promtool check rules <file>`; lỗi thì lệnh thoát mã 1.",
-          why: "Chạy lệnh này trong CI để rule sai cú pháp không tới production (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/). Ví dụ trên theo mẫu đặt tên trong trang best practice của Prometheus.",
+          why: "Chạy lệnh này trong CI để rule sai cú pháp không tới production (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/). Ví dụ trên theo mẫu đặt tên trong trang best practice của Prometheus. Test logic của rule: xem Test alert và recording rule như code.",
         },
       ],
     },

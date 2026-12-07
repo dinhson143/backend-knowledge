@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Interval DP", "Gộp hoặc cắt đoạn liên tiếp, kết quả phụ thuộc thứ tự gộp", "`dp[l][r]`: tốt nhất cho đoạn `l..r`, thử mọi điểm chia `k`", "O(n³) thời gian, O(n²) bộ nhớ"],
-        why: "USACO Guide: range DP thử mọi điểm chia rồi ghép đáp án hai nửa, và thường chạy O(N³) (https://usaco.guide/gold/dp-ranges). Ví dụ: Burst Balloons, nhân chuỗi ma trận, Minimum Score Triangulation.",
+        why: "USACO Guide: range DP thử mọi điểm chia rồi ghép đáp án hai nửa, và thường chạy O(N³) (https://usaco.guide/gold/dp-ranges). Ví dụ: Burst Balloons, nhân chuỗi ma trận, Minimum Score Triangulation. Hai người lấy luân phiên ở hai đầu dãy: xem Game DP: minimax hai người chơi.",
       },
       {
         cells: ["DP trên cây", "Đáp án của node ghép từ đáp án các con", "`dp[u][trạng thái của u]`, ví dụ lấy hoặc bỏ `u`", "O(n)"],

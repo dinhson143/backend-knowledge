@@ -7,7 +7,7 @@ BK.topic({
   needs: ["resilience", "observability"],
   tldr: {
     t: "**Chaos engineering** là thí nghiệm có kiểm soát: đo **steady state**, giả thuyết nó giữ nguyên khi tiêm lỗi, rồi tìm cách bác bỏ. Mỗi thí nghiệm cần phạm vi nhỏ và **stop condition**.",
-    why: "Principles of Chaos có bốn bước: định nghĩa steady state đo được, giả thuyết nó giữ ở cả nhóm đối chứng lẫn nhóm thí nghiệm. Sau đó tiêm biến cố giống thật như sập server, đứt mạng, rồi tìm chênh lệch giữa hai nhóm (https://principlesofchaos.org/). Steady state ở đây là đầu ra đo được, khác nghĩa \"chạy lâu không cần dọn\" trong topic Antipattern làm sập hệ thống.",
+    why: "Principles of Chaos có bốn bước: định nghĩa steady state đo được, giả thuyết nó giữ ở cả nhóm đối chứng lẫn nhóm thí nghiệm. Sau đó tiêm biến cố giống thật như sập server, đứt mạng, rồi tìm chênh lệch giữa hai nhóm (https://principlesofchaos.org/). Steady state ở đây là đầu ra đo được, khác nghĩa \"chạy lâu không cần dọn\" trong topic Antipattern làm sập hệ thống. Kiểm từng thao tác có đúng consistency model không xem Deterministic Simulation & Jepsen.",
   },
   story: {
     problem: "Retry, failover, circuit breaker có trên thiết kế, nhưng chưa ai thấy chúng chạy khi phụ thuộc thật sự hỏng.",

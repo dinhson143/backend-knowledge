@@ -169,6 +169,7 @@ BK.topic({
       why: "Chỉ endpoint và dependency do FastAPI gọi mới được đẩy vào threadpool. Hàm tiện ích bạn gọi tay thì chạy ngay trên loop, nên bọc bằng `asyncio.to_thread` (https://fastapi.tiangolo.com/async/).",
     },
     "**`response_model` lọc output** — `password` không có trong `UserOut` thì không ra client; chặn rò dữ liệu nhạy cảm (https://fastapi.tiangolo.com/tutorial/response-model/).",
+    "**WebSocket và SSE** có endpoint riêng (`@app.websocket`, `EventSourceResponse`). Xem WebSocket & SSE trong FastAPI.",
   ],
   tips: [
     "Câu background task mất khi restart: job queue bền có retry, task idempotent; đi cùng thay đổi DB thì dùng outbox.",

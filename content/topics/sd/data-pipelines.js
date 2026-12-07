@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**Iceberg** là table format: SQL merge, update, delete, time travel, rollback, compaction.",
-      why: "Time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ. Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition (https://iceberg.apache.org/).",
+      why: "Time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ. Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition (https://iceberg.apache.org/). Xem Data Lake & Lakehouse: table format.",
     },
   ],
   tips: [

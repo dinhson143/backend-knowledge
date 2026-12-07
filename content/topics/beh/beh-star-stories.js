@@ -144,7 +144,7 @@ BK.topic({
         },
         {
           t: "Học thuộc từng chữ.",
-          why: "Nghe giả và dễ mất mạch khi bị ngắt. Chỉ thuộc dàn ý và con số.",
+          why: "Nghe giả và dễ mất mạch khi bị ngắt. Chỉ thuộc dàn ý và con số. Lỗi ở mức câu trả lời và cả buổi: xem Lỗi hay gặp khi trả lời behavioral.",
         },
       ],
     },
@@ -152,7 +152,7 @@ BK.topic({
   tips: [
     {
       t: "Tập kể thành tiếng có hẹn giờ, hoặc nhờ bạn đóng vai người hỏi đào sâu.",
-      why: "Nói thành tiếng lộ chỗ lan man và thiếu số; mock interview còn lộ loại chuyện còn thiếu (https://www.techinterviewhandbook.org/behavioral-interview/).",
+      why: "Nói thành tiếng lộ chỗ lan man và thiếu số; mock interview còn lộ loại chuyện còn thiếu (https://www.techinterviewhandbook.org/behavioral-interview/). Lịch luyện: xem Mock interview theo giai đoạn.",
     },
     {
       t: "Mở đầu bằng một câu tóm tắt (“Lần tôi giảm consumer lag từ 3 giờ xuống dưới 1 phút”) rồi mới vào STAR.",

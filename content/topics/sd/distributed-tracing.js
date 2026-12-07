@@ -71,7 +71,7 @@ BK.topic({
         },
         {
           t: "**Tầng 2 chặn bộ nhớ trước** — `memory_limiter` đứng đầu pipeline, quá ngưỡng thì từ chối nhận.",
-          why: "Quá soft limit, processor trả lỗi tạm thời cho receiver để phía trước retry; quá hard limit thì ép GC. Nên đặt nó là processor đầu tiên để backpressure tới được receiver (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md).",
+          why: "Quá soft limit, processor trả lỗi tạm thời cho receiver để phía trước retry; quá hard limit thì ép GC. Nên đặt nó là processor đầu tiên để backpressure tới được receiver (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Định cỡ RAM, queue và scale collector: xem OpenTelemetry Collector khi vận hành.",
         },
         {
           t: "**Chờ trace xong rồi áp policy** — giữ trace lỗi, trace chậm, lấy mẫu phần còn lại.",

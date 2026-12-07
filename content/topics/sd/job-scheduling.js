@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**Delayed job**: SQS hoãn message tối đa 15 phút; hẹn xa hơn thì dùng scheduler bền, như one-time schedule `at(...)` của EventBridge Scheduler.",
-      why: "Delay queue chỉ ẩn message tới khi hết hạn (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html). EventBridge Scheduler gọi target với độ chính xác 60 giây, và one-time schedule đã chạy vẫn tính vào quota tới khi xoá (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html).",
+      why: "Delay queue chỉ ẩn message tới khi hết hạn (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html). EventBridge Scheduler gọi target với độ chính xác 60 giây, và one-time schedule đã chạy vẫn tính vào quota tới khi xoá (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html). Tự giữ hàng triệu timer: xem Timing Wheel & Delay Queue.",
     },
   ],
   tips: [

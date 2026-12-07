@@ -101,7 +101,7 @@ BK.topic({
         },
         {
           t: "**Chép nguyên entity** sang mọi service thay vì chỉ phần mình cần.",
-          why: "Azure: Shipping chỉ cần biết khách nào nhận gói hàng, không cần địa chỉ thanh toán của Accounts (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Chép ít thì ít event phải nghe và ít chỗ lệch.",
+          why: "Azure: Shipping chỉ cần biết khách nào nhận gói hàng, không cần địa chỉ thanh toán của Accounts (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Chép ít thì ít event phải nghe và ít chỗ lệch. Dữ liệu nhỏ, ít đổi mà nhiều service cùng đọc: xem Reference Data giữa các service.",
         },
         {
           t: "**Coi bản sao là gốc** — quyết định hoàn tiền dựa trên dữ liệu đã chép.",

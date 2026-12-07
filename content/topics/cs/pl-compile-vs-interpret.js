@@ -28,7 +28,7 @@ BK.topic({
       },
       {
         cells: ["JIT", "Dịch đoạn chạy nóng sang mã máy", "Nhanh ở hot path", "Khởi động chậm, tốn bộ nhớ"],
-        why: "JIT đo xem đoạn nào chạy nóng rồi mới tối ưu đoạn đó.",
+        why: "JIT đo xem đoạn nào chạy nóng rồi mới tối ưu đoạn đó. Xem Compiler Optimization & IR.",
       },
       ["Transpiler", "Dịch sang source ngôn ngữ khác", "Dùng lại toolchain có sẵn", "Debug qua hai lớp"],
     ],
