@@ -130,7 +130,7 @@ BK.topic({
               "Thứ tự chặt cần FIFO topic kèm SQS FIFO queue.",
               "Fan-out một event ra nhiều hệ.",
             ],
-            why: "Subscriber có thể là SQS, Lambda, HTTP(S), email, SMS. Ghép SNS→SQS để mỗi hệ nhận bản sao trong queue riêng và xử lý theo nhịp mình (https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html). Xem Amazon SQS & SNS chuyên sâu.",
+            why: "Subscriber có thể là SQS, Lambda, HTTP(S), email, SMS. Ghép SNS→SQS để mỗi hệ nhận bản sao trong queue riêng và xử lý theo nhịp mình (https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html). Hết delivery policy thì SNS bỏ message, trừ khi subscription có DLQ (https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html). Archive và replay chỉ có ở FIFO topic A2A (https://docs.aws.amazon.com/sns/latest/dg/message-archiving-and-replay-topic-owner.html). Xem Amazon SQS & SNS chuyên sâu.",
           },
         ],
       },
