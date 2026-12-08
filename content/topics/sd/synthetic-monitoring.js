@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chạy probe định kỳ từ nhiều vị trí ngoài mạng, đi đúng đường của user và kiểm cả nội dung trả về.",
     tradeoff: "Probe đi đường cố định nên không đại diện cho mọi user, và script nhiều bước phải bảo trì như code.",
   },
+  diagrams: [
+    {
+      src: "content/svg/synthetic-monitoring-blackbox.svg",
+      caption: "Prometheus scrape `/probe` của blackbox_exporter, exporter đi probe trang checkout trong giới hạn `scrape_timeout` rồi trả `probe_success`.",
+      source: "https://github.com/prometheus/blackbox_exporter",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "White-box", "Black-box probe"],
     rows: [

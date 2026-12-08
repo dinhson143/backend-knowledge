@@ -14,6 +14,13 @@ BK.topic({
     idea: "Trước launch, đi qua một checklist cố định; mỗi câu hỏi cần bằng chứng mở ra xem được, không chỉ câu trả lời có.",
     tradeoff: "Review tốn công và có thể dời ngày ra mắt; checklist quá dài thì thành thủ tục điền cho xong.",
   },
+  diagrams: [
+    {
+      src: "content/svg/production-readiness-review.svg",
+      caption: "Một lượt PRR từ chốt SLO, đối chiếu checklist, phân loại và sửa, tới đào tạo on-call, chuyển giao và review định kỳ.",
+      source: "https://sre.google/sre-book/evolving-sre-engagement-model/",
+    },
+  ],
   sections: [
     {
       title: "Một lượt PRR",

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ syscall tới alert với Falco: process trong container gọi execve mở shell; driver trong kernel là modern eBPF probe hoặc kernel module bắt syscall; agent gắn ngữ cảnh container và process cha; mỗi sự kiện chạy qua condition của rule đã nạp như Terminal shell in container; alert kèm ngữ cảnh ra stdout, file, syslog, program hoặc HTTP; người trực hoặc tự động cô lập pod</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="482" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Agent nhìn từ kernel nên thấy cả process mà app không log, như một shell vừa mở trong container.</text>
+  <rect class="grp" x="16" y="40" width="500" height="290" rx="12"/>
+  <text class="hl" x="28" y="60">Một node</text>
+  <rect class="app" x="30" y="70" width="200" height="70" rx="8"/>
+  <text class="hc" x="130" y="93">Container api-7f9</text>
+  <text class="sc" x="130" y="110">kubectl exec … /bin/sh</text>
+  <text class="sc" x="130" y="126">execve("/bin/sh")</text>
+  <rect class="srv" x="30" y="220" width="200" height="70" rx="8"/>
+  <text class="hc" x="130" y="243">Driver trong kernel</text>
+  <text class="sc" x="130" y="260">modern eBPF probe</text>
+  <text class="sc" x="130" y="276">hoặc kernel module</text>
+  <rect class="srv" x="290" y="220" width="210" height="70" rx="8"/>
+  <text class="hc" x="395" y="243">Gắn ngữ cảnh</text>
+  <text class="sc" x="395" y="260">container, image, pod</text>
+  <text class="sc" x="395" y="276">process cha</text>
+  <rect class="ext" x="290" y="70" width="210" height="70" rx="8"/>
+  <text class="hc" x="395" y="93">Rule engine</text>
+  <text class="sc" x="395" y="110">condition của rule</text>
+  <text class="sc" x="395" y="126">Terminal shell in container</text>
+  <rect class="bad" x="560" y="70" width="180" height="70" rx="8"/>
+  <text class="hc" x="650" y="93">Alert</text>
+  <text class="sc" x="650" y="110">stdout, file, syslog</text>
+  <text class="sc" x="650" y="126">program, HTTP</text>
+  <rect class="bad" x="560" y="220" width="180" height="70" rx="8"/>
+  <text class="hc" x="650" y="243">Phản ứng</text>
+  <text class="sc" x="650" y="260">cô lập pod</text>
+  <text class="sc" x="650" y="276">quy trình sự cố</text>
+  <path class="ln" d="M130,140 L130,220" marker-end="url(#a)"/>
+  <text class="lb" x="142" y="184" style="text-anchor:start">syscall</text>
+  <path class="ln" d="M230,255 L290,255" marker-end="url(#a)"/>
+  <path class="ln" d="M395,220 L395,140" marker-end="url(#a)"/>
+  <path class="ln" d="M500,105 L560,105" marker-end="url(#a)"/>
+  <path class="ln" d="M650,140 L650,220" marker-end="url(#a)"/>
+  <circle class="n" cx="117" cy="180" r="9"/><text class="nt" x="117" y="184">1</text>
+  <circle class="n" cx="260" cy="242" r="9"/><text class="nt" x="260" y="246">2</text>
+  <circle class="n" cx="408" cy="180" r="9"/><text class="nt" x="408" y="184">3</text>
+  <circle class="n" cx="530" cy="92" r="9"/><text class="nt" x="530" y="96">4</text>
+  <circle class="n" cx="663" cy="180" r="9"/><text class="nt" x="663" y="184">5</text>
+  <line x1="20" y1="350" x2="740" y2="350" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">1</text>
+  <text class="lg" x="42" y="376">Driver trong kernel bắt syscall: modern eBPF probe hoặc kernel module.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">2</text>
+  <text class="lg" x="42" y="396">Gắn ngữ cảnh container và process cha vào từng sự kiện.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">3</text>
+  <text class="lg" x="42" y="416">Mỗi sự kiện chạy qua condition của các rule đã nạp.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">4</text>
+  <text class="lg" x="42" y="436">Rule khớp thì phát alert kèm ngữ cảnh ra stdout, file, syslog, program, HTTP.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">5</text>
+  <text class="lg" x="42" y="456">Người trực hoặc tự động cô lập pod, rồi chạy quy trình sự cố bảo mật.</text>
+</svg>

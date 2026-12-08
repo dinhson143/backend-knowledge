@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Histogram cổ điển từ observe tới p95: app tăng mọi bucket có le lớn hơn hoặc bằng giá trị; Prometheus scrape mỗi bucket thành một series; PromQL rate và sum by le gộp các instance; histogram_quantile nội suy tuyến tính trong bucket chứa hạng 95%. Ví dụ 100 request dồn quanh 220ms trong bucket 0.2 đến 0.3 cho p95 ước 295ms; native histogram hệ số 1.1 cho 228ms</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ví dụ trên trang Prometheus: request dồn quanh 220ms, nhưng p95 tính từ bucket cổ điển ra 295ms.</text>
+  <rect class="app" x="20" y="44" width="160" height="70" rx="8"/>
+  <text class="hc" x="100" y="67">App</text>
+  <text class="sc" x="100" y="84">observe(0.22)</text>
+  <text class="sc" x="100" y="100">le ≥ 0.22 đều +1</text>
+  <rect class="srv" x="205" y="44" width="160" height="70" rx="8"/>
+  <text class="hc" x="285" y="67">Series</text>
+  <text class="sc" x="285" y="84">_bucket{le=…}</text>
+  <text class="sc" x="285" y="100">_sum · _count</text>
+  <rect class="srv" x="390" y="44" width="160" height="70" rx="8"/>
+  <text class="hc" x="470" y="67">PromQL</text>
+  <text class="sc" x="470" y="84">rate(…[5m])</text>
+  <text class="sc" x="470" y="100">sum by (le)</text>
+  <rect class="srv" x="575" y="44" width="165" height="70" rx="8"/>
+  <text class="hc" x="657.5" y="67">histogram_quantile</text>
+  <text class="sc" x="657.5" y="84">0.95 · nội suy</text>
+  <text class="sc" x="657.5" y="100">tuyến tính trong bucket</text>
+  <rect class="ext" x="320" y="206" width="120" height="94"/>
+  <text class="lb" x="380" y="224">bucket 0.2–0.3</text>
+  <text class="lb" x="380" y="238">100 request</text>
+  <path class="srv" d="M326,300 C338,300 337,248 344,248 C351,248 352,300 366,300 Z"/>
+  <path class="ln" d="M70,300 L700,300"/>
+  <path class="ln dash" d="M80,200 L80,300"/><text class="lb" x="80" y="316">0</text>
+  <path class="ln dash" d="M200,200 L200,300"/><text class="lb" x="200" y="316">le=0.1</text>
+  <path class="ln dash" d="M320,200 L320,300"/><text class="lb" x="320" y="316">le=0.2</text>
+  <path class="ln dash" d="M440,200 L440,300"/><text class="lb" x="440" y="316">le=0.3</text>
+  <path class="ln dash" d="M620,200 L620,300"/><text class="lb" x="620" y="316">le=0.45</text>
+  <path class="lnr" d="M434,250 L434,300"/>
+  <text class="lb" x="470" y="262" style="text-anchor:start;fill:#d64545">p95 ước = 295ms</text>
+  <text class="lb" x="470" y="278" style="text-anchor:start">native hệ số 1.1: 228ms</text>
+  <text class="lb" x="344" y="332">thật ≈ 220ms</text>
+  <text class="lb" x="690" y="316" style="text-anchor:end">giây</text>
+  <path class="ln" d="M180,79 L205,79" marker-end="url(#a)"/>
+  <text class="lb" x="193" y="93" style="text-anchor:middle">scrape</text>
+  <path class="ln" d="M365,79 L390,79" marker-end="url(#a)"/>
+  <path class="ln" d="M550,79 L575,79" marker-end="url(#a)"/>
+  <path class="ln" d="M657,112 L657,160 L434,160 L434,196" marker-end="url(#a)"/>
+  <circle class="n" cx="193" cy="66" r="9"/><text class="nt" x="193" y="70">1</text>
+  <circle class="n" cx="378" cy="66" r="9"/><text class="nt" x="378" y="70">2</text>
+  <circle class="n" cx="563" cy="66" r="9"/><text class="nt" x="563" y="70">3</text>
+  <circle class="n" cx="546" cy="147" r="9"/><text class="nt" x="546" y="151">4</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">App observe(0.22): mọi bucket có le ≥ 0.22 tăng 1; Prometheus scrape mỗi bucket thành một series riêng.</text>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">2</text>
+  <text class="lg" x="42" y="402">rate trên cửa sổ rồi sum by (le) gộp instance; chỉ đúng khi mọi instance cùng cận bucket.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text>
+  <text class="lg" x="42" y="422">histogram_quantile tìm bucket chứa hạng 95%, giả định quan sát rải đều trong bucket.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">4</text>
+  <text class="lg" x="42" y="442">Kết quả: 295ms dù thật quanh 220ms; sai số tối đa bằng độ rộng bucket, nên đặt cận ngay ngưỡng SLO.</text>
+</svg>

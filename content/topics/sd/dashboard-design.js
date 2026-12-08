@@ -14,6 +14,13 @@ BK.topic({
     idea: "Alert trỏ thẳng vào dashboard tổng quan, từ đó bấm link đi xuống service rồi tài nguyên, cùng khung thời gian.",
     tradeoff: "Dashboard sinh từ code và cấm sửa trên UI làm chậm lúc thử nghiệm; cần một instance riêng để thử.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dashboard-design-drilldown.svg",
+      caption: "Đi xuống theo tầng khi có alert: tổng quan, một service, tài nguyên, rồi sang trace và log cùng khung thời gian.",
+      source: "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/",
+    },
+  ],
   sections: [
     {
       title: "Đi xuống theo tầng khi có alert",

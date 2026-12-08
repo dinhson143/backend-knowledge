@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo latency liên tục, thấy latency vượt mức nền thì hạ limit và từ chối ngay phần vượt.",
     tradeoff: "Thuật toán có tham số khó chỉnh, và phải đo được latency nền khi đang có tải.",
   },
+  diagrams: [
+    {
+      src: "content/svg/adaptive-concurrency-gradient.svg",
+      caption: "Gradient controller của Envoy: đo minRTT và sampleRTT, tính gradient, cập nhật limit, chặn request vượt limit.",
+      source: "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Đặt ở", "Tín hiệu", "Vượt ngưỡng thì"],
     rows: [

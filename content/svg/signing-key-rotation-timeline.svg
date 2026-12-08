@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Xoay khoá ký JWT theo dòng thời gian: publish khoá mới k2 vào JWKS nhưng chưa ký; chờ ít nhất bằng chu kỳ làm mới cache JWKS dài nhất của verifier; chuyển sang ký bằng k2, token cũ vẫn kiểm bằng k1; giữ k1 trong JWKS ít nhất bằng TTL dài nhất của token cộng clock skew; rồi gỡ k1</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="402" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ba mốc tách nhau: publish, bắt đầu ký, gỡ; mỗi khoảng chờ dài hơn một cache hoặc một TTL.</text>
+  <circle class="n" cx="200" cy="58" r="9"/><text class="nt" x="200" y="62">1</text>
+  <text class="scl" x="214" y="62"></text>
+  <circle class="n" cx="295" cy="136" r="9"/><text class="nt" x="295" y="140">2</text>
+  <text class="scl" x="309" y="140"></text>
+  <circle class="n" cx="390" cy="58" r="9"/><text class="nt" x="390" y="62">3</text>
+  <text class="scl" x="404" y="62"></text>
+  <circle class="n" cx="485" cy="76" r="9"/><text class="nt" x="485" y="80">4</text>
+  <text class="scl" x="499" y="80"></text>
+  <circle class="n" cx="580" cy="58" r="9"/><text class="nt" x="580" y="62">5</text>
+  <text class="scl" x="594" y="62"></text>
+  <path class="ln" d="M120,220 L730,220" marker-end="url(#a)"/>
+  <text class="hl" x="20" y="104">khoá k1</text><text class="hl" x="20" y="164">khoá k2</text>
+  <rect class="srv" x="120" y="88" width="270" height="26" rx="4"/><text class="lb" x="255" y="105">trong JWKS · đang ký</text>
+  <rect class="ext" x="390" y="88" width="190" height="26" rx="4"/><text class="lb" x="485" y="105">trong JWKS · chỉ để kiểm</text>
+  <text class="lb" x="590" y="105" style="text-anchor:start;fill:#d64545">gỡ khỏi JWKS</text>
+  <rect class="ext" x="200" y="148" width="190" height="26" rx="4"/><text class="lb" x="295" y="165">trong JWKS · chưa ký</text>
+  <rect class="srv" x="390" y="148" width="340" height="26" rx="4"/><text class="lb" x="560" y="165">đang ký: token mới mang kid=k2</text>
+  <path class="ln dash" d="M200,70 L200,226"/><text class="lb" x="200" y="242">t0 publish k2</text>
+  <path class="ln dash" d="M390,70 L390,226"/><text class="lb" x="390" y="242">t1 ký bằng k2</text>
+  <path class="ln dash" d="M580,70 L580,226"/><text class="lb" x="580" y="242">t2 gỡ k1</text>
+  <text class="lb" x="295" y="200">≥ chu kỳ làm mới JWKS dài nhất</text>
+  <text class="lb" x="485" y="200">≥ TTL token dài nhất + skew</text>
+  <line x1="20" y1="270" x2="740" y2="270" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="292" r="8"/><text class="nt" x="28" y="296">1</text>
+  <text class="lg" x="42" y="296">Sinh khoá mới, thêm vào JWKS với kid mới, chưa dùng để ký.</text>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">2</text>
+  <text class="lg" x="42" y="316">Chờ không ngắn hơn chu kỳ làm mới JWKS dài nhất của verifier.</text>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">3</text>
+  <text class="lg" x="42" y="336">Chuyển sang ký bằng khoá mới; token cũ vẫn kiểm bằng khoá cũ.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">4</text>
+  <text class="lg" x="42" y="356">Giữ khoá cũ ít nhất bằng TTL dài nhất của token ký bằng nó, cộng clock skew.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">5</text>
+  <text class="lg" x="42" y="376">Gỡ khoá cũ; verifier làm mới cache xong thì token ký bằng nó bị từ chối.</text>
+</svg>

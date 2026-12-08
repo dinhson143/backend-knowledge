@@ -17,6 +17,13 @@ BK.topic({
     idea: "Giảm nhiễu bằng máy riêng, chạy xen kẽ, so thống kê và đặt ngưỡng lớn hơn biên độ nhiễu.",
     tradeoff: "Job CI chậm hơn nhiều, cần máy riêng, và hồi quy nhỏ hơn ngưỡng vẫn lọt qua.",
   },
+  diagrams: [
+    {
+      src: "content/svg/perf-regression-ci-gate.svg",
+      caption: "Một lần performance gate: build base và PR, chạy xen kẽ trên cùng máy, so thống kê, áp ngưỡng rồi báo lên PR.",
+      source: "https://pkg.go.dev/golang.org/x/perf/cmd/benchstat",
+    },
+  ],
   sections: [
     {
       title: "Một lần gate trong pull request",

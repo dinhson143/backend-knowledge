@@ -14,6 +14,13 @@ BK.topic({
     idea: "Backup theo RPO của từng loại dữ liệu, copy sang account riêng, khoá bất biến trong suốt thời hạn giữ.",
     tradeoff: "Bản bất biến không xoá sớm được, kể cả khi đặt sai hạn giữ hay phải xoá dữ liệu cá nhân.",
   },
+  diagrams: [
+    {
+      src: "content/svg/backup-strategy-plan.svg",
+      caption: "Từ nguồn dữ liệu tới backup plan: phân loại theo RPO, bỏ phần dựng lại được, backup liên tục kèm snapshot, copy sang vault bất biến ở account khác.",
+      source: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html",
+    },
+  ],
   sections: [
     {
       title: "Từ nguồn dữ liệu tới backup plan",

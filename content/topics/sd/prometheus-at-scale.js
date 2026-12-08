@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tính sẵn query hay dùng, chạy hai bản scrape giống nhau, đẩy mẫu lên kho chung trên object storage.",
     tradeoff: "Thêm queue remote write, bước khử trùng và compactor phải vận hành; remote write tốn thêm RAM và mạng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/prometheus-at-scale-remote-write.svg",
+      caption: "Remote write đọc WAL qua một queue cho mỗi đích, chia mẫu vào shard, gửi theo batch và retry; kho chung khử trùng hai replica.",
+      source: "https://prometheus.io/docs/practices/remote_write/",
+    },
+  ],
   sections: [
     {
       title: "Recording rule đúng chuẩn",

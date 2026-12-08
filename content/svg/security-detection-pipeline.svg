@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ log tới cảnh báo bảo mật: log của mọi account, cluster và app đổ về kho tách quyền mà workload không sửa được; chuẩn hoá trường ai, hành động, đối tượng, IP nguồn, kết quả; chạy rule gắn với kỹ thuật tấn công và phát hiện bất thường; gắn mức và ngữ cảnh asset, owner, mức thường ngày; mức cao gọi người trực có runbook, mức thấp vào hàng đợi ban ngày</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="476" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Kẻ đã vào được workload không được phép xoá dấu vết: kho log nằm ở chỗ workload không có quyền ghi đè.</text>
+  <rect class="box" x="20" y="50" width="150" height="36" rx="8"/>
+  <text class="hc" x="95" y="72">Audit cloud</text>
+  <rect class="box" x="20" y="94" width="150" height="36" rx="8"/>
+  <text class="hc" x="95" y="116">Audit K8s</text>
+  <rect class="box" x="20" y="138" width="150" height="36" rx="8"/>
+  <text class="hc" x="95" y="160">Log đăng nhập app</text>
+  <rect class="srv" x="220" y="80" width="160" height="70" rx="8"/>
+  <text class="hc" x="300" y="103">Kho log tách quyền</text>
+  <text class="sc" x="300" y="120">account riêng</text>
+  <text class="sc" x="300" y="136">workload không sửa được</text>
+  <rect class="srv" x="420" y="80" width="140" height="86" rx="8"/>
+  <text class="hc" x="490" y="103">Chuẩn hoá</text>
+  <text class="sc" x="490" y="120">ai, hành động, đối</text>
+  <text class="sc" x="490" y="136">tượng</text>
+  <text class="sc" x="490" y="152">IP, kết quả</text>
+  <rect class="ext" x="600" y="80" width="140" height="88" rx="8"/>
+  <text class="hc" x="670" y="103">Rule + bất</text>
+  <text class="hc" x="670" y="121">thường</text>
+  <text class="sc" x="670" y="138">gắn kỹ thuật tấn</text>
+  <text class="sc" x="670" y="154">công</text>
+  <rect class="ext" x="600" y="210" width="140" height="70" rx="8"/>
+  <text class="hc" x="670" y="233">Mức + ngữ cảnh</text>
+  <text class="sc" x="670" y="250">asset, owner</text>
+  <text class="sc" x="670" y="266">thường ngày?</text>
+  <rect class="bad" x="380" y="190" width="180" height="54" rx="8"/>
+  <text class="hc" x="470" y="213">Mức cao</text>
+  <text class="sc" x="470" y="230">gọi người trực + runbook</text>
+  <rect class="box" x="380" y="270" width="180" height="54" rx="8"/>
+  <text class="hc" x="470" y="293">Mức thấp</text>
+  <text class="sc" x="470" y="310">hàng đợi ban ngày</text>
+  <circle class="n" cx="228" cy="168" r="9"/><text class="nt" x="228" y="172">1</text>
+  <text class="scl" x="242" y="172">gom về một nơi</text>
+  <path class="ln" d="M170,68 L195,68 L195,110 L218,110" marker-end="url(#a)"/>
+  <path class="ln" d="M170,112 L195,112" marker-end="url(#a)"/>
+  <path class="ln" d="M170,156 L195,156 L195,120" marker-end="url(#a)"/>
+  <path class="ln" d="M380,115 L420,115" marker-end="url(#a)"/>
+  <path class="ln" d="M560,123 L600,123" marker-end="url(#a)"/>
+  <path class="ln" d="M670,168 L670,210" marker-end="url(#a)"/>
+  <path class="ln" d="M600,240 L580,240 L580,218 L562,218" marker-end="url(#a)"/>
+  <path class="ln" d="M580,240 L580,296 L562,296" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="102" r="9"/><text class="nt" x="400" y="106">2</text>
+  <circle class="n" cx="580" cy="110" r="9"/><text class="nt" x="580" y="114">3</text>
+  <circle class="n" cx="683" cy="189" r="9"/><text class="nt" x="683" y="193">4</text>
+  <circle class="n" cx="590" cy="227" r="9"/><text class="nt" x="590" y="231">5</text>
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">1</text>
+  <text class="lg" x="42" y="370">Gom log của mọi account, cluster, app về kho mà workload không sửa được.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">2</text>
+  <text class="lg" x="42" y="390">Chuẩn hoá về cùng tên trường: ai, hành động, đối tượng, IP nguồn, kết quả.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">3</text>
+  <text class="lg" x="42" y="410">Chạy rule và phát hiện bất thường; mỗi rule gắn với kỹ thuật tấn công.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">4</text>
+  <text class="lg" x="42" y="430">Gắn mức và ngữ cảnh: asset nào, owner nào, thường ngày có xảy ra không.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">5</text>
+  <text class="lg" x="42" y="450">Mức cao gọi người trực kèm runbook; mức thấp vào hàng đợi ban ngày.</text>
+</svg>

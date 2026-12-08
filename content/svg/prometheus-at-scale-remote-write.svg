@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Remote write và HA: hai bản Prometheus scrape giống nhau và ghi WAL; mỗi đích remote write có queue riêng đọc WAL; queue chia mẫu vào các shard trong RAM; shard gửi batch khi đủ max_samples_per_send hoặc hết batch_send_deadline; lỗi thì retry có backoff, endpoint chết quá 2 giờ thì mẫu chưa gửi bị mất; kho chung khử trùng hai replica</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="402" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mẫu chưa gửi chỉ nằm trong WAL; endpoint chết lâu hơn WAL giữ (khoảng 2 giờ) là mất.</text>
+  <rect class="grp" x="16" y="40" width="470" height="230" rx="12"/>
+  <text class="hl" x="28" y="60">Prometheus replica A (replica B giống hệt)</text>
+  <rect class="app" x="30" y="72" width="120" height="54" rx="8"/>
+  <text class="hc" x="90" y="95">Scrape</text>
+  <text class="sc" x="90" y="112">target</text>
+  <rect class="srv" x="30" y="172" width="120" height="54" rx="8"/>
+  <text class="hc" x="90" y="195">WAL</text>
+  <text class="sc" x="90" y="212">~2 giờ</text>
+  <rect class="srv" x="180" y="172" width="120" height="70" rx="8"/>
+  <text class="hc" x="240" y="195">Queue</text>
+  <text class="sc" x="240" y="212">mỗi đích một</text>
+  <text class="sc" x="240" y="228">queue</text>
+  <rect class="box" x="330" y="72" width="140" height="54" rx="8"/>
+  <text class="hc" x="400" y="95">Shard 1</text>
+  <text class="sc" x="400" y="112">capacity 10000</text>
+  <rect class="box" x="330" y="140" width="140" height="38" rx="8"/>
+  <text class="hc" x="400" y="163">Shard 2</text>
+  <rect class="box" x="330" y="200" width="140" height="54" rx="8"/>
+  <text class="hc" x="400" y="223">Shard n</text>
+  <text class="sc" x="400" y="240">số shard tự tính</text>
+  <rect class="ext" x="560" y="120" width="180" height="70" rx="8"/>
+  <text class="hc" x="650" y="143">Kho remote</text>
+  <text class="sc" x="650" y="160">Mimir · Thanos</text>
+  <text class="sc" x="650" y="176">khử trùng replica A/B</text>
+  <path class="ln" d="M90,126 L90,172" marker-end="url(#a)"/>
+  <path class="ln" d="M150,199 L180,199" marker-end="url(#a)"/>
+  <path class="ln" d="M300,190 L315,190 L315,98 L328,98" marker-end="url(#a)"/>
+  <path class="ln" d="M300,200 L328,165" marker-end="url(#a)"/>
+  <path class="ln" d="M300,210 L328,225" marker-end="url(#a)"/>
+  <path class="ln" d="M470,99 L650,99 L650,120" marker-end="url(#a)"/>
+  <text class="lb" x="560" y="113" style="text-anchor:middle">batch</text>
+  <path class="lnr dash" d="M470,225 L650,225 L650,184" marker-end="url(#ar)"/>
+  <text class="lb" x="560" y="219" style="text-anchor:middle">lỗi: retry + backoff</text>
+  <circle class="n" cx="165" cy="186" r="9"/><text class="nt" x="165" y="190">1</text>
+  <circle class="n" cx="302" cy="144" r="9"/><text class="nt" x="302" y="148">2</text>
+  <circle class="n" cx="560" cy="86" r="9"/><text class="nt" x="560" y="90">3</text>
+  <circle class="nr" cx="560" cy="239" r="9"/><text class="nt" x="560" y="243">4</text>
+  <line x1="20" y1="290" x2="740" y2="290" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">1</text>
+  <text class="lg" x="42" y="316">Mỗi đích remote write có queue riêng đọc WAL, không đọc bộ nhớ chính.</text>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">2</text>
+  <text class="lg" x="42" y="336">Queue chia mẫu cho các shard trong RAM; Prometheus tự tính số shard.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">3</text>
+  <text class="lg" x="42" y="356">Shard gửi khi đủ max_samples_per_send hoặc hết batch_send_deadline.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">4</text>
+  <text class="lg" x="42" y="376">Lỗi thì retry có backoff; endpoint chết quá khoảng 2 giờ thì mất mẫu chưa gửi.</text>
+</svg>

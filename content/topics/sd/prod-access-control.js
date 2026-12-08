@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đóng cổng SSH, vào qua một dịch vụ kiểm IAM và ghi phiên, quyền chỉ cấp tạm cho từng việc.",
     tradeoff: "Sửa gấp phải chờ duyệt, và đường khẩn cấp phải được giữ, giám sát, diễn tập riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/prod-access-control-jit.svg",
+      caption: "Truy cập production just-in-time: yêu cầu kèm ticket, người thứ hai duyệt, role tạm tự hết hạn, phiên được ghi vào kho log riêng.",
+      source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/temporary-elevated-access.html",
+    },
+  ],
   sections: [
     {
       title: "Các đường vào production",

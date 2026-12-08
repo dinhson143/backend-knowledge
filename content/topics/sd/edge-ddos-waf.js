@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hấp thụ ở edge, khoá origin chỉ nhận CDN, rule mới chạy count để đo chặn nhầm rồi mới block.",
     tradeoff: "Thêm một lớp cấu hình phải khớp với app; rate limit ở edge thô và trễ, không thay được hạn mức nghiệp vụ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/edge-ddos-waf-rule-rollout.svg",
+      caption: "Edge hấp thụ tấn công và origin chỉ nhận traffic từ CDN; rule WAF mới đi từ staging qua Count, đọc log, thu hẹp rồi mới Block.",
+      source: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+    },
+  ],
   sections: [
     {
       title: "DDoS theo tầng",

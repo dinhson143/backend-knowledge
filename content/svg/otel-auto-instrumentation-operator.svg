@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">OpenTelemetry Operator inject agent vào pod: tạo resource Instrumentation trước; gắn annotation inject-java vào pod template; Operator thêm init container chép javaagent.jar vào volume chung và đặt JAVA_TOOL_OPTIONS; rollout tạo pod mới có agent gửi OTLP tới collector; kiểm event của init container khi không thấy trace</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Operator chỉ sửa pod lúc pod được tạo, nên pod đang chạy phải rollout lại mới có agent.</text>
+  <rect class="app" x="20" y="54" width="190" height="70" rx="8"/>
+  <text class="hc" x="115" y="77">Instrumentation</text>
+  <text class="sc" x="115" y="94">endpoint collector</text>
+  <text class="sc" x="115" y="110">propagator · sampler</text>
+  <rect class="app" x="20" y="170" width="190" height="70" rx="8"/>
+  <text class="hc" x="115" y="193">Deployment</text>
+  <text class="sc" x="115" y="210">template.metadata.annotations</text>
+  <text class="sc" x="115" y="226">inject-java: "true"</text>
+  <rect class="srv" x="270" y="110" width="170" height="54" rx="8"/>
+  <text class="hc" x="355" y="133">OTel Operator</text>
+  <text class="sc" x="355" y="150">sửa pod lúc tạo</text>
+  <rect class="grp" x="490" y="54" width="250" height="190" rx="8"/>
+  <rect class="box" x="505" y="84" width="220" height="54" rx="8"/>
+  <text class="hc" x="615" y="107">init container</text>
+  <text class="sc" x="615" y="124">cp /javaagent.jar → volume chung</text>
+  <rect class="app" x="505" y="164" width="220" height="70" rx="8"/>
+  <text class="hc" x="615" y="187">container app</text>
+  <text class="sc" x="615" y="204">JAVA_TOOL_OPTIONS=</text>
+  <text class="sc" x="615" y="220">-javaagent:…/javaagent.jar</text>
+  <rect class="ext" x="505" y="282" width="220" height="54" rx="8"/>
+  <text class="hc" x="615" y="305">Collector</text>
+  <text class="sc" x="615" y="322">OTLP · mặc định localhost:4317</text>
+  <text class="hl" x="502" y="74">Pod mới sau rollout</text>
+  <path class="ln" d="M210,82 L240,82 L240,134 L268,134" marker-end="url(#a)"/>
+  <path class="ln" d="M210,198 L240,198 L240,150 L268,150" marker-end="url(#a)"/>
+  <path class="ln" d="M440,112 L505,112" marker-end="url(#a)"/>
+  <path class="ln" d="M615,138 L615,164" marker-end="url(#a)"/>
+  <path class="ln" d="M615,234 L615,282" marker-end="url(#a)"/>
+  <text class="lb" x="627" y="262" style="text-anchor:start">span</text>
+  <circle class="n" cx="227" cy="108" r="9"/><text class="nt" x="227" y="112">1</text>
+  <circle class="n" cx="227" cy="174" r="9"/><text class="nt" x="227" y="178">2</text>
+  <circle class="n" cx="473" cy="99" r="9"/><text class="nt" x="473" y="103">3</text>
+  <circle class="n" cx="602" cy="151" r="9"/><text class="nt" x="602" y="155">4</text>
+  <circle class="n" cx="602" cy="258" r="9"/><text class="nt" x="602" y="262">5</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">Tạo Instrumentation trước khi deploy; thiếu endpoint thì gửi về localhost:4317.</text>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">2</text>
+  <text class="lg" x="42" y="402">Annotation đặt ở pod template, không phải metadata của Deployment.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text>
+  <text class="lg" x="42" y="422">Operator thêm init container chép agent và đặt JAVA_TOOL_OPTIONS.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">4</text>
+  <text class="lg" x="42" y="442">Rollout lại: chỉ pod mới tạo mới có agent.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">5</text>
+  <text class="lg" x="42" y="462">Không thấy trace: kubectl get events tìm init container, kiểm endpoint.</text>
+</svg>

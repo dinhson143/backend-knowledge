@@ -14,6 +14,13 @@ BK.topic({
     idea: "Coi mỗi instance là thứ sẽ mất: bắt cảnh báo, ngừng nhận việc, lưu tiến độ, để fleet tự thay.",
     tradeoff: "Phải viết code chịu gián đoạn và chấp nhận có lúc không đủ capacity Spot.",
   },
+  diagrams: [
+    {
+      src: "content/svg/spot-interruption-handling.svg",
+      caption: "Xử lý một lần Spot bị thu hồi trong khoảng hai phút sau cảnh báo: bắt tín hiệu, ngừng nhận việc, lưu tiến độ, để fleet tự thay instance.",
+      source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+    },
+  ],
   table: {
     head: ["Workload", "Hợp với Spot?", "Lý do"],
     rows: [

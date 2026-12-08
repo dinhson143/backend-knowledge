@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng FMA cho flow checkout: chọn critical flow; phủ flow lên kiến trúc gồm API, service đặt hàng, database, PSP; hỏi từng thành phần theo SEEMS: single point of failure, excessive load, excessive latency, misconfiguration và bug, shared fate; ghi tác động theo điều user thấy và khả năng; gắn mitigation và detection; kiểm bằng chaos test và cập nhật định kỳ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="512" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Bảng FMA lúc đầu chỉ là giả thuyết; chaos test mới xác nhận mitigation có chạy thật.</text>
+  <rect class="app" x="20" y="66" width="110" height="54" rx="8"/>
+  <text class="hc" x="75" y="89">Checkout</text>
+  <text class="sc" x="75" y="106">critical flow</text>
+  <circle class="n" cx="22" cy="68" r="9"/><text class="nt" x="22" y="72">1</text>
+  <rect class="srv" x="170" y="66" width="120" height="38" rx="8"/>
+  <text class="hc" x="230" y="89">API</text>
+  <rect class="srv" x="320" y="66" width="130" height="38" rx="8"/>
+  <text class="hc" x="385" y="89">Order svc</text>
+  <rect class="box" x="480" y="40" width="120" height="38" rx="8"/>
+  <text class="hc" x="540" y="63">Database</text>
+  <rect class="ext" x="480" y="110" width="120" height="38" rx="8"/>
+  <text class="hc" x="540" y="133">PSP</text>
+  <rect class="grp" x="630" y="40" width="110" height="110" rx="8"/>
+  <circle class="n" cx="632" cy="42" r="9"/><text class="nt" x="632" y="46">3</text>
+  <rect class="box" x="20" y="196" width="450" height="54" rx="8"/>
+  <text class="hc" x="245" y="219">PSP chậm 10s → không ai checkout được</text>
+  <text class="sc" x="245" y="236">khả năng: trung bình · nguồn: excessive latency</text>
+  <circle class="n" cx="22" cy="198" r="9"/><text class="nt" x="22" y="202">4</text>
+  <rect class="srv" x="20" y="286" width="450" height="54" rx="8"/>
+  <text class="hc" x="245" y="309">Mitigation: timeout 2s + circuit breaker</text>
+  <text class="sc" x="245" y="326">detection: alert p99 gọi PSP · runbook</text>
+  <circle class="n" cx="22" cy="288" r="9"/><text class="nt" x="22" y="292">5</text>
+  <rect class="ext" x="510" y="286" width="230" height="54" rx="8"/>
+  <text class="hc" x="625" y="309">Chaos test</text>
+  <text class="sc" x="625" y="326">tiêm độ trễ PSP, xem có đúng</text>
+  <circle class="n" cx="512" cy="288" r="9"/><text class="nt" x="512" y="292">6</text>
+  <text class="hl" x="640" y="64">SEEMS</text>
+  <text class="scl" x="640" y="82">Single point</text>
+  <text class="scl" x="640" y="97">Excessive load</text>
+  <text class="scl" x="640" y="112">Excessive latency</text>
+  <text class="scl" x="640" y="127">Misconfig, bug</text>
+  <text class="scl" x="640" y="142">Shared fate</text>
+  <circle class="n" cx="298" cy="48" r="9"/><text class="nt" x="298" y="52">2</text>
+  <text class="scl" x="312" y="52">phủ lên kiến trúc</text>
+  <path class="ln" d="M130,85 L170,85" marker-end="url(#a)"/>
+  <path class="ln" d="M290,85 L320,85" marker-end="url(#a)"/>
+  <path class="ln" d="M450,84 L465,84 L465,60 L478,60" marker-end="url(#a)"/>
+  <path class="ln" d="M465,84 L465,128 L478,128" marker-end="url(#a)"/>
+  <path class="ln dash" d="M600,128 L628,128" marker-end="url(#a)"/>
+  <path class="ln dash" d="M540,160 L540,180 L245,180 L245,194" marker-end="url(#a)"/>
+  <path class="ln" d="M245,250 L245,286" marker-end="url(#a)"/>
+  <path class="ln dash" d="M510,313 L470,313" marker-end="url(#a)"/>
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">Chọn luồng quan trọng nhất, như checkout.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Liệt kê mọi thành phần và dependency mà flow đi qua.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">Hỏi từng thành phần theo năm nhóm SEEMS, ghi mọi kiểu hỏng.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">4</text>
+  <text class="lg" x="42" y="446">Ghi tác động theo điều user thấy, kèm khả năng xảy ra.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">5</text>
+  <text class="lg" x="42" y="466">Mỗi kiểu hỏng ưu tiên cao có cách giảm và cách phát hiện.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">6</text>
+  <text class="lg" x="42" y="486">Chaos test xác nhận bảng; cập nhật khi kiến trúc đổi.</text>
+</svg>

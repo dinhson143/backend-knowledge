@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo SLI theo hành trình user, ký trước policy khi hết budget, page khi cửa sổ dài và cửa sổ ngắn cùng tiêu budget nhanh.",
     tradeoff: "Cần recording rule cho nhiều cửa sổ, phải thương lượng policy với product, và service ít traffic cần cách riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/slo-alerting-burn-rate.svg",
+      caption: "Burn rate 14.4, 6 và 1 tiêu hết budget 30 ngày sau khoảng 2 ngày, 5 ngày và 30 ngày; rule page và ticket đòi cả hai cửa sổ cùng vượt.",
+      source: "https://sre.google/workbook/alerting-on-slos/",
+    },
+  ],
   table: {
     head: ["Loại service", "SLI nên có", "Event tốt là"],
     rows: [

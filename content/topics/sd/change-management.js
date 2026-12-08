@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi thay đổi để lại một sự kiện có giờ, phạm vi, người làm và cách rollback, tra được ở một chỗ.",
     tradeoff: "Phải gắn bước ghi sự kiện vào mọi pipeline và công cụ, kể cả thao tác tay trên console.",
   },
+  diagrams: [
+    {
+      src: "content/svg/change-management-incident-lookup.svg",
+      caption: "Tra change log khi có sự cố: lấy mốc metric bắt đầu xấu, lọc thay đổi trong cửa sổ trước đó, rollback thay đổi rủi ro thấp trước.",
+      source: "https://docs.pagerduty.com/ai-automation/aiops/recent-changes",
+    },
+  ],
   sections: [
     {
       title: "Change log tập trung",

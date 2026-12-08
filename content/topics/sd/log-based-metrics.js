@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt filter trên log đang chảy vào kho để đếm dòng lỗi thành metric, rồi alert trên metric đó.",
     tradeoff: "Metric chỉ đúng khi log đủ và định dạng ổn định, và không có số liệu trước lúc tạo filter.",
   },
+  diagrams: [
+    {
+      src: "content/svg/log-based-metrics-path.svg",
+      caption: "Từ log tới alert: filter đếm dòng lỗi trong log JSON, chỉ giữ label ít giá trị, ghi thành series rồi alert trên series đó.",
+      source: "https://grafana.com/docs/loki/latest/query/metric_queries/",
+    },
+  ],
   sections: [
     {
       title: "Ba cách làm phổ biến",

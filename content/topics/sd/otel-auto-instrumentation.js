@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn agent lúc khởi động để có span ở mọi biên HTTP, DB, queue ngay, rồi thêm span tay chỗ cần.",
     tradeoff: "Agent tốn thêm CPU, heap và thời gian khởi động, và chỉ thấy thư viện nó hỗ trợ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/otel-auto-instrumentation-operator.svg",
+      caption: "OpenTelemetry Operator inject agent: tạo `Instrumentation`, gắn annotation vào pod template, rollout để pod mới có init container chép agent và biến `JAVA_TOOL_OPTIONS`.",
+      source: "https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/",
+    },
+  ],
   sections: [
     {
       title: "Cách bật theo nền tảng",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Định kỳ chạy failover và restore thật, ghi mốc thời gian, so với RTO và RPO đã cam kết.",
     tradeoff: "Drill tốn công cả đội và có thể gây gián đoạn ngắn; failover thật còn có thể mất dữ liệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dr-drill-timing.svg",
+      caption: "Bấm giờ một lần failover drill từ T0 lúc gián đoạn tới T1 lúc khách ghi được, rồi so RTO và RPO đo được với mục tiêu.",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/testing-disaster-recovery.html",
+    },
+  ],
   sections: [
     {
       title: "Bấm giờ một lần failover drill",

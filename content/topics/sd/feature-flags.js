@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi flag một tên mới, có chủ, có hạn; code hỏi một hàm quyết định; mặc định an toàn; gỡ flag khi đã bật hết.",
     tradeoff: "Mỗi flag nhân đôi nhánh phải test và phải dọn; nhiều flag thì khó biết production đang chạy tổ hợp nào.",
   },
+  diagrams: [
+    {
+      src: "content/svg/feature-flags-lifecycle.svg",
+      caption: "Vòng đời feature flag: tạo có hạn gỡ, deploy ở trạng thái tắt, bật dần, tắt khi metric xấu, gỡ ở code rồi gỡ ở dịch vụ flag.",
+      source: "https://martinfowler.com/articles/feature-toggles.html",
+    },
+  ],
   table: {
     head: ["Loại flag", "Sống bao lâu", "Quyết định theo", "Cấu hình ở đâu"],
     rows: [

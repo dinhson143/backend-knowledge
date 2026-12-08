@@ -17,6 +17,13 @@ BK.topic({
     idea: "Chia production thành wave tăng dần, mỗi wave có one-box, bake time và alarm tự rollback.",
     tradeoff: "Thay đổi cần nhiều ngày mới tới mọi region, kể cả bản vá gấp nếu không có đường riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/deploy-waves-bake-time-pipeline.svg",
+      caption: "Pipeline theo wave từ pre-production tới mọi region, mỗi chặng có bake time và alarm tự rollback.",
+      source: "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments",
+    },
+  ],
   sections: [
     {
       title: "Một thay đổi đi qua pipeline",

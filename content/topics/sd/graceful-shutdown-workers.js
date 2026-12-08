@@ -15,6 +15,13 @@ BK.topic({
     idea: "Worker có quy trình dừng riêng: ngừng poll, làm xong việc trong hạn, trả lại phần dư, commit, flush rồi thoát.",
     tradeoff: "Việc dài cần grace dài hoặc phải chia nhỏ; rebalance và giao lại vẫn sinh trùng nên idempotency là bắt buộc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/graceful-shutdown-workers-order.svg",
+      caption: "Thứ tự dừng một worker: ngừng poll, làm xong việc dở, trả lại việc chưa làm, commit, flush, đóng pool cuối cùng.",
+      source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    },
+  ],
   sections: [
     {
       title: "Thứ tự dừng một worker",

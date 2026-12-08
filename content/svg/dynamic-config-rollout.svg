@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của một thay đổi config: lưu trong version control có review; validate ngữ nghĩa gồm schema, khoảng giá trị, ràng buộc giữa trường; đóng thành version bất biến v42; rollout dần có bake time và alarm; app áp nguyên khối, config không hợp lệ thì từ chối, báo lỗi và chạy tiếp v41</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="422" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Config đổi hành vi production như binary, nên đi cùng đường: review, validate, canary, bake.</text>
+  <rect class="app" x="20" y="60" width="130" height="54" rx="8"/>
+  <text class="hc" x="85" y="83">Git PR</text>
+  <text class="sc" x="85" y="100">review</text>
+  <rect class="srv" x="180" y="60" width="150" height="70" rx="8"/>
+  <text class="hc" x="255" y="83">Validate</text>
+  <text class="sc" x="255" y="100">schema, khoảng giá trị</text>
+  <text class="sc" x="255" y="116">trường lạ = lỗi</text>
+  <rect class="srv" x="360" y="60" width="130" height="54" rx="8"/>
+  <text class="hc" x="425" y="83">Version v42</text>
+  <text class="sc" x="425" y="100">bất biến</text>
+  <rect class="ext" x="520" y="60" width="220" height="70" rx="8"/>
+  <text class="hc" x="630" y="83">Rollout dần</text>
+  <text class="sc" x="630" y="100">1 cell → bake, xem alarm</text>
+  <text class="sc" x="630" y="116">→ toàn bộ</text>
+  <rect class="app" x="520" y="200" width="220" height="70" rx="8"/>
+  <text class="hc" x="630" y="223">App</text>
+  <text class="sc" x="630" y="240">parse + validate lại</text>
+  <text class="sc" x="630" y="256">áp nguyên khối</text>
+  <rect class="bad" x="240" y="200" width="220" height="54" rx="8"/>
+  <text class="hc" x="350" y="223">Từ chối v42</text>
+  <text class="sc" x="350" y="240">báo lỗi, chạy tiếp v41</text>
+  <path class="ln" d="M150,87 L180,87" marker-end="url(#a)"/>
+  <path class="ln" d="M330,87 L360,87" marker-end="url(#a)"/>
+  <path class="ln" d="M490,87 L520,87" marker-end="url(#a)"/>
+  <path class="ln" d="M630,130 L630,200" marker-end="url(#a)"/>
+  <path class="lnr" d="M520,227 L460,227" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M350,200 L350,150 L425,150 L425,130" marker-end="url(#a)"/>
+  <text class="lb" x="388" y="164" style="text-anchor:middle">rollback = trỏ v41</text>
+  <circle class="n" cx="165" cy="74" r="9"/><text class="nt" x="165" y="78">1</text>
+  <circle class="n" cx="345" cy="74" r="9"/><text class="nt" x="345" y="78">2</text>
+  <circle class="n" cx="505" cy="74" r="9"/><text class="nt" x="505" y="78">3</text>
+  <circle class="n" cx="643" cy="165" r="9"/><text class="nt" x="643" y="169">4</text>
+  <circle class="nr" cx="490" cy="214" r="9"/><text class="nt" x="490" y="218">5</text>
+  <line x1="20" y1="290" x2="740" y2="290" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">1</text>
+  <text class="lg" x="42" y="316">Mọi thay đổi config nằm trong version control, có review.</text>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">2</text>
+  <text class="lg" x="42" y="336">Validate ngữ nghĩa: schema, khoảng giá trị, ràng buộc giữa trường.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">3</text>
+  <text class="lg" x="42" y="356">Đóng thành version bất biến; rollback là trỏ lại version cũ.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">4</text>
+  <text class="lg" x="42" y="376">Rollout dần, có bake time và alarm rồi mới mở rộng.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">5</text>
+  <text class="lg" x="42" y="396">Config hỏng thì app từ chối, báo lỗi, giữ bản tốt đang chạy.</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Nhịp tin nhắn ra ngoài theo thời gian: tin đầu tiên trong 5 phút sau khi mở incident call; tin phạm vi; cập nhật ít nhất 20 phút một lần trong hai giờ đầu; sau hai giờ thưa hơn nhưng vẫn hẹn giờ cập nhật kế; tin đóng khi đã khôi phục hoàn toàn; trạng thái status page đi qua Investigating, Identified, Monitoring, Resolved</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi tin nói tác động, phạm vi, đang làm gì và giờ cập nhật kế.</text>
+  <circle class="n" cx="52" cy="66" r="9"/><text class="nt" x="52" y="70">1</text>
+  <text class="scl" x="66" y="70"></text>
+  <circle class="n" cx="85" cy="82" r="9"/><text class="nt" x="85" y="86">2</text>
+  <text class="scl" x="99" y="86"></text>
+  <circle class="n" cx="278" cy="88" r="9"/><text class="nt" x="278" y="92">3</text>
+  <text class="scl" x="292" y="92"></text>
+  <circle class="n" cx="612" cy="88" r="9"/><text class="nt" x="612" y="92">4</text>
+  <text class="scl" x="626" y="92"></text>
+  <circle class="n" cx="680" cy="70" r="9"/><text class="nt" x="680" y="74">5</text>
+  <text class="scl" x="694" y="74"></text>
+  <text class="scl" x="20" y="54">Mỗi cột là một tin đăng ra ngoài</text>
+  <path class="ln" d="M60,150 L720,150" marker-end="url(#a)"/>
+  <path class="ln" d="M60,145 L60,155"/><text class="lb" x="60" y="172">0</text>
+  <path class="ln" d="M130,145 L130,155"/><text class="lb" x="130" y="172">20′</text>
+  <path class="ln" d="M200,145 L200,155"/><text class="lb" x="200" y="172">40′</text>
+  <path class="ln" d="M270,145 L270,155"/><text class="lb" x="270" y="172">60′</text>
+  <path class="ln" d="M340,145 L340,155"/><text class="lb" x="340" y="172">80′</text>
+  <path class="ln" d="M410,145 L410,155"/><text class="lb" x="410" y="172">100′</text>
+  <path class="ln" d="M480,145 L480,155"/><text class="lb" x="480" y="172">120′</text>
+  <path class="ln" d="M585,145 L585,155"/><text class="lb" x="585" y="172">150′</text>
+  <path class="ln" d="M690,145 L690,155"/><text class="lb" x="690" y="172">180′</text>
+  <text class="lb" x="712" y="172" style="text-anchor:end">phút</text>
+  <rect class="app" x="60" y="96" width="14" height="40" rx="3"/>
+  <rect class="srv" x="125" y="112" width="10" height="24" rx="3"/>
+  <rect class="srv" x="195" y="112" width="10" height="24" rx="3"/>
+  <rect class="srv" x="265" y="112" width="10" height="24" rx="3"/>
+  <rect class="srv" x="335" y="112" width="10" height="24" rx="3"/>
+  <rect class="srv" x="405" y="112" width="10" height="24" rx="3"/>
+  <rect class="srv" x="475" y="112" width="10" height="24" rx="3"/>
+  <rect class="srv" x="615" y="112" width="10" height="24" rx="3"/>
+  <rect class="ext" x="684" y="96" width="12" height="40" rx="3"/>
+  <rect class="app" x="86.5" y="104" width="10" height="32" rx="3"/>
+  <rect class="bad" x="60" y="196" width="105" height="26" rx="4"/><text class="lb" x="112" y="213">Investigating</text>
+  <rect class="ext" x="165" y="196" width="350" height="26" rx="4"/><text class="lb" x="340" y="213">Identified: đã biết nguyên nhân, đang sửa</text>
+  <rect class="app" x="515" y="196" width="115" height="26" rx="4"/><text class="lb" x="572" y="213">Monitoring</text>
+  <rect class="srv" x="630" y="196" width="90" height="26" rx="4"/><text class="lb" x="675" y="213">Resolved</text>
+  <text class="scl" x="20" y="240">Trạng thái trên status page (ví dụ một sự cố 3 giờ)</text>
+  <path class="ln dash" d="M480,84 L480,138"/><text class="lb" x="486" y="92" style="text-anchor:start">2 giờ: thưa tin hơn</text>
+  <line x1="20" y1="266" x2="740" y2="266" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="288" r="8"/><text class="nt" x="28" y="292">1</text>
+  <text class="lg" x="42" y="292">Tin đầu tiên trong 5 phút sau khi mở incident call: đang điều tra.</text>
+  <circle class="n" cx="28" cy="308" r="8"/><text class="nt" x="28" y="312">2</text>
+  <text class="lg" x="42" y="312">Tin phạm vi: tính năng, thành phần, region bị ảnh hưởng.</text>
+  <circle class="n" cx="28" cy="328" r="8"/><text class="nt" x="28" y="332">3</text>
+  <text class="lg" x="42" y="332">Hai giờ đầu: cập nhật ít nhất 20 phút một lần, và ngay khi tác động đổi.</text>
+  <circle class="n" cx="28" cy="348" r="8"/><text class="nt" x="28" y="352">4</text>
+  <text class="lg" x="42" y="352">Quá hai giờ: thưa hơn, nhưng mỗi tin vẫn hẹn giờ cập nhật kế.</text>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">5</text>
+  <text class="lg" x="42" y="372">Tin đóng: đã khôi phục hoàn toàn, có mất hay hỏng dữ liệu không.</text>
+</svg>

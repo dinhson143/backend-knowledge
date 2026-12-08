@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 538" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng chẩn đoán sự cố production: viết problem statement, triage, khoanh vùng theo tải, chia đôi đường đi request, soi tài nguyên bằng USE, kiểm một giả thuyết; sai thì quay lại khoanh vùng; đúng thì sửa và chứng minh metric trở về. Ví dụ chia đôi chuỗi LB, API, cache, DB: đo ở API thấy khoẻ nên bỏ nửa trước</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="536" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi vòng loại bỏ một nửa hệ thống còn khoẻ; chỉ đổi một thứ khi đã ghi dự đoán.</text>
+  <rect class="app" x="20" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="100" y="79">Problem statement</text>
+  <text class="sc" x="100" y="96">mong đợi · thấy gì · từ</text>
+  <text class="sc" x="100" y="112">lúc nào</text>
+  <circle class="n" cx="22" cy="58" r="9"/><text class="nt" x="22" y="62">1</text>
+  <rect class="app" x="210" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="290" y="79">Triage</text>
+  <text class="sc" x="290" y="96">nặng: cho chạy lại</text>
+  <text class="sc" x="290" y="112">trước</text>
+  <circle class="n" cx="212" cy="58" r="9"/><text class="nt" x="212" y="62">2</text>
+  <rect class="srv" x="400" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="480" y="79">Khoanh vùng</text>
+  <text class="sc" x="480" y="96">theo endpoint, tenant,</text>
+  <text class="sc" x="480" y="112">version</text>
+  <circle class="n" cx="402" cy="58" r="9"/><text class="nt" x="402" y="62">3</text>
+  <rect class="srv" x="590" y="56" width="150" height="54" rx="8"/>
+  <text class="hc" x="665" y="79">Chia đôi</text>
+  <text class="sc" x="665" y="96">đo ở giữa chuỗi</text>
+  <circle class="n" cx="592" cy="58" r="9"/><text class="nt" x="592" y="62">4</text>
+  <rect class="srv" x="590" y="166" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="189">USE</text>
+  <text class="sc" x="665" y="206">utilization ·</text>
+  <text class="sc" x="665" y="222">saturation · errors</text>
+  <circle class="n" cx="592" cy="168" r="9"/><text class="nt" x="592" y="172">5</text>
+  <rect class="ext" x="400" y="166" width="160" height="70" rx="8"/>
+  <text class="hc" x="480" y="189">Một giả thuyết</text>
+  <text class="sc" x="480" y="206">ghi dự đoán, đổi một</text>
+  <text class="sc" x="480" y="222">thứ</text>
+  <circle class="n" cx="402" cy="168" r="9"/><text class="nt" x="402" y="172">6</text>
+  <rect class="box" x="210" y="166" width="160" height="54" rx="8"/>
+  <text class="hc" x="290" y="189">Sửa và chứng minh</text>
+  <text class="sc" x="290" y="206">metric về mức cũ</text>
+  <circle class="n" cx="212" cy="168" r="9"/><text class="nt" x="212" y="172">7</text>
+  <rect class="box" x="300" y="290" width="90" height="54" rx="8"/>
+  <text class="hc" x="345" y="313">LB</text>
+  <text class="sc" x="345" y="330">ổn</text>
+  <rect class="srv" x="410" y="290" width="90" height="54" rx="8"/>
+  <text class="hc" x="455" y="313">API</text>
+  <text class="sc" x="455" y="330">đo: ổn ✓</text>
+  <rect class="box" x="520" y="290" width="90" height="54" rx="8"/>
+  <text class="hc" x="565" y="313">Cache</text>
+  <text class="sc" x="565" y="330">?</text>
+  <rect class="bad" x="630" y="290" width="110" height="54" rx="8"/>
+  <text class="hc" x="685" y="313">DB</text>
+  <text class="sc" x="685" y="330">p99 cao ✗</text>
+  <text class="scl" x="20" y="306">Ví dụ bước 4:</text>
+  <text class="scl" x="20" y="322">nửa trước khoẻ, bỏ đi</text>
+  <path class="ln" d="M180,91 L210,91" marker-end="url(#a)"/>
+  <path class="ln" d="M370,91 L400,91" marker-end="url(#a)"/>
+  <path class="ln" d="M560,83 L590,83" marker-end="url(#a)"/>
+  <path class="ln" d="M665,110 L665,166" marker-end="url(#a)"/>
+  <path class="ln" d="M590,201 L560,201" marker-end="url(#a)"/>
+  <path class="ln" d="M400,193 L370,193" marker-end="url(#a)"/>
+  <text class="lb" x="385" y="207" style="text-anchor:middle">đúng</text>
+  <path class="lnr dash" d="M480,166 L480,126" marker-end="url(#ar)"/>
+  <text class="lb" x="492" y="150" style="text-anchor:start">sai</text>
+  <path class="ln" d="M390,317 L410,317" marker-end="url(#a)"/>
+  <path class="ln" d="M500,317 L520,317" marker-end="url(#a)"/>
+  <path class="ln" d="M610,317 L630,317" marker-end="url(#a)"/>
+  <line x1="20" y1="364" x2="740" y2="364" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text>
+  <text class="lg" x="42" y="390">Viết rõ mong đợi, thấy gì, từ lúc nào, ai bị ảnh hưởng.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">2</text>
+  <text class="lg" x="42" y="410">Ảnh hưởng nặng: ưu tiên cho hệ thống chạy lại, giữ log.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text>
+  <text class="lg" x="42" y="430">Tách metric theo endpoint, tenant, region, version.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text>
+  <text class="lg" x="42" y="450">Đo ở giữa chuỗi component, bỏ nửa còn khoẻ, lặp lại.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">5</text>
+  <text class="lg" x="42" y="470">Mỗi tài nguyên: utilization, saturation, errors.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">6</text>
+  <text class="lg" x="42" y="490">Ghi dự đoán; sai thì quay lại bước 3 với dữ liệu mới.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">7</text>
+  <text class="lg" x="42" y="510">Sửa, xác nhận metric về mức cũ, rồi viết postmortem.</text>
+</svg>

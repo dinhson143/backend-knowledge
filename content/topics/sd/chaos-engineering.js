@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tiêm lỗi thật vào phần nhỏ hệ thống, so metric khách thấy giữa nhóm thí nghiệm và nhóm đối chứng.",
     tradeoff: "Thí nghiệm có thể làm khách bị ảnh hưởng ngắn, nên cần guardrail, thông báo trước và cách khôi phục.",
   },
+  diagrams: [
+    {
+      src: "content/svg/chaos-engineering-experiment.svg",
+      caption: "Một vòng thí nghiệm chaos: tiêm lỗi vào nhóm thí nghiệm nhỏ, so metric khách thấy với nhóm đối chứng chạy cùng lúc, dừng ngay khi vượt stop condition.",
+      source: "https://principlesofchaos.org/",
+    },
+  ],
   sections: [
     {
       title: "Một vòng thí nghiệm chaos",

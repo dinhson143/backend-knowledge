@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Luồng xử lý sự cố: phát hiện, tuyên bố sự cố sớm theo tiêu chí, Incident Command phân vai Operations, Communication, Planning, giảm thiểu trước, tìm gốc sau bắt đầu từ thay đổi gần đây, rồi viết postmortem không đổ lỗi; mọi người ghi vào một tài liệu trạng thái chung</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="476" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một người giữ bức tranh chung, chỉ Operations được sửa hệ thống, mọi thứ ghi vào một tài liệu.</text>
+  <rect class="box" x="20" y="60" width="104" height="70" rx="8"/>
+  <text class="hc" x="72" y="83">Phát hiện</text>
+  <text class="sc" x="72" y="100">alert, khách</text>
+  <text class="sc" x="72" y="116">báo</text>
+  <rect class="app" x="142" y="60" width="104" height="70" rx="8"/>
+  <text class="hc" x="194" y="83">Tuyên bố</text>
+  <text class="sc" x="194" y="100">sớm, theo tiêu</text>
+  <text class="sc" x="194" y="116">chí</text>
+  <rect class="app" x="264" y="60" width="104" height="70" rx="8"/>
+  <text class="hc" x="316" y="83">Phân vai</text>
+  <text class="sc" x="316" y="100">IC nắm vai</text>
+  <text class="sc" x="316" y="116">chưa giao</text>
+  <rect class="srv" x="386" y="60" width="104" height="70" rx="8"/>
+  <text class="hc" x="438" y="83">Giảm thiểu</text>
+  <text class="sc" x="438" y="100">dời traffic,</text>
+  <text class="sc" x="438" y="116">giảm tải</text>
+  <rect class="srv" x="508" y="60" width="104" height="70" rx="8"/>
+  <text class="hc" x="560" y="83">Tìm gốc</text>
+  <text class="sc" x="560" y="100">deploy, config</text>
+  <text class="sc" x="560" y="116">gần đây</text>
+  <rect class="ext" x="630" y="60" width="110" height="54" rx="8"/>
+  <text class="hc" x="685" y="83">Postmortem</text>
+  <text class="sc" x="685" y="100">không đổ lỗi</text>
+  <rect class="app" x="204" y="180" width="224" height="54" rx="8"/>
+  <text class="hc" x="316" y="203">Incident Command</text>
+  <text class="sc" x="316" y="220">phân việc, gỡ vướng</text>
+  <rect class="srv" x="20" y="270" width="170" height="54" rx="8"/>
+  <text class="hc" x="105" y="293">Operations</text>
+  <text class="sc" x="105" y="310">chỉ nhóm này sửa hệ thống</text>
+  <rect class="box" x="228" y="270" width="176" height="54" rx="8"/>
+  <text class="hc" x="316" y="293">Communication</text>
+  <text class="sc" x="316" y="310">báo tin định kỳ</text>
+  <rect class="box" x="442" y="270" width="150" height="54" rx="8"/>
+  <text class="hc" x="517" y="293">Planning</text>
+  <text class="sc" x="517" y="310">bug, bàn giao</text>
+  <rect class="ext" x="610" y="180" width="130" height="88" rx="8"/>
+  <text class="hc" x="675" y="203">Tài liệu trạng</text>
+  <text class="hc" x="675" y="221">thái</text>
+  <text class="sc" x="675" y="238">tin quan trọng ở</text>
+  <text class="sc" x="675" y="254">đầu</text>
+  <path class="ln" d="M124,95 L142,95" marker-end="url(#a)"/>
+  <path class="ln" d="M246,95 L264,95" marker-end="url(#a)"/>
+  <path class="ln" d="M368,95 L386,95" marker-end="url(#a)"/>
+  <path class="ln" d="M490,95 L508,95" marker-end="url(#a)"/>
+  <path class="ln" d="M612,87 L630,87" marker-end="url(#a)"/>
+  <path class="ln dash" d="M316,130 L316,180" marker-end="url(#a)"/>
+  <path class="ln" d="M260,238 L105,268" marker-end="url(#a)"/>
+  <path class="ln" d="M316,234 L316,270" marker-end="url(#a)"/>
+  <path class="ln" d="M372,238 L517,268" marker-end="url(#a)"/>
+  <path class="ln dash" d="M428,207 L610,207" marker-end="url(#a)"/>
+  <circle class="n" cx="133" cy="82" r="9"/><text class="nt" x="133" y="86">1</text>
+  <circle class="n" cx="255" cy="82" r="9"/><text class="nt" x="255" y="86">2</text>
+  <circle class="n" cx="377" cy="82" r="9"/><text class="nt" x="377" y="86">3</text>
+  <circle class="n" cx="499" cy="82" r="9"/><text class="nt" x="499" y="86">4</text>
+  <circle class="n" cx="621" cy="74" r="9"/><text class="nt" x="621" y="78">5</text>
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">1</text>
+  <text class="lg" x="42" y="370">Tuyên bố khi cần đội thứ hai, khách thấy lỗi, hoặc một giờ chưa giải được.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">2</text>
+  <text class="lg" x="42" y="390">IC giao vai; vai chưa giao thì IC giữ. Không ai sửa ngoài Operations.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">3</text>
+  <text class="lg" x="42" y="410">Giảm thiểu trước: dời traffic khỏi cụm hỏng, giảm tải, giữ log làm bằng chứng.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">4</text>
+  <text class="lg" x="42" y="430">Tìm gốc sau, bắt đầu từ deploy, cấu hình, thay đổi tải gần đây.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">5</text>
+  <text class="lg" x="42" y="450">Vượt ngưỡng đặt trước thì viết postmortem: tác động, gốc, hành động tiếp.</text>
+</svg>

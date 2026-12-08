@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thứ tự pipeline trong OpenTelemetry Collector: receiver OTLP; memory_limiter đứng đầu, vượt soft limit thì từ chối để phía trước retry; filter và sampling chạy sớm; exporter gom batch bằng sending_queue.batch; sending_queue có trần, đầy thì dữ liệu mới bị bỏ, retry_on_failure gửi lại có backoff. Agent trên node gửi tới gateway sau load balancer</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Bộ nhớ chặn ở đầu, dữ liệu thừa bỏ sớm, mọi buffer đều có trần.</text>
+  <rect class="grp" x="16" y="40" width="728" height="160" rx="12"/>
+  <text class="hl" x="28" y="60">Một collector (agent hoặc gateway)</text>
+  <rect class="app" x="30" y="74" width="100" height="54" rx="8"/>
+  <text class="hc" x="80" y="97">Receiver</text>
+  <text class="sc" x="80" y="114">OTLP :4317</text>
+  <rect class="srv" x="160" y="74" width="130" height="54" rx="8"/>
+  <text class="hc" x="225" y="97">memory_limiter</text>
+  <text class="sc" x="225" y="114">soft limit: từ chối</text>
+  <rect class="srv" x="320" y="74" width="130" height="72" rx="8"/>
+  <text class="hc" x="385" y="97">filter ·</text>
+  <text class="hc" x="385" y="115">sampling</text>
+  <text class="sc" x="385" y="132">bỏ sớm</text>
+  <rect class="srv" x="480" y="74" width="250" height="86" rx="8"/>
+  <text class="hc" x="605" y="97">Exporter</text>
+  <text class="sc" x="605" y="114">sending_queue.batch: gom batch</text>
+  <text class="sc" x="605" y="130">sending_queue: có trần</text>
+  <text class="sc" x="605" y="146">retry_on_failure: backoff</text>
+  <rect class="ext" x="540" y="236" width="200" height="54" rx="8"/>
+  <text class="hc" x="640" y="259">Backend / gateway</text>
+  <text class="sc" x="640" y="276">sau load balancer</text>
+  <rect class="bad" x="270" y="236" width="220" height="70" rx="8"/>
+  <text class="hc" x="380" y="259">Queue đầy</text>
+  <text class="sc" x="380" y="276">dữ liệu mới bị bỏ</text>
+  <text class="sc" x="380" y="292">otelcol_exporter_enqueue_failed_*</text>
+  <path class="ln" d="M130,101 L160,101" marker-end="url(#a)"/>
+  <path class="ln" d="M290,101 L320,101" marker-end="url(#a)"/>
+  <path class="ln" d="M450,110 L480,110" marker-end="url(#a)"/>
+  <path class="ln" d="M640,160 L640,236" marker-end="url(#a)"/>
+  <path class="lnr dash" d="M520,154 L520,200 L380,200 L380,234" marker-end="url(#ar)"/>
+  <circle class="n" cx="145" cy="88" r="9"/><text class="nt" x="145" y="92">1</text>
+  <circle class="n" cx="305" cy="88" r="9"/><text class="nt" x="305" y="92">2</text>
+  <circle class="n" cx="465" cy="97" r="9"/><text class="nt" x="465" y="101">3</text>
+  <circle class="n" cx="653" cy="198" r="9"/><text class="nt" x="653" y="202">4</text>
+  <line x1="20" y1="326" x2="740" y2="326" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="348" r="8"/><text class="nt" x="28" y="352">1</text>
+  <text class="lg" x="42" y="352">memory_limiter đứng đầu: vượt soft limit thì từ chối để phía trước retry.</text>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">2</text>
+  <text class="lg" x="42" y="372">Filter, sampling chạy trước khi gom batch: dữ liệu bỏ không tốn RAM.</text>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">3</text>
+  <text class="lg" x="42" y="392">Exporter gom batch bằng sending_queue.batch; processor batch đã deprecated.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">4</text>
+  <text class="lg" x="42" y="412">Queue có trần rồi retry có backoff; đầy thì dữ liệu mới bị bỏ.</text>
+</svg>

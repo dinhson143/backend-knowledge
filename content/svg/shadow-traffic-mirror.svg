@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lượt shadow test: proxy chuyển request cho v1 trả lời user và gửi bản sao 10% sang v2 shadow, phản hồi của shadow bị bỏ; v2 dùng DB riêng hoặc chỉ đọc và stub cho API ngoài; bộ so khớp so phản hồi hai bản sau khi lọc nhiễu như timestamp và id; so latency, lỗi, CPU; xong thì tắt mirror và chuyển sang canary</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="486" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">User chỉ nhận phản hồi của v1; v2 chạy dưới tải thật nhưng không được ghi vào dữ liệu thật.</text>
+  <rect class="app" x="20" y="70" width="110" height="38" rx="8"/>
+  <text class="hc" x="75" y="93">User</text>
+  <rect class="srv" x="170" y="70" width="150" height="54" rx="8"/>
+  <text class="hc" x="245" y="93">Proxy</text>
+  <text class="sc" x="245" y="110">mirror 10%</text>
+  <rect class="app" x="380" y="54" width="160" height="54" rx="8"/>
+  <text class="hc" x="460" y="77">v1 (đang chạy)</text>
+  <text class="sc" x="460" y="94">phản hồi về user</text>
+  <rect class="box" x="590" y="54" width="150" height="38" rx="8"/>
+  <text class="hc" x="665" y="77">DB thật</text>
+  <rect class="ext" x="380" y="170" width="160" height="54" rx="8"/>
+  <text class="hc" x="460" y="193">v2 shadow</text>
+  <text class="sc" x="460" y="210">phản hồi bị bỏ</text>
+  <rect class="ext" x="590" y="170" width="150" height="54" rx="8"/>
+  <text class="hc" x="665" y="193">DB riêng / stub</text>
+  <text class="sc" x="665" y="210">không gọi PSP thật</text>
+  <rect class="srv" x="170" y="250" width="180" height="54" rx="8"/>
+  <text class="hc" x="260" y="273">So phản hồi</text>
+  <text class="sc" x="260" y="290">bỏ timestamp, id ngẫu nhiên</text>
+  <rect class="box" x="380" y="280" width="160" height="54" rx="8"/>
+  <text class="hc" x="460" y="303">Metric v2</text>
+  <text class="sc" x="460" y="320">latency, lỗi, CPU</text>
+  <rect class="app" x="590" y="280" width="150" height="54" rx="8"/>
+  <text class="hc" x="665" y="303">Canary</text>
+  <text class="sc" x="665" y="320">user thật dùng v2</text>
+  <path class="ln" d="M130,89 L170,89" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="ln" d="M320,80 L380,80" marker-end="url(#a)"/>
+  <path class="ln" d="M245,120 L245,196 L378,196" marker-end="url(#a)"/>
+  <path class="ln" d="M540,73 L590,73" marker-end="url(#a)"/>
+  <path class="ln" d="M540,197 L590,197" marker-end="url(#a)"/>
+  <path class="ln dash" d="M460,220 L460,236 L260,236 L260,248" marker-end="url(#a)"/>
+  <path class="ln" d="M500,224 L500,280" marker-end="url(#a)"/>
+  <path class="ln" d="M540,307 L590,307" marker-end="url(#a)"/>
+  <circle class="n" cx="312" cy="183" r="9"/><text class="nt" x="312" y="187">2</text>
+  <circle class="n" cx="565" cy="184" r="9"/><text class="nt" x="565" y="188">1</text>
+  <circle class="n" cx="360" cy="223" r="9"/><text class="nt" x="360" y="227">3</text>
+  <circle class="n" cx="513" cy="252" r="9"/><text class="nt" x="513" y="256">4</text>
+  <circle class="n" cx="565" cy="294" r="9"/><text class="nt" x="565" y="298">5</text>
+  <line x1="20" y1="354" x2="740" y2="354" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">1</text>
+  <text class="lg" x="42" y="380">Deploy v2 cô lập: DB riêng hoặc chỉ đọc, API ngoài trỏ sang stub.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">2</text>
+  <text class="lg" x="42" y="400">Bật mirror một phần traffic ở proxy, rồi tăng dần.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">3</text>
+  <text class="lg" x="42" y="420">So phản hồi hai bản sau khi lọc nhiễu, rồi mới kết luận.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">4</text>
+  <text class="lg" x="42" y="440">So latency, lỗi, CPU, memory của v2 dưới tải thật.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">5</text>
+  <text class="lg" x="42" y="460">Tắt mirror, chuyển sang canary để user nhận phản hồi v2.</text>
+</svg>

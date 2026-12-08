@@ -14,6 +14,13 @@ BK.topic({
     idea: "SDK gửi exception kèm stack trace và release; server gom theo fingerprint thành issue, theo dõi từng issue qua các release.",
     tradeoff: "Gom sai thì hoặc vỡ một bug thành trăm issue, hoặc trộn hai bug vào một; phải chỉnh fingerprint và giữ source map.",
   },
+  diagrams: [
+    {
+      src: "content/svg/error-tracking-grouping.svg",
+      caption: "Từ exception tới issue: SDK bắt lỗi kèm release, `before_send` lọc PII, server tính fingerprint, gom vào issue rồi triage theo release.",
+      source: "https://docs.sentry.io/concepts/data-management/event-grouping/",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Log ERROR", "Error tracking"],
     rows: [

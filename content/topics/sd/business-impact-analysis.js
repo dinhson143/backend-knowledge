@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi business từng flow ngừng bao lâu thì hại thật, rồi đặt RTO, RPO và mức đầu tư theo thứ hạng đó.",
     tradeoff: "Tốn giờ của process owner và cần xem lại định kỳ; con số tác động thường là ước lượng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/business-impact-analysis-rto-rpo.svg",
+      caption: "Một vòng BIA năm bước và các mốc RPO, RTO, MTD trên dòng thời gian của một sự cố.",
+      source: "https://csrc.nist.gov/glossary/term/business_impact_analysis",
+    },
+  ],
   table: {
     head: ["Chỉ số", "Nghĩa", "Ai quyết"],
     rows: [

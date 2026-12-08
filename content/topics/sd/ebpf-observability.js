@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn chương trình eBPF vào syscall và hàm của process đang chạy, gom số liệu ngay trong kernel.",
     tradeoff: "Cần kernel đủ mới và quyền cao, và chỉ thấy cái kernel thấy chứ không thấy ý nghĩa nghiệp vụ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ebpf-observability-pipeline.svg",
+      caption: "Chương trình eBPF đi qua verifier và JIT, gắn vào hook trong kernel, gom số liệu vào map để tool ở user space đọc.",
+      source: "https://ebpf.io/what-is-ebpf/",
+    },
+  ],
   sections: [
     {
       title: "Từ chương trình tới số liệu",

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng BIA và các mốc thời gian: lập catalog flow; nối flow với nghiệp vụ và process owner; ước lượng tác động theo thời gian; gán hạng criticality; suy ra MTD, RTO, RPO. Trên dòng thời gian: RPO là lượng dữ liệu tính từ bản sao cuối tới lúc sự cố; RTO là thời gian khôi phục và phải ngắn hơn MTD, mức ngừng tối đa chịu được</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="454" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Business nói ngừng bao lâu thì hại thật (MTD); kỹ thuật chọn RTO ngắn hơn mốc đó.</text>
+  <rect class="app" x="20" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="85" y="79">Catalog flow</text>
+  <text class="sc" x="85" y="96">checkout, login…</text>
+  <circle class="n" cx="22" cy="58" r="9"/><text class="nt" x="22" y="62">1</text>
+  <rect class="app" x="168" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="233" y="79">Nối nghiệp vụ</text>
+  <text class="sc" x="233" y="96">process owner</text>
+  <circle class="n" cx="170" cy="58" r="9"/><text class="nt" x="170" y="62">2</text>
+  <rect class="ext" x="316" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="381" y="79">Tác động</text>
+  <text class="sc" x="381" y="96">theo thời gian</text>
+  <circle class="n" cx="318" cy="58" r="9"/><text class="nt" x="318" y="62">3</text>
+  <rect class="ext" x="464" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="529" y="79">Criticality</text>
+  <text class="sc" x="529" y="96">high · medium · low</text>
+  <circle class="n" cx="466" cy="58" r="9"/><text class="nt" x="466" y="62">4</text>
+  <rect class="srv" x="612" y="56" width="128" height="38" rx="8"/>
+  <text class="hc" x="676" y="79">MTD, RTO, RPO</text>
+  <circle class="n" cx="614" cy="58" r="9"/><text class="nt" x="614" y="62">5</text>
+  <path class="ln" d="M40,230 L730,230" marker-end="url(#a)"/>
+  <rect class="srv" x="114" y="222" width="12" height="16" rx="3"/><text class="lb" x="120" y="256">bản sao cuối 10:00</text>
+  <path class="lnr" d="M280,206 L280,250"/><text class="lb" x="280" y="266" style="fill:#d64545">sự cố 10:15</text>
+  <rect class="bad" x="120" y="186" width="160" height="20" rx="4"/><text class="lb" x="200" y="200">RPO: mất tối đa 15 phút</text>
+  <rect class="srv" x="280" y="186" width="230" height="20" rx="4"/><text class="lb" x="395" y="200">RTO: khôi phục trong 1 giờ</text>
+  <rect class="ext" x="280" y="160" width="380" height="20" rx="4"/><text class="lb" x="470" y="174">MTD: ngừng quá 4 giờ là hại thật</text>
+  <path class="ln dash" d="M510,206 L510,250"/><text class="lb" x="510" y="266">chạy lại 11:15</text>
+  <text class="scl" x="20" y="296">Ví dụ flow checkout hạng high: RTO phải nằm trong MTD, RPO theo lượng dữ liệu flow chịu mất.</text>
+  <path class="ln" d="M150,83 L168,83" marker-end="url(#a)"/>
+  <path class="ln" d="M298,83 L316,83" marker-end="url(#a)"/>
+  <path class="ln" d="M446,83 L464,83" marker-end="url(#a)"/>
+  <path class="ln" d="M594,75 L612,75" marker-end="url(#a)"/>
+  <line x1="20" y1="322" x2="740" y2="322" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="344" r="8"/><text class="nt" x="28" y="348">1</text>
+  <text class="lg" x="42" y="348">Liệt kê user flow và system flow, điểm đầu, điểm cuối, dependency.</text>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">2</text>
+  <text class="lg" x="42" y="368">Mỗi flow phục vụ quy trình nào, ai là process owner.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">3</text>
+  <text class="lg" x="42" y="388">Ước lượng mất tiền, mất khách, vi phạm pháp lý theo các mốc thời gian.</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">4</text>
+  <text class="lg" x="42" y="408">Xếp hạng theo tác động, không theo độ khó kỹ thuật.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">5</text>
+  <text class="lg" x="42" y="428">RTO ngắn hơn MTD; RPO theo lượng dữ liệu flow chịu mất.</text>
+</svg>

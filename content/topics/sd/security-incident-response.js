@@ -14,6 +14,13 @@ BK.topic({
     idea: "Làm theo thứ tự cố định: giữ bằng chứng, cô lập, thu hồi mọi credential và phiên, xoá điểm bám, rồi khôi phục.",
     tradeoff: "Giữ bằng chứng và tìm hết phạm vi làm chậm khôi phục; cô lập rộng tay làm gián đoạn cả user hợp lệ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/security-incident-response-order.svg",
+      caption: "Bảy bước xử lý sự cố bảo mật theo thứ tự cố định, từ ước phạm vi và giữ bằng chứng tới khôi phục từ nguồn sạch và báo cáo.",
+      source: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+    },
+  ],
   sections: [
     {
       title: "Từ phát hiện tới đóng sự cố",

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng Jepsen test: control node SSH vào năm DB node để cài bản build; generator sinh read, write, CAS đồng thời cho nhiều process client; nemesis tiêm partition, đổi clock, kill process trong lúc client chạy; mọi thao tác ghi vào history với lúc gọi, lúc xong và kết quả ok, fail hoặc chưa rõ; checker Knossos kiểm linearizability, Elle kiểm anomaly của transaction</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="466" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Kết quả chưa rõ (timeout) phải được ghi đúng là chưa rõ; checker xét cả hai khả năng.</text>
+  <rect class="grp" x="250" y="40" width="250" height="270" rx="12"/>
+  <text class="hl" x="262" y="60">Cluster cần kiểm</text>
+  <rect class="app" x="20" y="60" width="190" height="54" rx="8"/>
+  <text class="hc" x="115" y="83">Control node</text>
+  <text class="sc" x="115" y="100">SSH, cài bản build</text>
+  <rect class="app" x="20" y="160" width="190" height="70" rx="8"/>
+  <text class="hc" x="115" y="183">Generator</text>
+  <text class="sc" x="115" y="200">read, write, CAS</text>
+  <text class="sc" x="115" y="216">5 process client</text>
+  <rect class="bad" x="20" y="260" width="190" height="54" rx="8"/>
+  <text class="hc" x="115" y="283">Nemesis</text>
+  <text class="sc" x="115" y="300">partition, clock, kill</text>
+  <rect class="box" x="266" y="74" width="100" height="38" rx="8"/>
+  <text class="hc" x="316" y="97">n1</text>
+  <rect class="box" x="384" y="74" width="100" height="38" rx="8"/>
+  <text class="hc" x="434" y="97">n2</text>
+  <rect class="box" x="266" y="134" width="100" height="38" rx="8"/>
+  <text class="hc" x="316" y="157">n3</text>
+  <rect class="box" x="384" y="134" width="100" height="38" rx="8"/>
+  <text class="hc" x="434" y="157">n4</text>
+  <rect class="box" x="325" y="194" width="100" height="38" rx="8"/>
+  <text class="hc" x="375" y="217">n5</text>
+  <rect class="ext" x="550" y="60" width="190" height="70" rx="8"/>
+  <text class="hc" x="645" y="83">History</text>
+  <text class="sc" x="645" y="100">:invoke → :ok / :fail</text>
+  <text class="sc" x="645" y="116">/ :info (chưa rõ)</text>
+  <rect class="srv" x="550" y="190" width="190" height="70" rx="8"/>
+  <text class="hc" x="645" y="213">Checker</text>
+  <text class="sc" x="645" y="230">Knossos: linearizability</text>
+  <text class="sc" x="645" y="246">Elle: isolation anomaly</text>
+  <path class="lnr dash" d="M300,120 L300,240 L460,240 L460,180" style="stroke-dasharray:3 3"/><text class="lb" x="380" y="258" style="fill:#d64545">partition</text>
+  <path class="ln" d="M210,88 L264,88" marker-end="url(#a)"/>
+  <path class="ln" d="M210,190 L230,190 L230,150 L264,150" marker-end="url(#a)"/>
+  <path class="lnr dash" d="M210,288 L375,288 L375,236" marker-end="url(#ar)"/>
+  <path class="ln" d="M500,120 L548,88" marker-end="url(#a)"/>
+  <path class="ln" d="M645,130 L645,190" marker-end="url(#a)"/>
+  <circle class="n" cx="237" cy="75" r="9"/><text class="nt" x="237" y="79">1</text>
+  <circle class="n" cx="220" cy="177" r="9"/><text class="nt" x="220" y="181">2</text>
+  <circle class="nr" cx="293" cy="275" r="9"/><text class="nt" x="293" y="279">3</text>
+  <circle class="n" cx="524" cy="91" r="9"/><text class="nt" x="524" y="95">4</text>
+  <circle class="n" cx="658" cy="160" r="9"/><text class="nt" x="658" y="164">5</text>
+  <line x1="20" y1="334" x2="740" y2="334" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="356" r="8"/><text class="nt" x="28" y="360">1</text>
+  <text class="lg" x="42" y="360">Control node SSH vào các DB node, cài và khởi động bản build cần kiểm.</text>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">2</text>
+  <text class="lg" x="42" y="380">Generator đưa read, write, CAS hoặc transaction cho nhiều process.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">3</text>
+  <text class="lg" x="42" y="400">Nemesis tiêm partition, đổi clock, kill process trong lúc client chạy.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">4</text>
+  <text class="lg" x="42" y="420">Mỗi thao tác ghi lúc bắt đầu, lúc kết thúc và kết quả ok, fail, chưa rõ.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">5</text>
+  <text class="lg" x="42" y="440">Checker: Knossos kiểm linearizability, Elle kiểm anomaly của transaction.</text>
+</svg>

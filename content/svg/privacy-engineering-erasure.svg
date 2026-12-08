@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 578" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Xoá một người qua mọi hệ thống: ghi nhận yêu cầu có request id và hạn trả lời; tra danh mục nơi lưu theo user id; tách dữ liệu luật bắt giữ; xoá ở DB chính rồi phát event user.deleted; cache, search index, warehouse, file export nhận event và xoá bản sao dẫn xuất; gọi API xoá của vendor email, analytics, CRM; backup hết hạn theo vòng đời, giữ danh sách id đã xoá để chạy lại sau restore</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="576" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Xoá ở DB chính mới là bước đầu; danh mục nơi lưu quyết định có sót bản sao nào không.</text>
+  <rect class="app" x="20" y="56" width="150" height="70" rx="8"/>
+  <text class="hc" x="95" y="79">Yêu cầu xoá</text>
+  <text class="sc" x="95" y="96">user 8812 · hạn 30</text>
+  <text class="sc" x="95" y="112">ngày</text>
+  <circle class="n" cx="22" cy="58" r="9"/><text class="nt" x="22" y="62">1</text>
+  <rect class="app" x="200" y="56" width="160" height="54" rx="8"/>
+  <text class="hc" x="280" y="79">Danh mục nơi lưu</text>
+  <text class="sc" x="280" y="96">kho + bên nhận</text>
+  <circle class="n" cx="202" cy="58" r="9"/><text class="nt" x="202" y="62">2</text>
+  <rect class="ext" x="390" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="470" y="79">Ngoại lệ phải giữ</text>
+  <text class="sc" x="470" y="96">hoá đơn: tách, chặn</text>
+  <text class="sc" x="470" y="112">dùng</text>
+  <circle class="n" cx="392" cy="58" r="9"/><text class="nt" x="392" y="62">3</text>
+  <rect class="srv" x="580" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="660" y="79">DB chính</text>
+  <text class="sc" x="660" y="96">xoá → event</text>
+  <text class="sc" x="660" y="112">user.deleted</text>
+  <circle class="n" cx="582" cy="58" r="9"/><text class="nt" x="582" y="62">4</text>
+  <rect class="srv" x="390" y="170" width="350" height="38" rx="8"/>
+  <text class="hc" x="565" y="193">Event bus: user.deleted 8812</text>
+  <rect class="box" x="200" y="250" width="540" height="54" rx="8"/>
+  <text class="hc" x="470" y="273">Cache · search index · warehouse · file export</text>
+  <text class="sc" x="470" y="290">mỗi consumer nhận event và xoá bản sao của mình</text>
+  <circle class="n" cx="202" cy="252" r="9"/><text class="nt" x="202" y="256">5</text>
+  <rect class="ext" x="20" y="170" width="330" height="54" rx="8"/>
+  <text class="hc" x="185" y="193">Vendor: email, analytics, CRM</text>
+  <text class="sc" x="185" y="210">gọi API xoá của từng processor</text>
+  <circle class="n" cx="22" cy="172" r="9"/><text class="nt" x="22" y="176">6</text>
+  <rect class="app" x="20" y="330" width="720" height="54" rx="8"/>
+  <text class="hc" x="380" y="353">Backup hết hạn theo vòng đời</text>
+  <text class="sc" x="380" y="370">không sửa backup bất biến; giữ danh sách id đã xoá để xoá lại sau restore</text>
+  <circle class="n" cx="22" cy="332" r="9"/><text class="nt" x="22" y="336">7</text>
+  <path class="ln" d="M170,83 L200,83" marker-end="url(#a)"/>
+  <path class="ln" d="M360,83 L390,83" marker-end="url(#a)"/>
+  <path class="ln" d="M550,91 L580,91" marker-end="url(#a)"/>
+  <path class="ln" d="M660,126 L660,170" marker-end="url(#a)"/>
+  <path class="ln" d="M565,208 L565,250" marker-end="url(#a)"/>
+  <path class="ln" d="M390,189 L350,189" marker-end="url(#a)"/>
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">1</text>
+  <text class="lg" x="42" y="430">Xác minh người yêu cầu, lưu request id và hạn trả lời.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">2</text>
+  <text class="lg" x="42" y="450">Liệt kê mọi kho và bên nhận đang giữ dữ liệu của user id đó.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">3</text>
+  <text class="lg" x="42" y="470">Dữ liệu luật bắt giữ thì tách ra, chặn mọi mục đích khác.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">4</text>
+  <text class="lg" x="42" y="490">Xoá ở DB chính trước, rồi phát event xoá cho mọi consumer.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">5</text>
+  <text class="lg" x="42" y="510">Cache, search index, warehouse, file export nhận event và xoá.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">6</text>
+  <text class="lg" x="42" y="530">Gọi API xoá của vendor xử lý dữ liệu thay bạn.</text>
+  <circle class="n" cx="28" cy="546" r="8"/><text class="nt" x="28" y="550">7</text>
+  <text class="lg" x="42" y="550">Backup hết hạn theo vòng đời; chạy lại danh sách id đã xoá sau restore.</text>
+</svg>

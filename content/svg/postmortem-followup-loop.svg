@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng theo dõi action item sau postmortem: gom item theo chủ đề, tech lead duyệt, mở bug P0 hoặc P1, theo dõi trên dashboard tới khi đóng, hỏi lại khi sự cố lặp. Bên dưới là các mốc thời gian MTTD, MTTM, MTTR trên một sự cố</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Action item là bug có owner và priority, theo dõi tới khi đóng như việc của sprint.</text>
+  <rect class="app" x="20" y="56" width="130" height="38" rx="8"/>
+  <text class="hc" x="85" y="79">Gom theo chủ đề</text>
+  <circle class="n" cx="22" cy="58" r="9"/><text class="nt" x="22" y="62">1</text>
+  <rect class="app" x="168" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="233" y="79">Tech lead duyệt</text>
+  <text class="sc" x="233" y="96">item + priority</text>
+  <circle class="n" cx="170" cy="58" r="9"/><text class="nt" x="170" y="62">2</text>
+  <rect class="bad" x="316" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="381" y="79">Bug P0 / P1</text>
+  <text class="sc" x="381" y="96">có owner</text>
+  <circle class="n" cx="318" cy="58" r="9"/><text class="nt" x="318" y="62">3</text>
+  <rect class="srv" x="464" y="56" width="130" height="54" rx="8"/>
+  <text class="hc" x="529" y="79">Dashboard</text>
+  <text class="sc" x="529" y="96">item còn mở</text>
+  <circle class="n" cx="466" cy="58" r="9"/><text class="nt" x="466" y="62">4</text>
+  <rect class="ext" x="612" y="56" width="128" height="54" rx="8"/>
+  <text class="hc" x="676" y="79">Sự cố lặp?</text>
+  <text class="sc" x="676" y="96">item đóng chậm?</text>
+  <circle class="n" cx="614" cy="58" r="9"/><text class="nt" x="614" y="62">5</text>
+  <text class="hl" x="20" y="186">Các mốc thời gian của một sự cố</text>
+  <path class="ln" d="M40,250 L720,250" marker-end="url(#a)"/>
+  <path class="ln" d="M60,244 L60,256"/><text class="lb" x="60" y="272">lỗi xảy ra</text>
+  <path class="ln" d="M200,244 L200,256"/><text class="lb" x="200" y="272">tác động đầu tiên</text>
+  <path class="ln" d="M330,244 L330,256"/><text class="lb" x="330" y="272">bắt đầu sửa</text>
+  <path class="ln" d="M500,244 L500,256"/><text class="lb" x="500" y="272">hết tác động nặng</text>
+  <path class="ln" d="M660,244 L660,256"/><text class="lb" x="660" y="272">chạy bình thường</text>
+  <rect class="ext" x="60" y="202" width="270" height="16" rx="3"/><text class="lb" x="195" y="214">MTTD: lỗi xảy ra → bắt đầu sửa</text>
+  <rect class="app" x="200" y="222" width="300" height="16" rx="3"/><text class="lb" x="350" y="234">MTTM: tác động đầu → hết tác động nặng</text>
+  <rect class="srv" x="200" y="282" width="460" height="16" rx="3"/><text class="lb" x="430" y="294">MTTR: tác động đầu → chạy bình thường</text>
+  <text class="scl" x="20" y="320">Thời gian sự cố lệch phải: vài sự cố dài kéo lệch trung bình, nên so phân phối thay vì một con số MTTx.</text>
+  <path class="ln" d="M150,75 L168,75" marker-end="url(#a)"/>
+  <path class="ln" d="M298,83 L316,83" marker-end="url(#a)"/>
+  <path class="ln" d="M446,83 L464,83" marker-end="url(#a)"/>
+  <path class="ln" d="M594,83 L612,83" marker-end="url(#a)"/>
+  <path class="ln dash" d="M676,116 L676,140 L85,140 L85,118" marker-end="url(#a)"/>
+  <text class="lb" x="664" y="132" style="text-anchor:end">postmortem mới</text>
+  <line x1="20" y1="346" x2="740" y2="346" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">1</text>
+  <text class="lg" x="42" y="372">Nhóm item theo chủ đề trước khi giao owner và priority.</text>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">2</text>
+  <text class="lg" x="42" y="392">Tech lead của service duyệt danh sách và priority.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">3</text>
+  <text class="lg" x="42" y="412">Sự cố ảnh hưởng user có ít nhất một bug priority cao.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">4</text>
+  <text class="lg" x="42" y="432">Dashboard hiện item còn mở của từng postmortem.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">5</text>
+  <text class="lg" x="42" y="452">Sự cố lặp: hỏi item đóng có chậm không, có ghi đúng không.</text>
+</svg>

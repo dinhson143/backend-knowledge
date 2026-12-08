@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi lỗ hổng có owner, mức và hạn khắc phục theo policy; có một kênh nhận báo cáo công khai và quy trình công bố.",
     tradeoff: "SLA chặt kéo team khỏi việc tính năng; ngoại lệ dễ dãi thì SLA chỉ còn trên giấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/vuln-management-lifecycle.svg",
+      caption: "Vòng đời một lỗ hổng từ mọi nguồn vào một hàng đợi, gán owner, đặt hạn theo policy, khắc phục rồi xác minh mới đóng.",
+      source: "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một lỗ hổng",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách ba mốc publish, bắt đầu ký, gỡ khoá; giữa hai mốc chờ đủ lâu cho cache và token cũ hết hạn.",
     tradeoff: "Một vòng xoay kéo dài bằng cache cộng TTL token; khoá bị lộ thì phải chấp nhận rớt token để gỡ ngay.",
   },
+  diagrams: [
+    {
+      src: "content/svg/signing-key-rotation-timeline.svg",
+      caption: "Xoay khoá ký theo ba mốc publish, bắt đầu ký, gỡ; mỗi khoảng chờ dài hơn cache JWKS hoặc TTL token dài nhất.",
+      source: "https://openid.net/specs/openid-connect-core-1_0.html#RotateSigKeys",
+    },
+  ],
   sections: [
     {
       title: "Xoay khoá định kỳ",

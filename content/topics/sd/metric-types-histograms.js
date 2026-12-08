@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn đúng loại metric, đặt cận bucket ngay ngưỡng SLO, hoặc dùng native histogram có bucket mũ tự chia.",
     tradeoff: "Mỗi bucket cổ điển là một time series nhân với mọi tổ hợp label, nên bucket mịn làm tăng cardinality.",
   },
+  diagrams: [
+    {
+      src: "content/svg/metric-types-histograms-quantile.svg",
+      caption: "Histogram cổ điển từ `observe` tới p95: request dồn quanh 220ms trong bucket 0.2–0.3 nhưng nội suy cho p95 là 295ms.",
+      source: "https://prometheus.io/docs/practices/histograms/",
+    },
+  ],
   table: {
     head: ["Loại", "Dùng cho", "Đọc bằng", "Bẫy"],
     rows: [
@@ -36,6 +43,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Từ observe() tới p95",
+      flow: true,
+      points: [
+        {
+          t: "**App gọi `observe(0.22)`** — mọi bucket có `le` ≥ 0.22 tăng 1, cùng `_sum` và `_count`.",
+          why: "Bucket cổ điển là counter cộng dồn: `_bucket{le=\"0.3\"}` đếm mọi quan sát ≤ 0.3 giây, còn `le=\"+Inf\"` bằng `_count` (https://prometheus.io/docs/concepts/metric_types/). Khi Prometheus scrape, mỗi bucket là một series riêng.",
+        },
+        {
+          t: "**Lấy `rate` rồi `sum by (le)`** — tốc độ tăng của từng bucket, gộp giữa các instance.",
+          why: "Gộp được vì mỗi bucket là counter có cùng cận trên mọi instance; cận khác nhau thì phép cộng vô nghĩa (https://prometheus.io/docs/practices/histograms/).",
+        },
+        {
+          t: "**`histogram_quantile(0.95, …)` nội suy trong bucket** chứa hạng 95%.",
+          why: "Với histogram cổ điển, hàm giả định quan sát rải đều trong bucket, tức nội suy tuyến tính (https://prometheus.io/docs/prometheus/latest/querying/functions/). Nó không biết quan sát thật dồn ở đâu trong bucket.",
+        },
+        {
+          t: "**Sai số tối đa một bucket** — dồn quanh 220ms mà bucket 0.2–0.3 cho p95 ước 295ms.",
+          why: "Ví dụ của Prometheus: cùng dữ liệu, native histogram hệ số 1.1 cho 228ms (https://prometheus.io/docs/practices/histograms/). Vì vậy đặt một cận bucket đúng ngưỡng SLO, hoặc dùng native histogram.",
+        },
+      ],
+    },
     {
       title: "Histogram cổ điển xuất ra gì",
       intro: "Một histogram tên `http_request_duration_seconds` sinh ba nhóm series; mọi truy vấn latency đều dựng từ chúng.",

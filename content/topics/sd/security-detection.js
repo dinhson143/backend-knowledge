@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bật đúng nguồn log, viết rule cho hành vi nguy hiểm đã biết, dùng phát hiện bất thường cho phần còn lại.",
     tradeoff: "Rule rộng gây báo động giả làm người trực bỏ qua; rule hẹp bỏ sót kỹ thuật mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/security-detection-pipeline.svg",
+      caption: "Từ log tới cảnh báo bảo mật: gom về kho tách quyền, chuẩn hoá trường, chạy rule, gắn ngữ cảnh rồi gửi đúng kênh.",
+      source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
+    },
+  ],
   sections: [
     {
       title: "Nguồn log và mặc định cần biết",

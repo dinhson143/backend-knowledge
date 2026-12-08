@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 421" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Burn rate trên SLO 99.9% với budget 30 ngày: burn rate 1 tiêu hết budget đúng 30 ngày; burn rate 6 hết sau 5 ngày; burn rate 14.4 hết sau khoảng 2 ngày. Page khi cửa sổ 1 giờ và 5 phút cùng vượt 14.4 tức đã tiêu 2% budget, hoặc 6 giờ và 30 phút cùng vượt 6 tức 5%; ticket khi 3 ngày và 6 giờ cùng vượt 1 tức 10%</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="419" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Burn rate = tốc độ tiêu budget so với tốc độ vừa hết đúng cuối cửa sổ SLO (30 ngày).</text>
+  <rect class="grp" x="496" y="56" width="248" height="290" rx="12"/>
+  <text class="hl" x="508" y="76">Rule: AND hai cửa sổ</text>
+  <rect class="bad" x="508" y="86" width="224" height="70" rx="8"/>
+  <text class="hc" x="620" y="109">Page</text>
+  <text class="sc" x="620" y="126">1h và 5m cùng &gt; 14.4</text>
+  <text class="sc" x="620" y="142">= đã tiêu 2% budget</text>
+  <rect class="bad" x="508" y="172" width="224" height="70" rx="8"/>
+  <text class="hc" x="620" y="195">Page</text>
+  <text class="sc" x="620" y="212">6h và 30m cùng &gt; 6</text>
+  <text class="sc" x="620" y="228">= đã tiêu 5% budget</text>
+  <rect class="ext" x="508" y="258" width="224" height="70" rx="8"/>
+  <text class="hc" x="620" y="281">Ticket</text>
+  <text class="sc" x="620" y="298">3d và 6h cùng &gt; 1</text>
+  <text class="sc" x="620" y="314">= đã tiêu 10% budget</text>
+  <text class="scl" x="20" y="380">Cửa sổ dài xác nhận đã tiêu đủ budget đáng báo; cửa sổ ngắn làm alert tắt khoảng 5 phút sau khi sửa xong.</text>
+  <path class="ln" d="M70,300 L470,300" marker-end="url(#a)"/>
+  <path class="ln" d="M70,300 L70,70" marker-end="url(#a)"/>
+  <text class="lb" x="70" y="316">0</text>
+  <text class="lb" x="146" y="316">2</text>
+  <text class="lb" x="222" y="316">4</text>
+  <text class="lb" x="298" y="316">6</text>
+  <text class="lb" x="374" y="316">8</text>
+  <text class="lb" x="450" y="316">10</text>
+  <text class="lb" x="460" y="332" style="text-anchor:end">ngày</text>
+  <text class="lb" x="62" y="304" style="text-anchor:end">0%</text>
+  <text class="lb" x="62" y="199" style="text-anchor:end">50%</text>
+  <text class="lb" x="62" y="94" style="text-anchor:end">100%</text>
+  <path class="ln dash" d="M70,90 L460,90"/>
+  <text class="lb" x="300" y="84" style="text-anchor:start">hết budget tháng</text>
+  <path class="lnr" d="M70,300 L149.2,90"/><text class="lb" x="154" y="106" style="text-anchor:start;fill:#d64545">14.4×: hết sau ~2 ngày</text>
+  <path class="lnr dash" d="M70,300 L260,90"/><text class="lb" x="222" y="150" style="text-anchor:start;fill:#d64545">6×: hết sau 5 ngày</text>
+  <path class="ln" d="M70,300 L450,230"/><text class="lb" x="450" y="222" style="text-anchor:end">1×: hết đúng 30 ngày</text>
+  <text class="lb" x="270" y="350">Đường tiêu budget khi lỗi kéo dài (SLO 99.9%)</text>
+</svg>

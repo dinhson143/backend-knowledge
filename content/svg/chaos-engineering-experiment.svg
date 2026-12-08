@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 528" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng thí nghiệm chaos: đo steady state bằng metric khách thấy; viết giả thuyết; dựng guardrail với stop condition; tiêm lỗi vào nhóm thí nghiệm nhỏ, ví dụ Envoy trả 1% lỗi 503 và 5% chậm 2 giây; so với nhóm đối chứng chạy cùng lúc; vượt stop condition thì dừng ngay; khôi phục và ghi lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="526" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">So nhóm thí nghiệm với nhóm đối chứng cùng lúc; so trước và sau thì lẫn cả biến động của traffic.</text>
+  <rect class="app" x="20" y="130" width="120" height="38" rx="8"/>
+  <text class="hc" x="80" y="153">Traffic thật</text>
+  <rect class="srv" x="200" y="60" width="200" height="54" rx="8"/>
+  <text class="hc" x="300" y="83">Nhóm đối chứng</text>
+  <text class="sc" x="300" y="100">không tiêm lỗi</text>
+  <rect class="ext" x="200" y="200" width="200" height="54" rx="8"/>
+  <text class="hc" x="300" y="223">Nhóm thí nghiệm</text>
+  <text class="sc" x="300" y="240">phần nhỏ traffic</text>
+  <rect class="bad" x="200" y="300" width="200" height="54" rx="8"/>
+  <text class="hc" x="300" y="323">Fault injection</text>
+  <text class="sc" x="300" y="340">Envoy: 1% 503, 5% chậm 2s</text>
+  <rect class="srv" x="470" y="130" width="130" height="70" rx="8"/>
+  <text class="hc" x="535" y="153">So metric</text>
+  <text class="sc" x="535" y="170">lỗi, p99,</text>
+  <text class="sc" x="535" y="186">throughput</text>
+  <rect class="app" x="470" y="30" width="270" height="70" rx="8"/>
+  <text class="hc" x="605" y="53">Giả thuyết</text>
+  <text class="sc" x="605" y="70">503 từ ratings → retry giữ lỗi checkout &lt;</text>
+  <text class="sc" x="605" y="86">0.1%</text>
+  <rect class="bad" x="640" y="130" width="100" height="54" rx="8"/>
+  <text class="hc" x="690" y="153">Stop</text>
+  <text class="sc" x="690" y="170">vượt ngưỡng</text>
+  <rect class="box" x="470" y="260" width="270" height="54" rx="8"/>
+  <text class="hc" x="605" y="283">Khôi phục, ghi kết quả</text>
+  <text class="sc" x="605" y="300">sửa rồi chạy lại</text>
+  <path class="ln" d="M140,150 L170,150 L170,90 L198,90" marker-end="url(#a)"/>
+  <path class="ln" d="M170,150 L170,228 L198,228" marker-end="url(#a)"/>
+  <path class="ln" d="M300,300 L300,254" marker-end="url(#a)"/>
+  <path class="ln" d="M400,90 L430,90 L430,150 L468,150" marker-end="url(#a)"/>
+  <path class="ln" d="M400,228 L430,228 L430,170 L468,170" marker-end="url(#a)"/>
+  <path class="ln" d="M535,100 L535,130" marker-end="url(#a)"/>
+  <path class="ln" d="M600,157 L640,157" marker-end="url(#a)"/>
+  <path class="ln" d="M535,200 L535,260" marker-end="url(#a)"/>
+  <circle class="n" cx="287" cy="277" r="9"/><text class="nt" x="287" y="281">4</text>
+  <circle class="n" cx="417" cy="120" r="9"/><text class="nt" x="417" y="124">1</text>
+  <circle class="n" cx="415" cy="242" r="9"/><text class="nt" x="415" y="246">5</text>
+  <circle class="n" cx="548" cy="115" r="9"/><text class="nt" x="548" y="119">2</text>
+  <circle class="n" cx="620" cy="144" r="9"/><text class="nt" x="620" y="148">3</text>
+  <circle class="n" cx="548" cy="230" r="9"/><text class="nt" x="548" y="234">6</text>
+  <line x1="20" y1="374" x2="740" y2="374" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">1</text>
+  <text class="lg" x="42" y="400">Steady state: metric khách thấy như throughput, lỗi, p99.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">2</text>
+  <text class="lg" x="42" y="420">Giả thuyết: nếu lỗi X, cơ chế Y giữ metric Z; alert kêu trong hạn nào.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">3</text>
+  <text class="lg" x="42" y="440">Guardrail: giới hạn target, stop condition theo metric khách thấy.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">4</text>
+  <text class="lg" x="42" y="460">Tiêm lỗi vào phần nhỏ traffic, staging trước rồi production thấp điểm.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">5</text>
+  <text class="lg" x="42" y="480">So với nhóm đối chứng chạy cùng lúc, không so trước và sau.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">6</text>
+  <text class="lg" x="42" y="500">Đưa hệ về trạng thái tốt, lưu kết quả, sửa rồi chạy lại.</text>
+</svg>

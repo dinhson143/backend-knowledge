@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Phân loại một hệ thống theo NIST FIPS 199: liệt kê loại thông tin như đơn hàng, thẻ thanh toán, log ứng dụng, hồ sơ nhân sự; chấm mức tạm LOW, MODERATE, HIGH cho confidentiality, integrity, availability; rà và điều chỉnh theo cách dùng; mức của hệ thống là mức cao nhất của mọi loại trên mỗi trục, ví dụ C HIGH, I MODERATE, A MODERATE</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="422" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mức của hệ thống là mức cao nhất trên từng trục; một loại dữ liệu nhạy cảm kéo cả hệ thống lên.</text>
+  <circle class="n" cx="16" cy="98" r="9"/><text class="nt" x="16" y="102">1</text>
+  <text class="scl" x="30" y="102"></text>
+  <circle class="n" cx="304" cy="66" r="9"/><text class="nt" x="304" y="70">2</text>
+  <text class="scl" x="318" y="70"></text>
+  <circle class="n" cx="304" cy="190" r="9"/><text class="nt" x="304" y="194">3</text>
+  <text class="scl" x="318" y="194"></text>
+  <circle class="n" cx="16" cy="266" r="9"/><text class="nt" x="16" y="270">4</text>
+  <text class="scl" x="30" y="270"></text>
+  <text class="hl" x="40" y="70">Loại thông tin</text>
+  <text class="hl" x="380" y="70" style="text-anchor:middle">Confidentiality</text>
+  <text class="hl" x="500" y="70" style="text-anchor:middle">Integrity</text>
+  <text class="hl" x="620" y="70" style="text-anchor:middle">Availability</text>
+  <rect class="box" x="30" y="86" width="260" height="30" rx="5"/><text class="c" x="160" y="106">Đơn hàng</text>
+  <rect class="ext" x="330" y="86" width="100" height="30" rx="5"/><text class="lb" x="380" y="105">MODERATE</text>
+  <rect class="ext" x="450" y="86" width="100" height="30" rx="5"/><text class="lb" x="500" y="105">MODERATE</text>
+  <rect class="ext" x="570" y="86" width="100" height="30" rx="5"/><text class="lb" x="620" y="105">MODERATE</text>
+  <rect class="box" x="30" y="122" width="260" height="30" rx="5"/><text class="c" x="160" y="142">Thẻ thanh toán</text>
+  <rect class="bad" x="330" y="122" width="100" height="30" rx="5"/><text class="lb" x="380" y="141">HIGH</text>
+  <rect class="ext" x="450" y="122" width="100" height="30" rx="5"/><text class="lb" x="500" y="141">MODERATE</text>
+  <rect class="box" x="570" y="122" width="100" height="30" rx="5"/><text class="lb" x="620" y="141">LOW</text>
+  <rect class="box" x="30" y="158" width="260" height="30" rx="5"/><text class="c" x="160" y="178">Log ứng dụng</text>
+  <rect class="box" x="330" y="158" width="100" height="30" rx="5"/><text class="lb" x="380" y="177">LOW</text>
+  <rect class="box" x="450" y="158" width="100" height="30" rx="5"/><text class="lb" x="500" y="177">LOW</text>
+  <rect class="box" x="570" y="158" width="100" height="30" rx="5"/><text class="lb" x="620" y="177">LOW</text>
+  <rect class="box" x="30" y="194" width="260" height="30" rx="5"/><text class="c" x="160" y="214">Hồ sơ nhân sự</text>
+  <rect class="ext" x="330" y="194" width="100" height="30" rx="5"/><text class="lb" x="380" y="213">MODERATE</text>
+  <rect class="ext" x="450" y="194" width="100" height="30" rx="5"/><text class="lb" x="500" y="213">MODERATE</text>
+  <rect class="box" x="570" y="194" width="100" height="30" rx="5"/><text class="lb" x="620" y="213">LOW</text>
+  <path class="ln" d="M30,238 L690,238"/>
+  <rect class="app" x="30" y="248" width="260" height="34" rx="5"/><text class="hc" x="160" y="270">Hệ thống checkout</text>
+  <rect class="bad" x="330" y="248" width="100" height="34" rx="5"/><text class="lb" x="380" y="269" style="font-weight:700">HIGH</text>
+  <rect class="ext" x="450" y="248" width="100" height="34" rx="5"/><text class="lb" x="500" y="269" style="font-weight:700">MODERATE</text>
+  <rect class="ext" x="570" y="248" width="100" height="34" rx="5"/><text class="lb" x="620" y="269" style="font-weight:700">MODERATE</text>
+  <text class="lb" x="700" y="269" style="text-anchor:start">max</text>
+  <line x1="20" y1="310" x2="740" y2="310" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">1</text>
+  <text class="lg" x="42" y="336">Liệt kê các loại thông tin hệ thống giữ.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">2</text>
+  <text class="lg" x="42" y="356">Chấm mức tạm cho từng loại trên ba trục C, I, A.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">3</text>
+  <text class="lg" x="42" y="376">Rà lại theo tổ chức, nhiệm vụ, cách dùng và việc chia sẻ dữ liệu.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">4</text>
+  <text class="lg" x="42" y="396">Mức hệ thống = mức cao nhất của mọi loại trên mỗi trục.</text>
+</svg>

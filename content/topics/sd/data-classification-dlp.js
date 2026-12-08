@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn nhãn theo mức tác động, mỗi nhãn kéo theo một bộ kiểm soát, rồi quét để tìm dữ liệu nằm sai nhãn.",
     tradeoff: "Nhãn phải được giữ đúng khi dữ liệu bị copy; quét và DLP tốn tiền và có false positive.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-classification-dlp-fips199.svg",
+      caption: "Phân loại theo FIPS 199: chấm từng loại thông tin trên ba trục C, I, A, rồi lấy mức cao nhất mỗi trục làm mức của hệ thống.",
+      source: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf",
+    },
+  ],
   table: {
     head: ["Mức (FIPS 199)", "Khi bị lộ, sửa hoặc mất thì"],
     rows: [

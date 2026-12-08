@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chờ quá p95 thì gửi bản sao tới replica khác, lấy kết quả về trước, huỷ bản còn lại.",
     tradeoff: "Tốn thêm vài phần trăm tải và chỉ an toàn với thao tác đọc hoặc idempotent.",
   },
+  diagrams: [
+    {
+      src: "content/svg/tail-latency-hedged-request.svg",
+      caption: "Hedged request theo thời gian: quá p95 thì gửi bản sao tới replica khác, lấy trả lời về trước, huỷ bản còn lại; bên phải là vì sao fan-out cần nó.",
+      source: "https://research.google/pubs/the-tail-at-scale/",
+    },
+  ],
   table: {
     head: ["Kỹ thuật", "Làm gì", "Trả giá"],
     rows: [
@@ -102,6 +109,28 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Một hedged request",
+      flow: true,
+      points: [
+        {
+          t: "**Gửi tới replica A** như bình thường.",
+          why: "Phần lớn request trả lời trước p95 nên không phát sinh bản sao; vì vậy hedge chỉ thêm khoảng 5% tải (https://research.google/pubs/the-tail-at-scale/).",
+        },
+        {
+          t: "**Quá `hedgingDelay` thì gửi bản sao** tới replica B.",
+          why: "Paper đợi tới khi request đầu chờ quá p95 mới gửi bản thứ hai. gRPC cấu hình bằng `hedgingPolicy` với `hedgingDelay` và `maxAttempts` (https://grpc.io/docs/guides/request-hedging/). Không đặt `hedgingDelay` thì `maxAttempts` request đi cùng lúc, tải nhân lên.",
+        },
+        {
+          t: "**Lấy trả lời về trước**, thường từ replica không bị GC hay tranh tài nguyên.",
+          why: "GC, compaction, tranh CPU thường chỉ đánh vào một máy tại một lúc, nên bản sao trên máy khác hiếm khi chậm cùng lúc (https://research.google/pubs/the-tail-at-scale/).",
+        },
+        {
+          t: "**Huỷ bản còn lại**, và dừng hedge khi backend lỗi nhiều.",
+          why: "gRPC huỷ các lần gửi còn chờ khi đã có trả lời. gRPC có throttling cho hedged RPC: token tụt dưới ngưỡng thì client ngừng gửi bản sao thay vì nhân tải lên backend đang yếu (https://grpc.io/docs/guides/request-hedging/).",
+        },
+      ],
     },
   ],
   tips: [

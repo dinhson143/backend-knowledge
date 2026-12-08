@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo vài chỉ số cân bằng nhau trên từng service, dùng để biết nút thắt nằm ở đâu chứ không dùng để chấm điểm.",
     tradeoff: "Đo cần dữ liệu từ nhiều hệ thống, và chỉ số bị bóp méo ngay khi biến thành mục tiêu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/delivery-metrics-dora-timeline.svg",
+      caption: "Năm chỉ số DORA đặt trên dòng thời gian commit và deploy của một service, chia hai nhóm throughput và instability.",
+      source: "https://dora.dev/guides/dora-metrics/",
+    },
+  ],
   table: {
     head: ["Chỉ số", "Nhóm", "Đo cái gì"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách người báo tin khỏi người sửa, đăng tin sớm theo mẫu và hẹn trước giờ cập nhật kế.",
     tradeoff: "Đăng sớm khi chưa rõ phạm vi, và phải chuẩn bị mẫu, đường duyệt, danh sách liên hệ từ trước.",
   },
+  diagrams: [
+    {
+      src: "content/svg/incident-communication-timeline.svg",
+      caption: "Nhịp tin nhắn ra ngoài trong một sự cố 3 giờ: tin đầu trong 5 phút, cập nhật 20 phút một lần trong hai giờ đầu, và trạng thái status page đi kèm.",
+      source: "https://docs.pagerduty.com/ops-guides/incident-response-guide/external-comms",
+    },
+  ],
   sections: [
     {
       title: "Nhịp tin nhắn ra ngoài",

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">SLO cho consumer đo theo thời gian: producer gắn thời điểm tạo vào message; consumer xử lý xong ghi histogram của hiệu số giữa bây giờ và thời điểm tạo; recording rule chia số message xong dưới ngưỡng 60 giây cho tổng; page theo burn rate với cửa sổ dài và ngắn như SLO request</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="402" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Lag tính bằng số message không nói user chờ bao lâu; tuổi message thì nói được.</text>
+  <rect class="app" x="20" y="70" width="150" height="54" rx="8"/>
+  <text class="hc" x="95" y="93">Producer</text>
+  <text class="sc" x="95" y="110">created_at=10:00:00</text>
+  <rect class="ext" x="210" y="70" width="150" height="54" rx="8"/>
+  <text class="hc" x="285" y="93">Topic orders</text>
+  <text class="sc" x="285" y="110">partition 0..n</text>
+  <rect class="app" x="400" y="70" width="160" height="70" rx="8"/>
+  <text class="hc" x="480" y="93">Consumer</text>
+  <text class="sc" x="480" y="110">xong 10:00:42</text>
+  <text class="sc" x="480" y="126">observe(42s)</text>
+  <rect class="srv" x="400" y="200" width="160" height="70" rx="8"/>
+  <text class="hc" x="480" y="223">Recording rule</text>
+  <text class="sc" x="480" y="240">xong &lt; 60s / tổng</text>
+  <text class="sc" x="480" y="256">= 99.2%</text>
+  <rect class="bad" x="600" y="200" width="140" height="70" rx="8"/>
+  <text class="hc" x="670" y="223">Burn rate</text>
+  <text class="sc" x="670" y="240">cửa sổ dài + ngắn</text>
+  <text class="sc" x="670" y="256">→ page</text>
+  <rect class="srv" x="600" y="70" width="140" height="70" rx="8"/>
+  <text class="hc" x="670" y="93">Histogram</text>
+  <text class="sc" x="670" y="110">processing_delay</text>
+  <text class="sc" x="670" y="126">_seconds</text>
+  <path class="ln" d="M170,97 L210,97" marker-end="url(#a)"/>
+  <path class="ln" d="M360,97 L400,97" marker-end="url(#a)"/>
+  <path class="ln" d="M560,105 L600,105" marker-end="url(#a)"/>
+  <path class="ln" d="M670,136 L670,170 L480,170 L480,198" marker-end="url(#a)"/>
+  <path class="ln" d="M560,235 L600,235" marker-end="url(#a)"/>
+  <circle class="n" cx="190" cy="84" r="9"/><text class="nt" x="190" y="88">1</text>
+  <circle class="n" cx="580" cy="92" r="9"/><text class="nt" x="580" y="96">2</text>
+  <circle class="n" cx="575" cy="157" r="9"/><text class="nt" x="575" y="161">3</text>
+  <circle class="n" cx="580" cy="222" r="9"/><text class="nt" x="580" y="226">4</text>
+  <line x1="20" y1="290" x2="740" y2="290" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">1</text>
+  <text class="lg" x="42" y="316">Producer ghi timestamp lúc tạo vào mỗi message.</text>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">2</text>
+  <text class="lg" x="42" y="336">Consumer xử lý xong ghi histogram của now − created_at.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">3</text>
+  <text class="lg" x="42" y="356">Recording rule: số message xong dưới ngưỡng chia tổng.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">4</text>
+  <text class="lg" x="42" y="376">Page theo burn rate, cùng cửa sổ như SLO request.</text>
+</svg>

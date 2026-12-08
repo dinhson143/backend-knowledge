@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt SLO theo thời gian, đo tuổi message và xu hướng lag từng partition, page theo burn rate.",
     tradeoff: "Phải gắn thời điểm tạo vào message và đo ở consumer; đổi lag sang thời gian thường chỉ là ước lượng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/queue-lag-slo-age.svg",
+      caption: "SLO cho consumer đo theo tuổi message: producer gắn thời điểm tạo, consumer ghi histogram độ trễ, rule tính tỉ lệ tốt rồi page theo burn rate.",
+      source: "https://sre.google/workbook/data-processing/",
+    },
+  ],
   sections: [
     {
       title: "Ba dạng SLO cho consumer",

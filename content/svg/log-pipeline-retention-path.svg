@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của một dòng log trên Kubernetes: app ghi stdout, runtime ghi file trên node và kubelet xoay vòng; agent DaemonSet đọc file và đệm có giới hạn; collector lọc log dưới WARN; kho nóng chỉ index label; vòng đời chuyển index qua warm, cold, frozen rồi xoá</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="436" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi chặng có buffer giới hạn; log bị bỏ ở collector thì không tốn tiền index và lưu.</text>
+  <rect class="grp" x="16" y="40" width="330" height="150" rx="12"/>
+  <text class="hl" x="28" y="60">Node (mỗi node một agent)</text>
+  <rect class="app" x="28" y="70" width="92" height="54" rx="8"/>
+  <text class="hc" x="74" y="93">Pod</text>
+  <text class="sc" x="74" y="110">stdout</text>
+  <rect class="box" x="136" y="70" width="92" height="70" rx="8"/>
+  <text class="hc" x="182" y="93">File log</text>
+  <text class="sc" x="182" y="110">10Mi × 5</text>
+  <text class="sc" x="182" y="126">kubelet xoay</text>
+  <rect class="srv" x="244" y="70" width="92" height="70" rx="8"/>
+  <text class="hc" x="290" y="93">Agent</text>
+  <text class="sc" x="290" y="110">DaemonSet</text>
+  <text class="sc" x="290" y="126">đệm RAM/đĩa</text>
+  <rect class="srv" x="380" y="70" width="150" height="70" rx="8"/>
+  <text class="hc" x="455" y="93">Collector</text>
+  <text class="sc" x="455" y="110">filter: bỏ &lt; WARN</text>
+  <text class="sc" x="455" y="126">lấy mẫu</text>
+  <rect class="srv" x="570" y="70" width="170" height="70" rx="8"/>
+  <text class="hc" x="655" y="93">Kho nóng</text>
+  <text class="sc" x="655" y="110">Loki: index label</text>
+  <text class="sc" x="655" y="126">thân JSON lọc lúc query</text>
+  <rect class="box" x="570" y="210" width="80" height="54" rx="8"/>
+  <text class="hc" x="610" y="233">warm</text>
+  <text class="sc" x="610" y="250">ít sửa</text>
+  <rect class="box" x="660" y="210" width="80" height="54" rx="8"/>
+  <text class="hc" x="700" y="233">cold</text>
+  <text class="sc" x="700" y="250">rẻ hơn</text>
+  <rect class="bad" x="380" y="210" width="150" height="54" rx="8"/>
+  <text class="hc" x="455" y="233">delete</text>
+  <text class="sc" x="455" y="250">hết hạn retention</text>
+  <text class="scl" x="28" y="168">Pod bị evict thì file log bị xoá theo</text>
+  <path class="ln" d="M120,97 L136,97" marker-end="url(#a)"/>
+  <path class="ln" d="M228,105 L244,105" marker-end="url(#a)"/>
+  <path class="ln" d="M336,104 L378,104" marker-end="url(#a)"/>
+  <path class="ln" d="M530,105 L570,105" marker-end="url(#a)"/>
+  <path class="ln" d="M610,140 L610,210" marker-end="url(#a)"/>
+  <path class="ln" d="M570,237 L530,237" marker-end="url(#a)"/>
+  <circle class="n" cx="128" cy="84" r="9"/><text class="nt" x="128" y="88">1</text>
+  <circle class="n" cx="236" cy="92" r="9"/><text class="nt" x="236" y="96">2</text>
+  <circle class="n" cx="357" cy="91" r="9"/><text class="nt" x="357" y="95">3</text>
+  <circle class="n" cx="550" cy="92" r="9"/><text class="nt" x="550" y="96">4</text>
+  <circle class="n" cx="623" cy="175" r="9"/><text class="nt" x="623" y="179">5</text>
+  <circle class="n" cx="550" cy="224" r="9"/><text class="nt" x="550" y="228">6</text>
+  <line x1="20" y1="284" x2="740" y2="284" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="306" r="8"/><text class="nt" x="28" y="310">1</text>
+  <text class="lg" x="42" y="310">App ghi stdout; runtime ghi file trên node, kubelet xoay vòng (mặc định 10Mi, 5 file).</text>
+  <circle class="n" cx="28" cy="326" r="8"/><text class="nt" x="28" y="330">2</text>
+  <text class="lg" x="42" y="330">Agent DaemonSet đọc file, app không phải sửa.</text>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">3</text>
+  <text class="lg" x="42" y="350">Agent đệm có giới hạn rồi đẩy log ra khỏi node; đệm đĩa chịu restart tốt hơn RAM.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">4</text>
+  <text class="lg" x="42" y="370">Collector bỏ log ít giá trị, như mức dưới WARN, trước khi index.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">5</text>
+  <text class="lg" x="42" y="390">Kho nóng chỉ index vài label; ILM dời index cũ sang warm, cold, frozen.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">6</text>
+  <text class="lg" x="42" y="410">Hết hạn thì xoá; Loki mặc định giữ mãi nếu không bật retention.</text>
+</svg>

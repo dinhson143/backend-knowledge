@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đọc context ở biên vào, giữ trong biến theo task, copy khi qua thread, inject khi ra mạng.",
     tradeoff: "Mỗi ranh giới phải nhớ bọc; quên một chỗ là đứt, quên dọn ThreadLocal là rò sang request khác.",
   },
+  diagrams: [
+    {
+      src: "content/svg/context-propagation-request.svg",
+      caption: "Context trong một request: extract ở biên vào, gắn vào context hiện tại, logger đọc ra, copy khi qua thread pool, inject khi gọi ra ngoài, dọn trong finally.",
+      source: "https://opentelemetry.io/docs/specs/otel/context/",
+    },
+  ],
   table: {
     head: ["Runtime", "Chỗ giữ context", "Tự đi theo", "Phải tự làm"],
     rows: [
