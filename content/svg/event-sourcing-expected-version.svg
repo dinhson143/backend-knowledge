@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai request cùng đặt ghế cho suất diễn show-42: cả hai nạp stream ở version 7 và thấy còn 5 ghế; A quyết định SeatsReserved 2, B quyết định SeatsReserved 4; A append với expected version 7 thành công thành version 8; B append với expected version 7 bị từ chối; B nạp lại version 8 thấy còn 3 ghế nên từ chối đặt 4; projection đọc event mới và cập nhật read model còn 3 ghế</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="426" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Suất diễn show-42 còn 5 ghế. Request A đặt 2, request B đặt 4, cùng lúc.</text>
+  <path class="ln dash" d="M96,68 L96,346"/>
+  <path class="ln dash" d="M262,68 L262,346"/>
+  <path class="ln dash" d="M480,68 L480,346"/>
+  <path class="ln dash" d="M672,68 L672,346"/>
+  <rect class="app" x="36" y="38" width="120" height="30" rx="8"/>
+  <text class="c" x="96" y="57">Request A</text>
+  <rect class="app" x="202" y="38" width="120" height="30" rx="8"/>
+  <text class="c" x="262" y="57">Request B</text>
+  <rect class="srv" x="406" y="38" width="148" height="30" rx="8"/>
+  <text class="c" x="480" y="57">Event store</text>
+  <rect class="box" x="612" y="38" width="120" height="30" rx="8"/>
+  <text class="c" x="672" y="57">Projection</text>
+  <rect class="box" x="30" y="136" width="132" height="24" rx="8"/>
+  <text class="code" x="96" y="153" text-anchor="middle">SeatsReserved(2)</text>
+  <rect class="box" x="196" y="166" width="132" height="24" rx="8"/>
+  <text class="code" x="262" y="183" text-anchor="middle">SeatsReserved(4)</text>
+  <rect class="bad" x="190" y="286" width="144" height="24" rx="8"/>
+  <text class="c" x="262" y="303">4 &gt; 3 ghế: từ chối</text>
+  <rect class="srv" x="606" y="314" width="132" height="24" rx="8"/>
+  <text class="code" x="672" y="331" text-anchor="middle">còn 3 ghế</text>
+  <path class="ln" d="M96,96 L478,96" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="116" cy="84" r="9"/><text class="nt" x="116" y="88">1</text>
+  <text class="s" x="300" y="90" text-anchor="middle">nạp stream: v7, còn 5 ghế</text>
+  <path class="ln" d="M262,120 L478,120" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="282" cy="108" r="9"/><text class="nt" x="282" y="112">1</text>
+  <path class="ln" d="M96,210 L478,210" marker-end="url(#a)"/>
+  <circle class="n" cx="116" cy="198" r="9"/><text class="nt" x="116" y="202">3</text>
+  <text class="code" x="300" y="204" text-anchor="middle">append, expected = 7</text>
+  <path class="lnr" d="M262,238 L478,238" marker-end="url(#a)"/>
+  <circle class="n" cx="282" cy="226" r="9"/><text class="nt" x="282" y="230">3</text>
+  <path class="ln" d="M262,264 L478,264" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="282" cy="252" r="9"/><text class="nt" x="282" y="256">4</text>
+  <text class="s" x="380" y="258" text-anchor="middle">nạp lại: v8, còn 3</text>
+  <path class="ln" d="M480,300 L670,300" marker-end="url(#a)"/>
+  <circle class="n" cx="500" cy="288" r="9"/><text class="nt" x="500" y="292">5</text>
+  <text class="code" x="580" y="294" text-anchor="middle">v8 SeatsReserved(2)</text>
+  <text class="lgg" x="488" y="214">OK → v8</text>
+  <text class="lr" x="488" y="242">WrongExpectedVersion</text>
+  <circle class="n" cx="20" cy="148" r="9"/><text class="nt" x="20" y="152">2</text>
+  <circle class="n" cx="186" cy="178" r="9"/><text class="nt" x="186" y="182">2</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">1</text><text class="lg" x="42" y="380">Nạp snapshot và event sau nó, nhớ version cuối.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">2</text><text class="lg" x="42" y="400">Aggregate kiểm luật, sinh event; chưa ghi gì.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">3</text><text class="lg" x="42" y="420">Append chỉ ghi khi stream còn ở version đã đọc.</text>
+  <circle class="n" cx="388" cy="376" r="8"/><text class="nt" x="388" y="380">4</text><text class="lg" x="402" y="380">Bị từ chối: nạp lại, kiểm luật lại. B thấy hết ghế.</text>
+  <circle class="n" cx="388" cy="396" r="8"/><text class="nt" x="388" y="400">5</text><text class="lg" x="402" y="400">Projection đọc event mới theo vị trí, ghi read model.</text>
+</svg>

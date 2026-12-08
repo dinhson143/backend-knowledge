@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trên: chia dữ liệu thành training để học tham số, validation để chỉnh hyperparameter và chọn model, test để xác nhận một lần cuối, xoá mẫu trùng sau khi chia; dưới: precision và recall theo ngưỡng quyết định với 4 mẫu dương và 6 mẫu âm trong ví dụ code: ngưỡng 0,25 cho precision 0,667 và recall 1,0; ngưỡng 0,85 cho precision 1,0 và recall 0,5</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="384" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Chia dữ liệu đúng trước, rồi chọn ngưỡng theo hậu quả của hai loại sai.</text>
+  <rect class="app" x="20" y="44" width="400" height="58" rx="8"/>
+  <text class="hc" x="220" y="69">Training</text>
+  <text class="sc" x="220" y="88">model học tham số</text>
+  <rect class="ext" x="424" y="44" width="150" height="58" rx="8"/>
+  <text class="hc" x="499" y="69">Validation</text>
+  <text class="sc" x="499" y="88">chỉnh, chọn model</text>
+  <rect class="srv" x="578" y="44" width="162" height="58" rx="8"/>
+  <text class="hc" x="659" y="69">Test</text>
+  <text class="sc" x="659" y="88">xác nhận một lần cuối</text>
+  <text class="lr" x="20" y="124">Xoá mẫu trùng giữa các tập sau khi chia, nếu không điểm đo cao giả (data leakage).</text>
+  <text class="hl" x="20" y="156">Precision và recall theo ngưỡng (dữ liệu của ví dụ code bên dưới)</text>
+  <text class="sc" x="280" y="352">ngưỡng</text>
+  <text class="lg" x="558" y="194">precision = TP/(TP+FP)</text>
+  <text class="lg" x="558" y="216">recall = TP/(TP+FN)</text>
+  <text class="s" x="520" y="250">ngưỡng 0,25: P 0,667, R 1,0</text>
+  <text class="s" x="520" y="270">ngưỡng 0,85: P 1,0, R 0,5</text>
+  <text class="s" x="520" y="296">Nâng ngưỡng: precision tăng,</text>
+  <text class="s" x="520" y="314">recall giảm.</text>
+  <path d="M70,170 L70,320 L490,320" style="fill:none;stroke:#94a3b8;stroke-width:1.2"/>
+  <path d="M70.0,260.0 L74.2,260.0 L78.4,260.0 L82.6,260.0 L86.8,260.0 L91.0,260.0 L95.2,253.3 L99.4,253.3 L103.6,253.3 L107.8,253.3 L112.0,253.3 L116.2,245.0 L120.4,245.0 L124.6,245.0 L128.8,245.0 L133.0,245.0 L137.2,234.3 L141.4,234.3 L145.6,234.3 L149.8,234.3 L154.0,234.3 L158.2,220.0 L162.4,220.0 L166.6,220.0 L170.8,220.0 L175.0,220.0 L179.2,220.0 L183.4,220.0 L187.6,220.0 L191.8,220.0 L196.0,220.0 L200.2,230.0 L204.4,230.0 L208.6,230.0 L212.8,230.0 L217.0,230.0 L221.2,230.0 L225.4,230.0 L229.6,230.0 L233.8,230.0 L238.0,230.0 L242.2,207.5 L246.4,207.5 L250.6,207.5 L254.8,207.5 L259.0,207.5 L263.2,207.5 L267.4,207.5 L271.6,207.5 L275.8,207.5 L280.0,207.5 L284.2,207.5 L288.4,207.5 L292.6,207.5 L296.8,207.5 L301.0,207.5 L305.2,207.5 L309.4,207.5 L313.6,207.5 L317.8,207.5 L322.0,207.5 L326.2,220.0 L330.4,220.0 L334.6,220.0 L338.8,220.0 L343.0,220.0 L347.2,220.0 L351.4,220.0 L355.6,220.0 L359.8,220.0 L364.0,220.0 L368.2,220.0 L372.4,220.0 L376.6,220.0 L380.8,220.0 L385.0,220.0 L389.2,220.0 L393.4,220.0 L397.6,220.0 L401.8,220.0 L406.0,220.0 L410.2,170.0 L414.4,170.0 L418.6,170.0 L422.8,170.0 L427.0,170.0 L431.2,170.0 L435.4,170.0 L439.6,170.0 L443.8,170.0 L448.0,170.0 L452.2,170.0 L456.4,170.0 L460.6,170.0 L464.8,170.0 L469.0,170.0" style="fill:none;stroke:#1d4ed8;stroke-width:2.4"/>
+  <path d="M70.0,170.0 L74.2,170.0 L78.4,170.0 L82.6,170.0 L86.8,170.0 L91.0,170.0 L95.2,170.0 L99.4,170.0 L103.6,170.0 L107.8,170.0 L112.0,170.0 L116.2,170.0 L120.4,170.0 L124.6,170.0 L128.8,170.0 L133.0,170.0 L137.2,170.0 L141.4,170.0 L145.6,170.0 L149.8,170.0 L154.0,170.0 L158.2,170.0 L162.4,170.0 L166.6,170.0 L170.8,170.0 L175.0,170.0 L179.2,170.0 L183.4,170.0 L187.6,170.0 L191.8,170.0 L196.0,170.0 L200.2,207.5 L204.4,207.5 L208.6,207.5 L212.8,207.5 L217.0,207.5 L221.2,207.5 L225.4,207.5 L229.6,207.5 L233.8,207.5 L238.0,207.5 L242.2,207.5 L246.4,207.5 L250.6,207.5 L254.8,207.5 L259.0,207.5 L263.2,207.5 L267.4,207.5 L271.6,207.5 L275.8,207.5 L280.0,207.5 L284.2,207.5 L288.4,207.5 L292.6,207.5 L296.8,207.5 L301.0,207.5 L305.2,207.5 L309.4,207.5 L313.6,207.5 L317.8,207.5 L322.0,207.5 L326.2,245.0 L330.4,245.0 L334.6,245.0 L338.8,245.0 L343.0,245.0 L347.2,245.0 L351.4,245.0 L355.6,245.0 L359.8,245.0 L364.0,245.0 L368.2,245.0 L372.4,245.0 L376.6,245.0 L380.8,245.0 L385.0,245.0 L389.2,245.0 L393.4,245.0 L397.6,245.0 L401.8,245.0 L406.0,245.0 L410.2,245.0 L414.4,245.0 L418.6,245.0 L422.8,245.0 L427.0,245.0 L431.2,245.0 L435.4,245.0 L439.6,245.0 L443.8,245.0 L448.0,245.0 L452.2,282.5 L456.4,282.5 L460.6,282.5 L464.8,282.5 L469.0,282.5" style="fill:none;stroke:#14a37f;stroke-width:2.4"/>
+  <path class="ln dash" d="M175,170 L175,320"/><text class="sc" x="175" y="336">0,25</text>
+  <path class="ln dash" d="M427,170 L427,320"/><text class="sc" x="427" y="336">0,85</text>
+  <text class="sc" x="70" y="352" style="fill:#94a3b8">0</text>
+  <text class="sc" x="490" y="352" style="fill:#94a3b8">1</text>
+  <text class="sc" x="58" y="174">1</text><text class="sc" x="58" y="324">0</text>
+  <path d="M520,190 L550,190" style="stroke:#1d4ed8;stroke-width:2.4"/><path d="M520,212 L550,212" style="stroke:#14a37f;stroke-width:2.4"/>
+</svg>

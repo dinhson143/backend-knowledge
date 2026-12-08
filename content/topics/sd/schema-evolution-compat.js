@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ thay đổi theo hướng tương thích hai chiều, kiểm bằng công cụ, và để reader bỏ qua điều nó không hiểu.",
     tradeoff: "Schema phình dần vì không xoá được trường ngay, và đổi phá vỡ thật vẫn cần nhiều bước phối hợp.",
   },
+  diagrams: [
+    {
+      src: "content/svg/schema-evolution-compat-rolling.svg",
+      caption: "Khi rolling deploy, consumer cũ đọc message mới (forward) và consumer mới đọc message cũ (backward) trên cùng một topic.",
+      source: "https://avro.apache.org/docs/1.11.1/specification/",
+    },
+  ],
   table: {
     head: ["Định dạng", "Trường nhận diện bằng", "Thêm / xoá trường an toàn thế nào"],
     rows: [
@@ -53,6 +60,30 @@ BK.topic({
       why: "Schema registry hoặc công cụ như `buf breaking` chạy kiểm tra này tự động, nên lỗi lộ ở pull request thay vì ở consumer lúc 3 giờ sáng.",
     },
     "Dữ liệu trong database sống lâu nhất: code mới phải đọc được dòng cũ từ nhiều năm trước.",
+  ],
+  sections: [
+    {
+      title: "Hai phiên bản cùng chạy khi deploy từng phần",
+      flow: true,
+      points: [
+        {
+          t: "**Producer v2 ghi message có trường mới**, và trường đó là tuỳ chọn.",
+          why: "Trường bắt buộc thì message do producer v1 ghi bị reader mới từ chối. Avro bắt trường thêm phải có giá trị mặc định (https://avro.apache.org/docs/1.11.1/specification/).",
+        },
+        {
+          t: "**Consumer v1 đọc message mới** và bỏ qua trường nó không biết: đây là forward compatible.",
+          why: "Consumer v1 chưa được deploy nhưng message v2 đã nằm trong topic. Tolerant Reader chỉ đọc trường cần nên không vỡ khi gặp trường lạ (https://martinfowler.com/bliki/TolerantReader.html).",
+        },
+        {
+          t: "**Consumer v2 đọc message cũ** thiếu trường mới và gán giá trị mặc định: đây là backward compatible.",
+          why: "Message của producer v1 vẫn còn trong topic, và dòng cũ trong database còn sống nhiều năm. Avro dùng giá trị mặc định khi schema writer thiếu trường mà schema reader có (https://avro.apache.org/docs/1.11.1/specification/).",
+        },
+        {
+          t: "**Consumer v1 ghi lại bản ghi** thì phải giữ trường nó không biết.",
+          why: "Đọc vào object chỉ có trường cũ rồi ghi đè cả bản ghi sẽ xoá âm thầm trường mới. Giữ unknown fields hoặc chỉ cập nhật trường cần sửa.",
+        },
+      ],
+    },
   ],
   tips: [
     "Nói rõ ba đường dataflow (database, service call, message) và hỏi bên nào nâng cấp trước.",

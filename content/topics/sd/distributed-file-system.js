@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách metadata khỏi byte: một node nhỏ biết chunk nằm đâu, nhiều máy giữ và chép chunk.",
     tradeoff: "Metadata node là điểm nghẽn và điểm hỏng duy nhất; file nhỏ làm đầy RAM của nó.",
   },
+  diagrams: [
+    {
+      src: "content/svg/distributed-file-system-gfs-write.svg",
+      caption: "Kiến trúc GFS khi ghi một chunk: master chỉ trả metadata và cấp lease, byte đi theo chuỗi chunkserver, primary chốt thứ tự cho mọi replica.",
+      source: "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf",
+    },
+  ],
   sections: [
     {
       title: "Ba vai trò",

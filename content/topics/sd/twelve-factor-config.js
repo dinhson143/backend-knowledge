@@ -14,6 +14,13 @@ BK.topic({
     idea: "Config nằm ngoài code; app đọc khi khởi động từ môi trường chạy nó.",
     tradeoff: "Phải kiểm tra config cung cấp khớp với app mong đợi, và đổi config đôi khi cần khởi động lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/twelve-factor-config-one-build.svg",
+      caption: "Một image chạy ở staging và production: nền tảng gắn config riêng lúc chạy, process stateless giữ dữ liệu ở backing service và ghi log ra stdout.",
+      source: "https://12factor.net/config",
+    },
+  ],
   table: {
     head: ["Cách đưa config vào", "Đổi được khi nào", "Ghi chú"],
     rows: [
@@ -53,6 +60,34 @@ BK.topic({
       why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html). Dựng service mới từ template và ghi owner vào catalog: xem Service Catalog & Golden Path.",
     },
     "**Chassis riêng cho mỗi ngôn ngữ hoặc framework**, cản trở ngôn ngữ mới. Service Template: mã mẫu copy ra, thay thế hoặc đặt trên chassis.",
+  ],
+  sections: [
+    {
+      title: "Một bản build đi tới hai deploy",
+      flow: true,
+      points: [
+        {
+          t: "**Build một lần** thành một image, dùng nguyên cho mọi deploy.",
+          why: "Config đổi theo từng lần deploy còn code thì không; config nằm trong code thì mỗi môi trường phải build lại (https://12factor.net/config).",
+        },
+        {
+          t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap.",
+          why: "Mỗi biến là một núm đặt riêng cho từng deploy, nên thêm deploy mới không phải nhân bản cả bộ config (https://12factor.net/config). Secret dùng Secret, vì ConfigMap không mã hoá (https://kubernetes.io/docs/concepts/configuration/configmap/).",
+        },
+        {
+          t: "**Process đọc config khi khởi động**; đổi env var thì phải khởi động lại.",
+          why: "ConfigMap gắn thành file thì cập nhật dần không cần khởi động lại; dạng env var thì không tự cập nhật (https://kubernetes.io/docs/concepts/configuration/configmap/).",
+        },
+        {
+          t: "**Trạng thái bền nằm ở backing service**, không ở bộ nhớ hay đĩa của process.",
+          why: "Request sau có thể rơi vào process khác, nên session để trong kho như Redis thay vì sticky session (https://12factor.net/processes).",
+        },
+        {
+          t: "**Log ghi ra stdout**, nền tảng thu và gửi tới nơi lưu.",
+          why: "App không tự lo định tuyến hay lưu log; môi trường chạy gửi luồng đó tới file hoặc hệ thống lập chỉ mục (https://12factor.net/logs).",
+        },
+      ],
+    },
   ],
   tips: [
     "Hỏi về secret thì tách ngay: config thường để biến môi trường hoặc ConfigMap, còn secret xem `secrets-management`.",

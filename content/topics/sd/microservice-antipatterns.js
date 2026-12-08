@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gọi tên anti-pattern qua dấu hiệu đo được, rồi sửa ranh giới thay vì thêm hạ tầng.",
     tradeoff: "Sửa ranh giới tốn công hơn thêm cache hay retry, và đôi khi nghĩa là gộp service lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/microservice-antipatterns-call-graph.svg",
+      caption: "Hai cách cắt cùng một hệ: bên trái gọi chéo dày đặc và dùng chung database nên một service chậm kéo cả hệ, bên phải mỗi service có dữ liệu riêng và chủ yếu nói chuyện qua event.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations",
+    },
+  ],
   table: {
     head: ["Anti-pattern", "Dấu hiệu đo được", "Cách sửa"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giao phần vận hành không tạo khác biệt cho nhà cloud, team giữ phần gắn với sản phẩm.",
     tradeoff: "Mất quyền vào host và một số tính năng, phải theo lịch bảo trì và giới hạn của dịch vụ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/managed-vs-self-hosted-responsibility.svg",
+      caption: "Chia việc vận hành database giữa bạn và AWS khi chạy on-premises, tự chạy trên EC2 và dùng Amazon RDS.",
+      source: "https://aws.amazon.com/compliance/shared-responsibility-model/",
+    },
+  ],
   table: {
     head: ["Việc", "On-premises", "Tự chạy trên EC2", "Amazon RDS"],
     rows: [

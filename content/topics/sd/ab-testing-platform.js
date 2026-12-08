@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chạy hai bản cùng lúc trên hai nhóm user ngẫu nhiên, hai nhóm chỉ khác nhau đúng một thay đổi.",
     tradeoff: "Cần đủ traffic và thời gian; làm sai quy trình vẫn ra kết quả trông có ý nghĩa thống kê.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ab-testing-platform-lifecycle.svg",
+      caption: "Sáu bước của một thử nghiệm A/B: chốt metric, gán bucket bằng hash, ghi exposure, kiểm SRM trước, kiểm định metric, rồi quyết định và ghi lại.",
+      source: "https://docs.growthbook.io/lib/build-your-own",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một thử nghiệm",

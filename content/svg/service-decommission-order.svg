@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 444" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Gỡ service reports-v1 theo thứ tự: gắn header Sunset vào mọi response, tìm hết consumer gồm cả job cuối tháng và consumer group, chuyển họ đi và đo request về 0, ngừng traffic bằng 410 Gone và scale về 0 nhưng giữ artifact, xoá DNS và route trước khi xoá tài nguyên chúng trỏ tới, dọn dữ liệu và hạ tầng theo retention, cuối cùng thu hồi quyền và dọn catalog</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="442" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Gỡ reports-v1 ngược thứ tự lúc dựng: consumer trước, quyền sau cùng.</text>
+  <rect class="grp" x="16" y="44" width="226" height="270" rx="12"/>
+  <text class="hl" x="28" y="64">Consumer</text>
+  <rect class="grp" x="518" y="44" width="226" height="270" rx="12"/>
+  <text class="hl" x="530" y="64">Dữ liệu và hạ tầng</text>
+  <rect class="app" x="28" y="76" width="202" height="44" rx="8"/>
+  <text class="c" x="129" y="94">Order (gọi API)</text>
+  <text class="sc" x="129" y="113">thấy trong trace</text>
+  <rect class="bad" x="28" y="132" width="202" height="44" rx="8"/>
+  <text class="c" x="129" y="150">Job đối soát cuối tháng</text>
+  <text class="sc" x="129" y="169">dễ sót: chạy mỗi tháng</text>
+  <rect class="app" x="28" y="188" width="202" height="44" rx="8"/>
+  <text class="c" x="129" y="206">Consumer group</text>
+  <text class="sc" x="129" y="225">đọc event reports-v1 phát</text>
+  <rect class="ext" x="290" y="52" width="180" height="58" rx="8"/>
+  <text class="hc" x="380" y="77">DNS và route</text>
+  <text class="code" x="380" y="96" text-anchor="middle">reports.example.com</text>
+  <rect class="srv" x="290" y="150" width="180" height="74" rx="8"/>
+  <text class="hc" x="380" y="174">reports-v1</text>
+  <text class="code" x="380" y="193" text-anchor="middle">Sunset: &lt;date&gt;</text>
+  <text class="code" x="380" y="210" text-anchor="middle">410 Gone</text>
+  <rect class="box" x="290" y="262" width="180" height="52" rx="8"/>
+  <text class="hc" x="380" y="284">Quyền, catalog</text>
+  <text class="sc" x="380" y="303">role, key, secret, alert</text>
+  <rect class="box" x="530" y="76" width="202" height="156" rx="8"/>
+  <text class="hc" x="631" y="96">Giữ theo retention</text>
+  <text class="sc" x="631" y="115">rồi xoá:</text>
+  <text class="sc" x="631" y="132">compute, bucket, topic,</text>
+  <text class="sc" x="631" y="149">cron job, snapshot</text>
+  <path class="ln" d="M230,98 L288,170" marker-end="url(#a)"/>
+  <circle class="n" cx="262" cy="118" r="9"/><text class="nt" x="262" y="122">1</text>
+  <path class="ln" d="M230,154 L288,186" marker-end="url(#a)"/>
+  <path class="ln" d="M230,210 L288,204" marker-end="url(#a)"/>
+  <path class="ln" d="M380,110 L380,148" marker-end="url(#a)"/>
+  <circle class="n" cx="394" cy="130" r="9"/><text class="nt" x="394" y="134">5</text>
+  <path class="ln" d="M470,187 L528,154" marker-end="url(#a)"/>
+  <circle class="n" cx="500" cy="160" r="9"/><text class="nt" x="500" y="164">6</text>
+  <path class="ln" d="M380,224 L380,260" marker-end="url(#a)"/>
+  <circle class="n" cx="394" cy="242" r="9"/><text class="nt" x="394" y="246">7</text>
+  <text class="s" x="44" y="262">đo request theo caller</text>
+  <text class="s" x="44" y="280">về 0 qua trọn chu kỳ</text>
+  <text class="lr" x="530" y="262">Xoá ở đây trước bước 5: CNAME</text>
+  <text class="lr" x="530" y="280">trỏ vào chỗ trống, bị chiếm</text>
+  <circle class="n" cx="120" cy="56" r="9"/><text class="nt" x="120" y="60">2</text>
+  <circle class="n" cx="28" cy="258" r="9"/><text class="nt" x="28" y="262">3</text>
+  <circle class="n" cx="292" cy="152" r="9"/><text class="nt" x="292" y="156">4</text>
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">1</text><text class="lg" x="42" y="354">Công bố ngày ngừng, gắn Sunset vào mọi response.</text>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">2</text><text class="lg" x="42" y="374">Tìm consumer: trace, access log, group, log cloud.</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">3</text><text class="lg" x="42" y="394">Chuyển consumer, đo về 0 qua một chu kỳ nghiệp vụ.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">4</text><text class="lg" x="42" y="414">Trả 410 Gone, scale về 0, vẫn giữ artifact.</text>
+  <circle class="n" cx="388" cy="350" r="8"/><text class="nt" x="388" y="354">5</text><text class="lg" x="402" y="354">Xoá DNS và route trước thứ chúng trỏ tới.</text>
+  <circle class="n" cx="388" cy="370" r="8"/><text class="nt" x="388" y="374">6</text><text class="lg" x="402" y="374">Giữ bản cần lưu, rồi xoá compute, bucket, cron…</text>
+  <circle class="n" cx="388" cy="390" r="8"/><text class="nt" x="388" y="394">7</text><text class="lg" x="402" y="394">Thu hồi role, key, secret; xoá alert, mục catalog.</text>
+</svg>

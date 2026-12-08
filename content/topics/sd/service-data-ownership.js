@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn chủ cho từng bảng, chỉ chủ được ghi, rồi chuyển mọi lối đọc từ ngoài sang API hoặc event.",
     tradeoff: "Mất JOIN, khoá ngoại và transaction ACID xuyên bảng; phải chấp nhận eventual consistency và tự viết phần thay thế.",
   },
+  diagrams: [
+    {
+      src: "content/svg/service-data-ownership-split.svg",
+      caption: "Tách bảng orders: trước, ba service cùng chạm một database; sau, Order là chủ duy nhất, Billing ghi qua API, Shipping giữ bản sao dựng từ event.",
+      source: "https://microservices.io/patterns/data/database-per-service.html",
+    },
+  ],
   table: {
     head: ["Mức cách ly", "Mỗi service có", "Hợp khi"],
     rows: [

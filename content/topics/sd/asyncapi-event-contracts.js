@@ -14,6 +14,13 @@ BK.topic({
     idea: "Producer giữ một file AsyncAPI trong repo; CI kiểm nó, so với bản cũ và sinh tài liệu từ nó.",
     tradeoff: "File phải sửa cùng code, không thì tài liệu nói một đằng, event thật gửi một nẻo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/asyncapi-event-contracts-pipeline.svg",
+      caption: "File AsyncAPI nằm cạnh code producer; CI validate, diff với main rồi sinh tài liệu, để consumer biết channel và message mà không cần đọc code.",
+      source: "https://www.asyncapi.com/docs/tools/cli/usage",
+    },
+  ],
   table: {
     head: ["Phần", "Mô tả gì", "Ghi chú"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bật riêng Order với database thật, còn Inventory và Payment là stub HTTP trả response đã định sẵn.",
     tradeoff: "Stub chỉ đúng khi khớp service thật; phải có contract test, và vài lỗi chỉ lộ khi chạy chung.",
   },
+  diagrams: [
+    {
+      src: "content/svg/microservice-testing-component.svg",
+      caption: "Component test cho Order: database và broker thật trong container, Inventory và Payment là stub WireMock, test gọi API rồi kiểm response, dữ liệu, event và request gửi tới stub.",
+      source: "https://testcontainers.com/guides/introducing-testcontainers/",
+    },
+  ],
   table: {
     head: ["Tầng", "Phạm vi", "Service khác là gì", "Bắt lỗi gì"],
     rows: [

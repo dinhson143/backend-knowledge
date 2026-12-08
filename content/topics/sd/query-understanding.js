@@ -14,6 +14,13 @@ BK.topic({
     idea: "Sửa và mở rộng query trước khi tìm, và phân tích query cùng tài liệu theo những luật khớp nhau.",
     tradeoff: "Mở rộng nhiều thì tìm được nhiều hơn nhưng lẫn kết quả sai; mỗi luật mới phải đo lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/query-understanding-pipeline.svg",
+      caption: "Năm bước của một query trước khi tìm, mỗi bước kèm ví dụ: chuẩn hoá, tách token, sửa chính tả, mở rộng synonym, tìm trên field giữ dấu và field không dấu.",
+      source: "https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter",
+    },
+  ],
   sections: [
     {
       title: "Đường đi của một query",

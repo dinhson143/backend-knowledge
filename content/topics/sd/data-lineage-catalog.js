@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi job tự báo đã đọc và ghi dataset nào; ghép lại thành đồ thị rồi đi xuôi từ cột cần đổi.",
     tradeoff: "Đồ thị chỉ đủ khi mọi công cụ phát event; job không tích hợp để lại khoảng trống không ai thấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-lineage-catalog-openlineage.svg",
+      caption: "Job phát event OpenLineage cho mỗi lần chạy, Marquez ghép job và dataset thành đồ thị, rồi đi xuôi từ một cột để biết những gì bị ảnh hưởng khi đổi schema.",
+      source: "https://openlineage.io/docs/spec/run-cycle",
+    },
+  ],
   sections: [
     {
       title: "Mô hình của OpenLineage",

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cây metadata của bảng Iceberg db.events và một commit: writer ghi data file Parquet mới d3 và d4, ghi manifest m2 liệt kê chúng kèm thống kê cột, ghi manifest list snap-2 gom m1 cũ và m2 mới, ghi metadata file v3 trỏ tới snapshot mới, rồi catalog đổi nguyên tử con trỏ từ v2 sang v3; reader trước commit vẫn đọc trọn phiên bản v2</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Bảng là cây file; commit chỉ đổi một con trỏ ở catalog. Bốn bước đầu chỉ ghi file mới.</text>
+  <rect class="ext" x="380" y="50" width="200" height="40" rx="8"/>
+  <text class="codec" x="480" y="74">db.events → v3</text>
+  <rect class="box" x="190" y="126" width="170" height="40" rx="8"/>
+  <text class="codec" x="275" y="150">v2.metadata.json</text>
+  <rect class="srv" x="470" y="126" width="200" height="40" rx="8"/>
+  <text class="codec" x="570" y="150">v3.metadata.json</text>
+  <rect class="box" x="190" y="202" width="170" height="40" rx="8"/>
+  <text class="codec" x="275" y="226">snap-1</text>
+  <rect class="srv" x="470" y="202" width="200" height="40" rx="8"/>
+  <text class="codec" x="570" y="226">snap-2</text>
+  <rect class="box" x="190" y="278" width="170" height="40" rx="8"/>
+  <text class="codec" x="275" y="302">manifest m1</text>
+  <rect class="srv" x="470" y="278" width="200" height="40" rx="8"/>
+  <text class="codec" x="570" y="302">manifest m2</text>
+  <rect class="box" x="180" y="354" width="88" height="40" rx="8"/>
+  <text class="codec" x="224" y="378">d1.parquet</text>
+  <rect class="box" x="280" y="354" width="88" height="40" rx="8"/>
+  <text class="codec" x="324" y="378">d2.parquet</text>
+  <rect class="srv" x="470" y="354" width="95" height="40" rx="8"/>
+  <text class="codec" x="517.5" y="378">d3.parquet</text>
+  <rect class="srv" x="575" y="354" width="95" height="40" rx="8"/>
+  <text class="codec" x="622.5" y="378">d4.parquet</text>
+  <path class="lnr dash" d="M440,90 L300,124" marker-end="url(#a)"/>
+  <text class="lr" x="262" y="104">trước commit</text>
+  <path class="lng" d="M540,90 L560,124" marker-end="url(#a)"/>
+  <circle class="n" cx="566" cy="106" r="9"/><text class="nt" x="566" y="110">5</text>
+  <path class="ln" d="M275,166 L275,200" marker-end="url(#a)"/>
+  <path class="ln" d="M570,166 L570,200" marker-end="url(#a)"/>
+  <circle class="n" cx="586" cy="183" r="9"/><text class="nt" x="586" y="187">4</text>
+  <path class="ln" d="M275,242 L275,276" marker-end="url(#a)"/>
+  <path class="ln" d="M530,242 L340,276" marker-end="url(#a)"/>
+  <path class="ln" d="M600,242 L600,276" marker-end="url(#a)"/>
+  <circle class="n" cx="616" cy="259" r="9"/><text class="nt" x="616" y="263">3</text>
+  <path class="ln" d="M240,318 L224,352" marker-end="url(#a)"/>
+  <path class="ln" d="M310,318 L324,352" marker-end="url(#a)"/>
+  <path class="ln" d="M530,318 L517,352" marker-end="url(#a)"/>
+  <path class="ln" d="M610,318 L622,352" marker-end="url(#a)"/>
+  <circle class="n" cx="636" cy="335" r="9"/><text class="nt" x="636" y="339">2</text>
+  <text class="hl" x="20" y="75">Catalog</text>
+  <text class="hl" x="20" y="151">Metadata file</text>
+  <text class="hl" x="20" y="227">Manifest list</text>
+  <text class="hl" x="20" y="303">Manifest</text>
+  <text class="hl" x="20" y="379">Data file</text>
+  <text class="s" x="692" y="150">schema,</text>
+  <text class="s" x="692" y="166">snapshot</text>
+  <text class="s" x="692" y="302">min, max</text>
+  <text class="s" x="692" y="318">mỗi cột</text>
+  <text class="s" x="395" y="268">dùng lại m1</text>
+  <circle class="n" cx="680" cy="374" r="9"/><text class="nt" x="680" y="378">1</text>
+  <line x1="20" y1="410" x2="740" y2="410" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">1</text><text class="lg" x="42" y="434">Ghi data file Parquet mới; chưa ai trỏ tới chúng.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">2</text><text class="lg" x="42" y="454">Ghi manifest: đường dẫn file kèm thống kê cột.</text>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">3</text><text class="lg" x="42" y="474">Ghi manifest list: gom manifest cũ và mới.</text>
+  <circle class="n" cx="388" cy="430" r="8"/><text class="nt" x="388" y="434">4</text><text class="lg" x="402" y="434">Ghi metadata file mới trỏ tới snapshot mới.</text>
+  <circle class="n" cx="388" cy="450" r="8"/><text class="nt" x="388" y="454">5</text><text class="lg" x="402" y="454">Catalog đổi con trỏ nguyên tử; thua thì làm lại.</text>
+</svg>

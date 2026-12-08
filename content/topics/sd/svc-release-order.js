@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia một thay đổi hợp đồng thành nhiều release, mỗi release tương thích với bản liền trước của bên kia.",
     tradeoff: "Một thay đổi thành ba, bốn lần deploy cách nhau, và phải giữ code cũ tới khi đo được không còn ai dùng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/svc-release-order-expand-contract.svg",
+      caption: "Một thay đổi hợp đồng thành năm bước qua ba release: expand ở provider, consumer deploy sau flag, bật flag dần, đo về 0, rồi contract ở release riêng.",
+      source: "https://martinfowler.com/bliki/ParallelChange.html",
+    },
+  ],
   table: {
     head: ["Thay đổi", "Deploy trước", "Điều kiện để bước sau đi tiếp"],
     rows: [

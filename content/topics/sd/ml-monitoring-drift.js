@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi lại input và dự đoán, so phân phối với baseline theo lịch, cảnh báo khi khoảng cách vượt ngưỡng.",
     tradeoff: "Ngưỡng chặt gây báo động giả, ngưỡng lỏng bỏ sót; và drift chưa chắc làm model tệ đi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ml-monitoring-drift-loop.svg",
+      caption: "Vòng giám sát chạy song song đường serve: ghi input và dự đoán, dựng baseline từ tập train, so theo lịch, cảnh báo kèm feature lệch, rồi điều tra trước khi retrain.",
+      source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+    },
+  ],
   table: {
     head: ["Giám sát", "So với", "Cần label", "Bắt được gì"],
     rows: [

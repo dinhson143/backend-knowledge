@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom lời gọi theo tick bằng DataLoader, chấm điểm query trước khi chạy, và giám sát lỗi theo `errors` trong body.",
     tradeoff: "Server phải tự làm batching, cost analysis, cache và giám sát mà REST được HTTP với CDN lo sẵn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/graphql-production-dataloader.svg",
+      caption: "DataLoader biến 1 + N câu SQL thành một batch: resolver xin key, hết tick chạy một câu IN, map lại theo thứ tự key, key trùng lấy từ cache của request.",
+      source: "https://github.com/graphql/dataloader",
+    },
+  ],
   sections: [
     {
       title: "DataLoader gom N+1 thành một batch",

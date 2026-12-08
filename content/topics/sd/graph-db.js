@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu mối quan hệ cùng node mà nó nối, rồi viết truy vấn bằng mẫu đồ thị.",
     tradeoff: "Ghi chỉ đi qua một writer nên mở rộng ghi khó hơn mở rộng đọc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/graph-db-model-cluster.svg",
+      caption: "Property graph với truy vấn Cypher nhiều bậc, và cụm Neo4j: một leader nhận ghi, commit khi đa số primary xác nhận, secondary chỉ thêm khả năng đọc.",
+      source: "https://neo4j.com/docs/operations-manual/current/clustering/introduction/",
+    },
+  ],
   table: {
     head: ["", "SQL (join, `WITH RECURSIVE`)", "Graph database"],
     rows: [
@@ -54,6 +61,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một lệnh ghi trong cụm Neo4j",
+      flow: true,
+      points: [
+        {
+          t: "**Lệnh ghi tới leader** — mỗi database có đúng một primary được bầu làm leader nhận ghi.",
+          why: "Một writer giữ thứ tự ghi đơn giản, nhưng cũng là trần của throughput ghi (https://neo4j.com/docs/operations-manual/current/clustering/introduction/).",
+        },
+        {
+          t: "**Leader gửi giao dịch** tới các primary còn lại.",
+          why: "Thêm primary làm ghi chậm hơn vì leader phải liên lạc với nhiều server hơn; tối đa 11 primary (https://neo4j.com/docs/operations-manual/current/clustering/introduction/).",
+        },
+        {
+          t: "**Đa số primary xác nhận** thì giao dịch được commit.",
+          why: "Chịu được F primary hỏng cần M = 2F + 1 primary; mất đa số thì không commit được lệnh ghi nào (https://neo4j.com/docs/operations-manual/current/clustering/introduction/).",
+        },
+        {
+          t: "**Secondary kéo log giao dịch** bất đồng bộ và phục vụ đọc.",
+          why: "Secondary không tham gia commit nên có thể tụt hậu; tối đa 20 secondary mỗi database. Thêm secondary tăng đọc, không tăng ghi.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: cùng một ý, hai ngôn ngữ",
       code: {

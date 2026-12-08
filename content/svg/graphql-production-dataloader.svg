@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 354" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">DataLoader trong một request GraphQL: query posts kèm author trả ba post có authorId 7, 9, 7; không có DataLoader thì chạy 1 cộng 3 câu SQL; có DataLoader thì ba resolver gọi load, hết tick DataLoader gọi batch một lần với WHERE id IN 7 và 9, database trả lệch thứ tự nên phải map lại theo key, key 7 lặp lại dùng cache trong request</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="352" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Query posts { author } trả 3 post có authorId 7, 9, 7.</text>
+  <rect class="grp" x="16" y="40" width="234" height="246" rx="12"/>
+  <text class="hl" x="28" y="60">Không DataLoader</text>
+  <rect class="grp" x="262" y="40" width="482" height="246" rx="12"/>
+  <text class="hl" x="274" y="60">Có DataLoader (loader mới cho mỗi request)</text>
+  <rect class="app" x="274" y="70" width="150" height="44" rx="8"/>
+  <text class="c" x="349" y="88">Post 1 · author</text>
+  <text class="code" x="349" y="107" text-anchor="middle">load(7)</text>
+  <rect class="app" x="274" y="122" width="150" height="44" rx="8"/>
+  <text class="c" x="349" y="140">Post 2 · author</text>
+  <text class="code" x="349" y="159" text-anchor="middle">load(9)</text>
+  <rect class="app" x="274" y="174" width="150" height="44" rx="8"/>
+  <text class="c" x="349" y="192">Post 3 · author</text>
+  <text class="code" x="349" y="211" text-anchor="middle">load(7)</text>
+  <rect class="srv" x="462" y="70" width="112" height="148" rx="8"/>
+  <text class="hc" x="518" y="123">DataLoader</text>
+  <text class="sc" x="518" y="142">gom key</text>
+  <text class="sc" x="518" y="159">trong một tick</text>
+  <text class="code" x="518" y="176" text-anchor="middle">[7, 9]</text>
+  <rect class="box" x="618" y="70" width="116" height="80" rx="8"/>
+  <text class="hc" x="676" y="97">Database</text>
+  <text class="code" x="676" y="116" text-anchor="middle">id IN (7, 9)</text>
+  <text class="sc" x="676" y="133">trả: 9, 7</text>
+  <path class="ln" d="M424,92 L460,92" marker-end="url(#a)"/>
+  <circle class="n" cx="442" cy="80" r="9"/><text class="nt" x="442" y="84">1</text>
+  <path class="ln" d="M424,144 L460,144" marker-end="url(#a)"/>
+  <path class="ln dash" d="M424,196 L460,196" marker-end="url(#a)"/>
+  <circle class="n" cx="442" cy="184" r="9"/><text class="nt" x="442" y="188">4</text>
+  <path class="ln" d="M574,96 L616,96" marker-end="url(#a)"/>
+  <circle class="n" cx="596" cy="84" r="9"/><text class="nt" x="596" y="88">2</text>
+  <path class="ln dash" d="M618,130 L576,130" marker-end="url(#a)"/>
+  <circle class="n" cx="596" cy="144" r="9"/><text class="nt" x="596" y="148">3</text>
+  <text class="code" x="28" y="84">SELECT … posts</text>
+  <text class="code" x="28" y="108">SELECT … id = 7</text>
+  <text class="code" x="28" y="132">SELECT … id = 9</text>
+  <text class="code" x="28" y="156">SELECT … id = 7</text>
+  <text class="lr" x="28" y="196">1 + N = 4 câu SQL,</text>
+  <text class="lr" x="28" y="214">N tăng theo số post.</text>
+  <text class="s" x="618" y="176">map lại theo key</text>
+  <text class="code" x="618" y="194">→ [a7, a9]</text>
+  <text class="lgg" x="274" y="262">2 câu SQL (posts + một batch) thay vì 4, dù có bao nhiêu post.</text>
+  <line x1="20" y1="300" x2="740" y2="300" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="320" r="8"/><text class="nt" x="28" y="324">1</text><text class="lg" x="42" y="324">Mỗi resolver gọi load(id), nhận Promise, chưa query.</text>
+  <circle class="n" cx="28" cy="340" r="8"/><text class="nt" x="28" y="344">2</text><text class="lg" x="42" y="344">Hết tick, batch function chạy một lần với mọi key.</text>
+  <circle class="n" cx="388" cy="320" r="8"/><text class="nt" x="388" y="324">3</text><text class="lg" x="402" y="324">DB trả lệch thứ tự: map lại đúng thứ tự key.</text>
+  <circle class="n" cx="388" cy="340" r="8"/><text class="nt" x="388" y="344">4</text><text class="lg" x="402" y="344">Key 7 lặp lại lấy từ cache của request này.</text>
+</svg>

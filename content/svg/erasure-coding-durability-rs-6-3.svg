@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Erasure coding RS 6+3: object chia thành 6 mảnh data d1 đến d6, encoder Reed-Solomon tính 3 mảnh parity p1 đến p3, chín mảnh nằm trên chín host khác nhau; host 4 chết thì đọc 6 mảnh bất kỳ còn lại, decode để dựng lại d4 và ghi lên host mới; tốn 1,5 lần dung lượng so với 3 lần của replication và chịu mất 3 mảnh bất kỳ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">RS 6+3 (policy mặc định của HDFS là RS-6-3-1024k): 9 mảnh, cần 6 bất kỳ.</text>
+  <path class="ln dash" d="M56,268 L330,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M136,268 L342,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M216,268 L354,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M376,268 L378,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M456,268 L390,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M536,268 L402,298" marker-end="url(#a)"/>
+  <rect class="app" x="20" y="58" width="120" height="66" rx="8"/>
+  <text class="hc" x="80" y="87">Object</text>
+  <text class="sc" x="80" y="106">ghi một lần</text>
+  <rect class="box" x="180" y="58" width="50" height="30" rx="8"/>
+  <text class="codec" x="205" y="77">d1</text>
+  <rect class="box" x="238" y="58" width="50" height="30" rx="8"/>
+  <text class="codec" x="263" y="77">d2</text>
+  <rect class="box" x="296" y="58" width="50" height="30" rx="8"/>
+  <text class="codec" x="321" y="77">d3</text>
+  <rect class="box" x="354" y="58" width="50" height="30" rx="8"/>
+  <text class="codec" x="379" y="77">d4</text>
+  <rect class="box" x="412" y="58" width="50" height="30" rx="8"/>
+  <text class="codec" x="437" y="77">d5</text>
+  <rect class="box" x="470" y="58" width="50" height="30" rx="8"/>
+  <text class="codec" x="495" y="77">d6</text>
+  <rect class="grp" x="180" y="104" width="340" height="26" rx="8"/>
+  <text class="sc" x="350" y="121">Reed-Solomon encoder</text>
+  <rect class="ext" x="180" y="146" width="50" height="30" rx="8"/>
+  <text class="codec" x="205" y="165">p1</text>
+  <rect class="ext" x="238" y="146" width="50" height="30" rx="8"/>
+  <text class="codec" x="263" y="165">p2</text>
+  <rect class="ext" x="296" y="146" width="50" height="30" rx="8"/>
+  <text class="codec" x="321" y="165">p3</text>
+  <rect class="box" x="20" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="56" y="241">host 1</text>
+  <text class="code" x="56" y="260" text-anchor="middle">d1</text>
+  <rect class="box" x="100" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="136" y="241">host 2</text>
+  <text class="code" x="136" y="260" text-anchor="middle">d2</text>
+  <rect class="box" x="180" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="216" y="241">host 3</text>
+  <text class="code" x="216" y="260" text-anchor="middle">d3</text>
+  <rect class="bad" x="260" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="296" y="241">host 4</text>
+  <text class="code" x="296" y="260" text-anchor="middle">d4</text>
+  <rect class="box" x="340" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="376" y="241">host 5</text>
+  <text class="code" x="376" y="260" text-anchor="middle">d5</text>
+  <rect class="box" x="420" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="456" y="241">host 6</text>
+  <text class="code" x="456" y="260" text-anchor="middle">d6</text>
+  <rect class="ext" x="500" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="536" y="241">host 7</text>
+  <text class="code" x="536" y="260" text-anchor="middle">p1</text>
+  <rect class="ext" x="580" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="616" y="241">host 8</text>
+  <text class="code" x="616" y="260" text-anchor="middle">p2</text>
+  <rect class="ext" x="660" y="222" width="72" height="46" rx="8"/>
+  <text class="c" x="696" y="241">host 9</text>
+  <text class="code" x="696" y="260" text-anchor="middle">p3</text>
+  <rect class="srv" x="236" y="300" width="270" height="46" rx="8"/>
+  <text class="hc" x="371" y="319">Dựng lại d4</text>
+  <text class="sc" x="371" y="338">đọc 6 mảnh còn lại, decode</text>
+  <rect class="box" x="600" y="300" width="140" height="46" rx="8"/>
+  <text class="c" x="670" y="319">host 10</text>
+  <text class="code" x="670" y="338" text-anchor="middle">d4</text>
+  <path class="ln" d="M140,74 L178,74" marker-end="url(#a)"/>
+  <circle class="n" cx="159" cy="60" r="9"/><text class="nt" x="159" y="64">1</text>
+  <path class="ln" d="M350,88 L350,102" marker-end="url(#a)"/>
+  <path class="ln" d="M260,130 L260,144" marker-end="url(#a)"/>
+  <circle class="n" cx="276" cy="137" r="9"/><text class="nt" x="276" y="141">2</text>
+  <path class="ln" d="M410,180 L410,218" marker-end="url(#a)"/>
+  <circle class="n" cx="426" cy="200" r="9"/><text class="nt" x="426" y="204">3</text>
+  <path class="ln" d="M506,323 L598,323" marker-end="url(#a)"/>
+  <circle class="n" cx="552" cy="311" r="9"/><text class="nt" x="552" y="315">4</text>
+  <text class="hl" x="548" y="66">Dung lượng đĩa</text>
+  <text class="lg" x="548" y="88">Replication 3 bản: 3×</text>
+  <text class="s" x="548" y="106">mất 2 bản vẫn còn</text>
+  <text class="lgg" x="548" y="132">RS 6+3: (6+3)/6 = 1,5×</text>
+  <text class="s" x="548" y="150">mất 3 mảnh bất kỳ vẫn còn</text>
+  <text class="s" x="440" y="204">mỗi mảnh một failure domain</text>
+  <text class="lr" x="20" y="296">host 4 chết</text>
+  <path class="lnr" d="M290,214 L306,230 M306,214 L290,230" style="stroke-width:2.6"/>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text><text class="lg" x="42" y="386">Chia object thành k = 6 mảnh data.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text><text class="lg" x="42" y="406">Encoder tính m = 3 mảnh parity từ 6 mảnh data.</text>
+  <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">3</text><text class="lg" x="402" y="386">Rải 9 mảnh lên 9 host hoặc rack khác nhau.</text>
+  <circle class="n" cx="388" cy="402" r="8"/><text class="nt" x="388" y="406">4</text><text class="lg" x="402" y="406">Chạy nền: kiểm checksum, dựng lại mảnh hỏng.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Shard chỉ trả ứng viên nhẹ gồm id và điểm; coordinator gộp, cắt đúng trang, rồi mới lấy nội dung.",
     tradeoff: "Mọi query chạm mọi shard, và chi phí gộp tăng theo `from + size` nhân số shard.",
   },
+  diagrams: [
+    {
+      src: "content/svg/search-distributed-query-then-fetch.svg",
+      caption: "Query then fetch trên ba shard: mỗi shard trả top k nhẹ gồm id và điểm, coordinator gộp và cắt trang, rồi chỉ fetch nội dung từ shard giữ kết quả thắng.",
+      source: "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results",
+    },
+  ],
   sections: [
     {
       title: "Một search đi qua coordinator",

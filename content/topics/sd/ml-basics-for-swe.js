@@ -13,6 +13,13 @@ BK.topic({
     idea: "Tách dữ liệu thành train, validation, test, và đo bằng metric hợp với bài toán.",
     tradeoff: "Metric offline dễ đo nhưng không chắc khớp tác động thật; metric online đúng hơn nhưng chậm và tốn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ml-basics-for-swe-split-threshold.svg",
+      caption: "Ba tập dữ liệu và vai trò của từng tập, cùng đường precision và recall theo ngưỡng tính từ đúng dữ liệu của ví dụ code.",
+      source: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+    },
+  ],
   table: {
     head: ["Tập dữ liệu", "Dùng để", "Lưu ý"],
     rows: [

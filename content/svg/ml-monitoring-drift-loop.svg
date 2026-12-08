@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng giám sát một model chạy song song đường serve: endpoint ghi lại input và dự đoán bằng data capture có lấy mẫu; job baseline tính thống kê và ràng buộc từ tập train; job theo lịch so phân phối mới với baseline bằng khoảng cách như Jensen-Shannon, ngưỡng mặc định 0,3 ở Vertex AI; violation đi vào cảnh báo kèm feature lệch; người trực điều tra rồi sửa pipeline nếu là skew hoặc retrain nếu dữ liệu thật đã đổi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="444" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Model chống gian lận vẫn trả 200 OK, latency đẹp. Chỉ vòng giám sát này thấy input đã đổi.</text>
+  <rect class="app" x="20" y="56" width="140" height="60" rx="8"/>
+  <text class="hc" x="90" y="82">Client</text>
+  <text class="sc" x="90" y="101">giao dịch</text>
+  <rect class="srv" x="220" y="56" width="160" height="60" rx="8"/>
+  <text class="hc" x="300" y="82">Endpoint model</text>
+  <text class="sc" x="300" y="101">trả dự đoán</text>
+  <rect class="box" x="220" y="164" width="160" height="66" rx="8"/>
+  <text class="hc" x="300" y="184">Data capture</text>
+  <text class="sc" x="300" y="203">input + dự đoán</text>
+  <text class="sc" x="300" y="220">lấy mẫu</text>
+  <rect class="box" x="440" y="56" width="140" height="60" rx="8"/>
+  <text class="hc" x="510" y="82">Tập train</text>
+  <text class="sc" x="510" y="101">dữ liệu đã học</text>
+  <rect class="box" x="620" y="56" width="120" height="60" rx="8"/>
+  <text class="hc" x="680" y="73">Baseline</text>
+  <text class="sc" x="680" y="92">thống kê,</text>
+  <text class="sc" x="680" y="109">ràng buộc</text>
+  <rect class="ext" x="440" y="164" width="300" height="66" rx="8"/>
+  <text class="hc" x="590" y="184">Job so theo lịch</text>
+  <text class="sc" x="590" y="203">Jensen-Shannon (số), L-infinity (category)</text>
+  <text class="sc" x="590" y="220">mặc định ngưỡng 0,3 mỗi feature (Vertex AI)</text>
+  <rect class="bad" x="440" y="270" width="300" height="56" rx="8"/>
+  <text class="hc" x="590" y="294">Cảnh báo</text>
+  <text class="sc" x="590" y="313">violation: amount vượt ngưỡng</text>
+  <rect class="srv" x="20" y="270" width="360" height="56" rx="8"/>
+  <text class="hc" x="200" y="294">Điều tra rồi hành động</text>
+  <text class="sc" x="200" y="313">skew: sửa pipeline · drift thật: retrain</text>
+  <path class="ln" d="M160,86 L218,86" marker-end="url(#a)"/>
+  <path class="ln" d="M300,116 L300,162" marker-end="url(#a)"/>
+  <circle class="n" cx="314" cy="140" r="9"/><text class="nt" x="314" y="144">1</text>
+  <path class="ln" d="M580,86 L618,86" marker-end="url(#a)"/>
+  <circle class="n" cx="599" cy="72" r="9"/><text class="nt" x="599" y="76">2</text>
+  <path class="ln" d="M680,116 L680,162" marker-end="url(#a)"/>
+  <path class="ln" d="M380,197 L438,197" marker-end="url(#a)"/>
+  <circle class="n" cx="409" cy="185" r="9"/><text class="nt" x="409" y="189">3</text>
+  <path class="ln" d="M590,230 L590,268" marker-end="url(#a)"/>
+  <circle class="n" cx="604" cy="249" r="9"/><text class="nt" x="604" y="253">4</text>
+  <path class="ln" d="M440,298 L382,298" marker-end="url(#a)"/>
+  <circle class="n" cx="411" cy="286" r="9"/><text class="nt" x="411" y="290">5</text>
+  <text class="s" x="20" y="152">Đường serve vẫn</text>
+  <text class="s" x="20" y="170">chạy bình thường;</text>
+  <text class="s" x="20" y="188">giám sát đi song song.</text>
+  <text class="s" x="20" y="352">Drift chỉ nhìn input. Chất lượng thật cần label, thường đến trễ (gian lận chỉ biết khi có chargeback).</text>
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text><text class="lg" x="42" y="390">Endpoint ghi input và dự đoán, có thể lấy mẫu.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">2</text><text class="lg" x="42" y="410">Tính baseline: thống kê, ràng buộc từ tập train.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text><text class="lg" x="42" y="430">Job định kỳ đo khoảng cách phân phối với baseline.</text>
+  <circle class="n" cx="388" cy="386" r="8"/><text class="nt" x="388" y="390">4</text><text class="lg" x="402" y="390">Vượt ngưỡng: cảnh báo, chỉ rõ feature nào lệch.</text>
+  <circle class="n" cx="388" cy="406" r="8"/><text class="nt" x="388" y="410">5</text><text class="lg" x="402" y="410">Skew thì sửa pipeline; dữ liệu thật đổi thì retrain.</text>
+</svg>

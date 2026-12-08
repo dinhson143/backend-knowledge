@@ -14,6 +14,13 @@ BK.topic({
     idea: "Băm sao cho văn bản giống nhau ra chữ ký giống nhau, rồi chỉ so các văn bản có chung một phần chữ ký.",
     tradeoff: "Kết quả là xác suất: có cặp gần trùng bị bỏ sót và cặp khác nhau lọt vào, phải kiểm lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/near-duplicate-detection-minhash-lsh.svg",
+      caption: "Bốn bước MinHash và LSH, và đường cong xác suất thành ứng viên với 20 band mỗi band 5 giá trị: dốc như bậc thang quanh ngưỡng Jaccard 0,8.",
+      source: "https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf",
+    },
+  ],
   sections: [
     {
       title: "Chọn cách so",

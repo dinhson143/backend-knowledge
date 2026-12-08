@@ -14,6 +14,13 @@ BK.topic({
     idea: "Server ghi nhận phần đã nhận để client gửi tiếp; URL chỉ cho đúng một key, đúng thao tác, trong thời gian ngắn.",
     tradeoff: "Phải lưu trạng thái upload dở, cấp lại URL khi hết hạn và dọn session bị bỏ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/upload-resumable-tus.svg",
+      caption: "Resume upload 4 GiB theo tus: tạo upload, gửi byte, rớt mạng thì HEAD hỏi offset server đã lưu, rồi PATCH tiếp từ đúng offset đó.",
+      source: "https://tus.io/protocols/resumable-upload",
+    },
+  ],
   sections: [
     {
       title: "Ba cách upload resume được",

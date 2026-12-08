@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Engine LLM với continuous batching: request chờ trong hàng đợi tới khi còn khối KV cache; chuỗi C prefill cả prompt trong hai bước rồi decode mỗi bước một token cùng chuỗi A; chuỗi B gặp token dừng ở bước 3 thì rời batch và trả khối KV; chuỗi D đang chờ vào batch ở bước 4; bên phải là KV cache chia khối cố định, mỗi chuỗi giữ các khối của mình</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="358" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Batch lập lại ở mỗi bước sinh: chuỗi xong rời ngay, chuỗi đang chờ vào ngay.</text>
+  <rect class="grp" x="160" y="40" width="366" height="210" rx="12"/>
+  <text class="hl" x="172" y="60">Batch theo từng bước decode</text>
+  <rect class="grp" x="540" y="40" width="204" height="210" rx="12"/>
+  <text class="hl" x="552" y="60">KV cache: khối cố định</text>
+  <rect class="app" x="20" y="70" width="120" height="160" rx="8"/>
+  <text class="hc" x="80" y="90">Hàng đợi</text>
+  <text class="code" x="80" y="109" text-anchor="middle">D: chờ</text>
+  <text class="code" x="80" y="126" text-anchor="middle">E: chờ</text>
+  <text class="sc" x="80" y="143"></text>
+  <text class="sc" x="80" y="160">chờ đủ khối KV</text>
+  <rect class="srv" x="222" y="96" width="42" height="26" rx="4"/>
+  <text class="sc" x="243" y="113">token</text>
+  <rect class="srv" x="270" y="96" width="42" height="26" rx="4"/>
+  <text class="sc" x="291" y="113">token</text>
+  <rect class="srv" x="318" y="96" width="42" height="26" rx="4"/>
+  <text class="sc" x="339" y="113">token</text>
+  <rect class="srv" x="366" y="96" width="42" height="26" rx="4"/>
+  <text class="sc" x="387" y="113">token</text>
+  <rect class="srv" x="414" y="96" width="42" height="26" rx="4"/>
+  <text class="sc" x="435" y="113">token</text>
+  <rect class="srv" x="462" y="96" width="42" height="26" rx="4"/>
+  <text class="sc" x="483" y="113">token</text>
+  <rect class="srv" x="222" y="130" width="42" height="26" rx="4"/>
+  <text class="sc" x="243" y="147">token</text>
+  <rect class="srv" x="270" y="130" width="42" height="26" rx="4"/>
+  <text class="sc" x="291" y="147">token</text>
+  <rect class="bad" x="318" y="130" width="42" height="26" rx="4"/>
+  <text class="sc" x="339" y="147">dừng</text>
+  <rect class="ext" x="222" y="164" width="42" height="26" rx="4"/>
+  <text class="sc" x="243" y="181">prefill</text>
+  <rect class="ext" x="270" y="164" width="42" height="26" rx="4"/>
+  <text class="sc" x="291" y="181">prefill</text>
+  <rect class="srv" x="318" y="164" width="42" height="26" rx="4"/>
+  <text class="sc" x="339" y="181">token</text>
+  <rect class="srv" x="366" y="164" width="42" height="26" rx="4"/>
+  <text class="sc" x="387" y="181">token</text>
+  <rect class="srv" x="414" y="164" width="42" height="26" rx="4"/>
+  <text class="sc" x="435" y="181">token</text>
+  <rect class="srv" x="462" y="164" width="42" height="26" rx="4"/>
+  <text class="sc" x="483" y="181">token</text>
+  <rect class="ext" x="366" y="198" width="42" height="26" rx="4"/>
+  <text class="sc" x="387" y="215">prefill</text>
+  <rect class="srv" x="414" y="198" width="42" height="26" rx="4"/>
+  <text class="sc" x="435" y="215">token</text>
+  <rect class="srv" x="462" y="198" width="42" height="26" rx="4"/>
+  <text class="sc" x="483" y="215">token</text>
+  <rect class="srv" x="552" y="96" width="40" height="28" rx="4"/>
+  <text class="codec" x="572" y="114">A</text>
+  <rect class="srv" x="598" y="96" width="40" height="28" rx="4"/>
+  <text class="codec" x="618" y="114">A</text>
+  <rect class="srv" x="644" y="96" width="40" height="28" rx="4"/>
+  <text class="codec" x="664" y="114">A</text>
+  <rect class="srv" x="690" y="96" width="40" height="28" rx="4"/>
+  <text class="codec" x="710" y="114">C</text>
+  <rect class="bad" x="552" y="130" width="40" height="28" rx="4"/>
+  <text class="codec" x="572" y="148">B</text>
+  <rect class="bad" x="598" y="130" width="40" height="28" rx="4"/>
+  <text class="codec" x="618" y="148">B</text>
+  <rect class="srv" x="644" y="130" width="40" height="28" rx="4"/>
+  <text class="codec" x="664" y="148">C</text>
+  <rect class="srv" x="690" y="130" width="40" height="28" rx="4"/>
+  <text class="codec" x="710" y="148">C</text>
+  <rect class="ext" x="552" y="164" width="40" height="28" rx="4"/>
+  <text class="codec" x="572" y="182">D</text>
+  <rect class="box" x="598" y="164" width="40" height="28" rx="4"/>
+  <text class="sc" x="618" y="182">trống</text>
+  <rect class="box" x="644" y="164" width="40" height="28" rx="4"/>
+  <text class="sc" x="664" y="182">trống</text>
+  <rect class="box" x="690" y="164" width="40" height="28" rx="4"/>
+  <text class="sc" x="710" y="182">trống</text>
+  <rect class="box" x="552" y="198" width="40" height="28" rx="4"/>
+  <text class="sc" x="572" y="216">trống</text>
+  <rect class="box" x="598" y="198" width="40" height="28" rx="4"/>
+  <text class="sc" x="618" y="216">trống</text>
+  <rect class="box" x="644" y="198" width="40" height="28" rx="4"/>
+  <text class="sc" x="664" y="216">trống</text>
+  <rect class="box" x="690" y="198" width="40" height="28" rx="4"/>
+  <text class="sc" x="710" y="216">trống</text>
+  <path class="ln" d="M140,238 L387,238 L387,226" marker-end="url(#a)"/>
+  <circle class="n" cx="178" cy="238" r="9"/><text class="nt" x="178" y="242">1</text>
+  <text class="sc" x="243" y="84">bước 1</text>
+  <text class="sc" x="291" y="84">bước 2</text>
+  <text class="sc" x="339" y="84">bước 3</text>
+  <text class="sc" x="387" y="84">bước 4</text>
+  <text class="sc" x="435" y="84">bước 5</text>
+  <text class="sc" x="483" y="84">bước 6</text>
+  <text class="lg" x="176" y="114">A</text>
+  <text class="lg" x="176" y="148">B</text>
+  <text class="lg" x="176" y="182">C</text>
+  <text class="lg" x="176" y="216">D</text>
+  <text class="s" x="552" y="244">B rời batch: khối trả lại</text>
+  <text class="s" x="20" y="274">TTFT = xếp hàng + prefill + mạng. Batch đông: tổng token mỗi giây tăng, mỗi user nhận token chậm hơn.</text>
+  <circle class="n" cx="224" cy="162" r="9"/><text class="nt" x="224" y="166">2</text>
+  <circle class="n" cx="320" cy="94" r="9"/><text class="nt" x="320" y="98">3</text>
+  <circle class="n" cx="358" cy="128" r="9"/><text class="nt" x="358" y="132">4</text>
+  <line x1="20" y1="292" x2="740" y2="292" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">1</text><text class="lg" x="42" y="316">Request chờ tới khi engine còn đủ khối KV cache.</text>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">2</text><text class="lg" x="42" y="336">Prefill cả prompt một lượt, ghi KV, ra token đầu.</text>
+  <circle class="n" cx="388" cy="312" r="8"/><text class="nt" x="388" y="316">3</text><text class="lg" x="402" y="316">Decode: mỗi bước một token cho mỗi chuỗi trong batch.</text>
+  <circle class="n" cx="388" cy="332" r="8"/><text class="nt" x="388" y="336">4</text><text class="lg" x="402" y="336">Gặp token dừng: rời batch, trả khối KV cho chuỗi chờ.</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 442" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đổi tên field name thành full_name mà không làm client cũ sập: thêm field mới và trả cả hai, gửi header Deprecation, Sunset và Link tới hướng dẫn, theo dõi log xem client nào còn đọc field cũ, sau thời điểm Sunset mới gỡ field cũ; bên dưới là ví dụ lỗi trả về theo RFC 9457 với media type application/problem+json</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="440" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Đổi tên field name → full_name trong GET /users/42, qua bốn mốc.</text>
+  <rect class="srv" x="20" y="50" width="178" height="70" rx="8"/>
+  <text class="hc" x="109" y="70">Thêm field mới</text>
+  <text class="code" x="109" y="89" text-anchor="middle">"name": "An"</text>
+  <text class="code" x="109" y="106" text-anchor="middle">"full_name": "An Lê"</text>
+  <rect class="ext" x="206" y="50" width="198" height="88" rx="8"/>
+  <text class="hc" x="305" y="70">Báo trước</text>
+  <text class="code" x="305" y="89" text-anchor="middle">Deprecation: @&lt;unix&gt;</text>
+  <text class="code" x="305" y="106" text-anchor="middle">Sunset: &lt;HTTP-date&gt;</text>
+  <text class="code" x="305" y="123" text-anchor="middle">Link: rel="deprecation"</text>
+  <rect class="box" x="412" y="50" width="170" height="70" rx="8"/>
+  <text class="hc" x="497" y="70">Đo người gọi</text>
+  <text class="sc" x="497" y="89">log theo client:</text>
+  <text class="sc" x="497" y="106">ai còn đọc name?</text>
+  <rect class="box" x="590" y="50" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="70">Sau Sunset</text>
+  <text class="code" x="665" y="89" text-anchor="middle">"full_name": "An Lê"</text>
+  <text class="sc" x="665" y="106">gỡ name</text>
+  <path class="ln" d="M30,164 L736,164" marker-end="url(#a)"/>
+  <text class="sc" x="110" y="184">expand</text>
+  <text class="sc" x="305" y="184">hành vi chưa đổi</text>
+  <text class="sc" x="497" y="184">chờ tới khi về 0</text>
+  <text class="sc" x="665" y="184">contract</text>
+  <text class="hl" x="20" y="218">Lỗi trả về theo RFC 9457 (ví dụ trong RFC, rút gọn)</text>
+  <text class="s" x="400" y="252">Client rẽ nhánh theo type (URI ổn định),</text>
+  <text class="s" x="400" y="270">không phân tích title hay detail.</text>
+  <text class="s" x="400" y="296">Extension member như balance được phép;</text>
+  <text class="s" x="400" y="314">client bỏ qua member nó không biết.</text>
+  <text class="lr" x="400" y="340">Không đưa stack trace hay SQL vào detail.</text>
+  <circle class="n" cx="24" cy="52" r="9"/><text class="nt" x="24" y="56">1</text>
+  <circle class="n" cx="210" cy="52" r="9"/><text class="nt" x="210" y="56">2</text>
+  <circle class="n" cx="416" cy="52" r="9"/><text class="nt" x="416" y="56">3</text>
+  <circle class="n" cx="594" cy="52" r="9"/><text class="nt" x="594" y="56">4</text>
+  <rect class="box" x="20" y="230" width="364" height="140" rx="8"/>
+  <text class="code" x="30" y="250" style="font-size:10.5px">HTTP/1.1 403 Forbidden</text>
+  <text class="code" x="30" y="265.5" style="font-size:10.5px">Content-Type: application/problem+json</text>
+  <text class="code" x="30" y="281" style="font-size:10.5px">{</text>
+  <text class="code" x="30" y="296.5" style="font-size:10.5px">  "type": "https://example.com/probs/out-of-credit",</text>
+  <text class="code" x="30" y="312" style="font-size:10.5px">  "title": "You do not have enough credit.",</text>
+  <text class="code" x="30" y="327.5" style="font-size:10.5px">  "balance": 30</text>
+  <text class="code" x="30" y="343" style="font-size:10.5px">}</text>
+  <line x1="20" y1="386" x2="740" y2="386" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text><text class="lg" x="42" y="410">Thêm full_name, vẫn trả name: client cũ không vỡ.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">2</text><text class="lg" x="42" y="430">Gửi Deprecation, Sunset (không sớm hơn) và Link.</text>
+  <circle class="n" cx="388" cy="406" r="8"/><text class="nt" x="388" y="410">3</text><text class="lg" x="402" y="410">Theo dõi log: client nào còn gọi hay đọc field cũ.</text>
+  <circle class="n" cx="388" cy="426" r="8"/><text class="nt" x="388" y="430">4</text><text class="lg" x="402" y="430">Hết hạn Sunset và không còn người dùng: gỡ name.</text>
+</svg>

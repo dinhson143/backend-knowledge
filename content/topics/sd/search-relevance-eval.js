@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chấm sẵn một bộ query có đáp án, đo bằng metric xếp hạng, rồi xác nhận bằng thử nghiệm trên user thật.",
     tradeoff: "Judgment list tốn công chấm và cũ dần; metric offline tốt chưa chắc user hài lòng hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/search-relevance-eval-loop.svg",
+      caption: "Vòng cải thiện relevance năm bước, kèm ví dụ judgment list cho thấy precision@3 của bản cũ và bản mới trên cùng một query.",
+      source: "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval",
+    },
+  ],
   sections: [
     {
       title: "Vòng cải thiện relevance",

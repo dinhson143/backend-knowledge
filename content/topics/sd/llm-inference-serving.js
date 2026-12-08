@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cấp KV cache theo khối, cho chuỗi vào và rời batch ở từng bước sinh, chia prefill dài thành khúc.",
     tradeoff: "Batch càng đông thì tổng token mỗi giây càng cao, nhưng mỗi user nhận token chậm hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/llm-inference-serving-engine.svg",
+      caption: "Continuous batching trong engine LLM: request chờ đủ khối KV, prefill rồi decode mỗi bước một token, chuỗi xong rời batch và trả khối KV cho chuỗi đang chờ.",
+      source: "https://huggingface.co/docs/transformers/main/en/continuous_batching",
+    },
+  ],
   sections: [
     {
       title: "Một request đi qua engine",

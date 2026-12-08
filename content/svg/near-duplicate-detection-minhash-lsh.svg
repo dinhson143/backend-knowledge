@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">MinHash và LSH bốn bước: cắt văn bản thành shingle 9 ký tự, tính chữ ký 100 giá trị min-hash, chia thành 20 band mỗi band 5 giá trị và đưa vào chung bucket khi trùng một band, rồi kiểm Jaccard thật cho cặp ứng viên; đồ thị xác suất thành ứng viên 1 trừ (1 trừ s mũ 5) mũ 20 theo Jaccard s có dạng bậc thang quanh ngưỡng 0,8: 0,047 ở s bằng 0,3, 0,47 ở 0,5, 0,80 ở 0,6 và 0,9996 ở 0,8</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="370" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Hai bài báo gần giống: chỉ cặp chung một band mới phải so thật.</text>
+  <rect class="app" x="20" y="44" width="168" height="70" rx="8"/>
+  <text class="hc" x="104" y="66">Cắt shingle</text>
+  <text class="sc" x="104" y="85">k = 9 ký tự liên tiếp</text>
+  <text class="sc" x="104" y="102">→ tập shingle</text>
+  <rect class="srv" x="204" y="44" width="168" height="70" rx="8"/>
+  <text class="hc" x="288" y="66">Chữ ký MinHash</text>
+  <text class="sc" x="288" y="85">K = 100 hàm hash</text>
+  <text class="sc" x="288" y="102">giữ giá trị nhỏ nhất</text>
+  <rect class="srv" x="388" y="44" width="168" height="70" rx="8"/>
+  <text class="hc" x="472" y="66">Chia band</text>
+  <text class="sc" x="472" y="85">b = 20 band × r = 5</text>
+  <text class="sc" x="472" y="102">trùng một band → bucket</text>
+  <rect class="ext" x="572" y="44" width="168" height="70" rx="8"/>
+  <text class="hc" x="656" y="66">Kiểm ứng viên</text>
+  <text class="sc" x="656" y="85">tính Jaccard thật</text>
+  <text class="sc" x="656" y="102">giữ cặp ≥ ngưỡng</text>
+  <path class="ln" d="M188,79 L202,79" marker-end="url(#a)"/>
+  <path class="ln" d="M372,79 L386,79" marker-end="url(#a)"/>
+  <path class="ln" d="M556,79 L570,79" marker-end="url(#a)"/>
+  <text class="hl" x="20" y="152">Xác suất thành ứng viên = 1 − (1 − s⁵)²⁰, với b = 20, r = 5</text>
+  <text class="sc" x="390" y="364">Jaccard s của hai văn bản</text>
+  <text class="s" x="706" y="226" text-anchor="end">giống nhiều:</text>
+  <text class="s" x="706" y="242" text-anchor="end">gần như chắc vào</text>
+  <text class="s" x="100" y="300">giống ít: hiếm khi vào</text>
+  <circle class="n" cx="24" cy="46" r="9"/><text class="nt" x="24" y="50">1</text>
+  <circle class="n" cx="208" cy="46" r="9"/><text class="nt" x="208" y="50">2</text>
+  <circle class="n" cx="392" cy="46" r="9"/><text class="nt" x="392" y="50">3</text>
+  <circle class="n" cx="576" cy="46" r="9"/><text class="nt" x="576" y="50">4</text>
+  <path d="M90,180 L90,330 L690,330" style="fill:none;stroke:#94a3b8;stroke-width:1.2"/>
+  <path d="M90.0,330.0 L96.0,330.0 L102.0,330.0 L108.0,330.0 L114.0,330.0 L120.0,330.0 L126.0,330.0 L132.0,330.0 L138.0,330.0 L144.0,330.0 L150.0,330.0 L156.0,330.0 L162.0,329.9 L168.0,329.9 L174.0,329.8 L180.0,329.8 L186.0,329.7 L192.0,329.6 L198.0,329.4 L204.0,329.3 L210.0,329.0 L216.0,328.8 L222.0,328.5 L228.0,328.1 L234.0,327.6 L240.0,327.1 L246.0,326.5 L252.0,325.8 L258.0,324.9 L264.0,324.0 L270.0,322.9 L276.0,321.6 L282.0,320.2 L288.0,318.7 L294.0,316.9 L300.0,315.0 L306.0,312.9 L312.0,310.5 L318.0,307.9 L324.0,305.1 L330.0,302.1 L336.0,298.8 L342.0,295.3 L348.0,291.5 L354.0,287.6 L360.0,283.4 L366.0,278.9 L372.0,274.3 L378.0,269.5 L384.0,264.6 L390.0,259.5 L396.0,254.3 L402.0,249.1 L408.0,243.8 L414.0,238.6 L420.0,233.4 L426.0,228.3 L432.0,223.4 L438.0,218.6 L444.0,214.0 L450.0,209.7 L456.0,205.7 L462.0,202.0 L468.0,198.5 L474.0,195.5 L480.0,192.7 L486.0,190.3 L492.0,188.2 L498.0,186.5 L504.0,185.0 L510.0,183.8 L516.0,182.8 L522.0,182.0 L528.0,181.4 L534.0,181.0 L540.0,180.7 L546.0,180.4 L552.0,180.3 L558.0,180.2 L564.0,180.1 L570.0,180.1 L576.0,180.0 L582.0,180.0 L588.0,180.0 L594.0,180.0 L600.0,180.0 L606.0,180.0 L612.0,180.0 L618.0,180.0 L624.0,180.0 L630.0,180.0 L636.0,180.0 L642.0,180.0 L648.0,180.0 L654.0,180.0 L660.0,180.0 L666.0,180.0 L672.0,180.0 L678.0,180.0 L684.0,180.0 L690.0,180.0" style="fill:none;stroke:#1d4ed8;stroke-width:2.4"/>
+  <circle cx="270.0" cy="322.9" r="4" style="fill:#d64545"/><text class="lr" x="278.0" y="316.9">0,047</text>
+  <circle cx="390.0" cy="259.5" r="4" style="fill:#d64545"/><text class="lr" x="398.0" y="253.5">0,47</text>
+  <circle cx="450.0" cy="209.7" r="4" style="fill:#d64545"/><text class="lr" x="458.0" y="203.7">0,80</text>
+  <circle cx="570.0" cy="180.1" r="4" style="fill:#d64545"/><text class="lr" x="578.0" y="194.1">0,9996</text>
+  <text class="sc" x="90" y="346">0</text>
+  <text class="sc" x="210" y="346">0,2</text>
+  <text class="sc" x="330" y="346">0,4</text>
+  <text class="sc" x="450" y="346">0,6</text>
+  <text class="sc" x="570" y="346">0,8</text>
+  <text class="sc" x="690" y="346">1</text>
+  <text class="sc" x="76" y="184">1</text><text class="sc" x="76" y="334">0</text>
+</svg>

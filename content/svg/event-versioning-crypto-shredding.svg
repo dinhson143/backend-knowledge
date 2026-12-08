@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Crypto-shredding dữ liệu của user u7: service mã hoá tên trong event bằng key riêng k-u7 lưu ở key store, user id để dạng rõ; khi user yêu cầu xoá, phát event xoá để projection, search index và cache xoá bản sao; sau đó xoá key k-u7; reader đọc lại event không giải mã được nên hiển thị người dùng đã xoá</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="382" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">User u7 yêu cầu xoá dữ liệu. Event của u7 nằm trong log không sửa được.</text>
+  <rect class="app" x="20" y="60" width="150" height="60" rx="8"/>
+  <text class="hc" x="95" y="86">Service</text>
+  <text class="sc" x="95" y="105">ghi và đọc event</text>
+  <rect class="ext" x="300" y="50" width="180" height="60" rx="8"/>
+  <text class="hc" x="390" y="76">Key store</text>
+  <text class="code" x="390" y="95" text-anchor="middle">k-u7</text>
+  <rect class="box" x="300" y="164" width="180" height="84" rx="8"/>
+  <text class="hc" x="390" y="184">Event store</text>
+  <text class="code" x="390" y="203" text-anchor="middle">userId: u7</text>
+  <text class="code" x="390" y="220" text-anchor="middle">name: 8f3a…  (mã hoá)</text>
+  <text class="code" x="390" y="237" text-anchor="middle">keyId: k-u7</text>
+  <rect class="box" x="580" y="164" width="160" height="84" rx="8"/>
+  <text class="hc" x="660" y="193">Read side</text>
+  <text class="sc" x="660" y="212">projection</text>
+  <text class="sc" x="660" y="229">search index, cache</text>
+  <rect class="srv" x="20" y="214" width="150" height="44" rx="8"/>
+  <text class="hc" x="95" y="232">Hiển thị</text>
+  <text class="sc" x="95" y="251">"người dùng đã xoá"</text>
+  <path class="ln" d="M170,80 L298,80" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="234" cy="68" r="9"/><text class="nt" x="234" y="72">1</text>
+  <text class="s" x="234" y="98" text-anchor="middle">lấy key</text>
+  <path class="ln" d="M170,108 L298,186" marker-end="url(#a)"/>
+  <circle class="n" cx="234" cy="134" r="9"/><text class="nt" x="234" y="138">1</text>
+  <path class="ln" d="M480,206 L578,206" marker-end="url(#a)"/>
+  <circle class="n" cx="529" cy="194" r="9"/><text class="nt" x="529" y="198">2</text>
+  <text class="s" x="529" y="226" text-anchor="middle">event xoá u7</text>
+  <path class="ln dash" d="M300,230 L172,236" marker-end="url(#a)"/>
+  <circle class="n" cx="236" cy="220" r="9"/><text class="nt" x="236" y="224">4</text>
+  <text class="lr" x="530" y="76">xoá k-u7</text>
+  <text class="s" x="530" y="94">sau khi bước 2 xong</text>
+  <text class="lgg" x="660" y="270" text-anchor="middle">đã xoá bản sao</text>
+  <text class="s" x="20" y="296">Key Kafka và aggregate id không chứa PII: chúng nằm dạng rõ để partition và tra cứu.</text>
+  <circle class="n" cx="510" cy="80" r="9"/><text class="nt" x="510" y="84">3</text>
+  <path class="lnr" d="M459,73 L473,87 M473,73 L459,87" style="stroke-width:2.6"/>
+  <line x1="20" y1="310" x2="740" y2="310" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="330" r="8"/><text class="nt" x="28" y="334">1</text><text class="lg" x="42" y="334">Mã hoá PII trong event và snapshot bằng key của u7.</text>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">2</text><text class="lg" x="42" y="354">Phát event xoá: read side xoá bản đã giải mã.</text>
+  <circle class="n" cx="388" cy="330" r="8"/><text class="nt" x="388" y="334">3</text><text class="lg" x="402" y="334">Xoá key: event cũ, snapshot không còn đọc được.</text>
+  <circle class="n" cx="388" cy="350" r="8"/><text class="nt" x="388" y="354">4</text><text class="lg" x="402" y="354">Reader mất key thì trả giá trị thay thế, không lỗi.</text>
+</svg>
