@@ -106,10 +106,10 @@ BK.topic({
     },
     {
       title: "RDS Proxy: connection pool do AWS quản lý",
-      intro: "RDS Proxy đứng giữa app và RDS, giữ pool kết nối DB dùng chung cho mọi client. Cần nắm multiplexing, failover và pinning.",
+      intro: "RDS Proxy đứng giữa app và RDS, giữ pool kết nối DB dùng chung cho mọi client.",
       points: [
         {
-          t: "**Multiplexing**: nhiều kết nối client dùng chung ít kết nối DB; proxy đổi kết nối DB sau mỗi transaction.",
+          t: "**Multiplexing**: nhiều kết nối client dùng chung ít kết nối DB; sau mỗi transaction proxy có thể đổi sang kết nối DB khác.",
           why: "Proxy nhận biết transaction kết thúc qua protocol, không dò chữ `COMMIT` (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html). Pool hết thì proxy xếp hàng hoặc throttle; vượt giới hạn cấu hình thì từ chối kết nối (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html). Lambda mở nhiều kết nối ngắn nên là trường hợp AWS gợi ý dùng (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html).",
         },
         {
@@ -118,11 +118,11 @@ BK.topic({
         },
         {
           t: "**Pinning**: client đổi state session thì proxy ghim nó vào một kết nối DB tới khi client ngắt.",
-          why: "Với PostgreSQL, `SET` (trừ `SET LOCAL` trong transaction), `PREPARE`, bảng tạm, `LISTEN`, `pg_advisory_lock` và câu SQL dài hơn 16 KB đều gây ghim. Kết nối bị ghim không phục vụ client khác, nên ghim nhiều là mất lợi ích pool. Đo bằng metric `DatabaseConnectionsCurrentlySessionPinned`; chuyển `SET` dùng chung vào initialization query của proxy (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html).",
+          why: "Mọi engine: câu SQL dài hơn 16 KB. Riêng PostgreSQL: `SET` (trừ `SET LOCAL` trong transaction), `PREPARE`, bảng tạm, `LISTEN`, `pg_advisory_lock`. Kết nối bị ghim không phục vụ client khác, nên ghim nhiều là mất lợi ích pool. Đo bằng metric `DatabaseConnectionsCurrentlySessionPinned`; chuyển `SET` dùng chung vào initialization query của proxy (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html).",
         },
         {
-          t: "**Khác PgBouncer transaction pooling**: PgBouncer không hỗ trợ tính năng session, còn RDS Proxy giữ đúng nghĩa bằng cách ghim.",
-          why: "PgBouncer ghi `SET`, `LISTEN`, `PREPARE`, advisory lock mức session là không hỗ trợ ở transaction pooling (https://www.pgbouncer.org/features.html). RDS Proxy phát hiện các lệnh đó và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
+          t: "**Khác PgBouncer transaction pooling**: PgBouncer bỏ hẳn `SET`, `LISTEN`, `PREPARE`, advisory lock mức session, còn RDS Proxy giữ đúng nghĩa bằng cách ghim.",
+          why: "Bảng tính năng PgBouncer ghi các lệnh đó không bao giờ hỗ trợ ở transaction pooling (https://www.pgbouncer.org/features.html). RDS Proxy phát hiện các lệnh đó và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
         },
       ],
     },
