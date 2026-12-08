@@ -1,0 +1,50 @@
+BK.sim({
+  id: "zk-lock",
+  title: "ZooKeeper lock: znode ephemeral sequential và watch node ngay trước",
+  topics: ["zookeeper-etcd"],
+  scenario: "Ba worker A, B, C tranh một lock trên ZooKeeper; A giữ lock rồi chết, xem ai được đánh thức và vì sao không cả đàn cùng dậy.",
+  context: "Recipe lock: mỗi client tạo znode **ephemeral sequential** dưới `/lock`; số nhỏ nhất giữ lock, còn lại **watch node ngay trước mình**. Ephemeral node sống bằng session tạo ra nó; mọi lệnh ghi đi qua leader nên số thứ tự là duy nhất (https://zookeeper.apache.org/doc/r3.9.3/recipes.html).",
+  nodes: [
+    { id: "a", x: 100, y: 50, label: "Worker A" },
+    { id: "b", x: 100, y: 150, label: "Worker B" },
+    { id: "c", x: 100, y: 250, label: "Worker C" },
+    { id: "leader", x: 420, y: 150, label: "ZK leader", w: 150, s: "/lock: —" },
+    { id: "f", x: 680, y: 150, label: "ZK followers", w: 150, s: "đồng bộ qua leader" },
+  ],
+  h: 300,
+  steps: [
+    {
+      note: "A, B, C cùng `create /lock/n_ (EPHEMERAL_SEQUENTIAL)`; leader cấp `n_0001`, `n_0002`, `n_0003`.",
+      msgs: [{ par: [["a", "leader", "create n_"], ["b", "leader", "create n_"], ["c", "leader", "create n_"]] }, ["leader", "f", "propose · đa số đồng ý"], { par: [["leader", "a", "n_0001", "ok"], ["leader", "b", "n_0002", "ok"], ["leader", "c", "n_0003", "ok"]] }],
+      set: { leader: "/lock: n_0001 n_0002 n_0003", a: "n_0001", b: "n_0002", c: "n_0003" },
+      detail: "Ghi chỉ có hiệu lực khi leader đề xuất và đa số server đồng ý, nên mọi server thấy cùng một thứ tự.",
+    },
+    {
+      note: "Mỗi worker `getChildren /lock`: A thấy mình nhỏ nhất nên **giữ lock**.",
+      set: { a: "🔒 giữ lock", b: "chờ", c: "chờ" },
+      good: ["a"],
+      detail: "Đọc được phục vụ từ bản sao local của server mà client đang nối, không đi qua leader.",
+    },
+    {
+      note: "B **watch `n_0001`**, C **watch `n_0002`**: mỗi node chỉ có đúng một người theo dõi.",
+      msgs: [["b", "leader", "exists n_0001 + watch"], ["c", "leader", "exists n_0002 + watch"]],
+      set: { b: "watch n_0001", c: "watch n_0002" },
+      detail: "Nếu ai cũng watch `n_0001`, lúc A nhả lock cả đàn cùng dậy, cùng `getChildren` rồi chỉ một người thắng: đó là herd effect.",
+    },
+    {
+      note: "A **chết**; session hết hạn nên `n_0001` bị xoá tự động.",
+      msgs: [["leader", "f", "delete n_0001 (session hết)", "warn"]],
+      set: { a: "💥 chết", leader: "/lock: n_0002 n_0003" },
+      bad: ["a"],
+      detail: "Không cần ai dọn lock: ephemeral node gắn với session. Lock bằng key thường mà không TTL thì chủ chết là lock kẹt mãi.",
+    },
+    {
+      note: "Chỉ B nhận watch event; B `getChildren` thấy mình nhỏ nhất và **giữ lock**, C vẫn ngủ.",
+      msgs: [["leader", "b", "NodeDeleted n_0001", "ok"]],
+      set: { b: "🔒 giữ lock", c: "vẫn watch n_0002" },
+      good: ["b"],
+      detail: "Watch thường bị gỡ sau khi kích hoạt, nên client phải đặt lại nếu muốn theo dõi tiếp. A chết chỉ đánh thức đúng một client.",
+      lesson: "Ephemeral để lock tự nhả khi chủ chết, sequential để có hàng đợi công bằng, watch node ngay trước để mỗi lần nhả chỉ đánh thức một người.",
+    },
+  ],
+});

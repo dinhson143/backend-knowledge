@@ -783,6 +783,8 @@
     "content/sims/es-expected-version.js",
     "content/sims/kafka-txn-fence.js",
     "content/sims/inbox-dedup.js",
+    "content/sims/zk-lock.js",
+    "content/sims/flink-checkpoint.js",
     "content/roadmap.js",
     // engine + app luôn nạp cuối
     "engine/diagrams.js",
