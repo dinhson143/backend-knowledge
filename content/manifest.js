@@ -788,6 +788,7 @@
     "content/sims/pod-shutdown.js",
     "content/sims/k8s-admission.js",
     "content/sims/pipe-deadlock.js",
+    "content/sims/asyncio-taskgroup.js",
     "content/roadmap.js",
     // engine + app luôn nạp cuối
     "engine/diagrams.js",
