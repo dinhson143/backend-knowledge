@@ -24,7 +24,7 @@ BK.topic({
           "Một instance dùng chung",
           "Logger, DB pool",
         ],
-        why: "Pool hay logger cần trạng thái chung (số connection đang mở). Nhiều instance thì vượt giới hạn connection của DB hoặc ghi log lẫn lộn.",
+        why: "Pool hay logger cần trạng thái chung (số connection đang mở). Nhiều instance thì vượt giới hạn connection của DB hoặc ghi log lẫn lộn. Code và cách thay bằng injection: xem Factory, Builder, Singleton có code.",
       },
       {
         cells: ["Creational", "Builder (biến thể Bloch)", "Tạo object phức tạp từng bước", "Tạo Pizza, HTTP request"],
@@ -73,7 +73,7 @@ BK.topic({
           "Lá và nhóm dùng chung interface",
           "File System, menu lồng nhau",
         ],
-        why: "File và Folder cùng implement `getSize()`, Folder cộng size của con. Client gọi một method, không cần `if (isFolder)`.",
+        why: "File và Folder cùng implement `getSize()`, Folder cộng size của con. Client gọi một method, không cần `if (isFolder)`. Xem Composite và Adapter có code.",
       },
       {
         cells: [

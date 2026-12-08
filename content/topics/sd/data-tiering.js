@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**Hết hạn giữ thì xoá** — xoá theo retention, không để dữ liệu nằm mãi ở tầng rẻ nhất.",
-          why: "Xoá hoặc chuyển ra trước thời gian lưu tối thiểu vẫn bị tính phí phần còn lại: 90 ngày với Glacier Flexible Retrieval, 180 ngày với Deep Archive (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html). Vì vậy hạn giữ quyết định nên chọn lớp nào.",
+          why: "Xoá hoặc chuyển ra trước thời gian lưu tối thiểu vẫn bị tính phí phần còn lại: 90 ngày với Glacier Flexible Retrieval, 180 ngày với Deep Archive (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html). Vì vậy hạn giữ quyết định nên chọn lớp nào. Xoá hàng loạt và legal hold: xem Retention & Deletion quy mô lớn.",
         },
       ],
     },

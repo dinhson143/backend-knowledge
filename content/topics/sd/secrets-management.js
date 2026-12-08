@@ -55,11 +55,11 @@ BK.topic({
         },
         {
           t: "Envelope cho phép **đổi khoá rẻ**: chỉ mã hoá lại data key, không mã hoá lại hàng TB dữ liệu.",
-          why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key.",
+          why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key. Dùng envelope cho từng field ở app, kèm tokenization và BYOK, là bài riêng. Xem Field-Level Encryption & Tokenization.",
         },
         {
           t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
-          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử. Xem Security Incident Response.",
+          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử. Xem Security Incident Response. Biết sớm key lộ đang bị dùng: xem Honeytoken & Canary Token.",
         },
         {
           t: "**Xoay mật khẩu DB không downtime**: chiến lược **alternating users** giữ hai user, mỗi lần xoay đổi mật khẩu user đang không dùng.",

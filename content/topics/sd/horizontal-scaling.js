@@ -26,7 +26,7 @@ BK.topic({
       },
       {
         cells: ["Trần", "Có trần cứng: máy lớn nhất của nhà cung cấp.", "Gần như không trần ở tầng app; trần chuyển xuống database."],
-        why: "Thêm app server nhân số kết nối tới database, nên trần chuyển xuống tầng có state. Xem Sharding & Partitioning cho phép tính instance × shard × pool.",
+        why: "Thêm app server nhân số kết nối tới database, nên trần chuyển xuống tầng có state. Xem Sharding & Partitioning cho phép tính instance × shard × pool. Xem Khi nào Scale Up vẫn là đáp án.",
       },
       {
         cells: ["Khi hỏng", "Một máy là SPOF: máy chết thì dịch vụ ngừng.", "Một instance chết thì load balancer bỏ nó, phần còn lại gánh."],

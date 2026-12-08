@@ -46,7 +46,7 @@ BK.topic({
       t: "**Test hành vi, không cài đặt**: assert trên giá trị trả về và state; không test private method.",
       why: "Test như vậy sống qua refactor, nên chỉ đỏ khi hành vi thật sự đổi.",
     },
-    "**Arrange–Act–Assert**, một hành vi mỗi test. Tên nói kịch bản: `test_expired_coupon_is_rejected`.",
+    { t: "**Arrange–Act–Assert**, một hành vi mỗi test. Tên nói kịch bản: `test_expired_coupon_is_rejected`.", why: "Đặt tên, không để logic trong test, DAMP hay DRY: xem Test dễ đọc: AAA, tên test, DAMP." },
     {
       t: "**Test phải tất định**: không phụ thuộc giờ hệ thống, thứ tự chạy, random, mạng. Truyền đồng hồ vào thay vì gọi `datetime.now()`.",
       why: "Test lúc xanh lúc đỏ dạy mọi người bỏ qua màu đỏ.",

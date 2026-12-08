@@ -42,7 +42,7 @@ BK.topic({
       points: [
         {
           t: "**Mức bảo vệ theo ngữ cảnh** — cùng bộ field tên, địa chỉ, điện thoại có thể là mức thấp hoặc cao.",
-          why: "NIST SP 800-122 chấm PII confidentiality impact level (thấp, vừa, cao) theo khả năng định danh, số lượng bản ghi, độ nhạy từng field và ngữ cảnh dùng. Ví dụ của NIST: danh sách nhận bản tin và danh sách cảnh sát chìm cùng field nhưng khác hẳn mức hại khi lộ (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf).",
+          why: "NIST SP 800-122 chấm PII confidentiality impact level (thấp, vừa, cao) theo khả năng định danh, số lượng bản ghi, độ nhạy từng field và ngữ cảnh dùng. Ví dụ của NIST: danh sách nhận bản tin và danh sách cảnh sát chìm cùng field nhưng khác hẳn mức hại khi lộ (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf). Phân loại mọi loại dữ liệu, không chỉ dữ liệu cá nhân, là bài riêng. Xem Data Classification & DLP.",
         },
       ],
     },

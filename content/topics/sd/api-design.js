@@ -34,7 +34,7 @@ BK.topic({
   points: [
     {
       t: "**Resource + method** — URL là danh từ số nhiều (`/events/{id}/bookings`), hành động nằm ở GET, POST, PUT, PATCH, DELETE.",
-      why: "GET an toàn nên cache được, PUT/DELETE idempotent nên retry được, POST thì không. Path định danh, query param để lọc, body chứa dữ liệu tạo/sửa.",
+      why: "GET an toàn nên cache được, PUT/DELETE idempotent nên retry được, POST thì không. Path định danh, query param để lọc, body chứa dữ liệu tạo/sửa. Sửa một phần: xem Partial Update: PATCH & Update Mask.",
     },
     {
       t: "**Status code** — 5xx (nhất là 503) retry được; 4xx không retry, trừ 408 và 429. Đừng trả `200` kèm `{\"error\": ...}`.",

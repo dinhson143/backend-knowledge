@@ -117,7 +117,7 @@ BK.topic({
         },
         {
           t: "**Tenant registry** ánh xạ tenant → shard kèm thông tin kết nối, nên chuyển tenant sang shard khác chỉ sửa một dòng.",
-          why: "Registry là directory-based routing với key là tenant: không hardcode connection string, không deploy lại khi thêm shard. Pool theo shard và định danh duy nhất xuyên shard: xem Sharding & Partitioning.",
+          why: "Registry là directory-based routing với key là tenant: không hardcode connection string, không deploy lại khi thêm shard. Pool theo shard và định danh duy nhất xuyên shard: xem Sharding & Partitioning. Các bước chuyển tenant: xem Tenant Onboarding, Move & Offboarding.",
         },
         "Tenant mới không nên cần restart: app thấy tenant lạ thì tải lại từ registry theo yêu cầu.",
       ],
