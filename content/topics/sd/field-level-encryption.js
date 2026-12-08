@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Field-level ở app", "Chỉ service có quyền giải mã data key", "DBA, file dump, log query, SQL injection đọc bảng"],
-        why: "Ciphertext tạo ở app nên DB không bao giờ giữ dạng rõ. Quyền giải mã nằm ở key policy và IAM của KMS key, tách khỏi quyền SQL. Đây là suy ra từ cơ chế, không phải câu trích từ một tài liệu.",
+        why: "Ciphertext tạo ở app nên DB không bao giờ giữ dạng rõ. Quyền giải mã nằm ở key policy và IAM của KMS key, tách khỏi quyền SQL.",
       },
       {
         cells: ["Tokenization", "Chỉ hệ tokenization và bên được phép de-tokenize", "Lộ bảng chỉ chứa token; thu hẹp phạm vi PCI DSS"],
@@ -34,7 +34,7 @@ BK.topic({
   sections: [
     {
       title: "Ghi và đọc một field mã hoá",
-      intro: "Cơ chế envelope encryption xem Secrets & Key Management. Dưới đây là cách dùng nó cho từng field.",
+      intro: "Dùng envelope encryption cho từng field. Cơ chế envelope nằm ở bài khác. Xem Secrets & Key Management.",
       flow: true,
       points: [
         {
@@ -94,7 +94,7 @@ BK.topic({
           why: "PCI SSC liệt kê ba cách này; dù cách nào, biết token cũng không được tính ngược ra PAN (số thẻ). Token sinh bằng mã hoá đảo được thực chất là PAN đã mã hoá, có thể vẫn chịu yêu cầu PCI DSS (https://listings.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf).",
         },
         {
-          t: "**Vault là mục tiêu lớn nhất** — card data vault giữ cả PAN lẫn token, nên cần kiểm soát mạnh hơn mức tối thiểu.",
+          t: "**Vault là mục tiêu lớn nhất** — card data vault giữ cả PAN lẫn token, nên có thể cần kiểm soát vượt mức PCI DSS.",
           why: "Supplement nói lộ vault có thể làm lộ cả hệ tokenization. Key sinh token và de-tokenize không được ra khỏi hệ tokenization (https://listings.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf).",
         },
         {
@@ -139,7 +139,7 @@ BK.topic({
     },
     {
       t: "**Bật key commitment** — mỗi ciphertext chỉ giải mã ra đúng một plaintext.",
-      why: "Từ bản 2.0 AWS Encryption SDK mặc định `RequireEncryptRequireDecrypt`; tắt key commitment chỉ để đọc ciphertext cũ. Key commitment thêm khoảng 30 byte mỗi message (https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html).",
+      why: "Từ bản 2.0 AWS Encryption SDK mặc định `RequireEncryptRequireDecrypt`; cần đọc ciphertext cũ chưa có commitment thì dùng `RequireEncryptAllowDecrypt`. Key commitment thêm khoảng 30 byte mỗi message và AWS khuyên chỉ tắt khi thật sự phải (https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html).",
     },
     {
       t: "**Mã hoá ở edge** — CloudFront field-level encryption mã hoá tới 10 field của POST bằng public key ngay khi request vào.",
