@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kiến trúc Temporal: Client và Worker của bạn nói chuyện với Temporal Service qua Frontend; History lưu event history theo shard vào Persistence DB; Matching giữ Task Queue; Worker long-poll để kéo Workflow Task và Activity Task; chỉ activity gọi dịch vụ ngoài</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Code của bạn chạy trên Worker của bạn. Temporal Service chỉ lưu history, giữ task và điều phối.</text>
+
+  <!-- Ứng dụng của bạn -->
+  <rect class="grp" x="16" y="40" width="176" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Ứng dụng của bạn</text>
+  <rect class="app" x="28" y="80" width="152" height="52" rx="8"/>
+  <text class="hc" x="104" y="102">Client / Starter</text>
+  <text class="sc" x="104" y="120">start · signal · query</text>
+  <rect class="box" x="28" y="200" width="152" height="184" rx="8"/>
+  <text class="hc" x="104" y="220">Worker process</text>
+  <rect class="app" x="40" y="232" width="128" height="56" rx="7"/>
+  <text class="c" x="104" y="254">Workflow code</text>
+  <text class="sc" x="104" y="272">deterministic · replay</text>
+  <rect class="app" x="40" y="300" width="128" height="56" rx="7"/>
+  <text class="c" x="104" y="322">Activity code</text>
+  <text class="sc" x="104" y="340">gọi API, DB · retry</text>
+
+  <!-- Temporal Service -->
+  <rect class="grp" x="208" y="40" width="360" height="360" rx="12"/>
+  <text class="hl" x="222" y="60">Temporal Service (Temporal Server + lưu trữ)</text>
+  <rect class="srv" x="222" y="76" width="96" height="304" rx="8"/>
+  <text class="hc" x="270" y="200">Frontend</text>
+  <text class="sc" x="270" y="220">gateway</text>
+  <text class="sc" x="270" y="236">stateless</text>
+  <text class="sc" x="270" y="252">auth · rate limit</text>
+  <text class="sc" x="270" y="268">định tuyến</text>
+
+  <rect class="srv" x="350" y="76" width="204" height="96" rx="8"/>
+  <text class="hc" x="452" y="98">History</text>
+  <text class="sc" x="452" y="118">shard = hash(namespace, workflowId)</text>
+  <text class="sc" x="452" y="136">mutable state · timer · event history</text>
+  <text class="sc" x="452" y="154">số shard cố định khi tạo cluster</text>
+
+  <rect class="srv" x="350" y="196" width="204" height="96" rx="8"/>
+  <text class="hc" x="452" y="218">Matching</text>
+  <text class="sc" x="452" y="238">Task Queue, ví dụ order-tq</text>
+  <text class="sc" x="452" y="256">Workflow Task · Activity Task</text>
+  <text class="sc" x="452" y="274">ghép task với worker đang poll</text>
+
+  <rect class="box" x="350" y="316" width="204" height="64" rx="8"/>
+  <text class="hc" x="452" y="340">Worker Service (nội bộ)</text>
+  <text class="sc" x="452" y="360">system workflow · replication</text>
+
+  <!-- Lưu trữ & bên ngoài -->
+  <rect class="grp" x="584" y="40" width="160" height="360" rx="12"/>
+  <text class="hl" x="596" y="60">Lưu trữ · bên ngoài</text>
+  <rect class="box" x="592" y="76" width="144" height="96" rx="8"/>
+  <text class="hc" x="664" y="98">Persistence DB</text>
+  <text class="sc" x="664" y="118">Cassandra · PostgreSQL</text>
+  <text class="sc" x="664" y="134">· MySQL</text>
+  <text class="sc" x="664" y="154">history · state · task</text>
+  <rect class="box" x="592" y="196" width="144" height="96" rx="8"/>
+  <text class="hc" x="664" y="218">Visibility</text>
+  <text class="sc" x="664" y="238">Elasticsearch/OpenSearch</text>
+  <text class="sc" x="664" y="254">hoặc SQL</text>
+  <text class="sc" x="664" y="274">list · filter workflow</text>
+  <rect class="ext" x="592" y="316" width="144" height="64" rx="8"/>
+  <text class="hc" x="664" y="340">Dịch vụ ngoài</text>
+  <text class="sc" x="664" y="360">PSP · kho · email</text>
+
+  <!-- ① Client → Frontend -->
+  <path class="ln" d="M180,106 L220,106" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="92" r="9"/><text class="nt" x="200" y="96">1</text>
+  <!-- ② Frontend → History -->
+  <path class="ln" d="M318,110 L348,110" marker-end="url(#a)"/>
+  <circle class="n" cx="334" cy="96" r="9"/><text class="nt" x="334" y="100">2</text>
+  <!-- ③ History → Persistence -->
+  <path class="ln" d="M554,112 L590,112" marker-end="url(#a)"/>
+  <circle class="n" cx="572" cy="98" r="9"/><text class="nt" x="572" y="102">3</text>
+  <!-- History → Visibility (bản ghi để tìm kiếm) -->
+  <path class="ln dash" d="M554,150 L574,150 L574,244 L590,244" marker-end="url(#a)"/>
+  <!-- ④ History → Matching -->
+  <path class="ln" d="M452,172 L452,194" marker-end="url(#a)"/>
+  <circle class="n" cx="468" cy="183" r="9"/><text class="nt" x="468" y="187">4</text>
+  <!-- ⑤ Worker poll Workflow Task (kéo) -->
+  <path class="ln" d="M168,248 L220,248" marker-end="url(#a)"/>
+  <path class="ln" d="M318,248 L348,248" marker-end="url(#a)"/>
+  <circle class="n" cx="194" cy="236" r="9"/><text class="nt" x="194" y="240">5</text>
+  <!-- ⑥ Commands trả về -->
+  <path class="ln dash" d="M168,274 L220,274" marker-end="url(#a)"/>
+  <circle class="n" cx="194" cy="288" r="9"/><text class="nt" x="194" y="292">6</text>
+  <!-- ⑦ Worker poll Activity Task -->
+  <path class="ln" d="M168,328 L220,328" marker-end="url(#a)"/>
+  <circle class="n" cx="194" cy="316" r="9"/><text class="nt" x="194" y="320">7</text>
+  <!-- ⑧ Activity → dịch vụ ngoài -->
+  <path class="ln" d="M104,356 L104,420 L664,420 L664,382" marker-end="url(#a)"/>
+  <circle class="n" cx="384" cy="420" r="9"/><text class="nt" x="384" y="424">8</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">Client gọi StartWorkflow qua Frontend.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">History ghi WorkflowExecutionStarted vào shard.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">Event history, state, timer nằm ở Persistence DB.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">4</text>
+  <text class="lg" x="42" y="530">History tạo Workflow Task trong Task Queue.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">5</text>
+  <text class="lg" x="402" y="470">Worker long-poll: worker kéo task, server không đẩy.</text>
+  <circle class="n" cx="388" cy="486" r="8"/><text class="nt" x="388" y="490">6</text>
+  <text class="lg" x="402" y="490">Worker replay code, trả Commands; History ghi event.</text>
+  <circle class="n" cx="388" cy="506" r="8"/><text class="nt" x="388" y="510">7</text>
+  <text class="lg" x="402" y="510">Worker poll Activity Task, chạy rồi báo kết quả.</text>
+  <circle class="n" cx="388" cy="526" r="8"/><text class="nt" x="388" y="530">8</text>
+  <text class="lg" x="402" y="530">Chỉ activity gọi dịch vụ ngoài; lỗi thì retry.</text>
+</svg>

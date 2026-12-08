@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu mọi sự kiện đã xảy ra rồi chạy lại code để dựng trạng thái, thay vì lưu trạng thái trung gian.",
     tradeoff: "Code workflow bị ràng buộc deterministic, và đổi code khi còn execution đang chạy cần chiến lược versioning.",
   },
+  diagrams: [
+    {
+      src: "content/svg/temporal-architecture.svg",
+      caption: "Kiến trúc Temporal: Client và Worker của bạn đi qua Frontend; History ghi event theo shard vào Persistence DB; Matching giữ Task Queue; Worker long-poll để kéo task; chỉ activity gọi dịch vụ ngoài.",
+      source: "https://docs.temporal.io/temporal-service/temporal-server",
+    },
+  ],
   table: {
     head: ["", "Workflow", "Activity"],
     rows: [
@@ -51,6 +58,34 @@ BK.topic({
     {
       t: "**Event History có giới hạn** 51.200 event hoặc 50 MB; **Continue-As-New** đóng execution, mở execution mới để reset history.",
       why: "Temporal cảnh báo từ 10.240 event hoặc 10 MB (https://docs.temporal.io/workflow-execution/limits). Workflow chạy lâu hoặc lặp vô hạn phải gọi Continue-As-New định kỳ (https://docs.temporal.io/workflow-execution/event).",
+    },
+  ],
+  sections: [
+    {
+      title: "Kiến trúc: ai chạy gì",
+      intro: "Temporal Server gồm bốn service scale độc lập, cộng Persistence DB và Visibility store. Code workflow và activity **không** chạy trên server mà chạy trên Worker do bạn deploy.",
+      table: {
+        head: ["Thành phần", "Làm gì", "Vì sao quan trọng"],
+        rows: [
+          { cells: ["Frontend", "Gateway stateless: auth, rate limit, định tuyến mọi lời gọi (start, poll, signal)", "Client và Worker chỉ cần biết một địa chỉ"], why: "Frontend xử lý mọi lời gọi vào, kể cả worker poll và truy vấn visibility (https://docs.temporal.io/temporal-service/temporal-server)." },
+          { cells: ["History", "Giữ mutable state, timer, ghi Event History; mỗi workflow thuộc một shard theo hash(namespace, workflowId)", "Số History Shard cố định khi tạo cluster, chọn sai thì không đổi được"], why: "Docs: số shard phải chọn trước khi tích hợp database và không đổi được sau đó; khuyến nghị 1 process History cho mỗi 500 shard (https://docs.temporal.io/temporal-service/temporal-server)." },
+          { cells: ["Matching", "Giữ Task Queue, ghép Workflow Task và Activity Task với worker đang poll", "Worker kéo việc nên server không cần biết địa chỉ worker"], why: "Worker poll Task Queue bằng RPC đồng bộ và chỉ poll khi còn chỗ trống (https://docs.temporal.io/task-queue)." },
+          { cells: ["Worker Service", "Chạy system workflow nội bộ, replication", "Không phải worker của bạn, dễ nhầm tên"] },
+          { cells: ["Persistence DB", "Lưu history, mutable state, task, metadata namespace", "Phụ thuộc bắt buộc duy nhất: Cassandra, PostgreSQL hoặc MySQL"], why: "Mọi trạng thái workflow nằm trong database này, nên nó chậm hoặc chết thì cả cluster dừng; SQLite chỉ dành cho dev và test (https://docs.temporal.io/temporal-service/persistence)." },
+          { cells: ["Visibility", "Lưu bản ghi để list và filter workflow", "Production tải cao nên dùng Elasticsearch hoặc OpenSearch"], why: "Tìm workflow theo trạng thái hay search attribute là truy vấn lọc nhiều điều kiện, việc mà kho key-value của history không làm tốt; SQL đủ cho cụm nhỏ, tải cao thì cần search engine (https://docs.temporal.io/temporal-service/visibility)." },
+        ],
+      },
+    },
+    {
+      title: "Một bước của workflow đi thế nào",
+      flow: true,
+      points: [
+        { t: "**Client** gọi StartWorkflow; History ghi `WorkflowExecutionStarted` và `WorkflowTaskScheduled`.", why: "`WorkflowExecutionStarted` là event đầu tiên của mọi Event History (https://docs.temporal.io/references/events)." },
+        { t: "**History** đặt Workflow Task vào Task Queue ở Matching.", why: "Workflow Task đẩy workflow đi thêm một bước; có ba loại task: Workflow, Activity, Nexus (https://docs.temporal.io/tasks)." },
+        { t: "**Worker** long-poll, nhận task, replay code theo history và gửi Commands như `ScheduleActivityTask`.", why: "Worker replay toàn bộ execution từ history rồi gửi Commands về server để hoàn tất Workflow Task (https://docs.temporal.io/tasks)." },
+        { t: "**History** biến Command thành event, đặt Activity Task; worker chạy activity, báo kết quả.", why: "`ActivityTaskStarted` chỉ được ghi khi activity đóng, nên các lần retry lỗi không làm phình history (https://docs.temporal.io/references/events)." },
+        { t: "Có kết quả mới → History tạo Workflow Task tiếp; vòng lặp lặp lại tới `WorkflowExecutionCompleted`.", why: "Mỗi vòng là: tạo task, worker kéo task, worker trả Command hoặc kết quả, History ghi event." },
+      ],
     },
   ],
   tips: [
