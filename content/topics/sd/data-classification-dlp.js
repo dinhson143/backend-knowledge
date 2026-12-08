@@ -34,24 +34,24 @@ BK.topic({
   sections: [
     {
       title: "Phân loại một hệ thống theo NIST",
-      intro: "Bốn bước của SP 800-60 Vol. 1. Phân loại dữ liệu cá nhân theo GDPR xem Privacy Engineering & GDPR.",
+      intro: "Bốn bước của SP 800-60 Vol. 1. Phân loại dữ liệu cá nhân theo GDPR nằm ở bài khác. Xem Privacy Engineering & GDPR.",
       flow: true,
       points: [
         {
           t: "**Liệt kê loại thông tin** — hệ thống giữ những loại dữ liệu nào: đơn hàng, thẻ, log, hồ sơ nhân sự.",
-          why: "Bước 1 của SP 800-60 là Identify Information Types; Volume 2 có danh mục loại thông tin mẫu kèm mức đề xuất (https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final).",
+          why: "Bước 1 của SP 800-60 là Identify Information Types; Volume 2 có danh mục loại thông tin mẫu kèm mức đề xuất (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf).",
         },
         {
           t: "**Chọn mức tạm** — chấm từng loại theo confidentiality, integrity, availability.",
-          why: "FIPS 199 viết mỗi loại thành SC = {(confidentiality, mức), (integrity, mức), (availability, mức)}, mức là LOW, MODERATE, HIGH hoặc NOT APPLICABLE (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf). Ba trục tách nhau: giá sản phẩm công khai có confidentiality thấp nhưng integrity có thể cao.",
+          why: "FIPS 199 viết mỗi loại thành SC = {(confidentiality, mức), (integrity, mức), (availability, mức)}, mức là LOW, MODERATE, HIGH, hoặc NOT APPLICABLE chỉ cho confidentiality (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf). Ba trục tách nhau: giá sản phẩm công khai có confidentiality thấp nhưng integrity có thể cao.",
         },
         {
-          t: "**Rà và điều chỉnh** — nâng mức khi dữ liệu gộp lại hoặc đặt trong ngữ cảnh trở nên nhạy hơn.",
-          why: "SP 800-60 nói dữ liệu ít nhạy khi đứng riêng có thể rất nhạy khi gộp, ví dụ số tài khoản gắn với danh tính một người. Khi đó mức của hệ thống có thể phải cao hơn mức của từng loại (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf).",
+          t: "**Rà và điều chỉnh** — xem lại mức tạm theo tổ chức, nhiệm vụ, cách dùng và việc chia sẻ dữ liệu.",
+          why: "Mức đề xuất ở Volume 2 chỉ là điểm xuất phát; tổ chức chỉnh từng trục theo các yếu tố đặc biệt và ghi lại lý do mỗi lần chỉnh (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf).",
         },
         {
           t: "**Gán mức cho hệ thống** — lấy mức cao nhất của mọi loại thông tin trên mỗi trục.",
-          why: "FIPS 199 gọi đây là high water mark: mỗi trục của hệ thống bằng giá trị cao nhất trong các loại thông tin nằm trên nó (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf). Một bảng HIGH lọt vào DB chung kéo cả DB lên HIGH, nên tách dữ liệu nhạy ra kho riêng.",
+          why: "FIPS 199 gọi đây là high water mark: mỗi trục của hệ thống bằng giá trị cao nhất trong các loại thông tin nằm trên nó (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf). SP 800-60 cho phép nâng mức hệ thống cao hơn mọi loại thông tin khi gộp dữ liệu làm lộ nhiều hơn, ví dụ số tài khoản gắn với danh tính một người (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf). Một bảng HIGH lọt vào DB chung kéo cả DB lên HIGH.",
         },
       ],
     },
@@ -65,7 +65,7 @@ BK.topic({
           ["Internal", "Encryption at rest mặc định", "Nhân viên đã đăng nhập", "Không gửi ra ngoài công ty"],
           {
             cells: ["Confidential", "KMS key riêng theo nhóm dữ liệu", "Theo vai trò, có audit log", "Chỉ qua kênh đã duyệt, DLP giám sát"],
-            why: "Key riêng cho phép tách quyền giải mã theo nhóm dữ liệu và xem ai dùng key trong CloudTrail. Bảng này là chính sách mẫu suy ra từ mức tác động, không phải danh sách của một chuẩn.",
+            why: "Key riêng cho phép tách quyền giải mã theo nhóm dữ liệu và xem ai dùng key trong CloudTrail.",
           },
           {
             cells: ["Restricted", "Field-level encryption hoặc tokenization, kho tách riêng", "Vài service được chỉ định, quyền tạm thời", "DLP chặn; không vào log, không vào môi trường dev"],
@@ -116,7 +116,7 @@ BK.topic({
             why: "DLP giám sát dữ liệu at rest, in use và in motion; mỗi vị trí có điều kiện cài đặt riêng (https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp).",
           },
           {
-            cells: ["Điều kiện", "Khi nào item khớp policy", "Hơn 95 số định danh gửi ra ngoài tổ chức"],
+            cells: ["Điều kiện", "Khi nào item khớp policy", "95 số an sinh xã hội gửi cho người nhận ngoài tổ chức"],
             why: "Điều kiện và hành động gom trong một rule. Ví dụ 95 số SSN gửi cho người nhận ngoài tổ chức lấy từ tài liệu Purview (https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp).",
           },
           {
@@ -136,11 +136,11 @@ BK.topic({
   points: [
     {
       t: "**Bản sao giữ nhãn của nguồn** — export, cache, warehouse chứa dữ liệu Restricted cũng là Restricted.",
-      why: "Kiểm soát chỉ hiệu quả khi đi theo dữ liệu; một file CSV export không nhãn sẽ thoát khỏi mọi rule. Đây là suy luận từ cơ chế, cũng là lý do cần quét định kỳ thay vì tin nhãn gắn tay.",
+      why: "Kiểm soát chỉ hiệu quả khi đi theo dữ liệu; một file CSV export không nhãn sẽ thoát khỏi mọi rule. Vì vậy cần quét định kỳ thay vì tin nhãn gắn tay.",
     },
     {
       t: "**Phân loại trước, biện pháp sau** — không mã hoá field cho mọi cột, không khoá mọi bucket như nhau.",
-      why: "Mức tác động cho biết nên tốn bao nhiêu cho mỗi loại dữ liệu. High water mark cũng cho thấy trộn dữ liệu nhạy vào kho chung làm cả kho phải theo mức cao nhất (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf).",
+      why: "Mức tác động theo FIPS 199 cho biết nên tốn bao nhiêu cho mỗi loại dữ liệu (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf).",
     },
   ],
   tips: [
