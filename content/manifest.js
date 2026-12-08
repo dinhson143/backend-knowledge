@@ -785,6 +785,7 @@
     "content/sims/inbox-dedup.js",
     "content/sims/zk-lock.js",
     "content/sims/flink-checkpoint.js",
+    "content/sims/pod-shutdown.js",
     "content/roadmap.js",
     // engine + app luôn nạp cuối
     "engine/diagrams.js",
