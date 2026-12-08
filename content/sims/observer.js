@@ -1,7 +1,7 @@
 BK.sim({
   id: "observer",
   title: "Observer: 1 subject, nhiều observer",
-  topics: ["patterns-gof"],
+  topics: ["patterns-gof", "patterns-behavioral"],
   scenario: "Giá cổ phiếu thay đổi, nhiều thành phần cần phản ứng mà Subject không cần biết chúng là ai.",
   context: "**Subject** (Stock AAPL) giữ danh sách observer và gọi `update()` khi giá đổi, chỉ biết interface `Observer` nên thêm observer không phải sửa Subject. Theo dõi giá và số observer dưới Subject, và việc mỗi observer làm khi nhận update.",
   nodes: [
