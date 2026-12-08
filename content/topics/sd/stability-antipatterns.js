@@ -14,6 +14,13 @@ BK.topic({
     idea: "Coi mỗi lời gọi ngoài, tập kết quả và tài nguyên sống lâu là điểm có thể hỏng, rồi đặt giới hạn.",
     tradeoff: "Giới hạn và dọn dẹp thêm việc, và ngưỡng chặt quá làm từ chối cả tải hợp lệ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/stability-antipatterns-cascade.svg",
+      caption: "Một Payment API chậm làm thread của order service kẹt, rồi front-end kẹt theo, trong khi health check nông vẫn xanh; chữ xanh là cách chặn ở từng tầng.",
+      source: "https://sre.google/sre-book/addressing-cascading-failures/",
+    },
+  ],
   table: {
     head: ["Antipattern", "Dấu hiệu", "Cách phòng"],
     rows: [
@@ -43,6 +50,30 @@ BK.topic({
       },
     ],
   },
+  sections: [
+    {
+      title: "Một integration point chậm lan thành sập",
+      flow: true,
+      points: [
+        {
+          t: "**Phụ thuộc chậm** — Payment API trả lời chậm chứ không lỗi hẳn.",
+          why: "Lỗi hẳn trả về ngay và giải phóng thread; phản hồi chậm giữ thread suốt thời gian chờ (https://media.pragprog.com/titles/mnee2/antipatterns.pdf). Vì vậy chậm nguy hơn chết.",
+        },
+        {
+          t: "**Thread kẹt, pool cạn** — order service chờ không timeout nên mọi thread đều đang chờ.",
+          why: "Process vẫn sống nhưng không phục vụ được request nào. Timeout bao cả bước đọc dữ liệu và circuit breaker làm lời gọi thất bại nhanh, trả thread về pool.",
+        },
+        {
+          t: "**Tầng trước kẹt theo** — front-end 100 thread dồn vào back-end chỉ chịu 10 request đồng thời.",
+          why: "Phụ thuộc chậm giữ thread của bạn, pool cạn, rồi lỗi lan ngược lên (https://sre.google/sre-book/addressing-cascading-failures/). Giới hạn tầng trước theo sức tầng sau, và bulkhead tách pool theo đích để một đích chậm không ăn hết thread.",
+        },
+        {
+          t: "**Không ai thấy** — health check nông vẫn xanh nên load balancer vẫn gửi người dùng vào.",
+          why: "Health check chỉ hỏi process có sống không thì không thấy pool đã cạn. Load shedding từ chối sớm phần vượt sức để phần còn lại vẫn được phục vụ.",
+        },
+      ],
+    },
+  ],
   points: [
     {
       t: "**Fail fast** — từ chối ngay khi biết chắc không làm xong, trước khi tốn tài nguyên.",

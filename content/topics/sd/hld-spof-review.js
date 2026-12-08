@@ -14,7 +14,32 @@ BK.topic({
     idea: "Rà theo từng đường dữ liệu đi qua, kể cả hộp không vẽ trên sơ đồ.",
     tradeoff: "Rà kỹ tốn vài phút của buổi phỏng vấn; chỉ nêu tên và cách gỡ, để chi tiết cho deep dive.",
   },
+  diagrams: [
+    {
+      src: "content/svg/hld-spof-review-paths.svg",
+      caption: "Ba đường cần rà trên HLD: đường request, đường ghi và phụ thuộc ngoài; hộp đỏ là SPOF hay bị sót vì trông như không phải thành phần chính.",
+      source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/resilience-analysis-framework/overview.html",
+    },
+  ],
   sections: [
+    {
+      title: "Rà ba đường theo thứ tự",
+      flow: true,
+      points: [
+        {
+          t: "**Đường request** — đi từ client qua cert, LB, app tới mọi service được gọi đồng bộ.",
+          why: "Hộp nào trên đường này chết một mình là mọi request lỗi. Auth service gọi sync và LB chỉ bật một AZ là hai hộp hay bị bỏ qua vì trông như hạ tầng có sẵn.",
+        },
+        {
+          t: "**Đường ghi** — đi từ app tới primary, ID generator, queue, consumer và cron.",
+          why: "Đường ghi thường có đúng một bản nhận ghi. Cron và consumer chạy một instance chết lặng lẽ: không request nào lỗi, chỉ việc nền ngừng chạy.",
+        },
+        {
+          t: "**Phụ thuộc ngoài** — kê thứ không vẽ trên sơ đồ: NAT, secret store, API bên thứ ba, control plane.",
+          why: "Mỗi hộp hỏi cùng một câu: chết một mình thì FR chính có ngừng không. Có thì ghi tên hộp và một câu cách gỡ; so cái giá dự phòng với SLO trước khi gỡ.",
+        },
+      ],
+    },
     {
       title: "Đường request: client tới app",
       table: {

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba cách phục vụ queue high (OTP, đặt lại mật khẩu) và queue low (export báo cáo): một pool đọc high trước làm low đói khi high không bao giờ rỗng; pool riêng mỗi queue thì low không đói nhưng worker high rảnh không giúp low; đọc theo trọng số 2:1 thì low luôn có phần nhỏ; aging publish lại message low quá tuổi vào high</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="338" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Cùng hai queue: high (OTP, reset mật khẩu) và low (export báo cáo).</text>
+  <rect class="grp" x="16" y="40" width="232" height="236" rx="12"/>
+  <text class="hl" x="28" y="60">Một pool, đọc high trước</text>
+  <rect class="grp" x="264" y="40" width="232" height="236" rx="12"/>
+  <text class="hl" x="276" y="60">Pool riêng mỗi queue</text>
+  <rect class="grp" x="512" y="40" width="232" height="236" rx="12"/>
+  <text class="hl" x="524" y="60">Một pool, trọng số 2:1</text>
+  <rect class="box" x="28" y="72" width="100" height="48" rx="8"/>
+  <text class="hc" x="78" y="92">high</text>
+  <text class="sc" x="78" y="110">OTP, reset</text>
+  <rect class="box" x="28" y="140" width="100" height="48" rx="8"/>
+  <text class="hc" x="78" y="160">low</text>
+  <text class="sc" x="78" y="178">export báo cáo</text>
+  <rect class="box" x="276" y="72" width="100" height="48" rx="8"/>
+  <text class="hc" x="326" y="92">high</text>
+  <text class="sc" x="326" y="110">OTP, reset</text>
+  <rect class="box" x="276" y="140" width="100" height="48" rx="8"/>
+  <text class="hc" x="326" y="160">low</text>
+  <text class="sc" x="326" y="178">export báo cáo</text>
+  <rect class="box" x="524" y="72" width="100" height="48" rx="8"/>
+  <text class="hc" x="574" y="92">high</text>
+  <text class="sc" x="574" y="110">OTP, reset</text>
+  <rect class="box" x="524" y="140" width="100" height="48" rx="8"/>
+  <text class="hc" x="574" y="160">low</text>
+  <text class="sc" x="574" y="178">export báo cáo</text>
+  <rect class="app" x="156" y="72" width="80" height="116" rx="8"/>
+  <text class="hc" x="196" y="118">Pool</text>
+  <text class="sc" x="196" y="136">high rỗng</text>
+  <text class="sc" x="196" y="152">mới đọc low</text>
+  <rect class="app" x="404" y="72" width="80" height="48" rx="8"/>
+  <text class="hc" x="444" y="100">Pool A</text>
+  <rect class="app" x="404" y="140" width="80" height="48" rx="8"/>
+  <text class="hc" x="444" y="168">Pool B</text>
+  <rect class="app" x="652" y="72" width="80" height="116" rx="8"/>
+  <text class="hc" x="692" y="118">Pool</text>
+  <text class="sc" x="692" y="136">2 lượt high</text>
+  <text class="sc" x="692" y="152">1 lượt low</text>
+  <path class="ln" d="M128,96 L154,96" marker-end="url(#a)"/>
+  <path class="ln dash red" d="M128,164 L154,164" marker-end="url(#ar)"/>
+  <path class="ln" d="M376,96 L402,96" marker-end="url(#a)"/>
+  <path class="ln" d="M376,164 L402,164" marker-end="url(#a)"/>
+  <path class="ln" d="M624,96 L650,96" marker-end="url(#a)"/>
+  <text class="sc" x="638" y="92">2</text>
+  <path class="ln" d="M624,164 L650,164" marker-end="url(#a)"/>
+  <text class="sc" x="638" y="160">1</text>
+  <text class="lr" x="28" y="214">high không rỗng → low đói mãi</text>
+  <text class="lg" x="28" y="234">Đơn giản, không hứa gì cho low.</text>
+  <text class="lg" x="28" y="254">Sidekiq: queue xếp theo thứ tự.</text>
+  <text class="lgg" x="276" y="214">low không đói: có worker riêng</text>
+  <text class="lg" x="276" y="234">Worker A rảnh không giúp low.</text>
+  <text class="lg" x="276" y="254">Hợp khi mỗi lớp có SLO riêng.</text>
+  <text class="lgg" x="524" y="214">low luôn có một phần nhỏ</text>
+  <text class="lg" x="524" y="234">high đôi khi chờ một lượt low.</text>
+  <text class="lg" x="524" y="254">Sidekiq: trọng số 2 = gấp đôi.</text>
+  <text class="t" x="20" y="302">Aging: message low chờ quá ngưỡng thì app publish lại vào queue high.</text>
+  <text class="t" x="20" y="322">Prefetch: message đã nằm trong buffer consumer không bị message gấp vượt mặt.</text>
+</svg>

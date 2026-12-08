@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một thiết bị MQTT 5: CONNECT với Client Identifier dev-42, Keep Alive, Session Expiry và Will; SUBSCRIBE devices/dev-42/cmd QoS 1; broker gửi ngay retained message của topic; backend PUBLISH lệnh, mỗi chặng ack theo QoS riêng bằng PUBACK; PINGREQ giữ kết nối, im lặng quá 1,5 lần Keep Alive thì broker đóng; rớt mạng thì broker publish Will devices/dev-42/status offline sau Will Delay; reconnect vào session cũ nhận lại subscription và message QoS 1 tồn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="490" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Thiết bị dev-42 giữ một kết nối lâu dài; broker giữ session, retained message và Will.</text>
+  <rect class="app" x="20" y="60" width="150" height="250" rx="8"/>
+  <text class="hc" x="95" y="181">Thiết bị dev-42</text>
+  <text class="sc" x="95" y="199">mạng chập chờn</text>
+  <rect class="srv" x="330" y="60" width="180" height="250" rx="8"/>
+  <text class="hc" x="420" y="149">Broker</text>
+  <text class="sc" x="420" y="167">session theo</text>
+  <text class="sc" x="420" y="183">Client Identifier</text>
+  <text class="sc" x="420" y="199"></text>
+  <text class="sc" x="420" y="215">retained message</text>
+  <text class="sc" x="420" y="231">Will chờ phát</text>
+  <rect class="app" x="600" y="60" width="140" height="250" rx="8"/>
+  <text class="hc" x="670" y="173">Backend</text>
+  <text class="sc" x="670" y="191">gửi lệnh,</text>
+  <text class="sc" x="670" y="207">nghe trạng thái</text>
+  <path class="ln" d="M170,84 L328,84" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="84" r="9"/>
+  <text class="nt" x="184" y="88">1</text>
+  <text class="sc" x="262" y="78">CONNECT · Will</text>
+  <path class="ln" d="M170,118 L328,118" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="118" r="9"/>
+  <text class="nt" x="184" y="122">2</text>
+  <text class="sc" x="262" y="112">SUBSCRIBE QoS 1</text>
+  <path class="ln" d="M330,152 L172,152" marker-end="url(#a)"/>
+  <circle class="n" cx="316" cy="152" r="9"/>
+  <text class="nt" x="316" y="156">3</text>
+  <text class="sc" x="256" y="146">retained message</text>
+  <path class="ln" d="M600,186 L512,186" marker-end="url(#a)"/>
+  <circle class="n" cx="586" cy="186" r="9"/>
+  <text class="nt" x="586" y="190">4</text>
+  <text class="sc" x="550" y="180">PUBLISH</text>
+  <path class="ln" d="M330,186 L172,186" marker-end="url(#a)"/>
+  <text class="sc" x="256" y="180">PUBLISH · PUBACK</text>
+  <path class="ln dash" d="M170,220 L328,220" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="220" r="9"/>
+  <text class="nt" x="184" y="224">5</text>
+  <text class="sc" x="262" y="214">PINGREQ</text>
+  <path class="ln red" d="M510,254 L598,254" marker-end="url(#ar)"/>
+  <circle class="nb" cx="524" cy="254" r="9"/>
+  <text class="nt" x="524" y="258">6</text>
+  <text class="lr" x="560" y="248" style="text-anchor:middle">Will</text>
+  <path class="ln" d="M170,288 L328,288" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="288" r="9"/>
+  <text class="nt" x="184" y="292">7</text>
+  <text class="sc" x="262" y="282">CONNECT lại</text>
+  <line x1="20" y1="332" x2="740" y2="332" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="352" r="8"/>
+  <text class="nt" x="28" y="356">1</text>
+  <text class="lg" x="42" y="356">CONNECT: Client Identifier, Keep Alive, Session Expiry, Will.</text>
+  <circle class="n" cx="28" cy="372" r="8"/>
+  <text class="nt" x="28" y="376">2</text>
+  <text class="lg" x="42" y="376">SUBSCRIBE devices/dev-42/cmd với QoS tối đa 1.</text>
+  <circle class="n" cx="28" cy="392" r="8"/>
+  <text class="nt" x="28" y="396">3</text>
+  <text class="lg" x="42" y="396">Broker gửi ngay retained message cuối của topic.</text>
+  <circle class="n" cx="28" cy="412" r="8"/>
+  <text class="nt" x="28" y="416">4</text>
+  <text class="lg" x="42" y="416">Mỗi chặng ack theo QoS riêng (QoS 1: PUBACK).</text>
+  <circle class="n" cx="28" cy="432" r="8"/>
+  <text class="nt" x="28" y="436">5</text>
+  <text class="lg" x="42" y="436">Im lặng quá 1,5 × Keep Alive thì broker đóng kết nối.</text>
+  <circle class="nb" cx="28" cy="452" r="8"/>
+  <text class="nt" x="28" y="456">6</text>
+  <text class="lr" x="42" y="456">Rớt mạng: sau Will Delay, broker publish Will.</text>
+  <circle class="n" cx="28" cy="472" r="8"/>
+  <text class="nt" x="28" y="476">7</text>
+  <text class="lg" x="42" y="476">Reconnect vào session cũ: nhận lại message QoS 1 tồn.</text>
+</svg>

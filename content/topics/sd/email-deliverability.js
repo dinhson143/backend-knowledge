@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xác thực domain, tự động chặn địa chỉ bounce cứng và complaint, tách transactional khỏi marketing.",
     tradeoff: "Thêm bản ghi DNS, webhook sự kiện và kho suppression phải giữ; tăng volume phải chờ warm-up.",
   },
+  diagrams: [
+    {
+      src: "content/svg/email-deliverability-auth-path.svg",
+      caption: "Một email từ `example.com`: app kiểm suppression, ESP ký DKIM, receiver tra SPF, DKIM, DMARC trong DNS rồi quyết định inbox, spam hay từ chối; bounce và complaint quay về suppression.",
+      source: "https://www.rfc-editor.org/info/rfc9989",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Chứng minh gì", "Hay hỏng khi"],
     rows: [
@@ -32,6 +39,36 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một email đi qua ba lần kiểm",
+      flow: true,
+      points: [
+        {
+          t: "**Kiểm suppression** — app bỏ địa chỉ đã hard bounce hoặc complaint ngay trước khi gửi.",
+          why: "Gửi lại vào địa chỉ hard bounce làm bounce rate tăng; SES review tài khoản khi bounce rate từ 5% (https://docs.aws.amazon.com/ses/latest/dg/faqs-enforcement.html). List dùng chung cho mọi service gửi mail.",
+        },
+        {
+          t: "**ESP ký và gửi** — DKIM `d=example.com`, MAIL FROM là `bounce.example.com`.",
+          why: "Mặc định nhiều ESP ký bằng domain của họ, nên DMARC fail dù SPF và DKIM pass. Custom MAIL FROM và DKIM bằng domain của bạn là điều kiện để aligned.",
+        },
+        {
+          t: "**Receiver kiểm SPF** — IP gửi có nằm trong TXT của domain MAIL FROM không.",
+          why: "SPF kiểm MAIL FROM và HELO, không kiểm header From người dùng thấy (https://www.rfc-editor.org/rfc/rfc7208.html). Mail bị forward đổi IP gửi nên SPF fail.",
+        },
+        {
+          t: "**Receiver kiểm DKIM** — lấy public key ở `s2026._domainkey.example.com`, kiểm chữ ký header và body.",
+          why: "Chữ ký đúng chứng minh domain `d=` nhận trách nhiệm và nội dung chưa bị sửa (https://www.rfc-editor.org/rfc/rfc6376.html). DKIM sống sót qua forward nếu không ai sửa nội dung.",
+        },
+        {
+          t: "**Receiver áp DMARC** — From phải khớp domain của SPF hoặc DKIM đã pass, rồi áp `p=`.",
+          why: "Chỉ cần một trong hai pass với domain aligned; relaxed chấp nhận cùng organizational domain (https://www.rfc-editor.org/info/rfc9989). Không aligned thì receiver làm theo `none`, `quarantine` hoặc `reject`.",
+        },
+        {
+          t: "**Phản hồi quay về** — hard bounce và complaint đưa địa chỉ vào suppression.",
+          why: "Mã `5.x.x` là lỗi vĩnh viễn nên gửi lại vô ích (RFC 3463). Complaint nghĩa là người nhận không muốn mail: ngừng mọi mail không bắt buộc tới địa chỉ đó.",
+        },
+      ],
+    },
     {
       title: "Bản ghi DNS và header tối thiểu",
       code: {

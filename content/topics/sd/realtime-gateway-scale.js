@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom việc gửi theo node gateway, đặt trần buffer cho từng kết nối, và rải việc ngắt và nối lại theo thời gian.",
     tradeoff: "Client chậm bị ngắt và phải bắt kịp từ kho bền; deploy gateway lâu hơn vì phải rút kết nối từ từ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/realtime-gateway-room-fanout.svg",
+      caption: "Tin tới room 7 được ghi bền trước, publish một bản cho mỗi gateway, gateway tra bảng room trong RAM rồi đưa vào buffer từng kết nối; buffer đầy thì xử lý client chậm, khớp năm bước fan-out.",
+      source: "https://slack.engineering/real-time-messaging/",
+    },
+  ],
   sections: [
     {
       title: "Fan-out một tin tới room lớn",

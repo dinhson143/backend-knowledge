@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tiền là value object nguyên; mọi chuyển động là các entry cân bằng, không sửa; định kỳ đối soát với nguồn bên ngoài.",
     tradeoff: "Nhiều dòng hơn vì mỗi lần sửa thêm hai entry, số dư phải tính hoặc cache, và cần job đối soát.",
   },
+  diagrams: [
+    {
+      src: "content/svg/money-ledger-reconciliation.svg",
+      caption: "Job đối soát khớp báo cáo payout của PSP với ledger double-entry theo id; dòng lệch được phân loại rồi sửa bằng entry điều chỉnh mới, khớp năm bước đối soát với PSP.",
+      source: "https://docs.stripe.com/reports/payout-reconciliation",
+    },
+  ],
   table: {
     head: ["Sai lầm", "Hỏng thế nào", "Làm đúng"],
     rows: [

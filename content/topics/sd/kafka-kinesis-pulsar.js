@@ -14,6 +14,13 @@ BK.topic({
     idea: "So ba hệ theo cùng tiêu chí: đơn vị song song, nơi lưu, thứ tự, retention, kiểu consumer.",
     tradeoff: "Managed thì bớt vận hành nhưng chịu quota cố định; tự chạy thì linh hoạt nhưng phải nuôi cluster.",
   },
+  diagrams: [
+    {
+      src: "content/svg/kafka-kinesis-pulsar-storage.svg",
+      caption: "Kafka giữ partition trên đĩa broker, Kinesis chia stream thành shard có quota cứng do AWS vận hành, Pulsar tách broker phục vụ khỏi bookie giữ dữ liệu.",
+      source: "https://pulsar.apache.org/docs/next/concepts-architecture-overview/",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Kafka", "Kinesis Data Streams", "Pulsar"],
     rows: [

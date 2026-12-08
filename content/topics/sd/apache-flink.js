@@ -14,6 +14,13 @@ BK.topic({
     idea: "Định kỳ chụp state và vị trí đọc, rồi phục hồi từ ảnh chụp đó.",
     tradeoff: "State lớn đòi backend trên đĩa chậm hơn; exactly-once ra ngoài cần sink hợp tác.",
   },
+  diagrams: [
+    {
+      src: "content/svg/apache-flink-checkpoint.svg",
+      caption: "JobManager nhận job, cấp task slot và kích hoạt checkpoint; barrier đi từ source, operator chụp keyed state sang checkpoint storage, sink commit khi checkpoint xong, lỗi thì khôi phục rồi đọc lại từ offset đã lưu.",
+      source: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/flink-architecture/",
+    },
+  ],
   table: {
     head: ["", "HashMapStateBackend", "EmbeddedRocksDBStateBackend"],
     rows: [
@@ -32,6 +39,38 @@ BK.topic({
       ["Incremental checkpoint", "Không", "Có"],
     ],
   },
+  sections: [
+    {
+      title: "Một job chạy và chụp checkpoint",
+      flow: true,
+      points: [
+        {
+          t: "**Gửi job** — client chuẩn bị dataflow rồi gửi tới Dispatcher của JobManager.",
+          why: "Client không thuộc runtime, chỉ chuẩn bị và gửi dataflow; Dispatcher khởi động một JobMaster cho mỗi job (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/flink-architecture/).",
+        },
+        {
+          t: "**Cấp slot, chạy task** — JobMaster xin task slot qua ResourceManager rồi đặt task lên TaskManager.",
+          why: "Task slot là đơn vị cấp tài nguyên nhỏ nhất; số slot quyết định bao nhiêu task chạy cùng lúc trên một TaskManager.",
+        },
+        {
+          t: "**Chèn barrier** — JobManager kích hoạt checkpoint, source chèn barrier vào luồng cùng offset hiện tại.",
+          why: "Barrier đánh dấu điểm chụp và không vượt record, nên mọi record trước barrier thuộc checkpoint này (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
+        },
+        {
+          t: "**Chụp state** — operator nhận barrier thì ghi keyed state sang checkpoint storage.",
+          why: "Aligned checkpoint chờ barrier từ mọi input rồi mới chụp. Unaligned cho barrier vượt record đang bay và lưu chúng vào checkpoint, vẫn exactly-once.",
+        },
+        {
+          t: "**Commit đầu ra** — checkpoint xong thì sink commit giao dịch Kafka đang mở.",
+          why: "Sink ghi vào giao dịch Kafka và chỉ commit khi checkpoint hoàn tất, nên consumer `read_committed` không thấy kết quả của lần chạy bị huỷ.",
+        },
+        {
+          t: "**Khôi phục khi lỗi** — nạp state từ checkpoint gần nhất, source đọc lại từ offset đã lưu.",
+          why: "State và vị trí đọc được chụp cùng nhau, nên đọc lại từ offset đó cho ra đúng kết quả như chưa từng lỗi. Phần đã xử lý sau checkpoint bị làm lại.",
+        },
+      ],
+    },
+  ],
   points: [
     {
       t: "**Keyed state** như kho key/value nhúng: operator chỉ truy cập entry của key đang xử lý.",

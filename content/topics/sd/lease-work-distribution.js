@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi quyền giữ từng shard vào một bảng chung có hạn; worker tự gia hạn, tự nhận lease bỏ trống và tự cân lại.",
     tradeoff: "Chuyển lease mất ít nhất một failover time, bảng lease tốn thêm ghi, và việc sau checkpoint cuối bị xử lý lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lease-work-distribution-takeover.svg",
+      caption: "W1 giữ rồi mất lease của shard-17; W2 thấy `leaseCounter` đứng yên quá failover time, take bằng lần ghi có điều kiện rồi đọc tiếp từ checkpoint, khớp năm bước vòng đời lease.",
+      source: "https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.html",
+    },
+  ],
   sections: [
     {
       title: "Một dòng trong bảng lease",

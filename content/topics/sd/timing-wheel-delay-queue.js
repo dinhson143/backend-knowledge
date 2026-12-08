@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom timer vào các ô theo thời gian như mặt đồng hồ; việc phải sống qua restart thì lưu hạn chạy vào kho bền.",
     tradeoff: "Timer chỉ chạy đúng tới một tick, và delay queue bền thêm poller, thêm kho phải vận hành.",
   },
+  diagrams: [
+    {
+      src: "content/svg/timing-wheel-hierarchical.svg",
+      caption: "Timer 250 ms vào ô 240–260 ms của tầng 2, ô có việc nằm trong DelayQueue, tới 240 ms timer được chèn lại xuống tầng 1; khớp bốn bước của hierarchical timing wheel.",
+      source: "https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java",
+    },
+  ],
   sections: [
     {
       title: "Chọn cấu trúc giữ timer",

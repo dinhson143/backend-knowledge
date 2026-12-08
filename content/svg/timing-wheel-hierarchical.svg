@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hierarchical timing wheel kiểu Kafka SystemTimer với tick 1 ms và 20 ô mỗi tầng: timer timeout 250 ms vượt phạm vi 20 ms của tầng 1 nên vào tầng 2, ô 240 đến 260 ms; ô có timer được đặt vào DelayQueue nên đồng hồ nhảy thẳng tới ô có việc; tới 240 ms ô tầng 2 hết hạn và timer được chèn lại xuống tầng 1 ở ô còn 10 ms, chạy lúc 250 ms</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="410" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Timer timeout 250 ms; tick 1 ms, 20 ô mỗi tầng (mặc định SystemTimer của Kafka).</text>
+  <rect class="box" x="150" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="174" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="198" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="222" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="246" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="270" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="294" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="318" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="342" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="366" y="96" width="20" height="30" rx="4"/>
+  <rect class="srv" x="390" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="414" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="438" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="462" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="486" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="510" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="534" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="558" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="582" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="606" y="96" width="20" height="30" rx="4"/>
+  <rect class="box" x="150" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="174" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="198" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="222" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="246" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="270" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="294" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="318" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="342" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="366" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="390" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="414" y="196" width="20" height="30" rx="4"/>
+  <rect class="ext" x="438" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="462" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="486" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="510" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="534" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="558" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="582" y="196" width="20" height="30" rx="4"/>
+  <rect class="box" x="606" y="196" width="20" height="30" rx="4"/>
+  <rect class="app" x="150" y="140" width="150" height="34" rx="8"/>
+  <text class="c" x="225" y="162">timeout 250 ms</text>
+  <rect class="srv" x="150" y="280" width="470" height="50" rx="8"/>
+  <text class="hc" x="385" y="301">DelayQueue</text>
+  <text class="sc" x="385" y="319">chỉ chứa ô có timer, sắp theo hạn</text>
+  <path class="ln" d="M300,157 L443,157 L443,194" marker-end="url(#a)"/>
+  <circle class="n" cx="360" cy="157" r="9"/>
+  <text class="nt" x="360" y="161">1</text>
+  <path class="ln dash" d="M448,226 L448,278" marker-end="url(#a)"/>
+  <circle class="n" cx="432" cy="256" r="9"/>
+  <text class="nt" x="432" y="260">3</text>
+  <path class="ln dash" d="M453,196 L453,136 L400,136 L400,128" marker-end="url(#a)"/>
+  <circle class="n" cx="470" cy="160" r="9"/>
+  <text class="nt" x="470" y="164">4</text>
+  <circle class="n" cx="478" cy="211" r="9"/>
+  <text class="nt" x="478" y="215">2</text>
+  <text class="hl" x="20" y="108">Tầng 1</text>
+  <text class="sc" x="20" y="124" style="text-anchor:start">ô 1 ms · phủ 20 ms</text>
+  <text class="hl" x="20" y="208">Tầng 2</text>
+  <text class="sc" x="20" y="224" style="text-anchor:start">ô 20 ms · phủ 400 ms</text>
+  <text class="sc" x="462" y="248" style="text-anchor:start">ô 240–260 ms</text>
+  <text class="sc" x="400" y="88">còn 10 ms</text>
+  <text class="sc" x="20" y="262" style="text-anchor:start">Tầng 3 tạo khi cần:</text>
+  <text class="sc" x="20" y="278" style="text-anchor:start">ô 400 ms, phủ 8 s</text>
+  <line x1="20" y1="352" x2="740" y2="352" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="372" r="8"/>
+  <text class="nt" x="28" y="376">1</text>
+  <text class="lg" x="42" y="376">Chọn tầng: 250 ms vượt 20 ms của tầng 1, vừa tầng 2.</text>
+  <circle class="n" cx="28" cy="392" r="8"/>
+  <text class="nt" x="28" y="396">2</text>
+  <text class="lg" x="42" y="396">Bỏ vào ô 240–260 ms của tầng 2.</text>
+  <circle class="n" cx="388" cy="372" r="8"/>
+  <text class="nt" x="388" y="376">3</text>
+  <text class="lg" x="402" y="376">Ô có việc vào DelayQueue; không thức cho ô rỗng.</text>
+  <circle class="n" cx="388" cy="392" r="8"/>
+  <text class="nt" x="388" y="396">4</text>
+  <text class="lg" x="402" y="396">Tới 240 ms: chèn lại tầng 1, chạy lúc 250 ms.</text>
+</svg>

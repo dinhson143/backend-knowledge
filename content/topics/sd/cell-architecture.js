@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia khách vào nhiều cell độc lập không chia sẻ trạng thái, đặt router mỏng phía trước, và dự phòng sẵn công suất.",
     tradeoff: "Tốn thêm router, công cụ di chuyển khách giữa cell, hạ tầng chạy dư; khó truy vấn xuyên cell.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cell-architecture-router.svg",
+      caption: "Cell router mỏng đưa `tenant-42` vào cell 3; mỗi cell có dữ liệu riêng nên bản deploy lỗi ở cell 2 chỉ chạm khoảng 1/4 số khách, còn control plane đứng ngoài đường request.",
+      source: "https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.html",
+    },
+  ],
   table: {
     head: ["Cách chia", "Khách bị ảnh hưởng khi một đơn vị hỏng", "Điều kiện"],
     rows: [
@@ -36,6 +43,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một request đi qua cell router",
+      flow: true,
+      points: [
+        {
+          t: "**Request mang partition key** — ví dụ customer ID `tenant-42`, có sẵn trong hầu hết API call.",
+          why: "Key phải là grain của service: phần lớn request nằm gọn trong một cell. Request chạm nhiều cell phải qua tầng khác và phá cách ly.",
+        },
+        {
+          t: "**Router tra bảng ánh xạ** — tìm cell của `tenant-42` rồi chuyển tiếp, không làm gì khác.",
+          why: "Router là phần duy nhất mọi cell cùng dùng, nên router hỏng là hỏng mọi cell. Vì vậy AWS muốn nó là lớp mỏng nhất có thể.",
+        },
+        {
+          t: "**Cell chạy trọn workload** — app và dữ liệu riêng, không chia sẻ trạng thái với cell khác.",
+          why: "Cell dùng chung database hay cache là mất đường cách ly. Bản deploy lỗi rơi vào cell 2 thì chỉ khách của cell 2 bị ảnh hưởng, nên deploy từng cell một.",
+        },
+        {
+          t: "**Control plane đứng ngoài** — cấp phát cell và dời khách giữa cell, không xử lý request.",
+          why: "Control plane nhiều bộ phận hơn nên dễ hỏng hơn. Nó hỏng thì cell vẫn phục vụ theo bảng ánh xạ đang có, chỉ không đổi được cấu hình.",
+        },
+      ],
+    },
     {
       title: "Ba thành phần của cell-based",
       table: {

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Redis Streams consumer group: XREADGROUP với ID &gt; giao message mới và đưa vào PEL của consumer c1; c2 XACK message của mình để rời PEL; c1 restart thì đọc lịch sử bằng ID 0; c1 chết hẳn thì c2 dùng XAUTOCLAIM với min-idle để chuyển message nằm lâu sang mình; mỗi lần giao lại số lần giao tăng 1; quá ngưỡng thì XADD sang stream dead letter rồi XACK bản gốc</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="454" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Redis không tự giao lại: message chưa XACK nằm trong PEL tới khi có người claim.</text>
+  <rect class="box" x="20" y="60" width="170" height="210" rx="8"/>
+  <text class="hc" x="105" y="80">Stream orders</text>
+  <rect class="srv" x="224" y="60" width="290" height="210" rx="8"/>
+  <text class="hc" x="369" y="80">Group g · PEL</text>
+  <rect class="bad" x="552" y="60" width="188" height="90" rx="8"/>
+  <text class="hc" x="646" y="93">c1 đã chết</text>
+  <text class="sc" x="646" y="111">còn nợ 1702-0, 1703-0</text>
+  <text class="sc" x="646" y="127">restart: đọc ID 0</text>
+  <rect class="app" x="552" y="180" width="188" height="90" rx="8"/>
+  <text class="hc" x="646" y="213">c2 còn sống</text>
+  <text class="sc" x="646" y="231">XAUTOCLAIM</text>
+  <text class="sc" x="646" y="247">min-idle 60000 ms</text>
+  <rect class="bad" x="224" y="300" width="290" height="54" rx="8"/>
+  <text class="hc" x="369" y="323">Stream orders:dead</text>
+  <text class="sc" x="369" y="341">XADD rồi XACK bản gốc</text>
+  <path class="ln" d="M190,165 L222,165" marker-end="url(#a)"/>
+  <path class="ln" d="M514,105 L550,105" marker-end="url(#a)"/>
+  <circle class="n" cx="533" cy="92" r="9"/>
+  <text class="nt" x="533" y="96">1</text>
+  <path class="ln dash" d="M552,203 L516,203" marker-end="url(#a)"/>
+  <circle class="n" cx="533" cy="190" r="9"/>
+  <text class="nt" x="533" y="194">2</text>
+  <path class="ln" d="M552,247 L516,247" marker-end="url(#a)"/>
+  <circle class="n" cx="533" cy="234" r="9"/>
+  <text class="nt" x="533" y="238">4</text>
+  <path class="ln red" d="M369,270 L369,298" marker-end="url(#ar)"/>
+  <circle class="nb" cx="386" cy="285" r="9"/>
+  <text class="nt" x="386" y="289">6</text>
+  <circle class="n" cx="568" cy="76" r="9"/>
+  <text class="nt" x="568" y="80">3</text>
+  <circle class="n" cx="496" cy="128" r="9"/>
+  <text class="nt" x="496" y="132">5</text>
+  <text class="lg" x="36" y="108">1700-0</text>
+  <text class="lg" x="92" y="108">OrderPlaced</text>
+  <text class="lg" x="36" y="130">1701-0</text>
+  <text class="lg" x="92" y="130">OrderPaid</text>
+  <text class="lg" x="36" y="152">1702-0</text>
+  <text class="lg" x="92" y="152">OrderPaid</text>
+  <text class="lg" x="36" y="174">1703-0</text>
+  <text class="lg" x="92" y="174">OrderShipped</text>
+  <text class="lg" x="36" y="196">1704-0</text>
+  <text class="lg" x="92" y="196">OrderPlaced</text>
+  <text class="sc" x="36" y="240" style="text-anchor:start">group đã giao tới 1704-0</text>
+  <text class="sc" x="240" y="104" style="text-anchor:start">ID</text>
+  <text class="sc" x="306" y="104" style="text-anchor:start">chủ</text>
+  <text class="sc" x="346" y="104" style="text-anchor:start">idle</text>
+  <text class="sc" x="400" y="104" style="text-anchor:start">số lần giao</text>
+  <text class="lg" x="240" y="128">1702-0</text>
+  <text class="lg" x="306" y="128">c1</text>
+  <text class="lg" x="346" y="128">95 s</text>
+  <text class="lg" x="400" y="128">1</text>
+  <text class="lr" x="240" y="150">1703-0</text>
+  <text class="lr" x="306" y="150">c1</text>
+  <text class="lr" x="346" y="150">95 s</text>
+  <text class="lr" x="400" y="150">5 → quá ngưỡng</text>
+  <text class="lg" x="240" y="172">1704-0</text>
+  <text class="lg" x="306" y="172">c2</text>
+  <text class="lg" x="346" y="172">2 s</text>
+  <text class="lg" x="400" y="172">1</text>
+  <text class="sc" x="240" y="206" style="text-anchor:start">sau XAUTOCLAIM: 1702-0 → c2, giao 2</text>
+  <line x1="20" y1="376" x2="740" y2="376" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="396" r="8"/>
+  <text class="nt" x="28" y="400">1</text>
+  <text class="lg" x="42" y="400">XREADGROUP … &gt; giao message mới, vào PEL của c1.</text>
+  <circle class="n" cx="28" cy="416" r="8"/>
+  <text class="nt" x="28" y="420">2</text>
+  <text class="lg" x="42" y="420">XACK: message rời PEL.</text>
+  <circle class="n" cx="28" cy="436" r="8"/>
+  <text class="nt" x="28" y="440">3</text>
+  <text class="lg" x="42" y="440">c1 restart thì XREADGROUP với ID 0 lấy lại phần nợ.</text>
+  <circle class="n" cx="388" cy="396" r="8"/>
+  <text class="nt" x="388" y="400">4</text>
+  <text class="lg" x="402" y="400">c1 chết hẳn: c2 XAUTOCLAIM message idle quá ngưỡng.</text>
+  <circle class="n" cx="388" cy="416" r="8"/>
+  <text class="nt" x="388" y="420">5</text>
+  <text class="lg" x="402" y="420">Mỗi lần claim hay đọc lại, số lần giao tăng 1.</text>
+  <circle class="nb" cx="388" cy="436" r="8"/>
+  <text class="nt" x="388" y="440">6</text>
+  <text class="lr" x="402" y="440">Quá ngưỡng: XADD sang stream dead, XACK bản gốc.</text>
+</svg>

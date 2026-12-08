@@ -14,6 +14,13 @@ BK.topic({
     idea: "Queue riêng theo kênh và mức ưu tiên, kiểm tuỳ chọn trước khi gửi, dedup theo khoá, mỗi tin có TTL.",
     tradeoff: "Nhiều queue và worker để vận hành; gửi at-least-once nên thi thoảng vẫn trùng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/notification-system-pipeline.svg",
+      caption: "Một thông báo đi qua dedup, tuỳ chọn và template, vào queue riêng theo kênh và mức ưu tiên rồi tới worker gọi nhà cung cấp; số trên hình khớp sáu bước đường đi.",
+      source: "https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan",
+    },
+  ],
   table: {
     head: ["Mức", "Ví dụ", "Cách xử lý"],
     rows: [

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Scheduler Agent Supervisor cho job báo cáo đêm: scheduler chiếm lần chạy bằng một cập nhật có điều kiện đặt LockedBy và hạn complete-by trong kho trạng thái; giao bước cho agent; agent gọi dịch vụ ngoài và retry trong hạn; kết quả được ghi lại có kiểm LockedBy còn khớp; supervisor quét bước running đã quá complete-by rồi yêu cầu scheduler chạy lại, nên job phải idempotent</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="480" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ba vai: scheduler ghi trạng thái, agent chạy việc, supervisor bắt việc quá hạn.</text>
+  <rect class="app" x="20" y="70" width="190" height="130" rx="8"/>
+  <text class="hc" x="115" y="115">Scheduler</text>
+  <text class="sc" x="115" y="133">tới giờ 02:00</text>
+  <text class="sc" x="115" y="149">chiếm lần chạy</text>
+  <text class="sc" x="115" y="165">rồi giao bước</text>
+  <rect class="srv" x="270" y="70" width="240" height="130" rx="8"/>
+  <text class="hc" x="390" y="90">Kho trạng thái</text>
+  <rect class="ext" x="570" y="70" width="170" height="130" rx="8"/>
+  <text class="hc" x="655" y="115">Supervisor</text>
+  <text class="sc" x="655" y="133">quét có giới hạn:</text>
+  <text class="sc" x="655" y="149">running mà quá</text>
+  <text class="sc" x="655" y="165">complete-by</text>
+  <rect class="app" x="20" y="256" width="190" height="84" rx="8"/>
+  <text class="hc" x="115" y="294">Agent</text>
+  <text class="sc" x="115" y="312">retry trong hạn</text>
+  <rect class="box" x="270" y="256" width="240" height="84" rx="8"/>
+  <text class="hc" x="390" y="294">Dịch vụ ngoài</text>
+  <text class="sc" x="390" y="312">kho dữ liệu, email…</text>
+  <path class="ln" d="M210,105 L268,105" marker-end="url(#a)"/>
+  <circle class="n" cx="239" cy="92" r="9"/>
+  <text class="nt" x="239" y="96">1</text>
+  <path class="ln" d="M75,200 L75,254" marker-end="url(#a)"/>
+  <circle class="n" cx="89" cy="227" r="9"/>
+  <text class="nt" x="89" y="231">2</text>
+  <path class="ln" d="M210,298 L268,298" marker-end="url(#a)"/>
+  <circle class="n" cx="239" cy="285" r="9"/>
+  <text class="nt" x="239" y="289">3</text>
+  <path class="ln dash" d="M155,256 L155,202" marker-end="url(#a)"/>
+  <path class="ln dash" d="M210,165 L268,165" marker-end="url(#a)"/>
+  <circle class="n" cx="239" cy="152" r="9"/>
+  <text class="nt" x="239" y="156">4</text>
+  <path class="ln" d="M570,135 L512,135" marker-end="url(#a)"/>
+  <circle class="n" cx="541" cy="122" r="9"/>
+  <text class="nt" x="541" y="126">5</text>
+  <path class="ln dash red" d="M655,70 L655,48 L115,48 L115,68" marker-end="url(#ar)"/>
+  <text class="lr" x="385" y="42" style="text-anchor:middle">quá hạn: yêu cầu chạy lại</text>
+  <text class="lg" x="286" y="116">job report-nightly · bước 1</text>
+  <text class="lg" x="286" y="138">status = running</text>
+  <text class="lg" x="286" y="160">LockedBy = sched-2</text>
+  <text class="lg" x="286" y="182">complete-by = 02:10</text>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/>
+  <text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">Chiếm lần chạy: đặt LockedBy, complete-by có điều kiện.</text>
+  <circle class="n" cx="28" cy="402" r="8"/>
+  <text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Giao bước cho agent.</text>
+  <circle class="n" cx="28" cy="422" r="8"/>
+  <text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">Agent gọi dịch vụ ngoài, retry trong hạn.</text>
+  <circle class="n" cx="28" cy="442" r="8"/>
+  <text class="nt" x="28" y="446">4</text>
+  <text class="lg" x="42" y="446">Ghi kết quả, kiểm LockedBy còn khớp.</text>
+  <circle class="n" cx="28" cy="462" r="8"/>
+  <text class="nt" x="28" y="466">5</text>
+  <text class="lg" x="42" y="466">Supervisor thấy bước quá hạn thì cho chạy lại.</text>
+</svg>

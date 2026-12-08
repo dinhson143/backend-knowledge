@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn key là đơn vị cần thứ tự, giữ key đó tuần tự ở mọi khúc, và cho bên nhận bỏ bản cũ.",
     tradeoff: "Mỗi key chỉ chạy tuần tự: một message lỗi chặn cả key, key nóng thành nút cổ chai.",
   },
+  diagrams: [
+    {
+      src: "content/svg/message-ordering-path.svg",
+      caption: "Ba event cùng key `order-42` đi qua producer, partition, consumer, bước xử lý và bảng đích; chữ đỏ là chỗ thứ tự hay gãy, khớp sáu bước của mục kế tiếp.",
+      source: "https://kafka.apache.org/42/configuration/producer-configs/",
+    },
+  ],
   sections: [
     {
       title: "Thứ tự gãy ở đâu trên đường đi",

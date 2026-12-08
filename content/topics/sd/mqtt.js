@@ -17,6 +17,13 @@ BK.topic({
     idea: "Thiết bị giữ một kết nối MQTT tới broker, subscribe topic lệnh của mình; broker giữ message khi thiết bị rớt mạng.",
     tradeoff: "Broker giữ trạng thái từng kết nối và session, nên scale broker khó hơn scale HTTP stateless.",
   },
+  diagrams: [
+    {
+      src: "content/svg/mqtt-device-session.svg",
+      caption: "Thiết bị `dev-42` kết nối, subscribe, nhận retained message và lệnh, giữ kết nối bằng `PINGREQ`; rớt mạng thì broker publish Will, quay lại thì vào session cũ; khớp bảy bước của mục kế tiếp.",
+      source: "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+    },
+  ],
   sections: [
     {
       title: "Một thiết bị kết nối và nhận message",

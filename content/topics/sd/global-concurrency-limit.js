@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi worker xin slot ở một kho chung trước khi chạy; hết slot thì trả job về queue thay vì chạy.",
     tradeoff: "Thêm một round-trip mỗi job, kho chung thành phụ thuộc mới, và holder treo quá lease làm vượt N.",
   },
+  diagrams: [
+    {
+      src: "content/svg/global-concurrency-limit-semaphore.svg",
+      caption: "Worker xin slot trong ZSET `sem` với điểm là thời điểm hết hạn: dọn lease quá hạn, đếm rồi chiếm trong một script, gia hạn khi chạy lâu và trả slot trong `finally`.",
+      source: "https://redis.io/docs/latest/commands/zadd/",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một slot trên Redis",

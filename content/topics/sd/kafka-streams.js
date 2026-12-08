@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giữ bộ đếm trong state store cạnh code, mọi thay đổi ghi kèm ra changelog topic để dựng lại khi cần.",
     tradeoff: "Khôi phục store lớn mất thời gian, và số partition input chặn trên độ song song.",
   },
+  diagrams: [
+    {
+      src: "content/svg/kafka-streams-state-restore.svg",
+      caption: "Instance A chết: task 0_0 sang instance B đang giữ standby, B replay changelog để dựng lại store rồi đọc tiếp p0 từ offset đã commit; khớp bốn bước khôi phục state.",
+      source: "https://kafka.apache.org/42/streams/architecture/",
+    },
+  ],
   sections: [
     {
       title: "Ba cách nhìn một topic",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tìm vòng tự duy trì (retry, cache rỗng, xử lý lỗi đắt) và thiết kế để nó tự tắt khi quá tải.",
     tradeoff: "Chạy xa ngưỡng an toàn tốn tài nguyên; tắt retry, bỏ request khi quá tải làm một phần user thấy lỗi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/metastable-failures-states.svg",
+      caption: "Ví dụ DB 300 QPS có retry sau 1 giây: từ stable sang vulnerable, một trigger 10 giây đẩy tải lên 560 QPS và vòng retry giữ hệ ở metastable; khớp năm pha vòng đời sự cố.",
+      source: "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một sự cố metastable",

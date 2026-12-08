@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu lần cuối thấy kèm TTL, chờ ân hạn trước khi báo offline, đẩy theo lô và chỉ cho người đang xem.",
     tradeoff: "Presence trễ vài giây và không chính xác tuyệt đối, đổi lại tải giảm mạnh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/realtime-presence-states.svg",
+      caption: "Trạng thái presence của `u42`: online có TTL, heartbeat gia hạn, mất kết nối thì chờ ân hạn, hết TTL thì offline kèm last seen, mọi thay đổi gộp thành lô; khớp năm bước vòng đời online.",
+      source: "https://phoenix.hexdocs.pm/Phoenix.Presence.html",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời trạng thái online",

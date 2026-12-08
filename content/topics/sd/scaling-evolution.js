@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bắt đầu đơn giản, mỗi lần chỉ thêm đúng thứ gỡ bottleneck hiện tại.",
     tradeoff: "Mỗi bước thêm một loại lỗi mới: dữ liệu cũ, lag replica, query xuyên shard, xung đột giữa region.",
   },
+  diagrams: [
+    {
+      src: "content/svg/scaling-evolution-stages.svg",
+      caption: "Kiến trúc sau bảy bước scale, mỗi hộp đánh số theo bước nó được thêm vào: tách DB, LB và app stateless, cache và CDN, read replica, shard, region thứ hai.",
+      source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    },
+  ],
   sections: [
     {
       title: "Bảy bước theo tải",

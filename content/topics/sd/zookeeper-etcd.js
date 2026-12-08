@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi instance hỏi một kho nhất quán: ai giữ khoá còn sống thì người đó là leader.",
     tradeoff: "Kho này là điểm phụ thuộc quan trọng và chỉ chứa dữ liệu điều phối nhỏ, không phải dữ liệu ứng dụng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/zookeeper-ensemble-lock.svg",
+      caption: "Client B lấy lock trên ZooKeeper: ghi đi qua leader và được đa số đồng ý, đọc từ bản sao local, B watch znode ngay trước và nhận lock khi session của A hết.",
+      source: "https://zookeeper.apache.org/doc/r3.9.3/zookeeperOver.html",
+    },
+  ],
   table: {
     head: ["Việc", "ZooKeeper", "etcd"],
     rows: [
@@ -35,6 +42,34 @@ BK.topic({
       },
     ],
   },
+  sections: [
+    {
+      title: "Lấy lock trên ZooKeeper",
+      flow: true,
+      points: [
+        {
+          t: "**Mở session** — client nối tới một server bất kỳ trong ensemble.",
+          why: "Mất kết nối thì client nối sang server khác (https://zookeeper.apache.org/doc/r3.9.3/zookeeperOver.html). Znode ephemeral sống đúng bằng session tạo ra nó.",
+        },
+        {
+          t: "**Tạo znode ephemeral sequential** — `create /lock/n_` trả về `n_0002`; lệnh ghi chuyển tới leader.",
+          why: "Mọi lệnh ghi đi qua một server là leader, nên số thứ tự được cấp duy nhất. Đây là cách recipe lock và leader election của ZooKeeper bắt đầu (https://zookeeper.apache.org/doc/r3.9.3/recipes.html).",
+        },
+        {
+          t: "**Leader đề xuất, follower đồng ý** — ghi chỉ có hiệu lực khi đi qua giao thức atomic messaging.",
+          why: "Lớp messaging nguyên tử nên các bản sao local không bao giờ lệch nhau. Còn đa số server sống thì dịch vụ còn chạy; mất đa số thì không ghi được.",
+        },
+        {
+          t: "**Đọc danh sách con** — `getChildren /lock` trả từ bản sao local của server đang nối.",
+          why: "Đọc được phục vụ từ bản sao local của từng server, không đi qua leader (https://zookeeper.apache.org/doc/r3.9.3/zookeeperOver.html). Client có số nhỏ nhất thì giữ lock.",
+        },
+        {
+          t: "**Watch node ngay trước** — B watch `n_0001`; A chết thì session hết, `n_0001` bị xoá, B nhận thông báo.",
+          why: "Chỉ watch node ngay trước nên một lần nhả lock đánh thức đúng một client, không phải cả đàn. Watch thường bị xoá sau khi kích hoạt, nên phải đặt lại nếu cần theo dõi tiếp.",
+        },
+      ],
+    },
+  ],
   points: [
     {
       t: "**ZooKeeper bảo đảm** thứ tự cập nhật của client, tính nguyên tử và cùng một cái nhìn trên mọi server.",
