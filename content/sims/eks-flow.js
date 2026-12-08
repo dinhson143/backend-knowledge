@@ -1,7 +1,7 @@
 BK.sim({
   id: "eks-flow",
   title: "EKS: deploy, scale 2 lớp và Pod Identity",
-  topics: ["eks"],
+  topics: ["eks", "k8s-ingress-gateway"],
   scenario: "Deployment `web` chạy trên 2 node EC2; ingress là ALB qua AWS Load Balancer Controller.",
   context: "Mọi thay đổi trên EKS là ghi object vào API server, rồi các controller làm cụm khớp với object đó. Theo dõi chữ dưới API server và dưới từng node: khác ECS, scale có **hai lớp** là số pod và số node.",
   h: 360,
