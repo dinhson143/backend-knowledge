@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi rõ ai upstream, ai downstream và chọn cách tích hợp: theo model của họ, dịch qua lớp riêng, hay hợp tác.",
     tradeoff: "Pattern càng cô lập thì càng tốn công dịch và bảo trì; pattern càng chung thì càng phụ thuộc team kia.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-ddd-context-map-shop.svg",
+      caption: "Context map của một shop với mỗi cạnh đi từ upstream sang downstream và gắn một pattern riêng.",
+      source: "https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf",
+    },
+  ],
   table: {
     head: ["Pattern", "Quan hệ", "Chọn khi"],
     rows: [

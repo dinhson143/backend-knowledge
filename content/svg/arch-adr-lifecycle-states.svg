@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời ADR theo MADR: ADR-0007 viết ở trạng thái proposed, xin advice, chốt sang accepted hoặc rejected, gắn Confirmation là fitness function trong CI; khi bối cảnh đổi thì viết ADR-0012 mới và ADR-0007 thành superseded, link sang bản mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="402" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="box" x="40" y="70" width="180" height="64" rx="8"/>
+  <text class="hc" x="130" y="99">proposed</text>
+  <text class="sc" x="130" y="115">ADR-0007: context, options</text>
+  <rect class="srv" x="300" y="70" width="180" height="64" rx="8"/>
+  <text class="hc" x="390" y="99">accepted</text>
+  <text class="sc" x="390" y="115">nội dung không sửa nữa</text>
+  <rect class="ext" x="560" y="70" width="180" height="64" rx="8"/>
+  <text class="hc" x="650" y="99">superseded</text>
+  <text class="sc" x="650" y="115">by ADR-0012</text>
+  <rect class="bad" x="40" y="200" width="180" height="56" rx="8"/>
+  <text class="hc" x="130" y="225">rejected</text>
+  <text class="sc" x="130" y="241">một status của MADR</text>
+  <rect class="cp" x="300" y="200" width="180" height="56" rx="8"/>
+  <text class="hc" x="390" y="225">Confirmation</text>
+  <text class="sc" x="390" y="241">fitness function trong CI</text>
+  <rect class="app" x="560" y="200" width="180" height="56" rx="8"/>
+  <text class="hc" x="650" y="225">ADR-0012</text>
+  <text class="sc" x="650" y="241">proposed rồi accepted</text>
+  <path class="ln" d="M40,70 L40,70"/>
+  <circle class="n" cx="40" cy="70" r="9"/><text class="nt" x="40" y="74">1</text>
+  <path class="ln" d="M90,70 L90,46 L170,46 L170,68" marker-end="url(#a)"/>
+  <text class="lb" x="180" y="44">xin advice</text>
+  <circle class="n" cx="130" cy="46" r="9"/><text class="nt" x="130" y="50">2</text>
+  <path class="ln" d="M220,102 L298,102" marker-end="url(#a)"/>
+  <text class="lb" x="259" y="120" text-anchor="middle">chốt</text>
+  <circle class="n" cx="259" cy="88" r="9"/><text class="nt" x="259" y="92">3</text>
+  <path class="ln dash" d="M130,134 L130,198" marker-end="url(#a)"/>
+  <text class="lb" x="140" y="170">không chọn</text>
+  <path class="ln dash" d="M390,134 L390,198" marker-end="url(#a)"/>
+  <text class="lb" x="400" y="170">gắn</text>
+  <circle class="n" cx="376" cy="166" r="9"/><text class="nt" x="376" y="170">4</text>
+  <path class="ln" d="M480,102 L558,102" marker-end="url(#a)"/>
+  <text class="lb" x="519" y="94" text-anchor="middle">bối cảnh đổi</text>
+  <path class="ln" d="M650,198 L650,136" marker-end="url(#a)"/>
+  <text class="lb" x="660" y="170">supersedes</text>
+  <circle class="n" cx="636" cy="166" r="9"/><text class="nt" x="636" y="170">5</text>
+  <line x1="20" y1="286" x2="740" y2="286" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="306" r="8"/><text class="nt" x="28" y="310">1</text>
+  <text class="lg" x="42" y="310">Viết bản proposed: context, decision driver, các option kèm ưu nhược.</text>
+  <circle class="n" cx="28" cy="326" r="8"/><text class="nt" x="28" y="330">2</text>
+  <text class="lg" x="42" y="330">Xin advice từ người bị ảnh hưởng và người có chuyên môn, ghi lại lời khuyên.</text>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">3</text>
+  <text class="lg" x="42" y="350">Chốt: chuyển sang accepted, hoặc rejected nếu không chọn.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">4</text>
+  <text class="lg" x="42" y="370">Gắn Confirmation: phép kiểm cho biết code còn theo quyết định.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">5</text>
+  <text class="lg" x="42" y="390">Bối cảnh đổi thì viết ADR-0012; ADR-0007 thành superseded và link sang bản mới.</text>
+</svg>

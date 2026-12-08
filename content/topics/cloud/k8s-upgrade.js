@@ -14,6 +14,13 @@ BK.topic({
     idea: "Nâng đều từng minor: kiểm API deprecated, nâng control plane, rồi drain và nâng node theo đợt.",
     tradeoff: "Mỗi năm phải nâng vài lần và kiểm thử mỗi lần; bỏ qua thì lần sau phải nâng nhiều bước liền.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-upgrade-order.svg",
+      caption: "Thứ tự nâng một minor: kiểm trước, API server từng instance, rồi controller-manager và scheduler, rồi node theo đợt, cuối cùng add-on và client.",
+      source: "https://kubernetes.io/releases/version-skew-policy/",
+    },
+  ],
   sections: [
     {
       title: "Version skew: thành phần nào được lệch bao nhiêu",

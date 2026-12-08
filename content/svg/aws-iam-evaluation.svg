@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 588" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">IAM đánh giá một request: bắt đầu từ implicit deny, có explicit deny ở bất kỳ policy nào là Deny, RCP và SCP phải có Allow, resource-based hoặc identity-based phải Allow, permissions boundary và session policy nếu có cũng phải Allow, qua hết mới là Allow</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="586" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ví dụ: role app-api gọi s3:GetObject trên bucket orders, cùng account.</text>
+  <rect class="app" x="16" y="50" width="170" height="70" rx="8"/>
+  <text class="hc" x="101" y="74">Request</text>
+  <text class="sc" x="101" y="90">role app-api</text>
+  <text class="sc" x="101" y="106">s3:GetObject</text>
+  <rect class="box" x="210" y="50" width="290" height="52" rx="8"/>
+  <text class="hc" x="355" y="73">Mặc định: Deny</text>
+  <text class="sc" x="355" y="89">không có allow thì từ chối</text>
+  <rect class="box" x="210" y="122" width="290" height="52" rx="8"/>
+  <text class="hc" x="355" y="145">Có Deny khớp ở đâu?</text>
+  <text class="sc" x="355" y="161">SCP, RCP, resource, identity, …</text>
+  <rect class="box" x="210" y="194" width="290" height="52" rx="8"/>
+  <text class="hc" x="355" y="217">RCP và SCP có Allow?</text>
+  <text class="sc" x="355" y="233">guardrail của tổ chức</text>
+  <rect class="box" x="210" y="266" width="290" height="52" rx="8"/>
+  <text class="hc" x="355" y="289">Resource hoặc identity Allow?</text>
+  <text class="sc" x="355" y="305">cùng account: một bên là đủ</text>
+  <rect class="box" x="210" y="338" width="290" height="52" rx="8"/>
+  <text class="hc" x="355" y="361">Boundary, session Allow?</text>
+  <text class="sc" x="355" y="377">chỉ xét nếu có gắn</text>
+  <rect class="srv" x="210" y="412" width="290" height="40" rx="8"/>
+  <text class="hc" x="355" y="437">Allow</text>
+  <rect class="bad" x="580" y="122" width="160" height="268" rx="8"/>
+  <text class="hc" x="660" y="245">Deny</text>
+  <text class="sc" x="660" y="261">dừng ngay ở lớp</text>
+  <text class="sc" x="660" y="277">nói không</text>
+  <path class="ln" d="M186,76 L208,76" marker-end="url(#a)"/>
+  <path class="ln" d="M355,102 L355,120" marker-end="url(#a)"/>
+  <path class="ln" d="M355,174 L355,192" marker-end="url(#a)"/>
+  <path class="ln" d="M355,246 L355,264" marker-end="url(#a)"/>
+  <path class="ln" d="M355,318 L355,336" marker-end="url(#a)"/>
+  <path class="ln" d="M355,390 L355,410" marker-end="url(#a)"/>
+  <path class="ln" d="M210,50 L210,50"/>
+  <circle class="n" cx="210" cy="50" r="9"/><text class="nt" x="210" y="54">1</text>
+  <path class="ln" d="M210,122 L210,122"/>
+  <circle class="n" cx="210" cy="122" r="9"/><text class="nt" x="210" y="126">2</text>
+  <path class="ln" d="M210,194 L210,194"/>
+  <circle class="n" cx="210" cy="194" r="9"/><text class="nt" x="210" y="198">3</text>
+  <path class="ln" d="M210,266 L210,266"/>
+  <circle class="n" cx="210" cy="266" r="9"/><text class="nt" x="210" y="270">4</text>
+  <path class="ln" d="M210,338 L210,338"/>
+  <circle class="n" cx="210" cy="338" r="9"/><text class="nt" x="210" y="342">5</text>
+  <path class="lr" d="M500,148 L578,148" marker-end="url(#r)"/>
+  <text class="lb" x="530" y="142">có</text>
+  <path class="lr" d="M500,220 L578,220" marker-end="url(#r)"/>
+  <text class="lb" x="520" y="214">không</text>
+  <path class="lr" d="M500,292 L578,292" marker-end="url(#r)"/>
+  <text class="lb" x="520" y="286">không</text>
+  <path class="lr" d="M500,364 L578,364" marker-end="url(#r)"/>
+  <text class="lb" x="520" y="358">không</text>
+  <text class="lb" x="364" y="186">không</text>
+  <text class="lb" x="364" y="258">có</text>
+  <text class="lb" x="364" y="330">có</text>
+  <text class="lb" x="364" y="404">có</text>
+  <line x1="20" y1="470" x2="740" y2="470" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">1</text>
+  <text class="lg" x="42" y="494">Mặc định từ chối: request nào cũng bị từ chối nếu không có allow, trừ root user.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">2</text>
+  <text class="lg" x="42" y="514">Một câu Deny khớp ở bất kỳ loại policy nào là kết quả Deny.</text>
+  <circle class="n" cx="28" cy="530" r="8"/><text class="nt" x="28" y="534">3</text>
+  <text class="lg" x="42" y="534">RCP và SCP áp lên request phải có câu Allow; chúng không cấp quyền, chỉ đặt trần.</text>
+  <circle class="n" cx="28" cy="550" r="8"/><text class="nt" x="28" y="554">4</text>
+  <text class="lg" x="42" y="554">Cùng account: resource-based hoặc identity-based cho phép là đủ; khác account cần cả hai phía.</text>
+  <circle class="n" cx="28" cy="570" r="8"/><text class="nt" x="28" y="574">5</text>
+  <text class="lg" x="42" y="574">Permissions boundary và session policy, nếu có, cũng phải cho phép action.</text>
+</svg>

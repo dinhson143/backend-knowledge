@@ -14,6 +14,13 @@ BK.topic({
     idea: "Viết luật thành code chạy trong API server, mọi `kubectl apply` hay pipeline GitOps đều phải qua.",
     tradeoff: "Policy engine nằm trên đường ghi của cả cluster: chậm hay sập là mọi deploy chậm hay bị chặn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-admission-policy-pipeline.svg",
+      caption: "Sáu chặng của một request ghi trong API server: mutating sửa object trước, các lớp validate chặn sau, chỉ object qua hết mới vào etcd.",
+      source: "https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/",
+    },
+  ],
   sections: [
     {
       title: "Request đi qua admission",

@@ -14,7 +14,41 @@ BK.topic({
     idea: "Tách subnet theo mức phơi bày, rồi cho từng loại traffic đi đường rẻ và hẹp nhất có thể.",
     tradeoff: "Thêm endpoint và subnet nghĩa là thêm thứ phải quản lý; chi phí cố định theo giờ của endpoint chỉ đáng khi traffic đủ lớn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/vpc-network-cost-three-tier.svg",
+      caption: "VPC ba tầng trong một AZ và năm chặng của một request, với S3 đi qua gateway endpoint và chỉ API bên ngoài mới đi qua NAT.",
+      source: "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+    },
+  ],
   sections: [
+    {
+      title: "Một request đi qua ba tầng",
+      flow: true,
+      intro: "Ví dụ request đặt hàng: vào qua ALB, app đọc S3, ghi DB, gọi API thanh toán bên ngoài.",
+      points: [
+        {
+          t: "**Client vào qua internet gateway** tới ALB ở subnet public.",
+          why: "Subnet public là subnet có route tới internet gateway; chỉ thứ phải nhận traffic từ internet mới đặt ở đây (https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html).",
+        },
+        {
+          t: "**ALB gọi app** ở subnet private, cùng AZ.",
+          why: "Traffic khác AZ tính phí theo GB cả hai chiều, nên giữ chặng LB tới app trong cùng AZ khi có thể (https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/network-cost-reduction.html).",
+        },
+        {
+          t: "**App đọc S3 qua gateway endpoint**, không qua NAT.",
+          why: "Gateway endpoint đi theo route table và thường không có phí endpoint; nếu đi qua NAT thì mỗi GB tải về bị tính phí xử lý (https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html).",
+        },
+        {
+          t: "**App ghi DB** ở subnet isolated.",
+          why: "Route table của subnet isolated chỉ có route nội bộ, nên DB không có đường rò dữ liệu ra ngoài hay vô tình đi qua NAT.",
+        },
+        {
+          t: "**App gọi API bên ngoài qua NAT gateway**.",
+          why: "NAT cho kết nối đi ra nhưng không nhận kết nối khởi tạo từ ngoài vào, và tính phí theo giờ cộng theo GB xử lý (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html).",
+        },
+      ],
+    },
     {
       title: "VPC 3 tầng",
       table: {

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời execution environment của Lambda với hai request đồng thời: request 1 tạo môi trường 1 qua Init rồi Invoke; request 2 tới khi môi trường 1 đang bận nên tạo môi trường 2 có cold start; xong việc môi trường đóng băng, request 3 dùng lại môi trường 1 không cần Init; môi trường rảnh lâu thì bị shutdown</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="346" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Concurrency = số môi trường đang chạy cùng lúc; mỗi môi trường xử lý một request tại một thời điểm.</text>
+  <rect class="ext" x="130" y="70" width="90" height="36" rx="8"/>
+  <text class="sc" x="175" y="93">Init ≤ 10 s</text>
+  <rect class="app" x="220" y="70" width="100" height="36" rx="8"/>
+  <text class="sc" x="270" y="93">Invoke r1</text>
+  <rect class="box" x="320" y="70" width="110" height="36" rx="8" style="stroke-dasharray:5 3"/>
+  <text class="sc" x="375" y="93">đóng băng</text>
+  <rect class="app" x="430" y="70" width="100" height="36" rx="8"/>
+  <text class="sc" x="480" y="93">Invoke r3</text>
+  <rect class="box" x="530" y="70" width="120" height="36" rx="8" style="stroke-dasharray:5 3"/>
+  <text class="sc" x="590" y="93">đóng băng</text>
+  <rect class="bad" x="650" y="70" width="90" height="36" rx="8"/>
+  <text class="sc" x="695" y="93">Shutdown</text>
+  <rect class="ext" x="250" y="150" width="90" height="36" rx="8"/>
+  <text class="sc" x="295" y="173">Init ≤ 10 s</text>
+  <rect class="app" x="340" y="150" width="100" height="36" rx="8"/>
+  <text class="sc" x="390" y="173">Invoke r2</text>
+  <rect class="box" x="440" y="150" width="150" height="36" rx="8" style="stroke-dasharray:5 3"/>
+  <text class="sc" x="515" y="173">đóng băng</text>
+  <rect class="bad" x="590" y="150" width="90" height="36" rx="8"/>
+  <text class="sc" x="635" y="173">Shutdown</text>
+  <path class="ln" d="M130,70 L130,70"/>
+  <circle class="n" cx="130" cy="70" r="9"/><text class="nt" x="130" y="74">1</text>
+  <path class="ln" d="M220,70 L220,70"/>
+  <circle class="n" cx="220" cy="70" r="9"/><text class="nt" x="220" y="74">2</text>
+  <path class="ln" d="M320,70 L320,70"/>
+  <circle class="n" cx="320" cy="70" r="9"/><text class="nt" x="320" y="74">3</text>
+  <path class="ln" d="M650,70 L650,70"/>
+  <circle class="n" cx="650" cy="70" r="9"/><text class="nt" x="650" y="74">4</text>
+  <path class="ln" d="M130,214 L740,214" marker-end="url(#a)"/>
+  <text class="lb" x="740" y="232" text-anchor="end">thời gian</text>
+  <path class="ln dash" d="M130,214 L130,108"/>
+  <path class="ln dash" d="M250,214 L250,188"/>
+  <path class="ln dash" d="M430,214 L430,108"/>
+  <text class="t" x="20" y="93">Môi trường 1</text>
+  <text class="t" x="20" y="173">Môi trường 2</text>
+  <text class="lb" x="136" y="232">r1 tới</text>
+  <text class="lb" x="256" y="232">r2 tới, môi trường 1 đang bận</text>
+  <text class="lb" x="436" y="200">r3: warm start</text>
+  <line x1="20" y1="250" x2="740" y2="250" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="270" r="8"/><text class="nt" x="28" y="274">1</text>
+  <text class="lg" x="42" y="274">Init: tải code, khởi động runtime và extension, chạy code ngoài handler; giới hạn 10 giây.</text>
+  <circle class="n" cx="28" cy="290" r="8"/><text class="nt" x="28" y="294">2</text>
+  <text class="lg" x="42" y="294">Invoke: chạy handler cho một request, giới hạn bởi timeout của function (mặc định 3 giây).</text>
+  <circle class="n" cx="28" cy="310" r="8"/><text class="nt" x="28" y="314">3</text>
+  <text class="lg" x="42" y="314">Đóng băng rồi dùng lại: r3 tới môi trường 1 không cần Init; biến toàn cục và /tmp còn lại.</text>
+  <circle class="n" cx="28" cy="330" r="8"/><text class="nt" x="28" y="334">4</text>
+  <text class="lg" x="42" y="334">Shutdown: Lambda bỏ môi trường sau thời gian rảnh, và vài giờ một lần kể cả khi bận.</text>
+</svg>

@@ -14,7 +14,40 @@ BK.topic({
     idea: "Khai báo một template và một generator; controller sinh Application cho từng cluster khớp label.",
     tradeoff: "Một lỗi trong template lan ra mọi cluster cùng lúc nếu không rollout theo nhóm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-multi-cluster-applicationset.svg",
+      caption: "Argo CD trung tâm sinh một Application cho mỗi cluster khớp label, rồi sync ra fleet theo từng wave của RollingSync.",
+      source: "https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/",
+    },
+  ],
   sections: [
+    {
+      title: "Một thay đổi lan ra fleet",
+      flow: true,
+      points: [
+        {
+          t: "**Đăng ký cluster** là một Secret mang label `argocd.argoproj.io/secret-type: cluster`, cộng label `env` và `wave`.",
+          why: "Label trên Secret là thứ generator và step đọc để chọn nhóm; thiếu label thì cluster không được sinh app hoặc rơi vào sai đợt (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
+        },
+        {
+          t: "**Cluster generator** lọc Secret theo `selector`, trả tham số `name`, `server` và label của từng cluster.",
+          why: "Mỗi bộ tham số tương ứng một cluster, nên thêm cluster có đúng label là đủ, không sửa YAML nào khác (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
+        },
+        {
+          t: "**Template sinh Application** cho mỗi bộ tham số.",
+          why: "Một template cho cả fleet nên không có bản chép tay để quên sửa; đổi lại, lỗi trong template cũng sinh ra ở mọi Application cùng lúc.",
+        },
+        {
+          t: "**RollingSync chạy step đầu**: controller sync các app có `wave=1` bằng credential trong Secret cluster.",
+          why: "RollingSync tắt auto-sync của app sinh ra và tự kích sync theo step, `maxUpdate` giới hạn số app cùng lúc (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
+        },
+        {
+          t: "**Nhóm trước Healthy** thì step sau mới chạy.",
+          why: "Nếu wave đầu không Healthy thì các wave sau không được cập nhật, nên lỗi dừng ở số ít cluster thay vì cả fleet (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
+        },
+      ],
+    },
     {
       title: "Một cluster hay nhiều cluster",
       intro: "Theo bảng so sánh centralized và de-centralized cluster trong EKS Best Practices.",

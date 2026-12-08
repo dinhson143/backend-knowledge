@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Service-based architecture: user interface tìm service qua service locator, gọi service API của vài domain service thô; mỗi quy trình như Product Purchasing chạy trọn trong một service với transaction ACID trên database chung chia bảng theo service; domain service không gọi nhau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="app" x="16" y="60" width="168" height="96" rx="8"/>
+  <text class="hc" x="100" y="97">User interface</text>
+  <text class="sc" x="100" y="113">service locator</text>
+  <text class="sc" x="100" y="129">web, mobile</text>
+  <rect class="srv" x="220" y="60" width="250" height="56" rx="8"/>
+  <text class="hc" x="345" y="85">Product Purchasing</text>
+  <text class="sc" x="345" y="101">checkout, payment, trừ kho</text>
+  <rect class="box" x="220" y="136" width="250" height="56" rx="8"/>
+  <text class="hc" x="345" y="161">Domain service khác</text>
+  <text class="sc" x="345" y="177">service API · layer bên trong</text>
+  <rect class="box" x="220" y="212" width="250" height="56" rx="8"/>
+  <text class="hc" x="345" y="237">Domain service khác</text>
+  <text class="sc" x="345" y="253">service API · layer bên trong</text>
+  <rect class="box" x="220" y="288" width="250" height="56" rx="8"/>
+  <text class="hc" x="345" y="313">Quản trị</text>
+  <text class="sc" x="345" y="329">service API · layer bên trong</text>
+  <rect class="cp" x="520" y="60" width="224" height="284" rx="8"/>
+  <text class="hc" x="632" y="167">Database chung</text>
+  <text class="sc" x="632" y="183">bảng purchasing_*</text>
+  <text class="sc" x="632" y="199">bảng riêng của</text>
+  <text class="sc" x="632" y="215">từng service khác</text>
+  <text class="sc" x="632" y="231">bảng dùng chung:</text>
+  <text class="sc" x="632" y="247">qua thư viện chung</text>
+  <path class="ln" d="M16,60 L16,60"/>
+  <circle class="n" cx="16" cy="60" r="9"/><text class="nt" x="16" y="64">1</text>
+  <path class="ln" d="M184,88 L218,88" marker-end="url(#a)"/>
+  <circle class="n" cx="201" cy="74" r="9"/><text class="nt" x="201" y="78">2</text>
+  <path class="ln" d="M470,88 L518,88" marker-end="url(#a)"/>
+  <circle class="n" cx="494" cy="74" r="9"/><text class="nt" x="494" y="78">3</text>
+  <path class="ln" d="M220,116 L220,116"/>
+  <circle class="n" cx="220" cy="116" r="9"/><text class="nt" x="220" y="120">4</text>
+  <path class="ln dash" d="M184,130 L200,130 L200,164 L218,164" marker-end="url(#a)"/>
+  <path class="ln dash" d="M470,164 L518,164" marker-end="url(#a)"/>
+  <path class="ln dash" d="M470,240 L518,240" marker-end="url(#a)"/>
+  <path class="ln dash" d="M470,316 L518,316" marker-end="url(#a)"/>
+  <path class="lr dash" d="M400,116 L400,134"/>
+  <text class="lb" x="410" y="131">không gọi nhau</text>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">UI giữ danh sách service và API của chúng qua service locator.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">UI gọi service API của Product Purchasing; facade giấu cài đặt bên trong.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">Service chạy checkout, payment, trừ kho trong một transaction ACID trên database chung.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">4</text>
+  <text class="lg" x="42" y="446">Thanh toán lỗi thì chính service đó rollback cả đơn.</text>
+  <text class="lb" x="20" y="474">Domain service không gọi domain service khác; phụ thuộc nhau thì mất khả năng deploy riêng.</text>
+</svg>

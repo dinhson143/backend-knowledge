@@ -14,6 +14,13 @@ BK.topic({
     idea: "Git là nguồn sự thật duy nhất; agent so cluster với Git liên tục và kéo cluster về theo Git.",
     tradeoff: "Sửa nóng phải đi qua commit; cấu hình bị tool khác đổi (HPA) phải khai báo để agent bỏ qua.",
   },
+  diagrams: [
+    {
+      src: "content/svg/gitops-sync-loop.svg",
+      caption: "Một thay đổi GitOps: CI chỉ ghi vào repo config, agent trong cluster kéo về, render, sync theo phase và wave, chờ Healthy; sửa tay bị kéo về theo Git.",
+      source: "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/",
+    },
+  ],
   sections: [
     {
       title: "Một thay đổi đi từ Git tới cluster",

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai lực quyết định kích thước service Customer Profile: Security đẩy tách Password ra service riêng, Database transactions kéo gộp lại vì đăng ký khách mới cần ACID; kiến trúc sư đo kích thước, kiểm từng lực rồi đưa câu đánh đổi cho business</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="220" height="264" rx="12"/>
+  <text class="hl" x="28" y="60">Lực tách</text>
+  <rect class="grp" x="524" y="40" width="220" height="264" rx="12"/>
+  <text class="hl" x="536" y="60">Lực gộp</text>
+  <rect class="box" x="28" y="68" width="196" height="30" rx="8"/>
+  <text class="sc" x="126" y="88">Service scope and function</text>
+  <rect class="box" x="28" y="106" width="196" height="30" rx="8"/>
+  <text class="sc" x="126" y="126">Code volatility</text>
+  <rect class="box" x="28" y="144" width="196" height="30" rx="8"/>
+  <text class="sc" x="126" y="164">Scalability and throughput</text>
+  <rect class="box" x="28" y="182" width="196" height="30" rx="8"/>
+  <text class="sc" x="126" y="202">Fault tolerance</text>
+  <rect class="bad" x="28" y="220" width="196" height="30" rx="8"/>
+  <text class="sc" x="126" y="240">Security</text>
+  <rect class="box" x="28" y="258" width="196" height="30" rx="8"/>
+  <text class="sc" x="126" y="278">Extensibility</text>
+  <rect class="srv" x="536" y="68" width="196" height="30" rx="8"/>
+  <text class="sc" x="634" y="88">Database transactions</text>
+  <rect class="box" x="536" y="106" width="196" height="30" rx="8"/>
+  <text class="sc" x="634" y="126">Workflow and choreography</text>
+  <rect class="box" x="536" y="144" width="196" height="30" rx="8"/>
+  <text class="sc" x="634" y="164">Shared code</text>
+  <rect class="box" x="536" y="182" width="196" height="30" rx="8"/>
+  <text class="sc" x="634" y="202">Data relationships</text>
+  <rect class="app" x="272" y="68" width="216" height="96" rx="8"/>
+  <text class="hc" x="380" y="97">Customer Profile</text>
+  <text class="sc" x="380" y="113">profile + password</text>
+  <text class="sc" x="380" y="129">đếm statement,</text>
+  <text class="sc" x="380" y="145">public operation</text>
+  <rect class="ext" x="272" y="204" width="216" height="64" rx="8"/>
+  <text class="hc" x="380" y="233">Đăng ký khách mới</text>
+  <text class="sc" x="380" y="249">insert profile + password</text>
+  <rect class="cp" x="16" y="324" width="728" height="52" rx="8"/>
+  <text class="hc" x="380" y="347">Câu hỏi cho business</text>
+  <text class="sc" x="380" y="363">tách Password để bảo mật hơn, hay giữ ACID khi đăng ký?</text>
+  <path class="ln" d="M272,68 L272,68"/>
+  <circle class="n" cx="272" cy="68" r="9"/><text class="nt" x="272" y="72">1</text>
+  <path class="lr" d="M226,235 L252,235 L252,120 L270,120" marker-end="url(#r)"/>
+  <text class="lb" x="262" y="194">tách Password</text>
+  <circle class="n" cx="252" cy="180" r="9"/><text class="nt" x="252" y="184">2</text>
+  <path class="ln" d="M534,83 L508,83 L508,236 L490,236" marker-end="url(#a)"/>
+  <circle class="n" cx="508" cy="180" r="9"/><text class="nt" x="508" y="184">3</text>
+  <path class="ln" d="M380,270 L380,322" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="296" r="9"/><text class="nt" x="396" y="300">4</text>
+  <text class="lb" x="300" y="296" text-anchor="middle">cần ACID</text>
+  <line x1="20" y1="402" x2="740" y2="402" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">1</text>
+  <text class="lg" x="42" y="426">Đo kích thước hiện tại bằng số statement và số public operation.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">2</text>
+  <text class="lg" x="42" y="446">Tìm lực tách có lý do cụ thể: Security muốn tách Password ra service riêng.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">3</text>
+  <text class="lg" x="42" y="466">Kiểm lực gộp trên phương án tách: đăng ký khách mới mất ACID transaction.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">4</text>
+  <text class="lg" x="42" y="486">Viết câu đánh đổi cho business chọn, rồi ghi kết quả thành ADR.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Fitness function cho ranh giới module: chọn đặc tính domain không import hạ tầng, viết phép đo ArchUnit có ngưỡng, chạy thành gate trong CI cùng coverage và SAST, vi phạm cũ đóng băng trong ViolationStore nên chỉ vi phạm mới chặn merge; sau CI còn load test và rollout có ngưỡng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="app" x="16" y="50" width="220" height="64" rx="8"/>
+  <text class="hc" x="126" y="79">Đặc tính</text>
+  <text class="sc" x="126" y="95">domain không import hạ tầng</text>
+  <rect class="box" x="270" y="50" width="220" height="64" rx="8"/>
+  <text class="hc" x="380" y="79">Phép đo + ngưỡng</text>
+  <text class="sc" x="380" y="95">ArchUnit rule: 0 vi phạm mới</text>
+  <rect class="cp" x="524" y="50" width="220" height="64" rx="8"/>
+  <text class="hc" x="634" y="79">ViolationStore</text>
+  <text class="sc" x="634" y="95">vi phạm cũ đã đóng băng</text>
+  <rect class="box" x="16" y="164" width="220" height="64" rx="8"/>
+  <text class="hc" x="126" y="193">Pull request</text>
+  <text class="sc" x="126" y="209">sửa module order</text>
+  <rect class="srv" x="270" y="164" width="220" height="64" rx="8"/>
+  <text class="hc" x="380" y="185">CI gate</text>
+  <text class="sc" x="380" y="201">test kiến trúc</text>
+  <text class="sc" x="380" y="217">coverage &gt; 90%, SAST</text>
+  <rect class="bad" x="524" y="164" width="220" height="64" rx="8"/>
+  <text class="hc" x="634" y="193">Chặn merge</text>
+  <text class="sc" x="634" y="209">chỉ khi có vi phạm mới</text>
+  <rect class="box" x="16" y="272" width="346" height="56" rx="8"/>
+  <text class="hc" x="189" y="297">Load test giống production</text>
+  <text class="sc" x="189" y="313">một transaction xong dưới 10 giây</text>
+  <rect class="box" x="398" y="272" width="346" height="56" rx="8"/>
+  <text class="hc" x="571" y="297">Rollout bản mới</text>
+  <text class="sc" x="571" y="313">tỉ lệ lỗi dưới 1%</text>
+  <path class="ln" d="M16,50 L16,50"/>
+  <circle class="n" cx="16" cy="50" r="9"/><text class="nt" x="16" y="54">1</text>
+  <path class="ln" d="M236,82 L268,82" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="66" r="9"/><text class="nt" x="252" y="70">2</text>
+  <path class="ln" d="M340,114 L340,162" marker-end="url(#a)"/>
+  <circle class="n" cx="326" cy="138" r="9"/><text class="nt" x="326" y="142">3</text>
+  <path class="ln" d="M634,114 L634,140 L506,140 L506,182 L492,182" marker-end="url(#a)"/>
+  <circle class="n" cx="570" cy="140" r="9"/><text class="nt" x="570" y="144">4</text>
+  <path class="lr" d="M490,210 L522,210" marker-end="url(#r)"/>
+  <text class="lb" x="506" y="226" text-anchor="middle">đỏ</text>
+  <path class="ln" d="M236,196 L268,196" marker-end="url(#a)"/>
+  <path class="ln" d="M300,228 L300,270" marker-end="url(#a)"/>
+  <text class="lb" x="310" y="252">xanh</text>
+  <path class="ln" d="M362,300 L396,300" marker-end="url(#a)"/>
+  <line x1="20" y1="354" x2="740" y2="354" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">1</text>
+  <text class="lg" x="42" y="378">Chọn đặc tính mà team thực sự cần giữ: domain không import hạ tầng.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">2</text>
+  <text class="lg" x="42" y="398">Định nghĩa phép đo khách quan có ngưỡng: rule ArchUnit, không có vi phạm mới.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">3</text>
+  <text class="lg" x="42" y="418">Tự động hoá thành gate trong CI, cạnh coverage và SAST; đỏ là chặn merge.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">4</text>
+  <text class="lg" x="42" y="438">Codebase cũ: FreezingArchRule ghi vi phạm cũ vào ViolationStore, chỉ vi phạm mới làm đỏ.</text>
+</svg>

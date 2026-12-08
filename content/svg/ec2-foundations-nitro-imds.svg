@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bên trong một host Nitro: app và AWS SDK trong instance lấy token IMDSv2 bằng PUT, lấy credential role bằng GET kèm token, rồi ký request tới AWS API; container sau bridge thêm một hop nên không nhận token khi hop limit 1; Nitro hypervisor chỉ chia CPU và bộ nhớ, Nitro card lo mạng và đưa EBS thành thiết bị NVMe; instance store gắn trên host</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="490" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="470" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Host Nitro</text>
+  <rect class="box" x="32" y="66" width="300" height="170" rx="12"/>
+  <text class="hl" x="44" y="86">Instance EC2</text>
+  <rect class="app" x="48" y="94" width="268" height="58" rx="8"/>
+  <text class="hc" x="182" y="120">App + AWS SDK</text>
+  <text class="sc" x="182" y="136">cache credential tạm</text>
+  <rect class="ext" x="48" y="166" width="268" height="56" rx="8"/>
+  <text class="hc" x="182" y="191">Container sau bridge</text>
+  <text class="sc" x="182" y="207">thêm 1 hop</text>
+  <rect class="srv" x="352" y="66" width="118" height="112" rx="8"/>
+  <text class="hc" x="411" y="111">IMDS</text>
+  <text class="sc" x="411" y="127">169.254.169.254</text>
+  <text class="sc" x="411" y="143">token TTL ≤ 6 giờ</text>
+  <rect class="box" x="32" y="250" width="300" height="40" rx="8"/>
+  <text class="sc" x="182" y="275">Nitro hypervisor: chỉ chia CPU, bộ nhớ</text>
+  <rect class="cp" x="32" y="300" width="300" height="56" rx="8"/>
+  <text class="hc" x="182" y="325">Nitro card</text>
+  <text class="sc" x="182" y="341">mạng ENA · EBS thành NVMe</text>
+  <rect class="ext" x="346" y="250" width="130" height="80" rx="8"/>
+  <text class="hc" x="411" y="279">Instance store</text>
+  <text class="sc" x="411" y="295">ổ gắn host</text>
+  <text class="sc" x="411" y="311">mất khi stop</text>
+  <rect class="box" x="510" y="66" width="234" height="80" rx="8"/>
+  <text class="hc" x="627" y="103">AWS API (S3, …)</text>
+  <text class="sc" x="627" y="119">ký bằng credential tạm</text>
+  <rect class="ext" x="510" y="250" width="234" height="106" rx="8"/>
+  <text class="hc" x="627" y="292">EBS volume</text>
+  <text class="sc" x="627" y="308">qua mạng, nhân bản trong AZ</text>
+  <text class="sc" x="627" y="324">còn khi stop · snapshot</text>
+  <path class="ln" d="M316,108 L350,108" marker-end="url(#a)"/>
+  <circle class="n" cx="333" cy="96" r="9"/><text class="nt" x="333" y="100">1</text>
+  <path class="ln" d="M316,138 L350,138" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="333" cy="126" r="9"/><text class="nt" x="333" y="130">2</text>
+  <path class="ln" d="M200,94 L200,52 L496,52 L496,100 L508,100" marker-end="url(#a)"/>
+  <circle class="n" cx="420" cy="52" r="9"/><text class="nt" x="420" y="56">3</text>
+  <path class="lr dash" d="M316,194 L340,194 L340,164 L350,164" marker-end="url(#r)"/>
+  <path class="ln" d="M332,343 L508,343" marker-end="url(#a)"/>
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">1</text>
+  <text class="lg" x="42" y="412">SDK gửi PUT /latest/api/token kèm TTL; response có hop limit 1 nên không ra khỏi instance.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">2</text>
+  <text class="lg" x="42" y="432">GET credential của role kèm token trong header; không token thì nhận 401 khi HttpTokens=required.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">3</text>
+  <text class="lg" x="42" y="452">SDK cache credential tạm và ký request tới AWS API; bản mới có ít nhất 5 phút trước khi bản cũ hết hạn.</text>
+  <text class="lb" x="20" y="480">Nét đỏ: container sau bridge thêm một hop, hop limit 1 thì không nhận token; tăng lên 2 hoặc cấp riêng.</text>
+</svg>

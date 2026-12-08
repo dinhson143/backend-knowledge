@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi môi trường và nhóm workload một account, gom theo OU, luật chung đặt một lần ở OU.",
     tradeoff: "Thêm account nghĩa là thêm mạng nối chéo, role chéo account và tự động hoá việc tạo account.",
   },
+  diagrams: [
+    {
+      src: "content/svg/aws-multi-account-ou-scp.svg",
+      caption: "Cây OU gợi ý của AWS và đường quyền của một role trong account prod: phải được Allow ở mọi tầng SCP từ root xuống rồi mới tới IAM policy trong account.",
+      source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    },
+  ],
   sections: [
     {
       title: "Vì sao tách account",
@@ -71,6 +78,28 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Quyền của một role đi qua các tầng SCP",
+      flow: true,
+      points: [
+        {
+          t: "**Root** gắn `FullAWSAccess` để có Allow, cộng Deny chung như cấm rời tổ chức.",
+          why: "Allow phải có ở mọi tầng; gỡ `FullAWSAccess` mà không thay thì mọi account bên dưới bị chặn hết (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).",
+        },
+        {
+          t: "**OU Workloads** vẫn phải có Allow; Deny ở đây chặn mọi account trong nhánh.",
+          why: "SCP xét từng tầng trên đường từ root tới account, nên luật đặt ở OU áp một lần cho mọi account con thay vì lặp ở từng account (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).",
+        },
+        {
+          t: "**OU Prod** thêm guardrail chặt hơn cho production.",
+          why: "Allow ở tầng thấp không gỡ được Deny ở tầng cao, nên prod chỉ có thể chặt hơn OU cha, không thoáng hơn.",
+        },
+        {
+          t: "**Account `orders-prod`**: IAM policy của role mới cấp quyền thật, trong trần SCP để lại.",
+          why: "SCP không cấp quyền; quyền thật là giao của SCP với identity-based và resource-based policy. Management account đứng ngoài SCP nên không chạy workload ở đó (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html).",
+        },
+      ],
     },
     {
       title: "Guardrail bằng SCP",

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời instance trong Auto Scaling group: ASG launch từ launch template vào AZ thiếu, launch lifecycle hook giữ ở Pending:Wait tới khi script báo xong, đăng ký target group rồi InService, health check hỏng hoặc scale-in thì sang Terminating:Wait để lấy log rồi Terminated</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="402" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="srv" x="16" y="40" width="360" height="74" rx="8"/>
+  <text class="hc" x="196" y="66">Auto Scaling group</text>
+  <text class="sc" x="196" y="82">min 2 · desired 4 · max 10</text>
+  <text class="sc" x="196" y="98">launch template · target tracking CPU 50%</text>
+  <rect class="ext" x="400" y="40" width="344" height="74" rx="8"/>
+  <text class="hc" x="572" y="74">Target group của ALB</text>
+  <text class="sc" x="572" y="90">ELB health check đã bật cho ASG</text>
+  <rect class="box" x="16" y="160" width="110" height="56" rx="8"/>
+  <text class="hc" x="71" y="193">Pending</text>
+  <rect class="box" x="146" y="160" width="136" height="56" rx="8"/>
+  <text class="hc" x="214" y="193">Pending:Wait</text>
+  <rect class="app" x="302" y="160" width="122" height="56" rx="8"/>
+  <text class="hc" x="363" y="193">InService</text>
+  <rect class="box" x="444" y="160" width="160" height="56" rx="8"/>
+  <text class="hc" x="524" y="193">Terminating:Wait</text>
+  <rect class="bad" x="624" y="160" width="120" height="56" rx="8"/>
+  <text class="hc" x="684" y="193">Terminated</text>
+  <path class="ln" d="M71,114 L71,158" marker-end="url(#a)"/>
+  <circle class="n" cx="85" cy="136" r="9"/><text class="nt" x="85" y="140">1</text>
+  <path class="ln" d="M126,188 L144,188" marker-end="url(#a)"/>
+  <circle class="n" cx="135" cy="174" r="9"/><text class="nt" x="135" y="178">2</text>
+  <path class="ln" d="M282,188 L300,188" marker-end="url(#a)"/>
+  <circle class="n" cx="291" cy="174" r="9"/><text class="nt" x="291" y="178">3</text>
+  <path class="ln" d="M424,188 L442,188" marker-end="url(#a)"/>
+  <circle class="n" cx="433" cy="174" r="9"/><text class="nt" x="433" y="178">4</text>
+  <path class="ln" d="M604,188 L622,188" marker-end="url(#a)"/>
+  <circle class="n" cx="613" cy="174" r="9"/><text class="nt" x="613" y="178">5</text>
+  <path class="ln dash" d="M363,160 L363,136 L572,136 L572,116" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="lb" x="400" y="130">đăng ký, health check</text>
+  <path class="ln dash" d="M524,216 L524,250 L71,250 L71,218" marker-end="url(#a)"/>
+  <text class="lb" x="210" y="266">ASG launch instance thay thế</text>
+  <text class="lb" x="214" y="238" text-anchor="middle">complete-lifecycle-action</text>
+  <text class="lb" x="363" y="238" text-anchor="middle">grace, warmup</text>
+  <line x1="20" y1="286" x2="740" y2="286" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="306" r="8"/><text class="nt" x="28" y="310">1</text>
+  <text class="lg" x="42" y="310">ASG tạo EC2 từ launch template trong AZ đang thiếu, để số instance đều giữa các AZ.</text>
+  <circle class="n" cx="28" cy="326" r="8"/><text class="nt" x="28" y="330">2</text>
+  <text class="lg" x="42" y="330">Launch hook giữ instance ở Pending:Wait tới khi script gọi complete-lifecycle-action (mặc định 1 giờ).</text>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">3</text>
+  <text class="lg" x="42" y="350">Instance vào target group của ALB, sang InService; grace period và warmup bắt đầu.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">4</text>
+  <text class="lg" x="42" y="370">Health check hỏng hoặc scale-in: instance sang Terminating:Wait, termination hook lấy log, rút việc dở.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">5</text>
+  <text class="lg" x="42" y="390">Instance bị tắt; nếu do hỏng thì ASG launch instance thay thế để giữ desired.</text>
+</svg>

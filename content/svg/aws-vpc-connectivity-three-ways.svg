@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba cách nối VPC: peering nối thẳng từng cặp và không bắc cầu; Transit Gateway là router trung tâm, route table tách prod và dev nhưng cùng tới shared; PrivateLink cho consumer mở kết nối một chiều tới một service qua endpoint, chịu được CIDR chồng nhau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="342" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="236" height="270" rx="12"/>
+  <text class="hl" x="28" y="60">VPC peering</text>
+  <rect class="grp" x="262" y="40" width="236" height="270" rx="12"/>
+  <text class="hl" x="274" y="60">Transit Gateway</text>
+  <rect class="grp" x="508" y="40" width="236" height="270" rx="12"/>
+  <text class="hl" x="520" y="60">PrivateLink</text>
+  <rect class="app" x="520" y="70" width="212" height="84" rx="12"/>
+  <text class="hl" x="532" y="90">Consumer 10.0.0.0/16</text>
+  <rect class="srv" x="520" y="180" width="212" height="120" rx="12"/>
+  <text class="hl" x="532" y="200">Provider 10.0.0.0/16</text>
+  <rect class="box" x="92" y="76" width="84" height="40" rx="8"/>
+  <text class="hc" x="134" y="101">VPC A</text>
+  <rect class="box" x="30" y="196" width="84" height="40" rx="8"/>
+  <text class="hc" x="72" y="221">VPC B</text>
+  <rect class="box" x="154" y="196" width="84" height="40" rx="8"/>
+  <text class="hc" x="196" y="221">VPC C</text>
+  <rect class="box" x="276" y="76" width="92" height="40" rx="8"/>
+  <text class="hc" x="322" y="101">prod</text>
+  <rect class="box" x="392" y="76" width="92" height="40" rx="8"/>
+  <text class="hc" x="438" y="101">dev</text>
+  <rect class="srv" x="330" y="150" width="100" height="44" rx="8"/>
+  <text class="hc" x="380" y="177">TGW</text>
+  <rect class="box" x="334" y="226" width="92" height="40" rx="8"/>
+  <text class="hc" x="380" y="251">shared</text>
+  <rect class="box" x="560" y="98" width="132" height="40" rx="8"/>
+  <text class="sc" x="626" y="123">endpoint (ENI)</text>
+  <rect class="box" x="560" y="206" width="132" height="36" rx="8"/>
+  <text class="sc" x="626" y="229">NLB</text>
+  <rect class="box" x="560" y="254" width="132" height="36" rx="8"/>
+  <text class="sc" x="626" y="277">service orders</text>
+  <path class="ln" d="M110,116 L78,194"/>
+  <path class="ln" d="M158,116 L190,194"/>
+  <path class="lr dash" d="M114,216 L152,216"/>
+  <path class="ln" d="M322,116 L360,148"/>
+  <path class="ln" d="M438,116 L400,148"/>
+  <path class="ln" d="M380,194 L380,224"/>
+  <path class="lr dash" d="M368,96 L390,96"/>
+  <path class="ln" d="M626,138 L626,204" marker-end="url(#a)"/>
+  <path class="ln" d="M626,242 L626,252" marker-end="url(#a)"/>
+  <text class="sc" x="134" y="260">B không đi qua A để tới C</text>
+  <text class="sc" x="134" y="278">full mesh: n(n-1)/2 kết nối</text>
+  <text class="sc" x="134" y="296">CIDR phải không chồng</text>
+  <text class="sc" x="380" y="284">route table tách: cùng tới shared</text>
+  <text class="sc" x="380" y="300">nhưng không thấy nhau</text>
+  <text class="sc" x="690" y="176">một chiều</text>
+  <text class="lb" x="20" y="332">Chỉ cần một service thì PrivateLink; vài VPC thì peering; nhiều VPC hoặc có on-prem thì Transit Gateway.</text>
+</svg>

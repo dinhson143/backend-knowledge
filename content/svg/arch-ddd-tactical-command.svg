@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một command đặt đơn đi qua aggregate: application service nạp Order qua repository, gọi order.place(), root kiểm invariant, đổi trạng thái và ghi OrderPlaced vào danh sách event, repository lưu trong một transaction rồi integration event được phát sau commit</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="app" x="380" y="40" width="364" height="234" rx="12"/>
+  <text class="hl" x="392" y="60">Aggregate Order</text>
+  <rect class="box" x="16" y="60" width="130" height="56" rx="8"/>
+  <text class="hc" x="81" y="85">REST, consumer</text>
+  <text class="sc" x="81" y="101">mọi đường vào</text>
+  <rect class="srv" x="170" y="60" width="180" height="56" rx="8"/>
+  <text class="hc" x="260" y="85">PlaceOrder</text>
+  <text class="sc" x="260" y="101">application service</text>
+  <rect class="box" x="170" y="170" width="180" height="56" rx="8"/>
+  <text class="hc" x="260" y="195">OrderRepository</text>
+  <text class="sc" x="260" y="211">một repo cho mỗi root</text>
+  <rect class="cp" x="170" y="290" width="180" height="56" rx="8"/>
+  <text class="hc" x="260" y="315">Database</text>
+  <text class="sc" x="260" y="331">lưu trong một transaction</text>
+  <rect class="box" x="396" y="72" width="168" height="80" rx="8"/>
+  <text class="hc" x="480" y="101">Order (root)</text>
+  <text class="sc" x="480" y="117">place(), add_line()</text>
+  <text class="sc" x="480" y="133">kiểm invariant</text>
+  <rect class="box" x="580" y="72" width="148" height="36" rx="8"/>
+  <text class="sc" x="654" y="95">OrderLine (entity con)</text>
+  <rect class="box" x="580" y="116" width="148" height="36" rx="8"/>
+  <text class="sc" x="654" y="139">Money (value object)</text>
+  <rect class="box" x="396" y="172" width="332" height="40" rx="8"/>
+  <text class="sc" x="562" y="197">events: [OrderPlaced] · chưa gửi</text>
+  <rect class="box" x="396" y="224" width="332" height="36" rx="8"/>
+  <text class="sc" x="562" y="247">khách hàng: chỉ giữ customer_id</text>
+  <rect class="ext" x="560" y="290" width="184" height="56" rx="8"/>
+  <text class="hc" x="652" y="315">Integration event</text>
+  <text class="sc" x="652" y="331">sang service khác</text>
+  <path class="ln" d="M146,88 L168,88" marker-end="url(#a)"/>
+  <path class="ln" d="M260,116 L260,168" marker-end="url(#a)"/>
+  <circle class="n" cx="274" cy="142" r="9"/><text class="nt" x="274" y="146">1</text>
+  <path class="ln" d="M350,96 L394,104" marker-end="url(#a)"/>
+  <circle class="n" cx="372" cy="86" r="9"/><text class="nt" x="372" y="90">2</text>
+  <path class="ln" d="M396,72 L396,72"/>
+  <circle class="n" cx="396" cy="72" r="9"/><text class="nt" x="396" y="76">3</text>
+  <path class="ln" d="M480,152 L480,170" marker-end="url(#a)"/>
+  <circle class="n" cx="494" cy="161" r="9"/><text class="nt" x="494" y="165">4</text>
+  <path class="ln" d="M260,226 L260,288" marker-end="url(#a)"/>
+  <path class="ln dash" d="M350,318 L558,318" marker-end="url(#a)"/>
+  <text class="lb" x="420" y="338">sau commit</text>
+  <circle class="n" cx="454" cy="318" r="9"/><text class="nt" x="454" y="322">5</text>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">Application service nạp nguyên aggregate Order qua repository bằng id.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Gọi order.place(), không gán order.status từ ngoài.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">Root kiểm invariant, ví dụ đơn phải có ít nhất một dòng; vi phạm thì ném lỗi, trạng thái không đổi.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">4</text>
+  <text class="lg" x="42" y="446">Root đổi status và thêm OrderPlaced vào danh sách event, chưa gọi handler nào.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">5</text>
+  <text class="lg" x="42" y="466">Repository lưu trong một transaction; integration event chỉ phát sau commit.</text>
+</svg>

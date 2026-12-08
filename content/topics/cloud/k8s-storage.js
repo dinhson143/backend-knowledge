@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách “xin dung lượng” (PVC của dev) khỏi “ổ thật nằm đâu” (PV, StorageClass, CSI driver của admin).",
     tradeoff: "Ổ thật có giới hạn riêng: ổ block gắn một zone, một node; xoá sai PVC có thể xoá luôn ổ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-storage-provisioning.svg",
+      caption: "Dynamic provisioning với WaitForFirstConsumer: PVC chờ pod, scheduler chọn node, CSI driver tạo ổ cùng zone và PV, kubelet attach rồi mount.",
+      source: "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    },
+  ],
   sections: [
     {
       title: "Các object storage",

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cây Organizations: root gắn SCP chung, các OU Security, Infrastructure, Workloads, Sandbox, Policy Staging; quyền của role trong account orders-prod phải được Allow ở mọi tầng SCP từ root xuống và bởi IAM policy trong account; management account đứng ngoài SCP</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="482" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="ext" x="16" y="40" width="210" height="58" rx="8"/>
+  <text class="hc" x="121" y="66">Management account</text>
+  <text class="sc" x="121" y="82">chỉ quản trị · SCP không áp</text>
+  <rect class="cp" x="280" y="40" width="210" height="58" rx="8"/>
+  <text class="hc" x="385" y="66">Root</text>
+  <text class="sc" x="385" y="82">FullAWSAccess + deny rời org</text>
+  <rect class="box" x="16" y="140" width="136" height="44" rx="8"/>
+  <text class="hc" x="84" y="167">Security</text>
+  <rect class="box" x="164" y="140" width="140" height="44" rx="8"/>
+  <text class="hc" x="234" y="167">Infrastructure</text>
+  <rect class="cp" x="316" y="140" width="140" height="44" rx="8"/>
+  <text class="hc" x="386" y="167">Workloads</text>
+  <rect class="box" x="468" y="140" width="124" height="44" rx="8"/>
+  <text class="hc" x="530" y="167">Sandbox</text>
+  <rect class="box" x="604" y="140" width="140" height="44" rx="8"/>
+  <text class="hc" x="674" y="167">Policy Staging</text>
+  <rect class="box" x="16" y="214" width="136" height="40" rx="8"/>
+  <text class="sc" x="84" y="239">Log Archive</text>
+  <rect class="box" x="16" y="262" width="136" height="40" rx="8"/>
+  <text class="sc" x="84" y="287">Security Tooling</text>
+  <rect class="box" x="164" y="214" width="140" height="40" rx="8"/>
+  <text class="sc" x="234" y="239">Network dùng chung</text>
+  <rect class="cp" x="316" y="214" width="140" height="50" rx="8"/>
+  <text class="hc" x="386" y="236">OU Prod</text>
+  <text class="sc" x="386" y="252">SCP chặt hơn</text>
+  <rect class="app" x="316" y="290" width="140" height="50" rx="8"/>
+  <text class="hc" x="386" y="312">orders-prod</text>
+  <text class="sc" x="386" y="328">role app-api</text>
+  <rect class="box" x="468" y="214" width="124" height="40" rx="8"/>
+  <text class="sc" x="530" y="239">không nối dữ liệu</text>
+  <rect class="box" x="604" y="214" width="140" height="40" rx="8"/>
+  <text class="sc" x="674" y="239">thử SCP mới</text>
+  <path class="ln dash" d="M226,69 L278,69"/>
+  <path class="ln" d="M385,98 L385,120"/>
+  <path class="ln" d="M84,120 L674,120"/>
+  <path class="ln" d="M84,120 L84,138"/>
+  <path class="ln" d="M234,120 L234,138"/>
+  <path class="ln" d="M386,120 L386,138" marker-end="url(#a)"/>
+  <path class="ln" d="M530,120 L530,138"/>
+  <path class="ln" d="M674,120 L674,138"/>
+  <path class="ln" d="M84,184 L84,212"/>
+  <path class="ln" d="M234,184 L234,212"/>
+  <path class="ln" d="M386,184 L386,212" marker-end="url(#a)"/>
+  <path class="ln" d="M530,184 L530,212"/>
+  <path class="ln" d="M674,184 L674,212"/>
+  <path class="ln" d="M386,264 L386,288" marker-end="url(#a)"/>
+  <path class="ln" d="M280,40 L280,40"/>
+  <circle class="n" cx="280" cy="40" r="9"/><text class="nt" x="280" y="44">1</text>
+  <path class="ln" d="M316,140 L316,140"/>
+  <circle class="n" cx="316" cy="140" r="9"/><text class="nt" x="316" y="144">2</text>
+  <path class="ln" d="M316,214 L316,214"/>
+  <circle class="n" cx="316" cy="214" r="9"/><text class="nt" x="316" y="218">3</text>
+  <path class="ln" d="M316,290 L316,290"/>
+  <circle class="n" cx="316" cy="290" r="9"/><text class="nt" x="316" y="294">4</text>
+  <text class="lb" x="20" y="132">OU</text>
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">Root: FullAWSAccess cho Allow; deny LeaveOrganization ở đây áp cho mọi account bên dưới.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">2</text>
+  <text class="lg" x="42" y="404">OU Workloads: vẫn phải còn Allow; một Deny ở tầng này chặn cả nhánh dưới.</text>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">3</text>
+  <text class="lg" x="42" y="424">OU Prod: guardrail chặt hơn cho production; Allow ở tầng thấp không gỡ được Deny ở tầng cao.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">4</text>
+  <text class="lg" x="42" y="444">Account orders-prod: IAM policy của role mới cấp quyền thật, trong trần mà SCP để lại.</text>
+  <text class="lb" x="20" y="472">SCP không áp lên management account và service-linked role, nên không chạy workload ở management account.</text>
+</svg>

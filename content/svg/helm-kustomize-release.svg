@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 574" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Nâng cấp và rollback một Helm release: render thử bằng helm template hoặc lint, helm upgrade --install có --wait ghi revision mới vào Secret của release, lỗi thì --rollback-on-failure hoặc helm rollback tạo revision mới trỏ về cấu hình cũ; Kustomize thì vá base bằng overlay và không giữ release</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="572" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="220" height="178" rx="12"/>
+  <text class="hl" x="28" y="60">Đầu vào</text>
+  <rect class="grp" x="490" y="40" width="254" height="300" rx="12"/>
+  <text class="hl" x="502" y="60">Cluster</text>
+  <rect class="box" x="498" y="62" width="238" height="196" rx="12"/>
+  <text class="hl" x="510" y="82">Secret của release</text>
+  <rect class="grp" x="16" y="356" width="728" height="76" rx="12"/>
+  <text class="hl" x="28" y="376">Kustomize: không template, không có release</text>
+  <rect class="box" x="32" y="70" width="188" height="50" rx="8"/>
+  <text class="hc" x="126" y="92">Chart</text>
+  <text class="sc" x="126" y="108">templates/, values.yaml</text>
+  <rect class="app" x="32" y="134" width="188" height="70" rx="8"/>
+  <text class="hc" x="126" y="158">Ghi đè values</text>
+  <text class="sc" x="126" y="174">values.yaml &lt; -f &lt; --set</text>
+  <text class="sc" x="126" y="190">file bên phải thắng</text>
+  <rect class="srv" x="262" y="66" width="200" height="60" rx="8"/>
+  <text class="hc" x="362" y="93">helm template / lint</text>
+  <text class="sc" x="362" y="109">xem YAML cuối</text>
+  <rect class="srv" x="262" y="150" width="200" height="60" rx="8"/>
+  <text class="hc" x="362" y="177">helm upgrade --install</text>
+  <text class="sc" x="362" y="193">--wait, --timeout 5m0s</text>
+  <rect class="box" x="262" y="240" width="200" height="60" rx="8"/>
+  <text class="hc" x="362" y="267">helm rollback app 2</text>
+  <text class="sc" x="362" y="283">sau khi xem helm history</text>
+  <rect class="box" x="506" y="90" width="222" height="34" rx="8"/>
+  <text class="sc" x="617" y="112">rev 1 · superseded</text>
+  <rect class="box" x="506" y="130" width="222" height="34" rx="8"/>
+  <text class="sc" x="617" y="152">rev 2 · superseded</text>
+  <rect class="bad" x="506" y="170" width="222" height="34" rx="8"/>
+  <text class="sc" x="617" y="192">rev 3 · failed, quá timeout</text>
+  <rect class="srv" x="506" y="214" width="222" height="34" rx="8"/>
+  <text class="sc" x="617" y="236">rev 4 · cấu hình của rev 2</text>
+  <rect class="app" x="506" y="270" width="222" height="58" rx="8"/>
+  <text class="hc" x="617" y="296">Deployment, Service</text>
+  <text class="sc" x="617" y="312">pod ready mới coi là xong</text>
+  <rect class="box" x="32" y="384" width="150" height="36" rx="8"/>
+  <text class="sc" x="107" y="407">base/ (YAML thuần)</text>
+  <rect class="box" x="214" y="384" width="220" height="36" rx="8"/>
+  <text class="sc" x="324" y="407">overlays/prod: patch, images</text>
+  <rect class="box" x="466" y="384" width="262" height="36" rx="8"/>
+  <text class="sc" x="597" y="407">kubectl apply -k overlays/prod</text>
+  <path class="ln" d="M236,96 L260,96" marker-end="url(#a)"/>
+  <circle class="n" cx="248" cy="82" r="9"/><text class="nt" x="248" y="86">1</text>
+  <path class="ln" d="M362,126 L362,148" marker-end="url(#a)"/>
+  <path class="ln" d="M462,187 L504,187" marker-end="url(#a)"/>
+  <circle class="n" cx="483" cy="174" r="9"/><text class="nt" x="483" y="178">2</text>
+  <path class="ln" d="M728,187 L740,187 L740,231 L730,231" marker-end="url(#a)"/>
+  <circle class="n" cx="740" cy="209" r="9"/><text class="nt" x="740" y="213">3</text>
+  <path class="ln" d="M462,270 L484,270 L484,231 L504,231" marker-end="url(#a)"/>
+  <circle class="n" cx="472" cy="290" r="9"/><text class="nt" x="472" y="294">4</text>
+  <path class="ln" d="M182,402 L212,402" marker-end="url(#a)"/>
+  <path class="ln" d="M434,402 L464,402" marker-end="url(#a)"/>
+  <line x1="20" y1="450" x2="740" y2="450" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">1</text>
+  <text class="lg" x="42" y="474">Render thử bằng helm template hoặc helm lint để thấy YAML cuối trước khi đụng cluster.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">2</text>
+  <text class="lg" x="42" y="494">helm upgrade --install --wait ghi revision mới; quá --timeout thì revision thành failed.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">3</text>
+  <text class="lg" x="42" y="514">--rollback-on-failure (tên cũ --atomic) tự đưa release về bản thành công gần nhất.</text>
+  <circle class="n" cx="28" cy="530" r="8"/><text class="nt" x="28" y="534">4</text>
+  <text class="lg" x="42" y="534">Rollback tay: helm rollback tạo revision mới trỏ về cấu hình cũ, không xoá lịch sử.</text>
+  <text class="lb" x="20" y="562">Rollback không quay CRD và không hoàn tác migration database.</text>
+</svg>

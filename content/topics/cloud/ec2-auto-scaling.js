@@ -14,6 +14,13 @@ BK.topic({
     idea: "Khai báo khuôn instance và số lượng mong muốn, để ASG tự thay máy hỏng và co giãn theo metric.",
     tradeoff: "Instance có thể bị thay bất cứ lúc nào nên state phải ra ngoài máy; boot chậm thì scale-out trễ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ec2-auto-scaling-lifecycle.svg",
+      caption: "Năm bước trong vòng đời một instance của ASG, từ launch qua lifecycle hook và InService tới Terminating:Wait, và instance hỏng được thay để giữ desired.",
+      source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+    },
+  ],
   sections: [
     {
       title: "Cách đổi số instance",

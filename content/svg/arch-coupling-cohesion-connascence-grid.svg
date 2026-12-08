@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lưới connascence: trục ngang là strength từ name, type, meaning, position, algorithm (static) tới execution, timing, value, identity (dynamic); trục dọc là locality từ cùng hàm tới khác codebase; qua ranh giới module chỉ nên dính bằng name và type, dạng mạnh chỉ chấp nhận khi ở gần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="374" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="srv" x="150" y="70" width="58" height="36" rx="8"/>
+  <rect class="srv" x="214" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="278" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="342" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="406" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="470" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="534" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="598" y="70" width="58" height="36" rx="8"/>
+  <rect class="bad" x="662" y="70" width="58" height="36" rx="8"/>
+  <rect class="srv" x="150" y="112" width="58" height="36" rx="8"/>
+  <rect class="srv" x="214" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="278" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="342" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="406" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="470" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="534" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="598" y="112" width="58" height="36" rx="8"/>
+  <rect class="bad" x="662" y="112" width="58" height="36" rx="8"/>
+  <rect class="srv" x="150" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="214" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="278" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="342" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="406" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="470" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="534" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="598" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="662" y="154" width="58" height="36" rx="8"/>
+  <rect class="srv" x="150" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="214" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="278" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="342" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="406" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="470" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="534" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="598" y="196" width="58" height="36" rx="8"/>
+  <rect class="srv" x="662" y="196" width="58" height="36" rx="8"/>
+  <path class="ln" d="M150,40 L722,40" marker-end="url(#a)"/>
+  <text class="lb" x="150" y="34">strength: dễ sửa → khó sửa</text>
+  <path class="ln dash" d="M468,52 L468,236"/>
+  <path class="ln" d="M406,130 L406,130"/>
+  <circle class="n" cx="406" cy="130" r="9"/><text class="nt" x="406" y="134">1</text>
+  <path class="ln" d="M179,130 L179,130"/>
+  <circle class="n" cx="179" cy="130" r="9"/><text class="nt" x="179" y="134">2</text>
+  <path class="ln dash" d="M396,130 L190,130" marker-end="url(#a)"/>
+  <text class="t" x="20" y="93">khác codebase</text>
+  <text class="t" x="20" y="135">khác module</text>
+  <text class="t" x="20" y="177">cùng module</text>
+  <text class="t" x="20" y="219">cùng hàm</text>
+  <text class="lb" x="179" y="254" text-anchor="middle">Name</text>
+  <text class="lb" x="243" y="254" text-anchor="middle">Type</text>
+  <text class="lb" x="307" y="254" text-anchor="middle">Meaning</text>
+  <text class="lb" x="371" y="254" text-anchor="middle">Position</text>
+  <text class="lb" x="435" y="254" text-anchor="middle">Algorithm</text>
+  <text class="lb" x="499" y="254" text-anchor="middle">Execution</text>
+  <text class="lb" x="563" y="254" text-anchor="middle">Timing</text>
+  <text class="lb" x="627" y="254" text-anchor="middle">Value</text>
+  <text class="lb" x="691" y="254" text-anchor="middle">Identity</text>
+  <text class="lb" x="460" y="62" text-anchor="end">static</text>
+  <text class="lb" x="476" y="62">dynamic</text>
+  <text class="hl" x="20" y="62">locality</text>
+  <line x1="20" y1="272" x2="740" y2="272" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="292" r="8"/><text class="nt" x="28" y="296">1</text>
+  <text class="lg" x="42" y="296">create_user nhận tham số theo vị trí và role là số, gọi ở 12 chỗ thuộc module khác: position, xa, nhiều chỗ.</text>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">2</text>
+  <text class="lg" x="42" y="316">Gọi bằng tên tham số và kiểu Role: còn name và type, dạng yếu nhất, an toàn qua ranh giới module.</text>
+  <text class="lb" x="20" y="344">Xanh: chấp nhận được. Đỏ: đổi sang dạng yếu hơn hoặc kéo hai chỗ lại gần.</text>
+  <text class="lb" x="20" y="364">Degree (số chỗ cùng dính) càng lớn thì càng nên sửa trước.</text>
+</svg>

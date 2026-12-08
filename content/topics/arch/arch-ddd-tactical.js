@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt luật trong method của aggregate root, và chỉ cho đổi trạng thái qua root, nên không đường nào bỏ qua được.",
     tradeoff: "Phải nạp cả aggregate mới sửa được một field, và luật xuyên nhiều aggregate chỉ nhất quán sau một lúc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-ddd-tactical-command.svg",
+      caption: "Năm bước của một command đặt đơn qua aggregate Order, từ nạp qua repository tới phát integration event sau commit.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-ddd",
+    },
+  ],
   table: {
     head: ["Khối", "Trong code là", "Luật"],
     rows: [

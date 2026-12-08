@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng plan rồi apply của Terraform: dev sửa .tf và mở PR, CI chạy init và validate, plan ra file sau khi khoá state và đọc object thật qua API provider, người duyệt đọc terraform show, apply đúng file plan rồi ghi state mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="160" y="40" width="340" height="304" rx="12"/>
+  <text class="hl" x="172" y="60">CI (pipeline)</text>
+  <rect class="app" x="16" y="66" width="124" height="56" rx="8"/>
+  <text class="hc" x="78" y="91">Dev</text>
+  <text class="sc" x="78" y="107">sửa .tf, mở PR</text>
+  <rect class="box" x="176" y="66" width="308" height="54" rx="8"/>
+  <text class="hc" x="330" y="90">init, fmt -check, validate</text>
+  <text class="sc" x="330" y="106">không gọi API provider</text>
+  <rect class="srv" x="176" y="140" width="308" height="54" rx="8"/>
+  <text class="hc" x="330" y="164">plan -out=tfplan</text>
+  <text class="sc" x="330" y="180">đọc object thật, so cấu hình</text>
+  <rect class="box" x="176" y="214" width="308" height="54" rx="8"/>
+  <text class="hc" x="330" y="238">Review: terraform show</text>
+  <text class="sc" x="330" y="254">soi dòng destroy và replace</text>
+  <rect class="srv" x="176" y="288" width="308" height="46" rx="8"/>
+  <text class="hc" x="330" y="308">apply tfplan</text>
+  <text class="sc" x="330" y="324">đúng plan đã duyệt</text>
+  <rect class="cp" x="530" y="60" width="214" height="96" rx="8"/>
+  <text class="hc" x="637" y="97">State (S3 backend)</text>
+  <text class="sc" x="637" y="113">use_lockfile = true</text>
+  <text class="sc" x="637" y="129">Bucket Versioning bật</text>
+  <rect class="ext" x="530" y="196" width="214" height="96" rx="8"/>
+  <text class="hc" x="637" y="241">API của provider</text>
+  <text class="sc" x="637" y="257">object thật: VPC, RDS…</text>
+  <path class="ln" d="M140,94 L174,94" marker-end="url(#a)"/>
+  <circle class="n" cx="156" cy="110" r="9"/><text class="nt" x="156" y="114">1</text>
+  <path class="ln" d="M330,120 L330,138" marker-end="url(#a)"/>
+  <path class="ln" d="M330,194 L330,212" marker-end="url(#a)"/>
+  <path class="ln" d="M330,268 L330,286" marker-end="url(#a)"/>
+  <path class="ln" d="M176,66 L176,66"/>
+  <circle class="n" cx="176" cy="66" r="9"/><text class="nt" x="176" y="70">2</text>
+  <path class="ln" d="M176,140 L176,140"/>
+  <circle class="n" cx="176" cy="140" r="9"/><text class="nt" x="176" y="144">3</text>
+  <path class="ln" d="M176,214 L176,214"/>
+  <circle class="n" cx="176" cy="214" r="9"/><text class="nt" x="176" y="218">4</text>
+  <path class="ln" d="M176,288 L176,288"/>
+  <circle class="n" cx="176" cy="288" r="9"/><text class="nt" x="176" y="292">5</text>
+  <path class="ln dash" d="M484,156 L506,156 L506,110 L528,110" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="lb" x="536" y="176">khoá, đọc</text>
+  <path class="ln dash" d="M484,180 L516,180 L516,236 L528,236" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="ln" d="M484,314 L637,314 L637,294" marker-end="url(#a)"/>
+  <text class="lb" x="522" y="330">tạo, sửa, xoá rồi ghi state mới</text>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">Sửa file .tf trên nhánh riêng và mở PR; cấu hình là trạng thái mong muốn.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">terraform init, fmt -check, validate: kiểm cú pháp và kiểu mà không gọi API provider.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">plan -out=tfplan: khoá state, đọc object thật, so với cấu hình, liệt kê thay đổi.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">4</text>
+  <text class="lg" x="42" y="446">Người duyệt đọc terraform show tfplan, soi dòng destroy và replace.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">5</text>
+  <text class="lg" x="42" y="466">apply tfplan chạy đúng thay đổi đã duyệt rồi ghi state mới.</text>
+</svg>

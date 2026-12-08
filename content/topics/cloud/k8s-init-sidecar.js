@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đưa sidecar vào `initContainers` với `restartPolicy: Always` để kubelet quản thứ tự khởi động và tắt.",
     tradeoff: "Request của sidecar cộng vào pod suốt đời, và thứ tự trong `initContainers` đổi cả cách tính request.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-init-sidecar-timeline.svg",
+      caption: "Dòng thời gian của pod: init container chạy xong, sidecar started rồi app mới chạy, sidecar restart riêng, lúc tắt app dừng trước sidecar.",
+      source: "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    },
+  ],
   sections: [
     {
       title: "Ba loại container trong pod",

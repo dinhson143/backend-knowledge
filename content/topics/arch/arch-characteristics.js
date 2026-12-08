@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xếp hạng vài đặc tính theo mục tiêu nghiệp vụ, viết mỗi đặc tính thành scenario có số đo, rồi so phương án.",
     tradeoff: "Ưu tiên đặc tính này là chấp nhận đặc tính khác kém đi; phải nói ra và ghi lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-characteristics-atam-scenario.svg",
+      caption: "Năm bước phân tích trade-off rút gọn từ ATAM, với bước viết scenario mở rộng thành sáu phần cho ví dụ một zone chết.",
+      source: "https://docs.arc42.org/section-10/",
+    },
+  ],
   table: {
     head: ["Đặc tính (ISO 25010)", "Câu hỏi nó trả lời", "Sub-characteristic"],
     rows: [

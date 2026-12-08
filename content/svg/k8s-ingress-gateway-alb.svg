@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">AWS Load Balancer Controller biến Ingress thành ALB: controller watch kube-apiserver, tạo ALB trong subnet gắn tag, tạo listener, rule theo path và target group, rồi đăng ký IP pod làm target; request từ client đi listener, rule, target group tới thẳng pod</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="482" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ingress shop: path /orders tới Service orders; target type ip.</text>
+  <rect class="grp" x="16" y="40" width="330" height="290" rx="12"/>
+  <text class="hl" x="28" y="60">Cluster EKS</text>
+  <rect class="grp" x="370" y="40" width="252" height="290" rx="12"/>
+  <text class="hl" x="382" y="60">VPC · subnet gắn tag elb</text>
+  <rect class="ext" x="384" y="68" width="224" height="250" rx="12"/>
+  <text class="hl" x="396" y="88">ALB · 2 AZ</text>
+  <rect class="cp" x="32" y="70" width="140" height="56" rx="8"/>
+  <text class="hc" x="102" y="95">kube-apiserver</text>
+  <text class="sc" x="102" y="111">Ingress shop</text>
+  <rect class="srv" x="190" y="70" width="144" height="56" rx="8"/>
+  <text class="hc" x="262" y="95">AWS LB Controller</text>
+  <text class="sc" x="262" y="111">kube-system</text>
+  <rect class="box" x="400" y="112" width="192" height="40" rx="8"/>
+  <text class="hc" x="496" y="137">Listener :80</text>
+  <rect class="box" x="400" y="172" width="192" height="46" rx="8"/>
+  <text class="hc" x="496" y="192">Rule path /orders</text>
+  <text class="sc" x="496" y="208">→ target group orders</text>
+  <rect class="box" x="400" y="238" width="192" height="62" rx="8"/>
+  <text class="hc" x="496" y="266">Target group</text>
+  <text class="sc" x="496" y="282">orders · target type ip</text>
+  <rect class="app" x="32" y="240" width="140" height="60" rx="8"/>
+  <text class="hc" x="102" y="267">Pod orders</text>
+  <text class="sc" x="102" y="283">IP pod trong VPC</text>
+  <rect class="app" x="190" y="240" width="144" height="60" rx="8"/>
+  <text class="hc" x="262" y="267">Pod orders</text>
+  <text class="sc" x="262" y="283">IP pod trong VPC</text>
+  <rect class="ext" x="638" y="112" width="106" height="40" rx="8"/>
+  <text class="hc" x="691" y="137">Client</text>
+  <path class="ln" d="M172,98 L188,98" marker-end="url(#a)"/>
+  <circle class="n" cx="180" cy="84" r="9"/><text class="nt" x="180" y="88">1</text>
+  <path class="ln" d="M334,86 L382,86" marker-end="url(#a)"/>
+  <circle class="n" cx="358" cy="74" r="9"/><text class="nt" x="358" y="78">2</text>
+  <path class="ln" d="M334,110 L358,110 L358,195 L398,195" marker-end="url(#a)"/>
+  <circle class="n" cx="378" cy="183" r="9"/><text class="nt" x="378" y="187">4</text>
+  <path class="ln" d="M358,132 L398,132" marker-end="url(#a)"/>
+  <circle class="n" cx="378" cy="120" r="9"/><text class="nt" x="378" y="124">3</text>
+  <path class="ln" d="M398,270 L336,270" marker-end="url(#a)"/>
+  <circle class="n" cx="367" cy="258" r="9"/><text class="nt" x="367" y="262">5</text>
+  <path class="ln dash" d="M638,132 L594,132" marker-end="url(#a)"/>
+  <text class="lb" x="640" y="172">request</text>
+  <path class="ln dash" d="M496,152 L496,170" marker-end="url(#a)"/>
+  <path class="ln dash" d="M496,218 L496,236" marker-end="url(#a)"/>
+  <line x1="20" y1="340" x2="740" y2="340" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">1</text>
+  <text class="lg" x="42" y="364">Controller watch API server và nhận Ingress có ingressClassName: alb.</text>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">2</text>
+  <text class="lg" x="42" y="384">Tạo ALB trong ít nhất hai subnet đã gắn tag kubernetes.io/role/elb, ở hai AZ.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">3</text>
+  <text class="lg" x="42" y="404">Tạo listener cho mỗi port và target group cho mỗi Service.</text>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">4</text>
+  <text class="lg" x="42" y="424">Mỗi path của Ingress thành một rule chuyển tới đúng target group.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">5</text>
+  <text class="lg" x="42" y="444">Đăng ký target: IP pod ở chế độ ip, hoặc node qua NodePort ở chế độ instance.</text>
+  <text class="lb" x="20" y="472">Nét đứt: request của client đi listener, rule, target group rồi tới thẳng IP pod, không qua NodePort.</text>
+</svg>

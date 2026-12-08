@@ -14,7 +14,50 @@ BK.topic({
     idea: "Git chỉ giữ tham chiếu tới secret; controller trong cluster lấy giá trị thật từ store bằng danh tính của nó.",
     tradeoff: "Thêm một controller phải vận hành; xoay vòng vẫn cần app đọc lại file hoặc một rolling restart.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-secrets-delivery-eso-csi.svg",
+      caption: "Hai đường đưa secret vào pod: ESO chép từ store thành Kubernetes Secret theo chu kỳ, CSI Driver lấy qua provider lúc pod khởi động và mount thành file.",
+      source: "https://secrets-store-csi-driver.sigs.k8s.io/concepts",
+    },
+  ],
   sections: [
+    {
+      title: "External Secrets Operator: từ store tới Secret",
+      flow: true,
+      points: [
+        {
+          t: "**`ExternalSecret`** khai báo lấy key nào từ store và ghi thành Secret tên gì.",
+          why: "Git chỉ giữ tham chiếu này, không giữ giá trị; `SecretStore` theo namespace hoặc `ClusterSecretStore` cho biết store nào và dùng danh tính nào (https://external-secrets.io/latest/introduction/overview/).",
+        },
+        {
+          t: "**Controller đọc store** bằng danh tính của nó theo `refreshInterval`, rồi ghi Kubernetes Secret.",
+          why: "Đọc lại theo chu kỳ nên giá trị mới trong store tới cluster mà không ai sửa YAML; Secret nằm trong etcd nên vẫn phải bật encryption at rest (https://external-secrets.io/latest/api/externalsecret/).",
+        },
+        {
+          t: "**Pod dùng Secret** qua env hoặc volume; chỉ volume không `subPath` mới nhận giá trị mới khi đang chạy.",
+          why: "Kubelet cập nhật file của volume Secret sau một khoảng trễ, còn env chỉ đọc lúc container khởi động nên phải restart (https://kubernetes.io/docs/concepts/configuration/secret/).",
+        },
+      ],
+    },
+    {
+      title: "Secrets Store CSI Driver: mount lúc pod khởi động",
+      flow: true,
+      points: [
+        {
+          t: "**Pod khởi động**: kubelet gọi CSI Driver để dựng volume khai trong pod.",
+          why: "Secret đi theo đường volume nên không cần object Secret trong etcd; pod không khởi động thì không có secret (https://secrets-store-csi-driver.sigs.k8s.io/concepts).",
+        },
+        {
+          t: "**Driver gọi provider qua gRPC** theo `SecretProviderClass`; provider lấy secret từ store.",
+          why: "Mỗi store có provider riêng, nên driver không cần biết API của từng store (https://secrets-store-csi-driver.sigs.k8s.io/concepts).",
+        },
+        {
+          t: "**Secret mount thành file** `tmpfs` trên Linux; app đọc file.",
+          why: "`tmpfs` nằm trong RAM nên secret không xuống đĩa của node; tự xoay vòng là tính năng alpha, tắt mặc định (https://secrets-store-csi-driver.sigs.k8s.io/topics/secret-auto-rotation).",
+        },
+      ],
+    },
     {
       title: "Ba cách đưa secret vào pod",
       table: {

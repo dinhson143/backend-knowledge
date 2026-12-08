@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Phân tích trade-off rút gọn từ ATAM: lấy business driver, xếp hạng vài đặc tính trong utility tree, viết scenario đo được, thử từng phương án trên scenario, ghi ADR; scenario sáu phần cho ví dụ một zone chết gồm source, stimulus, environment, artifact, response, response measure</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="492" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="136" width="728" height="196" rx="12"/>
+  <text class="hl" x="28" y="156">Bước 3: scenario sáu phần, ví dụ một zone chết</text>
+  <rect class="box" x="320" y="166" width="216" height="152" rx="12"/>
+  <text class="hl" x="332" y="186">Environment: giờ cao điểm</text>
+  <rect class="box" x="16" y="44" width="136" height="60" rx="8"/>
+  <text class="hc" x="84" y="71">Business driver</text>
+  <text class="sc" x="84" y="87">chịu đỉnh tải, luật</text>
+  <rect class="box" x="163" y="44" width="136" height="60" rx="8"/>
+  <text class="hc" x="231" y="71">Xếp hạng</text>
+  <text class="sc" x="231" y="87">utility tree</text>
+  <rect class="srv" x="310" y="44" width="136" height="60" rx="8"/>
+  <text class="hc" x="378" y="71">Scenario</text>
+  <text class="sc" x="378" y="87">có số đo</text>
+  <rect class="box" x="457" y="44" width="136" height="60" rx="8"/>
+  <text class="hc" x="525" y="71">Thử phương án</text>
+  <text class="sc" x="525" y="87">risk, tradeoff point</text>
+  <rect class="cp" x="604" y="44" width="136" height="60" rx="8"/>
+  <text class="hc" x="672" y="71">ADR</text>
+  <text class="sc" x="672" y="87">+ fitness function</text>
+  <rect class="ext" x="32" y="196" width="120" height="60" rx="8"/>
+  <text class="hc" x="92" y="223">Source</text>
+  <text class="sc" x="92" y="239">hạ tầng cloud</text>
+  <rect class="ext" x="172" y="196" width="128" height="60" rx="8"/>
+  <text class="hc" x="236" y="223">Stimulus</text>
+  <text class="sc" x="236" y="239">một AZ mất kết nối</text>
+  <rect class="app" x="334" y="200" width="188" height="60" rx="8"/>
+  <text class="hc" x="428" y="227">Artifact</text>
+  <text class="sc" x="428" y="243">service đặt hàng + DB</text>
+  <rect class="srv" x="556" y="176" width="176" height="62" rx="8"/>
+  <text class="hc" x="644" y="196">Response</text>
+  <text class="sc" x="644" y="212">chuyển sang zone còn lại</text>
+  <text class="sc" x="644" y="228">giữ đơn đã xác nhận</text>
+  <rect class="cp" x="556" y="256" width="176" height="62" rx="8"/>
+  <text class="hc" x="644" y="276">Response measure</text>
+  <text class="sc" x="644" y="292">lỗi dưới ngưỡng, vài phút</text>
+  <text class="sc" x="644" y="308">không mất đơn</text>
+  <path class="ln" d="M152,74 L161,74" marker-end="url(#a)"/>
+  <path class="ln" d="M299,74 L308,74" marker-end="url(#a)"/>
+  <path class="ln" d="M446,74 L455,74" marker-end="url(#a)"/>
+  <path class="ln" d="M593,74 L602,74" marker-end="url(#a)"/>
+  <path class="ln" d="M16,44 L16,44"/>
+  <circle class="n" cx="16" cy="44" r="9"/><text class="nt" x="16" y="48">1</text>
+  <path class="ln" d="M163,44 L163,44"/>
+  <circle class="n" cx="163" cy="44" r="9"/><text class="nt" x="163" y="48">2</text>
+  <path class="ln" d="M310,44 L310,44"/>
+  <circle class="n" cx="310" cy="44" r="9"/><text class="nt" x="310" y="48">3</text>
+  <path class="ln" d="M457,44 L457,44"/>
+  <circle class="n" cx="457" cy="44" r="9"/><text class="nt" x="457" y="48">4</text>
+  <path class="ln" d="M604,44 L604,44"/>
+  <circle class="n" cx="604" cy="44" r="9"/><text class="nt" x="604" y="48">5</text>
+  <path class="ln dash" d="M378,104 L378,134" marker-end="url(#a)"/>
+  <path class="ln" d="M152,226 L170,226" marker-end="url(#a)"/>
+  <path class="ln" d="M300,228 L332,228" marker-end="url(#a)"/>
+  <path class="ln" d="M522,220 L554,210" marker-end="url(#a)"/>
+  <path class="ln" d="M644,238 L644,254" marker-end="url(#a)"/>
+  <line x1="20" y1="350" x2="740" y2="350" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">1</text>
+  <text class="lg" x="42" y="374">Lấy business driver: mục tiêu nghiệp vụ nào kéo kiến trúc.</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">2</text>
+  <text class="lg" x="42" y="394">Xếp hạng vài đặc tính quan trọng nhất trong utility tree, không đòi tối đa mọi -ility.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">3</text>
+  <text class="lg" x="42" y="414">Viết mỗi đặc tính ưu tiên thành scenario có response measure, như khung bên dưới.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">4</text>
+  <text class="lg" x="42" y="434">Thử từng phương án trên cùng scenario; ghi risk, sensitivity point, tradeoff point.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">5</text>
+  <text class="lg" x="42" y="454">Ghi ADR nêu đặc tính đã hy sinh, gắn fitness function cho đặc tính ưu tiên.</text>
+  <text class="lb" x="20" y="482">Con số trong response measure là minh hoạ; mỗi hệ tự chọn ngưỡng.</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 426" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Scheduler lọc node theo ràng buộc cứng rồi chấm điểm theo ràng buộc mềm; khi không node nào qua lọc, preemption tìm node có pod priority thấp hơn, chọn nạn nhân, ghi nominatedNodeName rồi xếp pod</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="424" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Pod web (PriorityClass cao) cần chỗ; cluster có ba node.</text>
+  <rect class="grp" x="16" y="150" width="728" height="160" rx="12"/>
+  <text class="hl" x="28" y="170">Không node nào qua lọc: web Pending, scheduler thử preemption</text>
+  <rect class="box" x="520" y="180" width="208" height="118" rx="12"/>
+  <text class="hl" x="532" y="200">node-b</text>
+  <rect class="box" x="16" y="44" width="150" height="64" rx="8"/>
+  <text class="hc" x="91" y="73">Hàng đợi</text>
+  <text class="sc" x="91" y="89">xếp theo priority</text>
+  <rect class="srv" x="190" y="44" width="196" height="64" rx="8"/>
+  <text class="hc" x="288" y="65">Lọc (cứng)</text>
+  <text class="sc" x="288" y="81">required affinity, taint</text>
+  <text class="sc" x="288" y="97">DoNotSchedule, requests</text>
+  <rect class="srv" x="410" y="44" width="180" height="64" rx="8"/>
+  <text class="hc" x="500" y="73">Chấm điểm (mềm)</text>
+  <text class="sc" x="500" y="89">preferred, ScheduleAnyway</text>
+  <rect class="box" x="614" y="44" width="126" height="64" rx="8"/>
+  <text class="hc" x="677" y="73">Bind</text>
+  <text class="sc" x="677" y="89">ghi nodeName</text>
+  <rect class="box" x="32" y="190" width="220" height="96" rx="8"/>
+  <text class="hc" x="142" y="227">node-a</text>
+  <text class="sc" x="142" y="243">taint gpu:NoSchedule</text>
+  <text class="sc" x="142" y="259">web không có toleration</text>
+  <rect class="box" x="272" y="190" width="228" height="96" rx="8"/>
+  <text class="hc" x="386" y="227">node-c</text>
+  <text class="sc" x="386" y="243">thiếu CPU theo requests</text>
+  <text class="sc" x="386" y="259">không có pod priority thấp hơn</text>
+  <rect class="bad" x="534" y="208" width="180" height="34" rx="8"/>
+  <text class="sc" x="624" y="230">batch, priority thấp</text>
+  <rect class="app" x="534" y="252" width="180" height="34" rx="8"/>
+  <text class="sc" x="624" y="274">web: nominatedNodeName</text>
+  <path class="ln" d="M166,76 L188,76" marker-end="url(#a)"/>
+  <path class="ln" d="M386,76 L408,76" marker-end="url(#a)"/>
+  <path class="ln" d="M590,76 L612,76" marker-end="url(#a)"/>
+  <path class="lr dash" d="M288,108 L288,148" marker-end="url(#r)"/>
+  <text class="lb" x="298" y="134">0 node hợp lệ</text>
+  <path class="ln" d="M520,180 L520,180"/>
+  <circle class="n" cx="520" cy="180" r="9"/><text class="nt" x="520" y="184">1</text>
+  <path class="ln" d="M534,225 L534,225"/>
+  <circle class="n" cx="534" cy="225" r="9"/><text class="nt" x="534" y="229">2</text>
+  <path class="ln" d="M534,269 L534,269"/>
+  <circle class="n" cx="534" cy="269" r="9"/><text class="nt" x="534" y="273">3</text>
+  <path class="ln" d="M677,180 L677,110" marker-end="url(#a)"/>
+  <circle class="n" cx="691" cy="145" r="9"/><text class="nt" x="691" y="149">4</text>
+  <line x1="20" y1="328" x2="740" y2="328" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="348" r="8"/><text class="nt" x="28" y="352">1</text>
+  <text class="lg" x="42" y="352">Tìm node mà nếu bỏ các pod priority thấp hơn thì web vừa: chỉ node-b đạt.</text>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">2</text>
+  <text class="lg" x="42" y="372">Chọn nạn nhân batch; cố không làm vỡ PodDisruptionBudget nhưng không bảo đảm.</text>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">3</text>
+  <text class="lg" x="42" y="392">web ghi nominatedNodeName = node-b; batch tắt theo grace period của nó.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">4</text>
+  <text class="lg" x="42" y="412">Scheduler thử node-b trước rồi bind; nếu node khác vừa trống thì có thể chọn node đó.</text>
+</svg>

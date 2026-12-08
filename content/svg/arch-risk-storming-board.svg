@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một buổi risk storming: vẽ sơ đồ container, mỗi người tự ghi và chấm rủi ro probability nhân impact lên sticky note, dán note cạnh phần bị ảnh hưởng, gộp thành risk register theo màu hồng, vàng, xanh, rồi giảm rủi ro điểm cao trước</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="456" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="420" height="272" rx="12"/>
+  <text class="hl" x="28" y="60">Sơ đồ container</text>
+  <rect class="grp" x="460" y="40" width="284" height="272" rx="12"/>
+  <text class="hl" x="472" y="60">Risk register</text>
+  <rect class="app" x="36" y="76" width="150" height="48" rx="8"/>
+  <text class="hc" x="111" y="105">Web app</text>
+  <rect class="box" x="266" y="76" width="150" height="48" rx="8"/>
+  <text class="hc" x="341" y="105">Order API</text>
+  <rect class="ext" x="36" y="214" width="150" height="48" rx="8"/>
+  <text class="hc" x="111" y="243">Payment provider</text>
+  <rect class="cp" x="266" y="214" width="150" height="48" rx="8"/>
+  <text class="hc" x="341" y="243">Database</text>
+  <rect class="ext" x="266" y="136" width="130" height="28" rx="8"/>
+  <text class="sc" x="331" y="155">chưa quen Go: 2×2=4</text>
+  <rect class="bad" x="36" y="270" width="150" height="28" rx="8"/>
+  <text class="sc" x="111" y="289">timeout: 3×2=6</text>
+  <rect class="bad" x="266" y="270" width="150" height="28" rx="8"/>
+  <text class="sc" x="341" y="289">chỉ 1 node: 3×3=9</text>
+  <rect class="bad" x="476" y="72" width="252" height="34" rx="8"/>
+  <text class="sc" x="602" y="94">Database 1 node · 9 · cao</text>
+  <rect class="bad" x="476" y="114" width="252" height="34" rx="8"/>
+  <text class="sc" x="602" y="136">Payment timeout · 6 · cao</text>
+  <rect class="ext" x="476" y="156" width="252" height="34" rx="8"/>
+  <text class="sc" x="602" y="178">Team chưa quen Go · 4 · TB</text>
+  <rect class="srv" x="476" y="198" width="252" height="34" rx="8"/>
+  <text class="sc" x="602" y="220">điểm 1 hoặc 2 · thấp</text>
+  <rect class="srv" x="476" y="248" width="252" height="48" rx="8"/>
+  <text class="hc" x="602" y="269">Giảm từ điểm cao</text>
+  <text class="sc" x="602" y="285">ngăn trước hoặc chuẩn bị sửa</text>
+  <path class="ln" d="M16,40 L16,40"/>
+  <circle class="n" cx="16" cy="40" r="9"/><text class="nt" x="16" y="44">1</text>
+  <path class="ln" d="M186,100 L264,100" marker-end="url(#a)"/>
+  <path class="ln" d="M266,112 L226,112 L226,190 L150,190 L150,212" marker-end="url(#a)"/>
+  <path class="ln" d="M406,124 L406,212" marker-end="url(#a)"/>
+  <path class="ln" d="M396,136 L396,136"/>
+  <circle class="n" cx="396" cy="136" r="9"/><text class="nt" x="396" y="140">2</text>
+  <path class="ln" d="M186,270 L186,270"/>
+  <circle class="n" cx="186" cy="270" r="9"/><text class="nt" x="186" y="274">3</text>
+  <path class="ln" d="M416,284 L438,284 L438,89 L474,89" marker-end="url(#a)"/>
+  <circle class="n" cx="438" cy="180" r="9"/><text class="nt" x="438" y="184">4</text>
+  <path class="ln" d="M602,232 L602,246" marker-end="url(#a)"/>
+  <circle class="n" cx="624" cy="239" r="9"/><text class="nt" x="624" y="243">5</text>
+  <line x1="20" y1="340" x2="740" y2="340" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">1</text>
+  <text class="lg" x="42" y="364">Vẽ sơ đồ thứ sắp build hoặc sắp đổi, ở vài mức trừu tượng như C4.</text>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">2</text>
+  <text class="lg" x="42" y="384">Mỗi người tự ghi và chấm probability × impact, im lặng, timebox khoảng 10 phút.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">3</text>
+  <text class="lg" x="42" y="404">Dán note cạnh phần bị ảnh hưởng để thấy rủi ro dồn vào khối nào.</text>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">4</text>
+  <text class="lg" x="42" y="424">Gộp thành risk register: 6 hoặc 9 là hồng, 3 hoặc 4 vàng, 1 hoặc 2 xanh.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">5</text>
+  <text class="lg" x="42" y="444">Giảm rủi ro điểm cao trước: ngăn nó xảy ra hoặc chuẩn bị cách sửa.</text>
+</svg>

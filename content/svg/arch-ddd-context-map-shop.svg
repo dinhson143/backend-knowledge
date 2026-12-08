@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Context map của một shop: mũi tên đi từ upstream sang downstream, mỗi cạnh gắn một pattern; Catalog mở open host service với published language, Search theo conformist, Ordering dựng ACL trước ERP cũ là big ball of mud, Ordering là supplier của Shipping</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="452" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="app" x="40" y="50" width="200" height="64" rx="8"/>
+  <text class="hc" x="140" y="79">Catalog</text>
+  <text class="sc" x="140" y="95">open host service + PL</text>
+  <rect class="srv" x="290" y="130" width="200" height="80" rx="8"/>
+  <text class="hc" x="390" y="159">Ordering</text>
+  <text class="sc" x="390" y="175">bounded context</text>
+  <text class="sc" x="390" y="191">ACL phía trước ERP</text>
+  <rect class="bad" x="540" y="50" width="180" height="64" rx="8"/>
+  <text class="hc" x="630" y="79">ERP cũ</text>
+  <text class="sc" x="630" y="95">big ball of mud</text>
+  <rect class="app" x="40" y="236" width="200" height="64" rx="8"/>
+  <text class="hc" x="140" y="265">Search</text>
+  <text class="sc" x="140" y="281">theo model Catalog</text>
+  <rect class="app" x="540" y="236" width="180" height="64" rx="8"/>
+  <text class="hc" x="630" y="273">Shipping</text>
+  <path class="ln" d="M290,130 L290,130"/>
+  <circle class="n" cx="290" cy="130" r="9"/><text class="nt" x="290" y="134">1</text>
+  <path class="ln" d="M240,82 L264,82 L264,160 L288,160" marker-end="url(#a)"/>
+  <text class="lb" x="252" y="140" text-anchor="end">OHS / PL</text>
+  <circle class="n" cx="264" cy="120" r="9"/><text class="nt" x="264" y="124">2</text>
+  <path class="ln" d="M140,114 L140,234" marker-end="url(#a)"/>
+  <text class="lb" x="154" y="178">conformist</text>
+  <circle class="n" cx="140" cy="174" r="9"/><text class="nt" x="140" y="178">3</text>
+  <path class="ln" d="M540,82 L516,82 L516,160 L492,160" marker-end="url(#a)"/>
+  <text class="lb" x="526" y="140">ACL</text>
+  <path class="ln" d="M490,196 L516,196 L516,268 L538,268" marker-end="url(#a)"/>
+  <text class="lb" x="508" y="226" text-anchor="end">customer/supplier</text>
+  <path class="ln" d="M720,50 L720,50"/>
+  <circle class="n" cx="720" cy="50" r="9"/><text class="nt" x="720" y="54">4</text>
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">1</text>
+  <text class="lg" x="42" y="354">Liệt kê model, kể cả model ngầm trong ERP cũ, và đặt tên từng context.</text>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">2</text>
+  <text class="lg" x="42" y="374">Nối các context có trao đổi và ghi chiều upstream sang downstream.</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">3</text>
+  <text class="lg" x="42" y="394">Gắn pattern cho từng cạnh: Search theo nguyên model Catalog, không dịch.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">4</text>
+  <text class="lg" x="42" y="414">Vẽ đúng hiện trạng: khoanh ERP cũ là big ball of mud, cải tạo để sau.</text>
+  <text class="lb" x="20" y="442">Pattern gắn theo cạnh: Catalog mở OHS cho mọi client nhưng vẫn có thể có quan hệ khác với context ngoài.</text>
+</svg>
