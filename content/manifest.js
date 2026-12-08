@@ -775,6 +775,8 @@
     "content/sims/fork-exec.js",
     "content/sims/ctx-switch.js",
     "content/sims/addr-translate.js",
+    "content/sims/swim-probe.js",
+    "content/sims/webrtc-call.js",
     "content/roadmap.js",
     // engine + app luôn nạp cuối
     "engine/diagrams.js",
