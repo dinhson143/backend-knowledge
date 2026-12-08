@@ -14,6 +14,12 @@ BK.topic({
     idea: "Chốt phạm vi, tách state theo chủ sở hữu, để phí và chọn chỗ sau interface.",
     tradeoff: "Thêm vài class và interface so với một hàm dài; đề rất nhỏ thì trông như thiết kế thừa.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-parking-lot-park-leave.svg",
+      caption: "Một lượt gửi và lấy xe máy: `ParkingLot` giữ lock khi tìm, gán chỗ và trả vé, tính phí ngoài lock, còn vé đã dùng thì bị từ chối.",
+    },
+  ],
   sections: [
     {
       title: "1. Requirements: câu hỏi làm rõ",
@@ -103,6 +109,37 @@ BK.topic({
           ["HourlyFee", "`rates` theo cỡ", "`fee(ticket, exited_at)`", "R5: làm tròn lên, tối thiểu 1 giờ."],
         ],
       },
+    },
+    {
+      title: "Luồng gửi và lấy xe",
+      intro: "Theo sáu bước đánh số trong sơ đồ: xe máy vào tầng 1 lúc 08:00, ra lúc 09:10.",
+      flow: true,
+      points: [
+        {
+          t: "**Gọi `park`** — Cổng gọi `ParkingLot.park`; trong lock, kiểm biển số chưa nằm trong `parked`.",
+          why: "Kiểm này chặn một xe vào hai lần (R3). Nó nằm trong lock vì hai cổng có thể cùng nhận một biển số giả; kiểm ngoài lock thì cả hai cùng thấy chưa có.",
+        },
+        {
+          t: "**Tìm chỗ** — `Level.find_spot` quét `spots` đã sắp theo cỡ, nên MEDIUM gặp trước LARGE.",
+          why: "Xếp một lần lúc tạo tầng nên chỗ đầu tiên vừa là chỗ nhỏ nhất vừa. Không có thứ tự này thì xe máy có thể chiếm chỗ LARGE, xe tải tới sau hết chỗ.",
+        },
+        {
+          t: "**Gán chỗ, cấp vé** — `Spot.assign` tự kiểm `can_fit`; `ParkingLot` ghi `Ticket` vào `active` và `parked`.",
+          why: "Tìm và gán nằm trong cùng lock, nên không có khoảng trống cho check-then-act. `Spot` vẫn tự kiểm để đường gán nào khác cũng không vượt luật vừa cỡ.",
+        },
+        {
+          t: "**Trả vé** — `leave(1)` gọi `active.pop(1)` rồi `Spot.release()` trong lock.",
+          why: "`pop` vừa đọc vừa xoá trong một thao tác, nên hai cổng cùng đưa vé #1 thì chỉ một bên nhận được vé. Nhả chỗ cùng lúc để `available` không bao giờ đếm sai.",
+        },
+        {
+          t: "**Tính phí** — Ngoài lock, `HourlyFee` làm tròn 70 phút lên 2 giờ rồi nhân giá theo cỡ xe.",
+          why: "Tính phí chỉ đọc vé đã lấy ra, không đụng state dùng chung, nên làm ngoài lock để cổng khác không phải chờ. Đổi luật phí là đổi object `FeePolicy` truyền vào.",
+        },
+        {
+          t: "**Vé dùng lại** — `leave(1)` lần hai: `pop` trả `None`, cổng nhận `ParkingError`.",
+          why: "Vé đã rời `active` ở bước trả vé, nên không cần cờ “đã dùng” riêng. Lỗi có tên giúp cổng báo đúng lý do thay vì lỗi chung.",
+        },
+      ],
     },
     {
       title: "4. Implementation (Python 3.12+)",

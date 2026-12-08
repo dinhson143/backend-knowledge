@@ -14,6 +14,12 @@ BK.topic({
     idea: "Chuỗi cassette chỉ lập kế hoạch; đủ cả chuỗi mới trừ bank, nhả tiền lỗi thì hoàn bút toán.",
     tradeoff: "Thêm bước kế hoạch và bút toán hoàn; chuỗi greedy vẫn có thể từ chối khoản rút ghép được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-atm-withdraw-sequence.svg",
+      caption: "Rút 90 đi qua ba bước theo đúng thứ tự: lập kế hoạch 50 × 1 + 20 × 2 không đổi gì, trừ bank 500 → 410, rồi mới nhả tờ; khay kẹt sau khi trừ thì ATM gọi `reverse`.",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",
@@ -77,6 +83,33 @@ BK.topic({
           ["`eject`", "Từ chối.", "Trả thẻ, về Idle.", "Trả thẻ, về Idle."],
         ],
       },
+    },
+    {
+      title: "Rút tiền theo từng bước",
+      intro: "Ví dụ trong test: thẻ c1 có 500, khay có hai tờ 50 và năm tờ 20, khách rút 90.",
+      flow: true,
+      points: [
+        {
+          t: "**Nhận lệnh** — Khách đã nhập đúng PIN nên ATM ở Authenticated và nhận `withdraw(90)`.",
+          why: "Ở Idle hay WaitingPin, lớp cha `State` ném lỗi “chưa xác thực”. Luật này nằm ở state, nên không method nào phải tự kiểm đã nhập PIN chưa.",
+        },
+        {
+          t: "**Lập kế hoạch tờ** — Cassette 50 lấy 1 tờ, còn 40 chuyển cho cassette 20 lấy 2 tờ.",
+          why: "Mỗi cassette chỉ ghi vào kế hoạch, không trừ `count`. Rút 60 thì cassette 50 lấy 1 tờ, dư 10 không ai nhận nên cả kế hoạch bị bỏ mà khay và bank chưa đổi gì.",
+        },
+        {
+          t: "**Trừ ở bank** — `debit(c1, 90)` đưa số dư từ 500 xuống 410.",
+          why: "Trừ trước khi nhả để không bao giờ nhả tiền chưa trừ. Thiếu số dư thì bank ném lỗi ở đây, khay vẫn còn nguyên vì kế hoạch chưa được thực hiện.",
+        },
+        {
+          t: "**Nhả tiền** — `dispense(plan)` trừ số tờ ở từng cassette và trả `[(50, 1), (20, 2)]`.",
+          why: "Đến bước này mọi kiểm đã qua, nên thay đổi trên khay khớp với kế hoạch. Sau lượt rút, khay còn một tờ 50 và ba tờ 20.",
+        },
+        {
+          t: "**Hoàn khi kẹt** — Khay kẹt sau khi đã trừ thì ATM gọi `reverse` rồi ném lại lỗi.",
+          why: "Test rút 40 khi khay kẹt cho log bank `debit 40` rồi `reverse 40`, số dư về 410. Mất mạng giữa chừng thì bank cần idempotency key để thử lại không trừ hai lần.",
+        },
+      ],
     },
     {
       title: "Bước 4: Implementation (Python 3.9+)",

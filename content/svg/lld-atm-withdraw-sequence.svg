@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sequence rút 90 ở ATM: khách gọi withdraw, ATM ở Authenticated nhờ Dispenser lập kế hoạch qua chuỗi cassette 50 lấy 1 tờ còn 40 rồi cassette 20 lấy 2 tờ, chưa trừ tờ nào; ATM gọi Bank debit 90 làm số dư 500 thành 410, rồi dispense trừ tờ và trả 50x1, 20x2; nhánh lỗi: khay kẹt sau khi debit 40 thì ATM gọi reverse 40</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">ATM rút 90: lập kế hoạch tờ tiền, trừ ở bank, rồi mới nhả</text>
+  <rect class="app" x="10" y="40" width="120" height="40" rx="8"/>
+  <text class="hc" x="70" y="57">Khách</text>
+  <text class="sc" x="70" y="73">thẻ c1, PIN đúng</text>
+  <path class="life" d="M70,80 L70,456"/>
+  <rect class="srv" x="140" y="40" width="130" height="40" rx="8"/>
+  <text class="hc" x="205" y="57">ATM</text>
+  <text class="sc" x="205" y="73">state Authenticated</text>
+  <path class="life" d="M205,80 L205,456"/>
+  <rect class="app" x="290" y="40" width="120" height="40" rx="8"/>
+  <text class="hc" x="350" y="57">Dispenser</text>
+  <text class="sc" x="350" y="73">plan · dispense</text>
+  <path class="life" d="M350,80 L350,456"/>
+  <rect class="app" x="425" y="40" width="150" height="40" rx="8"/>
+  <text class="hc" x="500" y="57">Cassette 50 → 20</text>
+  <text class="sc" x="500" y="73">còn 2 tờ · 5 tờ</text>
+  <path class="life" d="M500,80 L500,456"/>
+  <rect class="ext" x="608" y="40" width="120" height="40" rx="8"/>
+  <text class="hc" x="668" y="57">Bank</text>
+  <text class="sc" x="668" y="73">số dư c1: 500</text>
+  <path class="life" d="M668,80 L668,456"/>
+  <path class="ln" d="M74,112 L201,112" marker-end="url(#a)"/>
+  <circle class="n" cx="86" cy="101" r="9"/><text class="nt" x="86" y="105">1</text>
+  <text class="mono" x="100" y="106">withdraw(90)</text>
+  <path class="ln" d="M209,146 L346,146" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="135" r="9"/><text class="nt" x="221" y="139">2</text>
+  <text class="mono" x="235" y="140">plan(90)</text>
+  <path class="ln" d="M354,170 L496,170" marker-end="url(#a)"/>
+  <text class="mono" x="360" y="164">plan(90, {})</text>
+  <text class="s" x="508" y="192">50: lấy 1 tờ, còn 40</text>
+  <text class="s" x="508" y="208">20: lấy 2 tờ, còn 0</text>
+  <path class="ln dash" d="M496,226 L209,226" marker-end="url(#a)"/>
+  <text class="ms" x="215" y="220">{50: 1, 20: 2}</text>
+  <text class="s" x="215" y="244">chưa đổi cassette nào</text>
+  <path class="ln" d="M209,270 L664,270" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="259" r="9"/><text class="nt" x="221" y="263">3</text>
+  <text class="mono" x="235" y="264">debit(c1, 90)</text>
+  <path class="ln dash" d="M664,294 L209,294" marker-end="url(#a)"/>
+  <text class="ms" x="215" y="288">số dư 500 → 410</text>
+  <path class="ln" d="M209,322 L346,322" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="311" r="9"/><text class="nt" x="221" y="315">4</text>
+  <text class="mono" x="235" y="316">dispense(plan)</text>
+  <path class="ln" d="M354,344 L496,344" marker-end="url(#a)"/>
+  <text class="mono" x="360" y="338">count −= k</text>
+  <path class="ln dash" d="M201,366 L74,366" marker-end="url(#a)"/>
+  <text class="ms" x="80" y="360">[(50, 1), (20, 2)]</text>
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text class="s" x="740" y="398" text-anchor="end">nhánh lỗi: rút 40 khi khay kẹt</text>
+  <path class="lnr" d="M346,418 L209,418" marker-end="url(#r)"/>
+  <text class="mono" x="215" y="412">ATMError: kẹt tiền</text>
+  <path class="ln" d="M209,446 L664,446" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="435" r="9"/><text class="nt" x="221" y="439">5</text>
+  <text class="mono" x="235" y="440">reverse(c1, 40)</text>
+  <text class="s" x="660" y="434" text-anchor="end">đã debit 40 trước đó</text>
+  <line x1="20" y1="470" x2="740" y2="470" stroke="#e2e8f0"/><circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">1</text><text class="lg" x="42" y="490">Khách đã qua PIN nên ATM ở Authenticated và nhận <tspan class="code">withdraw(90)</tspan>.</text><circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">2</text><text class="lg" x="42" y="510">Chuỗi cassette lập kế hoạch 50 × 1 + 20 × 2; chỉ ghi kế hoạch, không trừ tờ.</text><circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">3</text><text class="lg" x="42" y="530">Trừ tiền ở bank trước khi nhả: thiếu số dư thì dừng, khay còn nguyên.</text><circle class="n" cx="28" cy="546" r="8"/><text class="nt" x="28" y="550">4</text><text class="lg" x="42" y="550">Nhả theo kế hoạch: cassette mới trừ số tờ; khách nhận 3 tờ.</text><circle class="n" cx="28" cy="566" r="8"/><text class="nt" x="28" y="570">5</text><text class="lg" x="42" y="570">Khay kẹt sau khi đã trừ: ATM gọi <tspan class="code">reverse</tspan> hoàn bút toán rồi báo lỗi.</text>
+</svg>

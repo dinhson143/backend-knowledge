@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tiền là số nguyên, strategy chia phải cộng lại đúng tổng, mọi thay đổi số dư đi qua `Group`.",
     tradeoff: "Phải chọn luật trả phần dư khi chia lẻ, và đơn giản hoá nợ làm người dùng thấy mình nợ người lạ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-splitwise-simplify-debts.svg",
+      caption: "Ba khoản chi của an, binh, chi cho số dư ròng +121, −33, −88 có tổng bằng 0; hai heap ghép ra đúng hai khoản trả chi → an 88 và binh → an 33.",
+      source: "https://docs.python.org/3/library/heapq.html",
+    },
+  ],
   sections: [
     {
       title: "1. Requirements: câu hỏi làm rõ",

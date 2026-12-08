@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">So sánh hai game theo lượt: Tic-tac-toe 3x3 với năm nước X(0,0), O(0,1), X(1,1), O(0,2), X(2,2), mỗi nước tăng bộ đếm hàng, cột, chéo và X thắng khi bộ đếm diag lên 3; Snake &amp; Ladder size 20 với jumps 3 lên 11, 15 xuống 6, 17 lên 20 và xúc xắc giả, chín lượt, B tung dư đứng yên, A thắng nhờ thang 17 lên 20</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="454" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Hai game chung vòng lượt; khác ở chỗ đặt luật thắng và nguồn nước đi</text>
+  <rect class="grp" x="16" y="40" width="400" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Tic-tac-toe 3×3: bộ đếm theo đường thẳng</text>
+  <rect class="hit" x="28" y="74" width="40" height="40" rx="4"/>
+  <text class="cell" x="48" y="100" style="font-size:18px;font-weight:700;fill:#1d4ed8">X</text>
+  <text class="s" x="63" y="87" text-anchor="end">1</text>
+  <rect class="box" x="68" y="74" width="40" height="40" rx="4"/>
+  <text class="cell" x="88" y="100" style="font-size:18px;font-weight:700;fill:#b45309">O</text>
+  <text class="s" x="103" y="87" text-anchor="end">2</text>
+  <rect class="box" x="108" y="74" width="40" height="40" rx="4"/>
+  <text class="cell" x="128" y="100" style="font-size:18px;font-weight:700;fill:#b45309">O</text>
+  <text class="s" x="143" y="87" text-anchor="end">4</text>
+  <rect class="box" x="28" y="114" width="40" height="40" rx="4"/>
+  <rect class="hit" x="68" y="114" width="40" height="40" rx="4"/>
+  <text class="cell" x="88" y="140" style="font-size:18px;font-weight:700;fill:#1d4ed8">X</text>
+  <text class="s" x="103" y="127" text-anchor="end">3</text>
+  <rect class="box" x="108" y="114" width="40" height="40" rx="4"/>
+  <rect class="box" x="28" y="154" width="40" height="40" rx="4"/>
+  <rect class="box" x="68" y="154" width="40" height="40" rx="4"/>
+  <rect class="hit" x="108" y="154" width="40" height="40" rx="4"/>
+  <text class="cell" x="128" y="180" style="font-size:18px;font-weight:700;fill:#1d4ed8">X</text>
+  <text class="s" x="143" y="167" text-anchor="end">5</text>
+  <text class="s" x="160" y="88">Nước</text>
+  <text class="s" x="246" y="88">Bộ đếm của ký hiệu đó</text>
+  <text class="ms" x="160" y="110">1. X (0,0)</text>
+  <text class="ms" x="246" y="110">r0=1 c0=1 d=1</text>
+  <text class="ms" x="160" y="132">2. O (0,1)</text>
+  <text class="ms" x="246" y="132">r0=1 c1=1</text>
+  <text class="ms" x="160" y="154">3. X (1,1)</text>
+  <text class="ms" x="246" y="154">r1=1 c1=1 d=2 a=1</text>
+  <text class="ms" x="160" y="176">4. O (0,2)</text>
+  <text class="ms" x="246" y="176">r0=2 c2=1 a=1</text>
+  <text class="ms" x="160" y="198">5. X (2,2)</text>
+  <text class="ms" x="246" y="198" style="fill:#0f7a5f;font-weight:700">r2=1 c2=1 d=3</text>
+  <text class="s" x="28" y="232">r hàng, c cột, d chéo, a chéo phụ; ô (1,1) tăng cả bốn.</text>
+  <text class="s" x="28" y="250">Nước 5: d của X lên 3 = N, nên thắng ngay,</text>
+  <text class="s" x="28" y="266">không quét lại bàn: O(1) mỗi nước.</text>
+  <rect class="box" x="28" y="282" width="376" height="76" rx="8"/>
+  <text class="t" x="40" y="302">Luật lượt ở <tspan class="code">TicTacToe.move</tspan></text>
+  <text class="s" x="40" y="322">Kiểm thắng trước, kiểm bàn đầy sau; chỉ đổi</text>
+  <text class="s" x="40" y="340">lượt khi nước hợp lệ và ván còn tiếp tục.</text>
+  <rect class="grp" x="428" y="40" width="316" height="330" rx="12"/>
+  <text class="hl" x="440" y="60">Snake &amp; Ladder: map nhảy ô, Dice inject</text>
+  <text class="ms" x="440" y="80">size 20 · jumps {3: 11, 15: 6, 17: 20}</text>
+  <text class="s" x="440" y="96">Dice giả trả 3, 4, 4, 6, 5, 6, 2, 5, 4</text>
+  <text class="s" x="440" y="118">Lượt</text>
+  <text class="s" x="482" y="118">Tung</text>
+  <text class="s" x="522" y="118">Ô</text>
+  <text class="s" x="596" y="118">Ghi chú</text>
+  <text class="ms" x="440" y="138">1. A</text>
+  <text class="ms" x="496" y="138" text-anchor="middle">3</text>
+  <text class="ms" x="522" y="138">0 → 11</text>
+  <text class="grn" x="596" y="138">thang 3 → 11</text>
+  <text class="ms" x="440" y="160">2. B</text>
+  <text class="ms" x="496" y="160" text-anchor="middle">4</text>
+  <text class="ms" x="522" y="160">0 → 4</text>
+  <text class="s" x="596" y="160"></text>
+  <text class="ms" x="440" y="182">3. A</text>
+  <text class="ms" x="496" y="182" text-anchor="middle">4</text>
+  <text class="ms" x="522" y="182">11 → 6</text>
+  <text class="red" x="596" y="182">rắn 15 → 6</text>
+  <text class="ms" x="440" y="204">4. B</text>
+  <text class="ms" x="496" y="204" text-anchor="middle">6</text>
+  <text class="ms" x="522" y="204">4 → 10</text>
+  <text class="s" x="596" y="204"></text>
+  <text class="ms" x="440" y="226">5. A</text>
+  <text class="ms" x="496" y="226" text-anchor="middle">5</text>
+  <text class="ms" x="522" y="226">6 → 11</text>
+  <text class="s" x="596" y="226"></text>
+  <text class="ms" x="440" y="248">6. B</text>
+  <text class="ms" x="496" y="248" text-anchor="middle">6</text>
+  <text class="ms" x="522" y="248">10 → 16</text>
+  <text class="s" x="596" y="248"></text>
+  <text class="ms" x="440" y="270">7. A</text>
+  <text class="ms" x="496" y="270" text-anchor="middle">2</text>
+  <text class="ms" x="522" y="270">11 → 13</text>
+  <text class="s" x="596" y="270"></text>
+  <text class="ms" x="440" y="292">8. B</text>
+  <text class="ms" x="496" y="292" text-anchor="middle">5</text>
+  <text class="ms" x="522" y="292">16 → 16</text>
+  <text class="s" x="596" y="292">21 &gt; 20: đứng yên</text>
+  <text class="ms" x="440" y="314">9. A</text>
+  <text class="ms" x="496" y="314" text-anchor="middle">4</text>
+  <text class="ms" x="522" y="314">13 → 20</text>
+  <text class="grn" x="596" y="314" style="font-weight:650">thang 17 → 20, thắng</text>
+  <text class="s" x="440" y="352">Vị trí sau khi nhảy mới so với <tspan class="code">size</tspan>.</text>
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0"/><circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">1</text><text class="lg" x="42" y="404">Tic-tac-toe: nước đi do người chơi truyền vào; <tspan class="code">Board</tspan> cập nhật 2–4 bộ đếm và báo thắng khi một bộ đếm bằng N.</text><circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">2</text><text class="lg" x="42" y="424">Snake &amp; Ladder: rắn và thang chung một <tspan class="code">dict</tspan>; <tspan class="code">play_turn</tspan> tra <tspan class="code">jumps</tspan> sau khi cộng số tung, tung dư thì đứng yên.</text><circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">3</text><text class="lg" x="42" y="444">Xúc xắc truyền vào constructor nên chín lượt này lặp lại được; A thắng nhờ thang 17 → 20.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xác suất không trùng xấp xỉ e^(-n²/2d); đặt bằng một nửa thì n ≈ √(2d·ln 2).",
     tradeoff: "Ước lượng giả định ID độc lập, đồng đều; ID sinh kém ngẫu nhiên trùng sớm hơn nhiều.",
   },
+  diagrams: [
+    {
+      src: "content/svg/math-probability-birthday-reservoir.svg",
+      caption: "Xác suất có cặp trùng sinh nhật vượt 50% ở 23 người và lên 0,970 ở 50 người; bên phải, reservoir k = 3 cho phần tử thứ i + 1 vào mẫu với xác suất 3/(i + 1).",
+      source: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+    },
+  ],
   table: {
     head: ["Công cụ", "Trả lời câu hỏi", "Công thức"],
     rows: [

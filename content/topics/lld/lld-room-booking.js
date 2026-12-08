@@ -14,6 +14,13 @@ BK.topic({
     idea: "Booking không giao nhau và sắp theo start thì chỉ booking bắt đầu ngay trước `end` có thể chạm vào khoảng mới.",
     tradeoff: "Một lock chung cho mọi phòng đơn giản nhưng chặn cả các phòng không liên quan.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-room-booking-bisect-neighbor.svg",
+      caption: "Phòng A có ba booking liền nhau; `bisect_left` trên starts cho vị trí i, và chỉ booking i − 1 quyết định khoảng mới trùng hay trống.",
+      source: "https://docs.python.org/3/library/bisect.html",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: câu hỏi làm rõ",

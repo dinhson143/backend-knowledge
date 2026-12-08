@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trạng thái bản sao c1: AVAILABLE sang LOANED khi mượn; trả mà hàng chờ rỗng thì về AVAILABLE, có người chờ thì sang ON_HOLD cho người đầu hàng; ON_HOLD sang LOANED khi chính người đó mượn, hết hạn giữ thì chuyển người kế tiếp hoặc lên kệ; ví dụ An mượn 01/03 hạn 15/03, Bình đặt trước, An trả 17/03 phạt 20, c1 giữ cho Bình tới 20/03, Bình mượn 19/03</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="508" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Library: trạng thái của một bản sao c1 và hàng chờ của đầu sách</text>
+  <rect class="app" x="30" y="176" width="150" height="44" rx="20"/>
+  <text class="hc" x="105" y="195">AVAILABLE</text>
+  <text class="sc" x="105" y="211">nằm trên kệ</text>
+  <rect class="srv" x="280" y="76" width="140" height="44" rx="20"/>
+  <text class="hc" x="350" y="95">LOANED</text>
+  <text class="sc" x="350" y="111">có Loan, có hạn trả</text>
+  <rect class="ext" x="280" y="296" width="140" height="44" rx="20"/>
+  <text class="hc" x="350" y="315">ON_HOLD</text>
+  <text class="sc" x="350" y="331">giữ cho một người</text>
+  <path class="ln" d="M180,186 L278,96" marker-end="url(#a)"/>
+  <circle class="n" cx="196" cy="146" r="9"/><text class="nt" x="196" y="150">1</text>
+  <text class="ev" x="190" y="112">checkout</text>
+  <path class="ln dash" d="M280,112 L182,204" marker-end="url(#a)"/>
+  <text class="s" x="196" y="220">trả, hàng chờ rỗng</text>
+  <path class="ln" d="M335,122 L335,294" marker-end="url(#a)"/>
+  <circle class="n" cx="320" cy="200" r="9"/><text class="nt" x="320" y="204">3</text>
+  <text class="s" x="327" y="236" text-anchor="end">trả, có</text>
+  <text class="s" x="327" y="252" text-anchor="end">người chờ</text>
+  <path class="ln" d="M365,294 L365,122" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="200" r="9"/><text class="nt" x="380" y="204">4</text>
+  <text class="s" x="374" y="236">checkout của</text>
+  <text class="s" x="374" y="252">người được giữ</text>
+  <path class="ln dash" d="M280,326 L182,222" marker-end="url(#a)"/>
+  <text class="s" x="108" y="300">hết hạn giữ,</text>
+  <text class="s" x="108" y="316">hàng rỗng</text>
+  <path class="ln" d="M330,342 L330,372 L370,372 L370,344" marker-end="url(#a)"/>
+  <text class="s" x="380" y="372">hết hạn giữ:</text>
+  <text class="s" x="380" y="388">người kế tiếp</text>
+  <rect class="box" x="30" y="350" width="200" height="46" rx="8"/>
+  <circle class="n" cx="48" cy="373" r="9"/><text class="nt" x="48" y="377">2</text>
+  <text class="ms" x="64" y="369">waitlist[S] = [Bình]</text>
+  <text class="s" x="64" y="386">deque FIFO theo đầu sách</text>
+  <path class="ln dash" d="M232,366 L278,334" marker-end="url(#a)"/>
+  <rect class="grp" x="520" y="40" width="224" height="362" rx="12"/>
+  <text class="hl" x="532" y="62">Ví dụ theo ngày</text>
+  <circle class="n" cx="540" cy="88" r="9"/><text class="nt" x="540" y="92">1</text>
+  <text class="t" x="556" y="92">01/03: An mượn c1</text>
+  <text class="s" x="556" y="110">hạn trả 15/03 (14 ngày)</text>
+  <circle class="n" cx="540" cy="140" r="9"/><text class="nt" x="540" y="144">2</text>
+  <text class="t" x="556" y="144">05/03: Bình đặt trước S</text>
+  <text class="s" x="556" y="162">kệ không còn cuốn nào</text>
+  <circle class="n" cx="540" cy="192" r="9"/><text class="nt" x="540" y="196">3</text>
+  <text class="t" x="556" y="196">17/03: An trả trễ 2 ngày</text>
+  <text class="s" x="556" y="214">phạt 2 × 10 = 20, An nợ 20</text>
+  <text class="s" x="556" y="230">c1 giữ cho Bình tới 20/03</text>
+  <circle class="n" cx="540" cy="260" r="9"/><text class="nt" x="540" y="264">4</text>
+  <text class="t" x="556" y="264">19/03: Bình mượn c1</text>
+  <text class="s" x="556" y="282">cuốn đang giữ cho chính Bình</text>
+  <line x1="532" y1="300" x2="732" y2="300" stroke="#cbd5e1"/>
+  <text class="t" x="532" y="320">Nếu Bình không tới:</text>
+  <text class="s" x="532" y="338">21/03 &gt; 20/03: thao tác kế tiếp</text>
+  <text class="s" x="532" y="354">gọi <tspan class="code">expire_holds</tspan>, chuyển c1 cho</text>
+  <text class="s" x="532" y="370">người kế tiếp hoặc lên kệ.</text>
+  <text class="red" x="532" y="392">An còn nợ 20 thì chưa mượn được.</text>
+  <line x1="20" y1="416" x2="740" y2="416" stroke="#e2e8f0"/><circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">1</text><text class="lg" x="42" y="436">Cuốn trên kệ được mượn: LOANED, <tspan class="code">Loan</tspan> có hạn trả sau 14 ngày.</text><circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">2</text><text class="lg" x="42" y="456">Hết cuốn trên kệ thì <tspan class="code">reserve</tspan> thêm người vào cuối hàng chờ của đầu sách.</text><circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">3</text><text class="lg" x="42" y="476">Trả cuốn: tính phạt theo ngày trễ, rồi <tspan class="code">release</tspan> chuyển cuốn cho người đầu hàng thay vì lên kệ.</text><circle class="n" cx="28" cy="492" r="8"/><text class="nt" x="28" y="496">4</text><text class="lg" x="42" y="496">Chỉ người được giữ mới lấy được cuốn ON_HOLD; người ngoài hàng không chen được.</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Fenwick tree trên nums 5, 2, 9, 1, 6, 3, 8, 4: ô tree[i] phủ khối dài i &amp; -i kết thúc ở i; prefix(7) đi 7, 6, 4 cộng tree[7] bằng 8, tree[6] bằng 9, tree[4] bằng 17 ra 34; add tại chỉ số 2 đi lên 3, 4, 8</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="444" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Fenwick tree trên 8 phần tử: mỗi ô <tspan class="code">tree[i]</tspan> giữ tổng một khối dài <tspan class="code">i &amp; -i</tspan></text>
+  <text class="s" x="28" y="62">nums (chỉ số 0..7)</text>
+  <rect class="app" x="153" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="183" y="64">5</text>
+  <text class="sc" x="183" y="86">0</text>
+  <rect class="app" x="219" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="249" y="64">2</text>
+  <text class="sc" x="249" y="86">1</text>
+  <rect class="hit" x="285" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="315" y="64">9</text>
+  <text class="sc" x="315" y="86">2</text>
+  <rect class="app" x="351" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="381" y="64">1</text>
+  <text class="sc" x="381" y="86">3</text>
+  <rect class="app" x="417" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="447" y="64">6</text>
+  <text class="sc" x="447" y="86">4</text>
+  <rect class="app" x="483" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="513" y="64">3</text>
+  <text class="sc" x="513" y="86">5</text>
+  <rect class="app" x="549" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="579" y="64">8</text>
+  <text class="sc" x="579" y="86">6</text>
+  <rect class="app" x="615" y="46" width="60" height="26" rx="5"/>
+  <text class="cell" x="645" y="64">4</text>
+  <text class="sc" x="645" y="86">7</text>
+  <text class="s" x="28" y="118">khối dài 1</text>
+  <text class="s" x="28" y="158">khối dài 2</text>
+  <text class="s" x="28" y="198">khối dài 4</text>
+  <text class="s" x="28" y="238">khối dài 8</text>
+  <rect x="153" y="100" width="60" height="26" rx="6" style="fill:#f8fafc;stroke:#94a3b8;stroke-width:1"/>
+  <text class="ms" x="183" y="118" text-anchor="middle">t[1]=5</text>
+  <rect x="153" y="140" width="126" height="26" rx="6" style="fill:#f8fafc;stroke:#94a3b8;stroke-width:1"/>
+  <text class="ms" x="216" y="158" text-anchor="middle">tree[2] = 7</text>
+  <rect x="285" y="100" width="60" height="26" rx="6" style="fill:#f8fafc;stroke:#94a3b8;stroke-width:1"/>
+  <rect x="282" y="97" width="66" height="32" rx="8" style="fill:none;stroke:#14a37f;stroke-width:1.8;stroke-dasharray:5 3"/>
+  <text class="ms" x="315" y="118" text-anchor="middle">t[3]=9</text>
+  <rect x="153" y="180" width="258" height="26" rx="6" style="fill:#fff3c4;stroke:#e0a800;stroke-width:1.6"/>
+  <rect x="150" y="177" width="264" height="32" rx="8" style="fill:none;stroke:#14a37f;stroke-width:1.8;stroke-dasharray:5 3"/>
+  <text class="ms" x="282" y="198" text-anchor="middle">tree[4] = 17</text>
+  <rect x="417" y="100" width="60" height="26" rx="6" style="fill:#f8fafc;stroke:#94a3b8;stroke-width:1"/>
+  <text class="ms" x="447" y="118" text-anchor="middle">t[5]=6</text>
+  <rect x="417" y="140" width="126" height="26" rx="6" style="fill:#fff3c4;stroke:#e0a800;stroke-width:1.6"/>
+  <text class="ms" x="480" y="158" text-anchor="middle">tree[6] = 9</text>
+  <rect x="549" y="100" width="60" height="26" rx="6" style="fill:#fff3c4;stroke:#e0a800;stroke-width:1.6"/>
+  <text class="ms" x="579" y="118" text-anchor="middle">t[7]=8</text>
+  <rect x="153" y="220" width="522" height="26" rx="6" style="fill:#f8fafc;stroke:#94a3b8;stroke-width:1"/>
+  <rect x="150" y="217" width="528" height="32" rx="8" style="fill:none;stroke:#14a37f;stroke-width:1.8;stroke-dasharray:5 3"/>
+  <text class="ms" x="414" y="238" text-anchor="middle">tree[8] = 38</text>
+  <circle class="n" cx="602" cy="98" r="9"/><text class="nt" x="602" y="102">1</text>
+  <circle class="n" cx="536" cy="138" r="9"/><text class="nt" x="536" y="142">2</text>
+  <circle class="n" cx="404" cy="178" r="9"/><text class="nt" x="404" y="182">3</text>
+  <circle class="n" cx="292" cy="98" r="9"/><text class="nt" x="292" y="102">4</text>
+  <rect class="box" x="16" y="268" width="728" height="68" rx="10"/>
+  <text class="mono" x="28" y="288" style="font-weight:600">prefix(7) = tree[7] + tree[6] + tree[4] = 8 + 9 + 17 = 34</text>
+  <text class="s" x="28" y="306">i: 7 → 6 → 4 → 0 (bỏ bit 1 thấp nhất mỗi bước) · tổng nums[0..7) chỉ qua 3 ô thay vì 7</text>
+  <text class="grn" x="28" y="324">add(2, +1): i nội bộ 3 → 4 → 8 (cộng bit 1 thấp nhất), sửa đúng 3 ô có khối chứa vị trí 2</text>
+  <line x1="20" y1="350" x2="740" y2="350" stroke="#e2e8f0"/><circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">1</text><text class="lg" x="42" y="370">prefix(7) lấy tree[7] = 8 (khối [6, 7)), rồi i -= i &amp; -i: 7 → 6.</text><circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">2</text><text class="lg" x="42" y="390">tree[6] = 9 phủ nums[4..6); i: 6 → 4.</text><circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">3</text><text class="lg" x="42" y="410">tree[4] = 17 phủ nums[0..4); i: 4 → 0, dừng: tổng 34.</text><circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">4</text><text class="lg" x="42" y="430">add(2, +1) đi lên: tree[3], tree[4], tree[8]; mỗi thao tác O(log n).</text>
+</svg>

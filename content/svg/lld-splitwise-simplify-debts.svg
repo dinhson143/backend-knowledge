@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ví dụ Splitwise ba người an, binh, chi: ba khoản chi cho số dư ròng an +121, binh −33, chi −88, tổng bằng 0; simplify đặt an vào heap được nhận, chi và binh vào heap phải trả, ghép hai đỉnh ra chi trả an 88 rồi binh trả an 33</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="436" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Splitwise: ba khoản chi → số dư ròng → hai khoản trả</text>
+  <rect class="grp" x="16" y="40" width="440" height="214" rx="12"/>
+  <text class="hl" x="28" y="60">Số dư mỗi người sau từng khoản (đơn vị nhỏ nhất)</text>
+  <text class="hc" x="300" y="84">an</text>
+  <text class="hc" x="360" y="84">binh</text>
+  <text class="hc" x="420" y="84">chi</text>
+  <text class="t" x="28" y="108">an trả 300, chia đều 3 người</text>
+  <text class="grn c" x="300" y="108">+200</text>
+  <text class="red c" x="360" y="108">−100</text>
+  <text class="red c" x="420" y="108">−100</text>
+  <text class="t" x="28" y="136">binh trả 100, chia đều 3 người</text>
+  <text class="red c" x="300" y="136">−34</text>
+  <text class="grn c" x="360" y="136">+67</text>
+  <text class="red c" x="420" y="136">−33</text>
+  <text class="t" x="28" y="164">chi trả 90, an và chi 50% / 50%</text>
+  <text class="red c" x="300" y="164">−45</text>
+  <text class="sc" x="360" y="164">0</text>
+  <text class="grn c" x="420" y="164">+45</text>
+  <line x1="28" y1="178" x2="444" y2="178" stroke="#94a3b8"/>
+  <circle class="n" cx="40" cy="192" r="9"/><text class="nt" x="40" y="196">1</text>
+  <text class="t" x="56" y="196" style="font-weight:650">Số dư ròng</text>
+  <rect class="srv" x="274" y="180" width="52" height="22" rx="5"/>
+  <text class="c" x="300" y="196" style="font-weight:650">+121</text>
+  <rect class="bad" x="334" y="180" width="52" height="22" rx="5"/>
+  <text class="c" x="360" y="196" style="font-weight:650">−33</text>
+  <rect class="bad" x="394" y="180" width="52" height="22" rx="5"/>
+  <text class="c" x="420" y="196" style="font-weight:650">−88</text>
+  <text class="s" x="28" y="238">Tổng +121 − 33 − 88 = 0: bất biến của nhóm</text>
+  <rect class="grp" x="472" y="40" width="272" height="214" rx="12"/>
+  <circle class="n" cx="488" cy="62" r="9"/><text class="nt" x="488" y="66">2</text>
+  <text class="hl" x="504" y="66">Hai max-heap</text>
+  <text class="s" x="488" y="90">được nhận:</text>
+  <rect class="srv" x="560" y="76" width="74" height="22" rx="5"/>
+  <text class="c" x="597" y="92">an 121</text>
+  <text class="s" x="488" y="120">phải trả:</text>
+  <rect class="bad" x="560" y="106" width="74" height="22" rx="5"/>
+  <text class="c" x="597" y="122">chi 88</text>
+  <rect class="bad" x="640" y="106" width="80" height="22" rx="5"/>
+  <text class="c" x="680" y="122">binh 33</text>
+  <circle class="n" cx="488" cy="152" r="9"/><text class="nt" x="488" y="156">3</text>
+  <text class="t" x="504" y="156">Lượt 1: chi trả an 88</text>
+  <circle class="n" cx="488" cy="180" r="9"/><text class="nt" x="488" y="184">4</text>
+  <text class="t" x="504" y="184">an còn 33 → đẩy lại heap</text>
+  <circle class="n" cx="488" cy="208" r="9"/><text class="nt" x="488" y="212">3</text>
+  <text class="t" x="504" y="212">Lượt 2: binh trả an 33</text>
+  <text class="s" x="488" y="238">Hai heap rỗng cùng lúc: 2 khoản = n − 1</text>
+  <rect class="box" x="16" y="266" width="728" height="64" rx="10"/>
+  <text class="hl" x="28" y="288">Kết quả <tspan class="code">simplify()</tspan></text>
+  <rect class="app" x="180" y="274" width="150" height="26" rx="6"/>
+  <text class="c" x="255" y="292">chi → an: 88</text>
+  <rect class="app" x="350" y="274" width="150" height="26" rx="6"/>
+  <text class="c" x="425" y="292">binh → an: 33</text>
+  <text class="s" x="28" y="318">binh từng trả taxi nhưng chỉ cần trả an 33: số dư ròng đã gộp mọi khoản, không cần biết ai nợ ai từng khoản.</text>
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/><circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">1</text><text class="lg" x="42" y="364">Cộng số tiền cho người trả, trừ phần chia ở từng người; tổng nhóm luôn bằng 0.</text><circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">2</text><text class="lg" x="42" y="384">Người được nhận vào một max-heap, người phải trả vào max-heap theo số nợ.</text><circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">3</text><text class="lg" x="42" y="404">Người nợ nhiều nhất trả người được nhận nhiều nhất số <tspan class="code">min</tspan> của hai bên.</text><circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">4</text><text class="lg" x="42" y="424">Bên còn dư quay lại heap; mỗi lượt ít nhất một người về 0.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu sẵn tổng của từng khối đoạn, để một lần sửa chỉ đụng O(log n) khối và một truy vấn ghép O(log n) khối.",
     tradeoff: "Code dài hơn prefix sum và dễ lệch chỉ số; mảng không đổi thì prefix sum vẫn tốt hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-range-trees-fenwick-blocks.svg",
+      caption: "Fenwick trên 8 phần tử: `prefix(7)` chỉ cộng ba khối tree[7], tree[6], tree[4] ra 34, còn `add(2, +1)` đi lên đúng ba khối chứa vị trí 2.",
+      source: "https://cp-algorithms.com/data_structures/fenwick.html",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Chọn", "Độ phức tạp"],
     rows: [

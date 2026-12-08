@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Máy trạng thái Vending Machine: Idle nhận insert_coin(10) sang HasMoney; trong HasMoney, select A1 kiểm còn hàng và đủ tiền, lập kế hoạch thối 3 bằng xu 2 và 1, rồi mới trừ kho và về Idle; cancel trả đúng xu đã bỏ; Idle và Maintenance chuyển qua toggle_service, chỉ Maintenance được restock; HasMoney từ chối toggle_service</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Vending Machine: State pattern, một lượt mua món A1 giá 7 bằng xu 10</text>
+  <rect class="app" x="60" y="120" width="150" height="44" rx="20"/>
+  <text class="hc" x="135" y="139">Idle</text>
+  <text class="sc" x="135" y="155">chờ xu</text>
+  <rect class="srv" x="370" y="120" width="150" height="44" rx="20"/>
+  <text class="hc" x="445" y="139">HasMoney</text>
+  <text class="sc" x="445" y="155">credit = sum(inserted)</text>
+  <rect class="ext" x="60" y="330" width="150" height="44" rx="20"/>
+  <text class="hc" x="135" y="349">Maintenance</text>
+  <text class="sc" x="135" y="365">chỉ nạp hàng</text>
+  <path class="ln" d="M212,132 L368,132" marker-end="url(#a)"/>
+  <circle class="n" cx="232" cy="118" r="9"/><text class="nt" x="232" y="122">1</text>
+  <text class="ev" x="246" y="122">insert_coin(10)</text>
+  <path class="ln" d="M368,154 L212,154" marker-end="url(#a)"/>
+  <circle class="n" cx="232" cy="170" r="9"/><text class="nt" x="232" y="174">4</text>
+  <text class="s" x="246" y="174">select thành công</text>
+  <path class="ln" d="M410,120 L410,92 L450,92 L450,118" marker-end="url(#a)"/>
+  <text class="ev" x="458" y="98">insert_coin</text>
+  <path class="ln" d="M445,166 L445,214 L135,214 L135,168" marker-end="url(#a)"/>
+  <text class="s" x="186" y="230">cancel / trả đúng xu đã bỏ, về Idle</text>
+  <path class="ln" d="M100,166 L100,328" marker-end="url(#a)"/>
+  <path class="ln" d="M170,328 L170,166" marker-end="url(#a)"/>
+  <text class="ev" x="178" y="262">toggle_service</text>
+  <text class="s" x="178" y="278">vào và ra bảo trì</text>
+  <path class="ln" d="M210,345 L246,345 L246,362 L212,362" marker-end="url(#a)"/>
+  <text class="ev" x="254" y="358">restock(A1, 3)</text>
+  <path d="M420,166 L420,300 L300,300" stroke="#d64545" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#r)"/>
+  <text class="red" x="300" y="318">HasMoney + toggle_service: từ chối,</text>
+  <text class="red" x="300" y="334">hoàn xu trước, xu khách không kẹt</text>
+  <rect class="grp" x="556" y="40" width="188" height="336" rx="12"/>
+  <text class="hl" x="568" y="62">Bên trong <tspan class="code">select("A1")</tspan></text>
+  <circle class="n" cx="574" cy="88" r="9"/><text class="nt" x="574" y="92">2</text>
+  <text class="t" x="590" y="92">Kiểm, chưa đổi state</text>
+  <text class="s" x="590" y="112">A1 còn 1 món: được</text>
+  <text class="s" x="590" y="130">credit 10 ≥ giá 7: được</text>
+  <circle class="n" cx="574" cy="160" r="9"/><text class="nt" x="574" y="164">3</text>
+  <text class="t" x="590" y="164"><tspan class="code">plan_change(3)</tspan></text>
+  <text class="s" x="590" y="184">greedy từ xu lớn: 2, 1</text>
+  <text class="s" x="590" y="202">thiếu xu thì lỗi, state</text>
+  <text class="s" x="590" y="218">còn nguyên HasMoney</text>
+  <circle class="n" cx="574" cy="248" r="9"/><text class="nt" x="574" y="252">4</text>
+  <text class="t" x="590" y="252">Rồi mới trừ</text>
+  <text class="s" x="590" y="272">kho: bớt xu 2 và xu 1</text>
+  <text class="s" x="590" y="290">A1 còn 0, xoá inserted</text>
+  <text class="s" x="590" y="308">state = IDLE</text>
+  <rect class="srv" x="568" y="324" width="164" height="40" rx="6"/>
+  <text class="c" x="650" y="340">trả ("nước", [2, 1])</text>
+  <text class="sc" x="650" y="356">10 − 7 = 3</text>
+  <path d="M522,142 L554,142" class="ln dash"/>
+  <line x1="20" y1="392" x2="740" y2="392" stroke="#e2e8f0"/><circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">1</text><text class="lg" x="42" y="412">Idle nhận xu 10, gán <tspan class="code">state = HAS_MONEY</tspan>: chuyển trạng thái là gán một object.</text><circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">2</text><text class="lg" x="42" y="432">HasMoney kiểm còn hàng và đủ tiền; lỗi ở đây không đổi gì.</text><circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">3</text><text class="lg" x="42" y="452">Lập kế hoạch thối 3 = 2 + 1 trước khi đụng kho xu.</text><circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">4</text><text class="lg" x="42" y="472">Trừ xu, trừ món, xoá xu đã bỏ, về Idle; thao tác sai trạng thái bị lớp cha <tspan class="code">State</tspan> từ chối.</text>
+</svg>

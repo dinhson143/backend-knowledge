@@ -14,6 +14,12 @@ BK.topic({
     idea: "Sắp một lần, cố định số đầu, tìm hai số còn lại bằng hai đầu đi vào: tổng O(n²), bỏ trùng dễ.",
     tradeoff: "Sắp làm mất chỉ số gốc, nên Two Sum chưa sắp thì hash map O(n) tốt hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-two-pointers-sorted-sum.svg",
+      caption: "Trên [1, 3, 4, 6, 8, 11] với đích 10, mỗi bước so tổng hai đầu rồi bỏ đúng một phần tử không thể ghép, nên sau năm bước tìm ra chỉ số [2, 3].",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Dạng", "Ví dụ"],
     rows: [

@@ -14,6 +14,12 @@ BK.topic({
     idea: "Preorder cho biết gốc; inorder chia trái và phải quanh gốc. Hoặc ghi null để đánh dấu hết nhánh.",
     tradeoff: "Dấu null làm chuỗi dài gần gấp đôi: cây n node có n + 1 con trỏ rỗng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-tree-construction-pre-in.svg",
+      caption: "Mỗi lần gọi `build` lấy gốc kế tiếp từ preorder, tìm vị trí của nó trong inorder để chia trái và phải, nên năm lần gọi dựng đúng cây 3 → (9, 20 → (15, 7)).",
+    },
+  ],
   table: {
     head: ["Đề cho gì", "Cách dựng", "Độ phức tạp"],
     rows: [

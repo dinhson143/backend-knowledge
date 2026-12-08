@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trace undo log của KV store theo test commit gộp vào cha: set a gốc, BEGIN, set a 1 ghi log a gốc, BEGIN, set a 2 ghi log a 1 ở tầng trong, set b mới ghi log b chưa có, COMMIT gộp lên cha nhưng cha giữ a gốc và thêm b chưa có, ROLLBACK trả a về gốc và xoá b</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="466" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">KV store: ghi thẳng vào <tspan class="code">_data</tspan>, mỗi tầng BEGIN giữ undo log giá trị cũ</text>
+  <rect class="mute" x="16" y="40" width="728" height="32" rx="8"/>
+  <text class="hl" x="60" y="61">Lệnh</text>
+  <text class="hl" x="196" y="61">_data sau lệnh</text>
+  <text class="hl" x="410" y="61">_undo (đỉnh stack ở cuối)</text>
+  <text class="mono" x="60" y="96">set a 'gốc'</text>
+  <text class="mono" x="196" y="96">{a: 'gốc'}</text>
+  <text class="mono" x="410" y="96">[]</text>
+  <rect class="grp" x="16" y="108" width="728" height="32" rx="0"/>
+  <text class="mono" x="60" y="128">BEGIN</text>
+  <text class="mono" x="196" y="128">{a: 'gốc'}</text>
+  <text class="mono" x="410" y="128">[{}]</text>
+  <circle class="n" cx="36" cy="156" r="9"/><text class="nt" x="36" y="160">1</text>
+  <text class="mono" x="60" y="160">set a 1</text>
+  <text class="mono" x="196" y="160">{a: 1}</text>
+  <text class="mono" x="410" y="160">[{a: 'gốc'}]</text>
+  <rect class="grp" x="16" y="172" width="728" height="32" rx="0"/>
+  <text class="mono" x="60" y="192">BEGIN</text>
+  <text class="mono" x="196" y="192">{a: 1}</text>
+  <text class="mono" x="410" y="192">[{a: 'gốc'}, {}]</text>
+  <circle class="n" cx="36" cy="220" r="9"/><text class="nt" x="36" y="224">2</text>
+  <text class="mono" x="60" y="224">set a 2</text>
+  <text class="mono" x="196" y="224">{a: 2}</text>
+  <text class="mono" x="410" y="224">[{a: 'gốc'}, {a: 1}]</text>
+  <rect class="grp" x="16" y="236" width="728" height="32" rx="0"/>
+  <text class="mono" x="60" y="256">set b 'mới'</text>
+  <text class="mono" x="196" y="256">{a: 2, b: 'mới'}</text>
+  <text class="mono" x="410" y="256">[{a: 'gốc'}, {a: 1, b: ∅}]</text>
+  <circle class="n" cx="36" cy="284" r="9"/><text class="nt" x="36" y="288">3</text>
+  <text class="mono" x="60" y="288">COMMIT</text>
+  <text class="mono" x="196" y="288">{a: 2, b: 'mới'}</text>
+  <text class="mono" x="410" y="288" style="fill:#1d4ed8;font-weight:600">[{a: 'gốc', b: ∅}]</text>
+  <rect class="grp" x="16" y="300" width="728" height="32" rx="0"/>
+  <circle class="n" cx="36" cy="316" r="9"/><text class="nt" x="36" y="320">4</text>
+  <text class="mono" x="60" y="320">ROLLBACK</text>
+  <text class="mono" x="196" y="320">{a: 'gốc'}</text>
+  <text class="mono" x="410" y="320" style="fill:#1d4ed8;font-weight:600">[]</text>
+  <text class="s" x="20" y="356">∅ là sentinel <tspan class="code">_MISSING</tspan>: key chưa có trước khi tầng đó đổi; entry thật là (value, expire_at), hình chỉ ghi value.</text>
+  <line x1="20" y1="370" x2="740" y2="370" stroke="#e2e8f0"/><circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text><text class="lg" x="42" y="390">Lần đổi đầu tiên của key trong tầng: <tspan class="code">_write</tspan> nhớ giá trị cũ vào log của tầng đỉnh rồi mới ghi.</text><circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">2</text><text class="lg" x="42" y="410">Tầng trong có log riêng; key đã có trong log tầng này thì không ghi đè, chỉ nhớ lần đổi đầu.</text><circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text><text class="lg" x="42" y="430">COMMIT tầng trong: <tspan class="code">setdefault</tspan> từng entry lên cha, cha đã có key thì giữ giá trị cũ hơn.</text><circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text><text class="lg" x="42" y="450">ROLLBACK đi qua <tspan class="code">_apply</tspan> (không ghi log): trả từng key về giá trị cũ, sentinel thì xoá key.</text>
+</svg>

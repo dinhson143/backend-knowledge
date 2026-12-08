@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Expand-around-center trên chuỗi cabbad: từ tâm là khe giữa chỉ số 2 và 3, b bằng b, rồi a bằng a, tới c khác d thì dừng và trả abba dài 4; quét cả 11 tâm thì tâm này cho palindrome dài nhất</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="432" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Expand-around-center trên "cabbad": tâm là khe giữa hai chữ b</text>
+  <text class="s" x="28" y="58">chỉ số</text>
+  <text class="sc" x="188" y="58">0</text>
+  <text class="sc" x="230" y="58">1</text>
+  <text class="sc" x="272" y="58">2</text>
+  <text class="sc" x="314" y="58">3</text>
+  <text class="sc" x="356" y="58">4</text>
+  <text class="sc" x="398" y="58">5</text>
+  <circle class="n" cx="36" cy="82" r="9"/><text class="nt" x="36" y="86">1</text>
+  <text class="ms" x="52" y="86">l=2, r=3</text>
+  <rect class="mute" x="170" y="68" width="36" height="28" rx="5"/>
+  <text class="cell" x="188" y="87">c</text>
+  <rect class="mute" x="212" y="68" width="36" height="28" rx="5"/>
+  <text class="cell" x="230" y="87">a</text>
+  <rect class="hit" x="254" y="68" width="36" height="28" rx="5"/>
+  <text class="cell" x="272" y="87">b</text>
+  <rect class="hit" x="296" y="68" width="36" height="28" rx="5"/>
+  <text class="cell" x="314" y="87">b</text>
+  <rect class="mute" x="338" y="68" width="36" height="28" rx="5"/>
+  <text class="cell" x="356" y="87">a</text>
+  <rect class="mute" x="380" y="68" width="36" height="28" rx="5"/>
+  <text class="cell" x="398" y="87">d</text>
+  <text class="mono" x="440" y="80">s[2] = b, s[3] = b</text>
+  <text class="s" x="440" y="98">bằng nhau: l −= 1, r += 1</text>
+  <circle class="n" cx="36" cy="130" r="9"/><text class="nt" x="36" y="134">2</text>
+  <text class="ms" x="52" y="134">l=1, r=4</text>
+  <rect class="mute" x="170" y="116" width="36" height="28" rx="5"/>
+  <text class="cell" x="188" y="135">c</text>
+  <rect class="hit" x="212" y="116" width="36" height="28" rx="5"/>
+  <text class="cell" x="230" y="135">a</text>
+  <rect class="srv" x="254" y="116" width="36" height="28" rx="5"/>
+  <text class="cell" x="272" y="135">b</text>
+  <rect class="srv" x="296" y="116" width="36" height="28" rx="5"/>
+  <text class="cell" x="314" y="135">b</text>
+  <rect class="hit" x="338" y="116" width="36" height="28" rx="5"/>
+  <text class="cell" x="356" y="135">a</text>
+  <rect class="mute" x="380" y="116" width="36" height="28" rx="5"/>
+  <text class="cell" x="398" y="135">d</text>
+  <text class="mono" x="440" y="128">s[1] = a, s[4] = a</text>
+  <text class="s" x="440" y="146">bằng nhau: l −= 1, r += 1</text>
+  <circle class="n" cx="36" cy="178" r="9"/><text class="nt" x="36" y="182">3</text>
+  <text class="ms" x="52" y="182">l=0, r=5</text>
+  <rect class="bad" x="170" y="164" width="36" height="28" rx="5"/>
+  <text class="cell" x="188" y="183">c</text>
+  <rect class="srv" x="212" y="164" width="36" height="28" rx="5"/>
+  <text class="cell" x="230" y="183">a</text>
+  <rect class="srv" x="254" y="164" width="36" height="28" rx="5"/>
+  <text class="cell" x="272" y="183">b</text>
+  <rect class="srv" x="296" y="164" width="36" height="28" rx="5"/>
+  <text class="cell" x="314" y="183">b</text>
+  <rect class="srv" x="338" y="164" width="36" height="28" rx="5"/>
+  <text class="cell" x="356" y="183">a</text>
+  <rect class="bad" x="380" y="164" width="36" height="28" rx="5"/>
+  <text class="cell" x="398" y="183">d</text>
+  <text class="mono" x="440" y="176">s[0] = c, s[5] = d</text>
+  <text class="grn" x="440" y="194" style="font-weight:650">lệch: dừng, trả (l + 1, r) = (1, 5) → "abba"</text>
+  <rect class="grp" x="16" y="214" width="728" height="132" rx="12"/>
+  <text class="hl" x="28" y="234">Quét cả 2n − 1 = 11 tâm: c chẵn là một ký tự, c lẻ là khe giữa hai ký tự</text>
+  <rect class="box" x="28" y="256" width="110" height="36" rx="6"/>
+  <text class="ms" x="36" y="271">tâm 0: (0, 0)</text>
+  <text class="s" x="36" y="286">"c" dài 1</text>
+  <rect class="box" x="146" y="256" width="110" height="36" rx="6"/>
+  <text class="ms" x="154" y="271">tâm 1: (0, 1)</text>
+  <text class="s" x="154" y="286">rỗng</text>
+  <rect class="box" x="264" y="256" width="110" height="36" rx="6"/>
+  <text class="ms" x="272" y="271">tâm 2: (1, 1)</text>
+  <text class="s" x="272" y="286">"a" dài 1</text>
+  <rect class="box" x="382" y="256" width="110" height="36" rx="6"/>
+  <text class="ms" x="390" y="271">tâm 3: (1, 2)</text>
+  <text class="s" x="390" y="286">rỗng</text>
+  <rect class="box" x="500" y="256" width="110" height="36" rx="6"/>
+  <text class="ms" x="508" y="271">tâm 4: (2, 2)</text>
+  <text class="s" x="508" y="286">"b" dài 1</text>
+  <rect class="hit" x="618" y="256" width="110" height="36" rx="6"/>
+  <text class="ms" x="626" y="271">tâm 5: (2, 3)</text>
+  <text class="grn" x="626" y="286" style="font-weight:650">"abba" dài 4</text>
+  <rect class="box" x="28" y="300" width="110" height="36" rx="6"/>
+  <text class="ms" x="36" y="315">tâm 6: (3, 3)</text>
+  <text class="s" x="36" y="330">"b" dài 1</text>
+  <rect class="box" x="146" y="300" width="110" height="36" rx="6"/>
+  <text class="ms" x="154" y="315">tâm 7: (3, 4)</text>
+  <text class="s" x="154" y="330">rỗng</text>
+  <rect class="box" x="264" y="300" width="110" height="36" rx="6"/>
+  <text class="ms" x="272" y="315">tâm 8: (4, 4)</text>
+  <text class="s" x="272" y="330">"a" dài 1</text>
+  <rect class="box" x="382" y="300" width="110" height="36" rx="6"/>
+  <text class="ms" x="390" y="315">tâm 9: (4, 5)</text>
+  <text class="s" x="390" y="330">rỗng</text>
+  <rect class="box" x="500" y="300" width="110" height="36" rx="6"/>
+  <text class="ms" x="508" y="315">tâm 10: (5, 5)</text>
+  <text class="s" x="508" y="330">"d" dài 1</text>
+  <line x1="20" y1="358" x2="740" y2="358" stroke="#e2e8f0"/><circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">1</text><text class="lg" x="42" y="378">Bắt đầu ở tâm (2, 3): s[2] = s[3] = b nên đây là palindrome dài 2.</text><circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">2</text><text class="lg" x="42" y="398">Mở rộng ra (1, 4): hai chữ a bằng nhau, palindrome "abba" dài 4.</text><circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">3</text><text class="lg" x="42" y="418">Tới (0, 5): c khác d nên dừng; lùi l một bước, trả biên nửa mở (1, 5).</text>
+</svg>

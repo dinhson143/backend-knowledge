@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Log của topic orders với retention 3 qua sáu bước: publish o1 tới o4 cắt o1 và base thành 1; email poll nhận o2, o3, o4; billing poll tối đa 2 nhận o2, o3 rồi poll tiếp nhận o4; email seek 0 bị kẹp về base 1 và đọc lại offset 1, 2, 3; audit đang chờ nhận o5 khi publish, o2 bị cắt và base thành 2</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="510" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Pub/Sub trong RAM: một log chỉ append, mỗi group giữ một offset</text>
+  <text class="s" x="20" y="50">Topic orders, retention = 3; email và billing đăng ký trước khi có message</text>
+  <text class="sc" x="90" y="74">0</text>
+  <text class="sc" x="134" y="74">1</text>
+  <text class="sc" x="178" y="74">2</text>
+  <text class="sc" x="222" y="74">3</text>
+  <text class="sc" x="266" y="74">4</text>
+  <text class="s" x="296" y="74">offset</text>
+  <circle class="n" cx="40" cy="98" r="9"/><text class="nt" x="40" y="102">1</text>
+  <rect class="mute" x="70" y="84" width="40" height="28" rx="5"/>
+  <text class="cell" x="90" y="103">o1</text>
+  <rect class="app" x="114" y="84" width="40" height="28" rx="5"/>
+  <text class="cell" x="134" y="103">o2</text>
+  <rect class="app" x="158" y="84" width="40" height="28" rx="5"/>
+  <text class="cell" x="178" y="103">o3</text>
+  <rect class="app" x="202" y="84" width="40" height="28" rx="5"/>
+  <text class="cell" x="222" y="103">o4</text>
+  <rect class="mute" x="246" y="84" width="40" height="28" rx="5"/>
+  <line x1="78" y1="98" x2="102" y2="98" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="302" y="103">publish o1…o4; log dài 4 &gt; 3 nên cắt o1, base = 1</text>
+  <circle class="n" cx="40" cy="142" r="9"/><text class="nt" x="40" y="146">2</text>
+  <rect class="mute" x="70" y="128" width="40" height="28" rx="5"/>
+  <text class="cell" x="90" y="147">o1</text>
+  <rect class="hit" x="114" y="128" width="40" height="28" rx="5"/>
+  <text class="cell" x="134" y="147">o2</text>
+  <rect class="hit" x="158" y="128" width="40" height="28" rx="5"/>
+  <text class="cell" x="178" y="147">o3</text>
+  <rect class="hit" x="202" y="128" width="40" height="28" rx="5"/>
+  <text class="cell" x="222" y="147">o4</text>
+  <rect class="mute" x="246" y="128" width="40" height="28" rx="5"/>
+  <line x1="78" y1="142" x2="102" y2="142" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="302" y="147">email nhận [o2, o3, o4], offset email = 4</text>
+  <circle class="n" cx="40" cy="186" r="9"/><text class="nt" x="40" y="190">3</text>
+  <rect class="mute" x="70" y="172" width="40" height="28" rx="5"/>
+  <text class="cell" x="90" y="191">o1</text>
+  <rect class="hit" x="114" y="172" width="40" height="28" rx="5"/>
+  <text class="cell" x="134" y="191">o2</text>
+  <rect class="hit" x="158" y="172" width="40" height="28" rx="5"/>
+  <text class="cell" x="178" y="191">o3</text>
+  <rect class="app" x="202" y="172" width="40" height="28" rx="5"/>
+  <text class="cell" x="222" y="191">o4</text>
+  <rect class="mute" x="246" y="172" width="40" height="28" rx="5"/>
+  <line x1="78" y1="186" x2="102" y2="186" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="302" y="191">billing max 2 nhận [o2, o3], offset = 3</text>
+  <circle class="n" cx="40" cy="230" r="9"/><text class="nt" x="40" y="234">4</text>
+  <rect class="mute" x="70" y="216" width="40" height="28" rx="5"/>
+  <text class="cell" x="90" y="235">o1</text>
+  <rect class="app" x="114" y="216" width="40" height="28" rx="5"/>
+  <text class="cell" x="134" y="235">o2</text>
+  <rect class="app" x="158" y="216" width="40" height="28" rx="5"/>
+  <text class="cell" x="178" y="235">o3</text>
+  <rect class="hit" x="202" y="216" width="40" height="28" rx="5"/>
+  <text class="cell" x="222" y="235">o4</text>
+  <rect class="mute" x="246" y="216" width="40" height="28" rx="5"/>
+  <line x1="78" y1="230" x2="102" y2="230" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="302" y="235">billing nhận [o4], offset = 4</text>
+  <circle class="n" cx="40" cy="274" r="9"/><text class="nt" x="40" y="278">5</text>
+  <rect class="mute" x="70" y="260" width="40" height="28" rx="5"/>
+  <text class="cell" x="90" y="279">o1</text>
+  <rect class="hit" x="114" y="260" width="40" height="28" rx="5"/>
+  <text class="cell" x="134" y="279">o2</text>
+  <rect class="hit" x="158" y="260" width="40" height="28" rx="5"/>
+  <text class="cell" x="178" y="279">o3</text>
+  <rect class="hit" x="202" y="260" width="40" height="28" rx="5"/>
+  <text class="cell" x="222" y="279">o4</text>
+  <rect class="mute" x="246" y="260" width="40" height="28" rx="5"/>
+  <line x1="78" y1="274" x2="102" y2="274" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="302" y="279">seek(0) kẹp về base 1; email đọc lại offset 1, 2, 3</text>
+  <circle class="n" cx="40" cy="318" r="9"/><text class="nt" x="40" y="322">6</text>
+  <rect class="mute" x="70" y="304" width="40" height="28" rx="5"/>
+  <text class="cell" x="90" y="323">o1</text>
+  <rect class="mute" x="114" y="304" width="40" height="28" rx="5"/>
+  <text class="cell" x="134" y="323">o2</text>
+  <rect class="app" x="158" y="304" width="40" height="28" rx="5"/>
+  <text class="cell" x="178" y="323">o3</text>
+  <rect class="app" x="202" y="304" width="40" height="28" rx="5"/>
+  <text class="cell" x="222" y="323">o4</text>
+  <rect class="hit" x="246" y="304" width="40" height="28" rx="5"/>
+  <text class="cell" x="266" y="323">o5</text>
+  <line x1="78" y1="318" x2="102" y2="318" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="122" y1="318" x2="146" y2="318" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="t" x="302" y="323">audit đang chờ nhận [o5]; o2 bị cắt, base = 2</text>
+  <rect class="hit" x="20" y="352" width="16" height="14" rx="3"/>
+  <text class="s" x="42" y="364">lô trả về cho group</text>
+  <rect class="mute" x="180" y="352" width="16" height="14" rx="3"/>
+  <text class="s" x="202" y="364">đã bị retention cắt</text>
+  <rect class="app" x="350" y="352" width="16" height="14" rx="3"/>
+  <text class="s" x="372" y="364">còn trong log</text>
+  <line x1="20" y1="380" x2="740" y2="380" stroke="#e2e8f0"/><circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">1</text><text class="lg" x="42" y="400"><tspan class="code">append</tspan> gán offset = base + len(log); quá retention thì cắt đầu log và tăng <tspan class="code">base</tspan>.</text><circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">2</text><text class="lg" x="42" y="420">Group đọc từ offset của mình và tăng offset trong cùng lock: lô sau không trùng lô trước.</text><circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">3</text><text class="lg" x="42" y="440">Group khác có offset riêng, nên billing vẫn đọc từ o2 dù email đã đọc tới o4.</text><circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">4</text><text class="lg" x="42" y="460">Lần poll kế tiếp của billing đi tiếp từ offset 3.</text><circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">5</text><text class="lg" x="42" y="480">Offset nhỏ hơn base bị kẹp về base: message đã cắt không đọc lại được.</text><circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">6</text><text class="lg" x="42" y="500"><tspan class="code">poll</tspan> của audit chờ trên Condition; <tspan class="code">append</tspan> gọi <tspan class="code">notify_all</tspan> đánh thức nó.</text>
+</svg>

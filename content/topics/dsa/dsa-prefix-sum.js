@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dựng tổng tiền tố một lần O(n); mỗi truy vấn sau đó chỉ còn một phép trừ.",
     tradeoff: "Chỉ hợp khi mảng không đổi giữa các truy vấn; cập nhật xen truy vấn thì cần Fenwick tree hoặc segment tree.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-prefix-sum-range-diff.svg",
+      caption: "Tổng nums[1..4] chỉ là P[5] − P[1] = 2, còn hai cập nhật theo đoạn chỉ sửa bốn ô của diff rồi một lượt prefix sum dựng lại kết quả.",
+      source: "https://docs.python.org/3/library/itertools.html#itertools.accumulate",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Kỹ thuật", "Độ phức tạp"],
     rows: [

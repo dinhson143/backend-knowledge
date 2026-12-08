@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trace LRU cache capacity 3: put 1, 2, 3 cho list 1, 2, 3; get(1) chuyển node 1 về trước tail thành 2, 3, 1; put(4) khi đầy bỏ head.next là key 2 khỏi cả list và map; node 4 gắn trước tail, list còn 3, 1, 4</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="454" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">LRU cache capacity 3: dict tra node O(1), doubly linked list giữ thứ tự dùng</text>
+  <text class="s" x="28" y="52">Thao tác</text>
+  <text class="s" x="230" y="52">head ⇄ … ⇄ tail (trái cũ nhất, phải vừa dùng)</text>
+  <text class="s" x="612" y="52">map</text>
+  <circle class="n" cx="36" cy="82" r="9"/><text class="nt" x="36" y="86">1</text>
+  <text class="mono" x="52" y="86">put 1, 2, 3</text>
+  <text class="s" x="52" y="106">mỗi node mới gắn ngay trước tail</text>
+  <rect class="mute" x="230" y="70" width="40" height="26" rx="6"/>
+  <text class="cell" x="250" y="88" style="font-size:11px">head</text>
+  <rect x="286" y="70" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="313" y="88" style="">1:a</text>
+  <rect x="370" y="70" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="397" y="88" style="">2:b</text>
+  <rect x="454" y="70" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="481" y="88" style="">3:c</text>
+  <rect class="mute" x="538" y="70" width="40" height="26" rx="6"/>
+  <text class="cell" x="558" y="88" style="font-size:11px">tail</text>
+  <path d="M272,83 L284,83" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M342,83 L368,83" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M426,83 L452,83" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M510,83 L536,83" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="mono" x="612" y="88">{1, 2, 3}</text>
+  <circle class="n" cx="36" cy="144" r="9"/><text class="nt" x="36" y="148">2</text>
+  <text class="mono" x="52" y="148">get(1) → 'a'</text>
+  <text class="s" x="52" y="168">gỡ node 1, gắn lại trước tail</text>
+  <rect class="mute" x="230" y="132" width="40" height="26" rx="6"/>
+  <text class="cell" x="250" y="150" style="font-size:11px">head</text>
+  <rect x="286" y="132" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="313" y="150" style="">2:b</text>
+  <rect x="370" y="132" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="397" y="150" style="">3:c</text>
+  <rect x="454" y="132" width="54" height="26" rx="6" style="fill:#fff3c4;stroke:#e0a800;stroke-width:1.6"/>
+  <text class="cell" x="481" y="150" style="">1:a</text>
+  <rect class="mute" x="538" y="132" width="40" height="26" rx="6"/>
+  <text class="cell" x="558" y="150" style="font-size:11px">tail</text>
+  <path d="M272,145 L284,145" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M342,145 L368,145" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M426,145 L452,145" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M510,145 L536,145" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="mono" x="612" y="150">{1, 2, 3}</text>
+  <circle class="n" cx="36" cy="206" r="9"/><text class="nt" x="36" y="210">3</text>
+  <text class="mono" x="52" y="210">put(4, 'd'): đầy</text>
+  <text class="s" x="52" y="230">head.next là 2: gỡ khỏi list, del map[2]</text>
+  <rect class="mute" x="230" y="194" width="40" height="26" rx="6"/>
+  <text class="cell" x="250" y="212" style="font-size:11px">head</text>
+  <rect x="286" y="194" width="54" height="26" rx="6" style="fill:#fde8e8;stroke:#d64545;stroke-dasharray:4 3"/>
+  <text class="cell" x="313" y="212" style="fill:#b91c1c;text-decoration:line-through">2:b</text>
+  <rect x="370" y="194" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="397" y="212" style="">3:c</text>
+  <rect x="454" y="194" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="481" y="212" style="">1:a</text>
+  <rect class="mute" x="538" y="194" width="40" height="26" rx="6"/>
+  <text class="cell" x="558" y="212" style="font-size:11px">tail</text>
+  <path d="M272,207 L284,207" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M342,207 L368,207" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M426,207 L452,207" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M510,207 L536,207" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="mono" x="612" y="212">{1, 3}</text>
+  <circle class="n" cx="36" cy="268" r="9"/><text class="nt" x="36" y="272">4</text>
+  <text class="mono" x="52" y="272">  tạo node 4</text>
+  <text class="s" x="52" y="292">map[4] = node, gắn trước tail</text>
+  <rect class="mute" x="230" y="256" width="40" height="26" rx="6"/>
+  <text class="cell" x="250" y="274" style="font-size:11px">head</text>
+  <rect x="286" y="256" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="313" y="274" style="">3:c</text>
+  <rect x="370" y="256" width="54" height="26" rx="6" style="fill:#eef4ff;stroke:#93b4f5"/>
+  <text class="cell" x="397" y="274" style="">1:a</text>
+  <rect x="454" y="256" width="54" height="26" rx="6" style="fill:#fff3c4;stroke:#e0a800;stroke-width:1.6"/>
+  <text class="cell" x="481" y="274" style="">4:d</text>
+  <rect class="mute" x="538" y="256" width="40" height="26" rx="6"/>
+  <text class="cell" x="558" y="274" style="font-size:11px">tail</text>
+  <path d="M272,269 L284,269" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M342,269 L368,269" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M426,269 L452,269" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M510,269 L536,269" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="mono" x="612" y="274">{1, 3, 4}</text>
+  <rect class="box" x="16" y="318" width="728" height="30" rx="8"/>
+  <text class="t" x="28" y="338">Bất biến: mọi key trong map có đúng một node trong list; bỏ node thì xoá ở cả hai nơi.</text>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/><circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text><text class="lg" x="42" y="382"><tspan class="code">put</tspan> key mới khi còn chỗ: tạo node, ghi map, gắn ngay trước tail.</text><circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">2</text><text class="lg" x="42" y="402"><tspan class="code">get(1)</tspan>: tra map ra node trong O(1), gỡ khỏi chỗ cũ, gắn lại trước tail.</text><circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text><text class="lg" x="42" y="422"><tspan class="code">put(4)</tspan> khi đầy: node lâu không dùng nhất là <tspan class="code">head.next</tspan> (key 2); gỡ và <tspan class="code">del map[2]</tspan>.</text><circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">4</text><text class="lg" x="42" y="442">Tạo node 4, ghi map, gắn trước tail: thứ tự còn 3, 1, 4.</text>
+</svg>

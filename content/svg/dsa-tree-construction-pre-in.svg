@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trace dựng cây nhị phân từ preorder 3, 9, 20, 15, 7 và inorder 9, 3, 15, 20, 7: build(0,5) lấy gốc 3 ở vị trí 1, chia trái [9] và phải [15, 20, 7]; build(0,1) tạo lá 9; build(2,5) lấy gốc 20 ở vị trí 3, rồi tạo lá 15 và 7; cây kết quả gốc 3, con trái 9, con phải 20 có hai con 15 và 7</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="430" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Dựng cây từ preorder [3, 9, 20, 15, 7] và inorder [9, 3, 15, 20, 7]</text>
+  <rect class="grp" x="16" y="40" width="506" height="300" rx="12"/>
+  <text class="ms" x="28" y="62">preorder</text>
+  <rect class="hit" x="170" y="46" width="28" height="26" rx="5"/>
+  <text class="cell" x="184" y="64">3</text>
+  <rect class="app" x="202" y="46" width="28" height="26" rx="5"/>
+  <text class="cell" x="216" y="64">9</text>
+  <rect class="app" x="234" y="46" width="28" height="26" rx="5"/>
+  <text class="cell" x="248" y="64">20</text>
+  <rect class="app" x="266" y="46" width="28" height="26" rx="5"/>
+  <text class="cell" x="280" y="64">15</text>
+  <rect class="app" x="298" y="46" width="28" height="26" rx="5"/>
+  <text class="cell" x="312" y="64">7</text>
+  <text class="s" x="338" y="63">iterator chung, <tspan class="code">next</tspan> lấy gốc</text>
+  <circle class="n" cx="156" cy="59" r="9"/><text class="nt" x="156" y="63">1</text>
+  <text class="s" x="28" y="94">Lần gọi <tspan class="code">build(lo, hi)</tspan></text>
+  <text class="s" x="170" y="94">inorder: đoạn đang xét, gốc</text>
+  <text class="ms" x="28" y="122">1. build(0, 5)</text>
+  <rect class="app" x="170" y="104" width="28" height="26" rx="5"/>
+  <text class="cell" x="184" y="122">9</text>
+  <rect class="hit" x="202" y="104" width="28" height="26" rx="5"/>
+  <text class="cell" x="216" y="122">3</text>
+  <rect class="app" x="234" y="104" width="28" height="26" rx="5"/>
+  <text class="cell" x="248" y="122">15</text>
+  <rect class="app" x="266" y="104" width="28" height="26" rx="5"/>
+  <text class="cell" x="280" y="122">20</text>
+  <rect class="app" x="298" y="104" width="28" height="26" rx="5"/>
+  <text class="cell" x="312" y="122">7</text>
+  <text class="t" x="338" y="116">gốc 3, pos 1</text>
+  <text class="s" x="338" y="132">trái [0, 1) · phải [2, 5)</text>
+  <text class="ms" x="40" y="166">2. build(0, 1)</text>
+  <rect class="hit" x="170" y="148" width="28" height="26" rx="5"/>
+  <text class="cell" x="184" y="166">9</text>
+  <rect class="mute" x="202" y="148" width="28" height="26" rx="5"/>
+  <text class="cell" x="216" y="166">3</text>
+  <rect class="mute" x="234" y="148" width="28" height="26" rx="5"/>
+  <text class="cell" x="248" y="166">15</text>
+  <rect class="mute" x="266" y="148" width="28" height="26" rx="5"/>
+  <text class="cell" x="280" y="166">20</text>
+  <rect class="mute" x="298" y="148" width="28" height="26" rx="5"/>
+  <text class="cell" x="312" y="166">7</text>
+  <text class="t" x="338" y="160">gốc 9, pos 0</text>
+  <text class="s" x="338" y="176">hai bên rỗng: lá</text>
+  <text class="ms" x="40" y="210">3. build(2, 5)</text>
+  <rect class="mute" x="170" y="192" width="28" height="26" rx="5"/>
+  <text class="cell" x="184" y="210">9</text>
+  <rect class="mute" x="202" y="192" width="28" height="26" rx="5"/>
+  <text class="cell" x="216" y="210">3</text>
+  <rect class="app" x="234" y="192" width="28" height="26" rx="5"/>
+  <text class="cell" x="248" y="210">15</text>
+  <rect class="hit" x="266" y="192" width="28" height="26" rx="5"/>
+  <text class="cell" x="280" y="210">20</text>
+  <rect class="app" x="298" y="192" width="28" height="26" rx="5"/>
+  <text class="cell" x="312" y="210">7</text>
+  <text class="t" x="338" y="204">gốc 20, pos 3</text>
+  <text class="s" x="338" y="220">trái [2, 3) · phải [4, 5)</text>
+  <text class="ms" x="52" y="254">4. build(2, 3)</text>
+  <rect class="mute" x="170" y="236" width="28" height="26" rx="5"/>
+  <text class="cell" x="184" y="254">9</text>
+  <rect class="mute" x="202" y="236" width="28" height="26" rx="5"/>
+  <text class="cell" x="216" y="254">3</text>
+  <rect class="hit" x="234" y="236" width="28" height="26" rx="5"/>
+  <text class="cell" x="248" y="254">15</text>
+  <rect class="mute" x="266" y="236" width="28" height="26" rx="5"/>
+  <text class="cell" x="280" y="254">20</text>
+  <rect class="mute" x="298" y="236" width="28" height="26" rx="5"/>
+  <text class="cell" x="312" y="254">7</text>
+  <text class="t" x="338" y="248">gốc 15, pos 2</text>
+  <text class="s" x="338" y="264">hai bên rỗng: lá</text>
+  <text class="ms" x="52" y="298">5. build(4, 5)</text>
+  <rect class="mute" x="170" y="280" width="28" height="26" rx="5"/>
+  <text class="cell" x="184" y="298">9</text>
+  <rect class="mute" x="202" y="280" width="28" height="26" rx="5"/>
+  <text class="cell" x="216" y="298">3</text>
+  <rect class="mute" x="234" y="280" width="28" height="26" rx="5"/>
+  <text class="cell" x="248" y="298">15</text>
+  <rect class="mute" x="266" y="280" width="28" height="26" rx="5"/>
+  <text class="cell" x="280" y="298">20</text>
+  <rect class="hit" x="298" y="280" width="28" height="26" rx="5"/>
+  <text class="cell" x="312" y="298">7</text>
+  <text class="t" x="338" y="292">gốc 7, pos 4</text>
+  <text class="s" x="338" y="308">hai bên rỗng: lá</text>
+  <circle class="n" cx="156" cy="117" r="9"/><text class="nt" x="156" y="121">2</text>
+  <rect class="grp" x="532" y="40" width="212" height="300" rx="12"/>
+  <text class="hl" x="544" y="62">Cây (số nhỏ = thứ tự tạo)</text>
+  <line x1="638" y1="128" x2="586" y2="162" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="638" y1="128" x2="690" y2="162" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="690" y1="198" x2="664" y2="232" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="690" y1="198" x2="716" y2="232" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="638" cy="110" r="18" style="fill:#eef4ff;stroke:#3b7ff5;stroke-width:1.4"/>
+  <text class="cell" x="638" y="115" style="font-weight:700">3</text>
+  <text class="s" x="658" y="96">1</text>
+  <circle cx="586" cy="180" r="18" style="fill:#eef4ff;stroke:#3b7ff5;stroke-width:1.4"/>
+  <text class="cell" x="586" y="185" style="font-weight:700">9</text>
+  <text class="s" x="606" y="166">2</text>
+  <circle cx="690" cy="180" r="18" style="fill:#eef4ff;stroke:#3b7ff5;stroke-width:1.4"/>
+  <text class="cell" x="690" y="185" style="font-weight:700">20</text>
+  <text class="s" x="710" y="166">3</text>
+  <circle cx="664" cy="250" r="18" style="fill:#eef4ff;stroke:#3b7ff5;stroke-width:1.4"/>
+  <text class="cell" x="664" y="255" style="font-weight:700">15</text>
+  <text class="s" x="684" y="236">4</text>
+  <circle cx="716" cy="250" r="18" style="fill:#eef4ff;stroke:#3b7ff5;stroke-width:1.4"/>
+  <text class="cell" x="716" y="255" style="font-weight:700">7</text>
+  <text class="s" x="736" y="236">5</text>
+  <circle class="n" cx="562" cy="150" r="9"/><text class="nt" x="562" y="154">3</text>
+  <text class="s" x="544" y="316">Trái xong mới tới phải, nên</text>
+  <text class="s" x="544" y="332">iterator đi đúng preorder.</text>
+  <line x1="20" y1="354" x2="740" y2="354" stroke="#e2e8f0"/><circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">1</text><text class="lg" x="42" y="374">Phần tử kế tiếp của preorder là gốc của đoạn inorder đang xét: lần đầu là 3.</text><circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">2</text><text class="lg" x="42" y="394">Vị trí của gốc trong inorder (tra bằng dict) chia đoạn: [9] bên trái, [15, 20, 7] bên phải.</text><circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">3</text><text class="lg" x="42" y="414">Gọi đệ quy cho đoạn trái trước, đoạn phải sau; đoạn rỗng trả None, nên 9, 15, 7 thành lá.</text>
+</svg>
