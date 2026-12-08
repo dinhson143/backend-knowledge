@@ -1,7 +1,7 @@
 BK.sim({
   id: "kafka-delivery",
   title: "Commit offset: at-most-once, at-least-once, idempotent",
-  topics: ["kafka"],
+  topics: ["kafka", "lld-pubsub"],
   scenario: "Consumer đọc message “charge $5” rồi crash: thời điểm commit offset quyết định message mất hay bị xử lý hai lần.",
   context: "Consumer mới đọc tiếp từ offset đã commit, mà offset commit là message **kế tiếp** cần đọc (commit 101 nghĩa là \"đã xong 100\"). Theo dõi `committed = …` dưới `__consumer_offsets` và dòng chữ dưới Database.",
   nodes: [
