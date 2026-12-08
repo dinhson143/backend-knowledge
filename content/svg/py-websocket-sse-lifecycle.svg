@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời một kết nối WebSocket trong FastAPI theo ASGI: client mở handshake, server gửi event websocket.connect cho app và dependency chạy; app gọi accept, nếu đóng trước accept thì server trả HTTP 403; vòng lặp receive_text rồi send_text; client rời thì server gửi websocket.disconnect và receive_text ném WebSocketDisconnect kèm code; app dọn dẹp trong finally.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Server ASGI chuyển handshake, message và mất kết nối thành event cho endpoint.</text>
+
+  <rect class="box" x="50" y="44" width="120" height="34" rx="8"/><text class="hc" x="110" y="66">Trình duyệt</text>
+  <rect class="srv" x="300" y="44" width="160" height="34" rx="8"/><text class="hc" x="380" y="66">Uvicorn (ASGI)</text>
+  <rect class="app" x="560" y="44" width="160" height="34" rx="8"/><text class="hc" x="640" y="66">@app.websocket</text>
+  <path d="M110,78 L110,330 M380,78 L380,330 M640,78 L640,330" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <path class="ln" d="M110,104 L376,104" marker-end="url(#a)"/>
+  <text class="s" x="130" y="98">mở handshake WebSocket</text>
+  <path class="ln" d="M380,104 L636,104" marker-end="url(#a)"/>
+  <text class="code" x="400" y="98">websocket.connect</text>
+  <text class="s" x="652" y="108">Depends chạy</text>
+  <text class="s" x="652" y="122">ở bước này</text>
+
+  <path class="ln" d="M640,146 L384,146" marker-end="url(#a)"/>
+  <text class="code" x="470" y="140">await ws.accept()</text>
+  <path class="ln" d="M380,146 L114,146" marker-end="url(#a)"/>
+  <text class="s" x="140" y="140">handshake xong</text>
+  <path class="lr dash" d="M640,170 L384,170" marker-end="url(#r)"/>
+  <text class="s red" x="420" y="186">close trước accept</text>
+  <path class="lr dash" d="M380,170 L114,170" marker-end="url(#r)"/>
+  <text class="s red" x="140" y="186">HTTP 403 (trình duyệt có thể chỉ thấy 1006)</text>
+
+  <rect x="96" y="200" width="560" height="62" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text class="s" x="102" y="214">lặp</text>
+  <path class="ln" d="M110,228 L636,228" marker-end="url(#a)"/>
+  <text class="code" x="400" y="222">await ws.receive_text()</text>
+  <path class="ln" d="M640,250 L114,250" marker-end="url(#a)"/>
+  <text class="code" x="400" y="246">await ws.send_text(...)</text>
+
+  <path class="ln" d="M110,286 L376,286" marker-end="url(#a)"/>
+  <text class="s" x="130" y="280">đóng tab, rớt mạng</text>
+  <path class="ln" d="M380,286 L636,286" marker-end="url(#a)"/>
+  <text class="code" x="400" y="280">websocket.disconnect</text>
+  <text class="s" x="400" y="302">không có code thì đặt 1005</text>
+
+  <rect class="ext" x="560" y="308" width="180" height="40" rx="8"/>
+  <text class="cc" x="650" y="324">except WebSocketDisconnect</text>
+  <text class="cc" x="650" y="340">finally: rời phòng</text>
+
+  <circle class="n" cx="92" cy="104" r="9"/><text class="nt" x="92" y="108">1</text>
+  <circle class="n" cx="660" cy="146" r="9"/><text class="nt" x="660" y="150">2</text>
+  <circle class="n" cx="82" cy="228" r="9"/><text class="nt" x="82" y="232">3</text>
+  <circle class="n" cx="92" cy="286" r="9"/><text class="nt" x="92" y="290">4</text>
+  <circle class="n" cx="548" cy="328" r="9"/><text class="nt" x="548" y="332">5</text>
+
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">Client mở handshake; server gửi event websocket.connect, dependency của endpoint chạy như với HTTP.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">2</text>
+  <text class="lg" x="42" y="404">Endpoint gọi accept() để nhận; gửi close trước accept thì server từ chối handshake bằng HTTP 403.</text>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">3</text>
+  <text class="lg" x="42" y="424">Mỗi await receive_text() chờ một message và nhường event loop cho kết nối khác; blocking ở đây làm đứng cả worker.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">4</text>
+  <text class="lg" x="42" y="444">Client rời: server gửi websocket.disconnect, lần receive kế tiếp ném WebSocketDisconnect kèm code.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">5</text>
+  <text class="lg" x="42" y="464">Trong finally: gỡ kết nối khỏi phòng, huỷ task phụ; không gỡ thì lần broadcast sau ném lỗi.</text>
+
+</svg>

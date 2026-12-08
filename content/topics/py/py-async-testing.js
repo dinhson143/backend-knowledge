@@ -17,6 +17,13 @@ BK.topic({
     idea: "Mock trả awaitable có kiểm soát, code nhận timeout làm tham số, và mỗi test có hạn chót riêng.",
     tradeoff: "Hạn chót quá sát làm test chập chờn trên máy CI chậm; quá rộng thì phát hiện treo muộn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-async-testing-timeout-layers.svg",
+      caption: "Ba lớp chặn test treo: timeout trong code, asyncio.timeout quanh thân test, pytest-timeout ngoài event loop cho cả code blocking.",
+      source: "https://docs.python.org/3/library/asyncio-task.html#timeouts",
+    },
+  ],
   table: {
     head: ["Thiết lập pytest-asyncio", "Tác dụng", "Mặc định"],
     rows: [
@@ -43,6 +50,29 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Dependency treo bị cắt ở lớp nào",
+      intro: "Bốn bước theo các số trên sơ đồ, từ trong ra ngoài; lớp trong cắt được thì lớp ngoài không phải ra tay.",
+      flow: true,
+      points: [
+        {
+          t: "**Giả dependency treo** — `client.fetch.side_effect = hang`, với `hang` chờ một `asyncio.Event` không bao giờ set.",
+          why: "`side_effect` là hàm async thì `AsyncMock` trả kết quả của hàm đó, nên await không bao giờ xong (https://docs.python.org/3/library/unittest.mock.html).",
+        },
+        {
+          t: "**Lớp code cắt trước** — `get_profile(..., timeout=0.05)` hết hạn, bắt `TimeoutError`, trả `None`.",
+          why: "Timeout là tham số nên test kiểm nhánh timeout trong vài chục ms thay vì chờ giá trị thật. `asyncio.timeout` có từ 3.11 (https://docs.python.org/3/library/asyncio-task.html).",
+        },
+        {
+          t: "**Thân test cắt tiếp** — code quên timeout thì `async with asyncio.timeout(2)` huỷ task, test đỏ với `TimeoutError`.",
+          why: "Huỷ chỉ xảy ra ở `await`, nên lớp này cắt được coroutine chờ I/O nhưng không cắt được lời gọi blocking (https://docs.python.org/3/library/asyncio-task.html).",
+        },
+        {
+          t: "**Code blocking thì pytest-timeout cắt** — lớp ngoài event loop, tính cho từng test.",
+          why: "Method `signal` cần SIGALRM (chỉ Unix) và chỉ làm đỏ test đó; method `thread` giết cả process, teardown không chạy (https://pypi.org/project/pytest-timeout/).",
+        },
+      ],
+    },
     {
       title: "AsyncMock: called khác awaited",
       points: [

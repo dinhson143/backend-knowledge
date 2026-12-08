@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">pydantic-settings lúc khởi động: get_settings có lru_cache tạo Settings một lần; mỗi field tra nguồn từ cao xuống thấp: tham số khởi tạo, biến môi trường, file .env, thư mục secret, default; ví dụ APP_API_KEY trong env thắng giá trị cùng tên trong .env; rồi ép kiểu và kiểm ràng buộc; thiếu hoặc sai thì mọi lỗi gom vào một ValidationError và process thoát trước khi nhận request; đúng thì object được dùng lại cho mọi request.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="470" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Settings(env_prefix="APP_"): field api_key tra nguồn từ trên xuống, gặp đâu lấy đó.</text>
+
+  <rect class="grp" x="16" y="42" width="300" height="276" rx="12"/>
+  <text class="hl" x="30" y="62">Nguồn của field api_key (cao → thấp)</text>
+  <rect class="box" x="30" y="72" width="272" height="34" rx="6"/>
+  <text class="code" x="42" y="93">Settings(api_key=...)</text>
+  <text class="s" x="250" y="93">trống</text>
+  <rect class="srv" x="30" y="114" width="272" height="34" rx="6"/>
+  <text class="code" x="42" y="135">env APP_API_KEY=s3cr3t</text>
+  <text class="s" x="250" y="135" style="fill:#0f7a5f">✓ lấy</text>
+  <rect class="box" x="30" y="156" width="272" height="34" rx="6"/>
+  <text class="code" x="42" y="177">.env APP_API_KEY=from-dotenv</text>
+  <text class="s" x="250" y="177">thua env</text>
+  <rect class="box" x="30" y="198" width="272" height="34" rx="6"/>
+  <text class="code" x="42" y="219">secrets_dir/app_api_key</text>
+  <text class="s" x="250" y="219">bỏ qua</text>
+  <rect class="box" x="30" y="240" width="272" height="34" rx="6"/>
+  <text class="code" x="42" y="261">(không default)</text>
+  <text class="s" x="250" y="261">bỏ qua</text>
+  <text class="s" x="30" y="300">Field không default (database_url) là bắt buộc.</text>
+
+  <rect class="app" x="356" y="42" width="388" height="80" rx="8"/>
+  <text class="hc" x="550" y="64">Ép kiểu và kiểm</text>
+  <text class="cc" x="550" y="84">port từ .env "9000" → 9000; Field(ge=1, le=65535)</text>
+  <text class="sc" x="550" y="102">api_key: SecretStr in ra **********; list đọc dạng JSON</text>
+
+  <rect class="bad" x="356" y="146" width="186" height="118" rx="8"/>
+  <text class="hc" x="449" y="168">Thiếu hoặc sai</text>
+  <text class="sc" x="449" y="188">gom mọi lỗi vào một</text>
+  <text class="cc" x="449" y="206">ValidationError</text>
+  <text class="sc" x="449" y="226">database_url: missing,</text>
+  <text class="sc" x="449" y="242">port=70000: less_than_equal</text>
+  <text class="sc" x="449" y="258">→ process thoát mã ≠ 0</text>
+
+  <rect class="srv" x="558" y="146" width="186" height="118" rx="8"/>
+  <text class="hc" x="651" y="168">Hợp lệ</text>
+  <text class="sc" x="651" y="188">get_settings() có</text>
+  <text class="cc" x="651" y="206">@lru_cache</text>
+  <text class="sc" x="651" y="226">một object cho mọi request</text>
+  <text class="sc" x="651" y="244">đổi config cần restart</text>
+
+  <path class="ln" d="M302,131 L332,131 L332,82 L354,82" marker-end="url(#a)"/>
+  <path class="ln" d="M449,122 L449,144" marker-end="url(#a)"/>
+  <path class="ln" d="M651,122 L651,144" marker-end="url(#a)"/>
+  <text class="s red" x="356" y="292">Chết ngay lúc khởi động, trước request đầu tiên,</text>
+  <text class="s red" x="356" y="308">thay vì KeyError ở request gửi mail sau một tuần.</text>
+
+  <circle class="n" cx="30" cy="72" r="9"/><text class="nt" x="30" y="76">1</text>
+  <circle class="n" cx="316" cy="131" r="9"/><text class="nt" x="316" y="135">2</text>
+  <circle class="n" cx="744" cy="82" r="9"/><text class="nt" x="744" y="86">3</text>
+  <circle class="n" cx="356" cy="146" r="9"/><text class="nt" x="356" y="150">4</text>
+  <circle class="n" cx="744" cy="146" r="9"/><text class="nt" x="744" y="150">5</text>
+
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="348" r="8"/><text class="nt" x="28" y="352">1</text>
+  <text class="lg" x="42" y="352">Lúc khởi động app gọi get_settings(); Settings() chỉ chạy một lần nhờ @lru_cache.</text>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">2</text>
+  <text class="lg" x="42" y="372">Mỗi field tra nguồn từ cao xuống thấp: tham số, env, .env, secret file, default. Env luôn thắng .env.</text>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">3</text>
+  <text class="lg" x="42" y="392">Pydantic ép kiểu và kiểm ràng buộc cho mọi nguồn: APP_PORT=70000 báo less_than_equal.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">4</text>
+  <text class="lg" x="42" y="412">Thiếu hoặc sai: một ValidationError liệt kê mọi field lỗi; không ai bắt thì process thoát trước khi nhận traffic.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">5</text>
+  <text class="lg" x="42" y="432">Hợp lệ: handler dùng chung object; test thay get_settings bằng dependency_overrides.</text>
+  <text class="lg" x="28" y="456">Đặt env_prefix="APP_" để không đụng biến chung như PORT, DEBUG của nền tảng.</text>
+
+</svg>

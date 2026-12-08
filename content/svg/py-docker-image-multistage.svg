@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dockerfile multi-stage cho service Python dùng uv: stage build cài dependency từ uv.lock ở layer riêng trước khi copy code, nên sửa code chỉ build lại từ COPY; stage chạy dùng cùng base image, chỉ copy /app/.venv sang cùng đường dẫn, chạy user không phải root và CMD dạng exec.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Layer ít đổi nằm trên, layer hay đổi nằm dưới; stage chạy chỉ nhận .venv.</text>
+
+  <!-- Stage build -->
+  <rect class="grp" x="16" y="42" width="356" height="306" rx="12"/>
+  <text class="hl" x="30" y="62">Stage build</text>
+  <rect class="box" x="30" y="72" width="300" height="36" rx="6"/>
+  <text class="code" x="42" y="94">FROM python:3.13-slim@sha256:… AS build</text>
+  <rect class="box" x="30" y="114" width="300" height="36" rx="6"/>
+  <text class="code" x="42" y="136">COPY --from=…/uv@sha256:… /uv /bin/</text>
+  <rect class="srv" x="30" y="156" width="300" height="52" rx="6"/>
+  <text class="code" x="42" y="176">uv sync --frozen --no-install-project</text>
+  <text class="s" x="42" y="196">bind uv.lock: chỉ dependency, chưa có code</text>
+  <rect class="ext" x="30" y="222" width="300" height="36" rx="6"/>
+  <text class="code" x="42" y="244">COPY . /app</text>
+  <text class="s" x="140" y="244">(.dockerignore bỏ .venv)</text>
+  <rect class="ext" x="30" y="264" width="300" height="52" rx="6"/>
+  <text class="code" x="42" y="284">uv sync --locked --no-editable</text>
+  <text class="s" x="42" y="304">cài project vào /app/.venv</text>
+
+
+  <!-- Stage chạy -->
+  <rect class="grp" x="388" y="42" width="356" height="306" rx="12"/>
+  <text class="hl" x="402" y="62">Stage chạy (image cuối)</text>
+  <rect class="box" x="402" y="72" width="328" height="36" rx="6"/>
+  <text class="code" x="414" y="94">FROM python:3.13-slim@sha256:…</text>
+  <text class="s" x="640" y="94">cùng base</text>
+  <rect class="srv" x="402" y="114" width="328" height="52" rx="6"/>
+  <text class="code" x="414" y="134">COPY --from=build /app/.venv /app/.venv</text>
+  <text class="s" x="414" y="154">cùng đường dẫn: shebang, pyvenv.cfg vẫn đúng</text>
+  <rect class="box" x="402" y="172" width="328" height="52" rx="6"/>
+  <text class="code" x="414" y="192">ENV PATH=/app/.venv/bin:$PATH</text>
+  <text class="code" x="414" y="212" xml:space="preserve">    PYTHONUNBUFFERED=1</text>
+  <rect class="box" x="402" y="230" width="328" height="36" rx="6"/>
+  <text class="code" x="414" y="252">USER 10001:10001</text>
+  <rect class="box" x="402" y="272" width="328" height="36" rx="6"/>
+  <text class="code" x="414" y="294">CMD ["uvicorn", "orders_api.main:app", …]</text>
+  <rect class="srv" x="30" y="326" width="12" height="12" rx="3"/><text class="s" x="48" y="337">cache khi uv.lock không đổi</text>
+  <rect class="ext" x="206" y="326" width="12" height="12" rx="3"/><text class="s" x="224" y="337">build lại khi sửa code</text>
+  <text class="s" x="402" y="332">Không có uv, compiler hay source code.</text>
+
+  <!-- Mũi tên -->
+  <circle class="n" cx="316" cy="182" r="9"/><text class="nt" x="316" y="186">1</text>
+  <circle class="n" cx="316" cy="240" r="9"/><text class="nt" x="316" y="244">2</text>
+  <path class="ln" d="M330,290 L366,290 L366,140 L400,140" marker-end="url(#a)"/>
+  <circle class="n" cx="382" cy="158" r="9"/><text class="nt" x="382" y="162">3</text>
+  <circle class="n" cx="716" cy="290" r="9"/><text class="nt" x="716" y="294">4</text>
+
+  <line x1="20" y1="364" x2="740" y2="364" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">Mount uv.lock rồi cài dependency trước khi có code: lock không đổi thì layer này lấy từ cache.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Copy code rồi cài project như package thường; sửa một dòng code chỉ build lại hai layer này.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">Stage chạy dùng đúng base đó và copy .venv sang cùng /app/.venv, vì venv không di chuyển được.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">4</text>
+  <text class="lg" x="42" y="446">Chạy user không phải root; CMD dạng exec để uvicorn là PID 1 và nhận SIGTERM.</text>
+  <text class="lg" x="28" y="466">Thêm: PYTHONUNBUFFERED=1 để print() ra stdout ngay, không kẹt trong buffer khi container bị kill.</text>
+
+</svg>

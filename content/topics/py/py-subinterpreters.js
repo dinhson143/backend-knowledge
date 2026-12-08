@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi interpreter có GIL, module và biến riêng nhưng nằm trong cùng process, nên chạy song song trên nhiều core.",
     tradeoff: "Chia sẻ dữ liệu bị hạn chế, nhiều extension trên PyPI chưa tương thích, và khởi tạo chưa được tối ưu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-subinterpreters-isolation.svg",
+      caption: "Thread dùng chung module và một GIL; subinterpreter cô lập trong một process với GIL riêng, chia sẻ qua Queue; process cô lập hoàn toàn.",
+      source: "https://docs.python.org/3/library/concurrent.interpreters.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Thread", "Subinterpreter", "Process"],
     rows: [

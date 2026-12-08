@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần đo coverage có subprocess: pytest --cov đo process chính, process con được đo nhờ patch = subprocess; mỗi process ghi data file riêng có tên máy, pid và số ngẫu nhiên; coverage combine gộp thành một file .coverage; báo cáo term-missing, html, xml; tổng dưới fail_under thì lệnh thoát mã khác 0 và CI đỏ.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="456" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Mỗi process một data file; gộp lại rồi mới báo cáo và so ngưỡng.</text>
+
+  <rect class="grp" x="16" y="42" width="226" height="262" rx="12"/>
+  <text class="hl" x="30" y="62">Lần chạy test</text>
+  <rect class="app" x="28" y="72" width="202" height="76" rx="8"/>
+  <text class="hc" x="129" y="94">pytest --cov</text>
+  <text class="sc" x="129" y="114">process chính</text>
+  <text class="sc" x="129" y="132">đo dòng chạy sau khi bật</text>
+  <rect class="app" x="28" y="200" width="202" height="88" rx="8"/>
+  <text class="hc" x="129" y="222">process con</text>
+  <text class="cc" x="129" y="242">subprocess.run([...])</text>
+  <text class="sc" x="129" y="262">chỉ được đo khi [run] có</text>
+  <text class="cc" x="129" y="278">patch = subprocess</text>
+  <path class="ln" d="M129,148 L129,198" marker-end="url(#a)"/>
+  <text class="s" x="138" y="178">test gọi CLI</text>
+
+  <!-- Data files -->
+  <rect class="box" x="276" y="92" width="196" height="36" rx="6"/>
+  <text class="cc" x="374" y="114">.coverage.ci1.4120.Xk3</text>
+  <rect class="box" x="276" y="226" width="196" height="36" rx="6"/>
+  <text class="cc" x="374" y="248">.coverage.ci1.4188.Pq7</text>
+  <text class="sc" x="374" y="166">parallel: tên file thêm</text>
+  <text class="sc" x="374" y="184">máy, pid, số ngẫu nhiên</text>
+  <path class="ln" d="M230,110 L274,110" marker-end="url(#a)"/>
+  <path class="ln" d="M230,244 L274,244" marker-end="url(#a)"/>
+
+  <!-- Combine, report, fail_under -->
+  <rect class="srv" x="510" y="72" width="230" height="64" rx="8"/>
+  <text class="hc" x="625" y="94">coverage combine</text>
+  <text class="sc" x="625" y="114">gộp thành một file .coverage</text>
+  <text class="sc" x="625" y="130">[paths]: nối đường dẫn máy khác</text>
+  <rect class="srv" x="510" y="160" width="230" height="64" rx="8"/>
+  <text class="hc" x="625" y="182">báo cáo</text>
+  <text class="sc" x="625" y="202">term-missing: dòng, nhánh thiếu</text>
+  <text class="sc" x="625" y="218">html · xml · json</text>
+  <rect class="bad" x="510" y="246" width="230" height="64" rx="8"/>
+  <text class="cc" x="625" y="266">fail_under = 90</text>
+  <text class="sc" x="625" y="284">tổng 87% &lt; 90 → CI đỏ</text>
+  <text class="sc" x="625" y="300">pytest thoát mã 1; coverage report mã 2</text>
+
+  <path class="ln" d="M472,110 L490,110 L490,104 L508,104" marker-end="url(#a)"/>
+  <path class="ln" d="M472,244 L490,244 L490,104"/>
+  <path class="ln" d="M625,136 L625,158" marker-end="url(#a)"/>
+  <path class="ln" d="M625,224 L625,244" marker-end="url(#a)"/>
+
+  <circle class="n" cx="129" cy="72" r="9"/><text class="nt" x="129" y="76">1</text>
+  <circle class="n" cx="252" cy="96" r="9"/><text class="nt" x="252" y="100">2</text>
+  <circle class="n" cx="490" cy="174" r="9"/><text class="nt" x="490" y="178">3</text>
+  <circle class="n" cx="642" cy="147" r="9"/><text class="nt" x="642" y="151">4</text>
+  <circle class="n" cx="642" cy="235" r="9"/><text class="nt" x="642" y="239">5</text>
+
+  <line x1="20" y1="324" x2="740" y2="324" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="342" r="8"/><text class="nt" x="28" y="346">1</text>
+  <text class="lg" x="42" y="346">Chạy test dưới coverage: chỉ dòng chạy sau khi bộ đo bật mới được ghi; process con cần patch = subprocess.</text>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">2</text>
+  <text class="lg" x="42" y="366">Mỗi process ghi data file riêng; patch = subprocess tự bật parallel nên tên file không đè nhau.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">3</text>
+  <text class="lg" x="42" y="386">coverage combine gộp mọi data file thành một .coverage; [paths] khai đường dẫn tương đương giữa các máy.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">4</text>
+  <text class="lg" x="42" y="406">Báo cáo: term-missing in dòng và nhánh thiếu; html, xml, json cho người đọc và CI.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">5</text>
+  <text class="lg" x="42" y="426">Tổng dưới fail_under thì lệnh thoát mã khác 0 và CI đỏ.</text>
+  <text class="lg" x="28" y="448">Số liệu lạ sau khi sửa code: coverage erase rồi đo lại, vì data cũ còn đánh dấu dòng đã chạy.</text>
+
+</svg>

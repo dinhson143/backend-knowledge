@@ -17,6 +17,13 @@ BK.topic({
     idea: "Hiểu phép tính cùng tzinfo là giờ đồng hồ; cần thời gian trôi thật thì đổi sang UTC rồi mới cộng.",
     tradeoff: "Phải chọn rõ từng chỗ cần giờ đồng hồ hay thời gian trôi; Python không tự đoán.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-datetime-zoneinfo-dst-timeline.svg",
+      caption: "Trên trục UTC: ngày 8/3 cộng 24 giờ cùng ZoneInfo chỉ trôi 23 giờ thực; ngày 1/11 giờ 01:30 xảy ra hai lần, phân biệt bằng fold.",
+      source: "https://docs.python.org/3/library/zoneinfo.html",
+    },
+  ],
   table: {
     head: ["Code", "Kết quả", "Làm đúng"],
     rows: [

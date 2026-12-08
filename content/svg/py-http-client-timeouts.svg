@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lời gọi qua httpx.AsyncClient dùng chung: lấy connection từ pool (hết hạn pool thì PoolTimeout), mở connection mới nếu không có keep-alive (ConnectTimeout), gửi request (WriteTimeout), nhận response từng chunk với read timeout tính cho từng chunk, gọi raise_for_status vì 4xx, 5xx không tự ném, rồi trả connection về pool keep-alive.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="510" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">client.get("/users/7") đi qua bốn chỗ chờ, mỗi chỗ một loại timeout (mặc định 5 giây).</text>
+
+  <rect class="app" x="30" y="44" width="160" height="34" rx="8"/><text class="hc" x="110" y="66">Handler</text>
+  <rect class="srv" x="250" y="44" width="200" height="34" rx="8"/><text class="hc" x="350" y="66">AsyncClient · pool</text>
+  <rect class="box" x="560" y="44" width="160" height="34" rx="8"/><text class="hc" x="640" y="66">API ngoài</text>
+  <path d="M110,78 L110,360 M350,78 L350,360 M640,78 L640,360" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <path class="ln" d="M110,104 L346,104" marker-end="url(#a)"/>
+  <text class="s" x="130" y="98">xin connection</text>
+  <rect class="ext" x="360" y="90" width="200" height="30" rx="6"/>
+  <text class="lg" x="370" y="110">pool đầy (100) → chờ: PoolTimeout</text>
+
+  <path class="ln" d="M350,148 L636,148" marker-end="url(#a)"/>
+  <text class="s" x="370" y="142">chưa có keep-alive: mở TCP, TLS</text>
+  <text class="lg" x="370" y="166">ConnectTimeout (transport retries chỉ cho bước này)</text>
+
+  <path class="ln" d="M350,196 L636,196" marker-end="url(#a)"/>
+  <text class="code" x="370" y="190">GET /users/7</text>
+  <text class="lg" x="370" y="214">WriteTimeout: gửi một chunk quá hạn</text>
+
+  <path class="ln" d="M640,240 L354,240" marker-end="url(#a)"/>
+  <path class="ln" d="M640,262 L354,262" marker-end="url(#a)"/>
+  <path class="ln" d="M640,284 L354,284" marker-end="url(#a)"/>
+  <text class="s" x="560" y="236">chunk 1</text>
+  <text class="s" x="560" y="258">chunk 2</text>
+  <text class="s" x="560" y="280">chunk 3</text>
+  <text class="lg" x="370" y="302">ReadTimeout tính cho từng chunk, không cho cả body</text>
+
+  <path class="ln" d="M350,324 L114,324" marker-end="url(#a)"/>
+  <text class="code" x="130" y="318">Response 503</text>
+  <rect class="bad" x="20" y="334" width="214" height="30" rx="6"/>
+  <text class="code" x="30" y="353">r.raise_for_status()</text>
+  <text class="s red" x="160" y="353">→ lỗi</text>
+  <rect class="srv" x="250" y="334" width="200" height="30" rx="6"/>
+  <text class="lg" x="260" y="353">connection về pool keep-alive</text>
+
+  <circle class="n" cx="92" cy="104" r="9"/><text class="nt" x="92" y="108">1</text>
+  <circle class="n" cx="664" cy="148" r="9"/><text class="nt" x="664" y="152">2</text>
+  <circle class="n" cx="664" cy="196" r="9"/><text class="nt" x="664" y="200">3</text>
+  <circle class="n" cx="664" cy="262" r="9"/><text class="nt" x="664" y="266">4</text>
+  <circle class="n" cx="242" cy="349" r="9"/><text class="nt" x="242" y="353">6</text>
+  <circle class="n" cx="466" cy="349" r="9"/><text class="nt" x="466" y="353">5</text>
+
+  <line x1="20" y1="380" x2="740" y2="380" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">1</text>
+  <text class="lg" x="42" y="402">Xin connection từ pool; đủ 100 connection đang bận thì chờ, quá hạn pool thì PoolTimeout.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">2</text>
+  <text class="lg" x="42" y="422">Không có connection keep-alive thì mở mới; quá hạn connect thì ConnectTimeout.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">3</text>
+  <text class="lg" x="42" y="442">Gửi request; mỗi chunk gửi đi bị giới hạn bởi write timeout.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">4</text>
+  <text class="lg" x="42" y="462">Read timeout tính cho từng chunk: server nhỏ giọt thì request kéo dài mãi, cần hạn tổng thì asyncio.timeout().</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">6</text>
+  <text class="lg" x="42" y="502">httpx không ném lỗi với 4xx, 5xx: phải gọi raise_for_status() để nhận HTTPStatusError.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">5</text>
+  <text class="lg" x="42" y="482">Đọc xong body, connection về pool: giữ tối đa 20 keep-alive, rảnh quá 5 giây thì đóng.</text>
+
+</svg>

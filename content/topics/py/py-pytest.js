@@ -18,6 +18,18 @@ BK.topic({
     idea: "Patch `payments.service.charge`, tên mà code thật sự gọi; fixture có state để scope `function`.",
     tradeoff: "Scope rộng nhanh nhưng test dính nhau; mock nhiều nhanh nhưng có thể xanh khi hệ thật hỏng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-pytest-fixture-lifecycle.svg",
+      caption: "db_engine scope session sống cả lần chạy; db scope function mở transaction trước mỗi test và rollback sau đó; teardown ngược thứ tự setup.",
+      source: "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+    },
+    {
+      src: "content/svg/py-pytest-patch-where.svg",
+      caption: "from import tạo tên charge riêng trong service: patch gateway.charge không đụng tới tên đó, phải patch service.charge.",
+      source: "https://docs.python.org/3/library/unittest.mock.html#where-to-patch",
+    },
+  ],
   table: {
     head: ["Scope", "Fixture bị huỷ khi", "Hợp cho"],
     rows: [
@@ -29,6 +41,33 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Vòng đời fixture qua hai test",
+      intro: "Năm bước theo các số trên sơ đồ, với `db` scope function xin `db_engine` scope session.",
+      flow: true,
+      points: [
+        {
+          t: "**Setup fixture scope rộng một lần** — test đầu tiên cần `db_engine` thì nó chạy tới `yield`.",
+          why: "Fixture `session` chỉ bị huỷ khi hết lần chạy pytest, nên mọi test sau dùng lại cùng engine (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
+        },
+        {
+          t: "**Setup db cho từng test** — `db` mở connection, `begin()`, rồi `yield conn` cho test.",
+          why: "Scope `function` tạo bản mới cho mỗi test, nên kết quả không phụ thuộc thứ tự chạy (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
+        },
+        {
+          t: "**Teardown sau test** — phần sau `yield` của `db` chạy: `rollback()` rồi `close()`.",
+          why: "Rollback xoá mọi thứ test vừa ghi mà không cần dựng lại DB, nên dùng chung engine đắt vẫn an toàn.",
+        },
+        {
+          t: "**Test sau nhận fixture mới** — `db` mới, transaction mới, cùng `db_engine`.",
+          why: "Trong một test, hai fixture cùng xin `db` nhận cùng một object; giữa hai test thì không (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
+        },
+        {
+          t: "**Hết lần chạy, teardown scope rộng** — `engine.dispose()` chạy sau cùng, ngược thứ tự setup.",
+          why: "Teardown chạy ngược thứ tự setup, nên connection đóng trước engine (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
+        },
+      ],
+    },
     {
       title: "Fixture: setup, teardown, fixture gọi fixture",
       code: {

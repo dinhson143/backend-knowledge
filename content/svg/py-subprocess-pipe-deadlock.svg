@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Deadlock khi dùng Popen với stdout=PIPE rồi wait: process con ghi 1.000.000 byte vào pipe, pipe Linux chứa 65.536 byte nên đầy và lệnh write của con bị chặn; cha gọi wait chờ con thoát mà không đọc pipe; hai bên chờ nhau. Sửa bằng communicate: cha đọc pipe tới EOF trong lúc chờ nên con ghi hết và thoát.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="458" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Con ghi 1.000.000 byte ra stdout=PIPE; pipe chỉ chứa 65.536 byte (Linux, trang 4096 byte).</text>
+
+  <!-- Deadlock -->
+  <rect class="grp" x="16" y="42" width="728" height="150" rx="12"/>
+  <text class="hl" x="30" y="62">p = Popen(cmd, stdout=PIPE); p.wait()  →  treo</text>
+  <rect class="app" x="30" y="76" width="190" height="72" rx="8"/>
+  <text class="hc" x="125" y="98">Process cha</text>
+  <text class="cc" x="125" y="118">p.wait()</text>
+  <text class="sc" x="125" y="136">không đọc pipe</text>
+  <rect class="box" x="282" y="84" width="196" height="56" rx="8"/>
+  <text class="c" x="380" y="102">pipe trong kernel</text>
+  <rect x="294" y="112" width="172" height="16" rx="3" fill="#e5484d"/>
+  <text class="sc" x="380" y="124" style="fill:#ffffff">đầy 65.536 / 65.536 byte</text>
+  <rect class="app" x="540" y="76" width="190" height="72" rx="8"/>
+  <text class="hc" x="635" y="98">Process con</text>
+  <text class="cc" x="635" y="118">write(...) bị chặn</text>
+  <text class="sc" x="635" y="136">còn ~934.000 byte chưa ghi</text>
+  <path class="ln" d="M538,112 L480,112" marker-end="url(#a)"/>
+  <path class="lr dash" d="M125,148 L125,172 L635,172 L635,150" marker-end="url(#r)"/>
+  <text class="s red" x="200" y="186">cha chờ con thoát</text>
+  <path class="lr dash" d="M600,150 L600,164 L460,164 L460,142" marker-end="url(#r)"/>
+  <text class="s red" x="480" y="186">con chờ cha đọc pipe</text>
+
+  <circle class="n" cx="509" cy="98" r="9"/><text class="nt" x="509" y="102">1</text>
+  <circle class="n" cx="635" cy="76" r="9"/><text class="nt" x="635" y="80">2</text>
+  <circle class="n" cx="125" cy="76" r="9"/><text class="nt" x="125" y="80">3</text>
+
+  <!-- Sửa -->
+  <rect class="grp" x="16" y="206" width="728" height="126" rx="12"/>
+  <text class="hl" x="30" y="226">out, _ = p.communicate(timeout=10)  →  xong</text>
+  <rect class="srv" x="30" y="240" width="190" height="72" rx="8"/>
+  <text class="hc" x="125" y="262">Process cha</text>
+  <text class="cc" x="125" y="282">communicate()</text>
+  <text class="sc" x="125" y="300">đọc tới EOF khi chờ</text>
+  <rect class="box" x="282" y="248" width="196" height="56" rx="8"/>
+  <text class="c" x="380" y="266">pipe trong kernel</text>
+  <rect x="294" y="276" width="60" height="16" rx="3" fill="#14a37f"/>
+  <rect x="354" y="276" width="112" height="16" rx="3" fill="#e2e8f0"/>
+  <text class="sc" x="410" y="288">luôn còn chỗ</text>
+  <rect class="srv" x="540" y="240" width="190" height="72" rx="8"/>
+  <text class="hc" x="635" y="262">Process con</text>
+  <text class="cc" x="635" y="282">ghi hết, thoát</text>
+  <text class="sc" x="635" y="300">cha nhận đủ 1.000.000 byte</text>
+  <path class="ln" d="M538,276 L480,276" marker-end="url(#a)"/>
+  <path class="ln" d="M282,276 L222,276" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="262" r="9"/><text class="nt" x="252" y="266">4</text>
+
+  <line x1="20" y1="346" x2="740" y2="346" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">1</text>
+  <text class="lg" x="42" y="368">Con ghi stdout vào pipe; dữ liệu nằm trong buffer của kernel tới khi cha đọc.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">2</text>
+  <text class="lg" x="42" y="388">Pipe đầy: write() của con bị chặn, nên con chưa thể thoát.</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">3</text>
+  <text class="lg" x="42" y="408">Cha gọi wait() mà không đọc: cha chờ con thoát, con chờ cha đọc. Không bên nào chạy tiếp.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">4</text>
+  <text class="lg" x="42" y="428">communicate() đọc mọi pipe tới EOF trong lúc chờ con thoát (nhưng giữ hết output trong RAM).</text>
+  <text class="lg" x="28" y="446">Output không giới hạn: ghi stdout ra file hoặc đọc dần từng dòng thay vì communicate().</text>
+
+</svg>

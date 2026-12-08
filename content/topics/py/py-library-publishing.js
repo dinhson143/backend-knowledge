@@ -18,6 +18,13 @@ BK.topic({
     idea: "CI chứng minh danh tính bằng OIDC; PyPI chỉ cấp token ngắn hạn cho workflow đã được project tin.",
     tradeoff: "Phải khai publisher trên PyPI theo repo, file workflow và environment; đổi các thứ đó thì sửa lại cấu hình.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-library-publishing-trusted-publishing.svg",
+      caption: "Tag v1.2.3 qua job build ra sdist và wheel; job publish đổi token OIDC lấy API token 15 phút rồi upload kèm attestation.",
+      source: "https://docs.pypi.org/trusted-publishers/",
+    },
+  ],
   table: {
     head: ["Artifact", "Chứa gì", "Lúc pip cài"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giao việc nhất quán cho công cụ chạy tự động, để review chỉ còn bàn thiết kế.",
     tradeoff: "Luật chặt ngay từ đầu làm codebase cũ báo hàng nghìn lỗi; phải bật dần từng bước.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-code-quality-pipeline.svg",
+      caption: "pre-commit chạy ruff check --fix rồi ruff format ở máy dev; CI chạy lại cùng hook cùng mypy và test vì hook bỏ qua được.",
+      source: "https://pre-commit.com/",
+    },
+  ],
   table: {
     head: ["Công cụ", "Việc", "Lệnh"],
     rows: [
@@ -45,6 +52,31 @@ BK.topic({
       why: "Chặn lỗi mới lọt vào trong khi nợ cũ còn lại; module nào xong thì bỏ khỏi danh sách tắt.",
     },
     "**Siết dần**: bật `check_untyped_defs` sớm, `disallow_untyped_defs` theo từng module đã annotate xong, đích cuối là `mypy --strict`; annotate module hay được import trước (https://mypy.readthedocs.io/en/stable/existing_code.html).",
+  ],
+  sections: [
+    {
+      title: "Từ commit tới PR xanh",
+      intro: "Bốn bước theo các số trên sơ đồ; bỏ bước 3 thì code chưa qua hook vẫn vào được nhánh chính.",
+      flow: true,
+      points: [
+        {
+          t: "**Hook chạy khi commit** — `ruff check --fix` rồi `ruff format`; hook lỗi thì commit dừng.",
+          why: "Sửa lint có thể sinh code cần format lại, nên format đứng sau để kết quả ổn định (https://docs.astral.sh/ruff/integrations/).",
+        },
+        {
+          t: "**Push lên remote** — kể cả commit `--no-verify` hoặc từ máy chưa chạy `pre-commit install`.",
+          why: "Hook chỉ chạy khi dev đã cài và bỏ qua được bằng `--no-verify` (https://git-scm.com/docs/githooks), nên không thể coi hook là chốt chặn.",
+        },
+        {
+          t: "**CI chạy lại cùng hook** — `pre-commit run --all-files` trên mọi file.",
+          why: "CI dùng chung cấu hình với máy dev nên kết quả local và CI không lệch nhau (https://pre-commit.com/).",
+        },
+        {
+          t: "**CI thêm mypy và test** — lỗi ở bất kỳ bước nào làm PR đỏ.",
+          why: "Codebase cũ bật mypy theo từng module và ghim phiên bản mypy để chặn lỗi mới mà không phải sửa hết nợ cũ một lúc (https://mypy.readthedocs.io/en/stable/existing_code.html).",
+        },
+      ],
+    },
   ],
   tips: [
     "Trả lời câu pipeline: pre-commit chạy format và lint nhanh ở máy, CI chạy lại cùng lệnh cộng mypy và test.",

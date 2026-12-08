@@ -17,6 +17,13 @@ BK.topic({
     idea: "Thêm `patch = subprocess` vào `[tool.coverage.run]`: mỗi process con ghi data file riêng, gộp lại trước khi báo cáo.",
     tradeoff: "Có nhiều data file phải gộp, và process con bị kill vẫn mất số liệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-coverage-pipeline.svg",
+      caption: "Mỗi process ghi data file riêng, coverage combine gộp lại, rồi báo cáo và so với fail_under.",
+      source: "https://coverage.readthedocs.io/en/latest/subprocess.html",
+    },
+  ],
   sections: [
     {
       title: "Một lần đo coverage",

@@ -18,6 +18,13 @@ BK.topic({
     idea: "Coi archive, XML và chuỗi biểu thức là dữ liệu không tin cậy, chỉ mở bằng API có kiểm soát.",
     tradeoff: "Filter chặt hơn có thể từ chối archive hợp lệ dùng symlink hoặc quyền đặc biệt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-security-pitfalls-tar-filter.svg",
+      caption: "filter=\"data\" làm sạch tên, từ chối đường dẫn ra ngoài đích, link tuyệt đối và device file, bỏ uid, gid trước khi ghi.",
+      source: "https://docs.python.org/3/library/tarfile.html#extraction-filters",
+    },
+  ],
   table: {
     head: ["API", "Rủi ro với input ngoài", "Dùng thay"],
     rows: [
@@ -52,6 +59,33 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một archive đi qua filter data",
+      intro: "Năm bước theo các số trên sơ đồ, với `extractall(\"/srv/uploads/42\", filter=\"data\")`.",
+      flow: true,
+      points: [
+        {
+          t: "**Filter xét từng member** — filter nhận `TarInfo` và thư mục đích, trả member đã sửa hoặc ném lỗi.",
+          why: "Từ 3.14 `data` là mặc định; 3.12 và 3.13 không truyền filter thì cảnh báo `DeprecationWarning` rồi dùng `fully_trusted` (https://peps.python.org/pep-0706/, https://docs.python.org/3/library/tarfile.html).",
+        },
+        {
+          t: "**Làm sạch tên** — bỏ `/` đầu nên `/etc/cron.d/job` nằm trong đích; file thường được ghi, bỏ uid, gid.",
+          why: "Filter `tar` bỏ dấu `/` đầu, chuẩn hoá `..` và xoá bit setuid, setgid; `data` làm thêm việc bỏ uid, gid (https://docs.python.org/3/library/tarfile.html#extraction-filters).",
+        },
+        {
+          t: "**Ra ngoài đích bị từ chối** — `../../app/config.py` ném `OutsideDestinationError`.",
+          why: "Filter tính đường dẫn tuyệt đối sau khi theo symlink; nằm ngoài thư mục đích là từ chối (https://docs.python.org/3/library/tarfile.html#extraction-filters).",
+        },
+        {
+          t: "**Link nguy hiểm bị từ chối** — symlink tới `/etc/passwd` ném `AbsoluteLinkError`; link ra ngoài đích ném `LinkOutsideDestinationError`.",
+          why: "Không chặn thì file ghi sau qua link đó sẽ rơi ra ngoài thư mục đích (https://docs.python.org/3/library/tarfile.html#extraction-filters).",
+        },
+        {
+          t: "**Device file, pipe bị từ chối** — ném `SpecialFileError`; mọi lỗi trên là lớp con của `FilterError`.",
+          why: "Mặc định lỗi dừng cả lần giải nén; `errorlevel=0` thì chỉ bỏ member đó (https://docs.python.org/3/library/tarfile.html). Filter không chống DoS, nên vẫn tự giới hạn số member và tổng cỡ.",
+        },
+      ],
+    },
     {
       title: "Giải nén archive không tin cậy",
       points: [

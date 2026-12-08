@@ -16,6 +16,13 @@ BK.topic({
     idea: "Profile tìm vòng nóng, đổi cấu trúc dữ liệu, vectorize bằng NumPy; chỉ phần còn chậm mới viết bằng Rust.",
     tradeoff: "Mỗi bậc xuống C thêm build, thêm ngôn ngữ, và gỡ lỗi khó hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-performance-four-ways.svg",
+      caption: "Cùng phép tính trên 10⁶ phần tử: vòng for khoảng 40 ms, sum với generator 60 ms, for trên mảng NumPy 80 ms, np.dot 0,5 ms; bên dưới là các bậc tăng tốc.",
+      source: "https://numpy.org/doc/stable/user/whatisnumpy.html",
+    },
+  ],
   table: {
     head: ["Bậc", "Cách", "Hợp khi"],
     rows: [

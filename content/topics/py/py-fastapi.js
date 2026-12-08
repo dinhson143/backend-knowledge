@@ -17,6 +17,13 @@ BK.topic({
     idea: "Thư viện đồng bộ thì khai báo `def`; việc bắt buộc xảy ra đưa vào job queue bền.",
     tradeoff: "Threadpool chỉ 40 chỗ; async hoàn toàn cần driver async; job queue cần broker và worker.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-fastapi-request-lifecycle.svg",
+      caption: "Lifespan mở resource một lần; Depends cache theo request; async def chạy trên loop, def trong threadpool 40 token; teardown và BackgroundTasks chạy sau response.",
+      source: "https://fastapi.tiangolo.com/async/",
+    },
+  ],
   table: {
     head: ["Endpoint khai báo", "Bên trong gọi", "Chuyện gì xảy ra"],
     rows: [
@@ -28,6 +35,33 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một request đi qua worker FastAPI",
+      intro: "Năm bước theo các số trên sơ đồ; bước 1 chạy một lần mỗi process, các bước sau lặp lại cho từng request.",
+      flow: true,
+      points: [
+        {
+          t: "**Lifespan mở resource** — pool DB, httpx client tạo trước khi nhận request; phần sau `yield` đóng chúng khi app tắt.",
+          why: "Lifespan chạy một lần mỗi process và chỉ cho app chính; `@app.on_event` đã deprecated (https://fastapi.tiangolo.com/advanced/events/).",
+        },
+        {
+          t: "**Giải `Depends`** — mỗi dependency chạy một lần trong request, kết quả dùng chung cho mọi chỗ xin nó.",
+          why: "Kết quả được cache cho các dependant trong cùng request (https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/), nên ba dependency cùng xin `get_conn` dùng chung một connection.",
+        },
+        {
+          t: "**Chạy endpoint** — `async def` chạy trên event loop; `def` chạy trong threadpool 40 token.",
+          why: "Lời gọi blocking trong `async def` chặn mọi request của worker; `def` thì mỗi lời gọi giữ một token tới khi xong (https://fastapi.tiangolo.com/async/, https://starlette.dev/threadpool/).",
+        },
+        {
+          t: "**Gửi response** — rồi teardown phần sau `yield` của dependency, mặc định sau khi response đã gửi.",
+          why: "0.106.0 từng chạy teardown trước khi gửi để không giữ resource, nhưng `StreamingResponse` mất session đang dùng; 0.118.0 đổi lại. Muốn dọn trước khi gửi thì dùng `scope=\"function\"` (từ 0.121.0) (https://fastapi.tiangolo.com/advanced/advanced-dependencies/). Dependency bắt exception mà không `raise` lại thì client nhận 500 và server không có log.",
+        },
+        {
+          t: "**BackgroundTasks chạy sau response** — trong cùng process web, không retry, không lưu bền.",
+          why: "Restart hay deploy giữa chừng là mất việc; việc bắt buộc phải xảy ra thì đưa vào job queue có broker giữ job tới khi worker xác nhận (https://fastapi.tiangolo.com/tutorial/background-tasks/).",
+        },
+      ],
+    },
     {
       title: "Lifespan, Depends có yield, Pydantic model",
       code: {

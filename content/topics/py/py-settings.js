@@ -18,6 +18,13 @@ BK.topic({
     idea: "Gom mọi config vào một class có kiểu và tạo object ngay lúc khởi động để thiếu gì là chết ngay.",
     tradeoff: "Thêm một dependency, và đổi config cần restart vì object chỉ đọc env một lần.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-settings-sources.svg",
+      caption: "Mỗi field tra nguồn từ tham số, env, .env, secret tới default rồi được validate; lỗi gom thành một ValidationError lúc khởi động.",
+      source: "https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/",
+    },
+  ],
   table: {
     head: ["Nguồn", "Ưu tiên", "Dùng cho"],
     rows: [
@@ -67,6 +74,33 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Config được đọc và kiểm lúc khởi động",
+      intro: "Năm bước theo các số trên sơ đồ; mọi bước chạy trước khi service nhận request đầu tiên.",
+      flow: true,
+      points: [
+        {
+          t: "**Tạo object một lần** — app khởi động gọi `get_settings()`, hàm có `@lru_cache` nên `Settings()` chỉ chạy một lần.",
+          why: "Mỗi lần `Settings()` đọc lại `.env` từ đĩa; FastAPI gợi ý mẫu `get_settings()` có `@lru_cache` (https://fastapi.tiangolo.com/advanced/settings/).",
+        },
+        {
+          t: "**Tra nguồn cho từng field** — tham số, biến môi trường, `.env`, thư mục secret, default; gặp đâu lấy đó.",
+          why: "Thứ tự ưu tiên từ cao xuống thấp do pydantic-settings quy định; biến môi trường luôn thắng giá trị cùng tên trong `.env` (https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/).",
+        },
+        {
+          t: "**Ép kiểu và kiểm ràng buộc** — `\"8080\"` thành `8080`, `Field(ge=1, le=65535)` chặn cổng sai, `list` đọc dạng JSON.",
+          why: "Validate của Pydantic chạy cho mọi nguồn, nên `APP_PORT=70000` báo `less_than_equal` lúc khởi động thay vì để `bind()` lỗi sau.",
+        },
+        {
+          t: "**Thiếu hoặc sai thì chết sớm** — mọi field lỗi gom vào một `ValidationError`, process thoát mã khác 0.",
+          why: "Field không default là bắt buộc, thiếu thì lỗi `missing`. Exception lúc khởi động không ai bắt nên process thoát trước khi phục vụ request nào.",
+        },
+        {
+          t: "**Hợp lệ thì dùng chung** — mọi handler nhận cùng object; test thay `get_settings` bằng `dependency_overrides`.",
+          why: "Object chỉ đọc env một lần, nên đổi config cần restart (https://fastapi.tiangolo.com/advanced/settings/).",
+        },
+      ],
+    },
     {
       title: "Đọc env, ép kiểu, che secret, chết sớm",
       code: {

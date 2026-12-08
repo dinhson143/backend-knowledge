@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ lệnh gõ tới exit code: lệnh jobctl do [project.scripts] tạo là wrapper import main từ jobctl.cli; wrapper gọi main() không đối số; parse_args(None) đọc sys.argv, sai cú pháp thì in lỗi ra stderr và thoát mã 2; handler cmd_run trả số nguyên; sys.exit ném SystemExit, finally vẫn chạy rồi process thoát với mã đó. Test gọi thẳng main với list đối số.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="496" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Gõ jobctl run daily --workers 8: năm bước từ wrapper tới mã thoát mà cron, CI nhìn thấy.</text>
+
+  <rect class="app" x="28" y="44" width="420" height="52" rx="8"/>
+  <text class="cc" x="238" y="66">jobctl = "jobctl.cli:main"   ([project.scripts])</text>
+  <text class="cc" x="238" y="86">from jobctl.cli import main; sys.exit(main())</text>
+  <rect class="app" x="28" y="112" width="420" height="52" rx="8"/>
+  <text class="cc" x="238" y="134">main()  →  def main(argv=None) -> int</text>
+  <text class="sc" x="238" y="154">wrapper không truyền đối số; test truyền list</text>
+  <rect class="app" x="28" y="180" width="420" height="52" rx="8"/>
+  <text class="cc" x="238" y="202">build_parser().parse_args(argv)</text>
+  <text class="sc" x="238" y="222">argv=None → đọc sys.argv: ["run", "daily", "--workers", "8"]</text>
+  <rect class="app" x="28" y="248" width="420" height="52" rx="8"/>
+  <text class="cc" x="238" y="270">args.func(args)  →  cmd_run(args)</text>
+  <text class="sc" x="238" y="290">lệnh con gắn hàm bằng set_defaults(func=...)</text>
+  <rect class="srv" x="28" y="316" width="420" height="52" rx="8"/>
+  <text class="cc" x="238" y="338">return 0  →  sys.exit(0)  →  SystemExit</text>
+  <text class="sc" x="238" y="358">finally vẫn chạy, rồi process thoát với mã đó</text>
+  <path class="ln" d="M238,96 L238,110" marker-end="url(#a)"/>
+  <path class="ln" d="M238,164 L238,178" marker-end="url(#a)"/>
+  <path class="ln" d="M238,232 L238,246" marker-end="url(#a)"/>
+  <path class="ln" d="M238,300 L238,314" marker-end="url(#a)"/>
+  <circle class="n" cx="28" cy="44" r="9"/><text class="nt" x="28" y="48">1</text>
+  <circle class="n" cx="28" cy="112" r="9"/><text class="nt" x="28" y="116">2</text>
+  <circle class="n" cx="28" cy="180" r="9"/><text class="nt" x="28" y="184">3</text>
+  <circle class="n" cx="28" cy="248" r="9"/><text class="nt" x="28" y="252">4</text>
+  <circle class="n" cx="28" cy="316" r="9"/><text class="nt" x="28" y="320">5</text>
+
+  <!-- Mã thoát -->
+  <rect class="grp" x="476" y="44" width="268" height="324" rx="12"/>
+  <text class="hl" x="490" y="66">Mã thoát cron, CI, Job nhìn thấy</text>
+  <rect class="srv" x="490" y="78" width="240" height="46" rx="7"/>
+  <text class="t" x="502" y="98">0: thành công</text>
+  <text class="s" x="502" y="116">return 0 hoặc hàm không return</text>
+  <rect class="bad" x="490" y="134" width="240" height="64" rx="7"/>
+  <text class="t" x="502" y="154">2: sai cú pháp lệnh</text>
+  <text class="s" x="502" y="172">--workers abc → parser in usage</text>
+  <text class="s" x="502" y="188">và lỗi ra stderr rồi thoát 2</text>
+  <rect class="bad" x="490" y="208" width="240" height="64" rx="7"/>
+  <text class="t" x="502" y="228">1: lỗi khác</text>
+  <text class="s" x="502" y="246">return 1, hoặc sys.exit("thiếu</text>
+  <text class="s" x="502" y="262">file config"): chuỗi ra stderr</text>
+  <rect class="box" x="490" y="282" width="240" height="72" rx="7"/>
+  <text class="t" x="502" y="302">Trong test</text>
+  <text class="code" x="502" y="322">main(["run", "weekly"])</text>
+  <text class="s" x="502" y="342">bắt SystemExit, kiểm e.code == 2</text>
+  <path class="lr dash" d="M448,206 L488,166" marker-end="url(#r)"/>
+
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">1</text>
+  <text class="lg" x="42" y="406">Lệnh đã cài là wrapper: import main từ module ghi trong [project.scripts] rồi gọi sys.exit(main()).</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">2</text>
+  <text class="lg" x="42" y="426">Wrapper gọi main() không đối số, nên chữ ký main(argv=None) hợp cả wrapper lẫn test.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">3</text>
+  <text class="lg" x="42" y="446">parse_args(None) đọc sys.argv; đối số sai thì in lỗi ra stderr và thoát mã 2 ngay ở đây.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">4</text>
+  <text class="lg" x="42" y="466">Handler của lệnh con trả số nguyên: 0 khi thành công, khác 0 khi lỗi.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">5</text>
+  <text class="lg" x="42" y="486">sys.exit(code) ném SystemExit: các khối finally vẫn chạy rồi process thoát với mã đó.</text>
+
+</svg>

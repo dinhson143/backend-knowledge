@@ -18,7 +18,37 @@ BK.topic({
     idea: "Lock file kèm hash, cài vào venv ở stage build, chỉ mang venv sang stage chạy.",
     tradeoff: "Package không có wheel cho nền tảng thì stage build cần compiler và header.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-docker-image-multistage.svg",
+      caption: "Stage build cài dependency từ uv.lock trước khi copy code; stage chạy cùng base image chỉ nhận /app/.venv.",
+      source: "https://docs.astral.sh/uv/guides/integration/docker/",
+    },
+  ],
   sections: [
+    {
+      title: "Build image theo từng layer",
+      intro: "Bốn bước theo các số trên sơ đồ; đảo bước 1 và 2 thì sửa một dòng code cũng cài lại mọi dependency.",
+      flow: true,
+      points: [
+        {
+          t: "**Cài dependency từ lock** — mount `uv.lock`, chạy `uv sync --frozen --no-install-project` khi chưa có code.",
+          why: "Layer này chỉ phụ thuộc lock file, nên lock không đổi thì Docker lấy layer từ cache (https://docs.astral.sh/uv/guides/integration/docker/). `--frozen` vì `pyproject.toml` chưa có trong layer để kiểm.",
+        },
+        {
+          t: "**Copy code rồi cài project** — `COPY . /app`, rồi `uv sync --locked --no-editable`.",
+          why: "Sửa code chỉ làm miss từ `COPY` trở xuống. `--no-editable` cài code vào venv (khi có `[build-system]`) để stage chạy không cần source (https://docs.astral.sh/uv/guides/integration/docker/).",
+        },
+        {
+          t: "**Stage chạy chỉ nhận venv** — cùng base image, `COPY --from=build /app/.venv /app/.venv`.",
+          why: "Shebang của script và `pyvenv.cfg` chứa đường dẫn tuyệt đối, nên venv chỉ đúng ở cùng interpreter, cùng đường dẫn (https://docs.python.org/3/library/venv.html). uv, compiler và cache không sang image cuối.",
+        },
+        {
+          t: "**Chạy user thường** — đặt `USER 10001:10001` và viết `CMD` dạng exec như `[\"uvicorn\", ...]`.",
+          why: "Exec form không qua shell nên uvicorn là PID 1 và nhận `SIGTERM` khi container dừng. Thứ tự layer và exec form nói chung: xem Dockerfile & Build Cache.",
+        },
+      ],
+    },
     {
       title: "Dockerfile cho service dùng uv",
       code: {

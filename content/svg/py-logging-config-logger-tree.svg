@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Record đi lên cây logger theo ví dụ dictConfig: getLogger("app.db").info chỉ được kiểm level ở app.db, level hiệu lực lấy từ app là INFO; record lên handler của app và handler của root; root đặt level WARNING nhưng không chặn vì level của logger tổ tiên không được kiểm; app và root đều có handler nên in hai dòng. Sửa: chỉ gắn handler ở root hoặc đặt propagate False.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">getLogger("app.db").info("query 12 ms"): record đi lên cây tới handler của mọi tổ tiên.</text>
+
+  <!-- Cây logger -->
+  <rect class="srv" x="60" y="50" width="200" height="64" rx="8"/>
+  <text class="hc" x="160" y="72">root</text>
+  <text class="sc" x="160" y="92">level WARNING (không chặn!)</text>
+  <text class="sc" x="160" y="106">handler out: stdout, format plain</text>
+
+  <rect class="app" x="60" y="164" width="200" height="64" rx="8"/>
+  <text class="hc" x="160" y="186">app</text>
+  <text class="sc" x="160" y="206">level INFO</text>
+  <text class="sc" x="160" y="220">handler: StreamHandler(stdout)</text>
+
+  <rect class="app" x="60" y="278" width="200" height="64" rx="8"/>
+  <text class="hc" x="160" y="300">app.db</text>
+  <text class="sc" x="160" y="320">level NOTSET (0) → hiệu lực INFO</text>
+  <text class="sc" x="160" y="334">không có handler</text>
+
+  <path class="ln" d="M110,278 L110,230" marker-end="url(#a)"/>
+  <path class="ln" d="M110,164 L110,116" marker-end="url(#a)"/>
+  <text class="s" x="22" y="256">propagate</text>
+  <text class="s" x="22" y="142">propagate</text>
+
+  <!-- Handler output -->
+  <rect class="box" x="330" y="50" width="200" height="64" rx="8"/>
+  <text class="c" x="430" y="72">handler out của root</text>
+  <text class="sc" x="430" y="92">lọc theo level của handler</text>
+  <rect class="box" x="330" y="164" width="200" height="64" rx="8"/>
+  <text class="c" x="430" y="186">StreamHandler của app</text>
+  <text class="sc" x="430" y="206">lọc theo level của handler</text>
+  <path class="ln" d="M260,82 L328,82" marker-end="url(#a)"/>
+  <path class="ln" d="M260,196 L328,196" marker-end="url(#a)"/>
+
+  <rect class="bad" x="560" y="94" width="184" height="104" rx="8"/>
+  <text class="hc" x="652" y="116">stdout</text>
+  <text class="code" x="572" y="140">query 12 ms</text>
+  <text class="code" x="572" y="160">app.db INFO query 12 ms</text>
+  <text class="sc red" x="652" y="186">một record, in hai lần</text>
+  <path class="ln" d="M530,82 L546,82 L546,128 L558,128" marker-end="url(#a)"/>
+  <path class="ln" d="M530,196 L546,196 L546,156 L558,156" marker-end="url(#a)"/>
+
+  <rect class="ext" x="330" y="262" width="414" height="80" rx="8"/>
+  <text class="lg" x="342" y="282">Sửa log in hai lần: chỉ gắn handler ở root, hoặc app.propagate = False.</text>
+  <text class="lg" x="342" y="302">Thư viện (ví dụ logger "httpx") chỉ gắn NullHandler.</text>
+  <text class="lg" x="342" y="322">dictConfig mặc định disable_existing_loggers = True:</text>
+  <text class="lg" x="342" y="338">logger tạo lúc import, trước config, bị tắt.</text>
+
+  <circle class="n" cx="260" cy="278" r="9"/><text class="nt" x="260" y="282">1</text>
+  <circle class="n" cx="110" cy="254" r="9"/><text class="nt" x="110" y="258">2</text>
+  <circle class="n" cx="294" cy="196" r="9"/><text class="nt" x="294" y="200">3</text>
+  <circle class="n" cx="294" cy="82" r="9"/><text class="nt" x="294" y="86">4</text>
+
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">app.db không đặt level nên dùng level của tổ tiên gần nhất (app: INFO); INFO qua cửa này, tạo LogRecord.</text>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">2</text>
+  <text class="lg" x="42" y="402">Record qua handler của app.db (không có) rồi đi lên; logger tổ tiên không kiểm level, chỉ handler kiểm.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text>
+  <text class="lg" x="42" y="422">Handler của app (không có formatter) in dòng thứ nhất: chỉ có message.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">4</text>
+  <text class="lg" x="42" y="442">propagate vẫn True nên record lên root: root đặt WARNING vẫn không chặn, handler out in dòng thứ hai.</text>
+  <text class="lg" x="28" y="466">Mỗi handler lọc lại theo level riêng: handler console đặt WARNING sẽ bỏ record INFO này.</text>
+
+</svg>

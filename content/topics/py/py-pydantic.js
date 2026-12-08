@@ -18,6 +18,13 @@ BK.topic({
     idea: "Chọn mode theo dữ liệu validator cần: dữ liệu thô dùng before, giá trị đúng kiểu dùng after, cần bắt lỗi dùng wrap.",
     tradeoff: "Before và wrap nhận mọi kiểu đầu vào nên phải tự xử lý từng trường hợp; plain bỏ luôn kiểm kiểu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-pydantic-validator-order.svg",
+      caption: "Before chạy từ phải sang trái trên dữ liệu thô, Pydantic parse theo kiểu, rồi after chạy từ trái sang phải trên giá trị đúng kiểu.",
+      source: "https://pydantic.dev/docs/validation/latest/concepts/validators/",
+    },
+  ],
   table: {
     head: ["Mode", "Nhận gì", "Dùng khi"],
     rows: [
@@ -70,6 +77,33 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một giá trị đi qua các validator",
+      intro: "Năm bước theo các số trên sơ đồ, với `ShipDate = Annotated[date, AfterValidator(not_past), AfterValidator(within_90_days), BeforeValidator(dmy_to_iso), BeforeValidator(strip)]`.",
+      flow: true,
+      points: [
+        {
+          t: "**Before chạy từ phải sang trái** — `strip` đứng cuối danh sách nên chạy đầu tiên, nhận chuỗi thô.",
+          why: "Before và wrap chạy từ phải sang trái, rồi after chạy từ trái sang phải; validator viết bằng decorator theo cùng luật (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
+        },
+        {
+          t: "**Before tiếp theo đổi định dạng** — `dmy_to_iso` biến `\"15/12/2026\"` thành `\"2026-12-15\"`.",
+          why: "Giá trị before trả về vẫn bị kiểm theo annotation, nên trả sai kiểu vẫn ra `ValidationError` (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
+        },
+        {
+          t: "**Pydantic parse theo kiểu** — chuỗi ISO thành `date(2026, 12, 15)`; sai thì dừng ở đây.",
+          why: "Đây là lý do validator after không cứu được ngày sai định dạng: parse lỗi thì after không chạy.",
+        },
+        {
+          t: "**After chạy từ trái sang phải** — `not_past` nhận `date` đã đúng kiểu, lỗi thì `raise ValueError`.",
+          why: "`assert` bị bỏ khi chạy `python -O`, nên kiểm dữ liệu bằng `ValueError`; lỗi ra loại `value_error` trong `ValidationError`.",
+        },
+        {
+          t: "**After cuối ra giá trị** — `within_90_days` chạy sau `not_past`, giá trị nó trả về được gán vào field.",
+          why: "Validator after phải trả về giá trị; giá trị trả về thay giá trị cũ (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
+        },
+      ],
+    },
     {
       title: "Strict mode: bật ở đâu",
       table: {

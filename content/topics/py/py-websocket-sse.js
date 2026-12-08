@@ -18,6 +18,18 @@ BK.topic({
     idea: "Mỗi worker giữ kết nối của mình và nghe chung một kênh Redis Pub/Sub, nhận tin nào thì gửi cho kết nối cục bộ.",
     tradeoff: "Thêm Redis vào đường đi của mọi tin, và Pub/Sub mất tin khi worker rớt kết nối Redis.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-websocket-sse-lifecycle.svg",
+      caption: "Server ASGI chuyển handshake, message và disconnect thành event; endpoint accept, lặp receive và send, bắt WebSocketDisconnect, dọn trong finally.",
+      source: "https://asgi.readthedocs.io/en/latest/specs/www.html",
+    },
+    {
+      src: "content/svg/py-websocket-sse-broadcast.svg",
+      caption: "Mỗi worker chỉ thấy kết nối của mình; publish qua Redis Pub/Sub để mọi worker gửi tin cho kết nối cục bộ.",
+      source: "https://fastapi.tiangolo.com/advanced/websockets/",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một kết nối WebSocket",
