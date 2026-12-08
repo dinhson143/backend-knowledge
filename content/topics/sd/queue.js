@@ -60,7 +60,7 @@ BK.topic({
       },
     },
     {
-      title: "Công nghệ và semantics",
+      title: "Semantics giao nhận",
       table: {
         head: ["Khái niệm", "Là gì"],
         rows: [
@@ -102,7 +102,7 @@ BK.topic({
           {
             cells: [
               "BullMQ",
-              "Job nằm trong Redis hoặc datastore tương thích.",
+              "Job nằm trong Redis (hoặc Valkey, Dragonfly) hoặc PostgreSQL.",
               "Worker lấy job, chạy song song theo `concurrency`.",
               "Không; job xong nằm trong tập completed hoặc failed.",
               "FIFO hoặc LIFO; priority và delay đổi thứ tự.",
@@ -119,7 +119,7 @@ BK.topic({
               "Standard best-effort; FIFO giữ thứ tự trong message group.",
               "Task queue managed trên AWS.",
             ],
-            why: "Standard giao at-least-once và có thể trùng; FIFO xử lý exactly-once nhờ `MessageDeduplicationId`. FIFO chạy song song giữa các message group nhưng tuần tự trong một group (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html). Retention đặt từ 60 giây tới 14 ngày (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html). Xem Amazon SQS & SNS chuyên sâu.",
+            why: "Standard giao at-least-once và có thể trùng; FIFO xử lý exactly-once nhờ `MessageDeduplicationId` hoặc dedup theo nội dung. FIFO chạy song song giữa các message group nhưng tuần tự trong một group (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html). Retention đặt từ 60 giây tới 14 ngày (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html). Xem Amazon SQS & SNS chuyên sâu.",
           },
           {
             cells: [
