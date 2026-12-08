@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi request tới URL của user đi qua một proxy riêng tự kiểm IP; app server không có đường ra nào khác.",
     tradeoff: "Thêm một hop và một thành phần phải chạy HA; webhook, crawler, client SDK đều phải cấu hình proxy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-ssrf-egress-proxy.svg",
+      caption: "App chỉ ra ngoài qua egress proxy, proxy tra ACL, resolve rồi từ chối IP nội bộ và kết nối đúng IP đã kiểm.",
+      source: "https://github.com/stripe/smokescreen",
+    },
+  ],
   table: {
     head: ["Lớp", "Chặn được", "Vẫn lọt khi"],
     rows: [

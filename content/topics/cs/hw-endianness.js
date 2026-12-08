@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi format nhị phân chốt một thứ tự byte; code ghi và code đọc đều nói rõ thứ tự đó.",
     tradeoff: "Phải đổi thứ tự ở mọi chỗ đọc ghi; sót một chỗ thì dữ liệu sai lặng lẽ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/hw-endianness-byte-layout.svg",
+      caption: "Big-endian đặt byte cao ở địa chỉ thấp nên so byte khớp thứ tự số, còn little-endian đặt byte thấp trước nên sắp key theo byte ra sai thứ tự.",
+      source: "https://man7.org/linux/man-pages/man3/byteorder.3.html",
+    },
+  ],
   table: {
     head: ["Khía cạnh", "Big-endian", "Little-endian"],
     rows: [

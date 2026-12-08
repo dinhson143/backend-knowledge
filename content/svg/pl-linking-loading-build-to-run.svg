@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 524" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ source tới process: compiler tạo main.o và util.o, linker khớp mỗi tham chiếu symbol với một định nghĩa, chép mã từ thư viện static libfoo.a vào file chạy và gán địa chỉ cuối bằng relocation, còn libssl.so chỉ được ghi tên; lúc chạy dynamic linker ld-linux.so tìm libssl.so theo DT_RPATH, LD_LIBRARY_PATH, DT_RUNPATH, /etc/ld.so.cache rồi /lib, /usr/lib và map nó vào process, nhiều process dùng chung một bản trong RAM</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="522" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Static được chép vào file chạy lúc link; dynamic được tìm và nạp lúc chạy</text>
+  <rect class="grp" x="16" y="44" width="728" height="150" rx="12"/>
+  <text class="hl" x="28" y="64">Build</text>
+  <rect class="ext" x="32" y="76" width="110" height="40" rx="8"/>
+  <text class="cb" x="87" y="100">main.c</text>
+  <rect class="ext" x="32" y="132" width="110" height="40" rx="8"/>
+  <text class="cb" x="87" y="156">util.c</text>
+  <rect class="box" x="186" y="76" width="110" height="40" rx="8"/>
+  <text class="cb" x="241" y="100">main.o</text>
+  <rect class="box" x="186" y="132" width="110" height="40" rx="8"/>
+  <text class="cb" x="241" y="156">util.o</text>
+  <path class="ln" d="M142,96 L186,96" marker-end="url(#a)"/>
+  <circle class="n" cx="164" cy="82" r="9"/><text class="nt" x="164" y="86">1</text>
+  <path class="ln" d="M142,152 L186,152" marker-end="url(#a)"/>
+  <rect class="k" x="346" y="76" width="160" height="96" rx="8"/>
+  <text class="cb" x="426" y="104">Linker</text>
+  <text class="sc" x="426" y="120">khớp symbol</text>
+  <text class="sc" x="426" y="136">relocation: gán địa chỉ</text>
+  <text class="sc" x="426" y="152">+ libfoo.a: chép mã</text>
+  <path class="ln" d="M296,96 L346,110" marker-end="url(#a)"/>
+  <path class="ln" d="M296,152 L346,140" marker-end="url(#a)"/>
+  <circle class="n" cx="426" cy="66" r="9"/><text class="nt" x="426" y="70">2</text>
+  <rect class="srv" x="556" y="76" width="172" height="96" rx="8"/>
+  <text class="cb" x="642" y="112">File chạy app</text>
+  <text class="sc" x="642" y="128">mã libfoo đã ở trong</text>
+  <text class="sc" x="642" y="144">cần libssl.so (chỉ tên)</text>
+  <path class="ln" d="M506,124 L556,124" marker-end="url(#a)"/>
+  <circle class="n" cx="531" cy="108" r="9"/><text class="nt" x="531" y="112">3</text>
+  <rect class="grp" x="16" y="216" width="728" height="150" rx="12"/>
+  <text class="hl" x="28" y="236">Chạy</text>
+  <rect class="k" x="32" y="252" width="300" height="98" rx="8"/>
+  <text class="cb" x="182" y="281">ld-linux.so tìm libssl.so</text>
+  <text class="sc" x="182" y="297">DT_RPATH → LD_LIBRARY_PATH →</text>
+  <text class="sc" x="182" y="313">DT_RUNPATH → /etc/ld.so.cache</text>
+  <text class="sc" x="182" y="329">→ /lib, /usr/lib</text>
+  <rect class="app" x="400" y="252" width="156" height="98" rx="8"/>
+  <text class="cb" x="478" y="297">Process A</text>
+  <text class="sc" x="478" y="313">app + libssl.so</text>
+  <rect class="app" x="588" y="252" width="140" height="98" rx="8"/>
+  <text class="cb" x="658" y="297">Process B</text>
+  <text class="sc" x="658" y="313">cũng dùng libssl.so</text>
+  <path class="ln" d="M642,172 L642,196 L182,196 L182,252" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="196" r="9"/><text class="nt" x="400" y="200">4</text>
+  <path class="ln" d="M332,300 L400,300" marker-end="url(#a)"/>
+  <circle class="n" cx="366" cy="286" r="9"/><text class="nt" x="366" y="290">5</text>
+  <text class="s" x="560" y="380" text-anchor="middle">một bản mã libssl trong RAM, dùng chung</text>
+  <line x1="20" y1="406" x2="740" y2="406" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">1</text>
+  <text class="lg" x="42" y="430">Compiler dịch từng file .c thành object file .o, chưa có địa chỉ cuối.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">2</text>
+  <text class="lg" x="42" y="450">Linker khớp mỗi tham chiếu symbol với đúng một định nghĩa; static library được chép mã vào.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">3</text>
+  <text class="lg" x="42" y="470">Relocation gán địa chỉ cuối, ra file chạy; thư viện dynamic chỉ được ghi tên.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">4</text>
+  <text class="lg" x="42" y="490">Lúc chạy, dynamic linker tìm .so theo thứ tự; không thấy thì lỗi nạp, không phải lỗi build.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">5</text>
+  <text class="lg" x="42" y="510">Thư viện được map vào process; nhiều process dùng chung một bản mã trong RAM.</text>
+</svg>

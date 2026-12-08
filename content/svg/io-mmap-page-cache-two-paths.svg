@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai đường cùng dùng page cache: read() chép trang sang buffer của app, còn mmap map thẳng trang vào vùng địa chỉ; lần chạm đầu gây page fault để nạp trang từ đĩa; ghi qua mmap làm trang dirty, flusher thread hoặc msync MS_SYNC ghi xuống đĩa</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="520" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">read() chép từ page cache, mmap dùng thẳng trang của page cache</text>
+  <rect class="grp" x="16" y="44" width="728" height="124" rx="12"/>
+  <text class="hl" x="28" y="64">Process (user space)</text>
+  <rect class="ext" x="32" y="72" width="230" height="80" rx="8"/>
+  <text class="cb" x="147" y="100">Buffer của app</text>
+  <text class="codes" x="147" y="116" text-anchor="middle">read(fd, buf, 4096)</text>
+  <text class="sc" x="147" y="132">bản sao thứ hai của trang</text>
+  <rect class="srv" x="420" y="72" width="308" height="80" rx="8"/>
+  <text class="cb" x="574" y="100">Vùng mmap</text>
+  <text class="codes" x="574" y="116" text-anchor="middle">mm = mmap(fd, MAP_SHARED)</text>
+  <text class="sc" x="574" y="132">đọc ghi như mảng: mm[i]</text>
+  <line x1="16" y1="184" x2="744" y2="184" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text class="lb" x="740" y="178" text-anchor="end">user space</text>
+  <text class="lb" x="740" y="199" text-anchor="end">kernel</text>
+  <rect class="grp" x="180" y="220" width="400" height="92" rx="12"/>
+  <text class="hl" x="196" y="300">Page cache (RAM)</text>
+  <rect class="app" x="196" y="236" width="56" height="44" rx="4"/>
+  <text class="sc" x="224" y="262">đã đọc</text>
+  <rect class="box" x="258" y="236" width="56" height="44" rx="4"/>
+  <rect class="box" x="320" y="236" width="56" height="44" rx="4"/>
+  <rect class="srv" x="382" y="236" width="56" height="44" rx="4"/>
+  <text class="sc" x="410" y="262">đã map</text>
+  <rect class="ext" x="444" y="236" width="56" height="44" rx="4"/>
+  <text class="sc" x="472" y="262">dirty</text>
+  <rect class="srv" x="506" y="236" width="56" height="44" rx="4"/>
+  <text class="sc" x="534" y="262">đã map</text>
+  <rect class="grp" x="16" y="362" width="728" height="40" rx="8"/>
+  <text class="cb" x="380" y="386">Đĩa: file events.log</text>
+  <path class="lo dash" d="M224,234 L190,154" marker-end="url(#o)"/>
+  <text class="s" x="32" y="196">read(): syscall + chép</text>
+  <path class="lg2" d="M560,234 L574,154" marker-end="url(#g)" marker-start="url(#g)"/>
+  <circle class="n" cx="590" cy="206" r="9"/><text class="nt" x="590" y="210">2</text>
+  <path class="lo" d="M480,154 L472,234" marker-end="url(#o)"/>
+  <circle class="n" cx="458" cy="200" r="9"/><text class="nt" x="458" y="204">3</text>
+  <path class="ln" d="M650,154 L650,234" marker-end="url(#a)"/>
+  <circle class="n" cx="634" cy="200" r="9"/><text class="nt" x="634" y="204">1</text>
+  <rect class="k" x="600" y="236" width="140" height="50" rx="8"/>
+  <text class="cb" x="670" y="257">Vùng ↔ file</text>
+  <text class="sc" x="670" y="273">chưa có trang nào</text>
+  <path class="ln" d="M348,360 L348,282" marker-end="url(#a)"/>
+  <text class="s" x="340" y="336" text-anchor="end">page fault / read: nạp trang</text>
+  <path class="ln dash" d="M472,282 L472,360" marker-end="url(#a)"/>
+  <circle class="n" cx="488" cy="300" r="9"/><text class="nt" x="488" y="304">4</text>
+  <line x1="20" y1="424" x2="740" y2="424" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">1</text>
+  <text class="lg" x="42" y="448">mmap() là một syscall: tạo vùng địa chỉ gắn với file, chưa nạp trang nào vào RAM.</text>
+  <circle class="n" cx="28" cy="464" r="8"/><text class="nt" x="28" y="468">2</text>
+  <text class="lg" x="42" y="468">Lần chạm đầu gây page fault; kernel nạp trang vào page cache rồi map vào vùng, không chép.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">3</text>
+  <text class="lg" x="42" y="488">Ghi mm[0:4] sửa thẳng trang trong page cache; trang thành dirty, chưa xuống đĩa.</text>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">4</text>
+  <text class="lg" x="42" y="508">Flusher thread ghi dần theo vm.dirty_background_ratio; muốn chắc đã bền thì msync(MS_SYNC).</text>
+</svg>

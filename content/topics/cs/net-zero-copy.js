@@ -14,6 +14,13 @@ BK.topic({
     idea: "Để kernel chuyển byte từ file sang socket; app chỉ ra lệnh, không giữ dữ liệu trong buffer của mình.",
     tradeoff: "TLS ở user space, nén hay biến đổi payload buộc byte đi qua app, nên zero-copy tắt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-zero-copy-read-write-vs-sendfile.svg",
+      caption: "Vòng `read` rồi `write` copy dữ liệu qua buffer của app rồi ngược lại kernel, còn `sendfile()` chuyển thẳng từ page cache sang socket.",
+      source: "https://kafka.apache.org/41/design/design/",
+    },
+  ],
   sections: [
     {
       title: "Đường read + write thường",

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Race qua await trong asyncio: hai task cùng thấy cache miss trước khi await gọi DB nên DB nhận hai query giống nhau; single-flight: task đầu tạo Future cho key, task sau await cùng Future, chỉ một query DB và mọi task nhận cùng kết quả</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="490" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Check-then-act vắt qua await: cache stampede trong một process</text>
+  <rect class="grp" x="16" y="42" width="356" height="330" rx="12"/>
+  <text class="hl" x="28" y="62">Không bảo vệ: race qua await</text>
+  <rect class="app" x="26" y="72" width="80" height="32" rx="8"/>
+  <text class="cb" x="66" y="92">Task 1</text>
+  <line x1="66" y1="104" x2="66" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="app" x="116" y="72" width="80" height="32" rx="8"/>
+  <text class="cb" x="156" y="92">Task 2</text>
+  <line x1="156" y1="104" x2="156" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="k" x="217" y="72" width="70" height="32" rx="8"/>
+  <text class="cb" x="252" y="92">cache</text>
+  <line x1="252" y1="104" x2="252" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="ext" x="298" y="72" width="56" height="32" rx="8"/>
+  <text class="cb" x="326" y="92">DB</text>
+  <line x1="326" y1="104" x2="326" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <path class="ln" d="M68,134 L249,134" marker-end="url(#a)"/>
+  <text class="s" x="159" y="128" text-anchor="middle">miss</text>
+  <path class="ln" d="M158,160 L249,160" marker-end="url(#a)"/>
+  <text class="s" x="224" y="154" text-anchor="middle">miss</text>
+  <path class="lr" d="M68,196 L323,196" marker-end="url(#r)"/>
+  <text class="bad" x="196" y="190" text-anchor="middle">await query</text>
+  <path class="lr" d="M158,226 L323,226" marker-end="url(#r)"/>
+  <text class="bad" x="271" y="220" text-anchor="middle">await query</text>
+  <text class="bad" x="28" y="362">DB nhận 2 query giống nhau (100 task: 100 query)</text>
+  <rect class="grp" x="388" y="42" width="356" height="330" rx="12"/>
+  <text class="hl" x="400" y="62">Single-flight: chung một Future</text>
+  <rect class="app" x="398" y="72" width="80" height="32" rx="8"/>
+  <text class="cb" x="438" y="92">Task 1</text>
+  <line x1="438" y1="104" x2="438" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="app" x="488" y="72" width="80" height="32" rx="8"/>
+  <text class="cb" x="528" y="92">Task 2</text>
+  <line x1="528" y1="104" x2="528" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="k" x="589" y="72" width="70" height="32" rx="8"/>
+  <text class="cb" x="624" y="92">cache</text>
+  <line x1="624" y1="104" x2="624" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="ext" x="670" y="72" width="56" height="32" rx="8"/>
+  <text class="cb" x="698" y="92">DB</text>
+  <line x1="698" y1="104" x2="698" y2="330" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <path class="ln" d="M440,134 L621,134" marker-end="url(#a)"/>
+  <text class="s" x="531" y="128" text-anchor="middle">miss → tạo Future</text>
+  <circle class="n" cx="424" cy="121" r="9"/><text class="nt" x="424" y="125">1</text>
+  <path class="ln" d="M530,166 L621,166" marker-end="url(#a)"/>
+  <text class="s" x="602" y="160" text-anchor="middle">thấy Future, await nó</text>
+  <circle class="n" cx="514" cy="153" r="9"/><text class="nt" x="514" y="157">2</text>
+  <path class="lg2" d="M440,204 L695,204" marker-end="url(#g)"/>
+  <text class="good" x="568" y="198" text-anchor="middle">query (1 lần)</text>
+  <circle class="n" cx="424" cy="191" r="9"/><text class="nt" x="424" y="195">3</text>
+  <path class="ln dash" d="M696,240 L441,240" marker-end="url(#a)"/>
+  <text class="s" x="568" y="234" text-anchor="middle">kết quả → set_result</text>
+  <path class="lg2 dash" d="M622,276 L531,276" marker-end="url(#g)"/>
+  <text class="good" x="576" y="270" text-anchor="middle">cùng kết quả</text>
+  <circle class="n" cx="638" cy="263" r="9"/><text class="nt" x="638" y="267">4</text>
+  <text class="good" x="400" y="362">DB nhận 1 query, mọi task nhận cùng kết quả</text>
+  <line x1="20" y1="394" x2="740" y2="394" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">1</text>
+  <text class="lg" x="42" y="418">Task đầu thấy cache miss, tạo Future cho key và ghi vào bảng in-flight trước khi await.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">2</text>
+  <text class="lg" x="42" y="438">Task sau thấy Future đang có cho key, await chính Future đó thay vì gọi DB.</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">3</text>
+  <text class="lg" x="42" y="458">Chỉ task đầu gọi DB; đoạn kiểm-rồi-tạo Future không có await nên không ai chen giữa.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">4</text>
+  <text class="lg" x="42" y="478">DB trả kết quả: set_result đánh thức mọi task đang chờ; xoá Future khỏi bảng in-flight.</text>
+</svg>

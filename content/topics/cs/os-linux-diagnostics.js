@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đi một lượt lệnh cố định, mỗi lệnh trả lời một câu hỏi về một tài nguyên, rồi mới đào vào process.",
     tradeoff: "Lệnh chỉ thấy host hiện tại và thời điểm hiện tại; sự cố đã qua hay nằm ở host khác thì cần metric lịch sử.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-linux-diagnostics-tool-map.svg",
+      caption: "Mười lệnh của 60 giây đầu, đánh số theo thứ tự chạy, đặt vào đúng phần của host mà mỗi lệnh nhìn thấy.",
+      source: "https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf",
+    },
+  ],
   sections: [
     {
       title: "60 giây đầu: mười lệnh",

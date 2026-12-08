@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách việc theo loại tải: phần chờ dùng thread hoặc async, phần tính đưa sang process pool cỡ số core.",
     tradeoff: "Process tốn RAM và phải serialize dữ liệu; async cần thư viện async từ đầu đến cuối.",
   },
+  diagrams: [
+    {
+      src: "content/svg/thr-io-vs-cpu-bound-timeline.svg",
+      caption: "Việc tính 10 ms chờ 90 ms cần khoảng 10 thread mỗi core mới làm core bận, còn việc CPU-bound thêm thread quá số core chỉ thêm chờ.",
+      source: "https://openjdk.org/jeps/444",
+    },
+  ],
   table: {
     head: ["Loại tải", "Dấu hiệu", "Công cụ", "Cỡ pool"],
     rows: [

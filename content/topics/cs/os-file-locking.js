@@ -14,6 +14,13 @@ BK.topic({
     idea: "Job xin lock độc quyền không chờ trên một file; xin hụt thì thoát ngay.",
     tradeoff: "Lock chỉ có tác dụng trong một máy và với process chịu xin lock.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-file-locking-cron-flock.svg",
+      caption: "Lần cron thứ hai xin `flock` không chờ thì hụt và thoát, còn khi job đầu chết thì kernel đóng fd và lock tự nhả cho lần sau.",
+      source: "https://man7.org/linux/man-pages/man2/flock.2.html",
+    },
+  ],
   table: {
     head: ["Loại lock", "Phạm vi", "Thuộc về", "Tự nhả khi"],
     rows: [

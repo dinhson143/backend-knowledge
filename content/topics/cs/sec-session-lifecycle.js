@@ -14,6 +14,13 @@ BK.topic({
     idea: "Server giữ bản ghi phiên và là nơi duy nhất quyết định phiên còn hiệu lực hay không.",
     tradeoff: "Mỗi request phải tra kho session, và thu hồi theo user cần thêm index từ user sang các phiên.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-session-lifecycle-timeline.svg",
+      caption: "Trong một ngày, server cấp id mới khi đăng nhập và đổi mật khẩu, hỏi lại MFA trước khi chuyển tiền, và xoá phiên ở server khi logout.",
+      source: "https://pages.nist.gov/800-63-4/sp800-63b/session/",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một session",

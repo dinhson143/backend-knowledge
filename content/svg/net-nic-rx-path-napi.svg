@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường nhận gói trên Linux: NIC băm 4-tuple và tra indirection table chọn receive queue, DMA gói vào RX ring trong RAM, hard IRQ của queue gọi napi_schedule, softirq NET_RX poll theo budget (300 gói hoặc netdev_budget_usecs), GRO gộp gói rồi IP, TCP đưa vào socket, hết gói thì napi_complete_done và bật lại IRQ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="508" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Gói đi từ dây mạng tới socket: một interrupt đổi lấy cả loạt gói</text>
+  <rect class="grp" x="16" y="44" width="728" height="112" rx="12"/>
+  <text class="hl" x="28" y="64">Phần cứng</text>
+  <rect class="ext" x="32" y="72" width="220" height="70" rx="8"/>
+  <text class="cb" x="142" y="95">NIC</text>
+  <text class="sc" x="142" y="111">hash 4-tuple → indirection</text>
+  <text class="sc" x="142" y="127">table → queue 3</text>
+  <rect class="srv" x="330" y="72" width="220" height="70" rx="8"/>
+  <text class="cb" x="440" y="103">RX ring queue 3 (RAM)</text>
+  <text class="sc" x="440" y="119">descriptor + buffer map sẵn</text>
+  <rect class="red" x="590" y="72" width="138" height="70" rx="8"/>
+  <text class="cb" x="659" y="103">IRQ queue 3</text>
+  <text class="sc" x="659" y="119">MSI-X → CPU 3</text>
+  <circle class="n" cx="48" cy="88" r="9"/><text class="nt" x="48" y="92">1</text>
+  <path class="ln" d="M252,107 L330,107" marker-end="url(#a)"/>
+  <text class="s" x="291" y="126">DMA</text>
+  <circle class="n" cx="291" cy="92" r="9"/><text class="nt" x="291" y="96">2</text>
+  <path class="lr" d="M550,107 L590,107" marker-end="url(#r)"/>
+  <circle class="n" cx="570" cy="92" r="9"/><text class="nt" x="570" y="96">3</text>
+  <rect class="grp" x="16" y="200" width="728" height="150" rx="12"/>
+  <text class="hl" x="28" y="220">Softirq NET_RX trên CPU 3</text>
+  <rect class="srv" x="32" y="236" width="124" height="94" rx="8"/>
+  <text class="cb" x="94" y="279">Socket</text>
+  <text class="sc" x="94" y="295">app recv()</text>
+  <rect class="app" x="196" y="236" width="230" height="94" rx="8"/>
+  <text class="cb" x="311" y="271">GRO → IP → TCP</text>
+  <text class="sc" x="311" y="287">gộp gói cùng flow</text>
+  <text class="sc" x="311" y="303">rồi đưa vào socket</text>
+  <rect class="k" x="470" y="236" width="258" height="94" rx="8"/>
+  <text class="cb" x="599" y="263">net_rx_action poll</text>
+  <text class="sc" x="599" y="279">tối đa budget gói mỗi lần</text>
+  <text class="sc" x="599" y="295">cả vòng: netdev_budget 300</text>
+  <text class="sc" x="599" y="311">hoặc netdev_budget_usecs</text>
+  <path class="lo dash" d="M620,142 L620,236" marker-end="url(#o)"/>
+  <text class="s" x="612" y="184" text-anchor="end">napi_schedule()</text>
+  <path class="ln" d="M500,142 L500,236" marker-end="url(#a)"/>
+  <circle class="n" cx="484" cy="214" r="9"/><text class="nt" x="484" y="218">4</text>
+  <path class="lg2 dash" d="M700,236 L700,142" marker-end="url(#g)"/>
+  <circle class="n" cx="716" cy="190" r="9"/><text class="nt" x="716" y="194">6</text>
+  <path class="ln" d="M470,283 L426,283" marker-end="url(#a)"/>
+  <circle class="n" cx="448" cy="268" r="9"/><text class="nt" x="448" y="272">5</text>
+  <path class="ln" d="M196,283 L156,283" marker-end="url(#a)"/>
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">1</text>
+  <text class="lg" x="42" y="396">NIC băm header (thường 4-tuple) và tra indirection table ra receive queue.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">2</text>
+  <text class="lg" x="42" y="416">NIC DMA gói vào buffer driver đã map sẵn trong RX ring; CPU không copy.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">3</text>
+  <text class="lg" x="42" y="436">IRQ riêng của queue tới một CPU; handler chỉ gọi napi_schedule() rồi trả về.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">4</text>
+  <text class="lg" x="42" y="456">Softirq NET_RX poll ring theo budget; hết hạn mức mà còn gói thì đếm time_squeeze.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">5</text>
+  <text class="lg" x="42" y="476">Ngay trong poll: GRO gộp gói cùng flow, IP và TCP xử lý, dữ liệu vào socket.</text>
+  <circle class="n" cx="28" cy="492" r="8"/><text class="nt" x="28" y="496">6</text>
+  <text class="lg" x="42" y="496">Poll chưa dùng hết budget thì napi_complete_done() rồi mới bật lại interrupt.</text>
+</svg>

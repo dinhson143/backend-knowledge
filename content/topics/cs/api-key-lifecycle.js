@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ lưu hash, cho key một prefix để scanner nhận ra, mỗi key một scope và vòng đời riêng.",
     tradeoff: "Không lưu bản rõ thì không hiện lại key được; khách làm mất key phải xoay sang key mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-key-lifecycle-rotation.svg",
+      caption: "Key chỉ hiện một lần, DB chỉ lưu hash, và khi xoay thì key mới chạy song song tới khi lưu lượng của key cũ về 0.",
+      source: "https://docs.stripe.com/keys",
+    },
+  ],
   sections: [
     {
       title: "Cấu trúc một key",

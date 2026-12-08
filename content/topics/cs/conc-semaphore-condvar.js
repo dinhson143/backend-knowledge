@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bọc lời gọi bằng semaphore 10 permit; thread thứ 11 chờ tới khi có permit được trả.",
     tradeoff: "Semaphore không biết ai giữ permit, nên quên `release` hay trả thừa làm bộ đếm lệch mãi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-semaphore-condvar-await.svg",
+      caption: "Thread chờ nhả lock và ngủ trong một bước, bên kia đổi state rồi mới `signalAll`, và thread thức dậy kiểm `while` lần nữa trước khi làm việc.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html",
+    },
+  ],
   table: {
     head: ["Primitive", "Giữ gì", "Chủ sở hữu", "Dùng khi"],
     rows: [

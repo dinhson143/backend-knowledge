@@ -14,6 +14,18 @@ BK.topic({
     idea: "App hỏi directory để kiểm mật khẩu và nhóm, hoặc nhận ticket Kerberos để user không gõ lại mật khẩu.",
     tradeoff: "App phụ thuộc mạng nội bộ, đồng hồ đồng bộ, DNS đúng và cấu hình keytab, khó dùng cho SaaS ngoài Internet.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-ldap-kerberos-search-bind.svg",
+      caption: "App mở TLS, bind bằng service account để tìm DN của user, rồi bind lại bằng mật khẩu user và đọc nhóm trước khi tạo session.",
+      source: "https://www.rfc-editor.org/rfc/rfc4513.html",
+    },
+    {
+      src: "content/svg/sec-ldap-kerberos-ticket-flow.svg",
+      caption: "Client lấy TGT một lần, đổi TGT lấy service ticket, rồi service tự kiểm ticket bằng keytab mà không gọi KDC.",
+      source: "https://www.rfc-editor.org/rfc/rfc4120.html",
+    },
+  ],
   sections: [
     {
       title: "Khái niệm LDAP cần biết",

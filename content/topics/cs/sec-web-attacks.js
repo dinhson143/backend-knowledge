@@ -14,6 +14,13 @@ BK.topic({
     idea: "Kiểm ở ranh giới tin cậy: quyền trên từng object, encode theo ngữ cảnh, allowlist đích đến.",
     tradeoff: "Mỗi lớp kiểm thêm code và dễ chặn nhầm request hợp lệ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-web-attacks-trust-boundaries.svg",
+      caption: "IDOR, XSS, SSRF và deserialization nằm ở bốn chỗ khác nhau nơi app tin dữ liệu từ ngoài mà không kiểm.",
+      source: "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+    },
+  ],
   table: {
     head: ["Lỗ hổng", "Nhóm OWASP 2025", "Chặn chính"],
     rows: [

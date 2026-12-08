@@ -14,7 +14,36 @@ BK.topic({
     idea: "Map file vào bộ nhớ, để kernel nạp trang khi bị chạm và giữ trang trong page cache.",
     tradeoff: "App mất quyền quyết định lúc nào chờ đĩa và lúc nào dữ liệu được ghi xuống.",
   },
+  diagrams: [
+    {
+      src: "content/svg/io-mmap-page-cache-two-paths.svg",
+      caption: "`read()` chép trang từ page cache sang buffer của app, còn mmap map thẳng trang đó vào vùng địa chỉ và ghi làm trang dirty.",
+      source: "https://man7.org/linux/man-pages/man2/mmap.2.html",
+    },
+  ],
   sections: [
+    {
+      title: "Một trang đi qua mmap",
+      flow: true,
+      points: [
+        {
+          t: "**`mmap()`** là một syscall: tạo vùng địa chỉ gắn với file, chưa nạp trang nào.",
+          why: "Sau lời gọi này, truy cập vùng nhớ không cần syscall nữa (https://man7.org/linux/man-pages/man2/mmap.2.html). Vì chưa nạp trang, `mmap` một file vài GB vẫn trả về ngay.",
+        },
+        {
+          t: "**Chạm trang lần đầu** gây page fault; kernel nạp trang vào page cache rồi map vào vùng.",
+          why: "Trang đã có trong page cache, ví dụ do `read()` trước đó, thì không phải đọc đĩa. Không có bước chép sang buffer riêng, nên tiết kiệm một bản sao so với `read()` (https://docs.kernel.org/filesystems/vfs.html).",
+        },
+        {
+          t: "**Ghi vào vùng `MAP_SHARED`** sửa thẳng trang trong page cache; trang thành dirty.",
+          why: "Process khác map cùng file thấy thay đổi ngay, vì cùng một trang (https://man7.org/linux/man-pages/man2/mmap.2.html). Dữ liệu lúc này mới nằm trong RAM, máy mất điện là mất.",
+        },
+        {
+          t: "**Ghi xuống đĩa**: flusher thread ghi dần theo ngưỡng, còn `msync(MS_SYNC)` chờ ghi xong.",
+          why: "Ngưỡng nền là `vm.dirty_background_ratio` (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html). Trên Linux từ 2.6.19, `MS_ASYNC` không làm gì, nên cần bền thì phải dùng `MS_SYNC` (https://man7.org/linux/man-pages/man2/msync.2.html).",
+        },
+      ],
+    },
     {
       title: "read() hay mmap",
       intro: "Hai đường cùng đọc từ page cache; khác ở chỗ có chép sang buffer của app và lỗi hiện ra thế nào.",

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 584" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Runtime dựng container theo sáu bước: tạo namespace, map UID, pivot_root, ghi PID vào cgroup.procs, bỏ capability và bật no_new_privs, cài seccomp rồi execve app; kết quả là process thường được bọc bởi namespace, cgroup, capabilities và seccomp trên kernel dùng chung</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="582" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Container = process thường + bốn lớp do runtime dựng</text>
+  <text class="hl" x="20" y="58">Runtime (ví dụ runc) làm lần lượt</text>
+  <rect class="box" x="20" y="70" width="250" height="44" rx="8"/>
+  <text class="cb" x="145" y="88">Tạo namespace</text>
+  <text class="codes" x="145" y="104" text-anchor="middle">clone(CLONE_NEW*)</text>
+  <circle class="n" cx="36" cy="82" r="9"/><text class="nt" x="36" y="86">1</text>
+  <path class="ln" d="M145,114 L145,126" marker-end="url(#a)"/>
+  <rect class="box" x="20" y="128" width="250" height="44" rx="8"/>
+  <text class="cb" x="145" y="146">Map UID</text>
+  <text class="codes" x="145" y="162" text-anchor="middle">ghi uid_map, gid_map</text>
+  <circle class="n" cx="36" cy="140" r="9"/><text class="nt" x="36" y="144">2</text>
+  <path class="ln" d="M145,172 L145,184" marker-end="url(#a)"/>
+  <rect class="box" x="20" y="186" width="250" height="44" rx="8"/>
+  <text class="cb" x="145" y="204">Đổi root filesystem</text>
+  <text class="codes" x="145" y="220" text-anchor="middle">pivot_root(new, old)</text>
+  <circle class="n" cx="36" cy="198" r="9"/><text class="nt" x="36" y="202">3</text>
+  <path class="ln" d="M145,230 L145,242" marker-end="url(#a)"/>
+  <rect class="box" x="20" y="244" width="250" height="44" rx="8"/>
+  <text class="cb" x="145" y="262">Gắn cgroup</text>
+  <text class="codes" x="145" y="278" text-anchor="middle">echo PID &gt; cgroup.procs</text>
+  <circle class="n" cx="36" cy="256" r="9"/><text class="nt" x="36" y="260">4</text>
+  <path class="ln" d="M145,288 L145,300" marker-end="url(#a)"/>
+  <rect class="box" x="20" y="302" width="250" height="44" rx="8"/>
+  <text class="cb" x="145" y="320">Bỏ quyền</text>
+  <text class="codes" x="145" y="336" text-anchor="middle">drop cap, no_new_privs</text>
+  <circle class="n" cx="36" cy="314" r="9"/><text class="nt" x="36" y="318">5</text>
+  <path class="ln" d="M145,346 L145,358" marker-end="url(#a)"/>
+  <rect class="box" x="20" y="360" width="250" height="44" rx="8"/>
+  <text class="cb" x="145" y="378">Cài seccomp, chạy app</text>
+  <text class="codes" x="145" y="394" text-anchor="middle">seccomp() rồi execve()</text>
+  <circle class="n" cx="36" cy="372" r="9"/><text class="nt" x="36" y="376">6</text>
+  <rect class="k" x="300" y="44" width="440" height="380" rx="12"/>
+  <text class="hl" x="314" y="64">Kernel dùng chung (container không có kernel riêng)</text>
+  <rect class="red" x="316" y="76" width="408" height="336" rx="10"/>
+  <circle class="n" cx="330" cy="91" r="9"/><text class="nt" x="330" y="95">6</text>
+  <text class="hl" x="350" y="95">seccomp: được gọi syscall nào</text>
+  <rect class="ext" x="332" y="104" width="376" height="300" rx="10"/>
+  <circle class="n" cx="346" cy="119" r="9"/><text class="nt" x="346" y="123">5</text>
+  <text class="hl" x="366" y="123">capabilities: root được làm gì</text>
+  <rect class="srv" x="348" y="132" width="344" height="264" rx="10"/>
+  <circle class="n" cx="362" cy="147" r="9"/><text class="nt" x="362" y="151">4</text>
+  <text class="hl" x="382" y="151">cgroup v2: dùng bao nhiêu CPU, RAM</text>
+  <rect class="app" x="364" y="160" width="312" height="228" rx="10"/>
+  <circle class="n" cx="378" cy="175" r="9"/><text class="nt" x="378" y="179">1</text>
+  <circle class="n" cx="398" cy="175" r="9"/><text class="nt" x="398" y="179">2</text>
+  <text class="hl" x="418" y="179">namespace: thấy gì (PID, mount, net…)</text>
+  <rect class="box" x="380" y="188" width="280" height="56" rx="8"/>
+  <text class="cb" x="520" y="212">rootfs của image</text>
+  <text class="sc" x="520" y="228">mount namespace mới, đã gỡ mount cũ</text>
+  <circle class="n" cx="394" cy="202" r="9"/><text class="nt" x="394" y="206">3</text>
+  <rect class="box" x="380" y="256" width="280" height="116" rx="8"/>
+  <text class="cb" x="520" y="294">Process app (PID 1 bên trong)</text>
+  <text class="sc" x="520" y="310">UID 0 trong user namespace</text>
+  <text class="sc" x="520" y="326">= UID thường ở namespace cha</text>
+  <text class="sc" x="520" y="342">filter seccomp kế thừa qua fork, execve</text>
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">clone hoặc unshare với cờ CLONE_NEW* tạo namespace mới; cần CAP_SYS_ADMIN, trừ user namespace.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">Ghi uid_map, gid_map: root bên trong ứng với user thường bên ngoài (khi bật user namespace).</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">pivot_root sang thư mục image trong mount namespace mới, gỡ mount cũ để không còn đường về host.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">4</text>
+  <text class="lg" x="42" y="530">Ghi PID vào cgroup.procs; mọi process con sinh ra sau đó nằm cùng cgroup và chịu chung trần.</text>
+  <circle class="n" cx="28" cy="546" r="8"/><text class="nt" x="28" y="550">5</text>
+  <text class="lg" x="42" y="550">Bỏ capability khỏi tập permitted (không lấy lại được) và bật no_new_privs.</text>
+  <circle class="n" cx="28" cy="566" r="8"/><text class="nt" x="28" y="570">6</text>
+  <text class="lg" x="42" y="570">Cài seccomp ở bước cuối rồi execve app; cài sớm hơn thì filter có thể chặn syscall runtime cần.</text>
+</svg>

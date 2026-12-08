@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi thứ đó là rule gắn vào vài hook cố định trên đường gói đi qua kernel, dựa trên bảng conntrack.",
     tradeoff: "Rule iptables duyệt tuần tự và conntrack tốn bộ nhớ mỗi kết nối; tải rất lớn phải chuyển sang set, map hoặc XDP.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-netfilter-hooks.svg",
+      caption: "Gói vào qua prerouting, routing chọn input hay forward, và mọi gói đi ra, kể cả gói do process tạo qua output, đều qua postrouting.",
+      source: "https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks",
+    },
+  ],
   sections: [
     {
       title: "Gói đi qua các hook theo thứ tự",

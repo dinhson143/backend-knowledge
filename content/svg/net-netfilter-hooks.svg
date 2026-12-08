@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 544" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của gói qua netfilter: driver nhận gói và XDP chạy trước khi cấp sk_buff, prerouting ghép fragment, conntrack gán trạng thái rồi DNAT, routing chọn input cho gói tới máy này hoặc forward cho gói đi tiếp, chain filter accept hoặc drop, gói do process tạo đi qua output, cuối cùng postrouting làm SNAT hoặc masquerade rồi gói ra card mạng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="542" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Năm hook netfilter trên đường gói đi qua kernel Linux</text>
+  <rect class="ext" x="16" y="70" width="120" height="66" rx="8"/>
+  <text class="cb" x="76" y="99">Driver</text>
+  <text class="sc" x="76" y="115">XDP chạy ở đây</text>
+  <rect class="k" x="176" y="56" width="170" height="94" rx="8"/>
+  <text class="cb" x="261" y="83">prerouting</text>
+  <text class="sc" x="261" y="99">defrag  -400</text>
+  <text class="sc" x="261" y="115">conntrack  -200</text>
+  <text class="sc" x="261" y="131">nat: DNAT</text>
+  <rect class="box" x="386" y="70" width="110" height="66" rx="8"/>
+  <text class="cb" x="441" y="99">Routing</text>
+  <text class="sc" x="441" y="115">đích ở đâu?</text>
+  <rect class="k" x="546" y="56" width="198" height="94" rx="8"/>
+  <text class="cb" x="645" y="91">forward</text>
+  <text class="sc" x="645" y="107">filter: accept/drop</text>
+  <text class="sc" x="645" y="123">cần ip_forward = 1</text>
+  <rect class="k" x="376" y="196" width="140" height="70" rx="8"/>
+  <text class="cb" x="446" y="227">input</text>
+  <text class="sc" x="446" y="243">filter: accept/drop</text>
+  <rect class="app" x="386" y="316" width="170" height="64" rx="8"/>
+  <text class="cb" x="471" y="344">Process trong máy</text>
+  <text class="sc" x="471" y="360">socket nhận / gửi</text>
+  <rect class="k" x="176" y="316" width="170" height="64" rx="8"/>
+  <text class="cb" x="261" y="344">output</text>
+  <text class="sc" x="261" y="360">gói do máy tạo</text>
+  <rect class="k" x="576" y="210" width="168" height="94" rx="8"/>
+  <text class="cb" x="660" y="245">postrouting</text>
+  <text class="sc" x="660" y="261">nat: SNAT, masquerade</text>
+  <text class="sc" x="660" y="277">rồi ra card mạng</text>
+  <path class="ln" d="M136,103 L176,103" marker-end="url(#a)"/>
+  <circle class="n" cx="156" cy="88" r="9"/><text class="nt" x="156" y="92">1</text>
+  <path class="ln" d="M346,103 L386,103" marker-end="url(#a)"/>
+  <circle class="n" cx="366" cy="88" r="9"/><text class="nt" x="366" y="92">2</text>
+  <path class="ln" d="M496,103 L546,103" marker-end="url(#a)"/>
+  <text class="s" x="521" y="126">máy khác</text>
+  <circle class="n" cx="521" cy="88" r="9"/><text class="nt" x="521" y="92">3</text>
+  <path class="ln" d="M441,136 L441,196" marker-end="url(#a)"/>
+  <text class="s" x="436" y="170" text-anchor="end">cho máy này</text>
+  <circle class="n" cx="456" cy="166" r="9"/><text class="nt" x="456" y="170">4</text>
+  <path class="ln" d="M446,266 L446,316" marker-end="url(#a)"/>
+  <path class="ln" d="M386,348 L346,348" marker-end="url(#a)"/>
+  <path class="ln" d="M261,380 L261,404 L660,404 L660,304" marker-end="url(#a)"/>
+  <path class="ln" d="M660,150 L660,210" marker-end="url(#a)"/>
+  <circle class="n" cx="677" cy="180" r="9"/><text class="nt" x="677" y="184">5</text>
+  <line x1="20" y1="426" x2="740" y2="426" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Driver nhận gói; XDP (nếu có) chạy trước khi kernel cấp sk_buff, sớm nhất có thể.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">2</text>
+  <text class="lg" x="42" y="470">prerouting theo priority tăng dần: ghép fragment, conntrack gán trạng thái, rồi DNAT.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">3</text>
+  <text class="lg" x="42" y="490">Routing quyết định: gói cho máy khác sang forward, cần bật ip_forward.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">4</text>
+  <text class="lg" x="42" y="510">Gói cho máy này qua input; chain filter accept hay drop trước khi tới socket.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">5</text>
+  <text class="lg" x="42" y="530">Gói forward hoặc do process tạo (qua output) tới postrouting: SNAT rồi ra card mạng.</text>
+</svg>

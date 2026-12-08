@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Luồng SAML SP-initiated Web Browser SSO: SP redirect trình duyệt tới IdP kèm AuthnRequest và RelayState, IdP xác thực user bằng session sẵn có hoặc mật khẩu và MFA, IdP trả form tự submit POST Response có chữ ký XML tới ACS của SP qua trình duyệt, ACS kiểm chữ ký bằng chứng chỉ trong metadata, Destination, Audience, InResponseTo, thời hạn và replay, rồi SP tạo session riêng bằng cookie của mình</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">SAML SSO: assertion có chữ ký đi qua trình duyệt, ACS kiểm rồi tạo session</text>
+  <rect class="srv" x="50" y="50" width="120" height="34" rx="8"/>
+  <text class="cb" x="110" y="71">App (SP)</text>
+  <line x1="110" y1="84" x2="110" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="app" x="320" y="50" width="120" height="34" rx="8"/>
+  <text class="cb" x="380" y="71">Trình duyệt</text>
+  <line x1="380" y1="84" x2="380" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="k" x="585" y="50" width="130" height="34" rx="8"/>
+  <text class="cb" x="650" y="71">IdP công ty</text>
+  <line x1="650" y1="84" x2="650" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <path class="ln" d="M112,110 L377,110" marker-end="url(#a)"/>
+  <text class="s" x="245" y="104" text-anchor="middle">302: AuthnRequest (ID=req7), RelayState</text>
+  <circle class="n" cx="96" cy="97" r="9"/><text class="nt" x="96" y="101">1</text>
+  <path class="ln" d="M382,142 L647,142" marker-end="url(#a)"/>
+  <text class="s" x="515" y="136" text-anchor="middle">theo redirect tới IdP</text>
+  <rect class="k" x="560" y="164" width="184" height="44" rx="8"/>
+  <text class="cb" x="652" y="190">session IdP hoặc MFA</text>
+  <circle class="n" cx="544" cy="186" r="9"/><text class="nt" x="544" y="190">2</text>
+  <path class="ln dash" d="M648,240 L383,240" marker-end="url(#a)"/>
+  <text class="s" x="515" y="234" text-anchor="middle">form tự submit: Response ký XML</text>
+  <circle class="n" cx="664" cy="227" r="9"/><text class="nt" x="664" y="231">3</text>
+  <path class="ln" d="M378,276 L113,276" marker-end="url(#a)"/>
+  <text class="s" x="245" y="270" text-anchor="middle">POST /saml/acs</text>
+  <rect class="srv" x="24" y="296" width="300" height="84" rx="8"/>
+  <text class="cb" x="174" y="318">ACS kiểm</text>
+  <text class="sc" x="174" y="334">chữ ký (cert từ metadata), Destination,</text>
+  <text class="sc" x="174" y="350">Audience, InResponseTo = req7,</text>
+  <text class="sc" x="174" y="366">thời hạn, chưa từng dùng</text>
+  <circle class="n" cx="340" cy="338" r="9"/><text class="nt" x="340" y="342">4</text>
+  <path class="lg2 dash" d="M112,420 L377,420" marker-end="url(#g)"/>
+  <text class="good" x="245" y="414" text-anchor="middle">Set-Cookie: session của SP</text>
+  <circle class="n" cx="96" cy="407" r="9"/><text class="nt" x="96" y="411">5</text>
+  <line x1="20" y1="462" x2="740" y2="462" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">1</text>
+  <text class="lg" x="42" y="486">SP redirect tới IdP kèm AuthnRequest, lưu ID của request để đối chiếu InResponseTo.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">2</text>
+  <text class="lg" x="42" y="506">IdP xác thực user: dùng session sẵn có hoặc hỏi mật khẩu và MFA theo chính sách của khách.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">3</text>
+  <text class="lg" x="42" y="526">IdP trả form tự submit, trình duyệt POST Response có chữ ký XML tới ACS của SP.</text>
+  <circle class="n" cx="28" cy="542" r="8"/><text class="nt" x="28" y="546">4</text>
+  <text class="lg" x="42" y="546">ACS kiểm chữ ký bằng chứng chỉ cố định từ metadata và các điều kiện đích, audience, hạn, replay.</text>
+  <circle class="n" cx="28" cy="562" r="8"/><text class="nt" x="28" y="566">5</text>
+  <text class="lg" x="42" y="566">SP tạo session riêng; từ đây request dùng cookie của SP, không gửi lại assertion.</text>
+</svg>

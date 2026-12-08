@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dùng trang lớn hơn để TLB phủ được nhiều bộ nhớ hơn với cùng số mục.",
     tradeoff: "Trang lớn tốn bộ nhớ khi dùng thưa, khó cấp khi RAM phân mảnh, và làm copy-on-write sau `fork` đắt hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-huge-pages-tlb-cow.svg",
+      caption: "Một mục TLB phủ 2 MB thay vì 4 KB, nhưng sau khi Redis fork thì mỗi trang bị ghi phải chép nguyên 2 MB.",
+      source: "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "hugetlbfs (explicit)", "THP (transparent)"],
     rows: [

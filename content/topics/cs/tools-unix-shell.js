@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghép lệnh có sẵn: cắt cột, sort, đếm trùng, sort lại, lấy đầu danh sách.",
     tradeoff: "Một dòng lệnh dài nhanh để viết nhưng khó đọc; việc lặp lại nên thành script có test.",
   },
+  diagrams: [
+    {
+      src: "content/svg/tools-unix-shell-pipeline.svg",
+      caption: "Năm process nối nhau bằng pipe chạy cùng lúc, mỗi bước biến đổi luồng dòng, và `head` thoát sớm làm bên ghi nhận `SIGPIPE`.",
+      source: "https://man7.org/linux/man-pages/man7/pipe.7.html",
+    },
+  ],
   table: {
     head: ["Tool", "Làm gì", "Ví dụ"],
     rows: [
@@ -49,6 +56,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một pipeline chạy thế nào",
+      flow: true,
+      points: [
+        {
+          t: "**Shell tạo pipe** và fork mỗi lệnh thành một process, nối stdout lệnh trước vào stdin lệnh sau.",
+          why: "Mỗi lệnh trong pipeline nhiều lệnh chạy trong subshell riêng (https://www.gnu.org/software/bash/manual/html_node/Pipelines.html). Các process chạy cùng lúc, nên dữ liệu chảy qua mà không cần file trung gian.",
+        },
+        {
+          t: "**Kernel đệm giữa hai lệnh**: pipe đầy thì bên ghi chờ, rỗng thì bên đọc chờ.",
+          why: "Từ Linux 2.6.11 pipe chứa 65.536 byte trên máy trang 4 KB (https://man7.org/linux/man-pages/man7/pipe.7.html). Nhờ chặn khi đầy, lệnh nhanh không làm tràn RAM khi lệnh sau chậm.",
+        },
+        {
+          t: "**`sort` đưa dòng trùng lại cạnh nhau**, rồi `uniq -c` mới đếm đúng.",
+          why: "`uniq -c` chỉ gộp dòng trùng liền nhau, nên bỏ `sort` thì cùng một IP bị đếm thành nhiều dòng. `sort` phải đọc hết input mới in được dòng đầu.",
+        },
+        {
+          t: "**`head -n 2` thoát sớm**; lệnh trước ghi tiếp thì nhận `SIGPIPE` và dừng.",
+          why: "Mọi đầu đọc đã đóng thì `write` nhận `SIGPIPE` (https://man7.org/linux/man-pages/man7/pipe.7.html). Vì vậy `... | head` trên file vài GB dừng ngay khi đủ dòng, không đọc hết file.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: top IP trong access log (bash, GNU coreutils)",
       code: {

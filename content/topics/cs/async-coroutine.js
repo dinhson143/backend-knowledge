@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi URL một coroutine viết tuần tự; ở mỗi `await` nó nhả thread cho cái khác.",
     tradeoff: "Đoạn không có `await` chặn mọi coroutine khác, và `async` lan lên cả chuỗi gọi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-coroutine-suspend-resume.svg",
+      caption: "Coroutine A dừng ở `await`, để frame trên heap và trả thread cho B, rồi chạy tiếp đúng chỗ cũ khi socket có dữ liệu.",
+      source: "https://peps.python.org/pep-0492/",
+    },
+  ],
   table: {
     head: ["", "OS thread", "Coroutine (async/await)", "Goroutine / virtual thread"],
     rows: [
@@ -58,6 +65,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Suspend và resume trên một loop",
+      flow: true,
+      points: [
+        {
+          t: "**Loop chạy coroutine A** như hàm thường tới `await` đầu tiên.",
+          why: "Từ đầu hàm tới `await` không có chỗ nào nhường, nên đoạn này chạy liền một mạch. Đoạn tính nặng ở đây chặn mọi coroutine khác.",
+        },
+        {
+          t: "**`await` việc chưa xong**: A đăng ký chờ rồi trả quyền về loop; trạng thái nằm trong frame trên heap.",
+          why: "`await` tạm dừng coroutine tới khi awaitable xong (https://peps.python.org/pep-0492/). Không cần stack OS thread đứng giữ, nên một thread giữ được hàng nghìn coroutine đang chờ.",
+        },
+        {
+          t: "**Loop chạy coroutine B** trên cùng thread, không vào kernel để đổi việc.",
+          why: "Đổi việc chỉ là gọi tiếp một đối tượng khác trong user space. Phần đắt của context switch là vào kernel và làm nguội cache, coroutine bỏ được phần vào kernel.",
+        },
+        {
+          t: "**Socket có dữ liệu**: loop chạy tiếp A ngay sau `await`, biến cục bộ còn nguyên.",
+          why: "Loop biết socket sẵn sàng qua cơ chế như `epoll`. Giữa hai lần chạy, coroutine khác có thể đã đổi dữ liệu chung, nên vẫn có race qua `await`.",
+        },
+      ],
+    },
     {
       title: "Coroutine trong các ngôn ngữ",
       table: {

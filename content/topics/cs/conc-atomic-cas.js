@@ -14,6 +14,13 @@ BK.topic({
     idea: "Biến đơn lẻ đổi bằng atomic; cấu trúc lock-free phức tạp thì dùng của thư viện chuẩn.",
     tradeoff: "CAS chỉ bảo vệ **một** biến, và contention cao thì vòng thử lại đốt CPU.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-atomic-cas-loop-aba.svg",
+      caption: "Thread thua CAS chỉ đọc lại rồi thử tiếp, còn ABA cho thấy CAS chỉ so giá trị nên cần thêm version.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html",
+    },
+  ],
   table: {
     head: ["Ngôn ngữ", "Atomic có sẵn", "Ghi chú"],
     rows: [
@@ -59,6 +66,28 @@ BK.topic({
     "**Atomic còn bảo đảm visibility**: thread khác thấy giá trị mới đúng thứ tự, biến thường thì không. Chi tiết ở `conc-memory-model`.",
   ],
   sections: [
+    {
+      title: "Một vòng CAS",
+      flow: true,
+      points: [
+        {
+          t: "**Đọc** giá trị hiện tại của ô nhớ; nhiều thread có thể cùng đọc 5.",
+          why: "Đọc không khoá gì, nên không ai phải chờ. Giá trị đọc được có thể cũ ngay sau đó, và vòng CAS chấp nhận điều này.",
+        },
+        {
+          t: "**Tính** giá trị mới từ giá trị đã đọc, ví dụ 5 + 1 = 6.",
+          why: "Hàm tính có thể chạy lại nhiều lần khi CAS thua, nên không được có side effect như gửi email (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html).",
+        },
+        {
+          t: "**CAS(5 → 6)** ghi chỉ khi ô nhớ còn là 5; so và ghi là một bước.",
+          why: "Vì không có khe giữa so và ghi, lỗi check-then-act biến mất (https://pkg.go.dev/sync/atomic). Thread thắng là thread CAS đầu tiên khi ô nhớ còn khớp.",
+        },
+        {
+          t: "**Thua thì đọc lại** giá trị mới, tính lại, CAS tiếp tới khi thắng.",
+          why: "Không ai ngủ chờ lock, nên luôn có ít nhất một thread tiến triển: đó là lock-free. Contention cao thì vòng này lặp nhiều lần và đốt CPU; khi đó `LongAdder` chia ô sẽ tốt hơn.",
+        },
+      ],
+    },
     {
       title: "Chọn công cụ",
       table: {

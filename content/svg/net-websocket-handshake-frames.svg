@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời một kết nối WebSocket: client gửi GET với Upgrade websocket và Sec-WebSocket-Key, server kiểm Origin và danh tính, trả 101 Switching Protocols kèm Sec-WebSocket-Accept, hai bên gửi frame text, binary, ping và pong theo cả hai chiều, rồi một bên gửi close frame mã 1001, bên kia gửi lại close và server đóng TCP</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Một request HTTP Upgrade mở đường cho frame hai chiều trên cùng TCP</text>
+  <rect class="app" x="90" y="50" width="120" height="34" rx="8"/>
+  <text class="cb" x="150" y="71">Trình duyệt</text>
+  <line x1="150" y1="84" x2="150" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="srv" x="515" y="50" width="150" height="34" rx="8"/>
+  <text class="cb" x="590" y="71">Server wss://chat</text>
+  <line x1="590" y1="84" x2="590" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <path class="ln" d="M152,112 L587,112" marker-end="url(#a)"/>
+  <text class="s" x="370" y="106" text-anchor="middle">GET /chat  Upgrade: websocket, Sec-WebSocket-Key, Origin</text>
+  <circle class="n" cx="136" cy="99" r="9"/><text class="nt" x="136" y="103">1</text>
+  <rect class="k" x="600" y="136" width="140" height="40" rx="8"/>
+  <text class="cb" x="670" y="160">kiểm Origin</text>
+  <circle class="n" cx="586" cy="156" r="9"/><text class="nt" x="586" y="160">2</text>
+  <path class="lg2 dash" d="M588,206 L153,206" marker-end="url(#g)"/>
+  <text class="good" x="370" y="200" text-anchor="middle">101 Switching Protocols, Sec-WebSocket-Accept</text>
+  <circle class="n" cx="604" cy="193" r="9"/><text class="nt" x="604" y="197">3</text>
+  <path class="ln" d="M152,258 L587,258" marker-end="url(#a)"/>
+  <text class="s" x="370" y="252" text-anchor="middle">frame text (client luôn mask)</text>
+  <circle class="n" cx="136" cy="245" r="9"/><text class="nt" x="136" y="249">4</text>
+  <path class="ln dash" d="M588,290 L153,290" marker-end="url(#a)"/>
+  <text class="s" x="370" y="284" text-anchor="middle">frame text: tin mới (server đẩy)</text>
+  <path class="lo dash" d="M588,322 L153,322" marker-end="url(#o)"/>
+  <text class="s" x="370" y="316" text-anchor="middle">ping</text>
+  <path class="lo" d="M152,348 L587,348" marker-end="url(#o)"/>
+  <text class="s" x="370" y="342" text-anchor="middle">pong (cùng payload)</text>
+  <path class="lr" d="M588,396 L153,396" marker-end="url(#r)"/>
+  <text class="bad" x="370" y="390" text-anchor="middle">close 1001 (deploy, going away)</text>
+  <circle class="n" cx="604" cy="383" r="9"/><text class="nt" x="604" y="387">5</text>
+  <path class="lr" d="M152,426 L587,426" marker-end="url(#r)"/>
+  <text class="s" x="370" y="420" text-anchor="middle">close (gửi lại), server đóng TCP</text>
+  <line x1="20" y1="462" x2="740" y2="462" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">1</text>
+  <text class="lg" x="42" y="486">Client gửi GET kèm Upgrade: websocket, Connection: Upgrade, key ngẫu nhiên và Origin.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">2</text>
+  <text class="lg" x="42" y="506">Server kiểm Origin theo allowlist và danh tính; sai thì trả lỗi HTTP như 403.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">3</text>
+  <text class="lg" x="42" y="526">Server trả 101; Accept = base64(SHA-1(key + GUID)) chứng minh server hiểu WebSocket.</text>
+  <circle class="n" cx="28" cy="542" r="8"/><text class="nt" x="28" y="546">4</text>
+  <text class="lg" x="42" y="546">Cùng TCP giờ chở frame hai chiều; ping phải được trả pong, giữ kết nối qua proxy.</text>
+  <circle class="n" cx="28" cy="562" r="8"/><text class="nt" x="28" y="566">5</text>
+  <text class="lg" x="42" y="566">Một bên gửi close kèm mã; bên kia gửi lại close, rồi server đóng TCP.</text>
+</svg>

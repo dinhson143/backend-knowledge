@@ -14,6 +14,13 @@ BK.topic({
     idea: "Livelock phá bằng jitter, starvation bằng fair lock/FIFO, priority inversion bằng priority inheritance.",
     tradeoff: "Fair lock chậm hơn rõ dưới tải, jitter làm latency dao động.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-livelock-starvation-timelines.svg",
+      caption: "Hai thread thử lại cùng nhịp nên không ai xong, còn H chờ lock của L trong khi M chiếm CPU cho tới khi L được mượn ưu tiên của H.",
+      source: "https://docs.kernel.org/locking/rt-mutex.html",
+    },
+  ],
   table: {
     head: ["Lỗi", "CPU", "Trạng thái thread", "Dấu hiệu", "Cách phá"],
     rows: [
@@ -63,6 +70,30 @@ BK.topic({
     {
       t: "**Mars Pathfinder (1997)**: task thấp giữ mutex bus, task cao chờ, task trung bình chiếm CPU, watchdog reset hệ thống. Sửa bằng bật priority inheritance.",
       why: "Nguồn thứ cấp (https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html). Backend gặp dạng tương tự: job nền bị throttle CPU giữ lock mà request quan trọng cần.",
+    },
+  ],
+  sections: [
+    {
+      title: "Priority inversion diễn ra thế nào",
+      flow: true,
+      points: [
+        {
+          t: "**L (ưu tiên thấp)** lấy lock trước và đang chạy đoạn găng.",
+          why: "Lock không biết thread nào quan trọng; ai tới trước thì giữ. Tới đây chưa có gì sai.",
+        },
+        {
+          t: "**H (ưu tiên cao)** tới, cần cùng lock nên phải chờ L nhả.",
+          why: "Chờ ngắn thì không sao, vì đoạn găng của L thường ngắn. Vấn đề chỉ xuất hiện khi L không được chạy tiếp.",
+        },
+        {
+          t: "**M (ưu tiên trung bình)** không cần lock nhưng hơn L, nên chiếm CPU; H chờ theo M.",
+          why: "Scheduler chạy thread ưu tiên cao nhất đang sẵn sàng, mà H đang chặn nên đó là M. L không chạy thì không nhả lock, nên H thực chất bị M chặn, dù M kém ưu tiên hơn H.",
+        },
+        {
+          t: "**Priority inheritance**: L tạm mang ưu tiên của H, chạy xong đoạn găng, nhả lock cho H.",
+          why: "Linux rt-mutex nâng ưu tiên của chủ lock lên bằng thread cao nhất đang chờ (https://docs.kernel.org/locking/rt-mutex.html). POSIX có `PTHREAD_PRIO_INHERIT` cho mutex. Mars Pathfinder năm 1997 bị watchdog reset vì đúng kịch bản này.",
+        },
+      ],
     },
   ],
   tips: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Authorization server ghi thumbprint khoá của client vào token; resource server bắt mỗi request chứng minh giữ khoá đó.",
     tradeoff: "Client phải quản lý khoá, resource server phải kiểm thêm, và DPoP cần chống replay proof.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-sender-constrained-tokens-dpop.svg",
+      caption: "Token mang thumbprint khoá của client trong `cnf.jkt`, nên mỗi request phải kèm proof ký bằng private key và kẻ chỉ trộm token bị từ chối.",
+      source: "https://www.rfc-editor.org/rfc/rfc9449",
+    },
+  ],
   sections: [
     {
       title: "DPoP từ lúc xin token tới lúc gọi API",

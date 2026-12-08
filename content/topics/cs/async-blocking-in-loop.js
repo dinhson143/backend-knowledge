@@ -14,6 +14,13 @@ BK.topic({
     idea: "Loop chỉ điều phối; việc chiếm thread đẩy ra pool hoặc job queue rồi `await` kết quả.",
     tradeoff: "Pool có giới hạn, process pool phải serialize dữ liệu, việc vài giây trở lên nên ra job queue.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-blocking-in-loop-offload.svg",
+      caption: "Tạo PDF 400 ms ngay trên loop bắt request B, C chờ cả khối, còn đẩy sang process pool rồi `await` thì loop rảnh để chạy B, C ngay.",
+      source: "https://docs.python.org/3/library/asyncio-dev.html",
+    },
+  ],
   table: {
     head: ["Kiểu việc chặn", "Ví dụ", "Đưa đi đâu"],
     rows: [
@@ -58,6 +65,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Đẩy việc nặng ra khỏi loop",
+      flow: true,
+      points: [
+        {
+          t: "**Handler gặp việc nặng** thì gửi sang pool bằng `run_in_executor` hoặc `to_thread`, nhận một Future.",
+          why: "Việc CPU-bound đi process pool, vì thread chạy Python thuần vẫn tranh GIL với loop. Lời gọi I/O đồng bộ thì `asyncio.to_thread` là đủ (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread).",
+        },
+        {
+          t: "**Pool chạy việc** trên thread hoặc process khác; loop không bị giữ.",
+          why: "Một hàm CPU mất 1 giây trên loop làm mọi Task và I/O khác trễ 1 giây (https://docs.python.org/3/library/asyncio-dev.html). Pool có giới hạn cỡ, nên việc vài giây trở lên nên ra job queue riêng.",
+        },
+        {
+          t: "**Handler `await` Future** và nhường loop; request khác chạy ngay.",
+          why: "Loop là cooperative: chỉ đổi việc ở `await`. Nhờ `await` này mà request B, C không phải chờ khối 400 ms.",
+        },
+        {
+          t: "**Pool xong** thì Future có kết quả; loop chạy tiếp handler ngay sau `await`.",
+          why: "Kết quả quay về loop qua cơ chế thread-safe của asyncio, không gọi thẳng API asyncio từ thread khác. Tổng thời gian của A không đổi; thứ đổi là không ai khác phải chờ A.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: đo độ trễ của loop khi chặn, khi dùng to_thread, khi dùng process pool",
       code: {

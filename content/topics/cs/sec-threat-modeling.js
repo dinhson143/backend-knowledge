@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi bốn câu: đang làm gì, cái gì có thể hỏng, làm gì với nó, đã đủ tốt chưa.",
     tradeoff: "Liệt kê đủ mọi mối đe doạ tốn thời gian, nên xếp ưu tiên theo tác động.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-threat-modeling-upload-dfd.svg",
+      caption: "Sơ đồ luồng dữ liệu của API upload có hai trust boundary, mỗi mũi tên được hỏi qua sáu loại STRIDE.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["STRIDE", "Vi phạm", "Ví dụ với API upload"],
     rows: [
@@ -42,6 +49,30 @@ BK.topic({
     {
       t: "**Bốn cách xử lý đe doạ**: mitigate (giảm), eliminate (bỏ tính năng), transfer (chuyển trách nhiệm cho bên khác), accept (chấp nhận, ghi lý do).",
       why: "OWASP liệt kê bốn lựa chọn này cho câu hỏi \"sẽ làm gì với nó\" (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html). Transfer không làm rủi ro nhỏ đi; vẫn phải ghi ai giữ phần rủi ro còn lại.",
+    },
+  ],
+  sections: [
+    {
+      title: "Bốn câu hỏi trên một sơ đồ",
+      flow: true,
+      points: [
+        {
+          t: "**Đang làm gì**: vẽ external entity, process, kho dữ liệu và luồng giữa chúng.",
+          why: "Sơ đồ luồng dữ liệu là đầu vào cho mọi bước sau; thiếu một luồng là bỏ sót mọi đe doạ trên luồng đó (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Gạch trust boundary** ở chỗ mức tin cậy đổi.",
+          why: "Internet vào gateway, service vào kho dữ liệu là ví dụ. Đây thường là điểm tấn công, nên xác thực, validate, mã hoá đặt tại đó.",
+        },
+        {
+          t: "**Cái gì có thể sai**: hỏi từng mũi tên qua sáu loại STRIDE.",
+          why: "Đi theo mũi tên thay vì theo thành phần giúp không sót luồng. Ví dụ: token giả là Spoofing, thiếu log ai tải là Repudiation.",
+        },
+        {
+          t: "**Làm gì với nó**: mitigate, eliminate, transfer hoặc accept, rồi kiểm lại.",
+          why: "Câu cuối \"đã đủ tốt chưa\" buộc kiểm biện pháp có thật sự chặn đe doạ đã nêu. Accept phải ghi lý do và ai giữ rủi ro còn lại.",
+        },
+      ],
     },
   ],
   tips: [

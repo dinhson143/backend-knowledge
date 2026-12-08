@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời một session AAL2 trong một ngày: đăng nhập lúc 08:00 cấp id mới A, mỗi request kiểm idle timeout 1 giờ và absolute timeout 24 giờ rồi cập nhật giờ hoạt động cuối, đổi mật khẩu lúc 10:00 cấp id mới B và id A hết hiệu lực, chuyển tiền lúc 11:00 hỏi lại MFA, logout lúc 12:00 xoá bản ghi ở server nên chép id B cũng không dùng được; nếu không logout thì phiên kết thúc khi im lặng quá 1 giờ hoặc chậm nhất 08:00 hôm sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Một session AAL2: server kiểm idle 1 giờ, absolute 24 giờ ở mỗi request</text>
+  <line x1="40" y1="150" x2="720" y2="150" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <line x1="60" y1="144" x2="60" y2="156" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="s" x="60" y="174" text-anchor="middle">08:00</text>
+  <line x1="200" y1="144" x2="200" y2="156" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="s" x="200" y="174" text-anchor="middle">09:00</text>
+  <line x1="340" y1="144" x2="340" y2="156" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="s" x="340" y="174" text-anchor="middle">10:00</text>
+  <line x1="480" y1="144" x2="480" y2="156" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="s" x="480" y="174" text-anchor="middle">11:00</text>
+  <line x1="620" y1="144" x2="620" y2="156" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="s" x="620" y="174" text-anchor="middle">12:00</text>
+  <rect class="app" x="10" y="60" width="100" height="56" rx="8"/>
+  <text class="cb" x="60" y="84">Đăng nhập</text>
+  <text class="sc" x="60" y="100">id A mới</text>
+  <circle class="n" cx="10" cy="60" r="9"/><text class="nt" x="10" y="64">1</text>
+  <rect class="k" x="112.00000000000006" y="138" width="8" height="18" rx="2"/>
+  <rect class="k" x="168.0000000000001" y="138" width="8" height="18" rx="2"/>
+  <rect class="k" x="238.0000000000001" y="138" width="8" height="18" rx="2"/>
+  <rect class="k" x="293.9999999999999" y="138" width="8" height="18" rx="2"/>
+  <text class="s" x="206" y="128" text-anchor="middle">request: kiểm 2 timeout</text>
+  <circle class="n" cx="116" cy="124" r="9"/><text class="nt" x="116" y="128">2</text>
+  <rect class="k" x="280" y="60" width="120" height="56" rx="8"/>
+  <text class="cb" x="340" y="84">Đổi mật khẩu</text>
+  <text class="sc" x="340" y="100">cấp id B, A chết</text>
+  <circle class="n" cx="280" cy="60" r="9"/><text class="nt" x="280" y="64">3</text>
+  <rect class="srv" x="420" y="60" width="120" height="56" rx="8"/>
+  <text class="cb" x="480" y="84">Chuyển tiền</text>
+  <text class="sc" x="480" y="100">hỏi lại MFA</text>
+  <circle class="n" cx="420" cy="60" r="9"/><text class="nt" x="420" y="64">4</text>
+  <rect class="red" x="564" y="60" width="112" height="56" rx="8"/>
+  <text class="cb" x="620" y="84">Logout</text>
+  <text class="sc" x="620" y="100">xoá ở server</text>
+  <circle class="n" cx="564" cy="60" r="9"/><text class="nt" x="564" y="64">5</text>
+  <path class="ln" d="M340,116 L340,144" marker-end="url(#a)"/>
+  <path class="ln" d="M480,116 L480,144" marker-end="url(#a)"/>
+  <path class="ln" d="M620,116 L620,144" marker-end="url(#a)"/>
+  <path class="ln" d="M60,116 L60,144" marker-end="url(#a)"/>
+  <rect class="grp" x="16" y="200" width="728" height="110" rx="12"/>
+  <text class="hl" x="28" y="220">Không logout thì phiên vẫn phải chết</text>
+  <rect class="box" x="32" y="232" width="340" height="60" rx="8"/>
+  <text class="cb" x="202" y="258">Idle timeout</text>
+  <text class="sc" x="202" y="274">im lặng quá 1 giờ → kết thúc</text>
+  <rect class="box" x="388" y="232" width="340" height="60" rx="8"/>
+  <text class="cb" x="558" y="258">Absolute timeout</text>
+  <text class="sc" x="558" y="274">08:00 hôm sau, request đều cũng không gia hạn</text>
+  <line x1="20" y1="332" x2="740" y2="332" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">1</text>
+  <text class="lg" x="42" y="356">Đăng nhập: cấp id mới, lưu user_id, giờ tạo, giờ hoạt động cuối ở server.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">2</text>
+  <text class="lg" x="42" y="376">Mỗi request: kiểm cả idle lẫn absolute timeout, rồi cập nhật giờ hoạt động cuối.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">3</text>
+  <text class="lg" x="42" y="396">Đổi mật khẩu hay role: cấp id mới, id cũ hết hiệu lực.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">4</text>
+  <text class="lg" x="42" y="416">Hành động nhạy cảm: hỏi lại mật khẩu hoặc MFA dù phiên còn hạn.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">5</text>
+  <text class="lg" x="42" y="436">Logout: xoá bản ghi ở server; id đã bị chép cũng không còn được nhận.</text>
+</svg>

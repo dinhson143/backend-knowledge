@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn method theo nghĩa; thao tác không idempotent thì thêm idempotency key.",
     tradeoff: "Phải thiết kế URL và payload theo tài nguyên, không theo hành động tuỳ ý.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-http-semantics-etag-if-match.svg",
+      caption: "Hai người cùng sửa từ ETag \"v1\": người ghi sau nhận 412 thay vì đè mất thay đổi của người ghi trước.",
+      source: "https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1",
+    },
+  ],
   table: {
     head: ["Method", "Safe", "Idempotent", "Dùng cho"],
     rows: [
@@ -70,6 +77,30 @@ BK.topic({
       ["`s-maxage=N`", "Chỉ cho shared cache, đè `max-age`"],
     ],
   },
+  sections: [
+    {
+      title: "Chống lost update bằng ETag",
+      flow: true,
+      points: [
+        {
+          t: "**Cả hai cùng GET** và nhận cùng `ETag: \"v1\"`.",
+          why: "ETag là định danh phiên bản của tài nguyên; server đổi ETag mỗi khi nội dung đổi (https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3).",
+        },
+        {
+          t: "**Người đầu PUT kèm `If-Match: \"v1\"`**: khớp, server ghi và trả ETag mới.",
+          why: "Server chỉ thực hiện method khi điều kiện `If-Match` đúng (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1). Không có điều kiện thì PUT luôn ghi đè.",
+        },
+        {
+          t: "**Người sau PUT kèm `If-Match: \"v1\"`**: không khớp, server trả **412** và không ghi.",
+          why: "Đây là optimistic locking: không khoá lúc đọc, chỉ kiểm phiên bản lúc ghi. Thiếu bước này thì người ghi sau đè mất thay đổi của người trước.",
+        },
+        {
+          t: "**Người sau GET lại** bản mới, gộp thay đổi rồi ghi với ETag mới.",
+          why: "412 là lỗi của client theo nghĩa: gửi lại y nguyên vẫn lỗi. Phải đọc lại phiên bản hiện tại trước khi thử lại.",
+        },
+      ],
+    },
+  ],
   tips: [
     "Hỏi \"PUT vs PATCH vs POST\": trả lời bằng idempotent hay không và ai được retry.",
   ],

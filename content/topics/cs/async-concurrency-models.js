@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đừng để việc đang chờ chiếm OS thread: dùng event loop, coroutine, hoặc actor.",
     tradeoff: "Event loop và coroutine chỉ đổi ở điểm chờ, nên đoạn CPU nặng chặn mọi việc khác.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-concurrency-models-where-waiting.svg",
+      caption: "Cùng ba request đang chờ I/O, bốn mô hình cất chúng ở bốn chỗ khác nhau: OS thread, closure của callback, frame coroutine trên heap, hay mailbox của actor.",
+      source: "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+    },
+  ],
   table: {
     head: ["Mô hình", "Việc đang chờ nằm ở đâu", "Ví dụ", "Điểm mạnh", "Điểm yếu"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Audit log là bản ghi riêng, có cấu trúc, chỉ thêm vào, đủ để dựng lại hành động nhạy cảm.",
     tradeoff: "Ghi nhiều tốn lưu trữ và dễ lộ dữ liệu cá nhân; ghi ít thì mù khi điều tra.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-audit-logging-hash-chain.svg",
+      caption: "Mỗi bản ghi giữ hash của bản ghi trước, nên sửa một bản ghi làm chuỗi gãy, và hash mới nhất neo ở nơi khác là chỗ phát hiện.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["Nhóm sự kiện", "Ví dụ cần ghi", "Dùng để"],
     rows: [
@@ -62,6 +69,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Ghi một bản audit không sửa được",
+      flow: true,
+      points: [
+        {
+          t: "**Ghi bản ghi có cấu trúc**: khi nào, ai, làm gì lên cái gì, kết quả, trace id.",
+          why: "Thiếu một phần thì không dựng lại được hành động khi điều tra. Bỏ hoặc che mật khẩu, token, session id trước khi ghi (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Nối chuỗi**: bản ghi giữ hash của bản ghi trước trong `prev`.",
+          why: "Sửa một bản ghi làm hash của nó đổi, nên `prev` của bản sau không còn khớp. JSON có cấu trúc cũng chặn chèn dòng giả bằng CR, LF.",
+        },
+        {
+          t: "**Gửi ngay sang kho ghi một chiều**; tài khoản ghi chỉ được thêm.",
+          why: "OWASP yêu cầu chuyển log sang phương tiện chỉ đọc sớm nhất có thể và ghi lại mọi truy cập log. Người đọc log là nhóm khác người ghi.",
+        },
+        {
+          t: "**Neo hash mới nhất** ở nơi kẻ tấn công không ghi được.",
+          why: "Ai có quyền ghi cả kho thì tính lại được cả chuỗi; chỉ khi so với neo mới phát hiện được. Cảnh báo luôn khi log ngừng chảy.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: audit log có chuỗi băm phát hiện sửa (Python)",
       code: {

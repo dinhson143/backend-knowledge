@@ -14,6 +14,13 @@ BK.topic({
     idea: "Request có deadline, mọi lời gọi con nhận cùng deadline; hết hạn hay client ngắt thì huỷ cả cây.",
     tradeoff: "Huỷ là **cooperative**, chỉ dừng ở chỗ kiểm tra tín hiệu, và không hoàn tác việc đã ghi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-cancellation-timeout-deadline-tree.svg",
+      caption: "Mỗi lớp nhận cùng một deadline và chỉ dùng phần còn lại, nên khi hết hạn hay client bỏ đi thì cả cây việc bị huỷ tới tận query DB.",
+      source: "https://grpc.io/docs/guides/deadlines/",
+    },
+  ],
   table: {
     head: ["Ngôn ngữ", "Huỷ", "Giới hạn thời gian", "Việc con nhận tín hiệu thế nào"],
     rows: [
@@ -59,6 +66,28 @@ BK.topic({
     "**Huỷ không hoàn tác.** Client timeout nghĩa là không biết kết quả, nên thử lại phải có idempotency key (xem `idempotency`).",
   ],
   sections: [
+    {
+      title: "Deadline đi qua các lời gọi",
+      flow: true,
+      points: [
+        {
+          t: "**Request vào** mang mốc deadline, ví dụ bây giờ cộng 2 giây.",
+          why: "Deadline là mốc thời gian nên truyền qua nhiều lớp mà không cộng dồn. gRPC mặc định không đặt deadline, nên client có thể chờ mãi (https://grpc.io/docs/guides/deadlines/).",
+        },
+        {
+          t: "**Mỗi lời gọi con** nhận context chứa deadline đó; lớp nào cũng tiêu một phần.",
+          why: "Go đặt `ctx` làm tham số đầu của mọi hàm làm I/O, nên tín hiệu đi theo đúng đường gọi (https://pkg.go.dev/context). Không truyền thì lớp trong không biết lớp ngoài đã bỏ cuộc.",
+        },
+        {
+          t: "**Lớp sau dùng phần còn lại**: A tiêu 300 ms thì B chỉ còn 1,7 giây.",
+          why: "`WithDeadline` lấy mốc sớm hơn giữa cha và con (https://pkg.go.dev/context). gRPC gửi thời gian còn lại thay vì mốc tuyệt đối để tránh lệch đồng hồ giữa máy (https://grpc.io/docs/guides/deadlines/).",
+        },
+        {
+          t: "**Hết hạn hoặc client ngắt**: huỷ đi xuống cả cây, query DB dừng.",
+          why: "Huỷ cha là huỷ mọi context con. Không có bước này thì gateway trả 504 mà query vẫn chạy, và mỗi lần thử lại sinh thêm một cây việc ma.",
+        },
+      ],
+    },
     {
       title: "Ba mẫu hay dùng",
       table: {

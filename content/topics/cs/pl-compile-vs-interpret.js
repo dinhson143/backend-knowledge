@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách đường chạy thành các bước: lexing, parsing, compile, rồi thực thi trên máy thật hoặc VM.",
     tradeoff: "Dịch nhiều trước thì chạy nhanh nhưng build lâu; dịch lúc chạy thì linh hoạt nhưng tốn CPU khi chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-compile-vs-interpret-cpython-path.svg",
+      caption: "Một dòng Python đi qua lexer, parser, compiler ra bytecode rồi mới tới VM, khác AOT compile dịch thẳng ra mã máy trước khi chạy.",
+      source: "https://craftinginterpreters.com/a-map-of-the-territory.html",
+    },
+  ],
   table: {
     head: ["Cách chạy", "Làm gì", "Được", "Mất"],
     rows: [
@@ -44,6 +51,28 @@ BK.topic({
     "Python 3.13 có **JIT copy-and-patch** thử nghiệm, **không bật** trong bản build mặc định (https://peps.python.org/pep-0744/).",
   ],
   sections: [
+    {
+      title: "Một dòng Python trước khi chạy",
+      flow: true,
+      points: [
+        {
+          t: "**Lexer cắt source thành token**: tên, toán tử, số.",
+          why: "Đây là bước đầu của mọi implementation, compiler hay interpreter đều có (https://craftinginterpreters.com/a-map-of-the-territory.html).",
+        },
+        {
+          t: "**Parser dựng AST** theo ngữ pháp.",
+          why: "AST là cây thể hiện cấu trúc câu lệnh; `ast.parse` cho xem cây này. Tree-walk interpreter dừng ở đây và chạy thẳng trên cây, nên chậm.",
+        },
+        {
+          t: "**Compiler dịch AST ra bytecode**, cache trong `__pycache__/*.pyc`.",
+          why: "`.pyc` chỉ giúp nạp nhanh hơn, không giúp chạy nhanh hơn; CPython so thời gian sửa source để biết khi nào compile lại (https://docs.python.org/3/tutorial/modules.html).",
+        },
+        {
+          t: "**VM chạy bytecode**; lệnh chạy nhiều được thay bằng bản chuyên biệt.",
+          why: "Specializing adaptive interpreter từ 3.11 chuyên biệt hoá theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/). JIT từ 3.13 còn thử nghiệm, không bật mặc định (https://peps.python.org/pep-0744/).",
+        },
+      ],
+    },
     {
       title: "Ví dụ: một dòng Python đi qua AST rồi bytecode",
       code: {

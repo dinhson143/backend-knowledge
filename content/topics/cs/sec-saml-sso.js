@@ -14,6 +14,13 @@ BK.topic({
     idea: "App thành SP, tin assertion có chữ ký từ IdP của khách; hai bên trao đổi metadata gồm URL và chứng chỉ.",
     tradeoff: "Kiểm chữ ký XML rất dễ sai, và mỗi tenant cần cấu hình IdP riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-saml-sso-sp-initiated.svg",
+      caption: "SP chuyển user sang IdP, IdP gửi Response có chữ ký qua trình duyệt tới ACS, và SP chỉ tạo session riêng sau khi kiểm đủ các điều kiện.",
+      source: "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html",
+    },
+  ],
   sections: [
     {
       title: "Luồng SP-initiated Web Browser SSO",

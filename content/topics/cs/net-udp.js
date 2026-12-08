@@ -14,6 +14,13 @@ BK.topic({
     idea: "UDP giao datagram ngay khi tới; app tự quyết gói nào gửi lại, gói nào bỏ.",
     tradeoff: "App phải tự làm reliability, congestion control, chọn cỡ gói và giữ NAT mapping, những việc TCP làm sẵn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-udp-amplification.svg",
+      caption: "Request nhỏ mang source IP giả của nạn nhân làm nhiều server UDP mở trả response lớn gấp nhiều lần về nạn nhân.",
+      source: "https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "TCP", "UDP"],
     rows: [
@@ -34,6 +41,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Amplification đi từng bước",
+      flow: true,
+      points: [
+        {
+          t: "**Kẻ tấn công gửi request nhỏ** với source IP là IP nạn nhân.",
+          why: "UDP không có handshake nên server không kiểm được địa chỉ nguồn (https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks).",
+        },
+        {
+          t: "**Server trả response lớn** về source IP, tức về nạn nhân.",
+          why: "Hệ số là byte response chia byte request: DNS 28–54, NTP khoảng 557, Memcached tới 51.000 theo bảng của CISA.",
+        },
+        {
+          t: "**Nhiều server cùng trả**, traffic gộp lại làm ngập đường mạng của nạn nhân.",
+          why: "Mỗi server chỉ thấy vài request nhỏ, nhưng nạn nhân nhận tổng của tất cả. Phòng thủ phía nạn nhân: xem DDoS và WAF ở edge.",
+        },
+        {
+          t: "**Chặn ở server**: không trả response lớn cho request chưa xác thực.",
+          why: "RFC 8085 gọi đây là vector amplification (https://www.rfc-editor.org/rfc/rfc8085#section-6). QUIC chặn sẵn: chưa xác thực địa chỉ thì server chỉ gửi tối đa ba lần số byte đã nhận (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.1).",
+        },
+      ],
+    },
     {
       title: "Cỡ datagram: tránh fragmentation",
       points: [

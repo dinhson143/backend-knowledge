@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đăng nhập bằng passkey: server sinh challenge ngẫu nhiên ít nhất 16 byte dùng một lần, trình duyệt gọi navigator.credentials.get với rpId, authenticator hỏi vân tay hoặc PIN rồi ký clientDataJSON chứa challenge và origin cùng authenticatorData, server kiểm challenge, origin, rpIdHash, cờ UV và chữ ký bằng public key đã lưu, so signCount, rồi cấp session id mới; trang giả ở origin khác cho ra chữ ký mang origin sai nên server từ chối</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Passkey: chữ ký phủ cả origin, nên trang giả không dùng lại được</text>
+  <rect class="k" x="35" y="50" width="130" height="34" rx="8"/>
+  <text class="cb" x="100" y="71">Authenticator</text>
+  <line x1="100" y1="84" x2="100" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="app" x="300" y="50" width="120" height="34" rx="8"/>
+  <text class="cb" x="360" y="71">Trình duyệt</text>
+  <line x1="360" y1="84" x2="360" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="srv" x="555" y="50" width="170" height="34" rx="8"/>
+  <text class="cb" x="640" y="71">Server shop.example</text>
+  <line x1="640" y1="84" x2="640" y2="440" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <path class="ln" d="M638,116 L363,116" marker-end="url(#a)"/>
+  <text class="s" x="500" y="110" text-anchor="middle">challenge 32 byte ngẫu nhiên, dùng một lần</text>
+  <circle class="n" cx="654" cy="103" r="9"/><text class="nt" x="654" y="107">1</text>
+  <path class="ln" d="M358,160 L103,160" marker-end="url(#a)"/>
+  <text class="s" x="230" y="154" text-anchor="middle">get(), rpId = shop.example</text>
+  <circle class="n" cx="374" cy="147" r="9"/><text class="nt" x="374" y="151">2</text>
+  <rect class="k" x="24" y="180" width="152" height="44" rx="8"/>
+  <text class="cb" x="100" y="206">vân tay / PIN → ký</text>
+  <path class="ln" d="M102,250 L357,250" marker-end="url(#a)"/>
+  <text class="s" x="230" y="244" text-anchor="middle">chữ ký trên clientDataJSON</text>
+  <text class="s" x="230" y="268" text-anchor="middle">(challenge + origin) + authData</text>
+  <path class="ln" d="M362,300 L637,300" marker-end="url(#a)"/>
+  <text class="s" x="500" y="294" text-anchor="middle">assertion</text>
+  <rect class="srv" x="530" y="316" width="214" height="70" rx="8"/>
+  <text class="cb" x="637" y="347">kiểm challenge, origin,</text>
+  <text class="sc" x="637" y="363">rpIdHash, UV, chữ ký, signCount</text>
+  <circle class="n" cx="514" cy="340" r="9"/><text class="nt" x="514" y="344">3</text>
+  <circle class="n" cx="514" cy="368" r="9"/><text class="nt" x="514" y="372">4</text>
+  <path class="lg2 dash" d="M638,428 L363,428" marker-end="url(#g)"/>
+  <text class="good" x="500" y="422" text-anchor="middle">session id mới</text>
+  <circle class="n" cx="654" cy="415" r="9"/><text class="nt" x="654" y="419">5</text>
+  <line x1="20" y1="462" x2="740" y2="462" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">1</text>
+  <text class="lg" x="42" y="486">Server sinh challenge ngẫu nhiên ít nhất 16 byte, gắn vào phiên chờ, chỉ dùng một lần.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">2</text>
+  <text class="lg" x="42" y="506">Trình duyệt gọi get() với rpId; authenticator hỏi vân tay hoặc PIN rồi ký, chữ ký phủ cả origin.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">3</text>
+  <text class="lg" x="42" y="526">Server kiểm challenge, origin, rpIdHash, cờ UV rồi kiểm chữ ký bằng public key đã lưu.</text>
+  <circle class="n" cx="28" cy="542" r="8"/><text class="nt" x="28" y="546">4</text>
+  <text class="lg" x="42" y="546">So signCount với giá trị đã lưu; không tăng thì nghi authenticator bị nhân bản.</text>
+  <circle class="n" cx="28" cy="562" r="8"/><text class="nt" x="28" y="566">5</text>
+  <text class="lg" x="42" y="566">Cấp session id mới, ghi phương thức và thời điểm xác thực; trang giả mang origin sai bị từ chối ở bước 3.</text>
+</svg>

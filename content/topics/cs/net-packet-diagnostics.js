@@ -14,7 +14,36 @@ BK.topic({
     idea: "Bắt gói ở cả hai đầu, lọc RST, xem ai gửi và ngay sau gói nào.",
     tradeoff: "Capture tốn CPU, disk và chứa dữ liệu nhạy cảm, nên phải lọc hẹp và giới hạn số gói.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-packet-diagnostics-who-sent-rst.svg",
+      caption: "Capture ở app thấy RST ngay sau query còn capture ở server không thấy gói nào, nên RST đến từ NLB đã hết idle timeout.",
+      source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html",
+    },
+  ],
   sections: [
+    {
+      title: "Tìm ai gửi RST",
+      flow: true,
+      points: [
+        {
+          t: "**Kết nối trong pool im lặng** lâu hơn idle timeout của NLB, mặc định 350 giây.",
+          why: "NLB bỏ theo dõi kết nối im lặng quá timeout; gửi dữ liệu sau đó thì client nhận RST (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html).",
+        },
+        {
+          t: "**App gửi query** trên kết nối cũ và nhận RST.",
+          why: "Log app chỉ ghi \"connection reset by peer\", không nói peer là ai. Vì vậy cần capture thay vì đoán.",
+        },
+        {
+          t: "**So capture hai đầu**: app thấy RST sau query, server không thấy gói nào.",
+          why: "tcpdump chỉ thấy gói qua interface của host đang bắt. Gói không tới server thì RST sinh ra ở giữa đường, không phải do server.",
+        },
+        {
+          t: "**Sửa gốc**: keep-alive hoặc idle timeout của pool ngắn hơn timeout của middlebox.",
+          why: "Pool tự đóng hoặc làm mới kết nối trước khi middlebox quên nó. Tăng retry chỉ che triệu chứng.",
+        },
+      ],
+    },
     {
       title: "Chọn công cụ theo triệu chứng",
       table: {

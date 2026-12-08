@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 612" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">glibc malloc: thread cấp phát từ arena có lock riêng; arena xin vùng từ kernel bằng brk hoặc mmap; khối lớn hơn MMAP_THRESHOLD lấy bằng mmap riêng; free chỉ đưa chunk về free list, chỉ trang trống trọn mới trả về OS</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="610" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">glibc malloc: xin vùng lớn từ kernel, chia nhỏ cho từng thread</text>
+  <rect class="grp" x="16" y="42" width="728" height="206" rx="12"/>
+  <text class="hl" x="28" y="62">User space: một process</text>
+  <rect class="box" x="30" y="70" width="130" height="42" rx="8"/>
+  <text class="cb" x="95" y="87">Thread A</text>
+  <text class="codes" x="95" y="103" text-anchor="middle">malloc(200)</text>
+  <rect class="box" x="30" y="124" width="130" height="42" rx="8"/>
+  <text class="cb" x="95" y="141">Thread B</text>
+  <text class="codes" x="95" y="157" text-anchor="middle">malloc(200)</text>
+  <rect class="box" x="30" y="190" width="130" height="42" rx="8"/>
+  <text class="cb" x="95" y="207">Thread C</text>
+  <text class="codes" x="95" y="223" text-anchor="middle">malloc(1 MB)</text>
+  <rect class="app" x="232" y="64" width="214" height="52" rx="8"/>
+  <text class="cb" x="339" y="86">Main arena</text>
+  <text class="sc" x="339" y="102">lock riêng · free list riêng</text>
+  <rect class="app" x="232" y="122" width="214" height="52" rx="8"/>
+  <text class="cb" x="339" y="144">Arena 2</text>
+  <text class="sc" x="339" y="160">tạo khi thread tranh lock</text>
+  <rect class="grp" x="512" y="64" width="218" height="110" rx="8"/>
+  <text class="cb" x="621" y="99">free(200 B)</text>
+  <text class="sc" x="621" y="115">chunk về free list của arena</text>
+  <text class="sc" x="621" y="131">để tái dùng cho malloc sau</text>
+  <text class="sc" x="621" y="147">RSS giữ nguyên</text>
+  <rect class="ext" x="232" y="190" width="214" height="46" rx="8"/>
+  <text class="cb" x="339" y="209">Vùng mmap riêng 1 MB</text>
+  <text class="sc" x="339" y="225">&gt; MMAP_THRESHOLD (128 kB)</text>
+  <rect class="srv" x="512" y="190" width="218" height="46" rx="8"/>
+  <text class="cb" x="621" y="209">malloc_trim(0) · sbrk</text>
+  <text class="sc" x="621" y="225">chỉ nhả trang trống trọn</text>
+  <path class="ln" d="M160,90 L230,90" marker-end="url(#a)"/>
+  <circle class="n" cx="195" cy="78" r="9"/><text class="nt" x="195" y="82">1</text>
+  <path class="ln" d="M160,145 L230,145" marker-end="url(#a)"/>
+  <circle class="n" cx="195" cy="133" r="9"/><text class="nt" x="195" y="137">2</text>
+  <path class="ln dash" d="M446,118 L510,118" marker-end="url(#a)"/>
+  <circle class="n" cx="478" cy="106" r="9"/><text class="nt" x="478" y="110">5</text>
+  <path class="ln" d="M160,213 L230,213" marker-end="url(#a)"/>
+  <circle class="n" cx="195" cy="201" r="9"/><text class="nt" x="195" y="205">4</text>
+  <path class="ln" d="M446,160 L478,160 L478,264" marker-end="url(#a)"/>
+  <circle class="n" cx="492" cy="182" r="9"/><text class="nt" x="492" y="186">3</text>
+  <path class="ln" d="M339,236 L339,264" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="s" x="348" y="256">mmap / munmap</text>
+  <text class="s" x="486" y="256">brk / mmap</text>
+  <path class="lg2" d="M680,236 L680,264" marker-end="url(#g)"/>
+  <circle class="n" cx="700" cy="250" r="9"/><text class="nt" x="700" y="254">6</text>
+  <rect class="k" x="16" y="266" width="728" height="40" rx="8"/>
+  <text class="cb" x="380" y="290">Kernel: cấp và thu hồi theo trang 4 KB</text>
+  <text class="tb" x="20" y="336">Heap sau khi free một nửa object: trang nào còn object sống thì không trả được</text>
+  <rect class="grp" x="20" y="348" width="172" height="40" rx="6"/>
+  <rect class="k" x="26" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="46.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="67" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="87.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="108" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="128.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="149" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="169.5" y="356" width="18" height="24" rx="3"/>
+  <text class="c" x="106" y="406">Trang 1: 4 object sống</text>
+  <text class="sc" x="106" y="422">giữ lại</text>
+  <rect class="grp" x="202" y="348" width="172" height="40" rx="6"/>
+  <rect class="box" x="208" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="228.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="249" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="269.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="290" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="310.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="331" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="351.5" y="356" width="18" height="24" rx="3"/>
+  <text class="c" x="288" y="406">Trang 2: 1 object sống</text>
+  <text class="sc" x="288" y="422">vẫn giữ cả trang</text>
+  <rect class="srv" x="384" y="348" width="172" height="40" rx="6"/>
+  <rect class="box" x="390" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="410.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="431" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="451.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="472" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="492.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="513" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="533.5" y="356" width="18" height="24" rx="3"/>
+  <text class="c" x="470" y="406">Trang 3: trống trọn</text>
+  <text class="good" x="470" y="422" text-anchor="middle">trả về OS được</text>
+  <rect class="grp" x="566" y="348" width="172" height="40" rx="6"/>
+  <rect class="k" x="572" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="592.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="613" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="633.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="654" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="674.5" y="356" width="18" height="24" rx="3"/>
+  <rect class="k" x="695" y="356" width="18" height="24" rx="3"/>
+  <rect class="box" x="715.5" y="356" width="18" height="24" rx="3"/>
+  <text class="c" x="652" y="406">Trang 4: 4 object sống</text>
+  <text class="sc" x="652" y="422">giữ lại</text>
+  <rect class="k" x="470" y="438" width="16" height="12" rx="2"/>
+  <text class="s" x="492" y="448">object sống</text>
+  <rect class="box" x="580" y="438" width="16" height="12" rx="2"/>
+  <text class="s" x="602" y="448">chunk đã free</text>
+  <line x1="20" y1="474" x2="740" y2="474" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">1</text>
+  <text class="lg" x="42" y="498">Thread A gọi malloc(200): glibc cắt một chunk từ arena, giữ lock của arena đó.</text>
+  <circle class="n" cx="28" cy="514" r="8"/><text class="nt" x="28" y="518">2</text>
+  <text class="lg" x="42" y="518">Thread tranh lock thì glibc tạo thêm arena; số arena có trần, chỉnh bằng MALLOC_ARENA_MAX.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">3</text>
+  <text class="lg" x="42" y="538">Arena hết chỗ thì xin thêm vùng lớn từ kernel bằng brk hoặc mmap.</text>
+  <circle class="n" cx="28" cy="554" r="8"/><text class="nt" x="28" y="558">4</text>
+  <text class="lg" x="42" y="558">Khối lớn hơn MMAP_THRESHOLD (mặc định 128 kB) lấy bằng mmap riêng; free là munmap về OS.</text>
+  <circle class="n" cx="28" cy="574" r="8"/><text class="nt" x="28" y="578">5</text>
+  <text class="lg" x="42" y="578">free(200 B) chỉ đưa chunk về free list để tái dùng, nên RSS không giảm.</text>
+  <circle class="n" cx="28" cy="594" r="8"/><text class="nt" x="28" y="598">6</text>
+  <text class="lg" x="42" y="598">Chỉ trang trống trọn mới trả được về OS: malloc_trim(0), hoặc sbrk khi đỉnh heap trống ≥ 128 KiB.</text>
+</svg>

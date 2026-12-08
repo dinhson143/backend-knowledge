@@ -14,6 +14,13 @@ BK.topic({
     idea: "Compiler chép thân hàm vào chỗ gọi, xoá phần không dùng, bỏ cấp phát heap khi object không thoát khỏi hàm.",
     tradeoff: "Tối ưu mạnh tốn thời gian compile, phình binary khi inline nhiều, và làm stack trace, profile khó đọc hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-compiler-optimizations-v8-tiers.svg",
+      caption: "Code nóng dần được V8 đẩy từ Ignition lên Sparkplug, Maglev, TurboFan, và rơi về interpreter khi suy đoán sai.",
+      source: "https://v8.dev/blog/maglev",
+    },
+  ],
   table: {
     head: ["Tối ưu", "Làm gì", "Được", "Giới hạn"],
     rows: [

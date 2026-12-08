@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Huge page: phủ 2 MB với trang 4 KB cần 512 mục TLB, với huge page chỉ cần 1 mục; mặt trái khi Redis fork để BGSAVE: lệnh ghi chạm trang dùng chung làm copy-on-write chép cả trang, 2 MB thay vì 4 KB</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Huge page: ít mục TLB hơn, nhưng copy-on-write đắt hơn</text>
+  <rect class="grp" x="20" y="44" width="352" height="146" rx="12"/>
+  <text class="hl" x="32" y="64">Trang thường 4 KB</text>
+  <rect class="k" x="36" y="72" width="100" height="30" rx="8"/>
+  <text class="cb" x="86" y="91">1 mục TLB</text>
+  <path class="ln" d="M86,102 L41,126" marker-end="url(#a)"/>
+  <rect class="app" x="36" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="46" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="56" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="66" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="76" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="86" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="96" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="106" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="116" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="126" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="136" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="146" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="156" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="166" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="176" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="186" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="196" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="206" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="216" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="226" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="236" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="246" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="256" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="266" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="276" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="286" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="296" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="306" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="316" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="326" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="336" y="128" width="10" height="28" rx="0"/>
+  <rect class="box" x="346" y="128" width="10" height="28" rx="0"/>
+  <text class="s" x="36" y="176">2 MB = 512 trang 4 KB = 512 mục TLB (vẽ gọn)</text>
+  <rect class="grp" x="388" y="44" width="352" height="146" rx="12"/>
+  <text class="hl" x="400" y="64">Huge page 2 MB</text>
+  <rect class="k" x="404" y="72" width="100" height="30" rx="8"/>
+  <text class="cb" x="454" y="91">1 mục TLB</text>
+  <path class="ln" d="M454,102 L454,126" marker-end="url(#a)"/>
+  <rect class="srv" x="404" y="128" width="320" height="28" rx="0"/>
+  <text class="cb" x="564" y="146">1 trang 2 MB</text>
+  <text class="s" x="404" y="176">Cùng 2 MB chỉ tốn 1 mục TLB: ít TLB miss hơn</text>
+  <text class="h" x="20" y="222">Mặt trái: Redis BGSAVE khi bật THP</text>
+  <rect class="box" x="20" y="240" width="150" height="50" rx="8"/>
+  <text class="cb" x="95" y="261">Redis (cha)</text>
+  <text class="sc" x="95" y="277">nhận lệnh ghi</text>
+  <rect class="box" x="20" y="336" width="150" height="50" rx="8"/>
+  <text class="cb" x="95" y="357">Tiến trình con</text>
+  <text class="sc" x="95" y="373">ghi RDB ra đĩa</text>
+  <path class="ln" d="M95,290 L95,334" marker-end="url(#a)"/>
+  <text class="s" x="104" y="318">fork</text>
+  <circle class="n" cx="70" cy="312" r="9"/><text class="nt" x="70" y="316">1</text>
+  <rect class="grp" x="214" y="240" width="250" height="146" rx="12"/>
+  <text class="hl" x="226" y="260">Trang dùng chung (COW)</text>
+  <rect class="box" x="228" y="270" width="50" height="28" rx="4"/>
+  <rect class="box" x="286" y="270" width="50" height="28" rx="4"/>
+  <rect class="box" x="344" y="270" width="50" height="28" rx="4"/>
+  <rect class="box" x="402" y="270" width="50" height="28" rx="4"/>
+  <rect class="box" x="228" y="306" width="50" height="28" rx="4"/>
+  <rect class="ext" x="286" y="306" width="50" height="28" rx="4"/>
+  <rect class="box" x="344" y="306" width="50" height="28" rx="4"/>
+  <rect class="box" x="402" y="306" width="50" height="28" rx="4"/>
+  <rect class="box" x="228" y="342" width="50" height="28" rx="4"/>
+  <rect class="box" x="286" y="342" width="50" height="28" rx="4"/>
+  <rect class="box" x="344" y="342" width="50" height="28" rx="4"/>
+  <rect class="box" x="402" y="342" width="50" height="28" rx="4"/>
+  <path class="ln" d="M170,265 L200,265 L200,320 L284,320" marker-end="url(#a)"/>
+  <circle class="n" cx="186" cy="253" r="9"/><text class="nt" x="186" y="257">2</text>
+  <path class="ln dash" d="M170,360 L226,360" marker-end="url(#a)"/>
+  <text class="s" x="178" y="354">đọc</text>
+  <path class="ln" d="M464,313 L508,313" marker-end="url(#a)"/>
+  <circle class="n" cx="486" cy="301" r="9"/><text class="nt" x="486" y="305">3</text>
+  <rect class="grp" x="512" y="240" width="228" height="64" rx="8"/>
+  <text class="cb" x="626" y="268">Không THP</text>
+  <text class="sc" x="626" y="284">chép 1 trang 4 KB</text>
+  <rect class="red" x="512" y="316" width="228" height="70" rx="8"/>
+  <text class="cb" x="626" y="339">Có THP</text>
+  <text class="sc" x="626" y="355">chép cả trang 2 MB</text>
+  <text class="sc" x="626" y="371">vài nghìn trang → gần hết RAM</text>
+  <line x1="20" y1="408" x2="740" y2="408" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">1</text>
+  <text class="lg" x="42" y="432">Redis fork tiến trình con để ghi RDB hoặc rewrite AOF; hai bên dùng chung trang (copy-on-write).</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">2</text>
+  <text class="lg" x="42" y="452">Lệnh ghi ở tiến trình cha chạm vào trang dùng chung; bận thì vài nghìn trang bị chạm.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">Mỗi trang bị chạm phải chép: 4 KB khi không có THP, 2 MB khi có THP, nên latency và RAM tăng vọt.</text>
+</svg>

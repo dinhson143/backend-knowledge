@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Backpressure trong code: producer đọc 200.000 dòng và put vào queue maxsize 1000, queue đầy thì put chờ; 50 worker get và gọi API chậm, semaphore giữ tối đa 50 lời gọi cùng lúc; xử lý xong thì task_done và producer join; so với gather cả 200.000 việc cùng lúc làm bộ nhớ và kết nối bùng nổ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="482" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Queue có giới hạn + N worker: bên chậm quyết định nhịp</text>
+  <rect class="app" x="20" y="60" width="150" height="70" rx="8"/>
+  <text class="cb" x="95" y="83">Producer</text>
+  <text class="sc" x="95" y="99">đọc 200.000 dòng</text>
+  <text class="sc" x="95" y="115">await queue.put()</text>
+  <rect class="k" x="232" y="52" width="230" height="96" rx="8"/>
+  <text class="cb" x="347" y="74">asyncio.Queue(maxsize=1000)</text>
+  <text class="sc" x="347" y="92">đầy thì put() chờ</text>
+  <rect class="app" x="244" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="265" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="286" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="307" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="328" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="349" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="370" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="391" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="412" y="110" width="18" height="22" rx="2"/>
+  <rect class="app" x="433" y="110" width="18" height="22" rx="2"/>
+  <rect class="srv" x="524" y="48" width="216" height="94" rx="8"/>
+  <text class="cb" x="632" y="83">50 worker</text>
+  <text class="sc" x="632" y="99">get() → gọi API → task_done()</text>
+  <text class="sc" x="632" y="115">≤ 50 lời gọi cùng lúc</text>
+  <rect class="ext" x="524" y="190" width="216" height="50" rx="8"/>
+  <text class="cb" x="632" y="211">API ngoài chậm</text>
+  <text class="sc" x="632" y="227">rate limit, pool kết nối</text>
+  <path class="ln" d="M170,95 L230,95" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="83" r="9"/><text class="nt" x="200" y="87">1</text>
+  <path class="ln" d="M462,95 L522,95" marker-end="url(#a)"/>
+  <circle class="n" cx="492" cy="83" r="9"/><text class="nt" x="492" y="87">2</text>
+  <path class="ln" d="M632,142 L632,188" marker-end="url(#a)"/>
+  <circle class="n" cx="650" cy="165" r="9"/><text class="nt" x="650" y="169">3</text>
+  <path class="lg2 dash" d="M524,136 L470,164 L100,164 L96,132" marker-end="url(#g)"/>
+  <text class="s" x="150" y="182">task_done() → queue.join() trả về khi hết việc</text>
+  <circle class="n" cx="120" cy="164" r="9"/><text class="nt" x="120" y="168">4</text>
+  <rect class="grp" x="16" y="260" width="728" height="104" rx="12"/>
+  <text class="hl" x="28" y="280">Không có giới hạn: gather(*200.000 coroutine)</text>
+  <rect class="red" x="30" y="290" width="210" height="56" rx="8"/>
+  <text class="cb" x="135" y="314">200.000 Task cùng lúc</text>
+  <text class="sc" x="135" y="330">số việc = cỡ input</text>
+  <rect class="red" x="272" y="290" width="210" height="56" rx="8"/>
+  <text class="cb" x="377" y="314">Hết fd, tràn pool</text>
+  <text class="sc" x="377" y="330">bộ nhớ tăng tới OOM</text>
+  <rect class="red" x="514" y="290" width="216" height="56" rx="8"/>
+  <text class="cb" x="622" y="314">API trả 429 hàng loạt</text>
+  <text class="sc" x="622" y="330">retry làm tải tệ hơn</text>
+  <path class="lr" d="M240,318 L270,318" marker-end="url(#r)"/>
+  <path class="lr" d="M482,318 L512,318" marker-end="url(#r)"/>
+  <line x1="20" y1="386" x2="740" y2="386" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text>
+  <text class="lg" x="42" y="410">Producer put từng việc; queue đầy (1000) thì put chờ, nên producer chạy theo nhịp worker.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">2</text>
+  <text class="lg" x="42" y="430">50 worker lấy việc ra; số việc đang chạy bị chặn ở 50, số việc đang chờ chặn ở 1000.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">3</text>
+  <text class="lg" x="42" y="450">Lời gọi ra API ngoài không vượt 50, khớp giới hạn kết nối và rate limit phía sau.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">4</text>
+  <text class="lg" x="42" y="470">Mỗi get() có đúng một task_done(); producer await queue.join() để biết mọi việc đã xong.</text>
+</svg>

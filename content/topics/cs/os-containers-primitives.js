@@ -14,6 +14,13 @@ BK.topic({
     idea: "Nhìn container như một process bình thường đã qua `clone`, ghi file cgroup, bỏ capability và cài bộ lọc syscall.",
     tradeoff: "Mỗi primitive chặn một hướng riêng; thiếu một lớp thì lớp khác không bù được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-containers-primitives-layers.svg",
+      caption: "Runtime đi sáu bước để bọc một process thường bằng namespace, cgroup, capabilities và seccomp, tất cả trên kernel dùng chung.",
+      source: "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+    },
+  ],
   sections: [
     {
       title: "Runtime dựng container theo thứ tự nào",

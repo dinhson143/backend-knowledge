@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đưa dữ liệu vào trang bằng sink coi nó là text, và bật CSP để script không có nonce không chạy dù lọt.",
     tradeoff: "Strict CSP buộc bỏ inline script và event handler inline, phải sửa nhiều template cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-xss-csp-stored-attack.svg",
+      caption: "Comment chứa `<img onerror>` được lưu rồi gán vào `innerHTML` ở trình duyệt người đọc, trừ khi trang dùng `textContent` hoặc strict CSP chặn handler không có nonce.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["Loại XSS", "Payload nằm ở đâu", "Server thấy payload?"],
     rows: [
@@ -32,6 +39,32 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Stored XSS đi từng bước",
+      flow: true,
+      points: [
+        {
+          t: "**Kẻ tấn công đăng comment** chứa thẻ có event handler; server lưu như dữ liệu thường.",
+          why: "Server không chạy payload nên không thấy gì bất thường. Lọc ở server dễ sót vì payload chỉ thành code khi vào đúng ngữ cảnh ở trình duyệt.",
+        },
+        {
+          t: "**Mọi người mở bài** đều nhận comment đó.",
+          why: "Đây là khác biệt của stored XSS: không cần dụ từng nạn nhân mở link như reflected (https://community.owasp.org/Types_of_Cross-Site_Scripting).",
+        },
+        {
+          t: "**Script client gán vào `innerHTML`**; trình duyệt parse thành thẻ và chạy `onerror`.",
+          why: "`innerHTML` parse chuỗi thành HTML. Ảnh `src=x` nạp lỗi nên handler chạy với quyền của người đọc, trên origin của site.",
+        },
+        {
+          t: "**Chặn gốc**: dùng `textContent` hoặc `createTextNode`.",
+          why: "Hai sink này không parse HTML nên payload chỉ hiện như chữ (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Cần cho user soạn HTML thì sanitize bằng DOMPurify.",
+        },
+        {
+          t: "**Lớp phụ**: strict CSP chỉ chạy script mang nonce đúng.",
+          why: "Handler inline không có nonce nên bị chặn dù payload lọt qua bước 4. MDN nhắc CSP không thay được sanitize (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).",
+        },
+      ],
+    },
     {
       title: "Đưa dữ liệu vào trang an toàn",
       table: {

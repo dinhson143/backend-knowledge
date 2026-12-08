@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi lời gọi có deadline, deadline còn lại truyền xuống service sau, hết giờ thì mọi tầng dừng việc.",
     tradeoff: "Deadline quá ngắn gây lỗi giả; retry kèm timeout dài có thể nhân tải lên service đang yếu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-grpc-deadline-propagation.svg",
+      caption: "A đặt deadline 300 ms, B truyền tiếp 200 ms còn lại cho C, hết hạn thì A nhận `DEADLINE_EXCEEDED` còn call ở B và C bị huỷ.",
+      source: "https://grpc.io/docs/guides/deadlines/",
+    },
+  ],
   table: {
     head: ["Loại RPC", "Client gửi", "Server trả", "Ví dụ"],
     rows: [
@@ -54,6 +61,30 @@ BK.topic({
     {
       t: "**Keepalive** (HTTP/2 PING) phát hiện kết nối chết; đặt khoảng cách PING quá ngắn thì server đóng bằng `too_many_pings`.",
       why: "Client mặc định tắt keepalive, server cho phép PING cách nhau tối thiểu 5 phút. Không nên đặt dưới khoảng một phút khi chưa thoả thuận với chủ service (https://grpc.io/docs/guides/keepalive/).",
+    },
+  ],
+  sections: [
+    {
+      title: "Deadline đi qua chuỗi lời gọi",
+      flow: true,
+      points: [
+        {
+          t: "**A đặt deadline** cho cả RPC, ví dụ 300 ms.",
+          why: "gRPC không có deadline mặc định; thiếu nó thì service chậm giữ mọi caller chờ vô hạn (https://grpc.io/docs/guides/deadlines/).",
+        },
+        {
+          t: "**B lan truyền deadline** khi gọi C, gửi thời gian còn lại 200 ms.",
+          why: "Gửi thời gian còn lại thay vì giờ tuyệt đối nên không lệ thuộc đồng hồ lệch. Java và Go bật sẵn, C++ phải bật tay.",
+        },
+        {
+          t: "**Hết hạn**, A nhận `DEADLINE_EXCEEDED` dù C chưa trả lời.",
+          why: "Lỗi này chưa chắc là thất bại: thao tác ghi có thể đã chạy xong, nên retry ghi cần idempotency key (https://grpc.io/docs/guides/status-codes/).",
+        },
+        {
+          t: "**Call ở B và C thành `CANCELLED`**; code phải tự kiểm cancellation.",
+          why: "gRPC huỷ call, nhưng việc server đã tách ra chạy riêng vẫn chạy tiếp nếu không kiểm. Không dừng thì C tốn tài nguyên cho kết quả không ai nhận.",
+        },
+      ],
     },
   ],
   tips: [

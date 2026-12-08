@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi worker chạy việc trong deque của mình, chỉ đi lấy việc của worker khác khi rảnh.",
     tradeoff: "Mất thứ tự FIFO toàn cục, và task phải chia đủ nhỏ thì worker rảnh mới có việc để lấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/thr-work-stealing-steal-half.svg",
+      caption: "Worker hết việc xem runnext, queue riêng, queue chung theo nhịp, rồi lấy trộm một nửa queue của worker khác trước khi ngủ.",
+      source: "https://go.dev/src/runtime/proc.go",
+    },
+  ],
   sections: [
     {
       title: "Worker tìm việc kế tiếp",

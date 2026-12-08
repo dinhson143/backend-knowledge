@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Connection migration của QUIC khi điện thoại chuyển từ Wi-Fi sang 4G: client gửi từ địa chỉ mới với connection ID chưa dùng, server thấy gói khớp kết nối nhưng địa chỉ lạ nên phải kiểm đường và chỉ gửi tối đa ba lần số byte nhận được, server gửi PATH_CHALLENGE 8 byte, client trả PATH_RESPONSE đúng 8 byte, server đặt lại congestion controller và RTT estimator cho đường mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Đổi mạng mà không handshake lại: connection ID mới, kiểm đường mới</text>
+  <rect class="app" x="70" y="50" width="120" height="34" rx="8"/>
+  <text class="cb" x="130" y="71">Điện thoại</text>
+  <line x1="130" y1="84" x2="130" y2="420" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="srv" x="545" y="50" width="130" height="34" rx="8"/>
+  <text class="cb" x="610" y="71">Server QUIC</text>
+  <line x1="610" y1="84" x2="610" y2="420" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="s" x="24" y="108">Wi-Fi</text>
+  <path class="ln dash" d="M132,108 L607,108" marker-end="url(#a)"/>
+  <text class="s" x="370" y="102" text-anchor="middle">stream data, DCID = C1 (từ IP Wi-Fi)</text>
+  <line x1="16" y1="132" x2="744" y2="132" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text class="s" x="24" y="150">4G</text>
+  <path class="ln" d="M132,168 L607,168" marker-end="url(#a)"/>
+  <text class="s" x="370" y="162" text-anchor="middle">frame thường từ IP 4G, DCID = C2 chưa dùng</text>
+  <circle class="n" cx="116" cy="155" r="9"/><text class="nt" x="116" y="159">1</text>
+  <rect class="k" x="620" y="190" width="124" height="62" rx="8"/>
+  <text class="cb" x="682" y="217">địa chỉ lạ</text>
+  <text class="sc" x="682" y="233">gửi ≤ 3× byte</text>
+  <circle class="n" cx="604" cy="221" r="9"/><text class="nt" x="604" y="225">2</text>
+  <path class="lo" d="M608,282 L133,282" marker-end="url(#o)"/>
+  <text class="s" x="370" y="276" text-anchor="middle">PATH_CHALLENGE (8 byte ngẫu nhiên)</text>
+  <circle class="n" cx="624" cy="269" r="9"/><text class="nt" x="624" y="273">3</text>
+  <path class="lo" d="M132,314 L607,314" marker-end="url(#o)"/>
+  <text class="s" x="370" y="308" text-anchor="middle">PATH_RESPONSE (đúng 8 byte đó)</text>
+  <rect class="app" x="420" y="340" width="324" height="52" rx="8"/>
+  <text class="cb" x="582" y="362">đặt lại congestion + RTT</text>
+  <text class="sc" x="582" y="378">cho đường 4G; hết giới hạn 3×</text>
+  <circle class="n" cx="404" cy="366" r="9"/><text class="nt" x="404" y="370">4</text>
+  <line x1="20" y1="442" x2="740" y2="442" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">1</text>
+  <text class="lg" x="42" y="466">Client gửi từ địa chỉ mới, dùng connection ID chưa từng dùng ở đường Wi-Fi.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">2</text>
+  <text class="lg" x="42" y="486">Gói khớp kết nối nhưng địa chỉ đổi: server bắt buộc kiểm đường, trước đó chỉ gửi ≤ 3× byte nhận.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">3</text>
+  <text class="lg" x="42" y="506">Server gửi PATH_CHALLENGE 8 byte; client trả PATH_RESPONSE cùng 8 byte trên đường mới.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">4</text>
+  <text class="lg" x="42" y="526">Xác nhận xong, đặt lại congestion controller và RTT estimator vì 4G khác Wi-Fi.</text>
+</svg>
