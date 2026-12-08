@@ -1,7 +1,7 @@
 BK.sim({
   id: "queue",
   title: "Queue: retry, DLQ và backpressure",
-  topics: ["queue"],
+  topics: ["queue", "async-backpressure"],
   scenario: "Order đi qua queue tới consumer; xem chuyện gì xảy ra khi message lỗi và khi traffic đột biến.",
   context: "Consumer ACK khi xong, NACK khi lỗi; message lỗi quá số lần cho phép sang **DLQ**. Theo dõi `depth` dưới Queue và số message trong DLQ: variant 1 là message lỗi, variant 2 là traffic vượt sức consumer.",
   nodes: [

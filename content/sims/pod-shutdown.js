@@ -1,7 +1,7 @@
 BK.sim({
   id: "pod-shutdown",
   title: "Xoá pod không rớt request: preStop chờ LB cập nhật rồi mới SIGTERM",
-  topics: ["graceful-shutdown-drain"],
+  topics: ["graceful-shutdown-drain", "os-signals-shutdown"],
   scenario: "Rolling deploy xoá pod `api-1` trong lúc client vẫn gửi request; so pod có `preStop` sleep với pod không có.",
   context: "Xoá pod thì hai việc chạy **song song**: kubelet bắt đầu tắt pod, còn control plane rút pod khỏi EndpointSlice; kube-proxy và LB nhận thay đổi qua watch nên cập nhật **trễ** (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). `preStop` chạy xong kubelet mới gửi `SIGTERM`; grace mặc định 30 giây tính cả `preStop` (https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/).",
   nodes: [
