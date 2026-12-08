@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "Envelope cho phép **đổi khoá rẻ**: chỉ mã hoá lại data key, không mã hoá lại hàng TB dữ liệu.",
-          why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key. Dùng envelope cho từng field ở app, kèm tokenization và BYOK: xem Field-Level Encryption & Tokenization.",
+          why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key. Dùng envelope cho từng field ở app, kèm tokenization và BYOK, là bài riêng. Xem Field-Level Encryption & Tokenization.",
         },
         {
           t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
