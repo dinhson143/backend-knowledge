@@ -14,6 +14,13 @@ BK.topic({
     idea: "Kể như một khoản đầu tư: lãi đang trả, công bỏ ra, ai đồng ý, thu về được gì.",
     tradeoff: "Chuyện có số cần đo trước khi dọn; team chưa từng đo thì phải dùng số gần đúng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-tech-debt-stories-measure.svg",
+      caption: "Trả nợ như một khoản đầu tư: lấy số trước khi dọn, xin khoản có hạn, trả dần mà vẫn release, rồi đo lại bằng cùng thước.",
+      source: "https://dora.dev/guides/dora-metrics-four-keys/",
+    },
+  ],
   sections: [
     {
       title: "Mạch kể một chuyện trả nợ",

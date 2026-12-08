@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi lại mọi chi tiết, hỏi rõ từng phần, hẹn thời gian trả lời rồi mới đàm phán.",
     tradeoff: "Kéo dài quá lâu hoặc ép quá mức có thể làm mất thiện cảm; phải luôn tỏ ra muốn nhận.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-offer-negotiation-vesting.svg",
+      caption: "Lịch vesting theo ví dụ của Handbook: chưa vest gì trước mốc cliff 12 tháng, nhận 1/4 ở tháng 12, rồi mỗi tháng thêm 1/48 tới tháng 48.",
+      source: "https://www.techinterviewhandbook.org/understanding-compensation/",
+    },
+  ],
   table: {
     head: ["Phần của offer", "Là gì", "Cần hỏi"],
     rows: [
