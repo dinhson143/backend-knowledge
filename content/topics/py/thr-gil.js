@@ -17,6 +17,13 @@ BK.topic({
     idea: "Vòng lặp Python cần GIL nên các thread chờ nhau; dùng process, `hashlib` nhả GIL, hoặc bản free-threaded.",
     tradeoff: "GIL làm code đơn thread nhanh; bỏ GIL thì chậm vài phần trăm, tốn RAM, extension C phải viết lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/thr-gil-timeline.svg",
+      caption: "CPU-bound thì các thread thay phiên giữ GIL nên không nhanh hơn, còn I/O-bound thì thread nhả GIL khi chờ nên các lần chờ chồng lên nhau.",
+      source: "https://docs.python.org/3/library/sys.html#sys.setswitchinterval",
+    },
+  ],
   table: {
     head: ["Tình huống", "Bản mặc định (có GIL)", "Bản free-threaded (3.13t, 3.14t)"],
     rows: [
@@ -73,6 +80,32 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "GIL chuyển giữa các thread",
+      flow: true,
+      points: [
+        {
+          t: "**Một thread giữ GIL** — thread 1 chạy bytecode; thread 2 muốn chạy code Python phải chờ.",
+          why: "Do GIL \"only one thread can execute Python code at once\" (https://docs.python.org/3/library/threading.html). Lock chung giữ refcount đúng mà không cần lock từng object (https://docs.python.org/3/glossary.html).",
+        },
+        {
+          t: "**Hết switch interval thì đổi lượt** — sau khoảng `0.005` giây GIL được chuyển; hệ điều hành chọn thread chạy tiếp.",
+          why: "\"The interpreter doesn't have its own scheduler\" (https://docs.python.org/3/library/sys.html). Hàm C chạy lâu không nhả GIL làm mọi thread khác đứng.",
+        },
+        {
+          t: "**CPU-bound chỉ thay phiên** — 4 thread chạy vòng lặp Python thuần mất 0,69 s, chạy tuần tự 0,71 s.",
+          why: "Đo bằng khối code của bài trên 3.14.6. Muốn nhiều core thì dùng process, thư viện C nhả GIL hoặc bản free-threaded.",
+        },
+        {
+          t: "**I/O-bound nhả GIL khi chờ** — thread vào I/O thì nhả GIL, thread khác chạy ngay.",
+          why: "\"the GIL is always released when doing I/O\" (https://docs.python.org/3/glossary.html). Xong I/O, thread phải giành lại GIL mới chạy tiếp code Python.",
+        },
+        {
+          t: "**Các lần chờ chồng lên nhau** — 4 thread, mỗi thread chờ 0,5 s, chỉ mất 0,50 s tổng.",
+          why: "Đo bằng khối code của bài trên 3.14.6. Vì vậy `ThreadPoolExecutor` hợp với HTTP client và driver DB đồng bộ.",
+        },
+      ],
+    },
     {
       title: "Đo GIL: CPU-bound với thread, process; I/O-bound với thread",
       code: {

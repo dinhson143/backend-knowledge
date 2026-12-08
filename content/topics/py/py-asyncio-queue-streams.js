@@ -18,6 +18,13 @@ BK.topic({
     idea: "Handler chỉ đọc dòng rồi `put` vào Queue có giới hạn; vài worker ghi DB; tắt thì `join()` rồi `shutdown()`.",
     tradeoff: "Queue nằm trong RAM của một process: crash là mất việc đang chờ; cần bền thì dùng broker.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-asyncio-queue-streams-server.svg",
+      caption: "Handler đọc dòng từ StreamReader và put vào Queue maxsize=2 cho ba worker; Queue đầy thì handler ngừng đọc socket, tắt êm bằng join() rồi shutdown().",
+      source: "https://docs.python.org/3/library/asyncio-queue.html",
+    },
+  ],
   table: {
     head: ["Thao tác", "Queue đầy hoặc rỗng", "Sau `shutdown()`"],
     rows: [
@@ -63,6 +70,36 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một dòng đi qua server",
+      flow: true,
+      points: [
+        {
+          t: "**Client ghi rồi drain** — `write()` không chờ; `await drain()` chờ khi buffer ghi vượt high watermark.",
+          why: "`drain()` chờ buffer xuống low watermark (https://docs.python.org/3/library/asyncio-stream.html). Dưới high watermark nó trả về ngay.",
+        },
+        {
+          t: "**Handler đọc từng dòng** — `readline()` trả `b\"\"` khi client đóng chiều ghi, vòng đọc dừng ở đó.",
+          why: "EOF mà buffer rỗng thì trả `bytes` rỗng (https://docs.python.org/3/library/asyncio-stream.html). `limit` mặc định 64 KiB chặn dòng dài vô hạn.",
+        },
+        {
+          t: "**Put vào Queue có giới hạn** — Queue đầy thì `await q.put()` chờ, handler ngừng đọc socket.",
+          why: "Client gửi nhanh bị chậm lại theo tốc độ worker: đó là backpressure (https://docs.python.org/3/library/asyncio-queue.html). Queue không giới hạn thì RAM tăng thay vì client chậm lại.",
+        },
+        {
+          t: "**Trả lời client** — handler ghi `ok` rồi `await drain()` sau mỗi dòng.",
+          why: "`drain()` là chỗ handler chịu backpressure khi client đọc chậm (https://docs.python.org/3/library/asyncio-stream.html).",
+        },
+        {
+          t: "**Worker lấy việc và báo xong** — `await q.get()`, xử lý, rồi `task_done()` trong `finally`.",
+          why: "Mỗi `put` tăng bộ đếm, mỗi `task_done()` giảm; đặt trong `finally` để `join()` không chờ mãi khi xử lý lỗi (https://docs.python.org/3/library/asyncio-queue.html).",
+        },
+        {
+          t: "**Tắt êm** — ngừng nhận kết nối, `await q.join()`, rồi `q.shutdown()` cho worker nhận `QueueShutDown`.",
+          why: "`shutdown()` mặc định cho worker lấy nốt phần còn lại; `QueueShutDown` chỉ ném khi queue đã rỗng (https://docs.python.org/3/library/asyncio-queue.html). Có từ 3.13.",
+        },
+      ],
+    },
     {
       title: "Server TCP đẩy dòng vào Queue, ba worker xử lý",
       intro: "Handler đọc từng dòng và `put` vào queue `maxsize=2`. Hai client gửi tổng 10 dòng; tắt server, chờ `join()`, rồi `shutdown()` để worker thoát.",

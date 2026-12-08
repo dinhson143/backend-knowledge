@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Giao thức async for: aiter gọi __aiter__ lấy async iterator, mỗi vòng await __anext__ lấy một phần tử, thân vòng lặp chạy, tới khi StopAsyncIteration thì thoát. Thoát sớm bằng break: không bọc aclosing thì finally của generator chạy muộn, close A in ra sau sau break; bọc aclosing thì aclose chạy ngay khi rời khối, close B in ra trước sau aclosing</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .out { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi vòng async for await một lần __anext__; thoát sớm thì aclosing quyết định lúc cleanup chạy.</text>
+
+  <!-- Trái: giao thức -->
+  <rect class="grp" x="16" y="40" width="360" height="320" rx="12"/>
+  <text class="hl" x="28" y="60">Giao thức async for</text>
+  <rect class="box" x="56" y="70" width="260" height="34" rx="8"/>
+  <text class="cm" x="186" y="92">async for r in rows(5):</text>
+  <path class="ln" d="M186,104 L186,122" marker-end="url(#a)"/>
+  <circle class="n" cx="202" cy="113" r="8"/><text class="nt" x="202" y="117">1</text>
+  <rect class="app" x="56" y="124" width="260" height="40" rx="8"/>
+  <text class="cm" x="186" y="142">aiter(gen)</text>
+  <text class="sc" x="186" y="158">__aiter__ trả thẳng iterator</text>
+  <path class="ln" d="M186,164 L186,182" marker-end="url(#a)"/>
+  <rect class="srv" x="56" y="184" width="260" height="40" rx="8"/>
+  <text class="cm" x="186" y="202">r = await __anext__()</text>
+  <text class="sc" x="186" y="218">generator chạy tới yield kế tiếp</text>
+  <circle class="n" cx="56" cy="186" r="9"/><text class="nt" x="56" y="190">2</text>
+  <path class="ln" d="M186,224 L186,242" marker-end="url(#a)"/>
+  <rect class="box" x="56" y="244" width="260" height="34" rx="8"/>
+  <text class="c" x="186" y="266">Thân vòng lặp chạy với r</text>
+  <circle class="n" cx="56" cy="246" r="9"/><text class="nt" x="56" y="250">3</text>
+  <path class="ln" d="M316,261 L344,261 L344,204 L320,204" marker-end="url(#a)"/>
+  <text class="scl" x="324" y="236">lặp</text>
+  <path class="ln dash" d="M80,224 L80,236 L30,236 L30,310 L54,310" marker-end="url(#a)"/>
+  <rect class="err" x="56" y="290" width="260" height="40" rx="8"/>
+  <text class="cm" x="186" y="308">StopAsyncIteration</text>
+  <text class="sc" x="186" y="324">hết phần tử: thoát vòng, không lỗi</text>
+  <circle class="n" cx="316" cy="292" r="9"/><text class="nt" x="316" y="296">4</text>
+
+  <!-- Phải: break -->
+  <rect class="grp" x="392" y="40" width="352" height="320" rx="12"/>
+  <text class="hl" x="404" y="60">Thoát sớm bằng break ở r == 1</text>
+  <text class="hl" x="404" y="84" style="fill:#b42318">Không aclosing</text>
+  <text class="hl" x="576" y="84" style="fill:#0f7b5f">Bọc aclosing</text>
+  <text class="scl" x="404" y="102">thứ tự in ra:</text>
+  <text class="scl" x="576" y="102">thứ tự in ra:</text>
+  <rect class="out" x="404" y="110" width="160" height="26" rx="5"/><text class="cd" x="414" y="127">open A</text>
+  <rect class="out" x="404" y="142" width="160" height="26" rx="5"/><text class="scl" x="414" y="159">(break, không in)</text>
+  <rect class="ext" x="404" y="174" width="160" height="26" rx="5"/><text class="cd" x="414" y="191">sau break</text>
+  <rect class="err" x="404" y="206" width="160" height="44" rx="5"/><text class="cd" x="414" y="224">close A</text><text class="scl" x="414" y="242">muộn, lần await kế</text>
+  <circle class="n" cx="564" cy="208" r="9"/><text class="nt" x="564" y="212">5</text>
+  <rect class="out" x="576" y="110" width="160" height="26" rx="5"/><text class="cd" x="586" y="127">open B</text>
+  <rect class="out" x="576" y="142" width="160" height="26" rx="5"/><text class="scl" x="586" y="159">(break, không in)</text>
+  <rect class="srv" x="576" y="174" width="160" height="44" rx="5"/><text class="cd" x="586" y="192">close B</text><text class="scl" x="586" y="210">ngay khi rời khối</text>
+  <rect class="out" x="576" y="224" width="160" height="26" rx="5"/><text class="cd" x="586" y="241">sau aclosing</text>
+  <circle class="n" cx="736" cy="176" r="9"/><text class="nt" x="736" y="180">6</text>
+  <text class="lg" x="404" y="282">Chạy thử: <tspan class="cd">close A</tspan> chỉ in ra sau <tspan class="cd">open B</tspan>,</text>
+  <text class="lg" x="404" y="300">tức connection của A được giữ qua cả</text>
+  <text class="lg" x="404" y="318">đoạn code sau break.</text>
+  <text class="cd" x="404" y="344">async with aclosing(rows(5)) as rs:</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="376" x2="740" y2="376" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">1</text>
+  <text class="lg" x="42" y="400">async for gọi __aiter__ một lần; nó là def thường và trả thẳng async iterator.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">2</text>
+  <text class="lg" x="42" y="422">Mỗi vòng await __anext__(): generator chạy tới yield kế tiếp, được phép chờ I/O giữa chừng.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">3</text>
+  <text class="lg" x="42" y="444">Thân vòng lặp xong mới hỏi phần tử sau, nên async for lấy tuần tự; muốn song song thì tạo Task.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">4</text>
+  <text class="lg" x="42" y="466">__anext__ ném StopAsyncIteration khi hết phần tử; async for bắt nó và thoát vòng.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">5</text>
+  <text class="lg" x="42" y="488">break không đóng generator: finally chỉ chạy khi generator bị finalize, không biết trước lúc nào.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">6</text>
+  <text class="lg" x="42" y="510">aclosing() gọi await aclose() khi rời khối async with, nên cleanup chạy ngay và xác định.</text>
+</svg>

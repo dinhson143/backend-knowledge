@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai bẫy aliasing: [[0] * 3] * 3 tạo ba tham chiếu tới cùng một list nên g[0][0] = 1 đổi cả ba hàng, còn comprehension tạo ba list riêng; def f(x=[]) giữ một list trong f.__defaults__ dùng chung mọi lần gọi nên gọi hai lần ra [1, 1], còn x=None tạo list mới mỗi lần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .bad { fill: #fdf3f3; stroke: #e8b4b4; stroke-width: 1.2; }
+      .ok { fill: #f1faf6; stroke: #9fd8c4; stroke-width: 1.2; }
+      .obj { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hb { font-size: 12.5px; font-weight: 650; fill: #b42318; }
+      .hg { font-size: 12.5px; font-weight: 650; fill: #0f7b5f; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.3; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Tên và ô trong list trỏ tới object, không copy: đếm xem có bao nhiêu object thật.</text>
+
+  <!-- Hàng 1 trái: [[0]*3]*3 -->
+  <rect class="bad" x="16" y="40" width="356" height="170" rx="12"/>
+  <text class="hb" x="28" y="60">Sai: <tspan class="cd">g = [[0] * 3] * 3</tspan></text>
+  <text class="sc" x="28" y="78">sau <tspan class="cd">g[0][0] = 1</tspan></text>
+  <rect class="box" x="36" y="96" width="50" height="28" rx="4"/><text class="cm" x="61" y="114">g[0]</text>
+  <rect class="box" x="36" y="128" width="50" height="28" rx="4"/><text class="cm" x="61" y="146">g[1]</text>
+  <rect class="box" x="36" y="160" width="50" height="28" rx="4"/><text class="cm" x="61" y="178">g[2]</text>
+  <rect class="obj" x="226" y="128" width="120" height="28" rx="4"/><text class="cm" x="286" y="146">[1, 0, 0]</text>
+  <path class="ln" d="M86,110 L222,136" marker-end="url(#a)"/>
+  <path class="ln" d="M86,142 L222,142" marker-end="url(#a)"/>
+  <path class="ln" d="M86,174 L222,148" marker-end="url(#a)"/>
+  <text class="sc" x="140" y="198">3 tham chiếu, 1 list: cả 3 hàng đổi</text>
+
+  <!-- Hàng 1 phải: comprehension -->
+  <rect class="ok" x="388" y="40" width="356" height="170" rx="12"/>
+  <text class="hg" x="400" y="60">Đúng: <tspan class="cd">[[0] * 3 for _ in range(3)]</tspan></text>
+  <text class="sc" x="400" y="78">sau <tspan class="cd">g[0][0] = 1</tspan></text>
+  <rect class="box" x="408" y="96" width="50" height="28" rx="4"/><text class="cm" x="433" y="114">g[0]</text>
+  <rect class="box" x="408" y="128" width="50" height="28" rx="4"/><text class="cm" x="433" y="146">g[1]</text>
+  <rect class="box" x="408" y="160" width="50" height="28" rx="4"/><text class="cm" x="433" y="178">g[2]</text>
+  <rect class="obj" x="598" y="96" width="120" height="28" rx="4"/><text class="cm" x="658" y="114">[1, 0, 0]</text>
+  <rect class="obj" x="598" y="128" width="120" height="28" rx="4"/><text class="cm" x="658" y="146">[0, 0, 0]</text>
+  <rect class="obj" x="598" y="160" width="120" height="28" rx="4"/><text class="cm" x="658" y="178">[0, 0, 0]</text>
+  <path class="ln" d="M458,110 L594,110" marker-end="url(#a)"/>
+  <path class="ln" d="M458,142 L594,142" marker-end="url(#a)"/>
+  <path class="ln" d="M458,174 L594,174" marker-end="url(#a)"/>
+  <text class="sc" x="408" y="202">3 list riêng</text>
+
+  <!-- Hàng 2 trái: mutable default -->
+  <rect class="bad" x="16" y="224" width="356" height="160" rx="12"/>
+  <text class="hb" x="28" y="244">Sai: <tspan class="cd">def f(x=[]): x.append(1); return x</tspan></text>
+  <text class="sc" x="28" y="262">list tạo một lần lúc def chạy</text>
+  <rect class="box" x="36" y="280" width="128" height="28" rx="4"/><text class="cm" x="100" y="298">f.__defaults__</text>
+  <rect class="obj" x="226" y="280" width="120" height="28" rx="4"/><text class="cm" x="286" y="298">[1, 1]</text>
+  <path class="ln" d="M164,294 L222,294" marker-end="url(#a)"/>
+  <rect class="box" x="36" y="322" width="128" height="28" rx="4"/><text class="cm" x="100" y="340">f() lần 1, 2</text>
+  <path class="ln" d="M164,336 L240,336 L240,312" marker-end="url(#a)"/>
+  <text class="sc" x="36" y="372">gọi hai lần cùng sửa một list → <tspan class="cd">[1, 1]</tspan></text>
+
+  <!-- Hàng 2 phải: x=None -->
+  <rect class="ok" x="388" y="224" width="356" height="160" rx="12"/>
+  <text class="hg" x="400" y="244">Đúng: <tspan class="cd">def f(x=None)</tspan></text>
+  <text class="sc" x="400" y="262"><tspan class="cd">x = [] if x is None else x</tspan> chạy mỗi lần gọi</text>
+  <rect class="box" x="408" y="280" width="128" height="28" rx="4"/><text class="cm" x="472" y="298">f.__defaults__</text>
+  <rect class="obj" x="598" y="280" width="120" height="28" rx="4"/><text class="cm" x="658" y="298">(None,)</text>
+  <path class="ln" d="M536,294 L594,294" marker-end="url(#a)"/>
+  <rect class="box" x="408" y="322" width="128" height="28" rx="4"/><text class="cm" x="472" y="340">f() mỗi lần</text>
+  <rect class="obj" x="598" y="322" width="120" height="28" rx="4"/><text class="cm" x="658" y="340">[1] mới</text>
+  <path class="ln" d="M536,336 L594,336" marker-end="url(#a)"/>
+  <text class="sc" x="408" y="372">mỗi lần gọi một list mới → <tspan class="cd">[1]</tspan></text>
+
+  <text class="t" x="20" y="414">Trước khi trả lời "đoạn này in gì", hỏi: có bao nhiêu object, và giá trị được tính lúc nào?</text>
+</svg>

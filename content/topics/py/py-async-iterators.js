@@ -17,6 +17,13 @@ BK.topic({
     idea: "Bọc generator bằng `contextlib.aclosing` để `aclose()` chạy ngay khi rời khối `async with`.",
     tradeoff: "Thêm một tầng `async with`; quên bọc thì giờ cleanup phụ thuộc GC và event loop.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-async-iterators-protocol-aclosing.svg",
+      caption: "async for gọi __aiter__ một lần rồi await __anext__ mỗi vòng tới StopAsyncIteration, và chỉ aclosing() làm cleanup chạy ngay khi break.",
+      source: "https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators",
+    },
+  ],
   table: {
     head: ["Đồng bộ", "Bất đồng bộ", "Ghi chú"],
     rows: [
@@ -63,6 +70,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một vòng async for",
+      flow: true,
+      points: [
+        {
+          t: "**Lấy async iterator** — `async for` gọi `__aiter__` một lần; đó là `def` thường, trả thẳng iterator.",
+          why: "Từ 3.7 `__aiter__` không được trả awaitable (https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators). Trả thứ khác thì `TypeError`.",
+        },
+        {
+          t: "**Await `__anext__` mỗi vòng** — generator chạy tới `yield` kế tiếp, được phép chờ I/O giữa chừng.",
+          why: "`__anext__` phải trả awaitable nên mỗi bước lặp được phép chờ I/O (https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators).",
+        },
+        {
+          t: "**Thân vòng lặp chạy** — xong thân mới hỏi phần tử sau, nên `async for` lấy tuần tự.",
+          why: "Mỗi vòng `async for` await đúng một lần `__anext__`. Muốn tải nhiều trang cùng lúc thì tạo nhiều Task.",
+        },
+        {
+          t: "**Hết thì `StopAsyncIteration`** — `async for` bắt nó và thoát vòng; thoát sớm bằng `break` thì bọc `aclosing()`.",
+          why: "`break` không đóng generator ngay: `finally` chỉ chạy khi generator bị finalize. `aclosing()` gọi `aclose()` khi rời khối nên cleanup xác định (https://docs.python.org/3/library/contextlib.html#contextlib.aclosing).",
+        },
+      ],
+    },
     {
       title: "Class async iterator, async generator, aclosing",
       code: {

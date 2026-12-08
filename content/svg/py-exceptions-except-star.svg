@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bên trái: cây exception, BaseException có các lớp con Exception, KeyboardInterrupt, SystemExit, asyncio.CancelledError; except Exception chỉ bắt nhánh Exception, bare except bắt cả nhánh còn lại. Bên phải: hai task trong TaskGroup cùng lỗi, TaskGroup gom thành ExceptionGroup, except* ValueError và except* TimeoutError mỗi nhánh nhận một group con và cả hai cùng chạy, lỗi không khớp nhánh nào được ném tiếp</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hil { fill: none; stroke: #e08a00; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .tr { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Bắt đúng tầng của cây; nhiều lỗi cùng lúc thì except* tách ExceptionGroup theo loại.</text>
+
+  <!-- Trái: cây exception -->
+  <rect class="grp" x="16" y="40" width="300" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Cây exception (rút gọn)</text>
+  <rect class="box" x="76" y="70" width="180" height="30" rx="6"/>
+  <text class="cm" x="166" y="90">BaseException</text>
+  <path class="tr" d="M166,100 L166,110 L88,110 L88,124"/>
+  <path class="tr" d="M166,110 L178,110 L178,217"/>
+  <path class="tr" d="M178,139 L184,139"/>
+  <path class="tr" d="M178,177 L184,177"/>
+  <path class="tr" d="M178,215 L184,215"/>
+  <rect class="srv" x="34" y="124" width="108" height="30" rx="6"/>
+  <text class="cm" x="88" y="144">Exception</text>
+  <rect class="err" x="184" y="124" width="124" height="30" rx="6"/>
+  <text class="cm" x="246" y="144">KeyboardInterrupt</text>
+  <rect class="err" x="184" y="162" width="124" height="30" rx="6"/>
+  <text class="cm" x="246" y="182">SystemExit</text>
+  <rect class="err" x="184" y="200" width="124" height="30" rx="6"/>
+  <text class="cm" x="246" y="220">CancelledError</text>
+  <text class="sc" x="246" y="246">của asyncio</text>
+  <path class="tr" d="M88,154 L88,176"/>
+  <rect class="app" x="34" y="176" width="108" height="30" rx="6"/>
+  <text class="cm" x="88" y="196">AppError</text>
+  <path class="tr" d="M88,206 L88,226"/>
+  <rect class="app" x="34" y="226" width="108" height="30" rx="6"/>
+  <text class="cm" x="88" y="246">UserNotFound</text>
+  <text class="sc" x="88" y="276">ValueError, …</text>
+  <rect class="hil" x="26" y="116" width="124" height="170" rx="8"/>
+  <text class="lg" x="28" y="310"><tspan style="font-weight:650">except Exception</tspan>: chỉ vùng viền cam.</text>
+  <text class="lg" x="28" y="330"><tspan style="font-weight:650">bare except</tspan>: bắt cả ba hộp đỏ, nên nuốt</text>
+  <text class="lg" x="28" y="348">cả Ctrl-C và việc huỷ của TaskGroup.</text>
+
+  <!-- Phải: except* -->
+  <rect class="grp" x="332" y="40" width="412" height="330" rx="12"/>
+  <text class="hl" x="344" y="60">TaskGroup có hai task cùng lỗi</text>
+  <rect class="err" x="348" y="70" width="180" height="44" rx="8"/>
+  <text class="sc" x="438" y="86">task 1</text>
+  <text class="cm" x="438" y="104">fail(ValueError('a'))</text>
+  <rect class="err" x="548" y="70" width="184" height="44" rx="8"/>
+  <text class="sc" x="640" y="86">task 2</text>
+  <text class="cm" x="640" y="104">fail(TimeoutError('b'))</text>
+  <circle class="n" cx="538" cy="92" r="9"/><text class="nt" x="538" y="96">1</text>
+  <path class="ln" d="M438,114 L438,130 L530,130 L530,148" marker-end="url(#a)"/>
+  <path class="ln" d="M640,114 L640,130 L546,130 L546,148" marker-end="url(#a)"/>
+
+  <rect class="ext" x="372" y="150" width="332" height="48" rx="8"/>
+  <text class="c" x="538" y="170">TaskGroup gom thành ExceptionGroup</text>
+  <text class="cm" x="538" y="188">[ValueError('a'), TimeoutError('b')]</text>
+  <circle class="n" cx="356" cy="174" r="9"/><text class="nt" x="356" y="178">2</text>
+
+  <path class="ln" d="M450,198 L450,228" marker-end="url(#a)"/>
+  <path class="ln" d="M626,198 L626,228" marker-end="url(#a)"/>
+  <circle class="n" cx="466" cy="213" r="9"/><text class="nt" x="466" y="217">3</text>
+  <circle class="n" cx="642" cy="213" r="9"/><text class="nt" x="642" y="217">4</text>
+  <rect class="srv" x="348" y="230" width="196" height="56" rx="8"/>
+  <text class="cm" x="446" y="252">except* ValueError</text>
+  <text class="cm" x="446" y="272">(ValueError('a'),)</text>
+  <rect class="srv" x="552" y="230" width="180" height="56" rx="8"/>
+  <text class="cm" x="642" y="252">except* TimeoutError</text>
+  <text class="cm" x="642" y="272">(TimeoutError('b'),)</text>
+
+  <path class="ln dash" d="M704,174 L724,174 L724,330 L706,330" marker-end="url(#a)"/>
+  <circle class="n" cx="724" cy="300" r="9"/><text class="nt" x="724" y="304">5</text>
+  <rect class="box" x="372" y="308" width="332" height="44" rx="8"/>
+  <text class="c" x="538" y="326">Lỗi không khớp nhánh except* nào</text>
+  <text class="sc" x="538" y="343">được gom lại và ném tiếp ra ngoài</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="392" x2="740" y2="392" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">1</text>
+  <text class="lg" x="42" y="416">Hai task trong cùng TaskGroup ném hai loại lỗi khác nhau.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">2</text>
+  <text class="lg" x="42" y="438">TaskGroup không chọn một lỗi mà gom tất cả vào một ExceptionGroup.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">3</text>
+  <text class="lg" x="42" y="460">except* ValueError nhận group con chỉ chứa ValueError, đọc từng lỗi qua eg.exceptions.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">4</text>
+  <text class="lg" x="42" y="482">except* TimeoutError cũng chạy: khác except thường, nhiều nhánh except* cùng chạy được.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">5</text>
+  <text class="lg" x="42" y="504">Phần không khớp nhánh nào được ném tiếp, không bị nuốt im lặng.</text>
+</svg>

@@ -15,6 +15,13 @@ BK.topic({
     idea: "Dùng `zip(a, b, strict=True)`: lệch độ dài thì báo lỗi ngay, không cần index.",
     tradeoff: "Comprehension lồng nhiều tầng hoặc walrus dày đặc lại khó đọc hơn vòng lặp thường.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-idioms-match-cases.svg",
+      caption: "match thử từng case từ trên xuống: dict có key thừa vẫn khớp mapping pattern, guard chạy sau khi khớp hình dạng, chuỗi không khớp sequence pattern.",
+      source: "https://peps.python.org/pep-0636/",
+    },
+  ],
   table: {
     head: ["Kiểu C", "Pythonic", "Ghi chú"],
     rows: [

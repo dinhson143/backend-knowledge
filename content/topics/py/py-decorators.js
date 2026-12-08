@@ -16,6 +16,13 @@ BK.topic({
     idea: "`functools.wraps(fn)` chép tên, docstring sang wrapper và gắn `__wrapped__` về hàm gốc.",
     tradeoff: "Decorator gom logic cắt ngang một chỗ, nhưng che luồng chạy và lỗi trong nó làm hỏng lúc import.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-decorators-import-call.svg",
+      caption: "Decorator chạy một lần lúc import để gán wrapper vào tên hàm, còn mỗi lần gọi là wrapper bọc quanh hàm gốc.",
+      source: "https://docs.python.org/3/reference/compound_stmts.html#function-definitions",
+    },
+  ],
   points: [
     {
       t: "**Decorator tham số: ba lớp hàm** — `retry(times)` trả `deco`, `deco(fn)` trả `wrapper`.",
@@ -37,6 +44,28 @@ BK.topic({
     "**Class decorator** — `C = deco(C)`, như `@dataclass`, `@total_ordering` (https://peps.python.org/pep-3129/); làm được nhiều việc trước đây cần metaclass.",
   ],
   sections: [
+    {
+      title: "Một decorator chạy thế nào",
+      flow: true,
+      points: [
+        {
+          t: "**`def` chạy lúc import** — Python gọi `timed(add)` đúng một lần khi câu lệnh `def` được thực thi.",
+          why: "Decorator được áp khi câu lệnh `def` chạy, tức lúc import module (https://docs.python.org/3/reference/compound_stmts.html). Code nặng trong thân decorator vì vậy làm import chậm, và lỗi trong nó làm hỏng ngay lúc import.",
+        },
+        {
+          t: "**Tên `add` trỏ sang wrapper** — kết quả của `timed(add)` được gán lại vào tên `add`.",
+          why: "`@timed` trên `def add` tương đương `add = timed(add)` (https://docs.python.org/3/glossary.html). Không có `functools.wraps` thì `add.__name__` thành `wrapper`; có nó thì tên, docstring được chép và `__wrapped__` trỏ về hàm gốc (https://docs.python.org/3/library/functools.html).",
+        },
+        {
+          t: "**Gọi `add(1, 2)` là gọi wrapper** — wrapper nhận mọi tham số rồi bấm giờ trước khi gọi hàm gốc.",
+          why: "Wrapper nhận mọi tham số theo vị trí và theo tên nên bọc được hàm bất kỳ. `time.perf_counter()` là đồng hồ monotonic, không lùi như `time.time()` (https://docs.python.org/3/library/time.html).",
+        },
+        {
+          t: "**Wrapper trả kết quả** — wrapper trả `3` cho caller; khối `finally` in thời gian kể cả khi lỗi.",
+          why: "Quên `return` thì hàm bọc luôn trả `None`. Đặt phần đo trong `finally` để lần gọi ném lỗi, thường là lần chậm, vẫn được đo.",
+        },
+      ],
+    },
     {
       title: "Decorator đo thời gian",
       code: {

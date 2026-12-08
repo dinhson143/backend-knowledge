@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Python tạo class User(Model, table="users") theo thứ tự: chọn metaclass, mặc định là type; chạy thân class vào namespace chứa hai Field; type.__new__ tạo object class; type.__new__ gọi __set_name__ cho từng Field để field biết tên id, email; rồi gọi Model.__init_subclass__ với table="users" để đặt table, columns và đăng ký vào registry</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Câu lệnh class chạy theo thứ tự này; hai hook của PEP 487 nằm ở bước 4 và 5, không cần metaclass.</text>
+
+  <!-- Code -->
+  <text class="hl" x="20" y="54">Code</text>
+  <rect class="app" x="20" y="62" width="262" height="86" rx="10"/>
+  <text class="cd" x="32" y="88">class User(Model, table="users"):</text>
+  <text class="cd" x="60" y="110">id = Field()</text>
+  <text class="cd" x="60" y="132">email = Field()</text>
+  <path class="ln" d="M282,105 L304,105" marker-end="url(#a)"/>
+
+  <!-- Kết quả -->
+  <text class="hl" x="20" y="176">Kết quả</text>
+  <rect class="srv" x="20" y="184" width="262" height="104" rx="10"/>
+  <text class="cd" x="32" y="208">User.id.name == 'id'</text>
+  <text class="cd" x="32" y="230">User.table == 'users'</text>
+  <text class="cd" x="32" y="252">User.columns == ['id', 'email']</text>
+  <text class="cd" x="32" y="274">Model.registry['users'] is User</text>
+
+  <!-- Năm bước -->
+  <rect class="box" x="308" y="44" width="432" height="48" rx="8"/>
+  <circle class="n" cx="326" cy="68" r="9"/><text class="nt" x="326" y="72">1</text>
+  <text class="hc" x="344" y="63">Chọn metaclass</text>
+  <text class="sc" x="344" y="82">không có metaclass= nên lấy metaclass của Model: <tspan class="cd">type</tspan></text>
+
+  <rect class="box" x="308" y="100" width="432" height="48" rx="8"/>
+  <circle class="n" cx="326" cy="124" r="9"/><text class="nt" x="326" y="128">2</text>
+  <text class="hc" x="344" y="119">Chuẩn bị namespace, chạy thân class</text>
+  <text class="cd" x="344" y="138">{'id': Field(), 'email': Field()}</text>
+
+  <rect class="box" x="308" y="156" width="432" height="48" rx="8"/>
+  <circle class="n" cx="326" cy="180" r="9"/><text class="nt" x="326" y="184">3</text>
+  <text class="hc" x="344" y="175"><tspan class="cd">type.__new__</tspan> tạo object class User</text>
+  <text class="sc" x="344" y="194">class cũng là object: <tspan class="cd">type(User) is type</tspan></text>
+
+  <rect class="ext" x="308" y="212" width="432" height="48" rx="8"/>
+  <circle class="n" cx="326" cy="236" r="9"/><text class="nt" x="326" y="240">4</text>
+  <text class="hc" x="344" y="231"><tspan class="cd">__set_name__</tspan> cho từng Field</text>
+  <text class="cd" x="344" y="250">Field.__set_name__(User, 'id'), (User, 'email')</text>
+
+  <rect class="ext" x="308" y="268" width="432" height="48" rx="8"/>
+  <circle class="n" cx="326" cy="292" r="9"/><text class="nt" x="326" y="296">5</text>
+  <text class="hc" x="344" y="287"><tspan class="cd">Model.__init_subclass__(table="users")</tspan></text>
+  <text class="sc" x="344" y="306">đặt table, columns; ghi User vào Model.registry</text>
+
+  <path class="ln" d="M524,92 L524,98" marker-end="url(#a)"/>
+  <path class="ln" d="M524,148 L524,154" marker-end="url(#a)"/>
+  <path class="ln" d="M524,204 L524,210" marker-end="url(#a)"/>
+  <path class="ln" d="M524,260 L524,266" marker-end="url(#a)"/>
+  <path class="ln" d="M308,300 L290,300 L290,240 L284,240" marker-end="url(#a)"/>
+
+  <line x1="20" y1="334" x2="740" y2="334" stroke="#e2e8f0"/>
+  <text class="lg" x="20" y="356">Bước 4 chạy trước bước 5, nên lúc <tspan class="cd">__init_subclass__</tspan> quét cột thì mỗi Field đã biết tên của nó.</text>
+  <text class="lg" x="20" y="378">Gán sau khi class đã tạo (<tspan class="cd">User.extra = Field()</tspan>) không đi qua bước 4: phải gọi tay <tspan class="cd">__set_name__</tspan>.</text>
+</svg>

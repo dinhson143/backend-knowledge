@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hàm handle(event) dùng match: bốn input đi qua các case từ trên xuống, case khớp đầu tiên thắng; dict click có key thừa extra vẫn khớp mapping pattern và gán x, y; dict key qua class pattern str(k) và guard len(k) == 1; list ["mv", "a", "b"] khớp sequence pattern [cmd, *args]; chuỗi "mv a b" không khớp sequence pattern nên rơi về case _; tên trần như case RED là capture pattern khớp mọi giá trị</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dn { stroke: #94a3b8; stroke-width: 2; fill: none; stroke-dasharray: 2 4; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26"><tspan class="cd">match</tspan> thử từng case từ trên xuống; case đầu tiên khớp hình dạng (và guard) thắng.</text>
+  <text class="hl" x="20" y="56">Input</text>
+  <text class="hl" x="262" y="56">case, theo thứ tự</text>
+  <text class="hl" x="604" y="56">Trả về</text>
+
+  <!-- Input -->
+  <rect class="box" x="20" y="66" width="210" height="50" rx="8"/>
+  <text class="cd" x="30" y="86">{"type": "click",</text>
+  <text class="cd" x="38" y="104">"x": 1, "y": 2, "extra": 0}</text>
+  <rect class="box" x="20" y="134" width="210" height="50" rx="8"/>
+  <text class="cd" x="30" y="163">{"type": "key", "key": "q"}</text>
+  <rect class="box" x="20" y="202" width="210" height="50" rx="8"/>
+  <text class="cd" x="30" y="231">["mv", "a", "b"]</text>
+  <rect class="box" x="20" y="270" width="210" height="50" rx="8"/>
+  <text class="cd" x="30" y="299">"mv a b"</text>
+
+  <!-- Case -->
+  <rect class="app" x="262" y="66" width="300" height="50" rx="8"/>
+  <text class="cd" x="274" y="86">case {"type": "click",</text>
+  <text class="cd" x="316" y="104">"x": x, "y": y}:</text>
+  <rect class="app" x="262" y="134" width="300" height="50" rx="8"/>
+  <text class="cd" x="274" y="154">case {"type": "key", "key": str(k)}</text>
+  <text class="cd" x="309" y="172">if len(k) == 1:</text>
+  <rect class="app" x="262" y="202" width="300" height="50" rx="8"/>
+  <text class="cd" x="274" y="231">case [cmd, *args]:</text>
+  <rect class="app" x="262" y="270" width="300" height="50" rx="8"/>
+  <text class="cd" x="274" y="299">case _:</text>
+  <path class="dn" d="M576,72 L576,314"/>
+  <path class="ln" d="M576,306 L576,316" marker-end="url(#a)"/>
+  <circle class="n" cx="576" cy="190" r="9"/><text class="nt" x="576" y="194">1</text>
+
+  <!-- Output -->
+  <rect class="srv" x="604" y="72" width="136" height="38" rx="8"/><text class="cm" x="672" y="95">"click 1,2"</text>
+  <rect class="srv" x="604" y="140" width="136" height="38" rx="8"/><text class="cm" x="672" y="163">"key q"</text>
+  <rect class="srv" x="604" y="208" width="136" height="38" rx="8"/><text class="cm" x="672" y="231">"mv 2 args"</text>
+  <rect class="box" x="604" y="276" width="136" height="38" rx="8"/><text class="cm" x="672" y="299">"unknown"</text>
+
+  <path class="ln" d="M230,91 L258,91" marker-end="url(#a)"/>
+  <path class="ln" d="M230,159 L258,159" marker-end="url(#a)"/>
+  <path class="ln" d="M230,227 L258,227" marker-end="url(#a)"/>
+  <path class="ln" d="M230,295 L258,295" marker-end="url(#a)"/>
+  <path class="ln" d="M562,91 L600,91" marker-end="url(#a)"/>
+  <path class="ln" d="M562,159 L600,159" marker-end="url(#a)"/>
+  <path class="ln" d="M562,227 L600,227" marker-end="url(#a)"/>
+  <path class="ln" d="M562,295 L600,295" marker-end="url(#a)"/>
+  <circle class="n" cx="244" cy="78" r="9"/><text class="nt" x="244" y="82">2</text>
+  <circle class="n" cx="244" cy="146" r="9"/><text class="nt" x="244" y="150">3</text>
+  <circle class="n" cx="244" cy="282" r="9"/><text class="nt" x="244" y="286">4</text>
+  <text class="sc" x="20" y="130">key thừa "extra" vẫn khớp</text>
+  <text class="sc" x="20" y="334">chuỗi không khớp sequence pattern</text>
+
+  <!-- Bẫy -->
+  <rect class="err" x="20" y="348" width="720" height="40" rx="8"/>
+  <text class="lg" x="34" y="373"><tspan style="font-weight:650">Bẫy:</tspan> <tspan class="cd">case RED:</tspan> là capture pattern, khớp mọi giá trị và gán vào tên RED; so hằng thì viết <tspan class="cd">case Color.RED:</tspan>.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">1</text>
+  <text class="lg" x="42" y="428">Subject được so với từng case từ trên xuống; case đầu tiên khớp thắng, các case sau không được thử.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">2</text>
+  <text class="lg" x="42" y="450">Mapping pattern chỉ cần đủ key nêu ra; khớp thì gán luôn x, y trong cùng một bước.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">str(k) kiểm kiểu và gán k; guard if chỉ chạy sau khi hình dạng đã khớp, guard sai thì thử case kế.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">4</text>
+  <text class="lg" x="42" y="494">Không case nào khớp thì về case _ (wildcard), luôn khớp; "mv a b" là str nên trượt [cmd, *args].</text>
+</svg>

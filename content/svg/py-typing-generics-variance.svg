@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Variance với Circle là lớp con của Shape: list là invariant nên list[Circle] không thay được list[Shape] vì hàm nhận có thể append Shape; Sequence là covariant nên Sequence[Circle] thay được Sequence[Shape] vì chỉ đọc; tham số của Callable là contravariant nên Callable[[Shape], float] thay được Callable[[Circle], float], chiều ngược lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .row { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .scm { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .no { font-size: 12.5px; font-weight: 650; fill: #b42318; }
+      .yes { font-size: 12.5px; font-weight: 650; fill: #0f7b5f; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .bad { stroke: #e05a5a; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Biết <tspan class="cd">Circle</tspan> là lớp con của <tspan class="cd">Shape</tspan>; <tspan class="cd">X[Circle]</tspan> có dùng được ở chỗ cần <tspan class="cd">X[Shape]</tspan> không?</text>
+  <text class="sc" x="140" y="54">Có kiểu này</text>
+  <text class="sc" x="376" y="54">dùng ở chỗ cần kiểu này</text>
+
+  <!-- Invariant -->
+  <rect class="row" x="16" y="62" width="728" height="80" rx="10"/>
+  <text class="hc" x="28" y="90">Invariant</text>
+  <text class="sc" x="28" y="108">list, TypeVar</text>
+  <text class="sc" x="28" y="124">thường</text>
+  <rect class="app" x="140" y="82" width="176" height="40" rx="8"/><text class="cm" x="228" y="106">list[Circle]</text>
+  <path class="bad" d="M316,102 L372,102" marker-end="url(#a)"/>
+  <rect class="box" x="376" y="82" width="176" height="40" rx="8"/><text class="cm" x="464" y="106">list[Shape]</text>
+  <text class="no" x="566" y="96">✗ không</text>
+  <text class="sc" x="566" y="114">hàm nhận có thể</text>
+  <text class="sc" x="566" y="130">append một Shape</text>
+
+  <!-- Covariant -->
+  <rect class="row" x="16" y="152" width="728" height="80" rx="10"/>
+  <text class="hc" x="28" y="180">Covariant</text>
+  <text class="sc" x="28" y="198">Sequence,</text>
+  <text class="sc" x="28" y="214">FrozenSet</text>
+  <rect class="app" x="140" y="172" width="176" height="40" rx="8"/><text class="cm" x="228" y="196">Sequence[Circle]</text>
+  <path class="ln" d="M316,192 L372,192" marker-end="url(#a)"/>
+  <rect class="box" x="376" y="172" width="176" height="40" rx="8"/><text class="cm" x="464" y="196">Sequence[Shape]</text>
+  <text class="yes" x="566" y="186">✓ được</text>
+  <text class="sc" x="566" y="204">chỉ đọc: lấy ra luôn</text>
+  <text class="sc" x="566" y="220">là Circle, vẫn là Shape</text>
+
+  <!-- Contravariant -->
+  <rect class="row" x="16" y="242" width="728" height="80" rx="10"/>
+  <text class="hc" x="28" y="270">Contravariant</text>
+  <text class="sc" x="28" y="288">tham số của</text>
+  <text class="sc" x="28" y="304">Callable</text>
+  <rect class="app" x="140" y="262" width="176" height="40" rx="8"/><text class="cm" x="228" y="286">Callable[[Shape], float]</text>
+  <path class="ln" d="M316,282 L372,282" marker-end="url(#a)"/>
+  <rect class="box" x="376" y="262" width="176" height="40" rx="8"/><text class="cm" x="464" y="286">Callable[[Circle], float]</text>
+  <text class="yes" x="566" y="276">✓ được, chiều ngược</text>
+  <text class="sc" x="566" y="294">hàm nhận mọi Shape</text>
+  <text class="sc" x="566" y="310">xử lý được Circle</text>
+
+  <text class="lg" x="20" y="348">Interpreter không kiểm variance: <tspan class="cd">add_one(circles)</tspan> vẫn chạy, rồi <tspan class="cd">circles[-1].r</tspan> ném AttributeError.</text>
+  <text class="lg" x="20" y="370">Hàm chỉ đọc thì nhận <tspan class="cd">Sequence[Shape]</tspan>; chỉ mypy hoặc pyright bắt được lỗi variance.</text>
+</svg>

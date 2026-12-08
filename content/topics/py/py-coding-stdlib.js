@@ -16,6 +16,13 @@ BK.topic({
     idea: "Gọi `heapq` giữ k phần tử, dành thời gian giải thích vì sao là O(n log k).",
     tradeoff: "Interviewer có thể hỏi heap chạy bên dưới thế nào, nên vẫn phải hiểu cơ chế.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-coding-stdlib-top-k-heap.svg",
+      caption: "Trace top_k([5, 1, 9, 3, 7], 3): min-heap giữ tối đa k phần tử, mỗi lần quá k thì heappop bỏ phần tử nhỏ nhất ở đỉnh.",
+      source: "https://docs.python.org/3/library/heapq.html",
+    },
+  ],
   table: {
     head: ["Bài", "Dùng", "Lưu ý"],
     rows: [

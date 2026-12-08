@@ -17,6 +17,13 @@ BK.topic({
     idea: "Bật debug mode ở staging; loop log callback chậm kèm tên coroutine và dòng tạo task.",
     tradeoff: "Debug mode tốn thêm CPU và log nên chỉ bật ở dev, test, staging.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-asyncio-pitfalls-blocking-loop.svg",
+      caption: "time.sleep trong async def giữ cả event loop 0,3 s và bị debug mode log, còn to_thread đẩy việc sang default executor để loop rảnh.",
+      source: "https://docs.python.org/3/library/asyncio-dev.html",
+    },
+  ],
   table: {
     head: ["Triệu chứng", "Nguyên nhân", "Sửa"],
     rows: [
@@ -62,6 +69,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một lời gọi blocking làm chậm cả loop",
+      flow: true,
+      points: [
+        {
+          t: "**Code đồng bộ chiếm loop** — `time.sleep(0.3)` trong `async def` chạy thẳng trên thread của event loop.",
+          why: "Loop không giành lại được thread đang chạy code đồng bộ (https://docs.python.org/3/library/asyncio-task.html). `timeout()` cũng không cắt được, vì việc huỷ chỉ xảy ra ở `await`.",
+        },
+        {
+          t: "**Task khác phải chờ** — request đã sẵn sàng cũng chỉ chạy sau 0,3 s, nên mọi endpoint chậm cùng lúc.",
+          why: "Không có exception nào, chỉ p99 tăng. Vì vậy lỗi này khó thấy nếu chỉ nhìn log lỗi.",
+        },
+        {
+          t: "**Debug mode chỉ chỗ hỏng** — callback chạy quá `slow_callback_duration` bị log `took 0.301 seconds` kèm tên coroutine.",
+          why: "Ngưỡng mặc định 0,1 s; bật bằng `asyncio.run(main(), debug=True)`, `PYTHONASYNCIODEBUG=1` hoặc `python -X dev` (https://docs.python.org/3/library/asyncio-dev.html).",
+        },
+        {
+          t: "**`to_thread` giải phóng loop** — hàm blocking chạy trong thread của default executor, loop rảnh cho task khác.",
+          why: "Pool mặc định có `min(32, process_cpu_count() + 4)` thread và dùng chung, cả `getaddrinfo` cũng dùng (https://docs.python.org/3/library/concurrent.futures.html). Việc nặng nên có executor riêng.",
+        },
+      ],
+    },
     {
       title: "Debug mode bắt lời gọi blocking",
       code: {
