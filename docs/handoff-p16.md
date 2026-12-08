@@ -23,3 +23,9 @@ Trạng thái 2026-12-07, session trước dừng theo yêu cầu user.
 ## Việc tuỳ chọn
 - D2900 trong decisions.md ghi "tới 12", topic arch-service-based giờ ghi "khoảng 6 tới 12": có thể chỉnh cho khớp.
 - Glossary RSS còn xung đột nghĩa (Resident Set Size vs Receive Side Scaling).
+## Bổ sung nội dung (user yêu cầu 2026-12-08)
+So với hai bài đọc ngoài (Connection Pooling cho System Design; so sánh RabbitMQ, Kafka, BullMQ, SQS, SNS), site còn thiếu:
+- Topic Connection Pool (`cs/io-connection-pool`): thêm cách tính cỡ pool theo Little's Law (số request mỗi giây × thời gian giữ connection), và RDS Proxy như lựa chọn pooler managed trên AWS. Nguồn: docs PgBouncer, AWS RDS Proxy, HikariCP pool sizing.
+- BullMQ chưa có: job queue trên Redis (retry, delay, priority, rate limit). Có thể thêm vào topic Message Queue, hoặc thành topic mới. Nguồn: docs.bullmq.io.
+- Chưa có bảng gộp so sánh RabbitMQ, Kafka, BullMQ, SQS, SNS ở một chỗ: cách lưu, cách phân phối, replay, thứ tự, khi nào chọn. Đặt trong topic Message Queue, trỏ sang các topic chuyên sâu bằng "Xem <title>.".
+Làm theo quy trình writer → reviewer fact như trên, ghi D-number mới.
