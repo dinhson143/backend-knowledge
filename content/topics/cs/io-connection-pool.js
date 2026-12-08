@@ -52,6 +52,10 @@ BK.topic({
       why: "Pool nhỏ, nhiều thread chờ là chủ ý: một demo của Oracle giảm pool từ 2048 xuống 96 kết nối mà response từ khoảng 100 ms còn khoảng 2 ms (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).",
     },
     {
+      t: "**Little's Law**: kết nối bận trung bình = request/giây × thời gian giữ kết nối, cộng dư cho đỉnh tải.",
+      why: "Định luật L = λW gần như không cần giả định về thời gian đến, thời gian phục vụ hay thứ tự phục vụ (https://doi.org/10.1287/opre.1110.0940). Ví dụ 200 request/giây, mỗi request giữ kết nối 50 ms: trung bình 10 kết nối bận. Gọi API ngoài 200 ms ngay trong transaction đẩy thời gian giữ lên 250 ms, nhu cầu thành 50 kết nối. Số đó vượt khởi điểm `core × 2 + số đĩa` thì rút ngắn thời gian giữ, đừng nới pool.",
+    },
+    {
       t: "**Deadlock trong pool**: mỗi thread giữ nhiều kết nối cùng lúc thì pool phải ít nhất `Tn × (Cm − 1) + 1`.",
       why: "`Tn` là số thread, `Cm` là số kết nối một thread giữ cùng lúc. Cách tốt hơn: mỗi đơn vị việc chỉ một kết nối.",
     },
@@ -100,9 +104,31 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "RDS Proxy: connection pool do AWS quản lý",
+      intro: "RDS Proxy đứng giữa app và RDS, giữ pool kết nối DB dùng chung cho mọi client.",
+      points: [
+        {
+          t: "**Multiplexing**: nhiều kết nối client dùng chung ít kết nối DB; sau mỗi transaction proxy có thể đổi sang kết nối DB khác.",
+          why: "Proxy nhận biết transaction kết thúc qua protocol, không dò chữ `COMMIT` (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html). Pool hết thì proxy xếp hàng hoặc throttle; vượt giới hạn cấu hình thì từ chối kết nối (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html). Lambda mở nhiều kết nối ngắn nên là trường hợp AWS gợi ý dùng (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html).",
+        },
+        {
+          t: "**Failover**: proxy giữ kết nối client và tự chuyển sang instance chính mới, app không chờ DNS.",
+          why: "Với RDS Multi-AZ, proxy nhận kết nối ở cùng địa chỉ IP rồi nối sang standby được nâng lên; chỉ kết nối đang giữa transaction hoặc câu SQL bị huỷ (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html). Proxy bỏ qua DNS cache nên rút thời gian failover tới 66% với Multi-AZ DB instance (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html).",
+        },
+        {
+          t: "**Pinning**: client đổi state session thì proxy ghim nó vào một kết nối DB tới khi client ngắt.",
+          why: "Mọi engine: câu SQL dài hơn 16 KB. Riêng PostgreSQL: `SET` (trừ `SET LOCAL` trong transaction), `PREPARE`, bảng tạm, `LISTEN`, `pg_advisory_lock`. Kết nối bị ghim không phục vụ client khác, nên ghim nhiều là mất lợi ích pool. Đo bằng metric `DatabaseConnectionsCurrentlySessionPinned`; chuyển `SET` dùng chung vào initialization query của proxy (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html).",
+        },
+        {
+          t: "**Khác PgBouncer transaction pooling**: PgBouncer bỏ hẳn `SET`, `LISTEN`, `PREPARE`, advisory lock mức session, còn RDS Proxy giữ đúng nghĩa bằng cách ghim.",
+          why: "Bảng tính năng PgBouncer ghi các lệnh đó không bao giờ hỗ trợ ở transaction pooling (https://www.pgbouncer.org/features.html). RDS Proxy phát hiện các lệnh đó và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
+        },
+      ],
+    },
   ],
   tips: [
-    "Hỏi cỡ pool thì tính ngược từ `max_connections`: chia cho số instance, trừ dự trữ, rồi kiểm bằng công thức `core × 2 + số đĩa`.",
+    "Hỏi cỡ pool: ước nhu cầu bằng request/giây × thời gian giữ, rồi đối chiếu `max_connections` chia số instance và `core × 2 + số đĩa`.",
     {
       t: "Hỏi DB rảnh mà app báo hết kết nối: nói leak hoặc transaction giữ kết nối, rồi cách đo bằng metric pool.",
       why: "Transaction giữ kết nối thường do gọi dịch vụ ngoài ngay trong transaction. Metric cần xem: kết nối đang dùng, số lần chờ, thời gian chờ.",
