@@ -781,6 +781,8 @@
     "content/sims/chandy-lamport.js",
     "content/sims/tus-resume.js",
     "content/sims/es-expected-version.js",
+    "content/sims/kafka-txn-fence.js",
+    "content/sims/inbox-dedup.js",
     "content/roadmap.js",
     // engine + app luôn nạp cuối
     "engine/diagrams.js",
