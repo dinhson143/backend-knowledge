@@ -13,6 +13,13 @@ BK.topic({
     idea: "Đọc rubric công khai của từng loại vòng, tập đúng tiêu chí được chấm.",
     tradeoff: "Rubric công khai chỉ là khung chung; công ty thật đặt trọng số khác và không công bố.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-interview-process-rounds.svg",
+      caption: "Bốn bước từ lọc CV tới quyết định: mỗi vòng onsite chấm theo bộ tiêu chí riêng, cuối cùng gộp tín hiệu theo thang 4 bậc.",
+      source: "https://www.techinterviewhandbook.org/coding-interview-rubrics/",
+    },
+  ],
   table: {
     head: ["Vòng", "Tiêu chí hay gặp", "Theo"],
     rows: [
@@ -52,18 +59,29 @@ BK.topic({
       },
     ],
   },
-  points: [
+  sections: [
     {
-      t: "**Lọc CV** là cửa đầu tiên. Sau đó là một vòng lọc: quiz, online assessment, take-home hoặc **phone screen**.",
-      why: "Phone screen phổ biến nhất, làm trên editor chung và thường không chạy được code; take-home hiếm, hay gặp ở startup (https://www.techinterviewhandbook.org/software-engineering-interview-guide/). Cách viết CV qua vòng lọc: xem Viết CV kỹ sư phần mềm.",
-    },
-    {
-      t: "**Onsite** thường là bước cuối trước quyết định offer: vài giờ, gồm coding, system design, behavioral.",
-      why: "System design thường có từ mid trở lên. Onsite có thể làm trên bảng trắng hoặc laptop. Cuộc gọi recruiter trước đó và bước nhận offer sau đó: xem Vòng recruiter screen, Đọc offer & đàm phán.",
-    },
-    {
-      t: "Thang điểm thường 4 bậc từ **strong hire** tới **strong no hire**; tên bậc khác nhau tuỳ nơi.",
-      why: "Qua phone screen thường cần từ leaning hire trở lên. Các vòng onsite lệch nhau thì người chấm họp bàn, không cộng điểm máy móc (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
+      title: "Các vòng theo thứ tự",
+      intro: "Bốn bước theo đúng số trong sơ đồ; số vòng và tên gọi khác nhau tuỳ công ty.",
+      flow: true,
+      points: [
+        {
+          t: "**Lọc CV** là cửa đầu tiên, đứng trước mọi vòng phỏng vấn.",
+          why: "Không qua lọc CV thì không có vòng nào để tập rubric. Cách viết CV qua vòng lọc: xem Viết CV kỹ sư phần mềm.",
+        },
+        {
+          t: "**Vòng lọc**: quiz, online assessment, take-home hoặc **phone screen**.",
+          why: "Phone screen phổ biến nhất, làm trên editor chung và thường không chạy được code; take-home hiếm, hay gặp ở startup (https://www.techinterviewhandbook.org/software-engineering-interview-guide/). Phone screen thường chỉ một người chấm, nên cần mức tương đương leaning hire trở lên mới vào onsite (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
+        },
+        {
+          t: "**Onsite** thường là bước cuối trước quyết định offer: vài giờ, gồm coding, system design, behavioral.",
+          why: "System design thường có từ mid trở lên. Onsite có thể làm trên bảng trắng hoặc laptop. Cuộc gọi recruiter trước đó và bước nhận offer sau đó: xem Vòng recruiter screen, Đọc offer & đàm phán.",
+        },
+        {
+          t: "**Gộp tín hiệu**: thang thường 4 bậc từ **strong hire** tới **strong no hire**; tên bậc khác nhau tuỳ nơi.",
+          why: "Nhiều công ty cho ứng viên đi hết các vòng rồi quyết định trên cả gói. Các vòng lệch nhau thì người chấm họp bàn theo tín hiệu, không cộng điểm máy móc (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
+        },
+      ],
     },
   ],
   tips: [

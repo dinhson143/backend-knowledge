@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi dòng kể một thành tích: việc bạn làm và kết quả đo được, lấy từ ngân hàng câu chuyện STAR.",
     tradeoff: "Chỉnh CV theo từng tin tuyển tốn thời gian, nhưng một bản chung dễ thiếu từ khoá mà bộ lọc tìm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-resume-star-to-line.svg",
+      caption: "Chuyện migration trong ngân hàng STAR thành một dòng CV theo công thức tóm tắt thành tích, hành động, kết quả định lượng.",
+      source: "https://www.techinterviewhandbook.org/resume/",
+    },
+  ],
   sections: [
     {
       title: "Các mục theo thứ tự",

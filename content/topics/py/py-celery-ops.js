@@ -19,6 +19,18 @@ BK.topic({
     idea: "Route theo thời gian chạy và độ gấp, mỗi queue có worker, concurrency và giới hạn riêng.",
     tradeoff: "Nhiều deployment worker phải theo dõi; queue ít việc vẫn giữ process chạy không.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-celery-ops-queue-routing.svg",
+      caption: "Ba task đi ba queue, mỗi queue có deployment worker riêng; queue crm chỉ một worker vì rate limit tính trên từng worker.",
+      source: "https://docs.celeryq.dev/en/stable/userguide/routing.html",
+    },
+    {
+      src: "content/svg/py-celery-ops-shutdown-timeline.svg",
+      caption: "Deploy một pod worker đang chạy task 5 phút: SIGTERM, hết 30 giây thì SIGKILL, message chưa ack quay lại queue và task chạy lại từ đầu.",
+      source: "https://docs.celeryq.dev/en/stable/userguide/workers.html",
+    },
+  ],
   table: {
     head: ["Cài đặt", "Mặc định", "Đặt khi nào"],
     rows: [
