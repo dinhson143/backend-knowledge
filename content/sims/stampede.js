@@ -1,7 +1,7 @@
 BK.sim({
   id: "stampede",
   title: "Cache stampede và single flight",
-  topics: ["caching"],
+  topics: ["caching", "cache-warming-refresh"],
   scenario: "Key `feed:hot` đang phục vụ 50k req/s thì hết TTL; DB sẽ ra sao?",
   context: "Hot key hết hạn làm hàng loạt request cùng miss và cùng rebuild từ DB, gọi là **cache stampede**. Theo dõi CPU dưới Database và số request chờ dưới App Servers; variant 2 dùng **single flight** gom các miss thành một query.",
   nodes: [
