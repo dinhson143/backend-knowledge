@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Binary search trên đáp án cho Koko với piles 3, 6, 7, 11 và h = 8: số giờ cần giảm theo tốc độ nên ok(v) là False rồi True; bốn vòng thu hẹp khoảng nửa mở [lo, hi) từ [1, 12) về 4</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="492" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Koko <tspan class="m">piles = [3, 6, 7, 11]</tspan>, <tspan class="m">h = 8</tspan>: tìm tốc độ v nhỏ nhất có <tspan class="m">ok(v)</tspan> đúng</text>
+<text class="t" x="20" y="68">tốc độ v</text>
+<text class="t" x="20" y="100">giờ cần</text>
+<text class="t" x="20" y="132"><tspan class="m">ok(v)</tspan></text>
+<rect class="past" x="110" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="128" y="67.5">1</text>
+<rect class="out" x="110" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="128" y="99.5">27</text>
+<text class="s c" x="128" y="136" style="fill:#c62828">False</text>
+<rect class="past" x="150" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="168" y="67.5">2</text>
+<rect class="out" x="150" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="168" y="99.5">15</text>
+<text class="s c" x="168" y="136" style="fill:#c62828">False</text>
+<rect class="past" x="190" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="208" y="67.5">3</text>
+<rect class="out" x="190" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="208" y="99.5">10</text>
+<text class="s c" x="208" y="136" style="fill:#c62828">False</text>
+<rect class="past" x="230" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="248" y="67.5">4</text>
+<rect class="ok" x="230" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="248" y="99.5">8</text>
+<text class="s c" x="248" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="270" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="288" y="67.5">5</text>
+<rect class="ok" x="270" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="288" y="99.5">8</text>
+<text class="s c" x="288" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="310" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="328" y="67.5">6</text>
+<rect class="ok" x="310" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="328" y="99.5">6</text>
+<text class="s c" x="328" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="350" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="368" y="67.5">7</text>
+<rect class="ok" x="350" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="368" y="99.5">5</text>
+<text class="s c" x="368" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="390" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="408" y="67.5">8</text>
+<rect class="ok" x="390" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="408" y="99.5">5</text>
+<text class="s c" x="408" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="430" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="448" y="67.5">9</text>
+<rect class="ok" x="430" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="448" y="99.5">5</text>
+<text class="s c" x="448" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="470" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="488" y="67.5">10</text>
+<rect class="ok" x="470" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="488" y="99.5">5</text>
+<text class="s c" x="488" y="136" style="fill:#0f7a5f">True</text>
+<rect class="past" x="510" y="50" width="36" height="26" rx="5"/>
+<text class="ch" x="528" y="67.5">11</text>
+<rect class="ok" x="510" y="82" width="36" height="26" rx="5"/>
+<text class="ch" x="528" y="99.5">4</text>
+<text class="s c" x="528" y="136" style="fill:#0f7a5f">True</text>
+<text class="s" x="554" y="100">≤ 8?</text>
+<text class="s" x="554" y="128">False…False</text>
+<text class="s" x="554" y="142">True…True</text>
+<line class="ld" x1="20" y1="154" x2="740" y2="154"/>
+<text class="hl" x="20" y="176">Mỗi vòng: ô xanh là khoảng <tspan class="m">[lo, hi)</tspan> còn lại, ô cam là <tspan class="m">mid</tspan></text>
+<circle class="n" cx="28" cy="202" r="9"/><text class="nt" x="28" y="206">1</text>
+<text class="t" x="44" y="207"><tspan class="m">[1, 12)</tspan></text>
+<rect class="win" x="110" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="128" y="206.5">1</text>
+<rect class="win" x="150" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="168" y="206.5">2</text>
+<rect class="win" x="190" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="208" y="206.5">3</text>
+<rect class="win" x="230" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="248" y="206.5">4</text>
+<rect class="win" x="270" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="288" y="206.5">5</text>
+<rect class="win" x="310" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="328" y="206.5">6</text>
+<rect class="win" x="350" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="368" y="206.5">7</text>
+<rect class="win" x="390" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="408" y="206.5">8</text>
+<rect class="win" x="430" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="448" y="206.5">9</text>
+<rect class="win" x="470" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="488" y="206.5">10</text>
+<rect class="win" x="510" y="190" width="36" height="24" rx="5"/>
+<text class="ch" x="528" y="206.5">11</text>
+<text class="s" x="554" y="207"><tspan class="m">hi = 12</tspan>: v ≥ 12 coi là đúng</text>
+<circle class="n" cx="28" cy="234" r="9"/><text class="nt" x="28" y="238">2</text>
+<text class="t" x="44" y="239"><tspan class="m">[1, 12)</tspan></text>
+<rect class="win" x="110" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="128" y="238.5">1</text>
+<rect class="win" x="150" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="168" y="238.5">2</text>
+<rect class="win" x="190" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="208" y="238.5">3</text>
+<rect class="win" x="230" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="248" y="238.5">4</text>
+<rect class="win" x="270" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="288" y="238.5">5</text>
+<rect class="hot" x="310" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="328" y="238.5">6</text>
+<rect class="win" x="350" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="368" y="238.5">7</text>
+<rect class="win" x="390" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="408" y="238.5">8</text>
+<rect class="win" x="430" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="448" y="238.5">9</text>
+<rect class="win" x="470" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="488" y="238.5">10</text>
+<rect class="win" x="510" y="222" width="36" height="24" rx="5"/>
+<text class="ch" x="528" y="238.5">11</text>
+<text class="s" x="554" y="239">mid 6: 6 giờ ≤ 8, <tspan class="m">hi = 6</tspan></text>
+<circle class="n" cx="28" cy="266" r="9"/><text class="nt" x="28" y="270">3</text>
+<text class="t" x="44" y="271"><tspan class="m">[1, 6)</tspan></text>
+<rect class="win" x="110" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="128" y="270.5">1</text>
+<rect class="win" x="150" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="168" y="270.5">2</text>
+<rect class="hot" x="190" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="208" y="270.5">3</text>
+<rect class="win" x="230" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="248" y="270.5">4</text>
+<rect class="win" x="270" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="288" y="270.5">5</text>
+<rect class="past" x="310" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="328" y="270.5">6</text>
+<rect class="past" x="350" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="368" y="270.5">7</text>
+<rect class="past" x="390" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="408" y="270.5">8</text>
+<rect class="past" x="430" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="448" y="270.5">9</text>
+<rect class="past" x="470" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="488" y="270.5">10</text>
+<rect class="past" x="510" y="254" width="36" height="24" rx="5"/>
+<text class="ch" x="528" y="270.5">11</text>
+<text class="s" x="554" y="271">mid 3: 10 giờ &gt; 8, <tspan class="m">lo = 4</tspan></text>
+<circle class="n" cx="28" cy="298" r="9"/><text class="nt" x="28" y="302">2</text>
+<text class="t" x="44" y="303"><tspan class="m">[4, 6)</tspan></text>
+<rect class="past" x="110" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="128" y="302.5">1</text>
+<rect class="past" x="150" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="168" y="302.5">2</text>
+<rect class="past" x="190" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="208" y="302.5">3</text>
+<rect class="win" x="230" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="248" y="302.5">4</text>
+<rect class="hot" x="270" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="288" y="302.5">5</text>
+<rect class="past" x="310" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="328" y="302.5">6</text>
+<rect class="past" x="350" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="368" y="302.5">7</text>
+<rect class="past" x="390" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="408" y="302.5">8</text>
+<rect class="past" x="430" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="448" y="302.5">9</text>
+<rect class="past" x="470" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="488" y="302.5">10</text>
+<rect class="past" x="510" y="286" width="36" height="24" rx="5"/>
+<text class="ch" x="528" y="302.5">11</text>
+<text class="s" x="554" y="303">mid 5: 8 giờ ≤ 8, <tspan class="m">hi = 5</tspan></text>
+<circle class="n" cx="28" cy="330" r="9"/><text class="nt" x="28" y="334">2</text>
+<text class="t" x="44" y="335"><tspan class="m">[4, 5)</tspan></text>
+<rect class="past" x="110" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="128" y="334.5">1</text>
+<rect class="past" x="150" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="168" y="334.5">2</text>
+<rect class="past" x="190" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="208" y="334.5">3</text>
+<rect class="hot" x="230" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="248" y="334.5">4</text>
+<rect class="past" x="270" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="288" y="334.5">5</text>
+<rect class="past" x="310" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="328" y="334.5">6</text>
+<rect class="past" x="350" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="368" y="334.5">7</text>
+<rect class="past" x="390" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="408" y="334.5">8</text>
+<rect class="past" x="430" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="448" y="334.5">9</text>
+<rect class="past" x="470" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="488" y="334.5">10</text>
+<rect class="past" x="510" y="318" width="36" height="24" rx="5"/>
+<text class="ch" x="528" y="334.5">11</text>
+<text class="s" x="554" y="335">mid 4: 8 giờ ≤ 8, <tspan class="m">hi = 4</tspan></text>
+<circle class="n" cx="28" cy="362" r="9"/><text class="nt" x="28" y="366">4</text>
+<text class="t" x="44" y="367"><tspan class="m">[4, 4)</tspan></text>
+<rect class="past" x="110" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="128" y="366.5">1</text>
+<rect class="past" x="150" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="168" y="366.5">2</text>
+<rect class="past" x="190" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="208" y="366.5">3</text>
+<rect class="ok" x="230" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="248" y="366.5">4</text>
+<rect class="past" x="270" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="288" y="366.5">5</text>
+<rect class="past" x="310" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="328" y="366.5">6</text>
+<rect class="past" x="350" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="368" y="366.5">7</text>
+<rect class="past" x="390" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="408" y="366.5">8</text>
+<rect class="past" x="430" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="448" y="366.5">9</text>
+<rect class="past" x="470" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="488" y="366.5">10</text>
+<rect class="past" x="510" y="350" width="36" height="24" rx="5"/>
+<text class="ch" x="528" y="366.5">11</text>
+<text class="s" x="554" y="367">lo = hi = 4: trả <tspan style="font-weight:650">4</tspan></text>
+<rect class="grp" x="20" y="388" width="720" height="90" rx="10"/>
+<circle class="n" cx="42" cy="407" r="9"/><text class="nt" x="42" y="411">1</text>
+<text class="t" x="58" y="411.5">Đặt khoảng nửa mở <tspan class="m">[lo, hi) = [1, max(piles) + 1)</tspan>: mọi v &lt; lo sai, mọi v ≥ hi đúng.</text>
+<circle class="n" cx="42" cy="426" r="9"/><text class="nt" x="42" y="430">2</text>
+<text class="t" x="58" y="430.5"><tspan class="m">ok(mid)</tspan> đúng thì <tspan class="m">hi = mid</tspan>: mid có thể là đáp án nên vẫn giữ nó ở biên.</text>
+<circle class="n" cx="42" cy="445" r="9"/><text class="nt" x="42" y="449">3</text>
+<text class="t" x="58" y="449.5"><tspan class="m">ok(mid)</tspan> sai thì <tspan class="m">lo = mid + 1</tspan>: mọi tốc độ ≤ mid cũng không kịp.</text>
+<circle class="n" cx="42" cy="464" r="9"/><text class="nt" x="42" y="468">4</text>
+<text class="t" x="58" y="468.5">Khoảng rỗng khi lo = hi: lo là v đầu tiên đúng; 4 vòng thay cho 11 lần thử.</text>
+</svg>

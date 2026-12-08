@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 409" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Exchange argument trên năm khoảng A [0,4], B [1,3], C [4,7], D [5,9], E [8,10]: greedy theo điểm kết thúc chọn B, C, E; lời giải tối ưu O chọn A, C, E khác ở lựa chọn đầu; đổi A sang B không đụng C nên O thành chính lời giải greedy mà vẫn 3 khoảng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="407" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Chọn nhiều khoảng không chồng nhau nhất: vì sao lấy khoảng kết thúc sớm nhất là đúng</text>
+<line class="ln" x1="150" y1="58" x2="530" y2="58"/>
+<line class="ln" x1="150" y1="54" x2="150" y2="62"/>
+<text class="s c" x="150" y="50">0</text>
+<line class="ln" x1="188" y1="54" x2="188" y2="62"/>
+<text class="s c" x="188" y="50">1</text>
+<line class="ln" x1="226" y1="54" x2="226" y2="62"/>
+<text class="s c" x="226" y="50">2</text>
+<line class="ln" x1="264" y1="54" x2="264" y2="62"/>
+<text class="s c" x="264" y="50">3</text>
+<line class="ln" x1="302" y1="54" x2="302" y2="62"/>
+<text class="s c" x="302" y="50">4</text>
+<line class="ln" x1="340" y1="54" x2="340" y2="62"/>
+<text class="s c" x="340" y="50">5</text>
+<line class="ln" x1="378" y1="54" x2="378" y2="62"/>
+<text class="s c" x="378" y="50">6</text>
+<line class="ln" x1="416" y1="54" x2="416" y2="62"/>
+<text class="s c" x="416" y="50">7</text>
+<line class="ln" x1="454" y1="54" x2="454" y2="62"/>
+<text class="s c" x="454" y="50">8</text>
+<line class="ln" x1="492" y1="54" x2="492" y2="62"/>
+<text class="s c" x="492" y="50">9</text>
+<line class="ln" x1="530" y1="54" x2="530" y2="62"/>
+<text class="s c" x="530" y="50">10</text>
+<text class="t" x="20" y="87">A <tspan class="m">[0, 4]</tspan></text>
+<rect class="past" x="150" y="72" width="152" height="20" rx="5"/>
+<text class="t" x="20" y="113">B <tspan class="m">[1, 3]</tspan></text>
+<rect class="past" x="188" y="98" width="76" height="20" rx="5"/>
+<text class="t" x="20" y="139">C <tspan class="m">[4, 7]</tspan></text>
+<rect class="past" x="302" y="124" width="114" height="20" rx="5"/>
+<text class="t" x="20" y="165">D <tspan class="m">[5, 9]</tspan></text>
+<rect class="past" x="340" y="150" width="152" height="20" rx="5"/>
+<text class="t" x="20" y="191">E <tspan class="m">[8, 10]</tspan></text>
+<rect class="past" x="454" y="176" width="76" height="20" rx="5"/>
+<line class="ld" x1="20" y1="204" x2="740" y2="204"/>
+<text class="t" x="44" y="231">G (greedy)</text>
+<rect class="win" x="188" y="216" width="76" height="20" rx="5"/>
+<text class="t c" x="226" y="230.5">B</text>
+<rect class="win" x="302" y="216" width="114" height="20" rx="5"/>
+<text class="t c" x="359" y="230.5">C</text>
+<rect class="win" x="454" y="216" width="76" height="20" rx="5"/>
+<text class="t c" x="492" y="230.5">E</text>
+<circle class="n" cx="28" cy="261" r="9"/><text class="nt" x="28" y="265">1</text>
+<text class="t" x="44" y="265">O (tối ưu)</text>
+<rect class="hot" x="150" y="250" width="152" height="20" rx="5" style="stroke:#d64545;stroke-width:2"/>
+<text class="t c" x="226" y="264.5">A</text>
+<rect class="hot" x="302" y="250" width="114" height="20" rx="5"/>
+<text class="t c" x="359" y="264.5">C</text>
+<rect class="hot" x="454" y="250" width="76" height="20" rx="5"/>
+<text class="t c" x="492" y="264.5">E</text>
+<circle class="n" cx="28" cy="295" r="9"/><text class="nt" x="28" y="299">3</text>
+<text class="t" x="44" y="299">O sau khi đổi</text>
+<rect class="ok" x="188" y="284" width="76" height="20" rx="5" style="stroke:#2e9e5b;stroke-width:2"/>
+<text class="t c" x="226" y="298.5">B</text>
+<rect class="ok" x="302" y="284" width="114" height="20" rx="5"/>
+<text class="t c" x="359" y="298.5">C</text>
+<rect class="ok" x="454" y="284" width="76" height="20" rx="5"/>
+<text class="t c" x="492" y="298.5">E</text>
+<circle class="n" cx="552" cy="261" r="9"/><text class="nt" x="552" y="265">2</text>
+<text class="s" x="566" y="265">khác đầu tiên: A thay vì B</text>
+<text class="s" x="566" y="299">B xong ở 3: không đụng C</text>
+<rect class="grp" x="20" y="322" width="720" height="71" rx="10"/>
+<circle class="n" cx="42" cy="341" r="9"/><text class="nt" x="42" y="345">1</text>
+<text class="t" x="58" y="345.5">Giả sử tối ưu khác greedy: O = {A, C, E} cũng có 3 khoảng nhưng khác G = {B, C, E}.</text>
+<circle class="n" cx="42" cy="360" r="9"/><text class="nt" x="42" y="364">2</text>
+<text class="t" x="58" y="364.5">Tìm chỗ khác đầu tiên: O chọn A [0, 4], còn greedy chọn B [1, 3] vì B kết thúc sớm nhất.</text>
+<circle class="n" cx="42" cy="379" r="9"/><text class="nt" x="42" y="383">3</text>
+<text class="t" x="58" y="383.5">Đổi A sang B: B kết thúc không muộn hơn A nên không đụng C; O vẫn 3 khoảng và trùng G.</text>
+</svg>

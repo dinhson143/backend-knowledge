@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 441" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bảng DP Coin Change với coins 1, 3, 4 và amount 6: dp[0] = 0, mỗi ô a lấy 1 + min dp[a − c], điền a tăng dần được 0, 1, 2, 1, 1, 2, 2; dp[6] = 2 bằng 3 + 3 trong khi greedy lấy 4 + 1 + 1 tốn 3 đồng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="439" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Coin Change <tspan class="m">coins = [1, 3, 4]</tspan>, <tspan class="m">amount = 6</tspan>: điền <tspan class="m">dp[a]</tspan> từ trái sang phải</text>
+<text class="s c" x="198" y="114">a = 0</text>
+<text class="s c" x="276" y="114">a = 1</text>
+<text class="s c" x="354" y="114">a = 2</text>
+<text class="s c" x="432" y="114">a = 3</text>
+<text class="s c" x="510" y="114">a = 4</text>
+<text class="s c" x="588" y="114">a = 5</text>
+<text class="s c" x="666" y="114">a = 6</text>
+<path class="lg" d="M198.0,100 C198.0,52 432.0,52 432.0,98" marker-end="url(#ag)"/>
+<text class="s c" x="315" y="58" style="fill:#0f7a5f;font-weight:650">+ đồng 3</text>
+<path class="lg" d="M432.0,100 C432.0,52 666.0,52 666.0,98" marker-end="url(#ag)"/>
+<text class="s c" x="549" y="58" style="fill:#0f7a5f;font-weight:650">+ đồng 3</text>
+<circle class="n" cx="28" cy="137" r="9"/><text class="nt" x="28" y="141">1</text>
+<text class="t" x="44" y="142"><tspan class="m">dp[a]</tspan></text>
+<rect class="win" x="170" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="198" y="141.5">0</text>
+<rect class="fut" x="248" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="276" y="141.5">1</text>
+<rect class="fut" x="326" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="354" y="141.5">2</text>
+<rect class="ok" x="404" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="432" y="141.5">1</text>
+<rect class="fut" x="482" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="510" y="141.5">1</text>
+<rect class="fut" x="560" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="588" y="141.5">2</text>
+<rect class="ok" x="638" y="122" width="56" height="30" rx="5"/>
+<text class="ch" x="666" y="141.5">2</text>
+<circle class="n" cx="710" cy="137" r="9"/><text class="nt" x="710" y="141">5</text>
+<circle class="n" cx="28" cy="176" r="9"/><text class="nt" x="28" y="180">2</text>
+<text class="t" x="44" y="180">đồng c chọn</text>
+<text class="t" x="44" y="206">từ ô a − c</text>
+<text class="s c" x="198" y="180">base</text>
+<text class="t m c" x="198" y="206">–</text>
+<text class="t m c" x="276" y="180">1</text>
+<text class="t m c" x="276" y="206">0</text>
+<text class="t m c" x="354" y="180">1</text>
+<text class="t m c" x="354" y="206">1</text>
+<text class="t m c" x="432" y="180">3</text>
+<text class="t m c" x="432" y="206">0</text>
+<text class="t m c" x="510" y="180">4</text>
+<text class="t m c" x="510" y="206">0</text>
+<text class="t m c" x="588" y="180">1</text>
+<text class="t m c" x="588" y="206">4</text>
+<text class="t m c" x="666" y="180">3</text>
+<text class="t m c" x="666" y="206">3</text>
+<circle class="n" cx="198" cy="226" r="9"/><text class="nt" x="198" y="230">3</text>
+<line class="lb" x1="218" y1="226" x2="666" y2="226" marker-end="url(#ab)"/>
+<circle class="n" cx="432" cy="226" r="9"/><text class="nt" x="432" y="230">4</text>
+<text class="s" x="448" y="221">a tăng dần</text>
+<rect class="out" x="20" y="246" width="352" height="54" rx="8"/>
+<text class="t" x="34" y="267">Greedy lấy đồng lớn nhất trước:</text>
+<text class="t" x="34" y="287">4 + 1 + 1 = <tspan style="font-weight:650">3</tspan> đồng</text>
+<rect class="ok" x="388" y="246" width="352" height="54" rx="8"/>
+<text class="t" x="402" y="267">DP: <tspan class="m">dp[6] = dp[3] + 1</tspan></text>
+<text class="t" x="402" y="287">3 + 3 = <tspan style="font-weight:650">2</tspan> đồng</text>
+<rect class="grp" x="20" y="316" width="720" height="109" rx="10"/>
+<circle class="n" cx="42" cy="335" r="9"/><text class="nt" x="42" y="339">1</text>
+<text class="t" x="58" y="339.5">State: <tspan class="m">dp[a]</tspan> là số đồng ít nhất để có đúng tổng a.</text>
+<circle class="n" cx="42" cy="354" r="9"/><text class="nt" x="42" y="358">2</text>
+<text class="t" x="58" y="358.5">Transition: <tspan class="m">dp[a] = 1 + min(dp[a − c])</tspan> trên mọi đồng c ≤ a; mũi tên xanh lá là đường 0 → 3 → 6.</text>
+<circle class="n" cx="42" cy="373" r="9"/><text class="nt" x="42" y="377">3</text>
+<text class="t" x="58" y="377.5">Base case: <tspan class="m">dp[0] = 0</tspan>, các ô khác khởi tạo <tspan class="m">amount + 1</tspan> (chưa đạt được).</text>
+<circle class="n" cx="42" cy="392" r="9"/><text class="nt" x="42" y="396">4</text>
+<text class="t" x="58" y="396.5">Thứ tự tính: a tăng dần, nên <tspan class="m">dp[a − c]</tspan> đã xong khi tính <tspan class="m">dp[a]</tspan>.</text>
+<circle class="n" cx="42" cy="411" r="9"/><text class="nt" x="42" y="415">5</text>
+<text class="t" x="58" y="415.5">Ô đáp án: <tspan class="m">dp[6] = 2</tspan>; còn bằng <tspan class="m">amount + 1</tspan> thì trả −1.</text>
+</svg>

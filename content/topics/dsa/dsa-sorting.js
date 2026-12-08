@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dùng sort ổn định, hoặc gộp hai key vào một tuple `key=lambda e: (e.dept, -e.salary)`.",
     tradeoff: "Merge sort ổn định nhưng tốn O(n) bộ nhớ; quick sort tại chỗ thì không ổn định.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-sorting-stable-two-pass.svg",
+      caption: "Sort lương giảm dần rồi sort phòng ban bằng sort ổn định giữ thứ tự lương trong mỗi phòng, ra dung, binh, an, chi như key tuple.",
+      source: "https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts",
+    },
+  ],
   table: {
     head: ["Thuật toán", "Thời gian", "Bộ nhớ thêm", "Ổn định"],
     rows: [
@@ -32,6 +39,15 @@ BK.topic({
     { t: "**Quick sort cần pivot ngẫu nhiên** (hoặc median-of-three); pivot cố định trên mảng đã sắp thành O(n²).", why: "Pivot luôn là min hoặc max thì cần n tầng, mỗi tầng O(n). Stack đệ quy cũng sâu n, trừ khi luôn đệ quy phía nhỏ trước để giữ O(log n)." },
   ],
   sections: [
+    {
+      title: "Sort nhiều key bằng hai lượt",
+      flow: true,
+      points: [
+        { t: "**Sort key phụ trước** — Lượt 1 sort theo lương giảm dần, ra an, chi, dung, binh.", why: "Lượt đầu chỉ cần xếp đúng thứ tự bên trong từng nhóm của key chính. an và chi bằng lương nên giữ thứ tự đầu vào, vì `sorted()` ổn định." },
+        { t: "**Sort key chính sau cùng** — Lượt 2 sort theo phòng ban, `hr` lên trước `it`.", why: "Sort ổn định giữ thứ tự tương đối của các phần tử có key bằng nhau, nên trong `hr` dung 800 vẫn đứng trước binh 700. Sort không ổn định được phép đảo hai người này." },
+        { t: "**Đối chiếu với key tuple** — Một lượt `key=lambda e: (e[1], -e[2])` cũng ra dung, binh, an, chi.", why: "Tuple so phần tử đầu trước, bằng nhau mới so phần tử sau, đúng thứ tự key chính rồi key phụ. Đổi dấu lương để có giảm dần trong một lượt sort tăng dần." },
+      ],
+    },
     {
       title: "Template: sort nhiều key, ổn định, và hàm so sánh",
       code: {

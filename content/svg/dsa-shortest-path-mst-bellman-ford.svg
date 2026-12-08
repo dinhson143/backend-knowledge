@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 413" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Graph có cạnh âm 0→1 trọng số 4, 0→2 trọng số 5, 2→1 trọng số −3: Dijkstra chốt đỉnh 1 bằng 4 rồi không sửa được; Bellman-Ford relax mọi cạnh theo lượt, lượt 1 hạ dist[1] xuống 2, lượt 2 không đổi gì nên dừng, lượt kiểm thêm không relax được nên không có cycle âm</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="411" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Cạnh âm: Dijkstra chốt sai, Bellman-Ford relax mọi cạnh theo lượt</text>
+<rect class="grp" x="20" y="44" width="240" height="270" rx="12"/>
+<text class="s" x="34" y="66">3 cạnh có hướng, một cạnh âm</text>
+<line class="ln" x1="76.5446" y1="152.909" x2="181.617" y2="107.878" marker-end="url(#a)"/>
+<line class="ln" x1="76.0997" y1="168.05" x2="182.111" y2="221.056" marker-end="url(#a)"/>
+<line class="lb" x1="200" y1="212" x2="200" y2="120" marker-end="url(#ab)"/>
+<text class="t c" x="118" y="118">4</text>
+<text class="t c" x="118" y="214">5</text>
+<text class="t" x="214" y="170" style="fill:#1d4ed8;font-weight:650">−3</text>
+<circle class="win" cx="60" cy="160" r="18"/>
+<text class="ch" x="60" y="164.5">0</text>
+<circle class="box" cx="200" cy="100" r="18"/>
+<text class="ch" x="200" y="104.5">1</text>
+<circle class="box" cx="200" cy="230" r="18"/>
+<text class="ch" x="200" y="234.5">2</text>
+<rect class="out" x="30" y="262" width="220" height="44" rx="8"/>
+<text class="s" x="40" y="280">Dijkstra: lấy <tspan class="m">(4, 1)</tspan> khỏi heap,</text>
+<text class="s" x="40" y="296">chốt <tspan class="m">dist[1] = 4</tspan>, sai (đúng là 2).</text>
+<text class="s" x="310" y="62">lượt / cạnh</text>
+<text class="s" x="490" y="62">dist[0]</text>
+<text class="s" x="564" y="62">dist[1]</text>
+<text class="s" x="638" y="62">dist[2]</text>
+<rect class="past" x="276" y="72" width="464" height="28" rx="6"/>
+<circle class="n" cx="290" cy="86" r="9"/><text class="nt" x="290" y="90">1</text>
+<text class="t" x="306" y="90.5">khởi tạo</text>
+<rect class="fut" x="490" y="75" width="40" height="22" rx="5"/>
+<text class="ch" x="510" y="90.5">0</text>
+<rect class="fut" x="564" y="75" width="40" height="22" rx="5"/>
+<text class="ch" x="584" y="90.5">∞</text>
+<rect class="fut" x="638" y="75" width="40" height="22" rx="5"/>
+<text class="ch" x="658" y="90.5">∞</text>
+<rect class="past" x="276" y="106" width="464" height="28" rx="6"/>
+<circle class="n" cx="290" cy="120" r="9"/><text class="nt" x="290" y="124">2</text>
+<text class="t" x="306" y="124.5">lượt 1: <tspan class="m">(0, 1, 4)</tspan></text>
+<rect class="fut" x="490" y="109" width="40" height="22" rx="5"/>
+<text class="ch" x="510" y="124.5">0</text>
+<rect class="hot" x="564" y="109" width="40" height="22" rx="5"/>
+<text class="ch" x="584" y="124.5">4</text>
+<rect class="fut" x="638" y="109" width="40" height="22" rx="5"/>
+<text class="ch" x="658" y="124.5">∞</text>
+<rect class="past" x="276" y="140" width="464" height="28" rx="6"/>
+<circle class="n" cx="290" cy="154" r="9"/><text class="nt" x="290" y="158">2</text>
+<text class="t" x="306" y="158.5">lượt 1: <tspan class="m">(0, 2, 5)</tspan></text>
+<rect class="fut" x="490" y="143" width="40" height="22" rx="5"/>
+<text class="ch" x="510" y="158.5">0</text>
+<rect class="fut" x="564" y="143" width="40" height="22" rx="5"/>
+<text class="ch" x="584" y="158.5">4</text>
+<rect class="hot" x="638" y="143" width="40" height="22" rx="5"/>
+<text class="ch" x="658" y="158.5">5</text>
+<rect class="past" x="276" y="174" width="464" height="28" rx="6"/>
+<circle class="n" cx="290" cy="188" r="9"/><text class="nt" x="290" y="192">2</text>
+<text class="t" x="306" y="192.5">lượt 1: <tspan class="m">(2, 1, -3)</tspan></text>
+<rect class="fut" x="490" y="177" width="40" height="22" rx="5"/>
+<text class="ch" x="510" y="192.5">0</text>
+<rect class="hot" x="564" y="177" width="40" height="22" rx="5"/>
+<text class="ch" x="584" y="192.5">2</text>
+<rect class="fut" x="638" y="177" width="40" height="22" rx="5"/>
+<text class="ch" x="658" y="192.5">5</text>
+<rect class="past" x="276" y="208" width="464" height="28" rx="6"/>
+<circle class="n" cx="290" cy="222" r="9"/><text class="nt" x="290" y="226">2</text>
+<text class="t" x="306" y="226.5">lượt 2: không đổi gì</text>
+<rect class="fut" x="490" y="211" width="40" height="22" rx="5"/>
+<text class="ch" x="510" y="226.5">0</text>
+<rect class="fut" x="564" y="211" width="40" height="22" rx="5"/>
+<text class="ch" x="584" y="226.5">2</text>
+<rect class="fut" x="638" y="211" width="40" height="22" rx="5"/>
+<text class="ch" x="658" y="226.5">5</text>
+<rect class="past" x="276" y="242" width="464" height="28" rx="6"/>
+<circle class="n" cx="290" cy="256" r="9"/><text class="nt" x="290" y="260">3</text>
+<text class="t" x="306" y="260.5">kiểm thêm một lượt</text>
+<rect class="fut" x="490" y="245" width="40" height="22" rx="5"/>
+<text class="ch" x="510" y="260.5">0</text>
+<rect class="fut" x="564" y="245" width="40" height="22" rx="5"/>
+<text class="ch" x="584" y="260.5">2</text>
+<rect class="fut" x="638" y="245" width="40" height="22" rx="5"/>
+<text class="ch" x="658" y="260.5">5</text>
+<text class="s" x="276" y="286">Lượt 2 không relax được cạnh nào nên dừng sớm; lượt kiểm thêm</text>
+<text class="s" x="276" y="302">cũng không relax được: không có cycle âm, kết quả <tspan class="m">[0, 2, 5]</tspan>.</text>
+<rect class="grp" x="20" y="326" width="720" height="71" rx="10"/>
+<circle class="n" cx="42" cy="345" r="9"/><text class="nt" x="42" y="349">1</text>
+<text class="t" x="58" y="349.5">Khởi tạo <tspan class="m">dist[src] = 0</tspan>, mọi đỉnh khác vô cực.</text>
+<circle class="n" cx="42" cy="364" r="9"/><text class="nt" x="42" y="368">2</text>
+<text class="t" x="58" y="368.5">Relax tối đa n − 1 = 2 lượt, mỗi lượt duyệt mọi cạnh; lượt nào không đổi gì thì dừng sớm.</text>
+<circle class="n" cx="42" cy="383" r="9"/><text class="nt" x="42" y="387">3</text>
+<text class="t" x="58" y="387.5">Kiểm thêm một lượt: còn relax được cạnh nào thì có cycle âm tới được từ nguồn.</text>
+</svg>

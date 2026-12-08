@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi hai câu trước khi code: trọng số thuộc miền nào, và đề cần đường đi hay cần cây nối mọi đỉnh.",
     tradeoff: "Thuật toán tổng quát hơn chậm hơn: Bellman-Ford O(V·E) so với Dijkstra O(E log V).",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-shortest-path-mst-bellman-ford.svg",
+      caption: "Với cạnh 2 → 1 trọng số −3, Dijkstra chốt dist[1] = 4 sai, còn Bellman-Ford hạ nó xuống 2 ở lượt 1 và dừng khi lượt 2 không đổi gì.",
+      source: "https://algs4.cs.princeton.edu/44sp/",
+    },
+  ],
   table: {
     head: ["Đề cho gì, hỏi gì", "Thuật toán", "Độ phức tạp"],
     rows: [

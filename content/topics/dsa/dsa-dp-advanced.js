@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ cần nhớ tập đã đi và thành phố cuối, nên state là `dp[mask][last]`, tổng O(2ⁿ·n²).",
     tradeoff: "Bitmask chỉ chạy được với n rất nhỏ; interval DP thường O(n³); DP trên cây cần duyệt không đệ quy trong Python.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-dp-advanced-rerooting.svg",
+      caption: "Rerooting bài 834 tính size và down từ lá lên gốc, rồi đổi gốc từ cha xuống con bằng ans[p] − size[u] + (n − size[u]).",
+      source: "https://usaco.guide/gold/all-roots",
+    },
+  ],
   table: {
     head: ["Dạng", "Dấu hiệu", "State", "Độ phức tạp"],
     rows: [
@@ -66,6 +73,15 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Rerooting hai lượt",
+      flow: true,
+      points: [
+        { t: "**Chọn gốc và thứ tự** — Lấy gốc 0, dựng thứ tự DFS bằng stack để cha đứng trước con.", why: "Duyệt ngược thứ tự đó là con trước cha. Không dùng đệ quy vì cây dạng đường thẳng vượt giới hạn mặc định 1000 tầng của CPython." },
+        { t: "**Lượt 1 từ lá lên gốc** — Cộng `size[u]` vào `size[p]` và cộng `down[u] + size[u]` vào `down[p]`.", why: "Mọi node trong subtree của u xa p hơn đúng một cạnh so với xa u. Ví dụ bài 834 cho `down[0] = 8`, cũng là đáp án của gốc 0." },
+        { t: "**Lượt 2 từ gốc xuống lá** — Tính `ans[u] = ans[p] − size[u] + (n − size[u])` cho từng con.", why: "Đổi gốc từ p sang u thì `size[u]` node gần thêm 1, `n − size[u]` node còn lại xa thêm 1. Ví dụ `ans[2] = 8 − 4 + 2 = 6`, mỗi node O(1)." },
+      ],
+    },
     {
       title: "Template: bitmask DP (traveling salesman, Held–Karp)",
       code: {

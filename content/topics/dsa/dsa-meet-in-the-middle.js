@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi tập con là một tập con nửa trái ghép một tập con nửa phải; chỉ cần tìm nửa phải hợp với từng nửa trái.",
     tradeoff: "Phải giữ 2^(n/2) tổng trong bộ nhớ, và chỉ dùng được khi phép ghép hai nửa tra nhanh được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-meet-in-the-middle-count.svg",
+      caption: "Chia [2, 4, 1, 2] làm hai nửa, liệt kê 4 tổng mỗi nửa rồi tra 5 − s trong nửa phải đã sort, tìm được 2 tập con có tổng 5.",
+      source: "https://usaco.guide/gold/meet-in-the-middle",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Vì sao không dùng cách khác", "Ghép hai nửa bằng"],
     rows: [

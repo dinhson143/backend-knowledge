@@ -14,6 +14,13 @@ BK.topic({
     idea: "KMP nhớ phần đã khớp để không so lại; Rabin-Karp so một số nguyên thay cho cả chuỗi.",
     tradeoff: "KMP khó viết đúng dưới áp lực; hash ngắn gọn nhưng có xác suất va chạm và cần so lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-string-matching-kmp-trace.svg",
+      caption: "KMP tìm aabaaab trong aabaabaaab: lệch ở i = 5 thì k lùi về pi[4] = 2 còn i không lùi, và khớp đủ cho vị trí 3.",
+      source: "https://cp-algorithms.com/string/prefix-function.html",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Chọn", "Độ phức tạp"],
     rows: [
@@ -40,6 +47,16 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "KMP từng bước",
+      flow: true,
+      points: [
+        { t: "**Tính prefix function** — Dựng `pi` cho pattern trước khi quét text, tốn O(m).", why: "`pi[k − 1]` cho biết lệch sau k ký tự khớp thì còn giữ được bao nhiêu ký tự. Với `aabaaab`, `pi[4] = 2` vì `aabaa` có tiền tố `aa` trùng hậu tố `aa`." },
+        { t: "**Khớp thì cùng tiến** — `text[i] == pat[k]` thì tăng k rồi sang i kế.", why: "k là độ dài đoạn pattern đang khớp với phần text kết thúc tại i. Tìm trong `aabaabaaab`, i = 0..4 khớp nên k lên 5." },
+        { t: "**Lệch thì chỉ lùi k** — Gán `k = pi[k − 1]` tới khi khớp hoặc k = 0; i giữ nguyên.", why: "Phần text vừa đọc trùng tiền tố pattern, nên tiền tố-hậu tố dài nhất của nó là đoạn khớp dài nhất còn giữ được. Tổng số lần lùi không vượt tổng số lần tiến, nên cả lượt quét là O(n)." },
+        { t: "**Khớp đủ thì ghi vị trí** — k bằng `len(pat)` thì ghi `i − k + 1`, rồi gán `k = pi[k − 1]`.", why: "Không lùi k thì vòng sau so `pat[len(pat)]` và ném `IndexError`. Lùi theo `pi` giữ lại phần chồng, nên bắt được cả lần khớp chồng nhau như `aa` trong `aaa`." },
+      ],
+    },
     {
       title: "Template: prefix function và KMP",
       code: {

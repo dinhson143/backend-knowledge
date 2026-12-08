@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giá trị v có chỗ cố định là ô v - 1, nên chính mảng đầu vào ghi được thông tin đã gặp.",
     tradeoff: "Cách này sửa mảng đầu vào; đề cấm sửa mảng thì phải đổi sang Floyd trên `i → nums[i]`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-cyclic-sort-first-missing.svg",
+      caption: "Cyclic sort đưa 3, 4, 1 về ô v − 1 và bỏ qua −1, nên lượt quét lại thấy ô 1 sai và trả 2.",
+      source: "https://leetcode.com/problems/first-missing-positive/",
+    },
+  ],
   table: {
     head: ["Bài", "Kỹ thuật", "Đọc đáp án"],
     rows: [

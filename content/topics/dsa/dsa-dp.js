@@ -14,6 +14,13 @@ BK.topic({
     idea: "`dp[a] = 1 + min(dp[a - c])`, điền từ 0 tới `amount`, tổng O(amount × số loại xu).",
     tradeoff: "Khó nhất là **định nghĩa state**: thiếu thông tin thì transition sai, thừa chiều thì bảng quá lớn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-dp-coin-change-table.svg",
+      caption: "Bảng Coin Change cho coins 1, 3, 4 điền a tăng dần tới dp[6] = 2 qua đường 0 → 3 → 6, ít hơn 3 đồng của greedy.",
+      source: "https://leetcode.com/problems/coin-change/",
+    },
+  ],
   table: {
     head: ["Dạng", "State thường dùng", "Transition", "Ví dụ"],
     rows: [
@@ -67,6 +74,17 @@ BK.topic({
     "**Truy vết**: đề hỏi \"in ra dãy\" thì lưu lựa chọn mỗi ô, hoặc giữ cả bảng rồi đi ngược từ ô đáp án.",
   ],
   sections: [
+    {
+      title: "Năm bước dựng DP trên Coin Change",
+      flow: true,
+      points: [
+        { t: "**State** — `dp[a]` là số đồng ít nhất để có đúng tổng a.", why: "State phải đủ thông tin để quyết định bước sau. Mỗi loại đồng dùng lại được nên chỉ cần biết tổng, không cần nhớ đã dùng đồng nào." },
+        { t: "**Transition** — `dp[a] = 1 + min(dp[a − c])` trên mọi đồng c ≤ a.", why: "Đồng cuối của một lời giải tối ưu là một c nào đó, và phần còn lại phải là lời giải tối ưu cho a − c. Thử mọi c là đủ." },
+        { t: "**Base case** — `dp[0] = 0`; mọi ô khác khởi tạo `amount + 1`.", why: "Tổng 0 không cần đồng nào. `amount + 1` lớn hơn mọi đáp án hợp lệ nên đánh dấu được ô chưa đạt." },
+        { t: "**Thứ tự tính** — Điền a tăng dần từ 1 tới `amount`.", why: "`dp[a − c]` nằm bên trái `dp[a]` nên đã xong khi cần. Duyệt tăng còn cho phép một đồng dùng nhiều lần, đúng với unbounded knapsack." },
+        { t: "**Ô đáp án** — Đọc `dp[amount]`; còn bằng `amount + 1` thì trả −1.", why: "Với `[1, 3, 4]` và 6, `dp[6] = dp[3] + 1 = 2` (3 + 3), còn greedy lấy 4 + 1 + 1 tốn 3 đồng." },
+      ],
+    },
     {
       title: "Template: memoization và tabulation (House Robber)",
       code: {

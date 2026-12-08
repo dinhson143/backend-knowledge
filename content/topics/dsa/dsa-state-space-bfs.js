@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi ba câu: trạng thái là gì, một thao tác sinh trạng thái nào, và đích là gì.",
     tradeoff: "Số trạng thái có thể bùng nổ; tập `seen` giữ mọi trạng thái đã gặp trong bộ nhớ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-state-space-bfs-word-ladder.svg",
+      caption: "Word Ladder hit → cog là BFS trên graph ẩn qua các mẫu một dấu sao, đi 5 tầng, còn BFS hai chiều chạm nhau ở tầng 4, ví dụ dog sinh ra dot.",
+      source: "https://cp-algorithms.com/graph/breadth-first-search.html",
+    },
+  ],
   table: {
     head: ["Bài", "Trạng thái", "Một thao tác"],
     rows: [

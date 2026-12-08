@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một lần DFS ghi hai số mỗi đỉnh: lúc vào, và đỉnh sớm nhất cây con vòng về được.",
     tradeoff: "Code ngắn nhưng dễ sai một dấu `>` hay `>=`, và DFS đệ quy vượt giới hạn stack của Python trên graph sâu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-scc-bridges-low-link.svg",
+      caption: "Một lần DFS trên hai tam giác nối bằng cạnh 1-3 cho low[3] = 3 > tin[1] = 1, nên 1-3 là bridge còn 1 và 3 là articulation point.",
+      source: "https://cp-algorithms.com/graph/bridge-searching.html",
+    },
+  ],
   table: {
     head: ["Câu đề hỏi", "Khái niệm", "Thuật toán"],
     rows: [

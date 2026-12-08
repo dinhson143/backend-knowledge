@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dùng phép bit đúng chỗ, và mô phỏng 32 bit bằng mask `0xFFFFFFFF` khi đề giả định số nguyên cố định độ rộng.",
     tradeoff: "Code bit ngắn và O(1) bộ nhớ nhưng khó đọc; cần chú thích từng biểu thức.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-bit-manipulation-xor-lowbit.svg",
+      caption: "XOR cả dãy 4, 1, 2, 1, 2 còn 4, còn với x = 12 thì x & (x − 1) xoá bit 1 thấp nhất và x & −x tách riêng bit đó.",
+      source: "https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types",
+    },
+  ],
   table: {
     head: ["Việc cần làm", "Biểu thức Python", "Ghi chú"],
     rows: [
