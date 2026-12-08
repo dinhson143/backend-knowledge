@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Tối ưu hiệu năng mức code qua năm bước: đo cả chương trình bằng cProfile sắp theo cumtime, tìm điểm nóng (ví dụ 90% thời gian ở truy vấn DB lặp trong vòng for), sửa theo thứ tự lợi ích từ bỏ I/O lặp, đổi cấu trúc dữ liệu, thêm cache tới tối ưu vi mô, đo lại bằng timeit lấy min trên dữ liệu cỡ thật (list sang set: khoảng 5 giây còn 3 mili giây), ghi số trước và sau vào PR</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Đo trước, sửa đúng chỗ, đo lại: đoán chỗ chậm thường sai.</text>
+
+  <rect class="app" x="16" y="44" width="200" height="54" rx="8"/>
+  <text class="c" x="124" y="76">Đo bằng profiler</text>
+  <text class="m" xml:space="preserve" x="232" y="66">python -m cProfile -s cumtime app.py</text>
+  <text class="lg" x="232" y="86">cumtime gồm cả hàm con; tottime chỉ tính thời gian trong chính hàm.</text>
+
+  <rect class="app" x="16" y="108" width="200" height="66" rx="8"/>
+  <text class="c" x="124" y="146">Tìm điểm nóng</text>
+  <rect class="bad" x="232" y="116" width="450" height="30" rx="4"/>
+  <text class="c" x="457" y="136">truy vấn DB lặp trong vòng for: 90%</text>
+  <rect class="box" x="682" y="116" width="50" height="30" rx="4"/>
+  <text class="sc" x="707" y="136">10%</text>
+  <text class="lg" x="232" y="166">Mỗi request gọi DB 300 lần; viết lại vòng lặp bằng mẹo không giúp gì.</text>
+
+  <rect class="app" x="16" y="184" width="200" height="66" rx="8"/>
+  <text class="c" x="124" y="222">Sửa theo lợi ích</text>
+  <rect class="srv" x="232" y="192" width="122" height="28" rx="6"/>
+  <text class="c" x="293" y="211">bỏ I/O lặp (N+1)</text>
+  <rect class="box" x="376" y="192" width="144" height="28" rx="6"/>
+  <text class="c" x="448" y="211">đổi cấu trúc dữ liệu</text>
+  <rect class="box" x="542" y="192" width="88" height="28" rx="6"/>
+  <text class="c" x="586" y="211">thêm cache</text>
+  <rect class="box" x="652" y="192" width="88" height="28" rx="6"/>
+  <text class="c" x="696" y="211">tối ưu vi mô</text>
+  <path class="ln" d="M355,206 L374,206" marker-end="url(#a)"/>
+  <path class="ln" d="M521,206 L540,206" marker-end="url(#a)"/>
+  <path class="ln" d="M631,206 L650,206" marker-end="url(#a)"/>
+  <text class="lg" x="232" y="240">Lợi ích lớn trước: gộp N+1 query thành một truy vấn.</text>
+
+  <rect class="app" x="16" y="260" width="200" height="66" rx="8"/>
+  <text class="c" x="124" y="298">Đo lại, dữ liệu cỡ thật</text>
+  <text class="m" xml:space="preserve" x="232" y="280">x in list: O(n)   →   x in set: O(1)</text>
+  <text class="lg" x="232" y="300">timeit, lấy min: khoảng 5 s còn 3 ms (CPython 3.14.6, máy viết bài).</text>
+  <text class="lg" x="232" y="318">O(n²) với 100 phần tử không ai thấy, với 100 000 phần tử thì timeout.</text>
+
+  <rect class="srv" x="16" y="336" width="200" height="54" rx="8"/>
+  <text class="c" x="124" y="368">Ghi số vào PR</text>
+  <text class="lg" x="232" y="360">Giữ số trước và sau trong mô tả PR;</text>
+  <text class="lg" x="232" y="378">không có số thì không biết đã nhanh hơn.</text>
+
+  <path class="ln" d="M60,99 L60,106" marker-end="url(#a)"/>
+  <path class="ln" d="M60,175 L60,182" marker-end="url(#a)"/>
+  <path class="ln" d="M60,251 L60,258" marker-end="url(#a)"/>
+  <path class="ln" d="M60,327 L60,334" marker-end="url(#a)"/>
+  <circle class="n" cx="32" cy="71" r="9"/><text class="nt" x="32" y="75">1</text>
+  <circle class="n" cx="32" cy="141" r="9"/><text class="nt" x="32" y="145">2</text>
+  <circle class="n" cx="32" cy="217" r="9"/><text class="nt" x="32" y="221">3</text>
+  <circle class="n" cx="32" cy="293" r="9"/><text class="nt" x="32" y="297">4</text>
+  <circle class="n" cx="32" cy="363" r="9"/><text class="nt" x="32" y="367">5</text>
+  <text class="sc" x="380" y="414">Runtime có JIT cần thêm warmup và chống dead-code elimination: xem microbenchmark.</text>
+</svg>

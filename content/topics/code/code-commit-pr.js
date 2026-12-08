@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi commit có dòng tóm tắt đứng một mình và thân nêu vấn đề, lý do chọn cách này.",
     tradeoff: "Viết mô tả tốn vài phút mỗi change; commit quá nhỏ hoặc quá lớn đều làm lịch sử khó đọc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-commit-pr-anatomy.svg",
+      caption: "Cấu tạo một commit message từ dòng đầu mệnh lệnh tới thân và footer, cách Conventional Commits ánh xạ sang SemVer, và vì sao dòng đầu phải tự đủ nghĩa trong git log.",
+      source: "https://www.conventionalcommits.org/en/v1.0.0/",
+    },
+  ],
   table: {
     head: ["Phần", "Nội dung"],
     rows: [

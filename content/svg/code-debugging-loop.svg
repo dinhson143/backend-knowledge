@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng năm bước để debug: đọc lỗi, tái hiện chắc chắn, thu hẹp, kiểm giả thuyết bằng đúng một thay đổi (sai thì quay lại thu hẹp), sửa kèm test đỏ trước xanh sau; bên dưới là git bisect thu hẹp theo commit: mỗi bước chia đôi khoảng nghi ngờ, khoảng 675 commit cần tầm 10 bước</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Đi theo thứ tự; giả thuyết sai thì quay lại thu hẹp, không sửa ngẫu nhiên.</text>
+
+  <rect class="box" x="16" y="50" width="132" height="80" rx="8"/>
+  <text class="hc" x="82" y="80">Đọc lỗi</text>
+  <text class="sc" x="82" y="102">lỗi X ở dòng Y</text>
+  <rect class="app" x="163" y="50" width="132" height="80" rx="8"/>
+  <text class="hc" x="229" y="80">Tái hiện</text>
+  <text class="sc" x="229" y="102">chạy 10 lần,</text>
+  <text class="sc" x="229" y="118">đỏ 10 lần</text>
+  <rect class="app" x="310" y="50" width="132" height="80" rx="8"/>
+  <text class="hc" x="376" y="80">Thu hẹp</text>
+  <text class="sc" x="376" y="102">1 input, 1 commit,</text>
+  <text class="sc" x="376" y="118">1 hàm</text>
+  <rect class="ext" x="457" y="50" width="132" height="80" rx="8"/>
+  <text class="hc" x="523" y="80">Giả thuyết</text>
+  <text class="sc" x="523" y="102">đổi đúng một thứ</text>
+  <text class="sc" x="523" y="118">rồi dự đoán</text>
+  <rect class="srv" x="604" y="50" width="140" height="80" rx="8"/>
+  <text class="hc" x="674" y="80">Sửa và khoá</text>
+  <text class="sc" x="674" y="102">test đỏ trước,</text>
+  <text class="sc" x="674" y="118">xanh sau khi sửa</text>
+  <path class="ln" d="M149,90 L161,90" marker-end="url(#a)"/>
+  <path class="ln" d="M296,90 L308,90" marker-end="url(#a)"/>
+  <path class="ln" d="M443,90 L455,90" marker-end="url(#a)"/>
+  <path class="ln" d="M590,90 L602,90" marker-end="url(#a)"/>
+  <circle class="n" cx="28" cy="62" r="9"/><text class="nt" x="28" y="66">1</text>
+  <circle class="n" cx="175" cy="62" r="9"/><text class="nt" x="175" y="66">2</text>
+  <circle class="n" cx="322" cy="62" r="9"/><text class="nt" x="322" y="66">3</text>
+  <circle class="n" cx="469" cy="62" r="9"/><text class="nt" x="469" y="66">4</text>
+  <circle class="n" cx="616" cy="62" r="9"/><text class="nt" x="616" y="66">5</text>
+  <path class="lr dash" d="M523,131 C523,164 376,164 376,133" marker-end="url(#r)"/>
+  <text class="ert" x="450" y="174" text-anchor="middle">sai: thu hẹp tiếp</text>
+
+  <!-- git bisect -->
+  <rect class="grp" x="16" y="190" width="728" height="244" rx="12"/>
+  <text class="hl" x="30" y="212">Thu hẹp theo commit: git bisect chia đôi khoảng nghi ngờ</text>
+  <text class="okt" x="40" y="240">good v1.0</text>
+  <text class="ert" x="720" y="240" text-anchor="end">bad HEAD</text>
+  <rect class="box" x="40" y="248" width="680" height="16" rx="3"/>
+  <line x1="380" y1="244" x2="380" y2="268" stroke="#1d4ed8" stroke-width="2"/>
+  <text class="sc" x="380" y="282">thử giữa: good → bỏ nửa trái</text>
+  <rect class="box" x="380" y="292" width="340" height="16" rx="3"/>
+  <line x1="550" y1="288" x2="550" y2="312" stroke="#1d4ed8" stroke-width="2"/>
+  <text class="sc" x="550" y="326">thử giữa: bad → bỏ nửa phải</text>
+  <rect class="box" x="380" y="336" width="170" height="16" rx="3"/>
+  <line x1="465" y1="332" x2="465" y2="356" stroke="#1d4ed8" stroke-width="2"/>
+  <text class="sc" x="465" y="370">…</text>
+  <rect class="bad" x="459" y="378" width="12" height="16" rx="3"/>
+  <text class="lg" x="480" y="391">commit đầu tiên hỏng</text>
+  <text class="lg" x="40" y="292">675 commit</text>
+  <text class="lg" x="40" y="314">mỗi bước còn một nửa:</text>
+  <text class="lg" x="40" y="332">log₂ 675 ≈ 9,4</text>
+  <text class="lg" x="40" y="350">→ khoảng 10 bước</text>
+  <text class="m" xml:space="preserve" x="30" y="420">git bisect run ./test.sh   thoát 0 = good · 1–127 trừ 125 = bad · 125 = bỏ qua</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="450" x2="740" y2="450" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">1</text>
+  <text class="lg" x="42" y="474">Đọc hết thông điệp và stack trace; traceback Python in khung gần nhất ở cuối.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">2</text>
+  <text class="lg" x="42" y="494">Gói lỗi thành một lệnh chạy được (script, test đỏ, curl); lúc đỏ lúc xanh cũng là manh mối.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">3</text>
+  <text class="lg" x="42" y="514">Tìm input nhỏ nhất, commit hỏng (git bisect), dòng sai; so bản chạy được với bản hỏng.</text>
+  <circle class="n" cx="28" cy="530" r="8"/><text class="nt" x="28" y="534">4</text>
+  <text class="lg" x="42" y="534">Đổi nhiều thứ cùng lúc thì không biết thay đổi nào có tác dụng.</text>
+  <circle class="n" cx="28" cy="550" r="8"/><text class="nt" x="28" y="554">5</text>
+  <text class="lg" x="42" y="554">Test đỏ trước chứng minh nó bắt đúng bug; sửa triệu chứng chỉ dời bug đi chỗ khác.</text>
+</svg>

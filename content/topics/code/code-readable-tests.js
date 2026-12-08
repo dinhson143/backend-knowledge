@@ -16,6 +16,13 @@ BK.topic({
     idea: "Mỗi luật một test có tên là câu, thân đọc thẳng từ trên xuống, thông báo lỗi nói kỳ vọng và thực tế.",
     tradeoff: "Nhiều test hơn và code test lặp lại; đổi API thì sửa nhiều chỗ, nên vẫn cần helper dựng dữ liệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-readable-tests-before-after.svg",
+      caption: "Cùng hàm apply_discount: test khó đọc có tên chung chung, vòng lặp và kỳ vọng chép công thức; test dễ đọc có tên là câu, khối Arrange–Act–Assert và kỳ vọng literal kèm message.",
+      source: "https://abseil.io/resources/swe-book/html/ch12.html",
+    },
+  ],
   table: {
     head: ["Nguyên tắc", "Làm thế nào", "Dấu hiệu vi phạm"],
     rows: [

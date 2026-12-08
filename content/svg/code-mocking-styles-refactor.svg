@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Refactor place_order từ gọi remove cho từng món sang gọi remove_many, hành vi giữ nguyên (tồn kho pen từ 5 còn 3); test classicist dùng Inventory thật và kiểm state nên PASS cả trước và sau; test mockist dùng mock có spec và kiểm lời gọi remove nên PASS trước, FAIL sau</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Refactor place_order(inv, [("pen", 2)]): cách gọi đổi, hành vi giữ nguyên.</text>
+
+  <rect class="box" x="20" y="44" width="300" height="70" rx="8"/>
+  <text class="hl" x="34" y="64">Bản cũ</text>
+  <text class="m" xml:space="preserve" x="34" y="84">for sku, qty in items:</text>
+  <text class="m" xml:space="preserve" x="34" y="101">    inv.remove(sku, qty)</text>
+  <rect class="box" x="440" y="44" width="300" height="70" rx="8"/>
+  <text class="hl" x="454" y="64">Bản mới (refactor)</text>
+  <text class="m" xml:space="preserve" x="454" y="92">inv.remove_many(items)</text>
+  <path class="ln" d="M322,79 L438,79" marker-end="url(#a)"/>
+  <text class="sc" x="380" y="70">refactor</text>
+  <text class="sc" x="380" y="100">pen: 5 → 3</text>
+
+  <!-- Classicist -->
+  <rect class="grp" x="16" y="134" width="356" height="236" rx="12"/>
+  <text class="hl" x="30" y="156">Classicist (Detroit): kiểm state</text>
+  <rect class="srv" x="30" y="168" width="328" height="44" rx="8"/>
+  <text class="m" xml:space="preserve" x="44" y="194">inv = Inventory()</text>
+  <text class="sc" x="300" y="194">object thật</text>
+  <path class="ln" d="M194,212 L194,232" marker-end="url(#a)"/>
+  <rect class="box" x="30" y="234" width="328" height="44" rx="8"/>
+  <text class="m" xml:space="preserve" x="44" y="260">assert inv.stock["pen"] == 3</text>
+  <rect class="srv" x="30" y="296" width="156" height="58" rx="8"/>
+  <text class="sc" x="108" y="318">với bản cũ</text>
+  <text class="okt" x="108" y="340" text-anchor="middle">PASS</text>
+  <rect class="srv" x="202" y="296" width="156" height="58" rx="8"/>
+  <text class="sc" x="280" y="318">với bản mới</text>
+  <text class="okt" x="280" y="340" text-anchor="middle">PASS</text>
+
+  <!-- Mockist -->
+  <rect class="grp" x="388" y="134" width="356" height="236" rx="12"/>
+  <text class="hl" x="402" y="156">Mockist (London): kiểm lời gọi</text>
+  <rect class="ext" x="402" y="168" width="328" height="44" rx="8"/>
+  <text class="m" xml:space="preserve" x="416" y="194">create_autospec(Inventory, instance=True)</text>
+  <path class="ln" d="M566,212 L566,232" marker-end="url(#a)"/>
+  <rect class="box" x="402" y="234" width="328" height="44" rx="8"/>
+  <text class="m" xml:space="preserve" x="416" y="260">inv.remove.assert_called_once_with("pen", 2)</text>
+  <rect class="srv" x="402" y="296" width="156" height="58" rx="8"/>
+  <text class="sc" x="480" y="318">với bản cũ</text>
+  <text class="okt" x="480" y="340" text-anchor="middle">PASS</text>
+  <rect class="bad" x="574" y="296" width="156" height="58" rx="8"/>
+  <text class="sc" x="652" y="318">với bản mới</text>
+  <text class="ert" x="652" y="340" text-anchor="middle">FAIL</text>
+
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <text class="lg" x="20" y="410">Bản mới chỉ gọi remove_many, nên test kiểm lời gọi remove đỏ dù tồn kho vẫn đúng: change-detector test.</text>
+  <text class="lg" x="20" y="430">Classicist chỉ nhìn state cuối nên sống qua refactor.</text>
+  <text class="lg" x="20" y="450">Mock hợp ở biên: email, payment, clock. Giữ thật domain object và value object.</text>
+</svg>

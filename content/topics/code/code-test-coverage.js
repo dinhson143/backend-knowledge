@@ -18,6 +18,13 @@ BK.topic({
     idea: "Chặn trên dòng PR thêm hoặc sửa, còn số toàn repo chỉ cấm tụt và tăng dần theo thời gian.",
     tradeoff: "Diff coverage bỏ qua code cũ bị ảnh hưởng gián tiếp, và vẫn chỉ đo dòng đã chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-test-coverage-ci-gate.svg",
+      caption: "Bốn bước dựng cổng coverage trong CI, kèm ví dụ shipping_fee chỉ có một test cho line 100% nhưng branch 86%, thiếu hướng 3→5 và 5→7.",
+      source: "https://coverage.readthedocs.io/en/latest/branch.html",
+    },
+  ],
   table: {
     head: ["Loại", "Đo gì", "Bỏ sót", "Ví dụ tool"],
     rows: [

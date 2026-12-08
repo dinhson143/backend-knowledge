@@ -14,6 +14,13 @@ BK.topic({
     idea: "Để fuzzer đột biến input hàng triệu lần, coverage dẫn đường vào nhánh sâu, lỗi nào cũng thành test.",
     tradeoff: "Tốn CPU chạy dài, chỉ thấy lỗi có tín hiệu rõ, và target phải nhanh, deterministic.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-fuzz-testing-loop.svg",
+      caption: "Vòng coverage-guided fuzzing: corpus lớn dần nhờ giữ input mở nhánh mới, gặp lỗi thì thu nhỏ input và lưu thành regression test trong testdata/fuzz.",
+      source: "https://go.dev/doc/security/fuzz/",
+    },
+  ],
   table: {
     head: ["Công cụ", "Viết target", "Chạy fuzz", "Input hỏng lưu ở"],
     rows: [

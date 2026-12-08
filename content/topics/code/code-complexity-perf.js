@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chạy profiler, thấy 90% thời gian ở truy vấn lặp, gộp thành một truy vấn.",
     tradeoff: "Đo tốn công dựng dữ liệu giống thật; tối ưu thường đổi lấy code phức tạp hơn hoặc tốn bộ nhớ hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-complexity-perf-measure-loop.svg",
+      caption: "Năm bước đo trước rồi mới sửa: profiler chỉ ra 90% thời gian ở truy vấn DB lặp, sửa theo thứ tự lợi ích, đo lại và ghi số vào PR.",
+      source: "https://docs.python.org/3/library/profiling.html",
+    },
+  ],
   table: {
     head: ["Thao tác Python", "Trung bình", "Thay bằng khi chậm"],
     rows: [
@@ -26,22 +33,37 @@ BK.topic({
   },
   points: [
     {
-      t: "**Profiler cho cả chương trình**: `python -m cProfile -s cumtime app.py` liệt kê hàm theo thời gian cộng dồn.",
-      why: "`tottime` là thời gian trong chính hàm, `cumtime` gồm cả hàm con (https://docs.python.org/3/library/profiling.html).",
-    },
-    {
       t: "**Python 3.15 thêm `profiling.sampling`**: lấy mẫu call stack, gắn vào process đang chạy theo PID, overhead gần như không có.",
       why: "Lấy mẫu đọc bộ nhớ process từ ngoài, không cần sửa hay restart process (https://docs.python.org/3/library/profiling.sampling.html). Docs khuyên `profiling.sampling` cho debug production, `profiling.tracing` cho dev và test; `cProfile` thành alias của `profiling.tracing` (https://docs.python.org/3/library/profile.html).",
     },
-    {
-      t: "**Đo đoạn nhỏ bằng `timeit`, lấy `min`** của nhiều lần lặp, không lấy trung bình.",
-      why: "Docs: số nhỏ nhất là cận dưới máy chạy được; số lớn hơn thường do process khác chen vào (https://docs.python.org/3/library/timeit.html). Runtime có JIT cần thêm warmup và chống dead-code elimination: xem Microbenchmark: JIT, JMH & Go bench.",
-    },
-    "**Sửa theo thứ tự lợi ích**: bỏ I/O lặp (N+1 query), đổi cấu trúc dữ liệu, thêm cache, cuối cùng mới tối ưu vi mô.",
-    "**Đo bằng dữ liệu cỡ thật**: O(n²) với 100 phần tử không ai thấy, với 100 000 phần tử thì timeout.",
-    "**Đo lại sau khi sửa** và giữ số trước/sau trong mô tả PR; không có số thì không biết đã nhanh hơn.",
   ],
   sections: [
+    {
+      title: "Đo trước, sửa sau",
+      flow: true,
+      points: [
+        {
+          t: "**Đo cả chương trình bằng profiler** — `python -m cProfile -s cumtime app.py` liệt kê hàm theo thời gian cộng dồn.",
+          why: "`tottime` là thời gian trong chính hàm, `cumtime` gồm cả hàm con (https://docs.python.org/3/library/profiling.html). Đoán chỗ chậm thường sai, nên đo trước khi sửa.",
+        },
+        {
+          t: "**Tìm điểm nóng** — chỗ chiếm phần lớn thời gian, thường là I/O trong vòng lặp như truy vấn DB lặp.",
+          why: "Ví dụ đầu bài: 90% thời gian ở truy vấn lặp, nên viết lại vòng lặp bằng mẹo không làm API nhanh hơn.",
+        },
+        {
+          t: "**Sửa theo thứ tự lợi ích** — bỏ I/O lặp (N+1 query), đổi cấu trúc dữ liệu, thêm cache, cuối cùng mới tối ưu vi mô.",
+          why: "Bỏ một round-trip DB lợi hơn mọi tối ưu CPU trong vòng lặp; với n lớn, đổi O(n) thành O(1) lợi hơn tinh chỉnh vi mô. Bảng độ phức tạp ở trên cho biết đổi cấu trúc nào.",
+        },
+        {
+          t: "**Đo lại trên dữ liệu thật** — dữ liệu cỡ production; đoạn nhỏ thì dùng `timeit`, lấy `min` của nhiều lần lặp.",
+          why: "Docs: số nhỏ nhất là cận dưới máy chạy được; số lớn hơn thường do process khác chen vào (https://docs.python.org/3/library/timeit.html). O(n²) với 100 phần tử không ai thấy, với 100 000 phần tử thì timeout. Runtime có JIT cần thêm warmup và chống dead-code elimination: xem Microbenchmark: JIT, JMH & Go bench.",
+        },
+        {
+          t: "**Ghi số trước và sau vào mô tả PR**.",
+          why: "Không có số thì không biết đã nhanh hơn, và reviewer không kiểm lại được.",
+        },
+      ],
+    },
     {
       title: "Ví dụ Python: đo trước, đổi cấu trúc dữ liệu, đo lại",
       code: {

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần chạy JMH mặc định: mỗi benchmark chạy trong 5 JVM fork riêng; mỗi fork chạy @Setup ngoài giờ đo, 5 lần warmup 10 giây không tính để JIT đi từ interpreter qua C1 tới C2, rồi 5 lần đo 10 giây, giá trị trả về vào Blackhole; Score ± Error gộp từ mọi fork; ví dụ wrong() bỏ kết quả đo 0,534 ns/op vì JIT xoá vòng lặp, right() trả kết quả đo 65,517 ± 5,533 ns/op</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Mặc định JMH: 5 fork × (5 warmup + 5 lần đo) × 10 s, khoảng 500 s mỗi benchmark.</text>
+
+  <circle class="n" cx="30" cy="66" r="9"/><text class="nt" x="30" y="70">1</text>
+  <circle class="n" cx="115" cy="66" r="9"/><text class="nt" x="115" y="70">2</text>
+  <circle class="n" cx="170" cy="66" r="9"/><text class="nt" x="170" y="70">3</text>
+  <circle class="n" cx="460" cy="66" r="9"/><text class="nt" x="460" y="70">4</text>
+  <text class="hl" x="298" y="70" text-anchor="middle">Warmup: 5 × 10 s, không tính</text>
+  <text class="hl" x="595" y="70" text-anchor="middle">Đo: 5 × 10 s, tính giờ</text>
+
+  <text class="lg" x="20" y="103">fork 1</text>
+  <rect class="ext" x="80" y="80" width="70" height="36" rx="4"/>
+  <text class="sc" x="115" y="103">@Setup</text>
+  <rect class="box" x="156" y="80" width="54" height="36" rx="4"/>
+  <rect class="box" x="213" y="80" width="54" height="36" rx="4"/>
+  <rect class="box" x="270" y="80" width="54" height="36" rx="4"/>
+  <rect class="box" x="327" y="80" width="54" height="36" rx="4"/>
+  <rect class="box" x="384" y="80" width="54" height="36" rx="4"/>
+  <text class="sc" x="183" y="103">W1</text><text class="sc" x="240" y="103">W2</text><text class="sc" x="297" y="103">W3</text><text class="sc" x="354" y="103">W4</text><text class="sc" x="411" y="103">W5</text>
+  <rect class="srv" x="446" y="80" width="54" height="36" rx="4"/>
+  <rect class="srv" x="503" y="80" width="54" height="36" rx="4"/>
+  <rect class="srv" x="560" y="80" width="54" height="36" rx="4"/>
+  <rect class="srv" x="617" y="80" width="54" height="36" rx="4"/>
+  <rect class="srv" x="674" y="80" width="54" height="36" rx="4"/>
+  <text class="sc" x="473" y="103">M1</text><text class="sc" x="530" y="103">M2</text><text class="sc" x="587" y="103">M3</text><text class="sc" x="644" y="103">M4</text><text class="sc" x="701" y="103">M5</text>
+  <text class="sc" x="297" y="136">JIT: interpreter → C1 (client) → C2 (server)</text>
+  <text class="sc" x="587" y="136">giá trị trả về → Blackhole</text>
+
+  <text class="lg" x="20" y="164">fork 2</text>
+  <rect class="ext" x="80" y="154" width="70" height="12" rx="3"/><rect class="box" x="156" y="154" width="282" height="12" rx="3"/><rect class="srv" x="446" y="154" width="282" height="12" rx="3"/>
+  <text class="lg" x="20" y="184">fork 3</text>
+  <rect class="ext" x="80" y="174" width="70" height="12" rx="3"/><rect class="box" x="156" y="174" width="282" height="12" rx="3"/><rect class="srv" x="446" y="174" width="282" height="12" rx="3"/>
+  <text class="lg" x="20" y="204">fork 4</text>
+  <rect class="ext" x="80" y="194" width="70" height="12" rx="3"/><rect class="box" x="156" y="194" width="282" height="12" rx="3"/><rect class="srv" x="446" y="194" width="282" height="12" rx="3"/>
+  <text class="lg" x="20" y="224">fork 5</text>
+  <rect class="ext" x="80" y="214" width="70" height="12" rx="3"/><rect class="box" x="156" y="214" width="282" height="12" rx="3"/><rect class="srv" x="446" y="214" width="282" height="12" rx="3"/>
+  <text class="sc" x="297" y="248">mỗi fork là một JVM mới: profile không trộn</text>
+
+  <path class="ln" d="M587,228 L587,246" marker-end="url(#a)"/>
+  <rect class="srv" x="446" y="248" width="282" height="34" rx="6"/>
+  <text class="c" x="587" y="270">Score ± Error, gộp mọi lần đo</text>
+  <circle class="n" cx="736" cy="265" r="9"/><text class="nt" x="736" y="269">5</text>
+
+  <!-- Dead-code elimination -->
+  <text class="hl" x="20" y="312">Kết quả không dùng thì JIT xoá cả vòng lặp (mảng 1.000 phần tử)</text>
+  <rect class="bad" x="16" y="322" width="356" height="70" rx="8"/>
+  <text class="m" xml:space="preserve" x="30" y="344">void wrong() { … sum += v; }</text>
+  <text class="ert" x="30" y="366">0,534 ns/op</text>
+  <text class="lg" x="30" y="384">dưới 1 ns: phép cộng đã bị xoá</text>
+  <rect class="srv" x="388" y="322" width="356" height="70" rx="8"/>
+  <text class="m" xml:space="preserve" x="402" y="344">long right() { … return sum; }</text>
+  <text class="okt" x="402" y="366">65,517 ± 5,533 ns/op</text>
+  <text class="lg" x="402" y="384">JMH đưa giá trị trả về vào Blackhole</text>
+  <text class="sc" x="380" y="410">Một lần chạy JMH 1.37 trên OpenJDK 25.0.3, chỉ để thấy chênh lệch, không phải số chuẩn.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="424" x2="740" y2="424" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">1</text>
+  <text class="lg" x="42" y="446">Mỗi benchmark chạy trong JVM fork riêng, để profile của benchmark khác không làm lệch số.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">2</text>
+  <text class="lg" x="42" y="464">@Setup dựng dữ liệu ngoài giờ đo; input là field không final của @State để chặn constant folding.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">3</text>
+  <text class="lg" x="42" y="482">Warmup chạy trước để JIT compile xong; đo lúc chưa có mã tối ưu là đo một chương trình khác.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">4</text>
+  <text class="lg" x="42" y="500">Lần đo tính giờ; giá trị trả về được Blackhole tiêu thụ nên JIT không xoá được phép tính.</text>
+  <circle class="n" cx="28" cy="514" r="8"/><text class="nt" x="28" y="518">5</text>
+  <text class="lg" x="42" y="518">Gộp lần đo của mọi fork thành Score kèm Error; chênh lệch nằm trong Error thì chưa kết luận được.</text>
+</svg>

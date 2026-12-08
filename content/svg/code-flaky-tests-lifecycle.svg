@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời một test flaky: từ trong cổng merge, phát hiện kết quả khác nhau trên cùng commit, cách ly có hạn kèm ticket, tái hiện bằng chạy lặp, xáo thứ tự và chạy song song, sửa gốc hoặc xoá, rồi chạy lặp đều xanh mới đưa về cổng merge; đường tắt sai là bấm chạy lại cho xanh rồi merge</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi lần flaky là một bug: test đi hết vòng này rồi mới về lại cổng merge.</text>
+
+  <!-- Đường tắt sai -->
+  <path class="lr dash" d="M380,78 C380,56 110,56 110,78" marker-end="url(#r)"/>
+  <text class="ert" x="245" y="52" text-anchor="middle">bấm chạy lại cho xanh rồi merge: bug thật cũng lọt</text>
+
+  <rect class="srv" x="20" y="80" width="180" height="70" rx="8"/>
+  <text class="hc" x="110" y="110">Trong cổng merge</text>
+  <text class="sc" x="110" y="130">đỏ thì chặn merge</text>
+
+  <rect class="ext" x="290" y="80" width="180" height="70" rx="8"/>
+  <text class="hc" x="380" y="102">Nghi flaky</text>
+  <text class="sc" x="380" y="121">cùng commit, kết quả khác</text>
+  <text class="sc" x="380" y="138">ghi tỉ lệ flake, log, seed</text>
+
+  <rect class="bad" x="560" y="80" width="180" height="70" rx="8"/>
+  <text class="hc" x="650" y="102">Cách ly có hạn</text>
+  <text class="sc" x="650" y="121">ra khỏi cổng merge</text>
+  <text class="sc" x="650" y="138">ticket có chủ, có hạn</text>
+
+  <rect class="app" x="560" y="250" width="180" height="90" rx="8"/>
+  <text class="hc" x="650" y="272">Đang tái hiện</text>
+  <text class="sc" x="650" y="292">chạy lặp: flakefinder</text>
+  <text class="sc" x="650" y="309">xáo thứ tự: pytest-randomly</text>
+  <text class="sc" x="650" y="326">song song: pytest-xdist</text>
+
+  <rect class="srv" x="290" y="250" width="180" height="90" rx="8"/>
+  <text class="hc" x="380" y="276">Đã sửa gốc</text>
+  <text class="sc" x="380" y="298">hoặc xoá test trùng</text>
+  <text class="sc" x="380" y="316">hoặc hạ xuống unit test</text>
+
+  <!-- Bước -->
+  <path class="ln" d="M200,115 L288,115" marker-end="url(#a)"/>
+  <circle class="n" cx="244" cy="103" r="9"/><text class="nt" x="244" y="107">1</text>
+  <path class="ln" d="M470,115 L558,115" marker-end="url(#a)"/>
+  <circle class="n" cx="514" cy="103" r="9"/><text class="nt" x="514" y="107">2</text>
+  <path class="ln" d="M650,150 L650,248" marker-end="url(#a)"/>
+  <circle class="n" cx="666" cy="199" r="9"/><text class="nt" x="666" y="203">3</text>
+  <path class="ln" d="M560,295 L472,295" marker-end="url(#a)"/>
+  <circle class="n" cx="516" cy="283" r="9"/><text class="nt" x="516" y="287">4</text>
+  <path class="ln" d="M290,295 L110,295 L110,152" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="283" r="9"/><text class="nt" x="200" y="287">5</text>
+  <text class="sc" x="200" y="316">chạy lặp nhiều lần đều xanh</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">1</text>
+  <text class="lg" x="42" y="396">Phát hiện: chạy lại trên cùng commit mà kết quả khác là flaky; lưu log, thứ tự chạy, seed.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">2</text>
+  <text class="lg" x="42" y="416">Cách ly có hạn: rời cổng merge, mở ticket có người chịu trách nhiệm; để lâu là bị quên.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">3</text>
+  <text class="lg" x="42" y="436">Tái hiện: chạy lặp, xáo thứ tự, chạy song song để lộ state dùng chung và phụ thuộc thứ tự.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">4</text>
+  <text class="lg" x="42" y="456">Sửa gốc, hoặc xoá test nếu chỗ khác đã kiểm cùng hành vi.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">5</text>
+  <text class="lg" x="42" y="476">Chạy lặp nhiều lần đều xanh mới đưa về cổng merge, đóng ticket cách ly cùng lúc.</text>
+</svg>

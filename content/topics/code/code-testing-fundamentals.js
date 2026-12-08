@@ -13,6 +13,13 @@ BK.topic({
     idea: "Đẩy logic xuống unit test chạy trong vài giây; integration kiểm chỗ nối thật; e2e chỉ giữ luồng sống còn.",
     tradeoff: "Nhiều mock thì test xanh mà hệ thống thật vẫn hỏng, nên cần integration test ở chỗ nối.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-testing-fundamentals-pyramid.svg",
+      caption: "Test pyramid theo tỉ lệ Google ước 80/15/5 kèm tốc độ và ví dụ từng tầng, cùng thứ tự ưu tiên khi thay phụ thuộc: đồ thật, fake, stub, mock.",
+      source: "https://abseil.io/resources/swe-book/html/ch11.html",
+    },
+  ],
   table: {
     head: ["Loại test", "Kiểm tra gì", "Tốc độ / độ ổn định", "Ví dụ"],
     rows: [

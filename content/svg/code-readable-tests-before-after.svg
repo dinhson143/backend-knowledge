@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cùng hàm apply_discount, hai cách viết test: bản khó đọc có tên chung chung, vòng lặp gói hai luật trong một test và tự tính kỳ vọng bằng công thức của code; bản dễ đọc có tên là câu tả một luật, thân chia Arrange, Act, Assert và assert với giá trị literal kèm message</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Cùng hàm apply_discount(total, code): SALE10 giảm 10%, mã khác giữ nguyên.</text>
+
+  <!-- Khó đọc -->
+  <rect class="bad" x="16" y="38" width="728" height="174" rx="12"/>
+  <text class="ert" x="30" y="60">Khó đọc</text>
+  <text class="m" xml:space="preserve" x="40" y="84">def test_discount():</text>
+  <text class="m" xml:space="preserve" x="40" y="102">    for total in (100, 250):</text>
+  <text class="m" xml:space="preserve" x="40" y="120">        for code in ("SALE10", "BAD"):</text>
+  <text class="m" xml:space="preserve" x="40" y="138">            expected = round(total * 0.9) if code == "SALE10" else total</text>
+  <text class="m" xml:space="preserve" x="40" y="156">            assert apply_discount(total, code) == expected</text>
+  <circle class="nr" cx="214" cy="80" r="9"/><text class="nt" x="214" y="84">1</text>
+  <circle class="nr" cx="300" cy="107" r="9"/><text class="nt" x="300" y="111">2</text>
+  <circle class="nr" cx="580" cy="134" r="9"/><text class="nt" x="580" y="138">3</text>
+  <circle class="nr" cx="28" cy="180" r="8"/><text class="nt" x="28" y="184">1</text>
+  <text class="lg" x="42" y="184">Tên chung chung: đỏ lúc nửa đêm, người trực không biết luật nào hỏng.</text>
+  <circle class="nr" cx="28" cy="200" r="8"/><text class="nt" x="28" y="204">2</text>
+  <text class="lg" x="42" y="204">Hai vòng lặp gói hai luật vào một test.</text>
+  <circle class="nr" cx="388" cy="200" r="8"/><text class="nt" x="388" y="204">3</text>
+  <text class="lg" x="402" y="204">Kỳ vọng chép công thức: code sai, test sai theo.</text>
+
+  <!-- Dễ đọc -->
+  <rect class="srv" x="16" y="226" width="728" height="190" rx="12"/>
+  <text class="okt" x="30" y="248">Dễ đọc</text>
+  <text class="m" xml:space="preserve" x="112" y="274">def test_sale10_takes_10_percent_off():</text>
+  <text class="lg" x="440" y="274">← tên là câu tả đúng một luật</text>
+  <rect class="app" x="28" y="281" width="74" height="18" rx="4"/>
+  <text class="sc" x="65" y="294">Arrange</text>
+  <text class="m" xml:space="preserve" x="112" y="294">    total = 250</text>
+  <rect class="ext" x="28" y="301" width="74" height="18" rx="4"/>
+  <text class="sc" x="65" y="314">Act</text>
+  <text class="m" xml:space="preserve" x="112" y="314">    result = apply_discount(total, "SALE10")</text>
+  <text class="lg" x="440" y="314">← đúng một lời gọi</text>
+  <rect class="box" x="28" y="321" width="74" height="18" rx="4"/>
+  <text class="sc" x="65" y="334">Assert</text>
+  <text class="m" xml:space="preserve" x="112" y="334">    assert result == 225, f"SALE10 trên 250 phải còn 225, nhận {result}"</text>
+  <text class="m" xml:space="preserve" x="112" y="364">def test_unknown_code_keeps_total_unchanged():</text>
+  <text class="m" xml:space="preserve" x="112" y="382">    assert apply_discount(250, "BAD") == 250</text>
+  <text class="lg" x="30" y="406">Kỳ vọng là số literal; khi đỏ, tên test và message nói ngay luật nào hỏng, kỳ vọng và thực tế.</text>
+</svg>

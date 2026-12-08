@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Test pyramid: đáy là unit test (khoảng 80%, mili giây, không I/O), giữa là integration test (15%, giây, chạm DB hay queue thật), đỉnh là end-to-end (5%, phút, dễ flaky nhất); bên dưới là thứ tự ưu tiên khi thay phụ thuộc: đồ thật, fake, stub, mock, càng về phải càng gắn test vào cài đặt</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Tỉ lệ Google ước: 80% unit, 15% integration, 5% end-to-end.</text>
+
+  <!-- Kim tự tháp -->
+  <polygon class="bad" points="210,50 265,120 155,120"/>
+  <text class="hc" x="210" y="100">E2E</text>
+  <text class="sc" x="210" y="115">5%</text>
+  <polygon class="ext" points="155,120 265,120 320,190 100,190"/>
+  <text class="hc" x="210" y="154">Integration</text>
+  <text class="sc" x="210" y="172">15%</text>
+  <polygon class="srv" points="100,190 320,190 390,280 30,280"/>
+  <text class="hc" x="210" y="232">Unit</text>
+  <text class="sc" x="210" y="252">80%</text>
+
+  <!-- Chú thích từng tầng -->
+  <path class="ln dash" d="M250,96 L414,96"/>
+  <text class="hl" x="420" y="92">End-to-end — phút, dễ flaky nhất</text>
+  <text class="lg" x="420" y="110">Đăng nhập → giỏ → thanh toán</text>
+  <path class="ln dash" d="M296,158 L414,158"/>
+  <text class="hl" x="420" y="154">Integration — giây, cần môi trường</text>
+  <text class="lg" x="420" y="172">Repository chạy SQL thật trong container</text>
+  <path class="ln dash" d="M350,236 L414,236"/>
+  <text class="hl" x="420" y="232">Unit — mili giây, không I/O nên ổn định</text>
+  <text class="m" xml:space="preserve" x="420" y="251">calculate_tax(order)</text>
+
+  <text class="lg" x="30" y="306">Càng lên đỉnh: càng chậm, càng dễ flaky, và khi đỏ càng khó biết hỏng ở đâu.</text>
+
+  <!-- Thứ tự thay phụ thuộc -->
+  <line x1="20" y1="324" x2="740" y2="324" stroke="#e2e8f0"/>
+  <text class="hl" x="20" y="346">Thay phụ thuộc chậm theo thứ tự ưu tiên</text>
+  <rect class="srv" x="20" y="358" width="160" height="50" rx="8"/>
+  <text class="hc" x="100" y="379">Đồ thật</text>
+  <text class="sc" x="100" y="397">khi nhanh, tất định</text>
+  <rect class="app" x="206" y="358" width="160" height="50" rx="8"/>
+  <text class="hc" x="286" y="379">Fake</text>
+  <text class="sc" x="286" y="397">InMemoryUsers (dict)</text>
+  <rect class="ext" x="392" y="358" width="160" height="50" rx="8"/>
+  <text class="hc" x="472" y="379">Stub</text>
+  <text class="sc" x="472" y="397">trả sẵn: API trả 503</text>
+  <rect class="bad" x="578" y="358" width="160" height="50" rx="8"/>
+  <text class="hc" x="658" y="379">Mock</text>
+  <text class="sc" x="658" y="397">kiểm lời gọi: gửi email</text>
+  <path class="ln" d="M182,383 L204,383" marker-end="url(#a)"/>
+  <path class="ln" d="M368,383 L390,383" marker-end="url(#a)"/>
+  <path class="ln" d="M554,383 L576,383" marker-end="url(#a)"/>
+  <text class="lg" x="20" y="432">← kiểm state, sống qua refactor</text>
+  <text class="lg" x="738" y="432" text-anchor="end">kiểm lời gọi, gắn vào cài đặt →</text>
+</svg>

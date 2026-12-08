@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi nợ cũ vào baseline, chỉ chặn vi phạm mới; ai sửa nợ cũ thì baseline co lại.",
     tradeoff: "Baseline giấu nợ khỏi mắt; không có người và hạn trả thì nó thành danh sách miễn trừ vĩnh viễn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-static-analysis-baseline.svg",
+      caption: "Cổng static analysis cho repo có nợ: ghim phiên bản, chụp baseline, chặn vi phạm mới, quét SAST theo diff và toàn repo, prune để baseline co lại.",
+      source: "https://eslint.org/docs/latest/use/suppressions",
+    },
+  ],
   table: {
     head: ["Lớp kiểm", "Bắt được", "Không bắt được"],
     rows: [

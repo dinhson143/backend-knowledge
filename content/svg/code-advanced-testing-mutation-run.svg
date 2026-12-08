@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần chạy mutation testing trên hàm free_ship(total) trả total &gt;= 500 với hai test 600 và 100: đo coverage, sinh ba mutant (&gt;, 501, &lt;), chạy test với từng mutant thì hai mutant sống sót và một bị giết, mutation score 1 trên 3, thêm test biên 500 thì giết nốt hai survivor</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Coverage 100% vẫn để lọt bug &gt;= thành &gt;: mutation testing cho thấy vì sao.</text>
+
+  <rect class="app" x="16" y="40" width="330" height="134" rx="8"/>
+  <text class="hl" x="30" y="60">Code</text>
+  <text class="m" xml:space="preserve" x="30" y="80">def free_ship(total):</text>
+  <text class="m" xml:space="preserve" x="30" y="97">    return total &gt;= 500</text>
+  <text class="hl" x="30" y="124">Test</text>
+  <text class="m" xml:space="preserve" x="30" y="144">assert free_ship(600) is True</text>
+  <text class="m" xml:space="preserve" x="30" y="161">assert free_ship(100) is False</text>
+
+  <rect class="box" x="414" y="40" width="330" height="134" rx="8"/>
+  <text class="hc" x="579" y="66">Bản đồ coverage</text>
+  <text class="sc" x="579" y="92">dòng return có test 600 và test 100 chạy qua</text>
+  <text class="sc" x="579" y="114">mutant ở dòng đó chỉ cần chạy 2 test này</text>
+  <text class="sc" x="579" y="136">dòng không test nào chạy qua: No coverage</text>
+  <path class="ln" d="M347,107 L412,107" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="94" r="9"/><text class="nt" x="380" y="98">1</text>
+
+  <!-- Sinh mutant -->
+  <circle class="n" cx="28" cy="200" r="9"/><text class="nt" x="28" y="204">2</text>
+  <text class="hl" x="44" y="204">Sinh mutant: mỗi bản sửa nhỏ đúng một chỗ</text>
+  <rect class="ext" x="16" y="214" width="228" height="50" rx="8"/>
+  <text class="m" xml:space="preserve" x="130" y="236" text-anchor="middle">return total &gt; 500</text>
+  <text class="sc" x="130" y="254">M1: &gt;= thành &gt;</text>
+  <rect class="ext" x="266" y="214" width="228" height="50" rx="8"/>
+  <text class="m" xml:space="preserve" x="380" y="236" text-anchor="middle">return total &gt;= 501</text>
+  <text class="sc" x="380" y="254">M2: số cộng 1</text>
+  <rect class="ext" x="516" y="214" width="228" height="50" rx="8"/>
+  <text class="m" xml:space="preserve" x="630" y="236" text-anchor="middle">return total &lt; 500</text>
+  <text class="sc" x="630" y="254">M3: &gt;= thành &lt;</text>
+
+  <!-- Chạy test -->
+  <circle class="n" cx="28" cy="290" r="9"/><text class="nt" x="28" y="294">3</text>
+  <text class="hl" x="44" y="294">Chạy 2 test với từng mutant</text>
+  <rect class="bad" x="16" y="304" width="228" height="62" rx="8"/>
+  <text class="sc" x="130" y="324">600 → True, 100 → False</text>
+  <text class="sc" x="130" y="340">cả hai test xanh</text>
+  <text class="ert" x="130" y="358" text-anchor="middle">sống sót</text>
+  <rect class="bad" x="266" y="304" width="228" height="62" rx="8"/>
+  <text class="sc" x="380" y="324">600 → True, 100 → False</text>
+  <text class="sc" x="380" y="340">cả hai test xanh</text>
+  <text class="ert" x="380" y="358" text-anchor="middle">sống sót</text>
+  <rect class="srv" x="516" y="304" width="228" height="62" rx="8"/>
+  <text class="sc" x="630" y="324">600 → False</text>
+  <text class="sc" x="630" y="340">test thứ nhất đỏ</text>
+  <text class="okt" x="630" y="358" text-anchor="middle">bị giết</text>
+
+  <!-- Điểm -->
+  <circle class="n" cx="28" cy="392" r="9"/><text class="nt" x="28" y="396">4</text>
+  <text class="hl" x="44" y="396">Mutation score = 1 bị giết / 3 mutant hợp lệ ≈ 33%</text>
+
+  <!-- Xử lý survivor -->
+  <circle class="n" cx="28" cy="424" r="9"/><text class="nt" x="28" y="428">5</text>
+  <text class="hl" x="44" y="428">Survivor M1, M2 chỉ ra thiếu test ở biên 500: thêm một test</text>
+  <rect class="srv" x="16" y="440" width="728" height="54" rx="8"/>
+  <text class="m" xml:space="preserve" x="30" y="463">assert free_ship(500) is True</text>
+  <text class="lg" x="30" y="484">500 &gt; 500 và 500 &gt;= 501 đều False, nên test mới đỏ với M1 và M2: cả ba mutant bị giết, score 3/3.</text>
+  <text class="lg" x="20" y="516">Coverage chỉ nói dòng return đã chạy; mutation testing cho thấy test chưa kiểm giá trị biên.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Test kiểm kết quả quan sát được; mock chỉ thay thứ chậm, không deterministic hoặc không thuộc mình.",
     tradeoff: "Dùng đồ thật thì một bug có thể làm đỏ nhiều test, và dựng dữ liệu tốn công hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-mocking-styles-refactor.svg",
+      caption: "Refactor place_order sang remove_many: test classicist kiểm tồn kho nên PASS trước và sau, test mockist kiểm lời gọi remove nên FAIL dù hành vi không đổi.",
+      source: "https://martinfowler.com/articles/mocksArentStubs.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Classicist (Detroit)", "Mockist (London)"],
     rows: [

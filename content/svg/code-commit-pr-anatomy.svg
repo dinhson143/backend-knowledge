@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cấu tạo một commit message: dòng đầu là câu mệnh lệnh đứng một mình, một dòng trống, thân nêu vấn đề, vì sao chọn cách này và hạn chế còn lại, footer ghi issue; Conventional Commits ánh xạ fix sang PATCH, feat sang MINOR, dấu ! hoặc BREAKING CHANGE sang MAJOR; git log --oneline chỉ hiện dòng đầu nên "fix" trơn không nói được gì</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Diff cho biết đổi gì; commit message phải nói vì sao.</text>
+
+  <rect class="box" x="16" y="44" width="420" height="238" rx="8"/>
+  <text class="m" xml:space="preserve" x="30" y="70">fix: Chặn coupon hết hạn khi thanh toán</text>
+  <text class="m" xml:space="preserve" x="30" y="106">Coupon hết hạn vẫn được trừ tiền vì so</text>
+  <text class="m" xml:space="preserve" x="30" y="124">ngày theo giờ máy chủ, không theo UTC.</text>
+  <text class="m" xml:space="preserve" x="30" y="160">So sánh theo UTC; chọn cách này thay vì</text>
+  <text class="m" xml:space="preserve" x="30" y="178">lưu múi giờ từng coupon vì không đổi schema.</text>
+  <text class="m" xml:space="preserve" x="30" y="214">Còn lại: coupon nhập tay chưa có múi giờ.</text>
+  <text class="m" xml:space="preserve" x="30" y="250">Refs: #123</text>
+
+  <path class="ln dash" d="M340,66 L470,66"/>
+  <text class="hl" x="476" y="62">Dòng đầu: câu mệnh lệnh</text>
+  <text class="lg" x="476" y="78">đứng một mình khi lướt log</text>
+  <path class="ln dash" d="M300,92 L470,92"/>
+  <text class="lg" x="476" y="97">Dòng trống tách dòng đầu với thân</text>
+  <path class="ln dash" d="M340,115 L470,115"/>
+  <text class="hl" x="476" y="119">Thân: vấn đề đang giải</text>
+  <path class="ln dash" d="M370,169 L470,169"/>
+  <text class="hl" x="476" y="173">Vì sao chọn cách này</text>
+  <path class="ln dash" d="M370,210 L470,210"/>
+  <text class="hl" x="476" y="214">Hạn chế còn lại</text>
+  <path class="ln dash" d="M120,246 L470,246"/>
+  <text class="hl" x="476" y="244">Footer: issue,</text>
+  <text class="lg" x="476" y="260">BREAKING CHANGE: …</text>
+
+  <!-- Conventional Commits → SemVer -->
+  <text class="hl" x="20" y="312">Conventional Commits → SemVer</text>
+  <rect class="srv" x="16" y="322" width="230" height="40" rx="8"/>
+  <text class="m" xml:space="preserve" x="30" y="347">fix: …</text>
+  <text class="okt" x="232" y="347" text-anchor="end">PATCH</text>
+  <rect class="app" x="262" y="322" width="230" height="40" rx="8"/>
+  <text class="m" xml:space="preserve" x="276" y="347">feat: …</text>
+  <text class="okt" x="478" y="347" text-anchor="end">MINOR</text>
+  <rect class="bad" x="508" y="322" width="236" height="40" rx="8"/>
+  <text class="m" xml:space="preserve" x="522" y="347">feat!: … / BREAKING</text>
+  <text class="ert" x="730" y="347" text-anchor="end">MAJOR</text>
+  <text class="sc" x="380" y="380">Breaking change ở type bất kỳ đều là MAJOR; tool sinh changelog và số phiên bản tự động.</text>
+
+  <!-- git log -->
+  <line x1="20" y1="396" x2="740" y2="396" stroke="#e2e8f0"/>
+  <text class="hl" x="20" y="418">git log --oneline: người đọc lịch sử chỉ thấy dòng đầu</text>
+  <text class="m" xml:space="preserve" x="30" y="442">a1b2c3d fix: Chặn coupon hết hạn khi thanh toán</text>
+  <text class="okt" x="440" y="442">biết change làm gì</text>
+  <text class="m" xml:space="preserve" x="30" y="464">e4f5a6b fix</text>
+  <text class="ert" x="440" y="464">sáu tháng sau không ai nhớ vì sao</text>
+</svg>
