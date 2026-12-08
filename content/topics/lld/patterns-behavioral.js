@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách phần hay đổi ra sau một interface nhỏ, rồi chọn pattern theo chỗ quyết định nằm ở đâu.",
     tradeoff: "Mỗi pattern thêm một tầng gián tiếp; luồng chạy khó đọc hơn một hàm `if/else` khi chỉ có hai nhánh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/patterns-behavioral-who-decides.svg",
+      caption: "Bốn behavioral pattern đặt cạnh nhau theo câu hỏi ai quyết định gọi code nào: subject, client, từng handler, hay lớp cha.",
+      source: "https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns",
+    },
+  ],
   table: {
     head: ["Pattern", "Ai quyết định", "Dấu hiệu trong đề"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi thuật toán một class cùng interface; `RateLimiter` chỉ tra rule, lấy bucket theo key và khoá đúng bucket đó.",
     tradeoff: "Mỗi key giữ một object và một lock trong RAM; không dọn key nhàn rỗi thì bộ nhớ tăng mãi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-rate-limiter-two-locks.svg",
+      caption: "Một lần gọi `allow(\"login\", \"u1\")` đi qua lock registry, lock riêng của key và bucket là Strategy, rồi trả `Decision`; lần thứ sáu trong cùng giây bị chặn.",
+      source: "https://docs.python.org/3/library/time.html#time.monotonic",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: câu hỏi làm rõ",
@@ -91,6 +98,29 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Một lần gọi allow()",
+      intro: "Rule `login` là token bucket 5 token, nạp 1 token mỗi giây; user `u1` gọi sáu lần trong cùng một giây.",
+      flow: true,
+      points: [
+        {
+          t: "**Tra registry** — Lấy `_lock`, tra rule, tạo cặp (Lock, bucket) nếu key mới, rồi nhả `_lock`.",
+          why: "Tạo entry trong lock nên hai thread cùng gặp key mới không tạo hai bucket. `_lock` nhả trước khi gọi thuật toán, nên một key bận không chặn việc tra cứu của key khác.",
+        },
+        {
+          t: "**Khoá đúng key** — Lấy Lock của (`login`, `u1`) rồi mới đọc đồng hồ.",
+          why: "Đọc đồng hồ, nạp, kiểm và trừ phải là một bước. Thiếu lock theo key thì hai thread cùng thấy còn 1 token và cùng trừ, số lần qua vượt hạn mức.",
+        },
+        {
+          t: "**Gọi Strategy** — `try_acquire(now)` trên bucket: TokenBucket nạp theo thời gian rồi trừ 1 token.",
+          why: "`RateLimiter` chỉ biết interface `Algorithm`, nên thêm SlidingWindowLog hay thuật toán khác không sửa nó. Đồng hồ tiêm qua constructor để test chạy tức thì.",
+        },
+        {
+          t: "**Trả Decision** — Năm lần đầu `allowed=True`; lần thứ sáu `Decision(False, retry_after=1.0)`.",
+          why: "Hết token thì `retry_after` là số giây tới khi đủ 1 token: (1 - 0) / 1 = 1 giây. Trả value object thay vì ném exception để caller tự chọn trả 429 hay chờ.",
+        },
+      ],
     },
     {
       title: "Bước 4: implementation (Python 3.9+)",

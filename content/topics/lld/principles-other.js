@@ -14,6 +14,12 @@ BK.topic({
     idea: "Code đơn giản nhất đủ yêu cầu hiện tại, gom tri thức về một nơi, module chỉ biết hàng xóm trực tiếp.",
     tradeoff: "Các nguyên tắc kéo ngược nhau: DRY đẩy về trừu tượng, YAGNI kéo về cụ thể; LoD thêm method wrapper.",
   },
+  diagrams: [
+    {
+      src: "content/svg/principles-other-law-of-demeter.svg",
+      caption: "Law of Demeter: chuỗi getter buộc controller phụ thuộc cả Order, Customer, Address, còn `order.getShippingZip()` giữ thay đổi của Address trong Order; fluent builder không vi phạm.",
+    },
+  ],
   table: {
     head: ["Nguyên tắc", "Ý chính"],
     rows: [

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">SOLID trước và sau: trước là OrderService vừa tính tiền, tự tạo MySQLRepository, vừa gửi email, nên kế toán, vận hành và đổi DB đều sửa cùng một class; sau là OrderService nhận InvoiceCalculator, interface InvoiceRepository và EmailSender qua constructor, mỗi thay đổi chạm một class. Phía dưới là OCP: chuỗi if type thay bằng interface FeeStrategy, thêm TruckFee là thêm class</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bad { fill: #fff7f7; stroke: #d64545; stroke-width: 1.3; }
+      .cls { fill: #ffffff; stroke: #334155; stroke-width: 1.3; }
+      .ifc { fill: #e4f5ef; stroke: #334155; stroke-width: 1.3; }
+      .main { fill: #eef4ff; stroke: #3b7ff5; stroke-width: 1.3; }
+      .new { fill: #f0fdf4; stroke: #14a37f; stroke-width: 1.3; stroke-dasharray: 5 3; }
+      .who { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .code { fill: #1f2937; stroke: #1f2937; stroke-width: 1; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .cn { font-size: 12.5px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+      .st { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .w { font-size: 11.5px; fill: #92400e; text-anchor: middle; }
+      .mem { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .mc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .o { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #e2e8f0; }
+      .r { font-size: 11.5px; fill: #b91c1c; }
+      .g { font-size: 11.5px; fill: #047857; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lw { stroke: #d9a23a; stroke-width: 1.4; fill: none; }
+      .uml { stroke: #334155; stroke-width: 1.3; fill: none; }
+      .real { stroke: #334155; stroke-width: 1.3; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Trước -->
+  <rect class="grp" x="16" y="16" width="274" height="276" rx="12"/>
+  <text class="hl" x="28" y="38">Trước: một class, ba lý do để đổi</text>
+  <rect class="who" x="28" y="52" width="76" height="24" rx="6"/><text class="w" x="66" y="68">Kế toán</text>
+  <rect class="who" x="114" y="52" width="76" height="24" rx="6"/><text class="w" x="152" y="68">Vận hành</text>
+  <rect class="who" x="200" y="52" width="76" height="24" rx="6"/><text class="w" x="238" y="68">Đổi DB</text>
+  <path class="lw" d="M66,76 L66,106" marker-end="url(#a)"/>
+  <path class="lw" d="M152,76 L152,106" marker-end="url(#a)"/>
+  <path class="lw" d="M238,76 L238,106" marker-end="url(#a)"/>
+  <rect class="bad" x="28" y="108" width="248" height="112" rx="8"/>
+  <text class="cn" x="152" y="128">OrderService</text>
+  <text class="mem" x="38" y="150">tính tiền hoá đơn</text>
+  <text class="mem" x="38" y="170">repo = new MySQLRepository()</text>
+  <text class="mem" x="38" y="190">gửi email qua SMTP</text>
+  <text class="mem" x="38" y="210">if type == CAR ... elif ...</text>
+  <text class="r" x="28" y="244">Đổi template email: deploy lại cả</text>
+  <text class="r" x="28" y="260">logic tính tiền (SRP).</text>
+  <text class="r" x="28" y="280">Tự new: không thay bằng mock (DIP).</text>
+
+  <!-- Sau -->
+  <rect class="grp" x="304" y="16" width="440" height="276" rx="12"/>
+  <text class="hl" x="316" y="38">Sau: mỗi class một nhóm người yêu cầu đổi</text>
+  <rect class="main" x="418" y="50" width="212" height="44" rx="8"/>
+  <text class="cn" x="524" y="68">OrderService</text>
+  <text class="mc" x="524" y="86">(calc, repo, mailer)</text>
+  <path class="ln" d="M470,94 L380,134" marker-end="url(#a)"/>
+  <path class="ln" d="M524,94 L524,134" marker-end="url(#a)"/>
+  <path class="ln" d="M578,94 L668,134" marker-end="url(#a)"/>
+
+  <rect class="cls" x="316" y="136" width="128" height="36"/><text class="cn" x="380" y="159">InvoiceCalculator</text>
+  <rect class="ifc" x="460" y="136" width="128" height="40"/>
+  <text class="st" x="524" y="150">«interface»</text>
+  <text class="cn" x="524" y="167">InvoiceRepository</text>
+  <rect class="cls" x="604" y="136" width="128" height="36"/><text class="cn" x="668" y="159">EmailSender</text>
+
+  <rect class="cls" x="430" y="214" width="92" height="30"/><text class="mc" x="476" y="233">MySQL</text>
+  <rect class="cls" x="528" y="214" width="92" height="30"/><text class="mc" x="574" y="233">Postgres</text>
+  <rect class="new" x="528" y="252" width="92" height="30"/><text class="mc" x="574" y="271">mock</text>
+  <path class="real" d="M476,214 V196 H524 V177" marker-end="url(#tri)"/>
+  <path class="real" d="M574,214 V196 H524"/>
+  <path class="real" d="M620,267 H632 V196 H574" />
+
+  <rect class="who" x="324" y="194" width="76" height="24" rx="6"/><text class="w" x="362" y="210">Kế toán</text>
+  <path class="lw" d="M362,194 L362,174" marker-end="url(#a)"/>
+  <rect class="who" x="650" y="194" width="76" height="24" rx="6"/><text class="w" x="688" y="210">Vận hành</text>
+  <path class="lw" d="M688,194 L688,174" marker-end="url(#a)"/>
+  <text class="g" x="316" y="262">Đổi DB: đổi chỗ wiring,</text>
+  <text class="g" x="316" y="278">OrderService không sửa.</text>
+
+  <!-- OCP -->
+  <rect class="grp" x="16" y="304" width="728" height="152" rx="12"/>
+  <text class="hl" x="28" y="326">OCP: thêm loại xe là thêm class, không sửa hàm đã test</text>
+  <rect class="code" x="28" y="340" width="262" height="78" rx="8"/>
+  <text class="o" x="40" y="362">if type == CAR:</text>
+  <text class="o" x="60" y="380">fee = ...</text>
+  <text class="o" x="40" y="398">elif type == TRUCK:</text>
+  <text class="o" x="60" y="413" style="fill:#fca5a5">fee = ...  # sửa hàm cũ</text>
+  <text class="r" x="28" y="440">Mỗi loại mới chạm vào hàm đã chạy ổn.</text>
+
+  <text class="hl" x="314" y="384">→</text>
+  <rect class="ifc" x="350" y="342" width="150" height="40"/>
+  <text class="st" x="425" y="356">«interface»</text>
+  <text class="cn" x="425" y="373">FeeStrategy</text>
+  <rect class="cls" x="540" y="340" width="90" height="30"/><text class="cn" x="585" y="360">CarFee</text>
+  <rect class="new" x="540" y="390" width="90" height="30"/><text class="cn" x="585" y="410">TruckFee</text>
+  <path class="real" d="M540,355 H520 V362 H502" marker-end="url(#tri)"/>
+  <path class="real" d="M540,405 H520 V362"/>
+  <text class="g" x="350" y="440">Thêm TRUCK: thêm TruckFee, code gọi chỉ biết FeeStrategy.</text>
+</svg>

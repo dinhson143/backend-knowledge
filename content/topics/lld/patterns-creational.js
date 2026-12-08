@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom quyết định tạo object vào một chỗ có tên: method, factory, builder, hoặc chỗ wiring lúc khởi động.",
     tradeoff: "Mỗi pattern thêm class; một loại object duy nhất thì gọi constructor thẳng là đủ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/patterns-creational-four-ways.svg",
+      caption: "Bốn cách tách chỗ tạo object trong code mẫu: subclass chọn formatter, một factory tạo đủ một họ widget, builder kiểm luật ở `build()`, và một instance tạo ở chỗ wiring thay cho Singleton.",
+      source: "https://refactoring.guru/design-patterns/factory-method",
+    },
+  ],
   table: {
     head: ["Pattern", "Giải bài gì", "Thêm loại mới bằng cách"],
     rows: [

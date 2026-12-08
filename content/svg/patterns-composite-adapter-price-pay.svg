@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 474" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bên trái: cây Composite của giỏ hàng, combo giảm 20% chứa bánh 50.00 và combo nước giảm 10% chứa trà 20.00, cà phê 30.00; price() đệ quy cho nước 45.00 và combo 76.00. Bên phải: checkout gọi PaymentGateway.pay(order, 76.00); CentsSdkAdapter đổi sang 7600 xu gọi make_charge, AmountSdkAdapter đổi sang chuỗi "76.00" gọi charge; lỗi của từng SDK được dịch thành PaymentFailed</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bun { fill: #ede7fb; stroke: #7c3aed; stroke-width: 1.3; }
+      .leaf { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ad { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.3; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .pr { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; }
+      .mc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .r { font-size: 11px; fill: #b91c1c; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .tree { stroke: #94a3b8; stroke-width: 1.4; fill: none; }
+      .uml { stroke: #334155; stroke-width: 1.3; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="472" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Composite -->
+  <rect class="grp" x="16" y="16" width="380" height="320" rx="12"/>
+  <text class="hl" x="28" y="38">Composite: giỏ là cây, price() gọi đệ quy</text>
+  <rect class="bun" x="128" y="54" width="160" height="56" rx="8"/>
+  <text class="hc" x="208" y="74">Bundle combo · −20%</text>
+  <text class="pr" x="208" y="98">(50+45) × 80% = 76.00</text>
+  <circle class="n" cx="128" cy="56" r="9"/><text class="nt" x="128" y="60">4</text>
+
+  <path class="tree" d="M208,110 V136 M108,136 H298 M108,136 V162 M298,136 V162"/>
+  <circle class="n" cx="208" cy="136" r="9"/><text class="nt" x="208" y="140">1</text>
+
+  <rect class="leaf" x="36" y="164" width="144" height="52" rx="8"/>
+  <text class="hc" x="108" y="184">Product bánh</text>
+  <text class="pr" x="108" y="206">50.00</text>
+  <circle class="n" cx="36" cy="166" r="9"/><text class="nt" x="36" y="170">2</text>
+
+  <rect class="bun" x="218" y="164" width="164" height="52" rx="8"/>
+  <text class="hc" x="300" y="184">Bundle nước · −10%</text>
+  <text class="pr" x="300" y="206">(20+30) × 90% = 45.00</text>
+  <circle class="n" cx="382" cy="166" r="9"/><text class="nt" x="382" y="170">3</text>
+
+  <path class="tree" d="M300,216 V240 M252,240 H348 M252,240 V262 M348,240 V262"/>
+  <rect class="leaf" x="206" y="264" width="92" height="50" rx="8"/>
+  <text class="hc" x="252" y="284">trà</text>
+  <text class="pr" x="252" y="304">20.00</text>
+  <rect class="leaf" x="304" y="264" width="84" height="50" rx="8"/>
+  <text class="hc" x="346" y="284">cà phê</text>
+  <text class="pr" x="346" y="304">30.00</text>
+  <text class="sc" x="108" y="254">Lá và nhóm cùng</text>
+  <text class="sc" x="108" y="270">price(), count()</text>
+  <text class="sc" x="108" y="296">count() = 3 món</text>
+
+  <!-- Adapter -->
+  <rect class="grp" x="410" y="16" width="334" height="320" rx="12"/>
+  <text class="hl" x="422" y="38">Adapter: một interface, hai SDK</text>
+  <rect class="app" x="422" y="50" width="310" height="40" rx="8"/>
+  <text class="mc" x="577" y="75" style="font-size:11.5px">checkout(gateway, "o1", cart)</text>
+  <rect class="box" x="484" y="112" width="186" height="44" rx="8"/>
+  <text class="hc" x="577" y="130">PaymentGateway</text>
+  <text class="mc" x="577" y="147">pay(order_id, amount)</text>
+  <path class="ln" d="M577,90 L577,110" marker-end="url(#a)"/>
+  <text class="mc" x="636" y="104">76.00</text>
+  <circle class="n" cx="560" cy="100" r="9"/><text class="nt" x="560" y="104">5</text>
+
+  <rect class="ad" x="422" y="186" width="150" height="50" rx="8"/>
+  <text class="hc" x="497" y="205">CentsSdkAdapter</text>
+  <text class="mc" x="497" y="224">int(76.00 × 100)</text>
+  <rect class="ad" x="582" y="186" width="150" height="50" rx="8"/>
+  <text class="hc" x="657" y="205">AmountSdkAdapter</text>
+  <text class="mc" x="657" y="224">str(amount)</text>
+  <path class="uml" d="M497,186 V170 H577 V158" marker-end="url(#tri)"/>
+  <path class="uml" d="M657,186 V170 H577"/>
+
+  <rect class="ext" x="422" y="256" width="150" height="66" rx="8"/>
+  <text class="hc" x="497" y="274">CentsSdk</text>
+  <text class="mc" x="497" y="292">make_charge(7600,"o1")</text>
+  <text class="r" x="497" y="311">mã lỗi → PaymentFailed</text>
+  <rect class="ext" x="582" y="256" width="150" height="66" rx="8"/>
+  <text class="hc" x="657" y="274">AmountSdk</text>
+  <text class="mc" x="657" y="292">charge("76.00","o1")</text>
+  <text class="r" x="657" y="311">ném lỗi → PaymentFailed</text>
+  <path class="ln" d="M497,236 L497,254" marker-end="url(#a)"/>
+  <path class="ln" d="M657,236 L657,254" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="350" x2="740" y2="350" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">1</text>
+  <text class="lg" x="42" y="374">combo.price() gọi price() của từng con, không hỏi con là lá hay nhóm.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">2</text>
+  <text class="lg" x="42" y="396">Lá Product trả giá của chính nó: bánh 50.00.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">3</text>
+  <text class="lg" x="42" y="418">Nhóm con nước tự đệ quy xuống trà, cà phê rồi giảm 10%: 45.00.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">4</text>
+  <text class="lg" x="42" y="440">combo cộng 50 + 45 rồi giảm 20%, làm tròn 0.01: 76.00.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">5</text>
+  <text class="lg" x="42" y="462">checkout chỉ gọi gateway.pay(order, 76.00); adapter dịch đơn vị tiền và lỗi của từng SDK.</text>
+</svg>

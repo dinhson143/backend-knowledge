@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Interface và abstract class trên một ví dụ: interface Flyable có fly(), được Airplane và Bird implement dù khác họ; abstract class Animal có field name, method eat() có thân, được Bird, Dog, Cat kế thừa; Bird vừa kế thừa một cha vừa implement interface. Phía dưới là polymorphism: code gọi shape.area() qua interface Shape, dynamic dispatch chọn Circle, Square, thêm Triangle không sửa code gọi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .cls { fill: #ffffff; stroke: #334155; stroke-width: 1.3; }
+      .ifc { fill: #e4f5ef; stroke: #334155; stroke-width: 1.3; }
+      .abs { fill: #ede7fb; stroke: #334155; stroke-width: 1.3; }
+      .hd { fill: #e8f0fe; stroke: #334155; stroke-width: 1.3; }
+      .new { fill: #f0fdf4; stroke: #14a37f; stroke-width: 1.3; stroke-dasharray: 5 3; }
+      .sep { stroke: #334155; stroke-width: 1; }
+      .uml { stroke: #334155; stroke-width: 1.3; fill: none; }
+      .real { stroke: #334155; stroke-width: 1.3; fill: none; stroke-dasharray: 6 4; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .code { fill: #1f2937; stroke: #1f2937; stroke-width: 1; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .cn { font-size: 13px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+      .ci { font-size: 13px; font-weight: 700; font-style: italic; fill: #1f2937; text-anchor: middle; }
+      .st { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .mem { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .o { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #e2e8f0; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="28">CAN-DO bằng interface, IS-A bằng abstract class</text>
+
+  <!-- Flyable -->
+  <rect class="ifc" x="96" y="44" width="150" height="66"/>
+  <text class="st" x="171" y="60">«interface»</text>
+  <text class="cn" x="171" y="77">Flyable</text>
+  <line class="sep" x1="96" y1="86" x2="246" y2="86"/>
+  <text class="mem" x="104" y="103">+fly()</text>
+
+  <!-- Animal -->
+  <rect class="abs" x="470" y="44" width="190" height="86"/>
+  <text class="st" x="565" y="60">«abstract»</text>
+  <text class="ci" x="565" y="77">Animal</text>
+  <line class="sep" x1="470" y1="86" x2="660" y2="86"/>
+  <text class="mem" x="478" y="102">-name</text>
+  <line class="sep" x1="470" y1="110" x2="660" y2="110"/>
+  <text class="mem" x="478" y="124">+eat() có thân</text>
+
+  <!-- Lớp con -->
+  <rect class="cls" x="20" y="196" width="120" height="36"/><text class="cn" x="80" y="219">Airplane</text>
+  <rect class="cls" x="250" y="196" width="130" height="36"/><text class="cn" x="315" y="219">Bird</text>
+  <rect class="cls" x="460" y="196" width="100" height="36"/><text class="cn" x="510" y="219">Dog</text>
+  <rect class="cls" x="580" y="196" width="100" height="36"/><text class="cn" x="630" y="219">Cat</text>
+
+  <path class="real" d="M80,196 V160 H150 V111" marker-end="url(#tri)"/>
+  <path class="real" d="M290,196 V160 H192 V111" marker-end="url(#tri)"/>
+  <path class="uml" d="M350,196 V168 H540 V131" marker-end="url(#tri)"/>
+  <path class="uml" d="M510,196 V168"/>
+  <path class="uml" d="M630,196 V168 H540"/>
+
+  <text class="sc" x="20" y="252">Nét đứt: implement interface</text>
+  <text class="sc" x="20" y="268">Nét liền: kế thừa class</text>
+  <text class="t" x="250" y="252">Bird: một cha + nhiều interface</text>
+  <text class="t" x="460" y="252">Dog, Cat dùng chung name, eat()</text>
+  <text class="sc" x="262" y="100">Bird, Airplane khác họ</text>
+  <text class="sc" x="680" y="70" style="font-style:italic">nghiêng =</text>
+  <text class="sc" x="680" y="86" style="font-style:italic">trừu tượng</text>
+
+  <!-- Polymorphism -->
+  <rect class="grp" x="16" y="288" width="728" height="150" rx="12"/>
+  <text class="hl" x="28" y="310">Polymorphism: cùng lời gọi, chọn method theo kiểu thật lúc chạy</text>
+  <rect class="code" x="28" y="324" width="250" height="58" rx="8"/>
+  <text class="o" x="40" y="347">for s in shapes:</text>
+  <text class="o" x="68" y="367">total += s.area()</text>
+  <rect class="ifc" x="330" y="330" width="120" height="44"/>
+  <text class="st" x="390" y="346">«interface»</text>
+  <text class="cn" x="390" y="364">Shape.area()</text>
+  <path class="ln" d="M278,352 L328,352" marker-end="url(#a)"/>
+  <rect class="cls" x="500" y="318" width="100" height="30"/><text class="cn" x="550" y="338">Circle</text>
+  <rect class="cls" x="620" y="318" width="100" height="30"/><text class="cn" x="670" y="338">Square</text>
+  <rect class="new" x="560" y="390" width="110" height="30"/><text class="cn" x="615" y="410">Triangle</text>
+  <path class="real" d="M500,333 H476 V352 H452" marker-end="url(#tri)"/>
+  <path class="real" d="M670,348 V360 H476 V352"/>
+  <path class="real" d="M560,405 H476 V352"/>
+  <text class="sc" x="28" y="404">Thêm Triangle: chỉ thêm class mới,</text>
+  <text class="sc" x="28" y="420">vòng for không đổi, không cần if type == …</text>
+</svg>

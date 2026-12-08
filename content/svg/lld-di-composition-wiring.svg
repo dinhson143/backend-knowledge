@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">So sánh kế thừa và composition cho Notifier: bên trái 3 kênh nhân 2 chính sách thành 6 subclass của Notifier; bên phải build_app là composition root, chọn kênh sms và chính sách retry(3) theo config, truyền vào Notifier qua constructor, rồi truyền Notifier vào OrderService; test dựng wiring riêng với FakeChannel</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bad { fill: #fff7f7; stroke: #e2a3a3; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .chip { fill: #ffffff; stroke: #14a37f; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 12px; fill: #1f2937; }
+      .r { font-size: 12px; fill: #b91c1c; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .uml { stroke: #334155; stroke-width: 1.3; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Trái: kế thừa -->
+  <rect class="grp" x="16" y="16" width="264" height="400" rx="12"/>
+  <text class="hl" x="28" y="38">Kế thừa: mỗi tổ hợp một subclass</text>
+  <rect class="box" x="90" y="54" width="116" height="30" rx="6"/>
+  <text class="hc" x="148" y="74">Notifier</text>
+  <path class="uml" d="M148,239 V86" marker-end="url(#tri)"/>
+  <rect class="bad" x="24" y="130" width="120" height="34" rx="6"/><text class="c" x="84" y="151">Sms · NoRetry</text>
+  <rect class="bad" x="152" y="130" width="120" height="34" rx="6"/><text class="c" x="212" y="151">Sms · Retry</text>
+  <rect class="bad" x="24" y="176" width="120" height="34" rx="6"/><text class="c" x="84" y="197">Email · NoRetry</text>
+  <rect class="bad" x="152" y="176" width="120" height="34" rx="6"/><text class="c" x="212" y="197">Email · Retry</text>
+  <rect class="bad" x="24" y="222" width="120" height="34" rx="6"/><text class="c" x="84" y="243">Kênh 3 · NoRetry</text>
+  <rect class="bad" x="152" y="222" width="120" height="34" rx="6"/><text class="c" x="212" y="243">Kênh 3 · Retry</text>
+  <text class="r" x="28" y="290">3 kênh × 2 chính sách = 6 class.</text>
+  <text class="r" x="28" y="312">Thêm 1 kênh: thêm 2 subclass.</text>
+  <text class="r" x="28" y="334">Sửa Notifier có thể làm vỡ cả 6.</text>
+  <text class="r" x="28" y="356">Đổi hành vi lúc chạy: không được.</text>
+
+  <!-- Phải: composition -->
+  <rect class="grp" x="292" y="16" width="452" height="400" rx="12"/>
+  <text class="hl" x="304" y="38">Composition và DI: ghép ở một chỗ</text>
+  <rect class="app" x="304" y="50" width="428" height="54" rx="8"/>
+  <text class="hc" x="518" y="70">build_app(config, channels): composition root</text>
+  <text class="mono" x="518" y="92">config = {"channel": "sms", "retries": 3}</text>
+  <circle class="n" cx="722" cy="52" r="9"/><text class="nt" x="722" y="56">3</text>
+
+  <rect class="box" x="304" y="140" width="204" height="96" rx="8"/>
+  <text class="hc" x="406" y="160">Trục 1: Channel</text>
+  <text class="sc" x="406" y="177">Protocol có send(to, text)</text>
+  <rect class="chip" x="318" y="190" width="80" height="30" rx="6" style="stroke-width:2.2"/><text class="mono" x="358" y="210">sms</text>
+  <rect class="chip" x="414" y="190" width="80" height="30" rx="6" style="stroke:#94a3b8"/><text class="mono" x="454" y="210">email</text>
+  <circle class="n" cx="306" cy="142" r="9"/><text class="nt" x="306" y="146">1</text>
+
+  <rect class="box" x="528" y="140" width="204" height="96" rx="8"/>
+  <text class="hc" x="630" y="160">Trục 2: policy</text>
+  <text class="sc" x="630" y="177">hàm bọc lời gọi send</text>
+  <rect class="chip" x="542" y="190" width="80" height="30" rx="6" style="stroke:#94a3b8"/><text class="mono" x="582" y="210">no_retry</text>
+  <rect class="chip" x="638" y="190" width="80" height="30" rx="6" style="stroke-width:2.2"/><text class="mono" x="678" y="210">retry(3)</text>
+  <circle class="n" cx="530" cy="142" r="9"/><text class="nt" x="530" y="146">1</text>
+
+  <path class="ln" d="M406,104 L406,138" marker-end="url(#a)"/>
+  <text class="sc" x="452" y="125">chọn "sms"</text>
+  <path class="ln" d="M630,104 L630,138" marker-end="url(#a)"/>
+  <text class="sc" x="680" y="125">retries &gt; 1</text>
+
+  <rect class="srv" x="408" y="276" width="220" height="48" rx="8"/>
+  <text class="hc" x="518" y="296">Notifier(channel, policy)</text>
+  <text class="sc" x="518" y="314">notify = policy(channel.send)</text>
+  <path class="ln" d="M358,220 L358,252 L470,252 L470,274" marker-end="url(#a)"/>
+  <path class="ln" d="M678,220 L678,252 L566,252 L566,274" marker-end="url(#a)"/>
+  <circle class="n" cx="518" cy="252" r="9"/><text class="nt" x="518" y="256">2</text>
+
+  <rect class="srv" x="408" y="352" width="220" height="48" rx="8"/>
+  <text class="hc" x="518" y="372">OrderService(notifier)</text>
+  <text class="sc" x="518" y="390">place() gọi notifier.notify()</text>
+  <path class="ln" d="M518,324 L518,350" marker-end="url(#a)"/>
+  <text class="t" x="304" y="380" style="fill:#047857">3 + 2 = 5 class</text>
+  <circle class="n" cx="312" cy="292" r="9"/><text class="nt" x="312" y="296">4</text>
+  <text class="lg" x="326" y="296">Test truyền</text>
+  <text class="mono" x="352" y="314">FakeChannel</text>
+  <text class="lg" x="304" y="330">vào build_app</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="436" x2="740" y2="436" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">1</text>
+  <text class="lg" x="42" y="460">Tách trục thay đổi: kênh gửi và chính sách thử lại, mỗi trục một interface nhỏ.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">2</text>
+  <text class="lg" x="42" y="482">Notifier và OrderService nhận phụ thuộc qua constructor, không tự gọi constructor của phụ thuộc.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">3</text>
+  <text class="lg" x="42" y="504">build_app tạo và ghép mọi object một lần lúc khởi động, theo config.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">4</text>
+  <text class="lg" x="42" y="526">Test gọi build_app với FakeChannel lỗi 2 lần: retry(3) gửi được ở lần thứ ba, không cần subclass mới.</text>
+</svg>

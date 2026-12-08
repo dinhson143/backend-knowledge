@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gói dữ liệu và hành vi vào object, chỉ lộ hợp đồng, để `shape.area()` tự chọn hành vi đúng.",
     tradeoff: "Thêm tầng trừu tượng làm code khó lần theo; cây kế thừa sâu thì sửa cha vỡ con.",
   },
+  diagrams: [
+    {
+      src: "content/svg/oop-pillars-interface-abstract.svg",
+      caption: "`Flyable` gom năng lực chung cho `Bird` và `Airplane` khác họ, `Animal` chia sẻ `name` và `eat()` trong một họ, còn `shape.area()` cho thấy polymorphism chọn method theo kiểu thật.",
+      source: "https://docs.oracle.com/javase/tutorial/java/IandI/multipleinheritance.html",
+    },
+  ],
   sections: [
     {
       title: "Bốn tính chất",

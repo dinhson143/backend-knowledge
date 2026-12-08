@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai stack của History qua sáu thao tác trên editor: gõ năm phím được gộp thành một Insert "hello"; chèn " world" thành bước thứ hai; undo chuyển " world" sang stack redo; lệnh Delete(0,1) xoá stack redo nên redo trả False; undo hai lần đảo Delete rồi Insert, văn bản rỗng; redo chạy lại Insert "hello"</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .row { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .txt { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ins { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .del { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .gone { fill: #fff7f7; stroke: #d64545; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .op { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 650; fill: #1f2937; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .doc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .em { font-size: 11.5px; fill: #94a3b8; font-style: italic; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="28">History: lệnh đi qua lại giữa hai stack, văn bản đổi theo</text>
+
+  <text class="hl" x="46" y="56">Thao tác</text>
+  <text class="hl" x="330" y="56" text-anchor="middle">doc.text</text>
+  <text class="hl" x="392" y="56">undos (đỉnh bên phải)</text>
+  <text class="hl" x="577" y="56">redos (đỉnh bên phải)</text>
+
+  <!-- 1 -->
+  <rect class="row" x="16" y="66" width="728" height="44" rx="8"/>
+  <circle class="n" cx="30" cy="81" r="9"/><text class="nt" x="30" y="85">1</text>
+  <text class="op" x="46" y="85">run(Insert) ×5</text>
+  <text class="sc" x="46" y="102">5 phím liền, merge thành 1 bước</text>
+  <rect class="txt" x="282" y="76" width="96" height="24" rx="5"/><text class="doc" x="330" y="93">"hello"</text>
+  <rect class="ins" x="392" y="77" width="64" height="22" rx="5"/><text class="mono" x="398" y="92">+"hello"</text>
+  <text class="em" x="577" y="92">rỗng</text>
+
+  <!-- 2 -->
+  <rect class="row" x="16" y="114" width="728" height="44" rx="8"/>
+  <circle class="n" cx="30" cy="129" r="9"/><text class="nt" x="30" y="133">2</text>
+  <text class="op" x="46" y="133">run(Insert(5, " world"))</text>
+  <text class="sc" x="46" y="150">có dấu cách nên thành bước riêng</text>
+  <rect class="txt" x="282" y="124" width="96" height="24" rx="5"/><text class="doc" x="330" y="141">"hello world"</text>
+  <rect class="ins" x="392" y="125" width="64" height="22" rx="5"/><text class="mono" x="398" y="140">+"hello"</text>
+  <rect class="ins" x="460" y="125" width="72" height="22" rx="5"/><text class="mono" x="466" y="140">+" world"</text>
+  <text class="em" x="577" y="140">rỗng</text>
+
+  <!-- 3 -->
+  <rect class="row" x="16" y="162" width="728" height="44" rx="8"/>
+  <circle class="n" cx="30" cy="177" r="9"/><text class="nt" x="30" y="181">3</text>
+  <text class="op" x="46" y="181">undo()</text>
+  <text class="sc" x="46" y="198">pop undos → undo() → push redos</text>
+  <rect class="txt" x="282" y="172" width="96" height="24" rx="5"/><text class="doc" x="330" y="189">"hello"</text>
+  <rect class="ins" x="392" y="173" width="64" height="22" rx="5"/><text class="mono" x="398" y="188">+"hello"</text>
+  <rect class="ins" x="577" y="173" width="72" height="22" rx="5"/><text class="mono" x="583" y="188">+" world"</text>
+
+  <!-- 4 -->
+  <rect class="row" x="16" y="210" width="728" height="44" rx="8"/>
+  <circle class="n" cx="30" cy="225" r="9"/><text class="nt" x="30" y="229">4</text>
+  <text class="op" x="46" y="229">run(Delete(0, 1))</text>
+  <text class="sc" x="46" y="246">lệnh mới xoá redos; redo() = False</text>
+  <rect class="txt" x="282" y="220" width="96" height="24" rx="5"/><text class="doc" x="330" y="237">"ello"</text>
+  <rect class="ins" x="392" y="221" width="64" height="22" rx="5"/><text class="mono" x="398" y="236">+"hello"</text>
+  <rect class="del" x="460" y="221" width="38" height="22" rx="5"/><text class="mono" x="466" y="236">−"h"</text>
+  <rect class="gone" x="577" y="221" width="72" height="22" rx="5"/><text class="mono" x="583" y="236" style="fill:#b91c1c;text-decoration:line-through">+" world"</text>
+  <text class="sc" x="656" y="236" style="fill:#b91c1c">bị xoá</text>
+
+  <!-- 5 -->
+  <rect class="row" x="16" y="258" width="728" height="44" rx="8"/>
+  <circle class="n" cx="30" cy="273" r="9"/><text class="nt" x="30" y="277">5</text>
+  <text class="op" x="46" y="277">undo() ×2</text>
+  <text class="sc" x="46" y="294">LIFO: đảo Delete trước, Insert sau</text>
+  <rect class="txt" x="282" y="268" width="96" height="24" rx="5"/><text class="doc" x="330" y="285">""</text>
+  <text class="em" x="392" y="284">rỗng, undo() lần 3 = False</text>
+  <rect class="del" x="577" y="269" width="38" height="22" rx="5"/><text class="mono" x="583" y="284">−"h"</text>
+  <rect class="ins" x="619" y="269" width="64" height="22" rx="5"/><text class="mono" x="625" y="284">+"hello"</text>
+
+  <!-- 6 -->
+  <rect class="row" x="16" y="306" width="728" height="44" rx="8"/>
+  <circle class="n" cx="30" cy="321" r="9"/><text class="nt" x="30" y="325">6</text>
+  <text class="op" x="46" y="325">redo()</text>
+  <text class="sc" x="46" y="342">pop redos → execute() → push undos</text>
+  <rect class="txt" x="282" y="316" width="96" height="24" rx="5"/><text class="doc" x="330" y="333">"hello"</text>
+  <rect class="ins" x="392" y="317" width="64" height="22" rx="5"/><text class="mono" x="398" y="332">+"hello"</text>
+  <rect class="del" x="577" y="317" width="38" height="22" rx="5"/><text class="mono" x="583" y="332">−"h"</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <rect class="ins" x="20" y="378" width="40" height="18" rx="4"/><text class="mono" x="26" y="391">+"x"</text>
+  <text class="lg" x="68" y="391">Insert: undo() xoá lại đúng số ký tự đã chèn.</text>
+  <rect class="del" x="390" y="378" width="40" height="18" rx="4"/><text class="mono" x="396" y="391">−"x"</text>
+  <text class="lg" x="438" y="391">Delete: lưu chữ bị xoá lúc execute() để chèn lại.</text>
+  <text class="lg" x="20" y="418">History chỉ gọi execute(), undo(), merge() của Command, không biết lệnh làm gì.</text>
+  <text class="lg" x="20" y="438">undos là deque(maxlen=limit): đầy thì tự bỏ bước cũ nhất ở đáy.</text>
+</svg>

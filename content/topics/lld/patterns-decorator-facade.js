@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi hành vi là một lớp bọc cùng interface; ghép lớp nào, theo thứ tự nào, quyết định lúc lắp.",
     tradeoff: "Chồng nhiều lớp bọc làm stack trace dài, và `isinstance` không còn nhận ra object gốc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/patterns-decorator-facade-flow.svg",
+      caption: "Hai cách xếp cùng hai Decorator cho số dòng log khác nhau, còn `CheckoutFacade` giữ thứ tự giữ hàng, trừ tiền, tạo vận đơn và tự hoàn tác khi thanh toán lỗi.",
+      source: "https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns",
+    },
+  ],
   table: {
     head: ["Pattern", "Interface so với object bên trong", "Mục đích", "Ví dụ"],
     rows: [
@@ -184,6 +191,29 @@ BK.topic({
           "        return {'payment': payment, 'shipment': self.shipping.create_label(user, sku)}",
         ],
       },
+    },
+    {
+      title: "Một lần checkout qua Facade",
+      intro: "Kho có 2 cuốn `sach` giá 300; khách `an` mua 2 cuốn.",
+      flow: true,
+      points: [
+        {
+          t: "**Giữ hàng** — `inventory.reserve(sku, qty)` chạy trước; hết hàng thì ném `OutOfStock`.",
+          why: "Giữ hàng trước trừ tiền nên đơn hết hàng không làm ai mất tiền. Test `test_facade_happy_path` kiểm đúng điều này: khách thứ hai gặp `OutOfStock` và `charged` vẫn chỉ có một khoản.",
+        },
+        {
+          t: "**Trừ tiền** — `payments.charge(user, 300 × 2)` gọi Payments với 600.",
+          why: "Facade tính số tiền từ bảng giá nó giữ, nên caller chỉ cần biết `checkout`. Thứ tự gọi ba hệ thống con nằm ở một chỗ thay vì lặp ở mọi controller.",
+        },
+        {
+          t: "**Thanh toán lỗi** — Bắt `PaymentDeclined`, gọi `release` trả hàng về kho, rồi ném lại lỗi.",
+          why: "Đây là luật hoàn tác của luồng checkout. Thiếu bước `release` thì 2 cuốn kẹt ở trạng thái đã giữ dù không ai trả tiền; ném lại để caller biết đơn thất bại.",
+        },
+        {
+          t: "**Tạo vận đơn** — Thanh toán qua thì gọi `shipping.create_label` và trả cả mã thanh toán lẫn mã vận đơn.",
+          why: "Vận đơn chỉ tạo sau khi đã có tiền, nên thanh toán lỗi không để lại vận đơn rác. Hệ thống con vẫn gọi thẳng được khi cần, Facade chỉ là lối vào gọn.",
+        },
+      ],
     },
     {
       title: "Test",

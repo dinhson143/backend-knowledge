@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của một dòng log: thread gọi log.info vào Logger "orders" ngưỡng INFO, debug bị bỏ trước khi định dạng; Logger tạo LogRecord bất biến và gửi tới hai appender; appender errors ngưỡng ERROR ghi JSON ra stderr ngay; AsyncAppender đưa record vào queue có giới hạn, worker thread lấy ra và StreamAppender ghi dòng text ra stdout; close() đẩy sentinel và join worker</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .out { fill: #1f2937; stroke: #1f2937; stroke-width: 1; }
+      .q { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .m { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .mc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .o { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #e2e8f0; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .r { font-size: 11.5px; fill: #b91c1c; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="hl" x="20" y="28">log = get_logger("orders"), ngưỡng INFO; hai appender: console (async) và errors (ERROR, JSON)</text>
+
+  <!-- Thread gọi -->
+  <rect class="app" x="16" y="48" width="150" height="112" rx="8"/>
+  <text class="hc" x="91" y="68">Thread gọi</text>
+  <text class="m" x="26" y="92" style="fill:#94a3b8;text-decoration:line-through">log.debug(...)</text>
+  <text class="m" x="26" y="112">log.info(... 7)</text>
+  <text class="m" x="26" y="132">log.error(... 8)</text>
+  <text class="sc" x="91" y="152">MainThread</text>
+
+  <!-- Logger -->
+  <rect class="srv" x="196" y="48" width="160" height="112" rx="8"/>
+  <text class="hc" x="276" y="68">Logger "orders"</text>
+  <text class="sc" x="276" y="86">level = INFO</text>
+  <text class="r" x="276" y="112">DEBUG &lt; INFO: bỏ,</text>
+  <text class="r" x="276" y="128">không định dạng msg</text>
+  <text class="sc" x="276" y="150">appenders = 2</text>
+
+  <!-- LogRecord -->
+  <rect class="box" x="196" y="194" width="160" height="66" rx="8"/>
+  <text class="hc" x="276" y="214">LogRecord</text>
+  <text class="sc" x="276" y="232">frozen: ts, level, logger,</text>
+  <text class="sc" x="276" y="248">thread, message</text>
+
+  <!-- errors -->
+  <rect class="srv" x="392" y="48" width="170" height="64" rx="8"/>
+  <text class="hc" x="477" y="68">StreamAppender stderr</text>
+  <text class="sc" x="477" y="86">level ERROR</text>
+  <text class="sc" x="477" y="102">JsonFormatter</text>
+  <rect class="out" x="580" y="48" width="164" height="64" rx="8"/>
+  <text class="o" x="588" y="66">{"ts": 0.0, "level":</text>
+  <text class="o" x="588" y="83">"ERROR", ..., "msg":</text>
+  <text class="o" x="588" y="100">"charge failed for 8"}</text>
+
+  <!-- AsyncAppender -->
+  <rect class="grp" x="376" y="130" width="368" height="208" rx="12"/>
+  <text class="hl" x="390" y="150">AsyncAppender: Decorator bọc appender</text>
+  <rect class="q" x="390" y="162" width="160" height="40" rx="7"/>
+  <rect class="box" x="398" y="170" width="44" height="24" rx="4"/><text class="mc" x="420" y="186">INFO</text>
+  <rect class="box" x="446" y="170" width="50" height="24" rx="4"/><text class="mc" x="471" y="186">ERROR</text>
+  <text class="sc" x="522" y="187">…</text>
+  <text class="sc" x="470" y="220">Queue(maxsize=10_000)</text>
+  <text class="sc" x="470" y="236">đầy: chặn, hoặc dropped += 1</text>
+  <rect class="box" x="580" y="162" width="150" height="40" rx="7"/>
+  <text class="hc" x="655" y="180">worker thread</text>
+  <text class="sc" x="655" y="196">q.get() → safe_append</text>
+  <rect class="srv" x="390" y="256" width="160" height="62" rx="8"/>
+  <text class="hc" x="470" y="276">StreamAppender stdout</text>
+  <text class="sc" x="470" y="293">TextFormatter</text>
+  <text class="sc" x="470" y="309">lock quanh write</text>
+  <rect class="out" x="580" y="256" width="150" height="62" rx="8"/>
+  <text class="o" x="588" y="276">0.000 INFO</text>
+  <text class="o" x="588" y="292">[MainThread]</text>
+  <text class="o" x="588" y="308">orders: order 7 paid</text>
+
+  <!-- Mũi tên -->
+  <path class="ln" d="M166,104 L194,104" marker-end="url(#a)"/>
+  <circle class="n" cx="180" cy="90" r="9"/><text class="nt" x="180" y="94">1</text>
+  <path class="ln" d="M276,160 L276,192" marker-end="url(#a)"/>
+  <circle class="n" cx="292" cy="176" r="9"/><text class="nt" x="292" y="180">2</text>
+  <path class="ln" d="M356,214 L368,214 L368,80 L390,80" marker-end="url(#a)"/>
+  <path class="ln" d="M356,240 L368,240 L368,182 L388,182" marker-end="url(#a)"/>
+  <circle class="n" cx="368" cy="128" r="9"/><text class="nt" x="368" y="132">3</text>
+  <path class="ln" d="M562,80 L578,80" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="196" r="9"/><text class="nt" x="380" y="200">4</text>
+  <path class="ln" d="M550,182 L578,182" marker-end="url(#a)"/>
+  <path class="ln" d="M600,202 L600,246 L520,246 L520,254" marker-end="url(#a)"/>
+  <circle class="n" cx="564" cy="168" r="9"/><text class="nt" x="564" y="172">5</text>
+  <path class="ln" d="M550,287 L578,287" marker-end="url(#a)"/>
+  <rect class="box" x="16" y="282" width="340" height="40" rx="8" style="stroke-dasharray:5 3"/>
+  <circle class="n" cx="34" cy="302" r="9"/><text class="nt" x="34" y="306">6</text>
+  <text class="lg" x="50" y="299">close(): đẩy sentinel _STOP vào queue,</text>
+  <text class="lg" x="50" y="315">join() worker, rồi close appender bên trong.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="352" x2="740" y2="352" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">1</text>
+  <text class="lg" x="42" y="376">Lời gọi vào Logger; dưới ngưỡng INFO thì bỏ ngay, tham số không bị định dạng.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">2</text>
+  <text class="lg" x="42" y="398">Logger tạo LogRecord bất biến ở thread gọi, kèm tên thread và thời điểm.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">3</text>
+  <text class="lg" x="42" y="420">safe_append gửi record tới từng appender; errors (ngưỡng ERROR) ghi JSON ra stderr ngay.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">4</text>
+  <text class="lg" x="42" y="442">AsyncAppender chỉ put record vào queue có giới hạn rồi trả về; caller không chờ I/O.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">5</text>
+  <text class="lg" x="42" y="464">Một worker lấy record theo thứ tự vào queue; StreamAppender định dạng text và ghi dưới lock.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">6</text>
+  <text class="lg" x="42" y="486">close() đặt sentinel sau mọi record đã vào, nên worker ghi hết rồi mới dừng.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một abstraction chung cho lá và nhánh; cây được duyệt bằng đa hình thay vì rẽ nhánh theo loại.",
     tradeoff: "`File` thừa kế cả những gì chỉ thư mục cần nếu đặt nhầm method vào `Entry`; giữ `Entry` thật nhỏ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-file-system-composite-resolve.svg",
+      caption: "`File` và `Directory` cùng là `Entry`, `Directory` chứa `Entry` con, và `resolve(\"/home/user/docs\")` đi từ root xuống từng thư mục theo tên.",
+      source: "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/file-system",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",
@@ -88,6 +95,33 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Resolve một đường dẫn",
+      intro: "Cây có `/home/b.txt` và `/home/user/docs/a.txt`; gọi `resolve(\"/home/user/docs\")`.",
+      flow: true,
+      points: [
+        {
+          t: "**Tách path** — Path phải bắt đầu bằng `/`; tách theo `/` và bỏ phần rỗng.",
+          why: "Bài chỉ nhận đường dẫn tuyệt đối, nên path thiếu `/` đầu bị từ chối bằng `FsError` ngay. Bỏ phần rỗng để `//home` hay `/home/` vẫn ra danh sách tên `home`.",
+        },
+        {
+          t: "**Bắt đầu ở root** — Node hiện tại phải là `Directory` và có tên kế tiếp trong `children`.",
+          why: "`children` là dict tên tới entry nên mỗi bước tra O(1). Kiểm cả kiểu `Directory` để path đi xuyên qua file báo `NotFound` thay vì `AttributeError`.",
+        },
+        {
+          t: "**Đi xuống con** — Gán node bằng entry con rồi lặp cho `user`, `docs`.",
+          why: "Số bước bằng số thành phần của path, không phụ thuộc tổng số entry trong cây. Đây là cách duyệt theo từng thư mục giống Unix (https://man7.org/linux/man-pages/man7/path_resolution.7.html).",
+        },
+        {
+          t: "**Trả entry** — Hết tên thì trả node; `path()` dựng lại chuỗi bằng cách đi ngược `parent`.",
+          why: "Path không lưu sẵn trong entry nên đổi tên hay di chuyển thư mục cha không phải cập nhật cả cây con. Đổi lại `path()` tốn O(độ sâu).",
+        },
+        {
+          t: "**Gặp file giữa path** — `/home/b.txt/x` dừng ở `b.txt` và ném `NotFound`.",
+          why: "`b.txt` là `File`, không có `children`. Lỗi có tên riêng giúp caller phân biệt path sai với lỗi lập trình.",
+        },
+      ],
     },
     {
       title: "Bước 4: Implementation (Python 3.12+)",

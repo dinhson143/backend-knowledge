@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt luật vào class giữ state: token tự biết hết hạn, ngăn tự biết đang có hàng.",
     tradeoff: "Ba class cho bài nhỏ; đổi lại mỗi câu mở rộng chỉ chạm một class.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-amazon-locker-flow.svg",
+      caption: "Hai gói trong hai ngăn MEDIUM: một gói được nhận bằng mã dùng một lần, gói kia quá 7 ngày nên mã hết hạn và nhân viên mở ngăn bằng `open_expired()`.",
+      source: "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/amazon-locker",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",
@@ -85,6 +92,37 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Vòng đời một gói hàng",
+      intro: "Tủ có hai ngăn MEDIUM là M1, M2; carrier gửi hai gói cỡ MEDIUM.",
+      flow: true,
+      points: [
+        {
+          t: "**Gửi hàng** — `deposit(MEDIUM)` chọn ngăn trống đúng cỡ đầu tiên rồi chiếm ngăn.",
+          why: "Chọn ngăn và chiếm ngăn là check-then-act, nên nằm trong lock của `Locker`. Không khoá thì hai carrier được gán cùng một ngăn. Hết ngăn đúng cỡ thì ném `NoCompartment`; xếp vào ngăn lớn hơn là câu mở rộng.",
+        },
+        {
+          t: "**Phát mã** — Sinh mã 6 số không trùng; `AccessToken` giữ ngăn, hạn 7 ngày và cờ `used`.",
+          why: "Mã sinh bằng `secrets` vì là bí mật mở ngăn; `random` không dành cho bảo mật (https://docs.python.org/3/library/secrets.html). Luật hết hạn và dùng một lần nằm ở `AccessToken` vì nó giữ `expires_at` và `used`.",
+        },
+        {
+          t: "**Nhận hàng** — `pickup(code)` gọi `redeem`: còn hạn, chưa dùng thì đánh dấu đã dùng và giải phóng ngăn.",
+          why: "Đánh dấu `used` và giải phóng ngăn nằm trong cùng lock của `Locker`, nên hai lần nhập cùng mã không cùng mở được ngăn. Ngăn trống lại thì carrier gửi gói khác vào được ngay.",
+        },
+        {
+          t: "**Nhập lại mã** — Mã đã dùng thì `redeem` ném `TokenUsed`, ngăn không mở lần hai.",
+          why: "`redeem` kiểm `used` trước rồi mới kiểm hạn. Mã không có trong bảng thì `InvalidToken`; mỗi lỗi một class con để báo khách đúng lý do (yêu cầu 6).",
+        },
+        {
+          t: "**Quá hạn** — Sau 7 ngày, `pickup` ném `TokenExpired` và hàng vẫn nằm trong ngăn.",
+          why: "`redeem` ném lỗi trước khi giải phóng ngăn, nên ngăn không bị trống khi hàng còn bên trong. Hàng nằm lại tới khi nhân viên dọn, đúng yêu cầu 4.",
+        },
+        {
+          t: "**Nhân viên dọn** — `open_expired()` xoá token hết hạn chưa dùng, giải phóng và mở các ngăn đó.",
+          why: "Xoá token để lần `open_expired()` sau không gặp lại nó và giải phóng nhầm ngăn đang chứa gói mới. Khách nhập lại mã cũ nhận `InvalidToken`; ngăn trống lại nên carrier dùng tiếp được.",
+        },
+      ],
     },
     {
       title: "Bước 4: Implementation",

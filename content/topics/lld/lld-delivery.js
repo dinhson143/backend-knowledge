@@ -13,6 +13,13 @@ BK.topic({
     idea: "Đi từ ngoài vào trong: chốt phạm vi, tìm entity, gán state và method, rồi mới code.",
     tradeoff: "Tốn 5–10 phút đầu cho hỏi đáp, đề quá dễ mà đi đủ 5 bước có thể bị xem là chậm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-delivery-timeline.svg",
+      caption: "Năm bước của vòng LLD trên một dòng thời gian khoảng 35 phút, kèm thứ cần ra trên bảng và lỗi hay gặp ở từng bước.",
+      source: "https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery",
+    },
+  ],
   sections: [
     {
       title: "Năm bước trả lời LLD",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cho lá và nhóm chung một method; bọc SDK lạ sau interface của mình để caller không biết SDK nào ở dưới.",
     tradeoff: "Composite ép lá và nhóm chung interface; Adapter thêm một lớp dịch phải bảo trì theo SDK.",
   },
+  diagrams: [
+    {
+      src: "content/svg/patterns-composite-adapter-price-pay.svg",
+      caption: "Giỏ hàng là cây Composite nên `price()` đệ quy ra 76.00, rồi `checkout` trả tiền qua `PaymentGateway` mà adapter dịch sang đơn vị và lỗi của từng SDK.",
+      source: "https://refactoring.guru/design-patterns/composite",
+    },
+  ],
   table: {
     head: ["Câu hỏi", "Composite", "Adapter"],
     rows: [
@@ -44,6 +51,33 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Tính giá giỏ rồi trả tiền",
+      intro: "Giỏ trong test: combo giảm 20% gồm bánh 50.00 và combo nước giảm 10% (trà 20.00, cà phê 30.00).",
+      flow: true,
+      points: [
+        {
+          t: "**Gọi trên gốc** — `combo.price()` gọi `price()` của từng con, không hỏi con là lá hay nhóm.",
+          why: "Lá và nhóm cùng implement `CatalogEntry`, nên vòng lặp chỉ cần một lời gọi. Không có interface chung thì code tính giá lại đầy `isinstance(x, Bundle)`.",
+        },
+        {
+          t: "**Lá trả giá thật** — `Product` bánh trả 50.00, không có con để đi xuống.",
+          why: "Lá là điểm dừng của đệ quy. Giá dùng `Decimal` dựng từ chuỗi nên không lệch số lẻ như `float`.",
+        },
+        {
+          t: "**Nhóm con đệ quy** — Combo nước cộng 20 + 30 rồi giảm 10%, được 45.00.",
+          why: "Nhóm có thể chứa nhóm khác, nên đệ quy đi sâu tới khi gặp lá. `add()` chặn thêm tổ tiên vào con, vì vòng trong cây làm `price()` đệ quy không dừng.",
+        },
+        {
+          t: "**Gốc gộp kết quả** — Combo cộng 50 + 45 rồi giảm 20%, làm tròn 0.01: 76.00.",
+          why: "`quantize(Decimal('0.01'))` làm tròn ở mỗi nhóm, nên giá combo lồng nhau vẫn là số tiền hợp lệ.",
+        },
+        {
+          t: "**Trả tiền qua adapter** — `checkout` gọi `gateway.pay(\"o1\", 76.00)`; adapter dịch sang lời gọi của SDK.",
+          why: "`CentsSdkAdapter` đổi sang 7600 xu và dịch mã lỗi thành `PaymentFailed`; `AmountSdkAdapter` đổi sang chuỗi và dịch `DeclinedError`. Caller không biết SDK nào ở dưới, nên đổi nhà cung cấp chỉ đổi adapter.",
+        },
+      ],
     },
     {
       title: "Code: Composite (Python 3.8+)",

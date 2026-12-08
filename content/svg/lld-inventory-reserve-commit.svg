@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Tồn của SKU pen ở kho HN qua năm lời gọi: nhập 10 với ngưỡng 3; reserve o1 giữ 8, khả dụng còn 2 nên báo tồn thấp; gọi reserve o1 lần nữa trả reservation cũ; reserve o2 cần 2 pen và 1 ink, ink thiếu nên nhả pen và ném OutOfStock; commit o1 trừ on_hand từ 10 xuống 2 và reserved về 0. Bên phải là vòng đời Reservation: HELD sang COMMITTED hoặc RELEASED, gọi lại cùng trạng thái là no-op, đổi từ trạng thái cuối sang trạng thái khác thì ValueError</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .row { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .av { fill: #c9eedf; stroke: #14a37f; stroke-width: 1.2; }
+      .rs { fill: #fde7c2; stroke: #d9a23a; stroke-width: 1.2; }
+      .gone { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .st { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.5; }
+      .fin { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.5; }
+      .rel { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .op { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 650; fill: #1f2937; }
+      .sn { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+      .bt { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .ev { font-size: 11.5px; fill: #1f2937; }
+      .r { font-size: 11.5px; fill: #b91c1c; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #334155; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="390" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="28">pen ở kho HN: on_hand = giữ + khả dụng, mỗi ô là 1 món</text>
+  <rect class="rs" x="272" y="40" width="14" height="12" rx="2"/><text class="sc" x="290" y="50">reserved</text>
+  <rect class="av" x="350" y="40" width="14" height="12" rx="2"/><text class="sc" x="368" y="50">available</text>
+
+  <!-- 1 -->
+  <rect class="row" x="16" y="60" width="428" height="52" rx="8"/>
+  <circle class="n" cx="30" cy="76" r="9"/><text class="nt" x="30" y="80">1</text>
+  <text class="op" x="46" y="80">add_stock(HN, pen, 10, 3)</text>
+  <text class="sc" x="46" y="100">nhập 10 món, ngưỡng cảnh báo 3</text>
+  <rect class="av" x="272" y="72" width="160" height="26" rx="4"/><text class="bt" x="352" y="90">khả dụng 10</text>
+  <!-- 2 -->
+  <rect class="row" x="16" y="116" width="428" height="52" rx="8"/>
+  <circle class="n" cx="30" cy="132" r="9"/><text class="nt" x="30" y="136">2</text>
+  <text class="op" x="46" y="136">reserve(o1, {pen: 8})</text>
+  <text class="sc" x="46" y="156">còn 2, dưới ngưỡng 3: báo tồn thấp</text>
+  <rect class="rs" x="272" y="128" width="128" height="26" rx="4"/><text class="bt" x="336" y="146">giữ 8</text>
+  <rect class="av" x="400" y="128" width="32" height="26" rx="4"/><text class="bt" x="416" y="146">2</text>
+  <!-- 3 -->
+  <rect class="row" x="16" y="172" width="428" height="52" rx="8"/>
+  <circle class="n" cx="30" cy="188" r="9"/><text class="nt" x="30" y="192">3</text>
+  <text class="op" x="46" y="192">reserve(o1, {pen: 8})</text>
+  <text class="sc" x="46" y="212">cùng order_id: trả reservation cũ</text>
+  <rect class="rs" x="272" y="184" width="128" height="26" rx="4"/><text class="bt" x="336" y="202">giữ 8</text>
+  <rect class="av" x="400" y="184" width="32" height="26" rx="4"/><text class="bt" x="416" y="202">2</text>
+  <!-- 4 -->
+  <rect class="row" x="16" y="228" width="428" height="52" rx="8"/>
+  <circle class="n" cx="30" cy="244" r="9"/><text class="nt" x="30" y="248">4</text>
+  <text class="op" x="46" y="248">reserve(o2, {pen: 2, ink: 1})</text>
+  <text class="sc" x="46" y="268" style="fill:#b91c1c">ink thiếu: nhả pen, OutOfStock</text>
+  <rect class="rs" x="272" y="240" width="128" height="26" rx="4"/><text class="bt" x="336" y="258">giữ 8</text>
+  <rect class="av" x="400" y="240" width="32" height="26" rx="4"/><text class="bt" x="416" y="258">2</text>
+  <!-- 5 -->
+  <rect class="row" x="16" y="284" width="428" height="52" rx="8"/>
+  <circle class="n" cx="30" cy="300" r="9"/><text class="nt" x="30" y="304">5</text>
+  <text class="op" x="46" y="304">commit(o1)</text>
+  <text class="sc" x="46" y="324">on_hand 10 → 2, reserved 8 → 0</text>
+  <rect class="gone" x="272" y="296" width="128" height="26" rx="4"/><text class="bt" x="336" y="314" style="fill:#64748b">đã trừ 8</text>
+  <rect class="av" x="400" y="296" width="32" height="26" rx="4"/><text class="bt" x="416" y="314">2</text>
+
+  <!-- Vòng đời Reservation -->
+  <rect class="grp" x="460" y="40" width="284" height="296" rx="12"/>
+  <text class="hl" x="474" y="62">Vòng đời Reservation</text>
+  <circle cx="602" cy="78" r="6" fill="#1f2937"/>
+  <path class="ln" d="M602,84 L602,102" marker-end="url(#a)"/>
+  <text class="ev" x="612" y="96">reserve đủ hàng</text>
+  <rect class="st" x="546" y="104" width="112" height="32" rx="14"/><text class="sn" x="602" y="125">HELD</text>
+  <rect class="fin" x="470" y="214" width="122" height="32" rx="14"/><text class="sn" x="531" y="235">COMMITTED</text>
+  <rect class="rel" x="614" y="214" width="120" height="32" rx="14"/><text class="sn" x="674" y="235">RELEASED</text>
+  <path class="ln" d="M580,136 L536,212" marker-end="url(#a)"/>
+  <text class="ev" x="500" y="176">commit</text>
+  <text class="sc" x="476" y="192">trừ on_hand</text>
+  <path class="ln" d="M624,136 L668,212" marker-end="url(#a)"/>
+  <text class="ev" x="660" y="176">release</text>
+  <text class="sc" x="660" y="192">nhả reserved</text>
+  <circle class="n" cx="560" cy="170" r="8"/><text class="nt" x="560" y="174">5</text>
+  <path d="M592,238 L612,238" stroke="#d64545" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/>
+  <text class="r" x="474" y="272">release sau commit (hay ngược lại):</text>
+  <text class="r" x="474" y="288">move_to ném ValueError.</text>
+  <text class="sc" x="474" y="312">Gọi lại đúng trạng thái đang ở:</text>
+  <text class="sc" x="474" y="327">no-op, nên retry an toàn.</text>
+
+  <text class="lg" x="20" y="362">StockLevel giữ luật available không âm; service lo all-or-nothing, idempotent theo order_id.</text>
+  <text class="lg" x="20" y="380">Cảnh báo tồn thấp chỉ bắn lúc vừa vượt ngưỡng, và báo listener sau khi nhả lock.</text>
+</svg>

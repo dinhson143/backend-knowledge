@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dòng thời gian vòng LLD khoảng 35 phút chia năm bước theo Hello Interview: Requirements khoảng 5 phút, Entities khoảng 3 phút, Class design 10 đến 15 phút, Implementation khoảng 10 phút, Extensibility khoảng 5 phút; mỗi bước ghi thứ cần ra trên bảng và lỗi hay gặp</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .s1 { fill: #dbe7fd; stroke: #3b7ff5; stroke-width: 1.2; }
+      .s2 { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .s3 { fill: #ede7fb; stroke: #7c3aed; stroke-width: 1.2; }
+      .s3x { fill: #f6f3fd; stroke: #7c3aed; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .s4 { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .s5 { fill: #fdeaea; stroke: #d64545; stroke-width: 1.2; }
+      .row { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .nm { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .mn { font-size: 12px; font-weight: 650; fill: #475569; }
+      .tk { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 12px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b91c1c; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="28">Vòng LLD khoảng 35 phút: chốt cấu trúc trước, code sau</text>
+
+  <!-- Thanh thời gian, độ dài theo số phút gợi ý -->
+  <rect class="s1" x="40" y="50" width="89" height="36" rx="6"/>
+  <rect class="s2" x="129" y="50" width="54" height="36" rx="6"/>
+  <rect class="s3" x="183" y="50" width="179" height="36" rx="6"/>
+  <rect class="s3x" x="362" y="50" width="89" height="36" rx="6"/>
+  <rect class="s4" x="451" y="50" width="179" height="36" rx="6"/>
+  <rect class="s5" x="630" y="50" width="90" height="36" rx="6"/>
+  <circle class="n" cx="84" cy="68" r="9"/><text class="nt" x="84" y="72">1</text>
+  <circle class="n" cx="156" cy="68" r="9"/><text class="nt" x="156" y="72">2</text>
+  <circle class="n" cx="272" cy="68" r="9"/><text class="nt" x="272" y="72">3</text>
+  <text class="tk" x="406" y="72">tới 15 phút</text>
+  <circle class="n" cx="540" cy="68" r="9"/><text class="nt" x="540" y="72">4</text>
+  <circle class="n" cx="675" cy="68" r="9"/><text class="nt" x="675" y="72">5</text>
+  <text class="tk" x="40" y="104">0</text>
+  <text class="tk" x="129" y="104">5</text>
+  <text class="tk" x="183" y="104">8</text>
+  <text class="tk" x="451" y="104">18–23</text>
+  <text class="tk" x="630" y="104">28–33</text>
+  <text class="tk" x="720" y="104">33–38</text>
+  <text class="tk" x="380" y="122">phút đã trôi qua ở cuối mỗi bước</text>
+
+  <!-- 1 -->
+  <rect class="row" x="20" y="136" width="720" height="50" rx="8"/>
+  <circle class="n" cx="38" cy="155" r="9"/><text class="nt" x="38" y="159">1</text>
+  <text class="nm" x="54" y="159">Requirements</text><text class="mn" x="190" y="159">~5 phút</text>
+  <text class="lg" x="290" y="159">Requirement đánh số và danh sách ngoài phạm vi, xác nhận cả hai.</text>
+  <text class="bad" x="290" y="177">Bỏ qua: phạm vi phình, hết giờ trước khi xong thiết kế lõi.</text>
+  <!-- 2 -->
+  <rect class="row" x="20" y="192" width="720" height="50" rx="8"/>
+  <circle class="n" cx="38" cy="211" r="9"/><text class="nt" x="38" y="215">2</text>
+  <text class="nm" x="54" y="215">Entities</text><text class="mn" x="190" y="215">~3 phút</text>
+  <text class="lg" x="290" y="215">Danh từ có state đổi hoặc giữ luật thành class; còn lại là field.</text>
+  <text class="bad" x="290" y="233">Sai: tạo class cho mọi danh từ trong đề.</text>
+  <!-- 3 -->
+  <rect class="row" x="20" y="248" width="720" height="50" rx="8"/>
+  <circle class="n" cx="38" cy="267" r="9"/><text class="nt" x="38" y="271">3</text>
+  <text class="nm" x="54" y="271">Class design</text><text class="mn" x="190" y="271">~10–15 phút</text>
+  <text class="lg" x="290" y="271">Mỗi class: nhớ gì, làm gì; luật đặt ở class giữ state liên quan.</text>
+  <text class="bad" x="290" y="289">Sai: code trước khi interviewer hiểu cấu trúc.</text>
+  <!-- 4 -->
+  <rect class="row" x="20" y="304" width="720" height="50" rx="8"/>
+  <circle class="n" cx="38" cy="323" r="9"/><text class="nt" x="38" y="327">4</text>
+  <text class="nm" x="54" y="327">Implementation</text><text class="mn" x="190" y="327">~10 phút</text>
+  <text class="lg" x="290" y="327">Hỏi mức chi tiết, mặc định pseudocode; happy path rồi edge case.</text>
+  <text class="bad" x="290" y="345">Sai: lệch mức chi tiết mà interviewer muốn.</text>
+  <!-- 5 -->
+  <rect class="row" x="20" y="360" width="720" height="50" rx="8"/>
+  <circle class="n" cx="38" cy="379" r="9"/><text class="nt" x="38" y="383">5</text>
+  <text class="nm" x="54" y="383">Extensibility</text><text class="mn" x="190" y="383">~5 phút</text>
+  <text class="lg" x="290" y="383">Yêu cầu mới: chỉ ra state đổi ở đâu và thêm class nào.</text>
+  <text class="bad" x="290" y="401">Dấu hiệu xấu: thêm xe điện phải sửa nhiều class cũ (chưa theo OCP).</text>
+
+  <text class="t" x="20" y="436">Thứ rẻ để đổi (câu hỏi, danh sách class) đi trước thứ đắt (code).</text>
+</svg>
