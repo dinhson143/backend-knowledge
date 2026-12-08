@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thêm index theo `merchant_id`: hoặc mỗi shard tự index phần mình, hoặc một index riêng chia theo `merchant_id`.",
     tradeoff: "Local index dồn chi phí sang đọc; global index dồn sang ghi và thường trễ so với dữ liệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/secondary-index-partitioning-local-global.svg",
+      caption: "Local index buộc đọc scatter-gather qua mọi shard; global index kiểu DynamoDB GSI cho đọc một partition nhưng ghi lan bất đồng bộ.",
+      source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+    },
+  ],
   table: {
     head: ["", "Local (document-partitioned)", "Global (term-partitioned)"],
     rows: [

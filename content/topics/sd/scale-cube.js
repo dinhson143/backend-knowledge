@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi nút cổ chai là lượng request, độ phức tạp code hay cỡ dữ liệu, rồi chọn trục X, Y hoặc Z tương ứng.",
     tradeoff: "Trục Y và Z tăng độ phức tạp vận hành: thêm service, thêm router, thêm bài toán chia lại dữ liệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/scale-cube-axes.svg",
+      caption: "Ba trục trên cùng một shop: X nhân bản app sau load balancer, Y tách service có DB riêng, Z chia user theo user_id ra shard qua router.",
+      source: "https://akfpartners.com/growth-blog/scale-cube",
+    },
+  ],
   table: {
     head: ["Trục", "Cách làm", "Giải được", "Không giải được"],
     rows: [

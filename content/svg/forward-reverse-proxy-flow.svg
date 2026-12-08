@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request HTTPS đi từ máy trong mạng công ty qua forward proxy (đại diện client) ra Internet, tới reverse proxy nginx (đại diện server): kết thúc TLS, chọn upstream, viết lại header X-Forwarded-For, chờ upstream có timeout, buffer response rồi trả cho client</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Hỏi proxy đại diện cho ai: forward đứng phía client, reverse đứng trước server.</text>
+  <rect class="grp" x="16" y="40" width="280" height="250" rx="12"/>
+  <text class="hl" x="28" y="60">Phía client · mạng công ty</text>
+  <rect class="app" x="28" y="100" width="110" height="60" rx="8"/>
+  <text class="hc" x="83" y="127">Laptop</text>
+  <text class="sc" x="83" y="144">10.0.0.25</text>
+  <rect class="box" x="170" y="92" width="114" height="76" rx="8"/>
+  <text class="hc" x="227" y="118">Forward proxy</text>
+  <text class="sc" x="227" y="135">IP ra</text>
+  <text class="sc" x="227" y="152">198.51.100.4</text>
+  <path class="ln" d="M138,130 L168,130" marker-end="url(#a)"/>
+  <text class="s" x="28" y="196">Che IP client: server chỉ thấy</text>
+  <text class="s" x="28" y="212">IP của forward proxy.</text>
+  <text class="s" x="28" y="236">Kiểm soát đường ra, cache, lọc.</text>
+  <text class="s" x="28" y="260">HTTPS qua forward proxy: CONNECT</text>
+  <text class="s" x="28" y="276">mở tunnel TCP, proxy không đọc được.</text>
+  <rect class="grp" x="312" y="40" width="432" height="250" rx="12"/>
+  <text class="hl" x="324" y="60">Phía server · client chỉ thấy địa chỉ của proxy</text>
+  <rect class="srv" x="324" y="74" width="238" height="204" rx="8"/>
+  <path class="ln" d="M284,130 L322,130" marker-end="url(#a)"/>
+  <text class="hc" x="443" y="94">Reverse proxy (nginx)</text>
+  <rect class="box" x="334" y="104" width="218" height="28" rx="6"/>
+  <circle class="n" cx="348" cy="118" r="9"/><text class="nt" x="348" y="122">1</text>
+  <text class="lg" x="364" y="122">Kết thúc TLS, giải mã</text>
+  <rect class="box" x="334" y="138" width="218" height="28" rx="6"/>
+  <circle class="n" cx="348" cy="152" r="9"/><text class="nt" x="348" y="156">2</text>
+  <text class="lg" x="364" y="156">Chọn upstream theo host, path</text>
+  <rect class="box" x="334" y="172" width="218" height="28" rx="6"/>
+  <circle class="n" cx="348" cy="186" r="9"/><text class="nt" x="348" y="190">3</text>
+  <text class="lg" x="364" y="190">Ghi X-Forwarded-For, Host</text>
+  <rect class="box" x="334" y="206" width="218" height="28" rx="6"/>
+  <circle class="n" cx="348" cy="220" r="9"/><text class="nt" x="348" y="224">4</text>
+  <text class="lg" x="364" y="224">Chờ upstream có timeout</text>
+  <rect class="box" x="334" y="240" width="218" height="28" rx="6"/>
+  <circle class="n" cx="348" cy="254" r="9"/><text class="nt" x="348" y="258">5</text>
+  <text class="lg" x="364" y="258">Buffer response, trả dần</text>
+  <rect class="box" x="596" y="74" width="136" height="204" rx="8"/>
+  <text class="hc" x="664" y="94">Upstream api</text>
+  <rect class="box" x="612" y="108" width="104" height="40" rx="8"/>
+  <text class="c" x="664" y="133">api-1</text>
+  <rect class="app" x="612" y="160" width="104" height="40" rx="8"/>
+  <text class="c" x="664" y="185">api-2</text>
+  <rect class="box" x="612" y="212" width="104" height="40" rx="8"/>
+  <text class="c" x="664" y="237">api-3</text>
+  <path class="ln" d="M552,154 L610,180" marker-end="url(#a)"/>
+  <path class="ln dash" d="M610,190 L552,236" marker-end="url(#a)"/>
+  <text class="code" x="324" y="304">Header tới api-2: X-Forwarded-For: 198.51.100.4</text>
+  <line x1="20" y1="318" x2="740" y2="318" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="338" r="8"/><text class="nt" x="28" y="342">1</text>
+  <text class="lg" x="42" y="342">Proxy giữ chứng chỉ; backend nhận HTTP thường.</text>
+  <circle class="n" cx="28" cy="358" r="8"/><text class="nt" x="28" y="362">2</text>
+  <text class="lg" x="42" y="362">Chọn nhóm api rồi một instance (load balancing).</text>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">3</text>
+  <text class="lg" x="42" y="382">Nối IP kết nối vào X-Forwarded-For, đặt Host.</text>
+  <circle class="n" cx="388" cy="338" r="8"/><text class="nt" x="388" y="342">4</text>
+  <text class="lg" x="402" y="342">nginx mặc định chờ kết nối và đọc 60s rồi cắt.</text>
+  <circle class="n" cx="388" cy="358" r="8"/><text class="nt" x="388" y="362">5</text>
+  <text class="lg" x="402" y="362">Đọc nhanh từ upstream; client chậm không giữ api-2.</text>
+</svg>

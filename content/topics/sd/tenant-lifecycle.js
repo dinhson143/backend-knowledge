@@ -14,6 +14,13 @@ BK.topic({
     idea: "Coi tenant là state machine trong registry; onboard, move, xoá đều là job idempotent ghi lại tiến độ từng bước.",
     tradeoff: "Phải vận hành control plane, job đối soát, và giữ dữ liệu tenant đã huỷ suốt thời gian retention.",
   },
+  diagrams: [
+    {
+      src: "content/svg/tenant-lifecycle-states.svg",
+      caption: "Máy trạng thái của tenant trong registry: provisioning, active, migrating, deactivated, offboarded và điều kiện của từng bước chuyển.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenant-life-cycle",
+    },
+  ],
   table: {
     head: ["Trạng thái", "Tenant làm được gì", "Hệ thống làm gì"],
     rows: [

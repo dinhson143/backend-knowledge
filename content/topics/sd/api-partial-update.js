@@ -14,6 +14,13 @@ BK.topic({
     idea: "Client gửi đúng phần muốn đổi; server chỉ ghi các field đó và kiểm phiên bản trước khi ghi.",
     tradeoff: "Phải chọn định dạng patch, xử lý `null` và mảng, và kiểm quyền ghi từng field.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-partial-update-seq.svg",
+      caption: "Hai client cùng sửa user 42 ở ETag v7: A qua đủ bốn bước kiểm và nhận v8; B gửi If-Match cũ nên nhận 412.",
+      source: "https://www.rfc-editor.org/rfc/rfc5789",
+    },
+  ],
   table: {
     head: ["Định dạng", "Client gửi", "Giới hạn"],
     rows: [

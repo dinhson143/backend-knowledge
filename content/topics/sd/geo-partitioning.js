@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn mỗi user với một home region, đặt replica dữ liệu của user ở đó, định tuyến request về đúng region.",
     tradeoff: "Query toàn cầu, unique toàn cục và dời user sang region khác đều thành bài toán xuyên vùng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/geo-partitioning-home-region.svg",
+      caption: "Dòng của user ở Frankfurt có home region EU: gateway định tuyến về EU, ghi đồng thuận trong EU, region khác đọc stale ở gần hoặc gọi về nhà.",
+      source: "https://docs.cockroachlabs.com/docs/stable/table-localities",
+    },
+  ],
   table: {
     head: ["Cách đặt dữ liệu", "Đọc", "Ghi", "Hợp với"],
     rows: [

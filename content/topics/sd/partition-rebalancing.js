@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia dữ liệu thành nhiều phần nhỏ hơn một node; thêm node thì chỉ dời vài phần và cập nhật bảng partition → node.",
     tradeoff: "Phải chọn số hoặc cỡ partition từ đầu, dời dữ liệu tốn băng thông, và client phải biết bảng định tuyến mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/partition-rebalancing-slot-move.svg",
+      caption: "Redis Cluster dời slot 42 từ A sang B qua bốn bước; client gặp ASK trong lúc chép và MOVED sau khi B nhận quyền.",
+      source: "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+    },
+  ],
   table: {
     head: ["Chiến lược", "Cách làm", "Ví dụ", "Trả giá"],
     rows: [

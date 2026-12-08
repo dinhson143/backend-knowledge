@@ -14,6 +14,13 @@ BK.topic({
     idea: "Client gửi danh sách field hoặc chọn một view; server chỉ trả các field đó.",
     tradeoff: "Mỗi tổ hợp field là một response khác, nên cache khó hơn và server phải kiểm đường dẫn field.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-partial-response-flow.svg",
+      caption: "Request có field mask: server kiểm đường dẫn, lọc theo quyền, đẩy mask xuống truy vấn rồi chỉ trả hai field; cache phải tính mask vào key.",
+      source: "https://google.aip.dev/157",
+    },
+  ],
   table: {
     head: ["Cách", "Client gửi", "Khi không gửi"],
     rows: [
@@ -36,6 +43,17 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Request có field mask đi qua server",
+      flow: true,
+      points: [
+        { t: "**Client gửi mask** — `$fields=name,author` trên query, hoặc header `X-Goog-FieldMask`.", why: "Google Cloud coi field mask là system parameter, gửi qua query hoặc header (https://docs.cloud.google.com/apis/docs/system-parameters). Không gửi gì thì server trả đủ field." },
+        { t: "**Kiểm đường dẫn** theo AIP-161 trước khi đọc dữ liệu.", why: "Lệnh ghi gặp đường dẫn không tồn tại nên trả `INVALID_ARGUMENT`, lệnh đọc được phép bỏ qua (https://google.aip.dev/161). Không kiểm thì lỗi chính tả trong mask thành field rỗng âm thầm." },
+        { t: "**Lọc theo quyền** độc lập với mask.", why: "Client bỏ mask là xin lại được mọi field, nên field cấm phải bị chặn ở server dù client không xin. Đây là lỗi lộ thuộc tính API3 trong OWASP API Security Top 10." },
+        { t: "**Đẩy mask xuống truy vấn** để bỏ join hoặc lời gọi service con không cần.", why: "Suy luận: chỉ cắt lúc serialize thì giảm byte trên mạng nhưng server vẫn đọc đủ; đẩy xuống truy vấn giảm cả I/O phía sau." },
+        { t: "**Trả đúng field đã xin**; cache tính mask vào key.", why: "Mask trong query nằm sẵn trong URL; mask trong header thì response cần `Vary` header đó, nếu không cache trả nhầm bản của client khác (https://www.rfc-editor.org/rfc/rfc9110#section-12.5.5)." },
+      ],
+    },
     {
       title: "Cú pháp field mask (AIP-161)",
       table: {

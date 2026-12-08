@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bảy bước ước lượng tải với một ví dụ giả định: 10 triệu DAU, 10 hành động mỗi user, bản ghi 1 KB; ra 1.000 QPS trung bình, 3.000 QPS đỉnh, khoảng 110 TB sau một năm với 3 bản sao, vượt ổ SSD local lớn nhất 60 TB nên phải chia dữ liệu</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="368" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ví dụ giả định (số tròn để nhân nhẩm). Mỗi bước dùng kết quả bước trước.</text>
+  <rect class="box" x="20" y="44" width="168" height="96" rx="8"/>
+  <text class="hc" x="104" y="84">Ghi giả định</text>
+  <text class="sc" x="104" y="106">10⁷ DAU × 10 hành động</text>
+  <text class="sc" x="104" y="128">bản ghi 1 KB, lưu 1 năm</text>
+  <circle class="n" cx="36" cy="60" r="9"/><text class="nt" x="36" y="64">1</text>
+  <path class="ln" d="M188,92 L202,92" marker-end="url(#a)"/>
+  <rect class="box" x="204" y="44" width="168" height="96" rx="8"/>
+  <text class="hc" x="288" y="84">Đổi ra mỗi giây</text>
+  <text class="sc" x="288" y="106">10⁸ request/ngày</text>
+  <text class="sc" x="288" y="128">÷ 10⁵ s ≈ 1.000 QPS</text>
+  <circle class="n" cx="220" cy="60" r="9"/><text class="nt" x="220" y="64">2</text>
+  <path class="ln" d="M372,92 L386,92" marker-end="url(#a)"/>
+  <rect class="box" x="388" y="44" width="168" height="96" rx="8"/>
+  <text class="hc" x="472" y="84">Tính tải đỉnh</text>
+  <text class="sc" x="472" y="106">hệ số đỉnh giả định ×3</text>
+  <text class="sc" x="472" y="128">≈ 3.000 QPS đỉnh</text>
+  <circle class="n" cx="404" cy="60" r="9"/><text class="nt" x="404" y="64">3</text>
+  <path class="ln" d="M556,92 L570,92" marker-end="url(#a)"/>
+  <rect class="app" x="572" y="44" width="168" height="96" rx="8"/>
+  <text class="hc" x="656" y="84">Nhân kích thước</text>
+  <text class="sc" x="656" y="106">10⁸ × 1 KB = 100 GB/ngày</text>
+  <text class="sc" x="656" y="128">×365 ×3 bản sao ≈ 110 TB</text>
+  <circle class="n" cx="588" cy="60" r="9"/><text class="nt" x="588" y="64">4</text>
+  <path class="ln" d="M656,140 L656,160 L196,160 L196,178" marker-end="url(#a)"/>
+  <rect class="box" x="112" y="180" width="184" height="96" rx="8"/>
+  <text class="hc" x="204" y="220">Chia cho một máy</text>
+  <text class="sc" x="204" y="242">giả định 1.000 QPS/máy</text>
+  <text class="sc" x="204" y="264">ở utilization mục tiêu → 3</text>
+  <circle class="n" cx="128" cy="196" r="9"/><text class="nt" x="128" y="200">5</text>
+  <path class="ln" d="M296,228 L310,228" marker-end="url(#a)"/>
+  <rect class="box" x="312" y="180" width="184" height="96" rx="8"/>
+  <text class="hc" x="404" y="220">Cộng dự phòng N+k</text>
+  <text class="sc" x="404" y="242">k = 1: 3 + 1 = 4 máy</text>
+  <text class="sc" x="404" y="264">mất 1 máy vẫn gánh đỉnh</text>
+  <circle class="n" cx="328" cy="196" r="9"/><text class="nt" x="328" y="200">6</text>
+  <path class="ln" d="M496,228 L510,228" marker-end="url(#a)"/>
+  <rect class="srv" x="512" y="180" width="184" height="96" rx="8"/>
+  <text class="hc" x="604" y="220">Chốt quyết định</text>
+  <text class="sc" x="604" y="242">110 TB &gt; ổ SSD local 60 TB</text>
+  <text class="sc" x="604" y="264">→ phải chia dữ liệu</text>
+  <circle class="n" cx="528" cy="196" r="9"/><text class="nt" x="528" y="200">7</text>
+  <text class="s" x="20" y="306">Làm tròn lên bậc 10 và nói giả định ra, để interviewer sửa giả định chứ không sửa phép tính.</text>
+  <text class="s" x="20" y="326">Tải đỉnh lấy từ lịch sử; số QPS của một máy lấy từ load test. Ở đây cả hai là giả định.</text>
+  <text class="s" x="20" y="346">Ổ SSD local tới 60 TB trên i3en.24xlarge (xem Numbers to Know).</text>
+</svg>

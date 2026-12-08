@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bounded staleness read trong CockroachDB: leaseholder ở Mỹ liên tục đóng thời điểm và gửi closed timestamp kèm Raft command tới follower ở Singapore; client Singapore gửi câu đọc with_max_staleness 10 giây; gateway chọn replica gần; replica kiểm closed timestamp và trả lời ngay; không đủ mới mà có nearest_only thì báo lỗi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">User ở Singapore, leaseholder ở Mỹ. Đọc ở replica cùng vùng, cũ tối đa 10 giây.</text>
+  <rect class="grp" x="16" y="40" width="380" height="250" rx="12"/>
+  <text class="hl" x="28" y="60">Region Singapore</text>
+  <rect class="grp" x="412" y="40" width="332" height="250" rx="12"/>
+  <text class="hl" x="424" y="60">Region Mỹ</text>
+  <rect class="app" x="30" y="76" width="140" height="50" rx="8"/>
+  <text class="hc" x="100" y="98">Client</text>
+  <text class="sc" x="100" y="115">ứng dụng</text>
+  <rect class="srv" x="220" y="76" width="160" height="50" rx="8"/>
+  <text class="hc" x="300" y="98">Gateway node</text>
+  <text class="sc" x="300" y="115">node gần nhất</text>
+  <rect class="srv" x="220" y="186" width="160" height="80" rx="8"/>
+  <text class="hc" x="300" y="214">Follower replica</text>
+  <text class="sc" x="300" y="231">closed ts: T − vài giây</text>
+  <text class="sc" x="300" y="248">đọc tại ts ≤ closed</text>
+  <rect class="ext" x="540" y="186" width="180" height="80" rx="8"/>
+  <text class="hc" x="630" y="214">Leaseholder</text>
+  <text class="sc" x="630" y="231">nhận ghi, hứa không ghi</text>
+  <text class="sc" x="630" y="248">ở hoặc trước closed ts</text>
+  <path class="ln dash" d="M538,216 L382,216" marker-end="url(#a)"/>
+  <circle class="n" cx="460" cy="216" r="9"/><text class="nt" x="460" y="220">1</text>
+  <rect x="375.1" y="226" width="169.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="460" y="238">closed ts kèm Raft command</text>
+  <path class="ln" d="M170,100 L218,100" marker-end="url(#a)"/>
+  <circle class="n" cx="194" cy="88" r="9"/><text class="nt" x="194" y="92">2</text>
+  <text class="code" x="30" y="150">AS OF SYSTEM TIME</text>
+  <text class="code" x="30" y="166">with_max_staleness('10s')</text>
+  <path class="ln" d="M300,126 L300,184" marker-end="url(#a)"/>
+  <circle class="n" cx="316" cy="154" r="9"/><text class="nt" x="316" y="158">3</text>
+  <path class="ln dash" d="M220,240 L100,240 L100,128" marker-end="url(#a)"/>
+  <circle class="n" cx="160" cy="240" r="9"/><text class="nt" x="160" y="244">4</text>
+  <path class="lnr dash" d="M380,96 L540,96"/>
+  <text class="lr" x="420" y="88">đọc strong: đi xa</text>
+  <text class="s" x="422" y="112">mỗi lần một vòng xuyên đại dương</text>
+  <text class="lr" x="44" y="256">nearest_only: không đủ mới thì lỗi</text>
+  <circle class="n" cx="30" cy="252" r="9"/><text class="nt" x="30" y="256">5</text>
+  <line x1="20" y1="304" x2="740" y2="304" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="324" r="8"/><text class="nt" x="28" y="328">1</text>
+  <text class="lg" x="42" y="328">Leaseholder đóng thời điểm, gửi xuống follower.</text>
+  <circle class="n" cx="28" cy="344" r="8"/><text class="nt" x="28" y="348">2</text>
+  <text class="lg" x="42" y="348">Client khai giới hạn: chỉ đọc, một câu, một dòng.</text>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">3</text>
+  <text class="lg" x="42" y="368">Gateway chọn replica gần nhất, follower cũng được.</text>
+  <circle class="n" cx="388" cy="324" r="8"/><text class="nt" x="388" y="328">4</text>
+  <text class="lg" x="402" y="328">ts đọc không mới hơn closed ts: trả lời ngay.</text>
+  <circle class="n" cx="388" cy="344" r="8"/><text class="nt" x="388" y="348">5</text>
+  <text class="lg" x="402" y="348">Không đủ mới: nearest_only báo lỗi, không đi xa.</text>
+  <text class="s" x="20" y="404">Bounded staleness không cho read-your-writes: user vừa ghi vẫn có thể đọc bản cũ.</text>
+</svg>

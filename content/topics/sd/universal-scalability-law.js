@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo throughput ở vài mức N, fit α và β, rồi tính N* nơi đường cong đạt đỉnh.",
     tradeoff: "Model chỉ tóm tắt số đo; muốn đẩy đỉnh lên thì phải đổi thiết kế để giảm phần dùng chung.",
   },
+  diagrams: [
+    {
+      src: "content/svg/universal-scalability-law-curve.svg",
+      caption: "Đường C(N) với α = 0,03, β = 0,0005 đạt đỉnh ở N* ≈ 44 rồi đi xuống, so với đường tuyến tính và đường Amdahl tiến tới trần 1/α.",
+      source: "https://www.perfdynamics.com/Manifesto/USLscalability.html",
+    },
+  ],
   table: {
     head: ["Trường hợp", "Đường throughput", "Nghĩa là"],
     rows: [

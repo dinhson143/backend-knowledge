@@ -14,6 +14,13 @@ BK.topic({
     idea: "File lớn, biết trước, ít đổi thì đẩy sẵn lên CDN; nội dung nhiều và đổi liên tục thì để edge tự kéo.",
     tradeoff: "Push bắt bạn tự lo upload, đổi tên và xoá file; pull để request đầu tiên mỗi nơi chịu chậm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cdn-push-pull-compare.svg",
+      caption: "Pull CDN kéo từ origin ở lần miss đầu tiên rồi cache; push CDN nhận file bạn upload trước và nhân bản ra edge, không cần origin.",
+      source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Pull CDN", "Push CDN"],
     rows: [

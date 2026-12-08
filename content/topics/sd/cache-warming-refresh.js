@@ -14,6 +14,13 @@ BK.topic({
     idea: "Nạp sẵn key nóng trước khi chuyển traffic, và làm mới key đang được đọc ở nền trước khi nó hết hạn.",
     tradeoff: "Đoán sai key nào nóng thì tốn RAM và gửi request thừa xuống DB.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cache-warming-refresh-timeline.svg",
+      caption: "Dòng thời gian một key với TTL 60 giây và factor 0,5: đọc trong cửa sổ cuối trả bản cũ và nạp nền; bên dưới là làm nóng cụm cache mới trước khi nhận traffic.",
+      source: "https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.2206/develop-applications/caching-data-sources.html",
+    },
+  ],
   table: {
     head: ["Cách nạp", "Nạp khi", "Giải quyết", "Nhược"],
     rows: [

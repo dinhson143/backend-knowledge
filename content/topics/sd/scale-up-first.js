@@ -14,6 +14,13 @@ BK.topic({
     idea: "So tải dự kiến với trần máy lớn nhất; còn xa thì nâng máy, để dành shard cho lúc gần trần.",
     tradeoff: "Một máy vẫn là SPOF, đổi cỡ máy cần dừng hoặc failover, và trần cứng sẽ tới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/scale-up-first-decision.svg",
+      caption: "Bốn bước quyết định theo thứ tự cho database chạm 80% CPU, kèm điều scale up giữ được và cái giá phải đỡ.",
+      source: "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition",
+    },
+  ],
   table: {
     head: ["Dấu hiệu", "Vì sao scale up thắng"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thuộc vài con số bậc độ lớn rồi so tải với giới hạn của từng tầng là biết cần gì.",
     tradeoff: "Con số chỉ đúng bậc độ lớn, dùng để quyết định thô, không thay benchmark thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/numbers-latency-ladder.svg",
+      caption: "Thang latency theo log: từ đọc RAM ~100 ns tới round trip khác region 50–150 ms, mỗi vạch gấp 10 lần.",
+      source: "https://www.hellointerview.com/learn/system-design/deep-dives/numbers-to-know",
+    },
+  ],
   sections: [
     {
       title: "Latency nền",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cho kho mới đuổi theo kho cũ khi kho cũ vẫn phục vụ, chỉ đổi đích khi hai bên khớp.",
     tradeoff: "Chạy song song hai kho nhiều ngày, tốn tài nguyên kiểm khớp và cần đường rollback.",
   },
+  diagrams: [
+    {
+      src: "content/svg/live-data-migration-phases.svg",
+      caption: "Bảy bước chuyển kho khi vẫn phục vụ: CDC mở trước, backfill, bắt kịp, kiểm khớp, mirror, cutover có replication ngược, rồi dọn dẹp.",
+      source: "https://vitess.io/docs/user-guides/migration/move-tables/",
+    },
+  ],
   sections: [
     {
       title: "Các bước chuyển kho",

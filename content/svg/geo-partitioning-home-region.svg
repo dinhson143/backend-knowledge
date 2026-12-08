@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Geo-partitioning với home region theo từng bản ghi: user Anna ở Frankfurt có home region EU; gateway tra bảng user sang region rồi chuyển tiếp; ghi đồng thuận giữa các replica trong region EU; user ở Mỹ đọc dòng của Anna thì đọc stale ở bản gần hoặc gọi về EU; bảng GLOBAL như danh mục được replicate tới mọi region</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Bảng users REGIONAL BY ROW: cột crdb_region quyết định replica của mỗi dòng nằm ở đâu.</text>
+  <rect class="grp" x="16" y="40" width="356" height="250" rx="12"/>
+  <text class="hl" x="28" y="60">Region EU (Frankfurt)</text>
+  <rect class="grp" x="388" y="40" width="356" height="250" rx="12"/>
+  <text class="hl" x="400" y="60">Region US (Virginia)</text>
+  <rect class="app" x="28" y="76" width="110" height="50" rx="8"/>
+  <text class="hc" x="83" y="98">Anna</text>
+  <text class="sc" x="83" y="115">đăng ký ở DE</text>
+  <rect class="srv" x="190" y="76" width="168" height="50" rx="8"/>
+  <text class="hc" x="274" y="98">Gateway</text>
+  <text class="sc" x="274" y="115">tra user → region</text>
+  <path class="ln" d="M138,101 L188,101" marker-end="url(#a)"/>
+  <circle class="n" cx="163" cy="88" r="9"/><text class="nt" x="163" y="92">1</text>
+  <rect class="srv" x="28" y="160" width="330" height="60" rx="8"/>
+  <text class="hc" x="193" y="186">users · crdb_region = eu</text>
+  <text class="sc" x="193" y="204">3 replica bỏ phiếu đều ở EU</text>
+  <path class="ln" d="M274,126 L274,158" marker-end="url(#a)"/>
+  <circle class="n" cx="290" cy="142" r="9"/><text class="nt" x="290" y="146">2</text>
+  <circle class="n" cx="40" cy="236" r="9"/><text class="nt" x="40" y="240">3</text>
+  <text class="lg" x="56" y="240">Ghi chỉ cần đồng thuận trong EU:</text>
+  <text class="lg" x="56" y="256">latency như DB một region.</text>
+  <rect class="app" x="400" y="76" width="110" height="50" rx="8"/>
+  <text class="hc" x="455" y="98">Bob</text>
+  <text class="sc" x="455" y="115">admin ở US</text>
+  <rect class="box" x="560" y="160" width="170" height="60" rx="8"/>
+  <text class="hc" x="645" y="186">users · region = us</text>
+  <text class="sc" x="645" y="204">dòng của user Mỹ</text>
+  <path class="ln dash" d="M455,126 L455,190 L360,190" marker-end="url(#a)"/>
+  <circle class="n" cx="430" cy="190" r="9"/><text class="nt" x="430" y="194">4</text>
+  <rect x="503.4" y="96" width="113.1" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="560" y="108">đọc dòng của Anna</text>
+  <text class="lg" x="400" y="240">Đọc stale ở bản gần, hoặc gọi về EU</text>
+  <text class="lg" x="400" y="256">để có bản mới nhất.</text>
+  <rect class="app" x="16" y="302" width="728" height="40" rx="8"/>
+  <text class="lg" x="28" y="327">Bảng GLOBAL (danh mục, cấu hình): đọc nhanh mọi region, ghi chậm vì phải replicate tới mọi region.</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">1</text>
+  <text class="lg" x="42" y="380">Gán home region lúc tạo (nơi đăng ký, hợp đồng).</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">2</text>
+  <text class="lg" x="42" y="400">Gateway tra bảng user → region rồi chuyển tiếp.</text>
+  <circle class="n" cx="388" cy="376" r="8"/><text class="nt" x="388" y="380">3</text>
+  <text class="lg" x="402" y="380">Mọi replica bỏ phiếu của dòng nằm trong region nhà.</text>
+  <circle class="n" cx="388" cy="396" r="8"/><text class="nt" x="388" y="400">4</text>
+  <text class="lg" x="402" y="400">Đọc từ region khác: stale ở gần hoặc gọi về nhà.</text>
+</svg>

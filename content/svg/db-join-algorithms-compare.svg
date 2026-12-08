@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba thuật toán join cho orders JOIN customers ON c.id = o.customer_id: nested loop tra index của bảng trong cho mỗi dòng ngoài, hash join nạp một bảng vào hash table rồi dò, merge join quét song song hai bảng đã sắp theo khoá</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">orders o JOIN customers c ON c.id = o.customer_id. Optimizer chọn một trong ba.</text>
+  <rect class="grp" x="16" y="40" width="232" height="300" rx="12"/>
+  <text class="ttl" x="28" y="62">Nested loop</text>
+  <rect class="grp" x="264" y="40" width="232" height="300" rx="12"/>
+  <text class="ttl" x="276" y="62">Hash join</text>
+  <rect class="grp" x="512" y="40" width="232" height="300" rx="12"/>
+  <text class="ttl" x="524" y="62">Merge join</text>
+  <rect class="box" x="28" y="78" width="90" height="120" rx="8"/>
+  <text class="c" x="73" y="100">orders</text>
+  <text class="code" x="38" y="122">o1 · c=7</text>
+  <text class="code" x="38" y="144">o2 · c=3</text>
+  <text class="code" x="38" y="166">o3 · c=7</text>
+  <rect class="app" x="146" y="96" width="90" height="84" rx="8"/>
+  <text class="c" x="191" y="125">index</text>
+  <text class="sc" x="191" y="143">customers</text>
+  <text class="sc" x="191" y="161">(id)</text>
+  <path class="ln" d="M118,118 L144,118" marker-end="url(#a)"/>
+  <path class="ln" d="M118,140 L144,140" marker-end="url(#a)"/>
+  <path class="ln" d="M118,162 L144,162" marker-end="url(#a)"/>
+  <text class="lg" x="28" y="222">Mỗi dòng ngoài tra bảng trong.</text>
+  <text class="lgr" x="28" y="244">Hợp: bảng ngoài nhỏ, bảng</text>
+  <text class="lgr" x="28" y="260">trong có index.</text>
+  <text class="lr" x="28" y="284">Hỏng: bảng trong quét tuần tự,</text>
+  <text class="lr" x="28" y="300">hoặc ước lượng ngoài quá thấp.</text>
+  <rect class="box" x="276" y="78" width="96" height="70" rx="8"/>
+  <text class="c" x="324" y="109">customers</text>
+  <text class="sc" x="324" y="127">build</text>
+  <rect class="app" x="392" y="78" width="92" height="70" rx="8"/>
+  <text class="c" x="438" y="109">hash table</text>
+  <text class="sc" x="438" y="127">theo id</text>
+  <path class="ln" d="M372,112 L390,112" marker-end="url(#a)"/>
+  <circle class="n" cx="381" cy="98" r="9"/><text class="nt" x="381" y="102">1</text>
+  <rect class="box" x="276" y="162" width="96" height="40" rx="8"/>
+  <text class="c" x="324" y="187">orders</text>
+  <path class="ln" d="M372,182 L438,182 L438,150" marker-end="url(#a)"/>
+  <circle class="n" cx="405" cy="196" r="9"/><text class="nt" x="405" y="200">2</text>
+  <text class="s" x="386" y="172"></text>
+  <text class="lg" x="276" y="228">Nạp một bảng, mỗi dòng bảng</text>
+  <text class="lg" x="276" y="244">kia dò vào hash table.</text>
+  <text class="lgr" x="276" y="268">Hợp: join bằng =, không cần</text>
+  <text class="lgr" x="276" y="284">thứ tự.</text>
+  <text class="lr" x="276" y="308">Hỏng: hash table vượt bộ nhớ.</text>
+  <rect class="box" x="524" y="78" width="96" height="120" rx="8"/>
+  <text class="c" x="572" y="100">orders</text>
+  <text class="code" x="534" y="122">c=3</text>
+  <text class="code" x="534" y="144">c=7</text>
+  <text class="code" x="534" y="166">c=7</text>
+  <rect class="box" x="636" y="78" width="96" height="120" rx="8"/>
+  <text class="c" x="684" y="100">customers</text>
+  <text class="code" x="646" y="122">id=3</text>
+  <text class="code" x="646" y="144">id=5</text>
+  <text class="code" x="646" y="166">id=7</text>
+  <path class="ln" d="M620,122 L634,122"/>
+  <path class="ln" d="M620,166 L634,166"/>
+  <text class="lg" x="524" y="222">Sắp hai bên theo khoá, quét</text>
+  <text class="lg" x="524" y="238">song song, mỗi bảng một lần.</text>
+  <text class="lgr" x="524" y="262">Hợp: hai bên đã có thứ tự</text>
+  <text class="lgr" x="524" y="278">(index trên khoá join).</text>
+  <text class="lr" x="524" y="302">Hỏng: phải sort cả hai bên.</text>
+  <text class="s" x="20" y="362">Chọn dựa vào số dòng ước lượng từ thống kê (pg_statistic, cập nhật bằng ANALYZE).</text>
+  <text class="s" x="20" y="380">Lệch cả bậc giữa rows và actual rows trong EXPLAIN ANALYZE: sửa thống kê trước khi ép plan.</text>
+</svg>

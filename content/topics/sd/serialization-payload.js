@@ -14,6 +14,13 @@ BK.topic({
     idea: "Serialize một payload mẫu, nén như production, đo byte, rồi mới nhân với QPS đỉnh.",
     tradeoff: "Định dạng nhị phân và nén mạnh giảm byte nhưng tốn CPU, cần schema và khó debug bằng mắt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/serialization-payload-bytes.svg",
+      caption: "Bốn bước ước lượng băng thông chạy trên mẫu 100 sản phẩm: 6.225 byte JSON, còn 462–806 byte sau nén, nhân 10.000 response/s; dưới là số byte của MessagePack và Protobuf.",
+      source: "https://protobuf.dev/programming-guides/encoding/",
+    },
+  ],
   sections: [
     {
       title: "Ước lượng băng thông từ payload",

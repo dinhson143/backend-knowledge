@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đi theo một chuỗi bước cố định, làm tròn lên, và kết thúc bằng một câu: con số này buộc design làm gì.",
     tradeoff: "Kết quả chỉ đúng bậc độ lớn; giả định sai một bậc thì kết luận sai, nên phải nói giả định ra.",
   },
+  diagrams: [
+    {
+      src: "content/svg/capacity-estimation-steps.svg",
+      caption: "Bảy bước ước lượng chạy trên một ví dụ giả định: từ 10⁷ DAU ra 1.000 QPS, 3.000 QPS đỉnh, khoảng 110 TB sau một năm, và kết luận phải chia dữ liệu.",
+      source: "https://sre.google/workbook/non-abstract-design/",
+    },
+  ],
   sections: [
     {
       title: "Bảy bước từ giả định tới số máy",

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thang latency theo thang log: đọc RAM khoảng 100 ns, đọc tuần tự 1 MB từ RAM khoảng 250 µs, round trip trong datacenter khoảng 0,5 ms, khác AZ 1–2 ms, một I/O EBS vài ms, seek HDD khoảng 10 ms, khác region 50–150 ms; mỗi vạch là gấp 10 lần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi vạch là gấp 10 lần. Nhớ tỉ lệ giữa các tầng, không nhớ giá trị tuyệt đối.</text>
+  <path class="grid" d="M250,44 L250,300"/>
+  <path class="grid" d="M310,44 L310,300"/>
+  <path class="grid" d="M370,44 L370,300"/>
+  <path class="grid" d="M430,44 L430,300"/>
+  <path class="grid" d="M490,44 L490,300"/>
+  <path class="grid" d="M550,44 L550,300"/>
+  <path class="grid" d="M610,44 L610,300"/>
+  <path class="grid" d="M670,44 L670,300"/>
+  <path class="grid" d="M730,44 L730,300"/>
+  <text class="axe" x="250" y="318">10 ns</text>
+  <text class="axe" x="370" y="318">1 µs</text>
+  <text class="axe" x="550" y="318">1 ms</text>
+  <text class="axe" x="730" y="318">1 s</text>
+  <text class="lg" x="20" y="65">Đọc một ô nhớ RAM</text>
+  <rect x="307.0" y="54" width="12.0" height="14" rx="7" fill="#1d4ed8"/>
+  <text class="lb" x="326" y="65">~100 ns</text>
+  <text class="lg" x="20" y="101">Đọc tuần tự 1 MB từ RAM</text>
+  <rect x="510.9" y="90" width="12.0" height="14" rx="7" fill="#1d4ed8"/>
+  <text class="lb" x="529.8764005203222" y="101">~250 µs</text>
+  <text class="lg" x="20" y="137">Round trip trong datacenter</text>
+  <rect x="528.9" y="126" width="12.0" height="14" rx="7" fill="#d9a23a"/>
+  <text class="lb" x="547.9382002601611" y="137">~0,5 ms</text>
+  <text class="lg" x="20" y="173">Round trip khác AZ</text>
+  <rect x="547.0" y="162" width="24.1" height="14" rx="7" fill="#d9a23a"/>
+  <text class="lb" x="578.0617997398389" y="173">1–2 ms</text>
+  <text class="lg" x="20" y="209">Một I/O EBS gp3</text>
+  <rect x="547.0" y="198" width="63.3" height="14" rx="7" fill="#d9a23a"/>
+  <text class="lb" x="617.2545505663595" y="209">vài ms</text>
+  <text class="lg" x="20" y="245">Seek đĩa quay (HDD)</text>
+  <rect x="607.0" y="234" width="12.0" height="14" rx="7" fill="#d64545"/>
+  <text class="lb" x="626" y="245">~10 ms</text>
+  <text class="lg" x="20" y="281">Round trip khác region</text>
+  <rect x="648.9" y="270" width="34.6" height="14" rx="7" fill="#d64545"/>
+  <text class="lb" x="690.5654755433409" y="281">50–150 ms</text>
+  <text class="s" x="20" y="346">100 lần gọi tuần tự trong datacenter ≈ 50 ms. Một request không nên đi qua region khác nhiều lần.</text>
+  <text class="s" x="20" y="364">Nguồn: bảng của Jeff Dean (2009), Hello Interview, AWS EBS. Phần cứng mới nhanh hơn nhưng tỉ lệ còn giữ.</text>
+</svg>

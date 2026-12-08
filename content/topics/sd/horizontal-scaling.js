@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giữ app server stateless, đẩy session, file, job vào store dùng chung, rồi thêm máy sau load balancer.",
     tradeoff: "Mỗi request thêm một lần gọi mạng tới store state, và store đó thành nút cổ chai kế tiếp.",
   },
+  diagrams: [
+    {
+      src: "content/svg/horizontal-scaling-stateless.svg",
+      caption: "App server stateless sau load balancer, state ở Redis, S3 và database; vòng autoscaling bốn bước thêm instance qua health check và drain instance trước khi tắt.",
+      source: "https://12factor.net/processes",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Scale up (vertical)", "Scale out (horizontal)"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thiết kế xoá từ lúc lưu: partition theo thời gian để drop, TTL cho bản ghi lẻ, hold để chặn xoá khi có tranh chấp.",
     tradeoff: "Dữ liệu đã xoá vẫn còn trong tombstone, time travel, backup nhiều ngày; phải công bố rõ hạn xoá thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-retention-deletion-pipeline.svg",
+      caption: "Năm bước xoá một bản ghi từ soft delete tới crypto-shredding, cổng kiểm retention và legal hold, và bốn cơ chế xoá theo khối lượng.",
+      source: "https://docs.cloud.google.com/docs/security/deletion",
+    },
+  ],
   sections: [
     {
       title: "Pipeline xoá một bản ghi",

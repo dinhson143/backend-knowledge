@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai lý do phải dùng percentile: bên trái, phân phối có 95% request khoảng 50 ms và 5% chậm gấp 20 lần nên trung bình khoảng 98 ms không giống request nào, p99 là 1.000 ms; bên phải, request gọi song song N server mỗi server có p99 1 giây thì tỉ lệ request chậm quá 1 giây là 1 − 0,99^N, 63% khi N = 100</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Trung bình che đuôi, và fan-out khuếch đại đuôi.</text>
+  <rect class="grp" x="16" y="40" width="356" height="320" rx="12"/>
+  <text class="hl" x="28" y="60">Ví dụ SRE book: 95% ≈ 50 ms, 5% chậm gấp 20</text>
+  <path class="axis" d="M50,280 L352,280"/>
+  <text class="axe" x="50" y="296">0</text>
+  <text class="axe" x="118.63636363636364" y="296">250</text>
+  <text class="axe" x="187.27272727272728" y="296">500</text>
+  <text class="axe" x="255.9090909090909" y="296">750</text>
+  <text class="ax" x="342" y="296">ms</text>
+  <rect x="58.2" y="100" width="11.0" height="180" fill="#93b4f5"/>
+  <rect x="319.1" y="262" width="11.0" height="18" fill="#d64545"/>
+  <text class="lg" x="58.236363636363635" y="94">95% request ≈ 50 ms</text>
+  <path class="ln dash" d="M76.76818181818182,100 L76.76818181818182,280"/>
+  <text class="lg" x="84.76818181818182" y="150">p50 = 50 ms</text>
+  <text class="lb" x="84.76818181818182" y="170">trung bình ≈ 98 ms</text>
+  <path class="lnr dash" d="M324.54545454545456,150 L324.54545454545456,280"/>
+  <text class="lr" x="226.54545454545456" y="190">p99 = 1.000 ms</text>
+  <text class="lr" x="234.54545454545456" y="254">5% ≈ 1.000 ms</text>
+  <text class="lg" x="28" y="330">Trung bình 98 ms không giống request nào:</text>
+  <text class="lg" x="28" y="348">người nhanh thấy 50 ms, người chậm thấy 1 giây.</text>
+  <rect class="grp" x="388" y="40" width="356" height="320" rx="12"/>
+  <text class="hl" x="400" y="60">Fan-out: mỗi server p99 = 1 s, gọi song song N</text>
+  <path class="grid" d="M430,280 L724,280"/>
+  <text class="ax" x="396" y="284">0%</text>
+  <path class="grid" d="M430,232.5 L724,232.5"/>
+  <text class="ax" x="396" y="236.5">25%</text>
+  <path class="grid" d="M430,185 L724,185"/>
+  <text class="ax" x="396" y="189">50%</text>
+  <path class="grid" d="M430,137.5 L724,137.5"/>
+  <text class="ax" x="396" y="141.5">75%</text>
+  <path class="grid" d="M430,90 L724,90"/>
+  <text class="ax" x="396" y="94">100%</text>
+  <path class="axis" d="M430,280 L724,280"/>
+  <text class="axe" x="432.94" y="296">1</text>
+  <text class="axe" x="503.5" y="296">25</text>
+  <text class="axe" x="577" y="296">50</text>
+  <text class="axe" x="650.5" y="296">75</text>
+  <text class="axe" x="724" y="296">100</text>
+  <text class="ax" x="604" y="312">N server mỗi request</text>
+  <path class="cvr" d="M432.9,278.1 L435.9,276.2 L438.8,274.4 L441.8,272.5 L444.7,270.7 L447.6,268.9 L450.6,267.1 L453.5,265.3 L456.5,263.6 L459.4,261.8 L462.3,260.1 L465.3,258.4 L468.2,256.7 L471.2,255.1 L474.1,253.4 L477.0,251.8 L480.0,250.2 L482.9,248.6 L485.9,247.0 L488.8,245.4 L491.7,243.8 L494.7,242.3 L497.6,240.8 L500.6,239.3 L503.5,237.8 L506.4,236.3 L509.4,234.8 L512.3,233.4 L515.3,232.0 L518.2,230.5 L521.1,229.1 L524.1,227.7 L527.0,226.4 L530.0,225.0 L532.9,223.7 L535.8,222.3 L538.8,221.0 L541.7,219.7 L544.7,218.4 L547.6,217.1 L550.5,215.8 L553.5,214.6 L556.4,213.3 L559.4,212.1 L562.3,210.9 L565.2,209.7 L568.2,208.5 L571.1,207.3 L574.1,206.1 L577.0,205.0 L579.9,203.8 L582.9,202.7 L585.8,201.5 L588.8,200.4 L591.7,199.3 L594.6,198.2 L597.6,197.1 L600.5,196.1 L603.5,195.0 L606.4,194.0 L609.3,192.9 L612.3,191.9 L615.2,190.9 L618.2,189.9 L621.1,188.9 L624.0,187.9 L627.0,186.9 L629.9,185.9 L632.9,185.0 L635.8,184.0 L638.7,183.1 L641.7,182.1 L644.6,181.2 L647.6,180.3 L650.5,179.4 L653.4,178.5 L656.4,177.6 L659.3,176.8 L662.3,175.9 L665.2,175.0 L668.1,174.2 L671.1,173.3 L674.0,172.5 L677.0,171.7 L679.9,170.9 L682.8,170.1 L685.8,169.3 L688.7,168.5 L691.7,167.7 L694.6,166.9 L697.5,166.1 L700.5,165.4 L703.4,164.6 L706.4,163.9 L709.3,163.1 L712.2,162.4 L715.2,161.7 L718.1,161.0 L721.1,160.2 L724.0,159.5"/>
+  <circle cx="432.9" cy="278.1" r="4" fill="#d64545"/>
+  <circle cx="459.4" cy="261.8" r="4" fill="#d64545"/>
+  <circle cx="724.0" cy="159.5" r="4" fill="#d64545"/>
+  <rect x="464.4" y="243.83259425167284" width="81.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="lr" x="467.4" y="255.83259425167284">N = 10: 9,6%</text>
+  <rect x="633.0" y="137.54614484191353" width="81.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="lr" x="636" y="149.54614484191353">N = 100: 63%</text>
+  <text class="lg" x="400" y="330">Tỉ lệ request chậm quá 1 s = 1 − 0,99^N.</text>
+  <text class="lg" x="400" y="348">Request chậm theo backend chậm nhất.</text>
+</svg>

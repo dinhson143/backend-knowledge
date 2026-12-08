@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request miss đi qua CloudFront: edge tính cache key, các request trùng key được gộp, regional edge cache hỏi tiếp, origin shield là lớp cache cuối, origin trả response và CDN lưu theo header và TTL; header ngoài key như X-Forwarded-Host là cửa cho cache poisoning</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ba user cùng xin /app.js lúc vừa deploy. Chỉ một request đi tới origin.</text>
+  <rect class="app" x="20" y="50" width="90" height="38" rx="8"/>
+  <text class="c" x="65" y="74">User A</text>
+  <rect class="app" x="20" y="100" width="90" height="38" rx="8"/>
+  <text class="c" x="65" y="124">User B</text>
+  <rect class="app" x="20" y="150" width="90" height="38" rx="8"/>
+  <text class="c" x="65" y="174">User C</text>
+  <rect class="srv" x="150" y="70" width="150" height="100" rx="8"/>
+  <text class="hc" x="225" y="100">Edge (POP)</text>
+  <text class="sc" x="225" y="117">key = host + path</text>
+  <text class="sc" x="225" y="134">+ query, header</text>
+  <text class="sc" x="225" y="151">đã cấu hình</text>
+  <path class="ln" d="M110,69 L148,120" marker-end="url(#a)"/>
+  <path class="ln" d="M110,119 L148,120" marker-end="url(#a)"/>
+  <path class="ln" d="M110,169 L148,120" marker-end="url(#a)"/>
+  <rect class="srv" x="340" y="85" width="120" height="70" rx="8"/>
+  <text class="hc" x="400" y="117">Regional</text>
+  <text class="sc" x="400" y="134">edge cache</text>
+  <rect class="srv" x="490" y="85" width="110" height="70" rx="8"/>
+  <text class="hc" x="545" y="117">Origin</text>
+  <text class="sc" x="545" y="134">shield</text>
+  <rect class="ext" x="630" y="85" width="110" height="70" rx="8"/>
+  <text class="hc" x="685" y="117">Origin</text>
+  <text class="sc" x="685" y="134">S3 · HTTP</text>
+  <path class="ln" d="M300,120 L338,120" marker-end="url(#a)"/>
+  <path class="ln" d="M460,120 L488,120" marker-end="url(#a)"/>
+  <path class="ln" d="M600,120 L628,120" marker-end="url(#a)"/>
+  <circle class="n" cx="225" cy="56" r="9"/><text class="nt" x="225" y="60">1</text>
+  <circle class="n" cx="130" cy="190" r="9"/><text class="nt" x="130" y="194">2</text>
+  <circle class="n" cx="319" cy="106" r="9"/><text class="nt" x="319" y="110">3</text>
+  <circle class="n" cx="474" cy="106" r="9"/><text class="nt" x="474" y="110">4</text>
+  <path class="ln dash" d="M685,155 L685,200 L225,200 L225,172" marker-end="url(#a)"/>
+  <circle class="n" cx="450" cy="200" r="9"/><text class="nt" x="450" y="204">5</text>
+  <rect x="456.2" y="182" width="207.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="560" y="194">Cache-Control: s-maxage, max-age</text>
+  <text class="s" x="20" y="222">Request trùng key bị gộp. Key có cookie phiên thì gần như không gộp được.</text>
+  <rect class="bad" x="20" y="236" width="720" height="86" rx="10"/>
+  <text class="ttl" x="32" y="256">Cache poisoning: input ngoài key mà đổi response</text>
+  <text class="code" x="32" y="278">GET /  ·  X-Forwarded-Host: evil.example</text>
+  <text class="lg" x="32" y="298">origin chèn host vào &lt;meta&gt; → bản có script được cache dưới key &quot;/&quot; cho mọi user.</text>
+  <text class="lgr" x="32" y="314">Chặn: origin không đọc input ngoài key, hoặc đưa input đó vào key.</text>
+  <line x1="20" y1="336" x2="740" y2="336" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="356" r="8"/><text class="nt" x="28" y="360">1</text>
+  <text class="lg" x="42" y="360">Edge tính cache key từ URL và phần đã cấu hình.</text>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">2</text>
+  <text class="lg" x="42" y="380">Request trùng key: một đi tiếp, số còn lại chờ chung.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">3</text>
+  <text class="lg" x="42" y="400">Miss ở edge: hỏi regional edge cache.</text>
+  <circle class="n" cx="388" cy="356" r="8"/><text class="nt" x="388" y="360">4</text>
+  <text class="lg" x="402" y="360">Origin shield (khi bật): lớp cache cuối trước origin.</text>
+  <circle class="n" cx="388" cy="376" r="8"/><text class="nt" x="388" y="380">5</text>
+  <text class="lg" x="402" y="380">Origin trả; CDN lưu theo header, kẹp min/max TTL.</text>
+</svg>

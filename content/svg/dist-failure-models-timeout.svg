@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba sự cố khác nhau trông giống hệt nhau từ phía client: request mất trên đường đi, server crash sau khi xử lý, response bị trễ hoặc mất; client chỉ thấy timeout nên không biết server đã xử lý chưa, phải chọn at-most-once, at-least-once hoặc retry kèm dedup</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Client gửi &quot;trừ 100k&quot; rồi timeout. Ba khả năng dưới đây trông như nhau từ phía client.</text>
+  <rect class="grp" x="16" y="40" width="232" height="230" rx="12"/>
+  <text class="ttl" x="28" y="62">Request mất</text>
+  <text class="lgr" x="28" y="80">server chưa xử lý</text>
+  <rect class="app" x="28" y="94" width="70" height="30" rx="8"/>
+  <text class="c" x="63" y="114">Client</text>
+  <rect class="srv" x="166" y="94" width="70" height="30" rx="8"/>
+  <text class="c" x="201" y="114">Server</text>
+  <path class="ln" d="M63,124 L63,250" style="stroke:#cbd5e1;stroke-dasharray:4 3"/>
+  <path class="ln" d="M201,124 L201,250" style="stroke:#cbd5e1;stroke-dasharray:4 3"/>
+  <rect class="grp" x="264" y="40" width="232" height="230" rx="12"/>
+  <text class="ttl" x="276" y="62">Server crash sau khi ghi</text>
+  <text class="lr" x="276" y="80">đã trừ tiền</text>
+  <rect class="app" x="276" y="94" width="70" height="30" rx="8"/>
+  <text class="c" x="311" y="114">Client</text>
+  <rect class="bad" x="414" y="94" width="70" height="30" rx="8"/>
+  <text class="c" x="449" y="114">Server</text>
+  <path class="ln" d="M311,124 L311,250" style="stroke:#cbd5e1;stroke-dasharray:4 3"/>
+  <path class="ln" d="M449,124 L449,250" style="stroke:#cbd5e1;stroke-dasharray:4 3"/>
+  <rect class="grp" x="512" y="40" width="232" height="230" rx="12"/>
+  <text class="ttl" x="524" y="62">Response trễ hoặc mất</text>
+  <text class="lr" x="524" y="80">đã trừ tiền</text>
+  <rect class="app" x="524" y="94" width="70" height="30" rx="8"/>
+  <text class="c" x="559" y="114">Client</text>
+  <rect class="srv" x="662" y="94" width="70" height="30" rx="8"/>
+  <text class="c" x="697" y="114">Server</text>
+  <path class="ln" d="M559,124 L559,250" style="stroke:#cbd5e1;stroke-dasharray:4 3"/>
+  <path class="ln" d="M697,124 L697,250" style="stroke:#cbd5e1;stroke-dasharray:4 3"/>
+  <path class="ln" d="M63,146 L140,170"/>
+  <text class="lr" x="142" y="176">✕</text>
+  <path class="ln" d="M311,146 L447,170" marker-end="url(#a)"/>
+  <text class="s" x="458" y="196">ghi xong</text>
+  <text class="lr" x="458" y="212">rồi crash</text>
+  <path class="ln" d="M559,146 L695,170" marker-end="url(#a)"/>
+  <path class="ln dash" d="M697,190 L640,212"/>
+  <text class="lr" x="600" y="226">✕ trễ</text>
+  <rect class="ext" x="28" y="236" width="208" height="24" rx="5"/>
+  <text class="c" x="132" y="253">client: timeout</text>
+  <rect class="ext" x="276" y="236" width="208" height="24" rx="5"/>
+  <text class="c" x="380" y="253">client: timeout</text>
+  <rect class="ext" x="524" y="236" width="208" height="24" rx="5"/>
+  <text class="c" x="628" y="253">client: timeout</text>
+  <text class="lg" x="20" y="296">Timeout không phân biệt node chết, node chậm hay mạng mất tin. Client phải chọn:</text>
+  <text class="lg" x="20" y="318">at-most-once (không retry) · at-least-once (retry tới khi ack) · exactly-once = retry + dedup ở server.</text>
+  <text class="s" x="20" y="344">Exactly-once là hiệu ứng, không phải số lần chạy: lệnh có thể chạy nhiều lần nhưng kết quả như một lần.</text>
+</svg>

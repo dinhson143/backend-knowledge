@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ước lượng băng thông từ payload đo được: 100 sản phẩm serialize ra 6.225 byte JSON; nén còn 806 byte gzip, 505 byte zstd, 462 byte Brotli; nhân 10.000 response mỗi giây ra khoảng 60 MB/s trước nén và 8 MB/s sau gzip; MessagePack và Protobuf gọn hơn JSON vì không lặp hoặc không gửi tên field</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Đo trên mẫu 100 sản phẩm (ví dụ Node.js trong bài), rồi mới nhân với QPS đỉnh.</text>
+  <rect class="box" x="20" y="42" width="168" height="84" rx="8"/>
+  <text class="hc" x="104" y="78">Serialize mẫu</text>
+  <text class="sc" x="104" y="98">JSON 100 sản phẩm</text>
+  <text class="sc" x="104" y="118">= 6.225 byte UTF-8</text>
+  <circle class="n" cx="36" cy="58" r="9"/><text class="nt" x="36" y="62">1</text>
+  <path class="ln" d="M188,84 L202,84" marker-end="url(#a)"/>
+  <rect class="box" x="204" y="42" width="168" height="84" rx="8"/>
+  <text class="hc" x="288" y="78">Nén như production</text>
+  <text class="sc" x="288" y="98">gzip 806 · zstd 505</text>
+  <text class="sc" x="288" y="118">Brotli 462 byte</text>
+  <circle class="n" cx="220" cy="58" r="9"/><text class="nt" x="220" y="62">2</text>
+  <path class="ln" d="M372,84 L386,84" marker-end="url(#a)"/>
+  <rect class="box" x="388" y="42" width="168" height="84" rx="8"/>
+  <text class="hc" x="472" y="78">× QPS đỉnh</text>
+  <text class="sc" x="472" y="98">10.000 response/s × 6 KB</text>
+  <text class="sc" x="472" y="118">≈ 60 MB/s; gzip ≈ 8 MB/s</text>
+  <circle class="n" cx="404" cy="58" r="9"/><text class="nt" x="404" y="62">3</text>
+  <path class="ln" d="M556,84 L570,84" marker-end="url(#a)"/>
+  <rect class="srv" x="572" y="42" width="168" height="84" rx="8"/>
+  <text class="hc" x="656" y="78">Chốt quyết định</text>
+  <text class="sc" x="656" y="98">bật nén, bỏ field thừa,</text>
+  <text class="sc" x="656" y="118">phân trang, hay nhị phân</text>
+  <circle class="n" cx="588" cy="58" r="9"/><text class="nt" x="588" y="62">4</text>
+  <text class="ttl" x="20" y="158">Byte trên dây cho cùng 100 sản phẩm</text>
+  <text class="lg" x="24" y="187">JSON</text>
+  <rect x="90" y="172" width="560" height="20" rx="3" fill="#94a3b8"/>
+  <text class="lg" x="658" y="187">6.225 B</text>
+  <text class="lg" x="24" y="215">gzip</text>
+  <rect x="90" y="200" width="73" height="20" rx="3" fill="#1d4ed8"/>
+  <text class="lg" x="171" y="215">806 B</text>
+  <text class="lg" x="24" y="243">zstd</text>
+  <rect x="90" y="228" width="45" height="20" rx="3" fill="#1d4ed8"/>
+  <text class="lg" x="143" y="243">505 B</text>
+  <text class="lg" x="24" y="271">Brotli</text>
+  <rect x="90" y="256" width="42" height="20" rx="3" fill="#1d4ed8"/>
+  <text class="lg" x="140" y="271">462 B</text>
+  <text class="s" x="20" y="304">Mẫu lặp nhiều nên nén mạnh; dữ liệu thật có thể nén kém hơn nhiều, nên phải đo.</text>
+  <rect class="grp" x="20" y="318" width="352" height="86" rx="10"/>
+  <text class="hl" x="32" y="338">Cùng object, định dạng khác</text>
+  <text class="code" x="32" y="358">{&quot;compact&quot;:true,&quot;schema&quot;:0}</text>
+  <text class="lg" x="32" y="378">JSON 27 B · MessagePack 18 B</text>
+  <text class="s" x="32" y="396">MessagePack vẫn ghi tên field, số nhỏ 1 byte.</text>
+  <rect class="grp" x="388" y="318" width="352" height="86" rx="10"/>
+  <text class="hl" x="400" y="338">Protobuf không gửi tên field</text>
+  <text class="code" x="400" y="358">field 1 = 150  →  08 96 01</text>
+  <text class="lg" x="400" y="378">3 byte: khoá là số field, giá trị varint.</text>
+  <text class="s" x="400" y="396">Đổi lại phải có .proto mới đọc được.</text>
+</svg>

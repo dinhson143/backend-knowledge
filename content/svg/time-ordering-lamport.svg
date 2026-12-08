@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lamport clock trên ba process: mỗi sự kiện tăng bộ đếm, message mang timestamp, bên nhận đặt bộ đếm bằng max của bộ đếm mình và timestamp nhận được cộng 1; so với wall clock: node B chạy nhanh 50 ms nên last-write-wins theo giờ máy chọn nhầm ghi của B dù A ghi sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Lamport clock: A xảy ra trước B thì L(A) &lt; L(B). Chiều ngược lại không đúng.</text>
+  <text class="ttl" x="24" y="75">P1</text>
+  <path class="axis" d="M60,70 L720,70"/>
+  <text class="ttl" x="24" y="155">P2</text>
+  <path class="axis" d="M60,150 L720,150"/>
+  <text class="ttl" x="24" y="235">P3</text>
+  <path class="axis" d="M60,230 L720,230"/>
+  <circle cx="100" cy="70" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="100" y="74">1</text>
+  <circle cx="220" cy="70" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="220" y="74">2</text>
+  <circle cx="140" cy="150" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="140" y="154">1</text>
+  <circle cx="330" cy="150" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="330" y="154">3</text>
+  <circle cx="420" cy="150" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="420" y="154">4</text>
+  <circle cx="520" cy="230" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="520" y="234">5</text>
+  <circle cx="620" cy="230" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="620" y="234">6</text>
+  <circle cx="160" cy="230" r="13" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text class="codec" x="160" y="234">1</text>
+  <path class="ln" d="M228,80 L322,140" marker-end="url(#a)"/>
+  <rect x="227.7" y="88" width="68.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="262" y="100">gửi kèm 2</text>
+  <path class="ln" d="M428,160 L512,220" marker-end="url(#a)"/>
+  <rect x="427.7" y="168" width="68.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="462" y="180">gửi kèm 4</text>
+  <text class="lb" x="340" y="128">max(1, 2) + 1 = 3</text>
+  <text class="lb" x="530" y="206">max(1, 4) + 1 = 5</text>
+  <circle class="n" cx="76" cy="52" r="9"/><text class="nt" x="76" y="56">1</text>
+  <circle class="n" cx="240" cy="116" r="9"/><text class="nt" x="240" y="120">2</text>
+  <circle class="n" cx="306" cy="128" r="9"/><text class="nt" x="306" y="132">3</text>
+  <rect class="bad" x="20" y="262" width="720" height="92" rx="10"/>
+  <text class="ttl" x="32" y="282">Vì sao không dùng giờ máy để chọn ghi thắng</text>
+  <text class="lg" x="32" y="304">A ghi x=1 lúc 10:00:00.120 (giờ thật). B ghi x=2 trước đó, nhưng đồng hồ B nhanh 50 ms nên ghi</text>
+  <text class="lg" x="32" y="322">nhãn 10:00:00.150. Last-write-wins theo giờ máy giữ x=2 và âm thầm bỏ ghi mới hơn của A.</text>
+  <text class="s" x="32" y="342">Ví dụ minh hoạ. Đo timeout, latency, TTL bằng monotonic clock; thứ tự giữa máy bằng logical clock.</text>
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text>
+  <text class="lg" x="42" y="390">Tăng bộ đếm trước mỗi sự kiện của process.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">2</text>
+  <text class="lg" x="42" y="410">Message mang timestamp của bên gửi.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text>
+  <text class="lg" x="42" y="430">Bên nhận đặt bộ đếm = max(local, nhận) + 1.</text>
+</svg>

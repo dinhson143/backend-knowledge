@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gửi marker trên mọi kênh; marker chia message thành phần trước bản chụp và phần sau.",
     tradeoff: "Phải ghi cả message đang bay và cần kênh FIFO; bản chụp là trạng thái có thể đạt tới, không phải một thời điểm thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/distributed-snapshot-marker.svg",
+      caption: "Thuật toán marker trên hai tài khoản: bản chụp gồm state của P1, P2 và 10 đang bay trên kênh, tổng vẫn đúng 150.",
+      source: "https://lamport.azurewebsites.net/pubs/chandy.pdf",
+    },
+  ],
   table: {
     head: ["Cách chụp", "Làm thế nào", "Giá phải trả"],
     rows: [

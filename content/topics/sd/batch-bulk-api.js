@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gửi theo lô có giới hạn, server trả kết quả cho từng phần tử, client chỉ gửi lại phần tử lỗi.",
     tradeoff: "Client phải đọc kết quả từng phần tử; mã HTTP của cả lô không còn nói đủ thành công hay thất bại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/batch-bulk-api-seq.svg",
+      caption: "Một lô ba contact: server kiểm cả lô, chạy từng phần tử, trả 200 với kết quả 201, 400, 429 theo từng phần tử; client chỉ gửi lại phần tử bị throttle.",
+      source: "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html",
+    },
+  ],
   table: {
     head: ["Kiểu", "Lỗi một phần tử thì sao", "Ví dụ chính thức"],
     rows: [

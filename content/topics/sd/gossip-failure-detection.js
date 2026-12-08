@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi vòng, mỗi node dò một node ngẫu nhiên và kèm tin thành viên mới vào chính các gói đó.",
     tradeoff: "Thông tin chỉ nhất quán dần, và không bao giờ phân biệt chắc chắn node chết với node chậm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/gossip-failure-detection-swim.svg",
+      caption: "Một vòng SWIM: ping trực tiếp, ping-req qua k node, rồi nghi ngờ trước khi coi node hỏng.",
+      source: "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf",
+    },
+  ],
   table: {
     head: ["Cách", "Tải mạng", "Điểm yếu"],
     rows: [
@@ -52,6 +59,20 @@ BK.topic({
     {
       t: "**Mỗi node tự quyết định node khác sống hay chết** bằng Phi Accrual Failure Detector dựa trên heartbeat nhận được.",
       why: "Trạng thái UP/DOWN là quyết định cục bộ, không lan bằng gossip. Node bị coi là chết thì không nhận đọc, còn ghi được lưu thành hint cho tới khi nó quay lại.",
+    },
+  ],
+  sections: [
+    {
+      title: "Một vòng SWIM",
+      intro: "Mỗi protocol period, node M đi qua năm bước với một node đích J.",
+      flow: true,
+      points: [
+        { t: "**Ping một node ngẫu nhiên** — M chọn J và gửi ping, chờ ack trong timeout.", why: "Mỗi node chỉ ping một node mỗi chu kỳ nên tải mỗi node là hằng số dù cụm lớn tới đâu. Timeout chọn theo round-trip time đo được, nhỏ hơn protocol period (https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf)." },
+        { t: "**Không ack: nhờ k node** — M gửi `ping-req(J)` tới k node chọn ngẫu nhiên.", why: "Mất ack có thể chỉ do đường mạng giữa M và J. Hỏi qua đường khác tránh kết luận sai vì một đường lỗi." },
+        { t: "**Node trung gian ping hộ** — có ack từ J thì chuyển về M, J vẫn sống.", why: "Ping gián tiếp không thêm loại gói mới ngoài ping, ping-req, ack, nên tải vẫn hằng số." },
+        { t: "**Không ai nhận ack: nghi ngờ** — M đánh dấu J là suspect, chưa loại khỏi cụm.", why: "J trả lời kịp trong thời gian chờ thì hồi phục. Bước nghi ngờ giảm báo nhầm khi J chỉ chậm tạm thời." },
+        { t: "**Hết thời gian chờ: hỏng** — J bị coi là faulty, tin lan kèm gói ping và ack.", why: "Không cần multicast riêng; độ trễ lan tin tăng theo logarit số node. Timeout dài giảm báo nhầm nhưng phát hiện chậm hơn." },
+      ],
     },
   ],
   tips: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt quota theo tenant ở từng tài nguyên nghẽn, chia worker xoay vòng giữa tenant, đo usage theo tenant.",
     tradeoff: "Thêm state đếm phân tán, quota sai thì chặn nhầm khách tốt, và phải vận hành quy trình nâng quota.",
   },
+  diagrams: [
+    {
+      src: "content/svg/tenant-quota-fairness-flow.svg",
+      caption: "Sáu bước một request qua quota theo tenant; bên dưới là queue FIFO chung bị backlog của tenant A chiếm, so với queue theo tenant mà worker lấy xoay vòng.",
+      source: "https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems",
+    },
+  ],
   table: {
     head: ["Loại quota", "Giới hạn gì", "Hết thì hồi khi nào"],
     rows: [

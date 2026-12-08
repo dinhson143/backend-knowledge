@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một key mới đi qua W-TinyLFU của Caffeine: frequency sketch đếm lượt truy cập, key mới vào admission window LRU nhỏ, ứng viên rời window đấu với victim của vùng main Segmented LRU theo tần suất, khoảng 1% ứng viên vừa bị từ chối vẫn được nhận, counter định kỳ chia đôi, hill climbing chỉnh kích thước window và main</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Key của một lần scan có tần suất thấp: thua ở cửa, không đẩy key nóng ra như LRU.</text>
+  <rect class="app" x="20" y="120" width="110" height="56" rx="8"/>
+  <text class="hc" x="75" y="145">GET key</text>
+  <text class="sc" x="75" y="162">mới hoặc cũ</text>
+  <rect class="ext" x="170" y="44" width="210" height="56" rx="8"/>
+  <text class="hc" x="275" y="69">Frequency sketch</text>
+  <text class="sc" x="275" y="86">CountMinSketch 4 bit, max 15</text>
+  <rect class="box" x="170" y="120" width="150" height="56" rx="8"/>
+  <text class="hc" x="245" y="145">Admission window</text>
+  <text class="sc" x="245" y="162">LRU nhỏ</text>
+  <rect class="srv" x="360" y="120" width="130" height="56" rx="8"/>
+  <text class="hc" x="425" y="145">TinyLFU filter</text>
+  <text class="sc" x="425" y="162">ứng viên vs victim</text>
+  <rect class="grp" x="530" y="44" width="210" height="210" rx="12"/>
+  <text class="hl" x="542" y="64">Main · Segmented LRU</text>
+  <rect class="srv" x="546" y="76" width="178" height="64" rx="8"/>
+  <text class="hc" x="635" y="105">Protected</text>
+  <text class="sc" x="635" y="122">key đã được dùng lại</text>
+  <rect class="box" x="546" y="156" width="178" height="64" rx="8"/>
+  <text class="hc" x="635" y="185">Probation</text>
+  <text class="sc" x="635" y="202">victim nằm ở đây</text>
+  <path class="ln" d="M130,148 L168,148" marker-end="url(#a)"/>
+  <circle class="n" cx="149" cy="134" r="9"/><text class="nt" x="149" y="138">2</text>
+  <path class="ln" d="M75,120 L75,72 L168,72" marker-end="url(#a)"/>
+  <circle class="n" cx="75" cy="96" r="9"/><text class="nt" x="75" y="100">1</text>
+  <path class="ln" d="M320,148 L358,148" marker-end="url(#a)"/>
+  <circle class="n" cx="339" cy="134" r="9"/><text class="nt" x="339" y="138">3</text>
+  <path class="ln" d="M490,148 L544,170" marker-end="url(#a)"/>
+  <text class="lgr" x="440" y="212">thắng: vào main</text>
+  <path class="ln" d="M635,156 L635,142" marker-end="url(#a)"/>
+  <path class="lnr" d="M400,176 L400,230 L370,230" marker-end="url(#ar)"/>
+  <text class="lr" x="290" y="234">thua: bị bỏ</text>
+  <path class="ln dash" d="M380,100 L410,118" marker-end="url(#a)"/>
+  <text class="s" x="390" y="112"></text>
+  <rect class="box" x="170" y="268" width="300" height="40" rx="8"/>
+  <text class="sc" x="320" y="293">~1% ứng viên vừa bị từ chối vẫn được nhận</text>
+  <circle class="n" cx="186" cy="288" r="9"/><text class="nt" x="186" y="292">4</text>
+  <rect class="box" x="490" y="268" width="250" height="40" rx="8"/>
+  <text class="sc" x="615" y="293">Định kỳ: mọi counter chia đôi</text>
+  <circle class="n" cx="506" cy="288" r="9"/><text class="nt" x="506" y="292">5</text>
+  <rect class="box" x="20" y="268" width="130" height="40" rx="8"/>
+  <text class="sc" x="85" y="293">Hill climbing</text>
+  <circle class="n" cx="36" cy="288" r="9"/><text class="nt" x="36" y="292">6</text>
+  <line x1="20" y1="326" x2="740" y2="326" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">1</text>
+  <text class="lg" x="42" y="350">Mỗi lượt truy cập tăng counter của key trong sketch.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">2</text>
+  <text class="lg" x="42" y="370">Key mới luôn vào window trước, chưa qua admission.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">3</text>
+  <text class="lg" x="42" y="390">Window đầy: ứng viên đấu victim, tần suất cao ở lại.</text>
+  <circle class="n" cx="388" cy="346" r="8"/><text class="nt" x="388" y="350">4</text>
+  <text class="lg" x="402" y="350">Nhận ngẫu nhiên một ít để phá tấn công va chạm hash.</text>
+  <circle class="n" cx="388" cy="366" r="8"/><text class="nt" x="388" y="370">5</text>
+  <text class="lg" x="402" y="370">Chia đôi counter: tần suất phản ánh gần đây.</text>
+  <circle class="n" cx="388" cy="386" r="8"/><text class="nt" x="388" y="390">6</text>
+  <text class="lg" x="402" y="390">Đổi tỉ lệ window/main theo hit ratio đo được.</text>
+</svg>
