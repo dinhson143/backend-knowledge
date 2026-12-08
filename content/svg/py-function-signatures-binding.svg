@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Python gán đối số vào tham số cho lời gọi send("a@x", "hi", to="cc") với def send(to, /, body, *, retries=3, **headers): bước 1 hai đối số vị trí lấp ô to và body; bước 2 keyword to không khớp ô nào nhận theo tên vì to là positional-only, nên rơi vào headers; bước 3 retries trống nên lấy default 3; bước 4 không còn ô trống, kết quả ('a@x', 'hi', 3, {'to': 'cc'}). Gọi send("a@x", "hi", 5) thì đối số vị trí thứ ba không có ô nên TypeError</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .po { fill: #eef4ff; stroke: #3b7ff5; stroke-width: 1.3; }
+      .pk { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.3; }
+      .ko { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.3; }
+      .vk { fill: #f3e8ff; stroke: #7c3aed; stroke-width: 1.3; }
+      .arg { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; }
+      .red { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sep { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; fill: #475569; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="code" x="20" y="30">def send(to, /, body, *, retries=3, **headers)</text>
+
+  <!-- Đối số của lời gọi -->
+  <text class="hl" x="20" y="64">Lời gọi:</text>
+  <text class="code" x="84" y="64">send("a@x", "hi", to="cc")</text>
+  <rect class="arg" x="60" y="76" width="90" height="28" rx="14"/><text class="cc" x="105" y="95">"a@x"</text>
+  <rect class="arg" x="210" y="76" width="90" height="28" rx="14"/><text class="cc" x="255" y="95">"hi"</text>
+  <rect class="arg" x="560" y="76" width="110" height="28" rx="14"/><text class="cc" x="615" y="95">to="cc"</text>
+
+  <!-- Ô tham số -->
+  <rect class="po" x="50" y="152" width="110" height="62" rx="8"/><text class="sc" x="105" y="168">positional-only</text><text class="cc" x="105" y="188">to</text><text class="cc" x="105" y="206">"a@x"</text>
+  <text class="sep" x="182" y="192">/</text>
+  <rect class="pk" x="200" y="152" width="110" height="62" rx="8"/><text class="sc" x="255" y="168">vị trí hoặc tên</text><text class="cc" x="255" y="188">body</text><text class="cc" x="255" y="206">"hi"</text>
+  <text class="sep" x="332" y="192">*</text>
+  <rect class="ko" x="354" y="152" width="142" height="62" rx="8"/><text class="sc" x="425" y="168">keyword-only</text><text class="cc" x="425" y="188">retries</text><text class="cc" x="425" y="206">3 (default)</text>
+  <rect class="vk" x="530" y="152" width="170" height="62" rx="8"/><text class="sc" x="615" y="168">var-keyword</text><text class="cc" x="615" y="188">headers</text><text class="cc" x="615" y="206">{'to': 'cc'}</text>
+
+  <!-- 1 vị trí -->
+  <path class="ln" d="M105,104 L105,150" marker-end="url(#a)"/>
+  <path class="ln" d="M255,104 L255,150" marker-end="url(#a)"/>
+  <circle class="n" cx="82" cy="128" r="9"/><text class="nt" x="82" y="132">1</text>
+  <!-- 2 keyword -->
+  <path class="lo" d="M572,104 L552,128 L150,128 L132,148" marker-end="url(#o)"/>
+  <text class="c" x="128" y="146" style="fill:#b91c1c;font-weight:700">✕</text>
+  <text class="s" x="330" y="122">ô to không nhận theo tên</text>
+  <path class="ln" d="M615,104 L615,150" marker-end="url(#a)"/>
+  <circle class="n" cx="640" cy="128" r="9"/><text class="nt" x="640" y="132">2</text>
+  <!-- 3 default -->
+  <circle class="n" cx="354" cy="152" r="9"/><text class="nt" x="354" y="156">3</text>
+  <!-- 4 kết quả -->
+  <path class="ln" d="M375,214 L375,232" marker-end="url(#a)"/>
+  <rect class="pk" x="160" y="234" width="430" height="34" rx="8"/>
+  <text class="cc" x="375" y="256">('a@x', 'hi', 3, {'to': 'cc'})</text>
+  <circle class="n" cx="160" cy="234" r="9"/><text class="nt" x="160" y="238">4</text>
+
+  <!-- Gọi sai -->
+  <rect class="red" x="20" y="284" width="720" height="40" rx="8"/>
+  <text class="code" x="32" y="301">send("a@x", "hi", 5)</text>
+  <text class="s" x="200" y="301">→ bước 1: đối số vị trí thứ ba không có ô (retries chỉ nhận theo tên, không có *args)</text>
+  <text class="code" x="200" y="317">TypeError: send() takes 2 positional arguments but 3 were given</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="340" x2="740" y2="340" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">1</text>
+  <text class="lg" x="42" y="364">Hai đối số vị trí lấp hai ô đầu theo thứ tự; thừa mà không có *args thì TypeError.</text>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">2</text>
+  <text class="lg" x="42" y="384">Keyword to="cc" không lấp được ô to (positional-only) nên vào **headers; không có **headers thì TypeError.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">3</text>
+  <text class="lg" x="42" y="404">Ô retries còn trống nên lấy default 3, giá trị đã tính một lần lúc chạy def.</text>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">4</text>
+  <text class="lg" x="42" y="424">Không còn ô trống thiếu default, hàm chạy và trả kết quả.</text>
+</svg>

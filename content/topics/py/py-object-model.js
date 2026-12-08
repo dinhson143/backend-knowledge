@@ -15,6 +15,13 @@ BK.topic({
     idea: "Trước mỗi phép gán hỏi: tên trỏ object nào, object đó mutable không; muốn tách thì tạo object mới.",
     tradeoff: "Copy tốn O(n), deep copy có thể nhân bản cả connection; immutable an toàn nhưng mỗi lần sửa tạo object mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-object-model-rebind-mutate.svg",
+      caption: "Bốn dòng `x = [1]`, `y = x`, `x += [2]`, `x = x + [2]`: gán chỉ đổi mũi tên từ tên tới object, `+=` sửa list dùng chung tại chỗ, còn `x + [2]` tạo list mới nên y giữ `[1, 2]`.",
+      source: "https://docs.python.org/3/reference/executionmodel.html",
+    },
+  ],
   table: {
     head: ["Thao tác", "Ví dụ chạy được", "Điều thật sự xảy ra"],
     rows: [
@@ -65,6 +72,29 @@ BK.topic({
     "**Copy tuple trả lại chính nó** — `copy.copy(t) is t` → `True`, O(1); copy list, dict, set là O(n) (https://docs.python.org/3/builtins/time-complexity.html).",
   ],
   sections: [
+    {
+      title: "Bốn dòng: gắn tên, mutate, rebind",
+      intro: "Chạy lần lượt `x = [1]; y = x; x += [2]; x = x + [2]; print(x, y)` → `[1, 2, 2] [1, 2]`.",
+      flow: true,
+      points: [
+        {
+          t: "**`x = [1]`** tạo một list rồi gắn tên `x` vào nó.",
+          why: "Gán là gắn tên vào object trong namespace hiện tại, không tạo ô nhớ chứa giá trị (https://docs.python.org/3/reference/executionmodel.html).",
+        },
+        {
+          t: "**`y = x`** gắn thêm tên vào cùng list; `x is y` → `True`.",
+          why: "Phép gán không copy object (https://docs.python.org/3/faq/programming.html). Vì vậy từ đây sửa list qua tên nào thì tên kia cũng thấy.",
+        },
+        {
+          t: "**`x += [2]`** sửa list tại chỗ; `y` cũng thành `[1, 2]`.",
+          why: "`+=` gọi `__iadd__` nếu type có, và list có nên nó sửa chính object (https://docs.python.org/3/reference/datamodel.html). Với int, str, tuple không có `__iadd__` thì `+=` tạo object mới và chỉ rebind tên.",
+        },
+        {
+          t: "**`x = x + [2]`** tạo list mới rồi gắn lại tên `x`.",
+          why: "`x + [2]` gọi `__add__` trả list mới `[1, 2, 2]`; phép gán chỉ đổi chỗ `x` trỏ tới. `y` vẫn trỏ list cũ nên giữ `[1, 2]`, và `x is y` → `False`.",
+        },
+      ],
+    },
     {
       title: "Bảng mutable / immutable hay gặp",
       table: {

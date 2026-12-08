@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Decode ở biên vào, str bên trong, encode ở biên ra. Ví dụ: Việt mã hoá UTF-8 thành 6 byte 56 69 E1 BB 87 74, trong đó ệ chiếm 3 byte; recv cắt sau byte thứ 3 nên chunk đầu decode() ném UnicodeDecodeError unexpected end of data 2 3; incremental decoder trả Vi và giữ byte E1, chunk sau trả ệt; ghi ra thì encode với encoding ghi rõ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .byt { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.1; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Python không tự đổi giữa str và bytes. Đổi đúng hai lần, ở hai biên, với encoding ghi rõ.</text>
+
+  <!-- Hàng biên -->
+  <rect class="box" x="20" y="48" width="120" height="84" rx="8"/>
+  <text class="hc" x="80" y="70">Socket, file</text>
+  <text class="cc" x="80" y="92">bytes</text>
+  <text class="sc" x="80" y="112">recv() theo chunk</text>
+  <rect class="ext" x="170" y="48" width="120" height="84" rx="8"/>
+  <text class="hc" x="230" y="70">Biên vào</text>
+  <text class="sc" x="230" y="92">decode sớm nhất</text>
+  <text class="sc" x="230" y="110">bytes → str</text>
+  <rect class="srv" x="320" y="48" width="120" height="84" rx="8"/>
+  <text class="hc" x="380" y="70">Bên trong app</text>
+  <text class="sc" x="380" y="92">chỉ dùng str</text>
+  <text class="sc" x="380" y="110">len("Việt") là 4</text>
+  <rect class="ext" x="470" y="48" width="120" height="84" rx="8"/>
+  <text class="hc" x="530" y="70">Biên ra</text>
+  <text class="sc" x="530" y="92">encode muộn nhất</text>
+  <text class="sc" x="530" y="110">str → bytes</text>
+  <rect class="box" x="620" y="48" width="120" height="84" rx="8"/>
+  <text class="hc" x="680" y="70">File, socket</text>
+  <text class="cc" x="680" y="92">bytes</text>
+  <text class="sc" x="680" y="112">encoding="utf-8"</text>
+  <path class="ln" d="M140,90 L168,90" marker-end="url(#a)"/>
+  <path class="ln" d="M290,90 L318,90" marker-end="url(#a)"/>
+  <path class="ln" d="M440,90 L468,90" marker-end="url(#a)"/>
+  <path class="ln" d="M590,90 L618,90" marker-end="url(#a)"/>
+  <circle class="n" cx="154" cy="76" r="9"/><text class="nt" x="154" y="80">1</text>
+  <circle class="n" cx="170" cy="48" r="9"/><text class="nt" x="170" y="52">2</text>
+  <circle class="n" cx="320" cy="48" r="9"/><text class="nt" x="320" y="52">3</text>
+  <circle class="n" cx="470" cy="48" r="9"/><text class="nt" x="470" y="52">4</text>
+
+  <!-- Chi tiết chunk -->
+  <rect class="grp" x="20" y="150" width="720" height="166" rx="10"/>
+  <text class="hl" x="32" y="170">Bước 1–2 trên ví dụ: "Việt".encode() là 6 byte; recv cắt sau byte thứ 3, giữa chữ ệ</text>
+  <text class="c" x="57" y="196">V</text>
+  <text class="c" x="101" y="196">i</text>
+  <text class="c" x="189" y="196">ệ (3 byte)</text>
+  <text class="c" x="277" y="196">t</text>
+  <path d="M126,202 L126,206 L252,206 L252,202" stroke="#64748b" fill="none"/>
+  <rect class="byt" x="36" y="212" width="42" height="30"/><text class="cc" x="57" y="232">56</text>
+  <rect class="byt" x="80" y="212" width="42" height="30"/><text class="cc" x="101" y="232">69</text>
+  <rect class="byt" x="124" y="212" width="42" height="30"/><text class="cc" x="145" y="232">E1</text>
+  <rect class="byt" x="168" y="212" width="42" height="30"/><text class="cc" x="189" y="232">BB</text>
+  <rect class="byt" x="212" y="212" width="42" height="30"/><text class="cc" x="233" y="232">87</text>
+  <rect class="byt" x="256" y="212" width="42" height="30"/><text class="cc" x="277" y="232">74</text>
+  <path d="M167,204 L167,262" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text class="s" x="101" y="262" style="text-anchor:middle">chunk 1</text>
+  <text class="s" x="233" y="262" style="text-anchor:middle">chunk 2</text>
+  <text class="s" x="36" y="290">Mỗi lần recv(bufsize) chỉ giới hạn số byte</text>
+  <text class="s" x="36" y="306">tối đa, không biết ranh giới ký tự.</text>
+
+  <rect class="red" x="330" y="186" width="398" height="54" rx="8"/>
+  <text class="code" x="342" y="206">chunks[0].decode()</text>
+  <text class="s" x="342" y="226">UnicodeDecodeError: unexpected end of data, start 2, end 3</text>
+  <rect class="srv" x="330" y="250" width="398" height="56" rx="8"/>
+  <text class="code" x="342" y="270">codecs.getincrementaldecoder("utf-8")()</text>
+  <text class="s" x="342" y="290">chunk 1 → 'Vi' và giữ E1 chờ; chunk 2 → 'ệt'</text>
+  <path class="ln" d="M300,226 L328,214" marker-end="url(#a)"/>
+  <path class="ln" d="M300,236 L328,276" marker-end="url(#a)"/>
+
+  <!-- Bẫy -->
+  <text class="code" x="20" y="340">"id=" + data</text>
+  <text class="s" x="120" y="340">→ TypeError: không có decode ngầm.</text>
+  <text class="code" x="400" y="340">f"user={data}"</text>
+  <text class="s" x="520" y="340">→ user=b'Vi\xe1...': không decode.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="358" x2="740" y2="358" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">Byte đến theo chunk tuỳ ý từ socket hay file mở "rb"; một chunk có thể cắt giữa ký tự nhiều byte.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Decode ở biên vào bằng incremental decoder, hoặc sau khi tách xong message; ghi rõ encoding.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text>
+  <text class="lg" x="42" y="430">Bên trong chỉ có str: len, slice, so sánh đều tính theo code point.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">4</text>
+  <text class="lg" x="42" y="454">Encode ở biên ra với encoding= ghi rõ, không dựa vào encoding mặc định của máy.</text>
+</svg>

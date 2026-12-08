@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ clone tới chạy được: repo chứa devcontainer.json, compose.yaml, Makefile và seed; editor build dev container; make dev chạy docker compose up --wait và chờ db postgres:17 healthy qua pg_isready; seed trong docker-entrypoint-initdb.d chỉ chạy khi volume db-data rỗng; app đọc địa chỉ db từ biến môi trường; docker compose down -v xoá volume để dựng lại sạch</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .bad { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Clone repo, chạy một lệnh. Mọi thứ máy dev cần đều là file trong repo, review như code.</text>
+
+  <!-- Repo -->
+  <rect class="grp" x="20" y="44" width="214" height="252" rx="12"/>
+  <text class="hl" x="32" y="66">Repo (git)</text>
+  <rect class="box" x="32" y="80" width="190" height="40" rx="6"/>
+  <text class="code" x="42" y="97">.devcontainer/</text>
+  <text class="code" x="42" y="112">  devcontainer.json</text>
+  <rect class="box" x="32" y="130" width="190" height="26" rx="6"/>
+  <text class="code" x="42" y="147">compose.yaml</text>
+  <rect class="box" x="32" y="166" width="190" height="26" rx="6"/>
+  <text class="code" x="42" y="183">Makefile: make dev</text>
+  <rect class="box" x="32" y="248" width="190" height="26" rx="6"/>
+  <text class="code" x="42" y="265">seed/001-seed.sql</text>
+  <text class="s" x="32" y="222">seed nhỏ, giả, tất định;</text>
+  <text class="s" x="32" y="238">không chép từ production</text>
+
+  <!-- Máy dev -->
+  <rect class="grp" x="258" y="44" width="482" height="252" rx="12"/>
+  <text class="hl" x="270" y="66">Máy dev (Docker)</text>
+
+  <rect class="app" x="276" y="80" width="190" height="124" rx="8"/>
+  <text class="hc" x="371" y="102">Dev container</text>
+  <text class="sc" x="371" y="122">app + toolchain đúng bản</text>
+  <text class="sc" x="371" y="140">features: thêm CLI</text>
+  <text class="sc" x="371" y="164">địa chỉ db đọc từ</text>
+  <text class="sc" x="371" y="180">biến môi trường</text>
+
+  <rect class="srv" x="540" y="80" width="186" height="124" rx="8"/>
+  <text class="hc" x="633" y="102">db: postgres:17</text>
+  <text class="sc" x="633" y="122">healthcheck:</text>
+  <text class="cc" x="633" y="138">pg_isready</text>
+  <text class="sc" x="633" y="160">cổng host 55432</text>
+  <text class="sc" x="633" y="176">(lệch 5432 có sẵn)</text>
+
+  <rect class="ext" x="620" y="232" width="106" height="44" rx="8"/>
+  <text class="c" x="673" y="252">volume</text>
+  <text class="cc" x="673" y="268">db-data</text>
+  <path class="ln" d="M673,204 L673,230" marker-end="url(#a)"/>
+
+  <!-- 1 repo → dev container -->
+  <path class="ln" d="M222,100 L274,100" marker-end="url(#a)"/>
+  <circle class="n" cx="248" cy="88" r="9"/><text class="nt" x="248" y="92">1</text>
+  <!-- 2 compose up wait -->
+  <path class="ln" d="M466,104 L538,104" marker-end="url(#a)"/>
+  <text class="s" x="472" y="96">up --wait</text>
+  <circle class="n" cx="502" cy="120" r="9"/><text class="nt" x="502" y="124">2</text>
+  <!-- 4 app → db -->
+  <path class="ln" d="M466,176 L538,176" marker-end="url(#a)"/>
+  <text class="s" x="478" y="168">SQL</text>
+  <circle class="n" cx="502" cy="192" r="9"/><text class="nt" x="502" y="196">4</text>
+  <!-- 3 seed → db -->
+  <path class="ln" d="M222,261 L580,261 L580,206" marker-end="url(#a)"/>
+  <text class="s" x="270" y="280">mount vào /docker-entrypoint-initdb.d</text>
+  <circle class="n" cx="252" cy="261" r="9"/><text class="nt" x="252" y="265">3</text>
+  <!-- 5 down -v -->
+  <rect x="620" y="232" width="106" height="44" rx="8" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text class="s" x="566" y="226" style="text-anchor:end;fill:#dc2626">down -v: xoá volume,</text>
+  <text class="s" x="566" y="241" style="text-anchor:end;fill:#dc2626">dựng lại sạch</text>
+  <circle class="n" cx="606" cy="282" r="9"/><text class="nt" x="606" y="286">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="318" x2="740" y2="318" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="338" r="8"/><text class="nt" x="28" y="342">1</text>
+  <text class="lg" x="42" y="342">Editor build dev container theo devcontainer.json: cùng phiên bản ngôn ngữ và công cụ trên mọi máy.</text>
+  <circle class="n" cx="28" cy="358" r="8"/><text class="nt" x="28" y="362">2</text>
+  <text class="lg" x="42" y="362">make dev chạy docker compose up --wait: chờ db healthy chứ không chỉ running.</text>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">3</text>
+  <text class="lg" x="42" y="382">Nạp schema và seed; init script của image Postgres chỉ chạy khi thư mục dữ liệu rỗng.</text>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">4</text>
+  <text class="lg" x="42" y="402">App và test chạy, đọc địa chỉ db từ biến môi trường; cùng code chạy ở dev, CI, production.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">5</text>
+  <text class="lg" x="42" y="422">Hỏng thì docker compose down -v: xoá volume, dựng lại từ đầu, seed chạy lại.</text>
+</svg>

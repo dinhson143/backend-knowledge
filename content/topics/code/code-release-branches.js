@@ -14,6 +14,13 @@ BK.topic({
     idea: "Sửa và test trên trunk, rồi cherry-pick bản sửa sang từng release branch còn hỗ trợ.",
     tradeoff: "Mỗi release branch còn hỗ trợ là thêm một lượt cherry-pick, giải conflict và chạy CI.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-release-branches-backport.svg",
+      caption: "Backport một bản sửa: commit F nằm trên main trước, được cherry-pick -x sang release-1.0 thành commit mới, qua CI của nhánh đó rồi gắn tag v1.0.1; release branch không merge ngược về main.",
+      source: "https://trunkbaseddevelopment.com/branch-for-release/",
+    },
+  ],
   table: {
     head: ["Cách tổ chức nhánh", "Sửa lỗi bản đang chạy", "Hợp khi"],
     rows: [

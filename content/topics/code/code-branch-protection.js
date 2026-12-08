@@ -14,6 +14,13 @@ BK.topic({
     idea: "Kiểm mỗi PR trên đúng trạng thái main sắp có rồi mới merge, lần lượt theo hàng đợi.",
     tradeoff: "PR chờ lâu hơn và CI chạy thêm; một check flaky trong hàng đợi đá PR đúng ra và làm các nhóm sau build lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-branch-protection-merge-queue.svg",
+      caption: "Merge queue với ba PR: mỗi nhánh tạm gộp main mới nhất với các PR xếp trước; #1 xanh vào main, #2 đỏ rời hàng, nhánh tạm của #3 được dựng lại không có #2 rồi mới merge.",
+      source: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+    },
+  ],
   table: {
     head: ["Luật", "Chặn gì", "Lưu ý"],
     rows: [

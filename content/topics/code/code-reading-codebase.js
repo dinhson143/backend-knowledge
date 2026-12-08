@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đọc theo câu hỏi: request này đi đâu, dòng này vì sao tồn tại, file nào đổi liên tục.",
     tradeoff: "Hiểu sâu một lát cắt nhưng còn mù phần khác, nên phải ghi lại chỗ chưa biết và hỏi người cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-reading-codebase-trace.svg",
+      caption: "Bảy bước nắm codebase lạ trên ví dụ POST /orders: chạy local, bản đồ thô, hotspot, lần theo request từ route tới Postgres và queue, đọc test, hỏi git vì sao, PR nhỏ đầu tiên.",
+      source: "https://codescene.io/docs/guides/technical/hotspots.html",
+    },
+  ],
   sections: [
     {
       title: "Bảy bước nắm một codebase",

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Backport một bản sửa: commit sửa lỗi nằm trên main trước, qua CI; được chọn backport theo tiêu chí; cherry-pick -x sang release-1.0 thành commit mới có dòng cherry picked from; CI của release-1.0 qua thì gắn tag v1.0.1; release branch không merge ngược về main, và chỉ bị xoá sau khi đã có tag</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lane { stroke: #94a3b8; stroke-width: 3; fill: none; }
+      .cp { stroke: #d97706; stroke-width: 1.8; fill: none; stroke-dasharray: 6 3; }
+      .bad { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+      .cm { fill: #ffffff; stroke: #64748b; stroke-width: 2; }
+      .fix { fill: #e4f5ef; stroke: #14a37f; stroke-width: 2.2; }
+      .pick { fill: #fff7e6; stroke: #d97706; stroke-width: 2.2; }
+      .tag { fill: #eef4ff; stroke: #3b7ff5; stroke-width: 1.2; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Sửa trên trunk trước, rồi chép sang release branch. Không có bước "nhớ đưa về trunk" để quên.</text>
+
+  <!-- Làn main -->
+  <text class="hl" x="20" y="104">main</text>
+  <path class="lane" d="M70,100 L716,100" marker-end="url(#a)"/>
+  <!-- Làn release-1.0 -->
+  <text class="hl" x="20" y="232">release-1.0</text>
+  <path class="lane" d="M110,100 C110,180 150,228 190,228 L640,228"/>
+
+  <!-- commit trên main -->
+  <circle class="cm" cx="110" cy="100" r="9"/>
+  <rect class="tag" x="84" y="58" width="52" height="22" rx="5"/><text class="c" x="110" y="74">v1.0</text>
+  <circle class="cm" cx="220" cy="100" r="9"/>
+  <text class="sc" x="220" y="84">tính năng mới</text>
+  <circle class="fix" cx="340" cy="100" r="11"/>
+  <text class="c" x="340" y="74">F: Sửa lỗi tính tổng</text>
+  <text class="sc" x="334" y="128" style="text-anchor:end">kèm test · CI main qua</text>
+  <circle class="cm" cx="480" cy="100" r="9"/>
+  <circle class="cm" cx="600" cy="100" r="9"/>
+  <text class="sc" x="540" y="128">main vẫn nhận code</text>
+  <circle class="n" cx="340" cy="48" r="9"/><text class="nt" x="340" y="52">1</text>
+
+  <!-- quyết định backport -->
+  <rect class="ext" x="372" y="138" width="236" height="44" rx="8"/>
+  <text class="c" x="490" y="156">Backport? Theo tiêu chí viết sẵn</text>
+  <text class="sc" x="490" y="173">bảo mật · regression · mất dữ liệu</text>
+  <circle class="n" cx="372" cy="138" r="9"/><text class="nt" x="372" y="142">2</text>
+
+  <!-- cherry-pick -->
+  <path class="cp" d="M346,111 C352,170 330,200 344,218" marker-end="url(#o)"/>
+  <text class="s" x="170" y="182" style="fill:#b45f00">git cherry-pick -x F</text>
+  <circle class="n" cx="320" cy="178" r="9"/><text class="nt" x="320" y="182">3</text>
+
+  <!-- commit F' trên release -->
+  <circle class="cm" cx="230" cy="228" r="9"/>
+  <text class="sc" x="230" y="256">bản đã cắt</text>
+  <circle class="pick" cx="350" cy="228" r="11"/>
+  <text class="c" x="350" y="260">F′ (commit mới, SHA khác)</text>
+  <text class="code" x="252" y="280">(cherry picked from commit F)</text>
+
+  <!-- CI + tag v1.0.1 -->
+  <circle class="cm" cx="500" cy="228" r="9"/>
+  <rect class="srv" x="434" y="248" width="132" height="40" rx="8"/>
+  <text class="c" x="500" y="265">CI của release-1.0</text>
+  <text class="sc" x="500" y="281">code nền khác main</text>
+  <rect class="tag" x="468" y="192" width="64" height="22" rx="5"/><text class="c" x="500" y="208">v1.0.1</text>
+  <circle class="n" cx="452" cy="203" r="9"/><text class="nt" x="452" y="207">4</text>
+
+  <!-- xoá nhánh -->
+  <text class="c" x="652" y="233">✕</text>
+  <text class="sc" x="664" y="256">bản 1.0 thôi chạy:</text>
+  <text class="sc" x="664" y="272">xoá nhánh, tag giữ</text>
+  <circle class="n" cx="680" cy="228" r="9"/><text class="nt" x="680" y="232">5</text>
+
+  <!-- cấm merge ngược -->
+  <path class="bad" d="M624,218 L624,112"/>
+  <text class="c" x="624" y="196" style="fill:#dc2626">✕</text>
+  <text class="s" x="632" y="150" style="fill:#dc2626">không merge</text>
+  <text class="s" x="632" y="166" style="fill:#dc2626">ngược về main</text>
+
+  <text class="s" x="20" y="312">Kiểm đã backport chưa: <tspan class="code">git cherry -v release-1.0 main</tspan> in <tspan class="code">-</tspan> là đã có (so theo diff, không theo SHA), <tspan class="code">+</tspan> là chưa.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">1</text>
+  <text class="lg" x="42" y="354">Tái hiện và sửa trên main kèm test; chờ CI của main qua. Mọi bản phát hành sau đều có bản sửa.</text>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">2</text>
+  <text class="lg" x="42" y="374">Quyết định backport theo tiêu chí viết sẵn (Kubernetes: bảo mật, regression, mất dữ liệu, crash).</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">3</text>
+  <text class="lg" x="42" y="394">Cherry-pick với -x sang từng release branch còn hỗ trợ, mỗi nhánh một PR.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">4</text>
+  <text class="lg" x="42" y="414">Chạy CI của release branch rồi phát bản patch: SemVer tăng PATCH, 1.0.0 thành 1.0.1.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">5</text>
+  <text class="lg" x="42" y="434">Gắn tag trước, xoá nhánh sau khi bản đó thôi chạy; nhánh tạo lại được từ tag.</text>
+</svg>

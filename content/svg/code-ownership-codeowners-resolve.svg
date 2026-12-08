@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">GitHub chọn người duyệt bằng CODEOWNERS: PR vào main thì đọc CODEOWNERS trên base branch main; mỗi file đổi lấy pattern khớp sau cùng: payments/charge.py thuộc @org/payments, web/app.js thuộc @org/platform, payments/docs/README.md không có owner; GitHub mời team, team tự gán thành viên; khi bật Require review from Code Owners, code có owner phải được owner đó duyệt rồi mới merge</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Ví dụ: một PR vào main đổi ba file. Mỗi file tra CODEOWNERS của main; pattern khớp sau cùng thắng.</text>
+
+  <!-- PR -->
+  <rect class="app" x="20" y="48" width="200" height="104" rx="8"/>
+  <text class="hc" x="120" y="68">PR → base: main</text>
+  <text class="code" x="32" y="92">payments/charge.py</text>
+  <text class="code" x="32" y="112">payments/docs/README.md</text>
+  <text class="code" x="32" y="132">web/app.js</text>
+
+  <!-- CODEOWNERS -->
+  <rect class="grp" x="250" y="48" width="252" height="104" rx="8"/>
+  <text class="hl" x="262" y="66">.github/CODEOWNERS (trên main)</text>
+  <text class="code" x="262" y="88">*</text><text class="code" x="378" y="88">@org/platform</text>
+  <text class="code" x="262" y="108">/payments/</text><text class="code" x="378" y="108">@org/payments</text>
+  <text class="code" x="262" y="128">/payments/docs/</text><text class="s" x="378" y="128">(không owner)</text>
+  <text class="s" x="262" y="146">dòng sau thắng dòng trước</text>
+  <path class="ln" d="M220,100 L248,100" marker-end="url(#a)"/>
+  <circle class="n" cx="234" cy="86" r="9"/><text class="nt" x="234" y="90">1</text>
+
+  <!-- Kết quả theo file -->
+  <rect class="box" x="532" y="48" width="208" height="104" rx="8"/>
+  <text class="hl" x="544" y="66">Owner theo từng file</text>
+  <text class="code" x="544" y="88">charge.py → @org/payments</text>
+  <text class="code" x="544" y="108">README.md → không owner</text>
+  <text class="code" x="544" y="128">app.js → @org/platform</text>
+  <path class="ln" d="M502,100 L530,100" marker-end="url(#a)"/>
+  <circle class="n" cx="516" cy="86" r="9"/><text class="nt" x="516" y="90">2</text>
+
+  <!-- Mời team -->
+  <path class="ln" d="M636,152 L636,180" marker-end="url(#a)"/>
+  <rect class="srv" x="452" y="182" width="288" height="78" rx="8"/>
+  <text class="hc" x="596" y="202">Mời team duyệt</text>
+  <text class="sc" x="596" y="222">team tự gán thành viên:</text>
+  <text class="sc" x="596" y="240">round robin hoặc load balance</text>
+  <circle class="n" cx="452" cy="182" r="9"/><text class="nt" x="452" y="186">3</text>
+
+  <!-- Branch protection -->
+  <path class="ln" d="M452,222 L414,222" marker-end="url(#a)"/>
+  <rect class="ext" x="20" y="182" width="392" height="78" rx="8"/>
+  <text class="hc" x="216" y="202">Require review from Code Owners</text>
+  <text class="sc" x="216" y="222">code có owner phải được owner đó duyệt</text>
+  <text class="sc" x="216" y="240">README.md không owner: ai có quyền write cũng approve được</text>
+  <circle class="n" cx="20" cy="182" r="9"/><text class="nt" x="20" y="186">4</text>
+
+  <path class="ln" d="M216,260 L216,282" marker-end="url(#a)"/>
+  <rect class="srv" x="140" y="284" width="152" height="32" rx="16"/>
+  <text class="c" x="216" y="305">Merge vào main</text>
+  <circle class="n" cx="140" cy="284" r="9"/><text class="nt" x="140" y="288">5</text>
+  <text class="s" x="310" y="298">PR sửa CODEOWNERS chỉ có hiệu lực</text>
+  <text class="s" x="310" y="314">sau khi đã merge vào base branch.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="334" x2="740" y2="334" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="354" r="8"/><text class="nt" x="28" y="358">1</text>
+  <text class="lg" x="42" y="358">GitHub đọc CODEOWNERS trên base branch, tìm theo thứ tự .github/, gốc, docs/ và dùng file đầu tiên.</text>
+  <circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">2</text>
+  <text class="lg" x="42" y="378">Mỗi file đổi lấy pattern khớp sau cùng; pattern không ghi owner miễn thư mục đó khỏi owner cha.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">3</text>
+  <text class="lg" x="42" y="398">Owner là team: team được mời có thể tự gán vài thành viên thay vì cả team.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">4</text>
+  <text class="lg" x="42" y="418">Bật luật này trong branch protection thì code có owner phải có approval của owner đó.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">5</text>
+  <text class="lg" x="42" y="438">Đủ approval và check thì merge.</text>
+</svg>

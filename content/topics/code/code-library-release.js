@@ -14,6 +14,13 @@ BK.topic({
     idea: "Commit quyết định số version, CI so API với tag trước, API cũ chỉ bị xoá sau một giai đoạn cảnh báo.",
     tradeoff: "Giữ API cũ song song và hỗ trợ nhiều bản MAJOR cùng lúc tốn công bảo trì.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-library-release-pipeline.svg",
+      caption: "Năm bước từ commit tới registry (commit khai loại, CI so API, Release PR, merge gắn tag, job publish) và lộ trình deprecation send_mail từ bản MINOR 2.4.0 tới bản MAJOR 3.0.0.",
+      source: "https://github.com/googleapis/release-please",
+    },
+  ],
   sections: [
     {
       title: "Một bản phát hành đi qua pipeline",

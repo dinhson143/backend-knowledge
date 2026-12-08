@@ -15,6 +15,13 @@ BK.topic({
     idea: "Duyệt file từng dòng và nối các bước thành pipeline generator, RAM chỉ chứa vài dòng.",
     tradeoff: "Generator chỉ duyệt một lần, không `len()`, không index, lỗi chỉ lộ khi tiêu thụ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-iterators-generators-lifecycle.svg",
+      caption: "Vòng đời generator `gen()`: gọi hàm chỉ tạo object (GEN_CREATED), mỗi `next()` chạy tới `yield` kế tiếp rồi dừng giữ local (GEN_SUSPENDED), hết thân thì ném `StopIteration` (GEN_CLOSED).",
+      source: "https://docs.python.org/3/library/inspect.html#inspect.getgeneratorstate",
+    },
+  ],
   table: {
     head: ["Khái niệm", "Ví dụ chạy được", "Kết quả"],
     rows: [
@@ -63,6 +70,29 @@ BK.topic({
     "**`send()` đẩy giá trị vào** — `x = yield total`, phải `next()` một lần trước; `a.send(5), a.send(3)` → `5 8`. Đây là nền lịch sử của `asyncio` (https://peps.python.org/pep-0342/).",
   ],
   sections: [
+    {
+      title: "Một generator chạy từng nhịp",
+      intro: "Bốn bước theo đúng số trong hình, với `gen()` gồm `print(\"start\"); yield 1; print(\"mid\"); yield 2`.",
+      flow: true,
+      points: [
+        {
+          t: "**`g = gen()` chỉ tạo object** — thân hàm chưa chạy dòng nào.",
+          why: "Gọi hàm có `yield` trả generator object (https://peps.python.org/pep-0255/). `inspect.getgeneratorstate(g)` lúc này là `GEN_CREATED`, nên lỗi kiểm tham số trong thân chỉ lộ khi bắt đầu duyệt.",
+        },
+        {
+          t: "**`next(g)` chạy tới `yield 1`** — in `start`, trả 1 rồi dừng.",
+          why: "Generator dừng ngay tại `yield`, giữ biến local và vị trí dòng; trạng thái thành `GEN_SUSPENDED` (https://docs.python.org/3/library/inspect.html#inspect.getgeneratorstate). Vì dừng sau mỗi phần tử nên RAM chỉ chứa trạng thái vòng lặp.",
+        },
+        {
+          t: "**`next(g)` chạy tiếp từ sau `yield`** — in `mid`, trả 2.",
+          why: "Không chạy lại từ đầu vì frame đã được giữ; đây là chỗ generator khác hàm thường (https://peps.python.org/pep-0255/).",
+        },
+        {
+          t: "**Hết thân thì ném `StopIteration`** — trạng thái thành `GEN_CLOSED`.",
+          why: "Vòng `for` bắt `StopIteration` để dừng. Generator đã đóng không chạy lại được, nên duyệt lần hai ra rỗng; muốn kết thúc sớm thì `return`, đừng `raise StopIteration` (https://peps.python.org/pep-0479/).",
+        },
+      ],
+    },
     {
       title: "itertools và built-in lazy hay dùng",
       table: {

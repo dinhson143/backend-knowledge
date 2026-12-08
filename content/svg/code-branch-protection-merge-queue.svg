@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Merge queue với ba PR: PR #1, #2, #3 vào hàng theo thứ tự; queue dựng nhánh tạm main/pr-1 gồm main và #1, main/pr-2 gồm main, #1, #2, main/pr-3 gồm main, #1, #2, #3; required check chạy trên mỗi nhánh tạm qua sự kiện merge_group; main/pr-1 xanh nên #1 vào main; main/pr-2 đỏ nên #2 rời hàng, main/pr-3 bị dựng lại thành main, #1, #3, xanh thì #3 vào main</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .red { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .gry { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .mn { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .gl { stroke: #14a37f; stroke-width: 1.6; fill: none; }
+      .rl { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Mỗi PR được test trên đúng trạng thái main sắp có: main mới nhất cộng các PR xếp trước nó.</text>
+
+  <!-- Queue -->
+  <rect class="grp" x="20" y="48" width="136" height="152" rx="10"/>
+  <text class="hl" x="32" y="68">Queue (FIFO)</text>
+  <rect class="app" x="32" y="80" width="112" height="28" rx="6"/><text class="c" x="88" y="98">PR #1</text>
+  <rect class="app" x="32" y="120" width="112" height="28" rx="6"/><text class="c" x="88" y="138">PR #2</text>
+  <rect class="app" x="32" y="160" width="112" height="28" rx="6"/><text class="c" x="88" y="178">PR #3</text>
+  <circle class="n" cx="20" cy="48" r="9"/><text class="nt" x="20" y="52">1</text>
+
+  <!-- Nhánh tạm -->
+  <text class="hl" x="178" y="68">Nhánh tạm (merge_group)</text>
+  <circle class="n" cx="168" cy="64" r="9"/><text class="nt" x="168" y="68">2</text>
+  <text class="code" x="178" y="98">main/pr-1</text>
+  <rect class="mn" x="260" y="82" width="56" height="24" rx="4"/><text class="c" x="288" y="98">main</text>
+  <rect class="app" x="318" y="82" width="40" height="24" rx="4"/><text class="c" x="338" y="98">#1</text>
+
+  <text class="code" x="178" y="138">main/pr-2</text>
+  <rect class="mn" x="260" y="122" width="56" height="24" rx="4"/><text class="c" x="288" y="138">main</text>
+  <rect class="app" x="318" y="122" width="40" height="24" rx="4"/><text class="c" x="338" y="138">#1</text>
+  <rect class="app" x="360" y="122" width="40" height="24" rx="4"/><text class="c" x="380" y="138">#2</text>
+
+  <text class="code" x="178" y="178">main/pr-3</text>
+  <rect class="mn" x="260" y="162" width="56" height="24" rx="4"/><text class="c" x="288" y="178">main</text>
+  <rect class="app" x="318" y="162" width="40" height="24" rx="4"/><text class="c" x="338" y="178">#1</text>
+  <rect class="app" x="360" y="162" width="40" height="24" rx="4"/><text class="c" x="380" y="178">#2</text>
+  <rect class="app" x="402" y="162" width="40" height="24" rx="4"/><text class="c" x="422" y="178">#3</text>
+
+  <!-- Check -->
+  <text class="hl" x="470" y="68">Required check</text>
+  <circle class="n" cx="460" cy="64" r="9"/><text class="nt" x="460" y="68">3</text>
+  <rect class="srv" x="470" y="82" width="96" height="24" rx="12"/><text class="c" x="518" y="98">✓ xanh</text>
+  <rect class="red" x="470" y="122" width="96" height="24" rx="12"/><text class="c" x="518" y="138">✗ đỏ</text>
+  <rect class="gry" x="470" y="162" width="96" height="24" rx="12"/><text class="c" x="518" y="178">huỷ</text>
+  <path class="ln" d="M444,94 L468,94" marker-end="url(#a)"/>
+  <path class="ln" d="M444,134 L468,134" marker-end="url(#a)"/>
+  <path class="ln" d="M444,174 L468,174" marker-end="url(#a)"/>
+
+  <!-- main -->
+  <rect class="srv" x="618" y="48" width="122" height="236" rx="10"/>
+  <text class="hc" x="679" y="70">main</text>
+  <rect class="app" x="636" y="82" width="86" height="24" rx="5"/><text class="c" x="679" y="98">+ #1</text>
+  <rect class="app" x="636" y="246" width="86" height="24" rx="5"/><text class="c" x="679" y="262">+ #3</text>
+  <path class="gl" d="M566,94 L634,94" marker-end="url(#a)"/>
+  <circle class="n" cx="598" cy="80" r="9"/><text class="nt" x="598" y="84">4</text>
+
+  <!-- PR #2 rời hàng -->
+  <path class="rl" d="M566,134 L592,134 L592,206"/>
+  <rect class="red" x="384" y="206" width="216" height="24" rx="6"/>
+  <text class="c" x="492" y="222">PR #2 rời hàng, timeline ghi lý do</text>
+
+  <!-- dựng lại -->
+  <line x1="170" y1="238" x2="600" y2="238" stroke="#e2e8f0"/>
+  <text class="code" x="178" y="262">main/pr-3</text>
+  <text class="s" x="178" y="278">dựng lại</text>
+  <rect class="mn" x="260" y="246" width="56" height="24" rx="4"/><text class="c" x="288" y="262">main</text>
+  <rect class="app" x="318" y="246" width="40" height="24" rx="4"/><text class="c" x="338" y="262">#1</text>
+  <rect class="app" x="360" y="246" width="40" height="24" rx="4"/><text class="c" x="380" y="262">#3</text>
+  <path class="ln" d="M402,258 L468,258" marker-end="url(#a)"/>
+  <rect class="srv" x="470" y="246" width="96" height="24" rx="12"/><text class="c" x="518" y="262">✓ xanh</text>
+  <path class="gl" d="M566,258 L634,258" marker-end="url(#a)"/>
+  <circle class="n" cx="168" cy="258" r="9"/><text class="nt" x="168" y="262">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="300" x2="740" y2="300" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="320" r="8"/><text class="nt" x="28" y="324">1</text>
+  <text class="lg" x="42" y="324">PR đủ review và check trên nhánh của nó thì vào hàng, thay cho bấm merge.</text>
+  <circle class="n" cx="28" cy="340" r="8"/><text class="nt" x="28" y="344">2</text>
+  <text class="lg" x="42" y="344">Queue dựng nhánh tạm gh-readonly-queue/main/...: main mới nhất + các PR xếp trước + PR này.</text>
+  <circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">3</text>
+  <text class="lg" x="42" y="364">Required check chạy trên nhánh tạm; workflow phải nghe merge_group, thiếu thì check không bao giờ báo.</text>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">4</text>
+  <text class="lg" x="42" y="384">Check của nhóm xanh thì PR vào main theo thứ tự vào hàng.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">5</text>
+  <text class="lg" x="42" y="404">Check đỏ thì PR bị loại; nhánh tạm phía sau được dựng lại không có nó và chạy CI lại từ đầu.</text>
+</svg>

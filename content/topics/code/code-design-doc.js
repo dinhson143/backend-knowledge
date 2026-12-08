@@ -14,6 +14,13 @@ BK.topic({
     idea: "Viết 1–3 trang trước khi code, cho đồng đội và người có kinh nghiệm phản biện khi sửa còn rẻ.",
     tradeoff: "Viết và review tốn thời gian; việc đã rõ cách làm thì doc chỉ làm chậm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-design-doc-lifecycle.svg",
+      caption: "Vòng đời design doc từ lúc quyết định có cần viết tới lúc đọc lại sau một hai năm, và các trạng thái của một ADR: proposed, accepted, rồi deprecated hoặc superseded.",
+      source: "https://www.industrialempathy.com/posts/design-docs-at-google/",
+    },
+  ],
   table: {
     head: ["Mục", "Nội dung"],
     rows: [
@@ -57,6 +64,34 @@ BK.topic({
     {
       t: "**Doc là công cụ tranh luận**, không phải để xin chữ ký: nêu rõ điều chưa chắc và mời phản biện.",
       why: "Bài viết nêu ba mục đích: bắt lỗi thiết kế khi sửa còn rẻ, đạt đồng thuận trong tổ chức, lan hiểu biết của kỹ sư senior ra cả nhóm (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+    },
+  ],
+  sections: [
+    {
+      title: "Vòng đời một design doc",
+      flow: true,
+      points: [
+        {
+          t: "**Lời giải còn mơ hồ?** — nhiều hướng hoặc vấn đề phức tạp thì viết doc, còn không thì code luôn.",
+          why: "Doc chỉ có giá trị khi chứa trade-off; nếu nó chỉ là hướng dẫn cài đặt thì viết nó tốn công mà không ai phản biện được gì. Prototype chạy được cũng là lập luận cho thiết kế (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+        },
+        {
+          t: "**Viết theo cỡ dự án** — mini doc 1–3 trang cho thay đổi nhỏ, 10–20 trang cho dự án lớn.",
+          why: "Các mục chuẩn chỉ là gợi ý; phần đáng viết nhất là goals, non-goals và alternatives vì chúng cho thấy trade-off đã được cân nhắc. Thiếu non-goals thì tranh cãi phạm vi kéo dài sang lúc code (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+        },
+        {
+          t: "**Review sớm với người cộng tác gần**, nêu rõ điều chưa chắc.",
+          why: "Lỗi thiết kế bị bắt ở đây chỉ tốn công sửa doc; nếu đợi tới khi code xong mới có người xem thì phải đập code (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+        },
+        {
+          t: "**Mở cho reviewer rộng hơn** để đạt đồng thuận, rồi mới code.",
+          why: "Đạt đồng thuận trong tổ chức và lan hiểu biết của kỹ sư senior là hai trong ba mục đích của design doc. Bước này đi sau để người ở xa đọc bản đã qua vòng góp ý gần (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+        },
+        {
+          t: "**Giữ doc sống**: design đổi khi chưa ship thì cập nhật, một hai năm sau đọc lại.",
+          why: "Doc lệch với hệ thống thật thì người sau đọc sẽ hiểu sai; đọc lại sau một hai năm cho biết mình đoán đúng hay sai. Quyết định đã chốt thì ghi thành ADR, và ADR bị thay chỉ đánh dấu superseded chứ không xoá (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
+        },
+      ],
     },
   ],
   tips: [

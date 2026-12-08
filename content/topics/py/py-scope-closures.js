@@ -16,6 +16,13 @@ BK.topic({
     idea: "Lambda đọc biến `event` lúc gọi; muốn chụp giá trị thì tạo binding mới mỗi vòng.",
     tradeoff: "Late binding làm closure hữu ích, nhưng mẹo `i=i` lộ một tham số caller có thể ghi đè.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-scope-closures-legb.svg",
+      caption: "`g()` trả `v, x, len`: v thấy ở hàm bao qua cell, x ở global của module, len ở built-in; bên phải ba lambda cùng đọc một cell `i` nên ra `[2, 2, 2]`, còn `i=i` chốt giá trị lúc tạo.",
+      source: "https://docs.python.org/3/reference/executionmodel.html",
+    },
+  ],
   table: {
     head: ["Tình huống", "Ví dụ chạy được", "Kết quả"],
     rows: [
@@ -67,6 +74,35 @@ BK.topic({
       why: "Tên trong class block không lan vào method, comprehension và generator expression (https://docs.python.org/3/reference/executionmodel.html). Trong method dùng `self.cv`.",
     },
     "**Che built-in** — `list = [1]` làm `list(...)` hỏng vì L đứng trước B; ở mức module thì mọi hàm bị ảnh hưởng (https://docs.python.org/3/tutorial/classes.html).",
+  ],
+  sections: [
+    {
+      title: "Tra một tên theo LEGB",
+      intro: "Năm bước theo đúng số trong hình. `make()()` → `(2, 10, <built-in function len>)`.",
+      flow: true,
+      points: [
+        {
+          t: "**Compile chọn tên local** — tên được gán ở đâu trong hàm thì là local cả hàm.",
+          why: "Gán ở bất kỳ đâu trong block làm tên thuộc block đó cho cả hàm, nên đọc trước dòng gán ném `UnboundLocalError` thay vì đọc global (https://docs.python.org/3/reference/executionmodel.html).",
+        },
+        {
+          t: "**L: tìm trong local** của hàm đang chạy.",
+          why: "`g()` không gán `v`, `x`, `len` nên cả ba không phải local và việc tra đi tiếp ra ngoài.",
+        },
+        {
+          t: "**E: tìm trong hàm bao** qua cell, đọc giá trị lúc gọi.",
+          why: "Biến dùng chung nằm trong cell `g.__closure__[0].cell_contents`; `make()` đổi `v` thành 2 trước khi trả `g`, nên `g` đọc ra 2 (https://docs.python.org/3/reference/executionmodel.html). Đây cũng là lý do lambda trong vòng lặp ra `[2, 2, 2]`.",
+        },
+        {
+          t: "**G: tìm trong global** của module nơi hàm được định nghĩa.",
+          why: "Scope xác định theo vị trí trong code, nên hàm import sang module khác vẫn đọc global của module gốc (https://docs.python.org/3/tutorial/classes.html).",
+        },
+        {
+          t: "**B: tìm trong built-in**; không thấy thì `NameError`.",
+          why: "Built-in đứng cuối nên gán `list = [1]` ở module che mất `list()` cho mọi hàm trong module đó (https://docs.python.org/3/tutorial/classes.html).",
+        },
+      ],
+    },
   ],
   tips: [
     "Câu `[lambda: i for i in range(3)]`: nói `[2, 2, 2]`, giải thích cell và late binding, đưa hai cách sửa và nhược điểm lộ tham số của `i=i`.",

@@ -15,6 +15,13 @@ BK.topic({
     idea: "Gắn thao tác với cấu trúc: hỏi \"có chưa\" dùng `set`, hai đầu dùng `deque`, nhỏ nhất dùng `heapq`.",
     tradeoff: "`set`/`dict` tốn RAM hơn và chỉ nhận key hashable; `deque` truy cập giữa O(n).",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-builtin-types-layout.svg",
+      caption: "Cách lưu quyết định Big-O: list là mảng con trỏ nên chèn đầu phải dịch mọi phần tử, dict và set nhảy thẳng tới ô theo hash, deque là chuỗi khối nên hai đầu O(1) còn giữa O(n).",
+      source: "https://docs.python.org/3/builtins/time-complexity.html",
+    },
+  ],
   table: {
     head: ["Thao tác", "list", "dict / set", "deque"],
     rows: [

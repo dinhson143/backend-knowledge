@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt doc cạnh code nó mô tả, bắt sửa doc trong cùng PR và cho máy kiểm phần kiểm được.",
     tradeoff: "Doc thành thứ phải review và bảo trì; viết càng nhiều càng nhiều chỗ để lỗi thời.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-living-docs-lifecycle.svg",
+      caption: "Một thay đổi đưa doc đi cùng đường với code: cùng PR, cùng review, CI chạy doctest, merge có ngày review cuối; doc lâu không ai động thì owner sửa, đánh dấu lỗi thời hoặc xoá.",
+      source: "https://abseil.io/resources/swe-book/html/ch10.html",
+    },
+  ],
   table: {
     head: ["Loại doc", "Trả lời câu hỏi", "Đặt ở đâu"],
     rows: [
@@ -70,6 +77,33 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một thay đổi đi qua vòng đời doc",
+      intro: "Năm bước theo đúng số trong hình; bước 5 quay lại bước 1 khi doc cần sửa.",
+      flow: true,
+      points: [
+        {
+          t: "**Sửa doc trong cùng PR** — đổi `slugify()` thì sửa luôn docstring và README.",
+          why: "Doc sửa cùng change thì không bị bỏ lại, và đoạn doc mới giải thích cho reviewer change làm gì. Tách sang PR sau thì dễ quên, và giữa hai PR doc đã sai (https://google.github.io/styleguide/docguide/best_practices.html).",
+        },
+        {
+          t: "**Review đòi cập nhật doc** — reviewer và owner của `docs/` duyệt như duyệt code.",
+          why: "Docs-as-code cho phép chặn merge tính năng chưa có doc (https://www.writethedocs.org/guide/docs-as-code/). Không có owner thì không ai thấy mình phải giữ doc đúng; xem Code ownership & CODEOWNERS.",
+        },
+        {
+          t: "**CI kiểm phần kiểm được** — doctest chạy ví dụ, CI chạy lệnh README trỏ tới.",
+          why: "`doctest` chạy mọi ví dụ tương tác trong docstring, nên đổi hàm mà quên sửa ví dụ thì build đỏ (https://docs.python.org/3/library/doctest.html). pytest gom chúng vào test thường với `--doctest-modules` (https://docs.pytest.org/en/stable/how-to/doctest.html).",
+        },
+        {
+          t: "**Merge kèm ngày review cuối** cho doc.",
+          why: "Doc nằm trong source control nên đổi nội dung hay đổi ngày đều phải qua code review. Ngày này là mốc để hệ thống biết doc đã bao lâu không ai xem lại (https://abseil.io/resources/swe-book/html/ch10.html).",
+        },
+        {
+          t: "**Nhắc owner khi doc cũ** — sửa, đánh dấu lỗi thời, hoặc xoá.",
+          why: "Google gửi email nhắc khi doc không được động tới, ví dụ ba tháng (https://abseil.io/resources/swe-book/html/ch10.html). Doc chết làm người đọc hiểu sai, nên xoá cái chắc chắn sai trước (https://google.github.io/styleguide/docguide/best_practices.html).",
+        },
+      ],
+    },
     {
       title: "Doc lỗi thời: dấu hiệu và cách chặn",
       table: {

@@ -16,6 +16,13 @@ BK.topic({
     idea: "Ghi rõ `open(path, encoding=\"utf-8\")` ở mọi chỗ đọc ghi text, không dựa vào encoding mặc định của máy.",
     tradeoff: "Phải biết thật encoding của nguồn; đoán sai thì vẫn lỗi, chỉ là lỗi lộ sớm và giống nhau trên mọi máy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-str-bytes-boundary.svg",
+      caption: "Decode ở biên vào, chỉ dùng str bên trong, encode ở biên ra; ví dụ \"Việt\" là 6 byte bị recv cắt giữa chữ ệ: decode() từng chunk ném UnicodeDecodeError, incremental decoder giữ byte dở dang chờ chunk sau.",
+      source: "https://docs.python.org/3/howto/unicode.html",
+    },
+  ],
   table: {
     head: ["Kiểu", "Phần tử", "Ví dụ", "Thường đến từ"],
     rows: [
@@ -27,6 +34,29 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Text đi qua hai biên",
+      intro: "Bốn bước theo đúng số trong hình; ví dụ `\"Việt\".encode()` là `56 69 E1 BB 87 74`.",
+      flow: true,
+      points: [
+        {
+          t: "**Byte đến theo chunk tuỳ ý** — một chunk có thể cắt giữa ký tự nhiều byte.",
+          why: "`recv(bufsize)` chỉ giới hạn số byte tối đa mỗi lần, không biết ranh giới ký tự (https://docs.python.org/3/library/socket.html#socket.socket.recv). Chữ `ệ` chiếm 3 byte nên chunk `56 69 E1` dừng giữa nó.",
+        },
+        {
+          t: "**Decode ở biên vào** bằng incremental decoder, ghi rõ encoding.",
+          why: "`chunks[0].decode()` ném `unexpected end of data` vì byte `E1` chưa đủ. Incremental decoder trả `'Vi'` và giữ `E1` chờ chunk sau, nên ghép lại vẫn ra `'Việt'` (https://docs.python.org/3/library/codecs.html).",
+        },
+        {
+          t: "**Bên trong chỉ dùng `str`** — `len`, slice, so sánh tính theo code point.",
+          why: "`str + bytes` ném `TypeError` vì Python không encode hay decode ngầm; trộn hai kiểu ở giữa app là chỗ lỗi lộ ra muộn (https://docs.python.org/3/howto/unicode.html).",
+        },
+        {
+          t: "**Encode ở biên ra** với `encoding=` ghi rõ.",
+          why: "Trước 3.15, `open()` không ghi encoding thì dùng encoding của locale, như `cp1252` trên Windows. Ghi rõ thì file ra giống nhau trên mọi máy (https://docs.python.org/3/whatsnew/3.15.html).",
+        },
+      ],
+    },
     {
       title: "Encoding mặc định khi không ghi encoding=",
       table: {
