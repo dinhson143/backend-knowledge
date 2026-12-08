@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kế thừa sâu so với composition cộng pure function: bên trái cây BaseReport, PdfReport, SignedPdfReport, sửa lớp gốc làm vỡ lớp lá; bên phải Checkout chứa notify là một hàm, gọi lõi thuần apply_discount rồi đẩy side effect ra rìa; production cắm print, test cắm sent.append</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .cls { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .bad { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .shell { fill: #fef3e2; stroke: #d97706; stroke-width: 1.2; }
+      .core { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .plug { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .er { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Dùng lại hành vi: kế thừa buộc lớp con vào lớp cha; composition cắm hành vi từ ngoài vào.</text>
+
+  <!-- Trái: kế thừa -->
+  <rect class="grp" x="20" y="40" width="300" height="300" rx="12"/>
+  <text class="h" x="34" y="62">Kế thừa sâu</text>
+  <rect class="bad" x="90" y="80" width="160" height="40" rx="6"/>
+  <text class="code" x="104" y="104">BaseReport</text>
+  <text class="sc" x="258" y="98">sửa ở đây</text>
+  <rect class="cls" x="90" y="150" width="160" height="40" rx="6"/>
+  <text class="code" x="104" y="174">PdfReport</text>
+  <rect class="cls" x="90" y="220" width="160" height="40" rx="6"/>
+  <text class="code" x="104" y="244">SignedPdfReport</text>
+  <text class="code" x="160" y="282">...</text>
+  <path class="ln" d="M170,150 L170,122" marker-end="url(#a)"/>
+  <path class="ln" d="M170,220 L170,192" marker-end="url(#a)"/>
+  <path class="er" d="M80,100 C40,100 40,240 86,240" marker-end="url(#r)"/>
+  <text class="sc" x="34" y="306">Fragile base class: đổi lớp cha có</text>
+  <text class="sc" x="34" y="324">thể làm vỡ mọi lớp con, kể cả lớp lá.</text>
+
+  <!-- Phải: composition -->
+  <rect class="grp" x="340" y="40" width="400" height="300" rx="12"/>
+  <text class="h" x="354" y="62">Composition và lõi thuần</text>
+  <rect class="shell" x="354" y="74" width="230" height="200" rx="12"/>
+  <text class="code" x="368" y="96">Checkout.pay(total)</text>
+  <text class="sc" x="368" y="114">vỏ: điều phối, side effect ở rìa</text>
+  <rect class="core" x="370" y="128" width="198" height="62" rx="8"/>
+  <text class="code" x="382" y="148">apply_discount(</text>
+  <text class="code" x="396" y="164">total, percent)</text>
+  <text class="sc" x="382" y="182">pure: cùng input, cùng output</text>
+  <rect class="plug" x="370" y="204" width="198" height="56" rx="8"/>
+  <text class="code" x="382" y="224">self.notify(</text>
+  <text class="code" x="396" y="240">f"paid {amount}")</text>
+  <text class="sc" x="382" y="254">field kiểu Callable</text>
+
+  <rect class="plug" x="604" y="174" width="124" height="40" rx="8"/>
+  <text class="sc" x="614" y="190">production</text>
+  <text class="code" x="614" y="206">notify=print</text>
+  <rect class="plug" x="604" y="226" width="124" height="40" rx="8" style="stroke-dasharray:5 3"/>
+  <text class="sc" x="614" y="242">test</text>
+  <text class="code" x="614" y="258">sent.append</text>
+  <path class="ln" d="M602,194 L570,226" marker-end="url(#a)"/>
+  <path class="ln" d="M602,246 L570,238" marker-end="url(#a)"/>
+  <text class="sc" x="354" y="300">Đổi hành vi bằng cách truyền hàm khác,</text>
+  <text class="sc" x="354" y="318">không viết thêm lớp con.</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="354" width="720" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lg" x="34" y="378">Lõi thuần test bằng một dòng assert: apply_discount(1000, 10) == 900, không cần mock.</text>
+  <text class="lg" x="34" y="400">Vẫn dùng kế thừa khi quan hệ "là một" ổn định, ít tầng, và lớp con thay được lớp cha.</text>
+</svg>

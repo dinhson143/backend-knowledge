@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 566" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một khối try-with-resources của Java theo thời gian: mở conn rồi stmt, thân khối ném RuntimeException query lỗi, đóng stmt rồi conn ngược thứ tự mở, lỗi của hai lần close thành suppressed gắn vào lỗi chính, cuối cùng mới chạy catch; bên phải là console in ra và cấu trúc exception nhận được</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .errb { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .er { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="564" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">try (Res conn = ...; Res stmt = ...) { throw ... } catch (RuntimeException e) { ... }</text>
+
+  <!-- Lifeline -->
+  <rect class="app" x="26" y="40" width="128" height="34" rx="8"/>
+  <text class="hc" x="90" y="62">Khối try</text>
+  <rect class="srv" x="215" y="40" width="90" height="34" rx="8"/>
+  <text class="hc" x="260" y="62">conn</text>
+  <rect class="srv" x="355" y="40" width="90" height="34" rx="8"/>
+  <text class="hc" x="400" y="62">stmt</text>
+  <path class="life" d="M90,74 L90,400"/>
+  <path class="life" d="M260,74 L260,400"/>
+  <path class="life" d="M400,74 L400,400"/>
+
+  <!-- ① mở theo thứ tự khai báo -->
+  <path class="ln" d="M90,104 L256,104" marker-end="url(#a)"/>
+  <text class="code" x="130" y="98">new Res("conn")</text>
+  <path class="ln" d="M90,136 L396,136" marker-end="url(#a)"/>
+  <text class="code" x="282" y="130">new Res("stmt")</text>
+  <circle class="n" cx="72" cy="120" r="9"/><text class="nt" x="72" y="124">1</text>
+
+  <!-- ② thân khối ném -->
+  <rect class="errb" x="98" y="154" width="292" height="28" rx="6"/>
+  <text class="code" x="108" y="172">throw new RuntimeException("query lỗi")</text>
+  <circle class="n" cx="72" cy="168" r="9"/><text class="nt" x="72" y="172">2</text>
+
+  <!-- ③ đóng ngược thứ tự: stmt trước -->
+  <path class="ln" d="M90,214 L396,214" marker-end="url(#a)"/>
+  <text class="code" x="282" y="208">close()</text>
+  <circle class="n" cx="72" cy="214" r="9"/><text class="nt" x="72" y="218">3</text>
+  <!-- ④ lỗi close thành suppressed -->
+  <path class="er" d="M400,240 L94,240" marker-end="url(#r)"/>
+  <text class="code" x="270" y="256" style="fill:#b91c1c">"close stmt lỗi"</text>
+  <circle class="n" cx="72" cy="240" r="9"/><text class="nt" x="72" y="244">4</text>
+
+  <!-- ③ rồi conn -->
+  <path class="ln" d="M90,286 L256,286" marker-end="url(#a)"/>
+  <text class="code" x="150" y="280">close()</text>
+  <circle class="n" cx="72" cy="286" r="9"/><text class="nt" x="72" y="290">3</text>
+  <path class="er" d="M260,312 L94,312" marker-end="url(#r)"/>
+  <text class="code" x="140" y="328" style="fill:#b91c1c">"close conn lỗi"</text>
+  <circle class="n" cx="72" cy="312" r="9"/><text class="nt" x="72" y="316">4</text>
+
+  <!-- ⑤ catch -->
+  <rect class="app" x="98" y="352" width="262" height="40" rx="6"/>
+  <text class="code" x="108" y="369">catch (RuntimeException e)</text>
+  <text class="sc" x="108" y="385">conn và stmt đã đóng xong</text>
+  <circle class="n" cx="72" cy="372" r="9"/><text class="nt" x="72" y="376">5</text>
+
+  <!-- Console -->
+  <rect class="grp" x="476" y="40" width="264" height="196" rx="10"/>
+  <text class="hl" x="490" y="62">Console in ra</text>
+  <text class="code" x="490" y="88">mở conn</text><text class="sc" x="724" y="88" style="text-anchor:end">1</text>
+  <text class="code" x="490" y="108">mở stmt</text><text class="sc" x="724" y="108" style="text-anchor:end">1</text>
+  <text class="code" x="490" y="128">đóng stmt</text><text class="sc" x="724" y="128" style="text-anchor:end">3</text>
+  <text class="code" x="490" y="148">đóng conn</text><text class="sc" x="724" y="148" style="text-anchor:end">3</text>
+  <text class="code" x="490" y="168">bắt: query lỗi</text><text class="sc" x="724" y="168" style="text-anchor:end">5</text>
+  <text class="code" x="504" y="188">suppressed: close stmt lỗi</text><text class="sc" x="724" y="188" style="text-anchor:end">5</text>
+  <text class="code" x="504" y="208">suppressed: close conn lỗi</text><text class="sc" x="724" y="208" style="text-anchor:end">5</text>
+  <text class="sc" x="490" y="228">số bên phải: bước sinh ra dòng đó</text>
+
+  <!-- Exception nhận được -->
+  <rect class="errb" x="476" y="252" width="264" height="140" rx="10"/>
+  <text class="hl" x="490" y="274">Exception catch nhận được</text>
+  <text class="code" x="490" y="300">RuntimeException</text>
+  <text class="code" x="504" y="318">message: "query lỗi"</text>
+  <text class="code" x="504" y="340">getSuppressed():</text>
+  <text class="code" x="518" y="358">[0] close stmt lỗi</text>
+  <text class="code" x="518" y="376">[1] close conn lỗi</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="414" x2="740" y2="414" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">1</text>
+  <text class="lg" x="42" y="440">Mở theo thứ tự khai báo: conn rồi stmt. Mở hỏng ở đâu thì chỉ đóng các resource đã mở.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">2</text>
+  <text class="lg" x="42" y="464">Thân khối ném exception; chạy hết hay return sớm cũng đều đi tiếp sang bước đóng.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">3</text>
+  <text class="lg" x="42" y="488">Đóng ngược thứ tự mở: stmt trước, conn sau, vì statement dựa vào connection.</text>
+  <circle class="n" cx="28" cy="508" r="8"/><text class="nt" x="28" y="512">4</text>
+  <text class="lg" x="42" y="512">close() ném lỗi: lỗi đó gắn vào lỗi chính làm suppressed, không đè mất "query lỗi".</text>
+  <circle class="n" cx="28" cy="532" r="8"/><text class="nt" x="28" y="536">5</text>
+  <text class="lg" x="42" y="536">catch và finally chạy sau cùng, khi mọi resource đã đóng; đọc lỗi phụ bằng getSuppressed().</text>
+</svg>

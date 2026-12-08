@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Nhịp năm bước của vòng coding trên bài Two Sum: làm rõ đề 3–5 phút, brute force 1–2 phút, tối ưu và chốt hướng 5–10 phút, code 15–20 phút, tự test 5 phút; mỗi bước kèm câu nói mẫu</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .step { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .say { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .q { font-size: 12px; fill: #1f2937; font-style: italic; }
+      .spine { stroke: #93b4f5; stroke-width: 2; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Two Sum, vòng 45 phút: nói quyết định và lý do ở từng nhịp, không đọc từng dòng code.</text>
+  <text class="hl" x="56" y="52">Nhịp và thời gian gợi ý</text>
+  <text class="hl" x="252" y="52">Nói gì (ví dụ)</text>
+
+  <path class="spine" d="M34,84 L34,356"/>
+
+  <!-- 1 -->
+  <circle class="n" cx="34" cy="84" r="10"/><text class="nt" x="34" y="88">1</text>
+  <rect class="step" x="56" y="62" width="180" height="50" rx="8"/>
+  <text class="h" x="68" y="83">Làm rõ đề</text>
+  <text class="sc" x="68" y="101">3–5 phút</text>
+  <rect class="say" x="252" y="62" width="488" height="50" rx="8"/>
+  <text class="q" x="264" y="82">"Trả về index của hai số có tổng bằng target. Có số âm, số trùng?"</text>
+  <text class="q" x="264" y="101">"[2, 7, 11, 15], target 9 → [0, 1]; [3, 3], target 6 → [0, 1]?"</text>
+
+  <!-- 2 -->
+  <circle class="n" cx="34" cy="152" r="10"/><text class="nt" x="34" y="156">2</text>
+  <rect class="step" x="56" y="130" width="180" height="50" rx="8"/>
+  <text class="h" x="68" y="151">Brute force</text>
+  <text class="sc" x="68" y="169">1–2 phút</text>
+  <rect class="say" x="252" y="130" width="488" height="50" rx="8"/>
+  <text class="q" x="264" y="150">"Thử mọi cặp, O(n²) thời gian, O(1) bộ nhớ.</text>
+  <text class="q" x="264" y="169">Làm tốt hơn được vì đang tìm lại phần bù nhiều lần."</text>
+
+  <!-- 3 -->
+  <circle class="n" cx="34" cy="220" r="10"/><text class="nt" x="34" y="224">3</text>
+  <rect class="step" x="56" y="198" width="180" height="50" rx="8"/>
+  <text class="h" x="68" y="219">Tối ưu và chốt hướng</text>
+  <text class="sc" x="68" y="237">5–10 phút</text>
+  <rect class="say" x="252" y="198" width="488" height="50" rx="8"/>
+  <text class="q" x="264" y="218">"Hash map từ giá trị sang index, duyệt một lần: O(n) thời gian,</text>
+  <text class="q" x="264" y="237">O(n) bộ nhớ. Tôi code nhé?" (chờ interviewer xác nhận)</text>
+
+  <!-- 4 -->
+  <circle class="n" cx="34" cy="288" r="10"/><text class="nt" x="34" y="292">4</text>
+  <rect class="step" x="56" y="266" width="180" height="50" rx="8"/>
+  <text class="h" x="68" y="287">Code</text>
+  <text class="sc" x="68" y="305">15–20 phút</text>
+  <rect class="say" x="252" y="266" width="488" height="50" rx="8"/>
+  <text class="lg" x="264" y="286">Viết khung hàm trước, đặt tên rõ (seen), nói quyết định lúc chọn,</text>
+  <text class="lg" x="264" y="305">không đọc to từng ký tự đang gõ.</text>
+
+  <!-- 5 -->
+  <circle class="n" cx="34" cy="356" r="10"/><text class="nt" x="34" y="360">5</text>
+  <rect class="step" x="56" y="334" width="180" height="50" rx="8"/>
+  <text class="h" x="68" y="355">Tự test</text>
+  <text class="sc" x="68" y="373">5 phút</text>
+  <rect class="say" x="252" y="334" width="488" height="50" rx="8"/>
+  <text class="q" x="264" y="354">"i = 0, seen rỗng, thêm 2 → 0; i = 1, cần 2, có trong seen,</text>
+  <text class="q" x="264" y="373">trả [0, 1]." Rồi thử rỗng, một phần tử, số trùng.</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="400" width="720" height="56" rx="10" fill="#fff7e6" stroke="#d9a23a"/>
+  <text class="lg" x="34" y="422">Kẹt ở bất kỳ nhịp nào: nói chỗ kẹt và cách đang gỡ, để interviewer gợi ý đúng chỗ.</text>
+  <text class="lg" x="34" y="442">Thời gian là gợi ý cho vòng 45 phút; hình không vẽ theo tỉ lệ thời gian.</text>
+</svg>

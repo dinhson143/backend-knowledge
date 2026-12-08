@@ -14,6 +14,13 @@ BK.topic({
     idea: "Parse ở biên thành `Money` chỉ tạo được khi hợp lệ; lõi nhận `Money`, không nhận `dict`.",
     tradeoff: "Thêm nhiều class nhỏ và phải map qua lại giữa DTO với kiểu miền.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-defensive-validation-layers.svg",
+      caption: "Năm lớp kiểm từ client tới database, và bốn payload ví dụ dừng ở đâu: `-1` bị Money từ chối, `abc` và thiếu amount bị parse_money từ chối, chỉ `10.50 USD` tới được charge.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["Tầng", "Kiểm gì", "Lỗi thì"],
     rows: [
@@ -56,6 +63,33 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một request đi qua các lớp kiểm",
+      intro: "Request thanh toán chứa `amount` và `currency`, đi từ form tới database.",
+      flow: true,
+      points: [
+        {
+          t: "**Client kiểm để báo nhanh** — form báo lỗi định dạng ngay, nhưng server không tin kết quả này.",
+          why: "Kẻ tấn công gọi thẳng API là bỏ qua được mọi kiểm tra ở client, nên OWASP chỉ coi nó là phản hồi nhanh cho người dùng (https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Biên server parse** — giới hạn kích thước, rồi `parse_money` đổi `dict` thô thành `Money` hoặc ném `ValueError`.",
+          why: "Đặt trần trước khi parse để input khổng lồ không tốn tài nguyên mới bị từ chối. Thiếu key hay chuỗi `abc` đều thành `ValueError`, handler đổi thành 400 và không xử lý tiếp.",
+        },
+        {
+          t: "**Constructor giữ invariant** — `Money.__post_init__` từ chối `amount < 0` và currency ngoài allowlist.",
+          why: "`__post_init__` chạy trong `__init__` sinh ra, và `dataclasses.replace` cũng gọi nó (https://docs.python.org/3/library/dataclasses.html). Vì vậy không có đường nào tạo được `Money` âm tiền.",
+        },
+        {
+          t: "**Lõi tin kiểu** — `charge(m: Money)` không kiểm lại, vì `Money` sai không tồn tại.",
+          why: "Kiểm rải rác ở từng hàm thì thế nào cũng có hàm quên. Kiểm một chỗ trong constructor làm mọi hàm nhận `Money` có precondition miễn phí.",
+        },
+        {
+          t: "**Database là lưới cuối** — `NOT NULL`, `CHECK`, `UNIQUE`, foreign key bắt lỗi khi code phía trên có bug.",
+          why: "Constraint chạy với mọi đường ghi, kể cả script sửa dữ liệu hay service khác ghi chung bảng. Lỗi constraint ở đây là dấu hiệu một lớp phía trên đã sót.",
+        },
+      ],
+    },
     {
       title: "Ví dụ Python: parse ở biên thành kiểu có invariant",
       code: {

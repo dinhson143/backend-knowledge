@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tham số mới có default và là keyword-only; bỏ API cũ qua giai đoạn deprecation.",
     tradeoff: "Giữ API cũ song song tốn công bảo trì cho tới khi caller chuyển hết.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-api-design-code-parallel-change.svg",
+      caption: "Parallel change đổi `notify_user` sang `notify` qua bốn bước: thêm API mới ở bản MINOR, deprecate API cũ, chuyển 40 caller, rồi mới xoá ở bản MAJOR.",
+      source: "https://martinfowler.com/bliki/ParallelChange.html",
+    },
+  ],
   table: {
     head: ["Thay đổi", "Tương thích ngược?", "Semver"],
     rows: [
@@ -46,6 +53,29 @@ BK.topic({
     "**Ẩn chi tiết**: tên bắt đầu `_` là nội bộ; `__all__` liệt kê API công khai của module.",
   ],
   sections: [
+    {
+      title: "Đổi API bằng parallel change",
+      intro: "Thay `notify_user(sender, to, body)` bằng `notify(..., *, retries=3)` khi đang có 40 chỗ gọi.",
+      flow: true,
+      points: [
+        {
+          t: "**Expand** — thêm `notify` song song với `notify_user`, phát hành ở bản MINOR.",
+          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ.",
+        },
+        {
+          t: "**Deprecate** — `notify_user` phát `DeprecationWarning` rồi gọi `notify`, nên logic chỉ còn một chỗ.",
+          why: "`stacklevel=2` làm cảnh báo trỏ vào dòng của caller thay vì dòng trong thư viện. Semver tính việc deprecate một phần API công khai là MINOR.",
+        },
+        {
+          t: "**Migrate** — chuyển từng caller sang `notify`, cho tới khi không còn chỗ nào gọi API cũ.",
+          why: "Mỗi bước release được riêng nên không cần đổi 40 chỗ trong một lần deploy (https://martinfowler.com/bliki/ParallelChange.html). Chứng minh không còn caller bằng công cụ tĩnh và số liệu runtime trước khi xoá.",
+        },
+        {
+          t: "**Contract** — xoá `notify_user` ở bản MAJOR kế tiếp.",
+          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước (https://peps.python.org/pep-0387/).",
+        },
+      ],
+    },
     {
       title: "Ví dụ Python: đổi chữ ký mà không vỡ caller",
       code: {

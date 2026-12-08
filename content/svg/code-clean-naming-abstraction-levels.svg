@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trước và sau khi tách hàm: bên trái hàm process(data, flag) trộn bước nghiệp vụ với chi tiết SQL, phí ship và gửi email trong cùng một thân; bên phải checkout(order) chỉ gọi reserve_stock, charge, send_receipt ở một mức trừu tượng, chi tiết nằm ở mức dưới, đoạn có comment tính phí ship thành hàm shipping_fee</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bad { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .hi { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .lo { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .top { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #94a3b8; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một hàm, một mức trừu tượng: hàm ngoài đọc như mục lục, chi tiết nằm trong hàm con có tên.</text>
+
+  <!-- Trước -->
+  <rect class="grp" x="20" y="40" width="340" height="300" rx="12"/>
+  <text class="h" x="34" y="62">Trước: một hàm trộn mọi mức</text>
+  <rect class="bad" x="34" y="74" width="312" height="252" rx="8"/>
+  <text class="code" x="46" y="96">def process(data, flag):</text>
+  <rect x="46" y="106" width="4" height="34" style="fill:#93b4f5"/>
+  <text class="code" x="58" y="118">for it in data["items"]:</text>
+  <text class="code" x="72" y="134">sql = "UPDATE stock ..." + ...</text>
+  <rect x="46" y="146" width="4" height="50" style="fill:#d9a23a"/>
+  <text class="cm" x="58" y="158"># tính phí ship</text>
+  <text class="code" x="58" y="174">fee = BASE + weight * RATE</text>
+  <text class="code" x="58" y="190">if flag: fee = 0</text>
+  <rect x="46" y="202" width="4" height="34" style="fill:#93b4f5"/>
+  <text class="code" x="58" y="214">res = gateway.charge(...)</text>
+  <text class="code" x="58" y="230">smtp.send(f"Cảm ơn {...}")</text>
+  <text class="cm" x="58" y="252">... 120 dòng</text>
+  <text class="sc" x="46" y="280">Sửa phí ship phải đọc cả hàm;</text>
+  <text class="sc" x="46" y="296">process(o, True): True nghĩa là gì?</text>
+  <text class="sc" x="46" y="314">Vạch màu: các mức trừu tượng xen kẽ.</text>
+
+  <path class="ln" d="M362,190 L398,190" marker-end="url(#a)"/>
+
+  <!-- Sau -->
+  <rect class="grp" x="400" y="40" width="340" height="300" rx="12"/>
+  <text class="h" x="414" y="62">Sau: mỗi tầng một mức</text>
+  <text class="hl" x="414" y="88">Mức nghiệp vụ</text>
+  <rect class="top" x="414" y="96" width="312" height="72" rx="8"/>
+  <text class="code" x="426" y="116">def checkout(order):</text>
+  <text class="code" x="438" y="132">reserve_stock(order)</text>
+  <text class="code" x="438" y="146">charge(order, shipping_fee(order))</text>
+  <text class="code" x="438" y="160">send_receipt(order)</text>
+
+  <text class="hl" x="414" y="194">Mức chi tiết (hàm con test riêng)</text>
+  <rect class="lo" x="414" y="204" width="150" height="50" rx="8"/>
+  <text class="code" x="424" y="224">reserve_stock</text>
+  <text class="sc" x="424" y="242">câu SQL ở đây</text>
+  <rect class="lo" x="576" y="204" width="150" height="50" rx="8"/>
+  <text class="code" x="586" y="224">shipping_fee</text>
+  <text class="sc" x="586" y="242">từ comment thành tên</text>
+  <rect class="lo" x="414" y="264" width="150" height="50" rx="8"/>
+  <text class="code" x="424" y="284">charge</text>
+  <text class="sc" x="424" y="302">gọi cổng thanh toán</text>
+  <rect class="lo" x="576" y="264" width="150" height="50" rx="8"/>
+  <text class="code" x="586" y="284">send_receipt</text>
+  <text class="sc" x="586" y="302">dựng và gửi email</text>
+  <path class="ln" d="M570,168 L570,200" marker-end="url(#a)"/>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="356" width="720" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lg" x="34" y="378">Extract Function: đoạn có comment "# tính phí ship" thành shipping_fee(order); tên hiện ở chỗ gọi.</text>
+  <text class="lg" x="34" y="400">Tên nói ý định: process thành checkout; bí tên thì nói to, có chữ "và" là hàm đang làm hai việc.</text>
+  <text class="lg" x="34" y="422">Bỏ flag argument: tách thành hai hàm, hoặc bắt keyword như premium=True ở chỗ gọi.</text>
+</svg>

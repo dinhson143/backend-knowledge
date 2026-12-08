@@ -16,6 +16,13 @@ BK.topic({
     idea: "Khai `Repository<T>` để compiler kiểm kiểu ở mọi caller, không cần cast tay.",
     tradeoff: "Chữ ký dài và khó đọc hơn; mỗi ngôn ngữ còn có giới hạn riêng do cách cài generic.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-generics-types-implementations.svg",
+      caption: "Java xoá `T` nên `List<String>` và `List<Integer>` chạy cùng một class, Rust sinh một bản code cho mỗi kiểu, còn .NET giữ type argument và chỉ sinh bản riêng cho value type.",
+      source: "https://doc.rust-lang.org/book/ch10-01-syntax.html",
+    },
+  ],
   table: {
     head: ["Cách cài", "Ngôn ngữ", "Runtime biết `T`?", "Đánh đổi"],
     rows: [

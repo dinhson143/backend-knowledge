@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách phần tính toán thành pure function, ghép hành vi bằng cách truyền object vào.",
     tradeoff: "Composition thêm code nối dây; kế thừa ngắn hơn khi quan hệ \"là một\" thật sự ổn định.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-fp-vs-oop-composition.svg",
+      caption: "Cây kế thừa sâu vỡ khi sửa lớp gốc, còn `Checkout` gọi lõi thuần `apply_discount` và nhận `notify` từ ngoài, nên test cắm `sent.append` thay cho `print`.",
+      source: "https://docs.python.org/3/howto/functional.html",
+    },
+  ],
   table: {
     head: ["Tình huống", "Chọn", "Lý do"],
     rows: [

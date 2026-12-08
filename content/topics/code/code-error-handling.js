@@ -13,6 +13,13 @@ BK.topic({
     idea: "Lỗi đầu vào trả 400, lỗi tạm thời thì retry, lỗi lập trình để nổ; biên bắt rộng một chỗ.",
     tradeoff: "Exception gọn nhưng giấu luồng; error value rõ nhưng dài dòng, nên chọn theo ngôn ngữ và nhất quán.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-error-handling-layers.svg",
+      caption: "Đăng ký với email đã có: psycopg ném UniqueViolation, repository dịch thành EmailAlreadyUsedError, service để lỗi đi qua, handler trả 409 kèm request id.",
+      source: "https://www.psycopg.org/psycopg3/docs/api/errors.html",
+    },
+  ],
   table: {
     head: ["Cách báo lỗi", "Ngôn ngữ", "Ưu", "Nhược"],
     rows: [
@@ -62,6 +69,29 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một lỗi đi qua các tầng",
+      intro: "Đăng ký user với email đã có: lỗi sinh ở PostgreSQL rồi đi ngược lên tới client.",
+      flow: true,
+      points: [
+        {
+          t: "**DB ném lỗi gốc** — INSERT vi phạm `UNIQUE(email)`, psycopg ném `UniqueViolation` cho SQLSTATE 23505.",
+          why: "psycopg có class exception riêng cho từng SQLSTATE, nên repository bắt hẹp đúng lỗi trùng (https://www.psycopg.org/psycopg3/docs/api/errors.html). Bắt `Exception` ở đây thì timeout hay mất kết nối cũng bị báo nhầm thành email trùng.",
+        },
+        {
+          t: "**Repository dịch lỗi** — `raise EmailAlreadyUsedError(...) from e` đổi lỗi DB thành lỗi miền, giữ lỗi gốc.",
+          why: "Tầng trên chỉ thấy lỗi miền nên không phụ thuộc driver DB; không dịch thì đổi DB phải sửa cả service lẫn handler. `from e` gán `__cause__`, nên log vẫn còn SQLSTATE gốc.",
+        },
+        {
+          t: "**Service để lỗi đi qua** — service không xử lý được email trùng nên không bắt và không log.",
+          why: "Bắt ở tầng không xử lý được chỉ để log rồi ném lại sinh nhiều dòng log cho cùng một lỗi. Luật log một lần để việc ghi log cho tầng cuối.",
+        },
+        {
+          t: "**Handler map sang HTTP** — `EmailAlreadyUsedError` thành 409 kèm mã lỗi và request id; lỗi lạ bắt rộng tại đây.",
+          why: "Handler là biên nên biết giao thức; client nhận mã lỗi ổn định, còn stack trace và SQL nằm trong log, tìm lại bằng request id. Lỗi không lường trước được `logger.exception()` ghi mức ERROR kèm stack đúng một lần (https://docs.python.org/3/library/logging.html).",
+        },
+      ],
+    },
     {
       title: "Ví dụ Python: từ nuốt lỗi tới xử lý đúng",
       table: {

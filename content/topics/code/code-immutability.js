@@ -14,6 +14,13 @@ BK.topic({
     idea: "Trả object mới thay vì sửa object nhận vào; object chia sẻ thì đóng băng.",
     tradeoff: "Tạo bản sao tốn bộ nhớ và CPU hơn sửa tại chỗ, nhất là cấu trúc lớn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-immutability-aliasing.svg",
+      caption: "Với object sửa được, `party = retire` cho hai tên cùng trỏ một object nên sửa `party` làm hỏng `retire`; với `DateRange` frozen, `replace` tạo object mới và gán field bị chặn.",
+      source: "https://docs.python.org/3/library/dataclasses.html",
+    },
+  ],
   table: {
     head: ["Công cụ Python", "Bất biến tới đâu", "Dùng khi"],
     rows: [

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lỗi đi qua các tầng khi đăng ký email đã có: PostgreSQL vi phạm UNIQUE, psycopg ném UniqueViolation (SQLSTATE 23505); repository dịch thành EmailAlreadyUsedError bằng raise from e; service không bắt; handler đổi thành 409 kèm mã lỗi và request id; lỗi không lường trước được bắt rộng một chỗ ở handler, log stack một lần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .errb { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .er { stroke: #dc2626; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Đăng ký với email đã có: request đi xuống, lỗi đi ngược lên, mỗi tầng chỉ làm việc nó biết.</text>
+
+  <!-- Cột tầng -->
+  <text class="hl" x="20" y="52">Tầng</text>
+  <rect class="app" x="20" y="60" width="330" height="50" rx="8"/>
+  <text class="h" x="34" y="81">Client</text>
+  <text class="sc" x="34" y="99">POST /users, email = an@shop.vn</text>
+
+  <rect class="srv" x="20" y="140" width="330" height="50" rx="8"/>
+  <text class="h" x="34" y="161">HTTP handler (biên)</text>
+  <text class="sc" x="34" y="179">map lỗi miền thành mã HTTP; bắt rộng một chỗ</text>
+
+  <rect class="box" x="20" y="220" width="330" height="50" rx="8"/>
+  <text class="h" x="34" y="241">Service</text>
+  <text class="sc" x="34" y="259">không biết xử lý email trùng nên không bắt</text>
+
+  <rect class="box" x="20" y="300" width="330" height="50" rx="8"/>
+  <text class="h" x="34" y="321">Repository</text>
+  <text class="sc" x="34" y="339">dịch lỗi DB thành lỗi miền</text>
+
+  <rect class="ext" x="20" y="380" width="330" height="50" rx="8"/>
+  <text class="h" x="34" y="401">PostgreSQL + psycopg</text>
+  <text class="sc" x="34" y="419">INSERT vi phạm UNIQUE(email)</text>
+
+  <!-- Request đi xuống (nét đứt, không đánh số) -->
+  <path class="ln dash" d="M250,110 L250,138" marker-end="url(#a)"/>
+  <path class="ln dash" d="M250,190 L250,218" marker-end="url(#a)"/>
+  <path class="ln dash" d="M250,270 L250,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M250,350 L250,378" marker-end="url(#a)"/>
+
+  <!-- Lỗi đi lên (đánh số) -->
+  <path class="er" d="M300,380 L300,352" marker-end="url(#r)"/>
+  <circle class="n" cx="320" cy="366" r="9"/><text class="nt" x="320" y="370">1</text>
+  <path class="er" d="M300,300 L300,272" marker-end="url(#r)"/>
+  <circle class="n" cx="320" cy="286" r="9"/><text class="nt" x="320" y="290">2</text>
+  <path class="er" d="M300,220 L300,192" marker-end="url(#r)"/>
+  <circle class="n" cx="320" cy="206" r="9"/><text class="nt" x="320" y="210">3</text>
+  <path class="er" d="M300,140 L300,112" marker-end="url(#r)"/>
+  <circle class="n" cx="320" cy="126" r="9"/><text class="nt" x="320" y="130">4</text>
+
+  <!-- Cột lỗi ở mỗi tầng -->
+  <text class="hl" x="380" y="52">Lỗi ở mỗi tầng</text>
+  <rect class="errb" x="380" y="60" width="360" height="50" rx="8"/>
+  <text class="code" x="394" y="81">409 {"error": "email_taken",</text>
+  <text class="code" x="429" y="99">"request_id": "r-81f2"}</text>
+
+  <rect class="errb" x="380" y="140" width="360" height="50" rx="8"/>
+  <text class="code" x="394" y="161">EmailAlreadyUsedError → 409</text>
+  <text class="sc" x="394" y="179">stack trace và SQL vào log, không trả client</text>
+
+  <rect class="errb" x="380" y="220" width="360" height="50" rx="8"/>
+  <text class="code" x="394" y="241">EmailAlreadyUsedError</text>
+  <text class="sc" x="394" y="259">đi qua nguyên vẹn, không log thêm dòng nào</text>
+
+  <rect class="errb" x="380" y="300" width="360" height="50" rx="8"/>
+  <text class="code" x="394" y="321">raise EmailAlreadyUsedError(...) from e</text>
+  <text class="sc" x="394" y="339">lỗi gốc giữ ở __cause__</text>
+
+  <rect class="errb" x="380" y="380" width="360" height="50" rx="8"/>
+  <text class="code" x="394" y="401">psycopg.errors.UniqueViolation</text>
+  <text class="sc" x="394" y="419">SQLSTATE 23505</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="448" x2="740" y2="448" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">1</text>
+  <text class="lg" x="42" y="472">psycopg ném UniqueViolation cho SQLSTATE 23505; repository bắt hẹp đúng loại này.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">2</text>
+  <text class="lg" x="42" y="494">Repository dịch sang lỗi miền bằng raise ... from e, nên tầng trên không phụ thuộc driver DB.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">3</text>
+  <text class="lg" x="42" y="516">Service không xử lý được nên không bắt và không log; lỗi đi tiếp lên.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">4</text>
+  <text class="lg" x="42" y="538">Handler đổi thành 409 kèm mã lỗi và request id. Lỗi lạ: logger.exception một lần ở đây.</text>
+</svg>
