@@ -778,6 +778,7 @@
     "content/sims/swim-probe.js",
     "content/sims/webrtc-call.js",
     "content/sims/live-migration.js",
+    "content/sims/chandy-lamport.js",
     "content/roadmap.js",
     // engine + app luôn nạp cuối
     "engine/diagrams.js",
