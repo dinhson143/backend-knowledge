@@ -20,12 +20,16 @@ Lúc bắt đầu: **515 / 660** topic.
 |---|---|---|---|
 | p17 | Thí điểm `temporal` (sơ đồ kiến trúc + sim `temporal-flow` + mục kiến trúc) | 1 | xong |
 | p17 | Giai đoạn s1–s5 và svc (System Design): 127 topic có sơ đồ mới, 6 `none`, 11 sim mới, 7 sim có sẵn gắn thêm topic | 133 | xong |
-| p17 | arch, cloud, ops | 113 | đang làm |
-| p17 | cs | 81 | đang làm |
-| sau | code, lld, dsa, py | 154 | chưa |
-| sau | beh (phần lớn dự kiến `none`) | 33 | chưa |
+| p17 | arch, cloud, ops: 113 topic có sơ đồ | 113 | xong |
+| p17 | cs: 80 topic có sơ đồ | 80 | xong |
+| p17 | code, py, lld, dsa: 153 topic có sơ đồ, 2 `none` | 155 | xong |
+| p17 | beh: 10 topic có sơ đồ, 23 `none` | 33 | xong |
+
+Kết thúc p17: `node scripts/visual-gaps.mjs` báo **0** topic thiếu; 31 topic `none` ghi lý do trong `NONE` của script.
 
 ## Loại `none` đã quyết
+
+Danh sách đầy đủ kèm lý do nằm trong `NONE` của `scripts/visual-gaps.mjs`. Nhóm SD:
 
 | Topic | Lý do |
 |---|---|
@@ -38,13 +42,18 @@ Lúc bắt đầu: **515 / 660** topic.
 
 ## Sim thêm trong p17
 
-Mới: `temporal-flow`, `swim-probe`, `webrtc-call`, `live-migration`, `chandy-lamport`, `tus-resume`, `es-expected-version`,
-`kafka-txn-fence`, `inbox-dedup`, `zk-lock`, `flink-checkpoint`.
+Mới (15): `temporal-flow`, `swim-probe`, `webrtc-call`, `live-migration`, `chandy-lamport`, `tus-resume`, `es-expected-version`,
+`kafka-txn-fence`, `inbox-dedup`, `zk-lock`, `flink-checkpoint`, `pod-shutdown`, `k8s-admission`, `pipe-deadlock`, `asyncio-taskgroup`.
 Gắn thêm topic vào sim có sẵn: `replica-lag` (follower-reads), `hash-ring` (partition-rebalancing), `stampede` (cache-warming-refresh),
-`token-bucket` (tenant-quota-fairness), `retry-storm` (metastable-failures), `redlock` (lease-work-distribution), `kafka-group` (kafka-consumer-autoscaling).
+`token-bucket` (tenant-quota-fairness, lld-rate-limiter), `retry-storm` (metastable-failures, tail-latency), `redlock` (lease-work-distribution), `kafka-group` (kafka-consumer-autoscaling),
+`k8s-reconcile` (k8s-operators), `eks-flow` (k8s-ingress-gateway), `seat` (lld-movie-booking), `observer` (patterns-behavioral), `kafka-delivery` (lld-pubsub),
+`pod-shutdown` (os-signals-shutdown), `ctx-switch` (thr-green-threads), `fork-exec` (os-memory-overcommit), `deadlock` (conc-livelock-starvation), `queue` (async-backpressure),
+`stampede` (async-sync-primitives), `asyncio-taskgroup` (async-cancellation-timeout).
 
 ## Đề xuất sim chưa làm
 
 `distributed-file-system` (GFS ghi chunk, secondary lỗi), `svc-to-svc-auth` (token exchange), `search-distributed-query` (shard timeout → kết quả thiếu),
 `llm-inference-serving` (continuous batching), `data-lakehouse` (hai writer commit Iceberg), `redis-streams-consumer-groups` (XAUTOCLAIM, dead letter),
-`webhook-delivery` (endpoint chết, queue riêng mỗi endpoint).
+`webhook-delivery` (endpoint chết, queue riêng mỗi endpoint), `signing-key-rotation`, `canary-analysis`, `spot-interruption`, `distributed-tracing`,
+`aws-iam`, `k8s-networking`, `ec2-auto-scaling`, `net-mtu-pmtud`, `sec-request-smuggling`, `net-quic-transport`, `sec-mfa-passkeys` (OTP bị relay, passkey thì không),
+`net-grpc` (deadline lan truyền), `lld-atm`, `lld-task-scheduler`, `lld-logging-service`, `lld-amazon-locker`, `py-websocket-sse`, `py-threading-multiprocessing`, `code-git-history`.
