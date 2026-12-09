@@ -154,7 +154,7 @@ BK.problem({
       great: "Truy vấn riêng từng loại song song, LIMIT mỗi loại, ghép ở API.",
       why: {
         bad: "Từ khóa phổ biến khớp hàng trăm nghìn dòng; sort toàn bộ trước khi cắt tốn bộ nhớ và thời gian.",
-        good: "Cắt được số dòng trả về, nhưng một loại đông (đơn hàng) chiếm hết chỗ, loại ít (người dùng) không hiện. Planner cũng khó dùng được index khi gộp nhiều bảng.",
+        good: "Cắt được số dòng trả về, nhưng một loại đông (đơn hàng) chiếm hết chỗ, loại ít (người dùng) không hiện. Cần xếp hạng chung thì vẫn phải sort cả tập gộp trước khi cắt.",
         great: "Mỗi loại một truy vấn có `LIMIT` nhỏ chạy song song nên độ trễ là của truy vấn chậm nhất. Nhóm theo loại trên UI thì nhóm nào cũng có chỗ, và `limit + 1` cho cờ `hasMore` mà không cần COUNT.",
       },
     },

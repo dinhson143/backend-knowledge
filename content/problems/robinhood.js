@@ -139,7 +139,7 @@ BK.problem({
             ],
             set: { db: "c1 PARTIAL 40/100" },
             lesson: "Fill tới at-least-once: dedup theo ExecID, cộng filledQty đúng một lần.",
-            detail: "Unique trên `execId` biến report lặp thành no-op. Nếu cộng dồn mà không dedup, report gửi lại sau reconnect làm số đã khớp vượt quá thực tế.",
+            detail: "Unique trên `execId` biến report lặp thành no-op. Bảng Execution chỉ nhận report fill: report trả lời `OrderStatusRequest` (ExecType=I) có ExecID là 0 trong FIX 4.4 nên không được ghi vào đây (https://www.onixs.biz/fix-dictionary/4.4/tagnum_17.html). Nếu cộng dồn mà không dedup, report gửi lại sau reconnect làm số đã khớp vượt quá thực tế.",
           },
           {
             note: "Fill cuối về: **FILLED**, relay báo app qua Pub/Sub.",

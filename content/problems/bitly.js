@@ -158,7 +158,7 @@ BK.problem({
       great: "Redis cache LRU trước DB + read replica; link cực hot đẩy lên CDN edge.",
       why: {
         bad: "Không index thì mỗi redirect quét tới 1B row, mất hàng giây.",
-        good: "B-tree cho lookup O(log n), vài ms. Nhưng mọi request vẫn chạm DB, peak hàng chục nghìn/s thì một Postgres nghẽn.",
+        good: "B-tree cho lookup O(log n), vài ms. Nhưng mọi request vẫn chạm DB. Suy luận: peak hàng chục nghìn/s dồn vào một Postgres thì còn ít dư cho ghi và cho lúc failover.",
         great: "Traffic dồn vào số ít link nên cache LRU hit cao, DB chỉ nhận phần miss. CDN edge trả redirect ngay tại PoP, cắt round-trip về origin.",
       },
     },
