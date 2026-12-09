@@ -397,6 +397,12 @@ pre.api { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px
 .home-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-bottom: var(--space-4); }
 .home-top > :only-child { grid-column: 1 / -1; }
 .home-top .practice-box { margin: 0; }
+.shortcuts { display: flex; flex-direction: column; justify-content: center; gap: var(--space-1); padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.shortcuts a { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: 8px; color: var(--text); }
+.shortcuts a:hover { background: var(--surface-2); }
+.shortcuts a:hover b { color: var(--accent); }
+.shortcuts .n { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+.shortcuts .d { grid-column: 1 / -1; font-size: var(--step--1); color: var(--muted); }
 .continue { display: block; color: var(--text); border-left: 3px solid var(--accent); }
 .continue .l { font-size: var(--step--1); font-weight: 600;  color: var(--accent); }
 .continue .crumb { margin: 2px 0 0; }
@@ -771,6 +777,15 @@ body.hide-why tr:last-child.has-why td { border-bottom: 0; }
 details.fold { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 details.fold > summary { cursor: pointer; padding: var(--space-3) var(--space-4); font-weight: 600; font-size: var(--step-2); }
 details.fold > summary::marker { color: var(--accent); }
+/* Sim gập (ux-review-3): tiêu đề + tình huống ở summary; khi mở thì bỏ tiêu đề lặp trong khung sim */
+details.sim-fold { margin-bottom: var(--space-3); }
+details.sim-fold > summary { display: list-item; font-size: var(--step-0); }
+details.sim-fold .sf-t { font-weight: 600; }
+details.sim-fold .sf-s { display: block; margin-top: 2px; font-weight: 400; font-size: var(--step--1); color: var(--muted); }
+details.sim-fold[open] > summary .sf-s { display: none; }
+details.sim-fold > .sim-box { margin: 0; border-top: 1px solid var(--border); padding: var(--space-3) var(--space-4) var(--space-4); }
+details.sim-fold > .sim-box .sim-title { display: none; }
+details.sim-fold > summary:hover .sf-t { color: var(--accent); }
 details.fold > .table-wrap { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
 
 /* D574: mục lục trong trang, hàng chip; mobile cuộn ngang một hàng */
@@ -877,3 +892,22 @@ body.hide-why tr.has-why td { padding-bottom: var(--space-3); }
 .tier-n { color: var(--accent); font-weight: 700; margin-right: var(--space-1); }
 .tier-angle { color: var(--muted); margin: 0 var(--space-4) var(--space-3); }
 .tier .plist { margin: 0 var(--space-4) var(--space-3); }
+/* Thư viện mô phỏng: ô lọc, số khớp và nút nhảy tới giai đoạn */
+.lib-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0 0 var(--space-3); }
+.lib-jump { margin: 0 0 var(--space-4); }
+.sim-group h2 { scroll-margin-top: 72px; }
+/* Tìm kiếm: lọc theo loại */
+.type-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: calc(-1 * var(--space-3)) 0 var(--space-4); }
+.type-filter .chip { cursor: pointer; font: inherit; font-size: var(--step--1); }
+.type-filter .chip .n { color: var(--muted); margin-left: 2px; }
+.type-filter .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.type-filter .chip[aria-pressed="true"] .n { color: inherit; }
+/* Màn ≥1480px: mục lục topic thành cột dính bên phải (main kết thúc ở 300 + 920px) */
+@media (min-width: 1480px) {
+  .topic-body .toc { position: fixed; top: calc(var(--topbar-h) + var(--space-8)); left: 1236px; width: 210px; max-height: calc(100vh - var(--topbar-h) - 64px); overflow-y: auto;
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; margin: 0; }
+  .topic-body .toc .muted { padding: 0 var(--space-3) var(--space-2); font-weight: 600; }
+  .topic-body .toc a { border: 0; border-left: 2px solid var(--border); border-radius: 0; background: none; color: var(--muted); padding: var(--space-1) var(--space-3); }
+  .topic-body .toc a:hover { color: var(--text); }
+  .topic-body .toc a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+}
