@@ -138,7 +138,6 @@ BK.topic({
         { t: "**DFS đệ quy trên grid lớn**: sâu tới R·C tầng. Dùng BFS bằng `deque` hoặc stack tường minh.", why: "Giới hạn đệ quy CPython mặc định thường là 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit)." },
         { t: "**BFS cho graph có trọng số**, hoặc Dijkstra khi có cạnh âm.", why: "Dijkstra chốt đỉnh sớm nên cạnh âm phía sau làm đường đã chốt sai." },
         { t: "**Phát hiện cycle có hướng bằng `seen` hai trạng thái.**", why: "Hình kim cương A→B→D, A→C→D không phải cycle. Cần ba trạng thái, hoặc dùng Kahn." },
-        "**Đảo chiều cạnh tiên quyết**: `[a, b]` nghĩa là \"b trước a\"; sai chiều thì thứ tự topo bị ngược.",
         { t: "**Heap lỗi khi dist bằng nhau**: tuple `(dist, node)` so tới `node`, mà `node` có thể không so được.", why: "Hai `dist` bằng nhau thì Python so tiếp phần tử sau. Thêm bộ đếm tăng dần: `(dist, count, node)`." },
       ],
     },

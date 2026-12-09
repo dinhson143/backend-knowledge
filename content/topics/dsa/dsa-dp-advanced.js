@@ -67,10 +67,6 @@ BK.topic({
       t: "**DP trên cây trong Python**: lấy thứ tự DFS bằng stack, rồi duyệt ngược để con luôn tính trước cha.",
       why: "Cây dạng đường thẳng sâu n tầng, đệ quy vượt giới hạn mặc định của CPython, `sys.getrecursionlimit()` trả 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Thứ tự pop từ stack luôn đặt cha trước con.",
     },
-    {
-      t: "**Rerooting**: đổi gốc từ cha `p` sang con `u` chỉ cần sửa phần đóng góp của `u`.",
-      why: "Bài tổng khoảng cách: `size[u]` node gần thêm 1, `n - size[u]` node xa thêm 1. Nên `ans[u] = ans[p] - size[u] + (n - size[u])`, mỗi node O(1).",
-    },
   ],
   sections: [
     {
@@ -203,7 +199,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         { t: "**Quên ngoặc ở mask đầy**: `1 << n - 1` là `1 << (n - 1)`, không phải `(1 << n) - 1`.", why: "Trong Python, `+` và `-` ưu tiên cao hơn phép dịch bit, phép dịch cao hơn `&` (https://docs.python.org/3/reference/expressions.html#operator-precedence). Thêm ngoặc mỗi khi trộn số học với phép bit." },
-        { t: "**Interval DP chọn `k` là phần tử xử lý đầu tiên** làm hai nửa phụ thuộc nhau.", why: "Kết quả sai mà không báo lỗi. So với brute force thử mọi hoán vị với n ≤ 7 để bắt lỗi này." },
         { t: "**Rerooting quên phần ngoài subtree**: chỉ dùng `down[u]` cho mọi node là đáp án của gốc 0, không phải của `u`.", why: "`down[u]` chỉ đếm node trong subtree. Lượt thứ hai từ cha xuống con mới thêm phần còn lại của cây." },
       ],
     },

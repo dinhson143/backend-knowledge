@@ -64,10 +64,6 @@ BK.topic({
       why: "Một vòng thay cho bốn đoạn `if` chép tay, ít chỗ sai biên. Đổi 4 hướng sang 8 hướng chỉ cần sửa `DIRS`.",
     },
     {
-      t: "**Đánh dấu ô khi đưa vào queue**, không đợi lúc lấy ra.",
-      why: "Đánh dấu lúc lấy ra thì một ô có thể vào queue nhiều lần từ nhiều hàng xóm, queue phình tới nhiều lần số ô.",
-    },
-    {
       t: "**`zip(*m)` là transpose** nhưng trả tuple, cần `list(...)` nếu sẽ sửa hàng.",
       why: "Docs: `zip` kết hợp với `*` dùng để unzip, và trả iterator của tuple (https://docs.python.org/3/library/functions.html#zip).",
     },

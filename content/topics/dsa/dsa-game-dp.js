@@ -155,10 +155,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         {
-          t: "**Lưu điểm Alice, không lưu hiệu**: phải thêm cờ lượt đi và hai công thức max, min.",
-          why: "Điểm Alice tăng khi Alice đi và giữ nguyên khi Bob đi, nên công thức phải rẽ hai nhánh max và min theo lượt. Hiệu của người đang đi chỉ cần một công thức cho mọi lượt.",
-        },
-        {
           t: "**Tham lam lấy đầu lớn hơn**: sai với `[1, 5, 233, 7]`.",
           why: "Lấy 7 trước để lộ 233 cho đối thủ. Đề 486 cho chính ví dụ này: người 1 lấy 1 trước rồi mới lấy được 233.",
         },

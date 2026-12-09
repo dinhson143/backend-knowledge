@@ -186,9 +186,6 @@ BK.topic({
           why: "Tam giác 0-1-2: mọi `low` bằng 0. Với gốc 0, không cạnh nào thoả `low[to] > tin[v]` nên không có bridge; viết `>=` sẽ báo nhầm cạnh 0-1 là bridge.",
         },
         {
-          t: "**Quên luật riêng cho gốc DFS** nên mọi gốc có con đều bị báo là articulation point.",
-        },
-        {
           t: "**DFS đệ quy trên graph sâu**: một đường thẳng 10⁵ đỉnh vượt giới hạn đệ quy của Python.",
           why: "`sys.getrecursionlimit()` trả độ sâu tối đa của stack interpreter (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit); CPython 3.14 mặc định trả 1000. Hai template trên dùng stack và iterator nên không phụ thuộc giới hạn này.",
         },

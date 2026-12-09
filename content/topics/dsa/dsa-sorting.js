@@ -33,7 +33,7 @@ BK.topic({
     ],
   },
   points: [
-    { t: "`list.sort()` và `sorted()` **được đảm bảo ổn định** (https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts).", why: "Nhờ vậy sort nhiều lượt chạy đúng. Lượt sau là key quan trọng hơn." },
+    "`list.sort()` và `sorted()` **được đảm bảo ổn định** (https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts).",
     { t: "**`key=` gọi đúng một lần mỗi phần tử**, nên rẻ hơn hàm so sánh gọi O(n log n) lần.", why: "Cần so sánh hai phần tử với nhau thì bọc bằng `functools.cmp_to_key`." },
     "**Giảm dần mà vẫn ổn định**: dùng `reverse=True`, hoặc đổi dấu key số `key=lambda x: -x`.",
     { t: "**Quick sort cần pivot ngẫu nhiên** (hoặc median-of-three); pivot cố định trên mảng đã sắp thành O(n²).", why: "Pivot luôn là min hoặc max thì cần n tầng, mỗi tầng O(n). Stack đệ quy cũng sâu n, trừ khi luôn đệ quy phía nhỏ trước để giữ O(log n)." },
@@ -119,7 +119,6 @@ BK.topic({
     {
       title: "Lỗi hay gặp",
       points: [
-        "**Sort nhiều lượt sai thứ tự**: key chính phải sort **sau cùng**, không phải đầu tiên.",
         { t: "**Nhầm `list.sort()` trả về list**: nó sắp tại chỗ và trả `None`.", why: "Cần list mới thì dùng `sorted(xs)`; danh sách gốc giữ nguyên." },      ],
     },
   ],

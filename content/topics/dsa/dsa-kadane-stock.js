@@ -188,10 +188,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         {
-          t: "**Khởi tạo `best = 0`** cho bản không cho mảng rỗng: mảng toàn số âm trả 0 thay vì số lớn nhất.",
-          why: "`best = 0` là đáp án của bản cho phép mảng rỗng. Đề yêu cầu ít nhất một phần tử thì khởi tạo bằng `nums[0]`.",
-        },
-        {
           t: "**Cập nhật `hi` rồi mới tính `lo`** trên hai dòng riêng: `lo` đọc nhầm `hi` của chính vị trí này.",
           why: "Gán tuple `hi, lo = …, …` tính cả vế phải bằng giá trị cũ trước khi gán. Viết hai dòng thì phải lưu `hi` cũ vào biến tạm.",
         },

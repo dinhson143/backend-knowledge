@@ -146,14 +146,13 @@ BK.topic({
       points: [
         { t: "**Lùi con trỏ text** khi lệch trong KMP.", why: "Lùi i làm mất bảo đảm O(n + m). Chỉ lùi k theo `pi[k - 1]`; phần text đã đọc không cần đọc lại." },
         { t: "**Tin hash trùng là chuỗi trùng.**", why: "Hai chuỗi ngẫu nhiên va chạm với xác suất khoảng 1/mod; với mod cỡ 10⁹, so một triệu chuỗi với nhau thì gần như chắc có va chạm (https://cp-algorithms.com/string/string-hashing.html). So lại chuỗi, hoặc dùng hai hash với base hay mod khác nhau." },
-        { t: "**Quên `k = pi[k - 1]` sau một lần khớp đủ.**", why: "Không lùi thì vòng sau so `pat[len(pat)]` và báo `IndexError`. Lùi đúng còn bắt được lần khớp chồng nhau như `aa` trong `aaa`." },
         { t: "**Prefix hash ra số âm** khi port sang Java.", why: "`h[r] - h[l] * p[r - l]` có thể âm. Python `%` trả số không âm; Java `%` âm khi số bị chia âm (https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.3), nên phải cộng thêm mod. Xem Number Theory & Modular Arithmetic." },
       ],
     },
   ],
   tips: [
     "Viết `prefix_function` riêng trước, chạy tay với `aabaaab`, rồi mới viết phần tìm kiếm.",
-    { t: "Nói rõ độ phức tạp xấu nhất của Rabin-Karp và cách bạn xử lý va chạm.", why: "Hash trùng mà không so lại thì có thể báo sai vị trí. Hai cách xử lý: so lại chuỗi, hoặc double hashing (hai hash với base hay mod khác nhau)." },
+    "Nói rõ Rabin-Karp xấu nhất O(n·m) và cách xử lý va chạm: so lại chuỗi, hoặc dùng hai hash khác base hay mod.",
   ],
   cards: [
     ["`pi[i]` của prefix function là gì?", "Độ dài tiền tố dài nhất của `s[0..i]` đồng thời là hậu tố của nó, không tính chính cả đoạn."],

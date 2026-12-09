@@ -20,13 +20,11 @@ BK.topic({
       { cells: ["Ngoặc, biểu thức, chuỗi lồng nhau", "Ký tự mở chưa đóng", "Valid Parentheses, Decode String"], why: "Ngoặc mở gần nhất phải đóng trước, đúng thứ tự LIFO." },
       { cells: ["Phần tử lớn hơn kế tiếp", "Chỉ số, giá trị giảm dần", "Daily Temperatures, Next Greater Element"], why: "Phần tử mới lớn hơn đỉnh thì nó chính là đáp án của đỉnh." },
       { cells: ["Nhỏ hơn kế tiếp, hình chữ nhật", "Chỉ số, giá trị tăng dần", "Largest Rectangle in Histogram"], why: "Cột bị pop biết cả biên phải (cột mới) và biên trái (đỉnh mới)." },
-      { cells: ["Max/min của mọi cửa sổ k", "Deque chỉ số, giảm dần", "Sliding Window Maximum"], why: "Như monotonic stack, thêm pop đầu khi chỉ số rời cửa sổ." },
+      { cells: ["Max/min của mọi cửa sổ k", "Deque chỉ số, giảm dần", "Sliding Window Maximum"], why: "Như monotonic stack, thêm pop đầu khi chỉ số rời cửa sổ. Xem Sliding Window." },
     ],
   },
   points: [
     { t: "**Giữ index thay vì giá trị**: từ chỉ số lấy được cả giá trị lẫn khoảng cách.", why: "Daily Temperatures hỏi số ngày phải chờ, nên cần `i − j`. Giá trị thì đọc lại từ mảng." },
-    "**Chọn chiều**: tìm lớn hơn kế tiếp thì stack giảm dần; tìm nhỏ hơn kế tiếp thì stack tăng dần.",
-    "**Max trong sliding window** là monotonic stack mở hai đầu bằng `deque`. Xem Sliding Window.",
     "Min stack (stack trả min O(1)) là bài design. Xem Thiết kế cấu trúc dữ liệu.",
   ],
   sections: [
@@ -123,7 +121,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Nghe \"next greater\", \"next smaller\", \"bao nhiêu ngày tới khi\" thì nói ngay \"monotonic stack, O(n)\".",  ],
+    "Nghe \"next greater\", \"next smaller\", \"bao nhiêu ngày tới khi\" thì nói ngay \"monotonic stack, O(n)\".",
+  ],
   cards: [
     ["Vì sao monotonic stack là O(n) dù có vòng while lồng?", "Mỗi chỉ số push một lần, pop tối đa một lần: tổng ≤ 2n thao tác."],
     ["Tìm next greater thì stack tăng hay giảm dần?", "Giảm dần: phần tử mới lớn hơn đỉnh thì pop và trả lời cho đỉnh."],

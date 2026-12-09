@@ -95,7 +95,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Nêu: va chạm tới cỡ căn bậc hai không gian, nên 64-bit random chỉ an toàn khi số ID nhỏ hơn hẳn vài tỷ.", why: "Xác suất trùng xấp xỉ n²/2d khi còn nhỏ: 1 triệu ID 64-bit cỡ 3×10⁻⁸, nhưng 5 tỷ ID đã khoảng 50%." },
+    { t: "Nêu: va chạm tới cỡ căn bậc hai không gian, nên 64-bit random chỉ an toàn khi số ID nhỏ hơn hẳn vài tỷ.", why: "Khi còn nhỏ, xác suất trùng xấp xỉ n²/2d: 1 triệu ID 64-bit cỡ 3×10⁻⁸." },
     "Bài lấy mẫu từ luồng: nêu công thức k/i, giải thích vì sao đều, rồi mới code.",
   ],
   cards: [

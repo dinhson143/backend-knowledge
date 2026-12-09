@@ -26,7 +26,8 @@ BK.topic({
   points: [
     { t: "**Đánh dấu cuối từ** bằng cờ `end` ở node: \"app\" là tiền tố của \"apple\" nhưng chỉ là từ khi đã được thêm.", why: "Thiếu cờ thì `search(\"app\")` trả True sai sau khi chỉ thêm \"apple\"." },
     "**Con của node**: `dict` gọn và hợp mọi bảng chữ; mảng 26 ô nhanh hơn khi đề chỉ có chữ thường a–z.",
-    { t: "**Duyệt con theo thứ tự chữ cái** thì DFS trả từ theo thứ tự từ điển, đúng yêu cầu \"3 từ nhỏ nhất\" của autocomplete.", why: "Thứ tự từ điển so từng ký tự từ trái sang, đúng thứ tự DFS thăm con a trước b." },  ],
+    { t: "**Duyệt con theo thứ tự chữ cái** thì DFS trả từ theo thứ tự từ điển, đúng yêu cầu \"3 từ nhỏ nhất\" của autocomplete.", why: "Thứ tự từ điển so từng ký tự từ trái sang, đúng thứ tự DFS thăm con a trước b." },
+  ],
   sections: [
     {
       title: "Template: trie với insert, search, starts_with và autocomplete",
@@ -96,7 +97,8 @@ BK.topic({
     },
     {
       title: "Lỗi hay gặp",
-      points: [        "**Tạo node trong `search`**: dùng `setdefault` ở chỗ chỉ đọc làm trie phình ra; đọc thì dùng `get`.",
+      points: [
+        "**Tạo node trong `search`**: dùng `setdefault` ở chỗ chỉ đọc làm trie phình ra; đọc thì dùng `get`.",
         { t: "**Word Search II ghi trùng từ**: không xoá từ đã tìm thì nó bị thêm nhiều lần vào kết quả.", why: "Tắt cờ `end` sau khi ghi nhận để mỗi từ chỉ được thêm một lần." },
       ],
     },
