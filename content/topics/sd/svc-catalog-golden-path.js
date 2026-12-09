@@ -7,7 +7,7 @@ BK.topic({
   needs: ["service-decomposition", "twelve-factor-config"],
   tldr: {
     t: "**Service catalog** (danh mục service): mỗi service ghi owner, lifecycle, API, phụ thuộc trong file cạnh code. **Golden path** (lối đi được hỗ trợ): template dựng service mới đúng chuẩn và tự vào catalog.",
-    why: "Backstage, framework mã nguồn mở để dựng developer portal và là project CNCF Incubation (https://backstage.io/docs/overview/what-is-backstage). Backstage mô tả catalog là hệ thống tập trung theo dõi ownership và metadata của mọi phần mềm, dựa trên file YAML nằm cùng code (https://backstage.io/docs/features/software-catalog/). Docs khuyên đặt tên file là `catalog-info.yaml` (https://backstage.io/docs/features/software-catalog/descriptor-format). White paper platforms của CNCF gọi gói workflow kèm project template và tài liệu là golden path (https://tag-app-delivery.cncf.io/whitepapers/platforms/).",
+    why: "Backstage là framework mã nguồn mở để dựng developer portal, đang là project CNCF Incubation (https://backstage.io/docs/overview/what-is-backstage). Backstage mô tả catalog là hệ thống tập trung theo dõi ownership và metadata của mọi phần mềm, dựa trên file YAML nằm cùng code (https://backstage.io/docs/features/software-catalog/). Docs khuyên đặt tên file là `catalog-info.yaml` (https://backstage.io/docs/features/software-catalog/descriptor-format). White paper platforms của CNCF gọi gói workflow kèm project template và tài liệu là golden path (https://tag-app-delivery.cncf.io/whitepapers/platforms/).",
   },
   story: {
     problem: "Hệ có hàng trăm service; sự cố lúc nửa đêm mà không ai biết service đó của team nào, ai đang gọi nó.",

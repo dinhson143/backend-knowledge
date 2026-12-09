@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Một server** — app và database chung máy, đủ cho bản đầu và tải nhỏ.",
-          why: "Theo cách nhìn của site, ước lượng tải trước khi tách vì một máy thường gánh được nhiều hơn dự đoán. Xem Numbers to Know. Đây cũng là SPOF: máy chết là cả hệ ngừng.",
+          why: "Đây là SPOF: máy chết là cả hệ ngừng. Theo cách nhìn của site, nên ước lượng tải trước khi tách, vì một máy thường gánh được nhiều hơn dự đoán. Xem Numbers to Know.",
         },
         {
           t: "**Tách database** — khi app và database tranh CPU, RAM trên cùng máy.",

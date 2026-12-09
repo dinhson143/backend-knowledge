@@ -104,7 +104,7 @@ BK.topic({
           why: "RFC 3227 cảnh báo kẻ tấn công có thể sửa script khởi động hay tắt máy để xoá bằng chứng (https://www.rfc-editor.org/rfc/rfc3227). Không biết đường vào thì không biết phải vá gì.",
         },
         {
-          t: "**Theo dõi kẻ tấn công trong sandbox** để lấy thêm bằng chứng cần pháp chế duyệt trước.",
+          t: "**Theo dõi kẻ tấn công trong sandbox** để lấy thêm bằng chứng thì phải được pháp chế duyệt trước.",
           why: "NIST nói cách này hoãn containment, và kẻ tấn công có thể leo quyền hay chiếm thêm hệ thống trong lúc chờ (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
         },
         {

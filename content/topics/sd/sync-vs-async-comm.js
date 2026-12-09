@@ -46,7 +46,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Async I/O khác async protocol.** `await` một lời gọi HTTP vẫn là **giao tiếp đồng bộ**: caller cần response, callee chết thì vẫn lỗi.",
+      t: "**Async I/O khác async protocol** — `await` một lời gọi HTTP vẫn là **giao tiếp đồng bộ**: caller cần response, callee chết thì vẫn lỗi.",
       why: "Azure: \"HTTP is a synchronous protocol, even though an HTTP client might use asynchronous I/O\". Nhầm thì tưởng đã tách phụ thuộc mà availability vẫn nhân dồn.",
     },
     {
@@ -54,7 +54,7 @@ BK.topic({
       why: "Fan-out cần đủ kết quả cũng nhân dồn như vậy. Công thức giả sử lỗi độc lập. Async đưa service ra khỏi đường đi của request nên chúng ra khỏi tích.",
     },
     {
-      t: "**Sync** khi user hay bước sau cần kết quả ngay. **Async** khi được trễ, nhiều bên nhận, cần load leveling, hoặc việc lâu hơn timeout.",
+      t: "**Sync khi cần kết quả ngay** — user hay bước sau phải chờ nó; async khi được trễ, nhiều bên nhận, cần load leveling, hoặc việc lâu hơn timeout.",
       why: "Drone Delivery của Azure gọi REST vì Scheduler cần response của từng service. Đẩy những việc đó qua queue thì user vẫn phải chờ.",
     },
     {
@@ -63,15 +63,15 @@ BK.topic({
     },
     {
       t: "**Hai kiểu lai** — API trả `202 Accepted` cho worker xử lý sau, hoặc request/reply qua messaging.",
-      why: "Kiểu 202: xem Long-Running Tasks. Kiểu request/reply dùng **correlation ID** và reply queue. RFC 9110 §15.3.3: đã nhận nhưng chưa xử lý xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3). Mỗi reply mang Correlation Identifier (https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).",
+      why: "`202` theo RFC 9110 §15.3.3 nghĩa là đã nhận nhưng chưa xử lý xong (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.3); xem Long-Running Tasks. Request/reply qua messaging dùng reply queue, mỗi reply mang **correlation ID** để ghép với request (https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).",
     },
     {
-      t: "**Gọi sync thì luôn đặt deadline** và truyền phần còn lại xuống lời gọi con. gRPC mặc định **không** có deadline.",
-      why: "Java, Go tự truyền deadline, ngôn ngữ khác phải bật (https://grpc.io/docs/guides/deadlines/). Xem bài `resilience`.",
+      t: "**Gọi sync thì luôn đặt deadline** và truyền phần còn lại xuống lời gọi con.",
+      why: "gRPC mặc định **không** có deadline. Java, Go tự truyền deadline, ngôn ngữ khác phải bật (https://grpc.io/docs/guides/deadlines/). Xem Timeout, Retry & Circuit Breaker.",
     },
     {
       t: "**Messaging kéo theo ba việc**: consumer idempotent, ghi DB và publish nguyên tử (outbox), chỗ chứa message lỗi (DLQ).",
-      why: "Broker giao at-least-once khi consumer crash trước ack. Chi tiết ở `idempotency`, `outbox-cdc`, `queue`.",
+      why: "Broker giao at-least-once khi consumer crash trước ack. Xem Idempotency, Outbox & CDC và Message Queue.",
     },
   ],
   sections: [
@@ -103,7 +103,10 @@ BK.topic({
           t: "Chuỗi sync sâu giữa service nội bộ (A → B → C → D cho một request đọc).",
           why: "Sửa: gom dữ liệu về service gọi bằng bản sao cập nhật qua event (CQRS), hoặc gọi đồng thời khi các lời gọi độc lập.",
         },
-        "Gửi message rồi chờ reply trong request của user: temporal coupling còn nguyên, chỉ thêm broker. Cần ngay thì gọi sync, không thì trả `202`.",
+        {
+          t: "Gửi message rồi chờ reply ngay trong request của user.",
+          why: "Temporal coupling còn nguyên, chỉ thêm broker. Cần kết quả ngay thì gọi sync, không thì trả `202`.",
+        },
         {
           t: "Coi broker là thứ \"luôn sống\".",
           why: "Broker chết thì mọi producer cùng lỗi, nên cần replication và outbox giữ event tới khi gửi được.",

@@ -39,7 +39,7 @@ BK.topic({
       points: [
         {
           t: "**Publish một lần** — Order service gửi `OrderPlaced` với routing key `order.placed.vn` lên exchange `orders`.",
-          why: "Producer chỉ biết exchange, không biết queue nào đang nghe. Nếu producer tự gửi vào từng queue thì thêm bên nghe là phải sửa producer, và crash giữa chừng làm queue có queue không.",
+          why: "Producer chỉ biết exchange, không biết queue nào đang nghe. Tự gửi vào từng queue là dual write: thêm bên nghe phải sửa producer, crash giữa chừng thì queue có bản, queue không. Ghi DB rồi publish an toàn: xem Outbox & CDC.",
         },
         {
           t: "**So binding** — exchange so routing key với mẫu binding của từng queue.",
@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**Nhân bản** — mỗi queue khớp nhận một bản riêng và giữ nó tới khi consumer của queue đó ack.",
-          why: "Mỗi subscriber có queue bền riêng nên analytics chậm không làm inventory chậm theo. Queue refund không khớp nên không nhận bản nào.",
+          why: "Queue refund có binding không khớp routing key nên không nhận bản nào.",
         },
         {
           t: "**Chia việc trong queue** — các worker của cùng queue chia nhau message, không ai nhận trùng.",
@@ -103,7 +103,7 @@ BK.topic({
   points: [
     {
       t: "**Mỗi subscriber một queue bền** — subscriber tắt hay chậm thì message vẫn chờ trong queue của nó.",
-      why: "Pub/sub không có queue riêng chỉ đẩy tới ai đang nghe, nên subscriber đang deploy sẽ mất message. Queue riêng còn tách tốc độ: analytics chậm không làm kho chậm theo.",
+      why: "Pub/sub không có queue riêng chỉ đẩy tới ai đang nghe, nên subscriber đang deploy sẽ mất message. Queue riêng còn tách tốc độ: analytics chậm không làm inventory chậm theo.",
     },
     {
       t: "**Lọc ở broker** — subscriber khai báo điều kiện để không nhận rồi bỏ message không cần.",
@@ -111,11 +111,7 @@ BK.topic({
     },
     {
       t: "**Content-based router** — một thành phần đọc nội dung message để chọn kênh đích.",
-      why: "Router chọn đích theo field có mặt hay giá trị field, và có thể thành chỗ phải sửa thường xuyên (https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html). Suy ra: để subscriber tự lọc thì thêm bên nhận không phải sửa router.",
-    },
-    {
-      t: "**Producer publish một lần** — không tự gửi vào từng queue của từng subscriber.",
-      why: "Gửi lần lượt vào nhiều queue là dual write: crash giữa chừng thì bên có bên không. Một lần publish lên topic rồi để broker nhân bản thì mọi subscription nhận cùng một message. Ghi DB rồi publish an toàn xem Outbox & CDC.",
+      why: "Router chọn đích theo field có mặt hay giá trị field, và có thể thành chỗ phải sửa thường xuyên (https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html). Suy ra: để subscriber tự lọc ở broker thì thêm bên nhận không phải sửa router.",
     },
     {
       t: "**Message không khớp route nào** — bị bỏ hoặc trả về producer, tuỳ thuộc tính khi publish.",

@@ -39,7 +39,7 @@ BK.topic({
           why: "Docs nói trung bình của tỉ lệ hay của trung bình không đúng về thống kê (https://prometheus.io/docs/practices/rules/). Instance ít traffic mà lỗi 50% sẽ kéo lệch kết quả nếu lấy trung bình tỉ lệ.",
         },
         {
-          t: "**Group chậm thì bỏ vòng** — rule trong group chạy tuần tự; vòng trước chưa xong thì vòng kế bị bỏ, series có khoảng trống.",
+          t: "**Group chậm thì bỏ vòng** — vòng trước chưa xong thì vòng kế bị bỏ, series có khoảng trống.",
           why: "Các rule trong một group chạy tuần tự với cùng thời điểm đánh giá (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/). Mỗi vòng bị bỏ làm tăng `rule_group_iterations_missed_total`, nên đặt alert trên metric này.",
         },
       ],

@@ -42,11 +42,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Sidecar** là process hoặc container chạy cạnh app, chung vòng đời. Mesh dùng sidecar làm data plane, ví dụ Envoy.",
-      why: "Envoy chạy cạnh mỗi app server và \"works with any application language\" (https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy).",
+      t: "**Sidecar** — process hoặc container chạy cạnh app, chung vòng đời; mesh dùng nó làm data plane.",
+      why: "Envoy là ví dụ: nó chạy cạnh mỗi app server và \"works with any application language\" (https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy).",
     },
     {
-      t: "**Control plane** không chạm traffic: nó dịch luật routing cấp cao thành cấu hình proxy, đẩy xuống lúc chạy, và cấp chứng chỉ.",
+      t: "**Control plane không chạm traffic** — nó dịch luật routing cấp cao thành cấu hình proxy, đẩy xuống lúc chạy, và cấp chứng chỉ.",
       why: "Trong Istio, Envoy là thành phần duy nhất chạm traffic; istiod chỉ cấu hình và cấp chứng chỉ (https://istio.io/latest/docs/ops/deployment/architecture/).",
     },
     {
@@ -54,7 +54,7 @@ BK.topic({
       why: "Istio mặc định retry HTTP **hai lần** trước khi trả lỗi. Azure khuyên tầng dưới fail fast, tầng trên quyết định (https://learn.microsoft.com/en-us/azure/architecture/patterns/retry).",
     },
     {
-      t: "**Timeout HTTP của Envoy tắt mặc định trong Istio.** Không cấu hình thì mesh không cắt request treo.",
+      t: "**Istio tắt timeout mặc định** — timeout HTTP của Envoy không bật, nên không cấu hình thì mesh không cắt request treo.",
       why: "Istio ghi rõ timeout bị tắt mặc định; chính sách của app và mesh chạy độc lập nên có thể xung đột.",
     },
     {
@@ -62,7 +62,7 @@ BK.topic({
       why: "Sidecar buộc mỗi pod chạy thêm một proxy riêng. Ambient dời phần L4 và mTLS sang ztunnel dùng chung trên node, nên pod không cần sidecar vẫn vào mesh được. Proxy L7 tốn hơn nên chỉ dựng waypoint cho workload thật sự cần (https://istio.io/latest/docs/ambient/overview/).",
     },
     {
-      t: "**Không đáng** khi: ít service, một ngôn ngữ đã có thư viện tốt, hoặc nền tảng đã cung cấp sẵn tính năng.",
+      t: "**Mesh không đáng** khi ít service, một ngôn ngữ đã có thư viện tốt, hoặc nền tảng đã có sẵn tính năng.",
       why: "Azure: app nhỏ thì tài nguyên sidecar mỗi instance lớn hơn lợi ích cô lập (https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar).",
     },
   ],

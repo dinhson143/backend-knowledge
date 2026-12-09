@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Y: tách chức năng", "Tách theo động từ (checkout) hoặc danh từ (customer) thành service riêng.", "Độ phức tạp code, quy mô tổ chức, fault isolation.", "Chức năng nóng trong một service."],
-        why: "Suy luận: một service nóng vẫn phải nhân bản hoặc chia dữ liệu bên trong nó. Microservices là cách áp trục Y; mỗi service lo một nhóm chức năng gần nhau (https://microservices.io/articles/scalecube.html). AKF yêu cầu mỗi service có dữ liệu riêng không chia sẻ để giữ fault isolation (https://akfpartners.com/growth-blog/scale-cube). Xem Service Decomposition.",
+        why: "Microservices là cách áp trục Y; mỗi service lo một nhóm chức năng gần nhau (https://microservices.io/articles/scalecube.html). AKF yêu cầu mỗi service có dữ liệu riêng không chia sẻ để giữ fault isolation (https://akfpartners.com/growth-blog/scale-cube). Suy luận: một service nóng vẫn phải nhân bản hoặc chia dữ liệu bên trong nó. Xem Service Decomposition.",
       },
       {
         cells: ["Z: chia dữ liệu", "Cùng code, mỗi bản chỉ lo một phần dữ liệu; router chọn bản theo key.", "Cỡ dữ liệu, lượng ghi, fault isolation theo nhóm khách.", "Quy mô tổ chức: mọi shard chạy cùng phần mềm."],

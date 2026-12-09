@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/realtime-presence-states.svg",
-      caption: "Trạng thái presence của `u42`: online có TTL, heartbeat gia hạn, mất kết nối thì chờ ân hạn, hết TTL thì offline kèm last seen, mọi thay đổi gộp thành lô; khớp năm bước vòng đời online.",
+      caption: "Trạng thái presence của `u42`: heartbeat gia hạn TTL, mất kết nối thì chờ ân hạn, hết TTL thì offline kèm last seen, mọi thay đổi gộp thành lô.",
       source: "https://phoenix.hexdocs.pm/Phoenix.Presence.html",
     },
   ],

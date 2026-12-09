@@ -81,11 +81,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Dual-write problem** — ghi DB rồi ghi Kafka/ES trong code có thể lệch khi một bên lỗi. Giải bằng CDC hoặc **transactional outbox**.",
+      t: "**Dual-write problem** — ghi DB rồi ghi Kafka/ES trong code có thể lệch khi một bên lỗi; giải bằng CDC hoặc **transactional outbox**.",
       why: "DB commit xong mà crash trước khi publish thì event mất. Chi tiết ở Outbox & CDC.",
     },
     {
-      t: "Chọn DB: bắt đầu từ **PostgreSQL**; sang DynamoDB/Cassandra khi nêu được lý do (write throughput, truy cập theo key, scale ngang).",
+      t: "**Chọn DB bắt đầu từ PostgreSQL** — chỉ sang DynamoDB/Cassandra khi nêu được lý do: write throughput, truy cập theo key, scale ngang.",
       why: "Đổi sớm là mất JOIN và transaction mà chưa có tải nào cần đổi. Muốn nói \"PostgreSQL không chịu nổi\" thì ước lượng QPS ghi trước (xem Numbers to Know). Chọn bản managed hay tự cài trên VM là một quyết định riêng. Xem Managed Service hay tự vận hành.",
     },
   ],

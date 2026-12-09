@@ -52,10 +52,6 @@ BK.topic({
       why: "Ngừng ghi, chờ mọi reader ngừng đọc, rồi mới xoá và `reserved`. Đổi nghĩa mà giữ tên là nguy nhất: không công cụ nào bắt được.",
     },
     {
-      t: "**Giữ trường lạ khi ghi lại** — đọc rồi ghi lại không được làm mất trường mình không biết.",
-      why: "Service cũ đọc bản ghi, sửa một trường rồi ghi lại sẽ xoá âm thầm trường mới nếu nó bỏ chúng đi. Cần reader giữ unknown fields hoặc chỉ cập nhật trường cần sửa.",
-    },
-    {
       t: "**Kiểm tương thích trong CI** — so schema mới với bản đã phát hành trước khi merge.",
       why: "Schema registry hoặc công cụ như `buf breaking` chạy kiểm tra này tự động, nên lỗi lộ ở pull request thay vì ở consumer lúc 3 giờ sáng.",
     },

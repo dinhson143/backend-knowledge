@@ -39,23 +39,23 @@ BK.topic({
   },
   points: [
     {
-      t: "**WAL**: ghi log mô tả thay đổi xuống đĩa **trước** khi sửa data file. Commit chỉ cần flush WAL (https://www.postgresql.org/docs/current/wal-intro.html).",
-      why: "Crash thì replay WAL để làm lại thay đổi chưa vào data file (REDO). WAL ghi tuần tự nên fsync rẻ, một lần fsync commit được nhiều transaction.",
+      t: "**WAL** — ghi log mô tả thay đổi xuống đĩa **trước** khi sửa data file; commit chỉ cần flush WAL.",
+      why: "PostgreSQL mô tả cơ chế này ở https://www.postgresql.org/docs/current/wal-intro.html. Crash thì replay WAL để làm lại thay đổi chưa vào data file (REDO). WAL ghi tuần tự nên fsync rẻ, một lần fsync commit được nhiều transaction.",
     },
     {
-      t: "**B-Tree PostgreSQL**: page thường 8 kB (https://www.postgresql.org/docs/current/storage-page-layout.html); hơn 99% là leaf page. Leaf đầy thì **page split**, có thể lan lên tới root (https://www.postgresql.org/docs/current/btree.html).",
-      why: "Cây thấp nên đọc một key chỉ tốn vài page. Ghi ngẫu nhiên làm split và ghi page rải rác.",
+      t: "**B-Tree PostgreSQL** — leaf đầy thì **page split**, có thể lan lên tới root.",
+      why: "Page thường 8 kB (https://www.postgresql.org/docs/current/storage-page-layout.html); hơn 99% là leaf page (https://www.postgresql.org/docs/current/btree.html). Cây thấp nên đọc một key chỉ tốn vài page. Ghi ngẫu nhiên làm split và ghi page rải rác.",
     },
     {
-      t: "**LSM** (RocksDB): ghi vào **memtable** và WAL; memtable đầy thì xả thành SST file; file mới ở L0, cũ dần xuống level cao hơn (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview).",
-      why: "SST file đã sắp xếp và bất biến, nên xả ra là một lần ghi tuần tự lớn. Cassandra cũng vậy: commit log cộng memtable (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
+      t: "**LSM** (RocksDB) — ghi vào **memtable** và WAL; memtable đầy thì xả thành SST file.",
+      why: "File mới ở L0, cũ dần xuống level cao hơn (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview). SST file đã sắp xếp và bất biến, nên xả ra là một lần ghi tuần tự lớn. Cassandra cũng vậy: commit log cộng memtable (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
     },
     {
-      t: "**Compaction** gộp file, bỏ key cũ hoặc đã xoá. Kiểu size-tiered hoặc leveled; leveled giữ mỗi level một dãy đã sắp xếp (https://github.com/facebook/rocksdb/wiki/Leveled-Compaction).",
-      why: "Không compaction thì số file tăng mãi và mỗi lần đọc phải xem thêm file. Cassandra khuyên leveled cho tải đọc nhiều hoặc update, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
+      t: "**Compaction** — gộp file, bỏ key cũ hoặc đã xoá; có kiểu size-tiered và leveled.",
+      why: "Leveled giữ mỗi level một dãy đã sắp xếp (https://github.com/facebook/rocksdb/wiki/Leveled-Compaction). Không compaction thì số file tăng mãi và mỗi lần đọc phải xem thêm file. Cassandra khuyên leveled cho tải đọc nhiều hoặc update, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
     },
     {
-      t: "**Ba loại amplification**: write (byte ghi thật so với dữ liệu logic), read (lượng phải đọc), space (dung lượng đĩa so với dữ liệu logic).",
+      t: "**Ba loại amplification** — write (byte ghi thật so với dữ liệu logic), read (lượng phải đọc), space (dung lượng đĩa so với dữ liệu logic).",
       why: "Giảm một loại thường tăng loại khác: RocksDB leveled tối ưu space, universal tối ưu write (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview).",
     },
   ],

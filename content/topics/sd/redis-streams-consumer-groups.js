@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/redis-streams-pel-claim.svg",
-      caption: "Consumer c1 chết để lại message trong PEL; c2 `XAUTOCLAIM` message idle quá ngưỡng, số lần giao tăng dần, quá ngưỡng thì sang stream dead letter; khớp sáu bước vòng đời message trong group.",
+      caption: "Consumer c1 chết để lại message trong PEL; c2 `XAUTOCLAIM` message idle quá ngưỡng, số lần giao tăng dần, quá ngưỡng thì sang stream dead letter.",
       source: "https://redis.io/docs/latest/develop/data-types/streams/",
     },
   ],

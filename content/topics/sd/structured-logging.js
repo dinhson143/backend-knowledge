@@ -53,19 +53,19 @@ BK.topic({
       points: [
         {
           t: "**Kiểm mức trước** — mức đang tắt thì dừng, chuỗi chưa được định dạng.",
-          why: "Python hoãn định dạng tới khi chắc chắn ghi, nhưng tham số vẫn được tính trước khi gọi (https://docs.python.org/3/howto/logging.html#optimization). Dùng f-string thì chuỗi đã định dạng xong trước khi logger kịp kiểm mức.",
+          why: "Python hoãn định dạng tới khi chắc chắn ghi (https://docs.python.org/3/howto/logging.html#optimization). Dùng f-string thì chuỗi đã định dạng xong trước khi logger kịp kiểm mức.",
         },
         {
           t: "**Chỉ trường trong allow-list** vào bản ghi, không truyền cả object.",
-          why: "Truyền cả object thì mọi trường mà `__repr__` có đều vào log, kể cả trường thêm sau này. OpenTelemetry khuyên chỉ thu dữ liệu phục vụ observability (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
+          why: "`log.info(user)` in mọi trường mà `__repr__` hoặc serializer có, kể cả trường thêm sau này; allow-list làm trường mới mặc định không vào log. OpenTelemetry khuyên chỉ thu dữ liệu phục vụ observability (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
         },
         {
           t: "**Thread request đẩy vào queue** rồi trả request, không chờ I/O.",
-          why: "Handler gửi socket, email hay ghi file có thể chặn, nên `QueueHandler` chỉ đặt bản ghi vào queue (https://docs.python.org/3/howto/logging-cookbook.html).",
+          why: "Handler gửi email, socket, thậm chí DNS lookup có thể chặn; trong code async, cả handler file cũng chặn event loop. Vì vậy `QueueHandler` chỉ đặt bản ghi vào queue (https://docs.python.org/3/howto/logging-cookbook.html).",
         },
         {
           t: "**Queue đầy thì bỏ hoặc chặn** — Logback bỏ TRACE, DEBUG, INFO khi đầy 80%, đầy hẳn thì chặn thread gọi.",
-          why: "`AsyncAppender` có queue 256 sự kiện và `neverBlock` mặc định `false` (https://logback.qos.ch/manual/appenders-async-sift.html). Không chọn trước thì mặc định chọn thay: request chậm theo tốc độ ghi log.",
+          why: "`AsyncAppender` có queue 256 sự kiện và `neverBlock` mặc định `false` (https://logback.qos.ch/manual/appenders-async-sift.html). Python `QueueHandler` gặp queue có giới hạn đầy thì gọi `handleError`. Không chọn trước thì mặc định của thư viện chọn thay: request chậm theo tốc độ ghi log.",
         },
         {
           t: "**Thread riêng chạy handler chậm** và ghi một dòng JSON.",
@@ -73,7 +73,7 @@ BK.topic({
         },
         {
           t: "**Collector xoá attribute ngoài allow-list** trước khi lưu.",
-          why: "Redaction processor của OpenTelemetry Collector chỉ là lưới cuối: PII đã đi qua mạng và buffer trước khi tới đó (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
+          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric ngoài danh sách cho phép, nhưng chỉ là lưới cuối: PII đã đi qua mạng và buffer trước khi tới đó (https://opentelemetry.io/docs/security/handling-sensitive-data/). Processor lọc theo key, cộng regex `blocked_values` cho giá trị của key được phép; body log chỉ được xét khi là map, message chuỗi tự do không có key để lọc (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/redactionprocessor/README.md).",
         },
       ],
     },
@@ -82,15 +82,7 @@ BK.topic({
       points: [
         {
           t: "**Định dạng lười**: truyền tham số `logger.debug(\"x %s\", v)` thay vì f-string; tham số đắt thì bọc `isEnabledFor`.",
-          why: "Python hoãn định dạng chuỗi tới khi chắc chắn ghi, nhưng vẫn tính tham số trước khi gọi (https://docs.python.org/3/howto/logging.html#optimization). SLF4J dùng `{}` cùng lý do: câu log bị tắt không tốn công nối chuỗi (https://www.slf4j.org/faq.html#logging_performance).",
-        },
-        {
-          t: "**Ghi log qua queue**: thread của request chỉ đẩy vào `QueueHandler`, một thread riêng chạy handler chậm.",
-          why: "Docs Python nêu handler gửi email, socket, thậm chí DNS lookup có thể chặn; trong code async, cả handler file cũng chặn event loop (https://docs.python.org/3/howto/logging-cookbook.html). `QueueListener` chạy handler thật ở thread riêng.",
-        },
-        {
-          t: "**Queue log đầy thì phải chọn**: chặn thread gọi hay bỏ bớt log, và mặc định của thư viện đã chọn sẵn.",
-          why: "Logback `AsyncAppender`: queue 256 sự kiện; đầy 80% thì bỏ TRACE, DEBUG, INFO; đầy hẳn thì chặn thread gọi vì `neverBlock` mặc định là `false` (https://logback.qos.ch/manual/appenders-async-sift.html). Python `QueueHandler` gặp queue có giới hạn đầy thì gọi `handleError`.",
+          why: "Python vẫn tính tham số trước khi gọi, nên tham số đắt cần `isEnabledFor` chặn trước (https://docs.python.org/3/howto/logging.html#optimization). SLF4J dùng `{}` cùng lý do: câu log bị tắt không tốn công nối chuỗi (https://www.slf4j.org/faq.html#logging_performance).",
         },
         {
           t: "**Tắt thông tin caller** (file, dòng, hàm) ở hot path nếu không cần.",
@@ -106,10 +98,6 @@ BK.topic({
       title: "Chặn PII trong code",
       points: [
         {
-          t: "**Allow-list trường**: hàm log chỉ nhận key đã duyệt, không nhận cả object.",
-          why: "`log.info(user)` in mọi trường mà `__repr__` hoặc serializer có, kể cả trường thêm sau này. Allow-list làm trường mới mặc định không vào log. OpenTelemetry khuyên chỉ thu dữ liệu phục vụ observability (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
-        },
-        {
           t: "**Đánh dấu trường nhạy cảm ngay ở model**, ví dụ dataclass `field(repr=False)`.",
           why: "Trường có `repr=False` không xuất hiện trong `__repr__` sinh tự động, nên traceback hay log vô tình in object cũng không lộ (https://docs.python.org/3/library/dataclasses.html#dataclasses.field).",
         },
@@ -120,10 +108,6 @@ BK.topic({
         {
           t: "**Hash không phải ẩn danh** khi không gian giá trị nhỏ như user id số hay số điện thoại.",
           why: "OpenTelemetry cảnh báo hash đảo ngược được trên thực tế khi đầu vào nhỏ và đoán được; cân nhắc cắt bớt hoặc bỏ hẳn (https://opentelemetry.io/docs/security/handling-sensitive-data/). OWASP xếp hash chung với xoá, che, mã hoá là các cách xử lý trước khi ghi, không phải ẩn danh tự động (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
-        },
-        {
-          t: "**Collector redaction là lưới cuối**: processor xoá attribute ngoài allow-list trước khi lưu.",
-          why: "Redaction processor của OpenTelemetry Collector xoá attribute của span, log, metric không nằm trong danh sách cho phép (https://opentelemetry.io/docs/security/handling-sensitive-data/). README của processor mô tả lọc theo key của attribute, cộng regex `blocked_values` cho giá trị của key được phép. Body log chỉ được xét khi là map; message chuỗi tự do không có key để lọc (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/redactionprocessor/README.md).",
         },
       ],
     },

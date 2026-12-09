@@ -77,8 +77,8 @@ BK.topic({
           why: "Với matrix factorization, user mới dùng embedding của một user \"trung bình\", có thể tạo theo cụm feature. Softmax hay two-tower chấm được query hoặc item chưa có lúc train vì nhận vector feature làm input (https://developers.google.com/machine-learning/recommendation/dnn/re-ranking).",
         },
         {
-          t: "Model nặng ở tầng scoring chạy như online inference; feature phải giống lúc train. Xem Model Serving & Feature Store.",
-          why: "Lệch giữa feature lúc train và lúc serve làm model tốt offline nhưng kém khi chạy thật.",
+          t: "Model nặng ở tầng scoring chạy như online inference; feature phải giống lúc train.",
+          why: "Lệch giữa feature lúc train và lúc serve làm model tốt offline nhưng kém khi chạy thật. Xem Model Serving & Feature Store.",
         },
       ],
     },

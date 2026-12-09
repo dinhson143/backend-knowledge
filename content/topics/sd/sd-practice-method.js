@@ -78,7 +78,7 @@ BK.topic({
           why: "Đọc cho cảm giác đã hiểu; chỉ khi tự vẽ mới lộ chỗ không biết bước tiếp theo.",
         },
         {
-          t: "**Học thuộc HLD mẫu** — interviewer hỏi vì sao và trade-off là lời giải thuộc lòng lộ ngay.",
+          t: "**Học thuộc HLD mẫu** — lời giải thuộc lòng lộ ngay khi interviewer hỏi vì sao và trade-off.",
           why: "Interviewer hỏi lý do và trade-off để bắt câu trả lời học thuộc (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
         },
         {

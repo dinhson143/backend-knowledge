@@ -55,14 +55,11 @@ BK.topic({
       t: "**Đo về 0 qua trọn một chu kỳ nghiệp vụ**, không chỉ một tuần.",
       why: "Job theo tháng, quý hay năm (đối soát, báo cáo thuế) chỉ gọi vài lần mỗi năm. Đây là suy luận: cửa sổ đo phải dài hơn chu kỳ của consumer hiếm nhất.",
     },
-    {
-      t: "**Gỡ ngược với lúc dựng**: consumer đi trước, rồi traffic, DNS và route, dữ liệu và hạ tầng, cuối cùng quyền.",
-      why: "Mỗi bước sau chỉ an toàn khi bước trước đã xong. Xoá quyền trước khi consumer đi thì họ lỗi; xoá tài nguyên trước khi xoá DNS thì để lại DNS mồ côi.",
-    },
   ],
   sections: [
     {
       title: "Các bước gỡ một service",
+      intro: "Gỡ ngược với lúc dựng; bước sau chỉ an toàn khi bước trước xong, ví dụ xoá quyền trước khi consumer đi thì họ lỗi.",
       flow: true,
       points: [
         {

@@ -147,7 +147,7 @@ BK.topic({
       points: [
         {
           t: "**Hai leader cùng nhận ghi** — leader cũ chỉ bị cô lập, chưa chết, nên vẫn nhận ghi khi leader mới đã lên.",
-          why: "Hai leader cùng nhận ghi tạo ra hai lịch sử khác nhau, không có cách gộp tự động.",
+          why: "Hai lịch sử ghi khác nhau ra đời song song, và không có cách gộp tự động.",
         },
         {
           t: "**STONITH** (Shoot The Other Node In The Head) — buộc leader cũ ngừng hẳn trước khi leader mới nhận ghi.",

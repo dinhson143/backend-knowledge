@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Technical excellence", "Biết công nghệ, best practice hiện tại và pattern hợp đề.", "Không biết công nghệ sẵn có, dùng cách cũ, không nhận ra pattern quen."],
-        why: "Hello Interview cho rằng nhiều tài liệu System Design vẫn bám giả định phần cứng cũ, nên \"dùng cách cũ\" gồm cả thiết kế theo giới hạn đã lỗi thời. Xem Numbers to Know. Xem Bảng chọn công nghệ. Xem Common Patterns.",
+        why: "Hello Interview cho rằng nhiều tài liệu System Design vẫn bám giả định phần cứng cũ, nên \"dùng cách cũ\" gồm cả thiết kế theo giới hạn đã lỗi thời. Xem Numbers to Know, Bảng chọn công nghệ và Common Patterns.",
       },
       {
         cells: ["Communication and collaboration", "Giải thích rõ, đón góp ý, cùng interviewer giải bài.", "Nói khó hiểu, phòng thủ khi bị góp ý, lạc vào chi tiết một mình."],
@@ -61,10 +61,13 @@ BK.topic({
     {
       title: "Hiểu đúng về rubric",
       points: [
-        "Cùng bốn trục nhưng mức mong đợi tăng theo cấp. Xem Trình bày Deep Dive & Trade-off.",
         {
-          t: "Mỗi vòng cho ra một đề xuất trên thang điểm chung, rồi gộp với các vòng khác. Xem Quy trình & rubric phỏng vấn.",
-          why: "Tech Interview Handbook mô tả thang bốn bậc strong hire, hire, no hire, strong no hire; vài nơi thêm bậc giữa (https://www.techinterviewhandbook.org/coding-interview-rubrics/). Theo cách hiểu của site, một trục yếu rõ có thể kéo đề xuất của cả vòng xuống.",
+          t: "Cùng bốn trục nhưng mức mong đợi tăng theo cấp.",
+          why: "Xem Trình bày Deep Dive & Trade-off.",
+        },
+        {
+          t: "Mỗi vòng cho ra một đề xuất trên thang điểm chung, rồi gộp với các vòng khác.",
+          why: "Tech Interview Handbook mô tả thang bốn bậc strong hire, hire, no hire, strong no hire; vài nơi thêm bậc giữa (https://www.techinterviewhandbook.org/coding-interview-rubrics/). Theo cách hiểu của site, một trục yếu rõ có thể kéo đề xuất của cả vòng xuống. Xem Quy trình & rubric phỏng vấn.",
         },
       ],
     },

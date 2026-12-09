@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/rabbitmq-safe-path.svg",
-      caption: "Một message qua RabbitMQ: confirm mode, exchange route, quorum queue nhân bản trên 3 node, giao trong giới hạn prefetch, ack sau xử lý, lỗi thì sang DLX; khớp sáu bước của mục kế tiếp.",
+      caption: "Sáu khúc an toàn của một message qua RabbitMQ: confirm mode, exchange route, quorum queue nhân bản trên 3 node, giao theo prefetch, ack sau xử lý, lỗi thì sang DLX.",
       source: "https://www.rabbitmq.com/docs/quorum-queues",
     },
   ],

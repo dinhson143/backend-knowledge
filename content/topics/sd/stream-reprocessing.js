@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/stream-reprocessing-parallel-v2.svg",
-      caption: "Job v2 với group id mới đọc lại topic từ đầu, tắt side effect, ghi ra `revenue_v2`; so với `revenue_v1` khi bắt kịp rồi mới trỏ view sang, khớp sáu bước chạy bản mới song song.",
+      caption: "Job v2 với group id mới đọc lại topic từ đầu, tắt side effect, ghi ra `revenue_v2`; so với `revenue_v1` khi bắt kịp rồi mới trỏ view sang.",
       source: "https://www.linkedin.com/blog/engineering/data-streaming-processing/stream-processing-hard-problems-part-1-killing-lambda",
     },
   ],

@@ -21,7 +21,7 @@ BK.topic({
         head: ["Khái niệm", "Là gì"],
         rows: [
           {
-            cells: ["Khác queue", "Message không bị xoá khi đọc, nên nhiều group đọc độc lập và replay được."],
+            cells: ["Đọc không xoá", "Message không bị xoá khi đọc, nên nhiều group đọc độc lập và replay được."],
             why: "Mỗi consumer group giữ offset riêng; đặt offset về đầu là replay. Giới hạn song song theo partition và share group (Kafka 4.2): xem Kafka chuyên sâu. Consumer group của Redis Streams theo dõi từng message: xem Redis Streams Consumer Group.",
           },
           {
@@ -37,7 +37,7 @@ BK.topic({
         head: ["Khái niệm", "Là gì"],
         rows: [
           {
-            cells: ["Dùng khi", "Xử lý realtime (analytics, fraud), fan-out một event cho nhiều service, cần replay."],
+            cells: ["Khi nào dùng stream", "Xử lý realtime (analytics, fraud), fan-out một event cho nhiều service, cần replay."],
             why: "`OrderPlaced` publish một lần, inventory, email, analytics mỗi cái là một group. Replay hữu ích khi fix bug hoặc dựng service mới.",
           },
           {

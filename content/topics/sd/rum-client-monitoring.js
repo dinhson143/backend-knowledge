@@ -120,7 +120,7 @@ BK.topic({
         },
         {
           t: "**Gắn trace id hoặc session id vào sự kiện RUM** để từ một LCP hay INP xấu tìm ra request backend chậm.",
-          why: "Đây là cách ghép suy luận từ cơ chế trên, không phải quy định của chuẩn. LCP xấu do API chậm thì trace chỉ ra span; do ảnh lớn hay main thread bận thì backend không có gì để sửa.",
+          why: "Cách ghép này suy ra từ cơ chế trên; chuẩn không quy định nó. LCP xấu do API chậm thì trace chỉ ra span; do ảnh lớn hay main thread bận thì backend không có gì để sửa.",
         },
       ],
     },
