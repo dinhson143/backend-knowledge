@@ -1,0 +1,108 @@
+BK.sim({
+  id: "sqs-sns",
+  title: "SQS: visibility timeout, worker chậm và message hiện lại",
+  topics: ["sqs-sns", "queue"],
+  scenario: "SNS đẩy event đơn hàng vào một SQS standard queue; hai worker A và B cùng poll queue để gửi email xác nhận, mỗi email mất khoảng 2 phút.",
+  context: "Nhận message không xoá nó: message chỉ bị **ẩn** trong **visibility timeout** (mặc định 30 giây), hết giờ mà chưa `DeleteMessage` thì hiện lại cho worker khác (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Theo dõi dưới SQS: message đang ẩn hay hiện và đã được nhận bao nhiêu lần (`receive`).",
+  h: 300,
+  nodes: [
+    { id: "sns", x: 100, y: 55, label: "SNS topic", s: "order-events" },
+    { id: "q", x: 380, y: 150, label: "SQS queue", w: 160, s: "rỗng" },
+    { id: "dlq", x: 100, y: 250, label: "DLQ", s: "rỗng" },
+    { id: "A", x: 670, y: 55, label: "Worker A", s: "rảnh" },
+    { id: "B", x: 670, y: 250, label: "Worker B", s: "rảnh" },
+  ],
+  variants: [
+    {
+      name: "Timeout ngắn hơn thời gian xử lý",
+      steps: [
+        {
+          note: "SNS giao event `order#42` vào queue; message ở trạng thái **hiện**, chờ worker nhận.",
+          msgs: [["sns", "q", "order#42"]],
+          set: { q: "#42 hiện · receive=0" },
+          detail: "SNS gửi một bản message tới mỗi SQS queue đã subscribe topic (https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html). Từ đây SQS giữ message cho tới khi có ai xoá nó hoặc hết retention.",
+        },
+        {
+          note: "A gọi `ReceiveMessage`, nhận #42 kèm **receipt handle** h1; message bị ẩn 30 giây.",
+          msgs: [["A", "q", "ReceiveMessage"], ["q", "A", "#42 · handle h1", "ok"]],
+          set: { q: "#42 ẩn · receive=1", A: "gửi email · cần 2 phút" },
+          detail: "Receipt handle là mã gắn với **lần nhận**, không gắn với message; muốn xoá hay gia hạn phải đưa handle này (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-message-identifiers.html). Timeout bắt đầu chạy ngay lúc message được giao cho A.",
+        },
+        {
+          note: "Tới giây 30, A vẫn đang xử lý và chưa xoá: SQS cho #42 **hiện lại**.",
+          set: { q: "#42 hiện lại · receive=1" },
+          bad: ["q"],
+          detail: "SQS không biết A còn sống hay đã chết; nó chỉ thấy hết timeout mà chưa có `DeleteMessage`. Cơ chế này giúp không mất message khi worker crash, nhưng cũng chính nó gây xử lý trùng khi worker chỉ chậm.",
+        },
+        {
+          note: "B nhận #42 lần thứ hai, với handle mới h2, và cũng bắt đầu gửi email.",
+          msgs: [["B", "q", "ReceiveMessage"], ["q", "B", "#42 · handle h2", "warn"]],
+          set: { q: "#42 ẩn · receive=2", B: "gửi email lần 2" },
+          bad: ["B"],
+          detail: "Hai worker giờ cùng xử lý một đơn. API reference cảnh báo đúng tình huống này: worker xử lý quá visibility timeout thì worker khác có thể nhận cùng message và xử lý trùng (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html).",
+        },
+        {
+          note: "A gửi xong email rồi `DeleteMessage` bằng handle cũ h1; message **có thể không bị xoá**.",
+          msgs: [["A", "q", "DeleteMessage h1", "warn"]],
+          set: { A: "đã gửi email #1" },
+          detail: "Mỗi lần nhận sinh một handle khác; xoá phải dùng handle **mới nhất**, nếu không message có thể không bị xoá (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-message-identifiers.html). Handle mới nhất đang nằm ở B, nên A không chắc dọn được message.",
+        },
+        {
+          note: "B gửi xong và xoá bằng h2: message biến mất, nhưng khách đã nhận **hai email**.",
+          msgs: [["B", "q", "DeleteMessage h2", "ok"]],
+          set: { q: "đã xoá · receive=2", B: "đã gửi email #2" },
+          bad: ["A", "B"],
+          detail: "Queue sạch, metric không báo lỗi gì, nhưng tác dụng phụ đã xảy ra hai lần. Kể cả timeout đủ dài, standard queue vẫn không bảo đảm không giao trùng vì giao theo kiểu at-least-once, nên worker luôn phải **idempotent** (chạy lại không đổi kết quả), ví dụ ghi `order_id` đã gửi email rồi bỏ qua lần sau.",
+          lesson: "Visibility timeout ngắn hơn thời gian xử lý thì message hiện lại và worker khác xử lý trùng; đặt timeout theo thời gian xử lý thật và luôn viết worker idempotent.",
+        },
+      ],
+    },
+    {
+      name: "Heartbeat gia hạn và DLQ",
+      steps: [
+        {
+          note: "A nhận #42 với handle h1; message ẩn 30 giây như cũ.",
+          msgs: [["sns", "q", "order#42"], ["A", "q", "ReceiveMessage"], ["q", "A", "#42 · handle h1", "ok"]],
+          set: { q: "#42 ẩn · receive=1", A: "gửi email · cần 2 phút" },
+          detail: "Cấu hình queue giống hệt variant trước: visibility timeout 30 giây. Khác biệt nằm ở code worker.",
+        },
+        {
+          note: "Trong lúc xử lý, A chạy **heartbeat**: chẳng hạn mỗi 20 giây gọi `ChangeMessageVisibility` đẩy hạn thêm 30 giây.",
+          msgs: [["A", "q", "ChangeMessageVisibility 30s"], ["B", "q", "ReceiveMessage"], ["q", "B", "rỗng", "warn"]],
+          set: { q: "#42 vẫn ẩn · receive=1", B: "poll rỗng" },
+          good: ["A"],
+          detail: "Docs khuyên dùng heartbeat để gia hạn theo nhịp, giữ message ẩn tới khi xử lý xong. Tổng thời gian ẩn tối đa 12 giờ tính từ lần nhận đầu, gia hạn không reset mốc này (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Nhịp 20 giây là ví dụ: miễn là gia hạn trước khi hạn cũ hết.",
+        },
+        {
+          note: "A gửi email xong và `DeleteMessage` bằng h1, handle mới nhất: #42 bị xoá, khách nhận **một email**.",
+          msgs: [["A", "q", "DeleteMessage h1", "ok"]],
+          set: { q: "đã xoá · receive=1", A: "đã gửi 1 email" },
+          good: ["A", "q"],
+          detail: "Không ai nhận lại message nên h1 vẫn là handle mới nhất và lệnh xoá có hiệu lực. Nếu A crash giữa chừng, heartbeat dừng theo, message hiện lại sau tối đa 30 giây cho worker khác: vẫn không mất message.",
+        },
+        {
+          note: "Event `order#43` có payload hỏng: worker nào nhận cũng **crash**, ba lần liên tiếp.",
+          msgs: [["sns", "q", "order#43"], ["q", "A", "#43 lần 1", "err"], ["q", "B", "#43 lần 2", "err"], ["q", "A", "#43 lần 3", "err"]],
+          set: { q: "#43 · receive=3", A: "crash", B: "crash" },
+          bad: ["A", "B"],
+          detail: "Đây là **poison message**: lỗi nằm ở dữ liệu nên retry bao nhiêu cũng hỏng. Mỗi lần nhận không xoá và không gia hạn tính là một lần nhận thất bại (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html).",
+        },
+        {
+          note: "Redrive policy đặt `maxReceiveCount=3`; số lần nhận vượt 3 nên SQS **chuyển #43 sang DLQ**.",
+          msgs: [["q", "dlq", "move #43", "warn"]],
+          set: { q: "trống · #43 đã rời", dlq: "#43 · chờ điều tra", A: "rảnh", B: "rảnh" },
+          good: ["q"],
+          detail: "`maxReceiveCount` là số lần message được nhận trước khi chuyển sang DLQ; khi `ReceiveCount` vượt giá trị này, SQS chuyển message đi (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html). Worker thôi tốn công cho #43, các message khác chạy bình thường.",
+        },
+        {
+          note: "Team sửa bug parse, rồi **redrive** #43 từ DLQ về queue; A xử lý thành công.",
+          msgs: [["dlq", "q", "redrive #43"], ["q", "A", "#43", "ok"], ["A", "q", "DeleteMessage", "ok"]],
+          set: { dlq: "rỗng", q: "#43 đã xoá", A: "xử lý #43 xong" },
+          good: ["A", "dlq"],
+          detail: "DLQ dùng để xem log, xem nội dung message lỗi và kiểm tra worker có đủ thời gian không, rồi đưa message ra bằng DLQ redrive (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html). Đặt `maxReceiveCount` quá thấp thì một lỗi tạm thời cũng đẩy message vào DLQ.",
+          lesson: "Heartbeat `ChangeMessageVisibility` giữ message ẩn suốt lúc xử lý nên không trùng; message hỏng thật thì `maxReceiveCount` đưa nó sang DLQ để sửa rồi redrive.",
+        },
+      ],
+    },
+  ],
+});

@@ -1,0 +1,95 @@
+BK.sim({
+  id: "aws-lambda",
+  title: "Lambda đọc batch SQS: có và không ReportBatchItemFailures",
+  topics: ["aws-lambda", "sqs-sns"],
+  scenario: "Lambda nhận một batch 5 đơn hàng m1…m5 từ SQS, trong đó m3 có `qty=0` nên lần nào xử lý cũng lỗi: xem message nào quay lại queue và đơn nào bị ghi trùng.",
+  context: "**Event source mapping** (ESM) là bộ poll do Lambda chạy: nó đọc batch từ queue, gọi function đồng bộ và xoá message khi batch thành công (https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html). Trong lúc xử lý, message vẫn nằm trong queue nhưng bị ẩn trong **visibility timeout**; queue có redrive policy `maxReceiveCount=5` trỏ sang DLQ (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html). Handler ghi đơn bằng lệnh ghi thường, chưa idempotent.",
+  h: 300,
+  nodes: [
+    { id: "sqs", x: 90, y: 150, label: "SQS queue", s: "m1–m5 sẵn sàng" },
+    { id: "poller", x: 285, y: 60, label: "ESM poller", s: "batch size 5" },
+    { id: "fn", x: 580, y: 60, label: "Lambda handler" },
+    { id: "db", x: 730, y: 160, w: 130, label: "Bảng orders", s: "trống" },
+    { id: "dlq", x: 300, y: 240, label: "DLQ", s: "trống" },
+  ],
+  variants: [
+    {
+      name: "Không bật ReportBatchItemFailures",
+      steps: [
+        {
+          note: "Poller nhận batch m1…m5 và gọi handler một lần cho cả batch.",
+          msgs: [["sqs", "poller", "nhận m1…m5"], ["poller", "fn", "invoke · 5 records"]],
+          set: { sqs: "m1–m5 ẩn · lần nhận 1", poller: "chờ kết quả", fn: "đang chạy batch" },
+          detail: "Nhận xong, message chưa bị xoá: chúng vẫn ở trong queue nhưng ẩn trong suốt visibility timeout, để consumer khác không lấy trùng lúc đang xử lý (https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html).",
+        },
+        {
+          note: "Handler ghi m1, m2 vào DB, tới m3 thì **ném lỗi**; m4, m5 chưa chạy.",
+          msgs: [["fn", "db", "ghi m1, m2", "ok"], ["fn", "poller", "lỗi: qty phải dương", "err"]],
+          set: { db: "m1, m2 · 1 lần", fn: "ném lỗi ở m3" },
+          bad: ["fn"],
+          detail: "Handler xử lý tuần tự trong một vòng lặp, nên lỗi ở m3 cắt ngang luôn m4, m5. Với Lambda, function ném lỗi nghĩa là cả lần gọi thất bại, không có khái niệm thành công một phần.",
+        },
+        {
+          note: "Cả batch bị coi là lỗi: Lambda **không xoá** message nào, hết visibility timeout thì cả 5 hiện lại.",
+          set: { sqs: "m1–m5 hiện lại", poller: "giảm concurrency" },
+          bad: ["sqs"],
+          detail: "Mặc định, batch lỗi thì mọi message trong đó quay lại queue, kể cả m1, m2 đã xử lý xong. Lỗi do code nên Lambda còn backoff: giảm dần concurrency dành cho ESM này (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
+        },
+        {
+          note: "Lần nhận 2: handler ghi **m1, m2 thêm lần nữa**, rồi lại lỗi ở m3.",
+          msgs: [["sqs", "poller", "nhận m1…m5 lần 2"], ["poller", "fn", "invoke · 5 records"], ["fn", "db", "ghi m1, m2", "warn"], ["fn", "poller", "lỗi ở m3", "err"]],
+          set: { sqs: "m1–m5 ẩn · lần nhận 2", db: "m1, m2 · 2 lần (trùng)" },
+          bad: ["db"],
+          detail: "Lệnh ghi thường không biết đơn đã có, nên mỗi vòng lặp lại tạo thêm một bản. ESM giao **ít nhất một lần** (at-least-once), vì vậy AWS khuyên handler phải idempotent: ghi lại cùng message không đổi kết quả (https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html).",
+        },
+        {
+          note: "Vòng này lặp tới khi mỗi message bị nhận quá `maxReceiveCount=5`; SQS chuyển **cả 5** sang DLQ.",
+          msgs: [["sqs", "dlq", "m1…m5", "err"]],
+          set: { sqs: "trống", dlq: "m1–m5", db: "m1, m2 ×5 · thiếu m4, m5" },
+          bad: ["dlq", "db"],
+          detail: "`maxReceiveCount` là số lần consumer được nhận một message trước khi SQS chuyển nó sang DLQ (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html). Kết quả tệ cả hai phía: m1, m2 bị ghi 5 lần, còn m4, m5 hợp lệ nhưng chưa từng chạy và giờ nằm trong DLQ cùng m3.",
+          lesson: "Không bật partial batch response thì một message hỏng kéo cả batch chạy lại: message tốt bị ghi trùng, message chưa tới lượt bị đẩy vào DLQ.",
+        },
+      ],
+    },
+    {
+      name: "Bật ReportBatchItemFailures",
+      steps: [
+        {
+          note: "ESM bật `ReportBatchItemFailures`; poller nhận m1…m5 và gọi handler.",
+          msgs: [["sqs", "poller", "nhận m1…m5"], ["poller", "fn", "invoke · 5 records"]],
+          set: { sqs: "m1–m5 ẩn · lần nhận 1", poller: "chờ kết quả", fn: "đang chạy batch" },
+          detail: "Bật bằng `FunctionResponseTypes` của event source mapping, ví dụ `aws lambda update-event-source-mapping --function-response-types ReportBatchItemFailures` (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html). Chỉ bật cờ chưa đủ: code phải trả đúng định dạng ở bước sau.",
+        },
+        {
+          note: "Handler bắt lỗi **từng message**: ghi m1, m2, m4, m5 và trả `batchItemFailures: [m3]`.",
+          msgs: [["fn", "db", "ghi m1, m2, m4, m5", "ok"], ["fn", "poller", "batchItemFailures: [m3]", "warn"]],
+          set: { db: "m1, m2, m4, m5 · 1 lần", fn: "trả về [m3]" },
+          good: ["fn"],
+          detail: "Mỗi phần tử là `{ itemIdentifier: messageId }`. Nếu handler vẫn **ném lỗi** ra ngoài, hoặc trả `itemIdentifier` rỗng hay không tồn tại, Lambda coi cả batch là lỗi như biến thể kia (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
+        },
+        {
+          note: "Lambda xoá 4 message thành công; chỉ **m3** còn ẩn chờ hết visibility timeout.",
+          msgs: [["poller", "sqs", "xoá m1, m2, m4, m5", "ok"]],
+          set: { sqs: "m3 ẩn · chờ hiện lại", poller: "không backoff" },
+          good: ["db"],
+          detail: "Function trả về một response (dù có báo lỗi trong `batchItemFailures`) thì Lambda không backoff, nên message lỗi không làm chậm cả queue. Ném lỗi hoặc timeout thì vẫn bị backoff (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
+        },
+        {
+          note: "m3 hiện lại và được nhận lại, nhưng `qty=0` nên lần nào cũng lỗi.",
+          msgs: [["sqs", "poller", "nhận m3 lần 2…5"], ["poller", "fn", "invoke · 1 record"], ["fn", "poller", "batchItemFailures: [m3]", "warn"]],
+          set: { sqs: "m3 · đã nhận 5 lần", fn: "m3 vẫn lỗi" },
+          detail: "Retry chỉ giúp với lỗi tạm thời như DB timeout. Lỗi do dữ liệu (poison message) thì thử bao nhiêu lần cũng hỏng, nên cần một điểm dừng là `maxReceiveCount`; AWS khuyên đặt ít nhất 5 để Lambda còn vài lần thử lại cho lỗi tạm thời (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html).",
+        },
+        {
+          note: "Quá `maxReceiveCount`, SQS chuyển **chỉ m3** sang DLQ; bốn đơn kia đã xong đúng một lần.",
+          msgs: [["sqs", "dlq", "m3", "warn"]],
+          set: { sqs: "trống", dlq: "m3 · chờ người xem" },
+          good: ["dlq", "db"],
+          detail: "DLQ giữ riêng message hỏng để đọc log, sửa dữ liệu rồi redrive về queue gốc (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html). Handler vẫn nên idempotent, vì ESM giao at-least-once và message có thể tới hai lần ngay cả khi không lỗi.",
+          lesson: "Bật `ReportBatchItemFailures` và trả `batchItemFailures` thay vì ném lỗi: chỉ message hỏng quay lại rồi vào DLQ, message tốt được xoá sau một lần.",
+        },
+      ],
+    },
+  ],
+});

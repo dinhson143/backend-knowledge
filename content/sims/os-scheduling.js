@@ -1,0 +1,111 @@
+BK.sim({
+  id: "os-scheduling",
+  title: "cpu.max: quota cạn giữa chu kỳ",
+  topics: ["os-scheduling", "os-containers-primitives"],
+  scenario: "Một container đặt `cpu.max` là `20000 100000` nhận request cần 4 thread cùng chạy, mỗi thread 8 ms CPU; xem request chờ bao lâu.",
+  context: "`cpu.max` cho cgroup dùng tối đa **quota** micro giây CPU trong mỗi **period**, ở đây 20 ms trên 100 ms; quota tính cộng trên mọi core (https://docs.kernel.org/admin-guide/cgroup-v2.html). Hết quota giữa chu kỳ thì mọi thread của cgroup bị **throttle** (bắt đứng chờ) tới chu kỳ sau (https://docs.kernel.org/scheduler/sched-bwc.html). Theo dõi quota còn lại và `cpu.stat`.",
+  h: 300,
+  variants: [
+    {
+      name: "Chỉ có cpu.max, không burst",
+      nodes: [
+        { id: "req", x: 90, y: 150, label: "Request", w: 120 },
+        { id: "th", x: 300, y: 150, label: "4 worker thread", w: 150 },
+        { id: "quota", x: 540, y: 55, label: "cgroup cpu.max", w: 160, s: "20 ms / 100 ms" },
+        { id: "cpu", x: 540, y: 245, label: "4 CPU core", w: 150 },
+        { id: "stat", x: 720, y: 150, label: "cpu.stat", w: 150, s: "nr_throttled=0" },
+      ],
+      steps: [
+        {
+          note: "Chu kỳ 100 ms bắt đầu, cgroup được nạp **quota 20 ms** thời gian CPU.",
+          set: { quota: "t=0 · còn 20 ms" },
+          good: ["quota"],
+          detail: "`20000 100000` nghĩa là được dùng tối đa 20.000 µs CPU trong mỗi 100.000 µs. Mặc định là `max 100000`, tức không giới hạn (https://docs.kernel.org/admin-guide/cgroup-v2.html).",
+        },
+        {
+          note: "Request tới, chia việc cho **4 thread**, mỗi thread cần 8 ms CPU, tổng 32 ms.",
+          msgs: [["req", "th", "cần 4 × 8 ms CPU"]],
+          set: { req: "đang xử lý", th: "4 thread runnable" },
+          detail: "32 ms CPU lớn hơn quota 20 ms của cả chu kỳ. Máy còn nhiều core rảnh không giúp gì, vì giới hạn nằm ở cgroup chứ không ở phần cứng.",
+        },
+        {
+          note: "Mỗi core xin một **slice 5 ms** từ quota; 4 core lấy hết 20 ms ngay.",
+          msgs: [{ par: [["th", "quota", "xin slice ×4"], ["th", "cpu", "chạy song song"]] }, ["quota", "th", "cấp 4 × 5 ms", "ok"]],
+          set: { quota: "t=0 · còn 0 ms", cpu: "4 core bận", th: "mỗi thread chạy 5 ms" },
+          detail: "Quota chuyển từ kho chung sang run queue của từng CPU theo lát gọi là **slice**, mặc định 5 ms qua `sched_cfs_bandwidth_slice_us` (https://docs.kernel.org/scheduler/sched-bwc.html). 4 thread chạy song song nên 20 ms CPU chỉ tương ứng 5 ms đồng hồ.",
+        },
+        {
+          note: "Tới t=5 ms quota cạn: cả 4 thread bị **throttle**, `nr_throttled` tăng.",
+          msgs: [["quota", "th", "throttle tới t=100", "err"], ["quota", "stat", "nr_throttled +1", "warn"]],
+          set: { th: "throttled · còn 3 ms/thread", stat: "nr_throttled=1", cpu: "rảnh, cgroup chờ" },
+          bad: ["th", "quota"],
+          detail: "Khi quota đã cấp hết, thread nào xin thêm đều bị throttle và không chạy lại được tới chu kỳ sau, lúc quota được nạp lại (https://docs.kernel.org/scheduler/sched-bwc.html). Mỗi thread mới làm 5 trong 8 ms việc.",
+        },
+        {
+          note: "Request đứng chờ **95 ms** dù core rảnh; CPU trung bình vẫn trông thấp.",
+          set: { req: "chờ 95 ms", stat: "nr_throttled=1 · throttled_usec↑" },
+          bad: ["req"],
+          detail: "Cả chu kỳ cgroup chỉ dùng 20 ms CPU, nên biểu đồ CPU trung bình theo phút không báo gì bất thường. `cpu.stat` mới thấy chuyện này qua `nr_throttled` và `throttled_usec` (https://docs.kernel.org/admin-guide/cgroup-v2.html).",
+        },
+        {
+          note: "t=100 ms: quota nạp lại, mỗi thread chạy nốt 3 ms, request xong lúc **t≈103 ms**.",
+          msgs: [["quota", "th", "nạp lại 20 ms", "ok"], ["th", "cpu", "chạy 3 ms"], ["th", "req", "xong t≈103 ms", "warn"]],
+          set: { quota: "t=100 · còn 8 ms", th: "xong", cpu: "4 core bận 3 ms", req: "latency ≈ 103 ms" },
+          detail: "Việc chỉ cần 8 ms đồng hồ nếu không bị giới hạn, nhưng mất khoảng 103 ms. Request nào rơi vào khoảng throttle đều chịu độ trễ theo nhịp period, nên p99 nhảy theo bậc 100 ms.",
+          lesson: "Nhiều thread cùng chạy đốt quota `cpu.max` rất nhanh rồi phải chờ hết chu kỳ: xem `nr_throttled`, đừng nhìn CPU trung bình.",
+        },
+      ],
+    },
+    {
+      name: "Thêm cpu.max.burst 20 ms",
+      nodes: [
+        { id: "req", x: 90, y: 150, label: "Request", w: 120 },
+        { id: "th", x: 300, y: 150, label: "4 worker thread", w: 150 },
+        { id: "quota", x: 540, y: 55, label: "cgroup cpu.max", w: 160, s: "20/100 ms · burst 20" },
+        { id: "cpu", x: 540, y: 245, label: "4 CPU core", w: 150 },
+        { id: "stat", x: 720, y: 150, label: "cpu.stat", w: 150, s: "nr_throttled=0" },
+      ],
+      steps: [
+        {
+          note: "Mấy chu kỳ trước cgroup rảnh; quota chưa dùng được **dồn lại**, tối đa bằng burst 20 ms.",
+          set: { quota: "t=0 · còn 20 + 20 ms" },
+          good: ["quota"],
+          detail: "`cpu.max.burst` mặc định 0 và chỉ nhận giá trị trong khoảng 0 tới quota (https://docs.kernel.org/admin-guide/cgroup-v2.html). Burst cho cgroup tích phần quota chưa dùng để tiêu sau, tức vay trước phần thời gian sẽ để trống về sau (https://docs.kernel.org/scheduler/sched-bwc.html).",
+        },
+        {
+          note: "Request tới, vẫn cần **4 thread × 8 ms**, tổng 32 ms CPU.",
+          msgs: [["req", "th", "cần 4 × 8 ms CPU"]],
+          set: { req: "đang xử lý", th: "4 thread runnable" },
+          detail: "Tải giống hệt variant trước. Khác biệt duy nhất là cgroup có 40 ms dùng được trong chu kỳ này thay vì 20 ms.",
+        },
+        {
+          note: "4 core lấy slice liên tục; 32 ms nằm gọn trong 40 ms, **không bị throttle**.",
+          msgs: [{ par: [["th", "quota", "xin slice"], ["th", "cpu", "chạy song song"]] }, ["quota", "th", "đủ 32 ms", "ok"]],
+          set: { quota: "t=8 · còn 8 ms", cpu: "4 core bận 8 ms", th: "mỗi thread chạy 8 ms" },
+          detail: "Mỗi thread chạy liền 8 ms trên core của nó. 12 ms vượt quota được lấy từ phần đã dồn của các chu kỳ rảnh trước.",
+        },
+        {
+          note: "Request xong lúc **t=8 ms**; `nr_bursts` tăng, `nr_throttled` vẫn 0.",
+          msgs: [["th", "req", "xong t=8 ms", "ok"], ["quota", "stat", "nr_bursts +1", "ok"]],
+          set: { req: "latency 8 ms", th: "xong", stat: "nr_throttled=0 · nr_bursts=1" },
+          good: ["req", "stat"],
+          detail: "`nr_bursts` đếm số chu kỳ có dùng burst, `burst_time` cộng dồn thời gian chạy vượt quota (https://docs.kernel.org/scheduler/sched-bwc.html). Trong cgroup v2 hai số này là `nr_bursts` và `burst_usec` trong `cpu.stat`.",
+        },
+        {
+          note: "Cái giá: 12 ms vượt quota lấn CPU của cgroup khác trên cùng máy.",
+          set: { cpu: "cgroup khác bị chen" },
+          bad: ["cpu"],
+          detail: "Kernel ghi rõ burst vay thời gian bây giờ đổi lấy phần để trống sau này, và phải trả bằng nhiễu lớn hơn với người dùng khác (https://docs.kernel.org/scheduler/sched-bwc.html). Burst lớn hơn cho phép đỉnh lớn hơn nhưng nhiễu cũng nhiều hơn.",
+        },
+        {
+          note: "Nếu request dồn tới **liên tục**, phần dồn cạn và throttle quay lại.",
+          msgs: [["quota", "stat", "nr_throttled +1", "warn"]],
+          set: { quota: "burst đã cạn", stat: "nr_throttled tăng lại" },
+          bad: ["quota"],
+          detail: "Burst chỉ có từ chu kỳ dùng ít hơn quota, nên chỉ cứu tải dạng gai. Tải nặng đều thì phải nâng quota trong `cpu.max` hoặc giảm số thread bận cùng lúc. PSI `cpu.pressure` của cgroup cho biết phần thời gian có task chờ CPU (https://docs.kernel.org/accounting/psi.html).",
+          lesson: "`cpu.max.burst` cho tải dạng gai tiêu phần quota đã để dành nên khỏi bị throttle; tải nặng đều vẫn cần quota đủ lớn.",
+        },
+      ],
+    },
+  ],
+});

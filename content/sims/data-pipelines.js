@@ -1,0 +1,108 @@
+BK.sim({
+  id: "data-pipelines",
+  title: "Chạy lại DAG: INSERT nhân đôi và ghi đè phân vùng",
+  topics: ["data-pipelines"],
+  scenario: "Task daily nạp đơn hàng ngày 06/12 vào kho bị lỗi giữa chừng rồi được retry; xem bảng còn đúng 1.000 dòng hay không.",
+  context: "Nguồn có đúng **1.000 đơn** ngày 06/12. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong phân vùng `dt=06/12`.",
+  h: 300,
+  nodes: [
+    { id: "sch", x: 90, y: 150, label: "Scheduler" },
+    { id: "task", x: 340, y: 150, label: "Task load" },
+    { id: "src", x: 640, y: 55, label: "Nguồn orders", w: 160, s: "06/12: 1.000 đơn" },
+    { id: "tbl", x: 640, y: 245, label: "Bảng kho", w: 160, s: "dt=06/12: 0 dòng" },
+  ],
+  variants: [
+    {
+      name: "INSERT + datetime.now()",
+      steps: [
+        {
+          note: "Scheduler tạo run cho khoảng **[06/12, 07/12)** sau khi khoảng đó đóng.",
+          msgs: [["sch", "task", "lần 1"]],
+          set: { sch: "run 06/12 · lần 1", task: "chạy 00:05 07/12" },
+          detail: "Data interval là khoảng dữ liệu mà run phụ trách; Dag run thường được lên lịch sau khi khoảng đó kết thúc (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html). Run này phụ trách đúng ngày 06/12.",
+        },
+        {
+          note: "Task đọc \"24 giờ gần nhất\" theo `datetime.now()`, không theo khoảng của run.",
+          msgs: [["task", "src", "ts >= now() - 1 ngày"], ["src", "task", "~1.000 đơn", "ok"]],
+          set: { task: "đọc theo now()" },
+          detail: "Chạy lúc 00:05 thì khoảng này gần trùng ngày 06/12, nên lần đầu trông như đúng. Nhưng kết quả phụ thuộc giờ chạy: Airflow nói `datetime.now()` không bao giờ được dùng trong task vì mỗi lần chạy ra kết quả khác (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
+        },
+        {
+          note: "Task `INSERT` được **600 dòng** thì worker chết, task báo lỗi.",
+          msgs: [["task", "tbl", "INSERT 600 dòng", "warn"]],
+          set: { task: "FAILED", tbl: "dt=06/12: 600 dòng" },
+          bad: ["task", "tbl"],
+          detail: "Mỗi lệnh INSERT đã ghi xong là ở lại trong bảng, nên dashboard đang thấy nửa ngày doanh thu. Airflow khuyên task không bao giờ để lại kết quả dở dang, giống một giao dịch database (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
+        },
+        {
+          note: "Retry chạy lúc 06:00 ngày 07/12, `now()` giờ trỏ sang một khoảng khác.",
+          msgs: [["sch", "task", "retry", "warn"], ["task", "src", "ts >= now() - 1 ngày"], ["src", "task", "950 đơn, lệch ngày", "warn"]],
+          set: { sch: "run 06/12 · lần 2", task: "đọc 950 dòng lệch ngày" },
+          bad: ["task"],
+          detail: "Khoảng đọc giờ là 06:00 ngày 06/12 tới 06:00 ngày 07/12: thiếu 200 đơn đầu ngày 06/12 và lẫn 150 đơn của ngày 07/12. Cùng một run mà dữ liệu đầu vào đã khác lần trước.",
+        },
+        {
+          note: "Task lại `INSERT` thêm 950 dòng vào phân vùng 06/12.",
+          msgs: [["task", "tbl", "INSERT 950 dòng", "err"]],
+          set: { task: "SUCCESS", tbl: "dt=06/12: 1.550 dòng" },
+          bad: ["tbl"],
+          detail: "INSERT chỉ chèn thêm, không biết lần trước đã ghi gì. Airflow cảnh báo đúng chuyện này: INSERT khi chạy lại có thể sinh dòng trùng, nên thay bằng UPSERT (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
+        },
+        {
+          note: "Bảng có **1.550 dòng** thay vì 1.000: có đơn bị đếm hai lần, có đơn của ngày khác.",
+          set: { tbl: "1.550 dòng · sai số liệu" },
+          bad: ["tbl"],
+          detail: "Đơn 06/12 nào có mặt ở cả hai lần ghi thì bị đếm hai lần, cộng thêm 150 đơn của ngày 07/12. Task báo SUCCESS nên không ai được cảnh báo, và chạy lại thêm lần nữa chỉ làm số dòng tăng tiếp.",
+          lesson: "Đọc theo `now()` và ghi bằng `INSERT` làm mỗi lần chạy lại cho kết quả khác và nhân đôi dòng; task lỗi rồi retry là thành sai số liệu.",
+        },
+      ],
+    },
+    {
+      name: "Khoảng của run + ghi đè phân vùng",
+      steps: [
+        {
+          note: "Scheduler tạo run cho khoảng **[06/12, 07/12)** sau khi khoảng đó đóng.",
+          msgs: [["sch", "task", "lần 1"]],
+          set: { sch: "run 06/12 · lần 1", task: "khoảng [06/12, 07/12)" },
+          detail: "Run nhận `data_interval_start` = 06/12 và `data_interval_end` = 07/12 (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html). Hai giá trị này gắn với run, không đổi dù run chạy lúc nào hay chạy lại bao nhiêu lần.",
+        },
+        {
+          note: "Task chỉ đọc đơn trong khoảng `data_interval_start` tới `data_interval_end`.",
+          msgs: [["task", "src", "ts trong [06/12, 07/12)"], ["src", "task", "1.000 đơn", "ok"]],
+          set: { task: "đọc 1.000 dòng" },
+          good: ["task"],
+          detail: "Airflow khuyên đọc và ghi trong một phân vùng cụ thể, lấy `data_interval_start` làm khoá phân vùng (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Đầu vào giờ chỉ phụ thuộc run, không phụ thuộc đồng hồ.",
+        },
+        {
+          note: "Task `INSERT OVERWRITE` phân vùng `dt=06/12` thì worker chết trước khi commit.",
+          msgs: [["task", "tbl", "OVERWRITE dt=06/12", "warn"]],
+          set: { task: "FAILED", tbl: "snapshot cũ · 0 dòng" },
+          bad: ["task"],
+          detail: "Bảng Iceberg chỉ đổi khi commit thay con trỏ tới file metadata bằng một thao tác nguyên tử; reader luôn đọc một snapshot nhất quán (https://iceberg.apache.org/docs/latest/reliability/). Commit chưa xảy ra nên người đọc vẫn thấy snapshot cũ, không thấy nửa phân vùng.",
+        },
+        {
+          note: "Retry lúc 06:00 đọc lại đúng khoảng [06/12, 07/12) và nhận cùng 1.000 đơn.",
+          msgs: [["sch", "task", "retry"], ["task", "src", "ts trong [06/12, 07/12)"], ["src", "task", "1.000 đơn", "ok"]],
+          set: { sch: "run 06/12 · lần 2", task: "đọc 1.000 dòng" },
+          good: ["task"],
+          detail: "Giờ chạy khác nhưng khoảng dữ liệu của run giữ nguyên, nên đầu vào giống hệt lần 1. Đây là điều kiện để retry cho cùng kết quả.",
+        },
+        {
+          note: "Overwrite commit nguyên tử: phân vùng 06/12 được **thay hẳn** bằng 1.000 dòng.",
+          msgs: [["task", "tbl", "OVERWRITE dt=06/12", "ok"]],
+          set: { task: "SUCCESS", tbl: "dt=06/12: 1.000 dòng" },
+          good: ["tbl"],
+          detail: "Với dynamic overwrite, phân vùng nào có dòng trong kết quả `SELECT` thì bị thay thế, và overwrite trên bảng Iceberg là thao tác nguyên tử (https://iceberg.apache.org/docs/latest/spark-writes/). Mỗi lần ghi tạo một snapshot mới, các phân vùng khác giữ nguyên.",
+        },
+        {
+          note: "Backfill 04/12 tới 06/12: mỗi run ghi đè phân vùng của mình, 06/12 vẫn **1.000 dòng**.",
+          msgs: [["sch", "task", "backfill"], ["task", "tbl", "OVERWRITE 3 phân vùng", "ok"]],
+          set: { sch: "backfill 04–06/12", tbl: "dt=06/12: 1.000 dòng" },
+          good: ["tbl"],
+          detail: "Backfill chạy lại Dag cho mọi khoảng trong dải ngày đã chọn (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html). Vì mỗi run đọc đúng khoảng của nó và thay đúng phân vùng của nó, chạy lại bao nhiêu lần số dòng cũng không đổi.",
+          lesson: "Đọc theo khoảng của run và ghi đè đúng phân vùng bằng commit nguyên tử thì retry hay backfill đều cho cùng kết quả, không có dòng trùng.",
+        },
+      ],
+    },
+  ],
+});

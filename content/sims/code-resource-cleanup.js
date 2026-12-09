@@ -1,0 +1,117 @@
+BK.sim({
+  id: "code-resource-cleanup",
+  title: "Try-with-resources, defer và suppressed exception",
+  topics: ["code-resource-cleanup"],
+  scenario: "Java mở connection rồi statement, thân khối và cả hai `close()` đều ném lỗi; Go mở 10.000 file trong một vòng lặp có `defer f.Close()`.",
+  context: "Cả hai cơ chế gắn việc dọn resource vào scope, nhưng scope khác nhau: try-with-resources dọn khi rời **khối `try`**, còn `defer` của Go chỉ chạy khi **cả hàm bao ngoài** return. Theo dõi dưới mỗi node: resource đang mở hay đã đóng, và lỗi nào đang được giữ.",
+  h: 300,
+  variants: [
+    {
+      name: "Java: try-with-resources",
+      nodes: [
+        { id: "code", x: 100, y: 150, label: "Khối try", s: "chưa chạy" },
+        { id: "conn", x: 400, y: 50, label: "conn", s: "chưa mở" },
+        { id: "stmt", x: 400, y: 250, label: "stmt", s: "chưa mở" },
+        { id: "catch", x: 690, y: 150, label: "catch", s: "chờ" },
+      ],
+      steps: [
+        {
+          note: "Mở `conn` trước, vì nó được khai báo trước trong ngoặc của `try`.",
+          msgs: [["code", "conn", "new conn"], ["conn", "code", "OK", "ok"]],
+          set: { conn: "đang mở", code: "đã mở: conn" },
+          detail: "JLS: resource được khởi tạo theo thứ tự từ trái sang phải. Nếu một resource khởi tạo hỏng thì chỉ các resource đã khởi tạo thành công trước đó được đóng (https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3).",
+        },
+        {
+          note: "Mở `stmt`, resource này dùng `conn` đang mở.",
+          msgs: [["code", "stmt", "new stmt"], ["stmt", "code", "OK", "ok"]],
+          set: { stmt: "đang mở", code: "đã mở: conn, stmt" },
+          detail: "Resource mở sau thường phụ thuộc resource mở trước: statement chạy trên connection. Đây là lý do thứ tự đóng phải ngược lại ở các bước sau.",
+        },
+        {
+          note: "Thân khối ném `RuntimeException(\"query lỗi\")`; đây là **lỗi chính**.",
+          set: { code: "lỗi chính: query lỗi" },
+          bad: ["code"],
+          detail: "Khối kết thúc đột ngột vì exception, nhưng Java chưa nhảy vào `catch`. Resource được đóng dù khối kết thúc bình thường hay vì exception (https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).",
+        },
+        {
+          note: "Đóng `stmt` trước, `close()` cũng ném lỗi: lỗi này thành **suppressed**.",
+          msgs: [["code", "stmt", "close()"], ["stmt", "code", "close stmt lỗi", "err"]],
+          set: { stmt: "đã đóng", code: "query lỗi · 1 suppressed" },
+          detail: "Resource đóng theo thứ tự ngược với lúc khởi tạo. Lỗi từ `close()` được gắn vào lỗi chính bằng `addSuppressed` thay vì đè lên nó (https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3).",
+        },
+        {
+          note: "Đóng `conn`, `close()` lại ném lỗi: thêm một suppressed nữa.",
+          msgs: [["code", "conn", "close()"], ["conn", "code", "close conn lỗi", "err"]],
+          set: { conn: "đã đóng", code: "query lỗi · 2 suppressed" },
+          detail: "Một lần `close()` hỏng không làm bỏ qua các resource còn lại: `conn` vẫn được gọi đóng. Với `try/finally` tự viết, lỗi ném từ `finally` sẽ thay mất lỗi của khối `try` (https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).",
+        },
+        {
+          note: "Mọi resource đã đóng, lúc này `catch` mới chạy và nhận **query lỗi** kèm 2 suppressed.",
+          msgs: [["code", "catch", "query lỗi + 2 suppressed", "warn"]],
+          set: { catch: "getSuppressed() = 2", code: "đã thoát" },
+          good: ["catch"],
+          detail: "`catch` và `finally` chạy sau khi các resource đã đóng, nên trong `catch` không dùng được `conn` hay `stmt` nữa. Lỗi gốc vẫn nằm ở `getMessage()`, hai lỗi đóng đọc lại bằng `Throwable.getSuppressed` (https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).",
+          lesson: "Try-with-resources đóng ngược thứ tự mở trước khi chạy `catch`, giữ lỗi của thân khối làm lỗi chính và gắn lỗi lúc đóng vào `getSuppressed()`.",
+        },
+      ],
+    },
+    {
+      name: "Go: defer trong vòng lặp",
+      nodes: [
+        { id: "fn", x: 100, y: 150, label: "processAll()", w: 150, s: "10.000 file" },
+        { id: "os", x: 400, y: 50, label: "Kernel", s: "fd đang mở: 0" },
+        { id: "dq", x: 400, y: 250, label: "Defer của hàm", w: 150, s: "rỗng" },
+        { id: "one", x: 690, y: 150, label: "processOne()", w: 150, s: "chưa dùng" },
+      ],
+      steps: [
+        {
+          note: "Vòng 1: `os.Open(f1)` rồi `defer f.Close()` ngay dòng sau.",
+          msgs: [["fn", "os", "open f1"], ["os", "fn", "fd mới", "ok"], ["fn", "dq", "đăng ký Close(f1)"]],
+          set: { os: "fd đang mở: 1", dq: "1 Close đang chờ", fn: "vòng 1" },
+          detail: "Lệnh `defer` hoãn lời gọi tới lúc **hàm bao ngoài** return, chứ không phải cuối vòng lặp (https://go.dev/ref/spec#Defer_statements). Thân vòng lặp không phải một hàm, nên `Close(f1)` phải chờ cả `processAll()` kết thúc.",
+        },
+        {
+          note: "Vòng 2, 3, … mỗi vòng mở thêm một file, `Close` cứ xếp hàng chờ.",
+          msgs: [["fn", "os", "open f2 … f500"], ["fn", "dq", "đăng ký Close"]],
+          set: { os: "fd đang mở: 500", dq: "500 Close đang chờ", fn: "vòng 500" },
+          detail: "Danh sách lời gọi đã lưu chỉ được chạy sau khi hàm bao ngoài return (https://go.dev/blog/defer-panic-and-recover). File đọc xong từ lâu vẫn giữ file descriptor.",
+        },
+        {
+          note: "Số fd đang mở chạm **giới hạn của process** (RLIMIT_NOFILE).",
+          msgs: [["fn", "os", "open f…", "warn"]],
+          set: { os: "fd = giới hạn N", dq: "N Close đang chờ", fn: "vòng N" },
+          bad: ["os"],
+          detail: "Mỗi process có giới hạn số file descriptor mở cùng lúc, đặt bằng `RLIMIT_NOFILE` (xem `ulimit -n`). Socket và connection cũng tiêu fd từ cùng giới hạn này.",
+        },
+        {
+          note: "Lần `open` kế tiếp hỏng với **EMFILE**: \"too many open files\".",
+          msgs: [["fn", "os", "open f(N+1)"], ["os", "fn", "EMFILE", "err"]],
+          set: { fn: "lỗi: too many open files" },
+          bad: ["fn", "dq"],
+          detail: "Linux trả `EMFILE` khi process đã chạm giới hạn file descriptor mở (https://man7.org/linux/man-pages/man2/open.2.html). Mọi code khác trong cùng process cũng không mở được file hay socket mới, dù N lời gọi `Close` đang nằm sẵn trong hàng đợi defer.",
+        },
+        {
+          note: "Sửa: tách thân vòng lặp thành `processOne(path)`, `defer` nằm trong hàm đó.",
+          msgs: [["fn", "one", "processOne(f1)"], ["one", "os", "open f1"], ["os", "one", "fd mới", "ok"]],
+          set: { one: "defer Close(f1)", os: "fd đang mở: 1", dq: "rỗng", fn: "vòng 1" },
+          good: ["one"],
+          detail: "Giờ hàm bao ngoài của `defer` là `processOne`, nên scope dọn đúng bằng một vòng lặp. `processAll` không còn tự đăng ký `defer` nào.",
+        },
+        {
+          note: "`processOne` return, `Close(f1)` chạy ngay; fd được trả về kernel.",
+          msgs: [["one", "os", "close f1", "ok"], ["one", "fn", "return"]],
+          set: { one: "đã return · f1 đóng", os: "fd đang mở: 0" },
+          detail: "Defer chạy khi hàm return bình thường và cả khi goroutine đang panic, nên file vẫn được đóng nếu xử lý file lỗi giữa chừng (https://go.dev/ref/spec#Defer_statements).",
+        },
+        {
+          note: "Lặp lại cho đủ 10.000 file: số fd mở cùng lúc **không vượt quá 1**.",
+          msgs: [["fn", "one", "processOne(f2 … f10000)"], ["one", "os", "open · close", "ok"]],
+          set: { os: "fd đang mở: tối đa 1", fn: "xong 10.000 file", one: "mỗi lần tự đóng" },
+          good: ["fn", "os"],
+          detail: "Mỗi lần gọi mở đúng một file và đóng nó trước khi vòng sau bắt đầu. Muốn giữ lỗi của `Close`, `processOne` có thể defer một closure gán vào named return value, vì hàm defer đọc và ghi được giá trị đó (https://go.dev/blog/defer-panic-and-recover).",
+          lesson: "`defer` dọn theo hàm, không theo vòng lặp: mở resource trong vòng lặp thì tách thân vòng thành hàm riêng để mỗi vòng tự đóng.",
+        },
+      ],
+    },
+  ],
+});

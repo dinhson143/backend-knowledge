@@ -1,0 +1,107 @@
+BK.sim({
+  id: "auth",
+  title: "Authorization code: có và không có PKCE",
+  topics: ["auth"],
+  scenario: "Một app di động đăng nhập bằng authorization code, và một app độc hại trên cùng máy lấy được bản sao của `code`.",
+  context: "App di động là **public client**: mã của nó nằm trên máy người dùng nên không giữ được client secret (RFC 6749 §2.1, https://www.rfc-editor.org/rfc/rfc6749). `code` quay về app qua trình duyệt và hệ điều hành, nên có thể lộ cho app khác đăng ký cùng URI scheme (https://www.rfc-editor.org/rfc/rfc7636). Theo dõi dưới authorization server và hai app: ai đang cầm `code`, verifier và token.",
+  h: 300,
+  nodes: [
+    { id: "as", x: 110, y: 150, label: "Authorization server", w: 170 },
+    { id: "browser", x: 400, y: 60, label: "Trình duyệt" },
+    { id: "api", x: 690, y: 60, label: "API" },
+    { id: "app", x: 400, y: 240, label: "App thật" },
+    { id: "evil", x: 690, y: 240, label: "App độc hại", w: 150, s: "cùng scheme myapp://" },
+  ],
+  variants: [
+    {
+      name: "Không PKCE",
+      steps: [
+        {
+          note: "App mở trình duyệt tới `/authorize` với `response_type=code`, `client_id` và `redirect_uri=myapp://cb`.",
+          msgs: [["app", "browser", "mở /authorize"], ["browser", "as", "GET /authorize"]],
+          set: { app: "chờ code" },
+          detail: "Đây là bước (A) của luồng authorization code: client chuyển trình duyệt của user tới authorization endpoint (RFC 6749 §4.1). User đăng nhập trực tiếp với authorization server, app không bao giờ thấy mật khẩu.",
+        },
+        {
+          note: "User đồng ý, authorization server cấp **code X** và redirect về `myapp://cb?code=X`.",
+          msgs: [["as", "browser", "302 myapp://cb?code=X", "ok"]],
+          set: { as: "code X · chưa dùng" },
+          detail: "`code` là giấy hẹn ngắn hạn để đổi lấy token: RFC 6749 khuyến nghị sống tối đa 10 phút và chỉ được dùng một lần (§4.1.2, https://www.rfc-editor.org/rfc/rfc6749#section-4.1.2). Nó nằm trên URL nên đi qua trình duyệt và hệ điều hành.",
+        },
+        {
+          note: "`code` tới app thật, nhưng app độc hại cùng scheme `myapp://` cũng nhận **bản sao**.",
+          msgs: [{ par: [["browser", "app", "code X", "ok"], ["browser", "evil", "code X", "err"]] }],
+          set: { app: "có code X", evil: "có code X" },
+          bad: ["evil"],
+          detail: "Trên mobile, nhiều app có thể đăng ký cùng một custom URI scheme, nên app độc hại nhận được URL chứa `code` (RFC 7636 §1). `code` còn có thể lộ qua lịch sử trình duyệt hoặc header Referer (RFC 9700 §4.2, §4.3, https://www.rfc-editor.org/rfc/rfc9700).",
+        },
+        {
+          note: "App độc hại gửi `code X` và `client_id` tới `/token` trước, authorization server **cấp access token**.",
+          msgs: [["evil", "as", "POST /token · code X"], ["as", "evil", "access token", "err"]],
+          set: { as: "code X · đã dùng", evil: "có access token" },
+          bad: ["as"],
+          detail: "Public client không có secret, còn `client_id` là thông tin công khai. Authorization server chỉ kiểm được `code` hợp lệ, chưa hết hạn và `redirect_uri` khớp, nên không phân biệt được ai đang gửi.",
+        },
+        {
+          note: "App thật đổi `code X` sau đó và bị từ chối vì code **đã dùng**.",
+          msgs: [["app", "as", "POST /token · code X"], ["as", "app", "400 invalid_grant", "err"]],
+          set: { app: "đăng nhập lỗi" },
+          bad: ["app"],
+          detail: "Code dùng lần hai thì server MUST từ chối và SHOULD thu hồi các token đã cấp từ code đó (RFC 6749 §4.1.2). Thu hồi chỉ là SHOULD và đến sau, nên kẻ tấn công vẫn có một khoảng thời gian dùng token.",
+        },
+        {
+          note: "App độc hại gọi API bằng token và **đọc được dữ liệu** của user.",
+          msgs: [["evil", "api", "Bearer token"], ["api", "evil", "200 · dữ liệu user", "err"]],
+          bad: ["api"],
+          detail: "Access token là bearer token: ai cầm token thì API phục vụ người đó. API không biết token được đổi từ một `code` bị đánh cắp.",
+          lesson: "Không có PKCE, ai cầm `code` trước là đổi được token, vì public client không có gì để chứng minh mình là người đã mở luồng đăng nhập.",
+        },
+      ],
+    },
+    {
+      name: "Có PKCE",
+      steps: [
+        {
+          note: "App tạo **verifier V** ngẫu nhiên, gửi `/authorize` kèm **challenge C** = SHA-256 của V.",
+          msgs: [["app", "browser", "mở /authorize · C"], ["browser", "as", "/authorize · C"]],
+          set: { app: "giữ verifier V", as: "nhận challenge C" },
+          detail: "`code_verifier` là chuỗi ngẫu nhiên 43–128 ký tự, tạo mới cho mỗi lần đăng nhập. Với phương thức `S256`, `code_challenge = BASE64URL(SHA256(code_verifier))`, nên nhìn thấy C không suy ngược được V (RFC 7636 §4.1, §4.2, https://www.rfc-editor.org/rfc/rfc7636).",
+        },
+        {
+          note: "Authorization server cấp **code X**, lưu kèm C, rồi redirect về `myapp://cb?code=X`.",
+          msgs: [["as", "browser", "302 myapp://cb?code=X", "ok"]],
+          set: { as: "code X ↔ challenge C" },
+          detail: "Server phải gắn `code_challenge` và phương thức với chính authorization code đó để kiểm lại ở bước đổi token (RFC 7636 §4.4). Verifier V không bao giờ đi qua trình duyệt.",
+        },
+        {
+          note: "`code` vẫn lộ: app độc hại nhận **bản sao** của code X.",
+          msgs: [{ par: [["browser", "app", "code X", "ok"], ["browser", "evil", "code X", "err"]] }],
+          set: { app: "có code X + V", evil: "có code X · thiếu V" },
+          bad: ["evil"],
+          detail: "PKCE không ngăn `code` bị lộ. Nó làm cho `code` bị lộ trở nên vô dụng với người không có verifier.",
+        },
+        {
+          note: "App độc hại gửi code X kèm verifier đoán bừa, server **từ chối** với `invalid_grant`.",
+          msgs: [["evil", "as", "POST /token · X · V?"], ["as", "evil", "400 invalid_grant", "ok"]],
+          set: { evil: "code X vô dụng" },
+          good: ["as"],
+          detail: "Server tính SHA-256 của verifier nhận được rồi so với C đã lưu; không khớp thì trả lỗi `invalid_grant` (RFC 7636 §4.6). V có tối thiểu 43 ký tự ngẫu nhiên nên đoán trúng là không thực tế.",
+        },
+        {
+          note: "App thật gửi code X kèm **verifier V**; SHA-256(V) khớp C nên server cấp token.",
+          msgs: [["app", "as", "POST /token · X · V"], ["as", "app", "access token", "ok"]],
+          set: { as: "code X · đã dùng", app: "có access token" },
+          good: ["app"],
+          detail: "Chỉ bên đã tạo C mới có V, nên khớp hash chứng minh người đổi code chính là người đã mở luồng đăng nhập. Không cần client secret.",
+        },
+        {
+          note: "App thật gọi API bằng token và nhận dữ liệu của user.",
+          msgs: [["app", "api", "Bearer token"], ["api", "app", "200 · dữ liệu user", "ok"]],
+          good: ["api"],
+          detail: "RFC 9700 (1/2025) yêu cầu public client **MUST** dùng PKCE, khuyến nghị confidential client cũng dùng, và authorization server **MUST** hỗ trợ PKCE (§2.1.1, https://www.rfc-editor.org/rfc/rfc9700#section-2.1.1).",
+          lesson: "PKCE gắn `code` với một bí mật chỉ app thật giữ, nên `code` bị lộ cũng không đổi được token; RFC 9700 bắt buộc nó cho public client.",
+        },
+      ],
+    },
+  ],
+});

@@ -1,0 +1,113 @@
+BK.sim({
+  id: "timing-wheel-delay-queue",
+  title: "Hierarchical timing wheel: thêm, chèn lại tầng, huỷ",
+  topics: ["timing-wheel-delay-queue"],
+  scenario: "Theo dõi một timer đi qua `SystemTimer` của Kafka (tick 1 ms, 20 ô mỗi tầng): lúc được thêm, lúc tầng trên hết hạn và lúc bị huỷ trước hạn.",
+  context: "Mỗi **ô** (bucket) là một danh sách liên kết đôi chứa các timer cùng khoảng hạn; tầng trên có tick bằng cả vòng của tầng dưới. `DelayQueue` chỉ giữ các ô có timer, nên thread đồng hồ ngủ thẳng tới ô kế tiếp (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/util/timer/TimingWheel.java).",
+  h: 310,
+  variants: [
+    {
+      name: "Timer 250 ms: tràn lên rồi chèn lại",
+      nodes: [
+        { id: "req", x: 100, y: 55, label: "Request handler" },
+        { id: "timer", x: 390, y: 55, label: "SystemTimer", s: "now=0" },
+        { id: "dq", x: 680, y: 55, label: "DelayQueue (ô)", w: 150, s: "rỗng" },
+        { id: "ex", x: 100, y: 240, label: "Executor", s: "rảnh" },
+        { id: "t1", x: 340, y: 240, label: "Tầng 1 · tick 1 ms", w: 156, s: "phủ 0–20 ms" },
+        { id: "t2", x: 600, y: 240, label: "Tầng 2 · tick 20 ms", w: 156, s: "phủ 0–400 ms" },
+      ],
+      steps: [
+        {
+          note: "Handler thêm timer 250 ms; `SystemTimer` đổi thành **hạn tuyệt đối** 250.",
+          msgs: [["req", "timer", "add(delay=250 ms)"]],
+          set: { timer: "now=0 · hạn 250", req: "chờ timeout" },
+          detail: "`add` cộng `delayMs` với giờ hiện tại để ra hạn chạy, rồi đưa vào wheel. Mặc định của `SystemTimer` là tick 1 ms và 20 ô (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/util/timer/SystemTimer.java).",
+        },
+        {
+          note: "Tầng 1 chỉ phủ 20 ms nên timer **tràn lên tầng 2**, vào ô 240–260 ms.",
+          msgs: [["timer", "t1", "250 < 0 + 20?"], ["t1", "t2", "không vừa: tràn lên", "warn"]],
+          set: { t2: "ô 240–260: 1 timer" },
+          detail: "Tầng 1 có 20 ô × 1 ms, chỉ chứa hạn dưới 20 ms. Tầng 2 có tick 20 ms bằng cả vòng tầng 1, phủ 400 ms; tầng tràn được tạo khi cần. Thêm timer tốn O(m) với m là số tầng phải đi qua.",
+        },
+        {
+          note: "Ô 240–260 được đưa vào `DelayQueue` với hạn **240**: queue giữ ô, không giữ từng timer.",
+          msgs: [["t2", "dq", "offer ô@240"]],
+          set: { dq: "ô@240" },
+          detail: "Ô chỉ được offer khi hạn của nó đổi, nên thêm 1.000 timer vào cùng ô vẫn chỉ có một phần tử trong queue. Mỗi timer chỉ được nối vào danh sách của ô với O(1).",
+        },
+        {
+          note: "Thread đồng hồ ngủ **thẳng tới 240 ms**, không thức dậy cho 239 tick rỗng.",
+          msgs: [["dq", "timer", "poll: ô@240 tới hạn", "ok"]],
+          set: { timer: "now=240", dq: "rỗng" },
+          good: ["timer"],
+          detail: "`advanceClock` chờ `delayQueue.poll(timeout)` trả ô tới hạn rồi mới tiến đồng hồ tới hạn của ô đó. Wheel đơn giản phải thức dậy ở mọi tick dù không có timer nào.",
+        },
+        {
+          note: "Ô 240 bị **flush**: timer được thêm lại và rơi xuống tầng 1, ô 250 ms.",
+          msgs: [["t2", "timer", "flush ô 240"], ["timer", "t1", "add lại (hạn 250)"], ["t1", "dq", "offer ô@250"]],
+          set: { t2: "ô 240–260: rỗng", t1: "ô 250: 1 timer", dq: "ô@250" },
+          detail: "`bucket.flush(this::addTimerTaskEntry)` đưa từng timer qua đường thêm thường. Lúc này now=240 nên tầng 1 phủ 240–260, và 250 vừa vào đó. Timer chưa hết hạn thì được chèn lại, đã hết hạn thì chạy.",
+        },
+        {
+          note: "Tới 250 ms, ô 250 hết hạn; timer được giao cho **executor** chạy.",
+          msgs: [["dq", "timer", "poll: ô@250", "ok"], ["timer", "ex", "submit(task)", "ok"]],
+          set: { timer: "now=250", dq: "rỗng", t1: "ô 250: rỗng", ex: "chạy timeout @250" },
+          good: ["ex"],
+          detail: "Lần thêm lại này thấy hạn không còn ở tương lai nên wheel từ chối, và `SystemTimer` submit task cho executor nếu chưa bị huỷ. Thread đồng hồ chỉ thức dậy hai lần cho cả hành trình.",
+          lesson: "Tầng trên giữ timer xa với độ phân giải thô, rồi chèn lại xuống tầng mịn khi gần hạn; `DelayQueue` chứa ô nên đồng hồ chỉ thức dậy khi có ô tới hạn.",
+        },
+      ],
+    },
+    {
+      name: "Huỷ trước hạn: request xong ở 5 ms",
+      nodes: [
+        { id: "req", x: 100, y: 55, label: "Purgatory", s: "produce chờ ISR" },
+        { id: "timer", x: 390, y: 55, label: "SystemTimer", s: "now=0" },
+        { id: "dq", x: 680, y: 55, label: "DelayQueue (ô)", w: 150, s: "rỗng" },
+        { id: "ex", x: 100, y: 240, label: "Executor", s: "rảnh" },
+        { id: "t1", x: 340, y: 240, label: "Tầng 1–3", w: 156, s: "phủ tới 8 s" },
+        { id: "t2", x: 600, y: 240, label: "Tầng 4 · tick 8 s", w: 156, s: "phủ 0–160 s" },
+      ],
+      steps: [
+        {
+          note: "Purgatory thêm timer **timeout 30 s** cho một request produce đang chờ follower.",
+          msgs: [["req", "timer", "add(delay=30 000 ms)"]],
+          set: { timer: "now=0 · hạn 30 000", req: "chờ ack hoặc 30 s" },
+          detail: "Purgatory là nơi Kafka giữ request chưa trả lời được ngay, ví dụ produce với `acks=all` chờ follower; nó dùng `SystemTimer` làm timer timeout (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java).",
+        },
+        {
+          note: "30 s vượt ba tầng đầu nên timer vào **tầng 4**, ô 24–32 s; ô này vào `DelayQueue`.",
+          msgs: [["timer", "t1", "30 s < 8 s?"], ["t1", "t2", "không vừa: tràn lên", "warn"], ["t2", "dq", "offer ô@24 s"]],
+          set: { t2: "ô 24–32 s: 1 timer", dq: "ô@24 s" },
+          detail: "Với tick 1 ms và 20 ô, các tầng phủ 20 ms, 400 ms, 8 s rồi 160 s. Ô của tầng 4 rộng 8 s, nên hạn 30 s rơi vào ô bắt đầu ở 24 s.",
+        },
+        {
+          note: "Follower ack ở **5 ms**: request xong, purgatory gọi `cancel()` trên timer.",
+          msgs: [["req", "timer", "xong @5 ms · cancel()", "ok"]],
+          set: { req: "đã trả lời @5 ms", timer: "now=5" },
+          detail: "Request xong trước hạn thì timer không còn cần nữa và phải huỷ. Javadoc của `TimingWheel` ghi rằng cấu trúc này đặc biệt hợp khi phần lớn thao tác xong trước khi hết hạn.",
+        },
+        {
+          note: "`cancel()` gỡ entry khỏi danh sách liên kết đôi của ô: **O(1)**, không tìm, không sắp lại.",
+          msgs: [["timer", "t2", "unlink entry", "ok"]],
+          set: { t2: "ô 24–32 s: rỗng" },
+          good: ["t2"],
+          detail: "Entry biết nó nằm trong danh sách nào; `remove` chỉ nối hai hàng xóm `prev` và `next` với nhau (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/util/timer/TimerTaskList.java). Heap như `PriorityQueue` (lõi của `java.util.concurrent.DelayQueue`) phải dò tuyến tính để tìm phần tử cần gỡ: `remove(Object)` tốn O(n) (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html).",
+        },
+        {
+          note: "`DelayQueue` **không bị đụng tới**: nó vẫn giữ ô@24 s, giờ đã rỗng.",
+          set: { dq: "ô@24 s (rỗng)" },
+          detail: "Huỷ chỉ sửa danh sách của ô, không xoá ô khỏi queue. Đổi lại, đồng hồ sẽ thức dậy một lần vô ích ở 24 s.",
+        },
+        {
+          note: "Tới 24 s, ô được poll và flush **rỗng**: không có gì chạy.",
+          msgs: [["dq", "timer", "poll: ô@24 s"], ["t2", "timer", "flush: 0 timer"]],
+          set: { timer: "now=24 000", dq: "rỗng", ex: "rảnh: không chạy gì" },
+          good: ["ex"],
+          detail: "Một lần thức dậy cho cả ô, dù ô từng chứa hàng nghìn timer đã huỷ. Timer đã huỷ mà vẫn còn sót cũng bị `SystemTimer` bỏ qua thay vì submit.",
+          lesson: "Huỷ timer trên timing wheel chỉ là gỡ một entry khỏi danh sách với O(1), nên nó hợp với purgatory khi phần lớn request xong trước timeout.",
+        },
+      ],
+    },
+  ],
+});

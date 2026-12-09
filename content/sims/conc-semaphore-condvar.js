@@ -1,0 +1,108 @@
+BK.sim({
+  id: "conc-semaphore-condvar",
+  title: "Condition variable: if hay while khi hai consumer cùng chờ",
+  topics: ["conc-semaphore-condvar"],
+  scenario: "Hai consumer C1, C2 cùng chờ trên condition `not_empty` của một buffer rỗng; producer P thêm **một** item rồi gọi `notify_all()`, và consumer giành lock sau phải tự kiểm lại buffer.",
+  context: "Code Python dùng `threading.Condition` gắn với một lock: `wait()` nhả lock và ngủ, khi thức thì giành lại lock rồi mới trả về (https://docs.python.org/3/library/threading.html). Được đánh thức chỉ có nghĩa là điều kiện **từng** đúng, không có nghĩa là nó còn đúng lúc mình chạy tiếp. Theo dõi dưới Buffer: số item thật đang có.",
+  h: 300,
+  nodes: [
+    { id: "c1", x: 100, y: 50, label: "Consumer C1" },
+    { id: "p", x: 100, y: 150, label: "Producer P" },
+    { id: "c2", x: 100, y: 250, label: "Consumer C2" },
+    { id: "lock", x: 400, y: 50, label: "Lock", s: "rảnh" },
+    { id: "cv", x: 400, y: 250, label: "Condition not_empty", w: 170, s: "chờ: không ai" },
+    { id: "buf", x: 680, y: 150, label: "Buffer", s: "items=[] · rỗng" },
+  ],
+  variants: [
+    {
+      name: "wait trong if",
+      steps: [
+        {
+          note: "C1 lấy lock, thấy buffer rỗng nên `if not items: cv.wait()`: nhả lock và ngủ.",
+          msgs: [["c1", "lock", "acquire"], ["c1", "buf", "len(items)==0?", "warn"], ["c1", "cv", "wait() · nhả lock"]],
+          set: { c1: "ngủ · chờ not_empty", cv: "chờ: C1", lock: "rảnh" },
+          detail: "`wait()` nhả lock và chặn thread trong một bước nguyên tử, nên không có khe hở để tín hiệu lọt mất (https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html). Lock rảnh để producer vào được.",
+        },
+        {
+          note: "C2 làm y hệt: lấy lock, thấy rỗng, `wait()` và nhả lock.",
+          msgs: [["c2", "lock", "acquire"], ["c2", "buf", "len(items)==0?", "warn"], ["c2", "cv", "wait() · nhả lock"]],
+          set: { c2: "ngủ · chờ not_empty", cv: "chờ: C1, C2" },
+          detail: "Hai thread cùng nằm trong hàng chờ của một condition. Cả hai sẽ chạy tiếp từ dòng ngay sau `cv.wait()`, tức dòng `items.pop()`.",
+        },
+        {
+          note: "P lấy lock, `append(x)` rồi `notify_all()`: cả C1 và C2 được đánh thức.",
+          msgs: [["p", "lock", "acquire"], ["p", "buf", "append(x)", "ok"], ["p", "cv", "notify_all()"]],
+          set: { p: "giữ lock", lock: "P giữ", buf: "items=[x] · 1 item", cv: "đã đánh thức C1, C2" },
+          detail: "`notify_all()` không nhả lock, nên C1 và C2 chưa trả về từ `wait()` ngay: chúng phải đợi P nhả lock rồi giành lại lock từng thread một (https://docs.python.org/3/library/threading.html). Hai thread thức cho **một** item.",
+        },
+        {
+          note: "P nhả lock; C1 giành được lock trước, `pop()` lấy x rồi nhả lock.",
+          msgs: [["p", "lock", "release"], ["c1", "lock", "giành lại lock", "ok"], ["c1", "buf", "pop() → x", "ok"]],
+          set: { p: "xong", c1: "lấy được x", lock: "rảnh", buf: "items=[] · rỗng" },
+          good: ["c1"],
+          detail: "Python không định nghĩa thread nào giành lock trước; ở đây là C1, lần chạy khác có thể là C2. Dù ai thắng, chỉ một thread lấy được item.",
+        },
+        {
+          note: "C2 giành lock, `wait()` trả về; vì là `if`, C2 không kiểm lại mà `pop()` luôn trên buffer rỗng.",
+          msgs: [["c2", "lock", "giành lại lock"], ["c2", "buf", "pop()", "err"], ["buf", "c2", "IndexError", "err"]],
+          set: { c2: "IndexError · crash", lock: "C2 giữ", cv: "chờ: không ai" },
+          bad: ["c2", "buf"],
+          detail: "Giữ lock không có nghĩa điều kiện còn đúng. Python giải thích `wait()` có thể trả về khi điều kiện gây ra `notify()` không còn đúng nữa (https://docs.python.org/3/library/threading.html). `pop()` trên list rỗng ném `IndexError`; với hàng đợi khác có thể là đọc rác hay xử lý trùng.",
+        },
+        {
+          note: "Kể cả chỉ có một consumer, `if` vẫn hỏng: C1 có thể thức dậy mà **không ai** gọi notify.",
+          msgs: [["cv", "c1", "spurious wakeup", "warn"], ["c1", "buf", "pop()", "err"]],
+          set: { c1: "vòng sau · thức sai", lock: "C1 giữ", buf: "items=[] · rỗng" },
+          bad: ["c1"],
+          detail: "POSIX cho phép spurious wakeup, và nói vài cài đặt trên máy nhiều CPU có thể đánh thức nhiều thread cho một lần signal; vì vậy điều kiện phải được đánh giá lại sau mỗi lần trả về (https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html).",
+          lesson: "Được đánh thức chỉ là gợi ý \"hãy xem lại\", nên `wait` trong `if` khiến thread chạy tiếp trên state đã bị thread khác đổi.",
+        },
+      ],
+    },
+    {
+      name: "wait trong while",
+      steps: [
+        {
+          note: "C1 lấy lock, `while not items: cv.wait()`: buffer rỗng nên nhả lock và ngủ.",
+          msgs: [["c1", "lock", "acquire"], ["c1", "buf", "len(items)==0?", "warn"], ["c1", "cv", "wait() · nhả lock"]],
+          set: { c1: "ngủ · chờ not_empty", cv: "chờ: C1", lock: "rảnh" },
+          detail: "Đây đúng là mẫu consumer trong tài liệu Python: kiểm điều kiện trong `while`, rồi mới lấy item (https://docs.python.org/3/library/threading.html).",
+        },
+        {
+          note: "C2 cũng thấy rỗng, `wait()` và nhả lock.",
+          msgs: [["c2", "lock", "acquire"], ["c2", "buf", "len(items)==0?", "warn"], ["c2", "cv", "wait() · nhả lock"]],
+          set: { c2: "ngủ · chờ not_empty", cv: "chờ: C1, C2" },
+          detail: "Khác variant trước: khi thức, cả hai sẽ quay lại đầu vòng `while` để kiểm `items` trước khi `pop()`.",
+        },
+        {
+          note: "P lấy lock, `append(x)` rồi `notify_all()`, đánh thức cả hai.",
+          msgs: [["p", "lock", "acquire"], ["p", "buf", "append(x)", "ok"], ["p", "cv", "notify_all()"]],
+          set: { p: "giữ lock", lock: "P giữ", buf: "items=[x] · 1 item", cv: "đã đánh thức C1, C2" },
+          detail: "Producer sửa state trước, báo sau, cùng trong lock. C1 và C2 chỉ chạy tiếp sau khi P nhả lock.",
+        },
+        {
+          note: "C1 giành lock, kiểm lại: có 1 item, thoát vòng và `pop()` lấy x.",
+          msgs: [["p", "lock", "release"], ["c1", "lock", "giành lại lock", "ok"], ["c1", "buf", "len>0 · pop() → x", "ok"]],
+          set: { p: "xong", c1: "lấy được x", lock: "rảnh", buf: "items=[] · rỗng" },
+          good: ["c1"],
+          detail: "Lần kiểm thứ hai tốn một phép so sánh, nhưng nó đọc state thật dưới lock, không tin vào lý do mình được đánh thức.",
+        },
+        {
+          note: "C2 giành lock, kiểm lại thấy **rỗng**, nên `wait()` tiếp thay vì `pop()`.",
+          msgs: [["c2", "lock", "giành lại lock"], ["c2", "buf", "len(items)==0?", "warn"], ["c2", "cv", "wait() lần nữa"]],
+          set: { c2: "ngủ lại · không lỗi", cv: "chờ: C2", lock: "rảnh" },
+          good: ["c2"],
+          detail: "Vòng `while` biến lần thức \"vô ích\" thành một lần ngủ lại. Spurious wakeup cũng được xử lý y hệt: kiểm lại, sai thì chờ tiếp (https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html).",
+        },
+        {
+          note: "P thêm y và `notify()`; C2 thức, kiểm lại thấy 1 item và lấy y.",
+          msgs: [["p", "buf", "append(y)", "ok"], ["p", "cv", "notify()"], ["c2", "buf", "len>0 · pop() → y", "ok"]],
+          set: { p: "xong", buf: "items=[] · rỗng", c2: "lấy được y", cv: "chờ: không ai" },
+          good: ["c2", "buf"],
+          detail: "Mỗi item được lấy đúng một lần và không consumer nào crash. Python có sẵn `cv.wait_for(predicate)`, tương đương vòng `while not predicate(): cv.wait()` (https://docs.python.org/3/library/threading.html).",
+          lesson: "Luôn chờ trong `while` (hoặc `wait_for`): sau khi giành lại lock, kiểm điều kiện trên state chung lần nữa, sai thì chờ tiếp.",
+        },
+      ],
+    },
+  ],
+});

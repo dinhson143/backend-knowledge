@@ -1,0 +1,107 @@
+BK.sim({
+  id: "elasticsearch",
+  title: "Đồng bộ DB sang Elasticsearch: dual write và CDC",
+  topics: ["elasticsearch", "outbox-cdc"],
+  scenario: "Giá sản phẩm 42 đổi từ 100 xuống 90 rồi 80; xem chỉ mục Elasticsearch có theo kịp DB không khi một lần ghi lỗi hoặc event bị gửi lại.",
+  context: "DB là nguồn gốc, Elasticsearch (ES) chỉ là chỉ mục phụ để search. Mỗi dòng có cột `version` tăng một mỗi lần sửa. Theo dõi dòng trạng thái dưới DB và ES: giá và version mỗi bên đang giữ.",
+  h: 310,
+  variants: [
+    {
+      name: "Dual write trong app",
+      nodes: [
+        { id: "app", x: 100, y: 150, label: "App" },
+        { id: "db", x: 390, y: 60, label: "DB (nguồn gốc)", w: 150, s: "giá=100 · v1" },
+        { id: "es", x: 390, y: 250, label: "Elasticsearch", w: 150, s: "giá=100 · v1" },
+        { id: "user", x: 680, y: 250, label: "Người tìm kiếm", w: 150 },
+      ],
+      steps: [
+        {
+          note: "App ghi DB `giá=90` và commit thành công.",
+          msgs: [["app", "db", "UPDATE giá=90"], ["db", "app", "COMMIT · v2", "ok"]],
+          set: { db: "giá=90 · v2", app: "đã ghi DB" },
+          good: ["db"],
+          detail: "Transaction của DB chỉ bao được DB. Lệnh ghi ES tiếp theo là một request mạng riêng, không cùng transaction, nên hai bên có thể thành công hay thất bại độc lập.",
+        },
+        {
+          note: "App gửi bản mới sang ES nhưng request **timeout**.",
+          msgs: [["app", "es", "index giá=90", "warn"], ["es", "app", "timeout", "err"]],
+          set: { app: "ES timeout", es: "giá=100 · v1" },
+          bad: ["es"],
+          detail: "ES đang quá tải hoặc mạng chập chờn. Timeout không cho biết ES đã ghi hay chưa, nên app cũng không biết chắc phải làm lại gì.",
+        },
+        {
+          note: "App ghi log lỗi rồi vẫn trả **200** cho client vì DB đã commit.",
+          set: { app: "trả 200 · chỉ log lỗi" },
+          bad: ["app"],
+          detail: "Không thể rollback DB vì transaction đã commit. Nếu app retry ngay trong request mà process bị restart giữa chừng thì lần retry đó mất luôn, vì không có bản ghi bền nào nhớ là ES còn nợ một lần ghi.",
+        },
+        {
+          note: "Người dùng tìm \"giá dưới 95\"; ES **không trả** sản phẩm 42.",
+          msgs: [["user", "es", "search giá < 95"], ["es", "user", "0 kết quả", "err"]],
+          set: { user: "không thấy sản phẩm" },
+          bad: ["user"],
+          detail: "DB nói 90, ES vẫn nói 100. Search sai một cách im lặng: không có lỗi nào trả về cho người dùng hay cho hệ thống giám sát.",
+        },
+        {
+          note: "Không event nào được gửi lại, nên ES **lệch mãi** tới lần reindex toàn bộ.",
+          set: { es: "giá=100 · lệch DB", db: "giá=90 · v2" },
+          bad: ["es"],
+          detail: "Chỉ có batch reindex định kỳ, đọc lại toàn bộ DB, mới phát hiện và sửa được chỗ lệch này. Giữa hai lần reindex, mọi kết quả search của sản phẩm 42 đều sai.",
+          lesson: "Dual write không có chỗ bền nào ghi lại thay đổi chưa sang ES, nên một lần ghi ES lỗi làm search lệch DB mãi mà không ai biết.",
+        },
+      ],
+    },
+    {
+      name: "CDC qua Kafka + external version",
+      nodes: [
+        { id: "db", x: 100, y: 60, label: "DB (nguồn gốc)", w: 150, s: "giá=100 · v1" },
+        { id: "kafka", x: 390, y: 60, label: "CDC → Kafka", w: 150 },
+        { id: "cons", x: 680, y: 150, label: "Consumer", w: 150 },
+        { id: "es", x: 390, y: 250, label: "ES shard", w: 150, s: "giá=100 · v1" },
+        { id: "user", x: 100, y: 250, label: "Người tìm kiếm", w: 150 },
+      ],
+      steps: [
+        {
+          note: "App commit hai lần sửa vào DB: `giá=90` (v2) rồi `giá=80` (v3).",
+          set: { db: "giá=80 · v3" },
+          good: ["db"],
+          detail: "App chỉ ghi DB, không gọi ES. Mọi thay đổi đã commit đều nằm trong log của DB, nên không thể mất giữa đường như lệnh ghi ES rời rạc.",
+        },
+        {
+          note: "CDC đọc log của DB, đẩy hai event vào Kafka với **key = id sản phẩm**.",
+          msgs: [["db", "kafka", "v2 · v3 (key=42)"]],
+          set: { kafka: "partition 3: v2, v3" },
+          detail: "Event cùng key luôn vào cùng một partition, và consumer đọc một partition đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/).",
+        },
+        {
+          note: "Consumer ghi ES v2 rồi v3 kèm `version_type=external`; ES nhận cả hai.",
+          msgs: [["kafka", "cons", "v2, v3"], ["cons", "es", "index v2 rồi v3", "ok"]],
+          set: { cons: "chưa commit offset", es: "giá=80 · v3 (trong buffer)" },
+          detail: "Với external version, ES chỉ ghi khi version gửi tới **lớn hơn hẳn** version đang lưu, rồi lưu luôn số đó (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index). Document mới nằm trong buffer bộ nhớ, chưa search được.",
+        },
+        {
+          note: "Sau lần **refresh** kế tiếp (mặc định mỗi giây), search thấy giá 80.",
+          msgs: [["user", "es", "search giá < 95"], ["es", "user", "sản phẩm 42 · 80", "ok"]],
+          set: { es: "giá=80 · v3 (đã refresh)", user: "thấy giá 80" },
+          good: ["es", "user"],
+          detail: "Refresh ghi buffer thành segment mới mở cho search, mặc định mỗi giây với index có search trong 30 giây gần nhất (https://www.elastic.co/docs/manage-data/data-store/near-real-time-search). Cần thấy ngay sau khi ghi thì dùng `?refresh=wait_for` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter).",
+        },
+        {
+          note: "Consumer **crash** trước khi commit offset; consumer mới đọc lại từ v2.",
+          msgs: [["kafka", "cons", "gửi lại v2, v3", "warn"]],
+          set: { cons: "mới · đọc lại từ v2" },
+          bad: ["cons"],
+          detail: "Kafka chỉ biết consumer đã xử lý tới đâu qua offset đã commit. Xử lý xong mà chưa lưu offset thì consumer thay thế nhận lại vài message cũ: đây là at-least-once (https://kafka.apache.org/42/design/design/).",
+        },
+        {
+          note: "ES thấy v2 ≤ v3 nên trả **409 conflict**; consumer bỏ qua và đi tiếp.",
+          msgs: [["cons", "es", "index v2 (external)", "warn"], ["es", "cons", "409 version conflict", "err"]],
+          set: { es: "giá=80 · v3 (giữ nguyên)", cons: "bỏ qua 409" },
+          good: ["es"],
+          detail: "Version gửi tới nhỏ hơn hoặc bằng bản đang lưu thì ES từ chối với HTTP 409 (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index). Nhờ vậy bản cũ gửi lại không đè giá 80 thành 90. Nếu ES timeout, consumer không commit offset và retry từ Kafka, nên không mất thay đổi.",
+          lesson: "Lấy thay đổi từ log DB qua Kafka và ghi ES với external version: ghi lỗi thì retry được, event cũ gửi lại thì bị 409, ES chỉ trễ chứ không lệch mãi.",
+        },
+      ],
+    },
+  ],
+});

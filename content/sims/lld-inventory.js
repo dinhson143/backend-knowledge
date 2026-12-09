@@ -1,0 +1,108 @@
+BK.sim({
+  id: "lld-inventory",
+  title: "Inventory: hai đơn cùng giành món cuối",
+  topics: ["lld-inventory"],
+  scenario: "Kho còn đúng một cây `pen`, và hai đơn o1, o2 cùng gọi `reserve` gần như một lúc.",
+  context: "Tồn tách hai số: `on_hand` là hàng thật trong kho, `reserved` là hàng đã giữ cho đơn chưa thanh toán; khả dụng bằng `on_hand - reserved` và không được âm. Theo dõi dưới StockLevel: `oh` là `on_hand`, `rs` là `reserved`.",
+  variants: [
+    {
+      name: "Không lock: kiểm rồi mới giữ",
+      nodes: [
+        { id: "o1", x: 100, y: 60, label: "Đơn o1", s: "cần pen×1" },
+        { id: "o2", x: 100, y: 250, label: "Đơn o2", s: "cần pen×1" },
+        { id: "svc", x: 390, y: 155, label: "InventoryService", w: 160, s: "không có lock" },
+        { id: "pen", x: 690, y: 155, label: "StockLevel pen", w: 150, s: "oh=1 · rs=0" },
+      ],
+      steps: [
+        {
+          note: "o1 hỏi tồn khả dụng của `pen` và thấy **1**.",
+          msgs: [["o1", "svc", "reserve pen×1"], ["svc", "pen", "available?"], ["pen", "svc", "1", "ok"]],
+          set: { o1: "thấy còn 1" },
+          detail: "Service tách việc giữ hàng thành hai bước: đọc khả dụng, rồi mới tăng `reserved`. Mỗi bước riêng lẻ đều đúng; lỗi nằm ở khoảng trống giữa hai bước.",
+        },
+        {
+          note: "o2 chạy ở thread khác, cũng hỏi và cũng thấy **1**.",
+          msgs: [["o2", "svc", "reserve pen×1"], ["svc", "pen", "available?"], ["pen", "svc", "1", "warn"]],
+          set: { o2: "thấy còn 1" },
+          detail: "o1 chưa kịp ghi nên o2 đọc cùng con số cũ. Đây là race **check-then-act** (kiểm rồi mới làm): quyết định dựa trên một giá trị có thể đã lỗi thời khi hành động diễn ra.",
+        },
+        {
+          note: "o1 tăng `reserved` lên **1**: khả dụng còn 0, vẫn đúng.",
+          msgs: [["svc", "pen", "reserved += 1"]],
+          set: { pen: "oh=1 · rs=1", o1: "giữ được 1" },
+          good: ["o1"],
+          detail: "Nếu chỉ có o1 thì đến đây mọi thứ đúng: món cuối đã được giữ và đơn khác phải thấy hết hàng.",
+        },
+        {
+          note: "o2 cũng tăng `reserved`, dựa trên số đã cũ: `reserved` thành **2** > `on_hand`.",
+          msgs: [["svc", "pen", "reserved += 1", "err"]],
+          set: { pen: "oh=1 · rs=2 · âm 1", o2: "giữ được 1 (sai)" },
+          bad: ["pen", "o2"],
+          detail: "o2 không kiểm lại sau khi đọc, nên bước ghi không biết o1 đã lấy món cuối. Khả dụng thành -1, vi phạm bất biến chính của bài: tồn khả dụng không bao giờ âm.",
+        },
+        {
+          note: "Cả hai đơn thanh toán: `on_hand` bị trừ thành **-1**, kho bán một món không có.",
+          msgs: [{ par: [["o1", "svc", "commit"], ["o2", "svc", "commit"]] }, ["svc", "pen", "on_hand -= 2", "err"]],
+          set: { pen: "oh=-1 · rs=0", svc: "đã bán âm" },
+          bad: ["pen", "svc"],
+          detail: "Lỗi chỉ lộ ra lúc giao hàng: một khách trả tiền cho món không tồn tại. Đề Inventory Management của Hello Interview yêu cầu thao tác thread-safe và thao tác làm tồn xuống dưới 0 phải thất bại (https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/inventory-management).",
+          lesson: "Kiểm tồn và giữ hàng ở hai bước rời nhau thì hai đơn cùng thấy món cuối và cùng giữ nó; kiểm và giữ phải là một bước không bị chen ngang.",
+        },
+      ],
+    },
+    {
+      name: "Lock + all-or-nothing + idempotent",
+      nodes: [
+        { id: "o1", x: 90, y: 50, label: "Đơn o1", s: "cần pen×1" },
+        { id: "o2", x: 90, y: 250, label: "Đơn o2", s: "cần pen×1, ink×1" },
+        { id: "svc", x: 340, y: 150, label: "InventoryService", w: 160, s: "lock rảnh" },
+        { id: "pen", x: 690, y: 50, label: "StockLevel pen", w: 150, s: "oh=1 · rs=0 · ngưỡng 1" },
+        { id: "ink", x: 690, y: 150, label: "StockLevel ink", w: 150, s: "oh=0 · rs=0" },
+        { id: "lis", x: 690, y: 250, label: "Listener tồn thấp", w: 150, s: "chờ tin" },
+      ],
+      steps: [
+        {
+          note: "o2 lấy **lock** trước và giữ được `pen`; o1 tới sau nên **chờ** lock.",
+          msgs: [["o2", "svc", "reserve(o2)"], ["svc", "pen", "reserve 1", "ok"], ["o1", "svc", "reserve(o1)", "warn"]],
+          set: { svc: "lock: o2 · o1 chờ", pen: "oh=1 · rs=1 · ngưỡng 1", o1: "chờ lock" },
+          detail: "Mỗi method public của service chạy trong cùng một lock, nên đọc khả dụng và tăng `reserved` thành một bước. Đơn đến sau chỉ chờ, không đọc được số giữa chừng.",
+        },
+        {
+          note: "Dòng `ink` thiếu hàng: service **nhả** `pen` vừa giữ rồi ném `OutOfStock`.",
+          msgs: [["svc", "ink", "reserve 1", "err"], ["svc", "pen", "release 1", "warn"], ["svc", "o2", "OutOfStock", "err"]],
+          set: { pen: "oh=1 · rs=0 · ngưỡng 1", o2: "bị từ chối cả đơn", svc: "nhả lock" },
+          bad: ["o2"],
+          detail: "Đơn là **all-or-nothing**: thiếu một dòng thì từ chối cả đơn, nên dòng đã giữ phải nhả trước khi báo lỗi. Thiếu bước nhả thì một `pen` kẹt ở `reserved` của một đơn không tồn tại, và o1 sẽ thấy hết hàng oan.",
+        },
+        {
+          note: "o1 lấy lock, thấy khả dụng 1 và **giữ** món cuối; Reservation o1 ở trạng thái HELD.",
+          msgs: [["svc", "pen", "reserve 1", "ok"], ["svc", "o1", "Reservation HELD", "ok"]],
+          set: { pen: "oh=1 · rs=1 · khả dụng 0", o1: "HELD", svc: "nhả lock · 1 cảnh báo" },
+          good: ["o1"],
+          detail: "Khả dụng đi từ 1 (bằng ngưỡng) xuống 0 (dưới ngưỡng), nên `reserve` trả về **vừa vượt ngưỡng** và service ghi lại một cảnh báo. Cảnh báo chỉ bắn ở lần vượt này, đơn sau không báo lặp.",
+        },
+        {
+          note: "Service báo Listener **sau khi nhả lock**.",
+          msgs: [["svc", "lis", "on_low_stock(pen, 0)", "warn"]],
+          set: { lis: "pen còn 0" },
+          detail: "Listener chậm (gửi email, gọi API) nằm ngoài lock nên không chặn đơn khác. Python `threading.Lock` không reentrant: listener gọi lại `reserve` trong lúc lock còn giữ thì tự chặn mãi (https://docs.python.org/3/library/threading.html#lock-objects).",
+        },
+        {
+          note: "o1 bị timeout mạng và **gọi lại** cùng `order_id`: nhận lại reservation cũ, tồn không đổi.",
+          msgs: [["o1", "svc", "reserve(o1) lần 2"], ["svc", "o1", "Reservation cũ", "ok"]],
+          set: { o1: "HELD (không giữ thêm)" },
+          good: ["o1"],
+          detail: "Client không biết lần đầu đã thành công hay chưa nên gọi lại. Service tra `order_id` trước khi giữ hàng, nên lời gọi lặp là **idempotent**. Không tra thì lần gọi lại nhận `OutOfStock` dù đơn đã giữ xong.",
+        },
+        {
+          note: "o1 thanh toán: `commit` trừ cả `on_hand` lẫn `reserved`; Reservation thành COMMITTED.",
+          msgs: [["o1", "svc", "commit(o1)"], ["svc", "pen", "oh -= 1 · rs -= 1", "ok"]],
+          set: { pen: "oh=0 · rs=0 · ngưỡng 1", o1: "COMMITTED", svc: "lock rảnh" },
+          good: ["pen", "o1"],
+          detail: "Nhiều server thì lock trong process không còn tác dụng; thay bằng một câu `UPDATE … SET reserved = reserved + 1 WHERE sku = 'pen' AND on_hand - reserved >= 1`. Ở Read Committed, câu thứ hai chờ câu đầu commit rồi đánh giá lại `WHERE` trên bản mới (https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED); kết quả `UPDATE 0` nghĩa là hết hàng, không phải lỗi (https://www.postgresql.org/docs/current/sql-update.html).",
+          lesson: "Kiểm và giữ hàng dưới cùng một lock, nhả phần đã giữ khi đơn thiếu một dòng, và tra `order_id` trước khi giữ: món cuối chỉ vào đúng một đơn, kể cả khi client gọi lại.",
+        },
+      ],
+    },
+  ],
+});

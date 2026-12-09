@@ -1,0 +1,113 @@
+BK.sim({
+  id: "lld-elevator",
+  title: "Elevator: chọn thang cho hall call theo tick",
+  topics: ["lld-elevator"],
+  scenario: "Khách ở tầng 4 bấm DOWN khi E1 đang lên tầng 8, E2 rảnh ở tầng 7 và E3 rảnh ở tầng 0; xem chính sách chọn thang quyết định khách chờ bao nhiêu tick.",
+  context: "Ba thang chạy theo tick: mỗi lần controller gọi `step()`, mỗi thang đi một tầng, dừng hoặc đảo chiều. Thang chỉ dừng cho pickup **cùng chiều** đang chạy và chỉ quay đầu khi hết request phía trước (https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/elevator).",
+  h: 310,
+  variants: [
+    {
+      name: "Gần nhất, bỏ qua chiều",
+      nodes: [
+        { id: "hall", x: 110, y: 250, label: "Sảnh tầng 4", s: "chưa gọi" },
+        { id: "ctl", x: 360, y: 50, label: "Controller", w: 150, s: "tick 0" },
+        { id: "e1", x: 660, y: 50, label: "E1", w: 150, s: "tầng 3 · UP → 8" },
+        { id: "e2", x: 660, y: 150, label: "E2", w: 150, s: "tầng 7 · IDLE" },
+        { id: "e3", x: 660, y: 250, label: "E3", w: 150, s: "tầng 0 · IDLE" },
+      ],
+      steps: [
+        {
+          note: "Khách ở tầng 4 bấm **DOWN**; controller nhận hall call `call(4, DOWN)`.",
+          msgs: [["hall", "ctl", "call(4, DOWN)"]],
+          set: { hall: "chờ · DOWN", ctl: "PICKUP_DOWN 4" },
+          detail: "Hall call là nút gọi ở sảnh, mang tầng và chiều. Controller kiểm tầng hợp lệ (tầng 4 có nút DOWN) rồi giao việc chọn thang cho Dispatcher.",
+        },
+        {
+          note: "Dispatcher chọn thang **gần nhất**: E1 ở tầng 3, cách 1 tầng, nên nhận request.",
+          msgs: [["ctl", "e1", "add PICKUP_DOWN 4", "warn"]],
+          set: { e1: "tầng 3 · UP · {8, ↓4}" },
+          bad: ["e1"],
+          detail: "Khoảng cách E1 là 1, E2 là 3, E3 là 4. Chính sách này không nhìn chiều chạy: E1 đang lên tầng 8 còn khách muốn xuống. Hello Interview gọi đây là cách \"Nearest Elevator (Ignore Direction)\".",
+        },
+        {
+          note: "Tick 1–2: E1 lên tầng 4 rồi **đi qua** mà không dừng.",
+          msgs: [["ctl", "e1", "step() ×2"]],
+          set: { ctl: "tick 2", e1: "tầng 5 · UP · {8, ↓4}" },
+          bad: ["hall"],
+          detail: "Ở tầng 4, thang đang UP chỉ dừng cho DESTINATION hoặc PICKUP_UP. Request PICKUP_DOWN được giữ lại, vì khách muốn xuống không nên bước vào thang đang lên.",
+        },
+        {
+          note: "Tick 3–6: E1 lên tới tầng 8, dừng một tick để trả khách.",
+          msgs: [["ctl", "e1", "step() ×4"]],
+          set: { ctl: "tick 6", e1: "tầng 8 · dừng · {↓4}" },
+          detail: "Dừng chiếm cả một tick: thang xoá DESTINATION 8 khỏi tập request và không di chuyển. Khách ở tầng 4 vẫn đứng nhìn E1 ở tầng 8.",
+        },
+        {
+          note: "Tick 7: phía trên không còn request nên E1 **đảo chiều** sang DOWN.",
+          msgs: [["ctl", "e1", "step()"]],
+          set: { ctl: "tick 7", e1: "tầng 8 · DOWN · {↓4}" },
+          detail: "Phía trước tính cả pickup ngược chiều: request duy nhất còn lại ở tầng 4, nằm dưới E1. Tick đảo chiều cũng không di chuyển.",
+        },
+        {
+          note: "Tick 8–12: E1 xuống tầng 4 và dừng đón khách ở **tick 12**.",
+          msgs: [["ctl", "e1", "step() ×5"], ["e1", "hall", "đón ở tick 12", "err"]],
+          set: { ctl: "tick 12", e1: "tầng 4 · IDLE", hall: "chờ 12 tick" },
+          bad: ["hall"],
+          detail: "Bốn tick đi xuống từ 8 về 4 cộng một tick dừng. Trong lúc đó E2 rảnh ở tầng 7 chỉ cần 4 tick để tới đón.",
+          lesson: "Chọn thang gần nhất mà bỏ qua chiều khiến khách nhìn thang đi qua mình rồi chờ nó quay đầu.",
+        },
+      ],
+    },
+    {
+      name: "Có xét chiều và thang rảnh",
+      nodes: [
+        { id: "hall", x: 110, y: 250, label: "Sảnh tầng 4", s: "chưa gọi" },
+        { id: "ctl", x: 360, y: 50, label: "Controller", w: 150, s: "tick 0" },
+        { id: "e1", x: 660, y: 50, label: "E1", w: 150, s: "tầng 3 · UP → 8" },
+        { id: "e2", x: 660, y: 150, label: "E2", w: 150, s: "tầng 7 · IDLE" },
+        { id: "e3", x: 660, y: 250, label: "E3", w: 150, s: "tầng 0 · IDLE" },
+      ],
+      steps: [
+        {
+          note: "Khách ở tầng 4 bấm **DOWN**; controller lấy lock rồi gọi Dispatcher.",
+          msgs: [["hall", "ctl", "call(4, DOWN)"]],
+          set: { hall: "chờ · DOWN", ctl: "lock · PICKUP_DOWN 4" },
+          detail: "Lock bao cả việc chọn thang lẫn `add`, nên hai hall call đến cùng lúc không cùng thấy một thang rảnh rồi cùng giao cho nó. Đây là check-then-act: đọc state mọi thang rồi ghi vào một thang.",
+        },
+        {
+          note: "Ưu tiên 1 là thang sắp đi qua tầng 4 theo chiều DOWN, nhưng E1 đang UP nên **bị loại**.",
+          msgs: [["ctl", "e1", "will_pass(4, DOWN)?"], ["e1", "ctl", "false", "err"]],
+          set: { e1: "tầng 3 · UP · bị loại" },
+          detail: "`will_pass` chỉ đúng khi thang đang chạy đúng chiều khách muốn và còn đi tới hoặc qua tầng gọi. Dispatcher hỏi thang thay vì tự đọc field của nó.",
+        },
+        {
+          note: "Ưu tiên 2: thang rảnh gần nhất là **E2** ở tầng 7, controller giao request và nhả lock.",
+          msgs: [["ctl", "e2", "add PICKUP_DOWN 4", "ok"]],
+          set: { ctl: "tick 0 · nhả lock", e2: "tầng 7 · IDLE · {↓4}", e3: "tầng 0 · không chọn" },
+          good: ["e2"],
+          detail: "E2 cách 3 tầng, E3 cách 4 tầng. Thang rảnh nghĩa là chưa có request; E2 vừa nhận request nên một hall call khác trong cùng tick sẽ không dồn tiếp vào E2.",
+        },
+        {
+          note: "Tick 1: E2 đang IDLE nên chọn chiều DOWN về tầng 4 và đi xuống tầng 6.",
+          msgs: [{ par: [["ctl", "e1", "step()"], ["ctl", "e2", "step()"]] }],
+          set: { ctl: "tick 1", e1: "tầng 4 · UP → 8", e2: "tầng 6 · DOWN · {↓4}" },
+          detail: "Thang IDLE chọn chiều theo request gần nhất rồi xét tiếp trong cùng tick. E1 vẫn chạy tiếp lên tầng 8 cho khách của nó, không bị kéo vòng.",
+        },
+        {
+          note: "Tick 2–3: E2 xuống tầng 5 rồi tầng 4, E1 lên tiếp.",
+          msgs: [{ par: [["ctl", "e1", "step() ×2"], ["ctl", "e2", "step() ×2"]] }],
+          set: { ctl: "tick 3", e1: "tầng 6 · UP → 8", e2: "tầng 4 · DOWN · {↓4}" },
+          detail: "Mỗi `step()` của controller tiến mọi thang một tick, nên hai thang thay đổi state song song.",
+        },
+        {
+          note: "Tick 4: E2 dừng ở tầng 4, request PICKUP_DOWN khớp chiều nên **đón khách**.",
+          msgs: [["ctl", "e2", "step()"], ["e2", "hall", "đón ở tick 4", "ok"]],
+          set: { ctl: "tick 4", e2: "tầng 4 · IDLE", hall: "chờ 4 tick" },
+          good: ["hall", "e2"],
+          detail: "E2 đang DOWN và request là PICKUP_DOWN nên khớp; xoá xong thì hết request, E2 về IDLE. Khách chờ 4 tick thay vì 12.",
+          lesson: "Ưu tiên thang sắp đi qua đúng chiều, rồi tới thang rảnh gần nhất: khách được đón sớm và đúng hướng mình muốn đi.",
+        },
+      ],
+    },
+  ],
+});

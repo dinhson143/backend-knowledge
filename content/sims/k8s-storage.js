@@ -1,0 +1,107 @@
+BK.sim({
+  id: "k8s-storage",
+  title: "PVC theo zone: Immediate hay WaitForFirstConsumer",
+  topics: ["k8s-storage"],
+  scenario: "Pod database `db` xin 4 CPU và dùng PVC 10Gi cấp động trên ổ EBS; node ở zone-b đã hết CPU, chỉ node ở zone-a còn chỗ.",
+  context: "Ổ EBS mặc định chỉ nằm trong một Availability Zone và chỉ gắn được vào máy cùng zone (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html). `volumeBindingMode` của StorageClass quyết định ổ được tạo **trước** hay **sau** khi scheduler chọn node cho pod (https://kubernetes.io/docs/concepts/storage/storage-classes/). Theo dõi dòng trạng thái dưới PVC, ổ và pod.",
+  h: 330,
+  nodes: [
+    { id: "pvc", x: 100, y: 60, label: "PVC data-db", s: "chưa tạo" },
+    { id: "pod", x: 100, y: 260, label: "Pod db", s: "chưa tạo" },
+    { id: "csi", x: 360, y: 60, label: "CSI driver (EBS)", w: 150 },
+    { id: "sched", x: 360, y: 260, label: "Scheduler" },
+    { id: "nodeB", x: 690, y: 45, label: "Node zone-b", s: "hết CPU" },
+    { id: "disk", x: 560, y: 160, label: "Ổ EBS", s: "chưa có" },
+    { id: "nodeA", x: 690, y: 275, label: "Node zone-a", s: "còn 8 CPU trống" },
+  ],
+  variants: [
+    {
+      name: "Immediate (mặc định)",
+      steps: [
+        {
+          note: "Tạo PVC với StorageClass `volumeBindingMode: Immediate`; CSI driver tạo ổ **ngay**, chọn zone-b.",
+          msgs: [["pvc", "csi", "PVC 10Gi · Immediate"], ["csi", "disk", "tạo ổ ở zone-b"]],
+          set: { pvc: "Pending · đang cấp ổ", disk: "zone-b" },
+          detail: "`Immediate` là mặc định: binding và dynamic provisioning xảy ra ngay khi PVC được tạo. Lúc này chưa có pod nào dùng PVC, nên driver không biết pod sẽ lên node nào và chọn zone mà không xét yêu cầu xếp lịch của pod (https://kubernetes.io/docs/concepts/storage/storage-classes/).",
+        },
+        {
+          note: "CSI driver tạo PV trỏ vào ổ; PV ghi **node affinity chỉ cho zone-b** và bind với PVC.",
+          msgs: [["csi", "pvc", "PV bound · zone-b", "ok"]],
+          set: { pvc: "Bound · PV zone-b" },
+          detail: "PV có thể khai `nodeAffinity` để giới hạn node nào truy cập được nó, và pod dùng PV chỉ được xếp lên node khớp affinity đó (https://kubernetes.io/docs/concepts/storage/persistent-volumes/). Từ giờ pod `db` bị buộc vào zone-b, dù chưa ai hỏi pod cần gì.",
+        },
+        {
+          note: "Tạo pod `db` xin 4 CPU và dùng PVC `data-db`.",
+          msgs: [["pod", "sched", "Pod db · 4 CPU"]],
+          set: { pod: "Pending · chờ xếp lịch" },
+          detail: "Scheduler phải tìm node thoả **cả hai** điều kiện: đủ 4 CPU, và nằm trong zone mà PV cho phép.",
+        },
+        {
+          note: "Scheduler lọc node: zone-b **hết CPU**, zone-a đủ CPU nhưng **khác zone với ổ**.",
+          msgs: [["sched", "nodeA", "khác zone với PV", "err"]],
+          set: { sched: "0 node thoả cả hai" },
+          bad: ["nodeA", "nodeB"],
+          detail: "Hai ràng buộc mâu thuẫn: CPU chỉ còn ở zone-a, còn ổ đã nằm cố định ở zone-b. Tài liệu Kubernetes nói thẳng: với storage không truy cập được từ mọi node, `Immediate` cấp PV mà không biết yêu cầu xếp lịch của pod, nên **có thể làm pod không xếp được** (https://kubernetes.io/docs/concepts/storage/storage-classes/).",
+        },
+        {
+          note: "Pod `db` nằm **Pending** mãi; thêm node ở zone-a cũng không giúp.",
+          set: { pod: "Pending · không xếp được" },
+          bad: ["pod"],
+          detail: "Ổ EBS không tự chuyển zone, và node affinity của PV không đổi được theo mặc định. Muốn pod chạy thì phải có node đủ CPU **ở zone-b**, hoặc bỏ PVC này để cấp lại ổ ở zone khác.",
+        },
+        {
+          note: "Xoá PVC để làm lại: reclaim policy mặc định `Delete` nên **xoá luôn PV và ổ**.",
+          msgs: [["csi", "disk", "xoá ổ", "warn"]],
+          set: { pvc: "đã xoá", disk: "đã xoá (Delete)" },
+          bad: ["disk"],
+          detail: "PV cấp động thừa hưởng `reclaimPolicy` của StorageClass, mặc định `Delete`: xoá cả object PV lẫn ổ thật bên ngoài. Ổ này còn trống nên mất cũng không sao; với `Retain`, PV chuyển `Released`, ổ còn nguyên và admin phải tự dọn (https://kubernetes.io/docs/concepts/storage/persistent-volumes/).",
+          lesson: "`Immediate` chọn zone cho ổ trước khi biết pod lên node nào; với ổ gắn theo zone như EBS, PV có thể rơi vào zone không còn chỗ cho pod và pod nằm Pending.",
+        },
+      ],
+    },
+    {
+      name: "WaitForFirstConsumer",
+      steps: [
+        {
+          note: "Tạo PVC với `volumeBindingMode: WaitForFirstConsumer`; PVC **chờ**, chưa có ổ nào.",
+          set: { pvc: "Pending · chờ pod đầu tiên" },
+          detail: "Chế độ này hoãn binding và provisioning tới khi có pod dùng PVC được tạo (https://kubernetes.io/docs/concepts/storage/storage-classes/). `Pending` ở đây là bình thường, không phải lỗi.",
+        },
+        {
+          note: "Tạo pod `db` xin 4 CPU và dùng PVC `data-db`.",
+          msgs: [["pod", "sched", "Pod db · 4 CPU"]],
+          set: { pod: "Pending · chờ xếp lịch" },
+          detail: "Chưa có PV nên chưa có node affinity nào trói pod vào một zone. Scheduler được tự do chọn node theo tài nguyên và ràng buộc của pod.",
+        },
+        {
+          note: "Scheduler chọn **node zone-a**, nơi còn đủ CPU; zone-b bị loại vì hết CPU.",
+          msgs: [["sched", "nodeA", "chọn node này", "ok"]],
+          set: { sched: "chọn node zone-a", nodeA: "được chọn cho db" },
+          good: ["nodeA"],
+          detail: "PV sẽ được chọn hoặc tạo theo topology mà ràng buộc xếp lịch của pod cho phép: resource requests, node selector, affinity và anti-affinity, taint và toleration. Đừng ghi `nodeName` trong pod spec: nó bỏ qua scheduler và PVC nằm `Pending` mãi (https://kubernetes.io/docs/concepts/storage/storage-classes/).",
+        },
+        {
+          note: "CSI driver nhận node đã chọn và tạo ổ **ở zone-a**.",
+          msgs: [["sched", "csi", "node: zone-a"], ["csi", "disk", "tạo ổ ở zone-a", "ok"]],
+          set: { disk: "zone-a" },
+          good: ["disk"],
+          detail: "Zone của ổ giờ đi theo quyết định xếp lịch thay vì ngược lại. Nhờ vậy StorageClass thường không cần `allowedTopologies` để ghim zone nữa; vẫn dùng được khi muốn giới hạn ổ trong vài zone.",
+        },
+        {
+          note: "PV mới mang node affinity zone-a và **bind** với PVC.",
+          msgs: [["csi", "pvc", "PV bound · zone-a", "ok"]],
+          set: { pvc: "Bound · PV zone-a" },
+          detail: "Binding PVC với PV là ánh xạ một-một, độc quyền (https://kubernetes.io/docs/concepts/storage/persistent-volumes/). Node affinity zone-a trên PV khớp với node scheduler vừa chọn, nên không có xung đột.",
+        },
+        {
+          note: "Pod được gán vào node zone-a; kubelet **attach** ổ rồi **mount** vào container.",
+          msgs: [["nodeA", "disk", "attach + mount", "ok"]],
+          set: { pod: "Running · zone-a", nodeA: "chạy db · ổ đã gắn" },
+          good: ["pod"],
+          detail: "Ổ và máy cùng zone nên attach thành công. Với database, nên đặt thêm `reclaimPolicy: Retain` để lỡ xoá PVC thì PV chỉ chuyển `Released`, ổ và dữ liệu còn nguyên (https://kubernetes.io/docs/concepts/storage/persistent-volumes/).",
+          lesson: "`WaitForFirstConsumer` để scheduler chọn node trước rồi mới tạo ổ cùng zone; với ổ gắn theo zone, đây là chế độ nên dùng.",
+        },
+      ],
+    },
+  ],
+});

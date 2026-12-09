@@ -1,0 +1,107 @@
+BK.sim({
+  id: "code-debugging",
+  title: "git bisect chia đôi lịch sử commit",
+  topics: ["code-debugging"],
+  scenario: "Lịch sử có 16 commit: c1 còn đúng, c16 đã hỏng; dùng `git bisect run` để Git tự tìm commit đầu tiên gây lỗi (thật ra là c11).",
+  context: "Mỗi bước Git checkout một commit ở giữa khoảng còn nghi, chạy lệnh test rồi đọc **mã thoát**: 0 là good, 1–127 (trừ 125) là bad, 125 là bỏ qua, mã khác làm dừng bisect (https://git-scm.com/docs/git-bisect). Theo dõi dưới node `git bisect`: khoảng commit còn nghi thu hẹp dần.",
+  h: 300,
+  variants: [
+    {
+      name: "Test commit cùng repo",
+      nodes: [
+        { id: "dev", x: 100, y: 150, label: "Dev" },
+        { id: "git", x: 400, y: 150, label: "git bisect", w: 150, s: "chưa bắt đầu" },
+        { id: "tree", x: 700, y: 60, label: "Working tree", w: 150, s: "HEAD = c16" },
+        { id: "test", x: 700, y: 240, label: "pytest", w: 150, s: "test_bug.py ở c16" },
+      ],
+      steps: [
+        {
+          note: "Dev commit file test mới vào c16, rồi chạy `git bisect run pytest tests/test_bug.py`.",
+          msgs: [["dev", "git", "start c16 c1 · run"], ["git", "tree", "checkout c8"]],
+          set: { dev: "chờ kết quả", git: "nghi: c2..c16 (15)", tree: "HEAD = c8" },
+          detail: "`git bisect start c16 c1` đánh dấu c16 là bad, c1 là good; có đủ một bad và một good thì Git checkout một commit ở giữa khoảng. File `tests/test_bug.py` chỉ có từ c16, các commit cũ hơn chưa có nó.",
+        },
+        {
+          note: "Ở c8 chưa có file test, pytest thoát **mã 4**; Git coi đó là **bad**.",
+          msgs: [["git", "test", "pytest tests/test_bug.py"], ["test", "git", "exit 4", "err"]],
+          set: { test: "không thấy file · exit 4", git: "nghi: c2..c8 (7)" },
+          bad: ["test"],
+          detail: "Mã 4 của pytest nghĩa là lỗi dòng lệnh, ví dụ đường dẫn không tồn tại; mã 5 là không thu được test nào (https://docs.pytest.org/en/stable/reference/exit-codes.html). Cả hai nằm trong 1–127 nên Git hiểu là commit hỏng, dù bug chưa hề được kiểm.",
+        },
+        {
+          note: "Git chia đôi về phía cũ hơn: c4 cũng thiếu file, lại **bad**.",
+          msgs: [["git", "tree", "checkout c4"], ["git", "test", "pytest tests/test_bug.py"], ["test", "git", "exit 4", "err"]],
+          set: { tree: "HEAD = c4", git: "nghi: c2..c4 (3)" },
+          bad: ["test"],
+          detail: "Bisect tin tuyệt đối vào mã thoát. Một kết luận sai ở c8 đã loại toàn bộ nửa c9..c16, nơi chứa commit hỏng thật.",
+        },
+        {
+          note: "c3 rồi c2 cũng thiếu file, cả hai đều thành **bad**.",
+          msgs: [["git", "tree", "checkout c3, c2"], ["test", "git", "exit 4 · exit 4", "err"]],
+          set: { tree: "HEAD = c2", git: "nghi: c2 (1)" },
+          bad: ["test"],
+          detail: "Mọi commit trước c16 đều thiếu file test, nên mọi lần thử đều trả bad. Khoảng nghi co về commit ngay sau c1 good.",
+        },
+        {
+          note: "Git kết luận **c2 là commit hỏng đầu tiên**, sai: bug thật nằm ở c11.",
+          msgs: [["git", "dev", "c2 is the first bad commit", "err"]],
+          set: { git: "báo c2 (sai)", dev: "đi sửa nhầm c2" },
+          bad: ["git", "dev"],
+          detail: "Bisect chỉ đúng khi lệnh test đo đúng bug ở **mọi** commit. Ở đây lệnh test đo \"file test có tồn tại không\", nên kết quả chỉ ra commit đầu tiên sau mốc good.",
+          lesson: "Test cho bisect phải chạy được trên commit cũ: để script ngoài repo; commit không kiểm được thì trả 125 chứ đừng để rơi vào mã bad.",
+        },
+      ],
+    },
+    {
+      name: "Script ngoài repo, build lỗi trả 125",
+      nodes: [
+        { id: "dev", x: 100, y: 150, label: "Dev" },
+        { id: "git", x: 400, y: 150, label: "git bisect", w: 150, s: "chưa bắt đầu" },
+        { id: "tree", x: 700, y: 60, label: "Working tree", w: 150, s: "HEAD = c16" },
+        { id: "test", x: 700, y: 240, label: "/tmp/test.sh", w: 150, s: "ngoài repo" },
+      ],
+      steps: [
+        {
+          note: "Dev chạy `git bisect run /tmp/test.sh`; script nằm ngoài repo nên commit nào cũng dùng được.",
+          msgs: [["dev", "git", "start c16 c1 · run"], ["git", "tree", "checkout c8"]],
+          set: { dev: "chờ kết quả", git: "nghi: c2..c16 (15)", tree: "HEAD = c8" },
+          detail: "Tài liệu Git khuyên đặt script test ngoài repo để bisect, `make` và script không ảnh hưởng nhau (https://git-scm.com/docs/git-bisect). Script build trước; build lỗi thì `exit 125`, còn lại chạy test và trả 0 hoặc 1.",
+        },
+        {
+          note: "c8 **không build được**, script trả **125**: Git bỏ qua c8 và chọn commit gần đó là c9.",
+          msgs: [["git", "test", "run test.sh"], ["test", "git", "exit 125 · skip", "warn"], ["git", "tree", "checkout c9"], ["test", "git", "exit 0 · good", "ok"]],
+          set: { tree: "HEAD = c9", test: "c8 skip · c9 good", git: "nghi: c10..c16 (7)" },
+          good: ["test"],
+          detail: "Mã 125 tương đương `git bisect skip`: commit hiện tại không kiểm được, Git tự chọn commit lân cận để thử (https://git-scm.com/docs/git-bisect). c9 good thì mọi commit tới c9 đều good, nên c8 bị bỏ qua cũng không còn quan trọng.",
+        },
+        {
+          note: "Git checkout c12, test thất bại với **exit 1**: c12 là **bad**.",
+          msgs: [["git", "tree", "checkout c12"], ["git", "test", "run test.sh"], ["test", "git", "exit 1 · bad", "err"]],
+          set: { tree: "HEAD = c12", test: "c12 bad", git: "nghi: c10..c12 (3)" },
+          detail: "pytest thoát 1 khi có test chạy và thất bại (https://docs.pytest.org/en/stable/reference/exit-codes.html). Commit hỏng đầu tiên nằm trong c10..c12.",
+        },
+        {
+          note: "c11 cũng **bad**, khoảng nghi còn c10..c11.",
+          msgs: [["git", "tree", "checkout c11"], ["git", "test", "run test.sh"], ["test", "git", "exit 1 · bad", "err"]],
+          set: { tree: "HEAD = c11", test: "c11 bad", git: "nghi: c10..c11 (2)" },
+          detail: "Mỗi lần thử loại khoảng một nửa số commit còn nghi. Lần skip ở c8 tốn thêm một lần chạy, nhưng không làm sai kết quả.",
+        },
+        {
+          note: "c10 **good**, nên Git kết luận **c11 là commit hỏng đầu tiên**.",
+          msgs: [["git", "tree", "checkout c10"], ["test", "git", "exit 0 · good", "ok"], ["git", "dev", "c11 is the first bad commit", "ok"]],
+          set: { tree: "HEAD = c10", test: "c10 good", git: "c11 hỏng đầu tiên", dev: "đọc diff của c11" },
+          good: ["git"],
+          detail: "Hết commit để kiểm, Git in mô tả commit hỏng đầu tiên và để `refs/bisect/bad` trỏ vào nó (https://git-scm.com/docs/git-bisect). Năm lần chạy cho 16 commit, gần với log₂ 16 = 4 khi không có skip.",
+        },
+        {
+          note: "Dev chạy `git bisect reset` để dọn trạng thái bisect và quay về HEAD ban đầu.",
+          msgs: [["dev", "git", "bisect reset"], ["git", "tree", "checkout c16", "ok"]],
+          set: { tree: "HEAD = c16", git: "đã reset" },
+          good: ["tree"],
+          detail: "Mặc định `reset` đưa working tree về commit đã checkout trước `git bisect start`. Nếu skip đúng commit sát commit hỏng, Git không biết chính xác commit nào hỏng đầu tiên và chỉ đưa ra một nhóm ứng viên.",
+          lesson: "Bisect tìm đúng commit trong khoảng log₂ n lần chạy khi script đo đúng bug ở mọi commit và trả 125 cho commit không kiểm được.",
+        },
+      ],
+    },
+  ],
+});

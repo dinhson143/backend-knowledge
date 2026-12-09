@@ -1,0 +1,101 @@
+BK.sim({
+  id: "lb-algorithms",
+  title: "Round robin, P2C và sinkholing theo thời gian",
+  topics: ["lb-algorithms", "lb-health-checks"],
+  scenario: "Một LB chia request cho ba backend A, B, C; r3, r6, r9 là báo cáo chạy 5 giây, mọi request khác là request nhẹ xong trong vài mili giây.",
+  context: "Dưới mỗi backend là số **request đang chạy** (in-flight: đã nhận mà chưa trả lời). Request nhẹ xong gần như ngay nên chỉ báo cáo 5 giây còn nằm lại qua các bước. Theo dõi chỗ báo cáo dồn vào và chỗ backend lỗi hút traffic.",
+  h: 300,
+  nodes: [
+    { id: "lb", x: 120, y: 150, label: "Load balancer", w: 150, s: "p99 bình thường" },
+    { id: "A", x: 500, y: 45, label: "Backend A", s: "đang chạy: 0" },
+    { id: "B", x: 500, y: 150, label: "Backend B", s: "đang chạy: 0" },
+    { id: "C", x: 500, y: 255, label: "Backend C", s: "đang chạy: 0" },
+  ],
+  variants: [
+    {
+      name: "Round robin",
+      steps: [
+        {
+          note: "Request 1, 2 nhẹ vào A, B; request 3 là **báo cáo 5s**, tới lượt C.",
+          msgs: [{ par: [["lb", "A", "r1 nhẹ"], ["lb", "B", "r2 nhẹ"], ["lb", "C", "r3 báo cáo 5s", "warn"]] }],
+          set: { A: "đang chạy: 0", B: "đang chạy: 0", C: "đang chạy: 1 báo cáo", lb: "vòng: A → B → C" },
+          detail: "Round robin gửi lần lượt vào từng backend khoẻ theo thứ tự cố định và không nhìn tải. r1, r2 xong sau vài mili giây nên A, B trở về 0 ngay (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html).",
+        },
+        {
+          note: "Vòng hai: r4, r5 nhẹ vào A, B; r6 là báo cáo, **lại tới lượt C**.",
+          msgs: [{ par: [["lb", "A", "r4 nhẹ"], ["lb", "B", "r5 nhẹ"], ["lb", "C", "r6 báo cáo 5s", "warn"]] }],
+          set: { C: "đang chạy: 2 báo cáo" },
+          detail: "Báo cáo cách nhau đúng 3 request, trùng với số backend, nên báo cáo nào cũng rơi vào C. r3 chưa xong vì mới qua chưa tới 5 giây, nên C giữ cả hai.",
+        },
+        {
+          note: "Vòng ba: r9 cũng vào C; C chạy **3 báo cáo cùng lúc**, A và B gần như rảnh.",
+          msgs: [{ par: [["lb", "A", "r7 nhẹ"], ["lb", "B", "r8 nhẹ"], ["lb", "C", "r9 báo cáo 5s", "err"]] }],
+          set: { C: "đang chạy: 3 · CPU đầy", A: "đang chạy: 0 · rảnh", B: "đang chạy: 0 · rảnh" },
+          bad: ["C"],
+          detail: "Mỗi backend đã nhận đúng 3 request, nhưng chi phí lệch hẳn: Google ghi request đắt nhất có thể tốn CPU gấp 1000 lần request rẻ nhất (https://sre.google/sre-book/load-balancing-datacenter/).",
+        },
+        {
+          note: "Request nhẹ r12 tới lượt C, phải tranh CPU với 3 báo cáo nên **chậm hẳn**.",
+          msgs: [["lb", "C", "r12 nhẹ", "warn"], ["C", "lb", "trả lời chậm", "err"]],
+          set: { lb: "p99 tăng vọt", C: "đang chạy: 4 · chậm" },
+          bad: ["C", "lb"],
+          detail: "Từ r10 trở đi chỉ còn request nhẹ, và một phần ba trong số đó vẫn được gửi vào C dù C đang quá tải, vì round robin không đọc tín hiệu tải nào. Các request chậm đó kéo p99 của cả service lên, trong khi A và B còn thừa sức.",
+        },
+        {
+          note: "Đếm theo LB thì tải **đều tuyệt đối**: mỗi backend nhận đúng 4 request.",
+          set: { lb: "A=4, B=4, C=4 · p99 cao" },
+          bad: ["C"],
+          detail: "Round robin chia đều số request, không chia đều chi phí. Google đo được round robin làm CPU của task tải nặng nhất gấp tới 2 lần task nhẹ nhất (https://sre.google/sre-book/load-balancing-datacenter/). ALB ghi round robin thường dùng khi request có độ phức tạp tương tự nhau (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html).",
+          lesson: "Round robin chỉ đếm lượt nên request dài tích tụ ở một backend qua nhiều vòng; request lệch độ dài thì cần thuật toán đọc số request đang chạy.",
+        },
+      ],
+    },
+    {
+      name: "P2C, rồi backend lỗi nhanh",
+      steps: [
+        {
+          note: "r3 là báo cáo: LB **bốc ngẫu nhiên 2** backend {A, C}, cả hai đang chạy 0, chọn C.",
+          msgs: [["lb", "C", "r3 báo cáo · {A,C}", "warn"]],
+          set: { C: "đang chạy: 1 báo cáo", lb: "P2C: bốc 2, lấy ít hơn" },
+          detail: "Power of two choices (P2C): bốc ngẫu nhiên 2 host còn sống rồi chọn host có ít request đang chạy hơn. Envoy dùng cách này cho least request khi trọng số bằng nhau, mặc định bốc 2 (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers).",
+        },
+        {
+          note: "r6 là báo cáo: bốc {B, C}; C đang chạy 1, B đang chạy 0 nên **chọn B**.",
+          msgs: [["lb", "B", "r6 báo cáo · {B,C}", "ok"]],
+          set: { B: "đang chạy: 1 báo cáo" },
+          detail: "Báo cáo giữ chỗ lâu nên làm tăng số đang chạy của C; LB thấy điều đó ngay ở lần chọn sau. Round robin ở cùng thời điểm sẽ gửi r6 vào C vì tới lượt.",
+        },
+        {
+          note: "r9 là báo cáo: bốc {A, C}; A đang chạy 0 nên **chọn A**, ba báo cáo chia đều.",
+          msgs: [["lb", "A", "r9 báo cáo · {A,C}", "ok"]],
+          set: { A: "đang chạy: 1 báo cáo", lb: "p99 bình thường" },
+          good: ["A", "B", "C"],
+          detail: "P2C chỉ so 2 host nên là O(1), không quét cả N, nhưng gần tốt bằng quét cả N. Nhiều LB chọn độc lập cũng ít khi cùng lao vào một host (herding), vì mỗi LB bốc cặp ngẫu nhiên khác nhau.",
+        },
+        {
+          note: "B hỏng cấu hình, trả **500 trong 1ms**: số đang chạy của B luôn về 0.",
+          msgs: [["lb", "B", "r10 · {B,C}", "warn"], ["B", "lb", "500 sau 1ms", "err"]],
+          set: { B: "đang chạy: 0 · trả 500" },
+          bad: ["B"],
+          detail: "B mất báo cáo r6 và từ chối mọi request ngay lập tức. Với LB chỉ đếm request đang chạy, B lúc này trông là backend **rảnh nhất** trong cụm.",
+        },
+        {
+          note: "Mỗi lần có mặt trong cặp, B đều thắng: **2/3 traffic** đổ vào B và lỗi (sinkholing).",
+          msgs: [["lb", "B", "{A,B} hay {B,C} → B", "err"], ["B", "lb", "500, 500", "err"]],
+          set: { lb: "tỉ lệ lỗi ~2/3", B: "hút traffic · 500" },
+          bad: ["B", "lb"],
+          detail: "Ba backend tạo ba cặp {A,B}, {B,C}, {A,C}; B nằm trong hai cặp và luôn thắng, nên khoảng 2/3 request vào B. Google gọi đây là sinkholing: backend lỗi trả lời nhanh nên trông như còn dư sức (https://sre.google/sre-book/load-balancing-datacenter/).",
+        },
+        {
+          note: "Bật **outlier detection**: B lỗi 5xx 5 lần liên tiếp nên bị loại khỏi vòng chọn 30s.",
+          msgs: [{ par: [["lb", "A", "{A,C} → A", "ok"], ["lb", "C", "{A,C} → C", "ok"]] }],
+          set: { B: "bị loại 30s", lb: "lỗi về ~0" },
+          cut: [["lb", "B"]],
+          good: ["A", "C", "lb"],
+          detail: "Envoy mặc định `consecutive_5xx` = 5 và `base_ejection_time` = 30s. Nhưng `max_ejection_percent` mặc định chỉ 10%, còn B là 1/3 cụm, nên phải nâng giá trị này hoặc bật `always_eject_one_host` (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/outlier_detection.proto). Google sửa theo cách khác: đếm lỗi gần đây như request đang chạy, để B trông bận.",
+          lesson: "P2C chia đều request dài nhờ đọc số request đang chạy, nhưng chính tín hiệu đó làm backend lỗi nhanh trông rảnh; luôn kèm outlier detection hoặc đếm lỗi như tải.",
+        },
+      ],
+    },
+  ],
+});

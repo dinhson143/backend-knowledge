@@ -1,0 +1,101 @@
+BK.sim({
+  id: "context-propagation",
+  title: "Context qua thread pool: mất request id và rò MDC",
+  topics: ["context-propagation"],
+  scenario: "Request A của alice rồi request B của bob lần lượt đẩy task vào cùng một pool thread T1; log và kiểm quyền trong task đọc `user` từ MDC.",
+  context: "**MDC** của Logback là map gắn với từng thread (ThreadLocal), logger chép giá trị trong map vào mỗi dòng log. Thread của pool được tạo sẵn và chạy task của nhiều request, nên context không tự đi theo task và cũng không tự mất khi task xong (https://logback.qos.ch/manual/mdc.html). Theo dõi dòng trạng thái dưới **MDC của T1**.",
+  h: 300,
+  nodes: [
+    { id: "reqA", x: 90, y: 60, label: "Request A", s: "user=alice" },
+    { id: "reqB", x: 90, y: 250, label: "Request B", s: "user=bob" },
+    { id: "handler", x: 280, y: 150, label: "Handler thread", w: 140, s: "MDC rỗng" },
+    { id: "t1", x: 470, y: 150, label: "Pool thread T1", w: 140, s: "rảnh" },
+    { id: "mdc", x: 720, y: 150, label: "MDC của T1", w: 140, s: "rỗng" },
+    { id: "log", x: 720, y: 40, label: "Logger", w: 140 },
+  ],
+  variants: [
+    {
+      name: "Không copy, không dọn",
+      steps: [
+        {
+          note: "Request A vào, handler `MDC.put(\"user\", \"alice\")` trên **thread của handler**.",
+          msgs: [["reqA", "handler", "GET /orders"]],
+          set: { handler: "MDC: user=alice" },
+          detail: "MDC chỉ ghi vào map của thread đang chạy. Mọi dòng log trên thread handler từ giờ có `user=alice`, nhưng map của T1 không đổi.",
+        },
+        {
+          note: "Handler `submit` task A vào pool; T1 log ngay và ra `user=-`: **mất context**.",
+          msgs: [["handler", "t1", "submit(task A)"], ["t1", "log", "log user=-", "warn"]],
+          set: { t1: "chạy task A" },
+          bad: ["t1"],
+          detail: "Logback nói worker của `java.util.concurrent.Executors` không phải lúc nào cũng kế thừa MDC của thread gửi (https://logback.qos.ch/manual/mdc.html). Dòng log này không ghép được với request A khi điều tra sự cố.",
+        },
+        {
+          note: "Task A tự `MDC.put(\"user\", \"alice\")` để vá log, rồi chạy xong mà **không `remove`**.",
+          msgs: [["t1", "mdc", "put user=alice"], ["t1", "log", "log user=alice", "ok"]],
+          set: { mdc: "user=alice", t1: "task A xong · về pool" },
+          detail: "Log của phần còn lại trong task A đã đúng. Nhưng giá trị ThreadLocal sống tới khi thread chết hoặc có lệnh `remove`, và thread của pool hầu như không chết (https://openjdk.org/jeps/506).",
+        },
+        {
+          note: "Request B của bob vào; handler `submit` task B, pool giao lại **đúng T1**.",
+          msgs: [["reqB", "handler", "GET /orders"], ["handler", "t1", "submit(task B)"]],
+          set: { handler: "MDC: user=bob", t1: "chạy task B" },
+          detail: "Pool tái dùng thread rảnh thay vì tạo thread mới, nên task B chạy trên T1 với map MDC mà task A để lại.",
+        },
+        {
+          note: "Task B đọc `MDC.get(\"user\")` để log và kiểm quyền, nhận **alice**.",
+          msgs: [["t1", "mdc", "get user"], ["mdc", "t1", "alice", "err"], ["t1", "log", "log B user=alice", "err"]],
+          set: { t1: "B chạy với quyền alice" },
+          bad: ["mdc", "t1"],
+          detail: "Log của bob bị gắn tên alice, và nếu kiểm quyền đọc từ cùng chỗ thì bob thao tác như alice. JEP 506 gọi việc giá trị ThreadLocal của một task rò sang task không liên quan trong pool là lỗ hổng bảo mật tiềm ẩn (https://openjdk.org/jeps/506).",
+          lesson: "Context không tự qua ranh giới thread, và ThreadLocal không tự xoá khi task xong: thiếu copy thì log mất request id, thiếu dọn thì request sau đọc nhầm user của request trước.",
+        },
+      ],
+    },
+    {
+      name: "Copy khi submit, dọn trong finally",
+      steps: [
+        {
+          note: "Request A vào, handler `MDC.put(\"user\", \"alice\")` trên thread của handler.",
+          msgs: [["reqA", "handler", "GET /orders"]],
+          set: { handler: "MDC: user=alice" },
+          detail: "Giống phương án trước: context mới nằm trên thread handler, map của T1 vẫn rỗng.",
+        },
+        {
+          note: "Handler chụp `MDC.getCopyOfContextMap()` rồi `submit` task A **kèm bản chụp**.",
+          msgs: [["handler", "t1", "submit(task A + copy)"]],
+          set: { t1: "nhận task A · copy alice" },
+          detail: "Logback khuyên gọi `getCopyOfContextMap()` trên thread gửi trước khi giao task (https://logback.qos.ch/manual/mdc.html). Bên Python tương đương là `contextvars.copy_context()` rồi chạy task bằng `ctx.run(...)`; bản copy tốn O(1) (https://docs.python.org/3/library/contextvars.html).",
+        },
+        {
+          note: "Việc đầu tiên của task: `MDC.setContextMap(copy)`; log ở T1 ra **user=alice**.",
+          msgs: [["t1", "mdc", "setContextMap(copy A)"], ["t1", "log", "log user=alice", "ok"]],
+          set: { mdc: "user=alice" },
+          good: ["t1"],
+          detail: "Logback dặn task gọi `setContextMap()` ngay khi bắt đầu chạy, để mọi dòng log của task đều mang context của request đã gửi nó (https://logback.qos.ch/manual/mdc.html).",
+        },
+        {
+          note: "Task A xong, khối `finally` gọi `MDC.clear()`; T1 về pool với **MDC rỗng**.",
+          msgs: [["t1", "mdc", "finally: clear()"]],
+          set: { mdc: "rỗng", t1: "rảnh · MDC sạch" },
+          good: ["mdc"],
+          detail: "`finally` chạy cả khi task ném exception, nên không đường nào bỏ sót bước dọn. Logback khuyên mỗi `put` có một `remove` tương ứng và đặt trong `finally` (https://logback.qos.ch/manual/mdc.html).",
+        },
+        {
+          note: "Request B vào; handler chụp context của bob và `submit` lên **T1**.",
+          msgs: [["reqB", "handler", "GET /orders"], ["handler", "t1", "submit(task B + copy)"]],
+          set: { handler: "MDC: user=bob", t1: "nhận task B · copy bob" },
+          detail: "Pool vẫn tái dùng T1, nhưng lần này T1 không còn giữ gì của request A, và task B mang theo context của chính nó.",
+        },
+        {
+          note: "Task B đặt bản chụp của bob, log và kiểm quyền thấy **user=bob**, rồi dọn.",
+          msgs: [["t1", "mdc", "setContextMap(copy B)"], ["t1", "log", "log B user=bob", "ok"], ["t1", "mdc", "finally: clear()"]],
+          set: { mdc: "rỗng", t1: "rảnh · MDC sạch" },
+          good: ["t1", "log"],
+          detail: "Mỗi task chạy đúng trong context của request đã gửi nó. Bọc executor một lần (như `context.wrap(executor)` của OpenTelemetry Java) giúp không phải nhớ copy và dọn ở từng chỗ submit (https://opentelemetry.io/docs/languages/java/api/).",
+          lesson: "Mỗi ranh giới thread cần một lần copy context ở bên gửi, và mỗi lần đặt context trên thread của pool cần một lần dọn trong `finally`.",
+        },
+      ],
+    },
+  ],
+});
