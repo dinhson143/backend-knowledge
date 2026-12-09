@@ -85,7 +85,7 @@ BK.topic({
     },
     {
       t: "**Revision etcd là đồng hồ logic toàn cục** sắp mọi cập nhật; `mod_revision` và transaction If/Then/Else cho ghi có điều kiện, làm fencing token.",
-      why: "Điều kiện so sánh giá trị, phiên bản hoặc revision rồi thực hiện nhánh thành công hoặc thất bại, nguyên tử.",
+      why: "Điều kiện so sánh giá trị, phiên bản hoặc revision rồi thực hiện nhánh thành công hoặc thất bại, nguyên tử. Bên ZooKeeper, token tương ứng là `zxid` hoặc version của znode. Token chỉ có tác dụng khi kho đích nhớ số lớn nhất và từ chối số nhỏ hơn, xem bài Distributed Lock (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
       t: "**Đừng lưu dữ liệu ứng dụng**: request mặc định tối đa 1,5 MiB, quota mặc định 2 GiB, gợi ý tối đa 8 GiB.",

@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["Dealing with Contention", "Hàng vạn người sửa cùng một dòng", "Pessimistic, optimistic, distributed lock + fencing", "GĐ3: Dealing with Contention"],
-        why: "Đọc-rồi-ghi đồng thời gây lost update. Fencing token chặn client giữ lock đã hết hạn mà vẫn ghi.",
+        why: "Đọc-rồi-ghi đồng thời gây lost update. Fencing token chặn client giữ lock đã hết hạn mà vẫn ghi, với điều kiện storage kiểm token.",
       },
       {
         cells: ["Scaling Reads", "Đọc gấp 100 lần ghi", "Read replica, cache, CDN, index, denormalize", "GĐ2: Scaling Reads"],

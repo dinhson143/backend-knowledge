@@ -50,8 +50,8 @@ BK.topic({
       why: "Leader ở phía thiểu số vẫn tưởng mình là leader và trả dữ liệu cũ, trong khi phía đa số đã bầu leader mới.",
     },
     {
-      t: "**Lease + fencing token cho app** — Kubernetes `Lease` hoặc lease TTL trên etcd/ZooKeeper, kèm token tăng dần như revision etcd.",
-      why: "Process giữ lease có thể GC pause quá hạn rồi vẫn ghi. Chỉ tài nguyên kiểm token mới chặn được lần ghi muộn đó (https://kubernetes.io/docs/concepts/architecture/leases/, https://etcd.io/docs/v3.5/learning/data_model/).",
+      t: "**Lease + fencing token cho app** — Kubernetes `Lease` hoặc lease TTL trên etcd/ZooKeeper, kèm token tăng nghiêm ngặt do kho lease cấp, như revision etcd.",
+      why: "Process giữ lease có thể GC pause quá hạn rồi vẫn ghi. Chỉ tài nguyên nhớ token lớn nhất và từ chối token nhỏ hơn mới chặn được lần ghi muộn đó. Kiểm lease ngay trước khi ghi không đủ. Bên ZooKeeper dùng `zxid` hoặc version znode, xem bài Distributed Lock (https://kubernetes.io/docs/concepts/architecture/leases/, https://etcd.io/docs/v3.5/learning/data_model/, https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
       t: "**Không tự cài consensus** — dùng etcd (Raft), ZooKeeper, KRaft cho Kafka; mỗi range của CockroachDB là một Raft group.",

@@ -150,7 +150,7 @@ BK.topic({
   points: [
     {
       t: "**Chủ cũ có thể vẫn chạy** sau khi mất lease, nên ghi kết quả và checkpoint cũng phải có điều kiện.",
-      why: "Process bị GC pause không biết mình đã mất lease cho tới lần renew sau. KCL cập nhật trường ứng dụng của lease với điều kiện `leaseCounter` trong bảng khớp số worker đang giữ, nên chủ cũ ghi muộn sẽ thất bại (https://github.com/awslabs/amazon-kinesis-client/blob/master/amazon-kinesis-client/src/main/java/software/amazon/kinesis/leases/LeaseRefresher.java). Ghi ra hệ thống ngoài thì cần fencing token, xem Distributed Lock.",
+      why: "Process bị GC pause không biết mình đã mất lease cho tới lần renew sau. KCL cập nhật trường ứng dụng của lease với điều kiện `leaseCounter` trong bảng khớp số worker đang giữ, nên chủ cũ ghi muộn sẽ thất bại (https://github.com/awslabs/amazon-kinesis-client/blob/master/amazon-kinesis-client/src/main/java/software/amazon/kinesis/leases/LeaseRefresher.java). Ghi ra hệ thống ngoài thì cần fencing token mà hệ đó tự kiểm, xem bài Distributed Lock.",
     },
     {
       t: "**Xử lý phải idempotent** — chuyển lease luôn kéo theo xử lý lại phần sau checkpoint.",

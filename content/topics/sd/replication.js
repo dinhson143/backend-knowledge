@@ -155,7 +155,7 @@ BK.topic({
         },
         {
           t: "**Cách chặn** — tước quyền ghi của leader cũ, hoặc chỉ cho leader được đa số node công nhận ghi.",
-          why: "Tước quyền có thể là rút IP hoặc fencing token tăng dần mà storage kiểm tra. Cách đa số đúng vì hai phía của một network partition không thể cùng có đa số. Xem sim fencing trong Distributed Lock.",
+          why: "Tước quyền có thể là rút IP hoặc fencing token: số do dịch vụ đồng thuận tăng mỗi lần cấp quyền. Storage nhớ số lớn nhất đã thấy và từ chối ghi mang số nhỏ hơn (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Cách đa số đúng vì hai phía của một network partition không thể cùng có đa số. Xem Distributed Lock.",
         },
       ],
     },
