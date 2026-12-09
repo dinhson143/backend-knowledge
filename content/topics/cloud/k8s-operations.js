@@ -181,7 +181,7 @@ BK.topic({
       points: [
         {
           t: "**Làm schema tương thích hai bản**: bản app cũ và mới chạy được trên cùng schema (expand, rồi contract).",
-          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Các bước expand/contract xem `deployment-safety`.",
+          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Các bước expand/contract xem Zero-downtime Deployment.",
         },
         {
           t: "**Chạy migration bằng Job riêng**, không chạy trong lúc app khởi động.",

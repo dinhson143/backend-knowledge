@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Thread-per-request", "OS thread bị kernel cho ngủ", "Servlet cổ điển, Flask/Django sync", "Code tuần tự, song song thật", "Mỗi việc chờ chiếm một thread"],
-        why: "Thread chặn ở `read()` vẫn giữ stack và chỗ trong scheduler. Chạy lại là một context switch (xem `os-context-switch`).",
+        why: "Thread chặn ở `read()` vẫn giữ stack và chỗ trong scheduler. Chạy lại là một context switch (xem Context Switch).",
       },
       {
         cells: ["Event loop + callback", "Callback đăng ký sẵn, dữ liệu trong closure", "Node.js, Nginx, Redis", "Một thread nhiều kết nối, callback không race", "Callback lồng, một callback chậm chặn tất cả"],

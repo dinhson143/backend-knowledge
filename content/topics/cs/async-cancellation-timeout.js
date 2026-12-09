@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Client bỏ đi thì huỷ việc của nó.** Go: `r.Context()` bị huỷ khi kết nối đóng, request HTTP/2 bị huỷ, hoặc handler trả về.",
-      why: "Bấm tải lại 5 lần là 5 cây việc đúng lúc server quá tải (https://pkg.go.dev/net/http#Request.Context). Huỷ sớm là load shedding mức code, mức hệ thống xem `resilience`.",
+      why: "Bấm tải lại 5 lần là 5 cây việc đúng lúc server quá tải (https://pkg.go.dev/net/http#Request.Context). Huỷ sớm là load shedding mức code, mức hệ thống xem Timeout, Retry & Circuit Breaker.",
     },
     {
       t: "**Huỷ là yêu cầu, không phải mệnh lệnh.** Vòng lặp CPU không có `await` hay không kiểm tra `ctx` sẽ chạy tới hết.",
@@ -63,7 +63,7 @@ BK.topic({
       t: "**Việc không được huỷ giữa chừng** (commit, audit log): Python `asyncio.shield(aw)`, Go 1.21+ `context.WithoutCancel(ctx)`. Dùng ít.",
       why: "Phải giữ tham chiếu tới task được shield. Mỗi chỗ shield là một chỗ có thể chạy quá deadline.",
     },
-    "**Huỷ không hoàn tác.** Client timeout nghĩa là không biết kết quả, nên thử lại phải có idempotency key (xem `idempotency`).",
+    "**Huỷ không hoàn tác.** Client timeout nghĩa là không biết kết quả, nên thử lại phải có idempotency key (xem Idempotency).",
   ],
   sections: [
     {

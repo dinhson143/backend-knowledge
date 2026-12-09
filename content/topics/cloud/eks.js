@@ -66,7 +66,7 @@ BK.topic({
     {
       title: "Object Kubernetes: phần riêng trên AWS",
       points: [
-        "Object chuẩn, namespace xem `k8s-core`; HPA, requests/limits xem `k8s-operations`. Phần này chỉ giữ chỗ EKS khác hoặc thêm.",
+        "Object chuẩn, namespace xem Kubernetes căn bản; HPA, requests/limits xem Chạy ổn định trên Kubernetes. Phần này chỉ giữ chỗ EKS khác hoặc thêm.",
       ],
       table: {
         head: ["Object", "Trên EKS"],

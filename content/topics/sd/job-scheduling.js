@@ -73,7 +73,7 @@ BK.topic({
     },
     {
       t: "**CronJob chạy xấp xỉ một lần**: mỗi lịch tạo khoảng một Job, nên Job phải **idempotent**.",
-      why: "Có lúc CronJob tạo hai Job, có lúc không tạo; Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem `idempotency`.",
+      why: "Có lúc CronJob tạo hai Job, có lúc không tạo; Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem Idempotency.",
     },
     {
       t: "**Supervisor quét có giới hạn** khi kho trạng thái lớn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",
@@ -89,7 +89,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời \"cron trên 3 instance\" bằng hai ý: chỉ một nơi tạo lần chạy (hoặc lease, xem `consensus`) và job idempotent.",
+    "Trả lời \"cron trên 3 instance\" bằng hai ý: chỉ một nơi tạo lần chạy (hoặc lease, xem Consensus & Leader Election) và job idempotent.",
   ],
   cards: [
     ["Cron trên 3 instance chạy 3 lần: sửa thế nào?", "Để một nơi duy nhất tạo lần chạy, hoặc dùng lease; cộng thêm job idempotent phòng khi vẫn trùng."],

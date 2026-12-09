@@ -65,7 +65,7 @@ BK.topic({
   tips: [
     {
       t: "Nói rõ gossip chỉ cuối cùng nhất quán, nên dùng cho thành viên cụm, không dùng cho dữ liệu cần đồng thuận.",
-      why: "Tin lan dần qua từng vòng gossip nên có khoảng thời gian các node thấy cụm khác nhau. Dữ liệu cần đồng thuận thì cần thứ tự và đa số, xem `consensus`.",
+      why: "Tin lan dần qua từng vòng gossip nên có khoảng thời gian các node thấy cụm khác nhau. Dữ liệu cần đồng thuận thì cần thứ tự và đa số, xem Consensus & Leader Election.",
     },
   ],
   cards: [

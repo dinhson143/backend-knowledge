@@ -55,8 +55,8 @@ BK.topic({
       t: "**Lộ secret thì thu hồi ngay**, rồi mới xoá khỏi git: xoá commit không làm key hết hiệu lực.",
       why: "Key đã lộ vẫn dùng được tới khi dịch vụ phía sau thu hồi; viết lại lịch sử git còn làm vỡ link tới commit.",
     },
-    "**Không log dữ liệu nhạy cảm**: mật khẩu, token, số thẻ; lỗi trả client không kèm stack trace (xem `code-error-handling`).",
-    "**Kiểm quyền trên từng object**: user A gọi `GET /orders/123` của user B phải bị chặn; xem `auth`.",
+    "**Không log dữ liệu nhạy cảm**: mật khẩu, token, số thẻ; lỗi trả client không kèm stack trace (xem Error Handling).",
+    "**Kiểm quyền trên từng object**: user A gọi `GET /orders/123` của user B phải bị chặn; xem Authentication & Authorization.",
   ],
   sections: [
     {

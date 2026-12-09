@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Trả kết nối trong `finally`**: `with`, try-with-resources, `defer rows.Close()`. Không giữ kết nối hay transaction khi gọi HTTP ra ngoài.",
-      why: "Exception trước dòng `close()` là nguồn leak phổ biến nhất. Transaction treo còn giữ lock, xem `db-locking`.",
+      why: "Exception trước dòng `close()` là nguồn leak phổ biến nhất. Transaction treo còn giữ lock, xem Database Locking.",
     },
     {
       t: "**PgBouncer** khi nhiều instance: **transaction pooling** chỉ gán kết nối DB trong một transaction.",

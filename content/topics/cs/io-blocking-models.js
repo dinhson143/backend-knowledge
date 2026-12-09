@@ -60,7 +60,7 @@ BK.topic({
       t: "**asyncio có cả hai kiểu**: Unix dùng readiness, Windows dùng completion.",
       why: "Unix dùng `SelectorEventLoop` (readiness), Windows dùng `ProactorEventLoop` với IOCP (completion). Code `await reader.read()` giống nhau, bên dưới khác (https://docs.python.org/3/library/asyncio-eventloop.html, https://docs.python.org/3/library/selectors.html).",
     },
-    "**Signal-driven I/O** (`SIGIO`) là mô hình thứ năm, hiếm dùng vì signal khó xử lý; xem `os-signals-shutdown`.",
+    "**Signal-driven I/O** (`SIGIO`) là mô hình thứ năm, hiếm dùng vì signal khó xử lý; xem Signal & Graceful Shutdown.",
   ],
   sections: [
     {

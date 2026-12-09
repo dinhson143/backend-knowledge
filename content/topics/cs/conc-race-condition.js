@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Race giữa nhiều server", "Hai instance cùng trừ tiền", "Lock trong RAM không thấy process khác", "`FOR UPDATE`, optimistic lock, distributed lock"],
-        why: "Không có data race nhưng race condition còn nguyên. Xem `db-isolation-anomalies` và `dist-lock`.",
+        why: "Không có data race nhưng race condition còn nguyên. Xem Transaction & Isolation Level và `dist-lock`.",
       },
     ],
   },
@@ -56,7 +56,7 @@ BK.topic({
       t: "**Test hiếm khi bắt được.** Xanh 1.000 lần vẫn có thể sai lần 1.001 dưới tải.",
       why: "Race chỉ lộ khi thứ tự xen kẽ xấu thật sự xảy ra. Race detector và stress test ở `conc-testing-debugging`.",
     },
-    "**Collection thread-safe vẫn race** với chuỗi `get` rồi `put`; dùng method gộp như `computeIfAbsent`. Xem `conc-thread-safe-collections`.",
+    "**Collection thread-safe vẫn race** với chuỗi `get` rồi `put`; dùng method gộp như `computeIfAbsent`. Xem Thread-safe Collections.",
   ],
   sections: [
     {

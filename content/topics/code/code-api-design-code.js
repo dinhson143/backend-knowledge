@@ -41,7 +41,7 @@ BK.topic({
       why: "`Protocol` là structural subtyping: class nào có đủ method thì khớp, không cần kế thừa (https://docs.python.org/3/library/typing.html#typing.Protocol). Gần ISP trong `solid`.",
     },
     "**Khó dùng sai**: thay cờ `bool` bằng hai hàm hoặc `Enum`; gộp ba tham số `str` liền nhau thành một object để khỏi truyền nhầm.",
-    "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên (xem `code-error-handling`).",
+    "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên (xem Error Handling).",
     {
       t: "**Deprecate trước khi xoá**: giữ hàm cũ, gọi `warnings.warn(..., DeprecationWarning, stacklevel=2)`, xoá ở bản MAJOR sau.",
       why: "PEP 387: thay đổi không tương thích phải qua cảnh báo; CPython giữ tối thiểu hai bản minor, ưu tiên chờ 5 năm (https://peps.python.org/pep-0387/).",
@@ -119,7 +119,7 @@ BK.topic({
   ],
   tips: [
     "Vòng LLD: viết chữ ký các hàm công khai trước khi viết thân hàm, rồi hỏi interviewer chữ ký đó đã đủ chưa.",
-    "API qua mạng (REST, gRPC) theo cùng luật tương thích; xem `api-design`.",
+    "API qua mạng (REST, gRPC) theo cùng luật tương thích; xem API Design.",
   ],
   cards: [
     ["Thêm tham số bắt buộc vào hàm công khai là thay đổi loại gì theo semver?", "Không tương thích ngược, tăng MAJOR. Muốn MINOR thì cho tham số default."],

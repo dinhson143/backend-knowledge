@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "Pod lỗi sau rollout: rollback trước, điều tra sau.",
-          why: "`kubectl rollout undo` quay Deployment về revision trước nhanh hơn nhiều so với đọc log dưới áp lực (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Thay đổi schema database không quay lại được bằng lệnh này; xem `k8s-operations`.",
+          why: "`kubectl rollout undo` quay Deployment về revision trước nhanh hơn nhiều so với đọc log dưới áp lực (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Thay đổi schema database không quay lại được bằng lệnh này; xem Chạy ổn định trên Kubernetes.",
         },
       ],
     },

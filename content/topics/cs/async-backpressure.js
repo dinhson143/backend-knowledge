@@ -53,7 +53,7 @@ BK.topic({
       why: "Giới hạn cả số việc đang chạy (N) lẫn số việc đang chờ (maxsize). Mỗi `get()` cần đúng một `task_done()` (https://docs.python.org/3/library/asyncio-queue.html).",
     },
     {
-      t: "**Mức hệ thống cùng ý tưởng**: Kafka consumer tự `poll`, TCP/HTTP/2 có flow control, API trả 429 kèm `Retry-After`. Xem `queue`.",
+      t: "**Mức hệ thống cùng ý tưởng**: Kafka consumer tự `poll`, TCP/HTTP/2 có flow control, API trả 429 kèm `Retry-After`. Xem Message Queue.",
       why: "Một buffer vô hạn ở giữa sẽ nuốt mất backpressure. Code async của bạn là mắt xích cuối (https://www.reactive-streams.org/).",
     },
   ],

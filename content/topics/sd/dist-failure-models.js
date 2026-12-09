@@ -45,11 +45,11 @@ BK.topic({
     },
     {
       t: "**Failure detector** gắn nhãn \"chết\" cho node không trả lời trong hạn. Nó chỉ chính xác trong hệ synchronous, crash-stop, liên kết reliable.",
-      why: "Với partially synchronous chỉ có eventually perfect detector: có timeout nhầm tạm thời rồi cuối cùng đúng. Cơ chế cụ thể: xem `gossip-failure-detection`.",
+      why: "Với partially synchronous chỉ có eventually perfect detector: có timeout nhầm tạm thời rồi cuối cùng đúng. Cơ chế cụ thể: xem Gossip & Failure Detection.",
     },
     {
       t: "**Không biết server xử lý chưa thì gửi lại.** Có ba mức: at-most-once (không retry), at-least-once (retry tới khi ack), exactly-once (retry cộng dedup).",
-      why: "Exactly-once là hiệu ứng, không phải số lần chạy: cập nhật có thể chạy nhiều lần nhưng kết quả như một lần. Chi tiết: xem `idempotency`.",
+      why: "Exactly-once là hiệu ứng, không phải số lần chạy: cập nhật có thể chạy nhiều lần nhưng kết quả như một lần. Chi tiết: xem Idempotency.",
     },
     "**Dedup phải lưu qua crash.** Node nhận phải ghi ID request vào bộ nhớ bền, không thì restart là mất bản trùng.",
     {
@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**FLP**: trong hệ asynchronous, chỉ cần một node có thể crash là không thuật toán consensus tất định nào chắc chắn kết thúc.",
-      why: "Paxos và Raft dùng đồng hồ chỉ cho timeout để có tiến triển; tính đúng không phụ thuộc thời gian. Xem `consensus`.",
+      why: "Paxos và Raft dùng đồng hồ chỉ cho timeout để có tiến triển; tính đúng không phụ thuộc thời gian. Xem Consensus & Leader Election.",
     },
   ],
   tips: [

@@ -50,7 +50,7 @@ BK.topic({
     "**`notify` khi mọi thread chờ tương đương; `notify_all`** khi chỉ một số phù hợp (đúng lượt, đúng loại).",
     {
       t: "**Không dùng `sleep` để sắp thứ tự.** Nó chỉ thu nhỏ khe race, không đóng.",
-      why: "Thứ tự chỉ được bảo đảm bởi happens-before (lock, condition, event, queue), xem `conc-memory-model`.",
+      why: "Thứ tự chỉ được bảo đảm bởi happens-before (lock, condition, event, queue), xem Memory Model & Happens-before.",
     },
     {
       t: "**`task_done()` + `join()` để chờ xử lý xong.** Mỗi `get()` cần một `task_done()`, đặt trong `finally`.",

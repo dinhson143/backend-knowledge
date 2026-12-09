@@ -43,7 +43,7 @@ BK.topic({
     },
     {
       t: "**Validate không thay phòng thủ khác** — dữ liệu hợp lệ vẫn có thể là `O'Brien`, nên vẫn cần parameterized query và output encoding.",
-      why: "OWASP tách validate khỏi phòng thủ ở chỗ dùng dữ liệu; xem `code-secure-coding`.",
+      why: "OWASP tách validate khỏi phòng thủ ở chỗ dùng dữ liệu; xem Secure Coding căn bản.",
     },
     {
       t: "**Giới hạn kích thước** — đặt trần cho body, số phần tử mảng, độ dài chuỗi trước khi parse.",
@@ -98,7 +98,7 @@ BK.topic({
           "from dataclasses import dataclass",
           "from decimal import Decimal, InvalidOperation",
           "",
-          ["@dataclass(frozen=True)", "`frozen` để invariant không bị phá sau khi tạo; xem `code-immutability`."],
+          ["@dataclass(frozen=True)", "`frozen` để invariant không bị phá sau khi tạo; xem Immutability & Value Object."],
           "class Money:",
           "    amount: Decimal",
           "    currency: str",
@@ -111,7 +111,7 @@ BK.topic({
           "",
           ["def parse_money(raw: dict) -> Money:", "Biên: nhận `dict` thô từ JSON, trả kiểu miền."],
           "    try:",
-          ["        amount = Decimal(str(raw[\"amount\"]))", "`Decimal` thay `float` cho tiền; xem `hw-numbers-float`."],
+          ["        amount = Decimal(str(raw[\"amount\"]))", "`Decimal` thay `float` cho tiền; xem Integer, Float & Decimal."],
           "    except (KeyError, InvalidOperation) as e:",
           ["        raise ValueError(\"invalid amount\") from e", "Handler đổi `ValueError` thành 400."],
           "    return Money(amount, str(raw.get(\"currency\", \"\")))",
@@ -131,7 +131,7 @@ BK.topic({
   ],
   tips: [
     "Vòng coding: nói ngay input xấu nào sẽ kiểm (rỗng, âm, quá dài) và kiểm ở đâu, rồi chỉ kiểm một chỗ.",
-    "`assert` không dùng để validate input; `python -O` bỏ hẳn nó (xem `code-error-handling`).",
+    "`assert` không dùng để validate input; `python -O` bỏ hẳn nó (xem Error Handling).",
   ],
   cards: [
     ["Vì sao validate ở client vẫn chưa đủ?", "Client vượt qua được (gọi thẳng API). Server phải kiểm lại; client chỉ để phản hồi nhanh."],

@@ -84,7 +84,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi về secret thì tách ngay: config thường để biến môi trường hoặc ConfigMap, còn secret xem `secrets-management`.",
+    "Hỏi về secret thì tách ngay: config thường để biến môi trường hoặc ConfigMap, còn secret xem Secrets & Key Management.",
   ],
   cards: [
     ["Vì sao config để trong env var?", "Đổi theo từng lần deploy không cần sửa code, ít bị commit nhầm, hoạt động ở mọi ngôn ngữ và hệ điều hành."],

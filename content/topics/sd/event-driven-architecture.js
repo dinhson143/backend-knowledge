@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Ghi DB kèm phát event** — phải nguyên tử: dùng outbox, không ghi DB rồi gọi broker riêng.",
-      why: "Hai thao tác riêng có thể một thành công, một thất bại. Xem `outbox-cdc`.",
+      why: "Hai thao tác riêng có thể một thành công, một thất bại. Xem Outbox & CDC.",
     },
     {
       t: "**Consumer idempotent, chịu sai thứ tự** — lưu id message đã xử lý, mang version để bỏ event cũ.",

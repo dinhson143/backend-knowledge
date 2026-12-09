@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Python: thread không cho parallelism với việc CPU-bound** trên bản build có GIL; dùng `ProcessPoolExecutor`.",
-      why: "Process có interpreter riêng nên chạy được trên nhiều core; giá là chi phí gửi dữ liệu giữa process (https://docs.python.org/3/library/concurrent.futures.html). Xem `thr-gil`.",
+      why: "Process có interpreter riêng nên chạy được trên nhiều core; giá là chi phí gửi dữ liệu giữa process (https://docs.python.org/3/library/concurrent.futures.html). Xem GIL & Free-threading.",
     },
     {
       t: "**Đặt số worker CPU-bound bằng số core process được dùng**, không phải số core của cả máy.",

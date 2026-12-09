@@ -67,7 +67,7 @@ BK.topic({
     },
     {
       t: "**GC và fork**: CPython có `gc.freeze()` để object cũ không bị GC đụng tới, giữ trang nhớ chung giữa process cha và con.",
-      why: "GC ghi vào object khiến copy-on-write chép trang (https://docs.python.org/3/library/gc.html). Xem `os-process-lifecycle`.",
+      why: "GC ghi vào object khiến copy-on-write chép trang (https://docs.python.org/3/library/gc.html). Xem Process: fork, exec, zombie.",
     },
   ],
   sections: [

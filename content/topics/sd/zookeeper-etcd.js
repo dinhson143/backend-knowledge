@@ -93,7 +93,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời \"vì sao Kafka bỏ ZooKeeper\" bằng sự kiện: Kafka 4.0 bỏ ZooKeeper, metadata do controller KRaft giữ (xem `kafka`).",
+    "Trả lời \"vì sao Kafka bỏ ZooKeeper\" bằng sự kiện: Kafka 4.0 bỏ ZooKeeper, metadata do controller KRaft giữ (xem Kafka chuyên sâu).",
   ],
   cards: [
     ["Leader election bằng etcd lease ra sao?", "Mỗi instance mở session có lease rồi Campaign; ai thắng là leader, và mất lease thì mất quyền."],

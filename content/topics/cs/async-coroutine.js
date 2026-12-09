@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Chi phí đổi việc", "Context switch của kernel", "Lưu frame, về loop, không syscall", "Đổi trong user space"],
-        why: "Phần đắt của context switch là vào kernel và cache/TLB lạnh (xem `os-context-switch`). Coroutine bỏ được phần vào kernel.",
+        why: "Phần đắt của context switch là vào kernel và cache/TLB lạnh (xem Context Switch). Coroutine bỏ được phần vào kernel.",
       },
     ],
   },

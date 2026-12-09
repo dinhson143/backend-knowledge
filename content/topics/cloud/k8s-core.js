@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "`docker run` trên vài chục máy: container chết không ai bật lại, deploy phải SSH, client phải biết IP từng container.",
     idea: "Gom máy thành cluster một API; khai “3 bản image `web`”, hệ thống tự đặt, tự thay, cập nhật địa chỉ.",
-    tradeoff: "Nhiều khái niệm, phải nâng version; vài service đơn giản trên một cloud thì ECS ít việc hơn (xem `ecs-vs-eks`).",
+    tradeoff: "Nhiều khái niệm, phải nâng version; vài service đơn giản trên một cloud thì ECS ít việc hơn (xem ECS hay EKS?).",
   },
   sections: [
     {
@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["etcd", "Control plane", "Key-value nhất quán lưu trạng thái cluster"],
-            why: "Raft cần **đa số** node sống mới ghi được, nên chạy 3 hoặc 5 bản trên nhiều AZ (xem `cap`). Tự vận hành thì backup etcd là việc số một.",
+            why: "Raft cần **đa số** node sống mới ghi được, nên chạy 3 hoặc 5 bản trên nhiều AZ (xem CAP & Consistency Models). Tự vận hành thì backup etcd là việc số một.",
           },
           {
             cells: ["kube-scheduler", "Control plane", "Gán node cho pod chưa có node"],
@@ -165,7 +165,7 @@ BK.topic({
         },
         {
           t: "Secret mặc định **không mã hoá** trong etcd (chỉ base64). Ai tạo được pod trong namespace thì đọc được mọi Secret ở đó.",
-          why: "Pod mount được mọi Secret trong namespace (https://kubernetes.io/docs/concepts/configuration/secret/). Phòng bằng mã hoá at rest, RBAC tối thiểu, secret store ngoài; EKS từ 1.28 mã hoá sẵn bằng KMS (xem `eks`).",
+          why: "Pod mount được mọi Secret trong namespace (https://kubernetes.io/docs/concepts/configuration/secret/). Phòng bằng mã hoá at rest, RBAC tối thiểu, secret store ngoài; EKS từ 1.28 mã hoá sẵn bằng KMS (xem EKS chuyên sâu).",
         },
       ],
     },

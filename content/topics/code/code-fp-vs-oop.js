@@ -30,7 +30,7 @@ BK.topic({
         cells: ["Ghép nhiều hành vi (log, retry, cache)", "Composition", "Đổi từng phần mà không đụng phần khác"],
         why: "Go bỏ hẳn subclassing, chỉ có embedding để mượn implementation (https://go.dev/doc/effective_go#embedding).",
       },
-      { cells: ["Quan hệ \"là một\" ổn định, ít tầng", "Inheritance", "Dùng lại code và polymorphism sẵn có"], why: "Lớp con phải thay được lớp cha (Liskov); xem `solid`." },
+      { cells: ["Quan hệ \"là một\" ổn định, ít tầng", "Inheritance", "Dùng lại code và polymorphism sẵn có"], why: "Lớp con phải thay được lớp cha (Liskov); xem SOLID." },
       ["Đổi thuật toán lúc chạy", "Truyền hàm hoặc Strategy", "Python truyền hàm thẳng, không cần class"],
     ],
   },
@@ -41,7 +41,7 @@ BK.topic({
     },
     {
       t: "**Đẩy side effect ra rìa**: lõi tính toán thuần, lớp ngoài đọc DB, gọi API rồi truyền dữ liệu vào lõi.",
-      why: "Không tránh được hết side effect (in ra màn hình, ghi đĩa), nên gom chúng về một chỗ; xem `code-testable-design`.",
+      why: "Không tránh được hết side effect (in ra màn hình, ghi đĩa), nên gom chúng về một chỗ; xem Viết code dễ test.",
     },
     {
       t: "**Composition over inheritance**: object chứa object khác và gọi nó, thay vì kế thừa để lấy method.",
@@ -50,7 +50,7 @@ BK.topic({
     "**Công cụ functional của Python**: `map`, `filter`, comprehension, `functools.reduce`, `functools.partial`, `itertools`; comprehension thường dễ đọc hơn `map` + `lambda`.",
     {
       t: "**FP hay dùng dữ liệu immutable**: hàm trả dữ liệu mới thay vì sửa input.",
-      why: "HOWTO: tránh side effect nghĩa là không dùng cấu trúc dữ liệu bị cập nhật khi chương trình chạy; xem `code-immutability`.",
+      why: "HOWTO: tránh side effect nghĩa là không dùng cấu trúc dữ liệu bị cập nhật khi chương trình chạy; xem Immutability & Value Object.",
     },
   ],
   sections: [

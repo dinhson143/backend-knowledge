@@ -55,7 +55,7 @@ BK.topic({
     },
     {
       t: "**Thread-safe**: object không đổi sau khi tạo thì đọc từ nhiều thread không cần lock.",
-      why: "Race condition cần ít nhất một bên ghi; xem `conc-race-condition`.",
+      why: "Race condition cần ít nhất một bên ghi; xem Race Condition.",
     },
     "**Không sửa tham số nhận vào**: hàm nhận `list` thì trả `list` mới; caller không ngờ dữ liệu của mình bị đổi.",
   ],

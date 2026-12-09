@@ -143,7 +143,7 @@ BK.topic({
         },
         {
           t: "Push đè tag cũ để “hotfix” thay vì commit mới, tag mới, digest mới.",
-          why: "Hệ quả là hai phiên bản cùng chạy, như ở `imagePullPolicy` phía trên. Secret lọt vào layer là bẫy lúc build, xem `dockerfile`.",
+          why: "Hệ quả là hai phiên bản cùng chạy, như ở `imagePullPolicy` phía trên. Secret lọt vào layer là bẫy lúc build, xem Dockerfile & Build Cache.",
         },
       ],
     },

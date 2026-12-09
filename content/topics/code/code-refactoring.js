@@ -34,10 +34,10 @@ BK.topic({
     ],
   },
   points: [
-    "**Camp site rule**: để code tốt hơn lúc mình đến, dọn ngay khi thấy, mỗi lần vài phút; xem `technical-debt`.",
+    "**Camp site rule**: để code tốt hơn lúc mình đến, dọn ngay khi thấy, mỗi lần vài phút; xem Nợ kỹ thuật & refactor an toàn.",
     {
       t: "**Code legacy chưa có test**: viết test chốt hành vi hiện tại, kể cả chỗ sai, rồi refactor; sửa chỗ sai ở commit riêng.",
-      why: "Phụ thuộc chậm (DB, HTTP) chặn việc viết test thì tách qua seam rồi thay bằng stub; xem `code-testable-design`. Cách chụp hành vi hiện tại: xem Characterization & Approval Test.",
+      why: "Phụ thuộc chậm (DB, HTTP) chặn việc viết test thì tách qua seam rồi thay bằng stub; xem Viết code dễ test. Cách chụp hành vi hiện tại: xem Characterization & Approval Test.",
     },
     "**Dùng công cụ IDE** cho rename, extract, move: công cụ đổi đủ mọi chỗ gọi, ít sai hơn sửa tay.",
   ],

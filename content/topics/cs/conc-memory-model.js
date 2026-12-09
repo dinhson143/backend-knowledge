@@ -145,7 +145,7 @@ BK.topic({
           },
           {
             cells: ["Chuyển dữ liệu giữa thread", "`BlockingQueue`", "`chan`: gửi xảy ra trước khi nhận xong", "`queue.Queue`"],
-            why: "Bên lấy ra thấy mọi thứ bên đưa vào đã ghi trước lúc gửi. Xem `conc-producer-consumer`.",
+            why: "Bên lấy ra thấy mọi thứ bên đưa vào đã ghi trước lúc gửi. Xem Producer–Consumer.",
           },
           {
             cells: ["Bất biến trên nhiều biến", "`synchronized` / `ReentrantLock`", "`sync.Mutex`", "`threading.Lock`"],

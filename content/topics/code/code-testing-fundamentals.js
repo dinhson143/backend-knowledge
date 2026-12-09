@@ -60,7 +60,7 @@ BK.topic({
     },
     {
       t: "**Mock có `spec`**: dùng `create_autospec(...)` hoặc `patch(..., autospec=True)`, không dùng `Mock()` trơn.",
-      why: "`Mock()` trơn chấp nhận mọi tên hàm nên test xanh cả khi gọi sai. Với autospec, gọi sai chữ ký ném `TypeError` như đồ thật (https://docs.python.org/3/library/unittest.mock.html). Chi tiết `patch` xem `py-pytest`.",
+      why: "`Mock()` trơn chấp nhận mọi tên hàm nên test xanh cả khi gọi sai. Với autospec, gọi sai chữ ký ném `TypeError` như đồ thật (https://docs.python.org/3/library/unittest.mock.html). Chi tiết `patch` xem Testing with pytest.",
     },
     { t: "**Coverage là sàn, không phải đích**: nó chỉ đo dòng đã chạy; test không có `assert` vẫn tăng coverage.", why: "Line hay branch, đặt ngưỡng và chặn PR bằng diff coverage: xem Test Coverage: line, branch & diff." },
   ],
