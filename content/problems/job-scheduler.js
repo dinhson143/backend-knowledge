@@ -2,6 +2,7 @@ BK.problem({
   id: "job-scheduler",
   level: 2,
   title: "Distributed Job Scheduler",
+  hi: "job-scheduler",
   summary: "Hàng triệu job hẹn giờ và lặp theo cron chạy đúng giờ, ít nhất một lần, không chạy trùng, có retry, ưu tiên và theo dõi trạng thái.",
   topics: ["job-scheduling", "queue", "dist-lock", "idempotency", "durable-execution", "db-locking", "sharding"],
   fr: [

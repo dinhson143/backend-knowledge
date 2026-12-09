@@ -2,6 +2,7 @@ BK.problem({
   id: "notification-service",
   level: 2,
   title: "Notification Service đa kênh",
+  hi: "notification-system",
   summary: "Nhiều team nội bộ dùng chung một dịch vụ gửi push, email, SMS: OTP không trễ vì chiến dịch, không gửi trùng, tôn trọng tuỳ chọn và biết tin nào đã tới.",
   topics: ["notification-system", "queue", "idempotency", "rate-limiting", "outbox-cdc", "multi-tenant-isolation", "capacity-estimation"],
   fr: [

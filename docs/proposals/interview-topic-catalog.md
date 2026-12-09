@@ -1,5 +1,7 @@
 # Catalog đề mục phỏng vấn kỹ sư phần mềm (Backend)
 
+> **Cập nhật 2026-12-09:** cột "Site" là ảnh chụp ngày 2026-11-27. Nay mọi đề mục đều đã có bài; 24 id chưa dùng được viết dưới id khác (bảng đối chiếu ở `product-learning-flow.md` §7.2; `sd-*` là chặng: `observability`, `resilience`, `outbox-cdc`, `durable-execution`, `consensus`, `auth`, `time-ordering`, `replication`). `sd-more-problems`: đủ 32/32 đề Hello Interview, mỗi đề có trường `hi`.
+
 > Đề xuất, chưa phải nội dung. Tài liệu này chỉ liệt kê **đề mục + nguồn** để fill bài sau. Ngày khảo sát: 2026-11-27.
 > Phạm vi: toàn cảnh phỏng vấn CS/SWE, tập trung **coding & nền tảng CS** (async, thread & I/O, OS, concurrency, kỹ năng viết code). Mảng System Design chỉ liệt kê để bản đồ đủ, phần nghiên cứu sâu do đề xuất của Solution Architect phụ trách.
 

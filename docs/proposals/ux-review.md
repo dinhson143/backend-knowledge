@@ -76,7 +76,7 @@ Các ý về luồng/điều hướng, không tự sửa:
 
 | Mục đã gửi | Đặc tả | Đề xuất |
 |---|---|---|
-| Topbar mobile (không dính; 5 tab + ô tìm) | **Chưa giải quyết.** Wireframe 375px chỉ vẽ ☰, brand, ◐, nhưng không mục A/B nào dời tab và ô tìm. | **Câu hỏi cho Product:** trên mobile, dời 5 tab + ô tìm vào drawer ☰ (khi đó có thể cho topbar 1 hàng dính lại)? Chưa làm. |
+| Topbar mobile (không dính; 5 tab + ô tìm) | **Đã giải quyết ở D28.** Trước đó: chưa giải quyết. Wireframe 375px chỉ vẽ ☰, brand, ◐, nhưng không mục A/B nào dời tab và ô tìm. | **Câu hỏi cho Product:** trên mobile, dời 5 tab + ô tìm vào drawer ☰ (khi đó có thể cho topbar 1 hàng dính lại)? Chưa làm. |
 | Back khi tìm kiếm | Không nhắc | UI tự làm cùng A8 (xem trên). |
 | Tab "Kiến thức" chuyển hướng | A2 thu về lộ trình chính | Giữ chuyển hướng nhưng dùng `location.replace` để không kẹt Back. |
 | Sidebar trang Mô phỏng/Thuật ngữ | Không nhắc | Gập theo A7 (xem trên). |

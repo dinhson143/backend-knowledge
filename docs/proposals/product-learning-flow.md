@@ -730,6 +730,26 @@ Những cặp **không** gộp dù gần nhau, vì khác tầng:
 
 ### 7.2 Cây danh mục sau khi gộp
 
+> Ghi chú 2026-12-09: một số id dự kiến dưới đây không được dùng; nội dung đã viết dưới id khác (id là hợp đồng, nên không đổi tên bài đã có). `sd-*` là tên chặng, không phải topic.
+>
+> | id dự kiến | nội dung nằm ở |
+> |---|---|
+> | `db-storage-engines`, `db-wal-recovery` | `storage-engines`, `core-db`, `postgresql` |
+> | `conc-optimistic-pessimistic` | `db-locking`, `conc-atomic-cas` |
+> | `db-schema-migration` | `live-data-migration`, `schema-evolution-compat` |
+> | `db-normalization` | `data-modeling` |
+> | `code-logging` | `structured-logging` |
+> | `net-proxy-nat` | `forward-reverse-proxy`, `net-ip-subnet-nat` |
+> | `net-serialization` | `serialization-payload` |
+> | `ood-problem-walkthroughs`, `ood-concurrent-lld` | các bài `lld-*` (24 bài lời giải) |
+> | `thr-virtual-threads-java` | `thr-green-threads` |
+> | `container-image`, `container-build`, `container-pipeline` | `image-delivery`, `dockerfile`, `devsecops-pipeline` |
+> | `k8s-workloads`, `k8s-health-scaling` | `k8s-core`, `k8s-operations`, `eks` |
+> | `stream-processing` | `stream-windowing`, `apache-flink` |
+> | `thr-thread-local-context` | `py-contextvars`, `context-propagation` |
+> | `io-zero-copy` | `net-zero-copy` |
+> | `code-git-workflow` | `code-git-history`, `code-commit-pr` |
+
 Cập nhật 2026-11-30 cho khớp `content/roadmap.js` (D550, D552): cây dưới là **cây thực tế**, chỉ gồm topic đã viết. Chỗ cho topic chưa viết xem §7.3 và `tree-expansion.md`. Chặng "Đào sâu" là `optional: true`.
 
 Bản gốc ghi `+` cho topic mới; nay mọi topic trong cây đều đã có.

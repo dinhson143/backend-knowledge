@@ -238,7 +238,7 @@ Cả 13 problem: `hldWhy` viết thành 2–3 câu ngắn thay cho một mạch 
 ### Việc về công cụ (đã làm ở lượt này)
 
 - `check.mjs`: cảnh báo catch-up (D661), tự đủ nghĩa và "Vì sao mỏng" (D662); trần `why` 5 câu, 35 từ mỗi câu (D660). Lỗi (points > 7, tips > 2, cards > 3) không đổi.
-- Chưa làm: kiểm trùng ý giữa các section (cần so từ gần nghĩa; đo bằng 3-gram không bắt được kiểu trùng của `kafka`).
+- (2026-12-09: rv19 đã đọc tay toàn bộ 798 file một lượt và gộp ý lặp, D3040.) - Chưa làm: kiểm trùng ý giữa các section (cần so từ gần nghĩa; đo bằng 3-gram không bắt được kiểu trùng của `kafka`).
 
 ## 5. Mẫu chỉ dẫn cho agent viết lại (dán vào brief)
 
