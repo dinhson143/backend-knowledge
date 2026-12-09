@@ -22,7 +22,7 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Hỏi luật chơi trước**: độ dài vòng, IDE, Internet, input từ file tuỳ công ty; hỏi recruiter rồi hỏi lại interviewer.",
+      t: "**Hỏi luật chơi trước**: độ dài vòng, IDE, Internet, input từ file đều tuỳ công ty. Hỏi recruiter trước, rồi hỏi lại interviewer.",
       why: "Hello Interview cũng khuyên “just ask!” (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Biết luật chơi quyết định bạn chuẩn bị khung sẵn hay gõ từ đầu.",
     },
     {
@@ -35,7 +35,7 @@ BK.topic({
     },
     {
       t: "**Lỗi nghiệp vụ là exception có tên** (`ParkingError`, `InsufficientBalance`), không `print` hay `return None`. Driver bắt và in.",
-      why: "`return None` buộc mọi chỗ gọi nhớ kiểm, quên là `AttributeError` xa nơi gây lỗi.",
+      why: "`return None` buộc mọi chỗ gọi phải nhớ kiểm tra. Quên một chỗ là chương trình nổ `AttributeError` ở xa nơi thật sự gây lỗi, nên rất khó lần ra nguyên nhân.",
     },
     {
       t: "**Test trong cùng file** bằng `unittest.TestCase`: happy path, lỗi nghiệp vụ, một test cho strategy thay được.",
