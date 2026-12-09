@@ -52,7 +52,7 @@ BK.problem({
     id: "hld-video-platform",
     title: "HLD — Nền tảng video",
     h: 420,
-    scenario: "Byte video đi creator → S3 → transcode → S3 → CDN → người xem; backend chỉ giữ metadata và điều phối.",
+    scenario: "Byte video đi từ creator lên S3, qua transcode rồi lại vào S3 và tới người xem qua CDN; backend chỉ giữ metadata và điều phối.",
     context: "Hai đường tách hẳn: đường ghi (upload, transcode) async qua queue, đường đọc (phát) gần như chỉ chạm CDN. Để ý status video trong Metadata DB đổi từ `uploading` sang `processing` rồi `ready`.",
     nodes: [
       { id: "creator", x: 70, y: 70, label: "Creator" },

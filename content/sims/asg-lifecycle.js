@@ -3,7 +3,7 @@ BK.sim({
   title: "Vòng đời instance trong ASG: lifecycle hook khi scale out, health check hỏng, scale in",
   topics: ["ec2-auto-scaling"],
   scenario: "ASG `min 2, desired 4, max 10` theo target tracking CPU 50%; xem một instance mới qua `Pending:Wait`, một instance hỏng bị thay, và một lần scale in qua `Terminating:Wait`.",
-  context: "Có launch hook thì instance đi `Pending` → `Pending:Wait` → `Pending:Proceed` → `InService`; có termination hook thì `Terminating` → `Terminating:Wait` → `Terminating:Proceed` → `Terminated` (https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-lifecycle.html). Hook chờ mặc định 1 giờ, kết thúc bằng `complete-lifecycle-action` với kết quả `CONTINUE` hoặc `ABANDON` (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html).",
+  context: "Có launch hook thì instance đi `Pending` → `Pending:Wait` → `Pending:Proceed` → `InService`. Có termination hook thì `Terminating` → `Terminating:Wait` → `Terminating:Proceed` → `Terminated` (https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-lifecycle.html). Hook chờ mặc định 1 giờ, kết thúc bằng `complete-lifecycle-action` với kết quả `CONTINUE` hoặc `ABANDON` (https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html).",
   nodes: [
     { id: "cw", x: 110, y: 60, label: "CloudWatch alarm", w: 150, s: "CPU trung bình" },
     { id: "asg", x: 400, y: 60, label: "Auto Scaling group", w: 170, s: "desired 4" },

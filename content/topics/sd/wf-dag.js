@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/wf-dag-trigger-rules.svg",
-      caption: "Trong một DAG báo cáo, trigger rule quyết định task chạy, bị skip hay chạy dù upstream lỗi: all_success mặc định, none_failed_min_one_success cho join sau branch, all_done cho dọn dẹp, one_failed cho báo lỗi.",
+      caption: "Trong một DAG báo cáo, trigger rule của mỗi task quyết định nó chạy, bị skip hay vẫn chạy khi upstream lỗi.",
       source: "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
     },
   ],

@@ -36,7 +36,7 @@ BK.problem({
     "POST /businesses/{id}/reviews { rating, text }",
   ],
   hldWhy: [
-    "**Elasticsearch** với `geo_point` và inverted index kết hợp vị trí, text, filter trong một query, việc Postgres khó làm nhanh.",
+    "**Elasticsearch** với `geo_point` và inverted index kết hợp vị trí, text, filter trong một query, điều Postgres khó làm nhanh.",
     "**Postgres** giữ dữ liệu gốc vì review và rating cần transaction.",
     "Tách hai đường để scale search độc lập, vì 10M business chỉ vài chục GB nên chưa cần sharding phức tạp.",
   ],

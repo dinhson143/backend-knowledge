@@ -85,7 +85,7 @@ BK.problem({
               ["api", "user", "202 { s-42 }", "ok"],
             ],
             set: { db: "s-42 QUEUED" },
-            lesson: "Việc dài vài giây đi qua hàng đợi; request chỉ chờ phần ghi nhận.",
+            lesson: "Tác vụ dài vài giây đi qua hàng đợi; request chỉ chờ phần ghi nhận.",
             detail: "Ghi DB trước rồi mới đẩy job, nên job nào cũng có bản ghi để tra. Job chỉ mang submissionId, code đọc từ DB hoặc blob. Xem Long-Running Tasks.",
           },
           {

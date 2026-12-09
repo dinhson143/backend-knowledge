@@ -238,7 +238,7 @@ BK.problem({
           why: "Cache là bản sao tính được nên mất không mất dữ liệu. Giới hạn tốc độ dựng lại để một lần Redis restart không kéo sập Posts DB.",
         },
         "Event lỗi lặp lại sang dead-letter topic để không chặn partition.",
-        "Dùng outbox hoặc DynamoDB Streams để việc lưu bài và phát event không lệch nhau khi crash.",
+        "Dùng outbox hoặc DynamoDB Streams để lưu bài và phát event không lệch nhau khi crash.",
       ],
     },
     {

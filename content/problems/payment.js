@@ -257,7 +257,7 @@ BK.problem({
           why: "Intent đã gửi đi mà chưa rõ kết quả có thể đã bị trừ tiền. Gửi sang PSP thứ hai lúc đó là rủi ro charge hai lần, nên phải hỏi lại PSP cũ trước.",
         },
         "Hoàn tiền là một saga có bước đền bù, có trạng thái riêng và idempotency key riêng.",
-        "Việc nhiều bước chạy trên durable execution để crash giữa chừng thì chạy tiếp, không làm lại từ đầu.",
+        "Quy trình nhiều bước chạy trên durable execution để crash giữa chừng thì chạy tiếp, không làm lại từ đầu.",
       ],
     },
     {

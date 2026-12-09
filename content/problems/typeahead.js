@@ -43,7 +43,7 @@ BK.problem({
     "Log: search service ghi { query, user_id?, locale, ts } vào Kafka sau mỗi lượt tìm",
   ],
   hldWhy: [
-    "**Prefix store** giữ bảng tiền tố → top-k đã xếp hạng, chỉ đọc giữa hai lần build, nên replicate tự do và mỗi gợi ý là một lần đọc theo key.",
+    "**Prefix store** giữ bảng tiền tố → top-k đã xếp hạng, chỉ đọc giữa hai lần build nên replicate tự do; mỗi gợi ý là một lần đọc theo key.",
     "**CDN và cache trình duyệt** trả thẳng gợi ý chung cho tiền tố ngắn và phổ biến, vì cùng tiền tố thì mọi người nhận cùng kết quả.",
     "**Suggest API** trộn top-k chung với trending và lịch sử của user, rồi lọc qua blocklist trước khi trả.",
     "**Batch builder** đếm log theo ngày với trọng số giảm dần, dựng bảng phiên bản mới rồi mới đổi con trỏ đọc.",

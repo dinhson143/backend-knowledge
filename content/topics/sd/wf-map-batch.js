@@ -80,11 +80,11 @@ BK.topic({
   table2: {
     head: ["Nơi", "Tách", "Xử lý từng phần", "Gom"],
     rows: [
-      ["Enterprise Integration Patterns", "Splitter", "Filter cho từng message", "Aggregator"],
       {
-        cells: ["Celery", "`chunks`, `map`, `starmap`", "Task", "`chord` callback"],
+        cells: ["Enterprise Integration Patterns", "Splitter", "Filter cho từng message", "Aggregator"],
         why: "Splitter tách message gộp thành từng message cho mỗi phần tử hoặc nhóm phần tử (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html).",
       },
+      ["Celery", "`chunks`, `map`, `starmap`", "Task", "`chord` callback"],
       ["AWS Step Functions", "`ItemReader`, `ItemBatcher`", "Child workflow", "Mảng output hoặc `ResultWriter`"],
       {
         cells: ["Temporal", "Workflow cha chia việc", "Child workflow, activity", "Workflow cha"],
