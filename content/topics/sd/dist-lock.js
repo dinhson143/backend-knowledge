@@ -28,19 +28,19 @@ BK.topic({
       why: "Lock hết hạn theo đồng hồ của Redis, còn với A dòng code tiếp theo chạy ngay sau lần kiểm tra lock. Redis không dùng monotonic clock cho TTL, nên chỉnh giờ server cũng làm lock hết sớm.",
     },
     {
-      t: "**Fencing token** — số tăng dần mỗi lần acquire; mọi lần ghi dưới lock gửi kèm token, storage từ chối token nhỏ hơn token lớn nhất đã thấy.",
-      why: "A cầm 33, B cầm 34 và ghi trước. Storage nhớ 34 nên từ chối A, dù A không biết mình đã mất lock. Kiểm tra lock ngay trước khi ghi không thay được việc này, vì pause hoặc gói tin trễ có thể xảy ra ngay sau lần kiểm tra. Storage không kiểm token thì lock không an toàn, bất kể dùng dịch vụ lock nào (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
+      t: "**Fencing token** — số tăng dần mỗi lần acquire; storage từ chối token nhỏ hơn token lớn nhất đã thấy.",
+      why: "Mọi lần ghi dưới lock gửi kèm token. A cầm 33, B cầm 34 và ghi trước. Storage nhớ 34 nên từ chối A, dù A không biết mình đã mất lock. Kiểm tra lock ngay trước khi ghi không thay được việc này, vì pause hoặc gói tin trễ có thể xảy ra ngay sau lần kiểm tra. Storage không kiểm token thì lock không an toàn, bất kể dùng dịch vụ lock nào (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
       t: "+ **Nguồn token phải tăng nghiêm ngặt** — ZooKeeper dùng `zxid` hoặc version của znode; etcd dùng revision của key.",
       why: "Token phải do chính dịch vụ cấp lock sinh ra, nên cần một hệ đồng thuận. Value ngẫu nhiên của Redlock không tăng dần. Bộ đếm trên một node Redis mất khi node đó hỏng, còn bộ đếm trên nhiều node có thể lệch nhau (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
-      t: "+ **Lock vì hiệu quả hay vì đúng đắn** — chỉ để tránh làm trùng việc (2 worker cùng xử lý một `job_id`) thì một node Redis là đủ; bảo vệ dữ liệu (giữ ghế khi checkout) thì cần fencing hoặc hệ đồng thuận.",
-      why: "Lock hiệu quả thỉnh thoảng hỏng chỉ tốn thêm chút việc, như gửi trùng một email. Lock đúng đắn hỏng thì dữ liệu hỏng (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
+      t: "+ **Lock hiệu quả hay đúng đắn** — tránh làm trùng việc thì một node Redis là đủ; bảo vệ dữ liệu thì cần fencing hoặc đồng thuận.",
+      why: "Ví dụ lock hiệu quả: 2 worker cùng xử lý một `job_id`; lock đúng đắn: giữ ghế khi checkout. Lock hiệu quả thỉnh thoảng hỏng chỉ tốn thêm chút việc, như gửi trùng một email. Lock đúng đắn hỏng thì dữ liệu hỏng (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
-      t: "+ **Nhả và gia hạn bằng so value** — value ngẫu nhiên riêng mỗi holder; chỉ xoá hoặc kéo TTL khi value còn khớp, bằng Lua hoặc `DELEX … IFEQ` (Redis 8.4).",
+      t: "+ **Nhả, gia hạn theo value** — value ngẫu nhiên riêng mỗi holder; chỉ xoá hoặc kéo TTL khi value còn khớp, bằng Lua hoặc `DELEX … IFEQ` (Redis 8.4).",
       why: "`DEL` trần có thể xoá lock của client khác khi lock cũ đã hết hạn (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). `DELEX key IFEQ value` chỉ xoá khi value bằng giá trị đưa vào, có từ Redis 8.4 (https://redis.io/docs/latest/commands/delex/). Việc dài thì giữ TTL ngắn và gia hạn giữa chừng, có giới hạn số lần; gia hạn không chứng minh lock còn đó khi process pause, nên vẫn cần fencing token.",
     },
   ],
