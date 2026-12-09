@@ -290,4 +290,5 @@ BK.topic({
       "Bị đánh thức không có nghĩa là còn message cho mình; consumer cùng group có thể đã lấy hết.",
     ],
   ],
+  related: ["kafka-delivery"],
 });

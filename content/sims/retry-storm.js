@@ -1,7 +1,7 @@
 BK.sim({
   id: "retry-storm",
   title: "Retry storm và circuit breaker",
-  topics: ["resilience", "metastable-failures", "tail-latency"],
+  topics: ["resilience", "metastable-failures"],
   scenario: "Payment bắt đầu lỗi trong chuỗi Client, Gateway, Order service; ai retry bao nhiêu lần quyết định Payment chịu bao nhiêu tải.",
   context: "Payment quá tải và mỗi tầng tự retry mà **không biết** tầng trên cũng retry. Theo dõi con số dưới Payment: số lời gọi cho **một** thao tác của user; variant 2 thêm circuit breaker ở Order service.",
   nodes: [
