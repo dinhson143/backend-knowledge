@@ -36,6 +36,8 @@ engine/diagrams.js  window.mountSim — simulation engine, no scenarios
 app.js              router + render, no content (loaded last by the manifest); inline URLs render as `[n]` + "Nguồn tham khảo" (D92)
 fonts/              self-hosted Noto Sans + JetBrains Mono (OFL), D91 → D220
 scripts/check.mjs   content gate
+scripts/e2e.mjs     browser check of every page and sim, incl. minimal a11y (headless Chrome, no deps)
+scripts/shot.mjs    screenshots for UI review: node scripts/shot.mjs <dir> "#/t/id|1440|light|name|1"
 ```
 
 Adding a file = create it + add one line to `FILES` in `content/manifest.js` (check fails otherwise). Order of sims/problems in `FILES` is their display order (D6); topic order comes from `roadmap.js`.
