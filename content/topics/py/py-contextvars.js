@@ -72,7 +72,7 @@ BK.topic({
         },
         {
           t: "**Task con nhận bản copy** — đọc được giá trị của cha, `set` trong task con không chảy ngược về cha.",
-          why: "Muốn trả kết quả từ task con về cha thì dùng giá trị return của task, không dùng `ContextVar`.",
+          why: "`set` trong task con chỉ đổi bản copy của nó, cha không thấy. Muốn trả kết quả từ task con về cha thì dùng giá trị return của task, không dùng `ContextVar`.",
         },
         {
           t: "**Reset trong `finally`** — `request_id.reset(token)` hoặc `with request_id.set(rid):` từ 3.14.",

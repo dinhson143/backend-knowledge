@@ -65,7 +65,7 @@ BK.topic({
         },
         {
           t: "**TaskGroup gom thành một group** — mọi lỗi nằm trong một `ExceptionGroup`, không lỗi nào bị bỏ.",
-          why: "Task đầu tiên lỗi thì `TaskGroup` huỷ các task còn lại; chờ tất cả xong rồi mới gom mọi lỗi khác `CancelledError` vào một `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html).",
+          why: "Khi task đầu tiên lỗi, `TaskGroup` huỷ các task còn lại, chờ tất cả kết thúc rồi gom mọi lỗi (trừ `CancelledError`) vào một `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html).",
         },
         {
           t: "**Mỗi `except*` nhận group con** — `except* ValueError` chỉ thấy `(ValueError('a'),)` qua `eg.exceptions`.",

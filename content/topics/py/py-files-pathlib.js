@@ -62,7 +62,7 @@ BK.topic({
         },
         {
           t: "**Ngoài base thì ném lỗi** — `safe_path` ném `ValueError`; trong base mới trả `Path` cho caller mở.",
-          why: "`Path` không chặn race giữa lúc kiểm và lúc mở file: process khác vẫn có thể đổi file ở giữa hai bước. Bước kiểm này chỉ chặn tên file độc hại từ client; kiểm nội dung file tải lên: xem Kiểm và phục vụ file không tin cậy.",
+          why: "`Path` không chặn race giữa lúc kiểm và lúc mở file: process khác vẫn có thể đổi file ở giữa hai bước. Bước kiểm này chỉ chặn tên file độc hại từ client. Kiểm nội dung file tải lên được bàn ở Kiểm và phục vụ file không tin cậy.",
         },
       ],
     },
@@ -73,7 +73,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nối đường dẫn", "`base / \"conf\" / \"app.toml\"`", "Đoạn tuyệt đối bỏ mọi đoạn đứng trước."],
-            why: "Chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`: vẫn bỏ `root`, chỉ giữ ổ đĩa.",
+            why: "Chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`: đoạn tuyệt đối vẫn bỏ `root`, chỉ giữ lại ổ đĩa.",
           },
           ["Tên và đuôi", "`p.name`, `p.stem`, `p.suffix`, `p.parent`", "Chỉ xử lý chuỗi, không đụng ổ đĩa."],
           {

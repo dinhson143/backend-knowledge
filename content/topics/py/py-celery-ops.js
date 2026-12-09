@@ -119,8 +119,8 @@ BK.topic({
       why: "Docs: muốn global rate limit thì phải giới hạn qua một queue (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Vì limit tính trên từng worker, N worker nghe queue đó cho N lần rate. Task chờ rate limit vẫn chiếm chỗ prefetch, chặn task khác trên cùng worker.",
     },
     {
-      t: "**Priority ngược chiều theo broker**: RabbitMQ số lớn ưu tiên hơn, Redis số 0 ưu tiên nhất; queue riêng thường đáng tin hơn.",
-      why: "RabbitMQ cần queue có `x-max-priority`. Redis cần `queue_order_strategy: \"priority\"`, mặc định gộp 10 mức thành 4 queue con, và docs gọi priority trên Redis là xấp xỉ (https://docs.celeryq.dev/en/stable/userguide/routing.html). Priority chỉ sắp thứ tự trong broker, không cắt ngang task dài đang chạy; prefetch còn làm task gửi cùng lúc chạy sai thứ tự (docs khuyên multiplier 1).",
+      t: "**Priority ngược chiều theo broker**: RabbitMQ số lớn ưu tiên hơn, Redis số 0 ưu tiên nhất. Task gấp nên có queue riêng.",
+      why: "RabbitMQ cần queue có `x-max-priority`. Redis cần `queue_order_strategy: \"priority\"`, mặc định gộp 10 mức thành 4 queue con, và docs gọi priority trên Redis là xấp xỉ (https://docs.celeryq.dev/en/stable/userguide/routing.html). Priority chỉ sắp thứ tự trong broker, không cắt ngang task dài đang chạy; prefetch còn làm task gửi cùng lúc chạy sai thứ tự (docs khuyên multiplier 1). Queue riêng có worker riêng nghe nó, nên task gấp không phải chờ task dài nào cả.",
     },
     {
       t: "**Chỉ chạy một Celery beat** cho mỗi lịch; không dùng `worker -B` khi có nhiều worker.",

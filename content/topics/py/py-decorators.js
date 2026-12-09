@@ -35,7 +35,7 @@ BK.topic({
     },
     {
       t: "**Đăng ký hàm lúc import** — `register` thêm hàm vào `reg`: chỉ cần import là `reg` có `{'h': <function h>}`.",
-      why: "Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này, nên module chứa handler phải được import thì route mới tồn tại.",
+      why: "Decorator được áp ngay khi câu lệnh `def` chạy, tức lúc import module (https://docs.python.org/3/reference/compound_stmts.html). Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này, nên module chứa handler phải được import thì route mới tồn tại.",
     },
     {
       t: "**Decorator bằng class** — `__init__` gọi `functools.update_wrapper(self, fn)`, `__call__` đếm: gọi hai lần thì `hi.n` → `2`.",
@@ -66,7 +66,7 @@ BK.topic({
           why: "Wrapper phải `return fn(...)`; quên `return` thì hàm bọc luôn trả `None`.",
         },
         {
-          t: "**`finally` in thời gian** — rồi wrapper trả `3` cho caller; khối này chạy cả khi hàm gốc ném lỗi.",
+          t: "**`finally` in thời gian** — khối này chạy cả khi hàm gốc ném lỗi, rồi wrapper trả `3` cho caller.",
           why: "Lần gọi ném lỗi thường là lần chậm, nên đo trong `finally` để không bỏ sót nó.",
         },
       ],

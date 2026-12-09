@@ -95,7 +95,10 @@ BK.topic({
       table: {
         head: ["Lớp", "Cách làm", "Khi hết hạn"],
         rows: [
-          ["Code thật", "Nhận `timeout` làm tham số; test truyền 0,05 s.", "Nhánh timeout chạy trong vài chục ms."],
+          {
+            cells: ["Code thật", "Nhận `timeout` làm tham số; test truyền 0,05 s.", "Nhánh timeout chạy trong vài chục ms."],
+            why: "Nếu timeout cứng là 1 s hay 30 s thì test nhánh timeout phải chờ đủ chừng đó. Nhận timeout làm tham số cho phép test kiểm nhánh này mà không phải chờ (suy luận). `asyncio.timeout` có từ 3.11 (https://docs.python.org/3/library/asyncio-task.html).",
+          },
           ["Thân test", "Bọc thân test bằng `async with asyncio.timeout(2)`.", "Test đỏ với `TimeoutError`, test khác vẫn chạy."],
           ["Lưới ngoài loop", "pytest-timeout tính cho từng test, bắt cả code blocking.", "`signal`: chỉ test đó đỏ; `thread`: giết cả process."],
         ],

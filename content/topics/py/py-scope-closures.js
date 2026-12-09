@@ -74,7 +74,7 @@ BK.topic({
       points: [
         {
           t: "**Compile chọn tên local** — tên được gán ở đâu trong hàm thì là local cả hàm.",
-          why: "Quyết định này có từ lúc compile, nên đọc tên trước dòng gán ném `UnboundLocalError` thay vì rơi ra global (https://docs.python.org/3/reference/executionmodel.html).",
+          why: "Quyết định này có từ lúc compile, nên đọc tên trước dòng gán ném `UnboundLocalError` thay vì đọc biến global cùng tên (https://docs.python.org/3/reference/executionmodel.html).",
         },
         {
           t: "**L: tìm trong local** của hàm đang chạy.",
@@ -82,7 +82,7 @@ BK.topic({
         },
         {
           t: "**E: tìm trong hàm bao** qua cell, đọc giá trị lúc gọi.",
-          why: "Biến dùng chung nằm trong một **cell** (`g.__closure__[0].cell_contents`); `make()` gán `v = 1`, đổi thành 2 rồi mới trả `g`, nên `make()()` ra 2 (https://docs.python.org/3/reference/executionmodel.html). Đây cũng là lý do lambda trong vòng lặp ra `[2, 2, 2]`.",
+          why: "Biến dùng chung nằm trong một **cell** (`g.__closure__[0].cell_contents`); `make()` gán `v = 1`, đổi `v` thành 2 rồi mới trả `g`; `g` đọc cell lúc được gọi nên `make()()` ra 2 (https://docs.python.org/3/reference/executionmodel.html). Đây cũng là lý do lambda trong vòng lặp ra `[2, 2, 2]`.",
         },
         {
           t: "**G: tìm trong global** của module nơi hàm được định nghĩa.",

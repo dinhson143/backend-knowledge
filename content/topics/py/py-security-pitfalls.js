@@ -54,7 +54,7 @@ BK.topic({
       },
       {
         cells: ["`xml.etree`, `xml.sax`, `minidom`", "Entity expansion tốn RAM và CPU khi Expat cũ.", "`defusedxml.ElementTree.fromstring`."],
-        why: "Từ 3.7.1, SAX không xử lý external general entity trừ khi bật `feature_external_ges` (https://docs.python.org/3/library/xml.sax.html). Chạy thử trên 3.14: `sax` và `pulldom` bỏ qua entity trỏ tới file local, `etree` ném `ParseError`.",
+        why: "Expat cũ là bản dưới 2.7.2; cách kiểm xem bước \"Kiểm `pyexpat.EXPAT_VERSION`\" bên dưới. Từ 3.7.1, SAX không xử lý external general entity trừ khi bật `feature_external_ges` (https://docs.python.org/3/library/xml.sax.html). Chạy thử trên 3.14: `sax` và `pulldom` bỏ qua entity trỏ tới file local, `etree` ném `ParseError`.",
       },
     ],
   },

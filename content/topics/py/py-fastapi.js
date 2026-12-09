@@ -50,7 +50,7 @@ BK.topic({
         },
         {
           t: "**Chạy endpoint** — `async def` chạy trên event loop; `def` chạy trong threadpool 40 token.",
-          why: "Lời gọi blocking trong `async def` chặn mọi request của worker (https://fastapi.tiangolo.com/async/).",
+          why: "Lời gọi blocking trong `async def` chặn mọi request của worker (https://fastapi.tiangolo.com/async/). Endpoint `def` thì mỗi lời gọi giữ một token, tức một chỗ trong threadpool, cho tới khi xong (https://starlette.dev/threadpool/).",
         },
         {
           t: "**Gửi response** — rồi teardown phần sau `yield` của dependency, mặc định sau khi response đã gửi.",

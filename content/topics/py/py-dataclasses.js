@@ -29,7 +29,7 @@ BK.topic({
       ["`@dataclass`", "Class thường", "Không", "Khi `frozen=True`"],
       { cells: ["`typing.NamedTuple`", "Lớp con của `tuple`", "Không", "Có"], why: "Bản có kiểu của `collections.namedtuple` nên index và unpack như tuple, `p[0] == p.x` (https://docs.python.org/3/library/typing.html)." },
       { cells: ["`TypedDict`", "`dict` thường", "Không, chỉ type checker", "Không"], why: "Gọi `User(id=\"x\")` trả về dict, không lỗi (https://peps.python.org/pep-0589/)." },
-      { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Chỉ dùng ở biên vì tốn CPU mỗi lần validate. Đọc config từ env bằng Pydantic: xem Config service: pydantic-settings." },
+      { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Mỗi lần tạo model là một lần validate nên tốn CPU; vì vậy chỉ dùng Pydantic ở biên (request, config), không dùng cho mọi object bên trong. Đọc config từ env bằng Pydantic: xem Config service: pydantic-settings." },
     ],
   },
   points: [
@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**Dữ liệu sạch thành dataclass** — logic bên trong dùng `@dataclass` nhẹ, có sẵn `__init__`, `__repr__`, `__eq__`.",
-          why: "Validate một lần ở biên là đủ; lặp lại ở mỗi tầng chỉ tốn CPU mà không chặn thêm lỗi nào.",
+          why: "Dataclass rẻ nhưng tin mọi dữ liệu được đưa vào, nên dữ liệu phải sạch từ biên. Validate một lần ở biên là đủ; validate lại ở mỗi tầng chỉ tốn CPU mà không chặn thêm lỗi nào.",
         },
         {
           t: "**Bên trong tin kiểu** — code sau biên không kiểm lại; chỉ an toàn khi mọi đường vào đều qua bước validate.",

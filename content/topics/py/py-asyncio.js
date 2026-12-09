@@ -64,7 +64,7 @@ BK.topic({
   points: [
     {
       t: "**Quên `await` không báo lỗi ngay** — coroutine bị bỏ, chỉ in `RuntimeWarning: coroutine 'fetch' was never awaited` khi bị dọn.",
-      why: "Coroutine chưa chạy dòng nào nên không có exception để báo. Debug mode chỉ ra dòng tạo nó: xem asyncio Pitfalls & Debug Mode.",
+      why: "Gọi `fetch()` mà thiếu `await` chỉ tạo ra coroutine object, chưa chạy dòng nào, nên không có exception để báo. Debug mode thêm traceback chỉ ra dòng đã tạo nó: xem bài asyncio Pitfalls & Debug Mode.",
     },
     {
       t: "**Huỷ task** — `task.cancel()` ném `CancelledError` ở `await` kế tiếp. Dọn trong `finally` rồi ném lại; buộc phải nuốt thì gọi `task.uncancel()` (3.11+).",
@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Một task lỗi** — `bad()` ném `ValueError` ở 0,1 s, lúc `slow()` còn đang chờ sleep.",
-          why: "Từ đây `gather` và `TaskGroup` rẽ hai ngả: `gather` ném lỗi cho caller ngay và để `slow()` chạy tiếp, mồ côi (https://docs.python.org/3/library/asyncio-task.html).",
+          why: "Từ đây `gather` và `TaskGroup` rẽ hai ngả: `gather` ném lỗi cho caller ngay nhưng không huỷ `slow()`, nên task này chạy tiếp mà không còn ai chờ kết quả (https://docs.python.org/3/library/asyncio-task.html).",
         },
         {
           t: "**TaskGroup huỷ phần còn lại** — `slow()` nhận `CancelledError` ở `await` kế tiếp, ghi log rồi ném lại.",

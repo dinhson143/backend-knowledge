@@ -80,7 +80,7 @@ BK.topic({
         },
         {
           t: "**Worker lấy việc và báo xong** — `await q.get()`, xử lý, rồi `task_done()` trong `finally`.",
-          why: "Thiếu một `task_done()` thì bộ đếm không về 0, nên đặt trong `finally` để `join()` không chờ mãi khi xử lý lỗi (https://docs.python.org/3/library/asyncio-queue.html).",
+          why: "Mỗi `put` tăng bộ đếm việc chưa xong, mỗi `task_done()` giảm nó, và `join()` chờ bộ đếm về 0. Thiếu một `task_done()` thì bộ đếm không bao giờ về 0, nên đặt nó trong `finally` để việc lỗi giữa chừng vẫn được tính là xong (https://docs.python.org/3/library/asyncio-queue.html).",
         },
         {
           t: "**Tắt êm** — ngừng nhận kết nối, `await q.join()`, rồi `q.shutdown()` cho worker nhận `QueueShutDown`.",

@@ -88,7 +88,7 @@ BK.topic({
       points: [
         {
           t: "**`submit()` pickle hàm và đối số** — `checksum` được pickle theo tên đầy đủ, đường dẫn theo giá trị; caller nhận `Future` ngay.",
-          why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html), nên phải ở mức module: `submit(lambda x: x, 1)` → `PicklingError`. Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
+          why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html), nên hàm phải định nghĩa ở mức module để worker import lại được theo tên. Lambda không có tên như vậy, nên `submit(lambda x: x, 1)` ném `PicklingError`. Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
         },
         {
           t: "**Worker sống cùng pool** — tạo bằng `spawn` thì worker là interpreter mới, import lại module chính.",
@@ -96,7 +96,7 @@ BK.topic({
         },
         {
           t: "**Worker chạy trên GIL riêng** — mỗi process một GIL, nên nhiều worker dùng được nhiều core cho CPU-bound.",
-          why: "Đổi lại phải trả chi phí khởi động process và pickle mỗi lần gửi việc (https://docs.python.org/3/library/concurrent.futures.html).",
+          why: "Mỗi process có interpreter và GIL riêng nên các worker không phải chờ nhau. Đổi lại phải trả chi phí khởi động process và pickle mỗi lần gửi việc (https://docs.python.org/3/library/concurrent.futures.html).",
         },
         {
           t: "**Kết quả hoặc exception đi về** — giá trị trả về, hoặc exception nếu hàm lỗi, được pickle gửi lại process chính.",
