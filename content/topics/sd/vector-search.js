@@ -34,22 +34,22 @@ BK.topic({
       },
       {
         cells: ["IVF (inverted file)", "Phân cụm k-means, quét `probes` cụm gần nhất", "Build nhanh, ít bộ nhớ", "Recall theo số cụm quét; cần data trước"],
-        why: "Tạo IVFFlat sau khi có dữ liệu. Mặc định `ivfflat.probes = 1`; gợi ý `lists` = số dòng / 1000 (tới 1 triệu dòng), `probes` = căn bậc hai `lists`.",
+        why: "Tạo IVFFlat sau khi có dữ liệu. Mặc định `ivfflat.probes = 1`; gợi ý `lists` = số dòng / 1000 (tới 1 triệu dòng), `probes` = căn bậc hai `lists` (https://github.com/pgvector/pgvector).",
       },
       {
         cells: ["IVF + PQ (product quantization)", "Nén mỗi vector thành vài byte", "Hàng tỷ vector trong RAM", "Xấp xỉ thêm, recall giảm"],
-        why: "`IndexIVFPQ` lưu `ceil(M*nbits/8) + 8` byte thay vì `4*d`: 3 KB còn vài chục byte. Thường re-rank top bằng vector gốc.",
+        why: "`IndexIVFPQ` lưu `ceil(M*nbits/8) + 8` byte thay vì `4*d`: 3 KB còn vài chục byte (https://github.com/facebookresearch/faiss/wiki/Faiss-indexes). Thường re-rank top bằng vector gốc.",
       },
     ],
   },
   points: [
     {
       t: "**Hàm khoảng cách phải khớp model**, và index phải dùng operator class của đúng hàm đó.",
-      why: "Dùng hàm khác thì \"gần\" không còn là \"giống nghĩa\". pgvector có `<->` (L2), `<#>` (inner product âm), `<=>` (cosine), `<+>` (L1). Vector chuẩn hoá độ dài 1 thì ba hàm cho cùng thứ hạng.",
+      why: "Dùng hàm khác thì \"gần\" không còn là \"giống nghĩa\". pgvector có `<->` (L2), `<#>` (inner product âm), `<=>` (cosine), `<+>` (L1). Vector chuẩn hoá độ dài 1 thì ba hàm cho cùng thứ hạng (https://github.com/pgvector/pgvector).",
     },
     {
       t: "**Recall@k** = tỉ lệ top-k thật (brute force) mà index trả về. Núm vặn lúc truy vấn: `hnsw.ef_search` (mặc định 40), `ivfflat.probes` (mặc định 1).",
-      why: "ANN không báo khi bỏ sót, nên phải đo trên tập mẫu. Tăng hai núm này thì recall tăng, chậm hơn, không cần build lại.",
+      why: "ANN không báo khi bỏ sót, nên phải đo trên tập mẫu. Tăng hai núm này thì recall tăng, chậm hơn, không cần build lại (https://github.com/pgvector/pgvector).",
     },
     {
       t: "**Build HNSW**: `m` (cạnh mỗi node, mặc định 16), `ef_construction` (mặc định 64). Tăng thì recall cao hơn, build chậm hơn, index to hơn.",
@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Lọc kèm vector khó.** Index xấp xỉ áp `WHERE` **sau** khi quét, nên `LIMIT 10` có thể thiếu; `hnsw.iterative_scan` quét tiếp tới khi đủ.",
-      why: "Chỉ 1% là `shoes` thì 40 ứng viên gần nhất có thể không có đôi giày nào. Sửa: quét lặp, partition theo tenant, hoặc lọc trước rồi brute force.",
+      why: "Chỉ 1% là `shoes` thì 40 ứng viên gần nhất có thể không có đôi giày nào. Sửa: quét lặp, partition theo tenant, hoặc lọc trước rồi brute force (https://github.com/pgvector/pgvector).",
     },
     {
       t: "**Hybrid search**: chạy BM25 và vector song song, rồi gộp hai danh sách bằng **Reciprocal Rank Fusion** (RRF).",
@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Chọn kho**: pgvector khi dữ liệu ở PostgreSQL cỡ vừa; Elasticsearch/OpenSearch khi cần hybrid; vector DB riêng hoặc FAISS khi tới tỷ vector.",
-      why: "Thêm kho là thêm chỗ đồng bộ và giám sát, nên chỉ thêm kho riêng khi quy mô cỡ trăm triệu đến tỷ vector. pgvector lưu `vector` tới 16.000 chiều nhưng HNSW, IVFFlat chỉ index được tới 2.000 chiều (`halfvec` tới 4.000), kiểm khi chọn model.",
+      why: "Thêm kho là thêm chỗ đồng bộ và giám sát, nên chỉ thêm kho riêng khi quy mô cỡ trăm triệu đến tỷ vector. pgvector lưu `vector` tới 16.000 chiều nhưng HNSW, IVFFlat chỉ index được tới 2.000 chiều (`halfvec` tới 4.000), kiểm khi chọn model (https://github.com/pgvector/pgvector).",
     },
   ],
   tips: [

@@ -26,10 +26,7 @@ BK.topic({
     rows: [
       ["Query điển hình", "Lấy, sửa một đơn hàng", "Doanh thu theo ngày, theo vùng"],
       ["Mỗi query chạm", "Vài dòng, mọi cột", "Hàng triệu dòng, vài cột"],
-      {
-        cells: ["Lưu", "Cả dòng liền nhau", "Từng cột liền nhau"],
-        why: "Lưu theo cột thì query chỉ đọc cột nó cần, bỏ qua I/O cho cột không dùng (https://clickhouse.com/docs/intro).",
-      },
+      ["Lưu", "Cả dòng liền nhau", "Từng cột liền nhau"],
       ["Ghi", "Nhiều lần ghi nhỏ, transaction", "Nạp theo lô lớn"],
       ["Ví dụ", "PostgreSQL, MySQL", "ClickHouse, BigQuery, Redshift"],
     ],
@@ -37,7 +34,7 @@ BK.topic({
   points: [
     {
       t: "**Đọc ít byte hơn** — `SUM(amount) GROUP BY day` trên bảng 50 cột chỉ đọc 2 cột.",
-      why: "Row store phải đọc cả block chứa dòng, kéo theo 48 cột thừa.",
+      why: "Column store bỏ qua I/O cho cột query không dùng (https://clickhouse.com/docs/intro); row store phải đọc cả block chứa dòng, kéo theo 48 cột thừa.",
     },
     {
       t: "**Nén cột** — giá trị cùng kiểu, sắp theo `ORDER BY` của bảng, giống nhau đứng cạnh nhau nên nén tốt.",

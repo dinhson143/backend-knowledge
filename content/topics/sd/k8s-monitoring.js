@@ -63,15 +63,15 @@ BK.topic({
       points: [
         {
           t: "**node_exporter đo máy** — mỗi node một instance, cổng 9100.",
-          why: "Nó xuất CPU, RAM, đĩa, mạng, filesystem của host (https://github.com/prometheus/node_exporter). Thiếu nó thì thấy container nhưng không thấy đĩa node sắp đầy.",
+          why: "Thiếu nó thì thấy container nhưng không thấy đĩa node sắp đầy (https://github.com/prometheus/node_exporter).",
         },
         {
           t: "**cAdvisor trong kubelet đo container** — CPU, memory, throttling.",
-          why: "cAdvisor có sẵn trong kubelet; Prometheus scrape `/metrics/cadvisor` của từng node (https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/).",
+          why: "Prometheus scrape `/metrics/cadvisor` của kubelet trên từng node, không cần cài thêm gì (https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/).",
         },
         {
           t: "**kube-state-metrics đọc API server** — xuất replica, phase, restart của object.",
-          why: "Nó sinh metric từ trạng thái object, không đo tài nguyên dùng thật (https://github.com/kubernetes/kube-state-metrics). Join với usage của cAdvisor theo `namespace` và `pod` mới so được usage với request, limit.",
+          why: "Nó sinh metric từ trạng thái object, không đo tài nguyên dùng thật (https://github.com/kubernetes/kube-state-metrics).",
         },
         {
           t: "**Page khi user bị ảnh hưởng** — burn rate tăng, đĩa database sắp đầy.",

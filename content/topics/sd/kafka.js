@@ -50,7 +50,7 @@ BK.topic({
               "Vị trí của một message trong partition, đánh số 0, 1, 2…",
               "Consumer tự giữ offset của mình, nên đọc lại được.",
             ],
-            why: "Broker không ghi nhận \"message này đã xử lý\"; consumer chỉ commit một con số offset. Muốn đọc lại thì lùi offset (`--reset-offsets --to-datetime`), và message vẫn còn đó cho đến khi hết retention.",
+            why: "Broker không ghi nhận \"message này đã xử lý\"; consumer chỉ commit một con số offset. Muốn đọc lại thì lùi offset (`--reset-offsets --to-datetime`), miễn message còn trong retention.",
           },
           {
             cells: [
@@ -58,15 +58,14 @@ BK.topic({
               "Bên ghi message, mỗi message gồm key và value.",
               "Cùng key thì cùng partition, theo công thức `hash(key) % N`.",
             ],
-            why: "Partitioner mặc định băm key bằng murmur2 rồi chia lấy dư cho N, nên đổi N thì key cũ chạy sang partition khác.",
+            why: "Partitioner mặc định băm key bằng murmur2 rồi chia lấy dư cho N. Hệ quả khi đổi N: xem mục câu hỏi sâu \"Đổi số partition\".",
           },
           {
             cells: [
               "Consumer group",
               "Nhóm consumer chia nhau các partition của một topic.",
-              "Mỗi partition chỉ một consumer trong group đọc.",
+              "Mỗi group giữ offset riêng, nên các group đọc độc lập.",
             ],
-            why: "Hai consumer cùng group đọc chung một partition sẽ giành message và phá thứ tự.",
           },
           {
             cells: [
@@ -110,7 +109,7 @@ BK.topic({
         },
         {
           t: "**Follower kéo về bản sao** — mỗi follower fetch dữ liệu từ leader và giữ một bản sao.",
-          why: "Máy mất điện không làm mất dữ liệu đã có trên replica khác: độ bền dựa vào **replication**, không dựa vào fsync.",
+          why: "Follower kéo message từ leader như một consumer thường, nên leader không phải đẩy tới từng follower (https://kafka.apache.org/44/design/design/).",
         },
         {
           t: "**Ack về producer theo `acks`** — leader trả ack: không chờ, chờ leader ghi, hoặc chờ đủ ISR ghi.",
@@ -154,7 +153,6 @@ BK.topic({
       points: [
         {
           t: "**Vào group nhận partition** — consumer gia nhập group và nhận các partition được gán.",
-          why: "Số consumer làm việc thực tế bị chặn trên bởi số partition; consumer dư ngồi chơi. Muốn scale consumer thì phải có đủ partition từ đầu.",
         },
         {
           t: "**Poll theo batch** — consumer kéo (pull) một batch message về và tự quyết định khi nào commit offset.",
@@ -162,7 +160,6 @@ BK.topic({
         },
         {
           t: "**Xử lý rồi commit offset** — commit trước khi xử lý cho at-most-once, sau khi xử lý cho at-least-once.",
-          why: "Crash giữa hai việc: commit trước thì mất message, commit sau thì xử lý lại.",
         },
       ],
     },
@@ -179,7 +176,7 @@ BK.topic({
         },
         {
           t: "**Nhiều group cùng đọc một topic** — analytics, search indexer và notification đọc cùng event.",
-          why: "Message không bị xoá khi đọc và mỗi group có offset riêng, nên thêm group không nhân bản message; chi phí chủ yếu là băng thông đọc, thường phục vụ từ page cache.",
+          why: "Thêm group không nhân bản message trên đĩa; chi phí chủ yếu là băng thông đọc, thường phục vụ từ page cache.",
         },
       ],
     },
@@ -263,7 +260,7 @@ BK.topic({
         },
         {
           t: "**Chọn số partition** — throughput mục tiêu chia throughput mỗi partition, cộng dư cho tăng trưởng.",
-          why: "Lấy throughput mỗi partition theo phía chậm hơn giữa producer và consumer. Ví dụ 100MB/s chia 10MB/s bằng 10, thường làm tròn lên cho dư, vì mỗi partition chỉ một consumer trong group đọc.",
+          why: "Lấy throughput mỗi partition theo phía chậm hơn giữa producer và consumer. Ví dụ 100MB/s chia 10MB/s bằng 10, rồi làm tròn lên cho dư vì không giảm partition được.",
         },
         {
           t: "**Đổi số partition** — không giảm được; tăng thì mapping key đổi và phá thứ tự theo key.",
@@ -279,7 +276,7 @@ BK.topic({
         },
         {
           t: "**Consumer chậm** — thêm partition và consumer, hoặc tách việc nặng sang worker pool.",
-          why: "Đã đủ consumer thì phải thêm partition mới scale được, vì số consumer bị giới hạn bởi số partition. Nếu nút cổ chai là xử lý nặng như gọi API hay render, worker pool cho phép song song hơn số partition, đổi lại phải tự quản thứ tự và commit offset.",
+          why: "Nút cổ chai là xử lý nặng như gọi API hay render thì worker pool cho song song hơn số partition. Đổi lại phải tự giữ thứ tự theo key và tự commit offset đúng chỗ.",
         },
       ],
     },
@@ -296,7 +293,7 @@ BK.topic({
               "Broker định tuyến qua exchange.",
               "Log nằm trong RAM.",
             ],
-            why: "Kafka giữ message đến hết retention bất kể ai đọc. SQS xoá message khi consumer gọi `DeleteMessage`. RabbitMQ đẩy message qua exchange tới queue theo routing rule rồi xoá khi ack. Redis Streams cũng là log nhưng nằm trong RAM nên giữ được ít dữ liệu hơn.",
+            why: "Redis Streams cũng là log nhưng nằm trong RAM nên giữ được ít dữ liệu hơn. Lưu, giao và replay của năm broker: xem bảng \"Chọn broker nào\" trong Message Queue.",
           },
           {
             cells: [
@@ -316,7 +313,7 @@ BK.topic({
               "Không.",
               "Có, giới hạn bởi RAM.",
             ],
-            why: "Replay cần message còn tồn tại sau khi đã đọc. Kafka giữ theo retention trên đĩa; Redis Streams giữ đến khi `XTRIM` hoặc `MAXLEN` cắt nên bị chặn bởi RAM. SQS và RabbitMQ xoá khi ack, nên đọc xong là hết.",
+            why: "Redis Streams giữ đến khi `XTRIM` hoặc `MAXLEN` cắt nên bị chặn bởi RAM. SQS và RabbitMQ xoá khi ack, nên đọc xong là hết.",
           },
           {
             cells: [
@@ -326,7 +323,7 @@ BK.topic({
               "Cần routing phức tạp.",
               "Đã có sẵn Redis, dữ liệu ngắn hạn.",
             ],
-            why: "Kafka đáng chi phí vận hành khi cần nhiều consumer đọc cùng event và replay. SQS là managed, có sẵn visibility timeout và DLQ nên hợp job queue. RabbitMQ có exchange (topic, headers, fanout) nên định tuyến linh hoạt. Redis Streams tận dụng Redis có sẵn khi dữ liệu nhỏ, sống ngắn.",
+            why: "Kafka đáng chi phí vận hành khi cần nhiều consumer đọc cùng event và replay. SQS có sẵn visibility timeout và DLQ nên hợp job queue; RabbitMQ có exchange topic, headers, fanout nên định tuyến linh hoạt.",
           },
         ],
       },
@@ -344,6 +341,11 @@ BK.topic({
       src: "content/svg/kafka-topic-partitions.svg",
       caption: "Producer hash key chọn partition; mỗi group đọc cùng log với offset riêng.",
       source: "https://kafka.apache.org/44/getting-started/introduction/",
+    },
+    {
+      src: "content/svg/kafka-write-path.svg",
+      caption: "Sáu bước của đường ghi: số trên hình khớp các node của mục \"Đường ghi: producer → broker\".",
+      source: "https://kafka.apache.org/44/design/design/",
     },
   ],
   related: ["queue", "realtime", "long-task"],

@@ -41,7 +41,6 @@ BK.topic({
         cells: ["Số bên nhận", "Một callee mỗi lời gọi", "Một (queue) hoặc nhiều (pub/sub)"],
         why: "Thêm subscriber không ảnh hưởng luồng chính và không phải sửa producer.",
       },
-      ["Request/reply", "Có sẵn", "Tự dựng: reply queue + correlation ID"],
     ],
   },
   points: [
@@ -71,7 +70,7 @@ BK.topic({
     },
     {
       t: "**Messaging kéo theo ba việc**: consumer idempotent, ghi DB và publish nguyên tử (outbox), chỗ chứa message lỗi (DLQ).",
-      why: "Broker giao at-least-once khi consumer crash trước ack. Xem Idempotency, Outbox & CDC và Message Queue.",
+      why: "Broker giao at-least-once khi consumer crash trước ack. Chi tiết ở Event-Driven Architecture, Outbox & CDC và Message Queue.",
     },
   ],
   sections: [
@@ -120,7 +119,6 @@ BK.topic({
   ],
   tips: [
     "Vẽ HLD thì ghi trên từng mũi tên là **sync hay async**: sync có timeout, async nói broker nào và ai consume.",
-    "Nói con số: \"5 service sync nối tiếp, mỗi cái 99.9%, cả chuỗi còn khoảng 99.5%\".",
   ],
   cards: [
     [

@@ -20,6 +20,11 @@ BK.topic({
       caption: "Hai request cùng đặt ghế: cả hai đọc version 7, chỉ append đầu tiên khớp expected version; bên sau nạp lại, kiểm luật lại và từ chối vì hết ghế.",
       source: "https://docs.kurrent.io/clients/node/v1.3/appending-events",
     },
+    {
+      src: "content/svg/event-sourcing-rebuild.svg",
+      caption: "Rebuild projection qua bốn bước: dừng processor, reset checkpoint và xoá view, replay chỉ ghi view với handler side effect bị tắt, rồi bắt kịp event mới.",
+      source: "https://docs.axoniq.io/axon-framework-reference/4.11/events/event-processors/streaming/",
+    },
   ],
   sections: [
     {
@@ -94,7 +99,7 @@ BK.topic({
       points: [
         {
           t: "Khoá chính là cách tự dựng; Azure nói DB quan hệ phải tự làm đọc theo stream, concurrency và snapshot.",
-          why: "Hai request cùng đọc một version sẽ cùng tính ra version kế tiếp, nên `INSERT` của bên sau trùng khoá chính và bị database từ chối; bên đó nạp lại stream rồi thử lại. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
+          why: "Bên bị từ chối nạp lại stream rồi thử lại như bước 4 ở trên. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
         },
       ],
     },

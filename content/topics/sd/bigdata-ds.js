@@ -27,7 +27,7 @@ BK.topic({
       },
       {
         cells: ["HyperLogLog", "Có **khoảng** bao nhiêu phần tử khác nhau?", "Sai số ~1%, ~12KB cho hàng tỷ", "Unique visitors, DAU (Redis `PFCOUNT`)"],
-        why: "Số 0 đầu dài nhất của hash ước lượng log số phần tử khác nhau. 16384 register, tổng ~12KB, sai số chuẩn ~0.81%.",
+        why: "Số 0 đầu dài nhất của hash ước lượng log số phần tử khác nhau. 16384 register, tổng ~12KB, sai số chuẩn ~0.81% (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/).",
       },
     ],
   },

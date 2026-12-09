@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Học thuộc HLD mẫu** — lời giải thuộc lòng lộ ngay khi interviewer hỏi vì sao và trade-off.",
-          why: "Interviewer hỏi lý do và trade-off để bắt câu trả lời học thuộc (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).",
+          why: "Hỏi lý do và trade-off là cách interviewer chấm trục solution design. Xem Tiêu chí chấm vòng System Design.",
         },
         {
           t: "**Chỉ luyện đề quen** — đề lạ mới kiểm khả năng xếp họ và tự dẫn bài.",

@@ -20,6 +20,11 @@ BK.topic({
       caption: "Một gateway chung phải hợp mọi client, còn BFF cho mỗi loại client một backend riêng sau lớp gateway lo việc cắt ngang.",
       source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
     },
+    {
+      src: "content/svg/api-gateway-bff-ext-authz.svg",
+      caption: "Một request qua ext_authz: gateway xoá header giả, hỏi service authz, deny thì trả 401 hoặc 403, allow thì gắn header đã xác thực xuống upstream.",
+      source: "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter",
+    },
   ],
   table: {
     head: ["Việc", "Gateway làm gì", "Rủi ro cần nói"],
@@ -45,7 +50,7 @@ BK.topic({
   points: [
     {
       t: "**Cần gateway vì** service hạt mịn hơn thứ client cần, mạng di động chậm, instance đổi chỗ, service nội bộ có thể dùng gRPC.",
-      why: "Gọi thẳng thì client gánh discovery, ghép dữ liệu, và vỡ mỗi khi ranh giới service đổi (https://microservices.io/patterns/apigateway.html).",
+      why: "Gọi thẳng thì client gánh discovery, ghép dữ liệu, và vỡ mỗi khi ranh giới service đổi.",
     },
     {
       t: "**Gateway kiểm token, service kiểm quyền** từng tài nguyên (đơn 123 có thuộc user này không). Backend chỉ nhận request qua gateway.",
@@ -53,7 +58,7 @@ BK.topic({
     },
     {
       t: "**External authorization (ext_authz)** — gateway tạm giữ request, hỏi một service quyết định, rồi chuyển tiếp kèm header đã chuẩn hóa.",
-      why: "Service authz trả allow hoặc deny; allow thì có thể kèm header (actor, tenant, roles) để gateway gắn vào request xuống upstream. Backend khỏi tự giải JWT và RBAC. Envoy có filter này, NGINX có `auth_request` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter, https://nginx.org/en/docs/http/ngx_http_auth_request_module.html).",
+      why: "Backend khỏi tự giải JWT và RBAC. Envoy có filter này, NGINX có `auth_request` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter, https://nginx.org/en/docs/http/ngx_http_auth_request_module.html). Bốn bước của một request: xem mục \"Một request đi qua ext_authz\".",
     },
     {
       t: "**API composition** — gọi đồng thời, timeout từng lời gọi, quyết định trước phần nào được thiếu.",
@@ -159,10 +164,6 @@ BK.topic({
         {
           t: "Một gateway chung, ai cũng thêm endpoint riêng.",
           why: "Gateway phình thành bottleneck phát hành. Client khác nhau rõ thì tách BFF.",
-        },
-        {
-          t: "Gọi service nối tiếp, không timeout.",
-          why: "Latency bằng tổng các lời gọi, và một service treo giữ request của user tới khi client tự timeout.",
         },
       ],
     },

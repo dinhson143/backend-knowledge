@@ -16,6 +16,11 @@ BK.topic({
   },
   diagrams: [
     {
+      src: "content/svg/slo-alerting-journey.svg",
+      caption: "Sáu bước từ hành trình thanh toán tới alert: SLI bằng lời, đo ở load balancer, SLO 4 tuần, policy ký trước, page theo burn rate hai cửa sổ.",
+      source: "https://sre.google/workbook/implementing-slos/",
+    },
+    {
       src: "content/svg/slo-alerting-burn-rate.svg",
       caption: "Burn rate 14.4, 6 và 1 tiêu hết budget 30 ngày sau khoảng 2 ngày, 5 ngày và 30 ngày; rule page và ticket đòi cả hai cửa sổ cùng vượt.",
       source: "https://sre.google/workbook/alerting-on-slos/",

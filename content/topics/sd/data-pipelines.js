@@ -30,11 +30,11 @@ BK.topic({
       },
       {
         cells: ["Định dạng file", "Parquet", "Lưu theo cột, nén, mã hoá từng cột"],
-        why: "Nén và mã hoá chọn được riêng cho từng cột (https://parquet.apache.org/docs/overview/motivation/).",
+        why: "File chia thành row group, mỗi cột một column chunk; metadata cuối file giữ vị trí chunk nên reader chỉ đọc cột cần (https://parquet.apache.org/docs/file-format/). Nén và mã hoá chọn riêng cho từng cột (https://parquet.apache.org/docs/overview/motivation/).",
       },
       {
         cells: ["Định dạng bảng", "Iceberg", "Schema evolution, partition ẩn, time travel"],
-        why: "Iceberg cho đổi tên và sắp lại cột không viết lại bảng, tự sinh giá trị partition và đọc theo snapshot (https://iceberg.apache.org/).",
+        why: "Iceberg cho đổi tên và sắp lại cột không viết lại bảng, tự sinh giá trị partition, đọc theo snapshot và hỗ trợ SQL merge, update, delete (https://iceberg.apache.org/). Commit, compaction, partition: xem Data Lake & Lakehouse: table format.",
       },
     ],
   },
@@ -44,20 +44,8 @@ BK.topic({
       why: "Lịch, retry và yêu cầu idempotency của hai kiểu như nhau; khác nhau ở chỗ biến đổi chạy ở đâu.",
     },
     {
-      t: "**Backfill** chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ.",
-      why: "**Catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ. Cả hai chỉ an toàn khi task idempotent, vì chạy lại một khoảng đã xử lý mà ghi thêm thì nhân đôi dữ liệu.",
-    },
-    {
       t: "**XCom chỉ cho dữ liệu nhỏ** — dữ liệu lớn ghi ra kho ngoài, task chỉ truyền đường dẫn.",
       why: "XCom lưu ở metadata database và chỉ dành cho thông điệp nhỏ giữa các task (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html).",
-    },
-    {
-      t: "**Parquet** chia file thành row group, mỗi cột một column chunk.",
-      why: "Metadata cuối file giữ vị trí các chunk để reader chỉ đọc cột cần. Đó là lý do truy vấn vài cột trên bảng nhiều cột đọc ít byte hơn định dạng theo dòng (https://parquet.apache.org/docs/file-format/).",
-    },
-    {
-      t: "**Iceberg** là table format: SQL merge, update, delete, time travel, rollback, compaction.",
-      why: "Time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ. Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition (https://iceberg.apache.org/). Xem Data Lake & Lakehouse: table format.",
     },
   ],
   sections: [
@@ -79,14 +67,13 @@ BK.topic({
         },
         {
           t: "**Retry hay backfill** chạy lại cùng khoảng và cho cùng kết quả.",
-          why: "Backfill chạy lại mọi khoảng trong một dải ngày quá khứ; nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
+          why: "Backfill chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ; **catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ. Nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
         },
       ],
     },
   ],
   tips: [
-    "Trả lời \"chạy lại pipeline hôm qua\" bằng ghi đè phân vùng theo khoảng thời gian của lần chạy, không bằng INSERT.",
-    "Nói thêm cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
+    "Sau phần chạy lại, nói cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
   ],
   cards: [
     ["Chạy lại pipeline hôm qua mà không nhân đôi dữ liệu?", "Task idempotent: ghi đè đúng phân vùng của khoảng (hoặc UPSERT), khoá theo `data_interval_start`."],

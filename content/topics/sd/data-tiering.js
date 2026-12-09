@@ -106,7 +106,6 @@ BK.topic({
   ],
   tips: [
     "Nói ba con số: cửa sổ hot bao nhiêu ngày, dữ liệu cũ cần đọc nhanh tới đâu, giữ tổng cộng bao lâu.",
-    "Chia partition theo thời gian ngay từ thiết kế ban đầu, vì chuyển hay xoá cả partition rẻ hơn xoá từng dòng.",
   ],
   cards: [
     [

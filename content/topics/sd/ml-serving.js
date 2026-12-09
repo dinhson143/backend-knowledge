@@ -36,10 +36,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Dynamic batching**: gom nhiều request đang chờ vào một batch, gọi model một lần cho cả batch.",
-      why: "`@serve.batch` của Ray Serve xếp request vào hàng đợi rồi gọi hàm với một danh sách, và hàm phải trả danh sách cùng độ dài. Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html). Với LLM, xem LLM Inference: KV Cache & Batching.",
-    },
-    {
       t: "**Feature store**: một nơi định nghĩa feature, tách kho offline (train) khỏi kho online (serving).",
       why: "Feast giữ offline store cho lịch sử, dùng cho train và batch scoring, và online store có latency thấp cho serving, cùng một định nghĩa feature. Nhờ vậy train và serve nhất quán, giảm training-serving skew (https://docs.feast.dev/).",
     },
@@ -65,13 +61,10 @@ BK.topic({
       title: "Một request online đi qua những bước nào",
       flow: true,
       points: [
-        {
-          t: "**Request tới service serving** kèm id của entity, ví dụ `user_id`.",
-          why: "Online inference dự đoán ngay khi có request nên dùng được cho mẫu mới và mẫu hiếm, đổi lại phải đạt latency ở mọi request (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference).",
-        },
+        "**Request tới service serving** — request kèm id của entity, ví dụ `user_id`.",
         {
           t: "**Đọc feature từ online store** theo entity.",
-          why: "Online store có latency thấp và dùng chung định nghĩa feature với offline store, nên feature lúc serve tính giống lúc train (https://docs.feast.dev/).",
+          why: "Online store giữ giá trị mới nhất với latency thấp, nạp từ cùng định nghĩa feature với offline store nên lúc serve thấy feature tính như lúc train (https://docs.feast.dev/).",
         },
         {
           t: "**Batcher gom request** tới khi đủ `max_batch_size` hoặc hết `batch_wait_timeout_s`; hết giờ thì gửi batch dở.",
@@ -79,7 +72,7 @@ BK.topic({
         },
         {
           t: "**Model chạy một lần** cho cả batch và trả danh sách cùng độ dài.",
-          why: "Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ; phần tử thứ i của kết quả thuộc request thứ i (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+          why: "`@serve.batch` của Ray Serve gọi hàm với một danh sách request, phần tử thứ i của kết quả thuộc request thứ i. Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html). Với LLM, xem LLM Inference: KV Cache & Batching.",
         },
         {
           t: "**Trả từng kết quả** và ghi lại feature đã dùng lúc serve.",

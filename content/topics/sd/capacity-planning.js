@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Dự báo nhu cầu** — tách tăng trưởng tự nhiên (organic) và tăng đột biến do ra mắt, khuyến mãi (inorganic).",
-          why: "Dự báo organic phải xa hơn lead time để có thêm capacity, nếu không thì biết thiếu khi đã muộn. Đối chiếu dự báo cũ với thực tế tới khi khớp ổn định (https://sre.google/sre-book/introduction/, https://sre.google/sre-book/service-best-practices/).",
+          why: "Dự báo organic phải xa hơn lead time để có thêm capacity, nếu không thì biết thiếu khi đã muộn. Đối chiếu dự báo cũ với thực tế tới khi khớp ổn định (https://sre.google/sre-book/introduction/, https://sre.google/sre-book/service-best-practices/). Ngày ra mắt tính riêng: traffic thường cao hơn tải ổn định, và đó là lúc sản phẩm cần chạy tốt nhất.",
         },
         {
           t: "**Đo capacity một instance** — load test tới điểm gãy, ghi tải tối đa mà p99 còn đạt SLO.",
@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Chừa headroom cho spike** — instance mới cần thời gian khởi động và làm nóng.",
-          why: "Tạo instance mới không bao giờ tức thì; instance chậm khởi động thì cần capacity dư để đỡ khoảng trống đó. Càng xa ngưỡng CPU, càng đỡ được spike lớn (https://sre.google/workbook/managing-load/).",
+          why: "Tạo instance mới không bao giờ tức thì; instance chậm khởi động thì cần capacity dư để đỡ khoảng trống đó. Càng xa ngưỡng CPU, càng đỡ được spike lớn (https://sre.google/workbook/managing-load/). Instance mới còn lạnh (JIT, cache) nên chưa gánh đủ tải ngay (https://sre.google/sre-book/addressing-cascading-failures/); cách làm ấm: xem Warm-up & Cold Start khi Deploy.",
         },
         {
           t: "**Đo lại sau thay đổi lớn** — release, đổi mix request hay đổi phần cứng làm capacity mỗi instance đổi theo.",
@@ -102,16 +102,8 @@ BK.topic({
       why: "Latency cache: service vẫn chịu tải khi cache rỗng, chỉ chậm hơn. Capacity cache: cache rỗng thì service không chịu nổi tải, nên restart hay mất cache là sự cố capacity (https://sre.google/sre-book/addressing-cascading-failures/).",
     },
     {
-      t: "**Instance mới chạy chậm** — cần làm nóng trước khi nhận đủ tải.",
-      why: "Process mới còn khởi tạo, JIT và nạp class trễ, cache lạnh thì mọi request đều đắt. Tăng tải từ từ để cache kịp nóng (https://sre.google/sre-book/addressing-cascading-failures/).",
-    },
-    {
       t: "**Đo nhu cầu gần client** — backend quá tải che mất nhu cầu thật.",
       why: "Khi ra mắt Pokémon GO, nhu cầu thật cao hơn mức quan sát khoảng 200%, vì backend quá tải trả timeout. Load test tới 5 lần ước lượng lạc quan, traffic thật gần 50 lần (https://sre.google/workbook/managing-load/).",
-    },
-    {
-      t: "**Tải ngày ra mắt không phải tải ổn định**; tính riêng cho đợt ra mắt.",
-      why: "Ra mắt thường kéo nhiều traffic hơn, và cũng là lúc sản phẩm cần chạy tốt nhất (https://sre.google/sre-book/service-best-practices/).",
     },
     {
       t: "**Capacity đủ vẫn chưa an toàn**: vẫn cần load shedding và giảm chức năng khi quá tải.",

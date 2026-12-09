@@ -12,7 +12,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/batch-processing-shuffle-skew.svg",
-      caption: "Map, shuffle, reduce, và một key chiếm nửa dữ liệu làm một reducer gánh gần hết job.",
+      caption: "Bốn bước map, combiner, shuffle, reduce; key A chiếm nửa dữ liệu nên một reducer gánh gần hết job.",
       source: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
     },
   ],

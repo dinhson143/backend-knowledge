@@ -7,7 +7,7 @@ BK.topic({
   needs: ["pattern-scaling-writes", "sharding"],
   tldr: {
     t: "Counter là **một key nóng**: mọi lượt tăng dồn vào một dòng. Chia thành **N shard** cộng khi đọc, hoặc **gom lượt tăng** ghi theo lô. Đếm người khác nhau dùng HyperLogLog.",
-    why: "Firestore viết rằng thông lượng ghi tăng tuyến tính theo số shard, còn đọc phải lấy mọi shard rồi cộng (https://firebase.google.com/docs/firestore/solutions/counters). Gom lượt tăng giảm số lần ghi, đổi lại mất phần chưa flush khi node chết. HyperLogLog của Redis dùng tối đa 12 KB và sai số chuẩn 0,81% (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/).",
+    why: "Shard tăng thông lượng ghi tuyến tính theo N, đổi lại đọc phải cộng mọi shard. Gom lượt tăng giảm số lần ghi, đổi lại mất phần chưa flush khi node chết. HyperLogLog đếm xấp xỉ trong tối đa 12 KB thay vì lưu danh sách id.",
   },
   story: {
     problem: "Video viral nhận hàng chục nghìn like mỗi giây; mọi `UPDATE` cùng dòng `like_count` xếp hàng chờ khoá.",

@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Đo unit cost** — chi phí chia cho số giao dịch, user hoặc request phục vụ được.",
-          why: "AWS đặt mục tiêu hiệu quả là chi phí trên mỗi kết quả kinh doanh giảm dần theo thời gian. AWS cũng khuyên kèm chỉ số kinh doanh, vì chỉ số hạ tầng không nói được giá trị tạo ra (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_govern_usage_goal_target.html). Tổng chi phí tăng theo tăng trưởng vẫn có thể là tốt.",
+          why: "AWS khuyên kèm chỉ số kinh doanh, vì chỉ số hạ tầng không nói được giá trị tạo ra (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_govern_usage_goal_target.html). Tổng chi phí tăng theo tăng trưởng vẫn có thể là tốt.",
         },
         {
           t: "**Alert khi chi phí bất thường** — anomaly detection theo service, account hoặc tag, gửi về kênh của team.",

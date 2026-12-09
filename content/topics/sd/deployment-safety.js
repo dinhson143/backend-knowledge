@@ -20,6 +20,11 @@ BK.topic({
       caption: "Blue/green đổi toàn bộ traffic một lần và rollback bằng đảo router; canary đưa phần nhỏ traffic sang v2, so với đối chứng rồi tăng dần.",
       source: "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/introduction.html",
     },
+    {
+      src: "content/svg/deployment-safety-expand-contract.svg",
+      caption: "Expand/contract khi đổi tên cột: năm lần deploy riêng, bước nào cũng rollback được về bước trước.",
+      source: "https://martinfowler.com/bliki/ParallelChange.html",
+    },
   ],
   table: {
     head: ["Chiến lược", "Cách làm", "Rollback", "Giá phải trả"],
@@ -48,8 +53,8 @@ BK.topic({
       why: "Kubernetes rút endpoint song song với lúc tắt pod, nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Dòng thời gian, ngân sách grace, keep-alive, GOAWAY: xem Graceful shutdown: drain traffic. App bắt `SIGTERM` thế nào: xem Signal & Graceful Shutdown.",
     },
     {
-      t: "**Readiness probe** quyết định khi nào nhận traffic; rolling chỉ đi tiếp khi pod mới ready. Readiness phải nghĩa là phục vụ được thật.",
-      why: "Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready. Xem Warm-up & Cold Start khi Deploy.",
+      t: "**Readiness probe** quyết định khi nào pod nhận traffic, nên ready phải nghĩa là phục vụ được thật.",
+      why: "Rolling chỉ thay đợt kế khi pod mới ready. Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready. Lỗi cấu hình mà `/` vẫn trả 200 thì để canary với metric lỗi thật bắt. Xem Warm-up & Cold Start khi Deploy.",
     },
     {
       t: "**Expand/contract** — expand thêm cái mới cạnh cái cũ, migrate chuyển dần, contract xoá cái cũ.",
@@ -61,7 +66,7 @@ BK.topic({
     },
     {
       t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại.",
-      why: "Bốn loại: release (sống một, hai tuần), experiment, ops, permissioning (https://martinfowler.com/articles/feature-toggles.html). Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog. Xem Feature flag trong vận hành.",
+      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Bốn loại flag (https://martinfowler.com/articles/feature-toggles.html), hạn gỡ và cách đánh giá an toàn: xem Feature flag trong vận hành.",
     },
     {
       t: "**API, message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",
@@ -83,10 +88,6 @@ BK.topic({
         {
           t: "Backfill hàng triệu dòng bằng một `UPDATE`.",
           why: "Transaction khổng lồ giữ khoá, sinh WAL lớn làm replica trễ. Backfill theo lô vài nghìn dòng.",
-        },
-        {
-          t: "Health check chỉ kiểm `/` trả 200.",
-          why: "Bản mới lỗi cấu hình DB vẫn được coi là khoẻ. Canary với metric lỗi thật bắt được.",
         },
       ],
     },

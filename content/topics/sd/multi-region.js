@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Replication không thay backup** — vẫn cần backup point-in-time ở account khác.",
-      why: "Replication chép cả lệnh xoá nhầm trong vài giây. DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
+      why: "Vì sao replication không thay backup: xem Replication & Failover. DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
     },
   ],
   tips: [
@@ -84,10 +84,6 @@ BK.topic({
     [
       "Vì sao ghi đồng bộ RPO 0 cần region thứ ba hoặc witness?",
       "Hai region không phân biệt được bên kia chết hay mạng đứt; bên thứ ba tạo đa số để một phía tiếp tục ghi mà không split-brain.",
-    ],
-    [
-      "Đã replicate liên tục, còn cần backup không?",
-      "Cần. Replication chép cả xoá nhầm; backup point-in-time ở account khác mới quay lại được trước lỗi.",
     ],
   ],
   related: ["replica-lag"],

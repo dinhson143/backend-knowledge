@@ -47,6 +47,27 @@ BK.topic({
       ],
     },
     {
+      title: "Chuẩn hoá: 1NF, 2NF, 3NF",
+      intro: "Chuẩn hoá là điểm xuất phát của bước 3; denormalize ở bước 5 là đi ngược có chủ đích.",
+      table: {
+        head: ["Dạng", "Luật", "Ví dụ vi phạm và cách sửa"],
+        rows: [
+          {
+            cells: ["1NF", "Không có nhóm cột lặp; mỗi ô một giá trị.", "`phone1`, `phone2` trong `users`: tách bảng `user_phones`."],
+            why: "Microsoft tóm 1NF là bỏ nhóm lặp trong từng bảng và tách mỗi tập dữ liệu liên quan ra bảng riêng có khoá chính (https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description).",
+          },
+          {
+            cells: ["2NF", "Cột không phải khoá phụ thuộc vào toàn bộ khoá ghép.", "`event_name` trong bảng khoá `(event_id, seat_id)`: chuyển về `events`."],
+            why: "`event_name` chỉ phụ thuộc `event_id`, nên lặp ở mọi ghế và dễ lệch nhau khi sửa. Cùng nguồn Microsoft: tập giá trị dùng cho nhiều bản ghi thì tách bảng riêng, nối bằng foreign key.",
+          },
+          {
+            cells: ["3NF", "Cột không phụ thuộc vào cột không phải khoá khác.", "`venue_name` đi theo `venue_id` trong `events`: tách bảng `venues`."],
+            why: "Đổi tên venue thì chỉ sửa một dòng. Ví dụ của Microsoft: phòng của advisor phụ thuộc advisor chứ không phụ thuộc mã sinh viên, nên chuyển sang bảng giảng viên. Chép lại `venue_name` vào `events` để bỏ JOIN chính là denormalize ở bước 5.",
+          },
+        ],
+      },
+    },
+    {
       title: "Chọn DB mặc định",
       points: [
         {
@@ -57,6 +78,10 @@ BK.topic({
     },
   ],
   diagrams: [
+    {
+      src: "content/svg/data-modeling-steps.svg",
+      caption: "Sáu bước trên bài đặt vé: bốn bước đầu luôn làm, denormalize và shard chỉ khi con số tải đòi hỏi.",
+    },
     {
       src: "content/svg/data-modeling-denormalize.svg",
       caption: "Chuẩn hoá: đổi tên sửa một dòng nhưng đọc phải JOIN; denormalize: đọc một bảng nhưng đổi tên phải sửa mọi bản sao.",

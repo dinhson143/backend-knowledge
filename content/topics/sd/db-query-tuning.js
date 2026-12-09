@@ -16,6 +16,11 @@ BK.topic({
   },
   diagrams: [
     {
+      src: "content/svg/db-query-tuning-workflow.svg",
+      caption: "Năm bước sửa một truy vấn chậm; ví dụ plan cho thấy ước 1 dòng mà thật 48.210 dòng, và vì sao phải nhân loops.",
+      source: "https://www.postgresql.org/docs/current/using-explain.html",
+    },
+    {
       src: "content/svg/db-query-tuning-offset-keyset.svg",
       caption: "OFFSET 100000 vẫn tính 100.020 dòng để lấy 20 dòng, còn keyset dùng index (created_at, id) nhảy thẳng tới vị trí của trang.",
       source: "https://www.postgresql.org/docs/current/queries-limit.html",
@@ -139,10 +144,6 @@ BK.topic({
     },
   ],
   tips: [
-    {
-      t: "Query chậm thì đừng trả lời “thêm index” ngay: đo bằng `pg_stat_statements`, xem plan, so ước lượng với thực tế, rồi sửa.",
-      why: "Thêm index sai khi nguyên nhân là thống kê cũ, hàm bọc cột, N+1 hay OFFSET lớn.",
-    },
     {
       t: "Đo trước và sau trên dữ liệu đủ lớn, lệch giống thật: ghi ms, buffers, temp blocks, và kiểm cả end-to-end.",
       why: "Plan ở bảng vài nghìn dòng khác hẳn bảng vài triệu dòng, và lần chạy cold khác warm cache. Buffers ổn định hơn ms nên là số đáng so sánh.",

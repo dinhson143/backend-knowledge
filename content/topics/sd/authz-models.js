@@ -20,6 +20,11 @@ BK.topic({
       caption: "Cùng câu hỏi Bob có xem được doc:readme không: RBAC tra vai trò, ABAC chạy luật trên thuộc tính, ReBAC đi theo chuỗi relation tuple qua group eng.",
       source: "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
     },
+    {
+      src: "content/svg/authz-models-gateway.svg",
+      caption: "Năm bước kiểm tại gateway theo thứ tự: route public cho qua, token sai trả 401, tenant lệch, user bị khoá hoặc thiếu permission trả 403.",
+      source: "https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2",
+    },
   ],
   table: {
     head: ["Mô hình", "Quyết định dựa vào", "Hợp khi", "Giới hạn"],

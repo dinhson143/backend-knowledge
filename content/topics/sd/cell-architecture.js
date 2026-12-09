@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Cell", "Một cell, ví dụ 1/10 số khách", "Cell là bản workload đầy đủ, không chia sẻ trạng thái."],
-        why: "AWS: 10 cell phục vụ 100 request thì một cell hỏng, 90% request không bị ảnh hưởng. Deploy từng cell một nên bản lỗi chạm ít khách trước khi bị chặn.",
+        why: "AWS: 10 cell phục vụ 100 request thì một cell hỏng, 90% request không bị ảnh hưởng.",
       },
       {
         cells: ["Shuffle sharding", "Một tổ hợp worker nhỏ, ví dụ 1/28", "Mỗi khách nhận tổ hợp riêng gồm vài worker."],
@@ -61,7 +61,7 @@ BK.topic({
         },
         {
           t: "**Control plane đứng ngoài** — cấp phát cell và dời khách giữa cell, không xử lý request.",
-          why: "Control plane nhiều bộ phận hơn nên dễ hỏng hơn, vì vậy phải đơn giản và tách riêng. Nó hỏng thì cell vẫn phục vụ theo bảng ánh xạ đang có, chỉ không đổi được cấu hình.",
+          why: "Control plane hỏng thì cell vẫn phục vụ theo bảng ánh xạ đang có, chỉ không đổi được cấu hình. Vì sao data plane không được phụ thuộc nó: xem mục Static stability.",
         },
       ],
     },

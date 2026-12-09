@@ -7,7 +7,7 @@ BK.topic({
   needs: ["data-pipelines", "schema-evolution-compat"],
   tldr: {
     t: "**Data quality check** kiểm dữ liệu sau mỗi bước: schema, freshness, volume, null rate, giá trị hợp lệ. **Data contract** là file thoả thuận giữa producer và consumer: schema, quy tắc chất lượng, SLA, owner.",
-    why: "Job chạy xanh chỉ chứng minh code không lỗi, không chứng minh dữ liệu đúng. Trong dbt, mỗi data test là một câu `select` tìm dòng vi phạm; trả về 0 dòng là qua (https://docs.getdbt.com/docs/build/data-tests). Contract đưa các kỳ vọng đó lên thành cam kết có version mà producer phải giữ.",
+    why: "Job chạy xanh chỉ chứng minh code không lỗi, không chứng minh dữ liệu đúng. Trong dbt, mỗi data test là một câu `select` tìm dòng vi phạm; trả về 0 dòng là qua (https://docs.getdbt.com/docs/build/data-tests).",
   },
   story: {
     problem: "Team nguồn đổi `amount` từ đồng sang nghìn đồng; job vẫn xanh, dashboard doanh thu sai cả tuần mới có người thấy.",

@@ -33,8 +33,8 @@ BK.topic({
         why: "Thư viện của Netflix từ chối ngay khi số request đang chạy bằng limit. Envoy có filter cùng ý tưởng, đếm request bị chặn vào `rq_blocked` (https://github.com/Netflix/concurrency-limits, https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter).",
       },
       {
-        cells: ["Adaptive throttling ở client", "Client", "Số request gửi so với số được nhận", "Client tự từ chối một phần request."],
-        why: "Request bị backend từ chối vẫn tốn tài nguyên, và nhiều request bị từ chối thì cộng lại rất nhanh. Request vượt hạn mức bị bỏ ngay tại client, không ra tới mạng (https://sre.google/sre-book/handling-overload/).",
+        cells: ["Adaptive throttling ở client", "Client", "Số request gửi so với K lần số được nhận trong 2 phút", "Client tự từ chối một phần request."],
+        why: "Request bị backend từ chối vẫn tốn tài nguyên, nên phần vượt hạn mức bị bỏ ngay tại client, không ra tới mạng. Google thường chọn K = 2: tốn thêm chút tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Hạ K xuống 1,1 thì backend chỉ phải từ chối khoảng 1 request cho mỗi 10 request nhận (https://sre.google/sre-book/handling-overload/).",
       },
       {
         cells: ["Shedding theo criticality", "Server", "Utilization và mức quan trọng", "Từ chối request ít quan trọng trước."],
@@ -80,10 +80,6 @@ BK.topic({
       why: "Mỗi loại có phần bảo đảm, nên batch dồn dập không chiếm hết chỗ của live. Request không phân loại chỉ dùng phần còn trống (https://github.com/Netflix/concurrency-limits).",
     },
     {
-      t: "**Adaptive throttling**: client tự từ chối khi số request gửi vượt K lần số được nhận trong 2 phút.",
-      why: "Google thường chọn K = 2: để lọt nhiều request hơn mức backend nhận thì tốn thêm tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Hạ K xuống 1,1 thì throttle mạnh hơn: backend chỉ phải từ chối khoảng 1 request cho mỗi 10 request nhận (https://sre.google/sre-book/handling-overload/).",
-    },
-    {
       t: "**Queue chờ nên ngắn so với thread pool**, khoảng 50% số thread hoặc ít hơn.",
       why: "Queue dài giữ bộ nhớ và cộng latency: queue gấp 10 lần số thread biến request 100 ms thành 1,1 giây khi queue đầy. Queue ngắn từ chối sớm khi server không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/).",
     },
@@ -98,7 +94,6 @@ BK.topic({
   ],
   tips: [
     "Hỏi rate limit khác load shedding thế nào: rate limit chia hạn mức giữa client, concurrency limit bảo vệ sức chịu của server.",
-    "Giới hạn số request đang chạy bền hơn giới hạn RPS: latency tăng thì limit tự hạ, ngưỡng RPS thì đứng yên.",
   ],
   cards: [
     ["Vì sao limit RPS cố định dễ sai?", "Chi phí mỗi request đổi theo version phần mềm, và số instance đổi theo autoscale; ngưỡng cũ không còn khớp sức chịu thật."],

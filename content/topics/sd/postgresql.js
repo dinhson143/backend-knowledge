@@ -26,12 +26,8 @@ BK.topic({
       title: "MVCC và VACUUM",
       points: [
         {
-          t: "**MVCC** — mỗi câu lệnh thấy một snapshot; đọc không chặn ghi, ghi không chặn đọc.",
-          why: "Lock lấy cho đọc không xung đột với lock lấy cho ghi. Bảo đảm này giữ cả ở Serializable nhờ SSI (https://www.postgresql.org/docs/current/mvcc-intro.html).",
-        },
-        {
-          t: "**Dead tuple** — UPDATE và DELETE không xoá bản cũ ngay, vì transaction khác có thể vẫn đang thấy nó.",
-          why: "Khi không transaction nào còn cần, `VACUUM` đánh dấu chỗ đó dùng lại được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+          t: "**MVCC và dead tuple** — UPDATE, DELETE giữ bản cũ cho snapshot còn thấy nó; đọc và ghi không chặn nhau.",
+          why: "Lock lấy cho đọc không xung đột với lock lấy cho ghi, kể cả ở Serializable nhờ SSI (https://www.postgresql.org/docs/current/mvcc-intro.html). Khi không transaction nào còn cần bản cũ, `VACUUM` đánh dấu chỗ đó dùng lại được (https://www.postgresql.org/docs/current/routine-vacuuming.html). Snapshot và transaction dài: xem MVCC & Snapshot.",
         },
         {
           t: "**VACUUM** chạy song song với đọc ghi, trả chỗ cho chính bảng; **VACUUM FULL** viết lại bảng, giữ `ACCESS EXCLUSIVE` lock suốt lúc chạy.",
@@ -42,8 +38,7 @@ BK.topic({
           why: "Ngưỡng = base threshold + scale factor × số dòng, nên bảng càng lớn càng chờ nhiều dòng chết. Bảng nóng thường đặt ngưỡng riêng.",
         },
         {
-          t: "**Transaction dài** hoặc prepared transaction bỏ quên giữ snapshot cũ, VACUUM không dọn được gì mới hơn nó, bảng phình.",
-          why: "Dead tuple chỉ dọn được khi mọi snapshot đang mở đều không còn thấy nó.",
+          t: "**Transaction dài** hoặc prepared transaction bỏ quên giữ snapshot cũ, nên VACUUM không dọn được và bảng phình.",
         },
         {
           t: "**XID wraparound** — transaction ID 32-bit; mỗi bảng phải được vacuum ít nhất một lần mỗi 2 tỷ transaction.",

@@ -27,7 +27,7 @@ BK.topic({
       points: [
         {
           t: "**Bot mở PR theo lịch**, sau thời gian cooldown.",
-          why: "Dependabot `cooldown` và Renovate `minimumReleaseAge` chờ vài ngày sau khi version mới ra mới đề xuất, tránh bản lỗi hoặc bị gỡ ngay sau phát hành (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference).",
+          why: "Cooldown tránh nhận bản lỗi hoặc bị gỡ ngay sau phát hành. Tham số của Dependabot và Renovate nằm ở mục Cập nhật tự động.",
         },
         {
           t: "**Lockfile chốt version và hash** của cả cây, kể cả transitive.",
@@ -110,7 +110,7 @@ BK.topic({
       points: [
         {
           t: "**Bật cả version lẫn security update**: Dependabot chạy chúng thành hai luồng riêng.",
-          why: "Cooldown chỉ áp cho version update; security update có giới hạn PR riêng (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Team chỉ bật security update thì tụt version dần, tới lúc vá CVE phải nhảy nhiều major cùng lúc.",
+          why: "Team chỉ bật security update thì tụt version dần, tới lúc vá CVE phải nhảy nhiều major cùng lúc.",
         },
       ],
     },

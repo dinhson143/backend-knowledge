@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Gửi lại trong cửa sổ** — receiver báo NAK, sender gửi lại khi gói còn trong buffer.",
-          why: "Gói chỉ gửi lại được khi còn nằm trong buffer trong khoảng latency; ACK thiếu quá latency thì sender bỏ gói (https://datatracker.ietf.org/doc/html/draft-sharabayko-srt). Suy ra latency phải đủ cho vài vòng RTT, nếu không gói mất không kịp bù.",
+          why: "Gói chỉ gửi lại được khi còn nằm trong buffer trong khoảng latency; ACK thiếu quá latency thì sender bỏ gói (https://datatracker.ietf.org/doc/html/draft-sharabayko-srt).",
         },
         {
           t: "**Giao đúng giờ hoặc bỏ** — gói được giao lúc dấu thời gian cộng latency; gói mất quá giờ bị bỏ qua.",
@@ -104,7 +104,7 @@ BK.topic({
           },
           {
             cells: ["Ingest SRT", "Buffer chờ gói gửi lại.", "120 ms mặc định ở live mode."],
-            why: "Giá trị thật là max của hai đầu (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md). Suy luận từ cơ chế gửi lại: đường có RTT lớn cần latency lớn hơn mặc định.",
+            why: "Giá trị thật là max của hai đầu (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md); đường RTT lớn cần đặt cao hơn, xem bẫy latency SRT.",
           },
           {
             cells: ["Đóng gói", "Phải đủ một segment hoặc part mới công bố.", "Segment 6 s; part khuyên 1 s."],
@@ -112,7 +112,7 @@ BK.topic({
           },
           {
             cells: ["Player hold back", "Player đứng lùi sau live edge để có buffer.", "HLS thường 3 × 6 s = 18 s; LL-HLS 3 × 1 s = 3 s."],
-            why: "Hai phép nhân là tính từ `HOLD-BACK` mặc định ba target duration và `PART-HOLD-BACK` ba part target của Apple. Đây là chặng lớn nhất, nên giảm trễ bắt đầu từ độ dài segment, không phải từ giao thức ingest.",
+            why: "Hai phép nhân là tính từ `HOLD-BACK` mặc định ba target duration và `PART-HOLD-BACK` ba part target của Apple.",
           },
           {
             cells: ["CDN tới player", "RTT và số lần hỏi playlist.", "Part target ít nhất bằng P95 RTT."],

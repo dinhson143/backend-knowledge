@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["Serialize qua queue", "Mọi ghi của một key vào một partition", "Một key cực nóng, chấp nhận async", "Trễ, partition đó thành cổ chai"],
-        why: "Kafka ghi event cùng key vào cùng partition, consumer đọc đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/). Một consumer xử lý tuần tự nên hết contention.",
+        why: "Kafka ghi event cùng key vào cùng partition, consumer đọc đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/). Một consumer xử lý tuần tự nên khỏi lock; đổi lại client nhận kết quả async và consumer phải chịu được message trùng (xem Idempotency).",
       },
       {
         cells: ["Giữ chỗ có TTL", "Đánh dấu đang giữ kèm hạn", "Người dùng cần vài phút để xong", "Phải chốt lại khi xác nhận"],
@@ -54,7 +54,7 @@ BK.topic({
       },
       {
         cells: ["Chia nhỏ tài nguyên nóng", "Một counter thành N counter con", "Đếm like, tồn kho lớn", "Đọc phải gộp N phần"],
-        why: "Thêm hậu tố vào partition key rải ghi ra nhiều partition; đổi lại, đọc phải query mọi hậu tố rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html).",
+        why: "Thêm hậu tố vào partition key rải ghi ra nhiều partition; đổi lại, đọc phải query mọi hậu tố rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html). Chỉ hợp khi phép ghi cộng dồn được; cần giá trị chính xác tức thời thì tổng gộp có thể lệch trong chốc lát. Chỉ hợp khi phép ghi cộng dồn được; cần giá trị chính xác tức thời thì tổng gộp có thể lệch trong chốc lát.",
       },
     ],
   },
@@ -74,18 +74,6 @@ BK.topic({
     {
       t: "Luôn giữ **chốt cuối trong DB**: lock Redis hay giữ chỗ chỉ lọc bớt, `UPDATE … WHERE status = 'AVAILABLE'` mới quyết định ai thắng.",
       why: "Lock ngoài DB có thể hết hạn, hoặc mất khi Redis failover vì replication bất đồng bộ (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Điều kiện trong câu `UPDATE` vẫn chỉ cho một transaction thành công.",
-    },
-    {
-      t: "Tài nguyên nằm trong **một database** thì dùng transaction và lock của DB, chưa cần distributed lock.",
-      why: "Distributed lock thêm một hệ thống phải sống và phải chọn TTL đúng. DB đã có lock và isolation level sẵn.",
-    },
-    {
-      t: "Serialize qua queue biến contention thành **xử lý tuần tự**: partition theo id tài nguyên, mỗi partition một consumer.",
-      why: "Không còn hai bên ghi cùng lúc nên khỏi lock. Đổi lại client nhận kết quả async và consumer phải chịu được message trùng (xem Idempotency).",
-    },
-    {
-      t: "Chia nhỏ hợp khi phép ghi **cộng dồn được** (đếm, trừ tồn kho theo lô); không hợp khi cần giá trị chính xác tức thời.",
-      why: "Mỗi counter con nhận một phần ghi nên hết hot key. Đọc tổng phải gộp N phần nên tốn hơn và có thể lệch trong chốc lát.",
     },
     "Mọi lock cần ba thứ: **TTL hoặc timeout**, thứ tự lấy lock cố định, và đường xử lý khi lấy lock thất bại.",
   ],

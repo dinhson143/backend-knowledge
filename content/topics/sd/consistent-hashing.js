@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Hot key", "Ring chia đều số key, không chia đều traffic."],
-            why: "Key nhận 1M request/s vẫn chỉ có một chủ. Key salting (`hotkey#0..N`) rải nó ra N+1 vị trí trên ring; local cache cũng giảm tải cho chủ.",
+            why: "Key nhận 1M request/s vẫn chỉ có một chủ. Ghi nóng thì tách key thành `hotkey#0..N` nằm ở nhiều vị trí trên ring, đọc phải gộp lại; đọc nóng thì dùng local cache. Xem Hot Key & Data Skew.",
           },
         ],
       },
@@ -51,7 +51,7 @@ BK.topic({
     ],
     [
       "Consistent hashing có giải được hot key không?",
-      "Không. Nó cân bằng số key, không cân bằng traffic. Cần key salting, replicate hot key, local cache.",
+      "Không. Nó cân bằng số key, không cân bằng traffic. Đọc nóng cần local cache, ghi nóng cần tách key.",
     ],
     [
       "Thêm 1 server vào ring N server, bao nhiêu key bị dời?",

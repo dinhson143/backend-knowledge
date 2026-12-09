@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn giao thức (HTTP, WebSocket, gRPC) và tầng load balancing phù hợp",
   tldr: {
     t: "Ba tầng cần nắm: L3 IP, **L4** TCP/UDP, **L7** HTTP/WebSocket/gRPC; cộng thêm DNS và khác biệt giữa load balancing L4 và L7.",
-    why: "L4 LB chỉ thấy IP:port nên nhanh nhưng không route theo URL. L7 LB đọc được HTTP nên route theo path, nhưng tốn CPU hơn.",
+    why: "Thiết bị nào chỉ đọc tới tầng của nó: router đọc IP, L4 LB đọc tới port, L7 LB đọc cả request. Đọc càng sâu thì quyết định được nhiều hơn nhưng tốn CPU hơn.",
   },
   story: {
     problem: "Không hiểu tầng mạng thì dễ chọn sai, ví dụ HTTP polling mỗi giây cho chat làm server ngập request rỗng.",

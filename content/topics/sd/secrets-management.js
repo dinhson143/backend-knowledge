@@ -16,6 +16,11 @@ BK.topic({
   },
   diagrams: [
     {
+      src: "content/svg/secrets-management-lifecycle.svg",
+      caption: "Vòng đời một secret: tạo thẳng vào store, cấp theo danh tính workload, xoay vòng, thu hồi khi lộ và ghi audit mọi lần đọc.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    },
+    {
       src: "content/svg/secrets-management-envelope.svg",
       caption: "Envelope encryption: KMS key trong HSM chỉ bọc data key, data key mã hoá dữ liệu ngay ở app, và bản data key đã mã hoá được lưu cạnh ciphertext.",
       source: "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html",

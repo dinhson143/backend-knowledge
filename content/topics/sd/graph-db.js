@@ -7,7 +7,7 @@ BK.topic({
   needs: ["core-db"],
   tldr: {
     t: "**Graph database** lưu thành node, relationship, property; quan hệ là dữ liệu hạng nhất. Hợp khi truy vấn đi theo chuỗi quan hệ nhiều bậc, chưa biết độ sâu.",
-    why: "Trong SQL quan hệ chỉ ngầm hiểu qua khoá ngoại và bảng nối, nên mỗi bậc là một join. Graph database dò quan hệ trực tiếp.",
+    why: "Trong SQL mỗi bậc quan hệ là một join qua khoá ngoại hoặc bảng nối; graph database dò quan hệ trực tiếp từ node sang node.",
   },
   story: {
     problem: "Truy vấn \"người liên quan qua tối đa bốn bước\" thành chuỗi join khó viết và khó chạy nhanh.",
@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Quan hệ lưu thế nào", "Khoá ngoại, bảng nối", "Relationship có type, hướng, property"],
-        why: "Quan hệ trong database quan hệ chỉ ngầm hiểu qua khoá ngoại và bảng nối. Cypher coi node và relationship đều là phần tử hạng nhất (https://neo4j.com/docs/getting-started/cypher/).",
+        why: "Cypher coi node và relationship đều là phần tử hạng nhất (https://neo4j.com/docs/getting-started/cypher/).",
       },
       {
         cells: ["Truy vấn nhiều bậc", "Join lặp hoặc CTE đệ quy", "Mẫu `MATCH` đồ thị"],
@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**`WITH RECURSIVE` trong SQL** đủ cho đồ thị nhỏ hoặc vài bậc.",
-      why: "Phần không đệ quy tạo bảng làm việc, phần đệ quy chạy lặp tới khi không ra dòng mới. Dữ liệu có vòng phải dùng `CYCLE` hoặc cột đường đi, nếu không truy vấn lặp mãi.",
+      why: "Phần không đệ quy tạo bảng làm việc, phần đệ quy chạy lặp tới khi không ra dòng mới (https://www.postgresql.org/docs/current/queries-with.html). Dữ liệu có vòng thì phải chặn bằng `CYCLE`, nếu không truy vấn lặp mãi.",
     },
   ],
   sections: [

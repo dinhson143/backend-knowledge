@@ -7,7 +7,7 @@ BK.topic({
   needs: ["edge-ddos-waf", "sec-account-abuse"],
   tldr: {
     t: "Đừng chặn theo User-Agent: xác minh **bot tốt** bằng DNS hoặc dải IP công bố, chấm điểm bot xấu bằng nhiều tín hiệu, **challenge** trình duyệt, API thì **giới hạn theo danh tính** ở app.",
-    why: "User-Agent do client tự đặt nên ai cũng xưng được là Googlebot. robots.txt cũng không chặn ai: RFC 9309 ghi rõ các luật trong đó không phải cơ chế cấp quyền truy cập (https://www.rfc-editor.org/rfc/rfc9309.html#section-1).",
+    why: "User-Agent do client tự đặt nên ai cũng xưng được là Googlebot. Dải IP và DNS ngược thì client không tự đặt được.",
   },
   story: {
     problem: "Đối thủ cào giá cả catalog qua hàng nghìn IP; chặn theo IP vô ích, chặn theo User-Agent làm mất Googlebot.",
@@ -94,7 +94,7 @@ BK.topic({
       points: [
         {
           t: "**robots.txt không chặn ai**, và liệt kê path nhạy cảm trong đó là tự công bố path.",
-          why: "Bot tuân thủ thì đọc, bot xấu bỏ qua. RFC 9309 phần Security Considerations nói liệt kê path trong robots.txt làm chúng bị phát hiện (https://www.rfc-editor.org/rfc/rfc9309.html#section-3).",
+          why: "RFC 9309 ghi rõ các luật trong đó không phải cơ chế cấp quyền truy cập (https://www.rfc-editor.org/rfc/rfc9309.html#section-1): bot tuân thủ thì đọc, bot xấu bỏ qua. Phần Security Considerations nói liệt kê path trong robots.txt làm chúng bị phát hiện (https://www.rfc-editor.org/rfc/rfc9309.html#section-3).",
         },
         {
           t: "**Giới hạn dữ liệu ở server** — đặt trần page size, hạn mức theo tài khoản cho endpoint danh sách.",
@@ -112,8 +112,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Đề có dữ liệu công khai đáng giá: nói xác minh bot tốt, challenge ở edge, trần page size, hạn mức theo tài khoản.",
-    "Bị hỏi \"chặn bot bằng User-Agent được không\": không, vì client tự đặt header; dùng DNS ngược, fingerprint, hành vi.",
+    "Đề có dữ liệu công khai đáng giá: nói xác minh bot tốt, challenge ở edge, trần page size, hạn mức theo tài khoản.",
   ],
   cards: [
     ["Xác minh request xưng là Googlebot thế nào?", "Reverse DNS IP ra domain của Google, forward DNS domain đó phải trả lại đúng IP; hoặc so với dải IP Google công bố."],

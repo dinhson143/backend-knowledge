@@ -20,6 +20,11 @@ BK.topic({
       caption: "Máy trạng thái của tenant trong registry: provisioning, active, migrating, deactivated, offboarded và điều kiện của từng bước chuyển.",
       source: "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenant-life-cycle",
     },
+    {
+      src: "content/svg/tenant-lifecycle-move.svg",
+      caption: "Sáu bước chuyển một tenant sang shard khác; ghi theo cache registry cũ bị shard nguồn từ chối theo version.",
+      source: "https://docs.citusdata.com/en/stable/develop/api_udf.html",
+    },
   ],
   table: {
     head: ["Trạng thái", "Tenant làm được gì", "Hệ thống làm gì"],

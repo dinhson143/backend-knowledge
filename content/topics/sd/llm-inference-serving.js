@@ -120,7 +120,7 @@ BK.topic({
         rows: [
           {
             cells: ["TTFT (time to first token)", "Thời gian từ lúc gửi tới lúc thấy token đầu.", "Hàng đợi dài hoặc prompt dài."],
-            why: "TTFT thường gồm thời gian xếp hàng, thời gian prefill và độ trễ mạng, nên prompt dài hơn làm nó tăng (https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html).",
+            why: "TTFT phủ bước xếp hàng và prefill của request (https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html); chỉ số này tăng mà ITL ổn thì nút thắt nằm trước decode.",
           },
           {
             cells: ["ITL, còn gọi TPOT", "Khoảng trung bình giữa hai token liên tiếp, không tính TTFT.", "Batch đông, hoặc prefill chen vào giữa decode."],

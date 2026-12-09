@@ -53,9 +53,8 @@ BK.topic({
     },
     {
       t: "**Kiểm tương thích trong CI** — so schema mới với bản đã phát hành trước khi merge.",
-      why: "Schema registry hoặc công cụ như `buf breaking` chạy kiểm tra này tự động, nên lỗi lộ ở pull request thay vì ở consumer lúc 3 giờ sáng.",
+      why: "Schema registry hoặc công cụ như `buf breaking` chạy kiểm tra này tự động, nên lỗi lộ ở pull request thay vì ở consumer. Cách dựng cổng CI: xem API Schema Governance.",
     },
-    "Dữ liệu trong database sống lâu nhất: code mới phải đọc được dòng cũ từ nhiều năm trước.",
   ],
   sections: [
     {
@@ -64,7 +63,7 @@ BK.topic({
       points: [
         {
           t: "**Producer v2 ghi message có trường mới**, và trường đó là tuỳ chọn.",
-          why: "Trường bắt buộc thì message do producer v1 ghi bị reader mới từ chối. Avro bắt trường thêm phải có giá trị mặc định (https://avro.apache.org/docs/1.11.1/specification/).",
+          why: "Trường bắt buộc thì message do producer v1 ghi bị reader mới từ chối.",
         },
         {
           t: "**Consumer v1 đọc message mới** và bỏ qua trường nó không biết: đây là forward compatible.",

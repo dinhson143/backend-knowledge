@@ -7,7 +7,7 @@ BK.topic({
   needs: ["service-decomposition", "strangler-fig"],
   tldr: {
     t: "Mỗi bảng có **đúng một service sở hữu**; service khác lấy dữ liệu qua API, event hoặc bản sao chỉ đọc. Tách service mà **không tách dữ liệu** là anti-pattern.",
-    why: "Nhiều service đọc ghi chung schema thì mỗi lần đổi schema phải phối hợp với mọi service đó, mất lợi ích deploy độc lập (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Không tách dữ liệu thì kiến trúc chưa phải microservices (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
+    why: "Nhiều service đọc ghi chung schema thì mỗi lần đổi schema phải phối hợp với mọi service đó, mất lợi ích deploy độc lập (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Zhamak Dehghani gọi việc chỉ tách facade hoặc backend mà không bao giờ tách dữ liệu là anti-pattern: team chỉ nhanh bằng phần chậm nhất là database chung, hệ thành distributed monolith (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
   },
   story: {
     problem: "Đã tách năm service nhưng cả năm vẫn đọc ghi chung một database, đổi một cột phải họp cả năm team.",
@@ -94,10 +94,6 @@ BK.topic({
     {
       title: "Bẫy hay gặp",
       points: [
-        {
-          t: "**Giữ database chung mãi** — hệ thành distributed monolith dù đã tách service.",
-          why: "Zhamak Dehghani gọi đây là anti-pattern trong bài trên trang của Fowler: chỉ tách facade hoặc backend mà không bao giờ tách dữ liệu, nên team chỉ nhanh bằng phần chậm nhất là database chung (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
-        },
         {
           t: "**Đổi schema phá phiên bản cũ** khi còn dùng chung database.",
           why: "AWS: mọi thay đổi phải backward-compatible; chỉ xoá cột hay bảng khi phiên bản hiện tại và phiên bản trước của mọi service không còn tham chiếu (https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/shared-database.html).",

@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Xử lý sau upload** — worker quét, kiểm tra, tạo bản xem trước rồi đặt `status = READY` hoặc `REJECTED`.",
-          why: "Byte do client gửi nên không được tin; chỉ file đã qua worker mới được phục vụ.",
+          why: "Byte do client gửi nên không được tin: Content-Type do client khai, không chứng minh nội dung file. File mới nằm ở prefix tạm, chỉ file đã qua worker mới được phục vụ; phục vụ trước khi quét là phát tán file độc qua CDN của chính mình.",
         },
         {
           t: "**Tải về** — app kiểm quyền rồi cấp URL đọc, CDN phục vụ byte; bước này không ghi gì.",
@@ -57,12 +57,8 @@ BK.topic({
       title: "Điểm cần nhớ",
       points: [
         {
-          t: "**Tách metadata khỏi byte** — DB giữ key, kích thước, chủ sở hữu, trạng thái; kho giữ byte.",
-          why: "Xem Blob Storage. Query, phân quyền, liệt kê chạy trên DB nhỏ; kho chỉ cần get và put theo key.",
-        },
-        {
-          t: "**Chia part và resume** — file lớn hoặc mạng chập chờn chỉ gửi lại phần chưa xong.",
-          why: "Các part gửi song song, mỗi part kèm số thứ tự. GCS resumable upload hỏi server offset đã nhận rồi gửi tiếp; session URI hết hạn sau một tuần (https://docs.cloud.google.com/storage/docs/resumable-uploads).",
+          t: "**Resume theo tiến độ server giữ** — mạng chập chờn thì chỉ gửi lại phần server chưa nhận.",
+          why: "Client hỏi server phần đã lưu (offset của GCS, `ListParts` của S3) rồi gửi tiếp (https://docs.cloud.google.com/storage/docs/resumable-uploads). Giao thức, giới hạn part và hạn session: xem Resumable upload và presigned URL.",
         },
         {
           t: "**Dọn multipart dở dang** — đặt lifecycle `AbortIncompleteMultipartUpload` để kho xoá part quá hạn.",
@@ -71,10 +67,6 @@ BK.topic({
         {
           t: "**Dọn file mồ côi** — job định kỳ xoá object thiếu dòng DB và dòng `PENDING` quá hạn.",
           why: "File mồ côi có hai dạng: object đã lên kho mà dòng còn `PENDING` quá hạn, hoặc dòng đã xoá mà object còn. Không có transaction chung giữa DB và kho, nên luôn có lúc một bên đã ghi còn bên kia chưa.",
-        },
-        {
-          t: "**Quét trước khi phục vụ** — worker kiểm định dạng, kích thước, mã độc rồi mới đặt `READY`.",
-          why: "File mới nhận vào prefix tạm. Content-Type do client khai, không chứng minh nội dung file; phục vụ trước khi quét là phát tán file độc qua CDN của chính mình.",
         },
         {
           t: "**Tách nơi ghi kết quả** — worker ghi vào bucket hoặc prefix khác nơi nhận upload.",

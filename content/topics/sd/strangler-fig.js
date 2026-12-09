@@ -54,11 +54,7 @@ BK.topic({
         },
         {
           t: "**Anti-corruption layer** — lớp ở ranh giới hai hệ, chỉ dịch model, không chứa business rule.",
-          why: "Lớp này là component trong app hoặc service riêng, dịch model và giao thức theo hai chiều (https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer). Nhờ vậy model của hệ cũ hay hệ bên ngoài không lọt vào domain mới. Đổi lại thêm latency và một thành phần phải vận hành. Thêm luật nghiệp vụ vào đó là tạo monolith thứ hai.",
-        },
-        {
-          t: "**Gọi hai chiều** — hệ mới gọi phần chưa chuyển, hệ cũ gọi phần đã chuyển, cả hai qua lớp dịch.",
-          why: "Không có lớp dịch thì hệ mới bị ép theo quy ước cũ hoặc component vỡ.",
+          why: "Lớp này là component trong app hoặc service riêng, dịch model và giao thức theo hai chiều (https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer). Lớp dịch phục vụ cả hai chiều: hệ mới gọi phần chưa chuyển, hệ cũ gọi phần đã chuyển; thiếu nó thì hệ mới bị ép theo quy ước cũ. Đổi lại thêm latency và một thành phần phải vận hành. Thêm luật nghiệp vụ vào đó là tạo monolith thứ hai.",
         },
         {
           t: "**Tránh SPOF ở facade** — nhân bản facade và lớp dịch, đo latency, theo dõi lỗi dịch bằng correlation ID.",

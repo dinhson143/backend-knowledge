@@ -56,7 +56,7 @@ BK.topic({
         rows: [
           {
             cells: ["Bỏ tin cũ, giữ bản mới nhất", "Event chỉ cần giá trị cuối: typing, presence, giá, vị trí", "Client thấy bước nhảy, không thấy từng thay đổi"],
-            why: "Gộp theo key (room, user) rồi ghi đè: buffer chỉ giữ một bản mỗi key nên không phình. Slack cho typing indicator đi qua Channel Server tới các gateway như tin chat, nhưng không lưu vào DB (https://slack.engineering/real-time-messaging/).",
+            why: "Gộp theo key (room, user) rồi ghi đè: buffer chỉ giữ một bản mỗi key nên không phình. Cách này cần đánh dấu event tạm ngay từ schema; chung buffer với tin chat thì lúc đầy không biết bỏ cái nào. Slack cho typing indicator đi qua Channel Server tới các gateway như tin chat, nhưng không lưu vào DB (https://slack.engineering/real-time-messaging/).",
           },
           {
             cells: ["Ngắt kết nối, client bắt kịp", "Tin không được mất: chat, lệnh, thông báo", "Client phải reconnect và đọc lại phần thiếu từ kho bền"],
@@ -122,17 +122,12 @@ BK.topic({
       why: "Kết nối im lặng vẫn giữ socket, buffer đọc ghi và danh sách room trong RAM. Mỗi kết nối còn chiếm một file descriptor, mà số file descriptor bị giới hạn theo process.",
     },
     {
-      t: "**Tách event tạm khỏi tin bền** ngay từ schema: event tạm được phép bỏ khi client chậm.",
-      why: "Typing, presence, con trỏ chuột chỉ cần trạng thái mới nhất. Gộp chúng chung buffer với tin chat thì khi đầy buffer bạn không biết bỏ cái nào.",
-    },
-    {
       t: "**Room cực lớn** (livestream, kênh thông báo) gửi số đếm hoặc bản tóm tắt thay vì từng event nhỏ.",
       why: "Danh sách người xem hay từng lượt thả tim nhân với số người xem thành lưu lượng lớn hơn chính nội dung. Gộp theo cửa sổ thời gian ngắn thì băng thông không tăng theo số event.",
     },
   ],
   tips: [
     "Hỏi kích thước room lớn nhất trước khi vẽ fan-out: 100 người và 100.000 người là hai thiết kế khác nhau.",
-    "Nói rõ chính sách client chậm: event tạm thì bỏ, tin bền thì ngắt rồi cho client bắt kịp.",
   ],
   cards: [
     ["Vì sao fan-out theo node gateway rẻ hơn theo user?", "Số lần gửi qua mạng bằng số gateway có member, không bằng số member. Gateway tự chia tin cho các kết nối của nó trong RAM."],

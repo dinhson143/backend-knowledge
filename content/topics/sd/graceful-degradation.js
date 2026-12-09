@@ -41,7 +41,6 @@ BK.topic({
         },
         {
           t: "**Chọn cách suy giảm** cho từng soft dependency: dữ liệu cũ, mặc định, ẩn, giảm chất lượng hoặc ghi sau.",
-          why: "Mỗi cách đánh đổi khác nhau về độ mới và độ đủ của dữ liệu. Bảng bên dưới liệt kê từng cách và khi nào dùng.",
         },
         {
           t: "**Chọn tín hiệu kích hoạt** — metric quá tải, circuit breaker mở, hoặc cờ do người vận hành bật.",
@@ -49,7 +48,7 @@ BK.topic({
         },
         {
           t: "**Chạy đường suy giảm thường xuyên** — đưa vào test, chaos drill hoặc cho một phần server chạy sát quá tải.",
-          why: "Google SRE khuyên thường xuyên cho một nhóm nhỏ server chạy gần quá tải để đường suy giảm luôn được dùng (https://sre.google/sre-book/addressing-cascading-failures/). Amazon viết rằng nếu có fallback thì phải chạy nó thường xuyên trong production (https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems).",
+          why: "Google SRE khuyên thường xuyên cho một nhóm nhỏ server chạy gần quá tải để đường suy giảm luôn được dùng (https://sre.google/sre-book/addressing-cascading-failures/). Amazon đi xa hơn: đổi fallback thành failover, xem mục \"Khi nào fallback làm sự cố tệ hơn\".",
         },
         {
           t: "**Đếm response suy giảm** thành metric riêng và tính vào SLO quality.",
@@ -76,7 +75,7 @@ BK.topic({
           },
           {
             cells: ["Giảm chất lượng", "Kết quả rẻ hơn: ít dữ liệu hơn, thuật toán đơn giản hơn.", "Search, ranking, gợi ý khi quá tải."],
-            why: "Google SRE lấy ví dụ search chỉ tìm trong phần dữ liệu ở cache bộ nhớ, hoặc dùng thuật toán xếp hạng kém chính xác nhưng nhanh hơn khi quá tải (https://sre.google/sre-book/addressing-cascading-failures/). Cách này giảm công việc mỗi request, khác load shedding là bỏ hẳn request.",
+            why: "Google SRE lấy ví dụ search chỉ tìm trong phần dữ liệu ở cache bộ nhớ, hoặc dùng thuật toán xếp hạng kém chính xác nhưng nhanh hơn khi quá tải (https://sre.google/sre-book/addressing-cascading-failures/). Cách này giảm công việc mỗi request, khác load shedding là bỏ hẳn request. Google SRE cũng liệt kê degraded response là một cách xử lý quá tải (https://sre.google/sre-book/handling-overload/).",
           },
           {
             cells: ["Nhận ghi, xử lý sau", "202 Accepted; ghi vào queue chờ phụ thuộc hồi.", "Ghi khi primary database tạm vắng."],
@@ -127,10 +126,6 @@ BK.topic({
     {
       t: "**Monitoring hỏng thì vẫn phục vụ**, nhưng không được im lặng mất log quá lâu.",
       why: "AWS khuyên vẫn chạy nghiệp vụ khi tạm không gửi được log, metric, trace. Mất telemetry lâu thường không chấp nhận được, và một số nghiệp vụ cần audit đầy đủ để tuân thủ (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html).",
-    },
-    {
-      t: "**Client cũng suy giảm**: hết cách thì client hiển thị kết quả suy giảm thay vì lỗi.",
-      why: "Google SRE liệt kê degraded response, tức response kém chính xác hơn hoặc ít dữ liệu hơn, là một cách xử lý quá tải (https://sre.google/sre-book/handling-overload/). Ví dụ suy luận ở phía client: app giữ bản đã tải lần trước và báo đang ngoại tuyến.",
     },
   ],
   tips: [

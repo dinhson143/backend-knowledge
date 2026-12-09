@@ -93,10 +93,6 @@ BK.topic({
           t: "**Giới hạn tốc độ dời** — dời dữ liệu cạnh tranh băng thông và I/O với traffic thật.",
           why: "MongoDB cho mỗi shard tham gia một migration tại một thời điểm, nên cụm n shard chạy tối đa n/2 migration song song (https://www.mongodb.com/docs/manual/core/sharding-balancer-administration/). DDIA khuyên giữ người duyệt kế hoạch rebalance, vì tự dời đúng lúc một node đang chậm có thể làm cụm quá tải thêm.",
         },
-        {
-          t: "**Rebalancing không chữa hot key** — partition dời nguyên khối, một key nóng vẫn nằm trên một node.",
-          why: "Hot key cần tách ở tầng key như thêm hậu tố hay cache riêng. Xem Scaling Writes.",
-        },
       ],
     },
   ],

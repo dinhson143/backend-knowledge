@@ -47,15 +47,15 @@ BK.topic({
     },
     {
       t: "**Control plane không chạm traffic** — nó dịch luật routing cấp cao thành cấu hình proxy, đẩy xuống lúc chạy, và cấp chứng chỉ.",
-      why: "Trong Istio, Envoy là thành phần duy nhất chạm traffic; istiod chỉ cấu hình và cấp chứng chỉ (https://istio.io/latest/docs/ops/deployment/architecture/).",
+      why: "Trong Istio, Envoy là thành phần duy nhất chạm traffic (https://istio.io/latest/docs/ops/deployment/architecture/).",
     },
     {
       t: "**Retry hai tầng nhân nhau**: app thử 3 lần, mỗi lần mesh thử 3 lần là 9 request vào service đang quá tải.",
-      why: "Istio mặc định retry HTTP **hai lần** trước khi trả lỗi. Azure khuyên tầng dưới fail fast, tầng trên quyết định (https://learn.microsoft.com/en-us/azure/architecture/patterns/retry).",
+      why: "Istio mặc định retry HTTP **hai lần** trước khi trả lỗi (https://istio.io/latest/docs/concepts/traffic-management/). Azure khuyên tầng dưới fail fast, tầng trên quyết định (https://learn.microsoft.com/en-us/azure/architecture/patterns/retry).",
     },
     {
       t: "**Istio tắt timeout mặc định** — timeout HTTP của Envoy không bật, nên không cấu hình thì mesh không cắt request treo.",
-      why: "Istio ghi rõ timeout bị tắt mặc định; chính sách của app và mesh chạy độc lập nên có thể xung đột.",
+      why: "Istio ghi rõ timeout HTTP bị tắt mặc định (https://istio.io/latest/docs/concepts/traffic-management/). Chính sách của app và mesh chạy độc lập nên có thể xung đột.",
     },
     {
       t: "**Ambient mode** của Istio bỏ sidecar: ztunnel mỗi node lo L4 và mTLS, waypoint proxy chỉ thêm khi cần L7.",

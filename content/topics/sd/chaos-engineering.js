@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Dựng guardrail** — giới hạn số target, đặt stop condition theo metric khách thấy, báo trước on-call và chăm sóc khách hàng.",
-          why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html).",
+          why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html). Metric của DB chỉ cho biết DB lỗi, nên kèm synthetic monitor gọi API mà client dùng (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
         },
         {
           t: "**Tiêm lỗi** — chạy ở staging trước, rồi production giờ thấp điểm trên phần nhỏ traffic.",
@@ -121,10 +121,6 @@ BK.topic({
     {
       t: "**Chọn ngẫu nhiên một phần target**: FIS `selectionMode` là `COUNT(1)` hoặc `PERCENT(25)`, không `ALL`.",
       why: "Đây là cách thu nhỏ blast radius, tức phần khách bị ảnh hưởng nếu thí nghiệm gây lỗi; xem Cell-based & Static Stability. FIS chọn target lúc bắt đầu và giữ suốt thí nghiệm. `PERCENT` làm tròn xuống: 5 instance với 50% thì chọn 2; không khớp target nào thì thí nghiệm fail (https://docs.aws.amazon.com/fis/latest/userguide/targets.html).",
-    },
-    {
-      t: "**Stop condition gồm metric khách thấy**, không chỉ metric của thành phần bị tiêm lỗi.",
-      why: "Metric của DB chỉ cho biết DB lỗi, không cho biết khách có thấy lỗi không. AWS khuyên kèm synthetic monitor gọi API mà client dùng (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
     },
     {
       t: "**Stop condition không hoàn tác lỗi đã gây**; chỉ post action của từng action mới đưa target về.",

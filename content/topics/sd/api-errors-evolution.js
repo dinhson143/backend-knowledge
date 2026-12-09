@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Đổi tên hoặc xoá field", "Không", "Thêm field mới, giữ field cũ qua thời hạn"],
-        why: "Chạy cả hai field song song rồi gỡ cái cũ sau Sunset; đây là cùng kiểu expand/contract như đổi schema (xem Zero-downtime Deployment).",
+        why: "Đây là expand/contract như đổi schema (xem Zero-downtime Deployment); bốn bước ở mục đổi tên field bên dưới.",
       },
       {
         cells: ["Đổi ý nghĩa hay kiểu dữ liệu", "Không", "Ra version mới của endpoint"],
@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
-      why: "`Deprecation` theo RFC 9745 (https://www.rfc-editor.org/rfc/rfc9745.html), `Sunset` theo RFC 8594 (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt. Gỡ cả một service: xem Service Decommission.",
+      why: "`Deprecation` theo RFC 9745, `Sunset` theo RFC 8594; trình tự dùng chúng ở mục đổi tên field bên dưới. Gỡ cả một service: xem Service Decommission.",
     },
   ],
   sections: [

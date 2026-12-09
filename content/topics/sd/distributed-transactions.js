@@ -12,7 +12,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/distributed-transactions-2pc-blocking.svg",
-      caption: "2PC hai pha, và chỗ coordinator chết sau khi participant vote YES làm cả hai kẹt giữ lock.",
+      caption: "Ba bước của 2PC: prepare, ghi quyết định, commit; coordinator chết sau khi participant vote YES làm cả hai kẹt giữ lock.",
       source: "https://pdos.csail.mit.edu/6.824/notes/l-2pc.txt",
     },
   ],

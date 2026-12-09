@@ -93,7 +93,7 @@ BK.topic({
         },
         {
           t: "**Canary cả thay đổi cấu hình**, không chỉ bản build mới.",
-          why: "Google SRE thấy phần lớn sự cố bắt đầu từ lần đẩy binary hoặc cấu hình, và coi cấu hình, dữ liệu là thành phần của bản release (https://sre.google/workbook/canarying-releases/). Bật flag theo phần trăm là canary ở tầng cấu hình. Xem Feature flag trong vận hành.",
+          why: "Google SRE thấy phần lớn sự cố bắt đầu từ lần đẩy binary hoặc cấu hình, và coi cấu hình, dữ liệu là thành phần của bản release (https://sre.google/workbook/canarying-releases/). Bật flag theo phần trăm là canary ở tầng cấu hình. Validate và rollout config: xem Dynamic Config: rollout như deploy.",
         },
         {
           t: "**Thử metric mới ở chế độ dry-run** trước khi cho nó chặn rollout.",

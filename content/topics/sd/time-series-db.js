@@ -26,8 +26,8 @@ BK.topic({
       title: "Prometheus lưu thế nào",
       points: [
         {
-          t: "Mẫu mới nằm trong memory, có **WAL** để phát lại sau khi restart (https://prometheus.io/docs/prometheus/latest/storage/).",
-          why: "Ghi từng mẫu ra file nén ngay thì quá chậm; WAL giữ độ bền trong lúc gom.",
+          t: "Mẫu mới nằm trong memory, có **WAL** để phát lại sau khi restart.",
+          why: "Ghi từng mẫu ra file nén ngay thì quá chậm; WAL giữ độ bền trong lúc gom (https://prometheus.io/docs/prometheus/latest/storage/).",
         },
         {
           t: "Mẫu gom thành **khối 2 giờ**, mỗi khối có chunk, metadata và index; compaction nền gộp khối nhỏ thành khối lớn.",
@@ -51,8 +51,8 @@ BK.topic({
       title: "High cardinality",
       points: [
         {
-          t: "**Mỗi tổ hợp label là một series mới**. Docs dặn không dùng label có rất nhiều giá trị như user ID, email (https://prometheus.io/docs/practices/naming/).",
-          why: "Label `user_id` với 10 triệu user nhân số series lên 10 triệu lần cho mỗi metric.",
+          t: "**Mỗi tổ hợp label là một series mới**, nên không dùng label có rất nhiều giá trị như user ID, email.",
+          why: "Prometheus docs dặn điều này (https://prometheus.io/docs/practices/naming/). Label `user_id` với 10 triệu user nhân số series lên 10 triệu lần cho mỗi metric.",
         },
         {
           t: "**Ước lượng**: số series = tích số giá trị các label. 5 method × 50 route × 20 status × 100 pod = 500.000 series.",

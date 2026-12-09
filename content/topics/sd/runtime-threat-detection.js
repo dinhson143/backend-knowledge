@@ -59,7 +59,7 @@ BK.topic({
           },
           {
             cells: ["Kubernetes audit log", "Ai gọi API server làm gì: tạo pod, đọc secret, `exec` vào pod", "`--audit-policy-file` trên API server"],
-            why: "Level `Metadata` ghi user, thời điểm, resource, verb; `Request` ghi thêm request body, `RequestResponse` ghi cả response body. Không truyền `--audit-policy-file` thì không ghi sự kiện nào (https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/).",
+            why: "Level `Metadata` ghi user, thời điểm, resource, verb; `Request` ghi thêm request body, `RequestResponse` ghi cả response body (https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/).",
           },
           {
             cells: ["Audit log của cloud", "Lời gọi API cloud: tạo key, đổi IAM, mở security group", "CloudTrail, qua plugin Falco hoặc SIEM"],
@@ -75,7 +75,7 @@ BK.topic({
         rows: [
           {
             cells: ["Falco", "Phát hiện theo rule YAML, có bộ rule mặc định", "Không tự chặn syscall"],
-            why: "Falco là project graduated của CNCF, ban đầu do Sysdig tạo (https://falco.org/docs/). Muốn phản ứng thì nối output sang response engine qua Falcosidekick.",
+            why: "Falco là project graduated của CNCF, ban đầu do Sysdig tạo (https://falco.org/docs/).",
           },
           {
             cells: ["Tetragon", "Quan sát và **chặn ngay trong kernel**, kể cả giết process", "Policy chặn sai thì giết luôn workload hợp lệ"],
@@ -115,10 +115,6 @@ BK.topic({
         {
           t: "**Agent là thành phần quyền cao**: bị chiếm thì kẻ tấn công nắm kernel của node.",
           why: "Nạp chương trình eBPF cần `CAP_BPF` và `CAP_PERFMON` (từ kernel 5.8) hoặc `CAP_SYS_ADMIN` (https://man7.org/linux/man-pages/man7/capabilities.7.html). Giữ agent cập nhật và hạn chế ai sửa được rule. Xem eBPF cho Observability.",
-        },
-        {
-          t: "**Alert không ai nhận** thì phát hiện vô nghĩa: phải định tuyến theo priority và có runbook.",
-          why: "Alert `WARNING` đổ vào file log không ai đọc thì kẻ tấn công vẫn có nhiều ngày. Đẩy qua Falcosidekick tới SIEM và kênh trực, gắn runbook cho từng rule quan trọng.",
         },
       ],
     },

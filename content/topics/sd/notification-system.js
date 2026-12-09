@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Giao dịch, khẩn", "OTP, cảnh báo bảo mật", "Queue và worker riêng, TTL ngắn, không gộp."],
-        why: "OTP quá vài phút là vô dụng nên TTL ngắn: tin hết hạn bị bỏ chứ không gửi trễ. FCM có `ttl`, APNs có `apns-expiration` cho từng tin; `apns-expiration: 0` thì APNs chỉ thử giao một lần, không lưu.",
+        why: "OTP quá vài phút là vô dụng nên TTL ngắn: tin hết hạn bị bỏ chứ không gửi trễ. FCM `ttl` mặc định và tối đa 28 ngày, `0` là gửi một lần không lưu (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan). APNs `apns-expiration: 0` thì chỉ thử giao một lần, không lưu.",
       },
       {
         cells: ["Tương tác", "Tin nhắn mới, bình luận", "Gửi ngay, cho phép gộp tin cùng loại."],
@@ -74,10 +74,6 @@ BK.topic({
     {
       t: "**At-least-once** và dedup ở nhiều tầng, không hứa exactly-once.",
       why: "Worker gửi xong nhưng chết trước khi ghi trạng thái thì tin được gửi lại. Gửi qua nhà cung cấp ngoài không có transaction chung với DB của bạn.",
-    },
-    {
-      t: "**Mỗi tin có TTL**, hết hạn thì bỏ.",
-      why: "FCM giữ tin cho thiết bị offline tối đa 28 ngày, mặc định bốn tuần; TTL 0 nghĩa là không lưu, gửi một lần (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan).",
     },
     {
       t: "**Giới hạn tốc độ theo người nhận** để không spam.",

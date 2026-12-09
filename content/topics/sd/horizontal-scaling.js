@@ -125,7 +125,7 @@ BK.topic({
     },
     {
       t: "**Instance chết bất cứ lúc nào** — thiết kế để mất một instance không mất dữ liệu.",
-      why: "Twelve-Factor coi bộ nhớ và đĩa của process chỉ là cache ngắn hạn cho một thao tác (https://12factor.net/processes). Autoscaling, deploy và lỗi phần cứng đều huỷ instance.",
+      why: "Autoscaling, deploy và lỗi phần cứng đều huỷ instance, nên bộ nhớ và đĩa của process chỉ là cache ngắn hạn (https://12factor.net/processes).",
     },
   ],
   tips: [

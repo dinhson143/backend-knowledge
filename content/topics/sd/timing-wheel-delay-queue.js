@@ -20,6 +20,11 @@ BK.topic({
       caption: "Bốn bước của hierarchical timing wheel: timer 250 ms vào ô 240–260 ms của tầng 2, ô đó chờ trong DelayQueue, tới 240 ms timer được chèn lại xuống tầng 1.",
       source: "https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java",
     },
+    {
+      src: "content/svg/timing-wheel-delay-queue-redis.svg",
+      caption: "Delay queue trên Redis theo bốn bước: hẹn bằng `ZADD`, hai poller cùng thấy job tới hạn, chỉ bên `ZREM` được trả 1 nhận việc, rồi Lua script chuyển job sang hàng đợi việc.",
+      source: "https://redis.io/docs/latest/commands/zrem/",
+    },
   ],
   sections: [
     {
@@ -158,10 +163,6 @@ BK.topic({
     {
       t: "**Timer trong RAM chỉ hợp cho việc chết cùng process** như timeout request, retry ngắn, heartbeat.",
       why: "Hẹn huỷ đơn sau 30 phút mà để trong RAM thì deploy là mất. Việc nghiệp vụ cần delay queue bền hoặc scheduler bền như ở Job Scheduling & Delayed Jobs.",
-    },
-    {
-      t: "**SQS delay tối đa 15 phút** — hẹn xa hơn thì cần kho bền khác hoặc scheduler.",
-      why: "Delay queue của SQS ẩn message tới hết thời gian hoãn, trần 15 phút (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html).",
     },
     {
       t: "**Plugin delayed message của RabbitMQ không hợp với khối lượng lớn**, và đã ngừng được bảo trì.",

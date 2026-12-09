@@ -132,7 +132,7 @@ BK.topic({
     },
     {
       t: "**Replay cần event time** — window theo processing time cho số khác mỗi lần chạy lại.",
-      why: "Replay dồn ba ngày event vào vài giờ: window theo đồng hồ máy gom chúng sai chỗ, còn window theo timestamp trong event thì gom như lần đầu. Watermark xem Apache Flink Deep Dive.",
+      why: "Replay dồn ba ngày event vào vài giờ nên window theo đồng hồ máy gom sai chỗ. Event time, watermark và lateness xem Windowing & Stream Join.",
     },
     {
       t: "**Lookup bảng đang sống** — replay join với giá trị hiện tại nên không lặp lại được kết quả cũ.",

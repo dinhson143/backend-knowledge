@@ -85,7 +85,7 @@ BK.topic({
       points: [
         {
           t: "**Reserved cả số lẫn tên** — xoá field mà chỉ giữ số thì JSON và TextFormat vẫn có thể vỡ.",
-          why: "Protobuf khuyên reserve tên để JSON và TextFormat của message vẫn parse được; một câu `reserved` không được trộn số với tên (https://protobuf.dev/programming-guides/proto3/). Buf có `FIELD_NO_DELETE_UNLESS_NUMBER_RESERVED` và `FIELD_NO_DELETE_UNLESS_NAME_RESERVED`. Vì sao dùng lại số làm hỏng dữ liệu: xem Tương thích schema & dataflow.",
+          why: "Protobuf khuyên reserve tên để JSON và TextFormat vẫn parse được; một câu `reserved` không được trộn số với tên (https://protobuf.dev/programming-guides/proto3/). Buf có `FIELD_NO_DELETE_UNLESS_NUMBER_RESERVED` và `FIELD_NO_DELETE_UNLESS_NAME_RESERVED`. Vì sao dùng lại số làm hỏng dữ liệu: xem Tương thích schema & dataflow.",
         },
         {
           t: "**Mức `FILE` cấm xoá field hẳn**, kể cả đã `reserved`; đánh dấu `deprecated` thay vì xoá.",
@@ -109,7 +109,7 @@ BK.topic({
         },
         {
           t: "**Dùng enum thay `bool`** khi trạng thái có thể có thêm giá trị sau này.",
-          why: "Protobuf khuyên dùng enum ngay cả khi lúc đầu chỉ có hai giá trị, vì đổi kiểu field về sau khó rollout an toàn (https://protobuf.dev/best-practices/dos-donts/). AIP-180 cấm hẳn đổi kiểu field.",
+          why: "Protobuf khuyên dùng enum ngay cả khi lúc đầu chỉ có hai giá trị, vì đổi kiểu field về sau khó rollout an toàn (https://protobuf.dev/best-practices/dos-donts/).",
         },
       ],
     },

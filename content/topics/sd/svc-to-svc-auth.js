@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["mTLS với X.509-SVID", "Workload giữ private key của chứng chỉ ngắn hạn", "Workload API cấp và xoay tự động", "Không"],
-        why: "SVID là giấy tờ danh tính SPIFFE cấp cho workload. X.509-SVID chứa đúng một SPIFFE ID ở URI SAN; validator gặp nhiều URI SAN phải từ chối (https://github.com/spiffe/spiffe/blob/main/standards/X509-SVID.md). Workload không cần deploy kèm secret nào để gọi Workload API (https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/).",
+        why: "X.509-SVID chứa đúng một SPIFFE ID ở URI SAN; validator gặp nhiều URI SAN phải từ chối (https://github.com/spiffe/spiffe/blob/main/standards/X509-SVID.md). Workload không cần deploy kèm secret nào để gọi Workload API (https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/).",
       },
       {
         cells: ["Token exchange (RFC 8693)", "Service đang gọi và user gốc", "Token mới đổi tại STS cho từng service đích", "Có: `sub` là user, `act` là service"],
@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**SPIFFE ID** (tên chuẩn của workload) có dạng `spiffe://<trust domain>/<path>`; SPIRE chỉ cấp SVID sau khi xác minh node và workload.",
-      why: "SVID (SPIFFE Verifiable Identity Document) là chứng chỉ X.509 hoặc JWT mang SPIFFE ID; SPIRE là bản cài đặt cấp SVID. Bước xác minh (attestation): agent hỏi kernel hoặc kubelet xem process đang gọi là ai, rồi so selector (UID, namespace, service account) với registration entry (https://spiffe.io/docs/latest/spire-about/spire-concepts/). Danh tính suy từ nơi workload chạy, nên không phải deploy kèm secret dài hạn nào.",
+      why: "SVID (SPIFFE Verifiable Identity Document) là chứng chỉ X.509 hoặc JWT mang SPIFFE ID; SPIRE là bản cài đặt cấp SVID. Bước xác minh (attestation): agent hỏi kernel hoặc kubelet xem process đang gọi là ai, rồi so selector (UID, namespace, service account) với registration entry (https://spiffe.io/docs/latest/spire-about/spire-concepts/). Danh tính suy từ nơi workload chạy chứ không từ secret được deploy kèm.",
     },
     {
       t: "**Ưu tiên X.509-SVID hơn JWT-SVID**; chỉ dùng JWT-SVID khi có proxy L7 hoặc LB chen giữa hai workload.",

@@ -73,10 +73,6 @@ BK.topic({
             cells: ["Quadtree", "Chia bản đồ thành ô nhiều cấp, ô dày đặc chia nhỏ hơn."],
             why: "Chỉ chia khi vượt ngưỡng điểm, nên mỗi lá chứa số điểm tương đương dù thành phố dày, nông thôn thưa.",
           },
-          {
-            cells: ["Saga", "Chuỗi giao dịch cục bộ kèm bước bù, theo choreography hoặc orchestration."],
-            why: "Xem Bản đồ Multi-step Processes.",
-          },
         ],
       },
     },

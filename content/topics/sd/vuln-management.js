@@ -20,6 +20,11 @@ BK.topic({
       caption: "Vòng đời một lỗ hổng từ mọi nguồn vào một hàng đợi, gán owner, đặt hạn theo policy, khắc phục rồi xác minh mới đóng.",
       source: "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
     },
+    {
+      src: "content/svg/vuln-management-disclosure.svg",
+      caption: "Công bố có phối hợp: xác nhận và triage, sửa trong draft advisory riêng tư, xin CVE ID, rồi phát hành bản vá trước khi công bố advisory.",
+      source: "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories",
+    },
   ],
   sections: [
     {
@@ -59,7 +64,7 @@ BK.topic({
           },
           {
             cells: ["Hạn gấp nhất", "Vài ngày cho lỗi đang bị khai thác trên asset phơi ra Internet."],
-            why: "BOD 26-04 đặt hạn khắc phục theo tổ hợp bốn yếu tố và cho hoãn lỗ hổng rủi ro thấp. Bản tin CISA ghi nó hài hoà lại BOD 19-02 và BOD 22-01 (https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a).",
+            why: "BOD 26-04 cho hoãn lỗ hổng rủi ro thấp; bản tin CISA ghi nó hài hoà lại BOD 19-02 và BOD 22-01 (https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a).",
           },
           {
             cells: ["Đồng hồ chạy từ lúc nào", "Từ lúc lỗ hổng được biết, không phải lúc ticket được nhận."],
@@ -111,11 +116,7 @@ BK.topic({
         },
         {
           t: "**Disclosure policy có phạm vi, safe harbor và mốc phản hồi**, và cam kết không kiện người báo thiện chí.",
-          why: "OWASP gợi ý nêu hệ thống trong phạm vi, safe harbor cho kiểm thử thiện chí và mốc phản hồi đầu, triage (https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html). Nội dung pháp lý cần luật sư duyệt.",
-        },
-        {
-          t: "**Bug bounty chỉ thêm sau khi quy trình disclosure đã chạy ổn**.",
-          why: "OWASP nói bounty tốn kém và nặng việc, chỉ nên dùng khi tổ chức đã có quy trình disclosure trưởng thành (https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html).",
+          why: "OWASP gợi ý nêu hệ thống trong phạm vi, safe harbor cho kiểm thử thiện chí và mốc phản hồi đầu, triage (https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html). Nội dung pháp lý cần luật sư duyệt. Khi nào thêm bug bounty: xem DAST, Pentest & Bug Bounty.",
         },
       ],
     },

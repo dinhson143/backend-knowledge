@@ -101,7 +101,7 @@ BK.topic({
         },
         {
           t: "**Dọn bản sao dẫn xuất** — cache, search index, warehouse, file export đều nhận event và xoá.",
-          why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Search index còn doc đã xoá trên đĩa tới khi merge (https://www.elastic.co/guide/en/elasticsearch/reference/8.15/indices-forcemerge.html).",
+          why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Search index còn doc đã xoá trên đĩa tới khi segment merge.",
         },
         {
           t: "**Báo processor và bên nhận** — gọi API xoá của vendor xử lý dữ liệu thay bạn: email, analytics, CRM.",
@@ -174,7 +174,7 @@ BK.topic({
     },
     {
       t: "**Hạn giữ trừ độ trễ xoá** — TTL và lifecycle xoá muộn hơn hạn vài giờ tới vài ngày.",
-      why: "DynamoDB TTL xoá trong vài ngày (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/howitworks-ttl.html), CloudWatch Logs tới 72 giờ (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html). Cam kết 30 ngày thì đặt hạn ngắn hơn, và lọc bản ghi hết hạn khi đọc.",
+      why: "Cam kết 30 ngày thì đặt hạn ngắn hơn và lọc bản ghi hết hạn khi đọc; độ trễ từng kho nằm ở bảng Retention.",
     },
     {
       t: "**Crypto-shredding không thay danh mục** — bản đã giải mã trong cache, index, warehouse không biến mất khi xoá key.",

@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Tìm pivotal event và vùng** — chọn vài event then chốt, khoanh các vùng làm ứng viên bounded context.",
-          why: "Pivotal event là vài event quan trọng nhất trong luồng, như \"Order Placed\", \"Order Shipped\". Từ Big Picture ta thấy emerging bounded context: dấu hiệu đầu tiên để bắt đầu thiết kế sâu (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet).",
+          why: "Pivotal event là vài event quan trọng nhất trong luồng, như \"Order Placed\", \"Order Shipped\". Từ Big Picture ta thấy emerging bounded context: dấu hiệu đầu tiên để bắt đầu thiết kế sâu (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra: trước và sau một pivotal event thường là việc của nhóm người khác, nên ranh giới ứng viên hay nằm quanh đó.",
         },
       ],
     },
@@ -112,10 +112,6 @@ BK.topic({
     {
       t: "**Cùng một từ, hai nghĩa** — dấu hiệu mạnh rằng hai vùng thuộc hai bounded context.",
       why: "Bounded context là phạm vi mà một model và thuật ngữ có nghĩa nhất quán (https://martinfowler.com/bliki/BoundedContext.html). Trên tường, xung đột ngôn ngữ hiện thành hotspot hoặc event trông trùng mà nghĩa khác. Ghi lại nghĩa của từng vùng thay vì ép một nghĩa chung.",
-    },
-    {
-      t: "**Pivotal event chia giai đoạn** — ranh giới ứng viên thường nằm quanh các event này.",
-      why: "Suy ra từ định nghĩa pivotal event: trước và sau một mốc như \"Order Placed\" thường là việc của nhóm người khác, nên đáng xét làm ranh giới.",
     },
     {
       t: "**Swimlane** — chia luồng thành làn ngang theo actor hoặc phòng ban cho dễ đọc.",

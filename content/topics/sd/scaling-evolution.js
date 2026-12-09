@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Load balancer và nhiều app server** — khi một app server quá tải hoặc cần deploy không downtime.",
-          why: "Load balancer chỉ gửi request tới target khỏe; ALB bắt buộc bật ít nhất hai AZ (https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html). App phải stateless, session ra Redis hoặc database. Xem Horizontal Scaling & Stateless Service.",
+          why: "Load balancer chỉ gửi request tới target khỏe (https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html). App phải stateless, session ra Redis hoặc database. Xem Horizontal Scaling & Stateless Service.",
         },
         {
           t: "**Cache và CDN** — khi phần lớn tải là đọc lặp lại cùng dữ liệu.",
@@ -45,11 +45,11 @@ BK.topic({
         },
         {
           t: "**Read replica** — khi đọc trúng database vẫn vượt sức một instance.",
-          why: "RDS copy thay đổi sang replica bất đồng bộ, replica chỉ nhận kết nối đọc và có thể trả dữ liệu cũ. RDS không tự thêm bớt replica theo tải (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html). Xem Scaling Reads.",
+          why: "Replica chỉ nhận kết nối đọc, và RDS không tự thêm bớt replica theo tải (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html). Xem Scaling Reads.",
         },
         {
           t: "**Sharding** — khi ghi vượt sức một primary.",
-          why: "Database quan hệ như RDS chỉ có một primary ghi, nên đó là SPOF của đường ghi và khó scale (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html). Chia dữ liệu theo key ra nhiều primary. Xem Sharding & Partitioning.",
+          why: "Database quan hệ chỉ có một primary nhận ghi, nên thêm replica không giúp (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html). Chia dữ liệu theo key ra nhiều primary. Xem Sharding & Partitioning.",
         },
         {
           t: "**Nhiều region** — khi cần sống sót mất cả region hoặc user ở xa cần latency thấp.",

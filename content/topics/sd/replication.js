@@ -138,7 +138,7 @@ BK.topic({
         },
         {
           t: "**Chuyển client sang leader mới** — đổi địa chỉ ghi để client gửi ghi tới leader mới.",
-          why: "Nếu leader cũ chưa chết hẳn mà vẫn nhận ghi từ client cũ thì có hai leader cùng lúc (split brain).",
+          why: "Leader cũ chưa chết hẳn mà client cũ vẫn ghi vào thì thành split brain, mục ngay sau.",
         },
       ],
     },
@@ -164,7 +164,7 @@ BK.topic({
       points: [
         {
           t: "**Quorum R + W > N** — mỗi key có N bản sao; ghi cần W node xác nhận, đọc hỏi R node.",
-          why: "R + W > N nghĩa là tập node đọc và tập node ghi luôn giao nhau ít nhất một node, nên lần đọc chạm ít nhất một bản có ghi mới nhất. Áp dụng cho kiểu leaderless.",
+          why: "R + W > N nghĩa là tập node đọc và tập node ghi luôn giao nhau ít nhất một node, nên lần đọc chạm ít nhất một bản có ghi mới nhất.",
         },
         {
           t: "**Sloppy quorum** — Dynamo ghi vào N node khoẻ đầu tiên, không nhất thiết N node \"đúng\".",
@@ -198,7 +198,7 @@ BK.topic({
       points: [
         {
           t: "**Thay đổi sai cũng được replicate** — lệnh `DELETE` nhầm hay migration hỏng đến mọi bản sao trong vài trăm mili giây.",
-          why: "Replication sao chép **mọi** thay đổi, kể cả thay đổi sai, nên nó bảo vệ khỏi hỏng máy chứ không khỏi hỏng dữ liệu. Muốn quay về trạng thái trước sự cố cần backup kèm WAL archive (point-in-time recovery).",
+          why: "Replication bảo vệ khỏi hỏng máy chứ không khỏi hỏng dữ liệu. Muốn quay về trạng thái trước sự cố cần backup kèm WAL archive (point-in-time recovery).",
         },
       ],
     },

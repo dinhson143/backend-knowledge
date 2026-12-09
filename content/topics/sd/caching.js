@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đặt cache đúng chỗ, chọn cách ghi, xử lý hot key và stampede",
   needs: ["core-db", "numbers"],
   tldr: {
-    t: "Cache đặt ở **4 chỗ**: client, CDN, in-process, Redis. Chọn cách ghi, cách xoá, và biết xử lý **3 sự cố**: hot key, consistency, stampede.",
+    t: "Cache đặt ở **4 chỗ**: client, CDN, in-process, Redis. Chọn cách ghi, cách xoá, và biết xử lý sự cố: **stampede**, hot key, cache lệch DB, penetration.",
     why: "Cache là bản sao có hạn của DB. Bản sao lệch, hết hạn hay bị dồn tải thì DB lãnh hậu quả.",
   },
   story: {
@@ -58,7 +58,8 @@ BK.topic({
             why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
           },
           {
-            cells: ["Hot key", "Một key nằm trên một node, thêm node không giúp.", "Key salting (`key#0..N`): mỗi bản nằm một node."],
+            cells: ["Hot key", "Một key nằm trên một node, thêm node không giúp.", "Đọc nóng: local cache TTL ngắn; ghi nóng: tách key `key#0..N`."],
+            why: "Bản sao trong RAM của app làm node chủ chỉ nhận lượt miss. Tách key rải ghi ra N node, đổi lại mỗi lần đọc phải gộp N key. Xem Hot Key & Data Skew.",
           },
           {
             cells: ["Consistency", "Cache lệch DB sau khi ghi.", "Update DB xong thì xoá cache; TTL ngắn làm lưới an toàn."],
@@ -135,7 +136,7 @@ BK.topic({
     ],
     [
       "Xử lý hot key thế nào?",
-      "Key salting (`key#0..N`) rải ra nhiều node, thêm cache in-process, rate limit.",
+      "Đọc nóng: cache in-process TTL ngắn. Ghi nóng: tách key `key#0..N` ra nhiều node, đọc thì gộp lại.",
     ],
   ],
 });
