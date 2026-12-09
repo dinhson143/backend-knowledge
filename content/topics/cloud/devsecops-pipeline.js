@@ -51,7 +51,7 @@ BK.topic({
           },
           {
             cells: ["Release production", "Snapshot DB, chạy migration, rolling update, smoke test", "Mất dữ liệu khi migration lỗi"],
-            why: "Snapshot thủ công là điểm khôi phục khi migration làm hỏng dữ liệu, vì rollback code không hoàn tác dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html). Migration chạy bằng Job riêng trước rollout, xem `k8s-operations`; tương thích ngược kiểu expand/contract, xem `deployment-safety`.",
+            why: "Snapshot thủ công là điểm khôi phục khi migration làm hỏng dữ liệu, vì rollback code không hoàn tác dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html). Migration chạy bằng Job riêng trước rollout: xem Chạy ổn định trên Kubernetes. Tương thích ngược kiểu expand/contract: xem Zero-downtime Deployment.",
           },
         ],
       },

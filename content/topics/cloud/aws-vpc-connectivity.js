@@ -96,7 +96,7 @@ BK.topic({
   tips: [
     {
       t: "Trả lời theo thứ tự: chỉ cần một service thì PrivateLink; vài VPC thì peering; nhiều VPC hoặc có on-prem thì Transit Gateway.",
-      why: "Kiến trúc thật thường trộn cả ba: PrivateLink cho API client-server, peering cho cặp cần băng thông cao, TGW gom kết nối VPC và hybrid ở quy mô lớn. Tham chiếu security group chéo VPC đã nói ở topic khác. Xem Security Group & Network ACL.",
+      why: "Kiến trúc thật thường trộn cả ba: PrivateLink cho API client-server, peering cho cặp cần băng thông cao, TGW gom kết nối VPC và hybrid ở quy mô lớn. Tham chiếu security group chéo VPC: xem Security Group & Network ACL.",
     },
   ],
   cards: [

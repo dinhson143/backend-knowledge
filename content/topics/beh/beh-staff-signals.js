@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Proactivity", "Thay đổi tác động cả team, thường từ ba người.", "Thay đổi tác động cả tổ chức, thường từ hai team."],
-        why: "Cả hai mức đều theo Tech Interview Handbook. Bảng junior so với senior: Tín hiệu senior.",
+        why: "Cả hai mức đều theo Tech Interview Handbook. Bảng junior so với senior: xem Tín hiệu senior.",
       },
       ["Việc mơ hồ", "Đồng thuận stakeholder trong team hoặc tổ chức.", "Đồng thuận stakeholder trong tổ chức, thường từ hai team."],
       ["Conflict", "Bất đồng với vài đồng nghiệp hoặc lead về hướng dự án.", "Bất đồng với từ hai team về hướng một dự án lớn."],
@@ -88,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Debrief hoặc hiring committee** — feedback của mọi vòng được gom lại và bàn chung.",
-          why: "Tech Interview Handbook viết quyết định của một interviewer chưa phải cuối cùng; sau khi gom đủ feedback, các interviewer bàn điểm mạnh và lo ngại với một “debrief committee”. Thang điểm và việc họp khi các vòng lệch nhau: Quy trình & rubric phỏng vấn.",
+          why: "Tech Interview Handbook viết quyết định của một interviewer chưa phải cuối cùng; sau khi gom đủ feedback, các interviewer bàn điểm mạnh và lo ngại với một “debrief committee”. Thang điểm và việc họp khi các vòng lệch nhau: xem Quy trình & rubric phỏng vấn.",
         },
         {
           t: "**Chốt kết quả và cấp** — theo cách hiểu của site: tuyển đúng cấp, tuyển cấp thấp hơn, hoặc không tuyển.",

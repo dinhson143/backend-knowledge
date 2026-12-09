@@ -48,7 +48,7 @@ BK.topic({
         rows: [
           {
             cells: ["Scope", "Dự án nhiều team, yêu cầu chưa rõ, nói ngay vai trò của bạn."],
-            why: "Handbook khuyên chọn dự án có độ phức tạp về lãnh đạo (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Cách kể kiến trúc dự án: `beh-project-deep-dive`.",
+            why: "Handbook khuyên chọn dự án có độ phức tạp về lãnh đạo (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/). Cách kể kiến trúc dự án: xem Kể sâu về dự án.",
           },
           {
             cells: ["Ảnh hưởng", "Nói kết quả kinh doanh hoặc người dùng ngay câu đầu, rồi kể cách làm."],

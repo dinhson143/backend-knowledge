@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Hợp cho", "Cách ly mạnh, multi-tenant không tin nhau", "Đóng gói service, mật độ cao"],
-            why: "Thường kết hợp: Fargate cho mỗi task/pod một micro-VM để hai khách hàng không chung kernel (xem `ecs`, `eks`).",
+            why: "Thường kết hợp: Fargate cho mỗi task/pod một micro-VM để hai khách hàng không chung kernel; xem ECS chuyên sâu, EKS chuyên sâu.",
           },
         ],
       },
@@ -50,11 +50,11 @@ BK.topic({
         rows: [
           {
             cells: ["PID", "Số hiệu process", "App thấy mình là PID 1"],
-            why: "PID 1 phải nhận `SIGTERM` và dọn process con. App không xử lý tín hiệu thì bị kill cứng sau timeout (xem `dockerfile`).",
+            why: "PID 1 phải nhận `SIGTERM` và dọn process con. App không xử lý tín hiệu thì bị kill cứng sau timeout; xem Dockerfile & Build Cache.",
           },
           {
             cells: ["Network", "Card mạng, IP, port, route", "`localhost` trong container khác host"],
-            why: "Nghe `127.0.0.1:8080` thì host không gọi được; phải nghe `0.0.0.0` và map port. Container trong một Pod **chung** network namespace nên gọi nhau qua `localhost` (xem `k8s-core`). Network driver và publish port xem Mạng container trên Docker.",
+            why: "Nghe `127.0.0.1:8080` thì host không gọi được; phải nghe `0.0.0.0` và map port. Container trong một Pod **chung** network namespace nên gọi nhau qua `localhost`; xem Kubernetes căn bản. Network driver và publish port xem Mạng container trên Docker.",
           },
           {
             cells: ["Mount", "Điểm mount, cây thư mục", "Filesystem của image làm `/`"],
@@ -68,7 +68,7 @@ BK.topic({
           },
           {
             cells: ["User", "UID/GID", "root trong có thể là user thường ngoài"],
-            why: "Thoát container cũng chỉ có quyền user thường. Docker **không bật mặc định** (https://docs.docker.com/engine/security/), nên vẫn chạy app bằng user không phải root.",
+            why: "Thoát container cũng chỉ có quyền user thường. Docker không bật user namespace mặc định (https://docs.docker.com/engine/security/), nên vẫn chạy app bằng user không phải root.",
           },
           {
             cells: ["Cgroup, Time", "Gốc cgroup; đồng hồ boot/monotonic", "Không thấy cgroup của host"],
@@ -85,7 +85,7 @@ BK.topic({
           why: "Theo tài liệu cgroup v2, chạm trần mà không giảm được thì OOM killer chạy (https://docs.kernel.org/admin-guide/cgroup-v2.html); vượt `memory.high` chỉ bị throttle. Ví dụ của Kubernetes cho thấy `exitCode: 137` và kubelet restart liên tục (https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/).",
         },
         {
-          t: "CPU: `cpu.max` dạng `$MAX $PERIOD` (mặc định 100 ms). Hết quota thì bị **throttle** tới chu kỳ sau, **không bị kill**.",
+          t: "**CPU**: `cpu.max` dạng `$MAX $PERIOD` (mặc định 100 ms). Hết quota thì bị **throttle** tới chu kỳ sau, **không bị kill**.",
           why: "Hệ quả: p99 tăng vọt dù CPU trung bình thấp. `cpu.weight` (mặc định 100) chỉ chia tỉ lệ khi tranh nhau, không phải trần.",
         },
         {
@@ -103,10 +103,10 @@ BK.topic({
       points: [
         {
           t: "**Image = layer chỉ đọc + config** (lệnh chạy, env, user). Mỗi layer là một changeset so với layer dưới.",
-          why: "Theo OCI image spec, config quyết định thứ tự layer (https://github.com/opencontainers/image-spec/blob/main/spec.md). Mỗi `RUN`/`COPY` tạo một layer, nên thứ tự lệnh quyết định build cache (xem `dockerfile`).",
+          why: "Theo OCI image spec, config quyết định thứ tự layer (https://github.com/opencontainers/image-spec/blob/main/spec.md). Mỗi `RUN`/`COPY` tạo một layer, nên thứ tự lệnh quyết định build cache; xem Dockerfile & Build Cache.",
         },
         {
-          t: "**Định danh bằng digest** (`sha256:…`): hai image chung base thì layer base chỉ lưu, chỉ tải **một lần**.",
+          t: "**Định danh bằng digest** (`sha256:…`): hai image chung base thì layer base chỉ lưu và tải **một lần**.",
           why: "Digest là hash nội dung, tải về tự kiểm được (https://github.com/opencontainers/image-spec/blob/main/descriptor.md). Tag như `node:22` trỏ được sang nội dung khác bất cứ lúc nào.",
         },
         {
@@ -145,7 +145,7 @@ BK.topic({
         },
         {
           t: "Lớp phòng thủ: user không phải root, bỏ capability thừa, seccomp/AppArmor, filesystem chỉ đọc; multi-tenant thì dùng micro-VM hoặc sandbox.",
-          why: "Không lớp nào biến container thành VM, nên code không tin cậy cần micro-VM (Firecracker, Fargate) hoặc sandbox kernel ở user space như gVisor. Cấu hình cụ thể trên Kubernetes xem `k8s-security`.",
+          why: "Không lớp nào biến container thành VM, nên code không tin cậy cần micro-VM (Firecracker, Fargate) hoặc sandbox kernel ở user space như gVisor. Cấu hình cụ thể trên Kubernetes: xem Kubernetes Security.",
         },
       ],
     },

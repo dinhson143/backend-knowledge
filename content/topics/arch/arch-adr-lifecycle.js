@@ -88,7 +88,7 @@ BK.topic({
             why: "Định nghĩa bốn vòng lấy từ FAQ của Thoughtworks Technology Radar (https://www.thoughtworks.com/radar/faq).",
           },
           {
-            cells: ["Trial", "Sẵn sàng dùng nhưng chưa được chứng minh bằng Adopt.", "ADR thử ở một service, ghi tiêu chí để lên Adopt."],
+            cells: ["Trial", "Sẵn sàng dùng nhưng chưa được kiểm chứng kỹ như Adopt.", "ADR thử ở một service, ghi tiêu chí để lên Adopt."],
             why: "Tiêu chí lên vòng nên là phép đo, ví dụ p99 hoặc số sự cố sau một quý; cột này là cách áp dụng, không phải quy định của Thoughtworks.",
           },
           {
@@ -125,7 +125,7 @@ BK.topic({
         },
         {
           t: "**ADR không có Confirmation** thì code lệch dần mà không ai biết.",
-          why: "MADR ghi mục Confirmation tuy tuỳ chọn nhưng có trong nhiều ADR (https://adr.github.io/madr/). Một test như ví dụ trên chặn ADR accepted thiếu mục này ngay trong CI.",
+          why: "Trong MADR, Confirmation là mục tuỳ chọn nên dễ bị bỏ qua (https://adr.github.io/madr/). Test ở ví dụ trên chặn ADR accepted thiếu mục này ngay trong CI.",
         },
       ],
     },
