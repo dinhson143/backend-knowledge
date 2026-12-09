@@ -89,7 +89,7 @@ BK.topic({
       points: [
         {
           t: "Spanner là hệ đầu tiên chia dữ liệu toàn cầu mà vẫn có **externally-consistent** distributed transaction.",
-          why: "Nguồn: https://research.google/pubs/spanner-googles-globally-distributed-database-2/. External consistency: transaction commit sau thì có timestamp lớn hơn, khớp thời gian thật như strict serializable.",
+          why: "External consistency: transaction commit sau thì có timestamp lớn hơn, khớp thời gian thật như strict serializable (https://research.google/pubs/spanner-googles-globally-distributed-database-2/).",
         },
         {
           t: "Mỗi shard là một nhóm Paxos; coordinator của 2PC cũng được nhân bản bằng Paxos, nên coordinator chết không làm kẹt.",

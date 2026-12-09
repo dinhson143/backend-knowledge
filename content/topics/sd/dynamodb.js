@@ -142,7 +142,7 @@ BK.topic({
         },
         {
           t: "**DynamoDB Streams** ghi mỗi thay đổi item, giữ 24 giờ, đúng thứ tự trong từng item.",
-          why: "Nguồn: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html. Dùng làm CDC cho search index, cache, analytics. Thứ tự chỉ giữ theo item; record của một transaction có thể xen với transaction khác.",
+          why: "Dùng làm CDC cho search index, cache, analytics (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). Thứ tự chỉ giữ theo item; record của một transaction có thể xen với transaction khác.",
         },
       ],
     },

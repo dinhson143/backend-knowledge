@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Chỉ k-sorted giữa các máy** — lệch đồng hồ 20ms thì id máy chạy nhanh lớn hơn dù sinh sau. Snowflake hứa k-sorted trong 1 giây.",
-      why: "Nguồn: https://github.com/twitter-archive/snowflake/tree/snowflake-2010. Đừng dùng id để suy ra sự kiện nào trước xuyên máy; cần một partition Kafka, một sequence hoặc đồng hồ logic.",
+      why: "Đừng dùng id để suy ra sự kiện nào trước xuyên máy; cần một partition Kafka, một sequence hoặc đồng hồ logic (https://github.com/twitter-archive/snowflake/tree/snowflake-2010).",
     },
     {
       t: "**Nhúng shard vào id** — vài bit cho shard id, nhìn id là biết dòng ở shard nào.",

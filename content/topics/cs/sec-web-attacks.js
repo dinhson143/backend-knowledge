@@ -54,7 +54,7 @@ BK.topic({
     "**CSP và cookie `HttpOnly`** chỉ là lớp phụ cho XSS: giảm thiệt hại, không sửa gốc (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
     {
       t: "**SSRF**: ưu tiên allowlist; buộc dùng denylist thì chặn loopback, dải private, link-local gồm metadata `169.254.169.254`.",
-      why: "Nguồn: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html. Allowlist tên miền không chặn được **DNS rebinding**. Resolve, kiểm IP, rồi kết nối đúng IP đã kiểm; tắt redirect tự động.",
+      why: "Allowlist tên miền không chặn được **DNS rebinding** (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Resolve, kiểm IP, rồi kết nối đúng IP đã kiểm; tắt redirect tự động.",
     },
     {
       t: "**Deserialization**: `pickle.loads` có thể **chạy code tuỳ ý** khi unpickle. Dữ liệu từ ngoài dùng JSON; cần pickle thì ký bằng HMAC.",

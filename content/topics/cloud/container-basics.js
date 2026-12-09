@@ -132,7 +132,7 @@ BK.topic({
         },
         {
           t: "**Kubernetes không cần Docker**: kubelet gọi runtime (containerd, CRI-O) qua **CRI**, một giao thức gRPC.",
-          why: "Nguồn: https://kubernetes.io/docs/concepts/containers/cri/. Image build bằng Docker vẫn chạy vì là image OCI.",
+          why: "Image build bằng Docker vẫn chạy vì là image OCI (https://kubernetes.io/docs/concepts/containers/cri/).",
         },
       ],
     },
@@ -141,7 +141,7 @@ BK.topic({
       points: [
         {
           t: "Root trong container **bớt quyền hơn** root thật (Docker bỏ capability thừa), nhưng vẫn là UID 0 trên kernel chung nếu thiếu user namespace.",
-          why: "Nguồn: https://docs.docker.com/engine/security/. Lỗ hổng kernel hay mount sai (`/var/run/docker.sock`, `--privileged`) vẫn biến nó thành root trên host.",
+          why: "Lỗ hổng kernel hay mount sai (`/var/run/docker.sock`, `--privileged`) vẫn biến nó thành root trên host (https://docs.docker.com/engine/security/).",
         },
         {
           t: "Lớp phòng thủ: user không phải root, bỏ capability thừa, seccomp/AppArmor, filesystem chỉ đọc; multi-tenant thì dùng micro-VM hoặc sandbox.",

@@ -41,11 +41,11 @@ BK.topic({
   points: [
     {
       t: "**Event history và replay** — engine ghi mỗi lệnh (gọi activity, đặt timer) thành event bền; worker crash thì replay code theo history.",
-      why: "Nguồn: https://docs.temporal.io/encyclopedia/event-history. Chỉ lưu **kết quả** từng bước. Gặp activity đã có kết quả thì trả luôn, nên code chạy tới đúng chỗ chưa xong.",
+      why: "Chỉ lưu **kết quả** từng bước (https://docs.temporal.io/encyclopedia/event-history). Gặp activity đã có kết quả thì trả luôn, nên code chạy tới đúng chỗ chưa xong.",
     },
     {
       t: "**Determinism** — không đọc giờ hệ thống, không `random()`, không I/O trực tiếp; lệch history thì Temporal báo lỗi.",
-      why: "Nguồn: https://docs.temporal.io/workflow-definition. `if (now() > deadline)` có thể rẽ nhánh khác khi replay. API thời gian của SDK ghi giá trị vào history và trả lại đúng giá trị đó. Lỗi non-determinism của Temporal và ví dụ: xem Temporal Deep Dive.",
+      why: "`if (now() > deadline)` có thể rẽ nhánh khác khi replay (https://docs.temporal.io/workflow-definition). API thời gian của SDK ghi giá trị vào history và trả lại đúng giá trị đó. Lỗi non-determinism của Temporal và ví dụ: xem Temporal Deep Dive.",
     },
     {
       t: "**Activity phải idempotent** — vì activity có side effect và có thể bị chạy lại nhiều lần.",
@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Đổi code và history dài** — code mới phải versioning; history dài thì **Continue-As-New**: cùng Workflow Id, history mới.",
-      why: "Nguồn: https://docs.temporal.io/workflow-execution/continue-as-new. Thêm một activity vào giữa làm workflow cũ replay lệch history. Cách versioning và giới hạn số event: xem Temporal Deep Dive.",
+      why: "Thêm một activity vào giữa làm workflow cũ replay lệch history (https://docs.temporal.io/workflow-execution/continue-as-new). Cách versioning và giới hạn số event: xem Temporal Deep Dive.",
     },
     {
       t: "**Saga trên workflow** — compensation là `try/catch`: giữ hàng lỗi thì gọi activity hoàn tiền.",
