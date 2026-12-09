@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Distributed lock + fencing", "Lock có TTL, kèm token tăng dần", "Tài nguyên nằm ngoài một DB", "Thêm hệ thống, TTL hết giữa chừng"],
-        why: "TTL có thể hết khi process vẫn chạy; fencing token cho tài nguyên từ chối người giữ lock cũ (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Xem Distributed Lock.",
+        why: "TTL có thể hết khi process vẫn chạy. Token do lock service có đồng thuận cấp (ZooKeeper, etcd), và storage phải kiểm token để từ chối người giữ lock cũ (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Xem bài Distributed Lock.",
       },
       {
         cells: ["Serialize qua queue", "Mọi ghi của một key vào một partition", "Một key cực nóng, chấp nhận async", "Trễ, partition đó thành cổ chai"],

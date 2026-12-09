@@ -49,7 +49,7 @@ BK.sim({
           note: "A lấy lock và nhận **token 33**.",
           msgs: [["A", "redis", "acquire"], ["redis", "A", "OK token=33", "ok"]],
           set: { A: "lock · token 33", redis: "owner=A · token 33" },
-          detail: "Token tăng 1 mỗi lần cấp lock, nhưng Redis không tự có: phải `INCR lock_token` trong cùng script Lua lấy lock. Hoặc dùng ZooKeeper (`zxid`), etcd (revision).",
+          detail: "Token phải tăng ngặt mỗi lần cấp lock và đến từ lock service có consensus: ZooKeeper (`zxid` hoặc version của znode), etcd (revision của key). Redis không tự có: giá trị ngẫu nhiên của Redlock không tăng dần nên không làm fencing token được, còn bộ đếm `INCR` trên một node Redis mất khi node đó hỏng (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
         },
         {
           note: "A bị **GC pause 11s**.",
@@ -73,7 +73,7 @@ BK.sim({
           set: { db: "x=2 ✓ · max token=34" },
           good: ["db"],
           lesson: "Với fencing token, storage tự bảo vệ bằng cách chỉ nhận token tăng dần.",
-          detail: "A không cần biết mình mất lock, Storage tự bảo vệ và giữ `x=2`. Điều kiện: Storage kiểm token và ghi **nguyên tử** (ví dụ `UPDATE … SET x=1, token=33 WHERE token < 33`), không hỗ trợ thì fencing không dùng được.",
+          detail: "A không cần biết mình mất lock, Storage tự bảo vệ và giữ `x=2`. Điều kiện: Storage kiểm token và ghi **nguyên tử** (ví dụ `UPDATE … SET x=1, token=33 WHERE token < 33`), Storage không kiểm được token thì lock không an toàn, dù lock service tốt đến đâu. Lock chỉ để tránh làm trùng việc (hiệu quả) thì một Redis là đủ; lock giữ đúng dữ liệu thì cần fencing hoặc consensus (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
         },
       ],
     },

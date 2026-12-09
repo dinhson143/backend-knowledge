@@ -66,7 +66,7 @@ BK.sim({
           msgs: [["client", "r2", "SET lock:7 B NX"], ["r2", "client", "OK", "err"]],
           bad: ["r2"],
           lesson: "Replication bất đồng bộ làm failover có thể mất write đã ack, nên lock cần fencing token và dữ liệu quan trọng cần nơi lưu bền khác.",
-          detail: "Cả hai `SET NX` đều thành công đúng nghĩa nên lỗi im lặng: hai bên cùng xử lý một đơn, cùng trừ kho. Phòng tránh: tài nguyên đích kiểm **fencing token** tăng dần, và dữ liệu không được mất phải nằm ở hệ replication đồng bộ/quorum (PostgreSQL, etcd).",
+          detail: "Cả hai `SET NX` đều thành công đúng nghĩa nên lỗi im lặng: hai bên cùng xử lý một đơn, cùng trừ kho. Phòng tránh: tài nguyên đích kiểm **fencing token** tăng dần, lấy từ hệ đồng thuận chứ không từ chính Redis này (failover cũng làm mất token, xem bài Distributed Lock), và dữ liệu không được mất phải nằm ở hệ replication đồng bộ/quorum (PostgreSQL, etcd).",
         },
       ],
     },

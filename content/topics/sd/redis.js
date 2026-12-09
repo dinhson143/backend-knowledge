@@ -88,8 +88,8 @@ BK.topic({
             why: "Jitter ±10% tránh nhiều key hết hạn cùng lúc. Xoá thay vì set để hai lần ghi không đặt giá trị cũ vào cache.",
           },
           {
-            cells: ["Distributed lock", "`SET lock token NX PX 30000`; Lua nhả", "Failover, GC pause: cần fencing token"],
-            why: "Lua so token rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock.",
+            cells: ["Distributed lock", "`SET lock <rand> NX PX 30000`; Lua nhả", "Failover, GC pause: chỉ hợp lock tránh làm trùng việc"],
+            why: "Lua so value ngẫu nhiên rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock. Value ngẫu nhiên không tăng dần nên không làm fencing token được; lock cần đúng đắn thì lấy token từ ZooKeeper hoặc etcd (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Xem bài Distributed Lock.",
           },
           {
             cells: ["Rate limiter", "`INCR`+`EXPIRE`, ZSET, token bucket bằng Lua", "Lua để atomic giữa gateway"],
@@ -249,7 +249,7 @@ BK.topic({
     ],
     [
       "Lock Redis cho thao tác quan trọng cần thêm gì?",
-      "Fencing token tăng dần để storage từ chối token cũ: failover bất đồng bộ có thể mất lock đã ack, GC pause làm hai client cùng giữ lock.",
+      "Fencing token tăng dần từ lock service có đồng thuận (ZooKeeper, etcd); storage từ chối token cũ. Value ngẫu nhiên của lock Redis không làm token được.",
     ],
   ],
 });

@@ -85,7 +85,7 @@ BK.topic({
     },
     {
       t: "**Lease TTL dựa vào đồng hồ** — GC pause hoặc đồng hồ nhảy làm hai process cùng tin mình giữ lease.",
-      why: "Process bị dừng lâu hơn TTL thì tỉnh dậy vẫn ghi như còn giữ lease, trong khi lease đã giao cho người khác. Redis lưu hạn key bằng Unix timestamp tuyệt đối và so với đồng hồ máy: chỉnh giờ tới 2000 giây thì key TTL 1000 giây hết hạn ngay (https://redis.io/docs/latest/commands/expire/). Kleppmann chỉ ra điều này làm lock Redis không an toàn (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Fencing token mới chặn ghi cũ, xem Distributed Lock.",
+      why: "Process bị dừng lâu hơn TTL thì tỉnh dậy vẫn ghi như còn giữ lease, trong khi lease đã giao cho người khác. Redis lưu hạn key bằng Unix timestamp tuyệt đối và so với đồng hồ máy: chỉnh giờ tới 2000 giây thì key TTL 1000 giây hết hạn ngay (https://redis.io/docs/latest/commands/expire/). Kleppmann chỉ ra điều này làm lock Redis không an toàn (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Kiểm lease ngay trước khi ghi cũng không cứu được, vì pause có thể rơi đúng sau lần kiểm; chỉ storage tự kiểm fencing token mới chặn ghi cũ, xem Distributed Lock.",
     },
   ],
   tips: [

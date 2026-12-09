@@ -232,7 +232,7 @@ BK.problem({
       why: {
         bad: "Mỗi client tự quyết theo góc nhìn riêng, nên client đứt mạng có thể ghi sang node sai và hai nơi cùng nhận ghi cho một key.",
         good: "Đúng hướng, nhưng primary bị cô lập mạng vẫn sống và vẫn nhận ghi từ client cùng phía, nên có lúc hai primary. Xem Gossip & Failure Detection.",
-        great: "Lease etcd hết hạn khi không nhận keepalive trong TTL (https://etcd.io/docs/v3.5/learning/api/), nên primary bị cô lập tự ngừng ghi trước khi replica được promote; epoch chặn node cũ quay lại. Redis Cluster làm tương tự không cần etcd: đa số primary xác nhận FAIL, phía thiểu số ngừng nhận ghi sau `NODE_TIMEOUT` (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/). Replication bất đồng bộ vẫn có cửa sổ mất write; `WAIT` chỉ giảm rủi ro (https://redis.io/docs/latest/commands/wait/).",
+        great: "Lease etcd hết hạn khi không nhận keepalive trong TTL (https://etcd.io/docs/v3.5/learning/api/), nên primary bị cô lập tự ngừng ghi trước khi replica được promote; epoch chặn node cũ quay lại. Redis Cluster làm tương tự không cần etcd: đa số primary xác nhận FAIL, phía thiểu số ngừng nhận ghi sau `NODE_TIMEOUT` (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/). Replication bất đồng bộ vẫn có cửa sổ mất write; `WAIT` chỉ giảm rủi ro (https://redis.io/docs/latest/commands/wait/); lease dựa vào thời gian nên node bị pause vẫn có thể ghi thêm một lúc, cache chịu được vì DB là nguồn đúng (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
       },
     },
     {
@@ -299,7 +299,7 @@ BK.problem({
         },
         {
           t: "etcd mất đa số: đọc vẫn chạy theo ring cuối cùng, ghi bị từ chối tới khi etcd hồi phục.",
-          why: "Primary không gia hạn được lease nên tự ngừng ghi, đúng như thiết kế fencing. Với cache, ghi lỗi chỉ là thêm miss; ứng dụng vẫn đọc DB. Vì vậy etcd chạy 3 hoặc 5 bản trải trên nhiều zone.",
+          why: "Primary không gia hạn được lease nên tự ngừng ghi. Cách này dựa vào thời gian, chưa phải fencing: node bị pause qua TTL vẫn có thể nhận thêm ghi trước khi biết mình mất lease (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Với cache, ghi lỗi chỉ là thêm miss; ứng dụng vẫn đọc DB. Vì vậy etcd chạy 3 hoặc 5 bản trải trên nhiều zone.",
         },
       ],
     },

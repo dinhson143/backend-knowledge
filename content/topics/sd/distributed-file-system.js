@@ -88,7 +88,7 @@ BK.topic({
           },
           {
             cells: ["Khi metadata node chết", "Shadow master chỉ đọc, trễ chút so với primary.", "Standby NameNode đọc edit log từ JournalNode rồi lên Active."],
-            why: "Trước Hadoop 2.0.0, NameNode là single point of failure. Với QJM, Active ghi edit vào đa số JournalNode; cần ít nhất 3, chịu được (N - 1) / 2 node hỏng (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html).",
+            why: "Trước Hadoop 2.0.0, NameNode là single point of failure. Với QJM, Active ghi edit vào đa số JournalNode; cần ít nhất 3, chịu được (N - 1) / 2 node hỏng (https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html). JournalNode chỉ cho một NameNode ghi tại một thời điểm, nên NameNode cũ bị chính nơi lưu log chặn ghi, cùng ý fencing token trong Distributed Lock.",
           },
         ],
       },
