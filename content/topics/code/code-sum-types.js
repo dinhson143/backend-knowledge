@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-sum-types-payment.svg",
-      caption: "Class `Payment` có `status` cùng ba field nullable cho 32 tổ hợp, gồm cả `CAPTURED` thiếu `authId`; sealed interface với bốn record chỉ cho mỗi biến thể mang field của nó và `capture` chỉ nhận `Authorized`.",
+      caption: "Class `Payment` có `status` cùng ba field nullable cho 32 tổ hợp, gồm cả `CAPTURED` thiếu `authId`; sealed interface với bốn record chỉ cho mỗi biến thể mang field của nó.",
       source: "https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch.html",
     },
   ],

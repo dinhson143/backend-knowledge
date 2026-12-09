@@ -41,7 +41,7 @@ BK.topic({
     ],
   },
   points: [
-    "Safe: GET, HEAD, OPTIONS, TRACE. Idempotent: thêm PUT, DELETE (https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1).",
+    "**Safe** (chỉ đọc) gồm GET, HEAD, OPTIONS, TRACE; **idempotent** gồm các method safe cộng PUT, DELETE (https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1).",
     {
       t: "**401 vs 403**: 401 là chưa xác thực, phải kèm `WWW-Authenticate` (https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2). 403 là đã biết bạn là ai nhưng không cho.",
       why: "Đăng nhập lại không đổi được 403. Muốn giấu tài nguyên có tồn tại hay không thì trả 404 thay 403 (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403).",

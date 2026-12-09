@@ -56,27 +56,6 @@ BK.topic({
   },
   sections: [
     {
-      title: "Bẫy của shared cache",
-      points: [
-        {
-          t: "**Thiếu header vẫn bị cache**: 200, 301, 404 đều có thể được giữ theo thời hạn tự đoán.",
-          why: "RFC 9110 liệt kê mã heuristically cacheable: 200, 203, 204, 206, 300, 301, 308, 404, 405, 410, 414, 501 (https://www.rfc-editor.org/rfc/rfc9110#section-15.1). Có `Last-Modified` thì cache được khuyến khích lấy tối đa một phần, thường 10%, khoảng thời gian từ lúc sửa (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.2).",
-        },
-        {
-          t: "**`Set-Cookie` không chặn cache**: response kèm cookie phiên vẫn có thể phát cho user khác.",
-          why: "RFC 9111 nói rõ response cacheable có `Set-Cookie` có thể, và thường, được dùng cho request sau (https://www.rfc-editor.org/rfc/rfc9111#section-7.3). Muốn chặn thì gửi `private` hoặc `no-store`.",
-        },
-        {
-          t: "**Thêm `s-maxage`, `public` hay `must-revalidate`** vào response cho request có `Authorization` là cho CDN chia sẻ nó.",
-          why: "Mặc định shared cache không dùng lại response của request có `Authorization`; ba directive này mở khoá điều đó (https://www.rfc-editor.org/rfc/rfc9111#section-3.5). Copy `s-maxage=60` từ endpoint công khai sang endpoint có auth là đủ lộ dữ liệu.",
-        },
-        {
-          t: "**`POST` thành công chỉ xoá cache trên đường nó đi qua**, không xoá ở edge khác.",
-          why: "Cache phải invalidate URI đích khi method unsafe trả 2xx hoặc 3xx, nhưng chỉ ở các cache request đi qua (https://www.rfc-editor.org/rfc/rfc9111#section-4.4). Edge ở vùng khác vẫn giữ bản cũ tới hết hạn.",
-        },
-      ],
-    },
-    {
       title: "Cache key và Vary",
       table: {
         head: ["Khái niệm", "Là gì"],
@@ -119,6 +98,27 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Bẫy của shared cache",
+      points: [
+        {
+          t: "**Thiếu header vẫn bị cache**: 200, 301, 404 đều có thể được giữ theo thời hạn tự đoán.",
+          why: "RFC 9110 liệt kê mã heuristically cacheable: 200, 203, 204, 206, 300, 301, 308, 404, 405, 410, 414, 501 (https://www.rfc-editor.org/rfc/rfc9110#section-15.1). Có `Last-Modified` thì cache được khuyến khích lấy tối đa một phần, thường 10%, khoảng thời gian từ lúc sửa (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.2).",
+        },
+        {
+          t: "**`Set-Cookie` không chặn cache**: response kèm cookie phiên vẫn có thể phát cho user khác.",
+          why: "RFC 9111 nói rõ response cacheable có `Set-Cookie` có thể, và thường, được dùng cho request sau (https://www.rfc-editor.org/rfc/rfc9111#section-7.3). Muốn chặn thì gửi `private` hoặc `no-store`.",
+        },
+        {
+          t: "**Thêm `s-maxage`, `public` hay `must-revalidate`** vào response cho request có `Authorization` là cho CDN chia sẻ nó.",
+          why: "Mặc định shared cache không dùng lại response của request có `Authorization`; ba directive này mở khoá điều đó (https://www.rfc-editor.org/rfc/rfc9111#section-3.5). Copy `s-maxage=60` từ endpoint công khai sang endpoint có auth là đủ lộ dữ liệu.",
+        },
+        {
+          t: "**`POST` thành công chỉ xoá cache trên đường nó đi qua**, không xoá ở edge khác.",
+          why: "Cache phải invalidate URI đích khi method unsafe trả 2xx hoặc 3xx, nhưng chỉ ở các cache request đi qua (https://www.rfc-editor.org/rfc/rfc9111#section-4.4). Edge ở vùng khác vẫn giữ bản cũ tới hết hạn.",
+        },
+      ],
     },
   ],
   tips: [

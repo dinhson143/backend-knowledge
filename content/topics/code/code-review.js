@@ -49,7 +49,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Tác giả gửi PR nhỏ** — tự đọc diff như người lạ, khoảng 100 dòng là hợp lý, refactor tách PR riêng.",
+          t: "**Tác giả gửi PR nhỏ** — khoảng 100 dòng, tự đọc diff như người lạ trước khi gửi, refactor tách PR riêng.",
           why: "PR nhỏ đọc kỹ được trong một lượt và được duyệt nhanh hơn; 1000 dòng thường quá lớn, bị đọc lướt nên bug lọt (https://google.github.io/eng-practices/review/developer/small-cls.html).",
         },
         {
@@ -76,7 +76,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Bất đồng trong review: kể dùng số đo hoặc style guide để chốt.", why: "Đây là câu trả lời mẫu cho câu hỏi hành vi \"bạn xử lý bất đồng thế nào\"; tranh luận kéo dài thì chuyển sang gặp trực tiếp." },
+    { t: "Câu hỏi bất đồng trong review: kể cách bạn dùng số đo hoặc style guide để chốt.", why: "Đây là câu trả lời mẫu cho câu hỏi hành vi \"bạn xử lý bất đồng thế nào\"; tranh luận kéo dài thì chuyển sang gặp trực tiếp." },
     "Tự review PR của mình trước khi gửi: đọc diff như người lạ, xoá code debug, thêm mô tả vì sao.",
   ],
   cards: [

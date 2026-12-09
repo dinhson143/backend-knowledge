@@ -61,7 +61,7 @@ BK.topic({
           why: "IPv4 dùng ICMP Destination Unreachable \"Fragmentation Needed\" (type 3, code 4) với trường Next-Hop MTU (https://www.rfc-editor.org/rfc/rfc1191#section-4). IPv6 dùng ICMPv6 Packet Too Big (https://www.rfc-editor.org/rfc/rfc8201).",
         },
         {
-          t: "**Bên gửi hạ PMTU** — bên gửi gửi lại bằng segment nhỏ hơn, các gói sau đi qua được.",
+          t: "**Bên gửi hạ PMTU** — gửi lại bằng segment nhỏ hơn, các gói sau đi qua được.",
           why: "Tầng IP gắn mỗi PMTU đã học với một đường đi, thường lưu trong route theo đích (https://www.rfc-editor.org/rfc/rfc1191#section-6.2). RFC 1191 khuyên chờ khoảng 10 phút sau lần giảm rồi mới thử tăng lại.",
         },
         {

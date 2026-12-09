@@ -68,7 +68,7 @@ BK.topic({
       why: "Nối việc độc lập là tự biến chúng thành tuần tự, tổng thời gian cộng dồn thay vì lấy max.",
     },
     {
-      t: "**Java: async không chỉ executor thì chạy trên `ForkJoinPool.commonPool()`.** Lời gọi blocking nên truyền executor riêng.",
+      t: "**Java: hàm `...Async` không truyền executor thì chạy trên `ForkJoinPool.commonPool()`.** Lời gọi blocking nên truyền executor riêng.",
       why: "Pool này dùng chung cả JVM (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html); vài lời gọi blocking giữ thread thì mọi `supplyAsync` khác xếp hàng.",
     },
     {

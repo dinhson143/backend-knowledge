@@ -47,10 +47,7 @@ BK.topic({
     ],
   },
   points: [
-    {
-      t: "**`notify` khi mọi thread chờ tương đương; `notify_all`** khi chỉ một số phù hợp (đúng lượt, đúng loại).",
-      why: "`notify()` không nhả lock; thread được đánh thức chỉ chạy khi bên báo thoát `with` (https://docs.python.org/3/library/threading.html).",
-    },
+    "**`notify` khi mọi thread chờ tương đương; `notify_all`** khi chỉ một số phù hợp (đúng lượt, đúng loại).",
     {
       t: "**Không dùng `sleep` để sắp thứ tự.** Nó chỉ thu nhỏ khe race, không đóng.",
       why: "Thứ tự chỉ được bảo đảm bởi happens-before (lock, condition, event, queue), xem `conc-memory-model`.",

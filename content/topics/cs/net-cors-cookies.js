@@ -54,7 +54,10 @@ BK.topic({
       t: "Chống CSRF: **synchronizer token** (có session), **signed double-submit cookie** (stateless), kiểm `Sec-Fetch-Site`.",
       why: "Trang lạ gửi được request nhưng không đọc được token trong trang hay cookie của origin khác, nên không đoán ra token. `Sec-Fetch-Site` do trình duyệt đặt, script không giả được (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).",
     },
-    "API gọi bằng `fetch` có thể bắt **header tuỳ chỉnh** như `X-CSRF-Token`: header này kích hoạt preflight, mà CORS chặt sẽ từ chối.",
+    {
+      t: "API chỉ gọi bằng `fetch` có thể bắt buộc **header tuỳ chỉnh** như `X-CSRF-Token`.",
+      why: "Header tuỳ chỉnh buộc preflight, và CORS chặt sẽ từ chối origin lạ, nên trang lạ không gửi được request mang header đó.",
+    },
     "**XSS phá mọi lớp chống CSRF**, vì script chạy ngay trên origin của bạn (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).",
   ],
   tips: [

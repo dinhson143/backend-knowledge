@@ -86,7 +86,7 @@ BK.topic({
         head: ["Triệu chứng", "Nguyên nhân thường gặp", "Sửa"],
         rows: [
           ["Bộ nhớ tăng dần rồi OOM", "Queue vô hạn, tạo Task vượt xử lý", "Queue có `maxsize`, semaphore quanh lời gọi chậm"],
-          ["Batch làm phía sau trả 429/503", "Fan-out cả danh sách", "Semaphore theo rate limit, xử lý theo lô"],
+          ["Chạy batch thì service phía sau trả 429/503", "Fan-out cả danh sách", "Semaphore theo rate limit, xử lý theo lô"],
           ["p99 tăng vọt dù CPU thấp", "Queue ẩn (pool, backlog)", "Đo độ dài queue, từ chối sớm"],
           ["`Too many open files`", "Mỗi việc một socket, không giới hạn", "Giới hạn đồng thời, dùng chung pool"],
         ],

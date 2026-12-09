@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-secure-coding-sql-injection.svg",
-      caption: "Ghép chuỗi biến input ' OR TRUE; -- thành điều kiện luôn đúng và comment nên đọc hết bảng, còn placeholder gửi input như một giá trị để so sánh nên trả rỗng.",
+      caption: "Ghép chuỗi biến input ' OR TRUE; -- thành điều kiện luôn đúng nên đọc hết bảng, còn placeholder gửi input như một giá trị nên trả rỗng.",
       source: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
     },
   ],

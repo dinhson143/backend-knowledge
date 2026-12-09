@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-memory-gc-reachability.svg",
-      caption: "GC đánh dấu object tới được từ root và dọn phần còn lại, kể cả vòng a ↔ b, nhưng cache không giới hạn giữ bởi biến global vẫn tới được nên thành leak.",
+      caption: "GC đánh dấu object tới được từ root và dọn phần còn lại, kể cả vòng a, b trỏ lẫn nhau, nhưng cache không giới hạn giữ bởi biến global vẫn tới được nên thành leak.",
       source: "https://go.dev/doc/gc-guide",
     },
   ],

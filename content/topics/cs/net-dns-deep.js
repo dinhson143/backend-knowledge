@@ -36,7 +36,7 @@ BK.topic({
   },
   points: [
     {
-      t: "**Recursive vs iterative**: resolver tự đi hỏi tới cùng (recursive) hoặc chỉ trả về địa chỉ server nên hỏi tiếp (referral).",
+      t: "**Recursive vs iterative**: resolver tự đi hỏi tới cùng (recursive) hoặc chỉ trả về referral, tức địa chỉ server nên hỏi tiếp (iterative).",
       why: "RFC 1034 bắt buộc kiểu iterative, recursive là tuỳ chọn (https://www.rfc-editor.org/rfc/rfc1034). Client thường gửi một câu recursive tới resolver của ISP hoặc cloud.",
     },
     "**TTL** là số giây 32 bit; TTL 0 nghĩa là không cache (https://www.rfc-editor.org/rfc/rfc1035).",

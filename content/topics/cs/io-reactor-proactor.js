@@ -47,8 +47,8 @@ BK.topic({
       why: "Nginx tự chọn epoll trên Linux, kqueue trên BSD/macOS, nên không cần cấu hình cơ chế. Mỗi worker độc lập, một worker chết không kéo theo worker khác (https://nginx.org/en/docs/events.html, https://nginx.org/en/docs/ngx_core_module.html).",
     },
     {
-      t: "**Nginx đọc file bằng thread pool khi bật `aio threads`** (`thread_pool` mặc định 32 thread, queue 65536), để worker không bị chặn.",
-      why: "Mặc định `aio off`: worker tự đọc file và có thể chặn khi dữ liệu chưa nằm trong page cache, vì epoll không giúp với file thường. Queue đầy thì tác vụ kết thúc với lỗi (https://nginx.org/en/docs/ngx_core_module.html).",
+      t: "**Nginx đọc file bằng thread pool khi bật `aio threads`**, để worker không bị chặn.",
+      why: "Mặc định `aio off`: worker tự đọc file và có thể chặn khi dữ liệu chưa nằm trong page cache, vì epoll không giúp với file thường. `thread_pool` mặc định 32 thread, queue 65536; queue đầy thì tác vụ kết thúc với lỗi (https://nginx.org/en/docs/ngx_core_module.html).",
     },
     {
       t: "**Netty**: mỗi `EventLoop` xử lý mọi I/O của các channel đã đăng ký vào nó, thường nhiều channel một loop.",

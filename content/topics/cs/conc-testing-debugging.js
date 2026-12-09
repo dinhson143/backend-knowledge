@@ -56,14 +56,6 @@ BK.topic({
       why: "`sleep` làm test chậm mà vẫn không chắc thứ tự; thiếu timeout thì test treo cả CI thay vì báo đỏ.",
     },
     {
-      t: "**Đọc thread dump tìm deadlock**: tìm các thread BLOCKED, mỗi cái giữ một lock và chờ lock của cái kế tiếp thành vòng.",
-      why: "JVM tự tìm vòng này qua `ThreadMXBean.findDeadlockedThreads()`, nhưng bỏ qua vòng có virtual thread (https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html).",
-    },
-    {
-      t: "**Lấy hai, ba dump cách nhau vài giây.** Thread kẹt cùng một chỗ qua mọi dump mới là nghi phạm.",
-      why: "Một dump chỉ là ảnh chụp; thread đang chạy bình thường cũng có thể đứng ở đó đúng lúc chụp.",
-    },
-    {
       t: "**Bug biến mất khi thêm log hoặc debugger** là dấu hiệu race: log thêm I/O và lock, đổi thứ tự xen kẽ.",
       why: "Sửa bằng cách tìm dữ liệu chung chưa được bảo vệ, không phải giữ lại dòng log.",
     },

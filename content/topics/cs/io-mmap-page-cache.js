@@ -64,7 +64,7 @@ BK.topic({
           },
           {
             cells: ["Ghi bền", "`fsync()` sau `write()`.", "`msync()` với `MS_SYNC` sau khi sửa vùng nhớ."],
-            why: "`MS_SYNC` chờ ghi xong; `MS_ASYNC` chỉ hẹn ghi. Từ Linux 2.6.19, `MS_ASYNC` không làm gì vì kernel đã tự theo dõi dirty page (https://man7.org/linux/man-pages/man2/msync.2.html).",
+            why: "`MS_SYNC` chờ ghi xong; `MS_ASYNC` chỉ hẹn ghi, và từ Linux 2.6.19 không làm gì vì kernel đã tự theo dõi dirty page (https://man7.org/linux/man-pages/man2/msync.2.html).",
           },
           {
             cells: ["Lỗi khi truy cập", "Lời gọi trả mã lỗi để app kiểm tra.", "Thành signal, ví dụ `SIGBUS` khi chạm trang ngoài cuối file."],
