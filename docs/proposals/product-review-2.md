@@ -235,6 +235,7 @@ Mâu thuẫn duy nhất tìm được là 2.1.
   - problem `news-feed`: bỏ fan-out cho user không hoạt động, backfill khi follow mới.
   - problem `google-docs`: fencing/lease khi đổi server chủ doc, dedupe theo `(clientId, seq)`.
 - **A0 còn mở:**
+  - **Cập nhật 2026-12-09:** Q25 xong (p23); Q26, Q27 không làm (D555); sim `split-brain` đã có (D260).
   - Q26: nhãn "Admin" vẫn còn trong `sims/cache-write.js`.
   - Q27: "Powersort" chưa có trong `bigo`.
   - Q25 (chữ trong engine): chưa kiểm.
