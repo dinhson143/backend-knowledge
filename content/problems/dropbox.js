@@ -9,7 +9,7 @@ BK.problem({
   nfr: [
     {
       t: "File tới 50GB, upload **resumable**",
-      why: "File 50GB trên mạng gia đình mất hàng giờ, rớt mạng là làm lại từ đầu. Dẫn tới chia chunk, multipart upload và lưu trạng thái từng chunk.",
+      why: "File 50GB trên mạng gia đình mất hàng giờ, rớt mạng là làm lại từ đầu. Dẫn tới chia chunk, upload song song và lưu trạng thái từng chunk.",
     },
     {
       t: "Availability > consistency",
@@ -72,10 +72,10 @@ BK.problem({
           {
             note: "Client chia file 2GB thành chunk 5MB, tính **fingerprint** (SHA-256) mỗi chunk.",
             set: { a: "report.mov · 400 chunk" },
-            detail: "**400 chunk 5MB** upload song song, lỗi chỉ gửi lại chunk đó (5MB là part tối thiểu của S3 multipart, trừ part cuối). Dedup giữa các user phải theo hash server tự tính, vì tin hash client khai thì ai biết hash cũng lấy được file.",
+            detail: "**400 chunk 5MB** upload song song, lỗi chỉ gửi lại chunk đó. Mỗi chunk là một object riêng đặt tên theo hash, nên chunk đã có trên S3 thì không tải lại. Dedup giữa các user phải theo hash server tự tính, vì tin hash client khai thì ai biết hash cũng lấy được file.",
           },
           {
-            note: "Gửi metadata + danh sách hash; nhận **presigned URL** cho từng chunk.",
+            note: "Gửi metadata + danh sách hash; nhận **presigned URL** cho từng chunk S3 chưa có.",
             msgs: [
               ["a", "gw", "POST /files {chunks}"],
               ["gw", "file", "initUpload"],
@@ -99,14 +99,14 @@ BK.problem({
               ["a", "s3", "chunk 313…400"],
             ],
             set: { s3: "400/400 chunk" },
-            detail: "Backend tra `ListParts`, client chỉ gửi **88 chunk** 313–400. Upload dở mãi không xong thì dọn bằng lifecycle rule `AbortIncompleteMultipartUpload`.",
+            detail: "Backend đối chiếu danh sách chunk của file với các chunk S3 đã báo nhận, client chỉ gửi **88 chunk** 313–400. Bản ghi `uploading` quá hạn thì job đối soát dọn.",
           },
           {
-            note: "S3 báo event hoàn tất, đánh dấu `uploaded`; không tin client tự báo.",
+            note: "S3 báo event cho từng chunk; đủ chunk thì đánh dấu `uploaded`, không tin client tự báo.",
             msgs: [["s3", "file", "ObjectCreated", "ok"], ["file", "meta", "status=uploaded", "ok"]],
             set: { meta: "report.mov v1 ✓" },
-            lesson: "Chunk + presigned + multipart: file cực lớn, resume được, backend không tốn băng thông.",
-            detail: "Sau `CompleteMultipartUpload` (animation lược bước này), S3 phát `ObjectCreated` qua Event Notification chứng minh object **thật sự tồn tại**. Chỉ lúc này file mới hiện cho thiết bị khác.",
+            lesson: "Chunk theo hash + presigned URL: file cực lớn, resume được, chunk trùng không tải lại, backend không tốn băng thông.",
+            detail: "Mỗi chunk xong, S3 phát `ObjectCreated` qua Event Notification chứng minh object **thật sự tồn tại** (animation gộp 400 event thành một). Đủ mọi chunk trong danh sách thì file mới hiện cho thiết bị khác.",
           },
         ],
       },
@@ -121,7 +121,7 @@ BK.problem({
               ["file", "meta", "report.mov v2", "ok"],
             ],
             set: { meta: "report.mov v2 (chunk 57)" },
-            detail: "Upload 5MB thay vì 2GB; mô hình này cần lưu chunk **thành object riêng theo hash** như Dropbox thật. Chunk cố định hỏng khi chèn byte giữa file, nên hệ thật dùng content-defined chunking.",
+            detail: "Upload 5MB thay vì 2GB, vì mỗi chunk là **object riêng theo hash**: phiên bản mới chỉ đổi một mục trong danh sách chunk. Chunk cố định hỏng khi chèn byte giữa file, nên hệ thật dùng content-defined chunking.",
           },
           {
             note: "Laptop B giữ **long-poll / WebSocket** với Sync Service và nhận thông báo thay đổi.",
@@ -151,11 +151,11 @@ BK.problem({
       q: "Upload file 50GB?",
       bad: "POST cả file qua backend.",
       good: "Presigned URL upload thẳng lên S3.",
-      great: "Multipart song song, chunk ≥ 8MB, lưu trạng thái chunk để resume.",
+      great: "Chia chunk, mỗi chunk một object theo hash, upload song song, lưu trạng thái chunk để resume.",
       why: {
         bad: "File 50GB chiếm một worker và băng thông server hàng giờ. Request đơn còn dính timeout và giới hạn body (API Gateway thường 10MB), rớt mạng là mất hết.",
         good: "Client đẩy thẳng S3, backend hết gánh băng thông. Nhưng một PUT đơn giới hạn 5GB, rớt mạng vẫn làm lại từ đầu.",
-        great: "Part độc lập chạy song song, part lỗi chỉ gửi lại chính nó; trạng thái chunk cho resume sau khi tắt máy. S3 giới hạn 10.000 part mỗi upload, nên file 50GB cần part trên 5MB và 8MB chừa dư (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html). S3 event đảm bảo metadata chỉ báo xong khi object thật sự tồn tại.",
+        great: "Chunk độc lập chạy song song, chunk lỗi chỉ gửi lại chính nó; trạng thái chunk cho resume sau khi tắt máy. Nếu ghép thành một object bằng multipart thì S3 giới hạn 10.000 part mỗi upload, nên file 50GB cần part trên 5MB và 8MB chừa dư (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html). S3 event đảm bảo metadata chỉ báo xong khi chunk thật sự tồn tại.",
       },
     },
     {
@@ -220,7 +220,7 @@ BK.problem({
       points: [
         {
           t: "Job đối soát định kỳ giữa danh sách object ở S3 và metadata để dọn chunk mồ côi.",
-          why: "Chunk upload xong mà metadata chưa ghi, hoặc file xoá mà chunk còn lại, đều tạo object không ai trỏ tới. Lifecycle `AbortIncompleteMultipartUpload` chỉ dọn upload chưa hoàn tất.",
+          why: "Chunk upload xong mà metadata chưa ghi, hoặc file xoá mà chunk còn lại, đều tạo object không ai trỏ tới. Job này cũng dọn bản ghi `uploading` quá hạn.",
         },
         "Handler event `ObjectCreated` phải idempotent, vì S3 event có thể tới nhiều lần.",
         {

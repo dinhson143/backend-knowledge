@@ -157,7 +157,7 @@ BK.problem({
             msgs: [["search", "cache", "SET TTL 30s", "ok"], ["search", "client", "top 25", "ok"]],
             set: { cache: "redis|likes đã cache" },
             good: ["index"],
-            lesson: "Index lưu thứ hạng gần đúng, ghi thưa; số chính xác chỉ đọc lúc xếp lại vài trăm ứng viên.",
+            lesson: "Index lưu thứ hạng gần đúng, ghi thưa; số chính xác chỉ đọc lúc xếp lại khoảng 100 ứng viên.",
             detail: "Cách này đổi 2,3 triệu lệnh ghi index mỗi giây thành một phần nhỏ, đổi lại thứ tự giữa hai bài cùng mốc có thể lệch tới lúc xếp lại. Xem Scaling Writes.",
           },
         ],
@@ -230,7 +230,7 @@ BK.problem({
       angle: "Từ đúng sang chịu tải: giảm lệnh ghi like và chặn từ khoá nóng đè một shard.",
       points: [
         "Kafka partition theo `post_id`; indexer gom like và chỉ ghi khi vượt mốc lũy thừa của 2.",
-        "Lúc tìm theo like, lấy vài trăm ứng viên rồi xếp lại bằng số like chính xác.",
+        "Lúc tìm theo like, lấy khoảng 100 ứng viên rồi xếp lại bằng số like chính xác.",
         "Shard index theo hash từ khoá; thêm replica đọc cho shard chứa từ khoá nóng.",
         {
           t: "Cache kết quả theo `(query, sort, trang đầu)` với TTL dưới 1 phút.",

@@ -500,10 +500,15 @@
 
       ${h("Kiến thức cốt lõi")}
       ${whyBar()}
-      ${t.table ? `<div class="gap">${table(t.table)}</div>` : ""}
-      ${t.points && t.points.length ? `<div class="gap">${points(t.points)}</div>` : ""}
-      ${t.table2 ? `<details class="fold gap"><summary>${esc(t.table2Title || "Chi tiết")}</summary>${table(t.table2)}</details>` : ""}
-      ${(t.sections || []).map(section).join("")}
+      ${(() => {
+        // writing-flow quy tắc 3 (D3060): cơ chế trước, so sánh sau — có section flow thì bảng cấp topic đứng ngay sau section flow đầu tiên
+        const secs = t.sections || [], k = secs.findIndex((s) => s.flow);
+        const t1 = t.table ? `${k < 0 ? "" : "<h3>Bảng tra nhanh</h3>"}<div class="gap">${table(t.table)}</div>` : "";
+        const t2 = t.table2 ? `<details class="fold gap"><summary>${esc(t.table2Title || "Chi tiết")}</summary>${table(t.table2)}</details>` : "";
+        const pts = t.points && t.points.length ? `<div class="gap">${points(t.points)}</div>` : "";
+        const secHtml = (xs) => xs.map(section).join("");
+        return k < 0 ? t1 + pts + t2 + secHtml(secs) : pts + secHtml(secs.slice(0, k + 1)) + t1 + t2 + secHtml(secs.slice(k + 1));
+      })()}
 
       ${sims.length ? `${h("Mô phỏng tương tác")}${sims.map(simBox).join("")}` : ""}
 

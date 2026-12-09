@@ -101,7 +101,7 @@ BK.problem({
           {
             note: "Chạy từng test trong sandbox với **giới hạn CPU, bộ nhớ, số process**.",
             msgs: [
-              ["worker", "sandbox", "run test 1..50, 2 s CPU, 256 MB"],
+              ["worker", "sandbox", "run test 1..50, tổng ~2 s CPU, 256 MB"],
               ["sandbox", "worker", "50/50 khớp, 180 ms, 31 MB", "ok"],
             ],
             set: { sandbox: "đã huỷ" },

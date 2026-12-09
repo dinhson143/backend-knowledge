@@ -191,7 +191,7 @@ BK.problem({
       why: {
         bad: "Sự kiện không có ngày kết thúc thì không tạo hết được. Sửa cả chuỗi phải cập nhật hàng nghìn dòng, và một lần lặp bị sửa riêng dễ bị ghi đè.",
         good: "Lưu gọn và sửa chuỗi chỉ đổi một dòng, nhưng free/busy và nhắc phải expand mọi series của mọi người mỗi lần hỏi. Truy vấn \"ai bận lúc 10:00\" không dùng index được.",
-        great: "RFC 5545 tách RRULE, EXDATE và RECURRENCE-ID: ngoại lệ gắn với thời điểm gốc nên vẫn nhận ra khi bị dời (https://www.rfc-editor.org/rfc/rfc5545). Google Calendar dùng `recurringEventId` và `originalStartTime` cho cùng ý (https://developers.google.com/workspace/calendar/api/guides/recurringevents). Sửa \"từ lần này trở đi\" thì cắt series cũ bằng UNTIL và tạo series mới; RFC 5545 cũng có `RANGE=THISANDFUTURE` trên RECURRENCE-ID cho cùng ý.",
+        great: "RFC 5545 tách RRULE, EXDATE và RECURRENCE-ID: ngoại lệ gắn với thời điểm gốc nên vẫn nhận ra khi bị dời (https://www.rfc-editor.org/rfc/rfc5545); Google Calendar dùng `recurringEventId` và `originalStartTime` cho cùng ý (https://developers.google.com/workspace/calendar/api/guides/recurringevents). Sửa \"từ lần này trở đi\" thì cắt series cũ bằng UNTIL và tạo series mới; RFC 5545 cũng có `RANGE=THISANDFUTURE` trên RECURRENCE-ID cho cùng ý.",
       },
     },
     {

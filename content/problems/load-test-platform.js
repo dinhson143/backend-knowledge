@@ -164,7 +164,7 @@ BK.problem({
       good: "Ngưỡng p95 tuyệt đối trong CI.",
       great: "Ngưỡng tuyệt đối cộng so baseline có biên nhiễu, chạy lặp, gộp histogram bucket.",
       why: {
-        bad: "Trung bình che đuôi chậm; một trang gọi nhiều request thì phần lớn người dùng chạm đuôi (https://sre.google/sre-book/service-level-objectives/).",
+        bad: "Trung bình che đuôi chậm (https://sre.google/sre-book/service-level-objectives/). Suy luận: một trang gọi nhiều request thì khả năng ít nhất một request rơi vào đuôi tăng theo số request.",
         good: "Ngưỡng trượt làm k6 trả mã thoát khác 0 cho CI, `abortOnFail` dừng test ngay khi trượt (https://grafana.com/docs/k6/latest/using-k6/thresholds/). Nhưng hồi quy chậm dần từng release vẫn lọt dưới ngưỡng tuyệt đối.",
         great: "So với baseline bắt hồi quy nhỏ; chạy nhiều lần để ước lượng nhiễu của chính môi trường. Percentile không trung bình được nên phải gộp bucket histogram rồi tính (https://prometheus.io/docs/practices/histograms/).",
       },

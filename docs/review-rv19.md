@@ -16,7 +16,7 @@ theo `docs/writing-slim.md`, `docs/writing-flow.md`, `docs/terminology.md`. Khô
 ## Chưa làm
 
 - ~~Bảng `as: "flow"` dưới 4 cột~~: xong ở p21 (25 bảng, D3050).
-- Vài topic đặt bảng cấp topic trước flow: muốn đổi phải chuyển `table` vào `sections`.
+- ~~Vài topic đặt bảng cấp topic trước flow~~: renderer đặt bảng sau flow đầu tiên (p22, D3060).
 - ~~49 problem chưa đọc nội dung~~: xong ở p21, xem mục cuối.
 
 ## Kết quả kiểm fact (p20, 2026-12-09)
@@ -83,9 +83,10 @@ Danh sách gốc lúc rà:
 - Kiểm thêm theo nguồn: Unleash stickiness 0–100 (đúng); FCM backoff tối thiểu 1 phút khi vượt tốc độ gửi (thêm URL ErrorCode); Cassandra batch có điều kiện chỉ trong một partition (tinder: outbox cùng partition `pairKey`); `Crawl-delay` không có trong RFC 9309; WhatsApp không dedup media theo hash khi có E2EE (Suy luận).
 - `check.mjs` bắt thêm trỏ chéo dạng `topic|bài|problem \`id\`` và `sim \`id\``; 13 chỗ đã đổi sang tiêu đề.
 
-Còn mở (cần quyết định thiết kế, chưa sửa):
-- dropbox: variant upload dùng S3 multipart vào một object, variant sync và tier 2 coi mỗi chunk là object riêng theo hash.
-- robinhood: FIX `ExecID` là "0" với execution report trạng thái (ExecType=I); unique index trên execId chỉ nên phủ fill.
-- tenant-global-search deep 2 good: "planner khó dùng index khi gộp nhiều bảng" mơ hồ.
-- load-test-platform deep 2 bad và metrics-monitoring tier cuối: URL dẫn có thể chưa đúng trang.
-- ✓ và 💥 còn trong `set` của sim (writing-slim giữ trạng thái node); chuỗi "·" trong nhãn node sim.
+Mục còn mở ở p21 đã xử lý ở p22:
+- dropbox: thống nhất mô hình mỗi chunk là object riêng theo hash (upload, resume, deep dive, tier); multipart chỉ còn là phương án so sánh.
+- robinhood: bảng Execution chỉ nhận report fill; ExecID là 0 với ExecType=I (OnixS FIX 4.4 tag 17).
+- tenant-global-search: thay câu mơ hồ về planner bằng lý do cụ thể (xếp hạng chung vẫn phải sort cả tập gộp).
+- load-test-platform: trang SRE chỉ nói trung bình che đuôi; ý fan-out đánh dấu Suy luận. metrics-monitoring: URL Mimir hash-ring đúng trang ("committed to Kafka").
+- post-search số ứng viên khớp sim (100); online-judge "tổng ~2 s CPU"; calendar-booking great còn 3 câu; bitly đánh dấu Suy luận.
+- ✓ và 💥 trong trạng thái sim: giữ (D3060).
