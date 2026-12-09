@@ -1,0 +1,170 @@
+BK.topic({
+  id: "llm-agent-tool-use",
+  track: "sd",
+  section: "sd-deep",
+  title: "LLM Agent: tool use và vòng lặp",
+  goal: "Thiết kế vòng lặp agent gọi tool: quyền tối thiểu, timeout, idempotency, người duyệt",
+  needs: ["llm-app-architecture", "idempotency"],
+  tldr: {
+    t: "**Agent** là vòng lặp: model yêu cầu gọi tool, app chạy tool rồi gửi kết quả lại, lặp tới khi model dừng. Model chỉ đề xuất; **app giữ quyền**, giới hạn bước, người duyệt.",
+    why: "Tool use (còn gọi là function calling) là hợp đồng: app khai báo tool và schema, model quyết định gọi tool nào, nhưng model không tự chạy gì cả (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Mọi tác động thật lên hệ thống đi qua code của app, nên app là nơi đặt mọi kiểm soát.",
+  },
+  story: {
+    problem: "Bot hỗ trợ có tool hoàn tiền với quyền admin; một email chứa lệnh ẩn khiến nó hoàn tiền sai, gửi dữ liệu ra ngoài.",
+    idea: "Coi model như người gọi API không đáng tin: chỉ cấp tool cần, kiểm quyền ở hệ thống thật, việc rủi ro chờ người duyệt.",
+    tradeoff: "Mỗi vòng thêm một lượt gọi model, nên chậm và tốn token hơn; thêm bước duyệt thì agent bớt tự động.",
+  },
+  diagrams: [
+    {
+      src: "content/svg/llm-agent-tool-use-loop.svg",
+      caption: "Sáu bước đánh số như mục Một vòng agent: app gửi tool cho model, nhận tool_use, kiểm quyền và chờ duyệt, chạy tool có timeout, gửi tool_result, rồi lặp hoặc dừng.",
+      source: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+    },
+  ],
+  sections: [
+    {
+      title: "Một vòng agent",
+      intro: "Sáu bước, lặp lại cho tới khi model trả lời xong hoặc app tự chặn. Bước 3 và 4 là chỗ bạn đặt kiểm soát.",
+      flow: true,
+      points: [
+        {
+          t: "**Khai báo tool** — app gửi messages kèm danh sách tool, mỗi tool có `name`, `description` và `input_schema`.",
+          why: "Model chỉ thấy schema và mô tả, không thấy code của tool (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Mô tả rõ giúp model chọn đúng; tool thừa là thêm đường cho model làm sai hoặc bị lợi dụng.",
+        },
+        {
+          t: "**Model trả `tool_use`** — response có `stop_reason: \"tool_use\"` và một hoặc nhiều khối gồm `id`, `name`, `input`.",
+          why: "Một lượt có thể chứa nhiều khối `tool_use` (gọi song song). App phải trả đúng một `tool_result` cho mỗi khối, kể cả khi tool lỗi (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+        },
+        {
+          t: "**Kiểm tra trước khi chạy** — validate input, kiểm quyền của user hiện tại, đếm bước; việc rủi ro thì dừng chờ người duyệt.",
+          why: "`input` do model sinh ra nên phải kiểm như input từ client lạ. Quyền kiểm theo user đang dùng agent, không theo tài khoản dịch vụ của agent. OWASP khuyên đặt người duyệt (human-in-the-loop) cho hành động tác động lớn (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).",
+        },
+        {
+          t: "**Chạy tool có giới hạn** — mỗi lần gọi có timeout; tool ghi kèm **idempotency key** để chạy lại không gây tác động hai lần.",
+          why: "Spec MCP khuyên client đặt timeout cho tool call và ghi log để audit (https://modelcontextprotocol.io/specification/2025-06-18/server/tools). Timeout không cho biết tool đã chạy hay chưa, nên tool ghi phải chịu được chạy lại; cách làm key xem bài Idempotency.",
+        },
+        {
+          t: "**Gửi `tool_result`** — mỗi kết quả mang `tool_use_id` của khối nó trả lời; tool lỗi thì đặt `is_error: true`.",
+          why: "Các khối `tool_result` phải nằm ngay sau lượt có `tool_use` và đứng đầu message. Thông báo lỗi nên nói rõ chuyện gì xảy ra và nên thử gì tiếp, vì model sẽ đọc nó để quyết định gọi lại (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+        },
+        {
+          t: "**Lặp hoặc dừng** — `stop_reason` khác `tool_use` thì thoát; app cũng tự dừng khi chạm số bước hoặc ngân sách token.",
+          why: "Vòng client thoát khi gặp `end_turn`, `max_tokens`, `stop_sequence` hoặc `refusal` (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Model có thể gọi lại tool sau mỗi lỗi, nên phải giới hạn số lần thử. Anthropic khuyên đặt điều kiện dừng như số vòng tối đa (https://www.anthropic.com/engineering/building-effective-agents).",
+        },
+      ],
+    },
+    {
+      title: "Vòng lặp tối giản",
+      code: {
+        lang: "python",
+        lines: [
+          ["for step in range(MAX_STEPS):", "app tự giới hạn số vòng"],
+          "    resp = client.messages.create(model=M, tools=TOOLS, messages=msgs)",
+          "    msgs.append({\"role\": \"assistant\", \"content\": resp.content})",
+          ["    if resp.stop_reason != \"tool_use\":", "end_turn, max_tokens, refusal..."],
+          "        return resp",
+          "    results = []",
+          "    for call in [b for b in resp.content if b.type == \"tool_use\"]:",
+          ["        out, err = run_checked(call, user)", "kiểm quyền, duyệt, timeout, key"],
+          "        results.append({\"type\": \"tool_result\", \"tool_use_id\": call.id,",
+          "                        \"content\": out, \"is_error\": err})",
+          "    msgs.append({\"role\": \"user\", \"content\": results})",
+          ["raise StepLimitExceeded()", "chạm giới hạn: báo người, không lặp mãi"],
+        ],
+      },
+      points: [
+        "Dựng theo vòng lặp mẫu trong tài liệu tool use (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works); `run_checked` là phần bạn tự viết.",
+      ],
+    },
+    {
+      title: "Phân loại tool theo rủi ro",
+      intro: "Cùng một agent, mỗi tool cần mức kiểm soát khác nhau. App tự phân loại tool, không tin nhãn do bên khác gắn.",
+      table: {
+        head: ["Loại tool", "Ví dụ", "Kiểm soát tối thiểu"],
+        rows: [
+          {
+            cells: ["Chỉ đọc", "Tìm đơn hàng, đọc tài liệu.", "Lọc theo quyền user; chạy không cần duyệt."],
+            why: "Đọc không đổi trạng thái nên chạy lại vô hại, nhưng vẫn lộ dữ liệu nếu không lọc theo user.",
+          },
+          {
+            cells: ["Ghi cộng thêm", "Tạo ticket, thêm ghi chú.", "Idempotency key; rate limit."],
+            why: "Model gọi lại sau timeout là tạo bản ghi trùng nếu tool không chống trùng.",
+          },
+          {
+            cells: ["Ghi phá huỷ hoặc chuyển tiền", "Hoàn tiền, xoá dữ liệu, gửi email.", "Người duyệt; key; quyền hẹp ở hệ thống đích."],
+            why: "Không hoàn tác được nên một lần sai đã đủ hỏng. OWASP gợi ý cho user xem lại và tự bấm gửi từng email do agent soạn (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).",
+          },
+          {
+            cells: ["Mở ra ngoài", "Fetch URL bất kỳ, chạy shell.", "Tránh nếu có tool hẹp hơn; chạy trong sandbox."],
+            why: "OWASP khuyên dùng tool hẹp thay cho tool mở như chạy shell hay tải URL (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Kết quả của chúng là nội dung lạ, có thể chứa lệnh tiêm vào.",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "MCP có nhãn `readOnlyHint`, `destructiveHint`, `idempotentHint`, nhưng chỉ là gợi ý từ phía server tool.",
+          why: "Mặc định `destructiveHint` là true và `idempotentHint` là false; client phải coi các nhãn này là không đáng tin trừ khi server đáng tin (https://modelcontextprotocol.io/specification/2025-06-18/schema). MCP (Model Context Protocol) là giao thức chuẩn để app kết nối tool cho model.",
+        },
+      ],
+    },
+    {
+      title: "Giữ agent trong giới hạn",
+      points: [
+        {
+          t: "**Quyền tối thiểu (least privilege)** — chỉ cấp tool, chức năng và quyền mà task cần.",
+          why: "OWASP gọi lỗi này là excessive agency, với ba gốc: thừa chức năng, thừa quyền, thừa tự chủ (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Bot tóm tắt email chỉ cần quyền đọc thư; tool có thêm quyền gửi là cửa cho kẻ tấn công.",
+        },
+        {
+          t: "**Kiểm quyền ở hệ thống đích** — API hoàn tiền tự kiểm user có được làm không, không để model quyết định.",
+          why: "OWASP gọi là complete mediation (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Prompt có thể bị thao túng, còn kiểm quyền trong code của API thì không; gọi tool bằng danh tính của user với OAuth scope hẹp thay vì một tài khoản admin chung.",
+        },
+        {
+          t: "**Kết quả tool không đáng tin** — trang web, email, file trả về có thể chứa lệnh nhằm đổi hành vi agent.",
+          why: "Đây là indirect prompt injection, đã nói ở bài LLM Apps: RAG & Serving. Với agent, lệnh tiêm vào có thể kích hoạt tool ghi, nên tài liệu khuyên để nội dung lạ trong `tool_result` chứ không đưa vào system prompt (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+        },
+        {
+          t: "**Key theo ý định nghiệp vụ** — tạo idempotency key từ task và đối tượng, ví dụ `refund:{order_id}`, không từ `tool_use.id`.",
+          why: "Khi app tự gửi lại cùng một khối thì `tool_use.id` không đổi. Nhưng khi model gọi lại sau `is_error` hay timeout, nó sinh khối mới với id mới, nên key theo id không chặn được lần hoàn tiền thứ hai (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+        },
+        {
+          t: "**Rate limit và log** — giới hạn số lần gọi tool ghi mỗi phút, lưu input, output, người duyệt.",
+          why: "OWASP xếp rate limit và giám sát vào nhóm giảm thiệt hại chứ không ngăn được lỗi (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): chúng giới hạn số hành động sai trước khi có người phát hiện. Log còn để audit khi cần giải thích agent đã làm gì.",
+        },
+      ],
+    },
+    {
+      title: "Khi nào không cần agent",
+      points: [
+        {
+          t: "Task có các bước cố định thì viết **workflow** bằng code, chỉ gọi model ở từng bước.",
+          why: "Anthropic phân biệt workflow (code định sẵn đường đi) với agent (model tự chọn bước tiếp theo) và khuyên bắt đầu bằng giải pháp đơn giản nhất (https://www.anthropic.com/engineering/building-effective-agents). Agent đổi latency và chi phí lấy khả năng xử lý task mở, và lỗi có thể cộng dồn qua các vòng.",
+        },
+        {
+          t: "Câu hỏi trả lời được từ văn bản, không có tác động phụ, thì không cần tool.",
+          why: "Mỗi tool call thêm ít nhất một lượt gọi model; với việc nhẹ, phần tốn thêm có thể lớn hơn chính công việc (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works).",
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Bài \"agent hỗ trợ khách hàng\": vẽ vòng lặp, tách tool đọc và ghi, nêu người duyệt, giới hạn bước, key cho hoàn tiền.",
+    {
+      t: "Khi được hỏi \"chặn prompt injection thế nào\", trả lời bằng quyền hẹp và kiểm quyền ở API, không chỉ bằng prompt.",
+      why: "OWASP nói không có cách ngăn nào chắc chắn, nên mục tiêu là giới hạn thiệt hại khi model đã bị thao túng (https://genai.owasp.org/llmrisk/llm01-prompt-injection/).",
+    },
+  ],
+  cards: [
+    [
+      "Ai chạy tool trong tool use phía client?",
+      "App của bạn. Model chỉ trả khối `tool_use`; app chạy tool rồi gửi `tool_result` mang cùng `tool_use_id`.",
+    ],
+    [
+      "Vì sao không dùng `tool_use.id` làm idempotency key cho tool hoàn tiền?",
+      "Model gọi lại sau lỗi sinh khối mới với id mới; key phải theo nghiệp vụ, ví dụ theo `order_id`.",
+    ],
+    [
+      "Ba gốc của excessive agency theo OWASP?",
+      "Thừa chức năng, thừa quyền và thừa tự chủ. Sửa bằng tool hẹp, quyền hẹp, người duyệt việc tác động lớn.",
+    ],
+  ],
+});
