@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-str-bytes-boundary.svg",
-      caption: "Decode ở biên vào, chỉ dùng str bên trong, encode ở biên ra; ví dụ \"Việt\" là 6 byte bị recv cắt giữa chữ ệ: decode() từng chunk ném UnicodeDecodeError, incremental decoder giữ byte dở dang chờ chunk sau.",
+      caption: "Decode ở biên vào, chỉ dùng `str` bên trong, encode ở biên ra; `recv` cắt \"Việt\" giữa chữ ệ thì `decode()` từng chunk lỗi, còn incremental decoder giữ byte dở chờ chunk sau.",
       source: "https://docs.python.org/3/howto/unicode.html",
     },
   ],
@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Decode ở biên vào** bằng incremental decoder, ghi rõ encoding.",
-          why: "`chunks[0].decode()` ném `unexpected end of data` vì byte `E1` chưa đủ. Incremental decoder trả `'Vi'` và giữ `E1` chờ chunk sau, nên ghép lại vẫn ra `'Việt'` (https://docs.python.org/3/library/codecs.html).",
+          why: "`chunks[0].decode()` ném `unexpected end of data` vì byte `E1` chưa đủ. Incremental decoder trả `'Vi'` và giữ `E1` chờ chunk sau, nên ghép lại vẫn ra `'Việt'` (https://docs.python.org/3/library/codecs.html). Cách khác: dùng `codecs.getincrementaldecoder`, decode sau khi tách xong message, hoặc `makefile(encoding=...)`; tách message theo độ dài: xem bytes, struct & memoryview.",
         },
         {
           t: "**Bên trong chỉ dùng `str`** — `len`, slice, so sánh tính theo code point.",
@@ -136,10 +136,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "**Socket và stream trả byte theo chunk tuỳ ý**, có thể cắt giữa một ký tự nhiều byte.",
-      why: "`recv(bufsize)` chỉ giới hạn số byte tối đa mỗi lần (https://docs.python.org/3/library/socket.html#socket.socket.recv). Decode từng chunk sẽ ném `unexpected end of data`; dùng `codecs.getincrementaldecoder`, decode sau khi đã tách xong message, hoặc `makefile(encoding=...)`. Tách message theo độ dài: xem bytes, struct & memoryview.",
-    },
     {
       t: "**`str(bytes)` không decode** — f-string, log và URL ghép từ `bytes` ra chuỗi dạng `b'...'`.",
       why: "Không truyền `encoding` thì `str()` trả biểu diễn của object, như `str(b'Zoot!')` ra `\"b'Zoot!'\"` (https://docs.python.org/3/library/stdtypes.html#str). `python -b` từng phát `BytesWarning` ở chỗ này, nhưng bị deprecate từ 3.15 và thành no-op ở 3.17; docs khuyên dùng type checker (https://docs.python.org/3/using/cmdline.html#cmdoption-b).",

@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-performance-four-ways.svg",
-      caption: "Cùng phép tính trên 10⁶ phần tử: vòng for khoảng 40 ms, sum với generator 60 ms, for trên mảng NumPy 80 ms, np.dot 0,5 ms; bên dưới là các bậc tăng tốc.",
+      caption: "Cùng phép tính trên 10⁶ phần tử: vòng `for` khoảng 40 ms, `sum` với generator 60 ms, `for` trên mảng NumPy 80 ms, `np.dot` 0,5 ms.",
       source: "https://numpy.org/doc/stable/user/whatisnumpy.html",
     },
   ],
@@ -28,7 +28,7 @@ BK.topic({
     rows: [
       {
         cells: ["Thuật toán", "`set` thay list, bỏ vòng lồng", "Luôn thử trước"],
-        why: "O(n²) thành O(n) thắng mọi tối ưu hằng số. Xem bảng Big-O ở list, dict, set: Internals & Big-O.",
+        why: "O(n²) thành O(n) thắng mọi tối ưu hằng số. Bảng Big-O: xem list, dict, set: Internals & Big-O.",
       },
       {
         cells: ["Nâng phiên bản Python", "3.11+ có specializing interpreter", "Rẻ nhất, không sửa code"],

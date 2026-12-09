@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-type-narrowing-flow.svg",
-      caption: "Checker thu hẹp v theo nhánh của hàm TypeIs, và mỗi case loại một member cho tới khi op còn Never thì assert_never mới qua.",
+      caption: "Checker thu hẹp `v` theo nhánh của hàm `TypeIs`, và mỗi case loại một member cho tới khi `op` còn `Never` thì `assert_never` mới qua.",
       source: "https://typing.python.org/en/latest/guides/unreachable.html",
     },
   ],
@@ -165,10 +165,6 @@ BK.topic({
     {
       t: "**Biểu thức thu hẹp có sẵn**: `isinstance`, `issubclass`, `type(x) is C`, `callable(x)`, `x is not None`.",
       why: "`assert`, `return` sớm và `raise` cũng thu hẹp phần code phía sau (https://mypy.readthedocs.io/en/stable/type_narrowing.html). Thu hẹp chỉ sống trong nhánh, ra khỏi `if` thì kiểu trở lại như cũ.",
-    },
-    {
-      t: "**Exhaustiveness với enum** — `match` phủ hết member thì `assert_never` không tới được; thêm member mà quên nhánh thì checker báo lỗi.",
-      why: "Ở nhánh `case _`, checker đã loại mọi member nên kiểu còn lại là `Never`. Chuỗi `if`/`elif`/`else` cũng dùng được cách này (https://typing.python.org/en/latest/guides/unreachable.html).",
     },
     {
       t: "**`cast` không kiểm gì lúc chạy** — cần kiểm thật thì dùng `isinstance` hoặc `assert`.",

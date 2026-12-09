@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-coding-stdlib-top-k-heap.svg",
-      caption: "Trace top_k([5, 1, 9, 3, 7], 3): min-heap giữ tối đa k phần tử, mỗi lần quá k thì heappop bỏ phần tử nhỏ nhất ở đỉnh.",
+      caption: "Trace `top_k([5, 1, 9, 3, 7], 3)`: min-heap giữ tối đa k phần tử, mỗi lần quá k thì `heappop` bỏ phần tử nhỏ nhất ở đỉnh.",
       source: "https://docs.python.org/3/library/heapq.html",
     },
   ],

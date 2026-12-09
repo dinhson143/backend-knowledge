@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-typing-who-reads-hints.svg",
-      caption: "Type hint là metadata: checker đọc trước khi chạy, interpreter bỏ qua, còn dataclass, Pydantic, FastAPI đọc __annotations__ lúc chạy.",
+      caption: "Type hint là metadata: checker đọc trước khi chạy, interpreter bỏ qua, còn dataclass, Pydantic, FastAPI đọc `__annotations__` lúc chạy.",
       source: "https://docs.python.org/3/library/typing.html",
     },
   ],
@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**Annotation lười từ 3.14** — annotation chỉ được tính khi đọc `__annotations__`; tham chiếu class định nghĩa sau không cần viết thành chuỗi.",
-      why: "PEP 649 và PEP 749 (https://peps.python.org/pep-0649/). `from __future__ import annotations` bị deprecate, chưa gỡ trước khi 3.13 hết hạn năm 2029 (https://docs.python.org/3/whatsnew/3.14.html).",
+      why: "Cơ chế theo PEP 649 và PEP 749 (https://peps.python.org/pep-0649/). `from __future__ import annotations` bị deprecate, chưa gỡ trước khi 3.13 hết hạn năm 2029 (https://docs.python.org/3/whatsnew/3.14.html).",
     },
     { t: "**Đọc annotation lúc chạy** bằng `annotationlib.get_annotations` (3.14).", why: "Với `format=Format.STRING`, tên chưa định nghĩa trả về chuỗi thay vì ném `NameError` (https://docs.python.org/3/whatsnew/3.14.html)." },
     {

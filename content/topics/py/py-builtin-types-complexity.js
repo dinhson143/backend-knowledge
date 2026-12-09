@@ -18,7 +18,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-builtin-types-layout.svg",
-      caption: "Cách lưu quyết định Big-O: list là mảng con trỏ nên chèn đầu phải dịch mọi phần tử, dict và set nhảy thẳng tới ô theo hash, deque là chuỗi khối nên hai đầu O(1) còn giữa O(n).",
+      caption: "Cách lưu quyết định Big-O: list chèn đầu phải dịch mọi phần tử, dict và set nhảy thẳng tới ô theo hash, deque O(1) ở hai đầu và O(n) ở giữa.",
       source: "https://docs.python.org/3/builtins/time-complexity.html",
     },
   ],
@@ -56,8 +56,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Key phải hashable** — key đổi thì hash đổi, tra sai ô. `{[1]: 2}` → `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.",
-      why: "Hash của key phải bất biến (https://docs.python.org/3/reference/datamodel.html). Đổi list thành tuple, set thành frozenset.",
+      t: "**Key phải hashable** — `{[1]: 2}` ném `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.",
+      why: "Key đổi thì hash đổi và dict tra sai ô, nên hash của key phải bất biến (https://docs.python.org/3/reference/datamodel.html). Đổi list thành tuple, set thành frozenset.",
     },
     "**Key bằng nhau là một key** — `d = {1: \"a\"}; d[1.0] = \"b\"; d[True] = \"c\"` → `{1: 'c'}`: key gốc giữ, value bị ghi đè (https://docs.python.org/3/library/stdtypes.html).",
     {

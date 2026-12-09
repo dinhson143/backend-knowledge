@@ -84,11 +84,9 @@ BK.topic({
       points: [
         {
           t: "**Before chạy từ phải sang trái** — `strip` đứng cuối danh sách nên chạy đầu tiên, nhận chuỗi thô.",
-          why: "Before và wrap chạy từ phải sang trái, rồi after chạy từ trái sang phải; validator viết bằng decorator theo cùng luật (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
         },
         {
           t: "**Before tiếp theo đổi định dạng** — `dmy_to_iso` biến `\"15/12/2026\"` thành `\"2026-12-15\"`.",
-          why: "Giá trị before trả về vẫn bị kiểm theo annotation, nên trả sai kiểu vẫn ra `ValidationError` (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
         },
         {
           t: "**Pydantic parse theo kiểu** — chuỗi ISO thành `date(2026, 12, 15)`; sai thì dừng ở đây.",
@@ -96,11 +94,10 @@ BK.topic({
         },
         {
           t: "**After chạy từ trái sang phải** — `not_past` nhận `date` đã đúng kiểu, lỗi thì `raise ValueError`.",
-          why: "`assert` bị bỏ khi chạy `python -O`, nên kiểm dữ liệu bằng `ValueError`; lỗi ra loại `value_error` trong `ValidationError`.",
+          why: "Kiểm bằng `raise ValueError` thay vì `assert`; lỗi ra loại `value_error` trong `ValidationError`.",
         },
         {
           t: "**After cuối ra giá trị** — `within_90_days` chạy sau `not_past`, giá trị nó trả về được gán vào field.",
-          why: "Validator after phải trả về giá trị; giá trị trả về thay giá trị cũ (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
         },
       ],
     },

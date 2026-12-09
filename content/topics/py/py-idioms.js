@@ -18,7 +18,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-idioms-match-cases.svg",
-      caption: "match thử từng case từ trên xuống: dict có key thừa vẫn khớp mapping pattern, guard chạy sau khi khớp hình dạng, chuỗi không khớp sequence pattern.",
+      caption: "`match` thử từng case từ trên xuống: dict có key thừa vẫn khớp mapping pattern, guard chạy sau khi khớp hình dạng, chuỗi không khớp sequence pattern.",
       source: "https://peps.python.org/pep-0636/",
     },
   ],

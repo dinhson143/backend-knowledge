@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-asyncio-pitfalls-blocking-loop.svg",
-      caption: "time.sleep trong async def giữ cả event loop 0,3 s và bị debug mode log, còn to_thread đẩy việc sang default executor để loop rảnh.",
+      caption: "`time.sleep` trong `async def` giữ cả event loop 0,3 s và bị debug mode log, còn `to_thread` đẩy việc sang default executor để loop rảnh.",
       source: "https://docs.python.org/3/library/asyncio-dev.html",
     },
   ],
@@ -75,7 +75,7 @@ BK.topic({
       points: [
         {
           t: "**Code đồng bộ chiếm loop** — `time.sleep(0.3)` trong `async def` chạy thẳng trên thread của event loop.",
-          why: "Loop không giành lại được thread đang chạy code đồng bộ (https://docs.python.org/3/library/asyncio-task.html). `timeout()` cũng không cắt được, vì việc huỷ chỉ xảy ra ở `await`.",
+          why: "Loop không giành lại được thread đang chạy code đồng bộ (https://docs.python.org/3/library/asyncio-task.html).",
         },
         {
           t: "**Task khác phải chờ** — request đã sẵn sàng cũng chỉ chạy sau 0,3 s, nên mọi endpoint chậm cùng lúc.",
@@ -83,11 +83,11 @@ BK.topic({
         },
         {
           t: "**Debug mode chỉ chỗ hỏng** — callback chạy quá `slow_callback_duration` bị log `took 0.301 seconds` kèm tên coroutine.",
-          why: "Ngưỡng mặc định 0,1 s; bật bằng `asyncio.run(main(), debug=True)`, `PYTHONASYNCIODEBUG=1` hoặc `python -X dev` (https://docs.python.org/3/library/asyncio-dev.html).",
+          why: "Ngưỡng `slow_callback_duration` mặc định 0,1 s; log đi qua logger `asyncio`, nên app phải cấu hình logging mới thấy (https://docs.python.org/3/library/asyncio-dev.html).",
         },
         {
           t: "**`to_thread` giải phóng loop** — hàm blocking chạy trong thread của default executor, loop rảnh cho task khác.",
-          why: "Pool mặc định có `min(32, process_cpu_count() + 4)` thread và dùng chung, cả `getaddrinfo` cũng dùng (https://docs.python.org/3/library/concurrent.futures.html). Việc nặng nên có executor riêng.",
+          why: "Default executor dùng chung cho mọi `to_thread`, kể cả `getaddrinfo`, nên việc nặng nên có executor riêng (https://docs.python.org/3/library/concurrent.futures.html).",
         },
       ],
     },

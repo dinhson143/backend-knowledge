@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-function-signatures-binding.svg",
-      caption: "Lời gọi `send(\"a@x\", \"hi\", to=\"cc\")` đi qua bốn bước gán: đối số vị trí lấp `to` và `body`, keyword `to` không vào được ô positional-only nên rơi vào `headers`, `retries` lấy default, rồi hàm chạy.",
+      caption: "Lời gọi `send(\"a@x\", \"hi\", to=\"cc\")` qua bốn bước gán: đối số vị trí lấp `to` và `body`, keyword `to` rơi vào `headers` vì ô `to` là positional-only, `retries` lấy default.",
       source: "https://docs.python.org/3/reference/expressions.html#calls",
     },
   ],

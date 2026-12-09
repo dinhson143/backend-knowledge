@@ -20,23 +20,12 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-context-managers-with-flow.svg",
-      caption: "Câu lệnh with gọi __enter__, chạy khối rồi luôn gọi __exit__, và giá trị __exit__ trả về quyết định lỗi bị nuốt hay ném tiếp.",
+      caption: "Câu lệnh `with` gọi `__enter__`, chạy khối rồi luôn gọi `__exit__`; giá trị `__exit__` trả về quyết định lỗi bị nuốt hay ném tiếp.",
       source: "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement",
     },
   ],
   points: [
-    {
-      t: "**Viết bằng class** — `__enter__` mở và trả resource, `__exit__(self, exc_type, exc, tb)` đóng và trả `False`.",
-      why: "`as` nhận giá trị `__enter__` trả; khối chạy bình thường thì `__exit__` nhận ba `None` (https://docs.python.org/3/reference/datamodel.html).",
-    },
-    {
-      t: "**`__exit__` trả `True` là nuốt exception** — muốn bỏ qua lỗi có chủ đích thì dùng `contextlib.suppress(FileNotFoundError)`, ghi rõ loại lỗi.",
-      why: "Một `return True` vô ý làm mất mọi lỗi trong khối (https://docs.python.org/3/reference/datamodel.html). `suppress` chỉ cho lỗi rất cụ thể (https://docs.python.org/3/library/contextlib.html).",
-    },
-    {
-      t: "**`__enter__` lỗi thì `__exit__` không chạy** — `__enter__` phải tự dọn phần đã mở dở.",
-      why: "`enter()` được gọi trước khối `try` chứa `exit` (https://docs.python.org/3/reference/compound_stmts.html).",
-    },
+    "**Viết bằng class** — `__enter__` mở và trả resource, `__exit__(self, exc_type, exc, tb)` đóng và trả `False` (https://docs.python.org/3/reference/datamodel.html).",
     "**Nhiều context manager một dòng** — `with A() as a, B() as b:` đóng ngược thứ tự, như `with` lồng nhau (https://docs.python.org/3/reference/compound_stmts.html). 3.10+ cho bọc trong ngoặc.",
     {
       t: "**`ExitStack` quản resource số lượng động** — mở bao nhiêu thì đóng ngược thứ tự bấy nhiêu.",
@@ -64,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Truthy nuốt lỗi, falsy ném tiếp** — `__exit__` trả truthy thì lỗi bị nuốt; falsy thì lỗi ném tiếp ra ngoài `with`.",
-          why: "`__exit__` trả falsy thì exception được ném lại (https://docs.python.org/3/reference/compound_stmts.html). Một `return True` vô ý làm mất mọi lỗi; muốn bỏ qua có chủ đích thì dùng `contextlib.suppress` với loại lỗi cụ thể (https://docs.python.org/3/library/contextlib.html).",
+          why: "`__exit__` trả falsy thì exception được ném lại (https://docs.python.org/3/reference/compound_stmts.html). Một `return True` vô ý làm mất mọi lỗi; muốn bỏ qua có chủ đích thì dùng `contextlib.suppress(FileNotFoundError)`, ghi rõ loại lỗi (https://docs.python.org/3/library/contextlib.html).",
         },
       ],
     },

@@ -18,7 +18,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-object-model-rebind-mutate.svg",
-      caption: "Bốn dòng `x = [1]`, `y = x`, `x += [2]`, `x = x + [2]`: gán chỉ đổi mũi tên từ tên tới object, `+=` sửa list dùng chung tại chỗ, còn `x + [2]` tạo list mới nên y giữ `[1, 2]`.",
+      caption: "Bốn dòng `x = [1]`, `y = x`, `x += [2]`, `x = x + [2]`: gán chỉ đổi mũi tên từ tên tới object, `+=` sửa list dùng chung tại chỗ, `x + [2]` tạo list mới nên `y` giữ `[1, 2]`.",
       source: "https://docs.python.org/3/reference/executionmodel.html",
     },
   ],

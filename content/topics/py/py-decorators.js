@@ -35,7 +35,7 @@ BK.topic({
     },
     {
       t: "**Decorator chạy lúc import** — `register` thêm hàm vào `reg`: chỉ cần import là `reg` có `{'h': <function h>}`.",
-      why: "Decorator được áp khi câu lệnh `def` chạy, tức lúc import module (https://docs.python.org/3/reference/compound_stmts.html). Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này; code nặng trong thân decorator làm import chậm.",
+      why: "Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này: decorator được áp khi câu lệnh `def` chạy (https://docs.python.org/3/reference/compound_stmts.html).",
     },
     {
       t: "**Decorator bằng class** — `__init__` gọi `functools.update_wrapper(self, fn)`, `__call__` đếm: gọi hai lần thì `hi.n` → `2`.",

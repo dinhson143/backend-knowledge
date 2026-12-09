@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-asyncio-queue-streams-server.svg",
-      caption: "Handler đọc dòng từ StreamReader và put vào Queue maxsize=2 cho ba worker; Queue đầy thì handler ngừng đọc socket, tắt êm bằng join() rồi shutdown().",
+      caption: "Handler đọc dòng từ `StreamReader` rồi `put` vào Queue `maxsize=2` cho ba worker; Queue đầy thì handler ngừng đọc socket.",
       source: "https://docs.python.org/3/library/asyncio-queue.html",
     },
   ],
@@ -76,11 +76,11 @@ BK.topic({
       points: [
         {
           t: "**Client ghi rồi drain** — `write()` không chờ; `await drain()` chờ khi buffer ghi vượt high watermark.",
-          why: "`drain()` chờ buffer xuống low watermark (https://docs.python.org/3/library/asyncio-stream.html). Dưới high watermark nó trả về ngay.",
+          why: "`drain()` chờ buffer xuống low watermark rồi mới trả về (https://docs.python.org/3/library/asyncio-stream.html).",
         },
         {
           t: "**Handler đọc từng dòng** — `readline()` trả `b\"\"` khi client đóng chiều ghi, vòng đọc dừng ở đó.",
-          why: "EOF mà buffer rỗng thì trả `bytes` rỗng (https://docs.python.org/3/library/asyncio-stream.html). `limit` mặc định 64 KiB chặn dòng dài vô hạn.",
+          why: "EOF mà buffer rỗng thì trả `bytes` rỗng; EOF giữa dòng thì trả phần đã đọc (https://docs.python.org/3/library/asyncio-stream.html).",
         },
         {
           t: "**Put vào Queue có giới hạn** — Queue đầy thì `await q.put()` chờ, handler ngừng đọc socket.",
@@ -96,7 +96,7 @@ BK.topic({
         },
         {
           t: "**Tắt êm** — ngừng nhận kết nối, `await q.join()`, rồi `q.shutdown()` cho worker nhận `QueueShutDown`.",
-          why: "`shutdown()` mặc định cho worker lấy nốt phần còn lại; `QueueShutDown` chỉ ném khi queue đã rỗng (https://docs.python.org/3/library/asyncio-queue.html). Có từ 3.13.",
+          why: "`Queue.shutdown()` có từ 3.13 (https://docs.python.org/3/library/asyncio-queue.html).",
         },
       ],
     },

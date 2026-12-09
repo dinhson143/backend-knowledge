@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-async-iterators-protocol-aclosing.svg",
-      caption: "async for gọi __aiter__ một lần rồi await __anext__ mỗi vòng tới StopAsyncIteration, và chỉ aclosing() làm cleanup chạy ngay khi break.",
+      caption: "`async for` gọi `__aiter__` một lần rồi await `__anext__` mỗi vòng tới `StopAsyncIteration`; khi `break`, chỉ `aclosing()` làm cleanup chạy ngay.",
       source: "https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators",
     },
   ],
@@ -49,10 +49,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**`__aiter__` trả thẳng async iterator**, không phải coroutine; trả thứ khác thì `TypeError`.",
-      why: "Trước 3.7, `__aiter__` được phép trả awaitable; từ 3.7 thì không (https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators). Vì vậy viết `def __aiter__`, chỉ `__anext__` là `async def`.",
-    },
-    {
       t: "**Không lặp bằng `for` thường**: `for x in agen()` với async generator ném `TypeError: 'async_generator' object is not iterable`.",
       why: "Async generator chỉ có `__aiter__`, không có `__iter__`. Chạy thử trên CPython 3.14: thông báo lỗi như trên.",
     },
@@ -64,10 +60,6 @@ BK.topic({
       t: "**`asyncio.run()` tự finalize async generator còn mở** trước khi đóng loop.",
       why: "Tự quản lý loop bằng `run_forever()` thì phải tự gọi `loop.shutdown_asyncgens()` trước `loop.close()` (https://docs.python.org/3/library/asyncio-runner.html, https://docs.python.org/3/library/asyncio-eventloop.html).",
     },
-    {
-      t: "**`async for` lấy phần tử tuần tự**: phần tử sau chỉ được hỏi khi thân vòng lặp xong phần tử trước.",
-      why: "Mỗi vòng `async for` await đúng một lần `__anext__`. Muốn tải nhiều trang cùng lúc thì tạo nhiều Task; xem asyncio: Event Loop, Task, TaskGroup.",
-    },
   ],
   sections: [
     {
@@ -76,7 +68,7 @@ BK.topic({
       points: [
         {
           t: "**Lấy async iterator** — `async for` gọi `__aiter__` một lần; đó là `def` thường, trả thẳng iterator.",
-          why: "Từ 3.7 `__aiter__` không được trả awaitable (https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators). Trả thứ khác thì `TypeError`.",
+          why: "Trước 3.7, `__aiter__` được phép trả awaitable; từ 3.7 thì không, trả thứ khác là `TypeError` (https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators). Vì vậy viết `def __aiter__`, chỉ `__anext__` là `async def`.",
         },
         {
           t: "**Await `__anext__` mỗi vòng** — generator chạy tới `yield` kế tiếp, được phép chờ I/O giữa chừng.",
@@ -84,11 +76,11 @@ BK.topic({
         },
         {
           t: "**Thân vòng lặp chạy** — xong thân mới hỏi phần tử sau, nên `async for` lấy tuần tự.",
-          why: "Mỗi vòng `async for` await đúng một lần `__anext__`. Muốn tải nhiều trang cùng lúc thì tạo nhiều Task.",
+          why: "Mỗi vòng `async for` await đúng một lần `__anext__`. Muốn tải nhiều trang cùng lúc thì tạo nhiều Task; xem asyncio: Event Loop, Task, TaskGroup.",
         },
         {
-          t: "**Hết thì `StopAsyncIteration`** — `async for` bắt nó và thoát vòng; thoát sớm bằng `break` thì bọc `aclosing()`.",
-          why: "`break` không đóng generator ngay: `finally` chỉ chạy khi generator bị finalize. `aclosing()` gọi `aclose()` khi rời khối nên cleanup xác định (https://docs.python.org/3/library/contextlib.html#contextlib.aclosing).",
+          t: "**Hết thì `StopAsyncIteration`** — `async for` bắt exception này và thoát vòng.",
+          why: "Thoát sớm bằng `break` thì không có `StopAsyncIteration`, nên cleanup của generator phải nhờ `aclosing()` (https://docs.python.org/3/library/contextlib.html#contextlib.aclosing).",
         },
       ],
     },

@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-websocket-sse-lifecycle.svg",
-      caption: "Server ASGI chuyển handshake, message và disconnect thành event; endpoint accept, lặp receive và send, bắt WebSocketDisconnect, dọn trong finally.",
+      caption: "Server ASGI chuyển handshake, message và disconnect thành event; endpoint `accept()`, lặp receive và send, bắt `WebSocketDisconnect`, dọn trong `finally`.",
       source: "https://asgi.readthedocs.io/en/latest/specs/www.html",
     },
     {

@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-exceptions-except-star.svg",
-      caption: "except Exception chỉ bắt nhánh Exception của cây, còn ExceptionGroup từ TaskGroup được except* tách theo loại và mọi nhánh khớp đều chạy.",
+      caption: "`except Exception` chỉ bắt nhánh `Exception` của cây, còn `ExceptionGroup` từ `TaskGroup` được `except*` tách theo loại và mọi nhánh khớp đều chạy.",
       source: "https://peps.python.org/pep-0654/",
     },
   ],

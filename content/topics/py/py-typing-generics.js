@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-typing-generics-variance.svg",
-      caption: "list[Circle] không thay được list[Shape] vì list sửa được, Sequence[Circle] thì được vì chỉ đọc, còn tham số Callable đi theo chiều ngược.",
+      caption: "`list[Circle]` không thay được `list[Shape]` vì list sửa được, `Sequence[Circle]` thì được vì chỉ đọc, còn tham số `Callable` đi theo chiều ngược.",
       source: "https://typing.python.org/en/latest/reference/generics.html",
     },
   ],

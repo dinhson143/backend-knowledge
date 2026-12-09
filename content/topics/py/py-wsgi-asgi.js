@@ -125,11 +125,11 @@ BK.topic({
     },
     {
       t: "**Worker treo bị giết** — im lặng quá `timeout` (30 giây) thì bị restart; khi deploy có `graceful_timeout` (30 giây) để làm xong request.",
-      why: "Hai thiết lập ở https://gunicorn.org/reference/settings/. Việc dài đưa ra job queue, đừng tăng `timeout` vô hạn.",
+      why: "Hai thiết lập nằm trong settings của Gunicorn (https://gunicorn.org/reference/settings/). Việc dài đưa ra job queue, đừng tăng `timeout` vô hạn.",
     },
     {
       t: "**`max_requests` và `preload_app`** — restart worker sau N request để chặn rò chậm; nạp app trước fork để tiết kiệm RAM nhờ copy-on-write.",
-      why: "https://gunicorn.org/reference/settings/. Connection DB và thread nền phải tạo sau fork, vì `fork` chỉ chép thread đang gọi.",
+      why: "Cả hai nằm trong settings của Gunicorn (https://gunicorn.org/reference/settings/). Connection DB và thread nền phải tạo sau fork, vì `fork` chỉ chép thread đang gọi.",
     },
     "**CPU-bound trong ASGI** — tính nặng trong `async def` chặn loop như `time.sleep`; đẩy sang `ProcessPoolExecutor` hoặc job queue, thread pool không cứu được vì GIL.",
     "**WSGI không có WebSocket chuẩn** — một lời gọi trả một response; dùng ASGI hoặc service riêng. `gevent` hỗ trợ nhưng ngoài chuẩn (https://asgi.readthedocs.io/en/latest/specs/main.html).",

@@ -21,12 +21,12 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-pytest-fixture-lifecycle.svg",
-      caption: "db_engine scope session sống cả lần chạy; db scope function mở transaction trước mỗi test và rollback sau đó; teardown ngược thứ tự setup.",
+      caption: "`db_engine` scope session sống cả lần chạy, `db` scope function mở transaction trước mỗi test và rollback sau đó.",
       source: "https://docs.pytest.org/en/stable/how-to/fixtures.html",
     },
     {
       src: "content/svg/py-pytest-patch-where.svg",
-      caption: "from import tạo tên charge riêng trong service: patch gateway.charge không đụng tới tên đó, phải patch service.charge.",
+      caption: "`from ... import` tạo tên `charge` riêng trong `service`, nên patch `gateway.charge` không đụng tới tên đó; phải patch `service.charge`.",
       source: "https://docs.python.org/3/library/unittest.mock.html#where-to-patch",
     },
   ],
@@ -96,12 +96,10 @@ BK.topic({
         ],
       },
       points: [
-        "**Teardown ngược thứ tự setup** — `db` rollback trước, `db_engine.dispose()` sau, nên connection đóng trước engine (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
         {
           t: "**Fixture lỗi trước `yield` thì teardown của nó không chạy**, nhưng fixture đã setup trước đó vẫn được dọn.",
-          why: "https://docs.pytest.org/en/stable/how-to/fixtures.html. Mỗi fixture chỉ nên mở một resource, không thì resource thứ nhất bị rò.",
+          why: "Mỗi fixture chỉ nên mở một resource, không thì resource thứ nhất bị rò (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
         },
-        "**Fixture chạy một lần mỗi test**: hai fixture cùng xin `db` nhận cùng object, nên dùng chung transaction (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
         "**`autouse=True`** cho việc phải có ở mọi test (reset cache, chặn mạng), đừng dùng để giấu phụ thuộc nghiệp vụ (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
       ],
     },

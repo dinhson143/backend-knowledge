@@ -59,8 +59,8 @@ BK.topic({
       why: "Cumulative gồm cả import lồng bên trong, self thì không (https://docs.python.org/3/using/cmdline.html#cmdoption-X).",
     },
     {
-      t: "**`lazy import json`** (3.15, PEP 810): tên gắn ngay, module chỉ nạp khi dùng lần đầu. CLI nhiều lệnh khởi động nhanh hơn.",
-      why: "Chỉ dùng ở top-level module, không trong hàm, class hay `try`; `lazy from x import *` là `SyntaxError` (https://peps.python.org/pep-0810/).",
+      t: "**`lazy import json`** (3.15, PEP 810): tên gắn ngay, module chỉ nạp khi dùng lần đầu.",
+      why: "Nhờ vậy CLI nhiều lệnh khởi động nhanh hơn. Chỉ dùng ở top-level module, không trong hàm, class hay `try`; `lazy from x import *` là `SyntaxError` (https://peps.python.org/pep-0810/).",
     },
     "Bật lazy toàn cục bằng `-X lazy_imports=all`, tắt bằng `none`, hoặc `PYTHON_LAZY_IMPORTS`; `sys.set_lazy_imports()` ưu tiên hơn cả hai (https://peps.python.org/pep-0810/).",
   ],

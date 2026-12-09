@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-subprocess-pipe-deadlock.svg",
-      caption: "Pipe đầy chặn process con trong khi cha wait() chờ con thoát; communicate() đọc pipe trong lúc chờ nên không kẹt.",
+      caption: "Pipe đầy chặn process con trong khi cha `wait()` chờ con thoát; `communicate()` đọc pipe trong lúc chờ nên không kẹt.",
       source: "https://docs.python.org/3/library/subprocess.html#subprocess.Popen.wait",
     },
   ],

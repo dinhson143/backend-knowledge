@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-docker-image-multistage.svg",
-      caption: "Stage build cài dependency từ uv.lock trước khi copy code; stage chạy cùng base image chỉ nhận /app/.venv.",
+      caption: "Stage build cài dependency từ `uv.lock` trước khi copy code; stage chạy cùng base image chỉ nhận `/app/.venv`.",
       source: "https://docs.astral.sh/uv/guides/integration/docker/",
     },
   ],
@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Stage chạy chỉ nhận venv** — cùng base image, `COPY --from=build /app/.venv /app/.venv`.",
-          why: "Shebang của script và `pyvenv.cfg` chứa đường dẫn tuyệt đối, nên venv chỉ đúng ở cùng interpreter, cùng đường dẫn (https://docs.python.org/3/library/venv.html). uv, compiler và cache không sang image cuối.",
+          why: "Shebang của script và `pyvenv.cfg` chứa đường dẫn tuyệt đối, nên venv chỉ đúng ở cùng interpreter, cùng đường dẫn; dùng cùng base image là cách chắc nhất (https://docs.python.org/3/library/venv.html). uv, compiler và cache không sang image cuối.",
         },
         {
           t: "**Chạy user thường** — đặt `USER 10001:10001` và viết `CMD` dạng exec như `[\"uvicorn\", ...]`.",
@@ -116,10 +116,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "**Venv không di chuyển được**: stage chạy cần cùng interpreter ở cùng đường dẫn; dùng cùng base image là cách chắc nhất.",
-      why: "Script trong venv có shebang tuyệt đối, `pyvenv.cfg` trỏ về Python gốc; docs venv gọi venv là không di chuyển, không copy được (https://docs.python.org/3/library/venv.html). Copy sang cùng base, cùng `/app/.venv` thì các đường dẫn đó vẫn đúng.",
-    },
     {
       t: "`--no-editable` chỉ cài code vào venv khi `pyproject.toml` có `[build-system]`; không có thì phải copy source sang stage chạy.",
       why: "Không có build system thì uv chỉ cài dependency, không build project, trừ khi đặt `tool.uv.package = true` (https://docs.astral.sh/uv/concepts/projects/config/). Editable install trỏ về thư mục source, mà stage chạy không có nó.",

@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-library-publishing-trusted-publishing.svg",
-      caption: "Tag v1.2.3 qua job build ra sdist và wheel; job publish đổi token OIDC lấy API token 15 phút rồi upload kèm attestation.",
+      caption: "Tag `v1.2.3` qua job build ra sdist và wheel; job publish đổi token OIDC lấy API token 15 phút rồi upload kèm attestation.",
       source: "https://docs.pypi.org/trusted-publishers/",
     },
   ],

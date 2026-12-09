@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/patterns-creational-four-ways.svg",
-      caption: "Bốn cách tách chỗ tạo object trong code mẫu: subclass chọn formatter, một factory tạo đủ một họ widget, builder kiểm luật ở `build()`, và một instance tạo ở chỗ wiring thay cho Singleton.",
+      caption: "Bốn cách tách chỗ tạo object: subclass chọn formatter, factory tạo đủ một họ widget, builder kiểm luật ở `build()`, instance tạo ở chỗ wiring thay Singleton.",
       source: "https://refactoring.guru/design-patterns/factory-method",
     },
   ],

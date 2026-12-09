@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-metaprogramming-class-creation.svg",
-      caption: "Câu lệnh class User(Model, table=\"users\") chọn metaclass, chạy thân class, để type.__new__ tạo class rồi gọi __set_name__ trước __init_subclass__.",
+      caption: "Câu lệnh `class User(Model, table=\"users\")` chọn metaclass, chạy thân class, để `type.__new__` tạo class rồi gọi `__set_name__` trước `__init_subclass__`.",
       source: "https://docs.python.org/3/reference/datamodel.html#customizing-class-creation",
     },
   ],
@@ -37,18 +37,18 @@ BK.topic({
   },
   points: [
     {
-      t: "**Class là instance của metaclass**: mặc định class dựng bằng `type(name, bases, namespace)`. Truyền `metaclass=...` để đổi (https://docs.python.org/3/reference/datamodel.html).",
-      why: "Vì class cũng là object nên có class của riêng nó; `type(type)` là `type`.",
+      t: "**Class là instance của metaclass**: mặc định class dựng bằng `type(name, bases, namespace)`; truyền `metaclass=...` để đổi.",
+      why: "Vì class cũng là object nên có class của riêng nó; `type(type)` là `type` (https://docs.python.org/3/reference/datamodel.html).",
     },
     {
-      t: "**`__init_subclass__`** là classmethod ngầm định; keyword argument ở dòng `class` chuyển vào đó. Lấy tham số cần dùng, chuyển phần còn lại cho `super().__init_subclass__` (https://docs.python.org/3/reference/datamodel.html).",
-      why: "`object.__init_subclass__` lỗi nếu nhận tham số lạ, nên không chuyển tiếp thì tham số sai bị bắt sớm.",
+      t: "**`__init_subclass__`** là classmethod ngầm định; keyword argument ở dòng `class` chuyển vào đó.",
+      why: "Lấy tham số cần dùng, chuyển phần còn lại cho `super().__init_subclass__` (https://docs.python.org/3/reference/datamodel.html). `object.__init_subclass__` ném lỗi khi nhận tham số lạ, nên tham số gõ sai bị bắt sớm.",
     },
     "**Thứ tự**: `__set_name__` chạy trước `__init_subclass__`, nên hook của subclass thấy descriptor đã khởi tạo xong (https://peps.python.org/pep-0487/).",
     "**Gán sau khi tạo class** (`A.x = c`) thì `__set_name__` không tự gọi; phải gọi tay `c.__set_name__(A, 'x')` (https://docs.python.org/3/reference/datamodel.html).",
     {
-      t: "**Xung đột metaclass**: chọn metaclass là metaclass dẫn xuất nhất trong các candidate; không có cái nào là subtype của tất cả thì `TypeError` (https://docs.python.org/3/reference/datamodel.html).",
-      why: "Hai thư viện mỗi bên một metaclass thì không kế thừa chung được; hook của PEP 487 tránh vấn đề này.",
+      t: "**Xung đột metaclass**: Python chọn metaclass dẫn xuất nhất trong các candidate; không có cái nào là subtype của tất cả thì `TypeError`.",
+      why: "Hai thư viện mỗi bên một metaclass thì không kế thừa chung được (https://docs.python.org/3/reference/datamodel.html); hook của PEP 487 tránh vấn đề này.",
     },
     "**Khi nào cần metaclass**: chỉ khi phải đổi quá trình dựng class (`__prepare__`, namespace đặc biệt). Docs liệt kê enum, interface checking, proxy, automatic property (https://docs.python.org/3/reference/datamodel.html).",
   ],

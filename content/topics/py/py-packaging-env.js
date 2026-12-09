@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-packaging-env-lock-flow.svg",
-      caption: "pyproject.toml khai khoảng phiên bản, uv lock ghi một nghiệm kèm hash, CI cài đúng lock vào .venv bằng uv sync --locked.",
+      caption: "`pyproject.toml` khai khoảng phiên bản, `uv lock` ghi một nghiệm kèm hash, CI cài đúng lock vào `.venv` bằng `uv sync --locked`.",
       source: "https://docs.astral.sh/uv/concepts/projects/sync/",
     },
   ],

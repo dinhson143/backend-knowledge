@@ -18,7 +18,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-data-model-dispatch.svg",
-      caption: "`2 + V(1)` đi qua bốn bước: tra `int.__add__` trên type, nhận `NotImplemented`, thử `V.__radd__` của vế phải, cả hai thất bại thì `TypeError`; bên phải là thứ tự `in` rơi từ `__contains__` xuống `__iter__` rồi `__getitem__`.",
+      caption: "`2 + V(1)` đi qua bốn bước từ `int.__add__` tới `V.__radd__` rồi `TypeError`; bên phải là thứ tự `in` rơi từ `__contains__` xuống `__iter__` rồi `__getitem__`.",
       source: "https://docs.python.org/3/reference/datamodel.html",
     },
   ],
@@ -64,8 +64,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Ghi đè `__eq__` làm mất hash** — `P.__hash__` → `None`, `{P(1)}` → `TypeError`. Sửa: `def __hash__(self): return hash(self.x)`, `x` không đổi sau khi tạo.",
-      why: "Giữ hash theo identity thì hai object bằng nhau có hash khác nhau (https://docs.python.org/3/reference/datamodel.html). Object mutable có `__eq__` thì không nên hashable.",
+      t: "**Ghi đè `__eq__` làm mất hash** — `P.__hash__` thành `None`, nên `{P(1)}` ném `TypeError`.",
+      why: "Sửa bằng `def __hash__(self): return hash(self.x)`, với `x` không đổi sau khi tạo. Giữ hash theo identity thì hai object bằng nhau có hash khác nhau (https://docs.python.org/3/reference/datamodel.html). Object mutable có `__eq__` thì không nên hashable.",
     },
     "**Không định nghĩa `__eq__`** — `Q(1) == Q(1)` → `False`, `len({Q(1), Q(1)})` → `2`, vì `__eq__` mặc định so `is` (https://docs.python.org/3/reference/datamodel.html).",
     {
@@ -86,7 +86,7 @@ BK.topic({
       points: [
         {
           t: "**Tra `__add__` trên type vế trái** — ở đây là `int.__add__(2, V(1))`.",
-          why: "Interpreter tra special method trên type, bỏ qua `__dict__` của instance, nên gán dunder lên instance không có tác dụng (https://docs.python.org/3/reference/datamodel.html).",
+          why: "Interpreter tra special method trên type, bỏ qua `__dict__` của instance (https://docs.python.org/3/reference/datamodel.html).",
         },
         {
           t: "**Vế trái trả `NotImplemented`** vì `int` không biết cộng `V`.",
