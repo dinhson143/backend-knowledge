@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/lld-task-scheduler-heap-timeline.svg",
-      caption: "Demo đồng hồ giả từ giây 0 tới 7: heap luôn đưa task sớm nhất lên đỉnh, `boom` lỗi ở giây 1 thì bị gỡ, R cộng 3 giây rồi vào lại heap, nên log là R, A, R, B, R.",
+      caption: "Demo đồng hồ giả từ giây 0 tới 7: heap đưa task sớm nhất lên đỉnh, `boom` lỗi ở giây 1 bị gỡ, R cộng 3 giây rồi vào lại heap, nên log là R, A, R, B, R.",
       source: "https://docs.python.org/3/library/heapq.html",
     },
   ],

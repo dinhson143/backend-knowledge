@@ -25,7 +25,7 @@ BK.topic({
     head: ["Tiêu chí", "Kế thừa để đổi hành vi", "Composition và DI"],
     rows: [
       {
-        cells: ["Số class khi có hai trục thay đổi", "Nhân: 3 kênh x 2 chính sách là 6 subclass.", "Cộng: 3 kênh + 2 chính sách là 5 class."],
+        cells: ["Số class khi có hai trục thay đổi", "Nhân: 3 kênh × 2 chính sách là 6 subclass.", "Cộng: 3 kênh + 2 chính sách là 5 class."],
         why: "Mỗi subclass chốt cứng một tổ hợp. Ghép object thì tổ hợp được chọn lúc khởi tạo, thêm kênh thứ tư chỉ thêm một class.",
       },
       ["Đổi hành vi lúc runtime", "Không: lớp cha chốt lúc định nghĩa class.", "Có: truyền object khác vào constructor."],

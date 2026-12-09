@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/lld-board-games-two-rules.svg",
-      caption: "Tic-tac-toe xét thắng bằng bộ đếm hàng, cột, chéo nên X thắng ngay khi bộ đếm chéo lên 3; Snake & Ladder tra map `jumps` sau mỗi lần tung với xúc xắc giả nên chín lượt lặp lại được.",
+      caption: "Tic-tac-toe xét thắng bằng bộ đếm hàng, cột, chéo nên X thắng khi bộ đếm chéo lên 3; Snake & Ladder tra `jumps` sau mỗi lần tung xúc xắc giả nên chín lượt lặp lại được.",
       source: "https://docs.python.org/3/library/random.html",
     },
   ],

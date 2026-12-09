@@ -386,7 +386,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Phỏng vấn: nêu bảng thao tác → cấu trúc và bất biến trước, rồi code `OrderedDict`, còn giờ thì tự viết linked list.", why: "Nêu thiết kế trước cho interviewer chặn hướng sai sớm. `OrderedDict` cho bản chạy được nhanh, bản tự viết cho thấy bạn hiểu bên trong." },
+    { t: "Phỏng vấn: nêu bảng thao tác → cấu trúc và bất biến trước, rồi code `OrderedDict`, còn thời gian thì tự viết linked list.", why: "Nêu thiết kế trước cho interviewer chặn hướng sai sớm. `OrderedDict` cho bản chạy được nhanh, bản tự viết cho thấy bạn hiểu bên trong." },
     {
       t: "Nối sang System Design: Redis có `allkeys-lru`, `allkeys-lfu` nhưng cài **gần đúng** bằng lấy mẫu vài key.",
       why: "LRU chính xác tốn bộ nhớ hơn (https://redis.io/docs/latest/develop/reference/eviction/). Xem Caching.",

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/lld-chess-pinned-bishop.svg",
-      caption: "Tượng e2 bị xe e8 ghim vào vua e1: nó có 9 nước giả định, nhưng đi thử nước nào cũng mở cột e cho xe chiếu vua, nên bộ lọc bỏ cả 9 và ván vẫn tiếp tục nhờ nước vua.",
+      caption: "Tượng e2 bị xe e8 ghim vào vua e1: cả 9 nước giả định đều mở cột e cho xe chiếu vua nên bị lọc bỏ, và ván tiếp tục nhờ nước vua.",
       source: "https://handbook.fide.com/chapter/E012023",
     },
   ],

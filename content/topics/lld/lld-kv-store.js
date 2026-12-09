@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/lld-kv-store-undo-log.svg",
-      caption: "Trace của test commit gộp vào cha: mỗi tầng BEGIN chỉ nhớ giá trị trước lần đổi đầu tiên, COMMIT tầng trong gộp log lên cha mà cha vẫn giữ 'gốc', nên ROLLBACK ngoài trả đúng trạng thái trước BEGIN.",
+      caption: "Mỗi tầng BEGIN chỉ nhớ giá trị trước lần đổi đầu; COMMIT tầng trong gộp log lên cha mà cha vẫn giữ 'gốc', nên ROLLBACK ngoài trả đúng trạng thái trước BEGIN.",
       source: "https://www.postgresql.org/docs/current/sql-release-savepoint.html",
     },
   ],

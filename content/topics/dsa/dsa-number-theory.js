@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/dsa-number-theory-modpow-sieve.svg",
-      caption: "`mod_pow(3, 13, 7)` đi qua bốn bit của 13 = 1101 và ra 3 sau bốn vòng; sàng tới 30 chỉ cần i = 2, 3, 5 gạch bội từ i × i là còn đúng 10 số nguyên tố.",
+      caption: "`mod_pow(3, 13, 7)` đi qua bốn bit của 13 = 1101 và ra 3; sàng tới 30 chỉ gạch bội của 2, 3, 5 từ i × i và còn đúng 10 số nguyên tố.",
       source: "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html",
     },
   ],

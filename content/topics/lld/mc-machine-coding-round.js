@@ -27,7 +27,7 @@ BK.topic({
     },
     {
       t: "**Chia lớp**: model (dữ liệu), service (luật, trạng thái), strategy (điểm hay đổi), repository (`dict` trong RAM), driver (đọc lệnh, in kết quả).",
-      why: "Đổi luật sửa service/strategy, đổi cách nhập chỉ sửa driver, “lưu vào DB” thì thay repository. Mỗi thay đổi chạm một chỗ (SRP, OCP ở bài `solid`).",
+      why: "Đổi luật sửa service/strategy, đổi cách nhập chỉ sửa driver, “lưu vào DB” thì thay repository. Mỗi thay đổi chạm một chỗ, đúng SRP và OCP; xem SOLID.",
     },
     {
       t: "**Dùng thư viện chuẩn**: `@dataclass`, `Enum` cho trạng thái, `abc.ABC` cho interface.",
@@ -39,11 +39,11 @@ BK.topic({
     },
     {
       t: "**Test trong cùng file** bằng `unittest.TestCase`: happy path, lỗi nghiệp vụ, một test cho strategy thay được.",
-      why: "Thư viện chuẩn, không cần cài (https://docs.python.org/3/library/unittest.html). Test strategy chứng minh bằng code rằng phần mở rộng cắm vào được; chọn loại test xem `code-testing-fundamentals`.",
+      why: "Thư viện chuẩn, không cần cài (https://docs.python.org/3/library/unittest.html). Test strategy chứng minh bằng code rằng phần mở rộng cắm vào được; chọn loại test: xem Kiểm thử căn bản.",
     },
     {
       t: "**Thread-safe chỉ khi đề hỏi**: một lock quanh mỗi method public của service là đủ đúng.",
-      why: "Lock biến “tìm chỗ trống rồi gán xe” thành một bước, hết check-then-act. Khuôn chung ở `conc-classic-problems`.",
+      why: "Lock biến “tìm chỗ trống rồi gán xe” thành một bước, hết check-then-act. Khuôn chung: xem Bài coding concurrency kinh điển.",
     },
     {
       t: "**Đặt tên theo đề**: đề nói “spot”, “ticket” thì class là `Spot`, `Ticket`; tránh `Manager`, `Helper`, `Util`.",
@@ -235,7 +235,7 @@ BK.topic({
           },
           {
             cells: ["\"Tính phí theo giờ\"", "`entered_at` trong `Ticket`, interface `Pricing`", "Cách chọn chỗ"],
-            why: "Phí là trục đổi thứ hai nên cũng nằm sau interface; `leave` trả phí. Truyền đồng hồ vào (như `clock` ở `conc-classic-problems`) để test không phụ thuộc giờ thật.",
+            why: "Phí là trục đổi thứ hai nên cũng nằm sau interface; `leave` trả phí. Truyền đồng hồ vào (như `clock` ở Bài coding concurrency kinh điển) để test không phụ thuộc giờ thật.",
           },
           {
             cells: ["\"Nhiều tầng\"", "Thêm `Floor`; picker nhận danh sách tầng", "Luật vé, driver"],
@@ -255,7 +255,7 @@ BK.topic({
   tips: [
     {
       t: "Thuộc sẵn bộ khung (`dataclass`, exception riêng, interface strategy, driver, test) và gõ trong 5 phút đầu sau khi chốt phạm vi.",
-      why: "Khung giống nhau giữa các đề, thời gian nên dành cho luật nghiệp vụ. Luyện bằng các đề trong `lld-problems-list`.",
+      why: "Khung giống nhau giữa các đề, thời gian nên dành cho luật nghiệp vụ. Luyện bằng các đề ở Bài LLD kinh điển.",
     },
     {
       t: "Sau mỗi mốc chạy lại toàn bộ test; không để code không chạy được quá 10 phút.",

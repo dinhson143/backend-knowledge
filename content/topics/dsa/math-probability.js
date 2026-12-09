@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/math-probability-birthday-reservoir.svg",
-      caption: "Xác suất có cặp trùng sinh nhật vượt 50% ở 23 người và lên 0,970 ở 50 người; bên phải, reservoir k = 3 cho phần tử thứ i + 1 vào mẫu với xác suất 3/(i + 1).",
+      caption: "Xác suất có cặp trùng sinh nhật vượt 50% ở 23 người và đạt 0,970 ở 50 người; reservoir k = 3 nhận phần tử thứ i + 1 với xác suất 3/(i + 1).",
       source: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
     },
   ],

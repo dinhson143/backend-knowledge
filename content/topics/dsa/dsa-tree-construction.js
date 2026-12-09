@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/dsa-tree-construction-pre-in.svg",
-      caption: "Mỗi lần gọi `build` lấy gốc kế tiếp từ preorder, tìm vị trí của nó trong inorder để chia trái và phải, nên năm lần gọi dựng đúng cây 3 → (9, 20 → (15, 7)).",
+      caption: "Mỗi lần gọi `build` lấy gốc kế tiếp từ preorder và chia inorder quanh gốc đó, nên năm lần gọi dựng đúng cây 3 → (9, 20 → (15, 7)).",
     },
   ],
   table: {

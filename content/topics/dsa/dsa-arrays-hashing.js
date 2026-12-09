@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/dsa-arrays-hashing-two-sum-groups.svg",
-      caption: "Two Sum trên [3, 5, 11, 4, 8] với đích 12 tra phần bù trước khi ghi nên tìm ra [3, 4] sau một lượt; Group Anagrams dùng bộ đếm chữ làm key để gom ba nhóm.",
+      caption: "Two Sum trên [3, 5, 11, 4, 8], đích 12, tra phần bù trước khi ghi và tìm ra [3, 4] sau một lượt; Group Anagrams gom ba nhóm theo bộ đếm chữ.",
     },
   ],
   table: {
