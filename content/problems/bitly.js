@@ -133,7 +133,7 @@ BK.problem({
             ],
             good: ["cache"],
             lesson: "Cache gánh gần hết traffic đọc; chọn 302 để giữ quyền đo và kiểm soát link.",
-            detail: "Hit rate trên 90% nên vài read replica là đủ. Đổi hay xoá link thì phải **xoá key cache** cùng lúc, không thì user bị chuyển tới đích cũ tới khi TTL hết.",
+            detail: "Suy luận: hit rate cao (ví dụ trên 90%) thì vài read replica là đủ. Đổi hay xoá link thì phải **xoá key cache** cùng lúc, không thì user bị chuyển tới đích cũ tới khi TTL hết.",
           },
         ],
       },
@@ -168,7 +168,7 @@ BK.problem({
       good: "302 để browser không cache vĩnh viễn.",
       great: "302: giữ quyền đo click, đổi đích, hết hạn link; đổi lại chịu thêm chút tải.",
       why: {
-        bad: "Browser cache 301 vĩnh viễn và không gọi server nữa. Mất đếm click, không đổi đích, không hết hạn link được.",
+        bad: "301 được cache theo mặc định nên browser có thể giữ rất lâu và không gọi server nữa. Mất đếm click, không đổi đích, không hết hạn link được.",
         good: "302 buộc browser hỏi lại server mỗi lần. Nhưng chưa nêu cái giá (thêm tải) và lý do nghiệp vụ.",
         great: "Analytics, đổi đích và hết hạn là giá trị cốt lõi của dịch vụ. Cache và CDN đã hấp thụ phần tải thêm.",
       },

@@ -29,7 +29,7 @@ BK.problem({
       why: "Push không đảm bảo giao (FCM chỉ xác nhận đã nhận để chuyển đi). Sync định kỳ là lưới an toàn, push chỉ rút ngắn độ trễ.",
     },
   ],
-  capacity: "Giả định 3 triệu thiết bị, mỗi thiết bị sync mỗi 5 phút: 3.000.000 / 300 s = 10.000 sync/s trung bình, peak ×3 = 30.000/s. Heartbeat rỗng chiếm 99,9% (~30.000 lần/s) còn lệnh thật ~30/s. Mỗi heartbeat tốn 5 truy vấn thì DB phải chịu ~150.000 truy vấn/s; với cache trả EMPTY thì DB chỉ thấy ~30 lệnh/s cộng ghi last_seen gộp theo lô (3.000.000 thiết bị / cửa sổ 10 s ≈ 300.000 dòng mỗi lô).",
+  capacity: "Giả định 3 triệu thiết bị, mỗi thiết bị sync mỗi 5 phút: 3.000.000 / 300 s = 10.000 sync/s trung bình, peak ×3 = 30.000/s. Heartbeat rỗng chiếm 99,9% (~30.000 lần/s) còn lệnh thật ~30/s. Mỗi heartbeat tốn 5 truy vấn thì DB phải chịu ~150.000 truy vấn/s; với cache trả EMPTY thì DB chỉ thấy ~30 lệnh/s cộng ghi last_seen gộp theo lô (30.000 heartbeat/s × cửa sổ 10 s ≈ 300.000 dòng mỗi lô lúc peak).",
   entities: ["Device", "Command (id, version, status)", "CommandHistory", "DeviceState (last_seen)", "OutboxEvent"],
   api: [
     "POST /devices/{id}/commands { type, payload } → 202 { commandId, version }",
@@ -196,7 +196,7 @@ BK.problem({
       why: {
         bad: "Đánh dấu hoàn tất ngay lúc trả thì response rớt đồng nghĩa lệnh mất vĩnh viễn, mà server không có dấu hiệu nào để phát hiện.",
         good: "Có ack nhưng nếu server không giữ trạng thái chờ ack thì không biết khi nào cần giao lại, và ack của lệnh cũ có thể đè lệnh mới.",
-        great: "Giữ trạng thái DELIVERED và giao lại tới khi nhận ack khớp version; ack trùng trả kết quả cũ, ack sai version bị bỏ. Thiết bị lưu version đã xử lý để lệnh giao lại không chạy hai lần. Exactly-once trên mạng không có, chỉ là at-least-once cộng idempotent (xem https://docs.stripe.com/api/idempotent_requests về cách đặt idempotency key).",
+        great: "Giữ trạng thái DELIVERED và giao lại tới khi nhận ack khớp version; ack trùng trả kết quả cũ, ack sai version bị bỏ. Thiết bị lưu version đã xử lý để lệnh giao lại không chạy hai lần. Exactly-once trên mạng không có, chỉ là at-least-once cộng idempotent, như cách Stripe dùng idempotency key (https://docs.stripe.com/api/idempotent_requests).",
       },
     },
     {

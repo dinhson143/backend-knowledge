@@ -261,7 +261,7 @@ BK.problem({
           why: "Zone-aware replication rải replica của một series sang các zone khác nhau (https://grafana.com/docs/mimir/latest/references/architecture/components/ingester/).",
         },
         {
-          t: "Agent đệm bằng WAL và retry có backoff khi nhận 5xx; không retry 4xx.",
+          t: "Agent đệm bằng WAL và retry có backoff khi nhận 5xx hoặc 429; không retry 4xx khác.",
           why: "Spec remote write bắt buộc retry 5xx có backoff và cấm retry 4xx trừ 429 (https://prometheus.io/docs/specs/prw/remote_write_spec/). Retry 4xx chỉ làm bão request mà không bao giờ thành công.",
         },
         {

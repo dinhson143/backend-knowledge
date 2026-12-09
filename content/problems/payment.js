@@ -26,10 +26,10 @@ BK.problem({
     },
     {
       t: "~10k TPS lúc peak; bảo mật PCI DSS",
-      why: "Khó ở tính đúng đắn, không ở throughput: 10k TPS không lớn với Postgres có partition. Tokenize vào Card Vault để thu hẹp phạm vi PCI DSS (cách giảm phạm vi, không phải điều PCI bắt buộc).",
+      why: "Khó ở tính đúng đắn, không ở throughput: suy luận là 10k TPS vừa sức Postgres có partition. Tokenize vào Card Vault để thu hẹp phạm vi PCI DSS (cách giảm phạm vi, không phải điều PCI bắt buộc).",
     },
   ],
-  capacity: "10k TPS không lớn với Postgres có partition; khó là tính đúng đắn khi gọi hệ thống bên ngoài không tin cậy.",
+  capacity: "Giả định peak ~10k TPS. Suy luận: mức này Postgres có partition (rồi shard theo merchant) gánh được; khó là tính đúng đắn khi gọi hệ thống bên ngoài không tin cậy.",
   entities: ["Merchant", "PaymentIntent", "Transaction (attempt)", "LedgerEntry", "Refund"],
   api: [
     "POST /payment-intents { amount, currency } + header Idempotency-Key",
@@ -97,7 +97,7 @@ BK.problem({
               ["pay", "psp", "charge $50 · idem pi_1"],
               ["psp", "pay", "approved", "ok"],
             ],
-            detail: "Authorize giữ tiền trên thẻ, capture mới chuyển tiền; key `pi_1` để PSP/acquirer không trừ lần hai khi retry (Visa không nhận idempotency key). Thường Vault tự forward request kèm số thẻ (proxy) để Payment Service khỏi vào phạm vi PCI.",
+            detail: "Authorize giữ tiền trên thẻ, capture mới chuyển tiền; key `pi_1` để PSP không trừ lần hai khi retry; key này chỉ có ở API của PSP, mạng thẻ như Visa không nhận nó. Thường Vault tự forward request kèm số thẻ (proxy) để Payment Service khỏi vào phạm vi PCI.",
           },
           {
             note: "Cập nhật trạng thái + ghi **ledger double-entry** trong một transaction.",
@@ -151,7 +151,7 @@ BK.problem({
           {
             note: "Gọi PSP rồi Payment Service **crash** trước khi ghi kết quả.",
             msgs: [["pay", "psp", "charge pi_2"]],
-            set: { pay: "💥 crash", db: "pi_2 PROCESSING" },
+            set: { pay: "crash", db: "pi_2 PROCESSING" },
             bad: ["pay"],
             detail: "DB chỉ còn `pi_2 PROCESSING`: tiền có thể đã trừ hoặc chưa. Không ghi PROCESSING trước thì intent vẫn CREATED và khách có thể bị charge lại.",
           },
@@ -163,7 +163,7 @@ BK.problem({
               ["pay", "psp", "GET status pi_2"],
               ["psp", "pay", "approved", "ok"],
             ],
-            detail: "**Reconciler** hỏi kết quả thật thay vì đoán; PSP trả `approved` nghĩa là tiền đã trừ. PSP báo không tìm thấy thì retry cùng key hoặc void trước, không đánh FAILED ngay vì request cũ vẫn có thể tới muộn (Stripe giữ key ít nhất 24 giờ — https://docs.stripe.com/api/idempotent_requests).",
+            detail: "**Reconciler** hỏi kết quả thật thay vì đoán; PSP trả `approved` nghĩa là tiền đã trừ. PSP báo không tìm thấy thì retry cùng key hoặc void trước, không đánh FAILED ngay vì request cũ vẫn có thể tới muộn. Retry cùng key chỉ an toàn khi PSP còn giữ key, Stripe giữ ít nhất 24 giờ (https://docs.stripe.com/api/idempotent_requests).",
           },
           {
             note: "Hoàn tất trạng thái + ledger; cuối ngày đối soát với file settlement của ngân hàng.",
@@ -194,7 +194,7 @@ BK.problem({
       good: "Bảng transaction có trạng thái.",
       great: "Ledger double-entry append-only, đối soát với settlement file.",
       why: {
-        bad: "`UPDATE balance` ghi đè giá trị cũ, không còn dấu vết. Hai update đồng thời có thể mất cập nhật mà không ai biết.",
+        bad: "`UPDATE balance` ghi đè giá trị cũ, không còn dấu vết. Đọc số dư lên app rồi ghi lại thì hai update đồng thời có thể mất cập nhật mà không ai biết.",
         good: "Lưu được lịch sử từng giao dịch. Nhưng thiếu bất biến tự kiểm tra (vào bằng ra), sai sót vẫn lọt.",
         great: "Mỗi giao dịch là cặp debit/credit tổng bằng 0, nên lệch là thấy ngay. Append-only không sửa được lịch sử và audit log ghi lại mọi thao tác; reconciliation với settlement file bắt sai lệch với ngân hàng.",
       },

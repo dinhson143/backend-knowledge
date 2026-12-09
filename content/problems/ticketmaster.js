@@ -17,7 +17,7 @@ BK.problem({
     },
     {
       t: "Chịu được event hot (10M user cùng lúc)",
-      why: "Traffic gấp hàng trăm lần trong vài phút, autoscale không kịp. Sinh ra Waiting Room: xếp hàng từ cửa vào.",
+      why: "Traffic gấp hàng trăm lần trong vài phút, autoscale không kịp. Vì vậy cần Waiting Room: xếp hàng ngay từ cửa vào.",
     },
     {
       t: "Search < 500ms; đọc gấp ~100 lần ghi",
@@ -36,7 +36,7 @@ BK.problem({
     "**Waiting Room** admit theo đợt, vì lúc mở bán có thể 10M user ập vào.",
     "**Search + Elasticsearch** tách riêng để full-text và tải đọc không chạm luồng đặt vé.",
     "**Booking Service** dùng Postgres để không bán trùng, và Redis lock có TTL tự nhả khi user bỏ ngang.",
-    "**Stripe** gánh PCI DSS.",
+    "**Stripe** nhận dữ liệu thẻ, nên hệ thống không lưu số thẻ và phạm vi PCI DSS thu hẹp.",
   ],
   hld: {
     id: "hld-ticketmaster",
@@ -136,14 +136,14 @@ BK.problem({
             note: "Ghi DB bằng **conditional update** trong transaction, rồi xoá lock.",
             msgs: [
               ["booking", "pg", "UPDATE SOLD WHERE AVAILABLE"],
-              ["pg", "booking", "1 row ✓", "ok"],
+              ["pg", "booking", "1 row", "ok"],
               ["booking", "redis", "DEL ticket:A1", "ok"],
               ["booking", "client", "Confirmed", "ok"],
             ],
             set: { pg: "A1: SOLD", redis: "trống" },
             good: ["pg"],
             lesson: "Redis TTL lock giữ chỗ ngắn hạn và tự nhả; Postgres vẫn là source of truth.",
-            detail: "`WHERE status='AVAILABLE'` sai thì 0 dòng đổi, Booking refund thay vì bán trùng. Đổi được 1 dòng mới `DEL ticket:A1` (nên kiểm giá trị vẫn là user42); tính đúng cuối cùng do Postgres đảm bảo.",
+            detail: "Ghế không còn `AVAILABLE` thì 0 dòng đổi, Booking refund thay vì bán trùng. Đổi được 1 dòng mới xoá lock, và chỉ xoá khi giá trị vẫn là `user42` (kiểm rồi xoá trong một Lua script). Tính đúng cuối cùng do Postgres đảm bảo.",
           },
         ],
       },

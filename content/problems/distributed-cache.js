@@ -335,7 +335,7 @@ BK.problem({
         },
         {
           t: "Chọn số RAM theo đường cong hit ratio, không theo kích thước toàn bộ dữ liệu.",
-          why: "Theo luật Pareto, phần nhỏ key nhận phần lớn truy cập. Đo hit ratio khi giảm `maxmemory` dần trên một phần cụm để biết điểm thêm RAM không còn đáng.",
+          why: "Truy cập cache thường lệch: phần nhỏ key nhận phần lớn truy cập. Đo hit ratio khi giảm `maxmemory` dần trên một phần cụm để biết điểm thêm RAM không còn đáng.",
         },
       ],
     },

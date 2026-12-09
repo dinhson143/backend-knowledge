@@ -126,7 +126,7 @@ BK.problem({
             msgs: [
               ["worker", "target", "call, key=exec-10:05", "err"],
             ],
-            set: { db: "10:05 RUNNING a1", worker: "💥 down" },
+            set: { db: "10:05 RUNNING a1", worker: "down" },
             bad: ["worker"],
             detail: "Không ai biết dịch vụ đích đã nhận lệnh hay chưa. Heartbeat ngừng nên `lease_until` sẽ trôi qua.",
           },
@@ -149,7 +149,7 @@ BK.problem({
             set: { worker: "worker mới" },
             good: ["worker"],
             lesson: "Queue giao trùng là bình thường; điều kiện trên trạng thái biến nó thành vô hại.",
-            detail: "SQS là at-least-once nên một message có thể tới hai lần ngay cả trong visibility timeout.",
+            detail: "Worker chết chưa xoá message, nên hết visibility timeout SQS giao lại nó. Standard queue là at-least-once nên kể cả khi không ai chết, một message vẫn có thể tới hai lần (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).",
           },
           {
             note: "Lần thử 2 chạy; dịch vụ đích thấy **key cũ** nên không làm lại.",
@@ -197,7 +197,7 @@ BK.problem({
       why: {
         bad: "SQS là at-least-once nên không đảm bảo một message không tới hai lần (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Khoá TTL không có fencing thì worker bị GC pause vẫn ghi sau khi khoá đã sang người khác. Xem Distributed Lock.",
         good: "Ghi có điều kiện chỉ cho một worker thắng và lease cho phép thu hồi việc của worker chết. Nhưng worker cũ tỉnh lại vẫn có thể chốt đè, và hiệu ứng ở dịch vụ đích vẫn có thể lặp.",
-        great: "Mỗi lần thu hồi tăng `attempt`; mọi ghi trạng thái đều kèm `attempt` nên ghi của chủ cũ trả 0 dòng. Key `(job_id, scheduled_at)` không đổi giữa các lần thử nên dịch vụ đích bỏ hiệu ứng lặp. Xem Idempotency.",
+        great: "Lần claim sau khi thu hồi tăng `attempt`; mọi ghi trạng thái đều kèm `attempt` nên ghi của chủ cũ trả 0 dòng. Key `(job_id, scheduled_at)` không đổi giữa các lần thử nên dịch vụ đích bỏ hiệu ứng lặp. Xem Idempotency.",
       },
     },
     {

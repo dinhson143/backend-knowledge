@@ -21,14 +21,14 @@ BK.problem({
     },
     {
       t: "Thu hồi quyền có hiệu lực trong vài chục giây",
-      why: "JWT stateless sống tới khi hết hạn nên khoá user không có tác dụng ngay. Cache quyết định TTL ngắn kèm trạng thái user chặn trần độ trễ thu hồi bằng TTL.",
+      why: "JWT stateless sống tới khi hết hạn nên khoá user không có tác dụng ngay. Gateway kiểm trạng thái user qua cache TTL ngắn, nên khoá user có hiệu lực chậm nhất bằng TTL.",
     },
     {
       t: "Mọi quyết định audit được",
       why: "Điều tra sự cố cần biết ai làm gì và vì sao bị từ chối. Gateway gắn header danh tính và mã quyết định máy đọc được, ghi vào access log.",
     },
   ],
-  capacity: "Giả định 20k req/s peak, 10 gateway instance (2k req/s mỗi instance). Cache hit 90% nên service authz nhận ~2k req/s. 200k user hoạt động × 10 route khác nhau × ~200 B ≈ 400 MB cache tổng, vài chục MB mỗi instance nếu cache theo instance.",
+  capacity: "Giả định 20k req/s peak, 10 gateway instance (2k req/s mỗi instance). Cache hit 90% nên service authz nhận ~2k req/s. 200k user hoạt động × 10 route khác nhau × ~200 B ≈ 400 MB cache tổng; mỗi instance chỉ ~40 MB nếu chia user cố định theo instance, còn không thì mỗi instance có thể phải giữ gần hết.",
   entities: ["Route", "Permission", "Role", "Principal (user hoặc thiết bị)", "Decision"],
   api: [
     "Client → Gateway: mọi API upstream + header Authorization (JWT) hoặc chữ ký thiết bị",
@@ -127,7 +127,7 @@ BK.problem({
             note: "Upstream verify chữ ký, cửa sổ timestamp và thiết bị chưa bị thu hồi.",
             msgs: [["svc", "gw", "200", "ok"], ["gw", "device", "200", "ok"]],
             lesson: "Hai loại client, hai đường xác thực, một cửa vào; bypass phải tường minh.",
-            detail: "Timestamp ngoài cửa sổ (ví dụ ±5 phút) bị từ chối để chặn replay; cần chặt hơn thì thêm nonce. Cache kết quả verify chữ ký được, nhưng vẫn tra danh sách thu hồi mỗi request.",
+            detail: "Timestamp ngoài cửa sổ (ví dụ ±5 phút) bị từ chối để chặn replay; cần chặt hơn thì thêm nonce. Mỗi chữ ký phủ timestamp và hash body nên không tái dùng kết quả verify được; cache public key của thiết bị thì được, nhưng vẫn tra danh sách thu hồi mỗi request.",
           },
         ],
       },
@@ -164,7 +164,7 @@ BK.problem({
       great: "Cache + single-flight cho key đang tải, circuit breaker và giới hạn connection tới authz, tắt ext_authz cho route đã tự xác thực.",
       why: {
         bad: "Thêm một hop mạng vào mọi request và tải authz bằng tải cả hệ thống. Authz chậm là mọi API chậm theo.",
-        good: "Cắt phần lớn lời gọi nên latency và tải authz giảm mạnh. Nhưng key hết hạn đồng loạt làm nhiều request cùng gọi authz (stampede), như sim `stampede`.",
+        good: "Cắt phần lớn lời gọi nên latency và tải authz giảm mạnh. Nhưng key hết hạn đồng loạt làm nhiều request cùng gọi authz (stampede), như sim Cache stampede và single flight.",
         great: "Single-flight để một request tải, các request khác chờ. Circuit breaker chặn lan sự cố (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking). Route thiết bị bỏ hẳn hop authz vì đã có chữ ký.",
       },
     },
@@ -229,9 +229,9 @@ BK.problem({
         },
         {
           t: "Single-flight và giới hạn connection tới authz để tránh stampede khi key hết hạn đồng loạt.",
-          why: "Nhiều request cùng key mà cùng gọi authz làm tải đột biến đúng lúc cache trống. Xem sim `stampede`.",
+          why: "Nhiều request cùng key mà cùng gọi authz làm tải đột biến đúng lúc cache trống. Xem sim Cache stampede và single flight.",
         },
-        "Cache kết quả verify chữ ký thiết bị, vì verify tốn CPU; vẫn tra danh sách thu hồi mỗi request.",
+        "Cache public key thiết bị để verify không phải tra DB; vẫn tra danh sách thu hồi mỗi request.",
         "Rate limit theo principal ở gateway để một client lỗi không đè authz.",
       ],
     },
@@ -278,7 +278,7 @@ BK.problem({
         "Đổi role tăng version trong cache key để quyết định cũ không dùng lại, khỏi phải xoá hàng loạt.",
         {
           t: "Khi policy phức tạp hơn bảng route → permission, chuyển sang policy engine (ABAC/ReBAC) sau cùng interface Check.",
-          why: "Interface Check { request } → decision giữ nguyên nên gateway không đổi. Xem topic `authz-models`.",
+          why: "Interface Check { request } → decision giữ nguyên nên gateway không đổi. Xem RBAC, ABAC & ReBAC.",
         },
         "Cân chi phí: cache nhiều RAM hơn thì ít gọi authz hơn; đo hit ratio và p99 trước khi tăng TTL.",
       ],

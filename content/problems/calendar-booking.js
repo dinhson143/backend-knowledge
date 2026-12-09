@@ -262,7 +262,7 @@ BK.problem({
         },
         {
           t: "Scheduler nạp trước job của vài phút tới vào queue chia partition theo user.",
-          why: "Khoảng 33.000 nhắc/s ở giờ tròn không thể đợi poll DB đúng giây đó. Nạp trước rải tải đọc DB ra vài phút, worker scale theo partition.",
+          why: "Theo giả định capacity, khoảng 33.000 nhắc/s ở giờ tròn không thể đợi poll DB đúng giây đó. Nạp trước rải tải đọc DB ra vài phút, worker scale theo partition.",
         },
       ],
     },
@@ -313,7 +313,7 @@ BK.problem({
       points: [
         {
           t: "Đồng bộ lịch ngoài bằng incremental sync token thay vì tải lại toàn bộ.",
-          why: "Google Calendar API trả `nextSyncToken` để lần sau chỉ lấy phần thay đổi (https://developers.google.com/workspace/calendar/api/guides/sync). Busy từ lịch ngoài đổ vào cùng instance index để chặn đặt trùng.",
+          why: "Google Calendar API trả `nextSyncToken` để lần sau chỉ lấy phần thay đổi (https://developers.google.com/workspace/calendar/api/guides/sync). Busy từ lịch ngoài đổ vào cùng instance index để trang đặt hẹn không hiện các khung đó là trống.",
         },
         {
           t: "Cửa sổ materialize ngắn cho lịch ít dùng, dài cho lịch có trang đặt hẹn.",

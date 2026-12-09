@@ -52,7 +52,7 @@ BK.problem({
       { id: "search", x: 460, y: 80, label: "Search Service" },
       { id: "biz", x: 460, y: 260, label: "Business Service", w: 150 },
       { id: "es", x: 680, y: 80, label: "Elasticsearch", s: "geo_point + text" },
-      { id: "pg", x: 680, y: 260, label: "Postgres", s: "b7: 4.31 ★ (1,203)" },
+      { id: "pg", x: 680, y: 260, label: "Postgres", s: "b7: 4,31 sao (1.203 review)" },
     ],
     links: [["client", "gw"], ["gw", "search"], ["gw", "biz"], ["search", "es"], ["biz", "pg"], ["pg", "es"]],
     variants: [
@@ -93,13 +93,13 @@ BK.problem({
           {
             note: "Trong **cùng transaction**: `sum_rating + 5`, `num_reviews + 1`, ra avg mới mà không quét lại review cũ.",
             msgs: [["biz", "pg", "UPDATE sum=sum+5, n=n+1"]],
-            set: { pg: "b7: 4.32 ★ (1,204)" },
-            detail: "`sum_rating / num_reviews` là O(1) thay vì `AVG()` trên 1,203 review; `= x + 5` atomic theo row lock, rollback thì cả hai cùng không đổi. Một review 5 sao chỉ đẩy trung bình lên ~0.0006, nhảy 4.31 lên 4.32 là do làm tròn (trung bình cũ thực ~4.3145).",
+            set: { pg: "b7: 4,32 sao (1.204 review)" },
+            detail: "`sum_rating / num_reviews` là O(1) thay vì `AVG()` trên 1.203 review; `= x + 5` atomic theo row lock, rollback thì cả hai cùng không đổi. Một review 5 sao chỉ đẩy trung bình lên ~0,0006, nhảy 4,31 lên 4,32 là do làm tròn (trung bình cũ thực ~4,3145).",
           },
           {
             note: "Đồng bộ sang Elasticsearch qua **CDC** để search thấy rating mới.",
             msgs: [["pg", "es", "CDC", "warn"]],
-            set: { es: "b7 rating 4.32" },
+            set: { es: "b7 rating 4,32" },
             lesson: "Lưu tổng + số lượng để cập nhật avg O(1); unique constraint chặn review trùng.",
             detail: "Debezium đọc WAL, đẩy qua Kafka vào ES; **dual write** có thể thành công một nửa khi crash. ES trễ vài giây (mũi tên vàng), chấp nhận được với rating.",
           },
@@ -179,7 +179,7 @@ BK.problem({
         },
         {
           t: "Phân trang bằng `search_after`, không dùng `from` lớn.",
-          why: "`from` cộng `size` mặc định không vượt 10,000 hit; qua đó docs khuyên dùng `search_after` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). Với `from`, mỗi shard phải nạp vào bộ nhớ cả hit của mọi trang trước.",
+          why: "`from` cộng `size` mặc định không vượt 10.000 hit; qua đó docs khuyên dùng `search_after` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). Với `from`, mỗi shard phải nạp vào bộ nhớ cả hit của mọi trang trước.",
         },
         "Thêm replica cho index search để tăng thông lượng đọc; dữ liệu chỉ vài chục GB nên chưa cần chia shard sâu.",
         "Ảnh và trang chi tiết quán phục vụ qua CDN.",
@@ -217,7 +217,7 @@ BK.problem({
       points: [
         {
           t: "Xếp hạng trộn độ khớp text, khoảng cách, rating có làm mượt và độ mới; chỉnh trọng số bằng thử nghiệm A/B.",
-          why: "Quán 1 review 5 sao không nên vượt quán 1,000 review 4.8 sao. Làm mượt rating bằng trung bình có trọng số kéo điểm về mặt bằng chung khi ít review.",
+          why: "Quán 1 review 5 sao không nên vượt quán 1.000 review 4,8 sao. Làm mượt rating bằng trung bình có trọng số kéo điểm về mặt bằng chung khi ít review.",
         },
         "Cá nhân hoá (món ưa thích, lịch sử xem) thêm vào bước xếp lại, không đổi index chính.",
         "Chia index theo quốc gia khi dữ liệu và tải lớn lên; truy vấn chỉ chạm index của vùng.",

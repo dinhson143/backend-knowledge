@@ -98,7 +98,7 @@ BK.problem({
               ["api", "jwks", "key theo iss + kid"],
               ["api", "spa", "200", "ok"],
             ],
-            lesson: "Verify chữ ký, rồi kiểm `iss` đúng tenant của host, rồi mới RBAC.",
+            lesson: "Kiểm `iss` đúng tenant của host, verify chữ ký bằng key của issuer đó, rồi mới RBAC.",
             detail: "JWKS cache theo issuer nên verify local, không gọi mạng mỗi request. Checklist còn `alg` allowlist, `aud` (RFC 8725) và `exp` (RFC 7519).",
           },
         ],
@@ -166,7 +166,7 @@ BK.problem({
       good: "Mỗi tenant một pool riêng để cô lập tối đa.",
       great: "Hybrid: mặc định shared, tách pool theo yêu cầu cô lập hoặc tuân thủ, kèm fallback.",
       why: {
-        bad: "Một bộ policy mật khẩu, MFA, TTL và một khóa ký cho tất cả. Một email chỉ ở một tenant, và tenant lớn gây noisy neighbor lên rate limit chung.",
+        bad: "Một bộ policy mật khẩu, MFA, TTL và một khóa ký cho tất cả. Nếu `tenant_id` là thuộc tính của user thì một email chỉ ở được một tenant, và tenant lớn gây noisy neighbor lên rate limit chung.",
         good: "Cô lập vật lý và policy riêng, nhưng chạm hạn mức số pool, client, domain, và provisioning cho mọi tenant tốn công (https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html).",
         great: "Tenant chọn mô hình theo cô lập, tuân thủ, chi phí; registry trả shared khi chưa có cấu hình riêng. Đổi mô hình chỉ là đổi dòng registry, nhưng đường code có hai nhánh cần test.",
       },
@@ -273,7 +273,7 @@ BK.problem({
       points: [
         {
           t: "Chuyển tenant shared sang dedicated là migration có kế hoạch.",
-          why: "Tạo pool mới, nhập user, rồi đổi dòng registry. Mật khẩu không xuất được dạng rõ nên thường buộc đặt lại hoặc đăng nhập lại, và token cũ hết hiệu lực khi issuer đổi.",
+          why: "Tạo pool mới, nhập user, rồi đổi dòng registry. Mật khẩu không xuất được dạng rõ nên thường buộc đặt lại hoặc đăng nhập lại. Token của issuer cũ chỉ còn dùng được trong cửa sổ chuyển, khi cả hai issuer cùng hợp lệ.",
         },
         "Giữ hai issuer cùng hợp lệ trong cửa sổ chuyển để phiên cũ chết dần, rồi gỡ issuer cũ.",
         {

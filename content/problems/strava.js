@@ -285,7 +285,7 @@ BK.problem({
         "Mặc định chỉ người follow được xem; mọi API kiểm quyền theo từng hoạt động.",
         {
           t: "Effort có tốc độ phi lý cho loại hoạt động thì bị gắn cờ, không vào bảng xếp hạng.",
-          why: "Ví dụ chạy bộ nhưng thật ra đi xe máy. Người dùng khác được báo cáo, effort bị gỡ thì cập nhật lại sorted set từ DB.",
+          why: "Ví dụ ghi là chạy bộ nhưng thật ra đi xe máy. Người dùng khác báo cáo được effort đáng ngờ; effort bị gỡ thì dựng lại sorted set của segment từ DB.",
         },
         "Giám sát độ trễ từ lúc tải lên tới READY, tỉ lệ chunk lỗi và backlog Kafka.",
       ],

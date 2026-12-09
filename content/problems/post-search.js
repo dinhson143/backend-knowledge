@@ -108,7 +108,7 @@ BK.problem({
               ["index", "search", "25 post_id", "ok"],
               ["search", "cache", "SET TTL 30s", "ok"],
             ],
-            set: { cache: "redis|recent ✓" },
+            set: { cache: "redis|recent đã cache" },
             detail: "Đọc phần đầu sorted set tốn O(log N + 25), không phụ thuộc từ khoá có bao nhiêu bài. Cache TTL ngắn gánh các từ khoá nóng mà vẫn giữ lời hứa bài mới hiện trong 1 phút.",
           },
           {
@@ -155,7 +155,7 @@ BK.problem({
           {
             note: "Trả top 25 và lưu cache với **TTL dưới 1 phút**.",
             msgs: [["search", "cache", "SET TTL 30s", "ok"], ["search", "client", "top 25", "ok"]],
-            set: { cache: "redis|likes ✓" },
+            set: { cache: "redis|likes đã cache" },
             good: ["index"],
             lesson: "Index lưu thứ hạng gần đúng, ghi thưa; số chính xác chỉ đọc lúc xếp lại vài trăm ứng viên.",
             detail: "Cách này đổi 2,3 triệu lệnh ghi index mỗi giây thành một phần nhỏ, đổi lại thứ tự giữa hai bài cùng mốc có thể lệch tới lúc xếp lại. Xem Scaling Writes.",

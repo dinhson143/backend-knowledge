@@ -163,11 +163,11 @@ BK.problem({
     {
       q: "Worker chết giữa chừng thì chạy tiếp thế nào?",
       bad: "Chạy lại cả file từ đầu.",
-      good: "Nhớ dòng đang xử lý trong bộ nhớ worker.",
+      good: "Một worker chạy tuần tự, cứ N dòng ghi checkpoint vào DB.",
       great: "Trạng thái theo lô trong DB, visibility timeout giao lại lô chưa xong.",
       why: {
         bad: "File 500.000 dòng chạy lại từ đầu tốn gấp đôi thời gian và tải DB, và nếu ghi không idempotent thì sinh dòng trùng.",
-        good: "Bộ nhớ chết cùng worker nên không biết dòng nào đã ghi. Tiến độ phải nằm ngoài tiến trình mới sống sót qua crash.",
+        good: "Checkpoint nằm ngoài tiến trình nên crash chỉ làm lại đoạn sau checkpoint cuối, đoạn đó vẫn cần ghi idempotent. Nhưng một worker tuần tự quá chậm cho file lớn, và không chia việc song song được.",
         great: "Splitter ghi bảng Batch rồi mỗi lô là một message; message chưa xoá sẽ hiện lại khi hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Đặt timeout lớn hơn thời gian xử lý lô dài nhất, nếu không lô bị giao hai lần khi vẫn đang chạy.",
       },
     },
@@ -190,7 +190,7 @@ BK.problem({
       why: {
         bad: "Hàng trăm lô cùng ghi làm cạn connection pool và I/O, nên người dùng thường thấy timeout trong lúc có file lớn.",
         good: "Giảm tải nhưng cố định thì lúc DB rảnh vẫn chậm, lúc DB bận vẫn có thể quá tải.",
-        great: "Giới hạn số lô chạy đồng thời và tốc độ ghi bằng token bucket; worker giãn nhịp hoặc thu hẹp song song khi độ trễ DB vượt ngưỡng. Queue làm bộ đệm nên import chậm lại thay vì làm sập. Với consumer SQS có thể đặt maximum concurrency (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html).",
+        great: "Giới hạn số lô chạy đồng thời và tốc độ ghi bằng token bucket; worker giãn nhịp hoặc thu hẹp song song khi độ trễ DB vượt ngưỡng. Queue làm bộ đệm nên import chậm lại thay vì làm sập. Nếu consumer là Lambda đọc SQS, đặt maximum concurrency cho event source mapping (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html).",
       },
     },
     {

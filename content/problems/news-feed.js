@@ -123,7 +123,7 @@ BK.problem({
               ["feed", "reader", "200 + cursor", "ok"],
             ],
             lesson: "Đọc feed là 1 lần đọc list + 1 batch get, thường < 100ms.",
-            detail: "Một `BatchGet` 20 key (DynamoDB cho tối đa 100), cursor là score của bài cuối, đọc tiếp bằng `ZRANGE feed:reader (<ts_cuối> -inf BYSCORE REV LIMIT 0 20` để không lặp/sót khi bài mới chèn đầu. Bài đã xoá thì batch get không trả về, Feed Service lọc bỏ.",
+            detail: "Một `BatchGet` 20 key (DynamoDB cho tối đa 100), cursor là score của bài cuối, đọc tiếp bằng `ZRANGE feed:reader (<ts_cuối> -inf BYSCORE REV LIMIT 0 20` nên bài mới chèn đầu không làm lặp bài. Nhiều bài trùng score thì cursor cần thêm post id để không sót; bài đã xoá thì batch get không trả về, Feed Service lọc bỏ.",
           },
         ],
       },
@@ -139,7 +139,7 @@ BK.problem({
               ["post", "kafka", "PostCreated #90"],
               ["kafka", "worker", "#90"],
             ],
-            detail: "Dù 1M lệnh/s, **100M lần ZADD** mất gần 2 phút, chiếm hết worker và Redis, kéo trễ feed mọi người. Phần lớn 100M người đó không mở app trong ngày nên đa số lần ghi là phí.",
+            detail: "Giả sử đạt 1M lệnh/s thì **100M lần ZADD** vẫn mất gần 2 phút, chiếm hết worker và Redis, kéo trễ feed mọi người. Phần lớn 100M người đó không mở app trong ngày nên đa số lần ghi là phí.",
           },
           {
             note: "Worker thấy cờ `celebrity` nên **bỏ qua fan-out**.",
@@ -169,7 +169,7 @@ BK.problem({
       great: "Hybrid: fan-out on write cho user thường, on read cho celebrity.",
       why: {
         bad: "Mỗi lần mở feed JOIN follow (có thể hàng nghìn người) với posts rồi sort. Query nặng chạy hàng tỷ lần mỗi ngày, không thể dưới 500ms.",
-        good: "Đọc feed còn một lần đọc list, nhanh và rẻ. Nhưng bài của celebrity 100M follower làm worker tồn đọng hàng giờ, vượt mức 1 phút.",
+        good: "Đọc feed còn một lần đọc list, nhanh và rẻ. Nhưng một bài của celebrity 100M follower chiếm hết worker và Redis vài phút, kéo trễ feed của mọi người vượt mức 1 phút.",
         great: "Celebrity và follower không hoạt động gây phần lớn lượt ghi phí, nên kéo bài lúc đọc, bỏ qua follower không hoạt động và dựng feed khi họ quay lại. Follow mới thì backfill vài bài gần nhất vào feed; cache vài trăm id là đủ vì ít ai cuộn xa.",
       },
     },
@@ -247,7 +247,7 @@ BK.problem({
       points: [
         {
           t: "Lọc quyền xem lúc đọc: chặn, bài riêng tư và bài đã xoá bị bỏ khỏi kết quả.",
-          why: "Feed đã dựng sẵn không biết chuyện chặn hoặc xoá xảy ra sau. Đọc bài bằng batch-get rồi lọc cho phép quyền luôn có hiệu lực mà không phải sửa nhiều feed.",
+          why: "Feed đã dựng sẵn không biết chuyện chặn hoặc xoá xảy ra sau. Lọc ngay sau batch-get nên quyền mới có hiệu lực tức thì mà không phải sửa nhiều feed.",
         },
         "Giới hạn tốc độ đăng bài và follow theo user để bot không làm phình fan-out.",
         {

@@ -84,7 +84,7 @@ BK.problem({
               ["price", "pubsub", "ABC: giá mới nhất", "ok"],
             ],
             set: { price: "ABC gộp 40 → 1" },
-            detail: "Gộp (conflation) giữ giá mới nhất mỗi mã trong mỗi cửa sổ, vì tick cũ đã bị tick mới ghi đè. Một consumer cho feed giúp gateway không phụ thuộc số kết nối tới sàn.",
+            detail: "Gộp (conflation) giữ giá mới nhất mỗi mã trong mỗi cửa sổ, vì tick cũ đã bị tick mới ghi đè. Chỉ một consumer nhận feed nên số kết nối tới sàn không tăng theo số gateway.",
           },
           {
             note: "Gateway chỉ subscribe **mã có client đang xem**, rồi gửi mỗi client một frame.",
@@ -244,7 +244,7 @@ BK.problem({
       q: "User huỷ đúng lúc lệnh đang khớp thì sao?",
       bad: "Đánh dấu CANCELED ngay khi user bấm.",
       good: "Chờ sàn xác nhận rồi mới đổi trạng thái.",
-      great: "PENDING_CANCEL, yêu cầu huỷ có id riêng, kết thúc ở CANCELED hoặc FILLED tuỳ sàn.",
+      great: "PENDING_CANCEL, yêu cầu huỷ có id riêng, kết thúc ở CANCELED hoặc FILLED tuỳ report của sàn.",
       why: {
         bad: "Sàn có thể đã khớp trước khi nhận yêu cầu huỷ. App báo đã huỷ trong khi user thật ra đã mua.",
         good: "Đúng hướng, nhưng thiếu trạng thái trung gian thì app không biết hiện gì, và fill tới trong lúc chờ dễ bị áp sai.",
@@ -281,8 +281,8 @@ BK.problem({
           why: "Không phải chờ tick kế tiếp mới có giá để hiện. Snapshot đọc từ cache nên không chạm tới sàn hay Price Service.",
         },
         {
-          t: "Price Gateway stateless sau load balancer, scale theo số kết nối.",
-          why: "Gateway chỉ giữ danh sách mã client đang xem, mất gateway thì client kết nối lại nơi khác và subscribe lại.",
+          t: "Price Gateway sau load balancer, không giữ trạng thái bền, scale theo số kết nối.",
+          why: "Gateway chỉ giữ kết nối và danh sách mã client đang xem, mất gateway thì client kết nối lại nơi khác và subscribe lại.",
         },
         {
           t: "Partition lệnh theo `accountId` để giữ thứ tự trong một account và chia tải giữa các worker.",
@@ -347,7 +347,7 @@ BK.problem({
         },
         {
           t: "Giảm băng thông giá bằng cách chỉ gửi mã thay đổi trong frame.",
-          why: "Phần lớn mã không đổi giá mỗi giây, nên gửi delta làm frame nhỏ hơn nhiều so với gửi đủ 10 mã.",
+          why: "Suy luận: nhiều mã ít giao dịch không đổi giá mỗi giây, nên gửi delta làm frame nhỏ hơn nhiều so với gửi đủ 10 mã.",
         },
       ],
     },

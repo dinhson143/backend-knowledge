@@ -244,7 +244,7 @@ BK.problem({
         },
         {
           t: "Event có trường phiên bản; thêm trường mới theo kiểu tương thích để consumer cũ vẫn đọc được.",
-          why: "Producer và consumer deploy lệch nhau nên schema phải đọc được cả hai chiều. Thiếu bước này, một trường mới làm dừng cả pipeline.",
+          why: "Producer và consumer deploy lệch nhau nên schema phải đọc được cả hai chiều. Thiếu bước này, một trường mới có thể làm consumer cũ lỗi và dừng cả pipeline.",
         },
         "Thêm chiều (quốc gia, thiết bị) làm số dòng nhân theo tích cardinality, nên chỉ rollup chiều advertiser thực sự dùng.",
       ],
