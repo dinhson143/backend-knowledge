@@ -38,13 +38,12 @@ BK.topic({
     },
     {
       t: "**Lõi thuần, vỏ mỏng**: quy tắc nghiệp vụ là pure function; lớp ngoài chỉ đọc, gọi lõi, rồi ghi.",
-      why: "Phần lớn logic test bằng assert trên giá trị; vỏ mỏng chỉ cần vài integration test (xem Functional hay OOP?).",
+      why: "Phần lớn logic test bằng assert trên giá trị; vỏ mỏng chỉ cần vài integration test.",
     },
     {
       t: "**Seam**: chỗ đổi được hành vi mà không sửa code tại đó, như tham số, interface, hàm truyền vào.",
-      why: "Định nghĩa của Michael Feathers; seam cho phép thay phụ thuộc chậm bằng stub (https://martinfowler.com/bliki/LegacySeam.html).",
+      why: "Định nghĩa của Michael Feathers; seam cho phép thay phụ thuộc chậm bằng stub (https://martinfowler.com/bliki/LegacySeam.html). Có seam thì test truyền fake như `InMemoryRepo` thay vì `patch`; chọn loại test double: xem Kiểm thử căn bản.",
     },
-    "**Ưu tiên fake hơn mock**: thiết kế có seam thì test truyền được `InMemoryRepo` thay vì patch; so sánh test double xem Kiểm thử căn bản.",
     "**DI không cần framework**: trong Python truyền tham số là đủ; framework như `Depends` của FastAPI chỉ tự động hoá việc nối dây.",
   ],
   sections: [

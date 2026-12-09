@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy được local** — build, chạy test, gọi thử một endpoint; chỗ nào vấp thì ghi vào README.",
-          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Google coi tài liệu như code: đưa vào source control, có review, và sửa cùng change với code nó mô tả (https://abseil.io/resources/swe-book/html/ch10.html). Xem Reproducible Dev Environment.",
+          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Sửa README ngay trong PR đầu tiên: xem Docs-as-Code & tài liệu sống. Dựng môi trường bằng một lệnh: xem Reproducible Dev Environment.",
         },
         {
           t: "**Vẽ bản đồ thô** — liệt kê các app, kho dữ liệu và hệ thống ngoài mà codebase gọi tới.",
@@ -102,7 +102,7 @@ BK.topic({
         },
         {
           t: "**Tin tài liệu hơn code** — docs và comment có thể lỗi thời; code đang chạy và test mới là sự thật.",
-          why: "Theo Software Engineering at Google, tài liệu không có chủ sở hữu sẽ cũ dần và bị bỏ rơi; cách chữa là sửa code và tài liệu trong cùng một change (https://abseil.io/resources/swe-book/html/ch10.html).",
+          why: "Tài liệu không có chủ sở hữu cũ dần và bị bỏ rơi (https://abseil.io/resources/swe-book/html/ch10.html). Cách giữ doc đúng: xem Docs-as-Code & tài liệu sống.",
         },
       ],
     },

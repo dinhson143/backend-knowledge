@@ -38,13 +38,15 @@ BK.topic({
     },
     {
       t: "**Interface nhỏ**: hàm nhận đúng thứ nó cần; `typing.Protocol` mô tả một hai method thay vì cả class cụ thể.",
-      why: "`Protocol` là structural subtyping: class nào có đủ method thì khớp, không cần kế thừa (https://docs.python.org/3/library/typing.html#typing.Protocol). Gần ISP trong `solid`.",
+      why: "`Protocol` là structural subtyping: class nào có đủ method thì khớp, không cần kế thừa (https://docs.python.org/3/library/typing.html#typing.Protocol). Gần ISP; xem SOLID.",
     },
-    "**Khó dùng sai**: thay cờ `bool` bằng hai hàm hoặc `Enum`; gộp ba tham số `str` liền nhau thành một object để khỏi truyền nhầm.",
-    "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên (xem Error Handling).",
     {
-      t: "**Deprecate trước khi xoá**: giữ hàm cũ, gọi `warnings.warn(..., DeprecationWarning, stacklevel=2)`, xoá ở bản MAJOR sau.",
-      why: "PEP 387: thay đổi không tương thích phải qua cảnh báo; CPython giữ tối thiểu hai bản minor, ưu tiên chờ 5 năm (https://peps.python.org/pep-0387/).",
+      t: "**Khó dùng sai**: gộp ba tham số `str` liền nhau thành một object; thay cờ `bool` bằng hai hàm hoặc `Enum`.",
+      why: "Ba `str` liền nhau thì truyền nhầm thứ tự vẫn qua type checker. Flag argument: xem Đặt tên & hàm nhỏ.",
+    },
+    {
+      t: "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên.",
+      why: "Giá trị vắng trong kiểu: xem Null, Option & Result. Exception hay error value: xem Error Handling.",
     },
     "**Ẩn chi tiết**: tên bắt đầu `_` là nội bộ; `__all__` liệt kê API công khai của module.",
   ],
@@ -56,19 +58,19 @@ BK.topic({
       points: [
         {
           t: "**Expand** — thêm `notify` song song với `notify_user`, phát hành ở bản MINOR.",
-          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ. Mỗi bước của parallel change release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html).",
+          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ.",
         },
         {
           t: "**Deprecate** — `notify_user` phát `DeprecationWarning` rồi gọi `notify`, nên logic chỉ còn một chỗ.",
-          why: "`stacklevel=2` làm cảnh báo trỏ vào dòng của caller thay vì dòng trong thư viện. Semver tính việc deprecate một phần API công khai là MINOR.",
+          why: "`stacklevel=2` làm cảnh báo trỏ vào dòng của caller thay vì dòng trong thư viện.",
         },
         {
           t: "**Migrate** — chuyển từng caller sang `notify`, cho tới khi không còn chỗ nào gọi API cũ.",
-          why: "Mỗi bước release được riêng nên không cần đổi 40 chỗ trong một lần deploy (https://martinfowler.com/bliki/ParallelChange.html). Chứng minh không còn caller bằng công cụ tĩnh và số liệu runtime trước khi xoá.",
+          why: "Mỗi bước release được riêng nên không cần đổi 40 chỗ trong một lần deploy (https://martinfowler.com/bliki/ParallelChange.html). Chứng minh không còn caller bằng công cụ tĩnh và số liệu runtime: xem Xoá code chết & deprecation nội bộ.",
         },
         {
           t: "**Contract** — xoá `notify_user` ở bản MAJOR kế tiếp.",
-          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước (https://peps.python.org/pep-0387/). Chứng minh không còn caller trước khi xoá: xem Xoá code chết & deprecation nội bộ.",
+          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước; CPython giữ tối thiểu hai bản minor, ưu tiên chờ 5 năm (https://peps.python.org/pep-0387/).",
         },
       ],
     },

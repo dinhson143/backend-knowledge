@@ -38,7 +38,7 @@ BK.topic({
   points: [
     {
       t: "**Một commit một thay đổi logic**, đủ nhỏ để review và revert riêng.",
-      why: "Google: CL nhỏ được review nhanh hơn, ít bug hơn và rollback dễ hơn (https://google.github.io/eng-practices/review/developer/small-cls.html). Tách refactor khỏi đổi hành vi đã có ở topic code-refactoring.",
+      why: "Google: CL nhỏ được review nhanh hơn, ít bug hơn và rollback dễ hơn (https://google.github.io/eng-practices/review/developer/small-cls.html). Tách refactor khỏi đổi hành vi: xem Refactoring & Code Smell.",
     },
     {
       t: "**Conventional Commits** gắn tiền tố `feat:`, `fix:` và `!` hoặc `BREAKING CHANGE:` cho thay đổi phá tương thích.",

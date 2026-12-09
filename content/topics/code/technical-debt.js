@@ -45,7 +45,7 @@ BK.topic({
   points: [
     {
       t: "**Trả lãi bằng refactor cơ hội**; chỉ xếp lịch riêng một hai ngày cho cục rối lớn mà sửa nhỏ không giải được.",
-      why: "Fowler ưu tiên dọn dần khi đi qua (camp site rule, test xanh, xem code-refactoring); đội refactor tốt hiếm khi cần đợt xếp lịch riêng (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
+      why: "Fowler ưu tiên dọn dần khi đi qua (camp site rule; xem Refactoring & Code Smell); đội refactor tốt hiếm khi cần đợt xếp lịch riêng (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
     },
     {
       t: "**Ưu tiên theo lãi**: nợ nằm ở vùng sửa nhiều nhất đáng trả trước; vùng ổn định mà bẩn thì để yên.",

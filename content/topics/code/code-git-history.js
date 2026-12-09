@@ -20,6 +20,11 @@ BK.topic({
       caption: "Nhánh feature D, E gộp vào main theo bốn cách (merge commit, fast-forward khi main chưa có C, rebase rồi merge, squash) và lịch sử mỗi cách để lại.",
       source: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
     },
+    {
+      src: "content/svg/code-git-history-rebase-steps.svg",
+      caption: "Bốn bước rebase feature lên main: tìm ancestor B, lưu diff của D và E, đặt nhánh về C, áp lại thành D′ và E′ có SHA mới.",
+      source: "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+    },
   ],
   table: {
     head: ["Cách gộp", "Lịch sử sau khi gộp", "Mất gì", "Hợp khi"],
@@ -119,7 +124,7 @@ BK.topic({
   tips: [
     {
       t: "Giữ nhánh sống ngắn và merge vào trunk ít nhất mỗi ngày; nhánh ngắn thì rebase ít conflict.",
-      why: "DORA khuyên nhánh trong trunk-based development thường chỉ sống vài giờ và có tối đa ba nhánh đang hoạt động (https://dora.dev/capabilities/trunk-based-development/). Xem TDD, BDD, DDD. Xem Release branch, cherry-pick, backport.",
+      why: "DORA khuyên nhánh trong trunk-based development thường chỉ sống vài giờ và có tối đa ba nhánh đang hoạt động (https://dora.dev/capabilities/trunk-based-development/). Vá bản đã phát hành: xem Release branch, cherry-pick, backport.",
     },
   ],
   cards: [

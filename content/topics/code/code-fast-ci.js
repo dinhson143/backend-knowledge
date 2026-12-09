@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Test sharding", "Thời gian chờ suite, chia ra N máy.", "Các shard có thời gian chạy gần bằng nhau."],
-        why: "Jest và Playwright cùng nhận `--shard=i/N`, chỉ số bắt đầu từ 1 (https://jestjs.io/docs/cli, https://playwright.dev/docs/test-sharding). Suite xong khi shard chậm nhất xong, nên shard lệch thì thêm máy cũng không nhanh hơn.",
+        why: "Jest và Playwright cùng nhận `--shard=i/N`, chỉ số bắt đầu từ 1 (https://jestjs.io/docs/cli, https://playwright.dev/docs/test-sharding).",
       },
       {
         cells: ["Cache dependency", "Thời gian tải và cài package.", "Key chứa hash của lockfile."],
@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "**Thêm shard khi shard chậm nhất là một file to** không làm suite nhanh hơn.",
-          why: "Chia theo file thì một file 10 phút giữ cả suite ở 10 phút dù có bao nhiêu máy. Tách file đó, hoặc bật chia theo từng test (https://playwright.dev/docs/test-sharding).",
+          why: "Suite xong khi shard chậm nhất xong; chia theo file thì một file 10 phút giữ cả suite ở 10 phút dù có bao nhiêu máy. Tách file đó, hoặc bật chia theo từng test (https://playwright.dev/docs/test-sharding).",
         },
       ],
     },

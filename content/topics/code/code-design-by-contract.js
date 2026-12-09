@@ -28,11 +28,11 @@ BK.topic({
     rows: [
       {
         cells: ["Precondition", "Bên gọi (client)", "Khi vào hàm", "Bên gọi có bug"],
-        why: "Eiffel viết bằng `require`; thân routine không cần tự kiểm lại điều đã có trong precondition (https://www.eiffel.org/doc/eiffel/ET-_Design_by_Contract_%28tm%29%2C_Assertions_and_Exceptions). Với API public trong Python hay Java, bên gọi không tin được, nên vẫn kiểm bằng exception.",
+        why: "Eiffel viết bằng `require`; thân routine không cần tự kiểm lại điều đã có trong precondition (https://www.eiffel.org/doc/eiffel/ET-_Design_by_Contract_%28tm%29%2C_Assertions_and_Exceptions).",
       },
       {
         cells: ["Postcondition", "Hàm được gọi (supplier)", "Khi hàm trả về", "Hàm có bug"],
-        why: "Eiffel viết bằng `ensure`; `old x` là giá trị của `x` lúc vào hàm, chỉ dùng được trong `ensure`. Python hay Java phải tự lưu giá trị cũ vào biến trước khi đổi.",
+        why: "Eiffel viết bằng `ensure`; `old x` là giá trị của `x` lúc vào hàm, chỉ dùng được trong `ensure`.",
       },
       {
         cells: ["Invariant", "Class", "Sau constructor, trước và sau mỗi method public", "Class có bug"],
@@ -100,7 +100,7 @@ BK.topic({
       points: [
         {
           t: "**Kiểm precondition** — `amount <= 0` thì ném `ValueError`, vì đây là API public.",
-          why: "Bên gọi API public không tin được, và `assert` biến mất khi chạy `python -O`, nên tham số public luôn kiểm bằng exception (https://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html). Vi phạm ở đây là bug của bên gọi.",
+          why: "Vi phạm ở đây là bug của bên gọi, nhưng bên gọi API public không tin được và `assert` biến mất khi chạy `python -O`.",
         },
         {
           t: "**Tách tình huống nghiệp vụ** — số dư không đủ thì ném `InsufficientFunds`, không dùng `assert`.",
@@ -112,11 +112,11 @@ BK.topic({
         },
         {
           t: "**Assert postcondition** — `balance == old - amount`; sai là bug của chính `withdraw`.",
-          why: "Postcondition là lời hứa của hàm được gọi, nên kiểm nội bộ bằng `assert`. Test chạy không có `-O`, nên mọi test case đều kiểm lời hứa này mà production không tốn CPU.",
+          why: "Postcondition là lời hứa của hàm được gọi, nên kiểm nội bộ bằng `assert`; test chạy với assert bật nên mọi test case đều kiểm lời hứa này.",
         },
         {
           t: "**Assert invariant** — `balance >= 0` phải đúng sau constructor và mọi method public.",
-          why: "Eiffel cộng invariant ngầm vào pre và postcondition của mọi routine public; hướng dẫn Java đặt `assert balanced();` ngay trước khi method public trả về. Sai ở đây là bug của class.",
+          why: "Sai ở đây là bug của class, vì invariant được cộng ngầm vào postcondition của mọi method public.",
         },
       ],
     },

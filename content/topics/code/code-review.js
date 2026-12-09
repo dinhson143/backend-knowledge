@@ -77,7 +77,6 @@ BK.topic({
   ],
   tips: [
     { t: "Câu hỏi bất đồng trong review: kể cách bạn dùng số đo hoặc style guide để chốt.", why: "Đây là câu trả lời mẫu cho câu hỏi hành vi \"bạn xử lý bất đồng thế nào\"; tranh luận kéo dài thì chuyển sang gặp trực tiếp." },
-    "Tự review PR của mình trước khi gửi: đọc diff như người lạ, xoá code debug, thêm mô tả vì sao.",
   ],
   cards: [
     ["Khi nào nên approve một PR chưa hoàn hảo?", "Khi nó chắc chắn làm code tốt hơn; góp ý nhỏ ghi `Nit:` để tác giả tự chọn."],
