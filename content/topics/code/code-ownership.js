@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-review"],
   tldr: {
     t: "Code ownership ghi rõ ai chịu trách nhiệm từng vùng code. File CODEOWNERS tự mời owner duyệt PR chạm vùng của họ và có thể **bắt buộc owner duyệt** trước khi merge.",
-    why: "Không bật \"Require review from Code Owners\" trong branch protection thì CODEOWNERS chỉ là lời mời, PR vẫn merge được. Xem Branch Protection & Merge Queue.",
+    why: "Nếu không bật \"Require review from Code Owners\" trong branch protection, CODEOWNERS chỉ tự mời owner vào review; PR vẫn merge được khi owner chưa duyệt. Xem Branch Protection & Merge Queue.",
   },
   story: {
     problem: "PR sửa module thanh toán được người không hiểu nó duyệt; người duy nhất hiểu nghỉ việc thì không ai dám sửa nữa.",
@@ -81,7 +81,7 @@ BK.topic({
     {
       title: "Gán owner cho bền",
       points: [
-        "**Owner là team, không là người**: người đổi việc thì chỉ đổi thành viên team, không phải sửa CODEOWNERS.",
+        "**Gán owner là team**, không gán từng người: khi có người đổi việc, chỉ cần đổi thành viên team, không phải sửa CODEOWNERS.",
         {
           t: "**Bus factor** (truck factor) là số người tối thiểu rời đi thì dự án tê liệt; giữ mỗi vùng từ hai người hiểu trở lên.",
           why: "Nghiên cứu 133 dự án phổ biến trên GitHub thấy 65% có truck factor không quá 2 (https://arxiv.org/abs/1604.06766). Review luân phiên, pairing và design doc rải hiểu biết ra nhiều người.",

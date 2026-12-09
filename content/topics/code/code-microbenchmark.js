@@ -145,7 +145,7 @@ BK.topic({
   points: [
     {
       t: "**Go AOT vẫn dính bẫy** — compiler inline và xoá code chết lúc build, nên cần `b.Loop`.",
-      why: "Bẫy warmup là của runtime có JIT như JVM; bẫy dead-code elimination thì compiler AOT cũng gây ra. Ví dụ trong Go blog: vòng `b.N` gọi hàm được inline, kết quả không dùng nên bị xoá và đo ra dưới 1 ns (https://go.dev/blog/testing-b-loop).",
+      why: "Bẫy warmup là của runtime có JIT như JVM; bẫy dead-code elimination thì compiler AOT cũng gây ra. Ví dụ trong Go blog: trong vòng `b.N`, hàm được inline và kết quả không được dùng nên compiler xoá luôn lời gọi, benchmark báo dưới 1 ns (https://go.dev/blog/testing-b-loop).",
     },
   ],
   tips: [

@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Dependency: database, cache, queue", "`compose.yaml`", "Cài tay từng service, lệch phiên bản so với production."],
-        why: "Twelve-Factor giữ yêu cầu cùng loại và phiên bản kể cả khi adapter trên lý thuyết che được khác biệt (https://12factor.net/dev-prod-parity). Từ đó suy ra khuyến nghị: ghim tag image theo major version đang chạy production.",
+        why: "Twelve-Factor khuyên mọi môi trường dùng backing service cùng loại và cùng phiên bản, kể cả khi adapter trên lý thuyết che được khác biệt (https://12factor.net/dev-prod-parity). Từ đó suy ra khuyến nghị: ghim tag image theo major version đang chạy production.",
       },
       {
         cells: ["Dữ liệu mẫu", "Seed script commit trong repo", "Database rỗng, hoặc dữ liệu chép từ production."],
@@ -114,11 +114,11 @@ BK.topic({
       points: [
         {
           t: "**SQLite hay cache trong process ở dev** thay cho Postgres, Redis của production.",
-          why: "Twelve-Factor nêu đúng ví dụ SQLite ở dev, PostgreSQL ở production. Chạy service thật trong container giờ rẻ nên lợi thế của bản nhẹ không còn bao nhiêu (https://12factor.net/dev-prod-parity).",
+          why: "Twelve-Factor nêu đúng ví dụ SQLite ở dev, PostgreSQL ở production: khác biệt nhỏ đó làm code qua test ở dev nhưng lỗi ở production. Chạy service thật trong container giờ rẻ nên lợi thế của bản nhẹ không còn bao nhiêu (https://12factor.net/dev-prod-parity).",
         },
         {
           t: "**Sửa seed mà không thấy đổi** vì volume cũ còn dữ liệu nên init script không chạy lại.",
-          why: "Init script chỉ chạy khi thư mục dữ liệu rỗng (bước nạp seed ở trên). Chạy `make db-reset` hoặc `docker compose down -v` trước để seed chạy lại.",
+          why: "Image Postgres chỉ chạy script trong `/docker-entrypoint-initdb.d` khi thư mục dữ liệu còn rỗng; volume cũ đã có database nên script bị bỏ qua (https://hub.docker.com/_/postgres). Chạy `make db-reset` hoặc `docker compose down -v` trước để seed chạy lại.",
         },
         {
           t: "**Secret thật trong `compose.yaml`** bị commit cùng repo.",

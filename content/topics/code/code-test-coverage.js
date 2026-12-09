@@ -117,7 +117,7 @@ BK.topic({
   tips: [
     {
       t: "Hỏi \"coverage bao nhiêu là đủ\": nêu dải 60, 75, 90% Google gợi ý, rồi nói bạn chặn trên dòng mới của PR.",
-      why: "Kết bằng giới hạn của coverage: nó chỉ đo dòng đã chạy, còn mutation testing đo test có bắt lỗi; xem Property, Mutation & Snapshot Test.",
+      why: "Kết bằng giới hạn của coverage: nó chỉ đo dòng nào đã chạy, còn mutation testing đo xem test có bắt được lỗi không; xem Property, Mutation & Snapshot Test.",
     },
     "Khi review, mở report xem dòng nào chưa phủ trong diff thay vì chỉ nhìn phần trăm.",
   ],

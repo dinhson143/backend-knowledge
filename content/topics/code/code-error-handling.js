@@ -60,7 +60,7 @@ BK.topic({
     },
     "**Cây exception riêng**: gốc `AppError(Exception)`, dưới là `NotFoundError`, `ValidationError`; nghĩa trùng thì dùng `ValueError` có sẵn.",
     {
-      t: "**`assert` không phải validate**: input người dùng kiểm bằng `if ...: raise ValueError(...)`; trong `finally` không `return`.",
+      t: "**`assert` không phải validate**: input người dùng kiểm bằng `if ...: raise ValueError(...)`. Cũng đừng đặt `return` trong `finally`.",
       why: "`python -O` bỏ hẳn `assert` (https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement); chọn assert hay exception cho từng loại điều kiện: xem Design by Contract & Assertion. `return` trong `finally` nuốt exception; Python 3.14 cảnh báo `SyntaxWarning` (PEP 765). Dọn tài nguyên: xem Resource Cleanup: with, defer, RAII.",
     },
     {

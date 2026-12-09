@@ -24,7 +24,7 @@ BK.topic({
   table: {
     head: ["Thao tác Python", "Trung bình", "Thay bằng khi chậm"],
     rows: [
-      { cells: ["`x in list`", "O(n)", "`x in set`: O(1)"], why: "Bảng độ phức tạp chính thức (https://docs.python.org/3/builtins/time-complexity.html); bảng đầy đủ ở list, dict, set: Internals & Big-O." },
+      { cells: ["`x in list`", "O(n)", "`x in set`: O(1)"], why: "Bảng độ phức tạp chính thức (https://docs.python.org/3/builtins/time-complexity.html); bảng đầy đủ nằm ở bài list, dict, set: Internals & Big-O." },
       { cells: ["`list.pop(0)`, `list.insert(0, x)`", "O(n)", "`collections.deque`: O(1) hai đầu"], why: "List dời cả phần còn lại; deque thêm bớt hai đầu gần O(1) (https://docs.python.org/3/library/collections.html#collections.deque)." },
       { cells: ["`s += t` trong vòng lặp (chuỗi)", "Không được đảm bảo", "`\"\".join(parts)`"], why: "PEP 8: tối ưu nối chuỗi tại chỗ của CPython mong manh, implementation khác không có; dùng `''.join()` (https://peps.python.org/pep-0008/#programming-recommendations)." },
     ],

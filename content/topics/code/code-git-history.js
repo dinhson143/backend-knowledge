@@ -124,7 +124,7 @@ BK.topic({
   tips: [
     {
       t: "Giữ nhánh sống ngắn và merge vào trunk ít nhất mỗi ngày; nhánh ngắn thì rebase ít conflict.",
-      why: "DORA khuyên nhánh trong trunk-based development thường chỉ sống vài giờ và có tối đa ba nhánh đang hoạt động (https://dora.dev/capabilities/trunk-based-development/). Vá bản đã phát hành: xem Release branch, cherry-pick, backport.",
+      why: "DORA khuyên nhánh trong trunk-based development thường chỉ sống vài giờ và có tối đa ba nhánh đang hoạt động (https://dora.dev/capabilities/trunk-based-development/). Cần vá bản đã phát hành thì xem Release branch, cherry-pick, backport.",
     },
   ],
   cards: [

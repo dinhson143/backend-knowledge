@@ -33,7 +33,7 @@ BK.topic({
       },
       {
         cells: ["End-to-end", "Cả hệ thống từ góc người dùng", "Phút; dễ flaky nhất", "Đăng nhập → giỏ → thanh toán"],
-        why: "Duy nhất loại này chứng minh các phần ghép lại chạy được. Google: tỉ lệ flake gần 1% thì test mất giá trị; xem Test flaky: tìm gốc và xử lý.",
+        why: "Duy nhất loại này chứng minh các phần ghép lại chạy được. Theo Google, khi tỉ lệ flake gần 1% thì test bắt đầu mất giá trị; xem Test flaky: tìm gốc và xử lý.",
       },
     ],
   },

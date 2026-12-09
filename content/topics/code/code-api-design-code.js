@@ -42,11 +42,11 @@ BK.topic({
     },
     {
       t: "**Khó dùng sai**: gộp ba tham số `str` liền nhau thành một object; thay cờ `bool` bằng hai hàm hoặc `Enum`.",
-      why: "Ba `str` liền nhau thì truyền nhầm thứ tự vẫn qua type checker. Flag argument: xem Đặt tên & hàm nhỏ.",
+      why: "Ba `str` liền nhau cùng kiểu, nên truyền nhầm thứ tự vẫn qua được type checker và chỉ lộ ra lúc chạy. Vì sao cờ `bool` làm lời gọi khó đọc: xem Đặt tên & hàm nhỏ.",
     },
     {
       t: "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên.",
-      why: "Giá trị vắng trong kiểu: xem Null, Option & Result. Exception hay error value: xem Error Handling.",
+      why: "Caller luôn nhận `list` thì cứ lặp, không phải nhớ kiểm `None` trước. Cách ghi giá trị vắng vào kiểu: xem Null, Option & Result; chọn exception hay giá trị lỗi: xem Error Handling.",
     },
     "**Ẩn chi tiết**: tên bắt đầu `_` là nội bộ; `__all__` liệt kê API công khai của module.",
   ],

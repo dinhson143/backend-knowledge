@@ -100,7 +100,7 @@ BK.topic({
       points: [
         {
           t: "**Kiểm precondition** — `amount <= 0` thì ném `ValueError`, vì đây là API public.",
-          why: "Vi phạm ở đây là bug của bên gọi, nhưng bên gọi API public không tin được và `assert` biến mất khi chạy `python -O`.",
+          why: "Vi phạm ở đây là bug của bên gọi. Nhưng bên gọi API public không tin được, và `assert` biến mất khi chạy `python -O`, nên tham số public luôn kiểm bằng exception.",
         },
         {
           t: "**Tách tình huống nghiệp vụ** — số dư không đủ thì ném `InsufficientFunds`, không dùng `assert`.",
@@ -112,11 +112,11 @@ BK.topic({
         },
         {
           t: "**Assert postcondition** — `balance == old - amount`; sai là bug của chính `withdraw`.",
-          why: "Postcondition là lời hứa của hàm được gọi, nên kiểm nội bộ bằng `assert`; test chạy với assert bật nên mọi test case đều kiểm lời hứa này.",
+          why: "Postcondition là lời hứa của hàm được gọi, nên kiểm nội bộ bằng `assert`. Test chạy với assert bật, nên mọi test case đều kiểm lời hứa này mà không phải viết thêm dòng nào.",
         },
         {
           t: "**Assert invariant** — `balance >= 0` phải đúng sau constructor và mọi method public.",
-          why: "Sai ở đây là bug của class, vì invariant được cộng ngầm vào postcondition của mọi method public.",
+          why: "Invariant được cộng ngầm vào postcondition của mọi method public, nên kiểm ngay trước khi method trả về. Sai ở đây nghĩa là chính class có bug, không phải bên gọi.",
         },
       ],
     },

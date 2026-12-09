@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Chạy được local** — build, chạy test, gọi thử một endpoint; chỗ nào vấp thì ghi vào README.",
-          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Sửa README ngay trong PR đầu tiên: xem Docs-as-Code & tài liệu sống. Dựng môi trường bằng một lệnh: xem Reproducible Dev Environment.",
+          why: "Chưa chạy được thì không kiểm được giả thuyết nào về code, chỉ đoán. Chỗ vấp ghi vào README nên được sửa luôn trong PR đầu tiên (xem Docs-as-Code & tài liệu sống). Muốn dựng môi trường bằng một lệnh, xem Reproducible Dev Environment.",
         },
         {
           t: "**Vẽ bản đồ thô** — liệt kê các app, kho dữ liệu và hệ thống ngoài mà codebase gọi tới.",
@@ -102,7 +102,7 @@ BK.topic({
         },
         {
           t: "**Tin tài liệu hơn code** — docs và comment có thể lỗi thời; code đang chạy và test mới là sự thật.",
-          why: "Tài liệu không có chủ sở hữu cũ dần và bị bỏ rơi (https://abseil.io/resources/swe-book/html/ch10.html). Cách giữ doc đúng: xem Docs-as-Code & tài liệu sống.",
+          why: "Tài liệu không có chủ sở hữu cũ dần và bị bỏ rơi (https://abseil.io/resources/swe-book/html/ch10.html). Cách giữ tài liệu luôn đúng với code được bàn ở Docs-as-Code & tài liệu sống.",
         },
       ],
     },

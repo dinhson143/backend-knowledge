@@ -208,7 +208,7 @@ BK.topic({
         },
         {
           t: "**Ghi rõ giá trị test dựa vào**, kể cả khi trùng default của factory.",
-          why: "Default có thể đổi mai sau; test dựa ngầm vào nó sẽ đỏ hoặc xanh sai mà không ai hiểu vì sao (https://abseil.io/resources/swe-book/html/ch12.html). Cách viết DAMP: xem Test dễ đọc: AAA, tên test, DAMP.",
+          why: "Default có thể đổi mai sau; test dựa ngầm vào nó sẽ đỏ hoặc xanh sai mà không ai hiểu vì sao (https://abseil.io/resources/swe-book/html/ch12.html). Cách viết này gọi là DAMP, ưu tiên rõ nghĩa hơn bớt lặp; xem Test dễ đọc: AAA, tên test, DAMP.",
         },
       ],
     },

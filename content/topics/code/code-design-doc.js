@@ -61,7 +61,7 @@ BK.topic({
       points: [
         {
           t: "**Lời giải còn mơ hồ?** — nhiều hướng hoặc vấn đề phức tạp thì viết doc, còn không thì code luôn.",
-          why: "Doc chỉ là hướng dẫn cài đặt thì không có gì để phản biện. Prototype chạy được cũng là lập luận cho thiết kế (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          why: "Doc chỉ có giá trị khi chứa trade-off; nếu nó chỉ là hướng dẫn cài đặt thì người đọc không có gì để phản biện. Prototype chạy được cũng là lập luận cho thiết kế (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Viết theo cỡ dự án** — mini doc 1–3 trang cho thay đổi nhỏ, 10–20 trang cho dự án lớn.",
@@ -73,7 +73,7 @@ BK.topic({
         },
         {
           t: "**Mở cho reviewer rộng hơn** để đạt đồng thuận, rồi mới code.",
-          why: "Bước này đi sau để người ở xa đọc bản đã qua vòng góp ý gần, và lan hiểu biết của kỹ sư senior ra cả nhóm (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          why: "Đạt đồng thuận trong tổ chức và lan hiểu biết của kỹ sư senior là hai mục đích chính của design doc. Bước này đi sau để reviewer ở xa đọc bản đã qua vòng góp ý của người cộng tác gần (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Giữ doc sống**: design đổi khi chưa ship thì cập nhật, một hai năm sau đọc lại.",
