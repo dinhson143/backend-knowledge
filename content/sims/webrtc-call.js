@@ -81,7 +81,7 @@ BK.sim({
           note: "Media SRTP đi **vòng qua TURN**; cuộc gọi chạy nhưng TURN gánh toàn bộ băng thông.",
           msgs: [["an", "turn", "SRTP video", "ok"], ["turn", "bin", "SRTP video", "ok"]],
           good: ["turn"],
-          detail: "RFC 8656 khuyên chỉ dùng TURN khi không có đường trực tiếp vì TURN tốn đường Internet băng thông cao (https://www.rfc-editor.org/rfc/rfc8656). TURN không giải mã được media vì SRTP mã hoá đầu cuối giữa hai trình duyệt.",
+          detail: "RFC 8656 khuyên chỉ dùng TURN khi không có đường trực tiếp vì TURN tốn đường Internet băng thông cao (https://www.rfc-editor.org/rfc/rfc8656).",
           lesson: "Luôn triển khai TURN: một phần user chỉ nối được qua relay, và ICE tự rơi xuống relay khi mọi cặp trực tiếp thất bại.",
         },
       ],
