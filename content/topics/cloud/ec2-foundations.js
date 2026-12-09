@@ -118,7 +118,7 @@ BK.topic({
   tips: [
     {
       t: "Khi nói về SSRF trên AWS, nêu IMDSv2 bắt buộc, hop limit 1 và role tối thiểu.",
-      why: "Egress proxy và các lớp chặn khác nằm ở topic bảo mật. Xem SSRF: egress proxy và metadata.",
+      why: "SSRF thường chỉ gửi được một `GET` nên không lấy được token IMDSv2; hop limit 1 giữ token trong instance; role tối thiểu giới hạn thiệt hại nếu credential vẫn lộ. Egress proxy và các lớp chặn khác xem SSRF: egress proxy và metadata.",
     },
   ],
   cards: [

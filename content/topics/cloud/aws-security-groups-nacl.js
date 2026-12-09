@@ -64,7 +64,7 @@ BK.topic({
         },
         {
           t: "**Security group inbound** — một rule allow bất kỳ khớp nguồn và port thì gói tới instance.",
-          why: "Rule của mọi security group gắn trên network interface được gộp thành một tập (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Kết nối thường được track để nhận ra gói trả lời ở bước sau; ngoại lệ ở mục Bẫy hay gặp.",
+          why: "Rule của mọi security group gắn trên network interface được gộp thành một tập (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Security group thường theo dõi (track) từng kết nối đã cho vào, nhờ vậy ở bước sau gói trả lời được nhận ra và cho qua.",
         },
         {
           t: "**Security group cho response ra** — gói trả lời đi ra mà không cần rule outbound.",

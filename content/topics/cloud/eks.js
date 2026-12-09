@@ -42,7 +42,7 @@ BK.topic({
           },
           {
             cells: ["Fargate", "AWS, mỗi pod một micro-VM", "Không DaemonSet, GPU, privileged, EBS, Spot, Arm"],
-            why: "Không có node chung nên DaemonSet vô nghĩa; chỉ gắn EFS; không có IMDS (https://docs.aws.amazon.com/eks/latest/userguide/fargate.html).",
+            why: "Mỗi pod chạy trong micro-VM riêng, không có node chung nên DaemonSet vô nghĩa. Volume chỉ gắn được EFS, và pod không truy cập được IMDS (https://docs.aws.amazon.com/eks/latest/userguide/fargate.html).",
           },
           {
             cells: [

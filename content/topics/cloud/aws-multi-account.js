@@ -143,7 +143,7 @@ BK.topic({
   tips: [
     {
       t: "Hỏi về cô lập môi trường trên AWS: trả lời account riêng cho prod trước, rồi mới tới VPC hay IAM policy.",
-      why: "Account tách sẵn resource, dữ liệu, quota và hoá đơn; VPC chỉ tách mạng trong cùng một account.",
+      why: "Mỗi account mặc định đã tách riêng resource và dữ liệu, kèm quota và hoá đơn riêng (https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html). VPC chỉ tách mạng bên trong cùng một account.",
     },
   ],
   cards: [

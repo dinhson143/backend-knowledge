@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**So rule** — có rule khớp verb, resource và namespace thì cho, không có thì `403 Forbidden`.",
-          why: "Không có luật deny nên 403 chỉ đến từ việc không binding nào cấp quyền đó. Nhóm `system:masters` bỏ qua bước này hoàn toàn (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
+          why: "RBAC không có luật deny, nên bị 403 nghĩa là không binding nào cấp quyền đó; muốn chặn thì chỉ có cách không cấp. Nhóm `system:masters` bỏ qua bước này hoàn toàn (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
         },
         {
           t: "**Qua admission** rồi mới ghi vào etcd.",

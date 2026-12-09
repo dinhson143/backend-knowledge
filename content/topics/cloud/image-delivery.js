@@ -90,7 +90,7 @@ BK.topic({
       points: [
         {
           t: "**Promote nguyên image đã test**, mỗi môi trường chỉ thêm một cổng kiểm (acceptance, scan, duyệt tay).",
-          why: "Cổng kiểm đạt thì gắn thêm tag release (ví dụ semver) lên cùng digest, không build lại. Cách đặt cổng kiểm và duyệt tay xem CI/CD an toàn (DevSecOps).",
+          why: "Staging và production nhận đúng digest đã qua QA, nên không có lần build lại nào chen vào giữa. Cổng kiểm đạt thì gắn thêm tag release (ví dụ semver) lên cùng digest, không build lại. Cách đặt cổng kiểm và duyệt tay xem CI/CD an toàn (DevSecOps).",
         },
         {
           t: "**Ghim cả bộ digest vào một release manifest** gồm mọi image và artifact của một lần phát hành.",

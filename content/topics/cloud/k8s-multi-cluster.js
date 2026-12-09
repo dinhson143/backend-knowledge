@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**RollingSync chạy step đầu**: controller sync các app có `wave=1` bằng credential trong Secret cluster.",
-          why: "Mỗi step chọn app bằng `matchExpressions` trên label, `maxUpdate` giới hạn số app cùng lúc (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
+          why: "Mỗi step chọn app bằng `matchExpressions` trên label, còn `maxUpdate` giới hạn số app được sync cùng lúc (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
         },
         {
           t: "**Nhóm trước Healthy** thì step sau mới chạy.",
@@ -87,7 +87,7 @@ BK.topic({
           },
           {
             cells: ["Cluster", "Các cluster đã đăng ký với Argo CD, lọc bằng label.", "Thêm cluster mới là tự có app."],
-            why: "Cluster nội bộ `in-cluster` không có Secret nên bị selector bỏ qua (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
+            why: "Mỗi cluster đăng ký là một Secret có label; cluster nội bộ `in-cluster` (nơi Argo CD chạy) không có Secret nên selector theo label bỏ qua nó (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
           },
           {
             cells: ["Git", "File hoặc thư mục trong repo config.", "Mỗi thư mục là một app hay một cluster."],
@@ -114,7 +114,7 @@ BK.topic({
       points: [
         {
           t: "**Progressive Syncs** là tính năng Beta từ v3.3.0, tắt mặc định; bật bằng `strategy.type: RollingSync`.",
-          why: "Cách chạy theo step và chờ Healthy ở hai bước cuối của flow phía trên (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
+          why: "Khi bật, ApplicationSet sync app theo từng step và chờ nhóm trước Healthy rồi mới chạy nhóm sau (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
         },
         {
           t: "**RollingSync tắt auto-sync** của mọi Application được sinh; app không khớp step nào phải sync tay.",

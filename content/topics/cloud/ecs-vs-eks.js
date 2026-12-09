@@ -99,7 +99,7 @@ BK.topic({
               "EKS (hoặc Kubernetes nói chung)",
               "Cùng manifest, cùng công cụ",
             ],
-            why: "ECS Anywhere không có bản control plane chạy on-prem độc lập; Kubernetes thì cùng manifest chạy được ở mọi nơi.",
+            why: "ECS Anywhere chạy task trên máy ngoài AWS nhưng control plane vẫn nằm ở AWS, không có bản chạy on-prem độc lập. Kubernetes thì cùng manifest chạy được ở mọi nơi.",
           },
           {
             cells: ["Cần operator Kafka/Postgres trong cluster", "EKS", "Operator là khái niệm của Kubernetes"],

@@ -62,7 +62,7 @@ BK.topic({
           },
           {
             cells: ["Isolated (data)", "Database, cache", "Chỉ route nội bộ, không có đường ra"],
-            why: "Cần thứ gì từ AWS thì dùng endpoint riêng. Ai được gọi vào tầng nào thì chặn bằng firewall: xem Security Group & Network ACL.",
+            why: "Không có route ra ngoài nên DB không thể rò dữ liệu hay vô tình đi qua NAT. Cần gọi dịch vụ AWS thì dùng VPC endpoint. Ai được gọi vào tầng nào thì chặn bằng firewall: xem Security Group & Network ACL.",
           },
         ],
       },
@@ -117,7 +117,7 @@ BK.topic({
       points: [
         {
           t: "**Traffic giữa các AZ bị tính phí** theo GB, nên chuỗi gọi hay đọc DB chéo AZ cộng dồn.",
-          why: "Cùng AZ thường không tính phí (https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/network-cost-reduction.html). Chéo AZ cũng thêm độ trễ, nên đọc từ reader cùng AZ được cả hai lợi.",
+          why: "Cùng AZ thường không tính phí (https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/network-cost-reduction.html). Chéo AZ cũng thêm độ trễ, nên đọc từ reader cùng AZ vừa rẻ hơn vừa nhanh hơn.",
         },
         {
           t: "**Topology-aware routing** của Kubernetes ưu tiên endpoint cùng zone khi đặt annotation `service.kubernetes.io/topology-mode: Auto`.",
