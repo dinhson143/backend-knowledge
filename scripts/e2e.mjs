@@ -1,0 +1,111 @@
+// E2E: mở mọi trang của site trong Chrome headless và chạy mọi sim tới bước cuối. Không cần cài gì thêm.
+// Chạy: node scripts/e2e.mjs        (CHROME=<đường dẫn> nếu Chrome không ở chỗ mặc định; thoát 1 khi có lỗi)
+// Kiểm: lỗi JS / console.error; #main có nội dung; ảnh trong trang tải được; mỗi khung sim vẽ ra SVG;
+// mỗi variant của sim flow bấm "Bước sau" tới đúng bước cuối; link nội bộ #/t, #/p, #/sim trỏ tới id có thật.
+import { createServer } from "node:http";
+import { readFile, mkdtemp, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join, extname, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".json": "application/json" };
+const server = createServer(async (req, res) => {
+  const p = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^[\\/]+/, "") || "index.html";
+  try { const b = await readFile(join(root, p)); res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream", "cache-control": "no-store" }); res.end(b); }
+  catch { res.writeHead(404); res.end(); }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const base = `http://127.0.0.1:${server.address().port}/index.html`;
+
+const chromePath = process.env.CHROME || [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+].find(existsSync);
+if (!chromePath) { console.error("Không tìm thấy Chrome; đặt biến CHROME"); process.exit(2); }
+const prof = await mkdtemp(join(tmpdir(), "bk-e2e-"));
+const chrome = spawn(chromePath, ["--headless=new", "--remote-debugging-port=0", "--window-size=1300,900", `--user-data-dir=${prof}`, "--no-first-run", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const wsUrl = await new Promise((ok, bad) => { let buf = ""; chrome.stderr.on("data", (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) ok(m[1]); }); setTimeout(() => bad(new Error("Chrome không mở cổng debug")), 20000); });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// CDP tối giản
+const ws = new WebSocket(wsUrl); await new Promise((r) => (ws.onopen = r));
+let seq = 0; const pend = new Map(); const listeners = [];
+ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else listeners.forEach((f) => f(m)); };
+const send = (method, params = {}, sessionId) => new Promise((r) => { const id = ++seq; pend.set(id, r); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+const { result: { targetId } } = await send("Target.createTarget", { url: "about:blank" });
+const { result: { sessionId } } = await send("Target.attachToTarget", { targetId, flatten: true });
+const S = (m, p) => send(m, p, sessionId);
+const ev = async (expr) => { const r = await S("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text); return r.result?.result?.value; };
+
+const errors = []; let where = "boot";
+listeners.push((m) => {
+  if (m.sessionId !== sessionId) return;
+  if (m.method === "Runtime.exceptionThrown") errors.push(`${where} → JS: ${m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text}`);
+  if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errors.push(`${where} → console.error: ${m.params.args.map((a) => a.value ?? a.description).join(" ")}`);
+  if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errors.push(`${where} → ${m.params.entry.source}: ${m.params.entry.text} ${m.params.entry.url || ""}`);
+});
+await S("Runtime.enable"); await S("Log.enable"); await S("Page.enable");
+await S("Page.navigate", { url: base });
+for (let k = 0; k < 100 && !(await ev("!!(window.BK && document.querySelector('#main') && document.querySelector('#main').children.length)").catch(() => false)); k++) await sleep(100);
+
+const ids = await ev(`({ t: BK.topics.map(t=>t.id), p: BK.problems.map(p=>p.id), s: BK.sims.map(s=>s.id) })`);
+const known = { t: new Set(ids.t), p: new Set(ids.p), sim: new Set(ids.s) };
+
+// Kiểm một trang sau khi đổi hash: #main có nội dung, ảnh tải xong, khung sim có SVG, link nội bộ đúng id
+const checkPage = async (hash) => {
+  where = hash;
+  await ev(`location.hash = ${JSON.stringify(hash)}`);
+  const r = await ev(`(async () => {
+    const sl = (ms) => new Promise((r) => setTimeout(r, ms));
+    const main = document.querySelector("#main");
+    // Ảnh sơ đồ dùng loading="lazy": ép tải ngay để kiểm cả ảnh dưới màn hình
+    main.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
+    for (let k = 0; k < 60; k++) { const im = [...main.querySelectorAll("img")]; if (im.every((i) => i.complete)) break; await sl(50); }
+    await sl(30);
+    return {
+      text: main.innerText.trim().length,
+      badImg: [...main.querySelectorAll("img")].filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")),
+      emptySim: [...main.querySelectorAll(".sim-box")].filter((b) => !b.querySelector("svg, .sim-stage *, table, button")).map((b) => b.id),
+      links: [...main.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute("href")),
+    };
+  })()`);
+  if (r.text < 20) errors.push(`${hash} → #main gần như trống`);
+  r.badImg.forEach((s) => errors.push(`${hash} → ảnh không tải được: ${s}`));
+  r.emptySim.forEach((s) => errors.push(`${hash} → khung sim trống: ${s}`));
+  for (const h of r.links) { const m = h.match(/^#\/(t|p|sim)\/([^/?#]+)/); if (m && !known[m[1]].has(decodeURIComponent(m[2]))) errors.push(`${hash} → link tới id không tồn tại: ${h}`); }
+};
+
+const t0 = Date.now();
+for (const h of ["#/", "#/sims", "#/problems", "#/glossary", "#/search/kafka"]) await checkPage(h);
+for (const id of ids.t) await checkPage(`#/t/${id}`);
+for (const id of ids.p) await checkPage(`#/p/${id}`);
+
+// Mỗi sim: trang riêng, mỗi variant bấm "Bước sau" tới cuối (chỉ sim flow có nút data-a="next" và .sim-step)
+let stepped = 0;
+for (const id of ids.s) {
+  await checkPage(`#/sim/${id}`);
+  const res = await ev(`(async () => {
+    const sl = (ms) => new Promise((r) => setTimeout(r, ms));
+    const box = document.getElementById("sim-${id}"); const sim = BK.sims.find((s) => s.id === "${id}");
+    if (!box || sim.custom) return { skip: true };
+    const variants = sim.variants || [{ steps: sim.steps }]; const out = [];
+    for (let v = 0; v < variants.length; v++) {
+      const chip = box.querySelectorAll(".sim-variants .chip")[v]; if (chip) { chip.click(); await sl(30); }
+      const n = variants[v].steps.length;
+      for (let k = 0; k < n; k++) { box.querySelector('[data-a="next"]').click(); await sl(15); }
+      await sl(30);
+      const step = box.querySelector(".sim-step")?.textContent.trim();
+      if (step !== n + " / " + n) out.push("variant " + v + ": dừng ở " + step + ", cần " + n + " / " + n);
+    }
+    return { out, v: variants.length };
+  })()`);
+  if (!res.skip) { stepped += res.v; res.out.forEach((o) => errors.push(`#/sim/${id} → ${o}`)); }
+}
+
+console.log(`e2e: ${5 + ids.t.length + ids.p.length + ids.s.length} trang, ${stepped} variant sim, ${((Date.now() - t0) / 1000).toFixed(0)} giây`);
+ws.close(); chrome.kill(); server.close(); await sleep(300); await rm(prof, { recursive: true, force: true }).catch(() => {});
+if (errors.length) { console.error(errors.join("\n") + `\n\n✗ ${errors.length} lỗi`); process.exit(1); }
+console.log("✓ không có lỗi");
