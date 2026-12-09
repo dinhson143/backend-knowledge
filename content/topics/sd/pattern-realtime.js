@@ -60,8 +60,8 @@ BK.topic({
       why: "Hai header này là hop-by-hop nên không tự qua proxy. Server gửi ping định kỳ để giữ kết nối và phát hiện client chết (https://nginx.org/en/docs/http/websocket.html).",
     },
     {
-      t: "Client reconnect với **backoff có jitter**, không nối lại cùng lúc sau deploy hay scale-in.",
-      why: "Hàng chục nghìn client nối lại cùng giây sẽ đè server mới khởi động, giống retry storm. Rút kết nối dần, close code và resume xem Realtime Gateway Ở Quy Mô Lớn.",
+      t: "Sau deploy hay scale-in, client reconnect với **backoff có jitter** để không cùng nối lại một lúc.",
+      why: "Deploy hay scale-in làm rớt hàng loạt kết nối cùng lúc. Hàng chục nghìn client nối lại cùng giây sẽ đè server mới khởi động, giống retry storm. Cách rút kết nối dần, close code và resume có ở bài Realtime Gateway Ở Quy Mô Lớn.",
     },
     {
       t: "Nhiều server subscribe nhiều kênh thì Pub/Sub cũng phải scale: Redis 7.0 có sharded Pub/Sub, kênh gán vào slot như key.",

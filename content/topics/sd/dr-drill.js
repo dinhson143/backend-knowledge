@@ -111,7 +111,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi \"DR của bạn có chạy không\" thì kể số đo từ drill gần nhất: T0, T1, dữ liệu mất, bước chậm nhất.",
-    "Nói rõ bài DR nào kiểm failover, bài nào kiểm restore; hai đường hỏng theo hai cách khác nhau.",
+    "Nói rõ bài DR nào kiểm failover, bài nào kiểm restore, vì failover và restore hỏng theo những cách khác nhau.",
   ],
   cards: [
     [

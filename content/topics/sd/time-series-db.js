@@ -52,7 +52,7 @@ BK.topic({
       points: [
         {
           t: "**Mỗi tổ hợp label là một series mới**, nên không dùng label có rất nhiều giá trị như user ID, email.",
-          why: "Prometheus docs dặn điều này (https://prometheus.io/docs/practices/naming/). Label `user_id` với 10 triệu user nhân số series lên 10 triệu lần cho mỗi metric.",
+          why: "Tài liệu của Prometheus khuyên rõ như vậy (https://prometheus.io/docs/practices/naming/). Label `user_id` với 10 triệu user nhân số series lên 10 triệu lần cho mỗi metric.",
         },
         {
           t: "**Ước lượng**: số series = tích số giá trị các label. 5 method × 50 route × 20 status × 100 pod = 500.000 series.",

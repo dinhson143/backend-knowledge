@@ -56,7 +56,7 @@ BK.topic({
         rows: [
           {
             cells: ["Bỏ tin cũ, giữ bản mới nhất", "Event chỉ cần giá trị cuối: typing, presence, giá, vị trí", "Client thấy bước nhảy, không thấy từng thay đổi"],
-            why: "Gộp theo key (room, user) rồi ghi đè: buffer chỉ giữ một bản mỗi key nên không phình. Cách này cần đánh dấu event tạm ngay từ schema; chung buffer với tin chat thì lúc đầy không biết bỏ cái nào. Slack cho typing indicator đi qua Channel Server tới các gateway như tin chat, nhưng không lưu vào DB (https://slack.engineering/real-time-messaging/).",
+            why: "Gộp theo key (room, user) rồi ghi đè: buffer chỉ giữ một bản mỗi key nên không phình. Muốn vậy, event tạm phải được đánh dấu ngay từ schema: nếu nằm chung buffer với tin chat mà không phân loại, lúc buffer đầy server không biết bỏ tin nào. Slack cho typing indicator đi qua Channel Server tới các gateway như tin chat, nhưng không lưu vào DB (https://slack.engineering/real-time-messaging/).",
           },
           {
             cells: ["Ngắt kết nối, client bắt kịp", "Tin không được mất: chat, lệnh, thông báo", "Client phải reconnect và đọc lại phần thiếu từ kho bền"],

@@ -51,10 +51,22 @@ BK.topic({
           t: "**ESP ký và gửi** — DKIM `d=example.com`, MAIL FROM là `bounce.example.com`.",
           why: "Mặc định nhiều ESP ký bằng domain của họ, nên DMARC fail dù SPF và DKIM pass. Custom MAIL FROM và DKIM bằng domain của bạn là điều kiện để aligned.",
         },
-        "**Receiver kiểm SPF** — IP gửi có nằm trong TXT của domain MAIL FROM không.",
-        "**Receiver kiểm DKIM** — lấy public key ở `s2026._domainkey.example.com`, kiểm chữ ký header và body.",
-        "**Receiver áp DMARC** — From phải khớp domain của SPF hoặc DKIM đã pass, rồi áp `p=`.",
-        "**Phản hồi quay về** — hard bounce và complaint đưa địa chỉ vào suppression.",
+        {
+          t: "**Receiver kiểm SPF** — IP gửi có nằm trong TXT của domain MAIL FROM không.",
+          why: "Mail bị forward thì đi ra từ IP của bên chuyển tiếp, IP này không có trong SPF của bạn nên SPF fail (https://www.rfc-editor.org/rfc/rfc7208.html).",
+        },
+        {
+          t: "**Receiver kiểm DKIM** — lấy public key ở `s2026._domainkey.example.com`, kiểm chữ ký header và body.",
+          why: "Chữ ký nằm trong chính email nên vẫn đúng sau khi forward, miễn là không ai sửa nội dung (https://www.rfc-editor.org/rfc/rfc6376.html). Vì vậy DKIM aligned thường là thứ giữ DMARC pass khi SPF fail.",
+        },
+        {
+          t: "**Receiver áp DMARC** — From phải khớp domain của SPF hoặc DKIM đã pass, rồi áp `p=`.",
+          why: "Chỉ cần một trong hai pass với domain aligned (https://www.rfc-editor.org/info/rfc9989). Không aligned thì receiver làm theo policy của bạn: `none`, `quarantine` hoặc `reject`.",
+        },
+        {
+          t: "**Phản hồi quay về** — hard bounce và complaint đưa địa chỉ vào suppression.",
+          why: "Mã `5.x.x` là lỗi vĩnh viễn nên gửi lại vô ích (RFC 3463). Complaint nghĩa là người nhận không muốn mail: ngừng mọi mail không bắt buộc tới địa chỉ đó.",
+        },
       ],
     },
     {

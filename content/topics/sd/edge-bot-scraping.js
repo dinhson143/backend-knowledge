@@ -7,7 +7,7 @@ BK.topic({
   needs: ["edge-ddos-waf", "sec-account-abuse"],
   tldr: {
     t: "Đừng chặn theo User-Agent: xác minh **bot tốt** bằng DNS hoặc dải IP công bố, chấm điểm bot xấu bằng nhiều tín hiệu, **challenge** trình duyệt, API thì **giới hạn theo danh tính** ở app.",
-    why: "User-Agent do client tự đặt nên ai cũng xưng được là Googlebot. Dải IP và DNS ngược thì client không tự đặt được.",
+    why: "User-Agent do client tự đặt nên ai cũng xưng được là Googlebot. Còn dải IP và kết quả DNS ngược thì client không tự giả được, nên dùng chúng để xác minh bot tốt.",
   },
   story: {
     problem: "Đối thủ cào giá cả catalog qua hàng nghìn IP; chặn theo IP vô ích, chặn theo User-Agent làm mất Googlebot.",

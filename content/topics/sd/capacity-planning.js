@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Dự báo nhu cầu** — tách tăng trưởng tự nhiên (organic) và tăng đột biến do ra mắt, khuyến mãi (inorganic).",
-          why: "Dự báo organic phải xa hơn lead time để có thêm capacity, nếu không thì biết thiếu khi đã muộn. Đối chiếu dự báo cũ với thực tế tới khi khớp ổn định (https://sre.google/sre-book/introduction/, https://sre.google/sre-book/service-best-practices/). Ngày ra mắt tính riêng: traffic thường cao hơn tải ổn định, và đó là lúc sản phẩm cần chạy tốt nhất.",
+          why: "Dự báo organic phải xa hơn lead time để có thêm capacity, nếu không thì biết thiếu khi đã muộn. Đối chiếu dự báo cũ với thực tế tới khi khớp ổn định (https://sre.google/sre-book/introduction/, https://sre.google/sre-book/service-best-practices/). Tải ngày ra mắt phải tính riêng, vì ra mắt thường kéo nhiều traffic hơn tải ổn định, và đó cũng là lúc sản phẩm cần chạy tốt nhất.",
         },
         {
           t: "**Đo capacity một instance** — load test tới điểm gãy, ghi tải tối đa mà p99 còn đạt SLO.",
@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Chừa headroom cho spike** — instance mới cần thời gian khởi động và làm nóng.",
-          why: "Tạo instance mới không bao giờ tức thì; instance chậm khởi động thì cần capacity dư để đỡ khoảng trống đó. Càng xa ngưỡng CPU, càng đỡ được spike lớn (https://sre.google/workbook/managing-load/). Instance mới còn lạnh (JIT, cache) nên chưa gánh đủ tải ngay (https://sre.google/sre-book/addressing-cascading-failures/); cách làm ấm: xem Warm-up & Cold Start khi Deploy.",
+          why: "Tạo instance mới không bao giờ tức thì; instance chậm khởi động thì cần capacity dư để đỡ khoảng trống đó. Càng xa ngưỡng CPU, càng đỡ được spike lớn (https://sre.google/workbook/managing-load/). Instance vừa lên còn lạnh: JIT chưa biên dịch xong, cache còn trống, nên mỗi request đều đắt và instance chưa gánh đủ tải ngay (https://sre.google/sre-book/addressing-cascading-failures/). Cách làm ấm instance: xem Warm-up & Cold Start khi Deploy.",
         },
         {
           t: "**Đo lại sau thay đổi lớn** — release, đổi mix request hay đổi phần cứng làm capacity mỗi instance đổi theo.",

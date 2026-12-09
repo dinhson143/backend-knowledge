@@ -63,7 +63,7 @@ BK.topic({
       points: [
         {
           t: "**node_exporter đo máy** — mỗi node một instance, cổng 9100.",
-          why: "Thiếu nó thì thấy container nhưng không thấy đĩa node sắp đầy (https://github.com/prometheus/node_exporter).",
+          why: "Nó đo CPU, RAM, đĩa, mạng của chính máy. Thiếu nó thì thấy container nhưng không thấy đĩa của node sắp đầy (https://github.com/prometheus/node_exporter).",
         },
         {
           t: "**cAdvisor trong kubelet đo container** — CPU, memory, throttling.",

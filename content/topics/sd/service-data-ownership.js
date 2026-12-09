@@ -7,7 +7,7 @@ BK.topic({
   needs: ["service-decomposition", "strangler-fig"],
   tldr: {
     t: "Mỗi bảng có **đúng một service sở hữu**; service khác lấy dữ liệu qua API, event hoặc bản sao chỉ đọc. Tách service mà **không tách dữ liệu** là anti-pattern.",
-    why: "Nhiều service đọc ghi chung schema thì mỗi lần đổi schema phải phối hợp với mọi service đó, mất lợi ích deploy độc lập (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Zhamak Dehghani gọi việc chỉ tách facade hoặc backend mà không bao giờ tách dữ liệu là anti-pattern: team chỉ nhanh bằng phần chậm nhất là database chung, hệ thành distributed monolith (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
+    why: "Nhiều service đọc ghi chung schema thì mỗi lần đổi schema phải phối hợp với mọi service đó, mất lợi ích deploy độc lập (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Zhamak Dehghani gọi việc chỉ tách facade hoặc backend mà không bao giờ tách dữ liệu là anti-pattern. Khi đó tốc độ của các team bị kéo về bằng phần chậm nhất là database chung, và hệ thành distributed monolith (https://martinfowler.com/articles/break-monolith-into-microservices.html).",
   },
   story: {
     problem: "Đã tách năm service nhưng cả năm vẫn đọc ghi chung một database, đổi một cột phải họp cả năm team.",

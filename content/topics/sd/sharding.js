@@ -113,7 +113,7 @@ BK.topic({
       points: [
         {
           t: "**Global secondary index** — index theo cột khác shard key, chia partition riêng.",
-          why: "Query theo cột đó khỏi hỏi mọi shard, đổi lại GSI của DynamoDB cập nhật bất đồng bộ, chỉ eventually consistent (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). Local hay global index: xem Partitioning & Secondary Index.",
+          why: "Nhờ vậy query theo cột đó không phải hỏi mọi shard. Đổi lại, GSI của DynamoDB cập nhật bất đồng bộ nên chỉ eventually consistent: đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). Chọn local hay global index: xem bài Partitioning & Secondary Index.",
         },
       ],
     },

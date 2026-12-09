@@ -48,7 +48,7 @@ BK.topic({
     },
     {
       title: "Chuẩn hoá: 1NF, 2NF, 3NF",
-      intro: "Chuẩn hoá là điểm xuất phát của bước 3; denormalize ở bước 5 là đi ngược có chủ đích.",
+      intro: "Bước 3 bắt đầu từ lược đồ đã chuẩn hoá. Denormalize ở bước 5 là cố ý đi ngược lại để đọc nhanh hơn.",
       table: {
         head: ["Dạng", "Luật", "Ví dụ vi phạm và cách sửa"],
         rows: [
@@ -57,11 +57,11 @@ BK.topic({
             why: "Microsoft tóm 1NF là bỏ nhóm lặp trong từng bảng và tách mỗi tập dữ liệu liên quan ra bảng riêng có khoá chính (https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description).",
           },
           {
-            cells: ["2NF", "Cột không phải khoá phụ thuộc vào toàn bộ khoá ghép.", "`event_name` trong bảng khoá `(event_id, seat_id)`: chuyển về `events`."],
+            cells: ["2NF", "Cột không phải khoá phụ thuộc vào cả khoá ghép, không chỉ một phần.", "`event_name` trong bảng khoá `(event_id, seat_id)`: chuyển về `events`."],
             why: "`event_name` chỉ phụ thuộc `event_id`, nên lặp ở mọi ghế và dễ lệch nhau khi sửa. Cùng nguồn Microsoft: tập giá trị dùng cho nhiều bản ghi thì tách bảng riêng, nối bằng foreign key.",
           },
           {
-            cells: ["3NF", "Cột không phụ thuộc vào cột không phải khoá khác.", "`venue_name` đi theo `venue_id` trong `events`: tách bảng `venues`."],
+            cells: ["3NF", "Cột không phải khoá chỉ phụ thuộc vào khoá, không qua cột thường khác.", "`venue_name` đi theo `venue_id` trong `events`: tách bảng `venues`."],
             why: "Đổi tên venue thì chỉ sửa một dòng. Ví dụ của Microsoft: phòng của advisor phụ thuộc advisor chứ không phụ thuộc mã sinh viên, nên chuyển sang bảng giảng viên. Chép lại `venue_name` vào `events` để bỏ JOIN chính là denormalize ở bước 5.",
           },
         ],

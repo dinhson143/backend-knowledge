@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Replica áp lệnh theo index** — áp lần lượt từng entry đã commit, không bỏ qua, không đảo thứ tự.",
-          why: "Nhờ vậy cả cụm trông như một state machine duy nhất, tin cậy cao (https://raft.github.io/raft.pdf).",
+          why: "Mọi replica áp cùng chuỗi lệnh theo cùng thứ tự nên ra cùng trạng thái. Nhờ vậy cả cụm trông như một state machine duy nhất, tin cậy cao (https://raft.github.io/raft.pdf).",
         },
         {
           t: "**Bỏ lệnh trùng** — số thứ tự đã chạy thì trả lại kết quả đã lưu, không chạy lại.",

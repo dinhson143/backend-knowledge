@@ -64,7 +64,7 @@ BK.topic({
           },
           {
             cells: ["Hạn gấp nhất", "Vài ngày cho lỗi đang bị khai thác trên asset phơi ra Internet."],
-            why: "BOD 26-04 cho hoãn lỗ hổng rủi ro thấp; bản tin CISA ghi nó hài hoà lại BOD 19-02 và BOD 22-01 (https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a).",
+            why: "BOD 26-04 cho phép hoãn vá lỗ hổng rủi ro thấp. Theo bản tin CISA, chỉ thị này hợp nhất lại BOD 19-02 và BOD 22-01 (https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a).",
           },
           {
             cells: ["Đồng hồ chạy từ lúc nào", "Từ lúc lỗ hổng được biết, không phải lúc ticket được nhận."],

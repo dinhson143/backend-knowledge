@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Control plane không chạm traffic** — nó dịch luật routing cấp cao thành cấu hình proxy, đẩy xuống lúc chạy, và cấp chứng chỉ.",
-      why: "Trong Istio, Envoy là thành phần duy nhất chạm traffic (https://istio.io/latest/docs/ops/deployment/architecture/).",
+      why: "Trong Istio, chỉ các proxy Envoy chạm vào traffic; istiod đứng ngoài đường đi của request (https://istio.io/latest/docs/ops/deployment/architecture/).",
     },
     {
       t: "**Retry hai tầng nhân nhau**: app thử 3 lần, mỗi lần mesh thử 3 lần là 9 request vào service đang quá tải.",

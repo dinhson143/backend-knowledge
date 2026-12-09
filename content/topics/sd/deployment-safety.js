@@ -54,7 +54,7 @@ BK.topic({
     },
     {
       t: "**Readiness probe** quyết định khi nào pod nhận traffic, nên ready phải nghĩa là phục vụ được thật.",
-      why: "Rolling chỉ thay đợt kế khi pod mới ready. Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready. Lỗi cấu hình mà `/` vẫn trả 200 thì để canary với metric lỗi thật bắt. Xem Warm-up & Cold Start khi Deploy.",
+      why: "Rolling update chỉ thay tiếp đợt pod kế khi pod mới đã ready. Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready. Health check chỉ kiểm `/` trả 200 thì bản mới lỗi cấu hình DB vẫn bị coi là khoẻ; canary theo dõi tỉ lệ lỗi thật mới bắt được lỗi này. Xem Warm-up & Cold Start khi Deploy.",
     },
     {
       t: "**Expand/contract** — expand thêm cái mới cạnh cái cũ, migrate chuyển dần, contract xoá cái cũ.",
@@ -66,7 +66,7 @@ BK.topic({
     },
     {
       t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại.",
-      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Bốn loại flag (https://martinfowler.com/articles/feature-toggles.html), hạn gỡ và cách đánh giá an toàn: xem Feature flag trong vận hành.",
+      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Bốn loại flag (https://martinfowler.com/articles/feature-toggles.html), hạn gỡ flag và cách đánh giá flag an toàn được bàn trong bài Feature flag trong vận hành.",
     },
     {
       t: "**API, message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",

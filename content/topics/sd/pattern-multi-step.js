@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Map", "Cùng các bước cho từng phần tử", "`map`, `starmap`, `chunks`", "`Map`"],
-        why: "Số nhánh do dữ liệu quyết định; cỡ chunk, trần song song và ngưỡng lỗi ở Map, Chunk & Batch lớn.",
+        why: "Số nhánh do dữ liệu quyết định, không viết sẵn trong định nghĩa. Cách chọn cỡ chunk, trần song song và ngưỡng lỗi: xem bài Map, Chunk & Batch lớn.",
       },
       {
         cells: ["Choice", "Rẽ nhánh theo dữ liệu", "Tự viết trong task", "`Choice`"],

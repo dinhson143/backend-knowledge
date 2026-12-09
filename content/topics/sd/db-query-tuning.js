@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/db-query-tuning-workflow.svg",
-      caption: "Năm bước sửa một truy vấn chậm; ví dụ plan cho thấy ước 1 dòng mà thật 48.210 dòng, và vì sao phải nhân loops.",
+      caption: "Năm bước sửa một truy vấn chậm, kèm ví dụ plan ước 1 dòng nhưng thực tế ra 48.210 dòng và lý do phải nhân thời gian với loops.",
       source: "https://www.postgresql.org/docs/current/using-explain.html",
     },
     {

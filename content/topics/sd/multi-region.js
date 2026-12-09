@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Replication không thay backup** — vẫn cần backup point-in-time ở account khác.",
-      why: "Vì sao replication không thay backup: xem Replication & Failover. DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
+      why: "Replication chép cả lệnh xoá nhầm sang region kia trong vài giây; chỉ backup mới quay lại được trước lỗi (chi tiết ở bài Replication & Failover). DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
     },
   ],
   tips: [

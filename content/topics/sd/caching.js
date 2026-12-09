@@ -58,8 +58,8 @@ BK.topic({
             why: "Các request còn lại chờ chung một kết quả, nên DB chỉ nhận 1 query. Thêm TTL jitter để các key không hết hạn cùng lúc.",
           },
           {
-            cells: ["Hot key", "Một key nằm trên một node, thêm node không giúp.", "Đọc nóng: local cache TTL ngắn; ghi nóng: tách key `key#0..N`."],
-            why: "Bản sao trong RAM của app làm node chủ chỉ nhận lượt miss. Tách key rải ghi ra N node, đổi lại mỗi lần đọc phải gộp N key. Xem Hot Key & Data Skew.",
+            cells: ["Hot key", "Một key nằm trên một node, thêm node không giúp.", "Đọc nóng thì thêm local cache TTL ngắn; ghi nóng thì tách thành `key#0..N`."],
+            why: "Mỗi app giữ một bản sao key trong RAM, nên node giữ key chỉ còn nhận các lượt miss. Tách key rải lượt ghi ra N node, đổi lại mỗi lần đọc phải gộp N key. Chi tiết ở Hot Key & Data Skew.",
           },
           {
             cells: ["Consistency", "Cache lệch DB sau khi ghi.", "Update DB xong thì xoá cache; TTL ngắn làm lưới an toàn."],
@@ -136,7 +136,7 @@ BK.topic({
     ],
     [
       "Xử lý hot key thế nào?",
-      "Đọc nóng: cache in-process TTL ngắn. Ghi nóng: tách key `key#0..N` ra nhiều node, đọc thì gộp lại.",
+      "Đọc nóng thì thêm cache in-process với TTL ngắn. Ghi nóng thì tách key thành `key#0..N` nằm trên nhiều node, lúc đọc gộp lại.",
     ],
   ],
 });

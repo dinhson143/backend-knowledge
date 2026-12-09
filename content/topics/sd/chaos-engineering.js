@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Dựng guardrail** — giới hạn số target, đặt stop condition theo metric khách thấy, báo trước on-call và chăm sóc khách hàng.",
-          why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html). Metric của DB chỉ cho biết DB lỗi, nên kèm synthetic monitor gọi API mà client dùng (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
+          why: "Trong AWS FIS (Fault Injection Service), stop condition là CloudWatch alarm; alarm kêu thì FIS dừng thí nghiệm và không thể chạy tiếp (https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html). Mỗi template tối đa 5 stop condition, quota không nâng được (https://docs.aws.amazon.com/fis/latest/userguide/fis-quotas.html). Metric của DB chỉ cho biết DB lỗi, không cho biết khách có thấy lỗi không, nên stop condition cần kèm synthetic monitor (request giả lập gửi định kỳ) gọi đúng API mà client dùng (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html).",
         },
         {
           t: "**Tiêm lỗi** — chạy ở staging trước, rồi production giờ thấp điểm trên phần nhỏ traffic.",

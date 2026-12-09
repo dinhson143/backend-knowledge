@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Microservice chassis** — framework nền lo config, log, health check, metric, tracing, discovery cho service mới; phải làm riêng cho mỗi ngôn ngữ.",
-      why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html). Vì mỗi ngôn ngữ cần một chassis, nó cản trở dùng ngôn ngữ mới. Service Template (mã mẫu copy ra) dùng thay hoặc đặt trên chassis: xem Service Catalog & Golden Path.",
+      why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; sửa chassis một lần thì mọi service dùng nó cùng được cập nhật (https://microservices.io/patterns/microservice-chassis.html). Vì mỗi ngôn ngữ cần một chassis riêng, chassis cản trở việc dùng ngôn ngữ mới. Service Template (mã mẫu được copy ra) dùng thay chassis hoặc đặt trên chassis: xem Service Catalog & Golden Path.",
     },
   ],
   sections: [
@@ -61,11 +61,11 @@ BK.topic({
           t: "**Build một lần** thành một image, dùng nguyên cho mọi deploy.",
         },
         {
-          t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap; secret dùng Secret.",
+          t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap; secret thì dùng Secret vì ConfigMap không mã hoá.",
         },
         {
           t: "**Process đọc config khi khởi động**; đổi env var thì phải khởi động lại.",
-          why: "Chỉ ConfigMap gắn thành file mới cập nhật dần mà không cần khởi động lại; bảng trên so ba cách.",
+          why: "Ngoại lệ là ConfigMap gắn thành file: file được cập nhật dần nên app đọc lại được mà không cần khởi động lại. Bảng ở đầu bài so sánh ba cách.",
         },
         {
           t: "**Process stateless, share-nothing**: trạng thái bền nằm ở backing service, không ở bộ nhớ hay đĩa của process.",

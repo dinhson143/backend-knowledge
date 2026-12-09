@@ -22,7 +22,7 @@ BK.topic({
     },
     {
       src: "content/svg/authz-models-gateway.svg",
-      caption: "Năm bước kiểm tại gateway theo thứ tự: route public cho qua, token sai trả 401, tenant lệch, user bị khoá hoặc thiếu permission trả 403.",
+      caption: "Gateway kiểm năm bước theo thứ tự: route public thì cho qua, token thiếu hoặc sai thì trả 401, token của tenant khác, user bị khoá hay thiếu permission thì trả 403.",
       source: "https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2",
     },
   ],

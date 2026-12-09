@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["Serialize qua queue", "Mọi ghi của một key vào một partition", "Một key cực nóng, chấp nhận async", "Trễ, partition đó thành cổ chai"],
-        why: "Kafka ghi event cùng key vào cùng partition, consumer đọc đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/). Một consumer xử lý tuần tự nên khỏi lock; đổi lại client nhận kết quả async và consumer phải chịu được message trùng (xem Idempotency).",
+        why: "Kafka ghi event cùng key vào cùng partition, consumer đọc đúng thứ tự đã ghi (https://kafka.apache.org/42/getting-started/introduction/). Mỗi partition chỉ có một consumer xử lý lần lượt, không còn hai bên ghi cùng lúc nên không cần lock. Đổi lại, client nhận kết quả bất đồng bộ (async) và consumer phải chịu được message trùng (xem Idempotency).",
       },
       {
         cells: ["Giữ chỗ có TTL", "Đánh dấu đang giữ kèm hạn", "Người dùng cần vài phút để xong", "Phải chốt lại khi xác nhận"],
@@ -54,7 +54,7 @@ BK.topic({
       },
       {
         cells: ["Chia nhỏ tài nguyên nóng", "Một counter thành N counter con", "Đếm like, tồn kho lớn", "Đọc phải gộp N phần"],
-        why: "Thêm hậu tố vào partition key rải ghi ra nhiều partition; đổi lại, đọc phải query mọi hậu tố rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html). Chỉ hợp khi phép ghi cộng dồn được; cần giá trị chính xác tức thời thì tổng gộp có thể lệch trong chốc lát. Chỉ hợp khi phép ghi cộng dồn được; cần giá trị chính xác tức thời thì tổng gộp có thể lệch trong chốc lát.",
+        why: "Thêm hậu tố vào partition key rải ghi ra nhiều partition; đổi lại, đọc phải query mọi hậu tố rồi gộp (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html). Cách này chỉ hợp khi phép ghi cộng dồn được, như đếm hoặc trừ tồn kho theo lô. Nếu cần giá trị chính xác ngay lúc đọc thì không hợp, vì tổng gộp từ N phần có thể lệch trong chốc lát.",
       },
     ],
   },

@@ -70,7 +70,7 @@ BK.topic({
         },
         {
           t: "+ Bước API: mỗi FR ít nhất một endpoint; lấy user từ JWT, không truyền `userId` trong body.",
-          why: "Body do client tự điền, đổi thành id người khác là đặt vé thay họ. Quy ước endpoint, status code, pagination: xem API Design.",
+          why: "Body do client tự điền, đổi thành id người khác là đặt vé thay họ. Cách đặt endpoint, chọn status code và phân trang nằm ở bài API Design.",
         },
         "+ Senior/Staff: **tự dẫn** Deep Dives, tự nêu bottleneck, không chờ interviewer hỏi.",
       ],

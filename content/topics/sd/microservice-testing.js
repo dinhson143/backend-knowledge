@@ -7,7 +7,7 @@ BK.topic({
   needs: ["contract-testing", "hexagonal-testing"],
   tldr: {
     t: "Test từng service **độc lập**: **component test** chạy cả service, thay service khác bằng **stub** qua mạng. Contract test giữ stub đúng; E2E chỉ còn vài smoke test.",
-    why: "Service component test là bộ test kiểm một service riêng lẻ, dùng test double cho mọi service nó gọi; nhanh, ổn định, rẻ hơn E2E (https://microservices.io/patterns/testing/service-component-test.html). Đổi lại stub có thể lệch service thật: test xanh mà production hỏng vì field đã đổi tên.",
+    why: "Service component test là bộ test kiểm một service riêng lẻ, dùng test double cho mọi service nó gọi; nhanh, ổn định, rẻ hơn E2E (https://microservices.io/patterns/testing/service-component-test.html). Đổi lại, stub có thể lệch khỏi service thật: test vẫn xanh trong khi production hỏng vì field đã đổi tên. Contract test chặn chỗ lệch này.",
   },
   story: {
     problem: "Muốn test Order thì phải bật Inventory, Payment, User cùng đúng phiên bản; một service hỏng là cả bộ test đỏ.",

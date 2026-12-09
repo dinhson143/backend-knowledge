@@ -112,7 +112,7 @@ BK.topic({
         rows: [
           {
             cells: ["Compaction", "Gộp file nhỏ thành file lớn hơn.", "Iceberg nhắm file 512 MB."],
-            why: "`rewriteDataFiles` gộp file nhỏ (https://iceberg.apache.org/docs/latest/maintenance/). `write.target-file-size-bytes` mặc định 536870912 (https://iceberg.apache.org/docs/latest/configuration/). Delta Lake có `OPTIMIZE`; riêng auto compaction mặc định nhắm file 128 MB (https://docs.delta.io/optimizations-oss/).",
+            why: "File nhỏ làm phình metadata và tăng số file phải mở khi đọc; `rewriteDataFiles` gộp chúng lại (https://iceberg.apache.org/docs/latest/maintenance/). `write.target-file-size-bytes` mặc định 536870912 (https://iceberg.apache.org/docs/latest/configuration/). Delta Lake có `OPTIMIZE`; riêng auto compaction mặc định nhắm file 128 MB (https://docs.delta.io/optimizations-oss/).",
           },
           {
             cells: ["Expire snapshot", "Xoá snapshot cũ và data file chỉ chúng dùng.", "Iceberg: snapshot quá 5 ngày, giữ tối thiểu 1."],
@@ -142,7 +142,7 @@ BK.topic({
         },
         {
           t: "**Time travel** chỉ đọc được snapshot còn giữ; expire hay hết retention là mất đường quay lại.",
-          why: "Iceberg mất snapshot khi expire (bảng Bảo trì bảng ở trên). Delta mặc định giữ lịch sử 30 ngày và data file đã xoá logic 1 tuần (https://docs.delta.io/table-properties/).",
+          why: "Đọc snapshot cũ chỉ được khi snapshot và data file của nó chưa bị expire; Iceberg đã expire snapshot thì không quay về đó được nữa. Delta mặc định giữ lịch sử 30 ngày và data file đã xoá logic 1 tuần (https://docs.delta.io/table-properties/).",
         },
       ],
     },

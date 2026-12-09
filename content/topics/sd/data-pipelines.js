@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Định dạng bảng", "Iceberg", "Schema evolution, partition ẩn, time travel"],
-        why: "Iceberg cho đổi tên và sắp lại cột không viết lại bảng, tự sinh giá trị partition, đọc theo snapshot và hỗ trợ SQL merge, update, delete (https://iceberg.apache.org/). Commit, compaction, partition: xem Data Lake & Lakehouse: table format.",
+        why: "Iceberg cho đổi tên và sắp lại cột không viết lại bảng, tự sinh giá trị partition, đọc theo snapshot và hỗ trợ SQL merge, update, delete (https://iceberg.apache.org/). Cách commit, compaction và partition chạy bên trong được giải thích ở Data Lake & Lakehouse: table format.",
       },
     ],
   },
@@ -73,7 +73,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Sau phần chạy lại, nói cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
+    "Xong phần chạy lại, nói tiếp cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
   ],
   cards: [
     ["Chạy lại pipeline hôm qua mà không nhân đôi dữ liệu?", "Task idempotent: ghi đè đúng phân vùng của khoảng (hoặc UPSERT), khoá theo `data_interval_start`."],

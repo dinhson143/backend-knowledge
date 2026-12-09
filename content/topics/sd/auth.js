@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Kiểm quyền hai lớp**: gateway kiểm `scope` thô; service kiểm **từng tài nguyên**.",
-      why: "Gateway không biết đơn 123 thuộc ai. Chỉ kiểm ở gateway thì đổi `/orders/123` thành `/orders/124` là đọc được đơn người khác. Chọn RBAC hay mô hình quan hệ: xem RBAC, ABAC & ReBAC.",
+      why: "Gateway không biết đơn 123 thuộc ai. Chỉ kiểm ở gateway thì đổi `/orders/123` thành `/orders/124` là đọc được đơn người khác. Khi nào dùng RBAC, khi nào cần mô hình quan hệ (như chia sẻ tài liệu) thì xem bài RBAC, ABAC & ReBAC.",
     },
   ],
   table2Title: "Chọn luồng OAuth 2.0 / OIDC theo loại client",

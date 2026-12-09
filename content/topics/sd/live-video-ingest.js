@@ -104,7 +104,7 @@ BK.topic({
           },
           {
             cells: ["Ingest SRT", "Buffer chờ gói gửi lại.", "120 ms mặc định ở live mode."],
-            why: "Giá trị thật là max của hai đầu (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md); đường RTT lớn cần đặt cao hơn, xem bẫy latency SRT.",
+            why: "Giá trị thật là max của hai đầu (https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md). Mỗi lần gửi lại tốn ít nhất một RTT, nên đường có RTT lớn cần đặt latency cao hơn mặc định (xem mục Bẫy hay gặp).",
           },
           {
             cells: ["Đóng gói", "Phải đủ một segment hoặc part mới công bố.", "Segment 6 s; part khuyên 1 s."],
@@ -112,7 +112,7 @@ BK.topic({
           },
           {
             cells: ["Player hold back", "Player đứng lùi sau live edge để có buffer.", "HLS thường 3 × 6 s = 18 s; LL-HLS 3 × 1 s = 3 s."],
-            why: "Hai phép nhân là tính từ `HOLD-BACK` mặc định ba target duration và `PART-HOLD-BACK` ba part target của Apple.",
+            why: "Hai phép nhân là tính từ `HOLD-BACK` mặc định ba target duration và `PART-HOLD-BACK` ba part target của Apple. Đây là chặng trễ lớn nhất, nên muốn giảm trễ thì bắt đầu từ độ dài segment.",
           },
           {
             cells: ["CDN tới player", "RTT và số lần hỏi playlist.", "Part target ít nhất bằng P95 RTT."],

@@ -48,7 +48,7 @@ BK.topic({
         },
         {
           t: "**Chạy đường suy giảm thường xuyên** — đưa vào test, chaos drill hoặc cho một phần server chạy sát quá tải.",
-          why: "Google SRE khuyên thường xuyên cho một nhóm nhỏ server chạy gần quá tải để đường suy giảm luôn được dùng (https://sre.google/sre-book/addressing-cascading-failures/). Amazon đi xa hơn: đổi fallback thành failover, xem mục \"Khi nào fallback làm sự cố tệ hơn\".",
+          why: "Google SRE khuyên thường xuyên cho một nhóm nhỏ server chạy gần quá tải để đường suy giảm luôn được dùng (https://sre.google/sre-book/addressing-cascading-failures/). Amazon đi xa hơn: chạy cả đường chính lẫn đường fallback liên tục, tức đổi fallback thành failover; xem mục \"Khi nào fallback làm sự cố tệ hơn\".",
         },
         {
           t: "**Đếm response suy giảm** thành metric riêng và tính vào SLO quality.",

@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Xử lý sau upload** — worker quét, kiểm tra, tạo bản xem trước rồi đặt `status = READY` hoặc `REJECTED`.",
-          why: "Byte do client gửi nên không được tin: Content-Type do client khai, không chứng minh nội dung file. File mới nằm ở prefix tạm, chỉ file đã qua worker mới được phục vụ; phục vụ trước khi quét là phát tán file độc qua CDN của chính mình.",
+          why: "Byte do client gửi nên không được tin: Content-Type do client tự khai, không chứng minh nội dung thật của file. File mới nằm ở prefix tạm và chỉ được phục vụ sau khi qua worker. Phục vụ trước khi quét là tự phát tán file độc qua CDN của chính mình.",
         },
         {
           t: "**Tải về** — app kiểm quyền rồi cấp URL đọc, CDN phục vụ byte; bước này không ghi gì.",
@@ -58,7 +58,7 @@ BK.topic({
       points: [
         {
           t: "**Resume theo tiến độ server giữ** — mạng chập chờn thì chỉ gửi lại phần server chưa nhận.",
-          why: "Client hỏi server phần đã lưu (offset của GCS, `ListParts` của S3) rồi gửi tiếp (https://docs.cloud.google.com/storage/docs/resumable-uploads). Giao thức, giới hạn part và hạn session: xem Resumable upload và presigned URL.",
+          why: "Client hỏi server phần đã lưu (offset của GCS, `ListParts` của S3) rồi gửi tiếp (https://docs.cloud.google.com/storage/docs/resumable-uploads). Chi tiết giao thức, giới hạn part và thời hạn session nằm ở bài Resumable upload và presigned URL.",
         },
         {
           t: "**Dọn multipart dở dang** — đặt lifecycle `AbortIncompleteMultipartUpload` để kho xoá part quá hạn.",

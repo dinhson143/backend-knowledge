@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Read replica** — khi đọc trúng database vẫn vượt sức một instance.",
-          why: "Replica chỉ nhận kết nối đọc, và RDS không tự thêm bớt replica theo tải (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html). Xem Scaling Reads.",
+          why: "Replica nhận thay đổi bất đồng bộ nên có thể trả dữ liệu hơi cũ, và chỉ nhận kết nối đọc. RDS không tự thêm bớt replica theo tải (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html). Xem Scaling Reads.",
         },
         {
           t: "**Sharding** — khi ghi vượt sức một primary.",

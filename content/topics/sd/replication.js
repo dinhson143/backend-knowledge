@@ -138,7 +138,7 @@ BK.topic({
         },
         {
           t: "**Chuyển client sang leader mới** — đổi địa chỉ ghi để client gửi ghi tới leader mới.",
-          why: "Leader cũ chưa chết hẳn mà client cũ vẫn ghi vào thì thành split brain, mục ngay sau.",
+          why: "Nếu leader cũ chưa chết hẳn mà client cũ vẫn ghi vào nó, hệ thống có hai leader cùng lúc (split brain). Cách chặn tình huống này nằm ở mục ngay sau.",
         },
       ],
     },

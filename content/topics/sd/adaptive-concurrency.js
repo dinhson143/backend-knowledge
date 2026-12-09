@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Adaptive throttling ở client", "Client", "Số request gửi so với K lần số được nhận trong 2 phút", "Client tự từ chối một phần request."],
-        why: "Request bị backend từ chối vẫn tốn tài nguyên, nên phần vượt hạn mức bị bỏ ngay tại client, không ra tới mạng. Google thường chọn K = 2: tốn thêm chút tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Hạ K xuống 1,1 thì backend chỉ phải từ chối khoảng 1 request cho mỗi 10 request nhận (https://sre.google/sre-book/handling-overload/).",
+        why: "Request bị backend từ chối vẫn tốn tài nguyên, nên phần vượt hạn mức bị bỏ ngay tại client, không ra tới mạng. K là hệ số cho phép client gửi vượt số request được nhận; Google thường chọn K = 2: tốn thêm chút tài nguyên backend, đổi lại client biết trạng thái backend nhanh hơn. Hạ K xuống 1,1 thì backend chỉ phải từ chối khoảng 1 request cho mỗi 10 request nhận (https://sre.google/sre-book/handling-overload/).",
       },
       {
         cells: ["Shedding theo criticality", "Server", "Utilization và mức quan trọng", "Từ chối request ít quan trọng trước."],

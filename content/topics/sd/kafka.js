@@ -260,7 +260,7 @@ BK.topic({
         },
         {
           t: "**Chọn số partition** — throughput mục tiêu chia throughput mỗi partition, cộng dư cho tăng trưởng.",
-          why: "Lấy throughput mỗi partition theo phía chậm hơn giữa producer và consumer. Ví dụ 100MB/s chia 10MB/s bằng 10, rồi làm tròn lên cho dư vì không giảm partition được.",
+          why: "Lấy throughput mỗi partition theo phía chậm hơn giữa producer và consumer. Ví dụ 100MB/s chia 10MB/s bằng 10, rồi làm tròn lên và để dư cho tăng trưởng, vì sau này không giảm được số partition.",
         },
         {
           t: "**Đổi số partition** — không giảm được; tăng thì mapping key đổi và phá thứ tự theo key.",
@@ -276,7 +276,7 @@ BK.topic({
         },
         {
           t: "**Consumer chậm** — thêm partition và consumer, hoặc tách việc nặng sang worker pool.",
-          why: "Nút cổ chai là xử lý nặng như gọi API hay render thì worker pool cho song song hơn số partition. Đổi lại phải tự giữ thứ tự theo key và tự commit offset đúng chỗ.",
+          why: "Thêm consumer chỉ giúp khi còn partition chưa có ai đọc, vì mỗi partition chỉ giao cho một consumer trong group. Nút cổ chai là xử lý nặng như gọi API hay render thì worker pool cho song song hơn số partition. Đổi lại phải tự giữ thứ tự theo key và tự commit offset đúng chỗ.",
         },
       ],
     },

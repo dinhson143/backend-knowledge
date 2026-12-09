@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Đo unit cost** — chi phí chia cho số giao dịch, user hoặc request phục vụ được.",
-          why: "AWS khuyên kèm chỉ số kinh doanh, vì chỉ số hạ tầng không nói được giá trị tạo ra (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_govern_usage_goal_target.html). Tổng chi phí tăng theo tăng trưởng vẫn có thể là tốt.",
+          why: "AWS khuyên đặt chi phí cạnh chỉ số kinh doanh, vì chỉ số hạ tầng không cho biết hệ thống tạo ra bao nhiêu giá trị (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_govern_usage_goal_target.html). Tổng chi phí tăng theo tăng trưởng vẫn có thể là tốt.",
         },
         {
           t: "**Alert khi chi phí bất thường** — anomaly detection theo service, account hoặc tag, gửi về kênh của team.",

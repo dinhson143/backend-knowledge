@@ -98,8 +98,8 @@ BK.topic({
       },
       points: [
         {
-          t: "Khoá chính là cách tự dựng; Azure nói DB quan hệ phải tự làm đọc theo stream, concurrency và snapshot.",
-          why: "Bên bị từ chối nạp lại stream rồi thử lại như bước 4 ở trên. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
+          t: "Khoá chính là cách tự dựng; theo Azure, trên DB quan hệ bạn phải tự làm phần đọc theo stream, kiểm concurrency và snapshot.",
+          why: "Hai request cùng đọc một version sẽ cùng ghi version kế tiếp, nên `INSERT` đến sau trùng khoá chính và bị database từ chối. Bên bị từ chối nạp lại stream, kiểm luật rồi thử lại như vòng đã mô tả ở mục trước. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
         },
       ],
     },

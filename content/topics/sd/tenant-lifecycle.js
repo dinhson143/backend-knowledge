@@ -22,7 +22,7 @@ BK.topic({
     },
     {
       src: "content/svg/tenant-lifecycle-move.svg",
-      caption: "Sáu bước chuyển một tenant sang shard khác; ghi theo cache registry cũ bị shard nguồn từ chối theo version.",
+      caption: "Sáu bước chuyển một tenant sang shard khác; lệnh ghi đi theo cache registry cũ bị shard nguồn từ chối vì mang version cũ.",
       source: "https://docs.citusdata.com/en/stable/develop/api_udf.html",
     },
   ],

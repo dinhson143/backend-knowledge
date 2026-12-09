@@ -101,7 +101,7 @@ BK.topic({
         },
         {
           t: "**Dọn bản sao dẫn xuất** — cache, search index, warehouse, file export đều nhận event và xoá.",
-          why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Search index còn doc đã xoá trên đĩa tới khi segment merge.",
+          why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Riêng search index chỉ đánh dấu doc là đã xoá; doc vẫn nằm trên đĩa cho tới khi segment được merge.",
         },
         {
           t: "**Báo processor và bên nhận** — gọi API xoá của vendor xử lý dữ liệu thay bạn: email, analytics, CRM.",
@@ -174,7 +174,7 @@ BK.topic({
     },
     {
       t: "**Hạn giữ trừ độ trễ xoá** — TTL và lifecycle xoá muộn hơn hạn vài giờ tới vài ngày.",
-      why: "Cam kết 30 ngày thì đặt hạn ngắn hơn và lọc bản ghi hết hạn khi đọc; độ trễ từng kho nằm ở bảng Retention.",
+      why: "Ví dụ cam kết xoá sau 30 ngày thì đặt TTL ngắn hơn 30 ngày, để cả độ trễ xoá vẫn nằm trong hạn. Khi đọc, lọc bỏ bản ghi đã hết hạn mà chưa bị xoá. Độ trễ xoá của từng kho nằm ở bảng Retention.",
     },
     {
       t: "**Crypto-shredding không thay danh mục** — bản đã giải mã trong cache, index, warehouse không biến mất khi xoá key.",

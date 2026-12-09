@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Leader đề xuất, follower đồng ý** — ghi chỉ có hiệu lực khi đi qua giao thức atomic messaging.",
-          why: "Lớp messaging nguyên tử nên các bản sao local không bao giờ lệch nhau: ZooKeeper bảo đảm cập nhật nguyên tử, theo đúng thứ tự client gửi, và mọi server cho cùng một cái nhìn. Còn đa số server sống thì dịch vụ còn chạy; mất đa số thì không ghi được.",
+          why: "Nhờ lớp messaging nguyên tử, các bản sao local không bao giờ lệch nhau: ZooKeeper bảo đảm cập nhật nguyên tử, theo đúng thứ tự client gửi, và mọi server cho cùng một cái nhìn. Còn đa số server sống thì dịch vụ còn chạy; mất đa số thì không ghi được.",
         },
         {
           t: "**Đọc danh sách con** — `getChildren /lock` trả từ bản sao local của server đang nối.",

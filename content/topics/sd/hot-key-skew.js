@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/hot-key-skew-fixes.svg",
-      caption: "Một key nóng làm một shard throttle; đọc nóng chữa bằng local cache trên app, ghi nóng chữa bằng salting key ra nhiều partition, số trên hình theo năm bước của flow.",
+      caption: "Một key nóng làm một shard throttle; đọc nóng chữa bằng local cache trên app, ghi nóng chữa bằng salting key ra nhiều partition; số trên hình ứng với năm bước của flow bên dưới.",
       source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html",
     },
   ],

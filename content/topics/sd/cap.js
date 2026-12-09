@@ -65,7 +65,7 @@ BK.topic({
               "User luôn thấy dữ liệu chính mình vừa ghi.",
               "Sửa profile xong thấy ngay.",
             ],
-            why: "Người vừa sửa mà reload thấy bản cũ sẽ tưởng thao tác thất bại. Chỉ đọc của chính user đó cần về primary hoặc replica đã bắt kịp; cách làm: xem Replication & Failover.",
+            why: "Người vừa sửa mà reload thấy bản cũ sẽ tưởng thao tác thất bại và sửa lại. Chỉ các lần đọc của chính user đó mới cần đi về primary, hoặc về replica đã bắt kịp bản vừa ghi; người khác vẫn đọc replica bình thường. Cách định tuyến cụ thể có ở bài Replication & Failover.",
           },
           {
             cells: [

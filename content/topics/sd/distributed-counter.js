@@ -7,7 +7,7 @@ BK.topic({
   needs: ["pattern-scaling-writes", "sharding"],
   tldr: {
     t: "Counter là **một key nóng**: mọi lượt tăng dồn vào một dòng. Chia thành **N shard** cộng khi đọc, hoặc **gom lượt tăng** ghi theo lô. Đếm người khác nhau dùng HyperLogLog.",
-    why: "Shard tăng thông lượng ghi tuyến tính theo N, đổi lại đọc phải cộng mọi shard. Gom lượt tăng giảm số lần ghi, đổi lại mất phần chưa flush khi node chết. HyperLogLog đếm xấp xỉ trong tối đa 12 KB thay vì lưu danh sách id.",
+    why: "Chia N shard làm thông lượng ghi tăng tuyến tính theo N, đổi lại mỗi lần đọc phải cộng mọi shard. Gom lượt tăng giảm số lần ghi, đổi lại mất phần chưa flush khi node chết. HyperLogLog đếm xấp xỉ trong tối đa 12 KB thay vì lưu danh sách id.",
   },
   story: {
     problem: "Video viral nhận hàng chục nghìn like mỗi giây; mọi `UPDATE` cùng dòng `like_count` xếp hàng chờ khoá.",

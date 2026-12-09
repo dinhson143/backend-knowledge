@@ -51,7 +51,7 @@ BK.topic({
         },
         {
           t: "**Tìm pivotal event và vùng** — chọn vài event then chốt, khoanh các vùng làm ứng viên bounded context.",
-          why: "Pivotal event là vài event quan trọng nhất trong luồng, như \"Order Placed\", \"Order Shipped\". Từ Big Picture ta thấy emerging bounded context: dấu hiệu đầu tiên để bắt đầu thiết kế sâu (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra: trước và sau một pivotal event thường là việc của nhóm người khác, nên ranh giới ứng viên hay nằm quanh đó.",
+          why: "Pivotal event là vài event quan trọng nhất trong luồng, như \"Order Placed\", \"Order Shipped\". Từ Big Picture ta thấy emerging bounded context: dấu hiệu đầu tiên để bắt đầu thiết kế sâu (https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet). Suy ra từ định nghĩa: việc trước và sau một pivotal event thường do những nhóm người khác nhau làm, nên ranh giới ứng viên hay nằm quanh các event này.",
         },
       ],
     },

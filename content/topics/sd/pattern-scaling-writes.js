@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Hỏi lại độ chính xác** — số view cho phép xấp xỉ thì đếm trong RAM rồi flush định kỳ.",
-      why: "Ghi ít đi là cách scale rẻ nhất; đổi lại mất vài giây số liệu khi node chết. Counter shard và HyperLogLog: xem Counter ở quy mô lớn.",
+      why: "Ghi ít đi là cách scale rẻ nhất. Đổi lại mất vài giây số liệu khi node chết, mức mất mát thường chấp nhận được với số đếm. Counter shard và HyperLogLog: xem Counter ở quy mô lớn.",
     },
     "Ghi đột biến ngắn thì đệm qua queue để DB ghi đều tốc độ; ghi cao liên tục thì phải shard, queue chỉ dời nghẽn.",
   ],

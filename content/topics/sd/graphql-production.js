@@ -90,8 +90,8 @@ BK.topic({
           why: "Lỗi field vẫn đi kèm mã 2xx, nên dashboard chỉ đếm 5xx không thấy chúng. Gắn mã lỗi máy đọc được vào `extensions`, vùng spec dành cho implementer (https://spec.graphql.org/October2021/).",
         },
         {
-          t: "**Che chi tiết lỗi ngoài dev** — trả mã lỗi chung thay stack trace; tắt introspection nếu API chỉ phục vụ client nhà.",
-          why: "Thông báo lỗi chi tiết để lộ data source, và kẻ tấn công đoán được schema bằng cách gửi tên field sai nhiều lần. Vì thế graphql.org gọi tắt introspection là bảo mật nhờ che giấu, không đủ một mình (https://graphql.org/learn/security/).",
+          t: "**Che chi tiết lỗi ở production** — trả mã lỗi chung thay cho stack trace; tắt introspection nếu API chỉ phục vụ client của chính mình.",
+          why: "Thông báo lỗi chi tiết để lộ data source. Introspection là truy vấn hỏi server toàn bộ schema; tắt nó vẫn chưa đủ, vì kẻ tấn công đoán được schema bằng cách gửi tên field sai nhiều lần. graphql.org gọi việc tắt introspection là bảo mật nhờ che giấu, không đủ để dùng một mình (https://graphql.org/learn/security/).",
         },
       ],
     },
@@ -103,8 +103,8 @@ BK.topic({
           why: "Ở REST, URL là định danh toàn cục mà cache dựa vào; GraphQL không có thứ tương đương. graphql.org khuyên trả field `id` duy nhất toàn cục, ví dụ ghép tên type với id; client cũng tự ghép được `__typename` với id (https://graphql.org/learn/caching/).",
         },
         {
-          t: "**Automatic persisted query (APQ)** gửi hash SHA-256 thay cho query, đủ ngắn để dùng GET và cache ở CDN; nó không phải allowlist.",
-          why: "Server chưa có hash thì trả `PERSISTED_QUERY_NOT_FOUND`, client gửi lại cả query và hash; vì vậy client nào cũng đăng ký được query mới (https://www.apollographql.com/docs/apollo-server/performance/apq). Muốn allowlist thì dùng trusted documents. Mutation vẫn đi POST: bản nháp GraphQL over HTTP cấm GET cho mutation (https://http-spec.graphql.org/draft/).",
+          t: "**Automatic persisted query (APQ)** gửi hash SHA-256 thay cho query, đủ ngắn để dùng GET và cache ở CDN. APQ không phải allowlist.",
+          why: "Server chưa có hash thì trả `PERSISTED_QUERY_NOT_FOUND`, client gửi lại cả query và hash; vì vậy client nào cũng đăng ký được query mới, và APQ chỉ giúp request ngắn hơn (https://www.apollographql.com/docs/apollo-server/performance/apq). Muốn chỉ cho chạy query đã biết (allowlist) thì dùng trusted documents: query được đăng ký lúc build, server từ chối ID lạ (https://graphql.org/learn/security/). Mutation vẫn đi POST: bản nháp GraphQL over HTTP cấm GET cho mutation (https://http-spec.graphql.org/draft/).",
         },
         {
           t: "**Phân quyền ở business layer**, resolver chỉ gọi xuống; kiểm đến từng field, cả node lẫn edge.",

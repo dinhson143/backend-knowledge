@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       t: "**Lease + fencing token cho app** — Kubernetes `Lease` hoặc lease TTL trên etcd/ZooKeeper, kèm token tăng nghiêm ngặt do kho lease cấp, như revision etcd.",
-      why: "Process giữ lease có thể GC pause quá hạn rồi vẫn ghi; chỉ tài nguyên từ chối token nhỏ hơn token lớn nhất đã thấy mới chặn được lần ghi muộn đó. Cơ chế và nguồn token bên ZooKeeper: xem Distributed Lock (https://kubernetes.io/docs/concepts/architecture/leases/, https://etcd.io/docs/v3.5/learning/data_model/).",
+      why: "Process giữ lease có thể bị GC pause tới quá hạn rồi tỉnh dậy vẫn ghi, nên kiểm lease ngay trước khi ghi vẫn không đủ. Chỉ khi tài nguyên nhớ token lớn nhất đã thấy và từ chối token nhỏ hơn thì lần ghi muộn đó mới bị chặn. Token bên ZooKeeper và cơ chế chi tiết nằm ở bài Distributed Lock (https://kubernetes.io/docs/concepts/architecture/leases/, https://etcd.io/docs/v3.5/learning/data_model/).",
     },
     {
       t: "**Không tự cài consensus** — dùng etcd (Raft), ZooKeeper, KRaft cho Kafka; mỗi range của CockroachDB là một Raft group.",

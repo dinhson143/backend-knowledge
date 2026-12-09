@@ -32,7 +32,7 @@ BK.topic({
         },
         {
           t: "**IC phân vai** — Operations, Communication, Planning; vai chưa giao thì IC giữ.",
-          why: "Chỉ nhóm Operations được sửa hệ thống, nên thay đổi không chồng lên nhau và biết cái nào có tác dụng (https://sre.google/sre-book/managing-incidents/).",
+          why: "Chỉ nhóm Operations được thay đổi hệ thống. Nếu người ngoài nhóm tự sửa (freelancing), các thay đổi chồng lên nhau và không ai biết thay đổi nào có tác dụng (https://sre.google/sre-book/managing-incidents/).",
         },
         {
           t: "**Giảm thiểu trước** — dời traffic khỏi cụm hỏng, giảm tải, tắt hệ phụ.",

@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**External authorization (ext_authz)** — gateway tạm giữ request, hỏi một service quyết định, rồi chuyển tiếp kèm header đã chuẩn hóa.",
-      why: "Backend khỏi tự giải JWT và RBAC. Envoy có filter này, NGINX có `auth_request` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter, https://nginx.org/en/docs/http/ngx_http_auth_request_module.html). Bốn bước của một request: xem mục \"Một request đi qua ext_authz\".",
+      why: "Nhờ đó backend không phải tự giải mã JWT hay tự kiểm RBAC; nó chỉ đọc header gateway đã gắn. Envoy có filter này, NGINX có `auth_request` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter, https://nginx.org/en/docs/http/ngx_http_auth_request_module.html). Bốn bước của một request nằm ở mục \"Một request đi qua ext_authz\" bên dưới.",
     },
     {
       t: "**API composition** — gọi đồng thời, timeout từng lời gọi, quyết định trước phần nào được thiếu.",

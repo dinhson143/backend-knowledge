@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Registry phải HA** — client nên cache kết quả tra để chịu được lúc registry lỗi.",
-      why: "Registry chết là cả hệ không tìm được nhau; cache chỉ là lớp đệm vì dữ liệu cũ dần. Ví dụ Consul, Eureka, etcd, ZooKeeper; Kubernetes và AWS ELB có registry ngầm.",
+      why: "Registry chết thì các service không tìm được nhau. Cache ở client chỉ đỡ tạm, vì danh sách instance trong cache cũ dần. Registry thường gặp: Consul, Eureka, etcd, ZooKeeper; Kubernetes và AWS ELB có registry ngầm.",
     },
     {
       t: "**DNS round-robin chưa đủ** — bản ghi bị cache lâu, nên danh sách instance cũ vẫn được dùng.",

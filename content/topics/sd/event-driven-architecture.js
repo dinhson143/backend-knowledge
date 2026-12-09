@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Event sourcing", "Mọi thay đổi trạng thái", "Audit, dựng lại quá khứ", "Replay khó khi gọi hệ ngoài"],
-        why: "Event log là nguồn sự thật. Xem Stream & Event Sourcing và Event Sourcing chuyên sâu.",
+        why: "Event log là nguồn sự thật: trạng thái hiện tại được dựng lại từ chuỗi event. Xem Stream & Event Sourcing và Event Sourcing chuyên sâu.",
       },
     ],
   },
@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**Đổi schema event** — chỉ thêm field tùy chọn, không xoá hay đổi nghĩa field cũ.",
-      why: "Producer và consumer deploy độc lập, nên consumer cũ phải đọc được event mới; đổi lớn thì phát event version mới song song. Luật từng định dạng ở Tương thích schema & dataflow; event đã lưu ở Event Versioning & Crypto-Shredding.",
+      why: "Producer và consumer deploy độc lập, nên consumer cũ phải đọc được event mới; đổi lớn thì phát event version mới song song. Luật tương thích của từng định dạng nằm ở Tương thích schema & dataflow; cách xử lý event đã lưu nằm ở Event Versioning & Crypto-Shredding.",
     },
     {
       t: "**Ghi DB kèm phát event** — phải nguyên tử: dùng outbox, không ghi DB rồi gọi broker riêng.",

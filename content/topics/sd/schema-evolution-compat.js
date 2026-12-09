@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Kiểm tương thích trong CI** — so schema mới với bản đã phát hành trước khi merge.",
-      why: "Schema registry hoặc công cụ như `buf breaking` chạy kiểm tra này tự động, nên lỗi lộ ở pull request thay vì ở consumer. Cách dựng cổng CI: xem API Schema Governance.",
+      why: "Schema registry hoặc công cụ như `buf breaking` chạy kiểm tra này tự động, nên lỗi lộ ra ngay ở pull request thay vì làm hỏng consumer trên production. Cách dựng cổng CI: xem API Schema Governance.",
     },
   ],
   sections: [
@@ -63,7 +63,7 @@ BK.topic({
       points: [
         {
           t: "**Producer v2 ghi message có trường mới**, và trường đó là tuỳ chọn.",
-          why: "Trường bắt buộc thì message do producer v1 ghi bị reader mới từ chối.",
+          why: "Message do producer v1 ghi không có trường bắt buộc mới, nên reader mới từ chối nó.",
         },
         {
           t: "**Consumer v1 đọc message mới** và bỏ qua trường nó không biết: đây là forward compatible.",

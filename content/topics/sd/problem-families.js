@@ -23,15 +23,15 @@ BK.topic({
       },
       {
         cells: ["Chat, realtime", "Tin nhắn, bình luận trực tiếp, trạng thái online, nhiều người sửa chung.", "Realtime Updates, WebSocket, Pub/Sub.", "Định tuyến tin tới đúng server giữ kết nối; giao tin cho user offline."],
-        why: "Cơ chế: dòng Realtime Updates trong Common Patterns. Đề mẫu: Chat App (WhatsApp).",
+        why: "Mỗi kết nối gắn với một server, nên sự kiện phát sinh ở server khác phải đi qua Pub/Sub. Cơ chế ở dòng Realtime Updates trong Common Patterns; đề mẫu là Chat App (WhatsApp).",
       },
       {
         cells: ["Booking, contention", "Số lượng có hạn: ghế, phòng, hàng flash sale, lịch hẹn, đấu giá.", "Dealing with Contention, lock, giữ chỗ có hạn.", "Chống bán trùng; giữ chỗ hết hạn; đám đông dồn vào cùng lúc."],
-        why: "Cơ chế: dòng Dealing with Contention trong Common Patterns. Đề mẫu: Ticket Booking (Ticketmaster).",
+        why: "Nhiều người đọc rồi ghi cùng một dòng gây lost update, nên cần lock hoặc điều kiện version. Cơ chế ở dòng Dealing with Contention trong Common Patterns; đề mẫu là Ticket Booking (Ticketmaster).",
       },
       {
         cells: ["Geo, proximity", "Tìm gần tôi, bán kính, tài xế, cửa hàng, vị trí cập nhật liên tục.", "Proximity-Based Services, geohash, Redis GEO.", "Index không gian; chịu tần suất cập nhật vị trí cao."],
-        why: "Cơ chế: dòng Proximity-Based Services trong Common Patterns. Đề mẫu: Ride Sharing (Uber).",
+        why: "B-Tree sắp theo một chiều nên không lọc tốt cả vĩ độ lẫn kinh độ; index không gian chia bản đồ thành ô. Cơ chế ở dòng Proximity-Based Services trong Common Patterns; đề mẫu là Ride Sharing (Uber).",
       },
       {
         cells: ["Counter, aggregation", "Đếm click, top K, rate limit, metric theo thời gian.", "Stream, counter shard, cấu trúc xác suất.", "Đếm chính xác hay gần đúng; counter nóng; event đến trễ."],
@@ -39,11 +39,11 @@ BK.topic({
       },
       {
         cells: ["Workflow, job", "Thanh toán, hẹn giờ chạy, gửi thông báo, chấm bài, việc chạy lâu.", "Multi-step, Long-Running Tasks, queue, idempotency.", "Retry không làm hai lần; lỗi giữa chừng thì bù; trạng thái job."],
-        why: "Cơ chế: dòng Multi-Step Processes trong Common Patterns. Đề mẫu: Payment System.",
+        why: "Quy trình qua nhiều service không có một transaction bao trùm, nên cần idempotency và bước bù. Cơ chế ở dòng Multi-Step Processes trong Common Patterns; đề mẫu là Payment System.",
       },
       {
         cells: ["File, media", "Upload ảnh, video, đồng bộ thư mục, file vài GB.", "Handling Large Blobs, presigned URL, CDN.", "Upload trực tiếp lên blob store; resume; xử lý sau upload."],
-        why: "Cơ chế: dòng Handling Large Blobs trong Common Patterns. Đề mẫu: File Storage & Sync (Dropbox).",
+        why: "File lớn đi qua app server chiếm băng thông và RAM, nên client gửi thẳng lên blob store. Cơ chế ở dòng Handling Large Blobs trong Common Patterns; đề mẫu là File Storage & Sync (Dropbox).",
       },
     ],
   },

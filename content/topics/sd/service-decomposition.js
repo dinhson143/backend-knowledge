@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
-      why: "Chọn chủ cho từng bảng và thay JOIN, khoá ngoại, transaction xuyên service: xem Database per Service & Data Ownership.",
+      why: "Cách chọn service sở hữu từng bảng, và cách thay JOIN, khoá ngoại, transaction khi dữ liệu nằm ở nhiều service, có ở bài Database per Service & Data Ownership.",
     },
   ],
   sections: [

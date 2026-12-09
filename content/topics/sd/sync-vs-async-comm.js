@@ -70,7 +70,7 @@ BK.topic({
     },
     {
       t: "**Messaging kéo theo ba việc**: consumer idempotent, ghi DB và publish nguyên tử (outbox), chỗ chứa message lỗi (DLQ).",
-      why: "Broker giao at-least-once khi consumer crash trước ack. Chi tiết ở Event-Driven Architecture, Outbox & CDC và Message Queue.",
+      why: "Broker giao at-least-once: consumer crash trước khi ack thì message được giao lại, nên xử lý phải idempotent. Chi tiết ở Event-Driven Architecture, Outbox & CDC và Message Queue.",
     },
   ],
   sections: [

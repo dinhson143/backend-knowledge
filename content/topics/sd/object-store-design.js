@@ -7,7 +7,7 @@ BK.topic({
   needs: ["blob", "erasure-coding-durability", "consistent-hashing"],
   tldr: {
     t: "Object store kiểu S3 tách **metadata service** (bucket, key sang vị trí byte) khỏi **data node** giữ byte. Chỗ đặt byte tính bằng hash; **strong read-after-write** đến từ điểm commit nguyên tử của từng object.",
-    why: "Ceph tính vị trí object bằng hash và CRUSH thay vì tra bảng (https://docs.ceph.com/en/latest/architecture/dynamic-cluster-management/), nên không máy nào phải giữ bảng vị trí của hàng tỷ object. Hợp đồng đọc thấy ngay sau ghi của S3 nằm ở bước cuối của đường ghi.",
+    why: "Ceph tính vị trí object bằng hash và CRUSH thay vì tra bảng (https://docs.ceph.com/en/latest/architecture/dynamic-cluster-management/), nên không máy nào phải giữ bảng vị trí của hàng tỷ object. Cam kết read-after-write của S3 (PUT thành công thì lần đọc sau thấy ngay bản mới) được giải thích ở bước cuối của đường ghi.",
   },
   story: {
     problem: "Hàng tỷ object trên nghìn đĩa hỏng dần: không máy nào giữ nổi bảng vị trí, mà client vẫn đòi đọc ngay bản vừa ghi.",

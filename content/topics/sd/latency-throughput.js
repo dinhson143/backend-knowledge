@@ -92,7 +92,7 @@ BK.topic({
   points: [
     {
       t: "**Latency và throughput kéo nhau** — đẩy throughput sát trần thì latency tăng vọt.",
-      why: "AWS Builders' Library mô tả response time tới một điểm gãy rồi xấu đi rất nhanh khi tải tăng (https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload). Vì sao gãy và nên chừa bao nhiêu headroom: xem Queueing Theory: utilization & latency.",
+      why: "AWS Builders' Library mô tả response time tới một điểm gãy rồi xấu đi rất nhanh khi tải tăng (https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload). Vì sao có điểm gãy và nên chừa bao nhiêu headroom thì xem bài Queueing Theory: utilization & latency.",
     },
     {
       t: "**Batching tăng throughput, đổi bằng latency** — mỗi item chờ đủ batch mới được gửi.",

@@ -46,7 +46,7 @@ BK.topic({
   points: [
     {
       t: "**Join đếm thế nào**: Celery poll mỗi giây xem group xong chưa, hoặc với Redis, Memcached thì tăng **counter** sau mỗi task (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
-      why: "Counter đạt bằng số nhánh thì chạy callback ngay, không tốn vòng poll. Counter phải nằm ở kho chung, không trong RAM worker. Celery khuyên tránh chord khi có thể và không để task chờ task khác: task đứng chờ giữ slot worker, đủ nhiều thì hết worker chạy task con.",
+      why: "Counter đạt bằng số nhánh thì chạy callback ngay, không tốn vòng poll. Counter phải nằm ở kho chung, không trong RAM worker. Celery khuyên tránh chord khi có thể và không để task chờ task khác. Task đứng chờ vẫn chiếm một slot worker; đủ nhiều task chờ thì không còn worker chạy task con và hệ thống kẹt.",
     },
     {
       t: "**Correlation id**: Aggregator là filter có state, phải biết message nào thuộc cùng một lượt (https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html).",
@@ -58,7 +58,7 @@ BK.topic({
     },
     {
       t: "**Chọn chính sách lỗi trước**: fail cả join, bỏ nhánh lỗi và gộp phần còn lại, hay retry riêng nhánh lỗi.",
-      why: "Header của Celery chord lỗi thì các task khác vẫn chạy, callback không chạy mà chuyển sang lỗi `ChordError` chỉ mang task lỗi **đầu tiên theo thời gian** (https://docs.celeryq.dev/en/stable/userguide/canvas.html). Cần biết mọi nhánh lỗi thì mỗi nhánh tự ghi kết quả.",
+      why: "Khi một task trong nhóm song song của Celery chord (phần header) lỗi, các task khác vẫn chạy hết. Callback không chạy mà kết thúc bằng lỗi `ChordError`, lỗi này chỉ nêu task lỗi **đầu tiên theo thời gian** (https://docs.celeryq.dev/en/stable/userguide/canvas.html). Cần biết mọi nhánh lỗi thì mỗi nhánh tự ghi kết quả.",
     },
     {
       t: "**Nhánh chậm**: join wait-for-all xong khi nhánh chậm nhất xong; càng nhiều nhánh thì càng dễ gặp một nhánh chậm bất thường.",

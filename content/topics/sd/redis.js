@@ -89,7 +89,7 @@ BK.topic({
           },
           {
             cells: ["Distributed lock", "`SET lock <rand> NX PX 30000`; Lua nhả", "Failover, GC pause: chỉ hợp lock tránh làm trùng việc"],
-            why: "Lua so value ngẫu nhiên rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock, và value ngẫu nhiên không làm fencing token được (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Xem Distributed Lock.",
+            why: "Lua so value ngẫu nhiên rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock. Value ngẫu nhiên không tăng dần nên không làm fencing token được (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Xem Distributed Lock.",
           },
           {
             cells: ["Rate limiter", "`INCR`+`EXPIRE`, ZSET, token bucket bằng Lua", "Lua để atomic giữa gateway"],
@@ -169,7 +169,7 @@ BK.topic({
       title: "High availability & scale",
       points: [
         {
-          t: "**Replication** — primary sang replica **bất đồng bộ**: đọc replica có thể cũ, failover có thể mất write đã ack.",
+          t: "**Replication** — primary sang replica **bất đồng bộ**: đọc replica có thể thấy giá trị cũ, failover có thể mất write đã ack.",
           why: "Primary ack client trước khi gửi sang replica. `WAIT` giảm rủi ro nhưng không biến Redis thành strong consistency, nên tính tới khi dùng Redis làm lock hoặc nơi lưu chính.",
         },
         {
