@@ -76,7 +76,7 @@ BK.topic({
       ],
     },
     {
-      title: "Ví dụ: cùng một ý, hai ngôn ngữ",
+      title: "Ví dụ Cypher: một mẫu là một truy vấn",
       code: {
         lang: "cypher",
         lines: [

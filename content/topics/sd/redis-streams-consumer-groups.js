@@ -67,7 +67,7 @@ BK.topic({
           },
           {
             cells: ["`XACKDEL`, `XTRIM … ACKED`", "Ack kèm xoá, hoặc chỉ trim mục mọi group đã ack", "8.2"],
-            why: "`KEEPREF` (mặc định) giữ tham chiếu trong PEL, `DELREF` xoá khỏi mọi PEL, `ACKED` chỉ xoá mục mọi group đã ack (https://redis.io/docs/latest/commands/xackdel/).",
+            why: "`KEEPREF` (mặc định) giữ tham chiếu trong PEL, `DELREF` xoá khỏi mọi PEL, `ACKED` chỉ xoá mục mọi group đã ack (https://redis.io/docs/latest/commands/xackdel/). `XTRIM` nhận ba tuỳ chọn này từ 8.2 (https://redis.io/docs/latest/commands/xtrim/).",
           },
           {
             cells: ["`XREADGROUP … CLAIM`", "Một lệnh vừa lấy message idle vừa đọc message mới", "8.4"],

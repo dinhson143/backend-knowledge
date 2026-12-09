@@ -47,7 +47,7 @@ BK.topic({
         },
         {
           t: "**XID wraparound** — transaction ID 32-bit; mỗi bảng phải được vacuum ít nhất một lần mỗi 2 tỷ transaction.",
-          why: "PostgreSQL 19: còn 100 triệu thì log cảnh báo; còn dưới 3 triệu thì database ngừng cấp XID mới, chỉ còn đọc được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+          why: "PostgreSQL 19: còn 100 triệu thì log cảnh báo; còn dưới 3 triệu thì database ngừng cấp XID mới, chỉ còn đọc được (https://www.postgresql.org/docs/19/routine-vacuuming.html). Bản 18 cảnh báo muộn hơn, khi còn 40 triệu (https://www.postgresql.org/docs/18/routine-vacuuming.html).",
         },
         {
           t: "**HOT update** — update không đổi cột nào có index và trang còn chỗ thì không phải ghi index mới.",

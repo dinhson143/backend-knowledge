@@ -33,7 +33,7 @@ BK.topic({
     },
     {
       t: "+ **Nhả lock bằng compare-and-delete** — value ngẫu nhiên riêng mỗi holder; chỉ xoá khi value còn khớp, bằng Lua hoặc `DELEX … IFEQ` (Redis 8.4).",
-      why: "`DEL` trần có thể xoá lock của client khác khi lock cũ đã hết hạn (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/).",
+      why: "`DEL` trần có thể xoá lock của client khác khi lock cũ đã hết hạn (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). `DELEX key IFEQ value` chỉ xoá khi value bằng giá trị đưa vào, có từ Redis 8.4 (https://redis.io/docs/latest/commands/delex/).",
     },
     {
       t: "+ **Gia hạn lease** — TTL ngắn, việc dài thì gia hạn giữa chừng bằng script chỉ kéo TTL khi value còn là của mình.",

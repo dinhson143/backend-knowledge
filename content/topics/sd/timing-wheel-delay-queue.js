@@ -165,7 +165,7 @@ BK.topic({
     },
     {
       t: "**Plugin delayed message của RabbitMQ không hợp với khối lượng lớn**, và đã ngừng được bảo trì.",
-      why: "README nói thiết kế không hợp với nhiều delayed message; message nằm trong Mnesia với một bản trên node hiện tại, mất node là mất message (https://github.com/rabbitmq/rabbitmq-delayed-message-exchange). README chỉ sang quorum queue, hỗ trợ delay sẵn từ RabbitMQ 4.4.",
+      why: "README nói thiết kế không hợp với nhiều delayed message; message nằm trong Mnesia với một bản trên node hiện tại, mất node là mất message (https://github.com/rabbitmq/rabbitmq-delayed-message-exchange). README chỉ sang quorum queue: từ RabbitMQ 4.4, publisher hoãn giao bằng header `x-opt-delivery-time` (https://www.rabbitmq.com/docs/quorum-queues).",
     },
     {
       t: "**Backlog dồn khi poller trễ** — giới hạn mỗi vòng và đo độ trễ so với hạn chạy.",
