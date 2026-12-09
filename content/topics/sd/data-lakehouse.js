@@ -23,26 +23,6 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Lake, warehouse và lakehouse",
-      table: {
-        head: ["Kiểu", "Dữ liệu nằm ở", "Transaction", "Ai đọc được"],
-        rows: [
-          {
-            cells: ["Data lake", "File mở như Parquet, ORC trên HDFS hoặc object store.", "Không có; bảng là một thư mục.", "Mọi engine đọc được file."],
-            why: "Bài báo CIDR 2021 gọi data lake là kiến trúc schema-on-read: lưu mọi thứ rẻ nhưng đẩy chất lượng dữ liệu và quản trị về phía sau (https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf).",
-          },
-          {
-            cells: ["Warehouse", "Định dạng riêng của hệ thống.", "Có ACID, schema chặt.", "Chủ yếu qua SQL của chính warehouse."],
-            why: "Warehouse quản lý cả lưu trữ lẫn tối ưu truy vấn nên nhanh và nhất quán, đổi lại dữ liệu bị khoá trong một hệ. Xem OLAP, Column Store & Warehouse.",
-          },
-          {
-            cells: ["Lakehouse", "File mở trên object store, cộng metadata của table format.", "Có, qua commit metadata.", "Nhiều engine cùng đọc một bảng."],
-            why: "Delta Lake và Apache Iceberg là hai hệ bài báo nêu tên đã thêm tính năng quản lý theo cách này (https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf). Engine chỉ cần hiểu table format, không cần đi qua một server trung tâm để đọc byte.",
-          },
-        ],
-      },
-    },
-    {
       title: "Một commit Iceberg",
       intro: "Năm bước từ file dữ liệu mới tới phiên bản bảng mới. Bốn bước đầu chỉ ghi file mới; bước cuối là chỗ duy nhất cần nguyên tử.",
       flow: true,
@@ -68,6 +48,26 @@ BK.topic({
           why: "Commit thay đường dẫn metadata hiện tại bằng một thao tác nguyên tử. Nếu writer khác đã commit trước, writer thua dựng lại cây metadata trên trạng thái mới rồi thử lại; `commit.retry.num-retries` mặc định 4 (https://iceberg.apache.org/docs/latest/reliability/, https://iceberg.apache.org/docs/latest/configuration/).",
         },
       ],
+    },
+    {
+      title: "Lake, warehouse và lakehouse",
+      table: {
+        head: ["Kiểu", "Dữ liệu nằm ở", "Transaction", "Ai đọc được"],
+        rows: [
+          {
+            cells: ["Data lake", "File mở như Parquet, ORC trên HDFS hoặc object store.", "Không có; bảng là một thư mục.", "Mọi engine đọc được file."],
+            why: "Bài báo CIDR 2021 gọi data lake là kiến trúc schema-on-read: lưu mọi thứ rẻ nhưng đẩy chất lượng dữ liệu và quản trị về phía sau (https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf).",
+          },
+          {
+            cells: ["Warehouse", "Định dạng riêng của hệ thống.", "Có ACID, schema chặt.", "Chủ yếu qua SQL của chính warehouse."],
+            why: "Warehouse quản lý cả lưu trữ lẫn tối ưu truy vấn nên nhanh và nhất quán, đổi lại dữ liệu bị khoá trong một hệ. Xem OLAP, Column Store & Warehouse.",
+          },
+          {
+            cells: ["Lakehouse", "File mở trên object store, cộng metadata của table format.", "Có, qua commit metadata.", "Nhiều engine cùng đọc một bảng."],
+            why: "Delta Lake và Apache Iceberg là hai hệ bài báo nêu tên đã thêm tính năng quản lý theo cách này (https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf). Engine chỉ cần hiểu table format, không cần đi qua một server trung tâm để đọc byte.",
+          },
+        ],
+      },
     },
     {
       title: "Update và delete: copy-on-write hay merge-on-read",
@@ -134,7 +134,7 @@ BK.topic({
       points: [
         {
           t: "**Catalog** ánh xạ tên bảng tới metadata hiện tại và là nơi thực hiện phép đổi con trỏ nguyên tử.",
-          why: "Việc quan trọng nhất của catalog là theo dõi metadata hiện tại của bảng (https://iceberg.apache.org/terms/). Với metastore, phép đổi là check-and-put trên con trỏ lưu trong metastore hoặc database (https://iceberg.apache.org/spec/). Iceberg trên Spark cấu hình catalog bằng `spark.sql.catalog.<name>.type`, nhận `hive`, `hadoop`, `rest`, `glue`, `jdbc` hoặc `nessie` (https://iceberg.apache.org/docs/latest/spark-configuration/). Catalog đứng giữa nên mọi engine đọc và ghi cùng một bảng cần trỏ tới cùng catalog đó.",
+          why: "Nhiệm vụ quan trọng nhất của catalog là theo dõi metadata hiện tại của bảng (https://iceberg.apache.org/terms/). Với metastore, phép đổi là check-and-put trên con trỏ lưu trong metastore hoặc database (https://iceberg.apache.org/spec/). Iceberg trên Spark cấu hình catalog bằng `spark.sql.catalog.<name>.type`, nhận `hive`, `hadoop`, `rest`, `glue`, `jdbc` hoặc `nessie` (https://iceberg.apache.org/docs/latest/spark-configuration/). Catalog đứng giữa nên mọi engine đọc và ghi cùng một bảng cần trỏ tới cùng catalog đó.",
         },
         {
           t: "**Delta Lake** ghi mỗi commit thành một file JSON đánh số trong `_delta_log/`; checkpoint Parquet tóm tắt log.",

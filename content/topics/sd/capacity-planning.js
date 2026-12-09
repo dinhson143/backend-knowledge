@@ -124,7 +124,7 @@ BK.topic({
   ],
   cards: [
     ["Peak 19.000 QPS, mỗi cluster gãy ở 5.000 QPS. Cần bao nhiêu cluster cho N+2?", "N = 4 (làm tròn lên 3,8), cộng 2 là 6 cluster."],
-    ["N+2 chừa hai đơn vị cho việc gì?", "Một đơn vị bảo trì theo kế hoạch và một đơn vị hỏng bất ngờ xảy ra cùng lúc lúc peak."],
+    ["N+2 chừa hai đơn vị cho việc gì?", "Một đơn vị đang bảo trì theo kế hoạch và một đơn vị hỏng bất ngờ, cùng lúc với peak."],
     ["Vì sao QPS là thước đo capacity kém?", "Chi phí mỗi request khác nhau và đổi theo client, giờ, version; đo bằng CPU ổn định hơn."],
   ],
   related: ["lb", "stampede"],

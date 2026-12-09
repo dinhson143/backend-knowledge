@@ -63,8 +63,8 @@ BK.topic({
       title: "Đường ghi, đường đọc, sửa lệch",
       points: [
         {
-          t: "**Ghi**: append commit log, ghi vào memtable, đầy thì flush ra **SSTable** bất biến (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
-          why: "Chỉ append tuần tự, không sửa tại chỗ, nên ghi rất nhanh. Cơ chế LSM: xem Storage Engine: B-Tree, LSM, WAL.",
+          t: "**Ghi**: append commit log, ghi vào memtable, đầy thì flush ra **SSTable** bất biến.",
+          why: "Chỉ append tuần tự, không sửa tại chỗ, nên ghi rất nhanh (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html). Cơ chế LSM: xem Storage Engine: B-Tree, LSM, WAL.",
         },
         {
           t: "**Đọc** phải gộp memtable với nhiều SSTable; **Bloom filter** của mỗi SSTable cho bỏ qua file chắc chắn không có key.",
@@ -84,8 +84,8 @@ BK.topic({
       title: "Thiết kế bảng theo query",
       points: [
         {
-          t: "**Bắt đầu từ query**, không từ data model; không join được (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html). Logical model có một bảng cho mỗi query (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_logical.html).",
-          why: "Cassandra chạy tốt nhất khi denormalize; cùng dữ liệu chép vào nhiều bảng theo từng cách đọc.",
+          t: "**Bắt đầu từ query**, không từ data model: logical model có một bảng cho mỗi query.",
+          why: "Cassandra không join được (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html), nên chạy tốt nhất khi denormalize: cùng dữ liệu chép vào nhiều bảng theo từng cách đọc (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_logical.html).",
         },
         {
           t: "**Partition key** quyết định node; **clustering column** quyết định thứ tự trong partition.",
@@ -121,12 +121,12 @@ BK.topic({
       title: "Tombstone",
       points: [
         {
-          t: "**Xoá ghi ra tombstone**, không xoá giá trị ngay; TTL hết hạn cũng thành tombstone (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html).",
-          why: "Replica đang chết không nhận được lệnh xoá. Tombstone là bản ghi “đã xoá” để chép sang nó sau.",
+          t: "**Xoá ghi ra tombstone**, không xoá giá trị ngay; TTL hết hạn cũng thành tombstone.",
+          why: "Replica đang chết không nhận được lệnh xoá. Tombstone là bản ghi “đã xoá” để chép sang nó sau (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html).",
         },
         {
-          t: "**`gc_grace_seconds`** mặc định 864000 (10 ngày); hết hạn thì compaction mới được bỏ tombstone (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
-          why: "Repair phải chạy trong khoảng này. Node chết lâu hơn mà quay lại thì dữ liệu đã xoá sống lại (zombie).",
+          t: "**`gc_grace_seconds`** mặc định 864000 (10 ngày); hết hạn thì compaction mới được bỏ tombstone.",
+          why: "Repair phải chạy trong khoảng này. Node chết lâu hơn mà quay lại thì dữ liệu đã xoá sống lại (zombie) (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
         },
         {
           t: "**Đọc chậm** — query phải quét qua tombstone giữ trong memory. Mặc định cảnh báo ở 1.000, huỷ query ở 100.000 tombstone.",

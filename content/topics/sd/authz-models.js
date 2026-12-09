@@ -54,15 +54,29 @@ BK.topic({
     },
     {
       t: "**Kiểm quyền đi qua nhiều bước**: group chứa group khác thì một check phải đi qua cả chuỗi.",
-      why: "Nhóm lồng nhau làm một check lan ra nhiều bước. Bài báo Zanzibar xem việc đi theo chuỗi nhóm lồng nhau là một trong các thách thức của hệ thống (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
+      why: "Bài báo Zanzibar xem đi theo chuỗi nhóm lồng nhau là một trong các thách thức của hệ thống (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
     {
       t: "**New enemy problem**: bạn xoá Bob khỏi thư mục rồi chuyển file mới vào, nhưng check đọc ACL cũ nên Bob vẫn xem được.",
       why: "Zanzibar trả một **zookie** (mốc thời gian) khi lưu nội dung và buộc check sau đó đọc ACL không cũ hơn mốc này, nhờ đó tránh được new enemy problem (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
     },
-    "Quy mô bài báo Zanzibar: hàng nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/). Đó là hệ thống chuyên dụng.",
+    {
+      t: "**Quy mô Zanzibar**: hàng nghìn tỷ ACL, hàng triệu check/giây, p95 dưới 10 ms.",
+      why: "Đó là hệ thống chuyên dụng Google dựng riêng cho bài toán này; số liệu lấy từ bài báo Zanzibar (https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/).",
+    },
   ],
   sections: [
+    {
+      title: "Thứ tự quyết định tại gateway",
+      flow: true,
+      points: [
+        "**Route public** — cho qua, không cần token.",
+        "**Token thiếu hoặc sai** — trả `401` cho client.",
+        "**Tenant lệch host** — trả `403` vì token thuộc tenant khác.",
+        "**User bị khoá** — trả `403` dù token còn hạn.",
+        "**Permission của route** — thiếu thì `403`, đủ thì forward kèm header danh tính.",
+      ],
+    },
     {
       title: "RBAC tại gateway",
       intro: "Cơ chế ext_authz, xoá header client tự gửi và fail closed: xem API Gateway, BFF & API Composition.",
@@ -75,17 +89,6 @@ BK.topic({
           t: "**Cache quyết định authz với TTL ngắn**, nhưng trạng thái user (bị khoá hay không) vẫn kiểm mỗi request.",
           why: "Cache rút một hop mạng xuống dưới mili-giây, đổi lại quyền thu hồi chậm tối đa bằng TTL, trừ khi xoá cache lúc quyền đổi. Kiểm cờ khoá user ở store nhanh mỗi request thì khoá tài khoản có hiệu lực ngay dù JWT còn hạn.",
         },
-      ],
-    },
-    {
-      title: "Thứ tự quyết định tại gateway",
-      flow: true,
-      points: [
-        "**Route public** — cho qua, không cần token.",
-        "**Token thiếu hoặc sai** — trả `401` cho client.",
-        "**Tenant lệch host** — trả `403` vì token thuộc tenant khác.",
-        "**User bị khoá** — trả `403` dù token còn hạn.",
-        "**Permission của route** — thiếu thì `403`, đủ thì forward kèm header danh tính.",
       ],
     },
     {

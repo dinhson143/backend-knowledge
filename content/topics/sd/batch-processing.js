@@ -48,8 +48,8 @@ BK.topic({
       title: "Spark: transformation, action, shuffle",
       points: [
         {
-          t: "**Transformation lazy** — `map`, `filter` chỉ ghi lại kế hoạch; **action** như `count`, `collect`, `save` mới chạy job (https://spark.apache.org/docs/latest/rdd-programming-guide.html).",
-          why: "Biết cả chuỗi bước trước khi chạy thì Spark gộp các bước không cần shuffle vào cùng một stage.",
+          t: "**Transformation lazy** — `map`, `filter` chỉ ghi lại kế hoạch; **action** như `count`, `collect`, `save` mới chạy job.",
+          why: "Biết cả chuỗi bước trước khi chạy thì Spark gộp các bước không cần shuffle vào cùng một stage (https://spark.apache.org/docs/latest/rdd-programming-guide.html).",
         },
         {
           t: "**Shuffle** đắt vì có disk I/O, serialize dữ liệu và network I/O. `groupByKey`, `reduceByKey`, `join`, `repartition` gây shuffle.",
@@ -64,8 +64,8 @@ BK.topic({
           why: "Fault tolerance không cần chép dữ liệu trung gian, vì luôn dựng lại được từ input.",
         },
         {
-          t: "**Broadcast join** — bảng nhỏ hơn `spark.sql.autoBroadcastJoinThreshold` (mặc định 10 MB) được gửi tới mọi máy, bảng lớn không phải shuffle (https://spark.apache.org/docs/latest/sql-performance-tuning.html).",
-          why: "Mỗi máy join phần bảng lớn của mình với bản sao bảng nhỏ ngay tại chỗ.",
+          t: "**Broadcast join** — bảng nhỏ hơn `spark.sql.autoBroadcastJoinThreshold` (mặc định 10 MB) được gửi tới mọi máy, bảng lớn không phải shuffle.",
+          why: "Mỗi máy join phần bảng lớn của mình với bản sao bảng nhỏ ngay tại chỗ (https://spark.apache.org/docs/latest/sql-performance-tuning.html).",
         },
       ],
     },
@@ -99,7 +99,7 @@ BK.topic({
           t: "**Salting** — thêm hậu tố ngẫu nhiên `key#0..9` để chia hot key, tổng hợp hai lần: theo key có salt, rồi theo key gốc.",
           why: "Cùng ý với write sharding của hot key: rải một key ra nhiều partition, trả giá bằng một bước gộp thêm.",
         },
-        "Hoặc tách riêng hot key: xử lý nó bằng broadcast hay đường riêng, phần còn lại chạy bình thường.",
+        "**Tách riêng hot key** — xử lý nó bằng broadcast hay đường riêng, phần còn lại chạy bình thường.",
       ],
     },
     {

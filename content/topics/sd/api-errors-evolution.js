@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
-      why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt. Gỡ cả một service: xem Service Decommission.",
+      why: "`Deprecation` theo RFC 9745 (https://www.rfc-editor.org/rfc/rfc9745.html), `Sunset` theo RFC 8594 (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt. Gỡ cả một service: xem Service Decommission.",
     },
   ],
   sections: [
@@ -91,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Sau Sunset, gỡ field cũ**: đây là bước contract, chỉ làm khi số đo đã về 0.",
-          why: "Gỡ trước khi người gọi về 0 thì client cũ đọc thiếu field và lỗi; chờ có số đo thì việc gỡ là quyết định có căn cứ.",
+          why: "Gỡ trước khi người gọi về 0 thì client cũ đọc thiếu field và lỗi; chờ số đo về 0 thì gỡ là quyết định có căn cứ.",
         },
       ],
     },

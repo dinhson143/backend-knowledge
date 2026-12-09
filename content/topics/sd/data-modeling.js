@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đi từ requirements tới bảng, khoá chính và shard key",
   needs: ["delivery", "api-design"],
   tldr: {
-    t: "6 bước: loại DB → cột theo FR → PK/FK → index theo access pattern → denormalize? → sharding và **shard key**?",
+    t: "**Data modeling** đi qua 6 bước: chọn loại DB, liệt kê cột theo FR, đặt PK/FK, index theo access pattern, cân nhắc denormalize, rồi sharding và **shard key**.",
     why: "Đi từ quyết định khó đổi nhất tới tối ưu cục bộ, vì bước sau dựa vào bước trước. Denormalize và sharding chỉ làm khi con số tải đòi hỏi.",
   },
   story: {

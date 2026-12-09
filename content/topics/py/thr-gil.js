@@ -55,10 +55,6 @@ BK.topic({
       why: "Lock chung \"simplifies the CPython implementation\" (https://docs.python.org/3/glossary.html). PEP 703 phải thay phần này bằng biased reference counting (https://peps.python.org/pep-0703/).",
     },
     {
-      t: "**GIL chuyển giữa thread** — sau mỗi switch interval (`sys.getswitchinterval()` → `0.005` trên 3.14.6) hoặc khi vào I/O. Hệ điều hành chọn thread chạy tiếp.",
-      why: "\"The interpreter doesn't have its own scheduler\" (https://docs.python.org/3/library/sys.html). Hàm C chạy lâu không nhả GIL làm mọi thread khác đứng.",
-    },
-    {
       t: "**Free-threading theo phiên bản** — 3.13 thử nghiệm; 3.14 chính thức (PEP 779, phase II), xong phần PEP 703. Chưa bản nào mặc định.",
       why: "Installer macOS/Windows có tuỳ chọn cài từ 3.13 (https://docs.python.org/3/howto/free-threading-python.html). 3.14 bật lại specializing interpreter (https://docs.python.org/3/whatsnew/3.14.html).",
     },
@@ -90,7 +86,7 @@ BK.topic({
         },
         {
           t: "**Hết switch interval thì đổi lượt** — sau khoảng `0.005` giây GIL được chuyển; hệ điều hành chọn thread chạy tiếp.",
-          why: "\"The interpreter doesn't have its own scheduler\" (https://docs.python.org/3/library/sys.html). Hàm C chạy lâu không nhả GIL làm mọi thread khác đứng.",
+          why: "`sys.getswitchinterval()` trả `0.005` trên 3.14.6. \"The interpreter doesn't have its own scheduler\" (https://docs.python.org/3/library/sys.html). Hàm C chạy lâu không nhả GIL làm mọi thread khác đứng.",
         },
         {
           t: "**CPU-bound chỉ thay phiên** — 4 thread chạy vòng lặp Python thuần mất 0,69 s, chạy tuần tự 0,71 s.",

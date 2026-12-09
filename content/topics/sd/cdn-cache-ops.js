@@ -73,6 +73,22 @@ BK.topic({
       },
     },
     {
+      title: "Cache poisoning và cache deception",
+      table: {
+        head: ["Tấn công", "Cơ chế", "Chặn"],
+        rows: [
+          {
+            cells: ["Web cache poisoning", "Input ngoài key làm đổi response; bản độc được lưu cho mọi user", "Origin không đọc input ngoài key, hoặc đưa nó vào key"],
+            why: "Ví dụ của James Kettle (2018): header `X-Forwarded-Host` được chèn vào thẻ `meta`, CDN lưu bản có script cho người xem sau (https://portswigger.net/research/practical-web-cache-poisoning). PortSwigger khuyên tắt header không dùng và không nhận GET có body (https://portswigger.net/web-security/web-cache-poisoning).",
+          },
+          {
+            cells: ["Web cache deception", "URL như `/profile/x.css`: origin trả trang cá nhân, CDN tưởng file tĩnh nên lưu", "`no-store, private` cho response động, rule cache khớp `Content-Type`"],
+            why: "Gốc rễ là cache và origin hiểu path khác nhau, kể cả ký tự phân tách như `;` trong Spring (https://portswigger.net/web-security/web-cache-deception). Cloudflare Cache Deception Armor không lưu khi đuôi URL lệch `Content-Type` (https://developers.cloudflare.com/cache/cache-security/cache-deception-armor/).",
+          },
+        ],
+      },
+    },
+    {
       title: "Cấu hình CDN đè header của origin",
       points: [
         {
@@ -88,22 +104,6 @@ BK.topic({
           why: "Error caching minimum TTL mặc định 10 giây; origin gửi `max-age` dài trên trang lỗi thì lỗi nằm lâu hơn (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HTTPStatusCodes.html). Object đã có trong cache mà origin trả 5xx thì CloudFront tiếp tục trả bản cũ.",
         },
       ],
-    },
-    {
-      title: "Cache poisoning và cache deception",
-      table: {
-        head: ["Tấn công", "Cơ chế", "Chặn"],
-        rows: [
-          {
-            cells: ["Web cache poisoning", "Input ngoài key làm đổi response; bản độc được lưu cho mọi user", "Origin không đọc input ngoài key, hoặc đưa nó vào key"],
-            why: "Ví dụ của James Kettle (2018): header `X-Forwarded-Host` được chèn vào thẻ `meta`, CDN lưu bản có script cho người xem sau (https://portswigger.net/research/practical-web-cache-poisoning). PortSwigger khuyên tắt header không dùng và không nhận GET có body (https://portswigger.net/web-security/web-cache-poisoning).",
-          },
-          {
-            cells: ["Web cache deception", "URL như `/profile/x.css`: origin trả trang cá nhân, CDN tưởng file tĩnh nên lưu", "`no-store, private` cho response động, rule cache khớp `Content-Type`"],
-            why: "Gốc rễ là cache và origin hiểu path khác nhau, kể cả ký tự phân tách như `;` trong Spring (https://portswigger.net/web-security/web-cache-deception). Cloudflare Cache Deception Armor không lưu khi đuôi URL lệch `Content-Type` (https://developers.cloudflare.com/cache/cache-security/cache-deception-armor/).",
-          },
-        ],
-      },
     },
   ],
   tips: [

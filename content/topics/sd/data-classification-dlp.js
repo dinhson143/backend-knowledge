@@ -53,7 +53,7 @@ BK.topic({
           why: "FIPS 199 viết mỗi loại thành SC = {(confidentiality, mức), (integrity, mức), (availability, mức)}, mức là LOW, MODERATE, HIGH, hoặc NOT APPLICABLE chỉ cho confidentiality (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf). Ba trục tách nhau: giá sản phẩm công khai có confidentiality thấp nhưng integrity có thể cao.",
         },
         {
-          t: "**Rà và điều chỉnh** — xem lại mức tạm theo tổ chức, nhiệm vụ, cách dùng và việc chia sẻ dữ liệu.",
+          t: "**Rà và điều chỉnh** — xem lại mức tạm theo tổ chức, nhiệm vụ, cách dùng và cách chia sẻ dữ liệu.",
           why: "Mức đề xuất ở Volume 2 chỉ là điểm xuất phát; tổ chức chỉnh từng trục theo các yếu tố đặc biệt và ghi lại lý do mỗi lần chỉnh (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf).",
         },
         {

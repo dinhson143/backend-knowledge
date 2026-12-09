@@ -38,38 +38,38 @@ BK.topic({
       },
       {
         cells: ["Rủi ro chính", "Deadlock, khoá lâu, cạn connection", "Retry storm khi cùng sửa một dòng", "Điều kiện phải gọn trong một dòng"],
-        why: "Điều kiện nhiều dòng là write skew, cần khoá các dòng tạo điều kiện hoặc Serializable (xem `db-isolation-anomalies`).",
+        why: "Điều kiện nhiều dòng là write skew, cần khoá các dòng tạo điều kiện hoặc Serializable (xem Transaction & Isolation Level).",
       },
     ],
   },
   points: [
     {
-      t: "**Row lock không chặn `SELECT` thường** (PostgreSQL). Bốn mức: `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE`, `FOR KEY SHARE` (https://www.postgresql.org/docs/current/explicit-locking.html).",
-      why: "Muốn vào hàng chờ khoá thì chính bạn cũng phải đọc bằng `FOR UPDATE`. `UPDATE` thường chỉ lấy `FOR NO KEY UPDATE`, nên tự viết `FOR UPDATE` là khoá chặt hơn cần.",
+      t: "**Row lock không chặn `SELECT` thường** (PostgreSQL). Bốn mức: `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE`, `FOR KEY SHARE`.",
+      why: "Muốn vào hàng chờ khoá thì chính bạn cũng phải đọc bằng `FOR UPDATE` (https://www.postgresql.org/docs/current/explicit-locking.html). `UPDATE` thường chỉ lấy `FOR NO KEY UPDATE`, nên tự viết `FOR UPDATE` là khoá chặt hơn cần.",
     },
     {
       t: "**Deadlock** — hai transaction chờ khoá của nhau, DB huỷ một bên. Phòng: **khoá theo thứ tự cố định** và retry.",
       why: "T1 khoá A chờ B, T2 khoá B chờ A thì không bên nào tiến được. Ai cũng khoá A trước B thì vòng chờ không hình thành. Chuyển tiền: luôn khoá tài khoản id nhỏ trước.",
     },
     {
-      t: "**PostgreSQL kiểm deadlock sau `deadlock_timeout`** (mặc định `1s`, https://www.postgresql.org/docs/current/runtime-config-locks.html). `lock_timeout`, `statement_timeout` mặc định `0`, tức chờ vô hạn (https://www.postgresql.org/docs/current/runtime-config-client.html).",
-      why: "Transaction giữ khoá rồi treo làm mọi request cùng dòng chờ mãi, cạn connection pool. Đặt `lock_timeout` cho request online.",
+      t: "**PostgreSQL kiểm deadlock sau `deadlock_timeout`** (mặc định `1s`). `lock_timeout`, `statement_timeout` mặc định `0`, tức chờ vô hạn.",
+      why: "Transaction giữ khoá rồi treo làm mọi request cùng dòng chờ mãi, cạn connection pool. Đặt `lock_timeout` cho request online (https://www.postgresql.org/docs/current/runtime-config-locks.html, https://www.postgresql.org/docs/current/runtime-config-client.html).",
     },
     {
-      t: "**`NOWAIT` và `SKIP LOCKED`** — `NOWAIT` lỗi ngay nếu dòng bị khoá; `SKIP LOCKED` bỏ qua nó, hợp nhiều worker lấy việc từ bảng queue (https://www.postgresql.org/docs/current/sql-select.html).",
-      why: "Mười worker cùng `LIMIT 1 FOR UPDATE` thì xếp hàng sau một dòng. `SKIP LOCKED` cho chạy song song, nhưng kết quả thiếu dòng nên không dùng cho báo cáo.",
+      t: "**`NOWAIT` và `SKIP LOCKED`** — `NOWAIT` lỗi ngay nếu dòng bị khoá; `SKIP LOCKED` bỏ qua nó, hợp nhiều worker lấy việc từ bảng queue.",
+      why: "Mười worker cùng `LIMIT 1 FOR UPDATE` thì xếp hàng sau một dòng. `SKIP LOCKED` cho chạy song song, nhưng kết quả thiếu dòng nên không dùng cho báo cáo (https://www.postgresql.org/docs/current/sql-select.html).",
     },
     {
-      t: "**Optimistic lock** — `UPDATE t SET …, version = version + 1 WHERE id = ? AND version = ?` rồi kiểm số dòng. HTTP: `ETag` + `If-Match`, sai thì `412` (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1).",
-      why: "Kiểm và ghi trong một câu dưới row lock, không có khe để chen vào. `ETag` bắt được xung đột giữa hai tab trình duyệt.",
+      t: "**Optimistic lock** — `UPDATE t SET …, version = version + 1 WHERE id = ? AND version = ?` rồi kiểm số dòng. HTTP: `ETag` + `If-Match`, sai thì `412`.",
+      why: "Kiểm và ghi trong một câu dưới row lock, không có khe để chen vào. `ETag` bắt được xung đột giữa hai tab trình duyệt (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1).",
     },
     {
       t: "**Advisory lock** (`pg_advisory_lock`, `pg_advisory_xact_lock`) — khoá theo số nguyên app tự đặt nghĩa. Mức session giữ **cả sau rollback**; mức transaction tự nhả.",
       why: "Khoá một khái niệm không có dòng tương ứng mà khỏi thêm Redis. Mức session qua connection pool có thể bị giữ lại, nên ưu tiên mức transaction.",
     },
     {
-      t: "**InnoDB khoá cả khoảng trống** — ở Repeatable Read dùng **next-key lock** chặn phantom; Read Committed tắt gap lock cho tìm kiếm (https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html).",
-      why: "`WHERE c BETWEEN 10 AND 20 FOR UPDATE` chặn cả chèn giá trị 15, nên hai transaction chèn cùng khoảng có thể deadlock.",
+      t: "**InnoDB khoá cả khoảng trống** — ở Repeatable Read dùng **next-key lock** chặn phantom; Read Committed tắt gap lock cho tìm kiếm.",
+      why: "`WHERE c BETWEEN 10 AND 20 FOR UPDATE` chặn cả chèn giá trị 15, nên hai transaction chèn cùng khoảng có thể deadlock (https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html).",
     },
   ],
   sections: [

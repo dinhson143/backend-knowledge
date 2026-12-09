@@ -40,12 +40,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Optimizer** sinh các đường đọc từng bảng, rồi chọn thuật toán và thứ tự join, và giữ plan có chi phí ước lượng thấp nhất.",
-      why: "Nó ưu tiên ghép hai bảng có điều kiện join trong `WHERE`; cặp không có điều kiện chỉ xét khi không còn lựa chọn khác.",
-    },
-    {
       t: "**Số dòng ước lượng quyết định thuật toán.** Thống kê cũ làm ước lượng thấp, optimizer chọn nested loop cho tập lớn.",
-      why: "Thống kê cột nằm trong `pg_statistic` do `ANALYZE` cập nhật và luôn gần đúng (https://www.postgresql.org/docs/current/planner-stats.html). So `rows` với `actual rows` trong `EXPLAIN ANALYZE`. Cột tương quan và `CREATE STATISTICS`: xem EXPLAIN & Query Tuning.",
+      why: "Nested loop chỉ rẻ khi bảng ngoài thật sự nhỏ, vì bảng trong bị tra một lần cho mỗi dòng ngoài. So `rows` với `actual rows` trong `EXPLAIN ANALYZE`. Cột tương quan và `CREATE STATISTICS`: xem EXPLAIN & Query Tuning.",
     },
     {
       t: "**Join nhiều bảng làm số thứ tự join tăng rất nhanh.** Dưới `geqo_threshold` (mặc định 12) planner tìm gần đầy đủ, vượt thì dùng heuristic.",

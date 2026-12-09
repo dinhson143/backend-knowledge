@@ -39,27 +39,6 @@ BK.topic({
       ],
     },
     {
-      title: "Nguyên lý và mở rộng của CAP",
-      points: [
-        {
-          t: "+ **Chọn theo từng phần** — cùng một hệ thống có thể chọn C cho phần này và A cho phần kia.",
-          why: "Ticketmaster dùng strong consistency khi đặt vé và availability khi xem sự kiện. Số ghế hiển thị trễ vài giây là vô hại; bước giữ ghế mà đọc cũ thì hai người mua trùng một ghế.",
-        },
-        {
-          t: "+ **PACELC** — mở rộng CAP: khi không có partition (Else), vẫn phải chọn giữa Latency và Consistency.",
-          why: "Muốn đọc luôn thấy bản mới thì mỗi lần ghi phải chờ replica xác nhận, tức thêm round-trip mạng. CAP chỉ nói lúc có sự cố; PACELC chỉ ra rằng phần lớn thời gian còn lại bạn vẫn đang đổi latency lấy consistency.",
-        },
-        {
-          t: "+ **Linearizability** — áp dụng cho một object và đòi đúng thứ tự thời gian thực.",
-          why: "Mọi lần đọc thấy lần ghi gần nhất theo thời gian thật, như thể chỉ có một bản dữ liệu.",
-        },
-        {
-          t: "+ **Serializability** — áp dụng cho transaction nhiều object và không ràng buộc thời gian thực.",
-          why: "Serializable chỉ cần kết quả tương đương một thứ tự tuần tự nào đó, nên vẫn có thể đọc bản cũ. Strict serializable gộp cả hai (https://jepsen.io/consistency/models/strict-serializable).",
-        },
-      ],
-    },
-    {
       title: "Các mức consistency",
       table: {
         head: ["Consistency model", "Đảm bảo", "Ví dụ dùng"],
@@ -98,6 +77,27 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Nguyên lý và mở rộng của CAP",
+      points: [
+        {
+          t: "+ **Chọn theo từng phần** — cùng một hệ thống có thể chọn C cho phần này và A cho phần kia.",
+          why: "Ticketmaster dùng strong consistency khi đặt vé và availability khi xem sự kiện. Số ghế hiển thị trễ vài giây là vô hại; bước giữ ghế mà đọc cũ thì hai người mua trùng một ghế.",
+        },
+        {
+          t: "+ **PACELC** — mở rộng CAP: khi không có partition (Else), vẫn phải chọn giữa Latency và Consistency.",
+          why: "Muốn đọc luôn thấy bản mới thì mỗi lần ghi phải chờ replica xác nhận, tức thêm round-trip mạng. CAP chỉ nói lúc có sự cố; PACELC chỉ ra rằng phần lớn thời gian còn lại bạn vẫn đang đổi latency lấy consistency.",
+        },
+        {
+          t: "+ **Linearizability** — áp dụng cho một object và đòi đúng thứ tự thời gian thực.",
+          why: "Mọi lần đọc thấy lần ghi gần nhất theo thời gian thật, như thể chỉ có một bản dữ liệu.",
+        },
+        {
+          t: "+ **Serializability** — áp dụng cho transaction nhiều object và không ràng buộc thời gian thực.",
+          why: "Serializable chỉ cần kết quả tương đương một thứ tự tuần tự nào đó, nên vẫn có thể đọc bản cũ. Strict serializable gộp cả hai (https://jepsen.io/consistency/models/strict-serializable).",
+        },
+      ],
     },
   ],
   diagrams: [
