@@ -45,7 +45,7 @@ BK.topic({
       points: [
         {
           t: "**Mở lock file** bằng `O_CREAT` ở chỗ cố định như `/var/lock/report.lock`.",
-          why: "File chỉ là điểm hẹn, nội dung không quan trọng. Không xoá file sau khi chạy: xoá rồi tạo lại thì hai process có thể khoá hai inode khác nhau (suy luận từ cách lock gắn với file đang mở).",
+          why: "File chỉ là điểm hẹn, nội dung không quan trọng. Không xoá file sau khi chạy: lock gắn với file đang mở, nên xoá rồi tạo lại thì hai process có thể khoá hai inode khác nhau (suy luận).",
         },
         {
           t: "**Xin `LOCK_EX | LOCK_NB`**: được thì chạy, hụt thì thoát ngay.",
@@ -153,7 +153,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Được hỏi chống chạy chồng cron: nói `flock -n` trên một máy, còn nhiều máy thì cần distributed lock có lease.",  ],
+    "Được hỏi chống chạy chồng cron: nói `flock -n` trên một máy, còn nhiều máy thì cần distributed lock có lease.",
+  ],
   cards: [
     ["Advisory lock nghĩa là gì?", "Kernel chỉ chặn process cũng xin lock; process không xin vẫn đọc ghi file bình thường."],
     ["Vì sao lock `fcntl` có thể mất bất ngờ?", "Nó thuộc về process; process đóng bất kỳ fd nào trỏ tới file là mọi lock trên file đó nhả."],

@@ -120,7 +120,7 @@ BK.topic({
         },
         {
           t: "**Message là input không tin cậy** — đặt trần cỡ message và kiểm quyền cho từng action.",
-          why: "OWASP gợi ý trần thường 64 KB hoặc nhỏ hơn, kiểm lại session định kỳ khoảng 30 phút và đóng kết nối khi user logout (https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html). Suy ra: kiểm quyền chỉ lúc handshake thì quyền bị thu hồi vẫn dùng được tới khi kết nối đóng.",
+          why: "OWASP gợi ý trần thường 64 KB hoặc nhỏ hơn, kiểm lại session định kỳ khoảng 30 phút và đóng kết nối khi user logout (https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html). Suy ra: nếu chỉ kiểm quyền lúc handshake, quyền đã bị thu hồi vẫn dùng được tới khi kết nối đóng.",
         },
       ],
     },

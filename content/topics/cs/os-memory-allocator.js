@@ -32,7 +32,7 @@ BK.topic({
         },
         {
           t: "**Tranh lock** làm glibc tạo thêm arena, tới trần đặt bởi `MALLOC_ARENA_MAX`.",
-          why: "glibc tạo arena mới khi phát hiện tranh chấp mutex (https://man7.org/linux/man-pages/man3/malloc.3.html). Mỗi arena giữ chỗ trống riêng, nên càng nhiều arena thì RSS càng dễ phình.",
+          why: "glibc tạo arena mới khi phát hiện tranh chấp mutex (https://man7.org/linux/man-pages/man3/malloc.3.html). Mỗi arena giữ chỗ trống riêng; suy ra chỗ trống ở arena này không phục vụ thread đang dùng arena khác, nên càng nhiều arena thì RSS càng dễ phình. Trần mặc định là bội số của số CPU; `MALLOC_ARENA_MAX` đặt trần cố định (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
         },
         {
           t: "**Arena hết chỗ** thì xin thêm vùng lớn từ kernel bằng `brk` hoặc `mmap`.",
@@ -48,7 +48,7 @@ BK.topic({
         },
         {
           t: "**Trang trống trọn** mới về lại OS: qua `malloc_trim(0)`, hoặc `sbrk` khi đỉnh heap trống đạt 128 KiB.",
-          why: "Một object sống nằm trong trang là giữ cả trang 4 KB. `M_TRIM_THRESHOLD` mặc định 128 KiB (https://man7.org/linux/man-pages/man3/mallopt.3.html); `malloc_trim` từ glibc 2.8 duyệt mọi arena (https://man7.org/linux/man-pages/man3/malloc_trim.3.html).",
+          why: "Một object sống nằm trong trang là giữ cả trang 4 KB. `M_TRIM_THRESHOLD` mặc định 128 KiB (https://man7.org/linux/man-pages/man3/mallopt.3.html); `malloc_trim` từ glibc 2.8 duyệt mọi arena, trả trang trống bằng `sbrk` hoặc `madvise`; trước đó chỉ trả phần đỉnh heap của arena chính (https://man7.org/linux/man-pages/man3/malloc_trim.3.html).",
         },
       ],
     },
@@ -82,14 +82,6 @@ BK.topic({
         {
           t: "**Fragmentation ratio** bằng RSS chia bộ nhớ app đang cấp phát; tỉ lệ cao ngay sau một đỉnh tải chưa chắc là leak.",
           why: "RSS phản ánh đỉnh, còn bộ nhớ đang dùng đã giảm, nên tỉ lệ phóng to (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/). Leak thật thì bộ nhớ đang dùng cũng tăng; xem Memory & Garbage Collection.",
-        },
-        {
-          t: "**glibc tạo thêm arena** khi các thread tranh lock của allocator; mỗi arena giữ chỗ trống riêng.",
-          why: "Mỗi arena là vùng riêng có lock riêng (https://man7.org/linux/man-pages/man3/malloc.3.html); suy ra chỗ trống ở arena này không phục vụ thread đang dùng arena khác. Giới hạn mặc định là bội số của số CPU; `MALLOC_ARENA_MAX` đặt trần cố định, đánh đổi giữa số thread và số arena (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
-        },
-        {
-          t: "**`malloc_trim(0)`** trả các trang trống nguyên vẹn ở mọi arena về OS.",
-          why: "Từ glibc 2.8 hàm này duyệt mọi arena và mọi chunk có trang trống trọn vẹn, dùng `sbrk` hoặc `madvise`. Trước đó chỉ trả phần đỉnh heap của arena chính (https://man7.org/linux/man-pages/man3/malloc_trim.3.html).",
         },
       ],
     },

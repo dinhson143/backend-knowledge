@@ -25,7 +25,7 @@ BK.topic({
     rows: [
       {
         cells: ["Text", "Mã máy của chương trình", "Suốt đời process, chỉ đọc + thực thi"],
-        why: "Chỉ đọc để ghi nhầm vào code thì bị segfault ngay, và nhiều process chạy cùng chương trình dùng chung các trang này nên tiết kiệm RAM. Trong maps vùng này hiện là dòng `r-xp`, tức đọc và thực thi, không ghi (https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html).",
+        why: "Vùng này chỉ đọc nên ghi nhầm vào code là segfault ngay; nhiều process chạy cùng chương trình dùng chung các trang này nên tiết kiệm RAM. Trong maps vùng này hiện là dòng `r-xp`, tức đọc và thực thi, không ghi (https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html).",
       },
       {
         cells: ["Data / BSS", "Biến global và `static`", "Suốt đời process"],

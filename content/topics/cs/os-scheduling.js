@@ -56,10 +56,6 @@ BK.topic({
       why: "`sched_rt_runtime_us` 950.000 trên `sched_rt_period_us` 1.000.000 (https://man7.org/linux/man-pages/man7/sched.7.html). Task RT lặp vô hạn vẫn làm máy gần đứng.",
     },
     {
-      t: "**Container bị throttle**: `cpu.max` mặc định `max 100000`; đặt quota thì dùng hết trong chu kỳ là phải chờ chu kỳ sau.",
-      why: "Thread bị throttle không chạy được tới khi quota nạp lại (https://docs.kernel.org/scheduler/sched-bwc.html; https://docs.kernel.org/admin-guide/cgroup-v2.html).",
-    },
-    {
       t: "**Nhận ra đói CPU**: `nr_throttled` trong `cpu.stat` tăng, `/proc/pressure/cpu` dòng `some` cao, `vmstat` cột `r` lớn hơn số core.",
       why: "PSI `some` là phần trăm thời gian có task chờ CPU, tính trung bình 10, 60, 300 giây (https://docs.kernel.org/accounting/psi.html).",
     },
@@ -71,7 +67,7 @@ BK.topic({
       points: [
         {
           t: "**Đầu chu kỳ** 100 ms, cgroup được nạp quota, ví dụ 20 ms thời gian CPU.",
-          why: "Trong mỗi period, task group được cấp tới quota micro giây thời gian CPU (https://docs.kernel.org/scheduler/sched-bwc.html). `cpu.max` ghi hai số theo thứ tự quota và period, ví dụ `20000 100000`.",
+          why: "Trong mỗi period, task group được cấp tới quota micro giây thời gian CPU (https://docs.kernel.org/scheduler/sched-bwc.html). `cpu.max` ghi hai số theo thứ tự quota và period, ví dụ `20000 100000`; mặc định là `max 100000`, tức không giới hạn (https://docs.kernel.org/admin-guide/cgroup-v2.html).",
         },
         {
           t: "**Thread chạy song song** lấy quota theo từng lát; 4 thread bận đốt hết 20 ms trong 5 ms đồng hồ.",

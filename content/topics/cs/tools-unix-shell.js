@@ -33,12 +33,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Pipe** là kênh một chiều giữa hai process: một đầu ghi, một đầu đọc, và là luồng byte không có ranh giới message (https://man7.org/linux/man-pages/man7/pipe.7.html).",
-      why: "Đọc pipe rỗng thì chờ, ghi pipe đầy thì chờ. Nhờ đó lệnh sau chạy song song với lệnh trước và không cần file trung gian.",
-    },
-    {
-      t: "**EOF và SIGPIPE**: mọi đầu ghi đóng thì `read` trả 0; mọi đầu đọc đóng thì `write` nhận `SIGPIPE`. Vì vậy `... | head -n 1` dừng lệnh trước (https://man7.org/linux/man-pages/man7/pipe.7.html).",
-      why: "Không có tín hiệu này thì lệnh ghi cứ chờ mãi một pipe không còn ai đọc.",
+      t: "**Pipe** là kênh một chiều giữa hai process: một đầu ghi, một đầu đọc, và là luồng byte không có ranh giới message.",
+      why: "Định nghĩa ở https://man7.org/linux/man-pages/man7/pipe.7.html. Đọc pipe rỗng thì chờ, ghi pipe đầy thì chờ. Nhờ đó lệnh sau chạy song song với lệnh trước và không cần file trung gian.",
     },
     {
       t: "**Redirect**: `> file` ghi, `>> file` ghi thêm, `< file` đọc, `2>` chuyển stderr.",
@@ -74,7 +70,7 @@ BK.topic({
         },
         {
           t: "**`head -n 2` thoát sớm**; lệnh trước ghi tiếp thì nhận `SIGPIPE` và dừng.",
-          why: "Mọi đầu đọc đã đóng thì `write` nhận `SIGPIPE` (https://man7.org/linux/man-pages/man7/pipe.7.html). Vì vậy `... | head` trên file vài GB dừng ngay khi đủ dòng, không đọc hết file.",
+          why: "Mọi đầu đọc đã đóng thì `write` nhận `SIGPIPE`; ngược lại, mọi đầu ghi đóng thì `read` trả 0 (EOF) (https://man7.org/linux/man-pages/man7/pipe.7.html). Không có tín hiệu này thì lệnh ghi cứ chờ mãi một pipe không còn ai đọc. Vì vậy `... | head` trên file vài GB dừng ngay khi đủ dòng, không đọc hết file.",
         },
       ],
     },

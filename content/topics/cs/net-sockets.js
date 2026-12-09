@@ -41,16 +41,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Socket là một fd**: `accept()` trả về fd mới cho mỗi kết nối, socket đang nghe giữ nguyên (https://man7.org/linux/man-pages/man2/accept.2.html).",
-      why: "Vì vậy số kết nối đồng thời của một process không vượt được `RLIMIT_NOFILE` trừ các fd khác như file log.",
-    },
-    {
-      t: "**Kết nối định danh bằng cặp socket** (https://www.rfc-editor.org/rfc/rfc9293#section-3.4.1). Server port 443 nhận được rất nhiều kết nối vì mỗi client có IP, port khác nhau.",
-      why: "Port nghe không phải tài nguyên bị chia; mỗi kết nối tốn fd và bộ nhớ buffer.",
-    },
-    {
-      t: "**Ephemeral port**: `connect()` trên socket chưa `bind()` được gán một port rảnh ngẫu nhiên (https://man7.org/linux/man-pages/man7/ip.7.html).",
-      why: "Mở-đóng liên tục tới cùng một đích làm port kẹt trong TIME_WAIT ở phía đóng trước. Gọi qua một proxy càng dễ hết, vì mọi kết nối cùng đích.",
+      t: "**Kết nối định danh bằng cặp socket**, nên server port 443 nhận được rất nhiều kết nối.",
+      why: "Mỗi client có IP, port khác nhau (https://www.rfc-editor.org/rfc/rfc9293#section-3.4.1). Port nghe không phải tài nguyên bị chia; mỗi kết nối tốn fd và bộ nhớ buffer.",
     },
     "Sửa hết port: **connection pool**, keep-alive, thêm IP nguồn hoặc IP đích. Mở rộng `ip_local_port_range` chỉ là giải pháp tạm.",
     "Sửa hết fd: tìm chỗ rò trước, rồi mới nâng `nofile`. Xem File Descriptor & ulimit.",
@@ -61,8 +53,8 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Client `connect()`** trên socket chưa `bind()`; kernel gán một ephemeral port rảnh.",
-          why: "Port lấy trong `ip_local_port_range`, mặc định 32768 đến 60999 (https://docs.kernel.org/networking/ip-sysctl.html). IP và port đích cố định nên chỉ port nguồn thay đổi được.",
+          t: "**Client `connect()`** trên socket chưa `bind()`; kernel gán một ephemeral port rảnh ngẫu nhiên.",
+          why: "Kernel chọn port rảnh khi socket chưa `bind()` (https://man7.org/linux/man-pages/man7/ip.7.html). Port lấy trong `ip_local_port_range`, mặc định 32768 đến 60999 (https://docs.kernel.org/networking/ip-sysctl.html). IP và port đích cố định nên chỉ port nguồn thay đổi được.",
         },
         {
           t: "**Server `accept()`** lấy kết nối từ accept queue và trả fd mới.",

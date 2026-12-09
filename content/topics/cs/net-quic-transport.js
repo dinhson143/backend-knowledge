@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Server thấy địa chỉ lạ** — gói khớp connection ID nhưng source khác, server bắt buộc kiểm đường mới.",
-          why: "Endpoint MUST path validation khi thấy địa chỉ peer đổi, trừ khi đã kiểm địa chỉ đó trước (https://www.rfc-editor.org/rfc/rfc9000.html#section-9). Đổi địa chỉ do NAT rebinding cũng thuộc diện phải kiểm.",
+          why: "Endpoint MUST chạy path validation khi thấy địa chỉ peer đổi, trừ khi đã kiểm địa chỉ đó trước (https://www.rfc-editor.org/rfc/rfc9000.html#section-9). Đổi địa chỉ do NAT rebinding cũng thuộc diện phải kiểm.",
         },
         {
           t: "**Thử thách đường mới** — server gửi `PATH_CHALLENGE`, client trả `PATH_RESPONSE` cùng 8 byte.",

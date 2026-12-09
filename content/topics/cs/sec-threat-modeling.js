@@ -33,22 +33,10 @@ BK.topic({
     ],
   },
   points: [
-    {
-      t: "**Bốn câu hỏi**: đang làm gì, cái gì có thể sai, sẽ làm gì với nó, đã đủ tốt chưa (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
-      why: "Câu cuối buộc quay lại kiểm: biện pháp có thật sự chặn mối đe doạ đã nêu không.",
-    },
     "**Data flow diagram** (sơ đồ luồng dữ liệu) cần rõ trust boundary, luồng dữ liệu, kho dữ liệu, process và external entity (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
-    {
-      t: "**Trust boundary** là chỗ mức tin cậy đổi: Internet vào gateway, service vào database, bên thứ ba. OWASP: thường là điểm tấn công khả dĩ (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
-      why: "Dữ liệu qua ranh giới là dữ liệu chưa kiểm; mọi biện pháp xác thực, validate, mã hoá nên đặt tại đó.",
-    },
     {
       t: "**Biện pháp upload**: allowlist đuôi, kiểm loại file thật, không tin `Content-Type`, server đặt tên file, giới hạn size, lưu ngoài webroot, xác thực (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).",
       why: "Header do client gửi nên giả được. Mỗi biện pháp chặn một phần rủi ro, không cái nào đủ một mình.",
-    },
-    {
-      t: "**Bốn cách xử lý đe doạ**: mitigate (giảm), eliminate (bỏ tính năng), transfer (chuyển trách nhiệm cho bên khác), accept (chấp nhận, ghi lý do).",
-      why: "OWASP liệt kê bốn lựa chọn này cho câu hỏi \"sẽ làm gì với nó\" (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html). Transfer không làm rủi ro nhỏ đi; vẫn phải ghi ai giữ phần rủi ro còn lại.",
     },
   ],
   sections: [
@@ -61,16 +49,16 @@ BK.topic({
           why: "Sơ đồ luồng dữ liệu là đầu vào cho mọi bước sau; thiếu một luồng là bỏ sót mọi đe doạ trên luồng đó (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
         },
         {
-          t: "**Gạch trust boundary** ở chỗ mức tin cậy đổi.",
-          why: "Internet vào gateway, service vào kho dữ liệu là ví dụ. Đây thường là điểm tấn công, nên xác thực, validate, mã hoá đặt tại đó.",
+          t: "**Gạch trust boundary** ở chỗ mức tin cậy đổi: Internet vào gateway, service vào database, bên thứ ba.",
+          why: "OWASP: trust boundary thường là điểm tấn công khả dĩ (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html). Dữ liệu qua ranh giới là dữ liệu chưa kiểm, nên xác thực, validate, mã hoá đặt tại đó.",
         },
         {
           t: "**Cái gì có thể sai**: hỏi từng mũi tên qua sáu loại STRIDE.",
           why: "Đi theo mũi tên thay vì theo thành phần giúp không sót luồng. Ví dụ: token giả là Spoofing, thiếu log ai tải là Repudiation.",
         },
         {
-          t: "**Làm gì với nó**: mitigate, eliminate, transfer hoặc accept, rồi kiểm lại.",
-          why: "Câu cuối \"đã đủ tốt chưa\" buộc kiểm biện pháp có thật sự chặn đe doạ đã nêu. Accept phải ghi lý do và ai giữ rủi ro còn lại.",
+          t: "**Làm gì với nó**: mitigate (giảm), eliminate (bỏ tính năng), transfer (chuyển cho bên khác) hoặc accept (chấp nhận), rồi kiểm lại.",
+          why: "OWASP liệt kê bốn lựa chọn này (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html). Câu cuối \"đã đủ tốt chưa\" buộc kiểm biện pháp có thật sự chặn đe doạ đã nêu. Transfer không làm rủi ro nhỏ đi; accept phải ghi lý do và ai giữ rủi ro còn lại.",
         },
       ],
     },

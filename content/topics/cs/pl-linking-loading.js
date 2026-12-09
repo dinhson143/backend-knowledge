@@ -34,17 +34,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Symbol resolution**: mỗi tham chiếu tới hàm hoặc biến toàn cục phải khớp đúng một định nghĩa trong symbol table (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
-      why: "Không có định nghĩa thì linker báo undefined symbol; có hai định nghĩa mạnh thì báo trùng.",
-    },
-    "**Relocation**: linker dời symbol từ vị trí tương đối trong file `.o` sang địa chỉ cuối cùng và sửa mọi chỗ tham chiếu (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
-    {
-      t: "**Shared object** (`.so`, `.dll` trên Windows) nạp lúc khởi động hoặc sau đó bằng `dlopen()`. Trên Linux, dynamic linker `ld-linux.so` nạp (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
-      why: "Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện trong RAM (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
-    },
-    {
-      t: "**Thứ tự tìm thư viện** của dynamic linker: `DT_RPATH`, `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib` và `/usr/lib`. `LD_DEBUG=libs` in đường dẫn tìm (https://man7.org/linux/man-pages/man8/ld.so.8.html).",
-      why: "`DT_RPATH` chỉ được xét khi binary không có `DT_RUNPATH`, và `LD_LIBRARY_PATH` bị bỏ qua ở chế độ secure-execution (https://man7.org/linux/man-pages/man8/ld.so.8.html). Lỗi không tìm thấy thư viện là lỗi của bước nạp, không phải lỗi build.",
+      t: "**Shared object** (`.so`, `.dll` trên Windows) nạp lúc khởi động, hoặc sau đó bằng `dlopen()`.",
+      why: "Trên Linux, dynamic linker `ld-linux.so` làm việc nạp. Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện trong RAM (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
     },
     {
       t: "**ABI** (Application Binary Interface): giao diện nhị phân của mã biên dịch. Tag ABI của wheel cho biết extension cần ABI Python nào (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",
@@ -65,16 +56,16 @@ BK.topic({
           why: "Mỗi file `.o` có mã và symbol table, nhưng địa chỉ còn tương đối, và tham chiếu sang file khác chưa được khớp.",
         },
         {
-          t: "**Linker khớp symbol**: mỗi tham chiếu khớp đúng một định nghĩa.",
+          t: "**Linker khớp symbol**: mỗi tham chiếu tới hàm hoặc biến toàn cục khớp đúng một định nghĩa trong symbol table.",
           why: "Không có định nghĩa thì báo undefined symbol; có hai định nghĩa mạnh thì báo trùng (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf). Mã từ thư viện static được chép vào ở bước này.",
         },
         {
           t: "**Relocation** gán địa chỉ cuối và sửa mọi chỗ tham chiếu, ra file chạy.",
-          why: "Thư viện dynamic không được chép, chỉ ghi tên vào file chạy. Vì vậy file nhỏ hơn nhưng máy chạy phải có thư viện đó.",
+          why: "Linker dời symbol từ vị trí tương đối trong file `.o` sang địa chỉ cuối cùng (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf). Thư viện dynamic không được chép, chỉ ghi tên vào file chạy. Vì vậy file nhỏ hơn nhưng máy chạy phải có thư viện đó.",
         },
         {
           t: "**Dynamic linker tìm `.so`** theo thứ tự đường tìm khi chương trình khởi động.",
-          why: "Thứ tự: `DT_RPATH` (khi không có `DT_RUNPATH`), `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib`, `/usr/lib` (https://man7.org/linux/man-pages/man8/ld.so.8.html). Không thấy là lỗi nạp, không phải lỗi build.",
+          why: "Thứ tự: `DT_RPATH` (khi không có `DT_RUNPATH`), `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib`, `/usr/lib` (https://man7.org/linux/man-pages/man8/ld.so.8.html). `LD_LIBRARY_PATH` bị bỏ qua ở chế độ secure-execution; `LD_DEBUG=libs` in đường dẫn tìm. Không thấy là lỗi nạp, không phải lỗi build.",
         },
         {
           t: "**Thư viện được map vào process**; nhiều process dùng chung một bản mã.",

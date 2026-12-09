@@ -48,8 +48,8 @@ BK.topic({
       why: "Thanh ghi user được lưu lên kernel stack khi vào kernel, rồi thanh ghi kernel lưu vào cấu trúc task (PCB) lúc đổi task (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf). Bộ nhớ của task vẫn nằm nguyên trong RAM.",
     },
     {
-      t: "**Chi phí trực tiếp**: lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz, máy nay dưới 1 µs (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf). Tần suất quan trọng hơn.",
-      why: "Nhiều thao tác OS phụ thuộc băng thông bộ nhớ, không tăng nhanh như CPU. Muốn số cụ thể thì đo trên máy của bạn.",
+      t: "**Chi phí trực tiếp** dưới 1 µs trên máy nay, nên tần suất chuyển quan trọng hơn chi phí mỗi lần.",
+      why: "lmbench 1996 đo khoảng 6 µs trên CPU 200 MHz (https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf). Nhiều thao tác OS phụ thuộc băng thông bộ nhớ, không tăng nhanh như CPU. Muốn số cụ thể thì đo trên máy của bạn.",
     },
     {
       t: "**Chi phí gián tiếp**: task mới bị cache miss, TLB miss tới khi ấm lại; bị dời sang core khác thì mất hết cache cũ.",
@@ -91,7 +91,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi vì sao nghìn thread làm chậm: nói 3 lớp (stack, switch trực tiếp, cache/TLB lạnh), cách đo, rồi giải pháp theo loại tải.",  ],
+    "Hỏi vì sao nghìn thread làm chậm: nói 3 lớp (stack, switch trực tiếp, cache/TLB lạnh), cách đo, rồi giải pháp theo loại tải.",
+  ],
   related: [],
   cards: [
     ["Vì sao chuyển process đắt hơn thread?", "Phải đổi bảng trang, nên TLB không dùng được và cache không chứa dữ liệu process mới."],

@@ -56,14 +56,6 @@ BK.topic({
       why: "Kẻ tấn công chèn CR, LF để giả bản ghi trong log dạng văn bản; OWASP khuyên định dạng có cấu trúc, làm sạch ký tự phân cách và giới hạn kích thước (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
     },
     {
-      t: "**Chống sửa và xoá**: gửi log ngay tới nơi ghi một chiều, phát hiện bản ghi bị sửa hoặc mất, cảnh báo khi log ngừng.",
-      why: "OWASP yêu cầu tamper detection, chuyển log sang phương tiện chỉ đọc sớm nhất có thể, ghi lại mọi truy cập log và phát hiện khi việc ghi log dừng (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Chuỗi băm chỉ có tác dụng khi hash mới nhất được neo ở nơi kẻ tấn công không ghi được; ai có quyền ghi cả kho thì tính lại được cả chuỗi.",
-    },
-    {
-      t: "**Tách quyền**: tài khoản ghi log chỉ được thêm, người đọc log là nhóm khác, truy cập log cũng bị ghi.",
-      why: "OWASP gợi ý tài khoản database riêng với quyền rất hạn chế để ghi log, tách phân vùng và giới hạn người đọc (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
-    },
-    {
       t: "**Thời gian lưu theo yêu cầu pháp lý và hợp đồng**, không quá ngắn và không giữ vô hạn.",
       why: "OWASP dặn không huỷ log trước hạn lưu và không giữ quá hạn; hạn do quy định pháp lý và hợp đồng quyết định (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
     },
@@ -83,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Gửi ngay sang kho ghi một chiều**; tài khoản ghi chỉ được thêm.",
-          why: "OWASP yêu cầu chuyển log sang phương tiện chỉ đọc sớm nhất có thể và ghi lại mọi truy cập log. Người đọc log là nhóm khác người ghi.",
+          why: "OWASP yêu cầu tamper detection, chuyển log sang phương tiện chỉ đọc sớm nhất có thể và ghi lại mọi truy cập log. OWASP cũng gợi ý tài khoản database riêng với quyền rất hạn chế để ghi log, tách phân vùng và giới hạn người đọc (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Người đọc log là nhóm khác người ghi.",
         },
         {
           t: "**Neo hash mới nhất** ở nơi kẻ tấn công không ghi được.",

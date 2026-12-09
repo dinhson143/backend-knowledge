@@ -41,8 +41,8 @@ BK.topic({
       why: "Một chuỗi có nhiều cách khớp với nhóm lặp; khi khớp thất bại, engine lùi và thử từng cách còn lại.",
     },
     {
-      t: "**ReDoS**: OWASP tính `^(a+)+$` trên 16 ký tự `a` kèm `X` có 65536 đường, mỗi `a` thêm làm số đường gấp đôi (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
-      why: "Input khớp xong ngay, nên lỗi chỉ lộ khi gặp input gần khớp; test thường không bắt được.",
+      t: "**ReDoS** (từ chối dịch vụ bằng regex): với `^(a+)+$`, mỗi ký tự `a` thêm vào input xấu làm số đường thử gấp đôi.",
+      why: "OWASP tính 16 ký tự `a` kèm `X` cho 65536 đường (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS). Input khớp thì xong ngay, nên lỗi chỉ lộ khi gặp input gần khớp; test thường không bắt được.",
     },
     {
       t: "**Atomic group** `(?>...)` và **possessive quantifier** `a++` (Python 3.11+) cấm lùi vào trong sau khi nhóm đã khớp (https://docs.python.org/3/library/re.html).",

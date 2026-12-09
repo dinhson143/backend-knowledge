@@ -102,7 +102,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Flame graph đứt đoạn: kiểm binary có frame pointer không, rồi đổi sang `perf record --call-graph dwarf`.",  ],
+    "Flame graph đứt đoạn: kiểm binary có frame pointer không, rồi đổi sang `perf record --call-graph dwarf`.",
+  ],
   cards: [
     ["Caller-saved khác callee-saved thế nào?", "Callee-saved thì hàm được gọi phải khôi phục trước khi trả về. Caller-saved thì callee được ghi đè; caller tự lưu nếu cần."],
     ["Vì sao bỏ frame pointer làm profiler khó dựng call stack?", "Không còn chuỗi `rbp` cũ nối các frame, nên profiler phải dùng bảng DWARF hoặc phần cứng như LBR để unwind."],

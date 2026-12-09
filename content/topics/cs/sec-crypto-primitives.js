@@ -5,7 +5,7 @@ BK.topic({
   title: "Hash, MAC, Encryption & Signature",
   goal: "Chọn đúng hash, HMAC, mã hoá hay chữ ký số cho từng việc",
   tldr: {
-    t: "Phân biệt bằng **ai giữ key (key)**. Hash không key, HMAC dùng key chung, encryption giấu nội dung, chữ ký dùng private key. Mật khẩu cần hash **chậm**.",
+    t: "Phân biệt bằng **ai giữ key**. Hash không key, HMAC dùng key chung, encryption giấu nội dung, chữ ký dùng private key. Mật khẩu cần hash **chậm**.",
     why: "Hash chỉ phát hiện thay đổi (https://csrc.nist.gov/pubs/fips/180-4/upd1/final); chữ ký còn xác thực người ký (https://csrc.nist.gov/pubs/fips/186-5/final). Dùng nhầm khối là lỗ hổng.",
   },
   story: {
@@ -47,24 +47,24 @@ BK.topic({
   },
   points: [
     {
-      t: "**Mật khẩu: hash chậm, có salt**: Argon2id ≥ 19 MiB, t=2, p=1; scrypt N=2¹⁷, r=8, p=1; bcrypt cost ≥ 10 (chỉ 72 byte); PBKDF2-HMAC-SHA256 600 000 vòng (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
-      why: "SHA-256 quá nhanh, kẻ có DB thử được rất nhiều lần. Tham số đổi theo thời gian, đọc lại cheat sheet khi chọn.",
+      t: "**Mật khẩu: hash chậm, có salt**: Argon2id, scrypt, bcrypt hoặc PBKDF2 với tham số OWASP khuyên.",
+      why: "SHA-256 quá nhanh, kẻ có DB thử được rất nhiều lần. Tham số OWASP: Argon2id ≥ 19 MiB, t=2, p=1; scrypt N=2¹⁷, r=8, p=1; bcrypt cost ≥ 10 (chỉ 72 byte); PBKDF2-HMAC-SHA256 600 000 vòng (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Tham số đổi theo thời gian, đọc lại cheat sheet khi chọn.",
     },
     {
-      t: "**So MAC bằng `hmac.compare_digest`**, không dùng `==` (https://docs.python.org/3/library/hmac.html).",
-      why: "`==` dừng ở byte khác đầu tiên, nên thời gian trả lời lộ tag (timing attack).",
+      t: "**So MAC bằng `hmac.compare_digest`**, không dùng `==`.",
+      why: "Hàm này so trong thời gian không phụ thuộc nội dung (https://docs.python.org/3/library/hmac.html). `==` dừng ở byte khác đầu tiên, nên thời gian trả lời lộ tag (timing attack).",
     },
     {
       t: "**MAC không chống replay**: ký kèm timestamp và id sự kiện, từ chối request cũ.",
       why: "MAC chỉ chứng minh ai tạo, không chứng minh tạo lúc nào. Code ký, kiểm và chống replay: xem Webhook: ký và kiểm ở phía nhận.",
     },
     {
-      t: "**JWT HS256 hay RS256**: HS256 thì mọi service kiểm đều **ký** được; RS256/ES256 thì chỉ auth server giữ private key (https://www.rfc-editor.org/rfc/rfc7518#section-3.1).",
-      why: "Nhiều service kiểm token thì dùng chữ ký, để một service bị chiếm không phát hành được token.",
+      t: "**JWT HS256 hay RS256**: HS256 thì mọi service kiểm đều **ký** được; RS256/ES256 thì chỉ auth server giữ private key.",
+      why: "Bảng thuật toán JWS ở https://www.rfc-editor.org/rfc/rfc7518#section-3.1. Nhiều service kiểm token thì dùng chữ ký, để một service bị chiếm không phát hành được token.",
     },
     {
-      t: "**Một key AES-GCM không lặp nonce**: lặp một lần có thể bị giả mạo. IV 96 bit ngẫu nhiên: mỗi key ≤ 2³² lần mã hoá (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf).",
-      why: "Nhiều instance tự đếm nonce có thể trùng. Envelope encryption: DEK mã hoá dữ liệu, KEK bọc DEK và phải lưu tách khỏi DEK (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).",
+      t: "**Một key AES-GCM không lặp nonce**: lặp một lần có thể bị giả mạo.",
+      why: "Với IV 96 bit ngẫu nhiên, mỗi key mã hoá tối đa 2³² lần (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf). Nhiều instance tự đếm nonce có thể trùng. Envelope encryption: DEK mã hoá dữ liệu, KEK bọc DEK và phải lưu tách khỏi DEK (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).",
     },
     {
       t: "**Ngẫu nhiên bảo mật dùng `secrets`**, không dùng `random`.",

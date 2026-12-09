@@ -51,15 +51,15 @@ BK.topic({
         },
         {
           t: "**Server trả response lớn** về source IP, tức về nạn nhân.",
-          why: "Hệ số là byte response chia byte request: DNS 28–54, NTP khoảng 557, Memcached tới 51.000 theo bảng của CISA.",
+          why: "Hệ số là byte response chia byte request. Theo bảng của CISA: DNS 28–54, SSDP khoảng 31, NTP khoảng 557, Memcached tới 51.000 (https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks).",
         },
         {
           t: "**Nhiều server cùng trả**, traffic gộp lại làm ngập đường mạng của nạn nhân.",
           why: "Mỗi server chỉ thấy vài request nhỏ, nhưng nạn nhân nhận tổng của tất cả. Phòng thủ phía nạn nhân: xem DDoS và WAF ở edge.",
         },
         {
-          t: "**Chặn ở server**: không trả response lớn cho request chưa xác thực.",
-          why: "RFC 8085 gọi đây là vector amplification (https://www.rfc-editor.org/rfc/rfc8085#section-6). QUIC chặn sẵn: chưa xác thực địa chỉ thì server chỉ gửi tối đa ba lần số byte đã nhận (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.1).",
+          t: "**Chặn ở server**: không trả response lớn cho request ngắn chưa xác thực, và giới hạn số request trả lời.",
+          why: "RFC 8085 gọi đây là vector amplification và khuyên xác thực trước khi trả lời (https://www.rfc-editor.org/rfc/rfc8085#section-6). QUIC chặn sẵn: chưa xác thực địa chỉ thì server chỉ gửi tối đa ba lần số byte đã nhận. Client phải độn datagram chứa gói Initial tới ít nhất 1200 byte payload, nên server đủ hạn mức trả handshake (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.1).",
         },
       ],
     },
@@ -102,27 +102,6 @@ BK.topic({
         {
           t: "**Bật checksum** — IPv4 cho phép tắt bằng giá trị 0, IPv6 bắt buộc có.",
           why: "Checksum 0 trên IPv4 nghĩa là bên gửi không tính (https://www.rfc-editor.org/rfc/rfc768). IPv6 không có checksum ở header IP nên dựa vào checksum UDP (https://www.rfc-editor.org/rfc/rfc8085#section-3.4).",
-        },
-      ],
-    },
-    {
-      title: "Amplification: UDP bị dùng để DDoS",
-      points: [
-        {
-          t: "**Giả source IP** — kẻ tấn công ghi IP nạn nhân làm nguồn, server trả lời dồn về nạn nhân.",
-          why: "UDP không có handshake nên server không kiểm được địa chỉ nguồn. Gửi qua nhiều server khuếch đại cùng lúc thì nạn nhân bị ngập traffic (https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks).",
-        },
-        {
-          t: "**Request nhỏ, response lớn** — hệ số khuếch đại băng thông của DNS là 28–54, Memcached tới 51.000.",
-          why: "Cùng bảng của CISA: NTP khoảng 557, SSDP khoảng 31 (https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks). Hệ số là tỉ lệ byte response trên byte request. Phía phòng thủ ở edge: xem DDoS và WAF ở edge.",
-        },
-        {
-          t: "**Service UDP của mình** — không trả response lớn cho request ngắn chưa xác thực, và giới hạn số request trả lời.",
-          why: "RFC 8085 gọi app trả response lớn cho request ngắn là vector amplification và khuyên xác thực trước khi trả lời (https://www.rfc-editor.org/rfc/rfc8085#section-6).",
-        },
-        {
-          t: "**QUIC chặn sẵn** — server chưa xác thực địa chỉ client chỉ gửi tối đa ba lần số byte đã nhận.",
-          why: "Client phải độn datagram chứa gói Initial tới ít nhất 1200 byte payload, nên server có đủ hạn mức để trả handshake (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.1).",
         },
       ],
     },

@@ -49,7 +49,7 @@ BK.topic({
       why: "`tcp_tw_reuse` chỉ dùng lại socket TIME_WAIT khi an toàn về giao thức, mặc định 2 (chỉ loopback); tài liệu dặn không đổi nếu không có chuyên gia khuyên (https://docs.kernel.org/networking/ip-sysctl.html).",
     },
     {
-      t: "**CLOSE_WAIT tăng mãi: bug app**: bên kia đã gửi FIN, kernel chờ app gọi `close()`.",
+      t: "**CLOSE_WAIT tăng mãi là bug app**: bên kia đã gửi FIN, kernel chờ app gọi `close()`.",
       why: "Nhận FIN mà chưa `close()` thì socket ở CLOSE_WAIT (https://www.rfc-editor.org/rfc/rfc9293#section-3.3.2). Exception bỏ qua `finally` hay response body không đọc hết làm socket nằm đó tới khi process chết.",
     },
     {
@@ -77,7 +77,7 @@ BK.topic({
           t: "Throughput tối đa ≈ **window / RTT**. Window 64 KB, RTT 100 ms: khoảng 640 KB/s, dù đường truyền 1 Gbps.",
           why: "Lấp đầy đường truyền cần window ≥ băng thông × RTT (bandwidth-delay product).",
         },
-        "Kết nối mới tốn **1 RTT handshake** (cộng 1 RTT TLS 1.3) rồi vài RTT slow start. Nên client nghiêm túc đều có connection pool.",
+        "Kết nối mới tốn **1 RTT handshake** (cộng 1 RTT TLS 1.3) rồi vài RTT slow start, nên client nghiêm túc đều dùng connection pool.",
       ],
     },
     {

@@ -7,7 +7,7 @@ BK.topic({
   goal: "Giải thích vì sao syscall đắt hơn gọi hàm thường",
   needs: ["os-process-lifecycle"],
   tldr: {
-    t: "**System call** (lời gọi hệ thống) là cửa duy nhất để app nhờ kernel đọc file. CPU phải vào **kernel mode** rồi quay lại, nên đắt hơn gọi hàm.",
+    t: "**System call** (lời gọi hệ thống) là cửa duy nhất để app nhờ kernel làm việc cần đặc quyền, như đọc file. CPU phải vào **kernel mode** rồi quay lại, nên đắt hơn gọi hàm.",
     why: "Code user mode không được chạm phần cứng hay bộ nhớ kernel. Syscall là giao diện nền giữa app và kernel Linux (https://man7.org/linux/man-pages/man2/syscalls.2.html).",
   },
   story: {

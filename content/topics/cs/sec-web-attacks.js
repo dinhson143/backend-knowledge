@@ -48,17 +48,17 @@ BK.topic({
       why: "Xác thực chỉ biết bạn là ai. Quyền trên object cụ thể phải kiểm ở mỗi lần đọc, ghi.",
     },
     {
-      t: "**XSS**: encode theo nơi dữ liệu rơi vào (HTML, attribute, JS, CSS, URL). Framework escape sẵn; lối thoát như `dangerouslySetInnerHTML` mở lại lỗ (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
-      why: "Encode sai ngữ cảnh vẫn chạy được script. User cần nhập HTML thì dùng sanitizer như DOMPurify. Xem XSS & Content Security Policy.",
+      t: "**XSS**: encode theo nơi dữ liệu rơi vào (HTML, attribute, JS, CSS, URL). Framework escape sẵn; lối thoát như `dangerouslySetInnerHTML` mở lại lỗ.",
+      why: "Quy tắc encode theo ngữ cảnh ở https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html. Encode sai ngữ cảnh vẫn chạy được script. User cần nhập HTML thì dùng sanitizer như DOMPurify. Xem XSS & Content Security Policy.",
     },
     "**CSP và cookie `HttpOnly`** chỉ là lớp phụ cho XSS: giảm thiệt hại, không sửa gốc (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
     {
-      t: "**SSRF**: ưu tiên allowlist; buộc dùng denylist thì chặn loopback, dải private, link-local gồm metadata `169.254.169.254` (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).",
-      why: "Allowlist tên miền không chặn được **DNS rebinding**. Resolve, kiểm IP, rồi kết nối đúng IP đã kiểm; tắt redirect tự động.",
+      t: "**SSRF**: ưu tiên allowlist; buộc dùng denylist thì chặn loopback, dải private, link-local gồm metadata `169.254.169.254`.",
+      why: "Nguồn: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html. Allowlist tên miền không chặn được **DNS rebinding**. Resolve, kiểm IP, rồi kết nối đúng IP đã kiểm; tắt redirect tự động.",
     },
     {
-      t: "**Deserialization**: `pickle.loads` có thể **chạy code tuỳ ý** khi unpickle. Dữ liệu từ ngoài dùng JSON; cần pickle thì ký bằng HMAC (https://docs.python.org/3/library/pickle.html).",
-      why: "Pickle lưu cả cách dựng lại object, gồm lời gọi hàm. JSON chỉ chứa dữ liệu nên không có đường chạy code.",
+      t: "**Deserialization**: `pickle.loads` có thể **chạy code tuỳ ý** khi unpickle. Dữ liệu từ ngoài dùng JSON; cần pickle thì ký bằng HMAC.",
+      why: "Cảnh báo này nằm ở https://docs.python.org/3/library/pickle.html. Pickle lưu cả cách dựng lại object, gồm lời gọi hàm. JSON chỉ chứa dữ liệu nên không có đường chạy code.",
     },
   ],
   sections: [

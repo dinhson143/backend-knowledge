@@ -52,24 +52,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Kubernetes dừng pod**: chạy `preStop` xong mới gửi TERM tới PID 1; hết grace (tính cả `preStop`) thì `SIGKILL`.",
-      why: "LB rút endpoint song song nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Dòng thời gian, `preStop` sleep, keep-alive và kết nối sống lâu: xem Graceful shutdown: drain traffic.",
-    },
-    {
-      t: "**Drain trong app**: báo chưa sẵn sàng, ngừng nhận việc mới, chờ việc dở với **deadline** < grace, đóng tài nguyên, exit 0.",
-      why: "Không deadline thì request treo giữ pod tới `SIGKILL`. Message dở sẽ được giao lại, nên handler phải idempotent. Thứ tự dừng worker, consumer: xem Graceful shutdown: worker & consumer.",
-    },
-    {
       t: "**PID 1 bỏ qua SIGTERM**: kernel chỉ giao cho init những signal **đã cài handler**.",
       why: "`SIGKILL` và `SIGSTOP` luôn được giao (https://man7.org/linux/man-pages/man7/pid_namespaces.7.html). App làm PID 1 mà không cài handler thì đứng nguyên tới khi bị `SIGKILL` lúc hết grace.",
     },
     {
       t: "**Ai là PID 1**: exec form `CMD [\"python\", \"app.py\"]` thì app là PID 1; shell form thì shell, và shell không chuyển signal.",
       why: "`docker run --init` đặt init nhỏ (tini) làm PID 1 để chuyển signal và dọn zombie (https://docs.docker.com/reference/cli/docker/container/run/).",
-    },
-    {
-      t: "**Handler tối giản**: chỉ gọi hàm async-signal-safe; an toàn nhất là đặt cờ.",
-      why: "Handler có thể ngắt giữa `malloc` rồi gọi `malloc` lần nữa, hỏng heap (https://man7.org/linux/man-pages/man7/signal-safety.7.html).",
     },
     {
       t: "**Python hoãn handler**: chỉ chạy ở main thread, sau lệnh bytecode hiện tại.",
@@ -83,7 +71,7 @@ BK.topic({
       points: [
         {
           t: "**Xoá pod**: kubelet chạy `preStop`, còn endpoint bị rút song song.",
-          why: "Rút endpoint và dừng container chạy song song, nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). `preStop` sleep vài giây là cách hay dùng để chờ LB cập nhật.",
+          why: "Rút endpoint và dừng container chạy song song, nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). `preStop` sleep vài giây là cách hay dùng để chờ LB cập nhật; keep-alive và kết nối sống lâu: xem Graceful shutdown: drain traffic.",
         },
         {
           t: "**`preStop` xong** thì kubelet gửi `SIGTERM` tới PID 1; handler chỉ đặt cờ.",
@@ -91,10 +79,10 @@ BK.topic({
         },
         {
           t: "**App ngừng nhận việc mới**, báo chưa sẵn sàng, chờ việc dở với deadline nhỏ hơn grace.",
-          why: "Không có deadline thì một request treo giữ pod tới `SIGKILL`, và bước đóng tài nguyên không kịp chạy. Message dở sẽ được giao lại, nên handler phải idempotent.",
+          why: "Không có deadline thì một request treo giữ pod tới `SIGKILL`, và bước đóng tài nguyên không kịp chạy. Message dở sẽ được giao lại, nên handler phải idempotent. Thứ tự dừng worker, consumer: xem Graceful shutdown: worker & consumer.",
         },
         {
-          t: "**Đóng tài nguyên** — DB pool, producer, log buffer — rồi thoát mã 0.",
+          t: "**Đóng tài nguyên** (DB pool, producer, log buffer) rồi thoát mã 0.",
           why: "Bỏ bước này thì mất log và message còn trong buffer. Thoát sớm hơn grace thì kubelet không phải chờ hết 30 giây.",
         },
         {
