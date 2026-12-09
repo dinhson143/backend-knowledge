@@ -753,6 +753,8 @@
     "content/sims/queue.js",
     "content/sims/redlock.js",
     "content/sims/zk-lock.js",
+    "content/sims/fence-source.js",
+    "content/sims/lock-clock-jump.js",
     "content/sims/seat.js",
     "content/sims/saga.js",
     "content/sims/outbox.js",
