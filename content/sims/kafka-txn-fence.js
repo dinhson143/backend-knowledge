@@ -14,13 +14,13 @@ BK.sim({
   h: 300,
   variants: [
     {
-      name: "Một transaction bình thường",
+      name: "Một transaction bình thường (transaction v1)",
       steps: [
         {
           note: "v1 `beginTransaction()`, đọc đơn #42 rồi `send()` hoá đơn vào `invoices`.",
           msgs: [["v1", "coord", "AddPartitions invoices-0"], ["v1", "out", "invoice#42 (txn mở)"]],
           set: { out: "invoice#42 · chưa commit" },
-          detail: "Record đã nằm trên partition nhưng consumer `read_committed` chỉ đọc tới last stable offset, tức trước transaction mở đầu tiên.",
+          detail: "Record đã nằm trên partition nhưng consumer `read_committed` chỉ đọc tới last stable offset, tức trước transaction mở đầu tiên. Với `transaction.version=2` (KIP-890, từ Kafka 4.0) và producer client từ 4.0, không còn request `AddPartitionsToTxn` riêng: broker tự thêm partition ở produce request đầu tiên (https://cwiki.apache.org/confluence/display/KAFKA/KIP-890%3A+Transactions+Server-Side+Defense).",
         },
         {
           note: "v1 `sendOffsetsToTransaction`: offset `orders` = 43 đi vào **cùng** transaction.",
@@ -38,7 +38,7 @@ BK.sim({
       ],
     },
     {
-      name: "Zombie bị fence",
+      name: "Zombie bị fence (transaction v1)",
       steps: [
         {
           note: "v1 mở transaction, gửi `invoice#50` rồi bị **GC pause** dài; group coi v1 đã chết.",
@@ -58,6 +58,7 @@ BK.sim({
           msgs: [["v2", "out", "invoice#50"], ["v2", "coord", "EndTxn commit · epoch 6"], ["out", "cons", "invoice#50", "ok"]],
           set: { out: "invoice#50 · committed (v2)", cons: "đọc invoice#50 một lần" },
           good: ["v2", "cons"],
+          detail: "Bản cổ điển giữ epoch 6 sau commit. Với `transaction.version=2` và producer client từ 4.0, coordinator tăng epoch ở mỗi commit/abort, nên sau bước này v2 mang epoch 7; v1 với epoch 5 vẫn bị chặn như dưới (https://kafka.apache.org/42/operations/transaction-protocol/).",
         },
         {
           note: "v1 tỉnh dậy, cố commit với **epoch 5**: coordinator trả `ProducerFencedException`.",

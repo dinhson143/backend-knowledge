@@ -58,7 +58,7 @@ BK.topic({
         },
         {
           t: "**Fencing theo epoch** — producer mới cùng `transactional.id` tăng epoch; producer epoch cũ bị từ chối.",
-          why: "KIP-98 mô tả việc tăng epoch khi khởi tạo để chặn thế hệ cũ của cùng `transactional.id` (https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging). Producer cũ nhận `ProducerFencedException`. Đây là fencing token như trong bài Distributed Lock: chỉ coordinator tăng epoch, và trạng thái của nó nằm trong transaction log được replicate (KIP-98).",
+          why: "KIP-98 mô tả việc tăng epoch khi khởi tạo để chặn thế hệ cũ của cùng `transactional.id` (https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging). Producer cũ nhận `ProducerFencedException`. Từ Kafka 4.0, khi server bật `transaction.version=2` (KIP-890) và producer client từ 4.0, epoch còn tăng ở mỗi lần commit/abort, không chỉ ở `initTransactions()` (https://kafka.apache.org/42/operations/transaction-protocol/). Đây là fencing token như trong bài Distributed Lock: chỉ coordinator tăng epoch, và trạng thái của nó nằm trong transaction log được replicate (KIP-98).",
         },
         {
           t: "**Fencing theo consumer group** — từ Kafka 2.5, truyền `groupMetadata` để coordinator chặn member cũ.",
