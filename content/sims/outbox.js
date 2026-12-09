@@ -65,7 +65,7 @@ BK.sim({
           detail: "Relay (ví dụ Debezium) dùng logical decoding và gửi lên topic theo `aggregatetype`. Key = `aggregateid` nên mọi event của đơn 42 vào cùng partition, giữ thứ tự.",
         },
         {
-          note: "Relay crash trước khi vị trí đọc được lưu → khởi động lại và **gửi lại** e1.",
+          note: "Relay crash trước khi lưu vị trí đọc, khởi động lại thì **gửi lại** e1.",
           msgs: [["cdc", "kafka", "OrderCreated e1 (lại)", "warn"]],
           set: { cdc: "slot lùi về LSN cũ" },
           detail: "Vị trí replication slot chỉ lưu bền ở checkpoint, và tài liệu PostgreSQL nói client phải tự xử lý trùng. Outbox đảm bảo **không mất**, không đảm bảo **không trùng**.",

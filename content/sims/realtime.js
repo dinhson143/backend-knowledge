@@ -11,7 +11,7 @@ BK.sim({
       name: "Short polling",
       steps: [
         {
-          note: "Cứ 2s hỏi một lần.",
+          note: "Browser hỏi server mỗi 2 giây.",
           msgs: [["client", "server", "GET /score"], ["server", "client", "204 không có gì", "warn"]],
           detail: "Browser nhận `204 No Content` vì chưa có bàn thắng. Request rỗng vẫn tốn header (500 byte tới vài KB), load balancer, auth, có khi cả query DB.",
         },
@@ -54,7 +54,7 @@ BK.sim({
       name: "WebSocket",
       steps: [
         {
-          note: "Handshake bằng HTTP Upgrade.",
+          note: "Client mở kết nối bằng handshake HTTP Upgrade.",
           msgs: [["client", "server", "GET /ws · Upgrade"], ["server", "client", "101 Switching", "ok"]],
           set: { client: "WS open", server: "WS open" },
           detail: "Server trả `101 Switching Protocols` và kết nối TCP **không còn là HTTP**. Từ đó hai bên gửi frame nhỏ (header 2–14 byte), không còn header HTTP mỗi lần.",

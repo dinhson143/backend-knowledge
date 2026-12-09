@@ -28,7 +28,7 @@ BK.sim({
           detail: "Phép tính chạy ngoài Redis. Khe hở GET–SET chỉ một round-trip, nhưng ở hàng nghìn request/giây thì va chạm xảy ra liên tục.",
         },
         {
-          note: "Cả hai ghi 11 → **mất một lượt tăng** (lost update).",
+          note: "Cả hai ghi 11, nên **mất một lượt tăng** (lost update).",
           msgs: [["a", "redis", "SET views 11"], ["b", "redis", "SET views 11", "err"]],
           set: { redis: "views = 11 ❌ (đúng là 12)" },
           bad: ["redis"],
@@ -72,7 +72,7 @@ BK.sim({
           note: "A tới trước tăng 9 lên 10 và qua, B tới sau thấy 10 ≥ 10 nên bị từ chối.",
           msgs: [["redis", "a", "allowed", "ok"], ["redis", "b", "denied", "err"]],
           set: { redis: "rl:u42 = 10" },
-          lesson: "Lua = atomic + một round-trip; dùng cho rate limiter, nhả lock, check-and-set.",
+          lesson: "Lua script chạy atomic trong một round-trip; dùng cho rate limiter, nhả lock, check-and-set.",
           detail: "Không có kẽ hở để cả hai cùng thấy 9; cùng kỹ thuật dùng để nhả lock an toàn (chỉ `DEL` nếu value đúng token của mình). Redis 7 có thêm **Functions** (`FUNCTION LOAD`, `FCALL`) để lưu script như thư viện.",
         },
       ],

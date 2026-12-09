@@ -28,13 +28,13 @@ BK.sim({
           detail: "Cả hai nhận `free · v=1` vì đọc thường không lấy lock. Nếu bước sau chỉ là `UPDATE … SET owner=?`, người ghi sau âm thầm đè người trước và cả hai cùng nhận vé.",
         },
         {
-          note: "Alice ghi trước: `UPDATE … SET v=2 WHERE v=1` → 1 row.",
+          note: "Alice ghi trước bằng `UPDATE … SET v=2 WHERE v=1` và cập nhật được 1 row.",
           msgs: [["api", "db", "UPDATE WHERE v=1 (Alice)"], ["db", "api", "1 row ✓", "ok"]],
           set: { db: "A1: Alice · v=2" },
           detail: "Điều kiện `v=1` khớp nên DB cập nhật **1 row** và tăng version lên 2. UPDATE vẫn khoá dòng tới hết transaction, nên hai UPDATE trên cùng dòng luôn chạy tuần tự.",
         },
         {
-          note: "Bob ghi `WHERE v=1` → **0 row** vì version đã là 2.",
+          note: "Bob ghi `WHERE v=1` nhưng cập nhật **0 row** vì version đã là 2.",
           msgs: [["api", "db", "UPDATE WHERE v=1 (Bob)"], ["db", "api", "0 rows", "err"]],
           detail: "Không có lỗi SQL nên API phải **kiểm tra số row bị ảnh hưởng**; quên kiểm tra thì Bob nhận vé ảo. Đó là Read Committed (mặc định PostgreSQL); ở Repeatable Read, PostgreSQL báo `could not serialize access due to concurrent update` thay vì 0 row (https://www.postgresql.org/docs/current/transaction-iso.html).",
         },
@@ -62,13 +62,13 @@ BK.sim({
           detail: "`FOR UPDATE` đặt **row lock độc quyền** lên A1 tới khi transaction kết thúc. Không ai đổi được ghế trong lúc Alice xử lý.",
         },
         {
-          note: "Bob cũng `FOR UPDATE` → bị **block**, phải chờ.",
+          note: "Bob cũng `FOR UPDATE` nên bị **block** và phải chờ.",
           msgs: [["api", "db", "FOR UPDATE (Bob)", "warn"]],
           set: { bob: "⏳ chờ lock" },
           detail: "Bob giữ nguyên connection DB và thread API trong lúc chờ; Alice giữ lock lâu (ví dụ gọi payment trong transaction) thì cả hàng phía sau chờ theo. MySQL chờ tới `innodb_lock_wait_timeout` mặc định 50s (https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html), PostgreSQL mặc định `lock_timeout = 0` là chờ mãi (https://www.postgresql.org/docs/current/runtime-config-client.html).",
         },
         {
-          note: "Alice UPDATE và COMMIT → nhả lock.",
+          note: "Alice UPDATE rồi COMMIT, lock được nhả.",
           msgs: [["api", "db", "UPDATE; COMMIT"], ["api", "alice", "200 Booked", "ok"]],
           set: { db: "A1: Alice", alice: "✓ có ghế" },
           detail: "Commit nhả lock, API trả `200 Booked` cho Alice.",

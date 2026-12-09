@@ -17,7 +17,7 @@ BK.sim({
         {
           note: "Bình thường: mọi request đọc từ cache.",
           msgs: [["clients", "app", "GET /feed"], ["app", "cache", "GET feed:hot"], ["cache", "app", "HIT", "ok"]],
-          detail: "Cache trả 50k req/s trong vài trăm micro-giây nên DB chỉ ở CPU 20%. DB **không được dimension** cho tải đọc thật, nó dựa hoàn toàn vào cache.",
+          detail: "Cache trả 50k req/s trong vài trăm micro-giây nên DB chỉ ở CPU 20%. DB **không được tính cỡ** cho tải đọc thật mà dựa hoàn toàn vào cache.",
         },
         {
           note: "TTL hết hạn đúng giờ cao điểm.",

@@ -243,7 +243,7 @@ BK.sim({
             },
           ],
           run: { ok: true, out: "3 passed" },
-          note: "Hypothesis lưu ví dụ từng làm hỏng và chạy lại đầu tiên ở lần sau nên bug không lặng lẽ quay lại, cái giá là property khó nghĩ hơn ví dụ và test chạy lâu hơn.",
+          note: "Hypothesis chạy lại ví dụ từng làm hỏng trước tiên ở lần sau nên bug không lặng lẽ quay lại; đổi lại property khó nghĩ hơn ví dụ và test chạy lâu hơn.",
         },
       ],
     },

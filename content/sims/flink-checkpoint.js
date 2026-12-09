@@ -3,7 +3,7 @@ BK.sim({
   title: "Flink checkpoint: barrier, chụp state, commit sink, khôi phục khi lỗi",
   topics: ["apache-flink"],
   scenario: "Job đếm click theo user đọc Kafka và ghi kết quả ra Kafka; TaskManager chết giữa hai checkpoint, xem kết quả có bị đếm trùng không.",
-  context: "JobManager kích hoạt checkpoint; source chèn **barrier** vào luồng cùng offset hiện tại; barrier không vượt record, nên operator chụp state khi barrier tới thì bản chụp khớp đúng một vị trí đọc. Sink ghi trong giao dịch Kafka và chỉ commit khi checkpoint xong (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
+  context: "JobManager kích hoạt checkpoint, source chèn **barrier** vào luồng kèm offset hiện tại. Barrier không vượt record, nên operator chụp state khi barrier tới thì bản chụp khớp đúng một vị trí đọc. Sink ghi trong giao dịch Kafka và chỉ commit khi checkpoint xong (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
   nodes: [
     { id: "jm", x: 400, y: 50, label: "JobManager", w: 150, s: "checkpoint: —" },
     { id: "src", x: 120, y: 170, label: "Source", s: "Kafka offset 100" },

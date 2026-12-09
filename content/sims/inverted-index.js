@@ -31,7 +31,7 @@ BK.sim({
       detail: "Mỗi term ghi kèm ID document, posting list **sắp xếp theo doc ID** nên AND nhiều term chỉ là trộn hai danh sách đã sort. Index thật còn lưu tần suất và vị trí term để chấm điểm (BM25) và tìm theo cụm từ.",
     },
     {
-      note: "Search `running` → stem thành `run` → tra index một lần → doc1, doc2, không quét toàn bộ.",
+      note: "Search `running`: query được stem thành `run` rồi tra index một lần, ra doc1 và doc2 mà không quét toàn bộ.",
       msgs: [["stem", "idx", "lookup run"], ["idx", "stem", "[doc1, doc2]", "ok"]],
       good: ["idx"],
       lesson: "Inverted index biến full-text search thành phép tra từ điển term (term dictionary).",

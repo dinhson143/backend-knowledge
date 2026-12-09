@@ -26,19 +26,19 @@ BK.sim({
           detail: "Kubernetes không sửa pod cũ mà thay bằng pod mới, tên mới, IP mới (https://kubernetes.io/docs/concepts/workloads/pods/). Kubelet gửi `SIGTERM`, chờ grace period rồi dọn.",
         },
         {
-          note: "EndpointSlice controller thấy pod không còn → rút `web-c` khỏi Service.",
+          note: "EndpointSlice controller thấy pod không còn nên rút `web-c` khỏi Service.",
           msgs: [["api", "svc", "bỏ endpoint c", "warn"]],
           set: { svc: "endpoint: a, b" },
           detail: "Controller quét pod khớp selector và cập nhật EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/). kube-proxy đọc EndpointSlice nên traffic mới không còn tới `web-c`.",
         },
         {
-          note: "ReplicaSet controller so: muốn 3, đang có 2 → tạo object pod mới `web-d` (chưa có node).",
+          note: "ReplicaSet controller thấy muốn 3 mà đang có 2 nên tạo object pod mới `web-d` (chưa có node).",
           msgs: [["api", "rs", "watch: 2/3"], ["rs", "api", "tạo pod web-d", "ok"]],
           set: { api: "web: muốn 3 · có 3 (web-d Pending)" },
           detail: "Controller không chạy container nào, chỉ ghi object Pod mới với `nodeName` trống. Toàn bộ \"tự chữa lành\" là vòng lặp so số pod khớp selector với `replicas`.",
         },
         {
-          note: "Scheduler thấy pod chưa có node → chọn Node 2 (đủ CPU/RAM theo `requests`) và ghi `nodeName`.",
+          note: "Scheduler thấy pod chưa có node nên chọn Node 2 (đủ CPU/RAM theo `requests`) và ghi `nodeName`.",
           msgs: [["api", "sch", "pod Pending"], ["sch", "api", "bind web-d → Node 2", "ok"]],
           detail: "Scheduler lọc node theo `requests`, nodeSelector, taint (https://kubernetes.io/docs/concepts/overview/components/). Không node nào hợp thì pod nằm `Pending`.",
         },
@@ -69,7 +69,7 @@ BK.sim({
           detail: "Pod vẫn chạy bình thường. Kubernetes nối mọi thứ bằng **label selector**, không bằng tên, nên đổi label là đổi chủ của pod.",
         },
         {
-          note: "ReplicaSet đếm pod khớp `app=web`: chỉ còn 2 → tạo pod mới.",
+          note: "ReplicaSet đếm pod khớp `app=web`: chỉ còn 2 nên tạo pod mới.",
           msgs: [["api", "rs", "watch: 2/3"], ["rs", "api", "tạo pod web-d", "ok"]],
           set: { api: "web: muốn 3 · có 2 khớp selector" },
           detail: "ReplicaSet đếm pod khớp selector, không nhớ theo tên. `web-c` không còn khớp nên bị coi như không tồn tại.",
