@@ -132,7 +132,7 @@ BK.topic({
     },
     {
       t: "Job hằng ngày nên đặt ngoài giờ chuyển DST của zone đó, và chịu được chạy trùng hoặc bị bỏ.",
-      why: "Giờ chuyển khác nhau theo zone. Ví dụ ở `America/Los_Angeles`, giờ nhảy từ 01:59 lên 03:00 vào mùa xuân và lùi từ 02:59 về 02:00 vào mùa thu (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html). Đồng hồ máy và thứ tự sự kiện giữa nhiều máy: xem Clocks & Event Ordering.",
+      why: "Giờ chuyển khác nhau theo zone. Ví dụ ở Mỹ, gồm `America/Los_Angeles`, mùa xuân lúc 02:00 đồng hồ nhảy lên 03:00 (02:00–02:59 không tồn tại), mùa thu lúc 02:00 lùi về 01:00 (01:00–01:59 lặp hai lần) (https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst). EventBridge Scheduler bỏ lượt rơi vào giờ không tồn tại và chỉ chạy một lần ở giờ lặp (https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html). Đồng hồ máy và thứ tự sự kiện giữa nhiều máy: xem Clocks & Event Ordering.",
     },
   ],
   cards: [

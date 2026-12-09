@@ -90,7 +90,7 @@ BK.topic({
         },
         {
           t: "**Mount lại** trên carrier nào đang rảnh và chạy tiếp từ chỗ dừng.",
-          why: "Carrier lần này có thể khác lần trước, nên `ThreadLocal` gắn với carrier không dùng để giữ trạng thái của virtual thread được. Stack chép từ heap về nên code thấy như chưa từng dừng.",
+          why: "Carrier lần này có thể khác lần trước nhưng code không thấy: `Thread.currentThread()` luôn trả về chính virtual thread, và `ThreadLocal` của virtual thread đi theo nó, tách khỏi `ThreadLocal` của carrier (https://openjdk.org/jeps/444). Stack chép từ heap về nên code thấy như chưa từng dừng.",
         },
       ],
     },
