@@ -130,7 +130,7 @@ BK.topic({
       points: [
         {
           t: "**On-demand** tính theo request, không cần đoán tải. **Provisioned** đặt RCU/WCU trước, có auto scaling; đổi sang on-demand tối đa 4 lần/24 giờ.",
-          why: "Giới hạn đổi mode: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html. Cả hai mode vẫn chịu trần mỗi partition, nên chọn mode không thay được chọn key đúng.",
+          why: "Chiều ngược lại, on-demand về provisioned, đổi lúc nào cũng được (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/switching.capacitymode.html). Cả hai mode vẫn chịu trần mỗi partition, nên chọn mode không thay được chọn key đúng.",
         },
         {
           t: "**Transaction** (`TransactWriteItems`) gom tối đa 100 item khác nhau, tổng 4 MB, trong một region, all-or-nothing.",

@@ -20,13 +20,13 @@ BK.sim({
       note: "API ký **presigned URL** (multipart, hết hạn 15 phút) và lưu bản ghi PENDING.",
       msgs: [["api", "db", "INSERT PENDING"], ["api", "client", "presigned URLs ×3", "ok"]],
       set: { db: "video#9 PENDING" },
-      detail: "API gọi `CreateMultipartUpload` lấy `uploadId`, ký **3 presigned URL** cho `UploadPart` từng part và ghi `video#9 PENDING` để sau này dọn upload dở. URL lộ thì kẻ khác chỉ upload được đúng part đó trong 15 phút; thực tế part 50–100MB nên file 2GB cần vài chục URL, sim rút còn 3.",
+      detail: "API gọi `CreateMultipartUpload` lấy `uploadId`, ký **3 presigned URL** cho `UploadPart` từng part và ghi `video#9 PENDING` để sau này dọn upload dở. URL lộ thì kẻ khác chỉ upload được đúng part đó trong 15 phút; S3 cho mỗi part 5 MiB–5 GiB, tối đa 10.000 part (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html). Chia part 100MB thì file 2GB cần khoảng 20 URL; sim rút còn 3 part cho dễ nhìn.",
     },
     {
       note: "Client upload **song song** từng chunk thẳng lên S3.",
       msgs: [{ par: [["client", "s3", "part 1"], ["client", "s3", "part 2"], ["client", "s3", "part 3"]] }],
       set: { s3: "2/3 parts" },
-      detail: "Mỗi part khoảng 680MB, upload song song tận dụng hết băng thông client và trả về một `ETag` để ghép file cuối cùng. Trạng thái `2/3 parts`: part 1 và 3 xong, part 2 còn dở.",
+      detail: "Sim chia 2GB thành 3 part, mỗi part khoảng 680MB (vẫn dưới trần 5 GiB). Các part upload song song tận dụng hết băng thông client và trả về một `ETag` để ghép file cuối cùng. Trạng thái `2/3 parts`: part 1 và 3 xong, part 2 còn dở.",
     },
     {
       note: "Một chunk lỗi thì chỉ upload lại chunk đó.",
