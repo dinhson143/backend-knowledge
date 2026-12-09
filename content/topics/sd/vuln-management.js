@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Khắc phục** — vá, giảm thiểu bằng cấu hình hoặc cô lập, hoặc gỡ thành phần lỗi.",
-          why: "CISA BOD 26-04 định nghĩa remediation là loại bỏ lỗ hổng bằng vá, ngừng hệ thống hoặc hành động khác, không chỉ có vá (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk). Vá cả fleet bằng image mới: xem Patch OS & Node Image cho fleet.",
+          why: "Mục tiêu là lỗ hổng hết khai thác được trên asset, nên ngừng hoặc cô lập hệ thống cũng là khắc phục, không chỉ có vá. Vá cả fleet bằng image mới: xem Patch OS & Node Image cho fleet.",
         },
         {
           t: "**Xác minh rồi mới đóng** — quét lại hoặc kiểm version đang chạy, không đóng theo lời báo của ticket.",
@@ -55,15 +55,15 @@ BK.topic({
         rows: [
           {
             cells: ["Mức nào hạn bao lâu", "Bảng hạn theo mức, mức tính từ cả mức nặng lẫn bằng chứng khai thác."],
-            why: "Không có con số chuẩn chung; BOD 26-04 là ví dụ cho cơ quan liên bang Mỹ. Nó xếp hạn theo bốn yếu tố: asset có phơi ra công khai không, CVE có trong KEV không. Hai yếu tố còn lại: khai thác tự động hoá được không, kẻ tấn công chiếm một phần hay toàn bộ asset (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk).",
+            why: "Không có con số chuẩn chung; CISA BOD 26-04 (10/6/2026) là ví dụ cho cơ quan liên bang Mỹ. Nó xếp hạn theo bốn yếu tố: asset có phơi ra công khai không, lỗ hổng có trong KEV không. Hai yếu tố còn lại: khai thác tự động hoá được không, tác động kỹ thuật sau khi khai thác (https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a).",
           },
           {
             cells: ["Hạn gấp nhất", "Vài ngày cho lỗi đang bị khai thác trên asset phơi ra Internet."],
-            why: "Mức gấp nhất của BOD 26-04 là khắc phục trong ba ngày và làm forensic triage; mức thấp nhất là sửa ở lần nâng cấp lớn hoặc rebuild kế tiếp (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk). BOD 22-01 với hạn cố định cho mọi mục KEV đã bị thu hồi.",
+            why: "BOD 26-04 đặt hạn khắc phục theo tổ hợp bốn yếu tố và cho hoãn lỗ hổng rủi ro thấp. Bản tin CISA ghi nó hài hoà lại BOD 19-02 và BOD 22-01 (https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a).",
           },
           {
             cells: ["Đồng hồ chạy từ lúc nào", "Từ lúc lỗ hổng được biết, không phải lúc ticket được nhận."],
-            why: "BOD 26-04 tính hạn từ lúc CISA thêm lỗ hổng vào KEV hoặc lúc cơ quan phát hiện nó trên asset, mốc nào tới trước (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk).",
+            why: "Suy luận: tính từ lúc ticket được nhận thì thời gian chờ triage không bị đếm, nên hạn trên giấy dài hơn thời gian asset thật sự bị phơi ra.",
           },
           {
             cells: ["Khi nào đổi hạn", "Rút ngắn hạn ngay khi lỗ hổng vào KEV hoặc asset bị phơi ra."],

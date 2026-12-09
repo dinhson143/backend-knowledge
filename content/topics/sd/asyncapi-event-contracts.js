@@ -104,8 +104,8 @@ BK.topic({
           why: "Trang migration ghi hai từ đó luôn gây nhầm lẫn, nên thay bằng trường `action`. Key của channel cũng không còn là path; path chuyển sang `address` (https://www.asyncapi.com/docs/migration/migrating-to-v3).",
         },
         {
-          t: "**Schema không phải JSON** như Protobuf phải nhúng dạng chuỗi.",
-          why: "Mọi bản hiện thực phải hỗ trợ Schema Object của AsyncAPI và JSON Schema Draft 07; Avro, OpenAPI Schema, RAML, Protobuf chỉ được khuyến nghị (https://www.asyncapi.com/docs/reference/specification/v3.0.0).",
+          t: "**Schema không dựa trên JSON** như Protobuf, XSD phải nhúng inline dạng chuỗi.",
+          why: "Multi Format Schema Object của bản 3.0 bắt buộc vậy. Mọi bản hiện thực phải hỗ trợ Schema Object của AsyncAPI và JSON Schema Draft 07; Avro, OpenAPI Schema, RAML, Protobuf chỉ được khuyến nghị (https://www.asyncapi.com/docs/reference/specification/v3.0.0).",
         },
         {
           t: "**`headers` của message chỉ chứa header ứng dụng**, không mô tả header của giao thức.",

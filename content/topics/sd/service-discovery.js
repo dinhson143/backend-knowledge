@@ -55,7 +55,7 @@ BK.topic({
     },
     {
       t: "**Kubernetes có sẵn discovery** — EndpointSlice là registry, Service có **ClusterIP** và tên DNS, kube-proxy chuyển gói tới pod.",
-      why: "Tên DNS dạng `my-svc.my-namespace.svc.cluster.local`. Mode `iptables` chọn backend ngẫu nhiên khi kết nối; nó là mặc định trên Linux ở 1.37, và docs nói một bản sau sẽ đổi sang `nftables` nhưng chưa nêu bản nào. Pod chưa ready bị rút khỏi EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/).",
+      why: "Tên DNS dạng `my-svc.my-namespace.svc.cluster.local`. Mode `iptables` chọn backend ngẫu nhiên khi kết nối; nó là mặc định trên Linux ở 1.37, và docs nói một bản sau sẽ đổi sang `nftables` nhưng chưa nêu bản nào (https://kubernetes.io/docs/reference/networking/virtual-ips/). Pod chưa ready bị rút khỏi EndpointSlice (https://kubernetes.io/docs/concepts/services-networking/service/).",
     },
     {
       t: "**Tên DNS ngắn** — chỉ tìm trong namespace của pod gọi; khác namespace thì phải thêm tên namespace.",
