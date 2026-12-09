@@ -82,7 +82,7 @@ BK.topic({
         },
         {
           t: "**Xem lại khi đổi** — chuyển collaboration sang X-as-a-Service khi interface đã ổn định.",
-          why: "Để collaboration kéo dài thì hai team giao tiếp dày, và theo Conway, code hai bên dễ dính lại.",
+          why: "Nếu để collaboration kéo dài, hai team phải giao tiếp dày đặc, và theo Conway's Law code của hai bên sẽ dần dính vào nhau.",
         },
       ],
     },

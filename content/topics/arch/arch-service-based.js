@@ -7,7 +7,7 @@ BK.topic({
   needs: ["system-architecture", "modular-monolith"],
   tldr: {
     t: "**Service-based architecture**: chia hệ thống thành vài **domain service** thô, deploy riêng, thường dùng chung một database. Mỗi service làm trọn một quy trình nghiệp vụ và **không gọi service khác**.",
-    why: "Mark Richards gọi service-based là một dạng lai của microservices (https://www.developertoarchitect.com/lessons/lesson163.html; chương 13 sách Fundamentals of Software Architecture: https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ch13.html). Bài giảng University of Queensland: mỗi business domain deploy thành một service, UI gọi các domain service (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+    why: "Mark Richards gọi service-based là một dạng lai của microservices (https://www.developertoarchitect.com/lessons/lesson163.html); chi tiết nằm ở chương 13 sách Fundamentals of Software Architecture (https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ch13.html). Bài giảng của University of Queensland mô tả: mỗi business domain được deploy thành một service, và UI gọi các domain service này (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
   },
   story: {
     problem: "Monolith deploy chung đã chật, nhưng tách microservices thì phải tách dữ liệu, viết saga và dựng observability cùng lúc.",
@@ -95,7 +95,7 @@ BK.topic({
         },
         {
           t: "**Một quy trình nằm trọn trong một service**, kể cả transaction của nó.",
-          why: "Quy trình cắt ngang hai service thì hai service phải gọi nhau hoặc phối hợp transaction: ranh giới domain đã sai. Xem Service Decomposition.",
+          why: "Nếu một quy trình cắt ngang hai service, hai service đó buộc phải gọi nhau hoặc phối hợp transaction. Đó là dấu hiệu ranh giới domain đã vẽ sai và cần vẽ lại; xem Service Decomposition.",
         },
         {
           t: "**Bảng dùng chung tối thiểu**; bảng chỉ một service dùng thì thuộc riêng service đó.",
