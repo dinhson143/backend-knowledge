@@ -141,7 +141,7 @@ BK.problem({
             note: "Trình duyệt tự nối lại, có thể vào gateway khác, và gửi header `Last-Event-ID`.",
             msgs: [["viewer", "gw", "GET stream, Last-Event-ID: 1733-5"]],
             bad: ["viewer"],
-            detail: "EventSource tự reconnect và gửi id event cuối đã nhận. Client chờ ngẫu nhiên trước khi nối lại để gateway chết không gây reconnect storm.",
+            detail: "EventSource tự reconnect và gửi id event cuối đã nhận. Server đặt trường `retry` khác nhau cho từng kết nối, nên gateway chết không làm mọi client nối lại cùng lúc.",
           },
           {
             note: "Gateway đọc Redis Stream từ id cuối và gửi bù phần lỡ trước khi đẩy tiếp lô mới.",

@@ -24,29 +24,25 @@ BK.topic({
     {
       title: "Chạy một lệnh: bốn lời gọi nối tiếp",
       intro: "Cha `fork()` ra con, con `execve()` chương trình mới rồi `exit()`, cha `waitpid()` để nhận exit status.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Lời gọi", "Làm gì", "Trả về"],
-        rows: [
-          {
-            cells: ["`fork()`", "Tạo con là bản sao của cha.", "Cha nhận PID con, con nhận 0, lỗi là -1."],
-            why: "Copy-on-write nên chỉ chép page table chứ không chép RAM (https://man7.org/linux/man-pages/man2/fork.2.html). Giá trị trả về là cách duy nhất để mỗi bên biết mình là cha hay con.",
-          },
-          {
-            cells: ["`execve(path, argv, envp)`", "Thay chương trình đang chạy bằng chương trình mới.", "Thành công thì **không trả về**; lỗi là -1."],
-            why: "PID giữ nguyên, fd vẫn mở trừ khi có `FD_CLOEXEC` (https://man7.org/linux/man-pages/man2/execve.2.html). Nhờ fd sống qua `exec` mà shell redirect được.",
-          },
-          {
-            cells: ["`exit(code)`", "Đóng fd, trả bộ nhớ, gửi `SIGCHLD` cho cha.", "Không trả về."],
-            why: "Process chuyển sang zombie: bản ghi còn lại chỉ giữ exit status và một PID. Zombie gần như không tốn RAM, nhưng hết PID thì không tạo được process mới.",
-          },
-          {
-            cells: ["`waitpid(pid, &status, flags)`", "Đọc exit status của con và xoá zombie.", "PID con; `WNOHANG` mà con chưa xong thì 0."],
-            why: "Đây là lời gọi duy nhất xoá được zombie (https://man7.org/linux/man-pages/man2/wait.2.html). Cha không gọi thì bản ghi zombie còn mãi, tới khi cha chết và init dọn thay.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**`fork()`** — tạo con là bản sao của cha. Cha nhận PID con, con nhận 0, lỗi thì trả -1.",
+          why: "Copy-on-write nên chỉ chép page table chứ không chép RAM (https://man7.org/linux/man-pages/man2/fork.2.html). Giá trị trả về là cách duy nhất để mỗi bên biết mình là cha hay con.",
+        },
+        {
+          t: "**`execve(path, argv, envp)`** — thay chương trình đang chạy bằng chương trình mới. Thành công thì **không trả về**, lỗi thì trả -1.",
+          why: "PID giữ nguyên, fd vẫn mở trừ khi có `FD_CLOEXEC` (https://man7.org/linux/man-pages/man2/execve.2.html). Nhờ fd sống qua `exec` mà shell redirect được.",
+        },
+        {
+          t: "**`exit(code)`** — đóng fd, trả bộ nhớ và gửi `SIGCHLD` cho cha; lời gọi này không trả về.",
+          why: "Process chuyển sang zombie: bản ghi còn lại chỉ giữ exit status và một PID. Zombie gần như không tốn RAM, nhưng hết PID thì không tạo được process mới.",
+        },
+        {
+          t: "**`waitpid(pid, &status, flags)`** — đọc exit status của con và xoá zombie. Trả về PID con; có `WNOHANG` mà con chưa xong thì trả 0.",
+          why: "Đây là lời gọi duy nhất xoá được zombie (https://man7.org/linux/man-pages/man2/wait.2.html). Cha không gọi thì bản ghi zombie còn mãi, tới khi cha chết và init dọn thay.",
+        },
+      ],
     },
     {
       title: "Trạng thái, zombie, container và bẫy",

@@ -206,7 +206,7 @@ BK.problem({
       good: "Index (product_id, threshold), truy vấn khi giá đổi.",
       great: "Sự kiện theo partition product_id, trạng thái armed/fired, idempotency key cho mỗi thông báo.",
       why: {
-        bad: "175 thay đổi/s nhân 100 triệu subscription là quét không thể chạy. Kể cả chạy theo lô mỗi giờ, phần lớn công việc là so ngưỡng của sản phẩm không đổi giá.",
+        bad: "175 thay đổi/s, mỗi lần duyệt 100 triệu subscription, là 17,5 tỉ phép so mỗi giây. Kể cả chạy theo lô mỗi giờ, phần lớn công việc là so ngưỡng của sản phẩm không đổi giá.",
         good: "Range scan trên index nhiều cột trả đúng các ngưỡng ≥ giá mới (https://www.postgresql.org/docs/current/indexes-multicolumn.html). Thiếu trạng thái thì giá dao động quanh ngưỡng gửi thông báo mỗi lần giảm.",
         great: "Sự kiện cùng key product_id vào cùng partition và được đọc đúng thứ tự ghi, nên hai lần đổi giá của một sản phẩm không bị xử lý đảo (https://kafka.apache.org/44/getting-started/introduction/). Subscription chuyển fired khi gửi và chỉ armed lại khi giá lên trên ngưỡng. Khoá (subscription_id, price_event_id) làm retry không gửi hai lần.",
       },

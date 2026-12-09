@@ -23,7 +23,7 @@ BK.problem({
     },
     {
       t: "Chịu đỉnh nộp bài cuối contest; verdict trong vài giây ở p95",
-      why: "Thí sinh dồn nộp ở những phút cuối nên tải đỉnh gấp nhiều lần trung bình. Hàng đợi hấp thụ đỉnh, worker tự scale theo độ sâu hàng đợi.",
+      why: "Thí sinh dồn nộp ở những phút cuối nên tải đỉnh gấp nhiều lần trung bình. Hàng đợi hấp thụ đỉnh, worker tự scale theo độ sâu hàng đợi và tuổi job cũ nhất.",
     },
     {
       t: "Không mất submission; chấm lại không làm sai bảng xếp hạng",
@@ -168,7 +168,7 @@ BK.problem({
               ["q", "worker", "job s-43 (lần 2)", "warn"],
               ["worker", "db", "s-43 WA nếu chưa DONE", "ok"],
             ],
-            set: { worker: "💥 → mới", db: "s-43 WA" },
+            set: { worker: "worker mới", db: "s-43 WA" },
             bad: ["worker"],
             lesson: "Giao lại là bình thường; ghi verdict có điều kiện nên chấm hai lần vẫn chỉ tính một.",
             detail: "Job quá số lần giao tối đa thì vào DLQ và submission báo lỗi hệ thống để thí sinh nộp lại, thay vì kẹt RUNNING mãi.",

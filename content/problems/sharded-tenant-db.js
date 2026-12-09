@@ -172,7 +172,7 @@ BK.problem({
       why: {
         bad: "Dừng cả hệ thống vì một tenant làm hỏng cô lập: mọi tenant khác cũng mất dịch vụ.",
         good: "Cách này đúng hướng nhưng dữ liệu ghi giữa lúc copy và lúc đổi registry bị mất nếu không chặn ghi.",
-        great: "Logical replication của PostgreSQL theo dõi thay đổi liên tục (https://www.postgresql.org/docs/current/logical-replication.html). Chặn ghi của riêng tenant đó vài giây, đợi bắt kịp, đổi registry, các pod tự lấy ánh xạ mới khi cache hết hạn hoặc bị xoá.",
+        great: "Logical replication của PostgreSQL theo dõi thay đổi liên tục (https://www.postgresql.org/docs/current/logical-replication.html). Chặn ghi của riêng tenant đó vài giây, đợi bắt kịp, đổi registry, các pod tự lấy ánh xạ mới khi cache hết hạn hoặc bị xoá. Shard cũ giữ chặn ghi của tenant tới khi mọi cache đã đổi, để pod còn ánh xạ cũ không ghi nhầm chỗ.",
       },
     },
     {
@@ -193,7 +193,7 @@ BK.problem({
       great: "So LSN của lần ghi với LSN replica đã replay, thiếu thì về primary.",
       why: {
         bad: "Replication bất đồng bộ nên replica có thể chậm; người vừa ghi thấy dữ liệu cũ và ghi lại.",
-        good: "Hiệu quả nhưng đoán độ trễ: cửa sổ ngắn thì vẫn đọc cũ khi replica chậm, dài thì đẩy tải về primary.",
+        good: "Đơn giản nhưng dựa vào đoán độ trễ: cửa sổ ngắn thì vẫn đọc cũ khi replica chậm, dài thì đẩy tải về primary.",
         great: "So mốc chính xác thay vì thời gian: `pg_current_wal_lsn()` sau commit và `pg_last_wal_replay_lsn()` trên replica (https://www.postgresql.org/docs/current/functions-admin.html). Người khác chấp nhận eventual consistency.",
       },
     },
@@ -206,7 +206,7 @@ BK.problem({
       points: [
         {
           t: "**Registry** tenant → shard, tra qua cache trong RAM.",
-          why: "Cache miss thì tra registry và tạo pool cho shard tại chỗ nên thêm shard không cần restart. Đổi lại một lần tra và một điểm phụ thuộc, bù bằng cache và fallback.",
+          why: "Cache miss thì tra registry và tạo pool cho shard tại chỗ nên thêm shard không cần restart. Đổi lại mỗi cache miss tốn một lần tra và registry thành một điểm phụ thuộc, bù bằng cache và fallback.",
         },
         "Định danh duy nhất: **claim ở directory** trước khi ghi shard.",
         "Đọc ghi đều vào primary của shard.",

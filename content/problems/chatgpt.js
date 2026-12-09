@@ -157,7 +157,7 @@ BK.problem({
             note: "User gói miễn phí gửi tin khi mọi replica đang đầy batch.",
             msgs: [["client", "api", "POST /conversations/c5/messages"], ["api", "router", "enqueue (gói Free)"]],
             set: { router: "Free: 9.000 chờ, Plus: 40 chờ" },
-            detail: "Router luôn lấy hàng đợi trả phí trước theo trọng số, nhưng vẫn chừa một phần cho gói miễn phí để không đói hẳn.",
+            detail: "Router lấy từ hàng đợi trả phí nhiều hơn theo trọng số, nhưng vẫn chừa một phần cho gói miễn phí để không đói hẳn.",
           },
           {
             note: "Hàng đợi Free vượt ngưỡng thời gian chờ ước tính nên router từ chối sớm.",

@@ -15,9 +15,9 @@ theo `docs/writing-slim.md`, `docs/writing-flow.md`, `docs/terminology.md`. Khô
 
 ## Chưa làm
 
-- Bảng `as: "flow"` dưới 4 cột ở khoảng 12 section (writing-flow quy tắc 5): đổi sang `points` + `flow` là viết lại cả section.
+- ~~Bảng `as: "flow"` dưới 4 cột~~: xong ở p21 (25 bảng, D3050).
 - Vài topic đặt bảng cấp topic trước flow: muốn đổi phải chuyển `table` vào `sections`.
-- 41 problem: phần `why`, `detail`, deep `why` chỉ kiểm bằng script (số câu, độ dài), chưa đọc nội dung.
+- ~~49 problem chưa đọc nội dung~~: xong ở p21, xem mục cuối.
 
 ## Kết quả kiểm fact (p20, 2026-12-09)
 
@@ -73,4 +73,19 @@ Danh sách gốc lúc rà:
 - topics/sd/timing-wheel-delay-queue.js: quorum queue delay sẵn từ RabbitMQ 4.4 — kiểm
 - topics/sd/vuln-management.js: CISA BOD 26-04, BOD 22-01 thu hồi, Project Zero 60 ngày từ 2/2/2027 — kiểm
 - problems/distributed-queue.js: share group production-ready từ Kafka 4.2 — kiểm
-- 41 problem: phần why/detail chưa được đọc nội dung
+- ~~41 problem: phần why/detail chưa được đọc nội dung~~ (p21)
+
+## p21: dọn việc tồn (2026-12-09)
+
+- Code mẫu: `py-websocket-sse` bọc `send` từng peer trong `try` và gỡ peer chết; `lld-logging-service` không còn chờ queue khi giữ lock (`append` dùng `put_nowait`, chế độ chặn nhả lock rồi mới chờ; `close()` đặt sentinel ngoài lock). Đã chạy lại code và thử 4 thread ghi vào queue 5 chỗ rồi `close()` giữa chừng: không treo.
+- 25 bảng `as: "flow"` 3 cột thành `points` + `flow: true`; `check.mjs` báo lỗi bảng flow dưới 4 cột (D3050).
+- Đọc cả 49 problem (`hldWhy`, `nfr`, deep, tiers, sim `note`/`detail`/`lesson`). Sửa nhỏ ở khoảng 35 file: chỗ mâu thuẫn giữa deep, tiers và sim (news-feed cursor, top-k bucket hết hạn, uber kênh gửi offer, multi-tenant-auth thứ tự kiểm, calendar-booking chặn trùng chỉ ở DB), phép tính sai chiều (load-test-platform, device-command-sync), bad/good/great không tăng dần (bulk-import-pipeline), claim tuyệt đối thành có điều kiện, số không nguồn đánh dấu ước lượng, emoji và ✓ trong nhãn sim, số kiểu Anh thành kiểu Việt.
+- Kiểm thêm theo nguồn: Unleash stickiness 0–100 (đúng); FCM backoff tối thiểu 1 phút khi vượt tốc độ gửi (thêm URL ErrorCode); Cassandra batch có điều kiện chỉ trong một partition (tinder: outbox cùng partition `pairKey`); `Crawl-delay` không có trong RFC 9309; WhatsApp không dedup media theo hash khi có E2EE (Suy luận).
+- `check.mjs` bắt thêm trỏ chéo dạng `topic|bài|problem \`id\`` và `sim \`id\``; 13 chỗ đã đổi sang tiêu đề.
+
+Còn mở (cần quyết định thiết kế, chưa sửa):
+- dropbox: variant upload dùng S3 multipart vào một object, variant sync và tier 2 coi mỗi chunk là object riêng theo hash.
+- robinhood: FIX `ExecID` là "0" với execution report trạng thái (ExecType=I); unique index trên execId chỉ nên phủ fill.
+- tenant-global-search deep 2 good: "planner khó dùng index khi gộp nhiều bảng" mơ hồ.
+- load-test-platform deep 2 bad và metrics-monitoring tier cuối: URL dẫn có thể chưa đúng trang.
+- ✓ và 💥 còn trong `set` của sim (writing-slim giữ trạng thái node); chuỗi "·" trong nhãn node sim.

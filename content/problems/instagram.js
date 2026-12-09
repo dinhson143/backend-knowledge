@@ -134,7 +134,7 @@ BK.problem({
               { par: [["feed", "cache", "ZRANGE feed:me"], ["feed", "db", "bài mới của celeb"]] },
               { par: [["cache", "feed", "ids", "ok"], ["db", "feed", "post#9", "ok"]] },
             ],
-            detail: "Hai nguồn gộp theo thời gian rồi cắt 20 bài. Mỗi user chỉ follow vài chục celebrity, và bài của họ được đọc rất nhiều nên cache hiệu quả.",
+            detail: "Hai nguồn gộp theo thời gian rồi cắt 20 bài. Giả định mỗi user chỉ follow vài chục celebrity, và bài của họ được đọc rất nhiều nên cache hiệu quả.",
           },
           {
             note: "Trả metadata kèm **URL ảnh theo từng kích cỡ** trên CDN.",
@@ -227,7 +227,7 @@ BK.problem({
       points: [
         {
           t: "Worker idempotent theo `mediaId`; event trùng chỉ ghi đè cùng nội dung.",
-          why: "Event S3 thường tới trong vài giây nhưng có thể trễ một phút hoặc lâu hơn, nên mục tiêu bài vào feed không đặt chặt hơn mức đó.",
+          why: "Event S3 giao at-least-once nên một ảnh có thể kích hoạt worker hai lần; key đầu ra suy ra từ `mediaId` nên lần chạy lặp vô hại. Event thường tới trong vài giây nhưng có thể trễ một phút hoặc lâu hơn, nên mục tiêu bài vào feed không đặt chặt hơn mức đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html).",
         },
         {
           t: "Bài kẹt ở `pending` quá hạn thì job quét đổi sang `failed` và báo người đăng.",

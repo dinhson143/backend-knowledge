@@ -93,7 +93,7 @@ BK.problem({
               ["rider", "gw", "POST /fare"],
               ["gw", "ride", "estimate"],
               ["ride", "ridedb", "INSERT fare"],
-              ["ride", "rider", "$12 · 15 phút", "ok"],
+              ["ride", "rider", "giá ước tính · 15 phút", "ok"],
             ],
             detail: "Giá tính từ quãng đường, thời gian và surge. Fare lưu DB để giá đã báo được **khoá lại**, thường có hạn vài phút.",
           },
@@ -120,7 +120,7 @@ BK.problem({
             detail: "Không khoá thì hai rider gần nhau cùng chọn d42; `NX` cho đúng một chuyến lấy lock, chuyến kia chuyển tài xế kế. TTL 10s là thời gian suy nghĩ và chống lock kẹt khi Matching chết.",
           },
           {
-            note: "Gửi offer qua push notification; tài xế nhận.",
+            note: "Gửi offer qua kết nối đang mở tới app tài xế; tài xế nhận.",
             msgs: [
               ["match", "driver", "offer ride#7", "warn"],
               ["driver", "gw", "PATCH accept"],
@@ -163,7 +163,7 @@ BK.problem({
             ],
             set: { lock: "d7 → ride#7" },
             lesson: "Vòng offer, timeout, người kế tiếp nên chạy trong durable workflow (Temporal/queue) để không mất chuyến khi restart.",
-            detail: "d42 bấm nhận muộn thì conditional update thấy `ride#7` đã `ACCEPTED` và từ chối. Vòng này kéo dài nhiều phút nên chạy trong **durable workflow**: service restart thì tiếp tục đúng bước.",
+            detail: "d42 bấm nhận muộn thì conditional update thấy `ride#7` đã `ACCEPTED` và từ chối. Vòng này có thể qua nhiều tài xế, mỗi người chờ tới 10 giây, nên chạy trong **durable workflow**: service restart thì tiếp tục đúng bước.",
           },
         ],
       },
@@ -183,9 +183,9 @@ BK.problem({
       good: "PostGIS + batch ghi.",
       great: "Redis GEO in-memory, heartbeat key có TTL, adaptive interval.",
       why: {
-        bad: "Mỗi `UPDATE` sinh WAL, cập nhật index, lock row; một primary thường chỉ vài chục nghìn write/s. Dữ liệu sống vài giây mà ghi bền là phí.",
+        bad: "Mỗi `UPDATE` sinh WAL, cập nhật index, lock row. Suy luận: một primary thường chỉ chịu cỡ vài chục nghìn write/s, tuỳ phần cứng. Dữ liệu sống vài giây mà ghi bền là phí.",
         good: "Batch giảm transaction, PostGIS có spatial index. Nhưng vẫn ghi đĩa cho dữ liệu sống 5 giây, batch còn làm vị trí cũ.",
-        great: "Sorted set theo geohash trong RAM nên ghi và `GEOSEARCH` đều nhanh, cluster nhỏ chịu 400k write/s. Tài xế mất tín hiệu bị xoá bằng heartbeat key có TTL và job `ZREM`. Adaptive interval giảm tần suất gửi khi tài xế đứng yên nên cắt phần lớn write vô ích.",
+        great: "Sorted set theo geohash trong RAM nên ghi và `GEOSEARCH` đều nhanh; suy luận: một cluster Redis nhỏ đủ chịu 400k write/s. Tài xế mất tín hiệu bị xoá bằng heartbeat key có TTL và job `ZREM`. Adaptive interval giảm tần suất gửi khi tài xế đứng yên nên cắt phần lớn write vô ích.",
       },
     },
     {

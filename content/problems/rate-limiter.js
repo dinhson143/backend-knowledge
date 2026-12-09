@@ -12,11 +12,11 @@ BK.problem({
   nfr: [
     {
       t: "Thêm latency < 10ms",
-      why: "Limiter nằm trên đường đi của mọi request, latency cộng thẳng vào mọi API. Chỉ một round-trip Redis mỗi request (Lua script), rule cache local.",
+      why: "Limiter nằm trên đường đi của mọi request, latency cộng thẳng vào mọi API. Vì vậy mỗi request chỉ tốn một round-trip Redis (Lua script), còn rule được cache local.",
     },
     {
       t: "1M request/s",
-      why: "1M req/s vượt khả năng một Redis node (~100k–200k ops/s tuỳ lệnh). Dẫn tới Redis Cluster shard theo `clientId`.",
+      why: "1M req/s vượt khả năng một Redis node (ước lượng ~100k–200k ops/s tuỳ lệnh). Vì vậy cần Redis Cluster shard theo `clientId`.",
     },
     {
       t: "Availability: limiter lỗi không được làm sập API",
@@ -24,7 +24,7 @@ BK.problem({
     },
     {
       t: "Chính xác “đủ dùng” (sai lệch nhỏ chấp nhận được)",
-      why: "Lọt vài request thừa hiếm khi gây hại, còn đếm chính xác tuyệt đối cần đồng bộ toàn cục rất đắt. Nhờ đó dùng token bucket/sliding counter và local pre-check.",
+      why: "Lọt vài request thừa hiếm khi gây hại, còn đếm chính xác tuyệt đối cần đồng bộ toàn cục rất đắt. Vì vậy dùng được token bucket/sliding counter và local pre-check.",
     },
   ],
   capacity: "1M req/s, mỗi lần kiểm tra 1 round-trip Redis → cần Redis cluster shard theo clientId.",
@@ -33,7 +33,7 @@ BK.problem({
   hldWhy: [
     "Limiter là middleware trong **API Gateway**, chặn trước backend mà không thêm hop.",
     "Bucket ở **Redis Cluster** vì đếm local thì N gateway cho client N lần quota.",
-    "Kho in-memory vì chỉ loại này đọc-ghi dưới vài ms ở 1M req/s.",
+    "Kho in-memory vì mỗi lần đọc-ghi dưới vài ms, vừa ngân sách 10ms ở 1M req/s.",
     "Rule ít đổi nên cache trong gateway.",
   ],
   hld: {
@@ -64,7 +64,7 @@ BK.problem({
             note: "Chạy **Lua script** trên Redis: refill theo thời gian rồi lấy 1 token, atomic giữa các gateway.",
             msgs: [["gw", "redis", "EVAL token_bucket u42"], ["redis", "gw", "allowed · còn 4", "ok"]],
             set: { redis: "bucket:u42 = 4/10" },
-            detail: "Script refill 1 token mỗi 6s (tối đa 10), còn token thì trừ 1: bucket về **4/10**. Gateway tự `GET` rồi `SET` thì hai gateway cùng đọc 5, cùng ghi 4 (**race condition**); trên Cluster mọi key của bucket phải cùng slot (hash tag `{u42}`).",
+            detail: "Script refill 1 token mỗi 6s (tối đa 10), còn token thì trừ 1: bucket về **4/10**. Nếu gateway tự `GET` rồi `SET` thì hai gateway cùng đọc 5, cùng ghi 4 (**race condition**). Trên Cluster mọi key của bucket phải cùng slot (hash tag `{u42}`).",
           },
           {
             note: "Cho qua backend; trả header để client tự điều tiết.",
@@ -112,7 +112,7 @@ BK.problem({
             note: "**Fail-open**: cho request qua thay vì làm sập toàn bộ API.",
             msgs: [["gw", "svc", "forward (fail-open)", "warn"], ["svc", "client", "200", "ok"]],
             lesson: "Fail-open ưu tiên availability, fail-closed cho API nhạy cảm (login, OTP).",
-            detail: "Tạm không giới hạn vài giây failover vẫn đỡ hơn sập cả API; nhiều hệ có limiter local thô dự phòng, còn Redis replica giữ khoảng mù ngắn. Login, gửi OTP thì **fail-closed** vì brute-force lọt qua nguy hiểm hơn.",
+            detail: "Mất giới hạn vài giây trong lúc failover vẫn đỡ hơn sập cả API. Nhiều hệ có limiter local thô làm dự phòng, và replica Redis được đưa lên nhanh nên khoảng không giới hạn ngắn. Login, gửi OTP thì **fail-closed** vì brute-force lọt qua nguy hiểm hơn.",
           },
         ],
       },
@@ -126,7 +126,7 @@ BK.problem({
       great: "Token bucket: burst có kiểm soát, chỉ hai số mỗi client.",
       why: {
         bad: "Counter reset cứng ở ranh giới, nên đủ quota ở giây cuối cửa sổ này và giây đầu cửa sổ sau. Client gửi được gấp đôi giới hạn trong 2 giây.",
-        good: "Log tính đúng mọi khoảng nên hết burst ở ranh giới. Nhưng quota 1,000 req/phút là 1,000 timestamp mỗi client; sliding counter tiết kiệm hơn nhưng chỉ xấp xỉ.",
+        good: "Log tính đúng mọi khoảng nên hết burst ở ranh giới. Nhưng quota 1.000 req/phút là 1.000 timestamp mỗi client; sliding counter tiết kiệm hơn nhưng chỉ xấp xỉ.",
         great: "Chỉ lưu `tokens` và `lastRefill`, RAM O(1) mỗi client, refill tính lười khi có request. Dung lượng bucket giới hạn burst, tốc độ refill giữ trung bình đúng quota. Leaky bucket thay thế khi cần đầu ra đều.",
       },
     },
@@ -147,7 +147,7 @@ BK.problem({
       good: "Redis cluster shard theo clientId.",
       great: "Cluster có replica, fail-open có giám sát khi Redis lỗi.",
       why: {
-        bad: "1M req/s vượt năng lực một node (~100k–200k ops/s), node chết thì limiter chết theo.",
+        bad: "1M req/s vượt năng lực một node (ước lượng ~100k–200k ops/s), node chết thì limiter chết theo.",
         good: "Tải chia đều, mọi request của một client vào cùng shard nên đếm đúng. Nhưng chưa trả lời khi một shard chết.",
         great: "Replica tự promote nên shard hồi phục trong vài giây; fail-open kèm alert để biết đang mất bảo vệ. Rule cache local trong gateway và local pre-check chặn client vượt rõ ràng ngay tại gateway, giảm round-trip.",
       },

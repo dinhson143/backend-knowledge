@@ -28,7 +28,7 @@ BK.problem({
       why: "Nhiều URL trỏ về cùng nội dung (tham số, mirror), crawl trùng là phí băng thông và bẩn index. Bloom filter cho URL, hash nội dung cho trang trùng.",
     },
   ],
-  capacity: "23k trang/s × ~200KB HTML ≈ 4.6GB/s băng thông → hàng trăm máy crawl; giới hạn là mạng, không phải CPU.",
+  capacity: "23k trang/s × ~200KB HTML ≈ 4,6GB/s băng thông → hàng trăm máy crawl; giới hạn là mạng, không phải CPU.",
   entities: ["URL (frontier item)", "Domain metadata (robots, lastCrawl)", "Page (raw HTML, text)"],
   api: [
     "Input: seed URLs → Output: text trong S3",
@@ -111,11 +111,11 @@ BK.problem({
         name: "Domain đang bị giới hạn",
         steps: [
           {
-            note: "URL cùng domain vừa crawl 0.3s trước.",
+            note: "URL cùng domain vừa crawl 0,3s trước.",
             msgs: [
               ["frontier", "crawler", "vnexpress.net/b"],
               ["crawler", "meta", "lastCrawl?"],
-              ["meta", "crawler", "0.3s trước", "err"],
+              ["meta", "crawler", "0,3s trước", "err"],
             ],
             detail: "Chưa đủ 1s nên fetch bây giờ là vi phạm politeness. Rất hay gặp vì một trang có hàng chục link cùng domain.",
           },
@@ -133,7 +133,7 @@ BK.problem({
           {
             note: "Crawler nhận URL rồi crash trước khi ack.",
             msgs: [["frontier", "crawler", "vnexpress.net/c"]],
-            set: { crawler: "💥 crash" },
+            set: { crawler: "crash" },
             bad: ["crawler"],
             detail: "Chưa ack nên SQS chưa xoá message, chỉ đang ẩn. Crawler không giữ trạng thái gì khác nên không mất tiến độ.",
           },
@@ -179,7 +179,7 @@ BK.problem({
       great: "Cache robots.txt, rate limit theo domain, requeue có delay + jitter.",
       why: {
         bad: "Hàng trăm crawler cùng gửi tới một domain như DDoS, site chặn IP.",
-        good: "Tránh vùng cấm và đọc `Crawl-delay`. Nhưng không thực thi tốc độ giữa nhiều crawler, và tải robots.txt mỗi lần là thừa.",
+        good: "Tránh vùng cấm và đọc `Crawl-delay` (mở rộng không chuẩn, RFC 9309 không có). Nhưng không thực thi tốc độ giữa nhiều crawler, và tải robots.txt mỗi lần là thừa.",
         great: "Rate limit dùng Redis `lastCrawl` hoặc token bucket; `lastCrawl` nằm ở Redis dùng chung nên tốc độ được giới hạn toàn cục. URL chưa tới lượt quay lại queue có delay + jitter, không chặn worker.",
       },
     },

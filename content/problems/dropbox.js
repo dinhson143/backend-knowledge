@@ -155,7 +155,7 @@ BK.problem({
       why: {
         bad: "File 50GB chiếm một worker và băng thông server hàng giờ. Request đơn còn dính timeout và giới hạn body (API Gateway thường 10MB), rớt mạng là mất hết.",
         good: "Client đẩy thẳng S3, backend hết gánh băng thông. Nhưng một PUT đơn giới hạn 5GB, rớt mạng vẫn làm lại từ đầu.",
-        great: "Part độc lập chạy song song, part lỗi chỉ gửi lại chính nó; trạng thái chunk cho resume sau khi tắt máy. Chunk ≥ 8MB vì S3 giới hạn 10,000 part mỗi file. S3 event đảm bảo metadata chỉ báo xong khi object thật sự tồn tại.",
+        great: "Part độc lập chạy song song, part lỗi chỉ gửi lại chính nó; trạng thái chunk cho resume sau khi tắt máy. S3 giới hạn 10.000 part mỗi upload, nên file 50GB cần part trên 5MB và 8MB chừa dư (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html). S3 event đảm bảo metadata chỉ báo xong khi object thật sự tồn tại.",
       },
     },
     {

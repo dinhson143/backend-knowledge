@@ -20,27 +20,19 @@ BK.topic({
     {
       title: "Thứ tự tra `obj.x`",
       intro: "Python thử bốn nơi theo thứ tự và trả ngay khi gặp; đảo thứ tự thì `property` không còn thắng `__dict__`.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Nơi tra", "Điều kiện", "Ví dụ"],
-        rows: [
-          {
-            cells: ["Data descriptor trên type", "Type có `x` với `__set__` hoặc `__delete__` thì dùng nó ngay.", "`property`, field có `__set__`."],
-            why: "Bước này đứng trước `obj.__dict__`, nên `property` luôn chạy trước giá trị cùng tên trong instance, kể cả khi ai đó gán thẳng vào `__dict__` (https://docs.python.org/3/howto/descriptor.html).",
-          },
-          {
-            cells: ["`obj.__dict__`", "Không có data descriptor thì lấy `x` trong `__dict__` của instance.", "Attribute gán trong `__init__`."],
-          },
-          {
-            cells: ["Non-data descriptor hoặc attribute của type", "Không có trong `__dict__` thì dùng `x` của type, gọi `__get__` nếu có.", "Method, `cached_property`, class attribute."],
-            why: "Function chỉ có `__get__` nên gán `obj.f = ...` che được method (https://docs.python.org/3/howto/descriptor.html).",
-          },
-          {
-            cells: ["`__getattr__`", "Các bước trên ném `AttributeError` thì Python gọi `__getattr__`.", "Proxy, lazy load."],
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Data descriptor trên type** — type có `x` với `__set__` hoặc `__delete__` thì dùng nó ngay, ví dụ `property` hay field có `__set__`.",
+          why: "Bước này đứng trước `obj.__dict__`, nên `property` luôn chạy trước giá trị cùng tên trong instance, kể cả khi ai đó gán thẳng vào `__dict__` (https://docs.python.org/3/howto/descriptor.html).",
+        },
+        "**`obj.__dict__`** — không có data descriptor thì lấy `x` trong `__dict__` của instance, như attribute gán trong `__init__`.",
+        {
+          t: "**Non-data descriptor hoặc attribute của type** — không có trong `__dict__` thì dùng `x` của type, gọi `__get__` nếu có. Ví dụ method, `cached_property`, class attribute.",
+          why: "Function chỉ có `__get__` nên gán `obj.f = ...` che được method (https://docs.python.org/3/howto/descriptor.html).",
+        },
+        "**`__getattr__`** — các bước trên ném `AttributeError` thì Python gọi `__getattr__`; hay dùng cho proxy và lazy load.",
+      ],
     },
     {
       title: "Property, hook và __slots__",

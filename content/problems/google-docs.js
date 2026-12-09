@@ -113,7 +113,7 @@ BK.problem({
               ["ds", "bob", "doc @v10042", "ok"],
             ],
             lesson: "Snapshot + replay đoạn op ngắn: mở doc nhanh mà vẫn giữ đủ lịch sử.",
-            detail: "Server chỉ replay **42 op** thay vì 10,042. Doc đang mở sẵn thì đã nằm trong RAM, không cần tải lại.",
+            detail: "Server chỉ replay **42 op** thay vì 10.042. Doc đang mở sẵn thì đã nằm trong RAM, không cần tải lại.",
           },
         ],
       },

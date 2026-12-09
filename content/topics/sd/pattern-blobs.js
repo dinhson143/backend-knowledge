@@ -26,36 +26,32 @@ BK.topic({
       title: "Đường upload",
       intro: "Sáu bước nối tiếp, byte không đi qua app server.",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Ai làm", "Ghi gì"],
-        rows: [
-          {
-            cells: ["Xin upload", "Client gọi app server", "Dòng metadata `status = PENDING`"],
-            why: "Dòng có trước byte nên mọi file đều truy được về chủ sở hữu và hạn chót.",
-          },
-          {
-            cells: ["Cấp URL", "App ký presigned URL cho một key", "Hạn ngắn, cố định key và Content-Type"],
-            why: "Presigned URL dùng quyền của người ký và dùng lại được nhiều lần tới khi hết hạn (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html). Hạn ngắn giới hạn thiệt hại khi URL lộ.",
-          },
-          {
-            cells: ["Gửi byte", "Client gửi thẳng tới kho", "Multipart: từng part kèm số thứ tự"],
-            why: "S3 khuyên multipart cho object từ 100 MB; part lỗi chỉ gửi lại part đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html).",
-          },
-          {
-            cells: ["Báo đã có file", "Kho phát event object created", "Event vào queue"],
-            why: "Event của S3 giao **ít nhất một lần**, thường trong vài giây, có khi một phút hoặc hơn (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Consumer phải idempotent.",
-          },
-          {
-            cells: ["Xử lý sau upload", "Worker quét, kiểm tra, tạo bản xem trước", "`status = READY` hoặc `REJECTED`"],
-            why: "Byte do client gửi nên không được tin; chỉ file đã qua worker mới được phục vụ.",
-          },
-          {
-            cells: ["Tải về", "App cấp URL đọc, CDN phục vụ", "Không ghi, chỉ kiểm quyền"],
-            why: "CloudFront phục vụ nội dung riêng bằng signed URL hoặc signed cookie và khuyên chặn truy cập thẳng vào origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Xin upload** — client gọi app server, app ghi dòng metadata `status = PENDING`.",
+          why: "Dòng có trước byte nên mọi file đều truy được về chủ sở hữu và hạn chót.",
+        },
+        {
+          t: "**Cấp URL** — app ký presigned URL cho một key, hạn ngắn, cố định key và Content-Type.",
+          why: "Presigned URL dùng quyền của người ký và dùng lại được nhiều lần tới khi hết hạn (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html). Hạn ngắn giới hạn thiệt hại khi URL lộ.",
+        },
+        {
+          t: "**Gửi byte** — client gửi thẳng tới kho; file lớn dùng multipart, từng part kèm số thứ tự.",
+          why: "S3 khuyên multipart cho object từ 100 MB; part lỗi chỉ gửi lại part đó (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html).",
+        },
+        {
+          t: "**Báo đã có file** — kho phát event object created vào queue.",
+          why: "Event của S3 giao **ít nhất một lần**, thường trong vài giây, có khi một phút hoặc hơn (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Consumer phải idempotent.",
+        },
+        {
+          t: "**Xử lý sau upload** — worker quét, kiểm tra, tạo bản xem trước rồi đặt `status = READY` hoặc `REJECTED`.",
+          why: "Byte do client gửi nên không được tin; chỉ file đã qua worker mới được phục vụ.",
+        },
+        {
+          t: "**Tải về** — app kiểm quyền rồi cấp URL đọc, CDN phục vụ byte; bước này không ghi gì.",
+          why: "CloudFront phục vụ nội dung riêng bằng signed URL hoặc signed cookie và khuyên chặn truy cập thẳng vào origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html).",
+        },
+      ],
     },
     {
       title: "Điểm cần nhớ",

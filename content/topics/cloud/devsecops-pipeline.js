@@ -25,36 +25,32 @@ BK.topic({
     {
       title: "Từ commit tới production",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Làm gì", "Chặn được gì"],
-        rows: [
-          {
-            cells: ["Pre-merge", "Secret scan, lint workflow, test theo diff, quality gate", "Lỗi và lộ secret trước khi vào nhánh chính"],
-            why: "Chỉ chạy kiểm rẻ và nhanh trên phần đổi để PR có phản hồi trong vài phút. Phần nặng hơn dồn về các bước sau.",
-          },
-          {
-            cells: ["Build và cổng image scan", "Build image một lần; scan fail thì pipeline dừng", "Lỗ hổng đã biết trong image và dependency"],
-            why: "Bước này chỉ là cổng kiểm: chọn mức chặn ở phần Shift-left. Tag, digest, SBOM, ký và push image xem Build, tag, push, deploy.",
-          },
-          {
-            cells: ["Smoke test hardened", "Chạy image non-root, rootfs chỉ đọc, bỏ capability", "App cần quyền thừa hoặc ghi đĩa trái phép"],
-            why: "Docker hỗ trợ `--user`, `--read-only`, `--cap-drop ALL` (https://docs.docker.com/engine/containers/run/). Kiểm trước khi push để bắt lỗi sớm, đúng với cấu hình `securityContext` ở cluster.",
-          },
-          {
-            cells: ["Deploy môi trường thấp", "Triển khai tự động dev, qa, staging bằng đúng digest", "Lỗi tích hợp trước khi tới production"],
-            why: "Promote cùng một digest qua các môi trường và ghi digest vào Git: xem Build, tag, push, deploy.",
-          },
-          {
-            cells: ["Cổng duyệt tay", "Người có quyền xác nhận trước production", "Triển khai production ngoài ý muốn"],
-            why: "GitHub Environments cho khai báo required reviewers; job chỉ chạy sau khi được duyệt (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).",
-          },
-          {
-            cells: ["Release production", "Snapshot DB, chạy migration, rolling update, smoke test", "Mất dữ liệu khi migration lỗi"],
-            why: "Snapshot thủ công là điểm khôi phục khi migration làm hỏng dữ liệu, vì rollback code không hoàn tác dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html). Migration chạy bằng Job riêng trước rollout: xem Chạy ổn định trên Kubernetes. Tương thích ngược kiểu expand/contract: xem Zero-downtime Deployment.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Pre-merge** — secret scan, lint workflow, test theo diff và quality gate. Chặn lỗi và lộ secret trước khi vào nhánh chính.",
+          why: "Chỉ chạy kiểm rẻ và nhanh trên phần đổi để PR có phản hồi trong vài phút. Phần nặng hơn dồn về các bước sau.",
+        },
+        {
+          t: "**Build và cổng image scan** — build image một lần; scan fail thì pipeline dừng. Chặn lỗ hổng đã biết trong image và dependency.",
+          why: "Bước này chỉ là cổng kiểm: chọn mức chặn ở phần Shift-left. Tag, digest, SBOM, ký và push image xem Build, tag, push, deploy.",
+        },
+        {
+          t: "**Smoke test hardened** — chạy image non-root, rootfs chỉ đọc, bỏ capability. Bắt app cần quyền thừa hoặc ghi đĩa trái phép.",
+          why: "Docker hỗ trợ `--user`, `--read-only`, `--cap-drop ALL` (https://docs.docker.com/engine/containers/run/). Kiểm trước khi push để bắt lỗi sớm, đúng với cấu hình `securityContext` ở cluster.",
+        },
+        {
+          t: "**Deploy môi trường thấp** — tự động triển khai dev, qa, staging bằng đúng digest, để lộ lỗi tích hợp trước khi tới production.",
+          why: "Promote cùng một digest qua các môi trường và ghi digest vào Git: xem Build, tag, push, deploy.",
+        },
+        {
+          t: "**Cổng duyệt tay** — người có quyền xác nhận trước production, tránh triển khai ngoài ý muốn.",
+          why: "GitHub Environments cho khai báo required reviewers; job chỉ chạy sau khi được duyệt (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).",
+        },
+        {
+          t: "**Release production** — snapshot DB, chạy migration, rolling update rồi smoke test. Snapshot giữ cho migration lỗi không làm mất dữ liệu.",
+          why: "Snapshot thủ công là điểm khôi phục khi migration làm hỏng dữ liệu, vì rollback code không hoàn tác dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html). Migration chạy bằng Job riêng trước rollout: xem Chạy ổn định trên Kubernetes. Tương thích ngược kiểu expand/contract: xem Zero-downtime Deployment.",
+        },
+      ],
     },
     {
       title: "Chiến lược test theo thay đổi",

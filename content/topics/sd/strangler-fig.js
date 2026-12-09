@@ -25,25 +25,21 @@ BK.topic({
     {
       title: "Bốn giai đoạn chuyển hệ",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Giai đoạn", "Facade route", "Việc chính"],
-        rows: [
-          {
-            cells: ["Đặt facade", "Gần hết về hệ cũ", "Chắn request, chưa đổi hành vi"],
-            why: "Facade (proxy) đứng giữa client, hệ cũ và hệ mới (https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig).",
-          },
-          {
-            cells: ["Chuyển dần", "Ngày càng nhiều sang hệ mới", "Viết lại từng chức năng"],
-            why: "Mỗi vòng chuyển một phần nhỏ nên lỗi chỉ ảnh hưởng phần đó và rollback được bằng đổi route.",
-          },
-          ["Bỏ hệ cũ", "Toàn bộ sang hệ mới", "Tắt monolith khi hết phụ thuộc"],
-          {
-            cells: ["Gỡ facade", "Client gọi thẳng hệ mới", "Gỡ facade, hoặc giữ cho client cũ"],
-            why: "Azure: có thể giữ facade làm adapter cho client cũ trong lúc nâng cấp client mới.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Đặt facade** — facade chắn request và route gần hết về hệ cũ, chưa đổi hành vi.",
+          why: "Facade (proxy) đứng giữa client, hệ cũ và hệ mới (https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig).",
+        },
+        {
+          t: "**Chuyển dần** — viết lại từng chức năng, facade route ngày càng nhiều sang hệ mới.",
+          why: "Mỗi vòng chuyển một phần nhỏ nên lỗi chỉ ảnh hưởng phần đó và rollback được bằng đổi route.",
+        },
+        "**Bỏ hệ cũ** — toàn bộ route sang hệ mới, tắt monolith khi hết phụ thuộc.",
+        {
+          t: "**Gỡ facade** — client gọi thẳng hệ mới; gỡ facade, hoặc giữ lại cho client cũ.",
+          why: "Azure gợi ý có thể giữ facade làm adapter cho client cũ trong lúc nâng cấp client mới (https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig).",
+        },
+      ],
     },
     {
       title: "Điểm cần nhớ",

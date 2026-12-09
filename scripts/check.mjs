@@ -77,7 +77,7 @@ const shapeS = (id, path, s) => {
   if (s.intro != null && (typeof s.intro !== "string" || !s.intro.trim())) E(id, `${path}.intro`, "intro phải là chuỗi không rỗng");
   if (s.flow != null && s.flow !== true) E(id, `${path}.flow`, "flow chỉ nhận true");
   if (s.as != null && s.as !== "flow") E(id, `${path}.as`, 'as chỉ nhận "flow"');
-  if (s.as === "flow" && !(s.table && s.table.head.length >= 2)) E(id, `${path}.as`, 'as: "flow" cần table có ≥ 2 cột (cột 1 là tên khái niệm)');
+  if (s.as === "flow" && !(s.table && s.table.head.length >= 4)) E(id, `${path}.as`, 'as: "flow" cần table có ≥ 4 cột (cột 1 là tên); ít hơn thì dùng points + flow: true (writing-flow quy tắc 5)');
   if (s.flow && !s.points && s.as !== "flow") E(id, `${path}.flow`, 'flow: true cần points hoặc table với as: "flow"');
   if (s.flow && (s.points?.length ?? s.table?.rows.length) < 2) E(id, `${path}.flow`, "flow cần ≥ 2 bước");
   if (s.as === "flow" && s.table) s.table.rows.forEach((r, i) => { if (typeof cellsOf(r)[0] !== "string") E(id, `${path}.table.rows[${i}]`, "ô tên khái niệm phải là chuỗi"); });
@@ -422,9 +422,11 @@ Object.values(problems).forEach((p) => {
 // ── Trỏ chéo và nguồn (rv19): "xem `id`" phải dùng tiêu đề bài; "Vì sao" không mở đầu bằng "Nguồn: URL." ──
 {
   const ids = new Set([...BK.topics, ...BK.problems].map((x) => x.id));
+  const simIds = new Set(BK.sims.map((x) => x.id));
   const scan = (id, path, v) => {
     if (typeof v === "string") {
-      for (const m of v.matchAll(/[Xx]em `([a-z0-9-]+)`/g)) if (ids.has(m[1])) E(id, path, `"xem \`${m[1]}\`": dùng tiêu đề bài thay id`);
+      for (const m of v.matchAll(/(?:[Xx]em |\b(?:topic|bài|problem) )`([a-z0-9-]+)`/g)) if (ids.has(m[1])) E(id, path, `"xem \`${m[1]}\`": dùng tiêu đề bài thay id`);
+      for (const m of v.matchAll(/\bsim `([a-z0-9-]+)`/g)) if (simIds.has(m[1])) E(id, path, `"sim \`${m[1]}\`": dùng tên sim thay id`);
       if (/\.why$/.test(path) && /^Nguồn:\s*https?:\/\/\S+\.\s+\S/.test(v)) E(id, path, '"Vì sao" mở đầu bằng "Nguồn: URL."; đặt URL trong ngoặc cuối câu mang claim');
     } else if (Array.isArray(v)) v.forEach((x, i) => scan(id, `${path}[${i}]`, x));
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "code") scan(id, path ? `${path}.${k}` : k, x);

@@ -22,7 +22,7 @@ BK.problem({
     },
     {
       t: "Thứ tự theo key, giao **at-least-once** mặc định.",
-      why: "Thứ tự toàn cục buộc mọi message qua một log duy nhất nên chặn scale. Exactly-once chỉ đạt trong phạm vi hệ thống; ghi ra ngoài vẫn cần consumer idempotent.",
+      why: "Thứ tự toàn cục buộc mọi message qua một log duy nhất nên chặn scale. Exactly-once chỉ đạt khi cả đọc lẫn ghi đều nằm trong queue (transaction); ghi ra hệ ngoài vẫn cần consumer idempotent.",
     },
     {
       t: "Độ trễ từ lúc ghi tới lúc consumer nhận cỡ vài chục ms khi consumer theo kịp.",

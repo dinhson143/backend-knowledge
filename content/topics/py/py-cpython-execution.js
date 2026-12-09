@@ -20,28 +20,24 @@ BK.topic({
     {
       title: "Từ source tới lúc chạy",
       intro: "CPython đi qua sáu giai đoạn; mỗi giai đoạn có công cụ để xem tận mắt.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Giai đoạn", "Làm gì", "Xem bằng"],
-        rows: [
-          { cells: ["Parse", "Biến source thành AST.", "`ast.parse`."] },
-          { cells: ["Compile", "Biến AST thành code object chứa bytecode.", "`compile()` và `dis`."] },
-          {
-            cells: ["Cache", "Ghi `.pyc` cho module được import.", "`__pycache__` và `py_compile`."],
-            why: "Script chạy thẳng từ command line không được cache, chỉ module được import mới có `.pyc` (https://docs.python.org/3/tutorial/modules.html).",
-          },
-          { cells: ["Eval loop", "Chạy từng lệnh bytecode trên value stack.", "`dis.dis(f)`."] },
-          {
-            cells: ["Specialize (3.11+)", "Thay lệnh chung bằng lệnh theo kiểu dữ liệu.", "`dis.dis(f, adaptive=True)`."],
-            why: "Lệnh chạy đủ số lần thì được specialize theo kiểu gặp được; đoán sai thì quay về dạng chung (https://peps.python.org/pep-0659/).",
-          },
-          {
-            cells: ["JIT (thử nghiệm)", "Dịch đoạn nóng ra mã máy.", "`PYTHON_JIT=1` và `sys._jit`."],
-            why: "Có trong bản chính thức cho Windows và macOS của 3.14 nhưng không khuyên dùng ở production (https://docs.python.org/3/whatsnew/3.14.html).",
-          },
-        ],
-      },
+      points: [
+        "**Parse** — biến source thành AST; xem bằng `ast.parse`.",
+        "**Compile** — biến AST thành code object chứa bytecode; xem bằng `compile()` và `dis`.",
+        {
+          t: "**Cache** — ghi `.pyc` cho module được import; xem trong `__pycache__` hoặc tạo bằng `py_compile`.",
+          why: "Script chạy thẳng từ command line không được cache, chỉ module được import mới có `.pyc` (https://docs.python.org/3/tutorial/modules.html).",
+        },
+        "**Eval loop** — chạy từng lệnh bytecode trên value stack; xem bằng `dis.dis(f)`.",
+        {
+          t: "**Specialize (3.11+)** — thay lệnh chung bằng lệnh theo kiểu dữ liệu; xem bằng `dis.dis(f, adaptive=True)`.",
+          why: "Lệnh chạy đủ số lần thì được specialize theo kiểu gặp được; đoán sai thì quay về dạng chung (https://peps.python.org/pep-0659/).",
+        },
+        {
+          t: "**JIT (thử nghiệm)** — dịch đoạn nóng ra mã máy; bật bằng `PYTHON_JIT=1`, kiểm bằng `sys._jit`.",
+          why: "Có trong bản chính thức cho Windows và macOS của 3.14 nhưng không khuyên dùng ở production (https://docs.python.org/3/whatsnew/3.14.html).",
+        },
+      ],
     },
     {
       title: ".pyc, tốc độ và bytecode",

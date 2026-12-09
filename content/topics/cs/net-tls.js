@@ -18,33 +18,29 @@ BK.topic({
     {
       title: "Bắt tay TLS 1.3",
       intro: "Theo thứ tự của RFC 8446: client gửi sẵn khoá, server chọn, đòi chứng chỉ nếu là mTLS, chứng minh danh tính, rồi hai bên kiểm handshake.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Bước TLS 1.3", "Ai gửi gì", "Để làm gì"],
-        rows: [
-          {
-            cells: ["ClientHello", "Client gửi cipher suite, `key_share` và SNI.", "Gửi sẵn khoá để tiết kiệm một vòng."],
-            why: "Gửi sẵn `key_share` nên TLS 1.3 cần 1 RTT, TLS 1.2 cần 2 (https://www.rfc-editor.org/rfc/rfc8446#section-2). SNI đi dạng rõ, người giữa thấy tên miền.",
-          },
-          {
-            cells: ["ServerHello", "Server gửi cipher đã chọn và `key_share`.", "Hai bên có shared secret, từ đây mã hoá."],
-            why: "Mọi tin handshake sau ServerHello đều được mã hoá, kể cả chứng chỉ.",
-          },
-          {
-            cells: ["CertificateRequest (chỉ mTLS)", "Server đòi chứng chỉ client, ngay trước chứng chỉ của nó.", "Chuẩn bị để server xác thực được client."],
-            why: "Server MAY đòi chứng chỉ client (https://www.rfc-editor.org/rfc/rfc8446#section-4.3.2). Client trả `Certificate` và `CertificateVerify` của mình ngay trước Finished của client.",
-          },
-          {
-            cells: ["Certificate và CertificateVerify", "Server gửi chuỗi chứng chỉ và chữ ký lên handshake.", "Chứng minh server giữ private key."],
-            why: "Chứng chỉ ai cũng copy được; chỉ chữ ký lên toàn bộ handshake mới chứng minh sở hữu key (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.3).",
-          },
-          {
-            cells: ["Finished", "Server rồi client gửi MAC tính trên transcript.", "Phát hiện handshake bị sửa giữa đường."],
-            why: "Kẻ giữa xoá bớt cipher suite thì transcript hai bên khác nhau, Finished không khớp (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.4).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**ClientHello** — client gửi cipher suite, `key_share` và SNI; gửi sẵn khoá để tiết kiệm một vòng.",
+          why: "Gửi sẵn `key_share` nên TLS 1.3 cần 1 RTT, TLS 1.2 cần 2 (https://www.rfc-editor.org/rfc/rfc8446#section-2). SNI đi dạng rõ, người giữa thấy tên miền.",
+        },
+        {
+          t: "**ServerHello** — server gửi cipher đã chọn và `key_share`. Hai bên có shared secret, từ đây mọi tin được mã hoá.",
+          why: "Mọi tin handshake sau ServerHello đều được mã hoá, kể cả chứng chỉ.",
+        },
+        {
+          t: "**CertificateRequest (chỉ mTLS)** — server đòi chứng chỉ client ngay trước chứng chỉ của nó, để xác thực được client.",
+          why: "Server MAY đòi chứng chỉ client (https://www.rfc-editor.org/rfc/rfc8446#section-4.3.2). Client trả `Certificate` và `CertificateVerify` của mình ngay trước Finished của client.",
+        },
+        {
+          t: "**Certificate và CertificateVerify** — server gửi chuỗi chứng chỉ và chữ ký lên handshake, chứng minh nó giữ private key.",
+          why: "Chứng chỉ ai cũng copy được; chỉ chữ ký lên toàn bộ handshake mới chứng minh sở hữu key (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.3).",
+        },
+        {
+          t: "**Finished** — server rồi client gửi MAC tính trên transcript, để phát hiện handshake bị sửa giữa đường.",
+          why: "Kẻ giữa xoá bớt cipher suite thì transcript hai bên khác nhau, Finished không khớp (https://www.rfc-editor.org/rfc/rfc8446#section-4.4.4).",
+        },
+      ],
     },
     {
       title: "Chứng chỉ, phiên bản và mTLS",

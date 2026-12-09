@@ -41,33 +41,29 @@ BK.topic({
     {
       title: "Nhịp năm bước của một bài code",
       intro: "Đi theo thứ tự này trong vòng 45 phút; thời gian là gợi ý.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Nhịp", "Làm gì", "Gợi ý thời gian (vòng 45 phút)"],
-        rows: [
-          {
-            cells: ["Làm rõ đề", "Nhắc lại đề, hỏi input/output, chốt ví dụ.", "3–5 phút"],
-            why: "Chi tiết như \"mảng đã sắp xếp\" đổi cả độ phức tạp đạt được (https://www.techinterviewhandbook.org/coding-interview-techniques/). Ví dụ này dùng lại khi test.",
-          },
-          {
-            cells: ["Brute force", "Nói cách thẳng nhất và độ phức tạp của nó.", "1–2 phút"],
-            why: "Có lời giải đúng là có điểm sàn. Hỏi \"bước nào làm lại việc cũ?\" thường ra cách tối ưu.",
-          },
-          {
-            cells: ["Tối ưu và chốt hướng", "Thử hash map, heap, rồi xin interviewer xác nhận.", "5–10 phút"],
-            why: "Biết cận dưới lý thuyết (đọc hết input thì không dưới O(n)) giúp biết khi nào dừng. Xin xác nhận tránh code sai hướng 20 phút.",
-          },
-          {
-            cells: ["Code", "Viết khung hàm trước, đặt tên rõ, nói quyết định.", "15–20 phút"],
-            why: "Khung hàm với tên rõ cho thấy cấu trúc lời giải kể cả khi hết giờ chưa viết xong thân hàm.",
-          },
-          {
-            cells: ["Tự test", "Chạy tay ví dụ và edge case, sửa bug.", "5 phút"],
-            why: "Rubric trục kiểm thử ghi nhận việc tự tìm và tự sửa bug; tuyên bố \"xong\" khi còn bug rõ là mức strong no hire (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Làm rõ đề** — nhắc lại đề, hỏi input/output và chốt ví dụ, mất khoảng 3–5 phút.",
+          why: "Chi tiết như \"mảng đã sắp xếp\" đổi cả độ phức tạp đạt được (https://www.techinterviewhandbook.org/coding-interview-techniques/). Ví dụ này dùng lại khi test.",
+        },
+        {
+          t: "**Brute force** — nói cách thẳng nhất và độ phức tạp của nó trong 1–2 phút.",
+          why: "Có lời giải đúng là có điểm sàn. Hỏi \"bước nào làm lại việc cũ?\" thường ra cách tối ưu.",
+        },
+        {
+          t: "**Tối ưu và chốt hướng** — thử hash map, heap, rồi xin interviewer xác nhận; khoảng 5–10 phút.",
+          why: "Biết cận dưới lý thuyết (đọc hết input thì không dưới O(n)) giúp biết khi nào dừng. Xin xác nhận tránh code sai hướng 20 phút.",
+        },
+        {
+          t: "**Code** — viết khung hàm trước, đặt tên rõ và nói ra quyết định; khoảng 15–20 phút.",
+          why: "Khung hàm với tên rõ cho thấy cấu trúc lời giải kể cả khi hết giờ chưa viết xong thân hàm.",
+        },
+        {
+          t: "**Tự test** — chạy tay ví dụ và edge case, sửa bug; khoảng 5 phút.",
+          why: "Rubric trục kiểm thử ghi nhận việc tự tìm và tự sửa bug; tuyên bố \"xong\" khi còn bug rõ là mức strong no hire (https://www.techinterviewhandbook.org/coding-interview-rubrics/).",
+        },
+      ],
     },
     {
       title: "Câu nói mẫu theo tình huống",

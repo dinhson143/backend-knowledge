@@ -25,7 +25,7 @@ BK.problem({
     },
     {
       t: "Độ tươi vài giây là đủ",
-      why: "Đối tượng vừa tạo xuất hiện sau vài giây là chấp nhận được. Nhờ vậy được phép đồng bộ bất đồng bộ sang index riêng khi cần.",
+      why: "Đối tượng vừa tạo xuất hiện sau vài giây là chấp nhận được. Nhờ vậy có thể đẩy dữ liệu sang index riêng theo kiểu bất đồng bộ khi cần.",
     },
   ],
   capacity: "Giả định 2.000 tenant, tenant lớn nhất 20 triệu dòng, tổng 300 triệu dòng. Cao điểm 5.000 người dùng cùng gõ, mỗi người ~3 request/giây sau debounce = 15k QPS. Mỗi dòng có chuỗi tìm kiếm ~60 byte nên text cần index ~18 GB, chưa tính dung lượng trigram index.",
@@ -39,7 +39,7 @@ BK.problem({
     "**Search API** lấy tenant từ token đã verify và luôn truyền xuống tầng dữ liệu.",
     "**Postgres** với index trigram có tiền tố tenant là điểm khởi đầu vì dữ liệu đã nằm sẵn và luôn nhất quán.",
     "**Truy vấn theo từng loại** với LIMIT riêng để một loại đông không át các loại còn lại và kết quả không bùng nổ.",
-    "**Outbox + CDC** đẩy thay đổi sang search engine khi Postgres hết đủ, giữ nguồn sự thật ở một chỗ.",
+    "**Outbox + CDC** đẩy thay đổi sang search engine khi Postgres không còn đủ, giữ nguồn sự thật ở một chỗ.",
     "**Search engine** chỉ nhận dữ liệu đã gắn tenant và luôn lọc theo tenant ở tầng truy vấn.",
   ],
   hld: {
@@ -120,9 +120,9 @@ BK.problem({
           {
             note: "Search engine **chậm hoặc chết**.",
             msgs: [["api", "es", "query"]],
-            set: { es: "💥 down" },
+            set: { es: "down" },
             bad: ["es"],
-            detail: "CDC tiếp tục tích sự kiện trong outbox/WAL nên không mất dữ liệu; chỉ kết quả cũ đi.",
+            detail: "CDC tiếp tục tích sự kiện trong outbox/WAL nên không mất dữ liệu, chỉ có kết quả bị cũ đi.",
           },
           {
             note: "API **fallback** về Postgres với phạm vi hẹp hơn.",

@@ -13,7 +13,7 @@ BK.problem({
   nfr: [
     {
       t: "**Bản prod là bản đã test** (build once, promote by digest)",
-      why: "Build lại cho từng môi trường cho ra binary khác dù cùng commit (base image, dependency, cache đã đổi). Promote nghĩa là gắn tham chiếu mới tới cùng digest, nên mọi bảo đảm test ở staging còn nguyên (https://12factor.net/build-release-run).",
+      why: "Build lại cho từng môi trường có thể cho ra binary khác dù cùng commit (base image, dependency, cache đã đổi). Promote nghĩa là gắn tham chiếu mới tới cùng digest, nên mọi bảo đảm test ở staging còn nguyên (https://12factor.net/build-release-run).",
     },
     {
       t: "**Không khóa tĩnh trong CI**; quyền theo từng job",
@@ -76,7 +76,7 @@ BK.problem({
           {
             note: "PR chạy test theo diff, **chưa** build cho prod.",
             msgs: [["dev", "ci", "PR · đổi service A"], ["ci", "sec", "secret scan trên diff", "ok"]],
-            detail: "Lọc `paths` để chỉ service A chạy; không đổi code thì bỏ test, đổi persistence thì thêm integration test liên quan. Token job chỉ có quyền đọc (`permissions` tối thiểu, https://docs.github.com/en/actions/reference/security/secure-use).",
+            detail: "Lọc `paths` để chỉ service A chạy; chỉ đổi tài liệu thì bỏ test, đổi persistence thì thêm integration test liên quan. Token job chỉ có quyền đọc (`permissions` tối thiểu, https://docs.github.com/en/actions/reference/security/secure-use).",
           },
           {
             note: "Merge: build **một lần**, ra digest `sha256:aaa`.",
@@ -199,7 +199,7 @@ BK.problem({
           t: "Merge vào nhánh chính thì build image một lần, gắn tag theo commit.",
           why: "Gắn tag theo commit giúp lần ngược từ bản đang chạy về code. Build một lần là nguyên tắc tách build và release (https://12factor.net/build-release-run).",
         },
-        "Test chạy trước khi build; test fail thì không có image.",
+        "Unit test chạy trước khi build; test fail thì không có image.",
         "Deploy dev tự động; config theo môi trường nằm ngoài image.",
       ],
     },

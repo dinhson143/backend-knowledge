@@ -46,7 +46,7 @@ BK.topic({
     },
     {
       t: "**Bulkhead**: mỗi phụ thuộc chậm một pool riêng, API thanh toán chậm chỉ làm cạn pool thanh toán.",
-      why: "Pool chung thì phụ thuộc chậm nhất giữ hết worker. Kết hợp timeout và circuit breaker ở bài `resilience`.",
+      why: "Pool chung thì phụ thuộc chậm nhất giữ hết worker. Kết hợp timeout và circuit breaker ở bài Timeout, Retry & Circuit Breaker.",
     },
     {
       t: "**Exception bị nuốt** trong `Future`: không ai gọi `result()` thì không ai thấy lỗi. Đọc kết quả hoặc gắn `add_done_callback` để log.",

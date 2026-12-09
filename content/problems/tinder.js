@@ -158,14 +158,14 @@ BK.problem({
             detail: "Nếu tách thành ghi rồi đọc ở hai lệnh, hai request song song có thể cùng thấy chiều kia và cùng tạo match. Script gom cả hai bước thành một thao tác nguyên tử.",
           },
           {
-            note: "Swipe service **ghi match có điều kiện** theo `pairKey` cùng outbox.",
+            note: "Swipe service **ghi match có điều kiện** theo `pairKey`, dòng outbox nằm cùng partition `pairKey`.",
             msgs: [
               ["swipe", "cass", "INSERT matches (A:B) IF NOT EXISTS"],
               ["cass", "swipe", "applied", "ok"],
               ["swipe", "client", "200 matched=true", "ok"],
             ],
             set: { cass: "match A:B" },
-            detail: "Retry sau timeout hay job đối soát phát hiện lại cùng match chỉ nhận `applied=false`. Lightweight transaction dùng Paxos nên đắt, nhưng chỉ chạy cho khoảng 1% swipe ra match.",
+            detail: "Retry sau timeout hay job đối soát phát hiện lại cùng match chỉ nhận `applied=false`. Lightweight transaction dùng Paxos nên đắt, nhưng chỉ chạy cho khoảng 1% swipe ra match. Batch có điều kiện chỉ được ghi trong một partition (https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html), nên dòng outbox phải nằm cùng partition `pairKey` với match.",
           },
           {
             note: "Notification đọc sự kiện match và **push cho cả hai**.",

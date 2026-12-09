@@ -110,7 +110,7 @@ BK.problem({
             note: "Queue đệm giữ dữ liệu; collector giới hạn bộ nhớ và **bỏ có chủ đích** khi đầy.",
             msgs: [["gw", "buf", "đẩy vào đệm", "warn"]],
             set: { buf: "đang đầy dần" },
-            detail: "Collector có `memory_limiter` để từ chối dữ liệu mới trước khi hết RAM, (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Hàng đợi gửi của exporter có kích thước hữu hạn, đầy thì bỏ dữ liệu (https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md). Bỏ log là chấp nhận được, app chết thì không.",
+            detail: "Collector có `memory_limiter` để từ chối dữ liệu mới trước khi hết RAM (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Hàng đợi gửi của exporter có kích thước hữu hạn, đầy thì bỏ dữ liệu (https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md). Bỏ log là chấp nhận được, app chết thì không.",
           },
           {
             note: "Backend hồi phục, đệm xả dần; dashboard đo độ trễ và số mẫu bị bỏ.",

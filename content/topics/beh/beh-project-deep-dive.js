@@ -25,37 +25,33 @@ BK.topic({
     {
       title: "Sáu phần kể một dự án",
       intro: "Kể theo thứ tự này; mỗi phần kèm câu người hỏi hay đào.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Phần", "Nói gì", "Câu người hỏi hay đào"],
-        rows: [
-          {
-            cells: ["Bối cảnh & quy mô", "Hệ thống phục vụ ai, tải bao nhiêu, team mấy người.", "“Tải cao điểm bao nhiêu?”"],
-            why: "Số quy mô cho biết bài toán khó tới đâu, như capacity estimation (xem Numbers to Know). Số team hay khối lượng giao dịch thể hiện scope.",
-          },
-          {
-            cells: ["Kiến trúc", "Vẽ các khối chính, luồng một request, phần bạn làm.", "“Service này chết thì sao?”"],
-            why: "Sơ đồ 5–8 khối là bản đồ cho cả buổi. Vẽ quá chi tiết từ đầu thì mất giờ và lộ phần không nắm.",
-          },
-          {
-            cells: ["Vai trò của bạn", "Nói bạn sở hữu gì, quyết gì, làm với ai.", "“Ai quyết định chỗ này?”"],
-            why: "Người chấm đánh giá **bạn**. Nói thẳng “phần billing team khác làm, tôi chỉ biết interface” đáng tin hơn đoán.",
-          },
-          {
-            cells: ["Quyết định kỹ thuật", "Nêu đã chọn gì, loại gì, vì sao, mất gì.", "“Vì sao không dùng X?”"],
-            why: "Mẫu trả lời: ràng buộc lúc đó, các phương án, tiêu chí, chọn, cái giá. Nói được cái giá (“phải tự lo idempotency”) mới là hiểu trade-off.",
-          },
-          {
-            cells: ["Kết quả", "Nêu số trước và sau: latency, chi phí, sự cố.", "“Kết quả này đo bằng gì?”"],
-            why: "Senior nên đặt kết quả kinh doanh lên trước, không giấu ở cuối (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/).",
-          },
-          {
-            cells: ["Sai lầm & nếu làm lại", "Nêu quyết định dở, sự cố, và sẽ đổi gì.", "“Phần nào bạn chưa hài lòng?”"],
-            why: "Tự nói ra trước cho thấy bạn nhìn hệ thống trung thực; bị hỏi mới thừa nhận thì kém hơn nhiều.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Bối cảnh & quy mô** — hệ thống phục vụ ai, tải bao nhiêu, team mấy người. Hay bị đào: “Tải cao điểm bao nhiêu?”",
+          why: "Số quy mô cho biết bài toán khó tới đâu, như capacity estimation (xem Numbers to Know). Số team hay khối lượng giao dịch thể hiện scope.",
+        },
+        {
+          t: "**Kiến trúc** — vẽ các khối chính, luồng một request và phần bạn làm. Hay bị đào: “Service này chết thì sao?”",
+          why: "Sơ đồ 5–8 khối là bản đồ cho cả buổi. Vẽ quá chi tiết từ đầu thì mất giờ và lộ phần không nắm.",
+        },
+        {
+          t: "**Vai trò của bạn** — bạn sở hữu gì, quyết gì, làm với ai. Hay bị đào: “Ai quyết định chỗ này?”",
+          why: "Người chấm đánh giá **bạn**. Nói thẳng “phần billing team khác làm, tôi chỉ biết interface” đáng tin hơn đoán.",
+        },
+        {
+          t: "**Quyết định kỹ thuật** — đã chọn gì, loại gì, vì sao, mất gì. Hay bị đào: “Vì sao không dùng X?”",
+          why: "Mẫu trả lời: ràng buộc lúc đó, các phương án, tiêu chí, chọn, cái giá. Nói được cái giá (“phải tự lo idempotency”) mới là hiểu trade-off.",
+        },
+        {
+          t: "**Kết quả** — số trước và sau về latency, chi phí, sự cố. Hay bị đào: “Kết quả này đo bằng gì?”",
+          why: "Senior nên đặt kết quả kinh doanh lên trước, không giấu ở cuối (https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/).",
+        },
+        {
+          t: "**Sai lầm & nếu làm lại** — quyết định dở, sự cố, và lần sau sẽ đổi gì. Hay bị đào: “Phần nào bạn chưa hài lòng?”",
+          why: "Tự nói ra trước cho thấy bạn nhìn hệ thống trung thực; bị hỏi mới thừa nhận thì kém hơn nhiều.",
+        },
+      ],
     },
     {
       title: "Các con số nên thuộc về hệ thống của bạn",

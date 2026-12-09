@@ -174,7 +174,7 @@ BK.problem({
       q: "Custom domain và TLS?",
       bad: "Tenant tự trỏ DNS, ta thêm domain vào cấu hình rồi restart.",
       good: "Xác minh DNS, cấp cert rồi cho resolve.",
-      great: "Cấp cert tự động qua workflow, trạng thái PENDING → ACTIVE, theo dõi gia hạn, gom lỗi rate limit.",
+      great: "Cấp cert tự động qua workflow, trạng thái PENDING → ACTIVE, gia hạn rải đều để không chạm rate limit của CA.",
       why: {
         bad: "Không xác minh thì ai cũng gắn được domain của người khác, và restart gây downtime cho mọi tenant. Thêm domain phải là thao tác runtime.",
         good: "Cert chọn theo SNI nên gateway cần cert sẵn trước khi nhận request của domain đó. Nhưng cấp tay không scale khi số domain tăng.",
@@ -189,7 +189,7 @@ BK.problem({
       why: {
         bad: "JWT là chữ ký tự chứa dữ liệu nên quyền cũ vẫn hợp lệ tới hết `exp`. Khóa user xong họ vẫn vào được tới hết hạn.",
         good: "Hỏi mỗi request cho kết quả tức thì nhưng thêm một hop trên mọi request, và authz service thành điểm chết chung.",
-        great: "Cache TTL vài giây giữ độ trễ thấp; khi khóa user thì phát event xóa cache liên quan. Chi tiết mô hình quyền xem topic `authz-models`; chịu chết thì chọn fail-closed cho thao tác nhạy cảm.",
+        great: "Cache TTL vài giây giữ độ trễ thấp; khi khóa user thì phát event xóa cache liên quan. Chi tiết mô hình quyền: xem RBAC, ABAC & ReBAC. Authz service chết thì chọn fail-closed cho thao tác nhạy cảm.",
       },
     },
     {
@@ -200,7 +200,7 @@ BK.problem({
       why: {
         bad: "Tài nguyên dùng chung bị chiếm thì mọi tenant khác chậm theo mà không ai biết nguyên nhân. Cần đo theo tenant ngay từ đầu.",
         good: "Chặn được tải đột biến ở cửa vào. Nhưng một truy vấn nặng trong database vẫn chiếm CPU và connection dù số request thấp.",
-        great: "Hạn mức theo tenant kèm giới hạn connection và timeout truy vấn. Tenant vượt ngưỡng chuyển sang silo hoặc shard riêng theo registry; chi tiết registry xem topic `sharding`.",
+        great: "Hạn mức theo tenant kèm giới hạn connection và timeout truy vấn. Tenant vượt ngưỡng chuyển sang silo hoặc shard riêng theo registry. Chi tiết registry: xem Sharding & Partitioning.",
       },
     },
   ],
@@ -231,7 +231,7 @@ BK.problem({
         },
         {
           t: "Chia shard theo tenant với registry tenant → shard",
-          why: "Dữ liệu tenant không cần join sang tenant khác nên chia theo tenant gọn. Chi tiết registry xem topic `sharding`.",
+          why: "Dữ liệu tenant không cần join sang tenant khác nên chia theo tenant gọn. Chi tiết registry: xem Sharding & Partitioning.",
         },
         {
           t: "Rate limit và quota theo tenant",

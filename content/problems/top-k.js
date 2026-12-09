@@ -71,7 +71,7 @@ BK.problem({
           {
             note: "Worker cộng dồn theo **bucket phút** cho từng video trong partition của mình.",
             msgs: [["kafka", "cw", "batch views"], ["cw", "store", "v123 · 10:05 +1"]],
-            set: { cw: "v123 @10:05 = 8,410" },
+            set: { cw: "v123 @10:05 = 8.410" },
             detail: "Cộng trong RAM rồi flush định kỳ, lượng ghi giảm hàng nghìn lần. Bucket phút là đơn vị nhỏ nhất để cộng ra cửa sổ 1h, 1 ngày.",
           },
           {
@@ -125,7 +125,7 @@ BK.problem({
               ["api", "client", "200 · 5ms", "ok"],
             ],
             lesson: "Luôn < 100ms vì chỉ đọc kết quả tính sẵn.",
-            detail: "Một lệnh `ZRANGE` trả 100 video trong khoảng **5ms**. Đổi lại kết quả cũ vài giây, chấp nhận được với bảng xếp hạng.",
+            detail: "Một lệnh `ZRANGE` trả 100 video chỉ tốn vài ms (5ms trong sim là ví dụ). Đổi lại kết quả cũ vài giây, chấp nhận được với bảng xếp hạng.",
           },
         ],
       },
@@ -165,11 +165,11 @@ BK.problem({
       q: "Cửa sổ trượt 1 giờ / 1 ngày?",
       bad: "Chỉ cộng, không trừ (thành all-time).",
       good: "Tính lại từ bucket phút mỗi phút.",
-      great: "Cộng đầu trừ đuôi trên bucket phút; consumer Kafka thứ hai lo phần trừ.",
+      great: "Cộng đầu trừ đuôi trên bucket phút; bucket ra lấy từ Count Store hoặc từ consumer Kafka thứ hai.",
       why: {
         bad: "Không trừ view đã ra khỏi cửa sổ nên kết quả thành top all-time.",
-        good: "Kết quả đúng. Nhưng cửa sổ 1 ngày là cộng 1,440 bucket mỗi video mỗi phút.",
-        great: "count mới = count cũ + bucket vào − bucket ra, mỗi phút hai phép tính. Consumer thứ hai đọc Kafka trễ đúng một cửa sổ và phát event trừ, chỉ cần retention dài hơn cửa sổ.",
+        good: "Kết quả đúng. Nhưng cửa sổ 1 ngày là cộng 1.440 bucket mỗi video mỗi phút.",
+        great: "count mới = count cũ + bucket vào − bucket ra, mỗi phút hai phép tính. Bucket ra đọc lại từ Count Store; cách khác là consumer thứ hai đọc Kafka trễ đúng một cửa sổ và phát event trừ, chỉ cần retention dài hơn cửa sổ.",
       },
     },
   ],
@@ -197,7 +197,7 @@ BK.problem({
         },
         {
           t: "Cửa sổ tháng dùng bucket giờ hoặc ngày để số bucket không phình.",
-          why: "Cửa sổ 1 ngày với bucket phút là 1,440 bucket mỗi video. Bucket thô hơn đổi độ chính xác ở mép cửa sổ lấy bộ nhớ nhỏ.",
+          why: "Cửa sổ 1 ngày với bucket phút là 1.440 bucket mỗi video. Bucket thô hơn đổi độ chính xác ở mép cửa sổ lấy bộ nhớ nhỏ.",
         },
       ],
     },

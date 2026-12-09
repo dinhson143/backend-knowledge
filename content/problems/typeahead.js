@@ -233,7 +233,7 @@ BK.problem({
       why: {
         bad: "Một lượt tìm dài L ký tự phải ghi L key, tiền tố ngắn thành hot key ghi. Đếm tổng từ trước tới nay thì cụm từ mới không bao giờ vượt cụm từ cũ.",
         good: "Đường đọc tách hẳn khỏi đường ghi, build lỗi thì giữ bảng cũ. Nhưng sự kiện vừa xảy ra phải chờ tới lần build sau mới hiện. Xem MapReduce & Spark.",
-        great: "Flink định nghĩa tumbling window không chồng nhau, sliding window có thêm tham số slide nên có chồng (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/). Top-K của Redis ước lượng k mục nặng nhất, use case nêu rõ là trending (https://redis.io/docs/latest/develop/data-types/probabilistic/top-k/). Xem Windowing & Stream Join.",
+        great: "Trọng số giảm dần giữ cụm từ cũ khỏi chiếm chỗ mãi; stream đếm theo window ngắn, ví dụ tumbling window của Flink không chồng nhau còn sliding window có thêm slide nên chồng (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/). Top-K của Redis chỉ ước lượng, use case nêu rõ là trending (https://redis.io/docs/latest/develop/data-types/probabilistic/top-k/), nên trending chỉ chen vài chỗ lúc trộn. Xem Windowing & Stream Join.",
       },
     },
     {

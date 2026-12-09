@@ -54,33 +54,29 @@ BK.topic({
     {
       title: "Khung 90 phút theo giai đoạn",
       intro: "Năm giai đoạn nối tiếp; khung giờ là gợi ý.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Giai đoạn (khung 90 phút)", "Làm gì", "Ra được gì"],
-        rows: [
-          {
-            cells: ["0–10': Requirements", "Chốt 4–6 thao tác, định dạng input/output, có cần thread-safe không.", "Phạm vi ghi thành comment đầu file."],
-            why: "Mỗi tính năng tự thêm là thời gian gõ không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ. Cách hỏi requirement và lập danh sách ngoài phạm vi: xem Khung trả lời LLD.",
-          },
-          {
-            cells: ["10–20': Class sketch", "Gõ tên class và method public, chưa viết thân.", "Bộ khung file gõ tiếp được ngay."],
-            why: "Cách lọc entity và đặt luật vào class: xem Khung trả lời LLD. Riêng machine coding, chỗ hay đổi phải nằm sau interface ngay từ đầu, vì tách ra sau là gõ lại.",
-          },
-          {
-            cells: ["20–55': Happy path end-to-end", "Viết model, service, một strategy, một driver.", "`python main.py` in kết quả đúng."],
-            why: "Qua mốc này thì hết giờ lúc nào cũng có demo. Code từng phần chưa nối thì phút cuối mới lộ lỗi ghép nối.",
-          },
-          {
-            cells: ["55–75': Edge cases + test", "Thêm exception nghiệp vụ riêng và unit test cho phần lõi.", "Test xanh, thông báo lỗi rõ."],
-            why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình.",
-          },
-          {
-            cells: ["75–90': Mở rộng + trình bày", "Làm hoặc nói cách làm yêu cầu mới.", "Demo chạy được, giải thích trade-off."],
-            why: "Mở rộng kiểm tra OCP: thêm một class, không sửa class cũ. Không kịp code thì nói rõ thêm class nào, sửa dòng nào.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**0–10': Requirements** — chốt 4–6 thao tác, định dạng input/output và có cần thread-safe không. Phạm vi ghi thành comment đầu file.",
+          why: "Mỗi tính năng tự thêm là thời gian gõ không được chấm. Phạm vi đã chốt là checklist để demo cuối giờ. Cách hỏi requirement và lập danh sách ngoài phạm vi: xem Khung trả lời LLD.",
+        },
+        {
+          t: "**10–20': Class sketch** — gõ tên class và method public, chưa viết thân. Xong là có bộ khung file gõ tiếp được ngay.",
+          why: "Cách lọc entity và đặt luật vào class: xem Khung trả lời LLD. Riêng machine coding, chỗ hay đổi phải nằm sau interface ngay từ đầu, vì tách ra sau là gõ lại.",
+        },
+        {
+          t: "**20–55': Happy path end-to-end** — viết model, service, một strategy, một driver, tới khi `python main.py` in kết quả đúng.",
+          why: "Qua mốc này thì hết giờ lúc nào cũng có demo. Code từng phần chưa nối thì phút cuối mới lộ lỗi ghép nối.",
+        },
+        {
+          t: "**55–75': Edge cases + test** — thêm exception nghiệp vụ riêng và unit test cho phần lõi, tới khi test xanh và thông báo lỗi rõ.",
+          why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình.",
+        },
+        {
+          t: "**75–90': Mở rộng + trình bày** — làm hoặc nói cách làm yêu cầu mới. Kết thúc bằng demo chạy được và giải thích trade-off.",
+          why: "Mở rộng kiểm tra OCP: thêm một class, không sửa class cũ. Không kịp code thì nói rõ thêm class nào, sửa dòng nào.",
+        },
+      ],
     },
     {
       title: "Khung mẫu chạy được: Parking Lot rút gọn (một file, có test)",

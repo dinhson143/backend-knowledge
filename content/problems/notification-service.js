@@ -97,7 +97,7 @@ BK.problem({
               ["api", "queue", "OTP · high"],
             ],
             set: { queue: "high 1 · bulk 10M" },
-            detail: "`SET` với `NX` chỉ ghi khi khoá chưa có và trả null nếu đã có, nên lần gọi lại cùng khoá nhận lại notificationId cũ. Khoá gồm team và `Idempotency-Key` để hai team không đụng nhau.",
+            detail: "`SET` với `NX` chỉ ghi khi khoá chưa có và trả null nếu đã có; giá trị của khoá là notificationId, nên lần gọi lại cùng khoá đọc ra và nhận lại id cũ. Khoá gồm team và `Idempotency-Key` để hai team không đụng nhau.",
           },
           {
             note: "Worker **lấy queue ưu tiên cao trước** và gửi OTP trong phần hạn mức giữ riêng.",
@@ -279,7 +279,7 @@ BK.problem({
       points: [
         {
           t: "Retry có exponential backoff và jitter, tôn trọng `Retry-After` khi có; quá số lần thì vào DLQ.",
-          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên backoff với độ trễ ban đầu ít nhất 1 phút khi gặp `QUOTA_EXCEEDED`. Tin hết TTL thì bỏ thay vì gửi trễ.",
+          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên backoff với độ trễ ban đầu ít nhất 1 phút khi gặp `QUOTA_EXCEEDED` do vượt tốc độ gửi (https://firebase.google.com/docs/reference/fcm/rest/v1/ErrorCode). Tin hết TTL thì bỏ thay vì gửi trễ.",
         },
         {
           t: "Email và SMS có nhà cung cấp dự phòng, chuyển khi tỉ lệ lỗi vượt ngưỡng.",

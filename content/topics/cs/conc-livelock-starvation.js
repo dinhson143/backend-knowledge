@@ -25,7 +25,7 @@ BK.topic({
     head: ["Lỗi", "CPU", "Trạng thái thread", "Dấu hiệu", "Cách phá"],
     rows: [
       {
-        cells: ["Deadlock", "Thấp", "Ngủ, chờ nhau vòng tròn", "Đứng im, thread dump thấy chu trình", "Lock ordering, timeout (bài `concurrency`)"],
+        cells: ["Deadlock", "Thấp", "Ngủ, chờ nhau vòng tròn", "Đứng im, thread dump thấy chu trình", "Lock ordering, timeout (bài Concurrency & Deadlock)"],
         why: "Cần đủ bốn điều kiện Coffman, phá một là hết. Livelock thường là **hậu quả của cách chữa deadlock** bằng thử lại.",
       },
       {
@@ -45,7 +45,7 @@ BK.topic({
   points: [
     {
       t: "**Livelock từ tryLock**: thread 1 giữ A thử B, thread 2 ngược lại, cùng nhả, lấy lại. Hệ thống: client retry cùng khoảng cố định.",
-      why: "Sửa bằng ngủ ngẫu nhiên trước khi thử lại, hoặc lock ordering. Retry storm ở bài `resilience`.",
+      why: "Sửa bằng ngủ ngẫu nhiên trước khi thử lại, hoặc lock ordering. Retry storm ở bài Timeout, Retry & Circuit Breaker.",
     },
     {
       t: "**Lock không fair cho chen hàng**: thread vừa tới lấy được lock trước thread đã chờ lâu.",

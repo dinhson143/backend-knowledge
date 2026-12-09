@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Hai biến atomic không thành một thao tác atomic.** Bất biến nhiều biến cần lock, hoặc gói vào object bất biến rồi CAS tham chiếu.",
-      why: "Khoảng giữa hai thao tác là khe check-then-act như bài `conc-race-condition`.",
+      why: "Khoảng giữa hai thao tác là khe check-then-act như bài Race Condition.",
     },
     {
       t: "**CAS ở mọi tầng**: DB `UPDATE … WHERE version = ?`, HTTP `If-Match` với ETag, Redis `WATCH`/`MULTI`/`EXEC` hoặc Lua.",

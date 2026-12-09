@@ -172,7 +172,7 @@ BK.problem({
     {
       q: "Lập capacity plan?",
       bad: "Nhân đôi số instance cho chắc.",
-      good: "Lấy RPS tại điểm gãy chia cho đỉnh dự kiến.",
+      good: "Lấy đỉnh dự kiến chia cho RPS mỗi instance tại điểm gãy.",
       great: "Dùng RPS giữ được SLO của một instance, cộng headroom và N+1, kiểm lại ở thành phần phụ thuộc.",
       why: {
         bad: "Gấp đôi không dựa trên số đo, có thể thừa tiền hoặc vẫn thiếu khi nút cổ chai là DB chứ không phải app.",
