@@ -41,7 +41,6 @@ BK.topic({
           },
           {
             cells: ["Traffic trả về", "Tự cho qua (stateful).", "Phải có rule cho chiều về (stateless)."],
-            why: "Security group dùng connection tracking để nhận ra gói trả lời của kết nối đã cho phép. Network ACL không nhớ gì về gói trước, nên request vào được nhưng response vẫn bị chặn nếu thiếu rule chiều ra.",
           },
           {
             cells: ["Mặc định khi tạo mới", "Không có inbound; outbound mở hết.", "Network ACL tự tạo từ chối hết tới khi thêm rule."],
@@ -65,7 +64,7 @@ BK.topic({
         },
         {
           t: "**Security group inbound** — một rule allow bất kỳ khớp nguồn và port thì gói tới instance.",
-          why: "Rule của mọi security group gắn trên network interface được gộp thành một tập (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Kết nối thường được track để nhận ra gói trả lời; ngoại lệ là rule mở `0.0.0.0/0` mà chiều ngược lại mở mọi port cho mọi IP, khi đó flow không track (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html).",
+          why: "Rule của mọi security group gắn trên network interface được gộp thành một tập (https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html). Kết nối thường được track để nhận ra gói trả lời ở bước sau; ngoại lệ ở mục Bẫy hay gặp.",
         },
         {
           t: "**Security group cho response ra** — gói trả lời đi ra mà không cần rule outbound.",
@@ -112,7 +111,7 @@ BK.topic({
       points: [
         {
           t: "**Gỡ rule security group không cắt kết nối đang mở**; muốn cắt ngay thì thêm deny ở network ACL.",
-          why: "Kết nối được track vẫn đi tiếp tới khi hết timeout (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html). Ngoại lệ: flow mở `0.0.0.0/0` cả hai chiều không được track, nên đổi rule là đứt ngay. Network ACL stateless nên rule chặn mới làm đứt cả kết nối cũ.",
+          why: "Kết nối được track vẫn đi tiếp tới khi hết timeout (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html). Ngoại lệ: rule mở `0.0.0.0/0` mà chiều ngược lại mở mọi port cho mọi IP thì flow không được track, nên đổi rule là đứt ngay. Network ACL stateless nên rule chặn mới làm đứt cả kết nối cũ.",
         },
         {
           t: "**Bảng connection tracking có trần** theo loại instance; đầy thì gói của kết nối mới bị rơi.",

@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**App gọi API bên ngoài qua NAT gateway**.",
-          why: "NAT cho kết nối đi ra nhưng không nhận kết nối khởi tạo từ ngoài vào, và tính phí theo giờ cộng theo GB xử lý (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html).",
+          why: "NAT cho kết nối đi ra nhưng không nhận kết nối khởi tạo từ ngoài vào (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html), và tính phí theo giờ cộng theo GB xử lý (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html).",
         },
       ],
     },
@@ -56,15 +56,13 @@ BK.topic({
         rows: [
           {
             cells: ["Public", "Load balancer, NAT gateway", "Có route tới internet gateway"],
-            why: "Subnet public là subnet có route tới internet gateway (https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html). Chỉ đặt thứ phải nhận traffic từ internet.",
           },
           {
             cells: ["Private (app)", "Pod, task, instance chạy ứng dụng", "Ra internet qua NAT, tới AWS qua endpoint"],
-            why: "NAT cho phép kết nối đi ra nhưng không nhận kết nối khởi tạo từ ngoài vào (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html).",
           },
           {
             cells: ["Isolated (data)", "Database, cache", "Chỉ route nội bộ, không có đường ra"],
-            why: "Không có route ra ngoài thì DB không thể rò dữ liệu hay vô tình đi qua NAT. Cần thứ gì từ AWS thì dùng endpoint riêng. Ai được gọi vào tầng nào thì chặn bằng firewall. Xem Security Group & Network ACL.",
+            why: "Cần thứ gì từ AWS thì dùng endpoint riêng. Ai được gọi vào tầng nào thì chặn bằng firewall: xem Security Group & Network ACL.",
           },
         ],
       },
@@ -105,11 +103,11 @@ BK.topic({
           },
           {
             cells: ["VPC peering", "CIDR hai bên không chồng nhau, thêm route", "Không bắc cầu; quản lý khi số VPC tăng"],
-            why: "Peering cần CIDR không trùng, không hỗ trợ transitive routing, và cả hai phía phải thêm route (https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html).",
+            why: "Cả hai phía phải thêm route (https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html). So sánh đủ ba cách: xem Nối nhiều VPC: peering, TGW, PrivateLink.",
           },
           {
             cells: ["PrivateLink", "Nhà cung cấp mở dịch vụ endpoint", "Một chiều, chỉ tới dịch vụ đó"],
-            why: "Bạn tạo interface endpoint tới dịch vụ của nhà cung cấp mà không cần so khớp CIDR (https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html). Cần nhà cung cấp hỗ trợ. So sánh đủ ba cách: xem Nối nhiều VPC: peering, TGW, PrivateLink.",
+            why: "Bạn tạo interface endpoint tới dịch vụ của nhà cung cấp mà không cần so khớp CIDR, nếu nhà cung cấp hỗ trợ (https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html).",
           },
         ],
       },
@@ -119,7 +117,7 @@ BK.topic({
       points: [
         {
           t: "**Traffic giữa các AZ bị tính phí** theo GB, nên chuỗi gọi hay đọc DB chéo AZ cộng dồn.",
-          why: "Cùng AZ thường không tính phí; khác AZ tính phí theo GB truyền, cả hai chiều (https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/network-cost-reduction.html). Chéo AZ cũng thêm độ trễ nên đọc từ reader cùng AZ là cả hai lợi.",
+          why: "Cùng AZ thường không tính phí (https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/network-cost-reduction.html). Chéo AZ cũng thêm độ trễ, nên đọc từ reader cùng AZ được cả hai lợi.",
         },
         {
           t: "**Topology-aware routing** của Kubernetes ưu tiên endpoint cùng zone khi đặt annotation `service.kubernetes.io/topology-mode: Auto`.",

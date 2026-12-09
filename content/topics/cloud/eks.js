@@ -42,7 +42,7 @@ BK.topic({
           },
           {
             cells: ["Fargate", "AWS, mỗi pod một micro-VM", "Không DaemonSet, GPU, privileged, EBS, Spot, Arm"],
-            why: "Không có node chung nên DaemonSet vô nghĩa; chỉ gắn EFS. Không có IMDS và Pod Identity Agent nên dùng IRSA (https://docs.aws.amazon.com/eks/latest/userguide/fargate.html).",
+            why: "Không có node chung nên DaemonSet vô nghĩa; chỉ gắn EFS; không có IMDS (https://docs.aws.amazon.com/eks/latest/userguide/fargate.html).",
           },
           {
             cells: [
@@ -151,10 +151,6 @@ BK.topic({
   ],
   tips: [
     { t: "Nói EKS thì nói luôn compute: managed node group + Karpenter, Fargate, Auto Mode.", why: "Chi phí và giới hạn nằm ở lớp compute, nên cần nói vì sao chọn loại đó." },
-    {
-      t: "Đừng chọn EKS chỉ vì “chuẩn ngành”: nêu được thứ chỉ Kubernetes cho bạn.",
-      why: "Operator, Helm, đa cloud, platform cho nhiều team. Không nêu được thì ECS rẻ hơn.",
-    },
   ],
   diagrams: [
     {

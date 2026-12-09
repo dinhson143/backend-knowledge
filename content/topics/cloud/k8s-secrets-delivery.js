@@ -69,11 +69,11 @@ BK.topic({
           },
           {
             cells: ["**External Secrets Operator** (ESO)", "Kubernetes Secret do controller tạo và cập nhật.", "App đã quen đọc Secret qua env var hoặc volume."],
-            why: "Resource `ExternalSecret` khai báo lấy key nào từ store và ghi thành Secret nào; controller đọc lại store theo `refreshInterval` (https://external-secrets.io/latest/api/externalsecret/). `SecretStore` theo namespace, `ClusterSecretStore` dùng chung mọi namespace (https://external-secrets.io/latest/introduction/overview/).",
+            why: "`ClusterSecretStore` dùng chung mọi namespace, còn `SecretStore` chỉ phục vụ namespace của nó (https://external-secrets.io/latest/introduction/overview/).",
           },
           {
             cells: ["**Secrets Store CSI Driver**", "File trên volume `tmpfs` của pod; không cần object Secret.", "Không muốn bản sao secret nằm trong etcd."],
-            why: "Khi pod khởi động, driver gọi provider qua gRPC để lấy secret theo `SecretProviderClass`, rồi mount dạng `tmpfs` trên Linux; trên Windows secret được ghi xuống filesystem của node (https://secrets-store-csi-driver.sigs.k8s.io/concepts). CSI (Container Storage Interface) là chuẩn plugin volume. Đồng bộ ngược thành Kubernetes Secret là tính năng alpha tuỳ chọn (https://secrets-store-csi-driver.sigs.k8s.io/introduction).",
+            why: "CSI (Container Storage Interface) là chuẩn plugin volume. Trên Windows secret được ghi xuống filesystem của node, không phải `tmpfs` (https://secrets-store-csi-driver.sigs.k8s.io/concepts). Đồng bộ ngược thành Kubernetes Secret là tính năng alpha tuỳ chọn (https://secrets-store-csi-driver.sigs.k8s.io/introduction).",
           },
         ],
       },
@@ -108,7 +108,7 @@ BK.topic({
       points: [
         {
           t: "**Quyền tạo Pod lộ Secret**: ai tạo được Deployment trong namespace là mount được mọi Secret ở đó.",
-          why: "Tài liệu Kubernetes nêu cả quyền gián tiếp như tạo Deployment (https://kubernetes.io/docs/concepts/configuration/secret/). Quyền `list` hoặc `watch` Secret cũng đọc được mọi Secret trong namespace. Vì vậy tách namespace theo nhóm quyền, và chỉ cấp quyền trên Secret cho đúng ServiceAccount cần.",
+          why: "Tài liệu Kubernetes nêu cả quyền gián tiếp như tạo Deployment (https://kubernetes.io/docs/concepts/configuration/secret/). Vì vậy tách namespace theo nhóm quyền. Các quyền ngầm khác như `list` Secret: xem RBAC chuyên sâu trên Kubernetes.",
         },
         {
           t: "**ESO `creationPolicy` mặc định `Owner`**: xoá `ExternalSecret` là xoá luôn Secret, pod đang dùng sẽ hỏng ở lần khởi động sau.",
@@ -124,9 +124,6 @@ BK.topic({
         },
       ],
     },
-  ],
-  tips: [
-    "Hỏi secret trên Kubernetes thì nói: bản gốc ở store nào, vào pod bằng ESO hay CSI, xoay vòng ra sao.",
   ],
   cards: [
     [
