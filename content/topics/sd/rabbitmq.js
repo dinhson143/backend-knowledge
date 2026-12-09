@@ -112,7 +112,7 @@ BK.topic({
   points: [
     {
       t: "**Prefetch 100–300** thường cho throughput tốt; prefetch 1 an toàn nhất nhưng chậm.",
-      why: "Prefetch lớn làm tăng số message đã giao mà chưa xử lý, tốn RAM ở consumer (https://www.rabbitmq.com/docs/confirms). Quorum queue giới hạn prefetch tối đa 2.000 để Raft log không phình.",
+      why: "Prefetch lớn làm tăng số message đã giao mà chưa xử lý, tốn RAM ở consumer (https://www.rabbitmq.com/docs/confirms). Quorum queue giới hạn prefetch tối đa 2.000 để Raft log không phình, và 2.000 cũng không nhanh hơn 300 bao nhiêu (https://www.rabbitmq.com/docs/confirms).",
     },
     {
       t: "**Dead-lettering mặc định là at-most-once** — DLX target không nhận được thì message mất.",

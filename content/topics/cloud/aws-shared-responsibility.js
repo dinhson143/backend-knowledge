@@ -124,7 +124,7 @@ BK.topic({
         },
         {
           t: "**Tạo load balancer cũng là thao tác control plane Route 53**, vì ELB tạo bản ghi DNS và health check.",
-          why: "Bản ghi dạng `name-id.elb.us-east-2.amazonaws.com` dựa vào control plane Route 53 ở `us-east-1`. Từ tháng 12/2025 Route 53 có control plane endpoint dự phòng ở `us-west-2` cho bản ghi public.",
+          why: "Bản ghi dạng `name-id.elb.us-east-2.amazonaws.com` dựa vào control plane Route 53 ở `us-east-1`. Public hosted zone bật **accelerated recovery** từ trước thì khi `us-east-1` sập lâu, Route 53 chuyển control plane sang `us-west-2` trong khoảng 60 phút. Private hosted zone không có tính năng này (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/accelerated-recovery.html).",
         },
         {
           t: "**Dùng endpoint theo region** của STS thay endpoint global.",

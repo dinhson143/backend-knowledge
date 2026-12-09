@@ -65,14 +65,14 @@ BK.sim({
       name: "Scale: HPA + Karpenter",
       steps: [
         {
-          note: "Tải tăng: **HPA** thấy CPU 85%, vượt target 60%, tăng replicas 4 → 8.",
-          set: { api: "HPA: replicas 4 → 8", n1: "CPU 90% · đầy", n2: "CPU 88% · đầy" },
+          note: "Tải tăng: **HPA** thấy CPU 85%, vượt target 60%, tăng replicas 4 → 6.",
+          set: { api: "HPA: replicas 4 → 6", n1: "CPU 90% · đầy", n2: "CPU 88% · đầy" },
           bad: ["n1", "n2"],
-          detail: "Công thức `ceil(4 × 85/60)` thực ra cho **6**; animation làm tròn lên 8 cho dễ nhìn. HPA tính CPU theo % **requests**, không đặt request thì HPA không chạy.",
+          detail: "HPA tính `desiredReplicas = ceil(currentReplicas × current/target)` = `ceil(4 × 85/60)` = `ceil(5,67)` = **6** (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). HPA tính CPU theo % **requests**, không đặt request thì HPA không chạy.",
         },
         {
-          note: "Không node nào đủ chỗ nên 4 pod nằm **Pending**.",
-          set: { api: "4 pod Pending" },
+          note: "Không node nào đủ chỗ nên 2 pod mới nằm **Pending**.",
+          set: { api: "2 pod Pending" },
           detail: "Event `FailedScheduling: Insufficient cpu`: HPA chỉ thêm pod, không biết gì về máy. Trong lúc đó 4 pod cũ gánh tải ở CPU ~90%; không có node autoscaler thì pod Pending mãi.",
         },
         {
@@ -83,11 +83,11 @@ BK.sim({
         },
         {
           note: "Scheduler xếp pod lên node mới; ALB nhận thêm target.",
-          msgs: [["api", "n3", "bind 4 pods"], ["n3", "alb", "4 pod IP", "ok"]],
-          set: { n3: "pod v2 ×4 · Ready", api: "8/8 Ready", n1: "CPU 60%", n2: "CPU 58%" },
+          msgs: [["api", "n3", "bind 2 pods"], ["n3", "alb", "2 pod IP", "ok"]],
+          set: { n3: "pod v2 ×2 · Ready", api: "6/6 Ready", n1: "CPU 57%", n2: "CPU 56%" },
           good: ["n3"],
           lesson: "EKS scale hai lớp: HPA cho pod, Karpenter cho node; ECS + Fargate chỉ cần lớp thứ nhất.",
-          detail: "8 pod chia tải, CPU về khoảng 60% đúng target HPA. Khi tải giảm, HPA chờ 5 phút stabilization rồi giảm pod, sau đó Karpenter **consolidation** xoá node thừa.",
+          detail: "6 pod chia cùng tải (4 × 85% ≈ 6 × 57%), CPU về dưới target 60% của HPA. Khi tải giảm, HPA chờ 5 phút stabilization rồi giảm pod, sau đó Karpenter **consolidation** xoá node thừa.",
         },
       ],
     },

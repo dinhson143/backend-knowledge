@@ -79,8 +79,8 @@ BK.topic({
           why: "npm không publish `package-lock.json` và bỏ qua nó nếu nằm ngoài project gốc (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Library ghim chặt thì app dùng nó bị khoá theo, dễ trùng lặp hoặc xung đột version.",
         },
         {
-          t: "**Go không cần lockfile**: minimal version selection chọn version thấp nhất thoả mọi `go.mod`; `go.sum` giữ hash.",
-          why: "MVS lấy version cao nhất trong các yêu cầu tối thiểu, nên bản mới phát hành không làm đổi build list (https://go.dev/ref/mod#minimal-version-selection). Hash lần đầu tải được đối chiếu với checksum database, trừ module khớp `GOPRIVATE` hoặc `GONOSUMDB` (https://go.dev/ref/mod).",
+          t: "**Go không cần lockfile**: minimal version selection lấy, với mỗi module, version cao nhất trong các yêu cầu của mọi `go.mod`; `go.sum` giữ hash.",
+          why: "Đó là version thấp nhất thoả mọi yêu cầu; bản mới hơn không ai yêu cầu thì không được chọn, nên bản mới phát hành không làm đổi build list (https://go.dev/ref/mod#minimal-version-selection). Hash lần đầu tải được đối chiếu với checksum database, trừ module khớp `GOPRIVATE` hoặc `GONOSUMDB` (https://go.dev/ref/mod).",
         },
       ],
     },

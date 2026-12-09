@@ -88,7 +88,7 @@ BK.topic({
   points: [
     {
       t: "Push chỉ là **gợi ý đánh thức**, pull mới là nguồn sự thật.",
-      why: "FCM giữ tin offline theo TTL (mặc định 4 tuần, tối đa 28 ngày) và có thể loại bỏ. Với APNs, tin nền (background) được coi là ưu tiên thấp, không đảm bảo giao và có thể bị throttle (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
+      why: "FCM giữ tin cho thiết bị offline tới hết TTL, mặc định và tối đa đều là 28 ngày; quá hạn thì tin bị bỏ khỏi kho của FCM (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan). Với APNs, tin nền (background) được coi là ưu tiên thấp, không đảm bảo giao và có thể bị throttle (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
     },
     {
       t: "Lệnh cũ bị lệnh mới **thay thế** theo version, không giao tuần tự hết.",

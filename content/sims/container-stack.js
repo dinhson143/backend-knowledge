@@ -67,7 +67,7 @@ BK.sim({
   ],
   cost: {
     "ecs-ec2": "Không phí control plane; trả tiền EC2 (kể cả phần trống)",
-    "ecs-mi": "Không phí control plane; trả tiền cả instance EC2 (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ManagedInstances.html)",
+    "ecs-mi": "Không phí control plane; trả tiền cả instance EC2 cộng phí quản lý theo instance (https://aws.amazon.com/ecs/pricing/, https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ManagedInstances.html)",
     "ecs-fg": "Không phí control plane; trả theo vCPU/RAM của task",
     "eks-mng": "Phí control plane theo giờ mỗi cluster; trả tiền EC2",
     "eks-fg": "Phí control plane theo giờ mỗi cluster; trả theo vCPU/RAM của pod",

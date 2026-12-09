@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/arch-ddd-tactical-command.svg",
       caption: "Năm bước của một command đặt đơn qua aggregate Order, từ nạp qua repository tới phát integration event sau commit.",
-      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-ddd",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design",
     },
   ],
   table: {

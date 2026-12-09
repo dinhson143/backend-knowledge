@@ -54,7 +54,7 @@ BK.topic({
       points: [
         {
           t: "**Vượt trần một lần gọi?** — job dài hơn 30 phút hoặc giữ kết nối lâu thì bỏ function.",
-          why: "Trần 30 phút áp cho mỗi lần gọi Lambda (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html). Việc dài vẫn dùng function được nếu chia bước có checkpoint; Lambda durable functions chạy được tới một năm (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html). Xem Durable Execution.",
+          why: "Trần 30 phút áp cho mỗi lần gọi Lambda (https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html). Việc dài vẫn dùng function được nếu chia bước có checkpoint; Lambda durable functions chạy được tới một năm (https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html). Xem Durable Execution.",
         },
         {
           t: "**Có cần quyền host không?** — kernel module, container `privileged`, agent cấp OS thì chọn VM.",
