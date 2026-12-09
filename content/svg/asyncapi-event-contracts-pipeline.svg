@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">AsyncAPI trong pipeline: team Order sửa file asyncapi.yaml cùng code trong một pull request, CI chạy asyncapi validate, asyncapi diff với bản trên main để phân loại breaking, rồi asyncapi generate sinh trang tài liệu; lúc chạy Order send message OrderPlaced lên channel orders.placed trên Kafka và Shipping receive, đọc tài liệu sinh ra thay vì đọc code producer</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="444" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Repo của Order giữ asyncapi.yaml cạnh code. Shipping đọc tài liệu sinh ra từ file đó.</text>
+  <rect class="grp" x="16" y="40" width="300" height="210" rx="12"/>
+  <text class="hl" x="28" y="60">Repo Order: asyncapi.yaml</text>
+  <rect class="grp" x="330" y="40" width="414" height="210" rx="12"/>
+  <text class="hl" x="342" y="60">CI trên pull request</text>
+  <rect class="srv" x="344" y="70" width="120" height="60" rx="8"/>
+  <text class="c" x="404" y="96">Validate</text>
+  <text class="code" x="404" y="115" text-anchor="middle">validate</text>
+  <rect class="srv" x="476" y="70" width="120" height="60" rx="8"/>
+  <text class="c" x="536" y="96">Diff với main</text>
+  <text class="code" x="536" y="115" text-anchor="middle">diff OLD NEW</text>
+  <rect class="srv" x="608" y="70" width="124" height="60" rx="8"/>
+  <text class="c" x="670" y="96">Sinh tài liệu</text>
+  <text class="code" x="670" y="115" text-anchor="middle">generate</text>
+  <rect class="bad" x="476" y="170" width="120" height="46" rx="8"/>
+  <text class="c" x="536" y="189">breaking</text>
+  <text class="sc" x="536" y="208">dừng lại xem xét</text>
+  <rect class="app" x="608" y="170" width="124" height="46" rx="8"/>
+  <text class="c" x="670" y="189">Trang HTML</text>
+  <text class="sc" x="670" y="208">cho consumer</text>
+  <rect class="app" x="20" y="286" width="160" height="50" rx="8"/>
+  <text class="hc" x="100" y="307">Order service</text>
+  <text class="code" x="100" y="326" text-anchor="middle">action: send</text>
+  <rect class="ext" x="280" y="286" width="200" height="50" rx="8"/>
+  <text class="hc" x="380" y="307">Kafka</text>
+  <text class="code" x="380" y="326" text-anchor="middle">orders.placed</text>
+  <rect class="app" x="580" y="286" width="160" height="50" rx="8"/>
+  <text class="hc" x="660" y="307">Shipping</text>
+  <text class="code" x="660" y="326" text-anchor="middle">action: receive</text>
+  <path class="ln" d="M316,100 L342,100" marker-end="url(#a)"/>
+  <circle class="n" cx="329" cy="86" r="9"/><text class="nt" x="329" y="90">1</text>
+  <path class="ln" d="M464,100 L474,100" marker-end="url(#a)"/>
+  <path class="ln" d="M596,100 L606,100" marker-end="url(#a)"/>
+  <path class="lnr" d="M536,130 L536,168" marker-end="url(#a)"/>
+  <path class="ln" d="M670,130 L670,168" marker-end="url(#a)"/>
+  <path class="ln" d="M180,311 L278,311" marker-end="url(#a)"/>
+  <text class="codec" x="229" y="304">OrderPlaced</text>
+  <path class="ln" d="M480,311 L578,311" marker-end="url(#a)"/>
+  <path class="ln dash" d="M700,216 L700,284" marker-end="url(#a)"/>
+  <text class="s" x="694" y="256" text-anchor="end">đọc tài liệu</text>
+  <text class="hl" x="20" y="268">Lúc chạy</text>
+  <text class="s" x="344" y="154">sai đặc tả: lỗi</text>
+  <circle class="n" cx="346" cy="72" r="9"/><text class="nt" x="346" y="76">2</text>
+  <circle class="n" cx="478" cy="72" r="9"/><text class="nt" x="478" y="76">3</text>
+  <circle class="n" cx="610" cy="72" r="9"/><text class="nt" x="610" y="76">4</text>
+  <text class="code" x="28" y="80" xml:space="preserve" style="font-size:11px">asyncapi: 3.0.0</text>
+  <text class="code" x="28" y="96" xml:space="preserve" style="font-size:11px">info: { title: Orders, version: 1.2.0 }</text>
+  <text class="code" x="28" y="112" xml:space="preserve" style="font-size:11px">channels:</text>
+  <text class="code" x="28" y="128" xml:space="preserve" style="font-size:11px">  orderPlaced:</text>
+  <text class="code" x="28" y="144" xml:space="preserve" style="font-size:11px">    address: orders.placed</text>
+  <text class="code" x="28" y="160" xml:space="preserve" style="font-size:11px">    messages: { OrderPlaced: … }</text>
+  <text class="code" x="28" y="176" xml:space="preserve" style="font-size:11px">operations:</text>
+  <text class="code" x="28" y="192" xml:space="preserve" style="font-size:11px">  publishOrderPlaced:</text>
+  <text class="code" x="28" y="208" xml:space="preserve" style="font-size:11px">    action: send</text>
+  <text class="code" x="28" y="224" xml:space="preserve" style="font-size:11px">    channel:</text>
+  <text class="code" x="28" y="240" xml:space="preserve" style="font-size:11px">      $ref: '#/channels/orderPlaced'</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">1</text><text class="lg" x="42" y="380">Sửa asyncapi.yaml trong cùng PR đổi event.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">2</text><text class="lg" x="42" y="400">asyncapi validate chặn file sai đặc tả.</text>
+  <circle class="n" cx="388" cy="376" r="8"/><text class="nt" x="388" y="380">3</text><text class="lg" x="402" y="380">asyncapi diff: breaking, non-breaking, unclassified.</text>
+  <circle class="n" cx="388" cy="396" r="8"/><text class="nt" x="388" y="400">4</text><text class="lg" x="402" y="400">asyncapi generate sinh trang HTML, SDK cho consumer.</text>
+</svg>

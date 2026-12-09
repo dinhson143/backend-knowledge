@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bản đồ test của kiến trúc Hexagonal: domain test thuần, use case test qua driving port với fake, driven adapter test với hạ tầng thật trong container, một bộ contract test chạy cho cả fake và adapter thật, driving adapter test với use case giả, vài test ghép toàn bộ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="464" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="box" x="20" y="70" width="170" height="60" rx="8"/>
+  <text class="hc" x="105" y="97">REST controller</text>
+  <text class="sc" x="105" y="113">driving adapter</text>
+  <rect class="app" x="20" y="200" width="170" height="60" rx="8"/>
+  <text class="hc" x="105" y="227">Test use case</text>
+  <text class="sc" x="105" y="243">cũng là driving adapter</text>
+  <rect class="app" x="292" y="96" width="176" height="44" rx="8"/>
+  <text class="hc" x="380" y="123">Use case</text>
+  <rect class="srv" x="310" y="160" width="140" height="60" rx="8"/>
+  <text class="hc" x="380" y="187">Domain</text>
+  <text class="sc" x="380" y="203">không import hạ tầng</text>
+  <rect class="srv" x="580" y="60" width="164" height="54" rx="8"/>
+  <text class="hc" x="662" y="84">Fake in-memory</text>
+  <text class="sc" x="662" y="100">cạnh adapter thật</text>
+  <rect class="box" x="580" y="150" width="164" height="54" rx="8"/>
+  <text class="hc" x="662" y="174">Adapter Postgres</text>
+  <text class="sc" x="662" y="190">SQL, mapping cột</text>
+  <rect class="ext" x="580" y="240" width="164" height="54" rx="8"/>
+  <text class="hc" x="662" y="264">Postgres</text>
+  <text class="sc" x="662" y="280">Testcontainers</text>
+  <path class="ln" d="M300,60 L460,60 L550,180 L460,300 L300,300 L210,180 L300,60"/>
+  <path class="ln" d="M190,100 L254,110" marker-end="url(#a)"/>
+  <path class="ln" d="M190,230 L254,200" marker-end="url(#a)"/>
+  <path class="ln dash" d="M506,130 L578,90" marker-end="url(#a)"/>
+  <path class="ln" d="M506,180 L578,177" marker-end="url(#a)"/>
+  <path class="ln" d="M662,204 L662,238" marker-end="url(#a)"/>
+  <path class="ln" d="M310,160 L310,160"/>
+  <circle class="n" cx="310" cy="160" r="9"/><text class="nt" x="310" y="164">1</text>
+  <path class="ln" d="M292,96 L292,96"/>
+  <circle class="n" cx="292" cy="96" r="9"/><text class="nt" x="292" y="100">2</text>
+  <path class="ln" d="M580,150 L580,150"/>
+  <circle class="n" cx="580" cy="150" r="9"/><text class="nt" x="580" y="154">3</text>
+  <path class="ln" d="M744,120 L744,120"/>
+  <circle class="n" cx="744" cy="120" r="9"/><text class="nt" x="744" y="124">4</text>
+  <path class="ln" d="M20,70 L20,70"/>
+  <circle class="n" cx="20" cy="70" r="9"/><text class="nt" x="20" y="74">5</text>
+  <text class="lb" x="226" y="150">port vào</text>
+  <text class="lb" x="534" y="150" text-anchor="end">port ra</text>
+  <text class="lb" x="380" y="262" text-anchor="middle">repository, payment, email</text>
+  <text class="lb" x="380" y="278" text-anchor="middle">là driven port</text>
+  <line x1="20" y1="322" x2="740" y2="322" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="342" r="8"/><text class="nt" x="28" y="346">1</text>
+  <text class="lg" x="42" y="346">Domain: unit test thuần cho luật và bất biến, chạy mili giây.</text>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">2</text>
+  <text class="lg" x="42" y="366">Use case: test gọi qua driving port như người dùng thật; driven port thay bằng fake.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">3</text>
+  <text class="lg" x="42" y="386">Driven adapter: narrow integration test với đúng loại DB của production trong container.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">4</text>
+  <text class="lg" x="42" y="406">Một bộ test qua port chạy cho cả fake và adapter thật, giữ fake trung thực.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">5</text>
+  <text class="lg" x="42" y="426">Driving adapter: chỉ kiểm map request, status code, validate; use case thay bằng stub.</text>
+  <text class="lb" x="20" y="454">Thêm vài test ghép toàn bộ qua composition root cho luồng chính; test rộng chậm và dễ flaky.</text>
+</svg>

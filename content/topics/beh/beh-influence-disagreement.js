@@ -14,6 +14,13 @@ BK.topic({
     idea: "Kể đường đi của quyết định: hỏi ý sớm, viết doc, thử nhỏ, chốt hạn, rồi cam kết.",
     tradeoff: "Quy trình này chậm hơn tự làm; chỉ đáng dùng cho quyết định khó đảo ngược hoặc chạm nhiều team.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-influence-disagreement-decision.svg",
+      caption: "Đường đi của một quyết định: hỏi ý sớm, viết doc, thử nhỏ, đặt hạn chốt; bế tắc thì cùng escalate, và nhánh nào cũng kết thúc bằng disagree and commit.",
+      source: "https://github.com/rust-lang/rfcs/blob/master/README.md",
+    },
+  ],
   sections: [
     {
       title: "Từ ý tưởng tới quyết định chung",

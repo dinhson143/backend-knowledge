@@ -14,6 +14,13 @@ BK.topic({
     idea: "Logger chỉ lọc và tạo record; đích ghi và định dạng nằm sau interface; I/O chuyển sang thread riêng qua queue.",
     tradeoff: "Async có thể mất log khi queue đầy hoặc process chết trước khi xả; phải chọn chặn hay bỏ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-logging-service-async.svg",
+      caption: "Một dòng log đi từ thread gọi qua Logger lọc level, thành `LogRecord`, rồi tới appender ghi thẳng ra stderr và `AsyncAppender` đưa qua queue cho worker ghi ra stdout.",
+      source: "https://docs.python.org/3/library/queue.html",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: câu hỏi làm rõ",
@@ -94,6 +101,37 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Đường đi của một dòng log",
+      intro: "Logger `orders` ngưỡng INFO có hai appender: console bọc `AsyncAppender`, errors ngưỡng ERROR ghi JSON.",
+      flow: true,
+      points: [
+        {
+          t: "**Lọc ở Logger** — Level dưới ngưỡng thì bỏ ngay, trước khi định dạng `msg % args`.",
+          why: "Lời gọi `log.debug(\"không in: %s\", \"dưới INFO\")` dừng ở phép so level, tham số không bị định dạng. Định dạng trước rồi mới lọc thì mỗi dòng bị bỏ vẫn tốn công dựng chuỗi.",
+        },
+        {
+          t: "**Tạo LogRecord** — Record bất biến, tạo ở thread gọi, kèm thời điểm và tên thread.",
+          why: "Record sẽ đi qua queue sang worker thread. Đọc tên thread và context của request ở worker thì nhận nhầm thông tin của worker; `frozen` để không ai sửa record giữa đường.",
+        },
+        {
+          t: "**Gửi tới từng appender** — `safe_append` bắt lỗi; appender errors chỉ nhận ERROR và ghi JSON.",
+          why: "Mỗi appender lọc thêm theo ngưỡng riêng, nên `info` chỉ tới console còn `error` tới cả hai. Một đích ghi hỏng như đĩa đầy chỉ in lỗi ra stderr, không làm hỏng caller hay appender khác.",
+        },
+        {
+          t: "**Đưa vào queue** — `AsyncAppender.append` chỉ `put` vào queue có giới hạn rồi trả về.",
+          why: "Caller không chờ I/O. Queue có giới hạn để log dồn không ăn hết RAM; đầy thì theo cấu hình: chặn caller, hoặc bỏ record và tăng `dropped` (https://docs.python.org/3/library/queue.html).",
+        },
+        {
+          t: "**Worker ghi** — Một worker lấy record theo thứ tự rồi gọi appender bên trong ghi dưới lock.",
+          why: "Một worker duy nhất giữ thứ tự record. Worker phải bắt lỗi từng record, vì worker chết thì queue đầy dần và caller bị treo.",
+        },
+        {
+          t: "**Đóng** — `close()` đặt sentinel sau mọi record rồi `join()` worker.",
+          why: "Worker gặp sentinel mới dừng, nên mọi record vào trước đều được ghi. Không gọi `close()` thì thread daemon bị dừng đột ngột khi interpreter tắt và mất log cuối.",
+        },
+      ],
     },
     {
       title: "Bước 4: implementation (Python 3.9+)",

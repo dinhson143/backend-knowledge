@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giới hạn RAM ở đầu pipeline, đệm có trần ở exporter, alert trên metric nội bộ của collector trước khi nó gãy.",
     tradeoff: "Thêm tầng gateway tốn tài nguyên và độ trễ; queue trên đĩa bền hơn nhưng chậm hơn và vẫn mất khi đĩa đầy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/otel-collector-ops-pipeline.svg",
+      caption: "Thứ tự pipeline của collector: `memory_limiter` đứng đầu, lọc và lấy mẫu sớm, exporter gom batch và có queue giới hạn trước khi retry.",
+      source: "https://opentelemetry.io/docs/collector/resiliency/",
+    },
+  ],
   sections: [
     {
       title: "Agent hay gateway",

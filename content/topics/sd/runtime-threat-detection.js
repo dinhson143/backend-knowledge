@@ -14,6 +14,13 @@ BK.topic({
     idea: "Agent trên mỗi node bắt syscall, gắn tên container và báo ngay khi có shell hay đọc file nhạy cảm.",
     tradeoff: "Agent cần quyền kernel cao, tốn CPU theo lượng syscall, và rule thô sinh nhiều alert giả cần tinh chỉnh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/runtime-threat-detection-falco.svg",
+      caption: "Falco từ syscall tới alert: driver trong kernel bắt sự kiện, gắn ngữ cảnh container, so rule, phát alert rồi phản ứng.",
+      source: "https://falco.org/docs/concepts/event-sources/kernel/",
+    },
+  ],
   sections: [
     {
       title: "Từ syscall tới alert",

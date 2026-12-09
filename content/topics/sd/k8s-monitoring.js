@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thêm kube-state-metrics để so trạng thái mong muốn với thực tế, và alert khi lệch kéo dài.",
     tradeoff: "Bộ alert cộng đồng có hàng chục rule; bật hết mà không chọn mức page thì on-call bị ngập.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-monitoring-sources.svg",
+      caption: "Bốn nguồn metric của Kubernetes đổ về Prometheus, rồi rule chia ra page khi user bị ảnh hưởng và ticket khi lệch kéo dài.",
+      source: "https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/",
+    },
+  ],
   table: {
     head: ["Nguồn", "Đo gì", "Chạy ở đâu"],
     rows: [
@@ -50,6 +57,32 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Từ bốn nguồn tới page hoặc ticket",
+      flow: true,
+      points: [
+        {
+          t: "**node_exporter đo máy** — mỗi node một instance, cổng 9100.",
+          why: "Nó xuất CPU, RAM, đĩa, mạng, filesystem của host (https://github.com/prometheus/node_exporter). Thiếu nó thì thấy container nhưng không thấy đĩa node sắp đầy.",
+        },
+        {
+          t: "**cAdvisor trong kubelet đo container** — CPU, memory, throttling.",
+          why: "cAdvisor có sẵn trong kubelet; Prometheus scrape `/metrics/cadvisor` của từng node (https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/).",
+        },
+        {
+          t: "**kube-state-metrics đọc API server** — xuất replica, phase, restart của object.",
+          why: "Nó sinh metric từ trạng thái object, không đo tài nguyên dùng thật (https://github.com/kubernetes/kube-state-metrics). Join với usage của cAdvisor theo `namespace` và `pod` mới so được usage với request, limit.",
+        },
+        {
+          t: "**Page khi user bị ảnh hưởng** — burn rate tăng, đĩa database sắp đầy.",
+          why: "SRE book: chỉ lo nguyên nhân khi nó rất chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/). Một node NotReady thường chỉ làm pod bị dời sang node khác.",
+        },
+        {
+          t: "**Ticket cho lệch kéo dài** — rule có `for: 15m` để rollout bình thường không kêu.",
+          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Rollout bình thường cũng làm replica lệch tạm thời.",
+        },
+      ],
+    },
     {
       title: "Alert hạ tầng đáng đặt",
       intro: "Tên, điều kiện và mức lấy từ kubernetes-mixin và node-mixin, hai bộ rule cộng đồng.",

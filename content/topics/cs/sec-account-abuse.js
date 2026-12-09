@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đếm theo nhiều khoá (tài khoản, IP, thiết bị), thêm MFA và từ chối mật khẩu đã lộ lúc đặt.",
     tradeoff: "Khoá tài khoản sau vài lần sai giúp kẻ tấn công khoá nạn nhân; chặn quá tay làm người dùng thật không vào được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-account-abuse-three-patterns.svg",
+      caption: "Brute force dồn vào một tài khoản, spraying dồn vào một nguồn, còn credential stuffing rải mỗi cặp một lần nên né cả hai cách đếm.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["Kiểu tấn công", "Cách thử", "Khoá đếm hiệu quả"],
     rows: [

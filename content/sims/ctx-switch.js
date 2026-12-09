@@ -1,7 +1,7 @@
 BK.sim({
   id: "ctx-switch",
   title: "Context switch giữa hai thread",
-  topics: ["os-context-switch"],
+  topics: ["os-context-switch", "thr-green-threads"],
   scenario: "Một CPU, hai thread: A đang tính toán, B chờ dữ liệu socket; xem kernel chuyển CPU khi hết time slice, khi chờ I/O, rồi so với chuyển sang process khác.",
   context: "Kernel chuyển CPU theo hai kiểu: **involuntary** (timer ngắt, bị giành CPU) và **voluntary** (task tự nhường vì phải chờ). Theo dõi dòng dưới CPU (ai chạy, cache/TLB của ai) và hàng Ready dưới Kernel; chi phí ẩn là cache, TLB còn dữ liệu task cũ.",
   nodes: [

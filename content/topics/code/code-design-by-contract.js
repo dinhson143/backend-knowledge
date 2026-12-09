@@ -16,6 +16,13 @@ BK.topic({
     idea: "Ghi hợp đồng: bên gọi lo precondition, hàm lo postcondition, class giữ invariant; vi phạm chỉ ra bên phải sửa.",
     tradeoff: "Kiểm contract lúc chạy tốn CPU, và `assert` có thể bị tắt nên không thay được kiểm tra input.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-design-by-contract-withdraw.svg",
+      caption: "Lời gọi `withdraw(30)` trên số dư 100 đi qua precondition, kiểm nghiệp vụ, đổi trạng thái, postcondition và invariant, mỗi chỗ kiểm ghi rõ vi phạm là bug của ai và còn chạy khi `python -O` không.",
+      source: "https://www.eiffel.org/doc/eiffel/ET-_Design_by_Contract_%28tm%29%2C_Assertions_and_Exceptions",
+    },
+  ],
   table: {
     head: ["Loại", "Ai chịu trách nhiệm", "Kiểm khi nào", "Vi phạm nghĩa là"],
     rows: [
@@ -86,6 +93,33 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một lời gọi withdraw đi qua contract",
+      intro: "Gọi `acc.withdraw(30)` khi số dư là 100, theo đúng thứ tự kiểm trong method.",
+      flow: true,
+      points: [
+        {
+          t: "**Kiểm precondition** — `amount <= 0` thì ném `ValueError`, vì đây là API public.",
+          why: "Bên gọi API public không tin được, và `assert` biến mất khi chạy `python -O`, nên tham số public luôn kiểm bằng exception (https://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html). Vi phạm ở đây là bug của bên gọi.",
+        },
+        {
+          t: "**Tách tình huống nghiệp vụ** — số dư không đủ thì ném `InsufficientFunds`, không dùng `assert`.",
+          why: "Thiếu tiền xảy ra hợp lệ trong vận hành, không phải bug của ai, nên caller cần một exception riêng để xử lý. Dùng `assert` thì tình huống này lọt qua khi assert bị tắt.",
+        },
+        {
+          t: "**Lưu giá trị cũ rồi đổi** — `old = balance` trước khi trừ, số dư từ 100 thành 70.",
+          why: "Eiffel có `old x` trong `ensure` để đọc giá trị lúc vào hàm; Python và Java không có, nên phải tự lưu vào biến trước khi đổi.",
+        },
+        {
+          t: "**Assert postcondition** — `balance == old - amount`; sai là bug của chính `withdraw`.",
+          why: "Postcondition là lời hứa của hàm được gọi, nên kiểm nội bộ bằng `assert`. Test chạy không có `-O`, nên mọi test case đều kiểm lời hứa này mà production không tốn CPU.",
+        },
+        {
+          t: "**Assert invariant** — `balance >= 0` phải đúng sau constructor và mọi method public.",
+          why: "Eiffel cộng invariant ngầm vào pre và postcondition của mọi routine public; hướng dẫn Java đặt `assert balanced();` ngay trước khi method public trả về. Sai ở đây là bug của class.",
+        },
+      ],
+    },
     {
       title: "Ví dụ Python: exception cho bên ngoài, assert cho bên trong",
       code: {

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Agent đẩy log ra khỏi node sớm, collector bỏ log ít giá trị, kho tự chuyển log cũ sang tầng rẻ rồi xoá.",
     tradeoff: "Log đã lọc thì không lấy lại được, và log ở tầng lưu trữ phải khôi phục trước khi đọc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/log-pipeline-retention-path.svg",
+      caption: "Một dòng log đi từ stdout của pod qua file trên node, agent DaemonSet, collector lọc, kho nóng rồi các tầng rẻ hơn tới lúc xoá.",
+      source: "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+    },
+  ],
   sections: [
     {
       title: "Đường đi của một dòng log",

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 534" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">VPC ba tầng trong một AZ và đường đi của một request: client vào qua internet gateway tới ALB ở subnet public, ALB gọi app ở subnet private cùng AZ, app đọc S3 qua gateway endpoint không qua NAT, app ghi DB ở subnet isolated, app gọi API bên ngoài qua NAT gateway; image ECR kéo qua interface endpoint</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="532" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="156" y="40" width="420" height="334" rx="12"/>
+  <text class="hl" x="168" y="60">VPC (vẽ một AZ)</text>
+  <rect class="app" x="172" y="62" width="388" height="84" rx="12"/>
+  <rect class="srv" x="172" y="158" width="388" height="92" rx="12"/>
+  <rect class="box" x="172" y="266" width="388" height="96" rx="12"/>
+  <rect class="box" x="16" y="74" width="120" height="72" rx="8"/>
+  <text class="hc" x="76" y="99">Internet GW</text>
+  <text class="sc" x="76" y="115">client vào</text>
+  <text class="sc" x="76" y="131">NAT ra</text>
+  <rect class="ext" x="16" y="300" width="120" height="62" rx="8"/>
+  <text class="hc" x="76" y="328">API thanh toán</text>
+  <text class="sc" x="76" y="344">bên ngoài</text>
+  <rect class="box" x="200" y="88" width="120" height="46" rx="8"/>
+  <text class="hc" x="260" y="116">ALB</text>
+  <rect class="box" x="450" y="88" width="96" height="46" rx="8"/>
+  <text class="hc" x="498" y="116">NAT GW</text>
+  <rect class="app" x="220" y="182" width="120" height="56" rx="8"/>
+  <text class="hc" x="280" y="207">App</text>
+  <text class="sc" x="280" y="223">pod, task</text>
+  <rect class="box" x="440" y="182" width="108" height="56" rx="8"/>
+  <text class="hc" x="494" y="207">Endpoint ECR</text>
+  <text class="sc" x="494" y="223">interface, ENI</text>
+  <rect class="box" x="220" y="292" width="120" height="52" rx="8"/>
+  <text class="hc" x="280" y="315">RDS</text>
+  <text class="sc" x="280" y="331">route nội bộ</text>
+  <rect class="ext" x="600" y="182" width="144" height="56" rx="8"/>
+  <text class="hc" x="672" y="207">ECR</text>
+  <text class="sc" x="672" y="223">registry</text>
+  <rect class="ext" x="600" y="248" width="144" height="56" rx="8"/>
+  <text class="hc" x="672" y="273">S3</text>
+  <text class="sc" x="672" y="289">qua gateway endpoint</text>
+  <path class="ln" d="M136,110 L198,110" marker-end="url(#a)"/>
+  <circle class="n" cx="167" cy="98" r="9"/><text class="nt" x="167" y="102">1</text>
+  <path class="ln" d="M260,134 L260,180" marker-end="url(#a)"/>
+  <circle class="n" cx="274" cy="156" r="9"/><text class="nt" x="274" y="160">2</text>
+  <path class="ln" d="M330,238 L330,258 L598,258" marker-end="url(#a)"/>
+  <circle class="n" cx="470" cy="258" r="9"/><text class="nt" x="470" y="262">3</text>
+  <path class="ln" d="M260,238 L260,290" marker-end="url(#a)"/>
+  <circle class="n" cx="274" cy="266" r="9"/><text class="nt" x="274" y="270">4</text>
+  <path class="ln" d="M330,182 L330,160 L498,160 L498,136" marker-end="url(#a)"/>
+  <circle class="n" cx="414" cy="160" r="9"/><text class="nt" x="414" y="164">5</text>
+  <path class="ln dash" d="M498,88 L498,30 L76,30 L76,72" marker-end="url(#a)"/>
+  <path class="ln dash" d="M60,146 L60,298" marker-end="url(#a)"/>
+  <text class="lb" x="66" y="230">internet</text>
+  <path class="ln dash" d="M548,210 L598,210" marker-end="url(#a)"/>
+  <text class="hl" x="336" y="80">Subnet public</text>
+  <text class="hl" x="350" y="176">Subnet private (app)</text>
+  <text class="hl" x="350" y="300">Subnet isolated (data)</text>
+  <line x1="20" y1="390" x2="740" y2="390" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">1</text>
+  <text class="lg" x="42" y="414">Client vào qua internet gateway tới ALB ở subnet public.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">2</text>
+  <text class="lg" x="42" y="434">ALB gọi app ở subnet private cùng AZ, để khỏi phí traffic chéo AZ.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">3</text>
+  <text class="lg" x="42" y="454">App đọc S3 qua gateway endpoint: đi theo route table, không qua NAT, không phí endpoint.</text>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">4</text>
+  <text class="lg" x="42" y="474">App ghi DB ở subnet isolated; subnet này không có route ra ngoài.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">5</text>
+  <text class="lg" x="42" y="494">App gọi API thanh toán bên ngoài qua NAT gateway: phí theo giờ và theo GB xử lý.</text>
+  <text class="lb" x="20" y="522">Nét đứt phải: image kéo qua interface endpoint ECR; không có NAT thì còn cần gateway endpoint S3 cho layer.</text>
+</svg>

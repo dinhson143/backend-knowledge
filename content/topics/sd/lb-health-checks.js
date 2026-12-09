@@ -14,6 +14,13 @@ BK.topic({
     idea: "LB kiểm nhanh phần cục bộ, lỗi theo traffic thì outlier detection loại dần, dependency để monitoring riêng xử lý.",
     tradeoff: "Health check nông để lọt instance hỏng logic; fail open gửi traffic cả vào instance hỏng thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lb-health-checks-target-lifecycle.svg",
+      caption: "Vòng đời một target trong ALB qua năm bước, nhánh unhealthy, và phần traffic mới tăng dần khi slow start rồi về 0 lúc draining.",
+      source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+    },
+  ],
   table: {
     head: ["Mức kiểm", "Kiểm gì", "Ai nên hành động"],
     rows: [

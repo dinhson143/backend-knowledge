@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Tường EventStorming Big Picture cho một cửa hàng online: domain event màu cam dán rời rạc rồi xếp thành timeline, hotspot hồng đánh dấu câu hỏi, actor và hệ thống ngoài thêm khi cần, pivotal event Order Placed và Order Shipped chia tường thành ba vùng ứng viên bounded context: Bán hàng, Thanh toán, Giao hàng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="410" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ví dụ cửa hàng online: từ sticky rời rạc tới ba vùng ứng viên bounded context.</text>
+  <rect class="grp" x="20" y="40" width="720" height="80" rx="12"/>
+  <text class="hl" x="32" y="60">Chaotic exploration</text>
+  <rect class="grp" x="20" y="144" width="232" height="178" rx="12"/>
+  <text class="hl" x="32" y="164">Bán hàng</text>
+  <rect class="grp" x="262" y="144" width="232" height="178" rx="12"/>
+  <text class="hl" x="274" y="164">Thanh toán</text>
+  <rect class="grp" x="504" y="144" width="236" height="178" rx="12"/>
+  <text class="hl" x="516" y="164">Giao hàng</text>
+  <path class="ln" d="M380,122 L380,142" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="132" r="9"/><text class="nt" x="396" y="136">3</text>
+  <path class="ln" d="M30,296 L734,296" marker-end="url(#a)"/>
+  <text class="s" x="32" y="82">mỗi người tự dán,</text>
+  <text class="s" x="32" y="98">có trùng, chưa xếp</text>
+  <text class="lb" x="196" y="278" text-anchor="middle">pivotal</text>
+  <text class="lb" x="564" y="278" text-anchor="middle">pivotal</text>
+  <text class="s" x="690" y="312" text-anchor="end">thời gian</text>
+  <circle class="n" cx="162" cy="60" r="9"/><text class="nt" x="162" y="64">2</text>
+  <circle class="n" cx="382" cy="168" r="9"/><text class="nt" x="382" y="172">4</text>
+  <circle class="n" cx="154" cy="176" r="9"/><text class="nt" x="154" y="180">5</text>
+  <circle class="n" cx="257" cy="230" r="9"/><text class="nt" x="257" y="234">6</text>
+  <circle class="n" cx="499" cy="230" r="9"/><text class="nt" x="499" y="234">6</text>
+  <g transform="rotate(-3 228 72)"><rect x="180" y="58" width="96" height="28" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="228" y="76" style="font-size:11.5px">Order Placed</text></g>
+  <g transform="rotate(2 338 86)"><rect x="286" y="72" width="104" height="28" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="338" y="90" style="font-size:11.5px">Payment Failed</text></g>
+  <g transform="rotate(-2 456 70)"><rect x="404" y="56" width="104" height="28" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="456" y="74" style="font-size:11.5px">Order Shipped</text></g>
+  <g transform="rotate(3 570 88)"><rect x="520" y="74" width="100" height="28" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="570" y="92" style="font-size:11.5px">Order Placed</text></g>
+  <g transform="rotate(-2 686 72)"><rect x="632" y="58" width="108" height="28" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="686" y="76" style="font-size:11.5px">Item Added…</text></g>
+  <g><rect x="26" y="214" width="108" height="44" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="80" y="232.5" style="font-size:11.5px">Item Added</text><text class="c" x="80" y="247.5" style="font-size:11.5px">to Cart</text></g>
+  <g><rect x="142" y="214" width="108" height="44" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:2.6"/><text class="c" x="196" y="232.5" style="font-size:11.5px">Order</text><text class="c" x="196" y="247.5" style="font-size:11.5px">Placed</text></g>
+  <g><rect x="268" y="214" width="108" height="44" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="322" y="232.5" style="font-size:11.5px">Payment</text><text class="c" x="322" y="247.5" style="font-size:11.5px">Authorized</text></g>
+  <g><rect x="384" y="214" width="108" height="44" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="438" y="232.5" style="font-size:11.5px">Payment</text><text class="c" x="438" y="247.5" style="font-size:11.5px">Failed</text></g>
+  <g><rect x="510" y="214" width="108" height="44" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:2.6"/><text class="c" x="564" y="232.5" style="font-size:11.5px">Order</text><text class="c" x="564" y="247.5" style="font-size:11.5px">Shipped</text></g>
+  <g><rect x="626" y="214" width="108" height="44" rx="3" style="fill:#ffe2bf;stroke:#f08c00;stroke-width:1.2"/><text class="c" x="680" y="232.5" style="font-size:11.5px">Order</text><text class="c" x="680" y="247.5" style="font-size:11.5px">Delivered</text></g>
+  <g><rect x="154" y="178" width="84" height="24" rx="3" style="fill:#fff3bf;stroke:#d9a23a;stroke-width:1.2"/><text class="c" x="196" y="194" style="font-size:11.5px">Khách hàng</text></g>
+  <g><rect x="268" y="176" width="108" height="28" rx="3" style="fill:#ffdeeb;stroke:#e64980;stroke-width:1.2"/><text class="c" x="322" y="194" style="font-size:11.5px">Cổng thanh toán</text></g>
+  <g><rect x="384" y="170" width="108" height="38" rx="3" style="fill:#ffc2df;stroke:#d6336c;stroke-width:1.2"/><text class="c" x="438" y="185.5" style="font-size:11.5px">Lỗi thì giữ hàng</text><text class="c" x="438" y="200.5" style="font-size:11.5px">bao lâu?</text></g>
+  <line x1="20" y1="336" x2="740" y2="336" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="356" r="8"/><text class="nt" x="28" y="360">1</text><text class="lg" x="42" y="360">Mời domain expert và kỹ sư; 10–30+ người, tường 6–8 m.</text>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">2</text><text class="lg" x="42" y="380">Mỗi người tự viết event mình biết, dán theo ý mình.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">3</text><text class="lg" x="42" y="400">Cả nhóm xếp thành một timeline, bàn rồi mới bỏ trùng.</text>
+  <circle class="n" cx="388" cy="356" r="8"/><text class="nt" x="388" y="360">4</text><text class="lg" x="402" y="360">Sticky hồng đánh dấu câu hỏi, xung đột, điểm đau.</text>
+  <circle class="n" cx="388" cy="376" r="8"/><text class="nt" x="388" y="380">5</text><text class="lg" x="402" y="380">Thêm actor, hệ thống ngoài khi nhóm nói tới chúng.</text>
+  <circle class="n" cx="388" cy="396" r="8"/><text class="nt" x="388" y="400">6</text><text class="lg" x="402" y="400">Pivotal event chia tường; mỗi vùng là một ứng viên.</text>
+</svg>

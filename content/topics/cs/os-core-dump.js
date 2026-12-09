@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bật core dump để giữ bộ nhớ lúc chết, sáng hôm sau mở bằng gdb xem stack từng thread.",
     tradeoff: "File core có thể lớn gần bằng bộ nhớ process và chứa mọi secret trong RAM, nên cần giới hạn dung lượng và quyền đọc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-core-dump-path.svg",
+      caption: "Process chết vì signal Core, kernel kiểm điều kiện rồi theo `core_pattern` ghi file hoặc chuyển cho systemd-coredump, sau đó gdb cần đúng binary để in backtrace.",
+      source: "https://man7.org/linux/man-pages/man5/core.5.html",
+    },
+  ],
   sections: [
     {
       title: "Từ crash tới backtrace",

@@ -16,6 +16,13 @@ BK.topic({
     idea: "Để người hiểu nghiệp vụ kể quy trình bằng event trên tường, rồi tìm chỗ quy trình đổi giai đoạn và đổi ngôn ngữ.",
     tradeoff: "Cần đúng người trong phòng nhiều giờ; kết quả là ứng viên, vẫn phải kiểm bằng tiêu chí tách service.",
   },
+  diagrams: [
+    {
+      src: "content/svg/event-storming-big-picture.svg",
+      caption: "Tường Big Picture của một cửa hàng online: event dán rời rạc, xếp thành timeline, đánh dấu hotspot, rồi pivotal event chia thành ba vùng ứng viên bounded context.",
+      source: "https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet",
+    },
+  ],
   sections: [
     {
       title: "Quy trình workshop Big Picture",

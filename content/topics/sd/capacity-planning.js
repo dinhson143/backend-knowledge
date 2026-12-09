@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dự báo peak, đo capacity mỗi instance bằng load test, chừa N+2 và headroom cho lúc chờ scale.",
     tradeoff: "Capacity dư tốn tiền lúc thấp điểm; dự báo sai vẫn cần load shedding đỡ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/capacity-planning-n-plus-2.svg",
+      caption: "Ví dụ tính số instance: peak 1200 rps chia capacity 150 rps mỗi instance được 8, cộng 2 thành 10, rồi chừa headroom.",
+      source: "https://sre.google/sre-book/service-best-practices/",
+    },
+  ],
   sections: [
     {
       title: "Từ dự báo tới số instance",

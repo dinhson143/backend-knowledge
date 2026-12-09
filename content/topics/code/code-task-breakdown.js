@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia thành lát nhỏ có tiêu chí xong, tách phần chưa biết thành spike, báo khoảng kèm giả định.",
     tradeoff: "Chia và ước lượng tốn thời gian họp; con số vẫn sai nếu không cập nhật khi biết thêm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-task-breakdown-vertical-slices.svg",
+      caption: "Tích hợp thanh toán chia theo tầng thì không lát nào tự ra giá trị; chia lát dọc (tạo payment, webhook, hoàn tiền) cộng một spike, rồi chia task từ một ngày trở xuống và báo khoảng kèm giả định.",
+      source: "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
+    },
+  ],
   table: {
     head: ["Cách chia", "Ví dụ với tích hợp thanh toán", "Dùng khi"],
     rows: [

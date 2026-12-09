@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đếm tần suất từ log, tính sẵn top-k cho mỗi tiền tố, phục vụ từ bộ nhớ và cache.",
     tradeoff: "Gợi ý trễ so với xu hướng mới, và bộ nhớ tăng theo số tiền tố được lưu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/typeahead-system-read-build.svg",
+      caption: "Đường đọc của typeahead chỉ là debounce, chuẩn hoá, cache rồi một lần get top-k đã tính sẵn; đường build theo lô đếm tần suất từ log và nạp bảng tiền tố mới.",
+      source: "https://redis.io/docs/latest/commands/zrange/",
+    },
+  ],
   sections: [
     {
       title: "Đường đọc: từ phím gõ tới gợi ý",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Config đi qua review, validate, canary và bake như binary; app từ chối config hỏng và giữ bản cũ.",
     tradeoff: "Đổi config chậm hơn, và vẫn cần một đường khẩn cấp có kiểm soát cho lúc sự cố.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dynamic-config-rollout.svg",
+      caption: "Một thay đổi config đi qua review, validate, version bất biến và rollout dần; app từ chối config hỏng và chạy tiếp bản cũ.",
+      source: "https://sre.google/workbook/configuration-specifics/",
+    },
+  ],
   sections: [
     {
       title: "Đường đi của một thay đổi config",

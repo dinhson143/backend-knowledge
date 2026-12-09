@@ -17,6 +17,13 @@ BK.topic({
     idea: "Publish một lần lên SNS topic; mỗi service có SQS queue riêng subscribe topic và tự xử lý theo nhịp của mình.",
     tradeoff: "Standard queue có thể giao trùng và sai thứ tự; FIFO giữ thứ tự nhưng throughput thấp hơn và một message kẹt chặn cả group.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sqs-sns-fanout-lifecycle.svg",
+      caption: "SNS gửi một bản vào mỗi SQS queue subscribe; trong queue, message ẩn trong visibility timeout tới khi `DeleteMessage`, quá `maxReceiveCount` thì sang DLQ rồi được redrive; khớp sáu bước vòng đời message.",
+      source: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một message SQS",

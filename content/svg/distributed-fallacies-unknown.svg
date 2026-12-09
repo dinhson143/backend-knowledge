@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lời gọi qua mạng đi bốn bước: client gửi request, server xử lý, server gửi reply, client nhận reply; request mất, server chết giữa chừng hay reply mất đều cho client cùng một kết quả là timeout, và client không biết server đã làm hay chưa</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="382" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ba lỗi khác nhau ở phía server, nhưng client chỉ thấy một thứ: timeout.</text>
+  <rect class="grp" x="16" y="40" width="268" height="274" rx="12"/>
+  <rect class="grp" x="292" y="40" width="144" height="274" rx="12"/>
+  <rect class="grp" x="444" y="40" width="144" height="274" rx="12"/>
+  <rect class="grp" x="596" y="40" width="144" height="274" rx="12"/>
+  <rect class="srv" x="227" y="130" width="18" height="46" rx="8"/>
+  <rect class="bad" x="551" y="130" width="18" height="46" rx="8"/>
+  <rect class="srv" x="703" y="130" width="18" height="46" rx="8"/>
+  <path class="ln dash" d="M60,90 L60,250"/>
+  <path class="ln dash" d="M236,90 L236,250"/>
+  <path class="ln" d="M60,112 L226,126" marker-end="url(#a)"/>
+  <circle class="n" cx="100" cy="104" r="9"/><text class="nt" x="100" y="108">1</text>
+  <path class="ln" d="M226,190 L62,204" marker-end="url(#a)"/>
+  <circle class="n" cx="100" cy="182" r="9"/><text class="nt" x="100" y="186">3</text>
+  <path class="ln dash" d="M320,90 L320,240"/>
+  <path class="ln dash" d="M408,90 L408,240"/>
+  <path class="ln" d="M320,112 L364,120"/>
+  <path class="lnr dash" d="M314,112 L314,236"/>
+  <path class="ln dash" d="M472,90 L472,240"/>
+  <path class="ln dash" d="M560,90 L560,240"/>
+  <path class="ln" d="M472,112 L558,126" marker-end="url(#a)"/>
+  <path class="lnr dash" d="M466,112 L466,236"/>
+  <path class="ln dash" d="M624,90 L624,240"/>
+  <path class="ln dash" d="M712,90 L712,240"/>
+  <path class="ln" d="M624,112 L710,126" marker-end="url(#a)"/>
+  <path class="ln" d="M712,192 L672,200"/>
+  <path class="lnr dash" d="M618,112 L618,236"/>
+  <text class="hc" x="150" y="60" text-anchor="middle">Khi mọi thứ ổn</text>
+  <text class="sc" x="60" y="82" text-anchor="middle">Client</text>
+  <text class="sc" x="236" y="82" text-anchor="middle">Server</text>
+  <text class="code" x="146" y="136" text-anchor="middle">POST /orders</text>
+  <text class="code" x="146" y="214" text-anchor="middle">201 Created</text>
+  <text class="s" x="218" y="158" text-anchor="end">ghi DB</text>
+  <text class="lgg" x="66" y="240">biết chắc kết quả</text>
+  <text class="s" x="28" y="282">Chỉ khi tới bước 4 client mới biết</text>
+  <text class="s" x="28" y="300">server đã làm gì.</text>
+  <text class="hc" x="364" y="60" text-anchor="middle">Request mất</text>
+  <text class="sc" x="320" y="82" text-anchor="middle">Client</text>
+  <text class="sc" x="408" y="82" text-anchor="middle">Server</text>
+  <text class="lr" x="364" y="262" text-anchor="middle">client: timeout</text>
+  <text class="code" x="364" y="282" text-anchor="middle">UNKNOWN</text>
+  <text class="s" x="364" y="300" text-anchor="middle">server chưa làm</text>
+  <text class="hc" x="516" y="60" text-anchor="middle">Server chết</text>
+  <text class="sc" x="472" y="82" text-anchor="middle">Client</text>
+  <text class="sc" x="560" y="82" text-anchor="middle">Server</text>
+  <text class="lr" x="516" y="262" text-anchor="middle">client: timeout</text>
+  <text class="code" x="516" y="282" text-anchor="middle">UNKNOWN</text>
+  <text class="s" x="516" y="300" text-anchor="middle">làm dở hay xong?</text>
+  <text class="hc" x="668" y="60" text-anchor="middle">Reply mất</text>
+  <text class="sc" x="624" y="82" text-anchor="middle">Client</text>
+  <text class="sc" x="712" y="82" text-anchor="middle">Server</text>
+  <text class="lr" x="668" y="262" text-anchor="middle">client: timeout</text>
+  <text class="code" x="668" y="282" text-anchor="middle">UNKNOWN</text>
+  <text class="s" x="668" y="300" text-anchor="middle">server đã làm xong</text>
+  <circle class="n" cx="260" cy="152" r="9"/><text class="nt" x="260" y="156">2</text>
+  <circle class="n" cx="40" cy="222" r="9"/><text class="nt" x="40" y="226">4</text>
+  <path class="lnr" d="M362,115 L374,127 M374,115 L362,127" style="stroke-width:2.4"/>
+  <path class="lnr" d="M554,180 L566,192 M566,180 L554,192" style="stroke-width:2.4"/>
+  <path class="lnr" d="M660,195 L672,207 M672,195 L660,207" style="stroke-width:2.4"/>
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">1</text><text class="lg" x="42" y="354">Client gửi request; mạng có thể làm mất nó.</text>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">2</text><text class="lg" x="42" y="374">Server xử lý, có thể chết sau khi đã ghi DB.</text>
+  <circle class="n" cx="388" cy="350" r="8"/><text class="nt" x="388" y="354">3</text><text class="lg" x="402" y="354">Server gửi reply; reply có thể mất dù việc đã xong.</text>
+  <circle class="n" cx="388" cy="370" r="8"/><text class="nt" x="388" y="374">4</text><text class="lg" x="402" y="374">Hết timeout mà chưa có reply: kết quả là UNKNOWN.</text>
+</svg>

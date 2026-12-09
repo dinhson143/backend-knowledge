@@ -14,6 +14,13 @@ BK.topic({
     idea: "Khai báo môi trường thành file trong repo, review như code, dựng bằng một lệnh và xoá đi làm lại được.",
     tradeoff: "Container tốn RAM và thời gian build lần đầu; file môi trường không ai chạy thường xuyên cũng hỏng dần như doc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-dev-environment-one-command.svg",
+      caption: "Năm bước từ clone tới chạy được: dev container theo devcontainer.json, compose up --wait chờ Postgres healthy, seed chạy khi volume rỗng, app đọc địa chỉ db từ biến môi trường, down -v để dựng lại sạch.",
+      source: "https://docs.docker.com/compose/how-tos/startup-order/",
+    },
+  ],
   table: {
     head: ["Lớp", "Khai báo bằng", "Chặn lỗi gì"],
     rows: [

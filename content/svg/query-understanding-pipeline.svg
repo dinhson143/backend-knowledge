@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Năm bước một query đi qua trước khi tìm: chuẩn hoá Unicode và chữ thường bằng icu_normalizer, tách token bằng cùng analyzer với tài liệu, sửa chính tả bằng fuzziness AUTO cho iphon khớp iphone, mở rộng synonym laptop thành máy tính xách tay ở search analyzer, rồi tìm trên field giữ dấu và field asciifolding trong bool should để khớp nguyên văn được cộng điểm</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="374" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi bước nhận đầu ra của bước trước. Ví dụ bên phải cho từng bước.</text>
+  <rect class="srv" x="40" y="46" width="210" height="48" rx="8"/>
+  <text class="hc" x="145" y="66">Chuẩn hoá</text>
+  <text class="sc" x="145" y="85">icu_normalizer, nfkc_cf</text>
+  <rect class="grp" x="270" y="46" width="470" height="48" rx="8"/>
+  <rect class="srv" x="40" y="108" width="210" height="48" rx="8"/>
+  <text class="hc" x="145" y="128">Tách token</text>
+  <text class="sc" x="145" y="147">cùng analyzer với tài liệu</text>
+  <rect class="grp" x="270" y="108" width="470" height="48" rx="8"/>
+  <rect class="srv" x="40" y="170" width="210" height="48" rx="8"/>
+  <text class="hc" x="145" y="190">Sửa chính tả</text>
+  <text class="sc" x="145" y="209">fuzziness: AUTO</text>
+  <rect class="grp" x="270" y="170" width="470" height="48" rx="8"/>
+  <rect class="srv" x="40" y="232" width="210" height="48" rx="8"/>
+  <text class="hc" x="145" y="252">Mở rộng synonym</text>
+  <text class="sc" x="145" y="271">synonym_graph, lúc search</text>
+  <rect class="grp" x="270" y="232" width="470" height="48" rx="8"/>
+  <rect class="srv" x="40" y="294" width="210" height="48" rx="8"/>
+  <text class="hc" x="145" y="314">Tìm nhiều field</text>
+  <text class="sc" x="145" y="333">bool should: cộng điểm</text>
+  <rect class="grp" x="270" y="294" width="470" height="48" rx="8"/>
+  <path class="ln" d="M145,94 L145,106" marker-end="url(#a)"/>
+  <path class="ln" d="M145,156 L145,168" marker-end="url(#a)"/>
+  <path class="ln" d="M145,218 L145,230" marker-end="url(#a)"/>
+  <path class="ln" d="M145,280 L145,292" marker-end="url(#a)"/>
+  <text class="code" x="284" y="75">"Cà PHÊ"</text>
+  <text class="lg" x="350" y="75">→</text>
+  <text class="code" x="366.4" y="75">"cà phê"</text>
+  <text class="code" x="284" y="137">[cà] [phê]</text>
+  <text class="code" x="284" y="199">iphon</text>
+  <text class="lg" x="329" y="199">→ khớp</text>
+  <text class="code" x="377.4" y="199">iphone</text>
+  <text class="s" x="429.4" y="199">(5 ký tự: cho sai 1)</text>
+  <text class="code" x="284" y="261">laptop</text>
+  <text class="lg" x="336" y="261">→</text>
+  <text class="code" x="352.4" y="261">laptop | máy tính xách tay</text>
+  <text class="code" x="284" y="323">name</text>
+  <text class="s" x="322" y="323">giữ dấu</text>
+  <text class="lg" x="376.8" y="323">+</text>
+  <text class="code" x="393.2" y="323">name.folded</text>
+  <text class="s" x="480.2" y="323">asciifolding</text>
+  <circle class="n" cx="22" cy="70" r="9"/><text class="nt" x="22" y="74">1</text>
+  <circle class="n" cx="22" cy="132" r="9"/><text class="nt" x="22" y="136">2</text>
+  <circle class="n" cx="22" cy="194" r="9"/><text class="nt" x="22" y="198">3</text>
+  <circle class="n" cx="22" cy="256" r="9"/><text class="nt" x="22" y="260">4</text>
+  <circle class="n" cx="22" cy="318" r="9"/><text class="nt" x="22" y="322">5</text>
+  <text class="s" x="20" y="366">User gõ "ca phe" vẫn khớp name.folded; tài liệu có "cà phê" khớp cả hai field nên đứng trên.</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sơ đồ luồng dữ liệu của API upload để làm STRIDE: người dùng ngoài Internet gửi file qua gateway tới upload service, service ghi file vào object storage, ghi metadata vào database và ghi audit log; trust boundary nằm giữa Internet và gateway, giữa service và kho dữ liệu; mỗi mũi tên được hỏi sáu loại đe doạ, ví dụ Spoofing ở token, Tampering và Information Disclosure ở file trong kho, Repudiation khi thiếu log, Denial of Service với file khổng lồ, Elevation of Privilege khi file thực thi được</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Vẽ luồng dữ liệu, gạch trust boundary, rồi đi STRIDE theo từng mũi tên</text>
+  <rect class="ext" x="16" y="120" width="120" height="64" rx="8"/>
+  <text class="cb" x="76" y="148">Người dùng</text>
+  <text class="sc" x="76" y="164">Internet</text>
+  <line x1="170" y1="50" x2="170" y2="330" stroke="#c0392b" stroke-dasharray="4 4"/>
+  <text class="bad" x="178" y="62">trust boundary</text>
+  <rect class="k" x="200" y="120" width="130" height="64" rx="8"/>
+  <text class="cb" x="265" y="148">Gateway</text>
+  <text class="sc" x="265" y="164">xác thực token</text>
+  <rect class="srv" x="380" y="120" width="150" height="64" rx="8"/>
+  <text class="cb" x="455" y="148">Upload service</text>
+  <text class="sc" x="455" y="164">kiểm loại, size</text>
+  <line x1="560" y1="50" x2="560" y2="330" stroke="#c0392b" stroke-dasharray="4 4"/>
+  <text class="bad" x="568" y="62">trust boundary</text>
+  <rect class="box" x="600" y="76" width="144" height="50" rx="8"/>
+  <text class="cb" x="672" y="105">Object storage</text>
+  <rect class="box" x="600" y="142" width="144" height="50" rx="8"/>
+  <text class="cb" x="672" y="171">DB metadata</text>
+  <rect class="box" x="600" y="208" width="144" height="50" rx="8"/>
+  <text class="cb" x="672" y="237">Audit log</text>
+  <path class="lr" d="M136,152 L200,152" marker-end="url(#r)"/>
+  <path class="ln" d="M330,152 L380,152" marker-end="url(#a)"/>
+  <path class="ln" d="M530,140 L600,101" marker-end="url(#a)"/>
+  <path class="ln" d="M530,160 L600,167" marker-end="url(#a)"/>
+  <path class="ln" d="M530,176 L600,233" marker-end="url(#a)"/>
+  <rect class="red" x="16" y="214" width="140" height="40" rx="8"/>
+  <text class="cb" x="86" y="238">S: token giả</text>
+  <rect class="red" x="16" y="266" width="140" height="40" rx="8"/>
+  <text class="cb" x="86" y="290">D: file khổng lồ</text>
+  <rect class="red" x="380" y="214" width="150" height="40" rx="8"/>
+  <text class="cb" x="455" y="238">E: file chạy được</text>
+  <rect class="red" x="600" y="270" width="144" height="40" rx="8"/>
+  <text class="cb" x="672" y="294">R: thiếu log</text>
+  <rect class="red" x="600" y="320" width="144" height="40" rx="8"/>
+  <text class="cb" x="672" y="344">T, I: file ở kho</text>
+  <circle class="n" cx="30" cy="120" r="9"/><text class="nt" x="30" y="124">1</text>
+  <circle class="n" cx="188" cy="86" r="9"/><text class="nt" x="188" y="90">2</text>
+  <circle class="n" cx="30" cy="214" r="9"/><text class="nt" x="30" y="218">3</text>
+  <circle class="n" cx="394" cy="120" r="9"/><text class="nt" x="394" y="124">4</text>
+  <line x1="20" y1="382" x2="740" y2="382" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">1</text>
+  <text class="lg" x="42" y="406">Đang làm gì: vẽ external entity, process, kho dữ liệu và luồng dữ liệu giữa chúng.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">2</text>
+  <text class="lg" x="42" y="426">Gạch trust boundary ở chỗ mức tin cậy đổi; dữ liệu qua đó là dữ liệu chưa kiểm.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">3</text>
+  <text class="lg" x="42" y="446">Cái gì có thể sai: hỏi từng mũi tên qua sáu loại STRIDE (hộp đỏ là ví dụ).</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">4</text>
+  <text class="lg" x="42" y="466">Làm gì với nó: mitigate, eliminate, transfer hay accept; rồi kiểm lại đã đủ tốt chưa.</text>
+</svg>

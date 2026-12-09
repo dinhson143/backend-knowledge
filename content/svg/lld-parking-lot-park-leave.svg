@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sequence gửi và lấy xe máy: cổng gọi park, ParkingLot giữ lock, hỏi Level 1 tìm chỗ nhỏ nhất vừa là MEDIUM, Spot tự kiểm can_fit rồi nhận xe, trả Ticket số 1; khi ra, leave(1) pop vé và nhả chỗ trong lock, tính phí ngoài lock 70 phút thành 2 giờ; gọi lại leave(1) bị từ chối vì vé đã dùng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Xe máy vào lúc 08:00, ra lúc 09:10; tầng 1 chỉ có chỗ MEDIUM và LARGE</text>
+  <rect class="app" x="25" y="40" width="110" height="40" rx="8"/>
+  <text class="hc" x="80" y="57">Cổng vào/ra</text>
+  <text class="sc" x="80" y="73">caller</text>
+  <path class="life" d="M80,80 L80,486"/>
+  <rect class="srv" x="175" y="40" width="150" height="40" rx="8"/>
+  <text class="hc" x="250" y="57">ParkingLot</text>
+  <text class="sc" x="250" y="73">active · parked · lock</text>
+  <path class="life" d="M250,80 L250,486"/>
+  <rect class="app" x="365" y="40" width="110" height="40" rx="8"/>
+  <text class="hc" x="420" y="57">Level 1</text>
+  <text class="sc" x="420" y="73">spots: M, L</text>
+  <path class="life" d="M420,80 L420,486"/>
+  <rect class="app" x="505" y="40" width="110" height="40" rx="8"/>
+  <text class="hc" x="560" y="57">Spot 1-M</text>
+  <text class="sc" x="560" y="73">size MEDIUM</text>
+  <path class="life" d="M560,80 L560,486"/>
+  <rect class="ext" x="625" y="40" width="110" height="40" rx="8"/>
+  <text class="hc" x="680" y="57">HourlyFee</text>
+  <text class="sc" x="680" y="73">FeePolicy</text>
+  <path class="life" d="M680,80 L680,486"/>
+  <rect class="hit" x="244" y="96" width="12" height="154" rx="2"/>
+  <rect class="hit" x="244" y="286" width="12" height="72" rx="2"/>
+  <rect class="hit" x="244" y="446" width="12" height="36" rx="2"/>
+  <path class="ln" d="M84,112 L246,112" marker-end="url(#a)"/>
+  <circle class="n" cx="96" cy="101" r="9"/><text class="nt" x="96" y="105">1</text>
+  <text class="mono" x="110" y="106">park(xe máy)</text>
+  <text class="s" x="262" y="128">xe chưa có trong bãi</text>
+  <path class="ln" d="M254,156 L416,156" marker-end="url(#a)"/>
+  <circle class="n" cx="266" cy="145" r="9"/><text class="nt" x="266" y="149">2</text>
+  <text class="mono" x="280" y="150">find_spot(v)</text>
+  <text class="s" x="428" y="174">quét: M trước L</text>
+  <path class="ln dash" d="M416,192 L254,192" marker-end="url(#a)"/>
+  <text class="ms" x="260" y="186">Spot 1-M</text>
+  <path class="ln" d="M254,220 L556,220" marker-end="url(#a)"/>
+  <circle class="n" cx="266" cy="209" r="9"/><text class="nt" x="266" y="213">3</text>
+  <text class="mono" x="280" y="214">assign(v): can_fit?</text>
+  <path class="ln dash" d="M246,244 L84,244" marker-end="url(#a)"/>
+  <text class="ms" x="90" y="238">Ticket #1, 08:00</text>
+  <line x1="20" y1="266" x2="740" y2="266" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text class="s" x="740" y="280" text-anchor="end">70 phút sau</text>
+  <path class="ln" d="M84,302 L246,302" marker-end="url(#a)"/>
+  <circle class="n" cx="96" cy="291" r="9"/><text class="nt" x="96" y="295">4</text>
+  <text class="mono" x="110" y="296">leave(1)</text>
+  <text class="s" x="262" y="318">active.pop(1): lấy và xoá vé</text>
+  <path class="ln" d="M254,350 L556,350" marker-end="url(#a)"/>
+  <text class="mono" x="260" y="344">release()</text>
+  <path class="ln" d="M254,384 L676,384" marker-end="url(#a)"/>
+  <circle class="n" cx="266" cy="373" r="9"/><text class="nt" x="266" y="377">5</text>
+  <text class="mono" x="280" y="378">fee(ticket, 09:10)</text>
+  <text class="s" x="674" y="400" text-anchor="end">70 phút → 2 giờ</text>
+  <path class="ln dash" d="M676,414 L254,414" marker-end="url(#a)"/>
+  <text class="ms" x="260" y="408">2 × rates[SMALL]</text>
+  <path class="ln dash" d="M246,432 L84,432" marker-end="url(#a)"/>
+  <text class="ms" x="90" y="426">phí</text>
+  <path class="lnr" d="M84,462 L246,462" marker-end="url(#r)"/>
+  <circle class="n" cx="96" cy="451" r="9"/><text class="nt" x="96" y="455">6</text>
+  <text class="mono" x="110" y="456">leave(1) lần hai</text>
+  <text class="red" x="262" y="478">pop trả None → ParkingError</text>
+  <rect class="hit" x="600" y="476" width="10" height="14" rx="2"/>
+  <text class="s" x="616" y="488">đoạn giữ lock</text>
+  <line x1="20" y1="500" x2="740" y2="500" stroke="#e2e8f0"/><circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">1</text><text class="lg" x="42" y="520">Cổng gọi <tspan class="code">park</tspan>; trong lock, kiểm xe chưa ở trong bãi.</text><circle class="n" cx="28" cy="536" r="8"/><text class="nt" x="28" y="540">2</text><text class="lg" x="42" y="540">Level quét chỗ đã sắp theo cỡ: MEDIUM trước LARGE.</text><circle class="n" cx="28" cy="556" r="8"/><text class="nt" x="28" y="560">3</text><text class="lg" x="42" y="560">Spot tự kiểm <tspan class="code">can_fit</tspan> rồi nhận xe; ParkingLot ghi vé.</text><circle class="n" cx="398" cy="516" r="8"/><text class="nt" x="398" y="520">4</text><text class="lg" x="412" y="520"><tspan class="code">leave(1)</tspan>: <tspan class="code">pop</tspan> vé và nhả chỗ trong cùng lock.</text><circle class="n" cx="398" cy="536" r="8"/><text class="nt" x="398" y="540">5</text><text class="lg" x="412" y="540">Phí tính ngoài lock: 70 phút làm tròn lên 2 giờ.</text><circle class="n" cx="398" cy="556" r="8"/><text class="nt" x="398" y="560">6</text><text class="lg" x="412" y="560">Vé #1 dùng lại: <tspan class="code">pop</tspan> trả None, cổng nhận lỗi.</text>
+</svg>

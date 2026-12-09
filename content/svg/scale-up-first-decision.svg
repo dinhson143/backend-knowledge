@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Quyết định theo thứ tự cho database chạm 80% CPU: tìm bottleneck, gỡ lãng phí bằng query, index, cache, nâng máy kèm headroom và standby, chỉ chuyển sang scale out khi đỉnh dự kiến gần trần máy lớn nhất hoặc cần chịu lỗi cả AZ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="328" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Database chạm 80% CPU. Mỗi bước chỉ làm khi bước trước không gỡ được bottleneck.</text>
+  <rect class="box" x="20" y="50" width="172" height="96" rx="8"/>
+  <text class="hc" x="106" y="92">Tìm bottleneck</text>
+  <text class="sc" x="106" y="112">đo tầng nào đầy trước</text>
+  <text class="sc" x="106" y="132">DB đầy: thêm web vô ích</text>
+  <circle class="n" cx="36" cy="66" r="9"/><text class="nt" x="36" y="70">1</text>
+  <path class="ln" d="M192,98 L200,98" marker-end="url(#a)"/>
+  <rect class="box" x="202" y="50" width="172" height="96" rx="8"/>
+  <text class="hc" x="288" y="92">Gỡ lãng phí</text>
+  <text class="sc" x="288" y="112">query chậm, index, cache</text>
+  <text class="sc" x="288" y="132">rẻ hơn mọi cách mua máy</text>
+  <circle class="n" cx="218" cy="66" r="9"/><text class="nt" x="218" y="70">2</text>
+  <path class="ln" d="M374,98 L382,98" marker-end="url(#a)"/>
+  <rect class="srv" x="384" y="50" width="172" height="96" rx="8"/>
+  <text class="hc" x="470" y="92">Nâng máy + headroom</text>
+  <text class="sc" x="470" y="112">cỡ dư so với đỉnh dự kiến</text>
+  <text class="sc" x="470" y="132">standby đồng bộ ở AZ khác</text>
+  <circle class="n" cx="400" cy="66" r="9"/><text class="nt" x="400" y="70">3</text>
+  <path class="ln" d="M556,98 L564,98" marker-end="url(#a)"/>
+  <rect class="ext" x="566" y="50" width="172" height="96" rx="8"/>
+  <text class="hc" x="652" y="92">Scale out</text>
+  <text class="sc" x="652" y="112">đỉnh gần trần máy to nhất</text>
+  <text class="sc" x="652" y="132">hoặc cần chịu lỗi cả AZ</text>
+  <circle class="n" cx="582" cy="66" r="9"/><text class="nt" x="582" y="70">4</text>
+  <text class="ttl" x="20" y="176">Trần của một máy (tra lại trước khi trích)</text>
+  <text class="s" x="20" y="198">Máy memory optimized lớn nhất trên EC2: u8inh-48tb.516xlarge, 2.064 vCPU, 49.152 GiB RAM.</text>
+  <rect class="grp" x="20" y="214" width="352" height="96" rx="10"/>
+  <text class="hl" x="32" y="234">Scale up giữ được</text>
+  <text class="lg" x="32" y="254">transaction cục bộ, không shard key,</text>
+  <text class="lg" x="32" y="272">không commit phân tán, không sửa code.</text>
+  <text class="lgr" x="32" y="296">Tầng app stateless thì scale out ngay.</text>
+  <rect class="grp" x="388" y="214" width="352" height="96" rx="10"/>
+  <text class="hl" x="400" y="234">Cái giá phải đỡ</text>
+  <text class="lr" x="400" y="254">SPOF; đổi cỡ EC2 phải stop instance;</text>
+  <text class="lr" x="400" y="272">trần cứng sẽ tới, partition muộn khó hơn.</text>
+  <text class="lgr" x="400" y="296">Lên kế hoạch shard trước khi chạm trần.</text>
+</svg>

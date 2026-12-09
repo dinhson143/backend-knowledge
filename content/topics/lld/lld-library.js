@@ -14,6 +14,12 @@ BK.topic({
     idea: "Tách thông tin mô tả (Book) khỏi vật thể có trạng thái (Copy); luật mượn, hàng chờ, phạt nằm ở `Library`.",
     tradeoff: "Thêm một class và một bước tra ISBN sang bản sao; đổi lại thêm cuốn, đặt trước, thống kê đều tự nhiên.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-library-copy-states.svg",
+      caption: "Bản sao c1 đi AVAILABLE → LOANED → ON_HOLD → LOANED: An trả trễ 2 ngày bị phạt 20, cuốn được giữ cho Bình đang chờ thay vì lên kệ.",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",
@@ -80,6 +86,29 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Một cuốn đi qua hàng chờ",
+      intro: "Ví dụ: đầu sách S chỉ có bản c1; luật mượn 14 ngày, giữ 3 ngày, phạt 10 mỗi ngày trễ.",
+      flow: true,
+      points: [
+        {
+          t: "**Mượn từ kệ** — Ngày 01/03 An mượn c1: c1 sang LOANED, `Loan` có hạn 15/03.",
+          why: "`checkout` dọn hold hết hạn trước, rồi kiểm nợ phạt và số cuốn đang mượn. Cuốn đang giữ cho chính người gọi được lấy trước cuốn trên kệ.",
+        },
+        {
+          t: "**Đặt trước** — Ngày 05/03 Bình gọi `reserve`: kệ hết cuốn nên Bình vào cuối hàng chờ của S.",
+          why: "Hàng chờ gắn với đầu sách vì Bình cần cuốn nào của S cũng được. Còn cuốn trên kệ thì `reserve` từ chối, vì mượn luôn là đủ.",
+        },
+        {
+          t: "**Trả trễ, chuyển cho hàng chờ** — Ngày 17/03 An trả: phạt 2 × 10 = 20, c1 sang ON_HOLD cho Bình tới 20/03.",
+          why: "`release` lấy người đầu hàng ngay lúc trả. Nếu đặt lên kệ trước rồi mới báo Bình, người không xếp hàng có thể mượn mất cuốn đó.",
+        },
+        {
+          t: "**Người được giữ mượn** — Ngày 19/03 Bình gọi `checkout`: cuốn giữ cho Bình được chọn, sang LOANED.",
+          why: "Người khác gọi `checkout` lúc này chỉ thấy cuốn AVAILABLE, nên bị báo hết cuốn. Bình không tới thì sau 20/03 `expire_holds` chuyển c1 cho người kế tiếp hoặc lên kệ.",
+        },
+      ],
     },
     {
       title: "Bước 4: Implementation (Python 3.12+)",

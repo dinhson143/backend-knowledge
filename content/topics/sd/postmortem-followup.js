@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi action item là một bug có owner và priority, được theo dõi tới khi đóng như việc của sprint.",
     tradeoff: "Item prevent tốn công hơn item mitigate và cạnh tranh trực tiếp với việc làm tính năng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/postmortem-followup-loop.svg",
+      caption: "Vòng theo dõi action item từ gom chủ đề tới hỏi lại khi sự cố lặp, và các mốc MTTD, MTTM, MTTR trên một sự cố.",
+      source: "https://sre.google/workbook/postmortem-culture/",
+    },
+  ],
   sections: [
     {
       title: "Action item tốt",

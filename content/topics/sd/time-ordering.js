@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo khoảng bằng đồng hồ không lùi; sắp thứ tự bằng bộ đếm đi theo message, không bằng giờ máy.",
     tradeoff: "Logical clock không biết giờ thật; đồng hồ có biên sai số thì phải chờ hết biên.",
   },
+  diagrams: [
+    {
+      src: "content/svg/time-ordering-lamport.svg",
+      caption: "Lamport clock trên ba process: message mang timestamp, bên nhận nhảy tới max + 1; khung dưới là ví dụ last-write-wins theo giờ máy bỏ nhầm ghi mới hơn.",
+      source: "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+    },
+  ],
   table: {
     head: ["Đồng hồ", "Dùng cho", "Bẫy"],
     rows: [
@@ -43,6 +50,18 @@ BK.topic({
       },
     ],
   },
+  sections: [
+    {
+      title: "Lamport clock từng bước",
+      intro: "Ba luật áp ở mọi process; luật 3 làm bộ đếm của bên nhận luôn vượt bên gửi.",
+      flow: true,
+      points: [
+        { t: "**Tăng trước mỗi sự kiện** — process tăng bộ đếm của mình giữa hai sự kiện liên tiếp.", why: "Nhờ vậy hai sự kiện trong cùng một process luôn có số tăng dần theo thứ tự xảy ra (https://lamport.azurewebsites.net/pubs/time-clocks.pdf)." },
+        { t: "**Gửi kèm timestamp** — message mang giá trị bộ đếm của bên gửi lúc gửi.", why: "Bên nhận cần biết sự kiện gửi mang số bao nhiêu để xếp sự kiện nhận đứng sau nó." },
+        { t: "**Nhận thì nhảy vượt** — bộ đếm bên nhận thành max(bộ đếm mình, timestamp nhận) + 1.", why: "Không có bước này, bên nhận có đồng hồ chậm sẽ gán cho sự kiện nhận số nhỏ hơn sự kiện gửi, sai nhân quả. Đổi lại số lớn hơn không chứng minh xảy ra sau: hai sự kiện đồng thời vẫn có số khác nhau, cần vector clock để nhận ra." },
+      ],
+    },
+  ],
   points: [
     {
       t: "**Đo timeout, latency, TTL bằng monotonic clock**, không bằng hiệu hai lần đọc wall clock.",

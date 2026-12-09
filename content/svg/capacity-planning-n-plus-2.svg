@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ dự báo tới số instance, ví dụ: dự báo peak 1200 rps gồm tăng trưởng tự nhiên và đợt khuyến mãi; load test đo một instance chịu 150 rps khi p99 còn đạt SLO; N bằng 1200 chia 150 là 8, cộng 2 thành 10; chừa headroom vì instance mới cần thời gian khởi động và làm nóng; đo lại sau release hay đổi phần cứng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="412" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ví dụ số tròn: cùng một phép tính, đổi capacity mỗi instance là đổi cả kết quả.</text>
+  <rect class="app" x="20" y="60" width="160" height="70" rx="8"/>
+  <text class="hc" x="100" y="83">Dự báo peak</text>
+  <text class="sc" x="100" y="100">organic 1000 rps</text>
+  <text class="sc" x="100" y="116">+ khuyến mãi 200 rps</text>
+  <circle class="n" cx="22" cy="62" r="9"/><text class="nt" x="22" y="66">1</text>
+  <rect class="srv" x="210" y="60" width="160" height="70" rx="8"/>
+  <text class="hc" x="290" y="83">Capacity 1 instance</text>
+  <text class="sc" x="290" y="100">load test: 150 rps</text>
+  <text class="sc" x="290" y="116">p99 còn đạt SLO</text>
+  <circle class="n" cx="212" cy="62" r="9"/><text class="nt" x="212" y="66">2</text>
+  <rect class="srv" x="400" y="60" width="160" height="70" rx="8"/>
+  <text class="hc" x="480" y="83">N + 2</text>
+  <text class="sc" x="480" y="100">1200 / 150 = 8</text>
+  <text class="sc" x="480" y="116">+ 2 = 10 instance</text>
+  <circle class="n" cx="402" cy="62" r="9"/><text class="nt" x="402" y="66">3</text>
+  <rect class="ext" x="590" y="60" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="83">Headroom</text>
+  <text class="sc" x="665" y="100">spike tới trước</text>
+  <text class="sc" x="665" y="116">khi scale kịp</text>
+  <circle class="n" cx="592" cy="62" r="9"/><text class="nt" x="592" y="66">4</text>
+  <rect class="app" x="400" y="190" width="340" height="70" rx="8"/>
+  <text class="hc" x="570" y="213">Đo lại sau thay đổi lớn</text>
+  <text class="sc" x="570" y="230">release, đổi mix request, đổi phần cứng → capacity</text>
+  <text class="sc" x="570" y="246">đổi</text>
+  <circle class="n" cx="402" cy="192" r="9"/><text class="nt" x="402" y="196">5</text>
+  <text class="scl" x="20" y="200">Vì sao +2: một instance đang</text>
+  <text class="scl" x="20" y="215">bảo trì, một instance hỏng bất ngờ.</text>
+  <path class="ln" d="M180,95 L210,95" marker-end="url(#a)"/>
+  <path class="ln" d="M370,95 L400,95" marker-end="url(#a)"/>
+  <path class="ln" d="M560,95 L590,95" marker-end="url(#a)"/>
+  <path class="ln" d="M665,128 L665,188" marker-end="url(#a)"/>
+  <path class="ln dash" d="M400,220 L290,220 L290,130" marker-end="url(#a)"/>
+  <text class="lb" x="345" y="234" style="text-anchor:middle">quay lại bước 2</text>
+  <line x1="20" y1="280" x2="740" y2="280" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="302" r="8"/><text class="nt" x="28" y="306">1</text>
+  <text class="lg" x="42" y="306">Tách tăng trưởng tự nhiên với đột biến do ra mắt, khuyến mãi.</text>
+  <circle class="n" cx="28" cy="322" r="8"/><text class="nt" x="28" y="326">2</text>
+  <text class="lg" x="42" y="326">Load test tới điểm gãy, ghi tải tối đa mà p99 còn đạt SLO.</text>
+  <circle class="n" cx="28" cy="342" r="8"/><text class="nt" x="28" y="346">3</text>
+  <text class="lg" x="42" y="346">N = peak chia capacity, làm tròn lên, rồi cộng 2.</text>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">4</text>
+  <text class="lg" x="42" y="366">Chừa headroom vì instance mới cần khởi động và làm nóng.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">5</text>
+  <text class="lg" x="42" y="386">Release, mix request, phần cứng đổi thì đo lại capacity.</text>
+</svg>

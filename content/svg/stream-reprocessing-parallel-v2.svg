@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chạy lại pipeline bằng bản mới song song: input topic orders còn đủ retention; job v2 với group id mới đọc từ đầu và ghi ra bảng revenue_v2; v2 tắt side effect như email và webhook; v2 bị giới hạn throughput; khi lag của v2 về gần 0 thì so tổng và mẫu với revenue_v1; trỏ view revenue sang revenue_v2, giữ v1 tới khi chắc chắn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="410" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Job v1 có bug ba ngày: chạy v2 song song ra bảng mới, so xong mới đổi reader.</text>
+  <rect class="ext" x="20" y="70" width="150" height="240" rx="8"/>
+  <text class="hc" x="95" y="170">Topic orders</text>
+  <text class="sc" x="95" y="188">retention còn</text>
+  <text class="sc" x="95" y="204">event trước</text>
+  <text class="sc" x="95" y="220">lúc lỗi</text>
+  <rect class="bad" x="212" y="70" width="200" height="80" rx="8"/>
+  <text class="hc" x="312" y="106">Job v1 (có bug)</text>
+  <text class="sc" x="312" y="124">group revenue-v1</text>
+  <rect class="srv" x="212" y="210" width="200" height="100" rx="8"/>
+  <text class="hc" x="312" y="240">Job v2</text>
+  <text class="sc" x="312" y="258">group revenue-v2, từ đầu</text>
+  <text class="sc" x="312" y="274">tắt email, webhook</text>
+  <text class="sc" x="312" y="290">giới hạn throughput</text>
+  <rect class="box" x="452" y="70" width="136" height="80" rx="8"/>
+  <text class="hc" x="520" y="114">revenue_v1</text>
+  <rect class="box" x="452" y="210" width="136" height="100" rx="8"/>
+  <text class="hc" x="520" y="256">revenue_v2</text>
+  <text class="sc" x="520" y="274">lag về gần 0</text>
+  <rect class="app" x="620" y="140" width="120" height="90" rx="8"/>
+  <text class="hc" x="680" y="181">view revenue</text>
+  <text class="sc" x="680" y="199">reader đọc ở đây</text>
+  <path class="ln" d="M170,110 L210,110" marker-end="url(#a)"/>
+  <path class="ln" d="M170,260 L210,260" marker-end="url(#a)"/>
+  <circle class="n" cx="191" cy="246" r="9"/>
+  <text class="nt" x="191" y="250">2</text>
+  <path class="ln" d="M412,110 L450,110" marker-end="url(#a)"/>
+  <path class="ln" d="M412,260 L450,260" marker-end="url(#a)"/>
+  <path class="ln dash" d="M520,150 L520,208" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="536" cy="180" r="9"/>
+  <text class="nt" x="536" y="184">5</text>
+  <path class="ln dash" d="M588,110 L680,110 L680,138" marker-end="url(#a)"/>
+  <path class="ln" d="M588,260 L680,260 L680,232" marker-end="url(#a)"/>
+  <circle class="n" cx="634" cy="260" r="9"/>
+  <text class="nt" x="634" y="264">6</text>
+  <circle class="n" cx="36" cy="86" r="9"/>
+  <text class="nt" x="36" y="90">1</text>
+  <circle class="n" cx="228" cy="226" r="9"/>
+  <text class="nt" x="228" y="230">3</text>
+  <circle class="n" cx="228" cy="292" r="9"/>
+  <text class="nt" x="228" y="296">4</text>
+  <line x1="20" y1="332" x2="740" y2="332" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="352" r="8"/>
+  <text class="nt" x="28" y="356">1</text>
+  <text class="lg" x="42" y="356">Kiểm event cũ nhất cần tính lại còn trong retention.</text>
+  <circle class="n" cx="28" cy="372" r="8"/>
+  <text class="nt" x="28" y="376">2</text>
+  <text class="lg" x="42" y="376">Deploy v2: group id mới, bảng output mới.</text>
+  <circle class="n" cx="28" cy="392" r="8"/>
+  <text class="nt" x="28" y="396">3</text>
+  <text class="lg" x="42" y="396">Tắt side effect của v2 khi đang tính lại.</text>
+  <circle class="n" cx="388" cy="352" r="8"/>
+  <text class="nt" x="388" y="356">4</text>
+  <text class="lg" x="402" y="356">Giới hạn tốc độ v2 để không đè DB đang phục vụ.</text>
+  <circle class="n" cx="388" cy="372" r="8"/>
+  <text class="nt" x="388" y="376">5</text>
+  <text class="lg" x="402" y="376">Lag v2 về gần 0 thì so tổng và mẫu với v1.</text>
+  <circle class="n" cx="388" cy="392" r="8"/>
+  <text class="nt" x="388" y="396">6</text>
+  <text class="lg" x="402" y="396">Trỏ view sang revenue_v2, giữ v1 tới khi chắc.</text>
+</svg>

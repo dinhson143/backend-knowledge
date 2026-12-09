@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dựng mô hình trước: đỉnh, cạnh, có hướng, có trọng số, hỏi gì; câu trả lời chọn khuôn.",
     tradeoff: "DFS đệ quy ngắn nhưng dễ vượt giới hạn; BFS lặp an toàn nhưng queue tốn bộ nhớ cả một tầng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-graphs-kahn-topo.svg",
+      caption: "Kahn lấy dần môn có in-degree 0 trên bốn môn 0 → 1, 0 → 2, 1 → 3, 2 → 3 và lấy đủ 4 môn nên không có cycle.",
+      source: "https://leetcode.com/problems/course-schedule/",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Khuôn", "Độ phức tạp"],
     rows: [
@@ -26,6 +33,16 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Topological sort bằng Kahn",
+      flow: true,
+      points: [
+        { t: "**Dựng cạnh và in-degree** — Cạnh đi `pre → course`; `indeg[v]` đếm tiên quyết chưa xong của v.", why: "Đề cho `[a, b]` nghĩa là b phải học trước a, nên cạnh đi từ b sang a. Sai chiều thì thứ tự topo bị ngược." },
+        { t: "**Khởi động queue** — Cho mọi đỉnh có in-degree 0 vào queue.", why: "Đỉnh không có tiên quyết làm được ngay. Trong ví dụ bốn môn, chỉ môn 0 không cần môn nào trước." },
+        { t: "**Lấy ra và giảm in-degree** — Lấy u, trừ 1 in-degree mỗi đỉnh kề; đỉnh về 0 thì vào queue.", why: "In-degree về 0 nghĩa là mọi tiên quyết đã đứng trước trong thứ tự. Thứ tự lấy ra là một thứ tự topo, ví dụ 0, 1, 2, 3." },
+        { t: "**Đếm đỉnh đã lấy** — Số đỉnh lấy ra nhỏ hơn n nghĩa là có cycle.", why: "Đỉnh trong cycle luôn còn ít nhất một tiên quyết chưa xong, nên in-degree không bao giờ về 0. Thêm cạnh 3 → 0 vào ví dụ thì queue rỗng ngay từ đầu." },
+      ],
+    },
     {
       title: "Template: BFS trên grid (đếm đảo)",
       code: {

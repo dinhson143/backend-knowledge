@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thiết kế kiểu dữ liệu sao cho mọi thứ tự áp dụng thao tác đều ra cùng kết quả.",
     tradeoff: "Mỗi kiểu dữ liệu cần luật gộp riêng, và thao tác như xoá để lại tombstone làm tốn bộ nhớ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/crdt-conflict-resolution-compare.svg",
+      caption: "Hai replica cùng +1 lượt thích lúc mất mạng: LWW còn 11 và mất một lượt, version vector giữ hai sibling, counter CRDT gộp ra 12.",
+      source: "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+    },
+  ],
   table: {
     head: ["Cách", "Ghi đồng thời xử lý ra sao", "Giá phải trả"],
     rows: [

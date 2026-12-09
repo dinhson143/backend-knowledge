@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi tầng một security group; tầng sau chỉ nhận traffic từ security group của tầng trước, network ACL chặn thô ở subnet.",
     tradeoff: "Network ACL stateless nên phải tự mở port trả về, sai một rule là đứt kết nối khó dò.",
   },
+  diagrams: [
+    {
+      src: "content/svg/aws-security-groups-nacl-packet-path.svg",
+      caption: "Năm chặng của một request HTTPS qua network ACL stateless và security group stateful, và vì sao chiều về phải mở dải ephemeral port ở network ACL.",
+      source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    },
+  ],
   sections: [
     {
       title: "Security group hay network ACL",

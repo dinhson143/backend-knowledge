@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chia queue Celery theo loại task: ứng dụng dùng task_routes đưa send_password_reset vào queue urgent, export_report vào slow, sync_to_crm vào crm; mỗi queue có deployment worker riêng (-Q urgent -c 8; -Q slow -c 2 prefetch 1; -Q crm -c 1 với rate_limit 5/s); rate limit tính trên từng worker nên 3 worker crm cho tổng 15/s</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .mine { fill: #eef4ff; stroke: #1d4ed8; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cl { font-size: 12.5px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b42318; }
+      .redc { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi queue một nhóm worker riêng: task dài không chiếm process của task gấp.</text>
+
+  <!-- Producer -->
+  <rect class="grp" x="16" y="40" width="208" height="340" rx="12"/>
+  <text class="hl" x="28" y="60">Ứng dụng shop (producer)</text>
+  <text class="scl" x="28" y="78">task_routes chọn queue</text>
+  <rect class="app" x="28" y="100" width="184" height="48" rx="8"/>
+  <text class="mono" x="120" y="120">send_password_reset</text>
+  <text class="sc" x="120" y="138">người dùng đang chờ</text>
+  <rect class="app" x="28" y="200" width="184" height="48" rx="8"/>
+  <text class="mono" x="120" y="220">export_report</text>
+  <text class="sc" x="120" y="238">chạy hàng phút</text>
+  <rect class="app" x="28" y="300" width="184" height="48" rx="8"/>
+  <text class="mono" x="120" y="320">sync_to_crm</text>
+  <text class="sc" x="120" y="338">API ngoài có quota</text>
+
+  <!-- Broker -->
+  <rect class="grp" x="248" y="40" width="180" height="340" rx="12"/>
+  <text class="hl" x="260" y="60">Broker</text>
+  <text class="scl" x="260" y="78">RabbitMQ · Redis · SQS</text>
+  <rect class="srv" x="262" y="100" width="152" height="48" rx="8"/>
+  <text class="c" x="338" y="120">queue urgent</text>
+  <text class="sc" x="338" y="138">message chờ worker</text>
+  <rect class="srv" x="262" y="200" width="152" height="48" rx="8"/>
+  <text class="c" x="338" y="220">queue slow</text>
+  <text class="sc" x="338" y="238">message chờ worker</text>
+  <rect class="srv" x="262" y="300" width="152" height="48" rx="8"/>
+  <text class="c" x="338" y="320">queue crm</text>
+  <text class="sc" x="338" y="338">message chờ worker</text>
+
+  <!-- Workers -->
+  <rect class="grp" x="452" y="40" width="292" height="340" rx="12"/>
+  <text class="hl" x="464" y="60">Worker: mỗi queue một deployment</text>
+  <rect class="box" x="464" y="86" width="268" height="76" rx="8"/>
+  <text class="hc" x="598" y="106">urgent@%h</text>
+  <text class="mono" x="598" y="126">-Q urgent -c 8</text>
+  <text class="sc" x="598" y="146">8 process, task ngắn</text>
+  <rect class="box" x="464" y="186" width="268" height="76" rx="8"/>
+  <text class="hc" x="598" y="206">slow@%h</text>
+  <text class="mono" x="598" y="226">-Q slow -c 2 --prefetch-multiplier=1</text>
+  <text class="sc" x="598" y="246">mỗi process giữ đúng 1 message</text>
+  <rect class="box" x="464" y="286" width="268" height="76" rx="8"/>
+  <text class="hc" x="598" y="306">crm@%h</text>
+  <text class="mono" x="598" y="326">-Q crm -c 1 · rate_limit="5/s"</text>
+  <text class="sc" x="598" y="346">đúng 1 bản: 5/s cũng là tổng</text>
+
+  <!-- ① producer → queue -->
+  <path class="ln" d="M212,124 L260,124" marker-end="url(#a)"/>
+  <path class="ln" d="M212,224 L260,224" marker-end="url(#a)"/>
+  <path class="ln" d="M212,324 L260,324" marker-end="url(#a)"/>
+  <circle class="n" cx="236" cy="110" r="9"/><text class="nt" x="236" y="114">1</text>
+  <!-- ② worker kéo từ queue -->
+  <path class="ln" d="M414,124 L462,124" marker-end="url(#a)"/>
+  <path class="ln" d="M414,224 L462,224" marker-end="url(#a)"/>
+  <path class="ln" d="M414,324 L462,324" marker-end="url(#a)"/>
+  <circle class="n" cx="438" cy="110" r="9"/><text class="nt" x="438" y="114">2</text>
+  <circle class="n" cx="476" cy="98" r="9"/><text class="nt" x="476" y="102">3</text>
+  <circle class="n" cx="476" cy="198" r="9"/><text class="nt" x="476" y="202">4</text>
+  <circle class="n" cx="476" cy="298" r="9"/><text class="nt" x="476" y="302">5</text>
+
+  <!-- ⑥ nhánh sai -->
+  <rect class="bad" x="248" y="392" width="496" height="32" rx="8"/>
+  <circle class="nr" cx="264" cy="408" r="9"/><text class="nt" x="264" y="412">6</text>
+  <text class="red" x="280" y="412">3 worker cùng nghe crm: mỗi worker 5/s, tổng 15/s, vượt quota.</text>
+  <text class="scl" x="28" y="412">Không có -Q: nghe mọi queue.</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="438" x2="740" y2="438" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">1</text>
+  <text class="lg" x="42" y="462">task_routes đưa từng task vào queue theo tên task.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">2</text>
+  <text class="lg" x="42" y="482">Worker chỉ kéo message từ queue ghi sau -Q.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">3</text>
+  <text class="lg" x="42" y="502">urgent: 8 process, email không chờ báo cáo dài.</text>
+  <circle class="n" cx="388" cy="458" r="8"/><text class="nt" x="388" y="462">4</text>
+  <text class="lg" x="402" y="462">slow: prefetch 1, task dài không giữ message thừa.</text>
+  <circle class="n" cx="388" cy="478" r="8"/><text class="nt" x="388" y="482">5</text>
+  <text class="lg" x="402" y="482">crm: 1 worker nên rate limit 5/s là giới hạn tổng.</text>
+  <circle class="nr" cx="388" cy="498" r="8"/><text class="nt" x="388" y="502">6</text>
+  <text class="lg" x="402" y="502">Rate limit tính trên từng worker, không phải global.</text>
+</svg>

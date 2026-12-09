@@ -17,6 +17,13 @@ BK.topic({
     idea: "Mỗi trạng thái là một biến thể chỉ mang field của nó, nên `Captured` không tạo được khi thiếu `authId`.",
     tradeoff: "Thêm nhiều kiểu nhỏ, phải map khi lưu DB hay JSON, và thêm biến thể làm vỡ mọi `switch` cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-sum-types-payment.svg",
+      caption: "Class `Payment` có `status` cùng ba field nullable cho 32 tổ hợp, gồm cả `CAPTURED` thiếu `authId`; sealed interface với bốn record chỉ cho mỗi biến thể mang field của nó và `capture` chỉ nhận `Authorized`.",
+      source: "https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch.html",
+    },
+  ],
   table: {
     head: ["Ngôn ngữ", "Khai báo", "Kiểm đủ nhánh", "Lưu ý"],
     rows: [

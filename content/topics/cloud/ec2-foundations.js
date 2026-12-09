@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hiểu ba lớp nền của một instance: phần cứng Nitro, metadata service cấp danh tính, và loại ổ quyết định dữ liệu sống bao lâu.",
     tradeoff: "IMDSv2 bắt buộc token có thể làm hỏng agent cũ chỉ biết IMDSv1; EBS bền hơn instance store nhưng đi qua mạng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ec2-foundations-nitro-imds.svg",
+      caption: "Bên trong một host Nitro: SDK lấy credential role qua IMDSv2 bằng PUT rồi GET, Nitro card đưa EBS qua mạng thành ổ NVMe, còn instance store gắn thẳng trên host.",
+      source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
+    },
+  ],
   sections: [
     {
       title: "Nitro System",
@@ -33,6 +40,24 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Lấy credential qua IMDSv2",
+      flow: true,
+      points: [
+        {
+          t: "**SDK gửi `PUT /latest/api/token`** kèm TTL, tối đa 6 giờ.",
+          why: "Response mang hop limit mặc định 1 nên token không đi quá instance; SSRF thường chỉ điều khiển được một `GET` nên không lấy được token (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
+        },
+        {
+          t: "**SDK `GET` credential của role** kèm token trong header.",
+          why: "Khi đặt `HttpTokens=required`, `GET` không token nhận `401`, nên kiểu tấn công IMDSv1 không còn chạy được (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
+        },
+        {
+          t: "**SDK cache credential tạm** và ký request tới AWS API.",
+          why: "Credential tạm được xoay, bản mới có ít nhất năm phút trước khi bản cũ hết hạn; gọi IMDS mỗi request sẽ chạm trần 1024 gói mỗi giây của dịch vụ link-local (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html).",
+        },
+      ],
     },
     {
       title: "IMDS: danh tính của instance",

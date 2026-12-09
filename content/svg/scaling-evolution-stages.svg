@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kiến trúc sau bảy bước scale, mỗi thành phần đánh số theo bước nó được thêm: 1 một server chạy cả app và database; 2 tách database; 3 load balancer và nhiều app server stateless; 4 cache và CDN; 5 read replica; 6 sharding khi ghi vượt sức một primary; 7 thêm region thứ hai</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="490" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Số trên hộp là bước thêm nó vào; mỗi bước chỉ thêm khi có dấu hiệu đo được.</text>
+  <rect class="grp" x="116" y="40" width="470" height="330" rx="12"/>
+  <text class="hl" x="128" y="60">Region A</text>
+  <rect class="grp" x="602" y="40" width="138" height="330" rx="12"/>
+  <text class="hl" x="614" y="60">Region B</text>
+  <rect class="app" x="20" y="160" width="80" height="70" rx="8"/>
+  <text class="hc" x="60" y="199">User</text>
+  <rect class="ext" x="132" y="70" width="126" height="56" rx="8"/>
+  <text class="hc" x="195" y="94">CDN</text>
+  <text class="sc" x="195" y="112">file tĩnh</text>
+  <rect class="srv" x="132" y="160" width="126" height="70" rx="8"/>
+  <text class="hc" x="195" y="199">Load balancer</text>
+  <rect class="ext" x="290" y="70" width="130" height="56" rx="8"/>
+  <text class="hc" x="355" y="102">Cache</text>
+  <rect class="app" x="290" y="150" width="130" height="90" rx="8"/>
+  <text class="hc" x="355" y="191">App × N</text>
+  <text class="sc" x="355" y="209">stateless</text>
+  <rect class="srv" x="448" y="150" width="124" height="70" rx="8"/>
+  <text class="hc" x="510" y="181">DB primary</text>
+  <text class="sc" x="510" y="199">nhận ghi</text>
+  <rect class="box" x="448" y="236" width="124" height="52" rx="8"/>
+  <text class="hc" x="510" y="266">Read replica</text>
+  <rect class="srv" x="290" y="300" width="282" height="54" rx="8"/>
+  <text class="hc" x="431" y="323">Shard 2, 3 …</text>
+  <text class="sc" x="431" y="341">mỗi shard một primary</text>
+  <rect class="box" x="614" y="150" width="114" height="90" rx="8"/>
+  <text class="hc" x="671" y="183">Bản sao</text>
+  <text class="sc" x="671" y="201">cả hệ, nhận</text>
+  <text class="sc" x="671" y="217">user ở gần</text>
+  <path class="ln" d="M100,195 L130,195" marker-end="url(#a)"/>
+  <path class="ln" d="M60,160 L60,98 L130,98" marker-end="url(#a)"/>
+  <path class="ln" d="M258,195 L288,195" marker-end="url(#a)"/>
+  <path class="ln" d="M355,150 L355,128" marker-end="url(#a)"/>
+  <path class="ln" d="M420,175 L446,175" marker-end="url(#a)"/>
+  <path class="ln dash" d="M420,226 L434,226 L434,262 L446,262" marker-end="url(#a)"/>
+  <path class="ln dash" d="M510,220 L510,234" marker-end="url(#a)"/>
+  <path class="ln" d="M355,240 L355,298" marker-end="url(#a)"/>
+  <path class="ln dash" d="M572,185 L612,185" marker-end="url(#a)"/>
+  <circle class="n" cx="144" cy="172" r="9"/>
+  <text class="nt" x="144" y="176">3</text>
+  <circle class="n" cx="144" cy="82" r="9"/>
+  <text class="nt" x="144" y="86">4</text>
+  <circle class="n" cx="302" cy="82" r="9"/>
+  <text class="nt" x="302" y="86">4</text>
+  <circle class="n" cx="302" cy="162" r="9"/>
+  <text class="nt" x="302" y="166">3</text>
+  <circle class="n" cx="460" cy="162" r="9"/>
+  <text class="nt" x="460" y="166">2</text>
+  <circle class="n" cx="460" cy="248" r="9"/>
+  <text class="nt" x="460" y="252">5</text>
+  <circle class="n" cx="302" cy="312" r="9"/>
+  <text class="nt" x="302" y="316">6</text>
+  <circle class="n" cx="626" cy="162" r="9"/>
+  <text class="nt" x="626" y="166">7</text>
+  <line x1="20" y1="392" x2="740" y2="392" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="412" r="8"/>
+  <text class="nt" x="28" y="416">1</text>
+  <text class="lg" x="42" y="416">Một server: app và database chung máy.</text>
+  <circle class="n" cx="28" cy="432" r="8"/>
+  <text class="nt" x="28" y="436">2</text>
+  <text class="lg" x="42" y="436">Tách database khi hai bên tranh CPU, RAM.</text>
+  <circle class="n" cx="28" cy="452" r="8"/>
+  <text class="nt" x="28" y="456">3</text>
+  <text class="lg" x="42" y="456">LB và nhiều app server stateless.</text>
+  <circle class="n" cx="28" cy="472" r="8"/>
+  <text class="nt" x="28" y="476">4</text>
+  <text class="lg" x="42" y="476">Cache và CDN khi phần lớn tải là đọc lặp lại.</text>
+  <circle class="n" cx="388" cy="412" r="8"/>
+  <text class="nt" x="388" y="416">5</text>
+  <text class="lg" x="402" y="416">Read replica khi đọc vẫn vượt một instance.</text>
+  <circle class="n" cx="388" cy="432" r="8"/>
+  <text class="nt" x="388" y="436">6</text>
+  <text class="lg" x="402" y="436">Sharding khi ghi vượt sức một primary.</text>
+  <circle class="n" cx="388" cy="452" r="8"/>
+  <text class="nt" x="388" y="456">7</text>
+  <text class="lg" x="402" y="456">Nhiều region: sống sót mất region, latency thấp.</text>
+</svg>

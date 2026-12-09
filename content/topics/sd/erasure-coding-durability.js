@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu parity thay cho bản sao đầy đủ, trải k + m mảnh trên k + m failure domain.",
     tradeoff: "Đọc khi hỏng và rebuild tốn CPU, mạng hơn; ghi đè một phần object khó.",
   },
+  diagrams: [
+    {
+      src: "content/svg/erasure-coding-durability-rs-6-3.svg",
+      caption: "RS 6+3: object thành 6 mảnh data và 3 mảnh parity trên 9 host; mất một host thì đọc 6 mảnh còn lại để dựng lại, tốn 1,5 lần dung lượng thay vì 3 lần.",
+      source: "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html",
+    },
+  ],
   sections: [
     {
       title: "Ghi một object bằng erasure coding",

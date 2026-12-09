@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo tỉ lệ flake từng test, cách ly test flaky có hạn, tái hiện bằng chạy lặp và xáo thứ tự, sửa gốc.",
     tradeoff: "Trong lúc cách ly, cổng merge mất phần kiểm tra của test đó nên bug ở vùng ấy có thể lọt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-flaky-tests-lifecycle.svg",
+      caption: "Vòng đời một test flaky từ phát hiện, cách ly có hạn, tái hiện, sửa gốc tới khi về lại cổng merge, và đường tắt sai là bấm chạy lại cho xanh.",
+      source: "https://martinfowler.com/articles/nonDeterminism.html",
+    },
+  ],
   table: {
     head: ["Nguyên nhân", "Dấu hiệu", "Cách sửa"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Khai báo dọn ngay cạnh lệnh mở, để ngôn ngữ tự gọi khi rời scope ở mọi nhánh.",
     tradeoff: "Phải hiểu riêng thứ tự dọn, lỗi lúc dọn và phạm vi scope của từng ngôn ngữ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-resource-cleanup-twr.svg",
+      caption: "Try-with-resources mở conn rồi stmt, đóng ngược thứ tự khi thân khối ném lỗi, gắn lỗi của hai lần close vào lỗi chính làm suppressed, rồi mới chạy catch.",
+      source: "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
+    },
+  ],
   table: {
     head: ["Ngôn ngữ", "Cơ chế", "Dọn khi", "Lưu ý"],
     rows: [

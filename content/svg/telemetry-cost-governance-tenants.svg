@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Quota telemetry theo đội: agent của mỗi đội gửi kèm header X-Scope-OrgID; kho như Mimir hay Loki tách dữ liệu và trần theo tenant; override trần trong runtime config không cần restart; dashboard cho mỗi đội thấy số series, mẫu mỗi giây và byte log; vượt quota thì nâng qua review. Trần còn đặt ở scrape, relabel và recording rule</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="402" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đặt trần ở từng lớp để đội vượt chỉ hỏng phần của mình, không kéo sập kho chung.</text>
+  <rect class="app" x="20" y="60" width="160" height="70" rx="8"/>
+  <text class="hc" x="100" y="83">Agent đội A</text>
+  <text class="sc" x="100" y="100">sample_limit</text>
+  <text class="sc" x="100" y="116">metric_relabel_configs</text>
+  <rect class="app" x="20" y="170" width="160" height="70" rx="8"/>
+  <text class="hc" x="100" y="193">Agent đội B</text>
+  <text class="sc" x="100" y="210">sample_limit</text>
+  <text class="sc" x="100" y="226">metric_relabel_configs</text>
+  <rect class="srv" x="260" y="100" width="200" height="70" rx="8"/>
+  <text class="hc" x="360" y="123">Mimir / Loki</text>
+  <text class="sc" x="360" y="140">trần theo tenant</text>
+  <text class="sc" x="360" y="156">vượt: bỏ series / HTTP 429</text>
+  <rect class="box" x="260" y="240" width="200" height="70" rx="8"/>
+  <text class="hc" x="360" y="263">Runtime config</text>
+  <text class="sc" x="360" y="280">override từng tenant</text>
+  <text class="sc" x="360" y="296">nạp lại, không restart</text>
+  <rect class="ext" x="540" y="60" width="200" height="54" rx="8"/>
+  <text class="hc" x="640" y="83">Dashboard mức dùng</text>
+  <text class="sc" x="640" y="100">series · mẫu/giây · byte log</text>
+  <rect class="app" x="540" y="190" width="200" height="54" rx="8"/>
+  <text class="hc" x="640" y="213">Review nâng quota</text>
+  <text class="sc" x="640" y="230">metric nào cần thêm series?</text>
+  <path class="ln" d="M180,90 L220,90 L220,125 L258,125" marker-end="url(#a)"/>
+  <text class="lb" x="200" y="78" style="text-anchor:middle">X-Scope-OrgID: team-a</text>
+  <path class="ln" d="M180,200 L220,200 L220,150 L258,150" marker-end="url(#a)"/>
+  <path class="ln" d="M360,240 L360,170" marker-end="url(#a)"/>
+  <path class="ln" d="M460,120 L500,120 L500,92 L538,92" marker-end="url(#a)"/>
+  <path class="ln" d="M640,114 L640,190" marker-end="url(#a)"/>
+  <path class="ln dash" d="M540,240 L462,270" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="77" r="9"/><text class="nt" x="200" y="81">1</text>
+  <circle class="n" cx="347" cy="205" r="9"/><text class="nt" x="347" y="209">2</text>
+  <circle class="n" cx="513" cy="106" r="9"/><text class="nt" x="513" y="110">3</text>
+  <circle class="n" cx="653" cy="152" r="9"/><text class="nt" x="653" y="156">4</text>
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">1</text>
+  <text class="lg" x="42" y="356">Mỗi đội một tenant: agent gửi kèm header tenant.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">2</text>
+  <text class="lg" x="42" y="376">Trần riêng cho tenant nằm trong runtime config.</text>
+  <circle class="n" cx="388" cy="352" r="8"/><text class="nt" x="388" y="356">3</text>
+  <text class="lg" x="402" y="356">Dashboard cho đội thấy số series, mẫu/giây, byte log.</text>
+  <circle class="n" cx="388" cy="372" r="8"/><text class="nt" x="388" y="376">4</text>
+  <text class="lg" x="402" y="376">Vượt quota: đội giải thích rồi review nâng trần.</text>
+</svg>

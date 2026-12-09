@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tag mọi tài nguyên theo team và service, báo chi phí cho từng team, so chi phí với số giao dịch phục vụ.",
     tradeoff: "Tag, chia chi phí dùng chung và báo cáo đều tốn công duy trì; con số luôn trễ vài giờ tới một ngày.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cost-awareness-loop.svg",
+      caption: "Vòng chi phí của một service: gắn và kích hoạt tag, chia phần dùng chung, showback cho team, đo unit cost, alert khi bất thường.",
+      source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    },
+  ],
   sections: [
     {
       title: "Vòng chi phí của một service",

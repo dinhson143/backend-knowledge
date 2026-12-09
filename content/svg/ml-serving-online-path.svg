@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Online model serving với feature store: request tới serving service, service đọc feature từ online store, dynamic batcher gom request tới max_batch_size bằng 10 hoặc hết batch_wait_timeout_s bằng 0,01 giây, model chạy một lần cho cả batch, trả từng kết quả và ghi lại feature lúc serve; phía offline, cùng định nghĩa feature sinh offline store cho train với join đúng thời điểm và materialize sang online store</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Một định nghĩa feature dùng cho cả train và serve; model gọi một lần cho cả batch.</text>
+  <rect class="grp" x="16" y="40" width="728" height="140" rx="12"/>
+  <text class="hl" x="28" y="60">Đường online (mỗi request)</text>
+  <rect class="grp" x="16" y="196" width="728" height="140" rx="12"/>
+  <text class="hl" x="28" y="216">Feature store (Feast): offline và online dùng chung định nghĩa</text>
+  <rect class="app" x="28" y="76" width="110" height="60" rx="8"/>
+  <text class="hc" x="83" y="102">Request</text>
+  <text class="code" x="83" y="121" text-anchor="middle">user_id=42</text>
+  <rect class="srv" x="176" y="70" width="150" height="72" rx="8"/>
+  <text class="hc" x="251" y="93">Serving</text>
+  <text class="sc" x="251" y="112">đọc feature</text>
+  <text class="sc" x="251" y="129">theo entity</text>
+  <rect class="ext" x="364" y="70" width="172" height="72" rx="8"/>
+  <text class="hc" x="450" y="93">Dynamic batcher</text>
+  <text class="code" x="450" y="112" text-anchor="middle">max_batch_size=10</text>
+  <text class="code" x="450" y="129" text-anchor="middle">timeout 0,01 s</text>
+  <rect class="srv" x="574" y="70" width="158" height="72" rx="8"/>
+  <text class="hc" x="653" y="93">Model</text>
+  <text class="sc" x="653" y="112">một lần gọi</text>
+  <text class="sc" x="653" y="129">cho cả batch</text>
+  <rect class="box" x="176" y="230" width="150" height="72" rx="8"/>
+  <text class="hc" x="251" y="253">Online store</text>
+  <text class="sc" x="251" y="272">latency thấp</text>
+  <text class="sc" x="251" y="289">giá trị mới nhất</text>
+  <rect class="box" x="364" y="230" width="172" height="72" rx="8"/>
+  <text class="hc" x="450" y="253">Định nghĩa feature</text>
+  <text class="sc" x="450" y="272">một nơi, dùng chung</text>
+  <text class="sc" x="450" y="289">cho train và serve</text>
+  <rect class="box" x="574" y="230" width="158" height="72" rx="8"/>
+  <text class="hc" x="653" y="253">Offline store</text>
+  <text class="sc" x="653" y="272">lịch sử, train</text>
+  <text class="sc" x="653" y="289">join đúng thời điểm</text>
+  <path class="ln" d="M138,106 L174,106" marker-end="url(#a)"/>
+  <circle class="n" cx="156" cy="92" r="9"/><text class="nt" x="156" y="96">1</text>
+  <path class="ln" d="M240,142 L240,228" marker-end="url(#a)" marker-start="url(#a)"/>
+  <circle class="n" cx="254" cy="186" r="9"/><text class="nt" x="254" y="190">2</text>
+  <path class="ln" d="M326,106 L362,106" marker-end="url(#a)"/>
+  <circle class="n" cx="344" cy="92" r="9"/><text class="nt" x="344" y="96">3</text>
+  <path class="ln" d="M536,106 L572,106" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="92" r="9"/><text class="nt" x="554" y="96">4</text>
+  <path class="ln dash" d="M652,142 L652,160 L84,160 L84,138" marker-end="url(#a)"/>
+  <circle class="n" cx="368" cy="160" r="9"/><text class="nt" x="368" y="164">5</text>
+  <text class="s" x="390" y="175">trả từng kết quả</text>
+  <path class="ln" d="M364,266 L328,266" marker-end="url(#a)"/>
+  <path class="ln" d="M536,266 L572,266" marker-end="url(#a)"/>
+  <path class="ln dash" d="M652,302 L652,318 L250,318 L250,304" marker-end="url(#a)"/>
+  <text class="s" x="450" y="332" text-anchor="middle">materialize sang online</text>
+  <text class="s" x="20" y="358">Ghi lại feature lúc serve để train lại: cùng code cho train và serve là cách chống training-serving skew.</text>
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">1</text><text class="lg" x="42" y="396">Request tới service serving online.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">2</text><text class="lg" x="42" y="416">Đọc feature của entity từ online store.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">3</text><text class="lg" x="42" y="436">Batcher chờ đủ 10 request hoặc hết 0,01 s.</text>
+  <circle class="n" cx="388" cy="392" r="8"/><text class="nt" x="388" y="396">4</text><text class="lg" x="402" y="396">Model chạy một lần, trả danh sách cùng độ dài.</text>
+  <circle class="n" cx="388" cy="412" r="8"/><text class="nt" x="388" y="416">5</text><text class="lg" x="402" y="416">Tách kết quả trả từng request; ghi lại feature.</text>
+</svg>

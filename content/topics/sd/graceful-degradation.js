@@ -18,6 +18,13 @@ BK.topic({
     idea: "Đánh dấu phần cốt lõi và phần bỏ được; phụ thuộc phụ hỏng thì ẩn hoặc trả bản cũ thay vì lỗi cả trang.",
     tradeoff: "Mỗi chế độ suy giảm là thêm một đường code phải test; fallback thiết kế sai có thể dồn tải, làm sự cố lớn hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/graceful-degradation-page.svg",
+      caption: "Trang chủ khi recommendation chết: cart là hard dependency, giá và gợi ý là soft, breaker mở thì ẩn khối gợi ý và đếm response suy giảm; số trên hình khớp sáu bước thiết kế.",
+      source: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html",
+    },
+  ],
   sections: [
     {
       title: "Thiết kế chế độ suy giảm",

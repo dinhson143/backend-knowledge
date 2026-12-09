@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">File System theo Composite: Entry trừu tượng có name, parent, path() và size(); File và Directory kế thừa Entry; Directory chứa nhiều Entry con; FileSystem giữ root. Bên phải là cây ví dụ root, home, b.txt, user, docs, a.txt và các bước resolve("/home/user/docs"): tách path, đi từ root xuống home, user, docs; path xuyên qua file /home/b.txt/x báo NotFound</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <marker id="diaf" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#334155" stroke="#334155" stroke-width="1.3"/></marker>
+    <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.4"/></marker>
+    <style>
+      .cls { fill: #ffffff; stroke: #334155; stroke-width: 1.3; }
+      .hd { fill: #e8f0fe; stroke: #334155; stroke-width: 1.3; }
+      .sep { stroke: #334155; stroke-width: 1; }
+      .uml { stroke: #334155; stroke-width: 1.3; fill: none; }
+      .dir { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .on { fill: #dbe7fd; stroke: #1d4ed8; stroke-width: 2; }
+      .file { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fff7f7; stroke: #d64545; stroke-width: 1.6; }
+      .tree { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .cn { font-size: 13px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+      .ab { font-size: 13px; font-weight: 700; font-style: italic; fill: #1f2937; text-anchor: middle; }
+      .mem { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .nd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .mul { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #b45309; font-weight: 600; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .r { font-size: 11.5px; fill: #b91c1c; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="484" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="28">Composite: lá và nhánh chung một Entry · resolve đi từ root xuống</text>
+
+  <!-- Class diagram -->
+  <rect class="cls" x="60" y="44" width="160" height="88"/>
+  <rect class="hd" x="60" y="44" width="160" height="24"/>
+  <text class="ab" x="140" y="61">Entry</text>
+  <text class="mem" x="68" y="84">-name, -parent</text>
+  <line class="sep" x1="60" y1="92" x2="220" y2="92"/>
+  <text class="mem" x="68" y="108">+path()</text>
+  <text class="mem" x="68" y="124" style="font-style:italic">+size() trừu tượng</text>
+
+  <rect class="cls" x="20" y="188" width="110" height="78"/>
+  <rect class="hd" x="20" y="188" width="110" height="24"/>
+  <text class="cn" x="75" y="205">File</text>
+  <text class="mem" x="28" y="228">-content</text>
+  <line class="sep" x1="20" y1="236" x2="130" y2="236"/>
+  <text class="mem" x="28" y="254">+size()=len</text>
+
+  <rect class="cls" x="148" y="188" width="122" height="94"/>
+  <rect class="hd" x="148" y="188" width="122" height="24"/>
+  <text class="cn" x="209" y="205">Directory</text>
+  <text class="mem" x="156" y="228">-children</text>
+  <line class="sep" x1="148" y1="236" x2="270" y2="236"/>
+  <text class="mem" x="156" y="254">+add, +remove</text>
+  <text class="mem" x="156" y="272">+size() đệ quy</text>
+
+  <path class="uml" d="M75,188 L75,160 L140,160 L140,133" marker-end="url(#tri)"/>
+  <path class="uml" d="M209,188 L209,160 L140,160"/>
+  <path class="uml" d="M270,214 L292,214 L292,88 L222,88" marker-start="url(#diaf)" marker-end="url(#a)"/>
+  <text class="mul" x="228" y="82">0..*</text>
+  <text class="sc" x="250" y="150">chứa</text>
+
+  <rect class="cls" x="60" y="304" width="160" height="58"/>
+  <rect class="hd" x="60" y="304" width="160" height="24"/>
+  <text class="cn" x="140" y="321">FileSystem</text>
+  <text class="mem" x="68" y="345">-root: Directory</text>
+  <text class="mem" x="68" y="358" style="font-size:11px">resolve, mkdir, move…</text>
+  <path class="uml" d="M220,320 L250,320 L250,284" marker-end="url(#open)"/>
+  <text class="mul" x="256" y="300">root</text>
+
+  <!-- Cây ví dụ -->
+  <text class="hl" x="300" y="50">Cây ví dụ</text>
+  <path class="tree" d="M312,84 V113 H330 M342,126 V155 H360 M342,155 V197 H360 M372,210 V239 H390 M402,252 V281 H420"/>
+  <rect class="on" x="300" y="58" width="80" height="26" rx="6"/><text class="nd" x="312" y="76">/ root</text>
+  <rect class="on" x="330" y="100" width="90" height="26" rx="6"/><text class="nd" x="342" y="118">home/</text>
+  <rect class="file" x="360" y="142" width="122" height="26" rx="6"/><text class="nd" x="370" y="160">b.txt · 5 ký tự</text>
+  <rect class="on" x="360" y="184" width="90" height="26" rx="6"/><text class="nd" x="372" y="202">user/</text>
+  <rect class="on" x="390" y="226" width="90" height="26" rx="6"/><text class="nd" x="402" y="244">docs/</text>
+  <rect class="file" x="420" y="268" width="122" height="26" rx="6"/><text class="nd" x="430" y="286">a.txt · 3 ký tự</text>
+
+  <circle class="n" cx="321" cy="113" r="8"/><text class="nt" x="321" y="117">2</text>
+  <circle class="n" cx="351" cy="197" r="8"/><text class="nt" x="351" y="201">3</text>
+  <circle class="n" cx="381" cy="239" r="8"/><text class="nt" x="381" y="243">3</text>
+  <circle class="n" cx="494" cy="239" r="9"/><text class="nt" x="494" y="243">4</text>
+  <text class="sc" x="508" y="244">trả Directory docs</text>
+  <circle class="nr" cx="494" cy="155" r="9"/><text class="nt" x="494" y="159">5</text>
+  <text class="r" x="508" y="152">/home/b.txt/x: b.txt không</text>
+  <text class="r" x="508" y="168">phải thư mục → NotFound</text>
+
+  <rect class="dir" x="520" y="52" width="224" height="52" rx="8"/>
+  <text class="nd" x="530" y="72" style="font-size:11.5px">_split("/home/user/docs")</text>
+  <text class="nd" x="530" y="94" style="font-size:11.5px">→ ["home", "user", "docs"]</text>
+  <circle class="n" cx="520" cy="54" r="9"/><text class="nt" x="520" y="58">1</text>
+
+  <text class="sc" x="300" y="322">root.size() = 5 + 3 = 8: Directory cộng size() của con,</text>
+  <text class="sc" x="300" y="338">không hỏi con là file hay thư mục.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="374" x2="740" y2="374" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">1</text>
+  <text class="lg" x="42" y="398">Tách path: phải bắt đầu bằng "/", bỏ phần rỗng giữa các dấu "/".</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">2</text>
+  <text class="lg" x="42" y="420">Bắt đầu ở root: node phải là Directory và có "home" trong children.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">3</text>
+  <text class="lg" x="42" y="442">Đi xuống con rồi lặp lại cho "user" và "docs".</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">4</text>
+  <text class="lg" x="42" y="464">Hết tên thì trả entry; path() dựng lại "/home/user/docs" bằng cách đi ngược parent.</text>
+  <circle class="nr" cx="400" cy="438" r="8"/><text class="nt" x="400" y="442">5</text>
+  <text class="lg" x="414" y="442">Gặp file giữa path: NotFound, không AttributeError.</text>
+</svg>

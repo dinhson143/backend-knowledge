@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo throttling theo chu kỳ quota, đặt request theo usage thật, memory limit theo đỉnh cộng headroom.",
     tradeoff: "Số đo đúng cần một chu kỳ tải đầy đủ và phải đo lại sau mỗi thay đổi lớn của code.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-rightsizing-cfs-throttling.svg",
+      caption: "Limit 1 CPU với bốn thread bận: quota 100 ms cạn sau 25 ms và container chờ 75 ms, dù CPU trung bình ba chu kỳ chỉ 40% limit.",
+      source: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    },
+  ],
   sections: [
     {
       title: "Vòng rightsizing theo dữ liệu",

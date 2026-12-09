@@ -13,6 +13,13 @@ BK.topic({
     idea: "Chọn sẵn chuyện, viết STAR dạng gạch đầu dòng, tập kể thành tiếng khoảng 2 phút.",
     tradeoff: "Mất vài buổi đào trí nhớ và số liệu; kể quá trơn như học thuộc thì mất tự nhiên.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-star-stories-time-split.svg",
+      caption: "Một câu trả lời STAR chia thời gian thế nào, minh hoạ bằng chuyện migration khoá bảng, so với bản lỗi bối cảnh dài và thiếu kết quả.",
+      source: "https://www.techinterviewhandbook.org/behavioral-interview/",
+    },
+  ],
   sections: [
     {
       title: "Bốn phần của STAR",

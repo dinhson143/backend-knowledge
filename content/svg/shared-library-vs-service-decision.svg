@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cây quyết định chỗ đặt một đoạn code dùng chung: hỏi lần lượt năm câu, dừng ở câu đầu tiên trả lời có; logic nghiệp vụ về service sở hữu, có dữ liệu riêng hoặc nhịp deploy riêng thì tách service, hạ tầng đa ngôn ngữ dùng sidecar, hạ tầng ổn định một ngôn ngữ dùng shared library, còn lại chép lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Hỏi từ trên xuống, dừng ở câu đầu tiên trả lời có. Thư viện là lựa chọn cuối, không phải mặc định.</text>
+  <rect class="app" x="48" y="50" width="330" height="44" rx="8"/>
+  <text class="c" x="213" y="76">Là logic nghiệp vụ hay model domain?</text>
+  <rect class="srv" x="470" y="50" width="270" height="44" rx="8"/>
+  <text class="hc" x="605" y="70">Đặt trong service sở hữu</text>
+  <text class="sc" x="605" y="89">không đưa vào thư viện</text>
+  <rect class="app" x="48" y="116" width="330" height="44" rx="8"/>
+  <text class="c" x="213" y="142">Có dữ liệu hoặc trạng thái riêng?</text>
+  <rect class="srv" x="470" y="116" width="270" height="44" rx="8"/>
+  <text class="hc" x="605" y="136">Tách thành service có API</text>
+  <text class="sc" x="605" y="155">giá: network hop, điểm lỗi mới</text>
+  <rect class="app" x="48" y="182" width="330" height="44" rx="8"/>
+  <text class="c" x="213" y="208">Cần scale hay deploy theo nhịp riêng?</text>
+  <rect class="srv" x="470" y="182" width="270" height="44" rx="8"/>
+  <text class="hc" x="605" y="202">Tách thành service</text>
+  <text class="sc" x="605" y="221">deploy một lần, caller thấy ngay</text>
+  <rect class="app" x="48" y="248" width="330" height="44" rx="8"/>
+  <text class="c" x="213" y="274">Hạ tầng dùng chung cho nhiều ngôn ngữ?</text>
+  <rect class="ext" x="470" y="248" width="270" height="44" rx="8"/>
+  <text class="hc" x="605" y="268">Sidecar</text>
+  <text class="sc" x="605" y="287">giá: overhead IPC mỗi instance</text>
+  <rect class="app" x="48" y="314" width="330" height="44" rx="8"/>
+  <text class="c" x="213" y="340">Hạ tầng ổn định, một ngôn ngữ?</text>
+  <rect class="srv" x="470" y="314" width="270" height="44" rx="8"/>
+  <text class="hc" x="605" y="334">Shared library</text>
+  <text class="sc" x="605" y="353">nhỏ, SemVer, tương thích ngược</text>
+  <rect class="box" x="48" y="380" width="330" height="44" rx="8"/>
+  <text class="c" x="213" y="406">Đoạn nhỏ, mỗi service đổi theo hướng riêng</text>
+  <rect class="bad" x="470" y="380" width="270" height="44" rx="8"/>
+  <text class="hc" x="605" y="400">Chép lại</text>
+  <text class="sc" x="605" y="419">giá: vá lỗi ở nhiều nơi</text>
+  <path class="ln" d="M378,72 L468,72" marker-end="url(#a)"/>
+  <text class="lgg" x="418" y="66" text-anchor="middle">có</text>
+  <path class="ln" d="M213,94 L213,114" marker-end="url(#a)"/>
+  <text class="s" x="222" y="108">không</text>
+  <path class="ln" d="M378,138 L468,138" marker-end="url(#a)"/>
+  <text class="lgg" x="418" y="132" text-anchor="middle">có</text>
+  <path class="ln" d="M213,160 L213,180" marker-end="url(#a)"/>
+  <text class="s" x="222" y="174">không</text>
+  <path class="ln" d="M378,204 L468,204" marker-end="url(#a)"/>
+  <text class="lgg" x="418" y="198" text-anchor="middle">có</text>
+  <path class="ln" d="M213,226 L213,246" marker-end="url(#a)"/>
+  <text class="s" x="222" y="240">không</text>
+  <path class="ln" d="M378,270 L468,270" marker-end="url(#a)"/>
+  <text class="lgg" x="418" y="264" text-anchor="middle">có</text>
+  <path class="ln" d="M213,292 L213,312" marker-end="url(#a)"/>
+  <text class="s" x="222" y="306">không</text>
+  <path class="ln" d="M378,336 L468,336" marker-end="url(#a)"/>
+  <text class="lgg" x="418" y="330" text-anchor="middle">có</text>
+  <path class="ln" d="M213,358 L213,378" marker-end="url(#a)"/>
+  <text class="s" x="222" y="372">không</text>
+  <path class="ln" d="M378,402 L468,402" marker-end="url(#a)"/>
+  <circle class="n" cx="30" cy="72" r="9"/><text class="nt" x="30" y="76">1</text>
+  <circle class="n" cx="30" cy="138" r="9"/><text class="nt" x="30" y="142">2</text>
+  <circle class="n" cx="30" cy="204" r="9"/><text class="nt" x="30" y="208">3</text>
+  <circle class="n" cx="30" cy="270" r="9"/><text class="nt" x="30" y="274">4</text>
+  <circle class="n" cx="30" cy="336" r="9"/><text class="nt" x="30" y="340">5</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cổng static analysis cho repo đã có nợ: ghim phiên bản và config, chụp baseline bằng eslint --suppress-all vào eslint-suppressions.json, CI bỏ qua vi phạm cũ nhưng thoát mã 1 và chặn merge khi có vi phạm mới, SAST quét theo diff ở PR và quét toàn repo theo lịch, sửa vi phạm cũ thì chạy --prune-suppressions để baseline co lại</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="458" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Chặn vi phạm mới, ghi nợ cũ vào baseline và trả dần.</text>
+
+  <rect class="app" x="16" y="48" width="230" height="160" rx="8"/>
+  <text class="hl" x="30" y="70">Repo</text>
+  <text class="m" xml:space="preserve" x="56" y="96">eslint.config.js</text>
+  <text class="lg" x="56" y="114">luật + phiên bản ghim</text>
+  <text class="m" xml:space="preserve" x="56" y="146">eslint-suppressions.json</text>
+  <text class="lg" x="56" y="164">vi phạm cũ mức error</text>
+  <text class="m" xml:space="preserve" x="56" y="194">eslint --suppress-all</text>
+  <circle class="n" cx="38" cy="92" r="9"/><text class="nt" x="38" y="96">1</text>
+  <circle class="n" cx="38" cy="168" r="9"/><text class="nt" x="38" y="172">2</text>
+
+  <rect class="box" x="290" y="48" width="230" height="160" rx="8"/>
+  <text class="hc" x="405" y="72">CI: eslint mỗi PR</text>
+  <text class="sc" x="405" y="98">vi phạm cũ: bỏ qua theo baseline</text>
+  <text class="ert" x="405" y="128" text-anchor="middle">vi phạm mới: thoát mã 1</text>
+  <text class="ert" x="405" y="146" text-anchor="middle">→ chặn merge</text>
+  <text class="sc" x="405" y="176">lỗi cấu hình: thoát mã 2</text>
+  <path class="ln" d="M247,128 L288,128" marker-end="url(#a)"/>
+  <circle class="n" cx="268" cy="114" r="9"/><text class="nt" x="268" y="118">3</text>
+
+  <rect class="ext" x="560" y="48" width="184" height="160" rx="8"/>
+  <text class="hc" x="652" y="72">Quét SAST</text>
+  <text class="sc" x="652" y="96">PR: chỉ finding do diff</text>
+  <text class="m" xml:space="preserve" x="652" y="116" text-anchor="middle">SEMGREP_BASELINE_REF=main</text>
+  <text class="sc" x="652" y="136">không phân tích chéo file</text>
+  <text class="sc" x="652" y="168">theo lịch, trước release:</text>
+  <text class="sc" x="652" y="186">quét toàn repo</text>
+  <circle class="n" cx="574" cy="62" r="9"/><text class="nt" x="574" y="66">4</text>
+
+  <!-- Co baseline -->
+  <circle class="n" cx="28" cy="236" r="9"/><text class="nt" x="28" y="240">5</text>
+  <text class="hl" x="44" y="240">Co baseline khi trả nợ</text>
+  <rect class="srv" x="16" y="252" width="165" height="56" rx="8"/>
+  <text class="c" x="98" y="276">Sửa một vi phạm cũ</text>
+  <text class="sc" x="98" y="294">khi đi qua vùng code</text>
+  <rect class="bad" x="202" y="252" width="165" height="56" rx="8"/>
+  <text class="c" x="284" y="276">Suppression thừa</text>
+  <text class="sc" x="284" y="294">ESLint báo lỗi, exit ≠ 0</text>
+  <rect class="box" x="388" y="252" width="165" height="56" rx="8"/>
+  <text class="m" xml:space="preserve" x="470" y="276" text-anchor="middle">eslint</text>
+  <text class="m" xml:space="preserve" x="470" y="294" text-anchor="middle">--prune-suppressions</text>
+  <rect class="srv" x="574" y="252" width="170" height="56" rx="8"/>
+  <text class="c" x="659" y="276">Baseline co lại</text>
+  <text class="sc" x="659" y="294">khớp nợ thật còn lại</text>
+  <path class="ln" d="M182,280 L200,280" marker-end="url(#a)"/>
+  <path class="ln" d="M368,280 L386,280" marker-end="url(#a)"/>
+  <path class="ln" d="M554,280 L572,280" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="326" x2="740" y2="326" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">1</text>
+  <text class="lg" x="42" y="350">Ghim phiên bản: công cụ lên bản mới có thể thêm luật, làm CI đỏ dù code không đổi.</text>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">2</text>
+  <text class="lg" x="42" y="372">Chụp mọi vi phạm hiện có vào một file và commit; chỉ luật mức error được ghi.</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">3</text>
+  <text class="lg" x="42" y="394">Luật vẫn áp cho code mới: vi phạm mới làm lệnh thoát mã khác 0 và CI chặn merge.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">4</text>
+  <text class="lg" x="42" y="416">Quét theo diff cho nhanh ở PR, nhưng nó chỉ xét file đã đổi; cần thêm lượt quét toàn bộ.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">5</text>
+  <text class="lg" x="42" y="438">Vi phạm đã sửa để lại suppression thừa; prune xoá nó nên file baseline luôn khớp nợ thật.</text>
+</svg>

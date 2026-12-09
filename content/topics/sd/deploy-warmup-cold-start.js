@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ báo ready sau khi tự chạy request mẫu, rồi cho load balancer tăng phần traffic của instance mới từ từ.",
     tradeoff: "Rollout chậm hơn, cần capacity dư trong lúc chờ ấm, và request mẫu phải không gây side effect.",
   },
+  diagrams: [
+    {
+      src: "content/svg/deploy-warmup-cold-start-ramp.svg",
+      caption: "Instance mới tự làm ấm khi readiness còn fail, rồi load balancer tăng phần traffic dần; đủ `minReadySeconds` mới tính là available.",
+      source: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    },
+  ],
   sections: [
     {
       title: "Instance mới lạnh ở đâu",

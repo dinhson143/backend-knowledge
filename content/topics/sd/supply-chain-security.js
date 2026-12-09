@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xếp CVE theo bằng chứng bị khai thác và việc code có chạm tới; giới hạn nguồn package và script lúc cài.",
     tradeoff: "Triage tốn công người đọc từng CVE; khoá nguồn và script làm việc thêm thư viện mới chậm hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/supply-chain-security-cve-triage.svg",
+      caption: "Triage một CVE: có trong cây không, mức khẩn theo KEV và EPSS, code có chạm tới không, quyết định rồi ghi lại bằng VEX.",
+      source: "https://www.cisa.gov/known-exploited-vulnerabilities",
+    },
+  ],
   sections: [
     {
       title: "Tín hiệu để xếp ưu tiên CVE",

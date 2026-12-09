@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn behavioral pattern theo ai quyết định gọi code nào: Observer, subject stock gọi notify và mọi subscriber tự xử lý; Strategy, client chọn hàm member truyền vào Checkout nên pay(200) trả 180; Chain of Responsibility, request đi qua Auth, RateLimit, Validate, mỗi handler tự quyết trả sớm hay chuyển tiếp; Template Method, lớp cha Report.render giữ thứ tự include, header, line, lớp con Csv và LowStock điền bước</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .dec { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.6; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .dim { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .hl { font-size: 13px; font-weight: 700; fill: #1f2937; }
+      .who { font-size: 11.5px; font-weight: 650; fill: #b45309; }
+      .cn { font-size: 12px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cd { font-size: 12px; fill: #94a3b8; text-anchor: middle; }
+      .mc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .m { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .rm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #b91c1c; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .uml { stroke: #334155; stroke-width: 1.3; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Observer -->
+  <rect class="grp" x="16" y="16" width="356" height="204" rx="12"/>
+  <text class="hl" x="28" y="38">Observer</text>
+  <text class="who" x="100" y="38">Subject báo tất cả; subscriber tự xử lý</text>
+  <rect class="dec" x="28" y="74" width="110" height="52" rx="8"/>
+  <text class="cn" x="83" y="94">Subject stock</text>
+  <text class="mc" x="83" y="113">notify(event)</text>
+  <rect class="box" x="230" y="56" width="128" height="34" rx="7"/><text class="cn" x="294" y="78">Mailer a</text>
+  <rect class="box" x="230" y="110" width="128" height="34" rx="7"/><text class="cn" x="294" y="132">Mailer b</text>
+  <path class="ln" d="M138,92 L228,74" marker-end="url(#a)"/>
+  <path class="ln" d="M138,108 L228,126" marker-end="url(#a)"/>
+  <text class="mc" x="184" y="104">"hết hàng"</text>
+  <text class="sc" x="28" y="170">Subject chỉ giữ WeakMethod tới on_event;</text>
+  <text class="sc" x="28" y="188">thêm kênh là thêm subscriber, không sửa subject.</text>
+  <text class="sc" x="28" y="206">Đồng bộ: subscriber chậm thì notify chậm theo.</text>
+
+  <!-- Strategy -->
+  <rect class="grp" x="388" y="16" width="356" height="204" rx="12"/>
+  <text class="hl" x="400" y="38">Strategy</text>
+  <text class="who" x="468" y="38">Client chọn thuật toán</text>
+  <rect class="dec" x="400" y="56" width="92" height="34" rx="7"/><text class="cn" x="446" y="78">Client</text>
+  <rect class="box" x="400" y="124" width="140" height="48" rx="8"/>
+  <text class="cn" x="470" y="143">Checkout</text>
+  <text class="mc" x="470" y="161">pay(200) → 180</text>
+  <path class="ln" d="M446,90 L446,122" marker-end="url(#a)"/>
+  <text class="m" x="454" y="110">PRICING["member"]</text>
+  <rect class="dim" x="604" y="56" width="128" height="28" rx="6"/><text class="mc" x="668" y="74" style="fill:#94a3b8">regular</text>
+  <rect class="ok" x="604" y="92" width="128" height="28" rx="6"/><text class="mc" x="668" y="110">member: ×90/100</text>
+  <rect class="dim" x="604" y="128" width="128" height="28" rx="6"/><text class="mc" x="668" y="146" style="fill:#94a3b8">flash: −50</text>
+  <path class="ln" d="M540,148 L570,148 L570,106 L602,106" marker-end="url(#a)"/>
+  <text class="sc" x="400" y="196">Context gọi qua một chữ ký Callable[[int], int];</text>
+  <text class="sc" x="400" y="212">đổi strategy lúc chạy, Checkout không sửa.</text>
+
+  <!-- Chain -->
+  <rect class="grp" x="16" y="232" width="356" height="206" rx="12"/>
+  <text class="hl" x="28" y="254">Chain of Responsibility</text>
+  <text class="who" x="190" y="254">Mỗi handler tự quyết</text>
+  <rect class="box" x="28" y="272" width="60" height="34" rx="7"/><text class="cn" x="58" y="294">req</text>
+  <rect class="dec" x="104" y="272" width="66" height="34" rx="7"/><text class="cn" x="137" y="294">Auth</text>
+  <rect class="dec" x="186" y="272" width="82" height="34" rx="7"/><text class="cn" x="227" y="294">RateLimit</text>
+  <rect class="dec" x="284" y="272" width="76" height="34" rx="7"/><text class="cn" x="322" y="294">Validate</text>
+  <path class="ln" d="M88,289 L102,289" marker-end="url(#a)"/>
+  <path class="ln" d="M170,289 L184,289" marker-end="url(#a)"/>
+  <path class="ln" d="M268,289 L282,289" marker-end="url(#a)"/>
+  <path class="ln" d="M322,306 L322,330" marker-end="url(#a)"/>
+  <text class="mc" x="322" y="346" style="fill:#047857">200 ok</text>
+  <path class="lr" d="M137,306 L137,330" marker-end="url(#r)"/>
+  <text class="rm" x="137" y="346">401</text>
+  <path class="lr" d="M227,306 L227,330" marker-end="url(#r)"/>
+  <text class="rm" x="227" y="346">429</text>
+  <text class="sc" x="28" y="380">Handler trả sớm thì handler sau không chạy;</text>
+  <text class="sc" x="28" y="398">chỉ handler tự gọi nxt mới chuyển tiếp.</text>
+  <text class="sc" x="28" y="416">Đổi thứ tự kiểm là đổi dòng chain(...).</text>
+
+  <!-- Template Method -->
+  <rect class="grp" x="388" y="232" width="356" height="206" rx="12"/>
+  <text class="hl" x="400" y="254">Template Method</text>
+  <text class="who" x="514" y="254">Lớp cha giữ thứ tự bước</text>
+  <rect class="dec" x="400" y="266" width="332" height="58" rx="8"/>
+  <text class="cn" x="566" y="284">Report.render(rows)</text>
+  <text class="mc" x="566" y="305">include(r) → header() → line(r) mỗi dòng</text>
+  <rect class="box" x="420" y="352" width="120" height="36" rx="7"/>
+  <text class="cn" x="480" y="368">Csv</text>
+  <text class="mc" x="480" y="382">header, line</text>
+  <rect class="box" x="590" y="352" width="130" height="36" rx="7"/>
+  <text class="cn" x="655" y="368">LowStock(Csv)</text>
+  <text class="mc" x="655" y="382">include: qty &lt; 5</text>
+  <path class="uml" d="M480,352 L480,326" marker-end="url(#tri)"/>
+  <path class="uml" d="M590,370 L542,370" marker-end="url(#tri)"/>
+  <text class="sc" x="400" y="412">Lớp con chỉ điền bước; ABC chặn tạo instance</text>
+  <text class="sc" x="400" y="428">khi còn method trừu tượng chưa ghi đè.</text>
+</svg>

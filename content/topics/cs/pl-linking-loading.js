@@ -14,6 +14,13 @@ BK.topic({
     idea: "C extension là shared library gắn với bản Python, kiến trúc CPU và hệ điều hành; tên wheel ghi rõ cả ba.",
     tradeoff: "Dynamic link nhỏ và vá được một chỗ, nhưng máy chạy phải có đúng thư viện, đúng phiên bản.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-linking-loading-build-to-run.svg",
+      caption: "Linker chép mã thư viện static vào file chạy, còn thư viện dynamic chỉ được ghi tên rồi dynamic linker tìm và map nó vào process lúc chạy.",
+      source: "https://www.cs.cmu.edu/~213/lectures/07-linking.pdf",
+    },
+  ],
   table: {
     head: ["Khía cạnh", "Static link", "Dynamic link"],
     rows: [
@@ -49,6 +56,32 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Từ source tới process",
+      flow: true,
+      points: [
+        {
+          t: "**Compiler dịch từng file** `.c` thành object file `.o`.",
+          why: "Mỗi file `.o` có mã và symbol table, nhưng địa chỉ còn tương đối, và tham chiếu sang file khác chưa được khớp.",
+        },
+        {
+          t: "**Linker khớp symbol**: mỗi tham chiếu khớp đúng một định nghĩa.",
+          why: "Không có định nghĩa thì báo undefined symbol; có hai định nghĩa mạnh thì báo trùng (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf). Mã từ thư viện static được chép vào ở bước này.",
+        },
+        {
+          t: "**Relocation** gán địa chỉ cuối và sửa mọi chỗ tham chiếu, ra file chạy.",
+          why: "Thư viện dynamic không được chép, chỉ ghi tên vào file chạy. Vì vậy file nhỏ hơn nhưng máy chạy phải có thư viện đó.",
+        },
+        {
+          t: "**Dynamic linker tìm `.so`** theo thứ tự đường tìm khi chương trình khởi động.",
+          why: "Thứ tự: `DT_RPATH` (khi không có `DT_RUNPATH`), `LD_LIBRARY_PATH`, `DT_RUNPATH`, `/etc/ld.so.cache`, rồi `/lib`, `/usr/lib` (https://man7.org/linux/man-pages/man8/ld.so.8.html). Không thấy là lỗi nạp, không phải lỗi build.",
+        },
+        {
+          t: "**Thư viện được map vào process**; nhiều process dùng chung một bản mã.",
+          why: "Nạp lúc chạy cho phép dùng chung mã trong RAM và vá thư viện mà không link lại chương trình (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+        },
+      ],
+    },
     {
       title: "Ví dụ: đọc tag của wheel và hậu tố extension (Python 3.14)",
       code: {

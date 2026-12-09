@@ -14,6 +14,13 @@ BK.topic({
     idea: "Core công bố một interface ổn định; định dạng mới là package riêng, core tự tìm và gọi.",
     tradeoff: "Hợp đồng thành API công khai khó đổi; plug-in chạy chung process có thể làm hỏng core.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-plugin-architecture-flow.svg",
+      caption: "Năm bước từ lúc plug-in khai báo mình tới lúc core gọi nó, với plug-in sai version bị bỏ lúc nạp và plug-in hỏng bị cô lập lúc chạy.",
+      source: "https://packaging.python.org/en/latest/guides/creating-and-discovering-plugins/",
+    },
+  ],
   table: {
     head: ["Cách tìm plug-in", "Core biết plug-in qua", "Hợp khi"],
     rows: [

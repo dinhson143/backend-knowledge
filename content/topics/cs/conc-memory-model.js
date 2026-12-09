@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lý luận bằng cạnh happens-before: cờ `volatile` nối lần ghi `config` với lần đọc của B.",
     tradeoff: "Đồng bộ thừa làm chậm, nhưng tự lý luận rất dễ sai; Go khuyên \"Don't be clever\".",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-memory-model-publish.svg",
+      caption: "Cờ thường không tạo cạnh nào nên thread B có thể thấy config chưa nạp, còn cờ `volatile` nối thành chuỗi happens-before từ A sang B.",
+      source: "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+    },
+  ],
   table: {
     head: ["Ngôn ngữ", "Cạnh happens-before có sẵn", "Không đồng bộ thì sao"],
     rows: [
@@ -124,6 +131,28 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Chuỗi happens-before khi publish",
+      flow: true,
+      points: [
+        {
+          t: "**Trong thread A**, ghi `config` đứng trước ghi `ready` theo thứ tự chương trình.",
+          why: "Thứ tự chương trình trong một thread là một cạnh happens-before (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html). Nhưng cạnh này chỉ có nghĩa với thread khác khi có cạnh nối sang thread đó.",
+        },
+        {
+          t: "**Ghi `volatile` `ready`** happens-before mọi lần đọc `ready` sau đó ở thread khác.",
+          why: "Đây là cạnh nối giữa hai thread (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html). Với cờ thường thì không có cạnh này, nên compiler và CPU được đổi chỗ hai lệnh ghi của A.",
+        },
+        {
+          t: "**Trong thread B**, đọc `ready` thấy `true` đứng trước `use(config)`.",
+          why: "Lại là thứ tự chương trình, lần này trong thread B. Vòng `while (!ready)` với cờ thường còn có thể không bao giờ kết thúc vì giá trị bị giữ trong register.",
+        },
+        {
+          t: "**Bắc cầu**: B thấy mọi thứ A ghi trước khi đặt `ready`, gồm `config`.",
+          why: "Happens-before có tính bắc cầu (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html). Chương trình không có data race thì chạy như sequentially consistent (DRF-SC), nên chỉ cần lý luận theo chuỗi cạnh này.",
+        },
+      ],
     },
   ],
   tips: [

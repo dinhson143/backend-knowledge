@@ -14,7 +14,44 @@ BK.topic({
     idea: "Biết allocator giữ trang ở đâu, rồi chọn số arena, allocator và cách đo cho đúng.",
     tradeoff: "Ít arena thì thread tranh lock nhiều hơn; cache theo thread thì nhanh nhưng tốn thêm RAM.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-memory-allocator-arenas.svg",
+      caption: "Thread cấp phát từ arena có lock riêng, khối lớn đi mmap riêng, còn free chỉ trả chunk về free list nên chỉ trang trống trọn mới về lại OS.",
+      source: "https://man7.org/linux/man-pages/man3/malloc.3.html",
+    },
+  ],
   sections: [
+    {
+      title: "Một chunk đi từ malloc tới free",
+      flow: true,
+      points: [
+        {
+          t: "**Thread** gọi `malloc(200)`; glibc cắt chunk từ arena và giữ lock của arena đó.",
+          why: "Mỗi arena là vùng nhớ lớn do glibc tự quản, có mutex riêng (https://man7.org/linux/man-pages/man3/malloc.3.html). Nhờ vậy các thread dùng arena khác nhau không phải chờ nhau.",
+        },
+        {
+          t: "**Tranh lock** làm glibc tạo thêm arena, tới trần đặt bởi `MALLOC_ARENA_MAX`.",
+          why: "glibc tạo arena mới khi phát hiện tranh chấp mutex (https://man7.org/linux/man-pages/man3/malloc.3.html). Mỗi arena giữ chỗ trống riêng, nên càng nhiều arena thì RSS càng dễ phình.",
+        },
+        {
+          t: "**Arena hết chỗ** thì xin thêm vùng lớn từ kernel bằng `brk` hoặc `mmap`.",
+          why: "Kernel cấp theo trang, còn allocator chia trang thành chunk nhỏ. Nếu mỗi `malloc` đều gọi kernel thì mỗi lần cấp phát tốn một syscall.",
+        },
+        {
+          t: "**Khối lớn** hơn `MMAP_THRESHOLD` (mặc định 128 kB) lấy bằng `mmap` riêng; `free` là `munmap`.",
+          why: "Khối riêng không xen với object khác, nên trả thẳng về OS được. Ngưỡng này động: free một khối mmap lớn hơn ngưỡng thì ngưỡng nâng lên (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
+        },
+        {
+          t: "**`free(200 B)`** chỉ đưa chunk về free list của arena; RSS không đổi.",
+          why: "Chunk được giữ để `malloc` sau tái dùng mà không gọi kernel. Vì vậy RSS phản ánh mức đỉnh, không phản ánh mức đang dùng.",
+        },
+        {
+          t: "**Trang trống trọn** mới về lại OS: qua `malloc_trim(0)`, hoặc `sbrk` khi đỉnh heap trống đạt 128 KiB.",
+          why: "Một object sống nằm trong trang là giữ cả trang 4 KB. `M_TRIM_THRESHOLD` mặc định 128 KiB (https://man7.org/linux/man-pages/man3/mallopt.3.html); `malloc_trim` từ glibc 2.8 duyệt mọi arena (https://man7.org/linux/man-pages/man3/malloc_trim.3.html).",
+        },
+      ],
+    },
     {
       title: "glibc lấy bộ nhớ ở đâu",
       table: {

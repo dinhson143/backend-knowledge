@@ -14,6 +14,13 @@ BK.topic({
     idea: "Watch thư mục chứa file, phản ứng với `IN_CLOSE_WRITE` và `IN_MOVED_TO` đúng tên file.",
     tradeoff: "Sự kiện có thể gộp hoặc mất khi tràn queue, nên vẫn phải đọc lại file và quét lại thư mục.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-file-watching-atomic-save.svg",
+      caption: "Sau một lần atomic save, watch gắn inode cũ nhận `IN_DELETE_SELF` rồi bị gỡ, còn watch thư mục vẫn thấy `IN_MOVED_TO` ở mọi lần lưu.",
+      source: "https://man7.org/linux/man-pages/man7/inotify.7.html",
+    },
+  ],
   table: {
     head: ["Sự kiện", "Nghĩa", "Dùng khi"],
     rows: [

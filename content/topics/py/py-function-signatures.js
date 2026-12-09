@@ -16,6 +16,13 @@ BK.topic({
     idea: "Đặt `*` trước `dry_run` để buộc gọi `dry_run=True`, và `/` sau tham số mà tên không có nghĩa với bên gọi.",
     tradeoff: "Chữ ký chặt hơn thì gọi dài hơn, và nới lỏng sau dễ hơn siết lại vì siết làm vỡ chỗ gọi cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-function-signatures-binding.svg",
+      caption: "Lời gọi `send(\"a@x\", \"hi\", to=\"cc\")` đi qua bốn bước gán: đối số vị trí lấp `to` và `body`, keyword `to` không vào được ô positional-only nên rơi vào `headers`, `retries` lấy default, rồi hàm chạy.",
+      source: "https://docs.python.org/3/reference/expressions.html#calls",
+    },
+  ],
   table: {
     head: ["Loại", "Khai báo", "Bên gọi truyền", "`Parameter.kind`"],
     rows: [

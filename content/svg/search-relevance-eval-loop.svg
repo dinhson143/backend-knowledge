@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng cải thiện relevance năm bước: lấy mẫu query thật, dựng judgment list chấm điểm từ 0 đến 3, đo offline bằng precision, MRR, NDCG trên bản cũ và bản mới, đo độ lệch so với production, rồi A/B test trên user thật; ví dụ query ốp lưng iphone: bản cũ xếp doc không liên quan ở vị trí 2 nên precision@3 bằng 2/3, bản mới đạt 3/3</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="370" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Đổi boost hay analyzer: đo trên cùng một bộ query có đáp án, rồi mới thử trên user.</text>
+  <rect class="app" x="20" y="46" width="132" height="70" rx="8"/>
+  <text class="hc" x="86" y="68">Lấy mẫu query</text>
+  <text class="sc" x="86" y="87">từ log thật,</text>
+  <text class="sc" x="86" y="104">cân bằng các loại</text>
+  <rect class="ext" x="166" y="46" width="132" height="70" rx="8"/>
+  <text class="hc" x="232" y="68">Judgment list</text>
+  <text class="sc" x="232" y="87">chấm 0–3 cho</text>
+  <text class="sc" x="232" y="104">từng cặp query, doc</text>
+  <rect class="srv" x="312" y="46" width="132" height="70" rx="8"/>
+  <text class="hc" x="378" y="68">Đo offline</text>
+  <text class="sc" x="378" y="87">P@k, MRR, NDCG</text>
+  <text class="sc" x="378" y="104">bản cũ vs bản mới</text>
+  <rect class="srv" x="458" y="46" width="132" height="70" rx="8"/>
+  <text class="hc" x="524" y="68">Đo độ lệch</text>
+  <text class="sc" x="524" y="87">so kết quả với</text>
+  <text class="sc" x="524" y="104">production</text>
+  <rect class="app" x="604" y="46" width="132" height="70" rx="8"/>
+  <text class="hc" x="670" y="68">A/B test</text>
+  <text class="sc" x="670" y="87">user thật, bucket</text>
+  <text class="sc" x="670" y="104">→ quyết định launch</text>
+  <rect class="ext" x="20" y="190" width="200" height="128" rx="8"/>
+  <text class="hc" x="120" y="210">Judgment list</text>
+  <text class="code" x="120" y="229" text-anchor="middle">q = "ốp lưng iphone"</text>
+  <text class="sc" x="120" y="246">A: 3, B: 2</text>
+  <text class="sc" x="120" y="263">C: 1, D: 0</text>
+  <text class="sc" x="120" y="280">doc chưa chấm = 0</text>
+  <rect class="box" x="260" y="190" width="220" height="128" rx="8"/>
+  <text class="hc" x="370" y="210">Bản cũ</text>
+  <rect class="srv" x="274" y="214" width="192" height="24" rx="4"/>
+  <text class="sc" x="370" y="230">1. A  ·  điểm 3</text>
+  <rect class="bad" x="274" y="242" width="192" height="24" rx="4"/>
+  <text class="sc" x="370" y="258">2. D  ·  điểm 0</text>
+  <rect class="srv" x="274" y="270" width="192" height="24" rx="4"/>
+  <text class="sc" x="370" y="286">3. C  ·  điểm 1</text>
+  <rect class="box" x="510" y="190" width="220" height="128" rx="8"/>
+  <text class="hc" x="620" y="210">Bản mới</text>
+  <rect class="srv" x="524" y="214" width="192" height="24" rx="4"/>
+  <text class="sc" x="620" y="230">1. A  ·  điểm 3</text>
+  <rect class="srv" x="524" y="242" width="192" height="24" rx="4"/>
+  <text class="sc" x="620" y="258">2. B  ·  điểm 2</text>
+  <rect class="srv" x="524" y="270" width="192" height="24" rx="4"/>
+  <text class="sc" x="620" y="286">3. C  ·  điểm 1</text>
+  <path class="ln" d="M152,81 L164,81" marker-end="url(#a)"/>
+  <path class="ln" d="M298,81 L310,81" marker-end="url(#a)"/>
+  <path class="ln" d="M444,81 L456,81" marker-end="url(#a)"/>
+  <path class="ln" d="M590,81 L602,81" marker-end="url(#a)"/>
+  <path class="ln dash" d="M670,116 L670,140 L86,140 L86,118" marker-end="url(#a)"/>
+  <text class="s" x="378" y="156" text-anchor="middle">lặp lại sau mỗi lần đổi ranking</text>
+  <text class="lr" x="370" y="334" text-anchor="middle">P@3 = 2/3</text>
+  <text class="lgg" x="620" y="334" text-anchor="middle">P@3 = 3/3</text>
+  <text class="s" x="20" y="334">liên quan = điểm ≥ 1</text>
+  <text class="s" x="20" y="358">Offline tốt hơn mới đáng A/B test; A/B test mới quyết định launch.</text>
+  <circle class="n" cx="24" cy="48" r="9"/><text class="nt" x="24" y="52">1</text>
+  <circle class="n" cx="170" cy="48" r="9"/><text class="nt" x="170" y="52">2</text>
+  <circle class="n" cx="316" cy="48" r="9"/><text class="nt" x="316" y="52">3</text>
+  <circle class="n" cx="462" cy="48" r="9"/><text class="nt" x="462" y="52">4</text>
+  <circle class="n" cx="608" cy="48" r="9"/><text class="nt" x="608" y="52">5</text>
+</svg>

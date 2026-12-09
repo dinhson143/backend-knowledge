@@ -13,6 +13,13 @@ BK.topic({
     idea: "Biến suy nghĩ thành thứ quan sát được, để interviewer thành người cộng tác gợi ý đúng lúc.",
     tradeoff: "Nói nhiều tốn thời gian, nên chỉ nói **quyết định và lý do**, không đọc từng ký tự.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-interview-communication-rhythm.svg",
+      caption: "Năm nhịp của một bài code trên ví dụ Two Sum, mỗi nhịp kèm thời gian gợi ý và câu nói mẫu.",
+      source: "https://www.techinterviewhandbook.org/coding-interview-techniques/",
+    },
+  ],
   points: [
     {
       t: "**Câu hỏi làm rõ có sẵn**: kích thước input, âm/trùng, rỗng hay `null`, đã sắp xếp chưa, không có đáp án thì trả gì.",

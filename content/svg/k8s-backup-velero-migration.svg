@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Velero chuyển app sang cluster khác: cluster nguồn backup resource vào bucket và volume bằng snapshot hoặc File System Backup; cluster đích cài Velero trỏ cùng bucket ở chế độ ReadOnly, đồng bộ object Backup, restore rồi kiểm kết quả</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="436" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="220" height="262" rx="12"/>
+  <text class="hl" x="28" y="60">Cluster nguồn</text>
+  <rect class="grp" x="524" y="40" width="220" height="262" rx="12"/>
+  <text class="hl" x="536" y="60">Cluster đích</text>
+  <rect class="srv" x="32" y="70" width="188" height="56" rx="8"/>
+  <text class="hc" x="126" y="95">Velero</text>
+  <text class="sc" x="126" y="111">Schedule theo cron</text>
+  <rect class="cp" x="32" y="148" width="188" height="50" rx="8"/>
+  <text class="hc" x="126" y="170">kube-apiserver</text>
+  <text class="sc" x="126" y="186">đọc resource</text>
+  <rect class="box" x="32" y="220" width="188" height="64" rx="8"/>
+  <text class="hc" x="126" y="249">PV của app</text>
+  <text class="sc" x="126" y="265">snapshot hoặc FSB</text>
+  <rect class="ext" x="270" y="70" width="220" height="96" rx="8"/>
+  <text class="hc" x="380" y="107">Object storage</text>
+  <text class="sc" x="380" y="123">bucket chung</text>
+  <text class="sc" x="380" y="139">resource nén + metadata</text>
+  <rect class="ext" x="270" y="200" width="220" height="84" rx="8"/>
+  <text class="hc" x="380" y="231">Dữ liệu volume</text>
+  <text class="sc" x="380" y="247">snapshot: cùng nhà cung cấp</text>
+  <text class="sc" x="380" y="263">FSB, data mover: vào bucket</text>
+  <rect class="srv" x="540" y="70" width="188" height="56" rx="8"/>
+  <text class="hc" x="634" y="95">Velero</text>
+  <text class="sc" x="634" y="111">location ReadOnly</text>
+  <rect class="box" x="540" y="148" width="188" height="50" rx="8"/>
+  <text class="hc" x="634" y="170">Object Backup</text>
+  <text class="sc" x="634" y="186">đồng bộ mỗi 1 phút</text>
+  <rect class="app" x="540" y="220" width="188" height="64" rx="8"/>
+  <text class="hc" x="634" y="241">Restore</text>
+  <text class="sc" x="634" y="257">--from-backup</text>
+  <text class="sc" x="634" y="273">--namespace-mappings</text>
+  <path class="ln" d="M220,98 L268,98" marker-end="url(#a)"/>
+  <circle class="n" cx="244" cy="84" r="9"/><text class="nt" x="244" y="88">1</text>
+  <path class="ln dash" d="M126,126 L126,146" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="ln dash" d="M220,252 L268,252" marker-end="url(#a)"/>
+  <path class="ln" d="M540,98 L492,98" marker-end="url(#a)"/>
+  <circle class="n" cx="516" cy="84" r="9"/><text class="nt" x="516" y="88">2</text>
+  <path class="ln" d="M490,140 L512,140 L512,173 L538,173" marker-end="url(#a)"/>
+  <circle class="n" cx="500" cy="158" r="9"/><text class="nt" x="500" y="162">3</text>
+  <path class="ln" d="M634,198 L634,218" marker-end="url(#a)"/>
+  <circle class="n" cx="648" cy="208" r="9"/><text class="nt" x="648" y="212">4</text>
+  <path class="ln dash" d="M490,252 L538,252" marker-end="url(#a)"/>
+  <path class="ln" d="M728,284 L728,284"/>
+  <circle class="n" cx="728" cy="284" r="9"/><text class="nt" x="728" y="288">5</text>
+  <line x1="20" y1="320" x2="740" y2="320" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="340" r="8"/><text class="nt" x="28" y="344">1</text>
+  <text class="lg" x="42" y="344">Cluster nguồn chạy backup theo schedule: resource vào bucket, volume thành snapshot hoặc dữ liệu FSB.</text>
+  <circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">2</text>
+  <text class="lg" x="42" y="364">Cài Velero ở cluster đích, trỏ cùng bucket và region, đặt location ReadOnly.</text>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">3</text>
+  <text class="lg" x="42" y="384">Velero đọc bucket và tạo lại object Backup ở cluster đích, mặc định mỗi một phút.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">4</text>
+  <text class="lg" x="42" y="404">velero restore create --from-backup; đổi namespace bằng --namespace-mappings nếu cần.</text>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">5</text>
+  <text class="lg" x="42" y="424">Kiểm velero restore describe, kết quả hook, và app có đọc được dữ liệu không.</text>
+</svg>

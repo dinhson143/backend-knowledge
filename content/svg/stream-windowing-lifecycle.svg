@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời tumbling window 1 phút từ 12:00:00 tới 12:01:00 theo event time, allowed lateness 30 giây: click A tới tạo window, click B cộng dồn, watermark 12:01:00 qua cuối window nên phát kết quả 2 lần đầu, click C có timestamp 12:00:50 tới muộn trong lateness nên được cộng và phát lại 3, watermark 12:01:30 qua hạn lateness nên state bị dọn, click D tới sau đó bị bỏ hoặc vào side output</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="370" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Window [12:00:00, 12:01:00), event time, allowed lateness 30 s. Đọc theo thứ tự tới →</text>
+  <rect class="app" x="20" y="84" width="115" height="58" rx="8"/>
+  <text class="hc" x="77.5" y="109">click A</text>
+  <text class="sc" x="77.5" y="127">ts 12:00:05</text>
+  <rect class="app" x="141" y="84" width="115" height="58" rx="8"/>
+  <text class="hc" x="198.5" y="109">click B</text>
+  <text class="sc" x="198.5" y="127">ts 12:00:40</text>
+  <rect class="srv" x="262" y="84" width="115" height="58" rx="8"/>
+  <text class="hc" x="319.5" y="109">watermark</text>
+  <text class="sc" x="319.5" y="127">12:01:00</text>
+  <rect class="ext" x="383" y="84" width="115" height="58" rx="8"/>
+  <text class="hc" x="440.5" y="109">click C</text>
+  <text class="sc" x="440.5" y="127">ts 12:00:50 muộn</text>
+  <rect class="srv" x="504" y="84" width="115" height="58" rx="8"/>
+  <text class="hc" x="561.5" y="109">watermark</text>
+  <text class="sc" x="561.5" y="127">12:01:30</text>
+  <rect class="bad" x="625" y="84" width="115" height="58" rx="8"/>
+  <text class="hc" x="682.5" y="109">click D</text>
+  <text class="sc" x="682.5" y="127">ts 12:00:55</text>
+  <rect class="box" x="20" y="186" width="115" height="58" rx="8"/>
+  <text class="hc" x="77.5" y="211">count = 1</text>
+  <text class="sc" x="77.5" y="229">tạo window</text>
+  <rect class="box" x="141" y="186" width="115" height="58" rx="8"/>
+  <text class="hc" x="198.5" y="211">count = 2</text>
+  <text class="sc" x="198.5" y="229">cộng dồn</text>
+  <rect class="box" x="262" y="186" width="115" height="58" rx="8"/>
+  <text class="hc" x="319.5" y="211">phát: 2</text>
+  <text class="sc" x="319.5" y="229">lần đầu</text>
+  <rect class="box" x="383" y="186" width="115" height="58" rx="8"/>
+  <text class="hc" x="440.5" y="211">count = 3</text>
+  <text class="sc" x="440.5" y="229">phát lại: 3</text>
+  <rect class="box" x="504" y="186" width="115" height="58" rx="8"/>
+  <text class="hc" x="561.5" y="211">dọn state</text>
+  <text class="sc" x="561.5" y="229">window đóng</text>
+  <rect class="bad" x="625" y="186" width="115" height="58" rx="8"/>
+  <text class="hc" x="682.5" y="211">bỏ hoặc</text>
+  <text class="sc" x="682.5" y="229">side output</text>
+  <path class="ln" d="M135,113 L139,113" marker-end="url(#a)"/>
+  <path class="ln" d="M256,113 L260,113" marker-end="url(#a)"/>
+  <path class="ln" d="M377,113 L381,113" marker-end="url(#a)"/>
+  <path class="ln" d="M498,113 L502,113" marker-end="url(#a)"/>
+  <path class="ln" d="M619,113 L623,113" marker-end="url(#a)"/>
+  <path class="ln" d="M78,142 L78,184" marker-end="url(#a)"/>
+  <path class="ln" d="M199,142 L199,184" marker-end="url(#a)"/>
+  <path class="ln" d="M320,142 L320,184" marker-end="url(#a)"/>
+  <path class="ln" d="M441,142 L441,184" marker-end="url(#a)"/>
+  <path class="ln" d="M562,142 L562,184" marker-end="url(#a)"/>
+  <path class="ln dash red" d="M683,142 L683,184" marker-end="url(#ar)"/>
+  <circle class="n" cx="34" cy="84" r="9"/>
+  <text class="nt" x="34" y="88">1</text>
+  <circle class="n" cx="155" cy="84" r="9"/>
+  <text class="nt" x="155" y="88">2</text>
+  <circle class="n" cx="276" cy="84" r="9"/>
+  <text class="nt" x="276" y="88">3</text>
+  <circle class="n" cx="397" cy="84" r="9"/>
+  <text class="nt" x="397" y="88">4</text>
+  <circle class="n" cx="518" cy="84" r="9"/>
+  <text class="nt" x="518" y="88">5</text>
+  <text class="hl" x="20" y="62">Phần tử và watermark tới</text>
+  <text class="hl" x="20" y="270">↑ State của window sau mỗi lần tới</text>
+  <line x1="20" y1="292" x2="740" y2="292" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="312" r="8"/>
+  <text class="nt" x="28" y="316">1</text>
+  <text class="lg" x="42" y="316">Click A rơi vào khoảng: window được tạo.</text>
+  <circle class="n" cx="28" cy="332" r="8"/>
+  <text class="nt" x="28" y="336">2</text>
+  <text class="lg" x="42" y="336">Click B: window cộng dồn count theo key.</text>
+  <circle class="n" cx="28" cy="352" r="8"/>
+  <text class="nt" x="28" y="356">3</text>
+  <text class="lg" x="42" y="356">Watermark qua cuối window: phát kết quả lần đầu.</text>
+  <circle class="n" cx="388" cy="312" r="8"/>
+  <text class="nt" x="388" y="316">4</text>
+  <text class="lg" x="402" y="316">Click C muộn nhưng trong lateness: cộng, phát lại.</text>
+  <circle class="n" cx="388" cy="332" r="8"/>
+  <text class="nt" x="388" y="336">5</text>
+  <text class="lg" x="402" y="336">Watermark qua cuối + 30 s: dọn state; D bị bỏ.</text>
+</svg>

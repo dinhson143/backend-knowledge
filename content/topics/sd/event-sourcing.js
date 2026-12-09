@@ -14,6 +14,13 @@ BK.topic({
     idea: "Append chỉ thành công khi stream còn đúng version đã đọc; event store từ chối bên đến sau.",
     tradeoff: "Phải vẽ ranh giới aggregate cẩn thận, quản lý snapshot và checkpoint, và chấp nhận read model trễ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/event-sourcing-expected-version.svg",
+      caption: "Hai request cùng đặt ghế: cả hai đọc version 7, chỉ append đầu tiên khớp expected version; bên sau nạp lại, kiểm luật lại và từ chối vì hết ghế.",
+      source: "https://docs.kurrent.io/clients/node/v1.3/appending-events",
+    },
+  ],
   sections: [
     {
       title: "Aggregate, stream và version",

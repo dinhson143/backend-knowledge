@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giới hạn ba thứ độc lập: container làm được gì trên node, gọi được ai trên mạng, và cầm quyền gì với dịch vụ khác.",
     tradeoff: "Mỗi lớp thêm cấu hình và dễ làm app lỗi lúc đầu, nên bật dần bằng chế độ warn trước khi enforce.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-security-layers.svg",
+      caption: "Một pod bị chiếm và bốn hướng lan: mỗi hướng bị một lớp riêng chặn, gồm securityContext, NetworkPolicy, IAM role theo ServiceAccount và secret chỉ vào lúc chạy.",
+      source: "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    },
+  ],
   table: {
     head: ["Cấu hình", "Tác dụng", "Có trong Restricted?"],
     rows: [

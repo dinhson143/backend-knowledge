@@ -14,6 +14,13 @@ BK.topic({
     idea: "Compiler được tối ưu như thể UB không bao giờ xảy ra; chặn UB bằng ngôn ngữ an toàn hoặc sanitizer.",
     tradeoff: "Kiểm biên và GC tốn chi phí lúc chạy; ownership của Rust không tốn lúc chạy nhưng compiler từ chối nhiều code.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-memory-safety-out-of-bounds.svg",
+      caption: "Cùng lỗi đọc quá cuối mảng thành kết quả sai lặng lẽ trong C tối ưu, thành báo lỗi khi bật ASan, và thành panic trong Rust, Go.",
+      source: "https://en.cppreference.com/w/c/language/behavior",
+    },
+  ],
   table: {
     head: ["Loại hành vi trong C", "Chuẩn cho phép gì", "Ví dụ"],
     rows: [

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Heartbeat bằng mốc thành công cho cron job: job chỉ ghi gauge last_success_timestamp_seconds khi xong việc; đẩy lên Pushgateway theo grouping key job; Prometheus scrape Pushgateway với honor_labels true; alert khi time() trừ mốc vượt hai lần chu kỳ; thêm absent() cho job mới chưa từng có series</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="422" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Job không chạy thì không sinh lỗi để bắt; chỉ có mốc thành công cũ dần đi.</text>
+  <rect class="app" x="20" y="60" width="190" height="70" rx="8"/>
+  <text class="hc" x="115" y="83">CronJob nightly-export</text>
+  <text class="sc" x="115" y="100">chạy 02:00 mỗi ngày</text>
+  <text class="sc" x="115" y="116">xong việc mới ghi mốc</text>
+  <rect class="srv" x="280" y="60" width="200" height="70" rx="8"/>
+  <text class="hc" x="380" y="83">Pushgateway</text>
+  <text class="sc" x="380" y="100">grouping key: job</text>
+  <text class="sc" x="380" y="116">không gắn pod, instance</text>
+  <rect class="srv" x="540" y="60" width="200" height="54" rx="8"/>
+  <text class="hc" x="640" y="83">Prometheus</text>
+  <text class="sc" x="640" y="100">honor_labels: true</text>
+  <rect class="bad" x="540" y="200" width="200" height="70" rx="8"/>
+  <text class="hc" x="640" y="223">Alert tuổi mốc</text>
+  <text class="sc" x="640" y="240">time() − last_success</text>
+  <text class="sc" x="640" y="256">&gt; 2 × 24h</text>
+  <rect class="ext" x="280" y="200" width="200" height="54" rx="8"/>
+  <text class="hc" x="380" y="223">absent()</text>
+  <text class="sc" x="380" y="240">job mới chưa có series</text>
+  <circle class="n" cx="28" cy="146" r="9"/><text class="nt" x="28" y="150">1</text>
+  <text class="scl" x="42" y="150">…_last_success_timestamp_seconds = 1733624400</text>
+  <path class="ln" d="M210,95 L280,95" marker-end="url(#a)"/>
+  <text class="lb" x="245" y="109" style="text-anchor:middle">push</text>
+  <path class="ln" d="M480,87 L540,87" marker-end="url(#a)"/>
+  <text class="lb" x="510" y="101" style="text-anchor:middle">scrape</text>
+  <path class="ln" d="M640,114 L640,200" marker-end="url(#a)"/>
+  <path class="ln dash" d="M540,227 L480,227" marker-end="url(#a)"/>
+  <circle class="n" cx="245" cy="82" r="9"/><text class="nt" x="245" y="86">2</text>
+  <circle class="n" cx="510" cy="74" r="9"/><text class="nt" x="510" y="78">3</text>
+  <circle class="n" cx="653" cy="157" r="9"/><text class="nt" x="653" y="161">4</text>
+  <circle class="n" cx="510" cy="214" r="9"/><text class="nt" x="510" y="218">5</text>
+  <line x1="20" y1="290" x2="740" y2="290" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="312" r="8"/><text class="nt" x="28" y="316">1</text>
+  <text class="lg" x="42" y="316">Job chỉ ghi gauge giờ Unix khi đã xong việc, không ghi khi lỗi.</text>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">2</text>
+  <text class="lg" x="42" y="336">Đẩy lên Pushgateway theo job; gắn pod thì mỗi lần chạy thành series mới.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">3</text>
+  <text class="lg" x="42" y="356">Prometheus scrape Pushgateway, giữ label job của job đẩy lên.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">4</text>
+  <text class="lg" x="42" y="376">Alert khi tuổi mốc vượt ngưỡng ít nhất bằng hai lần chạy.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">5</text>
+  <text class="lg" x="42" y="396">Series chưa từng có thì biểu thức tuổi trống: thêm absent().</text>
+</svg>

@@ -14,6 +14,12 @@ BK.topic({
     idea: "Mở rộng từ tâm: hai con trỏ đi ra hai phía đến khi lệch, không cắt chuỗi con.",
     tradeoff: "Expand-around-center vẫn O(n²); Manacher đạt O(n) nhưng khó viết đúng dưới áp lực.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-strings-expand-center.svg",
+      caption: "Trên \"cabbad\", tâm là khe giữa hai chữ b mở rộng hai lần rồi dừng ở cặp c, d lệch nhau, cho \"abba\" dài nhất trong cả 11 tâm.",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Kỹ thuật", "Độ phức tạp"],
     rows: [

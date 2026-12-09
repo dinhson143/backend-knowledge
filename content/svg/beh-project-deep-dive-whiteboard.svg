@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ví dụ sơ đồ kể dự án chuyển gửi thông báo sang queue: Order API ghi đơn và outbox cùng transaction trong PostgreSQL, relay đọc outbox đẩy vào queue, worker email và push kéo message, kiểm key đã xử lý rồi gọi nhà cung cấp ngoài, lỗi mãi thì vào DLQ; khoanh phần ứng viên làm, ghim hai quyết định và các con số p99 1,8 s xuống 250 ms</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .mine { fill: #eef4ff; stroke: #1d4ed8; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cl { font-size: 12.5px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b42318; }
+      .redc { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Sơ đồ vẽ trên bảng khi kể dự án: 5–8 khối, một luồng request, khoanh phần bạn làm.</text>
+
+  <!-- Hàng 1 -->
+  <rect class="box" x="16" y="78" width="92" height="52" rx="8"/>
+  <text class="hc" x="62" y="100">Client</text>
+  <text class="sc" x="62" y="118">đặt hàng</text>
+  <rect class="box" x="134" y="78" width="124" height="52" rx="8"/>
+  <text class="hc" x="196" y="100">Order API</text>
+  <text class="sc" x="196" y="118">~200 req/s cao điểm</text>
+  <rect class="srv" x="284" y="48" width="180" height="112" rx="10"/>
+  <text class="hc" x="374" y="68">PostgreSQL</text>
+  <rect class="box" x="296" y="78" width="156" height="28" rx="6"/>
+  <text class="c" x="374" y="97">bảng orders</text>
+  <rect class="mine" x="296" y="114" width="156" height="34" rx="6"/>
+  <text class="c" x="374" y="136">bảng outbox</text>
+  <rect class="mine" x="490" y="78" width="108" height="52" rx="8"/>
+  <text class="hc" x="544" y="100">Relay</text>
+  <text class="sc" x="544" y="118">đọc outbox</text>
+  <rect class="srv" x="624" y="78" width="120" height="52" rx="8"/>
+  <text class="hc" x="684" y="100">Queue</text>
+  <text class="sc" x="684" y="118">at-least-once</text>
+
+  <!-- Ghim quyết định -->
+  <rect class="ext" x="284" y="170" width="180" height="44" rx="8"/>
+  <text class="cl" x="294" y="188">QĐ1: outbox, không gửi</text>
+  <text class="cl" x="294" y="206">queue sau commit</text>
+  <rect class="ext" x="476" y="140" width="136" height="44" rx="8"/>
+  <text class="cl" x="486" y="158">Nếu làm lại: cảnh</text>
+  <text class="cl" x="486" y="176">báo độ trễ outbox</text>
+
+  <!-- Hàng 2 -->
+  <rect class="grp" x="16" y="160" width="242" height="124" rx="10"/>
+  <text class="hl" x="28" y="180">Số nên thuộc</text>
+  <text class="scl" x="28" y="200">p99 đặt hàng: 1,8 s → 250 ms</text>
+  <text class="scl" x="28" y="218">0 timeout giờ cao điểm</text>
+  <text class="scl" x="28" y="236">provider sập 30 phút: đơn vẫn chạy</text>
+  <text class="scl" x="28" y="254">team 5 người, tôi đề xuất và làm</text>
+  <text class="scl" x="28" y="272">đo bằng dashboard latency, DLQ</text>
+  <rect class="ext" x="284" y="244" width="180" height="56" rx="8"/>
+  <text class="hc" x="374" y="266">Email · push</text>
+  <text class="sc" x="374" y="286">nhà cung cấp bên ngoài</text>
+  <rect class="mine" x="560" y="244" width="184" height="56" rx="8"/>
+  <text class="hc" x="652" y="266">Worker email/push</text>
+  <text class="sc" x="652" y="286">kéo message, retry</text>
+
+  <!-- Hàng 3 -->
+  <rect class="ext" x="16" y="330" width="242" height="44" rx="8"/>
+  <text class="cl" x="26" y="348">QĐ2: at-least-once + idempotency</text>
+  <text class="cl" x="26" y="366">key, không cố exactly-once</text>
+  <rect class="bad" x="284" y="330" width="180" height="44" rx="8"/>
+  <text class="redc" x="374" y="348">DLQ</text>
+  <text class="redc" x="374" y="366">message lỗi mãi</text>
+  <rect class="box" x="560" y="330" width="184" height="44" rx="8"/>
+  <text class="c" x="652" y="348">Key đã xử lý</text>
+  <text class="sc" x="652" y="366">chặn gửi trùng</text>
+
+  <!-- Mũi tên -->
+  <path class="ln" d="M108,104 L132,104" marker-end="url(#a)"/>
+  <path class="ln" d="M258,104 L282,104" marker-end="url(#a)"/>
+  <circle class="n" cx="270" cy="88" r="9"/><text class="nt" x="270" y="92">1</text>
+  <path class="ln" d="M452,124 L488,124" marker-end="url(#a)"/>
+  <circle class="n" cx="472" cy="108" r="9"/><text class="nt" x="472" y="112">2</text>
+  <path class="ln" d="M598,104 L622,104" marker-end="url(#a)"/>
+  <path class="ln" d="M684,130 L684,242" marker-end="url(#a)"/>
+  <circle class="n" cx="698" cy="200" r="9"/><text class="nt" x="698" y="204">3</text>
+  <path class="ln" d="M652,300 L652,328" marker-end="url(#a)"/>
+  <path class="ln" d="M558,272 L466,272" marker-end="url(#a)"/>
+  <circle class="n" cx="512" cy="258" r="9"/><text class="nt" x="512" y="262">4</text>
+  <path class="lnr dash" d="M580,300 L580,316 L374,316 L374,328" marker-end="url(#ar)"/>
+  <circle class="nr" cx="476" cy="316" r="9"/><text class="nt" x="476" y="320">5</text>
+  <path class="ln dash" d="M258,352 L282,352"/>
+
+  <!-- Chú giải -->
+  <rect class="mine" x="20" y="392" width="28" height="16" rx="3"/>
+  <text class="lg" x="56" y="405">Phần tôi làm: outbox, relay, worker. Khối khác nói rõ là của team khác hoặc đã có sẵn.</text>
+  <line x1="20" y1="418" x2="740" y2="418" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">1</text>
+  <text class="lg" x="42" y="442">API ghi đơn và dòng outbox trong cùng transaction.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">2</text>
+  <text class="lg" x="42" y="464">Relay đọc outbox, đẩy message vào queue.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">3</text>
+  <text class="lg" x="42" y="486">Worker kéo message, kiểm key đã xử lý.</text>
+  <circle class="n" cx="388" cy="438" r="8"/><text class="nt" x="388" y="442">4</text>
+  <text class="lg" x="402" y="442">Worker gọi nhà cung cấp; provider sập thì gửi bù sau.</text>
+  <circle class="nr" cx="388" cy="460" r="8"/><text class="nt" x="388" y="464">5</text>
+  <text class="lg" x="402" y="464">Lỗi mãi không qua thì vào DLQ, theo dõi trên dashboard.</text>
+  <text class="scl" x="30" y="508">Ví dụ theo bảng “Ví dụ khung: chuyển gửi thông báo sang queue” trong bài.</text>
+</svg>

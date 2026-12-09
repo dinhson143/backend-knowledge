@@ -16,6 +16,13 @@ BK.topic({
     idea: "Cho LB rút pod trước khi app đóng listener, drain có hạn, rồi chủ động bảo client mở kết nối mới nơi khác.",
     tradeoff: "Mỗi pod tắt chậm thêm vài giây tới vài chục giây, nên rollout lâu hơn và cần thêm pod dự phòng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/graceful-shutdown-drain-timeline.svg",
+      caption: "Dòng thời gian xoá pod: preStop chạy trong lúc endpoint và load balancer cập nhật trễ, SIGTERM tới sau đó, hết grace thì SIGKILL.",
+      source: "https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/",
+    },
+  ],
   sections: [
     {
       title: "Dòng thời gian khi xoá pod",

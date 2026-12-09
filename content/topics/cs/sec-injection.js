@@ -14,6 +14,13 @@ BK.topic({
     idea: "Liệt kê mọi interpreter nhận input, rồi dùng API an toàn riêng của từng cái.",
     tradeoff: "Tắt DTD, sandbox template, kiểm kiểu input làm mất vài tính năng và phải rà từng thư viện.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-injection-xxe.svg",
+      caption: "Entity ngoài trong DTD làm parser tự đọc file cấu hình và trả nội dung đó về như dữ liệu người dùng gửi.",
+      source: "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+    },
+  ],
   table: {
     head: ["Interpreter", "Tấn công", "Chặn chính"],
     rows: [
@@ -41,6 +48,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "XXE đi từng bước",
+      flow: true,
+      points: [
+        {
+          t: "**Kẻ tấn công gửi XML** có DTD khai báo entity ngoài trỏ tới một file.",
+          why: "Endpoint nhận XML là một interpreter khác ngoài SQL, nên parameterized query không bảo vệ được nó.",
+        },
+        {
+          t: "**Parser cho phép DTD** nên tự đọc file mà entity trỏ tới.",
+          why: "App không gọi lệnh đọc file nào; chính parser làm việc đó khi resolve entity. Trỏ tới URL nội bộ thì thành SSRF (https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Nội dung file thay vào chỗ entity** trong dữ liệu đã parse.",
+          why: "Với app, giá trị đó trông như tên người dùng gửi lên, nên đi tiếp qua mọi bước xử lý bình thường.",
+        },
+        {
+          t: "**App trả dữ liệu đã parse** về response, nên file lộ ra ngoài.",
+          why: "Chặn ở bước 2: tắt DTD; Python dùng `defusedxml` cho XML không tin cậy. Cần DTD thì tắt resolve entity ngoài và giới hạn mở rộng entity.",
+        },
+      ],
+    },
     {
       title: "Nguyên tắc chung",
       points: [

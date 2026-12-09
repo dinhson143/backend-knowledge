@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một định dạng lỗi chung, quy tắc thay đổi tương thích, và vòng đời có thông báo trước khi tắt.",
     tradeoff: "Phải giữ field cũ lâu hơn mong muốn và tốn công theo dõi ai còn gọi bản cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-errors-evolution-rename-field.svg",
+      caption: "Đổi tên field qua bốn mốc: thêm field mới, báo Deprecation và Sunset, đo người còn dùng, rồi mới gỡ; bên dưới là lỗi dạng problem+json theo RFC 9457.",
+      source: "https://www.rfc-editor.org/rfc/rfc9745.html",
+    },
+  ],
   table: {
     head: ["Thay đổi", "Tương thích?", "Cách làm"],
     rows: [
@@ -63,6 +70,30 @@ BK.topic({
     {
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
       why: "Deprecation không đổi hành vi, chỉ là gợi ý; RFC 9745 cũng quy định thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html). Theo dõi log theo version để biết khi nào an toàn tắt. Gỡ cả một service: xem Service Decommission.",
+    },
+  ],
+  sections: [
+    {
+      title: "Đổi tên một field mà app cũ không sập",
+      flow: true,
+      points: [
+        {
+          t: "**Thêm field mới, vẫn trả field cũ** trong cùng response.",
+          why: "Client cũ chỉ đọc field nó biết và bỏ qua field lạ, nên thêm là thay đổi tương thích. Đây là bước expand của expand/contract.",
+        },
+        {
+          t: "**Gửi `Deprecation`, `Sunset` và `Link rel=\"deprecation\"`** tới hướng dẫn chuyển đổi.",
+          why: "Deprecation chỉ là gợi ý, không đổi hành vi; thời điểm Sunset không được sớm hơn Deprecation (https://www.rfc-editor.org/rfc/rfc9745.html). Sunset báo lúc tài nguyên có thể ngừng phản hồi (https://www.rfc-editor.org/rfc/rfc8594.html).",
+        },
+        {
+          t: "**Đo người gọi** theo client và version tới khi số client dùng field cũ về 0.",
+          why: "App mobile và đối tác không update ngay, nên ngày Sunset là mốc sớm nhất chứ không phải mốc chắc chắn an toàn.",
+        },
+        {
+          t: "**Sau Sunset, gỡ field cũ**: đây là bước contract, chỉ làm khi số đo đã về 0.",
+          why: "Gỡ trước khi người gọi về 0 thì client cũ đọc thiếu field và lỗi; chờ có số đo thì việc gỡ là quyết định có căn cứ.",
+        },
+      ],
     },
   ],
   cards: [

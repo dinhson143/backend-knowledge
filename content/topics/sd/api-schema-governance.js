@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt hợp đồng API vào file schema, để máy so bản mới với bản đã phát hành trên mỗi pull request.",
     tradeoff: "Thêm một bước trong CI, phải duy trì bộ luật lint, và đôi khi phải bỏ qua có chủ đích một cảnh báo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/api-schema-governance-ci-gate.svg",
+      caption: "Cổng schema trên mỗi pull request: lint, so với bản trên main, duyệt thay đổi phá có chủ đích, rồi mới sinh SDK; trượt bước nào thì chặn merge.",
+      source: "https://buf.build/docs/breaking/",
+    },
+  ],
   table: {
     head: ["Cách làm", "Nguồn sự thật", "Hợp khi"],
     rows: [

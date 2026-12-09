@@ -14,7 +14,40 @@ BK.topic({
     idea: "Cấp đúng verb, resource và namespace cần, và tránh những quyền ngầm cho phép tự nâng quyền.",
     tradeoff: "Quyền hẹp thì app cần thêm resource là phải sửa role, và lỗi Forbidden khó đoán hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-rbac-authorization.svg",
+      caption: "API server kiểm quyền một request: xác thực, RBAC tìm binding của subject, theo roleRef lấy rules, khớp thì cho qua tới admission, không thì 403.",
+      source: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    },
+  ],
   sections: [
+    {
+      title: "API server kiểm quyền một request",
+      flow: true,
+      points: [
+        {
+          t: "**Xác thực** — API server xác định request là ai: user và các group.",
+          why: "Kiểm quyền đi sau xác thực: authorizer chỉ làm việc với danh tính đã xác thực, nên credential bị lộ mang theo đúng quyền của chủ nó (https://kubernetes.io/docs/concepts/security/controlling-access/).",
+        },
+        {
+          t: "**Tìm binding** — RBAC lấy mọi RoleBinding trong namespace của request và mọi ClusterRoleBinding có subject này.",
+          why: "Subject có thể là user, group hoặc ServiceAccount; quyền đến từ group nên một binding cho group áp cho mọi thành viên (https://kubernetes.io/docs/reference/access-authn-authz/rbac/).",
+        },
+        {
+          t: "**Theo `roleRef` lấy rules** của Role hoặc ClusterRole, rồi cộng các rules lại.",
+          why: "RoleBinding trỏ tới ClusterRole chỉ cho quyền trong namespace của binding; vì RBAC chỉ cộng, càng nhiều binding thì quyền càng rộng (https://kubernetes.io/docs/reference/access-authn-authz/rbac/).",
+        },
+        {
+          t: "**So rule** — có rule khớp verb, resource và namespace thì cho, không có thì `403 Forbidden`.",
+          why: "RBAC không có luật deny, nên muốn chặn chỉ có cách không cấp; nhóm `system:masters` bỏ qua bước này hoàn toàn (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
+        },
+        {
+          t: "**Qua admission** rồi mới ghi vào etcd.",
+          why: "Được phép chưa đủ: admission còn có thể từ chối hoặc sửa object; tạo Role hay binding thì API server còn kiểm `escalate` và `bind` để chặn leo quyền (https://kubernetes.io/docs/reference/access-authn-authz/rbac/).",
+        },
+      ],
+    },
     {
       title: "Role, ClusterRole và binding",
       table: {

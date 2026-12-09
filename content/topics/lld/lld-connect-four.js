@@ -14,6 +14,13 @@ BK.topic({
     idea: "`Board` biết luật hình học, `Game` biết luật lượt chơi; mỗi luật nằm ở class giữ state của nó.",
     tradeoff: "Thêm một class và một lớp gọi hàm cho đề nhỏ; đổi lại thêm bot hay undo không đụng luật thắng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-connect-four-make-move.svg",
+      caption: "An thả quân vào cột 3 để lấp giữa chuỗi đỏ ở hàng đáy: `place` tính hàng từ `heights`, `wins_at` đếm hai phía trên trục ngang được 1 + 2 + 1 = 4.",
+      source: "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/connect-four",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",
@@ -82,6 +89,29 @@ BK.topic({
           ["`Player`", "`name`, `color`.", "Không có method.", "Không giữ luật nào."],
         ],
       },
+    },
+    {
+      title: "Một nước đi qua make_move",
+      intro: "Đỏ đã có quân ở cột 1, 2, 4 hàng đáy; An thả quân vào cột 3.",
+      flow: true,
+      points: [
+        {
+          t: "**Kiểm lượt** — `Game` từ chối nếu ván đã kết thúc hoặc chưa tới lượt người gọi.",
+          why: "Luật lượt nằm ở `Game` vì `Game` giữ `turn` và `state`. `Board` không biết ai đang chơi, nên thêm bot hay ba người chơi không đụng luật hình học.",
+        },
+        {
+          t: "**Đặt quân** — `place(3, RED)` lấy hàng từ `heights[3]`, ghi lưới rồi tăng `heights[3]`.",
+          why: "`heights` lưu số quân mỗi cột, cũng là hàng trống thấp nhất, nên đặt quân là O(1) thay vì quét cột. Cột đầy hay ngoài bàn thì ném `InvalidMove` trước khi ghi, nên nước sai không đổi lưới.",
+        },
+        {
+          t: "**Xét thắng từ ô vừa đặt** — Mỗi trục tính 1 cộng số quân cùng màu ở hai phía.",
+          why: "Chỉ ô vừa đặt mới có thể tạo chuỗi bốn mới, nên không cần quét cả bàn. Đếm cả hai phía bắt được quân lấp giữa chuỗi: ở đây trái 2, phải 1, tổng 4.",
+        },
+        {
+          t: "**Chốt kết quả** — Đủ bốn thì WON; không thì bàn đầy là DRAW; còn lại đổi lượt.",
+          why: "Kiểm thắng trước kiểm đầy vì nước cuối vừa lấp bàn vừa tạo bốn liền vẫn là thắng. Chỉ đổi lượt khi ván còn tiếp tục, nên `turn` không nhảy sau nước kết thúc ván.",
+        },
+      ],
     },
     {
       title: "Bước 4: Implementation (Python 3.12+)",

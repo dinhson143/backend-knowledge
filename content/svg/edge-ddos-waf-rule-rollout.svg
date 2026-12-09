@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 444" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">DDoS và WAF ở edge: client đi qua CDN và WAF ở edge, edge hấp thụ tấn công tầng mạng; origin chỉ nhận traffic từ CDN. Bật rule WAF mới không chặn nhầm: thử ở staging; bật Count trên production; đọc log tìm false positive theo rule và endpoint; thu hẹp rule gây nhầm bằng label; chuyển Block từng rule kèm alarm khi số block tăng đột biến</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="442" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Rule mới chạy Count trước để đo chặn nhầm trên traffic thật, rồi mới Block.</text>
+  <rect class="app" x="20" y="60" width="130" height="38" rx="8"/>
+  <text class="hc" x="85" y="83">Client / bot</text>
+  <rect class="srv" x="200" y="60" width="220" height="70" rx="8"/>
+  <text class="hc" x="310" y="83">Edge: CDN + WAF</text>
+  <text class="sc" x="310" y="100">hấp thụ L3/L4</text>
+  <text class="sc" x="310" y="116">rule L7: Count / Block</text>
+  <rect class="ext" x="480" y="60" width="260" height="54" rx="8"/>
+  <text class="hc" x="610" y="83">Origin</text>
+  <text class="sc" x="610" y="100">chỉ nhận traffic từ CDN</text>
+  <rect class="bad" x="480" y="136" width="260" height="36" rx="8"/>
+  <text class="hc" x="610" y="158">Gọi thẳng origin: chặn</text>
+  <rect class="box" x="20" y="220" width="130" height="54" rx="8"/>
+  <text class="hc" x="85" y="243">Staging</text>
+  <text class="sc" x="85" y="260">traffic thử</text>
+  <circle class="n" cx="22" cy="222" r="9"/><text class="nt" x="22" y="226">1</text>
+  <rect class="ext" x="168" y="220" width="130" height="70" rx="8"/>
+  <text class="hc" x="233" y="243">Count</text>
+  <text class="sc" x="233" y="260">ghi match, không</text>
+  <text class="sc" x="233" y="276">chặn</text>
+  <circle class="n" cx="170" cy="222" r="9"/><text class="nt" x="170" y="226">2</text>
+  <rect class="app" x="316" y="220" width="130" height="54" rx="8"/>
+  <text class="hc" x="381" y="243">Đọc log</text>
+  <text class="sc" x="381" y="260">false positive?</text>
+  <circle class="n" cx="318" cy="222" r="9"/><text class="nt" x="318" y="226">3</text>
+  <rect class="app" x="464" y="220" width="130" height="54" rx="8"/>
+  <text class="hc" x="529" y="243">Thu hẹp</text>
+  <text class="sc" x="529" y="260">label, trừ endpoint</text>
+  <circle class="n" cx="466" cy="222" r="9"/><text class="nt" x="466" y="226">4</text>
+  <rect class="srv" x="612" y="220" width="128" height="54" rx="8"/>
+  <text class="hc" x="676" y="243">Block</text>
+  <text class="sc" x="676" y="260">alarm số block</text>
+  <circle class="n" cx="614" cy="222" r="9"/><text class="nt" x="614" y="226">5</text>
+  <text class="hl" x="20" y="196">Vòng đời một rule WAF mới</text>
+  <path class="ln" d="M150,79 L200,79" marker-end="url(#a)"/>
+  <path class="ln" d="M420,87 L480,87" marker-end="url(#a)"/>
+  <path class="ln" d="M150,247 L168,247" marker-end="url(#a)"/>
+  <path class="ln" d="M298,247 L316,247" marker-end="url(#a)"/>
+  <path class="ln" d="M446,247 L464,247" marker-end="url(#a)"/>
+  <path class="ln" d="M594,247 L612,247" marker-end="url(#a)"/>
+  <path class="ln dash" d="M310,128 L310,200 L233,200 L233,218" marker-end="url(#a)"/>
+  <text class="lb" x="298" y="168" style="text-anchor:end">rule mới</text>
+  <line x1="20" y1="310" x2="740" y2="310" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="332" r="8"/><text class="nt" x="28" y="336">1</text>
+  <text class="lg" x="42" y="336">Thử rule ở staging với traffic thử tới khi hiểu tác động.</text>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">2</text>
+  <text class="lg" x="42" y="356">Bật Count trên production; managed rule group thì override action sang Count.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">3</text>
+  <text class="lg" x="42" y="376">Gom request khớp theo rule và endpoint, xem cái nào là khách thật.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">4</text>
+  <text class="lg" x="42" y="396">Giữ rule gây nhầm ở Count, block theo label của nó trừ endpoint cần.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">5</text>
+  <text class="lg" x="42" y="416">Chuyển Block từng rule, đặt alarm khi số request bị block tăng đột biến.</text>
+</svg>

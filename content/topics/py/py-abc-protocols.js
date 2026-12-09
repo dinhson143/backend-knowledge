@@ -15,6 +15,13 @@ BK.topic({
     idea: "Khai báo `PaymentGateway` là ABC với `refund` là abstract method; thiếu là không tạo được object.",
     tradeoff: "ABC buộc kế thừa từ gói của bạn; class bên thứ ba không sửa được thì dùng Protocol.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-abc-protocols-when-checked.svg",
+      caption: "Cùng một plugin thiếu refund: Protocol bị type checker báo trước khi chạy, ABC ném TypeError lúc tạo object, duck typing chỉ lỗi lúc gọi method.",
+      source: "https://docs.python.org/3/library/abc.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Duck typing", "ABC", "Protocol"],
     rows: [

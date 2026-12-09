@@ -14,6 +14,13 @@ BK.topic({
     idea: "App mã hoá hoặc token hoá field nhạy cảm trước khi ghi; chỉ service thật sự cần mới được giải mã.",
     tradeoff: "Mất query, sort, index trên field đó; mỗi lần đọc thêm một lần gọi KMS hoặc vault.",
   },
+  diagrams: [
+    {
+      src: "content/svg/field-level-encryption-envelope.svg",
+      caption: "Envelope encryption cho một field: KMS sinh data key, app mã hoá kèm encryption context, lưu chung một cột, kiểm context khi đọc.",
+      source: "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html",
+    },
+  ],
   table: {
     head: ["Tầng", "Ai vẫn đọc được dạng rõ", "Chặn được"],
     rows: [

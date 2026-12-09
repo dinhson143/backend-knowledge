@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ai đọc type hint: hint nằm trong source; mypy hoặc pyright trong CI đọc source và báo double("ab") trước khi merge; interpreter chạy mà không kiểm hint nên double("ab") trả "abab"; dataclass, Pydantic, FastAPI đọc __annotations__ lúc chạy để sinh field, validate và OpenAPI; từ 3.14 annotation chỉ được tính khi có ai đọc __annotations__</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Hint là metadata: checker đọc trước khi chạy, interpreter bỏ qua, thư viện đọc lúc chạy.</text>
+
+  <!-- Source -->
+  <rect class="app" x="20" y="46" width="250" height="140" rx="10"/>
+  <text class="hc" x="34" y="70">Source</text>
+  <circle class="n" cx="250" cy="64" r="9"/><text class="nt" x="250" y="68">1</text>
+  <text class="cd" x="34" y="98">def double(x: int) -&gt; int:</text>
+  <text class="cd" x="62" y="118">return x * 2</text>
+  <text class="cd" x="34" y="148">double("ab")</text>
+  <text class="sc" x="34" y="170">gọi sai kiểu, chưa ai báo</text>
+
+  <!-- Ba bên đọc hint -->
+  <rect class="err" x="340" y="46" width="400" height="58" rx="8"/>
+  <text class="hc" x="354" y="68">mypy, pyright trong CI</text>
+  <text class="lg" x="354" y="90">đọc source, báo <tspan class="cd">double("ab")</tspan> trước khi merge</text>
+  <rect class="box" x="340" y="118" width="400" height="58" rx="8"/>
+  <text class="hc" x="354" y="140">Interpreter</text>
+  <text class="lg" x="354" y="162">không kiểm hint: <tspan class="cd">double("ab")</tspan> → <tspan class="cd">'abab'</tspan></text>
+  <rect class="srv" x="340" y="190" width="400" height="58" rx="8"/>
+  <text class="hc" x="354" y="212">dataclass, Pydantic, FastAPI</text>
+  <text class="lg" x="354" y="234">đọc <tspan class="cd">__annotations__</tspan> lúc chạy: sinh field, validate, OpenAPI</text>
+
+  <path class="ln" d="M270,90 L336,76" marker-end="url(#a)"/>
+  <circle class="n" cx="304" cy="70" r="9"/><text class="nt" x="304" y="74">2</text>
+  <path class="ln" d="M270,148 L336,148" marker-end="url(#a)"/>
+  <circle class="n" cx="304" cy="136" r="9"/><text class="nt" x="304" y="140">3</text>
+  <path class="ln" d="M240,186 L240,220 L336,220" marker-end="url(#a)"/>
+  <circle class="n" cx="304" cy="208" r="9"/><text class="nt" x="304" y="212">4</text>
+
+  <!-- Annotation lười -->
+  <rect class="ext" x="20" y="262" width="720" height="50" rx="8"/>
+  <circle class="n" cx="38" cy="287" r="9"/><text class="nt" x="38" y="291">5</text>
+  <text class="lg" x="56" y="283">Từ 3.14 annotation được tính lười: <tspan class="cd">def make() -&gt; Node</tspan> viết trước <tspan class="cd">class Node</tspan> vẫn được,</text>
+  <text class="lg" x="56" y="301">tên chỉ được tra khi có ai đọc <tspan class="cd">make.__annotations__</tspan>.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">1</text>
+  <text class="lg" x="42" y="354">Hint nằm trong source, gắn vào hàm như metadata; tự nó không chặn gì.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">2</text>
+  <text class="lg" x="42" y="376">Checker đọc source trước khi chạy và báo lỗi kiểu; hàm không có hint thì mypy bỏ qua thân hàm.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">3</text>
+  <text class="lg" x="42" y="398">Interpreter không ép kiểu theo hint, nên lỗi kiểu chỉ lộ khi CI chạy checker.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">4</text>
+  <text class="lg" x="42" y="420">Thư viện đọc __annotations__ rồi tự hành động, nên với chúng hint thành một phần hành vi.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">5</text>
+  <text class="lg" x="42" y="442">Từ 3.14 annotation không được tính lúc tạo hàm mà lúc có ai đọc.</text>
+</svg>

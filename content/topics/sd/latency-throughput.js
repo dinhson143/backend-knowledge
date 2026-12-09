@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo cả phân phối: p50 cho trường hợp điển hình, p99 cho người chịu chậm nhất, kèm throughput lúc đo.",
     tradeoff: "Percentile cần lưu histogram và không cộng hay lấy trung bình được giữa các máy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/latency-throughput-tail.svg",
+      caption: "Bên trái: trung bình 98 ms che mất đuôi 1.000 ms; bên phải: gọi song song 100 server có p99 1 giây thì 63% request chậm quá 1 giây.",
+      source: "https://research.google/pubs/the-tail-at-scale/",
+    },
+  ],
   table: {
     head: ["Đại lượng", "Nghĩa", "Đơn vị hay dùng"],
     rows: [

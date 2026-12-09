@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ nhớ giá trị cũ của key bị đổi lần đầu trong tầng; huỷ là trả lại đúng các key đó.",
     tradeoff: "Ghi trước rồi mới huỷ, nên tầng ngoài nhìn thấy thay đổi chưa commit nếu có client thứ hai.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-kv-store-undo-log.svg",
+      caption: "Trace của test commit gộp vào cha: mỗi tầng BEGIN chỉ nhớ giá trị trước lần đổi đầu tiên, COMMIT tầng trong gộp log lên cha mà cha vẫn giữ 'gốc', nên ROLLBACK ngoài trả đúng trạng thái trước BEGIN.",
+      source: "https://www.postgresql.org/docs/current/sql-release-savepoint.html",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: câu hỏi làm rõ",
@@ -90,6 +97,29 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Undo log theo từng bước",
+      intro: "Theo test `test_commit_merges_into_parent`: a = 'gốc', rồi hai tầng BEGIN lồng nhau.",
+      flow: true,
+      points: [
+        {
+          t: "**Ghi lần đầu trong tầng** — `set a 1` sau BEGIN: `_write` nhớ `a: 'gốc'` vào log tầng đỉnh rồi mới ghi.",
+          why: "Ghi thẳng vào `_data` nên đọc vẫn O(1). Log chỉ nhớ lần đổi đầu tiên của mỗi key trong tầng, nên đổi một key nghìn lần vẫn là một entry.",
+        },
+        {
+          t: "**Tầng trong có log riêng** — BEGIN lần hai rồi `set a 2`: log tầng trong nhớ `a: 1`, `set b` nhớ `b: ∅`.",
+          why: "`∅` là sentinel `_MISSING`, nghĩa là key chưa có trước khi tầng này đổi. Huỷ tầng trong thì chỉ cần trả a về 1 và xoá b, không đụng log tầng ngoài.",
+        },
+        {
+          t: "**COMMIT gộp lên cha** — Log tầng trong được `setdefault` lên cha: a giữ `'gốc'`, b thêm `∅`.",
+          why: "Cha đã có a với giá trị cũ hơn, đó mới là thứ cha cần trả khi huỷ. Ghi đè bằng `a: 1` là lỗi mà test bắt: ROLLBACK ngoài sẽ trả a về 1 thay vì 'gốc'.",
+        },
+        {
+          t: "**ROLLBACK tầng ngoài** — `_apply` trả a về `'gốc'` và xoá b, không ghi log.",
+          why: "Đi qua `_apply` thay vì `_write` để việc trả về không bị ghi vào log tầng cha khi còn tầng cha. Entry cũ gồm cả `expire_at`, nên TTL cũng được trả lại.",
+        },
+      ],
     },
     {
       title: "Bước 4: implementation (Python 3.8+)",

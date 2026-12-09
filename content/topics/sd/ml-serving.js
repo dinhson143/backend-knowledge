@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn kiểu inference theo độ tươi cần có, gom request thành batch, và dùng chung định nghĩa feature cho train và serve.",
     tradeoff: "Batch lớn tăng throughput nhưng request đầu phải chờ lâu hơn; online tươi hơn nhưng khó giữ latency.",
   },
+  diagrams: [
+    {
+      src: "content/svg/ml-serving-online-path.svg",
+      caption: "Đường online của model serving: đọc feature từ online store, dynamic batcher gom request, model chạy một lần cho cả batch; offline store và online store dùng chung một định nghĩa feature.",
+      source: "https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html",
+    },
+  ],
   table: {
     head: ["Kiểu", "Ưu điểm", "Nhược điểm"],
     rows: [
@@ -58,6 +65,32 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một request online đi qua những bước nào",
+      flow: true,
+      points: [
+        {
+          t: "**Request tới service serving** kèm id của entity, ví dụ `user_id`.",
+          why: "Online inference dự đoán ngay khi có request nên dùng được cho mẫu mới và mẫu hiếm, đổi lại phải đạt latency ở mọi request (https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference).",
+        },
+        {
+          t: "**Đọc feature từ online store** theo entity.",
+          why: "Online store có latency thấp và dùng chung định nghĩa feature với offline store, nên feature lúc serve tính giống lúc train (https://docs.feast.dev/).",
+        },
+        {
+          t: "**Batcher gom request** tới khi đủ `max_batch_size` hoặc hết `batch_wait_timeout_s`.",
+          why: "Ray Serve mặc định 10 request và 0,01 giây. Chờ lâu hơn thì batch đầy hơn nhưng cộng thêm độ trễ, nên đặt timeout theo latency SLO (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+        },
+        {
+          t: "**Model chạy một lần** cho cả batch và trả danh sách cùng độ dài.",
+          why: "Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ; phần tử thứ i của kết quả thuộc request thứ i (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+        },
+        {
+          t: "**Trả từng kết quả** và ghi lại feature đã dùng lúc serve.",
+          why: "Feature ghi lúc serve dùng để train lại, nên train và serve thấy cùng đầu vào (Rules of ML #29, https://developers.google.com/machine-learning/guides/rules-of-ml).",
+        },
+      ],
+    },
     {
       title: "Ví dụ: micro-batcher bằng asyncio (Python 3.14)",
       code: {

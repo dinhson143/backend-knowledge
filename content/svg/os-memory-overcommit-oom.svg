@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Overcommit trên Linux: mmap 2 GiB chỉ cộng vào Committed_AS, chưa cấp RAM; chạm trang gây page fault và RSS mới tăng; RAM và swap cạn thì kernel reclaim rồi gọi OOM killer, chọn process có điểm badness cao nhất sau khi cộng oom_score_adj</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="482" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Hứa trước, cấp RAM khi chạm trang, cạn thì OOM killer</text>
+  <rect class="grp" x="16" y="44" width="196" height="290" rx="12"/>
+  <text class="hl" x="28" y="64">Process (user space)</text>
+  <rect class="box" x="28" y="72" width="172" height="50" rx="8"/>
+  <text class="cb" x="114" y="93">Xin bộ nhớ</text>
+  <text class="codes" x="114" y="109" text-anchor="middle">mmap(2 GiB)</text>
+  <rect class="box" x="28" y="162" width="172" height="50" rx="8"/>
+  <text class="cb" x="114" y="183">Ghi dữ liệu</text>
+  <text class="sc" x="114" y="199">chạm 256 MiB đầu</text>
+  <rect class="red" x="28" y="262" width="172" height="56" rx="8"/>
+  <text class="cb" x="114" y="286">Bị SIGKILL</text>
+  <text class="sc" x="114" y="302">không có lỗi trả về</text>
+  <rect class="grp" x="232" y="44" width="270" height="290" rx="12"/>
+  <text class="hl" x="244" y="64">Kernel</text>
+  <rect class="k" x="246" y="72" width="242" height="62" rx="8"/>
+  <text class="cb" x="367" y="91">Sổ cam kết</text>
+  <text class="sc" x="367" y="107">Committed_AS += 2 GiB</text>
+  <text class="sc" x="367" y="123">chưa cấp trang RAM nào</text>
+  <rect class="k" x="246" y="162" width="242" height="50" rx="8"/>
+  <text class="cb" x="367" y="183">Page fault</text>
+  <text class="sc" x="367" y="199">lấy trang RAM thật cho trang bị chạm</text>
+  <rect class="red" x="246" y="250" width="242" height="68" rx="8"/>
+  <text class="cb" x="367" y="272">Reclaim → OOM killer</text>
+  <text class="sc" x="367" y="288">RAM và swap cạn, thu hồi không đủ</text>
+  <text class="sc" x="367" y="304">chấm điểm badness từng process</text>
+  <rect class="grp" x="522" y="44" width="222" height="290" rx="12"/>
+  <text class="hl" x="534" y="64">RAM</text>
+  <rect class="box" x="536" y="72" width="194" height="120" rx="6"/>
+  <rect class="srv" x="536" y="152" width="194" height="40" rx="6"/>
+  <text class="cb" x="633" y="176">RSS +256 MiB</text>
+  <text class="sc" x="633" y="110">2 GiB đã hứa, 0 trang thật</text>
+  <text class="sc" x="633" y="128">trước khi ghi</text>
+  <rect class="grp" x="536" y="214" width="194" height="104" rx="8"/>
+  <text class="tb" x="546" y="246">Chọn nạn nhân (ví dụ)</text>
+  <text class="s" x="546" y="262">app: oom_score 850 → giết</text>
+  <text class="s" x="546" y="278">postgres: oom_score 300</text>
+  <text class="s" x="546" y="294">sshd: oom_score_adj −1000</text>
+  <path class="ln" d="M200,97 L244,97" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="85" r="9"/><text class="nt" x="222" y="89">1</text>
+  <path class="ln" d="M200,187 L244,187" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="175" r="9"/><text class="nt" x="222" y="179">2</text>
+  <path class="lg2" d="M488,180 L534,180" marker-end="url(#g)"/>
+  <path class="ln" d="M367,212 L367,248" marker-end="url(#a)"/>
+  <circle class="n" cx="384" cy="230" r="9"/><text class="nt" x="384" y="234">3</text>
+  <path class="ln" d="M488,284 L534,284" marker-end="url(#a)"/>
+  <circle class="n" cx="511" cy="272" r="9"/><text class="nt" x="511" y="276">4</text>
+  <path class="lr" d="M536,300 L516,300 L516,342 L114,342 L114,320" marker-end="url(#r)"/>
+  <text class="s" x="250" y="360">kill process điểm cao nhất</text>
+  <text class="s" x="246" y="150">mode 2: vượt CommitLimit → mmap lỗi ngay</text>
+  <line x1="20" y1="386" x2="740" y2="386" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text>
+  <text class="lg" x="42" y="410">mmap/malloc lớn chỉ ghi sổ: Committed_AS tăng 2 GiB, RAM chưa đổi. Chỉ mode 2 so với CommitLimit.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">2</text>
+  <text class="lg" x="42" y="430">Ghi vào trang lần đầu gây page fault; kernel lấy trang RAM thật, RSS tăng theo phần đã chạm.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">3</text>
+  <text class="lg" x="42" y="450">RAM và swap cạn: kernel reclaim trước, không đủ thì gọi OOM killer vì không còn lời gọi nào để trả lỗi.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">4</text>
+  <text class="lg" x="42" y="470">OOM killer chấm điểm theo bộ nhớ đang dùng cộng oom_score_adj (−1000 là miễn), giết process điểm cao nhất.</text>
+</svg>

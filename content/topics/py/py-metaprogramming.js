@@ -14,6 +14,13 @@ BK.topic({
     idea: "Python gọi `__set_name__` lúc tạo class và `__init_subclass__` lúc có subclass, đủ để đăng ký cột và model.",
     tradeoff: "Metaclass can thiệp sâu hơn nhưng gắn chặt vào class và dễ xung đột metaclass khi đa kế thừa.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-metaprogramming-class-creation.svg",
+      caption: "Câu lệnh class User(Model, table=\"users\") chọn metaclass, chạy thân class, để type.__new__ tạo class rồi gọi __set_name__ trước __init_subclass__.",
+      source: "https://docs.python.org/3/reference/datamodel.html#customizing-class-creation",
+    },
+  ],
   table: {
     head: ["Hook", "Chạy khi nào", "Dùng cho"],
     rows: [
@@ -46,6 +53,32 @@ BK.topic({
     "**Khi nào cần metaclass**: chỉ khi phải đổi quá trình dựng class (`__prepare__`, namespace đặc biệt). Docs liệt kê enum, interface checking, proxy, automatic property (https://docs.python.org/3/reference/datamodel.html).",
   ],
   sections: [
+    {
+      title: "Một câu lệnh class chạy thế nào",
+      flow: true,
+      points: [
+        {
+          t: "**Chọn metaclass** — không ghi `metaclass=` thì lấy metaclass của lớp cha `Model`, ở đây là `type`.",
+          why: "Docs liệt kê thứ tự: giải MRO entries, chọn metaclass, chuẩn bị namespace, chạy thân class, tạo class object (https://docs.python.org/3/reference/datamodel.html). Hai lớp cha có metaclass không cùng nhánh thì `TypeError`.",
+        },
+        {
+          t: "**Chạy thân class** — namespace nhận `{'id': Field(), 'email': Field()}`; lúc này `Field` chưa biết tên mình.",
+          why: "Thân class chạy như một khối code thường trong namespace riêng. `Field()` chỉ là object vừa tạo, chưa gắn với tên thuộc tính nào.",
+        },
+        {
+          t: "**`type.__new__` tạo class** — class `User` thành một object, `type(User) is type`.",
+          why: "Class là instance của metaclass; mặc định class dựng bằng `type(name, bases, namespace)` (https://docs.python.org/3/reference/datamodel.html).",
+        },
+        {
+          t: "**Gọi `__set_name__` cho từng Field** — `Field.__set_name__(User, 'id')` rồi `(User, 'email')`.",
+          why: "`type.__new__` gom mọi thuộc tính có `__set_name__` trong namespace rồi gọi với class đang tạo và tên được gán (https://docs.python.org/3/reference/datamodel.html). Gán sau khi class đã tạo thì bước này không tự chạy.",
+        },
+        {
+          t: "**Gọi `__init_subclass__` của lớp cha** — `Model` nhận `table=\"users\"`, đặt `columns` và ghi `User` vào `registry`.",
+          why: "Hook này chạy trên lớp cha liền kề trong MRO, sau `__set_name__`, nên lúc quét cột mỗi `Field` đã biết tên (https://docs.python.org/3/reference/datamodel.html).",
+        },
+      ],
+    },
     {
       title: "Ví dụ: model khai báo cột bằng class attribute (Python 3.14)",
       code: {

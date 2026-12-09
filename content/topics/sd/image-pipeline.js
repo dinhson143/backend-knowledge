@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giữ bản gốc, sinh biến thể từ tham số trên URL, CDN cache từng biến thể ở edge.",
     tradeoff: "Lần gọi đầu của mỗi biến thể chậm, và URL nhận tham số tuỳ ý dễ bị lạm dụng để đốt CPU.",
   },
+  diagrams: [
+    {
+      src: "content/svg/image-pipeline-on-demand.svg",
+      caption: "Ảnh theo yêu cầu: trình duyệt chọn biến thể, CDN tra cache, miss thì service resize tải bản gốc, biến đổi, rồi trả kèm header cache để lần sau hit ở edge.",
+      source: "https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/architecture-overview.html",
+    },
+  ],
   table: {
     head: ["", "Tạo trước lúc upload", "Resize theo yêu cầu"],
     rows: [

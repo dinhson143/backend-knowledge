@@ -14,6 +14,13 @@ BK.topic({
     idea: "Vẽ team theo luồng giá trị trước; mỗi team sở hữu một phần hệ thống, giao tiếp với team khác qua interface rõ.",
     tradeoff: "Đổi tổ chức chậm và tốn kém; chia team sai thì kiến trúc sai theo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-team-topologies-shop.svg",
+      caption: "Bốn bước inverse Conway cho một shop online, với đủ bốn loại team và ba kiểu tương tác của Team Topologies.",
+      source: "https://teamtopologies.com/key-concepts",
+    },
+  ],
   table: {
     head: ["Loại team", "Việc chính", "Dấu hiệu làm đúng"],
     rows: [

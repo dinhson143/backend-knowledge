@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách khai báo route khỏi controller thực thi, rồi chọn controller dựng đúng loại load balancer cần.",
     tradeoff: "Mỗi controller có annotation và hành vi riêng, nên đổi controller thường phải viết lại cấu hình.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-ingress-gateway-alb.svg",
+      caption: "AWS Load Balancer Controller dựng ALB từ một Ingress qua năm bước, và request của client đi listener, rule, target group tới thẳng IP pod.",
+      source: "https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/how-it-works/",
+    },
+  ],
   sections: [
     {
       title: "Chọn cửa vào",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Theo dõi PEL, cho worker còn sống claim message nằm lâu quá ngưỡng, và đếm số lần giao để bắt message độc.",
     tradeoff: "Phải tự viết vòng claim và dead letter; replication bất đồng bộ vẫn có thể mất message khi failover.",
   },
+  diagrams: [
+    {
+      src: "content/svg/redis-streams-pel-claim.svg",
+      caption: "Consumer c1 chết để lại message trong PEL; c2 `XAUTOCLAIM` message idle quá ngưỡng, số lần giao tăng dần, quá ngưỡng thì sang stream dead letter; khớp sáu bước vòng đời message trong group.",
+      source: "https://redis.io/docs/latest/develop/data-types/streams/",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một message trong group",

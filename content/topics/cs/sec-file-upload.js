@@ -14,6 +14,13 @@ BK.topic({
     idea: "Không tin metadata client gửi, làm lại nội dung khi được, và phục vụ file từ origin không có cookie hay quyền gì.",
     tradeoff: "Bước quét làm file chậm sẵn sàng, và thêm một domain phải vận hành.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-file-upload-scan-gate.svg",
+      caption: "Bucket policy chặn đọc tới khi GuardDuty gắn tag sạch, handler chỉ chuyển file sang READY với kết quả `NO_THREATS_FOUND`, rồi file được phục vụ từ domain riêng.",
+      source: "https://docs.aws.amazon.com/guardduty/latest/ug/tag-based-access-s3-malware-protection.html",
+    },
+  ],
   sections: [
     {
       title: "Kiểm file lúc nhận",

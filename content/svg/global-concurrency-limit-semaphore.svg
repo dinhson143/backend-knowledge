@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 464" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Semaphore phân tán trên Redis cho giới hạn 50 lời gọi đồng thời: worker chạy một script dọn lease hết hạn bằng ZREMRANGEBYSCORE, đếm bằng ZCARD và chiếm bằng ZADD với điểm là thời điểm hết hạn; hết slot thì trả job về queue có delay; job dài gia hạn bằng ZADD XX CH; xong hoặc lỗi thì ZREM trong finally</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="462" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">API đối tác nhận tối đa 50 lời gọi đồng thời; 40 pod × 5 worker xin slot ở một ZSET chung.</text>
+  <rect class="box" x="20" y="130" width="120" height="90" rx="8"/>
+  <text class="hc" x="80" y="171">Queue</text>
+  <text class="sc" x="80" y="189">job chờ chạy</text>
+  <rect class="app" x="176" y="50" width="180" height="270" rx="8"/>
+  <text class="hc" x="266" y="157">Worker</text>
+  <text class="sc" x="266" y="175">pod 7, thread 3</text>
+  <text class="sc" x="266" y="191"></text>
+  <text class="sc" x="266" y="207">giữ slot suốt</text>
+  <text class="sc" x="266" y="223">lời gọi đối tác</text>
+  <rect class="srv" x="404" y="50" width="336" height="180" rx="8"/>
+  <text class="hc" x="572" y="70">Redis: ZSET sem, N = 50</text>
+  <rect class="ext" x="404" y="258" width="336" height="62" rx="8"/>
+  <text class="hc" x="572" y="285">API đối tác</text>
+  <text class="sc" x="572" y="303">tối đa 50 lời gọi đồng thời</text>
+  <path class="ln" d="M140,151 L174,151" marker-end="url(#a)"/>
+  <path class="ln dash red" d="M176,195 L142,195" marker-end="url(#ar)"/>
+  <circle class="nb" cx="158" cy="195" r="9"/>
+  <text class="nt" x="158" y="199">3</text>
+  <path class="ln" d="M356,80 L402,80" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="68" r="9"/>
+  <text class="nt" x="380" y="72">1</text>
+  <path class="ln dash" d="M404,110 L358,110" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="98" r="9"/>
+  <text class="nt" x="380" y="102">2</text>
+  <path class="ln dash" d="M356,160 L402,160" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="148" r="9"/>
+  <text class="nt" x="380" y="152">4</text>
+  <path class="ln" d="M356,198 L402,198" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="186" r="9"/>
+  <text class="nt" x="380" y="190">5</text>
+  <path class="ln" d="M356,289 L402,289" marker-end="url(#a)"/>
+  <text class="sc" x="420" y="98" style="text-anchor:start">now = 12:00:00 · ttl = 30 s</text>
+  <text class="lg" x="420" y="122">tok-a1   hết hạn 12:00:21</text>
+  <text class="lg" x="420" y="142">tok-c4   hết hạn 12:00:27</text>
+  <text class="sc" x="420" y="162" style="text-anchor:start">… các slot khác</text>
+  <text class="lr" x="420" y="182">tok-x9   hết hạn 11:59:58 → bị dọn</text>
+  <text class="lgg" x="420" y="204">tok-b7   hết hạn 12:00:30 ← vừa chiếm</text>
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="364" r="8"/>
+  <text class="nt" x="28" y="368">1</text>
+  <text class="lg" x="42" y="368">Dọn lease hết hạn: ZREMRANGEBYSCORE sem -inf now (tok-x9 của worker đã chết).</text>
+  <circle class="n" cx="28" cy="384" r="8"/>
+  <text class="nt" x="28" y="388">2</text>
+  <text class="lg" x="42" y="388">Cùng script: ZCARD &lt; 50 thì ZADD sem now+ttl tok-b7, trả token cho worker.</text>
+  <circle class="nb" cx="28" cy="404" r="8"/>
+  <text class="nt" x="28" y="408">3</text>
+  <text class="lr" x="42" y="408">Hết slot: không chạy, trả job về queue có delay hoặc chờ có backoff.</text>
+  <circle class="n" cx="28" cy="424" r="8"/>
+  <text class="nt" x="28" y="428">4</text>
+  <text class="lg" x="42" y="428">Job dài gia hạn: ZADD sem XX CH now+ttl tok-b7, nhịp ngắn hơn ttl.</text>
+  <circle class="n" cx="28" cy="444" r="8"/>
+  <text class="nt" x="28" y="448">5</text>
+  <text class="lg" x="42" y="448">Xong hoặc lỗi: ZREM sem tok-b7 trong finally.</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn mô hình concurrency khác nhau ở chỗ việc đang chờ nằm đâu: thread-per-request giữ cả OS thread bị kernel cho ngủ; event loop giữ callback và dữ liệu trong closure; coroutine giữ frame trên heap; actor giữ tin nhắn trong mailbox</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Ba request đang chờ I/O: mỗi mô hình cất chúng ở đâu?</text>
+  <rect class="grp" x="16" y="44" width="172" height="330" rx="12"/>
+  <text class="cb" x="102" y="66">Thread-per-request</text>
+  <text class="c" x="102" y="344">Chờ ở: OS thread</text>
+  <text class="sc" x="102" y="362">Đổi việc: kernel</text>
+  <rect class="grp" x="200" y="44" width="172" height="330" rx="12"/>
+  <text class="cb" x="286" y="66">Event loop + callback</text>
+  <text class="c" x="286" y="344">Chờ ở: closure</text>
+  <text class="sc" x="286" y="362">Đổi việc: loop</text>
+  <rect class="grp" x="384" y="44" width="172" height="330" rx="12"/>
+  <text class="cb" x="470" y="66">Coroutine</text>
+  <text class="c" x="470" y="344">Chờ ở: frame (heap)</text>
+  <text class="sc" x="470" y="362">Đổi việc: tại await</text>
+  <rect class="grp" x="568" y="44" width="172" height="330" rx="12"/>
+  <text class="cb" x="654" y="66">Actor</text>
+  <text class="c" x="654" y="344">Chờ ở: mailbox</text>
+  <text class="sc" x="654" y="362">Đổi việc: receive</text>
+  <rect class="ext" x="28" y="84" width="148" height="50" rx="8"/>
+  <text class="cb" x="102" y="105">Thread 1</text>
+  <text class="sc" x="102" y="121">ngủ ở read(), giữ stack</text>
+  <rect class="ext" x="28" y="146" width="148" height="50" rx="8"/>
+  <text class="cb" x="102" y="167">Thread 2</text>
+  <text class="sc" x="102" y="183">ngủ ở read(), giữ stack</text>
+  <rect class="ext" x="28" y="208" width="148" height="50" rx="8"/>
+  <text class="cb" x="102" y="229">Thread 3</text>
+  <text class="sc" x="102" y="245">ngủ ở read(), giữ stack</text>
+  <rect class="box" x="28" y="276" width="148" height="40" rx="8"/>
+  <text class="cb" x="102" y="300">Thread 4…200</text>
+  <rect class="srv" x="212" y="84" width="148" height="44" rx="8"/>
+  <text class="cb" x="286" y="110">1 thread: event loop</text>
+  <rect class="app" x="212" y="144" width="148" height="92" rx="8"/>
+  <text class="cb" x="286" y="178">Callback đã đăng ký</text>
+  <text class="sc" x="286" y="194">cb(req1), cb(req2),</text>
+  <text class="sc" x="286" y="210">cb(req3) + closure</text>
+  <rect class="k" x="212" y="252" width="148" height="64" rx="8"/>
+  <text class="cb" x="286" y="280">epoll</text>
+  <text class="sc" x="286" y="296">báo socket nào sẵn</text>
+  <rect class="srv" x="396" y="84" width="148" height="44" rx="8"/>
+  <text class="cb" x="470" y="110">1 thread: event loop</text>
+  <rect class="app" x="396" y="144" width="148" height="48" rx="8"/>
+  <text class="cb" x="470" y="164">frame req1</text>
+  <text class="sc" x="470" y="180">dừng sau await</text>
+  <rect class="app" x="396" y="202" width="148" height="48" rx="8"/>
+  <text class="cb" x="470" y="222">frame req2</text>
+  <text class="sc" x="470" y="238">dừng sau await</text>
+  <rect class="app" x="396" y="260" width="148" height="48" rx="8"/>
+  <text class="cb" x="470" y="280">frame req3</text>
+  <text class="sc" x="470" y="296">dừng sau await</text>
+  <rect class="srv" x="580" y="84" width="148" height="68" rx="8"/>
+  <text class="cb" x="654" y="114">actor A</text>
+  <text class="sc" x="654" y="130">đang xử lý m7</text>
+  <rect class="app" x="580" y="164" width="148" height="68" rx="8"/>
+  <text class="cb" x="654" y="194">actor B</text>
+  <text class="sc" x="654" y="210">mailbox: m1, m2</text>
+  <rect class="app" x="580" y="244" width="148" height="68" rx="8"/>
+  <text class="cb" x="654" y="274">actor C</text>
+  <text class="sc" x="654" y="290">mailbox: rỗng</text>
+  <path class="ln" d="M654,152 L654,162" marker-end="url(#a)"/>
+  <path class="ln" d="M654,232 L654,242" marker-end="url(#a)"/>
+</svg>

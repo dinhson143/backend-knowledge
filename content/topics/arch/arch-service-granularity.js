@@ -16,6 +16,13 @@ BK.topic({
     idea: "Mỗi lần định tách, đo lực tách có thật không, rồi kiểm từng lực gộp xem tách xong có mất gì.",
     tradeoff: "Phải đo số liệu thật và hỏi business chọn bên nào, không có kích thước đúng cho mọi trường hợp.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-service-granularity-forces.svg",
+      caption: "Ví dụ Customer Profile trong sách: Security đẩy tách Password, Database transactions kéo gộp, và business chọn bên nào quan trọng hơn.",
+      source: "https://www.thoughtworks.com/content/dam/thoughtworks/documents/books/bk_software_architecture_hard_parts_ch7_en.pdf",
+    },
+  ],
   sections: [
     {
       title: "Sáu lực tách (disintegrator)",

@@ -16,6 +16,13 @@ BK.topic({
     idea: "Chỉ bắt loại lỗi xử lý được tại chỗ, còn lại để nổi lên tầng có log và trả 500.",
     tradeoff: "Cây exception riêng phải thiết kế và duy trì; bắt quá hẹp thì lỗi lạ làm crash worker.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-exceptions-except-star.svg",
+      caption: "except Exception chỉ bắt nhánh Exception của cây, còn ExceptionGroup từ TaskGroup được except* tách theo loại và mọi nhánh khớp đều chạy.",
+      source: "https://peps.python.org/pep-0654/",
+    },
+  ],
   table: {
     head: ["Cú pháp", "Làm gì", "Dùng khi"],
     rows: [
@@ -48,6 +55,32 @@ BK.topic({
     "**`e.add_note(\"...\")`** (3.11) thêm ngữ cảnh vào traceback mà không đổi loại lỗi (https://peps.python.org/pep-0678/).",
   ],
   sections: [
+    {
+      title: "except* tách ExceptionGroup",
+      flow: true,
+      points: [
+        {
+          t: "**Nhiều task cùng lỗi** — hai task trong một `TaskGroup` ném `ValueError` và `TimeoutError`.",
+          why: "Code chạy đồng thời có thể hỏng ở nhiều chỗ cùng lúc, còn `except` thường chỉ nhận một exception. PEP 654 thêm `ExceptionGroup` và `except*` cho trường hợp này (https://peps.python.org/pep-0654/).",
+        },
+        {
+          t: "**TaskGroup gom thành một group** — mọi lỗi nằm trong một `ExceptionGroup`, không lỗi nào bị bỏ.",
+          why: "`TaskGroup` gom lỗi của các task vào `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html). `except*` có từ 3.11.",
+        },
+        {
+          t: "**Mỗi `except*` nhận group con** — `except* ValueError` chỉ thấy `(ValueError('a'),)` qua `eg.exceptions`.",
+          why: "Mỗi `except*` nhận một `ExceptionGroup` con chỉ chứa lỗi khớp (https://peps.python.org/pep-0654/). Loại lỗi vẫn giữ nguyên, chỉ được gói lại.",
+        },
+        {
+          t: "**Nhiều nhánh cùng chạy** — sau `except* ValueError`, nhánh `except* TimeoutError` cũng chạy, khác `except` thường.",
+          why: "`except` thường dừng ở nhánh khớp đầu tiên; `except*` thử mọi nhánh với phần còn lại của group (https://peps.python.org/pep-0654/).",
+        },
+        {
+          t: "**Phần không khớp ném tiếp** — lỗi không có nhánh `except*` nào nhận được ném ra ngoài.",
+          why: "Lỗi không khớp được ném tiếp (https://peps.python.org/pep-0654/), nên `except*` không vô tình nuốt lỗi lạ như `except Exception: pass`.",
+        },
+      ],
+    },
     {
       title: "raise from, from None, except*",
       code: {

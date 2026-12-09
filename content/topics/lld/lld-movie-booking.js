@@ -14,6 +14,12 @@ BK.topic({
     idea: "Giữ ghế theo suất chiếu có hạn, kiểm và ghi chủ ghế trong một bước có lock.",
     tradeoff: "Khách bỏ dở vẫn chiếm ghế tới hết hạn; hạn quá ngắn thì khách trả tiền chậm bị mất ghế.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-movie-booking-hold.svg",
+      caption: "Hai khách cùng giữ ghế A5: lock trong `BookingService` xếp hàng hai request, Show từ chối cả nhóm của người đến sau, và Booking đi theo vòng đời HELD, CONFIRMED, EXPIRED, CANCELLED.",
+    },
+  ],
   sections: [
     {
       title: "Bước 1. Requirements: câu hỏi làm rõ",
@@ -106,6 +112,33 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Luồng giữ một ghế",
+      intro: "Hai khách cùng muốn ghế A5 của suất S1; hạn giữ mặc định 600 giây.",
+      flow: true,
+      points: [
+        {
+          t: "**An giữ A5** — Service lấy lock, Show thấy A5 trống, ghi chủ ghế; booking HELD có hạn.",
+          why: "Kiểm ghế trống và ghi chủ ghế nằm trong cùng một lock nên không request nào chen vào giữa. `expires_at` bằng giờ hiện tại cộng `hold_seconds`; thiếu hạn thì khách bỏ dở chiếm ghế mãi.",
+        },
+        {
+          t: "**Bình giữ A5, A6** — Request chờ lock, rồi thấy A5 đã có chủ nên bị từ chối cả nhóm.",
+          why: "`Show.hold` kiểm mọi ghế trước, ghi sau. Một ghế bận thì ném `BookingError` trước khi ghi, nên A6 không bị giữ dở và booking của Bình không được lưu.",
+        },
+        {
+          t: "**An xác nhận** — `confirm` trước hạn chuyển HELD thành CONFIRMED; ghế vẫn bị chặn.",
+          why: "Service chỉ nhận lệnh xác nhận sau khi thanh toán xong, vì thanh toán nằm ngoài phạm vi. Hạn chỉ áp cho HELD, nên vé đã xác nhận vẫn chặn ghế sau mốc `expires_at`.",
+        },
+        {
+          t: "**Quá hạn** — Lần đọc kế tiếp đổi HELD thành EXPIRED và ghế trống lại.",
+          why: "`blocks_seats(now)` tự chuyển sang EXPIRED khi `now >= expires_at`, nên không cần thread dọn. Booking hết hạn nằm lại trong `owner` tới khi người khác giữ ghế ghi đè.",
+        },
+        {
+          t: "**Huỷ** — `cancel` từ HELD hoặc CONFIRMED chuyển sang CANCELLED và thả ghế.",
+          why: "`Show.release` chỉ xoá ghế còn trỏ tới đúng booking đó. Nếu hold cũ đã hết hạn và ghế sang chủ mới, `cancel` bị từ chối vì booking đã EXPIRED, nên chủ mới không mất ghế.",
+        },
+      ],
     },
     {
       title: "Bước 4. Implementation",

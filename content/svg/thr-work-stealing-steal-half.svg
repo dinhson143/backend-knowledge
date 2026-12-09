@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Go scheduler: mỗi P có ô runnext và run queue riêng tối đa 256 goroutine, cộng một queue chung; P1 hết việc thì xem runnext, queue riêng, queue chung theo nhịp, rồi lấy trộm một nửa run queue của P0, không có gì thì ngủ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="492" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Worker P1 hết việc tìm việc kế tiếp theo thứ tự nào (Go)</text>
+  <rect class="grp" x="200" y="46" width="360" height="46" rx="8"/>
+  <text class="cb" x="380" y="65">Queue chung (global run queue)</text>
+  <text class="sc" x="380" y="81">G30 · G31 · nhận lô tràn từ queue riêng đầy</text>
+  <rect class="grp" x="20" y="118" width="230" height="196" rx="12"/>
+  <text class="hl" x="32" y="138">P0 · run queue riêng ≤ 256</text>
+  <rect class="app" x="32" y="150" width="206" height="32" rx="8"/>
+  <text class="cb" x="135" y="170">runnext: G9</text>
+  <rect class="app" x="32" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="44" y="219">G1</text>
+  <rect class="app" x="58" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="70" y="219">G2</text>
+  <rect class="app" x="84" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="96" y="219">G3</text>
+  <rect class="app" x="110" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="122" y="219">G4</text>
+  <rect class="app" x="136" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="148" y="219">G5</text>
+  <rect class="app" x="162" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="174" y="219">G6</text>
+  <rect class="app" x="188" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="200" y="219">G7</text>
+  <rect class="app" x="214" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="226" y="219">G8</text>
+  <rect class="srv" x="32" y="254" width="206" height="46" rx="8"/>
+  <text class="cb" x="135" y="273">M0 đang chạy G10</text>
+  <text class="sc" x="135" y="289">OS thread</text>
+  <rect class="grp" x="265" y="118" width="230" height="196" rx="12"/>
+  <text class="hl" x="277" y="138">P1 · run queue riêng ≤ 256</text>
+  <rect class="box" x="277" y="150" width="206" height="32" rx="8"/>
+  <text class="cb" x="380" y="170">runnext: trống</text>
+  <rect class="box" x="277" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="303" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="329" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="355" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="381" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="407" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="433" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="459" y="200" width="24" height="30" rx="3"/>
+  <rect class="ext" x="277" y="254" width="206" height="46" rx="8"/>
+  <text class="cb" x="380" y="273">M1 hết việc</text>
+  <text class="sc" x="380" y="289">OS thread</text>
+  <rect class="grp" x="510" y="118" width="230" height="196" rx="12"/>
+  <text class="hl" x="522" y="138">P2 · run queue riêng ≤ 256</text>
+  <rect class="box" x="522" y="150" width="206" height="32" rx="8"/>
+  <text class="cb" x="625" y="170">runnext: trống</text>
+  <rect class="app" x="522" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="534" y="219">G21</text>
+  <rect class="app" x="548" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="560" y="219">G22</text>
+  <rect class="app" x="574" y="200" width="24" height="30" rx="3"/>
+  <text class="sc" x="586" y="219">G23</text>
+  <rect class="box" x="600" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="626" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="652" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="678" y="200" width="24" height="30" rx="3"/>
+  <rect class="box" x="704" y="200" width="24" height="30" rx="3"/>
+  <rect class="srv" x="522" y="254" width="206" height="46" rx="8"/>
+  <text class="cb" x="625" y="273">M2 đang chạy G15</text>
+  <text class="sc" x="625" y="289">OS thread</text>
+  <circle class="n" cx="290" cy="166" r="9"/><text class="nt" x="290" y="170">1</text>
+  <circle class="n" cx="470" cy="215" r="9"/><text class="nt" x="470" y="219">2</text>
+  <path class="ln dash" d="M380,116 L380,94" marker-end="url(#a)"/>
+  <text class="s" x="390" y="110">mỗi 61 lượt</text>
+  <path class="lg2" d="M240,215 L275,215" marker-end="url(#g)"/>
+  <text class="good" x="20" y="334">P1 lấy trộm một nửa của P0: G5…G8</text>
+  <circle class="n" cx="252" cy="196" r="9"/><text class="nt" x="252" y="200">3</text>
+  <rect class="grp" x="285" y="334" width="190" height="40" rx="8"/>
+  <text class="cb" x="380" y="358">Ngủ tới khi có việc mới</text>
+  <path class="ln" d="M380,314 L380,332" marker-end="url(#a)"/>
+  <circle class="n" cx="398" cy="323" r="9"/><text class="nt" x="398" y="327">4</text>
+  <line x1="20" y1="396" x2="740" y2="396" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">1</text>
+  <text class="lg" x="42" y="420">Xem ô runnext: goroutine vừa được đánh thức chạy ngay, hưởng phần time slice còn lại.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">2</text>
+  <text class="lg" x="42" y="440">Xem run queue riêng, không cần lock; cứ 61 lượt lập lịch thì lấy từ queue chung một lần.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">3</text>
+  <text class="lg" x="42" y="460">Queue riêng và queue chung đều rỗng: lấy trộm một nửa run queue của P khác, thử tối đa 4 vòng.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">4</text>
+  <text class="lg" x="42" y="480">Không lấy được gì thì M dừng (park) tới khi có việc mới.</text>
+</svg>

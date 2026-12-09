@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi thang quét một chiều, phục vụ yêu cầu dọc đường; controller chọn thang sắp đi qua tầng gọi.",
     tradeoff: "Quét một chiều công bằng hơn gần nhất trước, nhưng khách ngược chiều phải chờ thang quay đầu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-elevator-tick-trace.svg",
+      caption: "Tầng của một thang theo từng tick trong kịch bản dò tay: thang đi qua tầng 4 không dừng, lên 8, đứng yên hai tick để dừng và đảo chiều, rồi xuống đón khách.",
+      source: "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/elevator",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",

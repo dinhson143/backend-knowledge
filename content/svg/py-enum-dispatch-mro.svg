@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">singledispatch chọn hàm cho to_json(Status.PAID): lấy kiểu Status rồi đi theo MRO Status, StrEnum, str, ReprEnum, Enum, object; str đứng trước Enum nên hàm plain đăng ký cho str thắng và trả nguyên member; đăng ký thêm StrEnum thì khớp sớm hơn và trả str(obj); float không đăng ký thì đi tới object và rơi về hàm gốc ném TypeError</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .reg { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26"><tspan class="cd">to_json(Status.PAID)</tspan>: singledispatch tra registry theo MRO của kiểu tham số đầu.</text>
+  <text class="hl" x="20" y="52">Status.__mro__ (ô viền đậm: kiểu có hàm đăng ký trong registry)</text>
+
+  <!-- MRO -->
+  <rect class="box" x="20" y="62" width="96" height="40" rx="8"/><text class="cm" x="68" y="87">Status</text>
+  <rect class="box" x="140" y="62" width="96" height="40" rx="8"/><text class="cm" x="188" y="87">StrEnum</text>
+  <rect class="reg" x="260" y="62" width="96" height="40" rx="8"/><text class="cm" x="308" y="87">str</text>
+  <rect class="box" x="380" y="62" width="96" height="40" rx="8"/><text class="cm" x="428" y="87">ReprEnum</text>
+  <rect class="reg" x="500" y="62" width="96" height="40" rx="8"/><text class="cm" x="548" y="87">Enum</text>
+  <rect class="reg" x="620" y="62" width="96" height="40" rx="8"/><text class="cm" x="668" y="87">object</text>
+  <path class="ln" d="M116,82 L136,82" marker-end="url(#a)"/>
+  <path class="ln" d="M236,82 L256,82" marker-end="url(#a)"/>
+  <path class="ln" d="M356,82 L376,82" marker-end="url(#a)"/>
+  <path class="ln" d="M476,82 L496,82" marker-end="url(#a)"/>
+  <path class="ln" d="M596,82 L616,82" marker-end="url(#a)"/>
+  <circle class="n" cx="24" cy="64" r="9"/><text class="nt" x="24" y="68">1</text>
+  <circle class="n" cx="248" cy="68" r="9"/><text class="nt" x="248" y="72">2</text>
+
+  <path class="ln" d="M308,102 L308,138" marker-end="url(#a)"/>
+  <path class="ln" d="M188,102 L188,220" marker-end="url(#a)"/>
+  <!-- Trước -->
+  <rect class="err" x="238" y="140" width="140" height="46" rx="8"/>
+  <text class="cm" x="308" y="159">plain(obj)</text>
+  <text class="sc" x="308" y="177">trả nguyên member</text>
+  <circle class="n" cx="238" cy="142" r="9"/><text class="nt" x="238" y="146">3</text>
+  <text class="lg" x="392" y="158"><tspan style="font-weight:650">Trước</tspan>: str có hàm plain nên khớp ở ô thứ 3.</text>
+  <text class="lg" x="392" y="176">Enum cũng có đăng ký nhưng đứng sau str.</text>
+
+  <!-- Sau -->
+  <rect class="srv" x="118" y="222" width="140" height="46" rx="8"/>
+  <text class="cm" x="188" y="241">str(obj)</text>
+  <text class="sc" x="188" y="259">trả 'paid', kiểu str</text>
+  <circle class="n" cx="118" cy="224" r="9"/><text class="nt" x="118" y="228">4</text>
+  <text class="lg" x="272" y="240"><tspan style="font-weight:650">Sau</tspan> khi đăng ký thêm hàm cho StrEnum: khớp ở ô thứ 2,</text>
+  <text class="lg" x="272" y="258">không xét tới str nữa.</text>
+
+  <!-- Không đăng ký -->
+  <text class="hl" x="20" y="294">Kiểu không đăng ký: <tspan class="cd">to_json(1.5)</tspan></text>
+  <rect class="box" x="20" y="304" width="96" height="34" rx="8"/><text class="cm" x="68" y="326">float</text>
+  <rect class="reg" x="140" y="304" width="96" height="34" rx="8"/><text class="cm" x="188" y="326">object</text>
+  <path class="ln" d="M116,321 L136,321" marker-end="url(#a)"/>
+  <path class="ln" d="M236,321 L256,321" marker-end="url(#a)"/>
+  <rect class="ext" x="260" y="304" width="260" height="34" rx="8"/>
+  <text class="cm" x="390" y="326">hàm gốc: raise TypeError</text>
+  <circle class="n" cx="260" cy="306" r="9"/><text class="nt" x="260" y="310">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="358" x2="740" y2="358" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">singledispatch chỉ nhìn kiểu của tham số đầu: type(Status.PAID) là Status.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">2</text>
+  <text class="lg" x="42" y="404">Đi theo MRO từ trái sang phải, dừng ở kiểu đầu tiên có hàm đăng ký.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">StrEnum kế thừa str trước Enum, nên hàm plain cho str thắng và trả nguyên member Status.PAID.</text>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">4</text>
+  <text class="lg" x="42" y="448">Đăng ký kiểu cụ thể hơn (StrEnum) thì khớp sớm hơn str; xem trước bằng to_json.dispatch(Status).</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">5</text>
+  <text class="lg" x="42" y="470">Kiểu không đăng ký như float đi hết MRO tới object và rơi về hàm gốc.</text>
+</svg>

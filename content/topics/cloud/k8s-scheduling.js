@@ -14,6 +14,13 @@ BK.topic({
     idea: "Khai ràng buộc đặt pod trong manifest: rải theo zone, dành node riêng, và đánh mức ưu tiên.",
     tradeoff: "Ràng buộc cứng càng nhiều thì càng dễ `Pending`; ràng buộc mềm thì không có gì bảo đảm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-scheduling-preemption.svg",
+      caption: "Scheduler lọc rồi chấm điểm node; khi không node nào qua lọc, preemption chọn node có pod priority thấp hơn, đuổi nạn nhân và xếp pod vào đó.",
+      source: "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Khai ở đâu", "Làm gì", "Cứng hay mềm"],
     rows: [

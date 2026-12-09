@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gán click vào window theo timestamp trong event, chờ watermark rồi mới chốt số của window.",
     tradeoff: "Chờ event tới muộn làm kết quả trễ hơn, và giữ window mở lâu tốn state.",
   },
+  diagrams: [
+    {
+      src: "content/svg/stream-windowing-lifecycle.svg",
+      caption: "Window một phút theo event time với lateness 30 giây: tạo, cộng dồn, phát khi watermark qua cuối window, phát lại với phần tử muộn, rồi dọn state; khớp năm bước vòng đời window.",
+      source: "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/",
+    },
+  ],
   table: {
     head: ["Window", "Cắt luồng thế nào", "Hợp khi"],
     rows: [

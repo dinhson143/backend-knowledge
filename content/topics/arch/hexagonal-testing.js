@@ -14,6 +14,13 @@ BK.topic({
     idea: "Use case test bằng fake in-memory, SQL test trên DB thật trong container, một bộ test chung giữ fake trung thực.",
     tradeoff: "Phải viết và bảo trì fake, cộng thời gian dựng container trong CI.",
   },
+  diagrams: [
+    {
+      src: "content/svg/hexagonal-testing-test-map.svg",
+      caption: "Mỗi loại test đặt vào đúng một cạnh của hexagon: domain test thuần, use case qua driving port với fake, adapter với DB thật, một bộ test chung cho fake và adapter.",
+      source: "https://alistair.cockburn.us/hexagonal-architecture",
+    },
+  ],
   table: {
     head: ["Tầng", "Chạy thật", "Thay bằng double", "Bắt lỗi gì"],
     rows: [

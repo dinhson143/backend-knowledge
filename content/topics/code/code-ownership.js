@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gán owner là team cho từng vùng, bắt buộc owner duyệt vùng rủi ro, giữ mỗi vùng ít nhất hai người hiểu.",
     tradeoff: "Owner dễ thành nút cổ chai review, và PR chạm nhiều vùng phải chờ nhiều team duyệt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-ownership-codeowners-resolve.svg",
+      caption: "Một PR đổi ba file: GitHub đọc CODEOWNERS trên base branch, mỗi file lấy pattern khớp sau cùng, mời team owner, và khi bật Require review from Code Owners thì code có owner phải được owner đó duyệt mới merge.",
+      source: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+    },
+  ],
   table: {
     head: ["Luật của CODEOWNERS", "Hành vi trên GitHub"],
     rows: [
@@ -44,6 +51,33 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một PR tìm ra người duyệt",
+      intro: "Năm bước theo đúng số trong hình.",
+      flow: true,
+      points: [
+        {
+          t: "**Đọc CODEOWNERS của base branch** — PR vào `main` dùng file trên `main`.",
+          why: "Mỗi CODEOWNERS chỉ áp cho nhánh chứa nó, kể cả PR từ fork (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). Nếu đọc file trên nhánh của PR thì người gửi PR tự chọn được người duyệt mình (suy luận).",
+        },
+        {
+          t: "**Pattern khớp sau cùng thắng** — mỗi file tra riêng, luật hẹp đặt sau luật chung.",
+          why: "Vì thế `*` đứng đầu làm owner mặc định, `/payments/` đặt sau ghi đè cho thư mục đó. Dòng không ghi owner đặt sau cùng sẽ miễn thư mục con khỏi owner cha (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+        },
+        {
+          t: "**Mời team owner duyệt** — team tự gán vài thành viên.",
+          why: "Round robin chọn người lâu chưa được mời nhất, load balance chia đều số review trong 30 ngày. Không có bước này thì cả team nhận thông báo và dễ ai cũng nghĩ người khác sẽ duyệt (https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team).",
+        },
+        {
+          t: "**Branch protection chặn merge** cho tới khi owner duyệt.",
+          why: "Bật \"Require review from Code Owners\" thì PR chạm code có owner phải được owner đó approve; một owner bất kỳ trên cùng dòng là đủ (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). Không bật thì CODEOWNERS chỉ là lời mời, PR vẫn merge được.",
+        },
+        {
+          t: "**Đủ approval thì merge**; đổi CODEOWNERS cũng đi đúng đường này.",
+          why: "PR sửa CODEOWNERS chỉ đổi owner sau khi đã merge vào base branch, nên owner cũ vẫn duyệt chính PR đổi owner (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+        },
+      ],
+    },
     {
       title: "Gán owner cho bền",
       points: [

@@ -13,6 +13,13 @@ BK.topic({
     idea: "Đặt tên theo nghiệp vụ và tách hàm để hàm ngoài đọc như mục lục.",
     tradeoff: "Tách quá tay sinh chuỗi hàm 2 dòng; tên con không rõ hơn code thì giữ inline.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-clean-naming-abstraction-levels.svg",
+      caption: "Hàm `process(data, flag)` trộn SQL, phí ship và email trong một thân; sau khi tách, `checkout(order)` chỉ gọi các bước có tên ở cùng một mức, chi tiết nằm trong hàm con.",
+      source: "https://refactoring.com/catalog/extractFunction.html",
+    },
+  ],
   table: {
     head: ["Loại tên", "Quy ước Python (PEP 8)", "Ví dụ tốt / tránh"],
     rows: [

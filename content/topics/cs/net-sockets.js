@@ -14,6 +14,13 @@ BK.topic({
     idea: "Biết mỗi phía hết tài nguyên nào: fd ở server, ephemeral port ở client.",
     tradeoff: "Tăng giới hạn chỉ lùi điểm gãy; sửa gốc là tái dùng kết nối.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-sockets-fd-and-ports.svg",
+      caption: "Server tốn một fd cho mỗi kết nối nên hết fd trước, còn client gọi một đích tốn port nguồn nên hết ephemeral port trước.",
+      source: "https://man7.org/linux/man-pages/man7/ip.7.html",
+    },
+  ],
   table: {
     head: ["Giới hạn", "Mặc định Linux", "Hết thì"],
     rows: [
@@ -49,6 +56,28 @@ BK.topic({
     "Sửa hết fd: tìm chỗ rò trước, rồi mới nâng `nofile`. Xem File Descriptor & ulimit.",
   ],
   sections: [
+    {
+      title: "Một kết nối tốn gì ở hai đầu",
+      flow: true,
+      points: [
+        {
+          t: "**Client `connect()`** trên socket chưa `bind()`; kernel gán một ephemeral port rảnh.",
+          why: "Port lấy trong `ip_local_port_range`, mặc định 32768 đến 60999 (https://docs.kernel.org/networking/ip-sysctl.html). IP và port đích cố định nên chỉ port nguồn thay đổi được.",
+        },
+        {
+          t: "**Server `accept()`** lấy kết nối từ accept queue và trả fd mới.",
+          why: "Socket nghe giữ nguyên fd của nó (https://man7.org/linux/man-pages/man2/accept.2.html). Queue đầy khi app `accept()` chậm hơn tốc độ kết nối tới; trần là `somaxconn`.",
+        },
+        {
+          t: "**Server hết fd**: chạm `RLIMIT_NOFILE` thì `accept()` lỗi `EMFILE`.",
+          why: "Mỗi kết nối là một fd, cùng bảng với file log và các fd khác (https://man7.org/linux/man-pages/man2/getrlimit.2.html). Tìm chỗ rò trước khi nâng `nofile`.",
+        },
+        {
+          t: "**Client hết port**: port của phía đóng trước kẹt TIME_WAIT, hết khoảng thì `connect()` lỗi `EADDRNOTAVAIL`.",
+          why: "Port nguồn là thứ duy nhất đổi được khi IP và port đích cố định, nên mở-đóng liên tục làm khoảng port cạn dần. Sửa gốc là connection pool và keep-alive.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: xem các giới hạn trên Linux",
       code: {

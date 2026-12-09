@@ -14,6 +14,13 @@ BK.topic({
     idea: "Optimizer chọn thuật toán và thứ tự join theo số dòng ước lượng, nên bạn đọc plan bằng chính con số đó.",
     tradeoff: "Thống kê chỉ là mẫu gần đúng; càng nhiều bảng join, optimizer càng phải tìm kiếm gần đúng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/db-join-algorithms-compare.svg",
+      caption: "Ba thuật toán join cho orders và customers: nested loop tra index cho mỗi dòng ngoài, hash join nạp một bảng vào hash table, merge join quét song song hai bên đã sắp.",
+      source: "https://www.postgresql.org/docs/current/planner-optimizer.html",
+    },
+  ],
   table: {
     head: ["Thuật toán", "Cách chạy", "Hợp khi", "Hỏng khi"],
     rows: [
@@ -46,6 +53,17 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Optimizer chọn plan",
+      intro: "Bốn bước nối tiếp trong planner của PostgreSQL; bước sau dùng ước lượng của bước trước.",
+      flow: true,
+      points: [
+        { t: "**Sinh đường đọc từng bảng** — seq scan, cộng index scan cho mỗi index dùng được.", why: "Planner tạo plan quét cho từng relation trước, rồi mới xét join (https://www.postgresql.org/docs/current/planner-optimizer.html)." },
+        { t: "**Ước lượng số dòng** mỗi bước bằng thống kê cột.", why: "Thống kê nằm trong `pg_statistic`, do `ANALYZE` cập nhật và luôn gần đúng (https://www.postgresql.org/docs/current/planner-stats.html). Ước lượng sai một bậc thì mọi cost phía sau sai theo." },
+        { t: "**Xét thuật toán, thứ tự join** — nested loop, hash, merge cho từng cặp bảng.", why: "Planner ưu tiên ghép hai bảng có điều kiện join trong `WHERE`; cặp không có điều kiện chỉ xét khi không còn cách khác (https://www.postgresql.org/docs/current/planner-optimizer.html)." },
+        { t: "**Giữ plan có cost ước lượng thấp nhất**; nhiều bảng quá thì tìm bằng heuristic.", why: "Từ `geqo_threshold` (mặc định 12) bảng trở lên, planner dùng tìm kiếm di truyền thay vì xét gần đủ các thứ tự. Plan rẻ trên giấy vẫn đắt thật nếu bước 2 sai." },
+      ],
+    },
     {
       title: "Ví dụ: so plan và kiểm tra thống kê (PostgreSQL)",
       code: {

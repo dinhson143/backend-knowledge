@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cho bản mới nhận bản sao traffic thật, bỏ phản hồi, so với bản cũ trước khi cho user dùng.",
     tradeoff: "Tốn gấp đôi tài nguyên cho phần mirror, và mọi đường ghi của bản mới phải được chặn hoặc giả lập.",
   },
+  diagrams: [
+    {
+      src: "content/svg/shadow-traffic-mirror.svg",
+      caption: "Proxy gửi bản sao traffic sang v2 cô lập, bỏ phản hồi của nó, so với v1 sau khi lọc nhiễu rồi mới chuyển sang canary.",
+      source: "https://istio.io/latest/docs/tasks/traffic-management/mirroring/",
+    },
+  ],
   sections: [
     {
       title: "Một lượt shadow test",

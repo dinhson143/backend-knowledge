@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách danh tính kết nối khỏi địa chỉ, kiểm đường mới trước khi tin, và đánh số gói không bao giờ lặp.",
     tradeoff: "Load balancer phải hiểu connection ID; 0-RTT đẩy trách nhiệm chống replay lên app.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-quic-transport-migration.svg",
+      caption: "Điện thoại chuyển sang 4G gửi tiếp bằng connection ID mới, server kiểm đường mới bằng `PATH_CHALLENGE` rồi đặt lại congestion control.",
+      source: "https://www.rfc-editor.org/rfc/rfc9000.html#section-9",
+    },
+  ],
   table: {
     head: ["Khái niệm", "Là gì", "Hệ quả cho backend"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một nguồn manifest chung, khác biệt từng môi trường tách ra thành values hoặc overlay.",
     tradeoff: "Template Helm khó đọc và khó review; Kustomize không có vòng đời release, rollback phải nhờ Git.",
   },
+  diagrams: [
+    {
+      src: "content/svg/helm-kustomize-release.svg",
+      caption: "Helm render, upgrade rồi ghi revision vào Secret của release; lỗi thì rollback tạo revision mới trỏ về cấu hình cũ, còn Kustomize chỉ vá base bằng overlay.",
+      source: "https://helm.sh/docs/intro/using_helm/",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Helm", "Kustomize"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom các block metadata thành một transaction, ghi vào journal kèm commit block, rồi mới ghi vào chỗ thật.",
     tradeoff: "Mỗi thay đổi ghi hai lần, và mặc định chỉ metadata được bảo vệ, dữ liệu file thì không.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-filesystem-inode-journal.svg",
+      caption: "Hai tên trỏ cùng một inode còn symlink trỏ tới tên, và jbd2 chỉ replay transaction có commit block sau crash.",
+      source: "https://docs.kernel.org/filesystems/ext4/journal.html",
+    },
+  ],
   table: {
     head: ["", "Hard link", "Symlink"],
     rows: [

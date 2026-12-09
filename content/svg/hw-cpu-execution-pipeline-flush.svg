@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 556" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline 5 giai đoạn IF, ID, EX, MEM, WB chạy chồng lệnh; gặp nhánh if x &gt;= 128 CPU đoán hướng và nạp tiếp lệnh theo hướng đoán; khi nhánh tính xong mà đoán sai thì các lệnh nạp theo hướng sai bị xả, CPU nạp lại từ hướng đúng và mất vài chu kỳ; mảng đã sort cho chuỗi hướng đều nên gần như luôn đoán đúng, mảng ngẫu nhiên sai khoảng một nửa</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="554" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Đoán sai nhánh: lệnh chạy trước bị xả, pipeline nạp lại</text>
+  <text class="s" x="222" y="66" text-anchor="middle">t1</text>
+  <text class="s" x="280" y="66" text-anchor="middle">t2</text>
+  <text class="s" x="338" y="66" text-anchor="middle">t3</text>
+  <text class="s" x="396" y="66" text-anchor="middle">t4</text>
+  <text class="s" x="454" y="66" text-anchor="middle">t5</text>
+  <text class="s" x="512" y="66" text-anchor="middle">t6</text>
+  <text class="s" x="570" y="66" text-anchor="middle">t7</text>
+  <text class="s" x="628" y="66" text-anchor="middle">t8</text>
+  <text class="s" x="686" y="66" text-anchor="middle">t9</text>
+  <text class="t" x="24" y="104">lệnh trước</text>
+  <rect class="box" x="196" y="80" width="52" height="34" rx="4"/>
+  <text class="cb" x="222" y="101">IF</text>
+  <rect class="box" x="254" y="80" width="52" height="34" rx="4"/>
+  <text class="cb" x="280" y="101">ID</text>
+  <rect class="box" x="312" y="80" width="52" height="34" rx="4"/>
+  <text class="cb" x="338" y="101">EX</text>
+  <rect class="box" x="370" y="80" width="52" height="34" rx="4"/>
+  <text class="cb" x="396" y="101">MEM</text>
+  <rect class="box" x="428" y="80" width="52" height="34" rx="4"/>
+  <text class="cb" x="454" y="101">WB</text>
+  <text class="code" x="24" y="148">nhánh if x &gt;= 128</text>
+  <rect class="k" x="254" y="124" width="52" height="34" rx="4"/>
+  <text class="cb" x="280" y="145">IF</text>
+  <rect class="k" x="312" y="124" width="52" height="34" rx="4"/>
+  <text class="cb" x="338" y="145">ID</text>
+  <rect class="k" x="370" y="124" width="52" height="34" rx="4"/>
+  <text class="cb" x="396" y="145">EX</text>
+  <rect class="k" x="428" y="124" width="52" height="34" rx="4"/>
+  <text class="cb" x="454" y="145">MEM</text>
+  <rect class="k" x="486" y="124" width="52" height="34" rx="4"/>
+  <text class="cb" x="512" y="145">WB</text>
+  <text class="t" x="24" y="192">lệnh theo hướng đoán</text>
+  <rect class="red" x="312" y="168" width="52" height="34" rx="4"/>
+  <text class="cb" x="338" y="189">IF</text>
+  <rect class="red" x="370" y="168" width="52" height="34" rx="4"/>
+  <text class="cb" x="396" y="189">ID</text>
+  <text class="bad" x="432" y="191">✕ xả</text>
+  <text class="t" x="24" y="236">lệnh theo hướng đoán</text>
+  <rect class="red" x="370" y="212" width="52" height="34" rx="4"/>
+  <text class="cb" x="396" y="233">IF</text>
+  <text class="bad" x="432" y="235">✕ xả</text>
+  <text class="t" x="24" y="280">lệnh hướng đúng</text>
+  <rect class="app" x="428" y="256" width="52" height="34" rx="4"/>
+  <text class="cb" x="454" y="277">IF</text>
+  <rect class="app" x="486" y="256" width="52" height="34" rx="4"/>
+  <text class="cb" x="512" y="277">ID</text>
+  <rect class="app" x="544" y="256" width="52" height="34" rx="4"/>
+  <text class="cb" x="570" y="277">EX</text>
+  <rect class="app" x="602" y="256" width="52" height="34" rx="4"/>
+  <text class="cb" x="628" y="277">MEM</text>
+  <rect class="app" x="660" y="256" width="52" height="34" rx="4"/>
+  <text class="cb" x="686" y="277">WB</text>
+  <line x1="425" y1="72" x2="425" y2="300" stroke="#c0392b" stroke-dasharray="4 4"/>
+  <circle class="n" cx="178" cy="97" r="9"/><text class="nt" x="178" y="101">1</text>
+  <circle class="n" cx="178" cy="141" r="9"/><text class="nt" x="178" y="145">2</text>
+  <circle class="n" cx="178" cy="273" r="9"/><text class="nt" x="178" y="277">4</text>
+  <circle class="n" cx="425" cy="316" r="9"/><text class="nt" x="425" y="320">3</text>
+  <text class="bad" x="442" y="320">nhánh tính xong: đoán sai</text>
+  <rect class="grp" x="16" y="344" width="728" height="92" rx="12"/>
+  <text class="hl" x="28" y="364">Vì sao mảng đã sort nhanh hơn: kết quả x &gt;= 128 (C = có, K = không)</text>
+  <text class="code" x="32" y="392">đã sort:    K K K K K K C C C C C C</text>
+  <text class="good" x="420" y="392">đổi hướng 1 lần → gần như luôn đoán đúng</text>
+  <text class="code" x="32" y="418">ngẫu nhiên: C K K C K C C K C K K C</text>
+  <text class="bad" x="420" y="418">không quy luật → sai khoảng một nửa</text>
+  <line x1="20" y1="458" x2="740" y2="458" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">1</text>
+  <text class="lg" x="42" y="482">Pipeline chia lệnh thành giai đoạn; mỗi chu kỳ một lệnh mới vào IF, các lệnh chạy chồng.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">2</text>
+  <text class="lg" x="42" y="502">Gặp nhánh: chưa biết hướng nên CPU đoán và nạp tiếp lệnh theo hướng đoán.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">3</text>
+  <text class="lg" x="42" y="522">Nhánh tính xong mà đoán sai: lệnh nạp theo hướng sai chưa ghi gì nên bị bỏ.</text>
+  <circle class="n" cx="28" cy="538" r="8"/><text class="nt" x="28" y="542">4</text>
+  <text class="lg" x="42" y="542">CPU nạp lại từ hướng đúng; các chu kỳ đã dùng cho lệnh bị xả là phần mất.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hiểu regex là automaton: simulation đọc mỗi ký tự một lần, backtracking có thể thử mọi đường.",
     tradeoff: "Engine không backtracking an toàn nhưng bỏ tính năng như backreference.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-regex-automata-backtrack-vs-nfa.svg",
+      caption: "Backtracking thử mọi cách chia \"aaa\" vào `(a+)+` rồi đều hỏng ở `!`, còn mô phỏng NFA đọc mỗi ký tự một lần với một tập trạng thái.",
+      source: "https://swtch.com/~rsc/regexp/regexp1.html",
+    },
+  ],
   table: {
     head: ["Cách chạy", "Thời gian xấu nhất", "Ví dụ engine"],
     rows: [

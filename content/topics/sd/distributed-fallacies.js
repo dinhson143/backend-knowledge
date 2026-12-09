@@ -14,6 +14,13 @@ BK.topic({
     idea: "Coi mỗi mũi tên trên sơ đồ là lời gọi có thể mất, chậm, trùng, bị nghe lén.",
     tradeoff: "Mỗi biện pháp thêm code và vận hành: retry cần idempotency, mTLS cần quản lý cert.",
   },
+  diagrams: [
+    {
+      src: "content/svg/distributed-fallacies-unknown.svg",
+      caption: "Request mất, server chết giữa chừng hay reply mất đều làm client timeout với kết quả UNKNOWN: client không biết server đã làm hay chưa.",
+      source: "https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/communication-patterns",
+    },
+  ],
   table: {
     head: ["Ngộ nhận", "Thiết kế sai", "Thiết kế đúng"],
     rows: [

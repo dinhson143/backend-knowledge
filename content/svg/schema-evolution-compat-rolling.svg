@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Deploy từng phần làm hai phiên bản cùng chạy: producer v2 ghi message 42 có trường tuỳ chọn mới currency, producer v1 vẫn ghi message 41 không có trường đó; consumer v1 đọc message mới và bỏ qua trường lạ là forward compatible; consumer v2 đọc message cũ và dùng giá trị mặc định là backward compatible; consumer v1 ghi lại bản ghi phải giữ trường currency</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="408" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Đang rolling deploy: v1 và v2 cùng ghi, cùng đọc topic orders. v2 thêm trường tuỳ chọn currency.</text>
+  <rect class="grp" x="244" y="44" width="232" height="186" rx="12"/>
+  <text class="hl" x="256" y="64">Topic orders</text>
+  <rect class="app" x="20" y="74" width="150" height="44" rx="8"/>
+  <text class="hc" x="95" y="92">Producer v1</text>
+  <text class="sc" x="95" y="111">chưa deploy</text>
+  <rect class="srv" x="20" y="164" width="150" height="44" rx="8"/>
+  <text class="hc" x="95" y="182">Producer v2</text>
+  <text class="sc" x="95" y="201">đã deploy</text>
+  <rect class="box" x="256" y="84" width="208" height="44" rx="8"/>
+  <text class="c" x="360" y="102">message 41 (v1)</text>
+  <text class="code" x="360" y="121" text-anchor="middle">{"id":41}</text>
+  <rect class="box" x="256" y="164" width="208" height="44" rx="8"/>
+  <text class="c" x="360" y="182">message 42 (v2)</text>
+  <text class="code" x="360" y="201" text-anchor="middle">{"id":42,"currency":"USD"}</text>
+  <rect class="srv" x="566" y="74" width="174" height="50" rx="8"/>
+  <text class="hc" x="653" y="95">Consumer v2</text>
+  <text class="sc" x="653" y="114">thiếu currency: mặc định</text>
+  <rect class="app" x="566" y="164" width="174" height="50" rx="8"/>
+  <text class="hc" x="653" y="185">Consumer v1</text>
+  <text class="sc" x="653" y="204">bỏ qua trường lạ</text>
+  <rect class="box" x="566" y="262" width="174" height="50" rx="8"/>
+  <text class="hc" x="653" y="283">Bảng orders</text>
+  <text class="sc" x="653" y="302">dòng 42 còn currency?</text>
+  <path class="ln" d="M170,96 L254,104" marker-end="url(#a)"/>
+  <path class="ln" d="M170,186 L254,186" marker-end="url(#a)"/>
+  <circle class="n" cx="212" cy="174" r="9"/><text class="nt" x="212" y="178">1</text>
+  <path class="ln" d="M464,106 L564,98" marker-end="url(#a)"/>
+  <circle class="n" cx="514" cy="88" r="9"/><text class="nt" x="514" y="92">3</text>
+  <text class="lb" x="514" y="122" text-anchor="middle">backward</text>
+  <path class="ln" d="M464,186 L564,188" marker-end="url(#a)"/>
+  <circle class="n" cx="514" cy="174" r="9"/><text class="nt" x="514" y="178">2</text>
+  <text class="lb" x="514" y="204" text-anchor="middle">forward</text>
+  <path class="ln" d="M652,214 L652,260" marker-end="url(#a)"/>
+  <circle class="n" cx="668" cy="237" r="9"/><text class="nt" x="668" y="241">4</text>
+  <text class="s" x="20" y="262">Backward: code mới đọc dữ liệu cũ.</text>
+  <text class="s" x="20" y="282">Forward: code cũ đọc dữ liệu mới.</text>
+  <text class="s" x="20" y="302">Message trong queue cần cả hai vì hai bên nâng cấp lệch giờ.</text>
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="350" r="8"/><text class="nt" x="28" y="354">1</text><text class="lg" x="42" y="354">Producer v2 ghi message có trường tuỳ chọn mới.</text>
+  <circle class="n" cx="28" cy="370" r="8"/><text class="nt" x="28" y="374">2</text><text class="lg" x="42" y="374">Consumer v1 gặp trường lạ thì bỏ qua, không lỗi.</text>
+  <circle class="n" cx="388" cy="350" r="8"/><text class="nt" x="388" y="354">3</text><text class="lg" x="402" y="354">Consumer v2 đọc message cũ, gán giá trị mặc định.</text>
+  <circle class="n" cx="388" cy="370" r="8"/><text class="nt" x="388" y="374">4</text><text class="lg" x="402" y="374">Consumer v1 ghi lại phải giữ trường nó không biết.</text>
+</svg>

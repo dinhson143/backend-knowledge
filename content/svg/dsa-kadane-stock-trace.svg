@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 487" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kadane trên [-2, 1, -3, 4, -1, 2, 1, -5, 4]: cur bắt đầu lại ở 1 và ở 4 vì đoạn cũ âm, best đạt 6 ở đoạn 4, -1, 2, 1; bên dưới là máy trạng thái hold, sold, rest cho bài mua bán có cooldown với giá 1, 2, 3, 0, 2 cho lãi 3</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="485" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Kadane <tspan class="m">[-2, 1, -3, 4, -1, 2, 1, -5, 4]</tspan>: <tspan class="m">cur</tspan> là tổng tốt nhất kết thúc tại i</text>
+<text class="s c" x="133" y="58">0</text>
+<text class="s c" x="185" y="58">1</text>
+<text class="s c" x="237" y="58">2</text>
+<text class="s c" x="289" y="58">3</text>
+<text class="s c" x="341" y="58">4</text>
+<text class="s c" x="393" y="58">5</text>
+<text class="s c" x="445" y="58">6</text>
+<text class="s c" x="497" y="58">7</text>
+<text class="s c" x="549" y="58">8</text>
+<text class="t m" x="20" y="82">x</text>
+<text class="t m" x="20" y="116">cur</text>
+<text class="t m" x="20" y="150">best</text>
+<rect class="fut" x="110" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="133" y="82.5">-2</text>
+<rect class="fut" x="162" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="185" y="82.5">1</text>
+<rect class="fut" x="214" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="237" y="82.5">-3</text>
+<rect class="win" x="266" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="289" y="82.5">4</text>
+<rect class="win" x="318" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="341" y="82.5">-1</text>
+<rect class="win" x="370" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="393" y="82.5">2</text>
+<rect class="win" x="422" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="445" y="82.5">1</text>
+<rect class="fut" x="474" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="497" y="82.5">-5</text>
+<rect class="fut" x="526" y="64" width="46" height="28" rx="5"/>
+<text class="ch" x="549" y="82.5">4</text>
+<rect class="fut" x="110" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="133" y="116.5">-2</text>
+<rect class="hot" x="162" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="185" y="116.5">1</text>
+<rect class="fut" x="214" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="237" y="116.5">-2</text>
+<rect class="hot" x="266" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="289" y="116.5">4</text>
+<rect class="fut" x="318" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="341" y="116.5">3</text>
+<rect class="fut" x="370" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="393" y="116.5">5</text>
+<rect class="fut" x="422" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="445" y="116.5">6</text>
+<rect class="fut" x="474" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="497" y="116.5">1</text>
+<rect class="fut" x="526" y="98" width="46" height="28" rx="5"/>
+<text class="ch" x="549" y="116.5">5</text>
+<rect class="past" x="110" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="133" y="150.5">-2</text>
+<rect class="past" x="162" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="185" y="150.5">1</text>
+<rect class="past" x="214" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="237" y="150.5">1</text>
+<rect class="past" x="266" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="289" y="150.5">4</text>
+<rect class="past" x="318" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="341" y="150.5">4</text>
+<rect class="past" x="370" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="393" y="150.5">5</text>
+<rect class="ok" x="422" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="445" y="150.5">6</text>
+<rect class="past" x="474" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="497" y="150.5">6</text>
+<rect class="past" x="526" y="132" width="46" height="28" rx="5"/>
+<text class="ch" x="549" y="150.5">6</text>
+<rect class="box" x="263" y="61" width="208" height="34" rx="7" style="fill:none;stroke:#1d4ed8;stroke-width:1.8"/>
+<circle class="n" cx="98" cy="112" r="9"/><text class="nt" x="98" y="116">1</text>
+<circle class="n" cx="314" cy="98" r="9"/><text class="nt" x="314" y="102">2</text>
+<circle class="n" cx="470" cy="132" r="9"/><text class="nt" x="470" y="136">3</text>
+<text class="s" x="580" y="116">ô cam: bắt</text>
+<text class="s" x="580" y="132">đầu lại</text>
+<text class="t" x="20" y="184">i = 3: <tspan class="m">max(4, -2 + 4) = 4</tspan>, bỏ đoạn cũ âm. Đoạn tốt nhất <tspan class="m">[4, -1, 2, 1]</tspan> = <tspan style="font-weight:650">6</tspan>.</text>
+<line class="ld" x1="20" y1="200" x2="740" y2="200"/>
+<text class="hl" x="20" y="222">Mua bán có cooldown (bài 309): mỗi ngày ở đúng một trạng thái</text>
+<rect class="fut" x="46" y="284" width="68" height="32" rx="16"/>
+<text class="t c" x="80" y="305"><tspan class="m">rest</tspan></text>
+<rect class="win" x="186" y="284" width="68" height="32" rx="16"/>
+<text class="t c" x="220" y="305"><tspan class="m">hold</tspan></text>
+<rect class="hot" x="326" y="284" width="68" height="32" rx="16"/>
+<text class="t c" x="360" y="305"><tspan class="m">sold</tspan></text>
+<path class="ln" d="M114,294 L184,294" marker-end="url(#a)"/>
+<text class="s c" x="149" y="286">mua −p</text>
+<path class="ln" d="M254,294 L324,294" marker-end="url(#a)"/>
+<text class="s c" x="289" y="286">bán +p</text>
+<path class="ln" d="M360,316 C360,356 80,356 80,318" marker-end="url(#a)"/>
+<text class="s c" x="220" y="350">hôm sau thành <tspan class="m">rest</tspan></text>
+<path class="ln" d="M66,284 C56,254 104,254 94,282" marker-end="url(#a)"/>
+<text class="s c" x="80" y="248">nghỉ</text>
+<path class="ln" d="M206,284 C196,254 244,254 234,282" marker-end="url(#a)"/>
+<text class="s c" x="220" y="248">giữ</text>
+<text class="s" x="20" y="378">Cooldown: chỉ mua từ <tspan class="m">rest</tspan>, không mua từ <tspan class="m">sold</tspan> của hôm qua.</text>
+<text class="s c" x="460" y="244">ngày</text>
+<text class="s c" x="520" y="244">giá</text>
+<text class="s c" x="580" y="244">hold</text>
+<text class="s c" x="640" y="244">sold</text>
+<text class="s c" x="700" y="244">rest</text>
+<rect class="past" x="430" y="252" width="300" height="22" rx="5"/>
+<text class="t m c" x="460" y="267.5">1</text>
+<text class="t m c" x="520" y="267.5">1</text>
+<text class="t m c" x="580" y="267.5">-1</text>
+<text class="t m c" x="640" y="267.5">−∞</text>
+<text class="t m c" x="700" y="267.5">0</text>
+<rect class="past" x="430" y="277" width="300" height="22" rx="5"/>
+<text class="t m c" x="460" y="292.5">2</text>
+<text class="t m c" x="520" y="292.5">2</text>
+<text class="t m c" x="580" y="292.5">-1</text>
+<text class="t m c" x="640" y="292.5">1</text>
+<text class="t m c" x="700" y="292.5">0</text>
+<rect class="past" x="430" y="302" width="300" height="22" rx="5"/>
+<text class="t m c" x="460" y="317.5">3</text>
+<text class="t m c" x="520" y="317.5">3</text>
+<text class="t m c" x="580" y="317.5">-1</text>
+<text class="t m c" x="640" y="317.5">2</text>
+<text class="t m c" x="700" y="317.5">1</text>
+<rect class="past" x="430" y="327" width="300" height="22" rx="5"/>
+<text class="t m c" x="460" y="342.5">4</text>
+<text class="t m c" x="520" y="342.5">0</text>
+<text class="t m c" x="580" y="342.5">1</text>
+<text class="t m c" x="640" y="342.5">-1</text>
+<text class="t m c" x="700" y="342.5">2</text>
+<rect class="past" x="430" y="352" width="300" height="22" rx="5"/>
+<text class="t m c" x="460" y="367.5">5</text>
+<text class="t m c" x="520" y="367.5">2</text>
+<text class="t m c" x="580" y="367.5">1</text>
+<text class="t m c" x="640" y="367.5" style="font-weight:650;fill:#0f7a5f">3</text>
+<text class="t m c" x="700" y="367.5">2</text>
+<text class="s" x="430" y="391">Lãi = <tspan class="m">max(sold, rest)</tspan> ngày 5 = <tspan style="font-weight:650">3</tspan>.</text>
+<rect class="grp" x="20" y="400" width="720" height="71" rx="10"/>
+<circle class="n" cx="42" cy="419" r="9"/><text class="nt" x="42" y="423">1</text>
+<text class="t" x="58" y="423.5">Khởi tạo <tspan class="m">best = cur = nums[0]</tspan>, vì đề không cho mảng rỗng.</text>
+<circle class="n" cx="42" cy="438" r="9"/><text class="nt" x="42" y="442">2</text>
+<text class="t" x="58" y="442.5">Nối hay bắt đầu lại: <tspan class="m">cur = max(x, cur + x)</tspan>; đoạn cũ âm kéo tổng xuống thì bỏ.</text>
+<circle class="n" cx="42" cy="457" r="9"/><text class="nt" x="42" y="461">3</text>
+<text class="t" x="58" y="461.5">Cập nhật <tspan class="m">best = max(best, cur)</tspan> sau mỗi phần tử; hết mảng thì best là đáp án.</text>
+</svg>

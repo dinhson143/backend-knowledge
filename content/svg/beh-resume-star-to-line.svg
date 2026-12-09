@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Biến một chuyện STAR thành dòng CV: chuyện migration khoá bảng đơn hàng; phần Result thành cụm mở đầu Hết sự cố migration và con số 0 sự cố 2 quý, phần Action thành hành động thêm checklist và review bắt buộc; so dòng yếu Viết migration cho database với dòng mạnh</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .mine { fill: #eef4ff; stroke: #1d4ed8; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cl { font-size: 12.5px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b42318; }
+      .redc { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Một chuyện STAR thành một dòng CV: R mở dòng và chốt số, A thành phần hành động.</text>
+
+  <!-- Chuyện STAR -->
+  <rect class="grp" x="16" y="40" width="308" height="262" rx="12"/>
+  <text class="hl" x="28" y="60">Chuyện trong ngân hàng</text>
+  <circle class="n" cx="300" cy="56" r="9"/><text class="nt" x="300" y="60">1</text>
+  <rect class="box" x="28" y="70" width="284" height="50" rx="8"/>
+  <text class="hc" x="44" y="100">S</text>
+  <text class="cl" x="64" y="91">Migration khoá bảng đơn hàng,</text>
+  <text class="cl" x="64" y="109">checkout lỗi 20 phút</text>
+  <rect class="box" x="28" y="128" width="284" height="50" rx="8"/>
+  <text class="hc" x="44" y="158">T</text>
+  <text class="cl" x="64" y="149">Nhận cả khắc phục lẫn</text>
+  <text class="cl" x="64" y="167">phòng ngừa</text>
+  <rect class="app" x="28" y="186" width="284" height="50" rx="8"/>
+  <text class="hc" x="44" y="216">A</text>
+  <text class="cl" x="64" y="207">Rollback, postmortem, đề xuất</text>
+  <text class="cl" x="64" y="225">checklist + review bắt buộc</text>
+  <rect class="srv" x="28" y="244" width="284" height="50" rx="8"/>
+  <text class="hc" x="44" y="274">R</text>
+  <text class="cl" x="64" y="265">Hết sự cố do migration:</text>
+  <text class="cl" x="64" y="283">0 sự cố trong 2 quý</text>
+
+  <!-- Công thức -->
+  <rect class="grp" x="380" y="40" width="364" height="262" rx="12"/>
+  <text class="hl" x="392" y="60">Công thức dòng thành tích</text>
+  <rect class="srv" x="392" y="70" width="340" height="62" rx="8"/>
+  <text class="scl" x="420" y="90">[tóm tắt thành tích]</text>
+  <text class="hc" x="562" y="116">Hết sự cố migration:</text>
+  <rect class="app" x="392" y="150" width="340" height="62" rx="8"/>
+  <text class="scl" x="420" y="170">[hành động của bạn]</text>
+  <text class="hc" x="562" y="196">thêm checklist và review bắt buộc,</text>
+  <rect class="srv" x="392" y="230" width="340" height="62" rx="8"/>
+  <text class="scl" x="420" y="250">[kết quả định lượng]</text>
+  <text class="hc" x="562" y="276">0 sự cố 2 quý.</text>
+  <circle class="n" cx="406" cy="86" r="9"/><text class="nt" x="406" y="90">2</text>
+  <circle class="n" cx="406" cy="166" r="9"/><text class="nt" x="406" y="170">3</text>
+  <circle class="n" cx="406" cy="246" r="9"/><text class="nt" x="406" y="250">4</text>
+
+  <!-- Nối -->
+  <path class="ln" d="M312,262 L340,262 L340,101 L390,101" marker-end="url(#a)"/>
+  <path class="ln" d="M312,276 L356,276 L356,261 L390,261" marker-end="url(#a)"/>
+  <path class="ln" d="M312,211 L350,211 L350,181 L390,181" marker-end="url(#a)"/>
+
+  <!-- Trước / sau -->
+  <rect class="bad" x="16" y="318" width="728" height="34" rx="8"/>
+  <text class="red" x="28" y="340">Dòng yếu: Viết migration cho database.</text>
+  <rect class="srv" x="16" y="360" width="728" height="34" rx="8"/>
+  <text class="cl" x="28" y="382">Dòng mạnh: Hết sự cố migration: thêm checklist và review bắt buộc, 0 sự cố 2 quý.</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="408" x2="740" y2="408" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">1</text>
+  <text class="lg" x="42" y="432">Chọn chuyện STAR có kết quả đo được, hợp vị trí.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">2</text>
+  <text class="lg" x="42" y="454">Mở dòng bằng thành tích, lấy từ phần R.</text>
+  <circle class="n" cx="388" cy="428" r="8"/><text class="nt" x="388" y="432">3</text>
+  <text class="lg" x="402" y="432">Hành động của bạn, động từ chủ động, lấy từ A.</text>
+  <circle class="n" cx="388" cy="450" r="8"/><text class="nt" x="388" y="454">4</text>
+  <text class="lg" x="402" y="454">Chốt bằng số trước/sau, lấy từ R.</text>
+</svg>

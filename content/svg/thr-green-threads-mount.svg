@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 526" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">M:N với virtual thread của Java: scheduler ForkJoinPool mount virtual thread lên carrier là OS thread; virtual thread gọi I/O chặn thì unmount, stack chép vào heap, carrier chạy virtual thread khác; I/O xong thì virtual thread vào lại hàng đợi và chạy tiếp trên carrier bất kỳ; bị pin thì chặn giữ cả carrier</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="524" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">M:N: virtual thread đang chờ không giữ OS thread</text>
+  <rect class="grp" x="16" y="44" width="214" height="282" rx="12"/>
+  <text class="hl" x="28" y="64">Heap: M virtual thread</text>
+  <rect class="ext" x="28" y="72" width="190" height="48" rx="8"/>
+  <text class="cb" x="123" y="92">VT1 chờ socket</text>
+  <text class="sc" x="123" y="108">stack chunk nằm trong heap</text>
+  <rect class="box" x="28" y="130" width="190" height="44" rx="8"/>
+  <text class="cb" x="123" y="156">VT2 chờ DB</text>
+  <rect class="box" x="28" y="184" width="190" height="44" rx="8"/>
+  <text class="cb" x="123" y="210">VT4 chờ sleep</text>
+  <text class="sc" x="123" y="256">… hàng nghìn VT đang chờ</text>
+  <text class="sc" x="123" y="274">chỉ tốn heap, không tốn</text>
+  <text class="sc" x="123" y="290">OS thread</text>
+  <rect class="grp" x="246" y="44" width="230" height="282" rx="12"/>
+  <text class="hl" x="258" y="64">Carrier: N OS thread</text>
+  <rect class="srv" x="260" y="72" width="202" height="84" rx="8"/>
+  <text class="cb" x="361" y="102">Carrier 1</text>
+  <text class="sc" x="361" y="118">chạy VT1, VT1 chặn I/O</text>
+  <text class="sc" x="361" y="134">→ unmount, chạy VT3</text>
+  <rect class="srv" x="260" y="176" width="202" height="70" rx="8"/>
+  <text class="cb" x="361" y="207">Carrier 2</text>
+  <text class="sc" x="361" y="223">mount VT1 chạy tiếp</text>
+  <rect class="red" x="260" y="262" width="202" height="52" rx="8"/>
+  <text class="cb" x="361" y="284">Pinned: giữ luôn carrier</text>
+  <text class="sc" x="361" y="300">JDK 21–23: trong synchronized</text>
+  <rect class="grp" x="496" y="44" width="248" height="282" rx="12"/>
+  <text class="hl" x="508" y="64">Scheduler (ForkJoinPool)</text>
+  <rect class="app" x="510" y="80" width="220" height="166" rx="8"/>
+  <text class="cb" x="620" y="143">Hàng đợi VT sẵn sàng</text>
+  <text class="sc" x="620" y="159">VT3</text>
+  <text class="sc" x="620" y="175">VT5</text>
+  <text class="sc" x="620" y="191">VT1 (sau bước 4)</text>
+  <path class="ln" d="M510,98 L464,98" marker-end="url(#a)"/>
+  <circle class="n" cx="487" cy="86" r="9"/><text class="nt" x="487" y="90">1</text>
+  <path class="ln dash" d="M260,98 L220,98" marker-end="url(#a)"/>
+  <circle class="n" cx="240" cy="86" r="9"/><text class="nt" x="240" y="90">2</text>
+  <path class="ln" d="M510,136 L464,136" marker-end="url(#a)"/>
+  <circle class="n" cx="487" cy="124" r="9"/><text class="nt" x="487" y="128">3</text>
+  <path class="ln" d="M510,212 L464,212" marker-end="url(#a)"/>
+  <circle class="n" cx="487" cy="200" r="9"/><text class="nt" x="487" y="204">5</text>
+  <rect class="k" x="16" y="346" width="728" height="40" rx="8"/>
+  <text class="cb" x="380" y="370">Kernel: chỉ thấy N OS thread; I/O non-blocking báo khi socket sẵn sàng</text>
+  <path class="ln" d="M620,344 L620,248" marker-end="url(#a)"/>
+  <circle class="n" cx="636" cy="300" r="9"/><text class="nt" x="636" y="304">4</text>
+  <line x1="20" y1="408" x2="740" y2="408" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">1</text>
+  <text class="lg" x="42" y="432">Scheduler mount VT1 lên Carrier 1 (một OS thread); code VT1 viết blocking, tuần tự như thường.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">2</text>
+  <text class="lg" x="42" y="452">VT1 gọi socket read: runtime gọi I/O non-blocking, unmount VT1 và chép stack chunk vào heap.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">Carrier 1 không ngồi chờ: mount VT3 từ hàng đợi và chạy ngay.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">4</text>
+  <text class="lg" x="42" y="492">Kernel báo socket có dữ liệu: VT1 vào lại hàng đợi sẵn sàng.</text>
+  <circle class="n" cx="28" cy="508" r="8"/><text class="nt" x="28" y="512">5</text>
+  <text class="lg" x="42" y="512">VT1 chạy tiếp trên carrier nào rảnh, ở đây là Carrier 2.</text>
+</svg>

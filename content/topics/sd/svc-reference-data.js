@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giao bảng cho một chủ, chủ phát thay đổi, mỗi service giữ bản sao chỉ đọc cạnh mình.",
     tradeoff: "Bản sao trễ so với chủ, nên service phải xử lý được mã mới mà mình chưa thấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/svc-reference-data-replicas.svg",
+      caption: "Catalog là chủ duy nhất của bảng danh mục: thay đổi đi qua event có version tới bản sao chỉ đọc, service mới nạp toàn bộ qua API, bản sao trễ phải chịu được mã chưa biết.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations",
+    },
+  ],
   table: {
     head: ["Cách dùng", "Độ mới", "Chủ chết thì", "Hợp khi"],
     rows: [
@@ -40,6 +47,32 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một giá trị mới đi từ chủ tới bản sao",
+      flow: true,
+      points: [
+        {
+          t: "**Chủ ghi giá trị mới** vào bảng của mình và tăng version.",
+          why: "Chỉ chủ được ghi nên chỉ một chỗ phải cập nhật. Mười service tự nhập bảng riêng thì các bản lệch nhau dần (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
+        },
+        {
+          t: "**Chủ phát event** mang đủ giá trị mới và version.",
+          why: "Event mang đủ giá trị thì consumer không phải gọi ngược lại chủ. Azure khuyên service phát event khi model công khai của nó đổi (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
+        },
+        {
+          t: "**Service khác cập nhật bản sao chỉ đọc**, bỏ event có version cũ hơn bản đang giữ.",
+          why: "Event có thể đến muộn hoặc lệch thứ tự; so version giữ bản sao không bị lùi về giá trị cũ.",
+        },
+        {
+          t: "**Service mới nạp toàn bộ** qua API của chủ, rồi mới theo dõi event.",
+          why: "Chỉ có event thì service mới không có lịch sử để dựng bản sao. Seed cache lớn cùng lúc dồn tải đột ngột lên nguồn (https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching).",
+        },
+        {
+          t: "**Bản sao trễ gặp mã chưa biết** thì xử lý theo nghiệp vụ, không từ chối ngay.",
+          why: "Bản sao chỉ eventually consistent với chủ, nên luôn có khoảng chủ đã thêm mã mà bản sao chưa thấy. Gọi chủ khi gặp mã lạ là một cách; chọn cách nào là quyết định nghiệp vụ.",
+        },
+      ],
+    },
     {
       title: "Luật cho service sở hữu",
       points: [

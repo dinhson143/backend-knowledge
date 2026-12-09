@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách theo mức zoom, mỗi mức trả lời một câu hỏi cho một nhóm người đọc, cùng một bộ khái niệm.",
     tradeoff: "Phải giữ sơ đồ khớp với hệ thống; sơ đồ mức thấp vẽ tay lỗi thời rất nhanh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-c4-model-zoom.svg",
+      caption: "Ba mức zoom đầu của C4 cho một hệ thống đặt hàng, mỗi phần tử ghi loại và technology, đường nối giữa container ghi protocol.",
+      source: "https://c4model.com/diagrams",
+    },
+  ],
   table: {
     head: ["Mức", "Trả lời câu hỏi", "Ai đọc", "Có nên vẽ"],
     rows: [

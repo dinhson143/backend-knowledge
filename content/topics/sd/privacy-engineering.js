@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn nhãn dữ liệu từ schema, mỗi loại có hạn giữ, và một job xoá đi qua danh mục mọi nơi lưu.",
     tradeoff: "Danh mục nơi lưu phải luôn đúng; backup và log bất biến chỉ xoá theo vòng đời, không xoá ngay được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/privacy-engineering-erasure.svg",
+      caption: "Xoá một người qua mọi hệ thống: tra danh mục nơi lưu, tách ngoại lệ phải giữ, xoá ở nguồn rồi lan event xoá tới bản sao và vendor.",
+      source: "https://gdpr-info.eu/art-17-gdpr/",
+    },
+  ],
   sections: [
     {
       title: "Phân loại dữ liệu",

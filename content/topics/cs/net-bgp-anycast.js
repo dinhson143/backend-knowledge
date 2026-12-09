@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hiểu BGP chọn route thế nào để dùng anycast có chủ đích và để người khác lọc được quảng bá sai.",
     tradeoff: "BGP dựa vào lòng tin giữa các AS: bạn chỉ quản được quảng bá của mình, không quản được mạng khác.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-bgp-anycast-route-selection.svg",
+      caption: "AS 64500 chọn route có `LOCAL_PREF` cao hơn dù AS_PATH dài hơn, rồi chèn số AS của mình khi quảng bá tiếp.",
+      source: "https://www.rfc-editor.org/rfc/rfc4271#section-9.1",
+    },
+  ],
   table: {
     head: ["Khái niệm", "Là gì"],
     rows: [

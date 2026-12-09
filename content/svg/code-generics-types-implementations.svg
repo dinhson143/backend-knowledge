@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba cách cài generic: Java type erasure biến List of String và List of Integer thành cùng một class ArrayList; Rust monomorphization sinh một bản code riêng cho Option of i32 và Option of f64; .NET reified sinh bản riêng cho mỗi value type như Stack of int, còn mọi reference type như Stack of Order dùng chung một bản và runtime vẫn biết type argument</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .src { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .out { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Cùng code generic, ba cách biến thành code chạy: khác nhau ở số bản code và runtime có biết T không.</text>
+
+  <!-- Erasure -->
+  <rect class="grp" x="20" y="40" width="232" height="396" rx="12"/>
+  <text class="h" x="34" y="62">Type erasure</text>
+  <text class="sc" x="34" y="80">Java, Kotlin (JVM), TypeScript</text>
+  <text class="hl" x="34" y="104">Code nguồn</text>
+  <rect class="src" x="34" y="112" width="204" height="52" rx="8"/>
+  <text class="code" x="46" y="133">List&lt;String&gt; names</text>
+  <text class="code" x="46" y="153">List&lt;Integer&gt; ids</text>
+  <path class="ln" d="M136,164 L136,196" marker-end="url(#a)"/>
+  <text class="sc" x="144" y="184">javac xoá T</text>
+  <text class="hl" x="34" y="214">Code chạy: một bản</text>
+  <rect class="out" x="34" y="222" width="204" height="52" rx="8"/>
+  <text class="code" x="46" y="243">ArrayList (Object)</text>
+  <text class="code" x="46" y="263">+ cast chèn sẵn</text>
+  <text class="code" x="34" y="300">names.getClass() ==</text>
+  <text class="code" x="48" y="316">ids.getClass() // true</text>
+  <text class="sc" x="34" y="344">Không new T(), không</text>
+  <text class="sc" x="34" y="360">instanceof List&lt;String&gt;.</text>
+  <text class="sc" x="34" y="392">Runtime biết T: không</text>
+
+  <!-- Monomorphization -->
+  <rect class="grp" x="264" y="40" width="232" height="396" rx="12"/>
+  <text class="h" x="278" y="62">Monomorphization</text>
+  <text class="sc" x="278" y="80">Rust</text>
+  <text class="hl" x="278" y="104">Code nguồn</text>
+  <rect class="src" x="278" y="112" width="204" height="52" rx="8"/>
+  <text class="code" x="290" y="133">Some(5)   // Option&lt;i32&gt;</text>
+  <text class="code" x="290" y="153">Some(5.0) // Option&lt;f64&gt;</text>
+  <path class="ln" d="M380,164 L380,196" marker-end="url(#a)"/>
+  <text class="sc" x="388" y="184">mỗi kiểu một bản</text>
+  <text class="hl" x="278" y="214">Hai bản (tên minh hoạ)</text>
+  <rect class="out" x="278" y="222" width="98" height="52" rx="8"/>
+  <text class="code" x="288" y="252">Option_i32</text>
+  <rect class="out" x="384" y="222" width="98" height="52" rx="8"/>
+  <text class="code" x="394" y="252">Option_f64</text>
+  <text class="sc" x="278" y="300">Static dispatch: chạy như viết</text>
+  <text class="sc" x="278" y="316">tay từng bản, không tốn chi phí</text>
+  <text class="sc" x="278" y="332">lúc chạy.</text>
+  <text class="sc" x="278" y="360">Binary có một bản cho mỗi kiểu.</text>
+  <text class="sc" x="278" y="392">T điền xong lúc compile</text>
+
+  <!-- Reified -->
+  <rect class="grp" x="508" y="40" width="232" height="396" rx="12"/>
+  <text class="h" x="522" y="62">Reified</text>
+  <text class="sc" x="522" y="80">.NET (C#)</text>
+  <text class="hl" x="522" y="104">Code nguồn</text>
+  <rect class="src" x="522" y="112" width="204" height="52" rx="8"/>
+  <text class="code" x="534" y="133">Stack&lt;int&gt;, Stack&lt;long&gt;</text>
+  <text class="code" x="534" y="153">Stack&lt;Order&gt;, Stack&lt;User&gt;</text>
+  <path class="ln" d="M624,164 L624,196" marker-end="url(#a)"/>
+  <text class="sc" x="632" y="184">runtime tạo</text>
+  <text class="hl" x="522" y="214">Code chạy</text>
+  <rect class="out" x="522" y="222" width="98" height="52" rx="8"/>
+  <text class="code" x="530" y="243">int</text>
+  <text class="code" x="530" y="263">long</text>
+  <text class="sc" x="566" y="253">2 bản</text>
+  <rect class="out" x="628" y="222" width="98" height="52" rx="8"/>
+  <text class="code" x="636" y="243">mọi ref</text>
+  <text class="code" x="636" y="263">type: 1 bản</text>
+  <text class="sc" x="522" y="300">Value type: mỗi kiểu một bản.</text>
+  <text class="sc" x="522" y="316">Reference type dùng chung một</text>
+  <text class="sc" x="522" y="332">bản vì reference cùng kích thước.</text>
+  <text class="sc" x="522" y="360">Reflection đọc được type argument.</text>
+  <text class="sc" x="522" y="392">Runtime biết T: có</text>
+</svg>

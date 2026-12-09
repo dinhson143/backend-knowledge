@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dòng thời gian phòng A với ba booking chi 480 tới 540, an 540 tới 600, bình 600 tới 660; hỏi 570 tới 630 có i bằng 3, hàng xóm bình kết thúc 660 lớn hơn 570 nên trùng; hỏi 420 tới 480 có i bằng 0 nên trống; hỏi 660 tới 720 có hàng xóm kết thúc 660 bằng start nên liền nhau và trống</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="420" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Đặt phòng A: kiểm trùng bằng <tspan class="code">bisect</tspan> và đúng một hàng xóm</text>
+  <line x1="150" y1="56" x2="150" y2="252" stroke="#e2e8f0"/>
+  <text class="sc" x="150" y="50">7:00</text>
+  <text class="sc" x="150" y="266">420</text>
+  <line x1="240" y1="56" x2="240" y2="252" stroke="#e2e8f0"/>
+  <text class="sc" x="240" y="50">8:00</text>
+  <text class="sc" x="240" y="266">480</text>
+  <line x1="330" y1="56" x2="330" y2="252" stroke="#e2e8f0"/>
+  <text class="sc" x="330" y="50">9:00</text>
+  <text class="sc" x="330" y="266">540</text>
+  <line x1="420" y1="56" x2="420" y2="252" stroke="#e2e8f0"/>
+  <text class="sc" x="420" y="50">10:00</text>
+  <text class="sc" x="420" y="266">600</text>
+  <line x1="510" y1="56" x2="510" y2="252" stroke="#e2e8f0"/>
+  <text class="sc" x="510" y="50">11:00</text>
+  <text class="sc" x="510" y="266">660</text>
+  <line x1="600" y1="56" x2="600" y2="252" stroke="#e2e8f0"/>
+  <text class="sc" x="600" y="50">12:00</text>
+  <text class="sc" x="600" y="266">720</text>
+  <text class="s" x="20" y="266">phút trong ngày</text>
+  <text class="t" x="20" y="84" style="font-weight:650">Đã đặt</text>
+  <text class="ms" x="740" y="26" text-anchor="end">starts = [480, 540, 600]</text>
+  <rect class="srv" x="241" y="70" width="88" height="30" rx="6"/>
+  <text class="c" x="285" y="85">[0] chi</text>
+  <text class="sc" x="285" y="97">480–540</text>
+  <rect class="srv" x="331" y="70" width="88" height="30" rx="6"/>
+  <text class="c" x="375" y="85">[1] an</text>
+  <text class="sc" x="375" y="97">540–600</text>
+  <rect class="srv" x="421" y="70" width="88" height="30" rx="6"/>
+  <text class="c" x="465" y="85">[2] bình</text>
+  <text class="sc" x="465" y="97">600–660</text>
+  <text class="t" x="20" y="142" style="font-weight:650">Hỏi 570–630</text>
+  <rect class="bad" x="376" y="126" width="88" height="26" rx="6"/>
+  <text class="c" x="420" y="143" style="fill:#b91c1c;font-weight:650">trùng</text>
+  <text class="ms" x="636" y="134">i = 3</text>
+  <text class="red" x="636" y="150">660 &gt; 570</text>
+  <text class="t" x="20" y="186" style="font-weight:650">Hỏi 420–480</text>
+  <rect class="app" x="151" y="170" width="88" height="26" rx="6"/>
+  <text class="c" x="195" y="187">trống</text>
+  <text class="ms" x="636" y="178">i = 0</text>
+  <text class="grn" x="636" y="194">i == 0</text>
+  <text class="t" x="20" y="230" style="font-weight:650">Hỏi 660–720</text>
+  <rect class="app" x="511" y="214" width="88" height="26" rx="6"/>
+  <text class="c" x="555" y="231">trống</text>
+  <text class="ms" x="636" y="222">i = 3</text>
+  <text class="grn" x="636" y="238">660 ≤ 660</text>
+  <path d="M510,100 L510,138" stroke="#d64545" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+  <circle class="n" cx="475" cy="120" r="9"/><text class="nt" x="475" y="124">1</text>
+  <circle class="n" cx="522" cy="112" r="9"/><text class="nt" x="522" y="116">2</text>
+  <circle class="n" cx="622" cy="142" r="9"/><text class="nt" x="622" y="146">3</text>
+  <rect class="box" x="16" y="280" width="728" height="48" rx="10"/>
+  <text class="t" x="28" y="300">Nửa mở [start, end): 540–600 và 600–660 liền nhau mà không trùng.</text>
+  <text class="s" x="28" y="318">Booking không giao nhau và sắp theo start, nên cũng sắp theo end: chỉ cần xét booking ngay trước i.</text>
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/><circle class="n" cx="28" cy="358" r="8"/><text class="nt" x="28" y="362">1</text><text class="lg" x="42" y="362"><tspan class="code">bisect_left(starts, end)</tspan> cho i: mọi booking trước i bắt đầu trước <tspan class="code">end</tspan>; hỏi 570–630 thì i = 3.</text><circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">2</text><text class="lg" x="42" y="382">Booking i − 1 (bình 600–660) kết thúc muộn nhất trong nhóm đó: nó không chạm thì không ai chạm.</text><circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">3</text><text class="lg" x="42" y="402">Trống khi i == 0 hoặc <tspan class="code">bookings[i − 1].end ≤ start</tspan>; 660 &gt; 570 nên trùng, 660 ≤ 660 thì liền nhau.</text>
+</svg>

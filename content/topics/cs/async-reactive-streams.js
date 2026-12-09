@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đảo chiều tín hiệu: bên nhận báo còn nhận được bao nhiêu, bên gửi chỉ gửi trong hạn mức đó.",
     tradeoff: "Logic thành chuỗi operator khó đọc và khó debug hơn code tuần tự.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-reactive-streams-request-n.svg",
+      caption: "Subscriber xin `request(2)` thì Publisher gửi đúng hai `onNext` rồi dừng, tới khi Subscriber ghi xong và xin thêm.",
+      source: "https://raw.githubusercontent.com/reactive-streams/reactive-streams-jvm/master/README.md",
+    },
+  ],
   table: {
     head: ["Interface", "Phương thức", "Vai trò"],
     rows: [

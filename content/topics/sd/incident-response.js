@@ -14,6 +14,41 @@ BK.topic({
     idea: "Một người giữ bức tranh chung, chỉ một nhóm được sửa hệ thống, và mọi thứ ghi vào một tài liệu sống.",
     tradeoff: "Cần tập trước và chấp nhận giao phần sửa cho người khác thay vì tự làm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/incident-response-roles.svg",
+      caption: "Luồng xử lý sự cố: tuyên bố sớm, Incident Command phân vai, giảm thiểu trước, tìm gốc sau, rồi viết postmortem.",
+      source: "https://sre.google/sre-book/managing-incidents/",
+    },
+  ],
+  sections: [
+    {
+      title: "Năm bước khi có sự cố",
+      flow: true,
+      points: [
+        {
+          t: "**Tuyên bố sớm** — khi cần đội thứ hai, khách đã thấy, hoặc một giờ tập trung chưa giải được.",
+          why: "Google SRE đặt ba tiêu chí này. Tuyên bố sớm rồi đóng nhanh rẻ hơn dựng khung xử lý sự cố khi vấn đề đã kéo dài nhiều giờ (https://sre.google/sre-book/managing-incidents/).",
+        },
+        {
+          t: "**IC phân vai** — Operations, Communication, Planning; vai chưa giao thì IC giữ.",
+          why: "Chỉ nhóm Operations được sửa hệ thống. Người tự sửa ngoài nhóm (freelancing) làm các thay đổi chồng lên nhau và khó biết cái nào có tác dụng (https://sre.google/sre-book/managing-incidents/).",
+        },
+        {
+          t: "**Giảm thiểu trước** — dời traffic khỏi cụm hỏng, giảm tải, tắt hệ phụ.",
+          why: "Ưu tiên đầu tiên là cho hệ thống chạy lại tốt nhất có thể; log được giữ lại làm bằng chứng cho phân tích sau (https://sre.google/sre-book/effective-troubleshooting/).",
+        },
+        {
+          t: "**Tìm gốc sau** — bắt đầu từ thay đổi gần đây: deploy, cấu hình, tải.",
+          why: "Hệ thống đang chạy tốt thường hỏng vì một thay đổi, nên đối chiếu thời điểm lỗi với lịch deploy và sửa cấu hình là đường ngắn nhất (https://sre.google/sre-book/effective-troubleshooting/).",
+        },
+        {
+          t: "**Postmortem không đổ lỗi** khi vượt ngưỡng đặt trước.",
+          why: "Ngưỡng gồm ngừng hoặc suy giảm quá mức, mất dữ liệu, on-call phải can thiệp, xử lý quá lâu, giám sát hỏng. Postmortem nhìn nguyên nhân góp phần, không nhìn cá nhân (https://sre.google/sre-book/postmortem-culture/).",
+        },
+      ],
+    },
+  ],
   table: {
     head: ["Vai trò", "Việc chính", "Ràng buộc"],
     rows: [

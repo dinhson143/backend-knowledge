@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn chuyện có nhiều người, nhiều team, nói rõ bạn kéo mọi người đi tới quyết định thế nào.",
     tradeoff: "Chuyện lớn dễ kể lan man và dễ nhận công của team; phải tách rõ phần của bạn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-senior-signals-scope.svg",
+      caption: "Scope của chuyện theo cấp: junior là phần việc của mình, senior là cả team, thường từ ba người, staff là cả tổ chức, thường từ hai team, kèm ví dụ Proactivity và Conflict.",
+      source: "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Chuyện ở mức junior", "Chuyện ở mức senior"],
     rows: [

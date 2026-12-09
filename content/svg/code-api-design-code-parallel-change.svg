@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Parallel change đổi notify_user sang notify qua bốn bản phát hành: thêm notify có retries keyword-only (MINOR), đánh dấu notify_user deprecated và cho nó gọi notify (MINOR), chuyển 40 caller sang notify, xoá notify_user ở bản MAJOR; mỗi bước release riêng và không làm vỡ caller</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .new { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .old { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .dep { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ver { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #1d4ed8; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .bar0 { fill: #e2e8f0; }
+      .bar1 { fill: #d9a23a; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="480" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Expand, migrate, contract: mỗi bước release riêng, không lần deploy nào làm vỡ caller.</text>
+
+  <!-- Cột 1: expand -->
+  <rect class="grp" x="20" y="40" width="170" height="256" rx="10"/>
+  <circle class="n" cx="38" cy="60" r="9"/><text class="nt" x="38" y="64">1</text>
+  <text class="h" x="54" y="65">Expand</text>
+  <text class="ver" x="32" y="88">v1.4.0 · MINOR</text>
+  <rect class="old" x="30" y="100" width="150" height="40" rx="6"/>
+  <text class="code" x="38" y="124">notify_user(...)</text>
+  <rect class="new" x="30" y="148" width="150" height="56" rx="6"/>
+  <text class="code" x="38" y="168">notify(...,</text>
+  <text class="code" x="52" y="184">*, retries=3)</text>
+  <text class="sc" x="38" y="198">mới, chạy song song</text>
+
+  <!-- Cột 2: deprecate -->
+  <rect class="grp" x="204" y="40" width="170" height="256" rx="10"/>
+  <circle class="n" cx="222" cy="60" r="9"/><text class="nt" x="222" y="64">2</text>
+  <text class="h" x="238" y="65">Deprecate</text>
+  <text class="ver" x="216" y="88">v1.5.0 · MINOR</text>
+  <rect class="dep" x="214" y="100" width="150" height="40" rx="6"/>
+  <text class="code" x="222" y="118">notify_user(...)</text>
+  <text class="sc" x="222" y="133">warn rồi gọi notify</text>
+  <rect class="new" x="214" y="148" width="150" height="56" rx="6"/>
+  <text class="code" x="222" y="168">notify(...,</text>
+  <text class="code" x="236" y="184">*, retries=3)</text>
+
+  <!-- Cột 3: migrate -->
+  <rect class="grp" x="388" y="40" width="170" height="256" rx="10"/>
+  <circle class="n" cx="406" cy="60" r="9"/><text class="nt" x="406" y="64">3</text>
+  <text class="h" x="422" y="65">Migrate</text>
+  <text class="sc" x="400" y="88">chuyển từng caller</text>
+  <rect class="dep" x="398" y="100" width="150" height="40" rx="6"/>
+  <text class="code" x="406" y="118">notify_user(...)</text>
+  <text class="sc" x="406" y="133">không còn ai gọi</text>
+  <rect class="new" x="398" y="148" width="150" height="56" rx="6"/>
+  <text class="code" x="406" y="168">notify(...,</text>
+  <text class="code" x="420" y="184">*, retries=3)</text>
+
+  <!-- Cột 4: contract -->
+  <rect class="grp" x="572" y="40" width="168" height="256" rx="10"/>
+  <circle class="n" cx="590" cy="60" r="9"/><text class="nt" x="590" y="64">4</text>
+  <text class="h" x="606" y="65">Contract</text>
+  <text class="ver" x="584" y="88">v2.0.0 · MAJOR</text>
+  <rect x="582" y="100" width="148" height="40" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text class="sc" x="590" y="124">notify_user đã xoá</text>
+  <rect class="new" x="582" y="148" width="148" height="56" rx="6"/>
+  <text class="code" x="590" y="168">notify(...,</text>
+  <text class="code" x="604" y="184">*, retries=3)</text>
+
+  <!-- Caller dùng API cũ -->
+  <text class="sc" x="32" y="228">caller gọi notify_user</text>
+  <rect class="bar1" x="32" y="236" width="146" height="14" rx="3"/>
+  <text class="code" x="32" y="272">40 / 40</text>
+  <text class="sc" x="216" y="228">caller gọi notify_user</text>
+  <rect class="bar1" x="216" y="236" width="146" height="14" rx="3"/>
+  <text class="code" x="216" y="272">40 / 40, có cảnh báo</text>
+  <text class="sc" x="400" y="228">caller gọi notify_user</text>
+  <rect class="bar0" x="400" y="236" width="146" height="14" rx="3"/>
+  <text class="code" x="400" y="272">40 → 0</text>
+  <text class="sc" x="584" y="228">caller gọi notify_user</text>
+  <rect class="bar0" x="584" y="236" width="144" height="14" rx="3"/>
+  <text class="code" x="584" y="272">0, xoá an toàn</text>
+
+  <path class="ln" d="M190,168 L202,168" marker-end="url(#a)"/>
+  <path class="ln" d="M374,168 L386,168" marker-end="url(#a)"/>
+  <path class="ln" d="M558,168 L570,168" marker-end="url(#a)"/>
+
+  <!-- Cách làm sai -->
+  <rect x="20" y="310" width="720" height="40" rx="8" fill="#fef2f2" stroke="#f87171"/>
+  <text class="lg" x="34" y="335">Làm một lần: thêm tham số bắt buộc vào notify_user, cả 40 chỗ gọi vỡ trong cùng một lần deploy.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text>
+  <text class="lg" x="42" y="390">Thêm API mới song song API cũ; thêm hàm là tương thích ngược nên chỉ tăng MINOR.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">2</text>
+  <text class="lg" x="42" y="414">API cũ phát DeprecationWarning (stacklevel=2 trỏ vào chỗ gọi) và chuyển tiếp sang API mới.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">3</text>
+  <text class="lg" x="42" y="438">Chuyển từng caller sang API mới; chứng minh không còn ai gọi trước khi xoá.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">4</text>
+  <text class="lg" x="42" y="462">Xoá API cũ là thay đổi không tương thích, nên chỉ làm ở bản MAJOR.</text>
+</svg>

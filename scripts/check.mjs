@@ -3,6 +3,7 @@
 // Luật lấy từ docs/content-system.md §4. Phát hiện loại lỗi mới → thêm một kiểm tra ở đây.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import vm from "node:vm";
+import { NONE } from "./visual-none.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), "utf8");
@@ -415,6 +416,20 @@ Object.values(problems).forEach((p) => {
   if (Array.isArray(p.hldWhy)) { if (p.hldWhy.length > 5) W_(p.id, "hldWhy", `${p.hldWhy.length} ý > 5`); p.hldWhy.forEach((x, i) => maxS(p.id, `hldWhy[${i}]`, x, 1)); } else maxS(p.id, "hldWhy", p.hldWhy, 4);
   (p.deep || []).forEach((d, i) => d.why && ["bad", "good", "great"].forEach((k) => maxS(p.id, `deep[${i}].why.${k}`, d.why[k], 3)));
 });
+
+// ── Hình (D3020): topic trong lộ trình phải có diagrams hoặc một sim trỏ tới, trừ topic ghi lý do trong scripts/visual-none.mjs ──
+{
+  const simTopics = new Set(BK.sims.flatMap((s) => s.topics));
+  const inRoadmap = new Set((W.ROADMAP || []).flatMap((st) => st.parts.flatMap((p) => p.topics)));
+  inRoadmap.forEach((id) => {
+    const t = topics[id];
+    if (!t) return;
+    const has = (t.diagrams || []).length || simTopics.has(id);
+    if (!has && !NONE[id]) E(id, `${id}.diagrams`, "topic chưa có sơ đồ hay sim: vẽ hình (docs/visual-gaps.md) hoặc ghi lý do trong scripts/visual-none.mjs");
+    if (has && NONE[id]) E(id, id, "topic đã có hình nhưng vẫn nằm trong scripts/visual-none.mjs: xoá khỏi NONE");
+  });
+  Object.keys(NONE).forEach((id) => { if (!topics[id]) at("scripts/visual-none.mjs", id, "id không tồn tại"); });
+}
 
 // ── Kết quả ──
 // Cảnh báo writing-slim không làm thoát 1. Mặc định in số cảnh báo theo file; --slim in từng dòng.

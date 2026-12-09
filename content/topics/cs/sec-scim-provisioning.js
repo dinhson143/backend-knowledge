@@ -14,6 +14,13 @@ BK.topic({
     idea: "App mở SCIM endpoint; IdP gọi nó mỗi khi user hay nhóm đổi, nên app luôn khớp danh bạ của khách.",
     tradeoff: "Phải chịu PATCH, filter, phân trang theo cách từng IdP gọi, và xử lý khoá user thành thu hồi session thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-scim-provisioning-lifecycle.svg",
+      caption: "IdP tìm, tạo, gán nhóm rồi khoá user qua SCIM, và khi nhận `active: false` app phải tự thu hồi session, token của user đó.",
+      source: "https://www.rfc-editor.org/rfc/rfc7644.html",
+    },
+  ],
   sections: [
     {
       title: "Resource và thuộc tính cốt lõi",

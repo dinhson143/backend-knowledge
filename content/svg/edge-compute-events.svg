@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn điểm gắn function trên CloudFront: viewer request chạy ở mọi request trước khi tra cache; cache hit trả luôn qua viewer response; cache miss thì origin request chạy rồi request về origin; origin response chạy khi nhận response từ origin; viewer response chạy trước khi trả cho user</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Viewer event chạy ở mọi request, kể cả cache hit. Origin event chỉ chạy khi cache miss.</text>
+  <rect class="app" x="20" y="90" width="110" height="60" rx="8"/>
+  <text class="hc" x="75" y="117">User</text>
+  <text class="sc" x="75" y="134">GET /sp/42</text>
+  <rect class="grp" x="160" y="42" width="430" height="236" rx="12"/>
+  <text class="hl" x="172" y="62">POP của CloudFront (gần user)</text>
+  <rect class="srv" x="180" y="76" width="170" height="56" rx="8"/>
+  <text class="hc" x="265" y="101">Viewer request</text>
+  <text class="sc" x="265" y="118">CF Functions · L@E</text>
+  <rect class="srv" x="400" y="76" width="170" height="56" rx="8"/>
+  <text class="hc" x="485" y="101">Origin request</text>
+  <text class="sc" x="485" y="118">chỉ Lambda@Edge</text>
+  <rect class="box" x="290" y="150" width="120" height="46" rx="8"/>
+  <text class="hc" x="350" y="170">Cache</text>
+  <text class="sc" x="350" y="187">hit hay miss?</text>
+  <rect class="srv" x="180" y="210" width="170" height="56" rx="8"/>
+  <text class="hc" x="265" y="235">Viewer response</text>
+  <text class="sc" x="265" y="252">CF Functions · L@E</text>
+  <rect class="srv" x="400" y="210" width="170" height="56" rx="8"/>
+  <text class="hc" x="485" y="235">Origin response</text>
+  <text class="sc" x="485" y="252">chỉ Lambda@Edge</text>
+  <rect class="ext" x="626" y="130" width="116" height="60" rx="8"/>
+  <text class="hc" x="684" y="157">Origin</text>
+  <text class="sc" x="684" y="174">region</text>
+  <path class="ln" d="M130,108 L178,104" marker-end="url(#a)"/>
+  <circle class="n" cx="154" cy="94" r="9"/><text class="nt" x="154" y="98">1</text>
+  <path class="ln" d="M265,132 L265,160 L288,168" marker-end="url(#a)"/>
+  <circle class="n" cx="262" cy="148" r="9"/><text class="nt" x="262" y="152">2</text>
+  <path class="ln" d="M410,168 L485,168 L485,134" marker-end="url(#a)"/>
+  <circle class="n" cx="448" cy="158" r="9"/><text class="nt" x="448" y="162">3</text>
+  <path class="ln" d="M570,104 L640,104 L640,128" marker-end="url(#a)"/>
+  <circle class="n" cx="605" cy="92" r="9"/><text class="nt" x="605" y="96">4</text>
+  <path class="ln" d="M640,192 L640,238 L572,238" marker-end="url(#a)"/>
+  <circle class="n" cx="605" cy="252" r="9"/><text class="nt" x="605" y="256">5</text>
+  <path class="ln" d="M398,238 L352,238" marker-end="url(#a)"/>
+  <circle class="n" cx="375" cy="226" r="9"/><text class="nt" x="375" y="230">6</text>
+  <path class="ln dash" d="M180,248 L120,248 L76,152" marker-end="url(#a)"/>
+  <path class="ln dash" d="M330,196 L300,208" marker-end="url(#a)"/>
+  <rect x="255.6" y="193" width="24.9" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="268" y="205">hit</text>
+  <text class="s" x="20" y="300">CloudFront Functions: ECMAScript 5.1, dưới 1 ms, 2 MB bộ nhớ, không đọc body.</text>
+  <text class="s" x="20" y="318">Lambda@Edge: Node.js, Python, tối đa 30 s; cần body, thư viện, nhiều network call.</text>
+  <line x1="20" y1="334" x2="740" y2="334" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="354" r="8"/><text class="nt" x="28" y="358">1</text>
+  <text class="lg" x="42" y="358">Viewer request: mọi request, trước khi tra cache.</text>
+  <circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">2</text>
+  <text class="lg" x="42" y="378">Tra cache; hit thì đi thẳng tới viewer response.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">3</text>
+  <text class="lg" x="42" y="398">Miss: origin request chạy, sửa request về origin.</text>
+  <circle class="n" cx="388" cy="354" r="8"/><text class="nt" x="388" y="358">4</text>
+  <text class="lg" x="402" y="358">Request tới origin ở region (ghi dữ liệu ở đây).</text>
+  <circle class="n" cx="388" cy="374" r="8"/><text class="nt" x="388" y="378">5</text>
+  <text class="lg" x="402" y="378">Origin response chạy khi nhận response từ origin.</text>
+  <circle class="n" cx="388" cy="394" r="8"/><text class="nt" x="388" y="398">6</text>
+  <text class="lg" x="402" y="398">Viewer response chạy trước khi trả cho user.</text>
+</svg>

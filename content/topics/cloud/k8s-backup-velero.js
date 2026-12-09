@@ -14,6 +14,13 @@ BK.topic({
     idea: "Định kỳ chụp cả resource lẫn volume ra bucket ngoài cluster, rồi restore theo namespace khi cần.",
     tradeoff: "Snapshot gắn với nhà cung cấp và region; chuyển sang nơi khác phải chép dữ liệu, chậm và tốn chỗ hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-backup-velero-migration.svg",
+      caption: "Chuyển app sang cluster khác bằng Velero: hai cluster dùng chung bucket, cluster đích đọc ở chế độ ReadOnly, đồng bộ object Backup rồi restore.",
+      source: "https://velero.io/docs/main/migration-case/",
+    },
+  ],
   sections: [
     {
       title: "Velero backup gì, bằng cách nào",

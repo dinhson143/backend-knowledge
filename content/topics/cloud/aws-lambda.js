@@ -14,6 +14,13 @@ BK.topic({
     idea: "Viết function, để nền tảng tạo môi trường theo số request đồng thời và co về 0 khi không có việc.",
     tradeoff: "Đổi lấy cold start, trần thời gian chạy, giới hạn concurrency và retry ngầm phải tự xử lý trùng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/aws-lambda-execution-environment.svg",
+      caption: "Hai môi trường chạy song song cho ba request: môi trường mới qua Init, xong việc thì đóng băng, request sau dùng lại không cần Init, rảnh lâu thì bị shutdown.",
+      source: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời execution environment",

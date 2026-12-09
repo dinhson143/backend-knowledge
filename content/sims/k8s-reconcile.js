@@ -1,7 +1,7 @@
 BK.sim({
   id: "k8s-reconcile",
   title: "Reconcile loop: pod chết thì ai dựng lại?",
-  topics: ["k8s-core"],
+  topics: ["k8s-core", "k8s-operators"],
   scenario: "Deployment `web` khai báo `replicas: 3`, selector `app=web`; Service `web` chọn pod theo cùng label, ba pod chạy trên hai node.",
   context: "Không ai ra lệnh \"tạo lại pod\": mỗi **controller** lặp mãi, so `spec` với trạng thái thật qua **API server** rồi ghi phần lệch trở lại (https://kubernetes.io/docs/concepts/architecture/controller/). Theo dõi chữ dưới API server (pod mong muốn/đang có), dưới từng node và dưới Service (endpoint).",
   h: 380,

@@ -17,6 +17,13 @@ BK.topic({
     idea: "Đặt key mồi cạnh key thật; ai dùng key mồi thì chắc chắn đang có người lục đồ không được phép.",
     tradeoff: "Chỉ bắt kẻ chạm vào mồi, không chặn gì, và mồi phải được bảo trì để trông như thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/honeytoken-detection-lifecycle.svg",
+      caption: "Vòng đời một honeytoken: tạo key mồi kèm memo, đặt cạnh key thật, kẻ dùng key thì log của provider kích hoạt alert chỉ đúng nơi bị lộ.",
+      source: "https://docs.canarytokens.org/guide/aws-keys-token.html",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một honeytoken",

@@ -16,6 +16,13 @@ BK.topic({
     idea: "Gọi hàm với nhiều input, chụp output hiện tại làm đáp án, rồi refactor trong khi các test đó phải xanh.",
     tradeoff: "Test khoá luôn bug đang có, và đỏ mỗi khi bạn cố ý đổi hành vi nên phải duyệt lại đáp án.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-characterization-tests-steps.svg",
+      caption: "Năm bước khoá hành vi hàm legacy shipping_fee, từ kỳ vọng giả bằng 0 tới giá trị thật 22500, kèm cách approval test so file received với file approved.",
+      source: "https://michaelfeathers.silvrback.com/characterization-testing",
+    },
+  ],
   sections: [
     {
       title: "Viết một characterization test",

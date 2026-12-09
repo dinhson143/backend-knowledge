@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bàn cờ với vua trắng e1, tượng trắng e2, xe đen e8, vua đen h8: tượng e2 có 9 nước giả định theo hai đường chéo, nhưng đi thử e2 sang d3 làm cột e mở và xe e8 chiếu vua e1, nên mọi nước của tượng bị loại; trắng vẫn còn nước vua nên ván tiếp tục</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="504" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Tượng e2 bị ghim: có nước giả định nhưng không có nước hợp lệ</text>
+  <rect x="40" y="60" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="70" y="60" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="100" y="60" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="130" y="60" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="160" y="60" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="190" y="60" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="220" y="60" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="250" y="60" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="40" y="90" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="70" y="90" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="100" y="90" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="130" y="90" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="160" y="90" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="190" y="90" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="220" y="90" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="250" y="90" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="40" y="120" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="70" y="120" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="100" y="120" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="130" y="120" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="160" y="120" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="190" y="120" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="220" y="120" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="250" y="120" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="40" y="150" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="70" y="150" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="100" y="150" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="130" y="150" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="160" y="150" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="190" y="150" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="220" y="150" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="250" y="150" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="40" y="180" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="70" y="180" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="100" y="180" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="130" y="180" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="160" y="180" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="190" y="180" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="220" y="180" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="250" y="180" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="40" y="210" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="70" y="210" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="100" y="210" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="130" y="210" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="160" y="210" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="190" y="210" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="220" y="210" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="250" y="210" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="40" y="240" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="70" y="240" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="100" y="240" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="130" y="240" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="160" y="240" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="190" y="240" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="220" y="240" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="250" y="240" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="40" y="270" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="70" y="270" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="100" y="270" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="130" y="270" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="160" y="270" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="190" y="270" width="30" height="30" style="fill:#f1f5f9"/>
+  <rect x="220" y="270" width="30" height="30" style="fill:#cbd5e1"/>
+  <rect x="250" y="270" width="30" height="30" style="fill:#f1f5f9"/>
+  <text class="sc" x="55" y="314">a</text>
+  <text class="sc" x="85" y="314">b</text>
+  <text class="sc" x="115" y="314">c</text>
+  <text class="sc" x="145" y="314">d</text>
+  <text class="sc" x="175" y="314">e</text>
+  <text class="sc" x="205" y="314">f</text>
+  <text class="sc" x="235" y="314">g</text>
+  <text class="sc" x="265" y="314">h</text>
+  <text class="sc" x="32" y="289">1</text>
+  <text class="sc" x="32" y="259">2</text>
+  <text class="sc" x="32" y="229">3</text>
+  <text class="sc" x="32" y="199">4</text>
+  <text class="sc" x="32" y="169">5</text>
+  <text class="sc" x="32" y="139">6</text>
+  <text class="sc" x="32" y="109">7</text>
+  <text class="sc" x="32" y="79">8</text>
+  <path d="M181,87 L181,242" stroke="#d64545" stroke-width="2" fill="none" marker-end="url(#r)"/>
+  <path d="M184,257 L184,272" stroke="#d64545" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/>
+  <circle cx="145" cy="285" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="205" cy="285" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="145" cy="225" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="115" cy="195" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="85" cy="165" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="55" cy="135" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="205" cy="225" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="235" cy="195" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="265" cy="165" r="5" style="fill:#3b7ff5;opacity:.75"/>
+  <circle cx="175" cy="285" r="11" style="fill:#ffffff;stroke:#1f2937;stroke-width:1.4"/>
+  <text class="cell" x="175" y="290" style="font-weight:700;fill:#1f2937">K</text>
+  <circle cx="175" cy="255" r="11" style="fill:#ffffff;stroke:#1f2937;stroke-width:1.4"/>
+  <text class="cell" x="175" y="260" style="font-weight:700;fill:#1f2937">B</text>
+  <circle cx="175" cy="75" r="11" style="fill:#1f2937;stroke:#1f2937;stroke-width:1.4"/>
+  <text class="cell" x="175" y="80" style="font-weight:700;fill:#ffffff">R</text>
+  <circle cx="265" cy="75" r="11" style="fill:#1f2937;stroke:#1f2937;stroke-width:1.4"/>
+  <text class="cell" x="265" y="80" style="font-weight:700;fill:#ffffff">K</text>
+  <circle class="n" cx="133" cy="213" r="9"/><text class="nt" x="133" y="217">3</text>
+  <text class="s" x="40" y="336">K vua · B tượng · R xe</text>
+  <text class="s" x="40" y="390">quân trắng nền trắng, đen nền đen</text>
+  <text class="s" x="40" y="354">chấm xanh: 9 nước giả định của tượng</text>
+  <text class="red" x="40" y="372">đỏ: tia tấn công của xe e8</text>
+  <rect class="grp" x="300" y="40" width="444" height="300" rx="12"/>
+  <circle class="n" cx="318" cy="66" r="9"/><text class="nt" x="318" y="70">1</text>
+  <text class="t" x="334" y="70" style="font-weight:650">Sinh nước giả định</text>
+  <text class="s" x="334" y="88"><tspan class="code">moves()</tspan> của tượng trượt theo bốn chéo: d1, f1, d3, c4, b5, a6,</text>
+  <text class="s" x="334" y="104">f3, g4, h5. Chưa xét vua mình.</text>
+  <circle class="n" cx="318" cy="132" r="9"/><text class="nt" x="318" y="136">2</text>
+  <text class="t" x="334" y="136" style="font-weight:650">Xét ô bị tấn công</text>
+  <text class="s" x="334" y="154"><tspan class="code">in_check(W)</tspan> hỏi mọi quân đen: e1 có trong <tspan class="code">attacks()</tspan> không?</text>
+  <text class="s" x="334" y="170">Xe e8 tấn công dọc cột e, dừng ở ô có quân đầu tiên là e2.</text>
+  <circle class="n" cx="318" cy="198" r="9"/><text class="nt" x="318" y="202">3</text>
+  <text class="t" x="334" y="202" style="font-weight:650">Lọc nước hợp lệ</text>
+  <text class="s" x="334" y="220">Đi thử e2 → d3 trên bàn: cột e mở, tia xe chạm e1, vua bị</text>
+  <text class="s" x="334" y="236">chiếu nên hoàn lại và bỏ nước. Cả 9 nước đều bị bỏ.</text>
+  <circle class="n" cx="318" cy="264" r="9"/><text class="nt" x="318" y="268">4</text>
+  <text class="t" x="334" y="268" style="font-weight:650">Xét trạng thái ván</text>
+  <text class="s" x="334" y="286">Trắng còn nước vua d1, d2, f1, f2 và không bị chiếu:</text>
+  <text class="s" x="334" y="302">ván tiếp tục. Hết nước mà bị chiếu mới là chiếu hết;</text>
+  <text class="s" x="334" y="318">hết nước mà không bị chiếu là hoà pat.</text>
+  <rect class="box" x="300" y="352" width="444" height="26" rx="8"/>
+  <text class="s" x="312" y="370">Một bộ lọc “đi thử rồi xét chiếu” bắt luôn quân bị ghim.</text>
+  <line x1="20" y1="412" x2="740" y2="412" stroke="#e2e8f0"/><circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">1</text><text class="lg" x="42" y="432">Mỗi quân trả ô nó đi được theo hình học, chưa xét vua mình.</text><circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">2</text><text class="lg" x="42" y="452">Ô bị tấn công tính bằng <tspan class="code">attacks()</tspan> của quân đối phương, không bằng nước hợp lệ.</text><circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text><text class="lg" x="42" y="472">Đi thử từng nước, xét vua mình có bị tấn công không, rồi hoàn lại.</text><circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">4</text><text class="lg" x="42" y="492">Đếm nước hợp lệ của bên tới lượt và xét chiếu để ra trạng thái ván.</text>
+</svg>

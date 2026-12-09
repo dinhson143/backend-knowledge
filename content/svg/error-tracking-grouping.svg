@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 471" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ exception tới issue: SDK bắt ZeroDivisionError kèm release shop@1.4.2; before_send xoá PII hoặc bỏ event; server tính fingerprint theo thứ tự fingerprint tự đặt, stack trace, type và value, message; cùng fingerprint thì cộng vào issue cũ, mới thì mở issue New; triage theo release để thấy issue mới và regression</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="469" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Hàng nghìn event cùng fingerprint chỉ là một issue; release cho biết bản nào gây ra và lỗi có quay lại</text>
+  <text class="t" x="20" y="43">không.</text>
+  <rect class="grp" x="16" y="57" width="222" height="260" rx="12"/>
+  <text class="hl" x="28" y="77">Process app</text>
+  <rect class="grp" x="262" y="57" width="482" height="260" rx="12"/>
+  <text class="hl" x="274" y="77">Server error tracking</text>
+  <rect class="app" x="30" y="87" width="194" height="70" rx="8"/>
+  <text class="hc" x="127" y="110">SDK</text>
+  <text class="sc" x="127" y="127">ZeroDivisionError</text>
+  <text class="sc" x="127" y="143">release=shop@1.4.2</text>
+  <rect class="app" x="30" y="217" width="194" height="70" rx="8"/>
+  <text class="hc" x="127" y="240">before_send</text>
+  <text class="sc" x="127" y="257">xoá email, token</text>
+  <text class="sc" x="127" y="273">trả None = bỏ event</text>
+  <rect class="srv" x="278" y="87" width="200" height="86" rx="8"/>
+  <text class="hc" x="378" y="110">Grouping</text>
+  <text class="sc" x="378" y="127">ưu tiên: fingerprint tự đặt</text>
+  <text class="sc" x="378" y="143">→ stack trace → type + value</text>
+  <text class="sc" x="378" y="159">→ message</text>
+  <rect class="box" x="278" y="217" width="200" height="54" rx="8"/>
+  <text class="hc" x="378" y="240">Fingerprint</text>
+  <text class="sc" x="378" y="257">hàm chia ở checkout.py</text>
+  <rect class="srv" x="520" y="87" width="210" height="70" rx="8"/>
+  <text class="hc" x="625" y="110">Issue SHOP-1A2</text>
+  <text class="sc" x="625" y="127">cùng fingerprint: cộng event</text>
+  <text class="sc" x="625" y="143">fingerprint mới: issue New</text>
+  <rect class="ext" x="520" y="217" width="210" height="70" rx="8"/>
+  <text class="hc" x="625" y="240">Release shop@1.4.2</text>
+  <text class="sc" x="625" y="257">issue mới của bản này</text>
+  <text class="sc" x="625" y="273">resolve ở bản sửa · regression</text>
+  <path class="ln" d="M127,157 L127,217" marker-end="url(#a)"/>
+  <path class="ln" d="M224,247 L252,247 L252,117 L276,117" marker-end="url(#a)"/>
+  <path class="ln" d="M378,173 L378,217" marker-end="url(#a)"/>
+  <path class="ln" d="M478,247 L500,247 L500,117 L518,117" marker-end="url(#a)"/>
+  <path class="ln" d="M625,157 L625,217" marker-end="url(#a)"/>
+  <circle class="n" cx="114" cy="187" r="9"/><text class="nt" x="114" y="191">1</text>
+  <circle class="n" cx="239" cy="182" r="9"/><text class="nt" x="239" y="186">2</text>
+  <circle class="n" cx="365" cy="195" r="9"/><text class="nt" x="365" y="199">3</text>
+  <circle class="n" cx="513" cy="182" r="9"/><text class="nt" x="513" y="186">4</text>
+  <circle class="n" cx="638" cy="187" r="9"/><text class="nt" x="638" y="191">5</text>
+  <line x1="20" y1="337" x2="740" y2="337" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="359" r="8"/><text class="nt" x="28" y="363">1</text>
+  <text class="lg" x="42" y="363">SDK bắt lỗi không bắt được, hoặc code gọi capture_exception.</text>
+  <circle class="n" cx="28" cy="379" r="8"/><text class="nt" x="28" y="383">2</text>
+  <text class="lg" x="42" y="383">before_send sửa event hoặc trả None trước khi gửi đi.</text>
+  <circle class="n" cx="28" cy="399" r="8"/><text class="nt" x="28" y="403">3</text>
+  <text class="lg" x="42" y="403">Server lấy fingerprint theo thứ tự ưu tiên của grouping.</text>
+  <circle class="n" cx="28" cy="419" r="8"/><text class="nt" x="28" y="423">4</text>
+  <text class="lg" x="42" y="423">Cùng fingerprint thì vào issue cũ; mới thì mở issue New.</text>
+  <circle class="n" cx="28" cy="439" r="8"/><text class="nt" x="28" y="443">5</text>
+  <text class="lg" x="42" y="443">Xem issue mới theo release; lỗi đã resolve quay lại là regression.</text>
+</svg>

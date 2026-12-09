@@ -17,6 +17,13 @@ BK.topic({
     idea: "Một regex có named group mô tả cả dòng log; dòng không khớp thì `search` trả `None` và bị đếm riêng.",
     tradeoff: "Regex khó đọc khi dài và có thể chạy rất chậm với pattern lặp lồng; cần `VERBOSE` và test.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-regex-log-groups.svg",
+      caption: "Mỗi named group trong pattern bắt một trường của dòng log, và non-greedy <.*?> khớp ngắn nhất thay vì cả chuỗi.",
+      source: "https://docs.python.org/3/library/re.html",
+    },
+  ],
   table: {
     head: ["Hàm", "Trả về", "Dùng khi"],
     rows: [

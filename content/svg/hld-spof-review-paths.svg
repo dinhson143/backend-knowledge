@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Rà SPOF trên HLD theo ba đường: đường request qua TLS certificate, load balancer chỉ bật một AZ, app ba bản và auth service gọi đồng bộ; đường ghi qua primary database Multi-AZ, ID generator trung tâm, queue với consumer duy nhất và cron một instance; phụ thuộc ngoài gồm NAT gateway dùng chung, API bên thứ ba và secret store; hộp đỏ là SPOF hay bị sót vì trông như không phải thành phần chính</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="504" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ba app server và DB Multi-AZ chưa đủ: hộp đỏ là SPOF hay sót trên từng đường.</text>
+  <rect class="grp" x="16" y="48" width="724" height="108" rx="12"/>
+  <text class="hl" x="28" y="68">Đường request</text>
+  <rect class="grp" x="16" y="172" width="724" height="108" rx="12"/>
+  <text class="hl" x="28" y="192">Đường ghi</text>
+  <rect class="grp" x="16" y="296" width="724" height="108" rx="12"/>
+  <text class="hl" x="28" y="316">Phụ thuộc ngoài</text>
+  <rect class="app" x="28" y="82" width="96" height="56" rx="8"/>
+  <text class="hc" x="76" y="114">Client</text>
+  <rect class="bad" x="150" y="82" width="112" height="56" rx="8"/>
+  <text class="hc" x="206" y="106">TLS cert</text>
+  <text class="sc" x="206" y="124">hết hạn</text>
+  <rect class="bad" x="288" y="82" width="124" height="56" rx="8"/>
+  <text class="hc" x="350" y="106">LB</text>
+  <text class="sc" x="350" y="124">chỉ bật 1 AZ</text>
+  <rect class="srv" x="438" y="82" width="130" height="56" rx="8"/>
+  <text class="hc" x="503" y="106">App × 3</text>
+  <text class="sc" x="503" y="124">stateless</text>
+  <rect class="bad" x="600" y="82" width="128" height="56" rx="8"/>
+  <text class="hc" x="664" y="106">Auth service</text>
+  <text class="sc" x="664" y="124">gọi sync</text>
+  <rect class="bad" x="28" y="206" width="96" height="56" rx="8"/>
+  <text class="hc" x="76" y="230">Cron</text>
+  <text class="sc" x="76" y="248">1 instance</text>
+  <rect class="bad" x="150" y="206" width="112" height="56" rx="8"/>
+  <text class="hc" x="206" y="230">Consumer</text>
+  <text class="sc" x="206" y="248">chỉ một bản</text>
+  <rect class="box" x="288" y="206" width="124" height="56" rx="8"/>
+  <text class="hc" x="350" y="238">Queue</text>
+  <rect class="srv" x="438" y="206" width="130" height="56" rx="8"/>
+  <text class="hc" x="503" y="230">Primary DB</text>
+  <text class="sc" x="503" y="248">Multi-AZ</text>
+  <rect class="bad" x="600" y="206" width="128" height="56" rx="8"/>
+  <text class="hc" x="664" y="230">ID generator</text>
+  <text class="sc" x="664" y="248">trung tâm</text>
+  <rect class="bad" x="288" y="330" width="124" height="56" rx="8"/>
+  <text class="hc" x="350" y="354">Secret store</text>
+  <text class="sc" x="350" y="372">đọc lúc khởi động</text>
+  <rect class="bad" x="438" y="330" width="130" height="56" rx="8"/>
+  <text class="hc" x="503" y="354">Control plane</text>
+  <text class="sc" x="503" y="372">tạo máy mới</text>
+  <rect class="bad" x="600" y="330" width="128" height="56" rx="8"/>
+  <text class="hc" x="664" y="354">NAT gateway</text>
+  <text class="sc" x="664" y="372">1 cái cho mọi AZ</text>
+  <rect class="ext" x="150" y="330" width="112" height="56" rx="8"/>
+  <text class="hc" x="206" y="354">PSP, email</text>
+  <text class="sc" x="206" y="372">API bên thứ ba</text>
+  <path class="ln" d="M124,110 L148,110" marker-end="url(#a)"/>
+  <path class="ln" d="M262,110 L286,110" marker-end="url(#a)"/>
+  <path class="ln" d="M412,110 L436,110" marker-end="url(#a)"/>
+  <path class="ln" d="M568,110 L598,110" marker-end="url(#a)"/>
+  <path class="ln" d="M503,138 L503,204" marker-end="url(#a)"/>
+  <path class="ln dash" d="M288,234 L264,234" marker-end="url(#a)"/>
+  <circle class="n" cx="150" cy="64" r="9"/>
+  <text class="nt" x="150" y="68">1</text>
+  <circle class="n" cx="120" cy="188" r="9"/>
+  <text class="nt" x="120" y="192">2</text>
+  <circle class="n" cx="160" cy="312" r="9"/>
+  <text class="nt" x="160" y="316">3</text>
+  <line x1="20" y1="426" x2="740" y2="426" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/>
+  <text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Đường request: cert, LB, auth gọi sync chết là cả API chết.</text>
+  <circle class="n" cx="28" cy="466" r="8"/>
+  <text class="nt" x="28" y="470">2</text>
+  <text class="lg" x="42" y="470">Đường ghi: primary, ID trung tâm, cron và consumer một bản.</text>
+  <circle class="n" cx="28" cy="486" r="8"/>
+  <text class="nt" x="28" y="490">3</text>
+  <text class="lg" x="42" y="490">Phụ thuộc ngoài: NAT, secret store, API ngoài, control plane.</text>
+</svg>

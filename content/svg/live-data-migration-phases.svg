@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chuyển kho khi hệ thống vẫn chạy: mở CDC và ghi điểm bắt đầu trước, backfill copy theo lô, áp CDC tới khi lag gần 0, kiểm khớp từng dòng theo primary key, mirror một phần query sang đích, cutover chuyển đọc ghi sang đích và mở replication ngược, cuối cùng dọn luồng ngược và xoá nguồn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">App vẫn đọc ghi nguồn tới bước 6. Mỗi bước rollback được bằng cách quay về nguồn.</text>
+  <rect class="app" x="20" y="60" width="120" height="60" rx="8"/>
+  <text class="hc" x="80" y="87">App</text>
+  <text class="sc" x="80" y="104">đọc + ghi</text>
+  <rect class="srv" x="220" y="60" width="150" height="60" rx="8"/>
+  <text class="hc" x="295" y="87">Kho nguồn</text>
+  <text class="sc" x="295" y="104">transaction log</text>
+  <rect class="ext" x="560" y="60" width="180" height="60" rx="8"/>
+  <text class="hc" x="650" y="87">Kho đích</text>
+  <text class="sc" x="650" y="104">chỉ một nguồn ghi</text>
+  <path class="ln" d="M140,90 L218,90" marker-end="url(#a)"/>
+  <path class="ln" d="M370,74 L558,74" marker-end="url(#a)"/>
+  <rect x="410.6" y="56" width="106.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="464" y="68">backfill theo lô</text>
+  <circle class="n" cx="400" cy="74" r="9"/><text class="nt" x="400" y="78">2</text>
+  <path class="ln dash" d="M370,100 L558,100" marker-end="url(#a)"/>
+  <rect x="404.3" y="104" width="119.4" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="464" y="116">CDC từ điểm đã ghi</text>
+  <circle class="n" cx="400" cy="100" r="9"/><text class="nt" x="400" y="104">3</text>
+  <circle class="n" cx="190" cy="140" r="9"/><text class="nt" x="190" y="144">1</text>
+  <text class="s" x="204" y="144">ghi điểm CDC trước khi copy</text>
+  <rect class="box" x="410" y="132" width="120" height="34" rx="8"/>
+  <text class="sc" x="470" y="154">so từng dòng</text>
+  <circle class="n" cx="424" cy="149" r="9"/><text class="nt" x="424" y="153">4</text>
+  <path class="ln dash" d="M410,149 L372,118"/>
+  <path class="ln dash" d="M530,149 L558,120"/>
+  <path class="ln dash" d="M80,120 L80,196 L650,196 L650,122" marker-end="url(#a)"/>
+  <circle class="n" cx="365" cy="196" r="9"/><text class="nt" x="365" y="200">5</text>
+  <rect x="393.1" y="178" width="213.9" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="500" y="190">mirror một phần query, bỏ kết quả</text>
+  <path class="lnr" d="M140,104 L160,104 L160,240 L700,240 L700,122" marker-end="url(#ar)"/>
+  <circle class="n" cx="430" cy="240" r="9"/><text class="nt" x="430" y="244">6</text>
+  <rect x="475.1" y="222" width="169.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="560" y="234">cutover: đọc ghi sang đích</text>
+  <path class="ln dash" d="M600,122 L600,268 L355,268 L355,124" marker-end="url(#a)"/>
+  <rect x="365.1" y="250" width="169.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="450" y="262">replication ngược về nguồn</text>
+  <circle class="n" cx="40" cy="292" r="9"/><text class="nt" x="40" y="296">7</text>
+  <text class="lg" x="56" y="296">Dọn: hết thời gian theo dõi mới tắt luồng ngược và xoá nguồn.</text>
+  <text class="s" x="20" y="322">Áp CDC phải idempotent: backfill có thể đã chép bản mới hơn bản trong log.</text>
+  <line x1="20" y1="338" x2="740" y2="338" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="358" r="8"/><text class="nt" x="28" y="362">1</text>
+  <text class="lg" x="42" y="362">Mở CDC trước, ghi điểm bắt đầu trong log nguồn.</text>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">2</text>
+  <text class="lg" x="42" y="382">Backfill dữ liệu có sẵn; app chưa đổi gì.</text>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">3</text>
+  <text class="lg" x="42" y="402">Phát lại thay đổi tới khi lag gần 0.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">4</text>
+  <text class="lg" x="42" y="422">Kiểm khớp theo primary key, sửa phần lệch.</text>
+  <circle class="n" cx="388" cy="358" r="8"/><text class="nt" x="388" y="362">5</text>
+  <text class="lg" x="402" y="362">Mirror traffic: đo đích dưới tải thật.</text>
+  <circle class="n" cx="388" cy="378" r="8"/><text class="nt" x="388" y="382">6</text>
+  <text class="lg" x="402" y="382">Cutover, mở replication ngược để rollback.</text>
+  <circle class="n" cx="388" cy="398" r="8"/><text class="nt" x="388" y="402">7</text>
+  <text class="lg" x="402" y="402">Dọn dẹp sau thời gian theo dõi.</text>
+</svg>

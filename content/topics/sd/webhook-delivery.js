@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi event bền trước, giao qua queue riêng từng endpoint, ký mỗi lần, retry có backoff, bên nhận dedup theo id.",
     tradeoff: "Phải vận hành lịch retry, quản lý secret và cho khách xem, gửi lại event; thứ tự không được đảm bảo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/webhook-delivery-pipeline.svg",
+      caption: "Event `evt_123` đi từ outbox vào queue riêng của từng endpoint, được ký rồi POST; endpoint B chết thì chỉ queue của B dồn và chờ lịch retry, khớp năm bước giao event.",
+      source: "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+    },
+  ],
   table: {
     head: ["Phản hồi của endpoint", "Bên gửi làm gì"],
     rows: [

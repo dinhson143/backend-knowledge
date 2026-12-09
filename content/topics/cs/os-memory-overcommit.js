@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hiểu kernel chỉ ghi sổ lúc cấp phát và đòi RAM lúc chạm trang, rồi chọn chế độ overcommit hợp với tải.",
     tradeoff: "Cấm overcommit thì lỗi hiện sớm qua NULL, nhưng tốn bộ nhớ đặt trước và `fork` dễ hỏng hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-memory-overcommit-oom.svg",
+      caption: "Cấp phát chỉ ghi sổ Committed_AS, RAM thật cấp khi chạm trang, và khi RAM cùng swap cạn thì OOM killer giết process điểm cao nhất.",
+      source: "https://docs.kernel.org/mm/overcommit-accounting.html",
+    },
+  ],
   table: {
     head: ["`vm.overcommit_memory`", "Kernel làm gì khi xin bộ nhớ", "Hợp với"],
     rows: [

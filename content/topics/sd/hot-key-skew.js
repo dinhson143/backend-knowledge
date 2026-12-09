@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tìm đúng key nóng, xem nó nóng vì đọc hay vì ghi, rồi rải tải của riêng key đó.",
     tradeoff: "Bản sao đọc làm dữ liệu cũ đi vài giây; tách key ghi bắt mỗi lần đọc phải gộp nhiều key.",
   },
+  diagrams: [
+    {
+      src: "content/svg/hot-key-skew-fixes.svg",
+      caption: "Một key nóng làm một shard throttle; đọc nóng chữa bằng local cache trên app, ghi nóng chữa bằng salting key ra nhiều partition.",
+      source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html",
+    },
+  ],
   table: {
     head: ["Loại skew", "Dấu hiệu", "Cách chữa chính"],
     rows: [

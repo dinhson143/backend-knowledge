@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi theo tầng: có được xếp lịch không, image có kéo được không, process có tự chết không và vì sao.",
     tradeoff: "Quy trình cố định chậm hơn trực giác ở ca dễ, nhưng ca khó không bỏ sót nhóm nguyên nhân nào.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-troubleshooting-pod-states.svg",
+      caption: "Năm bước chẩn đoán pod theo thứ tự, và bước nào thường tìm ra lý do cho từng trạng thái Pending, Waiting, CrashLoopBackOff, không Ready.",
+      source: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+    },
+  ],
   sections: [
     {
       title: "Chẩn đoán pod theo bước",

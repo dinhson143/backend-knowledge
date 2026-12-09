@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dùng **ACME**: client tự chứng minh quyền domain, lấy chứng chỉ ngắn hạn và tự gia hạn trước hạn.",
     tradeoff: "Hạn càng ngắn càng phải tự động hoá trọn vẹn và cảnh báo khi gia hạn thất bại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-pki-certificates-acme-http01.svg",
+      caption: "ACME client đặt order, chứng minh quyền domain bằng token HTTP-01 mà CA tự gọi tới kiểm, gửi CSR rồi tải chuỗi chứng chỉ và tự gia hạn.",
+      source: "https://www.rfc-editor.org/rfc/rfc8555",
+    },
+  ],
   table: {
     head: ["Trường X.509", "Chứa gì", "Client dùng để"],
     rows: [

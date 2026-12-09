@@ -14,6 +14,13 @@ BK.topic({
     idea: "App là PID 1, bắt `SIGTERM`, báo không sẵn sàng, drain có deadline, đóng tài nguyên, thoát mã 0.",
     tradeoff: "Grace dài thì deploy chậm, ngắn thì việc dài bị cắt; vẫn cần idempotency và retry.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-signals-shutdown-timeline.svg",
+      caption: "App là PID 1 nhận `SIGTERM` sau preStop rồi drain và thoát trước khi hết grace, còn shell form nuốt signal nên bị `SIGKILL` ở giây 30.",
+      source: "https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/",
+    },
+  ],
   table: {
     head: ["Signal", "Số (x86/ARM)", "Mặc định", "Gặp khi nào"],
     rows: [
@@ -70,6 +77,32 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Pod dừng gọn trong grace period",
+      flow: true,
+      points: [
+        {
+          t: "**Xoá pod**: kubelet chạy `preStop`, còn endpoint bị rút song song.",
+          why: "Rút endpoint và dừng container chạy song song, nên vài giây đầu vẫn có request tới (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). `preStop` sleep vài giây là cách hay dùng để chờ LB cập nhật.",
+        },
+        {
+          t: "**`preStop` xong** thì kubelet gửi `SIGTERM` tới PID 1; handler chỉ đặt cờ.",
+          why: "Handler có thể ngắt giữa `malloc`, nên chỉ được gọi hàm async-signal-safe (https://man7.org/linux/man-pages/man7/signal-safety.7.html). Đặt cờ rồi để vòng chính làm phần còn lại là an toàn nhất.",
+        },
+        {
+          t: "**App ngừng nhận việc mới**, báo chưa sẵn sàng, chờ việc dở với deadline nhỏ hơn grace.",
+          why: "Không có deadline thì một request treo giữ pod tới `SIGKILL`, và bước đóng tài nguyên không kịp chạy. Message dở sẽ được giao lại, nên handler phải idempotent.",
+        },
+        {
+          t: "**Đóng tài nguyên** — DB pool, producer, log buffer — rồi thoát mã 0.",
+          why: "Bỏ bước này thì mất log và message còn trong buffer. Thoát sớm hơn grace thì kubelet không phải chờ hết 30 giây.",
+        },
+        {
+          t: "**Hết grace** mà còn chạy thì `SIGKILL`; process chết ngay, mã thoát 137.",
+          why: "Grace mặc định 30 giây tính cả thời gian `preStop` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). `SIGKILL` không bắt được; mã 137 là 128 + 9. Shell form làm shell thành PID 1, không chuyển `SIGTERM`, nên luôn rơi vào nhánh này.",
+        },
+      ],
+    },
     {
       title: "Python: dừng gọn một worker asyncio",
       code: {

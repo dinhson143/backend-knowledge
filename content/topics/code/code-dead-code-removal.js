@@ -17,6 +17,13 @@ BK.topic({
     idea: "Đếm số lần gọi thật, đánh dấu deprecated kèm hạn, chuyển caller, rồi xoá trong một commit riêng.",
     tradeoff: "Tốn công đo và chờ đủ chu kỳ; xoá vội thì vỡ một job ít khi chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-dead-code-removal-steps.svg",
+      caption: "Sáu bước xoá `price_v1`: ba bước đầu gom bằng chứng và đánh dấu deprecated có hạn, ba bước sau ép caller chuyển, chặn caller mới trong CI rồi xoá trong commit riêng.",
+      source: "https://abseil.io/resources/swe-book/html/ch15.html",
+    },
+  ],
   table: {
     head: ["Tín hiệu", "Tìm được", "Bỏ sót"],
     rows: [

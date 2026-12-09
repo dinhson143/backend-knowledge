@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi request kiểm ba tầng quyền (object, field, function), chỉ nhận field cho phép và giới hạn mọi tài nguyên tốn kém.",
     tradeoff: "Allowlist field và kiểm quyền từng endpoint làm thêm code và dễ lệch khi thêm field mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-api-top10-three-checks.svg",
+      caption: "Request sửa đơn đi qua ba tầng kiểm quyền theo function, object và property, mỗi tầng chặn một rủi ro trong OWASP API Top 10.",
+      source: "https://api-security.owasp.org/editions/2023/en/0x11-t10",
+    },
+  ],
   table: {
     head: ["Rủi ro (API 2023)", "Biểu hiện", "Chặn chính"],
     rows: [
@@ -60,6 +67,28 @@ BK.topic({
     "**Inventory là việc của pipeline**: sinh OpenAPI từ code, so với traffic thực để tìm endpoint không có trong tài liệu.",
   ],
   sections: [
+    {
+      title: "Ba tầng quyền cho một request",
+      flow: true,
+      points: [
+        {
+          t: "**Tầng function**: user có được gọi hành động này không.",
+          why: "Chống BFLA: một module phân quyền chung, mặc định từ chối; đường dẫn không phải ranh giới quyền (https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/).",
+        },
+        {
+          t: "**Tầng object**: object này có thuộc người gọi không.",
+          why: "Chống BOLA, rủi ro số 1 của API (https://api-security.owasp.org/editions/2023/en/0x11-t10). Không có quyền và không tồn tại trả cùng mã, thường 404, để không lộ id có thật.",
+        },
+        {
+          t: "**Tầng property**: chỉ nhận field trong allowlist.",
+          why: "Chống mass assignment: DTO chỉ có field người dùng được sửa, không bind input thẳng vào model (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Response qua serializer allowlist**, không trả thẳng model ORM.",
+          why: "Trả nguyên model làm cột mới thêm vào bảng tự lộ ra ngoài. Đây là nửa còn lại của API3.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: chặn mass assignment và lộ field (Python)",
       code: {

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Năm lớp kiểm dữ liệu tiền: client form, biên server parse_money, constructor Money giữ invariant, lõi charge tin kiểu Money, constraint của database; bốn payload ví dụ cho thấy mỗi payload dừng ở lớp nào: 10.50 USD tới charge, -1 bị Money từ chối, abc và thiếu amount bị parse_money từ chối, đều trả 400</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .ok { stroke: #14a37f; stroke-width: 3; fill: none; }
+      .skip { stroke: #94a3b8; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+      .stop { fill: #dc2626; }
+      .end { fill: #14a37f; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Kiểm một lần ở biên, đổi thành kiểu có invariant, rồi lõi tin kiểu đó.</text>
+
+  <!-- Năm lớp -->
+  <rect class="app" x="20" y="44" width="136" height="100" rx="8"/>
+  <text class="hc" x="88" y="70">Client (form)</text>
+  <text class="sc" x="88" y="92">định dạng,</text>
+  <text class="sc" x="88" y="108">báo nhanh</text>
+  <text class="sc" x="88" y="130">vượt qua được</text>
+
+  <rect class="srv" x="166" y="44" width="136" height="100" rx="8"/>
+  <text class="hc" x="234" y="70">Biên server</text>
+  <text class="code" x="234" y="92" style="text-anchor:middle">parse_money(raw)</text>
+  <text class="sc" x="234" y="110">giới hạn kích thước,</text>
+  <text class="sc" x="234" y="126">kiểu, định dạng</text>
+
+  <rect class="srv" x="312" y="44" width="136" height="100" rx="8"/>
+  <text class="hc" x="380" y="70">Kiểu miền Money</text>
+  <text class="code" x="380" y="92" style="text-anchor:middle">__post_init__</text>
+  <text class="sc" x="380" y="110">amount &gt;= 0,</text>
+  <text class="sc" x="380" y="126">currency: VND, USD</text>
+
+  <rect class="box" x="458" y="44" width="136" height="100" rx="8"/>
+  <text class="hc" x="526" y="70">Lõi</text>
+  <text class="code" x="526" y="92" style="text-anchor:middle">charge(m: Money)</text>
+  <text class="sc" x="526" y="110">tin kiểu,</text>
+  <text class="sc" x="526" y="126">không kiểm lại</text>
+
+  <rect class="ext" x="604" y="44" width="136" height="100" rx="8"/>
+  <text class="hc" x="672" y="70">Database</text>
+  <text class="sc" x="672" y="92">NOT NULL, CHECK,</text>
+  <text class="sc" x="672" y="108">UNIQUE, foreign key</text>
+  <text class="sc" x="672" y="130">lưới cuối cùng</text>
+
+  <path class="ln" d="M156,94 L164,94" marker-end="url(#a)"/>
+  <path class="ln" d="M302,94 L310,94" marker-end="url(#a)"/>
+  <path class="ln" d="M448,94 L456,94" marker-end="url(#a)"/>
+  <path class="ln" d="M594,94 L602,94" marker-end="url(#a)"/>
+  <circle class="n" cx="32" cy="44" r="9"/><text class="nt" x="32" y="48">1</text>
+  <circle class="n" cx="178" cy="44" r="9"/><text class="nt" x="178" y="48">2</text>
+  <circle class="n" cx="324" cy="44" r="9"/><text class="nt" x="324" y="48">3</text>
+  <circle class="n" cx="470" cy="44" r="9"/><text class="nt" x="470" y="48">4</text>
+  <circle class="n" cx="616" cy="44" r="9"/><text class="nt" x="616" y="48">5</text>
+
+  <!-- Cột dọc mờ -->
+  <path d="M88,150 L88,380 M234,150 L234,380 M380,150 L380,380 M526,150 L526,380 M672,150 L672,380" stroke="#eef2f6" stroke-width="1"/>
+
+  <text class="hl" x="20" y="176">Bốn payload đi tới đâu</text>
+
+  <!-- A: hợp lệ -->
+  <text class="code" x="20" y="204">{"amount": "10.50", "currency": "USD"}</text>
+  <path class="ok" d="M88,220 L518,220" marker-end="url(#g)"/>
+  <circle class="end" cx="526" cy="220" r="6"/>
+  <text class="code" x="540" y="224" style="fill:#0f7a5f">charge 10.50 USD</text>
+
+  <!-- B: âm tiền -->
+  <text class="code" x="20" y="256">{"amount": "-1", "currency": "USD"}</text>
+  <path class="skip" d="M88,272 L232,272"/>
+  <text class="sc" x="160" y="290">gọi thẳng API</text>
+  <path class="ok" d="M234,272 L374,272"/>
+  <circle class="stop" cx="380" cy="272" r="6"/>
+  <text class="code" x="394" y="276" style="fill:#b91c1c">400: amount must be &gt;= 0</text>
+
+  <!-- C: không phải số -->
+  <text class="code" x="20" y="316">{"amount": "abc"}</text>
+  <path class="skip" d="M88,332 L228,332"/>
+  <circle class="stop" cx="234" cy="332" r="6"/>
+  <text class="code" x="248" y="336" style="fill:#b91c1c">InvalidOperation → 400: invalid amount</text>
+
+  <!-- D: thiếu amount -->
+  <text class="code" x="20" y="362">{"currency": "VND"}</text>
+  <path class="skip" d="M88,376 L228,376"/>
+  <circle class="stop" cx="234" cy="376" r="6"/>
+  <text class="code" x="248" y="380" style="fill:#b91c1c">KeyError → 400: invalid amount</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="402" x2="740" y2="402" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">1</text>
+  <text class="lg" x="42" y="428">Client kiểm định dạng chỉ để báo nhanh; gọi thẳng API là bỏ qua được lớp này.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">2</text>
+  <text class="lg" x="42" y="450">Biên server giới hạn kích thước rồi parse: thiếu key hay "abc" thành ValueError, handler trả 400.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">Money.__post_init__ giữ invariant: amount &gt;= 0 và currency nằm trong allowlist.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">4</text>
+  <text class="lg" x="42" y="494">Lõi nhận Money nên không kiểm lại: object sai không tạo ra được.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">5</text>
+  <text class="lg" x="42" y="516">Constraint của database là lưới cuối, bắt lỗi khi code phía trên có bug.</text>
+</svg>

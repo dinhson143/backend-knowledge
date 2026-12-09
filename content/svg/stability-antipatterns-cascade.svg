@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lỗi lan dây chuyền ngược từ một integration point: Payment API phản hồi chậm thay vì lỗi; thread của order service chờ không hạn nên pool cạn; front-end 100 thread dồn vào back-end chỉ chịu 10 request đồng thời nên cũng kẹt; health check nông vẫn xanh nên load balancer tiếp tục gửi người dùng vào; chữ xanh là cách phòng ở từng tầng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="338" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Request đi từ trái sang phải; lỗi lan ngược lại. Chữ xanh: cách chặn ở mỗi tầng.</text>
+  <rect class="box" x="20" y="64" width="100" height="110" rx="8"/>
+  <text class="hc" x="70" y="115">Người dùng</text>
+  <text class="sc" x="70" y="133">qua LB</text>
+  <rect class="app" x="150" y="64" width="186" height="110" rx="8"/>
+  <text class="hc" x="243" y="99">Front-end</text>
+  <text class="sc" x="243" y="117">100 thread</text>
+  <text class="sc" x="243" y="133">health check nông</text>
+  <text class="sc" x="243" y="149">vẫn xanh</text>
+  <rect class="app" x="366" y="64" width="186" height="110" rx="8"/>
+  <text class="hc" x="459" y="99">Order service</text>
+  <text class="sc" x="459" y="117">chịu 10 request</text>
+  <text class="sc" x="459" y="133">đồng thời</text>
+  <text class="sc" x="459" y="149">thread chờ không hạn</text>
+  <rect class="bad" x="582" y="64" width="158" height="110" rx="8"/>
+  <text class="hc" x="661" y="107">Payment API</text>
+  <text class="sc" x="661" y="125">integration point</text>
+  <text class="sc" x="661" y="141">chậm, không lỗi hẳn</text>
+  <path class="ln" d="M120,91 L148,91" marker-end="url(#a)"/>
+  <path class="ln" d="M336,91 L364,91" marker-end="url(#a)"/>
+  <path class="ln" d="M552,91 L580,91" marker-end="url(#a)"/>
+  <path class="ln dash red" d="M582,147 L554,147" marker-end="url(#ar)"/>
+  <circle class="nb" cx="567" cy="133" r="9"/>
+  <text class="nt" x="567" y="137">2</text>
+  <path class="ln dash red" d="M366,147 L338,147" marker-end="url(#ar)"/>
+  <circle class="nb" cx="351" cy="133" r="9"/>
+  <text class="nt" x="351" y="137">3</text>
+  <path class="ln dash red" d="M150,147 L122,147" marker-end="url(#ar)"/>
+  <circle class="nb" cx="135" cy="133" r="9"/>
+  <text class="nt" x="135" y="137">4</text>
+  <circle class="nb" cx="598" cy="80" r="9"/>
+  <text class="nt" x="598" y="84">1</text>
+  <text class="lgg" x="661" y="198" style="text-anchor:middle">timeout cả cuộc gọi</text>
+  <text class="lgg" x="661" y="216" style="text-anchor:middle">fail fast</text>
+  <text class="lgg" x="459" y="198" style="text-anchor:middle">circuit breaker</text>
+  <text class="lgg" x="459" y="216" style="text-anchor:middle">bulkhead: pool riêng mỗi đích</text>
+  <text class="lgg" x="243" y="198" style="text-anchor:middle">giới hạn theo tầng sau</text>
+  <text class="lgg" x="243" y="216" style="text-anchor:middle">backpressure, load shedding</text>
+  <line x1="20" y1="240" x2="740" y2="240" stroke="#e2e8f0"/>
+  <circle class="nb" cx="28" cy="260" r="8"/>
+  <text class="nt" x="28" y="264">1</text>
+  <text class="lr" x="42" y="264">Payment API trả lời chậm: giữ thread lâu hơn cả khi lỗi hẳn.</text>
+  <circle class="nb" cx="28" cy="280" r="8"/>
+  <text class="nt" x="28" y="284">2</text>
+  <text class="lr" x="42" y="284">Order service chờ không timeout: mọi thread kẹt, pool cạn.</text>
+  <circle class="nb" cx="28" cy="300" r="8"/>
+  <text class="nt" x="28" y="304">3</text>
+  <text class="lr" x="42" y="304">Front-end 100 thread dồn vào tầng chỉ chịu 10: kẹt theo.</text>
+  <circle class="nb" cx="28" cy="320" r="8"/>
+  <text class="nt" x="28" y="324">4</text>
+  <text class="lr" x="42" y="324">Health check nông vẫn xanh nên LB vẫn gửi người dùng vào.</text>
+</svg>

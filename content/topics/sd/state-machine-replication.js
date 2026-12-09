@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách làm hai việc: thống nhất thứ tự lệnh trong một log, rồi mỗi replica tự áp log đó lên state machine.",
     tradeoff: "Mọi lệnh ghi đi qua một điểm sắp thứ tự; lệnh phải deterministic, và log phải dọn bằng snapshot.",
   },
+  diagrams: [
+    {
+      src: "content/svg/state-machine-replication-log.svg",
+      caption: "Ba replica áp cùng log theo cùng thứ tự nên ra cùng trạng thái; leader dedup lệnh theo client id và số thứ tự.",
+      source: "https://raft.github.io/raft.pdf",
+    },
+  ],
   table: {
     head: ["Thành phần", "Làm gì", "Ai cung cấp"],
     rows: [

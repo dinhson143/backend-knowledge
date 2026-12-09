@@ -18,6 +18,13 @@ BK.topic({
     idea: "Dùng harness như JMH: warmup, fork process mới, trả kết quả về để harness tiêu thụ.",
     tradeoff: "Chạy lâu hơn nhiều, và vẫn chỉ đo đoạn nhỏ, không thay profile trên tải thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-microbenchmark-jmh-run.svg",
+      caption: "Một lần chạy JMH mặc định với 5 fork, warmup và lần đo trong mỗi fork, kèm ví dụ kết quả không dùng bị JIT xoá nên đo ra dưới 1 ns.",
+      source: "https://github.com/openjdk/jmh",
+    },
+  ],
   table: {
     head: ["Bẫy", "Triệu chứng", "Cách chặn"],
     rows: [

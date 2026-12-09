@@ -14,6 +14,13 @@ BK.topic({
     idea: "Màu của một đỉnh ép màu mọi láng giềng, nên chỉ cần chọn màu cho một đỉnh mỗi thành phần.",
     tradeoff: "Chỉ trả lời có hay không với hai nhóm; ba nhóm trở lên không dùng được khuôn này.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-bipartite-bfs-coloring.svg",
+      caption: "BFS tô màu từng thành phần: 0-1 tô được, còn tam giác 2-3-4 có cạnh 3-4 hai đầu cùng màu nên graph không bipartite.",
+      source: "https://cp-algorithms.com/graph/bipartite-check.html",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Đỉnh và cạnh", "Khuôn"],
     rows: [

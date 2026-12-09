@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bảng là danh sách file do metadata quyết định; commit là đổi một con trỏ, nên reader thấy cả phiên bản hoặc không thấy gì.",
     tradeoff: "Phải chạy bảo trì: gộp file nhỏ, xoá snapshot cũ và file mồ côi, nếu không metadata và chi phí đọc phình dần.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-lakehouse-iceberg-commit.svg",
+      caption: "Một commit Iceberg ghi data file, manifest, manifest list và metadata file mới, rồi catalog đổi nguyên tử con trỏ từ v2 sang v3 nên reader không bao giờ thấy commit dở.",
+      source: "https://iceberg.apache.org/spec/",
+    },
+  ],
   sections: [
     {
       title: "Lake, warehouse và lakehouse",

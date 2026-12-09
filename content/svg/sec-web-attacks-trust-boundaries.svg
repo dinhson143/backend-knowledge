@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn lỗ hổng nằm ở bốn ranh giới tin cậy của một app: IDOR khi đọc object chỉ theo id mà không kiểm chủ sở hữu, XSS khi dữ liệu người dùng được ghi ra trang mà không encode theo ngữ cảnh, SSRF khi server gọi URL do người dùng đưa tới metadata 169.254.169.254 hay mạng nội bộ, deserialization khi pickle.loads dữ liệu từ ngoài; mỗi chỗ có một cách chặn chính</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Bốn lỗ hổng, bốn ranh giới: kiểm dữ liệu từ ngoài ở đúng chỗ</text>
+  <rect class="ext" x="16" y="150" width="130" height="80" rx="8"/>
+  <text class="cb" x="81" y="186">Trình duyệt</text>
+  <text class="sc" x="81" y="202">người dùng</text>
+  <rect class="grp" x="200" y="60" width="300" height="260" rx="12"/>
+  <text class="hl" x="212" y="80">App server</text>
+  <rect class="srv" x="220" y="96" width="260" height="50" rx="8"/>
+  <text class="cb" x="350" y="125">GET /orders/124</text>
+  <rect class="srv" x="220" y="166" width="260" height="50" rx="8"/>
+  <text class="cb" x="350" y="195">Render trang có comment</text>
+  <rect class="srv" x="220" y="236" width="260" height="64" rx="8"/>
+  <text class="cb" x="350" y="264">Tải ảnh từ URL người dùng</text>
+  <text class="sc" x="350" y="280">+ đọc payload pickle</text>
+  <rect class="box" x="580" y="96" width="164" height="50" rx="8"/>
+  <text class="cb" x="662" y="125">DB đơn hàng</text>
+  <rect class="red" x="580" y="236" width="164" height="64" rx="8"/>
+  <text class="cb" x="662" y="264">169.254.169.254</text>
+  <text class="sc" x="662" y="280">mạng nội bộ</text>
+  <path class="ln" d="M146,170 L220,121" marker-end="url(#a)"/>
+  <path class="lr" d="M220,191 L146,191" marker-end="url(#r)"/>
+  <circle class="n" cx="183" cy="205" r="9"/><text class="nt" x="183" y="209">2</text>
+  <path class="lr" d="M480,121 L580,121" marker-end="url(#r)"/>
+  <circle class="n" cx="530" cy="107" r="9"/><text class="nt" x="530" y="111">1</text>
+  <path class="lr" d="M480,268 L580,268" marker-end="url(#r)"/>
+  <circle class="n" cx="530" cy="254" r="9"/><text class="nt" x="530" y="258">3</text>
+  <circle class="n" cx="208" cy="290" r="9"/><text class="nt" x="208" y="294">4</text>
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
+  <text class="lg" x="42" y="366">IDOR: đọc đơn chỉ theo id. Chặn: WHERE id = ? AND user_id = ?, kiểm quyền mỗi object.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">2</text>
+  <text class="lg" x="42" y="386">XSS: comment thành script trong trang. Chặn: encode theo ngữ cảnh; CSP chỉ là lớp phụ.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">3</text>
+  <text class="lg" x="42" y="406">SSRF: server gọi URL tới metadata, mạng nội bộ. Chặn: allowlist, kiểm IP sau khi resolve.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">4</text>
+  <text class="lg" x="42" y="426">Deserialization: pickle.loads chạy code tuỳ ý. Chặn: dùng JSON cho dữ liệu từ ngoài.</text>
+</svg>

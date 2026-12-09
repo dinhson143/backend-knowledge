@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi đặc tính quan trọng thành một phép đo có ngưỡng; pipeline đỏ khi vượt ngưỡng.",
     tradeoff: "Tốn công viết và bảo trì; ngưỡng cứng quá có thể chặn cả thay đổi hợp lý.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-fitness-functions-pipeline.svg",
+      caption: "Bốn bước viết fitness function cho ranh giới module, chạy thành gate trong CI cạnh các gate có ngưỡng khác.",
+      source: "https://www.thoughtworks.com/insights/articles/fitness-function-driven-development",
+    },
+  ],
   table: {
     head: ["Đặc tính", "Ví dụ fitness function", "Chạy ở đâu"],
     rows: [

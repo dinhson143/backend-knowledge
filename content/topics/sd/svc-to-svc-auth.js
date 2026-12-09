@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi hop đổi token tại STS: token mới chỉ có `aud` của service kế tiếp, ghi cả user lẫn service đang gọi.",
     tradeoff: "Thêm một lời gọi STS mỗi hop và STS thành phụ thuộc quan trọng; phải cache token theo audience.",
   },
+  diagrams: [
+    {
+      src: "content/svg/svc-to-svc-auth-token-exchange.svg",
+      caption: "Token exchange qua một hop: A đổi token user tại STS lấy token chỉ có aud của B, ghi cả user (sub) lẫn service đang gọi (act).",
+      source: "https://www.rfc-editor.org/rfc/rfc8693",
+    },
+  ],
   table: {
     head: ["Cách", "Chứng minh điều gì", "Bí mật nằm đâu", "Mang danh tính user?"],
     rows: [

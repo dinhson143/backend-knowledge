@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách mỗi trục thay đổi thành một object nhỏ, ghép chúng trong constructor, và chọn tổ hợp ở một chỗ wiring.",
     tradeoff: "Nhiều object nhỏ hơn và phải lần theo chỗ wiring mới biết class nào đang chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-di-composition-wiring.svg",
+      caption: "Hai trục kênh gửi và chính sách thử lại: kế thừa nhân thành 6 subclass, còn composition để `build_app` chọn một phần ở mỗi trục rồi truyền qua constructor.",
+      source: "https://martinfowler.com/articles/injection.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Kế thừa để đổi hành vi", "Composition và DI"],
     rows: [

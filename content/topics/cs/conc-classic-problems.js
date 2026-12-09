@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi trạng thái thành biến, bảo vệ bằng lock, chờ bằng condition; nhiều lock thì cố định thứ tự lấy.",
     tradeoff: "Một lock lớn đúng nhưng mọi thread xếp hàng; tối ưu dễ sinh bug mất tín hiệu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-classic-problems-template.svg",
+      caption: "Mọi bài đi theo cùng một khuôn lock, `while`, `notify_all`, và lấy nĩa theo id tăng dần làm vòng chờ của dining philosophers không khép được.",
+      source: "https://docs.python.org/3/library/threading.html",
+    },
+  ],
   table: {
     head: ["Bài", "Trạng thái chung", "Chờ khi", "Công cụ Python"],
     rows: [
@@ -62,6 +69,32 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Khuôn chung, năm bước",
+      flow: true,
+      points: [
+        {
+          t: "**Gọi tên trạng thái chung** và bất biến, ví dụ `turn`: tới lượt thread nào.",
+          why: "Điều kiện chờ phải nằm trong state, vì condition không nhớ tín hiệu. Không gọi tên được state thì chưa nên viết code.",
+        },
+        {
+          t: "**Lấy lock** của condition trước khi đọc hay sửa state.",
+          why: "Python ném `RuntimeError` khi gọi `wait` hay `notify` mà chưa giữ lock (https://docs.python.org/3/library/threading.html). Một lock cho cả state là cách đúng trước, tối ưu sau.",
+        },
+        {
+          t: "**Chờ trong `while`**, hoặc `wait_for(predicate)`, tới khi tới lượt mình.",
+          why: "`wait()` có thể trả về khi điều kiện đã sai lại (https://docs.python.org/3/library/threading.html). Dùng `if` thì thread thức nhầm sẽ chạy sai lượt.",
+        },
+        {
+          t: "**Đổi state** khi còn giữ lock, ví dụ chuyển `turn` sang thread kế.",
+          why: "Đổi ngoài lock thì thread khác có thể đọc state cũ ngay trước khi ngủ, rồi ngủ mãi. Đây là lỗi mất tín hiệu kinh điển.",
+        },
+        {
+          t: "**`notify_all()`** rồi nhả lock khi thoát `with`.",
+          why: "`notify` không nhả lock; thread thức chỉ chạy khi bên báo thoát `with` (https://docs.python.org/3/library/threading.html). Chỉ một thread đúng lượt, nên `notify` một người có thể đánh thức nhầm và cả nhóm treo.",
+        },
+      ],
+    },
     {
       title: "In theo lượt: N thread luân phiên (Print in Order, FooBar)",
       code: {

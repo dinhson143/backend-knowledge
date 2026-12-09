@@ -14,7 +14,44 @@ BK.topic({
     idea: "Gom container vào network riêng, gọi nhau bằng tên, chỉ mở ra host đúng port cần và đúng địa chỉ.",
     tradeoff: "Phải hiểu NAT và firewall của Docker; host network nhanh hơn nhưng mất cách ly.",
   },
+  diagrams: [
+    {
+      src: "content/svg/container-networking-compose.svg",
+      caption: "Một project Compose: client vào qua port publish và bảng nat, app gắn hai network và tra tên db qua DNS nhúng, db chỉ mở cho chính máy host.",
+      source: "https://docs.docker.com/compose/how-tos/networking/",
+    },
+  ],
   sections: [
+    {
+      title: "Một request đi qua mạng Docker",
+      flow: true,
+      points: [
+        {
+          t: "Client gọi `host:8080`; bảng `nat` của iptables chuyển vào `proxy:80`.",
+          why: "Docker định tuyến traffic tới port publish ở bảng `nat` trước khi luật ufw chạy, nên ufw không chặn được port này (https://docs.docker.com/engine/network/packet-filtering-firewalls/).",
+        },
+        {
+          t: "`proxy` gọi `app` bằng tên service trên network `frontend`.",
+          why: "Compose tạo network cho project và service gọi nhau bằng tên; nếu dùng default bridge thì không có DNS theo tên, phải dùng IP (https://docs.docker.com/compose/how-tos/networking/).",
+        },
+        {
+          t: "`app` hỏi DNS nhúng `127.0.0.11` để đổi tên `db` thành IP container.",
+          why: "Container trên user-defined network dùng DNS nhúng của Docker; IP container đổi mỗi lần tạo lại, còn tên thì không (https://docs.docker.com/engine/network/).",
+        },
+        {
+          t: "`app` gọi `db:5432`, tức container port, trên network `backend`.",
+          why: "Traffic giữa container đi thẳng tới container port; host port như `8001` chỉ có nghĩa với máy host (https://docs.docker.com/compose/how-tos/networking/).",
+        },
+        {
+          t: "Shell trên host gọi `127.0.0.1:8001`; máy khác không vào được.",
+          why: "Có `127.0.0.1` trong cờ publish thì chỉ Docker host truy cập được port đó; bỏ địa chỉ thì port mở trên mọi địa chỉ của host (https://docs.docker.com/engine/network/port-publishing/).",
+        },
+        {
+          t: "`proxy` không chung network nào với `db` nên không gọi được `db`.",
+          why: "Service không chung network thì không thấy nhau; chỉ `app` gắn cả hai network nên proxy bị chiếm cũng không với thẳng tới DB (https://docs.docker.com/compose/how-tos/networking/).",
+        },
+      ],
+    },
     {
       title: "Network driver",
       table: {

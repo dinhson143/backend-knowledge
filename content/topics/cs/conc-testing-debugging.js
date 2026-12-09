@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chạy test dưới race detector, ép nhiều thread xuất phát cùng lúc, và lấy thread dump ngay lúc treo.",
     tradeoff: "Race detector làm chậm và tốn RAM gấp nhiều lần, nên chạy trong CI riêng, không bật ở production.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-testing-debugging-dump-stress.svg",
+      caption: "Lock đang giữ và đang chờ trong thread dump nối thành đồ thị chờ có vòng, còn barrier ép thread chạy chồng nhau để khe race mở ra.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html",
+    },
+  ],
   table: {
     head: ["Công cụ", "Bắt được", "Giá", "Lệnh"],
     rows: [
@@ -62,6 +69,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Đọc thread dump tìm deadlock",
+      flow: true,
+      points: [
+        {
+          t: "**Lấy hai, ba dump** cách nhau vài giây bằng `jcmd <pid> Thread.print -l`.",
+          why: "`-l` in thêm lock của `java.util.concurrent` (https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html). Một dump chỉ là ảnh chụp; thread chạy bình thường cũng có thể đứng ở đó đúng lúc chụp.",
+        },
+        {
+          t: "**Lọc thread BLOCKED** đứng cùng một chỗ qua mọi dump.",
+          why: "Thread kẹt thật thì stack không đổi giữa các lần chụp. Thread đổi chỗ là đang chạy, chỉ chậm.",
+        },
+        {
+          t: "**Ghi lock đang giữ** (`locked`) và lock đang chờ (`waiting to lock`) của từng thread.",
+          why: "Địa chỉ lock như `<0xA1>` là chìa khoá để nối các thread với nhau. Thiếu `-l` thì lock của `ReentrantLock` có thể không hiện.",
+        },
+        {
+          t: "**Nối thành đồ thị chờ**; có vòng là deadlock, sửa bằng thứ tự lấy lock cố định.",
+          why: "Mỗi thread giữ một lock và chờ lock của thread kế tiếp, vòng khép thì không ai đi tiếp. JVM tự tìm vòng này qua `ThreadMXBean.findDeadlockedThreads()`, nhưng bỏ qua vòng có virtual thread (https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html).",
+        },
+      ],
+    },
     {
       title: "Stress test lộ check-then-act, kèm dump khi treo",
       code: {

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng batch consumer: kéo message từ queue vào buffer chưa ack; flush khi chạm ngưỡng đầu tiên trong số message, byte hoặc thời gian; ghi sink bằng một lệnh bulk; sink trả kết quả từng item, 498 thành công và 2 lỗi; ack phần thành công, đưa phần lỗi sang retry hoặc DLQ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="326" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Lô 500 message: ghi một lệnh bulk, rồi chỉ ack phần sink báo đã ghi.</text>
+  <rect class="box" x="20" y="96" width="132" height="96" rx="8"/>
+  <text class="hc" x="86" y="124">Queue</text>
+  <text class="sc" x="86" y="142">SQS · Kafka</text>
+  <text class="sc" x="86" y="158">chưa ack thì vẫn</text>
+  <text class="sc" x="86" y="174">thuộc broker</text>
+  <rect class="app" x="186" y="66" width="176" height="156" rx="8"/>
+  <text class="hc" x="274" y="108">Buffer consumer</text>
+  <text class="sc" x="274" y="126">312 / 500 message</text>
+  <text class="sc" x="274" y="142">1,8 / 6 MB</text>
+  <text class="sc" x="274" y="158">hết batch window?</text>
+  <text class="sc" x="274" y="174">ngưỡng nào chạm trước</text>
+  <text class="sc" x="274" y="190">thì flush cả lô</text>
+  <rect class="ext" x="396" y="96" width="150" height="96" rx="8"/>
+  <text class="hc" x="471" y="124">Sink</text>
+  <text class="sc" x="471" y="142">một lệnh bulk</text>
+  <text class="sc" x="471" y="158">multi-row INSERT</text>
+  <text class="sc" x="471" y="174">COPY · bulk API</text>
+  <rect class="srv" x="580" y="66" width="160" height="64" rx="8"/>
+  <text class="hc" x="660" y="94">498 thành công</text>
+  <text class="sc" x="660" y="112">ack / commit</text>
+  <rect class="bad" x="580" y="158" width="160" height="64" rx="8"/>
+  <text class="hc" x="660" y="186">2 item lỗi</text>
+  <text class="sc" x="660" y="204">retry riêng hoặc DLQ</text>
+  <path class="ln" d="M152,144 L184,144" marker-end="url(#a)"/>
+  <circle class="n" cx="168" cy="131" r="9"/>
+  <text class="nt" x="168" y="135">1</text>
+  <path class="ln" d="M362,144 L394,144" marker-end="url(#a)"/>
+  <circle class="n" cx="378" cy="131" r="9"/>
+  <text class="nt" x="378" y="135">3</text>
+  <path class="ln" d="M546,97 L578,97" marker-end="url(#a)"/>
+  <circle class="n" cx="563" cy="95" r="9"/>
+  <text class="nt" x="563" y="99">4</text>
+  <path class="ln red" d="M546,191 L578,191" marker-end="url(#ar)"/>
+  <path class="ln" d="M660,66 L660,46 L86,46 L86,94" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="46" r="9"/>
+  <text class="nt" x="400" y="50">5</text>
+  <circle class="n" cx="202" cy="82" r="9"/>
+  <text class="nt" x="202" y="86">2</text>
+  <line x1="20" y1="248" x2="740" y2="248" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="268" r="8"/>
+  <text class="nt" x="28" y="272">1</text>
+  <text class="lg" x="42" y="272">Kéo message vào buffer, chưa ack.</text>
+  <circle class="n" cx="28" cy="288" r="8"/>
+  <text class="nt" x="28" y="292">2</text>
+  <text class="lg" x="42" y="292">Flush khi chạm ngưỡng đầu tiên: số, byte, thời gian.</text>
+  <circle class="n" cx="28" cy="308" r="8"/>
+  <text class="nt" x="28" y="312">3</text>
+  <text class="lg" x="42" y="312">Ghi cả lô bằng một lệnh bulk.</text>
+  <circle class="n" cx="388" cy="268" r="8"/>
+  <text class="nt" x="388" y="272">4</text>
+  <text class="lg" x="402" y="272">Sink trả kết quả từng item: tách phần lỗi.</text>
+  <circle class="n" cx="388" cy="288" r="8"/>
+  <text class="nt" x="388" y="292">5</text>
+  <text class="lg" x="402" y="292">Ack phần đã ghi; phần lỗi retry riêng hoặc DLQ.</text>
+</svg>

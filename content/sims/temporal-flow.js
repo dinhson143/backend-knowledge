@@ -1,0 +1,101 @@
+BK.sim({
+  id: "temporal-flow",
+  title: "Temporal: một workflow đi qua Frontend, History, Matching và Worker",
+  topics: ["temporal"],
+  scenario: "Workflow `order` có một activity `charge`; theo từng lời gọi giữa Client, các service của Temporal Server và Worker để thấy event nào vào Event History ở mỗi bước.",
+  context: "Temporal Server gồm **Frontend** (gateway stateless), **History** (giữ mutable state, timer, ghi event history theo shard), **Matching** (giữ Task Queue) và Worker Service nội bộ (https://docs.temporal.io/temporal-service/temporal-server). Worker là process **của bạn**: nó **long-poll** Task Queue để kéo task, server không đẩy (https://docs.temporal.io/task-queue). Dòng dưới History là các event đã ghi.",
+  nodes: [
+    { id: "client", x: 90, y: 60, label: "Client", s: "SDK starter" },
+    { id: "fe", x: 300, y: 160, label: "Frontend", s: "gateway" },
+    { id: "hist", x: 520, y: 60, label: "History", w: 160, s: "history: —" },
+    { id: "db", x: 712, y: 160, label: "Persistence DB", w: 150 },
+    { id: "match", x: 520, y: 270, label: "Matching", w: 160, s: "order-tq: trống" },
+    { id: "worker", x: 90, y: 270, label: "Worker (của bạn)", w: 150 },
+    { id: "ext", x: 300, y: 300, label: "PSP", s: "dịch vụ ngoài" },
+  ],
+  h: 350,
+  variants: [
+    {
+      name: "Đường đi bình thường",
+      steps: [
+        {
+          note: "Client gọi **StartWorkflow** `order#42`, History ghi 2 event đầu xuống DB.",
+          msgs: [["client", "fe", "StartWorkflow order#42"], ["fe", "hist", "route theo shard"], ["hist", "db", "WorkflowExecutionStarted, WorkflowTaskScheduled"], ["fe", "client", "runId", "ok"]],
+          set: { hist: "history: Started · WFTaskScheduled" },
+          detail: "Frontend chọn History shard theo hash của namespace và workflowId, nên mọi event của `order#42` luôn về một shard. `WorkflowExecutionStarted` là event đầu tiên của mọi Event History (https://docs.temporal.io/references/events). Client nhận `runId` ngay; nó **không** chờ workflow chạy xong.",
+        },
+        {
+          note: "History đặt một **Workflow Task** vào Task Queue `order-tq` ở Matching.",
+          msgs: [["hist", "match", "Workflow Task order#42"]],
+          set: { match: "order-tq: 1 Workflow Task" },
+          detail: "Workflow Task là việc \"đẩy workflow đi thêm một bước\" (https://docs.temporal.io/tasks). Chưa có dòng code workflow nào chạy: server chỉ ghi nhận có việc cần làm.",
+        },
+        {
+          note: "Worker đang **long-poll** `order-tq` qua Frontend và nhận Workflow Task.",
+          msgs: [["worker", "fe", "PollWorkflowTaskQueue"], ["fe", "match", "poll order-tq"], ["match", "fe", "Workflow Task", "ok"], ["fe", "worker", "task + history", "ok"]],
+          set: { hist: "history: … · WFTaskStarted", match: "order-tq: trống", worker: "chạy workflow code" },
+          detail: "Worker chỉ poll khi còn chỗ trống, nên tải tự cân theo số worker (https://docs.temporal.io/task-queue). Server không cần biết địa chỉ worker: thêm worker chỉ là thêm process cùng poll một Task Queue.",
+        },
+        {
+          note: "Code workflow gặp `executeActivity(charge)`: Worker **không** gọi PSP mà gửi Command `ScheduleActivityTask`.",
+          msgs: [["worker", "fe", "Commands: ScheduleActivityTask charge"], ["fe", "hist", "RespondWorkflowTaskCompleted"], ["hist", "db", "WFTaskCompleted, ActivityTaskScheduled"], ["hist", "match", "Activity Task charge"]],
+          set: { hist: "history: … · ActivityTaskScheduled", match: "order-tq: 1 Activity Task", worker: "chờ" },
+          detail: "Workflow code chỉ ra **quyết định** (Command); server biến Command thành event. Vì quyết định nằm trong history, lần replay sau sẽ đối chiếu lệnh code phát ra với event này (https://docs.temporal.io/workflows).",
+        },
+        {
+          note: "Worker poll Activity Task và **gọi thật** PSP, chỗ duy nhất có tác dụng phụ.",
+          msgs: [["worker", "fe", "PollActivityTaskQueue"], ["fe", "match", "poll"], ["match", "worker", "Activity Task charge", "ok"], ["worker", "ext", "charge 100k · key=order#42-charge"], ["ext", "worker", "ok pay_9", "ok"]],
+          set: { worker: "activity xong", match: "order-tq: trống" },
+          detail: "Activity có thể chạy lại khi retry, nên gửi idempotency key cho PSP để lần trùng không trừ tiền hai lần (https://docs.temporal.io/activities).",
+        },
+        {
+          note: "Worker báo kết quả; History ghi **ActivityTaskStarted**, **ActivityTaskCompleted** rồi tạo Workflow Task mới.",
+          msgs: [["worker", "fe", "RespondActivityTaskCompleted pay_9"], ["fe", "hist", "kết quả charge"], ["hist", "db", "ActivityTaskStarted, ActivityTaskCompleted"], ["hist", "match", "Workflow Task"]],
+          set: { hist: "history: … · ActivityTaskCompleted(pay_9)", match: "order-tq: 1 Workflow Task" },
+          detail: "`ActivityTaskStarted` chỉ được ghi khi activity đóng, không phải lúc worker bắt đầu chạy (https://docs.temporal.io/references/events). Kết quả `pay_9` giờ nằm trong history: worker nào chết sau điểm này cũng không làm mất nó.",
+        },
+        {
+          note: "Worker **replay** code (`charge` lấy `pay_9` từ history, không gọi PSP) rồi gửi `CompleteWorkflowExecution`.",
+          msgs: [["match", "worker", "Workflow Task", "ok"], ["worker", "fe", "Commands: CompleteWorkflowExecution"], ["fe", "hist", "complete"], ["hist", "db", "WorkflowExecutionCompleted", "ok"]],
+          set: { hist: "history: … · WorkflowExecutionCompleted", worker: "rảnh", match: "order-tq: trống" },
+          good: ["hist", "db"],
+          detail: "Worker replay execution từ đầu theo Event History rồi gửi Commands về server để hoàn tất Workflow Task (https://docs.temporal.io/tasks). Xem mô phỏng Durable execution để thấy trường hợp worker chết giữa chừng.",
+          lesson: "Mỗi bước tiến của workflow là một vòng History tạo task → Matching giữ task → Worker kéo task → Worker trả Command hoặc kết quả → History ghi event, nên code chạy trên worker còn server chỉ lưu và điều phối.",
+        },
+      ],
+    },
+    {
+      name: "Activity lỗi rồi retry",
+      steps: [
+        {
+          note: "Workflow đã lên lịch `charge`; History ghi `ActivityTaskScheduled` và đặt Activity Task vào Matching.",
+          msgs: [["hist", "db", "ActivityTaskScheduled charge"], ["hist", "match", "Activity Task charge"]],
+          set: { hist: "history: … · ActivityTaskScheduled", match: "order-tq: 1 Activity Task" },
+          detail: "Retry Policy mặc định của activity: initial interval 1 giây, hệ số backoff 2,0, không giới hạn số lần thử (https://docs.temporal.io/encyclopedia/retry-policies).",
+        },
+        {
+          note: "Lần thử 1: PSP timeout, Worker báo **thất bại**.",
+          msgs: [["match", "worker", "Activity Task · attempt 1", "ok"], ["worker", "ext", "charge"], ["ext", "worker", "timeout", "err"], ["worker", "fe", "RespondActivityTaskFailed", "err"], ["fe", "hist", "attempt 1 lỗi", "err"]],
+          set: { hist: "history: … · ActivityTaskScheduled (chưa đổi)", worker: "attempt 1 ✗" },
+          bad: ["ext"],
+          detail: "History **chưa** ghi event mới: `ActivityTaskStarted` chỉ được ghi khi activity đóng hẳn (https://docs.temporal.io/references/events), nên lần thử lỗi này chưa hiện trong Event History.",
+        },
+        {
+          note: "Sau **1 giây** (initial interval) Activity Task được đặt lại, lần thử 2 lỗi tiếp.",
+          msgs: [["hist", "match", "Activity Task · attempt 2 (sau 1s)", "warn"], ["match", "worker", "attempt 2", "ok"], ["worker", "ext", "charge"], ["ext", "worker", "503", "err"], ["worker", "fe", "RespondActivityTaskFailed", "err"], ["fe", "hist", "attempt 2 lỗi", "err"]],
+          set: { worker: "attempt 2 ✗" },
+          bad: ["ext"],
+          detail: "Code workflow không viết vòng retry nào: Retry Policy của activity quyết định khoảng chờ và số lần thử (https://docs.temporal.io/encyclopedia/retry-policies).",
+        },
+        {
+          note: "Chờ **2 giây** (1s × 2,0), lần thử 3 thành công và History ghi Started cùng Completed.",
+          msgs: [["hist", "match", "Activity Task · attempt 3 (sau 2s)", "warn"], ["match", "worker", "attempt 3", "ok"], ["worker", "ext", "charge · key=order#42-charge"], ["ext", "worker", "ok pay_9", "ok"], ["worker", "fe", "RespondActivityTaskCompleted", "ok"], ["fe", "hist", "pay_9", "ok"], ["hist", "db", "ActivityTaskStarted, ActivityTaskCompleted", "ok"]],
+          set: { hist: "history: … · ActivityTaskCompleted(pay_9)", worker: "attempt 3 ✓" },
+          good: ["ext", "hist"],
+          detail: "Code workflow không thấy hai lần lỗi; nó chỉ nhận kết quả cuối. Lỗi đánh dấu **non-retryable** (ví dụ thẻ bị từ chối) thì không retry nữa và workflow nhận lỗi ngay.",
+          lesson: "Retry activity đi theo Retry Policy chứ không nằm trong code workflow; idempotency key ở PSP giữ an toàn khi một lần \"timeout\" thật ra đã trừ tiền.",
+        },
+      ],
+    },
+  ],
+});

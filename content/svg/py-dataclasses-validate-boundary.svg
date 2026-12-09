@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dữ liệu ngoài đi qua biên API: request JSON vào Pydantic model, qty "7" được ép thành 7, qty "abc" bị chặn bằng ValidationError loại int_parsing; dữ liệu sạch chuyển thành dataclass Item cho logic bên trong; không có biên validate thì dataclass nhận nguyên chuỗi "abc" và lỗi chỉ lộ ở tầng tính tiền</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bad { fill: #fdf3f3; stroke: #e8b4b4; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Validate một lần ở biên, bên trong dùng dataclass nhẹ: dataclass không kiểm kiểu lúc chạy.</text>
+
+  <!-- Có biên -->
+  <rect class="grp" x="16" y="40" width="728" height="196" rx="12"/>
+  <text class="hl" x="28" y="60">Có biên validate</text>
+  <rect class="box" x="28" y="72" width="170" height="64" rx="8"/>
+  <text class="sc" x="113" y="90">Request JSON</text>
+  <text class="cm" x="113" y="108">{"sku": "a",</text>
+  <text class="cm" x="113" y="125"> "qty": "7"}</text>
+
+  <rect class="srv" x="250" y="72" width="210" height="64" rx="8"/>
+  <text class="hc" x="355" y="94">Pydantic BaseModel</text>
+  <text class="sc" x="355" y="112">parse và validate ở biên API</text>
+  <text class="cm" x="355" y="128">"7" → 7</text>
+
+  <rect class="app" x="512" y="72" width="220" height="64" rx="8"/>
+  <text class="hc" x="622" y="94">@dataclass Item</text>
+  <text class="cm" x="622" y="114">Item(sku='a', qty=7)</text>
+  <text class="sc" x="622" y="130">nhẹ, cho logic bên trong</text>
+
+  <path class="ln" d="M198,104 L246,104" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="92" r="9"/><text class="nt" x="222" y="96">1</text>
+  <path class="ln" d="M460,104 L508,104" marker-end="url(#a)"/>
+  <circle class="n" cx="484" cy="92" r="9"/><text class="nt" x="484" y="96">3</text>
+
+  <path class="ln" d="M355,136 L355,164" marker-end="url(#a)"/>
+  <circle class="n" cx="371" cy="150" r="9"/><text class="nt" x="371" y="154">2</text>
+  <rect class="err" x="250" y="166" width="210" height="56" rx="8"/>
+  <text class="cm" x="355" y="186">"qty": "abc"</text>
+  <text x="355" y="204" style="font-size:12.5px;fill:#b42318;text-anchor:middle;font-weight:650">ValidationError</text>
+  <text class="sc" x="355" y="218">int_parsing, trả lỗi ngay</text>
+
+  <path class="ln" d="M622,136 L622,164" marker-end="url(#a)"/>
+  <circle class="n" cx="638" cy="150" r="9"/><text class="nt" x="638" y="154">4</text>
+  <rect class="box" x="512" y="166" width="220" height="56" rx="8"/>
+  <text class="cm" x="622" y="188">total = qty * price</text>
+  <text class="sc" x="622" y="208">tin kiểu vì biên đã kiểm</text>
+
+  <!-- Không có biên -->
+  <rect class="bad" x="16" y="250" width="728" height="96" rx="12"/>
+  <text class="hl" x="28" y="270" style="fill:#b42318">Không có biên validate</text>
+  <rect class="box" x="28" y="282" width="170" height="48" rx="8"/>
+  <text class="cm" x="113" y="310">{"qty": "abc"}</text>
+  <rect class="box" x="250" y="282" width="210" height="48" rx="8"/>
+  <text class="cm" x="355" y="301">Item("a", "abc")</text>
+  <text class="sc" x="355" y="320">không ném lỗi</text>
+  <rect class="err" x="512" y="282" width="220" height="48" rx="8"/>
+  <text class="cm" x="622" y="301">qty='abc'</text>
+  <text class="sc" x="622" y="320">lọt vào, lỗi lộ ở tầng tính tiền</text>
+  <path class="ln" d="M198,306 L246,306" marker-end="url(#a)"/>
+  <path class="ln" d="M460,306 L508,306" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text>
+  <text class="lg" x="42" y="390">Request JSON vào biên API và được parse bằng một Pydantic model.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">2</text>
+  <text class="lg" x="42" y="412">Ép kiểu được thì ép ("7" thành 7); không ép được thì ValidationError, request bị chặn ngay cửa vào.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">3</text>
+  <text class="lg" x="42" y="434">Dữ liệu đã sạch chuyển thành dataclass: sinh sẵn __init__, __repr__, __eq__, rẻ hơn validate lại.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">4</text>
+  <text class="lg" x="42" y="456">Logic bên trong tin kiểu của field; dataclass không kiểm gì lúc chạy nên an toàn nhờ bước 2.</text>
+</svg>

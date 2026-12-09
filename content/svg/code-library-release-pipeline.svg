@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline phát hành thư viện: commit khai loại thay đổi fix, feat, feat!; CI chạy griffe check so API với tag v2.3.1 và chặn breaking change; bot giữ Release PR đổi version 2.3.1 thành 2.4.0 và CHANGELOG; merge Release PR thì gắn tag v2.4.0 và tạo GitHub Release; job publish riêng đẩy lên registry. Bên dưới là lộ trình deprecation send_mail: đánh dấu ở 2.4.0, cảnh báo lúc chạy và lúc type check, đo người gọi, xoá ở 3.0.0 trong khi 2.x vẫn còn trên registry</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lane { stroke: #94a3b8; stroke-width: 3; fill: none; }
+      .n { fill: #1d4ed8; }
+      .o { fill: #d97706; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Commit quyết định số version; CI chặn breaking change; người phát hành chọn lúc merge Release PR.</text>
+
+  <!-- 1 Commit -->
+  <rect class="app" x="20" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="88" y="72">Commit vào main</text>
+  <text class="cc" x="88" y="96">fix: → PATCH</text>
+  <text class="cc" x="88" y="116">feat: → MINOR</text>
+  <text class="cc" x="88" y="136">feat!: → MAJOR</text>
+  <text class="sc" x="88" y="154">Conventional Commits</text>
+  <circle class="n" cx="20" cy="50" r="9"/><text class="nt" x="20" y="54">1</text>
+
+  <!-- 2 CI -->
+  <rect class="red" x="166" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="234" y="72">CI: griffe check</text>
+  <text class="sc" x="234" y="94">so với tag v2.3.1</text>
+  <text class="sc" x="234" y="114">xoá tham số → đỏ</text>
+  <text class="sc" x="234" y="132">đổi default → đỏ</text>
+  <text class="sc" x="234" y="150">xoá object → đỏ</text>
+  <circle class="n" cx="166" cy="50" r="9"/><text class="nt" x="166" y="54">2</text>
+
+  <!-- 3 Release PR -->
+  <rect class="srv" x="312" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="380" y="72">Release PR (bot)</text>
+  <text class="sc" x="380" y="94">mở sẵn, tự cập nhật</text>
+  <text class="sc" x="380" y="112">sau mỗi lần merge</text>
+  <text class="cc" x="380" y="132">2.3.1 → 2.4.0</text>
+  <text class="cc" x="380" y="150">CHANGELOG.md</text>
+  <circle class="n" cx="312" cy="50" r="9"/><text class="nt" x="312" y="54">3</text>
+
+  <!-- 4 Merge -->
+  <rect class="srv" x="458" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="526" y="72">Merge Release PR</text>
+  <text class="sc" x="526" y="94">người chọn lúc merge</text>
+  <text class="cc" x="526" y="116">tag v2.4.0</text>
+  <text class="sc" x="526" y="136">tạo GitHub Release</text>
+  <circle class="n" cx="458" cy="50" r="9"/><text class="nt" x="458" y="54">4</text>
+
+  <!-- 5 Publish -->
+  <rect class="ext" x="604" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="672" y="72">Job publish</text>
+  <text class="sc" x="672" y="94">chạy khi có tag mới</text>
+  <text class="sc" x="672" y="114">đẩy lên registry</text>
+  <text class="sc" x="672" y="134">credential ngắn hạn</text>
+  <circle class="n" cx="604" cy="50" r="9"/><text class="nt" x="604" y="54">5</text>
+
+  <path class="ln" d="M156,106 L164,106" marker-end="url(#a)"/>
+  <path class="ln" d="M302,106 L310,106" marker-end="url(#a)"/>
+  <path class="ln" d="M448,106 L456,106" marker-end="url(#a)"/>
+  <path class="ln" d="M594,106 L602,106" marker-end="url(#a)"/>
+
+  <!-- Lộ trình deprecation -->
+  <text class="hl" x="20" y="196">Lộ trình deprecation của send_mail (tách theo bản phát hành)</text>
+  <path class="lane" d="M40,250 L716,250" marker-end="url(#a)"/>
+  <circle class="o" cx="96" cy="250" r="9"/><text class="nt" x="96" y="254">a</text>
+  <text class="c" x="96" y="230">v2.4.0 · MINOR</text>
+  <text class="sc" x="96" y="276">@deprecated send_mail</text>
+  <text class="sc" x="96" y="292">changelog: Deprecated</text>
+  <circle class="o" cx="272" cy="250" r="9"/><text class="nt" x="272" y="254">b</text>
+  <text class="c" x="272" y="230">cảnh báo hai phía</text>
+  <text class="sc" x="272" y="276">DeprecationWarning lúc chạy</text>
+  <text class="sc" x="272" y="292">type checker lúc check</text>
+  <circle class="o" cx="460" cy="250" r="9"/><text class="nt" x="460" y="254">c</text>
+  <text class="c" x="460" y="230">đo ai còn gọi</text>
+  <text class="sc" x="460" y="276">code search · metric</text>
+  <text class="sc" x="460" y="292">nhắc từng owner</text>
+  <circle class="o" cx="636" cy="250" r="9"/><text class="nt" x="636" y="254">d</text>
+  <text class="c" x="636" y="230">v3.0.0 · MAJOR</text>
+  <text class="sc" x="636" y="276">xoá send_mail</text>
+  <text class="sc" x="636" y="292">changelog: Removed</text>
+  <text class="sc" x="380" y="318">2.x vẫn còn trên registry: service chưa sẵn sàng ở lại MAJOR cũ và nâng dần.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="334" x2="740" y2="334" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="354" r="8"/><text class="nt" x="28" y="358">1</text>
+  <text class="lg" x="42" y="358">Commit khai loại thay đổi; có ! là phá tương thích.</text>
+  <circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">2</text>
+  <text class="lg" x="42" y="378">CI so API với tag trước, có breaking thì PR đỏ.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">3</text>
+  <text class="lg" x="42" y="398">Bot giữ một Release PR: số version và changelog.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">4</text>
+  <text class="lg" x="42" y="418">Merge Release PR: bot gắn tag, tạo GitHub Release.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">5</text>
+  <text class="lg" x="42" y="438">Job publish riêng đẩy package lên registry.</text>
+  <circle class="o" cx="398" cy="354" r="8"/><text class="nt" x="398" y="358">a</text>
+  <text class="lg" x="412" y="358">Đánh dấu deprecated thì tăng MINOR, ghi API thay thế.</text>
+  <circle class="o" cx="398" cy="374" r="8"/><text class="nt" x="398" y="378">b</text>
+  <text class="lg" x="412" y="378">Cảnh báo lúc chạy và lúc type check (Python 3.13).</text>
+  <circle class="o" cx="398" cy="394" r="8"/><text class="nt" x="398" y="398">c</text>
+  <text class="lg" x="412" y="398">Tìm repo, service còn gọi API cũ; nhắc owner.</text>
+  <circle class="o" cx="398" cy="414" r="8"/><text class="nt" x="398" y="418">d</text>
+  <text class="lg" x="412" y="418">Xoá ở bản MAJOR, ghi vào Removed của changelog.</text>
+</svg>

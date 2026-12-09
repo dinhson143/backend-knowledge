@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo đúng chỗ: `nr_throttled`, PSI `cpu some`, cột `r` của `vmstat` nói task đang chờ CPU, không phải chờ I/O.",
     tradeoff: "Nâng limit hay thêm ưu tiên cho job này thì job khác trên cùng máy nhận ít CPU hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-scheduling-cfs-throttle.svg",
+      caption: "CFS chạy task trái nhất trong cây vruntime, còn cgroup có 4 thread bận đốt hết quota 20 ms trong 5 ms rồi đứng chờ 95 ms.",
+      source: "https://docs.kernel.org/scheduler/sched-bwc.html",
+    },
+  ],
   table: {
     head: ["Kiểu", "Ai quyết khi nào đổi task", "Ví dụ", "Rủi ro"],
     rows: [
@@ -58,6 +65,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một chu kỳ của cpu.max",
+      flow: true,
+      points: [
+        {
+          t: "**Đầu chu kỳ** 100 ms, cgroup được nạp quota, ví dụ 20 ms thời gian CPU.",
+          why: "Trong mỗi period, task group được cấp tới quota micro giây thời gian CPU (https://docs.kernel.org/scheduler/sched-bwc.html). `cpu.max` ghi hai số theo thứ tự quota và period, ví dụ `20000 100000`.",
+        },
+        {
+          t: "**Thread chạy song song** lấy quota theo từng lát; 4 thread bận đốt hết 20 ms trong 5 ms đồng hồ.",
+          why: "Quota chia thành slice cho run queue của từng CPU khi thread trong cgroup runnable (https://docs.kernel.org/scheduler/sched-bwc.html). Quota cộng trên mọi core, nên càng nhiều thread bận thì càng hết sớm.",
+        },
+        {
+          t: "**Hết quota**: mọi thread của cgroup bị throttle tới hết chu kỳ, `nr_throttled` tăng.",
+          why: "Thread bị throttle không chạy lại được tới chu kỳ sau, khi quota được nạp lại (https://docs.kernel.org/scheduler/sched-bwc.html). `cpu.stat` ghi `nr_throttled` và `throttled_usec` để thấy điều này.",
+        },
+        {
+          t: "**Chu kỳ mới** nạp lại quota; request rơi vào khoảng chờ thì latency giật theo nhịp 100 ms.",
+          why: "CPU trung bình vẫn thấp vì cả chu kỳ chỉ dùng 20 ms. Vì vậy phải nhìn `nr_throttled` chứ không nhìn CPU trung bình; nâng `cpu.max` hoặc giảm số thread bận cùng lúc.",
+        },
+      ],
+    },
     {
       title: "Chọn công cụ theo triệu chứng",
       table: {

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đổi mô tả phiên qua server signaling, thử mọi cặp địa chỉ, không được thì relay qua TURN.",
     tradeoff: "Phải vận hành thêm signaling, STUN, TURN, SFU; TURN và SFU tốn băng thông server.",
   },
+  diagrams: [
+    {
+      src: "content/svg/webrtc-call-setup.svg",
+      caption: "Năm bước thiết lập cuộc gọi: offer và answer qua signaling, gom candidate từ STUN/TURN, ICE thử từng cặp, rồi media SRTP chảy thẳng hoặc vòng qua TURN.",
+      source: "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling",
+    },
+  ],
   sections: [
     {
       title: "Thiết lập một cuộc gọi",

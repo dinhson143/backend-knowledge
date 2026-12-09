@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 462" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bên trái: hai cách xếp Decorator quanh FakeHttp, gọi get('/a') ba lần; LoggingFetcher bọc ngoài CachingFetcher ghi log 3 lần và gọi mạng 1 lần, CachingFetcher bọc ngoài LoggingFetcher chỉ ghi log 1 lần. Bên phải: CheckoutFacade.checkout giữ hàng ở Inventory, trừ tiền ở Payments; thanh toán lỗi thì trả hàng về kho và ném lại lỗi; thanh toán qua thì tạo vận đơn ở Shipping và trả mã thanh toán, mã vận đơn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .d1 { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .d2 { fill: #ede7fb; stroke: #a78bfa; stroke-width: 1.2; }
+      .core { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .alt { fill: none; stroke: #94a3b8; stroke-width: 1.1; }
+      .hc { font-size: 12px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .cl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 650; fill: #1f2937; }
+      .m { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .rm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #b91c1c; }
+      .ok { font-size: 11.5px; fill: #047857; }
+      .sc { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="460" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Decorator -->
+  <rect class="grp" x="16" y="16" width="284" height="346" rx="12"/>
+  <text class="hl" x="28" y="38">Decorator: thứ tự bọc đổi kết quả</text>
+  <text class="sc" x="28" y="56">Gọi get('/a') ba lần trên mỗi cách xếp</text>
+
+  <rect class="d1" x="28" y="66" width="260" height="118" rx="8"/>
+  <text class="cl" x="38" y="84">LoggingFetcher</text>
+  <rect class="d2" x="42" y="92" width="232" height="56" rx="7"/>
+  <text class="cl" x="52" y="110">CachingFetcher</text>
+  <rect class="core" x="56" y="116" width="204" height="24" rx="5"/>
+  <text class="cl" x="66" y="133">FakeHttp</text>
+  <text class="ok" x="38" y="174">log 3 dòng, gọi mạng 1 lần</text>
+
+  <rect class="d2" x="28" y="196" width="260" height="118" rx="8"/>
+  <text class="cl" x="38" y="214">CachingFetcher</text>
+  <rect class="d1" x="42" y="222" width="232" height="56" rx="7"/>
+  <text class="cl" x="52" y="240">LoggingFetcher</text>
+  <rect class="core" x="56" y="246" width="204" height="24" rx="5"/>
+  <text class="cl" x="66" y="263">FakeHttp</text>
+  <text class="ok" x="38" y="304">chỉ log cache-miss: 1 dòng, mạng 1 lần</text>
+  <text class="sc" x="28" y="336">Caller chỉ thấy interface get(url),</text>
+  <text class="sc" x="28" y="352">dù bọc bao nhiêu lớp.</text>
+
+  <!-- Facade -->
+  <text class="hl" x="316" y="38">Facade: checkout(an, sach, 2), giá 300, kho có 2</text>
+  <rect class="app" x="317" y="50" width="78" height="26" rx="6"/><text class="hc" x="356" y="68">Caller</text>
+  <rect class="srv" x="405" y="50" width="78" height="26" rx="6"/><text class="hc" x="444" y="68">Facade</text>
+  <rect class="srv" x="493" y="50" width="78" height="26" rx="6"/><text class="hc" x="532" y="68">Inventory</text>
+  <rect class="srv" x="579" y="50" width="78" height="26" rx="6"/><text class="hc" x="618" y="68">Payments</text>
+  <rect class="srv" x="663" y="50" width="78" height="26" rx="6"/><text class="hc" x="702" y="68">Shipping</text>
+  <path class="life" d="M356,76 V350 M444,76 V350 M532,76 V350 M618,76 V350 M702,76 V350"/>
+
+  <path class="ln" d="M356,100 L442,100" marker-end="url(#a)"/>
+  <text class="m" x="360" y="94">checkout</text>
+  <path class="ln" d="M444,126 L530,126" marker-end="url(#a)"/>
+  <text class="m" x="450" y="120">reserve(2)</text>
+  <circle class="n" cx="428" cy="126" r="9"/><text class="nt" x="428" y="130">1</text>
+  <path class="ln" d="M444,154 L616,154" marker-end="url(#a)"/>
+  <text class="m" x="540" y="148">charge(an, 600)</text>
+  <circle class="n" cx="428" cy="154" r="9"/><text class="nt" x="428" y="158">2</text>
+
+  <rect class="alt" x="326" y="168" width="414" height="88" rx="4"/>
+  <text class="sc" x="332" y="182">limit 500: thanh toán lỗi</text>
+  <path class="lr" d="M618,196 L446,196" marker-end="url(#r)"/>
+  <text class="rm" x="510" y="190">PaymentDeclined</text>
+  <path class="ln" d="M444,220 L530,220" marker-end="url(#a)"/>
+  <text class="m" x="450" y="214">release(2)</text>
+  <circle class="n" cx="428" cy="220" r="9"/><text class="nt" x="428" y="224">3</text>
+  <path class="lr" d="M444,244 L358,244" marker-end="url(#r)"/>
+  <text class="rm" x="364" y="238">ném lại</text>
+
+  <rect class="alt" x="326" y="264" width="414" height="80" rx="4"/>
+  <text class="sc" x="332" y="278">limit 1000: thanh toán qua</text>
+  <path class="ln" d="M444,296 L700,296" marker-end="url(#a)"/>
+  <text class="m" x="560" y="290">create_label(an, sach)</text>
+  <circle class="n" cx="428" cy="296" r="9"/><text class="nt" x="428" y="300">4</text>
+  <path class="ln dash" d="M444,326 L358,326" marker-end="url(#a)"/>
+  <text class="m" x="362" y="320">pay-1, ship-1</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="374" x2="740" y2="374" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">1</text>
+  <text class="lg" x="42" y="398">Giữ hàng trước: hết hàng thì ném OutOfStock khi chưa trừ tiền ai.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">2</text>
+  <text class="lg" x="42" y="420">Trừ tiền 300 × 2 = 600 ở Payments.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">3</text>
+  <text class="lg" x="42" y="442">Thanh toán lỗi: Facade trả 2 cuốn về kho rồi ném lại lỗi; không tạo vận đơn.</text>
+  <circle class="n" cx="398" cy="416" r="8"/><text class="nt" x="398" y="420">4</text>
+  <text class="lg" x="412" y="420">Thanh toán qua: tạo vận đơn, trả cả hai mã.</text>
+</svg>

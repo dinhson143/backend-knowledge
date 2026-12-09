@@ -14,6 +14,13 @@ BK.topic({
     idea: "Median chỉ cần biết ranh giới nửa trái; ranh giới đó xác định bởi một vị trí cắt trên mảng ngắn.",
     tradeoff: "Code ngắn nhưng nhiều biên: mảng rỗng, cắt ở đầu hoặc cuối, tổng lẻ hay chẵn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-partition-binary-search-cuts.svg",
+      caption: "Ba vòng cắt trên a = 1, 9, 15, 23, 25 và b = 4, 8, 11, 19, 24, 26 đi qua cả ba nhánh lo tăng, hi giảm và cắt hợp lệ cho median 15.",
+      source: "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+    },
+  ],
   table: {
     head: ["Ký hiệu", "Ý nghĩa"],
     rows: [

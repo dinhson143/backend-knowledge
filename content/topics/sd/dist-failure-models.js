@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn mô hình lỗi rõ ràng, rồi thiết kế để retry an toàn thay vì cố biết chắc.",
     tradeoff: "Mô hình hẹp thì thuật toán đơn giản nhưng sai khi thực tế vượt giả định; mô hình rộng thì đắt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dist-failure-models-timeout.svg",
+      caption: "Request mất, server crash sau khi ghi, response trễ: ba sự cố khác nhau mà client chỉ thấy cùng một timeout.",
+      source: "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+    },
+  ],
   table: {
     head: ["Trục", "Các lựa chọn", "Ý nghĩa"],
     rows: [

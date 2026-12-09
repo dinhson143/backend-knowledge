@@ -17,6 +17,13 @@ BK.topic({
     idea: "Dữ liệu qua mạng hay qua kho dùng chung thì dùng JSON có schema; pickle chỉ để trong process tin cậy.",
     tradeoff: "JSON phải tự chuyển datetime, Decimal, set và validate lại khi đọc; pickle tiện nhưng gắn chặt với code Python.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-serialization-pickle-rce.svg",
+      caption: "json làm mất kiểu khi round trip; pickle.loads trên cache dùng chung gọi callable của payload nên chạy code trong worker.",
+      source: "https://docs.python.org/3/library/pickle.html",
+    },
+  ],
   table: {
     head: ["Công cụ", "Output", "Mạnh ở", "Chú ý"],
     rows: [
@@ -39,6 +46,25 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "pickle trên cache dùng chung thành chạy code",
+      intro: "Ba bước theo các số trên sơ đồ; thiếu bước nào thì không có lỗ hổng, nhưng cả ba đều xảy ra rất bình thường.",
+      flow: true,
+      points: [
+        {
+          t: "**Payload vào kho dùng chung** — ai ghi được vào Redis, S3 hay queue là đặt được bytes pickle tuỳ ý.",
+          why: "Kho nội bộ vẫn có nhiều đường ghi vào; docs `pickle` cảnh báo dữ liệu pickle độc chạy được code tuỳ ý khi unpickle (https://docs.python.org/3/library/pickle.html).",
+        },
+        {
+          t: "**Worker gọi `pickle.loads`** — như mọi lần đọc cache.",
+          why: "Unpickle không có bước kiểm kiểu hay schema nào trước khi dựng object.",
+        },
+        {
+          t: "**Unpickle gọi callable của payload** — `__reduce__` trả `(os.system, (\"...\",))`, lệnh chạy với quyền của worker.",
+          why: "`__reduce__` trả một callable và tham số; unpickle gọi callable đó để dựng object (https://docs.python.org/3/library/pickle.html). Sửa: lưu JSON rồi validate schema, hoặc ký bằng `hmac` và kiểm chữ ký trước khi `loads`.",
+        },
+      ],
+    },
     {
       title: "JSON không giữ nguyên kiểu Python",
       table: {

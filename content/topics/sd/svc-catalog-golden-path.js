@@ -14,6 +14,13 @@ BK.topic({
     idea: "Owner và phụ thuộc nằm trong file cạnh code; cách dựng service chuẩn thành lối tắt nhanh nhất.",
     tradeoff: "Platform team phải giữ template và catalog như sản phẩm; service sinh từ template cũ không tự cập nhật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/svc-catalog-golden-path-backstage.svg",
+      caption: "Golden path trên Backstage: chọn template, điền form, sinh code từ skeleton, publish repo, và service mới tự đăng ký vào catalog với owner và lifecycle.",
+      source: "https://backstage.io/docs/features/software-templates/",
+    },
+  ],
   table: {
     head: ["Trường của component", "Trả lời câu hỏi"],
     rows: [

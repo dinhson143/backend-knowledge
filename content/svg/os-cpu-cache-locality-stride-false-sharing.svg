@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ma trận double lưu theo hàng, mỗi cache line 64 byte chứa 8 phần tử: duyệt theo hàng thì một miss nạp line rồi 7 lần đọc sau trúng cache, duyệt theo cột thì mỗi lần đọc rơi vào một line khác nên miss mọi lần khi ma trận lớn; false sharing: core 0 ghi biến a, core 1 ghi biến b nằm chung một cache line nên line bị nạp lại liên tục giữa hai core, sửa bằng cách cho mỗi biến một cache line riêng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="416" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Cache nạp theo line 64 byte: đi đúng thứ tự bộ nhớ, đừng ghi chung line</text>
+  <text class="hl" x="24" y="66">Theo hàng a[i][j]: stride-1</text>
+  <rect class="grp" x="24" y="76" width="288" height="28" rx="4"/>
+  <rect class="red" x="27" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="63" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="99" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="135" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="171" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="207" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="243" y="79" width="30" height="22" rx="3"/>
+  <rect class="app" x="279" y="79" width="30" height="22" rx="3"/>
+  <rect class="grp" x="24" y="110" width="288" height="28" rx="4"/>
+  <rect class="box" x="27" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="63" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="99" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="135" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="171" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="207" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="243" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="279" y="113" width="30" height="22" rx="3"/>
+  <rect class="grp" x="24" y="144" width="288" height="28" rx="4"/>
+  <rect class="box" x="27" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="63" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="99" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="135" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="171" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="207" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="243" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="279" y="147" width="30" height="22" rx="3"/>
+  <rect class="grp" x="24" y="178" width="288" height="28" rx="4"/>
+  <rect class="box" x="27" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="63" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="99" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="135" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="171" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="207" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="243" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="279" y="181" width="30" height="22" rx="3"/>
+  <text class="hl" x="420" y="66">Theo cột a[j][i]: mỗi lần một line</text>
+  <rect class="grp" x="420" y="76" width="288" height="28" rx="4"/>
+  <rect class="red" x="423" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="459" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="495" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="531" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="567" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="603" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="639" y="79" width="30" height="22" rx="3"/>
+  <rect class="box" x="675" y="79" width="30" height="22" rx="3"/>
+  <rect class="grp" x="420" y="110" width="288" height="28" rx="4"/>
+  <rect class="red" x="423" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="459" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="495" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="531" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="567" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="603" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="639" y="113" width="30" height="22" rx="3"/>
+  <rect class="box" x="675" y="113" width="30" height="22" rx="3"/>
+  <rect class="grp" x="420" y="144" width="288" height="28" rx="4"/>
+  <rect class="red" x="423" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="459" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="495" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="531" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="567" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="603" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="639" y="147" width="30" height="22" rx="3"/>
+  <rect class="box" x="675" y="147" width="30" height="22" rx="3"/>
+  <rect class="grp" x="420" y="178" width="288" height="28" rx="4"/>
+  <rect class="red" x="423" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="459" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="495" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="531" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="567" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="603" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="639" y="181" width="30" height="22" rx="3"/>
+  <rect class="box" x="675" y="181" width="30" height="22" rx="3"/>
+  <path class="lg2" d="M42,216 L306,216" marker-end="url(#g)"/>
+  <path class="lr" d="M438,90 L438,210" marker-end="url(#r)"/>
+  <text class="good" x="24" y="240">1 miss (đỏ) rồi 7 hit (xanh) mỗi line</text>
+  <text class="bad" x="420" y="240">4 lần đọc = 4 miss; ma trận lớn: miss mọi lần</text>
+  <text class="s" x="24" y="262">mỗi khung xám = một cache line 64 byte = 8 double</text>
+  <rect class="grp" x="16" y="276" width="728" height="126" rx="12"/>
+  <text class="hl" x="28" y="296">False sharing: hai biến khác nhau, chung một line</text>
+  <rect class="app" x="32" y="308" width="110" height="40" rx="8"/>
+  <text class="cb" x="87" y="332">Core 0</text>
+  <rect class="srv" x="32" y="354" width="110" height="40" rx="8"/>
+  <text class="cb" x="87" y="378">Core 1</text>
+  <rect class="red" x="196" y="316" width="260" height="64" rx="8"/>
+  <text class="cb" x="326" y="344">cache line 64 byte</text>
+  <text class="codes" x="326" y="360" text-anchor="middle">a (core 0 ghi) | b (core 1 ghi)</text>
+  <path class="lr" d="M142,328 L196,336" marker-end="url(#r)"/>
+  <path class="lr" d="M142,374 L196,362" marker-end="url(#r)"/>
+  <text class="bad" x="470" y="340">mỗi lần ghi buộc core kia</text>
+  <text class="bad" x="470" y="358">nạp lại cả line</text>
+  <rect class="app" x="620" y="308" width="112" height="40" rx="8"/>
+  <text class="cb" x="676" y="332">line của a</text>
+  <rect class="app" x="620" y="354" width="112" height="40" rx="8"/>
+  <text class="cb" x="676" y="378">line của b</text>
+  <text class="good" x="676" y="300" text-anchor="middle">sửa</text>
+</svg>

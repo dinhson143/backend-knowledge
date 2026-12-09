@@ -14,6 +14,13 @@ BK.topic({
     idea: "Biết ngôn ngữ kiểm kiểu ở đâu (compiler, type checker hay runtime) để đặt lớp chặn đúng chỗ.",
     tradeoff: "Kiểm tĩnh bắt lỗi trước khi chạy nhưng phải khai báo kiểu; kiểm động linh hoạt nhưng lỗi lộ muộn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-type-systems-where-checked.svg",
+      caption: "Cùng một lỗi kiểu bị Java chặn lúc compile, bị mypy báo trước khi chạy, bị Python bắt khi dòng đó chạy, hoặc thành kết quả sai lặng lẽ.",
+      source: "https://peps.python.org/pep-0484/",
+    },
+  ],
   table: {
     head: ["Trục", "Câu hỏi", "Ví dụ"],
     rows: [

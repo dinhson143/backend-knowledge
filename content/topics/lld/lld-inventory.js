@@ -14,6 +14,12 @@ BK.topic({
     idea: "Giữ hàng hai pha (reserve rồi commit hoặc release), kiểm và giữ trong cùng một lock.",
     tradeoff: "Một lock thô dễ đúng nhưng chặn mọi SKU; lock mịn nhanh hơn mà phải giữ thứ tự lấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-inventory-reserve-commit.svg",
+      caption: "Tồn của `pen` ở kho HN qua năm lời gọi (nhập, giữ, gọi lại, đơn thiếu hàng, xác nhận) và vòng đời HELD, COMMITTED, RELEASED của Reservation.",
+    },
+  ],
   sections: [
     {
       title: "1. Requirements: câu hỏi làm rõ",
@@ -111,6 +117,33 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Năm lời gọi trên một SKU",
+      intro: "Kho HN nhập 10 `pen`, ngưỡng cảnh báo 3; không có `ink`.",
+      flow: true,
+      points: [
+        {
+          t: "**Nhập hàng** — `add_stock` tăng `on_hand` lên 10; khả dụng là 10.",
+          why: "Tồn khả dụng luôn tính bằng `on_hand - reserved`, không lưu riêng. Lưu riêng thì có ba số phải giữ khớp nhau, sửa thiếu một chỗ là lệch.",
+        },
+        {
+          t: "**Giữ 8 cho o1** — `reserved` lên 8, khả dụng còn 2 nên báo tồn thấp một lần.",
+          why: "`StockLevel.reserve` trả `True` chỉ khi khả dụng vừa đi từ ≥ 3 xuống dưới 3, nên đơn sau không báo lặp. Listener được gọi sau khi nhả lock để listener chậm không chặn đơn khác.",
+        },
+        {
+          t: "**Gọi lại o1** — Cùng `order_id` thì trả reservation cũ, tồn không đổi.",
+          why: "Bài đã chốt client có retry. Không kiểm `order_id` thì retry giữ thêm 8 món lần nữa: ở đây chỉ còn 2 nên retry nhận `OutOfStock` dù đơn đã giữ xong; kho còn đủ hàng thì đơn bị giữ gấp đôi.",
+        },
+        {
+          t: "**o2 thiếu ink** — Dòng `pen` giữ được, dòng `ink` thiếu: nhả `pen` rồi ném `OutOfStock`.",
+          why: "Đơn là all-or-nothing nên dòng đã giữ phải nhả trước khi báo lỗi. Thiếu bước nhả thì 2 `pen` kẹt ở `reserved` của một đơn không tồn tại.",
+        },
+        {
+          t: "**Xác nhận o1** — `commit` trừ cả `on_hand` lẫn `reserved` đi 8; Reservation thành COMMITTED.",
+          why: "Commit lần hai là no-op vì Reservation đã ở trạng thái đích. Release sau commit thì `move_to` ném `ValueError`, nên hàng đã xuất không bị trả lại kho.",
+        },
+      ],
     },
     {
       title: "4. Implementation",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gộp đọc-sửa-ghi vào một lời gọi atomic của collection, hoặc đổi cấu trúc cho hợp tỉ lệ đọc/ghi.",
     tradeoff: "Concurrent collection đổi đảm bảo toàn cục (`size`, duyệt nhất quán) lấy throughput.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-thread-safe-collections-get-put.svg",
+      caption: "Hai thread tự ghép `get` rồi `put` trên map thread-safe vẫn mất một lần đếm, còn `merge` gộp cả ba bước vào một lời gọi atomic.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+    },
+  ],
   table: {
     head: ["Cách", "Đọc", "Ghi", "Hợp khi"],
     rows: [

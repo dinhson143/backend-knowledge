@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bỏ mạng đặc quyền; mọi app đứng sau một proxy kiểm user, thiết bị và policy ở từng request.",
     tradeoff: "Cần inventory thiết bị, SSO có MFA và đưa từng app qua proxy; ứng dụng cũ phải sửa mới chạy được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/zero-trust-architecture-beyondcorp.svg",
+      caption: "Một request đi qua BeyondCorp: laptop trình chứng chỉ thiết bị cho access proxy, đăng nhập SSO, engine xét từng request rồi mới forward tới back-end.",
+      source: "https://research.google.com/pubs/archive/43231.pdf",
+    },
+  ],
   table: {
     head: ["", "Perimeter (VPN, firewall)", "Zero trust"],
     rows: [

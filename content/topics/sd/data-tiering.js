@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách theo tuổi: dữ liệu mới ở kho nhanh, dữ liệu cũ chuyển dần xuống kho rẻ hơn và chậm hơn.",
     tradeoff: "Đọc dữ liệu cold chậm và có phí truy xuất, thời gian lưu tối thiểu; query phải biết dữ liệu ở tầng nào.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-tiering-lifecycle.svg",
+      caption: "Bốn chặng của dữ liệu theo tuổi từ hot tới xoá, kèm việc cần chuẩn bị từ đầu và các bẫy chi phí của object storage.",
+      source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+    },
+  ],
   table: {
     head: ["Tầng", "Dữ liệu", "Kho thường dùng", "Đọc"],
     rows: [

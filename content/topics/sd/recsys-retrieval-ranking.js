@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tầng đầu lấy nhanh hàng trăm tới hàng nghìn ứng viên bằng embedding, tầng sau mới dùng model nặng trên tập nhỏ đó.",
     tradeoff: "Item bị tầng đầu bỏ sót thì tầng sau không cứu được; thêm nhiều model phải train, serve và đo riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/recsys-retrieval-ranking-funnel.svg",
+      caption: "Phễu gợi ý ba tầng: nhiều generator lấy nhanh hàng trăm tới hàng nghìn ứng viên, một model chung chấm lại còn khoảng 10, rồi re-ranking áp luật cuối.",
+      source: "https://developers.google.com/machine-learning/recommendation/overview/types",
+    },
+  ],
   sections: [
     {
       title: "Phễu ba tầng",

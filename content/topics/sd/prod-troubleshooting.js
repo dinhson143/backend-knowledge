@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đi từ câu hỏi cụ thể, loại dần nửa hệ thống còn khoẻ, và chỉ đổi một thứ khi đã đoán trước kết quả.",
     tradeoff: "Chậm hơn đoán mò ở mười phút đầu, nhưng không lạc vào giả thuyết sai và để lại ghi chép cho postmortem.",
   },
+  diagrams: [
+    {
+      src: "content/svg/prod-troubleshooting-loop.svg",
+      caption: "Vòng chẩn đoán bảy bước, giả thuyết sai thì quay lại khoanh vùng; ví dụ chia đôi chuỗi LB, API, cache, DB.",
+      source: "https://sre.google/sre-book/effective-troubleshooting/",
+    },
+  ],
   sections: [
     {
       title: "Vòng chẩn đoán",

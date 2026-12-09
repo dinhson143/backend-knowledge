@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lịch vesting theo ví dụ của Tech Interview Handbook: equity vest trong 4 năm, cliff một năm. Tháng 0 tới 11 chưa vest phần nào; ở tháng 12 nhận một lần 1/4; từ tháng 13 mỗi tháng thêm 1/48, đủ 100% ở tháng 48</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .ax { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .an { font-size: 12px; font-weight: 650; fill: #1f2937; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .vest { stroke: #14a37f; stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+      .cliff { fill: #fff7e6; stroke: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ví dụ của Tech Interview Handbook: vest trong 4 năm, cliff một năm, rồi chia đều theo tháng.</text>
+
+  <!-- Vùng trước cliff -->
+  <rect class="cliff" x="80" y="90" width="155" height="240"/>
+  <text class="sc" x="157" y="110">trước mốc cliff</text>
+
+  <!-- Lưới -->
+  <path class="grid" d="M80,270 L700,270 M80,210 L700,210 M80,150 L700,150 M80,90 L700,90"/>
+  <path class="grid dash" d="M235,90 L235,330 M390,90 L390,330 M545,90 L545,330 M700,90 L700,330"/>
+  <path class="axis" d="M80,90 L80,330 L700,330"/>
+
+  <!-- Nhãn trục -->
+  <text class="ax" x="72" y="334" text-anchor="end">0%</text>
+  <text class="ax" x="72" y="274" text-anchor="end">25%</text>
+  <text class="ax" x="72" y="214" text-anchor="end">50%</text>
+  <text class="ax" x="72" y="154" text-anchor="end">75%</text>
+  <text class="ax" x="72" y="94" text-anchor="end">100%</text>
+  <text class="ax" x="80" y="348" text-anchor="middle">0</text>
+  <text class="ax" x="235" y="348" text-anchor="middle">12</text>
+  <text class="ax" x="390" y="348" text-anchor="middle">24</text>
+  <text class="ax" x="545" y="348" text-anchor="middle">36</text>
+  <text class="ax" x="700" y="348" text-anchor="middle">48</text>
+  <text class="sc" x="390" y="368">tháng kể từ ngày vào làm (12 tháng = 1 năm) · trục dọc: phần equity đã vest</text>
+
+  <!-- Đường vesting: 0% tới tháng 12, nhảy lên 25%, rồi mỗi tháng thêm 1/48 -->
+  <path class="vest" d="M80,330 L235,330 L235,270 L247.9,270.0 L247.9,265.0 L260.8,265.0 L260.8,260.0 L273.8,260.0 L273.8,255.0 L286.7,255.0 L286.7,250.0 L299.6,250.0 L299.6,245.0 L312.5,245.0 L312.5,240.0 L325.4,240.0 L325.4,235.0 L338.3,235.0 L338.3,230.0 L351.3,230.0 L351.3,225.0 L364.2,225.0 L364.2,220.0 L377.1,220.0 L377.1,215.0 L390.0,215.0 L390.0,210.0 L402.9,210.0 L402.9,205.0 L415.8,205.0 L415.8,200.0 L428.8,200.0 L428.8,195.0 L441.7,195.0 L441.7,190.0 L454.6,190.0 L454.6,185.0 L467.5,185.0 L467.5,180.0 L480.4,180.0 L480.4,175.0 L493.3,175.0 L493.3,170.0 L506.3,170.0 L506.3,165.0 L519.2,165.0 L519.2,160.0 L532.1,160.0 L532.1,155.0 L545.0,155.0 L545.0,150.0 L557.9,150.0 L557.9,145.0 L570.8,145.0 L570.8,140.0 L583.8,140.0 L583.8,135.0 L596.7,135.0 L596.7,130.0 L609.6,130.0 L609.6,125.0 L622.5,125.0 L622.5,120.0 L635.4,120.0 L635.4,115.0 L648.3,115.0 L648.3,110.0 L661.3,110.0 L661.3,105.0 L674.2,105.0 L674.2,100.0 L687.1,100.0 L687.1,95.0 L700.0,95.0 L700.0,90.0"/>
+
+  <!-- Chú thích trên hình -->
+  <circle class="n" cx="110" cy="312" r="9"/><text class="nt" x="110" y="316">1</text>
+  <text class="an" x="124" y="316">0%</text>
+  <circle class="n" cx="222" cy="292" r="9"/><text class="nt" x="222" y="296">2</text>
+  <text class="an" x="228" y="258" text-anchor="end">25% ở tháng 12</text>
+  <circle class="n" cx="480" cy="205" r="9"/><text class="nt" x="480" y="209">3</text>
+  <text class="an" x="494" y="209">+1/48 mỗi tháng</text>
+  <text class="an" x="692" y="82" text-anchor="end">100% ở tháng 48</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">1</text>
+  <text class="lg" x="42" y="412">Tháng 0–11, trước mốc cliff: chưa vest phần nào; nghỉ lúc này thì chưa nhận cổ phần nào.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">2</text>
+  <text class="lg" x="42" y="434">Tháng 12, mốc cliff: vest một lần 1/4 tổng số cổ phần.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">3</text>
+  <text class="lg" x="42" y="456">Tháng 13–48: 3/4 còn lại chia đều cho 36 tháng, tức 1/48 mỗi tháng, đủ 100% ở tháng 48.</text>
+  <text class="sc" x="380" y="478">Lịch thật ghi trong offer letter: cliff bao lâu, vest theo tháng, quý hay năm.</text>
+</svg>

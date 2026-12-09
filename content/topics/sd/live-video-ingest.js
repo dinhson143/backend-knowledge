@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn giao thức ingest chịu được mất gói, giữ keyframe đều, và cộng từng chặng trễ thành một ngân sách.",
     tradeoff: "Trễ thấp nghĩa là buffer mỏng: mạng chập chờn thì rơi gói, giật hình thay vì chờ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/live-video-ingest-path.svg",
+      caption: "Năm chặng của một luồng live từ encoder tới player, và phần trễ do đóng gói cộng hold back của HLS so với LL-HLS.",
+      source: "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices",
+    },
+  ],
   sections: [
     {
       title: "Đường đi của một luồng live",

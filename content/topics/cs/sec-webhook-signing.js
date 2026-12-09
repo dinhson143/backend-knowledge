@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chứng minh nguồn bằng chữ ký chung secret, chứng minh độ mới bằng timestamp trong phần được ký, chống trùng bằng event id.",
     tradeoff: "Secret phải xoay định kỳ, cần dung sai đồng hồ, và bên nhận phải lưu event id đã xử lý.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-webhook-signing-receiver-checks.svg",
+      caption: "Bên nhận đọc raw body, kiểm HMAC với mọi secret đang dùng, kiểm timestamp, dedupe theo event id rồi mới đưa event vào queue.",
+      source: "https://docs.stripe.com/webhooks",
+    },
+  ],
   table: {
     head: ["Việc phải làm ở bên nhận", "Bỏ qua thì"],
     rows: [

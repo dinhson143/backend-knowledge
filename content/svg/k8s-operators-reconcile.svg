@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 588" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Operator trong cluster: người dùng apply custom resource SampleDB; operator watch qua informer cache, đưa tên object vào work queue; Reconcile đọc object, dọn và gỡ finalizer khi bị xoá, gắn finalizer, tạo object con có ownerReferences, ghi status rồi trả requeue hoặc xong</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="586" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="170" y="40" width="330" height="358" rx="12"/>
+  <text class="hl" x="182" y="60">Operator (Deployment)</text>
+  <rect class="srv" x="186" y="146" width="298" height="238" rx="12"/>
+  <text class="hl" x="198" y="166">Reconcile(shop/mydb)</text>
+  <rect class="grp" x="520" y="130" width="224" height="216" rx="12"/>
+  <text class="hl" x="532" y="150">Object con · ownerReferences</text>
+  <rect class="app" x="16" y="60" width="136" height="56" rx="8"/>
+  <text class="hc" x="84" y="85">kubectl apply</text>
+  <text class="sc" x="84" y="101">SampleDB mydb</text>
+  <rect class="cp" x="16" y="160" width="136" height="120" rx="8"/>
+  <text class="hc" x="84" y="201">kube-apiserver</text>
+  <text class="sc" x="84" y="217">+ etcd</text>
+  <text class="sc" x="84" y="233">spec, finalizers</text>
+  <text class="sc" x="84" y="249">status</text>
+  <rect class="box" x="186" y="70" width="140" height="56" rx="8"/>
+  <text class="hc" x="256" y="95">Informer cache</text>
+  <text class="sc" x="256" y="111">watch SampleDB + con</text>
+  <rect class="box" x="344" y="70" width="140" height="56" rx="8"/>
+  <text class="hc" x="414" y="95">Work queue</text>
+  <text class="sc" x="414" y="111">shop/mydb</text>
+  <rect class="box" x="204" y="176" width="268" height="36" rx="8"/>
+  <text class="sc" x="338" y="199">đọc bản mới nhất của mydb từ cache</text>
+  <rect class="box" x="204" y="220" width="268" height="36" rx="8"/>
+  <text class="sc" x="338" y="243">có deletionTimestamp: dọn, gỡ finalizer</text>
+  <rect class="box" x="204" y="264" width="268" height="36" rx="8"/>
+  <text class="sc" x="338" y="287">chưa có finalizer: gắn finalizer</text>
+  <rect class="box" x="204" y="308" width="268" height="36" rx="8"/>
+  <text class="sc" x="338" y="331">create/update con, gắn ownerReferences</text>
+  <rect class="ext" x="520" y="40" width="224" height="64" rx="8"/>
+  <text class="hc" x="632" y="69">Tài nguyên ngoài</text>
+  <text class="sc" x="632" y="85">ví dụ bucket backup</text>
+  <rect class="box" x="536" y="160" width="192" height="40" rx="8"/>
+  <text class="hc" x="632" y="185">StatefulSet mydb</text>
+  <rect class="box" x="536" y="212" width="192" height="40" rx="8"/>
+  <text class="hc" x="632" y="237">Service mydb</text>
+  <rect class="box" x="536" y="264" width="192" height="40" rx="8"/>
+  <text class="hc" x="632" y="289">Job backup</text>
+  <path class="ln" d="M84,116 L84,158" marker-end="url(#a)"/>
+  <path class="ln dash" d="M152,190 L164,190 L164,98 L184,98" marker-end="url(#a)"/>
+  <text class="lb" x="114" y="142">watch</text>
+  <path class="ln" d="M326,98 L342,98" marker-end="url(#a)"/>
+  <path class="ln" d="M414,126 L414,174" marker-end="url(#a)"/>
+  <path class="ln" d="M204,194 L204,194"/>
+  <circle class="n" cx="204" cy="194" r="9"/><text class="nt" x="204" y="198">1</text>
+  <path class="ln" d="M204,238 L204,238"/>
+  <circle class="n" cx="204" cy="238" r="9"/><text class="nt" x="204" y="242">2</text>
+  <path class="ln" d="M204,282 L204,282"/>
+  <circle class="n" cx="204" cy="282" r="9"/><text class="nt" x="204" y="286">3</text>
+  <path class="ln" d="M204,326 L204,326"/>
+  <circle class="n" cx="204" cy="326" r="9"/><text class="nt" x="204" y="330">4</text>
+  <path class="ln dash" d="M472,238 L496,238 L496,72 L518,72" marker-end="url(#a)"/>
+  <text class="lb" x="500" y="120" text-anchor="start">dọn</text>
+  <path class="ln" d="M472,326 L518,326" marker-end="url(#a)"/>
+  <path class="ln" d="M300,384 L300,412 L84,412 L84,282" marker-end="url(#a)"/>
+  <text class="lb" x="206" y="430">PATCH /status</text>
+  <circle class="n" cx="190" cy="412" r="9"/><text class="nt" x="190" y="416">5</text>
+  <path class="ln" d="M204,368 L204,368"/>
+  <circle class="n" cx="204" cy="368" r="9"/><text class="nt" x="204" y="372">6</text>
+  <text class="lb" x="220" y="372">trả lỗi hoặc RequeueAfter: chạy lại sau</text>
+  <line x1="20" y1="450" x2="740" y2="450" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">1</text>
+  <text class="lg" x="42" y="474">Nhận tên object từ queue rồi đọc bản mới nhất; request không nói sự kiện gì đã xảy ra.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">2</text>
+  <text class="lg" x="42" y="494">Object có deletionTimestamp: dọn tài nguyên ngoài, gỡ finalizer rồi dừng.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">3</text>
+  <text class="lg" x="42" y="514">Chưa có finalizer thì gắn, để lần xoá sau operator kịp dọn.</text>
+  <circle class="n" cx="28" cy="530" r="8"/><text class="nt" x="28" y="534">4</text>
+  <text class="lg" x="42" y="534">So với trạng thái mong muốn, create hoặc update object con, gắn ownerReferences về mydb.</text>
+  <circle class="n" cx="28" cy="550" r="8"/><text class="nt" x="28" y="554">5</text>
+  <text class="lg" x="42" y="554">Ghi conditions qua endpoint /status để người dùng thấy mydb đang ở đâu.</text>
+  <circle class="n" cx="28" cy="570" r="8"/><text class="nt" x="28" y="574">6</text>
+  <text class="lg" x="42" y="574">Lỗi hoặc cần kiểm lại thì requeue; xong thì chờ thay đổi kế tiếp.</text>
+</svg>

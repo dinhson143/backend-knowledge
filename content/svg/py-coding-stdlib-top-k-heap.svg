@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trace top_k([5, 1, 9, 3, 7], k=3) bằng heapq: mỗi phần tử được heappush; khi heap có 4 phần tử thì heappop bỏ phần tử nhỏ nhất ở đỉnh h[0]; bước 4 bỏ 1, bước 5 bỏ 3; heap cuối còn 5, 7, 9 và sorted(h, reverse=True) trả [9, 7, 5]; mỗi bước O(log k), cả vòng O(n log k)</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .row { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .cell { fill: #fff; stroke: #94a3b8; stroke-width: 1.1; }
+      .top { fill: #dbe8fd; stroke: #3b7ff5; stroke-width: 1.4; }
+      .popc { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.3; }
+      .res { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .hm { font-size: 12.5px; font-weight: 650; fill: #475569; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26"><tspan class="cd">top_k([5, 1, 9, 3, 7], k=3)</tspan>: min-heap giữ k phần tử lớn nhất, đỉnh là phần tử nhỏ nhất.</text>
+  <text class="hm" x="80" y="62">x</text>
+  <text class="hl" x="128" y="62">sau heappush(h, x)</text>
+  <text class="hm" x="350" y="62">len(h) &gt; 3?</text>
+  <text class="hm" x="440" y="62">heappop bỏ</text>
+  <text class="hl" x="498" y="62">heap còn lại</text>
+  <text class="hl" x="630" y="62">đỉnh</text>
+  <rect class="row" x="20" y="74" width="720" height="36" rx="6"/>
+  <circle class="n" cx="38" cy="92" r="9"/><text class="nt" x="38" y="96">1</text>
+  <text class="cm" x="80" y="96">5</text>
+  <rect class="top" x="128" y="78" width="34" height="28" rx="4"/><text class="cm" x="145" y="96">5</text>
+  <text class="cm" x="350" y="96">1 ≤ 3</text>
+  <text class="sc" x="440" y="96">không</text>
+  <rect class="top" x="498" y="78" width="34" height="28" rx="4"/><text class="cm" x="515" y="96">5</text>
+  <text class="lg" x="630" y="96">h[0] = 5</text>
+  <rect class="row" x="20" y="120" width="720" height="36" rx="6"/>
+  <circle class="n" cx="38" cy="138" r="9"/><text class="nt" x="38" y="142">2</text>
+  <text class="cm" x="80" y="142">1</text>
+  <rect class="top" x="128" y="124" width="34" height="28" rx="4"/><text class="cm" x="145" y="142">1</text>
+  <rect class="cell" x="168" y="124" width="34" height="28" rx="4"/><text class="cm" x="185" y="142">5</text>
+  <text class="cm" x="350" y="142">2 ≤ 3</text>
+  <text class="sc" x="440" y="142">không</text>
+  <rect class="top" x="498" y="124" width="34" height="28" rx="4"/><text class="cm" x="515" y="142">1</text>
+  <rect class="cell" x="538" y="124" width="34" height="28" rx="4"/><text class="cm" x="555" y="142">5</text>
+  <text class="lg" x="630" y="142">h[0] = 1</text>
+  <rect class="row" x="20" y="166" width="720" height="36" rx="6"/>
+  <circle class="n" cx="38" cy="184" r="9"/><text class="nt" x="38" y="188">3</text>
+  <text class="cm" x="80" y="188">9</text>
+  <rect class="top" x="128" y="170" width="34" height="28" rx="4"/><text class="cm" x="145" y="188">1</text>
+  <rect class="cell" x="168" y="170" width="34" height="28" rx="4"/><text class="cm" x="185" y="188">5</text>
+  <rect class="cell" x="208" y="170" width="34" height="28" rx="4"/><text class="cm" x="225" y="188">9</text>
+  <text class="cm" x="350" y="188">3 ≤ 3</text>
+  <text class="sc" x="440" y="188">không</text>
+  <rect class="top" x="498" y="170" width="34" height="28" rx="4"/><text class="cm" x="515" y="188">1</text>
+  <rect class="cell" x="538" y="170" width="34" height="28" rx="4"/><text class="cm" x="555" y="188">5</text>
+  <rect class="cell" x="578" y="170" width="34" height="28" rx="4"/><text class="cm" x="595" y="188">9</text>
+  <text class="lg" x="630" y="188">h[0] = 1</text>
+  <rect class="row" x="20" y="212" width="720" height="36" rx="6"/>
+  <circle class="n" cx="38" cy="230" r="9"/><text class="nt" x="38" y="234">4</text>
+  <text class="cm" x="80" y="234">3</text>
+  <rect class="top" x="128" y="216" width="34" height="28" rx="4"/><text class="cm" x="145" y="234">1</text>
+  <rect class="cell" x="168" y="216" width="34" height="28" rx="4"/><text class="cm" x="185" y="234">3</text>
+  <rect class="cell" x="208" y="216" width="34" height="28" rx="4"/><text class="cm" x="225" y="234">5</text>
+  <rect class="cell" x="248" y="216" width="34" height="28" rx="4"/><text class="cm" x="265" y="234">9</text>
+  <text class="cm" x="350" y="234">4 &gt; 3</text>
+  <rect class="popc" x="423" y="216" width="34" height="28" rx="4"/><text class="cm" x="440" y="234">1</text>
+  <rect class="top" x="498" y="216" width="34" height="28" rx="4"/><text class="cm" x="515" y="234">3</text>
+  <rect class="cell" x="538" y="216" width="34" height="28" rx="4"/><text class="cm" x="555" y="234">5</text>
+  <rect class="cell" x="578" y="216" width="34" height="28" rx="4"/><text class="cm" x="595" y="234">9</text>
+  <text class="lg" x="630" y="234">h[0] = 3</text>
+  <rect class="row" x="20" y="258" width="720" height="36" rx="6"/>
+  <circle class="n" cx="38" cy="276" r="9"/><text class="nt" x="38" y="280">5</text>
+  <text class="cm" x="80" y="280">7</text>
+  <rect class="top" x="128" y="262" width="34" height="28" rx="4"/><text class="cm" x="145" y="280">3</text>
+  <rect class="cell" x="168" y="262" width="34" height="28" rx="4"/><text class="cm" x="185" y="280">5</text>
+  <rect class="cell" x="208" y="262" width="34" height="28" rx="4"/><text class="cm" x="225" y="280">7</text>
+  <rect class="cell" x="248" y="262" width="34" height="28" rx="4"/><text class="cm" x="265" y="280">9</text>
+  <text class="cm" x="350" y="280">4 &gt; 3</text>
+  <rect class="popc" x="423" y="262" width="34" height="28" rx="4"/><text class="cm" x="440" y="280">3</text>
+  <rect class="top" x="498" y="262" width="34" height="28" rx="4"/><text class="cm" x="515" y="280">5</text>
+  <rect class="cell" x="538" y="262" width="34" height="28" rx="4"/><text class="cm" x="555" y="280">7</text>
+  <rect class="cell" x="578" y="262" width="34" height="28" rx="4"/><text class="cm" x="595" y="280">9</text>
+  <text class="lg" x="630" y="280">h[0] = 5</text>
+
+  <rect class="res" x="20" y="306" width="720" height="36" rx="6"/>
+  <text class="cd" x="34" y="328">return sorted(h, reverse=True)  →  [9, 7, 5]</text>
+
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <rect class="top" x="22" y="370" width="16" height="14" rx="3"/>
+  <text class="lg" x="46" y="382">Ô xanh là đỉnh h[0], phần tử nhỏ nhất; ô đỏ là phần tử bị heappop bỏ. Heap ghi theo thứ tự tăng cho dễ đọc,</text>
+  <text class="lg" x="46" y="400">không phải thứ tự trong mảng bên dưới. Heap không bao giờ quá k + 1 = 4 phần tử, nên mỗi push, pop là O(log k).</text>
+  <text class="lg" x="46" y="418">Cả vòng O(n log k); k gần n thì sorted() rẻ hơn, k = 1 thì max().</text>
+</svg>

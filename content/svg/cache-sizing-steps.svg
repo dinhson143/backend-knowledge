@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Năm bước định cỡ cache và bảng tải còn xuống DB: với 50.000 QPS đọc, hit ratio 80, 90, 95, 99, 99,9% để lại 10.000, 5.000, 2.500, 500, 50 QPS xuống DB; DB chịu 2.000 QPS đọc thì cần hit ratio ít nhất 96%</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Từ dữ liệu được đọc tới số node: mỗi bước dùng kết quả bước trước.</text>
+  <rect class="box" x="20" y="44" width="136" height="86" rx="8"/>
+  <text class="c" x="88" y="82">Working set</text>
+  <text class="sc" x="88" y="101">key đọc trong 24 giờ</text>
+  <text class="sc" x="88" y="120">× MEMORY USAGE</text>
+  <circle class="n" cx="34" cy="58" r="9"/><text class="nt" x="34" y="62">1</text>
+  <path class="ln" d="M156,88 L164,88" marker-end="url(#a)"/>
+  <rect class="app" x="166" y="44" width="136" height="86" rx="8"/>
+  <text class="c" x="234" y="82">Hit ratio mục tiêu</text>
+  <text class="sc" x="234" y="101">DB 2.000 / hệ 50.000</text>
+  <text class="sc" x="234" y="120">→ hit ≥ 96%</text>
+  <circle class="n" cx="180" cy="58" r="9"/><text class="nt" x="180" y="62">2</text>
+  <path class="ln" d="M302,88 L310,88" marker-end="url(#a)"/>
+  <rect class="box" x="312" y="44" width="136" height="86" rx="8"/>
+  <text class="c" x="380" y="82">Miss ratio curve</text>
+  <text class="sc" x="380" y="101">dung lượng nhỏ nhất</text>
+  <text class="sc" x="380" y="120">đạt 96% (đo trace)</text>
+  <circle class="n" cx="326" cy="58" r="9"/><text class="nt" x="326" y="62">3</text>
+  <path class="ln" d="M448,88 L456,88" marker-end="url(#a)"/>
+  <rect class="box" x="458" y="44" width="136" height="86" rx="8"/>
+  <text class="c" x="526" y="82">Chừa RAM</text>
+  <text class="sc" x="526" y="101">buffer, fork</text>
+  <text class="sc" x="526" y="120">ElastiCache chừa 25%</text>
+  <circle class="n" cx="472" cy="58" r="9"/><text class="nt" x="472" y="62">4</text>
+  <path class="ln" d="M594,88 L602,88" marker-end="url(#a)"/>
+  <rect class="box" x="604" y="44" width="136" height="86" rx="8"/>
+  <text class="c" x="672" y="82">Shard + replica</text>
+  <text class="sc" x="672" y="101">working set</text>
+  <text class="sc" x="672" y="120">÷ maxmemory 1 node</text>
+  <circle class="n" cx="618" cy="58" r="9"/><text class="nt" x="618" y="62">5</text>
+  <text class="ttl" x="20" y="160">QPS còn xuống DB khi hệ nhận 50.000 QPS đọc</text>
+  <text class="lg" x="24" y="192">hit 80%</text>
+  <rect x="90" y="176" width="560.0" height="22" rx="3" fill="#d64545"/>
+  <text class="lg" x="658" y="192">10.000 QPS</text>
+  <text class="lg" x="24" y="226">hit 90%</text>
+  <rect x="90" y="210" width="280.0" height="22" rx="3" fill="#d64545"/>
+  <text class="lg" x="378" y="226">5.000 QPS</text>
+  <text class="lg" x="24" y="260">hit 95%</text>
+  <rect x="90" y="244" width="140.0" height="22" rx="3" fill="#d64545"/>
+  <text class="lg" x="238" y="260">2.500 QPS</text>
+  <text class="lg" x="24" y="294">hit 99%</text>
+  <rect x="90" y="278" width="28.0" height="22" rx="3" fill="#14a37f"/>
+  <text class="lg" x="126" y="294">500 QPS</text>
+  <text class="lg" x="24" y="328">hit 99,9%</text>
+  <rect x="90" y="312" width="3.0" height="22" rx="3" fill="#14a37f"/>
+  <text class="lg" x="101" y="328">50 QPS</text>
+  <path class="ln dash" d="M202,170 L202,350" style="stroke:#1d4ed8"/>
+  <text class="lb" x="208" y="366">DB chịu 2.000 QPS đọc</text>
+  <text class="s" x="20" y="388">Tải DB tỉ lệ với miss ratio: 99% lên 99,9% giảm 10 lần. Tính ở tải đỉnh.</text>
+  <text class="s" x="20" y="406">Cache nguội sau deploy thì gần như mọi lượt đọc xuống DB.</text>
+</svg>

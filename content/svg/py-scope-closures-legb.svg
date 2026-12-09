@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Tra tên theo LEGB: hàm g nằm trong make, make nằm trong module app.py; g trả v, x, len: v tìm thấy ở Enclosing qua cell, x ở Global của module nơi g được định nghĩa, len ở Built-in; tên được gán trong g là local cả g. Bên phải: ba lambda tạo trong vòng lặp cùng trỏ một cell i, gọi lúc i đã là 2 nên ra [2, 2, 2]; lambda i=i lưu default lúc tạo nên ra [0, 1, 2]</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .sb { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .sg { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .se { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .sl { fill: #eef4ff; stroke: #3b7ff5; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .cell { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.5; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.3; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Tên được tra lúc chạy, từ trong ra ngoài. Closure giữ biến (cell), không chụp giá trị.</text>
+
+  <!-- LEGB -->
+  <rect class="sb" x="20" y="44" width="384" height="262" rx="12"/>
+  <text class="hl" x="34" y="64">B · Built-in</text><text class="code" x="140" y="64">len, print, list</text>
+  <circle class="n" cx="20" cy="44" r="9"/><text class="nt" x="20" y="48">5</text>
+  <rect class="sg" x="34" y="74" width="356" height="222" rx="10"/>
+  <text class="hl" x="46" y="94">G · module app.py</text><text class="code" x="190" y="94">x = 10</text>
+  <circle class="n" cx="34" cy="74" r="9"/><text class="nt" x="34" y="78">4</text>
+  <rect class="se" x="48" y="104" width="328" height="182" rx="10"/>
+  <text class="hl" x="60" y="124">E · def make():</text><text class="code" x="180" y="124">v = 1 ... v = 2</text>
+  <circle class="n" cx="48" cy="104" r="9"/><text class="nt" x="48" y="108">3</text>
+  <rect class="sl" x="62" y="134" width="300" height="142" rx="10"/>
+  <text class="hl" x="74" y="154">L · def g():</text><text class="code" x="166" y="154">return v, x, len</text>
+  <circle class="n" cx="62" cy="134" r="9"/><text class="nt" x="62" y="138">2</text>
+  <text class="code" x="80" y="182">v</text><text class="s" x="96" y="182">không có ở L → thấy ở E: 2</text>
+  <text class="code" x="80" y="204">x</text><text class="s" x="96" y="204">qua L, E → thấy ở G: 10</text>
+  <text class="code" x="80" y="226">len</text><text class="s" x="110" y="226">qua L, E, G → thấy ở B</text>
+  <text class="s" x="74" y="252">Gán tên ở bất kỳ đâu trong g()</text>
+  <text class="s" x="74" y="268">thì tên đó là local cả g().</text>
+  <circle class="n" cx="350" cy="258" r="9"/><text class="nt" x="350" y="262">1</text>
+
+  <!-- Late binding -->
+  <rect class="grp" x="420" y="44" width="320" height="262" rx="12"/>
+  <text class="code" x="432" y="66">[lambda: i for i in range(3)]</text>
+  <rect class="box" x="440" y="78" width="80" height="28" rx="6"/><text class="c" x="480" y="97">lambda #0</text>
+  <rect class="box" x="540" y="78" width="80" height="28" rx="6"/><text class="c" x="580" y="97">lambda #1</text>
+  <rect class="box" x="640" y="78" width="80" height="28" rx="6"/><text class="c" x="680" y="97">lambda #2</text>
+  <rect class="cell" x="530" y="130" width="100" height="30" rx="6"/><text class="cc" x="580" y="150">cell i → 2</text>
+  <path class="ln" d="M480,106 L548,128" marker-end="url(#a)"/>
+  <path class="ln" d="M580,106 L580,128" marker-end="url(#a)"/>
+  <path class="ln" d="M680,106 L612,128" marker-end="url(#a)"/>
+  <text class="s" x="432" y="182">gọi sau vòng lặp, cùng đọc một cell</text>
+  <text class="cc" x="690" y="182">[2, 2, 2]</text>
+
+  <line x1="432" y1="196" x2="728" y2="196" stroke="#e2e8f0"/>
+  <text class="code" x="432" y="216">[lambda i=i: i for i in range(3)]</text>
+  <rect class="box" x="440" y="228" width="80" height="28" rx="6"/><text class="cc" x="480" y="247">i=0</text>
+  <rect class="box" x="540" y="228" width="80" height="28" rx="6"/><text class="cc" x="580" y="247">i=1</text>
+  <rect class="box" x="640" y="228" width="80" height="28" rx="6"/><text class="cc" x="680" y="247">i=2</text>
+  <text class="s" x="432" y="280">default tính một lần lúc tạo hàm</text>
+  <text class="cc" x="690" y="280">[0, 1, 2]</text>
+  <text class="s" x="432" y="298">partial(f, i) cũng chốt giá trị lúc tạo.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="324" x2="740" y2="324" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="344" r="8"/><text class="nt" x="28" y="348">1</text>
+  <text class="lg" x="42" y="348">Lúc compile: tên được gán ở đâu trong hàm là local cả hàm; đọc trước khi gán ném UnboundLocalError.</text>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">2</text>
+  <text class="lg" x="42" y="368">L: tìm trong local của hàm đang chạy.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">3</text>
+  <text class="lg" x="42" y="388">E: tìm trong hàm bao qua cell, đọc giá trị cell lúc gọi (late binding).</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">4</text>
+  <text class="lg" x="42" y="408">G: global của module nơi hàm được định nghĩa, không phải nơi gọi.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">5</text>
+  <text class="lg" x="42" y="428">B: builtins; vẫn không thấy thì NameError.</text>
+</svg>

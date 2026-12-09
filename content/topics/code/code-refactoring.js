@@ -14,6 +14,13 @@ BK.topic({
     idea: "Có test trước, mỗi bước vài phút, commit riêng phần refactor và phần đổi hành vi.",
     tradeoff: "Tốn thời gian viết test cho code cũ trước khi được sửa nó.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-refactoring-loop.svg",
+      caption: "Vòng refactor an toàn: test chốt hành vi, một bước nhỏ, chạy test ngay, xanh thì commit còn đỏ thì sửa hoặc hoàn tác, đổi hành vi để ở commit riêng.",
+      source: "https://refactoring.com/",
+    },
+  ],
   table: {
     head: ["Code smell", "Refactoring thường dùng"],
     rows: [
@@ -27,14 +34,6 @@ BK.topic({
     ],
   },
   points: [
-    {
-      t: "**Chỉ refactor khi test xanh**: test đỏ thì sửa cho xanh trước, rồi mới đổi cấu trúc.",
-      why: "Fowler: refactor dựa vào bộ regression test tốt; vùng sắp sửa mà test yếu thì thêm một hai test trước (https://martinfowler.com/bliki/OpportunisticRefactoring.html).",
-    },
-    {
-      t: "**Tách refactor khỏi đổi hành vi**: commit hoặc PR refactor riêng, PR tính năng riêng.",
-      why: "Google eng-practices: refactoring nên ở change riêng, trừ dọn nhỏ như đổi tên biến cục bộ (https://google.github.io/eng-practices/review/developer/small-cls.html).",
-    },
     "**Camp site rule**: để code tốt hơn lúc mình đến, dọn ngay khi thấy, mỗi lần vài phút; xem `technical-debt`.",
     {
       t: "**Code legacy chưa có test**: viết test chốt hành vi hiện tại, kể cả chỗ sai, rồi refactor; sửa chỗ sai ở commit riêng.",
@@ -43,6 +42,32 @@ BK.topic({
     "**Dùng công cụ IDE** cho rename, extract, move: công cụ đổi đủ mọi chỗ gọi, ít sai hơn sửa tay.",
   ],
   sections: [
+    {
+      title: "Một vòng refactor an toàn",
+      flow: true,
+      points: [
+        {
+          t: "**Chốt hành vi bằng test** — test chạy trên bản cũ phải xanh; test đỏ thì sửa cho xanh trước, rồi mới đổi cấu trúc.",
+          why: "Fowler: refactor dựa vào bộ regression test tốt; vùng sắp sửa mà test yếu thì thêm một hai test trước (https://martinfowler.com/bliki/OpportunisticRefactoring.html). Ví dụ dưới chạy `cases` trên `invoice_before` trước khi tách hàm.",
+        },
+        {
+          t: "**Làm một bước nhỏ có tên** — một refactoring trong catalog, như Extract Function `subtotal`.",
+          why: "Tên refactoring theo catalog của Fowler (https://refactoring.com/catalog/). Bước vài phút thì nếu hỏng chỉ có một chỗ để nghi.",
+        },
+        {
+          t: "**Chạy test ngay sau bước đó** — xanh thì commit; đỏ thì sửa hoặc hoàn tác đúng bước vừa làm.",
+          why: "Fowler: hệ thống luôn chạy được sau mỗi bước refactor (https://refactoring.com/). Dồn nhiều bước rồi mới chạy test thì lỗi của các bước trộn vào nhau, không biết bước nào gây ra.",
+        },
+        {
+          t: "**Lặp bước kế** — Extract Function `apply_vip`, rồi tiếp tới khi cấu trúc đủ rõ.",
+          why: "Mỗi vòng để lại hệ thống chạy được, nên dừng ở vòng nào cũng merge được, không cần nhánh dài cả tuần.",
+        },
+        {
+          t: "**Đổi hành vi ở commit riêng** — commit hoặc PR refactor riêng, sửa bug hay thêm tính năng riêng.",
+          why: "Google eng-practices: refactoring nên ở change riêng, trừ dọn nhỏ như đổi tên biến cục bộ (https://google.github.io/eng-practices/review/developer/small-cls.html). Commit refactor mà test phải đổi đáp án là dấu hiệu hành vi đã đổi ngoài ý muốn.",
+        },
+      ],
+    },
     {
       title: "Ví dụ Python: Extract Function có test chốt hành vi",
       code: {

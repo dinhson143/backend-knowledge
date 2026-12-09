@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ cho 50 lời gọi chạy cùng lúc (semaphore), hoặc queue `maxsize=1000` với 50 worker.",
     tradeoff: "Job chạy lâu hơn, và giới hạn phải đo: thấp thì phí công suất, cao thì vẫn quá tải.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-backpressure-bounded-queue.svg",
+      caption: "Queue 1000 chỗ và 50 worker chặn cả số việc đang chờ lẫn số việc đang chạy, còn `gather` cả 200.000 việc thì bộ nhớ và kết nối bùng nổ.",
+      source: "https://docs.python.org/3/library/asyncio-queue.html",
+    },
+  ],
   table: {
     head: ["Công cụ", "Python asyncio", "JS / Node.js", "Go", "Java"],
     rows: [
@@ -51,6 +58,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Bounded queue với N worker",
+      flow: true,
+      points: [
+        {
+          t: "**Producer `put`** từng việc vào queue có `maxsize`; queue đầy thì `put` chờ.",
+          why: "Đây chính là backpressure: producer bị kéo chậm theo tốc độ worker. `maxsize <= 0` là queue vô hạn, mất tác dụng này (https://docs.python.org/3/library/asyncio-queue.html).",
+        },
+        {
+          t: "**N worker `get`** việc ra và xử lý; số việc đang chạy không vượt N.",
+          why: "Queue giới hạn số việc đang chờ, số worker giới hạn số việc đang chạy. Cần cả hai thì bộ nhớ mới có trần.",
+        },
+        {
+          t: "**Lời gọi ra ngoài** không vượt N, khớp pool kết nối và rate limit phía sau.",
+          why: "Chọn N theo tài nguyên khan hiếm nhất: cỡ DB pool, rate limit của API, hay số core. Chọn quá cao thì vẫn nhận 429, quá thấp thì phí công suất.",
+        },
+        {
+          t: "**Mỗi `get` một `task_done`**; producer `await queue.join()` để biết mọi việc đã xong.",
+          why: "`join` chờ tới khi số việc chưa xong về 0 (https://docs.python.org/3/library/asyncio-queue.html). Đặt `task_done` trong `finally`, vì thiếu một lần là `join` chờ mãi.",
+        },
+      ],
+    },
     {
       title: "Dấu hiệu thiếu backpressure",
       table: {

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">So sánh cách lưu của list, dict hoặc set, và deque: list là mảng con trỏ liền kề nên l[k] O(1) nhưng insert(0, x) phải dịch mọi phần tử và x in l quét tuần tự O(n); dict và set tính hash của key rồi nhảy tới ô nên tra O(1) trung bình, mọi key cùng hash thì thành O(n); deque là chuỗi khối nên thêm bớt hai đầu O(1) còn tới giữa phải đi qua các khối O(n)</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .cell { fill: #eef4ff; stroke: #3b7ff5; stroke-width: 1.1; }
+      .emp { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; }
+      .hit { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.5; }
+      .blk { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .ok { font-size: 12px; fill: #0f766e; font-weight: 650; }
+      .bad { font-size: 12px; fill: #b91c1c; font-weight: 650; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.3; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="348" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Big-O đến từ cách lưu: mảng liền kề, bảng hash, hay chuỗi khối.</text>
+
+  <!-- list -->
+  <rect class="grp" x="20" y="44" width="232" height="246" rx="10"/>
+  <text class="hc" x="32" y="66">list: mảng con trỏ</text>
+  <rect class="cell" x="36" y="84" width="36" height="30"/><text class="cc" x="54" y="103">p0</text>
+  <rect class="cell" x="72" y="84" width="36" height="30"/><text class="cc" x="90" y="103">p1</text>
+  <rect class="cell" x="108" y="84" width="36" height="30"/><text class="cc" x="126" y="103">p2</text>
+  <rect class="cell" x="144" y="84" width="36" height="30"/><text class="cc" x="162" y="103">p3</text>
+  <rect class="emp" x="180" y="84" width="36" height="30"/>
+  <path class="lo" d="M54,120 C62,132 82,132 90,120" marker-end="url(#o)"/>
+  <path class="lo" d="M90,120 C98,132 118,132 126,120" marker-end="url(#o)"/>
+  <path class="lo" d="M126,120 C134,132 154,132 162,120" marker-end="url(#o)"/>
+  <path class="lo" d="M162,120 C170,132 190,132 198,120" marker-end="url(#o)"/>
+  <text class="s" x="32" y="152">insert(0, x): dịch mọi phần tử</text>
+  <text class="ok" x="32" y="182">l[k], append: O(1)</text>
+  <text class="s" x="32" y="198">append: amortized, đôi khi resize</text>
+  <text class="bad" x="32" y="224">insert(0, x), pop(0): O(n)</text>
+  <text class="bad" x="32" y="248">x in l: O(n)</text>
+  <text class="s" x="32" y="264">quét từng ô tới khi gặp</text>
+
+  <!-- dict / set -->
+  <rect class="grp" x="264" y="44" width="232" height="246" rx="10"/>
+  <text class="hc" x="276" y="66">dict, set: bảng hash</text>
+  <text class="code" x="276" y="92">hash(key)</text>
+  <path class="ln" d="M346,88 L374,88 L374,108" marker-end="url(#a)"/>
+  <rect class="emp" x="284" y="112" width="26" height="28"/>
+  <rect class="cell" x="310" y="112" width="26" height="28"/>
+  <rect class="emp" x="336" y="112" width="26" height="28"/>
+  <rect class="hit" x="362" y="112" width="26" height="28"/>
+  <rect class="emp" x="388" y="112" width="26" height="28"/>
+  <rect class="cell" x="414" y="112" width="26" height="28"/>
+  <rect class="emp" x="440" y="112" width="26" height="28"/>
+  <rect class="emp" x="466" y="112" width="20" height="28"/>
+  <text class="s" x="276" y="158">nhảy thẳng tới ô, không quét</text>
+  <text class="ok" x="276" y="182">d[k], x in s: O(1) trung bình</text>
+  <text class="s" x="276" y="198">key phải hashable, hash bất biến</text>
+  <text class="bad" x="276" y="224">mọi key cùng hash: O(n)</text>
+  <text class="s" x="276" y="240">ví dụ __hash__ luôn trả 1</text>
+  <text class="s" x="276" y="264">xoá không làm bảng co lại</text>
+
+  <!-- deque -->
+  <rect class="grp" x="508" y="44" width="232" height="246" rx="10"/>
+  <text class="hc" x="520" y="66">deque: chuỗi khối</text>
+  <rect class="blk" x="520" y="84" width="62" height="30" rx="4"/>
+  <rect class="cell" x="550" y="88" width="14" height="22"/><rect class="cell" x="564" y="88" width="14" height="22"/>
+  <rect class="blk" x="594" y="84" width="62" height="30" rx="4"/>
+  <rect class="cell" x="598" y="88" width="14" height="22"/><rect class="cell" x="612" y="88" width="14" height="22"/><rect class="cell" x="626" y="88" width="14" height="22"/><rect class="cell" x="640" y="88" width="14" height="22"/>
+  <rect class="blk" x="668" y="84" width="62" height="30" rx="4"/>
+  <rect class="cell" x="672" y="88" width="14" height="22"/><rect class="cell" x="686" y="88" width="14" height="22"/>
+  <path class="ln" d="M582,99 L592,99" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="ln" d="M656,99 L666,99" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="lo" d="M540,134 L540,118" marker-end="url(#o)"/>
+  <path class="lo" d="M710,134 L710,118" marker-end="url(#o)"/>
+  <text class="s" x="520" y="152">thêm bớt ở chỗ trống hai đầu</text>
+  <text class="ok" x="520" y="182">appendleft, popleft: O(1)</text>
+  <text class="s" x="520" y="198">append, pop cũng O(1)</text>
+  <text class="bad" x="520" y="224">truy cập giữa: O(n)</text>
+  <text class="s" x="520" y="240">phải đi qua các khối</text>
+  <text class="s" x="520" y="264">hợp cho queue BFS, cửa sổ trượt</text>
+
+  <text class="s" x="20" y="314">Đo trong bài với 100.000 phần tử, 200 lần tìm: x in list khoảng 0,13 giây; x in set khoảng 0,00001 giây.</text>
+  <text class="s" x="20" y="332">Bảng Big-O chính thức giả định đúng kiểu built-in và hash phân bố tốt.</text>
+</svg>

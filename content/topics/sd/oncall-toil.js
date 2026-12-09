@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ page khi triệu chứng đe doạ SLO và có việc để làm; phần còn lại thành ticket hoặc được tự động hoá.",
     tradeoff: "Phải đầu tư viết runbook, tự động hoá và dọn alert thay vì chạy tính năng mới.",
   },
+  diagrams: [
+    {
+      src: "content/svg/oncall-toil-routing.svg",
+      caption: "Mỗi tín hiệu vận hành đi về một kênh: page kèm runbook, ticket, dashboard hoặc backlog toil để tự động hoá.",
+      source: "https://sre.google/sre-book/being-on-call/",
+    },
+  ],
   table: {
     head: ["Tín hiệu", "Kênh", "Điều kiện"],
     rows: [

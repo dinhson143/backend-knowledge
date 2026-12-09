@@ -17,6 +17,13 @@ BK.topic({
     idea: "Venv tách package theo project; lock file chốt cả cây dependency kèm hash để máy nào cũng cài giống nhau.",
     tradeoff: "Lock file phải cập nhật chủ động; quên cập nhật thì không nhận bản vá bảo mật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-packaging-env-lock-flow.svg",
+      caption: "pyproject.toml khai khoảng phiên bản, uv lock ghi một nghiệm kèm hash, CI cài đúng lock vào .venv bằng uv sync --locked.",
+      source: "https://docs.astral.sh/uv/concepts/projects/sync/",
+    },
+  ],
   table: {
     head: ["File", "Chứa gì", "Commit vào git?"],
     rows: [
@@ -65,6 +72,29 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Từ pyproject.toml tới venv trên máy CI",
+      intro: "Bốn bước theo các số trên sơ đồ; bỏ bước 1 thì mỗi máy tự resolve và có thể ra bản khác nhau.",
+      flow: true,
+      points: [
+        {
+          t: "**Resolve thành lock** — `uv lock` chọn một phiên bản cho từng package trong cả cây dependency, ghi kèm hash vào `uv.lock`.",
+          why: "`pyproject.toml` chỉ là ràng buộc nên nhiều bộ phiên bản cùng thoả; lock file chốt một bộ, có nó thì lúc cài không cần resolve lại (https://peps.python.org/pep-0751/).",
+        },
+        {
+          t: "**Commit ràng buộc và lock** — `pyproject.toml` và `uv.lock` vào git, `.venv/` thì không.",
+          why: "Venv chứa đường dẫn của máy tạo ra nó nên là đồ dùng một lần, không copy sang máy khác (https://docs.python.org/3/library/venv.html). Máy khác tạo lại venv từ lock file.",
+        },
+        {
+          t: "**CI cài đúng lock** — `uv sync --locked` cài vào `.venv`, gỡ package thừa, lock lệch `pyproject.toml` thì lỗi.",
+          why: "Không có `--locked` thì lock cũ được cập nhật âm thầm và CI chạy với bộ phiên bản chưa ai review (https://docs.astral.sh/uv/concepts/projects/sync/).",
+        },
+        {
+          t: "**Chạy bằng interpreter của venv** — `.venv/bin/python app.py` hoặc `uv run`, không cần activate.",
+          why: "Interpreter của venv tự dùng site-packages của venv; activate chỉ thêm thư mục `bin` vào `PATH` (https://docs.python.org/3/library/venv.html).",
+        },
+      ],
+    },
     {
       title: "Tạo venv và kiểm tra đang ở trong venv",
       code: {

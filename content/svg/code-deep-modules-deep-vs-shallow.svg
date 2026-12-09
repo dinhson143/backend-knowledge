@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Module sâu và module nông theo Ousterhout: cạnh trên là giao diện người gọi phải học, chiều sâu là chức năng được giấu; file I/O của Unix có năm lời gọi open, read, write, lseek, close mà giấu cả hệ thống file; hàm một dòng bọc lời gọi khác có giao diện rộng ngang phần việc nên không giấu gì</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .ifc { fill: #1d4ed8; }
+      .body { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .thin { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cw { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #ffffff; }
+      .dim { stroke: #64748b; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Chi phí của module là giao diện (cạnh trên), lợi ích là phần việc nó giấu (chiều sâu).</text>
+
+  <!-- Sâu -->
+  <rect class="grp" x="20" y="40" width="350" height="290" rx="12"/>
+  <text class="h" x="34" y="62">Module sâu</text>
+  <rect class="ifc" x="110" y="80" width="170" height="40" rx="4"/>
+  <text class="cw" x="122" y="97">open  read  write</text>
+  <text class="cw" x="122" y="113">lseek  close</text>
+  <rect class="body" x="110" y="120" width="170" height="176" rx="4"/>
+  <text class="sc" x="124" y="190">giấu cả hệ thống</text>
+  <text class="sc" x="124" y="206">file phía sau năm</text>
+  <text class="sc" x="124" y="222">lời gọi</text>
+  <path class="dim" d="M96,80 L96,296 M90,80 L102,80 M90,296 L102,296"/>
+  <text class="sc" x="40" y="192">sâu</text>
+  <text class="sc" x="110" y="316">File I/O của Unix: giao diện nhỏ</text>
+
+  <!-- Nông -->
+  <rect class="grp" x="390" y="40" width="350" height="290" rx="12"/>
+  <text class="h" x="404" y="62">Module nông</text>
+  <rect class="ifc" x="420" y="80" width="290" height="26" rx="4"/>
+  <text class="cw" x="430" y="98">save_user_to_db(user)</text>
+  <rect class="thin" x="420" y="106" width="290" height="40" rx="4"/>
+  <text class="code" x="432" y="130">return db.save(user)</text>
+  <text class="sc" x="420" y="176">Hàm một dòng bọc lời gọi khác: thêm</text>
+  <text class="sc" x="420" y="192">một tên phải nhớ mà không giấu gì.</text>
+  <text class="sc" x="420" y="224">Chia nhỏ quá mức tạo nhiều module</text>
+  <text class="sc" x="420" y="240">nông, mỗi tác vụ phải gọi năm class.</text>
+  <text class="sc" x="420" y="316">Giao diện gần bằng phần cài đặt</text>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="344" width="720" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lg" x="34" y="368">Kéo độ phức tạp xuống: module tự xử lý trường hợp khó, vì nó có nhiều người gọi.</text>
+  <text class="lg" x="34" y="390">Review: giao diện gần bằng độ dài cài đặt thì hỏi module này giấu quyết định nào.</text>
+</svg>

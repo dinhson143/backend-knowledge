@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xác minh bot tốt, chấm điểm và challenge ở edge, giới hạn lượng dữ liệu mỗi tài khoản lấy được ở app.",
     tradeoff: "Challenge làm phiền người thật và không chạy với API hay app mobile; tín hiệu sai thì chặn nhầm proxy công ty.",
   },
+  diagrams: [
+    {
+      src: "content/svg/edge-bot-scraping-turnstile.svg",
+      caption: "Challenge trên form: widget sinh token trong trình duyệt, server gọi siteverify với token và secret, token cũ hoặc trùng bị từ chối.",
+      source: "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+    },
+  ],
   sections: [
     {
       title: "Bốn nhóm bot, bốn cách xử lý",

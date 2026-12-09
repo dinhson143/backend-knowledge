@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 464" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Publish config qua cờ ready: với cờ thường, compiler và CPU được đổi chỗ hai lệnh ghi nên thread B có thể thấy ready true mà config còn null, hoặc không bao giờ thấy ready; với volatile, thứ tự trong thread A, cạnh ghi volatile tới đọc volatile và thứ tự trong thread B nối thành chuỗi happens-before nên B chắc thấy config</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="462" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Publish config qua cờ ready: thường và volatile</text>
+  <rect class="grp" x="16" y="44" width="356" height="300" rx="12"/>
+  <text class="hl" x="28" y="64">ready là biến thường: có data race</text>
+  <text class="tb" x="36" y="86">Thread A</text>
+  <text class="tb" x="212" y="86">Thread B</text>
+  <rect class="box" x="30" y="98" width="150" height="34" rx="5"/>
+  <text class="codes" x="105" y="119" text-anchor="middle">config = load()</text>
+  <rect class="box" x="30" y="186" width="150" height="34" rx="5"/>
+  <text class="codes" x="105" y="207" text-anchor="middle">ready = true</text>
+  <rect class="box" x="208" y="186" width="150" height="34" rx="5"/>
+  <text class="codes" x="283" y="207" text-anchor="middle">while (!ready)</text>
+  <rect class="box" x="208" y="262" width="150" height="34" rx="5"/>
+  <text class="codes" x="283" y="283" text-anchor="middle">use(config)</text>
+  <path class="lr dash" d="M110,134 L110,184" marker-end="url(#r)" marker-start="url(#r)"/>
+  <text class="bad" x="118" y="160">được đổi chỗ</text>
+  <path class="lr dash" d="M164,203 L206,203" marker-end="url(#r)"/>
+  <text class="bad" x="190" y="244">không có cạnh nào</text>
+  <rect class="red" x="28" y="300" width="156" height="34" rx="5"/>
+  <text class="cb" x="106" y="321">config còn null?</text>
+  <path class="lr" d="M206,279 L186,310" marker-end="url(#r)"/>
+  <rect class="grp" x="388" y="44" width="356" height="300" rx="12"/>
+  <text class="hl" x="400" y="64">volatile boolean ready: không race</text>
+  <text class="tb" x="408" y="86">Thread A</text>
+  <text class="tb" x="584" y="86">Thread B</text>
+  <rect class="box" x="402" y="98" width="150" height="34" rx="5"/>
+  <text class="codes" x="477" y="119" text-anchor="middle">config = load()</text>
+  <rect class="srv" x="402" y="186" width="150" height="34" rx="5"/>
+  <text class="codes" x="477" y="207" text-anchor="middle">ready = true</text>
+  <rect class="srv" x="580" y="186" width="150" height="34" rx="5"/>
+  <text class="codes" x="655" y="207" text-anchor="middle">while (!ready)</text>
+  <rect class="box" x="580" y="262" width="150" height="34" rx="5"/>
+  <text class="codes" x="655" y="283" text-anchor="middle">use(config)</text>
+  <path class="lg2" d="M478,132 L478,184" marker-end="url(#g)"/>
+  <circle class="n" cx="496" cy="158" r="9"/><text class="nt" x="496" y="162">1</text>
+  <path class="lg2" d="M552,203 L578,203" marker-end="url(#g)"/>
+  <circle class="n" cx="566" cy="176" r="9"/><text class="nt" x="566" y="180">2</text>
+  <path class="lg2" d="M656,220 L656,260" marker-end="url(#g)"/>
+  <circle class="n" cx="674" cy="240" r="9"/><text class="nt" x="674" y="244">3</text>
+  <rect class="srv" x="400" y="262" width="166" height="72" rx="8"/>
+  <text class="cb" x="483" y="286">B chắc thấy</text>
+  <text class="sc" x="483" y="302">config đã nạp</text>
+  <text class="sc" x="483" y="318">(bắc cầu 1 → 2 → 3)</text>
+  <circle class="n" cx="586" cy="314" r="9"/><text class="nt" x="586" y="318">4</text>
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text>
+  <text class="lg" x="42" y="390">Trong thread A, ghi config đứng trước ghi ready theo thứ tự chương trình.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">2</text>
+  <text class="lg" x="42" y="410">Ghi volatile ready happens-before mọi lần đọc ready sau đó ở thread khác.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text>
+  <text class="lg" x="42" y="430">Trong thread B, đọc ready đứng trước use(config).</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text>
+  <text class="lg" x="42" y="450">Happens-before có tính bắc cầu, nên B thấy mọi thứ A ghi trước khi đặt ready.</text>
+</svg>

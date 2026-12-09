@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 288" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba lời gọi độc lập mỗi cái 100 ms: await lần lượt mất khoảng 300 ms; khởi động cả ba rồi chờ chung bằng Promise.all hoặc asyncio.gather mất khoảng 100 ms, bằng việc chậm nhất</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="286" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Cùng 3 lời gọi 100 ms độc lập: tuần tự hay chờ chung</text>
+  <text class="tb" x="20" y="62">await lần lượt</text>
+  <text class="bad" x="20" y="78">≈ 300 ms</text>
+  <rect class="app" x="200" y="52" width="160" height="24" rx="3"/>
+  <text class="sc" x="280" y="68">await user()</text>
+  <rect class="app" x="360" y="52" width="160" height="24" rx="3"/>
+  <text class="sc" x="440" y="68">await orders()</text>
+  <rect class="app" x="520" y="52" width="160" height="24" rx="3"/>
+  <text class="sc" x="600" y="68">await recs()</text>
+  <text class="tb" x="20" y="126">Promise.all /</text>
+  <text class="tb" x="20" y="142">asyncio.gather</text>
+  <text class="good" x="20" y="158">≈ 100 ms</text>
+  <rect class="srv" x="200" y="108" width="160" height="24" rx="3"/>
+  <text class="sc" x="280" y="124">user()</text>
+  <rect class="srv" x="200" y="136" width="160" height="24" rx="3"/>
+  <text class="sc" x="280" y="152">orders()</text>
+  <rect class="srv" x="200" y="164" width="160" height="24" rx="3"/>
+  <text class="sc" x="280" y="180">recs()</text>
+  <text class="s" x="368" y="150">chờ chung: xong khi việc chậm nhất xong</text>
+  <path class="ln" d="M200,206 L692,206" marker-end="url(#a)"/>
+  <line x1="200" y1="203" x2="200" y2="209" stroke="#64748b"/>
+  <text class="sc" x="200" y="224">0 ms</text>
+  <line x1="360" y1="203" x2="360" y2="209" stroke="#64748b"/>
+  <text class="sc" x="360" y="224">100 ms</text>
+  <line x1="520" y1="203" x2="520" y2="209" stroke="#64748b"/>
+  <text class="sc" x="520" y="224">200 ms</text>
+  <line x1="680" y1="203" x2="680" y2="209" stroke="#64748b"/>
+  <text class="sc" x="680" y="224">300 ms</text>
+  <text class="s" x="20" y="252">Chỉ chờ lần lượt khi bước sau cần kết quả bước trước. Python còn thêm bẫy: gọi async def</text>
+  <text class="s" x="20" y="268">chưa chạy dòng nào, nên phải tạo task (create_task, gather) thì các việc mới chạy chồng nhau.</text>
+</svg>

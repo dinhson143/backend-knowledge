@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tìm tiêu chí để lựa chọn đầu tiên luôn nằm trong một lời giải tối ưu, rồi lặp lại trên phần còn lại.",
     tradeoff: "Code ngắn và nhanh hơn DP, nhưng phải tự chứng minh; bỏ bước đó thì sai lặng lẽ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-greedy-exchange-intervals.svg",
+      caption: "Đổi khoảng A [0, 4] của một lời giải tối ưu sang khoảng kết thúc sớm nhất B [1, 3] không đụng C, nên lời giải tối ưu trùng lời giải greedy.",
+      source: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf",
+    },
+  ],
   sections: [
     {
       title: "Chứng minh bằng exchange argument",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chạy baseline cùng cỡ cạnh canary, so vài metric SLI bằng phép thử thống kê, tự quyết tiến hay rollback.",
     tradeoff: "Rollout kéo dài nhiều giờ, cần metric tách theo phiên bản và đủ traffic mới ra kết luận.",
   },
+  diagrams: [
+    {
+      src: "content/svg/canary-analysis-baseline.svg",
+      caption: "Canary và baseline cùng cỡ nhận mỗi bên 5% traffic; phép thử thống kê so hai bên rồi quyết định tăng bậc, abort hay dừng.",
+      source: "https://spinnaker.io/docs/guides/user/canary/best-practices/",
+    },
+  ],
   sections: [
     {
       title: "Một lượt progressive rollout",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ chia sẻ code hạ tầng ổn định qua thư viện; logic nghiệp vụ đưa về một service, gọi qua API.",
     tradeoff: "Service riêng thêm network hop và điểm lỗi; chép lại thì sửa lỗi phải sửa nhiều chỗ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/shared-library-vs-service-decision.svg",
+      caption: "Năm câu hỏi theo thứ tự quyết định một đoạn code dùng chung nằm ở service sở hữu, service riêng, sidecar, shared library hay chép lại.",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+    },
+  ],
   table: {
     head: ["Cách", "Đổi một chỗ thì", "Hợp với", "Cái giá"],
     rows: [

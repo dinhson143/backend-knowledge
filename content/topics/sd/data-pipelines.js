@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi lần chạy ghi đè đúng phân vùng của khoảng thời gian của nó, thay vì chèn thêm.",
     tradeoff: "Phải thiết kế phân vùng và khoá ghi đè từ đầu; lưu trữ dạng cột cần công cụ đọc hiểu định dạng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-pipelines-idempotent-run.svg",
+      caption: "Một lần chạy daily trong Airflow: run phụ trách một khoảng dữ liệu đã đóng, task chỉ đọc trong khoảng đó và ghi đè đúng phân vùng, nên chạy lại hay backfill không nhân đôi dòng.",
+      source: "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    },
+  ],
   table: {
     head: ["Lớp", "Công nghệ", "Việc nó lo"],
     rows: [
@@ -59,6 +66,30 @@ BK.topic({
     {
       t: "**Iceberg** là table format: SQL merge, update, delete, time travel, rollback, compaction.",
       why: "Time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ. Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition (https://iceberg.apache.org/). Xem Data Lake & Lakehouse: table format.",
+    },
+  ],
+  sections: [
+    {
+      title: "Một lần chạy daily, chạy lại không trùng",
+      flow: true,
+      points: [
+        {
+          t: "**Scheduler tạo run** cho một data interval sau khi khoảng đó đã đóng.",
+          why: "Run ngày 07/12 xử lý khoảng [06/12, 07/12), tức dữ liệu đã đủ, không phải dữ liệu đang tới (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html).",
+        },
+        {
+          t: "**Task chỉ đọc dữ liệu trong khoảng** từ `data_interval_start` tới `data_interval_end`.",
+          why: "Lọc theo khoảng của run thì chạy lại bao nhiêu lần cũng đọc cùng tập dữ liệu. Dùng `datetime.now()` thì mỗi lần chạy lại ra kết quả khác (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
+        },
+        {
+          t: "**Load ghi đè đúng phân vùng** của khoảng, như một giao dịch.",
+          why: "Airflow khuyên coi task như giao dịch database: UPSERT hoặc ghi đè phân vùng thay vì INSERT thêm (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Iceberg commit theo snapshot nên reader không thấy phân vùng ghi dở (https://iceberg.apache.org/).",
+        },
+        {
+          t: "**Retry hay backfill** chạy lại cùng khoảng và cho cùng kết quả.",
+          why: "Backfill chạy lại mọi khoảng trong một dải ngày quá khứ; nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
+        },
+      ],
     },
   ],
   tips: [

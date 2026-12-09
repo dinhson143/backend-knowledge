@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn cách gộp nhánh feature (D, E tách từ B) vào main (A, B, C): merge commit --no-ff giữ mọi commit và thêm M có hai parent; fast-forward chỉ dời con trỏ khi main chưa có C; rebase rồi merge chép D, E thành D′, E′ với SHA mới trên đường thẳng; squash gộp cả nhánh thành một commit S, D và E không nằm trên main</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <defs>
+    <style>
+      .edge { stroke: #94a3b8; stroke-width: 2; }
+      .cm { fill: #64748b; }
+      .cf { fill: #d97706; }
+      .cn { fill: #059669; }
+      .ghost { fill: #ffffff; stroke: #d97706; stroke-width: 1.2; stroke-dasharray: 3 2; }
+      .tg { font-size: 11.5px; font-weight: 650; fill: #1d4ed8; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Merge giữ lịch sử thật; rebase chép commit thành lịch sử thẳng; squash gộp cả nhánh.</text>
+  <text class="hl" x="20" y="56">Trước khi gộp</text>
+  <line class="edge" x1="90" y1="80" x2="190" y2="80"/>
+  <line class="edge" x1="140" y1="80" x2="190" y2="114"/>
+  <line class="edge" x1="190" y1="114" x2="240" y2="114"/>
+  <circle class="cm" cx="90" cy="80" r="11"/><text class="nt" x="90" y="84">A</text>
+  <circle class="cm" cx="140" cy="80" r="11"/><text class="nt" x="140" y="84">B</text>
+  <circle class="cm" cx="190" cy="80" r="11"/><text class="nt" x="190" y="84">C</text>
+  <circle class="cf" cx="190" cy="114" r="11"/><text class="nt" x="190" y="118">D</text>
+  <circle class="cf" cx="240" cy="114" r="11"/><text class="nt" x="240" y="118">E</text>
+  <text class="tg" x="208" y="84">main</text>
+  <text class="tg" x="258" y="118">feature</text>
+  <text class="lg" x="340" y="84">main có A, B, C; feature tách từ B, có D, E.</text>
+  <text class="lg" x="340" y="104">Fast-forward chỉ được khi main chưa có C; ba cách kia gộp từ đúng trạng thái này.</text>
+  <rect class="grp" x="16" y="136" width="356" height="160" rx="12"/>
+  <text class="hl" x="30" y="158">Merge commit (--no-ff)</text>
+  <line class="edge" x1="56" y1="194" x2="256" y2="194"/>
+  <line class="edge" x1="106" y1="194" x2="156" y2="228"/>
+  <line class="edge" x1="156" y1="228" x2="206" y2="228"/>
+  <line class="edge" x1="206" y1="228" x2="256" y2="194"/>
+  <circle class="cm" cx="56" cy="194" r="11"/><text class="nt" x="56" y="198">A</text>
+  <circle class="cm" cx="106" cy="194" r="11"/><text class="nt" x="106" y="198">B</text>
+  <circle class="cm" cx="156" cy="194" r="11"/><text class="nt" x="156" y="198">C</text>
+  <circle class="cf" cx="156" cy="228" r="11"/><text class="nt" x="156" y="232">D</text>
+  <circle class="cf" cx="206" cy="228" r="11"/><text class="nt" x="206" y="232">E</text>
+  <circle class="cn" cx="256" cy="194" r="11"/><text class="nt" x="256" y="198">M</text>
+  <text class="tg" x="274" y="198">main</text>
+  <text class="lg" x="30" y="264">Giữ mọi commit, thêm M có hai parent (C và E).</text>
+  <text class="lg" x="30" y="282">Lịch sử rẽ nhánh, khó đọc theo một đường.</text>
+  <rect class="grp" x="388" y="136" width="356" height="160" rx="12"/>
+  <text class="hl" x="402" y="158">Fast-forward</text>
+  <line class="edge" x1="428" y1="194" x2="578" y2="194"/>
+  <circle class="cm" cx="428" cy="194" r="11"/><text class="nt" x="428" y="198">A</text>
+  <circle class="cm" cx="478" cy="194" r="11"/><text class="nt" x="478" y="198">B</text>
+  <circle class="cf" cx="528" cy="194" r="11"/><text class="nt" x="528" y="198">D</text>
+  <circle class="cf" cx="578" cy="194" r="11"/><text class="nt" x="578" y="198">E</text>
+  <text class="tg" x="596" y="198">main, feature</text>
+  <text class="lg" x="402" y="264">Chỉ được khi main chưa có commit mới (không có C).</text>
+  <text class="lg" x="402" y="282">Chỉ dời con trỏ main, không tạo commit.</text>
+  <rect class="grp" x="16" y="312" width="356" height="160" rx="12"/>
+  <text class="hl" x="30" y="334">Rebase rồi merge</text>
+  <line class="edge" x1="56" y1="370" x2="256" y2="370"/>
+  <circle class="cm" cx="56" cy="370" r="11"/><text class="nt" x="56" y="374">A</text>
+  <circle class="cm" cx="106" cy="370" r="11"/><text class="nt" x="106" y="374">B</text>
+  <circle class="cm" cx="156" cy="370" r="11"/><text class="nt" x="156" y="374">C</text>
+  <circle class="cn" cx="206" cy="370" r="11"/><text class="nt" x="206" y="374">D′</text>
+  <circle class="cn" cx="256" cy="370" r="11"/><text class="nt" x="256" y="374">E′</text>
+  <text class="tg" x="274" y="374">main</text>
+  <text class="lg" x="30" y="440">D, E được chép thành D′, E′ với SHA mới.</text>
+  <text class="lg" x="30" y="458">Lịch sử thẳng; ai đã lấy D, E phải rebase theo.</text>
+  <rect class="grp" x="388" y="312" width="356" height="160" rx="12"/>
+  <text class="hl" x="402" y="334">Squash</text>
+  <line class="edge" x1="428" y1="370" x2="578" y2="370"/>
+  <line class="edge dash" x1="478" y1="370" x2="528" y2="404"/>
+  <line class="edge dash" x1="528" y1="404" x2="578" y2="404"/>
+  <circle class="cm" cx="428" cy="370" r="11"/><text class="nt" x="428" y="374">A</text>
+  <circle class="cm" cx="478" cy="370" r="11"/><text class="nt" x="478" y="374">B</text>
+  <circle class="cm" cx="528" cy="370" r="11"/><text class="nt" x="528" y="374">C</text>
+  <circle class="cn" cx="578" cy="370" r="11"/><text class="nt" x="578" y="374">S</text>
+  <circle class="ghost" cx="528" cy="404" r="11"/><text class="sc" x="528" y="408">D</text>
+  <circle class="ghost" cx="578" cy="404" r="11"/><text class="sc" x="578" y="408">E</text>
+  <text class="tg" x="596" y="374">main  (S = D + E)</text>
+  <text class="sc" x="668" y="408">không nằm trên main</text>
+  <text class="lg" x="402" y="440">Cả nhánh thành một commit S trên main.</text>
+  <text class="lg" x="402" y="458">Mất commit trung gian, tác giả và thời điểm gốc.</text>
+
+  <line x1="20" y1="486" x2="740" y2="486" stroke="#e2e8f0"/>
+  <text class="lg" x="20" y="506">Luật vàng: không rebase commit đã đẩy lên mà người khác có thể đã làm tiếp.</text>
+</svg>

@@ -13,6 +13,13 @@ BK.topic({
     idea: "Cần giấu thì mã hoá, cần chứng minh nguồn thì MAC hoặc chữ ký, chỉ cần kiểm lại thì hash.",
     tradeoff: "Quản lý key sai vẫn hỏng, và tự viết thuật toán gần như luôn sai (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html).",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-crypto-primitives-hash-vs-hmac.svg",
+      caption: "Kẻ tấn công tự tính được `sha256` của body giả nên webhook kiểm hash bị lừa, còn HMAC cần key chung mà kẻ tấn công không có.",
+      source: "https://www.rfc-editor.org/rfc/rfc2104",
+    },
+  ],
   table: {
     head: ["Khối", "Key", "Bảo đảm", "Không bảo đảm", "Dùng cho"],
     rows: [

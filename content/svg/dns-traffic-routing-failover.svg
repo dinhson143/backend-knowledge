@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Failover qua DNS với mặc định Route 53: health checker kiểm mỗi 30 giây, sau 3 lần lỗi liên tiếp endpoint thành unhealthy, Route 53 ngừng trả record primary và trả secondary, resolver đã cache IP cũ chỉ hỏi lại sau TTL 60 giây; tổng tệ nhất khoảng 2,5 phút</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Policy failover: primary ở us-east-1, secondary ở us-west-2. Region chính sập lúc t = 0.</text>
+  <rect class="app" x="20" y="70" width="110" height="50" rx="8"/>
+  <text class="hc" x="75" y="92">User</text>
+  <text class="sc" x="75" y="109">trình duyệt</text>
+  <rect class="box" x="170" y="70" width="130" height="50" rx="8"/>
+  <text class="hc" x="235" y="92">Resolver</text>
+  <text class="sc" x="235" y="109">cache theo TTL</text>
+  <rect class="srv" x="340" y="70" width="130" height="50" rx="8"/>
+  <text class="hc" x="405" y="92">Route 53</text>
+  <text class="sc" x="405" y="109">policy failover</text>
+  <rect class="bad" x="560" y="44" width="180" height="44" rx="8"/>
+  <text class="hc" x="650" y="63">Primary · us-east-1</text>
+  <text class="sc" x="650" y="79">đang sập</text>
+  <rect class="srv" x="560" y="106" width="180" height="44" rx="8"/>
+  <text class="hc" x="650" y="125">Secondary · us-west-2</text>
+  <text class="sc" x="650" y="141">khoẻ</text>
+  <rect class="ext" x="340" y="160" width="130" height="44" rx="8"/>
+  <text class="hc" x="405" y="179">Health checkers</text>
+  <text class="sc" x="405" y="195">mỗi 30 s</text>
+  <path class="ln" d="M130,95 L168,95" marker-end="url(#a)"/>
+  <path class="ln" d="M300,95 L338,95" marker-end="url(#a)"/>
+  <path class="ln dash" d="M470,180 L544,180 L544,66 L558,66" marker-end="url(#a)"/>
+  <circle class="n" cx="507" cy="180" r="9"/><text class="nt" x="507" y="184">1</text>
+  <circle class="n" cx="405" cy="140" r="9"/><text class="nt" x="405" y="144">2</text>
+  <path class="ln" d="M470,108 L558,126" marker-end="url(#a)"/>
+  <circle class="n" cx="510" cy="108" r="9"/><text class="nt" x="510" y="112">3</text>
+  <rect x="456.6" y="124" width="106.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="510" y="136">trả IP secondary</text>
+  <circle class="n" cx="235" cy="136" r="9"/><text class="nt" x="235" y="140">4</text>
+  <text class="s" x="170" y="160">IP cũ còn trong cache</text>
+  <text class="s" x="170" y="176">tới khi hết TTL</text>
+  <text class="ttl" x="20" y="222">Ước tính tệ nhất với mặc định (phép cộng, không phải số AWS công bố)</text>
+  <rect x="40" y="250" width="408" height="26" fill="#fff7e6"/>
+  <rect x="448" y="250" width="272" height="26" fill="#eef4ff"/>
+  <text class="c" x="244" y="268">3 lần × 30 s: phát hiện, đổi trạng thái</text>
+  <text class="c" x="584" y="268">TTL 60 s: cache hết hạn</text>
+  <path class="axis" d="M40,246 L40,280"/>
+  <text class="axe" x="40" y="296">0 s</text>
+  <path class="axis" d="M176,246 L176,280"/>
+  <text class="axe" x="176" y="296">30 s</text>
+  <path class="axis" d="M312,246 L312,280"/>
+  <text class="axe" x="312" y="296">60 s</text>
+  <path class="axis" d="M448,246 L448,280"/>
+  <text class="axe" x="448" y="296">90 s</text>
+  <path class="axis" d="M720,246 L720,280"/>
+  <text class="axe" x="720" y="296">150 s</text>
+  <text class="lb" x="660" y="314">≈ 2,5 phút</text>
+  <text class="s" x="20" y="342">Kết nối keep-alive đang mở không resolve lại. Anycast (Global Accelerator) không phải chờ TTL.</text>
+  <line x1="20" y1="354" x2="740" y2="354" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">1</text>
+  <text class="lg" x="42" y="378">Checker gửi request định kỳ, mặc định mỗi 30 giây.</text>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">2</text>
+  <text class="lg" x="42" y="398">Lỗi 3 lần liên tiếp (FailureThreshold): unhealthy.</text>
+  <circle class="n" cx="388" cy="374" r="8"/><text class="nt" x="388" y="378">3</text>
+  <text class="lg" x="402" y="378">Query mới nhận IP secondary, không ai sửa record.</text>
+  <circle class="n" cx="388" cy="394" r="8"/><text class="nt" x="388" y="398">4</text>
+  <text class="lg" x="402" y="398">Resolver đã cache IP cũ chỉ hỏi lại sau TTL.</text>
+</svg>

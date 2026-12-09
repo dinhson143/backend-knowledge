@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cắt ở nơi nội dung quyết định, không theo offset; ranh giới trượt theo nội dung khi file bị chèn.",
     tradeoff: "Tốn CPU tính hash từng byte, chunk to nhỏ không đều, và dedup chung giữa user có thể lộ thông tin.",
   },
+  diagrams: [
+    {
+      src: "content/svg/content-defined-chunking-insert.svg",
+      caption: "Chèn một byte làm lệch mọi chunk cố định phía sau nhưng chỉ đổi một chunk khi cắt theo nội dung; bên dưới là năm bước cắt và dedup.",
+      source: "https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf",
+    },
+  ],
   sections: [
     {
       title: "Ba cách tìm phần giống nhau",

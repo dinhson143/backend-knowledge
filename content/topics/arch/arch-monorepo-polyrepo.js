@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hoặc để mọi project dùng thẳng source mới nhất trong một repo, hoặc phát hành version rõ ràng và có lịch nâng.",
     tradeoff: "Monorepo cần tooling build và quyền truy cập riêng; polyrepo đẩy chi phí sang quản lý version và diamond dependency.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-monorepo-polyrepo-compare.svg",
+      caption: "Cùng một thay đổi thư viện auth: monorepo sửa mọi chỗ gọi trong một PR, polyrepo phát hành version và để nhiều bản cùng chạy.",
+      source: "https://abseil.io/resources/swe-book/html/ch16.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Monorepo", "Polyrepo"],
     rows: [

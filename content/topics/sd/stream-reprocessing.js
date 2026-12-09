@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tua input về trước lúc lỗi và tính lại, tốt nhất bằng một bản job mới ghi ra bảng riêng.",
     tradeoff: "Tốn gấp đôi tài nguyên lúc chạy song song, cần retention dài và sink idempotent.",
   },
+  diagrams: [
+    {
+      src: "content/svg/stream-reprocessing-parallel-v2.svg",
+      caption: "Job v2 với group id mới đọc lại topic từ đầu, tắt side effect, ghi ra `revenue_v2`; so với `revenue_v1` khi bắt kịp rồi mới trỏ view sang, khớp sáu bước chạy bản mới song song.",
+      source: "https://www.linkedin.com/blog/engineering/data-streaming-processing/stream-processing-hard-problems-part-1-killing-lambda",
+    },
+  ],
   sections: [
     {
       title: "Chọn cách chạy lại",

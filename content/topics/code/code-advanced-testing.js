@@ -14,6 +14,13 @@ BK.topic({
     idea: "Để máy sinh input kiểm invariant, cấy bug nhỏ để đo sức bắt lỗi, dựng dữ liệu test bằng builder.",
     tradeoff: "Property khó nghĩ, mutation chạy chậm, snapshot dễ thành thói quen bấm cập nhật mà không đọc diff.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-advanced-testing-mutation-run.svg",
+      caption: "Một lần chạy mutation testing trên free_ship(total): hai trong ba mutant sống sót vì thiếu test ở biên 500, thêm một test thì giết hết.",
+      source: "https://pitest.org/quickstart/basic_concepts/",
+    },
+  ],
   table: {
     head: ["Kỹ thuật", "Trả lời câu hỏi", "Hợp với", "Bẫy chính"],
     rows: [

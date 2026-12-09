@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giữ bốn biên `top`, `bottom`, `left`, `right`, đi hết một cạnh thì co biên đó và kiểm lại.",
     tradeoff: "Biến đổi tại chỗ tiết kiệm bộ nhớ nhưng sửa input; tạo ma trận mới dễ đúng hơn nhưng tốn O(R·C).",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-matrix-rotate-spiral.svg",
+      caption: "Xoay 3 × 3 bằng transpose rồi đảo hàng, và duyệt xoắn ốc 3 × 4 bằng bốn biên co dần cho 1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7.",
+      source: "https://leetcode.com/problems/spiral-matrix/",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Kỹ thuật", "Độ phức tạp"],
     rows: [
@@ -70,6 +77,16 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Duyệt xoắn ốc bằng bốn biên",
+      flow: true,
+      points: [
+        { t: "**Cạnh trên** — Đi từ `left` tới `right` trên hàng `top`, rồi `top += 1`.", why: "Hàng `top` đã in xong nên co biên trên lại. Ma trận 3 × 4 chứa 1..12 in 1, 2, 3, 4 ở vòng đầu." },
+        { t: "**Cạnh phải** — Đi từ `top` tới `bottom` trên cột `right`, rồi `right -= 1`.", why: "`top` vừa tăng nên ô góc trên phải không bị in lại. Vòng đầu in 8, 12." },
+        { t: "**Cạnh dưới nếu còn hàng** — `top <= bottom` thì đi từ phải sang trái trên hàng `bottom`, rồi `bottom -= 1`.", why: "Ma trận một hàng đã in hết ở cạnh trên; thiếu kiểm thì hàng đó bị in lại theo chiều ngược. Vòng đầu in 11, 10, 9." },
+        { t: "**Cạnh trái nếu còn cột** — `left <= right` thì đi từ dưới lên trên cột `left`, rồi `left += 1`.", why: "Kiểm vì cùng lý do với cạnh dưới, cho ma trận một cột. Vòng đầu in 5; vòng hai chỉ còn cạnh trên in 6, 7, rồi biên chéo nhau và vòng lặp dừng." },
+      ],
+    },
     {
       title: "Template: xoay tại chỗ và duyệt xoắn ốc",
       code: {

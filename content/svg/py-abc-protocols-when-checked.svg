@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Plugin thanh toán thiếu method refund: với Protocol, type checker trong CI báo lỗi trước khi chạy; với ABC, TypeError Can't instantiate abstract class khi tạo object; với duck typing, AttributeError chỉ lộ khi gọi refund; register() và runtime_checkable không kiểm chữ ký method</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .hd { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .ok { font-size: 13px; fill: #0f7b5f; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #b42318; text-anchor: middle; font-weight: 650; }
+      .ln { stroke: #94a3b8; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Plugin <tspan class="cd">CardGateway</tspan> quên cài <tspan class="cd">refund</tspan>: mỗi cách khai interface làm lỗi lộ ra ở một thời điểm.</text>
+
+  <!-- Các thời điểm -->
+  <rect class="hd" x="182" y="44" width="134" height="44" rx="8"/>
+  <text class="hc" x="249" y="63">Type checker</text>
+  <text class="sc" x="249" y="80">trong CI, chưa chạy</text>
+  <rect class="hd" x="322" y="44" width="134" height="44" rx="8"/>
+  <text class="hc" x="389" y="63">Import</text>
+  <text class="sc" x="389" y="80">định nghĩa class</text>
+  <rect class="hd" x="462" y="44" width="134" height="44" rx="8"/>
+  <text class="hc" x="529" y="63">Tạo object</text>
+  <text class="sc" x="529" y="80">CardGateway()</text>
+  <rect class="hd" x="602" y="44" width="138" height="44" rx="8"/>
+  <text class="hc" x="671" y="63">Gọi method</text>
+  <text class="sc" x="671" y="80">gateway.refund(...)</text>
+  <path class="ln" d="M182,96 L736,96" marker-end="url(#a)"/>
+  <text class="sc" x="249" y="110">sớm</text>
+  <text class="sc" x="671" y="110">muộn</text>
+
+  <!-- Protocol -->
+  <rect class="app" x="20" y="120" width="150" height="56" rx="8"/>
+  <text class="hc" x="95" y="143">Protocol</text>
+  <text class="sc" x="95" y="162">kiểm theo cấu trúc</text>
+  <rect class="err" x="186" y="124" width="126" height="48" rx="8"/>
+  <text class="cm" x="249" y="143">mypy, pyright</text>
+  <text class="sc" x="249" y="161">báo thiếu refund</text>
+
+  <!-- ABC -->
+  <rect class="app" x="20" y="190" width="150" height="56" rx="8"/>
+  <text class="hc" x="95" y="213">ABC</text>
+  <text class="sc" x="95" y="232">@abstractmethod refund</text>
+  <path class="ln" d="M176,218 L462,218" marker-end="url(#a)"/>
+  <text class="ok" x="389" y="212">✓</text>
+  <rect class="err" x="466" y="194" width="126" height="48" rx="8"/>
+  <text class="cm" x="529" y="213">TypeError</text>
+  <text class="sc" x="529" y="231">Can't instantiate</text>
+
+  <!-- Duck typing -->
+  <rect class="app" x="20" y="260" width="150" height="56" rx="8"/>
+  <text class="hc" x="95" y="283">Duck typing</text>
+  <text class="sc" x="95" y="302">có method là dùng được</text>
+  <path class="ln" d="M176,288 L602,288" marker-end="url(#a)"/>
+  <text class="ok" x="389" y="282">✓</text>
+  <text class="ok" x="529" y="282">✓</text>
+  <rect class="err" x="606" y="264" width="134" height="48" rx="8"/>
+  <text class="cm" x="673" y="283">AttributeError</text>
+  <text class="sc" x="673" y="301">khi đòi hoàn tiền</text>
+
+  <!-- Ghi chú -->
+  <line x1="20" y1="332" x2="740" y2="332" stroke="#e2e8f0"/>
+  <text class="lg" x="20" y="352"><tspan class="cd">ABC.register(C)</tspan>: <tspan class="cd">isinstance</tspan> trả True nhưng không kiểm method nào, lỗi lại lộ lúc gọi như duck typing.</text>
+  <text class="lg" x="20" y="372"><tspan class="cd">@runtime_checkable</tspan>: <tspan class="cd">isinstance(x, P)</tspan> chỉ xem đủ tên method, không xem chữ ký hay kiểu trả về.</text>
+  <text class="lg" x="20" y="392">Class của bên thứ ba không sửa được để kế thừa ABC thì dùng Protocol.</text>
+</svg>

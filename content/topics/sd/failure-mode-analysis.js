@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đi qua từng thành phần của luồng với một danh sách câu hỏi cố định, ghi mọi kiểu hỏng nghĩ ra được.",
     tradeoff: "Tốn giờ của người hiểu hệ nhất; bảng FMA cũ dần nếu không cập nhật theo kiến trúc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/failure-mode-analysis-seems.svg",
+      caption: "Một vòng FMA cho flow checkout: phủ flow lên kiến trúc, hỏi từng thành phần theo SEEMS, ghi tác động, mitigation, detection rồi kiểm bằng chaos test.",
+      source: "https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis",
+    },
+  ],
   table: {
     head: ["Khái niệm", "Nghĩa"],
     rows: [

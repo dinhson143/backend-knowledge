@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời design doc: chỉ viết khi lời giải còn mơ hồ; viết mini doc 1–3 trang hoặc 10–20 trang với context, goals và non-goals, design, alternatives; review sớm với người cộng tác gần; review rộng rồi mới code; design đổi thì cập nhật doc và đọc lại sau một hai năm. Bên dưới là trạng thái ADR: proposed, accepted, rồi deprecated hoặc superseded trỏ sang ADR mới; ADR cũ không bị xoá</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .gry { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Design doc bắt lỗi thiết kế khi sửa còn rẻ; ADR ghi lại một quyết định để người sau biết vì sao.</text>
+
+  <!-- 1 -->
+  <rect class="ext" x="20" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="88" y="72">Lời giải mơ hồ?</text>
+  <text class="sc" x="88" y="94">phức tạp, nhiều hướng</text>
+  <text class="sc" x="88" y="112">→ viết doc</text>
+  <text class="sc" x="88" y="134">chỉ là cách cài đặt</text>
+  <text class="sc" x="88" y="152">→ code luôn</text>
+  <circle class="n" cx="20" cy="50" r="9"/><text class="nt" x="20" y="54">1</text>
+
+  <!-- 2 -->
+  <rect class="app" x="166" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="234" y="72">Viết doc</text>
+  <text class="sc" x="234" y="92">mini 1–3 trang</text>
+  <text class="sc" x="234" y="108">dự án lớn 10–20 trang</text>
+  <text class="sc" x="234" y="128">goals · non-goals</text>
+  <text class="sc" x="234" y="146">alternatives considered</text>
+  <circle class="n" cx="166" cy="50" r="9"/><text class="nt" x="166" y="54">2</text>
+
+  <!-- 3 -->
+  <rect class="srv" x="312" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="380" y="72">Review sớm</text>
+  <text class="sc" x="380" y="94">người cộng tác gần</text>
+  <text class="sc" x="380" y="114">nêu điều chưa chắc,</text>
+  <text class="sc" x="380" y="132">mời phản biện</text>
+  <circle class="n" cx="312" cy="50" r="9"/><text class="nt" x="312" y="54">3</text>
+
+  <!-- 4 -->
+  <rect class="srv" x="458" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="526" y="72">Review rộng</text>
+  <text class="sc" x="526" y="94">reviewer rộng hơn</text>
+  <text class="sc" x="526" y="114">đạt đồng thuận</text>
+  <text class="sc" x="526" y="134">rồi mới code</text>
+  <circle class="n" cx="458" cy="50" r="9"/><text class="nt" x="458" y="54">4</text>
+
+  <!-- 5 -->
+  <rect class="gry" x="604" y="50" width="136" height="112" rx="8"/>
+  <text class="hc" x="672" y="72">Giữ doc sống</text>
+  <text class="sc" x="672" y="94">design đổi khi chưa</text>
+  <text class="sc" x="672" y="110">ship → cập nhật doc</text>
+  <text class="sc" x="672" y="132">1–2 năm sau đọc lại:</text>
+  <text class="sc" x="672" y="148">đoán đúng hay sai?</text>
+  <circle class="n" cx="604" cy="50" r="9"/><text class="nt" x="604" y="54">5</text>
+
+  <path class="ln" d="M156,106 L164,106" marker-end="url(#a)"/>
+  <path class="ln" d="M302,106 L310,106" marker-end="url(#a)"/>
+  <path class="ln" d="M448,106 L456,106" marker-end="url(#a)"/>
+  <path class="ln" d="M594,106 L602,106" marker-end="url(#a)"/>
+  <!-- review thấy sai hướng: quay lại viết -->
+  <path class="ln dash" d="M380,162 L380,178 L234,178 L234,164" marker-end="url(#a)"/>
+  <text class="s" x="390" y="190">sai hướng: sửa doc, chưa tốn công code</text>
+
+  <!-- ADR -->
+  <text class="hl" x="20" y="226">ADR: một quyết định, 1–2 trang, nằm trong repo cùng code (doc/arch/adr-005.md)</text>
+  <rect class="box" x="20" y="240" width="250" height="96" rx="8"/>
+  <text class="hc" x="145" y="260">adr-005.md</text>
+  <text class="s" x="32" y="280">Context: các lực đang giằng co</text>
+  <text class="s" x="32" y="296">Decision: "We will ..."</text>
+  <text class="s" x="32" y="312">Status: proposed / accepted / …</text>
+  <text class="s" x="32" y="328">Consequences: tốt, xấu, trung tính</text>
+
+  <rect class="app" x="300" y="262" width="100" height="36" rx="18"/>
+  <text class="c" x="350" y="285">proposed</text>
+  <rect class="srv" x="440" y="262" width="100" height="36" rx="18"/>
+  <text class="c" x="490" y="285">accepted</text>
+  <rect class="gry" x="590" y="238" width="148" height="36" rx="18"/>
+  <text class="c" x="664" y="261">deprecated</text>
+  <rect class="gry" x="590" y="290" width="148" height="36" rx="18"/>
+  <text class="c" x="664" y="313">superseded by 009</text>
+  <path class="ln" d="M400,280 L438,280" marker-end="url(#a)"/>
+  <path class="ln" d="M540,274 L588,258" marker-end="url(#a)"/>
+  <path class="ln" d="M540,286 L588,304" marker-end="url(#a)"/>
+  <text class="sc" x="520" y="350">Không xoá, không tái dùng số: bản cũ cho thấy nó từng đúng trong bối cảnh nào.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">1</text>
+  <text class="lg" x="42" y="390">Chỉ viết khi lời giải còn mơ hồ; doc chỉ là hướng dẫn cài đặt thì viết code luôn.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">2</text>
+  <text class="lg" x="42" y="410">Độ dài theo dự án; trọng tâm là trade-off và phương án bị loại, không chép nguyên API hay schema.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">3</text>
+  <text class="lg" x="42" y="430">Review trước với người cộng tác gần: doc là công cụ tranh luận, không phải để xin chữ ký.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text>
+  <text class="lg" x="42" y="450">Mở cho reviewer rộng hơn để đạt đồng thuận.</text>
+  <circle class="n" cx="398" cy="446" r="8"/><text class="nt" x="398" y="450">5</text>
+  <text class="lg" x="412" y="450">Cập nhật khi design đổi; đọc lại để học.</text>
+</svg>

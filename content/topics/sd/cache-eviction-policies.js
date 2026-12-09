@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bỏ key theo tần suất có giảm dần, và không cho key mới vào nếu nó chưa chứng tỏ được dùng nhiều.",
     tradeoff: "Phải giữ thêm bộ đếm tần suất, và key mới thật sự nóng mất vài lượt mới được giữ lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cache-eviction-policies-wtinylfu.svg",
+      caption: "Một key đi qua W-TinyLFU: sketch đếm tần suất, key mới vào window LRU nhỏ, ứng viên đấu victim của main theo tần suất; số trên hình theo sáu bước của flow.",
+      source: "https://github.com/ben-manes/caffeine/wiki/Design",
+    },
+  ],
   table: {
     head: ["Policy", "Giữ lại", "Hỏng khi", "Gặp ở"],
     rows: [

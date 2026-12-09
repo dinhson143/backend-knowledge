@@ -14,6 +14,13 @@ BK.topic({
     idea: "Sửa cơ hội lúc ghi và lúc đọc, rồi chạy nền so hash từng key range để tìm phần lệch còn sót.",
     tradeoff: "Repair nền tốn đọc đĩa, CPU tính hash và mạng; bỏ qua nó thì dữ liệu đã xoá có thể sống lại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/anti-entropy-repair-merkle.svg",
+      caption: "Hai replica so Merkle tree của cùng key range: hash gốc lệch, bỏ qua nhánh khớp, đi xuống nhánh lệch tới key k3 rồi chép bản mới hơn.",
+      source: "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Chạy khi", "Sửa được", "Bỏ sót"],
     rows: [

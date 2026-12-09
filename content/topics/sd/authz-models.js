@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu quyền thành dữ liệu quan hệ (ai có quan hệ gì với đối tượng nào) và suy ra quyền bằng luật.",
     tradeoff: "Kiểm quyền trở thành một lời gọi tới kho quyền, phải nhanh, nhất quán và luôn sẵn sàng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/authz-models-compare.svg",
+      caption: "Cùng câu hỏi Bob có xem được doc:readme không: RBAC tra vai trò, ABAC chạy luật trên thuộc tính, ReBAC đi theo chuỗi relation tuple qua group eng.",
+      source: "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
+    },
+  ],
   table: {
     head: ["Mô hình", "Quyết định dựa vào", "Hợp khi", "Giới hạn"],
     rows: [

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai lần đổi giờ của America/New_York năm 2026 trên trục UTC. Ngày 8/3 nhảy từ 02:00 lên 03:00: cộng timedelta(hours=24) vào 12:00 ngày 7/3 cùng ZoneInfo ra 12:00 −04:00, thực chỉ trôi 23 giờ; đổi sang UTC rồi cộng thì ra 13:00. 02:30 không tồn tại, đổi qua UTC và về thành 03:30. Ngày 1/11 lùi từ 02:00 về 01:00: 01:30 xảy ra hai lần, fold=0 là −04:00, fold=1 là −05:00; a == b là True nhưng timestamp khác nhau.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">America/New_York 2026 trên trục UTC: giờ đồng hồ nhảy, thời gian thực thì không.</text>
+
+  <!-- Mùa xuân -->
+  <rect class="grp" x="16" y="42" width="728" height="176" rx="12"/>
+  <text class="hl" x="30" y="62">8/3: 02:00 −05:00 nhảy lên 03:00 −04:00 (giờ 02:xx không tồn tại)</text>
+  <path class="ln" d="M60,140 L716,140" marker-end="url(#a)"/>
+  <path d="M60,134 L60,146 M433,134 L433,146 M673,134 L673,146 M700,134 L700,146" stroke="#64748b" stroke-width="1.4"/>
+  <text class="code" x="40" y="126">7/3 12:00 −05:00</text>
+  <text class="cc" x="433" y="126">02:00→03:00</text>
+  <text class="sc" x="60" y="162">17:00 UTC</text>
+  <text class="sc" x="433" y="162">07:00 UTC</text>
+  <text class="sc" x="664" y="162">16:00</text>
+  <text class="sc" x="712" y="162">17:00</text>
+  <circle cx="673" cy="140" r="5" fill="#e5484d"/>
+  <circle cx="700" cy="140" r="5" fill="#14a37f"/>
+  <text class="lg" x="30" y="184">start + timedelta(hours=24) → 8/3 12:00 −04:00: giữ giờ đồng hồ, thực trôi 23 giờ</text>
+  <circle cx="22" cy="180" r="4" fill="#e5484d"/>
+  <text class="lg" x="30" y="204">đổi UTC, cộng 24 giờ, đổi lại → 8/3 13:00 −04:00: đúng 24 giờ thực</text>
+  <circle cx="22" cy="200" r="4" fill="#14a37f"/>
+  <text class="s" x="474" y="82">UTC liền mạch; chỉ nhãn đồng hồ nhảy.</text>
+  <text class="s" x="474" y="100">02:30 (không tồn tại) qua UTC và về</text>
+  <text class="s" x="474" y="116">thành 03:30 −04:00</text>
+
+  <!-- Mùa thu -->
+  <rect class="grp" x="16" y="232" width="728" height="176" rx="12"/>
+  <text class="hl" x="30" y="252">1/11: 02:00 −04:00 lùi về 01:00 −05:00 (giờ 01:xx lặp hai lần)</text>
+  <rect x="220" y="266" width="160" height="70" fill="#dbe8fd"/>
+  <rect x="380" y="266" width="160" height="70" fill="#fde6c4"/>
+  <text class="sc" x="300" y="282">01:xx lần 1 (−04:00)</text>
+  <text class="sc" x="460" y="282">01:xx lần 2 (−05:00)</text>
+  <path class="ln" d="M60,330 L716,330" marker-end="url(#a)"/>
+  <path d="M60,324 L60,336 M220,324 L220,336 M380,324 L380,336 M540,324 L540,336 M700,324 L700,336" stroke="#64748b" stroke-width="1.4"/>
+  <text class="cc" x="60" y="318">00:00</text>
+  <text class="cc" x="220" y="318">01:00</text>
+  <text class="cc" x="380" y="318">01:00</text>
+  <text class="cc" x="540" y="318">02:00</text>
+  <text class="cc" x="700" y="318">03:00</text>
+  <text class="sc" x="60" y="352">04:00 UTC</text>
+  <text class="sc" x="220" y="352">05:00</text>
+  <text class="sc" x="380" y="352">06:00</text>
+  <text class="sc" x="540" y="352">07:00</text>
+  <text class="sc" x="700" y="352">08:00 UTC</text>
+  <circle cx="300" cy="330" r="5" fill="#3b7ff5"/>
+  <circle cx="460" cy="330" r="5" fill="#e08a00"/>
+  <text class="cc" x="300" y="304">a: 01:30, fold=0</text>
+  <text class="cc" x="460" y="304">b: 01:30, fold=1</text>
+  <text class="lg" x="30" y="378">a == b → True: cùng tzinfo thì bỏ qua fold, chỉ so giờ đồng hồ.</text>
+  <text class="lg" x="30" y="396">a.timestamp() == b.timestamp() → False: cách nhau một giờ thực. So instant bằng timestamp() hoặc UTC.</text>
+
+  <text class="lg" x="20" y="432">Hai giá trị cùng tzinfo trừ nhau cũng bỏ qua offset: 8/3 12:00 − 7/3 12:00 ra 1 day, đổi UTC thì ra 23:00:00.</text>
+
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chain replication: client gửi ghi tới head, ghi truyền qua node giữa tới tail, tail commit và trả lời client rồi gửi ack ngược lên, đọc chỉ ở tail. CRAQ: node chưa nhận ack giữ version dirty; đọc ở node đó thì hỏi tail version đã commit, version clean thì trả tại chỗ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Ghi đi head → tail; đọc ở tail. Tail là điểm duy nhất xếp thứ tự, nên consistency mạnh.</text>
+  <rect class="app" x="20" y="64" width="110" height="50" rx="8"/>
+  <text class="hc" x="75" y="86">Client</text>
+  <text class="sc" x="75" y="103">ghi x = 5</text>
+  <rect class="srv" x="170" y="64" width="140" height="50" rx="8"/>
+  <text class="hc" x="240" y="86">Head</text>
+  <text class="sc" x="240" y="103">tính giá trị mới</text>
+  <rect class="srv" x="350" y="64" width="140" height="50" rx="8"/>
+  <text class="hc" x="420" y="86">Node giữa</text>
+  <text class="sc" x="420" y="103">áp rồi chuyển tiếp</text>
+  <rect class="srv" x="530" y="64" width="140" height="50" rx="8"/>
+  <text class="hc" x="600" y="86">Tail</text>
+  <text class="sc" x="600" y="103">ghi tới đây = commit</text>
+  <path class="ln" d="M130,89 L168,89" marker-end="url(#a)"/>
+  <circle class="n" cx="149" cy="76" r="9"/><text class="nt" x="149" y="80">1</text>
+  <path class="ln" d="M310,80 L348,80" marker-end="url(#a)"/>
+  <path class="ln" d="M490,80 L528,80" marker-end="url(#a)"/>
+  <circle class="n" cx="420" cy="132" r="9"/><text class="nt" x="420" y="136">2</text>
+  <rect x="288.2" y="46" width="81.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="329" y="58">FIFO tin cậy</text>
+  <path class="ln dash" d="M528,100 L492,100" marker-end="url(#a)"/>
+  <path class="ln dash" d="M348,100 L312,100" marker-end="url(#a)"/>
+  <rect x="478.6" y="108" width="62.7" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="510" y="120">ack ngược</text>
+  <path class="ln dash" d="M600,114 L600,150 L75,150 L75,116" marker-end="url(#a)"/>
+  <circle class="n" cx="600" cy="132" r="9"/><text class="nt" x="600" y="136">3</text>
+  <rect x="267.1" y="132" width="125.7" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="330" y="144">tail trả lời client</text>
+  <rect class="app" x="560" y="170" width="180" height="40" rx="8"/>
+  <text class="c" x="650" y="195">Client đọc</text>
+  <path class="ln" d="M650,170 L650,116" marker-end="url(#a)"/>
+  <circle class="n" cx="666" cy="150" r="9"/><text class="nt" x="666" y="154">4</text>
+  <rect class="grp" x="20" y="222" width="720" height="108" rx="10"/>
+  <text class="ttl" x="32" y="242">CRAQ: đọc ở mọi node</text>
+  <rect class="box" x="32" y="254" width="160" height="62" rx="8"/>
+  <text class="c" x="112" y="281">Node giữa</text>
+  <text class="sc" x="112" y="299">x: v1 clean · v2 dirty</text>
+  <rect class="box" x="560" y="254" width="168" height="62" rx="8"/>
+  <text class="c" x="644" y="281">Tail</text>
+  <text class="sc" x="644" y="299">x: v2 clean</text>
+  <path class="ln dash" d="M192,272 L558,272" marker-end="url(#a)"/>
+  <rect x="268.1" y="254" width="213.9" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="375" y="266">dirty: hỏi tail version đã commit</text>
+  <path class="ln dash" d="M558,296 L194,296" marker-end="url(#a)"/>
+  <rect x="264.9" y="298" width="220.2" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="375" y="310">v2 → trả đúng v2 (node đã giữ sẵn)</text>
+  <text class="s" x="20" y="348">Version clean thì trả tại chỗ. Đọc nhiều: throughput đọc tăng theo số node; ghi dày: node giữa luôn dirty.</text>
+  <line x1="20" y1="362" x2="740" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">1</text>
+  <text class="lg" x="42" y="386">Client gửi ghi tới head; head tính giá trị một lần.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Mỗi node áp thay đổi, gửi node kế qua kênh FIFO.</text>
+  <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">3</text>
+  <text class="lg" x="402" y="386">Tới tail là commit: tail trả lời, ack đi ngược lên.</text>
+  <circle class="n" cx="388" cy="402" r="8"/><text class="nt" x="388" y="406">4</text>
+  <text class="lg" x="402" y="406">Đọc chỉ chạy ở tail, không chờ node nào khác.</text>
+</svg>

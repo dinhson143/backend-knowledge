@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia vai: head xếp thứ tự ghi, tail trả lời đọc; ghi đi nối tiếp qua mọi replica.",
     tradeoff: "Latency ghi bằng tổng độ trễ cả chuỗi, và cần một dịch vụ ngoài chạy consensus để đổi cấu hình chuỗi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/chain-replication-craq.svg",
+      caption: "Ghi đi từ head qua node giữa tới tail rồi ack ngược lên, đọc ở tail; khung dưới là CRAQ: node có version dirty hỏi tail version đã commit.",
+      source: "https://www.usenix.org/legacy/event/osdi04/tech/full_papers/renesse/renesse.pdf",
+    },
+  ],
   sections: [
     {
       title: "Đường ghi và đọc",

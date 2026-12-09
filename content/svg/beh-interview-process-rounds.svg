@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Quy trình phỏng vấn: lọc CV, rồi một vòng lọc như phone screen, quiz, online assessment hoặc take-home; onsite gồm coding, system design, LLD, behavioral, mỗi vòng chấm theo bộ tiêu chí riêng; cuối cùng gộp tín hiệu theo thang 4 bậc từ strong hire tới strong no hire, vòng lệch nhau thì người chấm họp bàn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .mine { fill: #eef4ff; stroke: #1d4ed8; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cl { font-size: 12.5px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b42318; }
+      .redc { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="548" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi vòng chấm vài tiêu chí cố định; cuối cùng gộp tín hiệu các vòng rồi mới quyết định.</text>
+
+  <!-- ① Lọc CV -->
+  <rect class="app" x="16" y="44" width="220" height="84" rx="10"/>
+  <text class="hc" x="126" y="68">Lọc CV</text>
+  <text class="sc" x="126" y="88">cửa đầu tiên, trước mọi vòng</text>
+  <text class="sc" x="126" y="106">ATS + người đọc lướt</text>
+  <!-- ② Vòng lọc -->
+  <rect class="app" x="276" y="44" width="250" height="84" rx="10"/>
+  <text class="hc" x="401" y="68">Vòng lọc</text>
+  <text class="sc" x="401" y="88">phone screen: phổ biến nhất</text>
+  <text class="sc" x="401" y="106">hoặc quiz · OA · take-home</text>
+  <!-- ghi chú qua vòng lọc -->
+  <rect class="ext" x="566" y="44" width="178" height="84" rx="10"/>
+  <text class="sc" x="655" y="68">Thường 1 người chấm;</text>
+  <text class="sc" x="655" y="86">qua khi được mức tương</text>
+  <text class="sc" x="655" y="104">đương leaning hire trở lên</text>
+
+  <path class="ln" d="M236,86 L274,86" marker-end="url(#a)"/>
+  <circle class="n" cx="255" cy="72" r="9"/><text class="nt" x="255" y="76">1</text>
+  <path class="ln dash" d="M526,86 L564,86"/>
+  <path class="ln" d="M401,128 L401,158" marker-end="url(#a)"/>
+  <circle class="n" cx="417" cy="143" r="9"/><text class="nt" x="417" y="147">2</text>
+
+  <!-- ③ Onsite -->
+  <rect class="grp" x="16" y="160" width="728" height="178" rx="12"/>
+  <text class="hl" x="30" y="180">Onsite: vài giờ, bước cuối trước quyết định offer</text>
+  <circle class="n" cx="400" cy="176" r="9"/><text class="nt" x="400" y="180">3</text>
+  <rect class="box" x="28" y="192" width="170" height="134" rx="8"/>
+  <text class="hc" x="113" y="212">Coding</text>
+  <text class="sc" x="113" y="234">communication</text>
+  <text class="sc" x="113" y="252">problem solving</text>
+  <text class="sc" x="113" y="270">technical competency</text>
+  <text class="sc" x="113" y="288">testing</text>
+  <rect class="box" x="206" y="192" width="170" height="134" rx="8"/>
+  <text class="hc" x="291" y="212">System design</text>
+  <text class="sc" x="291" y="234">problem navigation</text>
+  <text class="sc" x="291" y="252">solution design</text>
+  <text class="sc" x="291" y="270">technical excellence</text>
+  <text class="sc" x="291" y="288">communication</text>
+  <text class="lb" x="291" y="314">thường từ mid trở lên</text>
+  <rect class="box" x="384" y="192" width="170" height="134" rx="8"/>
+  <text class="hc" x="469" y="212">LLD</text>
+  <text class="sc" x="469" y="234">problem analysis</text>
+  <text class="sc" x="469" y="252">class design</text>
+  <text class="sc" x="469" y="270">code quality</text>
+  <text class="sc" x="469" y="288">extensibility</text>
+  <text class="sc" x="469" y="306">communication</text>
+  <rect class="box" x="562" y="192" width="170" height="134" rx="8"/>
+  <text class="hc" x="647" y="212">Behavioral</text>
+  <text class="sc" x="647" y="234">motivation · proactivity</text>
+  <text class="sc" x="647" y="252">unstructured work</text>
+  <text class="sc" x="647" y="270">perseverance</text>
+  <text class="sc" x="647" y="288">conflict · growth</text>
+
+  <path class="ln" d="M380,338 L380,368" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="353" r="9"/><text class="nt" x="396" y="357">4</text>
+
+  <!-- ④ Quyết định -->
+  <rect class="srv" x="16" y="370" width="728" height="84" rx="12"/>
+  <text class="hl" x="30" y="390">Gộp tín hiệu, quyết định offer</text>
+  <text class="scl" x="270" y="390">vòng lệch nhau thì người chấm họp bàn, không cộng điểm máy móc</text>
+  <rect class="box" x="30" y="402" width="150" height="38" rx="6"/>
+  <text class="c" x="105" y="426">Strong hire</text>
+  <rect class="box" x="188" y="402" width="150" height="38" rx="6"/>
+  <text class="c" x="263" y="426">Hire</text>
+  <rect class="box" x="346" y="402" width="150" height="38" rx="6"/>
+  <text class="c" x="421" y="426">No hire</text>
+  <rect class="bad" x="504" y="402" width="150" height="38" rx="6"/>
+  <text class="redc" x="579" y="426">Strong no hire</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="470" x2="740" y2="470" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">1</text>
+  <text class="lg" x="42" y="494">CV qua lọc: một trang, thành tích có số.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">2</text>
+  <text class="lg" x="42" y="516">Vòng lọc, thường là phone screen trên editor chung.</text>
+  <circle class="n" cx="388" cy="490" r="8"/><text class="nt" x="388" y="494">3</text>
+  <text class="lg" x="402" y="494">Onsite: mỗi vòng chấm theo tiêu chí của loại vòng đó.</text>
+  <circle class="n" cx="388" cy="512" r="8"/><text class="nt" x="388" y="516">4</text>
+  <text class="lg" x="402" y="516">Thang 4 bậc; tên bậc và trọng số khác nhau tuỳ công ty.</text>
+  <text class="scl" x="30" y="538">Tiêu chí theo Tech Interview Handbook (coding, behavioral) và Hello Interview (system design, LLD).</text>
+</svg>

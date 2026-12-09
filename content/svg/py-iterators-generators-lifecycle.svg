@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời generator gen() gồm print start, yield 1, print mid, yield 2: g = gen() chỉ tạo object, trạng thái GEN_CREATED, thân chưa chạy; next(g) chạy tới yield 1, in start, trả 1, dừng ở GEN_SUSPENDED và giữ biến local; next(g) chạy tiếp từ sau yield, in mid, trả 2; next(g) lần ba chạy hết thân, ném StopIteration, trạng thái GEN_CLOSED; vòng for bắt StopIteration để dừng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .run { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .red { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .st { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.1; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .gl { stroke: #14a37f; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Mỗi next() chạy thân hàm tới yield kế tiếp rồi dừng, giữ nguyên biến local và vị trí.</text>
+
+  <text class="hl" x="20" y="56">Bên gọi</text>
+  <text class="hl" x="230" y="56">Thân gen() chạy ở lượt này</text>
+  <text class="hl" x="560" y="56">Trạng thái sau lượt</text>
+
+  <!-- 1 -->
+  <rect class="app" x="20" y="68" width="150" height="32" rx="8"/><text class="cc" x="95" y="89">g = gen()</text>
+  <circle class="n" cx="20" cy="68" r="9"/><text class="nt" x="20" y="72">1</text>
+  <rect class="grp" x="230" y="68" width="300" height="32" rx="8"/><text class="s" x="244" y="89">chưa chạy dòng nào: chỉ tạo generator object</text>
+  <path class="ln" d="M170,84 L228,84" marker-end="url(#a)"/>
+  <rect class="st" x="560" y="72" width="180" height="24" rx="12"/><text class="cc" x="650" y="89">GEN_CREATED</text>
+
+  <!-- 2 -->
+  <rect class="app" x="20" y="124" width="150" height="56" rx="8"/><text class="cc" x="95" y="148">next(g)</text><text class="sc" x="95" y="168">nhận 1</text>
+  <circle class="n" cx="20" cy="124" r="9"/><text class="nt" x="20" y="128">2</text>
+  <rect class="run" x="230" y="124" width="300" height="56" rx="8"/>
+  <text class="code" x="244" y="146">print("start")</text><text class="s" x="400" y="146">in start</text>
+  <text class="code" x="244" y="168">yield 1</text><text class="s" x="400" y="168">trả 1, dừng ở đây</text>
+  <path class="ln" d="M170,140 L228,140" marker-end="url(#a)"/>
+  <path class="gl" d="M228,166 L172,166" marker-end="url(#g)"/>
+  <rect class="st" x="560" y="140" width="180" height="24" rx="12"/><text class="cc" x="650" y="157">GEN_SUSPENDED</text>
+
+  <!-- 3 -->
+  <rect class="app" x="20" y="204" width="150" height="56" rx="8"/><text class="cc" x="95" y="228">next(g)</text><text class="sc" x="95" y="248">nhận 2</text>
+  <circle class="n" cx="20" cy="204" r="9"/><text class="nt" x="20" y="208">3</text>
+  <rect class="run" x="230" y="204" width="300" height="56" rx="8"/>
+  <text class="code" x="244" y="226">print("mid")</text><text class="s" x="400" y="226">tiếp từ sau yield 1</text>
+  <text class="code" x="244" y="248">yield 2</text><text class="s" x="400" y="248">trả 2, dừng ở đây</text>
+  <path class="ln" d="M170,220 L228,220" marker-end="url(#a)"/>
+  <path class="gl" d="M228,246 L172,246" marker-end="url(#g)"/>
+  <rect class="st" x="560" y="220" width="180" height="24" rx="12"/><text class="cc" x="650" y="237">GEN_SUSPENDED</text>
+
+  <!-- 4 -->
+  <rect class="app" x="20" y="284" width="150" height="56" rx="8"/><text class="cc" x="95" y="308">next(g)</text><text class="sc" x="95" y="328">StopIteration</text>
+  <circle class="n" cx="20" cy="284" r="9"/><text class="nt" x="20" y="288">4</text>
+  <rect class="red" x="230" y="284" width="300" height="56" rx="8"/>
+  <text class="s" x="244" y="306">hết thân hàm (hoặc gặp return)</text>
+  <text class="s" x="244" y="328">→ ném StopIteration cho bên gọi</text>
+  <path class="ln" d="M170,300 L228,300" marker-end="url(#a)"/>
+  <path class="gl" d="M228,326 L172,326" marker-end="url(#g)"/>
+  <rect class="st" x="560" y="300" width="180" height="24" rx="12"/><text class="cc" x="650" y="317">GEN_CLOSED</text>
+
+  <text class="s" x="560" y="200">Trạng thái đọc bằng</text>
+  <text class="s" x="560" y="216" style="font-family:ui-monospace,Menlo,Consolas,monospace">inspect.getgeneratorstate</text>
+  <text class="s" x="560" y="356">close() ném GeneratorExit vào</text>
+  <text class="s" x="560" y="372">điểm dừng; finally vẫn chạy.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="358" x2="540" y2="358" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">1</text>
+  <text class="lg" x="42" y="380">Gọi hàm có yield chỉ tạo generator; kiểm tham số trong thân chưa chạy.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">2</text>
+  <text class="lg" x="42" y="400">next() chạy tới yield đầu, trả giá trị, giữ local và vị trí dòng.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">3</text>
+  <text class="lg" x="42" y="420">next() kế tiếp chạy tiếp từ ngay sau yield, không chạy lại từ đầu.</text>
+  <circle class="n" cx="560" cy="396" r="8"/><text class="nt" x="560" y="400">4</text>
+  <text class="lg" x="574" y="400">Hết thân: StopIteration;</text>
+  <text class="lg" x="574" y="420">for bắt nó để dừng.</text>
+</svg>

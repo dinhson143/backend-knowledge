@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dựng series giả, khẳng định alert nào bắn ở phút nào, rồi chạy cùng lint và kiểm routing trong mỗi PR.",
     tradeoff: "Test chỉ chứng minh logic trên dữ liệu giả; metric thật đổi tên ở nguồn thì cần kiểm với Prometheus đang chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/alert-rule-testing-ci.svg",
+      caption: "Bốn lớp kiểm rule trong CI: lint, unit test, kiểm routing và hỏi Prometheus thật; mỗi lớp bắt một loại lỗi riêng.",
+      source: "https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/",
+    },
+  ],
   sections: [
     {
       title: "Bốn lớp kiểm rule",

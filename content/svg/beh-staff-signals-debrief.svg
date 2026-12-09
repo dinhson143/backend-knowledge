@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sau buổi phỏng vấn: mỗi interviewer ghi chú theo rubric, ra hai đề xuất riêng là tuyển hay không và cấp nào; debrief hoặc hiring committee gom feedback mọi vòng; kết quả là tuyển đúng cấp, tuyển cấp thấp hơn (down-level) hoặc không tuyển. Ví dụ ứng viên staff bị đề xuất senior ở vòng behavioral</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .bc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="508" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ví dụ: ứng viên phỏng vấn ở cấp staff. Mỗi vòng ra hai đề xuất riêng; debrief gom lại rồi chốt.</text>
+
+  <!-- Tiêu đề cột -->
+  <circle class="n" cx="29" cy="54" r="9"/><text class="nt" x="29" y="58">1</text>
+  <text class="hl" x="44" y="58">Ghi theo rubric</text>
+  <text class="hl" x="200" y="58">Hai đề xuất mỗi người</text>
+  <text class="hl" x="410" y="58">Bàn chung</text>
+  <text class="hl" x="616" y="58">Kết quả</text>
+
+  <!-- Cột 1: các vòng -->
+  <rect class="app" x="20" y="72" width="150" height="64" rx="8"/>
+  <text class="bc" x="95" y="100">Vòng coding</text>
+  <text class="sc" x="95" y="120">ghi chú + điểm rubric</text>
+  <rect class="app" x="20" y="152" width="150" height="64" rx="8"/>
+  <text class="bc" x="95" y="180">Vòng system design</text>
+  <text class="sc" x="95" y="200">ghi chú + điểm rubric</text>
+  <rect class="app" x="20" y="232" width="150" height="64" rx="8"/>
+  <text class="bc" x="95" y="260">Vòng behavioral</text>
+  <text class="sc" x="95" y="280">ghi chú + điểm rubric</text>
+
+  <!-- Cột 2: hai đề xuất -->
+  <rect class="box" x="200" y="72" width="170" height="64" rx="8"/>
+  <text class="c" x="285" y="98">Tuyển: có</text>
+  <text class="c" x="285" y="118">Cấp đề xuất: staff</text>
+  <rect class="box" x="200" y="152" width="170" height="64" rx="8"/>
+  <text class="c" x="285" y="178">Tuyển: có</text>
+  <text class="c" x="285" y="198">Cấp đề xuất: staff</text>
+  <rect class="ext" x="200" y="232" width="170" height="64" rx="8"/>
+  <text class="c" x="285" y="258">Tuyển: có</text>
+  <text class="c" x="285" y="278">Cấp đề xuất: senior</text>
+
+  <!-- Cột 3: debrief -->
+  <rect class="srv" x="410" y="72" width="170" height="224" rx="8"/>
+  <text class="hc" x="495" y="166">Debrief hoặc</text>
+  <text class="hc" x="495" y="184">hiring committee</text>
+  <text class="sc" x="495" y="208">gom feedback mọi vòng</text>
+  <text class="sc" x="495" y="226">bàn điểm mạnh, lo ngại</text>
+
+  <!-- Cột 4: kết quả -->
+  <rect class="box" x="616" y="72" width="124" height="64" rx="8"/>
+  <text class="bc" x="678" y="100">Tuyển đúng cấp</text>
+  <text class="sc" x="678" y="120">staff</text>
+  <rect class="ext" x="616" y="152" width="124" height="64" rx="8"/>
+  <text class="bc" x="678" y="180">Tuyển cấp thấp</text>
+  <text class="sc" x="678" y="200">senior · down-level</text>
+  <rect class="box" x="616" y="232" width="124" height="64" rx="8"/>
+  <text class="bc" x="678" y="260">Không tuyển</text>
+  <text class="sc" x="678" y="280">no-hire</text>
+
+  <!-- ② vòng → đề xuất -->
+  <path class="ln" d="M170,104 L198,104" marker-end="url(#a)"/>
+  <path class="ln" d="M170,184 L198,184" marker-end="url(#a)"/>
+  <path class="ln" d="M170,264 L198,264" marker-end="url(#a)"/>
+  <circle class="n" cx="185" cy="146" r="9"/><text class="nt" x="185" y="150">2</text>
+  <!-- ③ đề xuất → debrief -->
+  <path class="ln" d="M370,104 L408,104" marker-end="url(#a)"/>
+  <path class="ln" d="M370,184 L408,184" marker-end="url(#a)"/>
+  <path class="ln" d="M370,264 L408,264" marker-end="url(#a)"/>
+  <circle class="n" cx="389" cy="146" r="9"/><text class="nt" x="389" y="150">3</text>
+  <!-- ④ debrief → kết quả -->
+  <path class="ln" d="M580,184 L598,184 L598,104 L614,104" marker-end="url(#a)"/>
+  <path class="ln" d="M598,184 L614,184" marker-end="url(#a)"/>
+  <path class="ln" d="M598,184 L598,264 L614,264" marker-end="url(#a)"/>
+  <circle class="n" cx="598" cy="146" r="9"/><text class="nt" x="598" y="150">4</text>
+
+  <!-- Đọc ví dụ -->
+  <rect class="grp" x="20" y="314" width="720" height="54" rx="10"/>
+  <text class="lg" x="34" y="336">Ví dụ: hai vòng kỹ thuật đề xuất staff; vòng behavioral thấy chuyện chỉ ở scope một team nên đề xuất senior.</text>
+  <text class="lg" x="34" y="356">Hai quyết định cần bằng chứng khác nhau: chuyện hay mà sai scope không giúp lên cấp.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="386" x2="740" y2="386" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text>
+  <text class="lg" x="42" y="410">Mỗi interviewer ghi chú chi tiết câu trả lời và chấm theo rubric chung.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">2</text>
+  <text class="lg" x="42" y="432">Mỗi người ra hai đề xuất riêng: tuyển hay không, và cấp phù hợp.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">3</text>
+  <text class="lg" x="42" y="454">Debrief hoặc hiring committee gom feedback mọi vòng; quyết định của một người chưa phải cuối cùng.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">4</text>
+  <text class="lg" x="42" y="476">Chốt: tuyển đúng cấp, tuyển cấp thấp hơn (down-level), hoặc không tuyển.</text>
+  <text class="sc" x="380" y="498">Chi tiết khác tuỳ công ty; khung lấy từ nguồn công khai, các đề xuất trong hình là ví dụ.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">CPU throttling của CFS quota: limit 1 CPU cho 100 ms CPU mỗi chu kỳ 100 ms; bốn thread bận đốt hết quota sau 25 ms rồi cả container chờ 75 ms; ba chu kỳ trung bình chỉ dùng 40 phần trăm limit nhưng một chu kỳ bị throttle</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Container limit 1 CPU: được 100 ms CPU trong mỗi chu kỳ 100 ms (cpu.max mặc định).</text>
+  <rect class="srv" x="120" y="70" width="50" height="22" rx="8"/>
+  <rect class="bad" x="170" y="70" width="150" height="22" rx="8"/>
+  <text class="sc" x="245" y="86">bị throttle</text>
+  <rect class="srv" x="120" y="100" width="50" height="22" rx="8"/>
+  <rect class="bad" x="170" y="100" width="150" height="22" rx="8"/>
+  <text class="sc" x="245" y="116">bị throttle</text>
+  <rect class="srv" x="120" y="130" width="50" height="22" rx="8"/>
+  <rect class="bad" x="170" y="130" width="150" height="22" rx="8"/>
+  <text class="sc" x="245" y="146">bị throttle</text>
+  <rect class="srv" x="120" y="160" width="50" height="22" rx="8"/>
+  <rect class="bad" x="170" y="160" width="150" height="22" rx="8"/>
+  <text class="sc" x="245" y="176">bị throttle</text>
+  <rect class="srv" x="320" y="70" width="40" height="22" rx="8"/>
+  <path class="ln dash" d="M120,60 L120,192"/>
+  <path class="ln dash" d="M320,60 L320,192"/>
+  <path class="ln dash" d="M520,60 L520,192"/>
+  <path class="ln dash" d="M720,60 L720,192"/>
+  <path class="ln" d="M145,52 L145,52"/>
+  <circle class="n" cx="145" cy="52" r="9"/><text class="nt" x="145" y="56">1</text>
+  <path class="ln" d="M245,52 L245,52"/>
+  <circle class="n" cx="245" cy="52" r="9"/><text class="nt" x="245" y="56">2</text>
+  <path class="ln" d="M340,52 L340,52"/>
+  <circle class="n" cx="340" cy="52" r="9"/><text class="nt" x="340" y="56">3</text>
+  <path class="lr" d="M180,206 L318,206" marker-end="url(#r)"/>
+  <text class="lb" x="180" y="226">request tới lúc 30 ms chờ tới 100 ms</text>
+  <text class="t" x="20" y="85">thread 1</text>
+  <text class="t" x="20" y="115">thread 2</text>
+  <text class="t" x="20" y="145">thread 3</text>
+  <text class="t" x="20" y="175">thread 4</text>
+  <text class="lb" x="120" y="248" text-anchor="middle">0 ms</text>
+  <text class="lb" x="320" y="248" text-anchor="middle">100 ms</text>
+  <text class="lb" x="520" y="248" text-anchor="middle">200 ms</text>
+  <text class="lb" x="720" y="248" text-anchor="middle">300 ms</text>
+  <text class="lb" x="420" y="115" text-anchor="middle">1 thread chạy 20 ms, không bị chặn</text>
+  <text class="lb" x="620" y="130" text-anchor="middle">rảnh</text>
+  <line x1="20" y1="266" x2="740" y2="266" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="286" r="8"/><text class="nt" x="28" y="290">1</text>
+  <text class="lg" x="42" y="290">Bốn thread bận cùng lúc đốt hết 100 ms quota sau khoảng 25 ms.</text>
+  <circle class="n" cx="28" cy="306" r="8"/><text class="nt" x="28" y="310">2</text>
+  <text class="lg" x="42" y="310">75 ms còn lại cả cgroup phải chờ; request tới lúc này chịu thêm độ trễ.</text>
+  <circle class="n" cx="28" cy="326" r="8"/><text class="nt" x="28" y="330">3</text>
+  <text class="lg" x="42" y="330">Chu kỳ mới nạp lại quota; tải nhẹ thì không bị chặn.</text>
+  <text class="lb" x="20" y="358">cpu.stat sau 300 ms: nr_periods = 3, nr_throttled = 1, tức 33% chu kỳ bị throttle.</text>
+  <text class="lb" x="20" y="378">CPU trung bình = (100 + 20 + 0) / 300 ms = 0,4 CPU, chỉ 40% limit: nhìn trung bình sẽ không thấy throttle.</text>
+</svg>

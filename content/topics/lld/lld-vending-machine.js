@@ -14,6 +14,12 @@ BK.topic({
     idea: "Mỗi trạng thái là một class cùng interface; máy giữ một con trỏ tới state hiện tại và đổi nó khi chuyển.",
     tradeoff: "Nhiều class nhỏ hơn và luật chuyển rải ở nhiều class, khó nhìn toàn cảnh hơn một bảng chuyển.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-vending-machine-states.svg",
+      caption: "Ba trạng thái và một lượt mua A1 giá 7 bằng xu 10: máy kiểm hàng, kiểm tiền, lập kế hoạch thối 2 + 1 rồi mới trừ kho và về Idle.",
+    },
+  ],
   sections: [
     {
       title: "1. Requirements: câu hỏi làm rõ",
@@ -98,6 +104,29 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Một lượt mua theo từng bước",
+      intro: "Ví dụ trong test: ô A1 giá 7 còn 1 món, kho có hai xu 2 và hai xu 1, khách bỏ xu 10.",
+      flow: true,
+      points: [
+        {
+          t: "**Bỏ xu** — Idle nhận xu 10 vào `inserted` và kho xu, rồi gán `state = HAS_MONEY`.",
+          why: "Chuyển trạng thái chỉ là gán một object state dùng chung, nên không có chuỗi `if state == ...`. Xu khách bỏ vào được cộng ngay vào kho, nên có thể dùng chính nó để thối.",
+        },
+        {
+          t: "**Kiểm điều kiện** — HasMoney kiểm A1 còn hàng và credit 10 đủ giá 7.",
+          why: "Hai kiểm này chỉ đọc state. Sai ở đây thì máy ném lỗi và vẫn ở HasMoney với nguyên số xu, khách chọn món khác hoặc hoàn xu được.",
+        },
+        {
+          t: "**Lập kế hoạch thối** — `plan_change(3)` chọn greedy từ xu lớn, giới hạn bởi số xu trong kho: ra `[2, 1]`.",
+          why: "Kế hoạch tính xong trước khi trừ bất cứ thứ gì. Kho thiếu xu thì lỗi ở bước này, giao dịch còn nguyên; trừ trước rồi mới phát hiện thiếu thì phải hoàn tác từng thay đổi.",
+        },
+        {
+          t: "**Trừ và về Idle** — Trừ xu thối, trừ món, xoá `inserted`, gán `state = IDLE`, trả `(\"nước\", [2, 1])`.",
+          why: "Mọi thay đổi dồn vào cuối, sau khi mọi kiểm đã qua, nên không có trạng thái nửa vời. Cả `select` chạy trong lock của `VendingMachine`, nên sự kiện khác không xen vào giữa.",
+        },
+      ],
     },
     {
       title: "4. Implementation (Python 3.12+)",

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chandy–Lamport trên hai tài khoản: P1 có 100, P2 có 50 và vừa gửi 10 cho P1. P1 ghi state 100 rồi gửi marker; P2 nhận marker, ghi state 40, ghi kênh P1 sang P2 rỗng và gửi marker; P1 nhận 10 sau khi chụp và trước marker nên ghi 10 là message đang bay; tổng 100 + 40 + 10 = 150 khớp tổng thật</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="408" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">P1 có 100, P2 có 50. P2 chuyển 10 cho P1 ngay trước khi snapshot bắt đầu. Tổng luôn là 150.</text>
+  <text class="ttl" x="24" y="95">P1</text>
+  <text class="ttl" x="24" y="235">P2</text>
+  <path class="axis" d="M60,90 L730,90"/>
+  <path class="axis" d="M60,230 L730,230"/>
+  <path class="ln" d="M112,230 L464,92" marker-end="url(#a)"/>
+  <rect x="186.5" y="158" width="68.6" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="220.8" y="170">chuyển 10</text>
+  <rect x="202" y="80" width="12" height="20" fill="#1d4ed8"/>
+  <circle class="n" cx="208" cy="64" r="9"/><text class="nt" x="208" y="68">1</text>
+  <text class="lb" x="168" y="50">ghi state 100</text>
+  <path class="ln dash" d="M208,90 L368,228" marker-end="url(#a)"/>
+  <rect x="299.4" y="138" width="47.7" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="323.20000000000005" y="150">marker</text>
+  <rect x="362" y="220" width="12" height="20" fill="#1d4ed8"/>
+  <circle class="n" cx="368" cy="256" r="9"/><text class="nt" x="368" y="260">2</text>
+  <text class="lb" x="298" y="282">ghi state 40, kênh P1→P2 rỗng</text>
+  <path class="ln dash" d="M368,230 L592,92" marker-end="url(#a)"/>
+  <rect x="504.1" y="138" width="47.7" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="528" y="150">marker</text>
+  <rect x="459" y="82" width="10" height="16" fill="#d9a23a"/>
+  <circle class="n" cx="464" cy="64" r="9"/><text class="nt" x="464" y="68">3</text>
+  <text class="lb" x="424" y="50">kênh P2→P1: [10]</text>
+  <rect x="586" y="80" width="12" height="20" fill="#14a37f"/>
+  <circle class="n" cx="592" cy="64" r="9"/><text class="nt" x="592" y="68">4</text>
+  <text class="lb" x="562" y="50">xong, gửi đi gom</text>
+  <rect class="srv" x="20" y="290" width="720" height="40" rx="8"/>
+  <text class="lg" x="32" y="315">Bản chụp: P1 = 100, P2 = 40, kênh P2→P1 = 10. Tổng 150, không mất cũng không đếm trùng.</text>
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
+  <text class="lg" x="42" y="366">Process khởi động ghi state, gửi marker ra mọi kênh.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">2</text>
+  <text class="lg" x="42" y="386">Nhận marker lần đầu: ghi state, kênh đó rỗng.</text>
+  <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">3</text>
+  <text class="lg" x="402" y="366">Kênh khác: ghi message tới sau chụp, trước marker.</text>
+  <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">4</text>
+  <text class="lg" x="402" y="386">Mọi kênh vào đã có marker: gửi state về nơi gom.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Điều tra service chậm bằng profiling: phân biệt chạy hay chờ, CPU gần bão hoà thì lấy on-CPU profile, CPU thấp mà chậm thì off-CPU; profile một replica có thời hạn như asprof -d 30; đọc flame graph theo độ rộng frame, cạnh trên là hàm đang chạy; sửa rồi lấy lại cùng loại profile cùng route và cùng tải, kèm p99 trước và sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="432" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Sai loại profile thì flame graph đúng mà vô ích: request chờ lock không hiện trong on-CPU profile.</text>
+  <rect class="app" x="20" y="60" width="160" height="54" rx="8"/>
+  <text class="hc" x="100" y="83">Service chậm</text>
+  <text class="sc" x="100" y="100">p99 /search tăng</text>
+  <rect class="srv" x="250" y="40" width="210" height="86" rx="8"/>
+  <text class="hc" x="355" y="63">On-CPU</text>
+  <text class="sc" x="355" y="80">CPU gần bão hoà</text>
+  <text class="sc" x="355" y="96">CPU profile: async-profiler,</text>
+  <text class="sc" x="355" y="112">pprof</text>
+  <rect class="ext" x="250" y="130" width="210" height="70" rx="8"/>
+  <text class="hc" x="355" y="153">Off-CPU</text>
+  <text class="sc" x="355" y="170">CPU thấp mà chậm</text>
+  <text class="sc" x="355" y="186">chờ lock, I/O · wall clock</text>
+  <rect class="app" x="530" y="80" width="210" height="54" rx="8"/>
+  <text class="hc" x="635" y="103">Một replica, 30 giây</text>
+  <text class="sc" x="635" y="120">asprof -d 30 -f flamegraph.html</text>
+  <rect class="box" x="530" y="210" width="210" height="70" rx="8"/>
+  <text class="hc" x="635" y="233">Flame graph</text>
+  <text class="sc" x="635" y="250">frame rộng = nhiều mẫu</text>
+  <text class="sc" x="635" y="266">cạnh trên = hàm đang chạy</text>
+  <rect class="srv" x="250" y="230" width="210" height="70" rx="8"/>
+  <text class="hc" x="355" y="253">Sửa rồi đo lại</text>
+  <text class="sc" x="355" y="270">cùng loại profile, route, tải</text>
+  <text class="sc" x="355" y="286">p99 trước và sau</text>
+  <path class="ln" d="M180,85 L215,85 L215,68 L248,68" marker-end="url(#a)"/>
+  <path class="ln" d="M215,85 L215,158 L248,158" marker-end="url(#a)"/>
+  <path class="ln" d="M460,68 L495,68 L495,110 L528,110" marker-end="url(#a)"/>
+  <path class="ln" d="M460,158 L495,158 L495,110" marker-end="url(#a)"/>
+  <path class="ln" d="M635,134 L635,210" marker-end="url(#a)"/>
+  <path class="ln" d="M530,255 L460,255" marker-end="url(#a)"/>
+  <circle class="n" cx="198" cy="72" r="9"/><text class="nt" x="198" y="76">1</text>
+  <circle class="n" cx="482" cy="89" r="9"/><text class="nt" x="482" y="93">2</text>
+  <circle class="n" cx="648" cy="172" r="9"/><text class="nt" x="648" y="176">3</text>
+  <circle class="n" cx="495" cy="242" r="9"/><text class="nt" x="495" y="246">4</text>
+  <line x1="20" y1="320" x2="740" y2="320" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="342" r="8"/><text class="nt" x="28" y="346">1</text>
+  <text class="lg" x="42" y="346">CPU gần bão hoà thì on-CPU; CPU thấp mà vẫn chậm thì off-CPU.</text>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">2</text>
+  <text class="lg" x="42" y="366">Profile một replica, có thời hạn, mỗi lần một loại profile.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">3</text>
+  <text class="lg" x="42" y="386">Đọc theo độ rộng: frame rộng xuất hiện trong nhiều mẫu.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">4</text>
+  <text class="lg" x="42" y="406">Sửa, lấy lại cùng loại profile ở cùng route và tải, so p99.</text>
+</svg>

@@ -17,6 +17,13 @@ BK.topic({
     idea: "Chia việc thành vài lớp ưu tiên, mỗi lớp có queue và phần worker riêng, đo tuổi message từng lớp.",
     tradeoff: "Thêm queue và pool là thêm cấu hình, worker lớp cao có thể ngồi rảnh khi lớp thấp đang dồn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/message-priority-three-ways.svg",
+      caption: "Ba cách cho cùng queue high và low: đọc high trước làm low đói, pool riêng không đói nhưng phí worker, trọng số 2:1 cho low một phần nhỏ.",
+      source: "https://github.com/sidekiq/sidekiq/wiki/Advanced-Options",
+    },
+  ],
   table: {
     head: ["Cách", "Lớp thấp có bị đói?", "Giá phải trả"],
     rows: [

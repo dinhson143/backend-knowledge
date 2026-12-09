@@ -16,6 +16,13 @@ BK.topic({
     idea: "Mô tả layout header bằng một format `struct`, đọc theo offset trên `memoryview`, đọc socket tới khi đủ số byte.",
     tradeoff: "`struct` chỉ tả layout cố định; phần dài thay đổi phải đọc độ dài trong header trước rồi mới cắt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-binary-data-packet.svg",
+      caption: "Gói gồm header `!HBBI` 8 byte (magic, version, flags, độ dài) và payload 9 byte; bên nhận đọc lặp bằng `recv_into` tới đủ header, unpack ra độ dài, đọc đúng chừng đó byte rồi mới decode.",
+      source: "https://docs.python.org/3/library/struct.html",
+    },
+  ],
   table: {
     head: ["Kiểu", "Sửa được", "Slice", "Dùng cho"],
     rows: [
@@ -51,6 +58,29 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Nhận một gói qua TCP",
+      intro: "Bốn bước theo đúng số trong hình, khớp hàm `recv_exact` trong ví dụ dưới.",
+      flow: true,
+      points: [
+        {
+          t: "**Đọc đủ 8 byte header** bằng vòng `recv_into`.",
+          why: "`recv` có thể trả ít byte hơn yêu cầu, nên phải gọi lại tới khi đủ (https://docs.python.org/3/howto/sockets.html). `recv_into(view[got:])` ghi thẳng vào buffer có sẵn; dùng `recv` rồi nối `bytes` thì mỗi lần tạo object mới.",
+        },
+        {
+          t: "**Unpack header** lấy magic, version, flags và độ dài `n`.",
+          why: "Tiền tố `!` cố định big-endian và bỏ padding, nên `!HBBI` luôn là 8 byte trên mọi máy (https://docs.python.org/3/library/struct.html#byte-order-size-and-alignment). Không có tiền tố thì `@` căn lề theo máy và kích thước có thể khác.",
+        },
+        {
+          t: "**Đọc đúng `n` byte payload** bằng cùng vòng lặp.",
+          why: "TCP không giữ ranh giới message, nên độ dài trong header là cách duy nhất biết gói kết thúc ở đâu. `recv` trả 0 byte nghĩa là bên kia đã đóng, nên vòng lặp ném lỗi thay vì chờ mãi (https://docs.python.org/3/howto/sockets.html).",
+        },
+        {
+          t: "**Decode khi đã đủ payload**.",
+          why: "Payload `\"xin chào\"` có chữ `à` 2 byte; decode trước khi đủ có thể cắt giữa ký tự và ném `UnicodeDecodeError`. Xem str, bytes & Encoding Errors.",
+        },
+      ],
     },
     {
       title: "Đóng gói header, cắt không copy, đọc đủ n byte",

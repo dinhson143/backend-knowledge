@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi span theo semantic convention, nối batch bằng link, quyết định giữ trace ở collector sau khi trace xong.",
     tradeoff: "Tail sampling cần collector giữ trạng thái và routing theo trace id, nên vận hành nặng hơn head sampling.",
   },
+  diagrams: [
+    {
+      src: "content/svg/distributed-tracing-tail-sampling.svg",
+      caption: "Tail sampling hai tầng: tầng 1 route theo trace id, tầng 2 chặn bộ nhớ, chờ trace xong rồi áp policy và nhớ quyết định cho span muộn.",
+      source: "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md",
+    },
+  ],
   sections: [
     {
       title: "Bốn trường quyết định nghĩa của span",

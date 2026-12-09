@@ -14,6 +14,13 @@ BK.topic({
     idea: "CPU đoán hướng nhánh để giữ pipeline đầy; dữ liệu có quy luật thì đoán gần như luôn đúng.",
     tradeoff: "Code không nhánh hoặc dùng SIMD tay khó đọc hơn, nên chỉ làm ở vòng nóng đã đo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/hw-cpu-execution-pipeline-flush.svg",
+      caption: "CPU nạp lệnh theo hướng đoán của nhánh, đoán sai thì xả các lệnh đó và nạp lại từ hướng đúng.",
+      source: "https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf",
+    },
+  ],
   table: {
     head: ["Cơ chế", "Làm gì", "Chậm khi"],
     rows: [
@@ -49,6 +56,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một lần đoán sai nhánh",
+      flow: true,
+      points: [
+        {
+          t: "**Pipeline chạy chồng lệnh**: mỗi chu kỳ một lệnh mới vào giai đoạn đầu.",
+          why: "Lệnh chia thành giai đoạn như IF, ID, EX, MEM, WB trong pipeline 5 giai đoạn của RISC-V (https://cs61c.org/). Muốn pipeline đầy thì CPU phải biết lệnh kế tiếp.",
+        },
+        {
+          t: "**Gặp nhánh**, CPU đoán hướng và nạp tiếp lệnh theo hướng đó.",
+          why: "Chờ kết quả so sánh có thể phí hàng chục chu kỳ, nên CPU chạy trước theo hướng đoán (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
+        },
+        {
+          t: "**Nhánh tính xong mà đoán sai**: lệnh nạp theo hướng sai bị bỏ.",
+          why: "Lệnh chạy trước chưa ghi vào register hay bộ nhớ nên bỏ được. Không có cơ chế này thì không thể chạy trước theo dự đoán.",
+        },
+        {
+          t: "**Nạp lại từ hướng đúng**; các chu kỳ đã dùng là phần mất.",
+          why: "Dữ liệu đã sort làm `x >= 128` đổi hướng một lần nên gần như luôn đoán đúng; dữ liệu ngẫu nhiên sai khoảng một nửa và mất chu kỳ mỗi lần sai.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: mô phỏng bộ đoán nhánh (Python)",
       code: {

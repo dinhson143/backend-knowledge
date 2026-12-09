@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cây chọn compute: hỏi một lần chạy có vượt 30 phút không, nếu có thì bỏ serverless function; hỏi có cần quyền host như kernel module, container privileged hay agent cấp OS không, nếu có thì chọn VM; hỏi tải có lúc về 0 không, nếu có thì chọn function; còn lại chọn container</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi câu loại bớt một mức; chọn mức cao nhất (ít vận hành nhất) còn đáp ứng.</text>
+  <rect class="app" x="230" y="46" width="300" height="40" rx="8"/>
+  <text class="c" x="380" y="70">Một lần chạy vượt 30 phút?</text>
+  <rect class="app" x="30" y="132" width="250" height="40" rx="8"/>
+  <text class="c" x="155" y="156">Cần quyền host?</text>
+  <rect class="app" x="440" y="132" width="250" height="40" rx="8"/>
+  <text class="c" x="565" y="156">Cần quyền host?</text>
+  <rect class="ext" x="20" y="228" width="120" height="52" rx="8"/>
+  <text class="hc" x="80" y="250">VM</text>
+  <text class="sc" x="80" y="269">kernel, privileged</text>
+  <rect class="srv" x="160" y="228" width="130" height="52" rx="8"/>
+  <text class="hc" x="225" y="250">Container</text>
+  <text class="sc" x="225" y="269">chạy liên tục</text>
+  <rect class="ext" x="366" y="228" width="120" height="52" rx="8"/>
+  <text class="hc" x="426" y="250">VM</text>
+  <text class="sc" x="426" y="269">kernel, privileged</text>
+  <rect class="app" x="510" y="222" width="230" height="40" rx="8"/>
+  <text class="c" x="625" y="246">Tải có lúc về 0?</text>
+  <rect class="box" x="470" y="312" width="130" height="52" rx="8"/>
+  <text class="hc" x="535" y="334">Function</text>
+  <text class="sc" x="535" y="353">≤ 30 phút mỗi lần</text>
+  <rect class="srv" x="620" y="312" width="120" height="52" rx="8"/>
+  <text class="hc" x="680" y="334">Container</text>
+  <text class="sc" x="680" y="353">chạy liên tục</text>
+  <path class="ln" d="M300,86 L170,130" marker-end="url(#a)"/>
+  <text class="lgg" x="214" y="104">có</text>
+  <path class="ln" d="M460,86 L560,130" marker-end="url(#a)"/>
+  <text class="lr" x="518" y="104">không</text>
+  <path class="ln" d="M110,172 L80,226" marker-end="url(#a)"/>
+  <text class="lgg" x="70" y="202">có</text>
+  <path class="ln" d="M200,172 L224,226" marker-end="url(#a)"/>
+  <text class="lr" x="218" y="202">không</text>
+  <path class="ln" d="M520,172 L430,226" marker-end="url(#a)"/>
+  <text class="lgg" x="452" y="196">có</text>
+  <path class="ln" d="M620,172 L624,220" marker-end="url(#a)"/>
+  <text class="lr" x="630" y="202">không</text>
+  <path class="ln" d="M590,262 L540,310" marker-end="url(#a)"/>
+  <text class="lgg" x="540" y="290">có</text>
+  <path class="ln" d="M680,262 L680,310" marker-end="url(#a)"/>
+  <text class="lr" x="688" y="290">không</text>
+  <text class="s" x="20" y="316">Trần 30 phút áp cho mỗi lần gọi Lambda.</text>
+  <text class="s" x="20" y="334">Fargate chặn privileged và hầu hết capability.</text>
+  <text class="s" x="20" y="352">Function chỉ chạy khi có event; đổi lại có cold start.</text>
+  <text class="s" x="20" y="384">Việc dài vẫn dùng function được nếu chia bước có checkpoint (durable functions).</text>
+  <circle class="n" cx="238" cy="48" r="9"/><text class="nt" x="238" y="52">1</text>
+  <circle class="n" cx="38" cy="134" r="9"/><text class="nt" x="38" y="138">2</text>
+  <circle class="n" cx="448" cy="134" r="9"/><text class="nt" x="448" y="138">2</text>
+  <circle class="n" cx="518" cy="224" r="9"/><text class="nt" x="518" y="228">3</text>
+  <circle class="n" cx="626" cy="314" r="9"/><text class="nt" x="626" y="318">4</text>
+  <circle class="n" cx="166" cy="230" r="9"/><text class="nt" x="166" y="234">4</text>
+</svg>

@@ -13,6 +13,13 @@ BK.topic({
     idea: "Decode byte thành chuỗi ngay khi vào, xử lý bằng chuỗi, encode lại khi ra; luôn ghi rõ encoding.",
     tradeoff: "Phải normalize và đếm đúng đơn vị ở mọi chỗ so sánh, cắt, giới hạn độ dài.",
   },
+  diagrams: [
+    {
+      src: "content/svg/hw-text-encoding-viet-bytes.svg",
+      caption: "\"Việt\" có 4 code point nhưng 6 byte UTF-8, và ba byte của `ệ` đọc bằng cp1252 thành ba ký tự lạ.",
+      source: "https://www.rfc-editor.org/rfc/rfc3629",
+    },
+  ],
   table: {
     head: ["Code point", "Số byte UTF-8", "Ví dụ"],
     rows: [
@@ -46,6 +53,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Từ chữ ra byte rồi về chữ",
+      flow: true,
+      points: [
+        {
+          t: "**Chuỗi là dãy code point**: \"Việt\" là 4 code point, `ệ` là U+1EC7.",
+          why: "Code point là số của ký tự, chưa phải byte. Python `len` đếm code point nên ra 4.",
+        },
+        {
+          t: "**Encode UTF-8 khi ghi ra**: ASCII 1 byte, `ệ` 3 byte, tổng 6 byte.",
+          why: "U+1EC7 nằm trong khoảng U+0800 tới U+FFFF nên cần 3 byte (https://www.rfc-editor.org/rfc/rfc3629). Giới hạn tính theo byte, như kích thước header hay buffer, sẽ thấy 6 chứ không phải 4.",
+        },
+        {
+          t: "**Decode bằng UTF-8**: ba byte `E1 BB 87` ghép lại đúng thành `ệ`.",
+          why: "Byte đầu của ký tự nhiều byte báo cần bao nhiêu byte tiếp theo, nên bên đọc biết ranh giới từng ký tự.",
+        },
+        {
+          t: "**Decode nhầm bằng cp1252**: mỗi byte thành một ký tự, ra \"Viá»‡t\".",
+          why: "Byte không mang tên encoding; cp1252 gán ký tự cho cả ba byte nên không báo lỗi. Vì vậy phải ghi rõ encoding ở mọi chỗ đọc ghi.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: đếm và chuẩn hoá trong Python",
       code: {

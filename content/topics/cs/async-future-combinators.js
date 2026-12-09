@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn combinator theo ý định: cần đủ, cần nhanh nhất, hay chấp nhận thiếu; rồi tự huỷ phần thừa.",
     tradeoff: "Huỷ đúng cần truyền signal/context xuống từng lời gọi, code dài hơn một dòng `all`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-future-combinators-outcomes.svg",
+      caption: "Với cùng ba việc, mỗi combinator trả kết quả ở một thời điểm khác nhau, và chỉ TaskGroup huỷ việc còn lại khi có lỗi.",
+      source: "https://docs.python.org/3/library/asyncio-task.html",
+    },
+  ],
   table: {
     head: ["Ý định", "JavaScript", "Python asyncio", "Java `CompletableFuture`"],
     rows: [

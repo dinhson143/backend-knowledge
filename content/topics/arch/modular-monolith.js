@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi module chỉ lộ API và event, giữ bảng riêng; CI đỏ khi có import vượt ranh giới.",
     tradeoff: "Phải viết API nội bộ, map DTO, bỏ join tiện tay; vẫn deploy và scale chung một khối.",
   },
+  diagrams: [
+    {
+      src: "content/svg/modular-monolith-extract.svg",
+      caption: "Sáu bước tách module billing khỏi monolith, khớp với các bước trong phần tách module thành service.",
+      source: "https://martinfowler.com/articles/break-monolith-into-microservices.html",
+    },
+  ],
   table: {
     head: ["Luật ranh giới", "Làm gì", "Sai thường gặp"],
     rows: [

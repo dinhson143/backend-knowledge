@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi workload một role chỉ có đúng quyền cần, credential tạm tự xoay, guardrail tổ chức chặn phần còn lại.",
     tradeoff: "Policy hẹp viết và bảo trì tốn công; thiếu một action là lỗi `AccessDenied` lúc chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/aws-iam-evaluation.svg",
+      caption: "IAM đi qua năm lớp theo thứ tự cho một request; lớp nào nói không thì dừng ở Deny, qua hết mới là Allow.",
+      source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+    },
+  ],
   sections: [
     {
       title: "Các loại policy",

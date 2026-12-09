@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn mỗi từ với một câu hỏi và một con số đo riêng, rồi nói cơ chế đạt được con số đó.",
     tradeoff: "Ba thuộc tính kéo nhau: tối ưu một máy, thêm máy và tự co giãn mỗi thứ tốn công và chi phí riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/performance-scalability-elasticity-three.svg",
+      caption: "Ba câu hỏi, ba đồ thị minh hoạ: latency ở một mức tải, throughput theo số node, và capacity bám demand trong ngày.",
+      source: "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition",
+    },
+  ],
   table: {
     head: ["Thuộc tính", "Câu hỏi", "Đo bằng", "Hỏng trông thế nào"],
     rows: [

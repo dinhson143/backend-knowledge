@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một bản build orders:1.4.2 chạy ở staging và production: nền tảng gắn config riêng cho từng deploy qua biến môi trường hoặc ConfigMap, process đọc config khi khởi động, trạng thái bền nằm ở backing service như PostgreSQL và Redis, log ghi ra stdout để nền tảng thu và gửi đi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="408" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Cùng một image. Khác nhau giữa hai deploy chỉ là config được gắn vào lúc chạy.</text>
+  <rect class="box" x="20" y="150" width="140" height="60" rx="8"/>
+  <text class="hc" x="90" y="176">Image</text>
+  <text class="code" x="90" y="195" text-anchor="middle">orders:1.4.2</text>
+  <rect class="srv" x="236" y="52" width="200" height="104" rx="8"/>
+  <text class="hc" x="336" y="72">Deploy staging</text>
+  <text class="code" x="336" y="91" text-anchor="middle">DATABASE_URL=</text>
+  <text class="code" x="336" y="108" text-anchor="middle">pg-staging:5432</text>
+  <text class="sc" x="336" y="125">đọc lúc khởi động</text>
+  <rect class="srv" x="236" y="196" width="200" height="104" rx="8"/>
+  <text class="hc" x="336" y="216">Deploy production</text>
+  <text class="code" x="336" y="235" text-anchor="middle">DATABASE_URL=</text>
+  <text class="code" x="336" y="252" text-anchor="middle">pg-prod:5432</text>
+  <text class="sc" x="336" y="269">đọc lúc khởi động</text>
+  <rect class="ext" x="528" y="52" width="212" height="66" rx="8"/>
+  <text class="hc" x="634" y="72">Backing service</text>
+  <text class="sc" x="634" y="91">PostgreSQL, Redis</text>
+  <text class="sc" x="634" y="108">session, dữ liệu bền</text>
+  <rect class="box" x="528" y="160" width="212" height="54" rx="8"/>
+  <text class="hc" x="634" y="183">Env var / ConfigMap</text>
+  <text class="sc" x="634" y="202">nền tảng gắn vào</text>
+  <rect class="box" x="528" y="250" width="212" height="54" rx="8"/>
+  <text class="hc" x="634" y="273">Thu log của nền tảng</text>
+  <text class="sc" x="634" y="292">gửi tới nơi lưu, index</text>
+  <path class="ln" d="M160,170 L234,110" marker-end="url(#a)"/>
+  <circle class="n" cx="196" cy="128" r="9"/><text class="nt" x="196" y="132">1</text>
+  <path class="ln" d="M160,190 L234,246" marker-end="url(#a)"/>
+  <path class="ln" d="M526,186 L438,110" marker-end="url(#a)"/>
+  <circle class="n" cx="482" cy="140" r="9"/><text class="nt" x="482" y="144">2</text>
+  <path class="ln" d="M526,192 L438,236" marker-end="url(#a)"/>
+  <path class="ln" d="M436,84 L526,84" marker-end="url(#a)"/>
+  <circle class="n" cx="482" cy="72" r="9"/><text class="nt" x="482" y="76">4</text>
+  <path class="ln" d="M436,276 L526,276" marker-end="url(#a)"/>
+  <circle class="n" cx="482" cy="264" r="9"/><text class="nt" x="482" y="268">5</text>
+  <text class="codec" x="482" y="296">stdout</text>
+  <circle class="n" cx="238" cy="54" r="9"/><text class="nt" x="238" y="58">3</text>
+  <line x1="20" y1="322" x2="740" y2="322" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="342" r="8"/><text class="nt" x="28" y="346">1</text><text class="lg" x="42" y="346">Build một lần, cùng image cho mọi deploy.</text>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">2</text><text class="lg" x="42" y="366">Nền tảng gắn config riêng cho từng deploy.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">3</text><text class="lg" x="42" y="386">Process đọc config khi khởi động, không build lại.</text>
+  <circle class="n" cx="388" cy="342" r="8"/><text class="nt" x="388" y="346">4</text><text class="lg" x="402" y="346">Process stateless: trạng thái bền ở backing service.</text>
+  <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">5</text><text class="lg" x="402" y="366">Log ghi ra stdout; app không tự định tuyến log.</text>
+</svg>

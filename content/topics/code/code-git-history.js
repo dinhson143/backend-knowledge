@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ rebase commit chưa ai dựa vào; cần ghi đè thì dùng `--force-with-lease`, lỡ tay thì lấy lại qua reflog.",
     tradeoff: "Lịch sử thẳng dễ đọc nhưng mọi commit được chép có SHA mới; ai đã lấy bản cũ phải rebase theo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-git-history-merge-methods.svg",
+      caption: "Nhánh feature D, E gộp vào main theo bốn cách (merge commit, fast-forward khi main chưa có C, rebase rồi merge, squash) và lịch sử mỗi cách để lại.",
+      source: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+    },
+  ],
   table: {
     head: ["Cách gộp", "Lịch sử sau khi gộp", "Mất gì", "Hợp khi"],
     rows: [

@@ -13,6 +13,13 @@ BK.topic({
     idea: "Giữ đúng thông tin người dùng nhập: giờ local cộng tên zone; UTC chỉ là cột suy ra, tính lại được.",
     tradeoff: "Phải cập nhật tz database và chạy lại phép đổi sang UTC mỗi khi luật một zone thay đổi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-time-zones-future-event.svg",
+      caption: "Lịch họp 09:00 ở Cairo lưu giờ local cộng `Africa/Cairo`, nên khi tzdb 2023a cho Ai Cập dùng lại DST, job tính lại cột UTC và lời nhắc vẫn đúng giờ; chỉ lưu UTC thì lời nhắc lệch muộn một giờ.",
+      source: "https://data.iana.org/time-zones/tzdb/NEWS",
+    },
+  ],
   table: {
     head: ["Loại thời gian", "Lưu gì", "Lưu sai thì hỏng"],
     rows: [
@@ -36,6 +43,33 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Lưu một giờ hẹn tương lai",
+      intro: "Người dùng ở Cairo đặt họp 09:00 ngày 10/7/2023, trước khi Ai Cập công bố dùng lại DST.",
+      flow: true,
+      points: [
+        {
+          t: "**Lưu thứ người dùng nhập** — giờ local `2023-07-10 09:00` cộng tên zone `Africa/Cairo`.",
+          why: "Giờ local và tên zone là nguồn sự thật, vì chúng không đổi khi luật đổi. Offset hay viết tắt chỉ đúng cho một thời điểm, không mang luật tương lai của zone (https://data.iana.org/time-zones/theory.html).",
+        },
+        {
+          t: "**Suy ra cột UTC** — đổi local cộng zone sang UTC theo tz database đang cài, dùng cho truy vấn và scheduler.",
+          why: "Scheduler và truy vấn theo khoảng cần một instant để so sánh. Cột này là dữ liệu suy ra, nên được phép tính lại (https://codeblog.jonskeet.uk/2019/03/27/storing-utc-is-not-a-silver-bullet/).",
+        },
+        {
+          t: "**Luật zone đổi** — tzdb 2023a ghi Ai Cập dùng DST từ thứ Sáu cuối tháng 4 tới thứ Năm cuối tháng 10.",
+          why: "Bản cập nhật tzdb có khi ra chỉ vài ngày trước khi luật có hiệu lực (https://data.iana.org/time-zones/tzdb/NEWS). Hệ thống chưa cập nhật tzdb thì vẫn tính theo luật cũ.",
+        },
+        {
+          t: "**Tính lại UTC** — job đọc local cộng zone của mọi lịch tương lai ở zone vừa đổi và ghi lại cột UTC.",
+          why: "Chỉ làm được vì giờ local và zone còn trong bảng. Lịch chỉ lưu UTC thì không biết người dùng muốn 09:00 hay muốn đúng instant cũ.",
+        },
+        {
+          t: "**Nhắc đúng giờ** — lời nhắc bắn theo UTC mới, vẫn là 09:00 giờ Cairo.",
+          why: "Giữ UTC cũ thì instant đó rơi vào giờ mùa hè, hiện thành 10:00 giờ Cairo: lời nhắc lệch muộn một giờ.",
+        },
+      ],
+    },
     {
       title: "Giờ không tồn tại và giờ lặp",
       intro: "Cùng lịch 02:30 mỗi ngày ở zone có DST, mỗi hệ thống xử lý ngày đổi giờ theo cách riêng.",

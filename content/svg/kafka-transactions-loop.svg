@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 504" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng consume-transform-produce với Kafka transaction: app có transactional.id gọi initTransactions tới transaction coordinator để lấy producer ID và epoch; beginTransaction; poll input payments-0 rồi send output ledger-0, record đã ghi nhưng chưa hiện với consumer read_committed; sendOffsetsToTransaction gửi offset input tới group coordinator; commitTransaction làm coordinator ghi PREPARE_COMMIT, ghi marker vào từng partition rồi ghi COMMITTED, output và offset cùng hiện ra</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="502" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Output và offset input cùng commit, hoặc cùng bị bỏ.</text>
+  <rect class="app" x="20" y="60" width="170" height="280" rx="8"/>
+  <text class="hc" x="105" y="164">App</text>
+  <text class="sc" x="105" y="182">transactional.id</text>
+  <text class="sc" x="105" y="198">= payments-tx-1</text>
+  <text class="sc" x="105" y="214"></text>
+  <text class="sc" x="105" y="230">poll → xử lý</text>
+  <text class="sc" x="105" y="246">→ send</text>
+  <rect class="box" x="236" y="60" width="220" height="70" rx="8"/>
+  <text class="hc" x="346" y="91">Input payments-0</text>
+  <text class="sc" x="346" y="109">offset 41 đã đọc</text>
+  <rect class="ext" x="236" y="150" width="220" height="90" rx="8"/>
+  <text class="hc" x="346" y="183">Output ledger-0</text>
+  <text class="sc" x="346" y="201">record đã ghi,</text>
+  <text class="sc" x="346" y="217">chưa commit</text>
+  <rect class="app" x="236" y="270" width="220" height="70" rx="8"/>
+  <text class="hc" x="346" y="301">Consumer phía sau</text>
+  <text class="sc" x="346" y="319">read_committed</text>
+  <rect class="srv" x="500" y="60" width="240" height="140" rx="8"/>
+  <text class="hc" x="620" y="102">Transaction coordinator</text>
+  <text class="sc" x="620" y="120">transaction log</text>
+  <text class="sc" x="620" y="136">producer ID + epoch</text>
+  <text class="sc" x="620" y="152">PREPARE_COMMIT</text>
+  <text class="sc" x="620" y="168">→ marker → COMMITTED</text>
+  <rect class="srv" x="500" y="250" width="240" height="90" rx="8"/>
+  <text class="hc" x="620" y="283">Group coordinator</text>
+  <text class="sc" x="620" y="301">offset input 42</text>
+  <text class="sc" x="620" y="317">thuộc transaction</text>
+  <path class="ln" d="M105,60 L105,44 L620,44 L620,58" marker-end="url(#a)"/>
+  <circle class="n" cx="360" cy="44" r="9"/>
+  <text class="nt" x="360" y="48">1</text>
+  <path class="ln" d="M236,95 L192,95" marker-end="url(#a)"/>
+  <text class="sc" x="213" y="90">poll</text>
+  <path class="ln" d="M190,195 L234,195" marker-end="url(#a)"/>
+  <circle class="n" cx="213" cy="182" r="9"/>
+  <text class="nt" x="213" y="186">3</text>
+  <path class="ln" d="M105,340 L105,360 L620,360 L620,342" marker-end="url(#a)"/>
+  <circle class="n" cx="360" cy="360" r="9"/>
+  <text class="nt" x="360" y="364">4</text>
+  <path class="ln dash" d="M500,175 L458,175" marker-end="url(#a)"/>
+  <circle class="n" cx="478" cy="163" r="9"/>
+  <text class="nt" x="478" y="167">5</text>
+  <path class="ln dash" d="M346,240 L346,268" marker-end="url(#a)"/>
+  <circle class="n" cx="36" cy="76" r="9"/>
+  <text class="nt" x="36" y="80">2</text>
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="404" r="8"/>
+  <text class="nt" x="28" y="408">1</text>
+  <text class="lg" x="42" y="408">initTransactions(): lấy producer ID, epoch; chặn bản cũ.</text>
+  <circle class="n" cx="28" cy="424" r="8"/>
+  <text class="nt" x="28" y="428">2</text>
+  <text class="lg" x="42" y="428">beginTransaction(): mỗi producer một transaction mở.</text>
+  <circle class="n" cx="28" cy="444" r="8"/>
+  <text class="nt" x="28" y="448">3</text>
+  <text class="lg" x="42" y="448">send() output: đã ghi log, chưa hiện với read_committed.</text>
+  <circle class="n" cx="28" cy="464" r="8"/>
+  <text class="nt" x="28" y="468">4</text>
+  <text class="lg" x="42" y="468">sendOffsetsToTransaction(): offset vào cùng transaction.</text>
+  <circle class="n" cx="28" cy="484" r="8"/>
+  <text class="nt" x="28" y="488">5</text>
+  <text class="lg" x="42" y="488">commitTransaction(): marker vào từng partition, cùng hiện ra.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Trả HSTS để trình duyệt tự đổi sang `https` từ lần sau, và preload để cả lần đầu cũng không đi `http`.",
     tradeoff: "HSTS với `includeSubDomains` khoá mọi subdomain vào HTTPS; subdomain nội bộ chưa có TLS sẽ không mở được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-security-headers-hsts-rollout.svg",
+      caption: "HSTS bật qua bốn mức `max-age` tăng dần, để lỗi cấu hình ở mức đầu chỉ khoá trình duyệt vài phút thay vì nhiều tháng.",
+      source: "https://hstspreload.org/",
+    },
+  ],
   table: {
     head: ["Header", "Giá trị OWASP khuyên", "Chặn gì"],
     rows: [

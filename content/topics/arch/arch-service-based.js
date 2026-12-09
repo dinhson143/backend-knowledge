@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách vài service lớn theo domain để deploy và scale riêng, tạm giữ database chung để còn transaction ACID.",
     tradeoff: "Database chung gây data coupling: đổi bảng dùng chung buộc kiểm lại mọi service đọc bảng đó.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-service-based-topology.svg",
+      caption: "UI gọi vài domain service thô qua service API, mỗi quy trình chạy trọn trong một service trên database chung chia bảng theo service.",
+      source: "https://csse6400.uqcloud.net/handouts/service-based.pdf",
+    },
+  ],
   table: {
     head: ["Thành phần", "Vai trò", "Lưu ý"],
     rows: [
@@ -36,6 +43,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một đơn hàng đi qua service-based",
+      flow: true,
+      points: [
+        {
+          t: "UI tra service locator để biết service nào lo việc mua hàng.",
+          why: "Service locator giữ danh sách service và API của chúng, nên thêm service mới không phải sửa nhiều chỗ ở UI (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+        },
+        {
+          t: "UI gọi service API của Product Purchasing.",
+          why: "UI chỉ phụ thuộc facade, nên service đổi cài đặt bên trong mà UI không biết; web và mobile dùng chung một bộ API (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+        },
+        {
+          t: "Service chạy checkout, payment và trừ kho trong một transaction trên database chung.",
+          why: "Product Purchasing là một phần lớn chức năng gồm cả ba việc, nên trọn quy trình nằm trong một service, không gọi sang service khác (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+        },
+        {
+          t: "Thanh toán lỗi thì chính service đó rollback cả đơn.",
+          why: "Một service làm trọn quy trình nên tự quản transaction (https://csse6400.uqcloud.net/handouts/service-based.pdf). Microservices tách dữ liệu nên thao tác xuyên service phải dùng saga; xem Bản đồ Multi-step Processes.",
+        },
+      ],
+    },
     {
       title: "Đứng ở đâu giữa monolith và microservices",
       table: {

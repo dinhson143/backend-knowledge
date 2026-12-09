@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 442" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request HTTPS đi qua hai lớp firewall: router của VPC đưa gói tới subnet, network ACL inbound xét rule số nhỏ nhất khớp port 443, security group inbound cho gói tới instance, response đi ra không cần rule outbound của security group, network ACL outbound phải mở dải ephemeral port của client</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="440" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="290" y="44" width="454" height="262" rx="12"/>
+  <text class="hl" x="302" y="64">Subnet 10.0.1.0/24</text>
+  <rect class="srv" x="500" y="70" width="228" height="220" rx="12"/>
+  <text class="hl" x="512" y="90">Security group (stateful)</text>
+  <rect class="ext" x="16" y="110" width="110" height="100" rx="8"/>
+  <text class="hc" x="71" y="149">Client</text>
+  <text class="sc" x="71" y="165">nguồn port</text>
+  <text class="sc" x="71" y="181">50123</text>
+  <rect class="box" x="146" y="110" width="120" height="100" rx="8"/>
+  <text class="hc" x="206" y="149">Router VPC</text>
+  <text class="sc" x="206" y="165">route table</text>
+  <text class="sc" x="206" y="181">từ internet GW</text>
+  <rect class="cp" x="306" y="70" width="170" height="220" rx="8"/>
+  <text class="hc" x="391" y="145">Network ACL</text>
+  <text class="sc" x="391" y="161">stateless</text>
+  <text class="sc" x="391" y="177">vào: 100 allow 443</text>
+  <text class="sc" x="391" y="193">vào: * deny</text>
+  <text class="sc" x="391" y="209">ra: 100 allow</text>
+  <text class="sc" x="391" y="225">1024-65535</text>
+  <rect class="app" x="520" y="110" width="188" height="100" rx="8"/>
+  <text class="hc" x="614" y="149">Instance</text>
+  <text class="sc" x="614" y="165">nghe 443</text>
+  <text class="sc" x="614" y="181">rule vào: allow 443</text>
+  <path class="ln" d="M126,130 L144,130" marker-end="url(#a)"/>
+  <path class="ln" d="M266,130 L304,130" marker-end="url(#a)"/>
+  <circle class="n" cx="285" cy="118" r="9"/><text class="nt" x="285" y="122">1</text>
+  <path class="ln" d="M476,130 L518,130" marker-end="url(#a)"/>
+  <circle class="n" cx="488" cy="118" r="9"/><text class="nt" x="488" y="122">2</text>
+  <path class="ln" d="M520,110 L520,110"/>
+  <circle class="n" cx="520" cy="110" r="9"/><text class="nt" x="520" y="114">3</text>
+  <path class="ln" d="M518,190 L478,190" marker-end="url(#a)"/>
+  <circle class="n" cx="498" cy="204" r="9"/><text class="nt" x="498" y="208">4</text>
+  <path class="ln" d="M306,190 L268,190" marker-end="url(#a)"/>
+  <circle class="n" cx="287" cy="204" r="9"/><text class="nt" x="287" y="208">5</text>
+  <path class="ln" d="M146,190 L128,190" marker-end="url(#a)"/>
+  <text class="sc" x="614" y="240">response ra không cần</text>
+  <text class="sc" x="614" y="256">rule outbound</text>
+  <line x1="20" y1="324" x2="740" y2="324" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="344" r="8"/><text class="nt" x="28" y="348">1</text>
+  <text class="lg" x="42" y="348">Router của VPC đưa gói từ internet gateway tới subnet; network ACL chỉ xét gói vào hoặc ra subnet.</text>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">2</text>
+  <text class="lg" x="42" y="368">Network ACL inbound: rule số nhỏ nhất khớp port 443 quyết định; không khớp thì rule * từ chối.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">3</text>
+  <text class="lg" x="42" y="388">Security group inbound: một rule allow khớp nguồn và port là gói tới instance.</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">4</text>
+  <text class="lg" x="42" y="408">Security group stateful: response đi ra mà không cần rule outbound.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">5</text>
+  <text class="lg" x="42" y="428">Network ACL outbound stateless: phải mở dải ephemeral port của client, ở đây 50123.</text>
+</svg>

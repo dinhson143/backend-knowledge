@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi việc tạo ra phải có chủ: được `await`, nằm trong TaskGroup, hoặc có callback ghi lỗi.",
     tradeoff: "Phải viết thêm handler ở mỗi chỗ fire-and-forget, và quyết định lỗi nào đáng làm chết process.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-error-handling-where-error-goes.svg",
+      caption: "Exception được cất trong Task hay Promise và chỉ ném lại ở chỗ `await`, nên việc không ai chờ thì lỗi bị nuốt (Python) hoặc làm chết process (Node.js).",
+      source: "https://docs.python.org/3/library/asyncio-dev.html",
+    },
+  ],
   table: {
     head: ["Runtime", "Lỗi không ai nhận thì", "Lưới cuối cùng"],
     rows: [
@@ -63,6 +70,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Exception đi đâu trong code async",
+      flow: true,
+      points: [
+        {
+          t: "**Coroutine ném lỗi** khi hàm tạo ra nó đã trả về từ lâu.",
+          why: "`try/catch` quanh lời gọi tạo việc đã chạy xong trước khi lỗi xảy ra. Vì vậy call stack lúc lỗi không còn chứa code xử lý lỗi của bạn.",
+        },
+        {
+          t: "**Lỗi được cất** trong Task hoặc Promise như một kết quả.",
+          why: "Future giữ hoặc giá trị, hoặc exception. Lỗi nằm im ở đó cho tới khi có ai đọc kết quả.",
+        },
+        {
+          t: "**Chỗ `await` ném lại lỗi**, nên `try/except` quanh `await` bắt được.",
+          why: "Đây là chỗ duy nhất lỗi quay về luồng code của bạn. `await` nhiều việc cùng lúc thì dùng `TaskGroup` để nhận mọi lỗi trong một `ExceptionGroup` (https://peps.python.org/pep-0654/).",
+        },
+        {
+          t: "**Không ai `await`**: Python chỉ log lúc GC, Node.js biến thành uncaught exception và thoát.",
+          why: "Python log `Task exception was never retrieved` và không chỉ nơi tạo task nếu chưa bật debug mode (https://docs.python.org/3/library/asyncio-dev.html). Node.js từ v15 mặc định ném unhandled rejection thành uncaught exception (https://nodejs.org/api/cli.html).",
+        },
+      ],
+    },
     {
       title: "Python: fire-and-forget có chủ và gom lỗi từ TaskGroup",
       code: {

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi kiến thức vận hành thành code: người dùng khai một object `SampleDB`, operator tự tạo StatefulSet, PVC, Job backup.",
     tradeoff: "Operator là phần mềm phải tự viết, test, nâng cấp; reconcile sai có thể phá mọi object nó quản lý.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-operators-reconcile.svg",
+      caption: "Operator nhận tên object qua informer cache và work queue, rồi chạy sáu bước của một vòng reconcile: đọc, dọn khi bị xoá, gắn finalizer, tạo object con, ghi status, requeue.",
+      source: "https://book.kubebuilder.io/cronjob-tutorial/controller-overview",
+    },
+  ],
   sections: [
     {
       title: "ConfigMap hay custom resource?",

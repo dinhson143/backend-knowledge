@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request asyncio và ContextVar: middleware set request_id = a1 trong Task của request A; await giữ nguyên context; create_task cho Task con một bản copy, set ở Task con không chảy về cha; reset trong finally. Request B chạy cùng thread nhưng trong Task và context riêng nên chỉ thấy b7.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="482" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Mỗi request chạy trong một Task riêng; Task con nhận bản copy context lúc được tạo.</text>
+
+  <!-- Request A -->
+  <rect class="grp" x="16" y="44" width="728" height="226" rx="12"/>
+  <text class="hl" x="30" y="66">Task của request A · context: request_id = "a1"</text>
+
+  <rect class="app" x="32" y="82" width="164" height="72" rx="8"/>
+  <text class="hc" x="114" y="104">Middleware</text>
+  <text class="cc" x="114" y="124">request_id.set("a1")</text>
+  <text class="sc" x="114" y="142">trả token để hoàn tác</text>
+
+  <rect class="app" x="212" y="82" width="164" height="72" rx="8"/>
+  <text class="hc" x="294" y="104">Handler</text>
+  <text class="cc" x="294" y="124">await svc.load()</text>
+  <text class="sc" x="294" y="142">cùng context, đọc a1</text>
+
+  <rect class="app" x="392" y="82" width="164" height="72" rx="8"/>
+  <text class="hc" x="474" y="104">create_task</text>
+  <text class="cc" x="474" y="124">create_task(child())</text>
+  <text class="sc" x="474" y="142">chụp bản copy context</text>
+
+  <rect class="app" x="572" y="82" width="164" height="72" rx="8"/>
+  <text class="hc" x="654" y="104">finally</text>
+  <text class="cc" x="654" y="124">request_id.reset(token)</text>
+  <text class="sc" x="654" y="142">trả về giá trị trước set</text>
+
+  <path class="ln" d="M196,118 L210,118" marker-end="url(#a)"/>
+  <path class="ln" d="M376,118 L390,118" marker-end="url(#a)"/>
+  <path class="ln" d="M556,118 L570,118" marker-end="url(#a)"/>
+  <circle class="n" cx="44" cy="94" r="9"/><text class="nt" x="44" y="98">1</text>
+  <circle class="n" cx="224" cy="94" r="9"/><text class="nt" x="224" y="98">2</text>
+  <circle class="n" cx="404" cy="94" r="9"/><text class="nt" x="404" y="98">3</text>
+  <circle class="n" cx="584" cy="94" r="9"/><text class="nt" x="584" y="98">4</text>
+
+  <!-- Task con -->
+  <path class="ln" d="M474,154 L474,178" marker-end="url(#a)"/>
+  <rect class="srv" x="392" y="180" width="164" height="80" rx="8"/>
+  <text class="hc" x="474" y="200">Task con</text>
+  <text class="cc" x="474" y="218">bản copy: a1</text>
+  <text class="cc" x="474" y="235">request_id.set("x")</text>
+  <text class="sc" x="474" y="252">chỉ đổi bản copy</text>
+  <path class="lr dash" d="M392,236 L340,236 L340,158" marker-end="url(#r)"/>
+  <text class="s red" x="168" y="208">không chảy ngược về cha:</text>
+  <text class="s red" x="168" y="226">Handler vẫn đọc "a1"</text>
+
+  <rect class="ext" x="572" y="180" width="164" height="76" rx="8"/>
+  <text class="hc" x="654" y="200">Bẫy mutable</text>
+  <text class="sc" x="654" y="220">copy nông: list trong</text>
+  <text class="sc" x="654" y="236">context là cùng object,</text>
+  <text class="sc" x="654" y="252">append ở con cha thấy</text>
+
+  <!-- Request B -->
+  <rect class="grp" x="16" y="284" width="728" height="72" rx="12"/>
+  <text class="hl" x="30" y="306">Task của request B · context: request_id = "b7"</text>
+  <text class="t" x="30" y="334">request_id.get() trả "b7": chung thread với A nhưng khác Task, khác context, không lẫn.</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="374" x2="740" y2="374" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">1</text>
+  <text class="lg" x="42" y="398">Middleware gọi request_id.set("a1") ở biên vào, giữ token trả về.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">2</text>
+  <text class="lg" x="42" y="420">await không tạo Task mới: hàm được await chạy cùng context, đọc và set chung với cha.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">3</text>
+  <text class="lg" x="42" y="442">create_task chụp bản copy: Task con đọc được a1, nhưng set của nó không chảy ngược về cha.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">4</text>
+  <text class="lg" x="42" y="464">Reset trong finally (hoặc with request_id.set(...) từ 3.14) để giá trị không sót lại.</text>
+
+</svg>

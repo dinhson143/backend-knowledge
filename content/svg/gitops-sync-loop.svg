@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một thay đổi GitOps đi từ Git tới cluster: CI mở PR đổi digest trong repo config, agent Argo CD hoặc Flux trong cluster phát hiện commit, render Helm hoặc Kustomize và so với cluster, sync theo phase và wave, rồi chờ Healthy; sửa tay trên cluster bị kéo về theo Git</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="504" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="190" y="40" width="554" height="330" rx="12"/>
+  <text class="hl" x="202" y="60">Cluster prod</text>
+  <rect class="box" x="440" y="64" width="288" height="228" rx="12"/>
+  <text class="hl" x="452" y="84">Sync</text>
+  <rect class="app" x="16" y="60" width="150" height="60" rx="8"/>
+  <text class="hc" x="91" y="87">CI</text>
+  <text class="sc" x="91" y="103">build, push digest</text>
+  <rect class="ext" x="16" y="170" width="150" height="80" rx="8"/>
+  <text class="hc" x="91" y="199">Repo config</text>
+  <text class="sc" x="91" y="215">overlays/prod</text>
+  <text class="sc" x="91" y="231">image digest mới</text>
+  <rect class="srv" x="206" y="70" width="200" height="90" rx="8"/>
+  <text class="hc" x="306" y="104">Argo CD / Flux</text>
+  <text class="sc" x="306" y="120">poll tối đa 3 phút</text>
+  <text class="sc" x="306" y="136">hoặc webhook</text>
+  <rect class="box" x="206" y="190" width="200" height="70" rx="8"/>
+  <text class="hc" x="306" y="214">Render + diff</text>
+  <text class="sc" x="306" y="230">helm template, kustomize</text>
+  <text class="sc" x="306" y="246">so với cluster</text>
+  <rect class="box" x="456" y="94" width="256" height="40" rx="8"/>
+  <text class="sc" x="584" y="119">PreSync: Job migration</text>
+  <rect class="box" x="456" y="142" width="256" height="40" rx="8"/>
+  <text class="sc" x="584" y="167">apply theo wave: -1, 0, 1</text>
+  <rect class="box" x="456" y="190" width="256" height="40" rx="8"/>
+  <text class="sc" x="584" y="215">PostSync khi mọi resource Healthy</text>
+  <rect class="srv" x="456" y="240" width="256" height="40" rx="8"/>
+  <text class="sc" x="584" y="265">Healthy, Ready=True: xong</text>
+  <rect class="bad" x="206" y="292" width="200" height="62" rx="8"/>
+  <text class="hc" x="306" y="320">kubectl edit tay</text>
+  <text class="sc" x="306" y="336">bị kéo về theo Git</text>
+  <path class="ln" d="M91,120 L91,168" marker-end="url(#a)"/>
+  <text class="lb" x="30" y="150">PR</text>
+  <circle class="n" cx="105" cy="144" r="9"/><text class="nt" x="105" y="148">1</text>
+  <path class="ln" d="M166,210 L184,210 L184,115 L204,115" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="160" r="9"/><text class="nt" x="184" y="164">2</text>
+  <path class="ln" d="M306,160 L306,188" marker-end="url(#a)"/>
+  <circle class="n" cx="320" cy="174" r="9"/><text class="nt" x="320" y="178">3</text>
+  <path class="ln" d="M406,225 L424,225 L424,114 L454,114" marker-end="url(#a)"/>
+  <circle class="n" cx="424" cy="170" r="9"/><text class="nt" x="424" y="174">4</text>
+  <path class="ln" d="M584,134 L584,140" marker-end="url(#a)"/>
+  <path class="ln" d="M584,182 L584,188" marker-end="url(#a)"/>
+  <path class="ln" d="M584,230 L584,238" marker-end="url(#a)"/>
+  <path class="ln" d="M456,260 L456,260"/>
+  <circle class="n" cx="456" cy="260" r="9"/><text class="nt" x="456" y="264">5</text>
+  <path class="ln dash" d="M306,260 L306,290" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="lb" x="316" y="280">selfHeal / Override</text>
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">1</text>
+  <text class="lg" x="42" y="412">CI mở PR đổi tag hoặc digest image trong overlay của môi trường, ở repo config riêng.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">2</text>
+  <text class="lg" x="42" y="432">Agent phát hiện commit: Argo CD poll tối đa mỗi 3 phút hoặc nhận webhook; Flux theo spec.interval.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">3</text>
+  <text class="lg" x="42" y="452">Agent render Helm hoặc Kustomize ra YAML cuối rồi so với cluster.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">4</text>
+  <text class="lg" x="42" y="472">Sync: hook PreSync, apply theo wave nhỏ trước, rồi PostSync khi mọi resource Healthy.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">5</text>
+  <text class="lg" x="42" y="492">Chỉ coi là xong khi resource Healthy; Flux dùng healthChecks hoặc wait: true.</text>
+</svg>

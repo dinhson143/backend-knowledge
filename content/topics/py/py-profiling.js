@@ -16,6 +16,13 @@ BK.topic({
     idea: "Chạy profiler trên request thật, sắp theo `cumtime` để tìm nhánh tốn, rồi `tottime` để tìm hàm tự tốn.",
     tradeoff: "Deterministic profiler làm chậm code đang đo và lệch số; sampling profiler nhẹ nhưng chỉ cho tỉ lệ tương đối.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-profiling-pstats-tools.svg",
+      caption: "cumtime tìm nhánh tốn, tottime tìm hàm tự tốn: phép in trên list nằm trong tottime của dedupe; bên phải là công cụ theo câu hỏi.",
+      source: "https://docs.python.org/3/library/profile.html",
+    },
+  ],
   table: {
     head: ["Câu hỏi", "Công cụ", "Lưu ý"],
     rows: [

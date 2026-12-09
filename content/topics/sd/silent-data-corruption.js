@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lưu checksum tách khỏi dữ liệu, kiểm ở mỗi lần đọc và đọc quét định kỳ, sửa từ bản sao còn lành.",
     tradeoff: "Tốn CPU tính checksum, chỗ lưu checksum, và I/O cho scrub cạnh tranh với tải thật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/silent-data-corruption-checksum.svg",
+      caption: "Checksum đầu cuối: client tính trước khi gửi, kho so trước khi ack, lưu tách khỏi block, kiểm khi đọc và sửa từ bản sao còn lành.",
+      source: "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html",
+    },
+  ],
   table: {
     head: ["Lớp", "Bắt được gì", "Bỏ sót gì"],
     rows: [

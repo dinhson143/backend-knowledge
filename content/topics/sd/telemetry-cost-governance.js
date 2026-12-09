@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt trần ở từng lớp để đội vượt chỉ hỏng phần của mình, rồi cho mỗi đội thấy họ dùng bao nhiêu.",
     tradeoff: "Trần đặt sai làm rơi dữ liệu có ích, và phải duy trì quy trình xin nâng quota.",
   },
+  diagrams: [
+    {
+      src: "content/svg/telemetry-cost-governance-tenants.svg",
+      caption: "Quota telemetry theo đội: mỗi đội một tenant, trần riêng trong runtime config, dashboard mức dùng và review khi cần nâng.",
+      source: "https://grafana.com/docs/mimir/latest/configure/configuration-parameters/",
+    },
+  ],
   sections: [
     {
       title: "Trần ở từng lớp",

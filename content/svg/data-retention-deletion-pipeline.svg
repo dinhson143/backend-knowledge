@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline xoá một bản ghi: soft delete trong cửa sổ khôi phục, hard delete ở hệ thống đang chạy gồm database, replica, index, cache, storage dọn vật lý qua compaction hoặc vacuum, backup hết hạn theo chu kỳ, crypto-shredding cho phần còn sót; legal hold và retention được kiểm ngay trước bước xoá</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="388" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Từ lúc bấm xoá tới lúc không còn bản nào đọc được. Mốc thời gian theo mô tả của Google Cloud.</text>
+  <rect class="ext" x="20" y="50" width="136" height="86" rx="8"/>
+  <text class="c" x="88" y="88">Soft delete</text>
+  <text class="sc" x="88" y="107">ẩn, khôi phục được</text>
+  <text class="sc" x="88" y="126">recovery tới 30 ngày</text>
+  <circle class="n" cx="34" cy="64" r="9"/><text class="nt" x="34" y="68">1</text>
+  <path class="ln" d="M156,94 L164,94" marker-end="url(#a)"/>
+  <rect class="box" x="166" y="50" width="136" height="86" rx="8"/>
+  <text class="c" x="234" y="88">Hard delete</text>
+  <text class="sc" x="234" y="107">DB, replica, index,</text>
+  <text class="sc" x="234" y="126">cache: ~2 tháng</text>
+  <circle class="n" cx="180" cy="64" r="9"/><text class="nt" x="180" y="68">2</text>
+  <path class="ln" d="M302,94 L310,94" marker-end="url(#a)"/>
+  <rect class="box" x="312" y="50" width="136" height="86" rx="8"/>
+  <text class="c" x="380" y="88">Dọn vật lý</text>
+  <text class="sc" x="380" y="107">compaction, merge,</text>
+  <text class="sc" x="380" y="126">vacuum</text>
+  <circle class="n" cx="326" cy="64" r="9"/><text class="nt" x="326" y="68">3</text>
+  <path class="ln" d="M448,94 L456,94" marker-end="url(#a)"/>
+  <rect class="box" x="458" y="50" width="136" height="86" rx="8"/>
+  <text class="c" x="526" y="88">Backup hết hạn</text>
+  <text class="sc" x="526" y="107">theo chu kỳ backup,</text>
+  <text class="sc" x="526" y="126">không sửa từng bản</text>
+  <circle class="n" cx="472" cy="64" r="9"/><text class="nt" x="472" y="68">4</text>
+  <path class="ln" d="M594,94 L602,94" marker-end="url(#a)"/>
+  <rect class="srv" x="604" y="50" width="136" height="86" rx="8"/>
+  <text class="c" x="672" y="88">Crypto-shred</text>
+  <text class="sc" x="672" y="107">xoá key mã hoá</text>
+  <text class="sc" x="672" y="126">bản mã sót: vô dụng</text>
+  <circle class="n" cx="618" cy="64" r="9"/><text class="nt" x="618" y="68">5</text>
+  <rect class="bad" x="20" y="160" width="720" height="64" rx="10"/>
+  <text class="ttl" x="32" y="182">Cổng kiểm trước mỗi lệnh xoá vĩnh viễn</text>
+  <text class="lg" x="32" y="204">Retention còn hạn hoặc legal hold → treo việc xoá. Kiểm ngay lúc xoá, không dùng danh sách cache từ lúc lên lịch.</text>
+  <path class="lnr" d="M159,136 L159,158" marker-end="url(#ar)"/>
+  <text class="ttl" x="20" y="252">Chọn cơ chế theo khối lượng</text>
+  <rect class="app" x="20" y="264" width="172" height="50" rx="8"/>
+  <text class="c" x="106" y="286">Drop partition</text>
+  <text class="sc" x="106" y="303">dữ liệu hết hạn theo tuổi</text>
+  <rect class="app" x="202" y="264" width="172" height="50" rx="8"/>
+  <text class="c" x="288" y="286">TTL của kho</text>
+  <text class="sc" x="288" y="303">session, OTP; xoá trễ</text>
+  <rect class="app" x="384" y="264" width="172" height="50" rx="8"/>
+  <text class="c" x="470" y="286">DELETE theo lô</text>
+  <text class="sc" x="470" y="303">theo tenant; có throttle</text>
+  <rect class="app" x="566" y="264" width="172" height="50" rx="8"/>
+  <text class="c" x="652" y="286">Bỏ cả kho / key</text>
+  <text class="sc" x="652" y="303">tenant silo</text>
+  <text class="s" x="20" y="342">Đo độ trễ xoá: tuổi của bản ghi hết hạn lâu nhất còn nằm trong kho. TTL, compaction, job xoá</text>
+  <text class="s" x="20" y="360">đều có thể chậm hoặc dừng mà không báo lỗi.</text>
+</svg>

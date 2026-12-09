@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giữ trạng thái và link thay thế cho từng ADR, gắn mỗi quyết định với một phép kiểm tự động.",
     tradeoff: "Thêm việc viết và duy trì kiểm tra; quyết định khó đo chỉ kiểm được bằng review.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-adr-lifecycle-states.svg",
+      caption: "Các trạng thái của một ADR theo MADR, từ proposed tới superseded, với Confirmation gắn vào bản accepted.",
+      source: "https://adr.github.io/madr/",
+    },
+  ],
   sections: [
     {
       title: "Vòng đời một ADR",

@@ -18,6 +18,13 @@ BK.topic({
     idea: "Luôn đặt timeout, kiểm exit code, và có người đọc pipe song song với lúc chờ process kết thúc.",
     tradeoff: "`communicate()` giữ hết output trong RAM; output không giới hạn phải đọc dần hoặc ghi thẳng ra file.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-subprocess-pipe-deadlock.svg",
+      caption: "Pipe đầy chặn process con trong khi cha wait() chờ con thoát; communicate() đọc pipe trong lúc chờ nên không kẹt.",
+      source: "https://docs.python.org/3/library/subprocess.html#subprocess.Popen.wait",
+    },
+  ],
   table: {
     head: ["Tham số của `run()`", "Mặc định", "Nên đặt"],
     rows: [

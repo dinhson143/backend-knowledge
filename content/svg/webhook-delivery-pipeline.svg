@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Giao webhook: Order service ghi event evt_123 vào outbox cùng transaction; event được xếp vào queue riêng của từng endpoint; worker ký HMAC với id, timestamp, signature rồi POST; endpoint A trả 2xx là xong; endpoint B chết hai giờ nên timeout, worker lên lịch retry có backoff và jitter, Stripe thử tới 3 ngày; queue của B đầy không chặn A</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="458" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi endpoint một queue: endpoint B chết 2 giờ không làm kẹt endpoint A.</text>
+  <rect class="app" x="20" y="110" width="150" height="120" rx="8"/>
+  <text class="hc" x="95" y="150">Order service</text>
+  <text class="sc" x="95" y="168">outbox: evt_123</text>
+  <text class="sc" x="95" y="184">cùng transaction</text>
+  <text class="sc" x="95" y="200">nghiệp vụ</text>
+  <rect class="box" x="206" y="60" width="170" height="70" rx="8"/>
+  <text class="hc" x="291" y="91">queue endpoint A</text>
+  <text class="sc" x="291" y="109">evt_123</text>
+  <rect class="ext" x="206" y="200" width="170" height="70" rx="8"/>
+  <text class="hc" x="291" y="231">queue endpoint B</text>
+  <text class="sc" x="291" y="249">evt_123 + event dồn</text>
+  <rect class="srv" x="412" y="60" width="160" height="210" rx="8"/>
+  <text class="hc" x="492" y="129">Worker gửi</text>
+  <text class="sc" x="492" y="147">ký HMAC mỗi lần</text>
+  <text class="sc" x="492" y="163">header: id,</text>
+  <text class="sc" x="492" y="179">timestamp, signature</text>
+  <text class="sc" x="492" y="195"></text>
+  <text class="sc" x="492" y="211">lưu log từng lần thử</text>
+  <rect class="app" x="608" y="60" width="132" height="70" rx="8"/>
+  <text class="hc" x="674" y="91">Endpoint A</text>
+  <text class="sc" x="674" y="109">trả 2xx</text>
+  <rect class="bad" x="608" y="200" width="132" height="70" rx="8"/>
+  <text class="hc" x="674" y="231">Endpoint B</text>
+  <text class="sc" x="674" y="249">chết 2 giờ</text>
+  <rect class="ext" x="206" y="302" width="366" height="56" rx="8"/>
+  <text class="hc" x="389" y="326">Lịch retry</text>
+  <text class="sc" x="389" y="344">backoff + jitter, Stripe tới 3 ngày; hết lịch: failed</text>
+  <path class="ln" d="M170,120 L204,120" marker-end="url(#a)"/>
+  <circle class="n" cx="188" cy="104" r="9"/>
+  <text class="nt" x="188" y="108">2</text>
+  <path class="ln" d="M170,215 L204,215" marker-end="url(#a)"/>
+  <path class="ln" d="M376,95 L410,95" marker-end="url(#a)"/>
+  <path class="ln" d="M376,235 L410,235" marker-end="url(#a)"/>
+  <path class="ln" d="M572,81 L606,81" marker-end="url(#a)"/>
+  <circle class="n" cx="590" cy="68" r="9"/>
+  <text class="nt" x="590" y="72">3</text>
+  <path class="ln dash" d="M608,111 L574,111" marker-end="url(#a)"/>
+  <circle class="n" cx="590" cy="128" r="9"/>
+  <text class="nt" x="590" y="132">4</text>
+  <path class="ln dash red" d="M572,235 L606,235" marker-end="url(#ar)"/>
+  <path class="ln" d="M532,270 L532,300" marker-end="url(#a)"/>
+  <circle class="n" cx="546" cy="286" r="9"/>
+  <text class="nt" x="546" y="290">5</text>
+  <path class="ln dash" d="M290,302 L290,272" marker-end="url(#a)"/>
+  <circle class="n" cx="36" cy="126" r="9"/>
+  <text class="nt" x="36" y="130">1</text>
+  <line x1="20" y1="380" x2="740" y2="380" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="400" r="8"/>
+  <text class="nt" x="28" y="404">1</text>
+  <text class="lg" x="42" y="404">Ghi event bền cùng transaction, id cố định.</text>
+  <circle class="n" cx="28" cy="420" r="8"/>
+  <text class="nt" x="28" y="424">2</text>
+  <text class="lg" x="42" y="424">Xếp vào queue riêng của từng endpoint.</text>
+  <circle class="n" cx="28" cy="440" r="8"/>
+  <text class="nt" x="28" y="444">3</text>
+  <text class="lg" x="42" y="444">Ký lại với timestamp mới rồi POST.</text>
+  <circle class="n" cx="388" cy="400" r="8"/>
+  <text class="nt" x="388" y="404">4</text>
+  <text class="lg" x="402" y="404">2xx là xong; mã khác xử lý theo loại lỗi.</text>
+  <circle class="n" cx="388" cy="420" r="8"/>
+  <text class="nt" x="388" y="424">5</text>
+  <text class="lg" x="402" y="424">Lỗi tạm: retry theo backoff, hết lịch thì failed.</text>
+</svg>

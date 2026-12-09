@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 538" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pipeline DevSecOps từ commit tới production qua sáu bước: pre-merge, build và scan image, smoke test hardened, deploy môi trường thấp, cổng duyệt tay, release production; job CI đổi token OIDC lấy credential ngắn hạn để push registry, cluster chỉ pull</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="536" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="252" width="728" height="104" rx="12"/>
+  <text class="hl" x="28" y="272">Xác thực cloud bằng OIDC, không khoá tĩnh</text>
+  <rect class="box" x="16" y="44" width="228" height="76" rx="8"/>
+  <text class="hc" x="130" y="71">Pre-merge</text>
+  <text class="sc" x="130" y="87">secret scan, test theo diff</text>
+  <text class="sc" x="130" y="103">quality gate trên new code</text>
+  <rect class="srv" x="266" y="44" width="228" height="76" rx="8"/>
+  <text class="hc" x="380" y="71">Build và scan image</text>
+  <text class="sc" x="380" y="87">build một lần</text>
+  <text class="sc" x="380" y="103">scan fail thì dừng</text>
+  <rect class="box" x="516" y="44" width="228" height="76" rx="8"/>
+  <text class="hc" x="630" y="71">Smoke test hardened</text>
+  <text class="sc" x="630" y="87">non-root, rootfs chỉ đọc</text>
+  <text class="sc" x="630" y="103">bỏ capability</text>
+  <rect class="box" x="516" y="150" width="228" height="76" rx="8"/>
+  <text class="hc" x="630" y="177">Deploy môi trường thấp</text>
+  <text class="sc" x="630" y="193">dev, qa, staging</text>
+  <text class="sc" x="630" y="209">cùng một digest</text>
+  <rect class="ext" x="266" y="150" width="228" height="76" rx="8"/>
+  <text class="hc" x="380" y="185">Cổng duyệt tay</text>
+  <text class="sc" x="380" y="201">required reviewers</text>
+  <rect class="bad" x="16" y="150" width="228" height="76" rx="8"/>
+  <text class="hc" x="130" y="177">Release production</text>
+  <text class="sc" x="130" y="193">snapshot DB, migration</text>
+  <text class="sc" x="130" y="209">rolling update, smoke test</text>
+  <rect class="app" x="32" y="284" width="150" height="58" rx="8"/>
+  <text class="hc" x="107" y="310">Job CI</text>
+  <text class="sc" x="107" y="326">id-token: write</text>
+  <rect class="cp" x="228" y="284" width="210" height="58" rx="8"/>
+  <text class="hc" x="333" y="310">STS của cloud</text>
+  <text class="sc" x="333" y="326">kiểm claim sub: repo, nhánh</text>
+  <rect class="ext" x="474" y="284" width="130" height="58" rx="8"/>
+  <text class="hc" x="539" y="310">Registry</text>
+  <text class="sc" x="539" y="326">chỉ CI push</text>
+  <rect class="box" x="630" y="284" width="100" height="58" rx="8"/>
+  <text class="hc" x="680" y="310">Cluster</text>
+  <text class="sc" x="680" y="326">chỉ pull</text>
+  <path class="ln" d="M244,82 L264,82" marker-end="url(#a)"/>
+  <path class="ln" d="M494,82 L514,82" marker-end="url(#a)"/>
+  <path class="ln" d="M630,120 L630,148" marker-end="url(#a)"/>
+  <path class="ln" d="M516,188 L496,188" marker-end="url(#a)"/>
+  <path class="ln" d="M266,188 L246,188" marker-end="url(#a)"/>
+  <path class="ln" d="M16,44 L16,44"/>
+  <circle class="n" cx="16" cy="44" r="9"/><text class="nt" x="16" y="48">1</text>
+  <path class="ln" d="M266,44 L266,44"/>
+  <circle class="n" cx="266" cy="44" r="9"/><text class="nt" x="266" y="48">2</text>
+  <path class="ln" d="M516,44 L516,44"/>
+  <circle class="n" cx="516" cy="44" r="9"/><text class="nt" x="516" y="48">3</text>
+  <path class="ln" d="M516,150 L516,150"/>
+  <circle class="n" cx="516" cy="150" r="9"/><text class="nt" x="516" y="154">4</text>
+  <path class="ln" d="M266,150 L266,150"/>
+  <circle class="n" cx="266" cy="150" r="9"/><text class="nt" x="266" y="154">5</text>
+  <path class="ln" d="M16,150 L16,150"/>
+  <circle class="n" cx="16" cy="150" r="9"/><text class="nt" x="16" y="154">6</text>
+  <path class="ln dash" d="M300,120 L300,134 L255,134 L255,240 L107,240 L107,282" marker-end="url(#a)"/>
+  <path class="ln" d="M182,313 L226,313" marker-end="url(#a)"/>
+  <text class="lb" x="190" y="306">JWT</text>
+  <path class="ln" d="M438,313 L472,313" marker-end="url(#a)"/>
+  <text class="lb" x="440" y="306">push</text>
+  <path class="ln" d="M630,313 L606,313" marker-end="url(#a)"/>
+  <line x1="20" y1="374" x2="740" y2="374" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">1</text>
+  <text class="lg" x="42" y="398">Pre-merge: kiểm rẻ trên phần đổi để PR có phản hồi trong vài phút.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">2</text>
+  <text class="lg" x="42" y="418">Build image một lần; scan fail thì pipeline dừng, không push.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">3</text>
+  <text class="lg" x="42" y="438">Chạy thử image non-root, rootfs chỉ đọc, bỏ capability trước khi push.</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">4</text>
+  <text class="lg" x="42" y="458">Tự triển khai dev, qa, staging bằng đúng digest đó.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">5</text>
+  <text class="lg" x="42" y="478">Người có quyền duyệt trước production (required reviewers của Environment).</text>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">6</text>
+  <text class="lg" x="42" y="498">Snapshot DB, chạy migration, rolling update, smoke test.</text>
+  <text class="lb" x="20" y="526">Nét đứt: job build xin JWT, STS đổi lấy credential ngắn hạn theo trust policy, rồi job mới push được.</text>
+</svg>

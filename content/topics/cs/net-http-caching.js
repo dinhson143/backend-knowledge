@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tên file đổi theo nội dung thì cache lâu; HTML luôn hỏi lại; dữ liệu riêng cấm shared cache lưu.",
     tradeoff: "Phải quản lý header cho từng loại response, và mỗi lớp cache đọc header theo cách riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-http-caching-stale-timeline.svg",
+      caption: "Cùng `max-age=600`, `must-revalidate` bắt hỏi origin ngay khi hết hạn, còn `stale-while-revalidate` và `stale-if-error` cho trả bản cũ thêm một khoảng.",
+      source: "https://www.rfc-editor.org/rfc/rfc5861",
+    },
+  ],
   table: {
     head: ["Loại response", "Header nên gửi"],
     rows: [

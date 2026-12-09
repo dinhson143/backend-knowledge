@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi hàm theo cùng luật đặt tham số, giữ thanh ghi và dựng frame, nên debugger và profiler đi ngược được chuỗi lời gọi.",
     tradeoff: "Bỏ frame pointer cho thêm một thanh ghi và bớt lệnh, nhưng unwind stack phải dựa vào bảng phụ, chậm và dễ sai hơn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pl-calling-convention-stack-frame.svg",
+      caption: "Frame của callee có return address ở `8(%rbp)` và `rbp` cũ ở `0(%rbp)`, nên các `rbp` cũ nối thành chuỗi cho profiler đi ngược call stack.",
+      source: "https://gitlab.com/x86-psabis/x86-64-abi",
+    },
+  ],
   table: {
     head: ["Khía cạnh", "System V x86-64 (Linux)", "Windows x64"],
     rows: [

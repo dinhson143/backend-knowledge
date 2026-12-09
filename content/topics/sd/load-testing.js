@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt tốc độ đến cố định, tăng bậc tải tới điểm gãy, đọc đuôi độ trễ.",
     tradeoff: "Cần môi trường và dữ liệu giống thật, nên tốn công dựng và dọn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/load-testing-open-closed.svg",
+      caption: "Cùng server chậm từ 100ms lên 1 giây: closed model tự giảm tải nên che độ chậm, open model giữ tải và cần thêm VU.",
+      source: "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+    },
+  ],
   table: {
     head: ["Mô hình", "Cách chạy", "k6 executor", "Dùng khi"],
     rows: [

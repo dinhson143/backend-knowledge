@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đối soát ledger với báo cáo PSP: kéo báo cáo itemized của payout po_9, đổi số tiền về minor unit, khớp với ledger double-entry theo payment_intent_id và automatic_payout_id; pi_1 khớp; pi_2 chỉ PSP có, thường do mất webhook; pi_3 lệch vì phí chưa ghi; sửa bằng entry điều chỉnh mới, không sửa entry cũ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="466" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Số tiền tính bằng cent (USD, minor unit). Ledger chỉ thêm entry, không sửa entry cũ.</text>
+  <rect class="ext" x="16" y="56" width="212" height="200" rx="8"/>
+  <text class="hc" x="122" y="120">Báo cáo PSP</text>
+  <text class="sc" x="122" y="138">payout po_9 (itemized)</text>
+  <text class="sc" x="122" y="154"></text>
+  <text class="sc" x="122" y="170">pi_1   10000</text>
+  <text class="sc" x="122" y="186">pi_2   2500</text>
+  <text class="sc" x="122" y="202">pi_3   5000 (net = amount − fee)</text>
+  <rect class="app" x="260" y="56" width="200" height="200" rx="8"/>
+  <text class="hc" x="360" y="120">Job đối soát</text>
+  <text class="sc" x="360" y="138">đổi về minor unit</text>
+  <text class="sc" x="360" y="154"></text>
+  <text class="sc" x="360" y="170">khớp theo id:</text>
+  <text class="sc" x="360" y="186">payment_intent_id</text>
+  <text class="sc" x="360" y="202">automatic_payout_id</text>
+  <rect class="srv" x="500" y="56" width="240" height="200" rx="8"/>
+  <text class="hc" x="620" y="120">Ledger double-entry</text>
+  <text class="sc" x="620" y="138">pi_1: psp +10000</text>
+  <text class="sc" x="620" y="154">revenue −10000</text>
+  <text class="sc" x="620" y="170">pi_3: psp +5000</text>
+  <text class="sc" x="620" y="186">revenue −5000</text>
+  <text class="sc" x="620" y="202">mỗi transaction tổng = 0</text>
+  <rect class="srv" x="20" y="304" width="200" height="62" rx="8"/>
+  <text class="hc" x="120" y="331">pi_1 khớp</text>
+  <text class="sc" x="120" y="349">không làm gì</text>
+  <rect class="bad" x="260" y="304" width="200" height="62" rx="8"/>
+  <text class="hc" x="360" y="331">pi_2 chỉ PSP có</text>
+  <text class="sc" x="360" y="349">mất webhook? xác minh</text>
+  <rect class="ext" x="500" y="304" width="240" height="62" rx="8"/>
+  <text class="hc" x="620" y="331">pi_3 lệch số tiền</text>
+  <text class="sc" x="620" y="349">phí chưa ghi vào ledger</text>
+  <path class="ln" d="M228,156 L258,156" marker-end="url(#a)"/>
+  <circle class="n" cx="243" cy="143" r="9"/>
+  <text class="nt" x="243" y="147">1</text>
+  <path class="ln" d="M500,156 L462,156" marker-end="url(#a)"/>
+  <circle class="n" cx="481" cy="143" r="9"/>
+  <text class="nt" x="481" y="147">3</text>
+  <path class="ln" d="M360,256 L360,302" marker-end="url(#a)"/>
+  <circle class="n" cx="374" cy="279" r="9"/>
+  <text class="nt" x="374" y="283">4</text>
+  <path class="ln" d="M300,256 L300,282 L120,282 L120,302" marker-end="url(#a)"/>
+  <path class="ln" d="M420,256 L420,282 L580,282 L580,302" marker-end="url(#a)"/>
+  <path class="ln" d="M700,304 L700,258" marker-end="url(#a)"/>
+  <circle class="n" cx="716" cy="281" r="9"/>
+  <text class="nt" x="716" y="285">5</text>
+  <circle class="n" cx="276" cy="72" r="9"/>
+  <text class="nt" x="276" y="76">2</text>
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="408" r="8"/>
+  <text class="nt" x="28" y="412">1</text>
+  <text class="lg" x="42" y="412">Kéo báo cáo itemized của kỳ: payment, refund, fee.</text>
+  <circle class="n" cx="28" cy="428" r="8"/>
+  <text class="nt" x="28" y="432">2</text>
+  <text class="lg" x="42" y="432">Đổi số tiền về minor unit trước khi so.</text>
+  <circle class="n" cx="28" cy="448" r="8"/>
+  <text class="nt" x="28" y="452">3</text>
+  <text class="lg" x="42" y="452">Khớp theo id, không theo ngày.</text>
+  <circle class="n" cx="388" cy="408" r="8"/>
+  <text class="nt" x="388" y="412">4</text>
+  <text class="lg" x="402" y="412">Phân loại: chỉ PSP có, chỉ ledger có, lệch tiền.</text>
+  <circle class="n" cx="388" cy="428" r="8"/>
+  <text class="nt" x="388" y="432">5</text>
+  <text class="lg" x="402" y="432">Ghi entry điều chỉnh (fee riêng), không sửa entry cũ.</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thanh toán mô hình bằng status cộng ba field nullable cho 32 tổ hợp, trong đó có tổ hợp sai như CAPTURED mà authId null; mô hình bằng sealed interface Payment với bốn record Pending, Authorized, Captured, Failed, mỗi biến thể chỉ mang field của nó, capture chỉ nhận Authorized, và switch không có default báo lỗi compile khi thiếu nhánh</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bad { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .obj { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .var { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ifc { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #14a37f; stroke-width: 1.6; fill: none; }
+      .tree { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Make illegal states unrepresentable: tổ hợp sai không viết ra được, compiler chặn thay cho code kiểm.</text>
+
+  <!-- Trái -->
+  <rect class="grp" x="20" y="40" width="290" height="300" rx="12"/>
+  <text class="h" x="34" y="62">status + field nullable</text>
+  <rect class="obj" x="34" y="74" width="262" height="96" rx="8"/>
+  <text class="code" x="46" y="94">class Payment {</text>
+  <text class="code" x="58" y="112">Status status; // 4 giá trị</text>
+  <text class="code" x="58" y="128">String authId; // null?</text>
+  <text class="code" x="58" y="144">Long amountCents; // null?</text>
+  <text class="code" x="58" y="160">String reason; // null? }</text>
+  <text class="sc" x="34" y="194">4 × 2 × 2 × 2 = 32 tổ hợp;</text>
+  <text class="sc" x="34" y="210">nghiệp vụ chỉ có 4 trạng thái hợp lệ.</text>
+  <rect class="bad" x="34" y="226" width="262" height="58" rx="8"/>
+  <text class="code" x="46" y="248">status = CAPTURED</text>
+  <text class="code" x="46" y="266">authId = null // vẫn lưu được</text>
+  <text class="sc" x="34" y="306">Mọi chỗ ghi phải tự nhớ kiểm</text>
+  <text class="sc" x="34" y="322">tổ hợp sai; quên một chỗ là có bug.</text>
+
+  <!-- Phải -->
+  <rect class="grp" x="326" y="40" width="414" height="300" rx="12"/>
+  <text class="h" x="340" y="62">Sum type: sealed interface + record</text>
+  <rect class="ifc" x="438" y="74" width="190" height="34" rx="8"/>
+  <text class="code" x="452" y="96">sealed interface Payment</text>
+  <path class="tree" d="M533,108 L533,122 M386,122 L686,122 M386,122 L386,136 M486,122 L486,136 M586,122 L586,136 M686,122 L686,136"/>
+  <rect class="var" x="340" y="136" width="92" height="66" rx="8"/>
+  <text class="code" x="350" y="158">Pending</text>
+  <text class="sc" x="350" y="178">không field</text>
+  <rect class="var" x="440" y="136" width="92" height="66" rx="8"/>
+  <text class="code" x="450" y="158">Authorized</text>
+  <text class="code" x="450" y="178">authId</text>
+  <rect class="var" x="540" y="136" width="92" height="66" rx="8"/>
+  <text class="code" x="550" y="158">Captured</text>
+  <text class="code" x="550" y="178">authId</text>
+  <text class="code" x="550" y="194">amountCents</text>
+  <rect class="var" x="640" y="136" width="92" height="66" rx="8"/>
+  <text class="code" x="650" y="158">Failed</text>
+  <text class="code" x="650" y="178">reason</text>
+  <path class="ln" d="M486,202 L486,226 L582,226 L582,206" marker-end="url(#a)"/>
+  <text class="code" x="340" y="248">capture(Authorized a, long cents)</text>
+  <text class="sc" x="340" y="266">chữ ký chặn capture một đơn Pending</text>
+  <text class="sc" x="340" y="296">Mỗi biến thể chỉ mang field của nó:</text>
+  <text class="sc" x="340" y="312">không còn field nullable "chỉ dùng ở vài trạng thái".</text>
+
+  <!-- Đáy -->
+  <rect x="20" y="354" width="720" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lg" x="34" y="376">switch (p) trên sealed type không cần default; xoá case Failed thì javac báo:</text>
+  <text class="code" x="34" y="396" style="fill:#b91c1c">error: the switch expression does not cover all possible input values</text>
+  <text class="lg" x="34" y="416">Thêm biến thể mới làm mọi switch cũ lỗi compile, nên không chỗ nào bị quên.</text>
+</svg>

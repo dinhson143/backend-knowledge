@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Scale Cube với ví dụ shop: trục X chạy ba bản giống hệt của app sau load balancer, trục Y tách checkout, catalog, payment thành service có dữ liệu riêng, trục Z chạy cùng code nhưng mỗi shard giữ một phần user theo user_id; ba trục kết hợp được</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="378" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Cùng một shop. Hỏi nút cổ chai là lượng request, độ phức tạp code hay cỡ dữ liệu.</text>
+  <rect class="grp" x="16" y="40" width="232" height="290" rx="12"/>
+  <text class="ttl" x="28" y="62">X · nhân bản</text>
+  <text class="lgr" x="28" y="316">Giải: lượng request, availability</text>
+  <rect class="grp" x="264" y="40" width="232" height="290" rx="12"/>
+  <text class="ttl" x="276" y="62">Y · tách chức năng</text>
+  <text class="lgr" x="276" y="316">Giải: code to, nhiều team, cô lập lỗi</text>
+  <rect class="grp" x="512" y="40" width="232" height="290" rx="12"/>
+  <text class="ttl" x="524" y="62">Z · chia dữ liệu</text>
+  <text class="lgr" x="524" y="316">Giải: cỡ dữ liệu, lượng ghi</text>
+  <rect class="srv" x="68" y="76" width="128" height="36" rx="8"/>
+  <text class="c" x="132" y="99">Load balancer</text>
+  <rect class="box" x="32" y="140" width="60" height="46" rx="8"/>
+  <text class="c" x="62" y="160">shop-1</text>
+  <text class="sc" x="62" y="176">bản đủ</text>
+  <path class="ln" d="M132,112 L62,138" marker-end="url(#a)"/>
+  <rect class="box" x="102" y="140" width="60" height="46" rx="8"/>
+  <text class="c" x="132" y="160">shop-2</text>
+  <text class="sc" x="132" y="176">bản đủ</text>
+  <path class="ln" d="M132,112 L132,138" marker-end="url(#a)"/>
+  <rect class="box" x="172" y="140" width="60" height="46" rx="8"/>
+  <text class="c" x="202" y="160">shop-3</text>
+  <text class="sc" x="202" y="176">bản đủ</text>
+  <path class="ln" d="M132,112 L202,138" marker-end="url(#a)"/>
+  <rect class="box" x="52" y="214" width="160" height="40" rx="8"/>
+  <text class="c" x="132" y="239">một DB, đủ dữ liệu</text>
+  <text class="s" x="28" y="278">Mỗi bản phải thấy toàn bộ dữ</text>
+  <text class="s" x="28" y="294">liệu: cache kém dần khi dữ liệu to.</text>
+  <rect class="app" x="276" y="76" width="100" height="44" rx="8"/>
+  <text class="c" x="326" y="103">catalog</text>
+  <rect class="box" x="396" y="76" width="100" height="44" rx="8"/>
+  <text class="sc" x="446" y="103">DB catalog</text>
+  <path class="ln" d="M376,98 L394,98" marker-end="url(#a)"/>
+  <rect class="app" x="276" y="136" width="100" height="44" rx="8"/>
+  <text class="c" x="326" y="163">checkout</text>
+  <rect class="box" x="396" y="136" width="100" height="44" rx="8"/>
+  <text class="sc" x="446" y="163">DB checkout</text>
+  <path class="ln" d="M376,158 L394,158" marker-end="url(#a)"/>
+  <rect class="app" x="276" y="196" width="100" height="44" rx="8"/>
+  <text class="c" x="326" y="223">payment</text>
+  <rect class="box" x="396" y="196" width="100" height="44" rx="8"/>
+  <text class="sc" x="446" y="223">DB payment</text>
+  <path class="ln" d="M376,218 L394,218" marker-end="url(#a)"/>
+  <text class="s" x="276" y="270">Theo động từ (checkout) hoặc danh</text>
+  <text class="s" x="276" y="286">từ (customer); dữ liệu không chia sẻ.</text>
+  <rect class="srv" x="560" y="76" width="136" height="36" rx="8"/>
+  <text class="c" x="628" y="99">Router theo key</text>
+  <rect class="box" x="528" y="140" width="96" height="70" rx="8"/>
+  <text class="c" x="576" y="163">shard 1</text>
+  <text class="sc" x="576" y="180">cùng code</text>
+  <text class="sc" x="576" y="197">user_id A–M</text>
+  <path class="ln" d="M628,112 L576,138" marker-end="url(#a)"/>
+  <rect class="box" x="632" y="140" width="96" height="70" rx="8"/>
+  <text class="c" x="680" y="163">shard 2</text>
+  <text class="sc" x="680" y="180">cùng code</text>
+  <text class="sc" x="680" y="197">user_id N–Z</text>
+  <path class="ln" d="M628,112 L680,138" marker-end="url(#a)"/>
+  <text class="s" x="524" y="238">Mỗi shard giữ một phần dữ liệu:</text>
+  <text class="s" x="524" y="254">cache tận dụng tốt hơn.</text>
+  <text class="lr" x="524" y="278">Chia lại dữ liệu khó; cần router.</text>
+  <text class="s" x="20" y="352">Kết hợp được: service payment (Y) shard theo user_id (Z), mỗi shard chạy nhiều bản (X). X trước vì rẻ nhất.</text>
+</svg>

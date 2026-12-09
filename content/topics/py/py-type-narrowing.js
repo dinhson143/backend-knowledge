@@ -16,6 +16,13 @@ BK.topic({
     idea: "Kết `match` bằng `case _: assert_never(op)` để checker báo đúng chỗ chưa xử lý `REFUND`.",
     tradeoff: "Chỉ có tác dụng khi CI chạy checker; code thiếu hint hoặc dùng `Any` thì checker không thấy gì.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-type-narrowing-flow.svg",
+      caption: "Checker thu hẹp v theo nhánh của hàm TypeIs, và mỗi case loại một member cho tới khi op còn Never thì assert_never mới qua.",
+      source: "https://typing.python.org/en/latest/guides/unreachable.html",
+    },
+  ],
   table: {
     head: ["Công cụ", "Dùng khi", "Từ bản", "Lúc chạy"],
     rows: [
@@ -50,6 +57,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Exhaustiveness với assert_never",
+      flow: true,
+      points: [
+        {
+          t: "**Bắt đầu với cả enum** — trước `match`, checker coi `op` có thể là `Op.PAY` hoặc `Op.REFUND`.",
+          why: "Checker theo dõi kiểu của từng biến và thu hẹp theo nhánh (https://mypy.readthedocs.io/en/stable/type_narrowing.html). Với enum, mỗi member là một khả năng riêng.",
+        },
+        {
+          t: "**Mỗi case loại một member** — sau `case Op.PAY`, kiểu còn lại của `op` chỉ là `Op.REFUND`.",
+          why: "Ở nhánh sau, checker đã loại các member được xử lý ở case trước (https://typing.python.org/en/latest/guides/unreachable.html). Chuỗi `if`/`elif`/`else` cũng thu hẹp như vậy.",
+        },
+        {
+          t: "**Hết member thì còn `Never`** — tới `case _`, `op` không còn giá trị nào, nên `assert_never(op)` qua checker.",
+          why: "`assert_never` chỉ qua được checker khi kiểu của đối số là `Never`, kiểu không có giá trị nào (https://docs.python.org/3/library/typing.html#typing.assert_never).",
+        },
+        {
+          t: "**Quên nhánh thì checker báo** — xoá `case Op.REFUND` thì `op` tới `case _` vẫn là `Op.REFUND`, lỗi hiện đúng chỗ.",
+          why: "Thêm member vào enum mà quên một `match` ở module khác cũng bị báo như vậy. Lúc chạy không ai kiểm: `handle(\"PAY\")` lọt tới `assert_never` và ném `AssertionError`.",
+        },
+      ],
+    },
     {
       title: "TypeIs hay TypeGuard",
       table: {

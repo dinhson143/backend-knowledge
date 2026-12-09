@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chỉ hỏi đáp án tốt nhất kết thúc đúng tại vị trí này, rồi lấy max qua mọi vị trí.",
     tradeoff: "Biến trạng thái chỉ giữ giá trị; cần in ra đoạn nào thì lưu thêm chỉ số đầu đoạn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-kadane-stock-trace.svg",
+      caption: "Kadane bắt đầu lại khi đoạn cũ âm và đạt 6 ở đoạn 4, −1, 2, 1, kèm máy trạng thái hold, sold, rest cho bài có cooldown.",
+      source: "https://cp-algorithms.com/others/maximum_average_segment.html",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "State giữ qua từng phần tử", "Độ phức tạp"],
     rows: [
@@ -38,6 +45,15 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Kadane từng phần tử",
+      flow: true,
+      points: [
+        { t: "**Khởi tạo** — Gán `best = cur = nums[0]` trước vòng lặp.", why: "Đề yêu cầu ít nhất một phần tử, nên mảng toàn số âm phải trả số lớn nhất chứ không phải 0. Bản cho phép mảng rỗng mới bắt đầu từ 0." },
+        { t: "**Nối hay bắt đầu lại** — Tính `cur = max(x, cur + x)` tại mỗi phần tử.", why: "Đoạn tốt nhất kết thúc tại i hoặc chỉ gồm x, hoặc nối x vào đoạn tốt nhất kết thúc tại i − 1. Với `[-2, 1, -3, 4, …]`, ở i = 3 cur cũ là −2 nên `max(4, 2) = 4` bỏ đoạn cũ." },
+        { t: "**Cập nhật best** — Gán `best = max(best, cur)` sau mỗi phần tử.", why: "Đáp án là đoạn tốt nhất kết thúc tại một vị trí nào đó, nên lấy max qua mọi i. Ví dụ trên đạt 6 ở i = 6 với đoạn `[4, -1, 2, 1]`." },
+      ],
+    },
     {
       title: "Máy trạng thái mua bán",
       intro: "Mỗi ngày ở đúng một trạng thái; giá trị là lãi tốt nhất tới hôm đó khi đang ở trạng thái ấy.",

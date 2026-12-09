@@ -14,6 +14,12 @@ BK.topic({
     idea: "Đi một lượt, với mỗi `x` hỏi dict xem `target − x` đã gặp chưa, rồi mới ghi `x`.",
     tradeoff: "Tốn O(n) bộ nhớ; mảng đã sắp thì two pointers làm được với O(1) bộ nhớ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-arrays-hashing-two-sum-groups.svg",
+      caption: "Two Sum trên [3, 5, 11, 4, 8] với đích 12 tra phần bù trước khi ghi nên tìm ra [3, 4] sau một lượt; Group Anagrams dùng bộ đếm chữ làm key để gom ba nhóm.",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Dạng", "Key của dict"],
     rows: [

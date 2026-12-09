@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách một số thành nhiều phần nhỏ ghi song song, hoặc gom nhiều lượt tăng thành một lần ghi.",
     tradeoff: "Đọc phải cộng nhiều shard hoặc chờ bản tổng hợp; số hiển thị trễ hoặc xấp xỉ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/distributed-counter-shards.svg",
+      caption: "Một lượt like ghi bản ghi có khoá duy nhất, INCR một trong N shard chọn ngẫu nhiên; job định kỳ cộng các shard vào một key tổng để trang chỉ đọc một key.",
+      source: "https://firebase.google.com/docs/firestore/solutions/counters",
+    },
+  ],
   table: {
     head: ["Cách", "Ghi", "Đọc", "Chọn khi"],
     rows: [

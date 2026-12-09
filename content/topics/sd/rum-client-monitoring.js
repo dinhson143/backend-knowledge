@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo ngay trên trình duyệt và app của user, gửi về backend rồi nối với trace của request.",
     tradeoff: "Dữ liệu client nhiều nhiễu theo thiết bị và mạng, và gửi beacon làm tăng lưu lượng cần thu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/rum-client-monitoring-web-vitals.svg",
+      caption: "Web Vitals đi từ trình duyệt: đăng ký một lần, gửi bằng `sendBeacon` khi trang bị ẩn, gộp theo id rồi tính p75 theo route và thiết bị.",
+      source: "https://github.com/GoogleChrome/web-vitals",
+    },
+  ],
   sections: [
     {
       title: "Ba Core Web Vitals",

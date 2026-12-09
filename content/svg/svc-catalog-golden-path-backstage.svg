@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Golden path dựng service payments bằng Backstage: dev chọn template backend service, điền form tên, team sở hữu và system, Software Templates nạp skeleton có sẵn CI, Dockerfile, config, health check rồi điền biến, publish repo lên GitHub, và đăng ký file catalog-info.yaml vào Software Catalog với owner, lifecycle, API</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Dev điền một form. Repo mới có sẵn CI và có mặt trong catalog ngay ngày đầu.</text>
+  <rect class="grp" x="186" y="44" width="300" height="290" rx="12"/>
+  <text class="hl" x="198" y="64">Backstage</text>
+  <rect class="app" x="20" y="90" width="140" height="70" rx="8"/>
+  <text class="hc" x="90" y="121">Dev</text>
+  <text class="sc" x="90" y="140">team-payments</text>
+  <rect class="srv" x="200" y="72" width="272" height="60" rx="8"/>
+  <text class="hc" x="336" y="98">Software Templates</text>
+  <text class="sc" x="336" y="117">template: backend service</text>
+  <rect class="box" x="200" y="156" width="272" height="58" rx="8"/>
+  <text class="hc" x="336" y="181">Skeleton + biến</text>
+  <text class="sc" x="336" y="200">CI, Dockerfile, config, health check</text>
+  <rect class="srv" x="200" y="256" width="272" height="62" rx="8"/>
+  <text class="hc" x="336" y="283">Software Catalog</text>
+  <text class="sc" x="336" y="302">owner, lifecycle, API, phụ thuộc</text>
+  <rect class="box" x="518" y="72" width="222" height="262" rx="8"/>
+  <text class="hc" x="629" y="92">Repo payments</text>
+  <path class="ln" d="M160,110 L198,102" marker-end="url(#a)"/>
+  <circle class="n" cx="178" cy="92" r="9"/><text class="nt" x="178" y="96">1</text>
+  <path class="ln" d="M160,140 L198,140" marker-end="url(#a)"/>
+  <circle class="n" cx="178" cy="152" r="9"/><text class="nt" x="178" y="156">2</text>
+  <path class="ln" d="M336,132 L336,154" marker-end="url(#a)"/>
+  <circle class="n" cx="352" cy="143" r="9"/><text class="nt" x="352" y="147">3</text>
+  <path class="ln" d="M472,185 L516,185" marker-end="url(#a)"/>
+  <circle class="n" cx="494" cy="173" r="9"/><text class="nt" x="494" y="177">4</text>
+  <text class="s" x="494" y="204" text-anchor="middle">publish</text>
+  <path class="ln" d="M516,300 L474,290" marker-end="url(#a)"/>
+  <circle class="n" cx="494" cy="280" r="9"/><text class="nt" x="494" y="284">5</text>
+  <text class="s" x="494" y="316" text-anchor="middle">đăng ký</text>
+  <text class="s" x="20" y="186">form: tên, owner,</text>
+  <text class="s" x="20" y="204">system</text>
+  <text class="s" x="530" y="110">catalog-info.yaml</text>
+  <text class="code" x="530" y="132" xml:space="preserve" style="font-size:10.5px">apiVersion: backstage.io/v1alpha1</text>
+  <text class="code" x="530" y="148" xml:space="preserve" style="font-size:10.5px">kind: Component</text>
+  <text class="code" x="530" y="164" xml:space="preserve" style="font-size:10.5px">metadata:</text>
+  <text class="code" x="530" y="180" xml:space="preserve" style="font-size:10.5px">  name: payments</text>
+  <text class="code" x="530" y="196" xml:space="preserve" style="font-size:10.5px">spec:</text>
+  <text class="code" x="530" y="212" xml:space="preserve" style="font-size:10.5px">  type: service</text>
+  <text class="code" x="530" y="228" xml:space="preserve" style="font-size:10.5px">  lifecycle: production</text>
+  <text class="code" x="530" y="244" xml:space="preserve" style="font-size:10.5px">  owner: team-payments</text>
+  <text class="code" x="530" y="260" xml:space="preserve" style="font-size:10.5px">  providesApis: [payments-api]</text>
+  <line x1="20" y1="352" x2="740" y2="352" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">1</text><text class="lg" x="42" y="376">Chọn template theo loại: backend, website, pipeline.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">2</text><text class="lg" x="42" y="396">Điền form: tên service, team sở hữu, system.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">3</text><text class="lg" x="42" y="416">Nạp skeleton rồi điền biến: CI, Dockerfile, log…</text>
+  <circle class="n" cx="388" cy="372" r="8"/><text class="nt" x="388" y="376">4</text><text class="lg" x="402" y="376">Publish code đã sinh lên GitHub hoặc GitLab.</text>
+  <circle class="n" cx="388" cy="392" r="8"/><text class="nt" x="388" y="396">5</text><text class="lg" x="402" y="396">Đăng ký vào catalog tự động, có owner từ ngày đầu.</text>
+</svg>

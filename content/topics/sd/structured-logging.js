@@ -14,6 +14,13 @@ BK.topic({
     idea: "Định nghĩa mức theo hành động, ghi qua queue, định dạng lười, và chỉ log trường nằm trong allow-list.",
     tradeoff: "Queue đầy thì phải chọn chặn request hay bỏ log; allow-list thì thêm trường mới phải sửa code.",
   },
+  diagrams: [
+    {
+      src: "content/svg/structured-logging-hot-path.svg",
+      caption: "Một câu log trong process: thread request chỉ kiểm mức, lọc theo allow-list và đẩy vào queue; thread riêng ghi JSON, collector xoá phần lọt lưới.",
+      source: "https://docs.python.org/3/howto/logging-cookbook.html",
+    },
+  ],
   table: {
     head: ["Mức", "Nghĩa", "Hành động", "Ở production"],
     rows: [
@@ -40,6 +47,36 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Đường đi của một câu log trong process",
+      flow: true,
+      points: [
+        {
+          t: "**Kiểm mức trước** — mức đang tắt thì dừng, chuỗi chưa được định dạng.",
+          why: "Python hoãn định dạng tới khi chắc chắn ghi, nhưng tham số vẫn được tính trước khi gọi (https://docs.python.org/3/howto/logging.html#optimization). Dùng f-string thì chuỗi đã định dạng xong trước khi logger kịp kiểm mức.",
+        },
+        {
+          t: "**Chỉ trường trong allow-list** vào bản ghi, không truyền cả object.",
+          why: "Truyền cả object thì mọi trường mà `__repr__` có đều vào log, kể cả trường thêm sau này. OpenTelemetry khuyên chỉ thu dữ liệu phục vụ observability (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
+        },
+        {
+          t: "**Thread request đẩy vào queue** rồi trả request, không chờ I/O.",
+          why: "Handler gửi socket, email hay ghi file có thể chặn, nên `QueueHandler` chỉ đặt bản ghi vào queue (https://docs.python.org/3/howto/logging-cookbook.html).",
+        },
+        {
+          t: "**Queue đầy thì bỏ hoặc chặn** — Logback bỏ TRACE, DEBUG, INFO khi đầy 80%, đầy hẳn thì chặn thread gọi.",
+          why: "`AsyncAppender` có queue 256 sự kiện và `neverBlock` mặc định `false` (https://logback.qos.ch/manual/appenders-async-sift.html). Không chọn trước thì mặc định chọn thay: request chậm theo tốc độ ghi log.",
+        },
+        {
+          t: "**Thread riêng chạy handler chậm** và ghi một dòng JSON.",
+          why: "`QueueListener` lấy bản ghi từ queue và gọi handler thật ở thread của nó (https://docs.python.org/3/howto/logging-cookbook.html).",
+        },
+        {
+          t: "**Collector xoá attribute ngoài allow-list** trước khi lưu.",
+          why: "Redaction processor của OpenTelemetry Collector chỉ là lưới cuối: PII đã đi qua mạng và buffer trước khi tới đó (https://opentelemetry.io/docs/security/handling-sensitive-data/).",
+        },
+      ],
+    },
     {
       title: "Chi phí log khi tải cao",
       points: [

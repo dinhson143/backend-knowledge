@@ -17,6 +17,13 @@ BK.topic({
     idea: "Mọi đường dẫn là `Path`, chọn mode theo ý định ghi, và kiểm đường dẫn cuối nằm trong thư mục cho phép.",
     tradeoff: "`Path` vẫn chỉ là chuỗi có phương thức: nó không chặn race giữa lúc kiểm và lúc mở file.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-files-pathlib-safe-path.svg",
+      caption: "safe_path nối tên vào base, resolve() ra đường dẫn thật rồi kiểm is_relative_to(base), nên ../conf/app.toml và /etc/passwd đều bị chặn.",
+      source: "https://docs.python.org/3/library/pathlib.html",
+    },
+  ],
   table: {
     head: ["Mode của `open()`", "File đã có", "File chưa có", "Dùng cho"],
     rows: [
@@ -37,6 +44,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Chặn path traversal",
+      flow: true,
+      points: [
+        {
+          t: "**Nối tên vào base** — `base / name`; tên tuyệt đối như `/etc/passwd` làm mọi đoạn đứng trước bị bỏ.",
+          why: "Docs: nếu đối số của `/` là đường dẫn tuyệt đối thì đường dẫn trước bị bỏ, như `os.path.join` (https://docs.python.org/3/library/pathlib.html#operators). Vì vậy không mở thẳng kết quả nối với tên file từ client.",
+        },
+        {
+          t: "**`resolve()` ra đường dẫn thật** — bỏ `..` và đi theo symlink: `/srv/up/../conf/app.toml` thành `/srv/conf/app.toml`.",
+          why: "Kiểm chuỗi trước bước này thì `..` hay symlink vẫn lọt, vì chuỗi trông như nằm trong `base`. Ví dụ code của bài gọi `(base / name).resolve()` rồi mới kiểm (https://docs.python.org/3/library/pathlib.html).",
+        },
+        {
+          t: "**Kiểm `is_relative_to(base)`** — đường dẫn thật phải còn nằm trong thư mục cho phép.",
+          why: "`base` cũng được `resolve()` trước, để hai bên so cùng dạng. Ví dụ trong bài: `a.png` qua, `../conf/app.toml` và `/etc/passwd` bị chặn.",
+        },
+        {
+          t: "**Ngoài base thì ném lỗi** — `safe_path` ném `ValueError`; trong base mới trả `Path` cho caller mở.",
+          why: "`Path` không chặn race giữa lúc kiểm và lúc mở file: process khác vẫn có thể đổi file ở giữa hai bước. Bước kiểm này chỉ chặn tên file độc hại từ client.",
+        },
+      ],
+    },
     {
       title: "Thao tác hay dùng với `Path`",
       table: {

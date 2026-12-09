@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách ba lớp độc lập: tên (CoreDNS), địa chỉ Service (kube-proxy hoặc eBPF), mạng pod (CNI), rồi debug từng lớp.",
     tradeoff: "Mỗi lớp có nhiều bản thay thế nhau, nên hành vi thật phụ thuộc plugin mà cluster đang chạy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/k8s-networking-request-path.svg",
+      caption: "Bốn bước của một request từ pod tới Service: hỏi CoreDNS, nhận ClusterIP, service proxy trên node gửi chọn pod, mạng pod do CNI chở gói sang node khác.",
+      source: "https://kubernetes.io/docs/concepts/services-networking/",
+    },
+  ],
   sections: [
     {
       title: "Một request từ pod tới Service",

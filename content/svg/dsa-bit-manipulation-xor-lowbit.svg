@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba phép bit trên số cụ thể: XOR cả dãy 4, 1, 2, 1, 2 triệt tiêu từng cặp và còn 4; 12 &amp; 11 xoá bit 1 thấp nhất của 1100 thành 1000; 12 &amp; −12 tách riêng bit 1 thấp nhất 0100</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="384" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Phép bit trên số cụ thể: mỗi ô là một bit, bit 0 ở bên phải</text>
+<rect class="grp" x="20" y="44" width="340" height="262" rx="12"/>
+<text class="hl" x="34" y="66">A. XOR cả dãy <tspan class="m">[4, 1, 2, 1, 2]</tspan></text>
+<text class="s" x="34" y="88">x</text>
+<text class="s" x="110" y="88">acc ^= x</text>
+<text class="s" x="272" y="88">acc</text>
+<text class="t m" x="40" y="113">4</text>
+<rect class="hot" x="110" y="96" width="30" height="24" rx="5"/>
+<text class="ch" x="125" y="112.5">1</text>
+<rect class="fut" x="144" y="96" width="30" height="24" rx="5"/>
+<text class="ch" x="159" y="112.5">0</text>
+<rect class="fut" x="178" y="96" width="30" height="24" rx="5"/>
+<text class="ch" x="193" y="112.5">0</text>
+<text class="t m" x="272" y="113">4</text>
+<text class="t m" x="40" y="143">1</text>
+<rect class="win" x="110" y="126" width="30" height="24" rx="5"/>
+<text class="ch" x="125" y="142.5">1</text>
+<rect class="fut" x="144" y="126" width="30" height="24" rx="5"/>
+<text class="ch" x="159" y="142.5">0</text>
+<rect class="hot" x="178" y="126" width="30" height="24" rx="5"/>
+<text class="ch" x="193" y="142.5">1</text>
+<text class="t m" x="272" y="143">5</text>
+<text class="t m" x="40" y="173">2</text>
+<rect class="win" x="110" y="156" width="30" height="24" rx="5"/>
+<text class="ch" x="125" y="172.5">1</text>
+<rect class="hot" x="144" y="156" width="30" height="24" rx="5"/>
+<text class="ch" x="159" y="172.5">1</text>
+<rect class="win" x="178" y="156" width="30" height="24" rx="5"/>
+<text class="ch" x="193" y="172.5">1</text>
+<text class="t m" x="272" y="173">7</text>
+<text class="t m" x="40" y="203">1</text>
+<rect class="win" x="110" y="186" width="30" height="24" rx="5"/>
+<text class="ch" x="125" y="202.5">1</text>
+<rect class="win" x="144" y="186" width="30" height="24" rx="5"/>
+<text class="ch" x="159" y="202.5">1</text>
+<rect class="hot" x="178" y="186" width="30" height="24" rx="5"/>
+<text class="ch" x="193" y="202.5">0</text>
+<text class="t m" x="272" y="203">6</text>
+<text class="t m" x="40" y="233">2</text>
+<rect class="win" x="110" y="216" width="30" height="24" rx="5"/>
+<text class="ch" x="125" y="232.5">1</text>
+<rect class="hot" x="144" y="216" width="30" height="24" rx="5"/>
+<text class="ch" x="159" y="232.5">0</text>
+<rect class="fut" x="178" y="216" width="30" height="24" rx="5"/>
+<text class="ch" x="193" y="232.5">0</text>
+<text class="t m" x="272" y="233">4</text>
+<text class="s" x="34" y="260">Ô cam: bit bị x lật. Hai số 1 triệt tiêu,</text>
+<text class="s" x="34" y="276">hai số 2 triệt tiêu; còn lại <tspan style="font-weight:650">4</tspan>.</text>
+<rect class="grp" x="376" y="44" width="364" height="262" rx="12"/>
+<text class="hl" x="390" y="66">B. Bit 1 thấp nhất của <tspan class="m">x = 12</tspan></text>
+<text class="t m" x="390" y="96">x = 12</text>
+<rect class="fut" x="500" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="511" y="95.5">0</text>
+<rect class="fut" x="524" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="535" y="95.5">0</text>
+<rect class="fut" x="548" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="559" y="95.5">0</text>
+<rect class="fut" x="572" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="583" y="95.5">0</text>
+<rect class="win" x="596" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="607" y="95.5">1</text>
+<rect class="win" x="620" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="631" y="95.5">1</text>
+<rect class="fut" x="644" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="655" y="95.5">0</text>
+<rect class="fut" x="668" y="80" width="22" height="22" rx="5"/>
+<text class="ch" x="679" y="95.5">0</text>
+<text class="t m" x="390" y="128">x − 1 = 11</text>
+<rect class="fut" x="500" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="511" y="127.5">0</text>
+<rect class="fut" x="524" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="535" y="127.5">0</text>
+<rect class="fut" x="548" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="559" y="127.5">0</text>
+<rect class="fut" x="572" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="583" y="127.5">0</text>
+<rect class="win" x="596" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="607" y="127.5">1</text>
+<rect class="fut" x="620" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="631" y="127.5">0</text>
+<rect class="win" x="644" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="655" y="127.5">1</text>
+<rect class="win" x="668" y="112" width="22" height="22" rx="5"/>
+<text class="ch" x="679" y="127.5">1</text>
+<text class="t m" x="390" y="160">x &amp; (x − 1)</text>
+<rect class="fut" x="500" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="511" y="159.5">0</text>
+<rect class="fut" x="524" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="535" y="159.5">0</text>
+<rect class="fut" x="548" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="559" y="159.5">0</text>
+<rect class="fut" x="572" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="583" y="159.5">0</text>
+<rect class="ok" x="596" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="607" y="159.5">1</text>
+<rect class="fut" x="620" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="631" y="159.5">0</text>
+<rect class="fut" x="644" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="655" y="159.5">0</text>
+<rect class="fut" x="668" y="144" width="22" height="22" rx="5"/>
+<text class="ch" x="679" y="159.5">0</text>
+<text class="t" x="696" y="160">= 8</text>
+<text class="t m" x="390" y="200">−x (bù hai)</text>
+<rect class="win" x="500" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="511" y="199.5">1</text>
+<rect class="win" x="524" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="535" y="199.5">1</text>
+<rect class="win" x="548" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="559" y="199.5">1</text>
+<rect class="win" x="572" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="583" y="199.5">1</text>
+<rect class="fut" x="596" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="607" y="199.5">0</text>
+<rect class="win" x="620" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="631" y="199.5">1</text>
+<rect class="fut" x="644" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="655" y="199.5">0</text>
+<rect class="fut" x="668" y="184" width="22" height="22" rx="5"/>
+<text class="ch" x="679" y="199.5">0</text>
+<text class="t m" x="390" y="232">x &amp; −x</text>
+<rect class="fut" x="500" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="511" y="231.5">0</text>
+<rect class="fut" x="524" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="535" y="231.5">0</text>
+<rect class="fut" x="548" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="559" y="231.5">0</text>
+<rect class="fut" x="572" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="583" y="231.5">0</text>
+<rect class="fut" x="596" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="607" y="231.5">0</text>
+<rect class="ok" x="620" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="631" y="231.5">1</text>
+<rect class="fut" x="644" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="655" y="231.5">0</text>
+<rect class="fut" x="668" y="216" width="22" height="22" rx="5"/>
+<text class="ch" x="679" y="231.5">0</text>
+<text class="t" x="696" y="232">= 4</text>
+<text class="s" x="390" y="256">Trừ 1 lật bit 1 thấp nhất và các bit 0 dưới nó;</text>
+<text class="s" x="390" y="272"><tspan class="m">-x = ~x + 1</tspan> đảo mọi bit phía trên nó.</text>
+<rect class="box" x="20" y="318" width="720" height="52" rx="10"/>
+<text class="t" x="34" y="339">Python không có số bit cố định: <tspan class="m">-12</tspan> có vô hạn bit 1 phía trái, ở đây chỉ vẽ 8 bit thấp.</text>
+<text class="s" x="34" y="357">Bài 32 bit thì mask bằng <tspan class="m">x &amp; 0xFFFFFFFF</tspan>, đổi lại số âm khi kết quả ≥ <tspan class="m">1 &lt;&lt; 31</tspan>.</text>
+</svg>

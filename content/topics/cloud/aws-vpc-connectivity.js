@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn theo bốn câu hỏi: có cần bắc cầu, CIDR có chồng, bao nhiêu VPC, ai được mở kết nối.",
     tradeoff: "Transit Gateway gom quản lý một chỗ nhưng tính phí theo attachment và GB xử lý; PrivateLink hẹp, an toàn nhưng chỉ cho từng service.",
   },
+  diagrams: [
+    {
+      src: "content/svg/aws-vpc-connectivity-three-ways.svg",
+      caption: "Ba cách nối VPC đặt cạnh nhau: peering không bắc cầu, Transit Gateway tách vùng bằng route table, PrivateLink mở một chiều tới một service kể cả khi CIDR chồng nhau.",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/vpc-peering.html",
+    },
+  ],
   sections: [
     {
       title: "So sánh theo tiêu chí",

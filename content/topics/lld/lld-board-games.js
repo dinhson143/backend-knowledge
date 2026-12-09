@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tách thứ hay đổi ra khỏi vòng lượt: luật thắng thành bộ đếm, ngẫu nhiên thành object `Dice` truyền vào.",
     tradeoff: "Thêm một class và một tham số constructor cho đề nhỏ; đổi lại test lặp lại được và đổi luật không sửa vòng lượt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-board-games-two-rules.svg",
+      caption: "Tic-tac-toe xét thắng bằng bộ đếm hàng, cột, chéo nên X thắng ngay khi bộ đếm chéo lên 3; Snake & Ladder tra map `jumps` sau mỗi lần tung với xúc xắc giả nên chín lượt lặp lại được.",
+      source: "https://docs.python.org/3/library/random.html",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",

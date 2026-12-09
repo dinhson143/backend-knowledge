@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi hạ tầng thành code trong Git, mọi thay đổi đi qua plan được review rồi mới apply.",
     tradeoff: "State thành tài sản quan trọng phải khoá, mã hoá và backup; sửa tay ngoài Terraform tạo drift.",
   },
+  diagrams: [
+    {
+      src: "content/svg/iac-terraform-plan-apply.svg",
+      caption: "Vòng plan rồi apply: CI kiểm tĩnh, plan khoá state và đọc object thật, người duyệt đọc plan, apply chạy đúng file plan đó.",
+      source: "https://developer.hashicorp.com/terraform/cli/commands/plan",
+    },
+  ],
   sections: [
     {
       title: "Vòng plan rồi apply",

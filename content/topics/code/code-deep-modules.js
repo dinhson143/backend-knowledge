@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom việc vào module làm trọn một khái niệm, để người gọi biết ít mà dùng được nhiều.",
     tradeoff: "Module sâu to hơn và khó tách khi cần; cắt quá ít thì class phình và gánh nhiều lý do thay đổi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-deep-modules-deep-vs-shallow.svg",
+      caption: "Module sâu như file I/O của Unix có giao diện năm lời gọi mà giấu cả hệ thống file, còn hàm một dòng bọc lời gọi khác có giao diện rộng ngang phần việc nên không giấu gì.",
+      source: "https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=bookReview",
+    },
+  ],
   table: {
     head: ["Triệu chứng phức tạp", "Biểu hiện"],
     rows: [

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Upcasting lúc đọc: event OrderPlaced revision 1 nằm nguyên trong event store; khi đọc, upcaster 1 lên 2 thêm currency mặc định, upcaster 2 lên 3 đổi tên total thành amount, rồi deserialize sang class mới nhất và handler xử lý như event mới; event store không bị ghi lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="264" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Event OrderPlaced rev 1 lưu từ năm trước. Code hiện tại chỉ có class rev 3.</text>
+  <rect class="box" x="20" y="52" width="132" height="56" rx="8"/>
+  <text class="hc" x="86" y="76">Event store</text>
+  <text class="sc" x="86" y="95">rev 1, không sửa</text>
+  <rect class="srv" x="180" y="52" width="138" height="56" rx="8"/>
+  <text class="hc" x="249" y="76">Upcaster 1→2</text>
+  <text class="sc" x="249" y="95">thêm currency</text>
+  <rect class="srv" x="346" y="52" width="138" height="56" rx="8"/>
+  <text class="hc" x="415" y="76">Upcaster 2→3</text>
+  <text class="sc" x="415" y="95">đổi tên total</text>
+  <rect class="app" x="512" y="52" width="108" height="56" rx="8"/>
+  <text class="hc" x="566" y="76">Class rev 3</text>
+  <text class="sc" x="566" y="95">deserialize</text>
+  <rect class="app" x="646" y="52" width="94" height="56" rx="8"/>
+  <text class="hc" x="693" y="76">Handler</text>
+  <text class="sc" x="693" y="95">projection</text>
+  <path class="ln" d="M152,80 L178,80" marker-end="url(#a)"/>
+  <circle class="n" cx="165" cy="64" r="9"/><text class="nt" x="165" y="68">1</text>
+  <path class="ln" d="M318,80 L344,80" marker-end="url(#a)"/>
+  <circle class="n" cx="331" cy="64" r="9"/><text class="nt" x="331" y="68">2</text>
+  <path class="ln" d="M484,80 L510,80" marker-end="url(#a)"/>
+  <circle class="n" cx="497" cy="64" r="9"/><text class="nt" x="497" y="68">3</text>
+  <path class="ln" d="M620,80 L644,80" marker-end="url(#a)"/>
+  <circle class="n" cx="632" cy="64" r="9"/><text class="nt" x="632" y="68">4</text>
+  <text class="codec" x="86" y="134">{"total":100}</text>
+  <text class="codec" x="249" y="134">{"total":100,</text>
+  <text class="codec" x="249" y="152">"currency":"VND"}</text>
+  <text class="codec" x="415" y="134">{"amount":100,</text>
+  <text class="codec" x="415" y="152">"currency":"VND"}</text>
+  <text class="sc" x="566" y="134">một class duy nhất</text>
+  <text class="sc" x="693" y="134">không biết rev</text>
+  <text class="s" x="20" y="186">Upcaster thuần: không đọc DB, không gọi service. Thêm rev 4 chỉ cần viết thêm một upcaster 3→4.</text>
+  <line x1="20" y1="200" x2="740" y2="200" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="220" r="8"/><text class="nt" x="28" y="224">1</text><text class="lg" x="42" y="224">Đọc bytes kèm type và revision trong envelope.</text>
+  <circle class="n" cx="28" cy="240" r="8"/><text class="nt" x="28" y="244">2</text><text class="lg" x="42" y="244">Chạy chuỗi upcaster, mỗi cái chỉ biết hai bản liền nhau.</text>
+  <circle class="n" cx="388" cy="220" r="8"/><text class="nt" x="388" y="224">3</text><text class="lg" x="402" y="224">Deserialize dạng trung gian sang class mới nhất.</text>
+  <circle class="n" cx="388" cy="240" r="8"/><text class="nt" x="388" y="244">4</text><text class="lg" x="402" y="244">Handler xử lý như event mới, không if version.</text>
+</svg>

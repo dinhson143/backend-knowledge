@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mọi hop phải đồng ý một độ dài duy nhất; request có framing mơ hồ thì trả 400 và đóng kết nối.",
     tradeoff: "Từ chối chặt tay có thể chặn client cũ gửi header lệch chuẩn nhưng vô hại.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-request-smuggling-cl-te.svg",
+      caption: "Front-end cắt luồng byte theo `Content-Length`, back-end cắt theo chunked, nên `GET /admin` giấu trong body thành đầu request của người dùng kế tiếp.",
+      source: "https://portswigger.net/web-security/request-smuggling",
+    },
+  ],
   table: {
     head: ["Biến thể", "Front-end đọc theo", "Back-end đọc theo"],
     rows: [

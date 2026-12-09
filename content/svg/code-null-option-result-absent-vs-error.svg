@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Rỗng khác lỗi: tra user theo id có ba kết quả, tìm thấy, không tồn tại và DB timeout; trả None cho mọi trường hợp làm caller trả 404 cả khi DB sập, còn tách Option cho vắng và Result hoặc exception cho hỏng thì caller trả đúng 200, 404, 503; phần dưới cho thấy kiểu str | None buộc kiểm is not None trước khi gọi upper</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .hd { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .cell { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .h { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Rỗng khác lỗi: tra user theo id có ba kết quả, kiểu trả về phải phân biệt được cả ba.</text>
+
+  <!-- Header -->
+  <rect class="hd" x="192" y="40" width="176" height="34" rx="6"/>
+  <text class="h" x="204" y="62">user 1 có trong DB</text>
+  <rect class="hd" x="378" y="40" width="176" height="34" rx="6"/>
+  <text class="h" x="390" y="62">user 3 không tồn tại</text>
+  <rect class="hd" x="564" y="40" width="176" height="34" rx="6"/>
+  <text class="h" x="576" y="62">DB timeout</text>
+
+  <!-- Hàng A -->
+  <rect class="grp" x="20" y="84" width="162" height="72" rx="8"/>
+  <text class="h" x="32" y="106">Trả None cho</text>
+  <text class="h" x="32" y="124">mọi trường hợp</text>
+  <text class="code" x="32" y="144">-&gt; str | None</text>
+  <rect class="ok" x="192" y="84" width="176" height="72" rx="6"/>
+  <text class="code" x="204" y="110">"an"</text>
+  <text class="sc" x="204" y="134">caller trả 200</text>
+  <rect class="ok" x="378" y="84" width="176" height="72" rx="6"/>
+  <text class="code" x="390" y="110">None</text>
+  <text class="sc" x="390" y="134">caller trả 404</text>
+  <rect class="bad" x="564" y="84" width="176" height="72" rx="6"/>
+  <text class="code" x="576" y="110">None</text>
+  <text class="sc" x="576" y="130">caller trả 404, sai:</text>
+  <text class="sc" x="576" y="146">lỗi tạm thời phải là 503</text>
+
+  <!-- Hàng B -->
+  <rect class="grp" x="20" y="166" width="162" height="72" rx="8"/>
+  <text class="h" x="32" y="188">Option cho vắng,</text>
+  <text class="h" x="32" y="206">Result cho hỏng</text>
+  <text class="sc" x="32" y="226">hoặc exception</text>
+  <rect class="ok" x="192" y="166" width="176" height="72" rx="6"/>
+  <text class="code" x="204" y="192">Ok(Some("an"))</text>
+  <text class="sc" x="204" y="216">caller trả 200</text>
+  <rect class="ok" x="378" y="166" width="176" height="72" rx="6"/>
+  <text class="code" x="390" y="192">Ok(None)</text>
+  <text class="sc" x="390" y="216">caller trả 404</text>
+  <rect class="ok" x="564" y="166" width="176" height="72" rx="6"/>
+  <text class="code" x="576" y="192">Err(Timeout)</text>
+  <text class="sc" x="576" y="216">caller trả 503, có lý do</text>
+
+  <!-- Thu hẹp kiểu -->
+  <text class="hl" x="20" y="272">Kiểu có None buộc kiểm trước khi dùng</text>
+  <rect class="cell" x="20" y="282" width="200" height="48" rx="8"/>
+  <text class="code" x="32" y="302">name = find_user(3)</text>
+  <text class="code" x="32" y="320">name: str | None</text>
+  <path class="ln" d="M220,306 L252,306" marker-end="url(#a)"/>
+  <rect class="cell" x="254" y="282" width="180" height="48" rx="8"/>
+  <text class="code" x="266" y="310">name is not None?</text>
+  <path class="ln" d="M434,296 L470,286" marker-end="url(#a)"/>
+  <path class="ln" d="M434,318 L470,334" marker-end="url(#a)"/>
+  <rect class="ok" x="472" y="264" width="268" height="40" rx="8"/>
+  <text class="code" x="484" y="282">có: name là str</text>
+  <text class="code" x="484" y="297">name.upper() an toàn</text>
+  <rect class="ok" x="472" y="314" width="268" height="40" rx="8"/>
+  <text class="code" x="484" y="338">không: dùng "guest"</text>
+
+  <rect class="bad" x="20" y="368" width="720" height="66" rx="10"/>
+  <text class="lg" x="34" y="390">Bỏ bước kiểm: mypy báo lỗi ở .upper(); chạy thật thì nổ AttributeError vì None không có .upper().</text>
+  <text class="lg" x="34" y="410">Rust, Kotlin bắt ngay lúc compile; lối thoát như unwrap(), !!, ! là chỗ compiler không bảo vệ nữa.</text>
+</svg>

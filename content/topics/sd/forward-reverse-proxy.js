@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi proxy đại diện cho ai: cho client là forward, cho server là reverse, rồi mới hỏi nó làm việc gì.",
     tradeoff: "Mỗi proxy thêm một hop, che IP thật của bên kia và phải được tin khi chuyển tiếp header.",
   },
+  diagrams: [
+    {
+      src: "content/svg/forward-reverse-proxy-flow.svg",
+      caption: "Request HTTPS từ mạng công ty đi qua forward proxy (che IP client) rồi tới reverse proxy nginx, nơi năm bước đánh số xử lý trước khi tới một instance api.",
+      source: "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+    },
+  ],
   table: {
     head: ["Thành phần", "Đại diện cho", "Việc chính"],
     rows: [

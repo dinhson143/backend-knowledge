@@ -14,6 +14,18 @@ BK.topic({
     idea: "Version nằm trong mỗi event, lớp đọc nâng event cũ lên bản mới, dữ liệu cá nhân mã hoá theo key xoá được.",
     tradeoff: "Chuỗi upcaster dài dần theo năm, và mọi lần đọc đều phải giải mã cùng quản lý key.",
   },
+  diagrams: [
+    {
+      src: "content/svg/event-versioning-upcasting.svg",
+      caption: "Upcasting lúc đọc: event rev 1 nằm nguyên trong store, chuỗi upcaster nâng nó lên rev 3 trước khi deserialize và tới handler.",
+      source: "https://docs.axoniq.io/axon-framework-reference/4.11/events/event-versioning/",
+    },
+    {
+      src: "content/svg/event-versioning-crypto-shredding.svg",
+      caption: "Crypto-shredding: PII mã hoá bằng key riêng của từng người; dọn bản sao ở read side trước, xoá key sau, reader hiện giá trị thay thế.",
+      source: "https://doc.akka.io/libraries/akka-enhancements/1.1/gdpr/shredding.html",
+    },
+  ],
   sections: [
     {
       title: "Envelope: vỏ bọc quanh event",

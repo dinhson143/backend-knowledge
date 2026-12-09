@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trái: đọc kết quả cProfile của handler: cumtime của handler gồm cả hàm con, dedupe có cả cumtime và tottime gần bằng tổng vì phép x not in seen trên list là bytecode trong thân dedupe, sorted gần 0. Phải: chọn công cụ theo câu hỏi: timeit, cProfile, profiling.sampling, perf với python -X perf, tracemalloc.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="390" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Đo trước khi sửa: đọc cumtime để tìm nhánh tốn, tottime để tìm hàm tự tốn.</text>
+
+  <!-- pstats -->
+  <rect class="grp" x="16" y="42" width="372" height="270" rx="12"/>
+  <text class="hl" x="30" y="62">pstats của handler() (sắp theo cumulative)</text>
+  <text class="s" x="30" y="86">thanh: tỉ lệ minh hoạ</text>
+  <text class="s" x="168" y="86">cumtime</text>
+  <text class="s" x="280" y="86">tottime</text>
+
+  <text class="code" x="30" y="112">handler()</text>
+  <rect x="168" y="100" width="100" height="16" rx="3" fill="#93b4f5"/>
+  <rect x="280" y="100" width="4" height="16" rx="2" fill="#93b4f5"/>
+
+  <text class="code" x="44" y="142">dedupe()</text>
+  <rect x="168" y="130" width="96" height="16" rx="3" fill="#e5484d"/>
+  <rect x="280" y="130" width="94" height="16" rx="3" fill="#e5484d"/>
+
+  <text class="code" x="44" y="172">sorted()</text>
+  <rect x="168" y="160" width="3" height="16" rx="1" fill="#93b4f5"/>
+  <rect x="280" y="160" width="3" height="16" rx="1" fill="#93b4f5"/>
+
+  <rect class="bad" x="30" y="192" width="344" height="106" rx="8"/>
+  <text class="lg" x="42" y="212">dedupe chiếm gần hết thời gian (đo: 0,13–0,21 s).</text>
+  <text class="code" x="42" y="234">if x not in seen:   # seen là list</text>
+  <text class="lg" x="42" y="256">Phép in là bytecode, không phải lời gọi hàm,</text>
+  <text class="lg" x="42" y="274">nên không có dòng riêng: nó nằm trong tottime</text>
+  <text class="lg" x="42" y="292">của dedupe. Sửa: seen là set, O(n²) thành O(n).</text>
+
+  <!-- Công cụ -->
+  <rect class="grp" x="404" y="42" width="340" height="270" rx="12"/>
+  <text class="hl" x="418" y="62">Câu hỏi → công cụ</text>
+  <text class="lg" x="418" y="88">Đoạn nhỏ nào nhanh hơn?</text>
+  <text class="code" x="600" y="88">timeit</text>
+  <text class="s" x="418" y="104">lấy min; list 57–98 µs, set 0,02–0,03 µs</text>
+  <text class="lg" x="418" y="132">Hàm nào ăn thời gian?</text>
+  <text class="code" x="600" y="132">cProfile, pstats</text>
+  <text class="s" x="418" y="148">deterministic: theo dõi mọi lời gọi</text>
+  <text class="lg" x="418" y="176">Process production chậm?</text>
+  <text class="code" x="600" y="176">profiling.sampling</text>
+  <text class="s" x="418" y="192">3.15, lấy mẫu định kỳ, overhead thấp</text>
+  <text class="lg" x="418" y="220">Thời gian trong C, kernel?</text>
+  <text class="code" x="600" y="220">python -X perf</text>
+  <text class="s" x="418" y="236">chạy dưới perf; từ 3.12, perf chỉ trên Linux</text>
+  <text class="lg" x="418" y="264">Bộ nhớ tăng ở dòng nào?</text>
+  <text class="code" x="600" y="264">tracemalloc</text>
+  <text class="s" x="418" y="280">so hai snapshot theo lineno</text>
+
+  <rect x="16" y="324" width="728" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="30" y="346">Tracing profiler làm chậm code đang đo và có thể tắt tối ưu của interpreter (PEP 659);</text>
+  <text class="t" x="30" y="366">sampling profiler không chèn code vào từng lời gọi nên nhẹ hơn, nhưng chỉ cho tỉ lệ tương đối.</text>
+
+</svg>

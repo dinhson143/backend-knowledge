@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn backend theo tín hiệu tải thật (số request đang chạy) và chia theo request thay vì theo kết nối.",
     tradeoff: "Thuật toán đọc tải phải biết trạng thái backend; backend lỗi nhanh trông như đang rảnh và hút thêm traffic.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lb-algorithms-rr-vs-p2c.svg",
+      caption: "Cùng trạng thái tải, round robin gửi request kế tiếp vào backend đang kẹt vì tới lượt, còn P2C bốc hai backend và chọn cái ít request đang chạy hơn.",
+      source: "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers",
+    },
+  ],
   table: {
     head: ["Thuật toán", "Chọn backend theo", "Hợp khi", "Hỏng khi"],
     rows: [
@@ -44,6 +51,24 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "P2C chọn backend thế nào",
+      flow: true,
+      points: [
+        {
+          t: "**Bốc ngẫu nhiên 2 backend** trong số backend đang khoẻ.",
+          why: "Envoy dùng P2C cho least request khi trọng số bằng nhau, `choice_count` mặc định 2 (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Bốc ngẫu nhiên nên nhiều LB chạy độc lập hiếm khi bốc trùng cùng một cặp.",
+        },
+        {
+          t: "**So số request đang chạy** của hai backend đó.",
+          why: "Request báo cáo 5 giây giữ chỗ lâu nên backend kẹt nó có nhiều request đang chạy hơn. Round robin chỉ đếm lượt nên không thấy điều này.",
+        },
+        {
+          t: "**Gửi request vào backend ít hơn**, không quét cả N backend.",
+          why: "Nếu mọi LB cùng quét hết rồi chọn backend rảnh nhất, chúng cùng lao vào một host (herding); P2C tránh được mà vẫn gần tốt bằng quét cả N (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers).",
+        },
+      ],
+    },
     {
       title: "Kết nối dài: L4 chia kết nối, L7 chia request",
       points: [

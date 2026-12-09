@@ -17,6 +17,13 @@ BK.topic({
     idea: "Tạo một client lúc app khởi động, đóng lúc tắt, mọi handler dùng chung pool đó.",
     tradeoff: "Client dùng chung cần cấu hình timeout và limits cẩn thận vì mọi lời gọi tranh cùng pool.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-http-client-timeouts.svg",
+      caption: "Một lời gọi đi qua pool, connect, write và đọc từng chunk, mỗi chỗ một loại timeout; 4xx, 5xx phải tự gọi raise_for_status.",
+      source: "https://www.python-httpx.org/advanced/timeouts/",
+    },
+  ],
   table: {
     head: ["Timeout", "Chờ việc gì", "Hết giờ ném"],
     rows: [
@@ -59,6 +66,37 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một lời gọi đi qua pool và bốn loại timeout",
+      intro: "Sáu bước theo các số trên sơ đồ; mỗi chỗ chờ có một loại timeout riêng.",
+      flow: true,
+      points: [
+        {
+          t: "**Xin connection từ pool** — đủ `max_connections` đang bận thì chờ; quá hạn `pool` thì `PoolTimeout`.",
+          why: "Pool mặc định tối đa 100 connection (https://www.python-httpx.org/advanced/resource-limits/); `PoolTimeout` báo hiệu gọi đồng thời nhiều hơn pool chịu được.",
+        },
+        {
+          t: "**Mở connection nếu cần** — không có connection keep-alive thì mở TCP, TLS; quá hạn `connect` thì `ConnectTimeout`.",
+          why: "`AsyncHTTPTransport(retries=...)` chỉ thử lại lỗi ở bước này như `ConnectError`, `ConnectTimeout` (https://www.python-httpx.org/advanced/transports/).",
+        },
+        {
+          t: "**Gửi request** — mỗi chunk gửi đi bị giới hạn bởi `write` timeout.",
+          why: "Timeout mặc định 5 giây cho mỗi loại; `httpx.Timeout(2.0, read=0.2)` đặt chung và riêng từng loại (https://www.python-httpx.org/advanced/timeouts/).",
+        },
+        {
+          t: "**Đọc response từng chunk** — `read` timeout tính cho từng chunk, không cho cả body.",
+          why: "Server nhỏ giọt từng chunk thì request kéo dài mãi mà không lần nào quá `read`; cần hạn tổng thì bọc bằng `asyncio.timeout()` (https://www.python-httpx.org/advanced/timeouts/).",
+        },
+        {
+          t: "**Trả connection về pool** — sau khi body đã đọc xong; pool giữ tối đa 20 connection keep-alive, rảnh quá 5 giây thì đóng.",
+          why: "Dùng lại connection là lý do tạo một client cho cả app (https://www.python-httpx.org/advanced/resource-limits/). Suy luận: request không stream như `client.get()` đọc hết body trước khi trả response nên connection rảnh ngay. Stream tự mở mà không `aclose()` thì connection không về pool.",
+        },
+        {
+          t: "**Kiểm status** — gọi `raise_for_status()`; httpx không tự ném lỗi với 4xx, 5xx.",
+          why: "Response 404 hay 503 trả về bình thường cho tới khi gọi `raise_for_status()`, lúc đó mới có `HTTPStatusError` (https://www.python-httpx.org/quickstart/).",
+        },
+      ],
+    },
     {
       title: "Một client, ba lỗi hay gặp: 503, read timeout, pool đầy",
       code: {

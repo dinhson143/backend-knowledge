@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Refresh-ahead cho một key với TTL 60 giây và factor 0,5: đọc trước giây 30 trả bản trong cache; đọc trong cửa sổ 30 tới 60 giây trả bản cũ ngay và nạp lại ở nền; nạp xong ghi đè; không ai đọc thì key hết hạn và lần đọc sau phải nạp đồng bộ. Bên dưới: làm nóng cụm mới bằng cách chép từ cụm cũ rồi tăng traffic dần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Refresh-ahead, ví dụ Oracle Coherence: TTL 60 giây, refresh-ahead factor 0,5.</text>
+  <rect x="60" y="104" width="213.33333333333331" height="32" fill="#e4f5ef"/>
+  <rect x="273.3333333333333" y="104" width="213.33333333333331" height="32" fill="#fff7e6"/>
+  <rect x="486.66666666666663" y="104" width="213.33333333333337" height="32" fill="#fdecea"/>
+  <text class="c" x="166.66666666666666" y="125">còn mới: trả luôn</text>
+  <text class="c" x="380" y="125">cửa sổ refresh</text>
+  <text class="c" x="593.3333333333334" y="125">đã hết hạn</text>
+  <path class="axis" d="M60,98 L60,142"/>
+  <text class="axe" x="60" y="158">0 s</text>
+  <path class="axis" d="M273.3333333333333,98 L273.3333333333333,142"/>
+  <text class="axe" x="273.3333333333333" y="158">30 s</text>
+  <path class="axis" d="M486.66666666666663,98 L486.66666666666663,142"/>
+  <text class="axe" x="486.66666666666663" y="158">60 s</text>
+  <path class="axis" d="M700,98 L700,142"/>
+  <text class="axe" x="700" y="158">90 s</text>
+  <path class="ln" d="M131.11111111111111,62 L131.11111111111111,102" marker-end="url(#a)"/>
+  <circle class="n" cx="131.11111111111111" cy="52" r="9"/><text class="nt" x="131.11111111111111" y="56">1</text>
+  <text class="lg" x="145.11111111111111" y="56">đọc: hit</text>
+  <path class="ln" d="M358.6666666666667,62 L358.6666666666667,102" marker-end="url(#a)"/>
+  <circle class="n" cx="358.6666666666667" cy="52" r="9"/><text class="nt" x="358.6666666666667" y="56">2</text>
+  <text class="lg" x="372.6666666666667" y="56">đọc: trả bản cũ ngay</text>
+  <path class="ln" d="M593.3333333333334,62 L593.3333333333334,102" marker-end="url(#a)"/>
+  <circle class="n" cx="593.3333333333334" cy="52" r="9"/><text class="nt" x="593.3333333333334" y="56">4</text>
+  <text class="lg" x="607.3333333333334" y="56">đọc: miss, nạp đồng bộ</text>
+  <path class="ln dash" d="M358.6666666666667,138 L358.6666666666667,180 L415.55555555555554,180" marker-end="url(#a)"/>
+  <circle class="n" cx="387.1111111111111" cy="194" r="9"/><text class="nt" x="387.1111111111111" y="198">3</text>
+  <text class="lg" x="421.55555555555554" y="184">nạp nền xong: ghi đè bản trong cache</text>
+  <text class="s" x="20" y="222">Bước 4 chỉ xảy ra khi không ai đọc trong cửa sổ: refresh-ahead chạy theo lượt đọc, không có timer quét key.</text>
+  <rect class="grp" x="20" y="236" width="720" height="92" rx="10"/>
+  <text class="hl" x="32" y="256">Làm nóng trước khi nhận traffic</text>
+  <rect class="srv" x="32" y="268" width="150" height="48" rx="8"/>
+  <text class="hc" x="107" y="289">Cụm cache cũ</text>
+  <text class="sc" x="107" y="306">đang chạy</text>
+  <rect class="box" x="222" y="268" width="150" height="48" rx="8"/>
+  <text class="hc" x="297" y="289">Dump ra file</text>
+  <text class="sc" x="297" y="306">cachemover → S3</text>
+  <rect class="srv" x="412" y="268" width="150" height="48" rx="8"/>
+  <text class="hc" x="487" y="289">Cụm cache mới</text>
+  <text class="sc" x="487" y="306">nạp trước</text>
+  <rect class="app" x="602" y="268" width="126" height="48" rx="8"/>
+  <text class="hc" x="665" y="289">Slow start</text>
+  <text class="sc" x="665" y="306">traffic tăng dần</text>
+  <path class="ln" d="M182,292 L220,292" marker-end="url(#a)"/>
+  <path class="ln" d="M372,292 L410,292" marker-end="url(#a)"/>
+  <path class="ln" d="M562,292 L600,292" marker-end="url(#a)"/>
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
+  <text class="lg" x="42" y="366">Đọc trước nửa TTL: trả bản trong cache.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">2</text>
+  <text class="lg" x="42" y="386">Đọc trong cửa sổ cuối: trả bản cũ, lên lịch nạp nền.</text>
+  <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">3</text>
+  <text class="lg" x="402" y="366">Nạp xong thì ghi đè; nạp lỗi thì giữ bản cũ.</text>
+  <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">4</text>
+  <text class="lg" x="402" y="386">Không ai đọc: key hết hạn, lần sau nạp đồng bộ.</text>
+</svg>

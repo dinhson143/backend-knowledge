@@ -14,6 +14,13 @@ BK.topic({
     idea: "Connector cấu hình bằng JSON lo việc chép, registry chặn schema phá tương thích ngay lúc đăng ký.",
     tradeoff: "Thêm một cluster Connect và một registry phải vận hành, và mọi client phụ thuộc registry để đọc schema.",
   },
+  diagrams: [
+    {
+      src: "content/svg/kafka-connect-schema-registry-flow.svg",
+      caption: "Debezium task chép thay đổi từ Postgres vào Kafka qua SMT và AvroConverter; converter hai đầu dùng Schema Registry để kiểm tương thích và giải mã theo schema ID, khớp bốn bước của mục Schema Registry.",
+      source: "https://kafka.apache.org/44/kafka-connect/user-guide/",
+    },
+  ],
   sections: [
     {
       title: "Thành phần của Kafka Connect",

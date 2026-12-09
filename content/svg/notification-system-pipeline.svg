@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của một thông báo: Order service gửi event kèm khoá dedup order_shipped:user42:order9; notification service dedup theo khoá, kiểm tuỳ chọn kênh và khung giờ yên lặng, dựng nội dung từ template; đẩy vào queue riêng theo kênh và mức ưu tiên (push khẩn cho OTP, push tương tác, hàng loạt, email); worker gọi APNs, FCM, email, SMS, retry có backoff và ghi trạng thái từng tin</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="506" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">OTP không chờ sau 10 triệu tin khuyến mãi: queue riêng theo kênh và mức ưu tiên.</text>
+  <rect class="grp" x="156" y="44" width="192" height="300" rx="12"/>
+  <text class="hl" x="168" y="64">Notification service</text>
+  <rect class="app" x="20" y="76" width="118" height="60" rx="8"/>
+  <text class="hc" x="79" y="102">Order service</text>
+  <text class="sc" x="79" y="120">event + khoá</text>
+  <rect class="srv" x="168" y="76" width="168" height="66" rx="8"/>
+  <text class="hc" x="252" y="97">Dedup</text>
+  <text class="sc" x="252" y="115">order_shipped:</text>
+  <text class="sc" x="252" y="131">user42:order9</text>
+  <rect class="srv" x="168" y="166" width="168" height="66" rx="8"/>
+  <text class="hc" x="252" y="195">Tuỳ chọn</text>
+  <text class="sc" x="252" y="213">kênh bật? giờ yên lặng?</text>
+  <rect class="srv" x="168" y="256" width="168" height="66" rx="8"/>
+  <text class="hc" x="252" y="285">Template</text>
+  <text class="sc" x="252" y="303">theo ngôn ngữ, kênh</text>
+  <rect class="bad" x="384" y="50" width="170" height="60" rx="8"/>
+  <text class="hc" x="469" y="76">push khẩn: OTP</text>
+  <text class="sc" x="469" y="94">TTL ngắn, worker riêng</text>
+  <rect class="box" x="384" y="122" width="170" height="60" rx="8"/>
+  <text class="hc" x="469" y="148">push tương tác</text>
+  <text class="sc" x="469" y="166">gộp tin cùng loại</text>
+  <rect class="box" x="384" y="194" width="170" height="60" rx="8"/>
+  <text class="hc" x="469" y="220">hàng loạt</text>
+  <text class="sc" x="469" y="238">dàn đều, ưu tiên thấp</text>
+  <rect class="box" x="384" y="266" width="170" height="60" rx="8"/>
+  <text class="hc" x="469" y="292">email</text>
+  <text class="sc" x="469" y="310">queue riêng kênh</text>
+  <rect class="app" x="590" y="50" width="150" height="276" rx="8"/>
+  <text class="hc" x="665" y="144">Worker</text>
+  <text class="sc" x="665" y="162">gọi APNs · FCM</text>
+  <text class="sc" x="665" y="178">email · SMS</text>
+  <text class="sc" x="665" y="194"></text>
+  <text class="sc" x="665" y="210">retry có backoff</text>
+  <text class="sc" x="665" y="226">token UNREGISTERED</text>
+  <text class="sc" x="665" y="242">thì xoá</text>
+  <rect class="box" x="590" y="350" width="150" height="58" rx="8"/>
+  <text class="hc" x="665" y="367">Trạng thái tin</text>
+  <text class="sc" x="665" y="385">queued · sent ·</text>
+  <text class="sc" x="665" y="401">delivered · failed</text>
+  <path class="ln" d="M138,106 L166,106" marker-end="url(#a)"/>
+  <circle class="n" cx="153" cy="92" r="9"/>
+  <text class="nt" x="153" y="96">1</text>
+  <path class="ln" d="M252,142 L252,164" marker-end="url(#a)"/>
+  <path class="ln" d="M252,232 L252,254" marker-end="url(#a)"/>
+  <path class="ln" d="M336,290 L364,290"/>
+  <path class="ln" d="M364,80 L364,296"/>
+  <path class="ln" d="M364,80 L382,80" marker-end="url(#a)"/>
+  <path class="ln" d="M364,152 L382,152" marker-end="url(#a)"/>
+  <path class="ln" d="M364,224 L382,224" marker-end="url(#a)"/>
+  <path class="ln" d="M364,296 L382,296" marker-end="url(#a)"/>
+  <path class="ln" d="M554,80 L588,80" marker-end="url(#a)"/>
+  <circle class="n" cx="572" cy="66" r="9"/>
+  <text class="nt" x="572" y="70">6</text>
+  <path class="ln" d="M554,152 L588,152" marker-end="url(#a)"/>
+  <path class="ln" d="M554,224 L588,224" marker-end="url(#a)"/>
+  <path class="ln" d="M554,296 L588,296" marker-end="url(#a)"/>
+  <path class="ln" d="M665,326 L665,348" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="92" r="9"/>
+  <text class="nt" x="184" y="96">2</text>
+  <circle class="n" cx="184" cy="182" r="9"/>
+  <text class="nt" x="184" y="186">3</text>
+  <circle class="n" cx="184" cy="272" r="9"/>
+  <text class="nt" x="184" y="276">4</text>
+  <circle class="n" cx="364" cy="330" r="9"/><text class="nt" x="364" y="334">5</text>
+  <line x1="20" y1="428" x2="740" y2="428" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="448" r="8"/>
+  <text class="nt" x="28" y="452">1</text>
+  <text class="lg" x="42" y="452">Nhận event kèm khoá dedup, qua outbox.</text>
+  <circle class="n" cx="28" cy="468" r="8"/>
+  <text class="nt" x="28" y="472">2</text>
+  <text class="lg" x="42" y="472">Dedup theo khoá trong cửa sổ thời gian.</text>
+  <circle class="n" cx="28" cy="488" r="8"/>
+  <text class="nt" x="28" y="492">3</text>
+  <text class="lg" x="42" y="492">Kiểm tuỳ chọn: kênh, giờ yên lặng, huỷ nhận.</text>
+  <circle class="n" cx="388" cy="448" r="8"/>
+  <text class="nt" x="388" y="452">4</text>
+  <text class="lg" x="402" y="452">Dựng nội dung từ template theo ngôn ngữ, kênh.</text>
+  <circle class="n" cx="388" cy="468" r="8"/>
+  <text class="nt" x="388" y="472">5</text>
+  <text class="lg" x="402" y="472">Đẩy vào queue theo kênh và mức ưu tiên.</text>
+  <circle class="n" cx="388" cy="488" r="8"/>
+  <text class="nt" x="388" y="492">6</text>
+  <text class="lg" x="402" y="492">Worker gọi nhà cung cấp, ghi trạng thái, retry.</text>
+</svg>

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tính sẵn timeline lúc đăng bài, chỉ kéo bài lúc đọc với số ít tài khoản có quá nhiều follower.",
     tradeoff: "Ghi khuếch đại theo số follower, timeline trễ một nhịp, và đọc phải merge hai nguồn.",
   },
+  diagrams: [
+    {
+      src: "content/svg/fan-out-timeline-hybrid.svg",
+      caption: "Bài của tác giả thường được push id vào timeline từng follower lúc đăng; bài của tài khoản lớn được kéo lúc đọc rồi merge theo thời gian và hydrate theo lô.",
+      source: "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Fan-out on write (push)", "Fan-out on read (pull)"],
     rows: [

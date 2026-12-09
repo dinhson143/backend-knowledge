@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Scope của chuyện theo cấp, theo rubric của Tech Interview Handbook: junior là phần việc của mình; senior là cả team, thường từ ba người; staff là cả tổ chức, thường từ hai team. Ví dụ Proactivity và Conflict ở ba mức</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .jr { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .sr { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .st { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .chip { font-size: 11.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="390" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Cùng câu hỏi, khác vòng ảnh hưởng: cấp càng cao, chuyện phải chạm vòng càng rộng.</text>
+
+  <!-- Vòng lồng nhau -->
+  <rect class="st" x="20" y="44" width="360" height="300" rx="14"/>
+  <text class="hc" x="200" y="68">Staff · cả tổ chức</text>
+  <text class="sc" x="200" y="86">thường từ hai team</text>
+  <rect class="sr" x="44" y="100" width="312" height="220" rx="12"/>
+  <text class="hc" x="200" y="124">Senior · cả team</text>
+  <text class="sc" x="200" y="142">thường từ ba người</text>
+  <rect class="jr" x="68" y="156" width="264" height="140" rx="10"/>
+  <text class="hc" x="200" y="214">Junior · phần việc của mình</text>
+  <text class="sc" x="200" y="234">task và code của chính mình</text>
+
+  <!-- Ví dụ 1: Proactivity -->
+  <rect class="grp" x="400" y="44" width="340" height="142" rx="12"/>
+  <text class="hl" x="414" y="66">Proactivity · chủ động thay đổi</text>
+  <rect class="jr" x="414" y="80" width="62" height="24" rx="6"/>
+  <text class="chip" x="445" y="96">Junior</text>
+  <text class="lg" x="486" y="96">Thay đổi trong phần việc của mình</text>
+  <rect class="sr" x="414" y="114" width="62" height="24" rx="6"/>
+  <text class="chip" x="445" y="130">Senior</text>
+  <text class="lg" x="486" y="130">Thay đổi cả team, thường từ ba người</text>
+  <rect class="st" x="414" y="148" width="62" height="24" rx="6"/>
+  <text class="chip" x="445" y="164">Staff</text>
+  <text class="lg" x="486" y="164">Thay đổi cả tổ chức, thường từ hai team</text>
+
+  <!-- Ví dụ 2: Conflict -->
+  <rect class="grp" x="400" y="202" width="340" height="142" rx="12"/>
+  <text class="hl" x="414" y="224">Conflict · bất đồng</text>
+  <rect class="jr" x="414" y="238" width="62" height="24" rx="6"/>
+  <text class="chip" x="445" y="254">Junior</text>
+  <text class="lg" x="486" y="254">Chi tiết code, với một người</text>
+  <rect class="sr" x="414" y="272" width="62" height="24" rx="6"/>
+  <text class="chip" x="445" y="288">Senior</text>
+  <text class="lg" x="486" y="288">Hướng dự án, với nhiều lead</text>
+  <rect class="st" x="414" y="306" width="62" height="24" rx="6"/>
+  <text class="chip" x="445" y="322">Staff</text>
+  <text class="lg" x="486" y="322">Hướng một dự án lớn, với từ hai team</text>
+
+  <text class="sc" x="380" y="372">Mức scope theo rubric của Tech Interview Handbook; ví dụ lấy từ bảng của Tín hiệu senior và Tín hiệu staff.</text>
+</svg>

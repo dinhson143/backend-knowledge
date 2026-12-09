@@ -14,6 +14,13 @@ BK.topic({
     idea: "Order service publish một event lên topic; mỗi bên tự đăng ký một queue riêng và chọn message mình cần.",
     tradeoff: "Producer không biết ai nghe, nên khó lần theo luồng và khó đổi schema event.",
   },
+  diagrams: [
+    {
+      src: "content/svg/pubsub-routing-topic-exchange.svg",
+      caption: "RabbitMQ topic exchange: Order service publish một lần, exchange so routing key với binding và gửi một bản vào mỗi queue khớp; queue không khớp không nhận gì.",
+      source: "https://www.rabbitmq.com/tutorials/amqp-concepts",
+    },
+  ],
   table: {
     head: ["", "Point-to-point", "Pub/sub"],
     rows: [
@@ -26,6 +33,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một message đi qua topic exchange",
+      flow: true,
+      points: [
+        {
+          t: "**Publish một lần** — Order service gửi `OrderPlaced` với routing key `order.placed.vn` lên exchange `orders`.",
+          why: "Producer chỉ biết exchange, không biết queue nào đang nghe. Nếu producer tự gửi vào từng queue thì thêm bên nghe là phải sửa producer, và crash giữa chừng làm queue có queue không.",
+        },
+        {
+          t: "**So binding** — exchange so routing key với mẫu binding của từng queue.",
+          why: "Topic exchange tách key theo dấu chấm; `*` thay đúng một từ, `#` thay không hoặc nhiều từ (https://www.rabbitmq.com/tutorials/tutorial-five-python). `order.placed.*`, `order.#`, `order.*.vn` đều khớp `order.placed.vn`; `order.refunded.*` thì không.",
+        },
+        {
+          t: "**Nhân bản** — mỗi queue khớp nhận một bản riêng và giữ nó tới khi consumer của queue đó ack.",
+          why: "Mỗi subscriber có queue bền riêng nên analytics chậm không làm inventory chậm theo. Queue refund không khớp nên không nhận bản nào.",
+        },
+        {
+          t: "**Chia việc trong queue** — các worker của cùng queue chia nhau message, không ai nhận trùng.",
+          why: "Trong một queue là point-to-point: muốn hai worker cùng nhận mọi message thì phải cho mỗi worker một queue riêng. Consumer chết khi chưa ack thì broker giao lại message cho consumer khác (https://www.rabbitmq.com/tutorials/amqp-concepts).",
+        },
+      ],
+    },
     {
       title: "Broker hiện thực pub/sub thế nào",
       table: {

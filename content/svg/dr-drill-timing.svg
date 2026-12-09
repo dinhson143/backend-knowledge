@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bấm giờ một lần failover drill: ghi T0 lúc gián đoạn bắt đầu 10:00; ghi điểm dữ liệu cuối qua replication lag 40 giây; chạy runbook như thật; chuyển traffic bằng routing control ở data plane; ghi T1 khi synthetic check ghi rồi đọc lại được qua endpoint mới 10:18; so với mục tiêu: RTO đo được 18 phút, RPO đo được 40 giây</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="486" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đo từ lúc gián đoạn bắt đầu, không từ lúc ai đó quyết định failover.</text>
+  <rect class="srv" x="200" y="260" width="540" height="54" rx="8"/>
+  <text class="hc" x="470" y="283">So mục tiêu: RTO 18/30 phút đạt · RPO 40 giây / 1 phút đạt</text>
+  <text class="sc" x="470" y="300">ghi lại bước phải ứng biến để sửa runbook</text>
+  <circle class="n" cx="202" cy="262" r="9"/><text class="nt" x="202" y="266">6</text>
+  <circle class="n" cx="110" cy="92" r="9"/><text class="nt" x="110" y="96">1</text>
+  <text class="scl" x="124" y="96"></text>
+  <circle class="n" cx="38" cy="142" r="9"/><text class="nt" x="38" y="146">2</text>
+  <text class="scl" x="52" y="146"></text>
+  <circle class="n" cx="208" cy="142" r="9"/><text class="nt" x="208" y="146">3</text>
+  <text class="scl" x="222" y="146"></text>
+  <circle class="n" cx="478" cy="142" r="9"/><text class="nt" x="478" y="146">4</text>
+  <text class="scl" x="492" y="146"></text>
+  <circle class="n" cx="620" cy="92" r="9"/><text class="nt" x="620" y="96">5</text>
+  <text class="scl" x="634" y="96"></text>
+  <path class="ln" d="M40,200 L730,200" marker-end="url(#a)"/>
+  <path class="lnr" d="M110,110 L110,215"/><text class="lb" x="110" y="232" style="fill:#d64545">T0 10:00 gián đoạn</text>
+  <path class="ln" d="M620,110 L620,215"/><text class="lb" x="620" y="232">T1 10:18 khách ghi được</text>
+  <rect class="bad" x="70" y="150" width="40" height="20" rx="4"/><text class="lb" x="66" y="164" style="text-anchor:end">lag 40s</text>
+  <rect class="ext" x="180" y="150" width="250" height="20" rx="4"/><text class="lb" x="305" y="164">runbook: người trực làm, ghi ứng biến</text>
+  <rect class="srv" x="430" y="150" width="120" height="20" rx="4"/><text class="lb" x="490" y="164">routing control</text>
+  <rect class="app" x="550" y="150" width="70" height="20" rx="4"/><text class="lb" x="585" y="164">synthetic</text>
+  <path class="ln" d="M112,120 L618,120" marker-end="url(#a)" marker-start="url(#a)"/><text class="lb" x="365" y="114">RTO đo được = T1 − T0 = 18 phút (mục tiêu 30)</text>
+  <line x1="20" y1="334" x2="740" y2="334" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="356" r="8"/><text class="nt" x="28" y="360">1</text>
+  <text class="lg" x="42" y="360">Ghi T0 lúc gián đoạn bắt đầu, không phải lúc quyết định failover.</text>
+  <circle class="n" cx="28" cy="376" r="8"/><text class="nt" x="28" y="380">2</text>
+  <text class="lg" x="42" y="380">Ghi điểm dữ liệu cuối: replication lag hoặc mốc restore gần nhất tại T0.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">3</text>
+  <text class="lg" x="42" y="400">Người trực ca chạy runbook như thật, ghi mọi bước phải ứng biến.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">4</text>
+  <text class="lg" x="42" y="420">Chuyển traffic bằng routing control ở data plane, không sửa weight DNS.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">5</text>
+  <text class="lg" x="42" y="440">Ghi T1 khi synthetic check ghi rồi đọc lại được qua endpoint mới.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">6</text>
+  <text class="lg" x="42" y="460">RTO đo được là T1 − T0; RPO đo được là dữ liệu đã mất.</text>
+</svg>

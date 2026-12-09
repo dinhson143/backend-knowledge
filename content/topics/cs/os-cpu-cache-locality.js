@@ -14,6 +14,13 @@ BK.topic({
     idea: "Duyệt theo thứ tự dữ liệu nằm trong bộ nhớ để mỗi cache line nạp về được dùng hết.",
     tradeoff: "Sắp lại dữ liệu và vòng lặp cho hợp cache làm code khó đọc hơn, chỉ đáng làm ở vòng nóng đã đo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/os-cpu-cache-locality-stride-false-sharing.svg",
+      caption: "Duyệt theo hàng dùng hết mỗi cache line nạp về, duyệt theo cột miss mọi lần, còn hai core ghi chung một line thì line bị nạp lại liên tục.",
+      source: "https://www.cs.cmu.edu/~213/lectures/10-cache-memories.pdf",
+    },
+  ],
   table: {
     head: ["Tầng", "Ví dụ Core i7 (CS:APP)", "Chung hay riêng"],
     rows: [

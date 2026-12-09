@@ -14,6 +14,13 @@ BK.topic({
     idea: "Ghi id message vào bảng inbox cùng transaction với việc cộng tiền; lần giao lại chèn trùng nên bị bỏ qua.",
     tradeoff: "Thêm một bảng phải dọn theo hạn, và side effect ngoài database vẫn không được bảo vệ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/inbox-pattern-transaction.svg",
+      caption: "Consumer ghi id `msg-77` vào inbox, cộng tiền và ghi outbox trong một transaction rồi mới ack; bản giao lại chèn trùng khoá nên bị bỏ qua, khớp bốn bước xử lý một message.",
+      source: "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+    },
+  ],
   sections: [
     {
       title: "Inbox khác các cách chống trùng khác",

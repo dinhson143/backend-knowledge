@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gắn health check cho từng record, đặt TTL ngắn cho record cần failover, để DNS tự trả region khoẻ.",
     tradeoff: "TTL ngắn tăng số query tới DNS; health check thô có thể báo khoẻ khi app đã hỏng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dns-traffic-routing-failover.svg",
+      caption: "Failover qua DNS với mặc định Route 53: phát hiện mất khoảng 90 giây, cộng TTL 60 giây của cache, tệ nhất khoảng 2,5 phút.",
+      source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html",
+    },
+  ],
   table: {
     head: ["Policy", "Chọn record theo", "Dùng khi"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hàm \"ăn kịp với tốc độ v?\" đơn điệu theo v; binary search v nhỏ nhất làm hàm đúng.",
     tradeoff: "Phải chứng minh tính đơn điệu; điều kiện không đơn điệu thì binary search trả sai mà không báo lỗi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-binary-search-answer-koko.svg",
+      caption: "Với Koko piles 3, 6, 7, 11 và h = 8, ok(v) chuyển từ False sang True ở v = 4 và bốn vòng thu khoảng [1, 12) về 4.",
+      source: "https://leetcode.com/problems/koko-eating-bananas/",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Không gian tìm", "Điều kiện `ok(v)`"],
     rows: [
@@ -30,6 +37,16 @@ BK.topic({
     "**Độ phức tạp**: O(log(khoảng đáp án) × chi phí `ok`), ví dụ Koko là O(n log max).",
   ],
   sections: [
+    {
+      title: "Một vòng binary search trên đáp án",
+      flow: true,
+      points: [
+        { t: "**Đặt khoảng nửa mở** — `[lo, hi) = [1, max(piles) + 1)` chắc chắn chứa đáp án.", why: "Bất biến: mọi v < lo sai, mọi v ≥ hi đúng hoặc nằm ngoài khoảng. Tốc độ `max(piles)` luôn kịp vì h không nhỏ hơn số đống." },
+        { t: "**`ok(mid)` đúng thì giữ mid** — Gán `hi = mid` để mid còn trong khoảng.", why: "mid có thể chính là đáp án nhỏ nhất nên không được loại. Koko: mid 6 cần 6 giờ ≤ 8 nên `hi = 6`." },
+        { t: "**`ok(mid)` sai thì bỏ nửa dưới** — Gán `lo = mid + 1` để loại cả mid.", why: "`ok` đơn điệu nên mọi v ≤ mid cũng sai. Koko: mid 3 cần 10 giờ > 8 nên `lo = 4`." },
+        { t: "**Dừng khi lo bằng hi** — Trả lo, giá trị đầu tiên có `ok` đúng.", why: "Khoảng nhỏ đi sau mỗi vòng nên vòng lặp luôn dừng. Koko dừng ở 4 sau 4 vòng, thay vì thử cả 11 tốc độ." },
+      ],
+    },
     {
       title: "Template: chỉ số đầu tiên thoả điều kiện, khoảng [lo, hi)",
       code: {

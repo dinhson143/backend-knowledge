@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dòng thời gian GIL với hai thread: CPU-bound thì T1 và T2 thay phiên giữ GIL mỗi switch interval khoảng 5 ms nên tổng thời gian gần bằng chạy tuần tự (0,71 s so với 0,69 s); I/O-bound thì thread nhả GIL ngay khi bắt đầu chờ I/O nên các lần chờ chồng lên nhau, 4 thread chờ 0,5 s chỉ mất 0,50 s</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff7e6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e0b25a" stroke-width="2"/></pattern>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .run { fill: #3b7ff5; stroke: #1d4ed8; stroke-width: 1; }
+      .wait { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3 3; }
+      .io { fill: url(#h); stroke: #d9a23a; stroke-width: 1; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lane { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: end; }
+      .ln { stroke: #64748b; stroke-width: 1.2; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi lúc chỉ một thread chạy bytecode; thread có ích khi phần lớn thời gian là chờ I/O.</text>
+
+  <!-- Panel A -->
+  <rect class="grp" x="16" y="40" width="728" height="136" rx="12"/>
+  <text class="hl" x="28" y="60">CPU-bound: vòng lặp Python thuần</text>
+  <text class="lane" x="136" y="92">Thread 1</text>
+  <text class="lane" x="136" y="128">Thread 2</text>
+  <rect class="run" x="150" y="76" width="50" height="22" rx="3"/>
+  <rect class="wait" x="150" y="112" width="50" height="22" rx="3"/>
+  <rect class="wait" x="200" y="76" width="50" height="22" rx="3"/>
+  <rect class="run" x="200" y="112" width="50" height="22" rx="3"/>
+  <rect class="run" x="250" y="76" width="50" height="22" rx="3"/>
+  <rect class="wait" x="250" y="112" width="50" height="22" rx="3"/>
+  <rect class="wait" x="300" y="76" width="50" height="22" rx="3"/>
+  <rect class="run" x="300" y="112" width="50" height="22" rx="3"/>
+  <rect class="run" x="350" y="76" width="50" height="22" rx="3"/>
+  <rect class="wait" x="350" y="112" width="50" height="22" rx="3"/>
+  <rect class="wait" x="400" y="76" width="50" height="22" rx="3"/>
+  <rect class="run" x="400" y="112" width="50" height="22" rx="3"/>
+  <rect class="run" x="450" y="76" width="50" height="22" rx="3"/>
+  <rect class="wait" x="450" y="112" width="50" height="22" rx="3"/>
+  <rect class="wait" x="500" y="76" width="50" height="22" rx="3"/>
+  <rect class="run" x="500" y="112" width="50" height="22" rx="3"/>
+  <rect class="run" x="550" y="76" width="50" height="22" rx="3"/>
+  <rect class="wait" x="550" y="112" width="50" height="22" rx="3"/>
+  <rect class="wait" x="600" y="76" width="50" height="22" rx="3"/>
+  <rect class="run" x="600" y="112" width="50" height="22" rx="3"/>
+  <rect class="run" x="650" y="76" width="50" height="22" rx="3"/>
+  <rect class="wait" x="650" y="112" width="50" height="22" rx="3"/>
+
+  <path class="ln" d="M150,138 L150,144 L200,144 L200,138"/>
+  <text class="sc" x="206" y="147">~5 ms</text>
+  <circle class="n" cx="160" cy="87" r="8"/><text class="nt" x="160" y="91">1</text>
+  <circle class="n" cx="200" cy="105" r="8"/><text class="nt" x="200" y="109">2</text>
+  <circle class="n" cx="280" cy="160" r="8"/><text class="nt" x="280" y="164">3</text>
+  <text class="lg" x="294" y="164">Vẽ 2 thread; đo với 4 thread: 0,69 s, tuần tự 0,71 s (3.14.6).</text>
+
+  <!-- Panel B -->
+  <rect class="grp" x="16" y="188" width="728" height="136" rx="12"/>
+  <text class="hl" x="28" y="208">I/O-bound: chờ network, disk, time.sleep</text>
+  <text class="lane" x="136" y="240">Thread 1</text>
+  <text class="lane" x="136" y="276">Thread 2</text>
+  <rect class="run" x="150" y="224" width="20" height="22" rx="3"/>
+  <rect class="io" x="170" y="224" width="450" height="22" rx="3"/>
+  <rect class="wait" x="150" y="260" width="20" height="22" rx="3"/>
+  <rect class="run" x="170" y="260" width="20" height="22" rx="3"/>
+  <rect class="io" x="190" y="260" width="450" height="22" rx="3"/>
+  <rect class="run" x="620" y="224" width="20" height="22" rx="3"/>
+  <rect class="run" x="640" y="260" width="20" height="22" rx="3"/>
+  <text class="sc" x="330" y="240">chờ I/O, không giữ GIL</text>
+  <text class="sc" x="350" y="276">chờ I/O, không giữ GIL</text>
+  <circle class="n" cx="184" cy="235" r="8"/><text class="nt" x="184" y="239">4</text>
+  <circle class="n" cx="160" cy="304" r="8"/><text class="nt" x="160" y="308">5</text>
+  <text class="lg" x="174" y="308">Hình vẽ 2 trong 4 thread; đo thật: 4 thread × 0,5 s chờ chỉ mất 0,50 s.</text>
+
+  <!-- Chú thích màu -->
+  <rect class="run" x="150" y="334" width="16" height="12" rx="2"/><text class="sc" x="172" y="345">giữ GIL, chạy bytecode</text>
+  <rect class="wait" x="330" y="334" width="16" height="12" rx="2"/><text class="sc" x="352" y="345">chờ GIL</text>
+  <rect class="io" x="430" y="334" width="16" height="12" rx="2"/><text class="sc" x="452" y="345">chờ I/O, đã nhả GIL</text>
+  <path class="ln" d="M600,340 L730,340" marker-end="url(#a)"/><text class="sc" x="610" y="334">thời gian</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">Thread 1 giữ GIL và chạy bytecode; Thread 2 muốn chạy code Python phải chờ GIL.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Sau switch interval (sys.getswitchinterval() → 0.005) GIL được chuyển; hệ điều hành chọn thread chạy tiếp.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">3</text>
+  <text class="lg" x="42" y="428">CPU-bound: các thread chỉ thay phiên nhau, nên nhiều thread không nhanh hơn một thread.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text>
+  <text class="lg" x="42" y="450">I/O-bound: thread nhả GIL ngay khi bắt đầu chờ I/O, thread khác chạy được ngay.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">5</text>
+  <text class="lg" x="42" y="472">Thời gian chờ chồng lên nhau nên tổng gần bằng một lần chờ; xong I/O thì giành lại GIL để chạy tiếp.</text>
+</svg>

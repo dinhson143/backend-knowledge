@@ -14,6 +14,13 @@ BK.topic({
     idea: "Quét sớm trên phần thay đổi, ghim phụ thuộc theo hash, quyền tối thiểu bằng token cho một job, cổng duyệt trước production.",
     tradeoff: "Mỗi lớp kiểm thêm thời gian và false positive; phải chia theo mức thay đổi để PR vẫn phản hồi nhanh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/devsecops-pipeline-stages.svg",
+      caption: "Sáu bước từ commit tới production, và cách job CI xin credential ngắn hạn qua OIDC để push registry thay vì giữ khoá tĩnh.",
+      source: "https://docs.github.com/en/actions/reference/security/oidc",
+    },
+  ],
   sections: [
     {
       title: "Từ commit tới production",

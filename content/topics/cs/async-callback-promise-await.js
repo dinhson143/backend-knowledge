@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dùng async/await cho một luồng lỗi, khởi động việc độc lập cùng lúc rồi chờ chung: 100 ms.",
     tradeoff: "async lây lên cả chuỗi gọi, và phải quyết định việc khác ra sao khi một việc lỗi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-callback-promise-await-timing.svg",
+      caption: "Ba lời gọi 100 ms độc lập mất khoảng 300 ms khi `await` lần lượt và khoảng 100 ms khi khởi động hết rồi chờ chung.",
+      source: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+    },
+  ],
   table: {
     head: ["Cách viết", "Ví dụ", "Ưu", "Nhược"],
     rows: [

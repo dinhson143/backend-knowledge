@@ -17,6 +17,13 @@ BK.topic({
     idea: "Gói lấy và trả connection vào context manager, trả trong `__exit__` trên mọi đường ra.",
     tradeoff: "`with` chỉ bảo vệ một khối; resource sống theo app cần lifespan, và nuốt lỗi sai chỗ làm bug biến mất.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-context-managers-with-flow.svg",
+      caption: "Câu lệnh with gọi __enter__, chạy khối rồi luôn gọi __exit__, và giá trị __exit__ trả về quyết định lỗi bị nuốt hay ném tiếp.",
+      source: "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement",
+    },
+  ],
   points: [
     {
       t: "**Viết bằng class** — `__enter__` mở và trả resource, `__exit__(self, exc_type, exc, tb)` đóng và trả `False`.",
@@ -39,6 +46,28 @@ BK.topic({
     "**Có sẵn và dùng một lần** — `open()`, `threading.Lock`, `closing`, `nullcontext`, `mock.patch`. Object từ `@contextmanager` chỉ dùng một lần (https://docs.python.org/3/library/contextlib.html).",
   ],
   sections: [
+    {
+      title: "Một khối with chạy thế nào",
+      flow: true,
+      points: [
+        {
+          t: "**`__enter__` mở resource** — với `@contextmanager`, phần trước `yield` chạy (`BEGIN`) và giá trị yield gán cho `as`.",
+          why: "`as` nhận giá trị `__enter__` trả (https://docs.python.org/3/reference/datamodel.html). `__enter__` được gọi trước khối `try` chứa `exit`, nên nó ném lỗi thì `__exit__` không chạy và phải tự dọn phần đã mở (https://docs.python.org/3/reference/compound_stmts.html).",
+        },
+        {
+          t: "**Thân khối chạy** — lỗi ném trong khối không ra ngoài ngay mà được chuyển cho `__exit__`.",
+          why: "`with` thay cho try/finally (https://peps.python.org/pep-0343/). Với `@contextmanager`, lỗi trong khối được ném lại tại chỗ `yield`, nên `yield` phải nằm trong `try` (https://docs.python.org/3/library/contextlib.html).",
+        },
+        {
+          t: "**Luôn gọi `__exit__`** — không lỗi thì nhận ba `None` rồi `COMMIT`; có lỗi thì nhận loại lỗi, object lỗi, traceback rồi `ROLLBACK`.",
+          why: "Khối chạy bình thường thì `__exit__` nhận ba `None` (https://docs.python.org/3/reference/datamodel.html). Đây là chỗ trả connection về pool trên mọi đường ra, kể cả khi query lỗi.",
+        },
+        {
+          t: "**Truthy nuốt lỗi, falsy ném tiếp** — `__exit__` trả truthy thì lỗi bị nuốt; falsy thì lỗi ném tiếp ra ngoài `with`.",
+          why: "`__exit__` trả falsy thì exception được ném lại (https://docs.python.org/3/reference/compound_stmts.html). Một `return True` vô ý làm mất mọi lỗi; muốn bỏ qua có chủ đích thì dùng `contextlib.suppress` với loại lỗi cụ thể (https://docs.python.org/3/library/contextlib.html).",
+        },
+      ],
+    },
     {
       title: "@contextmanager cho transaction",
       code: {

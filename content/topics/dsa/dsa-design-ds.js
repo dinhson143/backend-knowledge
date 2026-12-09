@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dict ánh xạ key → node của doubly linked list; gỡ node, gắn vào cuối, bỏ node đầu đều O(1).",
     tradeoff: "Mỗi phần tử tốn thêm hai con trỏ và một mục dict; code con trỏ dễ sai.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-design-ds-lru-trace.svg",
+      caption: "LRU capacity 3: `get(1)` chuyển node 1 về trước tail, nên khi `put(4)` lúc đầy thì `head.next` là key 2 bị gỡ khỏi cả list lẫn map.",
+      source: "https://docs.python.org/3/library/collections.html",
+    },
+  ],
   table: {
     head: ["Bài", "Thao tác cần O(1)", "Ghép", "Ý chính"],
     rows: [

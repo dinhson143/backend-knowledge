@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xếp nhiều thao tác vào queue chung với kernel, gửi một lần, rồi đọc kết quả hoàn tất ở queue kia.",
     tradeoff: "Kết quả về không theo thứ tự, API khó hơn epoll, và Docker chặn io_uring mặc định vì bảo mật.",
   },
+  diagrams: [
+    {
+      src: "content/svg/io-uring-sq-cq-rings.svg",
+      caption: "App ghi SQE vào ring chung, một io_uring_enter giao cả lô, kernel trả CQE không theo thứ tự và app khớp bằng user_data.",
+      source: "https://man7.org/linux/man-pages/man7/io_uring.7.html",
+    },
+  ],
   sections: [
     {
       title: "Một vòng gửi và nhận kết quả",

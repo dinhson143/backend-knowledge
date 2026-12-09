@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Trái: trace two_sum trên mảng 3, 5, 11, 4, 8 với đích 12, mỗi bước tra phần bù trong dict seen trước khi ghi, tới x bằng 8 thì phần bù 4 đã ở chỉ số 3 nên trả 3, 4; phải: group anagrams theo bộ đếm chữ cho ba nhóm eat tea ate, tan nat và bat</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .hit { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.4; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b91c1c; }
+      .grn { font-size: 11.5px; fill: #0f7a5f; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .ev { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="420" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="26">Array &amp; Hashing: một lượt, dict nhớ những gì đã gặp</text>
+  <rect class="grp" x="16" y="40" width="446" height="290" rx="12"/>
+  <text class="hl" x="28" y="60"><tspan class="code">two_sum([3, 5, 11, 4, 8], 12)</tspan>: tra trước, ghi sau</text>
+  <text class="sc" x="170" y="82">0</text>
+  <text class="sc" x="214" y="82">1</text>
+  <text class="sc" x="258" y="82">2</text>
+  <text class="sc" x="302" y="82">3</text>
+  <text class="sc" x="346" y="82">4</text>
+  <rect class="app" x="150" y="88" width="40" height="28" rx="5"/>
+  <text class="cell" x="170" y="107">3</text>
+  <rect class="app" x="194" y="88" width="40" height="28" rx="5"/>
+  <text class="cell" x="214" y="107">5</text>
+  <rect class="app" x="238" y="88" width="40" height="28" rx="5"/>
+  <text class="cell" x="258" y="107">11</text>
+  <rect class="hit" x="282" y="88" width="40" height="28" rx="5"/>
+  <text class="cell" x="302" y="107">4</text>
+  <rect class="hit" x="326" y="88" width="40" height="28" rx="5"/>
+  <text class="cell" x="346" y="107">8</text>
+  <text class="ms" x="28" y="107">nums</text>
+  <text class="s" x="28" y="140">i</text>
+  <text class="s" x="52" y="140">x</text>
+  <text class="s" x="86" y="140">cần 12 − x</text>
+  <text class="s" x="176" y="140">seen trước khi ghi</text>
+  <text class="s" x="340" y="140">kết quả</text>
+  <text class="mono" x="28" y="164">0</text>
+  <text class="mono" x="52" y="164">3</text>
+  <text class="mono" x="86" y="164">9</text>
+  <text class="ms" x="176" y="164">{}</text>
+  <text class="s" x="340" y="164">chưa có, ghi 3:0</text>
+  <text class="mono" x="28" y="192">1</text>
+  <text class="mono" x="52" y="192">5</text>
+  <text class="mono" x="86" y="192">7</text>
+  <text class="ms" x="176" y="192">{3:0}</text>
+  <text class="s" x="340" y="192">chưa có, ghi 5:1</text>
+  <text class="mono" x="28" y="220">2</text>
+  <text class="mono" x="52" y="220">11</text>
+  <text class="mono" x="86" y="220">1</text>
+  <text class="ms" x="176" y="220">{3:0, 5:1}</text>
+  <text class="s" x="340" y="220">chưa có, ghi 11:2</text>
+  <text class="mono" x="28" y="248">3</text>
+  <text class="mono" x="52" y="248">4</text>
+  <text class="mono" x="86" y="248">8</text>
+  <text class="ms" x="176" y="248">{3:0, 5:1, 11:2}</text>
+  <text class="s" x="340" y="248">chưa có, ghi 4:3</text>
+  <text class="mono" x="28" y="276">4</text>
+  <text class="mono" x="52" y="276">8</text>
+  <text class="mono" x="86" y="276">4</text>
+  <text class="ms" x="176" y="276">{3:0, 5:1, 11:2, 4:3}</text>
+  <text class="grn" x="340" y="276" style="font-weight:650">có 4 → [3, 4]</text>
+  <circle class="n" cx="160" cy="136" r="9"/><text class="nt" x="160" y="140">1</text>
+  <circle class="n" cx="320" cy="136" r="9"/><text class="nt" x="320" y="140">2</text>
+  <text class="s" x="28" y="318">Mỗi phần tử tra O(1) trung bình: cả bài O(n) thời gian, O(n) bộ nhớ.</text>
+  <rect class="grp" x="474" y="40" width="270" height="290" rx="12"/>
+  <text class="hl" x="486" y="60"><tspan class="code">group_anagrams</tspan>: key là bộ đếm chữ</text>
+  <text class="ms" x="486" y="80">eat, tea, tan, ate, nat, bat</text>
+  <rect class="box" x="486" y="98" width="246" height="58" rx="8"/>
+  <circle class="n" cx="500" cy="114" r="9"/><text class="nt" x="500" y="118">3</text>
+  <text class="ms" x="514" y="118">key ~ a1 e1 t1</text>
+  <text class="mono" x="500" y="142" style="font-weight:600">[eat, tea, ate]</text>
+  <rect class="box" x="486" y="168" width="246" height="58" rx="8"/>
+  <circle class="n" cx="500" cy="184" r="9"/><text class="nt" x="500" y="188">3</text>
+  <text class="ms" x="514" y="188">key ~ a1 n1 t1</text>
+  <text class="mono" x="500" y="212" style="font-weight:600">[tan, nat]</text>
+  <rect class="box" x="486" y="238" width="246" height="58" rx="8"/>
+  <circle class="n" cx="500" cy="254" r="9"/><text class="nt" x="500" y="258">3</text>
+  <text class="ms" x="514" y="258">key ~ a1 b1 t1</text>
+  <text class="mono" x="500" y="282" style="font-weight:600">[bat]</text>
+  <text class="s" x="486" y="318">Bộ đếm 26 ô đổi sang <tspan class="code">tuple</tspan> để làm key.</text>
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/><circle class="n" cx="28" cy="360" r="8"/><text class="nt" x="28" y="364">1</text><text class="lg" x="42" y="364">Với mỗi x, tính phần bù 12 − x và hỏi dict đã gặp nó chưa.</text><circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">2</text><text class="lg" x="42" y="384">Chưa có thì mới ghi x:i, nên x không ghép với chính nó; gặp 4 ở chỉ số 3 thì trả [3, 4].</text><circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">3</text><text class="lg" x="42" y="404">Hai từ cùng nhóm khi bộ đếm chữ bằng nhau; hình ghi gọn bộ đếm, code dùng tuple 26 số.</text>
+</svg>

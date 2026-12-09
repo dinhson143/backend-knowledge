@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai replica so Merkle tree của cùng key range: hash gốc khác nhau, so hash hai con, nhánh trái khớp nên bỏ qua, đi xuống nhánh phải, tới lá thấy key k3 lệch, chép bản mới hơn sang replica cũ; phần còn lại không phải gửi qua mạng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Key range k1–k4. Replica B lỡ một lần ghi k3 lúc node chết. Chỉ đi xuống nhánh có hash khác.</text>
+  <text class="hc" x="176" y="52">Replica A</text>
+  <rect class="srv" x="126" y="62" width="100" height="34" rx="8"/>
+  <text class="codec" x="176" y="84">gốc 9f</text>
+  <rect class="srv" x="46" y="130" width="100" height="34" rx="8"/>
+  <text class="codec" x="96" y="152">h 3a</text>
+  <rect class="srv" x="206" y="130" width="100" height="34" rx="8"/>
+  <text class="codec" x="256" y="152">h 7c</text>
+  <path class="ln" d="M156,96 L96,128"/>
+  <path class="ln" d="M196,96 L256,128"/>
+  <rect class="srv" x="20" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="56" y="220">k1</text>
+  <text class="codec" x="56" y="236">a1</text>
+  <path class="ln" d="M96,164 L56,198"/>
+  <rect class="srv" x="98" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="134" y="220">k2</text>
+  <text class="codec" x="134" y="236">b2</text>
+  <path class="ln" d="M96,164 L134,198"/>
+  <rect class="srv" x="176" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="212" y="220">k3</text>
+  <text class="codec" x="212" y="236">c3 v2</text>
+  <path class="ln" d="M256,164 L212,198"/>
+  <rect class="srv" x="254" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="290" y="220">k4</text>
+  <text class="codec" x="290" y="236">d4</text>
+  <path class="ln" d="M256,164 L290,198"/>
+  <text class="hc" x="560" y="52">Replica B</text>
+  <rect class="srv" x="510" y="62" width="100" height="34" rx="8"/>
+  <text class="codec" x="560" y="84">gốc 51</text>
+  <rect class="srv" x="430" y="130" width="100" height="34" rx="8"/>
+  <text class="codec" x="480" y="152">h 3a</text>
+  <rect class="srv" x="590" y="130" width="100" height="34" rx="8"/>
+  <text class="codec" x="640" y="152">h e0</text>
+  <path class="ln" d="M540,96 L480,128"/>
+  <path class="ln" d="M580,96 L640,128"/>
+  <rect class="srv" x="404" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="440" y="220">k1</text>
+  <text class="codec" x="440" y="236">a1</text>
+  <path class="ln" d="M480,164 L440,198"/>
+  <rect class="srv" x="482" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="518" y="220">k2</text>
+  <text class="codec" x="518" y="236">b2</text>
+  <path class="ln" d="M480,164 L518,198"/>
+  <rect class="bad" x="560" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="596" y="220">k3</text>
+  <text class="codec" x="596" y="236">c3 v1</text>
+  <path class="ln" d="M640,164 L596,198"/>
+  <rect class="srv" x="638" y="200" width="72" height="46" rx="8"/>
+  <text class="codec" x="674" y="220">k4</text>
+  <text class="codec" x="674" y="236">d4</text>
+  <path class="ln" d="M640,164 L674,198"/>
+  <path class="ln dash" d="M226,79 L508,79"/>
+  <circle class="n" cx="368" cy="79" r="9"/><text class="nt" x="368" y="83">2</text>
+  <text class="c" x="368" y="120">nhánh trái 3a = 3a: bỏ qua</text>
+  <circle class="n" cx="206" cy="130" r="9"/><text class="nt" x="206" y="134">3</text>
+  <circle class="n" cx="590" cy="130" r="9"/><text class="nt" x="590" y="134">3</text>
+  <path class="ln" d="M238,270 L556,270" marker-end="url(#a)"/>
+  <circle class="n" cx="397" cy="270" r="9"/><text class="nt" x="397" y="274">4</text>
+  <rect x="312.1" y="280" width="169.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="397" y="292">chép k3 bản mới hơn sang B</text>
+  <rect class="box" x="20" y="300" width="120" height="30" rx="8"/>
+  <text class="sc" x="80" y="320">lá = hash key</text>
+  <circle class="n" cx="32" cy="315" r="9"/><text class="nt" x="32" y="319">1</text>
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
+  <text class="lg" x="42" y="366">Dựng cây cho từng key range; cha là hash các con.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">2</text>
+  <text class="lg" x="42" y="386">Đổi hash gốc: bằng nhau thì cả range khớp, dừng.</text>
+  <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">3</text>
+  <text class="lg" x="402" y="366">Chỉ đi xuống con có hash khác.</text>
+  <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">4</text>
+  <text class="lg" x="402" y="386">Tới lá biết key lệch; chép bản thắng sang replica cũ.</text>
+  <text class="s" x="20" y="412">Repair phải chạy trước khi tombstone bị dọn (Cassandra gc_grace_seconds mặc định 10 ngày).</text>
+</svg>

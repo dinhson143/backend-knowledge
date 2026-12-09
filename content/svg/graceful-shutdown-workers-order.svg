@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thứ tự dừng một worker khi nhận SIGTERM: ngừng poll việc mới, Kafka gọi wakeup để cắt poll đang chờ; làm xong việc đang chạy trong deadline; trả lại message chưa bắt đầu, SQS đặt visibility về 0, RabbitMQ nack để requeue; commit offset của việc đã xong; flush producer và telemetry; đóng pool DB và client cuối cùng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="476" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi bước dùng tài nguyên của bước sau, nên đóng ngược thứ tự mở: pool đóng cuối cùng.</text>
+  <rect class="app" x="270" y="110" width="220" height="150" rx="8"/>
+  <text class="hc" x="380" y="165">Worker</text>
+  <text class="sc" x="380" y="182">SIGTERM</text>
+  <text class="sc" x="380" y="198">grace 30s</text>
+  <text class="sc" x="380" y="214">deadline việc dở 20s</text>
+  <rect class="ext" x="20" y="60" width="190" height="54" rx="8"/>
+  <text class="hc" x="115" y="83">Queue / Kafka</text>
+  <text class="sc" x="115" y="100">orders</text>
+  <rect class="ext" x="20" y="250" width="190" height="54" rx="8"/>
+  <text class="hc" x="115" y="273">Queue / Kafka</text>
+  <text class="sc" x="115" y="290">trả lại · commit</text>
+  <rect class="srv" x="550" y="60" width="190" height="54" rx="8"/>
+  <text class="hc" x="645" y="83">Producer, telemetry</text>
+  <text class="sc" x="645" y="100">buffer còn trong RAM</text>
+  <rect class="box" x="550" y="250" width="190" height="54" rx="8"/>
+  <text class="hc" x="645" y="273">DB pool, Redis</text>
+  <text class="sc" x="645" y="290">đóng cuối cùng</text>
+  <circle class="n" cx="290" cy="234" r="9"/><text class="nt" x="290" y="238">2</text>
+  <text class="scl" x="304" y="238">làm xong việc dở</text>
+  <path class="ln" d="M210,88 L240,88 L240,130 L268,130" marker-end="url(#a)"/>
+  <path class="ln" d="M270,290 L240,290 L212,290" marker-end="url(#a)"/>
+  <path class="ln" d="M270,275 L212,275" marker-end="url(#a)"/>
+  <path class="ln" d="M490,140 L520,140 L520,92 L548,92" marker-end="url(#a)"/>
+  <path class="ln" d="M490,230 L520,230 L520,276 L548,276" marker-end="url(#a)"/>
+  <circle class="n" cx="227" cy="109" r="9"/><text class="nt" x="227" y="113">1</text>
+  <circle class="n" cx="255" cy="304" r="9"/><text class="nt" x="255" y="308">3</text>
+  <circle class="n" cx="241" cy="262" r="9"/><text class="nt" x="241" y="266">4</text>
+  <circle class="n" cx="533" cy="116" r="9"/><text class="nt" x="533" y="120">5</text>
+  <circle class="n" cx="533" cy="253" r="9"/><text class="nt" x="533" y="257">6</text>
+  <line x1="20" y1="324" x2="740" y2="324" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">1</text>
+  <text class="lg" x="42" y="350">Ngừng lấy việc mới; Kafka gọi wakeup() từ thread khác để cắt poll() đang chờ.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">2</text>
+  <text class="lg" x="42" y="370">Làm xong việc đang chạy, có deadline ngắn hơn grace trừ các bước sau.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">3</text>
+  <text class="lg" x="42" y="390">Trả lại việc chưa bắt đầu: SQS visibility 0, RabbitMQ nack hoặc đóng channel.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">4</text>
+  <text class="lg" x="42" y="410">Commit offset hoặc ack việc đã xong trước khi rời group.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">5</text>
+  <text class="lg" x="42" y="430">Flush producer và telemetry: KafkaProducer.close(), OpenTelemetry Shutdown.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">6</text>
+  <text class="lg" x="42" y="450">Đóng DB pool, Redis, HTTP client sau khi không còn việc dùng chúng.</text>
+</svg>

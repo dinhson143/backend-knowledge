@@ -14,6 +14,13 @@ BK.topic({
     idea: "Kể quyết định: phần nào giữ, phần nào cắt, báo ai lúc nào, nợ gì và trả khi nào.",
     tradeoff: "Cắt phạm vi làm có người không vui; phải nói rõ ai mất gì và vì sao chấp nhận được.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-prioritization-moscow.svg",
+      caption: "MoSCoW khi sắp trễ: Must không quá 60% công sức và giữ nguyên, Could khoảng 20% bị cắt trước, Should lùi sang đợt sau nếu vẫn thiếu.",
+      source: "https://www.agilebusiness.org/resource/what-is-moscow-prioritization/",
+    },
+  ],
   sections: [
     {
       title: "Khi thấy sắp trễ",

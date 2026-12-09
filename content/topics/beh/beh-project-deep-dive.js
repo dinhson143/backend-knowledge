@@ -14,6 +14,13 @@ BK.topic({
     idea: "Coi dự án là system design đã có đáp án: vẽ lại, tự trả lời mọi câu “vì sao”, ôn số chính.",
     tradeoff: "Phải đào lại dashboard, ticket cũ; phần không do bạn quyết thì nói rõ; ẩn tên, làm tròn số.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-project-deep-dive-whiteboard.svg",
+      caption: "Sơ đồ nên vẽ được khi kể dự án gửi thông báo qua queue: luồng một đơn hàng, khoanh phần bạn làm, ghim hai quyết định và các con số.",
+      source: "https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/",
+    },
+  ],
   sections: [
     {
       title: "Sáu phần kể một dự án",

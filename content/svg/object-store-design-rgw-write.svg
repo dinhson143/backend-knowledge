@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kiến trúc object store kiểu S3 theo Ceph RGW: client gửi PUT tới gateway; gateway ghi entry pending vào shard bucket index của key, ghi byte rồi object HEAD sau cùng vào OSD primary do CRUSH tính từ placement group, chốt entry trên index, rồi mới trả thành công; từ lúc đó GET và LIST đều thấy object mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="444" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">PUT photos/cat.jpg: metadata và byte nằm ở hai tầng khác nhau, HEAD là điểm commit.</text>
+  <rect class="grp" x="372" y="40" width="372" height="118" rx="12"/>
+  <text class="hl" x="384" y="60">Metadata: bucket index, shard theo key</text>
+  <rect class="grp" x="372" y="176" width="372" height="168" rx="12"/>
+  <text class="hl" x="384" y="196">Data node (OSD), RADOS</text>
+  <rect class="app" x="20" y="156" width="130" height="60" rx="8"/>
+  <text class="hc" x="85" y="182">Client</text>
+  <text class="code" x="85" y="201" text-anchor="middle">PUT cat.jpg</text>
+  <rect class="srv" x="196" y="146" width="140" height="80" rx="8"/>
+  <text class="hc" x="266" y="173">Gateway</text>
+  <text class="sc" x="266" y="192">RGW, nhận S3 API</text>
+  <text class="sc" x="266" y="209">ghép metadata, byte</text>
+  <rect class="box" x="386" y="70" width="100" height="72" rx="8"/>
+  <text class="c" x="436" y="102">shard 0</text>
+  <text class="sc" x="436" y="121">…</text>
+  <rect class="ext" x="498" y="70" width="120" height="72" rx="8"/>
+  <text class="c" x="558" y="93">shard 1</text>
+  <text class="code" x="558" y="112" text-anchor="middle">cat.jpg</text>
+  <text class="sc" x="558" y="129">pending → chốt</text>
+  <rect class="box" x="630" y="70" width="100" height="72" rx="8"/>
+  <text class="c" x="680" y="102">shard 2</text>
+  <text class="sc" x="680" y="121">…</text>
+  <rect class="srv" x="386" y="232" width="124" height="72" rx="8"/>
+  <text class="c" x="448" y="255">OSD 12</text>
+  <text class="sc" x="448" y="274">primary của PG</text>
+  <text class="code" x="448" y="291" text-anchor="middle">HEAD + data</text>
+  <rect class="box" x="524" y="232" width="96" height="72" rx="8"/>
+  <text class="c" x="572" y="264">OSD 7</text>
+  <text class="sc" x="572" y="283">bản sao</text>
+  <rect class="box" x="634" y="232" width="96" height="72" rx="8"/>
+  <text class="c" x="682" y="264">OSD 30</text>
+  <text class="sc" x="682" y="283">bản sao</text>
+  <path class="ln" d="M150,186 L194,186" marker-end="url(#a)"/>
+  <path class="ln" d="M336,160 L496,120" marker-end="url(#a)"/>
+  <circle class="n" cx="420" cy="150" r="9"/><text class="nt" x="420" y="154">1</text>
+  <path class="ln" d="M336,200 L384,250" marker-end="url(#a)"/>
+  <circle class="n" cx="354" cy="236" r="9"/><text class="nt" x="354" y="240">2</text>
+  <path class="ln dash" d="M336,176 L520,144" marker-end="url(#a)"/>
+  <circle class="n" cx="460" cy="166" r="9"/><text class="nt" x="460" y="170">3</text>
+  <path class="ln dash" d="M196,210 L152,210" marker-end="url(#a)"/>
+  <circle class="n" cx="174" cy="226" r="9"/><text class="nt" x="174" y="230">4</text>
+  <text class="lgg" x="174" y="250" text-anchor="middle">200 OK</text>
+  <path class="ln dash" d="M510,268 L522,268" marker-end="url(#a)"/>
+  <path class="ln dash" d="M500,304 L500,318 L682,318 L682,306" marker-end="url(#a)"/>
+  <text class="s" x="386" y="216">hash(tên) mod số PG → PG 4.58 → CRUSH → OSD</text>
+  <text class="s" x="20" y="300">Gateway là client của RADOS: tự tính</text>
+  <text class="s" x="20" y="318">chỗ đặt từ cluster map, không tra bảng.</text>
+  <text class="s" x="386" y="336">chép bản sao hoặc erasure coding</text>
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text><text class="lg" x="42" y="384">Prepare: ghi entry pending vào shard index của key.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">2</text><text class="lg" x="42" y="404">Ghi các phần dữ liệu, ghi HEAD sau cùng (commit).</text>
+  <circle class="n" cx="388" cy="380" r="8"/><text class="nt" x="388" y="384">3</text><text class="lg" x="402" y="384">Complete: chốt entry, LIST đọc được ngay.</text>
+  <circle class="n" cx="388" cy="400" r="8"/><text class="nt" x="388" y="404">4</text><text class="lg" x="402" y="404">Trả 200: mọi GET, LIST sau đó thấy bản mới.</text>
+</svg>

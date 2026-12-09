@@ -14,6 +14,13 @@ BK.topic({
     idea: "Phần lớn latency lúc đó là thời gian chờ trong queue, và nó tăng theo 1/(1 − utilization).",
     tradeoff: "Giữ utilization thấp để latency thấp nghĩa là trả tiền cho phần máy chạy không.",
   },
+  diagrams: [
+    {
+      src: "content/svg/queueing-utilization-curve.svg",
+      caption: "Đường cong M/M/1 với service time 10 ms: latency trung bình và p99 tăng theo 1/(1 − ρ), vượt SLO p99 250 ms ngay sau utilization 80%.",
+      source: "https://classes.engineering.wustl.edu/~jain/cse567-17/ftp/k_31asq.pdf",
+    },
+  ],
   table: {
     head: ["Utilization", "Latency trung bình", "p99"],
     rows: [

@@ -18,6 +18,13 @@ BK.topic({
     idea: "Parser khai báo đối số và tự in lỗi, `main()` nhận `argv` để test, mã thoát báo đúng kết quả.",
     tradeoff: "`argparse` không tự đọc biến môi trường; giá trị từ env hay file config phải tự ghép vào `default`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-cli-scripts-entry-point.svg",
+      caption: "Lệnh từ [project.scripts] là wrapper gọi sys.exit(main()); parse_args sai cú pháp thoát mã 2, handler trả mã thoát.",
+      source: "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#creating-executable-scripts",
+    },
+  ],
   table: {
     head: ["Muốn", "Khai báo", "Lưu ý"],
     rows: [

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai client cùng đọc user 42 ở ETag v7. Client A gửi PATCH merge-patch đổi tên kèm If-Match v7: server kiểm định dạng, phiên bản, quyền từng field, áp patch nguyên khối, trả resource với ETag v8. Client B gửi PATCH với If-Match v7 cũ nên nhận 412 và phải đọc lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">A và B cùng đọc user 42 ở ETag &quot;v7&quot;. A ghi trước; B dùng bản cũ nên bị chặn.</text>
+  <rect class="app" x="30" y="40" width="120" height="34" rx="8"/>
+  <text class="hc" x="90" y="62">Client A</text>
+  <rect class="srv" x="320" y="40" width="160" height="34" rx="8"/>
+  <text class="hc" x="400" y="62">API server</text>
+  <rect class="app" x="630" y="40" width="120" height="34" rx="8"/>
+  <text class="hc" x="690" y="62">Client B</text>
+  <path class="ln" d="M90,74 L90,360" style="stroke:#cbd5e1;stroke-dasharray:5 3"/>
+  <path class="ln" d="M400,74 L400,360" style="stroke:#cbd5e1;stroke-dasharray:5 3"/>
+  <path class="ln" d="M690,74 L690,360" style="stroke:#cbd5e1;stroke-dasharray:5 3"/>
+  <path class="ln" d="M90,98 L398,98" marker-end="url(#a)"/>
+  <rect x="130.8" y="80" width="228.4" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="245" y="92">PATCH /users/42 · If-Match: &quot;v7&quot;</text>
+  <text class="code" x="104" y="116">merge-patch+json {&quot;name&quot;:&quot;An&quot;}</text>
+  <rect class="srv" x="408" y="128" width="236" height="26" rx="5"/>
+  <circle class="n" cx="422" cy="141" r="9"/><text class="nt" x="422" y="145">1</text>
+  <text class="lg" x="436" y="145">Định dạng hỗ trợ? không thì 415</text>
+  <rect class="srv" x="408" y="158" width="236" height="26" rx="5"/>
+  <circle class="n" cx="422" cy="171" r="9"/><text class="nt" x="422" y="175">2</text>
+  <text class="lg" x="436" y="175">ETag khớp &quot;v7&quot;? không thì 412</text>
+  <rect class="srv" x="408" y="188" width="236" height="26" rx="5"/>
+  <circle class="n" cx="422" cy="201" r="9"/><text class="nt" x="422" y="205">3</text>
+  <text class="lg" x="436" y="205">Field name được ghi? (allowlist)</text>
+  <rect class="srv" x="408" y="218" width="236" height="26" rx="5"/>
+  <circle class="n" cx="422" cy="231" r="9"/><text class="nt" x="422" y="235">4</text>
+  <text class="lg" x="436" y="235">Áp nguyên khối, lỗi thì huỷ cả</text>
+  <path class="ln dash" d="M400,262 L92,262" marker-end="url(#a)"/>
+  <circle class="n" cx="382" cy="262" r="9"/><text class="nt" x="382" y="266">5</text>
+  <rect x="134.3" y="244" width="221.5" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="245" y="256">200 · ETag: &quot;v8&quot; · resource mới</text>
+  <path class="ln" d="M690,300 L402,300" marker-end="url(#a)"/>
+  <rect x="465.6" y="282" width="158.9" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="545" y="294">PATCH · If-Match: &quot;v7&quot;</text>
+  <path class="lnr dash" d="M400,334 L688,334" marker-end="url(#ar)"/>
+  <rect x="462.1" y="316" width="165.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="codec" x="545" y="328">412 Precondition Failed</text>
+  <text class="lr" x="410" y="352">B phải GET lại bản &quot;v8&quot; rồi mới sửa</text>
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">1</text>
+  <text class="lg" x="42" y="396">Media type không hỗ trợ: 415 kèm Accept-Patch.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">2</text>
+  <text class="lg" x="42" y="416">If-Match lệch ETag hiện tại: không ghi, trả 412.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">3</text>
+  <text class="lg" x="42" y="436">Chỉ ghi field trong allowlist (chặn mass assignment).</text>
+  <circle class="n" cx="388" cy="392" r="8"/><text class="nt" x="388" y="396">4</text>
+  <text class="lg" x="402" y="396">Không khớp trạng thái 409; resource sai 422.</text>
+  <circle class="n" cx="388" cy="412" r="8"/><text class="nt" x="388" y="416">5</text>
+  <text class="lg" x="402" y="416">Trả resource mới kèm ETag mới để sửa tiếp.</text>
+</svg>

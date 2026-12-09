@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cho mọi nguồn bất định đi qua một seed để lặp lại đúng lần chạy hỏng, và kiểm kết quả bằng checker thay vì mắt.",
     tradeoff: "Code phải tách I/O và thời gian ra sau abstraction; checker có thể hết bộ nhớ hoặc bỏ sót anomaly.",
   },
+  diagrams: [
+    {
+      src: "content/svg/deterministic-simulation-testing-jepsen.svg",
+      caption: "Một vòng Jepsen: control node dựng cluster, generator sinh thao tác, nemesis tiêm lỗi, history ghi lại rồi checker kiểm.",
+      source: "https://github.com/jepsen-io/jepsen",
+    },
+  ],
   table: {
     head: ["Cách", "Chạy gì", "Tái hiện bug", "Tìm được"],
     rows: [

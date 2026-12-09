@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Số 0x01020304 lưu trong 4 byte: big-endian đặt byte cao 01 ở địa chỉ thấp nhất thành 01 02 03 04, little-endian đặt byte thấp 04 trước thành 04 03 02 01; đọc nhầm thứ tự ra 0x04030201; sắp key 1, 256, 2 theo byte thì big-endian ra 1, 2, 256 đúng thứ tự số, little-endian ra 256, 1, 2</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="394" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Cùng số 0x01020304, hai cách xếp byte trong bộ nhớ, file và mạng</text>
+  <text class="s" x="296" y="66" text-anchor="middle">địa chỉ +0</text>
+  <text class="s" x="376" y="66" text-anchor="middle">địa chỉ +1</text>
+  <text class="s" x="456" y="66" text-anchor="middle">địa chỉ +2</text>
+  <text class="s" x="536" y="66" text-anchor="middle">địa chỉ +3</text>
+  <text class="hl" x="24" y="94">Big-endian</text>
+  <text class="s" x="24" y="112">network byte order</text>
+  <rect class="srv" x="260" y="78" width="72" height="40" rx="4"/>
+  <text class="cb" x="296" y="102">01</text>
+  <rect class="box" x="340" y="78" width="72" height="40" rx="4"/>
+  <text class="cb" x="376" y="102">02</text>
+  <rect class="box" x="420" y="78" width="72" height="40" rx="4"/>
+  <text class="cb" x="456" y="102">03</text>
+  <rect class="box" x="500" y="78" width="72" height="40" rx="4"/>
+  <text class="cb" x="536" y="102">04</text>
+  <text class="hl" x="24" y="154">Little-endian</text>
+  <text class="s" x="24" y="172">x86-64, Protobuf fixed32</text>
+  <rect class="app" x="260" y="138" width="72" height="40" rx="4"/>
+  <text class="cb" x="296" y="162">04</text>
+  <rect class="box" x="340" y="138" width="72" height="40" rx="4"/>
+  <text class="cb" x="376" y="162">03</text>
+  <rect class="box" x="420" y="138" width="72" height="40" rx="4"/>
+  <text class="cb" x="456" y="162">02</text>
+  <rect class="box" x="500" y="138" width="72" height="40" rx="4"/>
+  <text class="cb" x="536" y="162">01</text>
+  <text class="s" x="590" y="104">byte cao trước</text>
+  <text class="s" x="590" y="164">byte thấp trước</text>
+  <rect class="red" x="24" y="202" width="712" height="40" rx="8"/>
+  <text class="cb" x="380" y="226">Ghi big-endian, đọc little-endian: ra 0x04030201, không có lỗi nào</text>
+  <rect class="grp" x="16" y="262" width="356" height="118" rx="12"/>
+  <text class="hl" x="28" y="282">Sắp key 1, 256, 2 theo byte: big</text>
+  <text class="code" x="32" y="312">00 00 00 01  →  1</text>
+  <text class="code" x="32" y="334">00 00 00 02  →  2</text>
+  <text class="code" x="32" y="356">00 00 01 00  →  256</text>
+  <text class="good" x="240" y="334">khớp thứ tự số</text>
+  <rect class="grp" x="388" y="262" width="356" height="118" rx="12"/>
+  <text class="hl" x="400" y="282">Sắp key 1, 256, 2 theo byte: little</text>
+  <text class="code" x="404" y="312">00 01 00 00  →  256</text>
+  <text class="code" x="404" y="334">01 00 00 00  →  1</text>
+  <text class="code" x="404" y="356">02 00 00 00  →  2</text>
+  <text class="bad" x="612" y="334">sai thứ tự số</text>
+</svg>

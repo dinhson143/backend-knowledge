@@ -14,6 +14,13 @@ BK.topic({
     idea: "Lấy tổng lag của group làm metric, mỗi pod gánh một mức lag mục tiêu, thêm pod khi lag vượt mức.",
     tradeoff: "Mỗi lần thêm hay bớt pod gây rebalance, và vượt số partition thì pod mới ngồi chơi.",
   },
+  diagrams: [
+    {
+      src: "content/svg/kafka-consumer-autoscaling-keda.svg",
+      caption: "KEDA đọc tổng lag 4.500 của group, HPA tính ra 15 pod với `lagThreshold` 300, rồi số pod bị cắt ở 12 partition; khớp bốn bước một vòng scale.",
+      source: "https://keda.sh/docs/2.18/scalers/apache-kafka/",
+    },
+  ],
   sections: [
     {
       title: "Một vòng scale bằng KEDA",

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 538" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">CFS giữ task runnable trong cây đỏ đen theo vruntime và chạy task trái nhất; container đặt cpu.max 20000 100000 có 4 thread bận thì đốt hết 20 ms quota trong 5 ms đầu chu kỳ rồi bị throttle 95 ms tới chu kỳ sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="536" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Scheduler chọn task thế nào, và vì sao container bị throttle</text>
+  <rect class="grp" x="16" y="44" width="728" height="176" rx="12"/>
+  <text class="hl" x="28" y="64">CFS: cây đỏ đen theo vruntime (số là ví dụ, ms)</text>
+  <path class="ln" d="M196,100 L164,116"/>
+  <path class="ln" d="M224,100 L256,116"/>
+  <path class="ln" d="M138,144 L112,160"/>
+  <path class="ln" d="M162,144 L188,160"/>
+  <rect class="box" x="176" y="72" width="68" height="28" rx="14"/>
+  <text class="cb" x="210" y="90">40</text>
+  <rect class="box" x="236" y="116" width="68" height="28" rx="14"/>
+  <text class="cb" x="270" y="134">70</text>
+  <rect class="box" x="116" y="116" width="68" height="28" rx="14"/>
+  <text class="cb" x="150" y="134">25</text>
+  <rect class="box" x="166" y="160" width="68" height="28" rx="14"/>
+  <text class="cb" x="200" y="178">30</text>
+  <rect class="srv" x="66" y="160" width="68" height="28" rx="14"/>
+  <text class="cb" x="100" y="178">12</text>
+  <text class="good" x="40" y="206">Task trái nhất (vruntime 12) đã chạy ít nhất, được chọn chạy tiếp</text>
+  <rect class="grp" x="330" y="70" width="196" height="116" rx="8"/>
+  <text class="tb" x="340" y="100">Một lượt</text>
+  <text class="s" x="340" y="116">• lấy task vruntime 12</text>
+  <text class="s" x="340" y="132">• chạy hết time slice</text>
+  <text class="s" x="340" y="148">• vruntime tăng lên</text>
+  <text class="s" x="340" y="164">• chèn lại vào cây</text>
+  <rect class="grp" x="540" y="70" width="190" height="116" rx="8"/>
+  <text class="tb" x="550" y="100">Từ Linux 6.6: EEVDF</text>
+  <text class="s" x="550" y="116">chỉ xét task có lag ≥ 0</text>
+  <text class="s" x="550" y="132">(đang bị nợ CPU)</text>
+  <text class="s" x="550" y="148">chạy task có virtual</text>
+  <text class="s" x="550" y="164">deadline sớm nhất</text>
+  <text class="h" x="20" y="236">cgroup cpu.max = "20000 100000": 20 ms CPU mỗi chu kỳ 100 ms, 4 thread cùng bận</text>
+  <text class="t" x="20" y="286">Thread 1</text>
+  <rect class="srv" x="130" y="270" width="15" height="22" rx="2"/>
+  <rect class="red" x="145" y="270" width="285" height="22" rx="2"/>
+  <rect class="srv" x="430" y="270" width="15" height="22" rx="2"/>
+  <rect class="red" x="445" y="270" width="285" height="22" rx="2"/>
+  <text class="t" x="20" y="316">Thread 2</text>
+  <rect class="srv" x="130" y="300" width="15" height="22" rx="2"/>
+  <rect class="red" x="145" y="300" width="285" height="22" rx="2"/>
+  <rect class="srv" x="430" y="300" width="15" height="22" rx="2"/>
+  <rect class="red" x="445" y="300" width="285" height="22" rx="2"/>
+  <text class="t" x="20" y="346">Thread 3</text>
+  <rect class="srv" x="130" y="330" width="15" height="22" rx="2"/>
+  <rect class="red" x="145" y="330" width="285" height="22" rx="2"/>
+  <rect class="srv" x="430" y="330" width="15" height="22" rx="2"/>
+  <rect class="red" x="445" y="330" width="285" height="22" rx="2"/>
+  <text class="t" x="20" y="376">Thread 4</text>
+  <rect class="srv" x="130" y="360" width="15" height="22" rx="2"/>
+  <rect class="red" x="145" y="360" width="285" height="22" rx="2"/>
+  <rect class="srv" x="430" y="360" width="15" height="22" rx="2"/>
+  <rect class="red" x="445" y="360" width="285" height="22" rx="2"/>
+  <text class="bad" x="286" y="316" text-anchor="middle">throttled: chờ quota</text>
+  <text class="bad" x="586" y="316" text-anchor="middle">throttled: chờ quota</text>
+  <path class="ln" d="M130,396 L734,396" marker-end="url(#a)"/>
+  <line x1="130" y1="393" x2="130" y2="400" stroke="#64748b"/>
+  <line x1="145" y1="393" x2="145" y2="400" stroke="#64748b"/>
+  <line x1="430" y1="393" x2="430" y2="400" stroke="#64748b"/>
+  <line x1="445" y1="393" x2="445" y2="400" stroke="#64748b"/>
+  <line x1="730" y1="393" x2="730" y2="400" stroke="#64748b"/>
+  <text class="sc" x="130" y="414">0</text>
+  <text class="s" x="151" y="414">5 ms</text>
+  <text class="sc" x="430" y="414">100 ms</text>
+  <text class="sc" x="730" y="414">200</text>
+  <circle class="n" cx="118" cy="256" r="9"/><text class="nt" x="118" y="260">1</text>
+  <circle class="n" cx="138" cy="256" r="9"/><text class="nt" x="138" y="260">2</text>
+  <circle class="n" cx="160" cy="256" r="9"/><text class="nt" x="160" y="260">3</text>
+  <circle class="n" cx="430" cy="256" r="9"/><text class="nt" x="430" y="260">4</text>
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">1</text>
+  <text class="lg" x="42" y="464">Đầu chu kỳ 100 ms, cgroup được nạp quota 20 ms thời gian CPU (cộng trên mọi core).</text>
+  <circle class="n" cx="28" cy="480" r="8"/><text class="nt" x="28" y="484">2</text>
+  <text class="lg" x="42" y="484">4 thread chạy song song trên 4 core, đốt hết 20 ms quota chỉ trong 5 ms đồng hồ.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">3</text>
+  <text class="lg" x="42" y="504">Hết quota: cả nhóm bị throttle tới hết chu kỳ, nr_throttled và throttled_usec tăng.</text>
+  <circle class="n" cx="28" cy="520" r="8"/><text class="nt" x="28" y="524">4</text>
+  <text class="lg" x="42" y="524">Chu kỳ mới nạp lại quota; request rơi vào khoảng chờ 95 ms thì p99 vọt dù CPU trung bình thấp.</text>
+</svg>

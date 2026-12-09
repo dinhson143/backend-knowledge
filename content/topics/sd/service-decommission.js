@@ -14,6 +14,13 @@ BK.topic({
     idea: "Coi gỡ service là một dự án có checklist: đo người dùng tới 0, rồi dọn từng loại tài nguyên đi kèm.",
     tradeoff: "Phải chạy song song service cũ thêm nhiều tuần và tốn công đo, trong khi không ai được khen vì gỡ service.",
   },
+  diagrams: [
+    {
+      src: "content/svg/service-decommission-order.svg",
+      caption: "Bảy bước gỡ một service: báo Sunset, tìm và chuyển hết consumer, ngừng traffic, xoá DNS trước tài nguyên, dọn dữ liệu, rồi mới thu hồi quyền.",
+      source: "https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover",
+    },
+  ],
   table: {
     head: ["Nguồn tìm consumer", "Bắt được", "Hay bỏ sót"],
     rows: [

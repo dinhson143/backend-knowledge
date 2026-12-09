@@ -17,6 +17,13 @@ BK.topic({
     idea: "Broker xác nhận từng message với producer, nhân bản queue bằng Raft, consumer ack sau khi xử lý, message lỗi sang DLX.",
     tradeoff: "Confirm và Raft làm tăng latency; ack sau xử lý nghĩa là at-least-once, consumer phải idempotent.",
   },
+  diagrams: [
+    {
+      src: "content/svg/rabbitmq-safe-path.svg",
+      caption: "Một message qua RabbitMQ: confirm mode, exchange route, quorum queue nhân bản trên 3 node, giao trong giới hạn prefetch, ack sau xử lý, lỗi thì sang DLX; khớp sáu bước của mục kế tiếp.",
+      source: "https://www.rabbitmq.com/docs/quorum-queues",
+    },
+  ],
   sections: [
     {
       title: "Một message đi qua RabbitMQ an toàn",

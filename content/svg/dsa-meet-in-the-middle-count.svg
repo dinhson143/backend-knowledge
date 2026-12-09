@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Meet in the middle đếm tập con của [2, 4, 1, 2] có tổng 5: chia đôi, liệt kê tổng nửa trái 0, 2, 4, 6 và nửa phải 0, 1, 2, 3, sort nửa phải, rồi tra 5 − s cho từng tổng trái; tìm thấy hai tập con</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker><style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.hl{font-size:12.5px;font-weight:650;fill:#475569}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}.e{text-anchor:end}
+.ch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#1f2937;text-anchor:middle}
+.win{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1}.out{fill:#fde8e8;stroke:#d64545;stroke-width:1;stroke-dasharray:3 2}
+.past{fill:#f1f5f9;stroke:#e2e8f0;stroke-width:1}.fut{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+.ok{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1}.hot{fill:#fff4dc;stroke:#e08a00;stroke-width:1.2}
+.grp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}.box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+.ln{stroke:#64748b;stroke-width:1.4;fill:none}.lb{stroke:#1d4ed8;stroke-width:1.8;fill:none}
+.lr{stroke:#d64545;stroke-width:1.6;fill:none;stroke-dasharray:5 3}.lg{stroke:#2e9e5b;stroke-width:1.8;fill:none}
+.ld{stroke:#94a3b8;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.n{fill:#1d4ed8}.nt{font-size:11px;font-weight:700;fill:#ffffff;text-anchor:middle}
+.good{fill:#0f7a5f;font-weight:650}.bad{fill:#c62828;font-weight:650}
+</style></defs>
+  <rect x="1" y="1" width="758" height="514" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+<text class="h" x="20" y="30">Đếm tập con của <tspan class="m">[2, 4, 1, 2]</tspan> có tổng <tspan class="m">x = 5</tspan>: 2² + 2² tổng thay cho 2⁴ tập con</text>
+<circle class="n" cx="28" cy="62" r="9"/><text class="nt" x="28" y="66">1</text>
+<text class="hl" x="44" y="66">Chia đôi</text>
+<rect class="win" x="200" y="48" width="34" height="28" rx="5"/>
+<text class="ch" x="217" y="66.5">2</text>
+<rect class="win" x="240" y="48" width="34" height="28" rx="5"/>
+<text class="ch" x="257" y="66.5">4</text>
+<rect class="hot" x="300" y="48" width="34" height="28" rx="5"/>
+<text class="ch" x="317" y="66.5">1</text>
+<rect class="hot" x="340" y="48" width="34" height="28" rx="5"/>
+<text class="ch" x="357" y="66.5">2</text>
+<line class="lr" x1="290" y1="42" x2="290" y2="82"/>
+<text class="s c" x="237" y="96"><tspan class="m">nums[:2]</tspan></text>
+<text class="s c" x="337" y="96"><tspan class="m">nums[2:]</tspan></text>
+<circle class="n" cx="28" cy="126" r="9"/><text class="nt" x="28" y="130">2</text>
+<text class="hl" x="44" y="130">Liệt kê tổng</text>
+<text class="t" x="200" y="130">trái:</text>
+<rect class="win" x="250" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="264" y="132.5">0</text>
+<text class="t" x="289" y="132">→</text>
+<rect class="win" x="309" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="323" y="132.5">0</text>
+<rect class="win" x="340" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="354" y="132.5">2</text>
+<text class="t" x="379" y="132">→</text>
+<rect class="win" x="399" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="413" y="132.5">0</text>
+<rect class="win" x="430" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="444" y="132.5">2</text>
+<rect class="win" x="461" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="475" y="132.5">4</text>
+<rect class="win" x="492" y="114" width="28" height="28" rx="5"/>
+<text class="ch" x="506" y="132.5">6</text>
+<text class="s" x="533" y="132">mỗi <tspan class="m">x</tspan> mới nhân đôi danh sách</text>
+<text class="t" x="200" y="170">phải:</text>
+<rect class="hot" x="250" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="264" y="172.5">0</text>
+<text class="t" x="289" y="172">→</text>
+<rect class="hot" x="309" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="323" y="172.5">0</text>
+<rect class="hot" x="340" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="354" y="172.5">1</text>
+<text class="t" x="379" y="172">→</text>
+<rect class="hot" x="399" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="413" y="172.5">0</text>
+<rect class="hot" x="430" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="444" y="172.5">1</text>
+<rect class="hot" x="461" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="475" y="172.5">2</text>
+<rect class="hot" x="492" y="154" width="28" height="28" rx="5"/>
+<text class="ch" x="506" y="172.5">3</text>
+<circle class="n" cx="28" cy="214" r="9"/><text class="nt" x="28" y="218">3</text>
+<text class="hl" x="44" y="218">Sort nửa phải</text>
+<text class="t" x="200" y="218"><tspan class="m">right = [0, 1, 2, 3]</tspan> (đã có thứ tự sẵn); nửa trái giữ nguyên.</text>
+<circle class="n" cx="28" cy="254" r="9"/><text class="nt" x="28" y="258">4</text>
+<text class="hl" x="44" y="258">Tra phần bù</text>
+<text class="s" x="200" y="258">s (trái)</text>
+<text class="s" x="300" y="258">cần 5 − s</text>
+<text class="s" x="400" y="258">số lần trong right</text>
+<text class="s" x="560" y="258">tập con tìm được</text>
+<rect class="past" x="196" y="270" width="540" height="24" rx="5"/>
+<text class="t m" x="204" y="286.5">0</text>
+<text class="t m" x="304" y="286.5">5</text>
+<text class="t m" x="404" y="286.5">0</text>
+<text class="t" x="560" y="286.5">không có</text>
+<rect class="ok" x="196" y="298" width="540" height="24" rx="5"/>
+<text class="t m" x="204" y="314.5">2</text>
+<text class="t m" x="304" y="314.5">3</text>
+<text class="t m" x="404" y="314.5">1</text>
+<text class="t" x="560" y="314.5">{2} + {1, 2}</text>
+<rect class="ok" x="196" y="326" width="540" height="24" rx="5"/>
+<text class="t m" x="204" y="342.5">4</text>
+<text class="t m" x="304" y="342.5">1</text>
+<text class="t m" x="404" y="342.5">1</text>
+<text class="t" x="560" y="342.5">{4} + {1}</text>
+<rect class="past" x="196" y="354" width="540" height="24" rx="5"/>
+<text class="t m" x="204" y="370.5">6</text>
+<text class="t m" x="304" y="370.5">-1</text>
+<text class="t m" x="404" y="370.5">0</text>
+<text class="t" x="560" y="370.5">không có</text>
+<text class="t" x="200" y="396">Tổng: <tspan style="font-weight:650">2</tspan> tập con, khớp <tspan class="m">count_subsets([2, 4, 1, 2], 5) == 2</tspan>.</text>
+<rect class="grp" x="20" y="410" width="720" height="90" rx="10"/>
+<circle class="n" cx="42" cy="429" r="9"/><text class="nt" x="42" y="433">1</text>
+<text class="t" x="58" y="433.5">Chia đôi: <tspan class="m">nums[:n//2]</tspan> và <tspan class="m">nums[n//2:]</tspan>, mỗi nửa 2 phần tử.</text>
+<circle class="n" cx="42" cy="448" r="9"/><text class="nt" x="42" y="452">2</text>
+<text class="t" x="58" y="452.5">Liệt kê tổng mỗi nửa: mỗi phần tử mới cho mỗi tổng cũ hai lựa chọn, lấy hoặc không.</text>
+<circle class="n" cx="42" cy="467" r="9"/><text class="nt" x="42" y="471">3</text>
+<text class="t" x="58" y="471.5">Sort một nửa: danh sách tổng của nửa phải, để tra được bằng binary search.</text>
+<circle class="n" cx="42" cy="486" r="9"/><text class="nt" x="42" y="490">4</text>
+<text class="t" x="58" y="490.5">Tra phần bù: với mỗi <tspan class="m">s</tspan> bên trái, <tspan class="m">bisect_right − bisect_left</tspan> đếm số lần có <tspan class="m">5 − s</tspan>.</text>
+</svg>

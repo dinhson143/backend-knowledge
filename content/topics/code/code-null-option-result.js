@@ -17,6 +17,13 @@ BK.topic({
     idea: "Khai rõ `String?` ngay ở chỗ nhận từ Java, để compiler bắt mọi chỗ dùng phải xử lý `null`.",
     tradeoff: "Phải kiểm hoặc unwrap ở mỗi chỗ dùng, và code cũ cần chú thích dần mới được kiểm.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-null-option-result-absent-vs-error.svg",
+      caption: "Trả `None` cho cả \"không tìm thấy\" lẫn \"DB timeout\" làm caller trả 404 khi đáng ra là 503, còn tách `Option` cho vắng và `Result` cho hỏng thì phân biệt được cả ba kết quả.",
+      source: "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html",
+    },
+  ],
   table: {
     head: ["Ngôn ngữ", "Cách biểu diễn", "Ép ở đâu", "Lối thoát nguy hiểm"],
     rows: [

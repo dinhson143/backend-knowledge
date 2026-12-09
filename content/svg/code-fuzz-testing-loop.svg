@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng coverage-guided fuzzing: nạp seed corpus, đột biến một input trong corpus, chạy target đã instrument, giữ input chạm nhánh mới vào corpus, gặp lỗi thì thu nhỏ input và lưu vào testdata/fuzz làm regression test; ví dụ parse cần bốn byte F, U, Z, ! lồng nhau: bản có coverage gặp crash ở lần thử 10242, bản ngẫu nhiên 200 nghìn lần không gặp</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Fuzzer leo dần từng điều kiện lồng nhau nhờ giữ input mở nhánh mới.</text>
+
+  <rect class="app" x="16" y="50" width="190" height="80" rx="8"/>
+  <text class="hc" x="111" y="74">Seed corpus</text>
+  <text class="m" xml:space="preserve" x="111" y="95" text-anchor="middle">f.Add("hello")</text>
+  <text class="sc" x="111" y="116">+ file trong testdata/fuzz/</text>
+
+  <rect class="srv" x="270" y="50" width="220" height="80" rx="8"/>
+  <text class="hc" x="380" y="74">Corpus</text>
+  <text class="m" xml:space="preserve" x="380" y="95" text-anchor="middle">AAAA · F… · FU… · FUZ…</text>
+  <text class="sc" x="380" y="116">lớn dần theo nhánh đã mở</text>
+
+  <rect class="app" x="554" y="50" width="190" height="80" rx="8"/>
+  <text class="hc" x="649" y="74">Đột biến</text>
+  <text class="sc" x="649" y="95">đổi, chèn, xoá byte</text>
+  <text class="m" xml:space="preserve" x="649" y="116" text-anchor="middle">FUZ? → FUZ!</text>
+
+  <rect class="box" x="554" y="190" width="190" height="80" rx="8"/>
+  <text class="hc" x="649" y="214">Target</text>
+  <text class="sc" x="649" y="235">đã instrument: ghi nhánh</text>
+  <text class="sc" x="649" y="253">nhanh, tất định</text>
+
+  <rect class="box" x="270" y="190" width="220" height="80" rx="8"/>
+  <text class="hc" x="380" y="214">Chạm nhánh mới?</text>
+  <text class="okt" x="380" y="236" text-anchor="middle">có: giữ vào corpus</text>
+  <text class="sc" x="380" y="256">không: bỏ input</text>
+
+  <rect class="bad" x="554" y="330" width="190" height="80" rx="8"/>
+  <text class="hc" x="649" y="354">Lỗi</text>
+  <text class="sc" x="649" y="375">panic, exception, t.Error</text>
+  <text class="sc" x="649" y="393">hoặc một lần chạy quá 1 giây</text>
+
+  <rect class="srv" x="270" y="330" width="220" height="80" rx="8"/>
+  <text class="hc" x="380" y="354">Regression test</text>
+  <text class="m" xml:space="preserve" x="380" y="375" text-anchor="middle">testdata/fuzz/FuzzXxx/&lt;hash&gt;</text>
+  <text class="sc" x="380" y="395">phát lại ở mọi lần go test</text>
+
+  <!-- Ví dụ -->
+  <rect class="grp" x="16" y="160" width="220" height="250" rx="10"/>
+  <text class="hl" x="28" y="182">Ví dụ đồ chơi, seed 1</text>
+  <text class="lg" x="28" y="204">parse() có 4 if lồng nhau:</text>
+  <text class="m" xml:space="preserve" x="28" y="224">F → U → Z → ! → crash</text>
+  <text class="lg" x="28" y="246">Đoán trúng cả 4 byte một lúc:</text>
+  <text class="lg" x="28" y="264">1 trên 2^32.</text>
+  <text class="okt" x="28" y="294">Có coverage dẫn đường:</text>
+  <text class="lg" x="28" y="312">crash ở lần thử 10242.</text>
+  <text class="ert" x="28" y="342">Ngẫu nhiên, không giữ input:</text>
+  <text class="lg" x="28" y="360">200 nghìn lần không gặp crash.</text>
+  <text class="sc" x="126" y="394">Python 3.14, sys.settrace</text>
+
+  <!-- Bước -->
+  <path class="ln" d="M207,90 L268,90" marker-end="url(#a)"/>
+  <circle class="n" cx="238" cy="78" r="9"/><text class="nt" x="238" y="82">1</text>
+  <path class="ln" d="M491,90 L552,90" marker-end="url(#a)"/>
+  <circle class="n" cx="522" cy="78" r="9"/><text class="nt" x="522" y="82">2</text>
+  <path class="ln" d="M649,131 L649,188" marker-end="url(#a)"/>
+  <circle class="n" cx="665" cy="160" r="9"/><text class="nt" x="665" y="164">3</text>
+  <path class="ln" d="M553,230 L492,230" marker-end="url(#a)"/>
+  <path class="ln" d="M380,189 L380,132" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="160" r="9"/><text class="nt" x="396" y="164">4</text>
+  <path class="lr" d="M649,271 L649,328" marker-end="url(#r)"/>
+  <path class="lr" d="M553,370 L492,370" marker-end="url(#r)"/>
+  <circle class="nr" cx="522" cy="358" r="9"/><text class="nt" x="522" y="362">5</text>
+  <text class="sc" x="522" y="390">thu nhỏ</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="428" x2="740" y2="428" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">1</text>
+  <text class="lg" x="42" y="452">Nạp seed hợp lệ rồi chạy để lấy coverage nền; seed tốt giúp fuzzer khỏi mò từ chuỗi rỗng.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">2</text>
+  <text class="lg" x="42" y="470">Đột biến từ input đã đi sâu: giữ phần đầu hợp lệ, chỉ cần đoán thêm một bước.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">3</text>
+  <text class="lg" x="42" y="488">Chạy target đã instrument để biết input vừa rồi đi qua nhánh nào.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">4</text>
+  <text class="lg" x="42" y="506">Input mở nhánh mới được giữ làm mầm đột biến tiếp; input không mở nhánh mới bị bỏ.</text>
+  <circle class="nr" cx="28" cy="520" r="8"/><text class="nt" x="28" y="524">5</text>
+  <text class="lg" x="42" y="524">Gặp lỗi: thu nhỏ input (mặc định tới 60 giây) rồi ghi vào testdata/fuzz; commit thư mục đó.</text>
+</svg>

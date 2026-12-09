@@ -17,6 +17,13 @@ BK.topic({
     idea: "Dùng `TaskGroup`: B lỗi thì A, C bị huỷ trước khi khối kết thúc; task nền phải có chủ.",
     tradeoff: "Một thread phục vụ nghìn kết nối, nhưng một lời gọi blocking chặn cả loop; lỗi đến dạng `ExceptionGroup`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-asyncio-gather-vs-taskgroup.svg",
+      caption: "Khi bad() lỗi ở 0,1 s, gather ném lỗi ngay nhưng để slow() chạy tiếp tới 1 s, còn TaskGroup huỷ slow() rồi ném ExceptionGroup.",
+      source: "https://docs.python.org/3/library/asyncio-task.html#task-groups",
+    },
+  ],
   table: {
     head: ["API", "Làm gì", "Lưu ý (phiên bản)"],
     rows: [
@@ -76,6 +83,28 @@ BK.topic({
     "**Xem task treo** — từ 3.14, `python -m asyncio ps <PID>` và `pstree <PID>` in cây await của process đang chạy (https://docs.python.org/3/whatsnew/3.14.html).",
   ],
   sections: [
+    {
+      title: "TaskGroup khi một task lỗi",
+      flow: true,
+      points: [
+        {
+          t: "**Các task chạy xen kẽ** — `slow()` và `bad()` cùng chạy trên một event loop trong một thread.",
+          why: "Task chạy khi loop rảnh, không chờ `await` (https://docs.python.org/3/library/asyncio-task.html). Hai lời gọi sleep chồng thời gian lên nhau.",
+        },
+        {
+          t: "**Một task lỗi** — `bad()` ném `ValueError` ở 0,1 s, lúc `slow()` còn đang chờ sleep.",
+          why: "Với `gather`, caller nhận lỗi ngay nhưng việc khác vẫn chạy: \"Other awaitables… won't be cancelled\" (https://docs.python.org/3/library/asyncio-task.html).",
+        },
+        {
+          t: "**TaskGroup huỷ phần còn lại** — `slow()` nhận `CancelledError` ở `await` kế tiếp, ghi log rồi ném lại.",
+          why: "Lỗi đầu tiên huỷ các task còn lại trong nhóm (https://docs.python.org/3/library/asyncio-task.html). Nuốt `CancelledError` làm `TaskGroup` hiểu nhầm trạng thái.",
+        },
+        {
+          t: "**Khối chờ hết rồi ném group** — `async with` chỉ thoát khi mọi task kết thúc, rồi ném `ExceptionGroup`.",
+          why: "Không task nào sống lâu hơn khối; lỗi gom vào `ExceptionGroup` và bắt bằng `except* ValueError` (https://peps.python.org/pep-0654/).",
+        },
+      ],
+    },
     {
       title: "await tuần tự, Task đồng thời",
       code: {

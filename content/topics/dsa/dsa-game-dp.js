@@ -14,6 +14,13 @@ BK.topic({
     idea: "Trạng thái chỉ là phần còn lại của ván; ai đang đi cũng tối đa hoá hiệu điểm của chính mình.",
     tradeoff: "Độ phức tạp bằng số trạng thái nhân số nước; bài theo tập số đã dùng có 2ⁿ trạng thái.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-game-dp-interval-table.svg",
+      caption: "Bảng hiệu điểm trên 1, 5, 233, 7 cho dp[0][4] = 222 khi lấy 1 trước, còn tham lam lấy 7 trước cho −222.",
+      source: "https://leetcode.com/problems/predict-the-winner/",
+    },
+  ],
   table: {
     head: ["Dạng bài", "Trạng thái", "Chuyển"],
     rows: [

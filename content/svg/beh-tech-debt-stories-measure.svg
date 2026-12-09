@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kể chuyện trả nợ kỹ thuật như một khoản đầu tư: gọi tên lãi, lấy số trước khi dọn, xin một khoản có giới hạn, trả dần mà vẫn release, rồi đo lại bằng cùng thước. Ví dụ change lead time từ 5 ngày xuống 2 ngày, tính năng vẫn ra trong lúc dọn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .an { font-size: 12px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .guide { stroke: #94a3b8; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .rel { fill: #1d4ed8; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="476" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ví dụ: xin hai tuần dọn module thanh toán; đo lead time trước và sau bằng cùng thước.</text>
+
+  <!-- Năm bước -->
+  <rect class="app" x="20" y="50" width="128" height="74" rx="8"/>
+  <text class="hc" x="84" y="76">Gọi tên lãi</text>
+  <text class="sc" x="84" y="96">giao chậm thêm,</text>
+  <text class="sc" x="84" y="112">gây thêm sự cố</text>
+  <circle class="n" cx="30" cy="50" r="9"/><text class="nt" x="30" y="54">1</text>
+
+  <rect class="app" x="168" y="50" width="128" height="74" rx="8"/>
+  <text class="hc" x="232" y="76">Lấy số trước</text>
+  <text class="sc" x="232" y="96">change lead time,</text>
+  <text class="sc" x="232" y="112">change fail rate</text>
+  <circle class="n" cx="178" cy="50" r="9"/><text class="nt" x="178" y="54">2</text>
+
+  <rect class="ext" x="316" y="50" width="128" height="74" rx="8"/>
+  <text class="hc" x="380" y="76">Xin có giới hạn</text>
+  <text class="sc" x="380" y="96">phạm vi, thời hạn,</text>
+  <text class="sc" x="380" y="112">điều kiện dừng</text>
+  <circle class="n" cx="326" cy="50" r="9"/><text class="nt" x="326" y="54">3</text>
+
+  <rect class="ext" x="464" y="50" width="128" height="74" rx="8"/>
+  <text class="hc" x="528" y="76">Trả dần</text>
+  <text class="sc" x="528" y="96">bước nhỏ, mỗi bước</text>
+  <text class="sc" x="528" y="112">vẫn release được</text>
+  <circle class="n" cx="474" cy="50" r="9"/><text class="nt" x="474" y="54">4</text>
+
+  <rect class="srv" x="612" y="50" width="128" height="74" rx="8"/>
+  <text class="hc" x="676" y="76">Đo lại, báo</text>
+  <text class="sc" x="676" y="96">cùng thước bước 2,</text>
+  <text class="sc" x="676" y="112">kể cả kết quả nhỏ</text>
+  <circle class="n" cx="622" cy="50" r="9"/><text class="nt" x="622" y="54">5</text>
+
+  <path class="ln" d="M148,87 L166,87" marker-end="url(#a)"/>
+
+  <path class="ln" d="M296,87 L314,87" marker-end="url(#a)"/>
+
+  <path class="ln" d="M444,87 L462,87" marker-end="url(#a)"/>
+
+  <path class="ln" d="M592,87 L610,87" marker-end="url(#a)"/>
+
+  <!-- Thước đo -->
+  <rect class="grp" x="20" y="168" width="128" height="160" rx="10"/>
+  <text class="hl" x="32" y="192">Cùng một thước</text>
+  <text class="lg" x="32" y="214">change lead time:</text>
+  <text class="lg" x="32" y="232">số ngày từ commit</text>
+  <text class="lg" x="32" y="250">tới production</text>
+  <text class="lg" x="32" y="280">Đo ở bước 2,</text>
+  <text class="lg" x="32" y="298">đo lại ở bước 5.</text>
+
+  <path class="axis" d="M168,320 L740,320"/>
+  <path class="guide" d="M262,190 L706,190"/>
+  <!-- Trước: 5 ngày -->
+  <rect class="app" x="202" y="190" width="60" height="130"/>
+  <text class="an" x="232" y="182">5 ngày</text>
+  <text class="sc" x="232" y="338">trước khi dọn</text>
+  <!-- Sau: 2 ngày -->
+  <rect class="srv" x="646" y="268" width="60" height="52"/>
+  <text class="an" x="676" y="260">2 ngày</text>
+  <text class="sc" x="676" y="338">sau khi dọn</text>
+
+  <!-- Trong lúc trả nợ: tính năng vẫn ra -->
+  <text class="sc" x="454" y="280">tính năng vẫn release trong lúc dọn</text>
+  <path class="rel" d="M354,296 L361,303 L354,310 L347,303 z M404,296 L411,303 L404,310 L397,303 z M454,296 L461,303 L454,310 L447,303 z M504,296 L511,303 L504,310 L497,303 z M554,296 L561,303 L554,310 L547,303 z"/>
+  <path class="axis" d="M316,330 L316,336 L592,336 L592,330"/>
+  <text class="sc" x="454" y="352">khoản đã xin, ví dụ hai tuần</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">1</text>
+  <text class="lg" x="42" y="396">Nêu triệu chứng ai cũng thấy: giao chậm, sự cố.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">2</text>
+  <text class="lg" x="42" y="418">Chọn một hai thước DORA, ghi số trước khi dọn.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">3</text>
+  <text class="lg" x="42" y="440">Xin khoản có hạn: phạm vi, thời gian, điều kiện dừng.</text>
+  <circle class="n" cx="400" cy="392" r="8"/><text class="nt" x="400" y="396">4</text>
+  <text class="lg" x="414" y="396">Chia bước nhỏ; mỗi bước vẫn release được.</text>
+  <circle class="n" cx="400" cy="414" r="8"/><text class="nt" x="400" y="418">5</text>
+  <text class="lg" x="414" y="418">Đo lại bằng cùng thước, báo cả khi kết quả nhỏ.</text>
+  <text class="sc" x="380" y="466">Số 5 và 2 ngày là ví dụ của site; DORA định nghĩa change lead time là thời gian từ commit tới production.</text>
+</svg>

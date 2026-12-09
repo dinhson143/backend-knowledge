@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Law of Demeter: bên trái controller gọi chuỗi order.getCustomer().getAddress().getZipCode() nên phụ thuộc cả Order, Customer và Address, đổi Address thành List of Address làm vỡ controller; bên phải controller chỉ gọi order.getShippingZip(), Order tự hỏi Customer và Address, đổi Address chỉ sửa Order; phía dưới là ngoại lệ fluent builder trả về chính nó</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .hot { fill: #fff7f7; stroke: #d64545; stroke-width: 1.4; }
+      .dim { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .code { fill: #1f2937; stroke: #1f2937; stroke-width: 1; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .cn { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .cd { font-size: 12.5px; fill: #94a3b8; text-anchor: middle; }
+      .o { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #e2e8f0; }
+      .r { font-size: 11.5px; fill: #b91c1c; }
+      .g { font-size: 11.5px; fill: #047857; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .ld { stroke: #cbd5e1; stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="358" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Vi phạm -->
+  <rect class="grp" x="16" y="16" width="356" height="226" rx="12"/>
+  <text class="hl" x="28" y="38">Chuỗi getter: controller biết ba tầng</text>
+  <rect class="app" x="28" y="104" width="78" height="34" rx="7"/><text class="cn" x="67" y="126">Controller</text>
+  <rect class="box" x="118" y="104" width="70" height="34" rx="7"/><text class="cn" x="153" y="126">Order</text>
+  <rect class="box" x="200" y="104" width="78" height="34" rx="7"/><text class="cn" x="239" y="126">Customer</text>
+  <rect class="hot" x="290" y="104" width="72" height="34" rx="7"/><text class="cn" x="326" y="126">Address</text>
+  <path class="ln" d="M106,121 L116,121" marker-end="url(#a)"/>
+  <path class="lr" d="M67,104 C67,70 239,70 239,102" marker-end="url(#r)"/>
+  <path class="lr" d="M67,104 C67,52 326,52 326,102" marker-end="url(#r)"/>
+  <rect class="code" x="28" y="152" width="334" height="28" rx="6"/>
+  <text class="o" x="36" y="170">order.getCustomer().getAddress().getZipCode()</text>
+  <text class="r" x="28" y="204">Đổi Address thành List&lt;Address&gt;: controller vỡ.</text>
+  <text class="r" x="28" y="224">Controller phụ thuộc cấu trúc của 3 class.</text>
+
+  <!-- Đúng LoD -->
+  <rect class="grp" x="388" y="16" width="356" height="226" rx="12"/>
+  <text class="hl" x="400" y="38">LoD: chỉ nói với hàng xóm trực tiếp</text>
+  <rect class="app" x="400" y="104" width="78" height="34" rx="7"/><text class="cn" x="439" y="126">Controller</text>
+  <rect class="box" x="490" y="104" width="70" height="34" rx="7"/><text class="cn" x="525" y="126">Order</text>
+  <rect class="dim" x="572" y="104" width="78" height="34" rx="7"/><text class="cd" x="611" y="126">Customer</text>
+  <rect class="dim" x="662" y="104" width="72" height="34" rx="7"/><text class="cd" x="698" y="126">Address</text>
+  <path class="ln" d="M478,121 L488,121" marker-end="url(#a)"/>
+  <path class="ld" d="M560,121 L570,121"/>
+  <path class="ld" d="M650,121 L660,121"/>
+  <text class="sc" x="572" y="94">chi tiết bên trong Order</text>
+  <rect class="code" x="400" y="152" width="334" height="28" rx="6"/>
+  <text class="o" x="408" y="170">order.getShippingZip()</text>
+  <text class="g" x="400" y="204">Đổi Address: chỉ Order phải sửa.</text>
+  <text class="g" x="400" y="224">Đổi lại: Order thêm một method wrapper.</text>
+
+  <!-- Ngoại lệ -->
+  <rect class="grp" x="16" y="256" width="728" height="90" rx="12"/>
+  <text class="hl" x="28" y="278">Không vi phạm: fluent chain trả về cùng object</text>
+  <rect class="code" x="28" y="292" width="290" height="28" rx="6"/>
+  <text class="o" x="36" y="310">builder.setName("John").build()</text>
+  <text class="sc" x="334" y="304">setName() trả về chính builder, nên caller vẫn chỉ</text>
+  <text class="sc" x="334" y="322">nói chuyện với một object, không lần vào object khác.</text>
+</svg>

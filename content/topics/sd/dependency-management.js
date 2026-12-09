@@ -13,7 +13,40 @@ BK.topic({
     idea: "Lockfile làm mọi lần cài giống nhau; thay đổi version chỉ vào qua PR có test, do bot mở theo lịch.",
     tradeoff: "Phải review và merge PR cập nhật liên tục; để dồn lâu thì nâng major thành dự án riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dependency-management-update-pr.svg",
+      caption: "Một bản cập nhật dependency đi vào nhánh chính: bot mở PR, lockfile chốt version và hash, CI cài đúng lockfile, review diff rồi merge.",
+      source: "https://docs.npmjs.com/cli/v11/commands/npm-ci",
+    },
+  ],
   sections: [
+    {
+      title: "Một bản cập nhật đi vào nhánh chính",
+      flow: true,
+      points: [
+        {
+          t: "**Bot mở PR theo lịch**, sau thời gian cooldown.",
+          why: "Dependabot `cooldown` và Renovate `minimumReleaseAge` chờ vài ngày sau khi version mới ra mới đề xuất, tránh bản lỗi hoặc bị gỡ ngay sau phát hành (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference).",
+        },
+        {
+          t: "**Lockfile chốt version và hash** của cả cây, kể cả transitive.",
+          why: "Mỗi mục trong `package-lock.json` có `integrity` là chuỗi Subresource Integrity (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Registry trả file khác cùng version thì hash không khớp và cài thất bại.",
+        },
+        {
+          t: "**CI cài bằng `npm ci`** — lock lệch manifest thì fail.",
+          why: "`npm ci` không ghi lại lockfile (https://docs.npmjs.com/cli/v11/commands/npm-ci). Dùng `npm install` trong CI thì lockfile có thể bị sửa, cây cài ra khác bản đã review.",
+        },
+        {
+          t: "**Review diff lockfile**, nhất là package transitive mới.",
+          why: "Một dòng đổi trong manifest có thể kéo vào hàng chục package; package lạ trong lockfile là chỗ package độc lọt vào mà `package.json` không cho thấy.",
+        },
+        {
+          t: "**Auto-merge chỉ patch có test đủ tin**; major cần người đọc changelog.",
+          why: "Major theo SemVer là thay đổi không tương thích (https://semver.org/). Auto-merge chuyển rủi ro sang test suite: test yếu thì bản lỗi vào thẳng nhánh chính.",
+        },
+      ],
+    },
     {
       title: "Range trong manifest: chỗ hay hiểu sai",
       table: {

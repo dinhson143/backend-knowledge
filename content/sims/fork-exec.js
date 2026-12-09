@@ -1,7 +1,7 @@
 BK.sim({
   id: "fork-exec",
   title: "fork, exec, wait và zombie",
-  topics: ["os-process-lifecycle"],
+  topics: ["os-process-lifecycle", "os-memory-overcommit"],
   scenario: "Bash chạy `ls -l > out.txt`; xem từng syscall giữa bash, kernel và process con, rồi xem cha quên `wait()` thì sao.",
   context: "`fork()` nhân bản process (cha nhận PID con, con nhận 0), `execve()` thay chương trình nhưng giữ PID và fd, `waitpid()` đọc exit status và xoá bản ghi của con. Theo dõi chữ dưới mỗi node và dưới **Bảng process** (kernel còn giữ gì).",
   nodes: [

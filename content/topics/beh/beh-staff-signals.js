@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chọn chuyện có nhiều team, có hướng kỹ thuật dài hạn, và nói rõ bạn đổi được gì ở mức tổ chức.",
     tradeoff: "Chuyện tổ chức dài và nhiều bên; dễ kể lan man hoặc nhận công của nhiều người.",
   },
+  diagrams: [
+    {
+      src: "content/svg/beh-staff-signals-debrief.svg",
+      caption: "Từ ghi chú tới cấp: mỗi interviewer ghi theo rubric và ra hai đề xuất riêng, debrief gom lại, kết quả là tuyển đúng cấp, down-level hoặc không tuyển.",
+      source: "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "Senior", "Staff"],
     rows: [

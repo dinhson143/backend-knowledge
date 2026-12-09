@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gọi tên thứ hai chỗ code phải đồng ý với nhau, rồi đổi sang dạng yếu hơn hoặc kéo chúng lại gần nhau.",
     tradeoff: "Không bỏ hết được coupling: mọi lời gọi đều phải đồng ý ít nhất về tên, nên mục tiêu là giảm, không xoá.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-coupling-cohesion-connascence-grid.svg",
+      caption: "Lưới strength nhân locality của connascence: qua ranh giới module chỉ nên dính bằng name và type, còn dạng mạnh chỉ chấp nhận khi hai chỗ ở gần nhau.",
+      source: "https://connascence.io/locality.html",
+    },
+  ],
   table: {
     head: ["Khái niệm", "Đo gì", "Muốn"],
     rows: [

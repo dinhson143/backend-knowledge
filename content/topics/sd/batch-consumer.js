@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gom vài trăm message trong vài trăm mili giây, ghi một lệnh bulk, rồi mới ack cả lô.",
     tradeoff: "Thêm độ trễ bằng cửa sổ gom, lô lớn retry đắt, và phải tự xử lý lô thành công một phần.",
   },
+  diagrams: [
+    {
+      src: "content/svg/batch-consumer-loop.svg",
+      caption: "Một vòng batch consumer: buffer chưa ack, flush khi chạm ngưỡng đầu tiên, ghi một lệnh bulk, tách 2 item lỗi rồi chỉ ack 498 item đã ghi.",
+      source: "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+    },
+  ],
   sections: [
     {
       title: "Một vòng của batch consumer",

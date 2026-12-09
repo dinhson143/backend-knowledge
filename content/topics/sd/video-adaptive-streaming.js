@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chuẩn bị sẵn nhiều bản chất lượng cắt cùng nhịp, để player đổi bản ở ranh giới segment kế tiếp.",
     tradeoff: "Tốn compute transcode và dung lượng cho mỗi rendition, và latency live tăng theo độ dài segment.",
   },
+  diagrams: [
+    {
+      src: "content/svg/video-adaptive-streaming-abr.svg",
+      caption: "Ladder nhiều rendition cắt segment thẳng hàng theo IDR, playlist liệt kê rendition, và player chọn bậc cho từng segment theo mạng.",
+      source: "https://www.rfc-editor.org/rfc/rfc8216",
+    },
+  ],
   sections: [
     {
       title: "Từ file gốc tới player",

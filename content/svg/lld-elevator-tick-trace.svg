@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Tầng của một thang theo từng tick: bắt đầu ở tầng 0 với hai request, DESTINATION 8 trong cabin và PICKUP_DOWN ở tầng 4; tick 1 đến 4 đi lên qua tầng 4 mà không dừng; tick 5 đến 8 lên tầng 8; tick 9 dừng ở tầng 8; tick 10 đảo sang DOWN và đứng yên; tick 11 đến 14 đi xuống tầng 4; tick 15 dừng đón khách rồi về IDLE</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .ax { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .gr { stroke: #eef2f6; stroke-width: 1; fill: none; }
+      .req { stroke: #d9a23a; stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+      .path { stroke: #1d4ed8; stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+      .pt { fill: #1d4ed8; }
+      .stop { fill: #14a37f; stroke: #ffffff; stroke-width: 1.5; }
+      .turn { fill: #d9a23a; stroke: #ffffff; stroke-width: 1.5; }
+      .pass { fill: #ffffff; stroke: #d64545; stroke-width: 2; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .tk { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .fl { font-size: 11.5px; fill: #64748b; text-anchor: end; }
+      .rq { font-size: 11.5px; fill: #b45309; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="h" x="20" y="28">Một thang, tầng 0 → 9: cabin bấm 8, khách ở tầng 4 bấm DOWN</text>
+  <text class="t" x="20" y="48">Mỗi step() thang đi một tầng, dừng, hoặc đảo chiều; dừng và đảo chiều không di chuyển.</text>
+
+  <!-- Lưới: x = 70 + tick*26, y = 400 - tầng*32 -->
+  <g class="gr">
+    <path d="M70,368 H460"/><path d="M70,336 H460"/><path d="M70,304 H460"/><path d="M70,272 H460"/><path d="M70,240 H460"/>
+    <path d="M70,208 H460"/><path d="M70,176 H460"/><path d="M70,144 H460"/><path d="M70,112 H460"/>
+  </g>
+  <path class="ax" d="M70,100 V400 H468"/>
+  <text class="fl" x="62" y="404">0</text><text class="fl" x="62" y="340">2</text><text class="fl" x="62" y="276">4</text>
+  <text class="fl" x="62" y="212">6</text><text class="fl" x="62" y="148">8</text><text class="fl" x="62" y="116">9</text>
+  <text class="hl" x="20" y="88">Tầng</text>
+  <text class="tk" x="70" y="418">0</text><text class="tk" x="174" y="418">4</text><text class="tk" x="278" y="418">8</text>
+  <text class="tk" x="304" y="418">9</text><text class="tk" x="330" y="418">10</text><text class="tk" x="434" y="418">14</text><text class="tk" x="460" y="418">15</text>
+  <text class="hl" x="265" y="440" text-anchor="middle">tick (số lần gọi step())</text>
+
+  <!-- Hai request -->
+  <path class="req" d="M70,144 H460"/>
+  <text class="rq" x="76" y="137">DESTINATION 8 (trong cabin)</text>
+  <path class="req" d="M70,272 H460"/>
+  <text class="rq" x="200" y="290">PICKUP_DOWN ở tầng 4</text>
+
+  <!-- Đường đi -->
+  <path class="path" d="M70,400 L278,144 L330,144 L434,272 L460,272"/>
+  <circle class="pt" cx="70" cy="400" r="4"/>
+  <circle class="pass" cx="174" cy="272" r="6"/>
+  <circle class="stop" cx="304" cy="144" r="6.5"/>
+  <circle class="turn" cx="330" cy="144" r="6.5"/>
+  <circle class="stop" cx="460" cy="272" r="6.5"/>
+
+  <!-- Số bước -->
+  <circle class="n" cx="108" cy="318" r="9"/><text class="nt" x="108" y="322">1</text>
+  <circle class="n" cx="196" cy="206" r="9"/><text class="nt" x="196" y="210">2</text>
+  <circle class="n" cx="304" cy="120" r="9"/><text class="nt" x="304" y="124">3</text>
+  <circle class="n" cx="330" cy="120" r="9"/><text class="nt" x="330" y="124">4</text>
+  <circle class="n" cx="404" cy="190" r="9"/><text class="nt" x="404" y="194">5</text>
+
+  <!-- Chú giải từng bước -->
+  <rect class="panel" x="488" y="66" width="256" height="384" rx="12"/>
+  <text class="hl" x="502" y="88">Từng bước</text>
+  <circle class="n" cx="510" cy="111" r="8"/><text class="nt" x="510" y="115">1</text>
+  <text class="lg" x="524" y="115">Tick 1–4: lên tới tầng 4, không dừng</text>
+  <text class="lg" x="524" y="131">vì request ở đó là PICKUP_DOWN.</text>
+  <circle class="n" cx="510" cy="155" r="8"/><text class="nt" x="510" y="159">2</text>
+  <text class="lg" x="524" y="159">Tick 5–8: đi tiếp lên tầng 8.</text>
+  <circle class="n" cx="510" cy="183" r="8"/><text class="nt" x="510" y="187">3</text>
+  <text class="lg" x="524" y="187">Tick 9: dừng ở tầng 8, xoá</text>
+  <text class="lg" x="524" y="203">DESTINATION 8; tick này không đi.</text>
+  <circle class="n" cx="510" cy="227" r="8"/><text class="nt" x="510" y="231">4</text>
+  <text class="lg" x="524" y="231">Tick 10: phía trên hết request nên</text>
+  <text class="lg" x="524" y="247">đảo sang DOWN, vẫn đứng ở tầng 8.</text>
+  <circle class="n" cx="510" cy="271" r="8"/><text class="nt" x="510" y="275">5</text>
+  <text class="lg" x="524" y="275">Tick 11–15: xuống tầng 4, dừng đón</text>
+  <text class="lg" x="524" y="291">khách, hết request nên về IDLE.</text>
+
+  <line x1="502" y1="312" x2="730" y2="312" stroke="#e2e8f0"/>
+  <circle class="pass" cx="510" cy="333" r="6"/><text class="lg" x="524" y="337">đi qua, không dừng (ngược chiều)</text>
+  <circle class="stop" cx="510" cy="359" r="6.5"/><text class="lg" x="524" y="363">dừng, xoá request đã phục vụ</text>
+  <circle class="turn" cx="510" cy="385" r="6.5"/><text class="lg" x="524" y="389">đảo chiều</text>
+  <path class="req" d="M502,411 H518"/><text class="lg" x="524" y="415">tầng có request đang chờ</text>
+  <text class="lg" x="502" y="439">Đường ngang = tick đứng yên.</text>
+</svg>

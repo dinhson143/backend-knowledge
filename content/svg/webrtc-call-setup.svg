@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thiết lập một cuộc gọi WebRTC: caller gửi SDP offer qua signaling server, callee trả answer, hai bên gom candidate từ STUN, TURN và đổi qua signaling, ICE thử từng cặp candidate, rồi media SRTP chảy thẳng giữa hai peer hoặc vòng qua TURN khi không nối thẳng được</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Signaling chỉ chuyển SDP và candidate. Media không đi qua signaling server.</text>
+  <rect class="app" x="20" y="60" width="150" height="70" rx="8"/>
+  <text class="hc" x="95" y="83">Caller (An)</text>
+  <text class="sc" x="95" y="100">trình duyệt</text>
+  <text class="sc" x="95" y="117">sau NAT</text>
+  <rect class="app" x="590" y="60" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="83">Callee (Bình)</text>
+  <text class="sc" x="665" y="100">trình duyệt</text>
+  <text class="sc" x="665" y="117">sau NAT</text>
+  <rect class="srv" x="285" y="44" width="190" height="56" rx="8"/>
+  <text class="hc" x="380" y="69">Signaling server</text>
+  <text class="sc" x="380" y="86">WebSocket · của bạn</text>
+  <rect class="box" x="220" y="230" width="140" height="52" rx="8"/>
+  <text class="hc" x="290" y="253">STUN server</text>
+  <text class="sc" x="290" y="270">trả IP:port public</text>
+  <rect class="ext" x="400" y="230" width="140" height="52" rx="8"/>
+  <text class="hc" x="470" y="253">TURN server</text>
+  <text class="sc" x="470" y="270">relay · 3478, 5349</text>
+  <path class="ln" d="M170,70 L283,62" marker-end="url(#a)"/>
+  <path class="ln" d="M475,62 L588,70" marker-end="url(#a)"/>
+  <circle class="n" cx="226" cy="56" r="9"/><text class="nt" x="226" y="60">1</text>
+  <rect x="498.6" y="42" width="62.7" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="530" y="54">SDP offer</text>
+  <path class="ln dash" d="M588,96 L475,88" marker-end="url(#a)"/>
+  <path class="ln dash" d="M283,88 L170,96" marker-end="url(#a)"/>
+  <circle class="n" cx="226" cy="100" r="9"/><text class="nt" x="226" y="104">2</text>
+  <rect x="495.5" y="92" width="69.0" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="530" y="104">SDP answer</text>
+  <path class="ln" d="M110,130 L110,256 L218,256" marker-end="url(#a)"/>
+  <path class="ln" d="M650,130 L650,256 L542,256" marker-end="url(#a)"/>
+  <circle class="n" cx="110" cy="196" r="9"/><text class="nt" x="110" y="200">3</text>
+  <circle class="n" cx="650" cy="196" r="9"/><text class="nt" x="650" y="200">3</text>
+  <text class="s" x="122" y="270">hỏi STUN, TURN</text>
+  <path class="ln dash" d="M170,150 L588,150" marker-end="url(#a)"/>
+  <path class="ln dash" d="M588,160 L172,160"/>
+  <circle class="n" cx="380" cy="155" r="9"/><text class="nt" x="380" y="159">4</text>
+  <rect x="207.2" y="134" width="125.7" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="270" y="146">STUN check từng cặp</text>
+  <path class="cv2" d="M170,190 L588,190"/>
+  <circle class="n" cx="380" cy="190" r="9"/><text class="nt" x="380" y="194">5</text>
+  <rect x="194.6" y="172" width="150.9" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="270" y="184">SRTP trực tiếp nếu được</text>
+  <path class="ln" d="M170,206 L398,244" marker-end="url(#a)" style="stroke:#d9a23a"/>
+  <path class="ln" d="M542,244 L604,132" marker-end="url(#a)" style="stroke:#d9a23a"/>
+  <rect x="183.6" y="202" width="232.8" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="300" y="214">không nối thẳng được: relay qua TURN</text>
+  <text class="s" x="20" y="306">Candidate: host (IP trên máy), server-reflexive (qua STUN), relayed (qua TURN, ưu tiên thấp nhất).</text>
+  <text class="s" x="20" y="324">Symmetric NAT làm địa chỉ từ STUN vô dụng, nên luôn chuẩn bị TURN.</text>
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
+  <text class="lg" x="42" y="366">Caller tạo SDP offer, setLocalDescription, gửi đi.</text>
+  <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">2</text>
+  <text class="lg" x="42" y="386">Callee đặt remote description, trả SDP answer.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">3</text>
+  <text class="lg" x="42" y="406">Mỗi bên gom candidate và gửi qua signaling.</text>
+  <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">4</text>
+  <text class="lg" x="402" y="366">ICE thử từng cặp candidate theo độ ưu tiên.</text>
+  <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">5</text>
+  <text class="lg" x="402" y="386">Media chảy có mã hoá: SRTP, data qua DTLS.</text>
+</svg>

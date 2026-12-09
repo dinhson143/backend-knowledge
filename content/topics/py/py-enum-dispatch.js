@@ -17,6 +17,13 @@ BK.topic({
     idea: "Gom trạng thái vào `StrEnum` để gõ sai là lỗi ngay; mỗi kiểu một hàm đăng ký vào `singledispatch`.",
     tradeoff: "Enum cố định lúc viết code, thêm trạng thái phải deploy; dispatch theo kiểu khó đọc hơn khi MRO phức tạp.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-enum-dispatch-mro.svg",
+      caption: "singledispatch đi theo MRO của Status nên hàm cho str thắng hàm cho Enum, tới khi đăng ký hàm riêng cho StrEnum.",
+      source: "https://docs.python.org/3/library/functools.html#functools.singledispatch",
+    },
+  ],
   table: {
     head: ["Loại", "Member cũng là", "`str(member)`", "`== giá trị thô`"],
     rows: [
@@ -65,6 +72,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "singledispatch chọn hàm",
+      flow: true,
+      points: [
+        {
+          t: "**Lấy kiểu tham số đầu** — `to_json(Status.PAID)` chỉ nhìn `type(Status.PAID)`, tức `Status`.",
+          why: "`singledispatch` tra bảng `registry` theo kiểu tham số đầu (https://docs.python.org/3/library/functools.html). Các tham số sau không ảnh hưởng việc chọn hàm.",
+        },
+        {
+          t: "**Đi theo MRO** — thứ tự `Status`, `StrEnum`, `str`, `ReprEnum`, `Enum`, `object`; dừng ở kiểu đầu tiên có hàm.",
+          why: "Chạy thử trên 3.14.6: `Status.__mro__` đúng thứ tự trên. Kiểu chưa đăng ký đi theo MRO, cuối cùng về hàm gốc đăng ký cho `object` (https://docs.python.org/3/library/functools.html).",
+        },
+        {
+          t: "**`str` thắng `Enum`** — hàm `plain` cho `str` khớp trước, trả nguyên member thay vì chuỗi.",
+          why: "`StrEnum` kế thừa `str` trước `ReprEnum` và `Enum`, nên `to_json.dispatch(Status) is plain` là `True`. Kết quả có kiểu `Status`, không phải `str`.",
+        },
+        {
+          t: "**Đăng ký kiểu cụ thể hơn** — thêm hàm cho `StrEnum` thì dispatch dừng ở ô thứ 2 và trả `str(obj)`.",
+          why: "Dùng `f.dispatch(T)` để xem trước kiểu `T` vào hàm nào (https://docs.python.org/3/library/functools.html). Kiểu không đăng ký như `float` rơi về hàm gốc và ném `TypeError`.",
+        },
+      ],
+    },
     {
       title: "StrEnum ở biên JSON, singledispatch và bẫy MRO",
       intro: "Hàm `to_json` đăng ký cho `Enum` và `str`. `Status` thừa kế cả hai, MRO đặt `str` trước `Enum` nên dispatch vào nhánh `str`.",

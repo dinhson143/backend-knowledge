@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cho bên gửi biết MTU thật của đường đi: mở ICMP, clamp MSS ở cửa tunnel, hoặc bật PLPMTUD.",
     tradeoff: "MTU nhỏ hơn an toàn nhưng tốn thêm header mỗi gói; MTU lớn chỉ lợi khi cả đường đi hỗ trợ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-mtu-pmtud-black-hole.svg",
+      caption: "Router cửa tunnel báo ICMP để server hạ PMTU xuống 1450, còn khi firewall chặn ICMP thì gói lớn rớt im lặng và kết nối treo.",
+      source: "https://www.rfc-editor.org/rfc/rfc2923#section-2.1",
+    },
+  ],
   table: {
     head: ["Đường đi", "Header thêm", "MTU còn lại trên link 1500"],
     rows: [

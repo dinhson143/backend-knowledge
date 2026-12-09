@@ -14,6 +14,13 @@ BK.topic({
     idea: "Giữ code tuần tự một thread mỗi request, nhưng runtime gỡ thread đang chờ khỏi OS thread.",
     tradeoff: "Có chỗ runtime không gỡ được, CPU-bound không lợi gì, và giới hạn DB vẫn phải tự đặt.",
   },
+  diagrams: [
+    {
+      src: "content/svg/thr-green-threads-mount.svg",
+      caption: "Virtual thread chặn I/O thì unmount khỏi carrier, carrier chạy việc khác, và khi I/O xong nó chạy tiếp trên carrier nào đang rảnh.",
+      source: "https://openjdk.org/jeps/444",
+    },
+  ],
   table: {
     head: ["", "OS thread (platform thread)", "Goroutine (Go)", "Virtual thread (Java 21+)", "Coroutine `asyncio` (Python)"],
     rows: [
@@ -58,6 +65,34 @@ BK.topic({
     {
       t: "**Python không có green thread chuẩn**: `asyncio` là coroutine hợp tác, phải viết `async`/`await`, hàm blocking chặn cả loop.",
       why: "Java đời đầu có green thread M:1, không dùng được nhiều core; virtual thread là M:N.",
+    },
+  ],
+  sections: [
+    {
+      title: "Virtual thread chặn I/O thì sao",
+      flow: true,
+      points: [
+        {
+          t: "**Scheduler mount** virtual thread lên một carrier, tức một platform thread của ForkJoinPool.",
+          why: "Code trong virtual thread vẫn viết blocking, tuần tự; JDK lo phần còn lại (https://openjdk.org/jeps/444). Số carrier mặc định bằng số processor, nên N nhỏ dù M lớn.",
+        },
+        {
+          t: "**Gọi I/O chặn**: JDK gọi bản non-blocking, unmount virtual thread và chép stack frame vào heap.",
+          why: "Nhờ unmount, carrier không bị giữ trong lúc chờ (https://openjdk.org/jeps/444). Nếu thread bị pin, ví dụ chặn trong `synchronized` ở JDK 21–23, thì carrier đứng chờ cùng.",
+        },
+        {
+          t: "**Carrier rảnh** lấy virtual thread khác từ hàng đợi và chạy ngay.",
+          why: "Đây là chỗ M:N có lợi: vài carrier phục vụ hàng nghìn việc đang chờ. Việc CPU-bound không có lúc chờ nên không lợi gì.",
+        },
+        {
+          t: "**I/O sẵn sàng** thì virtual thread vào lại hàng đợi của scheduler.",
+          why: "JDK được báo khi thao tác non-blocking xong rồi đưa virtual thread trở lại scheduler (https://openjdk.org/jeps/444). Không có báo này thì phải có thread ngồi chờ, mất hết lợi ích.",
+        },
+        {
+          t: "**Mount lại** trên carrier nào đang rảnh và chạy tiếp từ chỗ dừng.",
+          why: "Carrier lần này có thể khác lần trước, nên `ThreadLocal` gắn với carrier không dùng để giữ trạng thái của virtual thread được. Stack chép từ heap về nên code thấy như chưa từng dừng.",
+        },
+      ],
     },
   ],
   tips: [

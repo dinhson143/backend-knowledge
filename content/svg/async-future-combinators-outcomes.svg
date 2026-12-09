@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba việc: A thành công lúc 100 ms, B lỗi lúc 40 ms, C thành công lúc 200 ms; Promise.all reject lúc 40 ms nhưng A và C vẫn chạy; allSettled trả đủ kết quả lúc 200 ms; race settle theo lỗi của B lúc 40 ms; any trả A lúc 100 ms; TaskGroup ném lỗi lúc 40 ms và huỷ A, C</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Cùng ba việc, mỗi combinator trả gì và khi nào</text>
+  <text class="t" x="20" y="67">A: user()</text>
+  <rect class="srv" x="210" y="52" width="160" height="20" rx="3"/>
+  <text class="sc" x="290" y="66">ok</text>
+  <text class="t" x="20" y="95">B: ads()</text>
+  <rect class="red" x="210" y="80" width="64" height="20" rx="3"/>
+  <text class="sc" x="242" y="94">lỗi</text>
+  <text class="t" x="20" y="123">C: recs()</text>
+  <rect class="srv" x="210" y="108" width="320" height="20" rx="3"/>
+  <text class="sc" x="370" y="122">ok</text>
+  <line x1="16" y1="140" x2="744" y2="140" stroke="#e2e8f0"/>
+  <text class="tb" x="20" y="171">Promise.all / gather</text>
+  <rect class="grp" x="210" y="156" width="64" height="22" rx="3"/>
+  <text class="sc" x="242" y="171">chờ</text>
+  <rect class="red" x="278" y="156" width="160" height="22" rx="3"/>
+  <text class="sc" x="358" y="171">reject: lỗi của B</text>
+  <text class="bad" x="446" y="171">A, C vẫn chạy tiếp</text>
+  <text class="tb" x="20" y="211">allSettled</text>
+  <rect class="grp" x="210" y="196" width="320" height="22" rx="3"/>
+  <text class="sc" x="370" y="211">chờ</text>
+  <rect class="srv" x="534" y="196" width="160" height="22" rx="3"/>
+  <text class="sc" x="614" y="211">đủ 3 kết quả, kể cả lỗi</text>
+  <text class="tb" x="20" y="251">Promise.race</text>
+  <rect class="grp" x="210" y="236" width="64" height="22" rx="3"/>
+  <text class="sc" x="242" y="251">chờ</text>
+  <rect class="red" x="278" y="236" width="160" height="22" rx="3"/>
+  <text class="sc" x="358" y="251">lỗi của B (xong đầu)</text>
+  <text class="bad" x="446" y="251">A, C vẫn chạy tiếp</text>
+  <text class="tb" x="20" y="291">Promise.any</text>
+  <rect class="grp" x="210" y="276" width="160" height="22" rx="3"/>
+  <text class="sc" x="290" y="291">chờ</text>
+  <rect class="srv" x="374" y="276" width="160" height="22" rx="3"/>
+  <text class="sc" x="454" y="291">kết quả A</text>
+  <text class="bad" x="542" y="291">B bị bỏ qua, C vẫn chạy</text>
+  <text class="tb" x="20" y="331">TaskGroup (3.11+)</text>
+  <rect class="grp" x="210" y="316" width="64" height="22" rx="3"/>
+  <text class="sc" x="242" y="331">chờ</text>
+  <rect class="red" x="278" y="316" width="160" height="22" rx="3"/>
+  <text class="sc" x="358" y="331">ExceptionGroup</text>
+  <text class="good" x="446" y="331">A, C bị huỷ</text>
+  <path class="ln" d="M210,362 L550,362" marker-end="url(#a)"/>
+  <line x1="210" y1="359" x2="210" y2="365" stroke="#64748b"/>
+  <text class="sc" x="210" y="380">0 ms</text>
+  <line x1="274" y1="359" x2="274" y2="365" stroke="#64748b"/>
+  <text class="sc" x="274" y="380">40 ms</text>
+  <line x1="370" y1="359" x2="370" y2="365" stroke="#64748b"/>
+  <text class="sc" x="370" y="380">100 ms</text>
+  <line x1="530" y1="359" x2="530" y2="365" stroke="#64748b"/>
+  <text class="sc" x="530" y="380">200 ms</text>
+</svg>

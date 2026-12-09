@@ -15,6 +15,13 @@ BK.topic({
     idea: "Viết `__eq__` thì phải viết `__hash__`: Python tự đặt `__hash__ = None` khi chỉ ghi đè `__eq__`.",
     tradeoff: "Ghi đè toán tử quá tay làm code khó đọc; class chứa dữ liệu thì dùng `dataclass`.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-data-model-dispatch.svg",
+      caption: "`2 + V(1)` đi qua bốn bước: tra `int.__add__` trên type, nhận `NotImplemented`, thử `V.__radd__` của vế phải, cả hai thất bại thì `TypeError`; bên phải là thứ tự `in` rơi từ `__contains__` xuống `__iter__` rồi `__getitem__`.",
+      source: "https://docs.python.org/3/reference/datamodel.html",
+    },
+  ],
   table: {
     head: ["Cú pháp / hàm", "Dunder method", "Ghi chú"],
     rows: [
@@ -69,6 +76,31 @@ BK.topic({
     {
       t: "**Dunder `None` tắt giao thức** — `__iter__ = None` làm class không duyệt được.",
       why: "Python coi `None` là lời tuyên bố class không hỗ trợ giao thức đó, nên không rơi về `__getitem__` dù class có nó (https://docs.python.org/3/reference/datamodel.html).",
+    },
+  ],
+  sections: [
+    {
+      title: "Python chạy `2 + V(1)` thế nào",
+      intro: "Bốn bước theo đúng số trong hình; `V` định nghĩa `__add__` và `__radd__` nhận `int`.",
+      flow: true,
+      points: [
+        {
+          t: "**Tra `__add__` trên type vế trái** — ở đây là `int.__add__(2, V(1))`.",
+          why: "Interpreter tra special method trên type, bỏ qua `__dict__` của instance, nên gán dunder lên instance không có tác dụng (https://docs.python.org/3/reference/datamodel.html).",
+        },
+        {
+          t: "**Vế trái trả `NotImplemented`** vì `int` không biết cộng `V`.",
+          why: "`NotImplemented` là tín hiệu \"thử phía kia\"; nếu method `raise` thay vì trả nó thì Python dừng luôn và không bao giờ tới `__radd__` (https://docs.python.org/3/reference/datamodel.html).",
+        },
+        {
+          t: "**Thử `__radd__` trên type vế phải** — Python gọi `V.__radd__(V(1), 2)` và nhận `V(3)`.",
+          why: "Nhờ bước này `2 + V(1)` chạy được mà không phải sửa `int`. Thiếu `__radd__` thì chỉ `V(1) + 2` chạy, còn `2 + V(1)` ném lỗi (https://docs.python.org/3/reference/datamodel.html).",
+        },
+        {
+          t: "**Cả hai trả `NotImplemented`** thì Python ném `TypeError`.",
+          why: "Đây là lỗi người dùng thấy khi hai kiểu không cộng được với nhau; method chỉ cần trả `NotImplemented`, Python tự dựng lỗi.",
+        },
+      ],
     },
   ],
   tips: [

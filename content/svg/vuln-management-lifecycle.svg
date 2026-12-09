@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 464" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời một lỗ hổng: scanner, pentest, bug bounty và báo cáo qua security.txt đổ vào một hàng đợi; gán asset và team owner; xếp mức và đặt hạn theo policy, có bằng chứng bị khai thác và phơi ra Internet thì hạn ngắn hơn; khắc phục bằng vá, cấu hình, cô lập hoặc gỡ; quét lại hoặc kiểm version đang chạy rồi mới đóng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="462" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ticket chỉ đóng khi version đang chạy đã đổi, không đóng theo lời báo trên ticket.</text>
+  <rect class="box" x="20" y="50" width="130" height="34" rx="8"/>
+  <text class="hc" x="85" y="71">Scanner</text>
+  <rect class="box" x="20" y="92" width="130" height="34" rx="8"/>
+  <text class="hc" x="85" y="113">Pentest</text>
+  <rect class="box" x="20" y="134" width="130" height="34" rx="8"/>
+  <text class="hc" x="85" y="155">Bug bounty</text>
+  <rect class="box" x="20" y="176" width="130" height="34" rx="8"/>
+  <text class="hc" x="85" y="197">security.txt</text>
+  <rect class="app" x="200" y="100" width="120" height="54" rx="8"/>
+  <text class="hc" x="260" y="123">Hàng đợi</text>
+  <text class="sc" x="260" y="140">một nơi</text>
+  <circle class="n" cx="202" cy="102" r="9"/><text class="nt" x="202" y="106">1</text>
+  <rect class="app" x="360" y="100" width="120" height="70" rx="8"/>
+  <text class="hc" x="420" y="123">Asset, owner</text>
+  <text class="sc" x="420" y="140">service, image</text>
+  <text class="sc" x="420" y="156">team sửa</text>
+  <circle class="n" cx="362" cy="102" r="9"/><text class="nt" x="362" y="106">2</text>
+  <rect class="ext" x="520" y="100" width="220" height="70" rx="8"/>
+  <text class="hc" x="630" y="123">Mức + hạn theo policy</text>
+  <text class="sc" x="630" y="140">bị khai thác, phơi Internet</text>
+  <text class="sc" x="630" y="156">→ hạn ngắn hơn</text>
+  <circle class="n" cx="522" cy="102" r="9"/><text class="nt" x="522" y="106">3</text>
+  <rect class="srv" x="520" y="230" width="220" height="54" rx="8"/>
+  <text class="hc" x="630" y="253">Khắc phục</text>
+  <text class="sc" x="630" y="270">vá · cấu hình · cô lập · gỡ</text>
+  <circle class="n" cx="522" cy="232" r="9"/><text class="nt" x="522" y="236">4</text>
+  <rect class="srv" x="200" y="230" width="280" height="54" rx="8"/>
+  <text class="hc" x="340" y="253">Xác minh rồi đóng</text>
+  <text class="sc" x="340" y="270">quét lại, kiểm version đang chạy</text>
+  <circle class="n" cx="202" cy="232" r="9"/><text class="nt" x="202" y="236">5</text>
+  <path class="ln" d="M150,67 L175,67 L175,130 L198,130" marker-end="url(#a)"/>
+  <path class="ln" d="M150,109 L175,109" marker-end="url(#a)"/>
+  <path class="ln" d="M150,151 L175,151" marker-end="url(#a)"/>
+  <path class="ln" d="M150,193 L175,193 L175,140" marker-end="url(#a)"/>
+  <path class="ln" d="M320,127 L360,127" marker-end="url(#a)"/>
+  <path class="ln" d="M480,135 L520,135" marker-end="url(#a)"/>
+  <path class="ln" d="M630,170 L630,230" marker-end="url(#a)"/>
+  <path class="ln" d="M520,257 L480,257" marker-end="url(#a)"/>
+  <path class="lnr dash" d="M340,290 L340,310 L630,310 L630,294" marker-end="url(#ar)"/>
+  <text class="lb" x="485" y="324" style="text-anchor:middle">chưa đổi → mở lại</text>
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="352" r="8"/><text class="nt" x="28" y="356">1</text>
+  <text class="lg" x="42" y="356">Gom phát hiện từ mọi nguồn vào một hàng đợi.</text>
+  <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">2</text>
+  <text class="lg" x="42" y="376">Biết lỗ hổng ở service, image, host nào và team nào sửa.</text>
+  <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">3</text>
+  <text class="lg" x="42" y="396">Xếp mức, đặt hạn theo policy, kèm bằng chứng khai thác.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">4</text>
+  <text class="lg" x="42" y="416">Vá, giảm thiểu bằng cấu hình, cô lập, hoặc gỡ thành phần.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">5</text>
+  <text class="lg" x="42" y="436">Quét lại hoặc kiểm version đang chạy rồi mới đóng.</text>
+</svg>

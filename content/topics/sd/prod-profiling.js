@@ -14,6 +14,13 @@ BK.topic({
     idea: "Xác định request chậm vì chạy hay vì chờ, rồi lấy đúng loại profile trên một replica.",
     tradeoff: "Profiler tốn CPU và cần quyền attach, nên phải giới hạn thời lượng và số replica.",
   },
+  diagrams: [
+    {
+      src: "content/svg/prod-profiling-decision.svg",
+      caption: "Điều tra service chậm: chọn on-CPU hay off-CPU theo mức CPU, profile một replica có thời hạn, đọc flame graph, sửa rồi đo lại cùng điều kiện.",
+      source: "https://www.brendangregg.com/offcpuanalysis.html",
+    },
+  ],
   table: {
     head: ["Triệu chứng", "Loại profile", "Công cụ ví dụ"],
     rows: [

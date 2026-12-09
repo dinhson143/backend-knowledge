@@ -17,6 +17,13 @@ BK.topic({
     idea: "Đặt user vào `ContextVar`: mỗi Task thấy giá trị của request mình, `await` không làm lẫn.",
     tradeoff: "Giá trị chỉ copy nông và chỉ đi theo Task; thread mới, `executor.submit` phải tự copy context.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-contextvars-task-copy.svg",
+      caption: "Request A chạy trong Task riêng: middleware set, await giữ nguyên context, Task con nhận bản copy, reset trong finally; request B cùng thread nhưng khác context.",
+      source: "https://docs.python.org/3/library/asyncio-task.html#asyncio.Task",
+    },
+  ],
   table: {
     head: ["API", "Làm gì", "Lưu ý"],
     rows: [

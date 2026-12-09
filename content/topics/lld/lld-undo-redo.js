@@ -14,7 +14,45 @@ BK.topic({
     idea: "Gói mỗi thao tác thành object tự biết làm và tự biết đảo; một class giữ lịch sử.",
     tradeoff: "Mỗi thao tác thêm một class, và `undo()` sai một chỗ là state lệch dần không ai thấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-undo-redo-two-stacks.svg",
+      caption: "Sáu thao tác trên editor mẫu: lệnh đi giữa stack undo và stack redo, còn lệnh mới `Delete(0, 1)` xoá sạch stack redo.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/undo/UndoManager.html",
+    },
+  ],
   sections: [
+    {
+      title: "Hai stack qua một chuỗi thao tác",
+      intro: "Chạy đoạn code mẫu của bài: gõ \"hello\", chèn \" world\", rồi undo, xoá, undo, redo.",
+      flow: true,
+      points: [
+        {
+          t: "**Gõ năm phím** — `merge` gộp năm `Insert` liền nhau thành một bước trên stack undo.",
+          why: "`Insert.merge` chỉ gộp khi lệnh mới chèn ngay sau chữ vừa gõ và không chứa dấu cách. Thiếu merge thì người dùng bấm undo năm lần mới xoá được một từ.",
+        },
+        {
+          t: "**Chèn \" world\"** — Chuỗi có dấu cách nên không gộp; stack undo có hai bước.",
+          why: "Dấu cách là ranh giới từ trong luật merge của bài. Vì vậy undo xoá \" world\" mà vẫn giữ \"hello\".",
+        },
+        {
+          t: "**Undo** — Lấy lệnh ở đỉnh stack undo, gọi `undo()`, rồi đẩy nó sang stack redo.",
+          why: "Lệnh sau dựa trên state do lệnh trước tạo, nên phải đảo theo thứ tự LIFO. `History` chỉ gọi interface `Command`, không biết lệnh chèn hay xoá.",
+        },
+        {
+          t: "**Lệnh mới** — `Delete(0, 1)` xoá chữ \"h\" và xoá sạch stack redo; `redo()` trả `False`.",
+          why: "Lệnh `Insert(5, \" world\")` được tạo cho văn bản \"hello\". Sau khi xoá \"h\", văn bản là \"ello\" nên vị trí 5 không còn đúng. Giữ nhánh redo cũ thì redo áp lệnh lên state mà nó không được tạo cho.",
+        },
+        {
+          t: "**Undo hai lần** — Đảo `Delete` trước rồi tới `Insert`; văn bản về rỗng.",
+          why: "`Delete` lưu chữ bị xoá lúc `execute()`, nên `undo()` biết chèn lại \"h\". Hết stack undo thì `undo()` trả `False` thay vì ném exception, vì đó là trạng thái bình thường.",
+        },
+        {
+          t: "**Redo** — Lấy đỉnh stack redo, chạy lại `execute()`, rồi đẩy về stack undo.",
+          why: "Redo dùng lại `execute()` thay vì method riêng, nên `Delete` lưu lại chữ bị xoá lần nữa. Stack undo là `deque(maxlen=limit)`, đầy thì tự bỏ bước cũ nhất (https://docs.python.org/3/library/collections.html#collections.deque).",
+        },
+      ],
+    },
     {
       title: "Lưu thao tác hay lưu bản sao",
       intro: "Có hai cách quay lại state cũ. Chọn theo kích thước state và độ khó viết phép đảo.",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bảo vệ đoạn có `await` bằng `asyncio.Lock`, hoặc cho mọi request cùng chờ một Future chung.",
     tradeoff: "Lock async giữ qua I/O nên các task khác xếp hàng; giữ lâu là tự tạo nút cổ chai.",
   },
+  diagrams: [
+    {
+      src: "content/svg/async-sync-primitives-single-flight.svg",
+      caption: "Hai task cùng thấy cache miss trước `await` nên DB nhận hai query, còn single-flight cho task sau chờ chung Future của task đầu.",
+      source: "https://docs.python.org/3/library/asyncio-sync.html",
+    },
+  ],
   table: {
     head: ["Primitive", "Dùng khi", "Python asyncio", "JavaScript"],
     rows: [
@@ -66,6 +73,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Single-flight trong một process",
+      flow: true,
+      points: [
+        {
+          t: "**Task đầu thấy miss**, tạo Future cho key và ghi vào bảng in-flight.",
+          why: "Kiểm bảng rồi tạo Future không có `await` ở giữa, nên trên một event loop không task nào chen vào được. Đây là đoạn tự atomic.",
+        },
+        {
+          t: "**Task sau thấy Future** đang có cho key, `await` chính Future đó.",
+          why: "Không cần lock: Future vừa là cờ \"đang tải\" vừa là chỗ nhận kết quả. 100 request cùng key chỉ tạo một Future.",
+        },
+        {
+          t: "**Chỉ task đầu gọi DB**; chờ DB có `await` nhưng các task khác đã có chỗ chờ riêng.",
+          why: "Không có bước này thì mỗi task tự `await query`, và check-then-act vắt qua `await` cho mọi task cùng thấy miss.",
+        },
+        {
+          t: "**DB trả kết quả**: `set_result` đánh thức mọi task chờ, rồi xoá Future khỏi bảng.",
+          why: "Lỗi thì `set_exception` để mọi task cùng nhận lỗi, và vẫn xoá Future để lần sau thử lại. Primitive asyncio không thread-safe, chỉ dùng trong một loop (https://docs.python.org/3/library/asyncio-sync.html).",
+        },
+      ],
+    },
     {
       title: "Python: race qua `await`, sửa bằng Lock, và single-flight",
       code: {

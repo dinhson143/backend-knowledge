@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 362" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ai làm việc gì khi chạy database: on-premises thì bạn làm cả sáu việc từ tối ưu query tới điện, mạng, làm mát; tự chạy trên EC2 thì AWS lo bảo trì server và hạ tầng vật lý, bạn vẫn lo OS, patch database, scaling, HA, backup; Amazon RDS thì AWS lo cả OS, database software, scaling, HA, backup, bạn chỉ còn tối ưu ứng dụng và query</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="360" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Càng sang phải, càng nhiều việc vận hành chuyển sang nhà cloud.</text>
+  <rect class="app" x="216" y="74" width="168" height="34" rx="5"/>
+  <text class="c" x="300" y="95">Bạn</text>
+  <rect class="app" x="216" y="114" width="168" height="34" rx="5"/>
+  <text class="c" x="300" y="135">Bạn</text>
+  <rect class="app" x="216" y="154" width="168" height="34" rx="5"/>
+  <text class="c" x="300" y="175">Bạn</text>
+  <rect class="app" x="216" y="194" width="168" height="34" rx="5"/>
+  <text class="c" x="300" y="215">Bạn</text>
+  <rect class="app" x="216" y="234" width="168" height="34" rx="5"/>
+  <text class="c" x="300" y="255">Bạn</text>
+  <rect class="app" x="216" y="274" width="168" height="34" rx="5"/>
+  <text class="c" x="300" y="295">Bạn</text>
+  <rect class="app" x="392" y="74" width="168" height="34" rx="5"/>
+  <text class="c" x="476" y="95">Bạn</text>
+  <rect class="app" x="392" y="114" width="168" height="34" rx="5"/>
+  <text class="c" x="476" y="135">Bạn</text>
+  <rect class="app" x="392" y="154" width="168" height="34" rx="5"/>
+  <text class="c" x="476" y="175">Bạn</text>
+  <rect class="app" x="392" y="194" width="168" height="34" rx="5"/>
+  <text class="c" x="476" y="215">Bạn</text>
+  <rect class="ext" x="392" y="234" width="168" height="34" rx="5"/>
+  <text class="c" x="476" y="255">AWS</text>
+  <rect class="ext" x="392" y="274" width="168" height="34" rx="5"/>
+  <text class="c" x="476" y="295">AWS</text>
+  <rect class="app" x="568" y="74" width="168" height="34" rx="5"/>
+  <text class="c" x="652" y="95">Bạn</text>
+  <rect class="ext" x="568" y="114" width="168" height="34" rx="5"/>
+  <text class="c" x="652" y="135">AWS</text>
+  <rect class="ext" x="568" y="154" width="168" height="34" rx="5"/>
+  <text class="c" x="652" y="175">AWS</text>
+  <rect class="ext" x="568" y="194" width="168" height="34" rx="5"/>
+  <text class="c" x="652" y="215">AWS</text>
+  <rect class="ext" x="568" y="234" width="168" height="34" rx="5"/>
+  <text class="c" x="652" y="255">AWS</text>
+  <rect class="ext" x="568" y="274" width="168" height="34" rx="5"/>
+  <text class="c" x="652" y="295">AWS</text>
+  <text class="hc" x="300" y="62" text-anchor="middle">On-premises</text>
+  <text class="hc" x="476" y="62" text-anchor="middle">Tự chạy trên EC2</text>
+  <text class="hc" x="652" y="62" text-anchor="middle">Amazon RDS</text>
+  <text class="lg" x="20" y="96">Tối ưu ứng dụng, query</text>
+  <text class="lg" x="20" y="136">Scaling, HA, backup</text>
+  <text class="lg" x="20" y="176">Cài, patch database</text>
+  <text class="lg" x="20" y="216">Cài, patch OS</text>
+  <text class="lg" x="20" y="256">Bảo trì server, phần cứng</text>
+  <text class="lg" x="20" y="296">Điện, mạng, làm mát</text>
+  <text class="s" x="20" y="344">Managed vẫn để lại việc: chọn lúc nâng version, chịu cửa sổ bảo trì 30 phút mỗi tuần, cấu hình IAM và mã hoá.</text>
+</svg>

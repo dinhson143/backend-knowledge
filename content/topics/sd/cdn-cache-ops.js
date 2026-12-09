@@ -14,6 +14,13 @@ BK.topic({
     idea: "Key chỉ chứa thứ làm đổi response, origin không đọc input ngoài key, nội dung mới đi bằng URL mới.",
     tradeoff: "Phải đồng bộ cấu hình CDN với code origin, và mỗi lớp cache thêm một chỗ giữ bản cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cdn-cache-ops-miss-path.svg",
+      caption: "Ba request trùng key được gộp ở edge, đi qua regional edge cache và origin shield tới origin; dưới là ví dụ cache poisoning qua header ngoài key.",
+      source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html",
+    },
+  ],
   sections: [
     {
       title: "Request miss đi qua CDN",

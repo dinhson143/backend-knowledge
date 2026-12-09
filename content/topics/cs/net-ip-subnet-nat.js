@@ -14,6 +14,13 @@ BK.topic({
     idea: "Prefix cho biết bao nhiêu bit thuộc mạng; dải private không đi ra Internet nên cần NAT khi muốn gọi ra ngoài.",
     tradeoff: "Khối quá nhỏ (prefix dài như /28) thì hết địa chỉ; khối quá lớn dễ chồng dải khi nối hai mạng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-ip-subnet-nat-napt.svg",
+      caption: "App ở subnet private gọi ra ngoài qua NAT, NAT ghi binding để dịch gói trả về, còn gói lạ từ ngoài không có binding nên không vào được.",
+      source: "https://www.rfc-editor.org/rfc/rfc3022",
+    },
+  ],
   table: {
     head: ["CIDR", "Số địa chỉ", "Gợi nhớ"],
     rows: [
@@ -49,6 +56,28 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một gói đi qua NAPT",
+      flow: true,
+      points: [
+        {
+          t: "**App ở subnet private gửi gói** ra một API ngoài.",
+          why: "Dải `10.0.0.0/8` là private, không được định tuyến qua Internet, nên phải qua gateway trung gian như NAT (https://www.rfc-editor.org/rfc/rfc1918).",
+        },
+        {
+          t: "**NAT tạo binding** từ gói outbound đầu tiên và đổi source thành IP public cùng port được cấp.",
+          why: "NAPT ánh xạ cặp (IP private, port) thành cặp (IP public, port), nên nhiều máy dùng chung một IP public (https://www.rfc-editor.org/rfc/rfc3022).",
+        },
+        {
+          t: "**Gói trả về** tới IP public và port đã cấp; NAT tra binding rồi đổi đích về máy private.",
+          why: "Port là thứ phân biệt máy nào trong mạng; mỗi IP public chỉ có hữu hạn port cho mỗi đích, nên NAT hết port khi nhiều máy cùng gọi một đích.",
+        },
+        {
+          t: "**Gói từ ngoài không khớp binding** thì không vào được.",
+          why: "Phiên gần như chỉ do phía trong khởi tạo; muốn nhận kết nối từ ngoài phải có ánh xạ tĩnh trước. Vì vậy DB ở subnet private không bị gọi vào từ Internet.",
+        },
+      ],
+    },
     {
       title: "Ví dụ: chia VPC /16 thành subnet /24 (Python 3.14)",
       code: {

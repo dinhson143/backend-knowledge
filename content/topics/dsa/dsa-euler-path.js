@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đi tham lam tới khi kẹt, ghi đỉnh lúc rời; các vòng phụ tự chèn đúng chỗ khi đảo ngược kết quả.",
     tradeoff: "Phải xoá cạnh khi đi qua và kiểm liên thông sau cùng, nếu không sẽ trả đường đi thiếu cạnh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-euler-path-hierholzer.svg",
+      caption: "Hierholzer đi KUL trước rồi kẹt nên KUL được ghi đầu tiên lúc rời, và đảo thứ tự rời cho lộ trình JFK, NRT, JFK, KUL.",
+      source: "https://usaco.guide/adv/eulerian-tours",
+    },
+  ],
   table: {
     head: ["Graph", "Euler circuit khi", "Euler path khi"],
     rows: [

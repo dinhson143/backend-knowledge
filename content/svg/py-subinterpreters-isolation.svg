@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">So sánh thread, subinterpreter và process trong Python: thread trong một interpreter dùng chung module, biến và một GIL; subinterpreter nằm trong một process nhưng mỗi interpreter có module, biến và GIL riêng, chia sẻ qua Queue hoặc memoryview, còn lại copy bằng pickle; process cô lập hoàn toàn, mỗi process một GIL.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Chạy hai việc nặng CPU song song: mỗi cách giữ trạng thái và GIL ở đâu?</text>
+
+  <!-- Thread -->
+  <rect class="grp" x="16" y="44" width="236" height="250" rx="12"/>
+  <text class="hl" x="30" y="66">Thread</text>
+  <rect class="box" x="30" y="80" width="208" height="150" rx="9"/>
+  <text class="s" x="40" y="98">1 process · 1 interpreter</text>
+  <rect class="bad" x="40" y="108" width="188" height="26" rx="5"/>
+  <text class="c" x="134" y="126">một GIL chung</text>
+  <rect class="app" x="40" y="142" width="90" height="26" rx="13"/><text class="c" x="85" y="160">thread 1</text>
+  <rect class="app" x="138" y="142" width="90" height="26" rx="13"/><text class="c" x="183" y="160">thread 2</text>
+  <rect class="ext" x="40" y="176" width="188" height="44" rx="5"/>
+  <text class="sc" x="134" y="194">dùng chung sys.modules,</text>
+  <text class="sc" x="134" y="210">class, hàm, biến</text>
+  <text class="t" x="30" y="252">CPU-bound: lần lượt giữ GIL</text>
+  <text class="s" x="30" y="272">Chia sẻ dễ nhất, chi phí thấp nhất.</text>
+
+  <!-- Subinterpreter -->
+  <rect class="grp" x="262" y="44" width="236" height="250" rx="12"/>
+  <text class="hl" x="276" y="66">Subinterpreter (3.14)</text>
+  <rect class="box" x="276" y="80" width="208" height="150" rx="9"/>
+  <text class="s" x="286" y="98">1 process · nhiều interpreter</text>
+  <rect class="srv" x="286" y="108" width="82" height="112" rx="7"/>
+  <text class="c" x="327" y="126">interp A</text>
+  <text class="sc" x="327" y="146">GIL riêng</text>
+  <text class="sc" x="327" y="164">module riêng</text>
+  <text class="sc" x="327" y="182">biến riêng</text>
+  <rect class="srv" x="392" y="108" width="82" height="112" rx="7"/>
+  <text class="c" x="433" y="126">interp B</text>
+  <text class="sc" x="433" y="146">GIL riêng</text>
+  <text class="sc" x="433" y="164">module riêng</text>
+  <text class="sc" x="433" y="182">biến riêng</text>
+  <path class="ln" d="M370,204 L390,204" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="t" x="276" y="252">CPU-bound: song song nhiều core</text>
+  <text class="s" x="276" y="272">Chia sẻ qua Queue, memoryview.</text>
+
+  <!-- Process -->
+  <rect class="grp" x="508" y="44" width="236" height="250" rx="12"/>
+  <text class="hl" x="522" y="66">Process</text>
+  <rect class="box" x="522" y="80" width="96" height="150" rx="9"/>
+  <text class="s" x="532" y="98">process 1</text>
+  <rect class="srv" x="530" y="108" width="80" height="112" rx="7"/>
+  <text class="c" x="570" y="126">interp</text>
+  <text class="sc" x="570" y="146">GIL riêng</text>
+  <text class="sc" x="570" y="164">bộ nhớ riêng</text>
+  <rect class="box" x="642" y="80" width="96" height="150" rx="9"/>
+  <text class="s" x="652" y="98">process 2</text>
+  <rect class="srv" x="650" y="108" width="80" height="112" rx="7"/>
+  <text class="c" x="690" y="126">interp</text>
+  <text class="sc" x="690" y="146">GIL riêng</text>
+  <text class="sc" x="690" y="164">bộ nhớ riêng</text>
+  <path class="ln" d="M619,204 L640,204" marker-end="url(#a)"/>
+  <text class="sc" x="630" y="196">IPC</text>
+  <text class="t" x="522" y="252">CPU-bound: song song nhiều core</text>
+  <text class="s" x="522" y="272">Tốn bộ nhớ và khởi tạo nhất.</text>
+
+  <!-- Ghi chú chung -->
+  <rect x="16" y="308" width="728" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="t" x="30" y="330">Subinterpreter và process: object gửi sang bên kia được copy bằng pickle, nên sửa bản copy không đổi</text>
+  <text class="t" x="30" y="348">bản gốc. Chỉ Queue và memoryview chia sẻ dữ liệu đổi được giữa các interpreter.</text>
+  <text class="t" x="30" y="374">InterpreterPoolExecutor (3.14): mỗi worker thread chạy trong interpreter riêng; hàm, đối số và kết quả</text>
+  <text class="t" x="30" y="392">phải pickle được.</text>
+  <text class="t red" x="30" y="416">Cô lập của subinterpreter không phải ranh giới bảo mật; nhiều extension trên PyPI chưa tương thích.</text>
+
+</svg>

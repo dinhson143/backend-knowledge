@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hỏi hai câu cho mỗi dịch vụ: phần nào mình phải cấu hình, và nó hỏng trong phạm vi AZ, region hay toàn cầu.",
     tradeoff: "Dịch vụ càng trừu tượng thì việc vận hành càng ít nhưng quyền kiểm soát và khả năng tự sửa khi lỗi càng ít.",
   },
+  diagrams: [
+    {
+      src: "content/svg/aws-shared-responsibility-scope.svg",
+      caption: "Phần bạn lo co lại khi đi từ EC2 sang S3, DynamoDB (trái), và phạm vi lỗi lồng nhau từ AZ, region tới dịch vụ global có control plane ở us-east-1 (phải).",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html",
+    },
+  ],
   sections: [
     {
       title: "Ai lo phần nào, theo loại dịch vụ",

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Thay phép chia cho b bằng phép nhân với nghịch đảo của b theo mod m, tính bằng `pow(b, -1, m)`.",
     tradeoff: "Nghịch đảo chỉ tồn tại khi `gcd(b, m) = 1`; m nguyên tố như 10⁹+7 bảo đảm điều đó với mọi b không chia hết cho m.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dsa-number-theory-modpow-sieve.svg",
+      caption: "`mod_pow(3, 13, 7)` đi qua bốn bit của 13 = 1101 và ra 3 sau bốn vòng; sàng tới 30 chỉ cần i = 2, 3, 5 gạch bội từ i × i là còn đúng 10 số nguyên tố.",
+      source: "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html",
+    },
+  ],
   table: {
     head: ["Dấu hiệu trong đề", "Công cụ", "Độ phức tạp"],
     rows: [

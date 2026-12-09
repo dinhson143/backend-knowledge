@@ -16,6 +16,13 @@ BK.topic({
     idea: "Khai báo `-> User | None` và chạy mypy trong CI, nhánh quên kiểm `None` bị báo trước khi merge.",
     tradeoff: "Hint tốn công viết và duy trì; `Any` hoặc hàm thiếu hint làm checker bỏ qua cả vùng code.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-typing-who-reads-hints.svg",
+      caption: "Type hint là metadata: checker đọc trước khi chạy, interpreter bỏ qua, còn dataclass, Pydantic, FastAPI đọc __annotations__ lúc chạy.",
+      source: "https://docs.python.org/3/library/typing.html",
+    },
+  ],
   table: {
     head: ["Cần", "Viết", "Từ bản"],
     rows: [

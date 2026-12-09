@@ -14,6 +14,13 @@ BK.topic({
     idea: "Một hàng đợi ưu tiên theo giờ chạy và một worker chỉ thức dậy khi task đầu heap tới hạn.",
     tradeoff: "Worker chạy task tuần tự, nên một task chậm làm mọi task sau trễ theo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-task-scheduler-heap-timeline.svg",
+      caption: "Demo đồng hồ giả từ giây 0 tới 7: heap luôn đưa task sớm nhất lên đỉnh, `boom` lỗi ở giây 1 thì bị gỡ, R cộng 3 giây rồi vào lại heap, nên log là R, A, R, B, R.",
+      source: "https://docs.python.org/3/library/heapq.html",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: câu hỏi làm rõ",
@@ -67,6 +74,33 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Một vòng của scheduler",
+      intro: "Theo demo đồng hồ giả: bốn task được lên lịch lúc giây 0, `run_due()` gọi mỗi giây.",
+      flow: true,
+      points: [
+        {
+          t: "**Lên lịch** — `schedule` tạo `Task`, đẩy `(next_run, seq, task)` vào heap rồi `notify()`.",
+          why: "Lúc giây 0 heap là `(1, R) (1, boom) (2, A) (5, B)`. `seq` phá hoà khi trùng giờ, nên R đăng ký trước boom thì ra trước. `notify()` đánh thức worker để nó tính lại timeout theo task mới.",
+        },
+        {
+          t: "**Chờ tới hạn** — Worker `wait(timeout)` với timeout bằng `heap[0]` trừ giờ hiện tại.",
+          why: "Đỉnh heap là task sớm nhất nên chỉ cần ngủ tới đúng giờ đó, không quét theo chu kỳ. `wait` nằm trong vòng `while` vì thức dậy chưa chắc đã có task tới hạn. Demo đồng hồ giả không có worker mà gọi `run_due()` mỗi giây thay cho bước chờ này.",
+        },
+        {
+          t: "**Lấy task tới hạn** — `_pop_due` pop mọi entry có `next_run ≤ now`, bỏ qua task đã huỷ.",
+          why: "Giây 1 lấy ra cả R và boom. Huỷ chỉ đặt cờ `cancelled`, vì xoá giữa heap tốn O(n) và phá bất biến heap; entry bị bỏ qua khi pop tới.",
+        },
+        {
+          t: "**Chạy ngoài lock** — `fn()` chạy không giữ lock; lỗi thì ghi `error` và gỡ task.",
+          why: "boom ném lỗi ở giây 1 nên bị gỡ, `cancel(bad)` sau đó trả `False`. Giữ lock khi chạy thì task chậm chặn `schedule`, và task tự gọi `schedule` có thể deadlock.",
+        },
+        {
+          t: "**Đẩy lại task lặp** — FIXED_RATE cộng `interval` vào giờ hẹn cũ rồi đẩy lại heap.",
+          why: "R chạy ở giây 1, 4, 7 vì giờ hẹn tính từ giờ hẹn trước. FIXED_DELAY thì tính từ lúc chạy xong, nên luôn có đủ khoảng nghỉ giữa hai lần.",
+        },
+      ],
     },
     {
       title: "Bước 4: implementation (Python 3.8+)",

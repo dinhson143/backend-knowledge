@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Checker thu hẹp kiểu theo nhánh: v kiểu int | str, trong nhánh is_str(v) đúng thì v là str; nhánh sai thì TypeIs thu hẹp còn int, TypeGuard để nguyên int | str. Exhaustiveness: op kiểu Op gồm PAY và REFUND, mỗi case loại một member, tới case _ còn Never nên assert_never qua được; quên case REFUND thì op còn Op.REFUND và checker báo lỗi; lúc chạy handle("PAY") ném AssertionError</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Checker tính lại kiểu ở từng nhánh; kiểu còn lại là <tspan class="cd">Never</tspan> nghĩa là đã xử lý hết.</text>
+
+  <!-- Trái: thu hẹp -->
+  <rect class="grp" x="16" y="40" width="352" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Thu hẹp bằng hàm TypeIs</text>
+  <rect class="box" x="92" y="72" width="200" height="36" rx="8"/>
+  <text class="cm" x="192" y="95">v: int | str</text>
+  <circle class="n" cx="92" cy="74" r="9"/><text class="nt" x="92" y="78">1</text>
+  <path class="ln" d="M192,108 L192,128" marker-end="url(#a)"/>
+  <rect class="app" x="92" y="130" width="200" height="36" rx="8"/>
+  <text class="cm" x="192" y="153">if is_str(v):</text>
+  <path class="ln" d="M150,166 L150,180 L100,180 L100,198" marker-end="url(#a)"/>
+  <path class="ln" d="M234,166 L234,180 L280,180 L280,198" marker-end="url(#a)"/>
+  <text class="scl" x="40" y="194">True</text>
+  <text class="scl" x="300" y="194">False</text>
+  <rect class="srv" x="30" y="200" width="140" height="64" rx="8"/>
+  <text class="cm" x="100" y="224">v: str</text>
+  <text class="cm" x="100" y="246">v.upper()</text>
+  <circle class="n" cx="30" cy="202" r="9"/><text class="nt" x="30" y="206">2</text>
+  <rect class="srv" x="184" y="200" width="176" height="64" rx="8"/>
+  <text class="cd" x="194" y="224">TypeIs   → v: int</text>
+  <text class="cd" x="194" y="246">TypeGuard→ int | str</text>
+  <circle class="n" cx="360" cy="202" r="9"/><text class="nt" x="360" y="206">3</text>
+  <text class="lg" x="30" y="292">Thu hẹp chỉ sống trong nhánh; ra khỏi if</text>
+  <text class="lg" x="30" y="310">kiểu trở lại <tspan class="cd">int | str</tspan>. Checker tin kiểu</text>
+  <text class="lg" x="30" y="328">trả về của hàm TypeIs, không đọc thân hàm,</text>
+  <text class="lg" x="30" y="346">nên hàm viết sai thì checker vẫn tin.</text>
+
+  <!-- Phải: exhaustiveness -->
+  <rect class="grp" x="384" y="40" width="360" height="330" rx="12"/>
+  <text class="hl" x="396" y="60">Exhaustiveness với match</text>
+  <rect class="box" x="420" y="72" width="290" height="36" rx="8"/>
+  <text class="cm" x="565" y="95">op: Op.PAY | Op.REFUND</text>
+  <path class="ln" d="M565,108 L565,132" marker-end="url(#a)"/>
+  <text class="cd" x="576" y="125">case Op.PAY</text>
+  <rect class="box" x="420" y="134" width="290" height="36" rx="8"/>
+  <text class="cm" x="565" y="157">còn: Op.REFUND</text>
+  <circle class="n" cx="420" cy="136" r="9"/><text class="nt" x="420" y="140">4</text>
+  <path class="ln" d="M565,170 L565,194" marker-end="url(#a)"/>
+  <text class="cd" x="576" y="187">case Op.REFUND</text>
+  <rect class="srv" x="420" y="196" width="290" height="36" rx="8"/>
+  <text class="cm" x="565" y="219">còn: Never</text>
+  <path class="ln" d="M565,232 L565,256" marker-end="url(#a)"/>
+  <rect class="srv" x="420" y="258" width="290" height="36" rx="8"/>
+  <text class="cm" x="565" y="281">case _: assert_never(op)  ✓</text>
+  <rect class="err" x="400" y="308" width="330" height="50" rx="8"/>
+  <circle class="n" cx="400" cy="310" r="9"/><text class="nt" x="400" y="314">5</text>
+  <text class="c" x="565" y="328">Quên case Op.REFUND: tới case _ op còn</text>
+  <text class="c" x="565" y="346">Op.REFUND, không phải Never → checker báo</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">1</text>
+  <text class="lg" x="42" y="412">Trước if, checker chỉ biết v là int | str.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">2</text>
+  <text class="lg" x="42" y="434">is_str trả TypeIs[str]: trong nhánh True, v là str nên gọi được v.upper().</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">3</text>
+  <text class="lg" x="42" y="456">Nhánh False: TypeIs thu hẹp còn int; TypeGuard không thu hẹp nhánh này, vì vậy PEP 742 thêm TypeIs.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">4</text>
+  <text class="lg" x="42" y="478">Mỗi case loại một member khỏi kiểu của op; hết member thì kiểu còn lại là Never.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">5</text>
+  <text class="lg" x="42" y="500">Thêm member mà quên nhánh thì assert_never nhận kiểu khác Never và checker báo đúng chỗ.</text>
+  <text class="scl" x="42" y="520">Lúc chạy không ai kiểm: handle("PAY") lọt tới assert_never và ném AssertionError.</text>
+</svg>

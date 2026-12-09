@@ -14,6 +14,13 @@ BK.topic({
     idea: "Tính chỗ đặt byte bằng hash, chỉ lưu metadata nhỏ ở tầng shard riêng có thứ tự ghi rõ ràng cho từng key.",
     tradeoff: "Metadata nằm trên đường nóng của mọi request; LIST phải gộp nhiều shard nên chậm hơn GET.",
   },
+  diagrams: [
+    {
+      src: "content/svg/object-store-design-rgw-write.svg",
+      caption: "Đường ghi của một object kiểu S3 trên Ceph RGW: entry pending ở bucket index, byte và HEAD trên OSD do CRUSH chọn, chốt index rồi mới trả 200.",
+      source: "https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/",
+    },
+  ],
   sections: [
     {
       title: "Ba tầng và việc của mỗi tầng",

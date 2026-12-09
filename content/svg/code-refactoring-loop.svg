@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng refactor an toàn: test chốt hành vi phải xanh, làm một bước nhỏ có tên như Extract Function, chạy test ngay, xanh thì commit bước đó và lặp bước kế, đỏ thì sửa hoặc hoàn tác bước vừa làm; đổi hành vi để ở commit riêng; ví dụ tách hàm invoice thành subtotal và apply_vip</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
+      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
+      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Hệ thống chạy được sau mỗi bước; bước nhỏ nên test đỏ là biết ngay bước nào sai.</text>
+
+  <!-- Vòng lặp -->
+  <path class="ln dash" d="M654,88 C654,48 282,48 282,86" marker-end="url(#a)"/>
+  <circle class="n" cx="468" cy="58" r="9"/><text class="nt" x="468" y="62">4</text>
+  <text class="sc" x="545" y="45">lặp: bước kế</text>
+
+  <rect class="srv" x="16" y="90" width="160" height="70" rx="8"/>
+  <text class="hc" x="96" y="116">Test chốt hành vi</text>
+  <text class="sc" x="96" y="136">chạy trên bản cũ:</text>
+  <text class="sc" x="96" y="152">phải xanh</text>
+  <rect class="app" x="202" y="90" width="160" height="70" rx="8"/>
+  <text class="hc" x="282" y="116">Một bước nhỏ</text>
+  <text class="sc" x="282" y="136">một refactoring có tên</text>
+  <text class="sc" x="282" y="152">vài phút</text>
+  <rect class="box" x="388" y="90" width="160" height="70" rx="8"/>
+  <text class="hc" x="468" y="116">Chạy test ngay</text>
+  <text class="sc" x="468" y="136">sau mỗi bước,</text>
+  <text class="sc" x="468" y="152">không dồn nhiều bước</text>
+  <rect class="srv" x="574" y="90" width="160" height="70" rx="8"/>
+  <text class="hc" x="654" y="116">Xanh: commit</text>
+  <text class="sc" x="654" y="136">commit chỉ có</text>
+  <text class="sc" x="654" y="152">thay đổi cấu trúc</text>
+
+  <path class="ln" d="M177,125 L200,125" marker-end="url(#a)"/>
+  <circle class="n" cx="189" cy="110" r="8"/><text class="nt" x="189" y="114">1</text>
+  <path class="ln" d="M363,125 L386,125" marker-end="url(#a)"/>
+  <circle class="n" cx="375" cy="110" r="8"/><text class="nt" x="375" y="114">2</text>
+  <path class="lg2" d="M549,125 L572,125" marker-end="url(#a)"/>
+  <circle class="n" cx="561" cy="110" r="8"/><text class="nt" x="561" y="114">3</text>
+
+  <rect class="bad" x="388" y="210" width="160" height="56" rx="8"/>
+  <text class="hc" x="468" y="233">Đỏ</text>
+  <text class="sc" x="468" y="252">sửa hoặc hoàn tác bước</text>
+  <path class="lr" d="M468,161 L468,208" marker-end="url(#r)"/>
+  <path class="lr dash" d="M387,238 L282,238 L282,162" marker-end="url(#r)"/>
+
+  <rect class="ext" x="574" y="210" width="160" height="56" rx="8"/>
+  <text class="hc" x="654" y="233">Đổi hành vi</text>
+  <text class="sc" x="654" y="252">ở commit hoặc PR riêng</text>
+  <path class="ln" d="M654,161 L654,208" marker-end="url(#a)"/>
+  <circle class="n" cx="670" cy="185" r="8"/><text class="nt" x="670" y="189">5</text>
+
+  <!-- Ví dụ -->
+  <rect class="grp" x="16" y="286" width="728" height="132" rx="12"/>
+  <text class="hl" x="30" y="308">Ví dụ: tách hàm tính hoá đơn qua hai bước Extract Function</text>
+  <rect class="box" x="30" y="320" width="196" height="50" rx="7"/>
+  <text class="m" xml:space="preserve" x="128" y="342" text-anchor="middle">invoice_before</text>
+  <text class="sc" x="128" y="360">tính, giảm, định dạng</text>
+  <rect class="app" x="270" y="320" width="196" height="50" rx="7"/>
+  <text class="m" xml:space="preserve" x="368" y="342" text-anchor="middle">subtotal(items)</text>
+  <text class="sc" x="368" y="360">bước 1, chạy test</text>
+  <rect class="app" x="510" y="320" width="220" height="50" rx="7"/>
+  <text class="m" xml:space="preserve" x="620" y="342" text-anchor="middle">apply_vip(total, vip)</text>
+  <text class="sc" x="620" y="360">bước 2, chạy test</text>
+  <path class="ln" d="M227,345 L268,345" marker-end="url(#a)"/>
+  <path class="ln" d="M467,345 L508,345" marker-end="url(#a)"/>
+  <text class="lg" x="30" y="392">Bốn case chạy trên cả bản cũ lẫn bản mới, kể cả biên đúng 1000 (không giảm):</text>
+  <text class="m" xml:space="preserve" x="30" y="408">['TOTAL=1080', 'TOTAL=1200', 'TOTAL=1000', 'TOTAL=0']</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="434" x2="740" y2="434" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">1</text>
+  <text class="lg" x="42" y="458">Có test chốt hành vi hiện tại và đang xanh, rồi mới đổi cấu trúc.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">2</text>
+  <text class="lg" x="42" y="478">Làm một refactoring có tên trong catalog: Extract Function, Rename Variable, Move Function…</text>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">3</text>
+  <text class="lg" x="42" y="498">Chạy test: xanh thì commit bước đó; đỏ thì chỉ có một bước để nghi, sửa hoặc hoàn tác nó.</text>
+  <circle class="n" cx="28" cy="514" r="8"/><text class="nt" x="28" y="518">4</text>
+  <text class="lg" x="42" y="518">Lặp bước kế tới khi cấu trúc đủ rõ; dừng ở bước nào hệ thống cũng đang chạy được.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">5</text>
+  <text class="lg" x="42" y="538">Sửa bug hay thêm tính năng ở commit hoặc PR riêng, không trộn với commit refactor.</text>
+</svg>

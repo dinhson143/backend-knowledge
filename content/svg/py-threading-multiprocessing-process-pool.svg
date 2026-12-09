@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">ProcessPoolExecutor: process chính gọi submit(checksum, "img_0.jpg") nhận Future; hàm được pickle theo tên đầy đủ cùng đối số rồi gửi sang worker process; worker sống cùng pool, tạo bằng spawn thì là interpreter mới import lại module chính, có GIL riêng; worker unpickle, chạy checksum, pickle kết quả hoặc exception gửi về; future.result() trả kết quả hoặc ném lại đúng exception; lambda không pickle được nên lỗi PicklingError</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Mỗi worker là một process riêng, một GIL riêng; mọi thứ qua lại giữa hai bên đều phải pickle.</text>
+
+  <!-- Process chính -->
+  <rect class="grp" x="16" y="40" width="290" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">Process chính</text>
+  <rect class="app" x="32" y="72" width="258" height="52" rx="8"/>
+  <text class="cm" x="161" y="94">ex.submit(checksum, "img_0.jpg")</text>
+  <text class="sc" x="161" y="113">trả ngay một Future</text>
+  <rect class="err" x="32" y="150" width="258" height="52" rx="8"/>
+  <text class="cm" x="161" y="172">submit(lambda x: x, 1)</text>
+  <text class="sc" x="161" y="191">PicklingError: lambda không có tên</text>
+  <rect class="srv" x="32" y="262" width="258" height="56" rx="8"/>
+  <text class="cm" x="161" y="284">future.result()</text>
+  <text class="sc" x="161" y="304">trả kết quả, hoặc ném lại exception</text>
+
+  <!-- Worker -->
+  <rect class="grp" x="454" y="40" width="290" height="300" rx="12"/>
+  <text class="hl" x="466" y="60">Worker process (GIL riêng)</text>
+  <rect class="ext" x="470" y="72" width="258" height="52" rx="8"/>
+  <text class="hc" x="599" y="94">spawn: interpreter mới</text>
+  <text class="sc" x="599" y="113">import lại module chính, sống cùng pool</text>
+  <rect class="box" x="470" y="150" width="258" height="72" rx="8"/>
+  <text class="hc" x="599" y="172">unpickle rồi chạy</text>
+  <text class="cm" x="599" y="192">checksum("img_0.jpg")</text>
+  <text class="sc" x="599" y="210">tìm hàm theo tên đầy đủ</text>
+  <rect class="box" x="470" y="248" width="258" height="56" rx="8"/>
+  <text class="hc" x="599" y="270">pickle kết quả</text>
+  <text class="sc" x="599" y="290">hoặc exception nếu hàm lỗi</text>
+
+  <!-- Kênh -->
+  <path class="ln" d="M290,98 L466,98" marker-end="url(#a)"/>
+  <text class="sc" x="380" y="88">pickle hàm theo tên</text>
+  <text class="sc" x="380" y="116">+ đối số</text>
+  <circle class="n" cx="380" cy="132" r="9"/><text class="nt" x="380" y="136">1</text>
+  <path class="ln" d="M599,124 L599,146" marker-end="url(#a)"/>
+  <circle class="n" cx="615" cy="135" r="9"/><text class="nt" x="615" y="139">2</text>
+  <path class="ln" d="M599,222 L599,244" marker-end="url(#a)"/>
+  <circle class="n" cx="615" cy="233" r="9"/><text class="nt" x="615" y="237">3</text>
+  <path class="ln" d="M470,290 L294,290" marker-end="url(#a)"/>
+  <text class="sc" x="380" y="280">gửi về</text>
+  <circle class="n" cx="380" cy="306" r="9"/><text class="nt" x="380" y="310">4</text>
+  <circle class="n" cx="32" cy="264" r="9"/><text class="nt" x="32" y="268">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">submit() pickle hàm theo tên đầy đủ (không theo giá trị) cùng đối số; lambda, hàm định nghĩa trong REPL thì lỗi.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Worker sống cùng pool, tạo bằng spawn thì import lại module chính: thiếu guard __main__ là RuntimeError.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">3</text>
+  <text class="lg" x="42" y="428">Worker chạy hàm trên GIL của riêng nó, nên nhiều worker dùng được nhiều core cho CPU-bound.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text>
+  <text class="lg" x="42" y="450">Kết quả hoặc exception được pickle gửi về; dữ liệu lớn thì gửi id, đường dẫn thay vì nội dung.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">5</text>
+  <text class="lg" x="42" y="472">future.result() ném lại đúng exception của worker; không gọi result() thì lỗi nằm im.</text>
+</svg>

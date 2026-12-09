@@ -14,6 +14,13 @@ BK.topic({
     idea: "Hiểu handshake và frame để proxy chuyển đúng `Upgrade`, server ping định kỳ và đóng bằng mã rõ nghĩa.",
     tradeoff: "Kết nối dài gắn với một server: deploy, scale và kiểm quyền phải xử lý cho từng kết nối đang mở.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-websocket-handshake-frames.svg",
+      caption: "Một GET có `Upgrade` được trả `101`, rồi cùng kết nối TCP chở frame hai chiều tới khi hai bên trao close frame.",
+      source: "https://www.rfc-editor.org/rfc/rfc6455",
+    },
+  ],
   sections: [
     {
       title: "Handshake: từ HTTP sang WebSocket",

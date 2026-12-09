@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đọc ở replica cùng vùng, và để database bảo đảm bản đọc không cũ quá một giới hạn đã khai.",
     tradeoff: "Dữ liệu cũ đi vài giây, và chỉ một số kiểu query được phép đọc theo cách này.",
   },
+  diagrams: [
+    {
+      src: "content/svg/follower-reads-bounded.svg",
+      caption: "Bounded staleness read trong CockroachDB: leaseholder ở Mỹ gửi closed timestamp xuống follower ở Singapore, câu đọc with_max_staleness được replica gần trả lời ngay.",
+      source: "https://docs.cockroachlabs.com/docs/stable/follower-reads",
+    },
+  ],
   table: {
     head: ["Mức đảm bảo", "Đọc thấy", "Replica cần gì", "Gặp ở"],
     rows: [

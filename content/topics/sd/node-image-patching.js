@@ -14,6 +14,13 @@ BK.topic({
     idea: "Bake image đã vá trong pipeline, test, rồi thay node theo đợt có checkpoint và tự rollback.",
     tradeoff: "Mỗi bản vá là một lần rollout cả fleet, cần pipeline image, capacity dư và workload chịu được node bị thay.",
   },
+  diagrams: [
+    {
+      src: "content/svg/node-image-patching-refresh.svg",
+      caption: "Một vòng patch node image: bake và test image, ghim version bằng commit, thay node theo đợt có checkpoint, tự rollback khi alarm kêu.",
+      source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-overview.html",
+    },
+  ],
   sections: [
     {
       title: "Một vòng patch image",

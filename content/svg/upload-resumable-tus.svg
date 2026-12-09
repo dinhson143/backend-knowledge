@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Resume một upload 4 GiB theo giao thức tus: client POST kèm Upload-Length và nhận 201 với URL của upload trong Location; client PATCH từ offset 0 và mạng rớt giữa chừng; client HEAD để hỏi Upload-Offset mà server đã lưu thật; client PATCH tiếp từ offset đó tới khi bằng Upload-Length; PATCH lệch offset bị trả 409</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">File 4 GiB = 4294967296 byte. Mạng rớt giữa chừng; client không gửi lại từ đầu.</text>
+  <path class="ln dash" d="M110,70 L110,400"/>
+  <path class="ln dash" d="M560,70 L560,400"/>
+  <rect class="app" x="40" y="40" width="140" height="30" rx="8"/>
+  <text class="c" x="110" y="59">Client</text>
+  <rect class="srv" x="470" y="40" width="180" height="30" rx="8"/>
+  <text class="c" x="560" y="59">tus server</text>
+  <path class="ln" d="M110,100 L558,100" marker-end="url(#a)"/>
+  <circle class="n" cx="132" cy="88" r="9"/><text class="nt" x="132" y="92">1</text>
+  <text class="codec" x="335" y="94">POST  Upload-Length: 4294967296</text>
+  <path class="ln dash" d="M560,128 L112,128" marker-end="url(#a)"/>
+  <text class="codec" x="335" y="122">201  Location: /files/24e5</text>
+  <path class="ln" d="M110,170 L328,170"/>
+  <circle class="n" cx="132" cy="158" r="9"/><text class="nt" x="132" y="162">2</text>
+  <text class="codec" x="225" y="164">PATCH  Upload-Offset: 0</text>
+  <path class="ln" d="M110,244 L558,244" marker-end="url(#a)"/>
+  <circle class="n" cx="132" cy="232" r="9"/><text class="nt" x="132" y="236">3</text>
+  <text class="codec" x="335" y="238">HEAD /files/24e5</text>
+  <path class="ln dash" d="M560,272 L112,272" marker-end="url(#a)"/>
+  <text class="codec" x="335" y="266">200  Upload-Offset: 3865470566</text>
+  <path class="ln" d="M110,320 L558,320" marker-end="url(#a)"/>
+  <circle class="n" cx="132" cy="308" r="9"/><text class="nt" x="132" y="312">4</text>
+  <text class="codec" x="335" y="314">PATCH  Upload-Offset: 3865470566</text>
+  <path class="ln dash" d="M560,348 L112,348" marker-end="url(#a)"/>
+  <text class="codec" x="335" y="342">204  Upload-Offset: 4294967296</text>
+  <text class="lr" x="352" y="192">rớt mạng ở ~90%</text>
+  <text class="s" x="572" y="200">đã lưu một phần</text>
+  <text class="lgg" x="335" y="376" text-anchor="middle">offset = Upload-Length: xong</text>
+  <path class="lnr" d="M329,163 L343,177 M343,163 L329,177" style="stroke-width:2.6"/>
+  <line x1="20" y1="410" x2="740" y2="410" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">1</text><text class="lg" x="42" y="434">Tạo upload, lưu URL /files/24e5 để resume.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">2</text><text class="lg" x="42" y="454">Gửi byte từ offset hiện tại; server lưu dần.</text>
+  <circle class="n" cx="388" cy="430" r="8"/><text class="nt" x="388" y="434">3</text><text class="lg" x="402" y="434">Rớt mạng: HEAD hỏi offset server đã lưu thật.</text>
+  <circle class="n" cx="388" cy="450" r="8"/><text class="nt" x="388" y="454">4</text><text class="lg" x="402" y="454">PATCH tiếp từ offset đó; lệch offset → 409.</text>
+</svg>

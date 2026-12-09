@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">eBPF từ chương trình tới số liệu: viết bằng bpftrace, BCC hoặc libbpf và biên dịch ra bytecode; verifier trong kernel kiểm chương trình chạy xong và không đọc ngoài vùng nhớ; JIT dịch sang mã máy; gắn vào hook tracepoint, kprobe, uprobe, USDT; chương trình ghi vào map trong kernel, tool ở user space đọc map để in histogram</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Số liệu được gom ngay trong kernel; user space chỉ đọc kết quả đã tổng hợp từ map.</text>
+  <rect class="grp" x="16" y="40" width="728" height="100" rx="12"/>
+  <text class="hl" x="28" y="60">User space</text>
+  <rect class="grp" x="16" y="156" width="728" height="180" rx="12"/>
+  <text class="hl" x="28" y="176">Kernel</text>
+  <rect class="app" x="30" y="70" width="200" height="54" rx="8"/>
+  <text class="hc" x="130" y="93">bpftrace / BCC / libbpf</text>
+  <text class="sc" x="130" y="110">→ bytecode eBPF</text>
+  <rect class="app" x="520" y="70" width="210" height="54" rx="8"/>
+  <text class="hc" x="625" y="93">Tool đọc map</text>
+  <text class="sc" x="625" y="110">histogram · đếm · metric</text>
+  <rect class="srv" x="30" y="190" width="150" height="70" rx="8"/>
+  <text class="hc" x="105" y="213">Verifier</text>
+  <text class="sc" x="105" y="230">phải chạy xong</text>
+  <text class="sc" x="105" y="246">không đọc ngoài vùng</text>
+  <rect class="srv" x="210" y="190" width="130" height="54" rx="8"/>
+  <text class="hc" x="275" y="213">JIT</text>
+  <text class="sc" x="275" y="230">→ mã máy CPU</text>
+  <rect class="ext" x="370" y="190" width="150" height="70" rx="8"/>
+  <text class="hc" x="445" y="213">Hook</text>
+  <text class="sc" x="445" y="230">tracepoint · kprobe</text>
+  <text class="sc" x="445" y="246">uprobe · USDT</text>
+  <rect class="srv" x="560" y="190" width="170" height="70" rx="8"/>
+  <text class="hc" x="645" y="213">Map</text>
+  <text class="sc" x="645" y="230">ví dụ: histogram</text>
+  <text class="sc" x="645" y="246">latency đọc đĩa</text>
+  <rect class="box" x="370" y="284" width="150" height="40" rx="8"/>
+  <text class="hc" x="445" y="308">syscall, hàm</text>
+  <path class="ln" d="M105,124 L105,190" marker-end="url(#a)"/>
+  <path class="ln" d="M180,217 L210,217" marker-end="url(#a)"/>
+  <path class="ln" d="M340,217 L370,217" marker-end="url(#a)"/>
+  <path class="ln" d="M520,225 L560,225" marker-end="url(#a)"/>
+  <path class="ln" d="M640,190 L640,124" marker-end="url(#a)"/>
+  <path class="ln dash" d="M445,284 L445,260" marker-end="url(#a)"/>
+  <text class="lb" x="457" y="276" style="text-anchor:start">kích hoạt</text>
+  <circle class="n" cx="92" cy="157" r="9"/><text class="nt" x="92" y="161">1</text>
+  <circle class="n" cx="195" cy="204" r="9"/><text class="nt" x="195" y="208">2</text>
+  <circle class="n" cx="355" cy="204" r="9"/><text class="nt" x="355" y="208">3</text>
+  <circle class="n" cx="540" cy="212" r="9"/><text class="nt" x="540" y="216">4</text>
+  <circle class="n" cx="653" cy="157" r="9"/><text class="nt" x="653" y="161">5</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">Viết chương trình và biên dịch ra bytecode eBPF, nạp bằng syscall bpf().</text>
+  <circle class="n" cx="28" cy="398" r="8"/><text class="nt" x="28" y="402">2</text>
+  <text class="lg" x="42" y="402">Verifier kiểm trước khi nạp: phải chạy xong, không đọc ngoài vùng nhớ.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text>
+  <text class="lg" x="42" y="422">JIT dịch bytecode sang mã máy để chạy nhanh như code kernel.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">4</text>
+  <text class="lg" x="42" y="442">Gắn vào hook; mỗi lần hook kích hoạt, chương trình chạy và ghi vào map.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">5</text>
+  <text class="lg" x="42" y="462">Tool ở user space đọc map để in histogram, đếm hoặc xuất metric.</text>
+</svg>

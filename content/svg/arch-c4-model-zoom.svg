@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba mức zoom đầu của C4 cho một hệ thống đặt hàng: system context có người dùng, hệ thống và hệ thống thanh toán ngoài; container gồm web app, API server, database có ghi protocol; component bên trong API server; mức code để IDE sinh khi cần</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e05252; stroke-width: 1.2; }
+      .cp { fill: #fff7eb; stroke: #e08a00; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect class="grp" x="16" y="40" width="236" height="290" rx="12"/>
+  <text class="hl" x="28" y="60">System context</text>
+  <rect class="grp" x="262" y="40" width="236" height="290" rx="12"/>
+  <text class="hl" x="274" y="60">Container</text>
+  <rect class="grp" x="508" y="40" width="236" height="290" rx="12"/>
+  <text class="hl" x="520" y="60">Component</text>
+  <rect class="srv" x="274" y="66" width="212" height="252" rx="12"/>
+  <text class="hl" x="286" y="86">Hệ thống đặt hàng</text>
+  <rect class="app" x="520" y="66" width="212" height="252" rx="12"/>
+  <text class="hl" x="532" y="86">API server</text>
+  <rect class="app" x="64" y="70" width="140" height="54" rx="8"/>
+  <text class="hc" x="134" y="94">Khách hàng</text>
+  <text class="sc" x="134" y="110">[Person]</text>
+  <rect class="srv" x="40" y="164" width="188" height="58" rx="8"/>
+  <text class="hc" x="134" y="190">Hệ thống đặt hàng</text>
+  <text class="sc" x="134" y="206">[Software System]</text>
+  <rect class="box" x="40" y="262" width="188" height="54" rx="8"/>
+  <text class="hc" x="134" y="286">Cổng thanh toán</text>
+  <text class="sc" x="134" y="302">[Software System, ngoài]</text>
+  <rect class="box" x="290" y="92" width="180" height="50" rx="8"/>
+  <text class="hc" x="380" y="114">Web app</text>
+  <text class="sc" x="380" y="130">[Container: SPA]</text>
+  <rect class="box" x="290" y="176" width="180" height="50" rx="8"/>
+  <text class="hc" x="380" y="198">API server</text>
+  <text class="sc" x="380" y="214">[Container: REST API]</text>
+  <rect class="ext" x="290" y="260" width="180" height="50" rx="8"/>
+  <text class="hc" x="380" y="282">Database</text>
+  <text class="sc" x="380" y="298">[Container: PostgreSQL]</text>
+  <rect class="box" x="536" y="92" width="180" height="50" rx="8"/>
+  <text class="hc" x="626" y="114">OrderController</text>
+  <text class="sc" x="626" y="130">[Component]</text>
+  <rect class="box" x="536" y="176" width="180" height="50" rx="8"/>
+  <text class="hc" x="626" y="198">PaymentService</text>
+  <text class="sc" x="626" y="214">[Component]</text>
+  <rect class="box" x="536" y="260" width="180" height="50" rx="8"/>
+  <text class="hc" x="626" y="282">OrderRepository</text>
+  <text class="sc" x="626" y="298">[Component]</text>
+  <path class="ln" d="M134,124 L134,162" marker-end="url(#a)"/>
+  <text class="lb" x="142" y="148">đặt hàng</text>
+  <path class="ln" d="M134,222 L134,260" marker-end="url(#a)"/>
+  <text class="lb" x="142" y="246">thu tiền</text>
+  <path class="ln" d="M380,142 L380,174" marker-end="url(#a)"/>
+  <text class="lb" x="388" y="162">JSON/HTTPS</text>
+  <path class="ln" d="M380,226 L380,258" marker-end="url(#a)"/>
+  <text class="lb" x="388" y="246">SQL/TCP</text>
+  <path class="ln" d="M626,142 L626,174" marker-end="url(#a)"/>
+  <path class="ln" d="M626,226 L626,258" marker-end="url(#a)"/>
+  <path class="ln dash" d="M228,193 L272,193" marker-end="url(#a)"/>
+  <path class="ln dash" d="M470,201 L518,201" marker-end="url(#a)"/>
+  <path class="ln" d="M16,40 L16,40"/>
+  <circle class="n" cx="16" cy="40" r="9"/><text class="nt" x="16" y="44">1</text>
+  <path class="ln" d="M262,40 L262,40"/>
+  <circle class="n" cx="262" cy="40" r="9"/><text class="nt" x="262" y="44">2</text>
+  <path class="ln" d="M508,40 L508,40"/>
+  <circle class="n" cx="508" cy="40" r="9"/><text class="nt" x="508" y="44">3</text>
+  <line x1="20" y1="348" x2="740" y2="348" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">1</text>
+  <text class="lg" x="42" y="372">System context: hệ thống phục vụ ai, nói chuyện với hệ thống nào; ai cũng đọc được.</text>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">2</text>
+  <text class="lg" x="42" y="392">Container: ứng dụng và kho dữ liệu chạy riêng; đường nối ghi protocol.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">3</text>
+  <text class="lg" x="42" y="412">Component: khối trách nhiệm bên trong một container; chỉ vẽ khi thêm giá trị.</text>
+  <text class="lb" x="20" y="440">Nét đứt là zoom vào một phần tử. Mức thứ tư (code) để IDE sinh khi cần, không vẽ tay.</text>
+</svg>

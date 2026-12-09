@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của một quyết định cần ảnh hưởng: hỏi ý sớm, viết RFC hoặc design doc ghi cả phương án bị loại, thử nhỏ bằng prototype, đặt hạn chốt như final comment period 10 ngày của Rust. Đồng thuận thì thành quyết định chung; bế tắc thì hai bên cùng viết bất đồng và escalate cho người có quyền quyết. Cả hai nhánh kết thúc bằng disagree and commit</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 12px; font-weight: 650; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="546" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Kéo người khác theo bằng văn bản, số liệu và hạn chốt, không bằng chức danh.</text>
+
+  <!-- Hàng 1: bước 1–4 -->
+  <rect class="app" x="20" y="56" width="162" height="74" rx="8"/>
+  <text class="hc" x="101" y="82">Hỏi ý sớm</text>
+  <text class="sc" x="101" y="102">trao đổi riêng, pre-RFC</text>
+  <text class="sc" x="101" y="118">trước khi viết đề xuất</text>
+  <circle class="n" cx="30" cy="56" r="9"/><text class="nt" x="30" y="60">1</text>
+
+  <rect class="app" x="206" y="56" width="162" height="74" rx="8"/>
+  <text class="hc" x="287" y="82">RFC / design doc</text>
+  <text class="sc" x="287" y="102">ghi phương án bị loại</text>
+  <text class="sc" x="287" y="118">kèm lý do loại</text>
+  <circle class="n" cx="216" cy="56" r="9"/><text class="nt" x="216" y="60">2</text>
+
+  <rect class="app" x="392" y="56" width="162" height="74" rx="8"/>
+  <text class="hc" x="473" y="82">Thử nhỏ</text>
+  <text class="sc" x="473" y="102">prototype, đo thử,</text>
+  <text class="sc" x="473" y="118">rollout một phần</text>
+  <circle class="n" cx="402" cy="56" r="9"/><text class="nt" x="402" y="60">3</text>
+
+  <rect class="app" x="578" y="56" width="162" height="74" rx="8"/>
+  <text class="hc" x="659" y="82">Đặt hạn chốt</text>
+  <text class="sc" x="659" y="102">Rust: final comment</text>
+  <text class="sc" x="659" y="118">period 10 ngày lịch</text>
+  <circle class="n" cx="588" cy="56" r="9"/><text class="nt" x="588" y="60">4</text>
+
+  <path class="ln" d="M182,93 L204,93" marker-end="url(#a)"/>
+
+  <path class="ln" d="M368,93 L390,93" marker-end="url(#a)"/>
+
+  <path class="ln" d="M554,93 L576,93" marker-end="url(#a)"/>
+
+  <!-- Điểm rẽ nhánh -->
+  <path class="ln" d="M659,130 L659,163" marker-end="url(#a)"/>
+  <path class="box" d="M659,165 L739,205 L659,245 L579,205 z"/>
+  <text class="c" x="659" y="201">Đồng thuận</text>
+  <text class="c" x="659" y="218">trước hạn?</text>
+
+  <!-- Nhánh có -->
+  <path class="ln" d="M659,245 L659,288" marker-end="url(#a)"/>
+  <text class="lb" x="668" y="272">Có</text>
+  <rect class="srv" x="578" y="290" width="162" height="54" rx="8"/>
+  <text class="hc" x="659" y="313">Quyết định chung</text>
+  <text class="sc" x="659" y="331">ai phản đối đã lên tiếng</text>
+
+  <!-- Nhánh không: escalate -->
+  <path class="ln" d="M579,205 L522,205" marker-end="url(#a)"/>
+  <text class="lb" x="534" y="197">Không</text>
+  <rect class="ext" x="300" y="172" width="220" height="66" rx="8"/>
+  <text class="hc" x="410" y="196">Escalate chung</text>
+  <text class="sc" x="410" y="214">hai bên cùng viết một trang</text>
+  <text class="sc" x="410" y="230">về chỗ bất đồng</text>
+  <circle class="n" cx="310" cy="172" r="9"/><text class="nt" x="310" y="176">5</text>
+  <path class="ln" d="M410,238 L410,288" marker-end="url(#a)"/>
+  <rect class="box" x="300" y="290" width="220" height="54" rx="8"/>
+  <text class="hc" x="410" y="313">Người có quyền quyết</text>
+  <text class="sc" x="410" y="331">chốt dựa trên trang mô tả chung</text>
+
+  <!-- Bẫy -->
+  <rect class="grp" x="20" y="172" width="256" height="172" rx="10"/>
+  <text class="hl" x="34" y="196">Không phải ảnh hưởng</text>
+  <text class="lg" x="34" y="222">Escalate khi chưa nói chuyện</text>
+  <text class="lg" x="34" y="240">trực tiếp với bên kia.</text>
+  <text class="lg" x="34" y="266">Thắng nhờ chức danh</text>
+  <text class="lg" x="34" y="284">hoặc nhờ cấp trên ép.</text>
+  <text class="lg" x="34" y="310">Đồng ý ngoài mặt rồi</text>
+  <text class="lg" x="34" y="328">phá ngầm sau khi đã chốt.</text>
+
+  <!-- Bước 6 -->
+  <path class="ln" d="M410,344 L410,382" marker-end="url(#a)"/>
+  <path class="ln" d="M659,344 L659,409 L562,409" marker-end="url(#a)"/>
+  <rect class="srv" x="200" y="384" width="360" height="50" rx="8"/>
+  <text class="hc" x="380" y="405">Disagree and commit</text>
+  <text class="sc" x="380" y="423">đã chốt khác ý bạn: vẫn làm hết sức, không phá ngầm</text>
+  <circle class="n" cx="210" cy="384" r="9"/><text class="nt" x="210" y="388">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="454" x2="740" y2="454" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">1</text>
+  <text class="lg" x="42" y="478">Hỏi riêng người bị ảnh hưởng trước khi viết đề xuất.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">2</text>
+  <text class="lg" x="42" y="500">Doc ghi phương án bị loại và lý do loại.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">3</text>
+  <text class="lg" x="42" y="522">Thử nhỏ để thay tranh luận bằng số liệu.</text>
+  <circle class="n" cx="388" cy="474" r="8"/><text class="nt" x="388" y="478">4</text>
+  <text class="lg" x="402" y="478">Báo trước hạn chốt; ai phản đối phải nói trước hạn.</text>
+  <circle class="n" cx="388" cy="496" r="8"/><text class="nt" x="388" y="500">5</text>
+  <text class="lg" x="402" y="500">Bế tắc: cùng viết bất đồng, cùng nhờ người quyết.</text>
+  <circle class="n" cx="388" cy="518" r="8"/><text class="nt" x="388" y="522">6</text>
+  <text class="lg" x="402" y="522">Đã chốt thì cam kết, kể cả khi khác ý bạn.</text>
+</svg>

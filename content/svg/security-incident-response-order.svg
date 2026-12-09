@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 457" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Từ phát hiện tới đóng sự cố bảo mật: ước phạm vi trên host bị nhắm và host lân cận; giữ bằng chứng theo độ bay hơi, memory và kết nối mạng trước, disk sau; cô lập host nhưng chưa xoá; thu hồi credential bị lộ và mọi phiên tạm đã cấp từ nó; xoá điểm bám; khôi phục từ image hoặc backup sạch; thông báo theo luật và viết after-action report</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="455" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Thứ tự quan trọng: xoá máy trước khi giữ bằng chứng thì mất memory; đổi key mà quên phiên tạm thì kẻ vẫn ở</text>
+  <text class="t" x="20" y="43">trong.</text>
+  <rect class="app" x="20" y="73" width="160" height="54" rx="8"/>
+  <text class="hc" x="100" y="96">Ước phạm vi</text>
+  <text class="sc" x="100" y="113">host bị nhắm + lân cận</text>
+  <circle class="n" cx="22" cy="75" r="9"/><text class="nt" x="22" y="79">1</text>
+  <rect class="ext" x="210" y="73" width="160" height="54" rx="8"/>
+  <text class="hc" x="290" y="96">Giữ bằng chứng</text>
+  <text class="sc" x="290" y="113">memory, mạng → disk</text>
+  <circle class="n" cx="212" cy="75" r="9"/><text class="nt" x="212" y="79">2</text>
+  <rect class="bad" x="400" y="73" width="160" height="54" rx="8"/>
+  <text class="hc" x="480" y="96">Cô lập</text>
+  <text class="sc" x="480" y="113">cắt mạng, chưa xoá</text>
+  <circle class="n" cx="402" cy="75" r="9"/><text class="nt" x="402" y="79">3</text>
+  <rect class="bad" x="590" y="73" width="150" height="54" rx="8"/>
+  <text class="hc" x="665" y="96">Thu hồi</text>
+  <text class="sc" x="665" y="113">secret + phiên tạm</text>
+  <circle class="n" cx="592" cy="75" r="9"/><text class="nt" x="592" y="79">4</text>
+  <rect class="srv" x="590" y="193" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="216">Xoá điểm bám</text>
+  <text class="sc" x="665" y="233">malware, account, lỗ</text>
+  <text class="sc" x="665" y="249">hổng</text>
+  <circle class="n" cx="592" cy="195" r="9"/><text class="nt" x="592" y="199">5</text>
+  <rect class="srv" x="400" y="193" width="160" height="70" rx="8"/>
+  <text class="hc" x="480" y="216">Khôi phục</text>
+  <text class="sc" x="480" y="233">image, backup đã kiểm</text>
+  <text class="sc" x="480" y="249">IoC</text>
+  <circle class="n" cx="402" cy="195" r="9"/><text class="nt" x="402" y="199">6</text>
+  <rect class="app" x="210" y="193" width="160" height="70" rx="8"/>
+  <text class="hc" x="290" y="216">Thông báo, chốt</text>
+  <text class="sc" x="290" y="233">theo luật ·</text>
+  <text class="sc" x="290" y="249">after-action</text>
+  <circle class="n" cx="212" cy="195" r="9"/><text class="nt" x="212" y="199">7</text>
+  <path class="ln" d="M180,100 L210,100" marker-end="url(#a)"/>
+  <path class="ln" d="M370,100 L400,100" marker-end="url(#a)"/>
+  <path class="ln" d="M560,100 L590,100" marker-end="url(#a)"/>
+  <path class="ln" d="M665,127 L665,193" marker-end="url(#a)"/>
+  <path class="ln" d="M590,228 L560,228" marker-end="url(#a)"/>
+  <path class="ln" d="M400,228 L370,228" marker-end="url(#a)"/>
+  <line x1="20" y1="283" x2="740" y2="283" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="305" r="8"/><text class="nt" x="28" y="309">1</text>
+  <text class="lg" x="42" y="309">Tìm dấu hiệu xâm nhập trên host bị nhắm và host có thể bị lan tới.</text>
+  <circle class="n" cx="28" cy="325" r="8"/><text class="nt" x="28" y="329">2</text>
+  <text class="lg" x="42" y="329">Giữ bằng chứng theo độ bay hơi: memory, process, kết nối trước, disk sau.</text>
+  <circle class="n" cx="28" cy="345" r="8"/><text class="nt" x="28" y="349">3</text>
+  <text class="lg" x="42" y="349">Cô lập: cắt mạng, rút khỏi traffic, nhưng chưa xoá.</text>
+  <circle class="n" cx="28" cy="365" r="8"/><text class="nt" x="28" y="369">4</text>
+  <text class="lg" x="42" y="369">Đổi secret bị lộ và vô hiệu cả phiên tạm đã cấp từ nó.</text>
+  <circle class="n" cx="28" cy="385" r="8"/><text class="nt" x="28" y="389">5</text>
+  <text class="lg" x="42" y="389">Gỡ malware, khoá account bị chiếm, vá lỗ hổng bị khai thác.</text>
+  <circle class="n" cx="28" cy="405" r="8"/><text class="nt" x="28" y="409">6</text>
+  <text class="lg" x="42" y="409">Khôi phục từ image hoặc backup sạch đã kiểm IoC, rồi theo dõi sát.</text>
+  <circle class="n" cx="28" cy="425" r="8"/><text class="nt" x="28" y="429">7</text>
+  <text class="lg" x="42" y="429">Báo cơ quan quản lý, người bị ảnh hưởng theo luật; viết after-action report.</text>
+</svg>

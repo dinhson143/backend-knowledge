@@ -14,6 +14,13 @@ BK.topic({
     idea: "Publisher chỉ ghi vào log; mỗi group tự kéo theo offset riêng, nhanh chậm không ảnh hưởng nhau.",
     tradeoff: "Log phải có retention; group chậm hơn retention sẽ mất message cũ.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-pubsub-log-offsets.svg",
+      caption: "Topic orders với retention 3: mỗi group đọc từ offset riêng trên cùng một log, retention cắt đầu log và tăng `base`, còn `seek` về offset đã cắt bị kẹp lại `base`.",
+      source: "https://kafka.apache.org/41/design/design/",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: câu hỏi làm rõ",
@@ -74,6 +81,37 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Log và offset theo từng bước",
+      intro: "Theo demo: topic orders có retention 3; email và billing gọi `poll` một lần để đăng ký trước khi có message.",
+      flow: true,
+      points: [
+        {
+          t: "**Publish và cắt log** — o1 tới o4 lấy offset 0 tới 3; log dài 4 vượt 3 nên o1 bị cắt, `base = 1`.",
+          why: "Offset là `base + len(log)` lúc append, nên offset tuyệt đối không đổi khi đầu log bị cắt. `base` dùng để đổi offset tuyệt đối sang chỉ số trong list.",
+        },
+        {
+          t: "**email poll** — email đứng ở offset 0 đã bị cắt nên nhảy lên 1, nhận o2, o3, o4, offset thành 4.",
+          why: "Đọc lô và tăng offset nằm trong cùng lock của topic, nên hai consumer cùng group không lấy trùng một message. Tăng offset ngay lúc poll là at-most-once.",
+        },
+        {
+          t: "**billing poll tối đa 2** — billing nhận o2, o3 dù email đã đọc tới o4; offset billing thành 3.",
+          why: "Mỗi group chỉ là một khoá trong `offsets`, và message không bị xoá khi đọc. Nên mọi group đều nhận đủ message, đúng mô hình Kafka.",
+        },
+        {
+          t: "**billing poll tiếp** — Lần sau billing đi tiếp từ offset 3 và nhận o4.",
+          why: "Vị trí của consumer chỉ là offset của message kế tiếp, nên không cần nhớ message nào đã gửi cho ai.",
+        },
+        {
+          t: "**seek về 0** — Offset 0 nhỏ hơn `base` nên bị kẹp về 1; email đọc lại offset 1, 2, 3.",
+          why: "Kẹp vào khoảng log còn giữ. Offset quá cuối cũng bị kẹp về cuối log, nếu không group sẽ bỏ lỡ message sắp tới.",
+        },
+        {
+          t: "**Chờ message mới** — audit gọi `poll` có timeout khi log hết; publish o5 gọi `notify_all` đánh thức nó.",
+          why: "`wait_for` kiểm lại điều kiện sau mỗi lần thức và tự tính phần timeout còn lại. Append o5 làm log lại vượt 3 nên o2 bị cắt, `base = 2`.",
+        },
+      ],
     },
     {
       title: "Bước 4: implementation (Python 3.8+)",
@@ -252,4 +290,5 @@ BK.topic({
       "Bị đánh thức không có nghĩa là còn message cho mình; consumer cùng group có thể đã lấy hết.",
     ],
   ],
+  related: ["kafka-delivery"],
 });

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">App server stateless sau load balancer: session ở Redis, file ở S3, dữ liệu ở database; autoscaler đo metric, tính số instance cần, thêm instance mới vào load balancer sau health check, và drain instance trước khi tắt</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">App stateless: request nào tới instance nào cũng được, nên thêm bớt máy không mất gì.</text>
+  <rect class="app" x="20" y="150" width="100" height="56" rx="8"/>
+  <text class="hc" x="70" y="175">User</text>
+  <text class="sc" x="70" y="192">nhiều client</text>
+  <rect class="srv" x="146" y="150" width="118" height="56" rx="8"/>
+  <text class="hc" x="205" y="175">Load balancer</text>
+  <text class="sc" x="205" y="192">health check</text>
+  <path class="ln" d="M120,178 L144,178" marker-end="url(#a)"/>
+  <rect class="grp" x="290" y="44" width="210" height="300" rx="12"/>
+  <text class="hl" x="302" y="64">App tier · stateless</text>
+  <rect class="box" x="304" y="78" width="182" height="44" rx="8"/>
+  <text class="hc" x="395" y="97">app-1</text>
+  <text class="sc" x="395" y="113">không session, không file</text>
+  <rect class="box" x="304" y="132" width="182" height="44" rx="8"/>
+  <text class="hc" x="395" y="151">app-2</text>
+  <text class="sc" x="395" y="167">không session, không file</text>
+  <rect class="app" x="304" y="186" width="182" height="44" rx="8"/>
+  <text class="hc" x="395" y="205">app-3 (mới)</text>
+  <text class="sc" x="395" y="221">vào LB sau health check</text>
+  <rect class="bad" x="304" y="240" width="182" height="44" rx="8"/>
+  <text class="hc" x="395" y="259">app-4 (draining)</text>
+  <text class="sc" x="395" y="275">chờ request đang chạy xong</text>
+  <text class="s" x="304" y="304">Đĩa, RAM của instance chỉ là</text>
+  <text class="s" x="304" y="320">cache ngắn hạn cho một thao tác.</text>
+  <path class="ln" d="M264,170 L302,100" marker-end="url(#a)"/>
+  <path class="ln" d="M264,176 L302,154" marker-end="url(#a)"/>
+  <path class="ln" d="M264,184 L302,206" marker-end="url(#a)"/>
+  <path class="ln dash" d="M264,192 L302,258"/>
+  <rect class="srv" x="540" y="50" width="200" height="52" rx="8"/>
+  <text class="hc" x="640" y="73">Redis</text>
+  <text class="sc" x="640" y="90">session có TTL</text>
+  <rect class="srv" x="540" y="116" width="200" height="52" rx="8"/>
+  <text class="hc" x="640" y="139">Blob store (S3)</text>
+  <text class="sc" x="640" y="156">file user · presigned URL</text>
+  <rect class="srv" x="540" y="182" width="200" height="52" rx="8"/>
+  <text class="hc" x="640" y="205">Database</text>
+  <text class="sc" x="640" y="222">trần chuyển xuống đây</text>
+  <path class="ln" d="M486,100 L538,76" marker-end="url(#a)"/>
+  <path class="ln" d="M486,150 L538,142" marker-end="url(#a)"/>
+  <path class="ln" d="M486,206 L538,206" marker-end="url(#a)"/>
+  <rect class="ext" x="540" y="262" width="200" height="64" rx="8"/>
+  <text class="hc" x="640" y="291">Autoscaler</text>
+  <text class="sc" x="640" y="308">HPA · ASG</text>
+  <path class="ln" d="M500,290 L538,290" marker-end="url(#a)"/>
+  <circle class="n" cx="519" cy="278" r="9"/><text class="nt" x="519" y="282">1</text>
+  <path class="ln dash" d="M538,316 L502,316" marker-end="url(#a)"/>
+  <circle class="n" cx="556" cy="278" r="9"/><text class="nt" x="556" y="282">2</text>
+  <circle class="n" cx="318" cy="208" r="9"/><text class="nt" x="318" y="212">3</text>
+  <circle class="n" cx="318" cy="262" r="9"/><text class="nt" x="318" y="266">4</text>
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">Đo metric mỗi instance: CPU, req/s, độ dài queue.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">2</text>
+  <text class="lg" x="42" y="404">Tính số instance: metric hiện tại / mục tiêu × N.</text>
+  <circle class="n" cx="388" cy="380" r="8"/><text class="nt" x="388" y="384">3</text>
+  <text class="lg" x="402" y="384">Instance mới boot, qua health check mới vào LB.</text>
+  <circle class="n" cx="388" cy="400" r="8"/><text class="nt" x="388" y="404">4</text>
+  <text class="lg" x="402" y="404">Rút bớt: ngừng request mới, chờ xong rồi tắt.</text>
+</svg>

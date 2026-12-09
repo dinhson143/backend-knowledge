@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đặt từng workload lên bốn tiêu chí, rồi chọn mức thấp nhất vẫn đáp ứng đủ.",
     tradeoff: "Mức càng cao càng ít việc vận hành nhưng càng nhiều giới hạn cứng phải thiết kế quanh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/compute-choice-decision.svg",
+      caption: "Cây chọn compute theo thứ tự câu hỏi: trần 30 phút mỗi lần gọi, quyền host, tải có về 0 hay không; còn lại chọn container.",
+      source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+    },
+  ],
   table: {
     head: ["Tiêu chí", "VM (EC2)", "Container (ECS trên Fargate)", "Serverless function (Lambda)"],
     rows: [

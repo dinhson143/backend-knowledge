@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi kết nối xong thì đếm xuống một latch; thread chính chờ latch về 0 rồi mới nhận traffic.",
     tradeoff: "Một thread kẹt là cả nhóm kẹt theo, nên mọi lần chờ cần timeout.",
   },
+  diagrams: [
+    {
+      src: "content/svg/conc-barrier-latch-timelines.svg",
+      caption: "Latch thả main khi bộ đếm về 0 một lần duy nhất, còn barrier giữ thread tới sớm, chạy action khi thread cuối tới rồi dùng lại cho vòng sau.",
+      source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html",
+    },
+  ],
   table: {
     head: ["Công cụ (Java)", "Ai chờ ai", "Dùng lại", "Số bên"],
     rows: [
@@ -32,6 +39,28 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Một vòng CyclicBarrier",
+      flow: true,
+      points: [
+        {
+          t: "**Thread tới sớm** gọi `await()` và bị chặn tới khi đủ `parties` bên.",
+          why: "Barrier chỉ thả khi số thread gọi `await` bằng số bên lúc tạo (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Pool có ít thread hơn số bên thì thread cuối không bao giờ tới; luôn đặt timeout.",
+        },
+        {
+          t: "**Thread cuối tới**: `action` chạy đúng một lần, trước khi ai được đi tiếp.",
+          why: "`action` chạy trên thread tới cuối (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Đây là chỗ hợp để gộp kết quả của vòng vừa xong, vì mọi thread đã dừng ở barrier.",
+        },
+        {
+          t: "**Cả nhóm được thả**; việc trước `await` thấy được sau khi `await` trả về.",
+          why: "Barrier tạo cạnh happens-before giữa việc trước `await`, `action` và việc sau `await` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Thread không cần lock thêm để đọc kết quả của nhau trong vòng trước.",
+        },
+        {
+          t: "**Barrier tự về trạng thái đầu** cho vòng sau; latch thì không reset được.",
+          why: "Vì vậy barrier hợp với thuật toán lặp theo vòng. Một thread timeout hay bị interrupt thì barrier vỡ và mọi thread chờ nhận `BrokenBarrierException`; khi đó tạo barrier mới dễ hơn `reset()`.",
+        },
+      ],
+    },
     {
       title: "Tương đương ở Python và Go",
       table: {

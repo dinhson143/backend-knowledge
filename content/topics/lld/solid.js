@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia class theo lý do thay đổi, nối qua abstraction: yêu cầu mới là thêm code, không sửa code cũ.",
     tradeoff: "Nhiều class nhỏ hơn, phải nhảy nhiều file; áp máy móc cho code nhỏ thành over-engineering.",
   },
+  diagrams: [
+    {
+      src: "content/svg/solid-before-after.svg",
+      caption: "Trước và sau khi áp SRP, DIP, OCP: `OrderService` ôm ba việc thành ba class nhận qua constructor, và chuỗi `if type` thành interface `FeeStrategy` để thêm `TruckFee` mà không sửa code cũ.",
+      source: "https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html",
+    },
+  ],
   table: {
     head: ["Nguyên tắc", "Một câu", "Dấu hiệu vi phạm"],
     rows: [

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">So sánh ba mô hình phân quyền cho câu hỏi Bob có xem được tài liệu readme không: RBAC tra vai trò của Bob, ABAC chạy luật trên thuộc tính của user và tài liệu, ReBAC đi theo chuỗi relation tuple từ tài liệu qua group eng tới Bob</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Cùng một câu hỏi: Bob có xem được doc:readme không?</text>
+  <rect class="grp" x="16" y="40" width="232" height="290" rx="12"/>
+  <text class="hl" x="28" y="60">RBAC · theo vai trò</text>
+  <rect class="grp" x="264" y="40" width="232" height="290" rx="12"/>
+  <text class="hl" x="276" y="60">ABAC · theo thuộc tính</text>
+  <rect class="grp" x="512" y="40" width="232" height="290" rx="12"/>
+  <text class="hl" x="524" y="60">ReBAC · theo quan hệ</text>
+  <rect class="app" x="28" y="74" width="90" height="38" rx="8"/>
+  <text class="c" x="73" y="98">bob</text>
+  <rect class="srv" x="146" y="74" width="90" height="38" rx="8"/>
+  <text class="c" x="191" y="98">editor</text>
+  <path class="ln" d="M118,93 L144,93" marker-end="url(#a)"/>
+  <rect class="box" x="60" y="138" width="150" height="38" rx="8"/>
+  <text class="sc" x="135" y="162">doc.read · doc.write</text>
+  <path class="ln" d="M190,112 L150,136" marker-end="url(#a)"/>
+  <text class="lg" x="28" y="204">Quyền gắn vào vai trò, không</text>
+  <text class="lg" x="28" y="222">gắn vào tài liệu cụ thể.</text>
+  <text class="lr" x="28" y="250">Không nói được &quot;chỉ sửa tài</text>
+  <text class="lr" x="28" y="268">liệu do mình tạo&quot; nếu không</text>
+  <text class="lr" x="28" y="286">thêm vai trò hay code riêng.</text>
+  <text class="lgr" x="28" y="314">Hợp: quyền theo chức danh.</text>
+  <rect class="box" x="276" y="74" width="208" height="52" rx="8"/>
+  <text class="codec" x="380" y="96">user.dept = eng</text>
+  <text class="codec" x="380" y="114">doc.dept = eng</text>
+  <rect class="srv" x="276" y="144" width="208" height="40" rx="8"/>
+  <text class="codec" x="380" y="169">luật: user.dept == doc.dept</text>
+  <path class="ln" d="M380,126 L380,142" marker-end="url(#a)"/>
+  <text class="lg" x="276" y="212">Một luật thay hàng trăm vai trò;</text>
+  <text class="lg" x="276" y="230">thêm được giờ, IP, môi trường.</text>
+  <text class="lr" x="276" y="258">Hỏi &quot;ai xem được gì&quot; phải chạy</text>
+  <text class="lr" x="276" y="276">luật trên mọi cặp; khó kiểm toán.</text>
+  <text class="lgr" x="276" y="314">Hợp: luật theo ngữ cảnh.</text>
+  <rect class="box" x="524" y="74" width="208" height="40" rx="8"/>
+  <text class="codec" x="628" y="99">doc:readme#viewer</text>
+  <rect class="box" x="524" y="138" width="208" height="40" rx="8"/>
+  <text class="codec" x="628" y="163">group:eng#member</text>
+  <rect class="app" x="524" y="202" width="208" height="40" rx="8"/>
+  <text class="codec" x="628" y="227">user:bob</text>
+  <path class="ln" d="M628,114 L628,136" marker-end="url(#a)"/>
+  <path class="ln" d="M628,178 L628,200" marker-end="url(#a)"/>
+  <rect x="673.9" y="118" width="12.3" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="680" y="130">@</text>
+  <rect x="673.9" y="182" width="12.3" height="16" rx="3" fill="#ffffff"/>
+  <text class="sc" x="680" y="194">@</text>
+  <text class="lg" x="524" y="264">Mỗi mũi tên là một tuple, check</text>
+  <text class="lg" x="524" y="282">đi qua cả chuỗi group lồng nhau.</text>
+  <text class="lgr" x="524" y="314">Hợp: chia sẻ, thư mục lồng nhau.</text>
+  <text class="s" x="20" y="352">Tuple của ReBAC (Zanzibar): object#relation@user, ví dụ doc:readme#viewer@group:eng#member.</text>
+  <text class="s" x="20" y="372">Suy diễn: owner kéo theo editor, editor kéo theo viewer, viewer thư mục cha là viewer file con.</text>
+</svg>

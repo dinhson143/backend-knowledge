@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia test ra nhiều máy theo thời gian chạy, và không làm lại bước nào có input chưa đổi.",
     tradeoff: "Nhiều runner tốn compute hơn; cache sai key trả kết quả cũ, làm CI xanh đỏ khó giải thích.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-fast-ci-sharding.svg",
+      caption: "Sharding theo thời gian: JUnit XML lượt trước cho bộ chia gom test để ba shard xong gần cùng lúc, báo cáo được gộp, một job tổng if: always() làm required check; chia theo file thì một file to giữ cả suite.",
+      source: "https://circleci.com/docs/guides/optimize/parallelism-faster-jobs/",
+    },
+  ],
   table: {
     head: ["Kỹ thuật", "Rút ngắn phần nào", "Điều kiện để đúng"],
     rows: [

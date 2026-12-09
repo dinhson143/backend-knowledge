@@ -16,6 +16,13 @@ BK.topic({
     idea: "Hiểu cây logger: config mặc định tắt logger có sẵn, và handler gắn ở hai tầng cùng nhận một record.",
     tradeoff: "Cấu hình tập trung ở gốc dễ quản lý nhưng tắt bớt log ồn của một nhánh phải đặt level riêng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-logging-config-logger-tree.svg",
+      caption: "Record từ app.db chỉ bị kiểm level ở logger phát ra rồi đi qua handler của app và root: gắn handler ở cả hai tầng là in hai lần.",
+      source: "https://docs.python.org/3/library/logging.html#logging.Logger.propagate",
+    },
+  ],
   table: {
     head: ["Triệu chứng", "Nguyên nhân", "Sửa"],
     rows: [
@@ -64,6 +71,29 @@ BK.topic({
     },
   ],
   sections: [
+    {
+      title: "Một record đi lên cây logger",
+      intro: "Bốn bước theo các số trên sơ đồ, với `getLogger(\"app.db\").info(...)` khi cả `app` và root đều có handler.",
+      flow: true,
+      points: [
+        {
+          t: "**Logger phát ra kiểm level** — `app.db` không đặt level nên dùng level hiệu lực của `app`; INFO qua thì tạo `LogRecord`.",
+          why: "Level hiệu lực quyết định record có được chuyển cho handler hay không (https://docs.python.org/3/howto/logging.html). Đây là cửa lọc level duy nhất ở phía logger.",
+        },
+        {
+          t: "**Đi lên logger cha** — `app.db` không có handler nên record chuyển lên `app`.",
+          why: "Docs: record được chuyển thẳng tới handler của logger tổ tiên, không xét level hay filter của các logger tổ tiên đó (https://docs.python.org/3/library/logging.html#logging.Logger.propagate).",
+        },
+        {
+          t: "**Handler của `app` in lần một** — handler lọc theo level riêng của nó rồi ghi ra stdout.",
+          why: "Logger và handler là hai cửa lọc khác nhau: handler console có thể chỉ nhận WARNING dù logger cho qua INFO (https://docs.python.org/3/howto/logging.html).",
+        },
+        {
+          t: "**`propagate` vẫn `True` nên lên root** — root đặt WARNING vẫn không chặn, handler của root in lần hai.",
+          why: "Record đi tiếp tới handler của mọi tổ tiên tới khi gặp logger có `propagate` false (https://docs.python.org/3/howto/logging.html). Sửa: chỉ gắn handler ở root, hoặc `propagate = False` ở `app`.",
+        },
+      ],
+    },
     {
       title: "Log mất, log in hai lần, basicConfig không chạy",
       code: {

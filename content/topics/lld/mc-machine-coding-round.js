@@ -14,6 +14,12 @@ BK.topic({
     idea: "Chốt phạm vi 10 phút, nối luồng end-to-end sớm; điểm hay đổi đặt sau interface từ đầu.",
     tradeoff: "Interface tốn vài phút gõ thêm; chỉ tách ở chỗ đề có khả năng đổi, còn lại viết thẳng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/mc-machine-coding-round-90-minutes.svg",
+      caption: "Năm giai đoạn của khung 90 phút với mốc happy path ở phút 55, và năm lớp của file mẫu Parking Lot để mỗi yêu cầu mới chỉ chạm một chỗ.",
+    },
+  ],
   points: [
     {
       t: "**Khung giờ chỉ là gợi ý**: độ dài vòng, IDE, Internet, input từ file tuỳ công ty. Hỏi recruiter trước, hỏi lại interviewer phút đầu.",

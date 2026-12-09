@@ -14,6 +14,13 @@ BK.topic({
     idea: "Chia gói theo flow ra nhiều queue và CPU, rồi xử lý theo lô bằng poll thay vì mỗi gói một interrupt.",
     tradeoff: "Poll và gộp interrupt đổi độ trễ lấy throughput; thêm queue thì thêm interrupt và thêm việc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/net-nic-rx-path-napi.svg",
+      caption: "Gói được DMA vào RX ring, một IRQ kích softirq `NET_RX` poll cả loạt gói qua GRO, IP, TCP tới socket rồi mới bật lại interrupt.",
+      source: "https://docs.kernel.org/networking/napi.html",
+    },
+  ],
   sections: [
     {
       title: "Đường nhận một gói trên Linux",

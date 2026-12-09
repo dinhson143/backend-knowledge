@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Fan-out một tin tới room 7 có 50.000 member: chủ room ghi tin vào kho bền với seq 1042; publish theo room một bản tới mỗi gateway có member, không tới từng user; gateway tra bảng room trong RAM ra danh sách kết nối cục bộ và đưa tin vào buffer từng kết nối mà không chờ; buffer của client 3G chậm đầy thì bỏ tin tạm hoặc ngắt; writer riêng mỗi kết nối ghi socket với write deadline</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="450" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Room 7 có 50.000 member: gửi một bản mỗi gateway, gateway tự fan-out trong RAM.</text>
+  <rect class="grp" x="340" y="44" width="400" height="206" rx="12"/>
+  <text class="hl" x="352" y="64">Gateway G1</text>
+  <rect class="app" x="20" y="60" width="130" height="96" rx="8"/>
+  <text class="hc" x="85" y="104">Chủ room 7</text>
+  <text class="sc" x="85" y="122">tin mới</text>
+  <rect class="ext" x="20" y="216" width="130" height="66" rx="8"/>
+  <text class="hc" x="85" y="245">Kho bền</text>
+  <text class="sc" x="85" y="263">seq 1042</text>
+  <rect class="srv" x="186" y="60" width="120" height="290" rx="8"/>
+  <text class="hc" x="246" y="185">Pub/sub</text>
+  <text class="sc" x="246" y="203">theo room,</text>
+  <text class="sc" x="246" y="219">một bản</text>
+  <text class="sc" x="246" y="235">mỗi gateway</text>
+  <rect class="box" x="352" y="72" width="170" height="166" rx="8"/>
+  <text class="hc" x="437" y="135">Bảng room → kết nối</text>
+  <text class="sc" x="437" y="153">trong RAM</text>
+  <text class="sc" x="437" y="169">room 7:</text>
+  <text class="sc" x="437" y="185">c1, c2, c3 …</text>
+  <rect class="app" x="560" y="72" width="168" height="46" rx="8"/>
+  <text class="hc" x="644" y="99">c1 buffer</text>
+  <rect class="app" x="560" y="132" width="168" height="46" rx="8"/>
+  <text class="hc" x="644" y="159">c2 buffer</text>
+  <rect class="bad" x="560" y="192" width="168" height="46" rx="8"/>
+  <text class="hc" x="644" y="219">c3 (3G) buffer đầy</text>
+  <rect class="box" x="352" y="268" width="388" height="36" rx="8"/>
+  <text class="c" x="546" y="291">Gateway G2: fan-out tương tự</text>
+  <rect class="box" x="352" y="314" width="388" height="36" rx="8"/>
+  <text class="c" x="546" y="337">Gateway G3 …</text>
+  <path class="ln" d="M85,156 L85,214" marker-end="url(#a)"/>
+  <circle class="n" cx="101" cy="186" r="9"/>
+  <text class="nt" x="101" y="190">1</text>
+  <path class="ln" d="M150,108 L184,108" marker-end="url(#a)"/>
+  <circle class="n" cx="168" cy="94" r="9"/>
+  <text class="nt" x="168" y="98">2</text>
+  <path class="ln" d="M306,155 L350,155" marker-end="url(#a)"/>
+  <path class="ln" d="M306,286 L350,286" marker-end="url(#a)"/>
+  <path class="ln" d="M306,332 L350,332" marker-end="url(#a)"/>
+  <path class="ln" d="M522,95 L558,95" marker-end="url(#a)"/>
+  <circle class="n" cx="541" cy="82" r="9"/>
+  <text class="nt" x="541" y="86">3</text>
+  <path class="ln" d="M522,155 L558,155" marker-end="url(#a)"/>
+  <path class="ln dash red" d="M522,215 L558,215" marker-end="url(#ar)"/>
+  <circle class="nb" cx="541" cy="202" r="9"/>
+  <text class="nt" x="541" y="206">4</text>
+  <circle class="n" cx="712" cy="95" r="9"/>
+  <text class="nt" x="712" y="99">5</text>
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="392" r="8"/>
+  <text class="nt" x="28" y="396">1</text>
+  <text class="lg" x="42" y="396">Ghi kho bền trước, seq tăng dần theo room.</text>
+  <circle class="n" cx="28" cy="412" r="8"/>
+  <text class="nt" x="28" y="416">2</text>
+  <text class="lg" x="42" y="416">Publish theo room: một bản cho mỗi gateway.</text>
+  <circle class="n" cx="28" cy="432" r="8"/>
+  <text class="nt" x="28" y="436">3</text>
+  <text class="lg" x="42" y="436">Gateway tra room trong RAM, đưa tin vào buffer.</text>
+  <circle class="nb" cx="388" cy="392" r="8"/>
+  <text class="nt" x="388" y="396">4</text>
+  <text class="lr" x="402" y="396">Buffer đầy: bỏ tin tạm hoặc ngắt, không chờ.</text>
+  <circle class="n" cx="388" cy="412" r="8"/>
+  <text class="nt" x="388" y="416">5</text>
+  <text class="lg" x="402" y="416">Writer riêng mỗi kết nối ghi socket có deadline.</text>
+</svg>

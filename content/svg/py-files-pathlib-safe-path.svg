@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chặn path traversal với base = /srv/up: nối tên vào base, resolve() bỏ .. và đi theo symlink, is_relative_to(base) kiểm đường dẫn thật; a.png nằm trong base nên được mở; ../conf/app.toml thành /srv/conf/app.toml và /etc/passwd làm base bị bỏ, cả hai ném ValueError</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .err { fill: #fdecec; stroke: #e05a5a; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .cd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .cm { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">safe_path(name) với <tspan class="cd">base = /srv/up</tspan>: kiểm đường dẫn thật sau resolve(), không kiểm chuỗi.</text>
+
+  <!-- Tiêu đề cột -->
+  <text class="hl" x="20" y="58">Bước</text>
+  <text class="hl" x="212" y="58">name từ client:</text>
+  <rect class="box" x="212" y="66" width="150" height="30" rx="6"/>
+  <text class="cm" x="287" y="86">a.png</text>
+  <rect class="box" x="370" y="66" width="200" height="30" rx="6"/>
+  <text class="cm" x="470" y="86">../conf/app.toml</text>
+  <rect class="box" x="578" y="66" width="162" height="30" rx="6"/>
+  <text class="cm" x="659" y="86">/etc/passwd</text>
+
+  <!-- Bước 1 -->
+  <rect class="app" x="20" y="108" width="180" height="44" rx="8"/>
+  <circle class="n" cx="38" cy="130" r="9"/><text class="nt" x="38" y="134">1</text>
+  <text class="cd" x="54" y="134">base / name</text>
+  <text class="cm" x="287" y="128">/srv/up/a.png</text>
+  <text class="cm" x="470" y="128">/srv/up/../conf/app.toml</text>
+  <text class="cm" x="659" y="128">/etc/passwd</text>
+  <text class="sc" x="659" y="145">đoạn tuyệt đối bỏ base</text>
+
+  <!-- Bước 2 -->
+  <rect class="app" x="20" y="166" width="180" height="44" rx="8"/>
+  <circle class="n" cx="38" cy="188" r="9"/><text class="nt" x="38" y="192">2</text>
+  <text class="cd" x="54" y="192">.resolve()</text>
+  <text class="cm" x="287" y="186">/srv/up/a.png</text>
+  <text class="cm" x="470" y="186">/srv/conf/app.toml</text>
+  <text class="sc" x="470" y="203">.. bị bỏ, ra ngoài up</text>
+  <text class="cm" x="659" y="186">/etc/passwd</text>
+
+  <!-- Bước 3 -->
+  <rect class="app" x="20" y="224" width="180" height="44" rx="8"/>
+  <circle class="n" cx="38" cy="246" r="9"/><text class="nt" x="38" y="250">3</text>
+  <text class="cd" x="54" y="250">is_relative_to(base)</text>
+  <text class="cm" x="287" y="250">True</text>
+  <text class="cm" x="470" y="250">False</text>
+  <text class="cm" x="659" y="250">False</text>
+
+  <!-- Bước 4 -->
+  <rect class="app" x="20" y="282" width="180" height="44" rx="8"/>
+  <circle class="n" cx="38" cy="304" r="9"/><text class="nt" x="38" y="308">4</text>
+  <text class="lg" x="54" y="308">Kết quả</text>
+  <rect class="srv" x="212" y="286" width="150" height="36" rx="6"/>
+  <text class="sc" x="287" y="309" style="fill:#0f7b5f">trả Path, mở được</text>
+  <rect class="err" x="370" y="286" width="200" height="36" rx="6"/>
+  <text class="cm" x="470" y="309">ValueError</text>
+  <rect class="err" x="578" y="286" width="162" height="36" rx="6"/>
+  <text class="cm" x="659" y="309">ValueError</text>
+
+  <path class="ln" d="M110,152 L110,164" marker-end="url(#a)"/>
+  <path class="ln" d="M110,210 L110,222" marker-end="url(#a)"/>
+  <path class="ln" d="M110,268 L110,280" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">1</text>
+  <text class="lg" x="42" y="368">Nối tên vào thư mục gốc; tên tuyệt đối như /etc/passwd làm mọi đoạn đứng trước bị bỏ.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">2</text>
+  <text class="lg" x="42" y="390">resolve() bỏ .. và đi theo symlink, ra đường dẫn thật trên đĩa.</text>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">3</text>
+  <text class="lg" x="42" y="412">is_relative_to(base) kiểm đường dẫn thật còn nằm trong base; kiểm chuỗi trước resolve() thì bị lừa.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">4</text>
+  <text class="lg" x="42" y="434">Ngoài base thì ném ValueError; vẫn còn khoảng hở giữa lúc kiểm và lúc mở file.</text>
+</svg>

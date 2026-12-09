@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đo working set và đường cong hit ratio theo dung lượng, rồi chọn điểm mà tải còn xuống DB vừa sức DB.",
     tradeoff: "Đường cong mỗi workload một dạng và có thể có bậc, nên phải đo trên traffic thật thay vì ngoại suy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/cache-sizing-steps.svg",
+      caption: "Năm bước định cỡ cache, và QPS còn xuống DB theo hit ratio với 50.000 QPS đọc: DB chịu 2.000 QPS thì cần hit ratio từ 96%.",
+      source: "https://redis.io/docs/latest/develop/reference/eviction/",
+    },
+  ],
   sections: [
     {
       title: "Năm bước định cỡ",

@@ -18,6 +18,13 @@ BK.topic({
     idea: "Resize cần process; treo do `fork` chép process có thread giữ lock, nên chọn `spawn` hoặc `forkserver` tường minh.",
     tradeoff: "Process dùng mọi core nhưng khởi động chậm, tốn RAM và pickle; thread rẻ nhưng không tăng tốc CPU-bound.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-threading-multiprocessing-process-pool.svg",
+      caption: "ProcessPoolExecutor pickle hàm theo tên và đối số sang worker có GIL riêng, rồi pickle kết quả hoặc exception về Future.",
+      source: "https://docs.python.org/3/library/concurrent.futures.html",
+    },
+  ],
   table: {
     head: ["API", "Dùng khi", "Điều cần biết"],
     rows: [
@@ -83,6 +90,32 @@ BK.topic({
     "**Primitive nhỏ nhất đủ dùng** — `Lock`, `RLock`, `Event`, `Condition.wait_for`, `BoundedSemaphore`; dữ liệu riêng từng thread dùng `threading.local()` (https://docs.python.org/3/library/threading.html).",
   ],
   sections: [
+    {
+      title: "Một lần submit qua ProcessPoolExecutor",
+      flow: true,
+      points: [
+        {
+          t: "**`submit()` pickle hàm và đối số** — `checksum` được pickle theo tên đầy đủ, đường dẫn theo giá trị; caller nhận `Future` ngay.",
+          why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html). Vì vậy lambda hoặc hàm định nghĩa trong REPL không chạy được.",
+        },
+        {
+          t: "**Worker sống cùng pool** — tạo bằng `spawn` thì worker là interpreter mới, import lại module chính.",
+          why: "Mặc định `max_tasks_per_child=None` nên worker sống bằng tuổi pool (https://docs.python.org/3/library/concurrent.futures.html). Thiếu guard `__main__` thì module chạy với `spawn` ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
+        },
+        {
+          t: "**Worker chạy trên GIL riêng** — mỗi process một GIL, nên nhiều worker dùng được nhiều core cho CPU-bound.",
+          why: "Process \"side-step[s] the GIL\" (https://docs.python.org/3/library/concurrent.futures.html). Đổi lại phải trả chi phí khởi động process và pickle.",
+        },
+        {
+          t: "**Kết quả hoặc exception đi về** — giá trị trả về, hoặc exception nếu hàm lỗi, được pickle gửi lại process chính.",
+          why: "Gửi id hoặc đường dẫn thay vì dữ liệu lớn để pickle rẻ; ví dụ của bài chỉ gửi tên file.",
+        },
+        {
+          t: "**`result()` trả hoặc ném lại** — `future.result()` ném lại đúng exception của worker; không gọi thì lỗi nằm im.",
+          why: "\"this method will raise the same exception\" (https://docs.python.org/3/library/concurrent.futures.html). `as_completed` trả `Future` theo thứ tự xong trước.",
+        },
+      ],
+    },
     {
       title: "Producer–consumer bằng threading và queue.Queue",
       code: {

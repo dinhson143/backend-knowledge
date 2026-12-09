@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sáu bước xoá hàm price_v1: tìm ứng viên bằng linter, deadcode và coverage; đo số lần gọi ở runtime qua đủ chu kỳ; đánh dấu @deprecated kèm bản thay thế và hạn xoá; chuyển caller có owner và hạn; CI biến DeprecationWarning thành lỗi để chặn caller mới; xoá trong commit riêng và theo dõi để revert nhanh</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ev { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .dep { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .del { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .h { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Xoá price_v1 bằng bằng chứng: mỗi bước release riêng, dừng ở bước nào cũng an toàn.</text>
+
+  <text class="hl" x="20" y="52">Có bằng chứng</text>
+  <!-- 1 -->
+  <rect class="ev" x="20" y="60" width="228" height="112" rx="10"/>
+  <circle class="n" cx="38" cy="80" r="9"/><text class="nt" x="38" y="84">1</text>
+  <text class="h" x="54" y="85">Tìm ứng viên</text>
+  <text class="code" x="32" y="110">ruff F401, deadcode,</text>
+  <text class="code" x="32" y="126">coverage</text>
+  <text class="sc" x="32" y="150">rẻ, nhưng không thấy lời</text>
+  <text class="sc" x="32" y="164">gọi qua tên hay reflection</text>
+  <!-- 2 -->
+  <rect class="ev" x="266" y="60" width="228" height="112" rx="10"/>
+  <circle class="n" cx="284" cy="80" r="9"/><text class="nt" x="284" y="84">2</text>
+  <text class="h" x="300" y="85">Đo ở runtime</text>
+  <text class="code" x="278" y="110">CALLS["price_v1"] += 1</text>
+  <text class="sc" x="278" y="132">dashboard bằng 0 qua đủ chu</text>
+  <text class="sc" x="278" y="148">kỳ dài nhất (job tháng, quý)</text>
+  <!-- 3 -->
+  <rect class="dep" x="512" y="60" width="228" height="112" rx="10"/>
+  <circle class="n" cx="530" cy="80" r="9"/><text class="nt" x="530" y="84">3</text>
+  <text class="h" x="546" y="85">Đánh dấu deprecated</text>
+  <text class="code" x="524" y="110">@deprecated("... use</text>
+  <text class="code" x="524" y="126"> price_v2 (removal: 2027-03)")</text>
+  <text class="sc" x="524" y="150">bản thay thế và hạn xoá,</text>
+  <text class="sc" x="524" y="164">máy đọc được</text>
+
+  <text class="hl" x="20" y="214">Ép chuyển rồi xoá</text>
+  <!-- 4 -->
+  <rect class="dep" x="20" y="222" width="228" height="112" rx="10"/>
+  <circle class="n" cx="38" cy="242" r="9"/><text class="nt" x="38" y="246">4</text>
+  <text class="h" x="54" y="247">Chuyển caller có hạn</text>
+  <text class="sc" x="32" y="272">owner rõ, ngày rõ; caller không</text>
+  <text class="sc" x="32" y="288">tự chuyển thì owner chuyển hộ</text>
+  <text class="sc" x="32" y="312">advisory không hạn hiếm khi xong</text>
+  <!-- 5 -->
+  <rect class="dep" x="266" y="222" width="228" height="112" rx="10"/>
+  <circle class="n" cx="284" cy="242" r="9"/><text class="nt" x="284" y="246">5</text>
+  <text class="h" x="300" y="247">Chặn caller mới</text>
+  <text class="code" x="278" y="272">-W error::DeprecationWarning</text>
+  <text class="sc" x="278" y="288">trong lệnh chạy test</text>
+  <text class="sc" x="278" y="312">CI đỏ nếu ai gọi thêm price_v1</text>
+  <!-- 6 -->
+  <rect class="del" x="512" y="222" width="228" height="112" rx="10"/>
+  <circle class="n" cx="530" cy="242" r="9"/><text class="nt" x="530" y="246">6</text>
+  <text class="h" x="546" y="247">Xoá trong commit riêng</text>
+  <text class="sc" x="524" y="272">chỉ xoá, không đổi hành vi;</text>
+  <text class="sc" x="524" y="288">xoá cả test, flag, metric đi kèm</text>
+  <text class="sc" x="524" y="312">sót caller thì revert sạch</text>
+
+  <!-- Mũi tên -->
+  <path class="ln" d="M248,116 L264,116" marker-end="url(#a)"/>
+  <path class="ln" d="M494,116 L510,116" marker-end="url(#a)"/>
+  <path class="ln" d="M626,172 L626,190 L190,190 L190,220" marker-end="url(#a)"/>
+  <path class="ln" d="M248,278 L264,278" marker-end="url(#a)"/>
+  <path class="ln" d="M494,278 L510,278" marker-end="url(#a)"/>
+
+  <!-- Ghi chú -->
+  <rect x="20" y="352" width="720" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lg" x="34" y="376">Grep không thấy lời gọi chưa đủ: route, DI, cron, deserialize, reflection gọi hàm qua tên.</text>
+  <text class="lg" x="34" y="398">Mỗi deprecation cần đủ ba thứ: bản thay thế, ngày xoá, người chịu trách nhiệm.</text>
+</svg>

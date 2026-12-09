@@ -14,6 +14,13 @@ BK.topic({
     idea: "Gói output và offset vào một transaction; consumer phía sau chỉ đọc phần đã commit.",
     tradeoff: "Thêm độ trễ commit, consumer phía sau bị chặn bởi transaction đang mở, và chỉ đúng trong Kafka.",
   },
+  diagrams: [
+    {
+      src: "content/svg/kafka-transactions-loop.svg",
+      caption: "App gói output `ledger-0` và offset của input `payments-0` vào một transaction; transaction coordinator ghi marker vào từng partition khi commit, khớp năm bước vòng consume-transform-produce.",
+      source: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging",
+    },
+  ],
   sections: [
     {
       title: "Vòng consume-transform-produce",

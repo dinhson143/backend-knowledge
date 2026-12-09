@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng chi phí của một service: gắn tag team, service, môi trường lúc tạo tài nguyên; kích hoạt cost allocation tag để tag hiện trong báo cáo; chia chi phí dùng chung như cluster và NAT gateway theo mức dùng; showback cho từng team; đo unit cost là chi phí chia số đơn hàng; anomaly detection theo service gửi alert về kênh của team</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="416" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Tổng hoá đơn không nói ai cần sửa gì; chi phí theo team và theo đơn vị nghiệp vụ thì nói được.</text>
+  <rect class="app" x="20" y="56" width="170" height="86" rx="8"/>
+  <text class="hc" x="105" y="79">Tài nguyên</text>
+  <text class="sc" x="105" y="96">team=payments</text>
+  <text class="sc" x="105" y="112">service=checkout ·</text>
+  <text class="sc" x="105" y="128">env=prod</text>
+  <circle class="n" cx="22" cy="58" r="9"/><text class="nt" x="22" y="62">1</text>
+  <rect class="srv" x="220" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="300" y="79">Kích hoạt tag</text>
+  <text class="sc" x="300" y="96">chưa kích hoạt:</text>
+  <text class="sc" x="300" y="112">không có trong báo cáo</text>
+  <circle class="n" cx="222" cy="58" r="9"/><text class="nt" x="222" y="62">2</text>
+  <rect class="ext" x="410" y="56" width="160" height="70" rx="8"/>
+  <text class="hc" x="490" y="79">Chia phần chung</text>
+  <text class="sc" x="490" y="96">cluster, NAT gateway</text>
+  <text class="sc" x="490" y="112">theo mức dùng</text>
+  <circle class="n" cx="412" cy="58" r="9"/><text class="nt" x="412" y="62">3</text>
+  <rect class="app" x="600" y="56" width="140" height="70" rx="8"/>
+  <text class="hc" x="670" y="79">Showback</text>
+  <text class="sc" x="670" y="96">mỗi team thấy</text>
+  <text class="sc" x="670" y="112">phần của mình</text>
+  <circle class="n" cx="602" cy="58" r="9"/><text class="nt" x="602" y="62">4</text>
+  <rect class="srv" x="410" y="190" width="330" height="54" rx="8"/>
+  <text class="hc" x="575" y="213">Unit cost</text>
+  <text class="sc" x="575" y="230">chi phí / 1.000 đơn hàng: theo dõi theo tuần</text>
+  <circle class="n" cx="412" cy="192" r="9"/><text class="nt" x="412" y="196">5</text>
+  <rect class="bad" x="20" y="190" width="360" height="54" rx="8"/>
+  <text class="hc" x="200" y="213">Anomaly detection</text>
+  <text class="sc" x="200" y="230">theo service, account, tag → kênh của team</text>
+  <circle class="n" cx="22" cy="192" r="9"/><text class="nt" x="22" y="196">6</text>
+  <path class="ln" d="M190,91 L220,91" marker-end="url(#a)"/>
+  <path class="ln" d="M380,91 L410,91" marker-end="url(#a)"/>
+  <path class="ln" d="M570,91 L600,91" marker-end="url(#a)"/>
+  <path class="ln" d="M670,126 L670,190" marker-end="url(#a)"/>
+  <path class="ln" d="M410,217 L380,217" marker-end="url(#a)"/>
+  <line x1="20" y1="264" x2="740" y2="264" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="286" r="8"/><text class="nt" x="28" y="290">1</text>
+  <text class="lg" x="42" y="290">Gắn tag lúc tạo: key cố định, không chứa thông tin nhạy cảm.</text>
+  <circle class="n" cx="28" cy="306" r="8"/><text class="nt" x="28" y="310">2</text>
+  <text class="lg" x="42" y="310">Kích hoạt cost allocation tag; tag chưa kích hoạt không hiện trong báo cáo.</text>
+  <circle class="n" cx="28" cy="326" r="8"/><text class="nt" x="28" y="330">3</text>
+  <text class="lg" x="42" y="330">Chia chi phí dùng chung theo mức dùng của từng workload.</text>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">4</text>
+  <text class="lg" x="42" y="350">Showback: mỗi team thấy chi phí trong phạm vi của mình.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">5</text>
+  <text class="lg" x="42" y="370">Unit cost: chi phí chia số giao dịch, user hoặc request phục vụ.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">6</text>
+  <text class="lg" x="42" y="390">Alert khi chi phí bất thường, gửi về kênh của team.</text>
+</svg>

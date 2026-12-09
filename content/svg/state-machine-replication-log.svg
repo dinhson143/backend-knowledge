@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">State machine replication: client gửi lệnh kèm client id và số thứ tự tới leader; leader nối vào log và chép tới đa số rồi commit; mỗi replica áp entry đã commit theo index vào state machine nên cùng trạng thái x = 6; lệnh trùng số thứ tự trả lại kết quả đã lưu; leader trả kết quả sau khi áp</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .ttl { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgr { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ax { font-size: 11px; fill: #64748b; }
+      .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+      .cv { stroke: #1d4ed8; stroke-width: 2.2; fill: none; }
+      .cv2 { stroke: #14a37f; stroke-width: 2.2; fill: none; }
+      .cv3 { stroke: #d9a23a; stroke-width: 2.2; fill: none; }
+      .cvr { stroke: #d64545; stroke-width: 2.2; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Cùng trạng thái đầu + cùng log + state machine deterministic = cùng trạng thái cuối.</text>
+  <rect class="app" x="20" y="150" width="120" height="60" rx="8"/>
+  <text class="hc" x="80" y="177">Client c7</text>
+  <text class="sc" x="80" y="194">lệnh seq = 3</text>
+  <rect class="grp" x="200" y="44" width="540" height="90" rx="10"/>
+  <text class="hl" x="212" y="62">Leader</text>
+  <rect class="srv" x="212" y="72" width="96" height="30" rx="8"/>
+  <text class="codec" x="260" y="92">1 SET x=1</text>
+  <rect class="srv" x="314" y="72" width="96" height="30" rx="8"/>
+  <text class="codec" x="362" y="92">2 INCR x</text>
+  <rect class="srv" x="416" y="72" width="96" height="30" rx="8"/>
+  <text class="codec" x="464" y="92">3 MUL x 3</text>
+  <path class="ln" d="M518,87 L556,87" marker-end="url(#a)"/>
+  <rect class="ext" x="558" y="66" width="170" height="42" rx="8"/>
+  <text class="c" x="643" y="84">state machine</text>
+  <text class="codec" x="643" y="100">x = 6</text>
+  <text class="s" x="234" y="124">dedup theo (c7, seq 3): trùng thì trả kết quả đã lưu</text>
+  <rect class="grp" x="200" y="144" width="540" height="90" rx="10"/>
+  <text class="hl" x="212" y="162">Follower 1</text>
+  <rect class="srv" x="212" y="172" width="96" height="30" rx="8"/>
+  <text class="codec" x="260" y="192">1 SET x=1</text>
+  <rect class="srv" x="314" y="172" width="96" height="30" rx="8"/>
+  <text class="codec" x="362" y="192">2 INCR x</text>
+  <rect class="srv" x="416" y="172" width="96" height="30" rx="8"/>
+  <text class="codec" x="464" y="192">3 MUL x 3</text>
+  <path class="ln" d="M518,187 L556,187" marker-end="url(#a)"/>
+  <rect class="ext" x="558" y="166" width="170" height="42" rx="8"/>
+  <text class="c" x="643" y="184">state machine</text>
+  <text class="codec" x="643" y="200">x = 6</text>
+  <text class="s" x="212" y="224">áp entry đã commit theo index, không bỏ, không đảo</text>
+  <rect class="grp" x="200" y="244" width="540" height="90" rx="10"/>
+  <text class="hl" x="212" y="262">Follower 2</text>
+  <rect class="srv" x="212" y="272" width="96" height="30" rx="8"/>
+  <text class="codec" x="260" y="292">1 SET x=1</text>
+  <rect class="srv" x="314" y="272" width="96" height="30" rx="8"/>
+  <text class="codec" x="362" y="292">2 INCR x</text>
+  <rect class="srv" x="416" y="272" width="96" height="30" rx="8"/>
+  <text class="codec" x="464" y="292">3 MUL x 3</text>
+  <path class="ln" d="M518,287 L556,287" marker-end="url(#a)"/>
+  <rect class="ext" x="558" y="266" width="170" height="42" rx="8"/>
+  <text class="c" x="643" y="284">state machine</text>
+  <text class="codec" x="643" y="300">x = 2, đang áp 3</text>
+  <text class="s" x="212" y="324">áp entry đã commit theo index, không bỏ, không đảo</text>
+  <path class="ln" d="M140,166 L198,100" marker-end="url(#a)"/>
+  <circle class="n" cx="160" cy="128" r="9"/><text class="nt" x="160" y="132">1</text>
+  <circle class="n" cx="380" cy="62" r="9"/><text class="nt" x="380" y="66">2</text>
+  <path class="ln dash" d="M410,102 L410,170" marker-end="url(#a)"/>
+  <path class="ln dash" d="M426,102 L426,270" marker-end="url(#a)"/>
+  <circle class="n" cx="537" cy="87" r="9"/><text class="nt" x="537" y="91">3</text>
+  <circle class="n" cx="222" cy="120" r="9"/><text class="nt" x="222" y="124">4</text>
+  <path class="ln dash" d="M198,196 L142,196" marker-end="url(#a)"/>
+  <circle class="n" cx="170" cy="210" r="9"/><text class="nt" x="170" y="214">5</text>
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">1</text>
+  <text class="lg" x="42" y="368">Client gửi lệnh tới leader, kèm client id và seq.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">2</text>
+  <text class="lg" x="42" y="388">Leader nối vào log, chép tới đa số rồi commit.</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">3</text>
+  <text class="lg" x="42" y="408">Mỗi replica áp entry đã commit theo index.</text>
+  <circle class="n" cx="388" cy="364" r="8"/><text class="nt" x="388" y="368">4</text>
+  <text class="lg" x="402" y="368">Seq đã chạy: trả kết quả đã lưu, không chạy lại.</text>
+  <circle class="n" cx="388" cy="384" r="8"/><text class="nt" x="388" y="388">5</text>
+  <text class="lg" x="402" y="388">Leader trả output sau khi state machine áp xong.</text>
+</svg>

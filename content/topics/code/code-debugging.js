@@ -13,6 +13,13 @@ BK.topic({
     idea: "Lấy input tái hiện 100% từ log, `git bisect` ra commit, rồi bước qua bằng debugger tới dòng sai đầu tiên.",
     tradeoff: "Chậm hơn đoán khi bug dễ; bug chỉ có ở production cần đầu tư log và observability trước.",
   },
+  diagrams: [
+    {
+      src: "content/svg/code-debugging-loop.svg",
+      caption: "Vòng năm bước để debug, giả thuyết sai thì quay lại thu hẹp, và git bisect chia đôi khoảng 675 commit trong khoảng 10 bước.",
+      source: "https://git-scm.com/docs/git-bisect",
+    },
+  ],
   points: [
     {
       t: "**`git bisect`**: `start`, `bad` (hiện tại hỏng), `good <tag>` (bản cũ đúng); Git checkout commit giữa, bạn đáp `good`/`bad`; xong thì `reset`.",

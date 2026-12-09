@@ -14,6 +14,13 @@ BK.topic({
     idea: "Kiểm dữ liệu ở mỗi ranh giới và ghi kỳ vọng thành contract có version mà producer phải giữ.",
     tradeoff: "Tốn thêm thời gian chạy và phải chỉnh ngưỡng; ngưỡng quá chặt làm pipeline dừng vì nhiễu.",
   },
+  diagrams: [
+    {
+      src: "content/svg/data-quality-contracts-dbt-build.svg",
+      caption: "Bốn chỗ đặt check trong một lần dbt build: kiểm source, build với contract, test bảng vừa build, rồi chặn downstream khi có lỗi mức error.",
+      source: "https://docs.getdbt.com/reference/commands/build",
+    },
+  ],
   sections: [
     {
       title: "Năm loại check",

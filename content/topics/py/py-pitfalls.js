@@ -16,6 +16,13 @@ BK.topic({
     idea: "Default tạo một lần khi `def` chạy và dùng chung; từ đó suy ra luôn bẫy `ts=time.time()`.",
     tradeoff: "Bẫy là hệ quả của thiết kế không copy ngầm; linter bắt được nhiều, nhưng phỏng vấn phải tự giải thích.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-pitfalls-aliasing.svg",
+      caption: "[[0] * 3] * 3 và def f(x=[]) đều để nhiều tên trỏ chung một list, còn comprehension và x=None tạo object mới mỗi lần.",
+      source: "https://docs.python.org/3/faq/programming.html",
+    },
+  ],
   table: {
     head: ["Bẫy", "Ví dụ chạy được", "Sửa"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Alert trên tuổi của lần thành công cuối thay vì trên lỗi, vì job không chạy thì không sinh ra lỗi để bắt.",
     tradeoff: "Phát hiện chậm tới mức ngưỡng; job chạy dày phải tách thành daemon, và Pushgateway thêm một thành phần phải canh.",
   },
+  diagrams: [
+    {
+      src: "content/svg/batch-job-monitoring-heartbeat.svg",
+      caption: "Heartbeat bằng mốc thành công: job đẩy giờ xong việc lên Pushgateway, Prometheus scrape về, alert khi mốc cũ quá hai chu kỳ.",
+      source: "https://prometheus.io/docs/practices/pushing/",
+    },
+  ],
   sections: [
     {
       title: "Các kiểu job hỏng",

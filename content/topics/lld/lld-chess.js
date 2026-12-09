@@ -14,6 +14,13 @@ BK.topic({
     idea: "Mỗi quân tự sinh nước; luật chiếu là một bộ lọc chung chạy sau, áp cho mọi quân.",
     tradeoff: "Lọc bằng cách đi thử rồi hoàn tốn thời gian hơn tính pin trực tiếp; đủ nhanh cho phỏng vấn, chưa đủ cho engine.",
   },
+  diagrams: [
+    {
+      src: "content/svg/lld-chess-pinned-bishop.svg",
+      caption: "Tượng e2 bị xe e8 ghim vào vua e1: nó có 9 nước giả định, nhưng đi thử nước nào cũng mở cột e cho xe chiếu vua, nên bộ lọc bỏ cả 9 và ván vẫn tiếp tục nhờ nước vua.",
+      source: "https://handbook.fide.com/chapter/E012023",
+    },
+  ],
   sections: [
     {
       title: "Bước 1: Requirements",

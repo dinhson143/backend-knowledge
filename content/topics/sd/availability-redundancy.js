@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đổi số 9 ra phút downtime, tìm từng SPOF, thêm bản dự phòng đặt ở failure domain khác nhau.",
     tradeoff: "Mỗi bản dự phòng tốn thêm máy, thêm đồng bộ dữ liệu, thêm logic failover có thể tự hỏng.",
   },
+  diagrams: [
+    {
+      src: "content/svg/availability-redundancy-spof.svg",
+      caption: "Trước và sau khi gỡ SPOF: mỗi tầng một bản so với app trải 3 AZ × 5 instance và Postgres có standby ở AZ khác; số trên hình theo năm bước gỡ SPOF.",
+      source: "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html",
+    },
+  ],
   table: {
     head: ["Availability", "Downtime mỗi năm", "Downtime mỗi 30 ngày"],
     rows: [

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Authenticator ký challenge kèm origin, nên chữ ký lấy từ trang giả không dùng được ở trang thật.",
     tradeoff: "Passkey cần luồng đăng ký riêng, hỗ trợ nhiều thiết bị và cách khôi phục khi mất máy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/sec-mfa-passkeys-webauthn-login.svg",
+      caption: "Authenticator ký challenge cùng origin của trang, server kiểm challenge, origin, cờ UV và chữ ký rồi mới cấp session mới.",
+      source: "https://www.w3.org/TR/webauthn-3/",
+    },
+  ],
   table: {
     head: ["Yếu tố", "Chống phishing", "Rủi ro chính"],
     rows: [

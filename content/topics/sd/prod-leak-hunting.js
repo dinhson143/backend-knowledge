@@ -14,6 +14,13 @@ BK.topic({
     idea: "Đọc hình dạng đường bộ nhớ để phân loại, rồi so hai snapshot trên một replica để tìm đường giữ tham chiếu.",
     tradeoff: "Heap dump dừng process và tốn thêm RAM, nên phải rút replica khỏi load balancer trước khi lấy.",
   },
+  diagrams: [
+    {
+      src: "content/svg/prod-leak-hunting-snapshots.svg",
+      caption: "Săn leak bằng hai snapshot trên một replica đã rút khỏi traffic: so theo kiểu tìm delta lớn nhất, đi ngược retainer tới root, sửa rồi xem heap sau GC phẳng.",
+      source: "https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot",
+    },
+  ],
   table: {
     head: ["Đường đo được", "Nhiều khả năng là", "Bước tiếp"],
     rows: [

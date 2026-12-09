@@ -16,6 +16,13 @@ BK.topic({
     idea: "Biên API parse bằng Pydantic để lỗi kiểu bị chặn ngay cửa vào; bên trong dùng dataclass nhẹ.",
     tradeoff: "Pydantic là thư viện ngoài và tốn CPU mỗi lần validate; dataclass rẻ nhưng tin dữ liệu vào.",
   },
+  diagrams: [
+    {
+      src: "content/svg/py-dataclasses-validate-boundary.svg",
+      caption: "Pydantic parse và ép kiểu ở biên API, chặn qty \"abc\" bằng ValidationError, rồi dữ liệu sạch mới thành dataclass cho logic bên trong.",
+      source: "https://docs.pydantic.dev/latest/concepts/models/",
+    },
+  ],
   table: {
     head: ["Loại", "Runtime là", "Kiểm kiểu lúc chạy", "Bất biến"],
     rows: [
@@ -42,6 +49,28 @@ BK.topic({
     "**`__post_init__`** chạy sau `__init__` sinh sẵn: kiểm điều kiện, tính field phụ. Với `frozen`, gán thường trong `__post_init__` cũng ném `FrozenInstanceError` (https://docs.python.org/3/library/dataclasses.html).",
   ],
   sections: [
+    {
+      title: "Dữ liệu ngoài đi qua biên",
+      flow: true,
+      points: [
+        {
+          t: "**Request vào biên API** — JSON từ client được parse bằng một Pydantic model, không đưa thẳng vào dataclass.",
+          why: "Dataclass đọc `__annotations__` chỉ để sinh method, giá trị gán vào không bị kiểm kiểu lúc chạy (https://docs.python.org/3/library/dataclasses.html). `Item(\"a\", \"abc\")` vẫn tạo được object.",
+        },
+        {
+          t: "**Pydantic ép kiểu hoặc chặn** — `\"7\"` thành `7`; `\"abc\"` ném `ValidationError` loại `int_parsing`.",
+          why: "Chạy thử trên Pydantic 2.13.4 với field `int` (https://docs.pydantic.dev/latest/concepts/models/). Lỗi kiểu bị chặn ngay cửa vào thay vì nổ ở tầng tính tiền.",
+        },
+        {
+          t: "**Dữ liệu sạch thành dataclass** — logic bên trong dùng `@dataclass` nhẹ, có sẵn `__init__`, `__repr__`, `__eq__`.",
+          why: "Pydantic tốn CPU mỗi lần validate; dataclass rẻ nhưng tin dữ liệu vào, nên chỉ cần validate một lần ở biên.",
+        },
+        {
+          t: "**Bên trong tin kiểu** — code sau biên không kiểm lại; chỉ an toàn khi mọi đường vào đều qua bước validate.",
+          why: "Một đường vào bỏ qua biên thì dataclass nhận sai kiểu mà không báo gì (https://docs.python.org/3/library/dataclasses.html). Lỗi khi đó lộ muộn, xa chỗ dữ liệu đi vào.",
+        },
+      ],
+    },
     {
       title: "dataclass, NamedTuple, TypedDict",
       code: {

@@ -14,6 +14,13 @@ BK.topic({
     idea: "Cho mọi vai trò cùng tìm rủi ro trên sơ đồ, gộp lại, rồi xử lý từ rủi ro điểm cao nhất.",
     tradeoff: "Tốn một buổi của cả team, và điểm số vẫn là ước lượng chủ quan chứ không phải phép đo.",
   },
+  diagrams: [
+    {
+      src: "content/svg/arch-risk-storming-board.svg",
+      caption: "Năm bước một buổi risk storming trên sơ đồ container, từ sticky note chấm điểm tới risk register theo màu.",
+      source: "https://riskstorming.com/",
+    },
+  ],
   sections: [
     {
       title: "Chạy một buổi risk storming",

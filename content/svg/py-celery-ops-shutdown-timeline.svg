@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Dòng thời gian khi deploy pod worker Celery: kubelet gửi SIGTERM, worker vào warm shutdown và chạy nốt task; hết grace period mặc định 30 giây thì SIGKILL cắt task; message chưa ack quay lại queue, RabbitMQ ngay khi connection đóng, Redis và SQS sau visibility timeout; worker mới nhận lại và chạy task từ đầu nếu bật acks_late</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .mine { fill: #eef4ff; stroke: #1d4ed8; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cl { font-size: 12.5px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .scl { font-size: 11.5px; fill: #64748b; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .red { font-size: 11.5px; fill: #b42318; }
+      .redc { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Rolling update một pod worker đang chạy export_report (5 phút), Kubernetes mặc định.</text>
+
+  <!-- Lane labels -->
+  <rect class="grp" x="16" y="48" width="128" height="52" rx="8"/>
+  <text class="hc" x="80" y="79">Kubelet</text>
+  <rect class="grp" x="16" y="118" width="128" height="52" rx="8"/>
+  <text class="hc" x="80" y="141">Worker cũ</text>
+  <text class="sc" x="80" y="158">pod đang bị xoá</text>
+  <rect class="grp" x="16" y="198" width="128" height="52" rx="8"/>
+  <text class="hc" x="80" y="229">Broker</text>
+  <rect class="grp" x="16" y="278" width="128" height="52" rx="8"/>
+  <text class="hc" x="80" y="301">Worker mới</text>
+  <text class="sc" x="80" y="318">pod mới</text>
+  <path class="ln dash" style="stroke:#e2e8f0" d="M150,74 L744,74 M150,144 L744,144 M150,224 L744,224 M150,304 L744,304"/>
+
+  <!-- grace period -->
+  <path class="ln" d="M200,56 L400,56"/>
+  <path class="ln" d="M200,50 L200,62 M400,50 L400,62"/>
+  <text class="lb" x="300" y="50">grace period: mặc định 30 s</text>
+
+  <!-- task trên worker cũ -->
+  <rect class="srv" x="160" y="132" width="240" height="24" rx="5"/>
+  <text class="c" x="250" y="149">export_report đang chạy</text>
+  <rect class="bad" style="stroke-dasharray:5 3" x="400" y="132" width="160" height="24" rx="5"/>
+  <text class="redc" x="480" y="149">phần còn lại bị cắt</text>
+  <text class="lb" x="280" y="176">warm shutdown: không nhận task mới</text>
+
+  <!-- ① SIGTERM -->
+  <path class="ln" d="M200,74 L200,130" marker-end="url(#a)"/>
+  <circle class="n" cx="186" cy="100" r="9"/><text class="nt" x="186" y="104">1</text>
+  <text class="cl" x="208" y="104">SIGTERM</text>
+  <!-- ② SIGKILL -->
+  <path class="lnr" d="M400,74 L400,130" marker-end="url(#ar)"/>
+  <circle class="nr" cx="386" cy="100" r="9"/><text class="nt" x="386" y="104">2</text>
+  <text class="red" x="408" y="104">SIGKILL</text>
+  <!-- ③ connection đóng, message chưa ack quay lại -->
+  <path class="ln dash" d="M404,158 L404,210" marker-end="url(#a)"/>
+  <circle class="n" cx="390" cy="186" r="9"/><text class="nt" x="390" y="190">3</text>
+  <rect class="srv" x="412" y="212" width="128" height="24" rx="5"/>
+  <text class="c" x="476" y="229">RabbitMQ: ngay</text>
+  <rect class="ext" style="stroke-dasharray:5 3" x="548" y="212" width="196" height="24" rx="5"/>
+  <text class="c" x="646" y="229">Redis, SQS: chờ visibility</text>
+  <text class="lb" x="646" y="250">Redis mặc định 1 giờ</text>
+  <!-- ④ worker mới nhận lại -->
+  <path class="ln" d="M476,236 L476,290" marker-end="url(#a)"/>
+  <circle class="n" cx="462" cy="264" r="9"/><text class="nt" x="462" y="268">4</text>
+  <rect class="srv" x="480" y="292" width="240" height="24" rx="5"/>
+  <text class="c" x="600" y="309">export_report chạy lại từ đầu</text>
+
+  <!-- trục thời gian -->
+  <path class="ln" d="M150,350 L740,350" marker-end="url(#a)"/>
+  <path class="ln" d="M200,345 L200,355 M400,345 L400,355"/>
+  <text class="lb" x="200" y="370">0 s</text>
+  <text class="lb" x="400" y="370">30 s</text>
+  <text class="lb" x="640" y="370">thời gian (không theo tỉ lệ)</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">1</text>
+  <text class="lg" x="42" y="412">SIGTERM: warm shutdown, worker ngừng nhận task mới và chạy nốt task đang chạy.</text>
+  <circle class="nr" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">2</text>
+  <text class="lg" x="42" y="432">Hết grace 30 s mà task chưa xong: kubelet gửi SIGKILL, task bị cắt giữa chừng.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">3</text>
+  <text class="lg" x="42" y="452">Message chưa ack quay lại queue: RabbitMQ khi connection đóng, Redis/SQS sau visibility timeout.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">4</text>
+  <text class="lg" x="42" y="472">Worker mới nhận lại message, task chạy từ đầu: chỉ khi bật acks_late, task phải idempotent.</text>
+</svg>

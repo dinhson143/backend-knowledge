@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 444" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời fixture pytest qua hai test: db_engine scope session setup một lần ở đầu và dispose ở cuối; db scope function mở connection và transaction trước mỗi test, rollback và close sau mỗi test, nên test sau thấy DB sạch; teardown chạy ngược thứ tự setup.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e5484d; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .red { fill: #b42318; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #b42318; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="442" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Hai test cùng xin fixture db; db xin db_engine. Mỗi thanh là khoảng fixture còn sống.</text>
+
+  <text class="hl" x="24" y="102">db_engine</text>
+  <text class="s" x="24" y="118">scope session</text>
+  <text class="hl" x="24" y="162">db</text>
+  <text class="s" x="24" y="178">scope function</text>
+  <text class="hl" x="24" y="222">thân test</text>
+
+  <rect class="srv" x="160" y="86" width="560" height="30" rx="6"/>
+  <text class="cc" x="440" y="105">engine = create_engine(TEST_DB_URL) … engine.dispose()</text>
+
+  <rect class="app" x="200" y="146" width="220" height="30" rx="6"/>
+  <text class="cc" x="310" y="165">connect · begin … rollback</text>
+  <rect class="app" x="470" y="146" width="220" height="30" rx="6"/>
+  <text class="cc" x="580" y="165">connect · begin … rollback</text>
+
+  <rect class="box" x="240" y="206" width="140" height="30" rx="6"/>
+  <text class="c" x="310" y="226">test 1: ghi user</text>
+  <rect class="box" x="510" y="206" width="140" height="30" rx="6"/>
+  <text class="c" x="580" y="226">test 2: DB sạch</text>
+
+  <path class="ln dash" d="M240,176 L240,204"/>
+  <path class="ln dash" d="M380,176 L380,204"/>
+  <path class="ln dash" d="M510,176 L510,204"/>
+  <path class="ln dash" d="M650,176 L650,204"/>
+
+  <path class="ln" d="M150,262 L732,262" marker-end="url(#a)"/>
+  <text class="s" x="690" y="280">thời gian</text>
+  <text class="s" x="150" y="280">bắt đầu chạy pytest</text>
+
+  <circle class="n" cx="160" cy="74" r="9"/><text class="nt" x="160" y="78">1</text>
+  <circle class="n" cx="200" cy="134" r="9"/><text class="nt" x="200" y="138">2</text>
+  <circle class="n" cx="420" cy="134" r="9"/><text class="nt" x="420" y="138">3</text>
+  <circle class="n" cx="470" cy="134" r="9"/><text class="nt" x="470" y="138">4</text>
+  <circle class="n" cx="720" cy="74" r="9"/><text class="nt" x="720" y="78">5</text>
+
+  <rect x="20" y="294" width="720" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lg" x="30" y="309">Setup ra trong (engine trước, db sau); teardown ngược lại (db rollback trước, engine dispose sau).</text>
+
+  <line x1="20" y1="326" x2="740" y2="326" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="344" r="8"/><text class="nt" x="28" y="348">1</text>
+  <text class="lg" x="42" y="348">Test đầu tiên cần db_engine: chạy tới yield một lần cho cả lần chạy pytest.</text>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">2</text>
+  <text class="lg" x="42" y="368">Trước test 1, db mở connection và transaction; test nhận giá trị yield qua tham số db.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">3</text>
+  <text class="lg" x="42" y="388">Test 1 xong: phần sau yield chạy, rollback và close, xoá mọi thứ test 1 đã ghi.</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">4</text>
+  <text class="lg" x="42" y="408">Test 2 nhận db mới, transaction mới nhưng cùng engine, nên thấy DB sạch.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">5</text>
+  <text class="lg" x="42" y="428">Hết lần chạy pytest: phần sau yield của db_engine chạy, engine.dispose() sau cùng.</text>
+
+</svg>

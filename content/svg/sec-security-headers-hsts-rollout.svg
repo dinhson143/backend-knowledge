@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bật HSTS theo bốn bước của hstspreload.org: rà mọi subdomain kể cả nội bộ chạy được HTTPS, thử max-age=300 kèm includeSubDomains, tăng lên 604800 giây rồi 2592000 giây và chờ hết mỗi mức, cuối cùng max-age ít nhất 31536000 kèm includeSubDomains và preload rồi gửi vào danh sách preload; càng về sau lỗi càng khoá lâu và gỡ preload mất nhiều tháng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="358" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Tăng dần max-age của HSTS: lỗi ở bước đầu chỉ khoá 5 phút</text>
+  <rect class="box" x="24" y="90" width="166" height="84" rx="8"/>
+  <text class="cb" x="107" y="120">Rà subdomain</text>
+  <text class="sc" x="107" y="136">cả máy nội bộ</text>
+  <text class="sc" x="107" y="152">chưa gửi HSTS</text>
+  <circle class="n" cx="38" cy="90" r="9"/><text class="nt" x="38" y="94">1</text>
+  <path class="ln" d="M190,132 L206,132" marker-end="url(#a)"/>
+  <rect class="app" x="206" y="90" width="166" height="84" rx="8"/>
+  <text class="cb" x="289" y="120">max-age=300</text>
+  <text class="sc" x="289" y="136">includeSubDomains</text>
+  <text class="sc" x="289" y="152">lỗi khoá 5 phút</text>
+  <circle class="n" cx="220" cy="90" r="9"/><text class="nt" x="220" y="94">2</text>
+  <path class="ln" d="M372,132 L388,132" marker-end="url(#a)"/>
+  <rect class="srv" x="388" y="90" width="166" height="84" rx="8"/>
+  <text class="cb" x="471" y="120">604800 → 2592000</text>
+  <text class="sc" x="471" y="136">1 tuần → 1 tháng</text>
+  <text class="sc" x="471" y="152">chờ hết mỗi mức</text>
+  <circle class="n" cx="402" cy="90" r="9"/><text class="nt" x="402" y="94">3</text>
+  <path class="ln" d="M554,132 L570,132" marker-end="url(#a)"/>
+  <rect class="red" x="570" y="90" width="166" height="84" rx="8"/>
+  <text class="cb" x="653" y="120">≥ 31536000</text>
+  <text class="sc" x="653" y="136">+ preload</text>
+  <text class="sc" x="653" y="152">gỡ mất nhiều tháng</text>
+  <circle class="n" cx="584" cy="90" r="9"/><text class="nt" x="584" y="94">4</text>
+  <path class="lo" d="M24,214 L736,214" marker-end="url(#o)"/>
+  <text class="s" x="24" y="236">rủi ro khi cấu hình sai tăng dần</text>
+  <text class="good" x="736" y="236" text-anchor="end">lần đầu truy cập cũng không đi http</text>
+  <text class="s" x="24" y="70">Mỗi bước: theo dõi trang lỗi, sửa xong, chờ đủ max-age rồi mới tăng</text>
+  <line x1="20" y1="262" x2="740" y2="262" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="282" r="8"/><text class="nt" x="28" y="286">1</text>
+  <text class="lg" x="42" y="286">Rà từng subdomain chạy được HTTPS, vì includeSubDomains khoá cả máy nội bộ.</text>
+  <circle class="n" cx="28" cy="302" r="8"/><text class="nt" x="28" y="306">2</text>
+  <text class="lg" x="42" y="306">Gửi max-age=300 trên mọi response HTTPS; sai thì chỉ khoá trình duyệt 5 phút.</text>
+  <circle class="n" cx="28" cy="322" r="8"/><text class="nt" x="28" y="326">3</text>
+  <text class="lg" x="42" y="326">Tăng lên một tuần rồi một tháng; mỗi mức chờ hết max-age trước khi tăng.</text>
+  <circle class="n" cx="28" cy="342" r="8"/><text class="nt" x="28" y="346">4</text>
+  <text class="lg" x="42" y="346">max-age ≥ 31536000, includeSubDomains, preload, cổng 80 redirect sang HTTPS; rồi gửi preload.</text>
+</svg>

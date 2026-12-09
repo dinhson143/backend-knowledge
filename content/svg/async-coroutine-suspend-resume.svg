@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Suspend và resume trên một event loop: loop chạy coroutine A tới await read, A đăng ký chờ socket và trả quyền về loop, frame của A nằm trên heap; loop chạy coroutine B; socket có dữ liệu thì loop chạy tiếp A ngay sau await với biến cục bộ còn nguyên</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .k { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .red { fill: #fde8e8; stroke: #d64545; stroke-width: 1.3; }
+      .vio { fill: #f3effe; stroke: #8b6fe0; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .tb { font-size: 13px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lb { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bad { font-size: 11.5px; fill: #b42318; }
+      .good { font-size: 11.5px; fill: #0f7a5c; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .codes { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.5; fill: none; }
+      .lr { stroke: #d64545; stroke-width: 1.5; fill: none; }
+      .lo { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Một thread, hai coroutine: dừng ở await, chạy tiếp đúng chỗ đó</text>
+  <rect class="app" x="35" y="46" width="150" height="40" rx="8"/>
+  <text class="cb" x="110" y="62">Coroutine A</text>
+  <text class="sc" x="110" y="78">fetch(url1)</text>
+  <line x1="110" y1="86" x2="110" y2="380" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="srv" x="255" y="46" width="150" height="40" rx="8"/>
+  <text class="cb" x="330" y="62">Event loop</text>
+  <text class="sc" x="330" y="78">một thread</text>
+  <line x1="330" y1="86" x2="330" y2="380" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="app" x="450" y="46" width="140" height="40" rx="8"/>
+  <text class="cb" x="520" y="62">Coroutine B</text>
+  <text class="sc" x="520" y="78">fetch(url2)</text>
+  <line x1="520" y1="86" x2="520" y2="380" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <rect class="k" x="630" y="46" width="100" height="40" rx="8"/>
+  <text class="cb" x="680" y="70">Socket A</text>
+  <line x1="680" y1="86" x2="680" y2="380" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <path class="ln" d="M328,126 L113,126" marker-end="url(#a)"/>
+  <text class="s" x="220" y="120" text-anchor="middle">chạy A</text>
+  <circle class="n" cx="316" cy="113" r="9"/><text class="nt" x="316" y="117">1</text>
+  <rect class="srv" x="104" y="136" width="12" height="34" rx="2"/>
+  <path class="ln dash" d="M112,184 L677,184" marker-end="url(#a)"/>
+  <text class="s" x="515" y="178" text-anchor="middle">await read(): đăng ký chờ socket</text>
+  <circle class="n" cx="124" cy="171" r="9"/><text class="nt" x="124" y="175">2</text>
+  <path class="ln" d="M112,210 L327,210" marker-end="url(#a)"/>
+  <text class="s" x="220" y="204" text-anchor="middle">trả quyền về loop</text>
+  <rect class="grp" x="20" y="222" width="180" height="44" rx="8"/>
+  <text class="cb" x="110" y="240">frame A trên heap</text>
+  <text class="sc" x="110" y="256">biến cục bộ: retries = 2</text>
+  <path class="ln" d="M332,248 L517,248" marker-end="url(#a)"/>
+  <text class="s" x="425" y="242" text-anchor="middle">chạy B</text>
+  <circle class="n" cx="344" cy="235" r="9"/><text class="nt" x="344" y="239">3</text>
+  <rect class="srv" x="514" y="258" width="12" height="40" rx="2"/>
+  <path class="lg2 dash" d="M678,316 L333,316" marker-end="url(#g)"/>
+  <text class="good" x="505" y="310" text-anchor="middle">có dữ liệu (epoll)</text>
+  <circle class="n" cx="666" cy="303" r="9"/><text class="nt" x="666" y="307">4</text>
+  <path class="lg2" d="M328,350 L113,350" marker-end="url(#g)"/>
+  <text class="s" x="220" y="344" text-anchor="middle">chạy tiếp A ngay sau await</text>
+  <rect class="srv" x="104" y="358" width="12" height="22" rx="2"/>
+  <line x1="20" y1="402" x2="740" y2="402" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">1</text>
+  <text class="lg" x="42" y="426">Loop chạy coroutine A như hàm thường cho tới await đầu tiên.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">2</text>
+  <text class="lg" x="42" y="446">read() chưa xong: A đăng ký chờ socket rồi trả quyền về loop; trạng thái A nằm trong frame trên heap.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">3</text>
+  <text class="lg" x="42" y="466">Loop không đứng chờ: chạy coroutine B trên cùng thread, không có context switch của kernel.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">4</text>
+  <text class="lg" x="42" y="486">Socket có dữ liệu: loop chạy tiếp A đúng sau await, biến cục bộ (retries = 2) còn nguyên.</text>
+</svg>

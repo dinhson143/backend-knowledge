@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Kafka Connect và Schema Registry: Debezium source task đọc WAL của Postgres, SMT sửa record, AvroConverter tra hoặc đăng ký schema ở Schema Registry; registry kiểm tương thích theo mức của subject orders-value; message vào topic orders mang byte 0 và schema ID 4 byte trước dữ liệu; Connect lưu config, offset, status ở ba topic nội bộ; phía sink, AvroConverter lấy schema theo ID rồi S3 sink task ghi ra S3</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="492" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Connector chỉ chép dữ liệu; converter và registry giữ hợp đồng schema giữa hai đầu.</text>
+  <rect class="grp" x="150" y="116" width="204" height="256" rx="12"/>
+  <text class="hl" x="162" y="136">Connect: source</text>
+  <rect class="grp" x="566" y="116" width="174" height="256" rx="12"/>
+  <text class="hl" x="578" y="136">Connect: sink</text>
+  <rect class="srv" x="150" y="44" width="590" height="56" rx="8"/>
+  <text class="hc" x="445" y="68">Schema Registry</text>
+  <text class="sc" x="445" y="86">subject orders-value: v1, v2 · mức BACKWARD</text>
+  <rect class="ext" x="20" y="292" width="110" height="56" rx="8"/>
+  <text class="hc" x="75" y="316">Postgres</text>
+  <text class="sc" x="75" y="334">WAL</text>
+  <rect class="app" x="162" y="144" width="180" height="50" rx="8"/>
+  <text class="hc" x="252" y="173">AvroConverter</text>
+  <rect class="box" x="162" y="220" width="180" height="44" rx="8"/>
+  <text class="c" x="252" y="247">SMT: đổi tên field</text>
+  <rect class="box" x="162" y="292" width="180" height="56" rx="8"/>
+  <text class="hc" x="252" y="316">Debezium task</text>
+  <text class="sc" x="252" y="334">source connector</text>
+  <rect class="srv" x="384" y="144" width="154" height="204" rx="8"/>
+  <text class="hc" x="461" y="194">Kafka</text>
+  <text class="sc" x="461" y="212">topic orders</text>
+  <text class="sc" x="461" y="228">byte 0 + schema ID</text>
+  <text class="sc" x="461" y="244">+ dữ liệu</text>
+  <text class="sc" x="461" y="260"></text>
+  <text class="sc" x="461" y="276">connect-configs</text>
+  <text class="sc" x="461" y="292">connect-offsets</text>
+  <text class="sc" x="461" y="308">connect-status</text>
+  <rect class="app" x="578" y="144" width="150" height="50" rx="8"/>
+  <text class="hc" x="653" y="173">AvroConverter</text>
+  <rect class="box" x="578" y="220" width="150" height="50" rx="8"/>
+  <text class="hc" x="653" y="249">S3 sink task</text>
+  <rect class="ext" x="578" y="296" width="150" height="52" rx="8"/>
+  <text class="hc" x="653" y="326">S3</text>
+  <path class="ln" d="M130,320 L160,320" marker-end="url(#a)"/>
+  <path class="ln" d="M252,292 L252,266" marker-end="url(#a)"/>
+  <path class="ln" d="M252,220 L252,196" marker-end="url(#a)"/>
+  <path class="ln" d="M252,144 L252,102" marker-end="url(#a)"/>
+  <circle class="n" cx="266" cy="122" r="9"/>
+  <text class="nt" x="266" y="126">1</text>
+  <path class="ln" d="M342,169 L382,169" marker-end="url(#a)"/>
+  <circle class="n" cx="363" cy="156" r="9"/>
+  <text class="nt" x="363" y="160">3</text>
+  <path class="ln" d="M538,169 L576,169" marker-end="url(#a)"/>
+  <path class="ln" d="M653,144 L653,102" marker-end="url(#a)"/>
+  <circle class="n" cx="684" cy="122" r="9"/>
+  <text class="nt" x="684" y="126">4</text>
+  <path class="ln" d="M653,194 L653,218" marker-end="url(#a)"/>
+  <path class="ln" d="M653,270 L653,294" marker-end="url(#a)"/>
+  <circle class="n" cx="168" cy="60" r="9"/>
+  <text class="nt" x="168" y="64">2</text>
+  <line x1="20" y1="394" x2="740" y2="394" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="414" r="8"/>
+  <text class="nt" x="28" y="418">1</text>
+  <text class="lg" x="42" y="418">Converter tra schema của subject, chưa có thì đăng ký.</text>
+  <circle class="n" cx="28" cy="434" r="8"/>
+  <text class="nt" x="28" y="438">2</text>
+  <text class="lg" x="42" y="438">Registry kiểm tương thích; không hợp thì từ chối.</text>
+  <circle class="n" cx="28" cy="454" r="8"/>
+  <text class="nt" x="28" y="458">3</text>
+  <text class="lg" x="42" y="458">Message mang byte 0, schema ID 4 byte, rồi dữ liệu.</text>
+  <circle class="n" cx="28" cy="474" r="8"/>
+  <text class="nt" x="28" y="478">4</text>
+  <text class="lg" x="42" y="478">Sink đọc schema ID, lấy schema của writer để giải mã.</text>
+</svg>
