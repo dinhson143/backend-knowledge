@@ -478,7 +478,7 @@
       }).join("");
       const lin = ARR.indexOf(target);
       root.querySelector(".sim-note").innerHTML = done
-        ? `Binary search: <b>${cmp}</b> lần so sánh (tối đa ⌈log₂${ARR.length}⌉ + 1 = ${Math.ceil(Math.log2(ARR.length)) + 1}). Linear search: <b>${lin >= 0 ? lin + 1 : ARR.length}</b> lần.`
+        ? `Binary search: <b>${cmp}</b> lần so sánh (tối đa ⌊log₂${ARR.length}⌋ + 1 = ${Math.floor(Math.log2(ARR.length)) + 1}). Linear search: <b>${lin >= 0 ? lin + 1 : ARR.length}</b> lần.`
         : `Mỗi bước loại bỏ một nửa khoảng [lo, hi] → O(log n).`;
       root.querySelector(".sim-log").innerHTML = log.map((l) => `<li>${esc(l)}</li>`).join("");
       root.querySelector('[data-a="step"]').disabled = done;
@@ -624,6 +624,8 @@
 
   /* ───────────── Custom: Redis playground ───────────── */
   function mountRedisPlay(root, sim) {
+    // Như ZREVRANGE/ZREVRANK: score giảm dần, score bằng nhau thì member theo thứ tự từ điển ngược (https://redis.io/docs/latest/commands/zrange/)
+    const revByScore = (a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0);
     const TABS = [["zset", "Sorted Set · Leaderboard"], ["ttl", "String · Counter & TTL"], ["lock", "Lock · SET NX PX"]];
     let tab = "zset", st, out, timer;
     root.classList.add("sim");
@@ -650,8 +652,8 @@
       zset: [["+10 Alice", () => { st.board.Alice += 10; run("ZINCRBY board 10 Alice", `"${st.board.Alice}"`); }],
         ["+40 Dung", () => { st.board.Dung += 40; run("ZINCRBY board 40 Dung", `"${st.board.Dung}"`); }],
         ["+25 Chi", () => { st.board.Chi += 25; run("ZINCRBY board 25 Chi", `"${st.board.Chi}"`); }],
-        ["Top 3", () => { const top = Object.entries(st.board).sort((a, b) => b[1] - a[1]).slice(0, 3); run("ZREVRANGE board 0 2 WITHSCORES", top.map(([n, s], i) => `${i * 2 + 1}) "${n}"  ${i * 2 + 2}) "${s}"`).join("\n")); }],
-        ["Hạng của Bob", () => { const r = Object.entries(st.board).sort((a, b) => b[1] - a[1]).findIndex(([n]) => n === "Bob"); run("ZREVRANK board Bob", `(integer) ${r}`); }]],
+        ["Top 3", () => { const top = Object.entries(st.board).sort(revByScore).slice(0, 3); run("ZREVRANGE board 0 2 WITHSCORES", top.map(([n, s], i) => `${i * 2 + 1}) "${n}"  ${i * 2 + 2}) "${s}"`).join("\n")); }],
+        ["Hạng của Bob", () => { const r = Object.entries(st.board).sort(revByScore).findIndex(([n]) => n === "Bob"); run("ZREVRANK board Bob", `(integer) ${r}`); }]],
       ttl: [["INCR page:views", () => { st.views++; run("INCR page:views", `(integer) ${st.views}`); }],
         ["SET otp EX 8", () => { st.keys["otp:42"] = { v: "381920", exp: now() + 8000 }; run('SET otp:42 "381920" EX 8', "OK"); }],
         ["GET otp", () => { sweep(); run("GET otp:42", st.keys["otp:42"] ? `"${st.keys["otp:42"].v}"` : "(nil)"); }],
@@ -671,7 +673,7 @@
       root.querySelectorAll("[data-t]").forEach((c) => setOn(c, c.dataset.t === tab));
       let html = "";
       if (tab === "zset") {
-        const rows = Object.entries(st.board).sort((a, b) => b[1] - a[1]);
+        const rows = Object.entries(st.board).sort(revByScore);
         const max = rows[0][1];
         html = `<div class="rp-h">board (sorted set)</div>` + rows.map(([n, s], i) => `<div class="rp-row"><span>#${i + 1} ${n}</span><div class="bar"><i style="width:${(s / max) * 100}%"></i></div><b>${s}</b></div>`).join("");
       } else if (tab === "ttl") {
