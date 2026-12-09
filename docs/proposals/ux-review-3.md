@@ -25,6 +25,8 @@ Không có.
 
 ## Chưa làm, chủ dự án quyết
 
+> **Cập nhật 2026-12-09 (p24, D3070):** đã làm: gập sim từ sim thứ hai, dựng khi mở; trang chủ có khối lối tắt; tìm kiếm lọc theo loại; thư viện mô phỏng có ô lọc và nhảy giai đoạn. "Vì sao" mặc định hiện đã quyết ở D593.
+
 - Mặc định ẩn "Vì sao" là thay đổi lớn về cách học (D572); có thể đổi thành mặc định hiện và chỉ giữ nút.
 - Các sim dài (kafka có 3) vẫn nặng; có thể gập sim thành `<details>` đóng sẵn.
 - Trang chủ, tìm kiếm, sim: chỉ hưởng nhịp chung, chưa thiết kế riêng.
