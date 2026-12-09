@@ -1,0 +1,90 @@
+BK.sim({
+  id: "webhook-queues",
+  title: "Webhook: mỗi endpoint một queue, endpoint chết không kẹt khách khác",
+  topics: ["webhook-delivery"],
+  scenario: "Event `evt_123` phải giao cho endpoint A và endpoint B thì B chết 2 giờ; so queue riêng từng endpoint với một queue chung.",
+  context: "Bên gửi giao **at-least-once**: ghi event vào outbox, ký HMAC mỗi lần gửi, `2xx` là xong, mọi kết quả khác kể cả timeout là thất bại và được retry theo backoff (https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md). Id event giữ nguyên qua các lần retry để bên nhận dedup.",
+  nodes: [
+    { id: "app", x: 100, y: 150, label: "Order service", s: "outbox" },
+    { id: "qa", x: 300, y: 70, label: "Queue endpoint A", w: 150, s: "trống" },
+    { id: "qb", x: 300, y: 230, label: "Queue endpoint B", w: 150, s: "trống" },
+    { id: "worker", x: 500, y: 150, label: "Worker gửi", s: "ký HMAC mỗi lần" },
+    { id: "epa", x: 700, y: 70, label: "Endpoint A" },
+    { id: "epb", x: 700, y: 230, label: "Endpoint B" },
+  ],
+  h: 300,
+  variants: [
+    {
+      name: "Queue riêng từng endpoint",
+      steps: [
+        {
+          note: "Order service ghi đơn và `evt_123` vào outbox trong **cùng transaction**.",
+          set: { app: "outbox: evt_123" },
+          detail: "Process chết ngay sau commit thì event vẫn nằm trong outbox, không mất. Id `evt_123` cố định từ lúc này.",
+        },
+        {
+          note: "`evt_123` được xếp vào queue của endpoint A và queue của endpoint B.",
+          msgs: [{ par: [["app", "qa", "evt_123"], ["app", "qb", "evt_123"]] }],
+          set: { qa: "evt_123", qb: "evt_123" },
+          detail: "Mỗi endpoint một queue là bulkhead áp cho hàng đợi gửi: endpoint chậm chỉ làm đầy queue của chính nó.",
+        },
+        {
+          note: "Worker ký rồi POST: A trả `2xx`, còn B không trả lời tới hết timeout.",
+          msgs: [{ par: [["qa", "worker", "evt_123 → A"], ["qb", "worker", "evt_123 → B"]] }, { par: [["worker", "epa", "POST evt_123"], ["worker", "epb", "POST evt_123", "err"]] }, ["epa", "worker", "200", "ok"]],
+          set: { qa: "trống", epa: "đã nhận evt_123", epb: "chết 2 giờ", worker: "log: B timeout" },
+          good: ["epa"],
+          bad: ["epb"],
+          detail: "Spec gợi ý timeout khoảng 15–30 giây. Worker lưu từng lần thử (mã trạng thái, thời gian) để khách tự gỡ lỗi.",
+        },
+        {
+          note: "Queue B giữ `evt_123` chờ lịch retry có backoff, trong lúc queue A vẫn giao event mới bình thường.",
+          msgs: [["app", "qb", "evt_124", "warn"], ["app", "qa", "evt_124"], ["qa", "worker", "evt_124 → A"], ["worker", "epa", "POST evt_124"], ["epa", "worker", "200", "ok"]],
+          set: { qb: "evt_123, evt_124 · chờ retry", epa: "đã nhận evt_124" },
+          good: ["qa", "epa"],
+          bad: ["qb"],
+          detail: "Backoff có jitter kéo dài nhiều ngày: Stripe thử tới 3 ngày ở live mode (https://docs.stripe.com/webhooks). Chỉ event của B dồn lại.",
+        },
+        {
+          note: "B sống lại; lần retry ký lại với timestamp mới nhưng vẫn mang id `evt_123`, và B trả `2xx`.",
+          msgs: [["qb", "worker", "retry evt_123, evt_124"], ["worker", "epb", "POST evt_123 (chữ ký mới)"], ["epb", "worker", "200", "ok"]],
+          set: { qb: "trống", epb: "đã nhận evt_123, evt_124" },
+          good: ["epb", "epa"],
+          detail: "Chữ ký mới cho mỗi lần gửi một cửa sổ chống replay riêng; id cố định để bên nhận dedup nếu lần trước thật ra đã tới.",
+          lesson: "Queue riêng từng endpoint giới hạn thiệt hại của endpoint chết vào chính khách đó, còn retry có backoff giữ event tới khi endpoint sống lại.",
+        },
+      ],
+    },
+    {
+      name: "Một queue chung",
+      nodes: [
+        { id: "app", x: 100, y: 150, label: "Order service", s: "outbox" },
+        { id: "q", x: 300, y: 150, label: "Queue chung", s: "trống" },
+        { id: "worker", x: 500, y: 150, label: "Worker gửi", s: "ký HMAC mỗi lần" },
+        { id: "epa", x: 700, y: 70, label: "Endpoint A" },
+        { id: "epb", x: 700, y: 230, label: "Endpoint B" },
+      ],
+      steps: [
+        {
+          note: "Event cho B đứng đầu queue chung, event cho A xếp ngay sau.",
+          msgs: [["app", "q", "evt_123 → B"], ["app", "q", "evt_124 → A"]],
+          set: { q: "evt_123 (B), evt_124 (A)" },
+        },
+        {
+          note: "Worker POST `evt_123` tới B đang chết và phải chờ hết timeout mới biết thất bại.",
+          msgs: [["q", "worker", "evt_123 → B"], ["worker", "epb", "POST evt_123", "err"]],
+          set: { epb: "chết 2 giờ", worker: "chờ timeout B" },
+          bad: ["epb", "worker"],
+          detail: "Timeout khoảng 15–30 giây cho mỗi lần thử, và mọi event của B phía sau cũng chờ y như vậy.",
+        },
+        {
+          note: "Event của A khoẻ mạnh nằm chờ sau event của B, nên A cũng nhận trễ.",
+          msgs: [["app", "q", "evt_125 → B", "warn"], ["q", "worker", "evt_125 → B"], ["worker", "epb", "POST evt_125", "err"]],
+          set: { q: "evt_124 (A) vẫn chờ", epa: "chưa nhận gì" },
+          bad: ["q", "epa"],
+          detail: "Đây đúng là chuyện topic mô tả: một endpoint chậm làm kẹt cả hàng đợi gửi của mọi khách.",
+          lesson: "Một queue chung biến sự cố của một khách thành độ trễ của mọi khách; tách queue và worker theo endpoint là bulkhead cho bên gửi webhook.",
+        },
+      ],
+    },
+  ],
+});

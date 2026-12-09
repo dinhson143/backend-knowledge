@@ -67,6 +67,8 @@ BK.topics.forEach((tp) => {
 });
 BK.problems.forEach((p) => { const want = `content/problems/${p.id}.js`; if (fileIn(p) !== want) at(fileIn(p), p.id, `problem phải nằm ở ${want}`); });
 BK.sims.forEach((s) => { const want = `content/sims/${s.id}.js`; if (fileIn(s) !== want) at(fileIn(s), s.id, `sim phải nằm ở ${want}`); });
+// File sim trong danh sách nạp phải khai báo đúng một sim (bắt stub quên điền)
+loaded.filter((f) => f.startsWith("content/sims/")).forEach((f) => { const n = BK.sims.filter((s) => fileIn(s) === f).length; if (n !== 1) at(f, "", `file sim phải gọi BK.sim đúng một lần (đang có ${n})`); });
 // Dạng { t, why } / { cells, why }
 const shapeP = (id, path, p) => { if (typeof p !== "string" && (typeof p?.t !== "string" || (p.why != null && typeof p.why !== "string") || (p.note != null && typeof p.note !== "string"))) E(id, path, "ý phải là chuỗi hoặc { t, why, note }"); };
 const shapeT = (id, path, t) => t && t.rows.forEach((r, i) => { if (!Array.isArray(cellsOf(r))) E(id, `${path}.rows[${i}]`, "dòng phải là mảng hoặc { cells, why }"); });

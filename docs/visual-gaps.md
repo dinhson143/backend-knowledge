@@ -52,10 +52,13 @@ Gắn thêm topic vào sim có sẵn: `replica-lag` (follower-reads), `hash-ring
 `pod-shutdown` (os-signals-shutdown), `ctx-switch` (thr-green-threads), `fork-exec` (os-memory-overcommit), `deadlock` (conc-livelock-starvation), `queue` (async-backpressure),
 `stampede` (async-sync-primitives), `asyncio-taskgroup` (async-cancellation-timeout).
 
-## Đề xuất sim chưa làm
+## Sim thêm trong p18
 
-`distributed-file-system` (GFS ghi chunk, secondary lỗi), `svc-to-svc-auth` (token exchange), `search-distributed-query` (shard timeout → kết quả thiếu),
-`llm-inference-serving` (continuous batching), `data-lakehouse` (hai writer commit Iceberg), `redis-streams-consumer-groups` (XAUTOCLAIM, dead letter),
-`webhook-delivery` (endpoint chết, queue riêng mỗi endpoint), `signing-key-rotation`, `canary-analysis`, `spot-interruption`, `distributed-tracing`,
-`aws-iam`, `k8s-networking`, `ec2-auto-scaling`, `net-mtu-pmtud`, `sec-request-smuggling`, `net-quic-transport`, `sec-mfa-passkeys` (OTP bị relay, passkey thì không),
-`net-grpc` (deadline lan truyền), `lld-atm`, `lld-task-scheduler`, `lld-logging-service`, `lld-amazon-locker`, `py-websocket-sse`, `py-threading-multiprocessing`, `code-git-history`.
+26 sim cho các đề xuất của p17, mỗi sim 2–3 variant (đường đúng và nhánh lỗi), đều chạy hết mọi variant trong Chrome headless không lỗi:
+`gfs-write`, `search-scatter-gather`, `llm-continuous-batching`, `iceberg-commit`, `redis-xautoclaim`, `webhook-queues`, `jwks-rotation`,
+`canary-abort`, `spot-checkpoint`, `tail-sampling`, `iam-eval`, `k8s-service-path`, `asg-lifecycle`, `token-exchange`, `passkey-phishing`,
+`pmtud-blackhole`, `request-smuggling`, `quic-migration`, `grpc-deadline`, `git-rebase-lease`, `atm-withdraw`, `scheduler-condvar`,
+`async-logger`, `locker-expiry`, `ws-broadcast`, `process-pool-pickle`.
+
+Còn mở: code mẫu của `py-websocket-sse` gửi cho từng peer mà không bắt lỗi (sim `ws-broadcast` dùng đúng chỗ này làm nhánh lỗi);
+code mẫu của `lld-logging-service` gọi `q.put` khi đang giữ lock (nghi chặn `close()` khi `block=True` và queue đầy, chưa chạy thử).
