@@ -32,7 +32,7 @@ BK.topic({
         },
         {
           t: "**Mỗi người tự ghi và chấm rủi ro** lên sticky note, im lặng, có timebox.",
-          why: "Ghi riêng và giấu note để không ai dẫn dắt suy nghĩ của người khác; trang gốc gợi ý timebox khoảng 10 phút (https://riskstorming.com/). Mỗi rủi ro được chấm probability và impact, màu note chỉ mức ưu tiên, ví dụ hồng là cao, vàng là trung bình, xanh là thấp.",
+          why: "Ghi riêng và giấu note để không ai dẫn dắt suy nghĩ của người khác; trang gốc gợi ý timebox khoảng 10 phút (https://riskstorming.com/). Mỗi rủi ro được chấm probability và impact; màu note theo mức ưu tiên.",
         },
         {
           t: "**Dán note lên sơ đồ**, gần đúng phần bị ảnh hưởng.",
@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Gộp thành risk register** với mức ưu tiên đã thống nhất, xem kỹ rủi ro chỉ một người thấy.",
-          why: "Trang gốc nhấn mạnh xem kỹ rủi ro chỉ một người nêu và chỗ bất đồng về mức ưu tiên (https://riskstorming.com/). Rủi ro là cảm nhận theo kinh nghiệm, nên người đó có thể thấy điều cả team chưa gặp. Rủi ro bị đánh giá là không ảnh hưởng vẫn ghi lại, để biết team đã loại nó có chủ đích.",
+          why: "Trang gốc nhấn mạnh xem kỹ rủi ro chỉ một người nêu và chỗ bất đồng về mức ưu tiên (https://riskstorming.com/). Rủi ro bị đánh giá là không ảnh hưởng vẫn ghi lại, để biết team đã loại nó có chủ đích.",
         },
         {
           t: "**Chọn cách giảm**, bắt đầu từ rủi ro ưu tiên cao: ngăn nó xảy ra hoặc chuẩn bị sửa khi nó xảy ra.",
@@ -56,15 +56,14 @@ BK.topic({
         rows: [
           {
             cells: ["6 hoặc 9", "Cao", "Hồng"],
-            why: "Trang gốc chấm low, medium, high hoặc thang số 1–3, 1–5, rồi nhân trong risk matrix; với thang 1–3, điểm 6 hoặc 9 là ưu tiên cao (https://riskstorming.com/).",
+            why: "Trang gốc chấm low, medium, high hoặc thang số 1–3, 1–5, rồi nhân trong risk matrix; ba mức của bảng này là cách chia của nó cho thang 1–3 (https://riskstorming.com/).",
           },
           {
             cells: ["3 hoặc 4", "Trung bình", "Vàng"],
-            why: "Cùng nguồn: điểm 3 hoặc 4 là ưu tiên trung bình (https://riskstorming.com/).",
           },
           {
             cells: ["1 hoặc 2", "Thấp", "Xanh lá"],
-            why: "Cùng nguồn: điểm 1 hoặc 2 là ưu tiên thấp (https://riskstorming.com/). Điểm chỉ dùng để xếp thứ tự, không phải xác suất thật.",
+            why: "Điểm chỉ dùng để xếp thứ tự, không phải xác suất thật.",
           },
         ],
       },

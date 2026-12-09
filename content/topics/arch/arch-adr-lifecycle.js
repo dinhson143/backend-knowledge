@@ -117,7 +117,7 @@ BK.topic({
       points: [
         {
           t: "**Sửa thẳng ADR đã accepted** làm mất lịch sử vì sao từng chọn khác.",
-          why: "Người đọc sau thấy quyết định mới mà không thấy bối cảnh cũ, nên dễ lặp lại tranh luận đã có lời đáp. Fowler: superseded thay vì sửa (https://martinfowler.com/bliki/ArchitectureDecisionRecord.html).",
+          why: "Người đọc sau thấy quyết định mới mà không thấy bối cảnh cũ, nên dễ lặp lại tranh luận đã có lời đáp.",
         },
         {
           t: "**ADR nằm ở wiki xa code** nên không ai cập nhật khi code đổi.",

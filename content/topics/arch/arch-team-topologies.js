@@ -82,7 +82,7 @@ BK.topic({
         },
         {
           t: "**Xem lại khi đổi** — chuyển collaboration sang X-as-a-Service khi interface đã ổn định.",
-          why: "Fowler ghi collaboration với platform là cách làm tạm thời (https://martinfowler.com/bliki/TeamTopologies.html). Để collaboration kéo dài thì hai team giao tiếp dày và code hai bên dễ dính lại.",
+          why: "Để collaboration kéo dài thì hai team giao tiếp dày, và theo Conway, code hai bên dễ dính lại.",
         },
       ],
     },
@@ -97,10 +97,7 @@ BK.topic({
           t: "**Tách service khi chỉ một team** — một nhóm nói chuyện dày đặc sẽ tạo ra monolith.",
           why: "Fowler: một hai chục người vẫn giao tiếp sâu và không chính thức được, nên Conway's Law cho thấy họ sẽ tạo ra monolith (https://martinfowler.com/bliki/ConwaysLaw.html). Xem Monolith hay Microservices?.",
         },
-        {
-          t: "**Platform không làm như sản phẩm** — team dùng phải mở ticket chờ, cognitive load không giảm.",
-          why: "Platform team cần làm dịch vụ của mình như sản phẩm để thật sự giảm cognitive load (https://martinfowler.com/bliki/TeamTopologies.html).",
-        },
+        "**Platform không làm như sản phẩm** — team dùng phải mở ticket chờ, cognitive load không giảm.",
         {
           t: "**Ép mọi team vào bốn khuôn** — tổ chức phức tạp có những team không vừa loại nào.",
           why: "Fowler nói rõ tổ chức phức tạp không chia gọn được thành bốn loại team và ba kiểu tương tác; mô hình là điểm khởi đầu (https://martinfowler.com/bliki/TeamTopologies.html).",

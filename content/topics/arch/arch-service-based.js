@@ -7,7 +7,7 @@ BK.topic({
   needs: ["system-architecture", "modular-monolith"],
   tldr: {
     t: "**Service-based architecture**: chia hệ thống thành vài **domain service** thô, deploy riêng, thường dùng chung một database. Mỗi service làm trọn một quy trình nghiệp vụ và **không gọi service khác**.",
-    why: "Mark Richards gọi service-based là một dạng lai của microservices (https://www.developertoarchitect.com/lessons/lesson163.html); chi tiết nằm ở chương 13 sách Fundamentals of Software Architecture của Richards và Ford (https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ch13.html). Bài giảng của Richard Thomas (University of Queensland) định nghĩa: hệ thống chia theo business domain, mỗi domain deploy thành một service phân tán, UI gọi các domain service (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+    why: "Mark Richards gọi service-based là một dạng lai của microservices (https://www.developertoarchitect.com/lessons/lesson163.html; chương 13 sách Fundamentals of Software Architecture: https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ch13.html). Bài giảng University of Queensland: mỗi business domain deploy thành một service, UI gọi các domain service (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
   },
   story: {
     problem: "Monolith deploy chung đã chật, nhưng tách microservices thì phải tách dữ liệu, viết saga và dựng observability cùng lúc.",
@@ -25,20 +25,17 @@ BK.topic({
     head: ["Thành phần", "Vai trò", "Lưu ý"],
     rows: [
       {
-        cells: ["User interface", "Process riêng, gọi domain service qua service API.", "Gọi qua mạng bằng REST, messaging hoặc RPC."],
-        why: "UI thường dùng service locator để giữ danh sách service và API của chúng, nên thêm service mới không phải sửa nhiều chỗ ở UI (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+        cells: ["User interface", "Process riêng, tra service locator rồi gọi domain service.", "Gọi qua mạng bằng REST, messaging hoặc RPC."],
       },
       {
         cells: ["Domain service", "Service thô, làm trọn một quy trình nghiệp vụ độc lập.", "Bên trong vẫn chia layer hoặc component."],
-        why: "Mỗi service là một phần lớn chức năng, ví dụ Product Purchasing gồm checkout, payment và trừ inventory. Bên trong chia theo kỹ thuật (API facade, business logic, persistence) hoặc theo domain con (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+        why: "Bên trong chia theo kỹ thuật (API facade, business logic, persistence) hoặc theo domain con (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
       },
       {
         cells: ["Service API", "Facade giấu implementation của service.", "Mọi service thường dùng chung một protocol."],
-        why: "UI chỉ phụ thuộc facade nên service đổi bên trong mà UI không biết. Web và mobile dùng chung một bộ API (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
       },
       {
         cells: ["Database", "Thường một database dùng chung cho mọi service.", "Chia bảng logic theo service để giảm coupling."],
-        why: "Một service làm trọn quy trình nên tự quản transaction: thanh toán lỗi thì service đó rollback cả đơn (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
       },
     ],
   },
@@ -57,7 +54,7 @@ BK.topic({
         },
         {
           t: "Service chạy checkout, payment và trừ kho trong một transaction trên database chung.",
-          why: "Product Purchasing là một phần lớn chức năng gồm cả ba việc, nên trọn quy trình nằm trong một service, không gọi sang service khác (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
+          why: "Product Purchasing là một phần lớn chức năng gồm cả ba việc, nên trọn quy trình nằm trong một service (https://csse6400.uqcloud.net/handouts/service-based.pdf).",
         },
         {
           t: "Thanh toán lỗi thì chính service đó rollback cả đơn.",
@@ -84,7 +81,6 @@ BK.topic({
           },
           {
             cells: ["Transaction", "ACID trong một process.", "ACID trong một service.", "Saga khi thao tác qua nhiều service."],
-            why: "Service-based giữ ACID vì mỗi quy trình nằm trọn trong một service và một database. Microservices tách dữ liệu nên thao tác xuyên service dùng saga; xem Bản đồ Multi-step Processes.",
           },
         ],
       },
@@ -99,7 +95,7 @@ BK.topic({
         },
         {
           t: "**Một quy trình nằm trọn trong một service**, kể cả transaction của nó.",
-          why: "Quy trình cắt ngang hai service thì hai service phải gọi nhau hoặc phối hợp transaction. Lúc đó ranh giới domain đã sai, cần vẽ lại như Service Decomposition.",
+          why: "Quy trình cắt ngang hai service thì hai service phải gọi nhau hoặc phối hợp transaction: ranh giới domain đã sai. Xem Service Decomposition.",
         },
         {
           t: "**Bảng dùng chung tối thiểu**; bảng chỉ một service dùng thì thuộc riêng service đó.",
