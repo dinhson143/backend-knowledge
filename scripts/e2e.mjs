@@ -1,7 +1,8 @@
 // E2E: mở mọi trang của site trong Chrome headless và chạy mọi sim tới bước cuối. Không cần cài gì thêm.
 // Chạy: node scripts/e2e.mjs        (CHROME=<đường dẫn> nếu Chrome không ở chỗ mặc định; thoát 1 khi có lỗi)
 // Kiểm: lỗi JS / console.error; #main có nội dung; ảnh trong trang tải được; mỗi khung sim vẽ ra SVG;
-// mỗi variant của sim flow bấm "Bước sau" tới đúng bước cuối; link nội bộ #/t, #/p, #/sim trỏ tới id có thật.
+// mỗi variant của sim flow bấm "Bước sau" tới đúng bước cuối; link nội bộ #/t, #/p, #/sim trỏ tới id có thật;
+// a11y tối thiểu: alt, tên nút/link, id trùng, một h1, heading không nhảy bậc, nhãn ô nhập.
 import { createServer } from "node:http";
 import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -72,11 +73,28 @@ const checkPage = async (hash) => {
       badImg: [...main.querySelectorAll("img")].filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")),
       emptySim: [...main.querySelectorAll(".sim-box")].filter((b) => !b.querySelector("svg, .sim-stage *, table, button")).map((b) => b.id),
       links: [...main.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute("href")),
+      // A11y tối thiểu (D3080): ảnh có alt, nút và link có tên, id không trùng, đúng một h1, heading không nhảy bậc, ô nhập có nhãn
+      a11y: (() => {
+        const q = (s) => [...document.querySelectorAll(s)];
+        const named = (e) => !!(e.textContent.trim() || e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.getAttribute("title") || e.querySelector("img[alt]:not([alt=''])"));
+        const ids = {}; q("[id]").forEach((e) => (ids[e.id] = (ids[e.id] || 0) + 1));
+        const hs = q("main h1, main h2, main h3, main h4, main h5, main h6").map((h) => +h.tagName[1]);
+        return [
+          ...q("img:not([alt])").map((e) => "ảnh thiếu alt: " + e.getAttribute("src")),
+          ...q("button").filter((e) => !named(e)).map((e) => "nút không có tên: " + e.outerHTML.slice(0, 80)),
+          ...q("a[href]").filter((e) => !named(e)).map((e) => "link không có tên: " + e.getAttribute("href")),
+          ...Object.keys(ids).filter((k) => ids[k] > 1).map((k) => "id trùng: " + k),
+          ...(q("h1").length === 1 ? [] : ["số h1 = " + q("h1").length]),
+          ...hs.flatMap((h, i) => (i && h - hs[i - 1] > 1 ? ["heading nhảy bậc h" + hs[i - 1] + " → h" + h] : [])),
+          ...q("input:not([type=hidden]), select, textarea").filter((e) => !e.getAttribute("aria-label") && !e.labels.length).map((e) => "ô nhập thiếu nhãn: " + (e.id || e.name || e.type)),
+        ];
+      })(),
     };
   })()`);
   if (r.text < 20) errors.push(`${hash} → #main gần như trống`);
   r.badImg.forEach((s) => errors.push(`${hash} → ảnh không tải được: ${s}`));
   r.emptySim.forEach((s) => errors.push(`${hash} → khung sim trống: ${s}`));
+  r.a11y.forEach((s) => errors.push(`${hash} → a11y: ${s}`));
   for (const h of r.links) { const m = h.match(/^#\/(t|p|sim)\/([^/?#]+)/); if (m && !known[m[1]].has(decodeURIComponent(m[2]))) errors.push(`${hash} → link tới id không tồn tại: ${h}`); }
 };
 
