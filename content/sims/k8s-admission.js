@@ -35,7 +35,7 @@ BK.sim({
           detail: "CEL chạy ngay trong API server, không gọi ra ngoài, nên không có rủi ro mạng hay timeout. Binding dùng `validationActions: [Deny]`; chạy thử trước bằng `[Warn, Audit]`.",
         },
         {
-          note: "Không có gì được ghi vào etcd; người dùng sửa còn 4 replica và apply lại thành công.",
+          note: "Lần apply đầu không ghi gì vào etcd; người dùng sửa còn 4 replica, apply lại và object được lưu.",
           msgs: [["kubectl", "apis", "replicas 4"], ["apis", "val", "AdmissionReview"], ["val", "apis", "allowed", "ok"], ["apis", "etcd", "lưu Deployment web", "ok"]],
           set: { apis: "CEL ✓ · webhook ✓" },
           good: ["etcd"],
