@@ -126,7 +126,7 @@
   <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text>
   <text class="lg" x="42" y="422">Giảm tải ngay: local cache cho đọc, gom lô cho ghi.</text>
   <circle class="n" cx="398" cy="374" r="8"/><text class="nt" x="398" y="378">4</text>
-  <text class="lg" x="412" y="378">Sửa key: ghi nóng tách post:9#k, đọc gộp lại.</text>
+  <text class="lg" x="412" y="378">Sửa key: ghi nóng thì tách post:9#k, đọc thì gộp.</text>
   <circle class="n" cx="398" cy="396" r="8"/><text class="nt" x="398" y="400">5</text>
   <text class="lg" x="412" y="400">Cảnh báo throttle theo từng key, không theo tổng bảng.</text>
 </svg>

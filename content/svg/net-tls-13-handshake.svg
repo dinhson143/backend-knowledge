@@ -84,9 +84,9 @@
   <text class="t" x="310" y="478" style="fill:#1d4ed8">[ ]: khoá ứng dụng</text>
   <text class="t" x="460" y="478">· mTLS: chỉ khi server đòi chứng chỉ client</text>
   <circle class="n" cx="42" cy="500" r="9"/><text class="nt" x="42" y="504">1</text>
-  <text class="t" x="58" y="504">ClientHello gửi cipher suite, key_share, SNI: gửi sẵn khoá nên chỉ cần 1 RTT (TLS 1.2 cần 2).</text>
+  <text class="t" x="58" y="504">ClientHello gửi cipher suite, SNI và gửi sẵn key_share, nên chỉ cần 1 RTT (TLS 1.2 cần 2).</text>
   <circle class="n" cx="42" cy="524" r="9"/><text class="nt" x="42" y="528">2</text>
-  <text class="t" x="58" y="528">ServerHello trả key_share: hai bên có shared secret Diffie-Hellman, mọi tin sau được mã hoá.</text>
+  <text class="t" x="58" y="528">ServerHello trả key_share: hai bên có chung secret Diffie-Hellman, từ đây mọi tin đều mã hoá.</text>
   <circle class="n" cx="42" cy="548" r="9"/><text class="nt" x="42" y="552">3</text>
   <text class="t" x="58" y="552">CertificateRequest (chỉ mTLS): server đòi chứng chỉ client; client gửi nó trước Finished của mình.</text>
   <circle class="n" cx="42" cy="572" r="9"/><text class="nt" x="42" y="576">4</text>

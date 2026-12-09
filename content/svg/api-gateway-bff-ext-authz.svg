@@ -45,7 +45,7 @@
 
   <rect class="app" x="540" y="46" width="200" height="64" rx="8"/>
   <text class="hc" x="640" y="72">Service authz</text>
-  <text class="sc" x="640" y="92">tenant, user khoá, permission</text>
+  <text class="sc" x="640" y="92">tenant, user bị khoá, permission</text>
   <text class="lr" x="740" y="130" text-anchor="end">lỗi, timeout: từ chối</text>
 
   <rect class="srv" x="540" y="214" width="200" height="74" rx="8"/>

@@ -55,7 +55,7 @@
 
   <!-- Bước 3 -->
   <rect class="box" x="60" y="216" width="300" height="44" rx="8"/>
-  <text class="hc" x="210" y="235">iss lệch tenant của host?</text>
+  <text class="hc" x="210" y="235">iss khác tenant của host?</text>
   <text class="sc" x="210" y="251">chữ ký đúng vẫn có thể sai tenant</text>
   <circle class="n" cx="60" cy="216" r="10"/><text class="nt" x="60" y="220">3</text>
   <path class="ln" d="M360,238 L446,238" marker-end="url(#a)"/>

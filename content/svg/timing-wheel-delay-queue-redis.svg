@@ -91,7 +91,7 @@
   <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">1</text>
   <text class="lg" x="42" y="436">ZADD delayed due_ts job_id; hẹn lại cùng job chỉ đổi score.</text>
   <circle class="n" cx="388" cy="432" r="8"/><text class="nt" x="388" y="436">2</text>
-  <text class="lg" x="402" y="436">ZRANGE BYSCORE LIMIT 0 100: mỗi vòng cỡ cố định.</text>
+  <text class="lg" x="402" y="436">ZRANGE BYSCORE LIMIT 0 100: lấy tối đa 100 job.</text>
   <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">3</text>
   <text class="lg" x="42" y="458">ZREM trả số member đã xoá: chỉ một poller nhận 1.</text>
   <circle class="n" cx="388" cy="454" r="8"/><text class="nt" x="388" y="458">4</text>

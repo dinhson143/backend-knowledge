@@ -85,7 +85,7 @@
   <!-- Chú giải từng bước -->
   <line x1="20" y1="452" x2="740" y2="452" stroke="#e2e8f0"/>
   <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">1</text>
-  <text class="lg" x="42" y="476">Ghi nội dung mới vào file tạm cùng thư mục; mới nằm trong RAM.</text>
+  <text class="lg" x="42" y="476">Ghi nội dung mới vào file tạm cùng thư mục; lúc này dữ liệu chỉ ở RAM.</text>
   <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">2</text>
   <text class="lg" x="42" y="498">flush() rồi fsync() file tạm: chờ dữ liệu xuống đĩa.</text>
   <circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">3</text>

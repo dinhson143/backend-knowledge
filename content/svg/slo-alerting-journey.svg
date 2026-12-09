@@ -42,7 +42,7 @@
   <text class="hc" x="636" y="72">Nơi đo: load balancer</text>
   <text class="sc" x="630" y="100">Event tốt chia tổng event</text>
   <text class="sc" x="630" y="118">lấy từ log của LB.</text>
-  <text class="sc" x="630" y="136">Không thấy lỗi trước LB.</text>
+  <text class="sc" x="630" y="136">Bỏ sót lỗi xảy ra trước LB.</text>
 
   <!-- Hàng 2 -->
   <rect class="box" x="20" y="208" width="220" height="104" rx="8"/>
