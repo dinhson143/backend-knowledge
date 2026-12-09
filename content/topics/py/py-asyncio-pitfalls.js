@@ -29,7 +29,7 @@ BK.topic({
     rows: [
       {
         cells: ["Mọi request chậm cùng lúc", "Hàm blocking trong `async def`", "`to_thread` hoặc thư viện async"],
-        why: "Debug mode in `Executing <Task ... handler()> took 0.301 seconds` ở logger `asyncio` (đo trên 3.14.6). Đưa việc đi đâu xem bài Đừng chặn event loop.",
+        why: "Đưa việc blocking đi đâu (thread, process, thư viện async): xem Đừng chặn event loop.",
       },
       {
         cells: ["Log `Task exception was never retrieved`", "Task lỗi không ai `await`", "`await` nó hoặc tạo trong `TaskGroup`"],
@@ -52,12 +52,11 @@ BK.topic({
   points: [
     {
       t: "Bật debug mode: `asyncio.run(main(), debug=True)`, `PYTHONASYNCIODEBUG=1`, `python -X dev`, hoặc `loop.set_debug(True)`.",
-      why: "Bốn cách này nằm trong docs (https://docs.python.org/3/library/asyncio-dev.html). Log ra qua `logging`, nên app phải cấu hình logging để thấy.",
+      why: "Bốn cách này nằm trong docs (https://docs.python.org/3/library/asyncio-dev.html).",
     },
-    "`loop.slow_callback_duration` mặc định 0,1 s; hạ xuống để bắt chỗ chặn ngắn hơn (https://docs.python.org/3/library/asyncio-eventloop.html).",
     {
       t: "**`timeout()` không cắt được hàm blocking**: việc huỷ chỉ xảy ra ở `await`, nên `time.sleep(5)` trong khối vẫn chạy đủ 5 giây.",
-      why: "Loop không giành lại được thread đang chạy code đồng bộ; nó chỉ ném `CancelledError` vào coroutine ở lần chạy kế tiếp của event loop (https://docs.python.org/3/library/asyncio-task.html).",
+      why: "Huỷ chỉ là ném `CancelledError` vào coroutine ở lần nó chạy lại trên event loop, tức sau khi hàm đồng bộ đã trả quyền (https://docs.python.org/3/library/asyncio-task.html).",
     },
     {
       t: "**Huỷ `to_thread` không dừng thread**: task nhận `TimeoutError` ngay, nhưng hàm trong thread vẫn chạy tới xong.",
@@ -83,11 +82,11 @@ BK.topic({
         },
         {
           t: "**Debug mode chỉ chỗ hỏng** — callback chạy quá `slow_callback_duration` bị log `took 0.301 seconds` kèm tên coroutine.",
-          why: "Ngưỡng `slow_callback_duration` mặc định 0,1 s; log đi qua logger `asyncio`, nên app phải cấu hình logging mới thấy (https://docs.python.org/3/library/asyncio-dev.html).",
+          why: "Ngưỡng `loop.slow_callback_duration` mặc định 0,1 s, hạ xuống để bắt chỗ chặn ngắn hơn (https://docs.python.org/3/library/asyncio-eventloop.html). Log đi qua logger `asyncio`, nên app phải cấu hình logging mới thấy (https://docs.python.org/3/library/asyncio-dev.html).",
         },
         {
           t: "**`to_thread` giải phóng loop** — hàm blocking chạy trong thread của default executor, loop rảnh cho task khác.",
-          why: "Default executor dùng chung cho mọi `to_thread`, kể cả `getaddrinfo`, nên việc nặng nên có executor riêng (https://docs.python.org/3/library/concurrent.futures.html).",
+          why: "`to_thread` chạy hàm trong thread riêng rồi await kết quả, nên loop chỉ chờ chứ không chạy hàm (https://docs.python.org/3/library/asyncio-task.html). Pool này có giới hạn và dùng chung, xem triệu chứng `to_thread` chậm dần.",
         },
       ],
     },

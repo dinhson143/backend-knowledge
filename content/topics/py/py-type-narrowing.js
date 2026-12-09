@@ -36,7 +36,6 @@ BK.topic({
       },
       {
         cells: ["`assert_never(x)`", "Đánh dấu nhánh không được phép tới được.", "3.11", "Ném `AssertionError` nếu bị gọi."],
-        why: "Lời gọi qua được checker chỉ khi kiểu của đối số là `Never`, kiểu không có giá trị nào (https://docs.python.org/3/library/typing.html#typing.assert_never).",
       },
       {
         cells: ["`@overload`", "Kiểu trả về phụ thuộc kiểu đối số.", "3.5", "Bản cuối không decorator mới chạy."],

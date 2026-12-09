@@ -7,7 +7,7 @@ BK.topic({
   needs: ["py-typing", "py-pytest"],
   tldr: {
     t: "Formatter (`ruff format`) lo kiểu chữ, **linter** (`ruff check`) bắt lỗi và code smell, **type checker** (`mypy`) bắt lỗi kiểu. pre-commit chạy chúng trước commit; CI chạy lại chặn thứ lọt.",
-    why: "Hook pre-commit chỉ chạy khi dev cài nó và có thể bị bỏ qua bằng `--no-verify` (https://git-scm.com/docs/githooks), nên CI là lớp chặn cuối. CI dùng lại cùng cấu hình bằng `pre-commit run --all-files` để local và CI không lệch nhau (https://pre-commit.com/).",
+    why: "Hook bỏ qua được bằng `--no-verify` (https://git-scm.com/docs/githooks), nên CI chạy lại cùng cấu hình bằng `pre-commit run --all-files` (https://pre-commit.com/).",
   },
   story: {
     problem: "Review PR mất thời gian cãi về dấu cách, import và kiểu dữ liệu thay vì bàn về logic.",
@@ -44,10 +44,6 @@ BK.topic({
     "**Import** nhóm theo thứ tự stdlib, bên thứ ba, nội bộ, mỗi nhóm cách một dòng trống; tránh `from x import *` (https://peps.python.org/pep-0008/).",
     "**Ruff** là linter và formatter viết bằng Rust, thay được Flake8, Black, isort và nhiều tool khác (https://docs.astral.sh/ruff/).",
     {
-      t: "**Thứ tự hook**: đặt hook lint (`ruff-check --fix`) trước hook format (`ruff-format`).",
-      why: "Sửa lint có thể sinh code cần format lại. Không dùng `--fix` thì hook lint không sửa file, nên thứ tự hai hook không quan trọng (https://docs.astral.sh/ruff/integrations/).",
-    },
-    {
       t: "**mypy cho codebase cũ**: bắt đầu từ phần nhỏ và tắt lỗi theo module (`ignore_errors = True`).",
       why: "Ghim phiên bản mypy, commit cấu hình và chạy CI sớm để chặn lỗi mới trong khi nợ cũ còn lại; module nào xong thì bỏ khỏi danh sách tắt (https://mypy.readthedocs.io/en/stable/existing_code.html).",
     },
@@ -61,7 +57,7 @@ BK.topic({
       points: [
         {
           t: "**Hook chạy khi commit** — `ruff check --fix` rồi `ruff format`; hook lỗi thì commit dừng.",
-          why: "Sửa lint có thể sinh code cần format lại, nên format đứng sau để kết quả ổn định (https://docs.astral.sh/ruff/integrations/).",
+          why: "Sửa lint có thể sinh code cần format lại, nên format đứng sau để kết quả ổn định; không dùng `--fix` thì thứ tự hai hook không quan trọng (https://docs.astral.sh/ruff/integrations/).",
         },
         {
           t: "**Push lên remote** — kể cả commit `--no-verify` hoặc từ máy chưa chạy `pre-commit install`.",
@@ -73,7 +69,6 @@ BK.topic({
         },
         {
           t: "**CI thêm mypy và test** — lỗi ở bất kỳ bước nào làm PR đỏ.",
-          why: "Codebase cũ bật mypy theo từng module và ghim phiên bản mypy để chặn lỗi mới mà không phải sửa hết nợ cũ một lúc (https://mypy.readthedocs.io/en/stable/existing_code.html).",
         },
       ],
     },

@@ -27,14 +27,8 @@ BK.topic({
   table: {
     head: ["Tình huống", "Bản mặc định (có GIL)", "Bản free-threaded (3.13t, 3.14t)"],
     rows: [
-      {
-        cells: ["Vòng lặp Python thuần, CPU-bound, 4 thread", "≈ tuần tự (0,71 s so với 0,69 s)", "Song song thật trên nhiều core"],
-        why: "Đo bằng khối code bên dưới trên 3.14.6. Do GIL \"only one thread can execute Python code at once\" (https://docs.python.org/3/library/threading.html).",
-      },
-      {
-        cells: ["I/O-bound: chờ network, disk, `time.sleep`", "Song song: 4 × 0,5 s mất 0,50 s", "Như bản mặc định"],
-        why: "Thread nhả GIL khi chờ I/O (https://docs.python.org/3/glossary.html), nên `ThreadPoolExecutor` hợp với HTTP client, driver DB đồng bộ.",
-      },
+      ["Vòng lặp Python thuần, CPU-bound, 4 thread", "≈ tuần tự (0,71 s so với 0,69 s)", "Song song thật trên nhiều core"],
+      ["I/O-bound: chờ network, disk, `time.sleep`", "Song song: 4 × 0,5 s mất 0,50 s", "Như bản mặc định"],
       {
         cells: ["Thư viện C tính nặng: `hashlib`, `zlib`, NumPy", "Song song nếu thư viện nhả GIL", "Song song; extension không hỗ trợ bật GIL"],
         why: "`hashlib` nhả GIL với dữ liệu trên 2047 byte (https://docs.python.org/3/library/hashlib.html). Extension chưa đánh dấu làm GIL bật lại kèm cảnh báo (https://docs.python.org/3/howto/free-threading-python.html).",
@@ -72,7 +66,7 @@ BK.topic({
     },
     {
       t: "**Cách khác dùng nhiều core** — process, subinterpreter mỗi cái một GIL qua `InterpreterPoolExecutor` (3.14), hoặc thư viện C nhả GIL.",
-      why: "PEP 684 cho mỗi interpreter một GIL (https://peps.python.org/pep-0684/). Subinterpreter còn tốn RAM, nhiều extension chưa tương thích (https://docs.python.org/3/whatsnew/3.14.html).",
+      why: "PEP 684 cho mỗi interpreter một GIL (https://peps.python.org/pep-0684/). Giới hạn của subinterpreter (RAM, extension chưa tương thích): xem Subinterpreters (PEP 734).",
     },
   ],
   sections: [
@@ -82,7 +76,7 @@ BK.topic({
       points: [
         {
           t: "**Một thread giữ GIL** — thread 1 chạy bytecode; thread 2 muốn chạy code Python phải chờ.",
-          why: "Do GIL \"only one thread can execute Python code at once\" (https://docs.python.org/3/library/threading.html). Lock chung giữ refcount đúng mà không cần lock từng object (https://docs.python.org/3/glossary.html).",
+          why: "Do GIL \"only one thread can execute Python code at once\" (https://docs.python.org/3/library/threading.html). Thread muốn chạy code Python phải giành được GIL trước.",
         },
         {
           t: "**Hết switch interval thì đổi lượt** — sau khoảng `0.005` giây GIL được chuyển; hệ điều hành chọn thread chạy tiếp.",

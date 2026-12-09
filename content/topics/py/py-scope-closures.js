@@ -54,10 +54,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Closure giữ biến** — `make()` gán `v = 1`, định nghĩa `def g(): return v`, gán `v = 2` rồi `return g`: `make()()` → `2`.",
-      why: "Biến nằm trong một **cell** chung (`g.__closure__[0].cell_contents`), hàm con đọc cell lúc chạy (https://docs.python.org/3/reference/executionmodel.html).",
-    },
-    {
       t: "**Biến `for` còn sống sau vòng lặp**, biến comprehension thì không: `print(j)` → `2`, còn `print(i)` sau `[i for i in range(3)]` → `NameError`.",
       why: "Từ 3.12 CPython inline comprehension nhưng biến vẫn \"fully isolated\" (PEP 709 — https://peps.python.org/pep-0709/).",
     },
@@ -78,7 +74,7 @@ BK.topic({
       points: [
         {
           t: "**Compile chọn tên local** — tên được gán ở đâu trong hàm thì là local cả hàm.",
-          why: "Gán ở bất kỳ đâu trong block làm tên thuộc block đó cho cả hàm, nên đọc trước dòng gán ném `UnboundLocalError` thay vì đọc global (https://docs.python.org/3/reference/executionmodel.html).",
+          why: "Quyết định này có từ lúc compile, nên đọc tên trước dòng gán ném `UnboundLocalError` thay vì rơi ra global (https://docs.python.org/3/reference/executionmodel.html).",
         },
         {
           t: "**L: tìm trong local** của hàm đang chạy.",
@@ -86,7 +82,7 @@ BK.topic({
         },
         {
           t: "**E: tìm trong hàm bao** qua cell, đọc giá trị lúc gọi.",
-          why: "Biến dùng chung nằm trong cell `g.__closure__[0].cell_contents`; `make()` đổi `v` thành 2 trước khi trả `g`, nên `g` đọc ra 2 (https://docs.python.org/3/reference/executionmodel.html). Đây cũng là lý do lambda trong vòng lặp ra `[2, 2, 2]`.",
+          why: "Biến dùng chung nằm trong một **cell** (`g.__closure__[0].cell_contents`); `make()` gán `v = 1`, đổi thành 2 rồi mới trả `g`, nên `make()()` ra 2 (https://docs.python.org/3/reference/executionmodel.html). Đây cũng là lý do lambda trong vòng lặp ra `[2, 2, 2]`.",
         },
         {
           t: "**G: tìm trong global** của module nơi hàm được định nghĩa.",

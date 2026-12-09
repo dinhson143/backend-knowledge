@@ -87,9 +87,8 @@ BK.topic({
     },
     {
       t: "Async: method chạy SQL có bản `a` (`afirst`, `acreate`) và `async for`. Gọi ORM đồng bộ trong coroutine ném `SynchronousOnlyOperation`.",
-      why: "Bọc code đồng bộ bằng `sync_to_async`; view async dưới WSGI vẫn chạy nhưng mất lợi thế giữ kết nối dài (https://docs.djangoproject.com/en/stable/topics/async/).",
+      why: "Bọc code đồng bộ bằng `sync_to_async`; transaction cũng chưa chạy trong async mode, nên viết phần cần transaction thành hàm đồng bộ rồi gọi qua `sync_to_async`. View async dưới WSGI vẫn chạy nhưng mất lợi thế giữ kết nối dài (https://docs.djangoproject.com/en/stable/topics/async/).",
     },
-    "**Transaction chưa chạy trong async mode**: viết phần cần transaction thành một hàm đồng bộ rồi gọi bằng `sync_to_async` (https://docs.djangoproject.com/en/stable/topics/async/).",
     "Migration là file Python trong git: `makemigrations` sinh, `migrate` áp, `sqlmigrate` xem SQL trước khi chạy trên production (https://docs.djangoproject.com/en/stable/topics/migrations/).",
   ],
   sections: [
@@ -183,9 +182,6 @@ BK.topic({
       caption: "Request đi xuống các middleware theo `MIDDLEWARE` rồi tới view, response đi ngược lại; lớp trả response sớm thì các lớp trong và view không chạy.",
       source: "https://docs.djangoproject.com/en/stable/topics/http/middleware/",
     },
-  ],
-  tips: [
-    "Được hỏi trang chạy 101 query: nói N+1, đo bằng `assertNumQueries`, sửa bằng `select_related` cho FK và `prefetch_related` cho many-to-many.",
   ],
   cards: [
     ["`select_related` khác `prefetch_related`?", "`select_related` JOIN trong một query, chỉ cho FK và one-to-one. `prefetch_related` chạy query riêng, ghép trong Python, cho many-to-many và FK ngược."],

@@ -119,12 +119,8 @@ BK.topic({
       why: "Docs: muốn global rate limit thì phải giới hạn qua một queue (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Vì limit tính trên từng worker, N worker nghe queue đó cho N lần rate. Task chờ rate limit vẫn chiếm chỗ prefetch, chặn task khác trên cùng worker.",
     },
     {
-      t: "**Priority ngược chiều theo broker**: RabbitMQ số lớn ưu tiên hơn, Redis số 0 ưu tiên nhất.",
-      why: "RabbitMQ cần queue có `x-max-priority`. Redis cần `queue_order_strategy: \"priority\"` và mặc định gộp 10 mức thành 4 queue con (https://docs.celeryq.dev/en/stable/userguide/routing.html). Prefetch làm task gửi cùng lúc chạy sai thứ tự; docs khuyên prefetch multiplier 1.",
-    },
-    {
-      t: "Queue riêng thường đáng tin hơn priority: task gấp có process riêng, không phải chờ task dài đang chạy.",
-      why: "Priority chỉ sắp thứ tự trong broker, không cắt ngang task đang chạy; docs gọi priority trên Redis là xấp xỉ (https://docs.celeryq.dev/en/stable/userguide/routing.html).",
+      t: "**Priority ngược chiều theo broker**: RabbitMQ số lớn ưu tiên hơn, Redis số 0 ưu tiên nhất; queue riêng thường đáng tin hơn.",
+      why: "RabbitMQ cần queue có `x-max-priority`. Redis cần `queue_order_strategy: \"priority\"`, mặc định gộp 10 mức thành 4 queue con, và docs gọi priority trên Redis là xấp xỉ (https://docs.celeryq.dev/en/stable/userguide/routing.html). Priority chỉ sắp thứ tự trong broker, không cắt ngang task dài đang chạy; prefetch còn làm task gửi cùng lúc chạy sai thứ tự (docs khuyên multiplier 1).",
     },
     {
       t: "**Chỉ chạy một Celery beat** cho mỗi lịch; không dùng `worker -B` khi có nhiều worker.",
@@ -134,13 +130,6 @@ BK.topic({
       t: "**Pool prefork** là mặc định cho task CPU; task chủ yếu chờ I/O mới cân nhắc gevent hoặc eventlet.",
       why: "Pool greenlet cho concurrency cao với I/O nhưng mất một số tính năng như soft time limit (https://docs.celeryq.dev/en/stable/userguide/concurrency/index.html).",
     },
-    {
-      t: "Đặt `task_time_limit` và `task_soft_time_limit`: mặc định **không có** time limit.",
-      why: "Task treo vì gọi mạng không timeout giữ process mãi (https://docs.celeryq.dev/en/stable/userguide/configuration.html). Docs nói worker treo thường do task treo trên network (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
-    },
-  ],
-  tips: [
-    "Được hỏi task gấp bị chậm: nói chia queue theo thời gian chạy, worker riêng cho từng queue, trước khi nói tăng concurrency.",
   ],
   cards: [
     ["Đặt `rate_limit=\"10/s\"`, chạy 4 worker. Tổng tối đa bao nhiêu?", "Khoảng 40 task mỗi giây, vì rate limit tính trên từng worker. Muốn 10 tổng thì một worker nghe queue riêng."],

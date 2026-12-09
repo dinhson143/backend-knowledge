@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**Bên trong chỉ dùng `str`** — `len`, slice, so sánh tính theo code point.",
-          why: "`str + bytes` ném `TypeError` vì Python không encode hay decode ngầm; trộn hai kiểu ở giữa app là chỗ lỗi lộ ra muộn (https://docs.python.org/3/howto/unicode.html).",
+          why: "Trộn `str` và `bytes` ở giữa app làm `TypeError` lộ ra muộn, xa chỗ đã quên decode.",
         },
         {
           t: "**Encode ở biên ra** với `encoding=` ghi rõ.",

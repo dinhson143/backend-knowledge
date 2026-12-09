@@ -139,9 +139,6 @@ BK.topic({
       },
     },
   ],
-  tips: [
-    "Bị hỏi \"test CLI chạy subprocess mà coverage 0%\": nói pytest-cov 7 không tự đo nữa, bật `patch = subprocess` của coverage 7.10.",
-  ],
   cards: [
     ["`--cov=src` và `source` trong config, cái nào thắng?", "`--cov=src` ghi đè `source`; `--cov` không giá trị thì dùng `source` trong config."],
     ["`exclude_lines` khác `exclude_also` thế nào?", "`exclude_lines` thay toàn bộ mẫu mặc định nên `# pragma: no cover` mất tác dụng; `exclude_also` chỉ thêm vào."],

@@ -10,7 +10,7 @@ BK.topic({
   needs: ["code-time-zones"],
   tldr: {
     t: "Datetime **aware** có `tzinfo` trả offset, **naive** thì không. Zone dùng `ZoneInfo(\"Area/City\")`, giờ hiện tại dùng `datetime.now(timezone.utc)`. Cộng trừ trong **cùng tzinfo** tính theo giờ đồng hồ.",
-    why: "`d` là aware khi `d.utcoffset()` khác `None` (https://docs.python.org/3/library/datetime.html). `zoneinfo` có từ 3.9, dùng tz database của IANA (https://docs.python.org/3/library/zoneinfo.html, https://peps.python.org/pep-0615/). Lưu UTC hay giờ local kèm zone: xem Date, Time & Time Zone.",
+    why: "`d` là aware khi `d.utcoffset()` khác `None` (https://docs.python.org/3/library/datetime.html). `zoneinfo` có từ 3.9, dùng tz database của IANA; gắn zone bằng `datetime(..., tzinfo=ZoneInfo(...))` hoặc `replace(tzinfo=...)` thì offset tự đúng theo ngày và xử lý DST mà không cần thêm bước (https://docs.python.org/3/library/zoneinfo.html, https://peps.python.org/pep-0615/). Lưu UTC hay giờ local kèm zone: xem Date, Time & Time Zone.",
   },
   story: {
     problem: "Job nhắc lịch cộng `timedelta(hours=24)` vào giờ New York; hôm đổi DST lời nhắc chạy sau 23 giờ thực.",
@@ -104,10 +104,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "**Gắn zone bằng `datetime(..., tzinfo=ZoneInfo(...))` hoặc `replace(tzinfo=...)`**; offset tự đúng theo ngày đó.",
-      why: "Datetime tạo theo cách này tương thích với phép tính datetime và xử lý DST mà không cần thêm bước (https://docs.python.org/3/library/zoneinfo.html).",
-    },
     {
       t: "**`ZoneInfo(key)` được cache**: gọi hai lần cùng key trả cùng object, nên so sánh và trừ giữa chúng là phép cùng tzinfo.",
       why: "Constructor chính luôn trả object `is` nhau trừ khi gọi `ZoneInfo.clear_cache()`; `ZoneInfo.no_cache()` tạo object mới và docs cảnh báo nó đổi ngữ nghĩa datetime bất ngờ (https://docs.python.org/3/library/zoneinfo.html).",

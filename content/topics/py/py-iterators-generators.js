@@ -33,10 +33,6 @@ BK.topic({
         cells: ["Generator expression cạn sau một lần", "`g = (x * x for x in range(3)); print(sum(g), sum(g))`", "`5 0`, không ném lỗi"],
       },
       {
-        cells: ["Lazy: thân hàm chưa chạy khi gọi", "`gen()` có `print(\"start\"); yield 1; print(\"mid\"); yield 2`: `g = gen()` không in gì, `next(g)` in `start`, trả 1", "`next` thứ ba ném `StopIteration`"],
-        why: "Gọi hàm chỉ tạo generator object (https://peps.python.org/pep-0255/). Kiểm tham số trong generator chỉ báo lỗi lúc bắt đầu duyệt.",
-      },
-      {
         cells: ["Bộ nhớ: list vs generator", "`sys.getsizeof([x for x in range(1_000_000)])` → khoảng 8,4 MB; `sys.getsizeof((x for x in range(1_000_000)))` → 200 byte", "Generator chỉ giữ trạng thái vòng lặp"],
         why: "Đo trên CPython 3.14 64-bit; `getsizeof` của list chưa tính các int bên trong.",
       },
@@ -89,7 +85,7 @@ BK.topic({
         },
         {
           t: "**Hết thân thì ném `StopIteration`** — trạng thái thành `GEN_CLOSED`.",
-          why: "Vòng `for` bắt `StopIteration` để dừng. Generator đã đóng không chạy lại được, nên duyệt lần hai ra rỗng; muốn kết thúc sớm thì `return`, đừng `raise StopIteration` (https://peps.python.org/pep-0479/).",
+          why: "Vòng `for` bắt `StopIteration` để dừng. Generator đã đóng không chạy lại được, nên duyệt lần hai ra rỗng.",
         },
       ],
     },

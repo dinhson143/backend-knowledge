@@ -77,10 +77,6 @@ BK.topic({
       t: "**Chọn start method tường minh** — `ctx = multiprocessing.get_context(\"spawn\")` rồi `ProcessPoolExecutor(mp_context=ctx)`; không đổi trạng thái toàn cục như `set_start_method()`.",
       why: "`get_context()` là cách được ưu tiên (https://docs.python.org/3/whatsnew/3.14.html). `set_start_method()` gọi lần hai ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
     },
-    {
-      t: "**Pickle là hợp đồng ngầm** — hàm phải ở mức module; `submit(lambda x: x, 1)` → `PicklingError`.",
-      why: "Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
-    },
     "**Dừng pool sớm** — `shutdown(cancel_futures=True)` (3.9+) chỉ huỷ việc chưa bắt đầu; việc đang chạy phải tự kiểm `Event` (https://docs.python.org/3/library/concurrent.futures.html).",
     "**Deadlock của `multiprocessing.Queue`** — con `put` object lớn, cha `join()` trước `get()` thì treo. Lấy hết dữ liệu rồi mới `join()` (https://docs.python.org/3/library/multiprocessing.html).",
     "**Primitive nhỏ nhất đủ dùng** — `Lock`, `RLock`, `Event`, `Condition.wait_for`, `BoundedSemaphore`; dữ liệu riêng từng thread dùng `threading.local()` (https://docs.python.org/3/library/threading.html).",
@@ -92,15 +88,15 @@ BK.topic({
       points: [
         {
           t: "**`submit()` pickle hàm và đối số** — `checksum` được pickle theo tên đầy đủ, đường dẫn theo giá trị; caller nhận `Future` ngay.",
-          why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html). Vì vậy lambda hoặc hàm định nghĩa trong REPL không chạy được.",
+          why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html), nên phải ở mức module: `submit(lambda x: x, 1)` → `PicklingError`. Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
         },
         {
           t: "**Worker sống cùng pool** — tạo bằng `spawn` thì worker là interpreter mới, import lại module chính.",
-          why: "Mặc định `max_tasks_per_child=None` nên worker sống bằng tuổi pool (https://docs.python.org/3/library/concurrent.futures.html). Thiếu guard `__main__` thì module chạy với `spawn` ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
+          why: "Mặc định `max_tasks_per_child=None` nên worker sống bằng tuổi pool; đặt số này thì worker làm đủ số việc sẽ được thay bằng process mới (https://docs.python.org/3/library/concurrent.futures.html).",
         },
         {
           t: "**Worker chạy trên GIL riêng** — mỗi process một GIL, nên nhiều worker dùng được nhiều core cho CPU-bound.",
-          why: "Process \"side-step[s] the GIL\" (https://docs.python.org/3/library/concurrent.futures.html). Đổi lại phải trả chi phí khởi động process và pickle.",
+          why: "Đổi lại phải trả chi phí khởi động process và pickle mỗi lần gửi việc (https://docs.python.org/3/library/concurrent.futures.html).",
         },
         {
           t: "**Kết quả hoặc exception đi về** — giá trị trả về, hoặc exception nếu hàm lỗi, được pickle gửi lại process chính.",

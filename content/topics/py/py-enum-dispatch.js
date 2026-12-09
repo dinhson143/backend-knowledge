@@ -59,10 +59,6 @@ BK.topic({
       why: "`StrEnum` là `str` nên `json.dumps` và code nhận chuỗi dùng thẳng được. Đổi lại, `Status.PAID == \"paid\"` đúng, nên chuỗi gõ tay vẫn lọt qua phép so sánh mà không ai thấy.",
     },
     {
-      t: "**`singledispatch` dispatch theo kiểu tham số đầu**; kiểu chưa đăng ký đi theo MRO, cuối cùng về hàm gốc (kiểu `object`).",
-      why: "Hàm gắn `@singledispatch` được đăng ký cho `object`; đăng ký cho ABC như `Mapping` thì subclass ảo cũng khớp (https://docs.python.org/3/library/functools.html). Dùng `f.dispatch(T)` để xem kiểu `T` sẽ vào hàm nào.",
-    },
-    {
       t: "**Đăng ký bằng annotation** của tham số đầu; union `int | float` được từ 3.11.",
       why: "`register` đọc annotation từ 3.7, nhận `typing.Union` từ 3.11. `list[int]` không dispatch theo phần tử: truyền `register(list)` và để `list[int]` cho type checker (https://docs.python.org/3/library/functools.html).",
     },
@@ -82,7 +78,7 @@ BK.topic({
         },
         {
           t: "**Đi theo MRO** — thứ tự `Status`, `StrEnum`, `str`, `ReprEnum`, `Enum`, `object`; dừng ở kiểu đầu tiên có hàm.",
-          why: "Chạy thử trên 3.14.6: `Status.__mro__` đúng thứ tự trên. Kiểu chưa đăng ký đi theo MRO, cuối cùng về hàm gốc đăng ký cho `object` (https://docs.python.org/3/library/functools.html).",
+          why: "Chạy thử trên 3.14.6: `Status.__mro__` đúng thứ tự trên. Kiểu chưa đăng ký đi theo MRO, cuối cùng về hàm gốc đăng ký cho `object`; đăng ký cho ABC như `Mapping` thì subclass ảo cũng khớp (https://docs.python.org/3/library/functools.html).",
         },
         {
           t: "**`str` thắng `Enum`** — hàm `plain` cho `str` khớp trước, trả nguyên member thay vì chuỗi.",

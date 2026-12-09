@@ -10,7 +10,7 @@ BK.topic({
   needs: ["py-iterators-generators", "py-asyncio"],
   tldr: {
     t: "`async for` gọi `__aiter__` rồi await `__anext__` tới khi gặp `StopAsyncIteration`. **Async generator** là `async def` có `yield`. Thoát sớm bằng `break` thì bọc **`aclosing()`** để cleanup chạy ngay.",
-    why: "`__anext__` phải trả awaitable nên mỗi bước lặp được phép chờ I/O (https://docs.python.org/3/reference/datamodel.html#asynchronous-iterators). Async generator có từ 3.6 và thay cho class tự viết `__anext__` (https://peps.python.org/pep-0525/).",
+    why: "Async generator có từ 3.6 và thay cho class tự viết `__aiter__`, `__anext__` (https://peps.python.org/pep-0525/). Không có `aclosing()`, cleanup chờ tới lúc generator bị finalize.",
   },
   story: {
     problem: "Hàm stream kết quả API theo trang bằng async generator; `break` sớm làm connection chưa được trả về pool.",

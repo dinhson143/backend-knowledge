@@ -142,7 +142,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Câu \"bao nhiêu worker\": `(2 × core) + 1` chỉ là điểm bắt đầu; chỉnh theo CPU, p99, hàng chờ, RAM, và hỏi lại app I/O-bound hay CPU-bound.",  ],
+    "Câu \"bao nhiêu worker\": `(2 × core) + 1` chỉ là điểm bắt đầu; chỉnh theo CPU, p99, hàng chờ, RAM, và hỏi lại app I/O-bound hay CPU-bound.",
+  ],
   cards: [
     ["Vì sao 4 worker `sync` vẫn xếp hàng khi CPU rảnh?", "Mỗi worker giữ một request suốt lúc chờ I/O. Cần thêm chỗ chờ (`gthread`, `gevent`, ASGI), không phải thêm process."],
     ["Một worker ASGI bị CPU-bound thì sao?", "Event loop bị chặn, mọi request của worker đứng chờ. Đẩy sang process pool hoặc job queue."],

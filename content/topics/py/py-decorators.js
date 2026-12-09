@@ -34,8 +34,8 @@ BK.topic({
       why: "Áp từ dưới lên như gọi hàm thường (https://peps.python.org/pep-0318/). `@cache` ngoài `@timed` thì lần trúng cache không được đo.",
     },
     {
-      t: "**Decorator chạy lúc import** — `register` thêm hàm vào `reg`: chỉ cần import là `reg` có `{'h': <function h>}`.",
-      why: "Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này: decorator được áp khi câu lệnh `def` chạy (https://docs.python.org/3/reference/compound_stmts.html).",
+      t: "**Đăng ký hàm lúc import** — `register` thêm hàm vào `reg`: chỉ cần import là `reg` có `{'h': <function h>}`.",
+      why: "Flask `@app.route` và Celery `@app.task` đăng ký hàm theo cách này, nên module chứa handler phải được import thì route mới tồn tại.",
     },
     {
       t: "**Decorator bằng class** — `__init__` gọi `functools.update_wrapper(self, fn)`, `__call__` đếm: gọi hai lần thì `hi.n` → `2`.",
@@ -46,6 +46,7 @@ BK.topic({
   sections: [
     {
       title: "Một decorator chạy thế nào",
+      intro: "Năm bước theo đúng số trong hình: hai bước lúc import, ba bước mỗi lần gọi.",
       flow: true,
       points: [
         {
@@ -57,12 +58,16 @@ BK.topic({
           why: "`@timed` trên `def add` tương đương `add = timed(add)` (https://docs.python.org/3/glossary.html). Không có `functools.wraps` thì `add.__name__` thành `wrapper`; có nó thì tên, docstring được chép và `__wrapped__` trỏ về hàm gốc (https://docs.python.org/3/library/functools.html).",
         },
         {
-          t: "**Gọi `add(1, 2)` là gọi wrapper** — wrapper nhận mọi tham số rồi bấm giờ trước khi gọi hàm gốc.",
-          why: "Wrapper nhận mọi tham số theo vị trí và theo tên nên bọc được hàm bất kỳ. `time.perf_counter()` là đồng hồ monotonic, không lùi như `time.time()` (https://docs.python.org/3/library/time.html).",
+          t: "**Gọi `add(1, 2)` là gọi wrapper** — wrapper nhận mọi tham số rồi bấm giờ.",
+          why: "`*args, **kwargs` nhận mọi tham số theo vị trí và theo tên nên bọc được hàm bất kỳ. `time.perf_counter()` là đồng hồ monotonic, không lùi như `time.time()` (https://docs.python.org/3/library/time.html).",
         },
         {
-          t: "**Wrapper trả kết quả** — wrapper trả `3` cho caller; khối `finally` in thời gian kể cả khi lỗi.",
-          why: "Quên `return` thì hàm bọc luôn trả `None`. Đặt phần đo trong `finally` để lần gọi ném lỗi, thường là lần chậm, vẫn được đo.",
+          t: "**Wrapper gọi hàm gốc** — `fn(1, 2)` trả `3` về wrapper.",
+          why: "Wrapper phải `return fn(...)`; quên `return` thì hàm bọc luôn trả `None`.",
+        },
+        {
+          t: "**`finally` in thời gian** — rồi wrapper trả `3` cho caller; khối này chạy cả khi hàm gốc ném lỗi.",
+          why: "Lần gọi ném lỗi thường là lần chậm, nên đo trong `finally` để không bỏ sót nó.",
         },
       ],
     },
@@ -77,12 +82,12 @@ BK.topic({
           ["def timed(fn):", "Nhận hàm gốc làm tham số."],
           ["    @functools.wraps(fn)", "Chép `__name__`, `__doc__`… và thêm `__wrapped__` (https://docs.python.org/3/library/functools.html). Thiếu nó: `add.__name__, add.__doc__` → `wrapper None`."],
           ["    def wrapper(*args, **kwargs):", "Nhận mọi tham số để bọc hàm bất kỳ; `inspect.signature(add)` vẫn trả `(a, b)` nhờ `__wrapped__`."],
-          ["        t0 = time.perf_counter()", "Đồng hồ monotonic cho khoảng ngắn; `time.time()` có thể lùi (https://docs.python.org/3/library/time.html)."],
+          ["        t0 = time.perf_counter()", "Bước 3 trong hình: bấm giờ."],
           "        try:",
-          ["            return fn(*args, **kwargs)", "Quên `return` thì hàm bọc luôn trả `None`."],
+          ["            return fn(*args, **kwargs)", "Bước 4: gọi hàm gốc, nhớ `return`."],
           "        finally:",
-          ["            print(f\"{fn.__name__} {time.perf_counter() - t0:.4f}s\")", "Đo cả lần gọi lỗi, thường là lần chậm."],
-          ["    return wrapper", "`@timed` trên `def add` là `add = timed(add)`."],
+          ["            print(f\"{fn.__name__} {time.perf_counter() - t0:.4f}s\")", "Bước 5: chạy cả khi hàm gốc ném lỗi."],
+          ["    return wrapper", "Bước 2: kết quả này gán lại vào tên `add`."],
           "",
           "@timed",
           "def add(a, b):",

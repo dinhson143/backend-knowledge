@@ -77,7 +77,6 @@ BK.topic({
         },
         {
           t: "**Mở connection nếu cần** — không có connection keep-alive thì mở TCP, TLS; quá hạn `connect` thì `ConnectTimeout`.",
-          why: "`AsyncHTTPTransport(retries=...)` chỉ thử lại lỗi ở bước này như `ConnectError`, `ConnectTimeout` (https://www.python-httpx.org/advanced/transports/).",
         },
         {
           t: "**Gửi request** — mỗi chunk gửi đi bị giới hạn bởi `write` timeout.",
@@ -87,7 +86,7 @@ BK.topic({
         },
         {
           t: "**Trả connection về pool** — sau khi body đã đọc xong, connection chờ request sau dùng lại.",
-          why: "Dùng lại connection là lý do tạo một client cho cả app (https://www.python-httpx.org/advanced/resource-limits/). Suy luận: request không stream như `client.get()` đọc hết body trước khi trả response nên connection rảnh ngay. Stream tự mở mà không `aclose()` thì connection không về pool.",
+          why: "Dùng lại connection là lý do tạo một client cho cả app (https://www.python-httpx.org/advanced/resource-limits/). Suy luận: request không stream như `client.get()` đọc hết body trước khi trả response nên connection rảnh ngay.",
         },
         {
           t: "**Kiểm status** — gọi `raise_for_status()`; httpx không tự ném lỗi với 4xx, 5xx.",
@@ -142,9 +141,6 @@ BK.topic({
         ],
       },
     },
-  ],
-  tips: [
-    "Khi được hỏi gọi service ngoài: nói client dùng chung, bốn loại timeout, giới hạn pool, kiểm status, và retry chỉ cho request idempotent.",
   ],
   cards: [
     ["httpx có ném exception khi response là 500 không?", "Không. Response trả về bình thường; phải gọi `raise_for_status()` để nhận `HTTPStatusError`."],

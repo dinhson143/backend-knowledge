@@ -31,7 +31,7 @@ BK.topic({
       ["`finally:`", "Luôn chạy, kể cả khi `return`", "Dọn resource không có `with`"],
       ["`raise X from e`", "Gán `X.__cause__ = e`", "Dịch lỗi tầng dưới sang lỗi domain"],
       ["`raise X from None`", "Ẩn lỗi gốc khỏi traceback", "Lỗi gốc chỉ là chi tiết cài đặt"],
-      { cells: ["`except* E:`", "Tách phần `E` khỏi group", "`TaskGroup`, nhiều lỗi cùng lúc"], why: "Mỗi `except*` nhận một `ExceptionGroup` con chỉ chứa lỗi khớp; lỗi không khớp được ném tiếp (https://peps.python.org/pep-0654/)." },
+      ["`except* E:`", "Tách phần `E` khỏi group", "`TaskGroup`, nhiều lỗi cùng lúc"],
     ],
   },
   points: [
@@ -65,7 +65,7 @@ BK.topic({
         },
         {
           t: "**TaskGroup gom thành một group** — mọi lỗi nằm trong một `ExceptionGroup`, không lỗi nào bị bỏ.",
-          why: "`TaskGroup` gom lỗi của các task vào `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html). `except*` có từ 3.11.",
+          why: "Task đầu tiên lỗi thì `TaskGroup` huỷ các task còn lại; chờ tất cả xong rồi mới gom mọi lỗi khác `CancelledError` vào một `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html).",
         },
         {
           t: "**Mỗi `except*` nhận group con** — `except* ValueError` chỉ thấy `(ValueError('a'),)` qua `eg.exceptions`.",

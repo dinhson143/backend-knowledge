@@ -72,7 +72,7 @@ BK.topic({
         },
         {
           t: "**Task con nhận bản copy** — đọc được giá trị của cha, `set` trong task con không chảy ngược về cha.",
-          why: "Task copy context lúc tạo (https://docs.python.org/3/library/asyncio-task.html#asyncio.Task). Muốn trả kết quả từ task con về cha thì dùng giá trị return, không dùng `ContextVar`.",
+          why: "Muốn trả kết quả từ task con về cha thì dùng giá trị return của task, không dùng `ContextVar`.",
         },
         {
           t: "**Reset trong `finally`** — `request_id.reset(token)` hoặc `with request_id.set(rid):` từ 3.14.",

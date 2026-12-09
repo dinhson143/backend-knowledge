@@ -58,10 +58,6 @@ BK.topic({
       t: "**Cú pháp 3.12 tự suy variance** — `class Box[T]` không cần khai `covariant=True`.",
       why: "Type checker suy invariant, covariant hay contravariant từ chỗ `T` xuất hiện trong class (https://peps.python.org/pep-0695/). Lúc chạy, `Box.__type_params__[0].__infer_variance__` là `True`. Cú pháp cũ khai bằng `TypeVar(\"T_co\", covariant=True)`.",
     },
-    {
-      t: "**Interpreter không kiểm variance** — truyền `list[Circle]` vào hàm nhận `list[Shape]` vẫn chạy, lỗi chỉ lộ ở dòng dùng sai sau đó.",
-      why: "Type hint không được kiểm lúc chạy (https://docs.python.org/3/library/typing.html), nên chỉ mypy hay pyright bắt được lỗi variance. Xem Type Hints & mypy.",
-    },
   ],
   sections: [
     {
@@ -85,7 +81,7 @@ BK.topic({
           "    things.append(Shape())",
           "",
           "circles: list[Circle] = [Circle(1)]",
-          ["add_one(circles)", "Checker báo lỗi ở đây vì `list` invariant; interpreter vẫn chạy."],
+          ["add_one(circles)", "Checker báo lỗi ở đây vì `list` invariant; interpreter không kiểm hint nên vẫn chạy (xem Type Hints & mypy)."],
           "try:",
           "    print(circles[-1].r)",
           "except AttributeError as e:",

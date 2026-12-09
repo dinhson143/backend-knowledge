@@ -39,7 +39,7 @@ BK.topic({
       },
       {
         cells: ["`hash(x)`, làm key dict, phần tử set", "`__hash__`", "Bằng nhau **phải** cùng hash"],
-        why: "Ghi đè `__eq__` mà thiếu `__hash__` thì \"implicitly set to None\" (https://docs.python.org/3/reference/datamodel.html). Tính hash từ tuple các field so sánh.",
+        why: "Tính hash từ tuple các field dùng trong `__eq__`, ví dụ `hash((self.x, self.y))` (https://docs.python.org/3/reference/datamodel.html).",
       },
       {
         cells: ["`len(x)`, `bool(x)`", "`__len__`, `__bool__`", "Thiếu `__bool__` thì dùng `__len__() != 0`"],
@@ -84,10 +84,7 @@ BK.topic({
       intro: "Bốn bước theo đúng số trong hình; `V` định nghĩa `__add__` và `__radd__` nhận `int`.",
       flow: true,
       points: [
-        {
-          t: "**Tra `__add__` trên type vế trái** — ở đây là `int.__add__(2, V(1))`.",
-          why: "Interpreter tra special method trên type, bỏ qua `__dict__` của instance (https://docs.python.org/3/reference/datamodel.html).",
-        },
+        "**Tra `__add__` trên type vế trái** — ở đây là `int.__add__(2, V(1))`.",
         {
           t: "**Vế trái trả `NotImplemented`** vì `int` không biết cộng `V`.",
           why: "`NotImplemented` là tín hiệu \"thử phía kia\"; nếu method `raise` thay vì trả nó thì Python dừng luôn và không bao giờ tới `__radd__` (https://docs.python.org/3/reference/datamodel.html).",
