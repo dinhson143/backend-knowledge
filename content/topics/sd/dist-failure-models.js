@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Hành vi node", "Crash-stop, crash-recovery, Byzantine", "Chết hẳn, sống lại, sai tuỳ ý"],
-        why: "Crash-recovery mất dữ liệu trong RAM nhưng giữ dữ liệu trên đĩa; Byzantine là node lệch khỏi thuật toán, kể cả cố ý (cùng nguồn).",
+        why: "Crash-recovery mất dữ liệu trong RAM nhưng giữ dữ liệu trên đĩa; Byzantine là node lệch khỏi thuật toán, kể cả cố ý (cùng nguồn). Paxos và Raft giả định crash-recovery cùng partially synchronous, cặp mô hình sát thực tế nhất với datacenter nội bộ (cùng nguồn, mục 6.1). Giả định \"đĩa sống qua crash\" vẫn có thể sai: đĩa hỏng làm node quên dữ liệu đã xác nhận, và ZooKeeper bản gốc khi đó có thể mất dữ liệu (https://www.usenix.org/conference/fast18/presentation/alagappan).",
       },
       {
         cells: ["Thời gian", "Synchronous, partially synchronous, asynchronous", "Trễ có chặn, có lúc, không đảm bảo"],
@@ -55,6 +55,10 @@ BK.topic({
     {
       t: "**Byzantine** cần ít hơn một phần ba node độc hại: cụm 3f + 1 node chịu được f node sai.",
       why: "Hệ nội bộ chạy cùng phần mềm thường giả định crash-recovery; Byzantine dành cho nơi có node không tin cậy, như blockchain.",
+    },
+    {
+      t: "**Safety và liveness** — safety nghĩa là điều sai không bao giờ xảy ra; liveness nghĩa là điều cần có cuối cùng sẽ xảy ra.",
+      why: "Vi phạm safety chỉ ra được đúng thời điểm và không gỡ lại được, ví dụ cấp trùng một fencing token. Liveness luôn còn cơ hội: request chưa có phản hồi vẫn có thể nhận sau, nên định nghĩa thường chứa chữ \"cuối cùng\" (https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf). Thuật toán phải giữ safety kể cả khi mọi node chết hay mạng đứt hẳn. Liveness được phép kèm điều kiện, như đa số node còn sống và mạng cuối cùng hồi phục.",
     },
     {
       t: "**FLP**: trong hệ asynchronous, chỉ cần một node có thể crash là không thuật toán consensus tất định nào chắc chắn kết thúc.",

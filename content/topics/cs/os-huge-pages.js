@@ -108,6 +108,37 @@ BK.topic({
       },
     },
     {
+      title: "Swap và OOM trên host DB",
+      intro: "Ngoài THP, host chạy database cần chọn cách xử lý khi thiếu RAM: chậm vì swap hay bị OOM killer giết.",
+      table: {
+        head: ["Nút chỉnh", "Đặt gì", "Ý nghĩa"],
+        rows: [
+          {
+            cells: ["`vm.swappiness`", "`1` hoặc `0` theo MongoDB; mặc định là 60.", "Kernel bỏ page cache trước, chỉ swap trang DB khi gần hết bộ nhớ."],
+            why: "Swappiness (0 tới 200) là chi phí IO tương đối giữa swap và bỏ page cache. Giá trị 100 coi hai bên ngang nhau; 0 chỉ bắt đầu swap khi trang trống và page cache còn rất ít (https://docs.kernel.org/admin-guide/sysctl/vm.html). MongoDB khuyên `1` nếu host còn chạy phần mềm khác (https://www.mongodb.com/docs/manual/administration/production-notes/). Cgroup có thể giữ swappiness 60 riêng, nên RHEL cần thêm `vm.force_cgroup_v2_swappiness`.",
+          },
+          {
+            cells: ["Vùng swap", "Có swap và swappiness thấp, hoặc không có swap.", "Có swap thì DB chậm nhưng sống; không swap thì OOM killer giết process."],
+            why: "Redis khuyên bật swap cỡ bằng RAM để thấy latency spike và kịp xử lý thay vì process bị giết (https://redis.io/docs/latest/operate/oss_and_stack/management/admin/). Không swap chỉ hợp khi có replica và failover tự động: một node chết nhanh rồi chuyển đi ít hại cho SLO latency hơn một node chậm kéo dài. MongoDB dặn không tắt swap trên host dùng chung (https://www.mongodb.com/docs/manual/administration/production-notes/).",
+          },
+          {
+            cells: ["`/proc/PID/oom_score_adj`", "`-1000` cho process chính của DB.", "OOM killer không bao giờ chọn process đó."],
+            why: "Giá trị từ -1000 tới 1000; -1000 tương đương tắt OOM kill cho task đó (https://docs.kernel.org/filesystems/proc.html). PostgreSQL đặt cho postmaster trong script khởi động chạy bằng root, rồi dùng `PG_OOM_ADJUST_FILE` để process con về 0 và vẫn bị giết được khi cần (https://www.postgresql.org/docs/current/kernel-resources.html).",
+          },
+          {
+            cells: ["`vm.overcommit_memory`", "Redis đặt `1`; PostgreSQL gợi ý `2`.", "`1` luôn cho cấp phát; `2` từ chối cấp phát vượt giới hạn."],
+            why: "Với `1` kernel coi như luôn đủ bộ nhớ tới khi hết thật; với `2` kernel chặn overcommit (https://docs.kernel.org/admin-guide/sysctl/vm.html). Redis cần `1` để `fork` lúc lưu RDB không bị từ chối (https://redis.io/docs/latest/operate/oss_and_stack/management/admin/). PostgreSQL dùng `2` để giảm nhiều khả năng gọi OOM killer, dù không loại bỏ hẳn (https://www.postgresql.org/docs/current/kernel-resources.html).",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Chừa RAM trống** — đặt giới hạn bộ nhớ của DB thấp hơn RAM rảnh để kernel không phải reclaim gấp.",
+          why: "Redis khuyên có 10 GB rảnh thì đặt `maxmemory` 8 hoặc 9 GB, vì còn overhead và phân mảnh (https://redis.io/docs/latest/operate/oss_and_stack/management/admin/). Khi lưu RDB hoặc rewrite AOF với nhiều lệnh ghi, Redis có thể dùng tới gấp đôi bộ nhớ thường ngày. Buffer pool cố định dễ đoán; bộ nhớ theo connection thì cần giới hạn bằng connection pool.",
+        },
+      ],
+    },
+    {
       title: "Kiểm tra trên host",
       points: [
         {

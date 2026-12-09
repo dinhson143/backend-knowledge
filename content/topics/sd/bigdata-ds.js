@@ -33,6 +33,10 @@ BK.topic({
   },
   points: [
     "Count-Min Sketch chỉ ước lượng tần suất; giữ K phần tử lớn nhất cần thêm min-heap cỡ K. Xem Heap & Top-K.",
+    {
+      t: "**HLL theo bucket thời gian** — lưu một HLL cho mỗi giờ; hỏi unique trong khoảng giờ thì gộp các HLL đó, không cộng số đếm từng giờ.",
+      why: "Một người ghé ở nhiều giờ sẽ bị đếm nhiều lần nếu cộng số; gộp HLL cho ước lượng của hợp các tập, nên khoảng giờ tuỳ ý vẫn đúng nghĩa unique. Redis gộp bằng `PFMERGE dest k1 k2` để lưu kết quả (https://redis.io/docs/latest/commands/pfmerge/), hoặc `PFCOUNT k1 k2` để gộp tạm lúc đọc. `PFCOUNT` nhiều key không được cache và có thể tốn cỡ mili giây mỗi lần (https://redis.io/docs/latest/commands/pfcount/). Mỗi bucket (khoá kiểu `uv:<url>:<giờ>`) tốn tối đa ~12KB, rẻ hơn nhiều so với giữ tập visitor thật của từng giờ. Đánh đổi: HLL không nhớ phần tử, nên không trừ được người đã đếm trùng khi phát hiện sau rằng hai ID là cùng một người.",
+    },
   ],
   diagrams: [
     {

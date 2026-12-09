@@ -65,6 +65,25 @@ BK.topic({
       ],
     },
     {
+      title: "Dựng compare-and-set từ log: giành username",
+      intro: "Log có thứ tự đủ để dựng compare-and-set tuyến tính, ví dụ bảo đảm mỗi username chỉ thuộc một tài khoản. Ba bước sau thay cho khoá riêng.",
+      flow: true,
+      points: [
+        {
+          t: "**Nối claim vào log** — node ghi entry \"xin username X cho tài khoản A\" và chưa trả lời client.",
+          why: "Entry lúc này chỉ là ý định: node khác có thể đang nối claim cho cùng username, và chưa ai biết entry nào đứng trước.",
+        },
+        {
+          t: "**Chờ log giao lại entry** — node áp log tới khi gặp entry của mình.",
+          why: "Total order broadcast cố định thứ tự lúc giao: không message nào được chèn vào trước một message đã giao. Vì vậy khi entry của mình về tới nơi, mọi claim đứng trước nó đã biết đủ.",
+        },
+        {
+          t: "**Claim đầu tiên thắng** — claim đầu tiên cho X là của mình thì commit, của người khác thì huỷ.",
+          why: "Mọi replica thấy cùng thứ tự nên tự đi tới cùng kết luận ai thắng mà không cần hỏi nhau. Cách này cho ghi tuyến tính, nhưng đọc từ replica áp log chậm vẫn có thể ra giá trị cũ. ZooKeeper khuyên gọi `sync()` trước khi đọc nếu cần thấy bản mới nhất (https://zookeeper.apache.org/doc/r3.9.3/zookeeperProgrammers.html).",
+        },
+      ],
+    },
+    {
       title: "Điều kiện để replica không lệch",
       points: [
         {
@@ -104,6 +123,10 @@ BK.topic({
     },
   ],
   points: [
+    {
+      t: "**Ba bài toán tương đương**: total order broadcast, compare-and-set tuyến tính và consensus; giải được một bài là dựng được hai bài kia.",
+      why: "Chandra và Toueg chứng minh consensus và atomic broadcast (tên khác của total order broadcast) chuyển được cho nhau trong hệ bất đồng bộ có node crash (https://doi.org/10.1145/226643.226647). Herlihy chứng minh thanh ghi compare-and-swap giải được consensus cho số tiến trình bất kỳ (https://cs.brown.edu/~mph/Herlihy91/p124-herlihy.pdf). Chiều ngược lại: bộ đếm increment-and-get tuyến tính gắn số liên tục cho từng message, bên nhận giao theo số và biết phải chờ số còn thiếu. Lamport timestamp không làm được vậy vì dãy số có lỗ hổng. Nên muốn bộ đếm đó chịu lỗi thì rốt cuộc phải dùng một thuật toán consensus.",
+    },
     {
       t: "**SMR trong hệ quen thuộc**: ZooKeeper chạy Zab, etcd chạy Raft, Kafka KRaft giữ metadata cụm trong log `__cluster_metadata`.",
       why: "Kafka docs: metadata log do controller và broker giữ, controller tham gia metadata quorum, và log nằm trong thư mục `__cluster_metadata-0` (https://kafka.apache.org/43/operations/kraft/). Raft paper kể GFS, HDFS, RAMCloud dùng một replicated state machine riêng cho leader election và cấu hình.",

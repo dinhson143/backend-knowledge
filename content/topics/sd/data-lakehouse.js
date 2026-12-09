@@ -146,6 +146,20 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Khi lake tập trung thành nút cổ chai",
+      intro: "Table format sửa lỗi kỹ thuật của data lake, nhưng không sửa cách tổ chức: một team trung tâm vẫn ôm mọi nguồn và mọi người dùng.",
+      points: [
+        {
+          t: "**Team dữ liệu trung tâm** thành hàng đợi khi số nguồn và số người dùng dữ liệu cùng tăng.",
+          why: "Mỗi nguồn mới phải được team trung tâm nạp và chuẩn hoá, mỗi nhu cầu phân tích mới lại cần thêm phép biến đổi, nên mọi yêu cầu xếp chung một backlog. Team này đứng xa cả nơi sinh dữ liệu lẫn nơi dùng nó, nên thiếu hiểu biết nghiệp vụ và phải vá chất lượng ở cuối pipeline thay vì tại nguồn (https://martinfowler.com/articles/data-monolith-to-mesh.html).",
+        },
+        {
+          t: "**Chia pipeline theo chức năng kỹ thuật** (nạp, làm sạch, phục vụ) khiến một thay đổi nghiệp vụ chạm mọi tầng.",
+          why: "Cách chia này cắt ngang hướng thay đổi: thêm một chỉ số cho một domain buộc sửa cả tầng nạp, tầng xử lý lẫn tầng phục vụ. Vì vậy đơn vị nhỏ nhất phải đổi là cả nền tảng. Mô hình tập trung vẫn ổn với tổ chức có ít domain và ít nhu cầu dùng. Khi domain nhiều và phức tạp, Data Mesh chuyển quyền sở hữu dữ liệu về từng domain, còn lake chỉ là một node trong mesh (https://martinfowler.com/articles/data-monolith-to-mesh.html). Xem Data Mesh: bốn nguyên tắc.",
+        },
+      ],
+    },
   ],
   tips: [
     "Hỏi \"data lake khác lakehouse gì\": trả lời bằng lớp metadata có commit nguyên tử, không bằng tên sản phẩm.",

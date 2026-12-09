@@ -87,6 +87,20 @@ BK.topic({
       ],
     },
     {
+      title: "Áp vào dữ liệu: Data Mesh",
+      intro: "Data Mesh chia việc dữ liệu phân tích theo domain; hai vai chính của nó khớp với hai loại team trong Team Topologies.",
+      points: [
+        {
+          t: "**Domain team giữ data product** — team nghiệp vụ tự phục vụ dữ liệu phân tích của mình, giống stream-aligned team.",
+          why: "Data product là bộ dữ liệu phân tích được phục vụ như một sản phẩm: có chủ, có cam kết chất lượng. Data Mesh để domain sở hữu và phục vụ dữ liệu này, mỗi domain team có thể phục vụ một hoặc nhiều data product (https://martinfowler.com/articles/data-mesh-principles.html). Team có thêm vai data product owner, chịu các thước đo chất lượng và hiểu rõ ai dùng dữ liệu. Vai data product developer xây, vận hành code biến đổi dữ liệu từ hệ thống nghiệp vụ thành data product.",
+        },
+        {
+          t: "**Self-serve data platform là platform team** — cung cấp hạ tầng để domain team tự tạo data product, không mở ticket.",
+          why: "Kỹ năng dựng hạ tầng dữ liệu rất chuyên sâu, khó nhân bản ở mọi domain, nên platform gom nó lại và giấu độ phức tạp của vòng đời data product (https://martinfowler.com/articles/data-mesh-principles.html). Domain team dùng abstraction của platform để tự tạo và dùng data product, đúng kiểu X-as-a-Service. Đó cũng là việc giảm cognitive load mà Team Topologies giao cho platform team.",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {

@@ -97,6 +97,10 @@ BK.topic({
           why: "Utilization trung bình theo phút che các đợt bận ngắn; saturation đo việc đang phải chờ (https://www.brendangregg.com/usemethod.html). Connection pool có `pending` > 0 kéo dài là dấu hiệu saturation.",
         },
         {
+          t: "**CPU steal time trên VM** — cột `st` cao nghĩa là vCPU sẵn sàng chạy nhưng phải chờ CPU vật lý đang phục vụ máy khác.",
+          why: "Steal là thời gian hypervisor (lớp chia một máy vật lý cho nhiều VM) dành CPU cho hệ điều hành khác (https://man7.org/linux/man-pages/man5/proc_stat.5.html). AWS khuyên giữ steal dưới 5% và kiểm tra khi nó liên tục trên 10% (https://repost.aws/knowledge-center/ec2-troubleshoot-cpu-utilization). Nguyên nhân thường gặp là instance láng giềng trên cùng host vật lý dùng nhiều CPU. So steal giữa các host: chỉ vài host cao thì thay host đó, mọi host cùng cao thì cần thêm capacity hoặc chia lại tải.",
+        },
+        {
           t: "**Ghi lại kết quả âm** — giả thuyết bị loại thì ghi lại, không xoá.",
           why: "Google SRE coi kết quả âm là kết luận có giá trị: người sau không phải thử lại, và nó thu hẹp phạm vi (https://sre.google/sre-book/effective-troubleshooting/).",
         },

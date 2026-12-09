@@ -41,6 +41,10 @@ BK.topic({
         cells: ["Storage", "Durability", "Bản ghi đã ghi thì đọc lại được."],
         why: "Phạm vi quan trọng: kho đọc được phần lớn dữ liệu vẫn hỏng với user nếu đúng phần họ cần mất (https://sre.google/workbook/implementing-slos/).",
       },
+      {
+        cells: ["Database", "Durability, latency theo nhóm query, throughput đỉnh", "Ghi đã xác nhận không mất; mỗi nhóm query đạt ngưỡng riêng khi tải đỉnh."],
+        why: "Hệ lưu trữ thường coi trọng latency, availability và durability (https://sre.google/sre-book/service-level-objectives/). Durability của database hay viết thành lượng dữ liệu tối đa được mất khi hỏng, ví dụ vài giây ghi cuối; đó chính là RPO (Recovery Point Objective) (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html). Point lookup và query báo cáo có phân phối latency rất khác nhau, nên gắn label nhóm query vào SLI rồi đặt SLO riêng cho từng nhóm (https://sre.google/workbook/implementing-slos/). Throughput ghi mức đỉnh phải chịu mà vẫn giữ SLO latency và availability, vì lock có thể chặn trần số query mỗi giây trong khi từng query vẫn nhanh.",
+      },
     ],
   },
   points: [

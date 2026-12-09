@@ -146,6 +146,10 @@ BK.topic({
           why: "DataHub nêu discovery, governance và column-level lineage là các tính năng chính (https://github.com/datahub-project/datahub). OpenMetadata dùng lineage để truy vết và phân tích tác động (https://docs.open-metadata.org/latest/how-to-guides/data-lineage).",
         },
         {
+          t: "**Data mesh** biến catalog thành sổ đăng ký data product: mỗi product tự công bố metadata và có địa chỉ cố định.",
+          why: "Data product là tập dữ liệu do team nghiệp vụ sở hữu và phục vụ như một sản phẩm. Data mesh đòi nó dễ tìm qua registry và có địa chỉ duy nhất theo quy ước chung (https://martinfowler.com/articles/data-monolith-to-mesh.html). Catalog kiểu cũ thường do team trung tâm ghi lại sau khi dữ liệu đã sinh ra; ở đây chính code của product trả schema, chỉ số quan sát và metadata qua API (https://martinfowler.com/articles/data-mesh-principles.html). Mục đăng ký nêu owner, nguồn gốc, lineage và dữ liệu mẫu để người dùng tự đánh giá. Địa chỉ phải giữ nguyên khi schema, partition hay định dạng phục vụ thay đổi, vì consumer truy cập bằng code.",
+        },
+        {
           t: "**Không nhầm với lineage của Spark** hay service catalog: cùng tên, khác việc.",
           why: "Lineage trong Spark là chuỗi transformation để tính lại partition bị mất, nằm trong một job. Xem MapReduce & Spark. Service catalog ghi owner và API của service, không phải của dataset. Xem Service Catalog & Golden Path.",
         },

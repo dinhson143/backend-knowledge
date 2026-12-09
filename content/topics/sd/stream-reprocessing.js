@@ -142,6 +142,10 @@ BK.topic({
       t: "**Ghi lại offset trước khi tua** — lưu vị trí hiện tại để quay lại nếu chọn sai mốc.",
       why: "Chạy `--reset-offsets --to-current --dry-run --export` để lưu offset hiện tại ra CSV; muốn quay lại thì reset `--from-file` với file đó (https://kafka.apache.org/44/operations/basic-kafka-operations/).",
     },
+    {
+      t: "**Một code cho batch và stream** — backfill từ kho lưu trữ nên chạy đúng logic của job stream, không viết lại thành job batch.",
+      why: "Dataflow model của Google, hiện thực bởi Apache Beam, coi một lô dữ liệu là stream có điểm kết thúc (bounded) và stream thật là stream không kết thúc (unbounded). Cả hai đi qua cùng transform và cùng window theo timestamp của event; runner dịch pipeline sang Flink, Spark hoặc Dataflow (https://beam.apache.org/documentation/basics/). Flink cũng chạy cùng chương trình DataStream ở chế độ `BATCH` trên input có giới hạn và cho cùng kết quả cuối như chế độ `STREAMING` (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/execution_mode/). Nhờ vậy số backfill không lệch số stream vì hai bản code khác nhau.",
+    },
   ],
   tips: [
     "Bị hỏi sửa dữ liệu sau bug: nêu chạy v2 song song ra bảng mới, tắt side effect, so rồi đổi alias.",

@@ -90,6 +90,47 @@ BK.topic({
       },
     },
     {
+      title: "Định dạng file cho dữ liệu lớn",
+      intro: "Lưu theo hàng thì ghi và đọc trọn bản ghi nhanh; lưu theo cột thì query chỉ đọc vài cột và nén tốt hơn.",
+      table: {
+        head: ["Định dạng", "Bố cục", "Hợp khi"],
+        rows: [
+          {
+            cells: ["Avro", "Theo hàng, nhị phân, schema viết bằng JSON nằm ở đầu file", "Ghi từng bản ghi: event Kafka, log, dữ liệu vừa ingest"],
+            why: "Bản ghi nhị phân không chứa tên field, nên reader phải có schema mới giải mã được. Object container file ghi schema một lần ở header, sau đó là các block bản ghi; codec bắt buộc hỗ trợ là `null` và `deflate`, còn snappy, zstandard là tuỳ chọn (https://avro.apache.org/docs/1.11.1/specification/).",
+          },
+          {
+            cells: ["Parquet", "Theo cột, chia row group, mỗi cột nén riêng", "Data lake và query phân tích chỉ cần vài cột"],
+            why: "Giá trị cùng cột nằm cạnh nhau nên giống nhau nhiều và nén tốt. Đổi lại, sửa một hàng phải ghi lại cả file, nên định dạng cột không hợp workload giao dịch. Codec hỗ trợ gồm SNAPPY, GZIP, BROTLI, ZSTD, LZ4_RAW (https://parquet.apache.org/docs/file-format/data-pages/compression/).",
+          },
+          {
+            cells: ["ORC", "Theo cột, chia stripe, có min/max của mỗi cột", "Hệ sinh thái Hive; engine đích phải đọc được ORC"],
+            why: "Stripe thường khoảng 200 MB và độc lập nhau. Index nhẹ lưu min/max từng cột cho mỗi nhóm 10.000 hàng, nên reader bỏ qua nhóm không thể khớp điều kiện lọc (https://orc.apache.org/specification/ORCv1/).",
+          },
+          {
+            cells: ["Arrow", "Theo cột trong bộ nhớ, giống nhau ở mọi ngôn ngữ", "Chuyển dữ liệu giữa process hoặc ngôn ngữ không cần giải mã"],
+            why: "Arrow là đặc tả bố cục bộ nhớ không phụ thuộc ngôn ngữ, đặt được ở vùng nhớ chia sẻ mà không phải sửa con trỏ. Bên nhận dựng lại mảng từ buffer mà không copy dữ liệu; chỉ metadata được serialize bằng Flatbuffers (https://arrow.apache.org/docs/format/Columnar.html).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Chọn codec cho file lưu trữ",
+      table: {
+        head: ["Codec", "Đánh đổi", "Dùng khi"],
+        rows: [
+          {
+            cells: ["Snappy", "Nén và giải nén rất nhanh, tỉ lệ nén thấp hơn zlib", "Dữ liệu được query thường xuyên, CPU quan trọng hơn dung lượng"],
+            why: "Snappy chủ động bỏ tỉ lệ nén để lấy tốc độ: nhanh hơn zlib ở mức nhanh nhất khoảng một bậc, nhưng file lớn hơn 20% tới 100%. Với chữ thường, Snappy nén khoảng 1,5–1,7 lần, zlib khoảng 2,6–2,8 lần (https://github.com/google/snappy).",
+          },
+          {
+            cells: ["gzip hoặc zstd mức cao", "File nhỏ hơn, tốn CPU hơn lúc nén", "Lưu trữ lâu dài, ít đọc, dung lượng quan trọng hơn CPU"],
+            why: "Cả Avro, Parquet và ORC đều cho chọn codec riêng, nên một bảng có thể dùng Snappy cho dữ liệu nóng và codec nén mạnh cho dữ liệu cũ. Đo trên dữ liệu thật như với payload HTTP, vì tỉ lệ nén phụ thuộc mức lặp của dữ liệu.",
+          },
+        ],
+      },
+    },
+    {
       title: "Đo payload và tỉ lệ nén (Node.js)",
       code: {
         lang: "js",

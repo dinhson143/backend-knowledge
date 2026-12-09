@@ -71,6 +71,37 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Đưa dữ liệu vào pipeline",
+      intro: "Trước bước biến đổi, dữ liệu phải tới được pipeline. Ba câu hỏi: bên nào chủ động, chốt batch theo gì, tự viết connector hay dùng dịch vụ.",
+      table: {
+        head: ["Kiểu", "Ai chủ động", "Hợp khi"],
+        rows: [
+          {
+            cells: ["Push", "Nguồn tự gửi dữ liệu sang đích.", "Nguồn không muốn mở quyền đọc trực tiếp vào hệ thống của mình."],
+            why: "Producer gọi API ghi, ví dụ `PutRecord` vào Amazon Data Firehose (https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecord.html), hoặc nguồn tự export file rồi đặt vào object storage. Nguồn quyết định xuất gì và lúc nào, nên đích phải luôn sẵn sàng nhận.",
+          },
+          {
+            cells: ["Pull", "Đích tự đọc dữ liệu từ nguồn.", "Đích muốn tự quyết lịch đọc và lượng đọc mỗi lần."],
+            why: "Source connector của Airbyte là ví dụ: nó đọc dữ liệu từ nguồn theo lịch của connection, có thể theo giờ, theo ngày hoặc chạy tay (https://docs.airbyte.com/platform/using-airbyte/core-concepts/). Đọc khối lớn từ database production gây tải, nên chạy giờ thấp điểm hoặc đọc từ read replica.",
+          },
+          {
+            cells: ["Poll", "Đích kiểm tra định kỳ xem nguồn có gì mới, có thì pull.", "Nguồn không tự báo khi có dữ liệu mới."],
+            why: "Sensor của Airflow là một dạng poll: task chờ một điều kiện bên ngoài, kiểm tra lại sau mỗi `poke_interval` giây cho tới khi điều kiện đúng (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html). Khoảng poll ngắn thì dữ liệu tới sớm hơn nhưng tốn thêm lượt gọi vào nguồn.",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Ngưỡng chốt batch** — batch đóng khi hết một khoảng thời gian, hoặc khi gom đủ số byte hay số sự kiện.",
+          why: "Batch theo thời gian, như chạy mỗi đêm, hợp với báo cáo ngày. Batch theo kích thước hợp khi cắt luồng streaming thành các file rời để lưu vào data lake. Amazon Data Firehose kết hợp cả hai: điều kiện nào đạt trước thì giao dữ liệu, mặc định 5 MiB hoặc 300 giây (https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html, https://docs.aws.amazon.com/firehose/latest/APIReference/API_BufferingHints.html).",
+        },
+        {
+          t: "**Ưu tiên managed connector** — nguồn phổ biến như SaaS hay database thường đã có connector dựng sẵn; chỉ tự viết cho nguồn chưa được hỗ trợ.",
+          why: "Connector là thành phần đọc dữ liệu từ nguồn hoặc ghi vào đích; dịch vụ lo lịch sync, lưu checkpoint tiến độ và tự chạy lại sync lỗi (https://docs.airbyte.com/platform/using-airbyte/core-concepts/). Mỗi stream chọn kiểu đọc full refresh hay incremental, kiểu ghi overwrite, append hay append deduped (https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes). Tự viết connector thì tự gánh lịch, retry và theo dõi lỗi.",
+        },
+      ],
+    },
   ],
   tips: [
     "Xong phần chạy lại, nói tiếp cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",

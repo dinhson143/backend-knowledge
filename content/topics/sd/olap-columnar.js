@@ -75,6 +75,74 @@ BK.topic({
         "**Ad click aggregator**: event vào Kafka, stream processor đếm theo phút, kết quả và event thô vào column store để dashboard query.",
       ],
     },
+    {
+      title: "Đường ghi: gom lô, ghi part, merge nền",
+      intro: "Cột đã nén không sửa tại chỗ được, nên column store ghi giống LSM-tree: gom lô, ghi khối mới, rồi gộp dần ở nền.",
+      flow: true,
+      points: [
+        {
+          t: "**Gom insert thành lô** — client gửi lô lớn, hoặc bật async insert để server gom trong bộ nhớ.",
+          why: "Mỗi lần insert tạo ít nhất một part mới, nên nhiều insert nhỏ sinh quá nhiều part, query chậm và có thể gặp lỗi \"too many parts\". ClickHouse gợi ý gửi khoảng 20.000 dòng mỗi lần; dữ liệu async còn nằm trong buffer thì chưa query được (https://clickhouse.com/docs/optimize/asynchronous-inserts).",
+        },
+        {
+          t: "**Ghi part bất biến** — server sắp lô theo khoá sắp xếp, tách từng cột, nén, rồi ghi thành một part mới.",
+          why: "Part là một khối dữ liệu không bao giờ bị sửa sau khi ghi (https://clickhouse.com/docs/parts). Dòng được nhận ra nhờ vị trí trong mỗi file cột, nên chèn một dòng vào giữa file đã nén sẽ buộc viết lại mọi file cột.",
+        },
+        {
+          t: "**Merge ở nền** — job nền gộp part nhỏ thành part lớn; part cũ bị đánh dấu không hoạt động rồi xoá.",
+          why: "Cách này giống compaction của LSM-tree: ghi tuần tự file mới thay vì sửa file cũ, và càng ít part thì query càng mở ít file. Part thuộc hai partition khác nhau không bao giờ được gộp với nhau (https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree).",
+        },
+      ],
+    },
+    {
+      title: "Bỏ qua dữ liệu không cần đọc",
+      intro: "Đọc ít cột chưa đủ: kho analytics còn bỏ qua cả khối dòng nhờ thứ tự sắp xếp, partition và metadata của từng khối.",
+      points: [
+        {
+          t: "**Khoá sắp xếp theo filter** — sắp cả dòng theo cột hay lọc nhất, ví dụ ngày trước, sản phẩm sau.",
+          why: "Mọi file cột phải giữ cùng thứ tự dòng, nên phải sắp theo cả dòng chứ không sắp từng cột riêng. Primary index của ClickHouse là index thưa: mỗi mục trỏ tới một granule 8192 dòng, nên index nhỏ, nằm vừa bộ nhớ và giúp bỏ qua granule ngoài khoảng lọc (https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree). Cột đầu khoá có dãy giá trị lặp dài nên nén mạnh nhất; cột càng xa trong khoá càng lộn xộn.",
+        },
+        {
+          t: "**Partition pruning** — chia bảng theo ngày; query lọc trên cột partition chỉ quét partition khớp điều kiện.",
+          why: "BigQuery quét partition khớp filter và bỏ qua phần còn lại, nên giảm số byte đọc và chi phí (https://docs.cloud.google.com/bigquery/docs/partitioned-tables). Snowflake tự chia bảng thành micro-partition 50 tới 500 MB chưa nén và lưu khoảng giá trị từng cột để loại khối không cần đọc (https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions). Partition quá mịn lại sinh quá nhiều part nhỏ.",
+        },
+        {
+          t: "**Bitmap cho cột ít giá trị** — mỗi giá trị riêng một bitmap, bit thứ k bật khi dòng k mang giá trị đó.",
+          why: "Filter `IN` thành phép OR giữa các bitmap, điều kiện trên hai cột thành phép AND, chạy rất nhanh vì mọi cột giữ cùng thứ tự dòng. Bitmap thưa được nén, Druid mặc định dùng Roaring (https://druid.apache.org/docs/latest/design/segments). Parquet dùng dictionary encoding và RLE (run-length encoding: lưu giá trị kèm số lần lặp liên tiếp) cho giá trị lặp (https://parquet.apache.org/docs/file-format/data-pages/encodings/).",
+        },
+      ],
+    },
+    {
+      title: "Tổng hợp sẵn: cube và độ mịn",
+      intro: "Tổng hợp sẵn đổi độ linh hoạt lấy tốc độ, nên cần chọn đúng chiều và độ mịn thời gian cho câu hỏi của dashboard.",
+      points: [
+        {
+          t: "**Data cube** — bảng tổng hợp sẵn theo mọi tổ hợp chiều, ví dụ doanh thu theo ngày, sản phẩm và cửa hàng.",
+          why: "Câu hỏi nằm trên các chiều đã chọn chỉ cần đọc ô tổng; ClickHouse `GROUP BY ... WITH CUBE` tính tổng phụ cho mọi tổ hợp khoá (https://clickhouse.com/docs/sql-reference/statements/select/group-by). Câu hỏi theo thuộc tính không phải chiều, như tỷ lệ doanh thu từ hàng giá cao, không trả lời được từ cube, nên kho vẫn giữ dữ liệu thô.",
+        },
+        {
+          t: "**Chọn độ mịn của view** — lưu bucket theo giờ, rồi cuộn lên ngày, tuần từ bucket giờ thay vì từ event thô.",
+          why: "Rollup gộp các dòng trùng chiều và trùng mốc thời gian sau khi cắt, giảm lưu trữ nhưng mất khả năng xem từng event và mọi chi tiết mịn hơn mốc đã chọn (https://druid.apache.org/docs/latest/ingestion/rollup). Tổng và số đếm cộng dồn được; đếm khách duy nhất thì phải lưu trạng thái gộp được, như `uniqState` rồi `uniqMerge` (https://clickhouse.com/docs/sql-reference/aggregate-functions/combinators).",
+        },
+        {
+          t: "**Ghép bucket thô và mịn** — query khoảng dài lấy bucket ngày cho phần giữa, bucket giờ cho hai đầu lẻ.",
+          why: "Một năm có 8760 bucket giờ nhưng chỉ 365 bucket ngày, nên lưu nhiều độ mịn giảm số giá trị phải đọc và gộp. Lợi ích lớn nhất khi giá trị đắt để gộp, như trạng thái đếm khách duy nhất; số đếm nhỏ lưu liền nhau thì đọc thẳng bucket giờ có thể đã đủ rẻ.",
+        },
+      ],
+    },
+    {
+      title: "Kho analytics trên cloud",
+      points: [
+        {
+          t: "**Tách compute khỏi storage** — dữ liệu nằm ở object storage; mỗi nhóm dùng cụm compute riêng đọc chung dữ liệu đó.",
+          why: "Snowflake tách storage và compute; mỗi virtual warehouse là một cụm compute độc lập, không ảnh hưởng hiệu năng của warehouse khác (https://docs.snowflake.com/en/user-guide/intro-key-concepts). Nhờ vậy ETL nặng và dashboard không tranh tài nguyên, và compute bật tắt theo tải. Đổi lại, dữ liệu không nằm sát máy tính toán, nên pruning và cache càng quan trọng.",
+        },
+        {
+          t: "**Zero-copy clone** — tạo bản sao bảng gần như tức thì mà không chép dữ liệu; hai bảng tách nhau từ lúc clone.",
+          why: "Clone chưa tốn thêm storage cho tới khi có thay đổi, và sửa bên này không hiện ở bên kia (https://docs.snowflake.com/en/sql-reference/sql/create-clone); hợp để dựng môi trường test từ dữ liệu thật. Shallow clone của Delta Lake chỉ trỏ vào file của bảng gốc, nên `VACUUM` xoá file gốc sẽ làm clone đọc lỗi; deep clone chép cả dữ liệu nên độc lập (https://docs.databricks.com/aws/en/delta/clone).",
+        },
+      ],
+    },
   ],
   tips: [
     "Thấy yêu cầu dashboard, báo cáo, “top theo ngày” thì vẽ ngay một kho analytics tách khỏi DB chính, nối bằng CDC hoặc stream.",

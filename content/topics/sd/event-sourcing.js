@@ -154,6 +154,10 @@ BK.topic({
       why: "`ReservationCanceled` bù cho `SeatsReserved`; cả hai cùng nằm trong stream. Bug sinh event sai thì cần event bù hoặc upcaster lúc replay. Xem Event Versioning & Crypto-Shredding.",
     },
     {
+      t: "**Lỗi người phục hồi được** — bug trong code chỉ làm hỏng view; sửa code rồi replay từ event là view đúng lại.",
+      why: "Ở bảng CRUD, một bản deploy lỗi ghi đè giá trị cũ nên giá trị đúng mất hẳn; event store chỉ append nên event gốc vẫn còn sau sự cố. Nathan Marz gọi đây là chịu lỗi người (human fault tolerance) và coi nó quan trọng hơn chịu lỗi máy (https://nathanmarz.com/blog/how-to-beat-the-cap-theorem.html). Fowler mô tả cùng cách: sửa logic rồi xử lý lại các event đã lưu (https://martinfowler.com/eaaDev/EventSourcing.html).",
+    },
+    {
       t: "**Version chỉ bảo vệ một stream** — luật xuyên hai aggregate cần saga hoặc xử lý bù.",
       why: "Azure lấy ví dụ tồn kho giảm đúng lúc khách đặt món đó: ứng dụng phải tự hoà giải, như báo khách hoặc tạo back order (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
     },

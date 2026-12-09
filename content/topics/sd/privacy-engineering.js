@@ -180,6 +180,10 @@ BK.topic({
       t: "**Crypto-shredding không thay danh mục** — bản đã giải mã trong cache, index, warehouse không biến mất khi xoá key.",
       why: "Xoá key chỉ làm bản mã hoá không đọc được; mọi bản sao lưu dạng rõ vẫn cần luồng xoá riêng. Xem Event Versioning & Crypto-Shredding.",
     },
+    {
+      t: "**Snapshot production cho test phải che** — restore vào vùng cô lập, mask dữ liệu cá nhân rồi mới giao cho team test.",
+      why: "Test tải và so query plan cần dữ liệu đủ cỡ và đúng phân bố thật, thứ dữ liệu sinh ngẫu nhiên thường không giữ được. NIST SP 800-122 mục 4.2 nói PII (thông tin định danh cá nhân) trong môi trường test phải được bảo vệ ngang production, nên tốn thêm thời gian và chi phí. Thay bằng dữ liệu đã ẩn danh mà vẫn giữ tính chất hữu ích thì bớt gánh đó. NIST cũng lưu ý có loại khó ẩn danh, như sinh trắc học (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf). Mask là thay giá trị thật bằng giá trị giả cùng định dạng; nếu vẫn giữ mã nối giữa các bảng thì kết quả thường chỉ là pseudonymised, vẫn là dữ liệu cá nhân.",
+    },
   ],
   tips: [
     "Bị hỏi xoá tài khoản: kể danh mục nơi lưu, event xoá cho bản sao, báo processor, rồi backup hết hạn theo vòng đời.",
