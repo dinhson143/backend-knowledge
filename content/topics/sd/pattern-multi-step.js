@@ -56,15 +56,15 @@ BK.topic({
   },
   points: [
     {
-      t: "**Saga** — chuỗi transaction cục bộ, mỗi service commit phần mình; bước lỗi thì chạy **compensating transaction** cho các bước đã xong (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga).",
-      why: "Mỗi service có database riêng nên không có transaction ACID chung. Bước bù do lập trình viên tự viết.",
+      t: "**Saga** — chuỗi transaction cục bộ, mỗi service commit phần mình; bước lỗi thì chạy **compensating transaction** cho các bước đã xong.",
+      why: "Mỗi service có database riêng nên không có transaction ACID chung. Bước bù do lập trình viên tự viết (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga).",
     },
     {
       t: "Ba loại bước: **compensable** (bù được), **pivot** (điểm không quay lại), retryable (sau pivot, idempotent, retry tới khi xong).",
       why: "Sau pivot không bù nữa, chỉ đi tiếp. Đặt bước không bù được làm pivot thì saga vẫn có đường về trạng thái nhất quán.",
     },
     {
-      t: "Saga **không có isolation**: lost update, dirty read, fuzzy read. Chống bằng semantic lock, commutative update, pessimistic view, reread value.",
+      t: "Saga **không có isolation** nên gặp lost update, dirty read, fuzzy read; chống bằng semantic lock, commutative update, pessimistic view, reread value.",
       why: "Bước một đã commit nên saga khác đọc được dữ liệu sắp bị bù. Semantic lock đánh dấu bản ghi `PENDING` để bên khác biết.",
     },
     {
@@ -72,8 +72,8 @@ BK.topic({
       why: "Worker chết sau khi gọi xong nhưng trước khi báo kết quả thì engine gửi lại bước đó.",
     },
     {
-      t: "Fan-in tốn: Celery khuyên tránh chord khi có thể và **không để task chờ task khác** (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
-      why: "Task đứng chờ giữ một slot worker; đủ nhiều task chờ thì hết worker chạy task con, hệ thống kẹt.",
+      t: "Fan-in tốn: Celery khuyên tránh chord khi có thể và **không để task chờ task khác**.",
+      why: "Task đứng chờ giữ một slot worker; đủ nhiều task chờ thì hết worker chạy task con, hệ thống kẹt (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
     },
     "Nhánh song song lỗi: Step Functions `Parallel` coi cả state lỗi, dừng nhánh khác; header chord lỗi thì task khác vẫn chạy, callback nhận `ChordError`.",
     "Chọn công cụ: chain 2–3 bước dùng queue và task là đủ; nhiều bước, chờ lâu, có bù thì dùng workflow engine (xem Durable Execution).",

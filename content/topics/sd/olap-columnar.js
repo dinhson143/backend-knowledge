@@ -40,20 +40,20 @@ BK.topic({
       why: "Row store phải đọc cả block chứa dòng, kéo theo 48 cột thừa.",
     },
     {
-      t: "**Nén cột** — giá trị cùng kiểu, sắp theo `ORDER BY` của bảng thì giống nhau đứng cạnh nhau. Codec Delta hợp timestamp tăng đều (https://clickhouse.com/docs/data-compression/compression-in-clickhouse).",
-      why: "Ít byte trên đĩa thì đọc nhanh hơn. ClickHouse nêu ba yếu tố chính quyết định độ nén: khoá sắp xếp, kiểu dữ liệu và codec.",
+      t: "**Nén cột** — giá trị cùng kiểu, sắp theo `ORDER BY` của bảng, giống nhau đứng cạnh nhau nên nén tốt.",
+      why: "Ít byte trên đĩa thì đọc nhanh hơn. ClickHouse nêu ba yếu tố chính quyết định độ nén: khoá sắp xếp, kiểu dữ liệu và codec; codec Delta hợp timestamp tăng đều (https://clickhouse.com/docs/data-compression/compression-in-clickhouse).",
     },
     {
       t: "**Xử lý theo lô** — engine chạy phép tính trên cả khối giá trị một cột thay vì từng dòng.",
       why: "Vòng lặp trên mảng cùng kiểu tận dụng CPU cache và lệnh vector tốt hơn nhảy giữa các dòng.",
     },
     {
-      t: "**Pre-aggregation** — incremental materialized view tổng hợp lúc insert, query đọc bảng kết quả nhỏ (https://clickhouse.com/docs/materialized-view/incremental-materialized-view).",
-      why: "Dời chi phí tính từ lúc query sang lúc ghi; hợp với dashboard chạy lặp cùng một câu.",
+      t: "**Pre-aggregation** — incremental materialized view tổng hợp lúc insert, query đọc bảng kết quả nhỏ.",
+      why: "Dời chi phí tính từ lúc query sang lúc ghi; hợp với dashboard chạy lặp cùng một câu (https://clickhouse.com/docs/materialized-view/incremental-materialized-view).",
     },
     {
-      t: "**Không hợp sửa từng dòng** — ClickHouse update/delete bằng mutation qua `ALTER TABLE`; sửa thường xuyên thì docs gợi ý lightweight update/delete hoặc deduplication (https://clickhouse.com/docs/guides/developer/mutations).",
-      why: "Một dòng nằm rải trên nhiều file cột đã nén, nên sửa một dòng chạm tới nhiều file.",
+      t: "**Không hợp sửa từng dòng** — ClickHouse update/delete bằng mutation qua `ALTER TABLE`.",
+      why: "Một dòng nằm rải trên nhiều file cột đã nén, nên sửa một dòng chạm tới nhiều file. Sửa thường xuyên thì docs gợi ý lightweight update/delete hoặc deduplication (https://clickhouse.com/docs/guides/developer/mutations).",
     },
   ],
   sections: [

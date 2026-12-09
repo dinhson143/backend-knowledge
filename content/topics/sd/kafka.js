@@ -142,7 +142,7 @@ BK.topic({
               "Đủ số replica in-sync đã ghi xong.",
               "Bền nhất; ISR quá ít thì producer bị từ chối ghi.",
             ],
-            why: "RF=3 với min ISR=2 cho phép mất 1 broker mà vẫn ghi. Mất 2 thì ISR còn 1, broker trả `NotEnoughReplicas` thay vì ack thứ chỉ nằm trên một máy.",
+            why: "RF=3 với min ISR=2 cho phép mất 1 broker mà vẫn ghi. Mất 2 thì ISR còn 1, broker trả `NotEnoughReplicas` thay vì ack message chỉ nằm trên một máy.",
           },
         ],
       },
@@ -237,7 +237,7 @@ BK.topic({
       title: "Vì sao Kafka nhanh",
       points: [
         {
-          t: "**Ghi và đọc tuần tự** — trên đĩa, tận dụng OS page cache.",
+          t: "**Ghi và đọc tuần tự** — broker ghi và đọc tuần tự trên đĩa, tận dụng OS page cache.",
           why: "Không phải seek và OS tự prefetch. Consumer đọc gần cuối log thường lấy thẳng từ page cache, không chạm đĩa.",
         },
         {

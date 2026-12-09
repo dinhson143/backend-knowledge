@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Linearizable", "Một object, đúng thời gian thật", "Một số node phải dừng"],
-        why: "Thao tác A xong trước khi B bắt đầu thì B phải thấy A. Không thể totally hay sticky available (https://jepsen.io/consistency/models/linearizable).",
+        why: "Thao tác A xong trước khi B bắt đầu thì B phải thấy A. Mô hình này không thể totally available hay sticky available (https://jepsen.io/consistency/models/linearizable).",
       },
       {
         cells: ["Sequential", "Mọi process thấy cùng một thứ tự", "Một số node phải dừng"],
@@ -59,14 +59,14 @@ BK.topic({
           why: "Jepsen nhấn mạnh serializable không có ràng buộc thời gian thật, kể cả theo từng process (https://jepsen.io/consistency/models/serializable).",
         },
         {
-          t: "Vì vậy serializable vẫn cho phép đọc cũ: đặt mọi lần đọc ở đầu thứ tự là hợp lệ.",
+          t: "**Serializable vẫn cho phép đọc cũ** — đặt mọi lần đọc ở đầu thứ tự vẫn hợp lệ.",
           why: "Thứ tự chỉ cần tồn tại, không cần khớp đồng hồ, nên database được trả snapshot cũ mà vẫn đúng định nghĩa.",
         },
         {
           t: "**Linearizable** nói về **một object** (một key, một thanh ghi) và bắt buộc đúng thời gian thật.",
           why: "Ghép hai thứ lại thành strict serializable: transaction nhiều object, thứ tự khớp thời gian thật.",
         },
-        "Isolation level của database là trục serializable; consistency của replica là trục linearizable. Hai câu hỏi khác nhau, đừng trộn.",
+        "**Hai trục khác nhau** — isolation level của database thuộc trục serializable; consistency của replica thuộc trục linearizable.",
       ],
     },
     {

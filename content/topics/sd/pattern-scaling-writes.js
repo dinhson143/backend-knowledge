@@ -48,7 +48,7 @@ BK.topic({
   },
   points: [
     {
-      t: "Ước lượng trước: tổng ghi mỗi giây chia cho sức một máy ra số shard. Không có con số thì không cần shard.",
+      t: "**Ước lượng trước** — tổng ghi mỗi giây chia cho sức một máy ra số shard; không có con số thì chưa cần shard.",
       why: "Sharding khó gỡ và làm mọi query xuyên shard đắt hơn. Interviewer muốn thấy lý do định lượng.",
     },
     {
@@ -56,7 +56,7 @@ BK.topic({
       why: "Mỗi partition DynamoDB tối đa 1.000 write unit và 3.000 read unit mỗi giây, nên một hot key chạm trần dù bảng còn dư (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html).",
     },
     {
-      t: "Shard key theo thời gian (`created_at`) dồn mọi ghi mới vào shard cuối. Thêm hash hoặc id người dùng vào key.",
+      t: "Shard key theo thời gian (`created_at`) dồn mọi ghi mới vào shard cuối; thêm hash hoặc id người dùng vào key.",
       why: "Range theo thời gian giữ thứ tự nhưng chỉ shard mới nhất nhận ghi, các shard cũ đứng yên.",
     },
     {
@@ -64,7 +64,7 @@ BK.topic({
       why: "Producer Kafka mặc định gom tới `batch.size` 16384 byte và chờ `linger.ms` 5 ms (https://kafka.apache.org/44/configuration/producer-configs/).",
     },
     {
-      t: "Hỏi lại yêu cầu: số view có cần chính xác từng lần không? Cho phép xấp xỉ thì đếm trong RAM rồi flush định kỳ.",
+      t: "**Hỏi lại độ chính xác** — số view cho phép xấp xỉ thì đếm trong RAM rồi flush định kỳ.",
       why: "Ghi ít đi là cách scale rẻ nhất. Mất vài giây số liệu khi node chết thường chấp nhận được với số đếm. Counter shard và HyperLogLog: xem Counter ở quy mô lớn.",
     },
     "Ghi đột biến ngắn thì đệm qua queue để DB ghi đều tốc độ; ghi cao liên tục thì phải shard, queue chỉ dời nghẽn.",

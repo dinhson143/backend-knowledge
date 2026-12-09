@@ -48,11 +48,11 @@ BK.topic({
   },
   points: [
     {
-      t: "**Đếm service không đo thành công.** Lấy số service làm mục tiêu là một anti-pattern adoption riêng.",
+      t: "**Đếm service không đo thành công** — lấy số service làm mục tiêu là một anti-pattern adoption riêng.",
       why: "Richardson gọi là \"Microservices as the goal\": đo thành công bằng số service đã viết (https://microservices.io/microservices/general/2018/11/04/potholes-in-road-from-monolithic-hell.html). Thước đo đúng là deploy độc lập và team tự chủ.",
     },
     {
-      t: "**Sửa ranh giới trước, thêm hạ tầng sau.** Cache, retry, service mesh làm dịu triệu chứng nhưng giữ nguyên coupling.",
+      t: "**Sửa ranh giới trước** — thêm cache, retry hay service mesh chỉ làm dịu triệu chứng, coupling vẫn giữ nguyên.",
       why: "Chatty calls được cache vẫn để hai service đổi cùng nhau. Retry trên Death Star còn có thể nhân tải lên service đang yếu. Đây là suy luận từ hai loại coupling ở trên.",
     },
     {

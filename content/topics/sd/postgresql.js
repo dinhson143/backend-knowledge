@@ -26,15 +26,15 @@ BK.topic({
       title: "MVCC và VACUUM",
       points: [
         {
-          t: "**MVCC** — mỗi câu lệnh thấy một snapshot; đọc không chặn ghi, ghi không chặn đọc (https://www.postgresql.org/docs/current/mvcc-intro.html).",
-          why: "Lock lấy cho đọc không xung đột với lock lấy cho ghi. Bảo đảm này giữ cả ở Serializable nhờ SSI.",
+          t: "**MVCC** — mỗi câu lệnh thấy một snapshot; đọc không chặn ghi, ghi không chặn đọc.",
+          why: "Lock lấy cho đọc không xung đột với lock lấy cho ghi. Bảo đảm này giữ cả ở Serializable nhờ SSI (https://www.postgresql.org/docs/current/mvcc-intro.html).",
         },
         {
           t: "**Dead tuple** — UPDATE và DELETE không xoá bản cũ ngay, vì transaction khác có thể vẫn đang thấy nó.",
           why: "Khi không transaction nào còn cần, `VACUUM` đánh dấu chỗ đó dùng lại được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
         },
         {
-          t: "**VACUUM** chạy cùng lúc với đọc ghi và trả chỗ cho chính bảng đó. **VACUUM FULL** viết lại bảng, giữ `ACCESS EXCLUSIVE` lock suốt lúc chạy.",
+          t: "**VACUUM** chạy song song với đọc ghi, trả chỗ cho chính bảng; **VACUUM FULL** viết lại bảng, giữ `ACCESS EXCLUSIVE` lock suốt lúc chạy.",
           why: "VACUUM FULL chặn mọi truy cập và cần thêm chỗ đĩa cỡ bằng bảng, nên docs khuyên dùng VACUUM thường.",
         },
         {
@@ -50,8 +50,8 @@ BK.topic({
           why: "PostgreSQL 19: còn 100 triệu thì log cảnh báo; còn dưới 3 triệu thì database ngừng cấp XID mới, chỉ còn đọc được (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
         },
         {
-          t: "**HOT update** — update không đổi cột nào có index và trang còn chỗ thì không phải ghi index mới (https://www.postgresql.org/docs/current/storage-hot.html).",
-          why: "Hạ `fillfactor` để mỗi trang chừa chỗ cho bản mới. Theo dõi tỉ lệ bằng `n_tup_hot_upd` trong `pg_stat_all_tables`.",
+          t: "**HOT update** — update không đổi cột nào có index và trang còn chỗ thì không phải ghi index mới.",
+          why: "Hạ `fillfactor` để mỗi trang chừa chỗ cho bản mới. Theo dõi tỉ lệ bằng `n_tup_hot_upd` trong `pg_stat_all_tables` (https://www.postgresql.org/docs/current/storage-hot.html).",
         },
       ],
     },

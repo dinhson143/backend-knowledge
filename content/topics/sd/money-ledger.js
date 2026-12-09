@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/money-ledger-reconciliation.svg",
-      caption: "Job đối soát khớp báo cáo payout của PSP với ledger double-entry theo id; dòng lệch được phân loại rồi sửa bằng entry điều chỉnh mới, khớp năm bước đối soát với PSP.",
+      caption: "Job đối soát khớp báo cáo payout của PSP với ledger double-entry theo id; dòng lệch được phân loại rồi sửa bằng entry điều chỉnh mới.",
       source: "https://docs.stripe.com/reports/payout-reconciliation",
     },
   ],

@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Triệu chứng đe doạ SLO", "Page", "Cần người xử lý ngay"],
-        why: "Alert page phải gắn với triệu chứng ảnh hưởng người dùng và hành động được (https://sre.google/sre-book/being-on-call/). Burn rate chi tiết nằm ở topic observability.",
+        why: "Alert page phải gắn với triệu chứng ảnh hưởng người dùng và hành động được (https://sre.google/sre-book/being-on-call/). Burn rate chi tiết: xem Observability: log, metric, trace.",
       },
       {
         cells: ["Suy giảm chậm, chưa vượt SLO", "Ticket", "Xử lý trong giờ làm việc"],

@@ -48,7 +48,7 @@ BK.topic({
   },
   points: [
     {
-      t: "Thứ tự nói khi phỏng vấn: đo query chậm, thêm index, rồi cache, rồi replica. Nhảy thẳng vào cache là bỏ lời giải rẻ nhất.",
+      t: "**Thứ tự leo thang**: đo query chậm, thêm index, rồi cache, rồi replica; nhảy thẳng vào cache là bỏ lời giải rẻ nhất.",
       why: "Cache che một query thiếu index nhưng miss vẫn quét bảng. Lúc cache trống sau deploy, DB nhận cả tải đó.",
     },
     {
@@ -60,7 +60,7 @@ BK.topic({
       why: "Không có cách này thì user sửa xong reload lại thấy bản cũ, vì request đọc rơi vào replica chưa nhận thay đổi.",
     },
     {
-      t: "**Hot key**: một key nhận phần lớn traffic thì thêm node không giúp. Dùng local cache ngắn hạn hoặc chép key ra nhiều bản.",
+      t: "**Hot key** — một key nhận phần lớn traffic thì thêm node không giúp; dùng local cache ngắn hạn hoặc chép key ra nhiều bản.",
       why: "Key hash về đúng một node, nên node đó quá tải còn node khác rảnh. `redis-cli --hotkeys` tìm được hot key khi `maxmemory-policy` là LFU (https://redis.io/docs/latest/develop/tools/cli/).",
     },
     {

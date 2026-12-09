@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/lease-work-distribution-takeover.svg",
-      caption: "W1 giữ rồi mất lease của shard-17; W2 thấy `leaseCounter` đứng yên quá failover time, take bằng lần ghi có điều kiện rồi đọc tiếp từ checkpoint, khớp năm bước vòng đời lease.",
+      caption: "W1 giữ rồi mất lease của shard-17; W2 thấy `leaseCounter` đứng yên quá failover time, take bằng lần ghi có điều kiện rồi đọc tiếp từ checkpoint.",
       source: "https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.html",
     },
   ],

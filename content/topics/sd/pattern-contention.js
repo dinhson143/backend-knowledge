@@ -76,7 +76,7 @@ BK.topic({
       why: "Lock ngoài DB có thể hết hạn, hoặc mất khi Redis failover vì replication bất đồng bộ (https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/). Điều kiện trong câu `UPDATE` vẫn chỉ cho một transaction thành công.",
     },
     {
-      t: "Mở đầu bằng câu hỏi: tài nguyên nằm trong **một database** không? Có thì dùng transaction và lock của DB, chưa cần distributed lock.",
+      t: "Tài nguyên nằm trong **một database** thì dùng transaction và lock của DB, chưa cần distributed lock.",
       why: "Distributed lock thêm một hệ thống phải sống và phải chọn TTL đúng. DB đã có lock và isolation level sẵn.",
     },
     {

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/kafka-transactions-loop.svg",
-      caption: "App gói output `ledger-0` và offset của input `payments-0` vào một transaction; transaction coordinator ghi marker vào từng partition khi commit, khớp năm bước vòng consume-transform-produce.",
+      caption: "App gói output `ledger-0` và offset của input `payments-0` vào một transaction; transaction coordinator ghi marker vào từng partition khi commit.",
       source: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging",
     },
   ],

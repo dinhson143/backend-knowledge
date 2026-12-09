@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/mqtt-device-session.svg",
-      caption: "Thiết bị `dev-42` kết nối, subscribe, nhận retained message và lệnh, giữ kết nối bằng `PINGREQ`; rớt mạng thì broker publish Will, quay lại thì vào session cũ; khớp bảy bước của mục kế tiếp.",
+      caption: "Thiết bị `dev-42` kết nối, subscribe, nhận retained message và lệnh, giữ kết nối bằng `PINGREQ`; rớt mạng thì broker publish Will, quay lại thì vào session cũ.",
       source: "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
     },
   ],

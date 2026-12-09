@@ -40,10 +40,6 @@ BK.topic({
       why: "`@serve.batch` của Ray Serve xếp request vào hàng đợi rồi gọi hàm với một danh sách, và hàm phải trả danh sách cùng độ dài. Một lần gọi cho cả batch tận dụng phần cứng tốt hơn nhiều lần gọi lẻ (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html). Với LLM, xem LLM Inference: KV Cache & Batching.",
     },
     {
-      t: "**Hai nút chỉnh**: `max_batch_size` và `batch_wait_timeout_s`. Hết thời gian chờ thì gửi batch dở.",
-      why: "Mặc định `max_batch_size` là 10 và `batch_wait_timeout_s` là 0,01 giây. Chờ lâu hơn làm batch đầy hơn nhưng cộng thêm độ trễ, nên docs bảo đặt timeout dựa trên latency SLO và chừa thời gian cho model chạy (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
-    },
-    {
       t: "**Feature store**: một nơi định nghĩa feature, tách kho offline (train) khỏi kho online (serving).",
       why: "Feast giữ offline store cho lịch sử, dùng cho train và batch scoring, và online store có latency thấp cho serving, cùng một định nghĩa feature. Nhờ vậy train và serve nhất quán, giảm training-serving skew (https://docs.feast.dev/).",
     },
@@ -78,8 +74,8 @@ BK.topic({
           why: "Online store có latency thấp và dùng chung định nghĩa feature với offline store, nên feature lúc serve tính giống lúc train (https://docs.feast.dev/).",
         },
         {
-          t: "**Batcher gom request** tới khi đủ `max_batch_size` hoặc hết `batch_wait_timeout_s`.",
-          why: "Ray Serve mặc định 10 request và 0,01 giây. Chờ lâu hơn thì batch đầy hơn nhưng cộng thêm độ trễ, nên đặt timeout theo latency SLO (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
+          t: "**Batcher gom request** tới khi đủ `max_batch_size` hoặc hết `batch_wait_timeout_s`; hết giờ thì gửi batch dở.",
+          why: "Ray Serve mặc định 10 request và 0,01 giây. Chờ lâu hơn thì batch đầy hơn nhưng cộng thêm độ trễ, nên docs bảo đặt timeout theo latency SLO và chừa thời gian cho model chạy (https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html).",
         },
         {
           t: "**Model chạy một lần** cho cả batch và trả danh sách cùng độ dài.",

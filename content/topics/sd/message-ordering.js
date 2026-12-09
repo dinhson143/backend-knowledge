@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/message-ordering-path.svg",
-      caption: "Ba event cùng key `order-42` đi qua producer, partition, consumer, bước xử lý và bảng đích; chữ đỏ là chỗ thứ tự hay gãy, khớp sáu bước của mục kế tiếp.",
+      caption: "Ba event cùng key `order-42` đi qua producer, partition, consumer, bước xử lý và bảng đích; chữ đỏ là chỗ thứ tự hay gãy.",
       source: "https://kafka.apache.org/42/configuration/producer-configs/",
     },
   ],

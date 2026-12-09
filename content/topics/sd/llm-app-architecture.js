@@ -35,7 +35,7 @@ BK.topic({
           },
           {
             cells: ["Enrich + embed", "Thêm metadata, vector hoá chunk", "Chọn embedding model"],
-            why: "Embedding model ảnh hưởng mạnh tới độ liên quan của vector search. Xem `vector-search`.",
+            why: "Embedding model ảnh hưởng mạnh tới độ liên quan của vector search. Xem Vector Search & ANN.",
           },
           {
             cells: ["Retrieve", "Tìm top N chunk", "Vector, full-text hay hybrid; lọc quyền"],
@@ -53,31 +53,31 @@ BK.topic({
       title: "Stream, cache và an toàn",
       points: [
         {
-          t: "**Stream token qua SSE**: user thấy chữ đầu ngay khi model sinh ra, không chờ cả câu trả lời. SSE một chiều, trên HTTP thường.",
-          why: "Trình duyệt tự kết nối lại khi rớt. Không có HTTP/2 thì trình duyệt chỉ mở 6 kết nối SSE tới mỗi domain, chung mọi tab (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).",
+          t: "**Stream token qua SSE** — user thấy chữ đầu ngay khi model sinh ra, không chờ cả câu trả lời.",
+          why: "SSE một chiều, chạy trên HTTP thường, và trình duyệt tự kết nối lại khi rớt. Không có HTTP/2 thì trình duyệt chỉ mở 6 kết nối SSE tới mỗi domain, chung mọi tab (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).",
         },
         {
-          t: "Backend làm proxy stream: nhận event từ model là chuyển tiếp ngay, không gom đủ. Load balancer tắt buffering, cho timeout dài.",
+          t: "**Backend làm proxy stream** — nhận event từ model là chuyển tiếp ngay; load balancer tắt buffering và cho timeout dài.",
           why: "Một proxy buffer response là mất hết lợi ích stream.",
         },
         {
-          t: "**Prompt caching**: giữ phần đầu prompt cố định (system, tài liệu dài) để API dùng lại. Phải khớp **100%** tới điểm đánh dấu.",
+          t: "**Prompt caching** — giữ phần đầu prompt cố định (system, tài liệu dài) để API dùng lại; phải khớp **100%** tới điểm đánh dấu.",
           why: "Cache mặc định sống 5 phút, cải thiện time-to-first-token với tài liệu dài (https://platform.claude.com/docs/en/build-with-claude/prompt-caching). Đặt phần thay đổi ở cuối prompt.",
         },
         {
-          t: "**Prompt injection**: tài liệu retrieve được có thể chứa lệnh. Đánh dấu nội dung ngoài là dữ liệu, giữ quyền tối thiểu cho tool.",
+          t: "**Prompt injection** — tài liệu retrieve có thể chứa lệnh; đánh dấu nội dung ngoài là dữ liệu, cấp quyền tối thiểu cho tool.",
           why: "OWASP gọi đây là indirect injection; khuyên người duyệt hành động rủi ro cao và kiểm output bằng code (https://genai.owasp.org/llmrisk/llm01-prompt-injection/).",
         },
         {
-          t: "**Guardrail ở đầu ra**: ép định dạng (JSON schema) rồi validate bằng code trước khi dùng; không tin output như input đã kiểm.",
-          why: "Output đi vào SQL, HTML hay tool call thì sai định dạng là lỗi bảo mật, không chỉ lỗi hiển thị.",
+          t: "**Guardrail ở đầu ra** — ép định dạng (JSON schema) rồi validate bằng code trước khi dùng output.",
+          why: "Không tin output như input đã kiểm: output đi vào SQL, HTML hay tool call thì sai định dạng là lỗi bảo mật, không chỉ lỗi hiển thị.",
         },
         {
-          t: "**Eval** trước mỗi lần đổi prompt, model hay cách chunk: bộ câu hỏi cố định, chấm groundedness và relevance.",
+          t: "**Eval** — chạy bộ câu hỏi cố định trước mỗi lần đổi prompt, model hay cách chunk; chấm groundedness và relevance.",
           why: "Chấm riêng retrieval và câu trả lời cuối, ghi lại tham số cùng kết quả để so giữa các lần đổi (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
         },
         {
-          t: "Gọi model là lời gọi sync chậm, có thể quá tải: đặt timeout, retry có backoff, rate limit theo user, queue cho việc chạy nền.",
+          t: "**Gọi model chậm, dễ quá tải** — đặt timeout, retry có backoff, rate limit theo user và queue cho việc chạy nền.",
           why: "API có thể gửi event `error` giữa stream, ví dụ `overloaded_error`, nên client phải xử lý lỗi giữa chừng.",
         },
       ],

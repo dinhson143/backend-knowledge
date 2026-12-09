@@ -46,11 +46,11 @@ BK.topic({
       why: "DynamoDB nêu ba thứ cần biết trước: kích thước, hình dạng và tốc độ của dữ liệu (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html).",
     },
     {
-      t: "**Partition key** quyết định item nằm trên partition nào. Chọn key có nhiều giá trị và tải chia đều: `userId`, `orderId`.",
+      t: "**Partition key** quyết định item nằm trên partition nào; chọn key có nhiều giá trị và tải chia đều như `userId`, `orderId`.",
       why: "Mỗi partition DynamoDB có trần throughput riêng, nên key lệch làm một partition bị throttle dù cả bảng còn dư capacity (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html). Con số trần: xem DynamoDB Deep Dive.",
     },
     {
-      t: "**Sort key** gom item cùng partition và sắp sẵn. Query theo khoảng hoặc tiền tố: `begins_with(SK, 'ORDER#2026')`.",
+      t: "**Sort key** gom và sắp sẵn item cùng partition, nên query được theo khoảng hoặc tiền tố như `begins_with(SK, 'ORDER#2026')`.",
       why: "Item có key xếp cạnh nhau thì đọc một lần được cả nhóm, không cần sort lúc query.",
     },
     {
@@ -66,7 +66,7 @@ BK.topic({
       why: "Index phụ là một bản chép dữ liệu xếp theo key khác, nên mỗi lần ghi tốn thêm cho mỗi index.",
     },
     {
-      t: "**Partition không lớn vô hạn** — log hoạt động gom theo `userId` thì user lâu năm thành partition khổng lồ. Thêm bucket vào key: `userId#2026-11`.",
+      t: "**Partition không lớn vô hạn** — thêm bucket thời gian vào key (`userId#2026-11`) để user lâu năm không thành partition khổng lồ.",
       why: "Cassandra gọi đây là bucketing; giới hạn cứng là 2 tỷ cell mỗi partition nhưng chậm từ rất sớm (https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_refining.html).",
     },
   ],

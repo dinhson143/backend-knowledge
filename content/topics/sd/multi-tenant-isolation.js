@@ -38,23 +38,23 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Gateway xác định tenant từ host** — Tenant suy ra từ subdomain hoặc custom domain đã đăng ký, tra qua registry.",
+          t: "**Gateway xác định tenant từ host** — suy ra tenant từ subdomain hoặc custom domain đã đăng ký, tra qua registry.",
           why: "Host do hạ tầng của bạn kiểm soát (DNS, TLS), còn header như `X-Tenant-Id` do client tự gõ nên không đáng tin. Host không có trong registry thì từ chối ngay.",
         },
         {
-          t: "**So claim tenant với host** — Xác thực token rồi so claim; lệch thì trả 403.",
+          t: "**So claim tenant với host** — xác thực token rồi so claim; lệch thì trả 403.",
           why: "Token hợp lệ của tenant A gửi tới host của tenant B vẫn là token hợp lệ. Chỉ phép so khớp mới phát hiện được việc dùng chéo (https://www.rfc-editor.org/rfc/rfc9110#field.host).",
         },
         {
-          t: "**App lấy tenant từ token** — Không đọc tenant từ body, query hay header.",
+          t: "**App lấy tenant từ token** — không đọc tenant từ body, query hay header.",
           why: "Input trong request là dữ liệu kẻ tấn công điều khiển được. Tenant chỉ được sinh ra từ hai nguồn đã kiểm: host đã đăng ký và claim đã ký.",
         },
         {
-          t: "**Đặt tenant theo transaction** — Đầu transaction gọi `set_config('app.tenant_id', ..., true)`.",
+          t: "**Đặt tenant theo transaction** — đầu transaction gọi `set_config('app.tenant_id', ..., true)`.",
           why: "Đối số cuối `true` làm giá trị chỉ sống đến hết transaction, như `SET LOCAL` (https://www.postgresql.org/docs/current/functions-admin.html).",
         },
         {
-          t: "**Database lọc bằng policy RLS** — Policy so `tenant_id` với giá trị vừa đặt.",
+          t: "**Database lọc bằng policy RLS** — policy so `tenant_id` với giá trị vừa đặt.",
           why: "Policy chạy cho mọi câu SQL trên bảng, kể cả câu quên `WHERE`. Biến thiếu thì so sánh không khớp dòng nào hoặc báo lỗi ép kiểu, nên truy vấn không lộ dữ liệu (https://www.postgresql.org/docs/current/ddl-rowsecurity.html).",
         },
       ],
@@ -108,18 +108,18 @@ BK.topic({
       title: "Control plane và data plane",
       points: [
         {
-          t: "**Control plane** giữ thông tin về tenant: danh sách tenant, domain, shard, cấu hình. Nhỏ, đọc nhiều, cần luôn sẵn sàng.",
+          t: "**Control plane** giữ thông tin về tenant (danh sách, domain, shard, cấu hình); phần này nhỏ, đọc nhiều và cần luôn sẵn sàng.",
           why: "Một registry khóa-giá trị có độ trễ ổn định là đủ. Gateway và app cache bản sao trong RAM để mỗi request không phải hỏi lại.",
         },
         {
-          t: "**Data plane** giữ dữ liệu nghiệp vụ của tenant. Nặng, lớn dần, scale ngang bằng thêm shard.",
+          t: "**Data plane** giữ dữ liệu nghiệp vụ của tenant; phần này nặng, lớn dần và scale ngang bằng thêm shard.",
           why: "Hai phần tách nhau nên scale và hỏng độc lập: registry chậm không làm chậm truy vấn dữ liệu, thêm shard không đụng tới logic định tuyến.",
         },
         {
           t: "**Tenant registry** ánh xạ tenant → shard kèm thông tin kết nối, nên chuyển tenant sang shard khác chỉ sửa một dòng.",
           why: "Registry là directory-based routing với key là tenant: không hardcode connection string, không deploy lại khi thêm shard. Pool theo shard và định danh duy nhất xuyên shard: xem Sharding & Partitioning. Các bước chuyển tenant: xem Tenant Onboarding, Move & Offboarding.",
         },
-        "Tenant mới không nên cần restart: app thấy tenant lạ thì tải lại từ registry theo yêu cầu.",
+        "**Thêm tenant không cần restart** — app thấy tenant lạ thì tải lại từ registry theo yêu cầu.",
       ],
     },
   ],
