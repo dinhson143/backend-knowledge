@@ -14,6 +14,13 @@ BK.topic({
     idea: "Dùng kho chung có thao tác atomic làm trọng tài, gắn TTL để lock tự nhả khi holder chết.",
     tradeoff: "Holder chậm hơn TTL vẫn tưởng mình giữ lock; trọng tài thành điểm phụ thuộc.",
   },
+  diagrams: [
+    {
+      src: "content/svg/dist-lock-fencing-token.svg",
+      caption: "Fencing token: A nhận token 33 rồi bị GC pause quá lease; B nhận 34 và ghi trước, storage nhớ 34 nên từ chối lần ghi kèm 33 của A.",
+      source: "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+    },
+  ],
   points: [
     {
       t: "**Database lock** — `SELECT ... FOR UPDATE` trong transaction.",
