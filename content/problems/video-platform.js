@@ -2,6 +2,7 @@ BK.problem({
   id: "video-platform",
   level: 2,
   title: "Nền tảng video kiểu YouTube",
+  hi: "youtube",
   summary: "Upload video lớn, transcode thành nhiều độ phân giải, phát adaptive bitrate qua CDN cho hàng triệu người xem và đếm lượt xem.",
   topics: ["upload-resumable", "blob", "pattern-blobs", "queue", "pattern-long-tasks", "cdn-cache-ops", "pattern-scaling-writes"],
   fr: [

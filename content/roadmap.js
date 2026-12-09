@@ -146,7 +146,7 @@ window.ROADMAP = [
 
 /* So sánh với mục lục Hello Interview (mục lục kiểm ngày 2026-11-01, phần đã có đối chiếu repo ngày 2026-12-04) */
 window.HI_GAPS = [
-  ["Question Breakdowns (System Design)", "32 bài", "49 đề luyện (29 đề có liên kết Hello Interview), mỗi đề có HLD chạy trực tiếp và 5 cấp mở rộng", "—"],
+  ["Question Breakdowns (System Design)", "32 bài", "49 đề luyện, trong đó đủ 32 đề của Hello Interview có liên kết bản gốc, mỗi đề có HLD chạy trực tiếp và 5 cấp mở rộng", "—"],
   ["Technology Deep Dives", "15 bài", "Kafka, Redis chi tiết (6 mô phỏng) + bảng tóm tắt 15 công nghệ", "Đã có bài sâu: Elasticsearch, Cassandra, DynamoDB, PostgreSQL, Vector DB, Time-series DB; Temporal, Flink, ZooKeeper & etcd; CDC nằm trong Outbox & CDC"],
   ["Delivery Framework", "Có Capacity Estimation", "Đã bổ sung", "—"],
   ["Core Concepts", "9", "9 (Numbers to Know là bổ sung)", "Miro thiếu Numbers to Know"],
