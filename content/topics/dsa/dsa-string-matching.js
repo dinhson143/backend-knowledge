@@ -152,7 +152,7 @@ BK.topic({
   ],
   tips: [
     "Viết `prefix_function` riêng trước, chạy tay với `aabaaab`, rồi mới viết phần tìm kiếm.",
-    "Nói rõ Rabin-Karp xấu nhất O(n·m) và cách xử lý va chạm: so lại chuỗi, hoặc dùng hai hash khác base hay mod.",
+    { t: "Nói rõ Rabin-Karp xấu nhất là O(n·m), và bạn xử lý va chạm hash bằng cách nào.", why: "Hash trùng mà không so lại thì có thể báo sai vị trí. Có hai cách: so lại chuỗi ở vị trí hash trùng, hoặc dùng hai hash với base hay mod khác nhau (double hashing)." },
   ],
   cards: [
     ["`pi[i]` của prefix function là gì?", "Độ dài tiền tố dài nhất của `s[0..i]` đồng thời là hậu tố của nó, không tính chính cả đoạn."],

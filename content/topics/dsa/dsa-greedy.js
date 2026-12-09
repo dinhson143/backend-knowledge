@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-intervals"],
   tldr: {
     t: "**Greedy** chốt lựa chọn tốt nhất cục bộ ở mỗi bước và **không quay lui**. Chỉ dùng khi chứng minh được bằng **exchange argument**; không chứng minh được thì chuyển sang DP.",
-    why: "Greedy chỉ đi một đường nên thường O(n) hoặc O(n log n) do sort. Đổi lại, một tiêu chí chọn sai cho đáp án sai mà không có dấu hiệu gì. Xem Dynamic Programming.",
+    why: "Greedy chỉ đi một đường nên thường O(n) hoặc O(n log n) do sort. Đổi lại, một tiêu chí chọn sai cho đáp án sai mà không có dấu hiệu gì. Khi không chứng minh được, xem cách giải bằng Dynamic Programming.",
   },
   story: {
     problem: "Greedy chạy đúng mọi ví dụ của đề rồi sai ở test ẩn, vì tiêu chí chọn chỉ trông có vẻ hợp lý.",

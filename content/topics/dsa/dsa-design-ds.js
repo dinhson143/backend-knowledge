@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["Median của luồng số", "`add`, `median`", "Max-heap dưới + min-heap trên", "Hai heap lệch tối đa 1"],
-        why: "`add` O(log n), `median` O(1). Template và cách làm max-heap: xem Heap & Top-K.",
+        why: "`add` O(log n), `median` O(1). Code mẫu và cách làm max-heap trong Python xem ở bài Heap & Top-K.",
       },
     ],
   },

@@ -113,7 +113,7 @@ BK.topic({
     {
       title: "Lỗi hay gặp",
       points: [
-        "**Kiểm BST chỉ so với con**: sót ràng buộc của tổ tiên; truyền `(lo, hi)` xuống hoặc kiểm inorder tăng dần.",
+        { t: "**Kiểm BST chỉ so với con**: cách này sót ràng buộc mà tổ tiên đặt lên cả cây con.", why: "Ví dụ gốc 5 có con trái 3, và 3 có con phải 6: so với cha 3 thì 6 hợp lệ, nhưng 6 nằm bên trái gốc 5 nên vi phạm BST. Hãy truyền khoảng `(lo, hi)` xuống, hoặc kiểm inorder tăng dần." },
         { t: "**Đệ quy sâu trên cây lệch**: 10⁵ node xếp thành đường thì ném `RecursionError`.", why: "Giới hạn mặc định thường là 1000 (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit). Cây có thể sâu thì viết lặp với stack." },
         "**Quên base case `None`**: kiểm `None` ở đầu hàm thay vì kiểm từng con trước khi gọi.",
         "**Nhầm bộ nhớ**: DFS tốn O(h) stack; BFS tốn bằng tầng rộng nhất, tới khoảng n/2 ở tầng lá cây đầy đủ.",

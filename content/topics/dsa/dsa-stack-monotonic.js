@@ -20,7 +20,7 @@ BK.topic({
       { cells: ["Ngoặc, biểu thức, chuỗi lồng nhau", "Ký tự mở chưa đóng", "Valid Parentheses, Decode String"], why: "Ngoặc mở gần nhất phải đóng trước, đúng thứ tự LIFO." },
       { cells: ["Phần tử lớn hơn kế tiếp", "Chỉ số, giá trị giảm dần", "Daily Temperatures, Next Greater Element"], why: "Phần tử mới lớn hơn đỉnh thì nó chính là đáp án của đỉnh." },
       { cells: ["Nhỏ hơn kế tiếp, hình chữ nhật", "Chỉ số, giá trị tăng dần", "Largest Rectangle in Histogram"], why: "Cột bị pop biết cả biên phải (cột mới) và biên trái (đỉnh mới)." },
-      { cells: ["Max/min của mọi cửa sổ k", "Deque chỉ số, giảm dần", "Sliding Window Maximum"], why: "Như monotonic stack, thêm pop đầu khi chỉ số rời cửa sổ. Xem Sliding Window." },
+      { cells: ["Max/min của mọi cửa sổ k", "Deque chỉ số, giảm dần", "Sliding Window Maximum"], why: "Giống monotonic stack, nhưng còn pop ở đầu deque khi chỉ số cũ đã rời khỏi cửa sổ. Chi tiết xem bài Sliding Window." },
     ],
   },
   points: [
