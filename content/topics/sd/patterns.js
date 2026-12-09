@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Long-Running Tasks", "Báo cáo 1M dòng, render video 4K", "Queue + worker, trả job ID", "GĐ3: Long-Running Tasks"],
-        why: "LB và client thường timeout HTTP sau 30–60s. Trả job ID ngay, worker xử lý riêng, retry được.",
+        why: "LB và client thường timeout HTTP sau 30–60s; ví dụ ALB mặc định đóng kết nối rảnh sau 60 giây (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout). Trả job ID ngay, worker xử lý riêng, retry được.",
       },
       {
         cells: ["Dealing with Contention", "Hàng vạn người sửa cùng một dòng", "Pessimistic, optimistic, distributed lock + fencing", "GĐ3: Dealing with Contention"],
