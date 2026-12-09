@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sec-web-attacks", "authz-models"],
   tldr: {
     t: "API lộ **object id, field và function** trực tiếp cho client, nên lỗi hay nằm ở **quyền theo object, theo field, theo function** và ở **giới hạn tài nguyên**, không ở cú pháp.",
-    why: "OWASP có danh sách riêng cho API vì rủi ro khác web truyền thống (https://api-security.owasp.org/editions/2023/en/0x11-t10). API2 Broken Authentication nằm ở topic auth, API7 SSRF ở topic sec-web-attacks.",
+    why: "OWASP có danh sách riêng cho API vì rủi ro khác web truyền thống (https://api-security.owasp.org/editions/2023/en/0x11-t10). API2 Broken Authentication: xem Authentication & Authorization; API7 SSRF: xem SSRF: egress proxy và metadata.",
   },
   story: {
     problem: "`PATCH /users/me` nhận nguyên JSON và gán thẳng vào model: client thêm `\"role\": \"admin\"` và thành admin.",
@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["API1 BOLA", "Đổi `id` trong URL hoặc body để đọc, sửa object người khác", "Kiểm quyền trên từng object ở mọi endpoint nhận id"],
-        why: "OWASP mô tả đây là endpoint nhận object id mà không kiểm người gọi có quyền với object đó (https://api-security.owasp.org/editions/2023/en/0x11-t10). Cùng bản chất IDOR ở topic sec-web-attacks.",
+        why: "OWASP mô tả đây là endpoint nhận object id mà không kiểm người gọi có quyền với object đó (https://api-security.owasp.org/editions/2023/en/0x11-t10). Cùng bản chất IDOR trong OWASP Top 10: XSS, SSRF, IDOR.",
       },
       {
         cells: ["API3 BOPLA", "Response trả thừa field, request ghi được field không được phép (mass assignment)", "DTO và allowlist cho cả đầu vào lẫn đầu ra"],
@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["API4 Resource consumption", "Một request tốn CPU, bộ nhớ hoặc gọi dịch vụ trả tiền không giới hạn", "Trần kích thước body, `limit` phân trang, timeout, quota"],
-        why: "API4 gồm cả băng thông, CPU, lưu trữ và gọi bên thứ ba có tính phí (https://api-security.owasp.org/editions/2023/en/0x11-t10). Thuật toán giới hạn tốc độ nằm ở topic rate-limiting.",
+        why: "API4 gồm cả băng thông, CPU, lưu trữ và gọi bên thứ ba có tính phí (https://api-security.owasp.org/editions/2023/en/0x11-t10). Thuật toán giới hạn tốc độ: xem Rate Limiting.",
       },
       {
         cells: ["API5 BFLA", "User thường gọi được endpoint admin vì đoán đúng URL hoặc đổi method", "Một module phân quyền, mặc định từ chối, gán quyền theo function"],
@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["API9 Inventory", "Bản `/v1` cũ, host staging, endpoint debug không ai nhớ", "Danh mục API, tài liệu sinh tự động, gỡ bản cũ"],
-        why: "OWASP khuyên liệt kê host, môi trường, phiên bản và áp dụng bảo vệ cho mọi phiên bản đang mở, không chỉ bản production mới nhất (https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/).",
+        why: "OWASP khuyên liệt kê host, môi trường, phiên bản và áp dụng bảo vệ cho mọi phiên bản đang mở, không chỉ bản production mới nhất (https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/). Trong pipeline: sinh OpenAPI từ code, so với traffic thực để tìm endpoint ngoài tài liệu.",
       },
       {
         cells: ["API10 Unsafe consumption", "Tin dữ liệu từ API đối tác và đưa thẳng vào query, URL, file", "Coi dữ liệu đối tác là input không tin cậy, validate"],
@@ -59,7 +59,6 @@ BK.topic({
       t: "**Kiểm quyền ở service layer**, không rải ở từng controller: mọi đường vào cùng đi qua một hàm `authorize(user, action, object)`.",
       why: "Kiểm rải rác thì endpoint mới quên kiểm là lỗ hổng; đường vào khác như job, GraphQL resolver hay webhook cũng phải đi qua cùng hàm.",
     },
-    "**Inventory là việc của pipeline**: sinh OpenAPI từ code, so với traffic thực để tìm endpoint không có trong tài liệu.",
   ],
   sections: [
     {
@@ -68,7 +67,7 @@ BK.topic({
       points: [
         {
           t: "**Tầng function**: user có được gọi hành động này không.",
-          why: "Chống BFLA: một module phân quyền chung, mặc định từ chối; đường dẫn không phải ranh giới quyền (https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/).",
+          why: "Chống BFLA (API5): user thường gọi được endpoint admin khi tầng này thiếu.",
         },
         {
           t: "**Tầng object**: object này có thuộc người gọi không.",
@@ -76,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Tầng property**: chỉ nhận field trong allowlist.",
-          why: "Chống mass assignment: DTO chỉ có field người dùng được sửa, không bind input thẳng vào model (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
+          why: "Chống mass assignment, nửa ghi của API3: field ngoài allowlist như `role` bị từ chối.",
         },
         {
           t: "**Response qua serializer allowlist**, không trả thẳng model ORM.",

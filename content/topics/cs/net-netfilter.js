@@ -95,7 +95,7 @@ BK.topic({
         },
         {
           t: "**Mỗi kết nối chiếm một entry**; bảng đầy thì kết nối mới bị drop.",
-          why: "Entry TCP established giữ mặc định 5 ngày, đặt bằng `nf_conntrack_tcp_timeout_established` (https://wiki.nftables.org/wiki-nftables/index.php/Matching_connection_tracking_stateful_metainformation). Chẩn đoán bảng đầy: xem Packet Capture: tcpdump, mtr, conntrack.",
+          why: "Entry TCP established giữ mặc định 5 ngày (432000 giây, `nf_conntrack_tcp_timeout_established`), entry time_wait 120 giây, nên kết nối bỏ dở không đóng chiếm bảng rất lâu (https://docs.kernel.org/networking/nf_conntrack-sysctl.html). Chẩn đoán bảng đầy: xem Packet Capture: tcpdump, mtr, conntrack.",
         },
         {
           t: "**Traffic không cần trạng thái** bỏ qua conntrack bằng `notrack` trong chain priority `raw`.",

@@ -71,10 +71,6 @@ BK.topic({
       t: "**Python: thao tác đơn trên `list`, `dict` an toàn, thao tác ghép thì không.** `d[k] = d[k] + 1`, `if lst: lst.pop()` đều race.",
       why: "Trang thread safety của bản free-threaded ghi rõ: nhiều lần truy cập và vòng lặp duyệt không bao giờ atomic (https://docs.python.org/3/builtins/threadsafety.html).",
     },
-    {
-      t: "**Đếm cực nóng: chia ô.** `LongAdder` trong `ConcurrentHashMap` hoặc mỗi core một bộ đếm, cộng lại khi đọc.",
-      why: "Chia ô bớt contention trên một ô nhớ, đổi lại giá trị đọc chỉ gần đúng (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks-usage.pdf).",
-    },
   ],
   sections: [
     {
@@ -107,7 +103,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Chọn theo tỉ lệ đọc/ghi: ghi hiếm thì copy-on-write hoặc immutable, ghi nhiều thì concurrent map.",
+    "Chọn theo tỉ lệ đọc/ghi: ghi hiếm thì copy-on-write hoặc immutable, ghi nhiều thì concurrent map; đếm cực nóng thì `LongAdder` (Atomic, CAS & Lock-free).",
   ],
   cards: [
     ["Vì sao `ConcurrentHashMap` vẫn có thể đếm sai?", "Code tự ghép `get` rồi `put`; giữa hai lời gọi thread khác chen vào. Dùng `merge` hoặc `computeIfAbsent`."],

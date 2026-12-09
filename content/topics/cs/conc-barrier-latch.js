@@ -98,7 +98,7 @@ BK.topic({
         },
         {
           t: "**Latch cũng là cạnh happens-before**: kết quả worker ghi trước `countDown` thấy được sau khi `await` trả về.",
-          why: "Java bảo đảm điều này cho `CountDownLatch` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html). Với `CyclicBarrier`, việc trước `await` thấy được trong `action` và sau khi `await` trả về (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Xem Memory Model & Happens-before.",
+          why: "Java bảo đảm điều này cho `CountDownLatch` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html). Barrier có bảo đảm tương tự (bước 3 ở trên); xem Memory Model & Happens-before.",
         },
         {
           t: "**Chọn một thread làm việc dọn dẹp** bằng giá trị trả về của `await` hay `wait()`.",

@@ -16,6 +16,11 @@ BK.topic({
   },
   diagrams: [
     {
+      src: "content/svg/net-http-versions-hol.svg",
+      caption: "Một gói mất chỉ chặn kết nối chứa nó ở HTTP/1.1, chặn mọi stream trên kết nối TCP ở HTTP/2, và chỉ chặn stream chứa nó ở HTTP/3.",
+      source: "https://www.rfc-editor.org/rfc/rfc9114#section-2",
+    },
+    {
       src: "content/svg/net-url-to-page-rtt.svg",
       caption: "RTT trước byte HTML đầu: TCP + TLS 1.3 cần 3, TLS 1.2 cần 4, QUIC cần 2, QUIC 0-RTT cần 1.",
       source: "https://www.rfc-editor.org/rfc/rfc9000",

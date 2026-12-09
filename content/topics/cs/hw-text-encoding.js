@@ -42,10 +42,6 @@ BK.topic({
       why: "Cắt chuỗi theo code point có thể tách đôi một emoji hoặc bỏ mất dấu.",
     },
     "Độ dài tuỳ ngôn ngữ: Python `len` đếm code point; JavaScript `length` đếm **UTF-16 code unit**, emoji ra 2 (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).",
-    {
-      t: "**Mojibake**: byte UTF-8 bị đọc bằng encoding khác (cp1252, latin-1), mỗi byte thành một ký tự lạ.",
-      why: "Byte không mang theo tên encoding. Bên đọc đoán sai thì dữ liệu vẫn \"đọc được\" nhưng sai, không báo lỗi.",
-    },
     "PostgreSQL `varchar(n)` giới hạn **n ký tự, không phải byte** (https://www.postgresql.org/docs/current/datatype-character.html).",
     {
       t: "MySQL `utf8` là alias của **utf8mb3**, tối đa 3 byte, không lưu được emoji. Dùng **utf8mb4** (https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html).",

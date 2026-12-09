@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Khối lớn** hơn `MMAP_THRESHOLD` (mặc định 128 kB) lấy bằng `mmap` riêng; `free` là `munmap`.",
-          why: "Khối riêng không xen với object khác, nên trả thẳng về OS được. Ngưỡng này động: free một khối mmap lớn hơn ngưỡng thì ngưỡng nâng lên (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
+          why: "Khối riêng không xen với object khác, nên trả thẳng về OS được. Ngưỡng này tự nâng lên, xem bảng ngay dưới (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
         },
         {
           t: "**`free(200 B)`** chỉ đưa chunk về free list của arena; RSS không đổi.",
@@ -57,10 +57,7 @@ BK.topic({
       table: {
         head: ["Cỡ khối", "glibc lấy từ", "Khi `free()`"],
         rows: [
-          {
-            cells: ["Không vượt `MMAP_THRESHOLD`", "Heap chính hoặc arena của thread.", "Về free list của allocator, RSS thường giữ nguyên."],
-            why: "`free()` chỉ dùng `sbrk` trả phần trống liền ở đỉnh heap khi phần này đạt `M_TRIM_THRESHOLD` (mặc định 128 KiB) (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
-          },
+          ["Không vượt `MMAP_THRESHOLD`", "Heap chính hoặc arena của thread.", "Về free list của allocator, RSS thường giữ nguyên."],
           {
             cells: ["Lớn hơn `MMAP_THRESHOLD` (mặc định 128 kB)", "Một `mmap` riêng cho từng khối.", "`munmap`, trả thẳng về OS."],
             why: "Ngưỡng này động: free một khối mmap lớn hơn ngưỡng thì ngưỡng nâng lên bằng cỡ khối đó. Trần là 4×1024×1024×`sizeof(long)` trên 64-bit (https://man7.org/linux/man-pages/man3/mallopt.3.html).",

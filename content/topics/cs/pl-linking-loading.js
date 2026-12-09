@@ -35,7 +35,7 @@ BK.topic({
   points: [
     {
       t: "**Shared object** (`.so`, `.dll` trên Windows) nạp lúc khởi động, hoặc sau đó bằng `dlopen()`.",
-      why: "Trên Linux, dynamic linker `ld-linux.so` làm việc nạp. Nạp lúc chạy cho phép nhiều process dùng chung một bản mã thư viện trong RAM (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
+      why: "Trên Linux, dynamic linker `ld-linux.so` nạp thư viện lúc khởi động; `dlopen()` cho chương trình đã chạy tự nạp thêm thư viện khi cần (https://www.cs.cmu.edu/~213/lectures/07-linking.pdf).",
     },
     {
       t: "**ABI** (Application Binary Interface): giao diện nhị phân của mã biên dịch. Tag ABI của wheel cho biết extension cần ABI Python nào (https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/).",

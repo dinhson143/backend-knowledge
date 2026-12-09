@@ -54,7 +54,7 @@ BK.topic({
       points: [
         {
           t: "**App ở subnet private gửi gói** ra một API ngoài.",
-          why: "Dải `10.0.0.0/8` là private, không được định tuyến qua Internet, nên phải qua gateway trung gian như NAT (https://www.rfc-editor.org/rfc/rfc1918).",
+          why: "Source là `10.0.1.5`, thuộc dải private `10.0.0.0/8` của RFC 1918, nên gói không tự ra Internet được (https://www.rfc-editor.org/rfc/rfc1918).",
         },
         {
           t: "**NAT tạo binding** từ gói outbound đầu tiên và đổi source thành IP public cùng port được cấp.",

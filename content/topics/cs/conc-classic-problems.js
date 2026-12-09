@@ -47,14 +47,13 @@ BK.topic({
     ],
   },
   points: [
-    "**`notify` khi mọi thread chờ tương đương; `notify_all`** khi chỉ một số phù hợp (đúng lượt, đúng loại).",
     {
       t: "**Không dùng `sleep` để sắp thứ tự.** Nó chỉ thu nhỏ khe race, không đóng.",
       why: "Thứ tự chỉ được bảo đảm bởi happens-before (lock, condition, event, queue), xem Memory Model & Happens-before.",
     },
     {
       t: "**`task_done()` + `join()` để chờ xử lý xong.** Mỗi `get()` cần một `task_done()`, đặt trong `finally`.",
-      why: "Quên `task_done` thì `join()` chờ mãi; gọi thừa thì ném `ValueError`.",
+      why: "Quên `task_done` thì `join()` chờ mãi; gọi thừa thì ném `ValueError` (https://docs.python.org/3/library/queue.html). Dừng bằng `close()` hay `Queue.shutdown()` thay cho sentinel: xem Producer–Consumer.",
     },
     {
       t: "**Bài LLD thread-safe cùng khuôn**: LRU cache, rate limiter theo user, job scheduler. Một lock quanh mọi method public trước, nghẽn thì lock striping.",
@@ -76,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Lấy lock** của condition trước khi đọc hay sửa state.",
-          why: "Python ném `RuntimeError` khi gọi `wait` hay `notify` mà chưa giữ lock (https://docs.python.org/3/library/threading.html). Một lock cho cả state là cách đúng trước, tối ưu sau.",
+          why: "Một lock cho cả state là cách đúng trước, tối ưu sau. Gọi `wait` hay `notify` khi chưa giữ lock là lỗi: xem Semaphore & Condition Variable.",
         },
         {
           t: "**Chờ trong `while`**, hoặc `wait_for(predicate)`, tới khi tới lượt mình.",
@@ -84,11 +83,11 @@ BK.topic({
         },
         {
           t: "**Đổi state** khi còn giữ lock, ví dụ chuyển `turn` sang thread kế.",
-          why: "Đổi ngoài lock thì thread khác có thể đọc state cũ ngay trước khi ngủ, rồi ngủ mãi. Đây là lỗi mất tín hiệu kinh điển.",
+          why: "Đổi ngoài lock là lỗi mất tín hiệu kinh điển: thread kia đọc state cũ ngay trước khi ngủ rồi ngủ mãi.",
         },
         {
           t: "**`notify_all()`** rồi nhả lock khi thoát `with`.",
-          why: "`notify` không nhả lock; thread thức chỉ chạy khi bên báo thoát `with` (https://docs.python.org/3/library/threading.html). Chỉ một thread đúng lượt, nên `notify` một người có thể đánh thức nhầm và cả nhóm treo.",
+          why: "Chỉ một thread đúng lượt, nên `notify` một người có thể đánh thức nhầm và cả nhóm treo. Khi nào `notify` là đủ: xem Semaphore & Condition Variable.",
         },
       ],
     },

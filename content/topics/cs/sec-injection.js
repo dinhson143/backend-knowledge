@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**App trả dữ liệu đã parse** về response, nên file lộ ra ngoài.",
-          why: "Chặn ở bước 2: tắt DTD; Python dùng `defusedxml` cho XML không tin cậy. Cần DTD thì tắt resolve entity ngoài và giới hạn mở rộng entity.",
+          why: "Chặn ở bước 2: parser không xử lý DTD thì không có entity ngoài nào để thay vào.",
         },
       ],
     },
@@ -96,7 +96,7 @@ BK.topic({
       points: [
         {
           t: "**XXE gây ba hậu quả**: lộ file local, SSRF, cạn tài nguyên.",
-          why: "OWASP: XXE có thể làm lộ file local, gây SSRF hoặc làm cạn tài nguyên (https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html). Suy ra từ tên gọi: parser tự nạp nội dung entity ngoài trỏ tới, nên đích là file hay URL nội bộ đều bị đọc. SSRF ở tầng hạ tầng: xem SSRF: egress proxy và metadata.",
+          why: "OWASP: XXE có thể làm lộ file local, gây SSRF hoặc làm cạn tài nguyên (https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html). SSRF ở tầng hạ tầng: xem SSRF: egress proxy và metadata.",
         },
         {
           t: "**Chặn entity ngoài chưa đủ** — entity lồng nhau (billion laughs) vẫn làm nổ bộ nhớ.",

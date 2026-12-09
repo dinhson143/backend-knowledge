@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Pool chạy việc** trên thread hoặc process khác; loop không bị giữ.",
-          why: "Một hàm CPU mất 1 giây trên loop làm mọi Task và I/O khác trễ 1 giây (https://docs.python.org/3/library/asyncio-dev.html). Pool có giới hạn cỡ, nên việc vài giây trở lên nên ra job queue riêng.",
+          why: "Pool có giới hạn cỡ và dùng chung, nên việc vài giây trở lên nên ra job queue riêng thay vì chiếm chỗ của request khác.",
         },
         {
           t: "**Handler `await` Future** và nhường loop; request khác chạy ngay.",

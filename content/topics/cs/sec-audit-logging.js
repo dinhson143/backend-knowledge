@@ -44,10 +44,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Mỗi bản ghi đủ năm phần**: thời điểm, nơi phát sinh, chủ thể, hành động và đối tượng, kết quả; kèm id tương quan.",
-      why: "OWASP mô tả cấu trúc when, where, who, what và một interaction id để nối các sự kiện liên quan (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Id tương quan nối với trace id ở topic observability.",
-    },
-    {
       t: "**Không ghi nguyên văn**: mật khẩu, session id, access token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm.",
       why: "OWASP dặn bỏ, che, băm hoặc mã hoá các giá trị này trước khi ghi, giả danh hoá dữ liệu cá nhân và xoá tham số nhạy cảm trong URL (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
     },
@@ -67,11 +63,11 @@ BK.topic({
       points: [
         {
           t: "**Ghi bản ghi có cấu trúc**: khi nào, ai, làm gì lên cái gì, kết quả, trace id.",
-          why: "Thiếu một phần thì không dựng lại được hành động khi điều tra. Bỏ hoặc che mật khẩu, token, session id trước khi ghi (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
+          why: "OWASP mô tả cấu trúc when, where, who, what cộng một interaction id để nối các sự kiện liên quan (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Thiếu một phần thì không dựng lại được hành động khi điều tra. Id tương quan nối với trace id: xem Observability: log, metric, trace.",
         },
         {
           t: "**Nối chuỗi**: bản ghi giữ hash của bản ghi trước trong `prev`.",
-          why: "Sửa một bản ghi làm hash của nó đổi, nên `prev` của bản sau không còn khớp. JSON có cấu trúc cũng chặn chèn dòng giả bằng CR, LF.",
+          why: "Sửa một bản ghi làm hash của nó đổi, nên `prev` của bản sau không còn khớp.",
         },
         {
           t: "**Gửi ngay sang kho ghi một chiều**; tài khoản ghi chỉ được thêm.",

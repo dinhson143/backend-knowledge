@@ -43,7 +43,7 @@ BK.topic({
   sections: [
     {
       title: "Cấp chứng chỉ bằng ACME",
-      intro: "ACME (RFC 8555) là giao thức Let's Encrypt và nhiều CA dùng để cấp tự động. Client đi năm bước, rồi lặp lại khi gần hết hạn.",
+      intro: "ACME (RFC 8555) là giao thức Let's Encrypt và nhiều CA dùng để cấp tự động. Năm bước đầu lấy chứng chỉ; bước sáu lặp lại khi gần hết hạn.",
       flow: true,
       points: [
         {

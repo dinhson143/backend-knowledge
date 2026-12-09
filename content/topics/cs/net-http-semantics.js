@@ -52,10 +52,6 @@ BK.topic({
     },
     "**409** xung đột với trạng thái hiện tại (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409). **429** gửi quá nhiều, có thể kèm `Retry-After` (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429).",
     {
-      t: "**ETag + `If-Match`** chống lost update: chỉ ghi khi bản trên server chưa đổi, sai thì **412** (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1).",
-      why: "Hai người cùng sửa từ một bản thì người ghi sau đè mất thay đổi của người trước. ETag là optimistic locking qua HTTP.",
-    },
-    {
       t: "**`If-None-Match`** cho conditional GET: ETag khớp thì trả **304** không có body. ETag yếu có tiền tố `W/` (https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3).",
       why: "Client tiết kiệm băng thông, server vẫn kiểm tra được bản mới nhất.",
     },

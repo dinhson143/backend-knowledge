@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Zombie** hiện `Z` hoặc `<defunct>` và không `kill` được vì đã chết.",
-          why: "Chỉ cha `wait()` hoặc cha chết (init dọn) mới xoá được. Zombie tích luỹ tới `pid_max` hay `RLIMIT_NPROC` thì `fork()` trả `EAGAIN`.",
+          why: "Zombie tích luỹ tới `pid_max` hay `RLIMIT_NPROC` thì `fork()` trả `EAGAIN`.",
         },
         {
           t: "**Orphan** là con mà cha đã chết; init hoặc subreaper nhận nuôi và dọn.",
@@ -72,8 +72,8 @@ BK.topic({
           why: "Nhiều con chết gần nhau chỉ sinh một `SIGCHLD`, nên một lần `waitpid` bỏ sót zombie. Cách khác là đặt `SIGCHLD` thành `SIG_IGN`, nhưng khi đó không đọc được exit code.",
         },
         {
-          t: "**`fork` trong process nhiều thread**: con chỉ có thread đã gọi `fork`.",
-          why: "Con vẫn chép cả trạng thái mutex. Thread khác đang giữ lock của `malloc` lúc fork thì con treo vĩnh viễn ở lần `malloc` đầu.",
+          t: "**`fork` trong process nhiều thread**: con chỉ có thread đã gọi `fork`, nên chỉ nên `exec` ngay.",
+          why: "Con vẫn chép cả trạng thái mutex. Thread khác đang giữ lock của `malloc` lúc fork thì con treo vĩnh viễn ở lần `malloc` đầu (https://man7.org/linux/man-pages/man2/fork.2.html).",
         },
       ],
     },

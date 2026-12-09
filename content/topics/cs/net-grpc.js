@@ -35,10 +35,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Deadline** là thời hạn tuyệt đối của cả RPC; hết hạn client nhận `DEADLINE_EXCEEDED`.",
-      why: "Server tự huỷ call và call có trạng thái `CANCELLED`, nhưng việc server đã tách ra vẫn phải tự kiểm tra cancellation để dừng (https://grpc.io/docs/guides/deadlines/).",
-    },
-    {
       t: "**`UNAVAILABLE`** retry với backoff; **`FAILED_PRECONDITION`** và **`INVALID_ARGUMENT`** không retry khi chưa sửa gì.",
       why: "`INVALID_ARGUMENT` do chính input, không phụ thuộc trạng thái hệ thống. `FAILED_PRECONDITION` do trạng thái hiện tại, nên sửa trạng thái rồi mới gọi lại. `UNAVAILABLE` thường tạm thời, nhưng retry thao tác không idempotent vẫn có thể không an toàn (https://grpc.io/docs/guides/status-codes/).",
     },
@@ -62,7 +58,7 @@ BK.topic({
       points: [
         {
           t: "**A đặt deadline** cho cả RPC, ví dụ 300 ms.",
-          why: "gRPC không có deadline mặc định; thiếu nó thì service chậm giữ mọi caller chờ vô hạn (https://grpc.io/docs/guides/deadlines/).",
+          why: "Deadline là thời hạn tuyệt đối của cả RPC; hết hạn thì client nhận `DEADLINE_EXCEEDED` (https://grpc.io/docs/guides/deadlines/).",
         },
         {
           t: "**B lan truyền deadline** khi gọi C, gửi thời gian còn lại 200 ms.",
@@ -74,7 +70,7 @@ BK.topic({
         },
         {
           t: "**Call ở B và C thành `CANCELLED`**; code phải tự kiểm cancellation.",
-          why: "gRPC huỷ call, nhưng việc server đã tách ra chạy riêng vẫn chạy tiếp nếu không kiểm. Không dừng thì C tốn tài nguyên cho kết quả không ai nhận.",
+          why: "gRPC huỷ call, nhưng việc server đã tách ra chạy riêng vẫn chạy tiếp nếu không kiểm (https://grpc.io/docs/guides/deadlines/). Không dừng thì C tốn tài nguyên cho kết quả không ai nhận.",
         },
       ],
     },

@@ -125,7 +125,6 @@ BK.topic({
   ],
   tips: [
     "Được hỏi SSO doanh nghiệp: vẽ SP, IdP, trình duyệt, rồi kể các điều kiện ACS phải kiểm.",
-    "Nói SAML thì nhắc chữ ký XML là chỗ hay vỡ nhất và bạn dùng thư viện, không tự parse.",
   ],
   cards: [
     ["Assertion SAML đi từ IdP tới SP bằng đường nào?", "Qua trình duyệt: IdP trả form HTML tự submit, POST Response có ký tới URL ACS của SP."],

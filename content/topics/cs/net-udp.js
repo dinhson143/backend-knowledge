@@ -137,7 +137,7 @@ BK.topic({
   tips: [
     {
       t: "Chọn UDP khi dữ liệu trễ là vô dụng hoặc cần tự quyết cách gửi lại; còn lại dùng TCP hoặc QUIC.",
-      why: "RFC 8085 khuyên dùng transport chuẩn có sẵn reliability và congestion control trước khi tự làm trên UDP (https://www.rfc-editor.org/rfc/rfc8085#section-3.3). Vì sao HTTP/3 chọn UDP: xem HTTP/1.1, HTTP/2, HTTP/3.",
+      why: "Vì sao HTTP/3 vẫn chọn UDP: xem HTTP/1.1, HTTP/2, HTTP/3.",
     },
   ],
   cards: [

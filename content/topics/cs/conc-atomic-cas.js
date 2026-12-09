@@ -40,16 +40,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Vòng CAS**: đọc, tính, CAS; thất bại thì đọc lại và tính lại.",
-      why: "Hàm tính có thể chạy nhiều lần, nên không được gửi email hay làm gì không lặp lại được.",
-    },
-    {
       t: "**Lock-free không luôn nhanh hơn.** Contention thấp thì CAS rẻ hơn lock; cao thì CAS thất bại liên tục, các core giành cache line.",
       why: "`LongAdder` chia counter nhiều ô, throughput cao hơn khi contention cao, đổi lại tốn bộ nhớ (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html).",
     },
     {
       t: "Lock-free: luôn có **ít nhất một** thread tiến triển. Wait-free: **mọi** thread xong trong số bước hữu hạn.",
-      why: "Lock-free chịu được thread bị dừng giữa chừng. Thread giữ lock bị dời khỏi CPU thì mọi thread khác chờ.",
+      why: "Lock-free chịu được thread bị dừng giữa chừng; còn thread giữ lock bị dời khỏi CPU thì mọi thread khác chờ.",
     },
     {
       t: "**ABA**: giá trị đổi A → B → A giữa lúc đọc và CAS mà CAS vẫn thành công.",

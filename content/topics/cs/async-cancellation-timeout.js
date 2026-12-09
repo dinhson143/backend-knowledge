@@ -72,7 +72,7 @@ BK.topic({
       points: [
         {
           t: "**Request vào** mang mốc deadline, ví dụ bây giờ cộng 2 giây.",
-          why: "Deadline là mốc thời gian nên truyền qua nhiều lớp mà không cộng dồn. gRPC mặc định không đặt deadline, nên client có thể chờ mãi (https://grpc.io/docs/guides/deadlines/).",
+          why: "Deadline là mốc thời gian nên truyền qua nhiều lớp mà không cộng dồn, khác timeout mỗi lớp tự đếm lại từ đầu.",
         },
         {
           t: "**Mỗi lời gọi con** nhận context chứa deadline đó; lớp nào cũng tiêu một phần.",
@@ -80,11 +80,11 @@ BK.topic({
         },
         {
           t: "**Lớp sau dùng phần còn lại**: A tiêu 300 ms thì B chỉ còn 1,7 giây.",
-          why: "`WithDeadline` lấy mốc sớm hơn giữa cha và con (https://pkg.go.dev/context). gRPC gửi thời gian còn lại thay vì mốc tuyệt đối để tránh lệch đồng hồ giữa máy (https://grpc.io/docs/guides/deadlines/).",
+          why: "`WithDeadline` lấy mốc sớm hơn giữa cha và con (https://pkg.go.dev/context), nên lớp trong không bao giờ chờ lâu hơn lớp ngoài.",
         },
         {
           t: "**Hết hạn hoặc client ngắt**: huỷ đi xuống cả cây, query DB dừng.",
-          why: "Huỷ cha là huỷ mọi context con. Không có bước này thì gateway trả 504 mà query vẫn chạy, và mỗi lần thử lại sinh thêm một cây việc ma.",
+          why: "Huỷ cha là huỷ mọi context con, nên query DB nhận tín hiệu qua `ctx` mà không cần ai gọi riêng.",
         },
       ],
     },
