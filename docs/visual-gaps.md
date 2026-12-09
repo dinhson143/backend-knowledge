@@ -60,5 +60,4 @@ Gắn thêm topic vào sim có sẵn: `replica-lag` (follower-reads), `hash-ring
 `pmtud-blackhole`, `request-smuggling`, `quic-migration`, `grpc-deadline`, `git-rebase-lease`, `atm-withdraw`, `scheduler-condvar`,
 `async-logger`, `locker-expiry`, `ws-broadcast`, `process-pool-pickle`.
 
-Còn mở: code mẫu của `py-websocket-sse` gửi cho từng peer mà không bắt lỗi (sim `ws-broadcast` dùng đúng chỗ này làm nhánh lỗi);
-code mẫu của `lld-logging-service` gọi `q.put` khi đang giữ lock (nghi chặn `close()` khi `block=True` và queue đầy, chưa chạy thử).
+Đã sửa ở p21: code mẫu `py-websocket-sse` bọc `send` từng peer trong `try`; `lld-logging-service` không chờ queue khi giữ lock (đã chạy thử).
