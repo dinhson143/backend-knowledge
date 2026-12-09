@@ -419,6 +419,19 @@ Object.values(problems).forEach((p) => {
   (p.deep || []).forEach((d, i) => d.why && ["bad", "good", "great"].forEach((k) => maxS(p.id, `deep[${i}].why.${k}`, d.why[k], 3)));
 });
 
+// ── Trỏ chéo và nguồn (rv19): "xem `id`" phải dùng tiêu đề bài; "Vì sao" không mở đầu bằng "Nguồn: URL." ──
+{
+  const ids = new Set([...BK.topics, ...BK.problems].map((x) => x.id));
+  const scan = (id, path, v) => {
+    if (typeof v === "string") {
+      for (const m of v.matchAll(/[Xx]em `([a-z0-9-]+)`/g)) if (ids.has(m[1])) E(id, path, `"xem \`${m[1]}\`": dùng tiêu đề bài thay id`);
+      if (/\.why$/.test(path) && /^Nguồn:\s*https?:\/\/\S+\.\s+\S/.test(v)) E(id, path, '"Vì sao" mở đầu bằng "Nguồn: URL."; đặt URL trong ngoặc cuối câu mang claim');
+    } else if (Array.isArray(v)) v.forEach((x, i) => scan(id, `${path}[${i}]`, x));
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "code") scan(id, path ? `${path}.${k}` : k, x);
+  };
+  [...BK.topics, ...BK.problems, ...BK.sims].forEach((x) => scan(x.id, "", x));
+}
+
 // ── Hình (D3020): topic trong lộ trình phải có diagrams hoặc một sim trỏ tới, trừ topic ghi lý do trong scripts/visual-none.mjs ──
 {
   const simTopics = new Set(BK.sims.flatMap((s) => s.topics));
