@@ -22,7 +22,7 @@ BK.topic({
     },
   ],
   table: {
-    head: ["Cách chia","Ví dụ với tích hợp thanh toán", "Dùng khi"],
+    head: ["Cách chia", "Ví dụ với tích hợp thanh toán", "Dùng khi"],
     rows: [
       {
         cells: ["Theo bước của luồng", "Lát 1 tạo payment; lát 2 nhận webhook; lát 3 hoàn tiền.", "Tính năng là một chuỗi bước người dùng đi qua."],
