@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request metric đi qua semantic layer: định nghĩa metric bằng YAML trong Git; dashboard, notebook và API hỏi metric theo tên kèm chiều group by; semantic layer chọn đường join qua entity và chặn fan-out; sinh SQL đẩy xuống warehouse; dùng result cache hoặc bảng cache dbt_sl_cache; mọi client nhận cùng một con số</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Client hỏi metric theo tên. Công thức chỉ nằm một chỗ, nên mọi client nhận cùng một con số.</text>
+
+  <!-- Client -->
+  <rect class="grp" x="16" y="40" width="170" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">Client</text>
+  <rect class="app" x="28" y="72" width="146" height="54" rx="8"/>
+  <text class="hc" x="101" y="94">Dashboard BI</text>
+  <text class="sc" x="101" y="112">JDBC API</text>
+  <rect class="app" x="28" y="138" width="146" height="54" rx="8"/>
+  <text class="hc" x="101" y="160">Notebook</text>
+  <text class="sc" x="101" y="178">Python SDK</text>
+  <rect class="app" x="28" y="204" width="146" height="54" rx="8"/>
+  <text class="hc" x="101" y="226">App, AI agent</text>
+  <text class="sc" x="101" y="244">GraphQL API · MCP</text>
+  <rect class="box" x="28" y="272" width="146" height="56" rx="8"/>
+  <text class="code" x="101" y="294">revenue</text>
+  <text class="code" x="101" y="312">by month, country</text>
+
+  <!-- Semantic layer -->
+  <rect class="grp" x="226" y="40" width="300" height="300" rx="12"/>
+  <text class="hl" x="238" y="60">Semantic layer (dbt + MetricFlow)</text>
+  <rect class="ext" x="240" y="72" width="272" height="64" rx="8"/>
+  <text class="hc" x="376" y="94">Định nghĩa metric (YAML)</text>
+  <text class="sc" x="376" y="113">entity · dimension · metric</text>
+  <text class="sc" x="376" y="129">review qua Git, deploy bằng dbt job</text>
+  <rect class="srv" x="240" y="160" width="272" height="64" rx="8"/>
+  <text class="hc" x="376" y="182">Chọn đường join</text>
+  <text class="sc" x="376" y="201">foreign → primary: left join</text>
+  <text class="sc" x="376" y="217">tối đa hai bước nhảy</text>
+  <rect class="bad" x="240" y="234" width="224" height="26" rx="8"/>
+  <text class="lr" x="352" y="252">primary → foreign: fan-out, bị cấm</text>
+  <rect class="srv" x="240" y="270" width="272" height="58" rx="8"/>
+  <text class="hc" x="376" y="292">Sinh SQL</text>
+  <text class="sc" x="376" y="311">cùng request → cùng câu SQL</text>
+
+  <!-- Warehouse -->
+  <rect class="grp" x="566" y="40" width="178" height="300" rx="12"/>
+  <text class="hl" x="578" y="60">Warehouse</text>
+  <rect class="box" x="578" y="72" width="154" height="54" rx="8"/>
+  <text class="code" x="655" y="94">orders</text>
+  <text class="sc" x="655" y="112">order_id · customer_id</text>
+  <rect class="box" x="578" y="138" width="154" height="54" rx="8"/>
+  <text class="code" x="655" y="160">customers</text>
+  <text class="sc" x="655" y="178">customer_id · country</text>
+  <rect class="ext" x="578" y="204" width="154" height="54" rx="8"/>
+  <text class="hc" x="655" y="226">Result cache</text>
+  <text class="sc" x="655" y="244">của warehouse</text>
+  <rect class="ext" x="578" y="272" width="154" height="56" rx="8"/>
+  <text class="code" x="655" y="294">dbt_sl_cache</text>
+  <text class="sc" x="655" y="312">từ saved query</text>
+
+  <!-- 1: định nghĩa metric -->
+  <circle class="n" cx="226" cy="104" r="9"/><text class="nt" x="226" y="108">1</text>
+  <!-- 2: client → semantic layer -->
+  <path class="ln" d="M174,300 L196,300 L196,190 L238,190" marker-end="url(#a)"/>
+  <circle class="n" cx="207" cy="300" r="9"/><text class="nt" x="207" y="304">2</text>
+  <!-- definition feeds join planner -->
+  <path class="ln dash" d="M376,136 L376,158" marker-end="url(#a)"/>
+  <!-- 3: join planner -->
+  <circle class="n" cx="526" cy="176" r="9"/><text class="nt" x="526" y="180">3</text>
+  <!-- planner → SQL -->
+  <path class="ln" d="M488,224 L488,268" marker-end="url(#a)"/>
+  <!-- 4: SQL → warehouse tables -->
+  <path class="ln" d="M512,286 L548,286 L548,99 L576,99" marker-end="url(#a)"/>
+  <path class="ln" d="M548,165 L576,165" marker-end="url(#a)"/>
+  <circle class="n" cx="548" cy="132" r="9"/><text class="nt" x="548" y="136">4</text>
+  <!-- 5: cache -->
+  <path class="ln dash" d="M548,231 L576,231" marker-end="url(#a)"/>
+  <path class="ln dash" d="M548,300 L576,300" marker-end="url(#a)"/>
+  <circle class="n" cx="562" cy="266" r="9"/><text class="nt" x="562" y="270">5</text>
+  <!-- 6: results back to all clients -->
+  <path class="lng" d="M655,340 L655,362 L101,362 L101,342" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="362" r="9"/><text class="nt" x="380" y="366">6</text>
+  <text class="sc" x="520" y="378">cùng con số cho mọi client</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="396" x2="740" y2="396" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">1</text>
+  <text class="lg" x="42" y="422">Khai báo entity, dimension, metric bằng YAML trong Git.</text>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">2</text>
+  <text class="lg" x="42" y="448">Client gửi tên metric, chiều group by, filter; không gửi SQL.</text>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">3</text>
+  <text class="lg" x="42" y="474">Engine nối bảng qua entity, từ chối join nhân dòng.</text>
+  <circle class="n" cx="400" cy="418" r="8"/><text class="nt" x="400" y="422">4</text>
+  <text class="lg" x="414" y="422">SQL sinh ra chạy trên warehouse (query pushdown).</text>
+  <circle class="n" cx="400" cy="444" r="8"/><text class="nt" x="400" y="448">5</text>
+  <text class="lg" x="414" y="448">Request trùng dùng cache; cache tự huỷ khi có dữ liệu mới.</text>
+  <circle class="n" cx="400" cy="470" r="8"/><text class="nt" x="400" y="474">6</text>
+  <text class="lg" x="414" y="474">Mọi client nhận cùng một con số.</text>
+  <text class="sc" x="380" y="504">Semantic layer không giữ dữ liệu: nó giữ định nghĩa và sinh SQL.</text>
+</svg>

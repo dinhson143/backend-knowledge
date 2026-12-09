@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chẩn đoán database từ ngoài vào trong: latency lời gọi DB ở app, hàng chờ connection ở pool, session chờ gì trong pg_stat_activity, ai giữ lock qua pg_blocking_pids, query tốn nhất trong pg_stat_statements, rồi checkpoint, WAL và replica lag</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .sl { font-size: 11.5px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Page theo cái client thấy; đi từ ngoài vào trong để tìm tài nguyên gây chậm.</text>
+
+  <!-- App -->
+  <rect class="app" x="16" y="48" width="140" height="132" rx="10"/>
+  <text class="hc" x="86" y="74">App</text>
+  <text class="sc" x="86" y="98">latency, lỗi</text>
+  <text class="sc" x="86" y="116">mỗi lời gọi DB</text>
+  <text class="sc" x="86" y="140">số query / endpoint</text>
+  <text class="sc" x="86" y="158">span trong trace</text>
+
+  <!-- Pool -->
+  <rect class="ext" x="184" y="48" width="140" height="132" rx="10"/>
+  <text class="hc" x="254" y="74">Pool / proxy</text>
+  <text class="sc" x="254" y="98">đang dùng / giới hạn</text>
+  <text class="sc" x="254" y="116">client đang chờ</text>
+  <text class="sc" x="254" y="140">lỗi từ chối,</text>
+  <text class="sc" x="254" y="158">timeout lấy connection</text>
+
+  <!-- Ba câu hỏi -->
+  <rect class="grp" x="16" y="204" width="308" height="180" rx="12"/>
+  <text class="hl" x="30" y="226">Ba câu hỏi, ba loại hậu quả</text>
+  <rect class="box" x="28" y="238" width="284" height="40" rx="7"/>
+  <text class="sl" x="40" y="255">Dữ liệu an toàn? replication chạy,</text>
+  <text class="sl" x="40" y="270">slot giữ đủ WAL, backup gần nhất ổn</text>
+  <rect class="box" x="28" y="286" width="284" height="40" rx="7"/>
+  <text class="sl" x="40" y="303">DB còn sống? đọc thử mỗi shard,</text>
+  <text class="sl" x="40" y="318">còn đĩa, còn connection</text>
+  <rect class="box" x="28" y="334" width="284" height="40" rx="7"/>
+  <text class="sl" x="40" y="351">Client có đau? latency, lỗi, thời gian</text>
+  <text class="sl" x="40" y="366">chờ connection: tín hiệu để page</text>
+
+  <!-- Primary -->
+  <rect class="grp" x="352" y="40" width="240" height="344" rx="12"/>
+  <text class="hl" x="366" y="60">PostgreSQL primary</text>
+  <rect class="srv" x="364" y="70" width="216" height="64" rx="8"/>
+  <text class="c" x="472" y="92">Session: pg_stat_activity</text>
+  <text class="sc" x="472" y="110">state: active, idle in transaction</text>
+  <text class="sc" x="472" y="126">wait_event_type: Lock, IO, Client</text>
+  <rect class="srv" x="364" y="146" width="216" height="64" rx="8"/>
+  <text class="c" x="472" y="168">Lock: pg_blocking_pids</text>
+  <text class="sc" x="472" y="186">lần theo PID tới gốc chặn</text>
+  <text class="sc" x="472" y="202">deadlocks, log_lock_waits</text>
+  <rect class="srv" x="364" y="222" width="216" height="64" rx="8"/>
+  <text class="c" x="472" y="244">Query: pg_stat_statements</text>
+  <text class="sc" x="472" y="262">xếp theo total_exec_time</text>
+  <text class="sc" x="472" y="278">calls × thời gian mỗi lần</text>
+  <rect class="srv" x="364" y="298" width="216" height="74" rx="8"/>
+  <text class="c" x="472" y="320">Ghi đĩa: WAL, checkpoint</text>
+  <text class="sc" x="472" y="338">pg_stat_checkpointer</text>
+  <text class="sc" x="472" y="354">num_requested so với num_timed</text>
+
+  <!-- Replica -->
+  <rect class="box" x="616" y="290" width="128" height="94" rx="10"/>
+  <text class="hc" x="680" y="312">Replica</text>
+  <text class="sc" x="680" y="332">replay_lag</text>
+  <text class="sc" x="680" y="350">slot wal_status</text>
+  <text class="sc" x="680" y="368">checksum: drift</text>
+
+  <!-- 1 App -> Pool -->
+  <path class="ln" d="M156,114 L182,114" marker-end="url(#a)"/>
+  <circle class="n" cx="146" cy="58" r="9"/><text class="nt" x="146" y="62">1</text>
+  <!-- 2 Pool -> Session -->
+  <path class="ln" d="M324,102 L362,102" marker-end="url(#a)"/>
+  <circle class="n" cx="314" cy="58" r="9"/><text class="nt" x="314" y="62">2</text>
+  <!-- 3 Session -->
+  <circle class="n" cx="572" cy="78" r="9"/><text class="nt" x="572" y="82">3</text>
+  <path class="ln" d="M472,134 L472,144" marker-end="url(#a)"/>
+  <!-- 4 Lock -->
+  <circle class="n" cx="572" cy="154" r="9"/><text class="nt" x="572" y="158">4</text>
+  <path class="ln" d="M472,210 L472,220" marker-end="url(#a)"/>
+  <!-- 5 Query -->
+  <circle class="n" cx="572" cy="230" r="9"/><text class="nt" x="572" y="234">5</text>
+  <path class="ln" d="M472,286 L472,296" marker-end="url(#a)"/>
+  <!-- 6 WAL -> Replica -->
+  <circle class="n" cx="572" cy="306" r="9"/><text class="nt" x="572" y="310">6</text>
+  <path class="ln" d="M580,340 L614,340" marker-end="url(#a)"/>
+  <text class="sc" x="597" y="332">WAL</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">1</text>
+  <text class="lg" x="42" y="430">Xác nhận ở app: lời gọi DB nào chậm hoặc lỗi.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">2</text>
+  <text class="lg" x="42" y="456">Tầng connection: dùng bao nhiêu, ai chờ, ai bị từ chối.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">3</text>
+  <text class="lg" x="42" y="482">Đếm session theo state và wait_event_type.</text>
+  <circle class="n" cx="388" cy="426" r="8"/><text class="nt" x="388" y="430">4</text>
+  <text class="lg" x="402" y="430">Chờ Lock: tìm session gốc, thường là transaction treo.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">5</text>
+  <text class="lg" x="402" y="456">Query tốn nhất theo tổng thời gian, rồi đọc EXPLAIN.</text>
+  <circle class="n" cx="388" cy="478" r="8"/><text class="nt" x="388" y="482">6</text>
+  <text class="lg" x="402" y="482">Checkpoint dày, WAL dồn, replica trễ làm ghi chậm.</text>
+  <text class="sc" x="380" y="508" style="text-anchor: middle">Tên view theo PostgreSQL; MySQL có Performance Schema và SHOW REPLICA STATUS tương ứng.</text>
+</svg>

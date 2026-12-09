@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Nạp batch view vào kho read-only: job batch chia shard và dựng index, ghi vào thư mục version-42 trên HDFS; mỗi node kéo shard có hãm tốc, kiểm checksum; driver ra lệnh đổi symlink trên mọi node; client đọc bản hiện tại; rollback là trỏ symlink về bản cũ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .old { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="546" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Job dựng file offline; kho phục vụ chỉ tải file và đổi phiên bản, không ghi từng dòng.</text>
+
+  <!-- Cụm batch -->
+  <rect class="grp" x="16" y="40" width="184" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Cụm batch</text>
+  <rect class="app" x="28" y="76" width="160" height="84" rx="8"/>
+  <text class="hc" x="108" y="100">Job batch</text>
+  <text class="sc" x="108" y="120">Spark · MapReduce</text>
+  <text class="sc" x="108" y="138">1 reducer = 1 shard</text>
+  <text class="sc" x="108" y="154">sắp key, dựng index</text>
+  <rect class="ext" x="28" y="296" width="160" height="84" rx="8"/>
+  <text class="hc" x="108" y="320">Driver nạp</text>
+  <text class="sc" x="108" y="340">ra lệnh fetch, swap</text>
+  <text class="sc" x="108" y="358">lỗi một node thì</text>
+  <text class="sc" x="108" y="374">đổi ngược cả cụm</text>
+
+  <!-- HDFS / S3 -->
+  <rect class="grp" x="216" y="40" width="180" height="360" rx="12"/>
+  <text class="hl" x="228" y="60">HDFS / S3</text>
+  <rect class="old" x="228" y="76" width="156" height="64" rx="8"/>
+  <text class="hc" x="306" y="100">version-41/</text>
+  <text class="sc" x="306" y="122">bản hôm qua</text>
+  <rect class="srv" x="228" y="164" width="156" height="110" rx="8"/>
+  <text class="hc" x="306" y="188">version-42/</text>
+  <text class="sc" x="306" y="210">shard-0 … shard-3</text>
+  <text class="sc" x="306" y="228">index đã sắp theo key</text>
+  <text class="sc" x="306" y="246">checksum MD5</text>
+
+  <!-- Kho phục vụ -->
+  <rect class="grp" x="412" y="40" width="332" height="360" rx="12"/>
+  <text class="hl" x="424" y="60">Kho phục vụ read-only</text>
+
+  <rect class="box" x="424" y="72" width="200" height="134" rx="8"/>
+  <text class="hc" x="524" y="94">Node A</text>
+  <rect class="old" x="436" y="108" width="84" height="42" rx="6"/>
+  <text class="c" x="478" y="126">v41</text>
+  <text class="sc" x="478" y="142">bản cũ</text>
+  <rect class="srv" x="528" y="108" width="84" height="42" rx="6"/>
+  <text class="c" x="570" y="126">v42</text>
+  <text class="sc" x="570" y="142">bản mới</text>
+  <text class="sc" x="524" y="184">current → v42 (symlink)</text>
+
+  <rect class="box" x="424" y="226" width="200" height="134" rx="8"/>
+  <text class="hc" x="524" y="248">Node B</text>
+  <rect class="old" x="436" y="262" width="84" height="42" rx="6"/>
+  <text class="c" x="478" y="280">v41</text>
+  <text class="sc" x="478" y="296">bản cũ</text>
+  <rect class="srv" x="528" y="262" width="84" height="42" rx="6"/>
+  <text class="c" x="570" y="280">v42</text>
+  <text class="sc" x="570" y="296">bản mới</text>
+  <text class="sc" x="524" y="350">current → v42 (symlink)</text>
+
+  <rect class="app" x="652" y="140" width="84" height="130" rx="8"/>
+  <text class="hc" x="694" y="186">Client</text>
+  <text class="sc" x="694" y="206">get(key)</text>
+  <text class="sc" x="694" y="224">đọc ngẫu nhiên</text>
+
+  <!-- ① Chia shard, dựng index trong job -->
+  <circle class="n" cx="176" cy="90" r="9"/><text class="nt" x="176" y="94">1</text>
+  <!-- ② Job → version-42 -->
+  <path class="ln" d="M188,140 L206,140 L206,220 L226,220" marker-end="url(#a)"/>
+  <circle class="n" cx="206" cy="180" r="9"/><text class="nt" x="206" y="184">2</text>
+  <!-- ③ Node kéo shard về (pull, hãm tốc) -->
+  <path class="ln" d="M384,220 L404,220 L404,168 L422,168" marker-end="url(#a)"/>
+  <path class="ln" d="M404,220 L404,316 L422,316" marker-end="url(#a)"/>
+  <circle class="n" cx="404" cy="246" r="9"/><text class="nt" x="404" y="250">3</text>
+  <!-- ④ Kiểm checksum -->
+  <circle class="n" cx="612" cy="108" r="9"/><text class="nt" x="612" y="112">4</text>
+  <!-- ⑤ Driver ra lệnh đổi symlink trên mọi node -->
+  <path class="ln dash" d="M108,380 L108,420 L524,420 L524,362" marker-end="url(#a)"/>
+  <circle class="n" cx="316" cy="420" r="9"/><text class="nt" x="316" y="424">5</text>
+  <!-- ⑥ Client đọc bản hiện tại -->
+  <path class="ln" d="M650,170 L626,170" marker-end="url(#a)"/>
+  <path class="ln" d="M650,240 L626,240" marker-end="url(#a)"/>
+  <circle class="n" cx="638" cy="205" r="9"/><text class="nt" x="638" y="209">6</text>
+  <!-- ⑦ Rollback: trỏ về v41 -->
+  <path class="ln dash" d="M570,306 Q524,334 480,306" marker-end="url(#a)"/>
+  <circle class="n" cx="524" cy="326" r="9"/><text class="nt" x="524" y="330">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">Job chia shard theo hàm của kho, dựng index đã sắp.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">Ghi shard và MD5 vào thư mục version-42 mới.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">Mỗi node tự kéo shard của mình, có hãm tốc.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">4</text>
+  <text class="lg" x="42" y="530">Node so checksum trước khi nhận bản mới.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">5</text>
+  <text class="lg" x="402" y="470">Driver ra lệnh đổi symlink trên mọi node cùng lúc.</text>
+  <circle class="n" cx="388" cy="486" r="8"/><text class="nt" x="388" y="490">6</text>
+  <text class="lg" x="402" y="490">Client đọc ngẫu nhiên từ phiên bản hiện tại.</text>
+  <circle class="n" cx="388" cy="506" r="8"/><text class="nt" x="388" y="510">7</text>
+  <text class="lg" x="402" y="510">Rollback: trỏ symlink về v41, không chạy lại job.</text>
+</svg>

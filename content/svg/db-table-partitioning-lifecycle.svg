@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bảng events chia RANGE theo tháng của created_at: job tạo sẵn partition tháng sau, INSERT vào bảng cha được định tuyến tới partition khớp, SELECT có điều kiện created_at chỉ quét partition tháng 12 nhờ pruning, tháng 9 hết hạn được DETACH CONCURRENTLY thành bảng thường rồi lưu trữ và DROP</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hot { fill: #e4f5ef; stroke: #14a37f; stroke-width: 2; }
+      .skip { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .old { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một bảng events chia RANGE theo tháng: dòng nằm ở partition, bảng cha chỉ định tuyến.</text>
+
+  <!-- Ứng dụng -->
+  <rect class="grp" x="16" y="44" width="170" height="236" rx="12"/>
+  <text class="hl" x="28" y="64">Ứng dụng</text>
+  <rect class="app" x="28" y="76" width="146" height="76" rx="8"/>
+  <text class="hc" x="101" y="98">INSERT</text>
+  <text class="mono" x="101" y="120">created_at =</text>
+  <text class="mono" x="101" y="136">'2026-12-05'</text>
+  <rect class="app" x="28" y="168" width="146" height="96" rx="8"/>
+  <text class="hc" x="101" y="190">SELECT</text>
+  <text class="mono" x="101" y="212">WHERE created_at</text>
+  <text class="mono" x="101" y="228">&gt;= '2026-12-01'</text>
+  <text class="sc" x="101" y="250">7 ngày gần nhất</text>
+
+  <rect class="app" x="28" y="300" width="146" height="64" rx="8"/>
+  <text class="hc" x="101" y="324">Job định kỳ</text>
+  <text class="sc" x="101" y="344">tạo trước · tách cũ</text>
+
+  <!-- Bảng cha -->
+  <rect class="srv" x="226" y="76" width="164" height="288" rx="8"/>
+  <text class="hc" x="308" y="100">events</text>
+  <text class="sc" x="308" y="118">bảng cha</text>
+  <text class="mono" x="308" y="156">PARTITION BY</text>
+  <text class="mono" x="308" y="172">RANGE (created_at)</text>
+  <text class="sc" x="308" y="206">không tự lưu dòng</text>
+  <text class="sc" x="308" y="224">định tuyến ghi</text>
+  <text class="sc" x="308" y="242">pruning khi đọc</text>
+  <text class="sc" x="308" y="276">PK (id, created_at)</text>
+  <text class="sc" x="308" y="294">phải chứa partition key</text>
+
+  <!-- Partition -->
+  <text class="hl" x="440" y="64">Partition (bảng con)</text>
+  <rect class="old" x="440" y="76" width="150" height="50" rx="8"/>
+  <text class="mono" x="515" y="97">events_2026_09</text>
+  <text class="sc" x="515" y="115">hết hạn 90 ngày</text>
+  <rect class="skip" x="440" y="136" width="150" height="50" rx="8"/>
+  <text class="mono" x="515" y="157">events_2026_10</text>
+  <text class="sc" x="515" y="175">pruning: bỏ qua</text>
+  <rect class="skip" x="440" y="196" width="150" height="50" rx="8"/>
+  <text class="mono" x="515" y="217">events_2026_11</text>
+  <text class="sc" x="515" y="235">pruning: bỏ qua</text>
+  <rect class="hot" x="440" y="256" width="150" height="50" rx="8"/>
+  <text class="mono" x="515" y="277">events_2026_12</text>
+  <text class="sc" x="515" y="295">tháng hiện tại</text>
+  <rect class="box" x="440" y="316" width="150" height="50" rx="8"/>
+  <text class="mono" x="515" y="337">events_2027_01</text>
+  <text class="sc" x="515" y="355">tạo sẵn, còn rỗng</text>
+
+  <!-- Sau khi tách -->
+  <text class="hl" x="608" y="64">Sau khi tách</text>
+  <rect class="old" x="608" y="76" width="140" height="50" rx="8"/>
+  <text class="c" x="678" y="97">Bảng thường</text>
+  <text class="sc" x="678" y="115">không còn trong events</text>
+  <rect class="box" x="608" y="172" width="140" height="64" rx="8"/>
+  <text class="c" x="678" y="194">Dump kho lạnh</text>
+  <text class="mono" x="678" y="214">DROP TABLE</text>
+  <text class="sc" x="678" y="230">không DELETE từng dòng</text>
+
+  <!-- 1 Job tạo partition tháng sau -->
+  <path class="ln" d="M101,364 L101,392 L515,392 L515,368" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="392" r="9"/><text class="nt" x="300" y="396">1</text>
+  <!-- 2 INSERT → bảng cha → partition 12 -->
+  <path class="ln" d="M174,114 L224,114" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="100" r="9"/><text class="nt" x="200" y="104">2</text>
+  <path class="ln" d="M390,268 L438,268" marker-end="url(#a)"/>
+  <!-- 3 SELECT → bảng cha → chỉ partition 12 -->
+  <path class="ln dash" d="M174,216 L224,216" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="202" r="9"/><text class="nt" x="200" y="206">3</text>
+  <path class="ln dash" d="M390,292 L438,292" marker-end="url(#a)"/>
+  <!-- 4 DETACH CONCURRENTLY -->
+  <path class="ln" d="M590,101 L606,101" marker-end="url(#a)"/>
+  <circle class="n" cx="600" cy="140" r="9"/><text class="nt" x="600" y="144">4</text>
+  <!-- 5 Lưu trữ rồi DROP -->
+  <path class="ln" d="M678,126 L678,170" marker-end="url(#a)"/>
+  <circle class="n" cx="694" cy="148" r="9"/><text class="nt" x="694" y="152">5</text>
+
+  <text class="sc" x="315" y="414">nét liền: đường ghi · nét đứt: đường đọc</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="432" x2="740" y2="432" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">1</text>
+  <text class="lg" x="42" y="458">Job tạo partition tháng sau trước khi tháng đó bắt đầu; thiếu partition khớp thì INSERT lỗi.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">2</text>
+  <text class="lg" x="42" y="480">INSERT vào bảng cha; PostgreSQL đặt dòng vào partition có khoảng chứa created_at.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">3</text>
+  <text class="lg" x="42" y="502">SELECT có điều kiện trên created_at: pruning loại partition không khớp, chỉ quét events_2026_12.</text>
+  <circle class="n" cx="28" cy="520" r="8"/><text class="nt" x="28" y="524">4</text>
+  <text class="lg" x="42" y="524">DETACH PARTITION ... CONCURRENTLY tách tháng hết hạn thành bảng thường, đọc ghi vẫn chạy.</text>
+  <circle class="n" cx="28" cy="542" r="8"/><text class="nt" x="28" y="546">5</text>
+  <text class="lg" x="42" y="546">Dump sang kho lạnh nếu cần, rồi DROP TABLE: không sinh dead tuple như DELETE hàng loạt.</text>
+</svg>

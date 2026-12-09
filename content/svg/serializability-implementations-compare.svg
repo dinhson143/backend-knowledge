@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ba cách đạt Serializable trên cùng bài hai bác sĩ xin nghỉ: chạy lần lượt cho T2 thấy kết quả của T1; 2PL để hai bên giữ khoá đọc rồi chờ nhau thành deadlock; SSI cho cả hai chạy trên snapshot, ghi nhận phụ thuộc rw hai chiều rồi huỷ một bên với lỗi 40001</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .wait { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #dc6b6b; stroke-width: 1.2; }
+      .hl { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .sl { font-size: 11.5px; fill: #64748b; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cb { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .rl { font-size: 11px; fill: #c2410c; font-weight: 650; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .rw { stroke: #c2410c; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="546" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Còn 2 bác sĩ trực, cần ít nhất 1. T1 (Alice) và T2 (Bob) cùng đọc rồi xin nghỉ.</text>
+
+  <!-- Lane 1: chạy lần lượt -->
+  <rect class="grp" x="16" y="40" width="728" height="92" rx="12"/>
+  <text class="hl" x="28" y="66">Chạy lần lượt</text>
+  <text class="sl" x="28" y="84">một luồng,</text>
+  <text class="sl" x="28" y="100">transaction xếp hàng</text>
+  <rect class="app" x="170" y="60" width="262" height="52" rx="8"/>
+  <text class="c" x="301" y="82">T1: đọc thấy 2 người trực</text>
+  <text class="c" x="301" y="100">ghi Alice nghỉ, commit</text>
+  <path class="ln" d="M432,86 L470,86" marker-end="url(#a)"/>
+  <circle class="n" cx="451" cy="72" r="9"/><text class="nt" x="451" y="76">1</text>
+  <rect class="ok" x="472" y="60" width="260" height="52" rx="8"/>
+  <text class="c" x="602" y="82">T2: đọc thấy còn 1 người</text>
+  <text class="c" x="602" y="100">từ chối, ca trực vẫn đủ</text>
+
+  <!-- Lane 2: 2PL -->
+  <rect class="grp" x="16" y="144" width="728" height="124" rx="12"/>
+  <text class="hl" x="28" y="170">2PL</text>
+  <text class="sl" x="28" y="188">khoá giữ</text>
+  <text class="sl" x="28" y="204">tới commit</text>
+  <rect class="app" x="170" y="158" width="190" height="40" rx="8"/>
+  <text class="c" x="265" y="182">T1: khoá S, đọc ca trực</text>
+  <rect class="app" x="170" y="214" width="190" height="40" rx="8"/>
+  <text class="c" x="265" y="238">T2: khoá S, đọc ca trực</text>
+  <circle class="n" cx="156" cy="206" r="9"/><text class="nt" x="156" y="210">2</text>
+  <path class="ln" d="M360,178 L382,178" marker-end="url(#a)"/>
+  <path class="ln" d="M360,234 L382,234" marker-end="url(#a)"/>
+  <rect class="wait" x="384" y="158" width="170" height="40" rx="8"/>
+  <text class="c" x="469" y="182">T1 xin khoá X Alice: chờ</text>
+  <rect class="wait" x="384" y="214" width="170" height="40" rx="8"/>
+  <text class="c" x="469" y="238">T2 xin khoá X Bob: chờ</text>
+  <path class="ln dash" d="M440,200 L440,212" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="sl" x="450" y="210">chờ nhau</text>
+  <circle class="n" cx="536" cy="206" r="9"/><text class="nt" x="536" y="210">3</text>
+  <path class="ln" d="M554,178 L586,178" marker-end="url(#a)"/>
+  <path class="ln" d="M554,234 L586,234" marker-end="url(#a)"/>
+  <circle class="n" cx="570" cy="206" r="9"/><text class="nt" x="570" y="210">4</text>
+  <rect class="bad" x="588" y="158" width="144" height="96" rx="8"/>
+  <text class="cb" x="660" y="182">Deadlock</text>
+  <text class="c" x="660" y="202">DB huỷ một bên,</text>
+  <text class="c" x="660" y="220">bên kia commit;</text>
+  <text class="c" x="660" y="238">app retry</text>
+
+  <!-- Lane 3: SSI -->
+  <rect class="grp" x="16" y="280" width="728" height="136" rx="12"/>
+  <text class="hl" x="28" y="306">SSI</text>
+  <text class="sl" x="28" y="324">snapshot +</text>
+  <text class="sl" x="28" y="340">theo dõi phụ thuộc</text>
+  <rect class="app" x="170" y="294" width="170" height="40" rx="8"/>
+  <text class="c" x="255" y="318">T1 đọc, để khoá SIREAD</text>
+  <rect class="app" x="170" y="362" width="170" height="40" rx="8"/>
+  <text class="c" x="255" y="386">T2 đọc, để khoá SIREAD</text>
+  <circle class="n" cx="156" cy="348" r="9"/><text class="nt" x="156" y="352">5</text>
+  <path class="ln" d="M340,314 L398,314" marker-end="url(#a)"/>
+  <path class="ln" d="M340,382 L398,382" marker-end="url(#a)"/>
+  <rect class="app" x="400" y="294" width="130" height="40" rx="8"/>
+  <text class="c" x="465" y="318">T1 ghi Alice</text>
+  <rect class="app" x="400" y="362" width="130" height="40" rx="8"/>
+  <text class="c" x="465" y="386">T2 ghi Bob</text>
+  <!-- cạnh rw: người đọc → người ghi -->
+  <path class="rw" d="M300,362 L420,336" marker-end="url(#r)"/>
+  <path class="rw" d="M300,334 L420,360" marker-end="url(#r)"/>
+  <text class="rl" x="306" y="352">rw</text>
+  <circle class="n" cx="548" cy="348" r="9"/><text class="nt" x="548" y="352">6</text>
+  <path class="ln" d="M530,314 L572,314" marker-end="url(#a)"/>
+  <path class="ln" d="M530,382 L572,382" marker-end="url(#a)"/>
+  <rect class="ok" x="574" y="294" width="158" height="40" rx="8"/>
+  <text class="c" x="653" y="318">T1 commit: thành công</text>
+  <rect class="bad" x="574" y="362" width="158" height="40" rx="8"/>
+  <text class="c" x="653" y="386">T2 bị huỷ: 40001</text>
+  <circle class="n" cx="653" cy="348" r="9"/><text class="nt" x="653" y="352">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="432" x2="740" y2="432" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">1</text>
+  <text class="lg" x="42" y="456">T2 chỉ chạy sau khi T1 commit, nên thấy còn 1 người.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">2</text>
+  <text class="lg" x="42" y="478">2PL: đọc lấy khoá chia sẻ S, giữ tới commit.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">3</text>
+  <text class="lg" x="42" y="500">Mỗi bên xin khoá X, chờ khoá S của bên kia.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">4</text>
+  <text class="lg" x="42" y="522">DB phát hiện vòng chờ, huỷ một bên; app retry.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">5</text>
+  <text class="lg" x="402" y="456">SSI: đọc snapshot, khoá SIREAD không chặn ai.</text>
+  <circle class="n" cx="388" cy="474" r="8"/><text class="nt" x="388" y="478">6</text>
+  <text class="lg" x="402" y="478">Ghi đụng SIREAD của bên kia: cạnh rw hai chiều.</text>
+  <circle class="n" cx="388" cy="496" r="8"/><text class="nt" x="388" y="500">7</text>
+  <text class="lg" x="402" y="500">Cấu trúc nguy hiểm: một bên bị huỷ với 40001.</text>
+  <rect class="wait" x="382" y="512" width="12" height="12" rx="2"/>
+  <text class="lg" x="400" y="522">chờ khoá</text>
+  <rect class="bad" x="466" y="512" width="12" height="12" rx="2"/>
+  <text class="lg" x="484" y="522">bị huỷ</text>
+  <line class="rw" x1="538" y1="518" x2="566" y2="518"/>
+  <text class="lg" x="572" y="522">rw: người đọc tới người ghi</text>
+</svg>

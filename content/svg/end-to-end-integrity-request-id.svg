@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chuyển tiền giữ integrity end-to-end: client sinh request_id và giữ nó qua mọi lần retry; DB của service chặn trùng bằng UNIQUE(request_id); request đi vào log thành một message; processor phát lệnh debit và credit mang cùng id; consumer của từng tài khoản bỏ id đã thấy; job đối soát tính lại từ log và so với số dư</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="30">Một request_id đi suốt từ client tới từng tài khoản, rồi được kiểm lại end-to-end.</text>
+
+  <!-- Hàng trên -->
+  <rect class="app" x="20" y="64" width="130" height="80" rx="8"/>
+  <text class="hc" x="85" y="90">Client</text>
+  <text class="sc" x="85" y="110">sinh request_id</text>
+  <text class="sc" x="85" y="126">id = 7f3a…</text>
+
+  <rect class="srv" x="200" y="64" width="150" height="80" rx="8"/>
+  <text class="hc" x="275" y="90">API service</text>
+  <text class="sc" x="275" y="110">chuyển nguyên id</text>
+  <text class="sc" x="275" y="126">xuống DB</text>
+
+  <rect class="box" x="400" y="56" width="170" height="96" rx="8"/>
+  <text class="hc" x="485" y="80">DB của service</text>
+  <text class="sc" x="485" y="100">INSERT requests</text>
+  <text class="sc" x="485" y="116">UNIQUE(request_id)</text>
+  <text class="sc" x="485" y="132">+ outbox, cùng transaction</text>
+
+  <rect class="box" x="610" y="64" width="130" height="80" rx="8"/>
+  <text class="hc" x="675" y="90">Log</text>
+  <text class="sc" x="675" y="110">1 message / request</text>
+  <text class="sc" x="675" y="126">partition theo id</text>
+
+  <!-- 1: client → API, retry giữ id -->
+  <path class="ln" d="M150,104 L198,104" marker-end="url(#a)"/>
+  <path class="ln dash" d="M174,144 C174,170 120,170 120,146" marker-end="url(#a)"/>
+  <circle class="n" cx="174" cy="90" r="9"/><text class="nt" x="174" y="94">1</text>
+  <text class="sc" x="150" y="182">timeout → gửi lại cùng id</text>
+  <!-- 2: API → DB -->
+  <path class="ln" d="M350,104 L398,104" marker-end="url(#a)"/>
+  <circle class="n" cx="374" cy="90" r="9"/><text class="nt" x="374" y="94">2</text>
+  <!-- 3: DB → Log -->
+  <path class="ln" d="M570,104 L608,104" marker-end="url(#a)"/>
+  <circle class="n" cx="589" cy="90" r="9"/><text class="nt" x="589" y="94">3</text>
+
+  <!-- Hàng dưới -->
+  <rect class="srv" x="610" y="206" width="130" height="124" rx="8"/>
+  <text class="hc" x="675" y="232">Processor</text>
+  <text class="sc" x="675" y="252">deterministic</text>
+  <text class="sc" x="675" y="268">mỗi request phát</text>
+  <text class="sc" x="675" y="284">debit A + credit B</text>
+  <text class="sc" x="675" y="300">mang cùng id</text>
+  <path class="ln" d="M675,144 L675,204" marker-end="url(#a)"/>
+
+  <rect class="ext" x="380" y="206" width="180" height="56" rx="8"/>
+  <text class="hc" x="470" y="228">Tài khoản A</text>
+  <text class="sc" x="470" y="246">debit 11 · bỏ id đã thấy</text>
+  <rect class="ext" x="380" y="274" width="180" height="56" rx="8"/>
+  <text class="hc" x="470" y="296">Tài khoản B</text>
+  <text class="sc" x="470" y="314">credit 11 · bỏ id đã thấy</text>
+
+  <!-- 4: processor → A, B -->
+  <path class="ln" d="M608,234 L562,234" marker-end="url(#a)"/>
+  <path class="ln" d="M608,302 L562,302" marker-end="url(#a)"/>
+  <circle class="n" cx="585" cy="220" r="9"/><text class="nt" x="585" y="224">4</text>
+  <!-- 5: dedupe ở consumer -->
+  <circle class="n" cx="470" cy="268" r="9"/><text class="nt" x="470" y="272">5</text>
+
+  <!-- 6: đối soát -->
+  <rect class="box" x="20" y="214" width="300" height="108" rx="8"/>
+  <text class="hc" x="170" y="238">Đối soát / kiểm toán</text>
+  <text class="sc" x="170" y="258">đọc lại log, tính lại số dư</text>
+  <text class="sc" x="170" y="274">so với số dư A, B và bảng requests</text>
+  <text class="sc" x="170" y="290">mỗi request đúng một cặp debit, credit</text>
+  <text class="sc" x="170" y="306">lệch thì báo động, sửa bằng bút toán bù</text>
+  <path class="ln dash" d="M380,234 L322,234" marker-end="url(#a)"/>
+  <path class="ln dash" d="M380,302 L322,302" marker-end="url(#a)"/>
+  <path class="ln dash" d="M485,152 L485,186 L250,186 L250,212" marker-end="url(#a)"/>
+  <circle class="n" cx="351" cy="268" r="9"/><text class="nt" x="351" y="272">6</text>
+
+  <text class="t" x="20" y="360">Client có thể chờ kết quả (timeliness), nhưng tiền đúng hay sai không phụ thuộc việc chờ (integrity).</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="380" x2="740" y2="380" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">1</text>
+  <text class="lg" x="42" y="406">Client sinh id một lần; mọi lần retry gửi lại cùng id.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">2</text>
+  <text class="lg" x="42" y="430">DB chặn id trùng bằng UNIQUE, ghi kèm outbox.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">3</text>
+  <text class="lg" x="42" y="454">Request thành một message trong log: có hoặc không.</text>
+  <circle class="n" cx="398" cy="402" r="8"/><text class="nt" x="398" y="406">4</text>
+  <text class="lg" x="412" y="406">Processor tách thành debit A và credit B, giữ id.</text>
+  <circle class="n" cx="398" cy="426" r="8"/><text class="nt" x="398" y="430">5</text>
+  <text class="lg" x="412" y="430">Crash rồi replay sinh bản trùng; consumer bỏ theo id.</text>
+  <circle class="n" cx="398" cy="450" r="8"/><text class="nt" x="398" y="454">6</text>
+  <text class="lg" x="412" y="454">Đối soát tính lại từ log, so với số dư thật.</text>
+</svg>

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Database tháo rời: app ghi một lần vào event log có thứ tự; mỗi consumer đọc log theo cùng thứ tự và ghi vào kho dẫn xuất của mình (PostgreSQL, Elasticsearch, Redis, read model mới); consumer lưu offset đã xử lý; client đọc các kho dẫn xuất và có thể thấy dữ liệu trễ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .cell { fill: #fff; stroke: #14a37f; stroke-width: 1; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .ci { font-size: 10px; fill: #1f2937; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="30">Một log có thứ tự là đường ghi chung; mỗi kho là view dẫn xuất áp lại log đó.</text>
+
+  <!-- Biến thể: DB là nguồn, CDC -->
+  <rect class="ext dash" x="20" y="60" width="140" height="64" rx="8"/>
+  <text class="hc" x="90" y="84">OLTP DB</text>
+  <text class="sc" x="90" y="104">CDC đọc WAL</text>
+
+  <!-- App -->
+  <rect class="app" x="20" y="160" width="140" height="64" rx="8"/>
+  <text class="hc" x="90" y="186">App</text>
+  <text class="sc" x="90" y="206">request handler</text>
+
+  <!-- Event log -->
+  <rect class="grp" x="196" y="60" width="210" height="270" rx="12"/>
+  <text class="hl" x="210" y="82">Event log (ví dụ Kafka)</text>
+  <text class="hl" x="210" y="124">P0</text>
+  <text class="hl" x="210" y="164">P1</text>
+  <g>
+    <rect class="cell" x="236" y="108" width="20" height="24"/><text class="ci" x="246" y="124">0</text>
+    <rect class="cell" x="256" y="108" width="20" height="24"/><text class="ci" x="266" y="124">1</text>
+    <rect class="cell" x="276" y="108" width="20" height="24"/><text class="ci" x="286" y="124">2</text>
+    <rect class="cell" x="296" y="108" width="20" height="24"/><text class="ci" x="306" y="124">3</text>
+    <rect class="cell" x="316" y="108" width="20" height="24"/><text class="ci" x="326" y="124">4</text>
+    <rect class="cell" x="336" y="108" width="20" height="24"/><text class="ci" x="346" y="124">5</text>
+    <rect class="srv" x="356" y="108" width="20" height="24"/><text class="ci" x="366" y="124">6</text>
+  </g>
+  <g>
+    <rect class="cell" x="236" y="148" width="20" height="24"/><text class="ci" x="246" y="164">0</text>
+    <rect class="cell" x="256" y="148" width="20" height="24"/><text class="ci" x="266" y="164">1</text>
+    <rect class="cell" x="276" y="148" width="20" height="24"/><text class="ci" x="286" y="164">2</text>
+    <rect class="cell" x="296" y="148" width="20" height="24"/><text class="ci" x="306" y="164">3</text>
+    <rect class="srv" x="316" y="148" width="20" height="24"/><text class="ci" x="326" y="164">4</text>
+  </g>
+  <text class="sc" x="301" y="200">offset tăng dần</text>
+  <text class="sc" x="301" y="218">thứ tự chỉ trong một partition</text>
+  <text class="sc" x="301" y="250">lưu bền · replicate</text>
+  <text class="sc" x="301" y="268">retention hoặc compaction</text>
+  <text class="sc" x="301" y="300">nhiều consumer đọc độc lập</text>
+
+  <!-- Consumers -->
+  <rect class="box" x="440" y="60" width="130" height="54" rx="8"/>
+  <text class="hc" x="505" y="83">Consumer DB</text>
+  <text class="sc" x="505" y="102">offset đã xử lý: 6</text>
+  <rect class="box" x="440" y="130" width="130" height="54" rx="8"/>
+  <text class="hc" x="505" y="153">Consumer search</text>
+  <text class="sc" x="505" y="172">offset đã xử lý: 4</text>
+  <rect class="box" x="440" y="200" width="130" height="54" rx="8"/>
+  <text class="hc" x="505" y="223">Consumer cache</text>
+  <text class="sc" x="505" y="242">offset đã xử lý: 5</text>
+  <rect class="box dash" x="440" y="270" width="130" height="54" rx="8"/>
+  <text class="hc" x="505" y="293">Consumer mới</text>
+  <text class="sc" x="505" y="312">đọc lại từ offset 0</text>
+
+  <!-- Kho dẫn xuất -->
+  <rect class="srv" x="600" y="60" width="140" height="54" rx="8"/>
+  <text class="hc" x="670" y="83">PostgreSQL</text>
+  <text class="sc" x="670" y="102">bảng, truy vấn SQL</text>
+  <rect class="srv" x="600" y="130" width="140" height="54" rx="8"/>
+  <text class="hc" x="670" y="153">Elasticsearch</text>
+  <text class="sc" x="670" y="172">search index</text>
+  <rect class="srv" x="600" y="200" width="140" height="54" rx="8"/>
+  <text class="hc" x="670" y="223">Redis</text>
+  <text class="sc" x="670" y="242">cache dựng sẵn</text>
+  <rect class="srv dash" x="600" y="270" width="140" height="54" rx="8"/>
+  <text class="hc" x="670" y="293">Read model v2</text>
+  <text class="sc" x="670" y="312">chạy song song rồi đổi</text>
+
+  <!-- Checkpoint và client -->
+  <rect class="box" x="440" y="350" width="130" height="50" rx="8"/>
+  <text class="hc" x="505" y="371">Checkpoint</text>
+  <text class="sc" x="505" y="389">offset mỗi consumer</text>
+  <rect class="app" x="600" y="350" width="140" height="50" rx="8"/>
+  <text class="hc" x="670" y="371">Client đọc</text>
+  <text class="sc" x="670" y="389">nhanh, có thể trễ</text>
+
+  <!-- CDC (biến thể) -->
+  <path class="ln dash" d="M160,92 L194,92" marker-end="url(#a)"/>
+  <!-- 1 App → log -->
+  <path class="ln" d="M160,192 L194,192" marker-end="url(#a)"/>
+  <circle class="n" cx="177" cy="178" r="9"/><text class="nt" x="177" y="182">1</text>
+  <!-- 2 log lưu bền -->
+  <circle class="n" cx="226" cy="246" r="9"/><text class="nt" x="226" y="250">2</text>
+  <!-- 3 log → consumers -->
+  <path class="ln" d="M406,87 L438,87" marker-end="url(#a)"/>
+  <path class="ln" d="M406,157 L438,157" marker-end="url(#a)"/>
+  <path class="ln" d="M406,227 L438,227" marker-end="url(#a)"/>
+  <path class="ln dash" d="M406,297 L438,297" marker-end="url(#a)"/>
+  <circle class="n" cx="422" cy="122" r="9"/><text class="nt" x="422" y="126">3</text>
+  <!-- consumer → kho -->
+  <path class="ln" d="M570,87 L598,87" marker-end="url(#a)"/>
+  <path class="ln" d="M570,157 L598,157" marker-end="url(#a)"/>
+  <path class="ln" d="M570,227 L598,227" marker-end="url(#a)"/>
+  <path class="ln dash" d="M570,297 L598,297" marker-end="url(#a)"/>
+  <!-- 4 consumer → checkpoint -->
+  <path class="ln dash" d="M505,324 L505,348" marker-end="url(#a)"/>
+  <circle class="n" cx="524" cy="337" r="9"/><text class="nt" x="524" y="341">4</text>
+  <!-- 5 client đọc kho -->
+  <path class="ln" d="M670,350 L670,326" marker-end="url(#a)"/>
+  <circle class="n" cx="689" cy="337" r="9"/><text class="nt" x="689" y="341">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="428" x2="740" y2="428" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">1</text>
+  <text class="lg" x="42" y="454">App append event có id; key chọn partition.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">2</text>
+  <text class="lg" x="42" y="476">Log lưu bền, replicate và gán offset tăng dần.</text>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">3</text>
+  <text class="lg" x="42" y="498">Mỗi consumer đọc cùng thứ tự, ghi vào kho riêng.</text>
+  <text class="lg" x="20" y="522">Nét đứt: biến thể DB là nguồn (CDC) và view mới dựng từ đầu log.</text>
+  <circle class="n" cx="400" cy="450" r="8"/><text class="nt" x="400" y="454">4</text>
+  <text class="lg" x="414" y="454">Lưu offset; crash thì đọc lại, nên ghi idempotent.</text>
+  <circle class="n" cx="400" cy="472" r="8"/><text class="nt" x="400" y="476">5</text>
+  <text class="lg" x="414" y="476">Client đọc kho dẫn xuất: nhanh nhưng có thể trễ.</text>
+</svg>

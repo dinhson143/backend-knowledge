@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sáu lớp chặn khi kết nối tới PostgreSQL: firewall chỉ mở cho subnet của app, bắt tay TLS trước, pg_hba.conf chọn dòng khớp đầu tiên, xác thực bằng SCRAM hoặc client certificate, kiểm quyền GRANT cho từng câu lệnh, pgAudit ghi lệnh và đẩy log ra kho ngoài máy database</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #e08a7e; stroke-width: 1.2; }
+      .fw { fill: #fde7d3; stroke: #c2410c; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .rd { font-size: 11.5px; font-weight: 650; fill: #c2410c; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #c2410c; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi lớp chặn một kiểu tấn công; lớp sau giới hạn thiệt hại khi lớp trước thủng.</text>
+
+  <!-- Client -->
+  <rect class="app" x="20" y="64" width="130" height="100" rx="8"/>
+  <text class="hc" x="85" y="88">App</text>
+  <text class="sc" x="85" y="108">role orders_app</text>
+  <text class="sc" x="85" y="126">pool đã biết</text>
+  <text class="sc" x="85" y="144">sslmode=verify-full</text>
+
+  <rect class="bad" x="20" y="214" width="130" height="64" rx="8"/>
+  <text class="hc" x="85" y="240">Máy lạ</text>
+  <text class="sc" x="85" y="260">internet · laptop</text>
+
+  <!-- Firewall -->
+  <text class="hl" x="210" y="52" text-anchor="middle">Firewall</text>
+  <rect class="fw" x="194" y="60" width="32" height="240" rx="6"/>
+  <text class="sc" x="210" y="318">chỉ subnet</text>
+  <text class="sc" x="210" y="334">app, port 5432</text>
+
+  <!-- PostgreSQL server -->
+  <rect class="grp" x="258" y="40" width="486" height="290" rx="12"/>
+  <text class="hl" x="272" y="60">Máy PostgreSQL</text>
+
+  <rect class="srv" x="272" y="76" width="140" height="80" rx="8"/>
+  <text class="hc" x="342" y="100">Bắt tay TLS</text>
+  <text class="sc" x="342" y="120">SSLRequest trước</text>
+  <text class="sc" x="342" y="138">user và database</text>
+
+  <rect class="srv" x="434" y="76" width="140" height="80" rx="8"/>
+  <text class="hc" x="504" y="100">pg_hba.conf</text>
+  <text class="sc" x="504" y="120">dòng khớp đầu tiên</text>
+  <text class="sc" x="504" y="138">hostssl · reject cuối</text>
+
+  <rect class="srv" x="596" y="76" width="136" height="80" rx="8"/>
+  <text class="hc" x="664" y="100">Xác thực</text>
+  <text class="sc" x="664" y="120">scram-sha-256</text>
+  <text class="sc" x="664" y="138">hoặc cert, CN = user</text>
+
+  <rect class="srv" x="596" y="200" width="136" height="80" rx="8"/>
+  <text class="hc" x="664" y="224">Kiểm quyền</text>
+  <text class="sc" x="664" y="244">GRANT trên object</text>
+  <text class="sc" x="664" y="262">rồi RLS lọc dòng</text>
+
+  <rect class="box" x="434" y="200" width="140" height="80" rx="8"/>
+  <text class="hc" x="504" y="224">app.orders</text>
+  <text class="sc" x="504" y="244">SELECT · INSERT</text>
+  <text class="sc" x="504" y="262">UPDATE, không DDL</text>
+
+  <rect class="srv" x="272" y="200" width="140" height="80" rx="8"/>
+  <text class="hc" x="342" y="224">pgAudit</text>
+  <text class="sc" x="342" y="244">nhóm ROLE, DDL</text>
+  <text class="sc" x="342" y="262">đọc, ghi bảng nhạy cảm</text>
+
+  <!-- Kho log ngoài -->
+  <rect class="ext" x="272" y="356" width="140" height="56" rx="8"/>
+  <text class="hc" x="342" y="380">Kho log ngoài máy</text>
+  <text class="sc" x="342" y="400">chống sửa · alert</text>
+
+  <!-- Mũi tên -->
+  <path class="ln" d="M150,116 L270,116" marker-end="url(#a)"/>
+  <path class="lr dash" d="M150,246 L192,246" marker-end="url(#r)"/>
+  <text class="rd" x="172" y="236">bị chặn</text>
+  <path class="ln" d="M412,116 L432,116" marker-end="url(#a)"/>
+  <path class="ln" d="M574,116 L594,116" marker-end="url(#a)"/>
+  <path class="ln" d="M664,156 L664,198" marker-end="url(#a)"/>
+  <path class="ln" d="M596,240 L576,240" marker-end="url(#a)"/>
+  <path class="ln dash" d="M434,240 L414,240" marker-end="url(#a)"/>
+  <path class="ln" d="M342,280 L342,354" marker-end="url(#a)"/>
+
+  <!-- Số bước trên từng lớp -->
+  <circle class="n" cx="210" cy="84" r="9"/><text class="nt" x="210" y="88">1</text>
+  <circle class="n" cx="284" cy="88" r="9"/><text class="nt" x="284" y="92">2</text>
+  <circle class="n" cx="446" cy="88" r="9"/><text class="nt" x="446" y="92">3</text>
+  <circle class="n" cx="608" cy="88" r="9"/><text class="nt" x="608" y="92">4</text>
+  <circle class="n" cx="608" cy="212" r="9"/><text class="nt" x="608" y="216">5</text>
+  <circle class="n" cx="284" cy="212" r="9"/><text class="nt" x="284" y="216">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="436" x2="740" y2="436" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">1</text>
+  <text class="lg" x="42" y="460">Firewall chỉ mở port 5432 cho subnet của app.</text>
+  <circle class="n" cx="28" cy="480" r="8"/><text class="nt" x="28" y="484">2</text>
+  <text class="lg" x="42" y="484">TLS thương lượng trước khi gửi user, database.</text>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">3</text>
+  <text class="lg" x="42" y="508">Dòng khớp đầu tiên quyết định, không fall-through.</text>
+  <circle class="n" cx="388" cy="456" r="8"/><text class="nt" x="388" y="460">4</text>
+  <text class="lg" x="402" y="460">Xác thực bằng SCRAM hoặc client cert, không trust.</text>
+  <circle class="n" cx="388" cy="480" r="8"/><text class="nt" x="388" y="484">5</text>
+  <text class="lg" x="402" y="484">Mỗi câu SQL cần GRANT; role app không là owner.</text>
+  <circle class="n" cx="388" cy="504" r="8"/><text class="nt" x="388" y="508">6</text>
+  <text class="lg" x="402" y="508">pgAudit ghi lệnh; log đẩy ra kho ngoài máy DB.</text>
+</svg>

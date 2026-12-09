@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thiết kế data product Customer Lifetime Value ngược từ use case: chọn use case, viết mô tả một câu, lần ngược ra ba data product nguồn và hệ thống gốc, chồng thêm use case thứ hai, gán một domain owner, công bố SLI lên catalog, và chỉ mở một output port còn bảng trung gian là nội bộ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .int { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .ml { font-size: 11.5px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="858" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Bắt đầu từ người dùng bên phải, lần ngược về nguồn bên trái. Dữ liệu chảy từ trái sang phải.</text>
+
+  <!-- Bước 3: lần ngược (nét đứt, phía trên) -->
+  <path class="ln dash" d="M762,84 L762,42 L86,42 L86,54" marker-end="url(#a)"/>
+  <circle class="n" cx="424" cy="42" r="9"/><text class="nt" x="424" y="46">3</text>
+
+  <!-- Cột 1: hệ thống gốc -->
+  <rect class="grp" x="16" y="56" width="140" height="252" rx="12"/>
+  <text class="hl" x="28" y="74">Hệ thống gốc</text>
+  <rect class="box" x="26" y="84" width="120" height="52" rx="8"/>
+  <text class="hc" x="86" y="106">CRM</text>
+  <text class="sc" x="86" y="124">hồ sơ khách</text>
+  <rect class="box" x="26" y="164" width="120" height="52" rx="8"/>
+  <text class="hc" x="86" y="186">Dịch vụ trả hàng</text>
+  <text class="sc" x="86" y="204">yêu cầu trả</text>
+  <rect class="box" x="26" y="244" width="120" height="52" rx="8"/>
+  <text class="hc" x="86" y="266">Đơn hàng</text>
+  <text class="sc" x="86" y="284">POS, web</text>
+
+  <!-- Cột 2: data product nguồn -->
+  <rect class="grp" x="186" y="56" width="190" height="336" rx="12"/>
+  <text class="hl" x="198" y="74">Data product nguồn</text>
+  <rect class="srv" x="196" y="84" width="170" height="52" rx="8"/>
+  <text class="hc" x="281" y="106">Customer-Marketing 360</text>
+  <text class="sc" x="281" y="124">góc nhìn marketing về khách</text>
+  <rect class="srv" x="196" y="164" width="170" height="52" rx="8"/>
+  <text class="hc" x="281" y="186">Returns</text>
+  <text class="sc" x="281" y="204">các lần khách trả hàng</text>
+  <rect class="srv" x="196" y="244" width="170" height="52" rx="8"/>
+  <text class="hc" x="281" y="266">Historical Purchases</text>
+  <text class="sc" x="281" y="284">SKU đã mua theo khách</text>
+  <rect class="int" x="196" y="330" width="170" height="52" rx="8"/>
+  <text class="hc" x="281" y="352" style="font-size:12.5px">Product Recommendations</text>
+  <text class="sc" x="281" y="370">mới, cho use case 2</text>
+
+  <!-- Hệ thống gốc → nguồn -->
+  <path class="ln" d="M146,110 L194,110" marker-end="url(#a)"/>
+  <path class="ln" d="M146,190 L194,190" marker-end="url(#a)"/>
+  <path class="ln" d="M146,270 L194,270" marker-end="url(#a)"/>
+
+  <!-- Bước 4: dùng lại Historical Purchases cho use case 2 -->
+  <path class="ln" d="M281,296 L281,328" marker-end="url(#a)"/>
+  <circle class="n" cx="298" cy="312" r="9"/><text class="nt" x="298" y="316">4</text>
+
+  <!-- Cột 3: data product CLV -->
+  <rect class="grp" x="410" y="56" width="230" height="252" rx="12"/>
+  <text class="hc" x="525" y="78">Customer Lifetime Value</text>
+  <text class="sc" x="525" y="95">"Chấm điểm giá trị mỗi khách"</text>
+  <circle class="n" cx="426" cy="72" r="9"/><text class="nt" x="426" y="76">2</text>
+  <rect class="app" x="422" y="104" width="206" height="42" rx="7"/>
+  <text class="hc" x="525" y="122">Output port: bảng SQL</text>
+  <text class="sc" x="525" y="138">dataset duy nhất được mở</text>
+  <rect class="int" x="422" y="156" width="206" height="52" rx="7"/>
+  <text class="hc" x="525" y="178">Bảng trung gian</text>
+  <text class="sc" x="525" y="196">nội bộ, đổi tự do</text>
+  <rect class="box" x="422" y="218" width="206" height="80" rx="7"/>
+  <text class="ml" x="452" y="240">Owner: một domain duy nhất</text>
+  <text class="ml" x="452" y="262">SLO, đo bằng SLI</text>
+  <text class="ml" x="452" y="284">Địa chỉ cố định, contract</text>
+  <circle class="n" cx="438" cy="236" r="9"/><text class="nt" x="438" y="240">5</text>
+
+  <!-- nguồn → bảng trung gian -->
+  <path class="ln" d="M366,110 L390,110 L390,182"/>
+  <path class="ln" d="M366,270 L390,270 L390,182"/>
+  <path class="ln" d="M366,190 L390,190"/>
+  <path class="ln" d="M390,182 L420,182" marker-end="url(#a)"/>
+  <!-- bảng trung gian → output port -->
+  <path class="ln" d="M525,156 L525,148" marker-end="url(#a)"/>
+
+  <!-- Cột 4: người dùng và catalog -->
+  <rect class="ext" x="680" y="84" width="164" height="56" rx="8"/>
+  <text class="hc" x="762" y="106">Quản lý quan hệ KH</text>
+  <text class="sc" x="762" y="124">khách giá trị cao hay thấp?</text>
+  <circle class="n" cx="682" cy="84" r="9"/><text class="nt" x="682" y="88">1</text>
+  <rect class="box" x="680" y="170" width="164" height="66" rx="8"/>
+  <text class="hc" x="762" y="194">Catalog, dashboard</text>
+  <text class="sc" x="762" y="212">SLI được công bố</text>
+  <text class="sc" x="762" y="228">owner, địa chỉ, mô tả</text>
+  <rect class="ext" x="680" y="330" width="164" height="52" rx="8"/>
+  <text class="hc" x="762" y="352">Marketing backend</text>
+  <text class="sc" x="762" y="370">use case 2: gợi ý upsell</text>
+
+  <!-- Bước 7: output port → người dùng -->
+  <path class="ln" d="M628,125 L660,125 L660,112 L678,112" marker-end="url(#a)"/>
+  <circle class="n" cx="646" cy="125" r="9"/><text class="nt" x="646" y="129">7</text>
+  <!-- Bước 6: metadata → catalog -->
+  <path class="ln" d="M628,262 L660,262 L660,204 L678,204" marker-end="url(#a)"/>
+  <circle class="n" cx="646" cy="262" r="9"/><text class="nt" x="646" y="266">6</text>
+  <!-- use case 2 -->
+  <path class="ln" d="M366,356 L678,356" marker-end="url(#a)"/>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="408" x2="840" y2="408" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">1</text>
+  <text class="lg" x="42" y="432">Chọn use case thật: người dùng cần quyết định gì.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">2</text>
+  <text class="lg" x="42" y="456">Viết mô tả một câu; dài hơn là chưa rõ khái niệm.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">3</text>
+  <text class="lg" x="42" y="480">Lần ngược ra data product nguồn, rồi hệ thống gốc.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">4</text>
+  <text class="lg" x="42" y="504">Chồng use case 2: dùng lại nguồn cũ, chỉ thêm cái thiếu.</text>
+  <circle class="n" cx="440" cy="428" r="8"/><text class="nt" x="440" y="432">5</text>
+  <text class="lg" x="454" y="432">Gán đúng một domain owner cho mỗi data product.</text>
+  <circle class="n" cx="440" cy="452" r="8"/><text class="nt" x="440" y="456">6</text>
+  <text class="lg" x="454" y="456">Đặt SLO; platform đo SLI và công bố lên catalog.</text>
+  <circle class="n" cx="440" cy="476" r="8"/><text class="nt" x="440" y="480">7</text>
+  <text class="lg" x="454" y="480">Chỉ mở một output port; bảng trung gian là nội bộ.</text>
+  <line x1="440" y1="500" x2="470" y2="500" class="ln dash"/>
+  <text class="lg" x="478" y="504">Nét đứt: lần ngược, hoặc phần mới hay nội bộ.</text>
+  <text class="sc" x="430" y="540">Ví dụ theo martinfowler.com/articles/designing-data-products.html</text>
+</svg>

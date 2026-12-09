@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời một migration Alembic: sửa model SQLAlchemy, alembic revision --autogenerate sinh file nháp, người viết review và sửa file, CI kiểm chỉ có một head và chạy upgrade rồi downgrade, job migration chạy alembic upgrade head và cập nhật bảng alembic_version, chỉ khi job thành công mới rolling update image mới trong lúc pod cũ vẫn chạy</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .warn { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="28">Migration là một bước deploy riêng: chạy một lần, xong mới đổi image.</text>
+
+  <!-- Hàng 1: máy dev và CI -->
+  <rect class="grp" x="16" y="42" width="728" height="128" rx="12"/>
+  <text class="hl" x="28" y="62">Máy dev và CI</text>
+
+  <rect class="app" x="28" y="74" width="150" height="82" rx="8"/>
+  <text class="hc" x="103" y="96">Model SQLAlchemy</text>
+  <text class="code" x="103" y="118">display_name:</text>
+  <text class="code" x="103" y="134">Mapped[str | None]</text>
+
+  <rect class="app" x="210" y="74" width="160" height="82" rx="8"/>
+  <text class="hc" x="290" y="96">File nháp</text>
+  <text class="code" x="290" y="118">versions/c3_add_….py</text>
+  <text class="sc" x="290" y="138">down_revision = "b2"</text>
+
+  <rect class="warn" x="402" y="74" width="150" height="82" rx="8"/>
+  <text class="hc" x="477" y="96">Review và sửa</text>
+  <text class="sc" x="477" y="116">rename? dữ liệu cũ?</text>
+  <text class="sc" x="477" y="134">lock bảng lớn?</text>
+
+  <rect class="box" x="584" y="74" width="150" height="82" rx="8"/>
+  <text class="hc" x="659" y="96">CI</text>
+  <text class="sc" x="659" y="116">đúng một head</text>
+  <text class="sc" x="659" y="134">upgrade, downgrade</text>
+
+  <!-- Hàng 2: môi trường chạy -->
+  <rect class="grp" x="16" y="190" width="728" height="176" rx="12"/>
+  <text class="hl" x="28" y="210">Môi trường production</text>
+
+  <rect class="box" x="28" y="226" width="200" height="72" rx="8"/>
+  <text class="hc" x="128" y="250">Job migration (một lần)</text>
+  <text class="code" x="128" y="272">alembic upgrade head</text>
+
+  <rect class="srv" x="286" y="222" width="200" height="130" rx="8"/>
+  <text class="hc" x="386" y="244">PostgreSQL</text>
+  <text class="code" x="386" y="266">alembic_version = c3</text>
+  <rect class="box" x="300" y="282" width="50" height="26" rx="6"/><text class="code" x="325" y="299">a1</text>
+  <rect class="box" x="361" y="282" width="50" height="26" rx="6"/><text class="code" x="386" y="299">b2</text>
+  <rect class="app" x="422" y="282" width="50" height="26" rx="6"/><text class="code" x="447" y="299">c3</text>
+  <path class="ln" d="M361,295 L352,295" marker-end="url(#a)"/>
+  <path class="ln" d="M422,295 L413,295" marker-end="url(#a)"/>
+  <text class="sc" x="386" y="334">chuỗi down_revision, c3 là head</text>
+
+  <rect class="box" x="544" y="226" width="190" height="126" rx="8"/>
+  <text class="hc" x="639" y="248">Deployment</text>
+  <rect class="box" x="558" y="262" width="78" height="40" rx="6"/>
+  <text class="sc" x="597" y="280">pod cũ</text><text class="code" x="597" y="295">v1</text>
+  <rect class="app" x="644" y="262" width="78" height="40" rx="6"/>
+  <text class="sc" x="683" y="280">pod mới</text><text class="code" x="683" y="295">v2</text>
+  <text class="sc" x="639" y="324">cả hai chạy trên</text>
+  <text class="sc" x="639" y="340">schema mới</text>
+
+  <!-- Mũi tên + số -->
+  <path class="ln" d="M178,115 L208,115" marker-end="url(#a)"/>
+  <circle class="n" cx="193" cy="100" r="9"/><text class="nt" x="193" y="104">1</text>
+  <path class="ln" d="M370,115 L400,115" marker-end="url(#a)"/>
+  <circle class="n" cx="385" cy="100" r="9"/><text class="nt" x="385" y="104">2</text>
+  <path class="ln" d="M552,115 L582,115" marker-end="url(#a)"/>
+  <circle class="n" cx="567" cy="100" r="9"/><text class="nt" x="567" y="104">3</text>
+  <path class="ln" d="M659,156 L659,178 L205,178 L205,224" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="178" r="9"/><text class="nt" x="400" y="182">4</text>
+  <path class="ln" d="M228,262 L284,262" marker-end="url(#a)"/>
+  <circle class="n" cx="256" cy="248" r="9"/><text class="nt" x="256" y="252">5</text>
+  <path class="ln" d="M128,298 L128,358 L500,358 L500,330 L542,330" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="358" r="9"/><text class="nt" x="300" y="362">6</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">1</text>
+  <text class="lg" x="42" y="414">Sửa model, chạy revision --autogenerate.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">2</text>
+  <text class="lg" x="42" y="440">File nháp chỉ là đề xuất: phải đọc từng op.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">3</text>
+  <text class="lg" x="42" y="466">Sửa chỗ autogenerate đoán sai, thêm bước dữ liệu.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">4</text>
+  <text class="lg" x="42" y="492">CI chặn khi có hai head, chạy thử trên DB trống.</text>
+  <circle class="n" cx="392" cy="410" r="8"/><text class="nt" x="392" y="414">5</text>
+  <text class="lg" x="406" y="414">Job đọc alembic_version, chạy b2 → c3, ghi c3.</text>
+  <circle class="n" cx="392" cy="436" r="8"/><text class="nt" x="392" y="440">6</text>
+  <text class="lg" x="406" y="440">Job thành công mới rolling update sang v2.</text>
+  <text class="lg" x="392" y="466">Pod v1 còn chạy trên schema mới, nên migration</text>
+  <text class="lg" x="392" y="488">chỉ thêm (expand); xoá cột ở bản phát hành sau.</text>
+</svg>
