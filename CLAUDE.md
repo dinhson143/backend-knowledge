@@ -16,6 +16,7 @@ How content is organized and why: `docs/content-system.md`. Decisions: `docs/dec
 Rules:
 - Ids are a contract (URL `#/t/<id>` and progress `ip.done`): add new ids, never rename old ones.
 - Run `node scripts/check.mjs` after every content edit. A new kind of bug found in review → add a check for it.
+- Every roadmap topic needs a picture (D3020): `diagrams` (SVG, numbered steps + legend) or a sim listing it in `topics`; mechanism topics also get a `flow: true` section matching the numbered steps. Topics that truly need none go in `scripts/visual-none.mjs` with a reason. Progress: `docs/visual-gaps.md`.
 - Facts come from official docs; put the URL in the content. No prices.
 - Small commits, one change each; don't rewrite `app.js` in the same commit as moving content.
 

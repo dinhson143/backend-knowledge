@@ -21,15 +21,17 @@ Lúc bắt đầu: **515 / 660** topic.
 | p17 | Thí điểm `temporal` (sơ đồ kiến trúc + sim `temporal-flow` + mục kiến trúc) | 1 | xong |
 | p17 | Giai đoạn s1–s5 và svc (System Design): 127 topic có sơ đồ mới, 6 `none`, 11 sim mới, 7 sim có sẵn gắn thêm topic | 133 | xong |
 | p17 | arch, cloud, ops: 113 topic có sơ đồ | 113 | xong |
-| p17 | cs: 80 topic có sơ đồ | 80 | xong |
+| p17 | cs: 81 topic có sơ đồ | 81 | xong |
 | p17 | code, py, lld, dsa: 153 topic có sơ đồ, 2 `none` | 155 | xong |
 | p17 | beh: 10 topic có sơ đồ, 23 `none` | 33 | xong |
 
-Kết thúc p17: `node scripts/visual-gaps.mjs` báo **0** topic thiếu; 31 topic `none` ghi lý do trong `NONE` của script.
+Kết thúc p17: `node scripts/visual-gaps.mjs` báo **0** topic thiếu; 31 topic `none` ghi lý do trong `scripts/visual-none.mjs`; `check.mjs` báo lỗi topic mới thiếu hình.
+
+Phạm vi: scan chỉ xét topic **chưa có cả** sơ đồ lẫn sim. 145 topic đã có hình trước p17 không được đánh giá lại.
 
 ## Loại `none` đã quyết
 
-Danh sách đầy đủ kèm lý do nằm trong `NONE` của `scripts/visual-gaps.mjs`. Nhóm SD:
+Danh sách đầy đủ kèm lý do nằm trong `scripts/visual-none.mjs`. Nhóm SD:
 
 | Topic | Lý do |
 |---|---|

@@ -9,6 +9,8 @@
 //   - "Vì sao" nói về cơ chế: "X xảy ra vì Y; nếu không có Y thì Z".
 //   - Mỗi file nội dung ≤ ~40 KB; lớn hơn thì tách chủ đề.
 //   - Số liệu / hành vi lấy từ tài liệu chính thức, ghi URL nguồn. Không ghi giá.
+//   - Topic trong lộ trình phải có hình (D3020): `diagrams` hoặc một sim trỏ tới; không cần hình thì ghi lý do trong
+//     scripts/visual-none.mjs. Mẫu: content/svg/temporal-architecture.svg (mũi tên đánh số + chú giải từng bước).
 BK.topic({
   id: "vi-du-chu-de",                 // bắt buộc · chữ thường, gạch ngang
   track: "sd",                        // bắt buộc · id track trong content/tracks.js = tên thư mục
