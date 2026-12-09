@@ -85,7 +85,7 @@ BK.topic({
           ["Movie", "Class dữ liệu `frozen`.", "Chỉ mang thông tin phim, nhiều Show trỏ tới, không có luật."],
           {
             cells: ["Theater, Screen", "Bỏ ở bản này.", "Chỉ cung cấp danh sách ghế cho Show lúc tạo."],
-            why: "Bảng Bài LLD kinh điển liệt kê Screen; ở đây Screen chỉ là nguồn danh sách ghế nên không cần class. Nhiều rạp thì thêm `Theater` chứa `Screen`, Show trỏ tới Screen.",
+            why: "Screen chỉ là nguồn danh sách ghế nên không cần class. Nhiều rạp thì thêm `Theater` chứa `Screen`, Show trỏ tới Screen.",
           },
           ["User, Payment", "Field trên Booking.", "`user_id` đủ để biết chủ; payment ngoài phạm vi."],
           ["BookingService", "Class điều phối.", "Giữ danh mục show, booking, lock và đồng hồ."],
