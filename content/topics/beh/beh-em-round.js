@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-senior-signals", "beh-mentoring"],
   tldr: {
     t: "Ứng viên **engineering manager** (EM, quản lý trực tiếp kỹ sư) được chấm qua **kết quả của team**: phát triển người, xử lý hiệu suất, tuyển người và quyết định. Kỹ thuật chấm riêng.",
-    why: "Ví dụ công khai của Asana (2019): vòng onsite cho EM gồm 2–3 vòng kỹ thuật và 2–4 vòng quản lý (https://asana.com/inside-asana/hiring-engineering-managers-interview-process). Google mô tả ba kỳ vọng với mọi manager: Deliver Results, Develop People, Build Community (https://rework.withgoogle.com/intl/en/guides/following-the-data-the-research-behind-great-managers). Bộ kỳ vọng này và Project Oxygen mô tả manager đang làm việc, không phải rubric phỏng vấn; site dùng chúng để đối chiếu. Số vòng khác nhau tuỳ công ty.",
+    why: "Ví dụ công khai của Asana (2019): vòng onsite cho EM gồm 2–3 vòng kỹ thuật và 2–4 vòng quản lý (https://asana.com/inside-asana/hiring-engineering-managers-interview-process). Google mô tả ba kỳ vọng với mọi manager: Deliver Results, Develop People, Build Community (https://rework.withgoogle.com/intl/en/guides/following-the-data-the-research-behind-great-managers). Bộ kỳ vọng này và Project Oxygen mô tả manager đang làm việc, không phải rubric phỏng vấn; site dùng chúng để đối chiếu.",
   },
   story: {
     problem: "Ứng viên EM kể chuyện như IC: tôi thiết kế, tôi code; người chấm không thấy team lớn lên nhờ bạn.",

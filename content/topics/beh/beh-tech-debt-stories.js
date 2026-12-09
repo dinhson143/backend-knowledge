@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Đo lại và báo** — so cùng thước với số ban đầu, nói cả khi kết quả nhỏ hơn kỳ vọng.",
-          why: "Gợi ý của site. Kết quả thật, kể cả nhỏ, giữ được lòng tin cho lần xin sau; số đẹp mà không đối chiếu được dễ bị hỏi vặn.",
+          why: "Kết quả thật, kể cả nhỏ, giữ được lòng tin cho lần xin sau; số đẹp mà không đối chiếu được dễ bị hỏi vặn.",
         },
       ],
     },

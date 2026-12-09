@@ -110,7 +110,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Chuẩn bị một chuyện nhận feedback, một chuyện đưa feedback, một chuyện học nhanh; mỗi chuyện trả lời một kiểu câu hỏi khác.",
     {
       t: "Feedback người khác đưa bạn nên là feedback về hành vi, có ví dụ, có thay đổi đo được.",
       why: "Danh sách câu hay gặp của Tech Interview Handbook có câu “feedback mang tính xây dựng nhất bạn từng nhận là gì?” (https://www.techinterviewhandbook.org/behavioral-interview-questions/).",

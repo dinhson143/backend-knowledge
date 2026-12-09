@@ -27,7 +27,7 @@ BK.topic({
           },
           {
             cells: ["**Việc kéo dài nhiều tháng**", "Giữ hướng khi tiến độ chậm, chia mốc đo được.", "Chỉ nói “tôi làm thêm giờ”."],
-            why: "Migration lớn hay giảm chi phí hạ tầng là ví dụ hay gặp. Làm thêm giờ không lặp lại được; chia mốc và báo tiến độ mới là kỹ năng (gợi ý của site).",
+            why: "Migration lớn hay giảm chi phí hạ tầng là ví dụ hay gặp. Làm thêm giờ không lặp lại được; chia mốc và báo tiến độ mới là kỹ năng.",
           },
           ["**Vấn đề không có lời giải rõ**", "Đổi hướng khi dữ liệu cho thấy hướng cũ sai.", "Kể như mọi bước đi thẳng tới đáp án."],
         ],

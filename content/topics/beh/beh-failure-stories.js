@@ -33,7 +33,10 @@ BK.topic({
             cells: ["Lớn", "Mất dữ liệu khách hàng", "Chỉ khi thay đổi sau đó rất rõ và bạn đã lên cấp từ đó"],
             why: "Chuyện lớn kể được nếu phần sửa gốc và bài học nặng hơn phần sự cố.",
           },
-          ["Không phải lỗi của bạn", "Team khác đổi API làm hệ thống bạn hỏng", "Không; câu hỏi chấm bạn, không chấm người khác"],
+          {
+            cells: ["Không phải lỗi của bạn", "Team khác đổi API làm hệ thống bạn hỏng", "Không; câu hỏi chấm bạn, không chấm người khác"],
+            why: "Dự án bị huỷ vì lý do kinh doanh cũng thuộc nhóm này: đó không phải sai lầm của bạn.",
+          },
         ],
       },
     },
@@ -85,7 +88,6 @@ BK.topic({
       t: "Trả lời “nếu làm lại bạn làm khác gì?” bằng một thay đổi cụ thể như test, alert hay bước review.",
       why: "Câu đào sâu này gần như luôn theo sau chuyện thất bại. Các câu đào sâu khác: xem Câu hỏi behavioral hay gặp.",
     },
-    "Đừng dùng chuyện thất bại của dự án bị huỷ vì lý do kinh doanh; đó không phải sai lầm của bạn.",
   ],
   cards: [
     [
