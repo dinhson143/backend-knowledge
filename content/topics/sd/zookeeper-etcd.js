@@ -7,7 +7,7 @@ BK.topic({
   needs: ["consensus"],
   tldr: {
     t: "**ZooKeeper** và **etcd** là kho key-value nhỏ, nhất quán, chạy consensus. Điểm mạnh là watch (nhận thay đổi) và lease/ephemeral (khoá tự mất khi chủ chết), không phải dung lượng.",
-    why: "Nhiều process cần một nguồn sự thật chung để điều phối mà không phải tự cài consensus. Cơ chế consensus bên dưới nằm ở topic `consensus`.",
+    why: "Nhiều process cần một nguồn sự thật chung để điều phối mà không phải tự cài consensus. Cơ chế consensus bên dưới nằm ở bài Consensus & Leader Election.",
   },
   story: {
     problem: "Ba instance cùng chạy một job và cùng tự nhận mình là leader vì mỗi instance chỉ nhìn thấy bản thân.",

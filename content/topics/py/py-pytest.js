@@ -1,7 +1,7 @@
 // Khối code theo D13. Khối unittest.mock đã chạy từng câu lệnh trên CPython 3.14.6 (khớp chú thích); khối
 // "patch đúng chỗ" kiểm bằng hai module dựng tay riêng; các khối dùng pytest chỉ được
 // compile (`python -I -m py_compile`) vì máy viết bài không cài pytest (D211).
-// Khái niệm test pyramid, test double: bài `code-testing-fundamentals`. Bài này chỉ dạy API pytest/mock.
+// Khái niệm test pyramid, test double: bài Kiểm thử căn bản. Bài này chỉ dạy API pytest/mock.
 BK.topic({
   id: "py-pytest",
   track: "py",

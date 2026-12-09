@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Dining philosophers", "Các nĩa (lock)", "Nĩa đang bị giữ", "Lấy lock theo id tăng dần"],
-        why: "Mọi người lấy nĩa nhỏ trước thì vòng tròn chờ không khép (4 điều kiện Coffman ở bài `concurrency`).",
+        why: "Mọi người lấy nĩa nhỏ trước thì vòng tròn chờ không khép (4 điều kiện Coffman ở bài Concurrency & Deadlock).",
       },
       {
         cells: ["Rate limiter thread-safe", "`tokens`, thời điểm nạp cuối", "Không chờ: hết token thì từ chối", "Một `Lock` quanh nạp + trừ"],

@@ -45,7 +45,7 @@ BK.topic({
     },
     {
       t: "**`requests` xếp lịch, `limits` chặn trần**: vượt CPU bị throttle dù node rảnh, vượt memory có thể bị **OOM kill**. Request thiếu thì bằng limit.",
-      why: "OOM kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Memory không nén được nên đặt request sát limit; cgroup bên dưới ở bài `container-basics`.",
+      why: "OOM kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Memory không nén được nên đặt request sát limit; cgroup bên dưới ở bài Container là gì?.",
     },
     {
       t: "**QoS class quyết định evict trước**: BestEffort → Burstable → Guaranteed (mọi container CPU và memory request = limit).",
@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**HPA** tính số replica bằng `ceil(currentReplicas × currentMetric / desiredMetric)`; utilization tính **theo request**.",
-      why: "HPA chạy mỗi 15 giây, bỏ qua lệch dưới 10%, và khi scale down lấy đề xuất cao nhất trong 300 giây (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Không khai CPU request thì HPA theo CPU không có mẫu số để tính; scale node ở bài `eks`.",
+      why: "HPA chạy mỗi 15 giây, bỏ qua lệch dưới 10%, và khi scale down lấy đề xuất cao nhất trong 300 giây (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Không khai CPU request thì HPA theo CPU không có mẫu số để tính; scale node ở bài EKS chuyên sâu.",
     },
   ],
   sections: [

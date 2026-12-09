@@ -71,7 +71,7 @@ BK.topic({
           },
           {
             cells: ["`OOMKilled`, exit code 137", "Memory vượt `limits`", "`describe pod`, mục Last State"],
-            why: "Code 137 là 128 cộng tín hiệu 9 (SIGKILL), kernel gửi khi container vượt memory limit. Tăng limit hoặc sửa rò rỉ; chi tiết requests và limits ở bài `k8s-operations`.",
+            why: "Code 137 là 128 cộng tín hiệu 9 (SIGKILL), kernel gửi khi container vượt memory limit. Tăng limit hoặc sửa rò rỉ; chi tiết requests và limits ở bài Chạy ổn định trên Kubernetes.",
           },
           {
             cells: ["`Running` nhưng `0/1 Ready`", "Readiness probe thất bại", "Events, endpoint của probe"],

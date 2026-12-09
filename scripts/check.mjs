@@ -422,9 +422,11 @@ Object.values(problems).forEach((p) => {
 // ── Trỏ chéo và nguồn (rv19): "xem `id`" phải dùng tiêu đề bài; "Vì sao" không mở đầu bằng "Nguồn: URL." ──
 {
   const ids = new Set([...BK.topics, ...BK.problems].map((x) => x.id));
+  const simIds = new Set(BK.sims.map((x) => x.id));
   const scan = (id, path, v) => {
     if (typeof v === "string") {
-      for (const m of v.matchAll(/[Xx]em `([a-z0-9-]+)`/g)) if (ids.has(m[1])) E(id, path, `"xem \`${m[1]}\`": dùng tiêu đề bài thay id`);
+      for (const m of v.matchAll(/(?:[Xx]em |\b(?:topic|bài|problem) )`([a-z0-9-]+)`/g)) if (ids.has(m[1])) E(id, path, `"xem \`${m[1]}\`": dùng tiêu đề bài thay id`);
+      for (const m of v.matchAll(/\bsim `([a-z0-9-]+)`/g)) if (simIds.has(m[1])) E(id, path, `"sim \`${m[1]}\`": dùng tên sim thay id`);
       if (/\.why$/.test(path) && /^Nguồn:\s*https?:\/\/\S+\.\s+\S/.test(v)) E(id, path, '"Vì sao" mở đầu bằng "Nguồn: URL."; đặt URL trong ngoặc cuối câu mang claim');
     } else if (Array.isArray(v)) v.forEach((x, i) => scan(id, `${path}[${i}]`, x));
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "code") scan(id, path ? `${path}.${k}` : k, x);
