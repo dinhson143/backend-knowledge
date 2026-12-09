@@ -115,10 +115,6 @@ BK.topic({
   },
   points: [
     {
-      t: "Cẩn thận Singleton: global state, khó test, multi-thread cần khởi tạo thread-safe.",
-      why: "`getInstance()` tĩnh nên không inject mock được, state rò giữa các test. Hai thread cùng thấy `instance == null` sẽ tạo hai instance: cần lock, double-checked locking hoặc khởi tạo sẵn.",
-    },
-    {
       t: "Strategy vs State: Strategy do **client chọn**; State do **object tự chuyển** khi trạng thái đổi.",
       why: "Cấu trúc class giống nhau, khác ở ai nắm quyền chuyển. Client gọi `setStrategy()`; còn state hiện tại tự quyết state kế tiếp sau mỗi event.",
     },

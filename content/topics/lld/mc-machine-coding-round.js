@@ -22,7 +22,7 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Khung giờ chỉ là gợi ý**: độ dài vòng, IDE, Internet, input từ file tuỳ công ty. Hỏi recruiter trước, hỏi lại interviewer phút đầu.",
+      t: "**Hỏi luật chơi trước**: độ dài vòng, IDE, Internet, input từ file tuỳ công ty; hỏi recruiter rồi hỏi lại interviewer.",
       why: "Hello Interview cũng khuyên “just ask!” (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction). Biết luật chơi quyết định bạn chuẩn bị khung sẵn hay gõ từ đầu.",
     },
     {
@@ -35,7 +35,7 @@ BK.topic({
     },
     {
       t: "**Lỗi nghiệp vụ là exception có tên** (`ParkingError`, `InsufficientBalance`), không `print` hay `return None`. Driver bắt và in.",
-      why: "`return None` buộc mọi chỗ gọi nhớ kiểm, quên là `AttributeError` xa nơi gây lỗi. Exception có tên cho test viết `assertRaises(ParkingError)`.",
+      why: "`return None` buộc mọi chỗ gọi nhớ kiểm, quên là `AttributeError` xa nơi gây lỗi.",
     },
     {
       t: "**Test trong cùng file** bằng `unittest.TestCase`: happy path, lỗi nghiệp vụ, một test cho strategy thay được.",
@@ -70,7 +70,7 @@ BK.topic({
         },
         {
           t: "**55–75': Edge cases + test** — thêm exception nghiệp vụ riêng và unit test cho phần lõi, tới khi test xanh và thông báo lỗi rõ.",
-          why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình.",
+          why: "Interviewer thường thử input xấu (ticket sai, hết chỗ). Exception riêng (`ParkingError`) tách lỗi nghiệp vụ khỏi bug lập trình và cho test viết `assertRaises`.",
         },
         {
           t: "**75–90': Mở rộng + trình bày** — làm hoặc nói cách làm yêu cầu mới. Kết thúc bằng demo chạy được và giải thích trade-off.",
