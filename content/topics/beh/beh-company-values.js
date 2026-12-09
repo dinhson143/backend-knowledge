@@ -25,7 +25,7 @@ BK.topic({
         },
         {
           t: "**Tách thành hành vi** — mỗi giá trị đổi thành một việc người khác nhìn thấy bạn làm.",
-          why: "Người chấm ghi hành vi, không ghi tính từ. Ví dụ Dive Deep thành: bạn tự mở dữ liệu thô và thấy số liệu nói khác điều mọi người tin (gợi ý của site).",
+          why: "Người chấm ghi lại việc bạn đã làm, không ghi tính từ bạn tự nhận. Ví dụ, Dive Deep đổi thành hành vi: bạn tự mở dữ liệu thô và thấy số liệu nói khác điều mọi người đang tin (gợi ý của site).",
         },
         {
           t: "**Gắn chuyện** — mỗi giá trị cần ít nhất một chuyện trong ngân hàng; ô trống thì tìm thêm chuyện thật.",
@@ -77,7 +77,7 @@ BK.topic({
         rows: [
           {
             cells: ["Amazon", "16 Leadership Principles", "Có: phỏng vấn được thiết kế quanh các nguyên tắc này."],
-            why: "Amazon là nơi duy nhất trong bảng nói rõ phỏng vấn xoay quanh bộ giá trị, nên bảng chéo giá trị với chuyện đáng làm kỹ nhất ở đây. Danh sách đầy đủ: https://www.aboutamazon.com/about-us/leadership-principles.",
+            why: "Amazon là công ty duy nhất trong bảng nói rõ buổi phỏng vấn xoay quanh bộ giá trị, nên khi nhắm Amazon, việc lập bảng chéo giá trị với chuyện cần làm kỹ nhất. Danh sách đầy đủ: https://www.aboutamazon.com/about-us/leadership-principles.",
           },
           {
             cells: ["Netflix", "8 giá trị, như Judgment, Candor, Courage, Curiosity", "Trang chỉ nhắc Inclusion khi nói về trải nghiệm phỏng vấn."],

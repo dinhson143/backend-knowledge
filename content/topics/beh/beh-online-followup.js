@@ -7,7 +7,7 @@ BK.topic({
   needs: ["beh-interview-process"],
   tldr: {
     t: "Phỏng vấn online cần thêm ba việc: **tập trước** trên đúng nền tảng, **chia sẻ một cửa sổ** thay vì cả màn hình, có **đường dự phòng** khi rớt mạng. Sau buổi, follow-up qua recruiter.",
-    why: "Amazon dặn tập dùng nền tảng được giao trước buổi (https://atoz.amazon/en-us/jobs/hiring-process/remote-interview). Lỗi máy móc ăn vào thời gian thật của buổi, nên mỗi bước dưới đây chặn một kiểu hỏng.",
+    why: "Amazon dặn tập dùng nền tảng được giao trước buổi (https://atoz.amazon/en-us/jobs/hiring-process/remote-interview). Mỗi phút loay hoay với micro, camera hay chia sẻ màn hình là một phút bị trừ vào chính buổi phỏng vấn, nên mỗi bước dưới đây chặn trước một kiểu sự cố.",
   },
   story: {
     problem: "Ứng viên mất mười phút đầu vì không chia sẻ được màn hình, rồi lộ cả thông báo tin nhắn riêng.",

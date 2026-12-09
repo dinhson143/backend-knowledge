@@ -27,7 +27,7 @@ BK.topic({
       ["Proactivity", "Thay đổi trong phần việc của mình", "Thay đổi cả team, từ 3 người"],
       {
         cells: ["Việc mơ hồ", "Thống nhất với vài người trong team", "Thống nhất stakeholder cả team hoặc tổ chức"],
-        why: "Mức senior chấm việc kéo người liên quan về một hướng thay vì chờ giao việc; xem Ownership & việc mơ hồ.",
+        why: "Ở mức senior, người chấm muốn thấy bạn tự kéo người liên quan về một hướng thay vì chờ được giao việc; xem Ownership & việc mơ hồ.",
       },
       ["Perseverance", "Task nhiều khó khăn kỹ thuật", "Khó khăn đang chặn cả team"],
       {

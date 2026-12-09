@@ -31,7 +31,7 @@ BK.topic({
       },
       {
         cells: ["Khi không đạt", "Trượt hoặc bị xếp cấp thấp hơn.", "Kẹt chờ team, hiếm khi offer bị rút."],
-        why: "Hello Interview gặp ứng viên kẹt ở team match nhiều tháng, và hiếm hơn là offer dự kiến bị rút khi không match được. Down-level đến từ đâu: xem Tín hiệu staff & hiring committee.",
+        why: "Hello Interview gặp ứng viên kẹt ở team match nhiều tháng, và hiếm hơn là offer dự kiến bị rút khi không match được. Vì sao ứng viên bị xếp cấp thấp hơn (down-level): xem Tín hiệu staff & hiring committee.",
       },
     ],
   },
