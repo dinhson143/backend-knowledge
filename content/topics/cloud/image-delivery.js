@@ -65,11 +65,11 @@ BK.topic({
       points: [
         {
           t: "**Digest định danh theo nội dung**: `sha256:` + hash của manifest. Ghi cả tag và digest thì chỉ digest được dùng để kéo.",
-          why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Client nên kiểm nội dung khớp digest (https://github.com/opencontainers/distribution-spec/blob/main/spec.md), nên proxy ở giữa không lén đổi được image.",
+          why: "Client nên kiểm nội dung khớp digest (https://github.com/opencontainers/distribution-spec/blob/main/spec.md), nên proxy ở giữa không lén đổi được image. Quy tắc tag và digest: https://kubernetes.io/docs/concepts/containers/images/.",
         },
         {
           t: "**`imagePullPolicy` đặt lúc tạo object**: digest thì `IfNotPresent`; `:latest` hoặc không tag thì `Always`; tag khác `IfNotPresent`. Sửa image sau **không** đổi policy.",
-          why: "Nguồn: https://kubernetes.io/docs/concepts/containers/images/. Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới.",
+          why: "Push đè `v1.2` rồi restart thì node cũ chạy bản cũ, node mới kéo bản mới (https://kubernetes.io/docs/concepts/containers/images/).",
         },
         {
           t: "**Khoá tag và scan on push**: registry chặn push đè tag đã có và quét mọi image mới.",

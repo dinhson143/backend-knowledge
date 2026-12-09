@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-readable-tests-before-after.svg",
-      caption: "Cùng hàm apply_discount: test khó đọc có tên chung chung, vòng lặp và kỳ vọng chép công thức; test dễ đọc có tên là câu, khối Arrange–Act–Assert và kỳ vọng literal kèm message.",
+      caption: "Cùng hàm apply_discount: test khó đọc có tên chung chung, vòng lặp, kỳ vọng chép công thức; test dễ đọc có tên là câu, Arrange–Act–Assert và kỳ vọng literal kèm message.",
       source: "https://abseil.io/resources/swe-book/html/ch12.html",
     },
   ],

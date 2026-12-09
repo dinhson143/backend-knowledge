@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-defensive-validation-layers.svg",
-      caption: "Năm lớp kiểm từ client tới database, và bốn payload ví dụ dừng ở đâu: `-1` bị Money từ chối, `abc` và thiếu amount bị parse_money từ chối, chỉ `10.50 USD` tới được charge.",
+      caption: "Năm lớp kiểm từ client tới database và nơi bốn payload dừng lại: `-1` bị Money từ chối, `abc` và thiếu amount bị parse_money chặn, chỉ `10.50 USD` tới charge.",
       source: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
     },
   ],

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/ec2-foundations-nitro-imds.svg",
-      caption: "Bên trong một host Nitro: SDK lấy credential role qua IMDSv2 bằng PUT rồi GET, Nitro card đưa EBS qua mạng thành ổ NVMe, còn instance store gắn thẳng trên host.",
+      caption: "Trong host Nitro, SDK lấy credential qua IMDSv2 (PUT rồi GET), Nitro card đưa EBS qua mạng thành ổ NVMe, còn instance store gắn thẳng trên host.",
       source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
     },
   ],
@@ -47,7 +47,7 @@ BK.topic({
       points: [
         {
           t: "**SDK gửi `PUT /latest/api/token`** kèm TTL, tối đa 6 giờ.",
-          why: "Response mang hop limit mặc định 1 nên token không đi quá instance; SSRF thường chỉ điều khiển được một `GET` nên không lấy được token (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
+          why: "TTL tối đa 21.600 giây; token chỉ hợp lệ trên chính instance đó, và `PUT` có header `X-Forwarded-For` bị từ chối. Response mang hop limit mặc định 1 nên token không đi quá instance; SSRF thường chỉ điều khiển được một `GET` nên không lấy được token (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
         },
         {
           t: "**SDK `GET` credential của role** kèm token trong header.",
@@ -55,7 +55,7 @@ BK.topic({
         },
         {
           t: "**SDK cache credential tạm** và ký request tới AWS API.",
-          why: "Credential tạm được xoay, bản mới có ít nhất năm phút trước khi bản cũ hết hạn; gọi IMDS mỗi request sẽ chạm trần 1024 gói mỗi giây của dịch vụ link-local (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html).",
+          why: "Gọi IMDS mỗi request sẽ chạm trần 1024 gói mỗi giây mà IMDS, DNS Resolver và NTP dùng chung (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Bị throttle thì retry với exponential backoff.",
         },
       ],
     },
@@ -67,16 +67,8 @@ BK.topic({
           why: "Credential là tạm thời, được xoay vòng, bản mới có ít nhất năm phút trước khi bản cũ hết hạn (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html). AWS SDK tự lấy chúng, nên không cần access key trong AMI hay biến môi trường.",
         },
         {
-          t: "**IMDSv2 dùng session**: `PUT /latest/api/token` kèm TTL, rồi gửi token trong header mọi `GET`.",
-          why: "TTL tối đa 6 giờ (21.600 giây), token chỉ hợp lệ trên chính instance đó. `PUT` có header `X-Forwarded-For` bị từ chối; `HttpTokens=required` làm `GET` không token nhận `401` (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
-        },
-        {
           t: "**Hop limit** là TTL IP của response `PUT`; mặc định 1, nên token không ra khỏi instance.",
           why: "Container sau một bridge tính là thêm một hop, nên hop limit 1 có thể làm SDK trong container không nhận được token. AWS gợi ý tăng lên 2 hoặc truyền cấu hình thẳng vào container (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Đổi lại, hop limit 2 cho mọi container trên node lấy được credential của node. AMI đặt `imds-support` là `v2.0` thì instance mặc định IMDSv2 và hop limit 2 (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html).",
-        },
-        {
-          t: "**Cache credential**, đừng gọi IMDS mỗi request: IMDS bị throttle theo instance.",
-          why: "Các dịch vụ link-local (IMDS, DNS Resolver, NTP) chung trần 1024 gói mỗi giây (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html). Bị throttle thì retry với exponential backoff.",
         },
       ],
     },

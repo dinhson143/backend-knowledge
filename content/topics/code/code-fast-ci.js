@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-fast-ci-sharding.svg",
-      caption: "Sharding theo thời gian: JUnit XML lượt trước cho bộ chia gom test để ba shard xong gần cùng lúc, báo cáo được gộp, một job tổng if: always() làm required check; chia theo file thì một file to giữ cả suite.",
+      caption: "Sharding theo thời gian: JUnit XML lượt trước giúp bộ chia gom test để ba shard xong gần cùng lúc, rồi gộp báo cáo và một job tổng if: always() làm required check.",
       source: "https://circleci.com/docs/guides/optimize/parallelism-faster-jobs/",
     },
   ],

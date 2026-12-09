@@ -81,7 +81,7 @@ BK.topic({
         rows: [
           {
             cells: ["Phát hiện", "`terraform plan -refresh-only`", "Liệt kê thay đổi bên ngoài, không sửa gì."],
-            why: "Refresh-only chỉ nhằm cập nhật state và output theo object thật (https://developer.hashicorp.com/terraform/cli/commands/plan). Chạy định kỳ với `-detailed-exitcode`: mã 2 nghĩa là có drift.",
+            why: "Refresh-only chỉ cập nhật state và output theo object thật (https://developer.hashicorp.com/terraform/cli/commands/plan). Chạy định kỳ với `-detailed-exitcode`: mã 2 nghĩa là có drift.",
           },
           {
             cells: ["Chấp nhận thay đổi", "Sửa code cho khớp, rồi `apply -refresh-only`", "State và code cùng ghi nhận thực tế mới."],

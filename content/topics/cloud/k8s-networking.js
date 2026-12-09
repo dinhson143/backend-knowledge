@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/k8s-networking-request-path.svg",
-      caption: "Bốn bước của một request từ pod tới Service: hỏi CoreDNS, nhận ClusterIP, service proxy trên node gửi chọn pod, mạng pod do CNI chở gói sang node khác.",
+      caption: "Bốn bước của một request từ pod tới Service: hỏi CoreDNS, nhận ClusterIP, service proxy trên node gửi chọn pod đích, mạng pod do CNI chở gói sang node khác.",
       source: "https://kubernetes.io/docs/concepts/services-networking/",
     },
   ],
@@ -74,7 +74,7 @@ BK.topic({
       points: [
         {
           t: "**`ndots:5`**: tên có ít hơn 5 dấu chấm được ghép lần lượt với từng search domain trước khi hỏi nguyên văn.",
-          why: "Mặc định của glibc là `ndots:1`, trần 15 (https://man7.org/linux/man-pages/man5/resolv.conf.5.html). Vì vậy `api.stripe.com` chỉ có 2 dấu chấm nên được thử với ba search domain của cluster trước, mỗi lần là một câu hỏi tới CoreDNS.",
+          why: "Mặc định của glibc là `ndots:1`, trần 15 (https://man7.org/linux/man-pages/man5/resolv.conf.5.html). Vì vậy `api.stripe.com` (2 dấu chấm) được thử với ba search domain của cluster trước, mỗi lần là một câu hỏi tới CoreDNS.",
         },
         {
           t: "**Hạ `ndots`** bằng `dnsConfig.options` cho pod gọi nhiều tên bên ngoài.",

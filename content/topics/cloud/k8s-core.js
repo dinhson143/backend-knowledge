@@ -62,8 +62,8 @@ BK.topic({
           why: "Như máy điều hoà kéo nhiệt độ phòng về mức đặt (https://kubernetes.io/docs/concepts/architecture/controller/). Job controller không chạy pod: nó bảo API server tạo pod, scheduler và kubelet lo tiếp.",
         },
         {
-          t: "Xoá pod của Deployment: ReplicaSet thấy 2/3 → tạo pod → scheduler gán node → kubelet chạy → EndpointSlice cập nhật.",
-          why: "Phản ứng với trạng thái chứ không với sự kiện, nên lỡ một sự kiện thì lần lặp sau vẫn sửa.",
+          t: "Xoá một pod của Deployment thì ReplicaSet thấy còn 2/3 và tạo pod mới; các thành phần khác làm tiếp.",
+          why: "Scheduler gán node, kubelet chạy container, rồi EndpointSlice cập nhật. Controller phản ứng với trạng thái chứ không với sự kiện, nên lỡ một sự kiện thì lần lặp sau vẫn sửa.",
         },
         {
           t: "`kubectl apply -f` thay vì `kubectl run/scale/set image`; lưu YAML trong Git, để Argo CD hay Flux apply.",
@@ -206,7 +206,7 @@ BK.topic({
   tips: [
     "Mở đầu bằng reconcile loop rồi mới kể object; hiểu vòng lặp là giải thích được tự chữa lành, rolling update, scale.",
     {
-      t: "Tách hai luồng: request (client → Gateway → Service → pod) và thay đổi (`kubectl apply` → API server → controller → kubelet).",
+      t: "Tách hai luồng: request đi từ client qua Gateway, Service tới pod; thay đổi đi từ `kubectl apply` qua API server, controller tới kubelet.",
       why: "Control plane không nằm trên đường traffic: nó sập thì pod vẫn phục vụ, chỉ không ai sửa lệch.",
     },
   ],

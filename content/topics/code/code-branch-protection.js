@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-branch-protection-merge-queue.svg",
-      caption: "Merge queue với ba PR: mỗi nhánh tạm gộp main mới nhất với các PR xếp trước; #1 xanh vào main, #2 đỏ rời hàng, nhánh tạm của #3 được dựng lại không có #2 rồi mới merge.",
+      caption: "Merge queue với ba PR: nhánh tạm gộp main mới nhất với các PR xếp trước; #1 xanh vào main, #2 đỏ rời hàng, #3 được dựng lại không có #2.",
       source: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
     },
   ],

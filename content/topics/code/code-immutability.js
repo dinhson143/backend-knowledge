@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-immutability-aliasing.svg",
-      caption: "Với object sửa được, `party = retire` cho hai tên cùng trỏ một object nên sửa `party` làm hỏng `retire`; với `DateRange` frozen, `replace` tạo object mới và gán field bị chặn.",
+      caption: "Với object sửa được, `party = retire` làm hai tên trỏ cùng object nên sửa `party` hỏng luôn `retire`; với `DateRange` frozen, `replace` tạo object mới còn gán field bị chặn.",
       source: "https://docs.python.org/3/library/dataclasses.html",
     },
   ],

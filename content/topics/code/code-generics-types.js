@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-generics-types-implementations.svg",
-      caption: "Java xoá `T` nên `List<String>` và `List<Integer>` chạy cùng một class, Rust sinh một bản code cho mỗi kiểu, còn .NET giữ type argument và chỉ sinh bản riêng cho value type.",
+      caption: "Java xoá `T` nên `List<String>` và `List<Integer>` cùng một class, Rust sinh một bản code cho mỗi kiểu, .NET giữ type argument và chỉ sinh bản riêng cho value type.",
       source: "https://doc.rust-lang.org/book/ch10-01-syntax.html",
     },
   ],

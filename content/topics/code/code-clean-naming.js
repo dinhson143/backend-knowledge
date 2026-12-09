@@ -16,7 +16,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-clean-naming-abstraction-levels.svg",
-      caption: "Hàm `process(data, flag)` trộn SQL, phí ship và email trong một thân; sau khi tách, `checkout(order)` chỉ gọi các bước có tên ở cùng một mức, chi tiết nằm trong hàm con.",
+      caption: "Hàm `process(data, flag)` trộn SQL, phí ship và email trong một thân; sau khi tách, `checkout(order)` chỉ gọi các bước có tên ở cùng một mức.",
       source: "https://refactoring.com/catalog/extractFunction.html",
     },
   ],

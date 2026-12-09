@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-design-by-contract-withdraw.svg",
-      caption: "Lời gọi `withdraw(30)` trên số dư 100 đi qua precondition, kiểm nghiệp vụ, đổi trạng thái, postcondition và invariant, mỗi chỗ kiểm ghi rõ vi phạm là bug của ai và còn chạy khi `python -O` không.",
+      caption: "Lời gọi `withdraw(30)` trên số dư 100 đi qua precondition, kiểm nghiệp vụ, đổi trạng thái, postcondition và invariant; mỗi chỗ ghi vi phạm là bug của ai, có còn chạy khi `python -O` không.",
       source: "https://www.eiffel.org/doc/eiffel/ET-_Design_by_Contract_%28tm%29%2C_Assertions_and_Exceptions",
     },
   ],

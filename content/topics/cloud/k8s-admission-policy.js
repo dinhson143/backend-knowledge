@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-security", "k8s-operators"],
   tldr: {
     t: "**Admission control** chạy trong API server sau authn, authz và trước khi lưu: mutating sửa object, validating chặn object sai. Luật riêng của tổ chức viết bằng **ValidatingAdmissionPolicy** hoặc policy engine như Kyverno, Gatekeeper.",
-    why: "Pod Security Admission chỉ có ba profile cố định. Xem Kubernetes Security. Luật như “image phải lấy từ registry nội bộ” hay “Deployment phải có label `owner`” cần policy tự viết. Bất kỳ admission controller nào từ chối thì cả request bị từ chối (https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/).",
+    why: "Pod Security Admission chỉ có ba profile cố định, nên luật như “image phải lấy từ registry nội bộ” hay “Deployment phải có label `owner`” cần policy tự viết. Bất kỳ admission controller nào từ chối thì cả request bị từ chối (https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/). Xem Kubernetes Security.",
   },
   story: {
     problem: "Review YAML bằng mắt bỏ sót image `latest`, pod thiếu limits, Service `LoadBalancer` mở ra internet.",

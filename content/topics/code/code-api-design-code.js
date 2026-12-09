@@ -46,10 +46,6 @@ BK.topic({
       t: "**Deprecate trước khi xoá**: giữ hàm cũ, gọi `warnings.warn(..., DeprecationWarning, stacklevel=2)`, xoá ở bản MAJOR sau.",
       why: "PEP 387: thay đổi không tương thích phải qua cảnh báo; CPython giữ tối thiểu hai bản minor, ưu tiên chờ 5 năm (https://peps.python.org/pep-0387/).",
     },
-    {
-      t: "**Parallel change** (expand, migrate, contract): thêm API mới song song, chuyển caller, rồi mới xoá API cũ.",
-      why: "Mỗi bước release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html). Chứng minh không còn caller trước khi xoá: xem Xoá code chết & deprecation nội bộ.",
-    },
     "**Ẩn chi tiết**: tên bắt đầu `_` là nội bộ; `__all__` liệt kê API công khai của module.",
   ],
   sections: [
@@ -60,7 +56,7 @@ BK.topic({
       points: [
         {
           t: "**Expand** — thêm `notify` song song với `notify_user`, phát hành ở bản MINOR.",
-          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ.",
+          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ. Mỗi bước của parallel change release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html).",
         },
         {
           t: "**Deprecate** — `notify_user` phát `DeprecationWarning` rồi gọi `notify`, nên logic chỉ còn một chỗ.",
@@ -72,7 +68,7 @@ BK.topic({
         },
         {
           t: "**Contract** — xoá `notify_user` ở bản MAJOR kế tiếp.",
-          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước (https://peps.python.org/pep-0387/).",
+          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước (https://peps.python.org/pep-0387/). Chứng minh không còn caller trước khi xoá: xem Xoá code chết & deprecation nội bộ.",
         },
       ],
     },

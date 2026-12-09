@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-reading-codebase-trace.svg",
-      caption: "Bảy bước nắm codebase lạ trên ví dụ POST /orders: chạy local, bản đồ thô, hotspot, lần theo request từ route tới Postgres và queue, đọc test, hỏi git vì sao, PR nhỏ đầu tiên.",
+      caption: "Bảy bước nắm codebase lạ trên ví dụ POST /orders, từ chạy local, vẽ bản đồ, tìm hotspot, lần theo request tới Postgres và queue, đến đọc test, hỏi git và PR nhỏ đầu tiên.",
       source: "https://codescene.io/docs/guides/technical/hotspots.html",
     },
   ],

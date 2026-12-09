@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-deep-modules-deep-vs-shallow.svg",
-      caption: "Module sâu như file I/O của Unix có giao diện năm lời gọi mà giấu cả hệ thống file, còn hàm một dòng bọc lời gọi khác có giao diện rộng ngang phần việc nên không giấu gì.",
+      caption: "Module sâu như file I/O của Unix có giao diện năm lời gọi mà giấu cả hệ thống file; hàm một dòng bọc lời gọi khác thì nông, không giấu gì.",
       source: "https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=bookReview",
     },
   ],
@@ -57,7 +57,7 @@ BK.topic({
   ],
   tips: [
     "Review: nếu giao diện gần bằng độ dài cài đặt, module đang nông. Hỏi nó giấu quyết định nào.",
-    "Không dịch máy móc \"hàm ngắn là tốt\": chia nhỏ quá mức tạo nhiều module nông và nhiều phụ thuộc.",
+    "Không hiểu máy móc \"hàm ngắn là tốt\": chia nhỏ quá mức tạo nhiều module nông và nhiều phụ thuộc.",
   ],
   cards: [
     [
