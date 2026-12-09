@@ -1,0 +1,100 @@
+BK.sim({
+  id: "db-deadlock",
+  title: "Deadlock trong PostgreSQL: chuyển tiền hai chiều",
+  topics: ["db-locking"],
+  scenario: "Cùng lúc, T1 chuyển 100 từ tài khoản A sang B, còn T2 chuyển 50 từ B sang A; mỗi transaction phải khoá cả hai dòng.",
+  context: "Mỗi lệnh `UPDATE accounts … WHERE id = ?` khoá dòng đó tới khi transaction commit hoặc rollback. Hai transaction khoá cùng hai dòng theo **thứ tự ngược nhau** thì có thể chờ nhau mãi; PostgreSQL phát hiện vòng chờ và huỷ một bên (https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS). Theo dõi dưới mỗi dòng: số dư và ai đang giữ khoá.",
+  nodes: [
+    { id: "t1", x: 100, y: 60, label: "T1: A → B" },
+    { id: "t2", x: 100, y: 240, label: "T2: B → A" },
+    { id: "a", x: 400, y: 60, label: "Dòng A", s: "500 · không khoá" },
+    { id: "b", x: 400, y: 240, label: "Dòng B", s: "500 · không khoá" },
+    { id: "pg", x: 680, y: 150, label: "PostgreSQL", w: 150, s: "deadlock_timeout=1s" },
+  ],
+  variants: [
+    {
+      name: "Gây deadlock",
+      steps: [
+        {
+          note: "T1 khoá dòng **A**, T2 khoá dòng **B**, cùng lúc.",
+          msgs: [{ par: [["t1", "a", "UPDATE … id='A'"], ["t2", "b", "UPDATE … id='B'"]] }],
+          set: { a: "400 · khoá: T1", b: "450 · khoá: T2", t1: "giữ A", t2: "giữ B" },
+          detail: "T1 trừ A trước vì tiền đi từ A; T2 trừ B trước vì tiền đi từ B. Hai dòng khác nhau nên không ai chờ ai. Số dư mới chưa commit, transaction khác vẫn đọc thấy 500.",
+        },
+        {
+          note: "T1 cần dòng **B** để cộng tiền, nhưng T2 đang giữ: T1 **chờ**.",
+          msgs: [["t1", "b", "UPDATE … id='B'", "warn"]],
+          set: { t1: "giữ A · chờ B" },
+          detail: "Row lock của `UPDATE` xung đột với `UPDATE` khác trên cùng dòng, nên T1 bị chặn tới khi T2 commit hoặc rollback. Đến đây vẫn chỉ là chờ bình thường.",
+        },
+        {
+          note: "T2 cần dòng **A**, nhưng T1 đang giữ: T2 **chờ**, vòng chờ khép lại.",
+          msgs: [["t2", "a", "UPDATE … id='A'", "err"]],
+          set: { t2: "giữ B · chờ A" },
+          bad: ["t1", "t2"],
+          detail: "T1 chờ T2, T2 chờ T1: không bên nào tự tiến được, vì mỗi bên chỉ nhả khoá khi kết thúc transaction. Đây là deadlock.",
+        },
+        {
+          note: "Chờ quá `deadlock_timeout` (mặc định **1s**), PostgreSQL chạy **kiểm tra deadlock** và thấy vòng chờ.",
+          msgs: [{ par: [["pg", "a", "ai chờ ai?"], ["pg", "b", "ai chờ ai?"]] }],
+          set: { pg: "thấy vòng T1 ↔ T2" },
+          bad: ["pg"],
+          detail: "`deadlock_timeout` là thời gian chờ một lock trước khi kiểm tra có deadlock không. Việc kiểm tra khá tốn nên không chạy mỗi lần phải chờ khoá; mặc định 1s (https://www.postgresql.org/docs/current/runtime-config-locks.html).",
+        },
+        {
+          note: "PostgreSQL **huỷ một** transaction (ở đây giả sử T2) với lỗi `40P01 deadlock_detected`.",
+          msgs: [["pg", "t2", "ERROR 40P01", "err"]],
+          set: { t2: "rollback · nhả B", b: "500 · không khoá", pg: "đã huỷ một bên" },
+          bad: ["t2"],
+          detail: "Tài liệu chỉ nói PostgreSQL huỷ một trong các transaction liên quan; bên nào bị huỷ thì **khó đoán và không nên dựa vào**. Mã SQLSTATE `40P01` là `deadlock_detected`, thuộc nhóm `40` (Transaction Rollback) (https://www.postgresql.org/docs/current/errcodes-appendix.html).",
+        },
+        {
+          note: "T1 lấy được B, cộng tiền và **COMMIT**; app **retry** cả transaction của T2.",
+          msgs: [["b", "t1", "1 row", "ok"], ["t1", "a", "COMMIT", "ok"]],
+          set: { t1: "commit", a: "400 · không khoá", b: "600 · không khoá", t2: "app retry từ BEGIN" },
+          good: ["t1"],
+          detail: "T2 rollback nên các thay đổi của nó mất hết; app phải chạy lại **từ `BEGIN`**, không chỉ câu lệnh lỗi. Lần retry tới sau T1 nên thường thành công. Retry không xoá được nguyên nhân: tải cao thì deadlock lặp lại và mỗi lần tốn thêm 1s chờ.",
+          lesson: "Khoá cùng các dòng theo thứ tự ngược nhau tạo vòng chờ; PostgreSQL chỉ phá vòng sau `deadlock_timeout` bằng cách huỷ một bên với `40P01`, nên app luôn phải retry cả transaction.",
+        },
+      ],
+    },
+    {
+      name: "Khoá theo thứ tự id",
+      steps: [
+        {
+          note: "T1 khoá cả hai dòng **theo thứ tự id**: A rồi B.",
+          msgs: [["t1", "a", "FOR UPDATE ORDER BY id", "ok"], ["t1", "b", "rồi tới B", "ok"]],
+          set: { a: "500 · khoá: T1", b: "500 · khoá: T1", t1: "giữ A, B" },
+          detail: "`SELECT … FROM accounts WHERE id IN ('A','B') ORDER BY id FOR UPDATE` khoá các dòng theo thứ tự trả về. Cách khác: app sắp id rồi `UPDATE` dòng id nhỏ trước.",
+        },
+        {
+          note: "T2 chuyển **B → A** nhưng vẫn khoá **A trước**: A đang bị T1 giữ nên T2 **chờ**.",
+          msgs: [["t2", "a", "FOR UPDATE ORDER BY id", "warn"]],
+          set: { t2: "chờ A · chưa giữ gì" },
+          detail: "Chiều chuyển tiền không quyết định thứ tự khoá, id mới quyết định. T2 chờ ngay ở dòng đầu tiên nên **không giữ khoá nào** trong lúc chờ: không thể chặn T1.",
+        },
+        {
+          note: "T1 trừ A, cộng B rồi **COMMIT**, nhả cả hai khoá.",
+          msgs: [["t1", "a", "UPDATE A, B · COMMIT", "ok"]],
+          set: { t1: "commit", a: "400 · không khoá", b: "600 · không khoá" },
+          good: ["t1"],
+          detail: "T1 có mọi khoá cần dùng nên chạy hết không phải chờ ai. Row lock giữ tới cuối transaction rồi nhả cùng lúc.",
+        },
+        {
+          note: "T2 được đánh thức, khoá A rồi B.",
+          msgs: [["a", "t2", "khoá A", "ok"], ["t2", "b", "khoá B", "ok"]],
+          set: { a: "400 · khoá: T2", b: "600 · khoá: T2", t2: "giữ A, B" },
+          detail: "Ở Read Committed, `FOR UPDATE` đọc lại phiên bản mới nhất của dòng sau khi chờ, nên T2 thấy số dư T1 vừa commit (https://www.postgresql.org/docs/current/transaction-iso.html).",
+        },
+        {
+          note: "T2 trừ B, cộng A rồi **COMMIT**, PostgreSQL không phải huỷ ai.",
+          msgs: [["t2", "b", "UPDATE A, B · COMMIT", "ok"]],
+          set: { t2: "commit", a: "450 · không khoá", b: "550 · không khoá", pg: "không có vòng chờ" },
+          good: ["t2", "pg"],
+          detail: "Hai transaction chỉ xếp hàng, không bao giờ mỗi bên giữ một dòng mà chờ dòng kia. Tài liệu PostgreSQL gọi đây là cách phòng deadlock tốt nhất: mọi app khoá nhiều đối tượng theo **một thứ tự nhất quán** (https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS). Vẫn giữ retry cho `40P01` phòng chỗ khác khoá sai thứ tự.",
+          lesson: "Mọi transaction khoá các dòng theo cùng một thứ tự (ví dụ id tăng dần) thì không thể có vòng chờ: người đến sau chỉ chờ, không deadlock.",
+        },
+      ],
+    },
+  ],
+});
