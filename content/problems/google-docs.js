@@ -156,7 +156,7 @@ BK.problem({
       why: {
         bad: "Một máy giới hạn RAM và kết nối, lại là single point of failure.",
         good: "Nhiều server chia tải. Nhưng OT cần một thứ tự duy nhất mỗi doc, nhiều server cùng nhận op phải phối hợp qua mạng, chậm và phức tạp.",
-        great: "Người cùng doc về cùng server nên OT xếp thứ tự tại một chỗ; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc đâu. Đổi chủ thì server mới cầm lease kèm fencing token nên server cũ không ghi được; client gửi lại op chưa ack, bỏ trùng theo `(clientId, seq)`.",
+        great: "Người cùng doc về cùng server nên OT xếp thứ tự tại một chỗ; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc đâu. Server mới cầm fencing token từ ZooKeeper (zxid hoặc version znode); ops log từ chối ghi có token nhỏ hơn token lớn nhất đã thấy, nên server cũ bị pause không ghi được (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Client gửi lại op chưa ack, bỏ trùng theo `(clientId, seq)`.",
       },
     },
     {
