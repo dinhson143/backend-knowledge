@@ -129,8 +129,8 @@ BK.topic({
       title: "Capacity, transaction, stream",
       points: [
         {
-          t: "**On-demand** tính theo request, không cần đoán tải. **Provisioned** đặt RCU/WCU trước, có auto scaling; đổi sang on-demand tối đa 4 lần/24 giờ (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html).",
-          why: "Cả hai mode vẫn chịu trần mỗi partition, nên chọn mode không thay được chọn key đúng.",
+          t: "**On-demand** tính theo request, không cần đoán tải. **Provisioned** đặt RCU/WCU trước, có auto scaling; đổi sang on-demand tối đa 4 lần/24 giờ.",
+          why: "Giới hạn đổi mode: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html. Cả hai mode vẫn chịu trần mỗi partition, nên chọn mode không thay được chọn key đúng.",
         },
         {
           t: "**Transaction** (`TransactWriteItems`) gom tối đa 100 item khác nhau, tổng 4 MB, trong một region, all-or-nothing.",
@@ -141,8 +141,8 @@ BK.topic({
           why: "Retry vì timeout mà cùng token thì không ghi lần hai; đổi tham số mà giữ token thì bị `IdempotentParameterMismatch`.",
         },
         {
-          t: "**DynamoDB Streams** ghi mỗi thay đổi item, giữ 24 giờ, đúng thứ tự trong từng item (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html).",
-          why: "Dùng làm CDC cho search index, cache, analytics. Thứ tự chỉ giữ theo item; record của một transaction có thể xen với transaction khác.",
+          t: "**DynamoDB Streams** ghi mỗi thay đổi item, giữ 24 giờ, đúng thứ tự trong từng item.",
+          why: "Nguồn: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html. Dùng làm CDC cho search index, cache, analytics. Thứ tự chỉ giữ theo item; record của một transaction có thể xen với transaction khác.",
         },
       ],
     },

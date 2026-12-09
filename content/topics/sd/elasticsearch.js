@@ -26,12 +26,12 @@ BK.topic({
       title: "Shard, replica, đường ghi và đọc",
       points: [
         {
-          t: "**Routing**: `shard_num = hash(_routing) % num_primary_shards`, `_routing` mặc định là `_id` (https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field).",
-          why: "Đổi số primary shard là đổi kết quả phép chia lấy dư, nên không đổi tại chỗ được.",
+          t: "**Routing**: `shard_num = hash(_routing) % num_primary_shards`, `_routing` mặc định là `_id`.",
+          why: "Nguồn: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field. Đổi số primary shard là đổi kết quả phép chia lấy dư, nên không đổi tại chỗ được.",
         },
         {
-          t: "**Ghi** vào primary shard, primary chuyển sang mọi replica trong in-sync set, đủ cả mới ack client (https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents).",
-          why: "Primary chết thì replica in-sync lên thay, vẫn có mọi document đã ack.",
+          t: "**Ghi** vào primary shard, primary chuyển sang mọi replica trong in-sync set, đủ cả mới ack client.",
+          why: "Nguồn: https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents. Primary chết thì replica in-sync lên thay, vẫn có mọi document đã ack.",
         },
         {
           t: "**Đọc** từ bất kỳ bản nào, primary hay replica; thêm replica là thêm sức đọc.",
@@ -43,16 +43,16 @@ BK.topic({
       title: "Refresh: vì sao ghi xong chưa tìm thấy",
       points: [
         {
-          t: "**Refresh** ghi buffer thành segment mới mở cho search; mặc định mỗi giây, chỉ với index có search trong 30 giây gần nhất (https://www.elastic.co/docs/manage-data/data-store/near-real-time-search).",
-          why: "Shard không ai search thì bỏ qua refresh nền; search chạm shard đó sẽ kích refresh cho riêng shard đó (https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules).",
+          t: "**Refresh** ghi buffer thành segment mới mở cho search; mặc định mỗi giây, chỉ với index có search trong 30 giây gần nhất.",
+          why: "Nguồn: https://www.elastic.co/docs/manage-data/data-store/near-real-time-search. Shard không ai search thì bỏ qua refresh nền; search chạm shard đó sẽ kích refresh cho riêng shard đó (https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules).",
         },
         {
           t: "Refresh nhẹ, **commit** (flush xuống đĩa) mới đắt. Vì vậy ES là **near real-time**, không phải realtime.",
           why: "Segment mới nằm ở filesystem cache nên đọc được trước khi xuống đĩa.",
         },
         {
-          t: "Cần thấy ngay (test, màn hình vừa tạo xong) thì ghi với `?refresh=wait_for`, không dùng `refresh=true` (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter).",
-          why: "`wait_for` chờ lần refresh kế tiếp; `true` ép refresh ngay, tạo segment tí hon phải merge sau.",
+          t: "Cần thấy ngay (test, màn hình vừa tạo xong) thì ghi với `?refresh=wait_for`, không dùng `refresh=true`.",
+          why: "Nguồn: https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter. `wait_for` chờ lần refresh kế tiếp; `true` ép refresh ngay, tạo segment tí hon phải merge sau.",
         },
         {
           t: "**Nạp lô lớn**: tăng `refresh_interval` hoặc tắt (`-1`) trong lúc nạp, xong thì bật lại.",
@@ -64,8 +64,8 @@ BK.topic({
       title: "Mapping và relevance",
       points: [
         {
-          t: "**Explicit mapping** cho production; dynamic mapping tự đoán kiểu. Field đã map thì gần như không đổi được, phải reindex (https://www.elastic.co/docs/manage-data/data-store/mapping).",
-          why: "Kiểu field quyết định cách index đã dựng; đổi kiểu là dựng lại index đó.",
+          t: "**Explicit mapping** cho production; dynamic mapping tự đoán kiểu. Field đã map thì gần như không đổi được, phải reindex.",
+          why: "Nguồn: https://www.elastic.co/docs/manage-data/data-store/mapping. Kiểu field quyết định cách index đã dựng; đổi kiểu là dựng lại index đó.",
         },
         {
           t: "Một chuỗi thường map hai lần: `text` để full-text search, `keyword` để sort, filter chính xác, aggregation.",
@@ -76,8 +76,8 @@ BK.topic({
           why: "Mỗi field có cấu trúc riêng trong mapping và index của mọi shard.",
         },
         {
-          t: "**Relevance** mặc định là **BM25**, dạng TF/IDF có chuẩn hoá độ dài (https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity).",
-          why: "Từ hiếm trong cả index nặng điểm hơn từ phổ biến; field ngắn khớp được điểm cao hơn field dài. Ý nghĩa hai tham số `k1`, `b`: xem Full-text Search.",
+          t: "**Relevance** mặc định là **BM25**, dạng TF/IDF có chuẩn hoá độ dài.",
+          why: "Nguồn: https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity. Từ hiếm trong cả index nặng điểm hơn từ phổ biến; field ngắn khớp được điểm cao hơn field dài. Ý nghĩa hai tham số `k1`, `b`: xem Full-text Search.",
         },
       ],
     },
@@ -115,8 +115,8 @@ BK.topic({
       },
       points: [
         {
-          t: "Ghi với `version_type=external` dùng version từ DB: ES chỉ nhận khi version mới lớn hơn bản đang lưu (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index).",
-          why: "Event đến lệch thứ tự hay bị retry thì bản cũ không đè được bản mới.",
+          t: "Ghi với `version_type=external` dùng version từ DB: ES chỉ nhận khi version mới lớn hơn bản đang lưu.",
+          why: "Nguồn: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index. Event đến lệch thứ tự hay bị retry thì bản cũ không đè được bản mới.",
         },
         "Đổi mapping: tạo index mới, reindex, chuyển alias sang index mới. App luôn đọc ghi qua alias.",
       ],

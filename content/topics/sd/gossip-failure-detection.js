@@ -40,19 +40,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Một vòng SWIM**: node M ping một node ngẫu nhiên; không có ack trong hạn thì nhờ k node khác ping hộ (**ping-req**).",
-      why: "Không ai nhận được ack thì M coi node đó hỏng. Ping gián tiếp tránh kết luận sai khi chỉ đường mạng giữa M và node đích có vấn đề.",
-    },
-    {
-      t: "**Suspicion**: node không phản hồi chỉ bị \"nghi ngờ\" trước, hết thời gian chờ mới bị coi hỏng.",
-      why: "Node trả lời kịp trong thời gian chờ thì hồi phục. Timeout dài làm giảm báo nhầm nhưng tăng thời gian phát hiện; đây là điều chỉnh cốt lõi.",
-    },
-    {
-      t: "**Tin lan kèm gói ping và ack**, không cần multicast riêng. Độ trễ lan tin tăng theo logarit số node.",
-      why: "Không phát thêm gói nào ngoài ping, ping-req, ack nên tải vẫn hằng số.",
-    },
-    "**Timeout đặt thế nào**: SWIM chọn timeout dựa trên round-trip time đo được, nhỏ hơn protocol period (https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf).",
-    {
       t: "**Cassandra chạy gossip mỗi giây**: cập nhật heartbeat của mình, trao đổi với một node ngẫu nhiên, thử node không liên lạc được.",
       why: "Mỗi vòng cũng nói chuyện với seed node nếu chưa. Trạng thái được đánh phiên bản bằng `(generation, version)` để node bỏ qua thông tin cũ (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
     },

@@ -76,14 +76,6 @@ BK.topic({
       why: "Có lúc CronJob tạo hai Job, có lúc không tạo; Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem `idempotency`.",
     },
     {
-      t: "**Scheduler Agent Supervisor** gồm scheduler (sắp bước, ghi trạng thái và hạn `complete-by`), agent (gọi dịch vụ ngoài, retry trong hạn), supervisor (quét bước trễ).",
-      why: "Trạng thái bước nằm trong kho bền nên khởi động lại scheduler vẫn tiếp tục được việc dở.",
-    },
-    {
-      t: "**Chiếm lần chạy có điều kiện**: một lần ghi có điều kiện đặt `LockedBy`, nên không lấy trùng.",
-      why: "Scheduler đặt `LockedBy` và trạng thái trong cùng một cập nhật có điều kiện. Mỗi cập nhật tiếp theo cũng kiểm `LockedBy` còn khớp, để lần chạy đã quá hạn không đè lên lần thay thế.",
-    },
-    {
       t: "**Supervisor quét có giới hạn** khi kho trạng thái lớn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",
       why: "Quét không giới hạn trên kho lớn tạo tải cho chính kho trạng thái. Tần suất quét là đánh đổi giữa độ trễ phát hiện và tải.",
     },

@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Tìm gốc sau** — bắt đầu từ thay đổi gần đây: deploy, cấu hình, tải.",
-          why: "Hệ thống đang chạy tốt thường hỏng vì một thay đổi, nên đối chiếu thời điểm lỗi với lịch deploy và sửa cấu hình là đường ngắn nhất (https://sre.google/sre-book/effective-troubleshooting/).",
+          why: "Hệ thống đang chạy tốt thường hỏng vì một thay đổi, nên đối chiếu thời điểm lỗi với lịch deploy và sửa cấu hình là đường ngắn nhất (https://sre.google/sre-book/effective-troubleshooting/). Cách ghi và tra thay đổi: xem Change management trong vận hành.",
         },
         {
           t: "**Postmortem không đổ lỗi** khi vượt ngưỡng đặt trước.",
@@ -69,18 +69,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Tuyên bố sự cố sớm** khi cần đội thứ hai, khách thấy sự cố, hoặc một giờ phân tích tập trung vẫn chưa giải được.",
-      why: "Để vấn đề lớn dần hàng giờ rồi mới tuyên bố là lỗi phổ biến (https://sre.google/sre-book/managing-incidents/).",
-    },
-    {
-      t: "**Giảm thiểu trước, tìm gốc sau**: chuyển traffic khỏi cụm hỏng, giảm tải, tắt hệ phụ; giữ log làm bằng chứng cho phân tích sau.",
-      why: "Mục tiêu là làm hệ thống chạy tốt nhất có thể trong hoàn cảnh hiện tại, không phải hiểu ngay nguyên nhân (https://sre.google/sre-book/effective-troubleshooting/).",
-    },
-    {
-      t: "**Kiểm tra thay đổi gần đây** đầu tiên: deploy, sửa cấu hình, thay đổi tải là nguyên nhân thường gặp.",
-      why: "Hệ thống đang chạy tốt có xu hướng tiếp tục chạy tốt cho tới khi có tác động bên ngoài, nên thay đổi gần đây là chỗ khởi đầu hiệu quả (https://sre.google/sre-book/effective-troubleshooting/). Cách ghi và tra thay đổi: xem Change management trong vận hành.",
-    },
-    {
       t: "**Ba lỗi khi không quản lý**: sự cố bị tập trung kỹ thuật quá hẹp, giao tiếp kém và freelancing.",
       why: "Freelancing là thay đổi không báo trước. Ví dụ một lần deploy chưa kiểm tra mà trưởng nhóm xử lý không biết có thể làm sự cố tệ hơn (https://sre.google/sre-book/managing-incidents/).",
     },
@@ -89,12 +77,8 @@ BK.topic({
       why: "Tài liệu được giữ lại làm nguồn cho postmortem. Bàn giao ngầm để hai người cùng tưởng người kia đang chỉ huy (https://sre.google/sre-book/managing-incidents/).",
     },
     {
-      t: "**Postmortem không đổ lỗi** ghi tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo; nhìn nguyên nhân góp phần, không nhìn cá nhân.",
-      why: "Bạn không sửa được con người nhưng sửa được hệ thống và quy trình; không sợ bị đổ lỗi thì người ta mới báo sớm (https://sre.google/sre-book/postmortem-culture/). Theo dõi action item tới khi đóng: xem Postmortem Follow-up & Incident Metrics.",
-    },
-    {
-      t: "**Ngưỡng viết postmortem** đặt trước: ngừng hoặc suy giảm quá ngưỡng, mất dữ liệu, on-call can thiệp, xử lý lâu, giám sát lỗi.",
-      why: "Postmortem chưa được review coi như không tồn tại; bản nháp gửi kỹ sư cấp cao kiểm tra đầy đủ (https://sre.google/sre-book/postmortem-culture/).",
+      t: "**Postmortem ghi gì** — tác động, giảm thiểu, nguyên nhân gốc, hành động tiếp theo.",
+      why: "Bạn không sửa được con người nhưng sửa được hệ thống và quy trình; không sợ bị đổ lỗi thì người ta mới báo sớm. Postmortem chưa được review coi như không tồn tại; bản nháp gửi kỹ sư cấp cao kiểm tra đầy đủ (https://sre.google/sre-book/postmortem-culture/). Theo dõi action item tới khi đóng: xem Postmortem Follow-up & Incident Metrics.",
     },
   ],
   tips: [

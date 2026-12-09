@@ -75,11 +75,11 @@ BK.topic({
         },
         {
           t: "**Page khi user bị ảnh hưởng** — burn rate tăng, đĩa database sắp đầy.",
-          why: "SRE book: chỉ lo nguyên nhân khi nó rất chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/). Một node NotReady thường chỉ làm pod bị dời sang node khác.",
+          why: "SRE book: chỉ lo nguyên nhân khi nó rất chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/). Một node NotReady thường chỉ làm pod bị dời sang node khác; đây là suy luận, không phải câu trích tài liệu.",
         },
         {
           t: "**Ticket cho lệch kéo dài** — rule có `for: 15m` để rollout bình thường không kêu.",
-          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Rollout bình thường cũng làm replica lệch tạm thời.",
+          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Suy luận: rollout bình thường cũng làm replica lệch tạm thời, cửa sổ ngắn sẽ biến mỗi deploy thành một alert.",
         },
       ],
     },
@@ -124,16 +124,8 @@ BK.topic({
       title: "Chọn mức page cho alert hạ tầng",
       points: [
         {
-          t: "**Page khi user bị ảnh hưởng** — user đã hoặc sắp gặp lỗi: SLO burn rate tăng, đĩa database sắp đầy.",
-          why: "Một node NotReady thường chỉ làm pod bị dời sang node khác; đây là suy luận, không phải câu trích tài liệu. SRE book: chỉ lo nguyên nhân khi nó rất chắc chắn và sắp xảy ra (https://sre.google/sre-book/monitoring-distributed-systems/).",
-        },
-        {
-          t: "**Ticket cho lệch kéo dài** — replica mismatch, pod crash loop ở service có dư replica.",
-          why: "Suy luận: các rule này cần người xem trong giờ làm việc, không cần đánh thức ai. Mỗi alert của prometheus-operator có runbook công khai tại runbooks.prometheus-operator.dev. Xem On-call, runbook & Toil. Mức `warning` và `info` của mixin ứng với hướng này; tự nâng lên page cho workload quan trọng.",
-        },
-        {
-          t: "**Dùng `for` và cửa sổ dài** để rule không kêu khi pod restart một lần hay rollout bình thường.",
-          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Suy luận: rollout bình thường cũng làm replica lệch tạm thời, cửa sổ ngắn sẽ biến mỗi deploy thành một alert.",
+          t: "**Warning và info là ticket** — replica mismatch, crash loop ở service dư replica; workload quan trọng thì tự nâng lên page.",
+          why: "Mức `warning` và `info` của mixin ứng với hướng này. Suy luận: các rule này cần người xem trong giờ làm việc, không cần đánh thức ai. Mỗi alert của prometheus-operator có runbook công khai tại runbooks.prometheus-operator.dev. Xem On-call, runbook & Toil.",
         },
       ],
     },

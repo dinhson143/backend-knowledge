@@ -44,31 +44,6 @@ BK.topic({
   },
   sections: [
     {
-      title: "Đánh giá flag an toàn",
-      points: [
-        {
-          t: "**Gom quyết định vào một hàm**: code gọi hàm có tên nghiệp vụ, không đọc tên flag rải rác.",
-          why: "Fowler gọi chỗ rẽ nhánh là toggle point, chỗ cấp quyết định là toggle router. Gắn chặt hai thứ thì đổi logic phải sửa mọi nơi; một hàm như `includeOrderCancellationInEmail()` gom logic về một chỗ (https://martinfowler.com/articles/feature-toggles.html).",
-        },
-        {
-          t: "**Mặc định an toàn khi lỗi**: không đọc được flag thì trả giá trị mặc định, không ném exception.",
-          why: "Đặc tả OpenFeature yêu cầu lời gọi đánh giá flag không được ném lỗi, luôn trả giá trị mặc định khi bất thường, kèm mã lỗi trong evaluation details (https://openfeature.dev/specification/sections/flag-evaluation). Chọn mặc định là hành vi cũ đã chạy ổn, để khi dịch vụ flag sập app rơi về đường đã kiểm chứng.",
-        },
-        {
-          t: "**Chia phần trăm theo user**: băm id user, không bốc ngẫu nhiên mỗi request.",
-          why: "Unleash băm một trường context (`userId`, rồi `sessionId`) cùng `groupId` ra số 0–100; tăng phần trăm thì user cũ vẫn ở trong, thêm user mới. Thiếu cả hai trường thì ra số ngẫu nhiên, user thấy tính năng lúc có lúc không (https://docs.getunleash.io/concepts/stickiness).",
-        },
-        {
-          t: "**Cho xem cấu hình flag đang chạy**, kèm chủ sở hữu, ngày tạo, hạn gỡ.",
-          why: "Fowler đề xuất endpoint trả cấu hình flag hiện tại và file cấu hình có mô tả, metadata (https://martinfowler.com/articles/feature-toggles.html). Khi có sự cố, câu hỏi đầu tiên là production đang bật những gì.",
-        },
-        {
-          t: "**Test hai cấu hình chính**: cấu hình sắp chạy ở production với flag mới bật, và bản dự phòng với flag mới tắt.",
-          why: "Nhiều nhóm test thêm cấu hình bật hết để bắt hỏng sớm. Không cần test mọi tổ hợp vì phần lớn flag không tương tác với nhau (https://martinfowler.com/articles/feature-toggles.html).",
-        },
-      ],
-    },
-    {
       title: "Vòng đời flag tung tính năng mới",
       flow: true,
       points: [
@@ -91,6 +66,31 @@ BK.topic({
         {
           t: "**Xoá cấu hình flag** ở dịch vụ flag, sau khi không còn bản deploy nào đọc nó.",
           why: "Xoá cấu hình trước khi code hết đọc thì code rơi về giá trị mặc định. Không đặt lại tên đã dùng cho flag mới, để bản cũ còn sót không hiểu nhầm.",
+        },
+      ],
+    },
+    {
+      title: "Đánh giá flag an toàn",
+      points: [
+        {
+          t: "**Gom quyết định vào một hàm**: code gọi hàm có tên nghiệp vụ, không đọc tên flag rải rác.",
+          why: "Fowler gọi chỗ rẽ nhánh là toggle point, chỗ cấp quyết định là toggle router. Gắn chặt hai thứ thì đổi logic phải sửa mọi nơi; một hàm như `includeOrderCancellationInEmail()` gom logic về một chỗ (https://martinfowler.com/articles/feature-toggles.html).",
+        },
+        {
+          t: "**Mặc định an toàn khi lỗi**: không đọc được flag thì trả giá trị mặc định, không ném exception.",
+          why: "Đặc tả OpenFeature yêu cầu lời gọi đánh giá flag không được ném lỗi, luôn trả giá trị mặc định khi bất thường, kèm mã lỗi trong evaluation details (https://openfeature.dev/specification/sections/flag-evaluation). Chọn mặc định là hành vi cũ đã chạy ổn, để khi dịch vụ flag sập app rơi về đường đã kiểm chứng.",
+        },
+        {
+          t: "**Chia phần trăm theo user**: băm id user, không bốc ngẫu nhiên mỗi request.",
+          why: "Unleash băm một trường context (`userId`, rồi `sessionId`) cùng `groupId` ra số 0–100; tăng phần trăm thì user cũ vẫn ở trong, thêm user mới. Thiếu cả hai trường thì ra số ngẫu nhiên, user thấy tính năng lúc có lúc không (https://docs.getunleash.io/concepts/stickiness).",
+        },
+        {
+          t: "**Cho xem cấu hình flag đang chạy**, kèm chủ sở hữu, ngày tạo, hạn gỡ.",
+          why: "Fowler đề xuất endpoint trả cấu hình flag hiện tại và file cấu hình có mô tả, metadata (https://martinfowler.com/articles/feature-toggles.html). Khi có sự cố, câu hỏi đầu tiên là production đang bật những gì.",
+        },
+        {
+          t: "**Test hai cấu hình chính**: cấu hình sắp chạy ở production với flag mới bật, và bản dự phòng với flag mới tắt.",
+          why: "Nhiều nhóm test thêm cấu hình bật hết để bắt hỏng sớm. Không cần test mọi tổ hợp vì phần lớn flag không tương tác với nhau (https://martinfowler.com/articles/feature-toggles.html).",
         },
       ],
     },

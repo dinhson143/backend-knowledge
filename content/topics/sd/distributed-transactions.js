@@ -75,8 +75,8 @@ BK.topic({
       },
       points: [
         {
-          t: "Docs ghi rõ `PREPARE TRANSACTION` dành cho transaction manager bên ngoài, không cho code app (https://www.postgresql.org/docs/current/sql-prepare-transaction.html).",
-          why: "Không dùng thì để `max_prepared_transactions = 0` để không ai lỡ tạo rồi quên.",
+          t: "`PREPARE TRANSACTION` dành cho transaction manager bên ngoài, không cho code app.",
+          why: "Docs PostgreSQL ghi rõ điều này (https://www.postgresql.org/docs/current/sql-prepare-transaction.html). Không dùng thì để `max_prepared_transactions = 0` để không ai lỡ tạo rồi quên.",
         },
         {
           t: "Prepared transaction bị quên giữ lock, chặn VACUUM, cực đoan thì dẫn tới XID wraparound.",
@@ -88,8 +88,8 @@ BK.topic({
       title: "Spanner: 2PC trên nhóm Paxos và TrueTime",
       points: [
         {
-          t: "Spanner là hệ đầu tiên chia dữ liệu toàn cầu mà vẫn có **externally-consistent** distributed transaction (https://research.google/pubs/spanner-googles-globally-distributed-database-2/).",
-          why: "External consistency: transaction commit sau thì có timestamp lớn hơn, khớp thời gian thật như strict serializable.",
+          t: "Spanner là hệ đầu tiên chia dữ liệu toàn cầu mà vẫn có **externally-consistent** distributed transaction.",
+          why: "Nguồn: https://research.google/pubs/spanner-googles-globally-distributed-database-2/. External consistency: transaction commit sau thì có timestamp lớn hơn, khớp thời gian thật như strict serializable.",
         },
         {
           t: "Mỗi shard là một nhóm Paxos; coordinator của 2PC cũng được nhân bản bằng Paxos, nên coordinator chết không làm kẹt.",

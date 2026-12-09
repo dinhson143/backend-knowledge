@@ -33,7 +33,7 @@ BK.topic({
       },
       {
         cells: ["Trần", "Có trần cứng: máy lớn nhất của nhà cung cấp.", "Gần như không trần ở tầng app; trần chuyển xuống database."],
-        why: "Thêm app server nhân số kết nối tới database, nên trần chuyển xuống tầng có state. Xem Sharding & Partitioning cho phép tính instance × shard × pool. Xem Khi nào Scale Up vẫn là đáp án.",
+        why: "Thêm app server nhân số kết nối tới database, nên trần chuyển xuống tầng có state. Phép tính instance × shard × pool: xem Sharding & Partitioning; khi nào máy to vẫn đúng: xem Khi nào Scale Up vẫn là đáp án.",
       },
       {
         cells: ["Khi hỏng", "Một máy là SPOF: máy chết thì dịch vụ ngừng.", "Một instance chết thì load balancer bỏ nó, phần còn lại gánh."],
@@ -121,7 +121,7 @@ BK.topic({
   points: [
     {
       t: "**App trước, database sau** — scale out tầng app trước; database có state nên scale khó nhất.",
-      why: "Thêm app server rẻ và đảo ngược được; database thì cần replica cho đọc và shard cho ghi. Xem Scaling Reads và Sharding & Partitioning. Xem Scale Cube: trục X, Y, Z.",
+      why: "Thêm app server rẻ và đảo ngược được; database thì cần replica cho đọc và shard cho ghi. Xem Scaling Reads, Sharding & Partitioning và Scale Cube: trục X, Y, Z.",
     },
     {
       t: "**Instance chết bất cứ lúc nào** — thiết kế để mất một instance không mất dữ liệu.",

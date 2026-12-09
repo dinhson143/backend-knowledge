@@ -31,11 +31,11 @@ BK.topic({
         },
         {
           t: "**Lockfile chốt version và hash** của cả cây, kể cả transitive.",
-          why: "Mỗi mục trong `package-lock.json` có `integrity` là chuỗi Subresource Integrity (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Registry trả file khác cùng version thì hash không khớp và cài thất bại.",
+          why: "Mỗi mục trong `package-lock.json` có `integrity` là chuỗi Subresource Integrity sha512 hoặc sha1 (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Registry hay proxy trả file khác cùng version thì hash không khớp và cài thất bại.",
         },
         {
-          t: "**CI cài bằng `npm ci`** — lock lệch manifest thì fail.",
-          why: "`npm ci` không ghi lại lockfile (https://docs.npmjs.com/cli/v11/commands/npm-ci). Dùng `npm install` trong CI thì lockfile có thể bị sửa, cây cài ra khác bản đã review.",
+          t: "**CI cài bằng `npm ci`** — chế độ frozen: lock lệch manifest thì fail, không âm thầm resolve lại.",
+          why: "`npm ci` xoá `node_modules`, báo lỗi khi lock không khớp `package.json` và không ghi lại lockfile (https://docs.npmjs.com/cli/v11/commands/npm-ci). Dùng `npm install` trong CI thì lockfile có thể bị sửa, cây cài ra khác bản đã review. Bản Python: xem venv, pip, uv & pyproject.toml.",
         },
         {
           t: "**Review diff lockfile**, nhất là package transitive mới.",
@@ -43,7 +43,7 @@ BK.topic({
         },
         {
           t: "**Auto-merge chỉ patch có test đủ tin**; major cần người đọc changelog.",
-          why: "Major theo SemVer là thay đổi không tương thích (https://semver.org/). Auto-merge chuyển rủi ro sang test suite: test yếu thì bản lỗi vào thẳng nhánh chính.",
+          why: "Major theo SemVer là thay đổi không tương thích (https://semver.org/), nên cần người đọc breaking change. Auto-merge chuyển rủi ro sang test suite: test yếu thì bản lỗi vào thẳng nhánh chính.",
         },
       ],
     },
@@ -79,20 +79,8 @@ BK.topic({
           why: "npm không publish `package-lock.json` và bỏ qua nó nếu nằm ngoài project gốc (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Library ghim chặt thì app dùng nó bị khoá theo, dễ trùng lặp hoặc xung đột version.",
         },
         {
-          t: "**CI cài ở chế độ frozen**: lockfile lệch manifest thì fail, không âm thầm resolve lại.",
-          why: "`npm ci` xoá `node_modules`, báo lỗi khi lock không khớp `package.json`, không ghi lại lock (https://docs.npmjs.com/cli/v11/commands/npm-ci). `npm install` trong CI có thể sửa lockfile và cài cây khác bản đã review. Bản Python: xem venv, pip, uv & pyproject.toml.",
-        },
-        {
-          t: "**Lockfile ghi hash** của từng artifact để kiểm file tải về đúng bản đã khoá.",
-          why: "Mỗi mục trong `package-lock.json` có trường `integrity` là chuỗi Subresource Integrity sha512 hoặc sha1 (https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json). Registry hay proxy trả file khác cùng version thì hash không khớp.",
-        },
-        {
           t: "**Go không cần lockfile**: minimal version selection chọn version thấp nhất thoả mọi `go.mod`; `go.sum` giữ hash.",
           why: "MVS lấy version cao nhất trong các yêu cầu tối thiểu, nên bản mới phát hành không làm đổi build list (https://go.dev/ref/mod#minimal-version-selection). Hash lần đầu tải được đối chiếu với checksum database, trừ module khớp `GOPRIVATE` hoặc `GONOSUMDB` (https://go.dev/ref/mod).",
-        },
-        {
-          t: "**Review diff của lockfile** trong PR, nhất là package transitive mới xuất hiện.",
-          why: "Một dòng đổi trong manifest có thể kéo vào hàng chục package mới. Package lạ trong lockfile là chỗ package độc lọt vào mà không ai thấy trong `package.json`.",
         },
       ],
     },
@@ -120,10 +108,6 @@ BK.topic({
         ],
       },
       points: [
-        {
-          t: "**Auto-merge patch chỉ khi có test đủ tin**; major luôn cần người đọc changelog.",
-          why: "Auto-merge chuyển rủi ro sang test suite: test yếu thì bản lỗi vào thẳng nhánh chính. Major theo SemVer là thay đổi không tương thích (https://semver.org/), nên cần đọc breaking change.",
-        },
         {
           t: "**Bật cả version lẫn security update**: Dependabot chạy chúng thành hai luồng riêng.",
           why: "Cooldown chỉ áp cho version update; security update có giới hạn PR riêng (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). Team chỉ bật security update thì tụt version dần, tới lúc vá CVE phải nhảy nhiều major cùng lúc.",
