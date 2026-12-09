@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một gói mất trên đường: HTTP/1.1 chỉ chặn kết nối chứa gói đó, HTTP/2 làm mọi stream trên kết nối TCP chờ gói được gửi lại, HTTP/3 trên QUIC chỉ chặn stream chứa gói</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <style>
+      .A { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .B { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .C { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .L { fill: #fdecec; stroke: #dc2626; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .G { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .pk { font-size: 12.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .pg { font-size: 12.5px; font-weight: 650; fill: #94a3b8; text-anchor: middle; }
+      .hl { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .bad { font-size: 12px; fill: #b91c1c; }
+      .ok { font-size: 12px; fill: #0f7a5f; }
+      .lg { font-size: 12px; fill: #1f2937; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="28">Ba stream A, B, C gửi xen kẽ; gói A2 mất và được gửi lại sau (A2'). Ai phải chờ?</text>
+  <rect class="grp" x="16" y="44" width="728" height="128" rx="10"/>
+  <text class="hl" x="28" y="66">HTTP/1.1</text><text class="sc" x="28" y="84">một request một lúc</text><text class="sc" x="28" y="98">mỗi kết nối TCP</text>
+  <text class="sc" x="162" y="71">kết nối 1</text>
+  <rect class="A" x="222" y="54" width="52" height="24" rx="5"/><text class="pk" x="248.0" y="70.5">A1</text>
+  <rect class="L" x="284" y="54" width="52" height="24" rx="5"/><text class="pk" x="310.0" y="70.5">A2</text>
+  <rect class="A" x="532" y="54" width="52" height="24" rx="5"/><text class="pk" x="558.0" y="70.5">A2'</text>
+  <text class="sc" x="162" y="107">kết nối 2</text>
+  <rect class="B" x="222" y="90" width="52" height="24" rx="5"/><text class="pk" x="248.0" y="106.5">B1</text>
+  <rect class="B" x="284" y="90" width="52" height="24" rx="5"/><text class="pk" x="310.0" y="106.5">B2</text>
+  <text class="sc" x="162" y="143">kết nối 3</text>
+  <rect class="C" x="222" y="126" width="52" height="24" rx="5"/><text class="pk" x="248.0" y="142.5">C1</text>
+  <rect class="C" x="284" y="126" width="52" height="24" rx="5"/><text class="pk" x="310.0" y="142.5">C2</text>
+  <path d="M342,72 L526,72" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+  <text class="bad" x="356" y="64">kết nối 1 chờ gửi lại</text>
+  <text class="ok" x="356" y="107">kết nối 2, 3 không bị ảnh hưởng</text>
+  <circle class="n" cx="310" cy="46" r="10"/><text class="nt" x="310" y="50">1</text>
+  <rect class="grp" x="16" y="184" width="728" height="140" rx="10"/>
+  <text class="hl" x="28" y="206">HTTP/2</text><text class="sc" x="28" y="224">mọi stream chung</text><text class="sc" x="28" y="238">một kết nối TCP</text>
+  <rect class="A" x="222" y="206" width="52" height="26" rx="5"/><text class="pk" x="248.0" y="223.5">A1</text>
+  <rect class="B" x="284" y="206" width="52" height="26" rx="5"/><text class="pk" x="310.0" y="223.5">B1</text>
+  <rect class="C" x="346" y="206" width="52" height="26" rx="5"/><text class="pk" x="372.0" y="223.5">C1</text>
+  <rect class="L" x="408" y="206" width="52" height="26" rx="5"/><text class="pk" x="434.0" y="223.5">A2</text>
+  <rect class="G" x="470" y="206" width="52" height="26" rx="5"/><text class="pg" x="496.0" y="223.5">B2</text>
+  <rect class="G" x="532" y="206" width="52" height="26" rx="5"/><text class="pg" x="558.0" y="223.5">C2</text>
+  <rect class="A" x="594" y="206" width="52" height="26" rx="5"/><text class="pk" x="620.0" y="223.5">A2'</text>
+  <circle class="n" cx="434" cy="198" r="10"/><text class="nt" x="434" y="202">2</text>
+  <path d="M474,238 L474,246 L580,246 L580,238" stroke="#dc2626" stroke-width="1.4" fill="none"/>
+  <circle class="n" cx="527" cy="256" r="10"/><text class="nt" x="527" y="260">3</text>
+  <text class="bad" x="256" y="278">B2, C2 đã tới nhưng TCP chưa giao cho app vì dòng byte phải đúng thứ tự,</text>
+  <text class="bad" x="256" y="296">nên B, C cùng chờ A2': head-of-line blocking tầng transport.</text>
+  <text class="sc" x="652" y="224">gửi lại</text>
+  <rect class="grp" x="16" y="336" width="728" height="120" rx="10"/>
+  <text class="hl" x="28" y="358">HTTP/3</text><text class="sc" x="28" y="376">mỗi request một</text><text class="sc" x="28" y="390">QUIC stream</text>
+  <rect class="A" x="222" y="358" width="52" height="26" rx="5"/><text class="pk" x="248.0" y="375.5">A1</text>
+  <rect class="B" x="284" y="358" width="52" height="26" rx="5"/><text class="pk" x="310.0" y="375.5">B1</text>
+  <rect class="C" x="346" y="358" width="52" height="26" rx="5"/><text class="pk" x="372.0" y="375.5">C1</text>
+  <rect class="L" x="408" y="358" width="52" height="26" rx="5"/><text class="pk" x="434.0" y="375.5">A2</text>
+  <rect class="B" x="470" y="358" width="52" height="26" rx="5"/><text class="pk" x="496.0" y="375.5">B2</text>
+  <rect class="C" x="532" y="358" width="52" height="26" rx="5"/><text class="pk" x="558.0" y="375.5">C2</text>
+  <rect class="A" x="594" y="358" width="52" height="26" rx="5"/><text class="pk" x="620.0" y="375.5">A2'</text>
+  <circle class="n" cx="496" cy="350" r="10"/><text class="nt" x="496" y="354">4</text>
+  <text class="ok" x="256" y="412">QUIC giao B2, C2 ngay cho stream B và C;</text>
+  <text class="bad" x="256" y="430">chỉ stream A chờ A2' gửi lại.</text>
+  <text class="sc" x="652" y="376">gửi lại</text>
+  <rect x="16" y="468" width="728" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle class="n" cx="34" cy="486" r="9"/><text class="nt" x="34" y="490">1</text>
+  <text class="lg" x="50" y="490">HTTP/1.1: mất A2 chỉ chặn kết nối 1; muốn song song phải mở nhiều kết nối, mỗi cái một handshake.</text>
+  <circle class="n" cx="34" cy="508" r="9"/><text class="nt" x="34" y="512">2</text>
+  <text class="lg" x="50" y="512">HTTP/2: ba stream chia frame trên một kết nối TCP; gói chứa A2 mất.</text>
+  <circle class="n" cx="34" cy="530" r="9"/><text class="nt" x="34" y="534">3</text>
+  <text class="lg" x="50" y="534">TCP giữ B2, C2 trong buffer tới khi A2 được gửi lại: mọi stream đứng chờ.</text>
+  <circle class="n" cx="34" cy="552" r="9"/><text class="nt" x="34" y="556">4</text>
+  <text class="lg" x="50" y="556">HTTP/3: QUIC khôi phục theo từng stream, nên chỉ stream A chờ; B và C đi tiếp.</text>
+  <text class="sc" x="50" y="578">Nét đứt đỏ: gói mất. Nét đứt xám: đã tới nhưng chưa giao cho ứng dụng. Nguồn: RFC 9113 §1, RFC 9114 §2.</text>
+</svg>

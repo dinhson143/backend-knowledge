@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Expand/contract khi đổi tên cột phone thành phone_number: năm lần deploy riêng. 1 thêm cột mới và ghi cả hai; 2 backfill theo lô; 3 đọc cột mới, vẫn ghi cả hai; 4 thôi ghi cột cũ; 5 xoá cột cũ. Ở mọi bước, rollback về bước trước vẫn chạy đúng.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .off { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .cd { font-size: 11.5px; font-family: 'JetBrains Mono', Consolas, monospace; fill: #1f2937; }
+      .cs { font-size: 10.5px; fill: #475569; text-anchor: end; }
+      .io { font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ok { font-size: 11.5px; fill: #0f7a5c; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="28">Đổi tên cột không làm một lần: mỗi cột dưới đây là một lần deploy riêng.</text>
+  <rect class="grp" x="20" y="46" width="132" height="196" rx="10"/>
+  <circle class="n" cx="34" cy="60" r="9"/><text class="nt" x="34" y="64">1</text>
+  <text class="hc" x="92" y="66">Expand</text>
+  <text class="sc" x="86" y="84">thêm cột mới</text>
+  <rect class="app" x="28" y="96" width="116" height="40" rx="6"/>
+  <text class="cd" x="36" y="113">phone</text>
+  <text class="cs" x="138" y="129">đang dùng</text>
+  <rect class="ext" x="28" y="142" width="116" height="40" rx="6"/>
+  <text class="cd" x="36" y="159">phone_number</text>
+  <text class="cs" x="138" y="175">mới, rỗng</text>
+  <text class="io" x="86" y="206">ghi: cả hai cột</text>
+  <text class="io" x="86" y="226">đọc: phone</text>
+  <path class="ln" d="M153,150 L164,150" marker-end="url(#a)"/>
+  <rect class="grp" x="165" y="46" width="132" height="196" rx="10"/>
+  <circle class="n" cx="179" cy="60" r="9"/><text class="nt" x="179" y="64">2</text>
+  <text class="hc" x="237" y="66">Backfill</text>
+  <text class="sc" x="231" y="84">chép dữ liệu cũ</text>
+  <rect class="app" x="173" y="96" width="116" height="40" rx="6"/>
+  <text class="cd" x="181" y="113">phone</text>
+  <text class="cs" x="283" y="129">đang dùng</text>
+  <rect class="srv" x="173" y="142" width="116" height="40" rx="6"/>
+  <text class="cd" x="181" y="159">phone_number</text>
+  <text class="cs" x="283" y="175">đã đủ</text>
+  <text class="io" x="231" y="206">ghi: cả hai cột</text>
+  <text class="io" x="231" y="226">đọc: phone</text>
+  <path class="ln" d="M298,150 L309,150" marker-end="url(#a)"/>
+  <rect class="grp" x="310" y="46" width="132" height="196" rx="10"/>
+  <circle class="n" cx="324" cy="60" r="9"/><text class="nt" x="324" y="64">3</text>
+  <text class="hc" x="382" y="66">Đọc cột mới</text>
+  <text class="sc" x="376" y="84">đổi chỗ đọc</text>
+  <rect class="app" x="318" y="96" width="116" height="40" rx="6"/>
+  <text class="cd" x="326" y="113">phone</text>
+  <text class="cs" x="428" y="129">đang dùng</text>
+  <rect class="srv" x="318" y="142" width="116" height="40" rx="6"/>
+  <text class="cd" x="326" y="159">phone_number</text>
+  <text class="cs" x="428" y="175">đang dùng</text>
+  <text class="io" x="376" y="206">ghi: cả hai cột</text>
+  <text class="io" x="376" y="226">đọc: phone_number</text>
+  <path class="ln" d="M443,150 L454,150" marker-end="url(#a)"/>
+  <rect class="grp" x="455" y="46" width="132" height="196" rx="10"/>
+  <circle class="n" cx="469" cy="60" r="9"/><text class="nt" x="469" y="64">4</text>
+  <text class="hc" x="527" y="66">Thôi ghi cũ</text>
+  <text class="sc" x="521" y="84">cột cũ đứng yên</text>
+  <rect class="off" x="463" y="96" width="116" height="40" rx="6"/>
+  <text class="cd" x="471" y="113">phone</text>
+  <text class="cs" x="573" y="129">không ai ghi</text>
+  <rect class="srv" x="463" y="142" width="116" height="40" rx="6"/>
+  <text class="cd" x="471" y="159">phone_number</text>
+  <text class="cs" x="573" y="175">đang dùng</text>
+  <text class="io" x="521" y="206">ghi: phone_number</text>
+  <text class="io" x="521" y="226">đọc: phone_number</text>
+  <path class="ln" d="M588,150 L599,150" marker-end="url(#a)"/>
+  <rect class="grp" x="600" y="46" width="132" height="196" rx="10"/>
+  <circle class="n" cx="614" cy="60" r="9"/><text class="nt" x="614" y="64">5</text>
+  <text class="hc" x="672" y="66">Contract</text>
+  <text class="sc" x="666" y="84">xoá cột cũ</text>
+  <rect class="bad" x="608" y="96" width="116" height="40" rx="6"/>
+  <text class="cd" x="616" y="113" text-decoration="line-through">phone</text>
+  <text class="cs" x="718" y="129">đã xoá</text>
+  <rect class="srv" x="608" y="142" width="116" height="40" rx="6"/>
+  <text class="cd" x="616" y="159">phone_number</text>
+  <text class="cs" x="718" y="175">đang dùng</text>
+  <text class="io" x="666" y="206">ghi: phone_number</text>
+  <text class="io" x="666" y="226">đọc: phone_number</text>
+  <rect class="srv" x="20" y="256" width="720" height="30" rx="8"/>
+  <text class="ok" x="380" y="276" text-anchor="middle">Ở mọi bước, rollback về bản của bước trước vẫn chạy đúng với dữ liệu hiện có.</text>
+  <line x1="20" y1="304" x2="740" y2="304" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="326" r="8"/><text class="nt" x="28" y="330">1</text>
+  <text class="lg" x="42" y="330">Thêm cột phone_number cạnh phone; code mới ghi cả hai, vẫn đọc phone.</text>
+  <circle class="n" cx="28" cy="346" r="8"/><text class="nt" x="28" y="350">2</text>
+  <text class="lg" x="42" y="350">Backfill phone_number theo lô vài nghìn dòng, không dùng một UPDATE lớn.</text>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">3</text>
+  <text class="lg" x="42" y="370">Deploy code đọc phone_number; vẫn ghi cả hai để rollback về bước 2 còn đúng.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">4</text>
+  <text class="lg" x="42" y="390">Deploy code thôi ghi phone; không còn bản nào đọc phone.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">5</text>
+  <text class="lg" x="42" y="410">Xoá cột phone bằng một lần deploy riêng, đi cuối cùng.</text>
+</svg>

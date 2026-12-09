@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường ghi Kafka: producer chọn partition theo key, gom batch và nén, gửi kèm producer ID và sequence; leader append vào log qua page cache; follower kéo bản sao; leader ack theo acks</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .cell { fill: #eef2f7; stroke: #94a3b8; }
+      .new { fill: #fff3db; stroke: #e08a00; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .o { font-size: 11px; fill: #334155; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ba bước đầu ở producer quyết định thứ tự và throughput; ba bước sau ở broker quyết định độ bền.</text>
+
+  <!-- Producer -->
+  <rect class="grp" x="16" y="42" width="232" height="282" rx="12"/>
+  <text class="hl" x="28" y="62">Producer</text>
+  <rect class="app" x="30" y="74" width="204" height="44" rx="8"/>
+  <text class="hc" x="132" y="93">send(key = order-42)</text>
+  <text class="sc" x="132" y="110">key là đơn vị giữ thứ tự</text>
+  <rect class="box" x="30" y="148" width="204" height="44" rx="8"/>
+  <text class="hc" x="132" y="167">hash(key) % 3 → P1</text>
+  <text class="sc" x="132" y="184">không key: sticky partitioner</text>
+  <rect class="box" x="30" y="222" width="204" height="88" rx="8"/>
+  <text class="hc" x="132" y="241">Batch của P1</text>
+  <rect class="cell" x="56" y="252" width="26" height="22"/><rect class="cell" x="82" y="252" width="26" height="22"/><rect class="cell" x="108" y="252" width="26" height="22"/><rect class="cell" x="134" y="252" width="26" height="22"/><rect class="new" x="160" y="252" width="26" height="22"/>
+  <text class="sc" x="132" y="290">linger.ms, batch.size</text>
+  <text class="sc" x="132" y="304">nén cả batch: lz4, zstd</text>
+  <path class="ln" d="M132,118 L132,146" marker-end="url(#a)"/>
+  <circle class="n" cx="148" cy="132" r="9"/><text class="nt" x="148" y="136">1</text>
+  <path class="ln" d="M132,192 L132,220" marker-end="url(#a)"/>
+  <circle class="n" cx="148" cy="206" r="9"/><text class="nt" x="148" y="210">2</text>
+
+  <!-- Broker 1: leader -->
+  <rect class="grp" x="300" y="42" width="210" height="282" rx="12"/>
+  <text class="hl" x="312" y="62">Broker 1</text>
+  <rect class="srv" x="314" y="74" width="182" height="120" rx="8"/>
+  <text class="hc" x="405" y="94">Leader P1</text>
+  <rect class="cell" x="330" y="106" width="30" height="28"/><rect class="cell" x="360" y="106" width="30" height="28"/><rect class="cell" x="390" y="106" width="30" height="28"/><rect class="new" x="420" y="106" width="30" height="28"/>
+  <text class="o" x="345" y="124">0</text><text class="o" x="375" y="124">1</text><text class="o" x="405" y="124">2</text><text class="o" x="435" y="124">3</text>
+  <text class="sc" x="405" y="154">append cuối log, vào page cache</text>
+  <text class="sc" x="405" y="170">OS tự flush, không fsync</text>
+  <rect class="box" x="314" y="206" width="182" height="58" rx="8"/>
+  <text class="hc" x="405" y="226">Nhớ (PID, seq) cuối</text>
+  <text class="sc" x="405" y="244">seq đã thấy: bỏ, không ghi lại</text>
+  <text class="sc" x="405" y="292">acks = 0 / 1 / all</text>
+  <text class="sc" x="405" y="308">all: chờ đủ ISR ghi xong</text>
+
+  <!-- Followers -->
+  <rect class="grp" x="560" y="42" width="184" height="282" rx="12"/>
+  <text class="hl" x="572" y="62">Broker 2 và 3</text>
+  <rect class="box" x="574" y="78" width="156" height="72" rx="8"/>
+  <text class="hc" x="652" y="98">Follower P1</text>
+  <rect class="cell" x="598" y="110" width="26" height="24"/><rect class="cell" x="624" y="110" width="26" height="24"/><rect class="cell" x="650" y="110" width="26" height="24"/><rect class="new" x="676" y="110" width="26" height="24"/>
+  <rect class="box" x="574" y="168" width="156" height="72" rx="8"/>
+  <text class="hc" x="652" y="188">Follower P1</text>
+  <rect class="cell" x="598" y="200" width="26" height="24"/><rect class="cell" x="624" y="200" width="26" height="24"/><rect class="cell" x="650" y="200" width="26" height="24"/>
+  <text class="sc" x="652" y="270">ISR = replica theo kịp leader</text>
+  <text class="sc" x="652" y="286">tụt quá replica.lag.time.max.ms</text>
+  <text class="sc" x="652" y="302">thì bị loại khỏi ISR</text>
+
+  <!-- 3: gửi batch kèm PID, seq -->
+  <path class="ln" d="M234,250 L312,250" marker-end="url(#a)"/>
+  <circle class="n" cx="272" cy="236" r="9"/><text class="nt" x="272" y="240">3</text>
+  <!-- 4: leader append -->
+  <circle class="n" cx="480" cy="94" r="9"/><text class="nt" x="480" y="98">4</text>
+  <!-- 5: follower kéo -->
+  <path class="ln" d="M496,114 L572,114" marker-end="url(#a)"/>
+  <path class="ln" d="M496,150 C530,150 540,204 572,204" marker-end="url(#a)"/>
+  <circle class="n" cx="534" cy="100" r="9"/><text class="nt" x="534" y="104">5</text>
+  <!-- 6: ack về producer -->
+  <path class="ln dash" d="M312,286 L234,286" marker-end="url(#a)"/>
+  <circle class="n" cx="272" cy="300" r="9"/><text class="nt" x="272" y="304">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="342" x2="740" y2="342" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
+  <text class="lg" x="42" y="366">Chọn partition: cùng key thì cùng partition.</text>
+  <circle class="n" cx="28" cy="386" r="8"/><text class="nt" x="28" y="390">2</text>
+  <text class="lg" x="42" y="390">Gom batch theo linger.ms, batch.size rồi nén.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">3</text>
+  <text class="lg" x="42" y="414">Gửi batch kèm producer ID và sequence.</text>
+  <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">4</text>
+  <text class="lg" x="402" y="366">Leader append vào cuối log qua page cache.</text>
+  <circle class="n" cx="388" cy="386" r="8"/><text class="nt" x="388" y="390">5</text>
+  <text class="lg" x="402" y="390">Follower kéo bản sao; độ bền nhờ replication.</text>
+  <circle class="n" cx="388" cy="410" r="8"/><text class="nt" x="388" y="414">6</text>
+  <text class="lg" x="402" y="414">Leader ack theo acks (nét đứt = phản hồi).</text>
+</svg>

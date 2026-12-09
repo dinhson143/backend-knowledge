@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chuyển tenant 42 từ shard A sang shard B: registry đánh dấu migrating, chép và bám thay đổi, dừng ghi ngắn của riêng tenant đó, đổi shard trong registry kèm version mới, gateway bỏ cache định tuyến cũ, rồi mở ghi vào shard B; ghi theo cache cũ bị shard A từ chối</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .warn { font-size: 11.5px; fill: #c2410c; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .rl { stroke: #c2410c; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Chỉ tenant 42 dời chỗ; các tenant khác trên shard A vẫn ghi bình thường.</text>
+
+  <!-- Control plane -->
+  <rect class="srv" x="250" y="44" width="250" height="76" rx="8"/>
+  <text class="hc" x="375" y="66">Tenant registry</text>
+  <text class="sc" x="375" y="86">trước: tenant 42 → shard A · v7</text>
+  <text class="sc" x="375" y="104">sau bước 4: tenant 42 → shard B · v8</text>
+
+  <rect class="ext" x="570" y="44" width="170" height="76" rx="8"/>
+  <text class="hc" x="655" y="70">Job chuyển tenant</text>
+  <text class="sc" x="655" y="90">control plane</text>
+  <text class="sc" x="655" y="106">ghi tiến độ từng bước</text>
+
+  <!-- Data plane -->
+  <rect class="app" x="20" y="200" width="180" height="96" rx="8"/>
+  <text class="hc" x="110" y="224">Gateway / app</text>
+  <text class="sc" x="110" y="244">cache registry trong RAM</text>
+  <text class="sc" x="110" y="262">tenant 42 → ?</text>
+
+  <rect class="box" x="300" y="200" width="180" height="96" rx="8"/>
+  <text class="hc" x="390" y="224">Shard nguồn A</text>
+  <text class="sc" x="390" y="244">tenant 42 + tenant khác</text>
+  <text class="sc" x="390" y="262">từ chối ghi mang v7</text>
+  <text class="sc" x="390" y="280">giữ bản cũ để rollback</text>
+
+  <rect class="box" x="560" y="200" width="180" height="96" rx="8"/>
+  <text class="hc" x="650" y="224">Shard đích B</text>
+  <text class="sc" x="650" y="244">bản chép tenant 42</text>
+  <text class="sc" x="650" y="262">áp thay đổi tới lag ≈ 0</text>
+
+  <!-- ① ④ Job → registry -->
+  <path class="ln" d="M570,74 L502,74" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="62" r="9"/><text class="nt" x="536" y="66">1</text>
+  <path class="ln" d="M570,104 L502,104" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="92" r="9"/><text class="nt" x="536" y="96">4</text>
+
+  <!-- ② A → B chép + CDC -->
+  <path class="ln" d="M480,240 L558,240" marker-end="url(#a)"/>
+  <circle class="n" cx="519" cy="228" r="9"/><text class="nt" x="519" y="232">2</text>
+  <text class="lb" x="490" y="258">chép + CDC</text>
+
+  <!-- ③ Job chặn ghi tenant 42 ở A -->
+  <path class="ln" d="M620,120 L620,160 L430,160 L430,198" marker-end="url(#a)"/>
+  <circle class="n" cx="584" cy="160" r="9"/><text class="nt" x="584" y="164">3</text>
+  <text class="lb" x="442" y="152">dừng ghi tenant 42</text>
+
+  <!-- ⑤ Registry → gateway: bỏ cache cũ -->
+  <path class="ln" d="M250,82 L110,82 L110,198" marker-end="url(#a)"/>
+  <circle class="n" cx="110" cy="140" r="9"/><text class="nt" x="110" y="144">5</text>
+  <text class="lb" x="124" y="144">nạp lại bản ghi v8</text>
+
+  <!-- Ghi theo cache cũ bị từ chối -->
+  <path class="rl" d="M200,248 L298,248" marker-end="url(#r)"/>
+  <text class="warn" x="206" y="240">cache cũ v7</text>
+  <text class="warn" x="206" y="268">A từ chối</text>
+
+  <!-- ⑥ Mở ghi vào B -->
+  <path class="ln" d="M110,296 L110,330 L650,330 L650,298" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="330" r="9"/><text class="nt" x="380" y="334">6</text>
+  <text class="lb" x="396" y="348">mở ghi: request của tenant 42 vào B</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">1</text>
+  <text class="lg" x="42" y="394">Registry ghi migrating, nguồn A, đích B.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">2</text>
+  <text class="lg" x="42" y="418">Chép tenant sang B, bám thay đổi tới lag ≈ 0.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">3</text>
+  <text class="lg" x="42" y="442">Chặn ghi riêng tenant 42, chờ B áp thay đổi cuối.</text>
+  <circle class="n" cx="398" cy="390" r="8"/><text class="nt" x="398" y="394">4</text>
+  <text class="lg" x="412" y="394">Một lần ghi đổi tenant 42 sang B, tăng version.</text>
+  <circle class="n" cx="398" cy="414" r="8"/><text class="nt" x="398" y="418">5</text>
+  <text class="lg" x="412" y="418">Gateway và app bỏ cache cũ trước khi mở ghi.</text>
+  <circle class="n" cx="398" cy="438" r="8"/><text class="nt" x="398" y="442">6</text>
+  <text class="lg" x="412" y="442">Mở ghi vào B; dọn bản ở A sau khi hết hạn rollback.</text>
+</svg>

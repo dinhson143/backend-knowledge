@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Ghi file an toàn khi mất điện qua bốn bước: ghi file tạm, fsync file tạm, rename đè file cũ, fsync thư mục; máy chết ở bất kỳ bước nào thì người đọc thấy file cũ hoặc file mới, không thấy file dở</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .pc { fill: #e8f0fe; stroke: #3b7ff5; stroke-width: 1.4; }
+      .disk { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .old { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; }
+      .new { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .tmp { fill: #fef3e2; stroke: #d97706; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+      .cc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .lg { font-size: 12px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.5; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="30">Ghi đè config.json an toàn: file tạm, fsync, rename, fsync thư mục</text>
+
+  <!-- Cột -->
+  <rect class="app" x="20" y="48" width="170" height="250" rx="10"/>
+  <text class="hc" x="105" y="70">App</text>
+  <rect class="pc" x="250" y="48" width="230" height="250" rx="10"/>
+  <text class="hc" x="365" y="70">Page cache (RAM kernel)</text>
+  <rect class="disk" x="540" y="48" width="200" height="250" rx="10"/>
+  <text class="hc" x="640" y="70">Đĩa</text>
+
+  <!-- Trạng thái ban đầu trên đĩa -->
+  <rect class="old" x="560" y="84" width="160" height="34" rx="7"/>
+  <text class="cc" x="640" y="105">config.json (cũ)</text>
+
+  <!-- 1 write tmp -->
+  <rect class="box" x="34" y="92" width="142" height="30" rx="7"/>
+  <text class="cc" x="105" y="112">write(tmp)</text>
+  <rect class="tmp" x="270" y="92" width="190" height="30" rx="7"/>
+  <text class="cc" x="365" y="112">config.json.tmp</text>
+  <path class="ln" d="M176,107 L268,107" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="107" r="9"/><text class="nt" x="222" y="111">1</text>
+
+  <!-- 2 fsync tmp -->
+  <rect class="box" x="34" y="142" width="142" height="30" rx="7"/>
+  <text class="cc" x="105" y="162">fsync(tmp)</text>
+  <path class="ln" d="M176,157 L365,157 L365,124" marker-end="url(#a)"/>
+  <path class="ln" d="M460,107 L500,107 L500,141 L558,141" marker-end="url(#a)"/>
+  <rect class="tmp" x="560" y="126" width="160" height="30" rx="7"/>
+  <text class="cc" x="640" y="146">tmp (dữ liệu bền)</text>
+  <circle class="n" cx="500" cy="124" r="9"/><text class="nt" x="500" y="128">2</text>
+
+  <!-- 3 rename -->
+  <rect class="box" x="34" y="192" width="142" height="30" rx="7"/>
+  <text class="cc" x="105" y="212">rename(tmp, cfg)</text>
+  <rect class="new" x="270" y="192" width="190" height="30" rx="7"/>
+  <text class="c" x="365" y="212">tên config.json → inode mới</text>
+  <path class="ln" d="M176,207 L268,207" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="207" r="9"/><text class="nt" x="222" y="211">3</text>
+
+  <!-- 4 fsync dir -->
+  <rect class="box" x="34" y="242" width="142" height="30" rx="7"/>
+  <text class="cc" x="105" y="262">fsync(thư mục)</text>
+  <path class="ln" d="M176,257 L365,257 L365,224" marker-end="url(#a)"/>
+  <path class="ln" d="M460,207 L500,207 L500,240 L558,240" marker-end="url(#a)"/>
+  <rect class="new" x="560" y="225" width="160" height="30" rx="7"/>
+  <text class="cc" x="640" y="245">config.json (mới)</text>
+  <circle class="n" cx="500" cy="224" r="9"/><text class="nt" x="500" y="228">4</text>
+  <text class="sc" x="640" y="280">mục tên trong thư mục đã bền</text>
+
+  <!-- Máy chết ở đâu thì thấy gì -->
+  <rect x="20" y="314" width="720" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="h" x="34" y="338">Mất điện ở đâu thì sau khi khởi động lại thấy gì</text>
+  <text class="t" x="34" y="362">Trước bước 3: config.json cũ còn nguyên; file tạm dở thì bỏ đi.</text>
+  <text class="t" x="34" y="384">Giữa bước 3 và 4: rename có thể chưa lên đĩa, nên có thể thấy file cũ, không bao giờ thấy file dở.</text>
+  <text class="t" x="34" y="406">Sau bước 4: config.json mới đã bền.</text>
+  <text class="t" x="34" y="428" style="fill:#b91c1c">Bỏ bước 2: tên mới có thể lên đĩa trước dữ liệu, nên có thể thấy file rỗng.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="452" x2="740" y2="452" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">1</text>
+  <text class="lg" x="42" y="476">Ghi nội dung mới vào file tạm cùng thư mục; mới nằm trong RAM.</text>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">2</text>
+  <text class="lg" x="42" y="498">flush() rồi fsync() file tạm: chờ dữ liệu xuống đĩa.</text>
+  <circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">3</text>
+  <text class="lg" x="42" y="520">rename() đè tên cũ một cách nguyên tử; process khác thấy cũ hoặc mới.</text>
+  <circle class="n" cx="28" cy="538" r="8"/><text class="nt" x="28" y="542">4</text>
+  <text class="lg" x="42" y="542">fsync() thư mục: tên file là mục trong thư mục, fsync file không ghi mục này.</text>
+</svg>

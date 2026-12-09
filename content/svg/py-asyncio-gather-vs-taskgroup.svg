@@ -47,7 +47,7 @@
   <text class="lg" x="236" y="152">nhận ValueError ngay, log = []</text>
   <circle class="n" cx="172" cy="83" r="8"/><text class="nt" x="172" y="87">1</text>
   <circle class="n" cx="186" cy="115" r="8"/><text class="nt" x="186" y="119">2</text>
-  <circle class="n" cx="216" cy="141" r="8"/><text class="nt" x="216" y="145">3</text>
+  <circle cx="216" cy="141" r="8" fill="#dc2626"/><text class="nt" x="216" y="145">!</text>
 
   <!-- TaskGroup -->
   <rect class="grp" x="16" y="184" width="728" height="140" rx="12"/>
@@ -65,8 +65,8 @@
   <rect class="ok" x="150" y="286" width="56" height="22" rx="3"/>
   <path class="ln" d="M206,297 L236,297" marker-end="url(#a)"/>
   <text class="lg" x="242" y="302">chờ mọi task xong → <tspan class="cd">ExceptionGroup</tspan> → <tspan class="cd">except* ValueError</tspan></text>
-  <circle class="n" cx="186" cy="227" r="8"/><text class="nt" x="186" y="231">4</text>
-  <circle class="n" cx="222" cy="285" r="8"/><text class="nt" x="222" y="289">5</text>
+  <circle class="n" cx="186" cy="227" r="8"/><text class="nt" x="186" y="231">3</text>
+  <circle class="n" cx="222" cy="285" r="8"/><text class="nt" x="222" y="289">4</text>
 
   <!-- Chú giải từng bước -->
   <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
@@ -74,11 +74,11 @@
   <text class="lg" x="42" y="390">Hai coroutine chạy xen kẽ trên cùng một event loop trong một thread.</text>
   <circle class="n" cx="28" cy="408" r="8"/><text class="nt" x="28" y="412">2</text>
   <text class="lg" x="42" y="412">bad() ném ValueError ở 0,1 s, lúc slow() còn đang chờ sleep.</text>
+  <circle cx="28" cy="474" r="8" fill="#dc2626"/><text class="nt" x="28" y="478">!</text>
+  <text class="lg" x="42" y="478">gather ném lỗi cho caller ngay nhưng không huỷ việc khác: slow chạy tiếp tới 1 s, giữ resource không ai chờ.</text>
   <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">3</text>
-  <text class="lg" x="42" y="434">gather ném lỗi cho caller ngay nhưng không huỷ việc khác: slow chạy tiếp tới 1 s, giữ resource không ai chờ.</text>
+  <text class="lg" x="42" y="434">TaskGroup huỷ các task còn lại: slow nhận CancelledError ở await kế tiếp, dọn trong except rồi ném lại.</text>
   <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">4</text>
-  <text class="lg" x="42" y="456">TaskGroup huỷ các task còn lại: slow nhận CancelledError ở await kế tiếp, dọn trong except rồi ném lại.</text>
-  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">5</text>
-  <text class="lg" x="42" y="478">Khối async with chỉ thoát khi mọi task đã kết thúc, rồi ném ExceptionGroup; bắt bằng except*.</text>
+  <text class="lg" x="42" y="456">Khối async with chỉ thoát khi mọi task đã kết thúc, rồi ném ExceptionGroup; bắt bằng except*.</text>
   <text class="sc" x="42" y="502">Theo ví dụ code của bài: gather in log = [] rồi sau 1,1 s là ['slow done']; TaskGroup in ['slow cancelled'].</text>
 </svg>

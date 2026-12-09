@@ -107,7 +107,7 @@
   <circle class="n" cx="28" cy="362" r="8"/><text class="nt" x="28" y="366">1</text>
   <text class="lg" x="42" y="366">Dựng cây cho từng key range; cha là hash các con.</text>
   <circle class="n" cx="28" cy="382" r="8"/><text class="nt" x="28" y="386">2</text>
-  <text class="lg" x="42" y="386">Đổi hash gốc: bằng nhau thì cả range khớp, dừng.</text>
+  <text class="lg" x="42" y="386">So hash gốc: bằng nhau thì cả range khớp, dừng.</text>
   <circle class="n" cx="388" cy="362" r="8"/><text class="nt" x="388" y="366">3</text>
   <text class="lg" x="402" y="366">Chỉ đi xuống con có hash khác.</text>
   <circle class="n" cx="388" cy="382" r="8"/><text class="nt" x="388" y="386">4</text>

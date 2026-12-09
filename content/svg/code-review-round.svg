@@ -1,34 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Một vòng code review giữa tác giả và reviewer: tác giả tự review rồi gửi PR nhỏ có mô tả vì sao, reviewer trả lời trong một ngày làm việc và đọc theo thứ tự design, functionality, complexity, tests, naming, style, góp ý có ghi mức (không nhãn là phải sửa, Nit, Optional, FYI), tác giả sửa code cho rõ thay vì giải thích trong thread, reviewer approve khi change làm code tốt hơn</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng code review qua sáu bước: tác giả tự review rồi gửi PR nhỏ, reviewer trả lời trong một ngày làm việc, đọc theo thứ tự design, functionality, complexity, tests, naming, style, góp ý có ghi mức (không nhãn là phải sửa, Nit, Optional, FYI), tác giả sửa code cho rõ thay vì giải thích trong thread, reviewer approve khi change làm code tốt hơn</title>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
     <style>
       .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
       .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
       .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
       .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
       .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
-      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
       .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
       .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
-      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
       .t { font-size: 13px; fill: #1f2937; }
       .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
       .lg { font-size: 11.5px; fill: #1f2937; }
-      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; white-space: pre; }
-      .okt { font-size: 12px; font-weight: 700; fill: #047857; }
-      .ert { font-size: 12px; font-weight: 700; fill: #b91c1c; }
       .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
-      .lr { stroke: #dc2626; stroke-width: 1.4; fill: none; }
-      .lg2 { stroke: #059669; stroke-width: 1.4; fill: none; }
-      .dash { stroke-dasharray: 5 3; }
       .n { fill: #1d4ed8; }
-      .nr { fill: #dc2626; }
       .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
     </style>
   </defs>
-  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
 
   <text class="t" x="20" y="28">Duyệt khi change làm code tốt hơn; xem thiết kế và đúng sai trước, style sau.</text>
 
@@ -37,58 +27,72 @@
   <rect class="grp" x="16" y="186" width="728" height="150" rx="12"/>
   <text class="hl" x="30" y="206">Reviewer</text>
 
+  <!-- 1. Gửi PR -->
   <rect class="app" x="30" y="70" width="180" height="76" rx="8"/>
-  <text class="hc" x="120" y="96">Gửi PR nhỏ</text>
+  <text class="hc" x="128" y="96">Gửi PR nhỏ</text>
   <text class="sc" x="120" y="116">tự review diff trước</text>
   <text class="sc" x="120" y="133">~100 dòng, mô tả vì sao</text>
-
-  <rect class="app" x="430" y="70" width="190" height="76" rx="8"/>
-  <text class="hc" x="525" y="96">Sửa code cho rõ</text>
-  <text class="sc" x="525" y="116">hoặc thêm comment vì sao;</text>
-  <text class="sc" x="525" y="133">trả lời thread là cách cuối</text>
-
-  <rect class="box" x="200" y="214" width="200" height="110" rx="8"/>
-  <text class="hc" x="300" y="236">Đọc theo thứ tự</text>
-  <text class="sc" x="300" y="258">Design → Functionality</text>
-  <text class="sc" x="300" y="276">→ Complexity → Tests</text>
-  <text class="sc" x="300" y="294">→ Naming → Style</text>
-  <text class="sc" x="300" y="314">style giao cho linter</text>
-
-  <rect class="ext" x="430" y="214" width="190" height="110" rx="8"/>
-  <text class="hc" x="525" y="236">Góp ý có ghi mức</text>
-  <text class="sc" x="525" y="258">không nhãn: phải sửa</text>
-  <text class="sc" x="525" y="276">Nit: chi tiết nhỏ</text>
-  <text class="sc" x="525" y="294">Optional: gợi ý</text>
-  <text class="sc" x="525" y="312">FYI: để sau</text>
-
-  <rect class="srv" x="640" y="214" width="100" height="110" rx="8"/>
-  <text class="hc" x="690" y="244">Approve</text>
-  <text class="sc" x="690" y="268">code tốt hơn</text>
-  <text class="sc" x="690" y="284">là đủ, không</text>
-  <text class="sc" x="690" y="300">đợi hoàn hảo</text>
-
   <circle class="n" cx="44" cy="84" r="9"/><text class="nt" x="44" y="88">1</text>
-  <path class="ln" d="M60,147 L60,268 L198,268" marker-end="url(#a)"/>
-  <circle class="n" cx="60" cy="178" r="9"/><text class="nt" x="60" y="182">2</text>
-  <text class="sc" x="132" y="236">reviewer trả lời</text>
-  <text class="sc" x="132" y="252">trong 1 ngày làm việc</text>
-  <path class="ln" d="M401,268 L428,268" marker-end="url(#a)"/>
-  <circle class="n" cx="414" cy="252" r="9"/><text class="nt" x="414" y="256">3</text>
-  <path class="ln" d="M525,213 L525,148" marker-end="url(#a)"/>
-  <circle class="n" cx="541" cy="180" r="9"/><text class="nt" x="541" y="184">4</text>
-  <path class="ln" d="M621,108 L690,108 L690,212" marker-end="url(#a)"/>
-  <circle class="n" cx="706" cy="160" r="9"/><text class="nt" x="706" y="164">5</text>
+
+  <!-- 5. Sửa code -->
+  <rect class="app" x="405" y="70" width="180" height="76" rx="8"/>
+  <text class="hc" x="503" y="96">Sửa code cho rõ</text>
+  <text class="sc" x="495" y="116">hoặc thêm comment vì sao;</text>
+  <text class="sc" x="495" y="133">trả lời thread là cách cuối</text>
+  <circle class="n" cx="419" cy="84" r="9"/><text class="nt" x="419" y="88">5</text>
+
+  <!-- 2. Nhận PR -->
+  <rect class="box" x="40" y="214" width="160" height="110" rx="8"/>
+  <text class="hc" x="126" y="242">Nhận PR</text>
+  <text class="sc" x="120" y="266">trả lời trong</text>
+  <text class="sc" x="120" y="284">1 ngày làm việc,</text>
+  <text class="sc" x="120" y="302">không bỏ dở việc đang làm</text>
+  <circle class="n" cx="54" cy="228" r="9"/><text class="nt" x="54" y="232">2</text>
+
+  <!-- 3. Đọc theo thứ tự -->
+  <rect class="box" x="220" y="214" width="170" height="110" rx="8"/>
+  <text class="hc" x="311" y="242">Đọc theo thứ tự</text>
+  <text class="sc" x="305" y="266">Design → Functionality</text>
+  <text class="sc" x="305" y="284">→ Complexity → Tests</text>
+  <text class="sc" x="305" y="302">→ Naming → Style</text>
+  <circle class="n" cx="234" cy="228" r="9"/><text class="nt" x="234" y="232">3</text>
+
+  <!-- 4. Góp ý có ghi mức -->
+  <rect class="ext" x="410" y="214" width="170" height="110" rx="8"/>
+  <text class="hc" x="501" y="242">Góp ý có ghi mức</text>
+  <text class="sc" x="495" y="264">không nhãn: phải sửa</text>
+  <text class="sc" x="495" y="280">Nit: chi tiết nhỏ</text>
+  <text class="sc" x="495" y="296">Optional: gợi ý</text>
+  <text class="sc" x="495" y="312">FYI: để sau</text>
+  <circle class="n" cx="424" cy="228" r="9"/><text class="nt" x="424" y="232">4</text>
+
+  <!-- 6. Approve -->
+  <rect class="srv" x="600" y="214" width="130" height="110" rx="8"/>
+  <text class="hc" x="671" y="242">Approve</text>
+  <text class="sc" x="665" y="266">code tốt hơn</text>
+  <text class="sc" x="665" y="284">là đủ, không</text>
+  <text class="sc" x="665" y="302">đợi hoàn hảo</text>
+  <circle class="n" cx="614" cy="228" r="9"/><text class="nt" x="614" y="232">6</text>
+
+  <!-- Mũi tên theo thứ tự bước -->
+  <path class="ln" d="M120,147 L120,212" marker-end="url(#a)"/>
+  <path class="ln" d="M201,268 L218,268" marker-end="url(#a)"/>
+  <path class="ln" d="M391,268 L408,268" marker-end="url(#a)"/>
+  <path class="ln" d="M495,213 L495,148" marker-end="url(#a)"/>
+  <path class="ln" d="M586,108 L665,108 L665,212" marker-end="url(#a)"/>
 
   <!-- Chú giải từng bước -->
   <line x1="20" y1="352" x2="740" y2="352" stroke="#e2e8f0"/>
   <circle class="n" cx="28" cy="372" r="8"/><text class="nt" x="28" y="376">1</text>
-  <text class="lg" x="42" y="376">Tác giả đọc diff như người lạ, tách refactor ra PR riêng; khoảng 100 dòng là hợp lý.</text>
+  <text class="lg" x="42" y="376">Tác giả đọc diff như người lạ trước khi gửi; khoảng 100 dòng, refactor tách PR riêng.</text>
   <circle class="n" cx="28" cy="392" r="8"/><text class="nt" x="28" y="396">2</text>
-  <text class="lg" x="42" y="396">Reviewer trả lời trong một ngày làm việc; design sai thì mọi góp ý style thành vô ích.</text>
+  <text class="lg" x="42" y="396">Reviewer trả lời trong một ngày làm việc; review chậm làm cả team chờ.</text>
   <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">3</text>
-  <text class="lg" x="42" y="416">Góp ý nói về code, kèm lý do, ghi mức để tác giả biết cái nào chặn merge.</text>
+  <text class="lg" x="42" y="416">Đọc design trước: design sai thì cả PR phải viết lại, mọi góp ý style thành vô ích.</text>
   <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">4</text>
-  <text class="lg" x="42" y="436">Người đọc sau chỉ thấy code và comment, không thấy thread review.</text>
+  <text class="lg" x="42" y="436">Góp ý nói về code, kèm lý do, ghi mức để tác giả biết cái nào chặn merge.</text>
   <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">5</text>
-  <text class="lg" x="42" y="456">Approve khi change chắc chắn làm code tốt hơn; góp ý Nit để tác giả tự chọn.</text>
+  <text class="lg" x="42" y="456">Tác giả sửa code hoặc thêm comment; người đọc sau không thấy thread review.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">6</text>
+  <text class="lg" x="42" y="476">Approve khi change chắc chắn làm code tốt hơn; góp ý Nit để tác giả tự chọn.</text>
 </svg>

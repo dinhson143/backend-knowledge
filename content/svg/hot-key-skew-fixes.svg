@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
   <title id="t">Một key nóng làm một shard quá tải trong khi shard khác rảnh; đọc nóng chữa bằng local cache TTL ngắn trên mỗi app instance để node chủ chỉ nhận lượt miss; ghi nóng chữa bằng salting key thành post:9#0 tới post:9#3 rải ra nhiều partition, đọc phải gộp các key con</title>
   <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
   <defs>
@@ -26,6 +26,8 @@
       .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
       .ax { font-size: 11px; fill: #64748b; }
       .axe { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
       .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
       .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
       .axis { stroke: #94a3b8; stroke-width: 1.2; fill: none; }
@@ -39,7 +41,7 @@
       .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
     </style>
   </defs>
-  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect x="1" y="1" width="758" height="444" rx="14" fill="#ffffff" stroke="#d6dde6"/>
   <text class="t" x="20" y="26">Hash chia đều số key, không chia đều traffic: một key luôn có đúng một chủ.</text>
   <rect class="grp" x="16" y="40" width="232" height="300" rx="12"/>
   <text class="ttl" x="28" y="62">Trước: một shard cháy</text>
@@ -110,5 +112,21 @@
   <text class="lg" x="524" y="266">Chỉ salting key vượt ngưỡng; chia</text>
   <text class="lg" x="524" y="282">mọi key thì đọc đắt gấp N vô ích.</text>
   <text class="s" x="524" y="306">DynamoDB: 1.000 ghi/s/partition.</text>
-  <text class="s" x="20" y="364">Thứ tự: tìm top key → phân loại đọc hay ghi → giảm tải ngay → sửa thiết kế key → cảnh báo theo key.</text>
+  <!-- Số bước theo flow "Xử lý một hot key đang cháy" -->
+  <circle class="n" cx="236" cy="136" r="9"/><text class="nt" x="236" y="140">1</text>
+  <circle class="n" cx="236" cy="76" r="9"/><text class="nt" x="236" y="80">2</text>
+  <circle class="n" cx="480" cy="57" r="9"/><text class="nt" x="480" y="61">3</text>
+  <circle class="n" cx="730" cy="57" r="9"/><text class="nt" x="730" y="61">4</text>
+  <circle class="n" cx="236" cy="186" r="9"/><text class="nt" x="236" y="190">5</text>
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="374" r="8"/><text class="nt" x="28" y="378">1</text>
+  <text class="lg" x="42" y="378">Tìm top key theo lượt truy cập và lượt throttle.</text>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">2</text>
+  <text class="lg" x="42" y="400">Phân loại: nóng vì đọc, ghi, kích thước hay key tuần tự.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">3</text>
+  <text class="lg" x="42" y="422">Giảm tải ngay: local cache cho đọc, gom lô cho ghi.</text>
+  <circle class="n" cx="398" cy="374" r="8"/><text class="nt" x="398" y="378">4</text>
+  <text class="lg" x="412" y="378">Sửa key: ghi nóng tách post:9#k, đọc gộp lại.</text>
+  <circle class="n" cx="398" cy="396" r="8"/><text class="nt" x="398" y="400">5</text>
+  <text class="lg" x="412" y="400">Cảnh báo throttle theo từng key, không theo tổng bảng.</text>
 </svg>
