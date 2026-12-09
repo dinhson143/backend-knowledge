@@ -19,7 +19,24 @@ theo `docs/writing-slim.md`, `docs/writing-flow.md`, `docs/terminology.md`. Khô
 - Vài topic đặt bảng cấp topic trước flow: muốn đổi phải chuyển `table` vào `sections`.
 - 41 problem: phần `why`, `detail`, deep `why` chỉ kiểm bằng script (số câu, độ dài), chưa đọc nội dung.
 
-## Fact cần kiểm lại với nguồn chính thức (agent rà phát hiện, chưa sửa)
+## Kết quả kiểm fact (p20, 2026-12-09)
+
+35 chi tiết nghi sai đã đối chiếu với trang chính thức (mỗi mục mở trang nguồn, không dựa trí nhớ):
+
+- **Đúng, giữ nguyên hoặc chỉ thêm/thay URL (22):** Redis `DELEX IFEQ` 8.4, stream `CLAIM`/`XNACK`/`XACKDEL`, PostgreSQL 19 cảnh báo XID ở 100 triệu,
+  BullMQ trên PostgreSQL, RabbitMQ prefetch 100–300 và trần 2.000, quorum queue delay từ 4.4, Kafka share group 4.2, SCP sẵn từ 10/7/2026,
+  EBS gp3/io2 multi-AZ, DynamoDB 4 lần/24 giờ, Lambda durable 1 năm và 5.400 giây, botocore 1.44.0, cache số nguyên -5 tới 1024 (3.15),
+  GC 3.14.5, free-threading 1–8%, URL threadsafety, Nginx 1.29.7, ext4 `data=journal` 1/2028, RFC 9989/9990, RateLimit draft -12,
+  batch processor deprecated, `iptables` ở Kubernetes 1.37.
+- **Sai, đã sửa theo nguồn (6):** HPA `ceil(4 × 85/60)` ra 6 pod chứ không phải 8 (`eks-flow`); ECS Managed Instances có phí quản lý theo instance;
+  Route 53 accelerated recovery phải bật trước cho từng public hosted zone (ngày 26/11/2025); DST mùa thu ở Mỹ lùi 02:00 về 01:00 (NIST);
+  FCM TTL mặc định và tối đa đều 28 ngày; part S3 lấy theo giới hạn chính thức 5 MiB–5 GiB.
+- **Viết lại cho nhất quán (6):** bảng 9 bài LLD khớp trang lời giải; MVS của Go; tiêu đề ví dụ graph-db; `ThreadLocal` theo JEP 444;
+  AsyncAPI Multi Format Schema; URL Azure tactical DDD thống nhất.
+- **Không xác nhận được bằng nguồn chính thức, đã bỏ (1 mục, 3 chi tiết):** BOD 26-04 hạn 3 ngày kèm forensic triage, "BOD 22-01 bị thu hồi",
+  mốc tính hạn (cisa.gov trả 403; chỉ có nguồn thứ cấp). Giữ phần bản tin chính thức CISA xác nhận.
+
+Danh sách gốc lúc rà:
 
 - sims/eks-flow.js: note "replicas 4 → 8" mâu thuẫn detail ceil(4×85/60)=6
 - sims/container-stack.js cost.ecs-mi: ECS Managed Instances có thể có phí quản lý ngoài EC2 (cần đối chiếu)
