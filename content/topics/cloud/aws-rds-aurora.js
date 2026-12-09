@@ -1,0 +1,124 @@
+BK.topic({
+  id: "aws-rds-aurora",
+  track: "cloud",
+  section: "cloud-aws",
+  title: "RDS & Aurora: Multi-AZ và failover",
+  goal: "So sánh RDS Multi-AZ, read replica và Aurora theo thời gian failover và độ trễ replica",
+  needs: ["replication", "availability-redundancy", "managed-vs-self-hosted"],
+  tldr: {
+    t: "**Multi-AZ** là để chịu lỗi, **read replica** là để scale đọc. Aurora tách storage khỏi instance: dữ liệu luôn có 6 bản trên 3 AZ, nên failover chỉ là promote một replica.",
+    why: "Multi-AZ DB instance failover thường 60–120 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html), Multi-AZ DB cluster thường dưới 35 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts-failover.html). Aurora có replica thì thường dưới 60 giây, hay dưới 30 giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html).",
+  },
+  story: {
+    problem: "Primary RDS chết lúc cao điểm; read replica bất đồng bộ có sẵn nhưng không tự lên thay, và có thể thiếu lệnh ghi cuối.",
+    idea: "Chọn đúng mô hình: standby đồng bộ để chịu lỗi, replica để đọc, hoặc Aurora để có cả hai trên storage chung.",
+    tradeoff: "Sao chép đồng bộ làm commit chậm hơn, thêm instance là thêm tiền, và client vẫn phải reconnect khi failover.",
+  },
+  diagrams: [
+    {
+      src: "content/svg/aws-rds-aurora-failover.svg",
+      caption: "Năm bước của Aurora: ghi qua cluster endpoint, commit khi 4/6 bản storage ack, replica đọc chung volume, promote replica theo priority, endpoint trỏ sang writer mới.",
+      source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html",
+    },
+  ],
+  sections: [
+    {
+      title: "Bốn cách dựng database quan hệ trên AWS",
+      intro: "Cùng một câu hỏi \"primary chết thì sao\", bốn kiểu triển khai cho bốn câu trả lời khác nhau về thời gian và việc phải làm.",
+      table: {
+        head: ["Kiểu", "Sao chép", "Đọc từ bản phụ", "Khi primary chết"],
+        rows: [
+          {
+            cells: ["RDS read replica", "Bất đồng bộ, dùng replication của engine.", "Có, kết nối chỉ đọc.", "Không tự failover; bạn promote tay, mất vài phút."],
+            why: "RDS chụp snapshot của nguồn rồi áp thay đổi bất đồng bộ (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html). Promote làm RDS dừng replication và reboot replica thành instance độc lập, không quay lại làm replica được. AWS khuyên dừng ghi và chờ `ReplicaLag` về 0 trước khi promote, vì lệnh ghi chưa tới replica sẽ không có trên instance mới (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Promote.html).",
+          },
+          {
+            cells: ["Multi-AZ DB instance", "Đồng bộ tới một standby ở AZ khác.", "Không, standby chỉ chờ thay.", "Tự failover qua đổi DNS, thường 60–120 giây."],
+            why: "Standby đồng bộ nên commit chậm hơn Single-AZ (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html). Transaction lớn hoặc recovery dài làm failover lâu hơn mức thường (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html). Cơ chế đổi DNS và cache DNS phía client đã nói ở High Availability & Redundancy.",
+          },
+          {
+            cells: ["Multi-AZ DB cluster", "Semi-sync: một writer, hai reader ở ba AZ.", "Có, hai reader phục vụ đọc.", "Tự failover sang reader mới nhất, thường dưới 35 giây."],
+            why: "Semi-sync (bán đồng bộ) nghĩa là commit chỉ cần ít nhất một reader xác nhận đã nhận, không cần mọi reader áp xong (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html). Vì không chờ cả hai, độ trễ ghi thường thấp hơn Multi-AZ DB instance. Đây không phải Aurora cluster.",
+          },
+          {
+            cells: ["Aurora", "Storage 6 bản trên 3 AZ; tối đa 15 replica.", "Có, qua reader endpoint.", "Promote replica, thường dưới 60 giây; không replica thì tới 10 phút."],
+            why: "Không có replica, Aurora phải khôi phục host primary ngay trong AZ đó, thường dưới 10 phút; promote replica nhanh hơn nhiều (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html). Cluster chỉ có một instance mà AZ đó sập thì bạn phải tự tạo instance ở AZ khác.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Aurora: một lần ghi và một lần failover",
+      intro: "Năm bước khớp với hình. Ba bước đầu là đường ghi bình thường, hai bước sau là khi writer hỏng.",
+      flow: true,
+      points: [
+        {
+          t: "**Ghi qua cluster endpoint** — ứng dụng gửi lệnh ghi và DDL tới cluster endpoint, không tới tên instance.",
+          why: "Cluster endpoint luôn đại diện cho primary hiện tại, còn instance endpoint thì không đổi khi failover (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html). Hardcode instance endpoint thì sau failover ứng dụng vẫn gọi vào máy cũ.",
+        },
+        {
+          t: "**Commit khi đủ 4/6 ack** — writer gửi redo log tới 6 storage node, hai node mỗi AZ.",
+          why: "Redo log là bản ghi thay đổi dùng để dựng lại trang dữ liệu. Ghi cần 4/6, đọc cần 3/6, nên mất cả một AZ vẫn ghi được, và mất một AZ cộng thêm một node vẫn không mất dữ liệu. Volume chia thành đoạn 10 GB, mỗi đoạn sao chép độc lập nên sửa nhanh (https://aws.amazon.com/blogs/database/amazon-aurora-under-the-hood-quorum-and-correlated-failure/).",
+        },
+        {
+          t: "**Replica đọc chung volume** — replica không giữ bản dữ liệu riêng, nên lag thường dưới 100 ms.",
+          why: "Writer và mọi replica cùng thấy một volume logic, nên thêm replica không phải chép lại dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html). Replica vẫn bất đồng bộ: lúc ghi dồn dập thì lag tăng, nên đọc ngay sau ghi phải đi writer.",
+        },
+        {
+          t: "**Promote theo priority** — writer hỏng thì Aurora chọn replica có priority cao nhất làm writer mới.",
+          why: "Priority từ 0 (cao nhất) tới 15; cùng priority thì chọn instance lớn nhất, cùng cỡ thì chọn bất kỳ (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html). Vì vậy replica priority 0 nên cùng cỡ với writer và nằm ở AZ khác.",
+        },
+        {
+          t: "**Endpoint đổi, client reconnect** — cluster endpoint trỏ sang writer mới; kết nối đang mở bị lỗi và phải mở lại.",
+          why: "Trong lúc chuyển, lệnh đọc và ghi trả exception; dịch vụ thường hồi lại dưới 60 giây, hay dưới 30 giây. Với Aurora MySQL, chỉ writer và replica được promote restart, các replica khác vẫn phục vụ đọc qua reader endpoint (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html).",
+        },
+      ],
+    },
+    {
+      title: "Bẫy hay gặp",
+      points: [
+        {
+          t: "**Read replica không phải HA**: nó không tự lên thay primary, và có thể thiếu các lệnh ghi cuối.",
+          why: "Replica nhận thay đổi bất đồng bộ, nên lúc primary chết có thể còn thay đổi chưa tới. Promote là thao tác tay, RDS reboot replica và mất vài phút (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Promote.html). Cần tự failover thì bật Multi-AZ.",
+        },
+        {
+          t: "**Standby của Multi-AZ DB instance** không đọc được; muốn vừa HA vừa đọc thì dùng Multi-AZ DB cluster hoặc Aurora.",
+          why: "Tài liệu RDS nói rõ standby không phục vụ đọc và Multi-AZ instance không phải giải pháp scale đọc (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html).",
+        },
+        {
+          t: "**Replica lag kéo dài failover** của Multi-AZ DB cluster, vì reader phải áp hết transaction còn tồn trước khi lên writer.",
+          why: "Với MySQL, cả hai reader phải áp xong; với PostgreSQL, reader lag thấp nhất phải áp xong. RDS có flow control chèn độ trễ vào cuối transaction để giữ lag dưới ngưỡng, mặc định 120 giây với MySQL và hai phút với PostgreSQL (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html).",
+        },
+        {
+          t: "**Reader endpoint cân bằng theo kết nối**, không theo query; ngay sau failover nó có thể trỏ tạm vào writer mới.",
+          why: "Aurora chia kết nối chỉ đọc cho các replica qua reader endpoint (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html). Pool giữ kết nối lâu thì tải dồn vào replica cũ, nên đặt thời gian sống tối đa cho kết nối trong pool.",
+        },
+        {
+          t: "**RDS Proxy rút ngắn failover** vì giữ kết nối của ứng dụng và tự chuyển sang instance mới, không chờ DNS.",
+          why: "AWS nêu RDS Proxy bỏ qua cache DNS và giảm thời gian failover tới 66% cho Aurora Multi-AZ (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html).",
+        },
+      ],
+    },
+  ],
+  tips: [
+    {
+      t: "Hỏi \"RDS chịu lỗi AZ thế nào\" thì tách hai câu: Multi-AZ để tự failover, read replica để scale đọc.",
+      why: "Nhầm hai thứ này là lỗi hay gặp: read replica bất đồng bộ và phải promote tay, còn standby Multi-AZ đồng bộ nhưng không đọc được (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html).",
+    },
+    "Chọn Aurora khi cần failover nhanh và nhiều replica đọc; workload nhỏ, ổn định thì RDS Multi-AZ thường đủ.",
+  ],
+  cards: [
+    [
+      "Vì sao thêm một replica Aurora nhanh hơn thêm read replica RDS?",
+      "Replica Aurora gắn vào cluster volume dùng chung, không chép dữ liệu. Read replica RDS phải dựng từ snapshot rồi bắt kịp bằng replication.",
+    ],
+    [
+      "Aurora mất cả một AZ thì còn ghi được không?",
+      "Còn. Mất một AZ chỉ mất 2 trong 6 bản storage, vẫn đủ 4 bản cần cho mỗi lần ghi.",
+    ],
+    [
+      "Aurora cluster chỉ có một writer, không replica, thì writer hỏng mất bao lâu?",
+      "Không có replica để promote, Aurora khôi phục host trong cùng AZ, thường dưới 10 phút thay vì dưới 60 giây.",
+    ],
+  ],
+});

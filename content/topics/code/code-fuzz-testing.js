@@ -82,7 +82,7 @@ BK.topic({
           },
           {
             cells: ["Assert", "Invariant do người viết nêu", "Mặc định chỉ crash; thêm assert trong target nếu cần"],
-            why: "Atheris tính exception không bắt là lỗi (https://github.com/google/atheris); Go tính panic và `t.Error` là lỗi (https://go.dev/doc/security/fuzz/). Target vẫn kiểm được round-trip hay invariant như property test.",
+            why: "Atheris tính exception không bắt là lỗi (https://github.com/google/atheris); Go tính panic và `t.Error` là lỗi (https://go.dev/doc/security/fuzz/).",
           },
           {
             cells: ["Thời gian chạy", "Vài trăm ví dụ, chạy trong CI mỗi commit", "Phút tới giờ, chạy riêng hoặc liên tục"],

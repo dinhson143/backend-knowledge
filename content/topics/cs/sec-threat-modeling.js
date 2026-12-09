@@ -33,10 +33,9 @@ BK.topic({
     ],
   },
   points: [
-    "**Data flow diagram** (sơ đồ luồng dữ liệu) cần rõ trust boundary, luồng dữ liệu, kho dữ liệu, process và external entity (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).",
     {
-      t: "**Biện pháp upload**: allowlist đuôi, kiểm loại file thật, không tin `Content-Type`, server đặt tên file, giới hạn size, lưu ngoài webroot, xác thực (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).",
-      why: "Header do client gửi nên giả được. Mỗi biện pháp chặn một phần rủi ro, không cái nào đủ một mình.",
+      t: "**Biện pháp cho API upload**: allowlist đuôi, kiểm loại file thật, server đặt tên, giới hạn size, lưu ngoài webroot.",
+      why: "Danh sách theo OWASP File Upload Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). Mỗi biện pháp chỉ chặn một phần rủi ro, không cái nào đủ một mình; ví dụ `Content-Type` do client gửi nên giả được, vì vậy phải kiểm loại file thật. Chi tiết: xem Kiểm và phục vụ file không tin cậy.",
     },
   ],
   sections: [

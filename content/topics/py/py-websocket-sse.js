@@ -206,7 +206,6 @@ BK.topic({
     },
   ],
   tips: [
-    "Bị hỏi \"scale chat FastAPI ra nhiều worker\": nói danh sách kết nối là cục bộ, rồi thêm Pub/Sub giữa các worker.",
     "Chỉ cần server đẩy xuống thì chọn SSE: chạy trên HTTP thường và trình duyệt tự reconnect.",
   ],
   cards: [

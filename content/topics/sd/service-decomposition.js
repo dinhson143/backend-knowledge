@@ -63,7 +63,10 @@ BK.topic({
       t: "**NFR cũng quyết ranh giới** — tải, dữ liệu hay yêu cầu bảo mật khác nhau có thể buộc tách thêm hoặc gộp lại.",
       why: "Ví dụ Drone Delivery tách Delivery History vì yêu cầu lưu trữ phân tích khác hẳn dữ liệu đang giao (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
-    "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
+    {
+      t: "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",
+      why: "Cách chọn service sở hữu từng bảng, và cách thay JOIN, khoá ngoại, transaction khi dữ liệu nằm ở nhiều service, có ở bài Database per Service & Data Ownership.",
+    },
   ],
   sections: [
     {

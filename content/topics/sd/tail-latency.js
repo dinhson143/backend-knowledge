@@ -7,7 +7,7 @@ BK.topic({
   needs: ["observability"],
   tldr: {
     t: "**Tail latency** (đuôi độ trễ, p99 trở lên) bị **fan-out** khuếch đại: request chờ nhiều backend thì chậm theo backend chậm nhất. Không diệt hết nguồn chậm, nên thiết kế để chịu nó.",
-    why: "Mỗi server p99 là 1 giây; request gọi song song 100 server như vậy thì 63% request chậm quá 1 giây. Dean và Barroso gọi cách làm này là tail-tolerant, giống fault-tolerant: ghép phần kém ổn định thành tổng thể ổn định (https://research.google/pubs/the-tail-at-scale/).",
+    why: "Request chờ N backend thì chậm khi bất kỳ backend nào chậm, nên xác suất chậm là 1 − (1 − p)^N, với p là xác suất một backend chậm. Mỗi server p99 là 1 giây; request gọi song song 100 server như vậy thì 63% request chậm quá 1 giây, và với p = 1/10.000 trên 2.000 server vẫn gần 1/5. Dean và Barroso gọi cách làm này là tail-tolerant, giống fault-tolerant: ghép phần kém ổn định thành tổng thể ổn định (https://research.google/pubs/the-tail-at-scale/).",
   },
   story: {
     problem: "Mỗi backend chỉ chậm 1% request, nhưng trang gọi 100 backend nên phần lớn lượt tải trang bị chậm.",
@@ -55,10 +55,6 @@ BK.topic({
     ],
   },
   points: [
-    {
-      t: "**Fan-out nhân xác suất chậm**: request chờ N backend chậm khi bất kỳ backend nào chậm.",
-      why: "Xác suất là 1 − (1 − p)^N. Với p = 1/10.000 và 2.000 server, gần 1/5 request vẫn chậm quá 1 giây (https://research.google/pubs/the-tail-at-scale/).",
-    },
     {
       t: "**Đo p99 ở tầng gọi**, nơi gom kết quả, không chỉ ở từng backend.",
       why: "Dịch vụ thật của Google: p99 chờ một leaf ngẫu nhiên là 10 ms, nhưng p99 chờ đủ mọi leaf là 140 ms. Chờ 5% leaf chậm nhất chiếm một nửa con số đó (https://research.google/pubs/the-tail-at-scale/).",

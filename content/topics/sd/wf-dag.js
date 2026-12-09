@@ -28,10 +28,7 @@ BK.topic({
         cells: ["Dependency", "Cạnh từ upstream tới downstream", "`>>`, `chain`", "Nối thừa làm mất song song"],
         why: "DAG lo thứ tự chạy, retry, timeout; không quan tâm bên trong task làm gì (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html).",
       },
-      {
-        cells: ["Trigger rule", "Điều kiện chạy theo trạng thái upstream", "Mặc định `all_success`", "Task join sau branch bị skip"],
-        why: "Skip lan qua `all_success`, nên join sau branch đặt `none_failed_min_one_success` (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html).",
-      },
+      ["Trigger rule", "Điều kiện chạy theo trạng thái upstream", "Mặc định `all_success`", "Task join sau branch bị skip"],
       {
         cells: ["Data interval", "Khoảng dữ liệu một lần chạy xử lý", "`data_interval_start`, logical date", "Dùng `now()` trong task"],
         why: "Với run theo lịch, logical date là đầu khoảng dữ liệu, không phải lúc chạy. Best practices cấm `now()` cho phần tính toán chính (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
@@ -59,13 +56,10 @@ BK.topic({
       t: "**Đọc và ghi đúng partition** của khoảng dữ liệu, dùng `data_interval_start` làm partition; không đọc dữ liệu mới nhất.",
       why: "Upstream đổi giữa hai lần chạy thì đọc bản mới nhất cho kết quả khác. Ghi đè đúng partition thì backfill chạy lại bao nhiêu lần cũng vậy.",
     },
-    {
-      t: "**Dữ liệu lớn nằm ở storage** — XCom chỉ chở đường dẫn; không lưu file ở filesystem local vì task sau thường chạy máy khác.",
-      why: "XCom mặc định nằm trong metadata DB; giá trị lớn hoặc nhiều XCom làm DB gặp vấn đề.",
-    },
+    "**Dữ liệu lớn nằm ở storage** — XCom chỉ chở đường dẫn; không lưu file ở filesystem local vì task sau thường chạy máy khác.",
     {
       t: "**Branch và join** — `@task.branch` trả id task đi tiếp, nhánh còn lại bị skip; task join đặt `none_failed_min_one_success`.",
-      why: "Skip lan qua `all_success`, nên join để mặc định sẽ bị skip theo nhánh không được chọn.",
+      why: "Skip lan qua `all_success`, nên join để mặc định sẽ bị skip theo nhánh không được chọn (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html).",
     },
     {
       t: "**Trigger rule dọn dẹp, báo lỗi** — `all_done` chạy dù upstream lỗi, hợp task dọn tài nguyên; `one_failed` chạy ngay khi một upstream lỗi.",

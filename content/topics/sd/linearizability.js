@@ -87,6 +87,31 @@ BK.topic({
       ],
     },
     {
+      title: "Kiểu replication nào linearizable được",
+      intro: "Linearizable nghĩa là hệ thống cư xử như chỉ có một bản dữ liệu. Mỗi kiểu replication giữ được ảo giác đó ở mức khác nhau.",
+      table: {
+        head: ["Kiểu replication", "Linearizable?", "Điều kiện hoặc bẫy"],
+        rows: [
+          {
+            cells: ["Single-leader", "Có thể, khi đọc từ leader hoặc follower đồng bộ.", "Leader cũ chưa biết mình bị thay vẫn trả dữ liệu cũ."],
+            why: "Follower nhận log bất đồng bộ có thể tụt sau leader, nên đọc từ nó không linearizable (https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html). Leader phải chắc mình chưa bị thay trước khi trả lời đọc; Raft làm việc này bằng heartbeat tới đa số node (https://raft.github.io/raft.pdf). Failover khi replication bất đồng bộ còn có thể làm mất lần ghi đã báo thành công.",
+          },
+          {
+            cells: ["Consensus (Raft, Paxos)", "Có.", "Mỗi thao tác linearizable đi qua consensus nên chậm hơn."],
+            why: "Quorum đa số và số term chặn split brain, tức hai node cùng tin mình là leader. etcd mặc định linearizable cho mọi thao tác; đọc ở chế độ serializable nhanh hơn nhưng có thể trả dữ liệu cũ (https://etcd.io/docs/v3.6/learning/api_guarantees/).",
+          },
+          {
+            cells: ["Multi-leader", "Không.", "Nhiều node cùng nhận ghi rồi đồng bộ cho nhau sau."],
+            why: "Hai leader ghi cùng key một lúc thì sinh conflict phải gộp, bằng chứng là không có một bản dữ liệu duy nhất. Mô hình này vẫn nhận ghi ở cả hai phía khi network partition, trong khi linearizable không thể totally available (https://jepsen.io/consistency/models/linearizable).",
+          },
+          {
+            cells: ["Leaderless quorum (kiểu Dynamo)", "Nên coi là không, kể cả khi W + R > N.", "Do độ trễ mạng, lần đọc sau có thể thấy bản cũ hơn."],
+            why: "Một lần ghi đang lan dần tới các replica: client A đọc quorum gặp bản mới, client B bắt đầu sau A lại đọc trúng hai replica còn bản cũ. Cassandra giải conflict bằng last-write-wins theo timestamp nên đúng hay sai phụ thuộc đồng hồ các máy (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). Sloppy quorum ghi tạm ra node ngoài tập replica nên càng xa linearizable. Compare-and-set cần consensus, vì vậy Cassandra tách nó thành API lightweight transaction riêng.",
+          },
+        ],
+      },
+    },
+    {
       title: "Vì sao linearizable chậm và cái gì cần nó",
       points: [
         {

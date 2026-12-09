@@ -48,8 +48,8 @@ BK.topic({
           why: "Server không chạy payload nên không thấy gì bất thường. Lọc ở server dễ sót vì payload chỉ thành code khi vào đúng ngữ cảnh ở trình duyệt.",
         },
         {
-          t: "**Mọi người mở bài** đều nhận comment đó.",
-          why: "Đây là khác biệt của stored XSS: không cần dụ từng nạn nhân mở link như reflected (https://community.owasp.org/Types_of_Cross-Site_Scripting).",
+          t: "**Mọi người mở bài** đều nhận comment đó, không cần dụ từng nạn nhân mở link.",
+          why: "Đây là chỗ stored XSS khác reflected XSS: payload nằm sẵn trong dữ liệu của site, nên ai xem bài cũng bị chạy script, kẻ tấn công không phải gửi link độc cho từng người (https://community.owasp.org/Types_of_Cross-Site_Scripting).",
         },
         {
           t: "**Script client gán vào `innerHTML`**; trình duyệt parse thành thẻ và chạy `onerror`.",
@@ -92,8 +92,8 @@ BK.topic({
           why: "Ở các chỗ này encode không đủ, vì trình duyệt hiểu dữ liệu là code theo luật riêng của ngữ cảnh đó (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Với event, OWASP khuyên dùng `addEventListener()` với hàm tin được và truyền giá trị của user như dữ liệu.",
         },
         {
-          t: "**Sink coi dữ liệu là text**: dùng `textContent`, `createTextNode` thay cho `innerHTML`.",
-          why: "Hai sink này không parse chuỗi thành HTML nên `<img onerror>` chỉ hiện ra như chữ. `setAttribute` chỉ an toàn khi tên attribute cố định: event handler và `srcdoc` hiểu giá trị là code, attribute chứa URL phải kiểm URL (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
+          t: "**`setAttribute` chỉ an toàn khi tên attribute cố định**; event handler và `srcdoc` hiểu giá trị là code.",
+          why: "Attribute chứa URL còn phải kiểm URL (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Nếu chỉ cần hiện chữ thì đừng dùng attribute hay `innerHTML`, hãy dùng `textContent` hoặc `createTextNode` như bước 4 của luồng stored XSS.",
         },
         {
           t: "**Lối thoát của framework**: `dangerouslySetInnerHTML` (React), `bypassSecurityTrustAs*` (Angular), `unsafeHTML` (Lit) mở lại lỗ XSS.",

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/llm-app-architecture-rag.svg",
-      caption: "Pipeline nạp chạy nền chunk, enrich, embed rồi lưu index; đường hỏi mỗi request retrieve từ index, ghép prompt, gọi model và stream từng token về client.",
+      caption: "Năm bước RAG đánh số như mục Pipeline RAG: nạp nền gồm chunk, enrich và embed; mỗi request retrieve có lọc quyền, ghép prompt, gọi model và stream token qua SSE.",
       source: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
     },
   ],

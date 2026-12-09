@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai cách đưa dữ liệu ra khỏi warehouse: reverse ETL chạy query model, so với snapshot lần trước theo khoá chính rồi upsert phần thay đổi vào CRM; data sharing cho bên nhận một database chỉ đọc trỏ vào storage của bên chia sẻ, bên nhận tự trả compute khi query</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Reverse ETL chép kết quả vào app nghiệp vụ. Data sharing không chép: bên nhận đọc thẳng bảng gốc.</text>
+
+  <!-- Làn 1: Reverse ETL -->
+  <rect class="grp" x="16" y="40" width="728" height="170" rx="12"/>
+  <text class="hl" x="28" y="60">Reverse ETL: warehouse → CRM</text>
+
+  <rect class="srv" x="30" y="76" width="160" height="80" rx="8"/>
+  <text class="hc" x="110" y="100">Warehouse</text>
+  <text class="sc" x="110" y="120">model lead_score</text>
+  <text class="sc" x="110" y="138">khoá chính: lead_id</text>
+
+  <rect class="box" x="290" y="76" width="180" height="80" rx="8"/>
+  <text class="hc" x="380" y="100">Bộ sync</text>
+  <text class="sc" x="380" y="120">so với snapshot lần trước</text>
+  <text class="sc" x="380" y="138">thêm · đổi · xoá</text>
+
+  <rect class="ext" x="570" y="76" width="160" height="80" rx="8"/>
+  <text class="hc" x="650" y="100">CRM / SaaS</text>
+  <text class="sc" x="650" y="120">upsert qua API</text>
+  <text class="sc" x="650" y="138">có rate limit</text>
+
+  <!-- 1 query model -->
+  <path class="ln" d="M190,104 L288,104" marker-end="url(#a)"/>
+  <circle class="n" cx="239" cy="92" r="9"/><text class="nt" x="239" y="96">1</text>
+  <!-- 2 diff (vòng trên bộ sync) -->
+  <circle class="n" cx="380" cy="172" r="9"/><text class="nt" x="380" y="176">2</text>
+  <text class="sc" x="380" y="196">diff theo khoá chính, lưu snapshot mới</text>
+  <!-- 3 gửi phần thay đổi -->
+  <path class="ln" d="M470,104 L568,104" marker-end="url(#a)"/>
+  <circle class="n" cx="519" cy="92" r="9"/><text class="nt" x="519" y="96">3</text>
+  <!-- 4 dòng lỗi quay lại -->
+  <path class="ln dash" d="M570,140 L472,140" marker-end="url(#a)"/>
+  <circle class="n" cx="519" cy="128" r="9"/><text class="nt" x="519" y="132">4</text>
+
+  <!-- Làn 2: Data sharing -->
+  <rect class="grp" x="16" y="226" width="728" height="190" rx="12"/>
+  <text class="hl" x="28" y="246">Data sharing: bên chia sẻ → bên nhận, không chép dữ liệu</text>
+
+  <rect class="srv" x="30" y="262" width="200" height="136" rx="8"/>
+  <text class="hc" x="130" y="284">Bên chia sẻ (provider)</text>
+  <rect class="box" x="44" y="296" width="172" height="40" rx="6"/>
+  <text class="sc" x="130" y="320">bảng gốc, storage của mình</text>
+  <rect class="app" x="44" y="346" width="172" height="40" rx="6"/>
+  <text class="sc" x="130" y="370">share: bảng + bên nhận</text>
+
+  <rect class="box" x="300" y="300" width="160" height="70" rx="8"/>
+  <text class="hc" x="380" y="324">Lớp metadata</text>
+  <text class="sc" x="380" y="344">quyền + con trỏ tới file</text>
+
+  <rect class="app" x="530" y="262" width="200" height="136" rx="8"/>
+  <text class="hc" x="630" y="284">Bên nhận (consumer)</text>
+  <rect class="box" x="544" y="296" width="172" height="40" rx="6"/>
+  <text class="sc" x="630" y="320">database chỉ đọc</text>
+  <rect class="box" x="544" y="346" width="172" height="40" rx="6"/>
+  <text class="sc" x="630" y="370">query bằng compute riêng</text>
+
+  <!-- 5 tạo share -->
+  <path class="ln" d="M216,358 L298,346" marker-end="url(#a)"/>
+  <circle class="n" cx="256" cy="366" r="9"/><text class="nt" x="256" y="370">5</text>
+  <!-- 6 bên nhận gắn share -->
+  <path class="ln" d="M460,322 L542,316" marker-end="url(#a)"/>
+  <circle class="n" cx="500" cy="306" r="9"/><text class="nt" x="500" y="310">6</text>
+  <!-- 7 query đọc thẳng storage của provider -->
+  <path class="ln dash" d="M630,398 L630,408 L130,408 L130,400" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="408" r="9"/><text class="nt" x="380" y="412">7</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="432" x2="740" y2="432" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">1</text>
+  <text class="lg" x="42" y="456">Chạy query của model trong warehouse.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">2</text>
+  <text class="lg" x="42" y="478">So với kết quả lần trước theo khoá chính.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">3</text>
+  <text class="lg" x="42" y="500">Chỉ gửi dòng thêm hoặc đổi, upsert theo khoá.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">4</text>
+  <text class="lg" x="42" y="522">Dòng bị từ chối được thử lại ở lần chạy sau.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">5</text>
+  <text class="lg" x="402" y="456">Provider tạo share và cấp quyền cho bên nhận.</text>
+  <circle class="n" cx="388" cy="474" r="8"/><text class="nt" x="388" y="478">6</text>
+  <text class="lg" x="402" y="478">Bên nhận tạo database chỉ đọc từ share.</text>
+  <circle class="n" cx="388" cy="496" r="8"/><text class="nt" x="388" y="500">7</text>
+  <text class="lg" x="402" y="500">Query đọc thẳng storage của provider, không bản sao.</text>
+  <text class="lg" x="402" y="522">Nét đứt: đường quay lại (thử lại, đọc dữ liệu).</text>
+</svg>

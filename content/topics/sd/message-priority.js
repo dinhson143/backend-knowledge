@@ -57,7 +57,7 @@ BK.topic({
         rows: [
           {
             cells: ["RabbitMQ classic queue", "Có, khai báo `x-max-priority`.", "Nên dùng 2–4 mức; message thiếu priority là 0."],
-            why: "Mỗi mức là một sub-queue nên nhiều mức tốn CPU và RAM. Priority chỉ đặt được bằng argument lúc khai báo, không bằng policy, vì số mức không đổi được sau đó (https://www.rabbitmq.com/docs/priority).",
+            why: "Mỗi mức là một sub-queue nên nhiều mức tốn CPU và RAM. Priority chỉ đặt được bằng argument lúc khai báo, không bằng policy, vì số mức không đổi được sau đó. Docs gợi ý xét trước vài queue riêng `priority.low`, `priority.medium`, `priority.high`: tránh head-of-line blocking mà vẫn giữ FIFO (https://www.rabbitmq.com/docs/priority).",
           },
           {
             cells: ["RabbitMQ quorum queue", "Có sẵn 32 mức (0–31) từ 4.3.", "Message thiếu priority là 4; strict priority."],
@@ -95,10 +95,6 @@ BK.topic({
     {
       t: "**Length limit có thể bỏ message ưu tiên cao** trên RabbitMQ.",
       why: "Queue có `max-length` bỏ message từ đầu queue, mà đầu priority queue là message ưu tiên cao (https://www.rabbitmq.com/docs/priority). Classic priority queue còn chỉ hết TTL khi message tới đầu queue.",
-    },
-    {
-      t: "**Ít mức là đủ** — vài lớp có nghĩa rõ dễ vận hành hơn hàng chục mức.",
-      why: "RabbitMQ khuyên số mức một chữ số thấp. Docs cũng gợi ý xét trước vài queue riêng `priority.low`, `priority.medium`, `priority.high`: tránh head-of-line blocking mà vẫn giữ FIFO (https://www.rabbitmq.com/docs/priority).",
     },
     {
       t: "**Aging giống priority boost** — message chờ quá ngưỡng được nâng lên lớp cao, như scheduler OS.",

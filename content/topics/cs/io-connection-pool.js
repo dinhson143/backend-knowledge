@@ -105,6 +105,32 @@ BK.topic({
       },
     },
     {
+      title: "DB proxy L7: tách đọc ghi, giấu failover",
+      intro: "DB proxy đứng giữa app và DB. Proxy L7 hiểu giao thức DB nên định tuyến theo từng câu lệnh; ProxySQL cho MySQL là ví dụ.",
+      points: [
+        {
+          t: "**Proxy L4 hay L7**: proxy L4 chỉ thấy IP và port; proxy L7 đọc từng câu SQL và định tuyến theo nội dung câu.",
+          why: "L4 (tầng transport của mô hình OSI) chia kết nối theo thuật toán cố định, không biết replica nào đang tải nặng hay trễ replication. L7 phải phân tích giao thức DB nên thêm latency nhiều hơn, đổi lại làm được tách đọc ghi, health check, cache kết quả, chặn loại câu lệnh. Chỉ chọn L7 khi thật sự cần các tính năng đó.",
+        },
+        {
+          t: "**Tách đọc ghi**: query rule gửi các câu SELECT đã chọn sang hostgroup replica, mọi câu khác về primary.",
+          why: "Hostgroup là nhóm server cùng vai trò. ProxySQL khuyên không gửi mọi `SELECT` sang replica vì gây lỗi với transaction, state session và độ nhất quán. Hãy cho mọi câu về primary trước, rồi dùng `stats_mysql_query_digest` tìm SELECT tốn kém để viết rule riêng (https://proxysql.com/documentation/proxysql-read-write-split-howto/). `SELECT ... FOR UPDATE` luôn phải về primary.",
+        },
+        {
+          t: "**Loại replica trễ**: đặt `max_replication_lag` thì replica trễ quá ngưỡng bị tạm gỡ khỏi việc đọc tới khi bắt kịp.",
+          why: "Với replication bất đồng bộ, replica trễ trả dữ liệu cũ. ProxySQL đánh dấu server đó SHUNNED (tạm ngừng dùng); giá trị mặc định 0 là tắt kiểm tra (https://proxysql.com/documentation/main-runtime/mysql-tables). Chia tải không nhìn lag, như DNS round-robin, không làm được điều này.",
+        },
+        {
+          t: "**Giấu failover**: proxy theo dõi cờ `read_only` để biết server nào là primary, app giữ nguyên một địa chỉ kết nối.",
+          why: "Trong `mysql_replication_hostgroups`, server có `read_only=0` vào hostgroup ghi, `read_only=1` vào hostgroup đọc; failover đổi cờ thì lần kiểm tra kế tiếp chuyển server sang nhóm mới (https://proxysql.com/documentation/main-runtime/mysql-tables). Việc promote replica vẫn do công cụ failover làm, proxy chỉ nhận ra cờ đã đổi.",
+        },
+        {
+          t: "**Proxy cũng có thể hỏng**: chạy nhiều instance proxy, nếu không nó thành điểm lỗi duy nhất.",
+          why: "Proxy chỉ rút ngắn thời gian phục hồi (MTTR) khi chính nó chịu lỗi được. Rule ở proxy còn dễ che nợ kỹ thuật, như query chậm không được sửa trong code, và gắn app chặt hơn vào một loại DB.",
+        },
+      ],
+    },
+    {
       title: "RDS Proxy: connection pool do AWS quản lý",
       intro: "RDS Proxy đứng giữa app và RDS, giữ pool kết nối DB dùng chung cho mọi client.",
       points: [
@@ -121,8 +147,8 @@ BK.topic({
           why: "Mọi engine: câu SQL dài hơn 16 KB. Riêng PostgreSQL: `SET` (trừ `SET LOCAL` trong transaction), `PREPARE`, bảng tạm, `LISTEN`, `pg_advisory_lock`. Kết nối bị ghim không phục vụ client khác, nên ghim nhiều là mất lợi ích pool. Đo bằng metric `DatabaseConnectionsCurrentlySessionPinned`; chuyển `SET` dùng chung vào initialization query của proxy (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html).",
         },
         {
-          t: "**Khác PgBouncer transaction pooling**: PgBouncer bỏ hẳn `SET`, `LISTEN`, `PREPARE`, advisory lock mức session, còn RDS Proxy giữ đúng nghĩa bằng cách ghim.",
-          why: "Bảng tính năng PgBouncer ghi các lệnh đó không bao giờ hỗ trợ ở transaction pooling (https://www.pgbouncer.org/features.html). RDS Proxy phát hiện các lệnh đó và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
+          t: "**Khác PgBouncer transaction pooling**: PgBouncer bỏ hẳn các tính năng mức session, còn RDS Proxy vẫn giữ đúng chúng bằng cách ghim kết nối.",
+          why: "RDS Proxy phát hiện các lệnh mức session ở ý trên và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
         },
       ],
     },

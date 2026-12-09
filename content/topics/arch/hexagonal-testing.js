@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Không thay Postgres bằng DB in-memory** như H2 trong test adapter; dùng đúng loại DB như production.",
-          why: "Hai DB khác nhau về cú pháp và hành vi SQL, nên test có thể xanh mà production lỗi. Testcontainers dựng DB thật trong container dùng một lần (https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/).",
+          why: "Hai DB khác nhau về cú pháp và hành vi SQL, nên test có thể xanh mà production lỗi. Testcontainers dựng DB thật trong container dùng một lần.",
         },
         {
           t: "**Module test** dựng riêng một module: Spring Modulith `@ApplicationModuleTest`, mặc định `STANDALONE`.",

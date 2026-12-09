@@ -60,7 +60,6 @@ BK.topic({
       why: "Đây là danh sách yêu cầu của OWASP; cheat sheet không ghi con số cụ thể cho độ dài hay hạn (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html). Đừng đổi trạng thái tài khoản trước khi có token hợp lệ.",
     },
     "**Báo người dùng** khi đăng nhập đáng ngờ và cho xem lịch sử đăng nhập gần đây.",
-    "**Đo từng lớp phòng thủ** (tỉ lệ thất bại theo IP, theo ASN, theo user agent) để thấy đợt tấn công đang né lớp nào.",
   ],
   sections: [
     {

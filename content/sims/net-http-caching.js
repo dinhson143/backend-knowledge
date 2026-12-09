@@ -1,0 +1,106 @@
+BK.sim({
+  id: "net-http-caching",
+  title: "Bản cũ khi hết hạn: must-revalidate vs stale-*",
+  topics: ["net-http-caching"],
+  scenario: "CDN giữ response `/prices` có `max-age=600`; bản lưu hết hạn đúng lúc origin sập, xem client nhận bản cũ hay nhận lỗi.",
+  context: "Response còn **tươi** (fresh) khi tuổi `Age` chưa vượt `max-age`; quá mốc đó nó thành **cũ** (stale) và cache mặc định không được trả nếu không hỏi lại origin (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4). Hai biến thể chỉ khác directive trong `Cache-Control`, nên khác hẳn nhau khi origin lỗi.",
+  h: 230,
+  variants: [
+    {
+      name: "must-revalidate: origin sập là 504",
+      nodes: [
+        { id: "C", x: 100, y: 90, label: "Client" },
+        { id: "cdn", x: 390, y: 90, label: "CDN cache", w: 150, s: "trống" },
+        { id: "o", x: 680, y: 90, label: "Origin", w: 150, s: "đang chạy" },
+      ],
+      steps: [
+        {
+          note: "t=0: cache trượt, origin trả `max-age=600, must-revalidate` kèm `ETag: \"v1\"`.",
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "GET /prices"], ["o", "cdn", "200 · ETag v1", "ok"], ["cdn", "C", "200 v1", "ok"]],
+          set: { cdn: "v1 · age 0 · tươi", C: "có v1" },
+          detail: "CDN lưu bản v1 và tính tuổi từ lúc nhận. `ETag` là mã phiên bản của nội dung, dùng để hỏi lại origin \"bản v1 còn đúng không\" mà không tải lại body.",
+        },
+        {
+          note: "t=300: bản lưu còn tươi nên CDN trả ngay, không hỏi origin.",
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "C", "200 v1 · Age 300", "ok"]],
+          set: { cdn: "v1 · age 300 · tươi" },
+          good: ["cdn"],
+          detail: "300 < 600 nên đây là cache hit tươi. Header `Age: 300` báo cho client biết bản này đã nằm trong cache bao lâu.",
+        },
+        {
+          note: "t=620: origin **sập**, CDN không còn kết nối tới origin.",
+          cut: [["cdn", "o"]],
+          set: { o: "sập", cdn: "v1 · age 620 · cũ" },
+          bad: ["o"],
+          detail: "Bản v1 đã qua 600 giây nên thành cũ. CDN vẫn còn giữ nó trong bộ nhớ, câu hỏi là có được phép dùng không.",
+        },
+        {
+          note: "t=650: client hỏi, bản v1 đã cũ nên CDN phải revalidate với origin và thất bại.",
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "If-None-Match: v1", "warn"]],
+          set: { cdn: "v1 cũ · chờ origin", C: "đang chờ" },
+          bad: ["cdn"],
+          detail: "`must-revalidate` cấm dùng lại bản cũ cho tới khi origin xác nhận thành công (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.2). Client phải chờ trọn thời gian CDN thử kết nối tới origin.",
+        },
+        {
+          note: "CDN trả **504** dù đang giữ bản v1 chỉ cũ 50 giây.",
+          msgs: [["cdn", "C", "504 Gateway Timeout", "err"]],
+          set: { C: "nhận 504", cdn: "v1 cũ · không dùng" },
+          bad: ["C"],
+          detail: "RFC 9111 bắt cache mất kết nối phải sinh response lỗi thay vì dùng lại bản cũ, và mã nên là 504 (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.2). Đây là hành vi đúng khi dữ liệu cũ gây sai nghiệp vụ, như số dư tài khoản; với bảng giá công khai thì nó biến sự cố origin thành sự cố cho mọi user.",
+          lesson: "`must-revalidate` đổi bản cũ thành lỗi 504 khi origin sập; chỉ dùng khi trả dữ liệu cũ nguy hiểm hơn trả lỗi.",
+        },
+      ],
+    },
+    {
+      name: "stale-while-revalidate + stale-if-error",
+      nodes: [
+        { id: "C", x: 100, y: 90, label: "Client" },
+        { id: "cdn", x: 390, y: 90, label: "CDN cache", w: 150, s: "trống" },
+        { id: "o", x: 680, y: 90, label: "Origin", w: 150, s: "đang chạy" },
+      ],
+      steps: [
+        {
+          note: "t=0: origin trả `max-age=600, stale-while-revalidate=30, stale-if-error=1200`.",
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "GET /prices"], ["o", "cdn", "200 · ETag v1", "ok"], ["cdn", "C", "200 v1", "ok"]],
+          set: { cdn: "v1 · age 0 · tươi", C: "có v1" },
+          detail: "Cùng `max-age=600` như biến thể kia, thêm hai directive của RFC 5861. `stale-while-revalidate=30` cho trả bản cũ thêm 30 giây trong lúc hỏi lại origin; `stale-if-error=1200` cho trả bản cũ thêm 1200 giây khi origin lỗi (https://www.rfc-editor.org/rfc/rfc5861).",
+        },
+        {
+          note: "t=610: bản v1 cũ 10 giây, trong cửa sổ 30 giây nên CDN **trả ngay** rồi revalidate ở nền.",
+          msgs: [["cdn", "C", "200 v1 · Age 610", "ok"], ["cdn", "o", "If-None-Match: v1"], ["o", "cdn", "200 · ETag v2", "ok"]],
+          set: { cdn: "v2 · age 0 · tươi", C: "có v1, không chờ" },
+          good: ["cdn"],
+          detail: "Cache nên revalidate trong khi vẫn trả bản cũ, không bắt client chờ (https://www.rfc-editor.org/rfc/rfc5861#section-3). Origin có nội dung mới nên trả 200 với `ETag: \"v2\"`; nếu chưa đổi thì nó trả 304 không body. Client này nhận v1, request sau nhận v2.",
+        },
+        {
+          note: "t=1300: origin **sập**; bản v2 lưu từ t=610 nay 690 giây tuổi.",
+          cut: [["cdn", "o"]],
+          set: { o: "sập", cdn: "v2 · age 690 · cũ" },
+          bad: ["o"],
+          detail: "690 vượt cả `max-age` 600 lẫn cửa sổ 30 giây của `stale-while-revalidate`. Quá cửa sổ đó thì request kế tiếp phải chờ revalidate như thường (https://www.rfc-editor.org/rfc/rfc5861#section-3.1).",
+        },
+        {
+          note: "Client hỏi, CDN chờ origin và gặp lỗi kết nối, tương đương 504.",
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "If-None-Match: v2", "warn"]],
+          set: { cdn: "v2 cũ · origin lỗi", C: "đang chờ" },
+          detail: "RFC 5861 coi là lỗi mọi tình huống dẫn tới mã 500, 502, 503 hoặc 504 (https://www.rfc-editor.org/rfc/rfc5861#section-4). Mất kết nối tới origin là một tình huống như vậy.",
+        },
+        {
+          note: "Tuổi 690 ≤ 600 + 1200 nên `stale-if-error` cho CDN **trả bản v2 cũ** thay vì lỗi.",
+          msgs: [["cdn", "C", "200 v2 · Age 690", "ok"]],
+          set: { C: "nhận v2 (cũ)", cdn: "v2 · dùng khi lỗi" },
+          good: ["C", "cdn"],
+          detail: "Khi gặp lỗi, cache được dùng bản cũ bất kể thông tin freshness khác (https://www.rfc-editor.org/rfc/rfc5861#section-4). Directive không làm bản lưu tươi lại, nên mỗi request sau vẫn thử origin trước.",
+        },
+        {
+          note: "t=2500: tuổi 1890 vượt mốc 1800, CDN chuyển lỗi 504 cho client.",
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "If-None-Match: v2", "warn"], ["cdn", "C", "504", "err"]],
+          set: { cdn: "v2 · age 1890 · hết hạn", C: "nhận 504" },
+          bad: ["C"],
+          detail: "Ví dụ RFC 5861: với `max-age=600, stale-if-error=1200`, sau 1800 giây cache không được thay bản lưu cho lỗi nữa và phải trả lỗi cho client (https://www.rfc-editor.org/rfc/rfc5861#section-4.1). N đặt bằng thời gian lâu nhất bạn chấp nhận user thấy dữ liệu cũ.",
+          lesson: "`stale-while-revalidate` bỏ thời gian chờ revalidate, `stale-if-error` che lỗi origin bằng bản cũ; cả hai đều có hạn tính bằng giây sau `max-age`.",
+        },
+      ],
+    },
+  ],
+});

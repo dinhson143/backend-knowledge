@@ -164,10 +164,6 @@ BK.topic({
           why: "Python gán các đích từ trái sang phải, nên `nums[i]` đổi trước rồi index `nums[i] - 1` mới được tính lại (https://docs.python.org/3/reference/simple_stmts.html#assignment-statements). Với `[2, 1]` và `i = 0`, dòng này để mảng y nguyên nên vòng `while` không dừng. Tính `j` vào biến riêng trước khi swap.",
         },
         {
-          t: "**Dừng theo `nums[i] != i + 1`**: mảng có giá trị trùng làm vòng `while` chạy mãi.",
-          why: "Hai bản sao của v tranh nhau ô v - 1; ô i không bao giờ bằng i + 1. So ô đích với giá trị đang cầm thì bản thứ hai dừng ngay.",
-        },
-        {
           t: "**Sửa mảng ở bài 287**: swap hay đổi dấu cho đúng đáp án nhưng vi phạm điều kiện đề.",
           why: "Đề 287 ghi rõ không được sửa mảng và chỉ dùng bộ nhớ phụ hằng số. Floyd chỉ đọc mảng; mỗi pha đi không quá vài vòng quanh graph n + 1 đỉnh, nên suy ra O(n).",
         },

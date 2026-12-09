@@ -24,10 +24,7 @@ BK.topic({
   table: {
     head: ["Hook", "Chạy khi nào", "Dùng cho"],
     rows: [
-      {
-        cells: ["`__set_name__`", "Class chứa descriptor được tạo", "Descriptor biết tên thuộc tính"],
-        why: "`type.__new__` quét biến class và gọi `__set_name__(owner, name)` (https://docs.python.org/3/reference/datamodel.html).",
-      },
+      ["`__set_name__`", "Class chứa descriptor được tạo", "Descriptor biết tên thuộc tính"],
       {
         cells: ["`__init_subclass__`", "Có class kế thừa class này", "Đăng ký, kiểm tra subclass"],
         why: "Nó chỉ áp dụng cho subclass tương lai, khác class decorator chỉ tác động đúng class được trang trí (https://docs.python.org/3/reference/datamodel.html).",
@@ -37,15 +34,9 @@ BK.topic({
   },
   points: [
     {
-      t: "**Class là instance của metaclass**: mặc định class dựng bằng `type(name, bases, namespace)`; truyền `metaclass=...` để đổi.",
-      why: "Vì class cũng là object nên có class của riêng nó; `type(type)` là `type` (https://docs.python.org/3/reference/datamodel.html).",
-    },
-    {
       t: "**`__init_subclass__`** là classmethod ngầm định; keyword argument ở dòng `class` chuyển vào đó.",
       why: "Lấy tham số cần dùng, chuyển phần còn lại cho `super().__init_subclass__` (https://docs.python.org/3/reference/datamodel.html). `object.__init_subclass__` ném lỗi khi nhận tham số lạ, nên tham số gõ sai bị bắt sớm.",
     },
-    "**Thứ tự**: `__set_name__` chạy trước `__init_subclass__`, nên hook của subclass thấy descriptor đã khởi tạo xong (https://peps.python.org/pep-0487/).",
-    "**Gán sau khi tạo class** (`A.x = c`) thì `__set_name__` không tự gọi; phải gọi tay `c.__set_name__(A, 'x')` (https://docs.python.org/3/reference/datamodel.html).",
     {
       t: "**Xung đột metaclass**: Python chọn metaclass dẫn xuất nhất trong các candidate; không có cái nào là subtype của tất cả thì `TypeError`.",
       why: "Hai thư viện mỗi bên một metaclass thì không kế thừa chung được (https://docs.python.org/3/reference/datamodel.html); hook của PEP 487 tránh vấn đề này.",
@@ -59,7 +50,7 @@ BK.topic({
       points: [
         {
           t: "**Chọn metaclass** — không ghi `metaclass=` thì lấy metaclass của lớp cha `Model`, ở đây là `type`.",
-          why: "Docs liệt kê thứ tự: giải MRO entries, chọn metaclass, chuẩn bị namespace, chạy thân class, tạo class object (https://docs.python.org/3/reference/datamodel.html). Hai lớp cha có metaclass không cùng nhánh thì `TypeError`.",
+          why: "Docs liệt kê thứ tự: giải MRO entries, chọn metaclass, chuẩn bị namespace, chạy thân class, tạo class object (https://docs.python.org/3/reference/datamodel.html). Truyền `metaclass=...` ở dòng `class` để đổi.",
         },
         {
           t: "**Chạy thân class** — namespace nhận `{'id': Field(), 'email': Field()}`; lúc này `Field` chưa biết tên mình.",
@@ -67,15 +58,15 @@ BK.topic({
         },
         {
           t: "**`type.__new__` tạo class** — class `User` thành một object, `type(User) is type`.",
-          why: "Class là instance của metaclass; mặc định class dựng bằng `type(name, bases, namespace)` (https://docs.python.org/3/reference/datamodel.html).",
+          why: "Class là instance của metaclass; mặc định class dựng bằng `type(name, bases, namespace)`, và `type(type)` là `type` (https://docs.python.org/3/reference/datamodel.html).",
         },
         {
           t: "**Gọi `__set_name__` cho từng Field** — `Field.__set_name__(User, 'id')` rồi `(User, 'email')`.",
-          why: "`type.__new__` gom mọi thuộc tính có `__set_name__` trong namespace rồi gọi với class đang tạo và tên được gán (https://docs.python.org/3/reference/datamodel.html). Gán sau khi class đã tạo thì bước này không tự chạy.",
+          why: "`type.__new__` gom mọi thuộc tính có `__set_name__` trong namespace rồi gọi với class đang tạo và tên được gán (https://docs.python.org/3/reference/datamodel.html). Gán sau khi class đã tạo (`User.x = f`) thì bước này không tự chạy; phải gọi tay `f.__set_name__(User, 'x')`.",
         },
         {
           t: "**Gọi `__init_subclass__` của lớp cha** — `Model` nhận `table=\"users\"`, đặt `columns` và ghi `User` vào `registry`.",
-          why: "Hook này chạy trên lớp cha liền kề trong MRO, sau `__set_name__`, nên lúc quét cột mỗi `Field` đã biết tên (https://docs.python.org/3/reference/datamodel.html).",
+          why: "Hook này chạy trên lớp cha liền kề trong MRO, sau `__set_name__`, nên lúc quét cột mỗi `Field` đã biết tên (https://peps.python.org/pep-0487/).",
         },
       ],
     },

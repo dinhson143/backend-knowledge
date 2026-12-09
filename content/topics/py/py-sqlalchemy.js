@@ -164,7 +164,6 @@ BK.topic({
       t: "Session sống một request hoặc một đơn vị việc, tạo và đóng ở tầng ngoài.",
       why: "Hàm nghiệp vụ nhận Session làm tham số nên ranh giới transaction rõ ràng; Session sống lâu giữ connection và transaction không cần thiết.",
     },
-    "Được hỏi pool hết connection biểu hiện thế nào: request chờ `pool_timeout` rồi lỗi `QueuePool limit`, trong khi DB vẫn rảnh.",
   ],
   cards: [
     ["Session nên sống bao lâu?", "Một request hoặc một đơn vị việc. Dài hơn thì giữ connection và transaction lâu, dùng chung giữa thread thì hỏng trạng thái."],

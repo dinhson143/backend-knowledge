@@ -30,7 +30,7 @@ BK.topic({
     rows: [
       {
         cells: ["sdist `name-1.2.3.tar.gz`", "Mã nguồn kèm `pyproject.toml`", "Phải chạy build backend để ra wheel trước"],
-        why: "pip ưu tiên built distribution và chỉ quay về sdist khi cần (https://packaging.python.org/en/latest/tutorials/packaging-projects/). Build từ sdist nghĩa là chạy code của build backend trên máy cài (suy luận).",
+        why: "pip ưu tiên wheel khớp tag Python, ABI, platform và chỉ quay về sdist khi không có, nên phát hành cả hai (https://packaging.python.org/en/latest/tutorials/packaging-projects/). Build từ sdist nghĩa là chạy code của build backend trên máy cài (suy luận).",
       },
       {
         cells: ["Wheel `name-1.2.3-py3-none-any.whl`", "Code đã build, không có `setup.py`", "Giải nén vào site-packages, không build"],
@@ -165,10 +165,6 @@ BK.topic({
     {
       t: "**Thử trên TestPyPI trước**: `twine upload --repository testpypi dist/*` đẩy lên một index riêng.",
       why: "TestPyPI là instance riêng cho thử nghiệm và thỉnh thoảng xoá package lẫn tài khoản (https://packaging.python.org/en/latest/tutorials/packaging-projects/).",
-    },
-    {
-      t: "**Phát hành cả sdist và wheel**: wheel cho cài nhanh, sdist cho nền tảng không có wheel khớp tag.",
-      why: "pip chọn wheel khớp tag Python, ABI, platform; không có thì build từ sdist (https://packaging.python.org/en/latest/tutorials/packaging-projects/, https://packaging.python.org/en/latest/specifications/binary-distribution-format/).",
     },
   ],
   tips: [

@@ -41,8 +41,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**TIME_WAIT nằm ở bên đóng trước**, có thể là client. Mỗi socket giữ một ephemeral port 60 giây trên Linux; hết port thì `connect()` lỗi.",
-      why: "Sửa gốc là **tái dùng kết nối**, không phải chỉnh kernel. Vì sao client hết port trước: xem Socket & giới hạn kết nối.",
+      t: "**TIME_WAIT ở bên đóng trước**, có thể là client: mỗi socket giữ một ephemeral port 60 giây trên Linux.",
+      why: "Mở-đóng kết nối liên tục thì port cạn dần, tới lúc `connect()` lỗi. Sửa gốc là **tái dùng kết nối**, không phải chỉnh kernel. Vì sao client hết port trước: xem Socket & giới hạn kết nối.",
     },
     {
       t: "**`tcp_fin_timeout` không phải TIME_WAIT**: nó là thời gian FIN_WAIT_2 của kết nối mồ côi, mặc định 60 giây (https://docs.kernel.org/networking/ip-sysctl.html).",

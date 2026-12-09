@@ -154,6 +154,7 @@ BK.topic({
     },
     {
       t: "**Xoá key để xoá dữ liệu** — mỗi user một key; xoá key thì mọi ciphertext của user đó thành vô dụng.",
+      why: "Kỹ thuật này gọi là crypto-shredding. Nó chỉ xoá được dữ liệu đã mã hoá bằng key đó; bản sao dạng rõ (plaintext) trong cache hay warehouse vẫn cần luồng xoá riêng. Chi tiết: xem Event Versioning & Crypto-Shredding.",
     },
   ],
   tips: [

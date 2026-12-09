@@ -53,15 +53,15 @@ BK.topic({
         },
         {
           t: "**Receiver kiểm SPF** — IP gửi có nằm trong TXT của domain MAIL FROM không.",
-          why: "SPF kiểm MAIL FROM và HELO, không kiểm header From người dùng thấy (https://www.rfc-editor.org/rfc/rfc7208.html). Mail bị forward đổi IP gửi nên SPF fail.",
+          why: "Mail bị forward thì đi ra từ IP của bên chuyển tiếp, IP này không có trong SPF của bạn nên SPF fail (https://www.rfc-editor.org/rfc/rfc7208.html).",
         },
         {
           t: "**Receiver kiểm DKIM** — lấy public key ở `s2026._domainkey.example.com`, kiểm chữ ký header và body.",
-          why: "Chữ ký đúng chứng minh domain `d=` nhận trách nhiệm và nội dung chưa bị sửa (https://www.rfc-editor.org/rfc/rfc6376.html). DKIM sống sót qua forward nếu không ai sửa nội dung.",
+          why: "Chữ ký nằm trong chính email nên vẫn đúng sau khi forward, miễn là không ai sửa nội dung (https://www.rfc-editor.org/rfc/rfc6376.html). Vì vậy DKIM aligned thường là thứ giữ DMARC pass khi SPF fail.",
         },
         {
           t: "**Receiver áp DMARC** — From phải khớp domain của SPF hoặc DKIM đã pass, rồi áp `p=`.",
-          why: "Chỉ cần một trong hai pass với domain aligned; relaxed chấp nhận cùng organizational domain (https://www.rfc-editor.org/info/rfc9989). Không aligned thì receiver làm theo `none`, `quarantine` hoặc `reject`.",
+          why: "Chỉ cần một trong hai pass với domain aligned (https://www.rfc-editor.org/info/rfc9989). Không aligned thì receiver làm theo policy của bạn: `none`, `quarantine` hoặc `reject`.",
         },
         {
           t: "**Phản hồi quay về** — hard bounce và complaint đưa địa chỉ vào suppression.",
@@ -93,7 +93,7 @@ BK.topic({
         },
         {
           t: "**Cấu hình SPF và DKIM aligned** cho từng nguồn: custom MAIL FROM hoặc DKIM `d=` của bạn.",
-          why: "Nguồn nào còn dùng domain của ESP thì DMARC fail dù SPF và DKIM pass. Gmail đòi From khớp domain SPF hoặc DKIM với người gửi bulk (https://support.google.com/a/answer/81126).",
+          why: "Gmail đòi From khớp domain SPF hoặc DKIM với người gửi bulk (https://support.google.com/a/answer/81126).",
         },
         {
           t: "**Publish `p=none` kèm `rua`** rồi đọc báo cáo aggregate.",

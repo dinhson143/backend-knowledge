@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần ingest incremental bảng orders theo high-water mark: job đọc mốc cũ 09:00 từ bảng watermark, chốt mốc mới bằng MAX(updated_at) là 10:00, chỉ đọc dòng có updated_at lớn hơn 09:00 và không quá 10:00, nạp vào staging rồi MERGE theo order_id vào kho, và chỉ ghi mốc 10:00 khi load thành công; transaction bắt đầu 09:58 nhưng commit sau khi đọc thì bị lọt</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lr { font-size: 12px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="454" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Job chạy mỗi giờ, chỉ lấy các dòng orders đã đổi kể từ lần chạy trước.</text>
+
+  <rect class="ext" x="20" y="44" width="200" height="74" rx="8"/>
+  <text class="hc" x="120" y="68">Bảng watermark</text>
+  <text class="code" x="120" y="88" text-anchor="middle">orders | 09:00</text>
+  <text class="sc" x="120" y="106">mốc của lần chạy trước</text>
+
+  <rect class="app" x="280" y="44" width="200" height="74" rx="8"/>
+  <text class="hc" x="380" y="68">Job ingest</text>
+  <text class="sc" x="380" y="88">do orchestrator gọi</text>
+  <text class="sc" x="380" y="106">giữ mốc cũ và mốc mới</text>
+
+  <rect class="box" x="20" y="150" width="200" height="96" rx="8"/>
+  <text class="hc" x="120" y="174">DB nguồn: orders</text>
+  <text class="sc" x="120" y="194">cột updated_at</text>
+  <text class="sc" x="120" y="212">tăng mỗi khi dòng đổi</text>
+  <text class="sc" x="120" y="230">đọc từ read replica</text>
+
+  <rect class="grp" x="240" y="140" width="280" height="80" rx="8"/>
+  <circle class="n" cx="256" cy="160" r="9"/><text class="nt" x="256" y="164">2</text>
+  <text class="code" x="272" y="164">SELECT MAX(updated_at) → 10:00</text>
+  <circle class="n" cx="256" cy="186" r="9"/><text class="nt" x="256" y="190">3</text>
+  <text class="code" x="272" y="190">WHERE updated_at &gt; 09:00</text>
+  <text class="code" x="272" y="208">  AND updated_at &lt;= 10:00</text>
+
+  <rect class="srv" x="540" y="150" width="200" height="96" rx="8"/>
+  <text class="hc" x="640" y="174">Kho dữ liệu</text>
+  <text class="sc" x="640" y="194">nạp vào bảng staging</text>
+  <text class="sc" x="640" y="212">MERGE theo order_id</text>
+  <text class="sc" x="640" y="230">chạy lại không trùng dòng</text>
+
+  <!-- 1: đọc mốc cũ -->
+  <path class="ln" d="M222,66 L278,66" marker-end="url(#a)"/>
+  <circle class="n" cx="250" cy="54" r="9"/><text class="nt" x="250" y="58">1</text>
+  <!-- 5: ghi mốc mới -->
+  <path class="lng" d="M278,100 L222,100" marker-end="url(#g)"/>
+  <circle class="n" cx="250" cy="88" r="9"/><text class="nt" x="250" y="92">5</text>
+  <!-- job tới truy vấn, truy vấn tới nguồn -->
+  <path class="ln" d="M380,118 L380,138" marker-end="url(#a)"/>
+  <path class="ln dash" d="M240,180 L222,180" marker-end="url(#a)"/>
+  <!-- 4: dữ liệu đã đổi đi vào kho -->
+  <path class="ln" d="M222,236 L538,236" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="236" r="9"/><text class="nt" x="380" y="240">4</text>
+  <!-- load OK báo về job -->
+  <path class="lng" d="M640,148 L640,81 L482,81" marker-end="url(#g)"/>
+  <text class="lgg" x="650" y="112">load OK</text>
+
+  <rect class="bad" x="20" y="268" width="720" height="58" rx="8"/>
+  <text class="lr" x="34" y="291">Bẫy: transaction bắt đầu 09:58, commit 10:01. Dòng mang updated_at = 09:58 nhưng chưa hiện ở bước 3.</text>
+  <text class="lr" x="34" y="312">Lần chạy sau chỉ đọc updated_at &gt; 10:00 nên dòng này bị lọt mãi. Cách chữa: lùi mốc một khoảng, MERGE bỏ trùng.</text>
+
+  <line x1="20" y1="344" x2="740" y2="344" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="366" r="8"/><text class="nt" x="28" y="370">1</text><text class="lg" x="42" y="370">Đọc mốc cũ (high-water mark) của bảng orders.</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">2</text><text class="lg" x="42" y="394">Chốt mốc mới trước khi đọc dữ liệu.</text>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">3</text><text class="lg" x="42" y="418">Chỉ đọc dòng nằm giữa mốc cũ và mốc mới.</text>
+  <circle class="n" cx="388" cy="366" r="8"/><text class="nt" x="388" y="370">4</text><text class="lg" x="402" y="370">Nạp vào staging, MERGE theo khoá vào kho.</text>
+  <circle class="n" cx="388" cy="390" r="8"/><text class="nt" x="388" y="394">5</text><text class="lg" x="402" y="394">Load thành công mới ghi mốc mới 10:00.</text>
+  <text class="s" x="388" y="418">Đường xanh: chỉ đi khi bước trước thành công.</text>
+</svg>

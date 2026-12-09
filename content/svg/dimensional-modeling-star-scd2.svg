@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Star schema bán hàng: fact_sales ở giữa trỏ tới bốn dimension. Bên phải là một lần nạp SCD type 2: nhân viên E7 chuyển từ vùng Bắc sang Nam, ETL đóng phiên bản 101 và thêm phiên bản 205; đơn cũ giữ khoá 101, đơn mới lấy khoá 205</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .dim { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .fact { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .stg { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .old { fill: #f1f5f9; }
+      .new { fill: #e4f5ef; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .th { font-size: 11px; font-weight: 650; fill: #475569; text-anchor: middle; }
+      .td { font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .tdo { font-size: 11px; fill: #94a3b8; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .rel { stroke: #94a3b8; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Fact giữ số đo và khoá; dimension giữ ngữ cảnh. Đổi vùng thì thêm phiên bản, không ghi đè.</text>
+
+  <!-- Star schema -->
+  <rect class="grp" x="16" y="40" width="372" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">Star schema · grain: một dòng sản phẩm/đơn</text>
+
+  <rect class="dim" x="28" y="76" width="140" height="56" rx="8"/>
+  <text class="hc" x="98" y="98">dim_date</text>
+  <text class="sc" x="98" y="117">20260315 · năm · quý · lễ</text>
+
+  <rect class="dim" x="236" y="76" width="140" height="56" rx="8"/>
+  <text class="hc" x="306" y="98">dim_product</text>
+  <text class="sc" x="306" y="117">tên · nhóm · danh mục</text>
+
+  <rect class="dim" x="28" y="270" width="140" height="56" rx="8"/>
+  <text class="hc" x="98" y="292">dim_store</text>
+  <text class="sc" x="98" y="311">thành phố · loại</text>
+
+  <rect class="dim" x="236" y="270" width="140" height="56" rx="8"/>
+  <text class="hc" x="306" y="292">dim_salesperson</text>
+  <text class="sc" x="306" y="311">SCD type 2 · vùng</text>
+
+  <rect class="fact" x="112" y="150" width="180" height="104" rx="8"/>
+  <text class="hc" x="202" y="172">fact_sales</text>
+  <text class="sc" x="202" y="192">date_sk · product_sk</text>
+  <text class="sc" x="202" y="208">store_sk · salesperson_sk</text>
+  <text class="sc" x="202" y="224">order_no (degenerate)</text>
+  <text class="c" x="202" y="243">qty · amount</text>
+
+  <path class="rel" d="M140,150 L110,132"/>
+  <path class="rel" d="M264,150 L294,132"/>
+  <path class="rel" d="M140,254 L110,270"/>
+  <path class="rel" d="M264,254 L294,270"/>
+
+  <!-- ETL + SCD2 -->
+  <rect class="grp" x="404" y="40" width="340" height="300" rx="12"/>
+  <text class="hl" x="416" y="60">Nạp ETL: E7 đổi vùng Bắc → Nam (2026-07-01)</text>
+
+  <rect class="stg" x="416" y="72" width="316" height="48" rx="8"/>
+  <text class="hc" x="574" y="92">staging (OLTP / CDC)</text>
+  <text class="sc" x="574" y="110">emp_id = E7 · region = Nam</text>
+
+  <rect class="box" x="416" y="156" width="316" height="96" rx="8"/>
+  <text class="hl" x="428" y="174">dim_salesperson</text>
+  <!-- cột: sk 40, emp 40, vùng 44, from 76, to 76, cur 40 -->
+  <text class="th" x="440" y="194">sk</text>
+  <text class="th" x="480" y="194">emp_id</text>
+  <text class="th" x="522" y="194">vùng</text>
+  <text class="th" x="582" y="194">valid_from</text>
+  <text class="th" x="658" y="194">valid_to</text>
+  <text class="th" x="712" y="194">cur</text>
+  <line x1="420" y1="200" x2="728" y2="200" stroke="#e2e8f0"/>
+  <rect class="old" x="420" y="203" width="308" height="20" rx="3"/>
+  <text class="tdo" x="440" y="217">101</text>
+  <text class="tdo" x="480" y="217">E7</text>
+  <text class="tdo" x="522" y="217">Bắc</text>
+  <text class="tdo" x="582" y="217">2024-01-01</text>
+  <text class="td" x="658" y="217">2026-07-01</text>
+  <text class="td" x="712" y="217">F</text>
+  <rect class="new" x="420" y="227" width="308" height="20" rx="3"/>
+  <text class="td" x="440" y="241">205</text>
+  <text class="td" x="480" y="241">E7</text>
+  <text class="td" x="522" y="241">Nam</text>
+  <text class="td" x="582" y="241">2026-07-01</text>
+  <text class="td" x="658" y="241">9999-12-31</text>
+  <text class="td" x="712" y="241">T</text>
+
+  <!-- dòng fact -->
+  <rect class="fact" x="416" y="278" width="316" height="50" rx="8"/>
+  <text class="sc" x="574" y="298">đơn 2026-03-15 → salesperson_sk 101 (Bắc)</text>
+  <text class="sc" x="574" y="316">đơn 2026-08-02 → salesperson_sk 205 (Nam)</text>
+
+  <!-- ① staging → dim: so emp_id -->
+  <path class="ln" d="M574,120 L574,154" marker-end="url(#a)"/>
+  <circle class="n" cx="590" cy="137" r="9"/><text class="nt" x="590" y="141">1</text>
+  <!-- ② đóng phiên bản cũ -->
+  <circle class="n" cx="744" cy="213" r="9"/><text class="nt" x="744" y="217">2</text>
+  <!-- ③ thêm phiên bản mới -->
+  <circle class="n" cx="744" cy="237" r="9"/><text class="nt" x="744" y="241">3</text>
+  <!-- ④ fact tra surrogate key -->
+  <path class="ln" d="M500,276 L500,254" marker-end="url(#a)"/>
+  <circle class="n" cx="484" cy="265" r="9"/><text class="nt" x="484" y="269">4</text>
+  <!-- ⑤ query JOIN fact ↔ dimension -->
+  <path class="ln dash" d="M292,232 L404,232 L404,300 L414,300" marker-end="url(#a)"/>
+  <circle class="n" cx="350" cy="232" r="9"/><text class="nt" x="350" y="236">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="360" x2="740" y2="360" stroke="#e2e8f0"/>
+  <text class="hl" x="20" y="382">Thứ tự: nạp dimension trước, fact sau.</text>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text>
+  <text class="lg" x="42" y="410">Đưa nguồn vào staging, so với dimension theo business key emp_id.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">2</text>
+  <text class="lg" x="42" y="434">Vùng đổi và là cột Type 2: đóng dòng 101 (valid_to = ngày đổi, cur = F).</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">3</text>
+  <text class="lg" x="42" y="458">Thêm dòng 205 với surrogate key mới, valid_from = valid_to cũ, cur = T.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">4</text>
+  <text class="lg" x="42" y="482">Nạp fact: đơn mới tra khoá phiên bản hiện hành; đơn cũ vẫn giữ 101.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">5</text>
+  <text class="lg" x="42" y="506">Query JOIN fact với dimension qua surrogate key: doanh thu tháng 3 vẫn thuộc vùng Bắc.</text>
+  <text class="sc" x="380" y="540">Màu xanh lá: fact và phiên bản hiện hành · xanh dương: dimension · vàng: staging · nét đứt: query đọc</text>
+</svg>

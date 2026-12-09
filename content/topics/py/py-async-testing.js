@@ -65,11 +65,11 @@ BK.topic({
         },
         {
           t: "**Thân test cắt tiếp** — code quên timeout thì `async with asyncio.timeout(2)` huỷ task, test đỏ với `TimeoutError`.",
-          why: "Huỷ chỉ xảy ra ở `await`, nên lớp này cắt được coroutine chờ I/O nhưng không cắt được lời gọi blocking (https://docs.python.org/3/library/asyncio-task.html).",
+          why: "Huỷ chỉ xảy ra ở `await`, nên lớp này cắt được coroutine chờ I/O nhưng không cắt được lời gọi blocking (https://docs.python.org/3/library/asyncio-task.html); xem asyncio Pitfalls & Debug Mode.",
         },
         {
           t: "**Code blocking thì pytest-timeout cắt** — lớp ngoài event loop, tính cho từng test.",
-          why: "Method `signal` cần SIGALRM (chỉ Unix) và chỉ làm đỏ test đó; method `thread` giết cả process, teardown không chạy (https://pypi.org/project/pytest-timeout/).",
+          why: "Đặt bằng `--timeout=300` hoặc `@pytest.mark.timeout(60)`; hạn cho cả lần chạy là `--session-timeout`. Method `signal` chỉ làm đỏ test đó nhưng cần SIGALRM, chỉ có trên Unix (https://docs.python.org/3/library/signal.html); method `thread` giết cả process, teardown không chạy (https://pypi.org/project/pytest-timeout/).",
         },
       ],
     },
@@ -96,17 +96,11 @@ BK.topic({
         head: ["Lớp", "Cách làm", "Khi hết hạn"],
         rows: [
           {
-            cells: ["Code thật", "Nhận `timeout` làm tham số; test truyền 0,05 s", "Nhánh timeout chạy trong vài chục ms"],
-            why: "Giá trị mặc định 1 s hay 30 s làm test nhánh timeout chậm theo; tham số hoá cho test kiểm nhánh đó mà không chờ (suy luận). `asyncio.timeout` có từ 3.11 (https://docs.python.org/3/library/asyncio-task.html).",
+            cells: ["Code thật", "Nhận `timeout` làm tham số; test truyền 0,05 s.", "Nhánh timeout chạy trong vài chục ms."],
+            why: "Nếu timeout cứng là 1 s hay 30 s thì test nhánh timeout phải chờ đủ chừng đó. Nhận timeout làm tham số cho phép test kiểm nhánh này mà không phải chờ (suy luận). `asyncio.timeout` có từ 3.11 (https://docs.python.org/3/library/asyncio-task.html).",
           },
-          {
-            cells: ["Thân test","Bọc thân test bằng `async with asyncio.timeout(2)`", "Test đỏ với `TimeoutError`, test khác vẫn chạy"],
-            why: "Hết hạn thì task bị huỷ và `TimeoutError` ra khỏi khối (https://docs.python.org/3/library/asyncio-task.html). Chỉ huỷ được ở `await`; hàm blocking thì không, xem asyncio Pitfalls & Debug Mode.",
-          },
-          {
-            cells: ["Lưới ngoài loop", "pytest-timeout: `--timeout=300` hoặc `@pytest.mark.timeout(60)`, tính cho từng test", "`signal`: chỉ test đó đỏ; `thread`: giết cả process"],
-            why: "Lớp này bắt cả code blocking mà `asyncio.timeout` không cắt được. Method `signal` cần SIGALRM; không có thì dùng `thread`, teardown không chạy (https://pypi.org/project/pytest-timeout/). SIGALRM chỉ có trên Unix nên Windows dùng `thread` (https://docs.python.org/3/library/signal.html). Hạn cho cả lần chạy là `--session-timeout`.",
-          },
+          ["Thân test", "Bọc thân test bằng `async with asyncio.timeout(2)`.", "Test đỏ với `TimeoutError`, test khác vẫn chạy."],
+          ["Lưới ngoài loop", "pytest-timeout tính cho từng test, bắt cả code blocking.", "`signal`: chỉ test đó đỏ; `thread`: giết cả process."],
         ],
       },
     },

@@ -32,7 +32,7 @@ BK.topic({
         },
         {
           t: "**IC phân vai** — Operations, Communication, Planning; vai chưa giao thì IC giữ.",
-          why: "Chỉ nhóm Operations được sửa hệ thống. Người tự sửa ngoài nhóm (freelancing) làm các thay đổi chồng lên nhau và khó biết cái nào có tác dụng (https://sre.google/sre-book/managing-incidents/).",
+          why: "Chỉ nhóm Operations được thay đổi hệ thống. Nếu người ngoài nhóm tự sửa (freelancing), các thay đổi chồng lên nhau và không ai biết thay đổi nào có tác dụng (https://sre.google/sre-book/managing-incidents/).",
         },
         {
           t: "**Giảm thiểu trước** — dời traffic khỏi cụm hỏng, giảm tải, tắt hệ phụ.",
@@ -56,10 +56,7 @@ BK.topic({
         cells: ["Incident Command", "Giữ bức tranh chung, phân việc, gỡ vướng", "Nắm vai chưa giao"],
         why: "Người chỉ huy giữ mọi vị trí mà họ chưa giao (https://sre.google/sre-book/managing-incidents/).",
       },
-      {
-        cells: ["Operations", "Dùng công cụ để sửa hệ thống", "Chỉ nhóm này được sửa"],
-        why: "Nhóm vận hành là nhóm duy nhất được thay đổi hệ thống trong sự cố (cùng nguồn).",
-      },
+      ["Operations", "Dùng công cụ để sửa hệ thống", "Chỉ nhóm này được sửa"],
       {
         cells: ["Communication", "Báo tin định kỳ, giữ tài liệu", "Là đầu mối của đội"],
         why: "Giao tiếp cập nhật cho các bên liên quan và giữ tài liệu sự cố luôn mới (cùng nguồn). Nhịp và nội dung tin: xem Incident communication & status page.",

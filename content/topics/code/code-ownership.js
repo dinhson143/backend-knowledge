@@ -7,7 +7,7 @@ BK.topic({
   needs: ["code-review"],
   tldr: {
     t: "Code ownership ghi rõ ai chịu trách nhiệm từng vùng code. File CODEOWNERS tự mời owner duyệt PR chạm vùng của họ và có thể **bắt buộc owner duyệt** trước khi merge.",
-    why: "Bật \"Require review from Code Owners\" trong branch protection thì PR cần approval của owner, và một owner bất kỳ trong danh sách là đủ. GitHub đọc CODEOWNERS trên base branch của PR (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). Xem Branch Protection & Merge Queue.",
+    why: "Nếu không bật \"Require review from Code Owners\" trong branch protection, CODEOWNERS chỉ tự mời owner vào review; PR vẫn merge được khi owner chưa duyệt. Xem Branch Protection & Merge Queue.",
   },
   story: {
     problem: "PR sửa module thanh toán được người không hiểu nó duyệt; người duy nhất hiểu nghỉ việc thì không ai dám sửa nữa.",
@@ -30,11 +30,11 @@ BK.topic({
       },
       {
         cells: ["Nhánh có hiệu lực", "File trên base branch của PR quyết định ai được mời duyệt."],
-        why: "Mỗi CODEOWNERS chỉ áp cho nhánh chứa nó, kể cả PR từ fork. Hệ quả: PR sửa CODEOWNERS chỉ đổi owner sau khi đã merge vào base branch (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+        why: "Mỗi CODEOWNERS chỉ áp cho nhánh chứa nó, kể cả PR từ fork (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
       },
       {
         cells: ["Nhiều pattern cùng khớp", "Pattern khớp **sau cùng** thắng."],
-        why: "Vì vậy luật chung như `*` đặt đầu file, luật cho thư mục hẹp đặt sau. GitLab cũng lấy dòng khớp sau cùng (https://docs.gitlab.com/user/project/codeowners/).",
+        why: "GitLab cũng lấy dòng khớp sau cùng (https://docs.gitlab.com/user/project/codeowners/).",
       },
       {
         cells: ["Quyền của owner", "User hoặc team phải có quyền write tường minh; team phải visible."],
@@ -58,11 +58,11 @@ BK.topic({
       points: [
         {
           t: "**Đọc CODEOWNERS của base branch** — PR vào `main` dùng file trên `main`.",
-          why: "Mỗi CODEOWNERS chỉ áp cho nhánh chứa nó, kể cả PR từ fork (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). Nếu đọc file trên nhánh của PR thì người gửi PR tự chọn được người duyệt mình (suy luận).",
+          why: "Nếu đọc file trên nhánh của PR thì người gửi PR tự chọn được người duyệt mình (suy luận).",
         },
         {
           t: "**Pattern khớp sau cùng thắng** — mỗi file tra riêng, luật hẹp đặt sau luật chung.",
-          why: "Vì thế `*` đứng đầu làm owner mặc định, `/payments/` đặt sau ghi đè cho thư mục đó. Dòng không ghi owner đặt sau cùng sẽ miễn thư mục con khỏi owner cha (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
+          why: "Vì thế `*` đứng đầu làm owner mặc định, `/payments/` đặt sau ghi đè cho thư mục đó (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).",
         },
         {
           t: "**Mời team owner duyệt** — team tự gán vài thành viên.",
@@ -81,10 +81,7 @@ BK.topic({
     {
       title: "Gán owner cho bền",
       points: [
-        {
-          t: "**Owner là team, không là người**: người đổi việc thì chỉ đổi thành viên team.",
-          why: "Team được mời duyệt có thể tự gán thay bằng vài thành viên: round robin chọn người lâu chưa được mời nhất, load balance cố chia đều số review trong 30 ngày (https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team).",
-        },
+        "**Gán owner là team**, không gán từng người: khi có người đổi việc, chỉ cần đổi thành viên team, không phải sửa CODEOWNERS.",
         {
           t: "**Bus factor** (truck factor) là số người tối thiểu rời đi thì dự án tê liệt; giữ mỗi vùng từ hai người hiểu trở lên.",
           why: "Nghiên cứu 133 dự án phổ biến trên GitHub thấy 65% có truck factor không quá 2 (https://arxiv.org/abs/1604.06766). Review luân phiên, pairing và design doc rải hiểu biết ra nhiều người.",

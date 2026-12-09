@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Burn rate** — cảnh báo theo tốc độ tiêu budget: page khi tiêu **2% trong 1 giờ**, SLO 99.9%.",
-      why: "Còn page khi 5% trong 6 giờ (burn rate 6) và ticket khi 10% trong 3 ngày (https://sre.google/workbook/alerting-on-slos/). 0.02 × 720 giờ = 14.4, giữ tốc độ đó thì hết budget trong ~2 ngày.",
+      why: "Tháng 30 ngày có 720 giờ, nên tiêu 2% budget trong 1 giờ là burn rate 0.02 × 720 = 14.4. Giữ tốc độ đó thì budget hết sau khoảng 2 ngày (https://sre.google/workbook/alerting-on-slos/). Ngưỡng 6 giờ, 3 ngày và rule hai cửa sổ: xem SLO & Alerting thực chiến.",
     },
     {
       t: "**RED và USE** — RED đo service (Rate, Errors, Duration); USE đo tài nguyên (Utilization, Saturation, Errors).",
@@ -71,18 +71,11 @@ BK.topic({
   sections: [
     {
       title: "Log ở mức code",
+      intro: "Mức log, chi phí ghi log và chặn PII: xem Structured Logging: mức, chi phí, PII. Mang id qua thread và queue: xem Context Propagation qua Async và Thread.",
       points: [
         {
-          t: "**Structured log**: mỗi dòng là JSON có trường cố định (`ts`, `level`, `msg`, `trace_id`, `order_id`).",
-          why: "Lọc chính xác `order_id = 42` thay vì regex, và nối với trace qua `trace_id`.",
-        },
-        {
-          t: "**Correlation id**: mọi dòng log của một request mang cùng trace id, kể cả qua thread pool hay queue.",
-          why: "Ngữ cảnh thread cũ không tự đi theo, nên phải mang id tường minh.",
-        },
-        {
-          t: "**Mức log** có nghĩa thống nhất; không log secret, token, mật khẩu, số thẻ.",
-          why: "`ERROR` phải là thứ cần người xem. Log được nhiều người đọc và lưu lâu hơn dữ liệu gốc.",
+          t: "**Structured log**: mỗi dòng là JSON có trường cố định và mang `trace_id` của request.",
+          why: "Với trường cố định như `ts`, `level`, `msg`, `order_id`, ta lọc chính xác `order_id = 42` thay vì dò bằng regex. `trace_id` nối mọi dòng log của một request với trace của nó, kể cả khi request đi qua thread pool hay queue.",
         },
         {
           t: "**Logging contract**: bộ trường cố định, bỏ trường chưa biết, kiểm bằng một spec chung cho mọi ngôn ngữ.",
@@ -161,7 +154,7 @@ BK.topic({
         },
         {
           t: "**Sampling theo hai tầng**: head giữ theo span cha, collector tail sampling giữ lỗi và trace chậm.",
-          why: "Head sampling quyết định lúc bắt đầu, khi chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi. Tail sampling quyết định khi trace xong nên giữ được mọi trace lỗi và trace chậm, đổi lại collector phải giữ span trong RAM (https://opentelemetry.io/docs/concepts/sampling/). Xem Distributed Tracing chuyên sâu.",
+          why: "Head sampling quyết định ngay lúc trace bắt đầu, khi chưa biết trace sẽ lỗi, nên head 1% chỉ giữ 1% trace lỗi. Tail sampling quyết định khi trace đã xong nên giữ được mọi trace lỗi và trace chậm, đổi lại collector phải giữ span trong RAM (https://opentelemetry.io/docs/concepts/sampling/). Cách chạy tail sampling: xem Distributed Tracing chuyên sâu.",
         },
       ],
     },

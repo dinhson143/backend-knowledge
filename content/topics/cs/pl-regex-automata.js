@@ -30,12 +30,11 @@ BK.topic({
       },
       {
         cells: ["Mô phỏng NFA (Thompson)", "O(m·n), m/n là độ dài regex/input", "Engine không backtracking"],
-        why: "Giữ cả tập trạng thái đang có thể, nên mỗi ký tự đọc đúng một lần và không phải lùi (https://swtch.com/~rsc/regexp/regexp1.html).",
+        why: "Giữ cả tập trạng thái đang có thể, nên mỗi ký tự đọc đúng một lần và không phải lùi (https://swtch.com/~rsc/regexp/regexp1.html). Ý nền ở đây là regex dịch được thành máy trạng thái (automaton) đọc từng ký tự; lexer thường được dựng theo cách đó.",
       },
     ],
   },
   points: [
-    "**Regex là automaton**: dịch được thành máy trạng thái đọc từng ký tự; lexer thường dựng theo cách này (https://swtch.com/~rsc/regexp/regexp1.html).",
     {
       t: "**Evil regex** là pattern có nhóm lặp, và bên trong nhóm có lặp khác hoặc nhánh `|` chồng nhau: `(a+)+$`, `([a-zA-Z]+)*$`, `(a|aa)+$` (https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).",
       why: "Một chuỗi có nhiều cách khớp với nhóm lặp; khi khớp thất bại, engine lùi và thử từng cách còn lại.",

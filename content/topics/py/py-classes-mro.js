@@ -9,7 +9,7 @@ BK.topic({
   needs: ["py-data-model", "oop-pillars"],
   tldr: {
     t: "Attribute tra từ instance, rồi class, rồi theo **MRO** (`C.__mro__`). `super()` gọi class **kế tiếp trong MRO**, không phải cha trực tiếp. Class attribute mutable dùng chung cho mọi instance.",
-    why: "Mỗi class có `__mro__`, danh sách thứ tự tra do thuật toán C3 tính lúc tạo class (từ Python 2.3). `super()` đi theo danh sách này nên trong đa kế thừa nó có thể nhảy sang class anh em; class attribute mutable nằm trên class nên mọi instance cùng thấy một object (https://docs.python.org/3/howto/mro.html).",
+    why: "`__mro__` do thuật toán C3 tính lúc tạo class (từ Python 2.3); `super()` đi theo danh sách này nên trong đa kế thừa nó có thể nhảy sang class anh em chứ không lên cha (https://docs.python.org/3/howto/mro.html). Class attribute nằm trên class chứ không trên instance, nên nếu nó là list hay dict thì mọi instance cùng sửa một object.",
   },
   story: {
     problem: "Class attribute `tags = []` làm tag của user này hiện ở user khác, vì mọi instance cùng sửa một list.",

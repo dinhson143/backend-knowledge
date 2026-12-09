@@ -1,0 +1,141 @@
+BK.sim({
+  id: "tail-latency",
+  title: "Hedged request: chờ quá p95 rồi gửi bản sao",
+  topics: ["tail-latency"],
+  scenario: "Client đọc một key có hai replica A và B; A bị GC pause đúng lúc nhận request, xem độ trễ khi không hedge, khi hedge sau p95 và khi cả hai replica quá tải.",
+  context: "**Hedged request** là gửi thêm một bản sao của cùng request tới replica khác khi bản đầu chờ quá lâu, rồi lấy trả lời về trước. Ví dụ dùng p95 = 10 ms làm `hedgingDelay` và theo dõi dòng trạng thái dưới Client: thời điểm `t` và độ trễ cuối cùng (https://research.google/pubs/the-tail-at-scale/).",
+  h: 320,
+  nodes: [
+    { id: "C", x: 110, y: 60, label: "Client" },
+    { id: "T", x: 110, y: 250, label: "Throttle (client)", w: 150, s: "token 10 · ngưỡng 5" },
+    { id: "A", x: 600, y: 60, label: "Replica A" },
+    { id: "B", x: 600, y: 250, label: "Replica B" },
+  ],
+  variants: [
+    {
+      name: "Không hedge",
+      steps: [
+        {
+          note: "Client gửi `GET key` tới **Replica A** lúc t = 0.",
+          msgs: [["C", "A", "GET key · t=0"]],
+          set: { C: "chờ A · t=0", A: "đang xử lý" },
+          detail: "Phần lớn request được trả lời trước p95, tức 10 ms trong ví dụ này. Client chỉ có một đường: chờ A.",
+        },
+        {
+          note: "A bị **GC pause 200 ms** ngay khi đang xử lý request.",
+          set: { A: "GC pause 200 ms" },
+          bad: ["A"],
+          detail: "GC, compaction hay job khác tranh CPU là nhiễu tạm thời trên **một máy**, không do bản thân request. Request khác gửi tới A lúc này cũng chậm theo (https://research.google/pubs/the-tail-at-scale/).",
+        },
+        {
+          note: "Tới t = 10 ms (p95) vẫn chưa có trả lời, client tiếp tục chờ.",
+          set: { C: "vẫn chờ A · t=10 ms", B: "rảnh, không được gọi" },
+          detail: "Replica B có cùng dữ liệu và đang rảnh, nhưng client không dùng tới nó. Thời gian chờ còn lại phụ thuộc hoàn toàn vào lúc A hết pause.",
+        },
+        {
+          note: "A hết pause và trả lời lúc **t = 205 ms**, gấp khoảng 20 lần p95.",
+          msgs: [["A", "C", "200 OK · t=205 ms", "warn"]],
+          set: { C: "xong · 205 ms (đuôi)", A: "hết pause" },
+          bad: ["C"],
+          detail: "Request này rơi vào đuôi p99 trở lên. Một request đơn lẻ chậm thì hiếm, nhưng request phải chờ nhiều backend thì chậm theo backend chậm nhất.",
+        },
+        {
+          note: "Trang gọi song song **100 backend** như A thì phần lớn lượt tải bị chậm.",
+          set: { C: "fan-out 100 · 63% chậm" },
+          bad: ["C"],
+          detail: "Mỗi server chỉ có 1% request chậm quá 1 giây, nhưng gọi song song 100 server thì 1 − 0,99^100 ≈ 63% request chậm quá 1 giây (https://research.google/pubs/the-tail-at-scale/).",
+          lesson: "Không hedge thì độ trễ của request bằng độ trễ của máy chậm nhất nó chạm tới, và fan-out biến đuôi hiếm của từng máy thành chuyện thường gặp.",
+        },
+      ],
+    },
+    {
+      name: "Hedge sau p95",
+      steps: [
+        {
+          note: "Client gửi tới **Replica A** lúc t = 0, với `hedgingDelay` = 10 ms (p95 đo được).",
+          msgs: [["C", "A", "GET key · t=0"]],
+          set: { C: "chờ A · hedge sau 10 ms", A: "đang xử lý" },
+          detail: "gRPC cấu hình bằng `hedgingPolicy` gồm `maxAttempts` (số bản gửi tối đa, quá 5 bị hạ về 5), `hedgingDelay` và `nonFatalStatusCodes`. Bỏ trống `hedgingDelay` thì gửi cùng lúc đủ `maxAttempts` bản (https://grpc.io/docs/guides/request-hedging/).",
+        },
+        {
+          note: "A bị **GC pause 200 ms**, giống hệt lần trước.",
+          set: { A: "GC pause 200 ms" },
+          bad: ["A"],
+          detail: "Hedge không ngăn được pause trên A. Nó chỉ đặt cược rằng máy khác không bị nhiễu đúng lúc này.",
+        },
+        {
+          note: "Quá 10 ms chưa có trả lời, client **gửi bản sao** tới Replica B.",
+          msgs: [["C", "B", "GET key (hedge) · t=10 ms"]],
+          set: { C: "chờ A và B · t=10 ms", B: "đang xử lý bản sao" },
+          detail: "Paper đợi tới khi bản đầu chờ quá p95 mới gửi bản hai, nên chỉ khoảng 5% request phát sinh bản sao. Benchmark Bigtable đọc 1.000 key trên 100 server: hedge sau 10 ms đưa p99.9 từ 1.800 ms xuống 74 ms, chỉ thêm 2% request (https://research.google/pubs/the-tail-at-scale/).",
+        },
+        {
+          note: "B không bị nhiễu, trả lời lúc **t = 13 ms**.",
+          msgs: [["B", "C", "200 OK · t=13 ms", "ok"]],
+          set: { C: "xong · 13 ms", B: "đã trả lời" },
+          good: ["B", "C"],
+          detail: "GC hay tranh CPU thường chỉ đánh vào một máy tại một thời điểm, nên hai replica hiếm khi cùng chậm. Độ trễ cuối gần bằng p95 cộng thời gian xử lý bình thường của B.",
+        },
+        {
+          note: "Client **huỷ** request còn treo ở A.",
+          msgs: [["C", "A", "cancel", "warn"]],
+          set: { A: "bị huỷ" },
+          detail: "Khi có trả lời thành công, gRPC huỷ mọi bản hedge còn chờ rồi mới trả kết quả cho tầng ứng dụng. Deadline của call áp cho cả chuỗi hedge, không riêng từng bản (https://grpc.io/docs/guides/request-hedging/).",
+        },
+        {
+          note: "Lần thành công cộng `tokenRatio` vào bộ đếm của throttle.",
+          set: { T: "token 10 (tối đa)" },
+          good: ["T"],
+          detail: "`retryThrottling` giữ token theo từng server: bắt đầu bằng `maxTokens`, mỗi lần lỗi trừ 1, mỗi lần thành công cộng `tokenRatio` (ví dụ của gRPC là `maxTokens: 10`, `tokenRatio: 0.1`). Backend khoẻ nên token nằm ở mức tối đa và hedge vẫn bật (https://grpc.io/docs/guides/request-hedging/).",
+          lesson: "Hedge sau p95 đổi khoảng 5% tải thêm lấy độ trễ gần p95 cho request đáng lẽ rơi vào đuôi; chỉ dùng cho đọc hoặc thao tác idempotent vì hai replica có thể cùng chạy request.",
+        },
+      ],
+    },
+    {
+      name: "Backend quá tải",
+      steps: [
+        {
+          note: "Cả A và B đều quá tải; A trả `UNAVAILABLE` cho request đầu.",
+          msgs: [["C", "A", "GET key · t=0"], ["A", "C", "UNAVAILABLE", "err"]],
+          set: { A: "quá tải", B: "quá tải", C: "A lỗi", T: "token 9 · ngưỡng 5" },
+          bad: ["A"],
+          detail: "Mỗi lần gửi lỗi với mã thuộc `nonFatalStatusCodes` trừ 1 token. Mã lỗi khác thì gRPC huỷ mọi bản đang chờ và trả lỗi ngay (https://grpc.io/docs/guides/request-hedging/).",
+        },
+        {
+          note: "Lỗi non-fatal nên client gửi **ngay** bản sao tới B, B cũng lỗi.",
+          msgs: [["C", "B", "GET key (hedge)"], ["B", "C", "UNAVAILABLE", "err"]],
+          set: { B: "quá tải", C: "call lỗi", T: "token 8 · ngưỡng 5" },
+          bad: ["B", "C"],
+          detail: "Gặp lỗi non-fatal, gRPC gửi bản hedge kế tiếp ngay mà không chờ `hedgingDelay`. Một request của ứng dụng thành hai lần gửi đúng lúc cả hai replica đang quá tải.",
+        },
+        {
+          note: "Thêm vài request lỗi như vậy, token tụt xuống **5 = `maxTokens / 2`**.",
+          set: { T: "token 5 · ngưỡng 5", C: "tải gửi đi gấp đôi" },
+          bad: ["T"],
+          detail: "Nếu không có throttle, mỗi request vẫn nhân đôi tải lên backend đang quá tải, khiến nó càng khó hồi: hedge biến thành retry storm. Ngưỡng của gRPC là `maxTokens / 2` (https://grpc.io/docs/guides/request-hedging/).",
+        },
+        {
+          note: "Request mới chỉ tới A; A lỗi và client **không gửi bản sao** tới B.",
+          msgs: [["C", "A", "GET key"], ["A", "C", "UNAVAILABLE", "err"]],
+          set: { T: "token 4 · ngừng hedge", B: "không nhận bản sao", C: "trả lỗi cho app" },
+          good: ["T", "B"],
+          detail: "Token không lớn hơn `maxTokens / 2` thì gRPC không gửi thêm hedge; nếu không còn bản nào đang chờ, lỗi được trả về ứng dụng. B được giảm một nửa tải để kịp hồi (https://grpc.io/docs/guides/request-hedging/).",
+        },
+        {
+          note: "Backend hồi lại; mỗi lần A trả OK cộng **0,1** token.",
+          msgs: [["C", "A", "GET key"], ["A", "C", "200 OK", "ok"]],
+          set: { A: "hồi lại", T: "token 4,1 · ngừng hedge", C: "xong · không hedge" },
+          good: ["A"],
+          detail: "Một lỗi trừ 1 nhưng một thành công chỉ cộng `tokenRatio` = 0,1, nên cần khoảng 10 lần thành công liên tiếp để bù một lỗi. Throttle mở chậm có chủ ý để không dội tải trở lại quá sớm.",
+        },
+        {
+          note: "Sau đủ lần thành công, token vượt 5 và **hedge bật lại**.",
+          set: { T: "token 5,1 · hedge bật", B: "sẵn sàng nhận hedge" },
+          good: ["T", "C"],
+          detail: "Hedge chỉ có lợi khi chậm là nhiễu cục bộ trên một máy. Khi cả backend quá tải, bản sao không nhanh hơn mà chỉ thêm tải, nên throttle tắt hedge cho tới khi tỉ lệ thành công trở lại.",
+          lesson: "Hedge phải đi kèm throttling: khi lỗi nhiều, client ngừng gửi bản sao để hedge không nhân đôi tải lên backend đang quá tải.",
+        },
+      ],
+    },
+  ],
+});

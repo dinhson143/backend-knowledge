@@ -113,7 +113,7 @@ BK.topic({
           },
           {
             cells: ["Middlebox hết idle timeout", "Gói đầu tiên sau một lúc im lặng nhận RST.", "Idle timeout của LB, NAT so với keep-alive."],
-            why: "Network Load Balancer của AWS bỏ theo dõi kết nối im lặng quá idle timeout, mặc định 350 giây; gửi dữ liệu sau đó thì client nhận RST (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html). Đặt keep-alive của pool ngắn hơn timeout này.",
+            why: "Ví dụ Network Load Balancer của AWS (idle timeout mặc định 350 giây) được phân tích từng bước ở mục \"Tìm ai gửi RST\" (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html).",
           },
         ],
       },
@@ -123,11 +123,7 @@ BK.topic({
       points: [
         {
           t: "**Retransmit** hiện ra là segment có sequence đã gửi trước đó, gửi lại sau một khoảng chờ.",
-          why: "Wireshark đánh dấu TCP Retransmission khi segment có dữ liệu, SYN hoặc FIN mà sequence kế tiếp mong đợi đã lớn hơn sequence của nó (https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html). Mở file `.pcap` bằng Wireshark để có sẵn các nhãn này.",
-        },
-        {
-          t: "**Bắt ở cả hai đầu** để biết gói mất ở đoạn nào: rời máy gửi chưa, tới máy nhận chưa.",
-          why: "Suy ra từ việc tcpdump chỉ thấy gói đi qua interface của host đang bắt: gói có ở bên gửi mà không có ở bên nhận thì mất ở giữa đường.",
+          why: "Wireshark đánh dấu TCP Retransmission khi segment có dữ liệu, SYN hoặc FIN mà sequence kế tiếp mong đợi đã lớn hơn sequence của nó (https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html); mở file `.pcap` bằng Wireshark để có sẵn nhãn này. Muốn biết gói mất ở đoạn nào thì bắt ở cả hai đầu: gói có ở bên gửi mà không có ở bên nhận nghĩa là nó mất ở giữa đường.",
         },
         {
           t: "**Zero window** là bên nhận bảo dừng gửi: lỗi nằm ở app nhận đọc chậm, không phải mạng.",
@@ -156,11 +152,7 @@ BK.topic({
         },
         {
           t: "**`conntrack -C`** so với `nf_conntrack_max` cho biết bảng còn chỗ hay không.",
-          why: "`nf_conntrack_max` mặc định bằng `nf_conntrack_buckets`, tính bằng RAM chia 16384 và nằm trong khoảng 1024 tới 262144 (https://docs.kernel.org/networking/nf_conntrack-sysctl.html). `nf_conntrack_count` là số entry đang cấp phát.",
-        },
-        {
-          t: "**Entry established sống 5 ngày** theo mặc định, nên kết nối bỏ dở không đóng chiếm bảng rất lâu.",
-          why: "`nf_conntrack_tcp_timeout_established` mặc định 432000 giây, `nf_conntrack_tcp_timeout_time_wait` mặc định 120 giây (https://docs.kernel.org/networking/nf_conntrack-sysctl.html).",
+          why: "`nf_conntrack_max` mặc định bằng `nf_conntrack_buckets`, tính bằng RAM chia 16384 và nằm trong khoảng 1024 tới 262144 (https://docs.kernel.org/networking/nf_conntrack-sysctl.html). `nf_conntrack_count` là số entry đang cấp phát. Entry sống bao lâu: xem Netfilter, nftables & conntrack.",
         },
         {
           t: "**`conntrack -L -p tcp --dport 5432`** liệt kê entry theo port; **`conntrack -E`** xem sự kiện theo thời gian thực.",

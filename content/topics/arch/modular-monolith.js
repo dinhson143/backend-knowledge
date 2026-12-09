@@ -58,7 +58,7 @@ BK.topic({
           },
           {
             cells: ["Java", "ArchUnit: luật viết như unit test", "Vòng giữa slice (`beFreeOfCycles`), slice phụ thuộc nhau (`notDependOnEachOther`)."],
-            why: "Chạy bằng JUnit với `@AnalyzeClasses` và `@ArchTest`. `FreezingArchRule` ghi vi phạm cũ vào file, lần sau chỉ báo vi phạm mới (https://www.archunit.org/userguide/html/000_Index.html).",
+            why: "Luật chạy bằng JUnit qua `@AnalyzeClasses` và `@ArchTest`, nên vi phạm ranh giới làm đỏ build như một test hỏng (https://www.archunit.org/userguide/html/000_Index.html).",
           },
           {
             cells: ["Python", "import-linter: lệnh `lint-imports`", "Contract `independence`, `layers`, `forbidden`, `protected` trên import."],

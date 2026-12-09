@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sáu bước từ hành trình user tới alert với ví dụ thanh toán: chọn journey, viết SLI specification, chọn nơi đo là load balancer, đặt SLO 99.9% trên cửa sổ trượt 4 tuần, ký error budget policy, rồi gắn alert burn rate hai cửa sổ kèm runbook</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Ví dụ journey thanh toán: mỗi bước dùng kết quả của bước trước.</text>
+
+  <!-- Hàng 1 -->
+  <rect class="app" x="20" y="48" width="220" height="104" rx="8"/>
+  <circle class="n" cx="38" cy="66" r="9"/><text class="nt" x="38" y="70">1</text>
+  <text class="hc" x="136" y="72">Critical user journey</text>
+  <text class="sc" x="130" y="100">User phải thanh toán được:</text>
+  <text class="sc" x="130" y="118">bấm "Thanh toán", nhận</text>
+  <text class="sc" x="130" y="136">trang xác nhận.</text>
+
+  <rect class="box" x="270" y="48" width="220" height="104" rx="8"/>
+  <circle class="n" cx="288" cy="66" r="9"/><text class="nt" x="288" y="70">2</text>
+  <text class="hc" x="386" y="72">SLI specification</text>
+  <text class="sc" x="380" y="100">Tỉ lệ lần bấm thanh toán</text>
+  <text class="sc" x="380" y="118">nhận xác nhận trong 2 giây.</text>
+  <text class="sc" x="380" y="136">Chưa nói đo bằng metric nào.</text>
+
+  <rect class="srv" x="520" y="48" width="220" height="104" rx="8"/>
+  <circle class="n" cx="538" cy="66" r="9"/><text class="nt" x="538" y="70">3</text>
+  <text class="hc" x="636" y="72">Nơi đo: load balancer</text>
+  <text class="sc" x="630" y="100">Event tốt chia tổng event</text>
+  <text class="sc" x="630" y="118">lấy từ log của LB.</text>
+  <text class="sc" x="630" y="136">Bỏ sót lỗi xảy ra trước LB.</text>
+
+  <!-- Hàng 2 -->
+  <rect class="box" x="20" y="208" width="220" height="104" rx="8"/>
+  <circle class="n" cx="38" cy="226" r="9"/><text class="nt" x="38" y="230">4</text>
+  <text class="hc" x="136" y="232">SLO và cửa sổ</text>
+  <text class="sc" x="130" y="260">99.9% trên cửa sổ trượt</text>
+  <text class="sc" x="130" y="278">4 tuần: error budget 0.1%,</text>
+  <text class="sc" x="130" y="296">khoảng 40 phút lỗi.</text>
+
+  <rect class="ext" x="270" y="208" width="220" height="104" rx="8"/>
+  <circle class="n" cx="288" cy="226" r="9"/><text class="nt" x="288" y="230">5</text>
+  <text class="hc" x="386" y="232">Error budget policy</text>
+  <text class="sc" x="380" y="260">Hết budget thì dừng release,</text>
+  <text class="sc" x="380" y="278">trừ P0 và bản vá bảo mật.</text>
+  <text class="sc" x="380" y="296">Product, dev, ops ký trước.</text>
+
+  <rect class="bad" x="520" y="208" width="220" height="104" rx="8"/>
+  <circle class="n" cx="538" cy="226" r="9"/><text class="nt" x="538" y="230">6</text>
+  <text class="hc" x="636" y="232">Alert burn rate</text>
+  <text class="sc" x="630" y="260">1 giờ và 5 phút cùng</text>
+  <text class="sc" x="630" y="278">vượt 14.4 thì page.</text>
+  <text class="sc" x="630" y="296">Annotation: runbook, dashboard.</text>
+
+  <!-- Mũi tên -->
+  <path class="ln" d="M240,100 L268,100" marker-end="url(#a)"/>
+  <path class="ln" d="M490,100 L518,100" marker-end="url(#a)"/>
+  <path class="ln" d="M630,152 L630,180 L130,180 L130,206" marker-end="url(#a)"/>
+  <path class="ln" d="M240,260 L268,260" marker-end="url(#a)"/>
+  <path class="ln" d="M490,260 L518,260" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="336" x2="740" y2="336" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="358" r="8"/><text class="nt" x="28" y="362">1</text>
+  <text class="lg" x="42" y="362">Liệt kê việc user phải làm được.</text>
+  <circle class="n" cx="28" cy="384" r="8"/><text class="nt" x="28" y="388">2</text>
+  <text class="lg" x="42" y="388">Viết SLI bằng lời mà product đọc hiểu.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">3</text>
+  <text class="lg" x="42" y="414">Chọn nơi đo; mỗi nơi bỏ sót một loại lỗi.</text>
+  <circle class="n" cx="388" cy="358" r="8"/><text class="nt" x="388" y="362">4</text>
+  <text class="lg" x="402" y="362">SLO trên cửa sổ trượt cho ra error budget.</text>
+  <circle class="n" cx="388" cy="384" r="8"/><text class="nt" x="388" y="388">5</text>
+  <text class="lg" x="402" y="388">Ký trước việc phải làm khi hết budget.</text>
+  <circle class="n" cx="388" cy="410" r="8"/><text class="nt" x="388" y="414">6</text>
+  <text class="lg" x="402" y="414">Page khi hai cửa sổ cùng vượt, kèm runbook.</text>
+</svg>

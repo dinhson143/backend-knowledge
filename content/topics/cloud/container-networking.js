@@ -112,16 +112,12 @@ BK.topic({
           why: "Docker gọi việc publish port là không an toàn theo mặc định, vì port mở cho cả mạng ngoài chứ không chỉ host (https://docs.docker.com/engine/network/port-publishing/).",
         },
         {
-          t: "**`-p 127.0.0.1:5432:5432`** chỉ cho chính máy host gọi vào; dùng cho DB và cache lúc dev.",
-          why: "Có địa chỉ `127.0.0.1` hoặc `::1` trong cờ publish thì chỉ Docker host truy cập được port đó (https://docs.docker.com/engine/network/port-publishing/).",
+          t: "**ufw không chặn được port Docker đã publish**. DB và cache lúc dev nên bind vào `127.0.0.1`, như `-p 127.0.0.1:5432:5432`, để chỉ máy host gọi được.",
+          why: "Traffic tới port publish được Docker định tuyến ở bảng `nat` trước khi luật của ufw chạy, nên ufw không thấy để chặn (https://docs.docker.com/engine/network/packet-filtering-firewalls/). Có `127.0.0.1` hoặc `::1` trong cờ publish thì chỉ Docker host truy cập được port đó (https://docs.docker.com/engine/network/port-publishing/). Port buộc phải mở ra ngoài thì lọc ở firewall nằm ngoài host.",
         },
         {
           t: "**`EXPOSE` không publish port**; nó chỉ ghi chú port app nghe.",
           why: "`EXPOSE` là tài liệu giữa người build image và người chạy container; `-P` mới publish mọi port đã expose ra port cao ngẫu nhiên (https://docs.docker.com/reference/dockerfile/#expose).",
-        },
-        {
-          t: "**ufw không chặn được port Docker publish**; muốn chặn thì bind `127.0.0.1` hoặc lọc ở firewall ngoài host.",
-          why: "Traffic tới port publish được định tuyến ở bảng `nat` trước khi luật của ufw chạy, nên Docker và ufw không tương thích (https://docs.docker.com/engine/network/packet-filtering-firewalls/).",
         },
       ],
     },
@@ -129,16 +125,8 @@ BK.topic({
       title: "Compose: gọi nhau giữa service",
       points: [
         {
-          t: "Compose tự tạo network **`<project>_default`**; service gọi nhau bằng **tên service**.",
-          why: "Ví dụ service `web` gọi DB qua `postgres://db:5432` (https://docs.docker.com/compose/how-tos/networking/).",
-        },
-        {
-          t: "Gọi giữa service dùng **container port**; host port chỉ dành cho máy host.",
-          why: "Với `8001:5432`, service khác gọi `db:5432`, còn máy host gọi `localhost:8001` (https://docs.docker.com/compose/how-tos/networking/).",
-        },
-        {
-          t: "Tách network `frontend` và `backend` để proxy không với tới DB.",
-          why: "Service không chung network nào thì không gọi được nhau; chỉ `app` gắn cả hai network mới nói chuyện với cả proxy và DB (https://docs.docker.com/compose/how-tos/networking/).",
+          t: "Compose tự tạo network **`<project>_default`**; service gọi nhau bằng tên service và container port.",
+          why: "Ví dụ service `web` gọi DB qua `postgres://db:5432`. Với map `8001:5432`, service khác gọi `db:5432`, còn máy host gọi `localhost:8001` (https://docs.docker.com/compose/how-tos/networking/).",
         },
       ],
     },

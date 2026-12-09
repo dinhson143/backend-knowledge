@@ -57,15 +57,11 @@ BK.topic({
     },
     {
       t: "**Thread không miễn phí**: mỗi thread giữ một stack cỡ MB, một task kernel, và bị giới hạn bởi `RLIMIT_NPROC`, `threads-max`, `pid_max`.",
-      why: "Stack mặc định lấy theo `RLIMIT_STACK` (`ulimit -s`); 2 MB chỉ là giá trị khi giới hạn đó unlimited. Vượt giới hạn thì `pthread_create` trả `EAGAIN` (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Vì vậy server nhiều kết nối dùng event loop hay green thread.",
+      why: "Chạm một trong các giới hạn đó thì `pthread_create` trả `EAGAIN` (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Vì vậy server nhiều kết nối dùng event loop hay green thread. Cỡ stack mỗi thread lấy từ đâu được giải thích ở Stack & Heap.",
     },
     {
       t: "**Ví dụ thật**: Nginx có master và nhiều worker process chạy event loop; PostgreSQL mỗi kết nối một backend process.",
       why: "Worker crash thì master vẫn còn (https://nginx.org/en/docs/beginners_guide.html). Kết nối Postgres nặng nên app cần connection pool (https://www.postgresql.org/docs/current/connect-estab.html).",
-    },
-    {
-      t: "**`fork` process nhiều thread**: con chỉ có thread gọi `fork`, lock của thread khác bị giữ mãi. Muốn chạy chương trình khác thì `exec` ngay.",
-      why: "Trộn thread và fork là nguồn deadlock khó tái hiện (https://man7.org/linux/man-pages/man2/fork.2.html).",
     },
   ],
   sections: [
@@ -84,7 +80,7 @@ BK.topic({
           },
           {
             cells: ["Java", "OS thread 1:1; virtual thread từ 21", "Một JVM, nhiều thread chung heap"],
-            why: "Platform thread có stack `-Xss` mặc định 1024 KB trên Linux/x64 (https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html), nên mười nghìn thread là khoảng 10 GB địa chỉ stack.",
+            why: "Platform thread có stack `-Xss` mặc định 1024 KB trên Linux/x64, nên mười nghìn thread là khoảng 10 GB địa chỉ stack (https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html).",
           },
           {
             cells: ["Go", "Goroutine trên tối đa `GOMAXPROCS` thread", "Stack vài KB, tự lớn"],

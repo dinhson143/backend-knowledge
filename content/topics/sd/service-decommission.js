@@ -44,12 +44,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**`Sunset`** (RFC 8594) báo thời điểm resource dự kiến ngừng phản hồi; đó là gợi ý, không phải bảo đảm.",
-      why: "RFC 8594 là Informational. Giá trị là HTTP-date; ngày đã qua nghĩa là resource có thể ngừng bất cứ lúc nào (https://www.rfc-editor.org/rfc/rfc8594.html). Header `Deprecation` đi trước: xem Lỗi API chuẩn & tiến hoá API.",
-    },
-    {
-      t: "**Phạm vi của `Sunset`** mặc định là resource trả header đó, không phải cả API.",
-      why: "Resource có thể tự định nghĩa phạm vi rộng hơn, nhưng client không biết quy ước đó sẽ chỉ hiểu cho resource đó. Link relation `sunset` trỏ tới trang chính sách gỡ bỏ và hướng chuyển đổi (https://www.rfc-editor.org/rfc/rfc8594.html).",
+      t: "**`Sunset`** (RFC 8594) chỉ là gợi ý về ngày ngừng, và mặc định chỉ áp cho resource trả header đó, không phải cả API.",
+      why: "RFC 8594 là Informational; giá trị là HTTP-date, ngày đã qua nghĩa là resource có thể ngừng bất cứ lúc nào. Resource có thể tự định nghĩa phạm vi rộng hơn, nhưng client không biết quy ước ấy sẽ chỉ coi header áp cho đúng resource đã trả nó (https://www.rfc-editor.org/rfc/rfc8594.html). Header `Deprecation` đi trước: xem Lỗi API chuẩn & tiến hoá API.",
     },
     {
       t: "**Đo về 0 qua trọn một chu kỳ nghiệp vụ**, không chỉ một tuần.",

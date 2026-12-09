@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bốn bước của git rebase main khi đứng ở nhánh feature: tìm common ancestor B; lấy diff của D và E kể từ B, lưu tạm; đặt feature về C, đầu nhánh main; áp lần lượt từng diff thành D′ và E′ với SHA mới, gặp conflict thì dừng chờ sửa. D và E cũ vẫn còn trong reflog.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e06666; stroke-width: 1.2; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .edge { stroke: #94a3b8; stroke-width: 2; }
+      .dash { stroke-dasharray: 4 3; }
+      .cm { fill: #64748b; }
+      .cf { fill: #d97706; }
+      .cn { fill: #059669; }
+      .ghost { fill: #ffffff; stroke: #d97706; stroke-width: 1.2; stroke-dasharray: 3 2; }
+      .ring { fill: none; stroke: #1d4ed8; stroke-width: 2; }
+      .tg { font-size: 11.5px; font-weight: 650; fill: #1d4ed8; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .ct { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Rebase không dời commit cũ: chép diff của D, E thành commit mới D′, E′ trên đầu main.</text>
+
+  <!-- Bước 1 -->
+  <rect class="grp" x="16" y="42" width="358" height="150" rx="12"/>
+  <circle class="n" cx="38" cy="62" r="10"/><text class="nt" x="38" y="66">1</text>
+  <text class="hl" x="56" y="66">Tìm common ancestor</text>
+  <line class="edge" x1="60" y1="110" x2="160" y2="110"/>
+  <line class="edge" x1="110" y1="110" x2="160" y2="150"/>
+  <line class="edge" x1="160" y1="150" x2="210" y2="150"/>
+  <circle class="cm" cx="60" cy="110" r="11"/><text class="ct" x="60" y="114">A</text>
+  <circle class="cm" cx="110" cy="110" r="11"/><text class="ct" x="110" y="114">B</text>
+  <circle class="ring" cx="110" cy="110" r="16"/>
+  <circle class="cm" cx="160" cy="110" r="11"/><text class="ct" x="160" y="114">C</text>
+  <circle class="cf" cx="160" cy="150" r="11"/><text class="ct" x="160" y="154">D</text>
+  <circle class="cf" cx="210" cy="150" r="11"/><text class="ct" x="210" y="154">E</text>
+  <text class="tg" x="178" y="114">main</text>
+  <text class="tg" x="228" y="154">feature (HEAD)</text>
+  <text class="lg" x="30" y="182">B là commit chung gần nhất của feature và main.</text>
+
+  <!-- Bước 2 -->
+  <rect class="grp" x="386" y="42" width="358" height="150" rx="12"/>
+  <circle class="n" cx="408" cy="62" r="10"/><text class="nt" x="408" y="66">2</text>
+  <text class="hl" x="426" y="66">Lấy diff từng commit, lưu tạm</text>
+  <line class="edge" x1="430" y1="130" x2="480" y2="130"/>
+  <circle class="cf" cx="430" cy="130" r="11"/><text class="ct" x="430" y="134">D</text>
+  <circle class="cf" cx="480" cy="130" r="11"/><text class="ct" x="480" y="134">E</text>
+  <line class="ln" x1="500" y1="130" x2="548" y2="130" marker-end="url(#a)"/>
+  <rect class="ext" x="556" y="92" width="170" height="30" rx="6"/>
+  <text class="m" x="568" y="111">patch 1: diff B..D</text>
+  <rect class="ext" x="556" y="130" width="170" height="30" rx="6"/>
+  <text class="m" x="568" y="149">patch 2: diff D..E</text>
+  <text class="lg" x="400" y="182">Lưu nội dung thay đổi, không lưu SHA của D, E.</text>
+
+  <!-- Bước 3 -->
+  <rect class="grp" x="16" y="204" width="358" height="150" rx="12"/>
+  <circle class="n" cx="38" cy="224" r="10"/><text class="nt" x="38" y="228">3</text>
+  <text class="hl" x="56" y="228">Đặt feature về đầu main</text>
+  <line class="edge" x1="60" y1="270" x2="160" y2="270"/>
+  <line class="edge dash" x1="110" y1="270" x2="160" y2="310"/>
+  <line class="edge dash" x1="160" y1="310" x2="210" y2="310"/>
+  <circle class="cm" cx="60" cy="270" r="11"/><text class="ct" x="60" y="274">A</text>
+  <circle class="cm" cx="110" cy="270" r="11"/><text class="ct" x="110" y="274">B</text>
+  <circle class="cm" cx="160" cy="270" r="11"/><text class="ct" x="160" y="274">C</text>
+  <circle class="ghost" cx="160" cy="310" r="11"/><text class="sc" x="160" y="314">D</text>
+  <circle class="ghost" cx="210" cy="310" r="11"/><text class="sc" x="210" y="314">E</text>
+  <text class="tg" x="178" y="274">main, feature (HEAD)</text>
+  <text class="sc" x="290" y="314">còn trong reflog</text>
+  <text class="lg" x="30" y="344">HEAD đứng ở C; D, E không còn nhánh nào trỏ tới.</text>
+
+  <!-- Bước 4 -->
+  <rect class="grp" x="386" y="204" width="358" height="150" rx="12"/>
+  <circle class="n" cx="408" cy="224" r="10"/><text class="nt" x="408" y="228">4</text>
+  <text class="hl" x="426" y="228">Áp lần lượt từng diff</text>
+  <line class="edge" x1="420" y1="270" x2="620" y2="270"/>
+  <circle class="cm" cx="420" cy="270" r="11"/><text class="ct" x="420" y="274">A</text>
+  <circle class="cm" cx="470" cy="270" r="11"/><text class="ct" x="470" y="274">B</text>
+  <circle class="cm" cx="520" cy="270" r="11"/><text class="ct" x="520" y="274">C</text>
+  <circle class="cn" cx="570" cy="270" r="11"/><text class="ct" x="570" y="274">D′</text>
+  <circle class="cn" cx="620" cy="270" r="11"/><text class="ct" x="620" y="274">E′</text>
+  <text class="tg" x="638" y="274">feature</text>
+  <text class="sc" x="595" y="296">SHA mới</text>
+  <rect class="bad" x="400" y="306" width="330" height="26" rx="6"/>
+  <text class="lg" x="410" y="323">Conflict: dừng chờ sửa, rồi --continue, --skip hoặc --abort</text>
+  <text class="lg" x="400" y="346">Mỗi patch thành một commit mới có committer và SHA mới.</text>
+
+  <line x1="20" y1="370" x2="740" y2="370" stroke="#e2e8f0"/>
+  <circle class="n" cx="30" cy="390" r="9"/><text class="nt" x="30" y="394">1</text>
+  <text class="lg" x="46" y="394">Git tìm commit chung gần nhất (B) của nhánh đang đứng và nhánh đích.</text>
+  <circle class="n" cx="30" cy="414" r="9"/><text class="nt" x="30" y="418">2</text>
+  <text class="lg" x="46" y="418">Lấy diff của từng commit trên feature kể từ B (D, E), lưu tạm.</text>
+  <circle class="n" cx="30" cy="438" r="9"/><text class="nt" x="30" y="442">3</text>
+  <text class="lg" x="46" y="442">Đặt feature về đúng commit đầu của main (C); D, E cũ vẫn nằm trong reflog.</text>
+  <circle class="n" cx="30" cy="462" r="9"/><text class="nt" x="30" y="466">4</text>
+  <text class="lg" x="46" y="466">Áp từng diff thành D′, E′; ai đã dựa trên D, E cũ phải rebase theo. Nguồn: git-scm.com Pro Git, Rebasing.</text>
+</svg>

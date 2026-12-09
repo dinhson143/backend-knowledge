@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Aurora: writer ghi redo log xuống cluster volume 6 bản trên 3 AZ, đủ 4 ack thì commit; replica đọc chung volume; writer hỏng thì replica priority cao nhất được promote và cluster endpoint trỏ sang writer mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .vol { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; stroke-dasharray: 6 3; }
+      .sto { fill: #ffffff; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 12px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lg2 { stroke: #14a37f; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .x { stroke: #dc2626; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="568" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Aurora tách compute khỏi storage: instance có thể hỏng, dữ liệu nằm ở cluster volume dùng chung.</text>
+
+  <!-- Ứng dụng -->
+  <rect class="app" x="230" y="40" width="300" height="52" rx="8"/>
+  <text class="hc" x="380" y="62">Ứng dụng</text>
+  <text class="sc" x="380" y="80">cluster endpoint (ghi) · reader endpoint (đọc)</text>
+
+  <!-- Ba AZ -->
+  <rect class="grp" x="16" y="122" width="236" height="270" rx="12"/>
+  <text class="hl" x="28" y="142">AZ a</text>
+  <rect class="grp" x="262" y="122" width="236" height="270" rx="12"/>
+  <text class="hl" x="274" y="142">AZ b</text>
+  <rect class="grp" x="508" y="122" width="236" height="270" rx="12"/>
+  <text class="hl" x="520" y="142">AZ c</text>
+
+  <!-- Instance -->
+  <rect class="bad" x="40" y="152" width="188" height="56" rx="8"/>
+  <text class="hc" x="134" y="174">Writer (primary)</text>
+  <text class="sc" x="134" y="194">nhận mọi lệnh ghi và DDL</text>
+  <line class="x" x1="206" y1="156" x2="224" y2="174"/>
+  <line class="x" x1="224" y1="156" x2="206" y2="174"/>
+
+  <rect class="srv" x="286" y="152" width="188" height="56" rx="8"/>
+  <text class="hc" x="380" y="174">Replica, priority 0</text>
+  <text class="sc" x="380" y="194">thành writer mới sau failover</text>
+
+  <rect class="box" x="532" y="152" width="188" height="56" rx="8"/>
+  <text class="hc" x="626" y="174">Replica, priority 1</text>
+  <text class="sc" x="626" y="194">tiếp tục phục vụ đọc</text>
+
+  <!-- Cluster volume -->
+  <rect class="vol" x="28" y="262" width="704" height="118" rx="10"/>
+  <text class="hl" x="40" y="282">Cluster volume: 6 bản sao trên 3 AZ, ghi cần 4 ack, đọc cần 3</text>
+  <rect class="sto" x="40" y="300" width="84" height="64" rx="6"/>
+  <text class="c" x="82" y="330">Storage</text>
+  <text class="sc" x="82" y="348">bản 1</text>
+  <rect class="sto" x="144" y="300" width="84" height="64" rx="6"/>
+  <text class="c" x="186" y="330">Storage</text>
+  <text class="sc" x="186" y="348">bản 2</text>
+  <rect class="sto" x="286" y="300" width="84" height="64" rx="6"/>
+  <text class="c" x="328" y="330">Storage</text>
+  <text class="sc" x="328" y="348">bản 3</text>
+  <rect class="sto" x="390" y="300" width="84" height="64" rx="6"/>
+  <text class="c" x="432" y="330">Storage</text>
+  <text class="sc" x="432" y="348">bản 4</text>
+  <rect class="sto" x="532" y="300" width="84" height="64" rx="6"/>
+  <text class="c" x="574" y="330">Storage</text>
+  <text class="sc" x="574" y="348">bản 5</text>
+  <rect class="sto" x="636" y="300" width="84" height="64" rx="6"/>
+  <text class="c" x="678" y="330">Storage</text>
+  <text class="sc" x="678" y="348">bản 6</text>
+
+  <!-- 1: ghi qua cluster endpoint -->
+  <path class="ln" d="M 260 92 L 150 150" marker-end="url(#a)"/>
+  <circle class="n" cx="196" cy="114" r="10"/><text class="nt" x="196" y="118">1</text>
+
+  <!-- 2: redo log xuống storage -->
+  <path class="ln" d="M 110 208 L 110 260" marker-end="url(#a)"/>
+  <circle class="n" cx="92" cy="234" r="10"/><text class="nt" x="92" y="238">2</text>
+  <text class="sc" x="124" y="238" style="text-anchor:start">redo log, đủ 4/6 thì commit</text>
+
+  <!-- 3: replica đọc chung volume -->
+  <path class="ln dash" d="M 440 262 L 440 210" marker-end="url(#a)"/>
+  <path class="ln dash" d="M 704 262 L 704 210" marker-end="url(#a)"/>
+  <circle class="n" cx="458" cy="236" r="10"/><text class="nt" x="458" y="240">3</text>
+  <text class="sc" x="600" y="240">đọc chung volume, lag &lt; 100 ms</text>
+
+  <!-- 4: promote -->
+  <path class="lg2" d="M 228 180 L 284 180" marker-end="url(#r)"/>
+  <circle class="n" cx="256" cy="166" r="10"/><text class="nt" x="256" y="170">4</text>
+
+  <!-- 5: endpoint chuyển sang writer mới -->
+  <path class="lg2 dash" d="M 420 92 L 400 150" marker-end="url(#r)"/>
+  <circle class="n" cx="430" cy="120" r="10"/><text class="nt" x="430" y="124">5</text>
+
+  <!-- Chú giải -->
+  <rect x="16" y="404" width="728" height="152" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle class="n" cx="36" cy="426" r="9"/><text class="nt" x="36" y="430">1</text>
+  <text class="lg" x="54" y="430">Ứng dụng ghi qua cluster endpoint, tên DNS luôn trỏ tới writer hiện tại.</text>
+  <circle class="n" cx="36" cy="454" r="9"/><text class="nt" x="36" y="458">2</text>
+  <text class="lg" x="54" y="458">Writer gửi redo log tới 6 storage node, mỗi AZ 2 bản; đủ 4 ack thì commit, mất cả một AZ vẫn ghi được.</text>
+  <circle class="n" cx="36" cy="482" r="9"/><text class="nt" x="36" y="486">3</text>
+  <text class="lg" x="54" y="486">Replica không chép dữ liệu riêng mà đọc cùng volume, nên lag thường dưới 100 ms (bất đồng bộ).</text>
+  <circle class="n" cx="36" cy="510" r="9"/><text class="nt" x="36" y="514">4</text>
+  <text class="lg" x="54" y="514">Writer hỏng: Aurora promote replica có priority nhỏ nhất (0 cao nhất); cùng priority thì chọn instance lớn nhất.</text>
+  <circle class="n" cx="36" cy="538" r="9"/><text class="nt" x="36" y="542">5</text>
+  <text class="lg" x="54" y="542">Cluster endpoint trỏ sang writer mới; client phải reconnect, thường dưới 60 giây, hay dưới 30 giây.</text>
+</svg>

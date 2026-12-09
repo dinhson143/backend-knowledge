@@ -58,6 +58,10 @@ BK.topic({
       t: "**Ba loại amplification** — write (byte ghi thật so với dữ liệu logic), read (lượng phải đọc), space (dung lượng đĩa so với dữ liệu logic).",
       why: "Giảm một loại thường tăng loại khác: RocksDB leveled tối ưu space, universal tối ưu write (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview).",
     },
+    {
+      t: "**Bitcask** (Riak) — log append-only kèm **hash index trong RAM** (keydir) trỏ mỗi key tới bản ghi mới nhất.",
+      why: "Keydir là bảng băm lưu file, offset và kích thước của lần ghi gần nhất cho mỗi key, nên đọc một key tốn tối đa một lần seek đĩa (https://riak.com/assets/bitcask-intro.pdf). Ghi chỉ append vào một file đang mở; file đủ lớn thì đóng lại và không bao giờ sửa nữa; xoá là ghi tombstone. Merge gộp các file đã đóng, chỉ giữ bản mới nhất của mỗi key, và sinh hint file để lúc khởi động dựng lại keydir nhanh. Giới hạn: mọi key phải vừa RAM, và bảng băm không giữ thứ tự key nên query theo khoảng phải tra từng key. Vì vậy Bitcask hợp với tải ít key nhưng mỗi key bị cập nhật liên tục, như bộ đếm lượt xem.",
+    },
   ],
   tips: [
     "Chọn engine theo tỷ lệ đọc/ghi và kiểu query, rồi nói amplification nào bạn chấp nhận trả.",

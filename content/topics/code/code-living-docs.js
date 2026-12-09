@@ -76,7 +76,7 @@ BK.topic({
         },
         {
           t: "**Review đòi cập nhật doc** — reviewer và owner của `docs/` duyệt như duyệt code.",
-          why: "Docs-as-code cho phép chặn merge tính năng chưa có doc (https://www.writethedocs.org/guide/docs-as-code/). Không có owner thì không ai thấy mình phải giữ doc đúng; xem Code ownership & CODEOWNERS.",
+          why: "Docs-as-code cho phép chặn merge tính năng chưa có doc (https://www.writethedocs.org/guide/docs-as-code/).",
         },
         {
           t: "**CI kiểm phần kiểm được** — doctest chạy ví dụ, CI chạy lệnh README trỏ tới.",
@@ -88,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Nhắc owner khi doc cũ** — sửa, đánh dấu lỗi thời, hoặc xoá.",
-          why: "Google gửi email nhắc khi doc không được động tới, ví dụ ba tháng (https://abseil.io/resources/swe-book/html/ch10.html). Doc chết làm người đọc hiểu sai, nên xoá cái chắc chắn sai trước (https://google.github.io/styleguide/docguide/best_practices.html).",
+          why: "Google gửi email nhắc khi doc không được động tới, ví dụ ba tháng (https://abseil.io/resources/swe-book/html/ch10.html).",
         },
       ],
     },

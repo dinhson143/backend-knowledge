@@ -82,7 +82,21 @@ BK.topic({
         },
         {
           t: "**Xem lại khi đổi** — chuyển collaboration sang X-as-a-Service khi interface đã ổn định.",
-          why: "Fowler ghi collaboration với platform là cách làm tạm thời (https://martinfowler.com/bliki/TeamTopologies.html). Để collaboration kéo dài thì hai team giao tiếp dày và code hai bên dễ dính lại.",
+          why: "Nếu để collaboration kéo dài, hai team phải giao tiếp dày đặc, và theo Conway's Law code của hai bên sẽ dần dính vào nhau.",
+        },
+      ],
+    },
+    {
+      title: "Áp vào dữ liệu: Data Mesh",
+      intro: "Data Mesh chia việc dữ liệu phân tích theo domain; hai vai chính của nó khớp với hai loại team trong Team Topologies.",
+      points: [
+        {
+          t: "**Domain team giữ data product** — team nghiệp vụ tự phục vụ dữ liệu phân tích của mình, giống stream-aligned team.",
+          why: "Data product là bộ dữ liệu phân tích được phục vụ như một sản phẩm: có chủ, có cam kết chất lượng. Data Mesh để domain sở hữu và phục vụ dữ liệu này, mỗi domain team có thể phục vụ một hoặc nhiều data product (https://martinfowler.com/articles/data-mesh-principles.html). Team có thêm vai data product owner, chịu các thước đo chất lượng và hiểu rõ ai dùng dữ liệu. Vai data product developer xây, vận hành code biến đổi dữ liệu từ hệ thống nghiệp vụ thành data product.",
+        },
+        {
+          t: "**Self-serve data platform là platform team** — cung cấp hạ tầng để domain team tự tạo data product, không mở ticket.",
+          why: "Kỹ năng dựng hạ tầng dữ liệu rất chuyên sâu, khó nhân bản ở mọi domain, nên platform gom nó lại và giấu độ phức tạp của vòng đời data product (https://martinfowler.com/articles/data-mesh-principles.html). Domain team dùng abstraction của platform để tự tạo và dùng data product, đúng kiểu X-as-a-Service. Đó cũng là việc giảm cognitive load mà Team Topologies giao cho platform team.",
         },
       ],
     },
@@ -97,10 +111,7 @@ BK.topic({
           t: "**Tách service khi chỉ một team** — một nhóm nói chuyện dày đặc sẽ tạo ra monolith.",
           why: "Fowler: một hai chục người vẫn giao tiếp sâu và không chính thức được, nên Conway's Law cho thấy họ sẽ tạo ra monolith (https://martinfowler.com/bliki/ConwaysLaw.html). Xem Monolith hay Microservices?.",
         },
-        {
-          t: "**Platform không làm như sản phẩm** — team dùng phải mở ticket chờ, cognitive load không giảm.",
-          why: "Platform team cần làm dịch vụ của mình như sản phẩm để thật sự giảm cognitive load (https://martinfowler.com/bliki/TeamTopologies.html).",
-        },
+        "**Platform không làm như sản phẩm** — team dùng phải mở ticket chờ, cognitive load không giảm.",
         {
           t: "**Ép mọi team vào bốn khuôn** — tổ chức phức tạp có những team không vừa loại nào.",
           why: "Fowler nói rõ tổ chức phức tạp không chia gọn được thành bốn loại team và ba kiểu tương tác; mô hình là điểm khởi đầu (https://martinfowler.com/bliki/TeamTopologies.html).",

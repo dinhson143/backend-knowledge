@@ -78,10 +78,6 @@ BK.topic({
       title: "Bẫy hay gặp",
       points: [
         {
-          t: "**Tính mọi thứ ngay đầu bài** — chỉ tính khi kết quả chọn giữa hai hướng design.",
-          why: "Hello Interview khuyên bỏ qua phần tính toán đầu bài và chỉ làm khi nó ảnh hưởng design (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery).",
-        },
-        {
           t: "**Nhân số lẻ** — làm tròn lên bậc 10 và viết bằng ký hiệu khoa học.",
           why: "Google dùng ký hiệu khoa học để tránh lỗi khi nhân các đơn vị khác nhau, và làm tròn lên để không chạm giới hạn sớm (https://sre.google/workbook/non-abstract-design/).",
         },

@@ -61,11 +61,11 @@ BK.topic({
       points: [
         {
           t: "**Lời giải còn mơ hồ?** — nhiều hướng hoặc vấn đề phức tạp thì viết doc, còn không thì code luôn.",
-          why: "Doc chỉ có giá trị khi chứa trade-off; nếu nó chỉ là hướng dẫn cài đặt thì viết nó tốn công mà không ai phản biện được gì. Prototype chạy được cũng là lập luận cho thiết kế (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          why: "Doc chỉ có giá trị khi chứa trade-off; nếu nó chỉ là hướng dẫn cài đặt thì người đọc không có gì để phản biện. Prototype chạy được cũng là lập luận cho thiết kế (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Viết theo cỡ dự án** — mini doc 1–3 trang cho thay đổi nhỏ, 10–20 trang cho dự án lớn.",
-          why: "Luật đầu tiên là viết theo hình thức hợp với dự án; các mục chuẩn chỉ là gợi ý. Phần đáng viết nhất là goals, non-goals và alternatives vì chúng cho thấy trade-off đã được cân nhắc. Thiếu non-goals thì tranh cãi phạm vi kéo dài sang lúc code (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          why: "Luật đầu tiên là viết theo hình thức hợp với dự án; các mục chuẩn chỉ là gợi ý (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Review sớm với người cộng tác gần**, nêu rõ điều chưa chắc.",
@@ -73,7 +73,7 @@ BK.topic({
         },
         {
           t: "**Mở cho reviewer rộng hơn** để đạt đồng thuận, rồi mới code.",
-          why: "Đạt đồng thuận trong tổ chức và lan hiểu biết của kỹ sư senior là hai trong ba mục đích của design doc. Bước này đi sau để người ở xa đọc bản đã qua vòng góp ý gần (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          why: "Đạt đồng thuận trong tổ chức và lan hiểu biết của kỹ sư senior là hai mục đích chính của design doc. Bước này đi sau để reviewer ở xa đọc bản đã qua vòng góp ý của người cộng tác gần (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Giữ doc sống**: design đổi khi chưa ship thì cập nhật, một hai năm sau đọc lại.",

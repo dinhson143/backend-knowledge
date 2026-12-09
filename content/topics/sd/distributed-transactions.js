@@ -12,7 +12,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/distributed-transactions-2pc-blocking.svg",
-      caption: "2PC hai pha, và chỗ coordinator chết sau khi participant vote YES làm cả hai kẹt giữ lock.",
+      caption: "Ba bước của 2PC: prepare, ghi quyết định, commit; coordinator chết sau khi participant vote YES làm cả hai kẹt giữ lock.",
       source: "https://pdos.csail.mit.edu/6.824/notes/l-2pc.txt",
     },
   ],
@@ -51,6 +51,24 @@ BK.topic({
         {
           t: "Ghi chú MIT 6.5840: 2PC thường chỉ dùng trong một miền nhỏ, không giữa các ngân hàng, hãng bay hay qua WAN.",
           why: "Bên ngoài không chịu để lock của mình phụ thuộc vào coordinator của người khác.",
+        },
+      ],
+    },
+    {
+      title: "XA ngoài thực tế: in-doubt và heuristic",
+      intro: "XA đưa 2PC qua nhiều database và broker khác hãng. Khi chạy thật, cái giá lớn nhất là transaction kẹt giữa hai pha.",
+      points: [
+        {
+          t: "**Coordinator nằm trong app** — transaction manager của XA thường chạy cùng process app và ghi log quyết định lên đĩa máy app.",
+          why: "Docs MySQL ghi chương trình client nối vào server đóng vai Transaction Manager (https://dev.mysql.com/doc/refman/8.0/en/xa.html). Máy app chết thì participant đã prepare rơi vào **in-doubt**: không biết nên commit hay abort cho tới khi app khởi động lại và đọc log. Log đó cần cho phục hồi, nên app server không còn stateless.",
+        },
+        {
+          t: "**Prepare mồ côi** — log coordinator mất hoặc hỏng thì transaction in-doubt không tự giải được và giữ lock mãi, kể cả qua restart database.",
+          why: "Database buộc phải giữ transaction đã prepare qua cả crash, nếu không sẽ phá lời hứa atomic; PostgreSQL ghi toàn bộ trạng thái xuống đĩa và vẫn giữ lock (https://www.postgresql.org/docs/current/sql-prepare-transaction.html). Lối ra duy nhất là người vận hành xem participant nào đã commit hay abort, rồi áp cùng kết quả cho các bên còn lại.",
+        },
+        {
+          t: "**Heuristic decision** — participant tự commit hoặc rollback transaction in-doubt mà không chờ coordinator; đây là lối thoát khẩn cấp, có thể phá atomic.",
+          why: "Oracle cho `COMMIT FORCE` và `ROLLBACK FORCE`; chọn ngược với node khác thì bị đánh dấu `MIXED=yes` và phải sửa dữ liệu bằng tay (https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-distributed-transactions.html). JTA báo `HeuristicMixedException` khi một phần đã commit còn phần khác đã rollback (https://docs.oracle.com/javaee/7/api/javax/transaction/HeuristicMixedException.html).",
         },
       ],
     },

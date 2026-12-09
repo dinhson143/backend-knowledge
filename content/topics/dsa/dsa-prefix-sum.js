@@ -129,7 +129,6 @@ BK.topic({
       points: [
         { t: "**Lệch một chỉ số** khi `P` dài n thay vì n + 1.", why: "Với `P[i] = a[0] + … + a[i]`, đoạn bắt đầu từ 0 phải viết nhánh riêng. Thêm `P[0] = 0` làm mọi đoạn dùng chung một công thức." },
         { t: "**Quên `seen[0] = 1`** trong bài đếm tổng bằng k.", why: "Thiếu nó thì mọi đoạn bắt đầu từ chỉ số 0 bị bỏ sót, vì không có tiền tố cũ nào bằng 0 để khớp." },
-        { t: "**Dùng sliding window khi mảng có số âm.**", why: "Thêm phần tử có thể làm tổng giảm, nên không biết khi nào co cửa sổ. Prefix sum không cần điều kiện đơn điệu. Xem Sliding Window." },
         { t: "**Prefix sum 2D quên cộng lại góc chung** `P[r1][c1]`.", why: "Dải trên và dải trái cùng chứa góc trên trái, nên trừ cả hai là đã trừ góc đó hai lần." },
         { t: "**Dùng prefix sum khi mảng đổi giữa các truy vấn.**", why: "Mỗi lần sửa một phần tử phải dựng lại O(n). Cập nhật và truy vấn xen kẽ thì Fenwick tree hoặc segment tree cho cả hai thao tác O(log n). Xem Segment Tree & Fenwick Tree." },
       ],

@@ -56,16 +56,16 @@ BK.topic({
     },
     {
       t: "**Dịch lỗi ở ranh giới tầng**: repository đổi `UniqueViolation` (SQLSTATE 23505) thành `EmailAlreadyUsedError`; handler đổi nó thành 409.",
-      why: "psycopg ném `UniqueViolation` cho SQLSTATE 23505 (https://www.psycopg.org/psycopg3/docs/api/errors.html). Go: wrap bằng `%w` biến lỗi gốc thành một phần API, nên đừng wrap chi tiết như `sql.ErrNoRows` nếu không muốn giữ nó mãi (https://go.dev/blog/go1.13-errors).",
+      why: "Go: wrap bằng `%w` biến lỗi gốc thành một phần API, nên đừng wrap chi tiết như `sql.ErrNoRows` nếu không muốn giữ nó mãi (https://go.dev/blog/go1.13-errors).",
     },
     "**Cây exception riêng**: gốc `AppError(Exception)`, dưới là `NotFoundError`, `ValidationError`; nghĩa trùng thì dùng `ValueError` có sẵn.",
     {
-      t: "**`assert` không phải validate**: input người dùng dùng `if ...: raise ValueError(...)`. Dọn tài nguyên bằng `with`/`finally`, không `return` trong `finally`.",
-      why: "`python -O` bỏ hẳn `assert` (https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement). `return` trong `finally` nuốt exception; Python 3.14 cảnh báo `SyntaxWarning` (PEP 765).",
+      t: "**`assert` không phải validate**: input người dùng kiểm bằng `if ...: raise ValueError(...)`. Cũng đừng đặt `return` trong `finally`.",
+      why: "`python -O` bỏ hẳn `assert` (https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement); chọn assert hay exception cho từng loại điều kiện: xem Design by Contract & Assertion. `return` trong `finally` nuốt exception; Python 3.14 cảnh báo `SyntaxWarning` (PEP 765). Dọn tài nguyên: xem Resource Cleanup: with, defer, RAII.",
     },
     {
       t: "**Log một lần, retry chọn lọc**: tầng cuối gọi `logger.exception(...)`; retry timeout, 503, không retry 404 hay lỗi validate.",
-      why: "`logger.exception()` ghi mức ERROR kèm stack (https://docs.python.org/3/library/logging.html). Retry lỗi vĩnh viễn chỉ nhân tải; xem Timeout, Retry & Circuit Breaker.",
+      why: "Retry lỗi vĩnh viễn chỉ nhân tải; xem Timeout, Retry & Circuit Breaker.",
     },
   ],
   sections: [

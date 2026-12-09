@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Partition", "P partition cho tối đa P consumer cùng group chạy song song."],
-            why: "Mỗi partition giữ thứ tự riêng và chỉ giao cho một consumer trong group, nên consumer thứ P+1 ngồi chờ.",
+            why: "Mỗi partition giữ thứ tự riêng và chỉ giao cho một consumer trong group, nên consumer thứ P+1 ngồi chờ. Xem Kafka chuyên sâu.",
           },
         ],
       },
@@ -66,7 +66,7 @@ BK.topic({
         rows: [
           {
             cells: ["At-least-once", "Giao ít nhất một lần, phổ biến nhất; exactly-once đắt, phạm vi hẹp."],
-            why: "Ack và xử lý không atomic trên mạng. Mất dữ liệu tệ hơn trùng, mà trùng thì sửa được bằng idempotency.",
+            why: "Ack và xử lý không atomic trên mạng. Mất dữ liệu tệ hơn trùng, mà trùng thì sửa được bằng idempotency (xem Idempotency).",
           },
         ],
       },

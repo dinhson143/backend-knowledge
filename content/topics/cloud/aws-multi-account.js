@@ -85,7 +85,7 @@ BK.topic({
       points: [
         {
           t: "**Root** gắn `FullAWSAccess` để có Allow, cộng Deny chung như cấm rời tổ chức.",
-          why: "Allow phải có ở mọi tầng; gỡ `FullAWSAccess` mà không thay thì mọi account bên dưới bị chặn hết (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).",
+          why: "Allow phải có ở mọi tầng, nên Organizations gắn sẵn `FullAWSAccess` vào mọi root, OU và account (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html). Gỡ nó mà không thay thì mọi account bên dưới bị chặn hết (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).",
         },
         {
           t: "**OU Workloads** vẫn phải có Allow; Deny ở đây chặn mọi account trong nhánh.",
@@ -107,10 +107,6 @@ BK.topic({
         {
           t: "**SCP không cấp quyền**; nó đặt trần cho mọi IAM user và role của member account, kể cả root user.",
           why: "Quyền thật là giao của SCP, RCP với identity-based và resource-based policy (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html). Thứ tự đánh giá đầy đủ xem AWS IAM: Policy, Role & Least Privilege.",
-        },
-        {
-          t: "**Allow phải có ở mọi tầng** từ root qua từng OU tới account; **Deny ở một tầng** là chặn cả nhánh dưới.",
-          why: "Vì vậy Organizations gắn sẵn `FullAWSAccess` vào mọi root, OU và account để tầng nào cũng có Allow (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html).",
         },
         {
           t: "**SCP không áp lên management account** và service-linked role.",
@@ -147,7 +143,7 @@ BK.topic({
   tips: [
     {
       t: "Hỏi về cô lập môi trường trên AWS: trả lời account riêng cho prod trước, rồi mới tới VPC hay IAM policy.",
-      why: "Tách account thì resource và dữ liệu mỗi môi trường mặc định đã cách nhau, kèm quota và hoá đơn riêng (https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html). VPC chỉ tách mạng trong cùng một account.",
+      why: "Mỗi account mặc định đã tách riêng resource và dữ liệu, kèm quota và hoá đơn riêng (https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html). VPC chỉ tách mạng bên trong cùng một account.",
     },
   ],
   cards: [

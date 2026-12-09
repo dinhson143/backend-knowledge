@@ -1,0 +1,107 @@
+BK.sim({
+  id: "object-store-design",
+  title: "Ghi object kiểu S3 trên Ceph RGW: prepare, HEAD, complete",
+  topics: ["object-store-design"],
+  scenario: "Client PUT `photo.jpg` qua gateway RGW A, trong lúc một client khác GET và LIST qua RGW B; xem mỗi lúc ai thấy object.",
+  context: "RGW (RADOS Gateway) ghi một object S3 thành nhiều RADOS object trên OSD (node giữ byte), object đầu là **HEAD**; tên key còn nằm ở **bucket index**, một RADOS object khác. Vì index và HEAD tách rời nên RGW cập nhật chúng bằng giao dịch hai pha: prepare, ghi HEAD, complete (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). GET đọc HEAD, LIST đọc index.",
+  h: 310,
+  nodes: [
+    { id: "w", x: 100, y: 60, label: "Client ghi" },
+    { id: "r", x: 100, y: 240, label: "Client đọc" },
+    { id: "gA", x: 380, y: 60, label: "RGW A" },
+    { id: "gB", x: 380, y: 240, label: "RGW B" },
+    { id: "idx", x: 680, y: 145, label: "Bucket index shard", w: 170, s: "chưa có photo.jpg" },
+    { id: "osd", x: 680, y: 250, label: "OSD (byte + HEAD)", w: 170, s: "chưa có object" },
+  ],
+  variants: [
+    {
+      name: "Ghi bình thường",
+      steps: [
+        {
+          note: "RGW A nhận PUT và **prepare** trên bucket index: entry `photo.jpg` ở trạng thái **pending**.",
+          msgs: [["w", "gA", "PUT photo.jpg"], ["gA", "idx", "prepare photo.jpg"], ["idx", "gA", "OK", "ok"]],
+          set: { w: "đang PUT", gA: "giao dịch mở", idx: "photo.jpg: pending" },
+          detail: "Mọi lần ghi hay xoá object đều phải sửa index, mà index và HEAD là hai RADOS object khác nhau, nên RGW mở giao dịch trên index trước. Entry còn giao dịch chưa xong thì RGW coi là pending (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
+        },
+        {
+          note: "RGW A ghi các phần **dữ liệu** lên OSD, HEAD chưa ghi; GET lúc này chưa thấy object.",
+          msgs: [["gA", "osd", "ghi phần dữ liệu"], ["r", "gB", "GET photo.jpg"], ["gB", "osd", "đọc HEAD", "warn"], ["gB", "r", "404 · chưa có", "err"]],
+          set: { osd: "có byte · chưa HEAD", r: "GET: 404" },
+          detail: "Object lớn trải qua nhiều RADOS object, và manifest trong HEAD mô tả cách trải (https://docs.ceph.com/en/latest/radosgw/layout/). Không có HEAD thì RGW B không biết các phần kia thuộc object nào, nên GET coi như object chưa tồn tại.",
+        },
+        {
+          note: "RGW A ghi **HEAD** sau cùng: đây là **điểm commit**, từ giờ GET thấy object.",
+          msgs: [["gA", "osd", "ghi HEAD (manifest)"], ["osd", "gA", "OK", "ok"]],
+          set: { osd: "HEAD ✓ · đọc được" },
+          good: ["osd"],
+          detail: "HEAD giữ manifest, ACL, content type, ETag và metadata của user trong xattr (https://docs.ceph.com/en/latest/radosgw/layout/). RGW đọc object qua HEAD, nên ghi HEAD sau cùng đóng vai một lần commit nguyên tử, làm object hiện ra với request đọc (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
+        },
+        {
+          note: "RGW A **complete** entry trên index rồi mới trả **200** cho client ghi.",
+          msgs: [["gA", "idx", "complete photo.jpg"], ["idx", "gA", "OK", "ok"], ["gA", "w", "200 OK", "ok"]],
+          set: { idx: "photo.jpg: completed", gA: "giao dịch xong", w: "PUT: 200" },
+          good: ["idx"],
+          detail: "Nếu bước ghi HEAD lỗi, RGW huỷ giao dịch thay vì complete, nên index không giữ key của object không tồn tại (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Trả 200 sau complete nghĩa là cả GET lẫn LIST đều đã thấy bản mới.",
+        },
+        {
+          note: "Client đọc **GET** lại: RGW B đọc HEAD và trả object.",
+          msgs: [["r", "gB", "GET photo.jpg"], ["gB", "osd", "đọc HEAD + byte"], ["gB", "r", "200 · photo.jpg", "ok"]],
+          set: { r: "GET: 200" },
+          detail: "GET đi thẳng tới HEAD, không qua index. RGW B là gateway khác RGW A nhưng vẫn thấy bản mới, vì trạng thái nằm ở RADOS chứ không nằm trong gateway.",
+        },
+        {
+          note: "Client đọc **LIST**: entry đã completed nên RGW B đưa thẳng vào kết quả.",
+          msgs: [["r", "gB", "LIST bucket"], ["gB", "idx", "đọc entry"], ["idx", "gB", "completed", "ok"], ["gB", "r", "[photo.jpg]", "ok"]],
+          set: { r: "LIST: có photo.jpg" },
+          good: ["r"],
+          detail: "S3 hứa: GET hay LIST bắt đầu sau khi PUT trả thành công phải thấy dữ liệu vừa ghi (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel). Ở RGW, thứ tự prepare, HEAD, complete, rồi 200 giữ đúng hứa hẹn đó.",
+          lesson: "HEAD ghi sau cùng là điểm commit cho GET; complete trên index trước khi trả 200 là điều kiện để LIST cũng thấy bản mới.",
+        },
+      ],
+    },
+    {
+      name: "RGW A chết giữa chừng",
+      steps: [
+        {
+          note: "RGW A nhận PUT và **prepare**: entry `photo.jpg` ở trạng thái **pending**.",
+          msgs: [["w", "gA", "PUT photo.jpg"], ["gA", "idx", "prepare photo.jpg"], ["idx", "gA", "OK", "ok"]],
+          set: { w: "đang PUT", gA: "giao dịch mở", idx: "photo.jpg: pending" },
+          detail: "Giống đường ghi bình thường: index được báo trước rằng có một giao dịch đang mở trên key này (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
+        },
+        {
+          note: "RGW A ghi dữ liệu rồi **HEAD**: object đã commit trên OSD.",
+          msgs: [["gA", "osd", "ghi dữ liệu + HEAD"], ["osd", "gA", "OK", "ok"]],
+          set: { osd: "HEAD ✓ · đọc được" },
+          detail: "Tới đây object đã đọc được qua GET, nhưng index vẫn ghi pending vì chưa có lệnh complete.",
+        },
+        {
+          note: "RGW A **chết** trước khi complete; client ghi không nhận được 200.",
+          cut: [["w", "gA"], ["gA", "idx"]],
+          set: { gA: "chết", w: "timeout · không rõ", idx: "photo.jpg: pending (kẹt)" },
+          bad: ["gA", "idx"],
+          detail: "Gateway chết giữa giao dịch thì entry kẹt ở pending, vì không còn ai gửi complete (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Client chỉ thấy timeout, không biết PUT đã thành công hay chưa.",
+        },
+        {
+          note: "Client đọc **GET** qua RGW B: HEAD có nên **thấy object**, dù client ghi chưa nhận 200.",
+          msgs: [["r", "gB", "GET photo.jpg"], ["gB", "osd", "đọc HEAD + byte"], ["gB", "r", "200 · photo.jpg", "ok"]],
+          set: { r: "GET: 200" },
+          detail: "GET chỉ cần HEAD, không đọc index, nên entry kẹt không ảnh hưởng. S3 chỉ hứa đọc thấy sau khi PUT trả thành công; đọc chen giữa lúc PUT chưa xong thấy bản cũ hay bản mới đều hợp lệ (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel).",
+        },
+        {
+          note: "Client đọc **LIST**: entry pending nên RGW B **kiểm HEAD** trên OSD trước khi đưa vào kết quả.",
+          msgs: [["r", "gB", "LIST bucket"], ["gB", "idx", "đọc entry"], ["idx", "gB", "pending", "warn"], ["gB", "osd", "HEAD có không?"], ["osd", "gB", "có", "ok"], ["gB", "r", "[photo.jpg]", "ok"]],
+          set: { gB: "đã kiểm HEAD", r: "LIST: có photo.jpg" },
+          detail: "Với mọi entry pending, RGW phải kiểm HEAD có tồn tại không rồi mới đưa vào danh sách (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Nếu RGW A chết trước khi ghi HEAD thì HEAD không có và LIST bỏ entry đó, nên LIST không bao giờ trả key mà GET không đọc được.",
+        },
+        {
+          note: "RGW B gửi **dir suggest** về index; entry được sửa thành completed.",
+          msgs: [["gB", "idx", "dir suggest (từ HEAD)"]],
+          set: { idx: "photo.jpg: completed" },
+          good: ["idx", "gB"],
+          detail: "Sau khi kiểm, RGW gửi thông tin lấy từ HEAD về bucket index. Index coi đó là **gợi ý** chứ không phải lệnh, nên tên là \"dir suggest\" (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Không cần tiến trình dọn dẹp riêng: lần LIST sau đọc entry đã completed và không phải kiểm HEAD nữa.",
+          lesson: "HEAD là nguồn sự thật về việc object có tồn tại; bucket index có thể lệch khi gateway chết, và được sửa dần mỗi khi LIST gặp entry pending.",
+        },
+      ],
+    },
+  ],
+});

@@ -55,16 +55,8 @@ BK.topic({
       why: "Pip và trình quản lý gói của distro ghi vào cùng chỗ, đè nhau làm hỏng công cụ hệ thống (https://peps.python.org/pep-0668/). Ép bằng `--break-system-packages` là chấp nhận rủi ro đó.",
     },
     {
-      t: "Không cần activate: gọi thẳng `.venv/bin/python` (Windows: `.venv\\Scripts\\python`). Activate chỉ thêm thư mục `bin` vào `PATH`.",
-      why: "Script cài trong venv có shebang trỏ về interpreter của venv (https://docs.python.org/3/library/venv.html). Tự khai lệnh cho project bằng `[project.scripts]`: xem CLI: argparse & Entry Point.",
-    },
-    {
-      t: "Dependency trong `pyproject.toml` là **ràng buộc**; lock file là **một nghiệm** của nó. Library chỉ phát hành ràng buộc, app commit thêm lock file.",
-      why: "Build wheel, sdist và đưa library lên PyPI: xem Publish Python Package lên PyPI.",
-    },
-    {
-      t: "CI dùng `uv sync --locked`: lock file lệch với `pyproject.toml` thì lỗi thay vì âm thầm resolve lại.",
-      why: "`--frozen` thì dùng lock mà không kiểm tra; `uv run` tự lock và sync trước khi chạy (https://docs.astral.sh/uv/concepts/projects/sync/).",
+      t: "Library chỉ phát hành ràng buộc trong `pyproject.toml`; app commit thêm lock file.",
+      why: "Suy luận: library cần khoảng rộng để cùng cài được với package khác, app cần bộ phiên bản cố định để mọi máy chạy giống nhau. Build và đưa library lên PyPI: xem Publish Python Package lên PyPI.",
     },
     {
       t: "Script một file khai báo dependency trong khối `# /// script`; `uv run script.py` dựng môi trường riêng cho nó.",
@@ -87,11 +79,11 @@ BK.topic({
         },
         {
           t: "**CI cài đúng lock** — `uv sync --locked` cài vào `.venv`, gỡ package thừa, lock lệch `pyproject.toml` thì lỗi.",
-          why: "Không có `--locked` thì lock cũ được cập nhật âm thầm và CI chạy với bộ phiên bản chưa ai review (https://docs.astral.sh/uv/concepts/projects/sync/).",
+          why: "Không có `--locked` thì lock cũ được cập nhật âm thầm và CI chạy với bộ phiên bản chưa ai review. `--frozen` dùng lock mà không kiểm tra; `uv run` tự lock và sync trước khi chạy (https://docs.astral.sh/uv/concepts/projects/sync/).",
         },
         {
           t: "**Chạy bằng interpreter của venv** — `.venv/bin/python app.py` hoặc `uv run`, không cần activate.",
-          why: "Interpreter của venv tự dùng site-packages của venv; activate chỉ thêm thư mục `bin` vào `PATH` (https://docs.python.org/3/library/venv.html).",
+          why: "Interpreter của venv tự dùng site-packages của venv; activate chỉ thêm thư mục `bin` (Windows: `Scripts`) vào `PATH`, script cài trong venv có shebang trỏ về interpreter đó (https://docs.python.org/3/library/venv.html). Tự khai lệnh bằng `[project.scripts]`: xem CLI: argparse & Entry Point.",
         },
       ],
     },

@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Cooperative", "Task tự nhường ở `await`, `yield`", "asyncio, Node.js event loop", "Một task nặng chặn mọi task"],
-        why: "Không có timer interrupt giành CPU giữa chừng, nên task chỉ đổi ở điểm nhường như `await` hay `yield`. Một vòng lặp nặng không có điểm nhường làm cả loop đứng, và request khác chờ theo. Xem Đừng chặn event loop.",
+        why: "Không có timer interrupt giành CPU giữa chừng, nên task chỉ đổi ở điểm nhường như `await` hay `yield`. Một vòng lặp nặng không có điểm nhường giữ cả loop, mọi request khác phải chờ. Xem Đừng chặn event loop.",
       },
       {
         cells: ["Lai (runtime)", "Runtime chèn điểm nhường, có thể giành", "Goroutine từ Go 1.14", "Có thêm signal, syscall gặp `EINTR`"],
@@ -88,10 +88,7 @@ BK.topic({
       table: {
         head: ["Triệu chứng", "Xem gì", "Hướng sửa"],
         rows: [
-          {
-            cells: ["Latency giật theo nhịp 100 ms", "`cpu.stat`: `nr_throttled`, `throttled_usec`", "Nâng `cpu.max` hoặc giảm số thread"],
-            why: "Nhiều thread cùng đốt quota thì hết sớm trong chu kỳ, phần còn lại của chu kỳ cả nhóm đứng chờ.",
-          },
+          ["Latency giật theo nhịp 100 ms", "`cpu.stat`: `nr_throttled`, `throttled_usec`", "Nâng `cpu.max` hoặc giảm số thread"],
           {
             cells: ["Job batch làm chậm API", "`top` cột NI, PSI `cpu some`", "`nice -n 10` hoặc `SCHED_BATCH` cho batch"],
             why: "Hạ ưu tiên batch thì API được chia CPU nhiều hơn khi contention, batch vẫn chạy khi máy rảnh.",

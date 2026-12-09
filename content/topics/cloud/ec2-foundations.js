@@ -7,7 +7,7 @@ BK.topic({
   needs: ["aws-iam"],
   tldr: {
     t: "EC2 chạy trên **Nitro**: card riêng lo mạng và ổ, hypervisor mỏng. Code lấy credential role qua **IMDSv2**. Dữ liệu cần giữ đặt trên **EBS**; instance store mất khi stop.",
-    why: "Nitro hypervisor chỉ quản lý CPU và bộ nhớ, cho hiệu năng gần như bare metal với đa số workload (https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html). Credential của role nằm ở `iam/security-credentials/<role>` trong IMDS và được xoay vòng tự động.",
+    why: "Nitro hypervisor chỉ quản lý CPU và bộ nhớ, cho hiệu năng gần như bare metal với đa số workload (https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html). Credential của role nằm ở `iam/security-credentials/<role>` trong IMDS.",
   },
   story: {
     problem: "Dev lưu access key trong AMI, ghi dữ liệu lên ổ tạm, rồi một lỗ SSRF đọc được credential của máy.",
@@ -47,7 +47,7 @@ BK.topic({
       points: [
         {
           t: "**SDK gửi `PUT /latest/api/token`** kèm TTL, tối đa 6 giờ.",
-          why: "TTL tối đa 21.600 giây; token chỉ hợp lệ trên chính instance đó, và `PUT` có header `X-Forwarded-For` bị từ chối. Response mang hop limit mặc định 1 nên token không đi quá instance; SSRF thường chỉ điều khiển được một `GET` nên không lấy được token (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
+          why: "TTL tối đa 21.600 giây; token chỉ hợp lệ trên chính instance đó, và `PUT` có header `X-Forwarded-For` bị từ chối. SSRF thường chỉ điều khiển được một `GET` nên không lấy được token (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html).",
         },
         {
           t: "**SDK `GET` credential của role** kèm token trong header.",
@@ -118,7 +118,7 @@ BK.topic({
   tips: [
     {
       t: "Khi nói về SSRF trên AWS, nêu IMDSv2 bắt buộc, hop limit 1 và role tối thiểu.",
-      why: "SSRF thường chỉ điều khiển được URL của một `GET`, không gửi được `PUT` kèm header để lấy token. Egress proxy và các lớp chặn khác nằm ở topic bảo mật. Xem SSRF: egress proxy và metadata.",
+      why: "SSRF thường chỉ gửi được một `GET` nên không lấy được token IMDSv2; hop limit 1 giữ token trong instance; role tối thiểu giới hạn thiệt hại nếu credential vẫn lộ. Egress proxy và các lớp chặn khác xem SSRF: egress proxy và metadata.",
     },
   ],
   cards: [

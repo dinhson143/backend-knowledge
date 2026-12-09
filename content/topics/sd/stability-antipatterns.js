@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Integration points", "Mọi lời gọi ra ngoài process đều có thể treo", "Timeout, circuit breaker, bulkhead"],
-        why: "Nygard gọi đây là \"number-one killer\", kể cả lời gọi DB cũng treo được (https://media.pragprog.com/titles/mnee2/antipatterns.pdf). Phụ thuộc chậm giữ thread của bạn, pool cạn, rồi lỗi lan ngược lên (https://sre.google/sre-book/addressing-cascading-failures/).",
+        why: "Nygard gọi đây là \"number-one killer\", kể cả lời gọi DB cũng treo được (https://media.pragprog.com/titles/mnee2/antipatterns.pdf).",
       },
       {
         cells: ["Unbounded result sets", "Query chạy tốt ở dev, chậm dần khi dữ liệu thật lớn", "LIMIT và phân trang cho mọi query"],
@@ -34,11 +34,10 @@ BK.topic({
       },
       {
         cells: ["Slow responses", "Chậm còn nguy hơn lỗi hẳn", "Timeout theo cả cuộc gọi, fail fast"],
-        why: "Lỗi hẳn trả về ngay và giải phóng thread, còn phản hồi chậm giữ thread suốt (https://media.pragprog.com/titles/mnee2/antipatterns.pdf). Timeout phải bao cả đọc dữ liệu, không chỉ bước kết nối.",
       },
       {
         cells: ["Blocked threads", "Process còn sống nhưng mọi thread đều đang chờ", "Timeout cho mọi lần chờ pool, khoá, I/O"],
-        why: "Thread chờ connection pool, khoá hay socket mà không có hạn thì kẹt mãi. Health check nông có thể vẫn xanh trong khi không request nào được phục vụ.",
+        why: "Thread chờ connection pool, khoá hay socket mà không có hạn thì kẹt mãi.",
       },
       {
         cells: ["Self-denial attack", "Chính ta tạo đợt tải đột biến", "Báo trước, xếp hàng, rải thời điểm"],
@@ -46,7 +45,6 @@ BK.topic({
       },
       {
         cells: ["Unbalanced capacities", "Tầng trước mạnh hơn tầng sau nhiều lần", "Giới hạn tầng trước theo tầng sau"],
-        why: "Front-end có 100 thread gọi back-end chịu được 10 request đồng thời thì back-end luôn quá tải. Cần backpressure và load shedding.",
       },
     ],
   },

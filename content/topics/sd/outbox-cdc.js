@@ -72,6 +72,27 @@ BK.topic({
       why: "Cách này hợp với đồng bộ search index hay warehouse. Đổi tên cột là vỡ consumer service khác. Outbox tách `payload` thành hợp đồng riêng, mang nghĩa nghiệp vụ (`OrderPaid`).",
     },
   ],
+  sections: [
+    {
+      title: "CDC chạy lần đầu: snapshot rồi stream",
+      intro: "WAL không giữ lịch sử từ đầu, nên connector CDC mới phải chụp trạng thái hiện có rồi nối sang luồng thay đổi, qua ba bước.",
+      flow: true,
+      points: [
+        {
+          t: "**Ghi mốc WAL** — connector mở một transaction đọc nhất quán và ghi lại vị trí hiện tại trong WAL trước khi đọc bảng.",
+          why: "Mốc này là chỗ nối giữa ảnh chụp và luồng thay đổi, nên thay đổi xảy ra trong lúc chụp không bị lọt. Với `snapshot.mode = initial` (mặc định), Debezium chỉ chụp khi chưa có offset; `when_needed` chụp lại khi vị trí đã lưu không còn trong WAL (https://debezium.io/documentation/reference/stable/connectors/postgresql.html).",
+        },
+        {
+          t: "**Chụp ảnh bảng** — connector quét từng bảng và phát mỗi dòng thành một event `READ` (`op: \"r\"`) vào topic của bảng.",
+          why: "Consumer mới, như search index, cần cả dữ liệu đã có chứ không chỉ thay đổi từ nay. Event `READ` khác event tạo (`c`), nên consumer xử lý mọi event theo kiểu upsert để snapshot và stream cùng áp được.",
+        },
+        {
+          t: "**Commit rồi stream từ mốc** — connector commit transaction, lưu offset \"đã chụp xong\", rồi đọc WAL từ mốc ở bước đầu.",
+          why: "Một dòng bị sửa trong lúc chụp có thể tới hai lần: một `READ` rồi một update, nên upsert là cần. Connector dừng giữa lúc chụp thì lần sau chụp lại từ đầu. Bảng lớn nên dùng **incremental snapshot**: gửi tín hiệu `execute-snapshot`, Debezium đọc theo từng chunk khoá chính (mặc định 1024 dòng), chạy song song với stream và đọc tiếp được sau restart (https://debezium.io/documentation/reference/stable/connectors/postgresql.html).",
+        },
+      ],
+    },
+  ],
   tips: [
     "Vẽ \"ghi DB rồi bắn event vào Kafka\" thì tự hỏi \"crash giữa hai bước thì sao?\" và trả lời bằng **outbox**.",
     "Nói rõ relay: **polling** cho hệ nhỏ, ít hạ tầng; **CDC** (Debezium) khi đã có Kafka Connect và cần trễ thấp.",

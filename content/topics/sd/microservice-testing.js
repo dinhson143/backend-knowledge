@@ -7,7 +7,7 @@ BK.topic({
   needs: ["contract-testing", "hexagonal-testing"],
   tldr: {
     t: "Test từng service **độc lập**: **component test** chạy cả service, thay service khác bằng **stub** qua mạng. Contract test giữ stub đúng; E2E chỉ còn vài smoke test.",
-    why: "Service component test là bộ test kiểm một service riêng lẻ, dùng test double cho mọi service nó gọi; nhanh, ổn định, rẻ hơn E2E (https://microservices.io/patterns/testing/service-component-test.html). Đổi lại test có thể xanh mà production vẫn hỏng, nên cần contract test.",
+    why: "Service component test là bộ test kiểm một service riêng lẻ, dùng test double cho mọi service nó gọi; nhanh, ổn định, rẻ hơn E2E (https://microservices.io/patterns/testing/service-component-test.html). Đổi lại, stub có thể lệch khỏi service thật: test vẫn xanh trong khi production hỏng vì field đã đổi tên. Contract test chặn chỗ lệch này.",
   },
   story: {
     problem: "Muốn test Order thì phải bật Inventory, Payment, User cùng đúng phiên bản; một service hỏng là cả bộ test đỏ.",
@@ -120,10 +120,6 @@ BK.topic({
     {
       title: "Bẫy hay gặp",
       points: [
-        {
-          t: "**Stub tự viết lệch service thật** — test xanh, production lỗi vì field đã đổi tên.",
-          why: "Stub ghi giả định của consumer; không ai xác minh thì giả định cũ vẫn xanh mãi. Contract test buộc provider kiểm giả định đó.",
-        },
         {
           t: "**Dồn mọi thứ vào E2E** — bộ test chậm, flaky, đỏ mà không biết service nào gây.",
           why: "Fowler: nếu chỉ có broad integration test, chuyển sang kiểu narrow sẽ nhanh, dễ và bền hơn. Lỗi do thời gian và dữ liệu dùng chung: xem Test flaky: tìm gốc và xử lý.",

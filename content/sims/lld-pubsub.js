@@ -1,0 +1,105 @@
+BK.sim({
+  id: "lld-pubsub",
+  title: "Pub/Sub trong process: log, offset từng group, retention",
+  topics: ["lld-pubsub"],
+  scenario: "Topic orders giữ tối đa 3 message; group email và billing cùng đọc một log, mỗi group có offset riêng; billing chết giữa lúc xử lý một lô, xem lô đó mất hay được đọc lại.",
+  context: "Vị trí của một group chỉ là một số nguyên: offset của message kế tiếp sẽ đọc (https://kafka.apache.org/41/design/design/). Lưu vị trí **trước** khi xử lý là at-most-once, xử lý xong **rồi mới** lưu là at-least-once. Theo dõi dưới mỗi node: log còn gì, `base` (offset đầu log) và offset của từng group.",
+  h: 300,
+  nodes: [
+    { id: "prod", x: 100, y: 150, label: "Producer" },
+    { id: "log", x: 390, y: 150, label: "Topic orders", w: 170, s: "trống · base=0" },
+    { id: "email", x: 680, y: 45, label: "Group email", s: "offset 0" },
+    { id: "billing", x: 680, y: 150, label: "Group billing", s: "offset 0" },
+    { id: "audit", x: 680, y: 255, label: "Group audit", s: "chưa đăng ký" },
+  ],
+  variants: [
+    {
+      name: "Tăng offset ngay trong poll",
+      steps: [
+        {
+          note: "Producer publish o1 tới o4; log dài 4 vượt retention 3 nên **o1 bị cắt**, `base=1`.",
+          msgs: [["prod", "log", "publish o1..o4"], ["log", "prod", "offset 0..3", "ok"]],
+          set: { log: "o2 o3 o4 · base=1" },
+          detail: "Offset của message mới là `base + len(log)` lúc append, nên offset tuyệt đối không đổi khi đầu log bị cắt. Đọc message không xoá nó; chỉ retention mới cắt đầu log (https://kafka.apache.org/intro).",
+        },
+        {
+          note: "email poll: offset 0 đã bị cắt nên **nhảy lên 1**, nhận o2, o3, o4.",
+          msgs: [["email", "log", "poll"], ["log", "email", "o2 o3 o4", "ok"]],
+          set: { email: "offset 4" },
+          detail: "Offset nhỏ hơn `base` trỏ vào message không còn nữa, nên `_position` kẹp nó về message cũ nhất còn giữ, giống `auto.offset.reset=earliest` của Kafka. Đọc lô và tăng offset nằm trong cùng lock của topic.",
+        },
+        {
+          note: "billing poll tối đa 2: nhận o2, o3; offset lên **3 ngay lúc poll**.",
+          msgs: [["billing", "log", "poll max 2"], ["log", "billing", "o2 o3", "ok"]],
+          set: { billing: "offset 3 · xử lý o2" },
+          detail: "billing đọc độc lập với email: mỗi group chỉ là một khoá trong `offsets`. Nhưng vị trí đã được lưu trước khi xử lý, tức là thứ tự đọc, lưu vị trí, rồi mới xử lý.",
+        },
+        {
+          note: "billing **chết** khi đang xử lý o2; chưa tính tiền o2 và o3.",
+          set: { billing: "chết · offset vẫn 3" },
+          bad: ["billing"],
+          detail: "Broker không biết billing đã xử lý tới đâu, nó chỉ thấy offset 3. Với broker, o2 và o3 đã được giao xong.",
+        },
+        {
+          note: "billing khởi động lại, poll từ offset 3 và chỉ nhận **o4**: o2, o3 không bao giờ được tính tiền.",
+          msgs: [["billing", "log", "poll"], ["log", "billing", "o4", "warn"]],
+          set: { billing: "offset 4 · mất o2, o3" },
+          bad: ["billing"],
+          detail: "Kafka gọi đúng thứ tự này là at-most-once: khi consumer lỗi, message có thể không được xử lý (https://kafka.apache.org/41/design/design/).",
+        },
+        {
+          note: "Muốn đọc lại, billing `seek(0)`; offset 0 nhỏ hơn `base` nên **bị kẹp về 1**.",
+          msgs: [["billing", "log", "seek 0", "warn"], ["log", "billing", "kẹp về 1", "ok"]],
+          set: { billing: "offset 1 · đọc lại cả o4" },
+          bad: ["billing"],
+          detail: "Lần này còn cứu được vì o2 vẫn trong log, nhưng người vận hành phải biết chỗ mất và billing sẽ tính o4 lần hai. Nếu publish thêm vài message trước khi seek, retention đã cắt o2 và lô đó mất hẳn.",
+          lesson: "Tăng offset ngay trong `poll` là at-most-once: consumer chết giữa lô thì lô đó mất, và `seek` chỉ đọc lại được phần log retention còn giữ.",
+        },
+      ],
+    },
+    {
+      name: "Commit offset sau khi xử lý",
+      steps: [
+        {
+          note: "Producer publish o1 tới o4; retention 3 cắt o1, `base=1`.",
+          msgs: [["prod", "log", "publish o1..o4"], ["log", "prod", "offset 0..3", "ok"]],
+          set: { log: "o2 o3 o4 · base=1", billing: "commit 0", email: "không dùng ở bản này" },
+          detail: "Giống bản trước. Khác biệt duy nhất: `poll` không tự tăng offset của group nữa, group phải gọi `commit(offset)` sau khi xử lý xong.",
+        },
+        {
+          note: "billing poll tối đa 2: nhận o2, o3; offset đã commit **vẫn là 1**.",
+          msgs: [["billing", "log", "poll max 2"], ["log", "billing", "o2 o3", "ok"]],
+          set: { billing: "commit 1 · xử lý o2" },
+          detail: "Thứ tự giờ là đọc, xử lý, rồi mới lưu vị trí; Kafka gọi đây là at-least-once (https://kafka.apache.org/41/design/design/).",
+        },
+        {
+          note: "billing tính tiền o2, ghi id **o2** vào bảng đã xử lý, rồi **chết** trước khi commit.",
+          set: { billing: "chết · commit 1 · đã có o2" },
+          bad: ["billing"],
+          detail: "o2 đã được tính tiền nhưng offset chưa lên. Bảng id đã xử lý phải được ghi cùng lúc với kết quả xử lý (cùng transaction), nếu không nó cũng có thể mất.",
+        },
+        {
+          note: "billing khởi động lại, poll từ offset 1 và nhận **o2, o3 lần nữa**.",
+          msgs: [["billing", "log", "poll max 2"], ["log", "billing", "o2 o3 (lặp)", "warn"]],
+          set: { billing: "nhận lại o2, o3" },
+          detail: "Không mất message nào, đổi lại o2 được giao hai lần. Đây là cái giá của at-least-once: consumer phải chịu được trùng.",
+        },
+        {
+          note: "Consumer **idempotent**: thấy o2 đã xử lý thì bỏ qua, chỉ tính o3, rồi `commit(3)`.",
+          msgs: [["billing", "log", "commit 3", "ok"]],
+          set: { billing: "commit 3 · o2 bỏ trùng" },
+          good: ["billing"],
+          detail: "Kiểm id đã xử lý (hoặc ghi đè theo key) làm lần xử lý thứ hai vô hại. Commit chỉ đi sau khi cả o2 và o3 đã xong, nên chết ở bất kỳ đâu cũng chỉ gây đọc lại, không gây mất.",
+        },
+        {
+          note: "audit poll ở cuối log và **chờ**; publish o5 gọi `notify_all` đánh thức nó.",
+          msgs: [["audit", "log", "poll timeout=2s", "warn"], ["prod", "log", "publish o5"], ["log", "audit", "notify_all · o5", "ok"]],
+          set: { audit: "nhận o5 · offset 5", log: "o3 o4 o5 · base=2" },
+          good: ["audit"],
+          detail: "`wait_for` kiểm lại điều kiện sau mỗi lần thức và trả `False` khi hết timeout (https://docs.python.org/3/library/threading.html#threading.Condition.wait_for). `notify_all` đánh thức mọi thread đang chờ, nên mỗi group tự kiểm offset của mình. Append o5 làm log vượt 3 nên o2 bị cắt.",
+          lesson: "Commit offset sau khi xử lý là at-least-once: chết giữa lô thì đọc lại chứ không mất, nên consumer phải idempotent để lần xử lý thứ hai vô hại.",
+        },
+      ],
+    },
+  ],
+});

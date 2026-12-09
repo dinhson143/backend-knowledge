@@ -14,7 +14,7 @@ BK.topic({
   story: {
     problem: "Team tin \"Python không compile\" nên đoán mò chỗ chậm, sửa ba chỗ không chỗ nào nằm trong vòng lặp nóng.",
     idea: "Profile tìm hàm nóng, rồi dùng `dis` xem vòng lặp chạy những lệnh nào, như tra global hay gọi hàm.",
-    tradeoff: "Bytecode là chi tiết nội bộ, đổi mỗi phiên bản; không viết code dựa vào nó.",
+    tradeoff: "Bytecode là chi tiết cài đặt, opcode đổi mỗi phiên bản; không lưu hay sinh bytecode bằng tay.",
   },
   sections: [
     {
@@ -35,7 +35,7 @@ BK.topic({
         },
         {
           t: "**JIT (thử nghiệm)** — dịch đoạn nóng ra mã máy; bật bằng `PYTHON_JIT=1`, kiểm bằng `sys._jit`.",
-          why: "Có trong bản chính thức cho Windows và macOS của 3.14 nhưng không khuyên dùng ở production (https://docs.python.org/3/whatsnew/3.14.html).",
+          why: "Có trong bản chính thức cho Windows và macOS của 3.14 nhưng không khuyên dùng ở production; tuỳ workload từ chậm 10% tới nhanh 20% (https://docs.python.org/3/whatsnew/3.14.html). Thiết kế copy-and-patch nằm trong PEP 744 (https://peps.python.org/pep-0744/).",
         },
       ],
     },
@@ -55,16 +55,8 @@ BK.topic({
           why: "Tuỳ workload nhanh hơn 10–60%, nhờ specializing adaptive interpreter và `try` không tốn chi phí khi không có exception. Số liệu từ What's New 3.11 (https://docs.python.org/3/whatsnew/3.11.html).",
         },
         {
-          t: "**JIT của 3.14** bật bằng `PYTHON_JIT=1`; kết quả tuỳ workload.",
-          why: "Ảnh hưởng từ chậm 10% tới nhanh 20% (https://docs.python.org/3/whatsnew/3.14.html). Thiết kế copy-and-patch nằm trong PEP 744 (https://peps.python.org/pep-0744/).",
-        },
-        {
           t: "**`dis` cho thấy cách tra tên**: biến local đọc bằng `LOAD_FAST` theo vị trí, biến global bằng `LOAD_GLOBAL` theo tên.",
           why: "`LOAD_FAST` là cả một họ lệnh (như `LOAD_FAST_BORROW` ở 3.14) đọc theo chỉ số trong mảng local, nhanh hơn tra tên trong dict global (https://docs.python.org/3/library/dis.html).",
-        },
-        {
-          t: "**Bytecode không ổn định**: opcode thêm, bớt, đổi giữa các bản.",
-          why: "Vì vậy đừng lưu hay sinh bytecode bằng tay; tài liệu `dis` nói đây là chi tiết cài đặt của CPython (https://docs.python.org/3/library/dis.html).",
         },
       ],
     },

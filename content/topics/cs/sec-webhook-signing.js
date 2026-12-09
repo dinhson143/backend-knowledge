@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sec-crypto-primitives", "idempotency"],
   tldr: {
     t: "Bên nhận kiểm **HMAC trên raw body kèm timestamp**, so hằng thời gian, dedupe theo event id, rồi trả 2xx nhanh.",
-    why: "Không kiểm thì ai biết URL cũng gửi được event giả như \"đã thanh toán\" (https://docs.stripe.com/webhooks). Cơ chế MAC nền ở topic sec-crypto-primitives.",
+    why: "Không kiểm thì ai biết URL cũng gửi được event giả như \"đã thanh toán\" (https://docs.stripe.com/webhooks). Cơ chế MAC: xem Hash, MAC, Encryption & Signature.",
   },
   story: {
     problem: "Endpoint `/webhook/paid` chỉ kiểm IP nguồn; kẻ tấn công gửi qua một proxy nằm trong dải được phép và đơn bị đánh dấu đã trả.",
@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Lưu event id đã xử lý, bỏ qua trùng", "Xử lý hai lần"],
-        why: "Webhook có thể đến trùng hoặc được gửi lại khi không nhận 2xx, nên handler phải idempotent (https://docs.stripe.com/webhooks). Xem topic idempotency.",
+        why: "Webhook có thể đến trùng hoặc được gửi lại khi không nhận 2xx, nên handler phải idempotent (https://docs.stripe.com/webhooks). Xem Idempotency.",
       },
       {
         cells: ["Trả 2xx ngay, đẩy việc nặng vào queue", "Timeout, bên gửi retry dồn"],
@@ -60,7 +60,7 @@ BK.topic({
       why: "Stripe khuyên dùng cả hai, nhưng chỉ chữ ký mới chứng minh event không bị bên thứ ba gửi hay sửa (https://docs.stripe.com/webhooks). IP chỉ cho biết request đi từ dải mạng nào.",
     },
     "**Route webhook miễn CSRF token** nhưng bắt buộc chữ ký; request không dựa vào cookie nên CSRF không áp dụng.",
-    "**Phía gửi** (outbox, retry nhiều ngày, cách ly endpoint chậm, chặn SSRF): xem topic Webhook Delivery.",
+    "**Phía gửi** (outbox, retry nhiều ngày, cách ly endpoint chậm, chặn SSRF): xem Webhook Delivery.",
   ],
   sections: [
     {

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 590" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pod đi qua admission của API server: LimitRanger điền request và limit mặc định, rồi kiểm min, max, tỉ lệ; ResourceQuota cộng phần mới vào phần đã dùng và so với hard; vi phạm thì 403 Forbidden; qua hết thì lưu vào etcd, tăng status.used, rồi scheduler mới chọn node</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fff1e8; stroke: #ea8a4f; stroke-width: 1.2; }
+      .obj { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .mono { font-size: 11.5px; fill: #1f2937; font-family: 'JetBrains Mono', Consolas, monospace; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #c2410c; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="818" height="588" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Quota và LimitRange chỉ chạy lúc tạo object, trong admission của API server; Pod đang chạy không bị đụng tới.</text>
+
+  <!-- Người gửi -->
+  <rect class="app" x="16" y="78" width="124" height="92" rx="8"/>
+  <text class="hc" x="78" y="100">Pod spec</text>
+  <text class="sc" x="78" y="120">do ReplicaSet</text>
+  <text class="sc" x="78" y="136">controller gửi</text>
+  <text class="sc" x="78" y="156">chưa có requests</text>
+
+  <!-- API server -->
+  <rect class="grp" x="156" y="42" width="474" height="142" rx="12"/>
+  <text class="hl" x="170" y="62">kube-apiserver: admission (sau authn, authz)</text>
+  <rect class="srv" x="168" y="78" width="140" height="92" rx="8"/>
+  <text class="hc" x="238" y="100">LimitRanger</text>
+  <text class="sc" x="238" y="118">pha mutating</text>
+  <text class="sc" x="238" y="138">điền defaultRequest</text>
+  <text class="sc" x="238" y="154">và default limit</text>
+  <rect class="srv" x="324" y="78" width="140" height="92" rx="8"/>
+  <text class="hc" x="394" y="100">LimitRanger</text>
+  <text class="sc" x="394" y="118">pha validating</text>
+  <text class="sc" x="394" y="138">min, max,</text>
+  <text class="sc" x="394" y="154">tỉ lệ limit/request</text>
+  <rect class="srv" x="480" y="78" width="140" height="92" rx="8"/>
+  <text class="hc" x="550" y="100">ResourceQuota</text>
+  <text class="sc" x="550" y="118">pha validating</text>
+  <text class="sc" x="550" y="138">used + phần mới</text>
+  <text class="sc" x="550" y="154">phải ≤ hard</text>
+
+  <!-- Lưu trữ và scheduler -->
+  <rect class="box" x="654" y="78" width="150" height="92" rx="8"/>
+  <text class="hc" x="729" y="100">etcd</text>
+  <text class="sc" x="729" y="120">Pod được lưu</text>
+  <text class="sc" x="729" y="138">quota tăng</text>
+  <text class="sc" x="729" y="154">status.used</text>
+  <rect class="box" x="654" y="218" width="150" height="78" rx="8"/>
+  <text class="hc" x="729" y="240">Scheduler</text>
+  <text class="sc" x="729" y="260">chọn node theo</text>
+  <text class="sc" x="729" y="276">request đã điền</text>
+
+  <!-- Từ chối -->
+  <rect class="bad" x="324" y="218" width="296" height="78" rx="8"/>
+  <text class="hc" x="472" y="242">403 Forbidden</text>
+  <text class="sc" x="472" y="262">thông báo nêu ràng buộc bị vi phạm,</text>
+  <text class="sc" x="472" y="278">ví dụ exceeded quota: team-a</text>
+
+  <!-- Object trong namespace -->
+  <rect class="grp" x="16" y="322" width="788" height="140" rx="12"/>
+  <text class="hl" x="318" y="342">namespace team-a, do admin cluster tạo</text>
+  <rect class="obj" x="30" y="354" width="370" height="96" rx="8"/>
+  <text class="hc" x="215" y="374">LimitRange (type: Container)</text>
+  <text class="mono" x="44" y="396">defaultRequest: cpu 250m, memory 256Mi</text>
+  <text class="mono" x="44" y="414">default:        memory 512Mi</text>
+  <text class="mono" x="44" y="432">max:            cpu 2, memory 2Gi</text>
+  <rect class="obj" x="420" y="354" width="370" height="96" rx="8"/>
+  <text class="hc" x="605" y="374">ResourceQuota</text>
+  <text class="mono" x="434" y="396">requests.cpu     used 9900m / hard 10</text>
+  <text class="mono" x="434" y="414">requests.memory  used 18Gi  / hard 20Gi</text>
+  <text class="mono" x="434" y="432">pods             used 41    / hard 50</text>
+
+  <!-- Object được đọc trong admission (nét đứt) -->
+  <path class="ln dash" d="M215,354 L215,172" marker-end="url(#a)"/>
+  <path class="ln dash" d="M300,354 L300,200 L394,200 L394,172" marker-end="url(#a)"/>
+  <path class="ln dash" d="M640,354 L640,150 L622,150" marker-end="url(#a)"/>
+
+  <!-- 1 Pod spec → LimitRanger mutating -->
+  <path class="ln" d="M140,124 L166,124" marker-end="url(#a)"/>
+  <circle class="n" cx="153" cy="110" r="9"/><text class="nt" x="153" y="114">1</text>
+  <!-- 2 mutating → validating -->
+  <path class="ln" d="M308,124 L322,124" marker-end="url(#a)"/>
+  <circle class="n" cx="316" cy="108" r="9"/><text class="nt" x="316" y="112">2</text>
+  <!-- 3 validating LimitRanger → ResourceQuota, hoặc 403 -->
+  <path class="ln" d="M464,124 L478,124" marker-end="url(#a)"/>
+  <path class="lr" d="M424,170 L424,216" marker-end="url(#r)"/>
+  <circle class="n" cx="472" cy="108" r="9"/><text class="nt" x="472" y="112">3</text>
+  <!-- 4 ResourceQuota → 403 hoặc etcd -->
+  <path class="lr" d="M590,170 L590,216" marker-end="url(#r)"/>
+  <circle class="n" cx="604" cy="196" r="9"/><text class="nt" x="604" y="200">4</text>
+  <!-- 5 ResourceQuota → etcd -->
+  <path class="ln" d="M620,124 L652,124" marker-end="url(#a)"/>
+  <circle class="n" cx="637" cy="110" r="9"/><text class="nt" x="637" y="114">5</text>
+  <!-- 6 etcd → scheduler -->
+  <path class="ln" d="M729,170 L729,216" marker-end="url(#a)"/>
+  <circle class="n" cx="745" cy="194" r="9"/><text class="nt" x="745" y="198">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="478" x2="800" y2="478" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">1</text>
+  <text class="lg" x="42" y="502">Controller gửi Pod tới API server; container chưa ghi requests.</text>
+  <circle class="n" cx="28" cy="520" r="8"/><text class="nt" x="28" y="524">2</text>
+  <text class="lg" x="42" y="524">LimitRanger điền cpu 250m, memory 256Mi, limit 512Mi.</text>
+  <circle class="n" cx="28" cy="542" r="8"/><text class="nt" x="28" y="546">3</text>
+  <text class="lg" x="42" y="546">LimitRanger kiểm min, max; sai thì 403, dừng ở đây.</text>
+  <circle class="n" cx="418" cy="498" r="8"/><text class="nt" x="418" y="502">4</text>
+  <text class="lg" x="432" y="502">Quota: 9900m + 250m &gt; 10 CPU nên Pod này nhận 403.</text>
+  <circle class="n" cx="418" cy="520" r="8"/><text class="nt" x="418" y="524">5</text>
+  <text class="lg" x="432" y="524">Còn chỗ thì Pod được lưu và status.used tăng theo.</text>
+  <circle class="n" cx="418" cy="542" r="8"/><text class="nt" x="418" y="546">6</text>
+  <text class="lg" x="432" y="546">Scheduler chọn node; quota không giữ chỗ trên node nào.</text>
+  <text class="sc" x="410" y="574" style="text-anchor:middle">Nét đứt: object được đọc trong admission. Mũi tên cam: đường từ chối.</text>
+</svg>

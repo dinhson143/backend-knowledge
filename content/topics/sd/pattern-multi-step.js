@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Map", "Cùng các bước cho từng phần tử", "`map`, `starmap`, `chunks`", "`Map`"],
-        why: "Số nhánh do dữ liệu quyết định. Celery `map` gửi một message và chạy tuần tự; muốn song song thì dùng `group` hoặc `chunks` (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
+        why: "Số nhánh do dữ liệu quyết định, không viết sẵn trong định nghĩa. Cách chọn cỡ chunk, trần song song và ngưỡng lỗi: xem bài Map, Chunk & Batch lớn.",
       },
       {
         cells: ["Choice", "Rẽ nhánh theo dữ liệu", "Tự viết trong task", "`Choice`"],
@@ -71,11 +71,6 @@ BK.topic({
       t: "Mỗi bước có thể chạy **hơn một lần** khi retry, nên bước gọi ra ngoài phải idempotent (xem Idempotency).",
       why: "Worker chết sau khi gọi xong nhưng trước khi báo kết quả thì engine gửi lại bước đó.",
     },
-    {
-      t: "Fan-in tốn: Celery khuyên tránh chord khi có thể và **không để task chờ task khác**.",
-      why: "Task đứng chờ giữ một slot worker; đủ nhiều task chờ thì hết worker chạy task con, hệ thống kẹt (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",
-    },
-    "Nhánh song song lỗi: Step Functions `Parallel` coi cả state lỗi, dừng nhánh khác; header chord lỗi thì task khác vẫn chạy, callback nhận `ChordError`.",
     "Chọn công cụ: chain 2–3 bước dùng queue và task là đủ; nhiều bước, chờ lâu, có bù thì dùng workflow engine (xem Durable Execution).",
   ],
   table2Title: "Orchestration hay choreography",
@@ -93,7 +88,6 @@ BK.topic({
   },
   tips: [
     "Gặp đề có nhiều service cùng ghi: vẽ chain, đánh dấu pivot, viết bước bù cho mọi bước trước pivot.",
-    "Được hỏi vì sao không dùng 2PC: mỗi service một database, 2PC khoá tài nguyên qua mạng và cần mọi bên cùng sống.",
   ],
   cards: [
     ["Fan-out và map khác nhau ở đâu?", "Fan-out chạy các nhánh khác nhau viết sẵn. Map chạy cùng các bước cho từng phần tử, số nhánh theo dữ liệu."],

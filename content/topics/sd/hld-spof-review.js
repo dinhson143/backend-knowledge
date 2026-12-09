@@ -36,7 +36,7 @@ BK.topic({
         },
         {
           t: "**Phụ thuộc ngoài** — kê thứ không vẽ trên sơ đồ: NAT, secret store, API bên thứ ba, control plane.",
-          why: "Mỗi hộp hỏi cùng một câu: chết một mình thì FR chính có ngừng không. Có thì ghi tên hộp và một câu cách gỡ; so cái giá dự phòng với SLO trước khi gỡ.",
+          why: "Các hộp này không có trên sơ đồ nên hay bị sót, dù app cần chúng ở mọi request hoặc lúc khởi động và phục hồi.",
         },
       ],
     },

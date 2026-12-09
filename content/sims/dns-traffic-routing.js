@@ -1,0 +1,102 @@
+BK.sim({
+  id: "dns-traffic-routing",
+  title: "DNS failover: health check, TTL và cache resolver",
+  topics: ["dns-traffic-routing"],
+  scenario: "Region A (primary) trả lỗi 503; Route 53 có failover record trỏ sang Region B, nhưng có user hết lỗi sau vài phút, có user lỗi suốt nhiều giờ.",
+  context: "Thời gian failover là tổng của ba đồng hồ chạy ở ba nơi khác nhau: health checker phát hiện lỗi (chu kỳ × số lần lỗi liên tiếp), resolver giữ câu trả lời cũ tới hết **TTL** (thời gian được phép cache), và client giữ kết nối keep-alive không resolve lại. Route 53 kiểm health định kỳ chứ không kiểm lúc query tới (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html).",
+  h: 360,
+  nodes: [
+    { id: "client", x: 90, y: 170, label: "Client" },
+    { id: "resolver", x: 260, y: 300, label: "Resolver", w: 140, s: "cache trống" },
+    { id: "r53", x: 480, y: 300, label: "Route 53", w: 140, s: "trả: A (primary)" },
+    { id: "hc", x: 480, y: 40, label: "Health checkers", w: 150, s: "30s · ngưỡng 3" },
+    { id: "a", x: 700, y: 60, label: "Region A", w: 130, s: "khoẻ" },
+    { id: "b", x: 700, y: 280, label: "Region B", w: 130, s: "khoẻ · dự phòng" },
+  ],
+  variants: [
+    {
+      name: "TTL 1 ngày + keep-alive",
+      steps: [
+        {
+          note: "Client resolve tên miền, Route 53 trả **IP Region A**; resolver cache với **TTL 86.400s** (1 ngày), client mở kết nối keep-alive tới A.",
+          msgs: [["client", "resolver", "api.example.com?"], ["resolver", "r53", "query"], ["r53", "resolver", "A · TTL 86400", "ok"], ["resolver", "client", "IP Region A", "ok"], ["client", "a", "mở keep-alive", "ok"]],
+          set: { resolver: "A · còn 24h", client: "kết nối mở tới A" },
+          detail: "TTL là số giây resolver được giữ câu trả lời mà không hỏi lại Route 53. 1 giờ tới 1 ngày là mức AWS gợi ý cho record **ít khi đổi** như NS hay MX, không phải cho record cần failover (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html).",
+        },
+        {
+          note: "App ở Region A hỏng: load balancer vẫn nhận kết nối nhưng mọi request trả **503**.",
+          msgs: [["client", "a", "GET /orders"], ["a", "client", "503", "err"]],
+          set: { a: "503 · vẫn nhận TCP", client: "lỗi 503" },
+          bad: ["a", "client"],
+          detail: "Kết nối TCP vẫn sống nên client không có lý do mở kết nối mới. Với HTTP, tên miền chỉ được resolve khi mở kết nối, nên chừng nào kết nối keep-alive còn mở thì đổi DNS cũng không ảnh hưởng tới nó.",
+        },
+        {
+          note: "Health checker gặp **3 lần lỗi liên tiếp**, cách nhau 30 giây: sau khoảng **90 giây** A bị đánh dấu unhealthy.",
+          msgs: [{ par: [["hc", "a", "GET /health"], ["a", "hc", "503", "err"]] }, ["hc", "r53", "A unhealthy", "warn"]],
+          set: { hc: "A lỗi 3/3", r53: "trả: B (secondary)" },
+          detail: "`RequestInterval` mặc định 30 giây (chỉ chọn 10 hoặc 30), `FailureThreshold` mặc định 3, nhận từ 1 tới 10 (https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html). HTTP check chỉ đạt khi nối TCP trong 4 giây và nhận 2xx/3xx trong 2 giây; Route 53 coi endpoint khoẻ khi hơn 18% checker báo khoẻ (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html).",
+        },
+        {
+          note: "Route 53 đã trả **B** cho query mới, nhưng resolver **không hỏi lại**: cache A còn gần 24 giờ.",
+          set: { resolver: "A · còn ~23h58m" },
+          bad: ["resolver"],
+          detail: "Route 53 chỉ đổi câu trả lời cho query tới nó. Resolver đang có câu trả lời còn hạn thì trả từ cache, nên phía Route 53 đã failover xong mà người dùng sau resolver này không hề thấy.",
+        },
+        {
+          note: "Client đóng kết nối, mở kết nối mới; resolver trả **A từ cache**, request lại 503.",
+          msgs: [["client", "resolver", "api.example.com?"], ["resolver", "client", "IP Region A (cache)", "warn"], ["client", "a", "GET /orders"], ["a", "client", "503", "err"]],
+          set: { client: "vẫn 503 · tới A" },
+          bad: ["client", "resolver"],
+          detail: "Mở kết nối mới không giúp gì khi resolver còn giữ câu trả lời cũ. Client chỉ sang B khi cache hết hạn, tức có thể tới gần một ngày sau sự cố.",
+          lesson: "Thời gian failover qua DNS ≈ chu kỳ check × ngưỡng lỗi + TTL, cộng thời gian kết nối keep-alive còn sống; TTL 1 ngày biến 90 giây phát hiện thành nhiều giờ lỗi.",
+        },
+      ],
+    },
+    {
+      name: "TTL 60s + client mở lại kết nối",
+      steps: [
+        {
+          note: "Route 53 trả **IP Region A** với **TTL 60s**; client mở kết nối keep-alive tới A.",
+          msgs: [["client", "resolver", "api.example.com?"], ["resolver", "r53", "query"], ["r53", "resolver", "A · TTL 60", "ok"], ["resolver", "client", "IP Region A", "ok"], ["client", "a", "mở keep-alive", "ok"]],
+          set: { resolver: "A · còn 60s", client: "kết nối mở tới A" },
+          detail: "Với record cần failover nhanh, nhất là record có health check, 60 hoặc 120 giây là lựa chọn phổ biến. Đổi lại, resolver hỏi Route 53 thường xuyên hơn (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html).",
+        },
+        {
+          note: "Region A trả **503**; client gặp lỗi thì **đóng kết nối** thay vì dùng lại nó.",
+          msgs: [["client", "a", "GET /orders"], ["a", "client", "503", "err"]],
+          set: { a: "503 · vẫn nhận TCP", client: "lỗi · đóng kết nối" },
+          bad: ["a"],
+          detail: "Đóng kết nối khi gặp lỗi (hoặc giới hạn tuổi kết nối) buộc lần gọi sau phải resolve lại. Nếu không, kết nối keep-alive giữ client ở A dù DNS đã đổi.",
+        },
+        {
+          note: "Sau **3 lần lỗi × 30 giây**, A unhealthy; Route 53 trả **B** cho query mới.",
+          msgs: [{ par: [["hc", "a", "GET /health"], ["a", "hc", "503", "err"]] }, ["hc", "r53", "A unhealthy", "warn"]],
+          set: { hc: "A lỗi 3/3", r53: "trả: B (secondary)" },
+          detail: "Primary hỏng còn secondary khoẻ thì Route 53 trả secondary. Nếu cả hai cùng unhealthy, Route 53 trả primary; nếu secondary không gắn health check thì luôn được coi là khoẻ (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html).",
+        },
+        {
+          note: "Cache A **hết hạn** sau tối đa 60s; resolver hỏi lại và nhận **B**.",
+          msgs: [["client", "resolver", "api.example.com?"], ["resolver", "r53", "query"], ["r53", "resolver", "B · TTL 60", "ok"], ["resolver", "client", "IP Region B", "ok"]],
+          set: { resolver: "B · còn 60s" },
+          good: ["resolver"],
+          detail: "Ước tính tệ nhất với mặc định: 30s × 3 = 90s phát hiện, cộng 60s TTL, khoảng 2,5 phút. Đây là phép cộng các tham số, không phải con số AWS công bố.",
+        },
+        {
+          note: "Client mở kết nối mới tới **Region B**, request thành công.",
+          msgs: [["client", "b", "GET /orders"], ["b", "client", "200 OK", "ok"]],
+          set: { client: "200 · tới B", b: "đang phục vụ" },
+          good: ["client", "b"],
+          detail: "Không ai phải sửa record lúc sự cố: health check và routing chạy trên data plane, nơi AWS khuyên dựa vào khi failover thay vì gọi control plane (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html).",
+        },
+        {
+          note: "Region A hồi phục; cần **3 lần đạt liên tiếp** thì A mới healthy lại và được trả về.",
+          msgs: [{ par: [["hc", "a", "GET /health"], ["a", "hc", "200", "ok"]] }, ["hc", "r53", "A healthy", "ok"]],
+          set: { a: "khoẻ lại", hc: "A đạt 3/3", r53: "trả: A (primary)" },
+          good: ["a"],
+          detail: "`FailureThreshold` áp cho cả hai chiều: số lần liên tiếp phải đạt hoặc lỗi để đổi trạng thái (https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html). Nhờ vậy một lần đạt lẻ không kéo traffic về region còn chập chờn.",
+          lesson: "Failover qua DNS nhanh khi cả ba đồng hồ đều ngắn: chu kỳ check × ngưỡng lỗi, TTL 60–120s cho record failover, và client mở lại kết nối khi gặp lỗi để buộc resolve lại.",
+        },
+      ],
+    },
+  ],
+});

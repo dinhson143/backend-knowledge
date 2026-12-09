@@ -1,0 +1,108 @@
+BK.sim({
+  id: "py-contextvars",
+  title: "Request id: biến global bị ghi đè vs ContextVar theo Task",
+  topics: ["py-contextvars"],
+  scenario: "Hai request A và B chạy xen kẽ trên cùng một event loop; xem giá trị user hoặc request id mà A đọc được sau khi `await` xong.",
+  context: "Event loop asyncio chạy mọi Task trên **một thread**: Task nhường quyền ở mỗi `await`, loop chạy Task khác rồi quay lại. Vì vậy biến global và cả `threading.local` đều dùng chung cho mọi request (https://peps.python.org/pep-0567/).",
+  h: 310,
+  variants: [
+    {
+      name: "Biến global current_user",
+      nodes: [
+        { id: "A", x: 110, y: 80, label: "Task A (request A)", w: 160 },
+        { id: "B", x: 110, y: 240, label: "Task B (request B)", w: 160 },
+        { id: "g", x: 400, y: 240, label: "current_user (global)", w: 170, s: "None" },
+        { id: "db", x: 690, y: 80, label: "Database" },
+        { id: "loop", x: 690, y: 240, label: "Event loop (1 thread)", w: 170 },
+      ],
+      steps: [
+        {
+          note: "Task A gán `current_user = \"alice\"` rồi `await` truy vấn DB.",
+          msgs: [["A", "g", "current_user = alice"], ["A", "db", "await query()"]],
+          set: { g: "alice", A: "đang await DB", db: "xử lý query của A" },
+          detail: "`await` làm Task A tạm dừng và trả quyền cho event loop. Biến global vẫn giữ `alice`, nhưng không có gì gắn giá trị đó với riêng request A.",
+        },
+        {
+          note: "Loop chạy Task B; B gán `current_user = \"bob\"` rồi cũng `await` DB.",
+          msgs: [["B", "g", "current_user = bob", "warn"], ["B", "db", "await query()"]],
+          set: { g: "bob (ghi đè alice)", B: "đang await DB", loop: "A, B cùng thread" },
+          bad: ["g"],
+          detail: "A và B chạy trên cùng một thread nên cùng thấy một biến global. Lệnh gán của B ghi đè giá trị A đã đặt trong lúc A còn đang chờ.",
+        },
+        {
+          note: "DB trả kết quả cho A; loop chạy tiếp A từ chỗ `await`.",
+          msgs: [["db", "A", "rows của alice", "ok"], ["loop", "A", "chạy tiếp Task A"]],
+          set: { A: "chạy tiếp sau await", db: "xong query của A" },
+          detail: "Coroutine của A tiếp tục đúng dòng sau `await`. Mọi biến cục bộ của A còn nguyên, nhưng `current_user` đã bị B đổi.",
+        },
+        {
+          note: "A đọc `current_user` để ghi log và kiểm quyền, nhận **bob** thay vì alice.",
+          msgs: [["A", "g", "đọc current_user"], ["g", "A", "bob", "err"]],
+          set: { A: "log user=bob (sai)" },
+          bad: ["A"],
+          detail: "Log của request A ghi nhầm user, và bước kiểm quyền chạy với quyền của bob. Lỗi chỉ xuất hiện khi hai request xen kẽ đúng thứ tự này, nên test tuần tự không bắt được.",
+        },
+        {
+          note: "Đổi sang `threading.local` cũng không cứu được, vì A và B chung một thread.",
+          set: { g: "thread-local: vẫn chung", loop: "1 thread, nhiều Task" },
+          bad: ["g"],
+          detail: "Thread-local tách giá trị theo OS thread, còn ở đây mọi Task chạy trên cùng một thread. PEP 567 nêu đúng lý do này: thread-local không đủ cho các Task chạy đồng thời trên cùng một thread (https://peps.python.org/pep-0567/).",
+          lesson: "Trong asyncio, biến global và thread-local đều dùng chung cho mọi request, nên request khác có thể ghi đè giá trị trong lúc Task đang `await`.",
+        },
+      ],
+    },
+    {
+      name: "ContextVar theo từng Task",
+      nodes: [
+        { id: "A", x: 110, y: 80, label: "Task A (request A)", w: 160 },
+        { id: "B", x: 110, y: 240, label: "Task B (request B)", w: 160 },
+        { id: "ctxA", x: 400, y: 80, label: "Context của A", w: 160, s: "rid chưa set" },
+        { id: "ctxB", x: 400, y: 240, label: "Context của B", w: 160, s: "rid chưa set" },
+        { id: "child", x: 690, y: 80, label: "Task con của A", w: 150 },
+        { id: "loop", x: 690, y: 240, label: "Event loop (1 thread)", w: 170 },
+      ],
+      steps: [
+        {
+          note: "Middleware của A gọi `token = request_id.set(\"a1\")` rồi `await` DB.",
+          msgs: [["A", "ctxA", "request_id.set(a1)"]],
+          set: { ctxA: "rid=a1", A: "giữ token, await DB" },
+          detail: "Mỗi Task chạy trong **context** riêng, tức một bảng giá trị của các `ContextVar`. Khi tạo Task mà không truyền `context`, Task copy context hiện tại rồi chạy coroutine trong bản copy đó (https://docs.python.org/3/library/asyncio-task.html#asyncio.Task).",
+        },
+        {
+          note: "Loop chạy Task B; middleware của B gọi `request_id.set(\"b7\")`.",
+          msgs: [["B", "ctxB", "request_id.set(b7)"]],
+          set: { ctxB: "rid=b7", B: "await DB", loop: "A, B cùng thread" },
+          good: ["ctxA"],
+          detail: "`set` chỉ đổi context hiện tại, tức context của B. Context của A vẫn giữ `a1` dù hai Task chạy chung thread.",
+        },
+        {
+          note: "A chạy tiếp sau `await`, `request_id.get()` trả **a1**.",
+          msgs: [["loop", "A", "chạy tiếp Task A"], ["A", "ctxA", "request_id.get()"], ["ctxA", "A", "a1", "ok"]],
+          set: { A: "log rid=a1 (đúng)" },
+          good: ["A"],
+          detail: "`await` không tạo Task mới nên không copy context: coroutine chạy tiếp trong đúng context của A. Giá trị B đặt nằm ở context khác nên A không thấy.",
+        },
+        {
+          note: "A gọi `create_task(child())`; Task con nhận **bản copy** context của A.",
+          msgs: [["A", "ctxA", "create_task(child())"], ["ctxA", "child", "bản copy: rid=a1"]],
+          set: { child: "bản copy: rid=a1" },
+          detail: "Bản copy được chụp đúng lúc tạo Task, nên Task con đọc được `a1`. Thay đổi sau đó ở context của A cũng không chảy sang Task con (https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task).",
+        },
+        {
+          note: "Task con gọi `request_id.set(\"a1-sub\")`; context của A vẫn là **a1**.",
+          set: { child: "bản copy: rid=a1-sub", ctxA: "rid=a1 (không đổi)" },
+          good: ["ctxA"],
+          detail: "`set` trong Task con chỉ đổi bản copy của nó, không chảy ngược về cha. Muốn đưa dữ liệu từ Task con về cha thì dùng giá trị `return`, không dùng `ContextVar`.",
+        },
+        {
+          note: "Request A xong; `finally` gọi `request_id.reset(token)`.",
+          msgs: [["A", "ctxA", "reset(token)"]],
+          set: { ctxA: "rid chưa set", A: "trả response" },
+          good: ["A"],
+          detail: "`reset` trả biến về giá trị trước lần `set` tạo ra token; nếu trước đó chưa set thì `get()` lại ném `LookupError`. Token chỉ dùng được một lần, và từ Python 3.14 có thể viết `with request_id.set(rid):` (https://docs.python.org/3/library/contextvars.html).",
+          lesson: "Mỗi Task chạy trong bản copy context chụp lúc tạo: `await` không copy, Task con không làm đổi giá trị của cha, nên hai request chung thread vẫn không lẫn request id.",
+        },
+      ],
+    },
+  ],
+});

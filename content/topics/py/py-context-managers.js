@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Thân khối chạy** — lỗi ném trong khối không ra ngoài ngay mà được chuyển cho `__exit__`.",
-          why: "`with` thay cho try/finally (https://peps.python.org/pep-0343/). Với `@contextmanager`, lỗi trong khối được ném lại tại chỗ `yield`, nên `yield` phải nằm trong `try` (https://docs.python.org/3/library/contextlib.html).",
+          why: "Với `@contextmanager`, lỗi trong khối được ném lại tại chỗ `yield`, nên `yield` phải nằm trong `try` (https://docs.python.org/3/library/contextlib.html).",
         },
         {
           t: "**Luôn gọi `__exit__`** — không lỗi thì nhận ba `None` rồi `COMMIT`; có lỗi thì nhận loại lỗi, object lỗi, traceback rồi `ROLLBACK`.",
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Truthy nuốt lỗi, falsy ném tiếp** — `__exit__` trả truthy thì lỗi bị nuốt; falsy thì lỗi ném tiếp ra ngoài `with`.",
-          why: "`__exit__` trả falsy thì exception được ném lại (https://docs.python.org/3/reference/compound_stmts.html). Một `return True` vô ý làm mất mọi lỗi; muốn bỏ qua có chủ đích thì dùng `contextlib.suppress(FileNotFoundError)`, ghi rõ loại lỗi (https://docs.python.org/3/library/contextlib.html).",
+          why: "Một `return True` vô ý làm mất mọi lỗi; muốn bỏ qua có chủ đích thì dùng `contextlib.suppress(FileNotFoundError)`, ghi rõ loại lỗi (https://docs.python.org/3/library/contextlib.html).",
         },
       ],
     },

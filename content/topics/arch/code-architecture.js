@@ -45,7 +45,7 @@ BK.topic({
           "Ranh giới vòng trong dễ mơ hồ",
           "Domain phức tạp, enterprise sống lâu",
         ],
-        why: "Domain Model → Domain Services → Application Services, ngoài cùng là Infrastructure, UI, Tests. Cùng ý Hexagonal nhưng chia lõi nhiều vòng, cần quy ước rõ.",
+        why: "Cùng ý với Hexagonal, nhưng lõi được chia thành nhiều vòng: Domain Model, Domain Services, Application Services; vòng ngoài cùng là Infrastructure, UI, Tests. Nếu team không thống nhất quy ước, khó biết một luật nghiệp vụ nên đặt ở vòng nào.",
       },
       {
         cells: [
@@ -55,7 +55,7 @@ BK.topic({
           "Nhiều boilerplate, dễ over-engineer",
           "Nghiệp vụ dày, đội lớn",
         ],
-        why: "Entities → Use Cases → Interface Adapters → Frameworks & Drivers. Dữ liệu qua ranh giới phải là DTO, nên use case không thấy object framework nhưng cần mapper.",
+        why: "Bốn vòng từ trong ra: Entities, Use Cases, Interface Adapters, Frameworks & Drivers. Dữ liệu qua mỗi ranh giới phải đổi thành DTO để use case không thấy object của framework, nên phải viết nhiều mapper.",
       },
       {
         cells: [

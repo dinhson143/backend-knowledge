@@ -21,7 +21,7 @@ BK.topic({
     rows: [
       {
         cells: ["Reference counting", "Mỗi lần thêm/bớt tham chiếu", "Mọi object không nằm trong vòng", "Vòng (`a.peer = b; b.peer = a`)"],
-        why: "`del x` chỉ giảm refcount; `__del__` chạy khi về 0 (https://docs.python.org/3/reference/datamodel.html). Implementation khác xử lý khác, nên đừng dựa vào việc object bị giải phóng ngay mà phải đóng file tường minh.",
+        why: "`del x` chỉ giảm refcount; `__del__` chạy khi về 0 (https://docs.python.org/3/reference/datamodel.html). Implementation khác CPython có thể giải phóng object muộn hơn, nên vẫn đóng file tường minh bằng `with`, đừng dựa vào lúc object bị giải phóng.",
       },
       {
         cells: ["Cyclic GC (`gc`)", "Cấp phát ròng vượt `threshold0`, hoặc `gc.collect()`", "Vòng không ai trỏ, kể cả có `__del__`", "Object còn với tới: cache toàn cục"],

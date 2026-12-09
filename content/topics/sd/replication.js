@@ -59,6 +59,42 @@ BK.topic({
       },
     },
     {
+      title: "Leader gửi gì cho follower: ba định dạng log",
+      intro: "Cùng là single-leader, log replication có thể chứa câu lệnh, byte trên đĩa hoặc thay đổi theo dòng.",
+      table: {
+        head: ["Định dạng", "Log chứa gì", "Được gì", "Mất gì"],
+        rows: [
+          {
+            cells: [
+              "Statement-based",
+              "Câu SQL leader đã chạy; follower chạy lại câu đó.",
+              "Log nhỏ: một câu có thể sửa hàng nghìn dòng.",
+              "Câu không tất định cho kết quả khác nhau trên mỗi replica.",
+            ],
+            why: "Không tất định nghĩa là kết quả phụ thuộc lúc chạy hay máy chạy: `RAND()`, `UUID()`, hoặc `UPDATE … LIMIT` không có thứ tự dòng rõ ràng. MySQL gắn cờ \"unsafe\" cho các câu này; ở chế độ `MIXED` nó tự ghi chúng theo dòng, còn mặc định hiện nay là row-based (https://dev.mysql.com/doc/refman/8.4/en/replication-rbr-safe-unsafe.html, https://dev.mysql.com/doc/refman/8.4/en/replication-formats.html).",
+          },
+          {
+            cells: [
+              "WAL vật lý (physical)",
+              "Chính WAL dùng để chống crash: byte nào đổi ở block nào.",
+              "Follower chỉ áp byte, không chạy lại SQL nên nhanh và tất định.",
+              "Gắn chặt định dạng lưu trữ nên khó chạy hai phiên bản khác nhau.",
+            ],
+            why: "PostgreSQL streaming replication là kiểu này: nó sao chép theo địa chỉ block và từng byte. Follower phải hiểu đúng định dạng trên đĩa của leader, nên muốn nhân bản giữa hai major version khác nhau thì PostgreSQL chỉ ra logical replication (https://www.postgresql.org/docs/current/logical-replication.html).",
+          },
+          {
+            cells: [
+              "Logical (row-based)",
+              "Mỗi dòng bị thêm, sửa, xoá kèm giá trị mới và khoá định danh dòng.",
+              "Tách khỏi storage engine nên chạy được giữa các phiên bản.",
+              "Ghi nhiều dòng thì log lớn, tốn băng thông hơn statement.",
+            ],
+            why: "Dòng được nhận diện bằng replica identity, thường là primary key. PostgreSQL logical replication liệt kê việc nhân bản giữa hai major version hoặc hai hệ điều hành là mục đích chính (https://www.postgresql.org/docs/current/logical-replication.html). Log dạng dòng cũng dễ cho hệ thống ngoài đọc, nên nó là nền của change data capture (CDC).",
+          },
+        ],
+      },
+    },
+    {
       title: "Đồng bộ hay bất đồng bộ trong PostgreSQL",
       points: [
         {
@@ -85,6 +121,10 @@ BK.topic({
         {
           t: "**Monotonic reads bị vi phạm** — hai lần đọc liên tiếp, lần sau thấy bản cũ hơn lần trước.",
           why: "Hai lần đọc rơi vào hai replica trễ khác nhau làm dữ liệu \"quay ngược\". Monotonic reads đòi đọc sau không được thấy trạng thái cũ hơn đọc trước (https://jepsen.io/consistency/models/monotonic-reads).",
+        },
+        {
+          t: "**Consistent prefix bị vi phạm** — người đọc thấy câu trả lời trước câu hỏi mà nó trả lời.",
+          why: "Consistent prefix đòi người đọc thấy một đoạn đầu liên tục của chuỗi ghi theo đúng thứ tự (https://www.microsoft.com/en-us/research/publication/replicated-data-consistency-explained-through-baseball/). Lỗi hay gặp khi câu hỏi và câu trả lời nằm ở hai partition, mỗi partition sao chép độc lập và trễ khác nhau. Cách chữa là ghi các bản ghi có quan hệ nhân quả vào cùng một partition, vì trong một partition log được áp đúng thứ tự.",
         },
         {
           t: "**Chữa read-your-writes đơn giản** — đọc từ leader trong vài giây sau khi user ghi.",
@@ -138,7 +178,7 @@ BK.topic({
         },
         {
           t: "**Chuyển client sang leader mới** — đổi địa chỉ ghi để client gửi ghi tới leader mới.",
-          why: "Nếu leader cũ chưa chết hẳn mà vẫn nhận ghi từ client cũ thì có hai leader cùng lúc (split brain).",
+          why: "Nếu leader cũ chưa chết hẳn mà client cũ vẫn ghi vào nó, hệ thống có hai leader cùng lúc (split brain). Cách chặn tình huống này nằm ở mục ngay sau.",
         },
       ],
     },
@@ -160,11 +200,34 @@ BK.topic({
       ],
     },
     {
+      title: "Failover tự động với Patroni",
+      intro: "Patroni là công cụ ngoài làm failover cho PostgreSQL. Quyền làm primary là một leader key có TTL trong DCS.",
+      flow: true,
+      points: [
+        {
+          t: "**Primary gia hạn leader key** — mỗi vòng lặp, primary cập nhật leader key trong DCS để giữ quyền ghi.",
+          why: "DCS (distributed configuration store) là kho cấu hình dùng đồng thuận như etcd, Consul, ZooKeeper hoặc Kubernetes, chạy 3 hoặc 5 node để tự chịu lỗi. Mặc định vòng lặp chạy mỗi 10 giây (`loop_wait`) và key sống 30 giây (`ttl`) (https://patroni.readthedocs.io/en/latest/dynamic_configuration.html).",
+        },
+        {
+          t: "**Gia hạn lỗi thì tự demote** — primary mất kết nối DCS tự chuyển Postgres về read-only trước khi key hết hạn.",
+          why: "Patroni chỉ cho node chạy Postgres làm primary khi nó cập nhật được leader key. Hạ cấp trước lúc key hết hạn bảo đảm leader cũ ngừng ghi trước khi ai đó nhận key, nên không có hai primary (https://patroni.readthedocs.io/en/latest/dcs_failsafe_mode.html). Lỗi DCS ngắn hơn `retry_timeout` không gây demote.",
+        },
+        {
+          t: "**Key hết hạn sau `ttl`** — các replica khoẻ tranh nhau giành leader key trong DCS.",
+          why: "DCS chỉ cho một node tạo key thành công, nên đồng thuận của DCS thay cho việc các node Postgres tự bầu nhau. Replica trễ quá `maximum_lag_on_failover` byte bị loại để failover không làm mất quá nhiều commit (https://github.com/patroni/patroni/blob/master/docs/README.rst).",
+        },
+        {
+          t: "**Node giành được key promote** — replica đó thành primary, các replica còn lại chuyển sang replicate từ nó.",
+          why: "Patroni yêu cầu giữ `loop_wait + 2 * retry_timeout <= ttl` để primary kịp tự demote trước khi key hết hạn.",
+        },
+      ],
+    },
+    {
       title: "Quorum khi không có leader",
       points: [
         {
           t: "**Quorum R + W > N** — mỗi key có N bản sao; ghi cần W node xác nhận, đọc hỏi R node.",
-          why: "R + W > N nghĩa là tập node đọc và tập node ghi luôn giao nhau ít nhất một node, nên lần đọc chạm ít nhất một bản có ghi mới nhất. Áp dụng cho kiểu leaderless.",
+          why: "R + W > N nghĩa là tập node đọc và tập node ghi luôn giao nhau ít nhất một node, nên lần đọc chạm ít nhất một bản có ghi mới nhất.",
         },
         {
           t: "**Sloppy quorum** — Dynamo ghi vào N node khoẻ đầu tiên, không nhất thiết N node \"đúng\".",
@@ -198,7 +261,7 @@ BK.topic({
       points: [
         {
           t: "**Thay đổi sai cũng được replicate** — lệnh `DELETE` nhầm hay migration hỏng đến mọi bản sao trong vài trăm mili giây.",
-          why: "Replication sao chép **mọi** thay đổi, kể cả thay đổi sai, nên nó bảo vệ khỏi hỏng máy chứ không khỏi hỏng dữ liệu. Muốn quay về trạng thái trước sự cố cần backup kèm WAL archive (point-in-time recovery).",
+          why: "Replication bảo vệ khỏi hỏng máy chứ không khỏi hỏng dữ liệu. Muốn quay về trạng thái trước sự cố cần backup kèm WAL archive (point-in-time recovery).",
         },
       ],
     },

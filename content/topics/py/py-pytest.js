@@ -52,7 +52,6 @@ BK.topic({
         },
         {
           t: "**Setup db cho từng test** — `db` mở connection, `begin()`, rồi `yield conn` cho test.",
-          why: "Scope `function` tạo bản mới cho mỗi test, nên kết quả không phụ thuộc thứ tự chạy (https://docs.pytest.org/en/stable/how-to/fixtures.html).",
         },
         {
           t: "**Teardown sau test** — phần sau `yield` của `db` chạy: `rollback()` rồi `close()`.",
@@ -209,7 +208,6 @@ BK.topic({
       t: "Câu \"test `datetime.now()`\": tốt nhất truyền đồng hồ vào; không thì patch `report.datetime`, không patch `datetime.datetime.now`.",
       why: "`patch(\"datetime.datetime.now\")` ném `TypeError: cannot set 'now' attribute of immutable type 'datetime.datetime'` (CPython 3.14).",
     },
-    "Câu \"scope `session` khi nào\": thứ rất đắt và chỉ đọc; rủi ro test dính nhau, bù bằng rollback từng test.",
   ],
   cards: [
     ["`service.py` viết `from requests import get`. Patch `requests.get` thì sao?", "Không tác dụng: `service` giữ tên `get` riêng trỏ tới hàm thật. Phải patch `service.get`."],

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Hai cách join trong batch. Sort-merge join: rút khoá user_id ở cả bảng click và bảng user, shuffle cả hai theo hash(user_id), sắp trong từng partition rồi ghép. Broadcast join: gửi bảng country nhỏ tới mọi executor, mỗi executor tra hash table tại chỗ nên bảng click không phải dời qua mạng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f8a6b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hot { fill: #fff1e6; stroke: #ea7a2f; stroke-width: 1.4; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 13px; font-weight: 700; fill: #334155; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.3; fill: none; }
+      .lh { stroke: #c2410c; stroke-width: 1.8; fill: none; }
+      .lb { stroke: #0f8a6b; stroke-width: 1.8; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ghép click với thông tin người dùng: hai bảng lớn thì shuffle cả hai, một bảng nhỏ thì broadcast.</text>
+
+  <!-- ── Phần A: sort-merge join ── -->
+  <rect class="grp" x="14" y="40" width="732" height="230" rx="10"/>
+  <text class="hl" x="28" y="62">A. Sort-merge join: click (3 TB) JOIN user (200 GB)</text>
+
+  <rect class="app" x="28" y="80" width="140" height="46" rx="8"/>
+  <text class="hc" x="98" y="100">Click phần 1</text>
+  <text class="sc" x="98" y="116">u7, u4, u7</text>
+  <rect class="app" x="28" y="140" width="140" height="46" rx="8"/>
+  <text class="hc" x="98" y="160">Click phần 2</text>
+  <text class="sc" x="98" y="176">u3, u4</text>
+  <rect class="box" x="28" y="200" width="140" height="46" rx="8"/>
+  <text class="hc" x="98" y="220">User (snapshot)</text>
+  <text class="sc" x="98" y="236">u3, u4, u7</text>
+
+  <!-- 1: rút khoá -->
+  <rect class="box" x="200" y="80" width="110" height="166" rx="8"/>
+  <text class="hc" x="255" y="150">Rút khoá</text>
+  <text class="sc" x="255" y="168">(user_id, dòng)</text>
+  <line class="ln" x1="168" y1="103" x2="198" y2="103" marker-end="url(#a)"/>
+  <line class="ln" x1="168" y1="163" x2="198" y2="163" marker-end="url(#a)"/>
+  <line class="ln" x1="168" y1="223" x2="198" y2="223" marker-end="url(#a)"/>
+  <circle class="n" cx="255" cy="104" r="10"/><text class="nt" x="255" y="108">1</text>
+
+  <!-- 2: shuffle -->
+  <path class="lh" d="M310,110 C360,110 370,112 418,112" marker-end="url(#h)"/>
+  <path class="lh" d="M310,150 C360,150 370,200 418,200" marker-end="url(#h)"/>
+  <path class="lh" d="M310,190 C360,190 370,124 418,124" marker-end="url(#h)"/>
+  <path class="lh" d="M310,230 C360,230 370,212 418,212" marker-end="url(#h)"/>
+  <circle class="n" cx="364" cy="88" r="10"/><text class="nt" x="364" y="92">2</text>
+  <text class="sc" x="364" y="258">hash(user_id) % 2</text>
+
+  <!-- 3: sort trong partition -->
+  <rect class="srv" x="420" y="80" width="170" height="76" rx="8"/>
+  <text class="hc" x="505" y="102">Partition 0</text>
+  <text class="sc" x="505" y="120">user u4 | click u4, u4</text>
+  <text class="sc" x="505" y="138">đã sắp theo user_id</text>
+  <rect class="srv" x="420" y="170" width="170" height="76" rx="8"/>
+  <text class="hc" x="505" y="192">Partition 1</text>
+  <text class="sc" x="505" y="210">user u3, u7 | click u3, u7, u7</text>
+  <text class="sc" x="505" y="228">đã sắp theo user_id</text>
+  <circle class="n" cx="420" cy="80" r="10"/><text class="nt" x="420" y="84">3</text>
+
+  <!-- 4: ghép -->
+  <rect class="box" x="626" y="80" width="108" height="166" rx="8"/>
+  <text class="hc" x="680" y="146">Kết quả</text>
+  <text class="sc" x="680" y="164">click + tuổi</text>
+  <text class="sc" x="680" y="180">theo user_id</text>
+  <line class="ln" x1="590" y1="118" x2="624" y2="118" marker-end="url(#a)"/>
+  <line class="ln" x1="590" y1="208" x2="624" y2="208" marker-end="url(#a)"/>
+  <circle class="n" cx="607" cy="163" r="10"/><text class="nt" x="607" y="167">4</text>
+
+  <!-- ── Phần B: broadcast join ── -->
+  <rect class="grp" x="14" y="284" width="732" height="166" rx="10"/>
+  <text class="hl" x="28" y="306">B. Broadcast join: click (3 TB) JOIN country (vài nghìn dòng)</text>
+
+  <rect class="hot" x="28" y="340" width="150" height="56" rx="8"/>
+  <text class="hc" x="103" y="364">Country (nhỏ)</text>
+  <text class="sc" x="103" y="382">vừa memory</text>
+
+  <rect class="app" x="330" y="322" width="250" height="50" rx="8"/>
+  <text class="hc" x="455" y="342">Executor 1: click phần 1</text>
+  <text class="sc" x="455" y="360">+ hash table country</text>
+  <rect class="app" x="330" y="388" width="250" height="50" rx="8"/>
+  <text class="hc" x="455" y="408">Executor 2: click phần 2</text>
+  <text class="sc" x="455" y="426">+ hash table country</text>
+
+  <path class="lb" d="M178,360 C250,360 260,347 328,347" marker-end="url(#g)"/>
+  <path class="lb" d="M178,376 C250,376 260,413 328,413" marker-end="url(#g)"/>
+  <circle class="n" cx="254" cy="368" r="10"/><text class="nt" x="254" y="372">5</text>
+
+  <rect class="box" x="626" y="340" width="108" height="56" rx="8"/>
+  <text class="hc" x="680" y="364">Kết quả</text>
+  <text class="sc" x="680" y="382">click + tên nước</text>
+  <line class="ln" x1="580" y1="347" x2="624" y2="360" marker-end="url(#a)"/>
+  <line class="ln" x1="580" y1="413" x2="624" y2="380" marker-end="url(#a)"/>
+  <circle class="n" cx="603" cy="370" r="10"/><text class="nt" x="603" y="374">6</text>
+
+  <!-- ── Chú giải ── -->
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">1</text>
+  <text class="lg" x="42" y="478">Rút user_id ở cả hai bảng làm khoá join.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">2</text>
+  <text class="lg" x="42" y="502">Shuffle: mọi dòng cùng user_id về một partition.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">3</text>
+  <text class="lg" x="42" y="526">Sắp mỗi bên trong partition theo user_id.</text>
+  <circle class="n" cx="28" cy="546" r="8"/><text class="nt" x="28" y="550">4</text>
+  <text class="lg" x="42" y="550">Quét song song hai danh sách, xuất cặp khớp.</text>
+
+  <circle class="n" cx="400" cy="474" r="8"/><text class="nt" x="400" y="478">5</text>
+  <text class="lg" x="414" y="478">Gửi bản sao bảng nhỏ tới mọi executor.</text>
+  <circle class="n" cx="400" cy="498" r="8"/><text class="nt" x="400" y="502">6</text>
+  <text class="lg" x="414" y="502">Tra hash table tại chỗ: bảng lớn không dời.</text>
+  <line class="lh" x1="392" y1="522" x2="420" y2="522"/>
+  <text class="lg" x="428" y="526">Dữ liệu đi qua mạng khi shuffle (đắt).</text>
+  <line class="lb" x1="392" y1="546" x2="420" y2="546"/>
+  <text class="lg" x="428" y="550">Broadcast: chỉ bảng nhỏ đi qua mạng.</text>
+</svg>

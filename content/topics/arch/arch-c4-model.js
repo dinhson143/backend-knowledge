@@ -104,7 +104,7 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "Phỏng vấn system design: vẽ HLD như container diagram, ghi protocol trên mỗi mũi tên.", why: "Replica và load balancer thuộc deployment diagram; nhắc chúng khi bàn scale hoặc failover, không nhồi vào sơ đồ đầu." },
+    { t: "Phỏng vấn system design: vẽ HLD như container diagram và ghi protocol trên mỗi mũi tên.", why: "Replica và load balancer thuộc deployment diagram. Để dành chúng tới lúc bàn scale hoặc failover, đừng nhồi vào sơ đồ đầu tiên." },
     {
       t: "Chọn công cụ lưu sơ đồ dạng text trong git cạnh source để review được trong PR.",
       why: "Trang tooling của C4 đặt câu hỏi chọn công cụ: dữ liệu có nằm trong git cạnh source không, có diff dễ trong pull request không (https://c4model.com/tooling).",

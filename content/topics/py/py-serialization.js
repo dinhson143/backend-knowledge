@@ -150,7 +150,6 @@ BK.topic({
   ],
   tips: [
     "Bị hỏi \"lưu object vào Redis thế nào\": chọn JSON có schema và nói rõ vì sao không pickle.",
-    "Đổi sang orjson để tăng tốc thì kiểm mọi chỗ đang ghi `str`, vì output là `bytes`.",
   ],
   cards: [
     [

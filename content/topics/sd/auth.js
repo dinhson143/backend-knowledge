@@ -68,8 +68,8 @@ BK.topic({
       why: "`HttpOnly` chặn XSS đọc cookie, `SameSite` giảm CSRF. Không đổi id thì bị session fixation: kẻ tấn công cài sẵn id rồi chờ nạn nhân đăng nhập (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
     },
     {
-      t: "**Kiểm quyền hai lớp**: gateway kiểm `scope` thô; service kiểm **từng tài nguyên**. RBAC phổ biến; chia sẻ tài liệu cần mô hình quan hệ.",
-      why: "Gateway không biết đơn 123 thuộc ai. Chỉ kiểm ở gateway thì đổi `/orders/123` thành `/orders/124` là đọc được đơn người khác.",
+      t: "**Kiểm quyền hai lớp**: gateway kiểm `scope` thô; service kiểm **từng tài nguyên**.",
+      why: "Gateway không biết đơn 123 thuộc ai. Chỉ kiểm ở gateway thì đổi `/orders/123` thành `/orders/124` là đọc được đơn người khác. Khi nào dùng RBAC, khi nào cần mô hình quan hệ (như chia sẻ tài liệu) thì xem bài RBAC, ABAC & ReBAC.",
     },
   ],
   table2Title: "Chọn luồng OAuth 2.0 / OIDC theo loại client",

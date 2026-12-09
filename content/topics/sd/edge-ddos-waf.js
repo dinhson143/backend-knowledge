@@ -120,7 +120,6 @@ BK.topic({
   ],
   tips: [
     "Thiết kế có CDN: nói ba lớp — edge hấp thụ L3/L4, WAF đếm tần suất cho L7, origin chỉ nhận traffic từ CDN.",
-    "Bị hỏi bật WAF thế nào: count trước, đọc log, thu hẹp rule gây nhầm, rồi chuyển block từng rule.",
   ],
   cards: [
     ["Vì sao HTTP flood khó chặn hơn SYN flood?", "Mỗi request đều hợp lệ về giao thức, nên phải lọc theo tần suất, hành vi và baseline thay vì theo gói tin."],

@@ -11,7 +11,7 @@ BK.topic({
   needs: ["py-packaging-env", "py-import-system"],
   tldr: {
     t: "Gom logic vào **`main(argv=None) -> int`**, parse bằng `argparse`, gọi `sys.exit(main())`. Cài thành lệnh bằng **`[project.scripts]`**. Exit code: 0 thành công, 2 sai cú pháp lệnh, 1 lỗi khác.",
-    why: "Docs `__main__` khuyên đặt logic trong `main()` và gọi `sys.exit(main())`, để chạy trực tiếp và chạy qua console script giống nhau (https://docs.python.org/3/library/__main__.html). Unix thường dùng 2 cho lỗi cú pháp dòng lệnh và 1 cho lỗi khác (https://docs.python.org/3/library/sys.html#sys.exit).",
+    why: "Docs `__main__` khuyên đặt logic trong `main()` và gọi `sys.exit(main())`, để import module không chạy gì và chạy trực tiếp hay qua console script đều giống nhau (https://docs.python.org/3/library/__main__.html). Unix thường dùng 2 cho lỗi cú pháp dòng lệnh và 1 cho lỗi khác (https://docs.python.org/3/library/sys.html#sys.exit).",
   },
   story: {
     problem: "Script đọc `sys.argv[1]` trực tiếp, chạy logic ở cấp module, lỗi vẫn thoát mã 0 nên cron và CI tưởng job thành công.",
@@ -133,10 +133,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "**Khối `__main__` chỉ một dòng**: gọi `sys.exit(main())`, mọi logic khác nằm trong `main()`.",
-      why: "Code đặt thẳng trong khối đó thành biến global của module, dễ lỗi; đặt trong `main()` thì import module không chạy gì (https://docs.python.org/3/library/__main__.html). Package chạy bằng `python -m pkg` dùng file `__main__.py` ngắn, không cần kiểm `__name__`.",
-    },
     {
       t: "**Test CLI bằng `main([...])`** và bắt `SystemExit`; không cần gọi subprocess.",
       why: "`parse_args` nhận list chuỗi, mặc định mới lấy `sys.argv` (https://docs.python.org/3/library/argparse.html#the-parse-args-method). Kiểm mã thoát qua `SystemExit.code`, kiểm thông báo bằng cách chuyển hướng stderr.",

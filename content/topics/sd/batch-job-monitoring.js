@@ -170,11 +170,7 @@ BK.topic({
       points: [
         {
           t: "**Watchdog canh đường alert** — alert luôn bắn làm dead man's switch; ngừng tới thì hệ bên ngoài báo.",
-          why: "Runbook của prometheus-operator mô tả Watchdog luôn active để chứng minh cả đường alert còn chạy; hệ bên ngoài báo khi nó ngừng tới (https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/). Nó canh Prometheus và Alertmanager, không canh từng job.",
-        },
-        {
-          t: "**Probe đầu cuối thắng alert lẻ** — kiểm alert đi trọn từ Pushgateway tới email.",
-          why: "Docs ví dụ một blackbox test đi Pushgateway, Prometheus, Alertmanager rồi email tốt hơn alert riêng cho từng thành phần (https://prometheus.io/docs/practices/alerting/). Probe từ ngoài: xem Synthetic monitoring & black-box probe.",
+          why: "Runbook của prometheus-operator mô tả Watchdog luôn active để chứng minh cả đường alert còn chạy; hệ bên ngoài báo khi nó ngừng tới (https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/). Watchdog canh Prometheus và Alertmanager, không canh từng job. Docs Prometheus khuyên một probe đi trọn đường Pushgateway, Prometheus, Alertmanager tới email thay vì đặt alert riêng cho từng thành phần (https://prometheus.io/docs/practices/alerting/). Cách đặt probe đó: xem SLO & Alerting thực chiến.",
         },
       ],
     },

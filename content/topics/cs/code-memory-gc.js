@@ -28,7 +28,7 @@ BK.topic({
     rows: [
       {
         cells: ["Reference counting", "Đếm tham chiếu, về 0 thì giải phóng", "CPython (kèm cyclic GC)", "Không dọn được vòng tham chiếu"],
-        why: "CPython có thêm cyclic GC bổ sung cho refcount để dọn vòng (https://docs.python.org/3/library/gc.html). Chi tiết ở `py-memory-gc`.",
+        why: "CPython có thêm cyclic GC bổ sung cho refcount để dọn vòng (https://docs.python.org/3/library/gc.html). Chi tiết: xem Reference Counting & GC.",
       },
       {
         cells: ["Tracing mark-sweep", "Đánh dấu từ root, quét phần còn lại", "Go (concurrent, không di chuyển object)", "Cần CPU định kỳ, vẫn có pause ngắn"],
@@ -59,7 +59,7 @@ BK.topic({
     },
     {
       t: "**Stack hay heap**: object không thoát khỏi hàm có thể nằm trên stack, không tốn công GC. Go xem bằng `go build -gcflags=-m`.",
-      why: "Giảm cấp phát heap là cách rẻ nhất giảm GC (https://go.dev/doc/gc-guide). Stack và heap ở `os-memory-layout`.",
+      why: "Giảm cấp phát heap là cách rẻ nhất giảm GC (https://go.dev/doc/gc-guide). Xem Stack & Heap.",
     },
     {
       t: "**Tìm leak**: lấy heap profile hai lần cách nhau, so phần tăng; Go dùng `pprof`, Java dùng heap dump, Python dùng `tracemalloc`.",
@@ -105,7 +105,7 @@ BK.topic({
   tips: [
     {
       t: "Hỏi memory leak trong Java/Go: nói GC chỉ dọn object không với tới, rồi cách so hai heap profile.",
-      why: "Kể thêm 3 nguồn giữ tham chiếu hay gặp: cache không giới hạn, listener không gỡ, goroutine kẹt.",
+      why: "Kể thêm ba nguồn hay giữ tham chiếu ngoài ý muốn: cache không giới hạn, listener không gỡ, goroutine kẹt.",
     },
     "Hỏi GC pause: nói STW là gì, collector concurrent rút ngắn nó, và đánh đổi pause với throughput hoặc RAM.",
   ],

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["queue", "dist-lock"],
   tldr: {
     t: "Lịch chạy cần **một nơi quyết định** việc nào tới hạn, trạng thái bền cho từng lần chạy, và job idempotent vì scheduler vẫn có thể chạy trùng hoặc sót.",
-    why: "Không scheduler nào loại hẳn trùng và sót; K8s CronJob tự nói \"two Jobs might be created, or no Job might be created\".",
+    why: "Không scheduler nào loại hẳn trùng và sót; K8s CronJob tự nói \"two Jobs might be created, or no Job might be created\" (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). Cách làm job idempotent: xem Idempotency.",
   },
   story: {
     problem: "Cron cài trên ba instance thì job chạy ba lần mỗi đêm; chỉ giữ một instance thì nó chết là hết chạy.",
@@ -70,10 +70,6 @@ BK.topic({
     {
       t: "**Concurrency policy** của CronJob có ba mức: `Allow` (mặc định), `Forbid` (bỏ lần mới nếu lần cũ chưa xong), `Replace` (thay lần đang chạy).",
       why: "Đặt `Forbid` khi hai lần chạy chồng nhau gây hỏng dữ liệu.",
-    },
-    {
-      t: "**CronJob chạy xấp xỉ một lần**: mỗi lịch tạo khoảng một Job, nên Job phải **idempotent**.",
-      why: "Có lúc CronJob tạo hai Job, có lúc không tạo; Kubernetes tự nhận không loại trừ hoàn toàn hai tình huống này. Cách làm idempotent: xem Idempotency.",
     },
     {
       t: "**Supervisor quét có giới hạn** khi kho trạng thái lớn: cửa sổ `complete-by`, số kết quả tối đa, continuation token.",

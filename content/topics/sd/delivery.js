@@ -52,7 +52,6 @@ BK.topic({
     {
       title: "Điều cần nhớ",
       points: [
-        "**Functional Requirements** — hệ thống phải làm gì (“User có thể đặt vé”). Mỗi câu map thẳng ra một endpoint.",
         {
           t: "**Non-functional Requirements** — CAP, Environment Constraints, Scalability, Latency, Durability, Security, Fault Tolerance, Compliance.",
           why: "Cùng FR đặt vé: 100 user/ngày thì một Postgres đủ, 1M user tranh vé thì cần queue và lock phân tán.",
@@ -71,7 +70,7 @@ BK.topic({
         },
         {
           t: "+ Bước API: mỗi FR ít nhất một endpoint; lấy user từ JWT, không truyền `userId` trong body.",
-          why: "Body do client tự điền, đổi thành id người khác là đặt vé thay họ.",
+          why: "Body do client tự điền, đổi thành id người khác là đặt vé thay họ. Cách đặt endpoint, chọn status code và phân trang nằm ở bài API Design.",
         },
         "+ Senior/Staff: **tự dẫn** Deep Dives, tự nêu bottleneck, không chờ interviewer hỏi.",
       ],

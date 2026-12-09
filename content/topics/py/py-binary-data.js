@@ -66,7 +66,7 @@ BK.topic({
       points: [
         {
           t: "**Đọc đủ 8 byte header** bằng vòng `recv_into`.",
-          why: "`recv` có thể trả ít byte hơn yêu cầu, nên phải gọi lại tới khi đủ (https://docs.python.org/3/howto/sockets.html). `recv_into(view[got:])` ghi thẳng vào buffer có sẵn; dùng `recv` rồi nối `bytes` thì mỗi lần tạo object mới.",
+          why: "TCP không giữ ranh giới message: `recv` có thể trả ít byte hơn yêu cầu, nên phải gọi lại tới khi đủ (https://docs.python.org/3/howto/sockets.html). `recv_into(view[got:])` ghi thẳng vào buffer có sẵn; dùng `recv` rồi nối `bytes` thì mỗi lần tạo object mới.",
         },
         {
           t: "**Unpack header** lấy magic, version, flags và độ dài `n`.",
@@ -161,10 +161,6 @@ BK.topic({
     {
       t: "**`memoryview` giữ buffer**: `bytearray` không đổi kích thước được khi còn view; gọi `release()` hoặc dùng `with`.",
       why: "Docs: object bị giữ view có thể hạn chế thao tác, ví dụ `bytearray` tạm cấm đổi kích thước (https://docs.python.org/3/library/stdtypes.html#memoryview.release). Sau `release()`, mọi thao tác trên view ném `ValueError`.",
-    },
-    {
-      t: "**TCP không giữ ranh giới message**: một `recv` có thể trả ít byte hơn; đọc lặp tới đủ độ dài khai trong header.",
-      why: "HOWTO: `send` và `recv` làm việc với network buffer, trả số byte đã xử lý, và bạn phải gọi lại tới khi xong message (https://docs.python.org/3/howto/sockets.html). `recv` trả 0 byte nghĩa là bên kia đã đóng kết nối.",
     },
   ],
   tips: [

@@ -41,12 +41,8 @@ BK.topic({
       why: "Blocking nói lời gọi có đợi không; sync/async nói ai làm pha chép. Chỉ async I/O (io_uring, IOCP, POSIX AIO) để kernel làm xong mọi thứ, còn lại app tự gọi `read()`.",
     },
     {
-      t: "**`select` có trần 1.024 fd** (`FD_SETSIZE`) và phải gửi lại cả danh sách mỗi lần; epoll giữ interest list trong kernel.",
-      why: "So sánh chi tiết `select`, `poll`, epoll, kqueue ở `io-epoll-kqueue`.",
-    },
-    {
       t: "**Multiplexing đi với non-blocking.** Fd trong epoll vẫn đặt `O_NONBLOCK` để lỡ chưa có dữ liệu thì trả `EAGAIN`, không chặn loop.",
-      why: "Edge-triggered phải đọc tới `EAGAIN` mới biết hết dữ liệu.",
+      why: "Với edge-triggered, app phải đọc tới khi gặp `EAGAIN` mới chắc đã lấy hết dữ liệu. `select` chỉ theo dõi tối đa 1.024 fd và phải gửi lại cả danh sách mỗi lần gọi; vì sao epoll scale tốt hơn: xem epoll & kqueue.",
     },
     {
       t: "**File thường không non-blocking được.** `O_NONBLOCK` vô tác dụng, `poll()` luôn báo sẵn sàng, `epoll_ctl` trả `EPERM`.",

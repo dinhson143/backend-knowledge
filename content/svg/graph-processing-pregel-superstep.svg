@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một superstep PageRank trong Pregel: bốn vertex A, B, C, D chia cho hai worker theo hash(id) mod 2; ở superstep 0 mỗi vertex gửi rank chia số cạnh ra; combiner gộp hai message tới C trước khi gửi qua mạng; barrier chờ mọi message tới; ở superstep 1 mỗi vertex tính rank mới; master ping worker và worker lưu checkpoint đầu mỗi superstep</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .msg { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .v { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.4; }
+      .vn { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .vl { font-size: 14px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+      .val { font-size: 12px; fill: #475569; text-anchor: middle; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .ed { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .bar { stroke: #b91c1c; stroke-width: 2; stroke-dasharray: 6 4; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">PageRank, 4 vertex, 2 worker: mỗi vertex chỉ đọc message vòng trước và gửi cho vòng sau.</text>
+
+  <!-- Tiêu đề cột -->
+  <text class="hc" x="160" y="62">Superstep 0 (rank ban đầu 1/4)</text>
+  <text class="hc" x="410" y="62">Message cho superstep 1</text>
+  <text class="hc" x="640" y="62">Superstep 1 (rank mới)</text>
+  <text class="sc" x="516" y="344" style="fill:#b91c1c">barrier</text>
+
+  <!-- Worker 1 -->
+  <rect class="grp" x="16" y="80" width="728" height="116" rx="12"/>
+  <text class="hl" x="44" y="100">Worker 1: hash(id) mod 2 = 0</text>
+  <!-- Worker 2 -->
+  <rect class="grp" x="16" y="208" width="728" height="116" rx="12"/>
+  <text class="hl" x="44" y="228">Worker 2: hash(id) mod 2 = 1</text>
+
+  <line class="bar" x1="516" y1="72" x2="516" y2="330"/>
+
+  <!-- Cạnh của đồ thị ở superstep 0 -->
+  <path class="ed" d="M122,140 L210,140" marker-end="url(#e)"/>
+  <path class="ed" d="M94,160 L94,250" marker-end="url(#e)"/>
+  <path class="ed" d="M118,250 L118,160" marker-end="url(#e)"/>
+  <path class="ed" d="M216,154 L128,252" marker-end="url(#e)"/>
+  <path class="ed" d="M210,264 L128,264" marker-end="url(#e)"/>
+
+  <!-- Vertex superstep 0 -->
+  <circle class="v" cx="106" cy="140" r="18"/><text class="vl" x="106" y="145">A</text>
+  <text class="val" x="64" y="144">0.25</text>
+  <circle class="v" cx="230" cy="140" r="18"/><text class="vl" x="230" y="145">B</text>
+  <text class="val" x="230" y="176">0.25</text>
+  <circle class="v" cx="106" cy="268" r="18"/><text class="vl" x="106" y="273">C</text>
+  <text class="val" x="64" y="272">0.25</text>
+  <circle class="v" cx="230" cy="268" r="18"/><text class="vl" x="230" y="273">D</text>
+  <text class="val" x="230" y="304">0.25</text>
+
+  <!-- Hộp message -->
+  <rect class="msg" x="330" y="108" width="170" height="72" rx="8"/>
+  <text class="c" x="342" y="130">A ← 0.25 (từ C)</text>
+  <text class="c" x="342" y="150">B ← 0.125 (từ A)</text>
+  <text class="c" x="342" y="170" style="fill:#64748b">cùng máy, không qua mạng</text>
+  <rect class="msg" x="330" y="236" width="170" height="72" rx="8"/>
+  <text class="c" x="342" y="258">C ← 0.375 (A + B gộp)</text>
+  <text class="c" x="342" y="278">C ← 0.25 (từ D)</text>
+  <text class="c" x="342" y="298" style="fill:#64748b">D không nhận gì</text>
+
+  <!-- Message: cục bộ và qua mạng -->
+  <path class="ln" d="M250,132 L328,132" marker-end="url(#a)"/>
+  <path class="ln" d="M250,276 L328,276" marker-end="url(#a)"/>
+  <path class="ln" d="M268,166 L328,246" marker-end="url(#a)"/>
+  <path class="ln dash" d="M268,246 L328,170" marker-end="url(#a)"/>
+
+  <!-- Qua barrier sang superstep 1 -->
+  <path class="ln" d="M500,144 L544,144" marker-end="url(#a)"/>
+  <path class="ln" d="M500,272 L544,272" marker-end="url(#a)"/>
+
+  <!-- Vertex superstep 1 -->
+  <circle class="vn" cx="580" cy="140" r="18"/><text class="vl" x="580" y="145">A</text>
+  <text class="val" x="580" y="176">0.250</text>
+  <circle class="vn" cx="690" cy="140" r="18"/><text class="vl" x="690" y="145">B</text>
+  <text class="val" x="690" y="176">0.144</text>
+  <circle class="vn" cx="580" cy="268" r="18"/><text class="vl" x="580" y="273">C</text>
+  <text class="val" x="580" y="304">0.569</text>
+  <circle class="vn" cx="690" cy="268" r="18"/><text class="vl" x="690" y="273">D</text>
+  <text class="val" x="690" y="304">0.0375</text>
+
+  <!-- Hàng dưới: master, công thức, checkpoint -->
+  <rect class="srv" x="16" y="356" width="230" height="56" rx="8"/>
+  <text class="hc" x="131" y="378">Master</text>
+  <text class="sc" x="131" y="398">ping worker · mở superstep kế</text>
+  <rect class="box" x="262" y="356" width="236" height="56" rx="8"/>
+  <text class="hc" x="380" y="378">rank = 0.15/N + 0.85 × tổng</text>
+  <text class="sc" x="380" y="398">tổng = các message vừa nhận</text>
+  <rect class="box" x="514" y="356" width="230" height="56" rx="8"/>
+  <text class="hc" x="629" y="378">Checkpoint (bộ nhớ bền)</text>
+  <text class="sc" x="629" y="398">giá trị vertex, cạnh, message</text>
+  <path class="ln dash" d="M131,354 L131,326" marker-end="url(#a)"/>
+  <path class="ln dash" d="M629,326 L629,354" marker-end="url(#a)"/>
+
+  <!-- Số bước -->
+  <circle class="n" cx="30" cy="96" r="9"/><text class="nt" x="30" y="100">1</text>
+  <circle class="n" cx="168" cy="122" r="9"/><text class="nt" x="168" y="126">2</text>
+  <circle class="n" cx="282" cy="196" r="9"/><text class="nt" x="282" y="200">3</text>
+  <circle class="n" cx="530" cy="88" r="9"/><text class="nt" x="530" y="92">4</text>
+  <circle class="n" cx="645" cy="340" r="9"/><text class="nt" x="645" y="344">5</text>
+  <circle class="n" cx="730" cy="228" r="9"/><text class="nt" x="730" y="232">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="424" x2="740" y2="424" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">1</text>
+  <text class="lg" x="42" y="446">hash(id) mod N chọn worker; vertex mang theo cạnh đi ra.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">2</text>
+  <text class="lg" x="42" y="466">Mỗi vertex gửi rank chia số cạnh ra theo từng cạnh.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">3</text>
+  <text class="lg" x="42" y="486">Combiner cộng hai message tới C thành một rồi mới gửi qua mạng.</text>
+  <circle class="n" cx="400" cy="442" r="8"/><text class="nt" x="400" y="446">4</text>
+  <text class="lg" x="414" y="446">Barrier: superstep 1 chờ mọi worker xong và mọi message tới.</text>
+  <circle class="n" cx="400" cy="462" r="8"/><text class="nt" x="400" y="466">5</text>
+  <text class="lg" x="414" y="466">Đầu superstep, worker lưu checkpoint; master ping worker.</text>
+  <circle class="n" cx="400" cy="482" r="8"/><text class="nt" x="400" y="486">6</text>
+  <text class="lg" x="414" y="486">Tính rank mới; sau vòng cuối vertex vote to halt.</text>
+</svg>

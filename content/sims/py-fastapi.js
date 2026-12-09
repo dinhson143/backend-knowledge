@@ -1,0 +1,108 @@
+BK.sim({
+  id: "py-fastapi",
+  title: "Event loop và threadpool 40 token trong một worker FastAPI",
+  topics: ["py-fastapi"],
+  scenario: "Một worker Uvicorn chạy app FastAPI; nhiều request cùng gọi PostgreSQL qua driver đồng bộ, mỗi câu query mất khoảng 0,5 s, và ta so endpoint khai báo `async def` với endpoint khai báo `def`.",
+  context: "Endpoint `async def` chạy thẳng trên **event loop** (vòng lặp một thread điều phối mọi request của worker); endpoint `def` được FastAPI đẩy vào **threadpool** rồi await (https://fastapi.tiangolo.com/async/). Threadpool mặc định có **40 token**, mỗi token cho một thread chạy (https://starlette.dev/threadpool/).",
+  variants: [
+    {
+      name: "async def + driver đồng bộ",
+      nodes: [
+        { id: "c1", x: 90, y: 45, label: "Request 1" },
+        { id: "c234", x: 90, y: 150, label: "Request 2–4" },
+        { id: "health", x: 90, y: 255, label: "GET /health" },
+        { id: "loop", x: 380, y: 150, label: "Event loop", w: 150, s: "rảnh" },
+        { id: "db", x: 680, y: 150, label: "PostgreSQL", w: 140, s: "query 0,5 s" },
+      ],
+      steps: [
+        {
+          note: "Bốn request tới cùng lúc; endpoint khai báo `async def` nên cả bốn chờ chạy trên **event loop**.",
+          msgs: [{ par: [["c1", "loop", "POST /orders"], ["c234", "loop", "POST /orders ×3"]] }],
+          set: { loop: "4 request chờ chạy", c1: "t = 0", c234: "t = 0" },
+          detail: "Event loop chỉ có một thread. Nó chạy một coroutine tới khi coroutine đó gặp `await` rồi mới chuyển sang coroutine khác. FastAPI gọi trực tiếp endpoint `async def` trên loop, không đưa vào threadpool (https://fastapi.tiangolo.com/async/).",
+        },
+        {
+          note: "Request 1 gọi query bằng driver **đồng bộ** (psycopg2); thread của loop đứng chờ PostgreSQL.",
+          msgs: [["loop", "db", "SELECT (đồng bộ)", "warn"]],
+          set: { loop: "bị chặn 0,5 s", c1: "đang chạy", db: "đang chạy query R1" },
+          bad: ["loop"],
+          detail: "Lời gọi đồng bộ không có `await`, nên coroutine không nhả loop trong lúc chờ mạng. Suốt 0,5 s đó loop không chạy được dòng code nào khác. Docs Python ghi rõ: gọi hàm blocking trực tiếp trong coroutine sẽ chặn event loop trong suốt thời gian nó chạy (https://docs.python.org/3/library/asyncio-task.html).",
+        },
+        {
+          note: "Request 2–4 **chưa bắt đầu được**: chúng nằm chờ dù PostgreSQL còn dư sức.",
+          set: { c234: "chờ loop" },
+          bad: ["c234"],
+          detail: "Đây không phải nghẽn ở DB: PostgreSQL chỉ đang chạy một query. Nghẽn nằm ở loop, vì thread duy nhất của nó đang đứng chờ socket. Driver async như asyncpg thì sẽ `await` ở chỗ này và loop chuyển sang request khác.",
+        },
+        {
+          note: "Loop xử lý **lần lượt** từng request: request 4 trả lời ở giây **2,0** thay vì 0,5.",
+          msgs: [["db", "loop", "rows R1", "ok"], ["loop", "c1", "200 · 0,5 s", "ok"], ["loop", "c234", "200 · 1,0 / 1,5 / 2,0 s", "warn"]],
+          set: { c1: "xong 0,5 s", c234: "R4 xong 2,0 s", loop: "chạy nối tiếp", db: "mỗi lúc 1 query" },
+          bad: ["c234"],
+          detail: "Mỗi request lại chặn loop thêm 0,5 s, nên thời gian cộng dồn: 0,5 + 0,5 + 0,5 + 0,5 = 2,0 s. Đo trên Starlette 1.3 với `time.sleep(0.5)` cho đúng kết quả này; khai báo `def` thì cả bốn xong trong khoảng 0,5 s. Tải càng cao thì p99 càng tăng theo số request đang xếp hàng.",
+        },
+        {
+          note: "`GET /health` cũng phải chờ loop, nên health check **timeout** và orchestrator coi worker là hỏng.",
+          msgs: [["health", "loop", "GET /health", "warn"], ["loop", "health", "timeout", "err"]],
+          set: { health: "timeout", loop: "vẫn bị chặn" },
+          bad: ["health", "loop"],
+          detail: "Endpoint `/health` dù chỉ trả `{\"ok\": true}` vẫn cần loop để chạy. Một endpoint chặn loop làm hỏng mọi endpoint khác của cùng worker. Lưu ý thêm: hàm tiện ích `def` bạn tự gọi trong `async def` cũng chạy thẳng trên loop, FastAPI không đưa nó vào threadpool (https://fastapi.tiangolo.com/async/); bọc nó bằng `asyncio.to_thread`.",
+          lesson: "Trong `async def` chỉ gọi thư viện async có `await`; dùng driver đồng bộ thì khai báo endpoint là `def` để FastAPI chạy nó trong threadpool.",
+        },
+      ],
+    },
+    {
+      name: "def + DB chậm",
+      nodes: [
+        { id: "c", x: 90, y: 45, label: "Request 1–40" },
+        { id: "c41", x: 90, y: 150, label: "Request 41" },
+        { id: "health", x: 90, y: 255, label: "GET /health" },
+        { id: "loop", x: 300, y: 150, label: "Event loop", w: 130, s: "rảnh" },
+        { id: "pool", x: 510, y: 150, label: "Threadpool", w: 140, s: "0/40 token" },
+        { id: "db", x: 710, y: 150, label: "PostgreSQL", w: 140, s: "bình thường" },
+      ],
+      steps: [
+        {
+          note: "Endpoint đổi sang `def`; loop nhận request rồi **đẩy sang threadpool** và await kết quả.",
+          msgs: [["c", "loop", "POST /orders"], ["loop", "pool", "chạy def trong thread"]],
+          set: { loop: "rảnh · đang await", pool: "1/40 token" },
+          good: ["loop"],
+          detail: "FastAPI chạy endpoint `def` trong threadpool bên ngoài rồi await nó, thay vì gọi thẳng trên loop (https://fastapi.tiangolo.com/async/). Lời gọi blocking giờ chặn một thread của pool, còn loop vẫn rảnh để nhận việc khác.",
+        },
+        {
+          note: "PostgreSQL chậm lại; mỗi request giữ **một token** tới khi query xong, pool đầy **40/40**.",
+          msgs: [["pool", "db", "40 query đồng thời", "warn"]],
+          set: { pool: "40/40 token", db: "chậm · 40 query treo", c: "đang chờ DB" },
+          bad: ["pool"],
+          detail: "Mỗi token cho phép một thread chạy, và mặc định chỉ có 40 token (https://starlette.dev/threadpool/). Token chỉ được trả khi hàm `def` chạy xong, nên DB càng chậm thì token bị giữ càng lâu.",
+        },
+        {
+          note: "Request 41 tới: loop nhận được, nhưng **phải chờ token** mới chạy được endpoint.",
+          msgs: [["c41", "loop", "POST /orders"], ["loop", "pool", "xin token", "warn"]],
+          set: { c41: "xếp hàng chờ token", pool: "40/40 · 1 đang chờ" },
+          bad: ["c41"],
+          detail: "Threadpool dùng một capacity limiter của AnyIO; hết token thì task xin token phải chờ tới khi có thread trả token (https://anyio.readthedocs.io/en/stable/synchronization.html). Request 41 không lỗi ngay mà xếp hàng, nên latency tăng dần theo độ dài hàng chờ.",
+        },
+        {
+          note: "`GET /health` khai báo `async def` không cần token, nên vẫn **trả 200 ngay** trên loop.",
+          msgs: [["health", "loop", "GET /health"], ["loop", "health", "200 ok", "ok"]],
+          set: { health: "200 ngay", loop: "rảnh · phục vụ /health" },
+          good: ["loop", "health"],
+          detail: "Khác variant trước: loop không bị chặn nên endpoint async vẫn chạy. Nếu `/health` khai báo `def` hoặc phụ thuộc một dependency `def` thì nó cũng phải xin token và kẹt sau 40 request kia, vì dependency `def` cũng chạy trong cùng threadpool (https://fastapi.tiangolo.com/async/).",
+        },
+        {
+          note: "Query đầu tiên xong, thread **trả token**; request 41 lấy token đó và chạy.",
+          msgs: [["db", "pool", "rows", "ok"], ["pool", "c", "200", "ok"], ["pool", "c41", "đã có token", "ok"]],
+          set: { pool: "40/40 · hết hàng chờ", c41: "đang chạy", c: "1 request xong" },
+          detail: "Giới hạn 40 token dùng chung cho endpoint `def`, dependency `def`, background task đồng bộ, và cả code nội bộ của Starlette như `FileResponse` (https://starlette.dev/threadpool/). Một DB chậm có thể làm mọi thứ dùng threadpool chậm theo.",
+        },
+        {
+          note: "Muốn nhiều chỗ hơn thì tăng `total_tokens` của limiter, nhưng mỗi thread thêm **tốn RAM**.",
+          set: { pool: "total_tokens = 100?" },
+          detail: "Lấy limiter bằng `anyio.to_thread.current_default_thread_limiter()` rồi đặt `total_tokens` (https://anyio.readthedocs.io/en/stable/threads.html). Starlette cảnh báo nhiều thread hơn có thể ảnh hưởng hiệu năng và bộ nhớ (https://starlette.dev/threadpool/). Nếu nguyên nhân là DB chậm thì thêm thread chỉ dồn thêm query vào DB; nên sửa query, đặt timeout, hoặc chuyển hẳn sang driver async.",
+          lesson: "Endpoint `def` giữ loop rảnh nhưng threadpool chỉ có 40 token dùng chung; DB chậm làm cạn token và request mới phải xếp hàng.",
+        },
+      ],
+    },
+  ],
+});

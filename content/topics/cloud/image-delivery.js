@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/image-delivery-digest-pipeline.svg",
-      caption: "Pipeline từ build tới deploy chốt image bằng digest sau khi push, nên tag bị đè không làm các pod chạy lẫn hai bản code.",
+      caption: "Bảy bước từ build tới production: sau khi push, scan, SBOM, ký và promote đều dùng digest, nên tag bị đè không làm các pod chạy lẫn hai bản code.",
       source: "https://kubernetes.io/docs/concepts/containers/images/",
     },
   ],
@@ -137,10 +137,6 @@ BK.topic({
           t: "Build lại image cho từng môi trường.",
           why: "Base `:latest` hay dependency không ghim có thể đã đổi, nên production chạy thứ chưa test. Khác biệt môi trường để ở config (ConfigMap, Secret), không ở image.",
         },
-        {
-          t: "Push đè tag cũ để “hotfix” thay vì commit mới, tag mới, digest mới.",
-          why: "Hệ quả là hai phiên bản cùng chạy, như ở `imagePullPolicy` phía trên. Secret lọt vào layer là bẫy lúc build, xem Dockerfile & Build Cache.",
-        },
       ],
     },
   ],
@@ -158,10 +154,6 @@ BK.topic({
     [
       "Vì sao ký và deploy theo digest, không theo tag?",
       "Tag là con trỏ đổi được; digest là hash nội dung. Chữ ký và manifest theo digest luôn trỏ đúng một bản build.",
-    ],
-    [
-      "Rollback trong GitOps làm thế nào?",
-      "Revert commit đã đổi digest trong Git; agent GitOps reconcile cluster về digest cũ.",
     ],
   ],
   related: ["docker-build-cache", "k8s-reconcile"],

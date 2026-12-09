@@ -74,6 +74,11 @@ BK.topic({
   ],
   diagrams: [
     {
+      src: "content/svg/async-event-loop-three-steps.svg",
+      caption: "Một vòng ba bước trên một thread: chờ kernel báo I/O, đưa việc sẵn sàng vào ready queue, chạy từng việc tới `await` rồi quay lại chờ.",
+      source: "https://man7.org/linux/man-pages/man7/epoll.7.html",
+    },
+    {
       src: "content/svg/async-event-loop-node-phases.svg",
       caption: "Event loop của Node.js đi qua sáu phase trên một thread; poll chờ kernel báo socket sẵn sàng và nhận kết quả từ worker pool.",
       source: "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick",

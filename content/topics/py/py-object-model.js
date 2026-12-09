@@ -30,14 +30,6 @@ BK.topic({
         why: "\"Doing `y = x` doesn't create a copy of the list\" (https://docs.python.org/3/faq/programming.html).",
       },
       {
-        cells: ["Gán lại (rebind)", "`x = [1]; y = x; x = x + [2]; print(y)` → `[1]`", "`x + [2]` là list mới, `y` không đổi"],
-        why: "Gán đổi chỗ tên trỏ tới, không đụng object cũ. Hầu hết bug aliasing là nhầm **rebind** với **mutate**.",
-      },
-      {
-        cells: ["`+=` trên list", "`x = [1]; y = x; x += [2]; print(y)` → `[1, 2]`", "`__iadd__` sửa tại chỗ, `y` cũng đổi"],
-        why: "`+=` gọi `__iadd__` nếu có, không thì `__add__` (https://docs.python.org/3/reference/datamodel.html). int, str, tuple không có `__iadd__` nên tạo object mới.",
-      },
-      {
         cells: ["Truyền tham số", "`def f(l): l.append(1); l = [9]; return l` rồi `m = []; f(m); print(m)` → `[1]`", "`append` sửa list caller; `l = [9]` chỉ rebind"],
         why: "\"arguments are passed by assignment\", không có call-by-reference (https://docs.python.org/3/faq/programming.html). Không phải by value vì object không bị copy.",
       },
@@ -91,7 +83,7 @@ BK.topic({
         },
         {
           t: "**`x = x + [2]`** tạo list mới rồi gắn lại tên `x`.",
-          why: "`x + [2]` gọi `__add__` trả list mới `[1, 2, 2]`; phép gán chỉ đổi chỗ `x` trỏ tới. `y` vẫn trỏ list cũ nên giữ `[1, 2]`, và `x is y` → `False`.",
+          why: "`x + [2]` gọi `__add__` trả list mới `[1, 2, 2]`; phép gán chỉ đổi chỗ `x` trỏ tới. `y` vẫn trỏ list cũ nên giữ `[1, 2]`, và `x is y` → `False`. Hầu hết bug aliasing là nhầm **rebind** với **mutate**.",
         },
       ],
     },

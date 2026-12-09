@@ -70,7 +70,7 @@ BK.topic({
           },
           {
             cells: ["RabbitMQ", "Một queue bind vào exchange.", "Các consumer của queue chia message."],
-            why: "Fanout exchange gửi một bản tới mọi queue được bind; consumer chết mà chưa ack thì broker giao lại cho consumer khác (https://www.rabbitmq.com/tutorials/amqp-concepts).",
+            why: "Fanout exchange gửi một bản tới mọi queue được bind (https://www.rabbitmq.com/tutorials/amqp-concepts).",
           },
         ],
       },

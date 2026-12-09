@@ -58,11 +58,11 @@ BK.topic({
           },
           {
             cells: ["**Consulted**", "Người được hỏi ý trước khi quyết.", "Tech lead team khác, security, người vận hành."],
-            why: "Họ góp ý nhưng không chịu trách nhiệm kết quả. Hỏi sớm tránh bị chặn ở bước review cuối.",
+            why: "Họ góp ý nhưng không chịu trách nhiệm kết quả. Hỏi họ sớm thì ý kiến phản đối lộ ra lúc còn dễ sửa, thay vì chặn dự án ở bước review cuối.",
           },
           {
             cells: ["**Informed**", "Người được báo tiến độ và quyết định.", "Manager, PM, team phụ thuộc vào hệ thống."],
-            why: "Đây là người nhận bản cập nhật tiến độ. Không cần họ tham gia quyết định nhưng họ cần biết kết quả.",
+            why: "Họ không cần tham gia quyết định nhưng cần biết kết quả; đây là người nhận bản cập nhật tiến độ ở mục sau.",
           },
         ],
       },

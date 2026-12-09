@@ -40,8 +40,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Mật khẩu: hash chậm, salt riêng**: OWASP hiện khuyên Argon2id, thiếu thì scrypt; bcrypt chỉ cho hệ thống cũ. Tham số ở `sec-crypto-primitives`.",
-      why: "Hash một chiều, mã hoá hai chiều; salt riêng buộc kẻ tấn công bẻ từng hash (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
+      t: "**Mật khẩu: hash chậm, salt riêng**: OWASP hiện khuyên Argon2id, thiếu thì scrypt; bcrypt chỉ cho hệ thống cũ. Tham số cụ thể: xem Hash, MAC, Encryption & Signature.",
+      why: "Hash chậm làm mỗi lần đoán mật khẩu tốn kém; salt riêng làm bảng hash tính sẵn vô dụng và buộc kẻ tấn công bẻ từng hash (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).",
     },
     {
       t: "**So sánh token bằng `secrets.compare_digest`**, không dùng `==`.",

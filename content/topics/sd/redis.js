@@ -89,7 +89,7 @@ BK.topic({
           },
           {
             cells: ["Distributed lock", "`SET lock <rand> NX PX 30000`; Lua nhả", "Failover, GC pause: chỉ hợp lock tránh làm trùng việc"],
-            why: "Lua so value ngẫu nhiên rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock. Value ngẫu nhiên không tăng dần nên không làm fencing token được; lock cần đúng đắn thì lấy token từ ZooKeeper hoặc etcd (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Xem bài Distributed Lock.",
+            why: "Lua so value ngẫu nhiên rồi mới `DEL`, không xoá nhầm lock người khác. GC pause quá 30s hay failover thì hai client cùng giữ lock. Value ngẫu nhiên không tăng dần nên không làm fencing token được (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Xem Distributed Lock.",
           },
           {
             cells: ["Rate limiter", "`INCR`+`EXPIRE`, ZSET, token bucket bằng Lua", "Lua để atomic giữa gateway"],
@@ -168,7 +168,10 @@ BK.topic({
     {
       title: "High availability & scale",
       points: [
-        "**Replication** — primary sang replica **bất đồng bộ**; đọc replica ngay sau ghi có thể thấy giá trị cũ.",
+        {
+          t: "**Replication** — primary sang replica **bất đồng bộ**: đọc replica có thể thấy giá trị cũ, failover có thể mất write đã ack.",
+          why: "Primary ack client trước khi gửi sang replica. `WAIT` giảm rủi ro nhưng không biến Redis thành strong consistency, nên tính tới khi dùng Redis làm lock hoặc nơi lưu chính.",
+        },
         {
           t: "**Sentinel** — giám sát và tự failover cho primary/replica không shard.",
           why: "Đủ quorum đồng ý primary chết thì promote replica. Không chia dữ liệu, nên dataset phải vừa một máy.",
@@ -180,10 +183,6 @@ BK.topic({
         {
           t: "**Hash tag** — lệnh nhiều key chỉ chạy khi cùng slot: `{user42}:cart`, `{user42}:profile`.",
           why: "Chỉ phần trong `{}` được hash, nên hai key chắc chắn cùng node.",
-        },
-        {
-          t: "**Write đã ack có thể mất** — xảy ra khi failover, nên tính tới khi dùng Redis làm lock hoặc nơi lưu chính.",
-          why: "`WAIT` giảm rủi ro nhưng không biến Redis thành strong consistency.",
         },
       ],
     },
@@ -198,10 +197,9 @@ BK.topic({
           t: "**Big key** — hash/list hàng triệu phần tử làm lệnh chậm, migrate khó; chia thành `followers:{id}:{bucket}`.",
           why: "`HGETALL`, `DEL` trên big key chặn main thread hàng trăm ms.",
         },
-        "**Dataset phải vừa RAM** — chỉ giữ dữ liệu nóng có TTL, dữ liệu lạnh để ở DB.",
         {
-          t: "**Cache hay nguồn sự thật?** — mặc định coi Redis là cache, không phải nơi lưu chính.",
-          why: "Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` kèm replica để giảm cửa sổ mất dữ liệu.",
+          t: "**Cache hay nguồn sự thật?** — mặc định coi Redis là cache: chỉ giữ dữ liệu nóng có TTL, dữ liệu lạnh để ở DB.",
+          why: "Dataset phải vừa RAM. Làm nơi lưu chính chỉ khi chấp nhận mất ít dữ liệu, hoặc bật AOF `everysec` kèm replica để giảm cửa sổ mất dữ liệu.",
         },
       ],
     },

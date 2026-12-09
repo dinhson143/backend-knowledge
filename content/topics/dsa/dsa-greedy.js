@@ -7,7 +7,7 @@ BK.topic({
   needs: ["dsa-intervals"],
   tldr: {
     t: "**Greedy** chốt lựa chọn tốt nhất cục bộ ở mỗi bước và **không quay lui**. Chỉ dùng khi chứng minh được bằng **exchange argument**; không chứng minh được thì chuyển sang DP.",
-    why: "Greedy chỉ đi một đường nên thường O(n) hoặc O(n log n) do sort. Đổi lại, một tiêu chí chọn sai cho đáp án sai mà không có dấu hiệu gì. Phản ví dụ kinh điển là Coin Change với mệnh giá `[1, 3, 4]`. Xem Dynamic Programming.",
+    why: "Greedy chỉ đi một đường nên thường O(n) hoặc O(n log n) do sort. Đổi lại, một tiêu chí chọn sai cho đáp án sai mà không có dấu hiệu gì. Khi không chứng minh được, xem cách giải bằng Dynamic Programming.",
   },
   story: {
     problem: "Greedy chạy đúng mọi ví dụ của đề rồi sai ở test ẩn, vì tiêu chí chọn chỉ trông có vẻ hợp lý.",
@@ -128,7 +128,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         { t: "**Tin greedy vì nó đúng trên ví dụ của đề.**", why: "Ví dụ của đề hiếm khi chứa phản ví dụ. Coin Change `[1, 3, 4]` với tổng 6 cho greedy ba đồng, tối ưu chỉ cần hai đồng." },
-        "**Sort sai tiêu chí**, ví dụ chọn khoảng theo điểm bắt đầu thay vì điểm kết thúc.",
         "**Gas Station thử từng điểm xuất phát** thành O(n²).",
         { t: "**Đếm thừa một bước nhảy** khi Jump Game II duyệt tới cả ô cuối.", why: "Nếu `end` trùng ô cuối, vòng lặp tới ô đó sẽ cộng thêm một lần nhảy không cần thiết." },
       ],
@@ -143,7 +142,6 @@ BK.topic({
   ],
   cards: [
     ["Vì sao exchange argument chứng minh được greedy đúng?", "Mỗi lựa chọn khác greedy của một lời giải tối ưu đổi được sang lựa chọn greedy mà không tệ hơn; quy nạp ra lời giải greedy cũng tối ưu."],
-    ["Vì sao chọn khoảng theo điểm kết thúc, không theo điểm bắt đầu?", "Khoảng bắt đầu sớm có thể rất dài và chặn nhiều khoảng ngắn; khoảng kết thúc sớm nhất để lại nhiều chỗ nhất cho phần còn lại."],
     ["Vì sao Gas Station chỉ cần một lượt?", "Bình âm tại i nghĩa là mọi điểm từ `start` tới i đều hỏng, nên xuất phát lại từ i + 1."],
   ],
 });

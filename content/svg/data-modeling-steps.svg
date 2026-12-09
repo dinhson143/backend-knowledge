@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sáu bước data modeling trên bài đặt vé sự kiện: chọn PostgreSQL, cột theo FR, PK và FK, index theo query, denormalize venue_name, shard bookings theo user_id</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .hard { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .opt { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; }
+      .code { font-size: 11.5px; fill: #1d4ed8; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .hl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Ví dụ đặt vé sự kiện: đi từ quyết định khó đổi nhất tới tối ưu cục bộ.</text>
+
+  <text class="hl" x="20" y="54">Luôn làm</text>
+  <!-- 1 -->
+  <rect class="hard" x="20" y="64" width="228" height="130" rx="10"/>
+  <circle class="n" cx="38" cy="84" r="10"/><text class="nt" x="38" y="88">1</text>
+  <text class="hc" x="56" y="89">Chọn loại DB</text>
+  <text class="c" x="34" y="114">Đặt vé cần JOIN, FK, ACID.</text>
+  <text class="code" x="34" y="138">→ PostgreSQL</text>
+  <text class="sc" x="34" y="164">NoSQL chỉ khi nêu được</text>
+  <text class="sc" x="34" y="180">lý do bằng con số</text>
+
+  <!-- 2 -->
+  <rect class="hard" x="266" y="64" width="228" height="130" rx="10"/>
+  <circle class="n" cx="284" cy="84" r="10"/><text class="nt" x="284" y="88">2</text>
+  <text class="hc" x="302" y="89">Liệt kê cột theo FR</text>
+  <text class="c" x="280" y="114">FR: xem sự kiện theo thành phố</text>
+  <text class="code" x="280" y="138">events(id, name, city, date)</text>
+  <text class="sc" x="280" y="164">FR nào không có cột</text>
+  <text class="sc" x="280" y="180">phục vụ là thiếu</text>
+
+  <!-- 3 -->
+  <rect class="hard" x="512" y="64" width="228" height="130" rx="10"/>
+  <circle class="n" cx="530" cy="84" r="10"/><text class="nt" x="530" y="88">3</text>
+  <text class="hc" x="548" y="89">Đặt PK và FK</text>
+  <text class="code" x="526" y="114">bookings.event_id</text>
+  <text class="code" x="526" y="134">  → events.id</text>
+  <text class="c" x="526" y="160">FK chặn booking mồ côi.</text>
+  <text class="sc" x="526" y="180">N–N cần bảng trung gian</text>
+
+  <path class="ln" d="M248,129 L264,129" marker-end="url(#a)"/>
+  <path class="ln" d="M494,129 L510,129" marker-end="url(#a)"/>
+  <path class="ln" d="M626,194 L626,214 L134,214 L134,254" marker-end="url(#a)"/>
+
+  <text class="hl" x="148" y="244">Theo access pattern, rồi theo tải</text>
+  <!-- 4 -->
+  <rect class="hard" x="20" y="256" width="228" height="130" rx="10"/>
+  <circle class="n" cx="38" cy="276" r="10"/><text class="nt" x="38" y="280">4</text>
+  <text class="hc" x="56" y="281">Index theo query</text>
+  <text class="code" x="34" y="306">WHERE user_id = ?</text>
+  <text class="code" x="34" y="324">ORDER BY created_at</text>
+  <text class="code" x="34" y="348">→ (user_id, created_at)</text>
+  <text class="sc" x="34" y="372">mỗi index làm chậm mọi lần ghi</text>
+
+  <!-- 5 -->
+  <rect class="opt" x="266" y="256" width="228" height="130" rx="10"/>
+  <circle class="n" cx="284" cy="276" r="10"/><text class="nt" x="284" y="280">5</text>
+  <text class="hc" x="302" y="281">Denormalize</text>
+  <text class="c" x="280" y="306">Chép venue_name vào events</text>
+  <text class="c" x="280" y="324">để trang sự kiện bỏ JOIN.</text>
+  <text class="sc" x="280" y="350">venue đổi tên thì sửa</text>
+  <text class="sc" x="280" y="366">mọi bản sao</text>
+
+  <!-- 6 -->
+  <rect class="opt" x="512" y="256" width="228" height="130" rx="10"/>
+  <circle class="n" cx="530" cy="276" r="10"/><text class="nt" x="530" y="280">6</text>
+  <text class="hc" x="548" y="281">Sharding, shard key</text>
+  <text class="code" x="526" y="306">bookings theo user_id</text>
+  <text class="c" x="526" y="330">Booking của tôi: 1 shard.</text>
+  <text class="c" x="526" y="348">Booking của event X:</text>
+  <text class="c" x="526" y="366">hỏi mọi shard.</text>
+
+  <path class="ln" d="M248,321 L264,321" marker-end="url(#a)"/>
+  <path class="ln" d="M494,321 L510,321" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">1</text>
+  <text class="lg" x="42" y="428">Loại DB quyết định có JOIN, FK, ACID hay không.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">2</text>
+  <text class="lg" x="42" y="450">Mỗi FR buộc bảng có cột tương ứng.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">PK định danh dòng, FK giữ quan hệ đúng.</text>
+  <circle class="n" cx="388" cy="424" r="8"/><text class="nt" x="388" y="428">4</text>
+  <text class="lg" x="402" y="428">Index theo query thật, không index mọi cột.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">5</text>
+  <text class="lg" x="402" y="450">Denormalize khi đọc là bottleneck.</text>
+  <circle class="n" cx="388" cy="468" r="8"/><text class="nt" x="388" y="472">6</text>
+  <text class="lg" x="402" y="472">Shard key khớp query chính; đổi sau gần như chép lại hết.</text>
+  <rect class="hard" x="22" y="488" width="12" height="12" rx="3"/>
+  <text class="lg" x="40" y="498">bước luôn làm</text>
+  <rect class="opt" x="140" y="488" width="12" height="12" rx="3"/>
+  <text class="lg" x="158" y="498">bước làm khi con số đòi hỏi</text>
+</svg>

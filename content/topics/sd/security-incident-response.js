@@ -48,7 +48,7 @@ BK.topic({
         },
         {
           t: "**Khôi phục từ nguồn sạch**: image hoặc backup đã kiểm IoC, rồi theo dõi sát.",
-          why: "NIST RC.RP-03 yêu cầu kiểm IoC và toàn vẹn của backup trước khi restore; RC.RP-05 yêu cầu sửa nguyên nhân gốc trước khi đưa lại production. Với kẻ tấn công rất tinh vi, có thể phải thay cả phần cứng của mọi hệ thống bị xâm nhập (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
+          why: "Backup chụp sau thời điểm bị xâm nhập sẽ chứa luôn điểm bám (backdoor) của kẻ tấn công. NIST RC.RP-03 yêu cầu kiểm IoC và toàn vẹn của backup trước khi restore; RC.RP-05 yêu cầu sửa nguyên nhân gốc trước khi đưa lại production. Với kẻ tấn công rất tinh vi, có thể phải thay cả phần cứng của mọi hệ thống bị xâm nhập (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
         },
         {
           t: "**Thông báo và chốt sự cố**: báo cơ quan quản lý, người bị ảnh hưởng theo luật, viết after-action report.",
@@ -106,10 +106,6 @@ BK.topic({
         {
           t: "**Theo dõi kẻ tấn công trong sandbox** để lấy thêm bằng chứng thì phải được pháp chế duyệt trước.",
           why: "NIST nói cách này hoãn containment, và kẻ tấn công có thể leo quyền hay chiếm thêm hệ thống trong lúc chờ (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
-        },
-        {
-          t: "**Restore từ backup chưa kiểm** có thể đưa backdoor quay lại production.",
-          why: "Backup chụp sau thời điểm bị xâm nhập chứa luôn điểm bám. NIST RC.RP-03 yêu cầu kiểm IoC trên tài sản dùng để khôi phục trước khi dùng (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf).",
         },
       ],
     },

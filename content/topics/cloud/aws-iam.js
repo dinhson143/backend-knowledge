@@ -20,6 +20,11 @@ BK.topic({
       caption: "IAM đi qua năm lớp theo thứ tự cho một request; lớp nào nói không thì dừng ở Deny, qua hết mới là Allow.",
       source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
     },
+    {
+      src: "content/svg/aws-iam-assume-role.svg",
+      caption: "Assume role chéo account qua bốn bước: caller xin STS, STS kiểm trust policy, trả credential tạm, caller gọi S3 chỉ bằng quyền của role.",
+      source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+    },
   ],
   sections: [
     {

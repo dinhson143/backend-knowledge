@@ -135,10 +135,6 @@ BK.topic({
   ],
   tips: [
     {
-      t: "Hỏi \"managed thì ai lo bảo mật\": trả lời AWS lo hạ tầng, mình lo dữ liệu, IAM, cấu hình mạng và mã hoá.",
-      why: "Phần của khách co giãn theo dịch vụ: EC2 thêm OS và phần mềm, S3 chỉ còn dữ liệu, quyền và mã hoá.",
-    },
-    {
       t: "Vẽ kế hoạch failover thì đánh dấu từng bước là control plane hay data plane.",
       why: "Bước nào cần tạo, sửa tài nguyên hoặc dùng console của dịch vụ global là điểm có thể hỏng đúng lúc cần.",
     },

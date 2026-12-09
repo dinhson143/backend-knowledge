@@ -59,7 +59,7 @@ BK.topic({
         },
         {
           t: "**0-RTT có thể bị replay** giữa các kết nối, nên chỉ dùng cho request idempotent.",
-          why: "Kẻ giữa gửi lại được dữ liệu 0-RTT đã bắt, nên `POST /payments` có thể chạy hai lần (https://www.rfc-editor.org/rfc/rfc8446#section-8).",
+          why: "Kẻ giữa gửi lại được dữ liệu 0-RTT đã bắt, nên `POST /payments` có thể chạy hai lần (https://www.rfc-editor.org/rfc/rfc8446#section-8). Server chống replay thế nào (425 Too Early, hoãn xử lý): xem QUIC: connection ID, 0-RTT, recovery.",
         },
         {
           t: "**mTLS** hợp service-to-service kiểu zero trust, API B2B và thiết bị IoT, không hợp người dùng trình duyệt.",

@@ -1,0 +1,108 @@
+BK.sim({
+  id: "job-scheduling",
+  title: "Scheduler Agent Supervisor: lần chạy quá hạn và ghi muộn",
+  topics: ["job-scheduling"],
+  scenario: "Lần chạy run-1 của đơn order-42 đã trừ tiền rồi treo trước khi ghi kết quả; supervisor cho chạy lại bằng run-2, rồi run-1 tỉnh dậy và ghi muộn.",
+  context: "Mỗi đơn có một bản ghi trong **state store** (kho trạng thái bền): `ProcessState`, `LockedBy` (id của lần chạy đang giữ đơn), `CompleteBy` (hạn chót), `FailureCount`. Lần chạy quá hạn vẫn có thể đang sống, nên hai lần chạy có thể chồng nhau (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
+  h: 320,
+  nodes: [
+    { id: "sched", x: 320, y: 40, label: "Scheduler" },
+    { id: "sup", x: 95, y: 250, label: "Supervisor" },
+    { id: "store", x: 320, y: 170, label: "State store", w: 160, s: "Pending · LockedBy=null" },
+    { id: "a1", x: 565, y: 85, label: "Agent run-1" },
+    { id: "a2", x: 565, y: 250, label: "Agent run-2" },
+    { id: "svc", x: 725, y: 170, label: "Dịch vụ thanh toán", w: 130, s: "chưa trừ tiền" },
+  ],
+  variants: [
+    {
+      name: "Ghi không điều kiện",
+      steps: [
+        {
+          note: "Scheduler **chiếm** order-42 bằng một cập nhật có điều kiện, đặt `LockedBy=run-1`, rồi giao việc cho agent.",
+          msgs: [["sched", "store", "SET LockedBy=run-1 WHERE null"], ["store", "sched", "1 dòng", "ok"], ["sched", "a1", "xử lý order-42"]],
+          set: { store: "Processing · run-1", a1: "hạn 10:01" },
+          detail: "Cập nhật chỉ thành công khi `LockedBy` còn null và trạng thái là `Pending`, nên hai scheduler cùng thấy đơn này thì chỉ một bên chiếm được. Lần chạy đặt `CompleteBy` là hạn nó phải xong.",
+        },
+        {
+          note: "Agent run-1 gọi dịch vụ với khoá idempotency **ngẫu nhiên**, được trừ tiền, rồi **treo** trước khi ghi kết quả.",
+          msgs: [["a1", "svc", "charge · key=rand-1"], ["svc", "a1", "OK · biên lai A", "ok"]],
+          set: { svc: "đã trừ tiền 1 lần", a1: "treo (GC pause)" },
+          bad: ["a1"],
+          detail: "Treo có thể do GC pause, máy quá tải hay mạng chập chờn. Tiền đã bị trừ nhưng state store không biết, bản ghi vẫn là `Processing`.",
+        },
+        {
+          note: "Quá 10:01, supervisor thấy đơn vẫn `Processing` mà đã quá `CompleteBy`, nên **trả đơn về `Pending`**.",
+          msgs: [["sup", "store", "quét Processing quá hạn"], ["sup", "store", "SET Pending, LockedBy=null"], ["store", "sup", "1 dòng", "ok"]],
+          set: { store: "Pending · lỗi 1 lần", sup: "FailureCount=1" },
+          detail: "Supervisor kiểm `LockedBy` vẫn là run-1 rồi mới tăng `FailureCount`, xoá `LockedBy`, đặt hạn mới. Nó không phân biệt được run-1 chết hay chỉ chậm, vì bản ghi của hai trường hợp giống hệt nhau.",
+        },
+        {
+          note: "Scheduler chiếm lại đơn với `LockedBy=run-2` và giao cho agent run-2.",
+          msgs: [["sched", "store", "SET LockedBy=run-2 WHERE null"], ["store", "sched", "1 dòng", "ok"], ["sched", "a2", "xử lý order-42"]],
+          set: { store: "Processing · run-2", a2: "hạn 10:03" },
+          detail: "Mỗi lần chạy có id riêng theo số lần thử, nên state store biết run-2 là chủ hiện tại. run-1 vẫn đang sống và không ai báo cho nó.",
+        },
+        {
+          note: "Agent run-2 gọi dịch vụ với khoá **mới**, dịch vụ coi là đơn mới và **trừ tiền lần hai**.",
+          msgs: [["a2", "svc", "charge · key=rand-2"], ["svc", "a2", "OK · biên lai B", "warn"], ["a2", "store", "SET Processed, biên lai B", "ok"]],
+          set: { svc: "đã trừ tiền 2 lần", store: "Processed · biên lai B", a2: "xong" },
+          bad: ["svc"],
+          detail: "Dịch vụ chỉ khử trùng được khi hai lần gọi mang cùng một khoá. Khoá sinh ngẫu nhiên mỗi lần chạy thì lần chạy lại trông như một yêu cầu hoàn toàn mới.",
+        },
+        {
+          note: "run-1 tỉnh dậy, ghi kết quả **không kiểm `LockedBy`** và đè lên kết quả của run-2.",
+          msgs: [["a1", "store", "SET Processed, biên lai A", "err"]],
+          set: { store: "Processed · biên lai A", a1: "tưởng mình là chủ" },
+          bad: ["store", "a1"],
+          detail: "Bản ghi giờ trỏ tới biên lai A, còn biên lai B mất dấu, trong khi khách bị trừ tiền hai lần. Chạy lại an toàn chỉ khi bước là idempotent và lần chạy cũ không ghi đè được lần mới.",
+          lesson: "Supervisor cho chạy lại nghĩa là một bước có thể chạy hai lần chồng nhau; thiếu khoá idempotency ổn định và lệnh ghi có điều kiện thì dữ liệu sai im lặng.",
+        },
+      ],
+    },
+    {
+      name: "Ghi có điều kiện + khoá ổn định",
+      steps: [
+        {
+          note: "Scheduler **chiếm** order-42 bằng một cập nhật có điều kiện, đặt `LockedBy=run-1`, rồi giao việc cho agent.",
+          msgs: [["sched", "store", "SET LockedBy=run-1 WHERE null"], ["store", "sched", "1 dòng", "ok"], ["sched", "a1", "xử lý order-42"]],
+          set: { store: "Processing · run-1", a1: "hạn 10:01" },
+          detail: "Giống nhánh trước: chỉ một scheduler chiếm được đơn. `LockedBy` là id của **riêng lần chạy này**, không phải id của máy.",
+        },
+        {
+          note: "Agent run-1 gọi dịch vụ với khoá idempotency **theo mã đơn**, được trừ tiền, rồi **treo**.",
+          msgs: [["a1", "svc", "charge · key=order-42"], ["svc", "a1", "OK · biên lai A", "ok"]],
+          set: { svc: "order-42: biên lai A", a1: "treo (GC pause)" },
+          bad: ["a1"],
+          detail: "Khoá lấy từ mã đơn nên mọi lần thử của cùng đơn đều mang cùng khoá. Pattern khuyên agent truyền một định danh ổn định qua các lần retry để dịch vụ phía sau khử trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
+        },
+        {
+          note: "Quá 10:01, supervisor thấy đơn vẫn `Processing` mà đã quá `CompleteBy`, nên **trả đơn về `Pending`**.",
+          msgs: [["sup", "store", "quét Processing quá hạn"], ["sup", "store", "SET Pending, LockedBy=null"], ["store", "sup", "1 dòng", "ok"]],
+          set: { store: "Pending · lỗi 1 lần", sup: "FailureCount=1" },
+          detail: "Nếu `FailureCount` vượt ngưỡng, supervisor chuyển đơn sang `Error` và báo người vận hành thay vì cho chạy lại mãi. Ở đây mới lỗi lần đầu nên được chạy lại.",
+        },
+        {
+          note: "Scheduler chiếm lại đơn với `LockedBy=run-2` và giao cho agent run-2.",
+          msgs: [["sched", "store", "SET LockedBy=run-2 WHERE null"], ["store", "sched", "1 dòng", "ok"], ["sched", "a2", "xử lý order-42"]],
+          set: { store: "Processing · run-2", a2: "hạn 10:03" },
+          detail: "Từ đây mọi lệnh ghi trạng thái phải kèm điều kiện `LockedBy` khớp với lần chạy của mình.",
+        },
+        {
+          note: "Agent run-2 gọi với **cùng khoá** order-42; dịch vụ trả lại biên lai A, **không trừ tiền lần hai**.",
+          msgs: [["a2", "svc", "charge · key=order-42"], ["svc", "a2", "đã có · biên lai A", "ok"], ["a2", "store", "SET Processed WHERE run-2", "ok"]],
+          set: { svc: "vẫn chỉ trừ 1 lần", store: "Processed · biên lai A", a2: "xong" },
+          good: ["svc"],
+          detail: "Dịch vụ nhận ra khoá đã xử lý nên trả kết quả cũ thay vì làm lại. Lệnh ghi của run-2 thành công vì `LockedBy` đúng là run-2.",
+        },
+        {
+          note: "run-1 tỉnh dậy, ghi kèm `WHERE LockedBy=run-1`; **0 dòng** khớp nên lệnh ghi bị từ chối.",
+          msgs: [["a1", "store", "SET Processed WHERE run-1", "warn"], ["store", "a1", "0 dòng · bị từ chối", "err"]],
+          set: { store: "Processed · run-2 giữ", a1: "biết mình đã mất đơn" },
+          good: ["store"],
+          detail: "Pattern yêu cầu mỗi cập nhật kiểm `LockedBy` vẫn khớp, để lần chạy quá hạn không đổi được trạng thái của lần thay thế. Scheduler cũng phải bỏ qua phản hồi đến muộn (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
+          lesson: "Không scheduler nào loại hẳn chạy trùng, kể cả K8s CronJob (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/): cần khoá idempotency ổn định cho tác dụng ngoài và lệnh ghi có điều kiện `LockedBy` cho trạng thái.",
+        },
+      ],
+    },
+  ],
+});

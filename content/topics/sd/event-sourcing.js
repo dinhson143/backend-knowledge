@@ -20,6 +20,11 @@ BK.topic({
       caption: "Hai request cùng đặt ghế: cả hai đọc version 7, chỉ append đầu tiên khớp expected version; bên sau nạp lại, kiểm luật lại và từ chối vì hết ghế.",
       source: "https://docs.kurrent.io/clients/node/v1.3/appending-events",
     },
+    {
+      src: "content/svg/event-sourcing-rebuild.svg",
+      caption: "Rebuild projection qua bốn bước: dừng processor, reset checkpoint và xoá view, replay chỉ ghi view với handler side effect bị tắt, rồi bắt kịp event mới.",
+      source: "https://docs.axoniq.io/axon-framework-reference/4.11/events/event-processors/streaming/",
+    },
   ],
   sections: [
     {
@@ -93,8 +98,8 @@ BK.topic({
       },
       points: [
         {
-          t: "Khoá chính là cách tự dựng; Azure nói DB quan hệ phải tự làm đọc theo stream, concurrency và snapshot.",
-          why: "Hai request cùng đọc một version sẽ cùng tính ra version kế tiếp, nên `INSERT` của bên sau trùng khoá chính và bị database từ chối; bên đó nạp lại stream rồi thử lại. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
+          t: "Khoá chính là cách tự dựng; theo Azure, trên DB quan hệ bạn phải tự làm phần đọc theo stream, kiểm concurrency và snapshot.",
+          why: "Hai request cùng đọc một version sẽ cùng ghi version kế tiếp, nên `INSERT` đến sau trùng khoá chính và bị database từ chối. Bên bị từ chối nạp lại stream, kiểm luật rồi thử lại như vòng đã mô tả ở mục trước. Store chuyên dụng có sẵn các việc đó (https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).",
         },
       ],
     },
@@ -147,6 +152,10 @@ BK.topic({
     {
       t: "**Sửa sai bằng compensating event** — event đã lưu không bao giờ bị sửa.",
       why: "`ReservationCanceled` bù cho `SeatsReserved`; cả hai cùng nằm trong stream. Bug sinh event sai thì cần event bù hoặc upcaster lúc replay. Xem Event Versioning & Crypto-Shredding.",
+    },
+    {
+      t: "**Lỗi người phục hồi được** — bug trong code chỉ làm hỏng view; sửa code rồi replay từ event là view đúng lại.",
+      why: "Ở bảng CRUD, một bản deploy lỗi ghi đè giá trị cũ nên giá trị đúng mất hẳn; event store chỉ append nên event gốc vẫn còn sau sự cố. Nathan Marz gọi đây là chịu lỗi người (human fault tolerance) và coi nó quan trọng hơn chịu lỗi máy (https://nathanmarz.com/blog/how-to-beat-the-cap-theorem.html). Fowler mô tả cùng cách: sửa logic rồi xử lý lại các event đã lưu (https://martinfowler.com/eaaDev/EventSourcing.html).",
     },
     {
       t: "**Version chỉ bảo vệ một stream** — luật xuyên hai aggregate cần saga hoặc xử lý bù.",

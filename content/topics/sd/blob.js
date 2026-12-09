@@ -48,19 +48,19 @@ BK.topic({
       points: [
         {
           t: "**Presigned URL** — client upload thẳng lên S3 bằng URL chỉ PUT một key, hết hạn sau vài phút.",
-          why: "Backend chỉ ký một request nhỏ thay vì truyền 2GB.",
+          why: "Byte đi thẳng từ client tới S3, nên backend chỉ ký một request nhỏ thay vì tự nhận rồi chuyển tiếp 2GB. Sáu bước của luồng upload đầy đủ nằm ở bài Handling Large Blobs.",
         },
         {
           t: "**CDN phía trước** — client đọc file qua CDN đặt trước bucket.",
           why: "URL ổn định nên làm origin cho CDN được.",
         },
         {
-          t: "**Chunking** — S3 multipart upload chia file, upload song song, part lỗi chỉ retry part đó.",
-          why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu. Part 100MB thì chỉ mất một part. Xem Content-Defined Chunking & Dedup khi cần dedup và delta sync.",
+          t: "**Multipart** — S3 chia file thành part, upload song song, part lỗi chỉ retry part đó.",
+          why: "File 5GB một request mà rớt mạng ở 90% là làm lại từ đầu; chia thành part 100MB thì chỉ phải gửi lại đúng part bị lỗi. Cách resume và giới hạn số part, kích thước part nằm ở bài Resumable upload và presigned URL.",
         },
         {
-          t: "**Chốt upload** — metadata ở trạng thái chờ, chỉ chuyển sang sẵn sàng khi S3 báo object đã được tạo.",
-          why: "Client có thể upload xong mà không gọi lại backend; S3 Event Notifications báo object mới, giao at-least-once nên handler phải idempotent (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Multipart bỏ dở vẫn giữ part và tốn dung lượng; lifecycle rule `AbortIncompleteMultipartUpload` dọn chúng sau số ngày đặt trước (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html).",
+          t: "**Chốt upload theo event** — metadata ở trạng thái chờ, chỉ chuyển sang sẵn sàng khi S3 báo object đã được tạo.",
+          why: "Client có thể upload xong mà không gọi lại backend. Event giao at-least-once nên handler phải idempotent, tức xử lý cùng một event hai lần vẫn cho cùng kết quả (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Cách dọn part dở dang và file mồ côi nằm ở bài Handling Large Blobs.",
         },
       ],
     },

@@ -48,10 +48,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Thứ tự trong `Annotated`**: before và wrap chạy từ phải sang trái, rồi after chạy từ trái sang phải.",
-      why: "Validator viết bằng decorator được đổi thành dạng annotated và thêm vào cuối, nên cùng luật thứ tự (https://pydantic.dev/docs/validation/latest/concepts/validators/). Đặt `Sku = Annotated[str, ...]` một lần rồi dùng lại cho nhiều model và cả hàm.",
-    },
-    {
       t: "**Báo lỗi bằng `raise ValueError`**, không dùng `assert` để kiểm dữ liệu đầu vào.",
       why: "`assert` bị bỏ qua khi Python chạy với `-O`, nên kiểm tra biến mất trên production. Cần đặt mã lỗi riêng thì dùng `PydanticCustomError` (https://pydantic.dev/docs/validation/latest/concepts/validators/).",
     },
@@ -84,6 +80,7 @@ BK.topic({
       points: [
         {
           t: "**Before chạy từ phải sang trái** — `strip` đứng cuối danh sách nên chạy đầu tiên, nhận chuỗi thô.",
+          why: "Validator viết bằng decorator được đổi thành dạng annotated và thêm vào cuối, nên theo cùng luật thứ tự (https://pydantic.dev/docs/validation/latest/concepts/validators/). Đặt `Sku = Annotated[str, ...]` một lần rồi dùng lại cho nhiều model và cả hàm.",
         },
         {
           t: "**Before tiếp theo đổi định dạng** — `dmy_to_iso` biến `\"15/12/2026\"` thành `\"2026-12-15\"`.",
@@ -94,7 +91,6 @@ BK.topic({
         },
         {
           t: "**After chạy từ trái sang phải** — `not_past` nhận `date` đã đúng kiểu, lỗi thì `raise ValueError`.",
-          why: "Kiểm bằng `raise ValueError` thay vì `assert`; lỗi ra loại `value_error` trong `ValidationError`.",
         },
         {
           t: "**After cuối ra giá trị** — `within_90_days` chạy sau `not_past`, giá trị nó trả về được gán vào field.",

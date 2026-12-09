@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**Hai service phải deploy cùng lúc** là dấu hiệu ranh giới sai, không phải bài toán điều phối deploy.",
-      why: "Azure đặt tiêu chí: không có phụ thuộc buộc hai service deploy cùng nhau (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Xem Service Decomposition.",
+      why: "Đây là distributed monolith; dấu hiệu và cách sửa ở Microservices Anti-patterns (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
     {
       t: "**Rollback chỉ an toàn** khi bản mới chưa ghi dữ liệu mà bản cũ không đọc được.",
@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**Kiểm N-1 trước deploy** bằng contract test với version đang chạy ở môi trường đích, không chỉ với nhánh main.",
-      why: "Bản main của provider có thể chưa deploy, nên test xanh với main không chứng minh tương thích với production. Pact `can-i-deploy` kiểm đúng điều này: bản sắp deploy đã verify thành công với các bản đang có ở môi trường đích chưa (https://docs.pact.io/pact_broker/can_i_deploy). Xem Contract Testing.",
+      why: "Bản main của provider có thể chưa deploy, nên test xanh với main không chứng minh tương thích với production. Pact `can-i-deploy` kiểm đúng điều này (https://docs.pact.io/pact_broker/can_i_deploy); xem Contract Testing.",
     },
   ],
   sections: [

@@ -1,0 +1,103 @@
+BK.sim({
+  id: "arch-ddd-tactical",
+  title: "Domain event: dispatch trước hay sau commit",
+  topics: ["arch-ddd-tactical", "outbox-cdc"],
+  scenario: "Use case đặt đơn #42: aggregate `Order` ghi event `OrderPlaced`, handler kho phải trừ tồn kho nhưng gặp lỗi, và đơn còn hay mất tuỳ lúc dispatch event.",
+  context: "Aggregate chỉ **ghi** event vào danh sách; application service quyết định dispatch **ngay trước** hay **ngay sau** commit. Chọn trước thì side effect nằm chung transaction, chọn sau thì thành nhiều transaction và phải chịu eventual consistency (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation). Theo dõi dưới DB: đơn #42 đã lưu chưa.",
+  h: 330,
+  variants: [
+    {
+      name: "Trước commit: chung transaction",
+      nodes: [
+        { id: "svc", x: 95, y: 165, label: "PlaceOrder", s: "application service" },
+        { id: "order", x: 320, y: 55, label: "Order #42", s: "DRAFT" },
+        { id: "tx", x: 360, y: 270, label: "DB transaction", w: 150, s: "chưa mở" },
+        { id: "inv", x: 620, y: 165, label: "Handler kho", s: "chờ event" },
+      ],
+      steps: [
+        {
+          note: "Application service mở transaction và nạp `Order #42` qua repository.",
+          msgs: [["svc", "tx", "BEGIN · load #42"], ["tx", "svc", "Order DRAFT", "ok"]],
+          set: { tx: "BEGIN · đã đọc #42", svc: "đã nạp Order" },
+          detail: "Application service chỉ điều phối use case: nạp, gọi root, lưu. Nó không chứa luật nghiệp vụ (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design).",
+        },
+        {
+          note: "Gọi `order.place()`: root kiểm invariant, đổi sang PLACED và **thêm** `OrderPlaced` vào danh sách event.",
+          msgs: [["svc", "order", "place()"]],
+          set: { order: "PLACED · events: 1" },
+          good: ["order"],
+          detail: "`AddDomainEvent` chỉ thêm event vào danh sách trong bộ nhớ, chưa handler nào chạy. Tách ghi khỏi dispatch giúp test aggregate mà không kéo theo side effect.",
+        },
+        {
+          note: "Ngay **trước** commit, service dispatch `OrderPlaced` tới handler kho, chạy trong cùng process và cùng transaction.",
+          msgs: [["svc", "inv", "OrderPlaced (in-process)"]],
+          set: { inv: "chạy trong tx của đơn", svc: "dispatch trước commit" },
+          detail: "Đây là cách eShop dùng: MediatR gọi handler đồng bộ, handler dùng chung `DbContext` có vòng đời scoped, nên mọi thay đổi của handler nằm chung transaction với đơn.",
+        },
+        {
+          note: "Handler trừ tồn kho thì gặp lỗi (ví dụ lock timeout ở dòng tồn kho) và ném exception.",
+          msgs: [["inv", "tx", "UPDATE stock", "warn"], ["tx", "inv", "lock timeout", "err"]],
+          set: { inv: "ném exception" },
+          bad: ["inv"],
+          detail: "Lỗi nằm ở phần kho, không phải ở đơn: invariant của `Order` đã đúng. Nhưng vì handler chạy trước khi commit, exception chặn luôn lệnh lưu đơn.",
+        },
+        {
+          note: "Transaction **rollback** cả đơn lẫn phần kho; client nhận lỗi, đơn #42 không tồn tại.",
+          msgs: [["inv", "svc", "exception", "err"], ["svc", "tx", "ROLLBACK", "err"]],
+          set: { tx: "ROLLBACK · không có #42", order: "PLACED chỉ trong RAM", svc: "trả lỗi cho client" },
+          bad: ["tx", "svc"],
+          detail: "Hướng dẫn .NET: khi `SaveChanges` lỗi, transaction rollback mọi thay đổi, gồm cả side effect của các domain event handler. Mặt tốt: không bao giờ có đơn mà kho chưa trừ. Cách này chỉ dùng được khi transaction bao được nhiều aggregate, như EF Core với database quan hệ (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation).",
+          lesson: "Dispatch trước commit cho đơn và kho cùng thành công hoặc cùng rollback, nhưng lỗi ở handler phụ làm hỏng luôn use case chính và transaction giữ lock lâu hơn.",
+        },
+      ],
+    },
+    {
+      name: "Sau commit: qua outbox",
+      nodes: [
+        { id: "svc", x: 95, y: 165, label: "PlaceOrder", s: "application service" },
+        { id: "order", x: 255, y: 55, label: "Order #42", s: "DRAFT" },
+        { id: "db", x: 245, y: 270, label: "DB: orders + outbox", w: 170, s: "chưa mở" },
+        { id: "relay", x: 570, y: 270, label: "Outbox relay", s: "quét outbox" },
+        { id: "broker", x: 715, y: 195, label: "Broker", w: 120, s: "trống" },
+        { id: "inv", x: 480, y: 55, label: "Handler kho", s: "chờ event" },
+      ],
+      steps: [
+        {
+          note: "Service mở transaction cục bộ, nạp `Order #42` rồi gọi `place()`; root thêm `OrderPlaced` vào danh sách.",
+          msgs: [["svc", "db", "BEGIN · load #42"], ["db", "svc", "Order DRAFT", "ok"], ["svc", "order", "place()"]],
+          set: { db: "BEGIN · đã đọc #42", order: "PLACED · events: 1" },
+          good: ["order"],
+          detail: "Phần domain giống hệt cách kia: aggregate không biết event sẽ được gửi lúc nào. Chỉ application service đổi cách lưu và phát.",
+        },
+        {
+          note: "Trong **cùng** transaction, service lưu đơn và chèn event vào bảng outbox, rồi COMMIT.",
+          msgs: [["svc", "db", "INSERT order + outbox"], ["svc", "db", "COMMIT"], ["db", "svc", "OK", "ok"]],
+          set: { db: "#42 đã lưu · outbox: 1 chờ", svc: "trả 201 cho client" },
+          good: ["db"],
+          detail: "Bảng outbox nằm cùng database với dữ liệu domain, nên một transaction cục bộ ghi cả hai: lỗi ở đâu thì rollback cả hai. Nếu commit xong rồi mới publish thẳng lên broker, service sập giữa hai việc là mất event (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/subscribe-events).",
+        },
+        {
+          note: "Relay chạy riêng, đọc event chưa gửi trong outbox, publish lên broker rồi đánh dấu đã gửi.",
+          msgs: [["relay", "db", "đọc outbox"], ["db", "relay", "#42", "ok"], ["relay", "broker", "publish"], ["relay", "db", "đã gửi", "ok"]],
+          set: { relay: "đã publish #42", broker: "1 message", db: "#42 đã lưu · outbox: đã gửi" },
+          detail: "Hướng dẫn .NET gọi đây là dùng bảng như hàng đợi: một thread hoặc process riêng đọc bảng, publish, rồi dùng transaction cục bộ đánh dấu đã gửi. Publish lỗi thì event vẫn ở trạng thái chờ và được gửi lại sau.",
+        },
+        {
+          note: "Broker giao event cho handler kho; handler **sập giữa chừng**, chưa kịp ack.",
+          msgs: [["broker", "inv", "OrderPlaced #42"], ["inv", "broker", "không ack", "err"]],
+          set: { inv: "sập · chưa trừ kho", broker: "chờ giao lại" },
+          bad: ["inv"],
+          detail: "Đơn #42 vẫn còn vì đã commit từ bước 2. Trong lúc này đơn đã đặt nhưng kho chưa trừ: đó là eventual consistency giữa hai aggregate.",
+        },
+        {
+          note: "Broker **giao lại** event; handler kiểm id event chưa xử lý thì trừ kho và ack.",
+          msgs: [["broker", "inv", "giao lại #42", "warn"], ["inv", "broker", "ack", "ok"]],
+          set: { inv: "đã trừ kho", broker: "đã ack" },
+          good: ["inv"],
+          detail: "RabbitMQ đặt cờ `redelivered` cho message được đưa lại hàng đợi vì consumer chưa ack trước khi mất kết nối. Relay cũng có thể publish trùng, nên handler phải idempotent hoặc lọc trùng theo id event (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/subscribe-events).",
+          lesson: "Dispatch sau commit qua outbox giữ được đơn khi handler lỗi và không mất event, đổi lại kho chỉ khớp với đơn sau một lúc, handler phải chịu được event trùng, và lỗi nghiệp vụ ở kho cần bước bù.",
+        },
+      ],
+    },
+  ],
+});

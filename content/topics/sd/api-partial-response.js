@@ -47,8 +47,8 @@ BK.topic({
       title: "Request có field mask đi qua server",
       flow: true,
       points: [
-        { t: "**Client gửi mask** — `$fields=name,author` trên query, hoặc header `X-Goog-FieldMask`.", why: "Google Cloud coi field mask là system parameter, gửi qua query hoặc header (https://docs.cloud.google.com/apis/docs/system-parameters). Không gửi gì thì server trả đủ field." },
-        { t: "**Kiểm đường dẫn** theo AIP-161 trước khi đọc dữ liệu.", why: "Lệnh ghi gặp đường dẫn không tồn tại nên trả `INVALID_ARGUMENT`, lệnh đọc được phép bỏ qua (https://google.aip.dev/161). Không kiểm thì lỗi chính tả trong mask thành field rỗng âm thầm." },
+        { t: "**Client gửi mask** — `$fields=name,author` trên query, hoặc header `X-Goog-FieldMask`.", why: "Không gửi gì thì server trả đủ field, hoặc view mặc định API đã ghi rõ (https://google.aip.dev/157)." },
+        { t: "**Kiểm đường dẫn** theo AIP-161 trước khi đọc dữ liệu.", why: "Không kiểm thì lỗi chính tả trong mask thành field rỗng âm thầm. Gặp đường dẫn không tồn tại, lệnh ghi phải trả `INVALID_ARGUMENT`, còn lệnh đọc được phép bỏ qua (https://google.aip.dev/161)." },
         { t: "**Lọc theo quyền** độc lập với mask.", why: "Client bỏ mask là xin lại được mọi field, nên partial response không thay được phân quyền: field cấm phải bị chặn ở server dù client không xin. Đây là lỗi lộ thuộc tính API3, xem OWASP API Security Top 10." },
         { t: "**Đẩy mask xuống truy vấn** để bỏ join hoặc lời gọi service con không cần.", why: "Suy luận: chỉ cắt lúc serialize thì giảm byte trên mạng nhưng server vẫn đọc đủ; đẩy xuống truy vấn giảm cả I/O phía sau. Xem Serialization & kích thước payload." },
         { t: "**Trả đúng field đã xin**; cache tính mask vào key.", why: "Mask trong query nằm sẵn trong URL. Mask trong header thì response cần `Vary` header đó, vì `Vary` liệt kê header request ảnh hưởng tới response; thiếu nó cache trả nhầm bản của client khác (https://www.rfc-editor.org/rfc/rfc9110#section-12.5.5). Xem HTTP Caching: freshness, Vary, stale." },

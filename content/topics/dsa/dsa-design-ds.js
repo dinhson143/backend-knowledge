@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["Median của luồng số", "`add`, `median`", "Max-heap dưới + min-heap trên", "Hai heap lệch tối đa 1"],
-        why: "`add` O(log n), `median` O(1). Trước Python 3.14 nửa dưới lưu số âm; từ 3.14 có `heappush_max` (https://docs.python.org/3/library/heapq.html).",
+        why: "`add` O(log n), `median` O(1). Code mẫu và cách làm max-heap trong Python xem ở bài Heap & Top-K.",
       },
     ],
   },
@@ -371,7 +371,6 @@ BK.topic({
         "**155. Min Stack** (https://leetcode.com/problems/min-stack/): stack kèm min.",
         "**460. LFU Cache** (https://leetcode.com/problems/lfu-cache/): freq → danh sách LRU, `min_freq`.",
         "**380. Insert Delete GetRandom O(1)** (https://leetcode.com/problems/insert-delete-getrandom-o1/): list + dict chỉ số.",
-        "**295. Find Median from Data Stream** (https://leetcode.com/problems/find-median-from-data-stream/): hai heap.",
       ],
     },
     {
@@ -381,7 +380,6 @@ BK.topic({
         "**Node không lưu `key`**: bỏ node đầu xong không biết xoá key nào khỏi dict.",
         { t: "**LFU sai `min_freq`**: quên reset về 1 khi thêm key, hoặc tăng khi danh sách chưa rỗng.", why: "`popitem` chạy trên danh sách rỗng (`KeyError`) hoặc bỏ nhầm key." },
         "**LFU với `capacity = 0`**: `put` phải không làm gì.",
-        "**Min stack một biến `min`**: pop phần tử nhỏ nhất thì không còn biết min mới; lưu min kèm từng tầng.",
       ],
     },
   ],

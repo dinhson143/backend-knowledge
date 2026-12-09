@@ -23,7 +23,7 @@ BK.topic({
         rows: [
           {
             cells: ["**Incident commander**", "Cách bạn chia việc và quyết khi thiếu thông tin.", "“Vì sao chọn rollback thay vì sửa nóng?”"],
-            why: "Commander giữ bức tranh tổng và các việc chưa giao; định nghĩa đầy đủ bốn vai ở Incident Response & Postmortem. Chuyện commander hợp với cấp senior trở lên (gợi ý của site).",
+            why: "Commander giữ bức tranh tổng và các việc chưa giao; định nghĩa đầy đủ bốn vai ở Incident Response & Postmortem. Chuyện commander hợp với cấp senior trở lên.",
           },
           ["**Ops**", "Giả thuyết, thay đổi đã làm, cách tránh làm tệ hơn.", "“Làm sao biết thay đổi đó không gây thêm lỗi?”"],
           {

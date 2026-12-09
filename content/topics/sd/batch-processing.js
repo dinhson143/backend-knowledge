@@ -12,7 +12,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/batch-processing-shuffle-skew.svg",
-      caption: "Map, shuffle, reduce, và một key chiếm nửa dữ liệu làm một reducer gánh gần hết job.",
+      caption: "Bốn bước map, combiner, shuffle, reduce; key A chiếm nửa dữ liệu nên một reducer gánh gần hết job.",
       source: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
     },
   ],
@@ -100,6 +100,42 @@ BK.topic({
           why: "Cùng ý với write sharding của hot key: rải một key ra nhiều partition, trả giá bằng một bước gộp thêm.",
         },
         "**Tách riêng hot key** — xử lý nó bằng broadcast hay đường riêng, phần còn lại chạy bình thường.",
+      ],
+    },
+    {
+      title: "Tính lại toàn bộ hay tăng dần",
+      intro: "Dữ liệu gốc lớn dần mỗi ngày, nên job phải chọn cách cập nhật kết quả: tính lại từ đầu, hoặc chỉ xử lý phần mới.",
+      table: {
+        head: ["", "Tính lại toàn bộ (recompute)", "Tăng dần (incremental)"],
+        rows: [
+          {
+            cells: ["Mỗi lần chạy đọc", "Toàn bộ dữ liệu gốc, cả cũ lẫn mới.", "Chỉ dữ liệu mới, cộng với kết quả đang có."],
+            why: "Kho 30 TB nhận thêm 30 GB mỗi ngày thì job tăng dần chỉ đọc khoảng một phần nghìn so với job tính lại, nên rẻ và nhanh hơn nhiều bậc.",
+          },
+          {
+            cells: ["Kết quả phải lưu", "Chỉ đáp số, ví dụ số người xem riêng của mỗi URL.", "Đáp số cộng trạng thái phụ, ví dụ tập ID người đã xem mỗi URL."],
+            why: "Chỉ nhìn dữ liệu mới thì job phải biết ai đã xem trước đó mới đếm không trùng, nên view có thể lớn gần bằng dữ liệu gốc. Trung bình cũng phải lưu thêm tổng và số bản ghi. HyperLogLog thu nhỏ trạng thái nhưng kết quả thành gần đúng.",
+          },
+          {
+            cells: ["Deploy nhầm code", "Sửa code, lần chạy sau tự ra kết quả đúng.", "Phải tìm và chỉnh từng bản ghi đã bị tính sai."],
+            why: "Ví dụ code lỗi đếm mỗi lượt xem hai lần: bản tính lại xoá kết quả cũ nên lỗi biến mất sau lần chạy kế. Bản tăng dần đã cộng dồn số sai vào kết quả; log thiếu thông tin thì chỉ sửa được bằng ước lượng (https://nathanmarz.com/blog/how-to-beat-the-cap-theorem.html).",
+          },
+          {
+            cells: ["Đổi logic tính", "Logic mới áp cho toàn bộ lịch sử.", "Dữ liệu cũ vẫn mang logic cũ cho tới khi tính lại."],
+            why: "dbt ghi rõ: logic của incremental model đổi thì hàng mới lệch với hàng lịch sử, cần chạy `--full-refresh` để xoá bảng và dựng lại từ đầu (https://docs.getdbt.com/docs/build/incremental-models).",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Giữ đường tính lại toàn bộ** — chạy tăng dần cho rẻ, nhưng phải tính lại được từ dữ liệu gốc khi có bug.",
+          why: "Lỗi do người deploy là chuyện chắc chắn xảy ra trong đời một hệ dữ liệu. Giữ dữ liệu gốc bất biến và một job tính lại toàn bộ thì cách sửa luôn là sửa code rồi chạy lại; tăng dần chỉ là phần tối ưu thêm.",
+        },
+        {
+          t: "**Tính lại một phần** — chỉ tính lại các key có dữ liệu mới (partial recompute), rồi ghi đè kết quả cũ của chúng.",
+          why: "Key không có dữ liệu mới thì kết quả không đổi, nên bỏ qua được. Ví dụ của dbt: model đếm user hoạt động theo ngày tính lại ngày mới nhất và dùng `unique_key='date_day'` để cập nhật đúng dòng đó thay vì thêm dòng trùng (https://docs.getdbt.com/docs/build/incremental-models).",
+          note: "Bước đắt nhất là gom lịch sử của các key đó; quét dữ liệu gốc bằng bước chỉ có map, lọc theo tập key (hoặc Bloom filter), tránh shuffle toàn bộ.",
+        },
       ],
     },
     {

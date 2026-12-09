@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Data mesh của một shop: domain Order và Payment phát hành dữ liệu nguồn qua self-serve platform, policy chung chạy tự động khi phát hành, domain Khách hàng gộp hai nguồn, domain Marketing dựng feature riêng, analyst tìm product qua catalog rồi đọc trực tiếp</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .src { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .agg { fill: #f3eefe; stroke: #a78bfa; stroke-width: 1.2; }
+      .con { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .plat { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .gov { fill: #fdeef0; stroke: #e0788a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi domain tự phát hành dữ liệu như sản phẩm; platform và luật chung nối chúng thành mesh.</text>
+
+  <!-- Cột 1: source-aligned -->
+  <rect class="grp" x="16" y="40" width="210" height="260" rx="12"/>
+  <text class="hl" x="28" y="60">Source-aligned</text>
+  <rect class="src" x="30" y="74" width="182" height="96" rx="8"/>
+  <text class="hc" x="121" y="96">Domain Order</text>
+  <text class="sc" x="121" y="116">event order_placed</text>
+  <text class="sc" x="121" y="134">bất biến, có timestamp</text>
+  <text class="sc" x="121" y="152">+ snapshot theo ngày</text>
+  <rect class="src" x="30" y="188" width="182" height="96" rx="8"/>
+  <text class="hc" x="121" y="210">Domain Payment</text>
+  <text class="sc" x="121" y="230">event payment_captured</text>
+  <text class="sc" x="121" y="248">schema có version</text>
+  <text class="sc" x="121" y="266">owner + SLO</text>
+
+  <!-- Cột 2: aggregate -->
+  <rect class="grp" x="270" y="40" width="210" height="260" rx="12"/>
+  <text class="hl" x="282" y="60">Aggregate</text>
+  <rect class="agg" x="284" y="124" width="182" height="110" rx="8"/>
+  <text class="hc" x="375" y="148">Domain Khách hàng</text>
+  <text class="sc" x="375" y="168">lịch sử mua của khách</text>
+  <text class="sc" x="375" y="186">join theo customer_id chung</text>
+  <text class="sc" x="375" y="204">hẹp, một mục đích</text>
+
+  <!-- Cột 3: consumer-aligned và người dùng -->
+  <rect class="grp" x="524" y="40" width="220" height="260" rx="12"/>
+  <text class="hl" x="536" y="60">Consumer-aligned và người dùng</text>
+  <rect class="con" x="538" y="74" width="192" height="96" rx="8"/>
+  <text class="hc" x="634" y="96">Domain Marketing</text>
+  <text class="sc" x="634" y="116">feature dự đoán rời bỏ</text>
+  <text class="sc" x="634" y="134">nắn cho một use case</text>
+  <text class="sc" x="634" y="152">dựng lại được từ nguồn</text>
+  <rect class="box" x="538" y="188" width="192" height="96" rx="8"/>
+  <text class="hc" x="634" y="210">Analyst</text>
+  <text class="sc" x="634" y="230">tìm product, xin quyền</text>
+  <text class="sc" x="634" y="248">đọc thẳng từ domain,</text>
+  <text class="sc" x="634" y="266">không qua team trung tâm</text>
+
+  <!-- Governance -->
+  <rect class="gov" x="250" y="314" width="250" height="44" rx="8"/>
+  <text class="c" x="375" y="333">Governance liên bang</text>
+  <text class="sc" x="375" y="350">luật chung viết thành code</text>
+
+  <!-- Self-serve platform -->
+  <rect class="plat" x="16" y="376" width="728" height="68" rx="12"/>
+  <text class="hl" x="152" y="394">Self-serve platform: ba plane</text>
+  <rect class="box" x="28" y="402" width="230" height="34" rx="7"/>
+  <text class="c" x="143" y="423">Trải nghiệm: khai báo product</text>
+  <rect class="box" x="266" y="402" width="230" height="34" rx="7"/>
+  <text class="c" x="381" y="423">Hạ tầng: storage, quyền, query</text>
+  <rect class="box" x="504" y="402" width="228" height="34" rx="7"/>
+  <text class="c" x="618" y="423">Giám sát mesh: catalog</text>
+
+  <!-- 1 Order phát hành -->
+  <circle class="n" cx="30" cy="74" r="9"/><text class="nt" x="30" y="78">1</text>
+  <!-- 2 khai báo xuống platform -->
+  <path class="ln dash" d="M121,300 L121,400" marker-end="url(#a)"/>
+  <circle class="n" cx="137" cy="340" r="9"/><text class="nt" x="137" y="344">2</text>
+  <!-- 3 governance áp vào platform -->
+  <path class="ln" d="M375,358 L375,400" marker-end="url(#a)"/>
+  <circle class="n" cx="391" cy="378" r="9"/><text class="nt" x="391" y="382">3</text>
+  <!-- 4 Order, Payment → Khách hàng -->
+  <path class="ln" d="M212,122 L248,122 L248,160 L282,160" marker-end="url(#a)"/>
+  <path class="ln" d="M212,236 L248,236 L248,200 L282,200" marker-end="url(#a)"/>
+  <circle class="n" cx="248" cy="180" r="9"/><text class="nt" x="248" y="184">4</text>
+  <!-- 5 Khách hàng → Marketing -->
+  <path class="ln" d="M466,150 L500,150 L500,122 L536,122" marker-end="url(#a)"/>
+  <circle class="n" cx="500" cy="136" r="9"/><text class="nt" x="500" y="140">5</text>
+  <!-- 6 catalog → Analyst -->
+  <path class="ln" d="M634,402 L634,286" marker-end="url(#a)"/>
+  <circle class="n" cx="650" cy="340" r="9"/><text class="nt" x="650" y="344">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="462" x2="740" y2="462" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">1</text>
+  <text class="lg" x="42" y="488">Order phát hành event bất biến kèm snapshot ngày.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">2</text>
+  <text class="lg" x="42" y="514">Team khai báo schema, owner, SLO; platform tự cấp.</text>
+  <circle class="n" cx="28" cy="536" r="8"/><text class="nt" x="28" y="540">3</text>
+  <text class="lg" x="42" y="540">Policy chung (PII, customer_id) chạy khi phát hành.</text>
+  <circle class="n" cx="388" cy="484" r="8"/><text class="nt" x="388" y="488">4</text>
+  <text class="lg" x="402" y="488">Domain Khách hàng gộp Order và Payment.</text>
+  <circle class="n" cx="388" cy="510" r="8"/><text class="nt" x="388" y="514">5</text>
+  <text class="lg" x="402" y="514">Marketing dựng feature riêng từ dữ liệu gộp.</text>
+  <circle class="n" cx="388" cy="536" r="8"/><text class="nt" x="388" y="540">6</text>
+  <text class="lg" x="402" y="540">Analyst tìm qua catalog rồi đọc thẳng từ domain.</text>
+  <text class="sc" x="380" y="566">Nét đứt: khai báo với platform. Nét liền: dữ liệu hoặc luật đi theo hướng mũi tên.</text>
+</svg>

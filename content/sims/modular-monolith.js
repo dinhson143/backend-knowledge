@@ -1,0 +1,112 @@
+BK.sim({
+  id: "modular-monolith",
+  title: "Event giữa hai module: listener đồng bộ vs @ApplicationModuleListener",
+  topics: ["modular-monolith"],
+  scenario: "Module Order hoàn tất đơn rồi phát event `OrderCompleted`; listener ở module Billing tạo hoá đơn nhưng ném lỗi, xem lỗi đó có kéo đổ cả đơn hàng không.",
+  context: "Spring publish event **đồng bộ** theo mặc định, nên listener chạy trong cùng transaction với code phát event. Spring Modulith đề xuất `@ApplicationModuleListener` (async, sau commit, transaction mới) kèm **Event Publication Registry** ghi lại event chưa xử lý xong (https://docs.spring.io/spring-modulith/reference/events.html).",
+  h: 340,
+  variants: [
+    {
+      name: "Listener đồng bộ (mặc định)",
+      nodes: [
+        { id: "order", x: 90, y: 60, label: "Module Order", w: 150 },
+        { id: "bus", x: 390, y: 60, label: "Spring events", w: 150 },
+        { id: "billing", x: 690, y: 150, label: "Billing listener", w: 150 },
+        { id: "db", x: 90, y: 270, label: "Database", w: 150, s: "#42 = PENDING" },
+      ],
+      steps: [
+        {
+          note: "`order.complete()` chạy trong `@Transactional`, cập nhật đơn #42 sang **COMPLETED** nhưng chưa commit.",
+          msgs: [["order", "db", "UPDATE status=COMPLETED"]],
+          set: { db: "#42 = COMPLETED (chưa commit)" },
+          detail: "Thay đổi mới nằm trong transaction đang mở. Nếu transaction này rollback thì đơn quay về PENDING như chưa có gì xảy ra.",
+        },
+        {
+          note: "Order gọi `publishEvent(OrderCompleted)`; Spring gọi listener **ngay trên cùng thread**.",
+          msgs: [["order", "bus", "publishEvent(OrderCompleted)"], ["bus", "billing", "gọi on(event) đồng bộ"]],
+          set: { billing: "chạy trong tx gốc" },
+          detail: "`publishEvent` chỉ trả về khi mọi listener đồng bộ đã chạy xong. Listener dùng chung transaction với Order, nên mọi thứ nó ghi cũng chung số phận với đơn hàng (https://docs.spring.io/spring-modulith/reference/events.html).",
+        },
+        {
+          note: "Billing ghi hoá đơn vào cùng transaction, rồi **ném exception** (ví dụ thiếu mã số thuế).",
+          msgs: [["billing", "db", "INSERT invoice"], ["billing", "bus", "throw exception", "err"]],
+          set: { billing: "lỗi", db: "#42 + invoice (chưa commit)" },
+          bad: ["billing"],
+          detail: "Lỗi này thuộc riêng nghiệp vụ hoá đơn. Bản thân việc hoàn tất đơn hàng không sai gì.",
+        },
+        {
+          note: "Exception lan ngược qua `publishEvent` về `order.complete()`.",
+          msgs: [["bus", "order", "exception lan ra", "err"]],
+          bad: ["order"],
+          detail: "Vì gọi đồng bộ, lỗi của listener trở thành lỗi của chính lời gọi phát event. Order không có cách nào biết lỗi này \"không quan trọng\" với mình.",
+        },
+        {
+          note: "Spring **rollback** cả transaction: đơn #42 quay về PENDING, không có hoá đơn.",
+          msgs: [["order", "db", "ROLLBACK", "err"]],
+          set: { db: "#42 = PENDING · 0 invoice" },
+          bad: ["order", "db"],
+          detail: "Tài liệu Spring Modulith nói rõ mặt trái này: thêm listener là nới rộng ranh giới transaction, và một chức năng phụ hỏng có thể làm hỏng cả transaction (https://docs.spring.io/spring-modulith/reference/events.html).",
+        },
+        {
+          note: "Người dùng thấy lỗi \"không đặt được đơn\", dù lỗi nằm ở Billing.",
+          bad: ["order"],
+          detail: "Mô hình nhất quán đơn giản (hoặc cả hai thành công, hoặc không cái nào), nhưng hai module vẫn dính chặt nhau lúc chạy dù code đã tách bằng event.",
+          lesson: "Listener đồng bộ chạy trong transaction của bên phát: lỗi ở module nghe kéo rollback luôn nghiệp vụ của module phát.",
+        },
+      ],
+    },
+    {
+      name: "@ApplicationModuleListener + Registry",
+      nodes: [
+        { id: "order", x: 90, y: 60, label: "Module Order", w: 150 },
+        { id: "bus", x: 390, y: 60, label: "Spring events", w: 150 },
+        { id: "billing", x: 690, y: 150, label: "Billing listener", w: 150 },
+        { id: "db", x: 90, y: 270, label: "Database", w: 150, s: "#42 = PENDING" },
+        { id: "reg", x: 390, y: 270, label: "Publication Registry", w: 170, s: "rỗng" },
+      ],
+      steps: [
+        {
+          note: "`order.complete()` cập nhật đơn #42 rồi `publishEvent(OrderCompleted)` trong transaction đang mở.",
+          msgs: [["order", "db", "UPDATE status=COMPLETED"], ["order", "bus", "publishEvent(OrderCompleted)"]],
+          set: { db: "#42 = COMPLETED (chưa commit)" },
+          detail: "`@ApplicationModuleListener` gộp `@Async`, `@Transactional(propagation = REQUIRES_NEW)` và `@TransactionalEventListener`. Listener kiểu transactional mặc định chỉ chạy **sau khi** transaction gốc commit (https://docs.spring.io/spring-modulith/reference/events.html).",
+        },
+        {
+          note: "Registry ghi một **publication** cho Billing, trong **cùng transaction** với đơn hàng.",
+          msgs: [["bus", "reg", "ghi publication (cùng tx)"]],
+          set: { reg: "Billing · chưa xong" },
+          detail: "Registry tìm các transactional listener sẽ nhận event và ghi một entry cho mỗi listener vào event publication log, như một phần của transaction nghiệp vụ gốc. Entry nằm trong DB nên cùng commit hoặc cùng rollback với đơn hàng (https://docs.spring.io/spring-modulith/reference/events.html).",
+        },
+        {
+          note: "Transaction gốc **commit**: đơn #42 là COMPLETED, publication cũng được lưu bền.",
+          msgs: [["order", "db", "COMMIT", "ok"]],
+          set: { db: "#42 = COMPLETED" },
+          good: ["order", "db"],
+          detail: "Order trả kết quả cho người dùng ngay, không chờ Billing. Từ đây, nếu Billing lỗi thì event vẫn không mất vì đã nằm trong registry.",
+        },
+        {
+          note: "Billing chạy **async** trong transaction mới và **ném exception**; chỉ phần hoá đơn bị rollback.",
+          msgs: [["bus", "billing", "on(event) · thread khác"], ["billing", "reg", "listener lỗi", "err"]],
+          set: { billing: "lỗi · tx mới rollback", reg: "chưa xong · FAILED" },
+          bad: ["billing"],
+          detail: "Listener chạy trên thread khác nên exception không lan về Order. Khi listener lỗi, entry giữ nguyên trạng thái chưa hoàn tất để ứng dụng tự chọn cách thử lại; từ Spring Modulith 2.0 entry được gắn trạng thái `FAILED` (https://docs.spring.io/spring-modulith/reference/events.html).",
+        },
+        {
+          note: "Sau khi sửa lỗi, ứng dụng **resubmit** publication chưa xong; Billing tạo được hoá đơn.",
+          msgs: [["reg", "billing", "resubmit OrderCompleted", "warn"], ["billing", "db", "INSERT invoice", "ok"]],
+          set: { billing: "tạo invoice OK", db: "#42 = COMPLETED · invoice" },
+          good: ["billing"],
+          detail: "Có thể resubmit qua bean `IncompleteEventPublications` (lọc theo điều kiện hoặc theo tuổi), `FailedEventPublications` từ bản 2.0, hoặc bật `spring.modulith.events.republish-outstanding-events-on-restart` để publish lại khi khởi động (https://docs.spring.io/spring-modulith/reference/events.html).",
+        },
+        {
+          note: "Listener chạy thành công, aspect bao quanh nó **đánh dấu completed** cho publication.",
+          msgs: [["billing", "reg", "mark completed", "ok"]],
+          set: { reg: "Billing · completed" },
+          good: ["reg"],
+          detail: "Mặc định entry được cập nhật ngày hoàn tất (`completion-mode=UPDATE`); có thể chọn `DELETE` hoặc `ARCHIVE` để khỏi tự dọn bảng (https://docs.spring.io/spring-modulith/reference/events.html). Resubmit có thể giao lại một event mà listener đã xử lý một phần, nên listener cần idempotent.",
+          lesson: "`@ApplicationModuleListener` tách lỗi của module nghe khỏi transaction của module phát; Event Publication Registry lưu event cùng transaction gốc để thử lại, không mất.",
+        },
+      ],
+    },
+  ],
+});

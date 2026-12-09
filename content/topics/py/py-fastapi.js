@@ -42,15 +42,15 @@ BK.topic({
       points: [
         {
           t: "**Lifespan mở resource** — pool DB, httpx client tạo trước khi nhận request; phần sau `yield` đóng chúng khi app tắt.",
-          why: "Mở một lần thì mọi request dùng chung pool và client, không mở lại mỗi request (https://fastapi.tiangolo.com/advanced/events/).",
+          why: "Mở một lần thì mọi request dùng chung pool và client (xem HTTP Client: httpx, Pool & Timeout). Lifespan chỉ chạy cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/events/).",
         },
         {
           t: "**Giải `Depends`** — mỗi dependency chạy một lần trong request, kết quả dùng chung cho mọi chỗ xin nó.",
-          why: "Kết quả được cache cho các dependant trong cùng request (https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/), nên ba dependency cùng xin `get_conn` dùng chung một connection.",
+          why: "Kết quả được cache cho các dependant trong cùng request (https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/), nên ba dependency cùng xin `get_conn` dùng chung một connection. Muốn chạy lại thì đặt `use_cache=False`; không có cache giữa các request.",
         },
         {
           t: "**Chạy endpoint** — `async def` chạy trên event loop; `def` chạy trong threadpool 40 token.",
-          why: "Lời gọi blocking trong `async def` chặn mọi request của worker; `def` thì mỗi lời gọi giữ một token tới khi xong (https://fastapi.tiangolo.com/async/, https://starlette.dev/threadpool/).",
+          why: "Lời gọi blocking trong `async def` chặn mọi request của worker (https://fastapi.tiangolo.com/async/). Endpoint `def` thì mỗi lời gọi giữ một token, tức một chỗ trong threadpool, cho tới khi xong (https://starlette.dev/threadpool/).",
         },
         {
           t: "**Gửi response** — rồi teardown phần sau `yield` của dependency, mặc định sau khi response đã gửi.",
@@ -109,16 +109,8 @@ BK.topic({
           why: "FastAPI gọi dependency mỗi request và gán kết quả vào tham số (https://fastapi.tiangolo.com/tutorial/dependencies/). `Annotated` được khuyên dùng từ 0.95.0.",
         },
         {
-          t: "**Cache trong một request** — `get_current_user` dùng ở nhiều chỗ chỉ chạy một lần mỗi request.",
-          why: "Muốn chạy lại thì đặt `use_cache=False`; không có cache giữa các request. Kết quả cache cho các dependant trong request (https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/).",
-        },
-        {
           t: "**Dependency có `yield`** — teardown mặc định chạy **sau khi gửi response**; `scope=\"function\"` (0.121.0) chạy trước. Bắt exception thì phải `raise` lại.",
           why: "0.106.0 từng chạy teardown trước khi gửi để không giữ resource, nhưng `StreamingResponse` mất session đang dùng; 0.118.0 đổi lại (https://fastapi.tiangolo.com/advanced/advanced-dependencies/). Nuốt lỗi thì client nhận 500 mà server không có log (https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/).",
-        },
-        {
-          t: "**Lifespan một lần mỗi process**, chỉ cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/events/).",
-          why: "Client HTTP dùng chung cho mọi request cũng mở ở đây: xem HTTP Client: httpx, Pool & Timeout.",
         },
       ],
     },
@@ -200,9 +192,6 @@ BK.topic({
     },
     "**`response_model` lọc output** — `password` không có trong `UserOut` thì không ra client; chặn rò dữ liệu nhạy cảm (https://fastapi.tiangolo.com/tutorial/response-model/).",
     "**WebSocket và SSE** có endpoint riêng (`@app.websocket`, `EventSourceResponse`). Xem WebSocket & SSE trong FastAPI.",
-  ],
-  tips: [
-    "Câu background task mất khi restart: job queue bền có retry, task idempotent; đi cùng thay đổi DB thì dùng outbox.",
   ],
   cards: [
     ["Endpoint `async def` gọi driver DB đồng bộ thì sao?", "Chặn event loop, mọi request của worker chờ. Khai báo `def`, dùng driver async, hoặc `asyncio.to_thread`."],

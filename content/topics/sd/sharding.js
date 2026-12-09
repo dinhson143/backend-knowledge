@@ -112,12 +112,8 @@ BK.topic({
       title: "Cần nhớ",
       points: [
         {
-          t: "**Hash tất định** — cùng input luôn ra cùng output, dù phân bố trông như đều.",
-          why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một hot key thì hash không chia nhỏ được tải.",
-        },
-        {
           t: "**Global secondary index** — index theo cột khác shard key, chia partition riêng.",
-          why: "Query theo cột đó khỏi hỏi mọi shard. Đổi lại index cập nhật bất đồng bộ: GSI của DynamoDB chỉ eventually consistent, đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). Xem Partitioning & Secondary Index.",
+          why: "Nhờ vậy query theo cột đó không phải hỏi mọi shard. Đổi lại, GSI của DynamoDB cập nhật bất đồng bộ nên chỉ eventually consistent: đọc ngay sau ghi có thể chưa thấy (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). Chọn local hay global index: xem bài Partitioning & Secondary Index.",
         },
       ],
     },

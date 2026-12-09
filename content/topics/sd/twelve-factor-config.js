@@ -48,12 +48,8 @@ BK.topic({
       why: "Mỗi biến là một núm độc lập, đặt riêng cho từng deploy, nên thêm môi trường mới không phải nhân bản cả bộ config (https://12factor.net/config).",
     },
     {
-      t: "**Microservice chassis** là framework nền cho service mới: build logic dùng lại, cùng config, log, health check, metric, tracing, bảo mật, discovery, circuit breaker.",
-      why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html). Dựng service mới từ template và ghi owner vào catalog: xem Service Catalog & Golden Path.",
-    },
-    {
-      t: "**Chassis phải làm riêng cho mỗi ngôn ngữ hoặc framework**, nên cản trở dùng ngôn ngữ mới.",
-      why: "Service Template là cách khác: mã mẫu được copy ra, dùng thay chassis hoặc đặt trên chassis.",
+      t: "**Microservice chassis** — framework nền lo config, log, health check, metric, tracing, discovery cho service mới; phải làm riêng cho mỗi ngôn ngữ.",
+      why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; sửa chassis một lần thì mọi service dùng nó cùng được cập nhật (https://microservices.io/patterns/microservice-chassis.html). Vì mỗi ngôn ngữ cần một chassis riêng, chassis cản trở việc dùng ngôn ngữ mới. Service Template (mã mẫu được copy ra) dùng thay chassis hoặc đặt trên chassis: xem Service Catalog & Golden Path.",
     },
   ],
   sections: [
@@ -65,12 +61,11 @@ BK.topic({
           t: "**Build một lần** thành một image, dùng nguyên cho mọi deploy.",
         },
         {
-          t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap.",
-          why: "Secret dùng Secret, vì ConfigMap không mã hoá (https://kubernetes.io/docs/concepts/configuration/configmap/).",
+          t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap; secret thì dùng Secret vì ConfigMap không mã hoá.",
         },
         {
           t: "**Process đọc config khi khởi động**; đổi env var thì phải khởi động lại.",
-          why: "ConfigMap gắn thành file thì cập nhật dần không cần khởi động lại; dạng env var thì không tự cập nhật (https://kubernetes.io/docs/concepts/configuration/configmap/).",
+          why: "Ngoại lệ là ConfigMap gắn thành file: file được cập nhật dần nên app đọc lại được mà không cần khởi động lại. Bảng ở đầu bài so sánh ba cách.",
         },
         {
           t: "**Process stateless, share-nothing**: trạng thái bền nằm ở backing service, không ở bộ nhớ hay đĩa của process.",

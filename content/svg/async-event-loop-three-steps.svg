@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng event loop ba bước trên một thread: chờ kernel báo socket sẵn sàng với timeout bằng timer gần nhất, đưa việc chạy được vào ready queue, chạy từng việc tới await rồi quay lại chờ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11.5px; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Request đang chờ I/O chỉ là một mục trong kernel; thread của loop chỉ chạy việc đã sẵn sàng.</text>
+
+  <!-- Bên ngoài loop -->
+  <rect class="box" x="20" y="56" width="150" height="150" rx="10"/>
+  <text class="hc" x="95" y="80">Kernel</text>
+  <text class="sc" x="95" y="102">epoll / kqueue / IOCP</text>
+  <text class="sc" x="95" y="122">theo dõi 20.000 socket</text>
+  <text class="sc" x="95" y="142">chỉ báo fd đã sẵn sàng</text>
+  <text class="sc" x="95" y="168">socket im lặng</text>
+  <text class="sc" x="95" y="184">không tốn thread nào</text>
+
+  <rect class="box" x="20" y="232" width="150" height="80" rx="10"/>
+  <text class="hc" x="95" y="256">Timer</text>
+  <text class="sc code" x="95" y="276">setTimeout</text>
+  <text class="sc code" x="95" y="294">call_later</text>
+
+  <!-- Event loop -->
+  <rect class="grp" x="226" y="44" width="518" height="324" rx="12"/>
+  <text class="hl" x="240" y="64">Event loop (một thread)</text>
+
+  <rect class="app" x="234" y="78" width="214" height="76" rx="8"/>
+  <text class="hc" x="341" y="102">Chờ I/O (poll)</text>
+  <text class="sc" x="341" y="122"><tspan class="code">epoll_wait</tspan>, timeout bằng</text>
+  <text class="sc" x="341" y="140">timer gần nhất</text>
+
+  <rect class="app" x="508" y="78" width="218" height="76" rx="8"/>
+  <text class="hc" x="617" y="102">Ready queue</text>
+  <text class="sc" x="617" y="122">task B, task C</text>
+  <text class="sc" x="617" y="140">việc đã chạy được</text>
+
+  <rect class="srv" x="420" y="210" width="250" height="80" rx="8"/>
+  <text class="hc" x="545" y="234">Chạy từng việc</text>
+  <text class="sc" x="545" y="254">tới khi trả về hoặc gặp <tspan class="code">await</tspan></text>
+  <text class="sc" x="545" y="272">không việc nào chen giữa chừng</text>
+
+  <rect class="ext" x="234" y="312" width="492" height="42" rx="8"/>
+  <text class="t" x="248" y="338">Một việc ở bước 3 chạy 200 ms thì mọi kết nối cùng trễ 200 ms.</text>
+
+  <!-- Kernel, timer → poll -->
+  <path class="ln" d="M170,116 L232,116" marker-end="url(#a)"/>
+  <path class="ln dash" d="M170,268 L300,268 L300,156" marker-end="url(#a)"/>
+  <text class="lb" x="174" y="106">sẵn sàng</text>
+  <text class="lb" x="176" y="260">hết hạn</text>
+
+  <!-- ① poll → ② ready queue -->
+  <circle class="n" cx="252" cy="94" r="9"/><text class="nt" x="252" y="98">1</text>
+  <path class="ln" d="M448,116 L506,116" marker-end="url(#a)"/>
+  <circle class="n" cx="477" cy="102" r="9"/><text class="nt" x="477" y="106">2</text>
+
+  <!-- ③ ready queue → chạy -->
+  <path class="ln" d="M617,154 L617,208" marker-end="url(#a)"/>
+  <circle class="n" cx="633" cy="181" r="9"/><text class="nt" x="633" y="185">3</text>
+
+  <!-- quay lại poll -->
+  <path class="ln dash" d="M420,250 L380,250 L380,156" marker-end="url(#a)"/>
+  <text class="lb" x="372" y="190" text-anchor="end">gặp await,</text>
+  <text class="lb" x="372" y="206" text-anchor="end">queue rỗng:</text>
+  <text class="lb" x="372" y="222" text-anchor="end">vòng mới</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="386" x2="740" y2="386" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text>
+  <text class="lg" x="42" y="410">Loop gọi <tspan class="code">epoll_wait</tspan>: ngủ tới khi có socket sẵn sàng hoặc tới timer gần nhất.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">2</text>
+  <text class="lg" x="42" y="432">Socket sẵn sàng hoặc timer hết hạn: việc đang chờ nó vào ready queue.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">3</text>
+  <text class="lg" x="42" y="454">Loop chạy từng việc tới <tspan class="code">await</tspan>; đoạn giữa hai điểm nhường không bị chen nên không cần lock.</text>
+</svg>

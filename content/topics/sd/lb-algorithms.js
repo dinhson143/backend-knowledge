@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Power of two choices (P2C)", "Bốc ngẫu nhiên 2 backend, lấy cái ít request hơn", "Nhiều LB chọn độc lập, cần tránh cùng dồn một host", "Backend lỗi nhanh vẫn trông rảnh, như least request"],
-        why: "Envoy dùng P2C cho least request khi các trọng số bằng nhau; `choice_count` mặc định 2 (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Envoy chọn P2C vì nó gần tốt bằng quét cả N host và chống herding: nhiều LB không cùng lao vào một host ít tải nhất (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers). Mitzenmacher chứng minh 2 lựa chọn tốt hơn 1 theo cấp số mũ, còn 3 chỉ hơn 2 một hằng số (https://www.eecs.harvard.edu/~michaelm/abstracts/tpds2001.html).",
+        why: "Envoy dùng P2C cho least request khi các trọng số bằng nhau; `choice_count` mặc định 2 (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Mitzenmacher chứng minh 2 lựa chọn tốt hơn 1 theo cấp số mũ, còn 3 chỉ hơn 2 một hằng số (https://www.eecs.harvard.edu/~michaelm/abstracts/tpds2001.html).",
       },
       {
         cells: ["Ring hash, Maglev", "Hash của key (user, URL) trên vòng hoặc bảng", "Cần affinity: cache cục bộ, session", "Key nóng dồn một backend; hash không đọc tải"],

@@ -49,12 +49,11 @@ BK.topic({
     },
     {
       t: "**XSS**: encode theo nơi dữ liệu rơi vào (HTML, attribute, JS, CSS, URL). Framework escape sẵn; lối thoát như `dangerouslySetInnerHTML` mở lại lỗ.",
-      why: "Quy tắc encode theo ngữ cảnh ở https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html. Encode sai ngữ cảnh vẫn chạy được script. User cần nhập HTML thì dùng sanitizer như DOMPurify. Xem XSS & Content Security Policy.",
+      why: "Quy tắc encode theo ngữ cảnh ở https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html. Encode sai ngữ cảnh vẫn chạy được script. CSP và cookie `HttpOnly` chỉ giảm thiệt hại, không sửa gốc. Sanitizer và strict CSP: xem XSS & Content Security Policy.",
     },
-    "**CSP và cookie `HttpOnly`** chỉ là lớp phụ cho XSS: giảm thiệt hại, không sửa gốc (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).",
     {
       t: "**SSRF**: ưu tiên allowlist; buộc dùng denylist thì chặn loopback, dải private, link-local gồm metadata `169.254.169.254`.",
-      why: "Allowlist tên miền không chặn được **DNS rebinding** (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Resolve, kiểm IP, rồi kết nối đúng IP đã kiểm; tắt redirect tự động.",
+      why: "Allowlist tên miền không chặn được **DNS rebinding** (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Resolve, kiểm IP, rồi kết nối đúng IP đã kiểm; tắt redirect tự động. Lớp hạ tầng: xem SSRF: egress proxy và metadata.",
     },
     {
       t: "**Deserialization**: `pickle.loads` có thể **chạy code tuỳ ý** khi unpickle. Dữ liệu từ ngoài dùng JSON; cần pickle thì ký bằng HMAC.",

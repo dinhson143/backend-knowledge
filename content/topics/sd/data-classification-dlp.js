@@ -145,10 +145,6 @@ BK.topic({
       t: "**Bản sao giữ nhãn của nguồn** — export, cache, warehouse chứa dữ liệu Restricted cũng là Restricted.",
       why: "Kiểm soát chỉ hiệu quả khi đi theo dữ liệu; một file CSV export không nhãn sẽ thoát khỏi mọi rule. Vì vậy cần quét định kỳ thay vì tin nhãn gắn tay.",
     },
-    {
-      t: "**Phân loại trước, biện pháp sau** — không mã hoá field cho mọi cột, không khoá mọi bucket như nhau.",
-      why: "Mức tác động theo FIPS 199 cho biết nên tốn bao nhiêu cho mỗi loại dữ liệu (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf).",
-    },
   ],
   tips: [
     "Hỏi bảo vệ dữ liệu: bắt đầu bằng phân loại và nhãn, rồi mới nói mã hoá, quyền, DLP cho từng nhãn.",

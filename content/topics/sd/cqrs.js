@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**CQRS không bắt buộc event sourcing.** Hai pattern hay đi cùng: event store là write model, view dựng bằng replay.",
-      why: "Ghép với event sourcing thì dựng lại view mới được bằng replay, nhưng độ phức tạp tăng mạnh.",
+      why: "Ghép hai pattern thì dựng được view mới bằng cách replay event, nhưng độ phức tạp tăng mạnh: phải lo version của event, snapshot và checkpoint. Xem Event Sourcing chuyên sâu.",
     },
     {
       t: "**Dùng cục bộ** — chỉ cho một bounded context, không phủ cả hệ thống.",
@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**View dựng lại được từ đầu** — giữ event đủ lâu hoặc có snapshot để rebuild khi đổi schema view.",
-      why: "View là cache bền, chỉ đọc; sửa bug dựng view thì phải chạy lại từ event.",
+      why: "View là cache bền, chỉ đọc; sửa bug dựng view thì phải chạy lại từ event. Bốn bước dựng lại view an toàn nằm ở Event Sourcing chuyên sâu.",
     },
   ],
   tips: [

@@ -24,10 +24,7 @@ BK.topic({
   table: {
     head: ["Kỹ thuật", "Trả lời câu hỏi", "Hợp với", "Bẫy chính"],
     rows: [
-      {
-        cells: ["Property-based test", "Có input nào làm invariant sai không?", "Parser, serialize, tính tiền, cấu trúc dữ liệu", "Property chép lại công thức của code."],
-        why: "Hypothesis sinh input theo strategy, gặp lỗi thì shrink về ví dụ nhỏ nhất (https://hypothesis.readthedocs.io/en/latest/reference/api.html). Property lặp lại đúng công thức của code thì sai cùng chỗ với code, nên không bắt được gì.",
-      },
+      ["Property-based test", "Có input nào làm invariant sai không?", "Parser, serialize, tính tiền, cấu trúc dữ liệu", "Property chép lại công thức của code."],
       {
         cells: ["Mutation testing", "Test có bắt được một bug nhỏ không?", "Logic lõi sau khi coverage đã cao", "Chạy chậm, có mutant không thể giết."],
         why: "Mỗi mutant là một bản code bị sửa nhỏ, phải chạy lại các test phủ nó, nên chi phí nhân theo số mutant (https://pitest.org/quickstart/basic_concepts/).",
@@ -36,10 +33,7 @@ BK.topic({
         cells: ["Snapshot hoặc golden test", "Output lớn có đổi ngoài ý muốn không?", "Response JSON, HTML, file báo cáo sinh ra", "Cập nhật hàng loạt mà không đọc diff."],
         why: "Snapshot lưu output đã duyệt rồi so lần chạy sau với nó; lệch thì hoặc là bug, hoặc snapshot cần cập nhật (https://jestjs.io/docs/snapshot-testing).",
       },
-      {
-        cells: ["Test data builder hoặc factory", "Test này phụ thuộc field nào?", "Entity nhiều field và ràng buộc", "Test ngầm dựa vào giá trị mặc định."],
-        why: "Builder có default hợp lệ cho mọi field, test chỉ ghi đè field liên quan (https://abseil.io/resources/swe-book/html/ch12.html). Test cần một giá trị cụ thể thì phải ghi rõ, kể cả khi trùng default.",
-      },
+      ["Test data builder hoặc factory", "Test này phụ thuộc field nào?", "Entity nhiều field và ràng buộc", "Test ngầm dựa vào giá trị mặc định."],
     ],
   },
   sections: [
@@ -214,16 +208,12 @@ BK.topic({
         },
         {
           t: "**Ghi rõ giá trị test dựa vào**, kể cả khi trùng default của factory.",
-          why: "Default có thể đổi mai sau; test dựa ngầm vào nó sẽ đỏ hoặc xanh sai mà không ai hiểu vì sao (https://abseil.io/resources/swe-book/html/ch12.html). Google gọi cách viết này là DAMP: rõ nghĩa hơn là bớt lặp.",
+          why: "Default có thể đổi mai sau; test dựa ngầm vào nó sẽ đỏ hoặc xanh sai mà không ai hiểu vì sao (https://abseil.io/resources/swe-book/html/ch12.html). Cách viết này gọi là DAMP, ưu tiên rõ nghĩa hơn bớt lặp; xem Test dễ đọc: AAA, tên test, DAMP.",
         },
       ],
     },
   ],
   tips: [
-    {
-      t: "Hỏi \"coverage bao nhiêu là đủ\": trả lời coverage chỉ đo dòng đã chạy, rồi nhắc mutation testing đo test có bắt lỗi.",
-      why: "PIT nói thẳng coverage chỉ chỉ ra code chắc chắn chưa được test (https://pitest.org/). Kể thêm cách Google chỉ mutate diff trong code review cho thấy bạn biết chi phí.",
-    },
     "Gặp hàm encode, parse, chuẩn hoá hay chia tiền: nghĩ ngay tới round-trip, idempotent, bảo toàn trước khi viết example test.",
   ],
   cards: [

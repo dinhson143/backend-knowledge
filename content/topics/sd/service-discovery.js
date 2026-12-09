@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Registry phải HA** — client nên cache kết quả tra để chịu được lúc registry lỗi.",
-      why: "Ví dụ Consul, Eureka, etcd, ZooKeeper; Kubernetes và AWS ELB có registry ngầm. Registry chết là cả hệ không tìm được nhau. Cache chỉ là lớp đệm vì dữ liệu cũ dần.",
+      why: "Registry chết thì các service không tìm được nhau. Cache ở client chỉ đỡ tạm, vì danh sách instance trong cache cũ dần. Registry thường gặp: Consul, Eureka, etcd, ZooKeeper; Kubernetes và AWS ELB có registry ngầm.",
     },
     {
       t: "**DNS round-robin chưa đủ** — bản ghi bị cache lâu, nên danh sách instance cũ vẫn được dùng.",
@@ -67,7 +67,7 @@ BK.topic({
     },
     {
       t: "**gRPC dồn vào một pod** — ClusterIP chọn pod lúc kết nối, mà gRPC giữ một kết nối HTTP/2 dài.",
-      why: "Sửa bằng headless + client-side LB, hoặc proxy L7. kube-proxy không nhìn từng stream HTTP/2 (https://grpc.io/blog/grpc-load-balancing/). Dấu hiệu: scale 3 lên 10 pod mà chỉ 3 pod bận CPU.",
+      why: "Dấu hiệu: scale 3 lên 10 pod mà chỉ 3 pod bận CPU. Sửa phía discovery bằng headless Service + client-side LB (https://grpc.io/blog/grpc-load-balancing/); cơ chế L4 và các cách sửa khác ở Load Balancing Algorithms.",
     },
   ],
   sections: [

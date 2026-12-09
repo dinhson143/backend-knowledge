@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 590" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Pinot hybrid table cho dashboard nhúng: app ghi event vào Kafka với key tenant_id; real-time server tự đọc Kafka vào consuming segment, query được ngay; segment đầy được chốt lên deep store; job batch dựng segment offline; broker tách query theo time boundary và chỉ hỏi server chứa partition của khách rồi gộp kết quả</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="818" height="588" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Dữ liệu mới đi qua tầng real-time, dữ liệu cũ đi qua tầng offline; broker ghép hai phần cho mỗi query.</text>
+
+  <!-- Nguồn -->
+  <rect class="app" x="20" y="60" width="150" height="64" rx="8"/>
+  <text class="hc" x="95" y="84">App của bạn</text>
+  <text class="sc" x="95" y="104">đơn hàng · lượt xem</text>
+
+  <rect class="ext" x="210" y="60" width="150" height="64" rx="8"/>
+  <text class="hc" x="285" y="84">Kafka topic</text>
+  <text class="sc" x="285" y="104">key = tenant_id</text>
+
+  <rect class="app" x="20" y="190" width="150" height="64" rx="8"/>
+  <text class="hc" x="95" y="214">Job batch</text>
+  <text class="sc" x="95" y="234">chạy lại hằng đêm</text>
+
+  <rect class="ext" x="210" y="190" width="150" height="64" rx="8"/>
+  <text class="hc" x="285" y="214">Deep store</text>
+  <text class="sc" x="285" y="234">S3 · HDFS: bản gốc</text>
+
+  <!-- Cụm Pinot -->
+  <rect class="grp" x="400" y="40" width="250" height="330" rx="12"/>
+  <text class="hl" x="414" y="60">Cụm Pinot</text>
+  <rect class="srv" x="415" y="70" width="220" height="80" rx="8"/>
+  <text class="hc" x="525" y="94">Real-time server</text>
+  <text class="sc" x="525" y="114">consuming segment trong RAM</text>
+  <text class="sc" x="525" y="132">query được ngay</text>
+
+  <rect class="box" x="415" y="170" width="220" height="56" rx="8"/>
+  <text class="hc" x="525" y="194">Controller</text>
+  <text class="sc" x="525" y="213">Helix + ZooKeeper · gán segment</text>
+
+  <rect class="srv" x="415" y="246" width="220" height="80" rx="8"/>
+  <text class="hc" x="525" y="270">Offline server</text>
+  <text class="sc" x="525" y="290">segment cột đã làm sạch</text>
+  <text class="sc" x="525" y="308">các ngày trước time boundary</text>
+
+  <!-- Phía khách -->
+  <rect class="app" x="680" y="60" width="120" height="64" rx="8"/>
+  <text class="hc" x="740" y="84">Dashboard</text>
+  <text class="sc" x="740" y="104">khách tenant 42</text>
+
+  <rect class="srv" x="680" y="190" width="120" height="96" rx="8"/>
+  <text class="hc" x="740" y="214">Broker</text>
+  <text class="sc" x="740" y="234">tách theo</text>
+  <text class="sc" x="740" y="250">time boundary</text>
+  <text class="sc" x="740" y="270">gộp kết quả</text>
+
+  <!-- ① App → Kafka -->
+  <path class="ln" d="M170,92 L208,92" marker-end="url(#a)"/>
+  <circle class="n" cx="189" cy="78" r="9"/><text class="nt" x="189" y="82">1</text>
+  <!-- ② Kafka → Real-time server -->
+  <path class="ln" d="M360,92 L413,92" marker-end="url(#a)"/>
+  <circle class="n" cx="386" cy="78" r="9"/><text class="nt" x="386" y="82">2</text>
+  <!-- ③ Real-time server → Deep store -->
+  <path class="ln" d="M415,132 L380,132 L380,206 L362,206" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="160" r="9"/><text class="nt" x="380" y="164">3</text>
+  <!-- ④ Job batch → Deep store → Offline server -->
+  <path class="ln" d="M170,222 L208,222" marker-end="url(#a)"/>
+  <circle class="n" cx="189" cy="208" r="9"/><text class="nt" x="189" y="212">4</text>
+  <path class="ln dash" d="M360,240 L390,240 L390,286 L413,286" marker-end="url(#a)"/>
+  <!-- ⑤ Dashboard → Broker -->
+  <path class="ln" d="M740,124 L740,188" marker-end="url(#a)"/>
+  <circle class="n" cx="756" cy="156" r="9"/><text class="nt" x="756" y="160">5</text>
+  <!-- ⑥ Broker → servers -->
+  <path class="ln" d="M680,238 L660,238"/>
+  <path class="ln" d="M660,110 L660,286"/>
+  <path class="ln" d="M660,110 L637,110" marker-end="url(#a)"/>
+  <path class="ln" d="M660,286 L637,286" marker-end="url(#a)"/>
+  <circle class="n" cx="670" cy="160" r="9"/><text class="nt" x="670" y="164">6</text>
+
+  <!-- Trục thời gian: time boundary -->
+  <text class="hl" x="20" y="398">Một query "doanh thu 30 ngày" của tenant 42</text>
+  <rect class="srv" x="20" y="408" width="520" height="30" rx="6"/>
+  <text class="sc" x="280" y="427">bảng offline: tới hết ngày hôm qua</text>
+  <rect class="app" x="540" y="408" width="260" height="30" rx="6"/>
+  <text class="sc" x="670" y="427">bảng real-time: từ mốc tới giây hiện tại</text>
+  <line x1="540" y1="400" x2="540" y2="446" stroke="#b91c1c" stroke-width="2"/>
+  <text class="sc" x="540" y="460" style="fill:#b91c1c">time boundary</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="476" x2="800" y2="476" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">1</text>
+  <text class="lg" x="42" y="500">App ghi event vào Kafka, key = tenant_id.</text>
+  <circle class="n" cx="28" cy="520" r="8"/><text class="nt" x="28" y="524">2</text>
+  <text class="lg" x="42" y="524">Real-time server tự đọc Kafka; event query được ngay.</text>
+  <circle class="n" cx="28" cy="544" r="8"/><text class="nt" x="28" y="548">3</text>
+  <text class="lg" x="42" y="548">Segment đầy: đóng, đẩy lên deep store, controller bật online.</text>
+  <circle class="n" cx="418" cy="496" r="8"/><text class="nt" x="418" y="500">4</text>
+  <text class="lg" x="432" y="500">Job batch dựng segment offline đã làm sạch.</text>
+  <circle class="n" cx="418" cy="520" r="8"/><text class="nt" x="418" y="524">5</text>
+  <text class="lg" x="432" y="524">Dashboard gửi query; broker tách theo time boundary.</text>
+  <circle class="n" cx="418" cy="544" r="8"/><text class="nt" x="418" y="548">6</text>
+  <text class="lg" x="432" y="548">Broker chỉ hỏi server có partition của tenant, rồi gộp.</text>
+  <text class="sc" x="410" y="574">Druid tương tự: MiddleManager đọc stream, Historical phục vụ segment đã chốt.</text>
+</svg>

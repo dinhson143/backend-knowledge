@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Delay queue trên Redis qua bốn bước: 1 producer ZADD job vào sorted set delayed với score là hạn chạy; 2 hai poller cùng đọc phần tới hạn bằng ZRANGE BYSCORE LIMIT; 3 cả hai gọi ZREM, chỉ poller nhận 1 được nhận việc, poller nhận 0 bỏ qua; 4 Lua script xoá và đẩy job sang hàng đợi việc trong một lần nên crash không làm mất job</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #b42318; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .r { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <!-- Producer -->
+  <rect class="app" x="20" y="40" width="130" height="56" rx="8"/>
+  <text class="hc" x="85" y="64">Producer</text>
+  <text class="sc" x="85" y="82">hẹn job-42</text>
+
+  <!-- Redis sorted set -->
+  <rect class="grp" x="220" y="24" width="300" height="168" rx="10"/>
+  <text class="hl" x="234" y="44">Redis ZSET delayed (score = due_ts)</text>
+  <rect class="box" x="236" y="56" width="268" height="26" rx="5"/>
+  <text class="mono" x="248" y="73">1000  job-17</text><text class="sc" x="456" y="73">tới hạn</text>
+  <rect class="box" x="236" y="88" width="268" height="26" rx="5"/>
+  <text class="mono" x="248" y="105">1003  job-42</text><text class="sc" x="456" y="105">tới hạn</text>
+  <rect class="box" x="236" y="120" width="268" height="26" rx="5" fill-opacity="0.5"/>
+  <text class="mono" x="248" y="137">1900  job-58</text><text class="sc" x="456" y="137">chưa tới</text>
+  <line x1="236" y1="117" x2="504" y2="117" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text class="sc" x="370" y="178">now = 1500: chỉ lấy score không quá now</text>
+
+  <!-- Payload -->
+  <rect class="box" x="580" y="40" width="160" height="56" rx="8"/>
+  <text class="hc" x="660" y="62">Payload</text>
+  <text class="sc" x="660" y="82">key job:42, ZSET chỉ giữ id</text>
+
+  <!-- 1 ZADD -->
+  <path class="ln" d="M150,68 L218,68" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="54" r="9"/><text class="nt" x="184" y="58">1</text>
+
+  <!-- Pollers -->
+  <rect class="app" x="120" y="250" width="150" height="56" rx="8"/>
+  <text class="hc" x="195" y="274">Poller P1</text>
+  <text class="sc" x="195" y="292">ZREM → 1: nhận việc</text>
+  <rect class="bad" x="470" y="250" width="150" height="56" rx="8"/>
+  <text class="hc" x="545" y="274">Poller P2</text>
+  <text class="r" x="545" y="292">ZREM → 0: bỏ qua</text>
+
+  <!-- 2 ZRANGE -->
+  <path class="ln" d="M300,192 L215,248" marker-end="url(#a)"/>
+  <path class="ln" d="M440,192 L525,248" marker-end="url(#a)"/>
+  <circle class="n" cx="370" cy="214" r="9"/><text class="nt" x="370" y="218">2</text>
+  <text class="sc" x="370" y="238">cả hai cùng thấy job-42</text>
+
+  <!-- 3 ZREM -->
+  <circle class="n" cx="370" cy="278" r="9"/><text class="nt" x="370" y="282">3</text>
+  <path class="ln dash" d="M360,278 L272,278" marker-end="url(#a)"/>
+  <path class="ln dash" d="M380,278 L468,278" marker-end="url(#a)"/>
+  <text class="sc" x="370" y="300">ai xoá được thì thắng</text>
+
+  <!-- Work queue -->
+  <rect class="srv" x="120" y="350" width="150" height="50" rx="8"/>
+  <text class="hc" x="195" y="372">Hàng đợi việc</text>
+  <text class="sc" x="195" y="390">LIST jobs</text>
+  <rect class="ext" x="470" y="350" width="150" height="50" rx="8"/>
+  <text class="hc" x="545" y="372">Worker</text>
+  <text class="sc" x="545" y="390">chạy job idempotent</text>
+
+  <!-- 4 Lua move -->
+  <path class="ln" d="M195,306 L195,348" marker-end="url(#a)"/>
+  <circle class="n" cx="212" cy="328" r="9"/><text class="nt" x="212" y="332">4</text>
+  <text class="sc" x="300" y="332">Lua: ZREM + đẩy vào list</text>
+  <path class="ln" d="M270,375 L468,375" marker-end="url(#a)"/>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="414" x2="740" y2="414" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">1</text>
+  <text class="lg" x="42" y="436">ZADD delayed due_ts job_id; hẹn lại cùng job chỉ đổi score.</text>
+  <circle class="n" cx="388" cy="432" r="8"/><text class="nt" x="388" y="436">2</text>
+  <text class="lg" x="402" y="436">ZRANGE BYSCORE LIMIT 0 100: lấy tối đa 100 job.</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">3</text>
+  <text class="lg" x="42" y="458">ZREM trả số member đã xoá: chỉ một poller nhận 1.</text>
+  <circle class="n" cx="388" cy="454" r="8"/><text class="nt" x="388" y="458">4</text>
+  <text class="lg" x="402" y="458">Xoá và đẩy trong một script: crash không mất job.</text>
+</svg>

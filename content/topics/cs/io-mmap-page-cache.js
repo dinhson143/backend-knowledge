@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Ghi xuống đĩa**: flusher thread ghi dần theo ngưỡng, còn `msync(MS_SYNC)` chờ ghi xong.",
-          why: "Ngưỡng nền là `vm.dirty_background_ratio` (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html). Trên Linux từ 2.6.19, `MS_ASYNC` không làm gì, nên cần bền thì phải dùng `MS_SYNC` (https://man7.org/linux/man-pages/man2/msync.2.html).",
+          why: "Flusher bắt đầu ghi khi dirty page vượt `vm.dirty_background_ratio` (phần trăm bộ nhớ khả dụng) hoặc đủ cũ theo `vm.dirty_expire_centisecs` (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html). Trên Linux từ 2.6.19, `MS_ASYNC` không làm gì vì kernel đã tự theo dõi dirty page, nên cần bền thì phải dùng `MS_SYNC` (https://man7.org/linux/man-pages/man2/msync.2.html).",
         },
       ],
     },
@@ -52,7 +52,6 @@ BK.topic({
         rows: [
           {
             cells: ["Copy dữ liệu", "Chép giữa page cache và buffer của app.", "Không chép; app chạm thẳng trang của page cache."],
-            why: "Với `MAP_SHARED`, process khác map cùng vùng thấy ngay thay đổi, và thay đổi được đưa xuống file (https://man7.org/linux/man-pages/man2/mmap.2.html).",
           },
           {
             cells: ["Syscall", "Mỗi lần đọc hoặc ghi là một syscall.", "Một syscall lúc map, sau đó chỉ là truy cập bộ nhớ."],
@@ -64,7 +63,6 @@ BK.topic({
           },
           {
             cells: ["Ghi bền", "`fsync()` sau `write()`.", "`msync()` với `MS_SYNC` sau khi sửa vùng nhớ."],
-            why: "`MS_SYNC` chờ ghi xong; `MS_ASYNC` chỉ hẹn ghi, và từ Linux 2.6.19 không làm gì vì kernel đã tự theo dõi dirty page (https://man7.org/linux/man-pages/man2/msync.2.html).",
           },
           {
             cells: ["Lỗi khi truy cập", "Lời gọi trả mã lỗi để app kiểm tra.", "Thành signal, ví dụ `SIGBUS` khi chạm trang ngoài cuối file."],
@@ -108,11 +106,7 @@ BK.topic({
       title: "Page cache khi vận hành",
       points: [
         {
-          t: "**Dirty page** (trang đã sửa, chưa ghi xuống đĩa) được flusher thread của kernel ghi dần theo ngưỡng `vm.dirty_background_ratio`.",
-          why: "Ngưỡng tính theo phần trăm bộ nhớ khả dụng. `vm.dirty_expire_centisecs` quy định trang dirty bao lâu thì đủ cũ để ghi, tính bằng phần trăm giây (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html).",
-        },
-        {
-          t: "**Vượt `vm.dirty_ratio`** thì chính process đang ghi phải tự ghi dirty page xuống, nên `write()` chậm đột ngột.",
+          t: "**Vượt `vm.dirty_ratio`** thì chính process đang ghi phải tự ghi dirty page (trang đã sửa, chưa xuống đĩa), nên `write()` chậm đột ngột.",
           why: "Dưới ngưỡng này, `write()` chỉ chép vào page cache rồi trả về. Chạm ngưỡng thì process ghi nhiều bị kéo vào việc writeback (https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html).",
         },
         {

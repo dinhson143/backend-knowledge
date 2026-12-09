@@ -1,0 +1,108 @@
+BK.sim({
+  id: "db-mvcc",
+  title: "MVCC: phiên bản dòng, snapshot và VACUUM bị chặn",
+  topics: ["db-mvcc"],
+  scenario: "Session A đọc số dư trong một transaction trong khi Session B cập nhật cùng dòng, rồi VACUUM tìm cách dọn phiên bản cũ.",
+  context: "Trong PostgreSQL mỗi UPDATE tạo một **phiên bản dòng** mới; `xmin` là transaction tạo ra phiên bản, `xmax` là transaction xoá hoặc thay nó (https://www.postgresql.org/docs/current/ddl-system-columns.html). Phiên bản cũ nằm lại trong bảng cho tới khi VACUUM dọn. Theo dõi dòng trạng thái dưới Heap page và VACUUM.",
+  h: 300,
+  nodes: [
+    { id: "A", x: 100, y: 60, label: "Session A", w: 150, s: "chưa mở transaction" },
+    { id: "B", x: 100, y: 240, label: "Session B", w: 150, s: "autocommit" },
+    { id: "heap", x: 370, y: 150, label: "Heap page", w: 170, s: "v1: 100 · xmin=100" },
+    { id: "vac", x: 690, y: 150, label: "VACUUM", w: 150, s: "chưa chạy" },
+  ],
+  variants: [
+    {
+      name: "Đọc không chờ ghi",
+      steps: [
+        {
+          note: "A mở transaction **Repeatable Read** và đọc số dư, thấy 100 từ phiên bản v1.",
+          msgs: [["A", "heap", "BEGIN RR · SELECT"], ["heap", "A", "100 (v1)", "ok"]],
+          set: { A: "snapshot · thấy 100" },
+          detail: "Repeatable Read giữ một snapshot cho cả transaction, nên mọi câu SELECT sau của A nhìn cùng một trạng thái dữ liệu (https://www.postgresql.org/docs/current/transaction-iso.html). v1 do transaction 100 tạo và đã commit trước snapshot, nên A thấy nó.",
+        },
+        {
+          note: "B chạy `UPDATE` thành 50: tạo **v2** và ghi `xmax=101` vào v1, xong ngay.",
+          msgs: [["B", "heap", "UPDATE = 50 (xid 101)"], ["heap", "B", "UPDATE 1 · commit", "ok"]],
+          set: { B: "đã commit xid 101", heap: "v1 xmax=101 · v2: 50" },
+          good: ["B"],
+          detail: "B không phải chờ A dù A đang đọc dòng này: lock để đọc không xung đột với lock để ghi, nên đọc không chặn ghi và ghi không chặn đọc (https://www.postgresql.org/docs/current/mvcc-intro.html). v1 không bị xoá mà chỉ được đánh dấu bằng `xmax`.",
+        },
+        {
+          note: "A đọc lại và **vẫn thấy 100**, vì snapshot của A có trước khi xid 101 commit.",
+          msgs: [["A", "heap", "SELECT"], ["heap", "A", "100 (v1)", "ok"]],
+          set: { A: "vẫn thấy 100" },
+          good: ["A"],
+          detail: "Với snapshot của A, transaction 101 chưa commit nên v2 vô hình và `xmax=101` trên v1 chưa có hiệu lực. Mỗi câu lệnh thấy dữ liệu như ở thời điểm snapshot, bất kể dữ liệu hiện tại ra sao (https://www.postgresql.org/docs/current/mvcc-intro.html).",
+        },
+        {
+          note: "VACUUM chạy nhưng **giữ lại v1**, vì A có thể còn cần nó.",
+          msgs: [["vac", "heap", "quét bản cũ"], ["heap", "vac", "v1 còn cần", "warn"]],
+          set: { vac: "giữ v1: A còn cần" },
+          detail: "Phiên bản cũ không được xoá khi còn có thể được một transaction khác nhìn thấy (https://www.postgresql.org/docs/current/routine-vacuuming.html). Transaction mới bắt đầu lúc này chỉ thấy v2, nhưng A vẫn đọc v1.",
+        },
+        {
+          note: "A `COMMIT`; không còn snapshot nào cần v1.",
+          msgs: [["A", "heap", "COMMIT"]],
+          set: { A: "đã đóng", heap: "v1: dead tuple · v2: 50" },
+          detail: "Lúc này v1 thành **dead tuple**: đã bị thay thế và không transaction nào đang mở có thể thấy nó nữa.",
+        },
+        {
+          note: "VACUUM chạy lại, xoá v1 và **đánh dấu chỗ trống để dùng lại**.",
+          msgs: [["vac", "heap", "dọn v1"], ["heap", "vac", "xoá 1 bản", "ok"]],
+          set: { vac: "đã dọn 1", heap: "v2: 50 · 1 chỗ trống" },
+          good: ["vac", "heap"],
+          detail: "VACUUM thường xoá dead tuple trong bảng và index rồi đánh dấu chỗ đó cho dòng mới, không trả đĩa cho hệ điều hành; nó chạy song song với SELECT, INSERT, UPDATE, DELETE (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+          lesson: "MVCC cho đọc và ghi cùng chạy bằng cách giữ phiên bản cũ; phiên bản đó chỉ được dọn khi không snapshot nào còn cần.",
+        },
+      ],
+    },
+    {
+      name: "Transaction dài chặn VACUUM",
+      steps: [
+        {
+          note: "A mở transaction, đọc một lần rồi ứng dụng quên đóng: **idle in transaction**.",
+          msgs: [["A", "heap", "BEGIN RR · SELECT"], ["heap", "A", "100 (v1)", "ok"]],
+          set: { A: "idle in transaction" },
+          bad: ["A"],
+          detail: "Idle in transaction là session đang mở transaction nhưng không chạy câu lệnh nào, chờ client gửi tiếp. Lỗi hay gặp: code quên `COMMIT` hoặc giữ connection trong lúc gọi dịch vụ ngoài.",
+        },
+        {
+          note: "B cập nhật dòng **5 lần**; mỗi lần để lại một phiên bản cũ.",
+          msgs: [["B", "heap", "UPDATE × 5"], ["heap", "B", "5 × UPDATE 1", "ok"]],
+          set: { B: "5 lần đã commit", heap: "v6 hiện tại · 5 bản cũ" },
+          detail: "UPDATE không xoá ngay phiên bản cũ của dòng; chỗ của nó chỉ được lấy lại khi VACUUM dọn (https://www.postgresql.org/docs/current/routine-vacuuming.html). Các transaction mới chỉ thấy v6.",
+        },
+        {
+          note: "Autovacuum chạy nhưng **xoá được 0** bản, vì snapshot của A có thể còn thấy chúng.",
+          msgs: [["vac", "heap", "quét bản cũ"], ["heap", "vac", "0 xoá được", "err"]],
+          set: { vac: "xoá 0 · bị A chặn" },
+          bad: ["vac"],
+          detail: "Một transaction đang mở ngăn VACUUM xoá các tuple vừa chết mà có thể chỉ transaction đó còn thấy (https://www.postgresql.org/docs/current/runtime-config-client.html). Chạy VACUUM bao nhiêu lần cũng vậy chừng nào A chưa kết thúc.",
+        },
+        {
+          note: "Cập nhật tiếp tục, bản cũ dồn lên và **bảng phình** (bloat).",
+          msgs: [["B", "heap", "UPDATE liên tục"]],
+          set: { heap: "bản cũ dồn · bảng phình" },
+          bad: ["heap"],
+          detail: "Không có chỗ được giải phóng nên phiên bản mới phải chiếm thêm trang, bảng và index lớn dần, quét chậm dần. Tài liệu PostgreSQL nói rõ session idle lâu trong transaction góp phần làm bảng phình (https://www.postgresql.org/docs/current/runtime-config-client.html).",
+        },
+        {
+          note: "`idle_in_transaction_session_timeout` hết hạn, server **ngắt session A**.",
+          msgs: [["heap", "A", "terminate session", "warn"]],
+          set: { A: "bị ngắt · rollback" },
+          cut: [["A", "heap"]],
+          detail: "Tham số này ngắt mọi session idle trong transaction quá thời gian cho phép; mặc định 0 là tắt, nên phải tự đặt giá trị (https://www.postgresql.org/docs/current/runtime-config-client.html). Transaction của A bị huỷ và snapshot của nó biến mất.",
+        },
+        {
+          note: "VACUUM chạy lại và **dọn hết** bản cũ; chỗ trống được dùng lại cho dòng mới.",
+          msgs: [["vac", "heap", "dọn dead tuple"], ["heap", "vac", "xoá hết", "ok"]],
+          set: { vac: "đã dọn", heap: "chỗ trống dùng lại" },
+          good: ["vac"],
+          detail: "Chỗ được đánh dấu để dùng lại nhưng file bảng thường không nhỏ lại; muốn thu nhỏ phải dùng `VACUUM FULL`, lệnh này giữ lock `ACCESS EXCLUSIVE` và chặn mọi truy cập bảng (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+          lesson: "Snapshot cũ nhất giữ rác cho cả hệ thống: canh transaction dài trong `pg_stat_activity` và đặt `idle_in_transaction_session_timeout`.",
+        },
+      ],
+    },
+  ],
+});

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["k8s-security", "k8s-operators"],
   tldr: {
     t: "RBAC chỉ **cộng quyền**: Role liệt kê verb trên resource, binding gán cho subject. API server **chặn leo quyền** khi tạo role hay binding, trừ khi có verb `escalate` hoặc `bind`.",
-    why: "Không có luật deny nên quyền chỉ hẹp lại bằng cách cấp ít hơn (https://kubernetes.io/docs/reference/access-authn-authz/rbac/). Một số quyền trông vô hại như `list` Secret hay `create` pod thực chất mở đường lấy quyền khác. Verb `impersonate` cho mượn danh người khác nên cũng là đường leo quyền. Phần căn bản về Role và binding xem Kubernetes căn bản.",
+    why: "Không có luật deny nên quyền chỉ hẹp lại bằng cách cấp ít hơn (https://kubernetes.io/docs/reference/access-authn-authz/rbac/). Một số quyền trông vô hại như `list` Secret hay `create` pod thực chất mở đường lấy quyền khác. Phần căn bản về Role và binding xem Kubernetes căn bản.",
   },
   story: {
     problem: "CI và operator được cấp `cluster-admin` cho nhanh; một token bị lộ là kẻ tấn công điều khiển cả cluster.",
@@ -40,11 +40,11 @@ BK.topic({
         },
         {
           t: "**So rule** — có rule khớp verb, resource và namespace thì cho, không có thì `403 Forbidden`.",
-          why: "RBAC không có luật deny, nên muốn chặn chỉ có cách không cấp; nhóm `system:masters` bỏ qua bước này hoàn toàn (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
+          why: "RBAC không có luật deny, nên bị 403 nghĩa là không binding nào cấp quyền đó; muốn chặn thì chỉ có cách không cấp. Nhóm `system:masters` bỏ qua bước này hoàn toàn (https://kubernetes.io/docs/concepts/security/rbac-good-practices/).",
         },
         {
           t: "**Qua admission** rồi mới ghi vào etcd.",
-          why: "Được phép chưa đủ: admission còn có thể từ chối hoặc sửa object; tạo Role hay binding thì API server còn kiểm `escalate` và `bind` để chặn leo quyền (https://kubernetes.io/docs/reference/access-authn-authz/rbac/).",
+          why: "Được phép chưa đủ: admission còn có thể từ chối hoặc sửa object. Xem Admission Policy trên Kubernetes.",
         },
       ],
     },

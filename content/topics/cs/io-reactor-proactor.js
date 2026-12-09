@@ -35,10 +35,7 @@ BK.topic({
         cells: ["Buffer cấp khi nào", "Khi socket đã có dữ liệu", "Ngay lúc bắt đầu thao tác"],
         why: "Proactor giữ buffer suốt thời gian chờ, mỗi thao tác đang chạy một buffer. Reactor chưa cần buffer tới khi socket sẵn sàng (https://www.boost.org/doc/libs/1_86_0/doc/html/boost_asio/overview/core/async.html).",
       },
-      {
-        cells: ["Cơ chế bên dưới", "`select`, `epoll`, `kqueue`", "IOCP (Windows), io_uring (Linux)"],
-        why: "Xem io_uring.",
-      },
+      ["Cơ chế bên dưới", "`select`, `epoll`, `kqueue`", "IOCP (Windows), io_uring (Linux)"],
     ],
   },
   points: [

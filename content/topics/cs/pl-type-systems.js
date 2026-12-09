@@ -40,10 +40,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Static typing**: mọi biến và biểu thức có kiểu biết lúc compile; sai kiểu thì không build được.",
-      why: "Strong static typing giúp phát hiện lỗi lúc compile (https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html). Cái giá là phải khai báo hoặc để compiler suy ra kiểu ở mọi chỗ.",
-    },
-    {
       t: "**Dynamic typing**: kiểu được kiểm khi chạy; lỗi kiểu chỉ lộ khi đúng dòng đó chạy.",
       why: "Nhánh code chưa chạy thì lỗi kiểu trong nó chưa lộ: `report(False)` ở khối code bên dưới trả `ok` dù nhánh kia chắc chắn lỗi. Vì vậy test phải chạy qua nhánh đó mới bắt được.",
     },

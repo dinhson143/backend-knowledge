@@ -31,7 +31,7 @@ BK.topic({
           why: "Giữ id cũ là session fixation; xem Authentication & Authorization. NIST đòi session secret ít nhất 64 bit, sinh bằng bộ sinh ngẫu nhiên được duyệt (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
         },
         {
-          t: "**Mỗi request** — kiểm idle và absolute timeout ở server, rồi cập nhật giờ hoạt động cuối. Đừng tin `Max-Age` của cookie hay timer JavaScript.",
+          t: "**Mỗi request** — kiểm idle và absolute timeout ở server, rồi cập nhật giờ hoạt động cuối.",
           why: "NIST: hết một trong hai timeout thì phiên phải bị kết thúc; hoạt động chỉ đặt lại inactivity timeout (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
         },
         {
@@ -43,8 +43,8 @@ BK.topic({
           why: "OWASP liệt kê đổi mật khẩu, đổi email, đăng nhập từ IP hay thiết bị lạ và luồng khôi phục tài khoản là sự kiện cần xác thực lại (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
         },
         {
-          t: "**Kết thúc** — xoá bản ghi ở server khi logout, hết hạn hoặc bị thu hồi; chỉ xoá cookie ở trình duyệt là chưa đủ.",
-          why: "OWASP: logout phải vô hiệu phiên ít nhất ở server; sau đó không id nào của phiên được nhận lại.",
+          t: "**Kết thúc** — xoá phiên ở server, cùng refresh token đi kèm, khi logout, hết hạn hoặc bị thu hồi.",
+          why: "OWASP: logout phải vô hiệu phiên ít nhất ở server, và mọi session id của cùng phiên đăng nhập bị thu hồi cùng lúc (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Chỉ xoá cookie hay access token thì refresh token vẫn đổi được token mới.",
         },
       ],
     },
@@ -71,10 +71,6 @@ BK.topic({
     {
       title: "Thu hồi và bẫy hay gặp",
       points: [
-        {
-          t: "**Logout thu hồi mọi id của phiên** ở server, gồm cả refresh token đi kèm.",
-          why: "OWASP: mọi session id thuộc cùng một phiên đăng nhập phải bị thu hồi cùng lúc (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Chỉ xoá access token thì refresh token vẫn đổi được token mới.",
-        },
         {
           t: "**Reset mật khẩu xong thì thu hồi các phiên khác** hoặc hỏi user, và không tự đăng nhập.",
           why: "OWASP Forgot Password: hỏi user hoặc tự vô hiệu mọi phiên đang có, bắt đăng nhập lại qua luồng thường, gửi email báo đã đổi mật khẩu (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html). Kẻ đã chiếm phiên vẫn ở lại nếu bỏ bước này.",

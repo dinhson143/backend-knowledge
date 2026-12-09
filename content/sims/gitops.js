@@ -1,0 +1,113 @@
+BK.sim({
+  id: "gitops",
+  title: "Drift trong GitOps: selfHeal tắt và bật",
+  topics: ["gitops"],
+  scenario: "Argo CD đồng bộ một Deployment từ repo config; kỹ sư trực sửa tay số replica bằng `kubectl`, rồi HPA cũng đổi số replica: xem sửa tay ở lại hay bị kéo về, và khi nào agent giành nhau với HPA.",
+  context: "App bật auto-sync. Argo CD poll Git mặc định khoảng 3 phút (120 giây cộng jitter tới 60 giây), có webhook thì thấy commit ngay (https://argo-cd.readthedocs.io/en/stable/faq/). Hai biến thể chỉ khác cờ `selfHeal` và cách khai báo field `replicas`.",
+  h: 300,
+  variants: [
+    {
+      name: "selfHeal tắt",
+      nodes: [
+        { id: "ci", x: 90, y: 50, label: "CI" },
+        { id: "git", x: 100, y: 240, label: "Repo config (Git)", w: 160, s: "rev a1 · replicas=3" },
+        { id: "argo", x: 280, y: 140, label: "Argo CD", w: 130, s: "Synced · a1" },
+        { id: "dep", x: 515, y: 140, label: "Deployment", w: 140, s: "replicas=3" },
+        { id: "eng", x: 730, y: 35, label: "Kỹ sư trực", w: 110 },
+      ],
+      steps: [
+        {
+          note: "App đang **Synced** ở commit `a1`; kỹ sư trực tăng replica bằng tay khi có sự cố.",
+          msgs: [["eng", "dep", "kubectl scale --replicas=5", "warn"]],
+          set: { dep: "replicas=5 (sửa tay)" },
+          detail: "Lệnh `kubectl scale` đổi thẳng object trên cluster, không đi qua Git. Từ lúc này trạng thái thật (live) khác trạng thái mong muốn trong Git.",
+        },
+        {
+          note: "Argo CD so cluster với Git, thấy lệch và báo **OutOfSync**.",
+          msgs: [["argo", "dep", "so sánh live"], ["dep", "argo", "replicas 5 ≠ 3", "warn"]],
+          set: { argo: "OutOfSync · a1" },
+          detail: "Argo CD render manifest từ Git rồi so với object live; `spec.replicas` khác nên app bị đánh dấu OutOfSync. Đây mới chỉ là phát hiện, chưa phải sửa.",
+        },
+        {
+          note: "Argo CD **không tự sync**: commit `a1` đã sync thành công rồi.",
+          set: { argo: "OutOfSync · chờ commit" },
+          bad: ["argo"],
+          detail: "Mặc định, thay đổi trên cluster không kích hoạt auto-sync. Auto-sync chỉ thử một lần cho mỗi tổ hợp commit SHA và tham số app; lần sync gần nhất đã thành công ở `a1` thì không thử lại, trừ khi bật `selfHeal` (https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/).",
+        },
+        {
+          note: "Cluster chạy lệch Git hàng giờ; Git vẫn ghi `replicas=3`.",
+          set: { dep: "replicas=5 · lệch Git" },
+          bad: ["dep"],
+          detail: "Ai đọc Git sẽ hiểu sai cluster đang chạy gì. Sửa tay này không có commit, không có người duyệt, và không ai biết nó sẽ sống tới bao giờ.",
+        },
+        {
+          note: "CI commit digest image mới (`b2`) vào repo config.",
+          msgs: [["ci", "git", "PR: đổi digest image", "ok"]],
+          set: { git: "rev b2 · replicas=3" },
+          detail: "Commit này không liên quan tới số replica. CI chỉ ghi vào repo config, không cần quyền ghi vào cluster.",
+        },
+        {
+          note: "Argo CD thấy commit mới, auto-sync apply cả manifest: replica **rơi về 3** giữa sự cố.",
+          msgs: [["argo", "git", "poll / webhook"], ["git", "argo", "b2", "ok"], ["argo", "dep", "apply → 3", "err"]],
+          set: { argo: "Synced · b2", dep: "replicas=3 · mất sửa tay" },
+          bad: ["dep"],
+          detail: "Commit mới tạo tổ hợp SHA mới nên auto-sync chạy, và manifest có `replicas: 3` nên apply đặt lại về 3. Sửa tay biến mất vào một lúc không ai chọn, khi một deploy không liên quan chạy.",
+          lesson: "Với `selfHeal` tắt, sửa tay ở lại tới commit kế tiếp rồi mất bất ngờ; sửa nóng phải đi qua commit.",
+        },
+      ],
+    },
+    {
+      name: "selfHeal bật + HPA",
+      nodes: [
+        { id: "ci", x: 90, y: 50, label: "CI" },
+        { id: "git", x: 100, y: 240, label: "Repo config (Git)", w: 160, s: "rev a1 · replicas=3" },
+        { id: "argo", x: 280, y: 140, label: "Argo CD", w: 130, s: "selfHeal: true" },
+        { id: "dep", x: 515, y: 140, label: "Deployment", w: 140, s: "replicas=3" },
+        { id: "eng", x: 730, y: 35, label: "Kỹ sư trực", w: 110 },
+        { id: "hpa", x: 730, y: 140, label: "HPA", w: 100, s: "min 3 · max 10" },
+      ],
+      steps: [
+        {
+          note: "CI commit `a1`; Argo CD kéo về, apply và báo **Synced**.",
+          msgs: [["ci", "git", "PR: đổi digest image", "ok"], ["argo", "git", "poll / webhook"], ["argo", "dep", "apply a1", "ok"]],
+          set: { argo: "Synced · a1 · selfHeal" },
+          detail: "Auto-sync bật kèm `syncPolicy.automated.selfHeal: true`. Argo CD chạy trong cluster và tự kéo từ Git.",
+        },
+        {
+          note: "Kỹ sư `kubectl scale --replicas=5`; khoảng **5 giây** sau Argo CD apply lại `replicas=3`.",
+          msgs: [["eng", "dep", "kubectl scale --replicas=5", "warn"], ["argo", "dep", "self-heal → 3", "ok"]],
+          set: { dep: "replicas=3 · đã kéo về" },
+          good: ["dep"],
+          detail: "Với `selfHeal`, cluster lệch Git cũng kích hoạt sync, thử lại sau self-heal timeout mặc định 5 giây, chỉnh bằng cờ `--self-heal-timeout-seconds` của application controller (https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/). Muốn giữ 5 replica thì phải commit vào Git.",
+        },
+        {
+          note: "Tải tăng, **HPA** nâng Deployment lên 6 replica.",
+          msgs: [["hpa", "dep", "scale → 6", "ok"]],
+          set: { hpa: "muốn 6", dep: "replicas=6 (HPA)" },
+          detail: "HPA đổi số replica qua subresource `scale` của Deployment, tức là sửa đúng field `spec.replicas` mà manifest trong Git cũng khai.",
+        },
+        {
+          note: "Argo CD coi đó là drift và **kéo về 3**; HPA lại nâng lên 6.",
+          msgs: [["argo", "dep", "self-heal → 3", "err"], ["hpa", "dep", "scale → 6", "warn"]],
+          set: { dep: "3 ↔ 6 · giành nhau", argo: "OutOfSync ↔ Synced" },
+          bad: ["dep", "argo"],
+          detail: "Mỗi lần apply manifest có `spec.replicas`, Kubernetes đưa số Pod về giá trị đó, gây thrashing khi HPA đang chạy (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Pod bị tạo rồi xoá liên tục, đúng lúc đang cần chịu tải.",
+        },
+        {
+          note: "Commit khai `ignoreDifferences` cho `/spec/replicas` kèm `RespectIgnoreDifferences=true`.",
+          msgs: [["ci", "git", "PR: ignoreDifferences", "ok"], ["argo", "git", "poll / webhook"]],
+          set: { git: "rev c3 · bỏ qua replicas", argo: "Synced · c3" },
+          detail: "`ignoreDifferences` với `jsonPointers: [/spec/replicas]` làm Argo CD bỏ field này khi tính diff (https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/). Mặc định sync vẫn apply nguyên manifest; `RespectIgnoreDifferences=true` làm Argo CD giữ giá trị live của field bị bỏ qua khi sync (https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/).",
+        },
+        {
+          note: "HPA nâng lên 6; Argo CD vẫn **Synced** và không đụng vào replica.",
+          msgs: [["hpa", "dep", "scale → 6", "ok"]],
+          set: { dep: "replicas=6 · HPA quản", hpa: "giữ 6" },
+          good: ["dep", "argo", "hpa"],
+          detail: "Cách khác là bỏ hẳn `spec.replicas` khỏi manifest. Kubernetes cảnh báo bỏ field này có thể làm số Pod tụt một lần về 1 (giá trị mặc định), nên phải xoá nó khỏi object live trước (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/).",
+          lesson: "Muốn sửa tay bị kéo về thì bật `selfHeal`; field do tool khác quản lý như `replicas` của HPA phải khai cho agent bỏ qua, nếu không hai bên giành nhau.",
+        },
+      ],
+    },
+  ],
+});

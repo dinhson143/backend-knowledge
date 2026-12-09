@@ -48,12 +48,8 @@ BK.topic({
       why: "Sửa bằng ngủ ngẫu nhiên trước khi thử lại, hoặc lock ordering. Retry storm ở bài Timeout, Retry & Circuit Breaker.",
     },
     {
-      t: "**Lock không fair cho chen hàng**: thread vừa tới lấy được lock trước thread đã chờ lâu.",
-      why: "Đánh thức đúng người chờ lâu nhất chậm hơn để thread đang chạy lấy luôn, nên throughput cao hơn. Go 1.9 làm `sync.Mutex` \"more fair\" (https://go.dev/doc/go1.9).",
-    },
-    {
-      t: "**Fair lock có giá**: `new ReentrantLock(true)` ưu tiên thread chờ lâu nhất, throughput \"thường thấp hơn nhiều\", đổi lại không bị đói.",
-      why: "Fair lock không làm lập lịch thread công bằng, và `tryLock()` không timeout bỏ qua fairness.",
+      t: "**Lock non-fair cho thread mới tới chen hàng.** Fair lock như `new ReentrantLock(true)` tránh được starvation, nhưng throughput \"thường thấp hơn nhiều\".",
+      why: "Lock mặc định để thread đang chạy lấy luôn, vì đánh thức thread chờ lâu nhất rồi đợi nó chạy thì chậm hơn. Fair lock ưu tiên thread chờ lâu nhất nên không ai bị bỏ đói. Fair lock không làm lập lịch thread công bằng, và `tryLock()` không timeout bỏ qua fairness. Go 1.9 làm `sync.Mutex` \"more fair\" (https://go.dev/doc/go1.9).",
     },
     {
       t: "**Writer bị đói trong read-write lock**: reader mới cứ vào khi đang có reader, số reader không bao giờ về 0.",
@@ -62,10 +58,6 @@ BK.topic({
     {
       t: "**Đói trong thread pool và queue**: báo cáo 10 phút chiếm hết worker, request 50 ms chờ phía sau.",
       why: "Tách pool theo loại việc (`thr-thread-pool`) và **aging**: chờ càng lâu càng được nâng ưu tiên.",
-    },
-    {
-      t: "**Mars Pathfinder (1997)**: task thấp giữ mutex bus, task cao chờ, task trung bình chiếm CPU, watchdog reset hệ thống. Sửa bằng bật priority inheritance.",
-      why: "Nguồn thứ cấp (https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html). Backend gặp dạng tương tự: job nền bị throttle CPU giữ lock mà request quan trọng cần.",
     },
   ],
   sections: [
@@ -87,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Priority inheritance**: L tạm mang ưu tiên của H, chạy xong đoạn găng, nhả lock cho H.",
-          why: "Linux rt-mutex nâng ưu tiên của chủ lock lên bằng thread cao nhất đang chờ (https://docs.kernel.org/locking/rt-mutex.html). POSIX có `PTHREAD_PRIO_INHERIT` và `PTHREAD_PRIO_PROTECT` cho mutex (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html). Mars Pathfinder năm 1997 bị watchdog reset vì đúng kịch bản này.",
+          why: "Linux rt-mutex nâng ưu tiên của chủ lock lên bằng thread cao nhất đang chờ (https://docs.kernel.org/locking/rt-mutex.html). POSIX có `PTHREAD_PRIO_INHERIT` và `PTHREAD_PRIO_PROTECT` cho mutex (https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html). Mars Pathfinder năm 1997 bị watchdog reset vì đúng kịch bản này và được sửa bằng bật priority inheritance (nguồn thứ cấp: https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html). Backend gặp dạng tương tự khi job nền bị throttle CPU giữ lock mà request quan trọng cần.",
         },
       ],
     },

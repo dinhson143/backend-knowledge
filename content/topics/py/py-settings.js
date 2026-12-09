@@ -49,24 +49,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**Field không default là bắt buộc**: thiếu biến môi trường thì lỗi `missing` ngay khi tạo object.",
-      why: "Chạy thử trên pydantic-settings 2.14.2: thiếu `APP_DATABASE_URL` cho lỗi loại `missing` trong `ValidationError`. Đừng đặt default giả như chuỗi rỗng cho field bắt buộc, vì lỗi sẽ dời sang lúc dùng.",
-    },
-    {
       t: "**List từ env phải là JSON**: `list[str]` cần `'[\"a\", \"b\"]'`, không phải `a,b`.",
       why: "`list`, `set`, `dict` và sub-model được parse như JSON; JSON sai ném `SettingsError` (https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/). Muốn tự tách chuỗi thì đánh dấu field `NoDecode` rồi viết validator.",
     },
     {
       t: "**Secret khai báo `SecretStr`**: in ra hay `repr` chỉ thấy `**********`, lấy giá trị thật bằng `get_secret_value()`.",
       why: "`SecretStr` che giá trị khi in và khi serialize JSON (https://pydantic.dev/docs/validation/latest/api/pydantic/types/). Chạy thử: `PostgresDsn` chứa mật khẩu vẫn hiện nguyên trong `repr`, nên tách mật khẩu ra field `SecretStr` riêng.",
-    },
-    {
-      t: "**Ràng buộc giá trị bằng `Field`**: `port: int = Field(8000, ge=1, le=65535)` chặn cổng sai ngay lúc khởi động.",
-      why: "Validate của Pydantic chạy cho mọi nguồn, nên `APP_PORT=70000` báo lỗi `less_than_equal` thay vì để `bind()` lỗi sau.",
-    },
-    {
-      t: "**Tạo object một lần**, truyền vào nơi cần hoặc bọc trong hàm `@lru_cache`; không gọi `Settings()` ở mỗi request.",
-      why: "Mỗi lần `Settings()` đọc lại `.env` từ đĩa. FastAPI gợi ý `get_settings()` có `@lru_cache` và thay nó bằng `dependency_overrides` trong test (https://fastapi.tiangolo.com/advanced/settings/).",
     },
     {
       t: "**`env_prefix=\"APP_\"`** tránh đụng biến chung như `PORT`, `DEBUG` của nền tảng hay service khác.",
@@ -81,6 +69,7 @@ BK.topic({
       points: [
         {
           t: "**Tạo object một lần** — app khởi động gọi `get_settings()`, hàm có `@lru_cache` nên `Settings()` chỉ chạy một lần.",
+          why: "Mỗi lần `Settings()` đọc lại `.env` từ đĩa, nên đừng gọi nó ở mỗi request. FastAPI gợi ý `get_settings()` có `@lru_cache` (https://fastapi.tiangolo.com/advanced/settings/).",
         },
         {
           t: "**Tra nguồn cho từng field** — tham số, biến môi trường, `.env`, thư mục secret, default; gặp đâu lấy đó.",
@@ -88,10 +77,11 @@ BK.topic({
         },
         {
           t: "**Ép kiểu và kiểm ràng buộc** — `\"8080\"` thành `8080`, `Field(ge=1, le=65535)` chặn cổng sai, `list` đọc dạng JSON.",
+          why: "Validate của Pydantic chạy cho mọi nguồn, nên `APP_PORT=70000` báo lỗi `less_than_equal` lúc khởi động thay vì để `bind()` lỗi sau.",
         },
         {
           t: "**Thiếu hoặc sai thì chết sớm** — mọi field lỗi gom vào một `ValidationError`, process thoát mã khác 0.",
-          why: "Field không default là bắt buộc, thiếu thì lỗi `missing`. Exception lúc khởi động không ai bắt nên process thoát trước khi phục vụ request nào.",
+          why: "Field không default là bắt buộc, thiếu thì lỗi `missing` (chạy thử trên pydantic-settings 2.14.2); đừng đặt default giả như chuỗi rỗng, vì lỗi sẽ dời sang lúc dùng. Exception lúc khởi động không ai bắt nên process thoát trước khi phục vụ request nào.",
         },
         {
           t: "**Hợp lệ thì dùng chung** — mọi handler nhận cùng object; test thay `get_settings` bằng `dependency_overrides`.",
@@ -151,9 +141,6 @@ BK.topic({
         ],
       },
     },
-  ],
-  tips: [
-    { t: "Hỏi \"config sai thì phát hiện lúc nào?\": trả lời lúc khởi động, trước khi nhận traffic.", why: "`Settings()` chạy trong lúc khởi động app; exception không ai bắt làm process thoát với mã khác 0 trước khi phục vụ request nào." },
   ],
   cards: [
     ["Biến môi trường và `.env` cùng có `APP_PORT`, giá trị nào thắng?", "Biến môi trường; `.env` chỉ đứng trên thư mục secret và default."],

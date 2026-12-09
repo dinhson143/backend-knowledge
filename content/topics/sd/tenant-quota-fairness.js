@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Rate", "Số request của tenant trong một khoảng thời gian.", "Tự hồi khi bucket nạp lại token."],
-        why: "Đây là rate limiting với key là tenant. Xem Rate Limiting. RFC 6585 định nghĩa 429 cho trường hợp gửi quá nhiều request trong một khoảng thời gian (https://www.rfc-editor.org/rfc/rfc6585#section-4).",
+        why: "Đây là rate limiting với key là tenant. Xem Rate Limiting.",
       },
       {
         cells: ["Concurrency", "Số request hoặc job của tenant đang chạy cùng lúc.", "Hồi ngay khi một request của tenant chạy xong."],
@@ -86,7 +86,6 @@ BK.topic({
           },
           {
             cells: ["Queue và worker riêng mỗi tenant", "Gần như không ảnh hưởng.", "Thấp; worker rảnh không giúp tenant khác.", "Vài tenant lớn cần SLA riêng."],
-            why: "Đây là silo ở tầng worker. AWS SaaS Lens khuyên chỉ silo ở tầng đang là bottleneck, không silo cả stack (https://wa.aws.amazon.com/saas.question.PERF_1.en.html).",
           },
           {
             cells: ["Queue theo tenant, worker lấy xoay vòng", "Chỉ làm chậm job của chính nó.", "Cao; tenant ồn dùng phần worker rảnh.", "Nhiều tenant chung một nhóm worker."],

@@ -44,7 +44,7 @@ BK.topic({
       },
       {
         cells: ["Bộ nhớ tăng ở dòng nào?", "`tracemalloc`", "So hai snapshot theo `lineno`"],
-        why: "`get_traced_memory()` trả `(current, peak)`; lưu nhiều frame thì tốn CPU và bộ nhớ hơn (https://docs.python.org/3/library/tracemalloc.html). Ví dụ so hai snapshot: xem Reference Counting & GC.",
+        why: "Tìm leak: bật tracemalloc ngay từ lúc khởi động bằng `python -X tracemalloc=25`, chụp snapshot trước và sau N request rồi so theo dòng. `get_traced_memory()` trả `(current, peak)`; lưu nhiều frame thì tốn CPU và bộ nhớ hơn (https://docs.python.org/3/library/tracemalloc.html). Ví dụ so hai snapshot: xem Reference Counting & GC.",
       },
     ],
   },
@@ -62,7 +62,6 @@ BK.topic({
       t: "Benchmark phải giống thật: dữ liệu cùng cỡ, chạy nhiều lần, so trên cùng máy và cùng phiên bản Python.",
       why: "Dict 10 phần tử và 10 triệu phần tử có hành vi cache CPU khác nhau; một lần chạy dính nhiễu của process khác.",
     },
-    "Tìm leak: bật từ đầu bằng `python -X tracemalloc=25`, so snapshot trước và sau N request theo `lineno`; xem Reference Counting & GC (https://docs.python.org/3/library/tracemalloc.html).",
   ],
   sections: [
     {

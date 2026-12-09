@@ -90,8 +90,8 @@ BK.topic({
           why: "Lỗi field vẫn đi kèm mã 2xx, nên dashboard chỉ đếm 5xx không thấy chúng. Gắn mã lỗi máy đọc được vào `extensions`, vùng spec dành cho implementer (https://spec.graphql.org/October2021/).",
         },
         {
-          t: "**Che chi tiết lỗi ngoài môi trường dev**, trả mã lỗi chung thay cho stack trace.",
-          why: "Thông báo lỗi chi tiết để lộ data source; kể cả khi tắt introspection, kẻ tấn công vẫn đoán được schema bằng cách gửi tên field sai nhiều lần (https://graphql.org/learn/security/).",
+          t: "**Che chi tiết lỗi ở production** — trả mã lỗi chung thay cho stack trace; tắt introspection nếu API chỉ phục vụ client của chính mình.",
+          why: "Thông báo lỗi chi tiết để lộ data source. Introspection là truy vấn hỏi server toàn bộ schema; tắt nó vẫn chưa đủ, vì kẻ tấn công đoán được schema bằng cách gửi tên field sai nhiều lần. graphql.org gọi việc tắt introspection là bảo mật nhờ che giấu, không đủ để dùng một mình (https://graphql.org/learn/security/).",
         },
       ],
     },
@@ -103,20 +103,12 @@ BK.topic({
           why: "Ở REST, URL là định danh toàn cục mà cache dựa vào; GraphQL không có thứ tương đương. graphql.org khuyên trả field `id` duy nhất toàn cục, ví dụ ghép tên type với id; client cũng tự ghép được `__typename` với id (https://graphql.org/learn/caching/).",
         },
         {
-          t: "**Automatic persisted query (APQ)** gửi hash SHA-256 thay cho query, đủ ngắn để dùng GET và cache ở CDN.",
-          why: "Server chưa có hash thì trả `PERSISTED_QUERY_NOT_FOUND`, client gửi lại cả query và hash (https://www.apollographql.com/docs/apollo-server/performance/apq). Mutation vẫn đi POST: bản nháp GraphQL over HTTP cấm GET cho mutation (https://http-spec.graphql.org/draft/).",
-        },
-        {
-          t: "**APQ không phải bảo mật**: client nào cũng đăng ký được query mới; muốn allowlist thì dùng trusted documents.",
-          why: "APQ lưu bất kỳ query nào client gửi lần đầu kèm hash, nên chỉ giảm kích thước request (https://www.apollographql.com/docs/apollo-server/performance/apq). Trusted documents đăng ký lúc build, server từ chối ID lạ (https://graphql.org/learn/security/).",
+          t: "**Automatic persisted query (APQ)** gửi hash SHA-256 thay cho query, đủ ngắn để dùng GET và cache ở CDN. APQ không phải allowlist.",
+          why: "Server chưa có hash thì trả `PERSISTED_QUERY_NOT_FOUND`, client gửi lại cả query và hash; vì vậy client nào cũng đăng ký được query mới, và APQ chỉ giúp request ngắn hơn (https://www.apollographql.com/docs/apollo-server/performance/apq). Muốn chỉ cho chạy query đã biết (allowlist) thì dùng trusted documents: query được đăng ký lúc build, server từ chối ID lạ (https://graphql.org/learn/security/). Mutation vẫn đi POST: bản nháp GraphQL over HTTP cấm GET cho mutation (https://http-spec.graphql.org/draft/).",
         },
         {
           t: "**Phân quyền ở business layer**, resolver chỉ gọi xuống; kiểm đến từng field, cả node lẫn edge.",
           why: "Ví dụ của graphql.org: `Post.body` chỉ trả cho tác giả, luật đặt ở repository chứ không ở resolver để mọi đường vào dùng chung (https://graphql.org/learn/authorization/). OWASP dẫn ca edge có kiểm nhưng node tra theo id thì không; có id không có nghĩa là có quyền (https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).",
-        },
-        {
-          t: "**Tắt introspection ở production** khi API chỉ phục vụ client của mình.",
-          why: "graphql.org gọi đây là bảo mật nhờ che giấu, không đủ một mình vì schema vẫn đoán được qua thông báo lỗi (https://graphql.org/learn/security/).",
         },
         {
           t: "**Federation**: nhiều subgraph, mỗi cái một GraphQL API, ghép thành supergraph sau một router; entity có `@key` để nối field giữa các subgraph.",

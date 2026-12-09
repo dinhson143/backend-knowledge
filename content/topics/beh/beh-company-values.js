@@ -25,7 +25,7 @@ BK.topic({
         },
         {
           t: "**Tách thành hành vi** — mỗi giá trị đổi thành một việc người khác nhìn thấy bạn làm.",
-          why: "Ví dụ Dive Deep: Amazon mô tả leader bám chi tiết, kiểm tra thường xuyên, hoài nghi khi số liệu và giai thoại lệch nhau. Hành vi suy ra: bạn từng tự mở dữ liệu thô và thấy số liệu nói khác điều mọi người tin (gợi ý của site).",
+          why: "Người chấm ghi lại việc bạn đã làm, không ghi tính từ bạn tự nhận. Ví dụ, Dive Deep đổi thành hành vi: bạn tự mở dữ liệu thô và thấy số liệu nói khác điều mọi người đang tin (gợi ý của site).",
         },
         {
           t: "**Gắn chuyện** — mỗi giá trị cần ít nhất một chuyện trong ngân hàng; ô trống thì tìm thêm chuyện thật.",
@@ -77,7 +77,7 @@ BK.topic({
         rows: [
           {
             cells: ["Amazon", "16 Leadership Principles", "Có: phỏng vấn được thiết kế quanh các nguyên tắc này."],
-            why: "Danh sách đầy đủ nằm ở https://www.aboutamazon.com/about-us/leadership-principles. Bài hướng dẫn phỏng vấn của Amazon nói ứng viên cần kể kinh nghiệm qua các nguyên tắc này (https://www.aboutamazon.com/news/workplace/amazon-leadership-principles-interview).",
+            why: "Amazon là công ty duy nhất trong bảng nói rõ buổi phỏng vấn xoay quanh bộ giá trị, nên khi nhắm Amazon, việc lập bảng chéo giá trị với chuyện cần làm kỹ nhất. Danh sách đầy đủ: https://www.aboutamazon.com/about-us/leadership-principles.",
           },
           {
             cells: ["Netflix", "8 giá trị, như Judgment, Candor, Courage, Curiosity", "Trang chỉ nhắc Inclusion khi nói về trải nghiệm phỏng vấn."],

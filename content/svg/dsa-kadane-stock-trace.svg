@@ -104,7 +104,7 @@
 <path class="ln" d="M254,294 L324,294" marker-end="url(#a)"/>
 <text class="s c" x="289" y="286">bán +p</text>
 <path class="ln" d="M360,316 C360,356 80,356 80,318" marker-end="url(#a)"/>
-<text class="s c" x="220" y="350">hôm sau thành <tspan class="m">rest</tspan></text>
+<text class="s c" x="220" y="336">hôm sau thành <tspan class="m">rest</tspan></text>
 <path class="ln" d="M66,284 C56,254 104,254 94,282" marker-end="url(#a)"/>
 <text class="s c" x="80" y="248">nghỉ</text>
 <path class="ln" d="M206,284 C196,254 244,254 234,282" marker-end="url(#a)"/>

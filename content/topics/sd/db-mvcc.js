@@ -41,7 +41,7 @@ BK.topic({
     "**Ghi vẫn chặn ghi** trên cùng một dòng; MVCC chỉ gỡ xung đột đọc-ghi.",
     {
       t: "**VACUUM** đánh dấu chỗ của dead tuple để dùng lại, thường không trả đĩa cho OS. **VACUUM FULL** viết lại bảng, giữ lock `ACCESS EXCLUSIVE`.",
-      why: "VACUUM FULL chặn cả đọc lẫn ghi trên bảng trong lúc chạy, nên không dùng làm việc định kỳ (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+      why: "VACUUM FULL chặn cả đọc lẫn ghi trên bảng trong lúc chạy, nên không dùng làm việc định kỳ (https://www.postgresql.org/docs/current/routine-vacuuming.html). Autovacuum, HOT update và cách đo bảng phình có ở bài PostgreSQL Deep Dive.",
     },
     {
       t: "Transaction **idle in transaction** vẫn giữ snapshot. `idle_in_transaction_session_timeout` cắt các session đó; mặc định 0 là tắt.",
@@ -49,11 +49,7 @@ BK.topic({
     },
     {
       t: "**XID wraparound**: XID 32 bit, quay vòng sau khoảng 4 tỷ. Mỗi bảng phải được VACUUM ít nhất một lần mỗi 2 tỷ transaction.",
-      why: "VACUUM \"freeze\" dòng cũ để chúng luôn được coi là quá khứ. Còn dưới 3 triệu XID thì server từ chối cấp XID mới (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
-    },
-    {
-      t: "**HOT update**: không sửa cột có index và page còn chỗ thì bản mới nằm cùng page, không cần thêm index entry.",
-      why: "Giảm `fillfactor` để chừa chỗ trống trong page, tăng tỷ lệ HOT cho bảng update nhiều (https://www.postgresql.org/docs/current/storage-hot.html).",
+      why: "VACUUM \"freeze\" dòng cũ để chúng luôn được coi là quá khứ (https://www.postgresql.org/docs/current/routine-vacuuming.html). Khi XID cạn dần, server cảnh báo rồi ngừng cấp XID mới; ngưỡng cụ thể theo phiên bản có ở bài PostgreSQL Deep Dive.",
     },
   ],
   sections: [

@@ -52,8 +52,8 @@ BK.topic({
       why: "Coroutine Python, JS, Kotlin là stackless; goroutine và virtual thread có stack riêng nên là stackful. Vì vậy `await` ngoài `async def` là `SyntaxError`, Kotlin chỉ gọi `suspend` từ `suspend` (https://kotlinlang.org/docs/coroutines-basics.html), và hàm chia hai \"màu\".",
     },
     {
-      t: "**Không race giữa hai `await`, nhưng có race qua `await`.** `x = await read(); await write(x + 1)`: coroutine khác có thể đổi dữ liệu lúc chờ.",
-      why: "Đây là check-then-act, cần `asyncio.Lock` hoặc thao tác nguyên tử. Xem Lock trong code async.",
+      t: "**Vẫn có race qua `await`**: coroutine khác đổi dữ liệu chung trong lúc mình chờ.",
+      why: "Giữa hai `await` không coroutine nào chen vào được. Nhưng `x = await read(); await write(x + 1)` là check-then-act: trong lúc chờ, coroutine khác có thể đổi dữ liệu, và `x + 1` ghi đè lên thay đổi đó. Cách sửa ở Lock trong code async.",
     },
     {
       t: "**Nhẹ, nhưng không miễn phí.** Ví dụ của Kotlin chạy 50.000 coroutine cùng lúc, nhưng mỗi cái đang chờ vẫn giữ frame, buffer, kết nối.",
@@ -71,11 +71,11 @@ BK.topic({
         },
         {
           t: "**`await` việc chưa xong**: A đăng ký chờ rồi trả quyền về loop; trạng thái nằm trong frame trên heap.",
-          why: "`await` tạm dừng coroutine tới khi awaitable xong (https://peps.python.org/pep-0492/). Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop, không cần stack OS thread đứng giữ, nên một thread giữ được hàng nghìn coroutine đang chờ.",
+          why: "Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop, nên một thread giữ được hàng nghìn coroutine đang chờ.",
         },
         {
           t: "**Loop chạy coroutine B** trên cùng thread, không vào kernel để đổi việc.",
-          why: "Đổi việc chỉ là gọi tiếp một đối tượng khác trong user space. Phần đắt của context switch là vào kernel và làm nguội cache, coroutine bỏ được phần vào kernel.",
+          why: "Đổi việc chỉ là gọi tiếp một đối tượng khác trong user space, không có syscall. Vì vậy coroutine bỏ được phần đắt nhất của context switch là vào kernel.",
         },
         {
           t: "**Socket có dữ liệu**: loop chạy tiếp A ngay sau `await`, biến cục bộ còn nguyên.",

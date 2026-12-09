@@ -54,7 +54,7 @@ BK.topic({
       },
       {
         cells: ["`xml.etree`, `xml.sax`, `minidom`", "Entity expansion tốn RAM và CPU khi Expat cũ.", "`defusedxml.ElementTree.fromstring`."],
-        why: "Docs Python nói billion laughs và quadratic blowup ảnh hưởng parser dùng Expat dưới 2.7.2 (https://docs.python.org/3/library/xml.html). Từ 3.7.1, SAX không xử lý external general entity trừ khi bật `feature_external_ges` (https://docs.python.org/3/library/xml.sax.html). Chạy thử trên 3.14: `sax` và `pulldom` bỏ qua entity trỏ tới file local, `etree` ném `ParseError`.",
+        why: "Expat cũ là bản dưới 2.7.2; cách kiểm xem bước \"Kiểm `pyexpat.EXPAT_VERSION`\" bên dưới. Từ 3.7.1, SAX không xử lý external general entity trừ khi bật `feature_external_ges` (https://docs.python.org/3/library/xml.sax.html). Chạy thử trên 3.14: `sax` và `pulldom` bỏ qua entity trỏ tới file local, `etree` ném `ParseError`.",
       },
     ],
   },
@@ -107,7 +107,7 @@ BK.topic({
       points: [
         {
           t: "**Kiểm `pyexpat.EXPAT_VERSION`**: bản Expat quyết định parser stdlib có chống entity expansion không.",
-          why: "Python dùng Expat đóng gói sẵn hoặc của hệ thống tuỳ cách build (https://docs.python.org/3/library/xml.html). Expat dưới 2.7.2 có thể bị billion laughs, quadratic blowup; dưới 2.6.0 bị large token với thời gian chạy bậc hai.",
+          why: "Python dùng Expat đóng gói sẵn hoặc của hệ thống tuỳ cách build. Expat dưới 2.7.2 có thể bị billion laughs, quadratic blowup; dưới 2.6.0 bị large token với thời gian chạy bậc hai (https://docs.python.org/3/library/xml.html).",
         },
         {
           t: "**`defusedxml` từ chối mọi khai báo `<!ENTITY>`** theo mặc định, ném `EntitiesForbidden`.",
@@ -206,9 +206,6 @@ BK.topic({
         ],
       },
     },
-  ],
-  tips: [
-    "Bị hỏi \"có cách nào `eval` an toàn không\": trả lời không; xoá `__builtins__` vẫn bị vượt, nên đổi sang `json` hoặc parser riêng.",
   ],
   cards: [
     ["Vì sao `eval(s, {\"__builtins__\": {}})` vẫn nguy hiểm?", "Code đi từ object có sẵn như `()` qua `__subclasses__()` tới class nhập module; docs nói đây không phải cơ chế bảo mật."],

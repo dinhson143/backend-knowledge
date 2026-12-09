@@ -295,12 +295,8 @@ BK.topic({
           why: "`HttpRequest(url='/a', timeout_s=2)` đã tránh truyền nhầm vị trí. Hello Interview cũng ghi Builder ít gặp trong Python vì dataclass hay keyword argument thường hợp hơn (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns).",
         },
         {
-          t: "**Singleton là global state** có tên đẹp: phụ thuộc ẩn, rò state giữa các test.",
-          why: "Code gọi `Settings.instance()` không khai báo phụ thuộc trong chữ ký, nên test không thay được.",
-        },
-        {
-          t: "**Cần đúng một instance thì tạo nó ở chỗ wiring** rồi truyền vào; đó là DI, không phải Singleton.",
-          why: "Số instance thành quyết định của chỗ lắp ráp, không khắc cứng vào class. Test tạo bản riêng mà không đụng global. Xem DI và Composition over Inheritance.",
+          t: "**Singleton thực chất là global state**: nếu cần đúng một instance, hãy tạo nó ở chỗ wiring rồi truyền vào (DI).",
+          why: "Code gọi `Settings.instance()` không khai báo phụ thuộc trong chữ ký hàm, nên test không thay được bằng bản giả, và state còn rò từ test này sang test khác. Khi tạo ở chỗ wiring, số instance là quyết định của chỗ lắp ráp chứ không bị khắc cứng vào class, nên mỗi test tự tạo bản riêng. Xem DI và Composition over Inheritance.",
         },
         {
           t: "**Python có sẵn kiểu một instance**: module chỉ nạp một lần, `logging.getLogger(name)` luôn trả cùng object.",

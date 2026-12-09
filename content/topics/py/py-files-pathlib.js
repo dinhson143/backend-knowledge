@@ -54,15 +54,15 @@ BK.topic({
         },
         {
           t: "**`resolve()` ra đường dẫn thật** — bỏ `..` và đi theo symlink: `/srv/up/../conf/app.toml` thành `/srv/conf/app.toml`.",
-          why: "Kiểm chuỗi trước bước này thì `..` hay symlink vẫn lọt, vì chuỗi trông như nằm trong `base`. Ví dụ code của bài gọi `(base / name).resolve()` rồi mới kiểm (https://docs.python.org/3/library/pathlib.html).",
+          why: "`resolve()` là phương thức duy nhất loại `..` và đi theo symlink (https://docs.python.org/3/library/pathlib.html#pathlib.Path.resolve). Kiểm chuỗi trước bước này thì `..` hay symlink vẫn lọt, vì chuỗi trông như nằm trong `base`.",
         },
         {
           t: "**Kiểm `is_relative_to(base)`** — đường dẫn thật phải còn nằm trong thư mục cho phép.",
-          why: "`base` cũng được `resolve()` trước, để hai bên so cùng dạng. Ví dụ trong bài: `a.png` qua, `../conf/app.toml` và `/etc/passwd` bị chặn.",
+          why: "`is_relative_to` chỉ so chuỗi, không đọc filesystem và không xử lý `..` (https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.is_relative_to), nên `base` cũng phải `resolve()` trước để hai bên so cùng dạng.",
         },
         {
           t: "**Ngoài base thì ném lỗi** — `safe_path` ném `ValueError`; trong base mới trả `Path` cho caller mở.",
-          why: "`Path` không chặn race giữa lúc kiểm và lúc mở file: process khác vẫn có thể đổi file ở giữa hai bước. Bước kiểm này chỉ chặn tên file độc hại từ client.",
+          why: "`Path` không chặn race giữa lúc kiểm và lúc mở file: process khác vẫn có thể đổi file ở giữa hai bước. Bước kiểm này chỉ chặn tên file độc hại từ client. Kiểm nội dung file tải lên được bàn ở Kiểm và phục vụ file không tin cậy.",
         },
       ],
     },
@@ -73,7 +73,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nối đường dẫn", "`base / \"conf\" / \"app.toml\"`", "Đoạn tuyệt đối bỏ mọi đoạn đứng trước."],
-            why: "Ví dụ trong docs: `p / '/an_absolute_path'` cho ra `/an_absolute_path` (https://docs.python.org/3/library/pathlib.html#operators). Chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`.",
+            why: "Chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`: đoạn tuyệt đối vẫn bỏ `root`, chỉ giữ lại ổ đĩa.",
           },
           ["Tên và đuôi", "`p.name`, `p.stem`, `p.suffix`, `p.parent`", "Chỉ xử lý chuỗi, không đụng ổ đĩa."],
           {
@@ -191,10 +191,6 @@ BK.topic({
     {
       t: "**File lớn: duyệt `for line in f`**, không gọi `read()` hay `readlines()` nạp cả file vào RAM.",
       why: "Mọi file object hỗ trợ iterator protocol và trả từng dòng; docs nhắc không cần gọi `readlines()` để duyệt (https://docs.python.org/3/library/io.html#io.IOBase). File nhị phân không có dòng thì đọc từng khối `f.read(1 << 16)`.",
-    },
-    {
-      t: "**Chặn path traversal**: `resolve()` đường dẫn cuối rồi kiểm `is_relative_to(base)`; không kiểm trên chuỗi chưa resolve.",
-      why: "`is_relative_to` chỉ so chuỗi, không đọc filesystem và không xử lý `..` (https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.is_relative_to). `resolve()` là phương thức duy nhất loại `..` và đi theo symlink (https://docs.python.org/3/library/pathlib.html#pathlib.Path.resolve). Xem Kiểm và phục vụ file không tin cậy.",
     },
     {
       t: "**Ghi đè file quan trọng**: ghi ra file tạm cùng thư mục rồi `os.replace`, không mở thẳng file đích ở mode `w`.",

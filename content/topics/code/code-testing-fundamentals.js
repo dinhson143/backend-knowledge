@@ -33,7 +33,7 @@ BK.topic({
       },
       {
         cells: ["End-to-end", "Cả hệ thống từ góc người dùng", "Phút; dễ flaky nhất", "Đăng nhập → giỏ → thanh toán"],
-        why: "Duy nhất loại này chứng minh các phần ghép lại chạy được. Google: flake khoảng 0,15%, gần 1% thì test mất giá trị.",
+        why: "Duy nhất loại này chứng minh các phần ghép lại chạy được. Theo Google, khi tỉ lệ flake gần 1% thì test bắt đầu mất giá trị; xem Test flaky: tìm gốc và xử lý.",
       },
     ],
   },
@@ -56,7 +56,7 @@ BK.topic({
     { t: "**Arrange–Act–Assert**, một hành vi mỗi test. Tên nói kịch bản: `test_expired_coupon_is_rejected`.", why: "Đặt tên, không để logic trong test, DAMP hay DRY: xem Test dễ đọc: AAA, tên test, DAMP." },
     {
       t: "**Test phải tất định**: không phụ thuộc giờ hệ thống, thứ tự chạy, random, mạng. Truyền đồng hồ vào thay vì gọi `datetime.now()`.",
-      why: "Test lúc xanh lúc đỏ dạy mọi người bỏ qua màu đỏ.",
+      why: "Test lúc xanh lúc đỏ dạy mọi người bỏ qua màu đỏ. Nguyên nhân và cách sửa từng loại: xem Test flaky: tìm gốc và xử lý.",
     },
     {
       t: "**Mock có `spec`**: dùng `create_autospec(...)` hoặc `patch(..., autospec=True)`, không dùng `Mock()` trơn.",

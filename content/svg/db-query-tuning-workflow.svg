@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Năm bước sửa một truy vấn chậm trong PostgreSQL: lấy câu tốn nhất từ pg_stat_statements, lấy plan thật bằng EXPLAIN ANALYZE BUFFERS, tìm node ước lượng lệch và node tốn nhất sau khi nhân loops, sửa đúng nguyên nhân, rồi đo lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #e08a8a; stroke-width: 1; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .m { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đo trước, sửa sau: mỗi bước dùng kết quả của bước trước.</text>
+
+  <!-- Năm bước -->
+  <rect class="app" x="20" y="44" width="130" height="76" rx="8"/>
+  <text class="hc" x="85" y="72">Câu tốn nhất</text>
+  <text class="sc" x="85" y="90">pg_stat_statements</text>
+  <text class="sc" x="85" y="106">total_exec_time</text>
+
+  <rect class="app" x="167" y="44" width="130" height="76" rx="8"/>
+  <text class="hc" x="232" y="72">Plan thật</text>
+  <text class="sc" x="232" y="90">EXPLAIN (ANALYZE,</text>
+  <text class="sc" x="232" y="106">BUFFERS)</text>
+
+  <rect class="bad" x="314" y="44" width="130" height="76" rx="8"/>
+  <text class="hc" x="379" y="72">Node đáng ngờ</text>
+  <text class="sc" x="379" y="90">rows ước vs thật</text>
+  <text class="sc" x="379" y="106">thời gian × loops</text>
+
+  <rect class="srv" x="461" y="44" width="130" height="76" rx="8"/>
+  <text class="hc" x="526" y="72">Sửa nguyên nhân</text>
+  <text class="sc" x="526" y="90">index · thống kê</text>
+  <text class="sc" x="526" y="106">viết lại · keyset</text>
+
+  <rect class="srv" x="608" y="44" width="132" height="76" rx="8"/>
+  <text class="hc" x="674" y="72">Xác nhận</text>
+  <text class="sc" x="674" y="90">chạy lại plan</text>
+  <text class="sc" x="674" y="106">chi phí ghi index</text>
+
+  <path class="ln" d="M150,82 L165,82" marker-end="url(#a)"/>
+  <path class="ln" d="M297,82 L312,82" marker-end="url(#a)"/>
+  <path class="ln" d="M444,82 L459,82" marker-end="url(#a)"/>
+  <path class="ln" d="M591,82 L606,82" marker-end="url(#a)"/>
+
+  <circle class="n" cx="30" cy="44" r="9"/><text class="nt" x="30" y="48">1</text>
+  <circle class="n" cx="177" cy="44" r="9"/><text class="nt" x="177" y="48">2</text>
+  <circle class="n" cx="324" cy="44" r="9"/><text class="nt" x="324" y="48">3</text>
+  <circle class="n" cx="471" cy="44" r="9"/><text class="nt" x="471" y="48">4</text>
+  <circle class="n" cx="618" cy="44" r="9"/><text class="nt" x="618" y="48">5</text>
+
+  <!-- Ví dụ plan cho bước 3 -->
+  <path class="ln" d="M379,120 L379,146" marker-end="url(#a)"/>
+  <rect class="grp" x="20" y="148" width="720" height="150" rx="10"/>
+  <text class="hl" x="34" y="168">Ví dụ minh hoạ: plan của câu lấy đơn của khách 42, khách chiếm phần lớn số đơn</text>
+  <rect class="bad" x="30" y="178" width="700" height="20" rx="4"/>
+  <text class="m" x="36" y="192">Nested Loop (cost=0.85..16.90 rows=3) (actual time=0.05..2841 rows=144630 loops=1)</text>
+  <rect class="bad" x="30" y="200" width="700" height="20" rx="4"/>
+  <text class="m" x="52" y="214">-&gt; Index Scan on orders o (rows=1) (actual rows=48210 loops=1)</text>
+  <text class="m" x="92" y="236">Index Cond: (customer_id = 42)</text>
+  <text class="m" x="52" y="258">-&gt; Index Scan on items i (rows=3) (actual time=0.04..0.05 rows=3 loops=48210)</text>
+  <text class="m" x="36" y="282">Buffers: shared hit=192840 read=51200</text>
+
+  <!-- Đọc plan -->
+  <circle class="n" cx="30" cy="322" r="9"/><text class="nt" x="30" y="326">3</text>
+  <text class="lg" x="46" y="326">Ước rows=1, thật 48210: lệch hàng chục nghìn lần, nên planner chọn nested loop cho tập lớn.</text>
+  <text class="lg" x="46" y="346">Số ở node trong là trung bình mỗi vòng: 0,05 ms × 48210 loops ≈ 2,4 giây, không phải 0,05 ms.</text>
+  <text class="lg" x="46" y="366">read=51200 là page đọc từ đĩa, shared hit là page có sẵn trong cache.</text>
+  <circle class="n" cx="30" cy="390" r="9"/><text class="nt" x="30" y="394">4</text>
+  <text class="lg" x="46" y="394">Sửa thống kê (ANALYZE, SET STATISTICS) để ước gần thật, rồi để planner chọn lại kiểu join.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="412" x2="740" y2="412" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">1</text>
+  <text class="lg" x="42" y="434">Lấy câu tốn nhất theo total_exec_time, kèm tham số thật.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">2</text>
+  <text class="lg" x="42" y="456">EXPLAIN (ANALYZE, BUFFERS) chạy thật; câu ghi thì ROLLBACK.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">3</text>
+  <text class="lg" x="42" y="478">Tìm node tốn nhất (× loops) và node ước lệch nhất.</text>
+  <circle class="n" cx="398" cy="430" r="8"/><text class="nt" x="398" y="434">4</text>
+  <text class="lg" x="412" y="434">Sửa đúng nguyên nhân: điều kiện, index, thống kê, keyset.</text>
+  <circle class="n" cx="398" cy="452" r="8"/><text class="nt" x="398" y="456">5</text>
+  <text class="lg" x="412" y="456">Chạy lại EXPLAIN ANALYZE, theo dõi chi phí ghi index.</text>
+</svg>

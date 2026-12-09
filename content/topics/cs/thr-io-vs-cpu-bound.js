@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["CPU-bound", "CPU gần 100%, CPU ≈ thời gian thực", "Thread hoặc process chạy song song thật", "≈ số core; Go `GOMAXPROCS`"],
-        why: "Thread thứ (số core + 1) chỉ thêm context switch. Runtime có global lock (CPython) thì phải dùng process; API Python xem threading, multiprocessing, futures.",
+        why: "Thread thứ (số core + 1) chỉ thêm context switch. CPython có GIL nên các thread không chạy code Python song song, vì vậy việc CPU-bound phải dùng process; API xem threading, multiprocessing, futures.",
       },
       {
         cells: ["I/O-bound", "CPU thấp, thời gian thực ≫ CPU", "Nhiều thread, event loop, virtual thread, goroutine", "Theo giới hạn phía sau, không theo core"],
@@ -45,7 +45,7 @@ BK.topic({
     },
     {
       t: "**Số thread cho I/O-bound** ≈ `N × (1 + W/C)`: chờ 90 ms, tính 10 ms, 8 core thì khoảng 80 thread.",
-      why: "Đây là phép chia thời gian; trần thật thường là DB connection hay giới hạn của service kia.",
+      why: "Mỗi thread chỉ dùng core 10% thời gian, nên cần khoảng 10 thread mỗi core để core luôn bận. Con số này chỉ là trần trên: số kết nối DB hay hạn mức của service phía sau thường chặn sớm hơn.",
     },
     {
       t: "**Little's Law**: đồng thời = throughput × latency. Latency 50 ms, 2.000 request/giây thì cần 100 request cùng lúc.",
@@ -59,7 +59,6 @@ BK.topic({
       t: "**Async không giúp CPU-bound**: coroutine tính 2 giây làm mọi request chờ 2 giây. Việc blocking đưa ra thread, việc nặng đưa sang process hoặc worker.",
       why: "Event loop chạy mọi coroutine trên một thread, nên một bước tính dài chặn cả loop. Xem Đừng chặn event loop.",
     },
-    "**Python**: GIL làm thread chỉ giúp I/O-bound; CPU-bound cần process. Xem GIL & Free-threading và threading, multiprocessing, futures.",
   ],
   tips: [
     "Hỏi làm sao nhanh hơn: hỏi lại thời gian đi đâu, **CPU hay chờ**, rồi mới chọn công cụ.",

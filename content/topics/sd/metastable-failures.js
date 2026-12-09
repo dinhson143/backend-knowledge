@@ -94,10 +94,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi \"vì sao sự cố kéo dài sau khi đã rollback\": trả lời bằng sustaining effect, rồi nêu retry budget, cache warm-up, load shedding.",
-    {
-      t: "Postmortem nên có hai câu riêng: trigger là gì, và vòng nào giữ hệ thống ở trạng thái hỏng.",
-      why: "Sửa trigger chỉ chặn đúng lần đó. Sửa vòng phản hồi chặn mọi trigger dẫn về cùng trạng thái.",
-    },
+    "Postmortem nên có hai câu riêng: trigger là gì, và vòng nào giữ hệ thống ở trạng thái hỏng.",
   ],
   cards: [
     [

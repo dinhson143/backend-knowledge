@@ -30,11 +30,10 @@ BK.topic({
       },
       {
         cells: ["Retry + backoff + jitter", "Lỗi thoáng qua", "Chỉ lỗi tạm thời, giới hạn số lần"],
-        why: "Retry dùng thêm thời gian server cho riêng caller, nên tai hại khi server quá tải. 4xx không retry, trừ `429` sau thời gian chờ server gợi ý.",
+        why: "Retry dùng thêm thời gian server cho riêng caller, nên tai hại khi server quá tải.",
       },
       {
         cells: ["Circuit breaker", "Đập mãi vào phụ thuộc đang chết", "Closed → open → half-open theo ngưỡng"],
-        why: "Open trả lỗi ngay, không tốn thread chờ, cho phụ thuộc thời gian hồi phục.",
       },
       {
         cells: ["Bulkhead", "Một phụ thuộc chậm ăn hết pool chung", "Pool riêng cho từng phụ thuộc"],
@@ -65,11 +64,11 @@ BK.topic({
     },
     {
       t: "**Chỉ retry khi an toàn** — lỗi tạm thời và thao tác idempotent hoặc có idempotency key.",
-      why: "Lỗi tạm thời gồm 5xx, timeout, `429`/`503` kèm `Retry-After`. Timeout không cho biết lần đầu đã chạy chưa, nên retry `POST` không key có thể chạy hai lần.",
+      why: "Lỗi tạm thời gồm 5xx, timeout, `429`/`503` kèm `Retry-After`. 4xx khác không retry. Timeout không cho biết lần đầu đã chạy chưa, nên retry `POST` không key có thể chạy hai lần.",
     },
     {
       t: "**Circuit breaker** — Closed đếm lỗi; quá ngưỡng thì Open và trả lỗi ngay.",
-      why: "Hết giờ thì Half-open thử vài request: đủ thành công về Closed, còn lỗi thì về Open. Phụ thuộc vừa hồi phục chỉ chịu được ít tải; mở toang ngay thì nó sập lần nữa.",
+      why: "Open không tốn thread chờ và cho phụ thuộc thời gian hồi phục. Hết giờ thì Half-open thử vài request: đủ thành công về Closed, còn lỗi thì về Open. Phụ thuộc vừa hồi phục chỉ chịu được ít tải; mở toang ngay thì nó sập lần nữa.",
     },
     {
       t: "**Load shedding** — từ chối queue dài và request quá tuổi, vẫn ưu tiên health check.",

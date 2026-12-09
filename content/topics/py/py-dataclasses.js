@@ -29,7 +29,7 @@ BK.topic({
       ["`@dataclass`", "Class thường", "Không", "Khi `frozen=True`"],
       { cells: ["`typing.NamedTuple`", "Lớp con của `tuple`", "Không", "Có"], why: "Bản có kiểu của `collections.namedtuple` nên index và unpack như tuple, `p[0] == p.x` (https://docs.python.org/3/library/typing.html)." },
       { cells: ["`TypedDict`", "`dict` thường", "Không, chỉ type checker", "Không"], why: "Gọi `User(id=\"x\")` trả về dict, không lỗi (https://peps.python.org/pep-0589/)." },
-      { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Chạy thử trên Pydantic 2.13.4: `id=\"7\"` thành `7`, `id=\"x\"` ném `ValidationError` loại `int_parsing` (https://docs.pydantic.dev/latest/concepts/models/). Đọc config từ env bằng Pydantic: xem Config service: pydantic-settings." },
+      { cells: ["Pydantic `BaseModel`", "Class của thư viện", "Có, ép kiểu được thì ép", "Khi `frozen=True` trong config"], why: "Mỗi lần tạo model là một lần validate nên tốn CPU; vì vậy chỉ dùng Pydantic ở biên (request, config), không dùng cho mọi object bên trong. Đọc config từ env bằng Pydantic: xem Config service: pydantic-settings." },
     ],
   },
   points: [
@@ -55,7 +55,7 @@ BK.topic({
       points: [
         {
           t: "**Request vào biên API** — JSON từ client được parse bằng một Pydantic model, không đưa thẳng vào dataclass.",
-          why: "Dataclass đọc `__annotations__` chỉ để sinh method, giá trị gán vào không bị kiểm kiểu lúc chạy (https://docs.python.org/3/library/dataclasses.html). `Item(\"a\", \"abc\")` vẫn tạo được object.",
+          why: "Dataclass không kiểm kiểu lúc chạy, nên `Item(\"a\", \"abc\")` vẫn tạo được object và lỗi chỉ nổ ở phép nhân sau đó (https://docs.python.org/3/library/dataclasses.html).",
         },
         {
           t: "**Pydantic ép kiểu hoặc chặn** — `\"7\"` thành `7`; `\"abc\"` ném `ValidationError` loại `int_parsing`.",
@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**Dữ liệu sạch thành dataclass** — logic bên trong dùng `@dataclass` nhẹ, có sẵn `__init__`, `__repr__`, `__eq__`.",
-          why: "Pydantic tốn CPU mỗi lần validate; dataclass rẻ nhưng tin dữ liệu vào, nên chỉ cần validate một lần ở biên.",
+          why: "Dataclass rẻ nhưng tin mọi dữ liệu được đưa vào, nên dữ liệu phải sạch từ biên. Validate một lần ở biên là đủ; validate lại ở mỗi tầng chỉ tốn CPU mà không chặn thêm lỗi nào.",
         },
         {
           t: "**Bên trong tin kiểu** — code sau biên không kiểm lại; chỉ an toàn khi mọi đường vào đều qua bước validate.",

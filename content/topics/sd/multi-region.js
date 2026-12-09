@@ -69,7 +69,40 @@ BK.topic({
     },
     {
       t: "**Replication không thay backup** — vẫn cần backup point-in-time ở account khác.",
-      why: "Replication chép cả lệnh xoá nhầm trong vài giây. DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
+      why: "Replication chép cả lệnh xoá nhầm sang region kia trong vài giây; chỉ backup mới quay lại được trước lỗi (chi tiết ở bài Replication & Failover). DR chưa test là chưa có: chạy game day định kỳ, kiểm quota ở region DR đủ scale lên mức production và cache DNS làm chậm chuyển traffic (https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).",
+    },
+  ],
+  sections: [
+    {
+      title: "Multi-leader giữa các region",
+      intro: "Mỗi region có một leader nhận ghi thì phải chọn topology, tức các đường chuyển ghi giữa các leader.",
+      table: {
+        head: ["Topology", "Ghi lan đi thế nào", "Điểm yếu"],
+        rows: [
+          {
+            cells: ["Vòng (circular)", "Mỗi leader nhận ghi từ một leader rồi chuyển tiếp sang leader kế.", "Một leader chết làm đứt vòng."],
+            why: "Ghi phải qua nhiều leader mới tới đủ, nên leader chuyển tiếp cả ghi của nơi khác và phải tránh ghi chạy vòng mãi. MySQL mặc định bỏ sự kiện mang `server_id` của chính replica; với GTID, transaction đã áp được bỏ qua (https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html). Leader chết thì thường phải nối lại vòng bằng tay.",
+          },
+          {
+            cells: ["Sao (star)", "Một leader gốc nhận ghi từ mọi nơi rồi phát lại cho tất cả.", "Leader gốc chết thì các nhánh không thấy ghi của nhau."],
+            why: "Sao nhiều tầng thành cây. Ghi vẫn đi qua leader trung gian nên cũng cần đánh dấu nguồn gốc để không quay về nơi đã ghi.",
+          },
+          {
+            cells: ["All-to-all", "Mỗi leader gửi ghi thẳng tới mọi leader khác.", "Ghi có thể tới sai thứ tự."],
+            why: "Nhiều đường đi nên một leader chết không chặn các leader còn lại; đây là dạng tổng quát và chịu lỗi tốt nhất. Đổi lại đường mạng nhanh chậm khác nhau làm ghi sau vượt ghi trước, và số kết nối tăng theo bình phương số region.",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Ghi tới sai thứ tự** — region C có thể nhận `UPDATE` một dòng trước `INSERT` tạo ra dòng đó.",
+          why: "Client ghi `INSERT` ở region A, client khác thấy dòng đó và `UPDATE` ở region B, mà đường B tới C nhanh hơn A tới C. PostgreSQL logical replication gọi đây là `update_missing`: ghi log rồi bỏ qua thay đổi, không báo lỗi (https://www.postgresql.org/docs/current/logical-replication-conflicts.html). Gắn timestamp không sửa được vì đồng hồ các máy lệch; cần thứ tự nhân quả như version vector, xem Conflict Resolution & CRDT.",
+        },
+        {
+          t: "**Region nhà tránh xung đột** — mọi ghi của một bản ghi chỉ đi qua region nhà của nó.",
+          why: "Với từng bản ghi, hệ thống chạy như single-leader nên không có hai nơi cùng sửa. AWS gọi là chế độ write to your Region cho DynamoDB global tables MREC: region nhà mất hoặc user đi xa thì gán region nhà khác (https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-global-tables/write-to-your-region.html). Lúc đổi, ghi cũ chưa kịp replicate có thể đụng ghi mới ở region mới, nên vẫn cần luật giải xung đột như LWW. Cách gán region nhà: xem Geo-partitioning & Data Residency.",
+        },
+      ],
     },
   ],
   tips: [
@@ -84,10 +117,6 @@ BK.topic({
     [
       "Vì sao ghi đồng bộ RPO 0 cần region thứ ba hoặc witness?",
       "Hai region không phân biệt được bên kia chết hay mạng đứt; bên thứ ba tạo đa số để một phía tiếp tục ghi mà không split-brain.",
-    ],
-    [
-      "Đã replicate liên tục, còn cần backup không?",
-      "Cần. Replication chép cả xoá nhầm; backup point-in-time ở account khác mới quay lại được trước lỗi.",
     ],
   ],
   related: ["replica-lag"],

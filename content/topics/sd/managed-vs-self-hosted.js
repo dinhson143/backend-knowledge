@@ -69,11 +69,19 @@ BK.topic({
       points: [
         {
           t: "**Chọn lúc cập nhật** — dịch vụ có thể tự nâng version, nhưng chọn thời điểm và hiểu ảnh hưởng là việc của bạn.",
-          why: "Well-Architected nêu ví dụ nâng engine version trên RDS hay runtime ngôn ngữ của function (https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01-bp04.html).",
+          why: "Well-Architected nêu ví dụ nâng engine version trên RDS hay runtime ngôn ngữ của function (https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01-bp04.html). Major version cũ không được giữ mãi: qua ngày hết standard support, RDS tự chuyển instance sang **Extended Support** có tính phí. Gia hạn này kéo dài tối đa 3 năm, sau đó RDS tự nâng major version; tắt Extended Support khi đã quá hạn cũng làm instance được nâng ngay (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html).",
         },
         {
           t: "**Bảo trì vẫn gây gián đoạn** — RDS có **cửa sổ bảo trì** hằng tuần; patch bắt buộc có thể làm instance offline ngắn.",
           why: "Cửa sổ dài 30 phút, RDS tự gán nếu bạn không chọn; việc bảo trì có thể chạy quá giờ kết thúc. Với Multi-AZ, RDS vá OS ở standby trước rồi failover, thường dưới một phút. Nâng engine version thì primary và standby cùng ngừng tới khi xong. Update bắt buộc tự áp sau apply date (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html).",
+        },
+        {
+          t: "**Không có superuser thật** — user quản trị của RDS for PostgreSQL chỉ mang role `rds_superuser`, không có quyền `SUPERUSER` của PostgreSQL.",
+          why: "User này được tạo với thuộc tính `NOSUPERUSER` và không vào được host OS. `rds_superuser` vẫn cài extension RDS hỗ trợ, tạo role, xem `pg_stat_activity` và ngắt connection. Việc cần superuser thật do RDS tự làm qua role nội bộ `rdsadmin`, nên thao tác hay extension ngoài danh sách thì bạn không tự làm được (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.Roles.rds_superuser.html).",
+        },
+        {
+          t: "**Khó nhìn vào bên trong** — không vào OS nên không chạy được `top` hay `vmstat`; bạn chỉ thấy metric và log dịch vụ cung cấp.",
+          why: "CloudWatch lấy CPU của DB instance từ hypervisor, tức lớp phần mềm chạy các máy ảo. Muốn thấy CPU theo từng process thì bật **Enhanced Monitoring**, metric do agent trên instance thu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.OS.html). Suy luận của site: lỗi nằm ở host, mạng hay cơ chế replication nội bộ thì thường chỉ support của nhà cloud chẩn đoán được.",
         },
         {
           t: "**Phần của bạn tuỳ dịch vụ** — đọc shared responsibility model của từng dịch vụ trước khi dùng.",

@@ -174,10 +174,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         {
-          t: "**Chỉ BFS từ đỉnh 0**: bỏ sót cycle lẻ ở thành phần khác.",
-          why: "Graph không liên thông thì BFS từ một đỉnh chỉ thăm một thành phần. Vòng ngoài duyệt mọi đỉnh chưa tô sửa lỗi này mà không tăng độ phức tạp.",
-        },
-        {
           t: "**Thêm cạnh một chiều** khi đề cho cặp có thứ tự như `[a, b]`.",
           why: "Danh sách kề một chiều làm BFS từ `b` không thấy `a`, nên có thể bỏ qua cạnh gây xung đột và trả sai.",
         },

@@ -1,0 +1,102 @@
+BK.sim({
+  id: "svc-release-order",
+  title: "Đổi hợp đồng giữa hai service qua nhiều release (N-1)",
+  topics: ["svc-release-order"],
+  scenario: "Payment đổi field `amount` (số nguyên) thành `money` (số và tiền tệ) mà Order đang đọc; so đổi trong một release với chia thành nhiều release.",
+  context: "Order và Payment deploy độc lập bằng rolling update, nên luôn có lúc pod bản cũ và bản mới cùng nhận request. Theo dõi dưới mỗi node: version đang chạy và field nó trả hoặc đọc. Lỗi chỉ hiện ở tổ hợp version, không hiện khi test từng service riêng.",
+  h: 340,
+  variants: [
+    {
+      name: "Đổi luôn trong một release",
+      nodes: [
+        { id: "order", x: 120, y: 170, label: "Order", s: "v1 · đọc amount" },
+        { id: "p1", x: 660, y: 60, label: "Payment pod 1", w: 150, s: "v1 · trả amount" },
+        { id: "p2", x: 660, y: 260, label: "Payment pod 2", w: 150, s: "v1 · trả amount" },
+      ],
+      steps: [
+        {
+          note: "Ban đầu Order v1 đọc `amount`, mọi pod Payment v1 đều trả `amount`.",
+          msgs: [{ par: [["order", "p1", "GET /payment"], ["order", "p2", "GET /payment"]] }, { par: [["p1", "order", "amount=500", "ok"], ["p2", "order", "amount=500", "ok"]] }],
+          detail: "Hai bên khớp hợp đồng. Kế hoạch là Payment v2 bỏ `amount`, chỉ trả `money`, và Order v2 đọc `money`, cùng lên trong một đợt.",
+        },
+        {
+          note: "Rolling Payment v2: pod 1 lên v2 và **bỏ `amount`**, Order v1 gọi trúng pod này thì lỗi.",
+          msgs: [["order", "p1", "GET /payment"], ["p1", "order", "thiếu amount", "err"]],
+          set: { p1: "v2 · chỉ trả money" },
+          bad: ["p1", "order"],
+          detail: "Rolling update tạo ReplicaSet mới và tăng dần nó trong khi giảm ReplicaSet cũ, nên hai bản cùng nhận traffic (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Lỗi chỉ xảy ra với request rơi vào pod 1, nên trông như lỗi ngẫu nhiên.",
+        },
+        {
+          note: "Order v2 lên cùng lúc để đọc `money`, nhưng gọi trúng pod 2 còn v1 thì **thiếu `money`**.",
+          msgs: [["order", "p1", "GET /payment"], ["p1", "order", "money=5.00 USD", "ok"], ["order", "p2", "GET /payment"], ["p2", "order", "thiếu money", "err"]],
+          set: { order: "v2 · đọc money" },
+          bad: ["p2", "order"],
+          detail: "Giờ lỗi đổi chiều: Order mới chỉ khớp với pod Payment mới. Không có thứ tự deploy nào tránh được, vì bản mới của mỗi bên không chạy được với bản cũ (N-1) của bên kia.",
+        },
+        {
+          note: "Rolling xong: mọi pod Payment v2, Order v2 đọc `money` thành công.",
+          msgs: [{ par: [["order", "p1", "GET /payment"], ["order", "p2", "GET /payment"]] }, { par: [["p1", "order", "money", "ok"], ["p2", "order", "money", "ok"]] }],
+          set: { p2: "v2 · chỉ trả money" },
+          good: ["order", "p1", "p2"],
+          detail: "Hệ thống chỉ ổn khi cả hai đã lên hết. Mọi request rơi vào khoảng giữa đã lỗi, và khoảng đó dài bằng thời gian rolling của cả hai service.",
+        },
+        {
+          note: "Payment v2 có bug khác, team **rollback Payment** về v1; Order v2 lại thiếu `money`.",
+          msgs: [{ par: [["order", "p1", "GET /payment"], ["order", "p2", "GET /payment"]] }, { par: [["p1", "order", "thiếu money", "err"], ["p2", "order", "thiếu money", "err"]] }],
+          set: { p1: "rollback v1 · amount", p2: "rollback v1 · amount" },
+          bad: ["order", "p1", "p2"],
+          detail: "Rollback một service về N-1 trong khi hàng xóm đã lên N chính là ca luật N-1 bảo vệ. Ở đây Order v2 không chạy được với Payment v1, nên phải rollback cả Order: hai service bị buộc deploy và rollback lockstep.",
+          lesson: "Đổi hợp đồng trong một release làm bản mới của mỗi bên không chạy được với bản N-1 của bên kia, nên cả rolling lẫn rollback đều gây lỗi.",
+        },
+      ],
+    },
+    {
+      name: "Expand/contract qua nhiều release",
+      nodes: [
+        { id: "order", x: 120, y: 170, label: "Order", s: "v1 · đọc amount" },
+        { id: "flag", x: 300, y: 40, label: "Feature flag", s: "use_money=tắt" },
+        { id: "p1", x: 660, y: 60, label: "Payment pod 1", w: 150, s: "v1 · trả amount" },
+        { id: "p2", x: 660, y: 260, label: "Payment pod 2", w: 150, s: "v1 · trả amount" },
+        { id: "metric", x: 340, y: 290, label: "Metric", s: "đọc amount: 100%" },
+      ],
+      steps: [
+        {
+          note: "**Expand**: Payment v2 trả cả `amount` và `money`; pod 1 lên trước, Order v1 vẫn đọc `amount` ở cả hai pod.",
+          msgs: [{ par: [["order", "p1", "GET /payment"], ["order", "p2", "GET /payment"]] }, { par: [["p1", "order", "amount + money", "ok"], ["p2", "order", "amount", "ok"]] }],
+          set: { p1: "v2 · amount + money" },
+          good: ["order"],
+          detail: "Cái cũ vẫn nguyên nên consumer không nhận ra gì; đây là pha expand của parallel change (https://martinfowler.com/bliki/ParallelChange.html). Rollback Payment về v1 lúc này cũng an toàn vì Order chưa đọc `money`.",
+        },
+        {
+          note: "Payment v2 lên hết; Order v2 deploy với code đọc `money` nằm sau **flag đang tắt**.",
+          msgs: [["order", "flag", "use_money?"], ["flag", "order", "tắt", "ok"], ["order", "p2", "GET /payment"], ["p2", "order", "amount + money", "ok"]],
+          set: { p2: "v2 · amount + money", order: "v2 · flag tắt · amount" },
+          good: ["order", "p1", "p2"],
+          detail: "Release toggle cho code chưa bật lên production dưới dạng latent code, tách deploy khỏi release (https://martinfowler.com/articles/feature-toggles.html). Order lên bản mới mà hành vi chưa đổi, nên rollback Order hay Payment vẫn an toàn.",
+        },
+        {
+          note: "Bật flag cho **10%** traffic: phần này đọc `money`, mọi pod Payment đều có field đó.",
+          msgs: [["flag", "order", "use_money=10%", "warn"], ["order", "p1", "GET /payment"], ["p1", "order", "money", "ok"]],
+          set: { flag: "use_money=10%", order: "v2 · 10% đọc money", metric: "đọc amount: 90%" },
+          good: ["order"],
+          detail: "Chỉ bật khi Payment đã lên hết, nên không request nào rơi vào pod thiếu `money`. Có sự cố thì tắt flag, không cần deploy lại binary.",
+        },
+        {
+          note: "Tăng flag lên **100%**; metric theo client cho thấy không còn ai đọc `amount`.",
+          msgs: [["flag", "order", "use_money=100%", "warn"], ["p2", "metric", "log: amount reads=0"]],
+          set: { flag: "use_money=100%", order: "v2 · đọc money", metric: "đọc amount: 0" },
+          good: ["metric"],
+          detail: "Consumer khác ngoài Order có thể vẫn đọc field cũ, nên phải đo theo từng client trong một khoảng đủ dài. Không đo được về 0 thì chưa được xoá `amount`. Trước khi contract, Pact `can-i-deploy` kiểm bản Payment mới với version Order đang chạy ở môi trường đích (https://docs.pact.io/pact_broker/can_i_deploy).",
+        },
+        {
+          note: "**Contract** ở release riêng: Payment v3 bỏ `amount`, Order gỡ flag và nhánh code cũ.",
+          msgs: [{ par: [["order", "p1", "GET /payment"], ["order", "p2", "GET /payment"]] }, { par: [["p1", "order", "money", "ok"], ["p2", "order", "money", "ok"]] }],
+          set: { p1: "v3 · chỉ trả money", p2: "v3 · chỉ trả money", flag: "đã gỡ", order: "v3 · đọc money" },
+          good: ["order", "p1", "p2"],
+          detail: "Chỉ bỏ cái cũ khi không còn consumer dùng nó (https://martinfowler.com/bliki/ParallelChange.html). Rollback Payment v3 về v2 vẫn an toàn vì v2 trả cả hai field; release toggle cũng nên gỡ sau một, hai tuần.",
+          lesson: "Chia đổi hợp đồng thành expand, bật flag, đo rồi contract ở release riêng giữ mỗi bước chạy được với bản N-1, nên rolling và rollback ở bước nào cũng an toàn.",
+        },
+      ],
+    },
+  ],
+});

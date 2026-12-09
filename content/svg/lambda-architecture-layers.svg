@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lambda Architecture: event đi hai đường; batch layer tính lại toàn bộ ra batch view đủ tới mốc T, speed layer cập nhật realtime view cho event sau T; query layer tách theo T rồi gộp; batch mới lên thì xoá phần realtime đã được batch phủ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .cold { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .hot { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .qry { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .sm { font-size: 11px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Cùng một event đi hai đường: đường chậm cho kết quả đúng, đường nhanh cho kết quả mới.</text>
+  <text class="hl" x="160" y="52">Cold path (batch)</text>
+  <text class="hl" x="160" y="222">Hot path (speed)</text>
+
+  <!-- Nguồn -->
+  <rect class="box" x="16" y="150" width="120" height="80" rx="8"/>
+  <text class="hc" x="76" y="176">Nguồn event</text>
+  <text class="sc" x="76" y="196">click, pageview</text>
+  <text class="sc" x="76" y="212">đơn hàng</text>
+
+  <!-- Cold path -->
+  <rect class="cold" x="160" y="60" width="130" height="90" rx="8"/>
+  <text class="hc" x="225" y="86">Master dataset</text>
+  <text class="sc" x="225" y="106">chỉ append</text>
+  <text class="sc" x="225" y="124">S3, HDFS</text>
+  <rect class="cold" x="314" y="60" width="130" height="90" rx="8"/>
+  <text class="hc" x="379" y="86">Batch layer</text>
+  <text class="sc" x="379" y="106">tính lại toàn bộ</text>
+  <text class="sc" x="379" y="124">Spark, vài giờ/lần</text>
+  <rect class="cold" x="468" y="60" width="130" height="90" rx="8"/>
+  <text class="hc" x="533" y="86">Batch view</text>
+  <text class="sc" x="533" y="106">serving layer, chỉ đọc</text>
+  <text class="sc" x="533" y="124">đủ tới mốc T</text>
+
+  <!-- Hot path -->
+  <rect class="hot" x="160" y="230" width="130" height="90" rx="8"/>
+  <text class="hc" x="225" y="256">Kafka topic</text>
+  <text class="sc" x="225" y="276">log event mới</text>
+  <rect class="hot" x="314" y="230" width="130" height="90" rx="8"/>
+  <text class="hc" x="379" y="256">Speed layer</text>
+  <text class="sc" x="379" y="276">cập nhật tăng dần</text>
+  <text class="sc" x="379" y="294">Flink, Kafka Streams</text>
+  <rect class="hot" x="468" y="230" width="130" height="90" rx="8"/>
+  <text class="hc" x="533" y="256">Realtime view</text>
+  <text class="sc" x="533" y="276">chỉ event sau T</text>
+  <text class="sc" x="533" y="294">Redis, Cassandra</text>
+
+  <!-- Query layer -->
+  <rect class="qry" x="622" y="60" width="122" height="260" rx="8"/>
+  <text class="hc" x="683" y="160">Query layer</text>
+  <text class="sc" x="683" y="182">tách theo mốc T</text>
+  <text class="sc" x="683" y="200">đọc hai view</text>
+  <text class="sc" x="683" y="218">gộp kết quả</text>
+
+  <!-- 1: nguồn vào hai đường -->
+  <path class="ln" d="M136,175 L148,175 L148,105 L158,105" marker-end="url(#a)"/>
+  <path class="ln" d="M136,205 L148,205 L148,275 L158,275" marker-end="url(#a)"/>
+  <circle class="n" cx="148" cy="190" r="9"/><text class="nt" x="148" y="194">1</text>
+  <!-- 2: master → batch -->
+  <path class="ln" d="M290,105 L312,105" marker-end="url(#a)"/>
+  <circle class="n" cx="302" cy="88" r="9"/><text class="nt" x="302" y="92">2</text>
+  <!-- 3: batch → batch view -->
+  <path class="ln" d="M444,105 L466,105" marker-end="url(#a)"/>
+  <circle class="n" cx="456" cy="88" r="9"/><text class="nt" x="456" y="92">3</text>
+  <!-- Kafka → speed (thuộc bước 4) -->
+  <path class="ln" d="M290,275 L312,275" marker-end="url(#a)"/>
+  <!-- 4: speed → realtime view -->
+  <path class="ln" d="M444,275 L466,275" marker-end="url(#a)"/>
+  <circle class="n" cx="456" cy="258" r="9"/><text class="nt" x="456" y="262">4</text>
+  <!-- 5: hai view → query -->
+  <path class="ln" d="M598,105 L620,105" marker-end="url(#a)"/>
+  <path class="ln" d="M598,275 L620,275" marker-end="url(#a)"/>
+  <circle class="n" cx="610" cy="88" r="9"/><text class="nt" x="610" y="92">5</text>
+  <!-- 6: batch mới lên thì xoá phần realtime đã được phủ -->
+  <path class="ln dash" d="M533,150 L533,228" marker-end="url(#a)"/>
+  <circle class="n" cx="533" cy="188" r="9"/><text class="nt" x="533" y="192">6</text>
+  <text class="sm" x="520" y="184" text-anchor="end">batch mới đủ tới T'</text>
+  <text class="sm" x="520" y="200" text-anchor="end">xoá realtime trước T'</text>
+
+  <!-- Trục thời gian của một query -->
+  <text class="hl" x="20" y="352">Một query "lượt xem từ đầu tháng tới giờ":</text>
+  <rect x="20" y="364" width="500" height="30" rx="4" fill="#eef4ff" stroke="#93b4f5"/>
+  <text class="sm" x="270" y="383" text-anchor="middle">đọc batch view: từ đầu tháng tới T</text>
+  <rect x="520" y="364" width="224" height="30" rx="4" fill="#fff7e6" stroke="#d9a23a"/>
+  <text class="sm" x="610" y="383" text-anchor="middle">realtime view: T tới giờ</text>
+  <line x1="520" y1="356" x2="520" y2="404" stroke="#1f2937" stroke-width="2"/>
+  <text class="sm" x="520" y="418" text-anchor="middle">T</text>
+  <line x1="712" y1="358" x2="712" y2="402" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text class="sm" x="740" y="418" text-anchor="end">T' (batch kế tiếp)</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="434" x2="740" y2="434" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">1</text>
+  <text class="lg" x="42" y="460">Event được append vào master dataset và vào Kafka.</text>
+  <circle class="n" cx="28" cy="480" r="8"/><text class="nt" x="28" y="484">2</text>
+  <text class="lg" x="42" y="484">Batch layer tính lại view từ toàn bộ dữ liệu.</text>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">3</text>
+  <text class="lg" x="42" y="508">Serving layer đổi nguyên khối sang batch view mới.</text>
+  <circle class="n" cx="388" cy="456" r="8"/><text class="nt" x="388" y="460">4</text>
+  <text class="lg" x="402" y="460">Speed layer cộng dồn event sau T vào realtime view.</text>
+  <circle class="n" cx="388" cy="480" r="8"/><text class="nt" x="388" y="484">5</text>
+  <text class="lg" x="402" y="484">Query đọc batch trước T, realtime từ T, rồi gộp.</text>
+  <circle class="n" cx="388" cy="504" r="8"/><text class="nt" x="388" y="508">6</text>
+  <text class="lg" x="402" y="508">Batch mới đủ tới T' thì xoá realtime trước T'.</text>
+  <text class="sc" x="380" y="540">Màu xanh: đường chậm, đúng. Màu cam: đường nhanh, tạm thời. Màu lục: nơi gộp.</text>
+</svg>

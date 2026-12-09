@@ -20,6 +20,11 @@ BK.topic({
       caption: "Liveness và readiness chỉ chạy sau khi startup thành công, và mỗi probe thất bại dẫn tới một việc khác: kill, rút khỏi EndpointSlice, hoặc restart.",
       source: "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
     },
+    {
+      src: "content/svg/k8s-operations-migration-job.svg",
+      caption: "Migration trước rollout: schema expand, Job chạy riêng, CI chờ Job complete rồi mới rollout; Job lỗi thì dừng và pod cũ vẫn phục vụ.",
+      source: "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+    },
   ],
   table: {
     head: ["Probe", "Thất bại thì", "Dùng để kiểm", "Đừng"],
@@ -45,7 +50,7 @@ BK.topic({
     },
     {
       t: "**`requests` xếp lịch, `limits` chặn trần**: vượt CPU bị throttle dù node rảnh, vượt memory có thể bị **OOM kill**. Request thiếu thì bằng limit.",
-      why: "OOM kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Memory không nén được nên đặt request sát limit; cgroup bên dưới ở bài Container là gì?.",
+      why: "OOM kill chỉ xảy ra khi kernel thấy memory pressure (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Chọn con số từ metric thật, đọc throttling và OOMKilled: xem Rightsizing Pod trên Kubernetes.",
     },
     {
       t: "**QoS class quyết định evict trước**: BestEffort → Burstable → Guaranteed (mọi container CPU và memory request = limit).",
@@ -57,7 +62,7 @@ BK.topic({
     },
     {
       t: "**Rollout an toàn**: `minReadySeconds` (mặc định 0), `progressDeadlineSeconds` (mặc định 600), CI chạy `kubectl rollout status` rồi rollback khi mã khác 0.",
-      why: "Kubernetes **không tự rollback**, chỉ báo condition (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). `minReadySeconds: 0` thì pod ready rồi crash sau 3 giây vẫn tính thành công; xem thêm `k8s-core`, `deployment-safety`.",
+      why: "Kubernetes **không tự rollback**, chỉ báo condition (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). `minReadySeconds: 0` thì pod ready rồi crash sau 3 giây vẫn tính thành công; xem thêm Kubernetes căn bản, Zero-downtime Deployment.",
     },
     {
       t: "**PodDisruptionBudget** giới hạn pod tắt cùng lúc khi **gián đoạn chủ động** (drain, nâng cấp node); không chặn node chết, rolling update, `kubectl delete pod`.",

@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**`rename` đè file cũ** — tên `app.conf` giờ trỏ tới inode mới.",
-          why: "`rename` thay `newpath` đã tồn tại một cách nguyên tử, và chỉ chạy trong cùng một mount; khác mount thì báo `EXDEV`, kể cả khi là cùng filesystem (https://man7.org/linux/man-pages/man2/rename.2.html).",
+          why: "`rename` thay `newpath` đã tồn tại một cách nguyên tử (https://man7.org/linux/man-pages/man2/rename.2.html). File mới là một inode khác, nên watch hay fd đang gắn với inode cũ không tự chuyển sang file mới. Giới hạn cùng mount của `rename`: xem File System & Journaling.",
         },
         {
           t: "**Watch cũ nhận `IN_DELETE_SELF`** — inode cũ mất tên cuối cùng, kernel gỡ watch kèm `IN_IGNORED`.",

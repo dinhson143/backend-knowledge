@@ -76,15 +76,12 @@ BK.topic({
           },
           {
             cells: ["Read Committed", "Non-repeatable read, phantom", "Dirty read", "PostgreSQL, Oracle, SQL Server"],
-            why: "Mỗi **câu lệnh** đọc snapshot mới nhất đã commit, nên hai SELECT trong cùng transaction có thể khác nhau (https://www.postgresql.org/docs/current/transaction-iso.html).",
           },
           {
             cells: ["Repeatable Read", "Phantom (theo chuẩn SQL)", "Dirty + non-repeatable read", "MySQL InnoDB"],
-            why: "Cả **transaction** đọc một snapshot. PostgreSQL ở mức này vẫn lọt write skew.",
           },
           {
             cells: ["Serializable", "—", "Mọi anomaly, như chạy tuần tự", "Hiếm khi mặc định (chậm nhất)"],
-            why: "DB khoá range hoặc phát hiện xung đột rồi abort (SSI ở PostgreSQL).",
           },
         ],
       },

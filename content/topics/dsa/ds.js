@@ -31,11 +31,11 @@ BK.topic({
       },
       {
         cells: ["Queue (FIFO)", "`collections.deque`", "append/popleft O(1)", "BFS, sliding window"],
-        why: "`deque` là linked list các block, thêm bớt hai đầu chỉ chỉnh con trỏ.",
+        why: "`deque` là linked list các block, thêm bớt hai đầu chỉ chỉnh con trỏ. Còn `list.pop(0)` phải dịch n−1 phần tử còn lại lên đầu, nên BFS dùng list làm queue sẽ thành O(n²).",
       },
       {
         cells: ["Heap", "`heapq` (min-heap)", "push/pop O(log n), peek O(1)", "Top-K, merge K list, Dijkstra"],
-        why: "Min luôn ở `heap[0]`. Top-K giữ heap kích thước K nên tốn O(n log K).",
+        why: "Min luôn ở `heap[0]`. Top-K giữ heap kích thước K nên tốn O(n log K). `heapq` chỉ có min-heap; cách làm max-heap xem ở bài Heap & Top-K.",
       },
       {
         cells: ["Linked list", "Node tự định nghĩa", "chèn/xoá O(1) khi có node", "LRU cache, reverse, fast/slow pointer"],
@@ -59,11 +59,6 @@ BK.topic({
     {
       t: "**Python list** là mảng liền kề các con trỏ (8 byte trên máy 64-bit) tới object nằm nơi khác.",
       why: "Con trỏ cùng kích thước nên vẫn index O(1). Mỗi lần truy cập phải nhảy thêm một bước, kém thân thiện cache.",
-    },
-    "`heapq` là min-heap; cách làm max-heap: xem Heap & Top-K.",
-    {
-      t: "Dùng `deque.popleft()` làm queue, không dùng `list.pop(0)`.",
-      why: "`list.pop(0)` dịch n−1 phần tử nên BFS thành O(n²), còn `popleft()` là O(1).",
     },
   ],
   diagrams: [

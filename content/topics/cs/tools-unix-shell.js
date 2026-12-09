@@ -33,10 +33,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Pipe** là kênh một chiều giữa hai process: một đầu ghi, một đầu đọc, và là luồng byte không có ranh giới message.",
-      why: "Định nghĩa ở https://man7.org/linux/man-pages/man7/pipe.7.html. Đọc pipe rỗng thì chờ, ghi pipe đầy thì chờ. Nhờ đó lệnh sau chạy song song với lệnh trước và không cần file trung gian.",
-    },
-    {
       t: "**Redirect**: `> file` ghi, `>> file` ghi thêm, `< file` đọc, `2>` chuyển stderr.",
       why: "Shell mở file trước khi chạy lệnh, bằng quyền của người dùng, nên `sudo echo 3 > f` vẫn lỗi quyền; dùng `echo 3 | sudo tee f` (https://missing.csail.mit.edu/2020/course-shell/).",
     },

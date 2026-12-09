@@ -92,10 +92,6 @@ BK.topic({
       t: "Bài có quy trình nhiều bước: workflow engine, mỗi bước là activity idempotent có key, chờ bằng timer bền, lỗi thì compensation.",
       why: "Trả lời trước ba câu: worker chết giữa chừng, gọi ngoài có trùng không, chờ lâu giữ tài nguyên gì.",
     },
-    {
-      t: "Hỏi vì sao không dùng queue: 2 bước thì queue đủ, 6 bước có chờ và bù thì engine rẻ hơn.",
-      why: "Queue không giữ trạng thái giữa các bước, nên chờ lâu và bù lỗi phải tự viết thêm; engine có sẵn hai việc đó.",
-    },
   ],
   cards: [
     [

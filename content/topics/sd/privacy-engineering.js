@@ -101,7 +101,7 @@ BK.topic({
         },
         {
           t: "**Dọn bản sao dẫn xuất** — cache, search index, warehouse, file export đều nhận event và xoá.",
-          why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Search index còn doc đã xoá trên đĩa tới khi merge (https://www.elastic.co/guide/en/elasticsearch/reference/8.15/indices-forcemerge.html).",
+          why: "Mỗi bản sao là một consumer có trách nhiệm xoá riêng và báo đã xong về job. Riêng search index chỉ đánh dấu doc là đã xoá; doc vẫn nằm trên đĩa cho tới khi segment được merge.",
         },
         {
           t: "**Báo processor và bên nhận** — gọi API xoá của vendor xử lý dữ liệu thay bạn: email, analytics, CRM.",
@@ -174,11 +174,15 @@ BK.topic({
     },
     {
       t: "**Hạn giữ trừ độ trễ xoá** — TTL và lifecycle xoá muộn hơn hạn vài giờ tới vài ngày.",
-      why: "DynamoDB TTL xoá trong vài ngày (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/howitworks-ttl.html), CloudWatch Logs tới 72 giờ (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html). Cam kết 30 ngày thì đặt hạn ngắn hơn, và lọc bản ghi hết hạn khi đọc.",
+      why: "Ví dụ cam kết xoá sau 30 ngày thì đặt TTL ngắn hơn 30 ngày, để cả độ trễ xoá vẫn nằm trong hạn. Khi đọc, lọc bỏ bản ghi đã hết hạn mà chưa bị xoá. Độ trễ xoá của từng kho nằm ở bảng Retention.",
     },
     {
       t: "**Crypto-shredding không thay danh mục** — bản đã giải mã trong cache, index, warehouse không biến mất khi xoá key.",
       why: "Xoá key chỉ làm bản mã hoá không đọc được; mọi bản sao lưu dạng rõ vẫn cần luồng xoá riêng. Xem Event Versioning & Crypto-Shredding.",
+    },
+    {
+      t: "**Snapshot production cho test phải che** — restore vào vùng cô lập, mask dữ liệu cá nhân rồi mới giao cho team test.",
+      why: "Test tải và so query plan cần dữ liệu đủ cỡ và đúng phân bố thật, thứ dữ liệu sinh ngẫu nhiên thường không giữ được. NIST SP 800-122 mục 4.2 nói PII (thông tin định danh cá nhân) trong môi trường test phải được bảo vệ ngang production, nên tốn thêm thời gian và chi phí. Thay bằng dữ liệu đã ẩn danh mà vẫn giữ tính chất hữu ích thì bớt gánh đó. NIST cũng lưu ý có loại khó ẩn danh, như sinh trắc học (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf). Mask là thay giá trị thật bằng giá trị giả cùng định dạng; nếu vẫn giữ mã nối giữa các bảng thì kết quả thường chỉ là pseudonymised, vẫn là dữ liệu cá nhân.",
     },
   ],
   tips: [

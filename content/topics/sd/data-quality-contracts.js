@@ -7,7 +7,7 @@ BK.topic({
   needs: ["data-pipelines", "schema-evolution-compat"],
   tldr: {
     t: "**Data quality check** kiểm dữ liệu sau mỗi bước: schema, freshness, volume, null rate, giá trị hợp lệ. **Data contract** là file thoả thuận giữa producer và consumer: schema, quy tắc chất lượng, SLA, owner.",
-    why: "Job chạy xanh chỉ chứng minh code không lỗi, không chứng minh dữ liệu đúng. Trong dbt, mỗi data test là một câu `select` tìm dòng vi phạm; trả về 0 dòng là qua (https://docs.getdbt.com/docs/build/data-tests). Contract đưa các kỳ vọng đó lên thành cam kết có version mà producer phải giữ.",
+    why: "Job chạy xanh chỉ chứng minh code không lỗi, không chứng minh dữ liệu đúng. Trong dbt, mỗi data test là một câu `select` tìm dòng vi phạm; trả về 0 dòng là qua (https://docs.getdbt.com/docs/build/data-tests).",
   },
   story: {
     problem: "Team nguồn đổi `amount` từ đồng sang nghìn đồng; job vẫn xanh, dashboard doanh thu sai cả tuần mới có người thấy.",
@@ -173,6 +173,10 @@ BK.topic({
         {
           t: "**Ngưỡng theo dữ liệu thật**: null rate và volume cần khoảng cho phép, không phải bằng 0.",
           why: "Cột tuỳ chọn luôn có null; volume dao động theo ngày trong tuần. Ngưỡng 0 làm pipeline dừng vì nhiễu, rồi người vận hành tắt luôn check.",
+        },
+        {
+          t: "**Contract là lời hứa của data product**; domain nguồn sở hữu và giữ lời hứa đó, không phải team data trung tâm.",
+          why: "Data Mesh đẩy trách nhiệm chất lượng về nơi sinh dữ liệu: domain nguồn tự làm sạch, khử trùng lặp và kiểm toàn vẹn trước khi chia sẻ (https://martinfowler.com/articles/data-monolith-to-mesh.html). Mỗi data product tự công bố SLO (service level objective, mục tiêu đo được) về độ đúng của dữ liệu. Ví dụ cùng luồng play event có bản gần real-time nhưng có thể thiếu hoặc trùng, và bản chậm hơn nhưng chính xác hơn. Owner của data product đo chất lượng và mức hài lòng của người dùng (https://martinfowler.com/articles/data-mesh-principles.html).",
         },
       ],
     },

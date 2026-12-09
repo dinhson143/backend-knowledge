@@ -49,24 +49,12 @@ BK.topic({
       why: "Tài liệu ghi rõ class này không thread-safe (https://docs.python.org/3/library/asyncio-queue.html). Giữa các thread thì dùng `queue.Queue`. Xem Producer–Consumer.",
     },
     {
-      t: "**`write()` không chờ; `await drain()` mới là chỗ chịu backpressure** từ socket.",
-      why: "`write()` ghi ngay nếu được, không thì đẩy vào buffer nội bộ. `drain()` chờ buffer xuống low watermark khi đã vượt high watermark (https://docs.python.org/3/library/asyncio-stream.html). Dưới high watermark nó trả về ngay mà không nhường event loop.",
-    },
-    {
-      t: "**`readline()` trả `b\"\"` khi peer đóng**: vòng đọc dừng ở chuỗi rỗng, không phải ở exception.",
-      why: "EOF mà buffer rỗng thì trả `bytes` rỗng; EOF giữa dòng thì trả phần đã đọc (https://docs.python.org/3/library/asyncio-stream.html). `readexactly(n)` thì ném `IncompleteReadError`, phần đã đọc nằm ở `.partial`.",
-    },
-    {
       t: "**`limit` mặc định 64 KiB** chặn một dòng dài vô hạn chiếm hết RAM.",
       why: "`readuntil()` vượt limit ném `LimitOverrunError` và giữ dữ liệu trong buffer (https://docs.python.org/3/library/asyncio-stream.html). Chạy thử với `start_server(..., limit=16)`: dòng 40 byte làm `readline()` ném `ValueError`.",
     },
     {
       t: "**Đóng kết nối bằng `close()` rồi `await wait_closed()`** để dữ liệu còn trong buffer được gửi hết.",
       why: "`wait_closed()` chờ tới khi connection bên dưới đóng xong, đảm bảo đã flush trước khi thoát (https://docs.python.org/3/library/asyncio-stream.html).",
-    },
-    {
-      t: "**Thứ tự tắt êm**: ngừng nhận việc mới, `await q.join()`, rồi `q.shutdown()` cho worker thoát.",
-      why: "`shutdown()` mặc định `immediate=False` cho worker lấy nốt phần còn lại; `QueueShutDown` chỉ ném khi queue đã rỗng, nên worker thoát vòng `get()` gọn (https://docs.python.org/3/library/asyncio-queue.html). Trước 3.13 phải dùng sentinel, hoặc `task.cancel()` từng worker sau `join()` như ví dụ trong docs.",
     },
   ],
   sections: [
@@ -76,11 +64,11 @@ BK.topic({
       points: [
         {
           t: "**Client ghi rồi drain** — `write()` không chờ; `await drain()` chờ khi buffer ghi vượt high watermark.",
-          why: "`drain()` chờ buffer xuống low watermark rồi mới trả về (https://docs.python.org/3/library/asyncio-stream.html).",
+          why: "`write()` ghi ngay nếu được, không thì đẩy vào buffer nội bộ. Vượt high watermark thì `drain()` chờ buffer xuống low watermark; dưới mức đó nó trả về ngay, không nhường event loop (https://docs.python.org/3/library/asyncio-stream.html).",
         },
         {
           t: "**Handler đọc từng dòng** — `readline()` trả `b\"\"` khi client đóng chiều ghi, vòng đọc dừng ở đó.",
-          why: "EOF mà buffer rỗng thì trả `bytes` rỗng; EOF giữa dòng thì trả phần đã đọc (https://docs.python.org/3/library/asyncio-stream.html).",
+          why: "EOF mà buffer rỗng thì trả `bytes` rỗng; EOF giữa dòng thì trả phần đã đọc (https://docs.python.org/3/library/asyncio-stream.html). `readexactly(n)` thì ném `IncompleteReadError`, phần đã đọc nằm ở `.partial`.",
         },
         {
           t: "**Put vào Queue có giới hạn** — Queue đầy thì `await q.put()` chờ, handler ngừng đọc socket.",
@@ -92,11 +80,11 @@ BK.topic({
         },
         {
           t: "**Worker lấy việc và báo xong** — `await q.get()`, xử lý, rồi `task_done()` trong `finally`.",
-          why: "Mỗi `put` tăng bộ đếm, mỗi `task_done()` giảm; đặt trong `finally` để `join()` không chờ mãi khi xử lý lỗi (https://docs.python.org/3/library/asyncio-queue.html).",
+          why: "Mỗi `put` tăng bộ đếm việc chưa xong, mỗi `task_done()` giảm nó, và `join()` chờ bộ đếm về 0. Thiếu một `task_done()` thì bộ đếm không bao giờ về 0, nên đặt nó trong `finally` để việc lỗi giữa chừng vẫn được tính là xong (https://docs.python.org/3/library/asyncio-queue.html).",
         },
         {
           t: "**Tắt êm** — ngừng nhận kết nối, `await q.join()`, rồi `q.shutdown()` cho worker nhận `QueueShutDown`.",
-          why: "`Queue.shutdown()` có từ 3.13 (https://docs.python.org/3/library/asyncio-queue.html).",
+          why: "`shutdown()` có từ 3.13, mặc định `immediate=False`: worker lấy nốt phần còn lại, queue rỗng mới nhận `QueueShutDown` (https://docs.python.org/3/library/asyncio-queue.html). Trước 3.13 phải dùng sentinel, hoặc `cancel()` từng worker sau `join()`.",
         },
       ],
     },

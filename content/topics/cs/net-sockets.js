@@ -44,8 +44,6 @@ BK.topic({
       t: "**Kết nối định danh bằng cặp socket**, nên server port 443 nhận được rất nhiều kết nối.",
       why: "Mỗi client có IP, port khác nhau (https://www.rfc-editor.org/rfc/rfc9293#section-3.4.1). Port nghe không phải tài nguyên bị chia; mỗi kết nối tốn fd và bộ nhớ buffer.",
     },
-    "Sửa hết port: **connection pool**, keep-alive, thêm IP nguồn hoặc IP đích. Mở rộng `ip_local_port_range` chỉ là giải pháp tạm.",
-    "Sửa hết fd: tìm chỗ rò trước, rồi mới nâng `nofile`. Xem File Descriptor & ulimit.",
   ],
   sections: [
     {
@@ -54,19 +52,19 @@ BK.topic({
       points: [
         {
           t: "**Client `connect()`** trên socket chưa `bind()`; kernel gán một ephemeral port rảnh ngẫu nhiên.",
-          why: "Kernel chọn port rảnh khi socket chưa `bind()` (https://man7.org/linux/man-pages/man7/ip.7.html). Port lấy trong `ip_local_port_range`, mặc định 32768 đến 60999 (https://docs.kernel.org/networking/ip-sysctl.html). IP và port đích cố định nên chỉ port nguồn thay đổi được.",
+          why: "Khi socket chưa `bind()`, kernel tự chọn một port còn rảnh trong `ip_local_port_range` (https://man7.org/linux/man-pages/man7/ip.7.html).",
         },
         {
           t: "**Server `accept()`** lấy kết nối từ accept queue và trả fd mới.",
-          why: "Socket nghe giữ nguyên fd của nó (https://man7.org/linux/man-pages/man2/accept.2.html). Queue đầy khi app `accept()` chậm hơn tốc độ kết nối tới; trần là `somaxconn`.",
+          why: "Socket nghe giữ nguyên fd của nó (https://man7.org/linux/man-pages/man2/accept.2.html), nên mỗi kết nối tốn thêm một fd ở server.",
         },
         {
           t: "**Server hết fd**: chạm `RLIMIT_NOFILE` thì `accept()` lỗi `EMFILE`.",
-          why: "Mỗi kết nối là một fd, cùng bảng với file log và các fd khác (https://man7.org/linux/man-pages/man2/getrlimit.2.html). Tìm chỗ rò trước khi nâng `nofile`.",
+          why: "Mỗi kết nối là một fd, cùng bảng với file log và các fd khác (https://man7.org/linux/man-pages/man2/getrlimit.2.html). Tìm chỗ rò trước rồi mới nâng `nofile`; xem File Descriptor & ulimit.",
         },
         {
           t: "**Client hết port**: port của phía đóng trước kẹt TIME_WAIT, hết khoảng thì `connect()` lỗi `EADDRNOTAVAIL`.",
-          why: "Port nguồn là thứ duy nhất đổi được khi IP và port đích cố định, nên mở-đóng liên tục làm khoảng port cạn dần. Sửa gốc là connection pool và keep-alive.",
+          why: "Port nguồn là thứ duy nhất đổi được khi IP và port đích cố định, nên mở-đóng liên tục làm khoảng port cạn dần. Sửa gốc là connection pool và keep-alive, hoặc thêm IP nguồn, IP đích; mở rộng `ip_local_port_range` chỉ là giải pháp tạm.",
         },
       ],
     },

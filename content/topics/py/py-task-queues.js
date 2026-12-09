@@ -52,8 +52,8 @@ BK.topic({
       why: "Gửi trong transaction thì worker có thể chạy trước khi dòng được commit và không tìm thấy nó (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
     },
     {
-      t: "Time limit: soft limit ném `SoftTimeLimitExceeded` để task tự dọn; hard limit giết process con.",
-      why: "Hard limit là lưới an toàn; I/O nên có timeout riêng (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
+      t: "**Đặt time limit**, vì mặc định Celery không có: `task_soft_time_limit` ném `SoftTimeLimitExceeded` để task tự dọn; `task_time_limit` giết process con.",
+      why: "Không có limit thì task treo vì gọi mạng không timeout giữ process mãi (https://docs.celeryq.dev/en/stable/userguide/configuration.html). Hard limit là lưới an toàn; I/O nên có timeout riêng (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
     },
     "Không cần kết quả thì `ignore_result=True`: lưu kết quả tốn thời gian và tài nguyên (https://docs.celeryq.dev/en/stable/userguide/tasks.html).",
     "**Không chờ task khác bên trong task** (`.get()`); ghép bằng canvas. Lý do ở mức hệ thống xem Bản đồ Multi-step Processes (https://docs.celeryq.dev/en/stable/userguide/canvas.html).",

@@ -134,7 +134,7 @@ BK.topic({
       points: [
         {
           t: "**Bật dần**: chạy chế độ cảnh báo hoặc audit, sửa object vi phạm, rồi mới chặn thật.",
-          why: "Binding dùng `[Warn, Audit]` trước `[Deny]`; Gatekeeper có `enforcementAction` là `dryrun`, `warn`, `deny` (mặc định `deny`) (https://open-policy-agent.github.io/gatekeeper/website/docs/howto).",
+          why: "Binding dùng `[Warn, Audit]` trước `[Deny]`; Gatekeeper có `enforcementAction` là `dryrun`, `warn`, `deny` (mặc định `deny`) (https://open-policy-agent.github.io/gatekeeper/website/docs/howto). Policy sai có thể chặn deploy của mọi team cùng lúc, kể cả bản sửa lỗi khẩn cấp.",
         },
         {
           t: "**Webhook chết thì chặn ghi**: `failurePolicy` mặc định `Fail` nên mọi request ghi khớp luật bị từ chối.",
@@ -157,10 +157,6 @@ BK.topic({
   ],
   tips: [
     "Bắt mọi team tuân luật trên Kubernetes thì kể ba lớp: RBAC ai được ghi, admission chặn object sai, audit quét object cũ.",
-    {
-      t: "Nói rõ policy là một phần control plane: cần test, version, rollout có Warn trước Deny như code.",
-      why: "Policy sai có thể chặn deploy của mọi team cùng lúc, kể cả bản sửa lỗi khẩn cấp.",
-    },
   ],
   cards: [
     ["Vì sao luật bắt buộc nên ở validating chứ không ở mutating?", "Validating chạy sau mọi mutation nên thấy trạng thái cuối. Mutating webhook sau có thể sửa lại object đã kiểm."],

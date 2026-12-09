@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Rebuild projection trong event sourcing: dừng processor trên mọi node, reset checkpoint về 0 và xoá view cũ, replay từ event đầu tiên chỉ ghi view trong khi handler gửi email bị bỏ qua lúc replay, rồi bật lại để bắt kịp event mới nhất</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lb { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .lr { font-size: 11.5px; fill: #b42318; }
+      .lgg { font-size: 11.5px; fill: #0f7a5f; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+      .codec { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lnr { stroke: #d64545; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Sửa bug projection: replay lại từ vị trí 0, chỉ ghi view, không lặp lại side effect.</text>
+
+  <rect class="grp" x="20" y="44" width="190" height="244" rx="12"/>
+  <text class="hl" x="32" y="66">Event store (không đổi)</text>
+  <rect class="app" x="32" y="78" width="166" height="30" rx="6"/>
+  <text class="code" x="42" y="97">0 OrderPlaced</text>
+  <rect class="app" x="32" y="118" width="166" height="30" rx="6"/>
+  <text class="code" x="42" y="137">1 SeatsReserved</text>
+  <rect class="app" x="32" y="158" width="166" height="30" rx="6"/>
+  <text class="code" x="42" y="177">2 SeatsReserved</text>
+  <rect class="app" x="32" y="198" width="166" height="30" rx="6"/>
+  <text class="code" x="42" y="217">3 ReservationCanceled</text>
+  <rect class="srv" x="32" y="238" width="166" height="30" rx="6"/>
+  <text class="code" x="42" y="257">n event mới</text>
+
+  <rect class="ext" x="290" y="60" width="190" height="96" rx="10"/>
+  <text class="hc" x="385" y="86">Projection processor</text>
+  <text class="sc" x="385" y="106">tắt trên mọi node</text>
+  <text class="sc" x="385" y="124">trước khi reset</text>
+  <text class="sc" x="385" y="142">đánh dấu đang replay</text>
+
+  <rect class="box" x="290" y="214" width="190" height="62" rx="8"/>
+  <text class="hc" x="385" y="238">Checkpoint (token)</text>
+  <text class="sc" x="385" y="258">vị trí 41 → 0, cùng DB với view</text>
+
+  <rect class="srv" x="560" y="60" width="180" height="64" rx="8"/>
+  <text class="hc" x="650" y="86">Read model</text>
+  <text class="sc" x="650" y="106">xoá view cũ, ghi lại</text>
+
+  <rect class="bad" x="560" y="200" width="180" height="76" rx="8"/>
+  <text class="hc" x="650" y="224">Handler gửi email</text>
+  <text class="sc" x="650" y="244">@DisallowReplay:</text>
+  <text class="sc" x="650" y="262">bỏ qua khi replay</text>
+
+  <circle class="n" cx="290" cy="60" r="9"/><text class="nt" x="290" y="64">1</text>
+
+  <!-- 2: reset checkpoint và dọn view -->
+  <path class="ln" d="M385,156 L385,212" marker-end="url(#a)"/>
+  <circle class="n" cx="385" cy="184" r="9"/><text class="nt" x="385" y="188">2</text>
+  <path class="lnr dash" d="M480,78 L558,78" marker-end="url(#a)"/>
+  <text class="lr" x="490" y="70">xoá</text>
+
+  <!-- 3: replay từ 0, chỉ ghi view -->
+  <path class="ln" d="M198,93 L288,93" marker-end="url(#a)"/>
+  <text class="s" x="214" y="85">replay từ 0</text>
+  <circle class="n" cx="244" cy="112" r="9"/><text class="nt" x="244" y="116">3</text>
+  <path class="lng" d="M480,110 L558,110" marker-end="url(#a)"/>
+  <text class="lgg" x="490" y="128">ghi view</text>
+  <path class="ln dash" d="M480,146 L560,214"/>
+  <line x1="514" y1="168" x2="530" y2="184" stroke="#d64545" stroke-width="2"/>
+  <line x1="530" y1="168" x2="514" y2="184" stroke="#d64545" stroke-width="2"/>
+
+  <!-- 4: bắt kịp event mới -->
+  <path class="lng" d="M198,253 L250,253 L250,140 L288,140" marker-end="url(#a)"/>
+  <text class="lgg" x="32" y="280">rồi bắt kịp event mới nhất</text>
+  <circle class="n" cx="250" cy="196" r="9"/><text class="nt" x="250" y="200">4</text>
+
+  <line x1="20" y1="330" x2="740" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="354" r="8"/><text class="nt" x="28" y="358">1</text><text class="lg" x="42" y="358">Dừng projection trên mọi node.</text>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">2</text><text class="lg" x="42" y="384">Reset checkpoint về 0, xoá view cũ.</text>
+  <circle class="n" cx="388" cy="354" r="8"/><text class="nt" x="388" y="358">3</text><text class="lg" x="402" y="358">Replay chỉ ghi view; handler side effect bị tắt.</text>
+  <circle class="n" cx="388" cy="380" r="8"/><text class="nt" x="388" y="384">4</text><text class="lg" x="402" y="384">Bật lại, bắt kịp event mới rồi chạy như thường.</text>
+  <text class="s" x="20" y="408">Không muốn UI thấy view rỗng: dựng vào bảng mới với checkpoint riêng, bắt kịp rồi đổi đọc sang.</text>
+</svg>

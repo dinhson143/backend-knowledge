@@ -27,7 +27,7 @@ BK.topic({
       ["Proactivity", "Thay đổi trong phần việc của mình", "Thay đổi cả team, từ 3 người"],
       {
         cells: ["Việc mơ hồ", "Thống nhất với vài người trong team", "Thống nhất stakeholder cả team hoặc tổ chức"],
-        why: "Ownership khi mơ hồ là tự chia nhỏ, tự hỏi và kéo người liên quan về một hướng thay vì chờ giao việc. Xem Ownership & việc mơ hồ.",
+        why: "Ở mức senior, người chấm muốn thấy bạn tự kéo người liên quan về một hướng thay vì chờ được giao việc; xem Ownership & việc mơ hồ.",
       },
       ["Perseverance", "Task nhiều khó khăn kỹ thuật", "Khó khăn đang chặn cả team"],
       {
@@ -36,7 +36,7 @@ BK.topic({
       },
       {
         cells: ["Growth", "Học một công nghệ mới", "Kỹ năng mới có lợi cho cả team"],
-        why: "Xem Feedback & học nhanh. Xem Tín hiệu staff & hiring committee.",
+        why: "Cách kể chuyện học nhanh: xem Feedback & học nhanh; mức staff: xem Tín hiệu staff & hiring committee.",
       },
     ],
   },

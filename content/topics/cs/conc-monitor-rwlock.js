@@ -61,11 +61,7 @@ BK.topic({
     },
     {
       t: "**Go: không `RLock` lồng nhau.** Có writer đang chờ thì `RLock` mới bị chặn, nên `RLock` lần hai chờ writer, writer chờ lần một.",
-      why: "Writer chờ chặn reader mới để writer không bị starvation (https://pkg.go.dev/sync).",
-    },
-    {
-      t: "**Fair hay non-fair.** Non-fair (mặc định của Java) cho throughput cao hơn nhưng có thể bắt một thread chờ mãi.",
-      why: "Fair cấp lock gần theo thứ tự đến nên không ai chờ mãi; Javadoc chỉ hứa non-fair \"thường\" có throughput cao hơn (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html).",
+      why: "Writer chờ chặn reader mới để writer không bị starvation (https://pkg.go.dev/sync). Fair hay non-fair: xem Livelock, Starvation, Fairness.",
     },
     {
       t: "**Độ mịn: bắt đầu bằng một lock lớn.** Đo thấy nghẽn mới chia: lock striping, lock theo key, mỗi core một bản sao.",

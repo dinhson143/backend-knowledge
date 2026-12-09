@@ -1,0 +1,103 @@
+BK.sim({
+  id: "queueing-utilization",
+  title: "Queue và utilization: vì sao latency tăng vọt gần 100%",
+  topics: ["queueing-utilization"],
+  scenario: "Hai worker, mỗi request tốn trung bình 10 ms; tải tăng dần từ 100 lên 220 req/s, xem latency đổi thế nào khi mỗi worker có queue riêng và khi dùng chung một queue có giới hạn.",
+  context: "Mỗi worker phục vụ tối đa μ = 100 req/s, nên **utilization** ρ (tỷ lệ thời gian worker bận) = tốc độ đến / tốc độ phục vụ. Với M/M/1 (một server, request đến ngẫu nhiên kiểu Poisson), latency trung bình = 10 ms / (1 − ρ) và p99 ≈ 4,6 lần trung bình (https://classes.engineering.wustl.edu/~jain/cse567-17/ftp/k_31asq.pdf). SLO giả định: p99 dưới 250 ms.",
+  h: 300,
+  variants: [
+    {
+      name: "Hai queue riêng, không giới hạn",
+      nodes: [
+        { id: "c", x: 80, y: 150, label: "Client", w: 110, s: "100 req/s" },
+        { id: "lb", x: 245, y: 150, label: "Chia ngẫu nhiên", w: 140 },
+        { id: "q1", x: 505, y: 50, label: "Queue 1", w: 120, s: "trống" },
+        { id: "q2", x: 505, y: 250, label: "Queue 2", w: 120, s: "trống" },
+        { id: "w1", x: 700, y: 50, label: "Worker 1", w: 120, s: "ρ = 0,5" },
+        { id: "w2", x: 700, y: 250, label: "Worker 2", w: 120, s: "ρ = 0,5" },
+      ],
+      steps: [
+        {
+          note: "Tải 100 req/s chia ngẫu nhiên, mỗi worker nhận 50 req/s nên **ρ = 0,5**: trung bình 20 ms.",
+          msgs: [["c", "lb", "100 req/s"], { par: [["lb", "q1", "50 req/s"], ["lb", "q2", "50 req/s"]] }, { par: [["q1", "w1", "lấy việc"], ["q2", "w2", "lấy việc"]] }],
+          set: { c: "TB 20 ms · p99 ~92 ms", q1: "TB 0,5 request chờ", q2: "TB 0,5 request chờ" },
+          good: ["c"],
+          detail: "Chia ngẫu nhiên nên mỗi nhánh là một queue M/M/1 độc lập. Latency trung bình = 10 / (1 − 0,5) = 20 ms, gấp đôi service time: một nửa là thời gian chờ. Số request chờ trung bình ρ²/(1 − ρ) = 0,5 theo Box 31.1 của Jain.",
+        },
+        {
+          note: "Tải lên 160 req/s, **ρ = 0,8**: trung bình 50 ms, p99 khoảng 230 ms, sát SLO.",
+          msgs: [["c", "lb", "160 req/s"], { par: [["lb", "q1", "80 req/s"], ["lb", "q2", "80 req/s"]] }],
+          set: { c: "TB 50 ms · p99 ~230 ms", q1: "TB 3,2 request chờ", q2: "TB 3,2 request chờ", w1: "ρ = 0,8", w2: "ρ = 0,8" },
+          detail: "Tải tăng 60% mà latency trung bình tăng 2,5 lần, vì latency tỷ lệ với 1/(1 − ρ) chứ không tỷ lệ với tải. p99 lấy theo công thức percentile E[r]·ln(100) ≈ 4,6·E[r] trong cùng bảng của Jain.",
+        },
+        {
+          note: "Queue 1 đang có 3 request chờ, còn **Worker 2 rảnh** vì Queue 2 trống.",
+          msgs: [["lb", "q1", "thêm 1 request", "warn"]],
+          set: { q1: "3 request đang chờ", q2: "trống", w2: "rảnh, không lấy được" },
+          bad: ["q1", "w2"],
+          detail: "Request đã vào Queue 1 chỉ chờ Worker 1, dù Worker 2 đang ngồi không. Chia ngẫu nhiên không nhìn queue nào ngắn, nên lúc một bên dồn việc thì bên kia có thể trống. Tổng công suất còn dư mà request vẫn chờ: đây là lãng phí của queue riêng.",
+        },
+        {
+          note: "Tải 180 req/s, **ρ = 0,9**: trung bình 100 ms, p99 khoảng 460 ms, **vượt SLO**.",
+          msgs: [["c", "lb", "180 req/s", "warn"], { par: [["lb", "q1", "90 req/s", "warn"], ["lb", "q2", "90 req/s", "warn"]] }],
+          set: { c: "TB 100 ms · p99 ~460 ms", q1: "TB 8,1 request chờ", q2: "TB 8,1 request chờ", w1: "ρ = 0,9", w2: "ρ = 0,9" },
+          bad: ["c"],
+          detail: "Từ 0,8 lên 0,9 chỉ thêm 10 điểm utilization mà latency gấp đôi: đây là \"đầu gối\" của đường cong. AWS Builders' Library mô tả cùng hiện tượng: response time tới một điểm gãy rồi xấu đi rất nhanh (https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload).",
+        },
+        {
+          note: "Tải 220 req/s vượt công suất 200 req/s: **ρ = 1,1**, queue dài thêm mãi.",
+          msgs: [["c", "lb", "220 req/s", "err"], { par: [["lb", "q1", "110 req/s", "err"], ["lb", "q2", "110 req/s", "err"]] }],
+          set: { c: "latency tăng theo thời gian", q1: "+10 request/giây", q2: "+10 request/giây", w1: "ρ > 1 · không ổn định", w2: "ρ > 1 · không ổn định" },
+          bad: ["q1", "q2", "c"],
+          detail: "Điều kiện ổn định của M/M/1 là ρ < 1. Mỗi queue nhận 110 mà chỉ xử lý 100 req/s, nên sau 60 giây có khoảng 600 request chờ và request mới phải đợi khoảng 6 giây. Client timeout từ lâu nhưng server vẫn xử lý những request đó: việc làm phí.",
+          lesson: "Latency tăng theo 1/(1 − ρ), nên chạy sát 100% làm p99 vượt SLO; queue riêng còn để worker rảnh trong khi request chờ, và không giới hạn queue thì quá tải biến thành chờ vô hạn.",
+        },
+      ],
+    },
+    {
+      name: "Một queue chung, có giới hạn",
+      nodes: [
+        { id: "c", x: 80, y: 150, label: "Client", w: 110, s: "160 req/s" },
+        { id: "q", x: 330, y: 150, label: "Queue chung", w: 140, s: "giới hạn 10 request" },
+        { id: "w1", x: 640, y: 50, label: "Worker 1", w: 120, s: "ρ = 0,8" },
+        { id: "w2", x: 640, y: 250, label: "Worker 2", w: 120, s: "ρ = 0,8" },
+      ],
+      steps: [
+        {
+          note: "Mọi request vào **một queue chung**; worker nào rảnh thì lấy request đầu queue.",
+          msgs: [["c", "q", "160 req/s"], { par: [["q", "w1", "lấy việc", "ok"], ["q", "w2", "lấy việc", "ok"]] }],
+          set: { q: "2 worker cùng lấy" },
+          detail: "Đây là queue M/M/2: hai server, một hàng. Utilization mỗi worker vẫn là 160 / (2 × 100) = 0,8 như phương án queue riêng. Chỉ khác cách xếp hàng.",
+        },
+        {
+          note: "Không worker nào rảnh khi còn request chờ: ở **ρ = 0,8** trung bình **27,8 ms** thay vì 50 ms.",
+          msgs: [["w2", "q", "rảnh, lấy tiếp", "ok"]],
+          set: { c: "TB 27,8 ms (riêng: 50)", q: "TB 2,8 request chờ" },
+          good: ["c", "w2"],
+          detail: "Theo công thức M/M/m của Jain: xác suất phải chờ ≈ 0,71, E[r] = 10 × (1 + 0,71 / (2 × 0,2)) ≈ 27,8 ms (https://classes.engineering.wustl.edu/~jain/cse567-17/ftp/k_31asq.pdf). Request chờ trung bình khoảng 2,8, so với 6,4 cộng hai queue riêng. Least-outstanding-requests ở load balancer tiến gần cách này hơn chia ngẫu nhiên.",
+        },
+        {
+          note: "Tải 180 req/s, **ρ = 0,9**: trung bình khoảng 53 ms, vẫn gấp đôi lúc 0,8.",
+          msgs: [["c", "q", "180 req/s", "warn"]],
+          set: { c: "TB ~53 ms (riêng: 100)", q: "TB ~7,7 request chờ", w1: "ρ = 0,9", w2: "ρ = 0,9" },
+          detail: "Cùng công thức M/M/2: xác suất chờ ≈ 0,85, E[r] ≈ 10 × (1 + 0,85 / 0,2) ≈ 53 ms. Queue chung giảm latency nhưng không bỏ được đường cong 1/(1 − ρ): vẫn phải chừa headroom.",
+        },
+        {
+          note: "Tải 220 req/s vượt công suất: queue chạm **giới hạn 10**, phần dư bị **từ chối 503** ngay.",
+          msgs: [["c", "q", "220 req/s", "warn"], ["q", "c", "503 khi queue đầy", "err"]],
+          set: { c: "~20 req/s bị 503", q: "đầy 10/10 · từ chối sớm", w1: "ρ ≈ 1 · bận liên tục", w2: "ρ ≈ 1 · bận liên tục" },
+          good: ["q"],
+          detail: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Ở đây giới hạn 10 = 5 lần số worker, chỉ để minh hoạ. Queue không dài thêm, nên request được nhận chờ tối đa khoảng 10 / 200 req/s = 50 ms.",
+        },
+        {
+          note: "Đo **thời gian chờ trong queue** và bỏ request đã chờ quá lâu trước khi xử lý.",
+          msgs: [{ par: [["q", "w1", "request mới", "ok"], ["q", "w2", "request mới", "ok"]] }],
+          set: { c: "nhận: TB < 100 ms", q: "đo chờ · bỏ request cũ" },
+          good: ["c", "q"],
+          detail: "AWS Builders' Library ghi thời gian request nằm trong queue vào metric và đặt trần cho thời gian đó, bỏ request quá cũ vì client có thể đã timeout (https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload). Service time không đổi mà thời gian chờ tăng là dấu hiệu sớm của quá tải.",
+          lesson: "Một queue chung cho nhiều worker giảm latency ở cùng utilization; giới hạn độ dài queue và từ chối sớm giữ latency của request được nhận trong SLO khi tải vượt công suất.",
+        },
+      ],
+    },
+  ],
+});

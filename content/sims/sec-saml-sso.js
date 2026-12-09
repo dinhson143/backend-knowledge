@@ -1,0 +1,106 @@
+BK.sim({
+  id: "sec-saml-sso",
+  title: "SAML: ACS kiểm gì khi assertion bị đem sang SP khác",
+  topics: ["sec-saml-sso"],
+  scenario: "Alice đăng nhập App (SP của bạn) và một App B khác qua cùng IdP công ty; người vận hành App B cầm assertion của Alice và POST thẳng tới ACS của bạn.",
+  context: "SP (service provider) là app tin assertion; IdP (identity provider) xác thực user rồi ký assertion; ACS là URL của SP nhận Response qua trình duyệt. Chữ ký chỉ chứng minh IdP đã phát assertion, không chứng minh assertion dành cho bạn (https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html).",
+  h: 310,
+  nodes: [
+    { id: "br", x: 95, y: 150, label: "Trình duyệt Alice" },
+    { id: "sp", x: 400, y: 55, label: "App (SP) · ACS", w: 150 },
+    { id: "idp", x: 400, y: 250, label: "IdP công ty" },
+    { id: "evil", x: 700, y: 150, label: "App B (SP khác)", w: 150 },
+  ],
+  variants: [
+    {
+      name: "ACS chỉ kiểm chữ ký",
+      steps: [
+        {
+          note: "Alice đăng nhập App bình thường: IdP ký Response, trình duyệt POST tới ACS.",
+          msgs: [["br", "idp", "AuthnRequest"], ["idp", "br", "form Response có ký", "ok"], ["br", "sp", "POST SAMLResponse", "ok"]],
+          set: { sp: "session Alice", br: "đã đăng nhập App" },
+          detail: "Luồng đúng vẫn chạy được, nên lỗ hổng không lộ ra khi test bằng tay. ACS ở đây chỉ kiểm chữ ký XML bằng chứng chỉ IdP trong metadata rồi tạo session.",
+        },
+        {
+          note: "Alice đăng nhập **App B**; IdP phát assertion có `Audience` là App B.",
+          msgs: [["br", "idp", "AuthnRequest của B"], ["idp", "br", "Response ký · aud=B", "ok"], ["br", "evil", "POST tới ACS của B", "ok"]],
+          set: { evil: "giữ assertion Alice", idp: "đã ký cho App B" },
+          detail: "Assertion có `AudienceRestriction` ghi App B và `Destination` là ACS của App B. Đây là assertion **bearer**: bên nào cầm nó cũng dùng được nếu bên nhận không kiểm thêm điều kiện (https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html).",
+        },
+        {
+          note: "Người vận hành App B POST nguyên Response đó tới **ACS của bạn**.",
+          msgs: [["evil", "sp", "POST Response aud=B", "warn"]],
+          set: { evil: "đem sang ACS của App" },
+          bad: ["evil"],
+          detail: "App B có thể độc hại hoặc bị chiếm quyền. Nó không cần sửa một byte nào, nên chữ ký vẫn còn nguyên giá trị.",
+        },
+        {
+          note: "ACS kiểm chữ ký bằng key của IdP: **hợp lệ**, vì IdP thật đã ký.",
+          set: { sp: "chữ ký OK" },
+          detail: "Bước này đúng nhưng chưa đủ. Chữ ký trả lời câu hỏi \"ai phát\", còn câu hỏi \"phát cho ai, cho request nào\" nằm ở `Audience`, `Destination` và `InResponseTo`.",
+        },
+        {
+          note: "ACS bỏ qua `Audience` và `Destination`, tạo session Alice cho **App B**.",
+          msgs: [["sp", "evil", "Set-Cookie session Alice", "err"]],
+          set: { sp: "session Alice cho B", evil: "đóng vai Alice" },
+          bad: ["sp"],
+          detail: "OWASP: từ chối Response thiếu `Destination` hoặc `Destination` không khớp, vì đó là cách chặn \"cross-SP assertion replay\"; kiểm `Audience` khớp entity ID của SP (https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html).",
+        },
+        {
+          note: "Hôm sau App B POST lại **đúng Response cũ**; ACS không nhớ gì nên cấp thêm session.",
+          msgs: [["evil", "sp", "POST Response cũ", "warn"], ["sp", "evil", "session mới", "err"]],
+          set: { sp: "nhận lại Response cũ" },
+          bad: ["sp"],
+          detail: "Không kiểm `NotOnOrAfter`, không đối chiếu `InResponseTo` với request đã gửi, không lưu ID Response đã dùng. Một assertion lọt ra ngoài thành chìa khoá dùng mãi.",
+          lesson: "Chữ ký đúng chỉ nói IdP đã phát assertion; ACS phải kiểm thêm Audience, Destination, InResponseTo, thời hạn và replay thì assertion của SP khác mới bị chặn.",
+        },
+      ],
+    },
+    {
+      name: "ACS kiểm đủ điều kiện",
+      steps: [
+        {
+          note: "Alice mở App chưa có session; SP redirect sang IdP kèm AuthnRequest `ID=_r42` và `RelayState`.",
+          msgs: [["br", "sp", "GET /reports"], ["sp", "br", "302 · ID=_r42", "ok"], ["br", "idp", "AuthnRequest _r42"]],
+          set: { sp: "chờ _r42", br: "đang chuyển sang IdP" },
+          detail: "HTTP Redirect binding mang AuthnRequest trong query string. SP lưu trang Alice đang mở vào state riêng, `RelayState` chỉ là tham chiếu tới state đó; SP cũng nhớ `_r42` để đối chiếu `InResponseTo` (https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html).",
+        },
+        {
+          note: "IdP xác thực Alice rồi trả form tự submit chứa Response có ký, `InResponseTo=_r42`.",
+          msgs: [["idp", "br", "form · InResponseTo _r42", "ok"]],
+          set: { idp: "session IdP Alice", br: "form tự POST" },
+          detail: "IdP dùng session sẵn có hoặc hỏi mật khẩu và MFA theo chính sách của nó. Assertion ghi `Audience` là entity ID của App và có `NotOnOrAfter`; IdP trả `RelayState` nguyên vẹn.",
+        },
+        {
+          note: "ACS kiểm chữ ký bằng key cố định, `Destination`, `Audience`, `InResponseTo`, thời hạn.",
+          msgs: [["br", "sp", "POST SAMLResponse", "ok"]],
+          set: { sp: "kiểm đủ 5 điều kiện" },
+          good: ["sp"],
+          detail: "Key lấy từ metadata IdP lưu sẵn, bỏ qua `KeyInfo` trong tài liệu; nếu tin `KeyInfo` thì kẻ tấn công tự ký bằng key của họ. `Recipient` và `NotBefore`/`NotOnOrAfter` cũng được kiểm (https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html).",
+        },
+        {
+          note: "ACS ghi ID Response vào **replay cache**, tạo session riêng của App, redirect theo `RelayState`.",
+          msgs: [["sp", "br", "Set-Cookie · 302 /reports", "ok"]],
+          set: { sp: "session · _r42 đã dùng", br: "vào /reports" },
+          good: ["sp"],
+          detail: "Từ đây request dùng cookie của App, không gửi lại assertion. Replay cache giữ ID tới khi assertion hết hạn, vì sau đó kiểm `NotOnOrAfter` đã tự chặn.",
+        },
+        {
+          note: "App B POST assertion của Alice (`aud=B`) tới ACS; chữ ký hợp lệ nhưng **bị từ chối**.",
+          msgs: [["evil", "sp", "POST Response aud=B", "warn"], ["sp", "evil", "403 sai Audience", "err"]],
+          set: { evil: "bị từ chối" },
+          good: ["sp"],
+          detail: "`Audience` là App B, không khớp entity ID của App; `Destination` là ACS của App B, không khớp URL ACS của App. `InResponseTo` cũng không trỏ tới request nào App đã gửi.",
+        },
+        {
+          note: "App B lấy được Response cũ của App và POST lại; `_r42` đã dùng nên ACS **từ chối**.",
+          msgs: [["evil", "sp", "POST Response cũ", "warn"], ["sp", "evil", "403 replay", "err"]],
+          set: { sp: "chặn replay _r42" },
+          good: ["sp"],
+          detail: "OWASP khuyên phát hiện replay ở mức Response hoặc assertion và cho Response dùng một lần. Quá `NotOnOrAfter` thì Response bị từ chối kể cả khi cache đã xoá ID.",
+          lesson: "ACS tin assertion chỉ khi chữ ký đúng, assertion dành cho chính SP này (Audience, Destination), trả lời đúng request đã gửi (InResponseTo), còn hạn và chưa từng dùng.",
+        },
+      ],
+    },
+  ],
+});

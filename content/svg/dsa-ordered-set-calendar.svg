@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đặt lịch [20, 25) vào tập [10, 20), [25, 30), [40, 50) bằng bisect: tìm vị trí 1, kiểm hàng xóm trái và phải, rồi chèn</title>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <defs>
+    <style>
+.h{font-size:14px;font-weight:650;fill:#1f2937}.t{font-size:12.5px;fill:#1f2937}.s{font-size:11.5px;fill:#64748b}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.c{text-anchor:middle}
+.nb{fill:#e8f0fe;stroke:#3b7ff5;stroke-width:1.3}.no{fill:#fff4dc;stroke:#e08a00;stroke-width:1.5;stroke-dasharray:5 3}
+.nr{fill:#fde8e8;stroke:#d64545;stroke-width:1.3}.ng{fill:#e6f6ec;stroke:#2e9e5b;stroke-width:1.3}
+.e{stroke:#94a3b8;stroke-width:1.3;fill:none}.ip{stroke:#e08a00;stroke-width:2.2}
+.band{fill:#f8fafc;stroke:#e2e8f0}.num{fill:#1d4ed8}.numt{font-size:12px;font-weight:700;fill:#ffffff;text-anchor:middle}
+</style>
+  </defs>
+  <text class="h" x="20" y="30">My Calendar: book(20, 25) trên tập khoảng nửa mở đã sắp theo start</text>
+  <text class="s" x="20" y="48">Khoảng nửa mở [s, e) chứa s nhưng không chứa e, nên [10, 20) và [20, 25) chạm nhau mà không chồng.</text>
+
+  <!-- trục thời gian: x = 60 + v * 10 -->
+  <line class="e" x1="60" y1="170" x2="680" y2="170"/>
+  <g class="s c m">
+    <text x="160" y="188">10</text><text x="260" y="188">20</text><text x="310" y="188">25</text>
+    <text x="360" y="188">30</text><text x="460" y="188">40</text><text x="560" y="188">50</text>
+  </g>
+  <g class="e"><line x1="160" y1="165" x2="160" y2="175"/><line x1="260" y1="165" x2="260" y2="175"/><line x1="310" y1="165" x2="310" y2="175"/><line x1="360" y1="165" x2="360" y2="175"/><line x1="460" y1="165" x2="460" y2="175"/><line x1="560" y1="165" x2="560" y2="175"/></g>
+  <text class="s" x="20" y="96">đã đặt</text>
+  <rect class="nb" x="160" y="78" width="100" height="28" rx="5"/><text class="t m c" x="210" y="97">[10, 20)</text>
+  <rect class="nb" x="310" y="78" width="50" height="28" rx="5"/><text class="t m c" x="335" y="97">[25, 30)</text>
+  <rect class="nb" x="460" y="78" width="100" height="28" rx="5"/><text class="t m c" x="510" y="97">[40, 50)</text>
+  <text class="s" x="20" y="140">yêu cầu</text>
+  <rect class="no" x="260" y="122" width="50" height="28" rx="5"/><text class="t m c" x="285" y="141">[20, 25)</text>
+
+  <!-- hai mảng song song -->
+  <text class="t m" x="20" y="253">starts</text>
+  <text class="t m" x="20" y="303">ends</text>
+  <rect class="nb" x="90" y="232" width="50" height="30" rx="5"/><text class="t m c" x="115" y="252">10</text>
+  <rect class="ng" x="160" y="232" width="50" height="30" rx="5"/><text class="t m c" x="185" y="252">25</text>
+  <rect class="nb" x="230" y="232" width="50" height="30" rx="5"/><text class="t m c" x="255" y="252">40</text>
+  <rect class="ng" x="90" y="282" width="50" height="30" rx="5"/><text class="t m c" x="115" y="302">20</text>
+  <rect class="nb" x="160" y="282" width="50" height="30" rx="5"/><text class="t m c" x="185" y="302">30</text>
+  <rect class="nb" x="230" y="282" width="50" height="30" rx="5"/><text class="t m c" x="255" y="302">50</text>
+  <g class="s c m"><text x="115" y="226">0</text><text x="185" y="226">1</text><text x="255" y="226">2</text></g>
+  <line class="ip" x1="150" y1="214" x2="150" y2="324"/>
+
+  <!-- số bước -->
+  <circle class="num" cx="150" cy="204" r="10"/><text class="numt" x="150" y="208">1</text>
+  <circle class="num" cx="76" cy="297" r="10"/><text class="numt" x="76" y="301">2</text>
+  <circle class="num" cx="224" cy="236" r="10"/><text class="numt" x="224" y="240">3</text>
+  <circle class="num" cx="150" cy="334" r="10"/><text class="numt" x="150" y="338">4</text>
+
+  <!-- ví dụ bị từ chối -->
+  <rect class="nr" x="330" y="226" width="410" height="92" rx="8"/>
+  <text class="t" x="344" y="248">Bị từ chối: <tspan class="m">book(28, 35)</tspan></text>
+  <text class="t m" x="344" y="270">i = bisect_right(starts, 28) = 2</text>
+  <text class="t" x="344" y="292">Hàng xóm trái <tspan class="m">[25, 30)</tspan> kết thúc ở 30 &gt; 28,</text>
+  <text class="t" x="344" y="310">nên hai khoảng chồng nhau và hàm trả <tspan class="m">false</tspan>.</text>
+
+  <!-- chú giải -->
+  <rect class="band" x="20" y="356" width="720" height="130" rx="8"/>
+  <circle class="num" cx="40" cy="376" r="9"/><text class="numt" x="40" y="380">1</text>
+  <text class="t" x="58" y="380">Tìm vị trí: <tspan class="m">i = bisect_right(starts, 20) = 1</tspan>. Java: <tspan class="m">floorEntry(20)</tspan> và <tspan class="m">ceilingKey(20)</tspan>.</text>
+  <circle class="num" cx="40" cy="400" r="9"/><text class="numt" x="40" y="404">2</text>
+  <text class="t" x="58" y="404">Hàng xóm trái <tspan class="m">[10, 20)</tspan>: <tspan class="m">ends[0] = 20 ≤ 20</tspan>, nên không chồng.</text>
+  <circle class="num" cx="40" cy="424" r="9"/><text class="numt" x="40" y="428">3</text>
+  <text class="t" x="58" y="428">Hàng xóm phải <tspan class="m">[25, 30)</tspan>: <tspan class="m">starts[1] = 25 ≥ 25</tspan>, nên không chồng.</text>
+  <circle class="num" cx="40" cy="448" r="9"/><text class="numt" x="40" y="452">4</text>
+  <text class="t" x="58" y="452">Chèn vào vị trí 1: list dời phần tử mất O(n), <tspan class="m">TreeMap.put</tspan> mất O(log n).</text>
+  <text class="s" x="58" y="475">Chỉ cần xét hai hàng xóm: các khoảng đã lưu không chồng nhau, nên sắp theo start cũng là sắp theo end.</text>
+</svg>

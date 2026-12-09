@@ -7,7 +7,7 @@ BK.topic({
   needs: ["bigo"],
   tldr: {
     t: "**Đo trước, sửa sau**: profiler chỉ ra hàm tốn thời gian nhất, sửa đúng chỗ đó. Code chậm thường do sai cấu trúc dữ liệu hoặc I/O trong vòng lặp.",
-    why: "Đoán chỗ chậm thường sai; sửa sai chỗ làm code khó đọc mà không nhanh hơn. Với n lớn, đổi O(n) thành O(1) thường lợi hơn mọi tinh chỉnh vi mô.",
+    why: "Đoán chỗ chậm thường sai; sửa sai chỗ làm code khó đọc mà không nhanh hơn.",
   },
   story: {
     problem: "Dev viết lại vòng lặp bằng mẹo khó đọc, API vẫn chậm vì mỗi request gọi DB 300 lần.",
@@ -24,10 +24,8 @@ BK.topic({
   table: {
     head: ["Thao tác Python", "Trung bình", "Thay bằng khi chậm"],
     rows: [
-      { cells: ["`x in list`", "O(n)", "`x in set`: O(1)"], why: "Bảng độ phức tạp chính thức (https://docs.python.org/3/builtins/time-complexity.html); xem thêm `py-builtin-types-complexity`." },
+      { cells: ["`x in list`", "O(n)", "`x in set`: O(1)"], why: "Bảng độ phức tạp chính thức (https://docs.python.org/3/builtins/time-complexity.html); bảng đầy đủ nằm ở bài list, dict, set: Internals & Big-O." },
       { cells: ["`list.pop(0)`, `list.insert(0, x)`", "O(n)", "`collections.deque`: O(1) hai đầu"], why: "List dời cả phần còn lại; deque thêm bớt hai đầu gần O(1) (https://docs.python.org/3/library/collections.html#collections.deque)." },
-      ["`d[key]`, `d.get(key)`", "O(1)", "Đã tốt; thay cho vòng lặp tìm"],
-      ["`list.append(x)`", "O(1) khấu hao", "Đã tốt"],
       { cells: ["`s += t` trong vòng lặp (chuỗi)", "Không được đảm bảo", "`\"\".join(parts)`"], why: "PEP 8: tối ưu nối chuỗi tại chỗ của CPython mong manh, implementation khác không có; dùng `''.join()` (https://peps.python.org/pep-0008/#programming-recommendations)." },
     ],
   },
@@ -44,7 +42,7 @@ BK.topic({
       points: [
         {
           t: "**Đo cả chương trình bằng profiler** — `python -m cProfile -s cumtime app.py` liệt kê hàm theo thời gian cộng dồn.",
-          why: "`tottime` là thời gian trong chính hàm, `cumtime` gồm cả hàm con (https://docs.python.org/3/library/profiling.html). Đoán chỗ chậm thường sai, nên đo trước khi sửa.",
+          why: "`tottime` là thời gian trong chính hàm, `cumtime` gồm cả hàm con (https://docs.python.org/3/library/profiling.html).",
         },
         {
           t: "**Tìm điểm nóng** — chỗ chiếm phần lớn thời gian, thường là I/O trong vòng lặp như truy vấn DB lặp.",

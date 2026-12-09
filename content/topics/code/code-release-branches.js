@@ -49,7 +49,7 @@ BK.topic({
       points: [
         {
           t: "**Tái hiện và sửa trên trunk** kèm test, chờ CI của trunk qua.",
-          why: "Bản sửa nằm trên trunk trước nên mọi bản phát hành sau đều có nó. Chỉ khi lỗi không tái hiện được trên trunk mới sửa trên release branch trước, và chấp nhận rủi ro regression (https://trunkbaseddevelopment.com/branch-for-release/).",
+          why: "Chỉ khi lỗi không tái hiện được trên trunk mới sửa trên release branch trước, và chấp nhận rủi ro regression (https://trunkbaseddevelopment.com/branch-for-release/).",
         },
         {
           t: "**Quyết định có backport không** theo tiêu chí viết sẵn, không theo ai hỏi to nhất.",

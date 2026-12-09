@@ -30,11 +30,11 @@ BK.topic({
       },
       {
         cells: ["Định dạng file", "Parquet", "Lưu theo cột, nén, mã hoá từng cột"],
-        why: "Nén và mã hoá chọn được riêng cho từng cột (https://parquet.apache.org/docs/overview/motivation/).",
+        why: "File chia thành row group, mỗi cột một column chunk; metadata cuối file giữ vị trí chunk nên reader chỉ đọc cột cần (https://parquet.apache.org/docs/file-format/). Nén và mã hoá chọn riêng cho từng cột (https://parquet.apache.org/docs/overview/motivation/).",
       },
       {
         cells: ["Định dạng bảng", "Iceberg", "Schema evolution, partition ẩn, time travel"],
-        why: "Iceberg cho đổi tên và sắp lại cột không viết lại bảng, tự sinh giá trị partition và đọc theo snapshot (https://iceberg.apache.org/).",
+        why: "Iceberg cho đổi tên và sắp lại cột không viết lại bảng, tự sinh giá trị partition, đọc theo snapshot và hỗ trợ SQL merge, update, delete (https://iceberg.apache.org/). Cách commit, compaction và partition chạy bên trong được giải thích ở Data Lake & Lakehouse: table format.",
       },
     ],
   },
@@ -44,20 +44,8 @@ BK.topic({
       why: "Lịch, retry và yêu cầu idempotency của hai kiểu như nhau; khác nhau ở chỗ biến đổi chạy ở đâu.",
     },
     {
-      t: "**Backfill** chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ.",
-      why: "**Catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ. Cả hai chỉ an toàn khi task idempotent, vì chạy lại một khoảng đã xử lý mà ghi thêm thì nhân đôi dữ liệu.",
-    },
-    {
       t: "**XCom chỉ cho dữ liệu nhỏ** — dữ liệu lớn ghi ra kho ngoài, task chỉ truyền đường dẫn.",
       why: "XCom lưu ở metadata database và chỉ dành cho thông điệp nhỏ giữa các task (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html).",
-    },
-    {
-      t: "**Parquet** chia file thành row group, mỗi cột một column chunk.",
-      why: "Metadata cuối file giữ vị trí các chunk để reader chỉ đọc cột cần. Đó là lý do truy vấn vài cột trên bảng nhiều cột đọc ít byte hơn định dạng theo dòng (https://parquet.apache.org/docs/file-format/).",
-    },
-    {
-      t: "**Iceberg** là table format: SQL merge, update, delete, time travel, rollback, compaction.",
-      why: "Time travel đọc một snapshot; rollback về trạng thái tốt; compaction gộp file nhỏ. Hidden partitioning cho query lọc theo cột gốc mà không cần thêm điều kiện partition (https://iceberg.apache.org/). Xem Data Lake & Lakehouse: table format.",
     },
   ],
   sections: [
@@ -79,14 +67,44 @@ BK.topic({
         },
         {
           t: "**Retry hay backfill** chạy lại cùng khoảng và cho cùng kết quả.",
-          why: "Backfill chạy lại mọi khoảng trong một dải ngày quá khứ; nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
+          why: "Backfill chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ; **catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ. Nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
+        },
+      ],
+    },
+    {
+      title: "Đưa dữ liệu vào pipeline",
+      intro: "Trước bước biến đổi, dữ liệu phải tới được pipeline. Ba câu hỏi: bên nào chủ động, chốt batch theo gì, tự viết connector hay dùng dịch vụ.",
+      table: {
+        head: ["Kiểu", "Ai chủ động", "Hợp khi"],
+        rows: [
+          {
+            cells: ["Push", "Nguồn tự gửi dữ liệu sang đích.", "Nguồn không muốn mở quyền đọc trực tiếp vào hệ thống của mình."],
+            why: "Producer gọi API ghi, ví dụ `PutRecord` vào Amazon Data Firehose (https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecord.html), hoặc nguồn tự export file rồi đặt vào object storage. Nguồn quyết định xuất gì và lúc nào, nên đích phải luôn sẵn sàng nhận.",
+          },
+          {
+            cells: ["Pull", "Đích tự đọc dữ liệu từ nguồn.", "Đích muốn tự quyết lịch đọc và lượng đọc mỗi lần."],
+            why: "Source connector của Airbyte là ví dụ: nó đọc dữ liệu từ nguồn theo lịch của connection, có thể theo giờ, theo ngày hoặc chạy tay (https://docs.airbyte.com/platform/using-airbyte/core-concepts/). Đọc khối lớn từ database production gây tải, nên chạy giờ thấp điểm hoặc đọc từ read replica.",
+          },
+          {
+            cells: ["Poll", "Đích kiểm tra định kỳ xem nguồn có gì mới, có thì pull.", "Nguồn không tự báo khi có dữ liệu mới."],
+            why: "Sensor của Airflow là một dạng poll: task chờ một điều kiện bên ngoài, kiểm tra lại sau mỗi `poke_interval` giây cho tới khi điều kiện đúng (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html). Khoảng poll ngắn thì dữ liệu tới sớm hơn nhưng tốn thêm lượt gọi vào nguồn.",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Ngưỡng chốt batch** — batch đóng khi hết một khoảng thời gian, hoặc khi gom đủ số byte hay số sự kiện.",
+          why: "Batch theo thời gian, như chạy mỗi đêm, hợp với báo cáo ngày. Batch theo kích thước hợp khi cắt luồng streaming thành các file rời để lưu vào data lake. Amazon Data Firehose kết hợp cả hai: điều kiện nào đạt trước thì giao dữ liệu, mặc định 5 MiB hoặc 300 giây (https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html, https://docs.aws.amazon.com/firehose/latest/APIReference/API_BufferingHints.html).",
+        },
+        {
+          t: "**Ưu tiên managed connector** — nguồn phổ biến như SaaS hay database thường đã có connector dựng sẵn; chỉ tự viết cho nguồn chưa được hỗ trợ.",
+          why: "Connector là thành phần đọc dữ liệu từ nguồn hoặc ghi vào đích; dịch vụ lo lịch sync, lưu checkpoint tiến độ và tự chạy lại sync lỗi (https://docs.airbyte.com/platform/using-airbyte/core-concepts/). Mỗi stream chọn kiểu đọc full refresh hay incremental, kiểu ghi overwrite, append hay append deduped (https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes). Tự viết connector thì tự gánh lịch, retry và theo dõi lỗi.",
         },
       ],
     },
   ],
   tips: [
-    "Trả lời \"chạy lại pipeline hôm qua\" bằng ghi đè phân vùng theo khoảng thời gian của lần chạy, không bằng INSERT.",
-    "Nói thêm cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
+    "Xong phần chạy lại, nói tiếp cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
   ],
   cards: [
     ["Chạy lại pipeline hôm qua mà không nhân đôi dữ liệu?", "Task idempotent: ghi đè đúng phân vùng của khoảng (hoặc UPSERT), khoá theo `data_interval_start`."],

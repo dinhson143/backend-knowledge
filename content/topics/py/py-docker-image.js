@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Copy code rồi cài project** — `COPY . /app`, rồi `uv sync --locked --no-editable`.",
-          why: "Sửa code chỉ làm miss từ `COPY` trở xuống. `--no-editable` cài code vào venv (khi có `[build-system]`) để stage chạy không cần source (https://docs.astral.sh/uv/guides/integration/docker/).",
+          why: "Sửa code chỉ làm miss từ `COPY` trở xuống. `--no-editable` cài code vào venv để stage chạy không cần source (https://docs.astral.sh/uv/guides/integration/docker/), nhưng chỉ khi có `[build-system]` hoặc `tool.uv.package = true`; không thì uv chỉ cài dependency và phải copy source sang stage chạy (https://docs.astral.sh/uv/concepts/projects/config/).",
         },
         {
           t: "**Stage chạy chỉ nhận venv** — cùng base image, `COPY --from=build /app/.venv /app/.venv`.",
@@ -116,10 +116,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "`--no-editable` chỉ cài code vào venv khi `pyproject.toml` có `[build-system]`; không có thì phải copy source sang stage chạy.",
-      why: "Không có build system thì uv chỉ cài dependency, không build project, trừ khi đặt `tool.uv.package = true` (https://docs.astral.sh/uv/concepts/projects/config/). Editable install trỏ về thư mục source, mà stage chạy không có nó.",
-    },
     {
       t: "`UV_COMPILE_BYTECODE=1` đổi thời gian build và dung lượng image lấy **khởi động nhanh hơn**.",
       why: "Không có `.pyc` sẵn thì mỗi container mới phải compile module lúc import lần đầu. Docs uv: khởi động nhanh hơn, đổi lại cài lâu hơn và image lớn hơn (https://docs.astral.sh/uv/guides/integration/docker/).",

@@ -59,12 +59,8 @@ BK.topic({
       title: "Khác biệt cần nói được khi phỏng vấn",
       points: [
         {
-          t: "**Kafka gắn dữ liệu với broker**: partition nằm trên đĩa của broker leader và các follower.",
-          why: "Partition rải topic qua nhiều broker để client đọc ghi song song (https://kafka.apache.org/43/getting-started/introduction/). Vì dữ liệu nằm trên đĩa broker, thêm broker mới cần dời partition sang thì mới chia tải; đây là suy luận từ mô hình lưu, chi tiết xem Kafka chuyên sâu.",
-        },
-        {
-          t: "**Broker Pulsar không giữ dữ liệu**: tầng phục vụ tách khỏi tầng lưu, bookie giữ ledger.",
-          why: "Broker phục vụ producer, consumer và lookup topic; dữ liệu và cả cursor của subscription nằm trong BookKeeper (https://pulsar.apache.org/docs/next/concepts-architecture-overview/). Cái giá là thêm một hệ phải vận hành bên cạnh broker và metadata store.",
+          t: "**Thêm broker**: Kafka phải dời partition sang broker mới thì mới chia được tải; Pulsar thì không cần.",
+          why: "Partition Kafka nằm trên đĩa broker leader và follower, nên broker mới chưa có dữ liệu nào để phục vụ; đây là suy luận từ mô hình lưu, xem Kafka chuyên sâu (https://kafka.apache.org/43/getting-started/introduction/). Pulsar tách tầng phục vụ khỏi tầng lưu: broker chỉ phục vụ producer, consumer và lookup topic, còn dữ liệu và cả cursor của subscription nằm trên các bookie của BookKeeper. Nhờ vậy broker mới nhận tải ngay, đổi lại phải vận hành thêm một hệ (https://pulsar.apache.org/docs/next/concepts-architecture-overview/).",
         },
         {
           t: "**Kinesis đặt quota cứng mỗi shard**: tính số shard từ throughput ghi và đọc, không từ số máy.",

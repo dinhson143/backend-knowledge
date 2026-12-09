@@ -7,11 +7,11 @@ BK.topic({
   needs: ["dsa-trees"],
   tldr: {
     t: "Một thứ tự duyệt không đủ xác định cây. **Preorder + inorder** (giá trị khác nhau) thì đủ; preorder **kèm dấu null** cũng đủ, đó là cách serialize. Cả hai dựng lại trong O(n).",
-    why: "Preorder hoặc postorder cho biết gốc, inorder chia trái và phải quanh gốc, nên ghép với inorder thì xác định được cây khi giá trị khác nhau. Dấu null ghi rõ chỗ hết nhánh, nên preorder có null đọc lại được từng bước mà không cần thêm dãy nào.",
+    why: "Preorder hoặc postorder cho biết gốc, inorder chia trái và phải quanh gốc, nên ghép hai dãy là xác định được cây khi giá trị khác nhau. Dấu null ghi chỗ hết nhánh, nên preorder có null tự đọc lại được mà không cần dãy thứ hai.",
   },
   story: {
     problem: "Preorder `1, 2` ứng với hai cây: 2 là con trái hoặc con phải của 1.",
-    idea: "Preorder cho biết gốc; inorder chia trái và phải quanh gốc. Hoặc ghi null để đánh dấu hết nhánh.",
+    idea: "Ghép thêm inorder để biết chỗ chia cây con trái và phải, hoặc ghi null vào preorder để biết chỗ hết nhánh.",
     tradeoff: "Dấu null làm chuỗi dài gần gấp đôi: cây n node có n + 1 con trỏ rỗng.",
   },
   diagrams: [

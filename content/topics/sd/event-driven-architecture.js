@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Event sourcing", "Mọi thay đổi trạng thái", "Audit, dựng lại quá khứ", "Replay khó khi gọi hệ ngoài"],
-        why: "Event log là nguồn sự thật. Chi tiết ở `streams`.",
+        why: "Event log là nguồn sự thật: trạng thái hiện tại được dựng lại từ chuỗi event. Xem Stream & Event Sourcing và Event Sourcing chuyên sâu.",
       },
     ],
   },
@@ -45,11 +45,11 @@ BK.topic({
     },
     {
       t: "**Choreography và orchestration** — choreography để mỗi service nghe event rồi phát event kế; orchestration để một bên giữ trạng thái và gửi command.",
-      why: "Choreography không có thành phần nào thấy toàn bộ giao dịch đang chạy, nên cần tracing và correlation ID (https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography). So sánh đầy đủ ở `pattern-multi-step`.",
+      why: "Choreography không có thành phần nào thấy toàn bộ giao dịch đang chạy, nên cần tracing và correlation ID (https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography). So sánh đầy đủ ở Bản đồ Multi-step Processes.",
     },
     {
       t: "**Đổi schema event** — chỉ thêm field tùy chọn, không xoá hay đổi nghĩa field cũ.",
-      why: "Producer và consumer deploy độc lập, nên consumer cũ phải đọc được event mới. Cần đổi lớn thì phát event version mới song song. Azure khuyên dùng schema registry và tiến hoá tương thích ngược.",
+      why: "Producer và consumer deploy độc lập, nên consumer cũ phải đọc được event mới; đổi lớn thì phát event version mới song song. Luật tương thích của từng định dạng nằm ở Tương thích schema & dataflow; cách xử lý event đã lưu nằm ở Event Versioning & Crypto-Shredding.",
     },
     {
       t: "**Ghi DB kèm phát event** — phải nguyên tử: dùng outbox, không ghi DB rồi gọi broker riêng.",
@@ -64,8 +64,7 @@ BK.topic({
       why: "Một event nhỏ có thể kéo theo dây chuyền phản ứng không ai thiết kế. Cần luật rõ ai phản ứng với event nào.",
     },
     {
-      t: "**Không hợp khi** luồng chỉ là request/response đơn giản.",
-      why: "Cũng không hợp khi nghiệp vụ không chịu được lúc các service thấy trạng thái khác nhau (eventual consistency).",
+      t: "**Không hợp khi** luồng chỉ là request/response đơn giản, hoặc nghiệp vụ không chịu được eventual consistency.",
     },
   ],
   tips: [

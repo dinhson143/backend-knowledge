@@ -76,7 +76,7 @@ BK.topic({
         },
         {
           t: "Hinted handoff, read repair và **anti-entropy repair** (so Merkle tree) đưa replica lệch về cùng dữ liệu.",
-          why: "Hint và read repair chỉ là best-effort; chạy repair định kỳ mới bảo đảm hội tụ.",
+          why: "Hint và read repair chỉ là best-effort; chạy repair định kỳ mới bảo đảm hội tụ. Cơ chế từng lớp: xem Anti-entropy & read repair.",
         },
       ],
     },
@@ -126,7 +126,7 @@ BK.topic({
         },
         {
           t: "**`gc_grace_seconds`** mặc định 864000 (10 ngày); hết hạn thì compaction mới được bỏ tombstone.",
-          why: "Repair phải chạy trong khoảng này. Node chết lâu hơn mà quay lại thì dữ liệu đã xoá sống lại (zombie) (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
+          why: "Repair phải chạy trong khoảng này. Node chết lâu hơn mà quay lại thì dữ liệu đã xoá sống lại (zombie) (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html). Chu kỳ repair khuyên dùng: xem Anti-entropy & read repair.",
         },
         {
           t: "**Đọc chậm** — query phải quét qua tombstone giữ trong memory. Mặc định cảnh báo ở 1.000, huỷ query ở 100.000 tombstone.",

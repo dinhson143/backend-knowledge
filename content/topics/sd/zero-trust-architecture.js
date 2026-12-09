@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Lọt vào thì được gì", "Đi ngang tới mọi máy trong mạng.", "Chỉ tài nguyên mà danh tính đó được cấp."],
-        why: "Tường lửa chu vi bị vượt thì kẻ tấn công vào intranet đặc quyền khá dễ (https://research.google.com/pubs/archive/43231.pdf). NIST: xác thực và phân quyền với một tài nguyên không tự động cho quyền vào tài nguyên khác.",
+        why: "Tường lửa chu vi bị vượt thì kẻ tấn công vào intranet đặc quyền khá dễ (https://research.google.com/pubs/archive/43231.pdf).",
       },
     ],
   },

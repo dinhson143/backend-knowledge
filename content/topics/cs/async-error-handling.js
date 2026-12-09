@@ -76,7 +76,7 @@ BK.topic({
       points: [
         {
           t: "**Coroutine ném lỗi** khi hàm tạo ra nó đã trả về từ lâu.",
-          why: "`try/catch` quanh lời gọi tạo việc đã chạy xong trước khi lỗi xảy ra. Vì vậy call stack lúc lỗi không còn chứa code xử lý lỗi của bạn.",
+          why: "`try/catch` quanh lời gọi tạo việc đã chạy xong trước khi lỗi xảy ra. Vì vậy call stack lúc lỗi không còn chứa code bắt lỗi của bạn, và lỗi không thể đi ngược lên như trong code đồng bộ.",
         },
         {
           t: "**Lỗi được cất** trong Task hoặc Promise như một kết quả.",
@@ -88,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Không ai `await`**: Python chỉ log lúc GC, Node.js biến thành uncaught exception và thoát.",
-          why: "Python log `Task exception was never retrieved` và không chỉ nơi tạo task nếu chưa bật debug mode (https://docs.python.org/3/library/asyncio-dev.html). Node.js từ v15 mặc định ném unhandled rejection thành uncaught exception (https://nodejs.org/api/cli.html).",
+          why: "Không ai `await` thì không có chỗ nào ném lại lỗi, nên lỗi rơi xuống lưới bắt lỗi cuối cùng của runtime. Mỗi runtime xử lý lưới này khác nhau, chi tiết và hook để đổi nằm ở bảng đầu bài.",
         },
       ],
     },

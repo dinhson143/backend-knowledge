@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">CEP và tìm kiếm trên luồng. Trên: Flink CEP keyBy theo user, đệm event theo watermark, giữ khớp dở F, FF, FFF, bỏ khớp quá 5 phút và phát cảnh báo khi có thanh toán lớn sau ba lần đăng nhập sai. Dưới: Elasticsearch percolator lưu query, đưa tin mới vào index tạm, lọc query ứng viên theo term, kiểm thật từng ứng viên, rồi ứng dụng gửi thông báo</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .grn { stroke: #14a37f; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="638" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Pattern lưu lâu dài, event chảy qua. F = đăng nhập sai, P = thanh toán trên 1.000.</text>
+
+  <!-- ===== Lane 1: Flink CEP ===== -->
+  <rect class="grp" x="14" y="40" width="732" height="172" rx="10"/>
+  <text class="hl" x="26" y="60">Flink CEP: PATTERN (F{3} P) WITHIN 5 phút, theo từng user</text>
+
+  <rect class="app" x="28" y="86" width="112" height="64" rx="8"/>
+  <text class="hc" x="84" y="112">Luồng event</text>
+  <text class="sc" x="84" y="131">u1: F F F P</text>
+
+  <rect class="box" x="170" y="86" width="100" height="64" rx="8"/>
+  <text class="hc" x="220" y="112">keyBy(user)</text>
+  <text class="sc" x="220" y="131">song song</text>
+
+  <rect class="box" x="300" y="86" width="110" height="64" rx="8"/>
+  <text class="hc" x="355" y="112">Đệm event</text>
+  <text class="sc" x="355" y="131">chờ watermark</text>
+
+  <rect class="srv" x="440" y="74" width="140" height="122" rx="8"/>
+  <text class="hc" x="510" y="96">Khớp dở của u1</text>
+  <text class="c" x="510" y="120">F</text>
+  <text class="c" x="510" y="140">F F</text>
+  <text class="c" x="510" y="160">F F F</text>
+  <text class="sc" x="510" y="184">chờ P trong 5 phút</text>
+
+  <rect class="srv" x="614" y="74" width="120" height="56" rx="8"/>
+  <text class="hc" x="674" y="98">Cảnh báo</text>
+  <text class="sc" x="674" y="117">F F F P khớp</text>
+
+  <rect class="bad" x="614" y="146" width="120" height="56" rx="8"/>
+  <text class="hc" x="674" y="170">Quá 5 phút</text>
+  <text class="sc" x="674" y="189">bỏ, side output</text>
+
+  <path class="ln" d="M140,118 L168,118" marker-end="url(#a)"/>
+  <path class="ln" d="M270,118 L298,118" marker-end="url(#a)"/>
+  <path class="ln" d="M410,118 L438,118" marker-end="url(#a)"/>
+  <path class="ln grn" d="M580,102 L612,102" marker-end="url(#ag)"/>
+  <path class="ln red dash" d="M580,174 L612,174" marker-end="url(#ar)"/>
+
+  <circle class="n" cx="170" cy="86" r="9"/><text class="nt" x="170" y="90">1</text>
+  <circle class="n" cx="300" cy="86" r="9"/><text class="nt" x="300" y="90">2</text>
+  <circle class="n" cx="440" cy="74" r="9"/><text class="nt" x="440" y="78">3</text>
+  <circle class="nb" cx="614" cy="146" r="9"/><text class="nt" x="614" y="150">4</text>
+  <circle class="n" cx="614" cy="74" r="9"/><text class="nt" x="614" y="78">5</text>
+
+  <!-- ===== Lane 2: percolator ===== -->
+  <rect class="grp" x="14" y="226" width="732" height="166" rx="10"/>
+  <text class="hl" x="26" y="246">Elasticsearch percolator: tin mới khớp với tiêu chí tìm đã lưu</text>
+
+  <rect class="ext" x="322" y="258" width="136" height="50" rx="8"/>
+  <text class="hc" x="390" y="279">Index percolator</text>
+  <text class="sc" x="390" y="297">query + term trích ra</text>
+
+  <rect class="app" x="28" y="324" width="112" height="56" rx="8"/>
+  <text class="hc" x="84" y="348">Tin mới</text>
+  <text class="sc" x="84" y="367">căn nhà Quận 3</text>
+
+  <rect class="box" x="170" y="324" width="122" height="56" rx="8"/>
+  <text class="hc" x="231" y="348">Index tạm</text>
+  <text class="sc" x="231" y="367">term của tin mới</text>
+
+  <rect class="box" x="322" y="324" width="136" height="56" rx="8"/>
+  <text class="hc" x="390" y="348">Lọc ứng viên</text>
+  <text class="sc" x="390" y="367">query có term chung</text>
+
+  <rect class="box" x="488" y="324" width="118" height="56" rx="8"/>
+  <text class="hc" x="547" y="348">Kiểm thật</text>
+  <text class="sc" x="547" y="367">chạy từng query</text>
+
+  <rect class="srv" x="636" y="324" width="98" height="56" rx="8"/>
+  <text class="hc" x="685" y="348">Thông báo</text>
+  <text class="sc" x="685" y="367">do ứng dụng gửi</text>
+
+  <path class="ln" d="M390,308 L390,322" marker-end="url(#a)"/>
+  <path class="ln" d="M140,352 L168,352" marker-end="url(#a)"/>
+  <path class="ln" d="M292,352 L320,352" marker-end="url(#a)"/>
+  <path class="ln" d="M458,352 L486,352" marker-end="url(#a)"/>
+  <path class="ln grn" d="M606,352 L634,352" marker-end="url(#ag)"/>
+
+  <circle class="n" cx="322" cy="258" r="9"/><text class="nt" x="322" y="262">6</text>
+  <circle class="n" cx="28" cy="324" r="9"/><text class="nt" x="28" y="328">7</text>
+  <circle class="n" cx="458" cy="324" r="9"/><text class="nt" x="458" y="328">8</text>
+  <circle class="n" cx="488" cy="324" r="9"/><text class="nt" x="488" y="328">9</text>
+  <circle class="n" cx="636" cy="324" r="9"/><text class="nt" x="636" y="328">10</text>
+
+  <!-- Legend -->
+  <line x1="20" y1="406" x2="740" y2="406" stroke="#e2e8f0"/>
+  <circle class="n" cx="30" cy="426" r="8"/><text class="nt" x="30" y="430">1</text>
+  <text class="lg" x="46" y="430">keyBy theo user: mỗi user có bộ khớp riêng, job chạy song song.</text>
+  <circle class="n" cx="30" cy="447" r="8"/><text class="nt" x="30" y="451">2</text>
+  <text class="lg" x="46" y="451">Event được đệm và sắp theo timestamp; chỉ xử lý khi watermark tới, event muộn bị bỏ hoặc vào side output.</text>
+  <circle class="n" cx="30" cy="468" r="8"/><text class="nt" x="30" y="472">3</text>
+  <text class="lg" x="46" y="472">F đầu tiên mở một khớp dở; mỗi F sau đẩy nó sang bước kế, giống máy trạng thái.</text>
+  <circle class="nb" cx="30" cy="489" r="8"/><text class="nt" x="30" y="493">4</text>
+  <text class="lg" x="46" y="493">Khớp dở chưa xong sau 5 phút bị xoá khỏi state; timeout handler có thể nhận nó qua side output.</text>
+  <circle class="n" cx="30" cy="510" r="8"/><text class="nt" x="30" y="514">5</text>
+  <text class="lg" x="46" y="514">P tới khi đã có F F F: processMatch nhận các event đã khớp và phát cảnh báo.</text>
+  <circle class="n" cx="30" cy="531" r="8"/><text class="nt" x="30" y="535">6</text>
+  <text class="lg" x="46" y="535">Mỗi tiêu chí tìm của người dùng lưu thành query trong field percolator, kèm term đã trích.</text>
+  <circle class="n" cx="30" cy="552" r="8"/><text class="nt" x="30" y="556">7</text>
+  <text class="lg" x="46" y="556">Tin mới đi kèm percolate query và được đưa vào một index tạm trong bộ nhớ.</text>
+  <circle class="n" cx="30" cy="573" r="8"/><text class="nt" x="30" y="577">8</text>
+  <text class="lg" x="46" y="577">Term của tin mới chọn ra các query có thể khớp, thay vì thử mọi query.</text>
+  <circle class="n" cx="30" cy="594" r="8"/><text class="nt" x="30" y="598">9</text>
+  <text class="lg" x="46" y="598">Mỗi query ứng viên chạy thật trên index tạm để xác nhận khớp.</text>
+  <circle class="n" cx="30" cy="615" r="8"/><text class="nt" x="30" y="619">10</text>
+  <text class="lg" x="46" y="619">Ứng dụng đọc danh sách query khớp và báo cho người sở hữu từng query.</text>
+</svg>

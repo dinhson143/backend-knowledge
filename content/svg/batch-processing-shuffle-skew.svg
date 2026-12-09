@@ -1,58 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Map, shuffle, reduce: ba mapper đọc ba phần input và sinh cặp (video, 1); shuffle gửi mọi cặp cùng key về một reducer theo hash(key) % R; key video A chiếm phần lớn dữ liệu nên reducer 1 gánh gần hết, hai reducer còn lại xong sớm và ngồi chờ</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">MapReduce đếm lượt xem theo video qua bốn bước: map sinh cặp (video, 1), combiner cộng sơ bộ trên máy map, shuffle gửi mọi cặp cùng key về reducer hash(key) % R, reduce cộng ra tổng; key video A chiếm khoảng nửa dữ liệu nên reducer 1 gánh gần hết và các reducer khác ngồi chờ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
     <style>
       .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
-      .w { fill: #e8f0fe; stroke: #3b6fd8; stroke-width: 1.2; }
-      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
-      .bad { fill: #fde8e8; stroke: #b42318; stroke-width: 1.2; }
-      .h { font-size: 12.5px; font-weight: 650; fill: #1f2937; }
-      .t { font-size: 12px; fill: #1f2937; }
-      .s { font-size: 11.5px; fill: #64748b; }
-      .r { font-size: 11.5px; fill: #b42318; }
-      .l { font-size: 11.5px; font-weight: 650; fill: #475569; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hot { fill: #fff1e6; stroke: #ea7a2f; stroke-width: 1.6; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.3; fill: none; }
+      .lh { stroke: #c2410c; stroke-width: 2.6; fill: none; }
+      .lt { stroke: #94a3b8; stroke-width: 1.1; fill: none; stroke-dasharray: 4 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
     </style>
   </defs>
-  <rect x="1" y="1" width="758" height="398" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
 
-  <text class="l" x="24" y="30">Input (chia theo partition)</text>
-  <text class="l" x="236" y="30">Map</text>
-  <text class="l" x="440" y="30">Shuffle: hash(key) % R</text>
-  <text class="l" x="604" y="30">Reduce</text>
+  <text class="t" x="20" y="26">Đếm lượt xem theo video: mỗi cột chạy song song trên nhiều máy, shuffle là bước dời dữ liệu qua mạng.</text>
 
-  <rect class="box" x="24" y="46" width="130" height="50" rx="8"/><text class="t" x="89" y="76" text-anchor="middle">Log phần 1</text>
-  <rect class="box" x="24" y="146" width="130" height="50" rx="8"/><text class="t" x="89" y="176" text-anchor="middle">Log phần 2</text>
-  <rect class="box" x="24" y="246" width="130" height="50" rx="8"/><text class="t" x="89" y="276" text-anchor="middle">Log phần 3</text>
+  <!-- Cột tiêu đề -->
+  <text class="hl" x="20" y="56">Input (partition)</text>
+  <text class="hl" x="160" y="56">Map + combiner</text>
+  <text class="hl" x="372" y="56">Shuffle: hash(key) % R</text>
+  <text class="hl" x="588" y="56">Reduce</text>
 
-  <rect class="w" x="216" y="46" width="130" height="50" rx="8"/><text class="h" x="281" y="68" text-anchor="middle">Mapper 1</text><text class="s" x="281" y="84" text-anchor="middle">(video, 1)</text>
-  <rect class="w" x="216" y="146" width="130" height="50" rx="8"/><text class="h" x="281" y="168" text-anchor="middle">Mapper 2</text><text class="s" x="281" y="184" text-anchor="middle">(video, 1)</text>
-  <rect class="w" x="216" y="246" width="130" height="50" rx="8"/><text class="h" x="281" y="268" text-anchor="middle">Mapper 3</text><text class="s" x="281" y="284" text-anchor="middle">(video, 1)</text>
-  <path d="M155,71 L214,71" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/><path d="M155,171 L214,171" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/><path d="M155,271 L214,271" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
+  <!-- Input -->
+  <rect class="box" x="20" y="70" width="104" height="60" rx="8"/>
+  <text class="hc" x="72" y="96">Log phần 1</text>
+  <text class="sc" x="72" y="114">S3</text>
+  <rect class="box" x="20" y="150" width="104" height="60" rx="8"/>
+  <text class="hc" x="72" y="176">Log phần 2</text>
+  <text class="sc" x="72" y="194">S3</text>
+  <rect class="box" x="20" y="230" width="104" height="60" rx="8"/>
+  <text class="hc" x="72" y="256">Log phần 3</text>
+  <text class="sc" x="72" y="274">S3</text>
 
-  <!-- Reducers -->
-  <rect class="bad" x="604" y="40" width="132" height="104" rx="8"/>
-  <text class="h" x="670" y="64" text-anchor="middle">Reducer 1</text><text class="t" x="670" y="84" text-anchor="middle">key video A</text><text class="r" x="670" y="104" text-anchor="middle">~50% dữ liệu</text><text class="r" x="670" y="120" text-anchor="middle">chạy lâu nhất</text>
-  <rect class="ok" x="604" y="170" width="132" height="50" rx="8"/>
-  <text class="h" x="670" y="190" text-anchor="middle">Reducer 2</text><text class="s" x="670" y="207" text-anchor="middle">video B, xong sớm</text>
-  <rect class="ok" x="604" y="246" width="132" height="50" rx="8"/>
-  <text class="h" x="670" y="266" text-anchor="middle">Reducer 3</text><text class="s" x="670" y="283" text-anchor="middle">video C, xong sớm</text>
+  <!-- Mapper -->
+  <rect class="app" x="160" y="70" width="176" height="60" rx="8"/>
+  <text class="hc" x="248" y="92">Mapper 1</text>
+  <text class="sc" x="248" y="110">(A,1) ×900 → (A,900)</text>
+  <text class="sc" x="248" y="124">(B,1) ×40 → (B,40)</text>
+  <rect class="app" x="160" y="150" width="176" height="60" rx="8"/>
+  <text class="hc" x="248" y="172">Mapper 2</text>
+  <text class="sc" x="248" y="190">(A,800) · (C,60)</text>
+  <rect class="app" x="160" y="230" width="176" height="60" rx="8"/>
+  <text class="hc" x="248" y="252">Mapper 3</text>
+  <text class="sc" x="248" y="270">(A,700) · (B,30) · (C,50)</text>
 
-  <!-- Shuffle: dải dày = key A -->
-  <path d="M348,60 L602,76" stroke="#b42318" stroke-width="5" stroke-opacity="0.75" marker-end="url(#r)"/>
-  <path d="M348,160 L602,90" stroke="#b42318" stroke-width="5" stroke-opacity="0.75" marker-end="url(#r)"/>
-  <path d="M348,260 L602,104" stroke="#b42318" stroke-width="5" stroke-opacity="0.75" marker-end="url(#r)"/>
-  <path d="M348,82 L602,184" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
-  <path d="M348,182 L602,194" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
-  <path d="M348,282 L602,208" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
-  <path d="M348,92 L602,262" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
-  <path d="M348,192 L602,272" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
-  <path d="M348,292 L602,284" stroke="#64748b" stroke-width="1.3" marker-end="url(#a)"/>
-  <text class="r" x="476" y="52" text-anchor="middle">key A: dải dày</text>
-  <text class="s" x="476" y="318" text-anchor="middle">Qua mạng và đĩa: shuffle là bước đắt nhất</text>
+  <line class="ln" x1="124" y1="100" x2="158" y2="100" marker-end="url(#a)"/>
+  <line class="ln" x1="124" y1="180" x2="158" y2="180" marker-end="url(#a)"/>
+  <line class="ln" x1="124" y1="260" x2="158" y2="260" marker-end="url(#a)"/>
 
-  <line x1="24" y1="338" x2="736" y2="338" stroke="#e2e8f0"/>
-  <text class="t" x="24" y="360">Mọi value của một key phải về cùng một reducer nên thêm máy không chia nhỏ được key A.</text>
-  <text class="s" x="24" y="380">Cách sửa: combiner / reduceByKey cộng sơ bộ trước shuffle; AQE tách partition skew; salting <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">A#0..9</tspan>; tách riêng key nóng.</text>
+  <!-- Reducer -->
+  <rect class="hot" x="566" y="70" width="176" height="60" rx="8"/>
+  <text class="hc" x="654" y="92">Reducer 1: key A</text>
+  <text class="sc" x="654" y="110">~50% dữ liệu</text>
+  <text class="sc" x="654" y="124">chạy lâu nhất</text>
+  <rect class="srv" x="566" y="150" width="176" height="60" rx="8"/>
+  <text class="hc" x="654" y="172">Reducer 2: key B</text>
+  <text class="sc" x="654" y="190">xong sớm, ngồi chờ</text>
+  <rect class="srv" x="566" y="230" width="176" height="60" rx="8"/>
+  <text class="hc" x="654" y="252">Reducer 3: key C</text>
+  <text class="sc" x="654" y="270">xong sớm, ngồi chờ</text>
+
+  <!-- Shuffle: key A (dày) -->
+  <path class="lh" d="M336,96 C440,96 470,96 562,96" marker-end="url(#h)"/>
+  <path class="lh" d="M336,172 C440,172 470,104 562,104" marker-end="url(#h)"/>
+  <path class="lh" d="M336,250 C440,250 470,112 562,112" marker-end="url(#h)"/>
+  <!-- Shuffle: key B, C (mảnh) -->
+  <path class="ln" d="M336,118 C440,118 470,176 562,176" marker-end="url(#a)"/>
+  <path class="ln" d="M336,272 C440,272 470,188 562,188" marker-end="url(#a)"/>
+  <path class="ln" d="M336,190 C440,190 470,256 562,256" marker-end="url(#a)"/>
+  <path class="ln" d="M336,280 C440,280 470,268 562,268" marker-end="url(#a)"/>
+
+  <!-- Badges -->
+  <circle class="n" cx="142" cy="84" r="9"/><text class="nt" x="142" y="88">1</text>
+  <circle class="n" cx="336" cy="70" r="9"/><text class="nt" x="336" y="74">2</text>
+  <circle class="n" cx="450" cy="140" r="9"/><text class="nt" x="450" y="144">3</text>
+  <circle class="n" cx="574" cy="52" r="9"/><text class="nt" x="574" y="56">4</text>
+
+  <!-- Dải thời gian của reducer -->
+  <rect class="grp" x="20" y="306" width="722" height="64" rx="10"/>
+  <text class="hl" x="34" y="326">Thời gian reduce</text>
+  <rect x="150" y="316" width="560" height="12" rx="3" fill="#ea7a2f"/>
+  <text class="lg" x="34" y="342">Reducer 2, 3</text>
+  <rect x="150" y="334" width="110" height="12" rx="3" fill="#14a37f"/>
+  <line class="lt" x1="262" y1="340" x2="708" y2="340"/>
+  <text class="sc" x="486" y="362">job chỉ xong khi task chậm nhất xong</text>
+
+  <!-- Chú thích -->
+  <line x1="20" y1="386" x2="740" y2="386" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">1</text>
+  <text class="lg" x="42" y="408">Map: mỗi mapper đọc một phần input, sinh cặp (video, 1).</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">2</text>
+  <text class="lg" x="42" y="428">Combiner (hoặc reduceByKey) cộng sơ bộ ngay trên máy map, nên ít dữ liệu đi qua mạng.</text>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">3</text>
+  <text class="lg" x="42" y="448">Shuffle: mọi cặp cùng key về một reducer, ghi đĩa và đi qua mạng, nên là bước đắt nhất.</text>
+  <circle class="n" cx="28" cy="464" r="8"/><text class="nt" x="28" y="468">4</text>
+  <text class="lg" x="42" y="468">Reduce cộng ra tổng mỗi key. Đường cam: key A dồn về một reducer, thêm máy không chia nhỏ được.</text>
+  <text class="lg" x="42" y="488" style="fill:#64748b">Cách sửa skew: AQE tách partition skew, salting key#0..9, hoặc tách riêng hot key.</text>
 </svg>

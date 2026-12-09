@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần put c khi cache LRU capacity 2 đã đầy với a và b: lấy lock, thấy c là key mới và cache đầy, gọi policy.evict trả b, xoá b khỏi _data, ghi c rồi gọi on_put c và nhả lock</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fde8e8; stroke: #d64545; stroke-width: 1.2; }
+      .mute { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .h { font-size: 14px; font-weight: 650; fill: #1f2937; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 12.5px; fill: #1f2937; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; }
+      .monoc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .ms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; }
+      .msc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lng { stroke: #14a37f; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="510" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="h" x="20" y="28">Cache đầy, <tspan class="code">put('c', 3)</tspan>: Cache giữ value và lock, policy chỉ chọn key bị bỏ</text>
+
+  <!-- Caller -->
+  <rect class="box" x="20" y="70" width="150" height="64" rx="10"/>
+  <text class="hc" x="95" y="95">Caller</text>
+  <text class="monoc" x="95" y="118">put('c', 3)</text>
+
+  <!-- Cache -->
+  <rect class="app" x="220" y="50" width="300" height="236" rx="12"/>
+  <text class="h" x="240" y="74">Cache</text>
+  <text class="s" x="292" y="74">capacity = 2, giữ value và hạn</text>
+  <rect class="ext" x="240" y="88" width="260" height="34" rx="8"/>
+  <text class="mono" x="252" y="110">_lock = threading.Lock()</text>
+  <rect class="box" x="240" y="134" width="260" height="138" rx="8"/>
+  <text class="hl" x="252" y="154">_data: key → (value, expire_at)</text>
+  <text class="mono" x="262" y="182">'a': (1, None)</text>
+  <rect class="bad" x="252" y="194" width="236" height="26" rx="5"/>
+  <text class="mono" x="262" y="212">'b': (2, None)</text>
+  <line x1="258" y1="207" x2="372" y2="207" stroke="#d64545" stroke-width="1.6"/>
+  <text class="s" x="390" y="212">bị bỏ</text>
+  <rect class="srv" x="252" y="230" width="236" height="26" rx="5"/>
+  <text class="mono" x="262" y="248">'c': (3, None)</text>
+  <text class="s" x="390" y="248">ghi mới</text>
+
+  <!-- Policy -->
+  <rect class="grp" x="600" y="50" width="145" height="128" rx="10"/>
+  <text class="hc" x="672" y="72">EvictionPolicy</text>
+  <text class="sc" x="672" y="88">(Protocol, chỉ giữ key)</text>
+  <text class="msc" x="672" y="110">on_put(key)</text>
+  <text class="msc" x="672" y="128">on_get(key)</text>
+  <text class="msc" x="672" y="146">on_remove(key)</text>
+  <text class="msc" x="672" y="164">evict() → key</text>
+  <line class="ln dash" x1="672" y1="178" x2="672" y2="196"/>
+  <rect class="srv" x="600" y="196" width="145" height="52" rx="10"/>
+  <text class="hc" x="672" y="217">LRUPolicy</text>
+  <text class="sc" x="672" y="237">OrderedDict của key</text>
+  <rect class="mute" x="600" y="290" width="145" height="52" rx="10"/>
+  <text class="hc" x="672" y="311">LFUPolicy</text>
+  <text class="sc" x="672" y="331">freq → OrderedDict</text>
+  <path class="ln dash" d="M745,140 L754,140 L754,316 L745,316"/>
+  <text class="sc" x="672" y="360">Chọn policy khi tạo Cache,</text>
+  <text class="sc" x="672" y="375">không sửa class Cache.</text>
+
+  <!-- 1: lấy lock -->
+  <path class="ln" d="M170,102 L236,104" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="88" r="9"/><text class="nt" x="200" y="92">1</text>
+  <!-- 2: đầy -->
+  <circle class="n" cx="230" cy="150" r="9"/><text class="nt" x="230" y="154">2</text>
+  <!-- 3: evict -->
+  <path class="ln" d="M500,204 L596,210" marker-end="url(#a)"/>
+  <text class="msc" x="552" y="198">evict()</text>
+  <circle class="n" cx="552" cy="178" r="9"/><text class="nt" x="552" y="182">3</text>
+  <path class="ln dash" d="M596,228 L504,216" marker-end="url(#a)"/>
+  <text class="msc" x="556" y="240">'b'</text>
+  <!-- 4: xoá b -->
+  <circle class="n" cx="230" cy="207" r="9"/><text class="nt" x="230" y="211">4</text>
+  <!-- 5: ghi c, on_put -->
+  <circle class="n" cx="230" cy="243" r="9"/><text class="nt" x="230" y="247">5</text>
+  <path class="lng" d="M488,252 L596,242" marker-end="url(#g)"/>
+  <text class="ms" x="520" y="270">on_put('c')</text>
+
+  <!-- Trạng thái thứ tự LRU -->
+  <rect class="mute" x="16" y="300" width="560" height="40" rx="8"/>
+  <text class="t" x="30" y="325">Thứ tự trong LRUPolicy (trái bị bỏ trước):</text>
+  <text class="mono" x="318" y="325">[b, a]</text>
+  <text class="t" x="374" y="325">→</text>
+  <text class="mono" x="396" y="325">[a]</text>
+  <text class="t" x="430" y="325">→</text>
+  <text class="mono" x="452" y="325">[a, c]</text>
+  <text class="s" x="20" y="364">Trước đó <tspan class="code">get('a')</tspan> đã chuyển a về cuối, nên evict() trả b.</text>
+
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">1</text><text class="lg" x="42" y="406">Lấy <tspan class="code">_lock</tspan>: một lock bảo vệ cả <tspan class="code">_data</tspan> lẫn sổ thứ tự của policy, vì <tspan class="code">get</tspan> cũng ghi vào sổ đó.</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">2</text><text class="lg" x="42" y="428">'c' là key mới và <tspan class="code">len(_data) == capacity</tspan>, nên phải bỏ một key trước khi ghi.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">3</text><text class="lg" x="42" y="450">Gọi <tspan class="code">policy.evict()</tspan>: LRUPolicy gỡ key đầu OrderedDict là 'b' khỏi sổ của nó rồi trả về.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">4</text><text class="lg" x="42" y="472">Cache xoá 'b' khỏi <tspan class="code">_data</tspan>; hai cấu trúc lại có cùng tập key.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">5</text><text class="lg" x="42" y="494">Ghi <tspan class="code">_data['c']</tspan> kèm <tspan class="code">expire_at</tspan>, gọi <tspan class="code">policy.on_put('c')</tspan> rồi nhả lock.</text>
+</svg>

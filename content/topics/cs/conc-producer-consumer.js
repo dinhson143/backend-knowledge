@@ -40,12 +40,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Tự cài: một lock, hai condition** (`not_full`, `not_empty`). Producer chờ `not_full` và báo `not_empty`; consumer làm ngược lại.",
-      why: "Chỉ một condition thì consumer có thể đánh thức nhầm consumer khác, mọi người cùng ngủ (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf). Thêm biến thể ở `conc-classic-problems`.",
-    },
-    {
-      t: "**`wait` luôn trong `while`.** Được đánh thức chỉ là gợi ý; lúc chạy, consumer khác có thể đã lấy mất phần tử.",
-      why: "Gần như mọi hệ thống dùng Mesa semantics: thread được báo không chạy ngay (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf).",
+      t: "**Tự cài: một lock, hai condition** (`not_full`, `not_empty`). Producer chờ `not_full` rồi báo `not_empty`, consumer làm ngược lại; `wait` luôn nằm trong `while`.",
+      why: "Chỉ một condition thì consumer có thể đánh thức nhầm consumer khác, mọi người cùng ngủ. Gần như mọi hệ thống dùng Mesa semantics: thread được báo không chạy ngay, nên consumer khác có thể lấy mất phần tử (https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf). Vì thế sau khi thức phải kiểm tra lại điều kiện bằng `while`, chi tiết ở Semaphore & Condition Variable.",
     },
     {
       t: "**Không dùng `qsize()`, `empty()`, `full()` làm điều kiện.** Giữa lúc kiểm và lúc `get`, thread khác đã đổi queue.",

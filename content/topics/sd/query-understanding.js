@@ -7,7 +7,7 @@ BK.topic({
   needs: ["search", "elasticsearch"],
   tldr: {
     t: "**Query understanding** biến chữ người gõ thành query khớp được tài liệu: chuẩn hoá, sửa chính tả, mở rộng **synonym** rồi mới tìm. Tiếng Việt cần thêm luật cho **dấu** và từ nhiều âm tiết.",
-    why: "Danh sách language analyzer dựng sẵn của Elasticsearch không có tiếng Việt (https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer). Tokenizer `standard` tách theo ranh giới từ của Unicode UAX #29, nên khoảng trắng giữa hai âm tiết cũng là ranh giới (https://www.elastic.co/docs/reference/text-analysis/analysis-standard-tokenizer).",
+    why: "Tokenizer `standard` tách theo ranh giới từ của Unicode UAX #29, nên khoảng trắng giữa hai âm tiết cũng là ranh giới (https://www.elastic.co/docs/reference/text-analysis/analysis-standard-tokenizer).",
   },
   story: {
     problem: "User gõ \"iphon\", \"ca phe\", \"laptop\" mà tài liệu ghi \"iPhone\", \"cà phê\", \"máy tính xách tay\" nên kết quả rỗng.",

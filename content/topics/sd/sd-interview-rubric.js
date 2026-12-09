@@ -23,7 +23,7 @@ BK.topic({
       },
       {
         cells: ["Solution design", "Cách giải từng phần và cách các phần ghép lại.", "Hiểu core concept hời hợt, bỏ qua scale, thiết kế rối khó theo dõi."],
-        why: "Interviewer hỏi lý do và trade-off để phân biệt người hiểu với người học thuộc lời giải mẫu. Xem Trình bày Deep Dive & Trade-off.",
+        why: "Interviewer hỏi lý do, nghi ngờ câu trả lời và đòi so trade-off để phân biệt người hiểu với người học thuộc lời giải mẫu (https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction). Xem Trình bày Deep Dive & Trade-off.",
       },
       {
         cells: ["Technical excellence", "Biết công nghệ, best practice hiện tại và pattern hợp đề.", "Không biết công nghệ sẵn có, dùng cách cũ, không nhận ra pattern quen."],
@@ -63,7 +63,7 @@ BK.topic({
       points: [
         {
           t: "Cùng bốn trục nhưng mức mong đợi tăng theo cấp.",
-          why: "Xem Trình bày Deep Dive & Trade-off.",
+          why: "Mid-level làm tốt phần cơ bản là đủ; senior phải tự nêu bottleneck và dẫn deep dive. Xem Trình bày Deep Dive & Trade-off.",
         },
         {
           t: "Mỗi vòng cho ra một đề xuất trên thang điểm chung, rồi gộp với các vòng khác.",

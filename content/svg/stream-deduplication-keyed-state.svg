@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 476" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Khử trùng event bằng keyed state có TTL: producer gắn id e7, keyBy theo id, operator tra ValueState, lần đầu ghi cờ rồi phát xuống window, bản trùng thứ hai bị bỏ sang side output, hết TTL thì id bị xoá nên bản tới muộn đi qua và sink upsert theo id chặn nó</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14a37f"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecea; stroke: #d64545; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lt { font-size: 11px; fill: #475569; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .red { stroke: #d64545; }
+      .grn { stroke: #14a37f; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nb { fill: #d64545; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="474" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+  <text class="t" x="20" y="26">Event e7 tới ba lần: lúc 12:00:00, lúc 12:00:05 (retry) và lúc 14:00 (replay). TTL = 1 giờ.</text>
+
+  <!-- Producer -->
+  <rect class="app" x="20" y="70" width="130" height="64" rx="8"/>
+  <text class="hc" x="85" y="97">Producer</text>
+  <text class="sc" x="85" y="116">source + id = e7</text>
+
+  <!-- keyBy -->
+  <rect class="box" x="190" y="70" width="120" height="64" rx="8"/>
+  <text class="hc" x="250" y="97">keyBy(id)</text>
+  <text class="sc" x="250" y="116">e7 về một task</text>
+
+  <!-- Dedup operator group -->
+  <rect class="grp" x="350" y="52" width="200" height="132" rx="10"/>
+  <text class="hl" x="362" y="72">Dedup operator</text>
+  <rect class="srv" x="366" y="84" width="168" height="84" rx="8"/>
+  <text class="hc" x="450" y="108">ValueState</text>
+  <text class="c" x="450" y="128">e7 = đã thấy</text>
+  <text class="sc" x="450" y="148">TTL 1 giờ (processing time)</text>
+
+  <!-- Window / aggregate -->
+  <rect class="box" x="600" y="70" width="140" height="64" rx="8"/>
+  <text class="hc" x="670" y="97">Window</text>
+  <text class="sc" x="670" y="116">aggregate</text>
+
+  <!-- Side output -->
+  <rect class="bad" x="350" y="228" width="200" height="56" rx="8"/>
+  <text class="hc" x="450" y="252">Bỏ hoặc side output</text>
+  <text class="sc" x="450" y="270">e7 lúc 12:00:05</text>
+
+  <!-- Sink upsert -->
+  <rect class="ext" x="600" y="228" width="140" height="56" rx="8"/>
+  <text class="hc" x="670" y="252">Sink upsert</text>
+  <text class="sc" x="670" y="270">ghi đè theo id</text>
+
+  <!-- Arrows -->
+  <path class="ln" d="M150,102 L188,102" marker-end="url(#a)"/>
+  <path class="ln" d="M310,102 L348,102" marker-end="url(#a)"/>
+  <path class="ln grn" d="M550,102 L598,102" marker-end="url(#ag)"/>
+  <path class="ln red dash" d="M450,184 L450,226" marker-end="url(#ar)"/>
+  <path class="ln" d="M670,134 L670,226" marker-end="url(#a)"/>
+  <path class="ln dash" d="M550,170 C585,175 590,205 615,226" marker-end="url(#a)"/>
+  <text class="lt" x="565" y="196" text-anchor="end">e7 lúc 14:00</text>
+
+  <!-- Step numbers -->
+  <circle class="n" cx="20" cy="70" r="9"/><text class="nt" x="20" y="74">1</text>
+  <circle class="n" cx="190" cy="70" r="9"/><text class="nt" x="190" y="74">2</text>
+  <circle class="n" cx="366" cy="84" r="9"/><text class="nt" x="366" y="88">3</text>
+  <circle class="n" cx="574" cy="88" r="9"/><text class="nt" x="574" y="92">4</text>
+  <circle class="nb" cx="462" cy="205" r="9"/><text class="nt" x="462" y="209">5</text>
+  <circle class="n" cx="534" cy="168" r="9"/><text class="nt" x="534" y="172">6</text>
+
+  <!-- Legend -->
+  <line x1="20" y1="306" x2="740" y2="306" stroke="#e2e8f0"/>
+  <circle class="n" cx="30" cy="328" r="8"/><text class="nt" x="30" y="332">1</text>
+  <text class="lg" x="46" y="332">Producer gắn id một lần; gửi lại vẫn giữ nguyên e7.</text>
+  <circle class="n" cx="30" cy="352" r="8"/><text class="nt" x="30" y="356">2</text>
+  <text class="lg" x="46" y="356">keyBy theo id: mọi bản của e7 về chung một task và chung một state.</text>
+  <circle class="n" cx="30" cy="376" r="8"/><text class="nt" x="30" y="380">3</text>
+  <text class="lg" x="46" y="380">Operator tra cờ của e7 trong ValueState.</text>
+  <circle class="n" cx="30" cy="400" r="8"/><text class="nt" x="30" y="404">4</text>
+  <text class="lg" x="46" y="404">Lần đầu (12:00:00): ghi cờ, TTL bắt đầu tính, event đi xuống window.</text>
+  <circle class="nb" cx="30" cy="424" r="8"/><text class="nt" x="30" y="428">5</text>
+  <text class="lg" x="46" y="428">Bản retry (12:00:05): cờ đã có nên bị bỏ hoặc vào side output.</text>
+  <circle class="n" cx="30" cy="448" r="8"/><text class="nt" x="30" y="452">6</text>
+  <text class="lg" x="46" y="452">Hết TTL (13:00) thì e7 bị xoá; bản replay lúc 14:00 đi qua, sink upsert theo id chặn nó.</text>
+</svg>

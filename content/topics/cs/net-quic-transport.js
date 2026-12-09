@@ -33,10 +33,6 @@ BK.topic({
         why: "RFC 9000 ghi rõ chỉ client migrate được trong phiên bản này (https://www.rfc-editor.org/rfc/rfc9000.html#section-1). Không được migrate trước khi handshake được xác nhận (https://www.rfc-editor.org/rfc/rfc9000.html#section-9).",
       },
       {
-        cells: ["Path validation", "Gửi `PATH_CHALLENGE` 8 byte ngẫu nhiên, chờ `PATH_RESPONSE` trả đúng.", "Chặn kẻ giả source IP kéo traffic tới nạn nhân."],
-        why: "Frame `PATH_CHALLENGE` mang 64 bit dữ liệu (https://www.rfc-editor.org/rfc/rfc9000.html#section-19.17). Path validation kiểm gói gửi trên đường đó tới được peer, để gói từ peer đang migrate không mang source giả (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.2).",
-      },
-      {
         cells: ["0-RTT", "Client dùng session ticket cũ để gửi dữ liệu ngay trong gói đầu.", "Tiết kiệm một RTT nhưng request có thể chạy hai lần."],
         why: "Client cần session ticket của lần kết nối trước (https://www.rfc-editor.org/rfc/rfc9001.html#section-4.6). Server từ chối 0-RTT bằng cách gửi EncryptedExtensions không có extension `early_data` (https://www.rfc-editor.org/rfc/rfc9001.html#section-4.6.2).",
       },
@@ -61,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Thử thách đường mới** — server gửi `PATH_CHALLENGE`, client trả `PATH_RESPONSE` cùng 8 byte.",
-          why: "Trước khi kiểm xong, server bị giới hạn chỉ gửi gấp ba số byte nhận từ địa chỉ đó (https://www.rfc-editor.org/rfc/rfc9000.html#section-8). Xem UDP & Datagram cho cùng giới hạn lúc handshake.",
+          why: "Frame mang 64 bit ngẫu nhiên (https://www.rfc-editor.org/rfc/rfc9000.html#section-19.17). Client trả đúng 8 byte đó chứng tỏ nó thật sự nhận được gói ở địa chỉ mới, nên kẻ giả source IP không thể kéo traffic tới nạn nhân (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.2). Trước khi kiểm xong, server chỉ được gửi tối đa gấp ba số byte đã nhận từ địa chỉ đó (https://www.rfc-editor.org/rfc/rfc9000.html#section-8).",
         },
         {
           t: "**Reset congestion control** — xác nhận xong, đặt lại congestion controller và RTT estimator cho đường mới.",
@@ -95,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Tắt 0-RTT** là cách phòng replay hiệu quả nhất.",
-          why: "Đây là câu nguyên văn của RFC 9001 §9.2 (https://www.rfc-editor.org/rfc/rfc9001.html#section-9.2). Server nhận 0-RTT còn tốn xử lý và tính toán hơn kết nối thường.",
+          why: "Không có 0-RTT thì không có gì để phát lại. RFC 9001 §9.2 khuyên đúng như vậy, và thêm rằng server nhận 0-RTT tốn xử lý và tính toán hơn kết nối thường (https://www.rfc-editor.org/rfc/rfc9001.html#section-9.2).",
         },
         {
           t: "**Server HTTP có ba cách**: từ chối early data ở tầng TLS, hoãn xử lý tới khi handshake xong, hoặc trả **425 Too Early**.",
@@ -167,7 +163,6 @@ BK.topic({
       t: "Bật 0-RTT ở edge thì nói rõ: chỉ cho `GET` idempotent, endpoint ghi dữ liệu trả 425 hoặc đợi handshake xong.",
       why: "Kẻ tấn công có thể chép early data sang instance server khác, và client tự retry làm request chạy hai lần (https://www.rfc-editor.org/rfc/rfc8470#section-4).",
     },
-    "Hỏi về HTTP/3 sau load balancer thì nhắc LB phải route theo connection ID, nếu không migration vô nghĩa.",
   ],
   cards: [
     ["Vì sao QUIC sống được khi client đổi từ Wi-Fi sang 4G?", "Kết nối nhận diện bằng connection ID, không bằng 4-tuple. Server kiểm đường mới bằng `PATH_CHALLENGE` rồi reset congestion control."],

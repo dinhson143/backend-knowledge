@@ -248,7 +248,6 @@ BK.topic({
       title: "Lỗi hay gặp",
       points: [
         { t: "**State thiếu thông tin**: bài giới hạn số giao dịch mà state chỉ có `i`.", why: "Hỏi: \"để quyết định từ đây, tôi cần biết gì?\" Mọi thứ đó phải nằm trong state." },
-        "**Sai chiều duyệt knapsack**: 0/1 duyệt giảm, unbounded duyệt tăng; đảo lại là đổi bài mà không báo lỗi.",
         "**`@cache` trên hàm nhận list**: list không hashable, ném `TypeError`; truyền chỉ số `i` hoặc đổi sang tuple.",
         "**Lấy `dp[-1]` khi đáp án là max toàn bảng** (LIS): state \"kết thúc tại `i`\" không chứa đáp án ở ô cuối.",
         "**Trả thẳng `float('inf')`**: ô không đạt được phải đổi sang giá trị đề yêu cầu, thường là `-1`.",

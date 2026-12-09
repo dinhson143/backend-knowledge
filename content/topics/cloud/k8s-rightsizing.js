@@ -75,7 +75,7 @@ BK.topic({
       points: [
         {
           t: "**CPU limit là quota**: `cpu.max` cho dùng tối đa `$MAX` micro giây trong mỗi `$PERIOD`, mặc định 100 ms.",
-          why: "Mặc định của `cpu.max` là `max 100000`: không giới hạn, chu kỳ 100 ms (https://docs.kernel.org/admin-guide/cgroup-v2.html). Vượt limit trong một chu kỳ thì kernel bắt cgroup chờ rồi mới cho chạy tiếp (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Limit `500m` tương ứng 50 ms CPU trong mỗi 100 ms, tính gộp mọi thread.",
+          why: "Mặc định của `cpu.max` là `max 100000`: không giới hạn, chu kỳ 100 ms (https://docs.kernel.org/admin-guide/cgroup-v2.html); cgroup nói chung ở bài Container là gì?. Dùng hết quota trước khi chu kỳ kết thúc thì kernel bắt cgroup chờ sang chu kỳ sau mới chạy tiếp; đó là throttling (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Limit `500m` tương ứng 50 ms CPU trong mỗi 100 ms, tính gộp mọi thread.",
         },
         {
           t: "**Nhiều thread dễ bị throttle**: dù CPU trung bình thấp, các thread đốt hết quota ở đầu chu kỳ rồi cùng chờ.",
@@ -177,9 +177,6 @@ BK.topic({
     {
       t: "Hỏi latency tăng mà CPU thấp: nhắc CPU throttling, tỉ lệ chu kỳ bị throttle, rồi bàn bỏ CPU limit hay tăng limit.",
       why: "Ứng viên thường nhìn CPU trung bình rồi kết luận không thiếu CPU. Nêu được quota theo chu kỳ 100 ms cho thấy đã từng debug trên production.",
-    },
-    {
-      t: "Nói rightsizing: đo trước, request theo usage, memory limit theo đỉnh, runtime theo limit, VPA `Off` để gợi ý.",
     },
   ],
   cards: [

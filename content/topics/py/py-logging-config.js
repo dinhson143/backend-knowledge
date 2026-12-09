@@ -46,14 +46,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Effective level** — logger không đặt level thì dùng level của tổ tiên gần nhất có đặt.",
-      why: "Logger chưa đặt level có `level` bằng 0 (`NOTSET`, xem output `0 20` bên dưới); `getEffectiveLevel()` tra lên cây tới logger có level rõ ràng, root luôn có level, mặc định `WARNING` (https://docs.python.org/3/howto/logging.html).",
-    },
-    {
-      t: "**Hai cửa lọc theo level** — logger lọc trước khi chuyển record cho handler, rồi từng handler lọc lại theo level của nó.",
-      why: "Một handler file ghi DEBUG và một handler console chỉ ghi WARNING có thể dùng chung một logger (https://docs.python.org/3/howto/logging.html). Logger chặn ở INFO thì handler DEBUG cũng không nhận được record DEBUG.",
-    },
-    {
       t: "**Thư viện chỉ gắn `NullHandler`** — không gắn handler khác, không log vào root logger.",
       why: "Handler là quyền của ứng dụng dùng thư viện (https://docs.python.org/3/howto/logging.html). `NullHandler` chặn handler `lastResort` in ra stderr khi ứng dụng chưa cấu hình logging.",
     },
@@ -78,7 +70,7 @@ BK.topic({
       points: [
         {
           t: "**Logger phát ra kiểm level** — `app.db` không đặt level nên dùng level hiệu lực của `app`; INFO qua thì tạo `LogRecord`.",
-          why: "Level hiệu lực quyết định record có được chuyển cho handler hay không (https://docs.python.org/3/howto/logging.html). Đây là cửa lọc level duy nhất ở phía logger.",
+          why: "Logger chưa đặt level có `level` bằng 0 (`NOTSET`); `getEffectiveLevel()` tra lên cây tới logger có level rõ ràng, root luôn có level, mặc định `WARNING` (https://docs.python.org/3/howto/logging.html). Đây là cửa lọc level duy nhất ở phía logger.",
         },
         {
           t: "**Đi lên logger cha** — `app.db` không có handler nên record chuyển lên `app`.",
@@ -86,7 +78,7 @@ BK.topic({
         },
         {
           t: "**Handler của `app` in lần một** — handler lọc theo level riêng của nó rồi ghi ra stdout.",
-          why: "Logger và handler là hai cửa lọc khác nhau: handler console có thể chỉ nhận WARNING dù logger cho qua INFO (https://docs.python.org/3/howto/logging.html).",
+          why: "Logger và handler là hai cửa lọc khác nhau: handler console có thể chỉ nhận WARNING dù logger cho qua INFO (https://docs.python.org/3/howto/logging.html). Ngược lại logger chặn ở INFO thì handler DEBUG cũng không nhận được record DEBUG.",
         },
         {
           t: "**`propagate` vẫn `True` nên lên root** — root đặt WARNING vẫn không chặn, handler của root in lần hai.",

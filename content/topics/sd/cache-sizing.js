@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Chia ra shard rồi thêm replica** — số shard bằng working set chia `maxmemory` một node; replica không tăng số key giữ được.",
-          why: "Replica chứa cùng dữ liệu với primary nên chỉ tăng sức đọc và chịu lỗi, và nhân tổng RAM phải trả. Mỗi shard còn phải gánh phần QPS của nó: key nóng dồn vào một shard thì thêm shard không giúp, xem Caching.",
+          why: "Replica chứa cùng dữ liệu với primary nên chỉ tăng sức đọc và chịu lỗi, và nhân tổng RAM phải trả. Mỗi shard còn phải gánh phần QPS của nó: key nóng dồn vào một shard thì thêm shard không giúp, xem Hot Key & Data Skew.",
         },
       ],
     },
@@ -110,7 +110,6 @@ BK.topic({
   ],
   tips: [
     "Nói theo thứ tự: working set bao nhiêu GB, hit ratio mục tiêu, QPS còn xuống DB, số node sau khi chừa RAM.",
-    "Hỏi có đáng thêm RAM không thì trả lời bằng miss ratio: 99% lên 99,9% giảm tải DB 10 lần.",
   ],
   cards: [
     [

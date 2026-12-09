@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Leader đề xuất, follower đồng ý** — ghi chỉ có hiệu lực khi đi qua giao thức atomic messaging.",
-          why: "Lớp messaging nguyên tử nên các bản sao local không bao giờ lệch nhau. Còn đa số server sống thì dịch vụ còn chạy; mất đa số thì không ghi được.",
+          why: "Nhờ lớp messaging nguyên tử, các bản sao local không bao giờ lệch nhau: ZooKeeper bảo đảm cập nhật nguyên tử, theo đúng thứ tự client gửi, và mọi server cho cùng một cái nhìn. Còn đa số server sống thì dịch vụ còn chạy; mất đa số thì không ghi được.",
         },
         {
           t: "**Đọc danh sách con** — `getChildren /lock` trả từ bản sao local của server đang nối.",
@@ -71,10 +71,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "**ZooKeeper bảo đảm** thứ tự cập nhật của client, tính nguyên tử và cùng một cái nhìn trên mọi server.",
-      why: "Dữ liệu đã áp dụng được giữ tới khi bị ghi đè. Dịch vụ còn sống khi đa số server còn sống, vì dữ liệu được nhân bản trên một ensemble.",
-    },
     {
       t: "**Leader election bằng ZooKeeper** làm cùng cách với lock: znode tuần tự, ai nhỏ nhất là leader, các node khác watch node đứng ngay trước.",
       why: "Leader chết thì ephemeral node biến mất, và client kế tiếp tự phát hiện qua watch.",

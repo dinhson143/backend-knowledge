@@ -49,6 +49,24 @@ BK.topic({
       ],
     },
     {
+      title: "Exactly-once: lưu batch id cùng state",
+      intro: "Ack sau khi ghi chỉ cho at-least-once: message có thể được xử lý lại. Muốn mỗi lô có tác dụng đúng một lần, lưu id lô cùng kết quả.",
+      points: [
+        {
+          t: "**Ghi kết quả và batch id trong một transaction**; lần chạy lại thấy id đã có thì bỏ qua.",
+          why: "Consumer chết sau khi ghi nhưng trước khi ack thì broker giao lại đúng lô đó, và id đã lưu cho biết lô đã được áp dụng. Chết trước khi commit thì cả kết quả lẫn id đều chưa có, lần sau ghi bình thường. Kafka gọi cách này là lưu offset ngoài Kafka: tắt `enable.auto.commit`, lưu offset cùng kết quả trong một transaction, khởi động lại thì `seek()` tới offset đã lưu (https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html).",
+        },
+        {
+          t: "**Lô phát lại phải giống hệt**: cùng id thì cùng tập message, và lô trước xong mới sang lô sau.",
+          why: "Id chỉ chứng minh lô đã áp dụng khi nội dung lô không đổi giữa các lần chạy; nguồn như Kafka làm được vì lô được xác định bằng dải offset của từng partition. Lô chạy tuần tự nên chỉ cần lưu id mới nhất, không phải id của mọi message. Spark Structured Streaming đưa `batchId` cho mỗi micro-batch trong `foreachBatch`; mặc định chỉ at-least-once, dùng `batchId` để khử trùng thì được exactly-once (https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html).",
+        },
+        {
+          t: "**State chia theo key thì lưu batch id cho từng key**, để lô hỏng giữa chừng chỉ cập nhật phần key còn thiếu.",
+          why: "Ví dụ đếm số lần xuất hiện của từng từ trên nhiều máy: một máy chết khi mới một phần key được ghi. Lúc phát lại, key đã mang batch id hiện tại được bỏ qua, key còn lại được cộng như thường. Thao tác vốn idempotent, như upsert theo khoá hay gộp danh sách top-k, thì không cần lưu id.",
+        },
+      ],
+    },
+    {
       title: "Ba nút chỉnh cỡ lô",
       table: {
         head: ["Nút", "Tăng lên thì", "Bị chặn bởi"],
