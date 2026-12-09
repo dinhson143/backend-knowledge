@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/outbound-api-quota-shared-bucket.svg",
-      caption: "Mười worker cùng một API key xin token ở Redis dùng chung trước khi gọi provider; một 429 đặt `paused_until` để cả fleet dừng, khớp sáu bước của mục bucket dùng chung.",
+      caption: "Mười worker cùng một API key xin token ở Redis dùng chung trước khi gọi provider; một 429 đặt `paused_until` để cả fleet dừng.",
       source: "https://www.rfc-editor.org/rfc/rfc6585#section-4",
     },
   ],

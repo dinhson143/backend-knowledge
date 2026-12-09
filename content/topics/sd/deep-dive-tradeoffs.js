@@ -38,7 +38,7 @@ BK.topic({
         },
         {
           t: "**Dừng và mời interviewer hỏi** — tóm một câu rồi hỏi họ muốn đào tiếp chỗ nào.",
-          why: "Lỗi hay gặp là nói lấn interviewer; họ có thể đang tìm tín hiệu cụ thể và việc nói lấn bị trừ điểm giao tiếp (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery).",
+          why: "Lỗi hay gặp là nói lấn interviewer; họ có thể đang tìm tín hiệu cụ thể, và nói lấn bị trừ điểm giao tiếp (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery).",
         },
       ],
     },

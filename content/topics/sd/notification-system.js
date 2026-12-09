@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/notification-system-pipeline.svg",
-      caption: "Một thông báo đi qua dedup, tuỳ chọn và template, vào queue riêng theo kênh và mức ưu tiên rồi tới worker gọi nhà cung cấp; số trên hình khớp sáu bước đường đi.",
+      caption: "Một thông báo đi qua dedup, tuỳ chọn và template, vào queue riêng theo kênh và mức ưu tiên rồi tới worker gọi nhà cung cấp.",
       source: "https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan",
     },
   ],
@@ -77,7 +77,7 @@ BK.topic({
     },
     {
       t: "**Mỗi tin có TTL**, hết hạn thì bỏ.",
-      why: "FCM giữ tin cho thiết bị offline tối đa 28 ngày, mặc định bốn tuần; TTL 0 nghĩa là không lưu, gửi một lần. Nguồn: https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan",
+      why: "FCM giữ tin cho thiết bị offline tối đa 28 ngày, mặc định bốn tuần; TTL 0 nghĩa là không lưu, gửi một lần (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan).",
     },
     {
       t: "**Giới hạn tốc độ theo người nhận** để không spam.",
@@ -87,7 +87,7 @@ BK.topic({
       t: "**Priority của nhà cung cấp** chỉ dùng cho tin cần ngay.",
       why: "APNs có `apns-priority` 10 (gửi ngay, mặc định), 5 (theo mức pin của thiết bị) và 1 (không đánh thức máy); Apple yêu cầu tin nền dùng 5. Tin nền không được đảm bảo giao và bị throttle khi quá nhiều; Apple khuyên không quá hai, ba tin mỗi giờ (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
     },
-    { t: "Lưu trạng thái từng tin để trả lời \"vì sao tôi không nhận được\".", why: "Các trạng thái: queued, sent, delivered, failed. `delivered` chỉ có khi nhà cung cấp báo về." },
+    { t: "**Lưu trạng thái từng tin** để trả lời \"vì sao tôi không nhận được\".", why: "Các trạng thái: queued, sent, delivered, failed. `delivered` chỉ có khi nhà cung cấp báo về." },
   ],
   tips: [
     "Mở đầu bằng tách ba việc: nhận và quyết định có gửi không, xếp hàng, gọi nhà cung cấp.",

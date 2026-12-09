@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-profiling-pstats-tools.svg",
-      caption: "cumtime tìm nhánh tốn, tottime tìm hàm tự tốn: phép in trên list nằm trong tottime của dedupe; bên phải là công cụ theo câu hỏi.",
+      caption: "`cumtime` tìm nhánh tốn, `tottime` tìm hàm tự tốn: phép `in` trên list nằm trong `tottime` của `dedupe`; bên phải là công cụ theo câu hỏi.",
       source: "https://docs.python.org/3/library/profile.html",
     },
   ],

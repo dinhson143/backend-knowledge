@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-design-doc-lifecycle.svg",
-      caption: "Vòng đời design doc từ lúc quyết định có cần viết tới lúc đọc lại sau một hai năm, và các trạng thái của một ADR: proposed, accepted, rồi deprecated hoặc superseded.",
+      caption: "Vòng đời design doc từ lúc quyết định có cần viết tới lúc đọc lại, và các trạng thái ADR: proposed, accepted, rồi deprecated hoặc superseded.",
       source: "https://www.industrialempathy.com/posts/design-docs-at-google/",
     },
   ],
@@ -42,18 +42,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Khi nào viết**: lời giải còn mơ hồ do vấn đề phức tạp hoặc có nhiều hướng.",
-      why: "Nếu doc chỉ là hướng dẫn cài đặt, không có trade-off hay phương án thay thế thì viết code luôn. Prototype chạy được cũng là một lập luận mạnh cho thiết kế (https://www.industrialempathy.com/posts/design-docs-at-google/).",
-    },
-    {
-      t: "**Độ dài theo dự án**: dự án lớn khoảng 10–20 trang, thay đổi nhỏ dùng mini doc 1–3 trang.",
-      why: "Bài viết coi khoảng 10–20 trang là vừa cho dự án lớn. Luật đầu tiên là viết theo hình thức hợp nhất với dự án, các mục chuẩn chỉ là gợi ý (https://www.industrialempathy.com/posts/design-docs-at-google/).",
-    },
-    {
-      t: "**Review sớm** với người cộng tác gần, rồi mới tới reviewer rộng hơn.",
-      why: "Hệ thống chưa ship mà design đổi thì cập nhật doc; một hai năm sau đọc lại để xem mình đoán đúng hay sai (https://www.industrialempathy.com/posts/design-docs-at-google/).",
-    },
-    {
       t: "**ADR** gồm tiêu đề, context, decision, status, consequences; mỗi bản một đến hai trang.",
       why: "Michael Nygard đề xuất đặt ADR trong repo cùng code (`doc/arch/adr-NNN.md`). Context nêu các lực đang giằng co, decision viết dạng \"We will...\", status là proposed, accepted, deprecated hoặc superseded. Consequences ghi cả mặt tốt, xấu và trung tính (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
     },
@@ -77,7 +65,7 @@ BK.topic({
         },
         {
           t: "**Viết theo cỡ dự án** — mini doc 1–3 trang cho thay đổi nhỏ, 10–20 trang cho dự án lớn.",
-          why: "Các mục chuẩn chỉ là gợi ý; phần đáng viết nhất là goals, non-goals và alternatives vì chúng cho thấy trade-off đã được cân nhắc. Thiếu non-goals thì tranh cãi phạm vi kéo dài sang lúc code (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          why: "Luật đầu tiên là viết theo hình thức hợp với dự án; các mục chuẩn chỉ là gợi ý. Phần đáng viết nhất là goals, non-goals và alternatives vì chúng cho thấy trade-off đã được cân nhắc. Thiếu non-goals thì tranh cãi phạm vi kéo dài sang lúc code (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Review sớm với người cộng tác gần**, nêu rõ điều chưa chắc.",
@@ -89,7 +77,7 @@ BK.topic({
         },
         {
           t: "**Giữ doc sống**: design đổi khi chưa ship thì cập nhật, một hai năm sau đọc lại.",
-          why: "Doc lệch với hệ thống thật thì người sau đọc sẽ hiểu sai; đọc lại sau một hai năm cho biết mình đoán đúng hay sai. Quyết định đã chốt thì ghi thành ADR, và ADR bị thay chỉ đánh dấu superseded chứ không xoá (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
+          why: "Doc lệch với hệ thống thật thì người sau đọc sẽ hiểu sai; đọc lại sau một hai năm cho biết mình đoán đúng hay sai. Quyết định đã chốt thì ghi thành ADR (https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).",
         },
       ],
     },

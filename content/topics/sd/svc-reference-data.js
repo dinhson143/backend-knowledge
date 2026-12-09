@@ -53,23 +53,23 @@ BK.topic({
       points: [
         {
           t: "**Chủ ghi giá trị mới** vào bảng của mình và tăng version.",
-          why: "Chỉ chủ được ghi nên chỉ một chỗ phải cập nhật. Mười service tự nhập bảng riêng thì các bản lệch nhau dần (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
+          why: "Chỉ chủ được ghi nên chỉ một chỗ phải cập nhật (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
         },
         {
           t: "**Chủ phát event** mang đủ giá trị mới và version.",
-          why: "Event mang đủ giá trị thì consumer không phải gọi ngược lại chủ. Azure khuyên service phát event khi model công khai của nó đổi (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
+          why: "Event mang đủ giá trị thì consumer không phải gọi ngược lại chủ. Azure khuyên service phát event khi model công khai của nó đổi và publish schema cho event (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations).",
         },
         {
           t: "**Service khác cập nhật bản sao chỉ đọc**, bỏ event có version cũ hơn bản đang giữ.",
-          why: "Event có thể đến muộn hoặc lệch thứ tự; so version giữ bản sao không bị lùi về giá trị cũ.",
+          why: "Event có thể đến muộn hoặc lệch thứ tự; so version giữ bản sao không bị lùi về giá trị cũ. Xem Event-Driven Architecture.",
         },
         {
-          t: "**Service mới nạp toàn bộ** qua API của chủ, rồi mới theo dõi event.",
-          why: "Chỉ có event thì service mới không có lịch sử để dựng bản sao. Seed cache lớn cùng lúc dồn tải đột ngột lên nguồn (https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching).",
+          t: "**Service mới nạp toàn bộ** qua API của chủ, rồi mới theo dõi event; bản sao hỏng cũng nạp lại theo lối này.",
+          why: "Chỉ có event thì service mới không có lịch sử để dựng bản sao. Azure gọi việc nạp trước cache lúc khởi động là seeding, nhưng cảnh báo seed cache lớn dồn tải đột ngột lên nguồn (https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching).",
         },
         {
           t: "**Bản sao trễ gặp mã chưa biết** thì xử lý theo nghiệp vụ, không từ chối ngay.",
-          why: "Bản sao chỉ eventually consistent với chủ, nên luôn có khoảng chủ đã thêm mã mà bản sao chưa thấy. Gọi chủ khi gặp mã lạ là một cách; chọn cách nào là quyết định nghiệp vụ.",
+          why: "Bản sao chỉ eventually consistent với chủ, nên luôn có khoảng chủ đã thêm mã mà bản sao chưa thấy (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Gọi chủ khi gặp mã lạ là một cách (suy luận); chọn cách nào là quyết định nghiệp vụ.",
         },
       ],
     },
@@ -79,14 +79,6 @@ BK.topic({
         {
           t: "**Không xoá, không dùng lại mã** — đánh dấu ngừng dùng thay vì xoá.",
           why: "Service khác đã lưu mã đó làm khoá tham chiếu, nên xoá hay đổi nghĩa mã làm dữ liệu cũ trỏ sai; đây là suy luận. Xem Database per Service & Data Ownership, phần khoá ngoại.",
-        },
-        {
-          t: "**Phát event khi đổi**, mang đủ giá trị mới và version.",
-          why: "Azure khuyên service phát event khi model công khai của nó đổi và publish schema cho event (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Version giúp consumer bỏ event đến muộn; xem Event-Driven Architecture.",
-        },
-        {
-          t: "**Có lối nạp toàn bộ** cho service mới hoặc khi bản sao hỏng.",
-          why: "Azure gọi việc nạp trước cache lúc khởi động là seeding, nhưng cảnh báo seed cache lớn dồn tải đột ngột lên nguồn (https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching). Chỉ event thì service mới không có lịch sử để dựng bản sao.",
         },
         {
           t: "**Giá trị đổi theo ngày** (thuế suất, tỷ giá) thì lưu kèm ngày hiệu lực.",
@@ -104,10 +96,6 @@ BK.topic({
         {
           t: "**Đóng gói dữ liệu còn hay đổi** vào shared library — đổi một giá trị phải build lại mọi service.",
           why: "Thư viện chạy trong process nên bản sửa chỉ có hiệu lực khi từng service build lại. Chỉ đóng gói khi dữ liệu gần như không đổi; xem Shared Library hay Service riêng?.",
-        },
-        {
-          t: "**Không xử lý mã chưa biết** — bản sao trễ nên từ chối mã chủ vừa thêm.",
-          why: "Bản sao chỉ eventually consistent với chủ (https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations). Cách xử lý như gọi chủ khi gặp mã lạ là suy luận, chọn theo nghiệp vụ.",
         },
         {
           t: "**Cache riêng mỗi instance lệch nhau** — cùng câu hỏi, hai instance trả hai kết quả.",

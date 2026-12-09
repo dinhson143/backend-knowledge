@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-cli-scripts-entry-point.svg",
-      caption: "Lệnh từ [project.scripts] là wrapper gọi sys.exit(main()); parse_args sai cú pháp thoát mã 2, handler trả mã thoát.",
+      caption: "Lệnh từ `[project.scripts]` là wrapper gọi `sys.exit(main())`; `parse_args` gặp sai cú pháp thì thoát mã 2, còn handler trả mã thoát.",
       source: "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#creating-executable-scripts",
     },
   ],

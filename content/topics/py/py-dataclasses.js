@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-dataclasses-validate-boundary.svg",
-      caption: "Pydantic parse và ép kiểu ở biên API, chặn qty \"abc\" bằng ValidationError, rồi dữ liệu sạch mới thành dataclass cho logic bên trong.",
+      caption: "Pydantic parse và ép kiểu ở biên API, chặn `qty` là `\"abc\"` bằng `ValidationError`, rồi dữ liệu sạch mới thành dataclass cho logic bên trong.",
       source: "https://docs.pydantic.dev/latest/concepts/models/",
     },
   ],
@@ -38,8 +38,8 @@ BK.topic({
       why: "Từ 3.11 dataclass chặn mọi default không hashable, coi đó là dấu hiệu mutable (https://docs.python.org/3/library/dataclasses.html).",
     },
     {
-      t: "**`frozen=True` chỉ nông** — gán field ném `FrozenInstanceError`, nhưng list bên trong vẫn `append` được. Bất biến thật thì dùng `tuple`, `frozenset`.",
-      why: "`frozen=True` sinh `__setattr__` và `__delattr__` ném lỗi, nên chỉ chặn việc gán lại field của chính object. Object mà field trỏ tới (list, dict) vẫn mutable, và hash của instance frozen lấy từ field nên chứa list sẽ `TypeError` khi `hash()` (https://docs.python.org/3/library/dataclasses.html).",
+      t: "**`frozen=True` chỉ nông** — gán field ném `FrozenInstanceError`, nhưng list bên trong vẫn `append` được.",
+      why: "Bất biến thật thì dùng `tuple`, `frozenset`. `frozen=True` sinh `__setattr__` và `__delattr__` ném lỗi, nên chỉ chặn việc gán lại field của chính object. Object mà field trỏ tới (list, dict) vẫn mutable, và hash của instance frozen lấy từ field nên chứa list sẽ `TypeError` khi `hash()` (https://docs.python.org/3/library/dataclasses.html).",
     },
     {
       t: "**Hash** — mặc định `eq=True` nên `__hash__` bị đặt `None`, không bỏ vào `set` được. `frozen=True` thì có hash.",

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/metastable-failures-states.svg",
-      caption: "Ví dụ DB 300 QPS có retry sau 1 giây: từ stable sang vulnerable, một trigger 10 giây đẩy tải lên 560 QPS và vòng retry giữ hệ ở metastable; khớp năm pha vòng đời sự cố.",
+      caption: "Ví dụ DB 300 QPS có retry sau 1 giây: từ stable sang vulnerable, một trigger 10 giây đẩy tải lên 560 QPS và vòng retry giữ hệ ở metastable.",
       source: "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf",
     },
   ],

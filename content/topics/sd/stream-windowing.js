@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/stream-windowing-lifecycle.svg",
-      caption: "Window một phút theo event time với lateness 30 giây: tạo, cộng dồn, phát khi watermark qua cuối window, phát lại với phần tử muộn, rồi dọn state; khớp năm bước vòng đời window.",
+      caption: "Window một phút theo event time với lateness 30 giây: tạo, cộng dồn, phát khi watermark qua cuối window, phát lại với phần tử muộn, rồi dọn state.",
       source: "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/",
     },
   ],

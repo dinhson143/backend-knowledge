@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-binary-data-packet.svg",
-      caption: "Gói gồm header `!HBBI` 8 byte (magic, version, flags, độ dài) và payload 9 byte; bên nhận đọc lặp bằng `recv_into` tới đủ header, unpack ra độ dài, đọc đúng chừng đó byte rồi mới decode.",
+      caption: "Gói gồm header `!HBBI` 8 byte và payload 9 byte; bên nhận đọc lặp bằng `recv_into` tới đủ header, lấy độ dài, đọc đủ payload rồi mới decode.",
       source: "https://docs.python.org/3/library/struct.html",
     },
   ],
@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**Đọc đúng `n` byte payload** bằng cùng vòng lặp.",
-          why: "TCP không giữ ranh giới message, nên độ dài trong header là cách duy nhất biết gói kết thúc ở đâu. `recv` trả 0 byte nghĩa là bên kia đã đóng, nên vòng lặp ném lỗi thay vì chờ mãi (https://docs.python.org/3/howto/sockets.html).",
+          why: "Độ dài trong header là cách duy nhất biết gói kết thúc ở đâu. `recv` trả 0 byte nghĩa là bên kia đã đóng, nên vòng lặp ném lỗi thay vì chờ mãi (https://docs.python.org/3/howto/sockets.html).",
         },
         {
           t: "**Decode khi đã đủ payload**.",

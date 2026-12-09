@@ -6,7 +6,7 @@ BK.topic({
   goal: "Chọn pipe, Unix socket hay shared memory cho hai process",
   needs: ["thr-thread-vs-process"],
   tldr: {
-    t: "**IPC** (giao tiếp giữa các process): process không chung bộ nhớ. Pipe cho luồng byte một chiều, Unix socket cho client-server cùng máy, **shared memory** nhanh nhất, tự đồng bộ.",
+    t: "**IPC** (giao tiếp giữa các process): process không chung bộ nhớ. Pipe cho luồng byte một chiều, Unix socket cho client-server cùng máy, **shared memory** nhanh nhất nhưng phải tự đồng bộ.",
     why: "Pipe và socket chép dữ liệu qua kernel. Shared memory map cùng một vùng nhớ vào nhiều process, nên phải tự lock, thường bằng semaphore (https://man7.org/linux/man-pages/man7/shm_overview.7.html).",
   },
   story: {
@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/os-ipc-copy-vs-shared.svg",
-      caption: "Pipe và socket chép dữ liệu vào rồi ra khỏi buffer của kernel, còn shared memory map cùng một đối tượng /dev/shm vào cả hai process nên không chép nhưng phải tự lock và tự dọn.",
+      caption: "Pipe và socket chép dữ liệu qua buffer của kernel, còn shared memory map cùng một đối tượng /dev/shm vào hai process nên không chép nhưng phải tự lock, tự dọn.",
       source: "https://man7.org/linux/man-pages/man7/shm_overview.7.html",
     },
   ],
@@ -37,7 +37,7 @@ BK.topic({
         why: "Hỗ trợ `SOCK_STREAM`, `SOCK_DGRAM`, `SOCK_SEQPACKET`; `SCM_RIGHTS` chuyển fd, `SCM_CREDENTIALS` cho biết PID, UID bên kia (https://man7.org/linux/man-pages/man7/unix.7.html).",
       },
       {
-        cells: ["Shared memory", "Hai chiều, nhiều process", "Khối dữ liệu lớn, cần nhanh", "Không chép, tự đồng bộ"],
+        cells: ["Shared memory", "Hai chiều, nhiều process", "Khối dữ liệu lớn, cần nhanh", "Không chép, phải tự đồng bộ"],
         why: "`shm_open` rồi `ftruncate`, `mmap`; Linux đặt đối tượng trong tmpfs `/dev/shm` (https://man7.org/linux/man-pages/man7/shm_overview.7.html).",
       },
     ],

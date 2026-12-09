@@ -6,7 +6,7 @@ BK.topic({
   goal: "Đặt cache đúng chỗ, chọn cách ghi, xử lý hot key và stampede",
   needs: ["core-db", "numbers"],
   tldr: {
-    t: "Cache ở **4 chỗ**: client, CDN, in-process, Redis. Chọn cách ghi và cách xoá. Thuộc **3 sự cố**: hot key, consistency, stampede.",
+    t: "Cache đặt ở **4 chỗ**: client, CDN, in-process, Redis. Chọn cách ghi, cách xoá, và biết xử lý **3 sự cố**: hot key, consistency, stampede.",
     why: "Cache là bản sao có hạn của DB. Bản sao lệch, hết hạn hay bị dồn tải thì DB lãnh hậu quả.",
   },
   story: {

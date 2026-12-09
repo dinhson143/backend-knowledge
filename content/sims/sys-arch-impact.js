@@ -243,7 +243,7 @@ BK.sim({
         micro: {
           touch: ["order", "inv", "dbo", "dbi"],
           score: "bad",
-          text: "Hai DB khác nhau → **không có transaction chung**; phải dùng Saga + compensating action, chấp nhận eventual consistency.",
+          text: "Hai DB khác nhau nên **không có transaction chung**; phải dùng Saga + compensating action, chấp nhận eventual consistency.",
         },
         event: {
           touch: ["order", "inv", "bus"],

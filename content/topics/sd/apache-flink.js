@@ -6,7 +6,7 @@ BK.topic({
   goal: "Giải thích checkpoint, savepoint, watermark và exactly-once của Flink",
   needs: ["kafka"],
   tldr: {
-    t: "**Flink** xử lý luồng có state: state nằm cạnh operator, **checkpoint** chụp state và vị trí đọc nhất quán. Lỗi: khôi phục rồi đọc lại từ vị trí đã ghi.",
+    t: "**Flink** xử lý luồng có state: state nằm cạnh operator, **checkpoint** chụp state và vị trí đọc nhất quán. Khi lỗi, Flink khôi phục state rồi đọc lại từ vị trí đã lưu.",
     why: "Chụp state cùng vị trí input cho phép replay đúng chỗ, nên kết quả trong state không đếm trùng.",
   },
   story: {
@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/apache-flink-checkpoint.svg",
-      caption: "JobManager nhận job, cấp task slot và kích hoạt checkpoint; barrier đi từ source, operator chụp keyed state sang checkpoint storage, sink commit khi checkpoint xong, lỗi thì khôi phục rồi đọc lại từ offset đã lưu.",
+      caption: "Vòng đời một job Flink: JobManager cấp slot và kích hoạt checkpoint, barrier đi từ source, operator chụp state, sink commit, lỗi thì khôi phục từ offset đã lưu.",
       source: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/flink-architecture/",
     },
   ],
@@ -54,11 +54,11 @@ BK.topic({
         },
         {
           t: "**Chèn barrier** — JobManager kích hoạt checkpoint, source chèn barrier vào luồng cùng offset hiện tại.",
-          why: "Barrier đánh dấu điểm chụp và không vượt record, nên mọi record trước barrier thuộc checkpoint này (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
+          why: "Barrier đánh dấu điểm chụp và không vượt record, nên mọi record trước barrier thuộc checkpoint này, record sau thuộc checkpoint sau (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/). Mặc định checkpointing tắt, phải bật.",
         },
         {
           t: "**Chụp state** — operator nhận barrier thì ghi keyed state sang checkpoint storage.",
-          why: "Aligned checkpoint chờ barrier từ mọi input rồi mới chụp. Unaligned cho barrier vượt record đang bay và lưu chúng vào checkpoint, vẫn exactly-once.",
+          why: "Mỗi operator chụp state đúng lúc barrier tới, nên bản chụp khớp một vị trí đọc duy nhất.",
         },
         {
           t: "**Commit đầu ra** — checkpoint xong thì sink commit giao dịch Kafka đang mở.",
@@ -77,10 +77,6 @@ BK.topic({
       why: "Flink chia state theo **key group**, số này bằng max parallelism, và dùng chúng để chia lại state khi đổi parallelism (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
     },
     {
-      t: "**Checkpoint** là ảnh chụp nhất quán của vị trí luồng và state. Flink chèn **barrier** vào luồng đánh dấu điểm chụp; barrier không vượt record.",
-      why: "Barrier chia luồng thành record thuộc checkpoint này và checkpoint sau, nên mỗi operator chụp state khi barrier tới thì bản chụp khớp một vị trí đọc duy nhất. Khi lỗi, Flink đặt lại state và đọc lại từ vị trí đó. Mặc định checkpointing tắt, phải bật.",
-    },
-    {
       t: "**Aligned** checkpoint chờ barrier từ mọi input rồi mới chụp. **Unaligned** cho barrier vượt record đang bay, lưu chúng vào checkpoint, vẫn exactly-once.",
       why: "Unaligned rút ngắn checkpoint khi backpressure nhưng tăng I/O tới state storage, và chỉ bật được ở chế độ exactly-once (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/fault-tolerance/checkpointing/). Bỏ hẳn alignment là chế độ at-least-once: record tới sau barrier vào snapshot rồi bị replay, nên đếm trùng.",
     },
@@ -97,8 +93,8 @@ BK.topic({
       why: "Watermark là giá trị nhỏ nhất trên các input song song, nên input im lặng làm cả luồng đứng.",
     },
     {
-      t: "**Exactly-once ra Kafka** dùng giao dịch Kafka, commit khi checkpoint xong. Consumer cần `isolation.level=read_committed` mới chỉ thấy phần đã commit.",
-      why: "`transaction.timeout.ms` phải lớn hơn thời gian checkpoint tối đa cộng thời gian khởi động lại, nếu không có thể mất dữ liệu (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/).",
+      t: "**Exactly-once ra Kafka** cần consumer đặt `isolation.level=read_committed` và `transaction.timeout.ms` đủ lớn.",
+      why: "Consumer `read_committed` chỉ thấy phần giao dịch đã commit. `transaction.timeout.ms` phải lớn hơn thời gian checkpoint tối đa cộng thời gian khởi động lại, nếu không có thể mất dữ liệu (https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/).",
     },
   ],
   tips: [

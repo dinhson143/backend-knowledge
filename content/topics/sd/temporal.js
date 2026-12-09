@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/temporal-architecture.svg",
-      caption: "Kiến trúc Temporal: Client và Worker của bạn đi qua Frontend; History ghi event theo shard vào Persistence DB; Matching giữ Task Queue; Worker long-poll để kéo task; chỉ activity gọi dịch vụ ngoài.",
+      caption: "Kiến trúc Temporal: Client và Worker đi qua Frontend, History ghi event theo shard vào Persistence DB, Matching giữ Task Queue cho Worker long-poll, chỉ activity gọi dịch vụ ngoài.",
       source: "https://docs.temporal.io/temporal-service/temporal-server",
     },
   ],
@@ -40,15 +40,15 @@ BK.topic({
   },
   points: [
     {
-      t: "**Non-determinism error** xảy ra khi lệnh code phát ra lúc replay không khớp event trong Event History, ví dụ đổi thứ tự timer hoặc activity.",
-      why: "Khi code chạy lại, Temporal so từng lệnh với history; khớp thì execution đi tiếp (https://docs.temporal.io/workflows). Timer là event trong history nên không chờ lại khi replay. Đổi cấu trúc lệnh của execution đang chạy làm history cũ không còn khớp.",
+      t: "**Non-determinism error** — lệnh code phát ra lúc replay không khớp event trong Event History.",
+      why: "Ví dụ: đổi thứ tự timer hoặc activity. Khi code chạy lại, Temporal so từng lệnh với history; khớp thì execution đi tiếp (https://docs.temporal.io/workflows). Timer là event trong history nên không chờ lại khi replay. Đổi cấu trúc lệnh của execution đang chạy làm history cũ không còn khớp.",
     },
     {
-      t: "**Đổi code đang chạy** bằng Worker Versioning (khuyến nghị, gắn worker với phiên bản code) hoặc Patching với `Patched` hoặc `GetVersion`.",
-      why: "Đổi đối số, tuỳ chọn activity hoặc thời lượng timer thường an toàn; đổi cấu trúc lệnh thì không.",
+      t: "**Đổi code đang chạy** bằng Worker Versioning (khuyến nghị) hoặc Patching với `Patched`, `GetVersion`.",
+      why: "Worker Versioning gắn worker với phiên bản code. Đổi đối số, tuỳ chọn activity hoặc thời lượng timer thường an toàn; đổi cấu trúc lệnh thì không.",
     },
     {
-      t: "**Retry của activity**: mặc định initial interval 1 giây, hệ số backoff 2,0, interval tối đa 100 lần initial, số lần thử không giới hạn.",
+      t: "**Retry mặc định của activity** — initial interval 1 giây, hệ số backoff 2,0, interval tối đa 100 lần initial, số lần thử không giới hạn.",
       why: "Lỗi đánh dấu non-retryable không bao giờ được retry, kể cả khi policy cho phép. Chỉ dùng cho lỗi vĩnh viễn như đầu vào sai.",
     },
     {
@@ -56,7 +56,7 @@ BK.topic({
       why: "Không có heartbeat details thì mỗi lần thử bắt đầu lại từ đầu. Heartbeat còn giúp Temporal phát hiện worker chết sớm qua heartbeat timeout, thay vì chờ hết start-to-close timeout.",
     },
     {
-      t: "**Event History có giới hạn** 51.200 event hoặc 50 MB; **Continue-As-New** đóng execution, mở execution mới để reset history.",
+      t: "**Event History có giới hạn** — 51.200 event hoặc 50 MB; **Continue-As-New** đóng execution, mở execution mới để reset history.",
       why: "Temporal cảnh báo từ 10.240 event hoặc 10 MB (https://docs.temporal.io/workflow-execution/limits). Workflow chạy lâu hoặc lặp vô hạn phải gọi Continue-As-New định kỳ (https://docs.temporal.io/workflow-execution/event).",
     },
   ],

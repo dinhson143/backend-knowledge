@@ -73,8 +73,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Middleware là củ hành**: request đi theo thứ tự `MIDDLEWARE`, response đi ngược lại. Lớp trả response sớm thì lớp trong và view không chạy.",
-      why: "Response chỉ quay ra qua những lớp request đã đi qua (https://docs.djangoproject.com/en/stable/topics/http/middleware/).",
+      t: "**Middleware là củ hành**: request đi theo thứ tự `MIDDLEWARE`, response đi ngược lại.",
+      why: "Lớp trả response sớm thì lớp trong và view không chạy, vì response chỉ quay ra qua những lớp request đã đi qua (https://docs.djangoproject.com/en/stable/topics/http/middleware/).",
     },
     {
       t: "**Không bắt exception bên trong `atomic`**: bắt quanh khối, hoặc bọc đoạn có thể lỗi bằng `atomic` lồng.",
@@ -82,8 +82,8 @@ BK.topic({
     },
     "Chỉ cần đếm hay kiểm tra tồn tại thì `count()`, `exists()`; cần cả dữ liệu thì duyệt một lần và dùng lại cache (https://docs.djangoproject.com/en/stable/topics/db/optimization/).",
     {
-      t: "Đo số query bằng `django.db.connection.queries` (https://docs.djangoproject.com/en/stable/topics/db/optimization/), khoá lại bằng `assertNumQueries` trong test.",
-      why: "`connection.queries` chỉ ghi lại query khi `DEBUG=True` (https://docs.djangoproject.com/en/stable/faq/models/). Test đếm query bắt được N+1 quay lại khi ai đó thêm một field vào template (https://docs.djangoproject.com/en/stable/topics/testing/tools/).",
+      t: "Đo số query bằng `django.db.connection.queries`, khoá lại bằng `assertNumQueries` trong test.",
+      why: "Cách đo nằm trong docs tối ưu DB (https://docs.djangoproject.com/en/stable/topics/db/optimization/). `connection.queries` chỉ ghi lại query khi `DEBUG=True` (https://docs.djangoproject.com/en/stable/faq/models/). Test đếm query bắt được N+1 quay lại khi ai đó thêm một field vào template (https://docs.djangoproject.com/en/stable/topics/testing/tools/).",
     },
     {
       t: "Async: method chạy SQL có bản `a` (`afirst`, `acreate`) và `async for`. Gọi ORM đồng bộ trong coroutine ném `SynchronousOnlyOperation`.",

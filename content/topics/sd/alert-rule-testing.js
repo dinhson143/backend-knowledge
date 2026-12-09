@@ -7,7 +7,7 @@ BK.topic({
   needs: ["prometheus-at-scale", "slo-alerting"],
   tldr: {
     t: "Rule alert là code: viết **unit test** bằng `promtool test rules` trên series giả, kiểm cả lúc **phải bắn** lẫn lúc **phải im**. CI chạy test, lint và kiểm routing trước khi merge.",
-    why: "`promtool check rules` chỉ bắt cú pháp: xem Scale Prometheus: remote write và HA. Unit test chạy rule trên dữ liệu dựng sẵn rồi so alert và giá trị với kỳ vọng (https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/). Alert sai im lặng không ai thấy cho tới khi có sự cố.",
+    why: "`promtool check rules` chỉ bắt cú pháp (xem Scale Prometheus: remote write và HA). Unit test chạy rule trên dữ liệu dựng sẵn rồi so alert và giá trị với kỳ vọng (https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/). Alert sai im lặng không ai thấy cho tới khi có sự cố.",
   },
   story: {
     problem: "Một PR đổi label của recording rule, alert phía sau thành biểu thức rỗng và im lặng ba tháng.",
@@ -23,28 +23,27 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Bốn lớp kiểm rule",
-      table: {
-        head: ["Lớp", "Công cụ", "Bắt được"],
-        rows: [
-          {
-            cells: ["Cú pháp", "`promtool check rules --lint-fatal`", "YAML hay PromQL sai, rule trùng lặp."],
-            why: "`--lint` mặc định `duplicate-rules`; `--lint-fatal` làm lỗi lint thoát mã 3 để CI dừng (https://prometheus.io/docs/prometheus/latest/command-line/promtool/).",
-          },
-          {
-            cells: ["Logic", "`promtool test rules`", "Alert bắn sai lúc, sai label, annotation render sai."],
-            why: "Test khai series đầu vào, thời điểm đánh giá và alert kỳ vọng kèm label, annotation (https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/). `--run` chỉ chạy test group khớp regex, `--diff` in khác biệt giữa kỳ vọng và kết quả (https://prometheus.io/docs/prometheus/latest/command-line/promtool/).",
-          },
-          {
-            cells: ["Routing", "`amtool config routes test --verify.receivers`", "Alert đúng mà tới nhầm receiver."],
-            why: "amtool nhận bộ label của một alert, in các receiver khớp; có `--verify.receivers` thì lệch là thoát mã 1 (https://github.com/prometheus/alertmanager).",
-          },
-          {
-            cells: ["Series thật", "pint chạy với Prometheus thật", "Rule dùng series đã đổi tên hoặc không còn."],
-            why: "pint là linter cho rule Prometheus; phần lớn check cần một Prometheus đang chạy. `pint ci` chỉ kiểm rule đổi trên nhánh so với nhánh cha và thoát mã 1 khi có lỗi mức `Bug` trở lên (https://cloudflare.github.io/pint/).",
-          },
-        ],
-      },
+      title: "Đưa vào CI",
+      intro: "Mỗi PR sửa rule chạy các bước từ rẻ tới đắt; bước nào lỗi thì dừng.",
+      flow: true,
+      points: [
+        {
+          t: "**Kiểm cú pháp và lint** — `promtool check rules --lint-fatal` chặn YAML hay PromQL sai và rule trùng lặp.",
+          why: "Bước này chạy trong vài giây và chặn file không nạp được, vì Prometheus kiểm rule nghiêm theo mặc định. `--lint` mặc định `duplicate-rules`; `--lint-fatal` làm lỗi lint thoát mã 3 để CI dừng (https://prometheus.io/docs/prometheus/latest/command-line/promtool/).",
+        },
+        {
+          t: "**Chạy unit test** — `promtool test rules` bắt alert bắn sai lúc, sai label hay annotation render sai.",
+          why: "Lệnh nhận nhiều file `*_test.yml` một lúc (https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/). `--run` chỉ chạy test group khớp regex, `--diff` in khác biệt giữa kỳ vọng và kết quả (https://prometheus.io/docs/prometheus/latest/command-line/promtool/). Quy ước gợi ý: mỗi alert mới có ít nhất một case bắn và một case im.",
+        },
+        {
+          t: "**Kiểm routing** — `amtool config routes test --verify.receivers` bắt alert đúng mà tới nhầm receiver.",
+          why: "amtool nhận bộ label của một alert quan trọng và in các receiver khớp; có `--verify.receivers` thì lệch là thoát mã 1. Nhờ vậy đổi cây route mà đẩy alert page sang kênh không ai trực sẽ làm CI fail (https://github.com/prometheus/alertmanager).",
+        },
+        {
+          t: "**Kiểm với Prometheus thật** — `pint ci` bắt rule dùng series đã đổi tên hoặc không còn.",
+          why: "Unit test dùng series tự khai nên vẫn xanh khi exporter đổi tên metric. pint là linter cho rule Prometheus, phần lớn check cần một Prometheus đang chạy. `pint ci` chỉ kiểm rule đổi trên nhánh so với nhánh cha và thoát mã 1 khi có lỗi mức `Bug` trở lên. Check `promql/series` của pint truy vấn Prometheus và báo selector không còn trả series; `pint ci` chặn PR vì lỗi này (https://cloudflare.github.io/pint/checks/promql/series.html). `pint watch` kiểm định kỳ sau khi deploy (https://cloudflare.github.io/pint/).",
+        },
+      ],
     },
     {
       title: "File test gồm gì",
@@ -134,29 +133,6 @@ BK.topic({
           "              summary: \"api lỗi 25%\"",
         ],
       },
-    },
-    {
-      title: "Đưa vào CI",
-      intro: "Mỗi PR sửa rule chạy các bước từ rẻ tới đắt; bước nào lỗi thì dừng.",
-      flow: true,
-      points: [
-        {
-          t: "**Kiểm cú pháp và lint** — `promtool check rules --lint-fatal` trên mọi file rule.",
-          why: "Bước này chạy trong vài giây và chặn file không nạp được, vì Prometheus kiểm rule nghiêm theo mặc định (https://prometheus.io/docs/prometheus/latest/command-line/promtool/).",
-        },
-        {
-          t: "**Chạy unit test** — `promtool test rules` trên các file `*_test.yml`.",
-          why: "Lệnh nhận nhiều file test một lúc (https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/). Quy ước gợi ý: mỗi alert mới phải có ít nhất một case bắn và một case im.",
-        },
-        {
-          t: "**Kiểm routing** — `amtool config routes test` cho bộ label của alert quan trọng.",
-          why: "Đổi cây route của Alertmanager có thể đẩy alert page sang kênh không ai trực; `--verify.receivers` biến việc này thành bước pass hoặc fail (https://github.com/prometheus/alertmanager).",
-        },
-        {
-          t: "**Kiểm với Prometheus thật** — `pint ci` xem series trong rule còn tồn tại.",
-          why: "Unit test dùng series tự khai nên vẫn xanh khi exporter đổi tên metric. Check `promql/series` của pint truy vấn Prometheus và báo selector không còn trả series; `pint ci` chặn PR vì lỗi này (https://cloudflare.github.io/pint/checks/promql/series.html). `pint watch` kiểm định kỳ sau khi deploy (https://cloudflare.github.io/pint/).",
-        },
-      ],
     },
     {
       title: "Bẫy khi viết test",

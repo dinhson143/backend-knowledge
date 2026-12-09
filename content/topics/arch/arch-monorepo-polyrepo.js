@@ -104,7 +104,7 @@ BK.topic({
           why: "`git sparse-checkout set <dir>` thu working tree về một phần các file; cone mode là mặc định và lệnh vẫn ghi là experimental (https://git-scm.com/docs/git-sparse-checkout).",
         },
         {
-          t: "**Ranh giới vẫn cần cưỡng chế**: chung repo không có nghĩa được import lẫn nhau, nên cần luật ranh giới chạy trong CI.",
+          t: "**Ranh giới vẫn cần cưỡng chế**: chung repo không có nghĩa được import lẫn nhau; luật ranh giới phải chạy trong CI.",
           why: "Monorepo làm import chéo dễ hơn, nên package này dễ dùng phần internal của package kia. Xem Modular monolith: giữ ranh giới module.",
         },
       ],

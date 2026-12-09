@@ -48,24 +48,24 @@ BK.topic({
       why: "LB rải kết nối ngẫu nhiên, nên server nhận tin hiếm khi là server giữ kết nối người nhận.",
     },
     {
-      t: "Redis Pub/Sub là **at-most-once**: subscriber rớt mạng lúc publish thì mất tin vĩnh viễn (https://redis.io/docs/latest/develop/pubsub/).",
-      why: "Vì vậy Pub/Sub chỉ là đường nhanh. Tin phải nằm trong DB hoặc stream bền để bắt kịp sau.",
+      t: "Redis Pub/Sub là **at-most-once**: subscriber rớt mạng lúc publish thì mất tin vĩnh viễn.",
+      why: "Vì vậy Pub/Sub chỉ là đường nhanh; tin phải nằm trong DB hoặc stream bền để bắt kịp sau (https://redis.io/docs/latest/develop/pubsub/).",
     },
     {
       t: "**Bắt kịp sau reconnect**: client gửi id event cuối đã thấy (`Last-Event-ID`, offset); server trả phần thiếu từ kho bền.",
       why: "Mạng di động rớt thường xuyên. Không có id cuối thì server không biết gửi lại từ đâu (xem Stream & Event Sourcing).",
     },
     {
-      t: "Proxy phải chuyển tiếp `Upgrade` và `Connection` rõ ràng; nginx mặc định đóng kết nối im lặng sau 60 giây (https://nginx.org/en/docs/http/websocket.html).",
-      why: "Hai header này là hop-by-hop nên không tự qua proxy. Server gửi ping định kỳ để giữ kết nối và phát hiện client chết.",
+      t: "Proxy phải chuyển tiếp `Upgrade` và `Connection` rõ ràng; nginx mặc định đóng kết nối im lặng sau 60 giây.",
+      why: "Hai header này là hop-by-hop nên không tự qua proxy. Server gửi ping định kỳ để giữ kết nối và phát hiện client chết (https://nginx.org/en/docs/http/websocket.html).",
     },
     {
-      t: "Deploy hay scale-in làm rớt hàng loạt kết nối. Client reconnect với **backoff có jitter**, không reconnect cùng lúc.",
+      t: "Deploy hay scale-in làm rớt hàng loạt kết nối, nên client reconnect với **backoff có jitter**, không reconnect cùng lúc.",
       why: "Hàng chục nghìn client nối lại cùng giây sẽ đè server mới khởi động, giống retry storm.",
     },
     {
-      t: "Nhiều server subscribe nhiều kênh thì Pub/Sub cũng phải scale: Redis 7.0 có sharded Pub/Sub, kênh gán vào slot như key (https://redis.io/docs/latest/develop/pubsub/).",
-      why: "Pub/Sub thường gửi mỗi tin tới mọi node trong cluster; sharded chỉ gửi trong shard của kênh, nên thêm shard là thêm sức.",
+      t: "Nhiều server subscribe nhiều kênh thì Pub/Sub cũng phải scale: Redis 7.0 có sharded Pub/Sub, kênh gán vào slot như key.",
+      why: "Pub/Sub thường gửi mỗi tin tới mọi node trong cluster; sharded chỉ gửi trong shard của kênh, nên thêm shard là thêm sức (https://redis.io/docs/latest/develop/pubsub/).",
     },
   ],
   table2Title: "Chọn kênh",

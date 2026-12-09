@@ -80,7 +80,7 @@ BK.topic({
         rows: [
           {
             cells: ["Subnet theo tầng", "Public chỉ cho load balancer; app và database ở subnet private", "VPC"],
-            why: "Không workload hay database nào có IP public; traffic vào đi qua load balancer, CDN hoặc API gateway có WAF. Bố cục subnet chi tiết xem `vpc-network-cost`.",
+            why: "Không workload hay database nào có IP public; traffic vào đi qua load balancer, CDN hoặc API gateway có WAF. Bố cục subnet chi tiết xem Mạng VPC và chi phí.",
           },
           {
             cells: ["Security group nối chuỗi", "Tầng sau chỉ nhận traffic từ security group của tầng trước", "VPC"],
@@ -129,7 +129,7 @@ BK.topic({
         },
         {
           t: "**Quét cấu hình** Dockerfile, Terraform và manifest Kubernetes để bắt pod chạy root hay thiếu `securityContext` trước khi apply.",
-          why: "Scanner như Trivy có check cấu hình sai (`misconfig`) cho cả ba loại file (https://trivy.dev/docs/latest/scanner/misconfiguration/). Quét CVE trong image xem `image-delivery`.",
+          why: "Scanner như Trivy có check cấu hình sai (`misconfig`) cho cả ba loại file (https://trivy.dev/docs/latest/scanner/misconfiguration/). Quét CVE trong image xem Build, tag, push, deploy.",
         },
       ],
     },

@@ -97,7 +97,7 @@ BK.topic({
         },
         {
           t: "**Xoá ở nguồn, phát event xoá** — DB chính xoá trước, rồi phát event cho mọi consumer.",
-          why: "Thứ tự này suy ra từ cơ chế đồng bộ: dọn cache hay index trước thì job đồng bộ có thể chép lại bản ghi từ nguồn chưa xoá. Phát event cùng transaction với lệnh xoá thì không mất event. Xem Outbox & CDC. Xem Event Versioning & Crypto-Shredding cho event store bất biến.",
+          why: "Thứ tự này suy ra từ cơ chế đồng bộ: dọn cache hay index trước thì job đồng bộ có thể chép lại bản ghi từ nguồn chưa xoá. Phát event cùng transaction với lệnh xoá thì không mất event: xem Outbox & CDC. Với event store bất biến: xem Event Versioning & Crypto-Shredding.",
         },
         {
           t: "**Dọn bản sao dẫn xuất** — cache, search index, warehouse, file export đều nhận event và xoá.",

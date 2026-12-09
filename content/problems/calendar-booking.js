@@ -250,7 +250,7 @@ BK.problem({
     },
     {
       title: "Xem lịch nhanh, nhắc dồn giờ tròn",
-      angle: "Tải đọc tăng và nhắc dồn vào cùng một phút, nên phải bỏ việc expand lúc đọc.",
+      angle: "Tải đọc tăng và nhắc dồn vào cùng một phút, nên đường đọc không thể expand quy tắc lặp nữa.",
       points: [
         {
           t: "Materialize instance sang UTC trong cửa sổ trượt, ví dụ 1 năm tới.",

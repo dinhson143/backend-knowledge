@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-logging-config-logger-tree.svg",
-      caption: "Record từ app.db chỉ bị kiểm level ở logger phát ra rồi đi qua handler của app và root: gắn handler ở cả hai tầng là in hai lần.",
+      caption: "Record từ `app.db` chỉ bị kiểm level ở logger phát ra rồi đi qua handler của `app` và root, nên gắn handler ở cả hai tầng là in hai lần.",
       source: "https://docs.python.org/3/library/logging.html#logging.Logger.propagate",
     },
   ],
@@ -90,7 +90,7 @@ BK.topic({
         },
         {
           t: "**`propagate` vẫn `True` nên lên root** — root đặt WARNING vẫn không chặn, handler của root in lần hai.",
-          why: "Record đi tiếp tới handler của mọi tổ tiên tới khi gặp logger có `propagate` false (https://docs.python.org/3/howto/logging.html). Sửa: chỉ gắn handler ở root, hoặc `propagate = False` ở `app`.",
+          why: "Record đi tiếp tới handler của mọi tổ tiên tới khi gặp logger có `propagate` false (https://docs.python.org/3/howto/logging.html).",
         },
       ],
     },

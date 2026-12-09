@@ -6,7 +6,7 @@ BK.topic({
   goal: "Tách mô hình ghi và đọc, dựng read model từ event và xử lý độ trễ trên UI",
   needs: ["event-driven-architecture"],
   tldr: {
-    t: "CQRS (tách mô hình ghi và đọc): command vào **write model** có business rule; query đọc **read model** dựng sẵn cho màn hình, cập nhật từ event nên trễ.",
+    t: "**CQRS** (tách mô hình ghi và đọc): command vào **write model** có business rule; query đọc **read model** dựng sẵn cho màn hình, cập nhật từ event nên trễ.",
     why: "Ghi và đọc có hình dạng, tải và cách scale khác nhau; một model chung phải thoả hiệp cả hai (https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs).",
   },
   story: {
@@ -40,16 +40,16 @@ BK.topic({
   },
   points: [
     {
-      t: "**Command và query** — command diễn tả việc nghiệp vụ; query không bao giờ đổi dữ liệu.",
+      t: "**Command và query** — command diễn tả một hành động nghiệp vụ; query không bao giờ đổi dữ liệu.",
       why: "Command là \"Đặt phòng\", không phải cập nhật cột \"Set status = Reserved\". Command theo ý định của user nên business rule nằm đúng một chỗ.",
     },
     {
       t: "**Đồng bộ read model**: write side lưu thay đổi và event nguyên tử bằng outbox; consumer dựng view phải idempotent.",
-      why: "DB và broker không chung một transaction, và broker có thể giao trùng. Xem `outbox-cdc`, `idempotency`.",
+      why: "DB và broker không chung một transaction, và broker có thể giao trùng. Xem Outbox & CDC và Idempotency.",
     },
     {
-      t: "**UI xử lý read model trễ** — hiện kết quả từ response của command, hoặc trạng thái \"đang xử lý\".",
-      why: "Còn một cách là đọc write model cho người vừa ghi (read-your-writes).",
+      t: "**UI xử lý read model trễ** — hiện kết quả từ response của command, trạng thái \"đang xử lý\", hoặc đọc write model cho người vừa ghi.",
+      why: "Cách cuối là read-your-writes: chỉ người vừa ghi cần thấy ngay thay đổi của mình, người khác đọc read model trễ vài giây vẫn được.",
     },
     {
       t: "**CQRS không bắt buộc event sourcing.** Hai pattern hay đi cùng: event store là write model, view dựng bằng replay.",
@@ -60,7 +60,7 @@ BK.topic({
       why: "CRUD đơn giản thì đừng dùng vì CQRS thêm kho dữ liệu, code dựng view và độ trễ. Fowler: \"for most systems CQRS adds risky complexity\" (https://martinfowler.com/bliki/CQRS.html).",
     },
     {
-      t: "View dựng lại được từ đầu: giữ event đủ lâu hoặc có snapshot để rebuild khi đổi schema view.",
+      t: "**View dựng lại được từ đầu** — giữ event đủ lâu hoặc có snapshot để rebuild khi đổi schema view.",
       why: "View là cache bền, chỉ đọc; sửa bug dựng view thì phải chạy lại từ event.",
     },
   ],

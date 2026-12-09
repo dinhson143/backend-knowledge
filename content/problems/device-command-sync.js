@@ -185,7 +185,7 @@ BK.problem({
       why: {
         bad: "Với ~30.000 sync/s mà mỗi lần vài truy vấn thì DB nhận hàng trăm nghìn truy vấn/s chỉ để trả lời \"không có gì\". Connection pool cạn trước khi có lệnh thật.",
         good: "Giảm tải đọc, nhưng cache chỉ lưu khi có lệnh sẽ khiến thiết bị không có lệnh luôn MISS rồi xuống DB. Ghi last_seen từng lần vẫn là tải ghi lớn.",
-        great: "EMPTY là kết luận đã kiểm DB nên lần sau không cần hỏi lại; ghi cache chỉ khi version mới hơn để không đè dữ liệu mới bằng dữ liệu cũ. last_seen đệm trong Redis rồi ghi một lô bằng `UNNEST` (https://www.postgresql.org/docs/current/functions-array.html) với điều kiện chỉ tăng. Cập nhật nhiều key trong một Lua script thì atomic (https://redis.io/docs/latest/develop/programmability/eval-intro/).",
+        great: "EMPTY là kết luận đã kiểm DB nên lần sau không cần hỏi lại; cache chỉ ghi khi version mới hơn để dữ liệu cũ không đè dữ liệu mới. Cột `last_seen` đệm trong Redis rồi ghi một lô bằng `UNNEST` (https://www.postgresql.org/docs/current/functions-array.html) với điều kiện chỉ tăng. Cập nhật nhiều key trong một Lua script thì atomic (https://redis.io/docs/latest/develop/programmability/eval-intro/).",
       },
     },
     {

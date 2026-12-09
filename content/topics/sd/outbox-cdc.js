@@ -44,8 +44,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Bảng outbox** (mặc định Debezium): `id`, `aggregatetype`, `aggregateid`, `type`, `payload`. `aggregatetype` chọn topic (`outbox.event.<aggregatetype>`), `aggregateid` làm **message key**, `id` vào header để dedupe.",
-      why: "Mọi event của một đơn cùng key nên vào cùng partition. Thiếu key thì \"đã huỷ\" có thể tới trước \"đã tạo\" (https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html).",
+      t: "**Bảng outbox** (mặc định Debezium) gồm `id`, `aggregatetype`, `aggregateid`, `type`, `payload`; `aggregateid` làm **message key**.",
+      why: "`aggregatetype` chọn topic (`outbox.event.<aggregatetype>`), `id` vào header để dedupe. Mọi event của một đơn cùng key nên vào cùng partition. Thiếu key thì \"đã huỷ\" có thể tới trước \"đã tạo\" (https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html).",
     },
     {
       t: "**Relay bằng polling**: `SELECT … FROM outbox WHERE sent = false ORDER BY id LIMIT 100 FOR UPDATE SKIP LOCKED`, publish, rồi đánh dấu hoặc xoá.",
@@ -60,16 +60,16 @@ BK.topic({
       why: "Cần `wal_level = logical`; từ PostgreSQL 19, `replica` cũng đủ vì server tự nâng mức WAL khi có logical slot (https://www.postgresql.org/docs/current/runtime-config-wal.html). WAL đã có mọi thay đổi theo thứ tự commit, nên trễ thấp, không quét bảng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Cái giá là Kafka Connect và slot phải theo dõi.",
     },
     {
-      t: "**Slot giữ WAL** tới khi được đọc; mặc định `max_slot_wal_keep_size = -1`, không giới hạn (https://www.postgresql.org/docs/current/runtime-config-replication.html).",
-      why: "Connector dừng vài giờ thì WAL dồn tới đầy đĩa và primary dừng ghi. Cảnh báo theo lag của slot hoặc đặt giới hạn.",
+      t: "**Slot giữ WAL** tới khi được đọc; mặc định `max_slot_wal_keep_size = -1` là không giới hạn.",
+      why: "Connector dừng vài giờ thì WAL dồn tới đầy đĩa và primary dừng ghi. Cảnh báo theo lag của slot hoặc đặt giới hạn (https://www.postgresql.org/docs/current/runtime-config-replication.html).",
     },
     {
-      t: "**Relay nào cũng at-least-once.** Polling chết trước khi đánh dấu thì gửi lại; CDC sau crash có thể lùi về LSN cũ và gửi lại.",
+      t: "**Relay nào cũng at-least-once** — polling chết trước khi đánh dấu thì gửi lại; CDC sau crash có thể lùi về LSN cũ và gửi lại.",
       why: "Luôn có khe giữa \"đã gửi\" và \"đã ghi nhận đã gửi\". Consumer dedupe theo `id` (bảng `processed_events` hoặc upsert). Xem Inbox Pattern & Consumer Dedup.",
     },
     {
-      t: "**CDC thẳng bảng nghiệp vụ**: nhanh, không sửa code, hợp đồng bộ search index hay warehouse. Nhưng schema nội bộ thành **hợp đồng** với consumer.",
-      why: "Đổi tên cột là vỡ consumer service khác. Outbox tách `payload` thành hợp đồng riêng, mang nghĩa nghiệp vụ (`OrderPaid`).",
+      t: "**CDC thẳng bảng nghiệp vụ** nhanh và không sửa code, nhưng biến schema nội bộ thành **hợp đồng** với consumer.",
+      why: "Cách này hợp với đồng bộ search index hay warehouse. Đổi tên cột là vỡ consumer service khác. Outbox tách `payload` thành hợp đồng riêng, mang nghĩa nghiệp vụ (`OrderPaid`).",
     },
   ],
   tips: [

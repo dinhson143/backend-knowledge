@@ -12,7 +12,7 @@ BK.topic({
   story: {
     problem: "`docker run` trên vài chục máy: container chết không ai bật lại, deploy phải SSH, client phải biết IP từng container.",
     idea: "Gom máy thành cluster một API; khai “3 bản image `web`”, hệ thống tự đặt, tự thay, cập nhật địa chỉ.",
-    tradeoff: "Nhiều khái niệm, phải nâng version; vài service đơn giản trên một cloud thì ECS ít việc hơn (xem `ecs-vs-eks`).",
+    tradeoff: "Nhiều khái niệm, phải nâng version; vài service đơn giản trên một cloud thì ECS ít việc hơn (xem ECS hay EKS?).",
   },
   sections: [
     {
@@ -26,7 +26,7 @@ BK.topic({
           },
           {
             cells: ["etcd", "Control plane", "Key-value nhất quán lưu trạng thái cluster"],
-            why: "Raft cần **đa số** node sống mới ghi được, nên chạy 3 hoặc 5 bản trên nhiều AZ (xem `cap`). Tự vận hành thì backup etcd là việc số một.",
+            why: "Raft cần **đa số** node sống mới ghi được, nên chạy 3 hoặc 5 bản trên nhiều AZ (xem CAP & Consistency Models). Tự vận hành thì backup etcd là việc số một.",
           },
           {
             cells: ["kube-scheduler", "Control plane", "Gán node cho pod chưa có node"],
@@ -62,8 +62,8 @@ BK.topic({
           why: "Như máy điều hoà kéo nhiệt độ phòng về mức đặt (https://kubernetes.io/docs/concepts/architecture/controller/). Job controller không chạy pod: nó bảo API server tạo pod, scheduler và kubelet lo tiếp.",
         },
         {
-          t: "Xoá pod của Deployment: ReplicaSet thấy 2/3 → tạo pod → scheduler gán node → kubelet chạy → EndpointSlice cập nhật.",
-          why: "Phản ứng với trạng thái chứ không với sự kiện, nên lỡ một sự kiện thì lần lặp sau vẫn sửa.",
+          t: "Xoá một pod của Deployment thì ReplicaSet thấy còn 2/3 và tạo pod mới; các thành phần khác làm tiếp.",
+          why: "Scheduler gán node, kubelet chạy container, rồi EndpointSlice cập nhật. Controller phản ứng với trạng thái chứ không với sự kiện, nên lỡ một sự kiện thì lần lặp sau vẫn sửa.",
         },
         {
           t: "`kubectl apply -f` thay vì `kubectl run/scale/set image`; lưu YAML trong Git, để Argo CD hay Flux apply.",
@@ -165,7 +165,7 @@ BK.topic({
         },
         {
           t: "Secret mặc định **không mã hoá** trong etcd (chỉ base64). Ai tạo được pod trong namespace thì đọc được mọi Secret ở đó.",
-          why: "Pod mount được mọi Secret trong namespace (https://kubernetes.io/docs/concepts/configuration/secret/). Phòng bằng mã hoá at rest, RBAC tối thiểu, secret store ngoài; EKS từ 1.28 mã hoá sẵn bằng KMS (xem `eks`).",
+          why: "Pod mount được mọi Secret trong namespace (https://kubernetes.io/docs/concepts/configuration/secret/). Phòng bằng mã hoá at rest, RBAC tối thiểu, secret store ngoài; EKS từ 1.28 mã hoá sẵn bằng KMS (xem EKS chuyên sâu).",
         },
       ],
     },
@@ -206,7 +206,7 @@ BK.topic({
   tips: [
     "Mở đầu bằng reconcile loop rồi mới kể object; hiểu vòng lặp là giải thích được tự chữa lành, rolling update, scale.",
     {
-      t: "Tách hai luồng: request (client → Gateway → Service → pod) và thay đổi (`kubectl apply` → API server → controller → kubelet).",
+      t: "Tách hai luồng: request đi từ client qua Gateway, Service tới pod; thay đổi đi từ `kubectl apply` qua API server, controller tới kubelet.",
       why: "Control plane không nằm trên đường traffic: nó sập thì pod vẫn phục vụ, chỉ không ai sửa lệch.",
     },
   ],

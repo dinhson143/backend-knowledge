@@ -38,22 +38,22 @@ BK.topic({
       t: "**Snapshot** quyết định thấy phiên bản nào: dòng do transaction đã commit trước snapshot thì thấy, còn lại thì không.",
       why: "Read Committed lấy snapshot mới mỗi câu lệnh; Repeatable Read giữ một snapshot cho cả transaction (https://www.postgresql.org/docs/current/transaction-iso.html).",
     },
-    "Ghi vẫn chặn ghi trên **cùng một dòng**; MVCC chỉ gỡ xung đột đọc-ghi.",
+    "**Ghi vẫn chặn ghi** trên cùng một dòng; MVCC chỉ gỡ xung đột đọc-ghi.",
     {
       t: "**VACUUM** đánh dấu chỗ của dead tuple để dùng lại, thường không trả đĩa cho OS. **VACUUM FULL** viết lại bảng, giữ lock `ACCESS EXCLUSIVE`.",
       why: "VACUUM FULL chặn cả đọc lẫn ghi trên bảng trong lúc chạy, nên không dùng làm việc định kỳ (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
     },
     {
-      t: "Transaction **idle in transaction** vẫn giữ snapshot. `idle_in_transaction_session_timeout` cắt các session đó; mặc định 0 là tắt (https://www.postgresql.org/docs/current/runtime-config-client.html).",
-      why: "Dead tuple còn có thể thấy được với snapshot cũ thì VACUUM không được xoá.",
+      t: "Transaction **idle in transaction** vẫn giữ snapshot. `idle_in_transaction_session_timeout` cắt các session đó; mặc định 0 là tắt.",
+      why: "Dead tuple còn có thể thấy được với snapshot cũ thì VACUUM không được xoá (https://www.postgresql.org/docs/current/runtime-config-client.html).",
     },
     {
-      t: "**XID wraparound**: XID 32 bit, quay vòng sau khoảng 4 tỷ. Mỗi bảng phải được VACUUM ít nhất một lần mỗi 2 tỷ transaction (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
-      why: "VACUUM \"freeze\" dòng cũ để chúng luôn được coi là quá khứ. Còn dưới 3 triệu XID thì server từ chối cấp XID mới.",
+      t: "**XID wraparound**: XID 32 bit, quay vòng sau khoảng 4 tỷ. Mỗi bảng phải được VACUUM ít nhất một lần mỗi 2 tỷ transaction.",
+      why: "VACUUM \"freeze\" dòng cũ để chúng luôn được coi là quá khứ. Còn dưới 3 triệu XID thì server từ chối cấp XID mới (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
     },
     {
-      t: "**HOT update**: không sửa cột có index và page còn chỗ thì bản mới nằm cùng page, không cần thêm index entry (https://www.postgresql.org/docs/current/storage-hot.html).",
-      why: "Giảm `fillfactor` để chừa chỗ trống trong page, tăng tỷ lệ HOT cho bảng update nhiều.",
+      t: "**HOT update**: không sửa cột có index và page còn chỗ thì bản mới nằm cùng page, không cần thêm index entry.",
+      why: "Giảm `fillfactor` để chừa chỗ trống trong page, tăng tỷ lệ HOT cho bảng update nhiều (https://www.postgresql.org/docs/current/storage-hot.html).",
     },
   ],
   sections: [

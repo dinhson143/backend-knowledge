@@ -96,7 +96,7 @@ BK.topic({
         },
         {
           t: "**Kiểm từng lực gộp** — vẽ transaction, luồng gọi, code chung và bảng dữ liệu sau khi tách.",
-          why: "Suy ra từ các ví dụ chương 7: lực gộp thường chỉ lộ ra khi vẽ phương án tách: bảng nào bị đọc chéo, request nào phải đi qua nhiều service, ghi nào cần atomic.",
+          why: "Suy ra từ các ví dụ chương 7: lực gộp thường chỉ lộ ra khi vẽ phương án tách. Lúc đó mới thấy bảng nào bị đọc chéo, request nào phải đi qua nhiều service, ghi nào cần atomic.",
         },
         {
           t: "**Viết câu đánh đổi cho business** — \"tách để deploy nhanh hơn nhưng mất transaction; bên nào quan trọng hơn?\".",

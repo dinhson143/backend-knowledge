@@ -205,7 +205,7 @@ BK.problem({
       why: {
         bad: "Với số giả định, 5.000 instance tải 4 MB mỗi 5 giây là khoảng 4 GB/s cho cấu hình gần như không đổi. Muốn nhanh hơn thì rút chu kỳ, và tải tăng tỉ lệ nghịch theo chu kỳ.",
         good: "Backend SDK của Unleash mặc định refresh 15 giây (https://docs.getunleash.io/sdks). Độ trễ lan trung bình nửa chu kỳ, tệ nhất cả chu kỳ: đủ cho rollout nhưng chậm cho kill switch giữa sự cố.",
-        great: "Server SDK của LaunchDarkly mặc định giữ kết nối streaming và tự kết nối lại khi đứt (https://launchdarkly.com/docs/sdk/concepts/client-side-server-side); Relay Proxy cho nhiều server nối vào stream cục bộ thay vì mở nhiều kết nối ra ngoài (https://launchdarkly.com/docs/sdk/relay-proxy). Phát hiện hở version để tải lại snapshot là suy luận thiết kế, không trích từ tài liệu.",
+        great: "Server SDK của LaunchDarkly mặc định giữ kết nối streaming và tự kết nối lại khi đứt (https://launchdarkly.com/docs/sdk/concepts/client-side-server-side). Relay Proxy cho nhiều server nối vào stream cục bộ thay vì mở nhiều kết nối ra ngoài (https://launchdarkly.com/docs/sdk/relay-proxy). Phát hiện hở version để tải lại snapshot là suy luận thiết kế, không trích từ tài liệu.",
       },
     },
     {
@@ -216,7 +216,7 @@ BK.problem({
       why: {
         bad: "User thấy tính năng lúc có lúc không giữa hai lần tải trang. Số liệu hai nhóm A/B lẫn vào nhau, và bug chỉ tái hiện ngẫu nhiên.",
         good: "Ổn định cho một flag, nhưng mọi flag cùng chọn đúng nhóm 10% đầu: nhóm này gánh mọi tính năng mới và các thí nghiệm song song chồng lên nhau. 100 bucket cũng quá thô khi cần bật 0,1%.",
-        great: "LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính`, chia cho `0xFFFFFFFFFFFFFFF` ra bucket từ 0 tới 1 (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules); Unleash băm thuộc tính cùng `groupId` (mặc định là tên flag) bằng MurmurHash ra số 0–100 (https://docs.getunleash.io/concepts/stickiness). GrowthBook thay hash v1 bằng v2 vì v1 gây lệch khi chạy thí nghiệm song song (https://docs.growthbook.io/lib/build-your-own).",
+        great: "LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính`, chia cho `0xFFFFFFFFFFFFFFF` ra bucket từ 0 tới 1 (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules). Unleash băm thuộc tính cùng `groupId` (mặc định là tên flag) bằng MurmurHash ra số 0–100 (https://docs.getunleash.io/concepts/stickiness). GrowthBook thay hash v1 bằng v2 vì v1 gây lệch khi chạy thí nghiệm song song (https://docs.growthbook.io/lib/build-your-own).",
       },
     },
     {

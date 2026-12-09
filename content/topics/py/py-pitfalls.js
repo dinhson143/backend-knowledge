@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-pitfalls-aliasing.svg",
-      caption: "[[0] * 3] * 3 và def f(x=[]) đều để nhiều tên trỏ chung một list, còn comprehension và x=None tạo object mới mỗi lần.",
+      caption: "`[[0] * 3] * 3` và `def f(x=[])` đều để nhiều tên trỏ chung một list, còn comprehension và `x=None` tạo object mới mỗi lần.",
       source: "https://docs.python.org/3/faq/programming.html",
     },
   ],

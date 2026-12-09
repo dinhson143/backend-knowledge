@@ -16,30 +16,6 @@ BK.topic({
   },
   sections: [
     {
-      title: "Chọn giải pháp tìm kiếm",
-      table: {
-        head: ["Giải pháp", "Làm được", "Giới hạn", "Chọn khi"],
-        rows: [
-          {
-            cells: ["`LIKE 'abc%'` + B-Tree", "Tìm theo đầu chuỗi bằng index.", "`LIKE '%abc'` không dùng được B-Tree.", "Autocomplete theo tên, mã."],
-            why: "Postgres chỉ dùng B-Tree cho `LIKE` khi pattern là hằng và neo ở đầu chuỗi. Locale khác C cần operator class riêng (https://www.postgresql.org/docs/current/indexes-types.html).",
-          },
-          {
-            cells: ["`pg_trgm` + GIN", "Tìm substring, `ILIKE`, độ giống chuỗi.", "Không đưa từ về gốc, không xếp hạng theo từ.", "Tìm substring trên vài bảng."],
-            why: "Index tách chuỗi thành trigram nên pattern không cần neo đầu. Pattern quá ngắn không trích được trigram sẽ quét cả index (https://www.postgresql.org/docs/current/pgtrgm.html). Index kiểu `(tenant_id, col gin_trgm_ops)` cần extension `btree_gin`.",
-          },
-          {
-            cells: ["Full-text Postgres (`tsvector` + GIN)", "Tách từ, chuẩn hoá, xếp hạng bằng `ts_rank`.", "Xếp hạng chậm khi khớp quá nhiều dòng.", "Tìm từ khoá trong DB đang có."],
-            why: "Cột `tsvector` dạng stored generated column tự cập nhật theo cột nguồn (https://www.postgresql.org/docs/current/textsearch-tables.html). `ts_rank` phải đọc `tsvector` của từng dòng khớp, có thể chậm vì I/O (https://www.postgresql.org/docs/current/textsearch-controls.html).",
-          },
-          {
-            cells: ["Engine riêng (Elasticsearch, OpenSearch)", "BM25, fuzzy, facet, scale ngang bằng shard.", "Thêm một hệ và pipeline đồng bộ; search trễ DB.", "Relevance là tính năng chính, tập lớn."],
-            why: "Shard, refresh, mapping và cách đồng bộ: xem Elasticsearch Deep Dive. Một query chạy trên nhiều shard thế nào: xem Distributed Search: query & fetch.",
-          },
-        ],
-      },
-    },
-    {
       title: "Inverted index: từ ra document",
       intro: "Lúc ghi dựng bảng tra từ sang document; lúc tìm tra thẳng từ khoá thay vì đọc văn bản.",
       flow: true,
@@ -83,6 +59,30 @@ BK.topic({
           {
             cells: ["Chuẩn hoá độ dài (`b`, mặc định 0,75)", "Field ngắn khớp được điểm cao hơn field dài."],
             why: "`b` quyết định độ dài document ảnh hưởng mạnh tới đâu. Khớp trong tiêu đề năm từ đáng tin hơn khớp trong bài năm nghìn từ.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Chọn giải pháp tìm kiếm",
+      table: {
+        head: ["Giải pháp", "Làm được", "Giới hạn", "Chọn khi"],
+        rows: [
+          {
+            cells: ["`LIKE 'abc%'` + B-Tree", "Tìm theo đầu chuỗi bằng index.", "`LIKE '%abc'` không dùng được B-Tree.", "Autocomplete theo tên, mã."],
+            why: "Postgres chỉ dùng B-Tree cho `LIKE` khi pattern là hằng và neo ở đầu chuỗi. Locale khác C cần operator class riêng (https://www.postgresql.org/docs/current/indexes-types.html).",
+          },
+          {
+            cells: ["`pg_trgm` + GIN", "Tìm substring, `ILIKE`, độ giống chuỗi.", "Không đưa từ về gốc, không xếp hạng theo từ.", "Tìm substring trên vài bảng."],
+            why: "Index tách chuỗi thành trigram nên pattern không cần neo đầu. Pattern quá ngắn không trích được trigram sẽ quét cả index (https://www.postgresql.org/docs/current/pgtrgm.html). Index kiểu `(tenant_id, col gin_trgm_ops)` cần extension `btree_gin`.",
+          },
+          {
+            cells: ["Full-text Postgres (`tsvector` + GIN)", "Tách từ, chuẩn hoá, xếp hạng bằng `ts_rank`.", "Xếp hạng chậm khi khớp quá nhiều dòng.", "Tìm từ khoá trong DB đang có."],
+            why: "Cột `tsvector` dạng stored generated column tự cập nhật theo cột nguồn (https://www.postgresql.org/docs/current/textsearch-tables.html). `ts_rank` phải đọc `tsvector` của từng dòng khớp, có thể chậm vì I/O (https://www.postgresql.org/docs/current/textsearch-controls.html).",
+          },
+          {
+            cells: ["Engine riêng (Elasticsearch, OpenSearch)", "BM25, fuzzy, facet, scale ngang bằng shard.", "Thêm một hệ và pipeline đồng bộ; search trễ DB.", "Relevance là tính năng chính, tập lớn."],
+            why: "Shard, refresh, mapping và cách đồng bộ: xem Elasticsearch Deep Dive. Một query chạy trên nhiều shard thế nào: xem Distributed Search: query & fetch.",
           },
         ],
       },

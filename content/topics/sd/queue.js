@@ -45,8 +45,8 @@ BK.topic({
             why: "Mặc định 30s. Việc dài thì gọi `ChangeMessageVisibility` gia hạn theo nhịp, tối đa 12 giờ. Đặt quá ngắn thì message bị xử lý trùng (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).",
           },
           {
-            cells: ["Retry", "Thử lại bằng exponential backoff (1s, 2s, 4s…); consumer phải idempotent."],
-            why: "Lỗi thường tạm thời, retry ngay chỉ dồn thêm tải. Đã ghi DB mà chưa ack thì message xử lý 2 lần, nên check `message_id`.",
+            cells: ["Retry", "Thử lại bằng exponential backoff; consumer phải idempotent."],
+            why: "Lỗi thường tạm thời, retry ngay chỉ dồn thêm tải, nên chờ tăng dần 1s, 2s, 4s… Đã ghi DB mà chưa ack thì message xử lý 2 lần, nên check `message_id`.",
           },
           {
             cells: ["Dead Letter Queue", "Message lỗi quá số lần retry sang DLQ, không chặn hàng."],

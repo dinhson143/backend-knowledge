@@ -18,7 +18,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-iterators-generators-lifecycle.svg",
-      caption: "Vòng đời generator `gen()`: gọi hàm chỉ tạo object (GEN_CREATED), mỗi `next()` chạy tới `yield` kế tiếp rồi dừng giữ local (GEN_SUSPENDED), hết thân thì ném `StopIteration` (GEN_CLOSED).",
+      caption: "Vòng đời generator `gen()`: gọi hàm chỉ tạo object (GEN_CREATED), mỗi `next()` chạy tới `yield` kế tiếp rồi dừng (GEN_SUSPENDED), hết thân thì ném `StopIteration` (GEN_CLOSED).",
       source: "https://docs.python.org/3/library/inspect.html#inspect.getgeneratorstate",
     },
   ],
@@ -52,8 +52,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**`__iter__` viết bằng generator** thì duyệt lại được: `def __iter__(self): yield from range(self.n, 0, -1)` cho `list(c), list(c)` → `[3, 2, 1] [3, 2, 1]`.",
-      why: "Mỗi lần `for` gọi `__iter__` tạo generator mới. Class tự làm iterator (`__iter__` trả `self`) thì lần hai rỗng.",
+      t: "**`__iter__` viết bằng generator** thì object duyệt lại được nhiều lần.",
+      why: "`def __iter__(self): yield from range(self.n, 0, -1)` cho `list(c), list(c)` → `[3, 2, 1] [3, 2, 1]`. Mỗi lần `for` gọi `__iter__` tạo generator mới. Class tự làm iterator (`__iter__` trả `self`) thì lần hai rỗng.",
     },
     {
       t: "**`in` trên generator tiêu thụ nó**: phần đã duyệt mất, nên sau `2 in ge` thì `list(ge)` → `[]`.",

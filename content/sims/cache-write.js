@@ -26,7 +26,7 @@ BK.sim({
           detail: "Lớp cache ghi DB trước rồi mới cập nhật bản của nó, nên DB lỗi thì cache không giữ giá trị chưa lưu; DAX làm theo thứ tự này (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html). Với Redis thường, chính app ghi DB rồi ghi cache liên tiếp.",
         },
         {
-          note: "Nhất quán vì chỉ trả lời khi DB đã xác nhận; đổi lại ghi chậm hơn.",
+          note: "App chỉ trả lời khi DB đã xác nhận: dữ liệu nhất quán, đổi lại ghi chậm hơn.",
           msgs: [["db", "cache", "ack", "ok"], ["cache", "app", "ack", "ok"], ["app", "client", "200 · 30ms", "ok"]],
           good: ["cache", "db"],
           lesson: "Write-Through giữ cache luôn khớp DB, đổi lại latency ghi bằng cache cộng DB.",

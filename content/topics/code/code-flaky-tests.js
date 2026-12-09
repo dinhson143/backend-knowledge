@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-flaky-tests-lifecycle.svg",
-      caption: "Vòng đời một test flaky từ phát hiện, cách ly có hạn, tái hiện, sửa gốc tới khi về lại cổng merge, và đường tắt sai là bấm chạy lại cho xanh.",
+      caption: "Vòng đời một test flaky từ phát hiện, cách ly có hạn, tái hiện, sửa gốc tới khi về lại cổng merge, và đường tắt sai là bấm chạy lại.",
       source: "https://martinfowler.com/articles/nonDeterminism.html",
     },
   ],

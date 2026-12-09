@@ -41,21 +41,24 @@ BK.topic({
       t: "**LEFT JOIN** giữ mọi dòng bảng trái; dòng không khớp có NULL ở cột bảng phải. Đếm bằng `COUNT(e.id)`, không phải `COUNT(*)`.",
       why: "`COUNT(*)` đếm cả dòng NULL đó thành 1. `COUNT(cột)` bỏ qua NULL nên phòng không có nhân viên ra 0.",
     },
-    "**GROUP BY**: cột trong SELECT phải nằm trong GROUP BY, trong aggregate, hoặc phụ thuộc hàm vào khoá chính đã group (https://www.postgresql.org/docs/current/queries-table-expressions.html).",
     {
-      t: "`row_number` đánh số liên tục; **`rank`** cho đồng hạng rồi nhảy số; **`dense_rank`** đồng hạng không nhảy (https://www.postgresql.org/docs/current/functions-window.html).",
-      why: "Đề \"top 2 mức lương\" khi có đồng lương thì chọn sai hàm là trả sai số dòng. Hỏi lại người phỏng vấn cách xử lý đồng hạng.",
+      t: "**GROUP BY**: cột trong SELECT phải nằm trong GROUP BY, trong aggregate, hoặc phụ thuộc hàm vào khoá chính đã group.",
+      why: "Mỗi nhóm chỉ ra một dòng, nên cột không thuộc ba loại đó không có một giá trị duy nhất để in (https://www.postgresql.org/docs/current/queries-table-expressions.html).",
     },
-    "`lag` / `lead` lấy giá trị dòng trước, sau trong partition: so sánh với tháng trước, tính khoảng cách giữa hai sự kiện.",
     {
-      t: "**`NOT IN` gặp NULL** trong subquery thì ra NULL, không ra true, nên query trả rỗng. Dùng `NOT EXISTS` (https://www.postgresql.org/docs/current/functions-subquery.html).",
-      why: "`x NOT IN (1, NULL)` là `x <> 1 AND x <> NULL`; vế sau là NULL nên không bao giờ ra true.",
+      t: "`row_number` đánh số liên tục; **`rank`** cho đồng hạng rồi nhảy số; **`dense_rank`** đồng hạng không nhảy.",
+      why: "Đề \"top 2 mức lương\" khi có đồng lương thì chọn sai hàm là trả sai số dòng. Hỏi lại người phỏng vấn cách xử lý đồng hạng (https://www.postgresql.org/docs/current/functions-window.html).",
+    },
+    "**`lag` / `lead`** lấy giá trị dòng trước, sau trong partition: so sánh với tháng trước, tính khoảng cách giữa hai sự kiện.",
+    {
+      t: "**`NOT IN` gặp NULL** trong subquery thì ra NULL, không ra true, nên query trả rỗng. Dùng `NOT EXISTS`.",
+      why: "`x NOT IN (1, NULL)` là `x <> 1 AND x <> NULL`; vế sau là NULL nên không bao giờ ra true (https://www.postgresql.org/docs/current/functions-subquery.html).",
     },
     {
       t: "**FULL JOIN** giữ mọi dòng của cả hai bảng; **CROSS JOIN** ghép mọi cặp dòng.",
       why: "CROSS JOIN 1000 dòng với 1000 dòng ra một triệu dòng, nên quên điều kiện join là nổ kết quả (https://www.postgresql.org/docs/current/queries-table-expressions.html).",
     },
-    "`last_value` với frame mặc định chỉ nhìn tới dòng hiện tại; cần `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.",
+    "**`last_value`** với frame mặc định chỉ nhìn tới dòng hiện tại; cần `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.",
   ],
   sections: [
     {

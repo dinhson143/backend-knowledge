@@ -41,7 +41,7 @@ BK.problem({
     "**Comment Service** chỉ kiểm tra rẻ (rate limit, trùng lặp) rồi ghi Kafka, để đường gửi không chờ DB hay bộ lọc ML.",
     "**Kafka** với key `video_id` giữ thứ tự theo video và cho hai consumer group độc lập: một ghi DB, một đẩy realtime.",
     "**DynamoDB** lưu lịch sử với partition key `video_id#shard` để video nóng không dồn vào một partition.",
-    "**Fan-out Worker** gom lô, lấy mẫu rồi publish một bản mỗi lô lên kênh của video, kèm ghi Redis Stream giữ ~1.000 lô gần nhất (khoảng 8 phút) để bắt kịp.",
+    "**Fan-out Worker** gom lô, lấy mẫu rồi publish mỗi lô một bản lên kênh của video, đồng thời ghi Redis Stream giữ ~1.000 lô gần nhất (khoảng 8 phút) cho client bắt kịp.",
     "**SSE Gateway** chỉ subscribe kênh của video có người xem trên node đó và chia tin cho các kết nối trong RAM.",
   ],
   hld: {

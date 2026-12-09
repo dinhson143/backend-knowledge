@@ -97,7 +97,7 @@ BK.topic({
         },
         {
           t: "**Account `orders-prod`**: IAM policy của role mới cấp quyền thật, trong trần SCP để lại.",
-          why: "SCP không cấp quyền; quyền thật là giao của SCP với identity-based và resource-based policy. Management account đứng ngoài SCP nên không chạy workload ở đó (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html).",
+          why: "Mọi tầng SCP cho qua mà IAM policy của role không có Allow thì request vẫn bị từ chối. Ngược lại, IAM policy rộng tới đâu cũng không vượt được trần SCP.",
         },
       ],
     },
@@ -110,7 +110,7 @@ BK.topic({
         },
         {
           t: "**Allow phải có ở mọi tầng** từ root qua từng OU tới account; **Deny ở một tầng** là chặn cả nhánh dưới.",
-          why: "Vì vậy Organizations gắn sẵn `FullAWSAccess` vào mọi root, OU và account; gỡ nó mà không thay thì mọi account bên dưới bị chặn hết (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html).",
+          why: "Vì vậy Organizations gắn sẵn `FullAWSAccess` vào mọi root, OU và account để tầng nào cũng có Allow (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html).",
         },
         {
           t: "**SCP không áp lên management account** và service-linked role.",

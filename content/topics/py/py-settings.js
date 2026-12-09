@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-settings-sources.svg",
-      caption: "Mỗi field tra nguồn từ tham số, env, .env, secret tới default rồi được validate; lỗi gom thành một ValidationError lúc khởi động.",
+      caption: "Mỗi field tra nguồn từ tham số, env, `.env`, secret tới default rồi được validate; lỗi gom thành một `ValidationError` lúc khởi động.",
       source: "https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/",
     },
   ],
@@ -81,7 +81,6 @@ BK.topic({
       points: [
         {
           t: "**Tạo object một lần** — app khởi động gọi `get_settings()`, hàm có `@lru_cache` nên `Settings()` chỉ chạy một lần.",
-          why: "Mỗi lần `Settings()` đọc lại `.env` từ đĩa; FastAPI gợi ý mẫu `get_settings()` có `@lru_cache` (https://fastapi.tiangolo.com/advanced/settings/).",
         },
         {
           t: "**Tra nguồn cho từng field** — tham số, biến môi trường, `.env`, thư mục secret, default; gặp đâu lấy đó.",
@@ -89,7 +88,6 @@ BK.topic({
         },
         {
           t: "**Ép kiểu và kiểm ràng buộc** — `\"8080\"` thành `8080`, `Field(ge=1, le=65535)` chặn cổng sai, `list` đọc dạng JSON.",
-          why: "Validate của Pydantic chạy cho mọi nguồn, nên `APP_PORT=70000` báo `less_than_equal` lúc khởi động thay vì để `bind()` lỗi sau.",
         },
         {
           t: "**Thiếu hoặc sai thì chết sớm** — mọi field lỗi gom vào một `ValidationError`, process thoát mã khác 0.",

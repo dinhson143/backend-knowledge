@@ -19,7 +19,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-scope-closures-legb.svg",
-      caption: "`g()` trả `v, x, len`: v thấy ở hàm bao qua cell, x ở global của module, len ở built-in; bên phải ba lambda cùng đọc một cell `i` nên ra `[2, 2, 2]`, còn `i=i` chốt giá trị lúc tạo.",
+      caption: "`g()` lấy `v` từ hàm bao, `x` từ global, `len` từ built-in; bên phải ba lambda cùng đọc một cell `i` nên ra `[2, 2, 2]`, còn `i=i` chốt giá trị lúc tạo.",
       source: "https://docs.python.org/3/reference/executionmodel.html",
     },
   ],
@@ -58,10 +58,6 @@ BK.topic({
       why: "Biến nằm trong một **cell** chung (`g.__closure__[0].cell_contents`), hàm con đọc cell lúc chạy (https://docs.python.org/3/reference/executionmodel.html).",
     },
     {
-      t: "**Scope theo vị trí trong code** — hàm luôn tra global của module nơi nó được **định nghĩa**, dù gọi từ module khác.",
-      why: "\"scopes are determined textually\", còn tra tên diễn ra lúc chạy (https://docs.python.org/3/tutorial/classes.html).",
-    },
-    {
       t: "**Biến `for` còn sống sau vòng lặp**, biến comprehension thì không: `print(j)` → `2`, còn `print(i)` sau `[i for i in range(3)]` → `NameError`.",
       why: "Từ 3.12 CPython inline comprehension nhưng biến vẫn \"fully isolated\" (PEP 709 — https://peps.python.org/pep-0709/).",
     },
@@ -73,7 +69,6 @@ BK.topic({
       t: "**Scope class không bao method** và comprehension: thân class có `cv = 42` thì `list(cv + k for k in range(3))` → `NameError`.",
       why: "Tên trong class block không lan vào method, comprehension và generator expression (https://docs.python.org/3/reference/executionmodel.html). Trong method dùng `self.cv`.",
     },
-    "**Che built-in** — `list = [1]` làm `list(...)` hỏng vì L đứng trước B; ở mức module thì mọi hàm bị ảnh hưởng (https://docs.python.org/3/tutorial/classes.html).",
   ],
   sections: [
     {
@@ -95,7 +90,7 @@ BK.topic({
         },
         {
           t: "**G: tìm trong global** của module nơi hàm được định nghĩa.",
-          why: "Scope xác định theo vị trí trong code, nên hàm import sang module khác vẫn đọc global của module gốc (https://docs.python.org/3/tutorial/classes.html).",
+          why: "Docs: \"scopes are determined textually\", còn tra tên diễn ra lúc chạy, nên hàm gọi từ module khác vẫn đọc global của module gốc (https://docs.python.org/3/tutorial/classes.html).",
         },
         {
           t: "**B: tìm trong built-in**; không thấy thì `NameError`.",

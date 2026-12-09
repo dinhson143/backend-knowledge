@@ -37,7 +37,7 @@ BK.topic({
         why: "cp-algorithms mô tả DSU lưu chẵn lẻ của đường từ mỗi đỉnh tới đại diện để kiểm bipartite online (https://cp-algorithms.com/data_structures/disjoint_set_union.html#support-the-parity-of-the-path-length-checking-bipartiteness-online).",
       },
       {
-        cells: ["Cần in ra cách chia, không chỉ có hay không", "Như hàng đầu", "Trả mảng `color` sau khi BFS xong"],
+        cells: ["Cần in ra cách chia, không chỉ có hay không", "Đỉnh và cạnh như đề cho", "Trả mảng `color` sau khi BFS xong"],
         why: "CSES Building Teams yêu cầu in nhóm của từng người, nên mảng màu chính là đáp án (https://cses.fi/problemset/task/1668).",
       },
     ],

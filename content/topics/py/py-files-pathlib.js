@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-files-pathlib-safe-path.svg",
-      caption: "safe_path nối tên vào base, resolve() ra đường dẫn thật rồi kiểm is_relative_to(base), nên ../conf/app.toml và /etc/passwd đều bị chặn.",
+      caption: "`safe_path` nối tên vào base, `resolve()` ra đường dẫn thật rồi kiểm `is_relative_to(base)`, nên `../conf/app.toml` và `/etc/passwd` đều bị chặn.",
       source: "https://docs.python.org/3/library/pathlib.html",
     },
   ],
@@ -73,7 +73,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nối đường dẫn", "`base / \"conf\" / \"app.toml\"`", "Đoạn tuyệt đối bỏ mọi đoạn đứng trước."],
-            why: "Docs: nếu đối số của `/` là đường dẫn tuyệt đối thì đường dẫn trước bị bỏ, như `os.path.join` (https://docs.python.org/3/library/pathlib.html#operators). Ví dụ trong docs: `p / '/an_absolute_path'` cho ra `/an_absolute_path`; chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`. Vì vậy không nối thẳng tên file từ client.",
+            why: "Ví dụ trong docs: `p / '/an_absolute_path'` cho ra `/an_absolute_path` (https://docs.python.org/3/library/pathlib.html#operators). Chạy thử trên Windows, `root / \"/etc/passwd\"` thành `C:/etc/passwd`.",
           },
           ["Tên và đuôi", "`p.name`, `p.stem`, `p.suffix`, `p.parent`", "Chỉ xử lý chuỗi, không đụng ổ đĩa."],
           {

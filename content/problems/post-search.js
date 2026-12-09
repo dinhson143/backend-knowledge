@@ -281,7 +281,7 @@ BK.problem({
           why: "S3 Lifecycle chuyển object sang storage class khác theo tuổi mà không cần code (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html). Chọn lớp vẫn đọc được tức thì, vì bài cũ phải tìm được.",
         },
         "Thêm bigram theo log truy vấn thực, đo dung lượng tăng trước khi mở rộng.",
-        "Khi cần cá nhân hoá hay tìm mờ thì đánh giá lại việc dùng search engine thay vì mở rộng index tự xây.",
+        "Khi cần cá nhân hoá hay tìm mờ thì cân nhắc chuyển sang search engine thay vì mở rộng index tự xây.",
       ],
     },
   ],

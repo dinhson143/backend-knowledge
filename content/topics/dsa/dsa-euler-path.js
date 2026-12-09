@@ -49,11 +49,11 @@ BK.topic({
           why: "Đường Euler buộc phải bắt đầu ở đỉnh ra nhiều hơn vào. Graph vô hướng thì bắt đầu ở một đỉnh bậc lẻ.",
         },
         {
-          t: "**Đỉnh trên đỉnh stack còn cạnh** — Xoá một cạnh ra khỏi nó và đẩy đỉnh kia lên stack.",
+          t: "**Top stack còn cạnh** — Xoá một cạnh ra khỏi nó và đẩy đỉnh kia lên stack.",
           why: "USACO Guide: xoá cạnh ngay lần đầu đi qua để không xử lý cạnh đó lần nữa. Dùng `list.pop()` trên danh sách kề là xoá O(1).",
         },
         {
-          t: "**Đỉnh trên đỉnh stack hết cạnh** — Pop nó và nối vào kết quả.",
+          t: "**Top stack hết cạnh** — Pop nó và nối vào kết quả.",
           why: "Đỉnh hết cạnh là điểm kẹt: đường đi tới đây là một đoạn cuối hoàn chỉnh. Đỉnh nằm dưới trong stack còn cạnh thì vòng phụ từ đó được ghi trước, nên tự chèn vào đúng chỗ.",
         },
         {

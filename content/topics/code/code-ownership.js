@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-ownership-codeowners-resolve.svg",
-      caption: "Một PR đổi ba file: GitHub đọc CODEOWNERS trên base branch, mỗi file lấy pattern khớp sau cùng, mời team owner, và khi bật Require review from Code Owners thì code có owner phải được owner đó duyệt mới merge.",
+      caption: "Một PR đổi ba file: GitHub đọc CODEOWNERS trên base branch, mỗi file lấy pattern khớp sau cùng, mời team owner; bật Require review from Code Owners thì phải chờ owner duyệt mới merge.",
       source: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
     },
   ],

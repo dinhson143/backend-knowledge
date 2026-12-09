@@ -31,7 +31,7 @@ BK.topic({
           why: "Label trên Secret là thứ generator và step đọc để chọn nhóm; thiếu label thì cluster không được sinh app hoặc rơi vào sai đợt (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
         },
         {
-          t: "**Cluster generator** lọc Secret theo `selector`, trả tham số `name`, `server` và label của từng cluster.",
+          t: "**Cluster generator** lọc Secret theo `selector`, trả tham số `name`, `server` và label của từng cluster dưới dạng `metadata.labels.<key>`.",
           why: "Mỗi bộ tham số tương ứng một cluster, nên thêm cluster có đúng label là đủ, không sửa YAML nào khác (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
         },
         {
@@ -113,16 +113,12 @@ BK.topic({
       title: "Rollout an toàn ra nhiều cluster",
       points: [
         {
-          t: "**Progressive Syncs** cập nhật Application theo nhóm label; nhóm trước Healthy thì nhóm sau mới chạy.",
-          why: "Đặt `strategy.type: RollingSync` với các `steps` chọn app bằng `matchExpressions`; `maxUpdate` giới hạn số app cập nhật cùng lúc. Tính năng Beta từ v3.3.0 và tắt mặc định (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
+          t: "**Progressive Syncs** là tính năng Beta từ v3.3.0, tắt mặc định; bật bằng `strategy.type: RollingSync`.",
+          why: "Mỗi step chọn app bằng `matchExpressions` trên label và `maxUpdate` giới hạn số app cập nhật cùng lúc; nhóm trước Healthy thì nhóm sau mới chạy (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
         },
         {
           t: "**RollingSync tắt auto-sync** của mọi Application được sinh; app không khớp step nào phải sync tay.",
           why: "Controller tự kích sync theo từng step như khi bấm sync trên UI, nên sync window vẫn áp dụng (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
-        },
-        {
-          t: "**Gắn label theo vòng rollout** cho Secret cluster, ví dụ `env` và `wave`, để generator và step chọn đúng nhóm.",
-          why: "Cluster generator đưa label của Secret thành tham số `metadata.labels.<key>` và lọc được bằng `selector` (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Cluster/).",
         },
       ],
     },

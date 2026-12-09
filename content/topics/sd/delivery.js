@@ -6,7 +6,7 @@ BK.topic({
   goal: "Trình bày một bài theo 6 bước cố định mà không lạc đề",
   tldr: {
     t: "Requirements → Core Entities → API → (Data Flow) → High-Level Design → Deep Dives. **HLD** giải functional, **Deep Dives** giải non-functional.",
-    why: "Nguồn: https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery. Mỗi bước dùng output bước trước, đi sai thứ tự là phải quay lại sửa. NFR là bài toán tối ưu trên một design đã chạy đúng.",
+    why: "Mỗi bước dùng output bước trước, đi sai thứ tự là phải quay lại sửa (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). NFR là bài toán tối ưu trên một design đã chạy đúng.",
   },
   story: {
     problem: "Buổi chỉ 45–60 phút, đề cố tình mơ hồ; lao vào vẽ Kafka ngay thì phút 30 mới thấy sai bài.",

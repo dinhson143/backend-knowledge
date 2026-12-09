@@ -41,14 +41,10 @@ BK.topic({
       why: "`Protocol` là structural subtyping: class nào có đủ method thì khớp, không cần kế thừa (https://docs.python.org/3/library/typing.html#typing.Protocol). Gần ISP trong `solid`.",
     },
     "**Khó dùng sai**: thay cờ `bool` bằng hai hàm hoặc `Enum`; gộp ba tham số `str` liền nhau thành một object để khỏi truyền nhầm.",
-    "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên (xem `code-error-handling`).",
+    "**Trả kiểu nhất quán**: luôn trả `list` (rỗng khi không có), không lúc `None` lúc `list`; lỗi thì ném exception có tên (xem Error Handling).",
     {
       t: "**Deprecate trước khi xoá**: giữ hàm cũ, gọi `warnings.warn(..., DeprecationWarning, stacklevel=2)`, xoá ở bản MAJOR sau.",
       why: "PEP 387: thay đổi không tương thích phải qua cảnh báo; CPython giữ tối thiểu hai bản minor, ưu tiên chờ 5 năm (https://peps.python.org/pep-0387/).",
-    },
-    {
-      t: "**Parallel change** (expand, migrate, contract): thêm API mới song song, chuyển caller, rồi mới xoá API cũ.",
-      why: "Mỗi bước release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html). Chứng minh không còn caller trước khi xoá: xem Xoá code chết & deprecation nội bộ.",
     },
     "**Ẩn chi tiết**: tên bắt đầu `_` là nội bộ; `__all__` liệt kê API công khai của module.",
   ],
@@ -60,7 +56,7 @@ BK.topic({
       points: [
         {
           t: "**Expand** — thêm `notify` song song với `notify_user`, phát hành ở bản MINOR.",
-          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ.",
+          why: "Thêm hàm không làm vỡ caller nào, nên semver chỉ tăng MINOR (https://semver.org/). Tham số mới là keyword-only nên sau này thêm tiếp cũng không làm sai lời gọi cũ. Mỗi bước của parallel change release được riêng, không cần đổi tất cả cùng lúc (https://martinfowler.com/bliki/ParallelChange.html).",
         },
         {
           t: "**Deprecate** — `notify_user` phát `DeprecationWarning` rồi gọi `notify`, nên logic chỉ còn một chỗ.",
@@ -72,7 +68,7 @@ BK.topic({
         },
         {
           t: "**Contract** — xoá `notify_user` ở bản MAJOR kế tiếp.",
-          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước (https://peps.python.org/pep-0387/).",
+          why: "Xoá hàm công khai là thay đổi không tương thích nên phải tăng MAJOR. PEP 387 yêu cầu thay đổi không tương thích đi qua cảnh báo trước (https://peps.python.org/pep-0387/). Chứng minh không còn caller trước khi xoá: xem Xoá code chết & deprecation nội bộ.",
         },
       ],
     },
@@ -123,7 +119,7 @@ BK.topic({
   ],
   tips: [
     "Vòng LLD: viết chữ ký các hàm công khai trước khi viết thân hàm, rồi hỏi interviewer chữ ký đó đã đủ chưa.",
-    "API qua mạng (REST, gRPC) theo cùng luật tương thích; xem `api-design`.",
+    "API qua mạng (REST, gRPC) theo cùng luật tương thích; xem API Design.",
   ],
   cards: [
     ["Thêm tham số bắt buộc vào hàm công khai là thay đổi loại gì theo semver?", "Không tương thích ngược, tăng MAJOR. Muốn MINOR thì cho tham số default."],

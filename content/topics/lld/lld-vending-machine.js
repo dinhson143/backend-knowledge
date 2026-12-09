@@ -87,7 +87,7 @@ BK.topic({
     },
     {
       title: "3. Class design: ai xử lý sự kiện nào",
-      intro: "Mỗi ô là hành vi của một state khi nhận một sự kiện; ô trống là từ chối từ lớp cha.",
+      intro: "Mỗi ô là hành vi của một state khi nhận một sự kiện; ô ghi từ chối là lớp cha ném lỗi.",
       table: {
         head: ["Sự kiện", "Idle", "HasMoney", "Maintenance"],
         rows: [

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["pattern-realtime"],
   tldr: {
     t: "Gateway **fan-out theo node** chứ không theo user, mỗi kết nối có **buffer gửi có trần** (đầy thì bỏ tin hoặc ngắt), và deploy **rút kết nối dần** để client không nối lại cùng lúc.",
-    why: "Ba lỗi hay gặp khi lên quy mô: một tin thành hàng chục nghìn lần gửi qua mạng, và một client chậm giữ bộ nhớ của cả gateway. Lỗi thứ ba: một lần deploy làm mọi client handshake lại cùng giây.",
+    why: "Lên quy mô hay gặp ba lỗi: một tin thành hàng chục nghìn lần gửi qua mạng, một client chậm giữ bộ nhớ cả gateway, một lần deploy làm mọi client handshake lại cùng lúc.",
   },
   story: {
     problem: "Room 50.000 người: một tin thành 50.000 lần gửi, một client 3G chậm phình bộ nhớ, deploy làm mọi client nối lại cùng giây.",
@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/realtime-gateway-room-fanout.svg",
-      caption: "Tin tới room 7 được ghi bền trước, publish một bản cho mỗi gateway, gateway tra bảng room trong RAM rồi đưa vào buffer từng kết nối; buffer đầy thì xử lý client chậm, khớp năm bước fan-out.",
+      caption: "Tin tới room 7 được ghi bền trước, publish một bản cho mỗi gateway, gateway tra room trong RAM rồi đưa vào buffer từng kết nối; buffer đầy thì xử lý client chậm.",
       source: "https://slack.engineering/real-time-messaging/",
     },
   ],

@@ -40,27 +40,27 @@ BK.topic({
   },
   points: [
     {
-      t: "Bắt đầu từ **bounded context**: một service không nên trải qua hai bounded context. **Aggregate** thường là ứng viên service tốt.",
+      t: "**Bắt đầu từ bounded context** — một service không nên trải qua hai bounded context; aggregate thường là ứng viên service tốt.",
       why: "Aggregate có độ gắn kết cao và là ranh giới persistence (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Service cắt ngang một aggregate thì một thay đổi cần transaction xuyên service. Tìm bounded context cùng domain expert: xem EventStorming tìm Bounded Context.",
     },
     {
-      t: "**Dấu hiệu tách sai 1**: hai service luôn phải deploy cùng nhau. Đó là **lockstep change**, mất lợi ích deploy độc lập.",
+      t: "**Tách sai: lockstep change** — hai service luôn phải deploy cùng nhau, mất lợi ích deploy độc lập.",
       why: "Richardson gọi đây là design-time coupling chặt, làm giảm năng suất (https://microservices.io/patterns/microservices.html). Thư viện dùng chung chứa model domain cũng gây lockstep; xem Shared Library hay Service riêng?",
     },
     {
-      t: "**Dấu hiệu tách sai 2**: hai service gọi nhau liên tục (chatty) cho một thao tác. Hai phần đó có thể thuộc cùng một service.",
-      why: "Nếu tách hai chức năng làm hai service gọi nhau quá nhiều, đó là dấu hiệu chúng thuộc cùng một service (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
+      t: "**Tách sai: chatty** — hai service gọi nhau liên tục cho một thao tác thì có thể thuộc cùng một service.",
+      why: "Azure dùng chính dấu hiệu này khi vẽ ranh giới service: hai chức năng tách ra mà gọi nhau quá nhiều thì nên gộp (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
     {
-      t: "**Dấu hiệu tách sai 3**: một thay đổi dữ liệu cần transaction ACID qua nhiều service. Nhóm chức năng đó lại, hoặc chấp nhận saga.",
+      t: "**Tách sai: transaction xuyên service** — một thay đổi dữ liệu cần ACID qua nhiều service; gom chức năng lại hoặc chấp nhận saga.",
       why: "Azure: đôi khi giữ consistency nghĩa là gom chức năng liên quan vào một service, nhưng không phải lúc nào cũng cần strong consistency (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries). Saga: xem Bản đồ Multi-step Processes.",
     },
     {
-      t: "**Không chắc thì cắt thô trước.** Tách một service làm hai dễ hơn dời chức năng qua lại giữa nhiều service.",
+      t: "**Không chắc thì cắt thô trước** — tách một service làm hai dễ hơn dời chức năng qua lại giữa nhiều service.",
       why: "Lời khuyên trực tiếp của Azure: \"When in doubt, start with more coarse-grained microservices.\"",
     },
     {
-      t: "NFR có thể tách thêm hoặc gộp lại: tải khác nhau, dữ liệu khác nhau, yêu cầu bảo mật khác nhau.",
+      t: "**NFR cũng quyết ranh giới** — tải, dữ liệu hay yêu cầu bảo mật khác nhau có thể buộc tách thêm hoặc gộp lại.",
       why: "Ví dụ Drone Delivery tách Delivery History vì yêu cầu lưu trữ phân tích khác hẳn dữ liệu đang giao (https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries).",
     },
     "**Database per service**: service khác chỉ đọc dữ liệu qua API hoặc event, không đọc thẳng bảng.",

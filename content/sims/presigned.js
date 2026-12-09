@@ -35,7 +35,7 @@ BK.sim({
       detail: "Part 2 **timeout** nên client gửi lại riêng part 2, còn upload một khối 2GB rớt mạng ở 1.9GB là làm lại từ đầu. Retry phải xong trước khi URL hết hạn 15 phút, quá hạn thì xin API ký URL mới.",
     },
     {
-      note: "S3 phát event khi hoàn tất → API cập nhật metadata.",
+      note: "S3 phát event khi hoàn tất, API nhận event và cập nhật metadata.",
       msgs: [
         ["client", "s3", "CompleteMultipart"],
         ["s3", "api", "ObjectCreated", "ok"],

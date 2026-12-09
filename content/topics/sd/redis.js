@@ -61,8 +61,8 @@ BK.topic({
           why: "RAM ~100ns, SSD ~100µs. RDB/AOF chạy nền, không nằm trên đường trả lời.",
         },
         {
-          t: "**Một thread thực thi lệnh** (I/O threads từ 6.0 chỉ đọc/ghi socket), nên không cần lock, mỗi lệnh atomic.",
-          why: "Chỉ main thread sửa dữ liệu. I/O threads chỉ parse request và ghi response.",
+          t: "**Một thread thực thi lệnh** — không cần lock, mỗi lệnh atomic.",
+          why: "Chỉ main thread sửa dữ liệu. I/O threads (từ 6.0) chỉ đọc socket, parse request và ghi response.",
         },
         {
           t: "**Nhiều bước atomic** — `MULTI/EXEC` không rollback, không đọc giữa chừng được; **Lua script** (`EVAL`) chạy trọn trên server trong một round-trip.",
@@ -182,7 +182,7 @@ BK.topic({
           why: "Chỉ phần trong `{}` được hash, nên hai key chắc chắn cùng node.",
         },
         {
-          t: "**Failover có thể mất write đã ack.** Nhớ điều này khi dùng làm lock hoặc nơi lưu chính.",
+          t: "**Write đã ack có thể mất** — xảy ra khi failover, nên tính tới khi dùng Redis làm lock hoặc nơi lưu chính.",
           why: "`WAIT` giảm rủi ro nhưng không biến Redis thành strong consistency.",
         },
       ],
@@ -191,11 +191,11 @@ BK.topic({
       title: "Câu hỏi hay bị hỏi sâu",
       points: [
         {
-          t: "**Hot key** — một key làm một shard quá tải. Salting `key#0..N` và local cache ở app.",
+          t: "**Hot key** — một key làm một shard quá tải; xử lý bằng salting `key#0..N` và local cache ở app.",
           why: "Một key chỉ nằm trên một node, nên thêm node không giúp.",
         },
         {
-          t: "**Big key** — hash/list hàng triệu phần tử làm lệnh chậm, migrate khó. Chia `followers:{id}:{bucket}`.",
+          t: "**Big key** — hash/list hàng triệu phần tử làm lệnh chậm, migrate khó; chia thành `followers:{id}:{bucket}`.",
           why: "`HGETALL`, `DEL` trên big key chặn main thread hàng trăm ms.",
         },
         "**Dataset phải vừa RAM** — chỉ giữ dữ liệu nóng có TTL, dữ liệu lạnh để ở DB.",
@@ -209,8 +209,8 @@ BK.topic({
       title: "Redis hay lựa chọn khác?",
       points: [
         {
-          t: "**License & Valkey** — Redis ≤ 7.2 là BSD; 7.4 sang RSALv2/SSPLv1; 8.0 thêm AGPLv3. **Valkey** tách từ mã BSD, do Linux Foundation bảo trợ.",
-          why: "Đây là câu hỏi license, không phải thiết kế; nói \"Redis (hoặc Valkey)\" là đủ. Nguồn: https://redis.io/legal/licenses/, https://valkey.io/",
+          t: "**License & Valkey** — Redis đổi license từ 7.4; **Valkey** tách từ mã BSD, do Linux Foundation bảo trợ.",
+          why: "Redis ≤ 7.2 là BSD; 7.4 sang RSALv2/SSPLv1; 8.0 thêm AGPLv3 (https://redis.io/legal/licenses/, https://valkey.io/). Đây là câu hỏi license, không phải thiết kế; nói \"Redis (hoặc Valkey)\" là đủ.",
         },
       ],
       table: {

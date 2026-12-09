@@ -45,7 +45,7 @@ BK.topic({
       points: [
         {
           t: "**Kiểm suppression** — app bỏ địa chỉ đã hard bounce hoặc complaint ngay trước khi gửi.",
-          why: "Gửi lại vào địa chỉ hard bounce làm bounce rate tăng; SES review tài khoản khi bounce rate từ 5% (https://docs.aws.amazon.com/ses/latest/dg/faqs-enforcement.html). List dùng chung cho mọi service gửi mail.",
+          why: "Gửi lại vào địa chỉ hard bounce làm bounce rate tăng; SES review tài khoản khi bounce rate từ 5% (https://docs.aws.amazon.com/ses/latest/dg/faqs-enforcement.html).",
         },
         {
           t: "**ESP ký và gửi** — DKIM `d=example.com`, MAIL FROM là `bounce.example.com`.",
@@ -93,7 +93,7 @@ BK.topic({
         },
         {
           t: "**Cấu hình SPF và DKIM aligned** cho từng nguồn: custom MAIL FROM hoặc DKIM `d=` của bạn.",
-          why: "Mặc định nhiều ESP ký bằng domain của họ, nên SPF và DKIM pass mà DMARC vẫn fail vì không aligned. Gmail đòi From khớp domain SPF hoặc DKIM với người gửi bulk (https://support.google.com/a/answer/81126).",
+          why: "Nguồn nào còn dùng domain của ESP thì DMARC fail dù SPF và DKIM pass. Gmail đòi From khớp domain SPF hoặc DKIM với người gửi bulk (https://support.google.com/a/answer/81126).",
         },
         {
           t: "**Publish `p=none` kèm `rua`** rồi đọc báo cáo aggregate.",

@@ -7,7 +7,7 @@ BK.topic({
   needs: ["consensus"],
   tldr: {
     t: "**ZooKeeper** và **etcd** là kho key-value nhỏ, nhất quán, chạy consensus. Điểm mạnh là watch (nhận thay đổi) và lease/ephemeral (khoá tự mất khi chủ chết), không phải dung lượng.",
-    why: "Điều phối giữa nhiều process cần một nguồn sự thật chung mà không tự cài consensus; đã có `consensus` giải thích phần bên dưới.",
+    why: "Nhiều process cần một nguồn sự thật chung để điều phối mà không phải tự cài consensus. Cơ chế consensus bên dưới nằm ở topic `consensus`.",
   },
   story: {
     problem: "Ba instance cùng chạy một job và cùng tự nhận mình là leader vì mỗi instance chỉ nhìn thấy bản thân.",
@@ -65,7 +65,7 @@ BK.topic({
         },
         {
           t: "**Watch node ngay trước** — B watch `n_0001`; A chết thì session hết, `n_0001` bị xoá, B nhận thông báo.",
-          why: "Chỉ watch node ngay trước nên một lần nhả lock đánh thức đúng một client, không phải cả đàn. Watch thường bị xoá sau khi kích hoạt, nên phải đặt lại nếu cần theo dõi tiếp.",
+          why: "Mỗi node chỉ bị đúng một client watch, nên một lần nhả lock đánh thức đúng một client, tránh herd effect (https://zookeeper.apache.org/doc/r3.9.3/recipes.html). Watch thường bị xoá sau khi kích hoạt, nên phải đặt lại nếu cần theo dõi tiếp.",
         },
       ],
     },
@@ -76,11 +76,7 @@ BK.topic({
       why: "Dữ liệu đã áp dụng được giữ tới khi bị ghi đè. Dịch vụ còn sống khi đa số server còn sống, vì dữ liệu được nhân bản trên một ensemble.",
     },
     {
-      t: "**Lock bằng ZooKeeper**: tạo znode tuần tự và ephemeral; nhỏ số nhất thì giữ khoá, còn lại watch node ngay trước mình.",
-      why: "Mỗi node bị đúng một client watch, nên chủ khoá chết chỉ đánh thức một client, không phải cả đàn (herd effect) (https://zookeeper.apache.org/doc/r3.9.3/recipes.html).",
-    },
-    {
-      t: "**Leader election bằng ZooKeeper** cùng cách: znode tuần tự, ai nhỏ nhất là leader, các node khác watch node đứng ngay trước.",
+      t: "**Leader election bằng ZooKeeper** làm cùng cách với lock: znode tuần tự, ai nhỏ nhất là leader, các node khác watch node đứng ngay trước.",
       why: "Leader chết thì ephemeral node biến mất, và client kế tiếp tự phát hiện qua watch.",
     },
     {
@@ -97,7 +93,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Trả lời \"vì sao Kafka bỏ ZooKeeper\" bằng sự kiện: Kafka 4.0 bỏ ZooKeeper, metadata do controller KRaft giữ (xem `kafka`).",
+    "Trả lời \"vì sao Kafka bỏ ZooKeeper\" bằng sự kiện: Kafka 4.0 bỏ ZooKeeper, metadata do controller KRaft giữ (xem Kafka chuyên sâu).",
   ],
   cards: [
     ["Leader election bằng etcd lease ra sao?", "Mỗi instance mở session có lease rồi Campaign; ai thắng là leader, và mất lease thì mất quyền."],

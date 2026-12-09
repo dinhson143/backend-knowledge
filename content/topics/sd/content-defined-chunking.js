@@ -23,26 +23,6 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Ba cách tìm phần giống nhau",
-      table: {
-        head: ["Cách", "Cắt ở đâu", "Chèn 1 byte giữa file", "Ví dụ dùng"],
-        rows: [
-          {
-            cells: ["Chunk cố định", "Mỗi N byte một chunk.", "Mọi chunk sau chỗ chèn đổi hash.", "Dropbox `content_hash` chia block 4 MB."],
-            why: "Dropbox tính `content_hash` bằng cách chia file thành block 4 MB, SHA-256 từng block rồi SHA-256 chuỗi hash ghép lại (https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/content-hash). Borg cũng có chunker `fixed`, cắt ở các offset cách đều, ví dụ mỗi 4 MiB (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).",
-          },
-          {
-            cells: ["Content-defined chunking", "Nơi rolling hash của cửa sổ byte thoả điều kiện.", "Thường chỉ một, hai chunk đổi.", "LBFS, restic, Borg."],
-            why: "LBFS cho thấy chèn chữ vào giữa chunk chỉ tạo một chunk mới; chèn đúng đoạn chứa ranh giới thì tách thành hai chunk mới (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). restic ghi rõ cách này vẫn đúng khi chèn hay xoá byte ở vị trí bất kỳ.",
-          },
-          {
-            cells: ["rsync", "Bên nhận chia block cố định; bên gửi dò mọi offset.", "Chỉ gửi byte mới, phần còn lại là tham chiếu block.", "Đồng bộ một file giữa hai máy."],
-            why: "Bên nhận gửi checksum rolling 32 bit và checksum MD4 của từng block. Bên gửi tìm block khớp ở mọi offset rồi gửi tham chiếu block hoặc byte mới, trong một round trip (https://rsync.samba.org/tech_report/node2.html). Thuật toán so một cặp file A và B, không giữ index chunk chung.",
-          },
-        ],
-      },
-    },
-    {
       title: "Cắt và dedup một file",
       intro: "Năm bước từ byte của file tới danh sách chunk cần gửi. Rolling hash chỉ dùng để cắt; dedup dùng hash mạnh.",
       flow: true,
@@ -68,6 +48,26 @@ BK.topic({
           why: "Khi ghi, LBFS gửi `CONDWRITE` mang hash thay vì dữ liệu; server thiếu chunk thì trả `HASHNOTFOUND` để client gửi byte. Khi đọc, `GETHASH` trả danh sách hash để client chỉ tải chunk chưa có (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). Upload phần thiếu có thể dùng multipart. Xem Resumable upload và presigned URL.",
         },
       ],
+    },
+    {
+      title: "Ba cách tìm phần giống nhau",
+      table: {
+        head: ["Cách", "Cắt ở đâu", "Chèn 1 byte giữa file", "Ví dụ dùng"],
+        rows: [
+          {
+            cells: ["Chunk cố định", "Mỗi N byte một chunk.", "Mọi chunk sau chỗ chèn đổi hash.", "Dropbox `content_hash` chia block 4 MB."],
+            why: "Dropbox tính `content_hash` bằng cách chia file thành block 4 MB, SHA-256 từng block rồi SHA-256 chuỗi hash ghép lại (https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/content-hash). Borg cũng có chunker `fixed`, cắt ở các offset cách đều, ví dụ mỗi 4 MiB (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).",
+          },
+          {
+            cells: ["Content-defined chunking", "Nơi rolling hash của cửa sổ byte thoả điều kiện.", "Thường chỉ một, hai chunk đổi.", "LBFS, restic, Borg."],
+            why: "LBFS cho thấy chèn chữ vào giữa chunk chỉ tạo một chunk mới; chèn đúng đoạn chứa ranh giới thì tách thành hai chunk mới (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf). restic ghi rõ cách này vẫn đúng khi chèn hay xoá byte ở vị trí bất kỳ.",
+          },
+          {
+            cells: ["rsync", "Bên nhận chia block cố định; bên gửi dò mọi offset.", "Chỉ gửi byte mới, phần còn lại là tham chiếu block.", "Đồng bộ một file giữa hai máy."],
+            why: "Bên nhận gửi checksum rolling 32 bit và checksum MD4 của từng block. Bên gửi tìm block khớp ở mọi offset rồi gửi tham chiếu block hoặc byte mới, trong một round trip (https://rsync.samba.org/tech_report/node2.html). Thuật toán so một cặp file A và B, không giữ index chunk chung.",
+          },
+        ],
+      },
     },
     {
       title: "Tham số chunk của hệ thật",

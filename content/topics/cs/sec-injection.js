@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Template engine", "SSTI (server-side template injection): user gửi chính template.", "Input chỉ là biến truyền vào template, không bao giờ là template."],
-        why: "Jinja cho render template không tin cậy bằng sandbox, chặn truy cập code nguy hiểm bằng `SecurityError` (https://jinja.palletsprojects.com/en/stable/sandbox/). Suy ra: template không sandbox thì không có lớp chặn đó.",
+        why: "Jinja cho render template không tin cậy bằng sandbox, chặn truy cập code nguy hiểm bằng `SecurityError` (https://jinja.palletsprojects.com/en/stable/sandbox/). Suy ra: template không sandbox thì không có lớp chặn này.",
       },
       {
         cells: ["Query NoSQL", "Gửi object `{\"$ne\": \"\"}` thay chuỗi, điều kiện query bị đổi.", "Kiểm input là chuỗi hoặc số trước khi dựng filter."],
@@ -125,7 +125,7 @@ BK.topic({
         },
         {
           t: "**Bẫy đường dẫn tuyệt đối** — nối thư mục gốc với `/etc/passwd` có thể cho ra `/etc/passwd`, bỏ mất thư mục gốc.",
-          why: "Nhiều hàm nối đường dẫn bỏ phần trước khi đối số là đường dẫn tuyệt đối, như `os.path.join()` của Python (https://docs.python.org/3/library/os.path.html#os.path.join). Vì vậy bước kiểm nằm trong thư mục gốc là bắt buộc, không chỉ lọc `..`. Code mẫu: Xem pathlib, File I/O & shutil.",
+          why: "Nhiều hàm nối đường dẫn bỏ phần trước khi đối số là đường dẫn tuyệt đối, như `os.path.join()` của Python (https://docs.python.org/3/library/os.path.html#os.path.join). Vì vậy bước kiểm nằm trong thư mục gốc là bắt buộc, không chỉ lọc `..`. Code mẫu: xem pathlib, File I/O & shutil.",
         },
       ],
     },

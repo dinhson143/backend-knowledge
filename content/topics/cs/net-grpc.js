@@ -39,14 +39,6 @@ BK.topic({
       why: "Server tự huỷ call và call có trạng thái `CANCELLED`, nhưng việc server đã tách ra vẫn phải tự kiểm tra cancellation để dừng (https://grpc.io/docs/guides/deadlines/).",
     },
     {
-      t: "**Deadline lan truyền** qua các lời gọi lồng nhau, gửi dưới dạng thời gian còn lại.",
-      why: "Java và Go bật sẵn, C++ phải bật tay. Gửi thời gian còn lại thay vì giờ tuyệt đối nên không lệ thuộc đồng hồ lệch giữa các máy (https://grpc.io/docs/guides/deadlines/).",
-    },
-    {
-      t: "**`DEADLINE_EXCEEDED` chưa là thất bại**: thao tác ghi có thể đã chạy xong.",
-      why: "Response chỉ đến muộn. Retry thao tác ghi sau lỗi này cần idempotency key (https://grpc.io/docs/guides/status-codes/).",
-    },
-    {
       t: "**`UNAVAILABLE`** retry với backoff; **`FAILED_PRECONDITION`** và **`INVALID_ARGUMENT`** không retry khi chưa sửa gì.",
       why: "`INVALID_ARGUMENT` do chính input, không phụ thuộc trạng thái hệ thống. `FAILED_PRECONDITION` do trạng thái hiện tại, nên sửa trạng thái rồi mới gọi lại. `UNAVAILABLE` thường tạm thời, nhưng retry thao tác không idempotent vẫn có thể không an toàn (https://grpc.io/docs/guides/status-codes/).",
     },
@@ -74,11 +66,11 @@ BK.topic({
         },
         {
           t: "**B lan truyền deadline** khi gọi C, gửi thời gian còn lại 200 ms.",
-          why: "Gửi thời gian còn lại thay vì giờ tuyệt đối nên không lệ thuộc đồng hồ lệch. Java và Go bật sẵn, C++ phải bật tay.",
+          why: "Gửi thời gian còn lại thay vì giờ tuyệt đối nên không lệ thuộc đồng hồ lệch giữa các máy. Java và Go bật sẵn, C++ phải bật tay (https://grpc.io/docs/guides/deadlines/).",
         },
         {
           t: "**Hết hạn**, A nhận `DEADLINE_EXCEEDED` dù C chưa trả lời.",
-          why: "Lỗi này chưa chắc là thất bại: thao tác ghi có thể đã chạy xong, nên retry ghi cần idempotency key (https://grpc.io/docs/guides/status-codes/).",
+          why: "Lỗi này chưa chắc là thất bại: response chỉ đến muộn, thao tác ghi có thể đã chạy xong, nên retry ghi cần idempotency key (https://grpc.io/docs/guides/status-codes/).",
         },
         {
           t: "**Call ở B và C thành `CANCELLED`**; code phải tự kiểm cancellation.",

@@ -44,8 +44,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Hàm khoảng cách phải khớp model**. pgvector: `<->` (L2), `<#>` (inner product âm), `<=>` (cosine), `<+>` (L1); index dùng đúng operator class.",
-      why: "Dùng hàm khác thì \"gần\" không còn là \"giống nghĩa\". Vector chuẩn hoá độ dài 1 thì ba hàm cho cùng thứ hạng.",
+      t: "**Hàm khoảng cách phải khớp model**, và index phải dùng operator class của đúng hàm đó.",
+      why: "Dùng hàm khác thì \"gần\" không còn là \"giống nghĩa\". pgvector có `<->` (L2), `<#>` (inner product âm), `<=>` (cosine), `<+>` (L1). Vector chuẩn hoá độ dài 1 thì ba hàm cho cùng thứ hạng.",
     },
     {
       t: "**Recall@k** = tỉ lệ top-k thật (brute force) mà index trả về. Núm vặn lúc truy vấn: `hnsw.ef_search` (mặc định 40), `ivfflat.probes` (mặc định 1).",
@@ -60,8 +60,8 @@ BK.topic({
       why: "Chỉ 1% là `shoes` thì 40 ứng viên gần nhất có thể không có đôi giày nào. Sửa: quét lặp, partition theo tenant, hoặc lọc trước rồi brute force.",
     },
     {
-      t: "**Hybrid search**: chạy BM25 và vector song song, gộp bằng **Reciprocal Rank Fusion**: tổng `1/(k + rank)`, Elasticsearch mặc định `k = 60`.",
-      why: "Vector kém với mã sản phẩm, \"lỗi E1234\". RRF chỉ dùng thứ hạng nên không phải chỉnh trọng số (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion).",
+      t: "**Hybrid search**: chạy BM25 và vector song song, rồi gộp hai danh sách bằng **Reciprocal Rank Fusion** (RRF).",
+      why: "Vector kém với mã sản phẩm, \"lỗi E1234\". RRF cộng `1/(k + rank)` của mỗi danh sách, Elasticsearch mặc định `k = 60`; chỉ dùng thứ hạng nên không phải chỉnh trọng số (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion).",
     },
     {
       t: "**Embedding là dữ liệu dẫn xuất**: lưu kèm version model. Đổi model: sinh lại mọi vector vào index mới, chạy song song rồi chuyển đọc.",

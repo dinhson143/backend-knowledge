@@ -50,7 +50,7 @@ BK.sim({
           detail: "Ví dụ theo account id tăng dần, bất kể chiều chuyển tiền. Quy tắc không bỏ lock nào, chỉ ép cùng một thứ tự.",
         },
         {
-          note: "T2 cũng phải lấy A trước → chờ, nhưng **không giữ lock nào**.",
+          note: "T2 cũng phải lấy A trước nên chờ, nhưng **không giữ lock nào**.",
           msgs: [["T2", "A", "acquire…", "warn"]],
           set: { T2: "chờ A ⏳ (không giữ gì)" },
           detail: "T1 đang giữ A nên T2 chờ. Không ai giữ lock \"lớn hơn\" rồi chờ lock \"nhỏ hơn\", nên vòng chờ không thể hình thành.",

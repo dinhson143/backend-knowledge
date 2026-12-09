@@ -61,8 +61,8 @@ BK.topic({
           why: "Resource được đóng dù khối kết thúc bình thường hay đột ngột (https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).",
         },
         {
-          t: "**Đóng ngược thứ tự mở** — `stmt` trước, `conn` sau, vì resource sau thường dựa vào resource trước.",
-          why: "Statement dùng connection; đóng connection trước thì statement đóng trên một connection đã chết.",
+          t: "**Đóng ngược thứ tự mở** — `stmt` trước, `conn` sau.",
+          why: "Resource mở sau thường dựa vào resource mở trước: statement dùng connection, nên đóng connection trước thì statement phải đóng trên một connection đã chết.",
         },
         {
           t: "**Lỗi lúc đóng thành suppressed** — exception của thân khối được giữ làm lỗi chính.",

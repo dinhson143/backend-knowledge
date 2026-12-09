@@ -315,7 +315,7 @@ BK.problem({
       angle: "Từ đúng và bền sang chặn lạm dụng, kiểm soát rủi ro và quan sát được.",
       points: [
         {
-          t: "Giữ sức mua trong cùng transaction với việc tạo lệnh.",
+          t: "Giữ sức mua trong cùng transaction tạo lệnh.",
           why: "Hai lệnh song song đọc cùng số dư rồi cùng qua kiểm tra là lost update. Câu UPDATE có điều kiện `available >= cost` chặn được, xem Dealing with Contention.",
         },
         {

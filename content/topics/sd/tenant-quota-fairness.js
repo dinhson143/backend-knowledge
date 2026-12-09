@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**Chạy rồi đối soát** — Trừ phần chi phí thật còn thiếu; quota của tenant được phép âm.",
-          why: "AWS mô tả việc trừ theo chi phí thật sau khi gọi xong, kể cả khi đẩy quota xuống âm. Quota âm làm các request sau của chính tenant đó bị chặn tới khi nạp lại, nên tenant nặng tự trả phần vượt.",
+          why: "Theo AWS, service trừ chi phí thật sau khi gọi xong, kể cả khi quota bị đẩy xuống âm. Quota âm làm các request sau của chính tenant đó bị chặn tới khi nạp lại, nên tenant nặng tự trả phần vượt.",
         },
         {
           t: "**Trả slot và ghi usage** — Trả slot trong `finally`, ghi tenant, chi phí và throttle key vào log.",

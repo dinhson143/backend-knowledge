@@ -37,7 +37,7 @@ BK.topic({
       },
       {
         cells: ["Behavioral", "Motivation, proactivity, unstructured work, perseverance, conflict, growth", "Tech Interview Handbook"],
-        why: "Conflict đi cùng empathy; communication được chấm xuyên suốt cách bạn kể (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Khung kể chuyện: `beh-star-stories`.",
+        why: "Conflict đi cùng empathy; communication được chấm xuyên suốt cách bạn kể (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Khung kể chuyện: xem Khung STAR.",
       },
     ],
   },
@@ -54,8 +54,8 @@ BK.topic({
         why: "Câu hỏi mở rộng kiểm thiết kế ban đầu có cô lập được chỗ thay đổi không (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/delivery).",
       },
       {
-        cells: ["Behavioral", "Ảnh hưởng trong phần việc của mình", "Ảnh hưởng cả team, kéo từ 3 người"],
-        why: "Senior phải có tín hiệu tốt ở gần hết tiêu chí và đạt scope của cấp senior (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Chi tiết: `beh-senior-signals`.",
+        cells: ["Behavioral", "Ảnh hưởng trong phần việc của mình", "Ảnh hưởng cả team, từ 3 người trở lên"],
+        why: "Senior phải có tín hiệu tốt ở gần hết tiêu chí và đạt scope của cấp senior (https://www.techinterviewhandbook.org/behavioral-interview-rubrics/). Chi tiết: xem Tín hiệu senior.",
       },
     ],
   },

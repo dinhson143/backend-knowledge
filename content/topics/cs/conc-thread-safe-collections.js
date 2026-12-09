@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Không chia sẻ (queue, mỗi thread một bản)", "Riêng từng thread", "Gửi qua queue rồi gộp", "Đếm, gom kết quả"],
-        why: "Không có dữ liệu chung thì không có race; xem `conc-producer-consumer`.",
+        why: "Không có dữ liệu chung thì không có race; xem Producer–Consumer.",
       },
     ],
   },

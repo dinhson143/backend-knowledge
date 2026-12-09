@@ -68,8 +68,8 @@ BK.topic({
       why: "Giá trị đã đọc thuộc snapshot cũ. Thiếu vòng retry thì xung đột bình thường thành lỗi `500`.",
     },
     {
-      t: "**MySQL InnoDB khác PostgreSQL dù cùng tên.** Mặc định Repeatable Read; `UPDATE` và `FOR UPDATE` làm trên bản mới nhất, dùng next-key lock (https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html).",
-      why: "Đọc snapshot rồi ghi giá trị tuyệt đối không báo lỗi, nên vẫn mất cập nhật (https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html). Serializable của InnoDB chặn bằng khoá.",
+      t: "**MySQL InnoDB khác PostgreSQL dù cùng tên.** Mặc định Repeatable Read; `UPDATE` và `FOR UPDATE` làm trên bản mới nhất, dùng next-key lock.",
+      why: "Cơ chế này mô tả ở https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html. Đọc snapshot rồi ghi giá trị tuyệt đối không báo lỗi, nên vẫn mất cập nhật (https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html). Serializable của InnoDB chặn bằng khoá.",
     },
   ],
   table2Title: "Anomaly nào, chặn bằng gì",

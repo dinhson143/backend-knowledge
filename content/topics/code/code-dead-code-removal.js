@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-dead-code-removal-steps.svg",
-      caption: "Sáu bước xoá `price_v1`: ba bước đầu gom bằng chứng và đánh dấu deprecated có hạn, ba bước sau ép caller chuyển, chặn caller mới trong CI rồi xoá trong commit riêng.",
+      caption: "Sáu bước xoá `price_v1`: ba bước đầu gom bằng chứng và đánh dấu deprecated có hạn, ba bước sau chuyển caller, chặn caller mới trong CI rồi xoá.",
       source: "https://abseil.io/resources/swe-book/html/ch15.html",
     },
   ],

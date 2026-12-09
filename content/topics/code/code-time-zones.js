@@ -16,7 +16,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-time-zones-future-event.svg",
-      caption: "Lịch họp 09:00 ở Cairo lưu giờ local cộng `Africa/Cairo`, nên khi tzdb 2023a cho Ai Cập dùng lại DST, job tính lại cột UTC và lời nhắc vẫn đúng giờ; chỉ lưu UTC thì lời nhắc lệch muộn một giờ.",
+      caption: "Lịch họp 09:00 ở Cairo lưu giờ local cộng `Africa/Cairo` nên nhắc đúng giờ khi Ai Cập dùng lại DST; chỉ lưu UTC thì lời nhắc lệch muộn một giờ.",
       source: "https://data.iana.org/time-zones/tzdb/NEWS",
     },
   ],
@@ -107,8 +107,8 @@ BK.topic({
           why: "RFC 3339 là profile của ISO 8601, cho phép `t`, `z` chữ thường và dấu cách thay `T` tuỳ ứng dụng, nhưng khuyên bên phát dùng chữ hoa (https://www.rfc-editor.org/rfc/rfc3339). Chuỗi thiếu offset là giờ local không rõ zone.",
         },
         {
-          t: "**tz database là dependency** — cập nhật nó như thư viện, vì luật có khi đổi trước vài ngày.",
-          why: "Lebanon dời DST năm 2023: tzdb 2023b ra ngày 23/3 dời ngày bắt đầu DST từ 25/3 sang 20/4, rồi 2023c ngày 28/3 hoàn lại như cũ (https://data.iana.org/time-zones/tzdb/NEWS). Python `zoneinfo` đọc tz của hệ điều hành hoặc gói `tzdata`; Windows không có sẵn (https://docs.python.org/3/library/zoneinfo.html).",
+          t: "**tz database là dependency** — cập nhật nó như thư viện.",
+          why: "Luật zone có khi đổi chỉ vài ngày trước khi có hiệu lực. Lebanon dời DST năm 2023: tzdb 2023b ra ngày 23/3 dời ngày bắt đầu DST từ 25/3 sang 20/4, rồi 2023c ngày 28/3 hoàn lại như cũ (https://data.iana.org/time-zones/tzdb/NEWS). Python `zoneinfo` đọc tz của hệ điều hành hoặc gói `tzdata`; Windows không có sẵn (https://docs.python.org/3/library/zoneinfo.html).",
         },
         {
           t: "**Không dùng `datetime.utcnow()`** — nó trả datetime naive; dùng `datetime.now(timezone.utc)`.",

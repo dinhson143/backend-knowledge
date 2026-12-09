@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-dev-environment-one-command.svg",
-      caption: "Năm bước từ clone tới chạy được: dev container theo devcontainer.json, compose up --wait chờ Postgres healthy, seed chạy khi volume rỗng, app đọc địa chỉ db từ biến môi trường, down -v để dựng lại sạch.",
+      caption: "Năm bước từ clone tới chạy được: dev container, compose up --wait chờ Postgres healthy, seed khi volume rỗng, app đọc địa chỉ db từ biến môi trường, down -v để dựng lại.",
       source: "https://docs.docker.com/compose/how-tos/startup-order/",
     },
   ],

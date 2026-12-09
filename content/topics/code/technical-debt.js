@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Thận trọng, vô ý", "Sau này mới biết thiết kế tốt hơn", "Chấp nhận, refactor khi học thêm"],
-        why: "Đội giỏi vẫn gặp loại này vì hiểu biết đến muộn, nên nên coi là điều tất yếu (cùng nguồn).",
+        why: "Đội giỏi vẫn gặp loại này vì hiểu biết đến muộn, nên hãy coi nó là điều tất yếu (cùng nguồn).",
       },
     ],
   },
@@ -67,7 +67,7 @@ BK.topic({
           why: "Hai cài đặt cùng tồn tại sau abstraction nên hệ thống luôn build và chạy được (https://martinfowler.com/bliki/BranchByAbstraction.html). Không có abstraction thì bản mới phải sống trên nhánh dài và merge một lần cuối.",
         },
         {
-          t: "**Chuyển dần chỗ gọi** sang bản mới — feature flag cho chạy bản mới ở môi trường test để so với bản cũ.",
+          t: "**Chuyển dần chỗ gọi** sang bản mới — bật bằng feature flag, so hành vi với bản cũ trước.",
           why: "Fowler nêu feature flag cho chạy bản mới ở môi trường test để so hành vi với bản cũ (https://martinfowler.com/bliki/BranchByAbstraction.html).",
         },
         {
@@ -78,7 +78,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Khi được hỏi xử lý legacy: viết test mô tả hành vi, bọc sau abstraction, thay dần, đo lại tốc độ giao việc.",  ],
+    "Khi được hỏi xử lý legacy: viết test mô tả hành vi, bọc sau abstraction, thay dần, đo lại tốc độ giao việc.",
+  ],
   cards: [
     ["Lãi và gốc của nợ kỹ thuật là gì?", "Lãi là công thêm mỗi lần sửa vùng code đó; gốc là công dọn sạch vùng đó."],
     ["Khi nào nên để yên code bẩn?", "Khi vùng đó hiếm khi bị sửa, vì lãi chỉ phát sinh khi làm việc trong nó."],

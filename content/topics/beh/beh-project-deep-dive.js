@@ -32,7 +32,7 @@ BK.topic({
         rows: [
           {
             cells: ["Bối cảnh & quy mô", "Hệ thống phục vụ ai, tải bao nhiêu, team mấy người.", "“Tải cao điểm bao nhiêu?”"],
-            why: "Số quy mô cho biết bài toán khó tới đâu, như capacity estimation (xem `numbers`). Số team hay khối lượng giao dịch thể hiện scope.",
+            why: "Số quy mô cho biết bài toán khó tới đâu, như capacity estimation (xem Numbers to Know). Số team hay khối lượng giao dịch thể hiện scope.",
           },
           {
             cells: ["Kiến trúc", "Vẽ các khối chính, luồng một request, phần bạn làm.", "“Service này chết thì sao?”"],
@@ -68,7 +68,7 @@ BK.topic({
           },
           {
             cells: ["Dữ liệu", "Kích thước DB, tốc độ tăng, bảng lớn nhất, thời gian giữ dữ liệu."],
-            why: "Index, sharding, archive đều dựa vào số này (xem `sharding`, `indexing`).",
+            why: "Index, sharding, archive đều dựa vào số này; xem Database Indexing, Sharding & Partitioning.",
           },
           {
             cells: ["Chất lượng", "Latency p50/p99 của API chính, availability mục tiêu, tỉ lệ lỗi."],

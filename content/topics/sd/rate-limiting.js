@@ -68,8 +68,8 @@ BK.topic({
       why: "Bản nháp -12 (11/2026) định nghĩa `RateLimit-Policy` và `RateLimit` (https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/). Phỏng vấn thì nói \"đang được chuẩn hoá\", đừng khẳng định một định dạng.",
     },
     {
-      t: "**Limiter ở edge/API Gateway** chặn sớm; limiter trong service giữ hạn mức nghiệp vụ. Envoy đặt được local bucket trước global rate limit (Redis).",
-      why: "Local hấp thụ burst nên limiter toàn cục đỡ tải (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting). Local của Envoy áp theo từng process, hạn mức thật nhân theo số proxy.",
+      t: "**Limiter ở edge/API Gateway** chặn sớm; limiter trong service giữ hạn mức nghiệp vụ.",
+      why: "Envoy đặt được local bucket trước global rate limit (Redis): local hấp thụ burst nên limiter toàn cục đỡ tải (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting). Local của Envoy áp theo từng process, hạn mức thật nhân theo số proxy.",
     },
     {
       t: "**Client cũng tôn trọng hạn mức** — đọc `Retry-After`, retry có giới hạn với backoff và jitter.",

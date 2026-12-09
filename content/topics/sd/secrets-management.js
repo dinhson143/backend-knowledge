@@ -50,7 +50,7 @@ BK.topic({
       title: "Envelope encryption và vận hành",
       points: [
         {
-          t: "**Envelope encryption**: data key mã hoá dữ liệu, KMS key mã hoá data key. Lưu data key đã mã hoá ngay cạnh dữ liệu.",
+          t: "**Envelope encryption** — data key mã hoá dữ liệu, KMS key mã hoá data key; bản data key đã mã hoá lưu cạnh dữ liệu.",
           why: "KMS key không bao giờ rời HSM ở dạng rõ; muốn dùng phải gọi KMS (https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html).",
         },
         {
@@ -58,24 +58,24 @@ BK.topic({
           why: "AWS liệt kê lợi ích: bảo vệ data key, mã hoá cùng dữ liệu dưới nhiều khoá mà chỉ re-encrypt data key. Dùng envelope cho từng field ở app, kèm tokenization và BYOK, là bài riêng. Xem Field-Level Encryption & Tokenization.",
         },
         {
-          t: "**Lộ key trong git: thu hồi trước**, rồi xoay sang secret mới, rồi mới xoá khỏi code và log. Xoá commit không đủ.",
-          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Bản clone và fork vẫn giữ lịch sử. Xem Security Incident Response. Biết sớm key lộ đang bị dùng: xem Honeytoken & Canary Token.",
+          t: "**Lộ key: thu hồi trước** — key lộ trong git thì thu hồi, xoay sang secret mới, cuối cùng mới xoá khỏi code và log.",
+          why: "OWASP: \"Keys that were exposed should undergo immediate revocation.\" Xoá commit không đủ, vì bản clone và fork vẫn giữ lịch sử. Xem Security Incident Response. Biết sớm key lộ đang bị dùng: xem Honeytoken & Canary Token.",
         },
         {
           t: "**Xoay mật khẩu DB không downtime**: chiến lược **alternating users** giữ hai user, mỗi lần xoay đổi mật khẩu user đang không dùng.",
           why: "Trong lúc xoay, app lấy secret vẫn nhận credential hợp lệ; sau xoay cả hai user đều dùng được (https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html).",
         },
         {
-          t: "**Single user** đơn giản hơn nhưng có khoảng ngắn DB đã đổi mật khẩu mà secret chưa cập nhật. App cần retry có backoff.",
-          why: "Kết nối đang mở không bị ngắt; chỉ kết nối mới dùng credential mới.",
+          t: "**Single user** đơn giản hơn nhưng có khoảng ngắn credential bị lệch, nên app cần retry có backoff.",
+          why: "Trong khoảng đó DB đã đổi mật khẩu mà secret chưa cập nhật. Kết nối đang mở không bị ngắt; chỉ kết nối mới dùng credential mới.",
         },
         {
           t: "**Không đưa secret vào env var hay `ENV`/`ARG` của Dockerfile** khi có cách khác: mount file hoặc nạp từ store vào bộ nhớ.",
           why: "Env var được process con kế thừa và dễ lọt vào log hay crash dump. `ENV`/`ARG` dùng lúc build còn nằm lại trong image cuối (https://docs.docker.com/build/building/secrets/).",
         },
         {
-          t: "CI/CD dùng credential ngắn hạn qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích. Bật quét secret trước commit.",
-          why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline.",
+          t: "**CI/CD dùng credential ngắn hạn** qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích.",
+          why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline. Bật thêm quét secret trước commit.",
         },
       ],
     },

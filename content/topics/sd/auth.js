@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Server lưu gì", "Bản ghi session; cookie chỉ chứa id", "Không lưu; claim nằm trong token"],
-        why: "Session id chỉ là con trỏ, phải tra server. JWT ghi sẵn claim và ký (RFC 7519 — https://www.rfc-editor.org/rfc/rfc7519).",
+        why: "Session id chỉ là con trỏ, phải tra server. JWT ghi sẵn claim và ký (RFC 7519, https://www.rfc-editor.org/rfc/rfc7519).",
       },
       {
         cells: ["Kiểm mỗi request", "Tra kho session (mạng + I/O)", "Kiểm chữ ký + `exp` tại chỗ"],
@@ -44,28 +44,28 @@ BK.topic({
   },
   points: [
     {
-      t: "**OAuth 2.0 có 4 vai**: user, client, authorization server, resource server. Nó là **authorization framework**, không nói cách xác thực user (RFC 6749 §1.1 — https://www.rfc-editor.org/rfc/rfc6749).",
-      why: "App nhận token có `scope` hẹp mà không cần mật khẩu của user. Access token không nói user là ai, nên dùng nó để đăng nhập là sai mục đích.",
+      t: "**OAuth 2.0 có 4 vai**: user, client, authorization server, resource server. Nó là **authorization framework**, không nói cách xác thực user (RFC 6749 §1.1).",
+      why: "App nhận token có `scope` hẹp mà không cần mật khẩu của user (https://www.rfc-editor.org/rfc/rfc6749). Access token không nói user là ai, nên dùng nó để đăng nhập là sai mục đích.",
     },
     {
-      t: "**Authorization code + PKCE là luồng mặc định**. Client gửi `code_challenge` (SHA-256 của `code_verifier` 43–128 ký tự), lúc đổi code gửi `code_verifier` (https://www.rfc-editor.org/rfc/rfc7636).",
-      why: "`code` đi qua trình duyệt nên có thể bị chặn; thiếu verifier thì code vô dụng. RFC 9700 (1/2025): public client **MUST** dùng PKCE, `redirect_uri` phải khớp chính xác (https://www.rfc-editor.org/rfc/rfc9700).",
+      t: "**Authorization code + PKCE là luồng mặc định**. Client gửi `code_challenge` (SHA-256 của `code_verifier` 43–128 ký tự), lúc đổi code gửi `code_verifier`.",
+      why: "`code` đi qua trình duyệt nên có thể bị chặn; thiếu verifier thì code vô dụng (https://www.rfc-editor.org/rfc/rfc7636). RFC 9700 (1/2025): public client **MUST** dùng PKCE, `redirect_uri` phải khớp chính xác (https://www.rfc-editor.org/rfc/rfc9700).",
     },
     {
-      t: "**OIDC thêm ID Token** khi `scope` có `openid`: JWT với `iss`, `sub`, `aud`, `exp`, `iat`. Client kiểm `iss`, `aud`, chữ ký, `exp`, `nonce` (https://openid.net/specs/openid-connect-core-1_0.html).",
-      why: "ID token dành cho client, access token dành cho API. Bỏ kiểm `aud` thì token phát cho app khác cũng đăng nhập được app bạn.",
+      t: "**OIDC thêm ID Token** khi `scope` có `openid`: JWT với `iss`, `sub`, `aud`, `exp`, `iat`. Client kiểm `iss`, `aud`, chữ ký, `exp`, `nonce`.",
+      why: "ID token dành cho client, access token dành cho API (https://openid.net/specs/openid-connect-core-1_0.html). Bỏ kiểm `aud` thì token phát cho app khác cũng đăng nhập được app bạn.",
     },
     {
       t: "**Access token vài phút + refresh token dài hạn**. RFC 9700: refresh token của public client phải gắn với client (sender-constrained) hoặc **xoay vòng** (rotation).",
       why: "Access token đi khắp nơi nên phải sống ngắn. Rotation phát hiện trộm: token cũ dùng lại nghĩa là hai bên cùng cầm, server thu hồi cả chuỗi.",
     },
     {
-      t: "**JWT được ký, không mã hoá**: ai cũng đọc được payload. Server cố định thuật toán (`RS256`/`ES256`), không tin `alg` trong header (RFC 8725 — https://www.rfc-editor.org/rfc/rfc8725).",
-      why: "Tin header thì kẻ tấn công đổi `alg` thành `none`, hoặc đổi RS256 thành HS256 rồi ký bằng public key.",
+      t: "**JWT được ký, không mã hoá**: ai cũng đọc được payload. Server cố định thuật toán (`RS256`/`ES256`), không tin `alg` trong header (RFC 8725).",
+      why: "Tin header thì kẻ tấn công đổi `alg` thành `none`, hoặc đổi RS256 thành HS256 rồi ký bằng public key (https://www.rfc-editor.org/rfc/rfc8725).",
     },
     {
-      t: "**Session trên web**: cookie `Secure`, `HttpOnly`, `SameSite`, tiền tố `__Host-`; id từ CSPRNG, ≥ 64 bit entropy; **đổi id sau đăng nhập** (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
-      why: "`HttpOnly` chặn XSS đọc cookie, `SameSite` giảm CSRF. Không đổi id thì bị session fixation: kẻ tấn công cài sẵn id rồi chờ nạn nhân đăng nhập.",
+      t: "**Session trên web**: cookie `Secure`, `HttpOnly`, `SameSite`, tiền tố `__Host-`; id từ CSPRNG, ≥ 64 bit entropy; **đổi id sau đăng nhập**.",
+      why: "`HttpOnly` chặn XSS đọc cookie, `SameSite` giảm CSRF. Không đổi id thì bị session fixation: kẻ tấn công cài sẵn id rồi chờ nạn nhân đăng nhập (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
     },
     {
       t: "**Kiểm quyền hai lớp**: gateway kiểm `scope` thô; service kiểm **từng tài nguyên**. RBAC phổ biến; chia sẻ tài liệu cần mô hình quan hệ.",
@@ -126,8 +126,8 @@ BK.topic({
   tips: [
     "Trả lời theo lớp: ai cấp (IdP qua OIDC, đừng tự xây), credential gì, ai kiểm, **thu hồi** thế nào.",
     {
-      t: "`401` là chưa xác thực hoặc token sai; `403` là biết bạn là ai nhưng không có quyền (RFC 9110 §15.5.2, §15.5.4 — https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2).",
-      why: "401 thì client refresh hoặc đăng nhập lại; 403 thì đăng nhập lại vô ích. Trả sai mã làm client refresh mãi.",
+      t: "`401` là chưa xác thực hoặc token sai; `403` là biết bạn là ai nhưng không có quyền (RFC 9110 §15.5.2, §15.5.4).",
+      why: "401 thì client refresh hoặc đăng nhập lại; 403 thì đăng nhập lại vô ích. Trả sai mã làm client refresh mãi (https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2).",
     },
   ],
   cards: [

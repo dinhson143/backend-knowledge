@@ -86,6 +86,21 @@ BK.topic({
   ],
   sections: [
     {
+      title: "Quy trình sửa một truy vấn chậm",
+      intro: "Năm bước nối tiếp: đo, lấy plan, tìm node đáng ngờ, sửa, xác nhận.",
+      flow: true,
+      points: [
+        "**Lấy câu tốn nhất** — `pg_stat_statements` sắp theo `total_exec_time`, kèm tham số thật.",
+        "**Lấy plan thật** — chạy `EXPLAIN (ANALYZE, BUFFERS)` trên dữ liệu thật; câu ghi thì `ROLLBACK`.",
+        "**Tìm node đáng ngờ** — node tốn thời gian nhất (nhân `loops`) và node ước lượng lệch nhất.",
+        "**Sửa nguyên nhân** — viết lại điều kiện, index đúng thứ tự cột, `ANALYZE`, extended statistics hoặc keyset.",
+        {
+          t: "**Xác nhận** — chạy lại `EXPLAIN ANALYZE` và theo dõi chi phí ghi của index mới.",
+          why: "Mỗi index làm chậm mọi lần ghi, nên index mới phải đáng giá so với chi phí đó.",
+        },
+      ],
+    },
+    {
       title: "Mẫu viết lại hay gặp",
       intro: "Bảy lỗi viết truy vấn làm planner đọc hoặc sắp xếp dư. Luôn so plan trước và sau khi sửa.",
       table: {
@@ -121,21 +136,6 @@ BK.topic({
           },
         ],
       },
-    },
-    {
-      title: "Quy trình sửa một truy vấn chậm",
-      intro: "Năm bước nối tiếp: đo, lấy plan, tìm node đáng ngờ, sửa, xác nhận.",
-      flow: true,
-      points: [
-        "**Lấy câu tốn nhất** — `pg_stat_statements` sắp theo `total_exec_time`, kèm tham số thật.",
-        "**Lấy plan thật** — chạy `EXPLAIN (ANALYZE, BUFFERS)` trên dữ liệu thật; câu ghi thì `ROLLBACK`.",
-        "**Tìm node đáng ngờ** — node tốn thời gian nhất (nhân `loops`) và node ước lượng lệch nhất.",
-        "**Sửa nguyên nhân** — viết lại điều kiện, index đúng thứ tự cột, `ANALYZE`, extended statistics hoặc keyset.",
-        {
-          t: "**Xác nhận** — chạy lại `EXPLAIN ANALYZE` và theo dõi chi phí ghi của index mới.",
-          why: "Mỗi index làm chậm mọi lần ghi, nên index mới phải đáng giá so với chi phí đó.",
-        },
-      ],
     },
   ],
   tips: [

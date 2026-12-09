@@ -41,7 +41,7 @@ BK.topic({
   points: [
     {
       t: "**Mặc định của probe**: `periodSeconds` 10, `timeoutSeconds` 1, `failureThreshold` 3, `successThreshold` 1 (liveness và startup **bắt buộc** 1). HTTP 200–399 là thành công.",
-      why: "Nguồn: https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/ và https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/. Timeout 1 giây dễ vượt khi GC dừng hay CPU throttle, nên đặt theo p99 thật.",
+      why: "Timeout 1 giây dễ vượt khi GC dừng hay CPU throttle, nên đặt theo p99 thật (https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/, https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).",
     },
     {
       t: "**`requests` xếp lịch, `limits` chặn trần**: vượt CPU bị throttle dù node rảnh, vượt memory có thể bị **OOM kill**. Request thiếu thì bằng limit.",
@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**`CrashLoopBackOff`**: restart với độ trễ 10s, 20s, 40s… tối đa 300 giây, reset khi chạy ổn 10 phút.",
-      why: "Nguồn: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/. Sửa xong vẫn có thể chờ tới 5 phút; debug bằng `kubectl logs --previous`, exit code 137 thường là OOM.",
+      why: "Sửa xong vẫn có thể chờ tới 5 phút; debug bằng `kubectl logs --previous`, exit code 137 thường là OOM (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).",
     },
     {
       t: "**Rollout an toàn**: `minReadySeconds` (mặc định 0), `progressDeadlineSeconds` (mặc định 600), CI chạy `kubectl rollout status` rồi rollback khi mã khác 0.",
@@ -64,8 +64,8 @@ BK.topic({
       why: "PDB áp qua Eviction API như `kubectl drain`; xoá pod trực tiếp bỏ qua nó (https://kubernetes.io/docs/concepts/workloads/pods/disruptions/). Không có PDB, nâng cấp node pool có thể drain cả 3 replica trong vài phút.",
     },
     {
-      t: "**HPA**: `ceil(currentReplicas × currentMetric / desiredMetric)`, mỗi 15 giây, bỏ lệch dưới 10%, scale down lấy đề xuất cao nhất trong 300 giây. Utilization tính **theo request**.",
-      why: "Nguồn: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/. Không khai CPU request thì HPA theo CPU không có mẫu số để tính; scale node ở bài `eks`.",
+      t: "**HPA** tính số replica bằng `ceil(currentReplicas × currentMetric / desiredMetric)`; utilization tính **theo request**.",
+      why: "HPA chạy mỗi 15 giây, bỏ qua lệch dưới 10%, và khi scale down lấy đề xuất cao nhất trong 300 giây (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Không khai CPU request thì HPA theo CPU không có mẫu số để tính; scale node ở bài `eks`.",
     },
   ],
   sections: [
@@ -181,7 +181,7 @@ BK.topic({
       points: [
         {
           t: "**Làm schema tương thích hai bản**: bản app cũ và mới chạy được trên cùng schema (expand, rồi contract).",
-          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Các bước expand/contract xem `deployment-safety`.",
+          why: "Rolling update có lúc pod cũ và mới cùng chạy, nên schema phải phục vụ cả hai. Các bước expand/contract xem Zero-downtime Deployment.",
         },
         {
           t: "**Chạy migration bằng Job riêng**, không chạy trong lúc app khởi động.",

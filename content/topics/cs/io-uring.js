@@ -24,7 +24,7 @@ BK.topic({
   sections: [
     {
       title: "Một vòng gửi và nhận kết quả",
-      intro: "Bốn bước dưới đây lặp lại suốt đời app. Chỉ bước đầu chạy một lần.",
+      intro: "Bước đầu chạy một lần; ba bước sau lặp lại suốt đời app.",
       flow: true,
       points: [
         {

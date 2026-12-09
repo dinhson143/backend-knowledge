@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-serialization-pickle-rce.svg",
-      caption: "json làm mất kiểu khi round trip; pickle.loads trên cache dùng chung gọi callable của payload nên chạy code trong worker.",
+      caption: "`json` làm mất kiểu khi round trip; `pickle.loads` trên cache dùng chung gọi callable của payload nên chạy code trong worker.",
       source: "https://docs.python.org/3/library/pickle.html",
     },
   ],
@@ -133,10 +133,6 @@ BK.topic({
     {
       title: "Bẫy hay gặp",
       points: [
-        {
-          t: "**`pickle.loads` dữ liệu từ ngoài** là lỗ hổng chạy code từ xa, kể cả khi đọc từ cache hay queue nội bộ.",
-          why: "`__reduce__` trả một callable và tham số; unpickle gọi callable đó để dựng object (https://docs.python.org/3/library/pickle.html). Ai ghi được vào Redis, S3 hay queue là đưa được payload vào. Cần pickle thì ký bằng `hmac` và kiểm trước khi `loads`.",
-        },
         {
           t: "**Chỗ hợp với `pickle`** là dữ liệu tin cậy trong cùng codebase: `multiprocessing`, cache cục bộ, checkpoint ngắn hạn.",
           why: "`multiprocessing` pickle mọi object gửi giữa process (https://docs.python.org/3/library/multiprocessing.html). Class được pickle theo tên đầy đủ, không theo giá trị, nên đổi tên hay chuyển module là file cũ không đọc được (https://docs.python.org/3/library/pickle.html).",

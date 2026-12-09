@@ -39,12 +39,12 @@ BK.topic({
   },
   points: [
     {
-      t: "**`sys.getrefcount(x)` luôn dư 1** vì chính lời gọi giữ tham chiếu: `x = []` → `2`. Object immortal như `None` có số cố định: `3221225472` trên 3.14.6.",
-      why: "Đừng tin giá trị ngoài 0 hoặc 1 (https://docs.python.org/3/library/sys.html). Immortal object (PEP 683, 3.12) không bao giờ bị sửa refcount (https://docs.python.org/3/glossary.html).",
+      t: "**`sys.getrefcount(x)` luôn dư 1** vì chính lời gọi giữ tham chiếu: `x = []` → `2`.",
+      why: "Object immortal như `None` có số cố định: `3221225472` trên 3.14.6. Đừng tin giá trị ngoài 0 hoặc 1 (https://docs.python.org/3/library/sys.html). Immortal object (PEP 683, 3.12) không bao giờ bị sửa refcount (https://docs.python.org/3/glossary.html).",
     },
     {
-      t: "**GC chia thế hệ** — object mới ở thế hệ 0, sống sót thì lên. Chỉ container được theo dõi: `gc.is_tracked(0)` → `False`, `gc.is_tracked([])` → `True`.",
-      why: "Đa số object chết trẻ nên quét nhóm mới hiệu quả hơn (https://docs.python.org/3/library/gc.html). `gc.get_threshold()` → `(2000, 10, 10)` trên 3.14.6, docs không cam kết.",
+      t: "**GC chia thế hệ** — object mới ở thế hệ 0, sống sót thì lên thế hệ sau.",
+      why: "Chỉ container được theo dõi: `gc.is_tracked(0)` → `False`, `gc.is_tracked([])` → `True`. Đa số object chết trẻ nên quét nhóm mới hiệu quả hơn (https://docs.python.org/3/library/gc.html). `gc.get_threshold()` → `(2000, 10, 10)` trên 3.14.6, docs không cam kết.",
     },
     {
       t: "**3.14 đổi rồi đổi lại GC** — 3.14.0–3.14.4 dùng GC incremental; từ **3.14.5** quay về GC theo thế hệ của 3.13 vì tốn bộ nhớ.",
@@ -59,8 +59,8 @@ BK.topic({
       why: "Gán `self.last_error = e` giữ vòng exception, traceback, frame; đây là nguồn vòng hay gặp (https://docs.python.org/3/reference/datamodel.html). Xem Scope, Closures & Late Binding.",
     },
     {
-      t: "**Đừng đóng resource bằng `__del__`** — không chắc chạy lúc thoát, exception bị bỏ qua. Dùng `with` hoặc `weakref.finalize(obj, fn, *args)`.",
-      why: "Cảnh báo ở `object.__del__` (https://docs.python.org/3/reference/datamodel.html). Callback của `finalize` không được giữ tham chiếu tới object (https://docs.python.org/3/library/weakref.html).",
+      t: "**Đừng đóng resource bằng `__del__`** — dùng `with` hoặc `weakref.finalize(obj, fn, *args)`.",
+      why: "`__del__` không chắc chạy lúc thoát và exception trong nó bị bỏ qua: xem cảnh báo ở `object.__del__` (https://docs.python.org/3/reference/datamodel.html). Callback của `finalize` không được giữ tham chiếu tới object (https://docs.python.org/3/library/weakref.html).",
     },
     {
       t: "**Bản free-threaded dùng biased reference counting** — immortal nhiều object hơn, GC stop-the-world, thường tốn RAM hơn.",

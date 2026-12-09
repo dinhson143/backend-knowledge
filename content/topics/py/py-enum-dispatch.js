@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-enum-dispatch-mro.svg",
-      caption: "singledispatch đi theo MRO của Status nên hàm cho str thắng hàm cho Enum, tới khi đăng ký hàm riêng cho StrEnum.",
+      caption: "`singledispatch` đi theo MRO của `Status` nên hàm cho `str` thắng hàm cho `Enum`, tới khi đăng ký hàm riêng cho `StrEnum`.",
       source: "https://docs.python.org/3/library/functools.html#functools.singledispatch",
     },
   ],

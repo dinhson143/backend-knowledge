@@ -33,7 +33,7 @@ BK.sim({
           detail: "Replica vẫn `name=Old` dù primary đã gửi WAL (PostgreSQL) hoặc binlog (MySQL). Trễ do mạng, do đang áp transaction lớn hoặc chịu quá nhiều query đọc.",
         },
         {
-          note: "Reload ngay: đọc vào replica → user thấy **tên cũ**, tưởng lưu lỗi.",
+          note: "User reload ngay, lần đọc vào replica nên thấy **tên cũ** và tưởng lưu lỗi.",
           msgs: [
             ["user", "app", "GET profile"],
             ["app", "replica", "SELECT"],

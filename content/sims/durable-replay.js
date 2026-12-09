@@ -40,7 +40,7 @@ BK.sim({
           detail: "Lệnh code phát ra khớp từng event trong history, nên trạng thái dựng lại giống hệt lúc Worker 1 chết.",
         },
         {
-          note: "Bước chưa có trong history → gọi thật `ship` và workflow xong.",
+          note: "Bước 3 chưa có trong history nên Worker 2 gọi thật `ship`, workflow xong.",
           msgs: [["w2", "svc", "ship order#42"], ["svc", "w2", "ok", "ok"], ["w2", "engine", "WorkflowCompleted", "ok"]],
           set: { engine: "history: charge ✓ · reserve ✓ · ship ✓", w2: "xong" },
           good: ["engine", "svc"],
@@ -66,7 +66,7 @@ BK.sim({
           detail: "Replay chạy lại cùng code, nhưng `now()` giờ trả 18:02.",
         },
         {
-          note: "Code rẽ sang `schedule_tomorrow`, không khớp lệnh `charge` trong history → **non-deterministic error**.",
+          note: "Code rẽ sang `schedule_tomorrow`, lệch lệnh `charge` trong history nên engine báo **non-deterministic error**.",
           msgs: [["w2", "engine", "lệnh: schedule_tomorrow ≠ charge", "err"]],
           set: { engine: "❌ non-determinism", w2: "kẹt" },
           bad: ["w2", "engine"],

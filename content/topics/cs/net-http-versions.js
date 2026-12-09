@@ -52,8 +52,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**QUIC chạy trên UDP** để triển khai được trên OS và mạng hiện có (https://www.rfc-editor.org/rfc/rfc9000#section-1). Giao thức tầng 4 mới khó đi qua thiết bị mạng.",
-      why: "UDP không có thứ tự, ACK, congestion control, nên QUIC tự làm (https://www.rfc-editor.org/rfc/rfc9002). Đổi lại QUIC khôi phục theo từng stream.",
+      t: "**QUIC chạy trên UDP** để triển khai được trên OS và mạng hiện có (https://www.rfc-editor.org/rfc/rfc9000#section-1).",
+      why: "Giao thức tầng 4 mới khó đi qua thiết bị mạng. UDP không có thứ tự, ACK, congestion control, nên QUIC tự làm (https://www.rfc-editor.org/rfc/rfc9002). Đổi lại QUIC khôi phục theo từng stream.",
     },
     {
       t: "**Không có UDP thì về TCP**: client SHOULD thử HTTP trên TCP (https://www.rfc-editor.org/rfc/rfc9114#section-3.1). Server quảng bá HTTP/3 bằng `Alt-Svc: h3=\":443\"`.",

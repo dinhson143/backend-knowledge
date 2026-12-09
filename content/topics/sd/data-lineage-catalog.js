@@ -23,30 +23,6 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Mô hình của OpenLineage",
-      table: {
-        head: ["Thực thể", "Là gì", "Định danh"],
-        rows: [
-          {
-            cells: ["Job", "Quá trình đọc hoặc ghi dataset: task Airflow, model dbt, một query.", "Namespace cộng name, ví dụ `{dag_id}.{task_id}`."],
-            why: "Cron chạy script Python thực hiện `CREATE TABLE x AS SELECT * FROM y` thì script là job (https://openlineage.io/docs/spec/object-model). Namespace của job thường đặt trong config của client; name duy nhất trong namespace (https://openlineage.io/docs/spec/naming).",
-          },
-          {
-            cells: ["Run", "Một lần chạy của job tại một thời điểm.", "`runId` là UUID do client sinh, nên dùng UUIDv7."],
-            why: "Client giữ cùng `runId` cho mọi event của một run. Facet `nominalTime` ghi giờ lịch dự kiến; facet `parent` nối run của task với run của DAG cha (https://openlineage.io/docs/spec/object-model).",
-          },
-          {
-            cells: ["Dataset", "Bảng trong database, object trong bucket, hoặc thư mục.", "Namespace theo vị trí vật lý cộng name."],
-            why: "Namespace và name gộp lại phải đủ để định danh dataset trong cả hệ sinh thái dữ liệu (https://openlineage.io/docs/spec/object-model). Spec cảnh báo với Snowflake: đổi định dạng account giữa chừng thì node lineage cũ và mới không nối được (https://openlineage.io/docs/spec/naming).",
-          },
-          {
-            cells: ["Facet", "Mẩu metadata gắn vào job, run hoặc dataset.", "Tên facet như `schema`, `sql`, `columnLineage`."],
-            why: "Spec viết bằng OpenAPI và cho thêm facet tự định nghĩa (https://openlineage.io/docs/). Metadata ít đổi như schema nằm ở dataset facet; số liệu đổi mỗi run nằm ở input facet hoặc output facet (https://openlineage.io/docs/spec/object-model).",
-          },
-        ],
-      },
-    },
-    {
       title: "Một batch run phát event thế nào",
       intro: "Bốn bước từ lúc job chạy tới khi lineage có trong backend.",
       flow: true,
@@ -91,6 +67,30 @@ BK.topic({
           why: "Catalog giữ owner, mô tả và lineage cạnh nhau nên danh sách downstream thành danh sách người cần báo. Đổi không tương thích ngược thì dùng version mới theo data contract. Xem Data Quality & Data Contract.",
         },
       ],
+    },
+    {
+      title: "Mô hình của OpenLineage",
+      table: {
+        head: ["Thực thể", "Là gì", "Định danh"],
+        rows: [
+          {
+            cells: ["Job", "Quá trình đọc hoặc ghi dataset: task Airflow, model dbt, một query.", "Namespace cộng name, ví dụ `{dag_id}.{task_id}`."],
+            why: "Cron chạy script Python thực hiện `CREATE TABLE x AS SELECT * FROM y` thì script là job (https://openlineage.io/docs/spec/object-model). Namespace của job thường đặt trong config của client; name duy nhất trong namespace (https://openlineage.io/docs/spec/naming).",
+          },
+          {
+            cells: ["Run", "Một lần chạy của job tại một thời điểm.", "`runId` là UUID do client sinh, nên dùng UUIDv7."],
+            why: "Client giữ cùng `runId` cho mọi event của một run. Facet `nominalTime` ghi giờ lịch dự kiến; facet `parent` nối run của task với run của DAG cha (https://openlineage.io/docs/spec/object-model).",
+          },
+          {
+            cells: ["Dataset", "Bảng trong database, object trong bucket, hoặc thư mục.", "Namespace theo vị trí vật lý cộng name."],
+            why: "Namespace và name gộp lại phải đủ để định danh dataset trong cả hệ sinh thái dữ liệu (https://openlineage.io/docs/spec/object-model). Spec cảnh báo với Snowflake: đổi định dạng account giữa chừng thì node lineage cũ và mới không nối được (https://openlineage.io/docs/spec/naming).",
+          },
+          {
+            cells: ["Facet", "Mẩu metadata gắn vào job, run hoặc dataset.", "Tên facet như `schema`, `sql`, `columnLineage`."],
+            why: "Spec viết bằng OpenAPI và cho thêm facet tự định nghĩa (https://openlineage.io/docs/). Metadata ít đổi như schema nằm ở dataset facet; số liệu đổi mỗi run nằm ở input facet hoặc output facet (https://openlineage.io/docs/spec/object-model).",
+          },
+        ],
+      },
     },
     {
       title: "Ví dụ: tìm downstream từ event (Python 3)",

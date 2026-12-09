@@ -225,7 +225,7 @@ BK.problem({
       points: [
         {
           t: "Start queue đọc và chia lô; work queue xử lý từng lô song song.",
-          why: "Hai queue tách việc đọc tuần tự khỏi việc ghi song song. Lô cỡ một nghìn dòng đủ nhỏ để thử lại rẻ, đủ lớn để không tốn chi phí message.",
+          why: "Hai queue tách bước đọc tuần tự khỏi bước ghi song song. Lô cỡ một nghìn dòng đủ nhỏ để thử lại rẻ, đủ lớn để không tốn chi phí message.",
         },
         {
           t: "Trần song song và rate limit ghi vào DB chính.",

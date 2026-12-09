@@ -91,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Bỏ metric không ai đọc** — metric không nằm trong dashboard, alert hay recording rule nào.",
-          why: "Đây là cách dọn suy luận từ thực tế: thu thập metric chỉ có ích khi có người đọc. Bỏ bằng `metric_relabel_configs` ở scrape để không tốn lưu trữ.",
+          why: "Cách dọn này suy ra từ thực tế: thu thập metric chỉ có ích khi có người đọc. Bỏ bằng `metric_relabel_configs` ở scrape để không tốn lưu trữ.",
         },
       ],
     },

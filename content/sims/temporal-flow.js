@@ -60,7 +60,7 @@ BK.sim({
           set: { hist: "history: … · WorkflowExecutionCompleted", worker: "rảnh", match: "order-tq: trống" },
           good: ["hist", "db"],
           detail: "Worker replay execution từ đầu theo Event History rồi gửi Commands về server để hoàn tất Workflow Task (https://docs.temporal.io/tasks). Xem mô phỏng Durable execution để thấy trường hợp worker chết giữa chừng.",
-          lesson: "Mỗi bước tiến của workflow là một vòng History tạo task → Matching giữ task → Worker kéo task → Worker trả Command hoặc kết quả → History ghi event, nên code chạy trên worker còn server chỉ lưu và điều phối.",
+          lesson: "Mỗi bước tiến của workflow là một vòng: History tạo task, Matching giữ task, Worker kéo task rồi trả Command hoặc kết quả, History ghi event; code chạy trên worker, server chỉ lưu và điều phối.",
         },
       ],
     },

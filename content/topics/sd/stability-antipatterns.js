@@ -57,7 +57,7 @@ BK.topic({
       points: [
         {
           t: "**Phụ thuộc chậm** — Payment API trả lời chậm chứ không lỗi hẳn.",
-          why: "Lỗi hẳn trả về ngay và giải phóng thread; phản hồi chậm giữ thread suốt thời gian chờ (https://media.pragprog.com/titles/mnee2/antipatterns.pdf). Vì vậy chậm nguy hơn chết.",
+          why: "Đây là antipattern slow responses: lỗi hẳn trả thread về ngay, còn phản hồi chậm giữ thread suốt thời gian chờ, nên chậm nguy hơn chết (https://media.pragprog.com/titles/mnee2/antipatterns.pdf).",
         },
         {
           t: "**Thread kẹt, pool cạn** — order service chờ không timeout nên mọi thread đều đang chờ.",

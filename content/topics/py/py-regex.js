@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-regex-log-groups.svg",
-      caption: "Mỗi named group trong pattern bắt một trường của dòng log, và non-greedy <.*?> khớp ngắn nhất thay vì cả chuỗi.",
+      caption: "Mỗi named group trong pattern bắt một trường của dòng log, và non-greedy `<.*?>` khớp ngắn nhất thay vì cả chuỗi.",
       source: "https://docs.python.org/3/library/re.html",
     },
   ],

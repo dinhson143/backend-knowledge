@@ -94,7 +94,7 @@ BK.topic({
       },
       points: [
         {
-          t: "**Retention thắng deletion** — một bản ghi vừa có hạn giữ vừa có lệnh xoá thì việc xoá vĩnh viễn bị treo.",
+          t: "**Retention thắng deletion** — một bản ghi vừa có hạn giữ vừa có lệnh xoá thì bước xoá vĩnh viễn bị treo.",
           why: "Microsoft Purview ghi hai luật mặc định: retention luôn thắng xoá vĩnh viễn, và hạn giữ dài nhất thắng, trừ khi dùng priority cleanup (https://learn.microsoft.com/en-us/purview/retention). Lệnh xoá vẫn có thể ẩn bản ghi khỏi người dùng trong lúc treo.",
         },
         {

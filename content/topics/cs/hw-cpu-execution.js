@@ -31,14 +31,6 @@ BK.topic({
   },
   points: [
     {
-      t: "**Pipeline** chia lệnh thành nhiều giai đoạn để nhiều lệnh chạy chồng nhau; **hazard** buộc lệnh sau chờ lệnh trước.",
-      why: "CS61C dạy pipeline 5 giai đoạn của RISC-V và các loại hazard (https://cs61c.org/). Nhánh là hazard điều khiển: chưa biết hướng thì chưa biết nạp lệnh nào, và chờ kết quả so sánh có thể phí hàng chục chu kỳ (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
-    },
-    {
-      t: "**Branch misprediction**: CPU chạy trước theo hướng đoán; đoán sai thì bỏ phần đã làm và nạp lại pipeline từ hướng đúng.",
-      why: "Lệnh chạy trước chưa được ghi vào register hay bộ nhớ nên bỏ được, nhưng mỗi lần sai tốn nhiều chu kỳ và có thể là giới hạn hiệu năng chính (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
-    },
-    {
       t: "**Cách đoán**: heuristic đơn giản đoán nhánh lùi (vòng lặp) là nhảy, nhánh tiến (`if`) là không.",
       why: "Bộ đoán hiện đại theo dõi lịch sử từng nhánh. Còn lại số ít nhánh gần như không đoán được: nhánh phụ thuộc mạnh vào dữ liệu, không tương quan với lịch sử (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
     },
@@ -62,11 +54,11 @@ BK.topic({
       points: [
         {
           t: "**Pipeline chạy chồng lệnh**: mỗi chu kỳ một lệnh mới vào giai đoạn đầu.",
-          why: "Lệnh chia thành giai đoạn như IF, ID, EX, MEM, WB trong pipeline 5 giai đoạn của RISC-V (https://cs61c.org/). Muốn pipeline đầy thì CPU phải biết lệnh kế tiếp.",
+          why: "Lệnh chia thành giai đoạn như IF, ID, EX, MEM, WB trong pipeline 5 giai đoạn của RISC-V; **hazard** buộc lệnh sau chờ lệnh trước (https://cs61c.org/). Muốn pipeline đầy thì CPU phải biết lệnh kế tiếp.",
         },
         {
           t: "**Gặp nhánh**, CPU đoán hướng và nạp tiếp lệnh theo hướng đó.",
-          why: "Chờ kết quả so sánh có thể phí hàng chục chu kỳ, nên CPU chạy trước theo hướng đoán (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
+          why: "Nhánh là hazard điều khiển: chưa biết hướng thì chưa biết nạp lệnh nào. Chờ kết quả so sánh có thể phí hàng chục chu kỳ, nên CPU chạy trước theo hướng đoán (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
         },
         {
           t: "**Nhánh tính xong mà đoán sai**: lệnh nạp theo hướng sai bị bỏ.",
@@ -74,7 +66,7 @@ BK.topic({
         },
         {
           t: "**Nạp lại từ hướng đúng**; các chu kỳ đã dùng là phần mất.",
-          why: "Dữ liệu đã sort làm `x >= 128` đổi hướng một lần nên gần như luôn đoán đúng; dữ liệu ngẫu nhiên sai khoảng một nửa và mất chu kỳ mỗi lần sai.",
+          why: "Mỗi lần đoán sai tốn nhiều chu kỳ, và với nhánh khó đoán đây có thể là giới hạn hiệu năng chính (https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf).",
         },
       ],
     },

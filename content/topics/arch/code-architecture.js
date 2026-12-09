@@ -7,7 +7,7 @@ BK.topic({
   needs: ["solid"],
   tldr: {
     t: "Mọi kiểu đều trả lời: **code nào được phụ thuộc code nào**. Hexagonal, Onion, Clean **đảo ngược** để phụ thuộc hướng vào domain. Vertical Slice cắt theo tính năng.",
-    why: "Layered cho business biết data access, vì gọi từ trên xuống là tự nhiên nhất. Hexagonal/Onion/Clean dùng Dependency Inversion: core định nghĩa interface, hạ tầng cài đặt.",
+    why: "Layered cho tầng business biết tầng data access, vì gọi từ trên xuống là cách tự nhiên nhất. Hexagonal/Onion/Clean dùng Dependency Inversion: core định nghĩa interface, hạ tầng cài đặt.",
   },
   story: {
     problem: "Sau một năm, service gọi thẳng ORM, controller chứa luật; test một luật giảm giá phải dựng cả DB.",
@@ -97,7 +97,7 @@ BK.topic({
               "Chia lõi thành domain model, domain services, application services.",
               "Jeffrey Palermo, 2008",
             ],
-            why: "Luật áp lên nhiều entity khác code điều phối một use case (mở transaction, gọi repository). Nguồn: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/",
+            why: "Domain services chứa luật áp lên nhiều entity; application services chứa code điều phối một use case (mở transaction, gọi repository). Nguồn: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/",
           },
           {
             cells: [

@@ -23,6 +23,29 @@ BK.topic({
   ],
   sections: [
     {
+      title: "Tra thay đổi khi có sự cố",
+      intro: "Bốn bước nối tiếp, chạy song song với điều phối sự cố.",
+      flow: true,
+      points: [
+        {
+          t: "**Lấy mốc triệu chứng** — xác định lúc metric bắt đầu xấu, không phải lúc alert kêu.",
+          why: "Alert thường kêu sau một khoảng chờ; lấy mốc alert dễ bỏ sót thay đổi nằm ngay trước triệu chứng.",
+        },
+        {
+          t: "**Lọc change log** theo service lỗi và các service nó phụ thuộc, trong cửa sổ trước mốc đó.",
+          why: "PagerDuty dùng hai cách tương quan đơn giản: thay đổi trên chính service trong 24 giờ qua, và thay đổi trên service liên quan (https://docs.pagerduty.com/ai-automation/aiops/recent-changes). Con số 24 giờ là mặc định của sản phẩm đó, không phải quy tắc chung.",
+        },
+        {
+          t: "**Rollback trước, chứng minh sau** — khi thay đổi nghi ngờ rollback được và rủi ro thấp.",
+          why: "Google SRE đặt ưu tiên đầu là làm hệ thống chạy tốt nhất có thể, không phải tìm nguyên nhân gốc (https://sre.google/sre-book/effective-troubleshooting/). Vòng chẩn đoán đầy đủ: xem Troubleshooting sự cố production.",
+        },
+        {
+          t: "**Ghi vào postmortem** thay đổi nào gây lỗi và vì sao lớp kiểm tra không bắt được.",
+          why: "Hành động sửa nên là thêm kiểm tra tự động hay nâng mức rủi ro cho loại thay đổi đó, không phải thêm bước duyệt tay. DORA coi việc thêm quy trình sau sự cố là bẫy, vì lead time và batch to ra (https://dora.dev/capabilities/streamlining-change-approval/).",
+        },
+      ],
+    },
+    {
       title: "Change log tập trung",
       intro: "Mỗi thay đổi lên production là một bản ghi. Thiếu trường nào thì lúc sự cố phải đi hỏi người.",
       table: {
@@ -115,29 +138,6 @@ BK.topic({
         {
           t: "**Freeze theo error budget** khác freeze theo lịch: hết budget thì dừng release tới khi về lại SLO.",
           why: "Đây là freeze do số đo kích hoạt, không do ngày lễ. Xem SLO & Alerting thực chiến.",
-        },
-      ],
-    },
-    {
-      title: "Tra thay đổi khi có sự cố",
-      intro: "Bốn bước nối tiếp, chạy song song với điều phối sự cố.",
-      flow: true,
-      points: [
-        {
-          t: "**Lấy mốc triệu chứng** — xác định lúc metric bắt đầu xấu, không phải lúc alert kêu.",
-          why: "Alert thường kêu sau một khoảng chờ; lấy mốc alert dễ bỏ sót thay đổi nằm ngay trước triệu chứng.",
-        },
-        {
-          t: "**Lọc change log** theo service lỗi và các service nó phụ thuộc, trong cửa sổ trước mốc đó.",
-          why: "PagerDuty dùng hai cách tương quan đơn giản: thay đổi trên chính service trong 24 giờ qua, và thay đổi trên service liên quan (https://docs.pagerduty.com/ai-automation/aiops/recent-changes). Con số 24 giờ là mặc định của sản phẩm đó, không phải quy tắc chung.",
-        },
-        {
-          t: "**Rollback trước, chứng minh sau** — khi thay đổi nghi ngờ rollback được và rủi ro thấp.",
-          why: "Google SRE đặt ưu tiên đầu là làm hệ thống chạy tốt nhất có thể, không phải tìm nguyên nhân gốc (https://sre.google/sre-book/effective-troubleshooting/). Vòng chẩn đoán đầy đủ: xem Troubleshooting sự cố production.",
-        },
-        {
-          t: "**Ghi vào postmortem** thay đổi nào gây lỗi và vì sao lớp kiểm tra không bắt được.",
-          why: "Hành động sửa nên là thêm kiểm tra tự động hay nâng mức rủi ro cho loại thay đổi đó, không phải thêm bước duyệt tay. DORA coi việc thêm quy trình sau sự cố là bẫy, vì lead time và batch to ra (https://dora.dev/capabilities/streamlining-change-approval/).",
         },
       ],
     },

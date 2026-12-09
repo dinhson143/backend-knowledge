@@ -81,7 +81,7 @@ BK.sim({
           msgs: [["app", "q", "evt_125 → B", "warn"], ["q", "worker", "evt_125 → B"], ["worker", "epb", "POST evt_125", "err"]],
           set: { q: "evt_124 (A) vẫn chờ", epa: "chưa nhận gì" },
           bad: ["q", "epa"],
-          detail: "Đây đúng là chuyện topic mô tả: một endpoint chậm làm kẹt cả hàng đợi gửi của mọi khách.",
+          detail: "Mỗi lần thử với B chặn đầu hàng, nên một endpoint chậm làm kẹt cả hàng đợi gửi của mọi khách.",
           lesson: "Một queue chung biến sự cố của một khách thành độ trễ của mọi khách; tách queue và worker theo endpoint là bulkhead cho bên gửi webhook.",
         },
       ],

@@ -23,6 +23,29 @@ BK.topic({
   ],
   sections: [
     {
+      title: "Check chạy ở đâu trong một lần build",
+      intro: "Bốn bước của một lần build có kiểm tra. Đảo thứ tự thì consumer có thể đọc dữ liệu chưa kiểm.",
+      flow: true,
+      points: [
+        {
+          t: "**Kiểm đầu vào** — check freshness và volume của source trước khi biến đổi.",
+          why: "Biến đổi trên dữ liệu cũ hoặc thiếu vẫn tốn compute và cho ra bảng sai trông như đúng. Dừng ở đây rẻ hơn dọn bảng đích sau đó.",
+        },
+        {
+          t: "**Build model** — ghi kết quả; schema được kiểm ngay lúc build nếu có contract.",
+          why: "Với contract enforced, dbt đưa tên cột, kiểu và constraint vào câu DDL gửi xuống data platform. Constraint nào được enforce thật tuỳ platform; trên nhiều platform `primary_key`, `foreign_key`, `unique` khai được nhưng chỉ là metadata (https://docs.getdbt.com/docs/mesh/govern/model-contracts).",
+        },
+        {
+          t: "**Kiểm đầu ra** — chạy test null, unique, accepted values trên bảng vừa build.",
+          why: "`dbt build` chạy theo thứ tự DAG: test chạy khi model của nó build xong. Test của model upstream fail thì mọi model downstream bị SKIP, nên lỗi không lan tiếp (https://docs.getdbt.com/reference/commands/build).",
+        },
+        {
+          t: "**Chặn hoặc báo** — lỗi mức `error` dừng nhánh downstream; mức `warn` vẫn chạy và báo.",
+          why: "dbt `severity` mặc định là `error`; `error_if` và `warn_if` mặc định `!=0` (https://docs.getdbt.com/reference/resource-configs/severity). GX có `severity` là `critical`, `warning`, `info`, mặc định `critical` (https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation). Checkpoint chạy Action như gửi Slack khi có Expectation fail (https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/create_a_checkpoint_with_actions).",
+        },
+      ],
+    },
+    {
       title: "Năm loại check",
       table: {
         head: ["Loại", "Hỏi gì", "Công cụ ví dụ"],
@@ -49,29 +72,6 @@ BK.topic({
           },
         ],
       },
-    },
-    {
-      title: "Check chạy ở đâu trong một lần build",
-      intro: "Bốn bước của một lần build có kiểm tra. Đảo thứ tự thì consumer có thể đọc dữ liệu chưa kiểm.",
-      flow: true,
-      points: [
-        {
-          t: "**Kiểm đầu vào** — check freshness và volume của source trước khi biến đổi.",
-          why: "Biến đổi trên dữ liệu cũ hoặc thiếu vẫn tốn compute và cho ra bảng sai trông như đúng. Dừng ở đây rẻ hơn dọn bảng đích sau đó.",
-        },
-        {
-          t: "**Build model** — ghi kết quả; schema được kiểm ngay lúc build nếu có contract.",
-          why: "Với contract enforced, dbt đưa tên cột, kiểu và constraint vào câu DDL gửi xuống data platform. Constraint nào được enforce thật tuỳ platform; trên nhiều platform `primary_key`, `foreign_key`, `unique` khai được nhưng chỉ là metadata (https://docs.getdbt.com/docs/mesh/govern/model-contracts).",
-        },
-        {
-          t: "**Kiểm đầu ra** — chạy test null, unique, accepted values trên bảng vừa build.",
-          why: "`dbt build` chạy theo thứ tự DAG: test chạy khi model của nó build xong. Test của model upstream fail thì mọi model downstream bị SKIP, nên lỗi không lan tiếp (https://docs.getdbt.com/reference/commands/build).",
-        },
-        {
-          t: "**Chặn hoặc báo** — lỗi mức `error` dừng nhánh downstream; mức `warn` vẫn chạy và báo.",
-          why: "dbt `severity` mặc định là `error`; `error_if` và `warn_if` mặc định `!=0` (https://docs.getdbt.com/reference/resource-configs/severity). GX có `severity` là `critical`, `warning`, `info`, mặc định `critical` (https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation). Checkpoint chạy Action như gửi Slack khi có Expectation fail (https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/create_a_checkpoint_with_actions).",
-        },
-      ],
     },
     {
       title: "Data contract theo ODCS",

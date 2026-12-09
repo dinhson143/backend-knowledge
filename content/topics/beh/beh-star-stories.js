@@ -61,7 +61,7 @@ BK.topic({
         },
         {
           t: "**Đa dạng**: ra mắt thành công, thất bại, xung đột, dẫn dắt, việc mơ hồ, học nhanh.",
-          why: "Mỗi loại khớp một nhóm câu hỏi (xem `beh-common-questions`). Thiếu loại nào thì phải ứng biến, thường thiếu kết quả hoặc bài học.",
+          why: "Mỗi loại khớp một nhóm câu hỏi (xem Câu hỏi behavioral hay gặp). Thiếu loại nào thì phải ứng biến, thường thiếu kết quả hoặc bài học.",
         },
         {
           t: "Dùng chuyện **thật**, ẩn tên được; không bịa, không nhận công người khác.",

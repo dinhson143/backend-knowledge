@@ -91,7 +91,7 @@ BK.topic({
   ],
   tips: [
     "Vòng coding: nói độ phức tạp trước khi viết, rồi đề xuất cấu trúc dữ liệu tốt hơn nếu interviewer hỏi tối ưu.",
-    "Câu hỏi \"API chậm, bạn làm gì\": trả lời đo (profiler, trace) trước khi nói cách sửa; xem `observability`.",
+    "Câu hỏi \"API chậm, bạn làm gì\": trả lời đo (profiler, trace) trước khi nói cách sửa; xem Observability: log, metric, trace.",
   ],
   cards: [
     ["`tottime` khác `cumtime` thế nào?", "`tottime` chỉ tính thời gian trong chính hàm; `cumtime` gồm cả các hàm nó gọi."],

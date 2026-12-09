@@ -38,6 +38,33 @@ BK.topic({
   },
   sections: [
     {
+      title: "Tìm và gỡ SPOF trong HLD",
+      intro: "Đi theo đường một request từ client tới dữ liệu; bước sau dựa trên danh sách bước trước tìm ra.",
+      flow: true,
+      points: [
+        {
+          t: "**Liệt kê mọi hộp** — đi từ DNS, load balancer, app, cache, queue tới database.",
+          why: "SPOF (single point of failure) là thành phần mà hỏng một mình nó thì cả hệ ngừng. Hộp ẩn như DNS, secret store, service cấp config cũng là dependency.",
+        },
+        {
+          t: "**Đánh dấu hard dependency** — hộp nào hỏng thì request thất bại.",
+          why: "Chỉ hard dependency nhân vào availability tổng. Hộp có đường dự phòng như cache miss rơi xuống DB vẫn là soft.",
+        },
+        {
+          t: "**Thêm bản dự phòng** — stateless thì thêm instance, có state thì thêm replica và failover.",
+          why: "Tầng stateless thành active-active sau load balancer. Xem Horizontal Scaling & Stateless Service. Tầng có state cần replication và cơ chế chọn leader mới. Xem Replication & Failover.",
+        },
+        {
+          t: "**Tách failure domain** — đặt bản dự phòng khác máy, khác AZ, khác region theo mục tiêu.",
+          why: "AZ là ranh giới cô lập lỗi, nên cả AZ có thể hỏng cùng lúc; 10 instance trong một AZ không phải 10 bản dự phòng độc lập (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Xem Multi-region & DR khi mất cả region.",
+        },
+        {
+          t: "**Dư công suất sẵn** — mất một failure domain thì phần còn lại phải gánh đủ tải đỉnh.",
+          why: "Ví dụ của AWS: cần 10 instance lúc đỉnh thì 3 AZ × 5 instance chịu được mất một AZ, rẻ hơn 2 AZ × 10 instance (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Xem Cell-based & Static Stability.",
+        },
+      ],
+    },
+    {
       title: "Ghép thành phần: nối tiếp và song song",
       table: {
         head: ["Cách ghép", "Availability tổng", "Hệ quả"],
@@ -72,33 +99,6 @@ BK.topic({
           },
         ],
       },
-    },
-    {
-      title: "Tìm và gỡ SPOF trong HLD",
-      intro: "Đi theo đường một request từ client tới dữ liệu; bước sau dựa trên danh sách bước trước tìm ra.",
-      flow: true,
-      points: [
-        {
-          t: "**Liệt kê mọi hộp** — đi từ DNS, load balancer, app, cache, queue tới database.",
-          why: "SPOF (single point of failure) là thành phần mà hỏng một mình nó thì cả hệ ngừng. Hộp ẩn như DNS, secret store, service cấp config cũng là dependency.",
-        },
-        {
-          t: "**Đánh dấu hard dependency** — hộp nào hỏng thì request thất bại.",
-          why: "Chỉ hard dependency nhân vào availability tổng. Hộp có đường dự phòng như cache miss rơi xuống DB vẫn là soft.",
-        },
-        {
-          t: "**Thêm bản dự phòng** — stateless thì thêm instance, có state thì thêm replica và failover.",
-          why: "Tầng stateless thành active-active sau load balancer. Xem Horizontal Scaling & Stateless Service. Tầng có state cần replication và cơ chế chọn leader mới. Xem Replication & Failover.",
-        },
-        {
-          t: "**Tách failure domain** — đặt bản dự phòng khác máy, khác AZ, khác region theo mục tiêu.",
-          why: "AZ là ranh giới cô lập lỗi, nên cả AZ có thể hỏng cùng lúc; 10 instance trong một AZ không phải 10 bản dự phòng độc lập (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Xem Multi-region & DR khi mất cả region.",
-        },
-        {
-          t: "**Dư công suất sẵn** — mất một failure domain thì phần còn lại phải gánh đủ tải đỉnh.",
-          why: "Ví dụ của AWS: cần 10 instance lúc đỉnh thì 3 AZ × 5 instance chịu được mất một AZ, rẻ hơn 2 AZ × 10 instance (https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html). Xem Cell-based & Static Stability.",
-        },
-      ],
     },
   ],
   points: [

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/lld-atm-withdraw-sequence.svg",
-      caption: "Rút 90 đi qua ba bước theo đúng thứ tự: lập kế hoạch 50 × 1 + 20 × 2 không đổi gì, trừ bank 500 → 410, rồi mới nhả tờ; khay kẹt sau khi trừ thì ATM gọi `reverse`.",
+      caption: "Rút 90 theo đúng thứ tự: lập kế hoạch 50 × 1 + 20 × 2 chưa đổi gì, trừ bank 500 → 410, rồi mới nhả tờ; khay kẹt sau khi trừ thì ATM gọi `reverse`.",
     },
   ],
   sections: [

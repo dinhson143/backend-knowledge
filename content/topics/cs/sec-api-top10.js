@@ -59,11 +59,6 @@ BK.topic({
       t: "**Kiểm quyền ở service layer**, không rải ở từng controller: mọi đường vào cùng đi qua một hàm `authorize(user, action, object)`.",
       why: "Kiểm rải rác thì endpoint mới quên kiểm là lỗ hổng; đường vào khác như job, GraphQL resolver hay webhook cũng phải đi qua cùng hàm.",
     },
-    {
-      t: "**Response dùng serializer allowlist**, không trả thẳng model ORM.",
-      why: "Trả nguyên model làm mỗi cột mới thêm vào bảng tự lộ ra ngoài. OWASP khuyên tránh hàm chung như `to_json()` và chọn đúng từng thuộc tính cần trả (https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/).",
-    },
-    "**Mã lỗi thống nhất**: object không tồn tại và object không có quyền trả cùng một mã (thường 404), để không lộ id nào có thật.",
     "**Inventory là việc của pipeline**: sinh OpenAPI từ code, so với traffic thực để tìm endpoint không có trong tài liệu.",
   ],
   sections: [
@@ -85,7 +80,7 @@ BK.topic({
         },
         {
           t: "**Response qua serializer allowlist**, không trả thẳng model ORM.",
-          why: "Trả nguyên model làm cột mới thêm vào bảng tự lộ ra ngoài. Đây là nửa còn lại của API3.",
+          why: "Trả nguyên model làm cột mới thêm vào bảng tự lộ ra ngoài. OWASP khuyên tránh hàm chung như `to_json()` và chọn đúng từng thuộc tính cần trả (https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/). Đây là nửa còn lại của API3.",
         },
       ],
     },

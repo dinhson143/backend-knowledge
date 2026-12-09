@@ -55,7 +55,7 @@ BK.problem({
     id: "hld-chatgpt",
     title: "HLD — Ứng dụng chat với LLM",
     h: 380,
-    scenario: "Tin nhắn đi Chat API → Inference Router → GPU Worker; token đi Redis Stream → SSE Gateway → client, bản cuối vào Message DB.",
+    scenario: "Tin nhắn đi Chat API → Inference Router → GPU Worker, còn token đi qua Redis Stream và SSE Gateway về client, bản cuối vào Message DB.",
     context: "GPU Worker không biết client là ai: nó chỉ ghi token vào Redis Stream của Run. Để ý client rớt mạng giữa chừng mà GPU vẫn sinh tiếp, và quota bị trừ theo token chứ không theo request.",
     nodes: [
       { id: "client", x: 80, y: 190, label: "Client" },
@@ -310,7 +310,7 @@ BK.problem({
           t: "Tách prefill và decode ra hai nhóm GPU khi prompt dài chiếm phần lớn công việc.",
           why: "Prefill nặng tính toán, decode nặng băng thông bộ nhớ. vLLM V1 bật sẵn chunked prefill: chia prefill dài thành khúc và ưu tiên decode, nhưng prefill vẫn chiếm phần batch (https://docs.vllm.ai/en/latest/configuration/optimization.html). Tách hai nhóm cho mỗi nhóm scale riêng; vLLM có disaggregated prefill (https://docs.vllm.ai/en/latest/).",
         },
-        "Việc không cần trả lời ngay, như tóm tắt nền hay đặt tiêu đề hội thoại, chạy lúc thấp điểm với ưu tiên thấp nhất.",
+        "Tác vụ không cần trả lời ngay (tóm tắt nền, đặt tiêu đề hội thoại) chạy lúc thấp điểm với ưu tiên thấp nhất.",
       ],
     },
   ],

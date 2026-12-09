@@ -39,7 +39,7 @@ BK.sim({
           detail: "SQS không tự backoff, chỉ giao lại khi visibility timeout (mặc định 30s) hết hạn (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Backoff hợp lỗi tạm thời, nhưng `order#7` hỏng dữ liệu nên retry mãi vô ích: đó là **poison message**, với FIFO còn chặn mọi message phía sau.",
         },
         {
-          note: "Quá `maxReceiveCount=4` → chuyển sang **DLQ**, không chặn message sau.",
+          note: "Quá `maxReceiveCount=4`, queue chuyển message sang **DLQ** để không chặn message sau.",
           msgs: [["queue", "dlq", "order#7 (poison)", "err"]],
           set: { dlq: "1 msg · cần điều tra", queue: "depth 0" },
           detail: "Vượt 4 lần nhận (1 + 3 retry), queue chuyển `order#7` sang DLQ chờ điều tra rồi **redrive**; depth về 0. Cần alert khi DLQ > 0, nếu không đơn hàng âm thầm biến mất.",

@@ -48,7 +48,7 @@ BK.problem({
     title: "HLD — Pipeline CI/CD an toàn",
     h: 430,
     scenario: "Một commit thành một digest duy nhất; digest đó đi qua các môi trường và chỉ đổi cấu hình, không build lại.",
-    context: "Chuỗi tin cậy: commit → build một lần → scan + SBOM + ký → promote theo digest → duyệt tay → snapshot → migration → rollout. Để ý ô Registry luôn giữ cùng một digest.",
+    context: "Chuỗi tin cậy đi từ commit, build một lần, scan, tạo SBOM và ký, promote theo digest, duyệt tay, snapshot, migration rồi mới rollout. Để ý ô Registry luôn giữ cùng một digest.",
     nodes: [
       { id: "dev", x: 70, y: 80, label: "Dev / PR" },
       { id: "ci", x: 280, y: 80, label: "CI", s: "test theo diff" },

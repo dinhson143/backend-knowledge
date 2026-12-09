@@ -38,15 +38,11 @@ BK.topic({
       },
       {
         cells: ["Chi phí đổi việc", "Context switch của kernel", "Lưu frame, về loop, không syscall", "Đổi trong user space"],
-        why: "Phần đắt của context switch là vào kernel và cache/TLB lạnh (xem `os-context-switch`). Coroutine bỏ được phần vào kernel.",
+        why: "Phần đắt của context switch là vào kernel và cache/TLB lạnh (xem Context Switch). Coroutine bỏ được phần vào kernel.",
       },
     ],
   },
   points: [
-    {
-      t: "**Suspend/resume**: `await x` chưa xong thì coroutine về loop; `x` xong thì nó chạy tiếp sau `await`.",
-      why: "Coroutine đăng ký \"gọi tôi khi `x` xong\" rồi trả quyền cho loop. Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop, nên một thread giữ được hàng nghìn coroutine.",
-    },
     {
       t: "**Gốc gác: generator.** PEP 342 cho generator nhận giá trị, PEP 380 thêm `yield from`, PEP 492 (Python 3.5) thêm `async def`/`await`.",
       why: "`await` dùng hiện thực của `yield from`, thêm kiểm tra awaitable (https://peps.python.org/pep-0492/).",
@@ -75,7 +71,7 @@ BK.topic({
         },
         {
           t: "**`await` việc chưa xong**: A đăng ký chờ rồi trả quyền về loop; trạng thái nằm trong frame trên heap.",
-          why: "`await` tạm dừng coroutine tới khi awaitable xong (https://peps.python.org/pep-0492/). Không cần stack OS thread đứng giữ, nên một thread giữ được hàng nghìn coroutine đang chờ.",
+          why: "`await` tạm dừng coroutine tới khi awaitable xong (https://peps.python.org/pep-0492/). Lúc chờ chỉ còn đối tượng coroutine và một mục đăng ký trong loop, không cần stack OS thread đứng giữ, nên một thread giữ được hàng nghìn coroutine đang chờ.",
         },
         {
           t: "**Loop chạy coroutine B** trên cùng thread, không vào kernel để đổi việc.",
@@ -105,7 +101,8 @@ BK.topic({
     },
   ],
   tips: [
-    { t: "\"Coroutine khác thread thế nào?\": trả lời theo **ai đổi việc** và **trạng thái nằm đâu**.", why: "Rồi nêu hệ quả: coroutine rẻ hơn thread, nhưng đoạn code không có `await` chặn mọi coroutine khác." },  ],
+    { t: "\"Coroutine khác thread thế nào?\": trả lời theo **ai đổi việc** và **trạng thái nằm đâu**.", why: "Rồi nêu hệ quả: coroutine rẻ hơn thread, nhưng đoạn code không có `await` chặn mọi coroutine khác." },
+  ],
   related: ["ctx-switch"],
   cards: [
     ["Coroutine `await` việc chưa xong, thread làm gì?", "Quay về event loop chạy việc khác; coroutine chỉ còn là đối tượng chờ đánh thức."],

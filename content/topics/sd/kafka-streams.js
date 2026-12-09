@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/kafka-streams-state-restore.svg",
-      caption: "Instance A chết: task 0_0 sang instance B đang giữ standby, B replay changelog để dựng lại store rồi đọc tiếp p0 từ offset đã commit; khớp bốn bước khôi phục state.",
+      caption: "Instance A chết: task 0_0 chuyển sang instance B đang giữ standby, B replay changelog dựng lại store rồi đọc tiếp p0 từ offset đã commit.",
       source: "https://kafka.apache.org/42/streams/architecture/",
     },
   ],

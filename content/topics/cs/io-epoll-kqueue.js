@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/io-epoll-kqueue-ready-list.svg",
-      caption: "select và poll chép rồi quét cả danh sách fd mỗi lần chờ, epoll chỉ trả ready list; với cùng pipe còn 1 kB, level-triggered vẫn báo còn edge-triggered có thể treo.",
+      caption: "select và poll chép rồi quét cả danh sách fd mỗi lần chờ, epoll chỉ trả ready list; pipe còn 1 kB thì level-triggered vẫn báo, edge-triggered có thể treo.",
       source: "https://man7.org/linux/man-pages/man7/epoll.7.html",
     },
   ],

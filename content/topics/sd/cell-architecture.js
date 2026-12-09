@@ -48,8 +48,8 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Request mang partition key** — ví dụ customer ID `tenant-42`, có sẵn trong hầu hết API call.",
-          why: "Key phải là grain của service: phần lớn request nằm gọn trong một cell. Request chạm nhiều cell phải qua tầng khác và phá cách ly.",
+          t: "**Request mang partition key** — thường là tenant hay customer ID như `tenant-42`, có sẵn trong hầu hết API call.",
+          why: "AWS gọi key này là grain của service: phần lớn request nằm gọn trong một cell. Resource ID cũng hợp nếu đó là ranh giới tự nhiên của dữ liệu. Request chạm nhiều cell phải qua tầng khác và phá cách ly.",
         },
         {
           t: "**Router tra bảng ánh xạ** — tìm cell của `tenant-42` rồi chuyển tiếp, không làm gì khác.",
@@ -57,33 +57,13 @@ BK.topic({
         },
         {
           t: "**Cell chạy trọn workload** — app và dữ liệu riêng, không chia sẻ trạng thái với cell khác.",
-          why: "Cell dùng chung database hay cache là mất đường cách ly. Bản deploy lỗi rơi vào cell 2 thì chỉ khách của cell 2 bị ảnh hưởng, nên deploy từng cell một.",
+          why: "Cell dùng chung database hay cache là mất đường cách ly. Cell không nhất thiết nhân đôi hạ tầng: 30 host có thể chia thành các cell cùng tổng 30 host. Bản deploy lỗi rơi vào cell 2 thì chỉ khách của cell 2 bị ảnh hưởng.",
         },
         {
           t: "**Control plane đứng ngoài** — cấp phát cell và dời khách giữa cell, không xử lý request.",
-          why: "Control plane nhiều bộ phận hơn nên dễ hỏng hơn. Nó hỏng thì cell vẫn phục vụ theo bảng ánh xạ đang có, chỉ không đổi được cấu hình.",
+          why: "Control plane nhiều bộ phận hơn nên dễ hỏng hơn, vì vậy phải đơn giản và tách riêng. Nó hỏng thì cell vẫn phục vụ theo bảng ánh xạ đang có, chỉ không đổi được cấu hình.",
         },
       ],
-    },
-    {
-      title: "Ba thành phần của cell-based",
-      table: {
-        head: ["Thành phần", "Việc phải làm"],
-        rows: [
-          {
-            cells: ["Cell router", "Chọn cell theo partition key rồi chuyển request, không làm gì khác."],
-            why: "AWS gọi đây là lớp mỏng nhất có thể, vì router hỏng là hỏng mọi cell. Partition key hợp lý là customer ID hay resource ID, có sẵn ở hầu hết API call.",
-          },
-          {
-            cells: ["Cell", "Chạy trọn workload, không chia sẻ trạng thái với cell khác."],
-            why: "Chia sẻ database hay cache giữa cell xoá đường cách ly. Cell không nhất thiết nhân đôi hạ tầng: 30 host có thể chia thành các cell cùng tổng 30 host.",
-          },
-          {
-            cells: ["Control plane", "Cấp phát cell, di chuyển khách giữa cell, quản trị."],
-            why: "Control plane không nằm trên đường xử lý request. Nó phải đơn giản và tách riêng để cell vẫn chạy khi control plane hỏng.",
-          },
-        ],
-      },
     },
     {
       title: "Static stability: chạy tiếp khi phụ thuộc hỏng",
@@ -104,10 +84,6 @@ BK.topic({
     },
   ],
   points: [
-    {
-      t: "**Chọn partition key** theo ranh giới tự nhiên của dữ liệu, thường là tenant.",
-      why: "AWS gọi là grain của service: key mà phần lớn request nằm gọn trong một cell. Request chạm nhiều cell phải qua tầng khác và phá cách ly.",
-    },
     {
       t: "**Deploy theo cell**: cell nhỏ trước, kiểm tra rồi mở rộng dần.",
       why: "Bản lỗi dừng ở cell đầu. Cách này cũng áp cho thay đổi cấu hình, không chỉ code. EC2 deploy theo ranh giới AZ, mỗi AZ vào một ngày khác nhau, với ý tương tự.",

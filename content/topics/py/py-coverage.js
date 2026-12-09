@@ -9,8 +9,8 @@ BK.topic({
   goal: "Cấu hình coverage.py trong pyproject, chạy qua pytest-cov và đo được cả subprocess",
   needs: ["py-pytest", "code-test-coverage"],
   tldr: {
-    t: "**coverage.py** đo, **pytest-cov** gọi nó qua cờ `--cov`; cấu hình nằm ở `[tool.coverage.*]` trong `pyproject.toml` hoặc `.coveragerc`. Test gọi subprocess cần **`patch = subprocess`**. Xem Test Coverage: line, branch & diff.",
-    why: "pytest-cov 7.0 bỏ hỗ trợ subprocess và chỉ sang tuỳ chọn `patch = subprocess` của coverage (https://pytest-cov.readthedocs.io/en/latest/subprocess-support.html). Tuỳ chọn `patch` có từ coverage 7.10 (https://coverage.readthedocs.io/en/latest/config.html).",
+    t: "**coverage.py** đo, **pytest-cov** gọi nó qua cờ `--cov`; cấu hình nằm ở `[tool.coverage.*]` trong `pyproject.toml` hoặc `.coveragerc`. Test gọi subprocess cần **`patch = subprocess`**.",
+    why: "pytest-cov 7.0 bỏ hỗ trợ subprocess và chỉ sang tuỳ chọn `patch = subprocess` của coverage (https://pytest-cov.readthedocs.io/en/latest/subprocess-support.html). Tuỳ chọn `patch` có từ coverage 7.10 (https://coverage.readthedocs.io/en/latest/config.html). Đo gì và chọn ngưỡng: xem Test Coverage: line, branch & diff.",
   },
   story: {
     problem: "Test CLI gọi lệnh qua `subprocess.run` đều xanh, nhưng báo cáo coverage ghi module CLI gần như chưa chạy.",
@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-coverage-pipeline.svg",
-      caption: "Mỗi process ghi data file riêng, coverage combine gộp lại, rồi báo cáo và so với fail_under.",
+      caption: "Mỗi process ghi data file riêng, `coverage combine` gộp lại, rồi báo cáo và so với `fail_under`.",
       source: "https://coverage.readthedocs.io/en/latest/subprocess.html",
     },
   ],

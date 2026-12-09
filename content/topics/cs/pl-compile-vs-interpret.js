@@ -42,13 +42,7 @@ BK.topic({
   },
   points: [
     "Các bước của một implementation: **lexing** ra token, **parsing** ra AST, phân tích tĩnh, IR, tối ưu, sinh code (https://craftinginterpreters.com/a-map-of-the-territory.html).",
-    {
-      t: "**CPython** compile source ra bytecode, cache ở `__pycache__/*.pyc`, kiểm thời gian sửa source để biết khi nào compile lại (https://docs.python.org/3/tutorial/modules.html).",
-      why: "`.pyc` chỉ giúp **nạp nhanh hơn**, không giúp chạy nhanh hơn. Script chạy trực tiếp từ dòng lệnh không được cache.",
-    },
     "Bytecode CPython là chi tiết implementation, đổi giữa các phiên bản; xem bằng `dis` (https://docs.python.org/3/library/dis.html).",
-    "Python 3.11 có **specializing adaptive interpreter**: lệnh chạy nhiều được thay bằng bản chuyên biệt theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/).",
-    "Python 3.13 có **JIT copy-and-patch** thử nghiệm, **không bật** trong bản build mặc định (https://peps.python.org/pep-0744/).",
   ],
   sections: [
     {
@@ -65,11 +59,11 @@ BK.topic({
         },
         {
           t: "**Compiler dịch AST ra bytecode**, cache trong `__pycache__/*.pyc`.",
-          why: "`.pyc` chỉ giúp nạp nhanh hơn, không giúp chạy nhanh hơn; CPython so thời gian sửa source để biết khi nào compile lại (https://docs.python.org/3/tutorial/modules.html).",
+          why: "`.pyc` chỉ giúp nạp nhanh hơn, không giúp chạy nhanh hơn; CPython so thời gian sửa source để biết khi nào compile lại (https://docs.python.org/3/tutorial/modules.html). Script chạy trực tiếp từ dòng lệnh không được cache.",
         },
         {
           t: "**VM chạy bytecode**; lệnh chạy nhiều được thay bằng bản chuyên biệt.",
-          why: "Specializing adaptive interpreter từ 3.11 chuyên biệt hoá theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/). JIT từ 3.13 còn thử nghiệm, không bật mặc định (https://peps.python.org/pep-0744/).",
+          why: "**Specializing adaptive interpreter** từ 3.11 chuyên biệt hoá lệnh theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/). **JIT copy-and-patch** từ 3.13 còn thử nghiệm, không bật trong bản build mặc định (https://peps.python.org/pep-0744/).",
         },
       ],
     },

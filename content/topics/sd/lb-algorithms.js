@@ -57,7 +57,7 @@ BK.topic({
       points: [
         {
           t: "**Bốc ngẫu nhiên 2 backend** trong số backend đang khoẻ.",
-          why: "Envoy dùng P2C cho least request khi trọng số bằng nhau, `choice_count` mặc định 2 (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto). Bốc ngẫu nhiên nên nhiều LB chạy độc lập hiếm khi bốc trùng cùng một cặp.",
+          why: "Bốc ngẫu nhiên nên nhiều LB chạy độc lập hiếm khi bốc trùng cùng một cặp.",
         },
         {
           t: "**So số request đang chạy** của hai backend đó.",

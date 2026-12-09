@@ -244,8 +244,8 @@ BK.problem({
       angle: "Khác cấp 2: không còn bài toán tải, mà là hệ thống phụ thuộc chết và thao tác dở dang.",
       points: [
         {
-          t: "IdP hoặc authz service chết thì sao?",
-          why: "Fail-closed cho thao tác nhạy cảm, còn đọc phổ thông có thể dùng cache cũ trong giới hạn. Phải chọn rõ chứ không để mặc định.",
+          t: "IdP hoặc authz service chết: chọn trước fail-closed hay dùng cache cũ cho từng loại thao tác",
+          why: "Thao tác nhạy cảm thì fail-closed, còn đọc phổ thông có thể dùng cache cũ trong giới hạn. Hành vi này phải được chọn rõ, không để mặc định quyết định.",
         },
         {
           t: "Onboarding dở dang chạy lại được",

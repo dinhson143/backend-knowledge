@@ -51,14 +51,6 @@ BK.topic({
       t: "**`WITH RECURSIVE` trong SQL** đủ cho đồ thị nhỏ hoặc vài bậc.",
       why: "Phần không đệ quy tạo bảng làm việc, phần đệ quy chạy lặp tới khi không ra dòng mới. Dữ liệu có vòng phải dùng `CYCLE` hoặc cột đường đi, nếu không truy vấn lặp mãi.",
     },
-    {
-      t: "**Ghi chỉ đi qua một writer**: mỗi database Neo4j có một primary được bầu làm leader nhận ghi; commit khi đa số primary xác nhận.",
-      why: "Còn đa số primary thì vẫn ghi được (M = 2F + 1). Thêm primary làm ghi chậm hơn vì phải liên lạc nhiều server; tối đa 11 primary (https://neo4j.com/docs/operations-manual/current/clustering/introduction/).",
-    },
-    {
-      t: "**Secondary chỉ thêm khả năng đọc**: sao chép bất đồng bộ qua log giao dịch, có thể tụt hậu, tối đa 20 secondary mỗi database.",
-      why: "Vì vậy scale ngang ghi khó: thêm máy tăng đọc, không tăng ghi.",
-    },
   ],
   sections: [
     {

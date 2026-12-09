@@ -29,7 +29,7 @@ BK.sim({
       note: "B **watch `n_0001`**, C **watch `n_0002`**: mỗi node chỉ có đúng một người theo dõi.",
       msgs: [["b", "f", "exists n_0001 + watch"], ["c", "f", "exists n_0002 + watch"]],
       set: { b: "watch n_0001", c: "watch n_0002" },
-      detail: "Đọc và đặt watch đi tới server mà client đang nối (ở đây là một follower), không qua leader. Nếu ai cũng watch `n_0001`, lúc A nhả lock cả đàn cùng dậy, cùng `getChildren` rồi chỉ một người thắng: đó là herd effect.",
+      detail: "Watch được đặt trên server mà client đang nối (ở đây là một follower). Nếu ai cũng watch `n_0001`, lúc A nhả lock cả đàn cùng dậy, cùng `getChildren` rồi chỉ một người thắng: đó là herd effect.",
     },
     {
       note: "A **chết**; session hết hạn nên `n_0001` bị xoá tự động.",

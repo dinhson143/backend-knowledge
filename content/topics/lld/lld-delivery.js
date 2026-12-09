@@ -11,7 +11,7 @@ BK.topic({
   story: {
     problem: "Nghe đề Parking Lot liền code 20 method, bị hỏi “xe máy thì sao?” là viết lại gần hết.",
     idea: "Đi từ ngoài vào trong: chốt phạm vi, tìm entity, gán state và method, rồi mới code.",
-    tradeoff: "Tốn 5–10 phút đầu cho hỏi đáp, đề quá dễ mà đi đủ 5 bước có thể bị xem là chậm.",
+    tradeoff: "Tốn 5–10 phút đầu cho hỏi đáp; đề quá dễ mà vẫn đi đủ 5 bước có thể bị xem là chậm.",
   },
   diagrams: [
     {

@@ -78,12 +78,8 @@ BK.topic({
       why: "`get_context()` là cách được ưu tiên (https://docs.python.org/3/whatsnew/3.14.html). `set_start_method()` gọi lần hai ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
     },
     {
-      t: "**Pickle là hợp đồng ngầm** — hàm phải ở mức module; `submit(lambda x: x, 1)` → `PicklingError`. Gửi id hoặc đường dẫn thay vì dữ liệu lớn.",
-      why: "Hàm được pickle \"by fully qualified name, not by value\" (https://docs.python.org/3/library/pickle.html). Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
-    },
-    {
-      t: "**Exception đi theo `Future`** — `future.result()` ném lại đúng exception, kể cả qua process. Không gọi `result()` thì lỗi nằm im.",
-      why: "\"this method will raise the same exception\" (https://docs.python.org/3/library/concurrent.futures.html). `as_completed` trả theo thứ tự xong trước.",
+      t: "**Pickle là hợp đồng ngầm** — hàm phải ở mức module; `submit(lambda x: x, 1)` → `PicklingError`.",
+      why: "Pickle với dữ liệu ngoài: xem Serialization: json, orjson & pickle.",
     },
     "**Dừng pool sớm** — `shutdown(cancel_futures=True)` (3.9+) chỉ huỷ việc chưa bắt đầu; việc đang chạy phải tự kiểm `Event` (https://docs.python.org/3/library/concurrent.futures.html).",
     "**Deadlock của `multiprocessing.Queue`** — con `put` object lớn, cha `join()` trước `get()` thì treo. Lấy hết dữ liệu rồi mới `join()` (https://docs.python.org/3/library/multiprocessing.html).",

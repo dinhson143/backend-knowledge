@@ -39,14 +39,6 @@ BK.topic({
       why: "Địa chỉ private không có ý nghĩa toàn cục và không được định tuyến qua ranh giới enterprise, nên ra ngoài phải qua gateway trung gian như NAT (https://www.rfc-editor.org/rfc/rfc1918).",
     },
     {
-      t: "**NAT** kiểu NAPT ánh xạ (IP private, port) thành (IP public, port được cấp), nên nhiều máy dùng chung một IP public (https://www.rfc-editor.org/rfc/rfc3022).",
-      why: "Binding sinh ra từ gói outbound đầu tiên. Gói trả về có đích là IP public và port đã cấp; NAT tra bảng binding để dịch ngược.",
-    },
-    {
-      t: "**Giới hạn của NAT**: phiên gần như chỉ do phía trong khởi tạo; truy cập từ ngoài cần ánh xạ tĩnh trước.",
-      why: "NAT làm mất addressing đầu-cuối, nên giao thức nhúng địa chỉ IP trong payload như FTP cần ALG (https://www.rfc-editor.org/rfc/rfc3022).",
-    },
-    {
       t: "**NAT hết port** khi nhiều máy cùng gọi một đích: mỗi IP public chỉ có hữu hạn port cho mỗi (IP, port) đích.",
       why: "Ví dụ NAT gateway của AWS cho mỗi IPv4 tối đa 55.000 kết nối đồng thời tới mỗi đích; thêm IP cho NAT để nâng (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html). Connection pool phía app giảm nhu cầu này.",
     },
@@ -70,11 +62,11 @@ BK.topic({
         },
         {
           t: "**Gói trả về** tới IP public và port đã cấp; NAT tra binding rồi đổi đích về máy private.",
-          why: "Port là thứ phân biệt máy nào trong mạng; mỗi IP public chỉ có hữu hạn port cho mỗi đích, nên NAT hết port khi nhiều máy cùng gọi một đích.",
+          why: "Port là thứ phân biệt máy nào trong mạng đã gửi gói đi, nên mỗi kết nối ra ngoài chiếm một port của IP public.",
         },
         {
           t: "**Gói từ ngoài không khớp binding** thì không vào được.",
-          why: "Phiên gần như chỉ do phía trong khởi tạo; muốn nhận kết nối từ ngoài phải có ánh xạ tĩnh trước. Vì vậy DB ở subnet private không bị gọi vào từ Internet.",
+          why: "Phiên gần như chỉ do phía trong khởi tạo; muốn nhận kết nối từ ngoài phải có ánh xạ tĩnh trước. NAT cũng làm mất addressing đầu-cuối, nên giao thức nhúng địa chỉ IP trong payload như FTP cần ALG (https://www.rfc-editor.org/rfc/rfc3022).",
         },
       ],
     },

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-task-breakdown-vertical-slices.svg",
-      caption: "Tích hợp thanh toán chia theo tầng thì không lát nào tự ra giá trị; chia lát dọc (tạo payment, webhook, hoàn tiền) cộng một spike, rồi chia task từ một ngày trở xuống và báo khoảng kèm giả định.",
+      caption: "Tích hợp thanh toán chia theo tầng thì không lát nào tự ra giá trị; chia lát dọc (tạo payment, webhook, hoàn tiền) cộng một spike thì lát nào cũng chạy được.",
       source: "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
     },
   ],

@@ -48,18 +48,13 @@ BK.topic({
       why: "Mỗi biến là một núm độc lập, đặt riêng cho từng deploy, nên thêm môi trường mới không phải nhân bản cả bộ config (https://12factor.net/config).",
     },
     {
-      t: "**Process stateless, share-nothing**: dữ liệu cần bền nằm trong backing service; bộ nhớ hoặc đĩa cục bộ chỉ là cache ngắn trong một giao dịch.",
-      why: "Request sau có thể rơi vào process khác. Sticky session vi phạm nguyên tắc này; để session trong kho có hạn dùng như Redis (https://12factor.net/processes).",
-    },
-    {
-      t: "**Log là luồng sự kiện ghi ra stdout**; app không tự lo định tuyến hay lưu trữ log.",
-      why: "Môi trường chạy thu luồng đó và gửi tới đích như file, màn hình hoặc hệ thống lập chỉ mục (https://12factor.net/logs).",
-    },
-    {
       t: "**Microservice chassis** là framework nền cho service mới: build logic dùng lại, cùng config, log, health check, metric, tracing, bảo mật, discovery, circuit breaker.",
       why: "Thiếu chassis thì dựng một service mới mất nhiều ngày; chassis cập nhật một lần rồi mỗi service nhận (https://microservices.io/patterns/microservice-chassis.html). Dựng service mới từ template và ghi owner vào catalog: xem Service Catalog & Golden Path.",
     },
-    "**Chassis riêng cho mỗi ngôn ngữ hoặc framework**, cản trở ngôn ngữ mới. Service Template: mã mẫu copy ra, thay thế hoặc đặt trên chassis.",
+    {
+      t: "**Chassis phải làm riêng cho mỗi ngôn ngữ hoặc framework**, nên cản trở dùng ngôn ngữ mới.",
+      why: "Service Template là cách khác: mã mẫu được copy ra, dùng thay chassis hoặc đặt trên chassis.",
+    },
   ],
   sections: [
     {
@@ -68,29 +63,28 @@ BK.topic({
       points: [
         {
           t: "**Build một lần** thành một image, dùng nguyên cho mọi deploy.",
-          why: "Config đổi theo từng lần deploy còn code thì không; config nằm trong code thì mỗi môi trường phải build lại (https://12factor.net/config).",
         },
         {
           t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap.",
-          why: "Mỗi biến là một núm đặt riêng cho từng deploy, nên thêm deploy mới không phải nhân bản cả bộ config (https://12factor.net/config). Secret dùng Secret, vì ConfigMap không mã hoá (https://kubernetes.io/docs/concepts/configuration/configmap/).",
+          why: "Secret dùng Secret, vì ConfigMap không mã hoá (https://kubernetes.io/docs/concepts/configuration/configmap/).",
         },
         {
           t: "**Process đọc config khi khởi động**; đổi env var thì phải khởi động lại.",
           why: "ConfigMap gắn thành file thì cập nhật dần không cần khởi động lại; dạng env var thì không tự cập nhật (https://kubernetes.io/docs/concepts/configuration/configmap/).",
         },
         {
-          t: "**Trạng thái bền nằm ở backing service**, không ở bộ nhớ hay đĩa của process.",
-          why: "Request sau có thể rơi vào process khác, nên session để trong kho như Redis thay vì sticky session (https://12factor.net/processes).",
+          t: "**Process stateless, share-nothing**: trạng thái bền nằm ở backing service, không ở bộ nhớ hay đĩa của process.",
+          why: "Request sau có thể rơi vào process khác, nên bộ nhớ hoặc đĩa cục bộ chỉ là cache ngắn trong một giao dịch. Sticky session vi phạm nguyên tắc này; để session trong kho có hạn dùng như Redis (https://12factor.net/processes).",
         },
         {
-          t: "**Log ghi ra stdout**, nền tảng thu và gửi tới nơi lưu.",
-          why: "App không tự lo định tuyến hay lưu log; môi trường chạy gửi luồng đó tới file hoặc hệ thống lập chỉ mục (https://12factor.net/logs).",
+          t: "**Log là luồng sự kiện ghi ra stdout**; nền tảng thu và gửi tới nơi lưu.",
+          why: "App không tự lo định tuyến hay lưu log; môi trường chạy gửi luồng đó tới file, màn hình hoặc hệ thống lập chỉ mục (https://12factor.net/logs).",
         },
       ],
     },
   ],
   tips: [
-    "Hỏi về secret thì tách ngay: config thường để biến môi trường hoặc ConfigMap, còn secret xem `secrets-management`.",
+    "Hỏi về secret thì tách ngay: config thường để biến môi trường hoặc ConfigMap, còn secret xem Secrets & Key Management.",
   ],
   cards: [
     ["Vì sao config để trong env var?", "Đổi theo từng lần deploy không cần sửa code, ít bị commit nhầm, hoạt động ở mọi ngôn ngữ và hệ điều hành."],

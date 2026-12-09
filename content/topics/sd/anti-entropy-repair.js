@@ -49,7 +49,7 @@ BK.topic({
           why: "Dynamo giữ một Merkle tree riêng cho mỗi key range mà node phụ trách (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Hai replica cùng giữ một key range thì so được cây của range đó.",
         },
         {
-          t: "**Đổi hash gốc**: hai gốc bằng nhau thì cả key range đã khớp, dừng.",
+          t: "**So hash gốc**: hai gốc bằng nhau thì cả key range đã khớp, dừng.",
           why: "Hash gốc phụ thuộc mọi lá, nên gốc bằng nhau nghĩa là mọi key trong vùng giống nhau. So một giá trị hash thay cho đọc và gửi cả vùng dữ liệu.",
         },
         {
@@ -70,8 +70,8 @@ BK.topic({
           why: "Lệnh xoá là ghi một tombstone; Cassandra dọn tombstone sau `gc_grace_seconds`, mặc định 10 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html). Replica lỡ lệnh xoá quay lại sau đó thì bản cũ của nó bị coi là dữ liệu mới. Với mặc định đó, Cassandra khuyên repair mọi node ít nhất mỗi 7 ngày (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
         },
         {
-          t: "**Repair chỉ phần mới vẫn cần full repair định kỳ.**",
-          why: "Incremental repair của Cassandra chỉ so dữ liệu ghi từ lần repair trước và không kiểm lại phần đã đánh dấu repaired. Full repair định kỳ bắt dữ liệu hỏng trên đĩa, mất dữ liệu do thao tác sai và bug của Cassandra (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
+          t: "**Incremental repair** (chỉ so phần ghi mới) vẫn cần full repair định kỳ.",
+          why: "Incremental repair của Cassandra chỉ so dữ liệu ghi từ lần repair trước, không kiểm lại phần đã đánh dấu repaired. Full repair định kỳ bắt dữ liệu hỏng trên đĩa, mất dữ liệu do thao tác sai và bug của Cassandra (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
         },
         {
           t: "**Thêm hoặc bớt node buộc dựng lại cây** của các key range bị đổi chủ.",

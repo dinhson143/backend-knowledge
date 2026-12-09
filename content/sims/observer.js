@@ -23,7 +23,7 @@ BK.sim({
       detail: "Mỗi observer gọi `subject.subscribe(this)`, Subject chỉ giữ một `List<Observer>` và không import class cụ thể nào. Thêm Slack bot chỉ cần implement `Observer` rồi subscribe.",
     },
     {
-      note: "Giá đổi → Subject gọi `notify()` cho mọi observer.",
+      note: "Giá đổi, Subject gọi `notify()` cho mọi observer.",
       msgs: [
         {
           par: [
@@ -48,7 +48,7 @@ BK.sim({
         { par: [["subject", "o1", "update(198)", "ok"], ["subject", "o3", "update(198)", "ok"]] },
       ],
       set: { subject: "AAPL=198 · 2 observers", o2: "" },
-      lesson: "Observer: quan hệ 1–N, Subject và Observer lỏng lẻo (loose coupling).",
+      lesson: "Observer cho một Subject báo tới N observer mà hai bên chỉ phụ thuộc interface (loose coupling).",
       detail: "Lần giá đổi sang 198, chỉ Mobile App và Dashboard nhận `update(198)`. Observer quên unsubscribe khi bị huỷ thì Subject vẫn giữ tham chiếu, GC không thu hồi được: lỗi **lapsed listener**, nguồn memory leak kinh điển.",
     },
   ],

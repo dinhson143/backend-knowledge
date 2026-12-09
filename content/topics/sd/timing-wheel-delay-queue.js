@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/timing-wheel-hierarchical.svg",
-      caption: "Timer 250 ms vào ô 240–260 ms của tầng 2, ô có việc nằm trong DelayQueue, tới 240 ms timer được chèn lại xuống tầng 1; khớp bốn bước của hierarchical timing wheel.",
+      caption: "Bốn bước của hierarchical timing wheel: timer 250 ms vào ô 240–260 ms của tầng 2, ô đó chờ trong DelayQueue, tới 240 ms timer được chèn lại xuống tầng 1.",
       source: "https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java",
     },
   ],

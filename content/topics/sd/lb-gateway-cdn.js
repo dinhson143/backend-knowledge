@@ -10,7 +10,7 @@ BK.topic({
     why: "Client chỉ thấy một địa chỉ, nên phía sau thêm bớt instance tuỳ ý. CDN chặn request trước khi tới origin và rút ngắn đường mạng.",
   },
   story: {
-    problem: "Một server chết là sập hệ thống, mỗi service tự làm auth thì lặp code, user ở xa tải ảnh mất 200–300ms.",
+    problem: "Một server chết là sập cả hệ thống; mỗi service tự làm auth nên lặp code; user ở xa tải ảnh mất 200–300ms.",
     idea: "LB chia request ra instance khoẻ, Gateway gom việc chung tại một cửa, CDN đưa nội dung tĩnh tới gần user.",
     tradeoff: "Mỗi lớp thêm một hop và một chỗ cấu hình sai; CDN kéo theo bài toán cache invalidation.",
   },
@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Ảnh, video, JS/CSS cho user ở xa", "CDN"],
-            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms. Xem CDN: cache key, purge, poisoning. Xem CDN: push vs pull & dynamic content.",
+            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms. Xem CDN: cache key, purge, poisoning và CDN: push vs pull & dynamic content.",
           },
           {
             cells: ["Service gọi nhau trong hệ thống", "Client-side load balancing hoặc service mesh"],
@@ -54,7 +54,7 @@ BK.topic({
         rows: [
           {
             cells: ["Load balancer", "Trước instance của **một** service", "Chia tải, bỏ instance hỏng"],
-            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB. Xem Load Balancing Algorithms. Xem LB Health Check & Outlier Detection. Xem Horizontal Scaling & Stateless Service.",
+            why: "LB không hiểu API, chỉ chọn instance. Gateway thường đứng sau một LB. Xem Load Balancing Algorithms, LB Health Check & Outlier Detection và Horizontal Scaling & Stateless Service.",
           },
           {
             cells: ["API Gateway / BFF", "Giữa **client ngoài** và service", "Routing, offloading, aggregation"],

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Thêm hành vi bằng Decorator, che hệ thống con bằng Facade, phân biệt với Proxy và Adapter",
   needs: ["patterns-gof"],
   tldr: {
-    t: "**Decorator** giữ nguyên interface, bọc object và thêm hành vi quanh lời gọi; xếp chồng được, **thứ tự bọc đổi kết quả**. **Facade** đưa interface mới, gọn, điều phối nhiều hệ thống con.",
+    t: "**Decorator** giữ nguyên interface, bọc object và thêm hành vi quanh lời gọi; xếp chồng được, **thứ tự bọc đổi kết quả**. **Facade** đưa một interface gọn để điều phối nhiều hệ thống con.",
     why: "Hello Interview định nghĩa Decorator là thêm hành vi vào object mà không đổi class, dùng khi hành vi phụ thuộc điều kiện lúc runtime; Facade là class điều phối che độ phức tạp (https://www.hellointerview.com/learn/low-level-design/in-a-hurry/patterns). Bảng chọn pattern: xem Design Patterns (GoF).",
   },
   story: {

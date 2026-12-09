@@ -127,7 +127,7 @@ BK.topic({
         },
         {
           t: "**Bắt ở cả hai đầu** để biết gói mất ở đoạn nào: rời máy gửi chưa, tới máy nhận chưa.",
-          why: "Đây là cách làm suy ra từ việc tcpdump chỉ thấy gói đi qua interface của host đang bắt. Gói có ở bên gửi mà không có ở bên nhận thì mất ở giữa đường.",
+          why: "Suy ra từ việc tcpdump chỉ thấy gói đi qua interface của host đang bắt: gói có ở bên gửi mà không có ở bên nhận thì mất ở giữa đường.",
         },
         {
           t: "**Zero window** là bên nhận bảo dừng gửi: lỗi nằm ở app nhận đọc chậm, không phải mạng.",

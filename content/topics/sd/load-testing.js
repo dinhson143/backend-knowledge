@@ -81,7 +81,7 @@ BK.topic({
     {
       title: "Chạy load test an toàn và lặp lại được",
       points: [
-        "**Môi trường tách riêng**, không trỏ vào production. Nếu buộc chạy trên production thì chỉ gọi API chỉ đọc.",
+        "**Môi trường tách riêng** — không trỏ vào production; buộc chạy trên production thì chỉ gọi API chỉ đọc.",
         {
           t: "**Kiểm tiền điều kiện trong `setup()`** và dừng test ngay nếu thiếu dữ liệu, thay vì gửi ID giả.",
           why: "`setup()` chạy một lần trước mọi VU (https://grafana.com/docs/k6/latest/using-k6/test-lifecycle/). Gửi ID không tồn tại thì đo đường lỗi 404 rẻ, không phải đường thật.",

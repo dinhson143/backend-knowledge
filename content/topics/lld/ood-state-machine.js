@@ -133,7 +133,7 @@ BK.topic({
       points: [
         {
           t: "Đọc trạng thái, kiểm tra trong code, rồi ghi là **race**: hai request cùng thấy `paid`, một bên ship, một bên cancel.",
-          why: "Kiểm tra và ghi là hai bước tách rời; giữa chúng request kia đã đổi trạng thái. Xem `conc-race-condition`.",
+          why: "Kiểm tra và ghi là hai bước tách rời; giữa chúng request kia đã đổi trạng thái. Xem Race Condition.",
         },
         {
           t: "Đưa trạng thái nguồn vào điều kiện `UPDATE`; số dòng cập nhật bằng 0 nghĩa là trạng thái đã bị đổi.",
@@ -159,7 +159,7 @@ BK.topic({
           },
           {
             cells: ["State pattern", "Mỗi trạng thái xử lý method khác nhau", "Máy bán hàng, thang máy"],
-            why: "Mỗi trạng thái là một class implement cùng interface, thay chuỗi `if` trong từng method. Xem `patterns-gof` và mô phỏng máy bán hàng; lời giải đầy đủ: xem Vending Machine: lời giải LLD.",
+            why: "Mỗi trạng thái là một class implement cùng interface, thay chuỗi `if` trong từng method. Xem Design Patterns (GoF) và mô phỏng máy bán hàng; lời giải đầy đủ: xem Vending Machine: lời giải LLD.",
           },
         ],
       },

@@ -82,8 +82,8 @@ BK.topic({
       why: "Gửi lại vị trí không đổi là ghi thừa. Tìm gần chỉ chạm vài ô kề nên truy vấn thường nằm gọn trong một shard.",
     },
     {
-      t: "`GEOSEARCH … COUNT n ANY` trả ngay khi đủ n điểm, không chắc là gần nhất (https://redis.io/docs/latest/commands/geosearch/).",
-      why: "Thiếu `ANY` thì Redis sắp xếp mọi điểm khớp trong vùng, nên vùng rộng với `COUNT` nhỏ vẫn chậm.",
+      t: "`GEOSEARCH … COUNT n ANY` trả ngay khi đủ n điểm, không chắc là gần nhất.",
+      why: "Thiếu `ANY` thì Redis sắp xếp mọi điểm khớp trong vùng, nên vùng rộng với `COUNT` nhỏ vẫn chậm (https://redis.io/docs/latest/commands/geosearch/).",
     },
     "Cần polygon (quận, vùng giao hàng) hoặc JOIN với dữ liệu nghiệp vụ thì dùng PostGIS hay Elasticsearch, không dùng Redis GEO.",
   ],

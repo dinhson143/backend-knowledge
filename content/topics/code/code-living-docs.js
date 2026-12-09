@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-living-docs-lifecycle.svg",
-      caption: "Một thay đổi đưa doc đi cùng đường với code: cùng PR, cùng review, CI chạy doctest, merge có ngày review cuối; doc lâu không ai động thì owner sửa, đánh dấu lỗi thời hoặc xoá.",
+      caption: "Doc đi cùng đường với code: cùng PR, cùng review, CI chạy doctest, merge kèm ngày review cuối; doc lâu không ai động thì owner sửa, đánh dấu lỗi thời hoặc xoá.",
       source: "https://abseil.io/resources/swe-book/html/ch10.html",
     },
   ],
@@ -48,20 +48,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Sửa doc cùng PR với code**; reviewer được quyền đòi cập nhật docstring và README trước khi duyệt.",
-      why: "Doc sửa trong cùng change thì không bị bỏ lại, và đoạn doc mới cũng giải thích cho reviewer change đang làm gì (https://google.github.io/styleguide/docguide/best_practices.html). Write the Docs nói docs-as-code còn cho phép chặn merge tính năng chưa có doc (https://www.writethedocs.org/guide/docs-as-code/).",
-    },
-    {
       t: "**Mỗi doc có owner**; doc không ai sở hữu là doc sắp lỗi thời.",
       why: "Khi Google bỏ wiki nội bộ, khoảng 90% tài liệu không có lượt xem hay lượt sửa nào trong vài tháng trước đó (https://abseil.io/resources/swe-book/html/ch10.html). Gán owner cho `docs/` như cho code: xem Code ownership & CODEOWNERS.",
-    },
-    {
-      t: "**Cho máy kiểm phần kiểm được**: ví dụ trong docstring chạy bằng doctest trong CI.",
-      why: "Python ghi một công dụng chính của `doctest` là kiểm docstring còn đúng bằng cách chạy mọi ví dụ tương tác trong đó (https://docs.python.org/3/library/doctest.html). pytest chạy chúng cùng test thường với `--doctest-modules` (https://docs.pytest.org/en/stable/how-to/doctest.html).",
-    },
-    {
-      t: "**Ghi ngày review cuối** và nhắc owner khi doc quá lâu không ai xem lại.",
-      why: "Google gắn \"freshness date\" vào doc và gửi email nhắc khi doc không được động tới, ví dụ ba tháng. Doc nằm trong source control nên đổi ngày cũng phải qua code review, và doc được xem lại định kỳ (https://abseil.io/resources/swe-book/html/ch10.html).",
     },
     {
       t: "**Xoá doc chết**; chưa chắc thì đánh dấu lỗi thời và trỏ sang chỗ mới.",
@@ -96,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Merge kèm ngày review cuối** cho doc.",
-          why: "Doc nằm trong source control nên đổi nội dung hay đổi ngày đều phải qua code review. Ngày này là mốc để hệ thống biết doc đã bao lâu không ai xem lại (https://abseil.io/resources/swe-book/html/ch10.html).",
+          why: "Doc nằm trong source control nên đổi nội dung hay đổi ngày đều phải qua code review. Google gọi ngày này là \"freshness date\": mốc để hệ thống biết doc đã bao lâu không ai xem lại (https://abseil.io/resources/swe-book/html/ch10.html).",
         },
         {
           t: "**Nhắc owner khi doc cũ** — sửa, đánh dấu lỗi thời, hoặc xoá.",

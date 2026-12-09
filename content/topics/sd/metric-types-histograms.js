@@ -61,7 +61,7 @@ BK.topic({
         },
         {
           t: "**Sai số tối đa một bucket** — dồn quanh 220ms mà bucket 0.2–0.3 cho p95 ước 295ms.",
-          why: "Ví dụ của Prometheus: cùng dữ liệu, native histogram hệ số 1.1 cho 228ms (https://prometheus.io/docs/practices/histograms/). Vì vậy đặt một cận bucket đúng ngưỡng SLO, hoặc dùng native histogram.",
+          why: "Ví dụ của Prometheus: cùng dữ liệu, native histogram hệ số 1.1 cho 228ms; dồn quanh 320ms thì bucket 0.3–0.45 cho 443ms (https://prometheus.io/docs/practices/histograms/). Vì vậy đặt một cận bucket đúng ngưỡng SLO, hoặc dùng native histogram.",
         },
       ],
     },
@@ -103,7 +103,7 @@ BK.topic({
       points: [
         {
           t: "**Tỉ lệ dưới ngưỡng là số chính xác**, còn `histogram_quantile` là số ước lượng bằng nội suy.",
-          why: "Ba truy vấn trên lấy từ trang histogram của Prometheus (https://prometheus.io/docs/practices/histograms/). Với histogram cổ điển, `histogram_quantile` giả định quan sát rải đều trong bucket, tức nội suy tuyến tính (https://prometheus.io/docs/prometheus/latest/querying/functions/).",
+          why: "Phép chia chỉ đếm request đã vào bucket, không đoán vị trí trong bucket. Ba truy vấn trên lấy từ trang histogram của Prometheus (https://prometheus.io/docs/practices/histograms/).",
         },
       ],
     },
@@ -113,10 +113,6 @@ BK.topic({
         {
           t: "**Đặt một cận bucket đúng ngưỡng SLO**, ví dụ `0.3` cho SLO 300ms, để tỉ lệ đạt SLO là phép chia đúng.",
           why: "Bucket cố định cho phép tính chính xác tỉ lệ request dưới ngưỡng (https://prometheus.io/docs/practices/histograms/). Apdex với mục tiêu 300ms và mức chịu được 1.2 giây cần bucket ở đúng 0.3 và 1.2.",
-        },
-        {
-          t: "**Sai số tối đa một bucket**: percentile ước lượng chỉ chính xác tới bucket chứa nó, nên bucket thưa làm p95 lệch xa.",
-          why: "Ví dụ của Prometheus: request dồn quanh 220ms, bucket cổ điển 0.2–0.3 cho p95 ước 295ms; native histogram hệ số 1.1 cho 228ms. Dồn quanh 320ms thì bucket 0.3–0.45 cho 443ms (https://prometheus.io/docs/practices/histograms/).",
         },
         {
           t: "**Bucket mặc định chỉ là điểm khởi đầu** cho response time mạng; đa số service phải tự đặt.",

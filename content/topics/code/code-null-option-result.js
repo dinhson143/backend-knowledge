@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-null-option-result-absent-vs-error.svg",
-      caption: "Trả `None` cho cả \"không tìm thấy\" lẫn \"DB timeout\" làm caller trả 404 khi đáng ra là 503, còn tách `Option` cho vắng và `Result` cho hỏng thì phân biệt được cả ba kết quả.",
+      caption: "Trả `None` cho cả \"không tìm thấy\" lẫn \"DB timeout\" khiến caller trả 404 thay vì 503; tách `Option` cho vắng và `Result` cho hỏng thì phân biệt được cả ba kết quả.",
       source: "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html",
     },
   ],

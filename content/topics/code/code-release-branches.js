@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-release-branches-backport.svg",
-      caption: "Backport một bản sửa: commit F nằm trên main trước, được cherry-pick -x sang release-1.0 thành commit mới, qua CI của nhánh đó rồi gắn tag v1.0.1; release branch không merge ngược về main.",
+      caption: "Backport một bản sửa: commit F trên main được cherry-pick -x sang release-1.0 thành commit mới, qua CI nhánh đó rồi gắn tag v1.0.1; release branch không merge ngược về main.",
       source: "https://trunkbaseddevelopment.com/branch-for-release/",
     },
   ],

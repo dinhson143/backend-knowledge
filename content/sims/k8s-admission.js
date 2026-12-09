@@ -3,7 +3,7 @@ BK.sim({
   title: "Admission control: kubectl apply đi qua mutating, CEL policy, validating webhook rồi mới vào etcd",
   topics: ["k8s-admission-policy"],
   scenario: "Team áp Deployment `web` với 8 replica vào namespace `environment: test`; xem từng chặng admission làm gì, và chuyện gì xảy ra khi webhook của policy engine chết.",
-  context: "Thứ tự trong API server: authn, authz → **mutating** admission → kiểm schema → **ValidatingAdmissionPolicy** (CEL, chạy ngay trong API server) → **validating webhook** → lưu etcd. Bất kỳ chặng nào từ chối là hỏng cả request (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Luật ví dụ lấy từ tài liệu Kubernetes: namespace test tối đa 5 replica.",
+  context: "API server xử lý theo thứ tự: authn, authz, **mutating** admission, kiểm schema, **ValidatingAdmissionPolicy** (CEL, chạy ngay trong API server), **validating webhook**, rồi lưu etcd. Bất kỳ chặng nào từ chối là hỏng cả request (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Luật ví dụ lấy từ tài liệu Kubernetes: namespace test tối đa 5 replica.",
   nodes: [
     { id: "kubectl", x: 100, y: 150, label: "kubectl" },
     { id: "apis", x: 330, y: 150, label: "API server", w: 150, s: "authn · authz · CEL" },

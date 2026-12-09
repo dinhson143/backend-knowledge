@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/solid-before-after.svg",
-      caption: "Trước và sau khi áp SRP, DIP, OCP: `OrderService` ôm ba việc thành ba class nhận qua constructor, và chuỗi `if type` thành interface `FeeStrategy` để thêm `TruckFee` mà không sửa code cũ.",
+      caption: "Trước và sau khi áp SRP, DIP, OCP: `OrderService` ôm ba việc được tách thành ba class nhận qua constructor, còn chuỗi `if type` thành interface `FeeStrategy`.",
       source: "https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html",
     },
   ],

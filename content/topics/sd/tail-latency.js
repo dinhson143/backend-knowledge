@@ -71,14 +71,6 @@ BK.topic({
       t: "**Chỉ hedge thao tác không đổi state** hoặc có idempotency key.",
       why: "Hedge cho hai server cùng chạy một request. Với ghi, bài báo đưa việc ra khỏi đường chính sau khi trả lời user, hoặc dùng quorum 3–5 replica vốn đã chịu được một replica chậm (https://research.google/pubs/the-tail-at-scale/).",
     },
-    {
-      t: "**Đặt `hedgingDelay` theo p95 đo được**, không để trống.",
-      why: "gRPC không có `hedgingDelay` thì gửi cùng lúc đủ `maxAttempts` bản, nhân tải lên. `maxAttempts` lớn hơn 5 bị hạ về 5; deadline áp cho cả chuỗi hedge (https://grpc.io/docs/guides/request-hedging/).",
-    },
-    {
-      t: "**Hedge phải tự dừng khi backend lỗi nhiều**, nếu không nó thành retry storm.",
-      why: "`retryThrottling` của gRPC giữ token theo server: lỗi trừ 1, thành công cộng `tokenRatio`. Token không quá `maxTokens / 2` thì không gửi hedge (https://grpc.io/docs/guides/request-hedging/).",
-    },
   ],
   sections: [
     {
@@ -119,16 +111,16 @@ BK.topic({
           why: "Phần lớn request trả lời trước p95 nên không phát sinh bản sao; vì vậy hedge chỉ thêm khoảng 5% tải (https://research.google/pubs/the-tail-at-scale/).",
         },
         {
-          t: "**Quá `hedgingDelay` thì gửi bản sao** tới replica B.",
-          why: "Paper đợi tới khi request đầu chờ quá p95 mới gửi bản thứ hai. gRPC cấu hình bằng `hedgingPolicy` với `hedgingDelay` và `maxAttempts` (https://grpc.io/docs/guides/request-hedging/). Không đặt `hedgingDelay` thì `maxAttempts` request đi cùng lúc, tải nhân lên.",
+          t: "**Quá `hedgingDelay` thì gửi bản sao** tới replica B; đặt delay theo p95 đo được, không để trống.",
+          why: "Paper đợi tới khi request đầu chờ quá p95 mới gửi bản thứ hai. gRPC cấu hình bằng `hedgingPolicy`; không có `hedgingDelay` thì gửi cùng lúc đủ `maxAttempts` bản, nhân tải lên. `maxAttempts` lớn hơn 5 bị hạ về 5, và deadline áp cho cả chuỗi hedge (https://grpc.io/docs/guides/request-hedging/).",
         },
         {
           t: "**Lấy trả lời về trước**, thường từ replica không bị GC hay tranh tài nguyên.",
           why: "GC, compaction, tranh CPU thường chỉ đánh vào một máy tại một lúc, nên bản sao trên máy khác hiếm khi chậm cùng lúc (https://research.google/pubs/the-tail-at-scale/).",
         },
         {
-          t: "**Huỷ bản còn lại**, và dừng hedge khi backend lỗi nhiều.",
-          why: "gRPC huỷ các lần gửi còn chờ khi đã có trả lời. gRPC có throttling cho hedged RPC: token tụt dưới ngưỡng thì client ngừng gửi bản sao thay vì nhân tải lên backend đang yếu (https://grpc.io/docs/guides/request-hedging/).",
+          t: "**Huỷ bản còn lại**, và dừng hedge khi backend lỗi nhiều để nó không thành retry storm.",
+          why: "gRPC huỷ các lần gửi còn chờ khi đã có trả lời. `retryThrottling` giữ token theo server: lỗi trừ 1, thành công cộng `tokenRatio`; token không quá `maxTokens / 2` thì client ngừng gửi bản sao (https://grpc.io/docs/guides/request-hedging/).",
         },
       ],
     },

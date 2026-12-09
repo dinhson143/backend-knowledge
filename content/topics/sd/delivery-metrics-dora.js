@@ -30,7 +30,7 @@ BK.topic({
       ["Change fail rate", "Instability", "Phần deploy phải rollback hoặc hotfix"],
       {
         cells: ["Deployment rework rate", "Instability", "Phần deploy không kế hoạch do sự cố production"],
-        why: "Nguồn: https://dora.dev/guides/dora-metrics/. Chỉ số này là phần bổ sung so với bốn chỉ số gốc.",
+        why: "Chỉ số này là phần bổ sung so với bốn chỉ số gốc (https://dora.dev/guides/dora-metrics/).",
       },
     ],
   },

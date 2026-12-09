@@ -49,9 +49,9 @@ BK.topic({
       points: [
         { t: "**Client gửi mask** — `$fields=name,author` trên query, hoặc header `X-Goog-FieldMask`.", why: "Google Cloud coi field mask là system parameter, gửi qua query hoặc header (https://docs.cloud.google.com/apis/docs/system-parameters). Không gửi gì thì server trả đủ field." },
         { t: "**Kiểm đường dẫn** theo AIP-161 trước khi đọc dữ liệu.", why: "Lệnh ghi gặp đường dẫn không tồn tại nên trả `INVALID_ARGUMENT`, lệnh đọc được phép bỏ qua (https://google.aip.dev/161). Không kiểm thì lỗi chính tả trong mask thành field rỗng âm thầm." },
-        { t: "**Lọc theo quyền** độc lập với mask.", why: "Client bỏ mask là xin lại được mọi field, nên field cấm phải bị chặn ở server dù client không xin. Đây là lỗi lộ thuộc tính API3 trong OWASP API Security Top 10." },
-        { t: "**Đẩy mask xuống truy vấn** để bỏ join hoặc lời gọi service con không cần.", why: "Suy luận: chỉ cắt lúc serialize thì giảm byte trên mạng nhưng server vẫn đọc đủ; đẩy xuống truy vấn giảm cả I/O phía sau." },
-        { t: "**Trả đúng field đã xin**; cache tính mask vào key.", why: "Mask trong query nằm sẵn trong URL; mask trong header thì response cần `Vary` header đó, nếu không cache trả nhầm bản của client khác (https://www.rfc-editor.org/rfc/rfc9110#section-12.5.5)." },
+        { t: "**Lọc theo quyền** độc lập với mask.", why: "Client bỏ mask là xin lại được mọi field, nên partial response không thay được phân quyền: field cấm phải bị chặn ở server dù client không xin. Đây là lỗi lộ thuộc tính API3, xem OWASP API Security Top 10." },
+        { t: "**Đẩy mask xuống truy vấn** để bỏ join hoặc lời gọi service con không cần.", why: "Suy luận: chỉ cắt lúc serialize thì giảm byte trên mạng nhưng server vẫn đọc đủ; đẩy xuống truy vấn giảm cả I/O phía sau. Xem Serialization & kích thước payload." },
+        { t: "**Trả đúng field đã xin**; cache tính mask vào key.", why: "Mask trong query nằm sẵn trong URL. Mask trong header thì response cần `Vary` header đó, vì `Vary` liệt kê header request ảnh hưởng tới response; thiếu nó cache trả nhầm bản của client khác (https://www.rfc-editor.org/rfc/rfc9110#section-12.5.5). Xem HTTP Caching: freshness, Vary, stale." },
       ],
     },
     {
@@ -92,18 +92,6 @@ BK.topic({
         {
           t: "**Không bật partial làm mặc định** cho standard method; để client chủ động xin.",
           why: "AIP-157 nói partial response mặc định làm giảm hiệu quả của declarative client, nên view opt-in được ưu tiên (https://google.aip.dev/157). Declarative client cần thấy đủ resource để so với trạng thái mong muốn.",
-        },
-        {
-          t: "**Lọc sớm mới tiết kiệm thật** — bỏ được join hay lời gọi service con thì lợi hơn chỉ cắt lúc serialize.",
-          why: "Đây là suy luận: cắt field lúc serialize chỉ giảm byte trên mạng, server vẫn tốn công đọc đủ. Đẩy mask xuống tầng truy vấn giảm cả I/O phía sau. Xem Serialization & kích thước payload.",
-        },
-        {
-          t: "**Cache phải tính mask vào key** — mask trong header thì response cần `Vary` header đó.",
-          why: "`Vary` liệt kê header request ảnh hưởng tới response, để cache không trả nhầm bản (https://www.rfc-editor.org/rfc/rfc9110#section-12.5.5). Mask trong query string đã nằm trong URL nên cache phân biệt sẵn. Xem HTTP Caching: freshness, Vary, stale.",
-        },
-        {
-          t: "**Partial response không phải phân quyền** — field user không được xem phải bị chặn dù client không xin.",
-          why: "Client tự bỏ mask là thấy lại mọi field, nên lọc theo quyền phải nằm ở server. Xem OWASP API Security Top 10 cho lỗi lộ thuộc tính (API3).",
         },
       ],
     },

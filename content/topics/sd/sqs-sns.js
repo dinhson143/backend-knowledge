@@ -20,7 +20,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/sqs-sns-fanout-lifecycle.svg",
-      caption: "SNS gửi một bản vào mỗi SQS queue subscribe; trong queue, message ẩn trong visibility timeout tới khi `DeleteMessage`, quá `maxReceiveCount` thì sang DLQ rồi được redrive; khớp sáu bước vòng đời message.",
+      caption: "SNS gửi một bản vào mỗi SQS queue subscribe; trong queue, message ẩn trong visibility timeout tới khi `DeleteMessage`, quá `maxReceiveCount` thì sang DLQ rồi được redrive.",
       source: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
     },
   ],
@@ -98,7 +98,7 @@ BK.topic({
           },
           {
             cells: ["Retry tới HTTP/S", "Tự đặt được delivery policy; tổng thời gian retry ≤ 3.600 giây.", "Chỉ 5xx và 429 được retry."],
-            why: "Lỗi khác bị coi là lỗi vĩnh viễn. Hết policy thì SNS bỏ message, trừ khi subscription có DLQ (https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html). Vì vậy SNS → SQS bền hơn SNS → HTTP trực tiếp.",
+            why: "Lỗi khác bị coi là lỗi vĩnh viễn. Hết policy thì SNS bỏ message, trừ khi subscription có DLQ (https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html). Vì vậy để SNS giao vào SQS bền hơn để SNS gọi HTTP trực tiếp.",
           },
           {
             cells: ["SNS FIFO topic", "Giao tới SQS FIFO hoặc standard queue.", "Không giao tới HTTP, email, SMS, mobile push."],

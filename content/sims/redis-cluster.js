@@ -23,7 +23,7 @@ BK.sim({
           detail: "Slot 8,155 nằm trong dải 5461–10922 của Master B. Client tự tính nên cluster không cần proxy và mỗi lệnh chỉ một hop.",
         },
         {
-          note: "Client dùng bảng slot cũ, gửi nhầm tới Master A → nhận **MOVED**.",
+          note: "Client dùng bảng slot cũ, gửi nhầm tới Master A và nhận **MOVED**.",
           msgs: [["client", "m1", "GET user:42"], ["m1", "client", "MOVED 8155 → B", "warn"]],
           detail: "Bảng slot đã cũ (slot vừa đổi chủ khi resharding hoặc failover) và A không proxy giúp, chỉ trả `MOVED 8155 <ip:port của B>`. Nghĩa là \"slot đổi chủ vĩnh viễn, cập nhật bảng\", tốn thêm một round-trip.",
         },
@@ -62,10 +62,10 @@ BK.sim({
           detail: "Sau `cluster-node-timeout` (mặc định 15s), các master đánh dấu B là FAIL và giao dải 5461–10922 cho B′. `WAIT 1 timeout` giảm rủi ro nhưng Redis vẫn không đảm bảo strong consistency.",
         },
         {
-          note: "Client khác lấy được cùng lock → hai bên cùng nghĩ mình giữ lock.",
+          note: "Client khác lấy được cùng lock, nên hai bên cùng nghĩ mình giữ lock.",
           msgs: [["client", "r2", "SET lock:7 B NX"], ["r2", "client", "OK", "err"]],
           bad: ["r2"],
-          lesson: "Replication bất đồng bộ: failover có thể mất write đã ack → lock cần fencing token; dữ liệu quan trọng cần nơi lưu bền khác.",
+          lesson: "Replication bất đồng bộ làm failover có thể mất write đã ack, nên lock cần fencing token và dữ liệu quan trọng cần nơi lưu bền khác.",
           detail: "Cả hai `SET NX` đều thành công đúng nghĩa nên lỗi im lặng: hai bên cùng xử lý một đơn, cùng trừ kho. Phòng tránh: tài nguyên đích kiểm **fencing token** tăng dần, và dữ liệu không được mất phải nằm ở hệ replication đồng bộ/quorum (PostgreSQL, etcd).",
         },
       ],

@@ -3,7 +3,7 @@ BK.sim({
   title: "Chandy–Lamport: chụp state hai process và tiền đang bay trên kênh",
   topics: ["distributed-snapshot"],
   scenario: "P1 giữ 100, P2 giữ 50, tổng luôn là 150; P2 vừa chuyển 20 cho P1 thì bắt đầu chụp, xem bản chụp có còn đủ 150 không.",
-  context: "Kênh FIFO giữa P1 và P2 theo cả hai chiều. Quy tắc gửi: ghi state xong thì gửi **marker** trên mọi kênh đi ra trước mọi message khác. Quy tắc nhận: marker đầu tiên → ghi state, ghi kênh đó rỗng; marker trên kênh khác → state của kênh là các message tới sau lúc chụp và trước marker (https://lamport.azurewebsites.net/pubs/chandy.pdf).",
+  context: "Kênh FIFO giữa P1 và P2 theo cả hai chiều. Quy tắc gửi: ghi state xong thì gửi **marker** trên mọi kênh đi ra trước mọi message khác. Quy tắc nhận: gặp marker đầu tiên thì ghi state và ghi kênh đó rỗng; gặp marker trên kênh khác thì state của kênh là các message tới sau lúc chụp và trước marker (https://lamport.azurewebsites.net/pubs/chandy.pdf).",
   nodes: [
     { id: "p1", x: 160, y: 130, label: "P1", s: "số dư 100" },
     { id: "p2", x: 640, y: 130, label: "P2", s: "số dư 50" },

@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Input có thể bị khai thác", "Regex `(a+)*`, `JSON.parse` body không giới hạn", "Giới hạn kích thước input, regex không backtracking"],
-        why: "Regex `(\\/.+)+$` trên input xấu chạy gần như mãi mãi; `JSON.parse` chuỗi 50 MB mất 1.3 giây. Một request là đủ thành DoS.",
+        why: "Regex `(\\/.+)+$` trên input xấu chạy gần như mãi mãi; `JSON.parse` chuỗi 50 MB mất 1,3 giây. Một request là đủ thành DoS.",
       },
     ],
   },

@@ -23,30 +23,6 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Các kiểu job hỏng",
-      table: {
-        head: ["Kiểu hỏng", "Ví dụ", "Bắt bằng"],
-        rows: [
-          {
-            cells: ["Không chạy", "Scheduler chết, CronJob bị suspend, lỡ hạn bắt đầu.", "Mốc thành công cuối cũ dần."],
-            why: "Không có lần chạy thì không có log lỗi hay metric lỗi nào được sinh ra. Chỉ một tín hiệu được làm mới khi job thành công mới lộ ra sự vắng mặt.",
-          },
-          {
-            cells: ["Chạy và lỗi", "Exit khác 0 sau khi hết lượt retry.", "Mốc thành công cuối không đổi."],
-            why: "Docs gọi lần thành công cuối là metric chính của batch job (https://prometheus.io/docs/practices/instrumentation/). Lỗi một lần không cần người can thiệp; không chịu được một lần hỏng thì chạy job dày hơn (https://prometheus.io/docs/practices/alerting/).",
-          },
-          {
-            cells: ["Chạy quá lâu", "Treo ở một chặng, chiếm chỗ lần chạy sau.", "Thời gian chạy từng chặng và tổng."],
-            why: "Docs khuyên ghi thời gian từng chặng chính và tổng thời gian chạy dưới dạng gauge (https://prometheus.io/docs/practices/instrumentation/). Với `concurrencyPolicy: Forbid`, lần treo làm các lần sau bị bỏ.",
-          },
-          {
-            cells: ["Chạy xanh mà sai", "Xử lý 0 bản ghi vì nguồn rỗng.", "Đếm bản ghi vào, ra theo từng chặng."],
-            why: "Với xử lý offline, docs khuyên đếm item vào, đang xử lý, đã gửi ra và lần cuối xử lý được gì (https://prometheus.io/docs/practices/instrumentation/). Đặt SLO freshness cho dữ liệu: xem Queue Monitoring & Consumer Lag SLO.",
-          },
-        ],
-      },
-    },
-    {
       title: "Heartbeat bằng mốc thành công",
       intro: "Job ngắn hơn chu kỳ scrape nên tự đẩy kết quả, rồi alert đọc tuổi của kết quả đó.",
       flow: true,
@@ -57,7 +33,7 @@ BK.topic({
         },
         {
           t: "**Đẩy lên Pushgateway** theo grouping key có `job`, không gắn instance hay pod.",
-          why: "Pushgateway hợp lệ gần như chỉ để giữ kết quả của batch job cấp service, loại không gắn với máy nào (https://prometheus.io/docs/practices/pushing/). `PUT` thay toàn bộ metric của group, `POST` chỉ thay metric cùng tên (https://github.com/prometheus/pushgateway).",
+          why: "Pushgateway gần như chỉ hợp để giữ kết quả của batch job cấp service, loại không gắn với máy nào (https://prometheus.io/docs/practices/pushing/). `PUT` thay toàn bộ metric của group, `POST` chỉ thay metric cùng tên (https://github.com/prometheus/pushgateway).",
         },
         {
           t: "**Prometheus scrape Pushgateway** với `honor_labels: true`.",
@@ -113,29 +89,28 @@ BK.topic({
       },
     },
     {
-      title: "Bẫy của Pushgateway",
-      points: [
-        {
-          t: "**Pushgateway không bao giờ quên series** — job đã gỡ vẫn hiện mốc cũ tới khi bị xoá.",
-          why: "Series chỉ mất khi có người gọi API xoá (https://prometheus.io/docs/practices/pushing/). Hệ quả suy ra: `absent()` không bắn cho job đã gỡ, còn alert tuổi mốc bắn mãi, nên gỡ job thì gửi `DELETE` cho group.",
-        },
-        {
-          t: "**Không gắn instance vào grouping key** — mỗi pod mới tạo một group không ai dọn.",
-          why: "Docs khuyên batch job cấp service bỏ label máy hay instance để đỡ phải dọn metric cũ (https://prometheus.io/docs/practices/pushing/). Pod name đổi sau mỗi lần chạy nên số group tăng mãi.",
-        },
-        {
-          t: "**Pushgateway là cache, không phải aggregator** — hai lần đẩy cùng group ghi đè nhau.",
-          why: "README ghi rõ nó không phải aggregator hay distributed counter; cần đếm phân tán thì dùng statsd exporter (https://github.com/prometheus/pushgateway). Counter đẩy từ nhiều worker không được cộng dồn.",
-        },
-        {
-          t: "**Pushgateway là điểm chết mới** — mất `up` theo target, phải canh chính Pushgateway.",
-          why: "Một Pushgateway gom nhiều job vừa là single point of failure vừa có thể thành nút thắt, và mất health check tự động qua metric `up` sinh ra ở mỗi lần scrape (https://prometheus.io/docs/practices/pushing/). Docs khuyên alert cả cho Prometheus, Alertmanager và Pushgateway (https://prometheus.io/docs/practices/alerting/).",
-        },
-        {
-          t: "**Không phải job nào cũng đẩy** — job theo máy dùng textfile collector, job chạy dày thành daemon.",
-          why: "Job gắn với một máy ghi kết quả qua textfile collector của Node Exporter (https://prometheus.io/docs/practices/pushing/). Job chạy dày hơn khoảng 15 phút một lần nên cân nhắc chuyển thành daemon để scrape thẳng (https://prometheus.io/docs/practices/instrumentation/).",
-        },
-      ],
+      title: "Các kiểu job hỏng",
+      table: {
+        head: ["Kiểu hỏng", "Ví dụ", "Bắt bằng"],
+        rows: [
+          {
+            cells: ["Không chạy", "Scheduler chết, CronJob bị suspend, lỡ hạn bắt đầu.", "Mốc thành công cuối cũ dần."],
+            why: "Không có lần chạy thì không có log lỗi hay metric lỗi nào được sinh ra. Chỉ một tín hiệu được làm mới khi job thành công mới lộ ra sự vắng mặt.",
+          },
+          {
+            cells: ["Chạy và lỗi", "Exit khác 0 sau khi hết lượt retry.", "Mốc thành công cuối không đổi."],
+            why: "Docs gọi lần thành công cuối là metric chính của batch job (https://prometheus.io/docs/practices/instrumentation/). Lỗi một lần không cần người can thiệp; không chịu được một lần hỏng thì chạy job dày hơn (https://prometheus.io/docs/practices/alerting/).",
+          },
+          {
+            cells: ["Chạy quá lâu", "Treo ở một chặng, chiếm chỗ lần chạy sau.", "Thời gian chạy từng chặng và tổng."],
+            why: "Docs khuyên ghi thời gian từng chặng chính và tổng thời gian chạy dưới dạng gauge (https://prometheus.io/docs/practices/instrumentation/). Với `concurrencyPolicy: Forbid`, lần treo làm các lần sau bị bỏ.",
+          },
+          {
+            cells: ["Chạy xanh mà sai", "Xử lý 0 bản ghi vì nguồn rỗng.", "Đếm bản ghi vào, ra theo từng chặng."],
+            why: "Với xử lý offline, docs khuyên đếm item vào, đang xử lý, đã gửi ra và lần cuối xử lý được gì (https://prometheus.io/docs/practices/instrumentation/). Đặt SLO freshness cho dữ liệu: xem Queue Monitoring & Consumer Lag SLO.",
+          },
+        ],
+      },
     },
     {
       title: "Kubernetes CronJob ảnh hưởng gì",
@@ -164,6 +139,31 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Bẫy của Pushgateway",
+      points: [
+        {
+          t: "**Pushgateway không bao giờ quên series** — job đã gỡ vẫn hiện mốc cũ tới khi bị xoá.",
+          why: "Series chỉ mất khi có người gọi API xoá (https://prometheus.io/docs/practices/pushing/). Hệ quả suy ra: `absent()` không bắn cho job đã gỡ, còn alert tuổi mốc bắn mãi, nên gỡ job thì gửi `DELETE` cho group.",
+        },
+        {
+          t: "**Không gắn instance vào grouping key** — mỗi pod mới tạo một group không ai dọn.",
+          why: "Docs khuyên batch job cấp service bỏ label máy hay instance để đỡ phải dọn metric cũ (https://prometheus.io/docs/practices/pushing/). Pod name đổi sau mỗi lần chạy nên số group tăng mãi.",
+        },
+        {
+          t: "**Pushgateway là cache, không phải aggregator** — hai lần đẩy cùng group ghi đè nhau.",
+          why: "README ghi rõ nó không phải aggregator hay distributed counter; cần đếm phân tán thì dùng statsd exporter (https://github.com/prometheus/pushgateway). Counter đẩy từ nhiều worker không được cộng dồn.",
+        },
+        {
+          t: "**Pushgateway là điểm chết mới** — mất `up` theo target, phải canh chính Pushgateway.",
+          why: "Một Pushgateway gom nhiều job vừa là single point of failure vừa có thể thành nút thắt, và mất health check tự động qua metric `up` sinh ra ở mỗi lần scrape (https://prometheus.io/docs/practices/pushing/). Docs khuyên alert cả cho Prometheus, Alertmanager và Pushgateway (https://prometheus.io/docs/practices/alerting/).",
+        },
+        {
+          t: "**Không phải job nào cũng đẩy** — job theo máy dùng textfile collector, job chạy dày thành daemon.",
+          why: "Job gắn với một máy ghi kết quả qua textfile collector của Node Exporter (https://prometheus.io/docs/practices/pushing/). Job chạy dày hơn khoảng 15 phút một lần nên cân nhắc chuyển thành daemon để scrape thẳng (https://prometheus.io/docs/practices/instrumentation/).",
+        },
+      ],
     },
     {
       title: "Canh chính hệ thống alert",

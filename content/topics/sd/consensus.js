@@ -25,7 +25,7 @@ BK.topic({
     head: ["Số node", "Quorum (đa số)", "Chịu được node chết", "Ghi chú"],
     rows: [
       ["1", "1", "0", "Không phải cluster"],
-      { cells: ["2", "2", "0", "Tệ hơn 1 node"], why: "Một node chết là mất đa số. Thêm node thành số chẵn không mua thêm fault tolerance (https://etcd.io/docs/v3.5/faq/)." },
+      { cells: ["2", "2", "0", "Kém hơn 1 node: thêm chỗ hỏng mà không chịu thêm lỗi"], why: "Một node chết là mất đa số. Thêm node thành số chẵn không mua thêm fault tolerance (https://etcd.io/docs/v3.5/faq/)." },
       ["3", "2", "1", "Mức tối thiểu hay dùng"],
       ["4", "3", "1", "Như 3 node nhưng ghi chậm hơn"],
       { cells: ["5", "3", "2", "Raft paper gọi là cỡ điển hình"], why: "Năm server chịu hai lỗi (https://raft.github.io/raft.pdf): một node bảo trì và một node hỏng cùng lúc." },
@@ -34,8 +34,8 @@ BK.topic({
   },
   points: [
     {
-      t: "**Raft**: follower, candidate, leader; mỗi term nhiều nhất một leader. Hết **election timeout ngẫu nhiên** (ví dụ 150–300ms) thì ứng cử (https://raft.github.io/raft.pdf).",
-      why: "Ngẫu nhiên để không ai cùng ứng cử rồi chia phiếu. etcd mặc định heartbeat `100ms`, election timeout `1000ms`, ít nhất 10 lần RTT (https://etcd.io/docs/v3.5/tuning/).",
+      t: "**Raft**: follower, candidate, leader; mỗi term nhiều nhất một leader. Hết **election timeout ngẫu nhiên** (ví dụ 150–300ms) thì ứng cử.",
+      why: "Ngẫu nhiên để các node không cùng ứng cử rồi chia phiếu (https://raft.github.io/raft.pdf). etcd mặc định heartbeat `100ms`, election timeout `1000ms`, ít nhất 10 lần RTT (https://etcd.io/docs/v3.5/tuning/).",
     },
     {
       t: "**Log replication** — entry **commit** khi đa số đã lưu, rồi mới áp vào state machine.",
@@ -50,16 +50,16 @@ BK.topic({
       why: "Leader ở phía thiểu số vẫn tưởng mình là leader và trả dữ liệu cũ, trong khi phía đa số đã bầu leader mới.",
     },
     {
-      t: "**Lease + fencing token cho app** — Kubernetes `Lease` hoặc lease TTL trên etcd/ZooKeeper (https://kubernetes.io/docs/concepts/architecture/leases/), kèm token tăng dần như revision etcd (https://etcd.io/docs/v3.5/learning/data_model/).",
-      why: "Process giữ lease có thể GC pause quá hạn rồi vẫn ghi. Chỉ tài nguyên kiểm token mới chặn được lần ghi muộn đó.",
+      t: "**Lease + fencing token cho app** — Kubernetes `Lease` hoặc lease TTL trên etcd/ZooKeeper, kèm token tăng dần như revision etcd.",
+      why: "Process giữ lease có thể GC pause quá hạn rồi vẫn ghi. Chỉ tài nguyên kiểm token mới chặn được lần ghi muộn đó (https://kubernetes.io/docs/concepts/architecture/leases/, https://etcd.io/docs/v3.5/learning/data_model/).",
     },
     {
-      t: "**Không tự cài consensus** — dùng etcd (Raft), ZooKeeper, KRaft cho Kafka; mỗi range của CockroachDB là một Raft group (https://docs.cockroachlabs.com/docs/stable/architecture/replication-layer).",
-      why: "Lỗi chỉ lộ ra ở tổ hợp hiếm của crash và thứ tự tin nhắn, test thông thường không bắt được.",
+      t: "**Không tự cài consensus** — dùng etcd (Raft), ZooKeeper, KRaft cho Kafka; mỗi range của CockroachDB là một Raft group.",
+      why: "Lỗi chỉ lộ ra ở tổ hợp hiếm của crash và thứ tự tin nhắn, test thông thường không bắt được (https://docs.cockroachlabs.com/docs/stable/architecture/replication-layer).",
     },
     {
-      t: "**Đổi thành viên phải qua consensus** — Raft dùng joint consensus; etcd đổi tuần tự từng node (https://etcd.io/docs/v3.5/op-guide/runtime-configuration/).",
-      why: "Đổi thẳng 3 lên 5 node thì có lúc đa số cũ (2) và đa số mới (3) rời nhau, bầu ra hai leader.",
+      t: "**Đổi thành viên phải qua consensus** — Raft dùng joint consensus; etcd đổi tuần tự từng node.",
+      why: "Đổi thẳng 3 lên 5 node thì có lúc đa số cũ (2) và đa số mới (3) rời nhau, bầu ra hai leader (https://etcd.io/docs/v3.5/op-guide/runtime-configuration/).",
     },
   ],
   table2Title: "Consensus dùng ở đâu",

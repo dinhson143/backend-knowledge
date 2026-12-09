@@ -40,7 +40,7 @@ BK.problem({
   hldWhy: [
     "**Jobs DB** lưu định nghĩa job và từng lần chạy, phân vùng theo thời gian và chia shard theo `job_id`.",
     "**Scheduler** quét lần chạy tới hạn trong vài phút tới bằng `SKIP LOCKED`, chuyển QUEUED rồi đẩy vào queue có hẹn giờ.",
-    "**Queue** tách theo priority và giữ message tới đúng giờ, để worker chỉ việc lấy việc đã tới hạn.",
+    "**Queue** tách theo priority và giữ message tới đúng giờ, để worker chỉ cần lấy việc đã tới hạn.",
     "**Worker** claim lần chạy bằng một lần ghi có điều kiện, giữ lease bằng heartbeat, gọi dịch vụ đích với idempotency key.",
     "**Watchdog** trả lần chạy có lease hết hạn hoặc kẹt ở QUEUED về hàng đợi, để worker hay scheduler chết chỉ làm trễ.",
   ],

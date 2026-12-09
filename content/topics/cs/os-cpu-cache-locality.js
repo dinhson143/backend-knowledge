@@ -127,7 +127,7 @@ BK.topic({
   ],
   tips: [
     "Hỏi vì sao code chạy chậm dù Big-O tốt: nhắc cache miss, thứ tự duyệt bộ nhớ và false sharing.",
-    "Đề xuất sửa vì cache phải kèm số đo trước và sau, vì kích thước cache khác nhau theo máy.",
+    "Đề xuất tối ưu cache thì kèm số đo trước và sau, vì kích thước cache khác nhau theo máy.",
   ],
   cards: [
     ["Temporal locality và spatial locality khác nhau thế nào?", "Temporal: dữ liệu vừa dùng sắp được dùng lại. Spatial: địa chỉ gần nhau được dùng gần nhau về thời gian."],

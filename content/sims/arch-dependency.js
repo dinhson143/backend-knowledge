@@ -264,7 +264,7 @@ BK.sim({
         layered: {
           touch: ["biz", "data", "db"],
           score: "bad",
-          text: "Service gọi repository cụ thể → test phải dựng DB hoặc mock sâu vào ORM. Test chậm và vỡ khi đổi query.",
+          text: "Service gọi repository cụ thể nên test phải dựng DB hoặc mock sâu vào ORM. Test chậm và vỡ khi đổi query.",
         },
         hex: {
           touch: ["core", "mem"],

@@ -45,7 +45,7 @@ BK.topic({
       points: [
         {
           t: "**Thread tới sớm** gọi `await()` và bị chặn tới khi đủ `parties` bên.",
-          why: "Barrier chỉ thả khi số thread gọi `await` bằng số bên lúc tạo (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Pool có ít thread hơn số bên thì thread cuối không bao giờ tới; luôn đặt timeout.",
+          why: "Barrier chỉ thả khi số thread gọi `await` bằng số bên lúc tạo (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html). Vì có thể chờ mãi, luôn đặt timeout cho `await`.",
         },
         {
           t: "**Thread cuối tới**: `action` chạy đúng một lần, trước khi ai được đi tiếp.",
@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Barrier tự về trạng thái đầu** cho vòng sau; latch thì không reset được.",
-          why: "Vì vậy barrier hợp với thuật toán lặp theo vòng. Một thread timeout hay bị interrupt thì barrier vỡ và mọi thread chờ nhận `BrokenBarrierException`; khi đó tạo barrier mới dễ hơn `reset()`.",
+          why: "Vì vậy barrier hợp với thuật toán lặp theo vòng. Vòng nào có thread timeout thì barrier vỡ thay vì về trạng thái đầu; xem mục Bẫy hay gặp.",
         },
       ],
     },

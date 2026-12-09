@@ -1,0 +1,59 @@
+# Rà cách viết toàn bộ nội dung (rv19, 2026-12-09)
+
+Phản hồi của chủ dự án: "cách viết bắt đầu rối loạn". Một lượt rà 798 file (660 topic, 49 problem, 138 sim, chia 12 nhóm)
+theo `docs/writing-slim.md`, `docs/writing-flow.md`, `docs/terminology.md`. Không đổi id, title, code, fact; file đã rõ thì để nguyên.
+
+## Kết quả
+
+- 383/798 file có sửa.
+- Kiểu sửa hay gặp: bỏ ý lặp giữa danh sách và section flow (fact chỉ có ở chỗ bỏ được chuyển sang chỗ giữ); đưa URL, số phụ, lý do từ dòng chính xuống "Vì sao";
+  rút caption sơ đồ về một câu; câu rối, mảnh câu, từ đệm "việc"; `→` dùng thay "nên/thì"; thứ tự section flow → bảng → danh sách;
+  trỏ chéo bằng id thô (`xem \`id\``, 53 chỗ thay tự động bằng tiêu đề bài).
+- Cụm đánh dấu suy luận ("Suy luận:", "Suy ra:") được giữ (D1101, D1125); đã so số lần xuất hiện từng file với `main`, không mất cụm nào.
+- Kiểm tra mới trong `check.mjs`: `xem \`id\`` và "Vì sao" mở đầu bằng "Nguồn: URL." là lỗi.
+- `scripts/e2e.mjs`: mở mọi trang và chạy mọi sim trong Chrome headless.
+
+## Chưa làm
+
+- Bảng `as: "flow"` dưới 4 cột ở khoảng 12 section (writing-flow quy tắc 5): đổi sang `points` + `flow` là viết lại cả section.
+- Vài topic đặt bảng cấp topic trước flow: muốn đổi phải chuyển `table` vào `sections`.
+- 41 problem: phần `why`, `detail`, deep `why` chỉ kiểm bằng script (số câu, độ dài), chưa đọc nội dung.
+
+## Fact cần kiểm lại với nguồn chính thức (agent rà phát hiện, chưa sửa)
+
+- sims/eks-flow.js: note "replicas 4 → 8" mâu thuẫn detail ceil(4×85/60)=6
+- sims/container-stack.js cost.ecs-mi: ECS Managed Instances có thể có phí quản lý ngoài EC2 (cần đối chiếu)
+- sims/presigned.js: part 50–100MB vs ~680MB (sim rút 3 part) dễ gây hiểu nhầm
+- topics/lld/lld-problems-list.js: lệch với trang chi tiết (Elevator State/SCAN vs LOOK; Logging Singleton+Chain; tên getSize/size, AccessCode/AccessToken, held_until/expires_at, Move; Inventory transaction vs reserve)
+- topics/cloud/aws-shared-responsibility.js: "Từ 12/2025 Route 53 control plane dự phòng ở us-west-2" không có URL
+- topics/cloud/aws-multi-account.js: "Organization tạo bằng console sau 10/7/2026 có sẵn SCP" cần kiểm
+- topics/arch/arch-ddd-tactical.js: hai URL Azure tactical DDD khác nhau
+- topics/sd/email-deliverability.js: RFC 9989 (5/2026) thay 7489/9091, RFC 9990 — cần kiểm
+- topics/sd/dist-lock.js: `DELEX … IFEQ` (Redis 8.4) — cần kiểm
+- topics/sd/dynamodb.js: đổi sang on-demand tối đa 4 lần/24h — cần kiểm
+- topics/sd/dependency-management.js: MVS "thấp nhất thoả" vs "cao nhất trong yêu cầu tối thiểu" — viết lại cho thống nhất
+- topics/sd/graph-db.js: section "Ví dụ: cùng một ý, hai ngôn ngữ" chỉ có Cypher, SQL ở section khác
+- topics/code/code-time-zones.js tip 2 why: Los_Angeles mùa thu "02:59 về 02:00" — đúng là 01:59→01:00?
+- topics/cs/conc-race-condition.js, conc-thread-safe-collections.js: URL docs.python.org/3/builtins/threadsafety.html nghi không tồn tại
+- topics/sd/postgresql.js: "PostgreSQL 19: còn 100 triệu XID thì cảnh báo" (trước là ~40 triệu) — cần kiểm
+- topics/sd/outbound-api-quota.js: botocore 1.44.0 (10/11/2026), AWS_NEW_RETRIES_2026 — cần kiểm
+- topics/sd/otel-collector-ops.js: batch processor deprecated từ 2026-11-24 — cần kiểm
+- topics/cloud/ec2-foundations.js: "volume multi-AZ của gp3 và io2" — nghi sai, kiểm ebs-volume-types
+- topics/cs/net-websocket.js: "proxy_http_version 1.1 cần với Nginx trước 1.29.7" — kiểm changelog
+- topics/cs/os-filesystem.js: "data=journal deprecated, bỏ 1/2028" — kiểm ext4 docs
+- topics/cs/thr-green-threads.js: câu ThreadLocal dễ hiểu nhầm — kiểm JEP 444
+- topics/sd/command-delivery-ack.js: FCM TTL "mặc định 4 tuần, tối đa 28 ngày" thừa/nhầm, không URL
+- topics/sd/asyncapi-event-contracts.js: "schema không phải JSON phải nhúng dạng chuỗi" không nguồn
+- topics/py/thr-gil.js: "1–8% (HOWTO docs 3.15)" kiểm phiên bản
+- topics/sd/compute-choice.js: Lambda durable functions 1 năm, Managed Instances 5.400 giây — kiểm
+- topics/py/py-object-model.js: "bản mới nhất ghi -5 tới 1024" cache số nguyên nhỏ — kiểm c-api/long
+- topics/py/py-memory-gc.js: "3.14.0–3.14.4 GC incremental; từ 3.14.5 quay về GC thế hệ" — kiểm What's New/changelog
+- topics/sd/service-discovery.js: iptables mặc định ở K8s 1.37, bản sau nftables — kiểm
+- topics/sd/redis-streams-consumer-groups.js: XREADGROUP CLAIM 8.4, XNACK 8.8, XACKDEL 8.2 — kiểm
+- topics/sd/queue.js: BullMQ chạy trên PostgreSQL? — kiểm
+- topics/sd/rate-limiting.js: RateLimit header draft -12 (11/2026) — kiểm
+- topics/sd/rabbitmq.js: prefetch 100–300, tối đa 2.000 quorum queue không URL
+- topics/sd/timing-wheel-delay-queue.js: quorum queue delay sẵn từ RabbitMQ 4.4 — kiểm
+- topics/sd/vuln-management.js: CISA BOD 26-04, BOD 22-01 thu hồi, Project Zero 60 ngày từ 2/2/2027 — kiểm
+- problems/distributed-queue.js: share group production-ready từ Kafka 4.2 — kiểm
+- 41 problem: phần why/detail chưa được đọc nội dung

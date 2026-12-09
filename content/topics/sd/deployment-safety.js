@@ -52,16 +52,16 @@ BK.topic({
       why: "Luôn trả OK thì pod chưa khởi động xong đã nhận traffic. Kiểm sâu cả DB chính thì DB chậm là mọi pod cùng not-ready. Xem Warm-up & Cold Start khi Deploy.",
     },
     {
-      t: "**Expand/contract** — expand thêm cái mới cạnh cái cũ, migrate chuyển dần, contract xoá cái cũ (https://martinfowler.com/bliki/ParallelChange.html).",
-      why: "Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
+      t: "**Expand/contract** — expand thêm cái mới cạnh cái cũ, migrate chuyển dần, contract xoá cái cũ.",
+      why: "Còn gọi là parallel change (https://martinfowler.com/bliki/ParallelChange.html). Đổi tên cột: (1) thêm cột, ghi cả hai; (2) backfill; (3) đọc cột mới; (4) thôi ghi cột cũ; (5) xoá cột cũ. Mỗi bước rollback được.",
     },
     {
       t: "**Migration lớn có thể khoá bảng** — phần lớn dạng `ALTER TABLE` lấy `ACCESS EXCLUSIVE`; tạo index thì dùng `CREATE INDEX CONCURRENTLY`.",
       why: "`DEFAULT` volatile như `clock_timestamp()` còn viết lại cả bảng (https://www.postgresql.org/docs/current/sql-altertable.html). Khoá này chặn cả `SELECT` (https://www.postgresql.org/docs/current/explicit-locking.html), còn `CREATE INDEX CONCURRENTLY` tránh chặn ghi (https://www.postgresql.org/docs/current/sql-createindex.html). Ràng buộc thì `NOT VALID` rồi `VALIDATE`; đặt `lock_timeout` ngắn vì mặc định chờ vô hạn.",
     },
     {
-      t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại. Bốn loại: release (một, hai tuần), experiment, ops, permissioning (https://martinfowler.com/articles/feature-toggles.html).",
-      why: "Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog. Xem Feature flag trong vận hành.",
+      t: "**Feature flag tách deploy khỏi release** — tắt ngay khi có sự cố, không cần deploy lại.",
+      why: "Bốn loại: release (sống một, hai tuần), experiment, ops, permissioning (https://martinfowler.com/articles/feature-toggles.html). Tắt flag mất vài giây, deploy lại mất vài phút. Mỗi flag là một nhánh `if` phải test, nên đặt hạn và đưa việc gỡ vào backlog. Xem Feature flag trong vận hành.",
     },
     {
       t: "**API, message tương thích hai chiều** — thêm trường tuỳ chọn thì được; xoá, đổi kiểu, đổi nghĩa thì không. Consumer bỏ qua trường lạ.",

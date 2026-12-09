@@ -21,7 +21,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/py-security-pitfalls-tar-filter.svg",
-      caption: "filter=\"data\" làm sạch tên, từ chối đường dẫn ra ngoài đích, link tuyệt đối và device file, bỏ uid, gid trước khi ghi.",
+      caption: "`filter=\"data\"` làm sạch tên, từ chối đường dẫn ra ngoài đích, link tuyệt đối và device file, bỏ uid, gid trước khi ghi.",
       source: "https://docs.python.org/3/library/tarfile.html#extraction-filters",
     },
   ],
@@ -66,7 +66,6 @@ BK.topic({
       points: [
         {
           t: "**Filter xét từng member** — filter nhận `TarInfo` và thư mục đích, trả member đã sửa hoặc ném lỗi.",
-          why: "Từ 3.14 `data` là mặc định; 3.12 và 3.13 không truyền filter thì cảnh báo `DeprecationWarning` rồi dùng `fully_trusted` (https://peps.python.org/pep-0706/, https://docs.python.org/3/library/tarfile.html).",
         },
         {
           t: "**Làm sạch tên** — bỏ `/` đầu nên `/etc/cron.d/job` nằm trong đích; file thường được ghi, bỏ uid, gid.",
@@ -82,17 +81,13 @@ BK.topic({
         },
         {
           t: "**Device file, pipe bị từ chối** — ném `SpecialFileError`; mọi lỗi trên là lớp con của `FilterError`.",
-          why: "Mặc định lỗi dừng cả lần giải nén; `errorlevel=0` thì chỉ bỏ member đó (https://docs.python.org/3/library/tarfile.html). Filter không chống DoS, nên vẫn tự giới hạn số member và tổng cỡ.",
+          why: "Mặc định lỗi dừng cả lần giải nén; `errorlevel=0` thì chỉ bỏ member đó (https://docs.python.org/3/library/tarfile.html).",
         },
       ],
     },
     {
       title: "Giải nén archive không tin cậy",
       points: [
-        {
-          t: "**Filter `data` cho tar** chặn đường dẫn tuyệt đối, `..` thoát ra ngoài, link trỏ ra ngoài và device file.",
-          why: "`data` gồm mọi thứ của `tar` cộng chặn link tuyệt đối hoặc trỏ ra ngoài đích, chặn device và pipe, bỏ uid, gid (https://docs.python.org/3/library/tarfile.html). Bị chặn thì ném lớp con của `FilterError`; `errorlevel=0` chỉ ghi log rồi bỏ qua member.",
-        },
         {
           t: "**Kiểm tính năng có filter** bằng `hasattr(tarfile, \"data_filter\")` thay vì so phiên bản Python.",
           why: "Docs ghi filter có thể được backport về bản cũ dưới dạng bản vá bảo mật, nên kiểm thuộc tính đáng tin hơn so số phiên bản (https://docs.python.org/3/library/tarfile.html).",

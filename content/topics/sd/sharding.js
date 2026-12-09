@@ -99,12 +99,12 @@ BK.topic({
           why: "Tra directory mỗi request thêm một bước và một điểm chết. Cache miss thì tra directory, tạo pool cho shard mới ngay tại chỗ, nên thêm shard không cần restart. Directory down thì dùng bản cache cũ.",
         },
         {
-          t: "**Pool theo shard**, số kết nối thật = instance × shard × cỡ pool.",
+          t: "**Pool theo shard** — số kết nối thật bằng instance × shard × cỡ pool.",
           why: "PostgreSQL giới hạn `max_connections` (https://www.postgresql.org/docs/current/runtime-config-connection.html). 20 instance × 10 shard × 10 kết nối là 2.000 kết nối, nên hạ cỡ pool mỗi shard và đặt proxy gom kết nối phía trước (ví dụ Amazon RDS Proxy, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html).",
         },
         {
-          t: "**Định danh duy nhất toàn cục** (serial, email) cần directory riêng vì unique index chỉ có tác dụng trong một shard.",
-          why: "Directory toàn cục nằm ở store có conditional write (ví dụ DynamoDB `ConditionExpression: attribute_not_exists`, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html). Hai request cùng định danh thì chỉ một bên claim được.",
+          t: "**Định danh duy nhất toàn cục** (serial, email) cần directory riêng.",
+          why: "Unique index chỉ có tác dụng trong một shard. Directory toàn cục nằm ở store có conditional write (ví dụ DynamoDB `ConditionExpression: attribute_not_exists`, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html). Hai request cùng định danh thì chỉ một bên claim được.",
         },
       ],
     },
@@ -112,7 +112,7 @@ BK.topic({
       title: "Cần nhớ",
       points: [
         {
-          t: "**Hash tất định** — cùng input luôn ra cùng output; chỉ là phân bố trông như đều.",
+          t: "**Hash tất định** — cùng input luôn ra cùng output, dù phân bố trông như đều.",
           why: "Nhờ tất định nên router biết dữ liệu ở đâu mà không tra cứu. Một hot key thì hash không chia nhỏ được tải.",
         },
         {

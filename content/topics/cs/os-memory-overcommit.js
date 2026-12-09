@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**RAM và swap cạn**: kernel thu hồi bộ nhớ (reclaim) trước, không đủ thì gọi **OOM killer**.",
-          why: "Process đang ghi vào trang đã được hứa, không còn lời gọi nào để trả lỗi. Kernel chỉ còn cách giết process để lấy lại RAM (suy luận từ cơ chế trên).",
+          why: "Process đang ghi vào trang đã được hứa, không còn lời gọi nào để trả lỗi. Vì vậy kernel chỉ còn cách giết process để lấy lại RAM (suy luận từ cơ chế trên).",
         },
         {
           t: "**OOM killer chọn nạn nhân** theo điểm badness, xấp xỉ tỉ lệ bộ nhớ process đang dùng, cộng `oom_score_adj`.",
@@ -74,7 +74,7 @@ BK.topic({
         },
         {
           t: "**Mode 2 tính cả vùng chưa chạm**, nên runtime đặt trước nhiều địa chỉ ảo có thể hụt `CommitLimit` sớm.",
-          why: "Vùng private ghi được tính đủ cỡ dù chưa dùng (https://docs.kernel.org/mm/overcommit-accounting.html). JVM hay Go thường có VSZ lớn hơn RSS nhiều, nên bật mode 2 phải thử tải thật trước (suy luận từ quy tắc tính).",
+          why: "Vùng private ghi được tính đủ cỡ dù chưa dùng (https://docs.kernel.org/mm/overcommit-accounting.html). JVM hay Go thường có VSZ lớn hơn RSS nhiều, nên bật mode 2 thì phải thử tải thật trước (suy luận từ quy tắc tính).",
         },
         {
           t: "**Container chạm `memory.max`** cũng gọi OOM killer, nhưng chỉ trong cgroup đó.",
@@ -114,7 +114,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Server Redis hay process hay `fork`: nhắc `vm.overcommit_memory = 1`, kèm swap và `maxmemory` để không bị OOM kill.",
+    "Server Redis hoặc process thường `fork`: nhắc `vm.overcommit_memory = 1`, kèm swap và `maxmemory` để không bị OOM kill.",
   ],
   cards: [
     ["Vì sao `malloc` trên Linux gần như không trả NULL?", "Kernel mặc định overcommit: chỉ cấp địa chỉ ảo, RAM thật cấp khi chạm trang."],

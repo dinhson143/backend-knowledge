@@ -72,7 +72,8 @@ BK.topic({
     },
   ],
   tips: [
-    "Review code async thì tìm hai mẫu: nhiều `await` liền nhau không phụ thuộc nhau, và hàm async gọi mà không `await`.",  ],
+    "Review code async thì tìm hai mẫu: nhiều `await` liền nhau không phụ thuộc nhau, và hàm async gọi mà không `await`.",
+  ],
   cards: [
     ["Gọi hàm async mà chưa `await`: JS và Python khác nhau thế nào?", "JS chạy ngay tới `await` đầu và trả Promise; Python chỉ tạo coroutine object, chưa chạy dòng nào."],
     ["`const a = f(); const b = g(); await a; await b;` có bẫy gì?", "`b` reject lúc đang chờ `a` thì thành unhandled rejection vì chưa có handler. Dùng `Promise.all([a, b])`."],

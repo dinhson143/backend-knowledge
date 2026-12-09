@@ -65,7 +65,7 @@ BK.topic({
     },
     {
       t: "**Log một lần, retry chọn lọc**: tầng cuối gọi `logger.exception(...)`; retry timeout, 503, không retry 404 hay lỗi validate.",
-      why: "`logger.exception()` ghi mức ERROR kèm stack (https://docs.python.org/3/library/logging.html). Retry lỗi vĩnh viễn chỉ nhân tải; xem `resilience`.",
+      why: "`logger.exception()` ghi mức ERROR kèm stack (https://docs.python.org/3/library/logging.html). Retry lỗi vĩnh viễn chỉ nhân tải; xem Timeout, Retry & Circuit Breaker.",
     },
   ],
   sections: [

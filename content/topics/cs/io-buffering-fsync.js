@@ -61,8 +61,8 @@ BK.topic({
           why: "Metadata như mtime bị bỏ qua, nhưng kích thước file đổi thì vẫn ghi. PostgreSQL dùng `fdatasync` làm `wal_sync_method` mặc định trên Linux (https://www.postgresql.org/docs/current/runtime-config-wal.html).",
         },
         {
-          t: "**File mới cần `fsync` cả thư mục**, vì `fsync` file không đảm bảo tên file đã lên đĩa.",
-          why: "Tên file là mục nằm trong thư mục. Thiếu bước này, file tạo mới có thể biến mất sau khi mất điện (https://man7.org/linux/man-pages/man2/fsync.2.html). Xem File System & Journaling.",
+          t: "**File mới cần `fsync` cả thư mục** chứa nó, không chỉ `fsync` file.",
+          why: "Tên file là mục nằm trong thư mục, nên `fsync` file không đảm bảo tên file đã lên đĩa. Thiếu bước này, file tạo mới có thể biến mất sau khi mất điện (https://man7.org/linux/man-pages/man2/fsync.2.html). Xem File System & Journaling.",
         },
         {
           t: "**Lỗi ghi có thể tới muộn**: `EIO` báo ở `write()`, `fsync()` hoặc `close()` sau đó.",

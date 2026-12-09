@@ -26,7 +26,7 @@ BK.sim({
           detail: "`SELECT * FROM events` trả 100 rows có cột `venue_id`, nhưng chưa ai lấy venue.",
         },
         {
-          note: "Resolver `venue` chạy **riêng cho từng event** → thêm 100 query.",
+          note: "Resolver `venue` chạy **riêng cho từng event**, thêm 100 query.",
           msgs: [
             {
               par: [
@@ -71,7 +71,7 @@ BK.sim({
           ],
           set: { db: "2 query ✓" },
           good: ["db"],
-          lesson: "DataLoader = batching + cache theo request.",
+          lesson: "DataLoader gom lời gọi thành batch và cache kết quả theo request.",
           detail: "**2 query** dù 100 hay 10.000 event, vì batch function chạy một lần `SELECT * FROM venues WHERE id IN (1..100)` và phải trả kết quả **đúng thứ tự, đúng số lượng** như mảng key. Cái giá: thêm một tầng code, cache chỉ sống trong một request, và `IN` quá dài cần chia batch (`maxBatchSize`).",
         },
       ],

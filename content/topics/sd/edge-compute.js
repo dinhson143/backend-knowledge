@@ -99,10 +99,6 @@ BK.topic({
       why: "AWS khuyên Lambda@Edge cho function chạy vài mili giây trở lên, cần chỉnh CPU, bộ nhớ, thư viện bên thứ ba hoặc hơn một network call (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html). CloudFront Functions scale tới hàng triệu request mỗi giây; Lambda@Edge tới 10.000 request mỗi giây mỗi region.",
     },
     {
-      t: "**Viewer event chạy ở mọi request**, kể cả cache hit; origin event chỉ chạy khi cache miss.",
-      why: "AWS ghi viewer request chạy trước khi CloudFront tra cache; origin request chỉ chạy khi CloudFront chuyển request về origin, object có trong cache thì không chạy (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-cloudfront-trigger-events.html). Logic đắt đặt ở origin event thì chỉ tốn ở lần miss.",
-    },
-    {
       t: "**Edge không thay origin**: lỗi trong function làm hỏng mọi request đi qua behavior đó.",
       why: "Suy luận: function gắn vào cache behavior nên chạy cho mọi URL khớp behavior. Test function bằng sự kiện mẫu trước khi publish; CloudFront cho test hoàn toàn trong console với CloudFront Functions (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html).",
     },

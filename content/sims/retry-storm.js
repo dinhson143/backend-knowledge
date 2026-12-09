@@ -54,19 +54,19 @@ BK.sim({
           detail: "Order là tầng retry vì `charge` có idempotency key nên gửi lại an toàn; jitter giữ các instance không retry cùng nhịp. Breaker đang **closed** và đếm lỗi trong cửa sổ gần nhất.",
         },
         {
-          note: "Lỗi vượt ngưỡng trong cửa sổ → breaker **open**, Order trả fallback ngay.",
+          note: "Lỗi vượt ngưỡng trong cửa sổ nên breaker **open**, Order trả fallback ngay.",
           msgs: [["gw", "order", "POST (user khác)"], ["order", "gw", "503 + Retry-After (không gọi Payment)", "warn"]],
           set: { order: "breaker: OPEN", pay: "đã nhận: 2 (đang hồi phục)" },
           detail: "Lời gọi `charge` tiếp theo bị trả lỗi **ngay**, không giữ thread chờ timeout, không thêm tải lên Payment. Fallback: lưu đơn \"chờ thanh toán\" rồi xử lý sau qua queue.",
         },
         {
-          note: "Hết thời gian chờ → **half-open**, cho một request thử.",
+          note: "Hết thời gian chờ, breaker sang **half-open** và cho một request thử.",
           msgs: [["order", "pay", "charge (thử nghiệm)"], ["pay", "order", "200", "ok"]],
           set: { order: "breaker: half-open · ok 1" },
           detail: "Chỉ vài request được qua; một cái lỗi là breaker quay lại open và bật lại đồng hồ. Ở đây Payment đã hồi phục và trả `200`.",
         },
         {
-          note: "Đủ số lần thành công → breaker **closed**, lưu lượng trở lại bình thường.",
+          note: "Đủ số lần thành công thì breaker **closed**, lưu lượng trở lại bình thường.",
           msgs: [["gw", "order", "POST"], ["order", "pay", "charge"], ["pay", "order", "200", "ok"], ["order", "gw", "201", "ok"]],
           set: { order: "breaker: closed", pay: "hoạt động lại" },
           good: ["pay"],

@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/code-commit-pr-anatomy.svg",
-      caption: "Cấu tạo một commit message từ dòng đầu mệnh lệnh tới thân và footer, cách Conventional Commits ánh xạ sang SemVer, và vì sao dòng đầu phải tự đủ nghĩa trong git log.",
+      caption: "Cấu tạo một commit message (dòng đầu, thân, footer), cách Conventional Commits ánh xạ sang SemVer, và vì sao dòng đầu phải tự đủ nghĩa trong git log.",
       source: "https://www.conventionalcommits.org/en/v1.0.0/",
     },
   ],

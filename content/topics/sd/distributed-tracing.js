@@ -7,7 +7,7 @@ BK.topic({
   needs: ["observability", "context-propagation"],
   tldr: {
     t: "Trace có ích khi span **đúng ngữ nghĩa** và batch được nối bằng span link. Tail sampling cần mọi span của một trace về **cùng collector**. **Exemplar** nối metric với trace.",
-    why: "Truyền `traceparent` qua service và queue nằm ở hai topic khác. Xem Observability: log, metric, trace. Xem Context Propagation qua Async và Thread. Topic này đi sâu vào việc ghi span, giữ trace nào và tìm trace từ dashboard.",
+    why: "Truyền `traceparent` qua service và queue nằm ở hai topic khác: Observability: log, metric, trace và Context Propagation qua Async và Thread. Topic này đi sâu vào việc ghi span, giữ trace nào và tìm trace từ dashboard.",
   },
   story: {
     problem: "Có trace nhưng lỗi vẫn hiện xanh, trace của consumer batch bị đứt, và trace lỗi hiếm đã bị sampling bỏ.",
