@@ -216,6 +216,14 @@
     <figcaption>${inline(d.caption)}${d.source && refs ? cite(d.source) : ""}</figcaption></figure>`;
   const simBox = (sim) => { preCite(sim); return `<div class="panel sim-box" id="sim-${sim.id}"></div>`; };
   const mountAll = (sims) => sims.forEach((sim) => window.mountSim(document.getElementById(`sim-${sim.id}`), sim));
+  // Nhiều sim trong một trang (ux-review-3): sim đầu mở sẵn, các sim sau gập lại và chỉ dựng khi mở lần đầu
+  const simFold = (sim) => { preCite(sim); return `<details class="fold sim-fold" data-sim="${sim.id}"><summary><span class="sf-t">${esc(sim.title)}</span><span class="sf-s">${noTip(sim.scenario)}</span></summary><div class="sim-box" id="sim-${sim.id}"></div></details>`; };
+  const simList = (sims, openFirst = true) => sims.map((s, i) => (openFirst && i === 0 ? simBox(s) : simFold(s))).join("");
+  const mountLazy = (sims) => sims.forEach((sim) => {
+    const d = document.querySelector(`details.sim-fold[data-sim="${sim.id}"]`);
+    if (!d) return window.mountSim(document.getElementById(`sim-${sim.id}`), sim);
+    d.addEventListener("toggle", () => { if (d.open && !d.dataset.mounted) { d.dataset.mounted = "1"; window.mountSim(document.getElementById(`sim-${sim.id}`), sim); } });
+  });
   const levelBadge = (l) => `<span class="lvl lvl-${l}">${LEVELS[l]}</span>`;
   // Chip chủ đề có trạng thái: ✓/○ + chữ ẩn cho trình đọc màn hình + viền khác nhau, không chỉ khác màu.
   // Trong thẻ <a> thì dùng <span> (tag = "span") để không lồng link
@@ -414,6 +422,11 @@
           ${step.topic && step.topic.goal ? `<div class="c-goal">Làm được: ${noTip(step.topic.goal)}</div>` : ""}
           <span class="btn primary">${step.topic ? "Học tiếp" : step.problem ? "Luyện tiếp" : "Xem bài luyện"}</span>
         </a>
+        <nav class="panel shortcuts" aria-label="Lối tắt">
+          <a href="#/problems"><b>Luyện bài</b><span class="n">${PROBLEMS.length}</span><span class="d">Đề system design có HLD chạy được và 5 cấp mở rộng</span></a>
+          <a href="#/sims"><b>Mô phỏng</b><span class="n">${SIMS.length}</span><span class="d">Bấm từng bước, xem lỗi xảy ra ở đâu</span></a>
+          <a href="#/glossary"><b>Thuật ngữ</b><span class="n">${Object.keys(GL).length}</span><span class="d">Tra nhanh từ viết tắt</span></a>
+        </nav>
       </div>
       <div class="progress-line">
         <div><b>Chủ đề ${tDone}/${ALL.length}</b><div class="bar"><i style="width:${pct(tDone, ALL.length)}%"></i></div></div>
@@ -467,7 +480,17 @@
       el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       el.focus({ preventScroll: true });
     });
+    // Màn rộng: mục lục thành cột dính bên phải; đánh dấu mục đang đọc (aria-current)
+    if (tocObs) tocObs.disconnect();
+    const links = [...document.querySelectorAll(".toc a[data-sec]")];
+    tocObs = new IntersectionObserver((es) => {
+      const vis = es.filter((e) => e.isIntersecting).map((e) => e.target.id);
+      if (!vis.length) return;
+      links.forEach((a) => (a.getAttribute("data-sec") === vis[0] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    }, { rootMargin: "-70px 0px -65% 0px" });
+    links.forEach((a) => tocObs.observe(document.getElementById(a.dataset.sec)));
   };
+  let tocObs = null;
 
   function viewTopic(id) {
     const t = byId[id];
@@ -510,7 +533,7 @@
         return k < 0 ? t1 + pts + t2 + secHtml(secs) : pts + secHtml(secs.slice(0, k + 1)) + t1 + t2 + secHtml(secs.slice(k + 1));
       })()}
 
-      ${sims.length ? `${h("Mô phỏng tương tác")}${sims.map(simBox).join("")}` : ""}
+      ${sims.length ? `${h("Mô phỏng tương tác")}${simList(sims)}` : ""}
 
       ${t.tips ? `${h("Mẹo khi phỏng vấn")}<div class="panel"><ul class="tips">${t.tips.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></div>` : ""}
 
@@ -527,7 +550,7 @@
         ${next ? `<a href="#/t/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : `<a href="${end.href}" style="text-align:right"><span class="pg-k">Hết nhóm</span>${end.label}</a>`}
       </div>
       ${refList()}</div>`;
-    mountAll(sims);
+    mountLazy(sims);
     mountWhyBar();
     mountToc(toc);
     $("#doneBtn").onclick = () => { toggleDone(id); keepPlace(() => viewTopic(id)); };
@@ -648,7 +671,7 @@
         <p class="tier-angle">${inline(t.angle)}</p>
         <ul class="plist">${t.points.map((x) => `<li>${inline(txt(x))}${whyLine(x.why)}</li>`).join("")}</ul></details>`).join("")}` : ""}
 
-      ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${sims.map(simBox).join("")}` : ""}
+      ${sims.length ? `<h2><span class="h-n">+</span>Mô phỏng liên quan</h2>${simList(sims, false)}` : ""}
 
       <div class="topic-actions"><button class="btn ${done.has(key) ? "done" : "primary"}" id="doneBtn" aria-pressed="${done.has(key)}">${done.has(key) ? "Đã luyện xong" : "Đánh dấu đã luyện xong"}</button></div>
       <div class="pager">
@@ -656,7 +679,8 @@
         ${next ? `<a href="#/p/${next.id}" style="text-align:right"><span class="pg-k">Bài sau</span>${esc(next.title)}</a>` : "<span></span>"}
       </div>
       ${refList()}`;
-    mountAll([p.hld, ...sims]);
+    mountAll([p.hld]);
+    mountLazy(sims);
     mountWhyBar();
     $("#doneBtn").onclick = () => { toggleDone(key); keepPlace(() => viewProblem(id)); };
   }
@@ -667,22 +691,50 @@
   const simStage = (s) => { const t = simTopic(s); return t && t.stage; };
   function viewSims() {
     setNav("sims", sideKnowledge(null));
-    main.innerHTML = `
-      <h1>Thư viện mô phỏng</h1>
-      <p class="lead">${SIMS.length} mô phỏng chạy trực tiếp, xếp theo giai đoạn lộ trình. Mỗi mô phỏng cũng có trong trang chủ đề tương ứng.</p>
-      ${STAGES.filter((s) => s.topics.length).map((st) => {
-        const list = SIMS.filter((s) => simStage(s) === st);
-        if (!list.length) return "";
-        const card = (s) => `
-          <a class="panel sim-card" href="#/sim/${s.id}">
+    const stages = STAGES.filter((st) => st.topics.length).map((st) => [st, SIMS.filter((s) => simStage(s) === st)]).filter(([, l]) => l.length);
+    const card = (s) => {
+      const tags = s.topics.filter((id) => byId[id]).map((id) => byId[id].title);
+      return `
+          <a class="panel sim-card" href="#/sim/${s.id}" data-q="${esc(fold([s.title, plain(s.scenario).replace(/<[^>]+>/g, ""), ...tags].join(" ")))}">
             <div class="t">${esc(s.title)}</div>
             <div class="s">${noTip(s.scenario)}</div>
-            <div class="tags">${s.topics.filter((id) => byId[id]).map((id) => `<span class="chip">${esc(byId[id].title)}</span>`).join("")}</div>
+            <div class="tags">${tags.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>
           </a>`;
+    };
+    main.innerHTML = `
+      <h1>Thư viện mô phỏng</h1>
+      <p class="lead">${SIMS.length} mô phỏng chạy trực tiếp, xếp theo giai đoạn lộ trình. Mỗi mô phỏng cũng có trong trang chủ đề tương ứng; mô phỏng kiến trúc của từng đề nằm ở trang <a href="#/problems">Luyện bài</a>.</p>
+      <div class="lib-tools">
+        <input id="simFilter" class="gl-filter" type="search" aria-label="Lọc mô phỏng" aria-describedby="simCount" placeholder="Lọc: kafka, lock, retry…" autocomplete="off">
+        <span id="simCount" class="muted small" aria-live="polite"></span>
+      </div>
+      <nav class="toc lib-jump" aria-label="Nhảy tới giai đoạn">${stages.map(([st], i) => `<a href="#/sims" data-sec="sg-${i}">${st.parallel ? "" : `GĐ${stageNum(st)}: `}${esc(st.title)}</a>`).join("")}</nav>
+      ${stages.map(([st, list], i) => {
         // Có chặng: nhóm con theo chặng của topic đứng sớm nhất (B1)
         const groups = st.parts ? st.parts.map((p) => [p, list.filter((s) => simTopic(s).part === p)]).filter(([, l]) => l.length) : [[null, list]];
-        return `<h2>${st.parallel ? "" : `Giai đoạn ${stageNum(st)}: `}${esc(st.title)}</h2>${groups.map(([p, l]) => `${p ? `<h3>${esc(p.title)}</h3>` : ""}<div class="grid">${l.map(card).join("")}</div>`).join("")}`;
-      }).join("")}`;
+        return `<section class="sim-group"><h2 id="sg-${i}" tabindex="-1">${st.parallel ? "" : `Giai đoạn ${stageNum(st)}: `}${esc(st.title)}</h2>${groups.map(([p, l]) => `<div class="sim-part">${p ? `<h3>${esc(p.title)}</h3>` : ""}<div class="grid">${l.map(card).join("")}</div></div>`).join("")}</section>`;
+      }).join("")}
+      <div class="empty" id="simEmpty" hidden></div>`;
+    const count = $("#simCount"), empty = $("#simEmpty");
+    const apply = (q) => {
+      const n = fold(q.trim());
+      let shown = 0;
+      main.querySelectorAll(".sim-card").forEach((c) => { const ok = !n || c.dataset.q.includes(n); c.hidden = !ok; if (ok) shown++; });
+      main.querySelectorAll(".sim-part, .sim-group").forEach((g) => (g.hidden = !g.querySelector(".sim-card:not([hidden])")));
+      count.textContent = n ? `${shown}/${SIMS.length} mô phỏng khớp` : "";
+      empty.hidden = shown > 0;
+      if (!shown) empty.innerHTML = `Không có mô phỏng khớp “${esc(q.trim())}”. Thử từ khoá ngắn hơn, hoặc <a href="#/search/${encodeURIComponent(q.trim())}">tìm trên toàn site</a>.`;
+      $(".lib-jump").hidden = !!n;
+    };
+    $("#simFilter").addEventListener("input", (e) => apply(e.target.value));
+    $(".lib-jump").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-sec]");
+      if (!a) return;
+      e.preventDefault();
+      const el = document.getElementById(a.dataset.sec);
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      el.focus({ preventScroll: true });
+    });
   }
 
   function viewSim(id) {
@@ -757,10 +809,23 @@
     const hlRe = new RegExp(`(${[...needle].map((c) => (c === "d" ? "[dđ]" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "[\\u0300-\\u036f]*").join("")})(?![^<]*>)`, "gi");
     const hl = (s) => plain(s.replace(/^[+!] /, "")).replace(/<abbr[^>]*>([^<]*)<\/abbr>/g, "$1")
       .normalize("NFD").replace(hlRe, "<mark>$1</mark>").normalize("NFC");
+    // Lọc theo loại (ux-review-3): chỉ hiện nút cho loại có kết quả; lọc trong trang, không đổi hash
+    const types = TYPE_ORDER.map((t) => [t, hits.filter((x) => x.type === t).length]).filter(([, n]) => n);
+    const filters = types.length > 1 ? `<div class="type-filter" role="group" aria-label="Lọc theo loại">
+        <button type="button" class="chip" data-type="" aria-pressed="true">Tất cả <span class="n">${hits.length}</span></button>
+        ${types.map(([t, n]) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${t} <span class="n">${n}</span></button>`).join("")}</div>` : "";
     main.innerHTML = `<h1>Kết quả cho “${esc(q)}”</h1><p class="lead">${hits.length} kết quả</p>
-      ${hits.map((x) => `<a class="panel search-hit" href="${x.href}"${x.gl ? ` data-gl="${esc(x.gl)}"` : ""}>
+      ${filters}
+      ${hits.map((x) => `<a class="panel search-hit" data-type="${x.type}" href="${x.href}"${x.gl ? ` data-gl="${esc(x.gl)}"` : ""}>
         <div class="t"><span class="type-badge">${x.type}</span>${esc(x.title)} <span class="s">${esc(x.where)}</span></div>
         <div class="s">${x.m.slice(0, 2).map(hl).join(" … ")}</div></a>`).join("") || `<div class="empty">Không tìm thấy “${esc(q)}”.<br>Thử từ khoá ngắn hơn hoặc tên tiếng Anh (vd. <a href="#/search/cache">cache</a>, <a href="#/search/kafka">kafka</a>), hoặc tra từ viết tắt ở <a href="#/glossary">Thuật ngữ</a>.</div>`}`;
+    const tf = $(".type-filter");
+    if (tf) tf.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-type]");
+      if (!b) return;
+      tf.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      main.querySelectorAll(".search-hit").forEach((h) => (h.hidden = !!b.dataset.type && h.dataset.type !== b.dataset.type));
+    });
   }
 
   let glPrefill = "";

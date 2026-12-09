@@ -63,6 +63,8 @@ const checkPage = async (hash) => {
     const main = document.querySelector("#main");
     // Ảnh sơ đồ dùng loading="lazy": ép tải ngay để kiểm cả ảnh dưới màn hình
     main.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
+    // Sim gập (details.sim-fold) chỉ dựng khi mở: mở hết để kiểm khung sim
+    main.querySelectorAll("details.sim-fold").forEach((d) => (d.open = true));
     for (let k = 0; k < 60; k++) { const im = [...main.querySelectorAll("img")]; if (im.every((i) => i.complete)) break; await sl(50); }
     await sl(30);
     return {
