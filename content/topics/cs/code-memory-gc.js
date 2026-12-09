@@ -103,7 +103,10 @@ BK.topic({
     },
   ],
   tips: [
-    "Hỏi memory leak trong Java/Go: nói GC chỉ dọn object không với tới, kể nguồn giữ tham chiếu, rồi cách so hai heap profile.",
+    {
+      t: "Hỏi memory leak trong Java/Go: nói GC chỉ dọn object không với tới, rồi cách so hai heap profile.",
+      why: "Kể thêm ba nguồn hay giữ tham chiếu ngoài ý muốn: cache không giới hạn, listener không gỡ, goroutine kẹt.",
+    },
     "Hỏi GC pause: nói STW là gì, collector concurrent rút ngắn nó, và đánh đổi pause với throughput hoặc RAM.",
   ],
   cards: [

@@ -87,7 +87,7 @@ BK.topic({
         },
         {
           t: "**Hết grace** mà còn chạy thì `SIGKILL`; process chết ngay, mã thoát 137.",
-          why: "Grace mặc định 30 giây tính cả thời gian `preStop` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). App chạy bằng shell form không bao giờ nhận `SIGTERM`, nên luôn rơi vào nhánh này.",
+          why: "Grace mặc định 30 giây tính cả thời gian `preStop` (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). Với shell form, shell là PID 1 và không chuyển `SIGTERM` cho app, nên app luôn rơi vào nhánh này.",
         },
       ],
     },

@@ -56,8 +56,8 @@ BK.topic({
       why: "JDK 21 ghim khi trong `synchronized` hoặc native. Từ JDK 24 vẫn ghim khi native callback Java rồi chặn, khi nạp class và trong class initializer. Lời khuyên thay `synchronized` bằng `ReentrantLock` chỉ còn đúng với JDK 21–23 (https://openjdk.org/jeps/444; https://openjdk.org/jeps/491).",
     },
     {
-      t: "**Không pool, giới hạn bằng semaphore**: mỗi task một virtual thread; tài nguyên phía sau giới hạn bằng semaphore.",
-      why: "Pool tồn tại vì platform thread đắt; giới hạn DB, API vẫn phải tự đặt. Một triệu virtual thread cũng là một triệu bản `ThreadLocal`. Bản Go (channel có buffer làm semaphore) và goroutine leak: xem Goroutine & channel.",
+      t: "**Không pool, giới hạn bằng semaphore**: mỗi task chạy trên một virtual thread riêng, còn số lời gọi tới DB hay API thì chặn bằng semaphore.",
+      why: "Pool tồn tại vì platform thread đắt, còn virtual thread rẻ nên không cần pool; nhưng DB và API phía sau vẫn có giới hạn, phải tự đặt. Một triệu virtual thread cũng là một triệu bản `ThreadLocal`. Bản Go (channel có buffer làm semaphore) và goroutine leak: xem Goroutine & channel.",
     },
     {
       t: "**Python không có green thread chuẩn**: `asyncio` là coroutine hợp tác, phải viết `async`/`await`, hàm blocking chặn cả loop.",

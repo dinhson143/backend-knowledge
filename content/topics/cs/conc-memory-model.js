@@ -87,7 +87,7 @@ BK.topic({
         },
         {
           t: "**Trong thread B**, đọc `ready` thấy `true` đứng trước `use(config)`.",
-          why: "Lại là thứ tự chương trình, lần này trong thread B. Với cờ thường, vòng `while (!ready)` thậm chí có thể không bao giờ kết thúc.",
+          why: "Lại là thứ tự chương trình, lần này trong thread B. Với cờ thường, vòng `while (!ready)` thậm chí có thể không bao giờ kết thúc, vì compiler được phép đọc cờ một lần rồi dùng mãi giá trị cũ.",
         },
         {
           t: "**Bắc cầu**: B thấy mọi thứ A ghi trước khi đặt `ready`, gồm `config`.",

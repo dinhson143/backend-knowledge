@@ -42,7 +42,7 @@ BK.topic({
     },
     {
       t: "**Multiplexing đi với non-blocking.** Fd trong epoll vẫn đặt `O_NONBLOCK` để lỡ chưa có dữ liệu thì trả `EAGAIN`, không chặn loop.",
-      why: "Edge-triggered phải đọc tới `EAGAIN` mới biết hết dữ liệu. Vì sao epoll scale hơn `select` (trần 1.024 fd, gửi lại cả danh sách mỗi lần): xem epoll & kqueue.",
+      why: "Với edge-triggered, app phải đọc tới khi gặp `EAGAIN` mới chắc đã lấy hết dữ liệu. `select` chỉ theo dõi tối đa 1.024 fd và phải gửi lại cả danh sách mỗi lần gọi; vì sao epoll scale tốt hơn: xem epoll & kqueue.",
     },
     {
       t: "**File thường không non-blocking được.** `O_NONBLOCK` vô tác dụng, `poll()` luôn báo sẵn sàng, `epoll_ctl` trả `EPERM`.",

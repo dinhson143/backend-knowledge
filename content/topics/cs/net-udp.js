@@ -137,7 +137,7 @@ BK.topic({
   tips: [
     {
       t: "Chọn UDP khi dữ liệu trễ là vô dụng hoặc cần tự quyết cách gửi lại; còn lại dùng TCP hoặc QUIC.",
-      why: "Vì sao HTTP/3 vẫn chọn UDP: xem HTTP/1.1, HTTP/2, HTTP/3.",
+      why: "Tự làm gửi lại và kiểm soát tắc nghẽn trên UDP là việc lớn, nên chỉ đáng khi TCP hay QUIC không hợp. Vì sao HTTP/3 vẫn chọn UDP: xem HTTP/1.1, HTTP/2, HTTP/3.",
     },
   ],
   cards: [

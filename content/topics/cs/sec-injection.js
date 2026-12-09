@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**App trả dữ liệu đã parse** về response, nên file lộ ra ngoài.",
-          why: "Chặn ở bước 2: parser không xử lý DTD thì không có entity ngoài nào để thay vào.",
+          why: "Nên chặn ngay ở bước 2: khi parser không xử lý DTD thì không có entity ngoài nào được khai báo, nên cũng không có gì để thay vào và đọc file.",
         },
       ],
     },

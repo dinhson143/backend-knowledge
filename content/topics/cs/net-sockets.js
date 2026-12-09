@@ -52,7 +52,7 @@ BK.topic({
       points: [
         {
           t: "**Client `connect()`** trên socket chưa `bind()`; kernel gán một ephemeral port rảnh ngẫu nhiên.",
-          why: "Kernel chọn port rảnh trong `ip_local_port_range` khi socket chưa `bind()` (https://man7.org/linux/man-pages/man7/ip.7.html).",
+          why: "Khi socket chưa `bind()`, kernel tự chọn một port còn rảnh trong `ip_local_port_range` (https://man7.org/linux/man-pages/man7/ip.7.html).",
         },
         {
           t: "**Server `accept()`** lấy kết nối từ accept queue và trả fd mới.",

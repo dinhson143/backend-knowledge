@@ -49,6 +49,7 @@ BK.topic({
         },
         {
           t: "**Mọi người mở bài** đều nhận comment đó, không cần dụ từng nạn nhân mở link.",
+          why: "Đây là chỗ stored XSS khác reflected XSS: payload nằm sẵn trong dữ liệu của site, nên ai xem bài cũng bị chạy script, kẻ tấn công không phải gửi link độc cho từng người (https://community.owasp.org/Types_of_Cross-Site_Scripting).",
         },
         {
           t: "**Script client gán vào `innerHTML`**; trình duyệt parse thành thẻ và chạy `onerror`.",
@@ -92,7 +93,7 @@ BK.topic({
         },
         {
           t: "**`setAttribute` chỉ an toàn khi tên attribute cố định**; event handler và `srcdoc` hiểu giá trị là code.",
-          why: "Attribute chứa URL còn phải kiểm URL (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Nội dung text thì dùng `textContent` hoặc `createTextNode` như bước 4 của luồng stored XSS.",
+          why: "Attribute chứa URL còn phải kiểm URL (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Nếu chỉ cần hiện chữ thì đừng dùng attribute hay `innerHTML`, hãy dùng `textContent` hoặc `createTextNode` như bước 4 của luồng stored XSS.",
         },
         {
           t: "**Lối thoát của framework**: `dangerouslySetInnerHTML` (React), `bypassSecurityTrustAs*` (Angular), `unsafeHTML` (Lit) mở lại lỗ XSS.",

@@ -121,8 +121,8 @@ BK.topic({
           why: "Mọi engine: câu SQL dài hơn 16 KB. Riêng PostgreSQL: `SET` (trừ `SET LOCAL` trong transaction), `PREPARE`, bảng tạm, `LISTEN`, `pg_advisory_lock`. Kết nối bị ghim không phục vụ client khác, nên ghim nhiều là mất lợi ích pool. Đo bằng metric `DatabaseConnectionsCurrentlySessionPinned`; chuyển `SET` dùng chung vào initialization query của proxy (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html).",
         },
         {
-          t: "**Khác PgBouncer transaction pooling**: PgBouncer không hỗ trợ tính năng mức session, còn RDS Proxy giữ đúng nghĩa bằng cách ghim.",
-          why: "RDS Proxy phát hiện các lệnh đó và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
+          t: "**Khác PgBouncer transaction pooling**: PgBouncer bỏ hẳn các tính năng mức session, còn RDS Proxy vẫn giữ đúng chúng bằng cách ghim kết nối.",
+          why: "RDS Proxy phát hiện các lệnh mức session ở ý trên và tắt multiplexing cho phần còn lại của phiên: app chạy đúng nhưng chiếm riêng một kết nối DB (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html).",
         },
       ],
     },

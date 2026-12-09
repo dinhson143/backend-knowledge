@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Pool chạy việc** trên thread hoặc process khác; loop không bị giữ.",
-          why: "Pool có giới hạn cỡ và dùng chung, nên việc vài giây trở lên nên ra job queue riêng thay vì chiếm chỗ của request khác.",
+          why: "Pool có số worker giới hạn và dùng chung cho mọi request. Việc chạy vài giây trở lên giữ worker lâu làm request khác phải chờ, nên đưa nó ra job queue riêng.",
         },
         {
           t: "**Handler `await` Future** và nhường loop; request khác chạy ngay.",

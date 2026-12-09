@@ -57,7 +57,7 @@ BK.topic({
     },
     {
       t: "**Thread không miễn phí**: mỗi thread giữ một stack cỡ MB, một task kernel, và bị giới hạn bởi `RLIMIT_NPROC`, `threads-max`, `pid_max`.",
-      why: "Vượt giới hạn thì `pthread_create` trả `EAGAIN` (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Vì vậy server nhiều kết nối dùng event loop hay green thread. Cỡ stack thread lấy từ đâu: xem Stack & Heap.",
+      why: "Chạm một trong các giới hạn đó thì `pthread_create` trả `EAGAIN` (https://man7.org/linux/man-pages/man3/pthread_create.3.html). Vì vậy server nhiều kết nối dùng event loop hay green thread. Cỡ stack mỗi thread lấy từ đâu được giải thích ở Stack & Heap.",
     },
     {
       t: "**Ví dụ thật**: Nginx có master và nhiều worker process chạy event loop; PostgreSQL mỗi kết nối một backend process.",

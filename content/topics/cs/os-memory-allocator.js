@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Khối lớn** hơn `MMAP_THRESHOLD` (mặc định 128 kB) lấy bằng `mmap` riêng; `free` là `munmap`.",
-          why: "Khối riêng không xen với object khác, nên trả thẳng về OS được. Ngưỡng này tự nâng lên, xem bảng ngay dưới (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
+          why: "Khối riêng không xen với object khác, nên trả thẳng về OS được. Ngưỡng này không cố định: free một khối mmap lớn hơn ngưỡng thì glibc nâng ngưỡng lên (https://man7.org/linux/man-pages/man3/mallopt.3.html).",
         },
         {
           t: "**`free(200 B)`** chỉ đưa chunk về free list của arena; RSS không đổi.",

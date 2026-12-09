@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Zombie** hiện `Z` hoặc `<defunct>` và không `kill` được vì đã chết.",
-          why: "Zombie tích luỹ tới `pid_max` hay `RLIMIT_NPROC` thì `fork()` trả `EAGAIN`.",
+          why: "Zombie gần như không tốn RAM nhưng vẫn giữ PID. Tích luỹ tới `pid_max` hay `RLIMIT_NPROC` thì `fork()` trả `EAGAIN`, tức không tạo được process mới.",
         },
         {
           t: "**Orphan** là con mà cha đã chết; init hoặc subreaper nhận nuôi và dọn.",

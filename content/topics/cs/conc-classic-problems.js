@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Lấy lock** của condition trước khi đọc hay sửa state.",
-          why: "Một lock cho cả state là cách đúng trước, tối ưu sau. Gọi `wait` hay `notify` khi chưa giữ lock là lỗi: xem Semaphore & Condition Variable.",
+          why: "Bắt đầu bằng một lock chung cho toàn bộ state: làm cho đúng trước, tối ưu sau. Gọi `wait` hay `notify` khi chưa giữ lock là lỗi, xem Semaphore & Condition Variable.",
         },
         {
           t: "**Chờ trong `while`**, hoặc `wait_for(predicate)`, tới khi tới lượt mình.",
@@ -83,7 +83,7 @@ BK.topic({
         },
         {
           t: "**Đổi state** khi còn giữ lock, ví dụ chuyển `turn` sang thread kế.",
-          why: "Đổi ngoài lock là lỗi mất tín hiệu kinh điển: thread kia đọc state cũ ngay trước khi ngủ rồi ngủ mãi.",
+          why: "Nếu đổi state ngoài lock, thread kia có thể đọc state cũ ngay trước khi ngủ, rồi lỡ mất lần báo nên ngủ mãi. Đây là lỗi mất tín hiệu (lost wakeup) kinh điển.",
         },
         {
           t: "**`notify_all()`** rồi nhả lock khi thoát `with`.",

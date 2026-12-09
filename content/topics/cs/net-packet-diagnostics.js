@@ -113,7 +113,7 @@ BK.topic({
           },
           {
             cells: ["Middlebox hết idle timeout", "Gói đầu tiên sau một lúc im lặng nhận RST.", "Idle timeout của LB, NAT so với keep-alive."],
-            why: "Ca NLB của AWS, idle timeout mặc định 350 giây, đi từng bước ở mục \"Tìm ai gửi RST\" (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html).",
+            why: "Ví dụ Network Load Balancer của AWS (idle timeout mặc định 350 giây) được phân tích từng bước ở mục \"Tìm ai gửi RST\" (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html).",
           },
         ],
       },
@@ -123,7 +123,7 @@ BK.topic({
       points: [
         {
           t: "**Retransmit** hiện ra là segment có sequence đã gửi trước đó, gửi lại sau một khoảng chờ.",
-          why: "Wireshark đánh dấu TCP Retransmission khi segment có dữ liệu, SYN hoặc FIN mà sequence kế tiếp mong đợi đã lớn hơn sequence của nó (https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html); mở file `.pcap` bằng Wireshark để có sẵn nhãn này. Bắt ở cả hai đầu: gói có ở bên gửi mà không có ở bên nhận thì mất ở giữa đường.",
+          why: "Wireshark đánh dấu TCP Retransmission khi segment có dữ liệu, SYN hoặc FIN mà sequence kế tiếp mong đợi đã lớn hơn sequence của nó (https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html); mở file `.pcap` bằng Wireshark để có sẵn nhãn này. Muốn biết gói mất ở đoạn nào thì bắt ở cả hai đầu: gói có ở bên gửi mà không có ở bên nhận nghĩa là nó mất ở giữa đường.",
         },
         {
           t: "**Zero window** là bên nhận bảo dừng gửi: lỗi nằm ở app nhận đọc chậm, không phải mạng.",

@@ -76,7 +76,7 @@ BK.topic({
       points: [
         {
           t: "**Coroutine ném lỗi** khi hàm tạo ra nó đã trả về từ lâu.",
-          why: "Call stack lúc lỗi không còn chứa `try/catch` của bạn, nên lỗi không thể đi ngược lên như code đồng bộ.",
+          why: "`try/catch` quanh lời gọi tạo việc đã chạy xong trước khi lỗi xảy ra. Vì vậy call stack lúc lỗi không còn chứa code bắt lỗi của bạn, và lỗi không thể đi ngược lên như trong code đồng bộ.",
         },
         {
           t: "**Lỗi được cất** trong Task hoặc Promise như một kết quả.",
@@ -88,7 +88,7 @@ BK.topic({
         },
         {
           t: "**Không ai `await`**: Python chỉ log lúc GC, Node.js biến thành uncaught exception và thoát.",
-          why: "Không có chỗ nào ném lại nên lỗi chỉ còn lưới cuối của runtime; mỗi runtime xử lý khác nhau, xem bảng trên.",
+          why: "Không ai `await` thì không có chỗ nào ném lại lỗi, nên lỗi rơi xuống lưới bắt lỗi cuối cùng của runtime. Mỗi runtime xử lý lưới này khác nhau, chi tiết và hook để đổi nằm ở bảng đầu bài.",
         },
       ],
     },

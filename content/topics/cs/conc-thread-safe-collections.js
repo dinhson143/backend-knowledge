@@ -103,7 +103,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Chọn theo tỉ lệ đọc/ghi: ghi hiếm thì copy-on-write hoặc immutable, ghi nhiều thì concurrent map; đếm cực nóng thì `LongAdder` (Atomic, CAS & Lock-free).",
+    "Ghi hiếm thì copy-on-write hoặc immutable, ghi nhiều thì concurrent map; bộ đếm bị nhiều thread tăng liên tục thì `LongAdder`.",
   ],
   cards: [
     ["Vì sao `ConcurrentHashMap` vẫn có thể đếm sai?", "Code tự ghép `get` rồi `put`; giữa hai lời gọi thread khác chen vào. Dùng `merge` hoặc `computeIfAbsent`."],

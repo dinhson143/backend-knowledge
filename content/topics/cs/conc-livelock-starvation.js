@@ -48,8 +48,8 @@ BK.topic({
       why: "Sửa bằng ngủ ngẫu nhiên trước khi thử lại, hoặc lock ordering. Retry storm ở bài Timeout, Retry & Circuit Breaker.",
     },
     {
-      t: "**Non-fair cho chen hàng, fair có giá.** `new ReentrantLock(true)` ưu tiên thread chờ lâu nhất nhưng throughput \"thường thấp hơn nhiều\".",
-      why: "Lock mặc định để thread đang chạy lấy luôn, vì đánh thức đúng người chờ lâu nhất chậm hơn. Fair lock không làm lập lịch thread công bằng, và `tryLock()` không timeout bỏ qua fairness. Go 1.9 làm `sync.Mutex` \"more fair\" (https://go.dev/doc/go1.9).",
+      t: "**Lock non-fair cho thread mới tới chen hàng.** Fair lock như `new ReentrantLock(true)` tránh được starvation, nhưng throughput \"thường thấp hơn nhiều\".",
+      why: "Lock mặc định để thread đang chạy lấy luôn, vì đánh thức thread chờ lâu nhất rồi đợi nó chạy thì chậm hơn. Fair lock ưu tiên thread chờ lâu nhất nên không ai bị bỏ đói. Fair lock không làm lập lịch thread công bằng, và `tryLock()` không timeout bỏ qua fairness. Go 1.9 làm `sync.Mutex` \"more fair\" (https://go.dev/doc/go1.9).",
     },
     {
       t: "**Writer bị đói trong read-write lock**: reader mới cứ vào khi đang có reader, số reader không bao giờ về 0.",

@@ -109,7 +109,7 @@ BK.topic({
         },
         {
           t: "**Container không tự có core**: `core_pattern` của host quyết định, pipe handler chạy ngoài container.",
-          why: "`core_pattern` áp cho mọi process trên host, và handler sau `|` chạy trong namespace gốc (https://man7.org/linux/man-pages/man5/core.5.html). Suy ra muốn lấy core từ pod thì phải cấu hình `core_pattern` và handler trên node.",
+          why: "`core_pattern` áp cho mọi process trên host, và chương trình nhận core qua pipe (sau dấu `|`) chạy trong namespace gốc của host, không trong container (https://man7.org/linux/man-pages/man5/core.5.html). Suy ra muốn lấy core từ pod thì phải cấu hình `core_pattern` và handler trên node.",
         },
         {
           t: "**Go và Python có cách riêng**: Go cần `GOTRACEBACK=crash`, Python bật `faulthandler` để có traceback.",

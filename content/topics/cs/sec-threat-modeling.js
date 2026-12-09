@@ -35,7 +35,7 @@ BK.topic({
   points: [
     {
       t: "**Biện pháp cho API upload**: allowlist đuôi, kiểm loại file thật, server đặt tên, giới hạn size, lưu ngoài webroot.",
-      why: "Danh sách theo OWASP File Upload Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html); mỗi biện pháp chặn một phần, không cái nào đủ một mình. Chi tiết: xem Kiểm và phục vụ file không tin cậy.",
+      why: "Danh sách theo OWASP File Upload Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). Mỗi biện pháp chỉ chặn một phần rủi ro, không cái nào đủ một mình; ví dụ `Content-Type` do client gửi nên giả được, vì vậy phải kiểm loại file thật. Chi tiết: xem Kiểm và phục vụ file không tin cậy.",
     },
   ],
   sections: [

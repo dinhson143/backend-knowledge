@@ -53,7 +53,7 @@ BK.topic({
     },
     {
       t: "**Vẫn có race qua `await`**: coroutine khác đổi dữ liệu chung trong lúc mình chờ.",
-      why: "Giữa hai `await` không ai chen được, nhưng `x = await read(); await write(x + 1)` là check-then-act vắt qua điểm nhường. Cách sửa ở Lock trong code async.",
+      why: "Giữa hai `await` không coroutine nào chen vào được. Nhưng `x = await read(); await write(x + 1)` là check-then-act: trong lúc chờ, coroutine khác có thể đổi dữ liệu, và `x + 1` ghi đè lên thay đổi đó. Cách sửa ở Lock trong code async.",
     },
     {
       t: "**Nhẹ, nhưng không miễn phí.** Ví dụ của Kotlin chạy 50.000 coroutine cùng lúc, nhưng mỗi cái đang chờ vẫn giữ frame, buffer, kết nối.",
@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Loop chạy coroutine B** trên cùng thread, không vào kernel để đổi việc.",
-          why: "Đổi việc chỉ là gọi tiếp một đối tượng khác trong user space; so chi phí với OS thread ở bảng trên.",
+          why: "Đổi việc chỉ là gọi tiếp một đối tượng khác trong user space, không có syscall. Vì vậy coroutine bỏ được phần đắt nhất của context switch là vào kernel.",
         },
         {
           t: "**Socket có dữ liệu**: loop chạy tiếp A ngay sau `await`, biến cục bộ còn nguyên.",

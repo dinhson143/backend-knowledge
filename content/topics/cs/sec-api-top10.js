@@ -46,7 +46,7 @@ BK.topic({
       },
       {
         cells: ["API9 Inventory", "Bản `/v1` cũ, host staging, endpoint debug không ai nhớ", "Danh mục API, tài liệu sinh tự động, gỡ bản cũ"],
-        why: "OWASP khuyên liệt kê host, môi trường, phiên bản và áp dụng bảo vệ cho mọi phiên bản đang mở, không chỉ bản production mới nhất (https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/). Trong pipeline: sinh OpenAPI từ code, so với traffic thực để tìm endpoint ngoài tài liệu.",
+        why: "OWASP khuyên liệt kê host, môi trường, phiên bản và áp dụng bảo vệ cho mọi phiên bản đang mở, không chỉ bản production mới nhất (https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/). Nên để pipeline làm việc này tự động: sinh OpenAPI từ code, rồi so với traffic thực để tìm endpoint không có trong tài liệu.",
       },
       {
         cells: ["API10 Unsafe consumption", "Tin dữ liệu từ API đối tác và đưa thẳng vào query, URL, file", "Coi dữ liệu đối tác là input không tin cậy, validate"],
@@ -67,7 +67,7 @@ BK.topic({
       points: [
         {
           t: "**Tầng function**: user có được gọi hành động này không.",
-          why: "Chống BFLA (API5): user thường gọi được endpoint admin khi tầng này thiếu.",
+          why: "Chống BFLA (API5): thiếu tầng này thì user thường chỉ cần đoán đúng URL hoặc đổi method là gọi được endpoint admin. Đường dẫn không phải ranh giới quyền, nên phải kiểm quyền theo hành động.",
         },
         {
           t: "**Tầng object**: object này có thuộc người gọi không.",
@@ -75,7 +75,7 @@ BK.topic({
         },
         {
           t: "**Tầng property**: chỉ nhận field trong allowlist.",
-          why: "Chống mass assignment, nửa ghi của API3: field ngoài allowlist như `role` bị từ chối.",
+          why: "Chống mass assignment, tức nửa \"ghi\" của API3: request gửi kèm field ngoài allowlist, như `role`, bị từ chối thay vì được gán thẳng vào model.",
         },
         {
           t: "**Response qua serializer allowlist**, không trả thẳng model ORM.",

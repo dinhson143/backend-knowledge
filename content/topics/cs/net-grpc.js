@@ -58,7 +58,7 @@ BK.topic({
       points: [
         {
           t: "**A đặt deadline** cho cả RPC, ví dụ 300 ms.",
-          why: "Deadline là thời hạn tuyệt đối của cả RPC; hết hạn thì client nhận `DEADLINE_EXCEEDED` (https://grpc.io/docs/guides/deadlines/).",
+          why: "Deadline là mốc thời gian tuyệt đối cho cả RPC, không phải timeout của từng bước. Quá mốc này thì client nhận `DEADLINE_EXCEEDED` (https://grpc.io/docs/guides/deadlines/).",
         },
         {
           t: "**B lan truyền deadline** khi gọi C, gửi thời gian còn lại 200 ms.",
@@ -69,8 +69,8 @@ BK.topic({
           why: "Lỗi này chưa chắc là thất bại: response chỉ đến muộn, thao tác ghi có thể đã chạy xong, nên retry ghi cần idempotency key (https://grpc.io/docs/guides/status-codes/).",
         },
         {
-          t: "**Call ở B và C thành `CANCELLED`**; code phải tự kiểm cancellation.",
-          why: "gRPC huỷ call, nhưng việc server đã tách ra chạy riêng vẫn chạy tiếp nếu không kiểm (https://grpc.io/docs/guides/deadlines/). Không dừng thì C tốn tài nguyên cho kết quả không ai nhận.",
+          t: "**Call ở B và C thành `CANCELLED`**; code phải tự kiểm tra cancellation.",
+          why: "gRPC huỷ call, nhưng việc server đã tách ra chạy riêng (thread, goroutine) vẫn chạy tiếp nếu code không kiểm tra trạng thái huỷ (https://grpc.io/docs/guides/deadlines/). Không dừng thì C tốn tài nguyên cho một kết quả không ai còn chờ.",
         },
       ],
     },

@@ -84,8 +84,8 @@ BK.topic({
           why: "Có cờ `IORING_FEAT_NODROP` (từ 5.5), kernel giữ CQE tràn trong bộ nhớ riêng. Kernel cũ hơn trả `-EBUSY` khi gửi thêm mà không đẩy được CQE tràn vào ring (https://man7.org/linux/man-pages/man2/io_uring_setup.2.html).",
         },
         {
-          t: "**Có thể bị chặn**: seccomp mặc định của Docker chặn các syscall io_uring, và admin tắt được bằng sysctl `kernel.io_uring_disabled`. Luôn cần đường lùi về epoll.",
-          why: "Docker chặn `io_uring_setup`, `io_uring_enter`, `io_uring_register` vì lỗ hổng có thể dùng để thoát container (https://docs.docker.com/engine/security/seccomp/). Sysctl: 0 là bật, 1 chặn process không có `CAP_SYS_ADMIN` hay không thuộc `io_uring_group`, 2 chặn mọi process. Khi bị chặn, `io_uring_setup()` trả `-EPERM`; instance đã tạo vẫn dùng được (https://docs.kernel.org/admin-guide/sysctl/kernel.html).",
+          t: "**Có thể bị chặn**: Docker chặn syscall io_uring theo mặc định, admin cũng tắt được qua `kernel.io_uring_disabled`. App cần sẵn đường lùi về epoll.",
+          why: "Docker chặn `io_uring_setup`, `io_uring_enter`, `io_uring_register` vì lỗ hổng có thể dùng để thoát container (https://docs.docker.com/engine/security/seccomp/). Với sysctl, 0 là bật, 1 chỉ cho process có `CAP_SYS_ADMIN` hoặc thuộc `io_uring_group`, 2 chặn mọi process. Khi bị chặn, `io_uring_setup()` trả `-EPERM`; instance đã tạo vẫn dùng được (https://docs.kernel.org/admin-guide/sysctl/kernel.html).",
         },
         {
           t: "**Ít khi gọi syscall thô.** liburing bọc việc dựng ring và logic SQPOLL trong `io_uring_submit`.",

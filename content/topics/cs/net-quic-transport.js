@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Thử thách đường mới** — server gửi `PATH_CHALLENGE`, client trả `PATH_RESPONSE` cùng 8 byte.",
-          why: "Frame mang 64 bit ngẫu nhiên (https://www.rfc-editor.org/rfc/rfc9000.html#section-19.17); trả đúng chứng tỏ gói tới được peer, nên kẻ giả source IP không kéo được traffic tới nạn nhân (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.2). Trước khi kiểm xong, server chỉ gửi tối đa gấp ba số byte nhận từ địa chỉ đó (https://www.rfc-editor.org/rfc/rfc9000.html#section-8).",
+          why: "Frame mang 64 bit ngẫu nhiên (https://www.rfc-editor.org/rfc/rfc9000.html#section-19.17). Client trả đúng 8 byte đó chứng tỏ nó thật sự nhận được gói ở địa chỉ mới, nên kẻ giả source IP không thể kéo traffic tới nạn nhân (https://www.rfc-editor.org/rfc/rfc9000.html#section-8.2). Trước khi kiểm xong, server chỉ được gửi tối đa gấp ba số byte đã nhận từ địa chỉ đó (https://www.rfc-editor.org/rfc/rfc9000.html#section-8).",
         },
         {
           t: "**Reset congestion control** — xác nhận xong, đặt lại congestion controller và RTT estimator cho đường mới.",
@@ -91,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Tắt 0-RTT** là cách phòng replay hiệu quả nhất.",
-          why: "RFC 9001 §9.2 nói vậy, và thêm rằng server nhận 0-RTT tốn xử lý và tính toán hơn kết nối thường (https://www.rfc-editor.org/rfc/rfc9001.html#section-9.2).",
+          why: "Không có 0-RTT thì không có gì để phát lại. RFC 9001 §9.2 khuyên đúng như vậy, và thêm rằng server nhận 0-RTT tốn xử lý và tính toán hơn kết nối thường (https://www.rfc-editor.org/rfc/rfc9001.html#section-9.2).",
         },
         {
           t: "**Server HTTP có ba cách**: từ chối early data ở tầng TLS, hoãn xử lý tới khi handshake xong, hoặc trả **425 Too Early**.",

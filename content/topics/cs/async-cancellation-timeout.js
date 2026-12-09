@@ -72,7 +72,7 @@ BK.topic({
       points: [
         {
           t: "**Request vào** mang mốc deadline, ví dụ bây giờ cộng 2 giây.",
-          why: "Deadline là mốc thời gian nên truyền qua nhiều lớp mà không cộng dồn, khác timeout mỗi lớp tự đếm lại từ đầu.",
+          why: "Deadline là một mốc thời gian cố định, nên truyền qua bao nhiêu lớp cũng không bị cộng dồn. Timeout riêng từng lớp thì khác: mỗi lớp tự đếm lại từ đầu, nên lớp trong có thể chạy quá lâu so với mức client chờ.",
         },
         {
           t: "**Mỗi lời gọi con** nhận context chứa deadline đó; lớp nào cũng tiêu một phần.",
@@ -84,7 +84,7 @@ BK.topic({
         },
         {
           t: "**Hết hạn hoặc client ngắt**: huỷ đi xuống cả cây, query DB dừng.",
-          why: "Huỷ cha là huỷ mọi context con, nên query DB nhận tín hiệu qua `ctx` mà không cần ai gọi riêng.",
+          why: "Huỷ context cha thì mọi context con cũng bị huỷ theo. Nhờ vậy query DB nhận tín hiệu dừng qua `ctx` mà không cần ai gọi huỷ riêng cho nó.",
         },
       ],
     },

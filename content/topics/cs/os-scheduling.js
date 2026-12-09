@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Cooperative", "Task tự nhường ở `await`, `yield`", "asyncio, Node.js event loop", "Một task nặng chặn mọi task"],
-        why: "Không có timer interrupt giành CPU giữa chừng, nên vòng lặp nặng không có điểm nhường làm cả loop đứng. Xem Đừng chặn event loop.",
+        why: "Không có timer interrupt giành CPU giữa chừng, nên task chỉ đổi ở điểm nhường như `await` hay `yield`. Một vòng lặp nặng không có điểm nhường giữ cả loop, mọi request khác phải chờ. Xem Đừng chặn event loop.",
       },
       {
         cells: ["Lai (runtime)", "Runtime chèn điểm nhường, có thể giành", "Goroutine từ Go 1.14", "Có thêm signal, syscall gặp `EINTR`"],

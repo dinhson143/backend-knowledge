@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Mô phỏng NFA (Thompson)", "O(m·n), m/n là độ dài regex/input", "Engine không backtracking"],
-        why: "Giữ cả tập trạng thái đang có thể, nên mỗi ký tự đọc đúng một lần và không phải lùi (https://swtch.com/~rsc/regexp/regexp1.html). Lexer thường dựng regex thành automaton theo cách này.",
+        why: "Giữ cả tập trạng thái đang có thể, nên mỗi ký tự đọc đúng một lần và không phải lùi (https://swtch.com/~rsc/regexp/regexp1.html). Ý nền ở đây là regex dịch được thành máy trạng thái (automaton) đọc từng ký tự; lexer thường được dựng theo cách đó.",
       },
     ],
   },
