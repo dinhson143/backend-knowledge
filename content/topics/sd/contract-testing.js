@@ -26,25 +26,21 @@ BK.topic({
       title: "Bốn bước Pact",
       intro: "Bốn bước nối tiếp từ consumer test tới chặn deploy.",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Ai chạy", "Kết quả"],
-        rows: [
-          {
-            cells: ["Consumer test với mock provider", "CI của consumer", "Pact file ghi các interaction"],
-            why: "Request thật bắn vào mock do Pact dựng; khớp kỳ vọng thì mock trả response mẫu (https://docs.pact.io/getting_started/how_pact_works).",
-          },
-          ["Đẩy pact file lên Pact Broker", "CI của consumer", "Contract có version"],
-          {
-            cells: ["Provider verification", "CI của provider", "Replay request vào provider thật"],
-            why: "Đạt nếu response chứa **ít nhất** dữ liệu consumer cần; provider state dựng dữ liệu trước mỗi interaction.",
-          },
-          {
-            cells: ["`can-i-deploy` trước deploy", "Pipeline deploy", "Exit 0 mới được deploy"],
-            why: "Kiểm phiên bản sắp deploy đã được xác minh với các phiên bản đang chạy ở môi trường đích (https://docs.pact.io/pact_broker/can_i_deploy).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Consumer test với mock provider** — CI của consumer chạy test và sinh pact file ghi các interaction.",
+          why: "Request thật bắn vào mock do Pact dựng; khớp kỳ vọng thì mock trả response mẫu (https://docs.pact.io/getting_started/how_pact_works).",
+        },
+        "**Đẩy pact file lên Pact Broker** — CI của consumer đẩy lên, contract được gắn version.",
+        {
+          t: "**Provider verification** — CI của provider replay request trong pact vào provider thật.",
+          why: "Đạt nếu response chứa **ít nhất** dữ liệu consumer cần; provider state dựng dữ liệu trước mỗi interaction.",
+        },
+        {
+          t: "**`can-i-deploy` trước deploy** — pipeline deploy hỏi broker, exit 0 mới được deploy.",
+          why: "Kiểm phiên bản sắp deploy đã được xác minh với các phiên bản đang chạy ở môi trường đích (https://docs.pact.io/pact_broker/can_i_deploy).",
+        },
+      ],
     },
     {
       title: "Điểm cần nhớ",

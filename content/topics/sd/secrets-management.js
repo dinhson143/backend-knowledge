@@ -25,26 +25,22 @@ BK.topic({
     {
       title: "Vòng đời của một secret",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Giai đoạn", "Làm gì", "Mục đích"],
-        rows: [
-          ["Tạo", "Sinh ngẫu nhiên, lưu thẳng vào store", "Không qua tay người, không qua chat"],
-          {
-            cells: ["Cấp", "Theo danh tính workload, quyền tối thiểu", "Lộ một app không lộ hết"],
-            why: "OWASP: kỹ sư không được truy cập mọi secret; store phải phân quyền chi tiết.",
-          },
-          {
-            cells: ["Xoay vòng", "Định kỳ, tự động", "Secret bị đánh cắp sớm hết hạn"],
-            why: "Dùng **dynamic secret** lease ngắn khi được: mỗi app một credential riêng, hết hạn tự thu hồi.",
-          },
-          ["Thu hồi", "Ngay khi lộ hoặc hết dùng", "Restart app không thu hồi bản đã lộ"],
-          {
-            cells: ["Audit", "Ghi ai đọc gì, lúc nào", "Điều tra khi có sự cố"],
-            why: "Log audit phải có timestamp đúng và chống sửa.",
-          },
-        ],
-      },
+      points: [
+        "**Tạo** — sinh ngẫu nhiên và lưu thẳng vào store, không qua tay người, không qua chat.",
+        {
+          t: "**Cấp** — cấp theo danh tính workload với quyền tối thiểu, để lộ một app không lộ hết.",
+          why: "OWASP: kỹ sư không được truy cập mọi secret; store phải phân quyền chi tiết.",
+        },
+        {
+          t: "**Xoay vòng** — xoay định kỳ và tự động, để secret bị đánh cắp sớm hết hạn.",
+          why: "Dùng **dynamic secret** lease ngắn khi được: mỗi app một credential riêng, hết hạn tự thu hồi.",
+        },
+        "**Thu hồi** — thu hồi ngay khi lộ hoặc hết dùng; restart app không thu hồi bản đã lộ.",
+        {
+          t: "**Audit** — ghi ai đọc gì, lúc nào, để điều tra khi có sự cố.",
+          why: "Log audit phải có timestamp đúng và chống sửa.",
+        },
+      ],
     },
     {
       title: "Envelope encryption và vận hành",

@@ -48,33 +48,29 @@ BK.topic({
     {
       title: "Vòng năm bước để debug",
       intro: "Đi theo thứ tự này; mỗi bước có dấu hiệu cho biết bạn làm đúng.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Bước", "Làm gì", "Dấu hiệu làm đúng"],
-        rows: [
-          {
-            cells: ["Đọc lỗi", "Đọc hết thông điệp và stack trace.", "Nói được \"lỗi X ở dòng Y\"."],
-            why: "Traceback Python in khung gần nhất ở cuối; có `__cause__` thì in cả lỗi gốc (https://docs.python.org/3/library/exceptions.html).",
-          },
-          {
-            cells: ["Tái hiện", "Gói lỗi thành một lệnh chạy được: script, test đỏ, `curl`.", "Chạy 10 lần đỏ 10 lần."],
-            why: "Không tái hiện thì không kiểm được giả thuyết. Lúc đỏ lúc xanh là manh mối: phụ thuộc thời gian, thứ tự hoặc state chung.",
-          },
-          {
-            cells: ["Thu hẹp", "Tìm input nhỏ nhất, commit hỏng, dòng sai.", "Còn một input, một commit, một hàm."],
-            why: "So bản chạy được với bản hỏng thường nhanh hơn đọc code từ đầu.",
-          },
-          {
-            cells: ["Giả thuyết", "Nêu giả thuyết rồi đổi **một** thứ để kiểm.", "Dự đoán đúng hoặc sai rõ ràng."],
-            why: "Đổi nhiều thứ cùng lúc thì không biết thay đổi nào có tác dụng.",
-          },
-          {
-            cells: ["Sửa và khoá lại", "Viết test đỏ tái hiện bug, rồi sửa cho xanh.", "Test đỏ trước khi sửa, xanh sau."],
-            why: "Test đỏ trước chứng minh nó bắt đúng bug. Sửa triệu chứng mà không hiểu nguyên nhân chỉ dời bug đi chỗ khác.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Đọc lỗi** — đọc hết thông điệp và stack trace, tới khi nói được \"lỗi X ở dòng Y\".",
+          why: "Traceback Python in khung gần nhất ở cuối; có `__cause__` thì in cả lỗi gốc (https://docs.python.org/3/library/exceptions.html).",
+        },
+        {
+          t: "**Tái hiện** — gói lỗi thành một lệnh chạy được (script, test đỏ, `curl`). Đạt khi chạy 10 lần đỏ cả 10.",
+          why: "Không tái hiện thì không kiểm được giả thuyết. Lúc đỏ lúc xanh là manh mối: phụ thuộc thời gian, thứ tự hoặc state chung.",
+        },
+        {
+          t: "**Thu hẹp** — tìm input nhỏ nhất, commit hỏng, dòng sai, tới khi chỉ còn một input, một commit, một hàm.",
+          why: "So bản chạy được với bản hỏng thường nhanh hơn đọc code từ đầu.",
+        },
+        {
+          t: "**Giả thuyết** — nêu giả thuyết rồi đổi **một** thứ để kiểm, sao cho dự đoán đúng hoặc sai rõ ràng.",
+          why: "Đổi nhiều thứ cùng lúc thì không biết thay đổi nào có tác dụng.",
+        },
+        {
+          t: "**Sửa và khoá lại** — viết test đỏ tái hiện bug rồi sửa cho xanh; test phải đỏ trước khi sửa và xanh sau.",
+          why: "Test đỏ trước chứng minh nó bắt đúng bug. Sửa triệu chứng mà không hiểu nguyên nhân chỉ dời bug đi chỗ khác.",
+        },
+      ],
     },
     {
       title: "Bẫy hay gặp",

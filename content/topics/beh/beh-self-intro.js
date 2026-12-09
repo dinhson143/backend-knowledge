@@ -17,25 +17,21 @@ BK.topic({
     {
       title: "Ba phần của lời tự giới thiệu",
       intro: "Nói theo thứ tự nền tảng, điểm nổi bật, vì sao hợp.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Phần", "Nói gì", "Tránh"],
-        rows: [
-          {
-            cells: ["Nền tảng", "Nói bạn đang làm gì, ở đâu, mảng nào.", "Kể từng công việc theo năm."],
-            why: "Handbook gọi đây là bản rút gọn của CV và dặn tránh “bài học lịch sử” (https://www.techinterviewhandbook.org/self-introduction/).",
-          },
-          {
-            cells: ["Điểm nổi bật", "Nêu 1–2 dự án, có số hoặc khó khăn.", "Đi sâu chi tiết kỹ thuật."],
-            why: "Chỉ nói bản tóm tắt để interviewer tự hỏi tiếp; phần sâu xem Kể sâu về dự án.",
-          },
-          {
-            cells: ["Vì sao hợp", "Nối kinh nghiệm, stack trùng và điểm riêng với vị trí.", "Chuyện không liên quan tới vị trí."],
-            why: "Câu này nối bạn với việc họ cần tuyển, nên nói cuối để người nghe nhớ.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Nền tảng** — bạn đang làm gì, ở đâu, mảng nào. Tránh kể từng công việc theo năm.",
+          why: "Handbook gọi đây là bản rút gọn của CV và dặn tránh “bài học lịch sử” (https://www.techinterviewhandbook.org/self-introduction/).",
+        },
+        {
+          t: "**Điểm nổi bật** — 1–2 dự án, có số hoặc khó khăn, nhưng chưa đi sâu chi tiết kỹ thuật.",
+          why: "Chỉ nói bản tóm tắt để interviewer tự hỏi tiếp; phần sâu xem Kể sâu về dự án.",
+        },
+        {
+          t: "**Vì sao hợp** — nối kinh nghiệm, stack trùng và điểm riêng với vị trí. Bỏ chuyện không liên quan tới vị trí.",
+          why: "Câu này nối bạn với việc họ cần tuyển, nên nói cuối để người nghe nhớ.",
+        },
+      ],
     },
     {
       title: "Ví dụ khung 2 phút của một kỹ sư backend",

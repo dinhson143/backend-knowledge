@@ -77,7 +77,7 @@ const shapeS = (id, path, s) => {
   if (s.intro != null && (typeof s.intro !== "string" || !s.intro.trim())) E(id, `${path}.intro`, "intro phải là chuỗi không rỗng");
   if (s.flow != null && s.flow !== true) E(id, `${path}.flow`, "flow chỉ nhận true");
   if (s.as != null && s.as !== "flow") E(id, `${path}.as`, 'as chỉ nhận "flow"');
-  if (s.as === "flow" && !(s.table && s.table.head.length >= 2)) E(id, `${path}.as`, 'as: "flow" cần table có ≥ 2 cột (cột 1 là tên khái niệm)');
+  if (s.as === "flow" && !(s.table && s.table.head.length >= 4)) E(id, `${path}.as`, 'as: "flow" cần table có ≥ 4 cột (cột 1 là tên); ít hơn thì dùng points + flow: true (writing-flow quy tắc 5)');
   if (s.flow && !s.points && s.as !== "flow") E(id, `${path}.flow`, 'flow: true cần points hoặc table với as: "flow"');
   if (s.flow && (s.points?.length ?? s.table?.rows.length) < 2) E(id, `${path}.flow`, "flow cần ≥ 2 bước");
   if (s.as === "flow" && s.table) s.table.rows.forEach((r, i) => { if (typeof cellsOf(r)[0] !== "string") E(id, `${path}.table.rows[${i}]`, "ô tên khái niệm phải là chuỗi"); });

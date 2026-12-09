@@ -25,40 +25,36 @@ BK.topic({
     {
       title: "Pipeline từ build tới deploy",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Làm gì", "Mục đích"],
-        rows: [
-          {
-            cells: ["Build", "`docker buildx build`, multi-stage, amd64 và arm64", "Một lần build cho mọi môi trường"],
-            why: "Twelve-Factor tách build, release, run; release đã tạo thì không sửa (https://12factor.net/build-release-run). Dockerfile và cache layer ở bài `dockerfile`.",
-          },
-          {
-            cells: ["Tag", "Commit SHA (`payment:3f9c2ab`), semver khi release", "Biết image từ commit nào"],
-            why: "Kubernetes khuyên tránh `:latest` ở production vì khó biết bản nào đang chạy và khó rollback (https://kubernetes.io/docs/concepts/containers/images/). Tag SHA duy nhất theo commit nên không ai vô tình ghi đè.",
-          },
-          {
-            cells: ["Push", "Blob trước, manifest sau; registry trả digest", "Layer đã có thì không tải lại"],
-            why: "Theo OCI distribution spec, manifest được `PUT` sau cùng và chỉ trỏ tới blob đã có (https://github.com/opencontainers/distribution-spec/blob/main/spec.md). Registry không bao giờ có image nửa vời.",
-          },
-          {
-            cells: ["Scan", "Quét CVE và secret trên đúng digest vừa push", "Chặn lỗ hổng đã biết trước cluster"],
-            why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/docs/latest/target/container_image/). Quét theo digest nên kết quả gắn đúng bản sẽ deploy. Mức chặn và cờ để CI fail xem CI/CD an toàn (DevSecOps).",
-          },
-          {
-            cells: ["SBOM + provenance", "`--sbom=true`, `--provenance=mode=max`, gắn làm attestation", "Biết image chứa gì, build ra sao"],
-            why: "Attestation nằm trong image index; BuildKit thêm provenance `mode=min` **mặc định** (https://docs.docker.com/build/metadata/attestations/). CVE mới công bố thì tra SBOM là biết image nào dính.",
-          },
-          {
-            cells: ["Ký", "`cosign sign` digest; chỉ chạy image đã ký", "Chứng minh image do pipeline tạo"],
-            why: "Cosign ký keyless qua OIDC, chữ ký lưu cạnh image theo OCI 1.1 referrers (https://docs.sigstore.dev/cosign/signing/signing_with_containers/). Verify mặc định kiểm digest khớp (https://docs.sigstore.dev/cosign/verifying/verify/), nên ký theo `image@sha256:…`.",
-          },
-          {
-            cells: ["Deploy + promote", "Ghi `image@sha256:…` vào Git; cùng digest lên production", "Môi trường nào cũng chạy bản đã kiểm"],
-            why: "GitOps: trạng thái mong muốn có version, agent liên tục kéo thực tế về theo nó (https://opengitops.dev/). CI chỉ sửa digest trong Git, nên rollback là revert một commit. Xem GitOps với Argo CD & Flux.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Build** — `docker buildx build` multi-stage cho amd64 và arm64. Build một lần, dùng cho mọi môi trường.",
+          why: "Twelve-Factor tách build, release, run; release đã tạo thì không sửa (https://12factor.net/build-release-run). Dockerfile và cache layer ở bài Dockerfile & Build Cache.",
+        },
+        {
+          t: "**Tag** — gắn commit SHA (`payment:3f9c2ab`), thêm semver khi release, để biết image từ commit nào.",
+          why: "Kubernetes khuyên tránh `:latest` ở production vì khó biết bản nào đang chạy và khó rollback (https://kubernetes.io/docs/concepts/containers/images/). Tag SHA duy nhất theo commit nên không ai vô tình ghi đè.",
+        },
+        {
+          t: "**Push** — đẩy blob trước, manifest sau, registry trả digest. Layer đã có thì không tải lại.",
+          why: "Theo OCI distribution spec, manifest được `PUT` sau cùng và chỉ trỏ tới blob đã có (https://github.com/opencontainers/distribution-spec/blob/main/spec.md). Registry không bao giờ có image nửa vời.",
+        },
+        {
+          t: "**Scan** — quét CVE và secret trên đúng digest vừa push, chặn lỗ hổng đã biết trước khi tới cluster.",
+          why: "`trivy image` mặc định quét vulnerability và secret (https://trivy.dev/docs/latest/target/container_image/). Quét theo digest nên kết quả gắn đúng bản sẽ deploy. Mức chặn và cờ để CI fail xem CI/CD an toàn (DevSecOps).",
+        },
+        {
+          t: "**SBOM + provenance** — build với `--sbom=true` và `--provenance=mode=max`, gắn làm attestation. Nhờ đó biết image chứa gì và build ra sao.",
+          why: "Attestation nằm trong image index; BuildKit thêm provenance `mode=min` **mặc định** (https://docs.docker.com/build/metadata/attestations/). CVE mới công bố thì tra SBOM là biết image nào dính.",
+        },
+        {
+          t: "**Ký** — `cosign sign` theo digest và chỉ chạy image đã ký, để chứng minh image do pipeline tạo.",
+          why: "Cosign ký keyless qua OIDC, chữ ký lưu cạnh image theo OCI 1.1 referrers (https://docs.sigstore.dev/cosign/signing/signing_with_containers/). Verify mặc định kiểm digest khớp (https://docs.sigstore.dev/cosign/verifying/verify/), nên ký theo `image@sha256:…`.",
+        },
+        {
+          t: "**Deploy + promote** — ghi `image@sha256:…` vào Git và đưa cùng digest lên production. Môi trường nào cũng chạy bản đã kiểm.",
+          why: "GitOps: trạng thái mong muốn có version, agent liên tục kéo thực tế về theo nó (https://opengitops.dev/). CI chỉ sửa digest trong Git, nên rollback là revert một commit. Xem GitOps với Argo CD & Flux.",
+        },
+      ],
     },
     {
       title: "Digest, pull policy và vận hành",

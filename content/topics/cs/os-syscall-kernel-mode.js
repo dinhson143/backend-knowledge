@@ -26,33 +26,29 @@ BK.topic({
     {
       title: "Một syscall đi qua năm bước",
       intro: "Ví dụ `read()`: đi từ wrapper trong user mode vào kernel, làm việc, rồi quay về cùng task.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Bước", "Chuyện gì xảy ra", "Ai làm"],
-        rows: [
-          {
-            cells: ["Gọi wrapper", "Wrapper glibc chép tham số vào thanh ghi.", "Thư viện C, ở user mode."],
-            why: "Wrapper rất mỏng: chỉ chép tham số vào đúng thanh ghi rồi gọi kernel (https://man7.org/linux/man-pages/man2/syscalls.2.html).",
-          },
-          {
-            cells: ["Vào kernel", "Chạy lệnh `syscall` (x86-64) hoặc `svc #0` (arm64).", "CPU chuyển sang kernel mode."],
-            why: "Số hiệu syscall nằm ở `eax` trên x86-64 và `w8` trên arm64 (https://man7.org/linux/man-pages/man2/syscall.2.html).",
-          },
-          {
-            cells: ["Đổi ngữ cảnh CPU", "Đổi sang kernel stack và lưu thanh ghi của app.", "Mã entry của kernel."],
-            why: "Trên x86-64, `swapgs` đổi thanh ghi GS sang dữ liệu của kernel; chỉ dùng khi đi từ user mode vào kernel mode và lúc quay về (https://docs.kernel.org/arch/x86/entry_64.html).",
-          },
-          {
-            cells: ["Làm việc", "Kiểm tra quyền và fd, rồi chép dữ liệu qua ranh giới.", "Kernel."],
-            why: "Kernel không tin con trỏ của app, nên phải kiểm tra từng con trỏ và chép dữ liệu qua ranh giới thay vì truy cập thẳng.",
-          },
-          {
-            cells: ["Quay về", "Trả kết quả; nếu lỗi thì trả -1 và ghi `errno`.", "Kernel rồi wrapper."],
-            why: "Kernel trả số âm khi lỗi; wrapper đổi thành số dương, ghi vào `errno` và trả -1 (https://man7.org/linux/man-pages/man2/syscalls.2.html).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Gọi wrapper** — wrapper glibc ở user mode chép tham số vào thanh ghi.",
+          why: "Wrapper rất mỏng: chỉ chép tham số vào đúng thanh ghi rồi gọi kernel (https://man7.org/linux/man-pages/man2/syscalls.2.html).",
+        },
+        {
+          t: "**Vào kernel** — app chạy lệnh `syscall` (x86-64) hoặc `svc #0` (arm64), CPU chuyển sang kernel mode.",
+          why: "Số hiệu syscall nằm ở `eax` trên x86-64 và `w8` trên arm64 (https://man7.org/linux/man-pages/man2/syscall.2.html).",
+        },
+        {
+          t: "**Đổi ngữ cảnh CPU** — mã entry của kernel đổi sang kernel stack và lưu thanh ghi của app.",
+          why: "Trên x86-64, `swapgs` đổi thanh ghi GS sang dữ liệu của kernel; chỉ dùng khi đi từ user mode vào kernel mode và lúc quay về (https://docs.kernel.org/arch/x86/entry_64.html).",
+        },
+        {
+          t: "**Làm việc** — kernel kiểm tra quyền và fd, rồi chép dữ liệu qua ranh giới.",
+          why: "Kernel không tin con trỏ của app, nên phải kiểm tra từng con trỏ và chép dữ liệu qua ranh giới thay vì truy cập thẳng.",
+        },
+        {
+          t: "**Quay về** — kernel trả kết quả cho wrapper; nếu lỗi thì wrapper trả -1 và ghi `errno`.",
+          why: "Kernel trả số âm khi lỗi; wrapper đổi thành số dương, ghi vào `errno` và trả -1 (https://man7.org/linux/man-pages/man2/syscalls.2.html).",
+        },
+      ],
     },
     {
       title: "Vì sao đắt và cách giảm",

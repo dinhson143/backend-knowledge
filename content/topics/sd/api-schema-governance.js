@@ -39,28 +39,24 @@ BK.topic({
       title: "Cổng schema trong CI",
       intro: "Bốn bước chạy theo thứ tự trên mỗi pull request đổi schema.",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Công cụ", "Chặn được gì"],
-        rows: [
-          {
-            cells: ["Lint theo style guide", "`buf lint`, `spectral lint`", "Tên sai quy ước, package thiếu version, enum thiếu `_UNSPECIFIED`"],
-            why: "Buf dùng nhóm luật `STANDARD` khi `buf.yaml` không có mục `lint`; nhóm này gồm `PACKAGE_VERSION_SUFFIX` và `ENUM_ZERO_VALUE_SUFFIX` (https://buf.build/docs/lint/rules/). Spectral là linter JSON/YAML, có sẵn ruleset `spectral:oas` cho OpenAPI (https://github.com/stoplightio/spectral).",
-          },
-          {
-            cells: ["So với bản trên main", "`buf breaking --against '.git#branch=main'`, `oasdiff breaking`", "Xoá field, đổi kiểu, thêm tham số bắt buộc"],
-            why: "Buf báo lỗi thành comment ngay cạnh dòng gây lỗi trong PR (https://buf.build/docs/breaking/). Với OpenAPI: `oasdiff breaking origin/main:openapi.yaml openapi.yaml` (https://github.com/oasdiff/oasdiff/blob/main/docs/GIT-REVISION.md).",
-          },
-          {
-            cells: ["Duyệt thay đổi phá có chủ đích", "Người review, version mới", "Phá hợp đồng mà không tăng major version"],
-            why: "`oasdiff breaking --fail-on MISSING-VERSION-BUMP` làm build đỏ khi có breaking change mà `info.version` không tăng major (https://github.com/oasdiff/oasdiff/blob/main/docs/VERSIONING.md). Với protobuf, phá thật thì mở package mới như `foo.v2` thay vì sửa `foo.v1`; luật `PACKAGE_VERSION_SUFFIX` của buf đòi package kết thúc bằng version.",
-          },
-          {
-            cells: ["Sinh SDK và stub", "`buf generate`, `openapi-generator-cli generate`", "Client viết tay lệch spec"],
-            why: "`buf generate` chạy plugin trên `.proto` theo `buf.gen.yaml`; plugin remote được ghim version để mọi người sinh cùng một mã (https://buf.build/docs/generate/). OpenAPI Generator sinh client, server stub và tài liệu từ OpenAPI 2.0/3.x (https://openapi-generator.tech/).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Lint theo style guide** — `buf lint` hoặc `spectral lint` chặn tên sai quy ước, package thiếu version, enum thiếu `_UNSPECIFIED`.",
+          why: "Buf dùng nhóm luật `STANDARD` khi `buf.yaml` không có mục `lint`; nhóm này gồm `PACKAGE_VERSION_SUFFIX` và `ENUM_ZERO_VALUE_SUFFIX` (https://buf.build/docs/lint/rules/). Spectral là linter JSON/YAML, có sẵn ruleset `spectral:oas` cho OpenAPI (https://github.com/stoplightio/spectral).",
+        },
+        {
+          t: "**So với bản trên main** — `buf breaking --against '.git#branch=main'` hoặc `oasdiff breaking` chặn xoá field, đổi kiểu, thêm tham số bắt buộc.",
+          why: "Buf báo lỗi thành comment ngay cạnh dòng gây lỗi trong PR (https://buf.build/docs/breaking/). Với OpenAPI: `oasdiff breaking origin/main:openapi.yaml openapi.yaml` (https://github.com/oasdiff/oasdiff/blob/main/docs/GIT-REVISION.md).",
+        },
+        {
+          t: "**Duyệt thay đổi phá hợp đồng** — người review duyệt thay đổi có chủ đích; phá hợp đồng mà không tăng major version thì bị chặn.",
+          why: "`oasdiff breaking --fail-on MISSING-VERSION-BUMP` làm build đỏ khi có breaking change mà `info.version` không tăng major (https://github.com/oasdiff/oasdiff/blob/main/docs/VERSIONING.md). Với protobuf, phá thật thì mở package mới như `foo.v2` thay vì sửa `foo.v1`; luật `PACKAGE_VERSION_SUFFIX` của buf đòi package kết thúc bằng version.",
+        },
+        {
+          t: "**Sinh SDK và stub** — `buf generate` hoặc `openapi-generator-cli generate` sinh mã từ spec, nên không còn client viết tay lệch spec.",
+          why: "`buf generate` chạy plugin trên `.proto` theo `buf.gen.yaml`; plugin remote được ghim version để mọi người sinh cùng một mã (https://buf.build/docs/generate/). OpenAPI Generator sinh client, server stub và tài liệu từ OpenAPI 2.0/3.x (https://openapi-generator.tech/).",
+        },
+      ],
     },
     {
       title: "Bốn mức kiểm của buf breaking",

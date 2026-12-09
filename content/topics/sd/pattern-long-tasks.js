@@ -26,32 +26,28 @@ BK.topic({
       title: "Đường đi của một job",
       intro: "Năm khúc nối tiếp từ lúc nhận việc tới lúc báo kết quả hoặc đẩy vào DLQ.",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Khúc", "Làm gì", "Chi tiết"],
-        rows: [
-          {
-            cells: ["Nhận việc", "Validate, ghi job, trả `202`", "Header `Location` trỏ endpoint trạng thái"],
-            why: "Request sai thì trả `400` ngay, không đưa vào queue. `Retry-After` gợi ý client hỏi lại sau bao lâu (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
-          },
-          {
-            cells: ["Queue", "Giữ job tới khi worker rảnh", "Xem Message Queue"],
-            why: "Queue hấp thụ đỉnh và cho thêm worker khi backlog dài, không đụng tới API.",
-          },
-          {
-            cells: ["Worker", "Làm việc, ghi tiến độ, xoá message", "Heartbeat gia hạn visibility timeout"],
-            why: "Message chưa xoá trước khi hết visibility timeout thì hiện lại cho worker khác; worker gia hạn bằng `ChangeMessageVisibility` (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Mặc định và giới hạn: xem Message Queue.",
-          },
-          {
-            cells: ["Báo trạng thái", "Poll, SSE hoặc webhook", "Xong thì `303` sang kết quả"],
-            why: "`303` bắt client đổi sang `GET`, còn `302` có client gửi lại `POST` và tạo job trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
-          },
-          {
-            cells: ["Lỗi", "Retry có giới hạn rồi sang DLQ", "`maxReceiveCount` của redrive policy"],
-            why: "Message nhận quá `maxReceiveCount` lần mà chưa xoá thì chuyển sang DLQ để debug (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Nhận việc** — validate, ghi job rồi trả `202` kèm header `Location` trỏ tới endpoint trạng thái.",
+          why: "Request sai thì trả `400` ngay, không đưa vào queue. `Retry-After` gợi ý client hỏi lại sau bao lâu (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
+        },
+        {
+          t: "**Queue** — giữ job tới khi có worker rảnh (chi tiết ở bài Message Queue).",
+          why: "Queue hấp thụ đỉnh và cho thêm worker khi backlog dài, không đụng tới API.",
+        },
+        {
+          t: "**Worker** — làm việc, ghi tiến độ rồi xoá message; heartbeat gia hạn visibility timeout trong lúc chạy.",
+          why: "Message chưa xoá trước khi hết visibility timeout thì hiện lại cho worker khác; worker gia hạn bằng `ChangeMessageVisibility` (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Mặc định và giới hạn: xem Message Queue.",
+        },
+        {
+          t: "**Báo trạng thái** — client theo dõi qua poll, SSE hoặc webhook; xong thì `303` sang kết quả.",
+          why: "`303` bắt client đổi sang `GET`, còn `302` có client gửi lại `POST` và tạo job trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
+        },
+        {
+          t: "**Lỗi** — retry có giới hạn theo `maxReceiveCount` của redrive policy, quá thì sang DLQ.",
+          why: "Message nhận quá `maxReceiveCount` lần mà chưa xoá thì chuyển sang DLQ để debug (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html).",
+        },
+      ],
     },
     {
       title: "Điểm cần nhớ",

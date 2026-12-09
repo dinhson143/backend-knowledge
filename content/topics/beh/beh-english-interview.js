@@ -18,28 +18,24 @@ BK.topic({
     {
       title: "Khung câu cho từng phần STAR",
       intro: "Kể theo thứ tự này; câu mẫu do site tự soạn, thay số và chi tiết của bạn.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Phần", "Câu mở", "Lưu ý"],
-        rows: [
-          {
-            cells: ["**Tóm tắt**", "`The short version: I cut consumer lag from hours to minutes.`", "Một câu, có kết quả"],
-            why: "Bị ngắt giữa chừng thì người nghe đã có kết quả. Cách mở này cũng có trong Khung STAR.",
-          },
-          ["**Situation**", "`At the time, I was on a five-person payments team.`", "Hai câu là đủ, dùng thì quá khứ đơn"],
-          {
-            cells: ["**Task**", "`I was responsible for…` hoặc `My goal was to…`", "Nói rõ phần của bạn"],
-            why: "Dùng `I` cho việc bạn làm, `the team` cho việc người khác. Amazon ghi khó chấm ứng viên nếu họ liên tục nói “we” (https://www.aboutamazon.com/news/workplace/amazon-jobs-interview-mistakes).",
-          },
-          {
-            cells: ["**Action**", "`First, I… Then I… I chose X because…`", "Mỗi bước một câu, kèm lý do"],
-            why: "Câu ngắn nối bằng `First`, `Then`, `because` dễ theo hơn một câu dài nhiều mệnh đề. Người nghe chấm lý do, nên mỗi bước chính cần một `because`.",
-          },
-          ["**Result**", "`As a result, p99 latency dropped from 2 seconds to 300 ms.`", "Đọc số trước và sau"],
-          ["**Bài học**", "`Looking back, I would test on production-size data first.`", "Một câu, hành vi đổi được"],
-        ],
-      },
+      points: [
+        {
+          t: "**Tóm tắt** — một câu có kết quả: `The short version: I cut consumer lag from hours to minutes.`",
+          why: "Bị ngắt giữa chừng thì người nghe đã có kết quả. Cách mở này cũng có trong Khung STAR.",
+        },
+        "**Situation** — hai câu là đủ, dùng thì quá khứ đơn: `At the time, I was on a five-person payments team.`",
+        {
+          t: "**Task** — nói rõ phần của bạn: `I was responsible for…` hoặc `My goal was to…`",
+          why: "Dùng `I` cho việc bạn làm, `the team` cho việc người khác. Amazon ghi khó chấm ứng viên nếu họ liên tục nói “we” (https://www.aboutamazon.com/news/workplace/amazon-jobs-interview-mistakes).",
+        },
+        {
+          t: "**Action** — mỗi bước một câu, kèm lý do: `First, I… Then I… I chose X because…`",
+          why: "Câu ngắn nối bằng `First`, `Then`, `because` dễ theo hơn một câu dài nhiều mệnh đề. Người nghe chấm lý do, nên mỗi bước chính cần một `because`.",
+        },
+        "**Result** — đọc số trước và sau: `As a result, p99 latency dropped from 2 seconds to 300 ms.`",
+        "**Bài học** — một câu về hành vi đổi được: `Looking back, I would test on production-size data first.`",
+      ],
     },
     {
       title: "Từ nối theo chức năng",

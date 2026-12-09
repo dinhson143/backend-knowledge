@@ -25,32 +25,28 @@ BK.topic({
     {
       title: "Vòng đời một session",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Giai đoạn", "Server làm gì", "Bẫy hay gặp"],
-        rows: [
-          {
-            cells: ["Tạo khi đăng nhập", "Cấp id mới, lưu `user_id`, giờ tạo, giờ hoạt động cuối", "Giữ id cấp trước lúc đăng nhập"],
-            why: "Giữ id cũ là session fixation; xem Authentication & Authorization. NIST đòi session secret ít nhất 64 bit, sinh bằng bộ sinh ngẫu nhiên được duyệt (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
-          },
-          {
-            cells: ["Mỗi request", "Kiểm cả idle lẫn absolute timeout, rồi cập nhật giờ hoạt động cuối", "Tin `Max-Age` của cookie hoặc timer JavaScript"],
-            why: "NIST: hết một trong hai timeout thì phiên phải bị kết thúc; hoạt động chỉ đặt lại inactivity timeout (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
-          },
-          {
-            cells: ["Đổi quyền", "Cấp id mới khi đổi mật khẩu, đổi role, vào chế độ admin", "Chỉ đổi id lúc đăng nhập"],
-            why: "OWASP: id phải được tạo lại sau mọi lần đổi mức quyền, kể cả đổi mật khẩu hay chuyển từ user thường sang admin (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
-          },
-          {
-            cells: ["Hành động nhạy cảm", "Hỏi lại mật khẩu hoặc MFA trước khi làm", "Tin phiên đã mở từ sáng"],
-            why: "OWASP liệt kê đổi mật khẩu, đổi email, đăng nhập từ IP hay thiết bị lạ và luồng khôi phục tài khoản là sự kiện cần xác thực lại (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
-          },
-          {
-            cells: ["Kết thúc", "Xoá bản ghi ở server khi logout, hết hạn hoặc bị thu hồi", "Chỉ xoá cookie ở trình duyệt"],
-            why: "OWASP: logout phải vô hiệu phiên ít nhất ở server; sau đó không id nào của phiên được nhận lại.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Tạo khi đăng nhập** — cấp id mới, lưu `user_id`, giờ tạo và giờ hoạt động cuối. Đừng giữ id cấp trước lúc đăng nhập.",
+          why: "Giữ id cũ là session fixation; xem Authentication & Authorization. NIST đòi session secret ít nhất 64 bit, sinh bằng bộ sinh ngẫu nhiên được duyệt (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
+        },
+        {
+          t: "**Mỗi request** — kiểm idle và absolute timeout ở server, rồi cập nhật giờ hoạt động cuối. Đừng tin `Max-Age` của cookie hay timer JavaScript.",
+          why: "NIST: hết một trong hai timeout thì phiên phải bị kết thúc; hoạt động chỉ đặt lại inactivity timeout (https://pages.nist.gov/800-63-4/sp800-63b/session/).",
+        },
+        {
+          t: "**Đổi quyền** — cấp id mới khi đổi mật khẩu, đổi role hay vào chế độ admin, không chỉ lúc đăng nhập.",
+          why: "OWASP: id phải được tạo lại sau mọi lần đổi mức quyền, kể cả đổi mật khẩu hay chuyển từ user thường sang admin (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Hành động nhạy cảm** — hỏi lại mật khẩu hoặc MFA trước khi làm, đừng tin phiên đã mở từ sáng.",
+          why: "OWASP liệt kê đổi mật khẩu, đổi email, đăng nhập từ IP hay thiết bị lạ và luồng khôi phục tài khoản là sự kiện cần xác thực lại (https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).",
+        },
+        {
+          t: "**Kết thúc** — xoá bản ghi ở server khi logout, hết hạn hoặc bị thu hồi; chỉ xoá cookie ở trình duyệt là chưa đủ.",
+          why: "OWASP: logout phải vô hiệu phiên ít nhất ở server; sau đó không id nào của phiên được nhận lại.",
+        },
+      ],
     },
     {
       title: "Ba loại timeout",

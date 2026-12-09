@@ -25,21 +25,17 @@ BK.topic({
     {
       title: "2PC chạy thế nào",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Pha", "Coordinator", "Participant"],
-        rows: [
-          {
-            cells: ["Prepare", "Gửi PREPARE cho mọi bên", "Ghi bền, giữ lock, vote YES/NO"],
-            why: "Vote YES là hứa commit được dù crash sau đó, nên trạng thái phải nằm trên đĩa trước khi trả lời.",
-          },
-          {
-            cells: ["Quyết định", "Ghi COMMIT hoặc ABORT xuống đĩa", "Chờ quyết định của coordinator"],
-            why: "Coordinator phải ghi quyết định trước khi gửi đi, để sau crash vẫn nhắc lại đúng quyết định (https://pdos.csail.mit.edu/6.824/notes/l-2pc.txt).",
-          },
-          ["Commit", "Gửi COMMIT (hoặc ABORT)", "Commit, nhả lock, ack"],
-        ],
-      },
+      points: [
+        {
+          t: "**Prepare** — coordinator gửi PREPARE cho mọi bên. Mỗi participant ghi bền, giữ lock rồi vote YES hoặc NO.",
+          why: "Vote YES là hứa commit được dù crash sau đó, nên trạng thái phải nằm trên đĩa trước khi trả lời.",
+        },
+        {
+          t: "**Quyết định** — coordinator ghi COMMIT hoặc ABORT xuống đĩa; participant chờ quyết định này.",
+          why: "Coordinator phải ghi quyết định trước khi gửi đi, để sau crash vẫn nhắc lại đúng quyết định (https://pdos.csail.mit.edu/6.824/notes/l-2pc.txt).",
+        },
+        "**Commit** — coordinator gửi COMMIT (hoặc ABORT). Participant commit, nhả lock rồi ack.",
+      ],
     },
     {
       title: "Giới hạn của 2PC",

@@ -18,25 +18,21 @@ BK.topic({
     {
       title: "Một vòng event loop",
       intro: "Mỗi vòng chờ kernel báo I/O, xếp việc sẵn sàng vào hàng đợi, rồi chạy từng việc trên một thread.",
-      as: "flow",
       flow: true,
-      table: {
-        head: ["Bước trong một vòng", "Việc làm", "Nếu thiếu thì hỏng gì"],
-        rows: [
-          {
-            cells: ["Chờ I/O (poll)", "Gọi `epoll_wait` với timeout tới timer gần nhất.", "Loop đốt CPU vì busy loop, hoặc kẹt ở một socket."],
-            why: "`epoll` chỉ trả về fd sẵn sàng, nên kết nối im lặng không tốn gì (https://man7.org/linux/man-pages/man7/epoll.7.html). Timeout theo timer gần nhất để `setTimeout` không bị trễ.",
-          },
-          {
-            cells: ["Đưa việc vào ready queue", "Socket sẵn sàng hoặc timer hết hạn thì việc đó chạy được.", "Loop không biết chạy việc gì tiếp."],
-            why: "Loop chỉ nối sự kiện của kernel với việc đã đăng ký chờ sự kiện đó (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
-          },
-          {
-            cells: ["Chạy từng việc", "Chạy một việc tới khi trả về hoặc gặp `await`.", "Việc chen nhau, phải có lock như multi-thread."],
-            why: "Giữa hai điểm nhường, việc chạy liền nên không có race. Cũng vì vậy một việc chạy lâu chặn cả loop.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Chờ I/O (poll)** — gọi `epoll_wait` với timeout tới timer gần nhất.",
+          why: "Thiếu bước này thì loop đốt CPU vì busy loop, hoặc kẹt ở một socket. `epoll` chỉ trả về fd sẵn sàng, nên kết nối im lặng không tốn gì (https://man7.org/linux/man-pages/man7/epoll.7.html). Timeout theo timer gần nhất để `setTimeout` không bị trễ.",
+        },
+        {
+          t: "**Đưa việc vào ready queue** — socket sẵn sàng hoặc timer hết hạn thì việc đang chờ nó thành chạy được.",
+          why: "Thiếu bước này thì loop không biết chạy việc gì tiếp. Loop chỉ nối sự kiện của kernel với việc đã đăng ký chờ sự kiện đó (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
+        },
+        {
+          t: "**Chạy từng việc** — chạy một việc tới khi trả về hoặc gặp `await`.",
+          why: "Không chạy liền như vậy thì các việc chen nhau và phải có lock như multi-thread. Giữa hai điểm nhường, việc chạy liền nên không có race. Cũng vì vậy một việc chạy lâu chặn cả loop.",
+        },
+      ],
     },
     {
       title: "Hiểu đúng event loop",

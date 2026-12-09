@@ -36,32 +36,28 @@ BK.topic({
       title: "Vòng đời một lệnh",
       intro: "Năm bước nối tiếp từ lúc tạo lệnh tới lúc hoàn tất; đảo thứ tự thì thiết bị tỉnh dậy mà không thấy lệnh.",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Làm gì", "Chi tiết"],
-        rows: [
-          {
-            cells: ["Tạo", "Ghi lệnh trạng thái PENDING và version mới", "Cùng transaction với outbox"],
-            why: "Ghi lệnh và bản ghi cần gửi push trong một transaction thì không có lệnh nào tạo ra mà thiếu tín hiệu đánh thức. Xem Outbox & CDC.",
-          },
-          {
-            cells: ["Wake", "Cập nhật cache rồi gửi push", "Push không chứa lệnh"],
-            why: "Cache cập nhật trước push để thiết bị tỉnh dậy thấy dữ liệu mới. Push chỉ mang tín hiệu nhỏ; FCM chỉ xác nhận đã nhận để chuyển đi, không xác nhận thiết bị đã nhận (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan).",
-          },
-          {
-            cells: ["Pull", "Thiết bị gọi API có xác thực, nhận lệnh", "Trạng thái thành DELIVERED"],
-            why: "Kéo qua API riêng nên không cần tin nội dung push và xác thực được thiết bị. Thiết bị còn kéo định kỳ phòng khi push mất.",
-          },
-          {
-            cells: ["Ack", "Thiết bị báo `(id, version)` sau khi xử lý", "Server chốt ACKED"],
-            why: "Ack trùng trả kết quả an toàn, không đổi trạng thái lần hai. Ack sai version bị bỏ để lệnh mới hơn không bị ghi đè.",
-          },
-          {
-            cells: ["Hoàn tất", "Chuyển bảng current sang rỗng, giữ history", "Job quét lệnh chưa ack quá ngưỡng"],
-            why: "Bảng current chỉ giữ trạng thái hiện hành (upsert), bảng history chỉ thêm. Job định kỳ dựng lại cache từ DB cho lệnh kẹt chưa ack nên crash giữa chừng vẫn hội tụ.",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Tạo** — ghi lệnh trạng thái PENDING với version mới, cùng transaction với outbox.",
+          why: "Ghi lệnh và bản ghi cần gửi push trong một transaction thì không có lệnh nào tạo ra mà thiếu tín hiệu đánh thức. Xem Outbox & CDC.",
+        },
+        {
+          t: "**Wake** — cập nhật cache rồi mới gửi push; push không chứa lệnh.",
+          why: "Cache cập nhật trước push để thiết bị tỉnh dậy thấy dữ liệu mới. Push chỉ mang tín hiệu nhỏ; FCM chỉ xác nhận đã nhận để chuyển đi, không xác nhận thiết bị đã nhận (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan).",
+        },
+        {
+          t: "**Pull** — thiết bị gọi API có xác thực để nhận lệnh, trạng thái chuyển thành DELIVERED.",
+          why: "Kéo qua API riêng nên không cần tin nội dung push và xác thực được thiết bị. Thiết bị còn kéo định kỳ phòng khi push mất.",
+        },
+        {
+          t: "**Ack** — thiết bị báo `(id, version)` sau khi xử lý, server chốt ACKED.",
+          why: "Ack trùng trả kết quả an toàn, không đổi trạng thái lần hai. Ack sai version bị bỏ để lệnh mới hơn không bị ghi đè.",
+        },
+        {
+          t: "**Hoàn tất** — xoá lệnh khỏi bảng current, bản ghi vẫn còn trong history; job định kỳ quét lệnh chưa ack quá ngưỡng.",
+          why: "Bảng current chỉ giữ trạng thái hiện hành (upsert), bảng history chỉ thêm. Job định kỳ dựng lại cache từ DB cho lệnh kẹt chưa ack nên crash giữa chừng vẫn hội tụ.",
+        },
+      ],
     },
     {
       title: "Chặn tải heartbeat rỗng",

@@ -25,29 +25,25 @@ BK.topic({
     {
       title: "Pipeline RAG từng bước",
       flow: true,
-      as: "flow",
-      table: {
-        head: ["Bước", "Làm gì", "Quyết định chính"],
-        rows: [
-          {
-            cells: ["Chunk", "Cắt tài liệu thành đoạn một ý", "Theo câu, cố định, theo bố cục"],
-            why: "Chunk quá to thì lẫn nhiều ý; quá nhỏ thì mất ngữ cảnh khi retrieve.",
-          },
-          {
-            cells: ["Enrich + embed", "Thêm metadata, vector hoá chunk", "Chọn embedding model"],
-            why: "Embedding model ảnh hưởng mạnh tới độ liên quan của vector search. Xem Vector Search & ANN.",
-          },
-          {
-            cells: ["Retrieve", "Tìm top N chunk", "Vector, full-text hay hybrid; lọc quyền"],
-            why: "Lọc theo quyền user ngay lúc search, để model không thấy tài liệu user không được đọc.",
-          },
-          ["Augment", "Ghép câu hỏi và chunk vào prompt", "Thứ tự, giới hạn token"],
-          {
-            cells: ["Generate", "Gọi model, stream kết quả", "Timeout, retry, model nào"],
-            why: "Đặt `\"stream\": true` thì API trả từng phần qua SSE (https://platform.claude.com/docs/en/build-with-claude/streaming).",
-          },
-        ],
-      },
+      points: [
+        {
+          t: "**Chunk** — cắt tài liệu thành đoạn một ý, theo câu, kích thước cố định hoặc theo bố cục.",
+          why: "Chunk quá to thì lẫn nhiều ý; quá nhỏ thì mất ngữ cảnh khi retrieve.",
+        },
+        {
+          t: "**Enrich + embed** — thêm metadata rồi vector hoá chunk; quyết định chính là chọn embedding model.",
+          why: "Embedding model ảnh hưởng mạnh tới độ liên quan của vector search. Xem Vector Search & ANN.",
+        },
+        {
+          t: "**Retrieve** — tìm top N chunk bằng vector, full-text hay hybrid, và lọc theo quyền.",
+          why: "Lọc theo quyền user ngay lúc search, để model không thấy tài liệu user không được đọc.",
+        },
+        "**Augment** — ghép câu hỏi và chunk vào prompt, cân nhắc thứ tự và giới hạn token.",
+        {
+          t: "**Generate** — gọi model và stream kết quả; chọn model, đặt timeout và retry.",
+          why: "Đặt `\"stream\": true` thì API trả từng phần qua SSE (https://platform.claude.com/docs/en/build-with-claude/streaming).",
+        },
+      ],
     },
     {
       title: "Stream, cache và an toàn",
