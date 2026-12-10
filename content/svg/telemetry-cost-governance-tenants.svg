@@ -53,13 +53,13 @@
   <text class="hc" x="640" y="213">Review nâng quota</text>
   <text class="sc" x="640" y="230">metric nào cần thêm series?</text>
   <path class="ln" d="M180,90 L220,90 L220,125 L258,125" marker-end="url(#a)"/>
-  <text class="lb" x="200" y="78" style="text-anchor:middle">X-Scope-OrgID: team-a</text>
+  <text class="lb" x="228" y="84" style="text-anchor:start">X-Scope-OrgID: team-a</text>
   <path class="ln" d="M180,200 L220,200 L220,150 L258,150" marker-end="url(#a)"/>
   <path class="ln" d="M360,240 L360,170" marker-end="url(#a)"/>
   <path class="ln" d="M460,120 L500,120 L500,92 L538,92" marker-end="url(#a)"/>
   <path class="ln" d="M640,114 L640,190" marker-end="url(#a)"/>
   <path class="ln dash" d="M540,240 L462,270" marker-end="url(#a)"/>
-  <circle class="n" cx="200" cy="77" r="9"/><text class="nt" x="200" y="81">1</text>
+  <circle class="n" cx="204" cy="110" r="9"/><text class="nt" x="204" y="114">1</text>
   <circle class="n" cx="347" cy="205" r="9"/><text class="nt" x="347" y="209">2</text>
   <circle class="n" cx="513" cy="106" r="9"/><text class="nt" x="513" y="110">3</text>
   <circle class="n" cx="653" cy="152" r="9"/><text class="nt" x="653" y="156">4</text>

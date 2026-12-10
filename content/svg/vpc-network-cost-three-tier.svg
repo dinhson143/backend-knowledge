@@ -67,13 +67,13 @@
   <path class="ln" d="M260,238 L260,290" marker-end="url(#a)"/>
   <circle class="n" cx="274" cy="266" r="9"/><text class="nt" x="274" y="270">4</text>
   <path class="ln" d="M330,182 L330,160 L498,160 L498,136" marker-end="url(#a)"/>
-  <circle class="n" cx="414" cy="160" r="9"/><text class="nt" x="414" y="164">5</text>
+  <circle class="n" cx="356" cy="160" r="9"/><text class="nt" x="356" y="164">5</text>
   <path class="ln dash" d="M498,88 L498,30 L76,30 L76,72" marker-end="url(#a)"/>
   <path class="ln dash" d="M60,146 L60,298" marker-end="url(#a)"/>
   <text class="lb" x="66" y="230">internet</text>
   <path class="ln dash" d="M548,210 L598,210" marker-end="url(#a)"/>
   <text class="hl" x="336" y="80">Subnet public</text>
-  <text class="hl" x="350" y="176">Subnet private (app)</text>
+  <text class="hl" x="372" y="177">Subnet private (app)</text>
   <text class="hl" x="350" y="300">Subnet isolated (data)</text>
   <line x1="20" y1="390" x2="740" y2="390" stroke="#e2e8f0"/>
   <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">1</text>
