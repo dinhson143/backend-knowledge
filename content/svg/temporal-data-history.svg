@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bảng system-versioned: một UPDATE làm engine chép bản cũ sang bảng history và đóng ValidTo, dòng hiện hành nhận ValidFrom mới; query FOR SYSTEM_TIME AS OF gộp hai bảng rồi lọc theo khoảng; task nền xoá history quá hạn retention</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .old { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .row { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .k { font-size: 12px; fill: #1f2937; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Ứng dụng chỉ ghi bảng hiện hành. Engine tự giữ bản cũ và mốc thời gian (system time).</text>
+
+  <!-- Ứng dụng -->
+  <rect class="app" x="20" y="64" width="150" height="96" rx="8"/>
+  <text class="hc" x="95" y="90">Ứng dụng</text>
+  <text class="k" x="34" y="116">UPDATE Employee</text>
+  <text class="k" x="34" y="134">SET Salary = 90</text>
+  <text class="k" x="34" y="152">WHERE Id = 1000</text>
+
+  <!-- Bảng hiện hành -->
+  <rect class="srv" x="230" y="50" width="250" height="140" rx="8"/>
+  <text class="hc" x="355" y="72">Bảng hiện hành (current)</text>
+  <rect class="row" x="244" y="84" width="222" height="92" rx="6"/>
+  <text class="k" x="256" y="106">Id 1000 · Salary 90</text>
+  <text class="k" x="256" y="130">ValidFrom 2026-12-10 09:00</text>
+  <text class="k" x="256" y="154">ValidTo   9999-12-31</text>
+
+  <!-- Bảng history -->
+  <rect class="old" x="530" y="50" width="212" height="140" rx="8"/>
+  <text class="hc" x="636" y="72">Bảng history</text>
+  <rect class="row" x="542" y="84" width="188" height="92" rx="6"/>
+  <text class="k" x="552" y="106">Id 1000 · Salary 80</text>
+  <text class="k" x="552" y="130">ValidFrom 2025-03-01</text>
+  <text class="k" x="552" y="154">ValidTo 2026-12-10 09:00</text>
+
+  <!-- Query AS OF -->
+  <rect class="box" x="230" y="262" width="250" height="96" rx="8"/>
+  <text class="hc" x="355" y="284">Query theo thời điểm</text>
+  <text class="k" x="244" y="308">FOR SYSTEM_TIME AS OF t</text>
+  <text class="sc" x="355" y="328">gộp current và history, lọc</text>
+  <text class="sc" x="355" y="346">ValidFrom ≤ t &lt; ValidTo</text>
+
+  <!-- Retention -->
+  <rect class="box" x="530" y="262" width="212" height="96" rx="8"/>
+  <text class="hc" x="636" y="284">Task retention chạy nền</text>
+  <text class="sc" x="636" y="308">xoá dòng history có ValidTo</text>
+  <text class="sc" x="636" y="326">cũ hơn</text>
+  <text class="k" x="560" y="346">HISTORY_RETENTION_PERIOD</text>
+
+  <!-- 1: Ứng dụng → current -->
+  <path class="ln" d="M170,112 L228,112" marker-end="url(#a)"/>
+  <circle class="n" cx="199" cy="98" r="9"/><text class="nt" x="199" y="102">1</text>
+  <!-- 2: current → history -->
+  <path class="ln" d="M480,120 L528,120" marker-end="url(#a)"/>
+  <circle class="n" cx="505" cy="106" r="9"/><text class="nt" x="505" y="110">2</text>
+  <!-- 3: dòng mới trong current -->
+  <circle class="n" cx="466" cy="84" r="9"/><text class="nt" x="466" y="88">3</text>
+  <!-- 4: current + history → query -->
+  <path class="ln" d="M355,190 L355,260" marker-end="url(#a)"/>
+  <path class="ln" d="M600,190 L600,226 L410,226 L410,260" marker-end="url(#a)"/>
+  <circle class="n" cx="340" cy="226" r="9"/><text class="nt" x="340" y="230">4</text>
+  <!-- kết quả AS OF trả về ứng dụng -->
+  <path class="ln dash" d="M230,310 L95,310 L95,162" marker-end="url(#a)"/>
+  <text class="sc" x="162" y="302">t = 2026-06-01</text>
+  <text class="sc" x="162" y="328">→ Salary 80</text>
+  <!-- 5: retention → history -->
+  <path class="ln dash" d="M680,262 L680,192" marker-end="url(#a)"/>
+  <circle class="n" cx="696" cy="226" r="9"/><text class="nt" x="696" y="230">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="406" r="8"/><text class="nt" x="28" y="410">1</text>
+  <text class="lg" x="42" y="410">Ứng dụng gửi UPDATE như với bảng thường.</text>
+  <circle class="n" cx="28" cy="430" r="8"/><text class="nt" x="28" y="434">2</text>
+  <text class="lg" x="42" y="434">Engine chép bản cũ sang history và đặt ValidTo.</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">3</text>
+  <text class="lg" x="42" y="458">Dòng hiện hành: ValidFrom = lúc transaction bắt đầu.</text>
+  <circle class="n" cx="388" cy="406" r="8"/><text class="nt" x="388" y="410">4</text>
+  <text class="lg" x="402" y="410">AS OF t: gộp hai bảng, giữ bản có ValidFrom ≤ t &lt; ValidTo.</text>
+  <circle class="n" cx="388" cy="430" r="8"/><text class="nt" x="388" y="434">5</text>
+  <text class="lg" x="402" y="434">Task nền xoá history quá hạn retention.</text>
+  <text class="lg" x="42" y="482">Mốc thời gian ghi theo UTC. PostgreSQL chưa có system time sẵn: dùng trigger hoặc extension.</text>
+</svg>
